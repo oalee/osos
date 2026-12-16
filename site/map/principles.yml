@@ -26,7 +26,7 @@ principles:
     ring: tie
     title: "Transparency"
     sentence: "You can see the work itself, every change made to it, and who decided what and why."
-    decisions: [D-004, D-006, D-009, D-013, D-017, D-019, D-020, D-039]
+    decisions: [D-004, D-009, D-013, D-017, D-019, D-020]
     implementations:
       - {ref: D-006, name: "Git for every project", why: "Every project's history is public in its own repository, so anyone can see each change and compare versions."}
       - {ref: I-022, name: "Every AI-made page names its model and prompt", why: "Every page says which AI made it and from which prompt, so you know where the words come from."}
@@ -40,7 +40,7 @@ principles:
     assumption: "The access to knowledge is unequally distributed"
     title: "Access"
     sentence: "Knowledge is free for everyone to read and to understand: explanations start from the basics and go deeper on request."
-    decisions: [D-001, D-007, D-008, D-011, D-012, D-015, D-021, D-022, D-025, D-026, D-028, D-030, D-031, D-032, D-041]
+    decisions: [D-001, D-007, D-011, D-012, D-015, D-021, D-025, D-026, D-028, D-030, D-031, D-032, D-041]
     implementations:
       - {ref: D-022, name: "Explain from the basics, by video", why: "Every reading path starts with what science is, so nobody needs earlier knowledge to begin."}
       - {ref: F-054, name: "Two versions, plain and expert", why: "Every record has a plain version and an expert version, so each reader gets the depth they can follow."}
@@ -51,7 +51,7 @@ principles:
     assumption: "Science needs to be made accessible to the public"
     title: "Science for and with the public"
     sentence: "Science is made accessible to citizens, and citizens can take part in it (citizen science is one way)."
-    decisions: [D-003, D-035]
+    decisions: []
     implementations:
       - {ref: D-035, name: "One way to contribute to any record", why: "On any record a reader can comment, challenge it, build on it, suggest an edit, raise a problem or answer, so anyone can add to the work."}
       - {ref: D-003, name: "No developer account needed", why: "Reviewers sign in with email or ORCID, never GitHub, so taking part does not need a programmer's account."}
@@ -61,7 +61,7 @@ principles:
     assumption: "Knowledge-creation could be more efficient if scientists worked together"
     title: "Collaboration"
     sentence: "Research gets better when people work on it together."
-    decisions: [D-002, D-010, D-037, D-042]
+    decisions: [D-010]
     implementations:
       - {ref: D-002, name: "Comments inside the writing editor", why: "Reviewers comment where they read the draft, not in a separate tool, so authors and reviewers work on the same text."}
       - {ref: D-037, name: "Suggest an edit", why: "A reader changes the words in place, the owner answers and the suggester is credited, so a text can be improved by someone other than its author."}
@@ -72,7 +72,7 @@ principles:
     assumption: "Efficient research depends on the available tools and applications"
     title: "Open tools"
     sentence: "Research needs open tools that anyone can use, inspect and build on."
-    decisions: [D-024]
+    decisions: []
     implementations:
       - {ref: D-024, name: "One system, many ways in", why: "Wiki, Git, writing, education, exploration and deliberation are linked by one identity per item, so tools are joined instead of rebuilt."}
       - {ref: D-009, name: "A public, read-only Git record", why: "The finished site and the Git history are public, so anyone can inspect them and build on them."}
@@ -82,7 +82,7 @@ principles:
     assumption: "Scientific contributions today need alternative impact measurements"
     title: "Measurement"
     sentence: "There are open ways to show what research achieved, what it cost, and who did how much of it."
-    decisions: [D-018, D-036]
+    decisions: []
     implementations:
       - {ref: D-017, name: "Deliverables with a measure", why: "No project exists without deliverables that have a measure and a due date, so what it achieved can be checked."}
       - {ref: D-018, name: "Open finances per project", why: "Every cost is public per project in a ledger in Git, so what the work cost can be checked."}
@@ -93,7 +93,7 @@ principles:
     ring: more
     title: "Reproducibility"
     sentence: "Anyone can run the work again: the method, the code and the notes of each run are kept with the study."
-    decisions: [D-034]
+    decisions: []
     implementations:
       - {ref: D-034, name: "The project repository holds the study", why: "A research project keeps its paper, method, code, environment file and run notes in its own repository, so the study can be run again."}
       - {ref: D-006, name: "Git for every project", why: "Every project's history is public in its own repository, so the exact version behind a result can be found."}
@@ -101,7 +101,7 @@ principles:
     ring: more
     title: "Honest status"
     sentence: "Unfinished, untested and unverified things say so; nothing is called reviewed until a person has reviewed it."
-    decisions: [D-040, D-033]
+    decisions: []
     implementations:
       - {ref: D-033, name: "A project page says what is unfinished", why: "The page of a research project shows whose words it holds, which version, and what is unfinished, so a draft is never taken for a result."}
       - {ref: D-040, name: "Who decides is written down", why: "Who decides is written on every decision and can be changed by a proposal, so authority is stated, not assumed."}
@@ -109,7 +109,7 @@ principles:
     ring: more
     title: "Privacy and safety first"
     sentence: "Contributors can use a pseudonym, and a privacy gate blocks every publish that contains identifying data."
-    decisions: [D-029, D-038]
+    decisions: []
     implementations:
       - {ref: D-038, name: "Nothing is public before a person has read it", why: "Writing opens on the live site only when a written checklist is met, and nothing a reader writes is public before a person has read it."}
       - {ref: D-029, name: "People are never ranked", why: "People are reached through the work and the People screen never ranks them, so taking part does not expose anyone to a contest."}
@@ -117,7 +117,7 @@ principles:
     ring: more
     title: "Verification before real use"
     sentence: "AI drafts are useful but unreliable, so a verification process must exist before OSOS is used for real."
-    decisions: [D-027]
+    decisions: []
     implementations:
       - {ref: D-027, name: "Decisions rest on research", why: "Before OSOS acts on something only described, it looks up the research and acts on what the research supports."}
   # ---- how we build (engineering rules, not principles of open science)
