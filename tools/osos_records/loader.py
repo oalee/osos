@@ -433,7 +433,7 @@ class Loader:
                 if k not in x:
                     s.problem("rule:feature-field-missing", ff, line_of(x), "feature/" + str(x["id"]), "missing %s (use [] for none)" % k)
         for x in S.get("stories") or []:
-            self.add("story/" + str(x["id"]), "story", x, sf, status=x.get("status"),
+            self.add("story/" + str(x["id"]), "story", x, sf, title=x.get("title"), status=x.get("status"),
                      extra={"as": "role/%s" % x["as"] if x.get("as") else None, "persona": "persona/%s" % x["persona"] if x.get("persona") else None,
                             "want": x.get("want"), "so_that": x.get("so_that"), "acceptance": x.get("acceptance"), "source": x.get("source"), "note": x.get("note"),
                             "was": x.get("was"), "features": ["feature/%s" % i for i in lst(x.get("features"))],
@@ -489,7 +489,7 @@ class Loader:
                      extra={"topic": d.get("topic"), "used_in_design": d.get("used_in_design"), "from_project": d.get("from_project"), "layman": d.get("layman"), "expert": d.get("expert"), "topic_field_is_file_name": d.get("topic") == name,
                             "broader": ["topic/%s" % b for b in lst(d.get("broader"))], "claim_count": len(d.get("claims") or [])})
             for c in d.get("claims") or []:
-                self.add("claim/%s.%s" % (name, c.get("id")), "claim", c, rel, title=c.get("statement"), extra={"sources": c.get("sources")})
+                self.add("claim/%s.%s" % (name, c.get("id")), "claim", c, rel, title=c.get("title") or c.get("statement"), extra={"sources": c.get("sources")})
 
     def load_qa(self):
         s = self.s
@@ -541,7 +541,7 @@ class Loader:
             rel = os.path.relpath(path, self.root)
             y = yamlines.load_file(path) or {}
             for x in y.get("videos") or []:
-                self.add("video/%s" % x.get("id"), "video", x, rel, extra={"project": "project/" + str(y.get("project")), "topic": x.get("topic"), "level": x.get("level"),
+                self.add("video/%s" % x.get("id"), "video", x, rel, title=x.get("title"), extra={"project": "project/" + str(y.get("project")), "topic": x.get("topic"), "level": x.get("level"),
                                                                        "pipeline": x.get("pipeline"), "records": lst(x.get("records"))})
 
     def load_discussions(self):
