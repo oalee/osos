@@ -251,6 +251,42 @@ class T(unittest.TestCase):
     def test_letter_line(self):
         self.assertIn("/en/problems/propaganda/#views", pr.letter("propaganda"))
 
+    def test_idea_links_file_is_valid_and_never_accepted_by_an_ai(self):
+        import idea_links
+        self.assertEqual(idea_links.check(), [])
+        self.assertTrue(all(l["state"] == "proposed" and l["made_by"].startswith("ai:") for l in idea_links.load()))
+        bad = {"idea": "I-003", "problem": "propaganda", "why": "A plain sentence here.", "state": "accepted", "made_by": "ai:x"}
+        old = idea_links.load
+        idea_links.load = lambda: [bad]
+        try:
+            self.assertTrue(any("cannot accept" in x for x in idea_links.check()))
+        finally:
+            idea_links.load = old
+
+    def test_accept_and_reject_refuse_without_person(self):
+        import idea_links
+        os.environ.pop("OSOS_MADE_BY", None)
+        for st in ("accepted", "rejected"):
+            with self.assertRaises(SystemExit):
+                idea_links.set_state("I-003", "taking-part-between-elections", st, commit=False)
+
+    def test_page_shows_proposed_links_first_and_labelled(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            os.makedirs(os.path.join(tmp, "api"))
+            import json
+            json.dump({"nodes": [{"id": "osos/I-003", "kind": "idea", "title": "Many people state positions", "area": "digital-democracy"},
+                                 {"id": "osos/I-013", "kind": "idea", "title": "Anyone can write a proposal", "area": "digital-democracy"},
+                                 {"id": "osos/I-099", "kind": "idea", "title": "Other idea in the area", "area": "digital-democracy"}]},
+                      open(os.path.join(tmp, "api/graph-views.json"), "w"))
+            d = {"id": "taking-part-between-elections", "area": "digital-democracy"}
+            acc, prop = pr.idea_links_of(d, "en", tmp)
+            self.assertEqual(acc, [])
+            self.assertEqual({r[1] for r in prop}, {"Many people state positions", "Anyone can write a proposal"})
+            self.assertIn("Proposed by an AI, not confirmed", pr.words("en")["pl"]["ideas_proposed"] if "pl" in pr.words("en") else open(os.path.join(pr.ROOT, "site/problems-words.yml")).read())
+        finally:
+            shutil.rmtree(tmp)
+
 
 if __name__ == "__main__":
     unittest.main()

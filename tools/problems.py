@@ -88,6 +88,24 @@ def education_of(d, lang):
             [("/%s/learn/subject/%s/" % (lang, f["id"]), f["title"][lang]) for f in subs[:3]])
 
 
+def idea_links_of(d, lang, dist):
+    """the links of site/map/idea-problem-links.yml for problem d: ([(url, title, not_translated, why)] accepted, [...] proposed), or None when the build has
+    no api/graph-views.json. A rejected link is not shown. Titles come from the build's graph, so a link to an idea that is gone is dropped."""
+    p = os.path.join(dist or "", "api/graph-views.json")
+    if not dist or not os.path.exists(p):
+        return None
+    import idea_links
+    with open(p, encoding="utf-8") as f:
+        nodes = {n["id"]: n for n in json.load(f)["nodes"] if n.get("kind") == "idea"}
+    acc, prop = [], []
+    for l in idea_links.by_problem().get(d.get("id"), []):
+        n = nodes.get("osos/" + l["idea"])
+        if n:
+            row = ("/explore/#/r/" + n["id"], (n.get("title_fa") if lang == "fa" and n.get("title_fa") else n["title"]), lang == "fa" and not n.get("title_fa"), l["why"])
+            (acc if l["state"] == "accepted" else prop).append(row)
+    return acc, prop
+
+
 def ideas_of(d, lang, dist):
     """the ideas of the same area as problem d, from api/graph-views.json of this build (tools/ideas.py puts each idea in an area). None when the
     build has no such file (then the page says nothing rather than 'none')."""
@@ -338,6 +356,9 @@ def check():
         for m in raised_rows(True):
             if not m.get("title") or not DATE.match(str(m.get("date", ""))):
                 errs.append("messages/problems/_raised.yml: bad row %r" % (m,))
+    if os.path.abspath(PDIR) == os.path.join(ROOT, "site/problems"):   # the real folder only (tests check a temporary one)
+        import idea_links
+        errs += ["idea-problem-links: " + x for x in idea_links.check(problem_ids=ids)]
     for x in errs:
         print("problems: " + x, file=sys.stderr)
     print("problems --check: %d problem(s), %d fault(s)" % (len(seen), len(errs)))
@@ -643,10 +664,23 @@ def page(d, projs, bugs, rows=(), ds=(), lang="en"):
         if (cs or ss) else '<p class="muted">%s <a href="/%s/learn/">%s ›</a></p>' % (e(s1["learn_none"]), lang, e(s1["learn_all"]))))
     ids = ideas_of(d, lang, _DIST[0])
     if ids is not None:
+        lk_acc, lk_prop = idea_links_of(d, lang, _DIST[0]) or ([], [])
+        linked = {u for u, _, _, _ in lk_acc + lk_prop}
+        ids = [x for x in ids if x[0] not in linked]
+
+        def li_of(rows, why=False):
+            return "".join('<li><a href="%s"%s>%s</a>%s</li>' % (e(r[0]), ' lang="en" dir="ltr"' if r[2] else "", e(r[1]),
+                           (' <span class="muted">%s</span>' % e(r[3])) if why and len(r) > 3 else "") for r in rows)
+        box = []
+        if lk_acc:
+            box.append('<p class="lbl">%s</p><ul class="pk-list">%s</ul>' % (e(s1["ideas_confirmed"]), li_of(lk_acc, True)))
+        if lk_prop:
+            box.append('<p class="lbl pl-ai">%s</p><p class="muted">%s</p><ul class="pk-list pk-proposed">%s</ul>' % (e(s1["ideas_proposed"]), e(s1["ideas_proposed_note"]), li_of(lk_prop, True)))
         if ids:
-            li = "".join('<li><a href="%s"%s>%s</a></li>' % (e(u), ' lang="en" dir="ltr"' if nt else "", e(t)) for u, t, nt in ids[:5])
-            more = ('<p class="muted"><a href="/explore/#/ideas">%s ›</a></p>' % e(s1["ideas_more"].format(n=len(ids)))) if len(ids) > 5 else ""
-            o.append('<div class="pknow pideas"><h2 class="sub">%s</h2><p class="muted">%s</p><ul class="pk-list">%s</ul>%s</div>' % (e(s1["ideas_h"]), e(s1["ideas_note"]), li, more))
+            more = ('<p class="muted"><a href="/explore/#/ideas">%s ›</a></p>' % e(s1["ideas_more"].format(n=len(ids) + 0))) if len(ids) > 5 else ""
+            box.append('<p class="lbl">%s</p><p class="muted">%s</p><ul class="pk-list">%s</ul>%s' % (e(s1["ideas_other"]), e(s1["ideas_note"]), li_of([x[:3] for x in ids[:5]]), more))
+        if box:
+            o.append('<div class="pknow pideas"><h2 class="sub">%s</h2>%s</div>' % (e(s1["ideas_h"]), "".join(box)))
         else:
             o.append('<div class="pknow pideas"><h2 class="sub">%s</h2><p class="muted">%s</p></div>' % (e(s1["ideas_h"]), e(s1["ideas_none"])))
     links = []

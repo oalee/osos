@@ -24,6 +24,8 @@ import yaml
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import field  # noqa: E402  (its record reader and plain-sentence helpers)
+import idea_links  # noqa: E402
+IDEA_LINKS = idea_links.by_idea()
 
 MAX_SENTENCE = 140
 BANK_AUDIENCE = ("general", "feature")
@@ -370,6 +372,10 @@ class Graph:
                          area=area_for(m.about.get(k, []), o.get("area")), by=by, by_how="kept" if kept else None, why=why, tags=[str(t).strip().lstrip("#") for t in (o.get("tags") or []) if str(t).strip()], body=o.get("body"), history=[h for h in hs if h["text"]][:8],
                          file=("site/explorations.md" if r["kind"] == "exploration" else "site/decisions.md") if osos else None, audience=r.get("audience"), replies=len(field.replies_for(field.slug_of(r["scope"], r["id"]))) or None,
                          url="/en/record/%s/" % field.slug_of(r["scope"], r["id"]) if os.path.isdir(os.path.join(ROOT, "site/_build/staging/html/en/record", field.slug_of(r["scope"], r["id"]))) else None)
+            if r["kind"] == "idea":
+                mine_ = [{"problem": l["problem"], "why": l["why"], "state": l["state"]} for l in IDEA_LINKS.get(r["id"], [])]
+                if mine_:
+                    n["answers_proposed"] = mine_   # site/map/idea-problem-links.yml; a state `proposed` is an AI guess, not shown as fact
             if by:
                 self.link(k, "by", by)
             for x_ in o.get("infrastructures") or []:
