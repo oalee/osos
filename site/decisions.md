@@ -2185,7 +2185,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Supersedes or revisits: a first, partial answer to [Q-012](#q-012); relates to [I-008](#i-008), [I-039](#i-039), [I-051](#i-051) and [D-039](#d-039)
 
 (d-042)=
-### D-042 · Decision · decided (2026-12-16)
+### D-042 · Decision · accepted (2026-12-16)
 
 **Papers are written on the OSOS platform itself, not in Overleaf; invited researchers review and contribute there**
 
