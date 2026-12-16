@@ -183,6 +183,33 @@ sources:
   nobel-ostrom: {title: "The Prize in Economic Sciences 2009: Elinor Ostrom, facts", url: "https://www.nobelprize.org/prizes/economic-sciences/2009/ostrom/facts/"}
   nobel-ostrom-press: {title: "The Prize in Economic Sciences 2009: press release", url: "https://www.nobelprize.org/prizes/economic-sciences/2009/press-release/"}
   nobel-ostrom-bio: {title: "The Prize in Economic Sciences 2009: Elinor Ostrom, biographical", url: "https://www.nobelprize.org/prizes/economic-sciences/2009/ostrom/biographical/"}
+  # Third round, 2026-12-16
+  rep-khaldun: {title: "Routledge Encyclopedia of Philosophy (1998), Charles Issawi and Oliver Leaman: Ibn Khaldun, 'Abd al-Rahman (copy at muslimphilosophy.com)", url: "https://www.muslimphilosophy.com/ip/rep/H024.htm"}
+  muq-intro: {title: "Ibn Khaldun, The Muqaddimah, translated by Franz Rosenthal: Introduction (copy at muslimphilosophy.com)", url: "https://www.muslimphilosophy.com/ik/Muqaddimah/IntroMaterial/Introduction.htm"}
+  muq-prelim: {title: "Ibn Khaldun, The Muqaddimah, translated by Franz Rosenthal: Book One, Preliminary Remarks (copy at muslimphilosophy.com)", url: "https://www.muslimphilosophy.com/ik/Muqaddimah/PreliminaryRemarks.htm"}
+  muq-concl: {title: "Ibn Khaldun, The Muqaddimah, translated by Franz Rosenthal: Concluding Remarks (copy at muslimphilosophy.com)", url: "https://www.muslimphilosophy.com/ik/Muqaddimah/ConcludingRemarks.htm"}
+  asia-sejong: {title: "Asia Society: King Sejong the Great", url: "https://asiasociety.org/education/king-sejong-great"}
+  uhm-hangul: {title: "University of Hawaiʻi at Mānoa, Hamilton Library: Hangŭl, Korean Alphabet (exhibit page)", url: "https://manoa.hawaii.edu/library/about/news-events/exhibits/hangul-korean-alphabet"}
+  unesco-literacy: {title: "UNESCO International Literacy Prizes", url: "https://www.unesco.org/en/prizes/literacy"}
+  mt-seki: {title: "MacTutor History of Mathematics, University of St Andrews: Takakazu Seki", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Seki/"}
+  fiocruz-chagas: {title: "Fiocruz, Oswaldo Cruz Virtual Library: Carlos Chagas", url: "https://oswaldocruz.fiocruz.br/index.php/en/holdings/correspondence/scientific-correspondence/carlos-chagas"}
+  fapesp-chagas: {title: "Pesquisa FAPESP (magazine of the São Paulo Research Foundation): Chagas", url: "https://revistapesquisa.fapesp.br/en/chagas/"}
+  mt-ramanujan: {title: "MacTutor History of Mathematics, University of St Andrews: Srinivasa Ramanujan", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Ramanujan/"}
+  sep-dewey: {title: "Stanford Encyclopedia of Philosophy: John Dewey", url: "https://plato.stanford.edu/entries/dewey/"}
+  sep-dewey-political: {title: "Stanford Encyclopedia of Philosophy: Dewey's Political Philosophy", url: "https://plato.stanford.edu/entries/dewey-political/"}
+  sep-critical-thinking: {title: "Stanford Encyclopedia of Philosophy: Critical Thinking", url: "https://plato.stanford.edu/entries/critical-thinking/"}
+  nobel-raman-facts: {title: "The Nobel Prize in Physics 1930: Sir Chandrasekhara Venkata Raman, facts", url: "https://www.nobelprize.org/prizes/physics/1930/raman/facts/"}
+  nobel-raman-bio: {title: "The Nobel Prize in Physics 1930: Sir Chandrasekhara Venkata Raman, biographical", url: "https://www.nobelprize.org/prizes/physics/1930/raman/biographical/"}
+  nobel-houssay-facts: {title: "The Nobel Prize in Physiology or Medicine 1947: Bernardo Houssay, facts", url: "https://www.nobelprize.org/prizes/medicine/1947/houssay/facts/"}
+  nobel-houssay-bio: {title: "The Nobel Prize in Physiology or Medicine 1947: Bernardo Houssay, biographical", url: "https://www.nobelprize.org/prizes/medicine/1947/houssay/biographical/"}
+  iep-freire: {title: "Internet Encyclopedia of Philosophy: Paulo Freire (Kim Díaz)", url: "https://iep.utm.edu/freire/"}
+  nobel-tu-facts: {title: "The Nobel Prize in Physiology or Medicine 2015: Tu Youyou, facts", url: "https://www.nobelprize.org/prizes/medicine/2015/tu/facts/"}
+  nobel-tu-press: {title: "The Nobel Prize in Physiology or Medicine 2015: press release", url: "https://www.nobelprize.org/prizes/medicine/2015/press-release/"}
+  nobel-tu-bio: {title: "The Nobel Prize in Physiology or Medicine 2015: Tu Youyou, biographical (her own account)", url: "https://www.nobelprize.org/prizes/medicine/2015/tu/biographical/"}
+  nobel-maathai-facts: {title: "The Nobel Peace Prize 2004: Wangari Maathai, facts", url: "https://www.nobelprize.org/prizes/peace/2004/maathai/facts/"}
+  nobel-maathai-bio: {title: "The Nobel Peace Prize 2004: Wangari Maathai, biographical", url: "https://www.nobelprize.org/prizes/peace/2004/maathai/biographical/"}
+  nobel-maathai-press: {title: "The Nobel Peace Prize 2004: press release", url: "https://www.nobelprize.org/prizes/peace/2004/press-release/"}
+  lse-maathai: {title: "London School of Economics, Hub for African Thought: Wangari Maathai", url: "https://www.lse.ac.uk/africa/hub-for-african-thought/thinkers/wangari-maathai"}
 
 people:
   - id: aristotle
@@ -708,6 +735,111 @@ people:
     living: false
     portrait: null
 
+  - id: ibn-khaldun
+    name: {en: "Ibn Khaldun", fa: "ابن خلدون"}
+    also: ["Abd al-Rahman ibn Khaldun", "Ibn Khaldoun"]
+    year: 1377
+    born: {year: 1332, about: false, place: {en: "Tunis (now Tunisia)", fa: "تونس (کشور تونس امروز)"}, note: null}
+    died: {year: 1406, about: false, place: {en: "Cairo (now Egypt)", fa: "قاهره (مصر امروز)"}, note: null}
+    places:
+      - {en: "Tunis", fa: "تونس"}
+      - {en: "Government posts in Granada, Morocco, Algeria, Tunisia and Egypt", fa: "منصب‌های دولتی در غرناطه، مراکش، الجزایر، تونس و مصر"}
+      - {en: "Cairo", fa: "قاهره"}
+    added:
+      en: "He asked how a historian can tell a true report from a false one, and answered that one must first know how human societies work; he treated that knowledge as a science of its own."
+      fa: "پرسید تاریخ‌نگار چگونه می‌تواند خبرِ راست را از دروغ بازشناسد، و پاسخ داد که نخست باید دانست جامعه‌های انسانی چگونه کار می‌کنند؛ و این دانستن را دانشی جداگانه شمرد."
+    contributions:
+      - year: 1377
+        about: false
+        work: {en: "The Muqaddimah (\"Introduction\") to his history, the Kitab al-'Ibar", fa: "«مقدمه» بر کتاب تاریخش، «کتاب العبر»"}
+        text:
+          en: "The Muqaddimah is the introduction to his long history of the Arabs and Berbers. At its end he writes that he finished the first draft \"in a period of five months ending in the middle of the year 779\", which the translator gives as November 1377, and that he revised and corrected it afterwards."
+          fa: "«مقدمه» دیباچهٔ تاریخِ بلندِ او دربارهٔ عرب‌ها و بربرهاست. در پایانِ آن می‌نویسد که پیش‌نویسِ نخست را «در پنج ماه که به نیمهٔ سال ۷۷۹ پایان یافت» تمام کرد (مترجمِ انگلیسی آن را نوامبر ۱۳۷۷ میلادی می‌داند) و پس از آن کتاب را بازبینی و درست کرد."
+        wiki: [history]
+        step: null
+        src: [muq-concl, rep-khaldun]
+      - year: 1377
+        about: false
+        work: {en: "Why historians go wrong", fa: "چرا تاریخ‌نگاران خطا می‌کنند"}
+        text:
+          en: "He writes that a historian who trusts reports as they were handed down, without knowing \"the nature of civilization\" and without comparing old material with what can be seen now, \"often cannot avoid stumbling\". The Routledge encyclopedia lists the causes of error he names: taking sides, too much trust in one's sources, not understanding what was meant, the wish to please people of high rank, exaggeration, and, most of all, not knowing how societies change."
+          fa: "می‌نویسد تاریخ‌نگاری که خبرها را همان‌گونه که به او رسیده بپذیرد، بی آنکه «طبیعتِ عمران» را بشناسد و بی آنکه گزارش‌های کهن را با آنچه اکنون دیده می‌شود بسنجد، «اغلب از لغزش در امان نمی‌ماند». دانشنامهٔ راتلج علت‌های خطا را که او نام می‌برد چنین می‌شمارد: جانب‌داری، اعتمادِ بیش از اندازه به منبع، نفهمیدنِ مقصود، میل به خوشایندِ بلندپایگان، گزافه‌گویی، و از همه مهم‌تر، ندانستنِ اینکه جامعه‌ها چگونه دگرگون می‌شوند."
+        wiki: [history, critical-thinking, evidence]
+        step: null
+        src: [muq-intro, rep-khaldun]
+      - year: 1377
+        about: false
+        work: {en: "A science of human society ('ilm al-'umran)", fa: "دانشِ جامعهٔ انسانی (علم العمران)"}
+        text:
+          en: "He writes that his subject is \"in a way an independent science\" whose object is \"human civilization and social organization\", and calls the discussion \"something new, extraordinary, and highly useful\". Its use, for him, is as a yardstick: knowing what can and cannot happen in a society, a historian can tell which reports to accept. That it was new is his own claim. The Routledge encyclopedia agrees with it, and also reports a scholar (al-Azmeh) who holds that reading him in modern Western terms distorts him; its authors call that view an error."
+          fa: "می‌نویسد که موضوعِ کارش «به گونه‌ای دانشی مستقل» است که به «عمرانِ بشری و اجتماعِ انسانی» می‌پردازد، و این بحث را «تازه، شگفت و بسیار سودمند» می‌خواند. سودِ آن نزد او سنجه‌بودنش است: تاریخ‌نگاری که بداند در جامعه چه شدنی است و چه ناشدنی، می‌داند کدام خبر را بپذیرد. تازه‌بودنِ این دانش ادعای خودِ اوست. دانشنامهٔ راتلج با آن همراه است، و از پژوهشگری (العظمه) هم خبر می‌دهد که می‌گوید خواندنِ او با مفهوم‌های امروزیِ غربی اندیشه‌اش را کج نشان می‌دهد؛ نویسندگانِ دانشنامه این نظر را نادرست می‌دانند."
+        wiki: [sociology, social-sciences, history, epistemology]
+        step: null
+        src: [muq-prelim, muq-concl, rep-khaldun]
+        disputed: true
+      - year: 1377
+        about: false
+        work: {en: "Group solidarity ('asabiya) and the rise and fall of dynasties", fa: "عصبیت و برآمدن و فروافتادنِ دودمان‌ها"}
+        text:
+          en: "As the Routledge encyclopedia tells it, he saw history as a cycle. Nomads, bound by strong solidarity, conquer and found a dynasty; in the towns luxury weakens that solidarity; the rulers come to depend on paid soldiers and raise taxes, which discourages work and in the end brings in less; after about three generations, some 120 years, the dynasty falls. The encyclopedia adds that he explained peoples' characters by how they live (nomad life, town life, oppression), not by birth."
+          fa: "به روایتِ دانشنامهٔ راتلج، او تاریخ را چرخه‌ای می‌دید. بادیه‌نشینان که عصبیتِ نیرومند دارند پیروز می‌شوند و دودمانی بنیاد می‌نهند؛ در شهر، تجمل آن همبستگی را سست می‌کند؛ فرمانروایان به سپاهِ مزدور وابسته می‌شوند و مالیات را بالا می‌برند، که مردم را از کار دلسرد می‌کند و سرانجام درآمدِ کمتری می‌آورد؛ پس از حدود سه نسل، نزدیک به ۱۲۰ سال، دودمان فرو می‌افتد. دانشنامه می‌افزاید که او خوی و منشِ مردمان را با شیوهٔ زندگی‌شان (بادیه‌نشینی، شهرنشینی، ستم‌دیدگی) توضیح می‌داد، نه با تبار."
+        wiki: [sociology, political-science, economics]
+        step: null
+        src: [rep-khaldun]
+    sources: [rep-khaldun, muq-intro, muq-prelim, muq-concl]
+    not_known:
+      - {en: "When he revised the book, and how much: he says only that he did. All four contributions are placed at 1377, the year of the first draft.", fa: "اینکه کتاب را کی و چه اندازه بازبینی کرد: خودش فقط می‌گوید که چنین کرد. هر چهار مورد در سال ۱۳۷۷، سالِ پیش‌نویسِ نخست، جا گرفته‌اند."}
+      - {en: "The profile rests on one encyclopedia entry and on his own book in an English translation. Both were read as copies on a university teacher's website (muslimphilosophy.com), not on the publishers' sites; a person should check the quotations against the printed Rosenthal translation. The Arabic text was not read, so the Farsi wording of his terms is a draft from the English.", fa: "این صفحه بر یک مدخلِ دانشنامه و بر کتابِ خودِ او در ترجمهٔ انگلیسی تکیه دارد. هر دو از روی نسخه‌ای در وب‌سایتِ یک استادِ دانشگاه (muslimphilosophy.com) خوانده شد، نه از سایتِ ناشران؛ کسی باید نقل‌قول‌ها را با ترجمهٔ چاپیِ روزنتال بسنجد. متنِ عربی خوانده نشد؛ پس واژه‌های فارسیِ اصطلاح‌های او پیش‌نویسی از روی انگلیسی است."}
+    living: false
+    portrait: null
+
+  - id: sejong
+    name: {en: "Sejong the Great", fa: "سجونگ بزرگ"}
+    also: ["King Sejong", "Sejong of Joseon"]
+    year: 1443
+    born: {year: 1397, about: false, place: null, note: null}
+    died: {year: 1450, about: true, place: null, note: {en: "The source says his reign lasted until 1450. It does not give the year of his death in so many words.", fa: "منبع می‌گوید پادشاهیِ او تا ۱۴۵۰ ادامه داشت. سالِ مرگش را جداگانه نمی‌گوید."}}
+    places:
+      - {en: "The Choson (Joseon) kingdom, Korea", fa: "پادشاهیِ چوسون، کره"}
+    added:
+      en: "A king of Korea under whom an alphabet was made for the Korean language, simple enough for ordinary people to learn, at a time when writing meant Chinese characters that only a few could master."
+      fa: "پادشاهی در کره که در روزگارش الفبایی برای زبان کره‌ای ساخته شد، چنان ساده که مردمِ عادی بتوانند بیاموزند؛ در زمانی که نوشتن یعنی نویسه‌های چینی، که تنها اندکی از مردم بر آن چیره می‌شدند."
+    contributions:
+      - year: 1430
+        about: true
+        work: {en: "Books, instruments and support for scholars", fa: "کتاب، ابزار و پشتیبانی از دانشوران"}
+        text:
+          en: "The Asia Society's account says he saw books as a means of spreading education among his people and ordered works such as a handbook of better farming methods. He set up grants so that young scholars could give their time to study, had improvements made to movable metal type, and sponsored instruments such as the rain gauge, the sundial, the water clock and celestial globes."
+          fa: "به روایتِ انجمن آسیا (Asia Society)، او کتاب را راهی برای گستردنِ آموزش میانِ مردمش می‌دانست و نوشتنِ کتاب‌هایی مانندِ راهنمای شیوه‌های بهترِ کشاورزی را سفارش داد. کمک‌هزینه‌هایی برقرار کرد تا دانشورانِ جوان وقتشان را به آموختن بدهند، حروفِ فلزیِ متحرکِ چاپ را بهتر کرد، و از ساختِ ابزارهایی مانندِ باران‌سنج، ساعتِ آفتابی، ساعتِ آبی و کرهٔ آسمانی پشتیبانی کرد."
+        wiki: [education, astronomy]
+        step: null
+        src: [asia-sejong]
+      - year: 1443
+        about: true
+        work: {en: "Hangul, an alphabet for the Korean language", fa: "هانگول، الفبایی برای زبان کره‌ای"}
+        text:
+          en: "Koreans wrote with Chinese characters, which fitted the sounds of Korean badly and were too hard for any but a privileged few to master. The two sources differ on who did the work and when. The Asia Society says the king commissioned a group of scholars to devise a script for the sounds of Korean \"that could be easily learned by all people\", completed in 1443. The University of Hawaiʻi library says King Sejong created it, in 1444 (the twelfth lunar month of 1443)."
+          fa: "کره‌ای‌ها با نویسه‌های چینی می‌نوشتند، که با آواهای زبان کره‌ای خوب جور نبود و جز برای اندکی برخوردار، آموختنش بسیار دشوار بود. دو منبع دربارهٔ اینکه کار را چه کسی کرد و کی، یکسان نمی‌گویند. انجمن آسیا می‌گوید پادشاه گروهی از دانشوران را گماشت تا خطی برای آواهای کره‌ای بسازند «که همهٔ مردم بتوانند آسان بیاموزند» و کار در ۱۴۴۳ به پایان رسید. کتابخانهٔ دانشگاه هاوایی می‌گوید خودِ شاه سجونگ آن را ساخت، در ۱۴۴۴ (ماهِ دوازدهمِ قمریِ سال ۱۴۴۳)."
+        wiki: [linguistics, education, mother-tongue-education]
+        step: null
+        src: [asia-sejong, uhm-hangul]
+        disputed: true
+      - year: 1444
+        about: true
+        work: {en: "Putting the new script to use, against opposition", fa: "به‌کار‌بستنِ خطِ تازه، با وجودِ مخالفت"}
+        text:
+          en: "Many scholars and officials opposed the script: they argued it would harm education and government, which both depended on Chinese writing. The king had popular poems, religious verses and well-known proverbs put into it to encourage its use. The script is still used by Koreans today. UNESCO added the Hunminjeongeum manuscript (\"The Correct Sounds for the Instruction of the People\") to its Memory of the World register in 1997, and a UNESCO literacy prize set up in 1989, which gives special weight to literacy in the mother language, carries the king's name."
+          fa: "بسیاری از دانشوران و دیوانیان با این خط مخالف بودند: می‌گفتند به آموزش و ادارهٔ کشور، که هر دو بر نوشتارِ چینی تکیه داشت، زیان می‌زند. پادشاه دستور داد شعرهای مردم‌پسند، سروده‌های دینی و مثل‌های آشنا را به این خط برگردانند تا به‌کاربردنش رواج یابد. کره‌ای‌ها امروز هم همین خط را به کار می‌برند. یونسکو در ۱۹۹۷ دست‌نوشتهٔ «هون‌مین‌جونگ‌اوم» («آواهای درست برای آموزشِ مردم») را در فهرستِ «حافظهٔ جهانی» ثبت کرد، و یک جایزهٔ سوادآموزیِ یونسکو که در ۱۹۸۹ برپا شد و به سوادآموزی به زبان مادری توجهِ ویژه دارد، نامِ این پادشاه را بر خود دارد."
+        wiki: [mother-tongue-education, education, linguistics]
+        step: null
+        src: [asia-sejong, uhm-hangul, unesco-literacy]
+    sources: [asia-sejong, uhm-hangul, unesco-literacy]
+    not_known:
+      - {en: "How much of the script was the king's own work and how much his scholars': the two pages read differ, and neither is a work of history. The year the script was made public, the names of the scholars, and the dates of the books and instruments are not on the pages read; 1430 and 1444 only place those rows inside his reign.", fa: "اینکه چه اندازه از این خط کارِ خودِ شاه بود و چه اندازه کارِ دانشورانش: دو صفحهٔ خوانده‌شده یکسان نمی‌گویند و هیچ‌کدام اثری تاریخ‌پژوهانه نیست. سالِ اعلامِ همگانیِ خط، نامِ دانشوران، و تاریخِ کتاب‌ها و ابزارها در صفحه‌های خوانده‌شده نیست؛ سال‌های ۱۴۳۰ و ۱۴۴۴ فقط جای آن ردیف‌ها را در دورهٔ پادشاهیِ او نشان می‌دهند."}
+      - {en: "UNESCO's own register page for the manuscript did not answer the automated fetch on 2026-12-16, so the 1997 listing is reported from the university library's page. No Korean source and no historian's work was read.", fa: "صفحهٔ خودِ یونسکو برای این دست‌نوشته در ۲۰۲۶-۱۲-۱۶ به دریافتِ خودکار پاسخ نداد؛ پس ثبتِ سال ۱۹۹۷ از صفحهٔ کتابخانهٔ دانشگاه نقل شده است. هیچ منبعِ کره‌ای و هیچ اثرِ تاریخ‌پژوهانه‌ای خوانده نشد."}
+    living: false
+    portrait: null
+
   - id: galileo
     name: {en: "Galileo Galilei", fa: "گالیلئو گالیله"}
     also: []
@@ -814,6 +946,52 @@ people:
     sources: [rs-philtrans, rs-history]
     not_known:
       - {en: "Where he was born and died: not in the source read.", fa: "زادگاه و جای درگذشت: در منبعِ خوانده‌شده نیست."}
+    living: false
+    portrait: null
+
+  - id: seki-takakazu
+    name: {en: "Seki Takakazu", fa: "سِکی تاکاکازو"}
+    also: ["Takakazu Seki", "Seki Kōwa"]
+    year: 1683
+    born: {year: 1642, about: true, place: {en: "Fujioka, Kozuke (now Gunma), Japan", fa: "فوجی‌اوکا، کوزوکه (گونمای امروز)، ژاپن"}, note: {en: "MacTutor gives March 1642. One of the works it lists writes \"1642?\" in its title.", fa: "مک‌توتور مارس ۱۶۴۲ را می‌دهد. یکی از نوشته‌هایی که در فهرستِ منابعش آمده در عنوانِ خود «۱۶۴۲؟» نوشته است."}}
+    died: {year: 1708, about: false, place: {en: "Edo (now Tokyo), Japan", fa: "اِدو (توکیوی امروز)، ژاپن"}, note: null}
+    places:
+      - {en: "Edo (now Tokyo): examiner of accounts, later an officer in the Shogun's household", fa: "اِدو (توکیوی امروز): بازرسِ حساب‌ها و سپس صاحب‌منصبی در خانهٔ شوگون"}
+    added:
+      en: "A self-taught mathematician in Japan who worked with determinants and other methods at about the same time as, and apart from, mathematicians in Europe."
+      fa: "ریاضی‌دانی خودآموخته در ژاپن که کم‌وبیش هم‌زمان با ریاضی‌دانانِ اروپا و جدا از آنان، با دترمینان و روش‌های دیگر کار کرد."
+    contributions:
+      - year: 1674
+        about: false
+        work: {en: "Hatsubi Sampo", fa: "هاتسوبی سامپو"}
+        text:
+          en: "In this book he solved fifteen problems that had been set four years before. MacTutor says the work is remarkable for its careful analysis of the problems, and that this was one reason for his success as a teacher."
+          fa: "در این کتاب پانزده مسئله را حل کرد که چهار سال پیش‌تر طرح شده بود. مک‌توتور می‌گوید این اثر به سببِ تحلیلِ دقیقِ مسئله‌ها چشمگیر است و همین یکی از دلیل‌های کامیابیِ او در آموزگاری بود."
+        wiki: [mathematics]
+        step: null
+        src: [mt-seki]
+      - year: 1683
+        about: false
+        work: {en: "Determinants; magic squares", fa: "دترمینان؛ مربع‌های جادویی"}
+        text:
+          en: "MacTutor says he was the first person to study determinants, in 1683, and that Leibniz used them ten years later, independently, to solve sets of equations. In the same work he wrote on magic squares, the first treatment of the topic in Japan according to MacTutor, after studying a Chinese work. MacTutor also says he found the Bernoulli numbers before Jacob Bernoulli."
+          fa: "مک‌توتور می‌گوید او نخستین کسی بود که دترمینان را بررسی کرد، در ۱۶۸۳، و لایب‌نیتس ده سال بعد، مستقل از او، آن را برای حلِ دستگاهِ معادله‌ها به کار برد. در همان اثر دربارهٔ مربع‌های جادویی نوشت، که به گفتهٔ مک‌توتور نخستین پرداختن به این موضوع در ژاپن بود، پس از خواندنِ یک اثرِ چینی. مک‌توتور همچنین می‌گوید او عددهای برنولی را پیش از یاکوب برنولی یافت."
+        wiki: [mathematics]
+        step: null
+        src: [mt-seki]
+      - year: 1685
+        about: false
+        work: {en: "Solving equations by number", fa: "حلِ عددیِ معادله‌ها"}
+        text:
+          en: "In 1685 he solved a cubic equation by the method that, MacTutor says, Horner used a hundred years later. MacTutor also credits him with the method for solving equations now named after Newton and Raphson. It adds a warning: the mathematical schools of Japan kept their work secret, so it is hard to tell what exactly was his."
+          fa: "در ۱۶۸۵ یک معادلهٔ درجهٔ سه را با روشی حل کرد که به گفتهٔ مک‌توتور، هورنر صد سال بعد به کار برد. مک‌توتور روشِ حلِ معادله را که امروز به نام نیوتن و رافسون است نیز به او نسبت می‌دهد. و هشداری می‌افزاید: مکتب‌های ریاضیِ ژاپن کارشان را پنهان نگه می‌داشتند؛ پس دشوار است گفت دقیقاً چه چیزی از خودِ او بود."
+        wiki: [mathematics]
+        step: null
+        src: [mt-seki]
+    sources: [mt-seki]
+    not_known:
+      - {en: "Which results were his own and which his pupils': the source itself says secrecy makes this hard to determine. When and where he found the Bernoulli numbers is not dated on the page read.", fa: "اینکه کدام نتیجه از خودِ او بود و کدام از شاگردانش: خودِ منبع می‌گوید پنهان‌کاری دانستنِ این را دشوار می‌کند. زمان و جای یافتنِ عددهای برنولی در صفحهٔ خوانده‌شده تاریخ ندارد."}
+      - {en: "The whole profile rests on one short MacTutor page, last updated in February 1997. \"First to study determinants\" is that page's statement; no second source and no Japanese source was read.", fa: "همهٔ این صفحه بر یک صفحهٔ کوتاهِ مک‌توتور تکیه دارد که آخرین بار در فوریهٔ ۱۹۹۷ به‌روز شده است. «نخستین کسی که دترمینان را بررسی کرد» گفتهٔ همان صفحه است؛ منبعِ دوم و منبعِ ژاپنی خوانده نشد."}
     living: false
     portrait: null
 
@@ -1146,6 +1324,186 @@ people:
     living: false
     portrait: null
 
+  - id: carlos-chagas
+    name: {en: "Carlos Chagas", fa: "کارلوس شاگاس"}
+    also: ["Carlos Ribeiro Justiniano Chagas"]
+    year: 1909
+    born: {year: 1878, about: false, place: {en: "Oliveira, Minas Gerais, Brazil", fa: "اولیویرا، ایالت میناس ژرایس، برزیل"}, note: null}
+    died: {year: 1934, about: false, place: {en: "Rio de Janeiro, Brazil", fa: "ریو دو ژانیرو، برزیل"}, note: null}
+    places:
+      - {en: "The Oswaldo Cruz Institute (Manguinhos), Rio de Janeiro", fa: "مؤسسهٔ اسوالدو کروز (مانگینیوس)، ریو دو ژانیرو"}
+      - {en: "Lassance, Minas Gerais", fa: "لاسانس، میناس ژرایس"}
+    added:
+      en: "A doctor in Brazil who, while fighting malaria among railway workers, found a disease nobody had described, together with the parasite that causes it and the insect that carries it."
+      fa: "پزشکی در برزیل که هنگامِ مبارزه با مالاریا میانِ کارگرانِ راه‌آهن، بیماری‌ای یافت که کسی وصفش نکرده بود، همراه با انگلی که آن را پدید می‌آورد و حشره‌ای که آن را می‌بَرد."
+    contributions:
+      - year: 1905
+        about: false
+        work: {en: "A campaign against malaria in Itatinga, São Paulo", fa: "مبارزه با مالاریا در ایتاتینگا، سائوپائولو"}
+        text:
+          en: "Two years after finishing medical school he led a campaign against a malaria epidemic. A historian at Fiocruz, quoted by the magazine Pesquisa FAPESP, calls it the first anti-malaria campaign in Brazil based on the knowledge that mosquitoes carry the disease."
+          fa: "دو سال پس از پایانِ دانشکدهٔ پزشکی، مبارزه با یک همه‌گیریِ مالاریا را رهبری کرد. تاریخ‌پژوهی از فیوکروز، به نقلِ مجلهٔ «پسکیزا فاپسپ»، آن را نخستین مبارزه با مالاریا در برزیل می‌داند که بر این دانسته استوار بود که پشه بیماری را می‌بَرد."
+        wiki: [medicine, public-health]
+        step: null
+        src: [fiocruz-chagas, fapesp-chagas]
+      - year: 1909
+        about: false
+        work: {en: "American trypanosomiasis (now Chagas disease)", fa: "تریپانوزومیازِ آمریکایی (امروز: بیماریِ شاگاس)"}
+        text:
+          en: "Sent in 1907 to Lassance, a poor region, to stop malaria on a railway line, he lived and worked in a train wagon and also looked for other causes of illness. He opened the blood-sucking bugs that hide in the walls of mud houses and found a parasite in them. He sent bugs to Oswaldo Cruz, whose test on laboratory animals made one of them sick. Chagas then found the parasite in the blood of a sick two-year-old girl. His note of 14 April 1909 announced the disease, the parasite (which he named Trypanosoma cruzi after Cruz) and the insect that passes it on."
+          fa: "در ۱۹۰۷ به لاسانس، ناحیه‌ای تنگدست، فرستاده شد تا مالاریا را در مسیرِ یک خط آهن مهار کند. در واگنِ قطار زندگی و کار می‌کرد و در پیِ علت‌های دیگرِ بیماری هم بود. ساس‌های خون‌خواری را که در دیوارِ خانه‌های گِلی پنهان می‌شوند شکافت و در آن‌ها انگلی یافت. ساس‌ها را برای اسوالدو کروز فرستاد و آزمایشِ کروز روی جانورانِ آزمایشگاهی یکی از آن‌ها را بیمار کرد. سپس شاگاس انگل را در خونِ دخترکی دوسالهٔ بیمار یافت. یادداشتِ ۱۴ آوریل ۱۹۰۹ او بیماری، انگل (که به نام کروز، تریپانوزوما کروزی نامید) و حشرهٔ ناقل را اعلام کرد."
+        wiki: [medicine, biology, public-health]
+        step: null
+        src: [fapesp-chagas, fiocruz-chagas]
+      - year: 1919
+        about: false
+        work: {en: "The discovery doubted, and examined", fa: "تردید در کشف، و وارسیِ آن"}
+        text:
+          en: "In 1919 the researcher Henrique Aragão suggested the disease was less serious and less widespread than Chagas had said, with few proven patients. In 1922 a professor of hygiene told the National Academy of Medicine that nobody knew these sick people. Chagas asked the Academy to set up a committee to judge his studies, and in 1923 its opinion was in his favour."
+          fa: "در ۱۹۱۹ پژوهشگری به نام انریکه آراگائو گفت این بیماری به آن سختی و گستردگی که شاگاس گفته بود نیست و بیمارانِ اثبات‌شده اندک‌اند. در ۱۹۲۲ یک استادِ بهداشت در فرهنگستانِ ملیِ پزشکی گفت کسی این بیماران را نمی‌شناسد. شاگاس از فرهنگستان خواست هیئتی برای داوری دربارهٔ پژوهش‌هایش بگمارد، و در ۱۹۲۳ نظرِ هیئت به سودِ او بود."
+        wiki: [medicine, evidence]
+        step: null
+        src: [fapesp-chagas]
+        disputed: true
+      - year: 1920
+        about: true
+        work: {en: "Head of public health in Brazil", fa: "ریاستِ بهداشتِ همگانی در برزیل"}
+        text:
+          en: "Director of the Oswaldo Cruz Institute from 1917 until his death, he also led the new National Department of Public Health until 1926 (Fiocruz dates his term from 1919, the magazine from 1920). In that post, the magazine says, he prepared a health code, fought diseases of the countryside, and opened the first professional nursing school in Brazil."
+          fa: "از ۱۹۱۷ تا پایانِ زندگی مدیرِ مؤسسهٔ اسوالدو کروز بود و تا ۱۹۲۶ ادارهٔ تازهٔ ملیِ بهداشتِ همگانی را هم اداره کرد (فیوکروز آغازِ این دوره را ۱۹۱۹ می‌داند و مجله ۱۹۲۰). به گفتهٔ مجله، در این مقام آیین‌نامهٔ بهداشت را فراهم کرد، با بیماری‌های روستاها جنگید و نخستین آموزشگاهِ حرفه‌ایِ پرستاری در برزیل را گشود."
+        wiki: [public-health]
+        step: null
+        src: [fiocruz-chagas, fapesp-chagas]
+    sources: [fiocruz-chagas, fapesp-chagas]
+    not_known:
+      - {en: "Why he did not receive a Nobel Prize although he was formally nominated: the magazine says nobody knows, and reports one unproven explanation.", fa: "اینکه چرا با وجودِ نامزدیِ رسمی جایزهٔ نوبل نگرفت: مجله می‌گوید کسی نمی‌داند، و یک توضیحِ اثبات‌نشده را نقل می‌کند."}
+      - {en: "The magazine says the finding was \"the result of one person's work\", yet its own account gives Oswaldo Cruz the laboratory test. How the work was shared is not settled by the two pages read. Both come from Brazilian research institutions; one is the archive of his own institute. His 1909 note itself was not read.", fa: "مجله می‌گوید این یافته «حاصلِ کارِ یک نفر» بود، ولی در روایتِ خودش آزمایشِ آزمایشگاهی کارِ اسوالدو کروز است. دو صفحهٔ خوانده‌شده روشن نمی‌کنند کار چگونه تقسیم شده بود. هر دو از نهادهای پژوهشیِ برزیل‌اند؛ یکی بایگانیِ مؤسسهٔ خودِ اوست. خودِ یادداشتِ ۱۹۰۹ خوانده نشد."}
+    living: false
+    portrait: null
+
+  - id: srinivasa-ramanujan
+    name: {en: "Srinivasa Ramanujan", fa: "سرینیواسا رامانوجان"}
+    also: ["Ramanujan"]
+    year: 1913
+    born: {year: 1887, about: false, place: {en: "Erode, Tamil Nadu, India", fa: "اِرود، ایالت تامیل نادو، هند"}, note: null}
+    died: {year: 1920, about: false, place: {en: "Kumbakonam, Tamil Nadu, India", fa: "کومباکونام، ایالت تامیل نادو، هند"}, note: null}
+    places:
+      - {en: "Kumbakonam and Madras (now Chennai), India", fa: "کومباکونام و مَدرَس (چنای امروز)، هند"}
+      - {en: "Trinity College, Cambridge, England (1914 to 1919)", fa: "کالج ترینیتی، کمبریج، انگلستان (۱۹۱۴ تا ۱۹۱۹)"}
+    added:
+      en: "He taught himself mathematics from one old book, with no university, and found results in the theory of numbers that mathematicians went on studying long after his death."
+      fa: "ریاضیات را از روی یک کتابِ کهنه و بی دانشگاه نزدِ خود آموخت و در نظریهٔ اعداد به نتیجه‌هایی رسید که ریاضی‌دانان تا مدت‌ها پس از مرگش همچنان بررسی‌شان می‌کردند."
+    contributions:
+      - year: 1911
+        about: false
+        work: {en: "A paper on Bernoulli numbers in the Journal of the Indian Mathematical Society", fa: "مقاله‌ای دربارهٔ عددهای برنولی در مجلهٔ انجمنِ ریاضیِ هند"}
+        text:
+          en: "He had failed his college examination in every subject but mathematics, so he could not enter the University of Madras. He went on working alone, with little more to guide him than one book of formulas published in 1886. He began by setting and solving problems in the Society's journal; MacTutor says this paper gained him recognition."
+          fa: "در آزمونِ کالج در همهٔ درس‌ها جز ریاضی رد شده بود و از این رو نتوانست به دانشگاهِ مَدرَس راه یابد. تنها به کار ادامه داد و راهنمایش کمابیش فقط یک کتابِ فرمول بود که در ۱۸۸۶ چاپ شده بود. کار را با طرح و حلِ مسئله در مجلهٔ انجمن آغاز کرد؛ مک‌توتور می‌گوید این مقاله او را شناسانْد."
+        wiki: [mathematics]
+        step: null
+        src: [mt-ramanujan]
+      - year: 1913
+        about: false
+        work: {en: "The letter to G. H. Hardy", fa: "نامه به جی. اچ. هاردی"}
+        text:
+          en: "A clerk in the Madras port office, he wrote to the Cambridge mathematician Hardy in January 1913 with a long list of theorems without proofs: \"I have had no university education ... I am striking out a new path for myself.\" Two other mathematicians he had written to did not reply. Hardy answered in February that, to judge the work, \"it is essential that I should see proofs of some of your assertions\". MacTutor says the letters held many fascinating results, that some of his theorems on prime numbers were completely wrong, and that he had only a vague idea of what a mathematical proof is."
+          fa: "او که کارمندِ دفترِ بندرِ مَدرَس بود، در ژانویهٔ ۱۹۱۳ به هاردی، ریاضی‌دانِ کمبریج، نامه نوشت و فهرستی بلند از قضیه‌های بی‌اثبات فرستاد: «من آموزشِ دانشگاهی ندیده‌ام ... دارم راهی تازه برای خودم می‌گشایم.» دو ریاضی‌دانِ دیگر که برایشان نوشته بود پاسخ نداده بودند. هاردی در فوریه پاسخ داد که برای داوری دربارهٔ این کار «ضروری است اثباتِ برخی از ادعاهای شما را ببینم». مک‌توتور می‌گوید نامه‌ها نتیجه‌های شگفت‌انگیزِ بسیاری داشت، برخی قضیه‌های او دربارهٔ عددهای اول یکسره نادرست بود، و او از اینکه اثباتِ ریاضی چیست تنها تصوری مبهم داشت."
+        wiki: [mathematics, evidence]
+        step: null
+        src: [mt-ramanujan]
+      - year: 1916
+        about: false
+        work: {en: "Highly composite numbers; a Cambridge degree by research", fa: "عددهای بسیار مرکب؛ مدرکِ پژوهشیِ کمبریج"}
+        text:
+          en: "Hardy brought him to Trinity College, Cambridge, in 1914; the university let him enrol without the usual qualifications. In March 1916 he received a degree by research for a dissertation on highly composite numbers, made up of seven papers he had published in England."
+          fa: "هاردی در ۱۹۱۴ او را به کالج ترینیتیِ کمبریج آورد؛ دانشگاه پذیرفت که بی مدرک‌های معمول نام‌نویسی کند. در مارس ۱۹۱۶ برای رساله‌ای دربارهٔ عددهای بسیار مرکب، که از هفت مقالهٔ چاپ‌شده‌اش در انگلستان فراهم آمده بود، مدرکِ پژوهشی گرفت."
+        wiki: [mathematics]
+        step: null
+        src: [mt-ramanujan]
+      - year: 1918
+        about: true
+        work: {en: "The number of partitions of a whole number, with Hardy", fa: "شمارِ افرازهای یک عددِ درست، همراه هاردی"}
+        text:
+          en: "A partition is a way of writing a whole number as a sum. In a joint paper he and Hardy gave a formula for how many ways there are, and from tables of numbers he guessed remarkable properties, some proved by himself and others only after his death. In 1918 he was elected a Fellow of the Royal Society and of Trinity College. He left notebooks full of theorems; one mathematician alone, G. N. Watson, published nearly thirty papers inspired by his work."
+          fa: "افراز یعنی نوشتنِ یک عددِ درست به شکلِ جمعِ چند عدد. او و هاردی در مقاله‌ای مشترک فرمولی برای شمارِ این راه‌ها دادند، و او از روی جدول‌های عددی ویژگی‌های چشمگیری را حدس زد که برخی را خودش ثابت کرد و برخی تنها پس از مرگش ثابت شد. در ۱۹۱۸ به عضویتِ انجمنِ سلطنتی و کالج ترینیتی برگزیده شد. دفترهایی پر از قضیه به جا گذاشت؛ تنها یک ریاضی‌دان، جی. اِن. واتسون، نزدیک به سی مقاله با الهام از کارِ او منتشر کرد."
+        wiki: [mathematics]
+        step: null
+        src: [mt-ramanujan]
+    sources: [mt-ramanujan]
+    not_known:
+      - {en: "The year of the joint paper on partitions: the page read does not date it, so 1918, the year of his two fellowships, places it. The illness he died of is not settled on the page read, which quotes the doctors' changing opinions.", fa: "سالِ مقالهٔ مشترک دربارهٔ افرازها: صفحهٔ خوانده‌شده تاریخی برایش نمی‌دهد؛ پس سال ۱۹۱۸، سالِ دو عضویتِ او، جایش را نشان می‌دهد. بیماری‌ای که از آن درگذشت در صفحهٔ خوانده‌شده روشن نیست؛ آن صفحه نظرهای دگرگون‌شوندهٔ پزشکان را نقل می‌کند."}
+      - {en: "The profile rests on MacTutor alone. No source in an Indian language was read.", fa: "این صفحه تنها بر مک‌توتور تکیه دارد. هیچ منبعی به زبان‌های هند خوانده نشد."}
+    living: false
+    portrait: null
+
+  - id: john-dewey
+    name: {en: "John Dewey", fa: "جان دیویی"}
+    also: []
+    year: 1916
+    born: {year: 1859, about: false, place: {en: "Burlington, Vermont, USA", fa: "برلینگتون، ورمونت، آمریکا"}, note: null}
+    died: {year: 1952, about: false, place: {en: "New York City, USA", fa: "شهر نیویورک، آمریکا"}, note: null}
+    places:
+      - {en: "University of Michigan", fa: "دانشگاه میشیگان"}
+      - {en: "University of Chicago (until 1904)", fa: "دانشگاه شیکاگو (تا ۱۹۰۴)"}
+      - {en: "Columbia University, New York (1904 to 1930)", fa: "دانشگاه کلمبیا، نیویورک (۱۹۰۴ تا ۱۹۳۰)"}
+    added:
+      en: "A philosopher who held that thinking is a way of solving real problems, that schools should teach the habit of careful thought, and that democracy is a way of living together and not only a way of choosing rulers."
+      fa: "فیلسوفی که می‌گفت اندیشیدن راهی برای حلِ مسئله‌های واقعی است، مدرسه باید عادتِ اندیشهٔ سنجیده را بیاموزد، و دموکراسی شیوه‌ای از با هم زیستن است، نه فقط راهی برای برگزیدنِ فرمانروایان."
+    contributions:
+      - year: 1896
+        about: true
+        work: {en: "The Laboratory School, University of Chicago", fa: "«مدرسهٔ آزمایشگاهی» در دانشگاه شیکاگو"}
+        text:
+          en: "At Chicago he founded a school as a place to test theories of psychology and education in practice. The Stanford Encyclopedia says it also became a place of democratic expression for the local community. Alice Dewey, his wife, was its principal from 1896 to 1904; conflicts over the school led him to resign and move to Columbia University."
+          fa: "در شیکاگو مدرسه‌ای بنیاد نهاد تا نظریه‌های روان‌شناسی و آموزش در عمل آزموده شود. دانشنامهٔ استنفورد می‌گوید این مدرسه جایی برای بیانِ دموکراتیکِ مردمِ محل نیز شد. همسرش، آلیس دیویی، از ۱۸۹۶ تا ۱۹۰۴ مدیرِ آن بود؛ کشمکش بر سرِ مدرسه سبب شد دیویی کناره بگیرد و به دانشگاه کلمبیا برود."
+        wiki: [education, educational-sciences]
+        step: null
+        src: [sep-dewey, sep-dewey-political]
+      - year: 1910
+        about: false
+        work: {en: "How We Think: \"reflective thinking\"", fa: "«چگونه می‌اندیشیم»: «اندیشهٔ تأملی»"}
+        text:
+          en: "The Stanford Encyclopedia traces the use of \"critical thinking\" as a goal of education back to this book, where Dewey more often called it reflective thinking: \"active, persistent and careful consideration of any belief or supposed form of knowledge in the light of the grounds that support it, and the further conclusions to which it tends\". He saw the habit of such thought as a scientific attitude of mind. The same entry notes that he was not the first to want schools to form it: he quotes Francis Bacon, Locke and Mill at length."
+          fa: "دانشنامهٔ استنفورد به‌کاربردنِ «تفکر انتقادی» به‌عنوانِ هدفِ آموزش را تا این کتاب پی می‌گیرد؛ دیویی خود بیشتر آن را اندیشهٔ تأملی می‌نامید: «بررسیِ فعال، پیگیر و دقیقِ هر باور یا هر آنچه دانش پنداشته می‌شود، در پرتوِ دلیل‌هایی که پشتوانهٔ آن است و نتیجه‌هایی که به آن می‌انجامد». عادت به چنین اندیشه‌ای را نگرشِ علمیِ ذهن می‌دانست. همان مدخل یادآوری می‌کند که او نخستین کسی نبود که می‌خواست مدرسه این عادت را بپرورد: خودش از فرانسیس بیکن، لاک و میل به‌تفصیل نقل می‌کند."
+        wiki: [critical-thinking, education, epistemology]
+        step: null
+        src: [sep-critical-thinking, sep-dewey]
+      - year: 1916
+        about: false
+        work: {en: "Democracy and Education", fa: "«دموکراسی و آموزش‌وپرورش»"}
+        text:
+          en: "He called this the book in which his philosophy was for many years most fully set out. In it democracy is \"more than a form of government; it is primarily a mode of associated living, of conjoint communicated experience\". The Stanford Encyclopedia says this is far from seeing democracy as majority rule or as a procedure for choosing those who govern, and that for Dewey it reaches well beyond politics into other institutions of social life."
+          fa: "خودش این کتاب را اثری خواند که فلسفه‌اش سال‌ها در آن کامل‌تر از هر جای دیگر بیان شده بود. در این کتاب دموکراسی «بیش از شکلی از حکومت است؛ پیش از هر چیز شیوه‌ای از زندگیِ جمعی و تجربه‌ای مشترک و در میان‌نهاده است». دانشنامهٔ استنفورد می‌گوید این با دیدنِ دموکراسی به‌عنوانِ حکومتِ اکثریت یا روالی برای برگزیدنِ حاکمان فاصلهٔ بسیار دارد، و نزدِ دیویی دموکراسی از سیاست بسیار فراتر می‌رود و به نهادهای دیگرِ زندگیِ اجتماعی می‌رسد."
+        wiki: [democracy, education, civic-education, philosophy]
+        step: null
+        src: [sep-dewey, sep-dewey-political]
+      - year: 1927
+        about: false
+        work: {en: "The Public and Its Problems: the answer to Walter Lippmann", fa: "«همگان و مسئله‌هایش»: پاسخ به والتر لیپمن"}
+        text:
+          en: "Lippmann had argued, in Public Opinion (1922) and The Phantom Public (1925), that modern societies are too complex for more than a minimal democracy. The two agreed that political thinking had not caught up with the modern world. They disagreed on the remedy: the Stanford Encyclopedia describes Dewey's book as a defence of participatory democracy, and says he held wide democracy to be essential for social action and put little faith in experts."
+          fa: "لیپمن در «افکار عمومی» (۱۹۲۲) و «همگانِ خیالی» (۱۹۲۵) گفته بود جامعه‌های امروزی پیچیده‌تر از آن‌اند که بیش از دموکراسیِ حداقلی در آن‌ها ممکن باشد. هر دو پذیرفته بودند که اندیشهٔ سیاسی از جهانِ امروز عقب مانده است. اختلافشان بر سرِ چاره بود: دانشنامهٔ استنفورد کتابِ دیویی را دفاعی از دموکراسیِ مشارکتی وصف می‌کند و می‌گوید او دموکراسیِ گسترده را برای کنشِ اجتماعی ضروری می‌دانست و به کارشناسان چندان اعتماد نداشت."
+        wiki: [democracy, participation, deliberative-democracy, political-science]
+        step: null
+        src: [sep-dewey-political]
+        disputed: true
+      - year: 1938
+        about: false
+        work: {en: "Logic: The Theory of Inquiry", fa: "«منطق: نظریهٔ پژوهش»"}
+        text:
+          en: "Here he calls logic the \"inquiry into inquiry\": a study of how reasoning and learning really happen. Inquiry begins, for him, when our usual ways of doing things run into trouble. Science, medicine and engineering are its greatest successes, but they grow out of the same everyday problem-solving. What inquiry settles stays open to revision by later inquiry."
+          fa: "در این کتاب منطق را «پژوهش دربارهٔ پژوهش» می‌نامد: بررسیِ اینکه استدلال و یادگیری در عمل چگونه رخ می‌دهد. نزدِ او پژوهش آن‌گاه آغاز می‌شود که شیوه‌های همیشگیِ ما به مشکل برمی‌خورَد. علم، پزشکی و مهندسی بزرگ‌ترین کامیابی‌های آن‌اند، ولی از همان مسئله‌گشاییِ هرروزه برمی‌آیند. آنچه پژوهش روشن می‌کند، برای بازنگری در پژوهش‌های بعدی باز می‌ماند."
+        wiki: [logic, epistemology, philosophy-of-science, scientific-method]
+        step: null
+        src: [sep-dewey, sep-dewey-political]
+    sources: [sep-dewey, sep-dewey-political, sep-critical-thinking]
+    not_known:
+      - {en: "The year the Laboratory School opened: the entries read give 1896 as the year Alice Dewey became its principal, so 1896 places the row. Whether the school's methods worked better than others is not said in the entries read.", fa: "سالِ گشایشِ «مدرسهٔ آزمایشگاهی»: مدخل‌های خوانده‌شده سال ۱۸۹۶ را سالی می‌دهند که آلیس دیویی مدیرِ آن شد؛ پس همین سال جای این ردیف را نشان می‌دهد. اینکه روش‌های مدرسه بهتر از روش‌های دیگر جواب داد یا نه، در مدخل‌های خوانده‌شده نیامده است."}
+      - {en: "All three sources are entries of one encyclopedia, read in parts and not from end to end. Dewey's own books were not read; the quotations are as the entries give them. Lippmann's side of the argument is told here by an entry about Dewey.", fa: "هر سه منبع مدخل‌های یک دانشنامه‌اند که بخش‌بخش خوانده شد، نه از آغاز تا پایان. کتاب‌های خودِ دیویی خوانده نشد؛ نقل‌قول‌ها همان است که مدخل‌ها آورده‌اند. سخنِ لیپمن در این بحث را اینجا مدخلی روایت می‌کند که دربارهٔ دیویی است."}
+    living: false
+    portrait: null
+
   - id: walter-lippmann
     name: {en: "Walter Lippmann", fa: "والتر لیپمن"}
     also: []
@@ -1242,6 +1600,63 @@ people:
     living: false
     portrait: null
 
+  - id: c-v-raman
+    name: {en: "C. V. Raman", fa: "سی. وی. رامان"}
+    also: ["Chandrasekhara Venkata Raman", "Sir C. V. Raman"]
+    year: 1928
+    born: {year: 1888, about: false, place: {en: "Tiruchirappalli, India", fa: "تیروچیراپالی، هند"}, note: null}
+    died: {year: 1970, about: false, place: {en: "Bangalore, India", fa: "بنگلور، هند"}, note: null}
+    places:
+      - {en: "Presidency College, Madras (student)", fa: "کالج پرزیدنسی، مَدرَس (دانشجو)"}
+      - {en: "Indian Association for the Cultivation of Science and Calcutta University, Calcutta", fa: "انجمنِ هند برای پرورشِ علم و دانشگاه کلکته، کلکته"}
+      - {en: "Indian Institute of Science and the Raman Research Institute, Bangalore", fa: "مؤسسهٔ علومِ هند و مؤسسهٔ پژوهشیِ رامان، بنگلور"}
+    added:
+      en: "He found that when light is scattered by a material, a small part of it changes colour, and that the change tells what the material is made of. He did the work in India and built journals and institutes there."
+      fa: "دریافت که وقتی ماده‌ای نور را می‌پراکنَد، بخشِ کوچکی از نور رنگش عوض می‌شود و این دگرگونی نشان می‌دهد ماده از چه ساخته شده است. این کار را در هند کرد و همان‌جا مجله و مؤسسه بنیاد نهاد."
+    contributions:
+      - year: 1907
+        about: false
+        work: {en: "Research after office hours", fa: "پژوهش پس از ساعتِ اداری"}
+        text:
+          en: "A scientific career did not then seem to offer the best prospects, his Nobel biography says, so in 1907 he joined the Indian Finance Department. His duties took most of his time, yet he did experiments in the laboratory of the Indian Association for the Cultivation of Science in Calcutta. In 1917 he accepted a newly endowed chair of physics at Calcutta University."
+          fa: "زندگی‌نامهٔ نوبلِ او می‌گوید در آن روزگار کارِ علمی آینده‌ای روشن نشان نمی‌داد؛ پس در ۱۹۰۷ به ادارهٔ داراییِ هند پیوست. کارِ اداری بیشترِ وقتش را می‌گرفت، ولی در آزمایشگاهِ «انجمنِ هند برای پرورشِ علم» در کلکته آزمایش می‌کرد. در ۱۹۱۷ کرسیِ تازه‌بنیادِ فیزیک در دانشگاه کلکته را پذیرفت."
+        wiki: [physics]
+        step: null
+        src: [nobel-raman-bio]
+      - year: 1926
+        about: false
+        work: {en: "The Indian Journal of Physics", fa: "مجلهٔ فیزیکِ هند (Indian Journal of Physics)"}
+        text:
+          en: "He founded this journal in 1926 and edited it; two years later he published his main discovery in it. He also sponsored the founding of the Indian Academy of Sciences and started its Proceedings, where much of his later work appeared."
+          fa: "این مجله را در ۱۹۲۶ بنیاد نهاد و سردبیرش بود؛ دو سال بعد کشفِ اصلی‌اش را در همان چاپ کرد. از بنیاد‌گذاریِ فرهنگستانِ علومِ هند نیز پشتیبانی کرد و نشریهٔ آن را به راه انداخت، که بسیاری از کارهای بعدی‌اش در آن چاپ شد."
+        wiki: [physics, science-communication]
+        step: null
+        src: [nobel-raman-bio]
+      - year: 1928
+        about: false
+        work: {en: "The Raman effect; the Nobel Prize in Physics 1930", fa: "اثرِ رامان؛ جایزهٔ نوبل فیزیک ۱۹۳۰"}
+        text:
+          en: "A series of studies with his collaborators, begun with a 1922 work on how molecules scatter light, led on 28 February 1928 to the discovery: a small part of the scattered light takes on other wavelengths than the light that went in, because some of the light's energy passes to the molecule. The Nobel Foundation says the effect is used to analyse different types of material. The 1930 prize was his alone, \"for his work on the scattering of light and for the discovery of the effect named after him\"."
+          fa: "رشته‌ای از پژوهش‌ها با همکارانش، که با کاری در ۱۹۲۲ دربارهٔ پراکندگیِ نور از مولکول‌ها آغاز شده بود، در ۲۸ فوریهٔ ۱۹۲۸ به این کشف رسید: بخشِ کوچکی از نورِ پراکنده طولِ موجی جز طولِ موجِ نورِ تابیده پیدا می‌کند، چون بخشی از انرژیِ نور به مولکول می‌رسد. بنیاد نوبل می‌گوید از این اثر برای شناختنِ جنسِ مواد بهره می‌برند. جایزهٔ ۱۹۳۰ تنها به او داده شد، «برای کارش دربارهٔ پراکندگیِ نور و برای کشفِ اثری که به نام اوست»."
+        wiki: [physics, chemistry]
+        step: null
+        src: [nobel-raman-facts, nobel-raman-bio]
+      - year: 1948
+        about: false
+        work: {en: "The Raman Research Institute, Bangalore", fa: "مؤسسهٔ پژوهشیِ رامان، بنگلور"}
+        text:
+          en: "A professor at the Indian Institute of Science from 1933 to 1948, he then became the director of a research institute that, in the words of his Nobel biography, was \"established and endowed by himself\". There he studied crystals, diamond and the colours of minerals and pearls."
+          fa: "از ۱۹۳۳ تا ۱۹۴۸ استادِ مؤسسهٔ علومِ هند بود و سپس مدیرِ مؤسسه‌ای پژوهشی شد که به گفتهٔ زندگی‌نامهٔ نوبلِ او «خود بنیاد نهاده و هزینه‌اش را خود فراهم کرده بود». در آنجا بلورها، الماس و رنگ‌های کانی‌ها و مروارید را بررسی کرد."
+        wiki: [physics]
+        step: null
+        src: [nobel-raman-bio]
+    sources: [nobel-raman-facts, nobel-raman-bio]
+    not_known:
+      - {en: "Who his collaborators were and what each did: the pages read say only \"his collaborators\". Whether others found the same effect at the same time is not on the pages read.", fa: "اینکه همکارانش چه کسانی بودند و هر یک چه کرد: صفحه‌های خوانده‌شده فقط می‌گویند «همکارانش». اینکه آیا دیگران هم در همان زمان به همین اثر رسیدند، در صفحه‌های خوانده‌شده نیامده است."}
+      - {en: "Both sources are pages of the Nobel Foundation; the biography was written in his lifetime. MacTutor has no page for him at the address tried. No independent biography and no source in an Indian language was read.", fa: "هر دو منبع صفحه‌های بنیاد نوبل‌اند؛ زندگی‌نامه در زمانِ حیاتِ او نوشته شده است. مک‌توتور در نشانی‌ای که آزموده شد صفحه‌ای برای او ندارد. زندگی‌نامهٔ مستقل و منبعی به زبان‌های هند خوانده نشد."}
+    living: false
+    portrait: null
+
   - id: popper
     name: {en: "Karl Popper", fa: "کارل پوپر"}
     also: []
@@ -1313,6 +1728,53 @@ people:
     sources: [bitss-merton, nstmf-merton, upenn-merton]
     not_known:
       - {en: "The year he coined \"self-fulfilling prophecy\" and the year of the medal: not on the pages read; 1948 only places this in his working life. His places of birth and death. Columbia's own pages refused the automated fetch.", fa: "سال ساختن اصطلاح «پیش‌گویی خودکامبخش» و سال نشان: در صفحه‌های خوانده‌شده نیست؛ ۱۹۴۸ فقط جای آن را در دوران کاری او نشان می‌دهد. زادگاه و جای درگذشت. صفحه‌های خودِ دانشگاه کلمبیا به خواندنِ خودکار پاسخ ندادند."}
+    living: false
+    portrait: null
+
+  - id: bernardo-houssay
+    name: {en: "Bernardo Houssay", fa: "برناردو اوسای"}
+    also: ["Bernardo Alberto Houssay"]
+    year: 1947
+    born: {year: 1887, about: false, place: {en: "Buenos Aires, Argentina", fa: "بوئنوس آیرس، آرژانتین"}, note: null}
+    died: {year: 1971, about: false, place: {en: "Buenos Aires, Argentina", fa: "بوئنوس آیرس، آرژانتین"}, note: null}
+    places:
+      - {en: "University of Buenos Aires: the Institute of Physiology", fa: "دانشگاه بوئنوس آیرس: مؤسسهٔ فیزیولوژی"}
+      - {en: "Institute for Biology and Experimental Medicine, Buenos Aires", fa: "مؤسسهٔ زیست‌شناسی و پزشکیِ تجربی، بوئنوس آیرس"}
+    added:
+      en: "A physiologist in Argentina who showed that a gland in the brain helps control how the body uses sugar, and who kept his research going after a government dismissed him for speaking up for democracy."
+      fa: "فیزیولوژیستی در آرژانتین که نشان داد غده‌ای در مغز در تنظیمِ مصرفِ قند در بدن نقش دارد، و پس از آنکه دولتی او را به سببِ دفاع از دموکراسی برکنار کرد، پژوهشش را ادامه داد."
+    contributions:
+      - year: 1919
+        about: false
+        work: {en: "The Institute of Physiology, University of Buenos Aires", fa: "مؤسسهٔ فیزیولوژیِ دانشگاه بوئنوس آیرس"}
+        text:
+          en: "He became professor of physiology at the medical school in 1919 and organised its Institute of Physiology, which his Nobel biography calls a centre with an international reputation. He led it until 1943. The same biography says he worked to advance university and medical education and scientific research in Argentina."
+          fa: "در ۱۹۱۹ استادِ فیزیولوژی در دانشکدهٔ پزشکی شد و مؤسسهٔ فیزیولوژیِ آن را سازمان داد؛ زندگی‌نامهٔ نوبلِ او آن را مرکزی با آوازهٔ جهانی می‌خواند. تا ۱۹۴۳ آن را اداره کرد. همان زندگی‌نامه می‌گوید او برای پیشبردِ آموزشِ دانشگاهی و پزشکی و پژوهشِ علمی در آرژانتین کوشید."
+        wiki: [medicine, education]
+        step: null
+        src: [nobel-houssay-bio]
+      - year: 1943
+        about: false
+        work: {en: "Dismissed for speaking for democracy; an institute outside the university", fa: "برکناری به سببِ دفاع از دموکراسی؛ مؤسسه‌ای بیرون از دانشگاه"}
+        text:
+          en: "In 1943, his Nobel biography says, the government then in power took his post from him \"as a result of his voicing his opinion that there should be effective democracy in the country\". He had invitations from abroad but stayed, and went on working in a new institute that he organised with money from the Sauberan Foundation and other bodies. A later government gave him back his university post in 1955."
+          fa: "زندگی‌نامهٔ نوبلِ او می‌گوید در ۱۹۴۳ دولتِ وقت مقامش را از او گرفت، «در پیِ آنکه نظرش را گفته بود که باید در کشور دموکراسیِ واقعی برقرار باشد». از خارج دعوت‌نامه داشت، ولی ماند و در مؤسسه‌ای تازه که با پولِ بنیادِ سوبران و نهادهای دیگر سازمان داد به کار ادامه داد. دولتی دیگر در ۱۹۵۵ او را به مقامِ دانشگاهی‌اش بازگرداند."
+        wiki: [democracy, authoritarianism]
+        step: null
+        src: [nobel-houssay-bio]
+      - year: 1947
+        about: false
+        work: {en: "The pituitary gland and sugar; the Nobel Prize in Physiology or Medicine, shared", fa: "غدهٔ هیپوفیز و قند؛ جایزهٔ نوبل فیزیولوژی یا پزشکی، مشترک"}
+        text:
+          en: "The body needs the hormone insulin to use sugar. Houssay studied the pituitary gland from 1907 on. In experiments on dogs and toads, the Nobel Foundation says, dogs from which parts of the gland had been removed became very sensitive to small doses of insulin: a sign that the front part of the gland makes a hormone that works against insulin and balances it. He received half of the 1947 prize, \"for his discovery of the part played by the hormone of the anterior pituitary lobe in the metabolism of sugar\"."
+          fa: "بدن برای مصرفِ قند به هورمونِ انسولین نیاز دارد. اوسای از ۱۹۰۷ غدهٔ هیپوفیز را بررسی می‌کرد. بنیاد نوبل می‌گوید در آزمایش روی سگ و وزغ، سگ‌هایی که بخش‌هایی از این غده را از آن‌ها برداشته بودند به مقدارِ اندکِ انسولین بسیار حساس شدند: نشانهٔ آنکه بخشِ پیشینِ غده هورمونی می‌سازد که در برابرِ انسولین کار می‌کند و آن را متعادل نگه می‌دارد. نیمی از جایزهٔ ۱۹۴۷ به او رسید، «برای کشفِ نقشِ هورمونِ بخشِ پیشینِ هیپوفیز در سوخت‌وسازِ قند»."
+        wiki: [medicine, biology]
+        step: null
+        src: [nobel-houssay-facts, nobel-houssay-bio]
+    sources: [nobel-houssay-facts, nobel-houssay-bio]
+    not_known:
+      - {en: "The years of the experiments: the Nobel Foundation's short page says \"the early 1940s\", while its biography describes a lifelong study that began in 1907; 1947, the year of the prize, places him on the list. What exactly he said in 1943, and to whom, is not on the pages read.", fa: "سال‌های آزمایش‌ها: صفحهٔ کوتاهِ بنیاد نوبل می‌گوید «آغازِ دههٔ ۱۹۴۰»، ولی زندگی‌نامه از پژوهشی یک‌عمره می‌گوید که از ۱۹۰۷ آغاز شد؛ سال ۱۹۴۷، سالِ جایزه، جای او را در فهرست نشان می‌دهد. اینکه در ۱۹۴۳ دقیقاً چه گفت و به چه کسی، در صفحه‌های خوانده‌شده نیست."}
+      - {en: "Both sources are pages of the Nobel Foundation; the biography was written in his lifetime. No Argentine source and no independent biography was read.", fa: "هر دو منبع صفحه‌های بنیاد نوبل‌اند؛ زندگی‌نامه در زمانِ حیاتِ او نوشته شده است. منبعِ آرژانتینی و زندگی‌نامهٔ مستقل خوانده نشد."}
     living: false
     portrait: null
 
@@ -1432,6 +1894,174 @@ people:
     living: false
     portrait: null
 
+  - id: paulo-freire
+    name: {en: "Paulo Freire", fa: "پائولو فریره"}
+    also: ["Paulo Reglus Neves Freire"]
+    year: 1968
+    born: {year: 1921, about: false, place: {en: "Recife, Brazil", fa: "رسیفه، برزیل"}, note: null}
+    died: {year: 1997, about: false, place: null, note: null}
+    places:
+      - {en: "Recife, Brazil", fa: "رسیفه، برزیل"}
+      - {en: "Exile, 1964 to 1980: Bolivia, Chile, Harvard University (USA), Geneva (Switzerland)", fa: "تبعید، ۱۹۶۴ تا ۱۹۸۰: بولیوی، شیلی، دانشگاه هاروارد (آمریکا)، ژنو (سوئیس)"}
+      - {en: "São Paulo, Brazil", fa: "سائوپائولو، برزیل"}
+    added:
+      en: "A teacher of adults in Brazil who held that learning to read should also mean learning to question one's own situation, and that a teacher who only pours facts into silent students teaches them to obey."
+      fa: "آموزگارِ بزرگسالان در برزیل که می‌گفت خواندن‌آموختن باید پرسیدن از وضعِ خود را هم بیاموزد، و آموزگاری که فقط دانسته‌ها را در شاگردانِ خاموش می‌ریزد به آنان فرمان‌بری می‌آموزد."
+    contributions:
+      - year: 1963
+        about: false
+        work: {en: "Cultural circles: teaching adults to read", fa: "حلقه‌های فرهنگی: خواندن‌آموزی به بزرگسالان"}
+        text:
+          en: "In Brazil then, only people who could read could vote for president. Freire called his classes \"cultural circles\", the teachers \"coordinators\" and the learners \"participants\". In place of lectures and school primers there was dialogue, starting from words of the learners' own lives, such as tijolo (brick), broken into syllables to build new words. From June 1963 to March 1964 he and his team trained people to lead such circles; the plan was more than 20,000 circles and five million adult learners in two years."
+          fa: "در برزیلِ آن روز فقط کسانی که خواندن می‌دانستند می‌توانستند به رئیس‌جمهور رأی بدهند. فریره کلاس‌هایش را «حلقهٔ فرهنگی» نامید، آموزگاران را «هماهنگ‌کننده» و نوآموزان را «شرکت‌کننده». به جای سخنرانی و کتابِ الفبای مدرسه گفت‌وگو بود، با آغاز از واژه‌های زندگیِ خودِ نوآموزان، مانندِ tijolo (آجر) که به هجاها شکسته می‌شد تا واژه‌های تازه ساخته شود. از ژوئن ۱۹۶۳ تا مارس ۱۹۶۴ او و گروهش کسانی را برای گرداندنِ این حلقه‌ها آموزش دادند؛ برنامه بیش از ۲۰٬۰۰۰ حلقه و پنج میلیون نوآموزِ بزرگسال در دو سال بود."
+        wiki: [education, democracy, civic-education]
+        step: null
+        src: [iep-freire]
+      - year: 1964
+        about: false
+        work: {en: "Jail and sixteen years of exile", fa: "زندان و شانزده سال تبعید"}
+        text:
+          en: "After the military coup of 1 April 1964 he lost his post and his teaching materials were seized. The new government judged the literacy project subversive and stopped its money. He was questioned, accused of being a communist and held for 75 days in jail, where he began his first book, Education as the Practice of Freedom (published 1967). He lived outside Brazil until 1980 and went on with literacy work among farmers in Chile."
+          fa: "پس از کودتای نظامیِ ۱ آوریل ۱۹۶۴ مقامش را از دست داد و ابزارهای آموزشی‌اش را ضبط کردند. حکومتِ تازه طرحِ سوادآموزی را براندازانه دانست و پولش را قطع کرد. او را بازجویی کردند، به کمونیست‌بودن متهم کردند و ۷۵ روز در زندان نگه داشتند؛ همان‌جا نوشتنِ نخستین کتابش، «آموزش به‌مثابهٔ تمرینِ آزادی» (چاپ ۱۹۶۷)، را آغاز کرد. تا ۱۹۸۰ بیرون از برزیل زیست و کارِ سوادآموزی را میانِ کشاورزانِ شیلی ادامه داد."
+        wiki: [authoritarianism, education]
+        step: null
+        src: [iep-freire]
+      - year: 1968
+        about: false
+        work: {en: "Pedagogy of the Oppressed", fa: "«آموزشِ ستمدیدگان»"}
+        text:
+          en: "The book came out first in Spanish in 1968; in Brazil it had to wait until 1975. Freire criticises what he calls the \"banking\" method, in which teachers see themselves as the only ones who know and their students as empty containers for deposits. Against it he sets problem-posing education, built on dialogue and on a teacher who admits she can be wrong. Its aim is conscientização: more than a skill, it is becoming aware that one is a person who can act on one's own situation."
+          fa: "کتاب نخست در ۱۹۶۸ به اسپانیایی درآمد؛ در برزیل تا ۱۹۷۵ چاپ نشد. فریره از روشی انتقاد می‌کند که آن را روشِ «بانکی» می‌نامد: آموزگار خود را تنها داننده می‌بیند و شاگردان را ظرف‌هایی تهی که باید در آن‌ها سپرده گذاشت. در برابرِ آن، آموزشِ «مسئله‌طرح‌کن» را می‌گذارد که بر گفت‌وگو استوار است و بر آموزگاری که می‌پذیرد خودش هم ممکن است خطا کند. هدفِ آن «آگاه‌سازی» (conscientização) است: چیزی بیش از یک مهارت؛ آگاه‌شدن از اینکه آدمی کسی است که می‌تواند بر وضعِ خود اثر بگذارد."
+        wiki: [education, critical-thinking, educational-sciences, democracy]
+        step: null
+        src: [iep-freire]
+      - year: 1989
+        about: false
+        work: {en: "Secretary of Education of the city of São Paulo", fa: "دبیرِ آموزش‌وپرورشِ شهرِ سائوپائولو"}
+        text:
+          en: "Back in Brazil, he ran the schools of São Paulo from 1989 to May 1991: 654 schools with 720,000 students. The encyclopedia says he worked on the school buildings and the curriculum, and so that children would not be shut out for speaking a non-standard Portuguese."
+          fa: "پس از بازگشت به برزیل، از ۱۹۸۹ تا مهٔ ۱۹۹۱ مدرسه‌های سائوپائولو را اداره کرد: ۶۵۴ مدرسه با ۷۲۰٬۰۰۰ دانش‌آموز. دانشنامه می‌گوید او به ساختمانِ مدرسه‌ها و برنامهٔ درسی پرداخت و کوشید کودکان به سببِ حرف‌زدن به پرتغالیِ غیرمعیار کنار گذاشته نشوند."
+        wiki: [education, mother-tongue-education]
+        step: null
+        src: [iep-freire]
+    sources: [iep-freire]
+    not_known:
+      - {en: "How many people learned to read in his circles, and whether his method teaches reading better than others: the entry read gives the plan, not measured results. What critics of his books say is hardly reported there: the entry is written with sympathy for him.", fa: "اینکه در حلقه‌های او چند نفر خواندن آموختند و آیا روشش بهتر از روش‌های دیگر خواندن می‌آموزد: مدخلِ خوانده‌شده برنامه را می‌دهد، نه نتیجهٔ سنجیده. آنچه منتقدانِ کتاب‌هایش می‌گویند در آن مدخل کم آمده است: مدخل با همدلی با او نوشته شده."}
+      - {en: "The profile rests on one entry of the Internet Encyclopedia of Philosophy, read in parts. The Stanford Encyclopedia has no entry at the address tried. His own books and Brazilian sources were not read. Where he died is not in the parts read.", fa: "این صفحه بر یک مدخلِ «دانشنامهٔ اینترنتیِ فلسفه» تکیه دارد که بخش‌بخش خوانده شد. دانشنامهٔ استنفورد در نشانی‌ای که آزموده شد مدخلی ندارد. کتاب‌های خودِ او و منابعِ برزیلی خوانده نشد. جای درگذشتش در بخش‌های خوانده‌شده نیست."}
+    living: false
+    portrait: null
+
+  - id: tu-youyou
+    name: {en: "Tu Youyou", fa: "تو یویو"}
+    also: ["屠呦呦"]
+    year: 1972
+    born: {year: null, about: false, place: null, note: null}
+    died: null
+    places:
+      - {en: "China Academy of Chinese Medical Sciences (formerly the Academy of Traditional Chinese Medicine), Beijing, since 1965", fa: "فرهنگستانِ علومِ پزشکیِ چینی (پیش‌تر: فرهنگستانِ طبِ سنتیِ چین)، پکن، از ۱۹۶۵"}
+    added:
+      en: "A scientist in China, trained in pharmacy, whose team searched old medical recipes one by one, tested them, and drew from the plant sweet wormwood a substance, artemisinin, that kills the malaria parasite."
+      fa: "دانشمندی در چین، درس‌خواندهٔ داروسازی، که گروهش نسخه‌های کهنِ پزشکی را یک‌به‌یک گشت و آزمود و از گیاهِ درمنه (Artemisia annua) ماده‌ای به نام آرتمیزینین بیرون کشید که انگلِ مالاریا را می‌کُشد."
+    contributions:
+      - year: 1969
+        about: false
+        work: {en: "A collection of 640 recipes against malaria", fa: "مجموعه‌ای از ۶۴۰ نسخه برای مالاریا"}
+        text:
+          en: "Malaria parasites had become resistant to the usual drugs, and a national office in China, called 523, coordinated the search for new ones. By her own account she was appointed to lead a group to look among traditional Chinese medicines. In three months she gathered over two thousand recipes, some of them from practitioners of Chinese medicine, summed up 640 of them in a booklet, and in April 1969 had copies sent to the other research groups."
+          fa: "انگل‌های مالاریا به داروهای رایج مقاوم شده بودند و در چین دفتری ملی به نام ۵۲۳ جست‌وجوی داروهای تازه را هماهنگ می‌کرد. به روایتِ خودش، او را به سرپرستیِ گروهی گماشتند تا در میانِ داروهای سنتیِ چینی بگردد. در سه ماه بیش از دو هزار نسخه گرد آورد، برخی از درمانگرانِ طبِ چینی، ۶۴۰ تا را در دفترچه‌ای خلاصه کرد و در آوریل ۱۹۶۹ نسخه‌هایی از آن را برای گروه‌های پژوهشیِ دیگر فرستاد."
+        wiki: [medicine, public-health]
+        step: null
+        src: [nobel-tu-bio]
+      - year: 1971
+        about: false
+        work: {en: "A clue in an old handbook: extract it cold", fa: "سرنخی در یک دست‌نامهٔ کهن: سرد عصاره بگیر"}
+        text:
+          en: "Extracts of sweet wormwood (qinghao) worked in some tests and not in others. She went back to an old handbook by Ge Hong, which says to soak the herb in water and wring out the juice, not to boil it as was usual. That gave her the idea that heat might destroy the active part. With extraction at lower temperature, she writes, sample number 191 stopped the parasites completely in rodents with malaria on 4 October 1971."
+          fa: "عصاره‌های درمنه (چینگ‌هائو) در برخی آزمایش‌ها اثر می‌کرد و در برخی نه. او به دست‌نامه‌ای کهن از گِه هونگ بازگشت که می‌گوید گیاه را در آب بخیسانید و آبش را بفشارید، نه آنکه مانندِ معمول بجوشانید. از اینجا به این فکر افتاد که شاید گرما مادهٔ مؤثر را از میان می‌بَرد. می‌نویسد که با عصاره‌گیری در دمای پایین‌تر، نمونهٔ شمارهٔ ۱۹۱ در ۴ اکتبر ۱۹۷۱ انگل‌ها را در جوندگانِ مبتلا به مالاریا یکسره مهار کرد."
+        wiki: [medicine, chemistry, hypothesis]
+        step: null
+        src: [nobel-tu-bio, nobel-tu-press]
+      - year: 1972
+        about: false
+        work: {en: "Artemisinin: report, first trial in patients, the pure substance", fa: "آرتمیزینین: گزارش، نخستین آزمایش روی بیماران، مادهٔ خالص"}
+        text:
+          en: "She reported the findings to a national meeting of the project in March 1972. Because the animal safety tests disagreed and the malaria season was short, she and two members of the team took the extract themselves under watch in hospital in July 1972; no side effect was seen. The first trial in patients followed, and in November 1972 the team isolated the crystal later named artemisinin. All this is from her own account on the Nobel Foundation's site."
+          fa: "در مارس ۱۹۷۲ یافته‌ها را به نشستِ ملیِ طرح گزارش داد. چون آزمایش‌های ایمنی روی جانوران هم‌خوان نبود و فصلِ مالاریا کوتاه بود، او و دو عضوِ گروه در ژوئیهٔ ۱۹۷۲ خودشان، زیرِ نظر در بیمارستان، عصاره را خوردند؛ عارضه‌ای دیده نشد. سپس نخستین آزمایش روی بیماران انجام شد و در نوامبر ۱۹۷۲ گروه بلوری را جدا کرد که بعدها آرتمیزینین نام گرفت. همهٔ این‌ها از روایتِ خودِ او در سایتِ بنیاد نوبل است."
+        wiki: [medicine, chemistry, research-ethics]
+        step: null
+        src: [nobel-tu-bio]
+      - year: 2015
+        about: false
+        work: {en: "The Nobel Prize in Physiology or Medicine, shared", fa: "جایزهٔ نوبل فیزیولوژی یا پزشکی، مشترک"}
+        text:
+          en: "She received half of the 2015 prize, \"for her discoveries concerning a novel therapy against Malaria\". The Nobel Assembly's press release says she was the first to show that the substance was highly effective against the parasite in infected animals and in humans, and that artemisinin, used together with other drugs, is estimated to lower deaths from malaria by more than 20 per cent overall and by more than 30 per cent in children."
+          fa: "نیمی از جایزهٔ ۲۰۱۵ به او رسید، «برای کشف‌هایش دربارهٔ درمانی نو برای مالاریا». بیانیهٔ مجمعِ نوبل می‌گوید او نخستین کسی بود که نشان داد این ماده در جانورانِ آلوده و در انسان بر انگل بسیار کارگر است، و برآورد می‌شود که آرتمیزینین، در کنارِ داروهای دیگر، مرگ از مالاریا را در کل بیش از ۲۰ درصد و در کودکان بیش از ۳۰ درصد کم می‌کند."
+        wiki: [medicine, public-health]
+        step: null
+        src: [nobel-tu-facts, nobel-tu-press]
+    sources: [nobel-tu-facts, nobel-tu-press, nobel-tu-bio]
+    not_known:
+      - {en: "How the credit should be shared among the many groups of the national project: the pages read are the Nobel Foundation's and her own account, which speaks of \"we\" and \"the team\". No account by other members of the project and no Chinese source was read.", fa: "اینکه سهمِ گروه‌های پرشمارِ آن طرحِ ملی چگونه باید تقسیم شود: صفحه‌های خوانده‌شده از بنیاد نوبل و روایتِ خودِ اوست، که از «ما» و «گروه» می‌گوید. روایتِ اعضای دیگرِ طرح و منبعِ چینی خوانده نشد."}
+      - {en: "She is taken to be living: the Nobel Foundation's page, read on 2026-12-16, gives no date of death. So only her professional work is here, and no birth year. The sources are the pages of the prize-giving body, not of her own academy, whose site was not read.", fa: "او زنده شمرده شده است: صفحهٔ بنیاد نوبل، که در ۲۰۲۶-۱۲-۱۶ خوانده شد، تاریخِ درگذشتی نمی‌دهد. پس اینجا فقط کارِ حرفه‌ایِ او آمده است، بی سالِ تولد. منابع صفحه‌های نهادِ جایزه‌دهنده‌اند، نه فرهنگستانِ خودِ او، که سایتش خوانده نشد."}
+    living: true
+    portrait: null
+
+  - id: wangari-maathai
+    name: {en: "Wangari Maathai", fa: "وانگاری ماتای"}
+    also: ["Wangari Muta Maathai"]
+    year: 1977
+    born: {year: 1940, about: false, place: {en: "Nyeri, Kenya", fa: "نیِری، کنیا"}, note: null}
+    died: {year: 2011, about: false, place: {en: "Nairobi, Kenya", fa: "نایروبی، کنیا"}, note: null}
+    places:
+      - {en: "Mount St. Scholastica College, Kansas (1964) and the University of Pittsburgh (1966), USA", fa: "کالج مونت سنت اسکولاستیکا، کانزاس (۱۹۶۴) و دانشگاه پیتسبورگ (۱۹۶۶)، آمریکا"}
+      - {en: "University of Nairobi, Kenya", fa: "دانشگاه نایروبی، کنیا"}
+    added:
+      en: "A biologist in Kenya who saw that lost forests meant lost water, food and firewood, and who organised rural women to plant trees by the million; she tied care for the land to democracy and women's rights."
+      fa: "زیست‌شناسی در کنیا که دید ازدست‌رفتنِ جنگل یعنی ازدست‌رفتنِ آب، خوراک و هیزم، و زنانِ روستایی را سازمان داد تا میلیون‌ها درخت بکارند؛ او نگهداری از زمین را به دموکراسی و حقوقِ زنان پیوند زد."
+    contributions:
+      - year: 1971
+        about: false
+        work: {en: "A doctorate and a university department in Nairobi", fa: "دکتری و ریاستِ یک گروهِ دانشگاهی در نایروبی"}
+        text:
+          en: "After degrees in biology in the United States and study in Germany, she took her PhD at the University of Nairobi in 1971 and taught veterinary anatomy there, becoming head of the department in 1976. The Nobel Foundation says she was the first woman in East and Central Africa to earn a doctorate."
+          fa: "پس از گرفتنِ مدرک‌های زیست‌شناسی در آمریکا و تحصیل در آلمان، در ۱۹۷۱ از دانشگاه نایروبی دکتری گرفت و همان‌جا کالبدشناسیِ دامپزشکی درس داد و در ۱۹۷۶ رئیسِ آن گروه شد. بنیاد نوبل می‌گوید او نخستین زنی در شرق و مرکزِ آفریقا بود که دکتری گرفت."
+        wiki: [biology, education]
+        step: null
+        src: [nobel-maathai-bio, nobel-maathai-facts]
+      - year: 1977
+        about: false
+        work: {en: "The Green Belt Movement", fa: "جنبشِ کمربندِ سبز"}
+        text:
+          en: "She brought the idea of planting trees with the people to the National Council of Women of Kenya in 1976, and it grew into a grassroots movement, started in 1977, in which groups of women plant trees on farms and around schools and churches. The London School of Economics page says she linked the loss of forest to drying water, less food, and women walking further for firewood, and that the movement has trained 30,000 women in skills such as forestry and beekeeping and holds seminars on the environment. The count of trees differs with the date of the page: more than 20 million in her Nobel biography, 30 million in the 2004 prize announcement, over 51 million on the later LSE page."
+          fa: "در ۱۹۷۶ فکرِ درخت‌کاری همراهِ مردم را به شورای ملیِ زنانِ کنیا برد، و این فکر به جنبشی مردمی بدل شد که در ۱۹۷۷ آغاز شد و در آن گروه‌های زنان در کشتزارها و پیرامونِ مدرسه‌ها و کلیساها درخت می‌کارند. صفحهٔ مدرسهٔ اقتصادِ لندن می‌گوید او ازدست‌رفتنِ جنگل را به خشکیدنِ آب، کم‌شدنِ خوراک و راهِ درازترِ زنان برای هیزم پیوند داد، و اینکه جنبش به ۳۰٬۰۰۰ زن مهارت‌هایی مانندِ جنگل‌داری و زنبورداری آموخته و دربارهٔ محیط زیست کارگاه برگزار می‌کند. شمارِ درختان با تاریخِ هر صفحه فرق می‌کند: بیش از ۲۰ میلیون در زندگی‌نامهٔ نوبلِ او، ۳۰ میلیون در اعلامِ جایزهٔ ۲۰۰۴، و بیش از ۵۱ میلیون در صفحهٔ تازه‌ترِ مدرسهٔ اقتصادِ لندن."
+        wiki: [ecology, participation, social-movements, feminism]
+        step: null
+        src: [nobel-maathai-bio, nobel-maathai-facts, nobel-maathai-press, lse-maathai]
+      - year: 1989
+        about: false
+        work: {en: "Uhuru Park and the struggle for democracy", fa: "پارکِ اوهورو و مبارزه برای دموکراسی"}
+        text:
+          en: "When a tower block was planned in Nairobi's largest park in 1989, she protested and wrote to the government and the international press; foreign investors withdrew and the plan was dropped. In 1992 she was arrested for her political work, and in later years she was often arrested and attacked by the police, the LSE page says. In December 2002 she was elected to parliament with 98 per cent of the vote and became an assistant minister for the environment."
+          fa: "وقتی در ۱۹۸۹ قرار شد در بزرگ‌ترین پارکِ نایروبی برجی ساخته شود، اعتراض کرد و به دولت و مطبوعاتِ جهان نامه نوشت؛ سرمایه‌گذارانِ خارجی کنار کشیدند و طرح کنار گذاشته شد. صفحهٔ مدرسهٔ اقتصادِ لندن می‌گوید در ۱۹۹۲ به سببِ کارِ سیاسی‌اش بازداشت شد و در سال‌های بعد بارها پلیس او را بازداشت کرد و به او حمله کرد. در دسامبر ۲۰۰۲ با ۹۸ درصدِ رأی‌ها به مجلس راه یافت و دستیارِ وزیر در امورِ محیط زیست شد."
+        wiki: [democracy, authoritarianism, social-movements]
+        step: null
+        src: [lse-maathai, nobel-maathai-bio]
+      - year: 2004
+        about: false
+        work: {en: "The Nobel Peace Prize", fa: "جایزهٔ صلح نوبل"}
+        text:
+          en: "The prize was given \"for her contribution to sustainable development, democracy and peace\". The Norwegian Nobel Committee wrote that she \"combines science, social commitment and active politics\" and that \"she thinks globally and acts locally\". The Committee said she would be the first woman from Africa to receive the Peace Prize."
+          fa: "جایزه «برای سهمِ او در توسعهٔ پایدار، دموکراسی و صلح» داده شد. کمیتهٔ نوبلِ نروژ نوشت که او «علم، تعهدِ اجتماعی و سیاست‌ورزیِ فعال را با هم دارد» و «جهانی می‌اندیشد و محلی عمل می‌کند». کمیته گفت او نخستین زن از آفریقا خواهد بود که جایزهٔ صلح می‌گیرد."
+        wiki: [democracy, ecology]
+        step: null
+        src: [nobel-maathai-press, nobel-maathai-facts]
+    sources: [nobel-maathai-facts, nobel-maathai-bio, nobel-maathai-press, lse-maathai]
+    not_known:
+      - {en: "How the trees were counted, how many lived, and what the planting changed for water and soil: the pages read give totals, not measurements. Her scientific research before the movement is not described on them.", fa: "اینکه درختان چگونه شمرده شدند، چندتا ماندند، و کاشتنشان برای آب و خاک چه چیزی را دگرگون کرد: صفحه‌های خوانده‌شده عددِ کل می‌دهند، نه اندازه‌گیری. پژوهشِ علمیِ او پیش از جنبش در آن‌ها وصف نشده است."}
+      - {en: "The Green Belt Movement's own site did not answer at the address tried on 2026-12-16. Three of the four sources are pages of the Nobel Foundation. No Kenyan source was read.", fa: "سایتِ خودِ جنبشِ کمربندِ سبز در ۲۰۲۶-۱۲-۱۶ در نشانی‌ای که آزموده شد پاسخ نداد. سه منبع از چهار منبع صفحه‌های بنیاد نوبل‌اند. منبعِ کنیایی خوانده نشد."}
+    living: false
+    portrait: null
+
   - id: paul-ginsparg
     name: {en: "Paul Ginsparg", fa: "پل گینسپارگ"}
     also: []
@@ -1528,16 +2158,22 @@ people:
 not_added:
   - what: "A person for the Budapest Open Access Initiative (14 February 2002)"
     why: "The declaration (https://www.budapestopenaccessinitiative.org/read/, read 2026-12-16) is signed by sixteen named participants of a meeting, with first funding from the Open Society Institute. No one person is credited, so it is a moment for a timeline, not a profile."
-  - what: "John Dewey (education and democracy)"
-    why: "A strong candidate with two Stanford Encyclopedia entries (https://plato.stanford.edu/entries/dewey/ and .../dewey-political/), fetched 2026-12-16 but not read closely enough to write from. Left for the next round, not rejected."
   - what: "A second, independent source for Zhang Heng, Hypatia, Aryabhata, Brahmagupta, Shen Kuo (each rests on MacTutor alone), Hannah Arendt (one Stanford entry) and Maria Montessori (her own association)"
     why: "MacTutor has no page for Marie Curie or Rosalind Franklin. No Stanford Encyclopedia entry was found at the addresses tried for Lippmann and for propaganda; none was looked for under Bernays or Montessori. The Library of Congress (Bernays papers), the US National Library of Medicine (Franklin), Nature, History Today and the Pulitzer Prizes site refused or did not answer the automated fetch on 2026-12-16. The thin sourcing is said in each profile's not_known."
   - what: "Bernays and the United Fruit Company (Guatemala); his effect on Nazi propaganda"
     why: "Often told. The sources read on 2026-12-16 name United Fruit only as a client and say nothing of the second, so neither is in his profile."
   - what: "\"First\" claims that the sources do not make"
     why: "Not written: Marie Curie as the first woman to win a Nobel Prize, Elinor Ostrom as the first woman to win the economics prize, Ada Lovelace as \"the first programmer\" (the sources say \"many consider\" and that biographers debate it), Shen Kuo as first to describe the compass. They may be true; the pages read today do not state them."
-  - what: "More women, and people from Africa, Latin America, Japan, Korea and the later Islamic world; nobody from China or India after 1100"
-    why: "The selection is wider than it was (six women, two people from China, two from India) but still follows what English-language reference sites cover well. Each new name needs its sources read; a historian should say who is missing (ticket P7)."
+  - what: "Cheikh Anta Diop"
+    why: "Asked about in the third round and left out. His claims about ancient Egypt are contested among historians, and a profile would have to set out that argument fairly from scholarly sources on both sides. None was read on 2026-12-16; a short profile from a reference site would either repeat the claims or dismiss them. A historian should decide (ticket P7)."
+  - what: "A UNESCO or Korean source for Sejong; a second source for Seki Takakazu, Ramanujan, Paulo Freire; the Green Belt Movement's own page for Wangari Maathai"
+    why: "On 2026-12-16 UNESCO's Memory of the World page for the Hunminjeongeum manuscript and its PDF did not answer the automated fetch; the Korea Heritage Service and greenbeltmovement.org returned an error page; MacTutor has no page at the addresses tried for Ibn Khaldun, Sejong or C. V. Raman; the Stanford Encyclopedia has no entry at the addresses tried for Ibn Khaldun or Freire; Encyclopedia.com, Princeton University Press and the Library of Congress refused. The thin sourcing is said in each profile's not_known."
+  - what: "Carlos Chagas and Bernardo Houssay both added; other candidates not looked at"
+    why: "Both Latin American candidates had sources that answered, so both are in. Not looked at in this round, for time and not on merit: any person from Africa south of the Sahara besides Wangari Maathai, from Japan or Korea after 1700, from China between 1100 and 1960, from India between 700 and 1880, from the later Islamic world besides Ibn Khaldun."
+  - what: "\"First\" and \"founder\" claims in the third round"
+    why: "Written only where the page read states it, and with the page named: Seki as the first person to study determinants (MacTutor), Maathai as the first woman in East and Central Africa with a doctorate and the first woman from Africa with the Peace Prize (Nobel Foundation, Nobel Committee), Tu Youyou as the first to show artemisinin works (Nobel Assembly), Chagas's malaria campaign as the first of its kind in Brazil (a Fiocruz historian). Not written: Ibn Khaldun as \"founder of sociology\" (the encyclopedia reports that several commentators say so), Hangul as the only script whose maker is known, Raman as the first Asian science laureate, Houssay as the first Latin American science laureate, Tu Youyou as the first Chinese woman laureate. They may be true; the pages read do not state them, or state them as other people's opinion."
+  - what: "More women, and people from more of the world"
+    why: "After the third round (45 people): nine women; Ibn Khaldun and Wangari Maathai from Africa, Chagas, Houssay and Freire from Latin America, Sejong from Korea, Seki from Japan, Ramanujan and Raman from modern India, Tu Youyou from modern China. The selection still follows what English-language reference sites and the Nobel Foundation cover well: five of the eleven new people are Nobel laureates. Each new name needs its sources read; a historian should say who is missing (ticket P7)."
   - what: "Portraits"
     why: "None used. A picture needs a verified public-domain source and a person's check."
   - what: "Hijri or Solar Hijri years beside the Gregorian ones"

@@ -1,7 +1,7 @@
 # People of science: profiles, the data, the pages
 
 By claude-fable-5-2 (AI), designer and writer, 2026-12-16. **AI draft, not reviewed by a person.** Written today: the data
-(`site/people-of-science.yml`, 34 people, 76 contributions, en and fa: 21 in the first round, 13 in the second, section 2) and the `person` links in
+(`site/people-of-science.yml`, 45 people, 118 contributions, en and fa: 21 in the first round, 13 in the second, 11 in the third, section 2) and the `person` links in
 `site/learn/history-of-science.yml`. Not built: every page below (section 4).
 
 The author (2026-12-16): "Make profiles and go." This starts idea I-053 (scientists of the past on the platform; ideas are
@@ -70,6 +70,21 @@ Franklin (King's College London, Nobel Foundation); **Edward Bernays** (his book
 article). Bernays's line says plainly that his contribution is to propaganda and public relations, not to science or its method.
 Left out and why: `not_added` in the data file (John Dewey is the next candidate; "first" claims the sources do not make).
 
+**Third round, the same day (11 more, 45 in all).** Asked after the People page was made compact (P8): nobody from Africa
+beyond Hypatia's Alexandria, Latin America, Japan or Korea, and nobody from China or India after 1100. Added, each from pages
+fetched that day and read as raw text (curl, not a summarising tool): **Ibn Khaldun** (his Muqaddimah in Rosenthal's translation,
+the Routledge Encyclopedia of Philosophy; both as copies on muslimphilosophy.com); **Sejong the Great** (Asia Society, a
+University of Hawaiʻi library page, UNESCO's literacy prizes page); **Seki Takakazu** and **Srinivasa Ramanujan** (MacTutor);
+**Carlos Chagas** (Fiocruz, Pesquisa FAPESP); **John Dewey** (three Stanford Encyclopedia entries); **C. V. Raman**,
+**Bernardo Houssay**, **Tu Youyou** (Nobel Foundation); **Paulo Freire** (Internet Encyclopedia of Philosophy);
+**Wangari Maathai** (Nobel Foundation, London School of Economics). Chosen for how people come to know things and share it:
+Ibn Khaldun on why historians go wrong, Sejong's script for ordinary people, Dewey's reflective thinking and his answer to
+Lippmann, Freire's "banking" teaching, Ramanujan and the demand for proof, Houssay dismissed for speaking for democracy.
+Disputes shown: who made Hangul and when (1443 or 1444); how to read Ibn Khaldun; the doubts about Chagas's disease (1919 to
+1923); Dewey against Lippmann; the three counts of Maathai's trees. Tu Youyou is the third living person: professional facts
+only, no birth year, and her profile says its sources are the prize-giver's pages and her own account. Left out: Cheikh Anta
+Diop (contested; needs scholarly sources on both sides, none read), and the reasons in `not_added`.
+
 **Rules kept.** Nothing from memory. Disagreement is shown, not smoothed: Ibn Sina born 980 (MacTutor) or in the 970s
 (Stanford); Newton 1642 old calendar, 1643 new; Roger Bacon 1214 or 1220; Grosseteste's experiments (MacTutor yes, Stanford
 no); how much of Lovelace's notes was hers; Arendt's Eichmann book; Bernays as manipulator or as publicist. No "father of", no nationality labels the sources do not give. No portraits. For the two living people: only public
@@ -115,21 +130,26 @@ Sizes: **S** up to half a day, **M** one to two days. Order: P1 first (it unbloc
 - **The build check fails until P1** (14 faults): the old check wants member files; the profiles are not members.
 - **Years marked `about: true` are placements, not facts** (al-Khwarizmi's books, al-Razi's, Ibn al-Haytham's, al-Biruni's,
   Ibn Sina's, and in the second round Hypatia's, Shen Kuo's book, Arendt's essay and others). The pages must show "about".
-  47 of 76 contributions have a firm year.
+  82 of 118 contributions have a firm year.
 - **Thin sourcing.** al-Khwarizmi and al-Biruni rest on MacTutor alone; Kuhn, Popper and al-Razi on one Stanford entry each.
   Britannica, Columbia and the Institute for Advanced Study refused the automated fetch. Merton's medal year and his places
   were not on the pages read.
 - **Grosseteste's birth year, settled from the sources:** his own Stanford entry ("possibly around 1168"), the Stanford entry
   on Roger Bacon ("c. 1168") and MacTutor (1168) agree; the Stanford entry on scientific method gives 1175, which is where the
   step had it from. The Roger Bacon step now says "about 1168 to 1253" and names the 1175 reading; the profile note says the same.
-- **The selection is wider, not wide:** six women, two people from China, two from India since the second round. Still nobody
-  from Africa, Latin America, Japan or Korea, and nobody from China or India after 1100. Adding famous names quickly is easy
+- **The selection is wider, not wide:** after the third round nine women; two people from Africa, three from Latin America, one
+  each from Korea and Japan, one from modern China, two from modern India. Five of the eleven new people are Nobel laureates:
+  the list follows what the Nobel Foundation and English-language reference sites cover. Adding famous names quickly is easy
   and is exactly the myth-making to avoid; each needs its sources read.
 - **Second-round sourcing is thinner than the first:** five profiles rest on MacTutor alone, Arendt on one Stanford entry,
   Montessori on her own association, Curie and Ostrom on the Nobel Foundation's pages, Franklin on her college. Two quotations
   in the Bernays profile come from an article read through a summarising fetch tool, not as raw text: a person should check
-  them against the page. `tests/pw_people.py` now expects 34 profiles and 76 rows; it was not run (it needs a preview).
-- **Living people** are a different risk from dead ones. Two are in, with only what their institutions publish. I would
+  them against the page. `tests/pw_people.py` now expects 45 profiles and 118 rows; after the third round it was not run (it needs a preview).
+- **Third-round sourcing:** Seki, Ramanujan and Freire rest on one page each; Raman and Houssay on Nobel Foundation pages written
+  in their lifetimes; Sejong on two pages that are not works of history and that disagree; Ibn Khaldun's texts were read as
+  copies on a teacher's site, not the publishers'. UNESCO's register page, the Green Belt Movement and Korean heritage sites did
+  not answer the fetch. Each profile says this under "Not known".
+- **Living people** are a different risk from dead ones. Three are in (Tu Youyou since the third round), with only what their institutions or the prize-giving body publish. I would
   not add more living people without a rule the author agrees to (suggestion: only founders of open infrastructure, only
   institution pages, and the person may ask for removal).
 - **Farsi** names and sentences are AI drafts. Titles of Arabic works are given in their usual Arabic form.
