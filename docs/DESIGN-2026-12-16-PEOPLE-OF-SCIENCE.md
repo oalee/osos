@@ -1,7 +1,7 @@
 # People of science: profiles, the data, the pages
 
 By claude-fable-5-2 (AI), designer and writer, 2026-12-16. **AI draft, not reviewed by a person.** Written today: the data
-(`site/people-of-science.yml`, 21 people, 43 contributions, en and fa) and the `person` links in
+(`site/people-of-science.yml`, 34 people, 76 contributions, en and fa: 21 in the first round, 13 in the second, section 2) and the `person` links in
 `site/learn/history-of-science.yml`. Not built: every page below (section 4).
 
 The author (2026-12-16): "Make profiles and go." This starts idea I-053 (scientists of the past on the platform; ideas are
@@ -60,11 +60,19 @@ Society, Einstein in Popper).
 **Who is in (21).** The 17 names of the timeline; al-Khwarizmi and Einstein (named by the author); Paul Ginsparg (arXiv says
 it "was founded by Paul Ginsparg in 1991") and Brian Nosek (co-founder of the Center for Open Science, 2013). Merton was
 already in. **Not in:** a person for the Budapest declaration of 2002 (sixteen signers, no one credited: a moment, not a
-profile); Bernays (not in this task; next).
+profile).
+
+**Second round, the same day (13 more, 34 in all).** Asked by the author's brief: widen the selection (no women, nobody from
+China or India) and add Bernays. Added, each from pages fetched that day: Zhang Heng, Hypatia, Aryabhata, Brahmagupta, Shen Kuo
+(MacTutor); Ada Lovelace (MacTutor, Computer History Museum); Marie Curie and Elinor Ostrom (Nobel Foundation); Maria
+Montessori (her association); Walter Lippmann (his book, a Yale library guide); Hannah Arendt (Stanford Encyclopedia); Rosalind
+Franklin (King's College London, Nobel Foundation); **Edward Bernays** (his book Propaganda, an American Historical Association
+article). Bernays's line says plainly that his contribution is to propaganda and public relations, not to science or its method.
+Left out and why: `not_added` in the data file (John Dewey is the next candidate; "first" claims the sources do not make).
 
 **Rules kept.** Nothing from memory. Disagreement is shown, not smoothed: Ibn Sina born 980 (MacTutor) or in the 970s
 (Stanford); Newton 1642 old calendar, 1643 new; Roger Bacon 1214 or 1220; Grosseteste's experiments (MacTutor yes, Stanford
-no). No "father of", no nationality labels the sources do not give. No portraits. For the two living people: only public
+no); how much of Lovelace's notes was hers; Arendt's Eichmann book; Bernays as manipulator or as publicist. No "father of", no nationality labels the sources do not give. No portraits. For the two living people: only public
 professional facts from their own institutions, no birth year.
 
 ## 3. What the reader sees
@@ -106,14 +114,21 @@ Sizes: **S** up to half a day, **M** one to two days. Order: P1 first (it unbloc
 
 - **The build check fails until P1** (14 faults): the old check wants member files; the profiles are not members.
 - **Years marked `about: true` are placements, not facts** (al-Khwarizmi's books, al-Razi's, Ibn al-Haytham's, al-Biruni's,
-  Ibn Sina's). The pages must show "about". 23 of 43 contributions have a firm year.
+  Ibn Sina's, and in the second round Hypatia's, Shen Kuo's book, Arendt's essay and others). The pages must show "about".
+  47 of 76 contributions have a firm year.
 - **Thin sourcing.** al-Khwarizmi and al-Biruni rest on MacTutor alone; Kuhn, Popper and al-Razi on one Stanford entry each.
   Britannica, Columbia and the Institute for Advanced Study refused the automated fetch. Merton's medal year and his places
   were not on the pages read.
-- **A difference with the timeline:** the Roger Bacon step gives Grosseteste as 1175 to 1253; both sources read for his
-  profile say about 1168. The step text was left as it is; a person should settle it.
-- **The selection is still narrow:** no women, nobody from China or India, one person from the 1800s besides Whewell. Adding
-  famous names quickly is easy and is exactly the myth-making to avoid; each needs its sources read.
+- **Grosseteste's birth year, settled from the sources:** his own Stanford entry ("possibly around 1168"), the Stanford entry
+  on Roger Bacon ("c. 1168") and MacTutor (1168) agree; the Stanford entry on scientific method gives 1175, which is where the
+  step had it from. The Roger Bacon step now says "about 1168 to 1253" and names the 1175 reading; the profile note says the same.
+- **The selection is wider, not wide:** six women, two people from China, two from India since the second round. Still nobody
+  from Africa, Latin America, Japan or Korea, and nobody from China or India after 1100. Adding famous names quickly is easy
+  and is exactly the myth-making to avoid; each needs its sources read.
+- **Second-round sourcing is thinner than the first:** five profiles rest on MacTutor alone, Arendt on one Stanford entry,
+  Montessori on her own association, Curie and Ostrom on the Nobel Foundation's pages, Franklin on her college. Two quotations
+  in the Bernays profile come from an article read through a summarising fetch tool, not as raw text: a person should check
+  them against the page. `tests/pw_people.py` now expects 34 profiles and 76 rows; it was not run (it needs a preview).
 - **Living people** are a different risk from dead ones. Two are in, with only what their institutions publish. I would
   not add more living people without a rule the author agrees to (suggestion: only founders of open infrastructure, only
   institution pages, and the person may ask for removal).

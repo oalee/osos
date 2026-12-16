@@ -1,10 +1,10 @@
 """Browser check of People of science (docs/DESIGN-2026-12-16-PEOPLE-OF-SCIENCE.md, P6). AI draft, not reviewed by a person.
 Needs a preview (BASE, default http://127.0.0.1:8094). Run:
 sg docker -c "docker run --rm --network host --user 1000:1000 -e HOME=/tmp -v $PWD/tests:/t -v $PWD/dev/shots/2026-12-16/people:/out osos-pw python3 /t/pw_people.py"
-At 375 and 1366, en and fa, light and dark: /people/ (the right direction, no sideways scroll, 43 contribution rows in year order, People of science before
+At 375 and 1366, en and fa, light and dark: /people/ (the right direction, no sideways scroll, 76 contribution rows in year order, People of science before
 platform members, chips of 44px that jump to their period, the same rows with JavaScript off), a profile with uncertain dates (Ibn Sina: "about", the note,
 the disputed line) and one with firm dates, 44px targets on chips and the previous/next links, contrast of 4.5 to 1, Farsi: Persian digits in years and no
-English sentence outside bdi or lang=en, every internal link and every one of the 21 profiles answers 200 in both languages, sources are https, no image,
+English sentence outside bdi or lang=en, every internal link and every one of the 34 profiles answers 200 in both languages, sources are https, no image,
 the People door leads to /people/, the wiki page of physics lists its people. Shots go to /out. Exits 1 on any fault."""
 import os, re, sys
 from playwright.sync_api import sync_playwright
@@ -44,7 +44,7 @@ with sync_playwright() as p:
                 if pg.evaluate("document.documentElement.scrollWidth") > w: fault(tag + " index scrolls sideways")
                 if pg.evaluate("document.documentElement.dir") != ("rtl" if lang == "fa" else "ltr"): fault(tag + " wrong direction")
                 n = pg.locator(".prow").count()
-                if n != 43: fault(tag + " %d contribution rows, not 43" % n)
+                if n != 76: fault(tag + " %d contribution rows, not 76" % n)
                 if not pg.evaluate("(()=>{const a=document.querySelector('#science'),m=document.querySelector('#members');return !!a&&!!m&&(a.compareDocumentPosition(m)&4)>0})()"): fault(tag + " People of science is not before the members")
                 if pg.locator("#members .pm").count() < 1: fault(tag + " no platform member listed")
                 chips = pg.locator(".pchip")
@@ -74,7 +74,7 @@ with sync_playwright() as p:
                 if bad_links: fault(tag + " links that fail: %s" % bad_links[:5])
                 if ids is None:
                     ids = pg.evaluate("[...new Set([...document.querySelectorAll('.pwho a')].map(a=>a.getAttribute('href')))]")
-                    if len(ids) != 21: fault("index links %d profiles, not 21" % len(ids))
+                    if len(ids) != 34: fault("index links %d profiles, not 34" % len(ids))
                 # a profile with uncertain dates
                 r = pg.goto("%s/%s/people/ibn-sina/" % (BASE, lang), wait_until="networkidle")
                 if pg.evaluate("document.documentElement.scrollWidth") > w: fault(tag + " profile scrolls sideways")
@@ -118,7 +118,7 @@ with sync_playwright() as p:
         c.close()
     # JavaScript off: the same rows, the chips are anchors
     c = b.new_context(java_script_enabled=False); pg = c.new_page(); pg.goto(BASE + "/en/people/")
-    if pg.locator(".prow").count() != 43 or pg.locator(".pchip").count() < 8: fault("without JavaScript the list is incomplete")
+    if pg.locator(".prow").count() != 76 or pg.locator(".pchip").count() < 8: fault("without JavaScript the list is incomplete")
     c.close()
     b.close()
 print("FAULTS: %d" % len(bad)); sys.exit(1 if bad else 0)

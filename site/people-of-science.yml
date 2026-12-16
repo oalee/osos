@@ -150,6 +150,29 @@ sources:
   cos-nosek: {title: "Center for Open Science: Brian Nosek", url: "https://www.cos.io/team/brian-nosek"}
   cos-about: {title: "Center for Open Science: About", url: "https://www.cos.io/about"}
   uva-nosek: {title: "University of Virginia, Department of Psychology: Brian A. Nosek", url: "https://psychology.as.virginia.edu/people/brian-nosek"}
+  mt-zhangheng: {title: "MacTutor History of Mathematics, University of St Andrews: Zhang Heng", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Zhang_Heng/"}
+  mt-hypatia: {title: "MacTutor History of Mathematics, University of St Andrews: Hypatia of Alexandria", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Hypatia/"}
+  mt-aryabhata: {title: "MacTutor History of Mathematics, University of St Andrews: Aryabhata I", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Aryabhata_I/"}
+  mt-brahmagupta: {title: "MacTutor History of Mathematics, University of St Andrews: Brahmagupta", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Brahmagupta/"}
+  mt-shenkua: {title: "MacTutor History of Mathematics, University of St Andrews: Shen Kua", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Shen_Kua/"}
+  mt-lovelace: {title: "MacTutor History of Mathematics, University of St Andrews: Ada Lovelace", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Lovelace/"}
+  chm-lovelace: {title: "Computer History Museum, The Babbage Engine: Ada Lovelace", url: "https://www.computerhistory.org/babbage/adalovelace/"}
+  nobel-curie-physics: {title: "The Nobel Prize in Physics 1903: Marie Curie, facts", url: "https://www.nobelprize.org/prizes/physics/1903/marie-curie/facts/"}
+  nobel-curie-chem: {title: "The Nobel Prize in Chemistry 1911: Marie Curie, facts", url: "https://www.nobelprize.org/prizes/chemistry/1911/marie-curie/facts/"}
+  nobel-curie-bio: {title: "The Nobel Prize in Physics 1903: Marie Curie, biographical", url: "https://www.nobelprize.org/prizes/physics/1903/marie-curie/biographical/"}
+  ami-montessori: {title: "Association Montessori Internationale: Biography of Maria Montessori", url: "https://montessori-ami.org/resource-library/facts/biography-maria-montessori"}
+  pg-lippmann-po: {title: "Walter Lippmann, Public Opinion (1922), full text at Project Gutenberg", url: "https://www.gutenberg.org/ebooks/6456"}
+  yale-lippmann: {title: "Yale University Library, Manuscripts and Archives: Guide to the Robert O. Anthony Collection of Walter Lippmann (MS 766)", url: "https://ead-pdfs.library.yale.edu/4830.pdf"}
+  pg-bernays-propaganda: {title: "Edward L. Bernays, Propaganda (New York: Horace Liveright, 1928), full text at Project Gutenberg", url: "https://www.gutenberg.org/ebooks/78634"}
+  aha-bernays: {title: "Joseph Malherek, \"Creating Circumstances: Edward Bernays, Psychoanalysis, and the Making of American Consumer Culture\", Perspectives on History, American Historical Association, 23 March 2017", url: "https://www.historians.org/perspectives-article/creating-circumstances-edward-bernays-psychoanalysis-and-the-making-of-american-consumer-culture-march-2017/"}
+  emerson-bernays: {title: "Emerson College Archives: Larry Tye's \"The Father of Spin\" research files (subject heading: Bernays, Edward L., 1891-1995)", url: "https://archivesspace.emerson.edu/repositories/2/resources/46"}
+  sep-arendt: {title: "Stanford Encyclopedia of Philosophy: Hannah Arendt", url: "https://plato.stanford.edu/entries/arendt/"}
+  kcl-franklin: {title: "King's College London: Rosalind Franklin", url: "https://www.kcl.ac.uk/people/rosalind-franklin"}
+  kcl-franklin-dna: {title: "King's College London: The structure of DNA: how Dr Rosalind Franklin contributed to the story of life (11 October 2016)", url: "https://www.kcl.ac.uk/the-structure-of-dna-how-dr-rosalind-franklin-contributed-to-the-story-of-life-2"}
+  nobel-dna-1962: {title: "The Nobel Prize in Physiology or Medicine 1962: speed read", url: "https://www.nobelprize.org/prizes/medicine/1962/speedread/"}
+  nobel-ostrom: {title: "The Prize in Economic Sciences 2009: Elinor Ostrom, facts", url: "https://www.nobelprize.org/prizes/economic-sciences/2009/ostrom/facts/"}
+  nobel-ostrom-press: {title: "The Prize in Economic Sciences 2009: press release", url: "https://www.nobelprize.org/prizes/economic-sciences/2009/press-release/"}
+  nobel-ostrom-bio: {title: "The Prize in Economic Sciences 2009: Elinor Ostrom, biographical", url: "https://www.nobelprize.org/prizes/economic-sciences/2009/ostrom/biographical/"}
 
 people:
   - id: aristotle
@@ -184,6 +207,165 @@ people:
         src: [mt-aristotle, sep-aristotle]
     sources: [sep-aristotle, mt-aristotle, sep-method]
     not_known: []
+    living: false
+    portrait: null
+
+  - id: zhang-heng
+    name: {en: "Zhang Heng", fa: "ژانگ هِنگ"}
+    also: []
+    year: 132
+    born: {year: 78, about: false, place: {en: "Nan-yang, China", fa: "نان‌یانگ، چین"}, note: null}
+    died: {year: 139, about: false, place: {en: "China", fa: "چین"}, note: null}
+    places:
+      - {en: "Lo-yang (Luoyang), the capital of the Eastern Han emperors", fa: "لویانگ، پایتخت امپراتوران هانِ شرقی"}
+    added:
+      en: "A court astronomer in Han China who corrected the calendar from his own observations and built an instrument that showed an earthquake far away."
+      fa: "اخترشناسِ دربار در چینِ دورهٔ هان که تقویم را از روی رصدهای خودش درست کرد و ابزاری ساخت که زمین‌لرزه‌ای دوردست را نشان داد."
+    contributions:
+      - year: 123
+        about: false
+        work: {en: "Correcting the calendar from observation", fa: "درست کردن تقویم از روی رصد"}
+        text:
+          en: "MacTutor says that in 123 he corrected the calendar to bring it into line with his accurate astronomical observations. He came to astronomy late: he first trained as a writer and was known as a poet."
+          fa: "مک‌توتور می‌گوید او در سال ۱۲۳ تقویم را درست کرد تا با رصدهای دقیقِ خودش بخواند. او دیر به اخترشناسی رسید: نخست نویسندگی آموخته بود و به شاعری شناخته می‌شد."
+        wiki: [astronomy]
+        step: null
+        src: [mt-zhangheng]
+      - year: 125
+        about: true
+        work: {en: "An armillary sphere, a count of the stars, and a value for pi", fa: "ذات‌الحلق، شمارش ستارگان و مقداری برای عدد پی"}
+        text:
+          en: "MacTutor says he appears to have been the first person in China to build an equatorial armillary sphere, a set of rings for lining up stars, and that he made more accurate star maps with it. He proposed that pi is the square root of 10 (about 3.162): not very accurate, but reached by calculation and not by measuring. Later Chinese mathematicians criticised his results as imprecise."
+          fa: "مک‌توتور می‌گوید به نظر می‌رسد او نخستین کسی در چین بود که ذات‌الحلقِ استوایی ساخت (مجموعه‌ای از حلقه‌ها برای نشانه‌روی به ستارگان) و با آن نقشه‌های دقیق‌تری از ستارگان کشید. او پیشنهاد کرد عدد پی برابر با جذرِ ۱۰ است (حدود ۳٫۱۶۲): چندان دقیق نیست، اما از راه محاسبه به دست آمد نه اندازه‌گیری. ریاضی‌دانانِ بعدیِ چین نتیجه‌های او را نادقیق دانستند و نقد کردند."
+        wiki: [astronomy, mathematics]
+        step: null
+        src: [mt-zhangheng]
+      - year: 132
+        about: false
+        work: {en: "An instrument that detects earthquakes", fa: "ابزاری برای آشکار کردن زمین‌لرزه"}
+        text:
+          en: "A copper vessel with eight dragon heads, each holding a ball, and a pendulum inside: when the ground shook, a ball fell and made a noise. MacTutor calls it the first seismograph. In 138 it showed an earthquake that nobody in the capital had felt; reports of it arrived several days later."
+          fa: "ظرفی مسی با هشت سرِ اژدها که هر یک گویی در دهان داشت، و آونگی در میان: وقتی زمین می‌لرزید، گویی می‌افتاد و صدا می‌کرد. مک‌توتور آن را نخستین لرزه‌نگار می‌نامد. در سال ۱۳۸ این ابزار زمین‌لرزه‌ای را نشان داد که هیچ‌کس در پایتخت حس نکرده بود؛ خبرِ آن چند روز بعد رسید."
+        wiki: [earth-sciences, engineering]
+        step: null
+        src: [mt-zhangheng]
+    sources: [mt-zhangheng]
+    not_known:
+      - {en: "The year of the armillary sphere: the source does not date it; 125 only places it in his working life.", fa: "سالِ ساختِ ذات‌الحلق: منبع تاریخی برای آن نمی‌دهد؛ سال ۱۲۵ فقط جای آن را در دورهٔ کاری او نشان می‌دهد."}
+      - {en: "This profile rests on one source (MacTutor). No source in Chinese was read.", fa: "این نمایه بر یک منبع (مک‌توتور) تکیه دارد. هیچ منبعی به زبان چینی خوانده نشد."}
+    living: false
+    portrait: null
+
+  - id: hypatia
+    name: {en: "Hypatia of Alexandria", fa: "هیپاتیا"}
+    also: ["Hypatia"]
+    year: 400
+    born: {year: 370, about: true, place: {en: "Alexandria, Egypt", fa: "اسکندریه، مصر"}, note: {en: "The source says \"about 370\".", fa: "منبع می‌گوید «حدود ۳۷۰»."}}
+    died: {year: 415, about: false, place: {en: "Alexandria, Egypt", fa: "اسکندریه، مصر"}, note: {en: "She was murdered in March 415. MacTutor gives two accounts of who did it (monks who supported the patriarch Cyril, or a city mob) and says it seems indisputable that the killers were Christians who felt threatened by her learning.", fa: "او در مارس ۴۱۵ کشته شد. مک‌توتور دو روایت از قاتلان می‌آورد (راهبانِ هوادارِ اسقف سیریل، یا گروهی از مردم شهر) و می‌گوید به نظر جای تردید نیست که قاتلان مسیحیانی بودند که از دانش او احساس خطر می‌کردند."}}
+    places:
+      - {en: "Alexandria", fa: "اسکندریه"}
+    added:
+      en: "She taught mathematics and philosophy in Alexandria and helped edit and explain older books so that students could use them. All her own writing is lost."
+      fa: "در اسکندریه ریاضی و فلسفه درس داد و کمک کرد کتاب‌های کهن‌تر ویرایش و شرح شوند تا دانشجویان بتوانند از آن‌ها بهره ببرند. همهٔ نوشته‌های خودش از میان رفته است."
+    contributions:
+      - year: 400
+        about: true
+        work: {en: "Head of the Platonist school at Alexandria", fa: "سرپرستِ مدرسهٔ افلاطونی اسکندریه"}
+        text:
+          en: "She became head of the school in about 400 and lectured on mathematics and philosophy. Her students included prominent Christians; letters from one of them, Synesius, survive and ask her advice on building an astrolabe."
+          fa: "حدود سال ۴۰۰ سرپرست این مدرسه شد و ریاضی و فلسفه درس داد. در میان شاگردانش مسیحیانِ سرشناس هم بودند؛ نامه‌های یکی از آنان، سینسیوس، به جا مانده است و در آن‌ها دربارهٔ ساختنِ اسطرلاب از او راهنمایی می‌خواهد."
+        wiki: [education, philosophy, mathematics]
+        step: null
+        src: [mt-hypatia]
+      - year: 400
+        about: true
+        work: {en: "Editing and explaining Ptolemy and Euclid, with her father Theon", fa: "ویرایش و شرح آثار بطلمیوس و اقلیدس، همراه پدرش تئون"}
+        text:
+          en: "She helped her father Theon write his commentary on Ptolemy's Almagest, and it is thought she also helped with his new version of Euclid's Elements, the basis of later editions. MacTutor calls her the first woman to make a substantial contribution to the development of mathematics, and also says there is no evidence that she did original research: the titles of her works survive, the works do not."
+          fa: "به پدرش تئون در نوشتنِ شرح «مجسطی» بطلمیوس کمک کرد، و گمان می‌رود در ویراستِ تازهٔ او از «اصول» اقلیدس هم دست داشت؛ ویراستی که پایهٔ نسخه‌های بعدی شد. مک‌توتور او را نخستین زنی می‌نامد که سهمی چشمگیر در پیشرفت ریاضیات داشت، و همان‌جا می‌گوید شاهدی نیست که پژوهشِ اصیل کرده باشد: عنوانِ آثارش مانده است، خودِ آثار نه."
+        wiki: [mathematics, astronomy]
+        step: null
+        src: [mt-hypatia]
+    sources: [mt-hypatia]
+    not_known:
+      - {en: "What she herself wrote. A later source, which MacTutor calls Suidas, lists commentaries on Diophantus, Apollonius and Ptolemy; MacTutor says the passage is far from clear and most historians doubt part of it.", fa: "اینکه خودش چه نوشت. منبعی متأخر، که مک‌توتور آن را سوئیداس می‌نامد، شرح‌هایی بر دیوفانتوس، آپولونیوس و بطلمیوس را برمی‌شمارد؛ مک‌توتور می‌گوید این عبارت روشن نیست و بیشترِ تاریخ‌نگاران در بخشی از آن تردید دارند."}
+      - {en: "The years of her teaching and editing: 400 only places them in her working life. This profile rests on one source (MacTutor).", fa: "سال‌های تدریس و ویرایش او: سال ۴۰۰ فقط جای آن‌ها را در دورهٔ کاری او نشان می‌دهد. این نمایه بر یک منبع (مک‌توتور) تکیه دارد."}
+    living: false
+    portrait: null
+
+  - id: aryabhata
+    name: {en: "Aryabhata", fa: "آریابهاتا"}
+    also: ["Aryabhata I"]
+    year: 499
+    born: {year: 476, about: false, place: {en: "Kusumapura, thought to be near today's Patna, India (far from certain, says the source)", fa: "کوسوماپورا، که گمان می‌رود نزدیک پتنای امروز در هند باشد (منبع می‌گوید قطعی نیست)"}, note: {en: "The year is known because he says he was twenty-three when he wrote his book, finished in 499.", fa: "سال از آنجا دانسته است که خودش می‌گوید هنگام نوشتنِ کتابش، که در ۴۹۹ تمام شد، بیست‌وسه‌ساله بود."}}
+    died: {year: 550, about: false, place: {en: "India", fa: "هند"}, note: null}
+    places:
+      - {en: "Kusumapura, in the Gupta empire", fa: "کوسوماپورا، در امپراتوری گوپتا"}
+    added:
+      en: "He put the mathematics and astronomy of his time into one short book of verses, with a table of sines, a close value of pi and the idea that the Earth turns."
+      fa: "ریاضیات و اخترشناسیِ روزگارش را در یک کتاب کوتاهِ منظوم گرد آورد؛ با جدول سینوس‌ها، مقداری نزدیک برای عدد پی و این اندیشه که زمین می‌چرخد."
+    contributions:
+      - year: 499
+        about: false
+        work: {en: "The Aryabhatiya: mathematics", fa: "«آریابهاتیا»: ریاضیات"}
+        text:
+          en: "118 verses; the mathematical part gives 66 rules without proof. It has a table of sines and a rule that gives pi as 3.1416, which he calls approximate. MacTutor adds that most historians think his formulas for the volume of a sphere and of a pyramid are wrong; one scholar argues that this is a fault of translation."
+          fa: "۱۱۸ بیت؛ بخش ریاضی ۶۶ قاعده را بدون اثبات می‌دهد. جدول سینوس‌ها دارد و قاعده‌ای که عدد پی را ۳٫۱۴۱۶ می‌دهد و خودش آن را تقریبی می‌خواند. مک‌توتور می‌افزاید که بیشترِ تاریخ‌نگاران فرمول‌های او برای حجمِ کره و هرم را نادرست می‌دانند؛ یک پژوهشگر می‌گوید این خطای ترجمه است."
+        wiki: [mathematics]
+        step: null
+        src: [mt-aryabhata]
+        disputed: true
+      - year: 499
+        about: false
+        work: {en: "The Aryabhatiya: the turning Earth and the cause of eclipses", fa: "«آریابهاتیا»: چرخش زمین و علت گرفت‌ها"}
+        text:
+          en: "He held that the sky seems to turn because the Earth turns on its axis, and that the Moon and planets shine by reflected sunlight. He explained eclipses of the Sun and Moon correctly; the belief before him was that a demon caused them. MacTutor says later commentators changed his text on the turning Earth because they could not accept it."
+          fa: "او بر آن بود که آسمان از آن رو چرخان می‌نماید که زمین به دور محورش می‌چرخد، و ماه و سیاره‌ها با بازتابِ نور خورشید می‌درخشند. خورشیدگرفتگی و ماه‌گرفتگی را درست توضیح داد؛ باورِ پیش از او این بود که دیوی آن‌ها را پدید می‌آورد. مک‌توتور می‌گوید شارحانِ بعدی متنِ او دربارهٔ چرخش زمین را تغییر دادند چون نمی‌توانستند آن را بپذیرند."
+        wiki: [astronomy]
+        step: null
+        src: [mt-aryabhata]
+    sources: [mt-aryabhata]
+    not_known:
+      - {en: "Where he was born: historians have proposed several places in the south and the north-east of India. Only one of his works survives.", fa: "زادگاه او: تاریخ‌نگاران جاهای گوناگونی در جنوب و شمال‌شرق هند پیش نهاده‌اند. از آثارش تنها یکی مانده است."}
+      - {en: "This profile rests on one source (MacTutor). No source in an Indian language was read.", fa: "این نمایه بر یک منبع (مک‌توتور) تکیه دارد. هیچ منبعی به زبان‌های هند خوانده نشد."}
+    living: false
+    portrait: null
+
+  - id: brahmagupta
+    name: {en: "Brahmagupta", fa: "براهماگوپتا"}
+    also: []
+    year: 628
+    born: {year: 598, about: false, place: {en: "Possibly Ujjain, India", fa: "شاید اوجین، هند"}, note: null}
+    died: {year: 670, about: false, place: {en: "India", fa: "هند"}, note: null}
+    places:
+      - {en: "Bhillamala (today Bhinmal), India", fa: "بهیلامالا (بهینمالِ امروز)، هند"}
+      - {en: "The observatory at Ujjain, which he headed", fa: "رصدخانهٔ اوجین که سرپرستش بود"}
+    added:
+      en: "He wrote rules for calculating with zero and with negative numbers, treating zero as a number like the others."
+      fa: "برای حساب با صفر و با عددهای منفی قاعده نوشت و صفر را عددی مانند عددهای دیگر گرفت."
+    contributions:
+      - year: 628
+        about: false
+        work: {en: "Brahmasphutasiddhanta: rules for zero and negative numbers", fa: "«براهماسپوتاسیدانتا»: قاعده‌های صفر و عددهای منفی"}
+        text:
+          en: "He defined zero as what is left when a number is taken from itself, and gave rules for adding, subtracting and multiplying with zero, with \"fortunes\" (positive numbers) and \"debts\" (negative numbers). He also tried to divide by zero and said that zero divided by zero is zero. MacTutor: that is wrong, but the attempt to extend arithmetic was brilliant."
+          fa: "صفر را چنین تعریف کرد: آنچه می‌ماند وقتی عددی را از خودش کم کنیم. برای جمع، تفریق و ضرب با صفر و با «دارایی» (عدد مثبت) و «بدهی» (عدد منفی) قاعده داد. کوشید بر صفر هم تقسیم کند و گفت صفر تقسیم بر صفر می‌شود صفر. مک‌توتور: این نادرست است، اما تلاش برای گسترشِ حساب درخشان بود."
+        wiki: [mathematics]
+        step: null
+        src: [mt-brahmagupta]
+      - year: 665
+        about: false
+        work: {en: "Khandakhadyaka: a second book on astronomy", fa: "«کَنداکادیاکا»: کتاب دوم در اخترشناسی"}
+        text:
+          en: "Written when he was 67. It has a rule for finding the values of sines that lie between the values in a table. In astronomy he believed that the Earth does not move, unlike Aryabhata before him."
+          fa: "آن را در ۶۷سالگی نوشت. قاعده‌ای دارد برای یافتنِ سینوس‌هایی که میانِ مقدارهای جدول می‌افتند. در اخترشناسی باور داشت زمین حرکت نمی‌کند؛ برخلافِ آریابهاتا که پیش از او بود."
+        wiki: [mathematics, astronomy]
+        step: null
+        src: [mt-brahmagupta, mt-aryabhata]
+    sources: [mt-brahmagupta, mt-aryabhata]
+    not_known:
+      - {en: "Where he was born (the source says \"possibly\" Ujjain) and where he died.", fa: "زادگاه او (منبع می‌گوید «شاید» اوجین) و جای درگذشتش."}
+      - {en: "This profile rests on MacTutor alone. No source in an Indian language was read.", fa: "این نمایه تنها بر مک‌توتور تکیه دارد. هیچ منبعی به زبان‌های هند خوانده نشد."}
     living: false
     portrait: null
 
@@ -412,11 +594,49 @@ people:
     living: false
     portrait: null
 
+  - id: shen-kuo
+    name: {en: "Shen Kuo", fa: "شِن کوئو"}
+    also: ["Shen Kua", "Shen Gua"]
+    year: 1088
+    born: {year: 1031, about: false, place: {en: "Hangzhou, Zhejiang province, China", fa: "هانگژو در استان ژجیانگ، چین"}, note: null}
+    died: {year: 1095, about: false, place: {en: "Ching-k'ou, China", fa: "چینگ‌کو، چین"}, note: null}
+    places:
+      - {en: "Kaifeng, the Song capital", fa: "کایفنگ، پایتخت دودمان سونگ"}
+      - {en: "Dream Brook, his home near Zhenjiang", fa: "«جویبار رؤیا»، خانه‌اش نزدیک ژن‌جیانگ"}
+    added:
+      en: "A Chinese official who wrote down what he saw and worked out in many fields, and reasoned from shells in a mountain cliff that the place had once been a seashore."
+      fa: "کارگزاری چینی که دیده‌ها و یافته‌هایش را در رشته‌های بسیار نوشت و از صدف‌های درونِ صخره‌ای کوهستانی نتیجه گرفت که آنجا روزگاری کرانهٔ دریا بوده است."
+    contributions:
+      - year: 1072
+        about: false
+        work: {en: "Director of the Astronomy Bureau: planned observations for a new calendar", fa: "ریاست ادارهٔ اخترشناسی: رصدهای برنامه‌ریزی‌شده برای تقویم تازه"}
+        text:
+          en: "He set up a programme to measure the positions of the Moon and planets three times a night for five years. MacTutor says he dismissed six of the staff when he found they were falsifying data. The calendar came into use in 1075 and lasted about twenty years."
+          fa: "برنامه‌ای ریخت تا جای ماه و سیاره‌ها پنج سال، هر شب سه بار، اندازه گرفته شود. مک‌توتور می‌گوید شش تن از کارکنان را برکنار کرد چون دریافت داده‌ها را جعل می‌کنند. تقویم در ۱۰۷۵ به کار رفت و حدود بیست سال دوام آورد."
+        wiki: [astronomy, research-ethics]
+        step: null
+        src: [mt-shenkua]
+      - year: 1088
+        about: true
+        work: {en: "Brush Talks from Dream Brook (Meng ch'i pi t'an)", fa: "«گفت‌وگوهای قلم از جویبار رؤیا»"}
+        text:
+          en: "Written in his last years, after he was banished from office. It covers mathematics, music, astronomy, calendars, maps, geology, optics and medicine, and refers to a magnetic compass. He saw a belt of seashells in a cliff of the T'ai-hang mountains and deduced that this had once been a seashore, though the sea was now hundreds of miles away. He also took fossil plants as evidence that the climate had changed."
+          fa: "آن را در واپسین سال‌های زندگی نوشت، پس از آنکه از کار دولتی رانده شد. از ریاضیات، موسیقی، اخترشناسی، تقویم، نقشه، زمین‌شناسی، نورشناسی و پزشکی می‌گوید و به قطب‌نمای مغناطیسی اشاره دارد. او نواری از صدف‌های دریایی را در صخره‌ای از کوه‌های تای‌هانگ دید و نتیجه گرفت که آنجا روزگاری کرانهٔ دریا بوده است، هرچند دریا اکنون صدها مایل دور است. سنگواره‌های گیاهی را هم نشانهٔ دگرگونیِ آب‌وهوا دانست."
+        wiki: [earth-sciences, geography, evidence]
+        step: null
+        src: [mt-shenkua]
+    sources: [mt-shenkua]
+    not_known:
+      - {en: "The year of Brush Talks: the source says he wrote it at Dream Brook, where he lived from 1086 until his death; 1088 only places it.", fa: "سال نگارش کتاب: منبع می‌گوید آن را در «جویبار رؤیا» نوشت، جایی که از ۱۰۸۶ تا مرگش زیست؛ سال ۱۰۸۸ فقط جای آن را نشان می‌دهد."}
+      - {en: "This profile rests on one source (MacTutor), which spells his name Shen Kua. No source in Chinese was read.", fa: "این نمایه بر یک منبع (مک‌توتور) تکیه دارد که نام او را Shen Kua می‌نویسد. هیچ منبعی به زبان چینی خوانده نشد."}
+    living: false
+    portrait: null
+
   - id: robert-grosseteste
     name: {en: "Robert Grosseteste", fa: "رابرت گروستست"}
     also: []
     year: 1225
-    born: {year: 1168, about: true, place: {en: "Stradbroke, Suffolk, England (MacTutor)", fa: "استرادبروک در سافک، انگلستان (مک‌توتور)"}, note: {en: "The Stanford Encyclopedia says \"about 1168\".", fa: "دانشنامهٔ استنفورد می‌گوید «حدود ۱۱۶۸»."}}
+    born: {year: 1168, about: true, place: {en: "Stradbroke, Suffolk, England (MacTutor)", fa: "استرادبروک در سافک، انگلستان (مک‌توتور)"}, note: {en: "Three of the four pages read say 1168: the Stanford Encyclopedia entry on him (\"possibly around 1168\"), its entry on Roger Bacon (\"c. 1168\") and MacTutor. The Stanford entry on scientific method gives 1175.", fa: "سه صفحه از چهار صفحهٔ خوانده‌شده ۱۱۶۸ می‌گویند: مدخلِ خودِ او در دانشنامهٔ استنفورد («شاید حدود ۱۱۶۸»)، مدخل راجر بیکن در همان دانشنامه («حدود ۱۱۶۸») و مک‌توتور. مدخل «روش علمی» در دانشنامهٔ استنفورد ۱۱۷۵ می‌دهد."}}
     died: {year: 1253, about: false, place: {en: "Buckden, England", fa: "باکدن، انگلستان"}, note: null}
     places:
       - {en: "Oxford", fa: "آکسفورد"}
@@ -444,9 +664,10 @@ people:
         step: roger-bacon
         src: [mt-grosseteste, sep-grosseteste, mt-rbacon]
         disputed: true
-    sources: [sep-grosseteste, mt-grosseteste, mt-rbacon]
+    sources: [sep-grosseteste, mt-grosseteste, mt-rbacon, sep-rbacon, sep-method]
     not_known:
-      - {en: "The year of On Light. The timeline step of Roger Bacon gives Grosseteste's birth as 1175; the two sources read for this profile say about 1168.", fa: "سال رسالهٔ «دربارهٔ نور». گامِ راجر بیکن در خط زمان زادسال گروستست را ۱۱۷۵ آورده است؛ دو منبعِ این نمایه حدود ۱۱۶۸ می‌گویند."}
+      - {en: "The year of On Light.", fa: "سال رسالهٔ «دربارهٔ نور»."}
+      - {en: "His exact year of birth: about 1168 in most pages read, 1175 in one (see the note at \"Born\").", fa: "سال دقیق تولد او: در بیشترِ صفحه‌های خوانده‌شده حدود ۱۱۶۸، در یکی ۱۱۷۵ (یادداشتِ «زاده» را ببینید)."}
     living: false
     portrait: null
 
@@ -693,6 +914,43 @@ people:
     living: false
     portrait: null
 
+  - id: ada-lovelace
+    name: {en: "Ada Lovelace", fa: "ایدا لاولیس"}
+    also: ["Augusta Ada Byron", "Augusta Ada King, Countess of Lovelace"]
+    year: 1843
+    born: {year: 1815, about: false, place: {en: "Piccadilly, Middlesex (now in London), England", fa: "پیکادیلی در میدلسکس (اکنون در لندن)، انگلستان"}, note: null}
+    died: {year: 1852, about: false, place: {en: "Marylebone, London, England", fa: "مریلبون، لندن، انگلستان"}, note: null}
+    places:
+      - {en: "London", fa: "لندن"}
+    added:
+      en: "She described how Charles Babbage's Analytical Engine, a calculating machine, could be given a sequence of steps to follow, and saw that such a machine could work on more than numbers."
+      fa: "شرح داد که چگونه می‌توان به ماشین تحلیلیِ چارلز ببیج، که ماشینی حسابگر بود، رشته‌ای از گام‌ها داد تا دنبال کند، و دریافت که چنین ماشینی می‌تواند روی چیزهایی جز عدد هم کار کند."
+    contributions:
+      - year: 1843
+        about: false
+        work: {en: "Notes on the Analytical Engine", fa: "«یادداشت‌ها» دربارهٔ ماشین تحلیلی"}
+        text:
+          en: "She translated an article on Babbage's Analytical Engine from French and added notes about three times as long as the article, signed only A.A.L. The Computer History Museum says the notes hold the first published description of a stepwise sequence of operations for solving certain mathematical problems; MacTutor says many consider it the first computer program. The museum also says biographers debate how much of this was hers and how much Babbage's."
+          fa: "مقاله‌ای دربارهٔ ماشین تحلیلیِ ببیج را از فرانسه ترجمه کرد و یادداشت‌هایی به آن افزود که حدود سه برابرِ خودِ مقاله بود و تنها با نشانِ A.A.L. امضا شد. موزهٔ تاریخ رایانه می‌گوید این یادداشت‌ها نخستین شرحِ منتشرشده از رشته‌ای گام‌به‌گام از عملیات برای حل برخی مسئله‌های ریاضی را دارد؛ مک‌توتور می‌گوید بسیاری آن را نخستین برنامهٔ رایانه‌ای می‌دانند. همان موزه می‌گوید زندگی‌نامه‌نویسان بر سرِ اینکه چه اندازه از این کار از او بود و چه اندازه از ببیج، هم‌رأی نیستند."
+        wiki: [computer-science, mathematics]
+        step: null
+        src: [mt-lovelace, chm-lovelace]
+        disputed: true
+      - year: 1843
+        about: false
+        work: {en: "The idea that a machine can work on more than numbers", fa: "این اندیشه که ماشین می‌تواند روی چیزهایی جز عدد کار کند"}
+        text:
+          en: "In the same notes she wrote that the engine \"might act upon other things besides number\", and gave music as an example: it might compose pieces of any length. The Computer History Museum says she was the first to express the potential of computers outside mathematics."
+          fa: "در همان یادداشت‌ها نوشت که این ماشین «می‌تواند روی چیزهایی جز عدد نیز کار کند» و موسیقی را مثال زد: شاید قطعه‌هایی به هر اندازه بسازد. موزهٔ تاریخ رایانه می‌گوید او نخستین کسی بود که از تواناییِ رایانه‌ها در بیرون از ریاضیات سخن گفت."
+        wiki: [computer-science]
+        step: null
+        src: [mt-lovelace, chm-lovelace]
+    sources: [mt-lovelace, chm-lovelace]
+    not_known:
+      - {en: "How the work was shared with Babbage. Babbage's own account, quoted by MacTutor, says the choice of examples and the algebra were hers, except one case he worked out, in which she found his mistake.", fa: "اینکه کار میان او و ببیج چگونه بخش شد. روایتِ خودِ ببیج، که مک‌توتور نقل می‌کند، می‌گوید گزینشِ مثال‌ها و محاسبه‌های جبری از او بود، جز یک مورد که ببیج خودش حل کرد و لاولیس خطایش را یافت."}
+    living: false
+    portrait: null
+
   - id: semmelweis
     name: {en: "Ignaz Semmelweis", fa: "ایگناتس زملوایس"}
     also: []
@@ -726,6 +984,109 @@ people:
         src: [shi-semmelweis]
     sources: [shi-semmelweis, stang-2022]
     not_known: []
+    living: false
+    portrait: null
+
+  - id: marie-curie
+    name: {en: "Marie Curie", fa: "ماری کوری"}
+    also: ["Maria Skłodowska", "Marie Skłodowska Curie"]
+    year: 1903
+    born: {year: 1867, about: false, place: {en: "Warsaw, Russian Empire (now Poland)", fa: "ورشو، امپراتوری روسیه (لهستان امروز)"}, note: null}
+    died: {year: 1934, about: false, place: {en: "Sallanches, France", fa: "سالانش، فرانسه"}, note: null}
+    places:
+      - {en: "The Sorbonne, Paris", fa: "سوربن، پاریس"}
+    added:
+      en: "With Pierre Curie she found two new elements, polonium and radium, by measuring which materials give off radiation, and she later showed radium as a pure metal."
+      fa: "همراه پیر کوری، با اندازه‌گیری اینکه کدام مواد پرتو می‌دهند، دو عنصر تازه یافت: پولونیوم و رادیوم؛ و بعدها رادیوم را به شکل فلز خالص نشان داد."
+    contributions:
+      - year: 1903
+        about: false
+        work: {en: "Research on radioactivity; the Nobel Prize in Physics, shared", fa: "پژوهش دربارهٔ پرتوزایی؛ جایزهٔ نوبل فیزیک، مشترک"}
+        text:
+          en: "After Henri Becquerel found radioactivity in 1896, Marie and Pierre Curie tested many substances and minerals. One mineral, pitchblende, was more radioactive than uranium, so they concluded it must hold other radioactive substances, and from it they extracted polonium and radium. The 1903 prize went half to Becquerel and half to the two Curies."
+          fa: "پس از آنکه هانری بکرل در ۱۸۹۶ پرتوزایی را یافت، ماری و پیر کوری مواد و کانی‌های بسیاری را آزمودند. یک کانی، پیچ‌بلند، از اورانیوم پرتوزاتر بود؛ پس نتیجه گرفتند که باید مادهٔ پرتوزای دیگری در آن باشد، و از آن پولونیوم و رادیوم را بیرون کشیدند. نیمی از جایزهٔ ۱۹۰۳ به بکرل رسید و نیمی به دو کوری."
+        wiki: [physics, chemistry]
+        step: null
+        src: [nobel-curie-physics, nobel-curie-bio]
+      - year: 1906
+        about: false
+        work: {en: "Professor of General Physics at the Sorbonne", fa: "استادِ فیزیک عمومی در سوربن"}
+        text:
+          en: "After Pierre Curie died in 1906 she took his place as professor in the Faculty of Sciences. The Nobel Foundation's biography says it was the first time a woman had held this position."
+          fa: "پس از مرگ پیر کوری در ۱۹۰۶ جای او را به‌عنوان استاد در دانشکدهٔ علوم گرفت. زندگی‌نامهٔ بنیاد نوبل می‌گوید نخستین بار بود که زنی این کرسی را داشت."
+        wiki: [physics]
+        step: null
+        src: [nobel-curie-bio]
+      - year: 1911
+        about: false
+        work: {en: "Pure radium; the Nobel Prize in Chemistry", fa: "رادیومِ خالص؛ جایزهٔ نوبل شیمی"}
+        text:
+          en: "In 1910 she produced radium as a pure metal, which, in the words of the Nobel Foundation, proved the new element's existence beyond a doubt. The 1911 prize was hers alone. The Foundation says she was the first person ever to be awarded two Nobel Prizes."
+          fa: "در ۱۹۱۰ رادیوم را به شکل فلز خالص به دست آورد و این، به گفتهٔ بنیاد نوبل، وجودِ عنصر تازه را بی هیچ تردیدی ثابت کرد. جایزهٔ ۱۹۱۱ تنها به او داده شد. بنیاد نوبل می‌گوید او نخستین کسی بود که دو جایزهٔ نوبل گرفت."
+        wiki: [chemistry]
+        step: null
+        src: [nobel-curie-chem]
+      - year: 1914
+        about: true
+        work: {en: "Mobile X-ray teams in the First World War", fa: "گروه‌های سیارِ پرتو ایکس در جنگ جهانی اول"}
+        text:
+          en: "During the First World War she organized mobile X-ray teams. Radioactive compounds also became sources of radiation in medicine, where they are used to treat tumours."
+          fa: "در جنگ جهانی اول گروه‌های سیارِ پرتو ایکس را سازمان داد. ترکیب‌های پرتوزا در پزشکی هم سرچشمهٔ پرتو شدند و برای درمانِ تومور به کار می‌روند."
+        wiki: [medicine]
+        step: null
+        src: [nobel-curie-physics, nobel-curie-chem]
+    sources: [nobel-curie-physics, nobel-curie-chem, nobel-curie-bio]
+    not_known:
+      - {en: "The year polonium and radium were found, and the year the X-ray teams began: the pages read do not give them. 1914 only places the war work.", fa: "سال یافتنِ پولونیوم و رادیوم و سال آغازِ کارِ گروه‌های پرتو ایکس: صفحه‌های خوانده‌شده آن‌ها را نمی‌دهند. سال ۱۹۱۴ فقط جای کارِ دورهٔ جنگ را نشان می‌دهد."}
+      - {en: "All three sources are pages of the Nobel Foundation. No independent biography was read.", fa: "هر سه منبع صفحه‌های بنیاد نوبل‌اند. زندگی‌نامهٔ مستقلی خوانده نشد."}
+    living: false
+    portrait: null
+
+  - id: maria-montessori
+    name: {en: "Maria Montessori", fa: "ماریا مونته‌سوری"}
+    also: []
+    year: 1907
+    born: {year: 1870, about: false, place: {en: "Chiaravalle, Italy", fa: "کیاراواله، ایتالیا"}, note: null}
+    died: {year: 1952, about: false, place: {en: "The Netherlands", fa: "هلند"}, note: null}
+    places:
+      - {en: "Rome", fa: "رم"}
+      - {en: "Barcelona", fa: "بارسلون"}
+      - {en: "India (1939 to 1946)", fa: "هند (۱۹۳۹ تا ۱۹۴۶)"}
+    added:
+      en: "A doctor who built a way of teaching young children from watching what they chose to do: prepare the room and the materials, and let the child work."
+      fa: "پزشکی که از تماشای آنچه کودکان خودشان برمی‌گزیدند شیوه‌ای برای آموزشِ خردسالان ساخت: اتاق و ابزار را آماده کن و بگذار کودک کار کند."
+    contributions:
+      - year: 1896
+        about: false
+        work: {en: "A medical degree, and work with children in Rome's asylums", fa: "مدرک پزشکی و کار با کودکان در آسایشگاه‌های رم"}
+        text:
+          en: "The Association Montessori Internationale says she became one of the first female doctors in Italy in 1896. Visiting asylums, she saw children kept in bare rooms and judged that the lack of things to touch and do made their condition worse. She studied the earlier work of Itard and Séguin and used their materials in new ways."
+          fa: "انجمن بین‌المللی مونته‌سوری می‌گوید او در ۱۸۹۶ یکی از نخستین پزشکانِ زن در ایتالیا شد. در بازدید از آسایشگاه‌ها کودکانی را دید که در اتاق‌های خالی نگه داشته می‌شدند و داوری کرد که نبودِ چیزی برای لمس کردن و کاری برای انجام دادن حالشان را بدتر می‌کند. کارهای پیشینِ ایتار و سگَن را خواند و ابزارهای آنان را به شیوه‌هایی تازه به کار برد."
+        wiki: [medicine, education]
+        step: null
+        src: [ami-montessori]
+      - year: 1907
+        about: false
+        work: {en: "The first Casa dei Bambini (Children's House)", fa: "نخستین «خانهٔ کودکان» (Casa dei Bambini)"}
+        text:
+          en: "Opened on 6 January 1907 for the young children of working families in the San Lorenzo district of Rome. She put many activities and materials in the room and kept only those the children took up. Her conclusion: in a place made for their development, children can educate themselves. Her association says five-year-olds were soon reading and writing; no independent study of the results was read for this profile."
+          fa: "در ۶ ژانویهٔ ۱۹۰۷ برای خردسالانِ خانواده‌های کارگر در محلهٔ سن لورنتسوی رم گشوده شد. او کارها و ابزارهای بسیاری در اتاق گذاشت و تنها آن‌هایی را نگه داشت که کودکان به سراغشان می‌رفتند. نتیجه‌ای که گرفت: در جایی که برای رشدشان ساخته شده باشد، کودکان می‌توانند خودشان را آموزش دهند. انجمنِ او می‌گوید پنج‌ساله‌ها به‌زودی می‌خواندند و می‌نوشتند؛ برای این نمایه هیچ پژوهشِ مستقلی دربارهٔ نتیجه‌ها خوانده نشد."
+        wiki: [education, educational-sciences]
+        step: null
+        src: [ami-montessori]
+      - year: 1909
+        about: false
+        work: {en: "The first training course for teachers, and her first book", fa: "نخستین دورهٔ آموزشِ آموزگاران و نخستین کتاب او"}
+        text:
+          en: "In 1909 she taught her approach to about 100 students, and her notes became a book that appeared in English in 1912 as The Montessori Method. In 1929 she set up the Association Montessori Internationale to continue the work. In 1936, two years after she refused to let her schools become part of Mussolini's fascist youth movement, all Montessori schools in Italy were closed. In India during the war she and her son trained over 1,500 teachers."
+          fa: "در ۱۹۰۹ شیوه‌اش را به حدود ۱۰۰ دانشجو آموخت و یادداشت‌هایش کتابی شد که در ۱۹۱۲ به انگلیسی با عنوان «روش مونته‌سوری» درآمد. در ۱۹۲۹ انجمن بین‌المللی مونته‌سوری را بنیاد نهاد تا کار ادامه یابد. در ۱۹۳۶، دو سال پس از آنکه نپذیرفت مدرسه‌هایش بخشی از جنبشِ جوانانِ فاشیستِ موسولینی شوند، همهٔ مدرسه‌های مونته‌سوری در ایتالیا بسته شد. در سال‌های جنگ در هند، او و پسرش بیش از ۱۵۰۰ آموزگار را آموزش دادند."
+        wiki: [education, authoritarianism]
+        step: null
+        src: [ami-montessori]
+    sources: [ami-montessori]
+    not_known:
+      - {en: "How well the method works compared with other schooling. The only source read is the biography published by the association she founded, which is not independent.", fa: "اینکه این شیوه در سنجش با آموزش‌های دیگر چه اندازه کارآمد است. تنها منبعِ خوانده‌شده زندگی‌نامه‌ای است که انجمنِ بنیادنهادهٔ خودِ او منتشر کرده و مستقل نیست."}
+      - {en: "The town where she died: the source says only a holiday home in the Netherlands.", fa: "شهری که در آن درگذشت: منبع تنها از خانه‌ای ییلاقی در هلند می‌گوید."}
     living: false
     portrait: null
 
@@ -772,6 +1133,102 @@ people:
         src: [mt-einstein, sep-popper]
     sources: [nobel-einstein, mt-einstein, sep-popper]
     not_known: []
+    living: false
+    portrait: null
+
+  - id: walter-lippmann
+    name: {en: "Walter Lippmann", fa: "والتر لیپمن"}
+    also: []
+    year: 1922
+    born: {year: 1889, about: false, place: null, note: null}
+    died: {year: 1974, about: false, place: null, note: null}
+    places:
+      - {en: "Harvard University (student)", fa: "دانشگاه هاروارد (دانشجو)"}
+      - {en: "New York: the New Republic, the New York World, the New York Herald Tribune", fa: "نیویورک: نشریهٔ نیو ریپابلیک، روزنامه‌های نیویورک ورلد و نیویورک هرالد تریبیون"}
+    added:
+      en: "A journalist who argued that people do not act on the world itself but on the pictures of it in their heads, and that those who supply the pictures can make public opinion."
+      fa: "روزنامه‌نگاری که گفت مردم نه بر پایهٔ خودِ جهان، بلکه بر پایهٔ تصویرهایی که از آن در سر دارند رفتار می‌کنند، و هر که این تصویرها را فراهم کند می‌تواند افکار عمومی را بسازد."
+    contributions:
+      - year: 1922
+        about: false
+        work: {en: "Public Opinion", fa: "«افکار عمومی» (Public Opinion)"}
+        text:
+          en: "The first chapter is called \"The World Outside and the Pictures in Our Heads\". Between a person and the real world, he wrote, stands a \"pseudo-environment\", and people respond to that. We see through stereotypes: \"we define first and then see\". He wrote of \"the manufacture of consent\": an old art that, joined to psychology and modern means of communication, had made persuasion \"a regular organ of popular government\". He described this; the book is an analysis, not a manual."
+          fa: "نام فصل نخست این است: «جهانِ بیرون و تصویرهای درون سرِ ما». او نوشت که میان انسان و جهانِ واقعی یک «شبه‌محیط» جای دارد و مردم به همان پاسخ می‌دهند. ما از پشتِ کلیشه‌ها می‌بینیم: «نخست تعریف می‌کنیم و سپس می‌بینیم». از «ساختنِ رضایت» نوشت: هنری کهن که در پیوند با روان‌شناسی و ابزارهای نوینِ ارتباط، اقناع را «اندامی همیشگی از حکومت مردمی» کرده بود. او این را وصف کرد؛ کتاب تحلیل است، نه دستورِ کار."
+        wiki: [propaganda, communication-studies, democracy, media-literacy]
+        step: null
+        src: [pg-lippmann-po, yale-lippmann]
+      - year: 1931
+        about: false
+        work: {en: "The column \"Today and Tomorrow\"", fa: "ستون «امروز و فردا»"}
+        text:
+          en: "After seven years as an editor of the New Republic (1914 to 1921) and nine at the New York World, he began in 1931 a political column that Yale's guide to his writings says ran in over 200 newspapers and reached perhaps ten million readers. The same guide says that at the World he \"learned to interpret the opinion of Americans and to guide it\"."
+          fa: "پس از هفت سال ویراستاری در نیو ریپابلیک (۱۹۱۴ تا ۱۹۲۱) و نُه سال کار در نیویورک ورلد، در ۱۹۳۱ ستونی سیاسی آغاز کرد که به گفتهٔ راهنمای دانشگاه ییل بر نوشته‌های او در بیش از ۲۰۰ روزنامه چاپ می‌شد و شاید به ده میلیون خواننده می‌رسید. همان راهنما می‌گوید او در نیویورک ورلد «آموخت که عقیدهٔ آمریکاییان را تفسیر کند و راه ببرد»."
+        wiki: [communication-studies]
+        step: null
+        src: [yale-lippmann]
+    sources: [pg-lippmann-po, yale-lippmann]
+    not_known:
+      - {en: "Where he was born and died, and the day of his birth: Yale's guide gives only 1889 and his death on 14 December 1974 at eighty-five.", fa: "زادگاه و جای درگذشت او و روز تولدش: راهنمای ییل تنها سال ۱۸۸۹ و درگذشتش در ۱۴ دسامبر ۱۹۷۴ در هشتادوپنج‌سالگی را می‌دهد."}
+      - {en: "What scholars say about the book. Only the book itself and a library guide were read; the guide was compiled by an admiring collector and praises him. No Stanford Encyclopedia entry on Lippmann was found.", fa: "اینکه پژوهشگران دربارهٔ این کتاب چه می‌گویند. تنها خودِ کتاب و یک راهنمای کتابخانه‌ای خوانده شد؛ راهنما را مجموعه‌داری ستایشگر فراهم کرده و او را می‌ستاید. در دانشنامهٔ استنفورد مدخلی برای لیپمن یافت نشد."}
+    living: false
+    portrait: null
+
+  - id: edward-bernays
+    name: {en: "Edward Bernays", fa: "ادوارد برنیز"}
+    also: ["Edward L. Bernays"]
+    year: 1928
+    born: {year: 1891, about: false, place: {en: "Vienna (today Austria); his family moved to New York when he was an infant", fa: "وین (اتریش امروز)؛ خانواده‌اش در نوزادیِ او به نیویورک رفتند"}, note: null}
+    died: {year: 1995, about: false, place: null, note: null}
+    places:
+      - {en: "New York", fa: "نیویورک"}
+    added:
+      en: "He made propaganda a paid profession under a new name, public relations, and wrote openly that a few people shape what the public thinks. His contribution is to propaganda, not to science or its method: he is here because the methods he sold are what readers need to learn to recognise."
+      fa: "پروپاگاندا را با نامی تازه، روابط عمومی، به پیشه‌ای مزدی بدل کرد و آشکارا نوشت که گروهی اندک آنچه مردم می‌اندیشند را شکل می‌دهند. سهم او در پروپاگاندا است، نه در دانش یا روش آن: او از این رو اینجاست که خواننده باید شیوه‌هایی را که او می‌فروخت بشناسد."
+    contributions:
+      - year: 1917
+        about: true
+        work: {en: "Propagandist for the US government in the First World War", fa: "پروپاگاندیستِ دولت آمریکا در جنگ جهانی اول"}
+        text:
+          en: "A historian writing for the American Historical Association says he \"served as a propagandist for the US Committee on Public Information during World War I\". Later he worked for large American companies; the article names General Motors and the United Fruit Company."
+          fa: "تاریخ‌نگاری که برای انجمن تاریخ آمریکا می‌نویسد می‌گوید او «در جنگ جهانی اول پروپاگاندیستِ کمیتهٔ اطلاعات عمومیِ آمریکا بود». بعدها برای شرکت‌های بزرگ آمریکایی کار کرد؛ مقاله از جنرال موتورز و یونایتد فروت نام می‌برد."
+        wiki: [propaganda]
+        step: null
+        src: [aha-bernays]
+      - year: 1923
+        about: false
+        work: {en: "Crystallizing Public Opinion", fa: "«شکل دادن به افکار عمومی» (Crystallizing Public Opinion)"}
+        text:
+          en: "This book came out the year after Walter Lippmann's Public Opinion, and the same historian says Lippmann's theories directly inspired it. Lippmann analysed how opinion is made; Bernays offered to make it for clients."
+          fa: "این کتاب یک سال پس از «افکار عمومی» والتر لیپمن درآمد و همان تاریخ‌نگار می‌گوید نظریه‌های لیپمن سرچشمهٔ مستقیم آن بود. لیپمن تحلیل کرد که افکار عمومی چگونه ساخته می‌شود؛ برنیز پیشنهاد داد آن را برای مشتریان بسازد."
+        wiki: [propaganda, persuasion]
+        step: null
+        src: [aha-bernays, pg-bernays-propaganda, yale-lippmann]
+      - year: 1928
+        about: false
+        work: {en: "Propaganda", fa: "«پروپاگاندا» (Propaganda)"}
+        text:
+          en: "The book opens: \"The conscious and intelligent manipulation of the organized habits and opinions of the masses is an important element in democratic society.\" Those who do it, he wrote, are \"an invisible government which is the true ruling power of our country\". He presented this as normal and useful, and gave the specialist a new name: \"public relations counsel\". These are his claims about his own trade, not findings."
+          fa: "کتاب چنین آغاز می‌شود: «دست‌کاریِ آگاهانه و هوشمندانهٔ عادت‌ها و عقیده‌های سازمان‌یافتهٔ توده‌ها عنصری مهم در جامعهٔ دموکراتیک است.» به نوشتهٔ او، کسانی که چنین می‌کنند «دولتی نادیدنی‌اند که قدرتِ راستینِ فرمانروا در کشور ماست». او این را عادی و سودمند نشان داد و به این کارشناس نامی تازه داد: «مشاور روابط عمومی». این‌ها ادعاهای او دربارهٔ پیشهٔ خودش است، نه یافتهٔ پژوهشی."
+        wiki: [propaganda, edward-bernays, manipulation, democracy]
+        step: null
+        src: [pg-bernays-propaganda]
+      - year: 1929
+        about: false
+        work: {en: "The \"torches of freedom\" parade, for a tobacco company", fa: "راه‌پیمایی «مشعل‌های آزادی» برای یک شرکت دخانیات"}
+        text:
+          en: "Hired by the American Tobacco Company, he arranged for young women to smoke in public in New York's Easter parade. The cigarettes were presented as \"torches of freedom\", a phrase that came from a psychoanalyst: a product tied to women's emancipation to sell more of it. He is often portrayed as a sinister manipulator who applied the ideas of his uncle Sigmund Freud (in a documentary by Adam Curtis and a critique by Stuart Ewen). The historian read here argues that he was a publicist and tactician more than a theorist, \"less Freud's protégé than he was his admiring nephew and literary agent\"."
+          fa: "او که شرکت دخانیات آمریکا (American Tobacco) به کارش گرفته بود، ترتیبی داد تا زنانِ جوان در راه‌پیماییِ عید پاکِ نیویورک در برابر چشم مردم سیگار بکشند. سیگارها «مشعل‌های آزادی» نامیده شدند، عبارتی که از یک روان‌کاو آمد: پیوند زدنِ یک کالا به آزادیِ زنان برای فروشِ بیشتر. او را اغلب دست‌کاری‌کننده‌ای شوم نشان می‌دهند که اندیشه‌های خویشاوندش زیگموند فروید را به کار بست (در مستندی از آدام کرتیس و نقدی از استوارت یوئن). تاریخ‌نگارِ خوانده‌شده در اینجا می‌گوید او بیشتر تبلیغات‌چی و اهلِ تاکتیک بود تا نظریه‌پرداز، و «کمتر دست‌پروردهٔ فروید و بیشتر خویشاوندِ ستایشگر و کارگزارِ ادبیِ او»."
+        wiki: [persuasion, manipulation, edward-bernays]
+        step: null
+        src: [aha-bernays]
+        disputed: true
+    sources: [aha-bernays, pg-bernays-propaganda, emerson-bernays, yale-lippmann]
+    not_known:
+      - {en: "The day and place of his death, and the day of his birth: the pages read give only the years 1891 and 1995 (a library heading) and Vienna as his birthplace.", fa: "روز و جای درگذشت او و روز تولدش: صفحه‌های خوانده‌شده تنها سال‌های ۱۸۹۱ و ۱۹۹۵ (در سرعنوانِ یک کتابخانه) و وین را به‌عنوان زادگاه می‌دهند."}
+      - {en: "Through which parent he was Freud's nephew: the source says only \"nephew\". Farsi has no single word for that, so the Farsi draft says \"relative\".", fa: "اینکه از سوی پدر با فروید خویشاوند بود یا مادر: منبع تنها واژهٔ nephew را می‌آورد که در فارسی برابرِ یگانه‌ای ندارد؛ پس پیش‌نویس فارسی «خویشاوند» می‌گوید."}
+      - {en: "Whether his campaigns worked as he claimed: no measurement of their effect was read. Much of what is told about him comes from his own accounts.", fa: "اینکه آیا کارزارهایش چنان‌که ادعا می‌کرد اثر داشت: هیچ سنجشی از اثر آن‌ها خوانده نشد. بسیاری از آنچه دربارهٔ او گفته می‌شود از روایت‌های خودِ اوست."}
+      - {en: "His work for the United Fruit Company: the source read names the company as a client and gives no detail, so none is given here. The Library of Congress, which holds his papers, refused the automated fetch.", fa: "کار او برای شرکت یونایتد فروت: منبعِ خوانده‌شده این شرکت را در شمار مشتریانش نام می‌برد و جزئیاتی نمی‌دهد؛ پس اینجا هم جزئیاتی نیامده است. کتابخانهٔ کنگره، که اسناد او را نگه می‌دارد، به واکشیِ خودکار پاسخ نداد."}
     living: false
     portrait: null
 
@@ -849,6 +1306,94 @@ people:
     living: false
     portrait: null
 
+  - id: hannah-arendt
+    name: {en: "Hannah Arendt", fa: "هانا آرنت"}
+    also: []
+    year: 1951
+    born: {year: 1906, about: false, place: {en: "Hannover, Germany", fa: "هانوفر، آلمان"}, note: null}
+    died: {year: 1975, about: false, place: {en: "New York, USA", fa: "نیویورک، آمریکا"}, note: null}
+    places:
+      - {en: "Paris (1933 to 1939, working for Jewish refugee organisations)", fa: "پاریس (۱۹۳۳ تا ۱۹۳۹، کار برای سازمان‌های پناهندگان یهودی)"}
+      - {en: "New York: the New School for Social Research", fa: "نیویورک: مدرسهٔ نو برای پژوهش‌های اجتماعی (New School)"}
+    added:
+      en: "A political thinker who fled Nazi Germany and then asked how such rule became possible: through propaganda aimed at people who can no longer tell fact from fiction."
+      fa: "اندیشمندی سیاسی که از آلمانِ نازی گریخت و سپس پرسید چنین فرمانروایی‌ای چگونه ممکن شد: با پروپاگاندایی رو به مردمی که دیگر نمی‌توانند واقعیت را از خیال بازشناسند."
+    contributions:
+      - year: 1951
+        about: false
+        work: {en: "The Origins of Totalitarianism", fa: "«ریشه‌های توتالیتاریسم»"}
+        text:
+          en: "A study of the Nazi and Stalinist regimes. She held that totalitarian rule was a new form of government, different from older tyranny, and that its supporters were recruited through propaganda from masses of uprooted, lonely people. Her sentence: the ideal subject of such rule is not the convinced Nazi or Communist, \"but people for whom the distinction between fact and fiction ... and the distinction between true and false ... no longer exist\"."
+          fa: "پژوهشی دربارهٔ رژیم‌های نازی و استالینی. او بر آن بود که فرمانرواییِ توتالیتر گونه‌ای تازه از حکومت است، جدا از خودکامگی‌های کهن، و هوادارانش با پروپاگاندا از میان توده‌های ریشه‌کن‌شده و تنها گرد آمدند. جملهٔ او: رعیتِ آرمانیِ چنین حکومتی نه نازیِ باورمند است و نه کمونیستِ باورمند، «بلکه مردمی‌اند که برایشان مرزِ واقعیت و خیال ... و مرزِ راست و دروغ ... دیگر وجود ندارد»."
+        wiki: [propaganda, authoritarianism, political-science]
+        step: null
+        src: [sep-arendt]
+      - year: 1963
+        about: false
+        work: {en: "Eichmann in Jerusalem: A Report on the Banality of Evil", fa: "«آیشمن در اورشلیم: گزارشی دربارهٔ ابتذال شر»"}
+        text:
+          en: "She reported on the trial of a Nazi official who organised deportations, and saw in him a \"clown\" and not a \"monster\". The Stanford Encyclopedia calls it her most controversial book: many critics said she had mistaken a fanatical antisemite for a mere bureaucrat. The same entry notes that she never wrote that he only followed orders, held him fully responsible and supported the death sentence."
+          fa: "او از دادگاهِ یک مأمورِ نازی که تبعیدها را سازمان می‌داد گزارش نوشت و در او «دلقک» دید، نه «هیولا». دانشنامهٔ استنفورد این کتاب را جنجالی‌ترین اثر او می‌نامد: منتقدانِ بسیاری گفتند او یک یهودستیزِ متعصب را با کارمندی ساده اشتباه گرفته است. همان مدخل یادآوری می‌کند که آرنت هرگز ننوشت او فقط دستور اجرا می‌کرد؛ او را کاملاً مسئول دانست و از حکم اعدام پشتیبانی کرد."
+        wiki: [ethics, authoritarianism]
+        step: null
+        src: [sep-arendt]
+        disputed: true
+      - year: 1968
+        about: true
+        work: {en: "The essay \"Truth and Politics\"", fa: "جستار «حقیقت و سیاست»"}
+        text:
+          en: "She argued that a sound opinion is formed by thinking from the standpoint of others, and that this can only be learned and tested in public, where people exchange views. Opinion and truth are different things for her: a fact \"precludes debate\", while debate is the essence of political life. She cites Kant: whoever takes away the freedom to communicate thoughts in public also takes away the freedom to think."
+          fa: "او استدلال کرد که عقیدهٔ سنجیده از اندیشیدن از جایگاهِ دیگران ساخته می‌شود، و این تنها در میدان عمومی، جایی که مردم نظرهایشان را با هم در میان می‌گذارند، آموخته و آزموده می‌شود. نزد او عقیده و حقیقت دو چیزند: واقعیت «راهِ بحث را می‌بندد»، حال آنکه بحث جوهرِ زندگیِ سیاسی است. از کانت نقل می‌کند: هر که آزادیِ بیانِ اندیشه در برابر همگان را بگیرد، آزادیِ اندیشیدن را هم گرفته است."
+        wiki: [democracy, deliberative-democracy, epistemology]
+        step: null
+        src: [sep-arendt]
+    sources: [sep-arendt]
+    not_known:
+      - {en: "The year of \"Truth and Politics\": the entry read places it in her collection Between Past and Future (1961, revised edition 1968) and does not date the essay. 1968 only places it.", fa: "سال جستار «حقیقت و سیاست»: مدخلِ خوانده‌شده آن را در مجموعهٔ «میان گذشته و آینده» (۱۹۶۱، ویراست بازنگری‌شده ۱۹۶۸) جای می‌دهد و برای خودِ جستار تاریخی نمی‌آورد. سال ۱۹۶۸ فقط جای آن را نشان می‌دهد."}
+      - {en: "This profile rests on one source, the Stanford Encyclopedia entry. Her own books were not read today.", fa: "این نمایه بر یک منبع، مدخل دانشنامهٔ استنفورد، تکیه دارد. کتاب‌های خودِ او امروز خوانده نشد."}
+    living: false
+    portrait: null
+
+  - id: rosalind-franklin
+    name: {en: "Rosalind Franklin", fa: "روزالیند فرانکلین"}
+    also: []
+    year: 1952
+    born: {year: 1920, about: false, place: null, note: null}
+    died: {year: 1958, about: false, place: null, note: null}
+    places:
+      - {en: "Cambridge (PhD)", fa: "کمبریج (دکتری)"}
+      - {en: "Paris", fa: "پاریس"}
+      - {en: "King's College London", fa: "کینگز کالج لندن"}
+      - {en: "Birkbeck College, London", fa: "کالج برکبک، لندن"}
+    added:
+      en: "Her X-ray pictures of DNA gave the evidence from which the shape of the molecule, the double helix, was worked out."
+      fa: "عکس‌های پرتو ایکسِ او از دی‌ان‌ای شاهدی را فراهم کرد که شکلِ این مولکول، مارپیچ دوگانه، از روی آن به دست آمد."
+    contributions:
+      - year: 1952
+        about: false
+        work: {en: "X-ray diffraction images of DNA, among them \"Photograph 51\"", fa: "تصویرهای پراش پرتو ایکس از دی‌ان‌ای، از جمله «عکس ۵۱»"}
+        text:
+          en: "By controlling how much water the samples held, she showed that DNA exists in two forms, A and B. In May 1952 she and her research student Raymond Gosling took the image of the B form now called Photograph 51. King's College London says her colleague Maurice Wilkins showed it to James Watson without her agreement or knowledge, and that it gave Watson and Francis Crick vital information for their model of 1953. A paper by Franklin and Gosling appeared in Nature beside theirs."
+          fa: "او با مهارِ مقدارِ آبِ نمونه‌ها نشان داد که دی‌ان‌ای دو شکل دارد: A و B. در مه ۱۹۵۲ او و دانشجوی پژوهشی‌اش ریموند گاسلینگ تصویری از شکل B گرفتند که امروز «عکس ۵۱» نام دارد. کینگز کالج لندن می‌گوید همکارش موریس ویلکینز آن را بی رضایت و بی آگاهیِ او به جیمز واتسون نشان داد، و این تصویر برای مدلِ سال ۱۹۵۳ به واتسون و فرانسیس کریک آگاهیِ حیاتی داد. مقاله‌ای از فرانکلین و گاسلینگ در مجلهٔ نیچر کنارِ مقالهٔ آنان چاپ شد."
+        wiki: [genetics, biology, research-ethics]
+        step: null
+        src: [kcl-franklin, kcl-franklin-dna, nobel-dna-1962]
+      - year: 1955
+        about: true
+        work: {en: "The structure of viruses, at Birkbeck College", fa: "ساختار ویروس‌ها، در کالج برکبک"}
+        text:
+          en: "She left King's in 1953 and set up a research team at Birkbeck to study the structure of viruses. King's College London says the papers she and her team published before her death in 1958 laid the foundations of structural virology."
+          fa: "در ۱۹۵۳ کینگز را ترک کرد و در برکبک گروهی پژوهشی برای بررسیِ ساختار ویروس‌ها ساخت. کینگز کالج لندن می‌گوید مقاله‌هایی که او و گروهش پیش از مرگش در ۱۹۵۸ منتشر کردند پایه‌های ویروس‌شناسیِ ساختاری را گذاشت."
+        wiki: [biology]
+        step: null
+        src: [kcl-franklin]
+    sources: [kcl-franklin, kcl-franklin-dna, nobel-dna-1962]
+    not_known:
+      - {en: "The credit. The 1962 Nobel Prize went to Watson, Crick and Wilkins. The Nobel Foundation's own summary says that Wilkins and Franklin provided the key X-ray patterns the model was built on. King's says she could not be given the prize because she had died in 1958. How much she herself had understood of the structure was not in the pages read.", fa: "سهمِ او در اعتبارِ این کشف. جایزهٔ نوبل ۱۹۶۲ به واتسون، کریک و ویلکینز رسید. خلاصهٔ خودِ بنیاد نوبل می‌گوید ویلکینز و فرانکلین الگوهای کلیدیِ پرتو ایکس را فراهم کردند که مدل بر آن‌ها ساخته شد. کینگز می‌گوید جایزه نمی‌توانست به او داده شود چون در ۱۹۵۸ درگذشته بود. اینکه خودش چه اندازه از ساختار را دریافته بود در صفحه‌های خوانده‌شده نبود."}
+      - {en: "Where and on what day she was born and died. When she came to King's: one King's page says she joined in 1950, another that she was a research fellow from 1951 to 1953. Both pages are by the college where she worked; the US National Library of Medicine's profile and Nature could not be fetched.", fa: "جا و روز تولد و درگذشت او. زمانِ آمدنش به کینگز: یک صفحهٔ کینگز می‌گوید در ۱۹۵۰ پیوست و صفحهٔ دیگر می‌گوید از ۱۹۵۱ تا ۱۹۵۳ پژوهشگر آنجا بود. هر دو صفحه از همان دانشگاهی است که او در آن کار می‌کرد؛ نمایهٔ کتابخانهٔ ملی پزشکی آمریکا و مجلهٔ نیچر واکشی نشدند."}
+    living: false
+    portrait: null
+
   - id: kuhn
     name: {en: "Thomas Kuhn", fa: "تامس کوهن"}
     also: []
@@ -904,6 +1449,44 @@ people:
     living: true
     portrait: null
 
+  - id: elinor-ostrom
+    name: {en: "Elinor Ostrom", fa: "الینور اوستروم"}
+    also: ["Elinor Clair Awan"]
+    year: 2009
+    born: {year: 1933, about: false, place: {en: "Los Angeles, California, USA", fa: "لس آنجلس، کالیفرنیا، آمریکا"}, note: null}
+    died: {year: 2012, about: false, place: {en: "Bloomington, Indiana, USA", fa: "بلومینگتون، ایندیانا، آمریکا"}, note: null}
+    places:
+      - {en: "University of California, Los Angeles (PhD 1965)", fa: "دانشگاه کالیفرنیا در لس آنجلس (دکتری ۱۹۶۵)"}
+      - {en: "Indiana University, Bloomington", fa: "دانشگاه ایندیانا، بلومینگتون"}
+    added:
+      en: "She went and looked at how people really share pastures, forests and fishing waters, and found that they often make and keep their own rules, without a state or a private owner."
+      fa: "رفت و دید مردم در عمل چراگاه، جنگل و آب‌های ماهیگیری را چگونه با هم به کار می‌برند، و دریافت که اغلب خودشان قاعده می‌گذارند و نگهش می‌دارند؛ بی دولت و بی مالکِ خصوصی."
+    contributions:
+      - year: 1973
+        about: true
+        work: {en: "The Workshop in Political Theory and Policy Analysis, Indiana University", fa: "«کارگاه نظریهٔ سیاسی و تحلیل سیاست» در دانشگاه ایندیانا"}
+        text:
+          en: "She and Vincent Ostrom set up this research centre in the early 1970s so that scholars of economics, political science and other fields would work together. For a later forest programme in many countries, she writes, they did not fly in to collect data: researchers who lived in each country did the studies, and a core staff in each centre was trained in the methods of collecting data."
+          fa: "او و وینسنت اوستروم این مرکز پژوهشی را در آغاز دههٔ ۱۹۷۰ ساختند تا پژوهشگرانِ اقتصاد، علوم سیاسی و رشته‌های دیگر با هم کار کنند. او می‌نویسد که برای برنامه‌ای بعدی دربارهٔ جنگل‌ها در کشورهای بسیار، خودشان برای گردآوریِ داده پرواز نکردند: پژوهشگرانی که در هر کشور می‌زیستند مطالعه‌ها را انجام دادند و در هر مرکز گروهی اصلی شیوه‌های گردآوریِ داده را آموزش دید."
+        wiki: [political-science, research-methods]
+        step: null
+        src: [nobel-ostrom-bio]
+      - year: 2009
+        about: false
+        work: {en: "The analysis of how commons are governed; the Prize in Economic Sciences, shared", fa: "تحلیلِ چگونگیِ ادارهٔ منابع مشترک؛ جایزهٔ علوم اقتصادی، مشترک"}
+        text:
+          en: "Economists had long held that a resource used in common would be over-used and destroyed. The Nobel Foundation says she disproved this with field studies of small communities: users set up rules over time for caring for the resource. The prize committee's words are more careful: the outcomes are, \"more often than not, better than predicted by standard theories\", and she described which rules lead to success. She received half of the 2009 prize, \"for her analysis of economic governance, especially the commons\"."
+          fa: "اقتصاددانان دیرزمانی بر آن بودند که منبعی که همه با هم به کار ببرند بیش از اندازه مصرف و نابود می‌شود. بنیاد نوبل می‌گوید او با مطالعه‌های میدانی در جامعه‌های کوچک این را رد کرد: کاربران با گذشتِ زمان برای نگهداری از منبع قاعده می‌گذارند. واژه‌های کمیتهٔ جایزه محتاطانه‌تر است: نتیجه‌ها «بیشتر وقت‌ها بهتر از پیش‌بینیِ نظریه‌های رایج» است، و او وصف کرد کدام قاعده‌ها به کامیابی می‌انجامد. نیمی از جایزهٔ ۲۰۰۹ به او رسید، «برای تحلیلِ او از حکمرانیِ اقتصادی، به‌ویژه منابع مشترک»."
+        wiki: [economics, political-science, participation, ecology]
+        step: null
+        src: [nobel-ostrom, nobel-ostrom-press, nobel-ostrom-bio]
+    sources: [nobel-ostrom, nobel-ostrom-press, nobel-ostrom-bio]
+    not_known:
+      - {en: "The years of her field studies and of her main book: the pages read do not date them, so 2009, the year of the prize, places her on the list.", fa: "سال‌های مطالعه‌های میدانی و کتاب اصلی او: صفحه‌های خوانده‌شده تاریخی برایشان نمی‌دهند؛ پس سال ۲۰۰۹، سال جایزه، جای او را در فهرست نشان می‌دهد."}
+      - {en: "Whether her findings hold for shared knowledge and data, as open science hopes: the pages read speak only of natural resources. All three are pages of the Nobel Foundation; one is her own account of her life.", fa: "اینکه آیا یافته‌هایش دربارهٔ دانش و دادهٔ مشترک هم درست است، چنان‌که علم باز امید دارد: صفحه‌های خوانده‌شده تنها از منابع طبیعی می‌گویند. هر سه، صفحه‌های بنیاد نوبل‌اند؛ یکی روایتِ خودِ او از زندگی‌اش است."}
+    living: false
+    portrait: null
+
   - id: brian-nosek
     name: {en: "Brian Nosek", fa: "برایان نوسک"}
     also: []
@@ -935,8 +1518,16 @@ people:
 not_added:
   - what: "A person for the Budapest Open Access Initiative (14 February 2002)"
     why: "The declaration (https://www.budapestopenaccessinitiative.org/read/, read 2026-12-16) is signed by sixteen named participants of a meeting, with first funding from the Open Society Institute. No one person is credited, so it is a moment for a timeline, not a profile."
-  - what: "Edward Bernays (named by the author for I-053 on 2026-12-16)"
-    why: "Not in this task's list. He has a wiki page (site/wiki/wiki-edward-bernays.md) and an event in site/timelines/propaganda.yml; a profile can be made from the sources of that page."
+  - what: "John Dewey (education and democracy)"
+    why: "A strong candidate with two Stanford Encyclopedia entries (https://plato.stanford.edu/entries/dewey/ and .../dewey-political/), fetched 2026-12-16 but not read closely enough to write from. Left for the next round, not rejected."
+  - what: "A second, independent source for Zhang Heng, Hypatia, Aryabhata, Brahmagupta, Shen Kuo (each rests on MacTutor alone), Hannah Arendt (one Stanford entry) and Maria Montessori (her own association)"
+    why: "MacTutor has no page for Marie Curie or Rosalind Franklin. No Stanford Encyclopedia entry was found at the addresses tried for Lippmann and for propaganda; none was looked for under Bernays or Montessori. The Library of Congress (Bernays papers), the US National Library of Medicine (Franklin), Nature, History Today and the Pulitzer Prizes site refused or did not answer the automated fetch on 2026-12-16. The thin sourcing is said in each profile's not_known."
+  - what: "Bernays and the United Fruit Company (Guatemala); his effect on Nazi propaganda"
+    why: "Often told. The sources read on 2026-12-16 name United Fruit only as a client and say nothing of the second, so neither is in his profile."
+  - what: "\"First\" claims that the sources do not make"
+    why: "Not written: Marie Curie as the first woman to win a Nobel Prize, Elinor Ostrom as the first woman to win the economics prize, Ada Lovelace as \"the first programmer\" (the sources say \"many consider\" and that biographers debate it), Shen Kuo as first to describe the compass. They may be true; the pages read today do not state them."
+  - what: "More women, and people from Africa, Latin America, Japan, Korea and the later Islamic world; nobody from China or India after 1100"
+    why: "The selection is wider than it was (six women, two people from China, two from India) but still follows what English-language reference sites cover well. Each new name needs its sources read; a historian should say who is missing (ticket P7)."
   - what: "Portraits"
     why: "None used. A picture needs a verified public-domain source and a person's check."
   - what: "Hijri or Solar Hijri years beside the Gregorian ones"
