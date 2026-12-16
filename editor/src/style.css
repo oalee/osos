@@ -343,3 +343,7 @@ span.raw-i:has(.xref) { white-space: normal; }
 
 .card.check { border-left: 3px solid var(--warn); background: var(--warn-bg); }
 .card.check .chk-text { font-size: 14px; margin: 4px 0 8px; }
+
+.modal.ask { max-width: 34em; } .modal.ask label { display: block; margin: 10px 0 3px; font-weight: 600; font-size: 14px; }
+.modal.ask select, .modal.ask textarea { width: 100%; font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); }
+.ask-row { padding: 4px 0; border-top: 1px solid var(--line); font-size: 14px; }

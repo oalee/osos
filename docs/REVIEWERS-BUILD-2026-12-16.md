@@ -81,3 +81,21 @@ Notes: the running editor on port 8130 must be restarted to read the new config 
 numbers (5.86) are not stored; the place is found by its first words, which survives edits above it but not a rewrite of that
 sentence (then the card disappears; a check "lost its place" warning is not built). The remaining 7 open checks (chapters 3, 4,
 7) have no place yet. Source view shows no check cards (reviewers use Rich text).
+
+## R5: Ask the data
+
+In the editor, a header button "Ask the data" (in More on a phone) opens a form: which claim (the margin checks, or another), the
+table wanted, an optional program (pasted text; a file upload is not built), and the line "the data stays with the author;
+answers are totals never below 10 accounts; published without your name". Send writes one Markdown file per request,
+`requests/D-<day>-<4 hex>.md`, in the private folder `/home/al/claude/osos-review/wlf-data-requests` (a root "WLF data requests" in
+`editor/config.json`, private, kept in the private history; reviewers cannot open it). The file holds the claim, the table, the
+program, the pseudonym, an empty Answer and `status: asked`. The reviewer sees her own requests with their state (Asked, waiting;
+Answered; Declined with reason) and the totals. The author answers by editing the file in the editor: set `status` to answered
+or declined (with `reason`), write the Answer as totals, set `publish: "yes"`.
+Public page: `tools/data_requests.py publish DIR OUT.md` writes `paper/wlf-data-requests.md` (in the WLF repository) from answered
+or declined requests marked publish yes: claim, table, state, answer or reason; never the pseudonym, program or time. It runs the
+word-list scan (R9) first and stops on a hit. The page exists now with no requests; it is not linked from `wlf-data.md` and has no
+door (page map: a new page gets no door unless the author asks).
+Limits: 20 requests per person, claim 200 characters, table 1500, program 8000. The "within N days" promise is a fixed 14 in the
+code, not the author's choice (a setting is needed). The running editor needs a restart to read the new root. Test:
+`editor/test/live/ask-data.js` (pass); shots `r5-*.png`.

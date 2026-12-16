@@ -31,8 +31,8 @@ openr = work / "open"
 if not openr.exists():   # a second, NOT blind root (like the public Site)
     openr.mkdir(); subprocess.run(["git", "init", "-q", str(openr)]); (openr / "open.md").write_text("# Open\n\nPublic text.\n")
     subprocess.run(["git", "-C", str(openr), "add", "-A"]); subprocess.run(["git", "-C", str(openr), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "init"])
-(work / "config.json").write_text(json.dumps({"port": 8230, "collab_port": 8231, "roots": [{"label": "Scratch", "path": str(scratch)}, {"label": "Open", "path": str(openr)}], "blind_roots": ["Scratch"],
-                                              "review_dir": str(review), "public_host": "ososcience.duckdns.org", **({"checks": {"Scratch": str(work / "checks.yml")}} if (work / "checks.yml").exists() else {})}))
+(work / "config.json").write_text(json.dumps({"port": 8230, "collab_port": 8231, "roots": [{"label": "Scratch", "path": str(scratch)}, {"label": "Open", "path": str(openr)}] + ([{"label": "Requests", "path": str(work / "requests")}] if (work / "requests").exists() else []), "blind_roots": ["Scratch"], "private_roots": (["Requests"] if (work / "requests").exists() else []), "requests": ({"Scratch": "Requests"} if (work / "requests").exists() else {}),
+                                              "review_dir": str(review), "public_host": "ososcience.duckdns.org", **({"roots_extra": 1} if False else {}), **({"checks": {"Scratch": str(work / "checks.yml")}} if (work / "checks.yml").exists() else {})}))
 env = dict(os.environ, OSOS_EDITOR_USERS=str(work / "users.json"), OSOS_EDITOR_FORCE_REMOTE="1", TEST_SECS=secs)
 os.environ["OSOS_EDITOR_USERS"] = env["OSOS_EDITOR_USERS"]
 sys.path.insert(0, str(EDITOR)); import auth, pseudonym  # noqa: E402

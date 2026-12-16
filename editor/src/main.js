@@ -812,6 +812,7 @@ async function openFile(id) {
   try {
     const f = await api('api/file?id=' + encodeURIComponent(id));
     renderCtx.fileId = id;
+    refreshAsk();
     S.checks = []; api('api/checks?id=' + encodeURIComponent(id)).then((c) => { S.checks = c.checks || []; queueMargin(); }).catch(() => {});
     try { const b = await api('api/bib?id=' + encodeURIComponent(id)); renderCtx.bib = b.entries; renderCtx.bibFiles = b.files; } catch { renderCtx.bib = {}; renderCtx.bibFiles = []; }
     S.id = id; if (rootOf(id) !== S.root && S.roots.includes(rootOf(id))) setRoot(rootOf(id)); if (f.me_name) { S.me.name = f.me_name; setName(); } S.version = f.version; S.saved = f.text; S.baseText = f.text; S.since = f.since; S.sinceDismissed = false; S.highlight = []; S.sinceIdx = undefined; S.draft = null;
@@ -965,6 +966,7 @@ function openMore() {
     row(S.resolvedLabel || 'Resolved (0)', () => { S.panel = true; renderPanel(); }, { disabled: !S.id })];
   if (!S.reviewer) rows.push(row('History', () => $('#btn-history').click(), { sub: 'Earlier versions of this file', disabled: $('#btn-history').disabled }),
     row('Save version', () => $('#btn-version').click(), { sub: 'Give this moment a name', disabled: !S.id }));
+  if (!$('#btn-ask').hidden) rows.push(row('Ask the data', () => $('#btn-ask').click(), { sub: 'Ask the author to run a table' }));
   if (!$('#btn-guest').hidden) rows.push(row('Invite a guest', () => $('#btn-guest').click(), { sub: 'A link for one more person' }));
   rows.push(row(dark ? 'Light colours' : 'Dark colours', () => $('#btn-theme').click()));
   showModal(el('div', { class: 'modal more', role: 'dialog', 'aria-label': 'More' }, ...rows, el('button', { class: 'more-row close', onclick: closeModal }, 'Close')));
@@ -985,6 +987,38 @@ function applyTheme(t) { document.documentElement.dataset.theme = t; $('#btn-the
 $('#btn-theme').addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('osos-editor-theme', t); applyTheme(t); });
 applyTheme(document.documentElement.dataset.theme);
 $('#btn-version').addEventListener('click', () => composer({ title: 'Save a named version', placeholder: 'For example: Draft sent to the committee', multiline: false, submit: async (m) => { await flushSave(); await autosave({ named: true, message: m }); } }));
+
+// ---- Ask the data (R5) ---------------------------------------------------------------------------------------------
+const STATE_WORDS = { asked: 'Asked, waiting', answered: 'Answered', declined: 'Declined' };
+async function refreshAsk() {
+  const b = $('#btn-ask'); b.hidden = true;
+  if (!S.id) return;
+  try { const a = await api('api/asks?id=' + encodeURIComponent(S.id)); S.ask = a; b.hidden = !a.enabled; } catch { S.ask = null; }
+}
+$('#btn-ask').addEventListener('click', async () => {
+  if (!S.id) return;
+  const a = S.ask || { mine: [], totals: {}, days: 14 };
+  const claim = el('select', { 'aria-label': 'Which claim' }, el('option', { value: '' }, 'Choose a claim'),
+    ...(S.checks || []).map((c) => el('option', { value: c.margin }, short(c.margin, 90))), el('option', { value: 'Another claim (I describe it below)' }, 'Another claim'));
+  const table = el('textarea', { rows: 4, 'aria-label': 'The table you want', placeholder: 'For example: per group, the share of users whose top hashtag is not one of the labelled ones, before and after September 2022' });
+  const prog = el('textarea', { rows: 3, 'aria-label': 'A program (optional)', placeholder: 'Optional: paste a program. It is run by the author, on the private data.' });
+  const out = el('div', { class: 'ask-mine' });
+  const paint = (x) => {
+    out.replaceChildren(el('p', { class: 'hint' }, `So far: ${x.totals.asked || 0} waiting, ${x.totals.answered || 0} answered, ${x.totals.declined || 0} declined.`),
+      ...x.mine.map((m) => el('div', { class: 'ask-row' }, el('b', {}, STATE_WORDS[m.status] || m.status), ' ', el('span', {}, m.asked + ' · ' + short(m.claim || '', 90)), m.reason ? el('div', { class: 'hint' }, 'Reason: ' + m.reason) : null)));
+  };
+  paint(a);
+  const send = el('button', { class: 'btn primary', onclick: async () => {
+    try {
+      const r = await api('api/ask', { id: S.id, claim: claim.value, table: table.value, program: prog.value });
+      S.ask = r; paint(r); table.value = ''; prog.value = ''; claim.value = ''; toast('Sent. The author answers within ' + a.days + ' days, as totals.', 'ok');
+    } catch (e) { toast(e.message, 'err'); }
+  } }, 'Send the question');
+  showModal(el('div', { class: 'modal ask', role: 'dialog', 'aria-label': 'Ask the data' }, el('h3', {}, 'Ask the data'),
+    el('p', { class: 'hint' }, 'The data stays with the author. You ask a question; the author runs it and answers with totals (never below 10 accounts). The answer is published, without your name, once the author has read it. Do not write your name, city or university here.'),
+    el('label', {}, 'Which claim?'), claim, el('label', {}, 'The table you want'), table, el('label', {}, 'A program (optional)'), prog, out,
+    el('div', { class: 'row end' }, el('button', { class: 'btn ghost', onclick: closeModal }, 'Close'), send)));
+});
 
 $('#btn-guest').addEventListener('click', () => {
   const sel = el('select', { 'aria-label': 'Role' }, el('option', { value: 'reviewer' }, 'Reviewer: comments and suggestions'), el('option', { value: 'author' }, 'Author: edits the text'));

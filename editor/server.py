@@ -166,6 +166,7 @@ class Store:
         self.top_cache = {}
         self.blind = set(cfg.get("blind_roots", []))
         self.checks_files = dict(cfg.get("checks", {}))
+        self.requests_root = dict(cfg.get("requests", {}))   # R5: root label of a paper -> root label of its private folder of data requests
         self.projects = dict(cfg.get("projects", {}))   # root label -> project slug (the site's api/doors.json), for the project name and "See on the site"
         self.blind_file = self.review_dir / "blind.json"
         self.secret_file = self.review_dir / "collab.secret"
@@ -317,6 +318,71 @@ class Store:
             if c.get("state") == "open" and c.get("kind") != "context" and c.get("margin") and pp.get("file") == p.name and pp.get("anchor"):
                 out.append({"id": c["id"], "kind": c["kind"], "margin": c["margin"], "anchor": pp["anchor"]})
         return {"checks": out}
+
+    # ---- Ask the data (R5): one Markdown file per request, in a private root ------------------------------------------
+    def _ask_root(self, fid, user):
+        label, _, _ = self.resolve(fid, user)
+        rl = self.requests_root.get(label)
+        if not rl or rl not in self.roots:
+            raise Api(404, "Asking the data is not set up for this project")
+        return label, rl, self.roots[rl] / "requests"
+
+    @staticmethod
+    def _front(text):
+        m = re.match(r"---\n(.*?)\n---\n", text, re.S)
+        out = {}
+        for line in (m.group(1) if m else "").splitlines():
+            k, _, v = line.partition(":")
+            v = v.strip()
+            try:
+                v = json.loads(v)
+            except Exception:
+                pass
+            out[k.strip()] = v
+        return out
+
+    def asks(self, fid, user):
+        label, rl, d = self._ask_root(fid, user)
+        mine, tot = [], {"asked": 0, "answered": 0, "declined": 0}
+        for f in sorted(d.glob("D-*.md")) if d.is_dir() else []:
+            fm = self._front(f.read_text("utf-8", "replace"))
+            st = fm.get("status", "asked")
+            if st == "asked":
+                tot["asked"] += 1
+            elif st in tot:
+                tot[st] += 1
+            if fm.get("uid") == user["id"]:
+                mine.append({"id": fm.get("id"), "status": st, "claim": fm.get("claim"), "asked": fm.get("asked"), "reason": fm.get("reason", "")})
+        return {"enabled": True, "mine": mine, "totals": tot, "days": 14}
+
+    def ask(self, fid, user, d):
+        label, rl, dirp = self._ask_root(fid, user)
+        clip = lambda k, n: re.sub(r"[\x00-\x08\x0b-\x1f]", "", str(d.get(k) or "")).strip()[:n]
+        claim, table, program = clip("claim", 200).replace("\n", " "), clip("table", 1500), clip("program", 8000)
+        if not claim or not table:
+            raise Api(400, "Say which claim, and which table you want.")
+        if len(self.asks(fid, user)["mine"]) >= 20:
+            raise Api(429, "You have asked 20 times already. Wait for answers first.")
+        day = datetime.date.today().isoformat()
+        rid = "D-" + day.replace("-", "") + "-" + secrets.token_hex(2)
+        who = self.nm(user, fid)
+        fence = "`" * 3
+        front = "".join(f"{k}: {json.dumps(v, ensure_ascii=False)}\n" for k, v in
+                        (("id", rid), ("status", "asked"), ("asked", day), ("by", who), ("uid", user["id"]), ("claim", claim), ("publish", "no")))
+        body = ("---\n" + front + "---\n\n# Request " + rid + "\n\n## The claim\n\n" + claim + "\n\n## The table asked for\n\n" + table + "\n\n"
+                + ("## Program (optional)\n\n" + fence + "\n" + program.replace(fence, "'''") + "\n" + fence + "\n\n" if program else "")
+                + "## Answer\n\n(The author writes the answer here, as totals. Then set status to answered or declined (add a reason line), and publish to yes.)\n")
+        dirp.mkdir(parents=True, exist_ok=True)
+        f = dirp / (rid + ".md")
+        with self.lock:
+            f.write_text(body, "utf-8")
+            v = self.vcs(rl, f)
+            if v:
+                slug = slugify(who)
+                ident = {"GIT_AUTHOR_NAME": who, "GIT_AUTHOR_EMAIL": f"{slug}@editor.osos.local", "GIT_COMMITTER_NAME": who, "GIT_COMMITTER_EMAIL": f"{slug}@editor.osos.local"}
+                git(v[0], *v[1], "add", "--", v[2], check=False)
+                git(v[0], *v[1], "-c", "commit.gpgsign=false", "commit", "-q", "-m", f"{who}: data request {rid}", "--only", "--", v[2], env=ident, check=False)
+        return {"id": rid, **self.asks(fid, user)}
 
     def asset(self, fid, rel):
         label, root, p = self.resolve(fid)
@@ -971,6 +1037,13 @@ def make_handler(store, port, public_host):
                 if u.path == "/api/checks":
                     store.resolve(q.get("id"), usr)
                     return self.send(200, store.checks(q.get("id")))
+                if u.path == "/api/asks":
+                    try:
+                        return self.send(200, store.asks(q.get("id"), usr))
+                    except Api as e:
+                        if e.code == 404 and "not set up" in e.msg:
+                            return self.send(200, {"enabled": False})
+                        raise
                 if u.path == "/api/asset":
                     store.resolve(q.get("id"), usr)
                     f = store.asset(q.get("id"), q.get("p"))
@@ -1043,6 +1116,8 @@ def make_handler(store, port, public_host):
                 if path == "/api/save":
                     return self.send(200, store.save(d.get("id"), d.get("text", ""), d.get("base_version"), d.get("base"), usr,
                                                      d.get("message"), bool(d.get("force")), bool(d.get("named"))))
+                if path == "/api/ask":
+                    return self.send(200, store.ask(d.get("id"), usr, d))
                 if path == "/api/thread":
                     return self.send(200, store.thread_action(d.get("id"), usr, d))
                 if path == "/api/decide":

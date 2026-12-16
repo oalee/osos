@@ -11,10 +11,15 @@
     {
       "label": "WLF paper",
       "path": "/home/al/claude/osos-projects/wlf-propaganda/paper"
+    },
+    {
+      "label": "WLF data requests",
+      "path": "/home/al/claude/osos-review/wlf-data-requests"
     }
   ],
   "private_roots": [
-    "WLF paper"
+    "WLF paper",
+    "WLF data requests"
   ],
   "review_dir": "/home/al/claude/osos-review",
   "public_host": "ososcience.duckdns.org",
@@ -26,5 +31,8 @@
   ],
   "checks": {
     "WLF paper": "/home/al/claude/osos-projects/wlf-propaganda/study/checks.yml"
+  },
+  "requests": {
+    "WLF paper": "WLF data requests"
   }
 }
