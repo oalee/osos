@@ -3,6 +3,8 @@
 # `field` is the key courses use in paths.yml (`subject` is already a record key). `wiki:` lists wiki overview pages shown as "Reading" while a subject has no course.
 # `check` names a file in checks/ (an objective checked by three questions) or is null ("no check yet"). The state and counts are computed, never typed.
 # AI draft (claude-sonnet-5-5), not reviewed by a person; the Farsi is an AI draft no native speaker has checked.
+# Objectives redrafted 2026-12-16 by claude-fable-5-2 (AI), UX review (docs/REVIEW-2026-12-16-EDUCATION.md): each objective carries `level` (an id of levels.yml), because one line cannot
+# serve a subject from middle school to university. The builder does not show `level` yet (ticket R1). The new Farsi lines are AI drafts no native speaker has checked.
 broad:
   '00':
     en: Generic programmes and qualifications
@@ -42,14 +44,29 @@ fields:
     en: 'How claims become knowledge: evidence, doubt, correction, and the open ways science is done.'
     fa: 'ادعاها چگونه به دانش تبدیل می‌شوند: شواهد، شک، اصلاح، و راه‌های بازی که علم با آن‌ها انجام می‌شود.'
   objectives:
-  - text:
+  - level: everyone
+    text:
       en: Explain how a claim becomes something we can trust.
       fa: توضیح دهید یک ادعا چگونه به چیزی قابل اعتماد تبدیل می‌شود.
     check: what-is-science
-  - text:
+  - level: everyone
+    text:
       en: Name the parts of open science and what each one adds.
       fa: اجزای علم باز را نام ببرید و بگویید هر کدام چه چیزی می‌افزاید.
     check: what-is-open-science
+  - level: middle-school
+    text:
+      en: Plan a fair test of a simple question, changing one thing at a time.
+      fa: برای یک پرسش ساده آزمایشی منصفانه طرح کنید که در آن هر بار فقط یک چیز تغییر می‌کند.
+    check: null
+  - level: university
+    text:
+      en: Read a published study and say what would have to be repeated before you trust it.
+      fa: یک پژوهش منتشرشده را بخوانید و بگویید پیش از اعتماد به آن چه چیزی باید تکرار شود.
+    check: null
+  next:
+    en: Questions for the lessons that have none; a simpler course for schools, reviewed by a teacher.
+    fa: پرسش برای درس‌هایی که هنوز ندارند؛ دوره‌ای ساده‌تر برای مدرسه‌ها که یک معلم آن را بررسی کرده است.
   wiki:
   - wiki-science
   - wiki-scientific-method
@@ -63,13 +80,20 @@ fields:
     en: How people learn, and how to teach so that more people learn.
     fa: مردم چگونه یاد می‌گیرند، و چگونه آموزش دهیم تا بیشتر مردم یاد بگیرند.
   objectives:
-  - text:
+  - level: everyone
+    text:
       en: Say what makes a lesson easier or harder to learn from.
       fa: بگویید چه چیزی یادگرفتن از یک درس را آسان‌تر یا سخت‌تر می‌کند.
     check: null
-  - text:
-      en: Design a short lesson with a check.
-      fa: یک درس کوتاه با سنجش طراحی کنید.
+  - level: high-school
+    text:
+      en: 'Plan your own study of a topic: what to practise, when to test yourself, how to spread it over time.'
+      fa: 'برای یادگیری یک موضوع برنامه بریزید: چه چیزی را تمرین کنید، کی خود را بیازمایید و چگونه آن را در زمان پخش کنید.'
+    check: null
+  - level: university
+    text:
+      en: Design a short lesson with a check, and give the evidence for each choice you made.
+      fa: یک درس کوتاه با سنجش طراحی کنید و برای هر انتخاب خود شواهد بیاورید.
     check: null
   wiki:
   - wiki-education
@@ -85,13 +109,20 @@ fields:
     en: Reading, writing and speaking well, and the great texts, in Farsi and in other languages.
     fa: خواندن، نوشتن و سخن گفتن خوب، و متن‌های بزرگ، به فارسی و زبان‌های دیگر.
   objectives:
-  - text:
-      en: Say what a text claims in plain words.
-      fa: آنچه یک متن ادعا می‌کند را با کلمه‌های ساده بگویید.
+  - level: middle-school
+    text:
+      en: Read a short text and say in plain words what it claims.
+      fa: یک متن کوتاه را بخوانید و با کلمه‌های ساده بگویید چه ادعایی دارد.
     check: null
-  - text:
-      en: Tell how two languages say the same thing differently.
-      fa: بگویید دو زبان یک چیز را چگونه به شکل‌های متفاوت می‌گویند.
+  - level: high-school
+    text:
+      en: Write a clear essay that makes one argument and answers the strongest objection to it.
+      fa: جستاری روشن بنویسید که یک استدلال را پیش می‌برد و به قوی‌ترین ایراد آن پاسخ می‌دهد.
+    check: null
+  - level: university
+    text:
+      en: Analyse how a text achieves its effect, and how two languages say the same thing differently.
+      fa: تحلیل کنید یک متن چگونه اثر خود را می‌گذارد، و دو زبان یک چیز را چگونه متفاوت می‌گویند.
     check: null
   wiki:
   - wiki-linguistics
@@ -106,13 +137,20 @@ fields:
     en: What people did, thought and made, and how we know it.
     fa: آنچه مردم کردند، اندیشیدند و ساختند، و اینکه چگونه آن را می‌دانیم.
   objectives:
-  - text:
-      en: Tell a source from a retelling of it.
-      fa: منبع را از بازگویی آن تشخیص دهید.
+  - level: middle-school
+    text:
+      en: Put the main periods of history in order and say what changed between them.
+      fa: دوره‌های اصلی تاریخ را به ترتیب بچینید و بگویید میان آن‌ها چه چیزی تغییر کرد.
     check: null
-  - text:
-      en: Say how one idea changed over time.
-      fa: بگویید یک اندیشه در گذر زمان چگونه تغییر کرد.
+  - level: high-school
+    text:
+      en: Tell a source from a retelling of it, and compare two accounts of one event.
+      fa: منبع را از بازگویی آن تشخیص دهید و دو روایت از یک رویداد را با هم مقایسه کنید.
+    check: null
+  - level: university
+    text:
+      en: Trace how one idea changed over time, from the original texts.
+      fa: با تکیه بر متن‌های اصلی نشان دهید یک اندیشه در گذر زمان چگونه تغییر کرد.
     check: null
   wiki:
   - wiki-humanities
@@ -128,13 +166,20 @@ fields:
     en: How people live together, decide together, and change things together.
     fa: مردم چگونه با هم زندگی می‌کنند، با هم تصمیم می‌گیرند و با هم چیزها را تغییر می‌دهند.
   objectives:
-  - text:
-      en: Explain how a group makes a decision.
-      fa: توضیح دهید یک گروه چگونه تصمیم می‌گیرد.
+  - level: middle-school
+    text:
+      en: Explain how a group, from a class to a country, makes a decision.
+      fa: توضیح دهید یک گروه، از یک کلاس تا یک کشور، چگونه تصمیم می‌گیرد.
     check: null
-  - text:
-      en: Tell a social fact from an opinion about it.
-      fa: یک واقعیت اجتماعی را از یک نظر دربارهٔ آن تشخیص دهید.
+  - level: high-school
+    text:
+      en: Tell a social fact from an opinion about it, and say how the fact was measured.
+      fa: یک واقعیت اجتماعی را از نظر دربارهٔ آن تشخیص دهید و بگویید آن واقعیت چگونه سنجیده شده است.
+    check: null
+  - level: university
+    text:
+      en: Compare two explanations of a social change and say what evidence would decide between them.
+      fa: دو تبیین از یک دگرگونی اجتماعی را مقایسه کنید و بگویید چه شواهدی میان آن‌ها داوری می‌کند.
     check: null
   wiki:
   - wiki-social-sciences
@@ -151,14 +196,24 @@ fields:
     en: How people are persuaded in public, and how to see it happening.
     fa: مردم در عرصهٔ عمومی چگونه متقاعد می‌شوند، و چگونه می‌توان دید که این رخ می‌دهد.
   objectives:
-  - text:
+  - level: everyone
+    text:
       en: Name three techniques of persuasion in a post you are shown.
       fa: سه شگرد متقاعدسازی را در یک پست که به شما نشان می‌دهند نام ببرید.
     check: null
-  - text:
+  - level: high-school
+    text:
+      en: Check where a picture or a claim first came from before you share it.
+      fa: پیش از بازنشر، بررسی کنید یک تصویر یا ادعا نخست از کجا آمده است.
+    check: null
+  - level: university
+    text:
       en: Say what a study measured and what it could not show.
       fa: بگویید یک پژوهش چه چیزی را سنجید و چه چیزی را نمی‌توانست نشان دهد.
     check: null
+  next:
+    en: The four videos of the propaganda series (in draft); questions for each lesson.
+    fa: چهار ویدیوی مجموعهٔ پروپاگاند (در پیش‌نویس)؛ پرسش برای هر درس.
   wiki:
   - wiki-media-literacy
   - wiki-disinformation
@@ -172,13 +227,20 @@ fields:
     en: How people exchange, own and share things, and the rules that hold it together.
     fa: مردم چگونه چیزها را مبادله می‌کنند، مالک می‌شوند و سهیم می‌شوند، و قواعدی که این را کنار هم نگه می‌دارد.
   objectives:
-  - text:
-      en: Explain what a price tells us and what it hides.
-      fa: توضیح دهید قیمت چه چیزی را می‌گوید و چه چیزی را پنهان می‌کند.
+  - level: middle-school
+    text:
+      en: Explain what money, a price and a contract are for.
+      fa: توضیح دهید پول، قیمت و قرارداد برای چه هستند.
     check: null
-  - text:
-      en: Say what a law allows and forbids in one case.
-      fa: بگویید یک قانون در یک مورد چه چیزی را مجاز و چه چیزی را ممنوع می‌کند.
+  - level: high-school
+    text:
+      en: Explain what a price tells us and what it hides, with supply and demand.
+      fa: با عرضه و تقاضا توضیح دهید قیمت چه چیزی را می‌گوید و چه چیزی را پنهان می‌کند.
+    check: null
+  - level: university
+    text:
+      en: 'Analyse a case: what the law allows and forbids, who gains and who pays.'
+      fa: 'یک مورد را تحلیل کنید: قانون چه چیزی را مجاز و چه چیزی را ممنوع می‌کند، چه کسی سود می‌برد و چه کسی هزینه می‌دهد.'
     check: null
   wiki:
   - wiki-economics
@@ -193,13 +255,20 @@ fields:
     en: Counting, shape, change and chance, from arithmetic to proof, and how to read numbers honestly.
     fa: شمارش، شکل، تغییر و شانس، از حساب تا اثبات، و اینکه اعداد را چگونه صادقانه بخوانیم.
   objectives:
-  - text:
-      en: Solve a problem and show each step.
-      fa: یک مسئله را حل کنید و هر گام را نشان دهید.
+  - level: middle-school
+    text:
+      en: Work with fractions, ratios and simple equations, and show each step.
+      fa: با کسر، نسبت و معادله‌های ساده کار کنید و هر گام را نشان دهید.
     check: null
-  - text:
-      en: Read a chart and say what it does not show.
-      fa: یک نمودار را بخوانید و بگویید چه چیزی را نشان نمی‌دهد.
+  - level: high-school
+    text:
+      en: Use functions, geometry and probability to model a problem, and read a chart for what it does not show.
+      fa: با تابع، هندسه و احتمال یک مسئله را مدل کنید، و در یک نمودار ببینید چه چیزی را نشان نمی‌دهد.
+    check: null
+  - level: university
+    text:
+      en: Prove a statement, and use calculus, linear algebra and statistics on a real question.
+      fa: یک گزاره را اثبات کنید و حسابان، جبر خطی و آمار را برای یک پرسش واقعی به کار ببرید.
     check: null
   wiki:
   - wiki-mathematics
@@ -215,14 +284,24 @@ fields:
     en: Matter, energy, motion and the rules that hold from atoms to stars.
     fa: ماده، انرژی، حرکت و قاعده‌هایی که از اتم تا ستاره برقرارند.
   objectives:
-  - text:
-      en: Read a distance-time graph.
-      fa: نمودار مسافت-زمان را بخوانید.
+  - level: middle-school
+    text:
+      en: Describe everyday motion, forces, energy, light and electricity in words and simple graphs.
+      fa: حرکت، نیرو، انرژی، نور و الکتریسیتهٔ روزمره را با کلمه و نمودارهای ساده توصیف کنید.
     check: null
-  - text:
-      en: Predict what happens next in a simple motion.
-      fa: پیش‌بینی کنید در یک حرکت ساده بعد چه رخ می‌دهد.
+  - level: high-school
+    text:
+      en: Use the laws of motion, energy, waves and electricity to predict what happens, with algebra.
+      fa: با قانون‌های حرکت، انرژی، موج و الکتریسیته و به کمک جبر پیش‌بینی کنید چه رخ می‌دهد.
     check: null
+  - level: university
+    text:
+      en: Solve problems in mechanics, electromagnetism, thermodynamics and quantum physics with calculus, and say where each model stops working.
+      fa: مسئله‌های مکانیک، الکترومغناطیس، ترمودینامیک و فیزیک کوانتومی را با حسابان حل کنید و بگویید هر مدل کجا از کار می‌افتد.
+    check: null
+  next:
+    en: 'The first course chosen from another site is planned here: high school physics, picked lesson by lesson by a person.'
+    fa: 'نخستین دوره‌ای که از سایتی دیگر برگزیده می‌شود برای اینجا در نظر گرفته شده است: فیزیک دبیرستان، که یک شخص درس به درس برمی‌گزیند.'
   wiki:
   - wiki-physics
   - wiki-quantum-mechanics
@@ -236,13 +315,20 @@ fields:
     en: What things are made of, and how they change into other things.
     fa: چیزها از چه ساخته شده‌اند و چگونه به چیزهای دیگر تبدیل می‌شوند.
   objectives:
-  - text:
-      en: Tell an element from a compound.
-      fa: عنصر را از ترکیب تشخیص دهید.
+  - level: middle-school
+    text:
+      en: Tell an element, a compound and a mixture apart, and describe matter as particles.
+      fa: عنصر، ترکیب و مخلوط را از هم تشخیص دهید و ماده را به صورت ذره‌ها توصیف کنید.
     check: null
-  - text:
-      en: Balance a simple reaction.
-      fa: یک واکنش ساده را موازنه کنید.
+  - level: high-school
+    text:
+      en: Balance a reaction, calculate amounts with the mole, and use the periodic table to predict how an element behaves.
+      fa: یک واکنش را موازنه کنید، مقدارها را با مول حساب کنید و با جدول تناوبی پیش‌بینی کنید یک عنصر چگونه رفتار می‌کند.
+    check: null
+  - level: university
+    text:
+      en: Explain why a reaction happens and how fast, from bonding, energy and equilibrium.
+      fa: با پیوند، انرژی و تعادل توضیح دهید چرا یک واکنش رخ می‌دهد و با چه سرعتی.
     check: null
   wiki:
   - wiki-chemistry
@@ -256,13 +342,20 @@ fields:
     en: 'Living things: how they are built, how they pass on traits and how they change over time.'
     fa: 'موجودات زنده: چگونه ساخته شده‌اند، چگونه ویژگی‌ها را منتقل می‌کنند و چگونه در گذر زمان تغییر می‌کنند.'
   objectives:
-  - text:
-      en: Explain how a trait is passed on.
-      fa: توضیح دهید یک ویژگی چگونه منتقل می‌شود.
+  - level: middle-school
+    text:
+      en: Describe a cell, the systems of the body and a food web.
+      fa: یاخته، دستگاه‌های بدن و یک شبکهٔ غذایی را توصیف کنید.
     check: null
-  - text:
-      en: Say what evolution explains and what it does not.
-      fa: بگویید تکامل چه چیزی را توضیح می‌دهد و چه چیزی را نه.
+  - level: high-school
+    text:
+      en: Explain how a trait is passed on, and what evolution explains and what it does not.
+      fa: توضیح دهید یک ویژگی چگونه منتقل می‌شود، و تکامل چه چیزی را توضیح می‌دهد و چه چیزی را نه.
+    check: null
+  - level: university
+    text:
+      en: Follow a process from gene to protein to organism, and read an experiment that tested it.
+      fa: یک فرایند را از ژن تا پروتئین تا جاندار دنبال کنید و آزمایشی را که آن را آزموده بخوانید.
     check: null
   wiki:
   - wiki-biology
@@ -279,13 +372,20 @@ fields:
     en: The planet we live on, its climate, and the sky around it.
     fa: سیاره‌ای که روی آن زندگی می‌کنیم، آب‌وهوای آن، و آسمان پیرامونش.
   objectives:
-  - text:
-      en: Explain why seasons happen.
-      fa: توضیح دهید چرا فصل‌ها رخ می‌دهند.
+  - level: middle-school
+    text:
+      en: Explain day and night, the seasons and the water cycle.
+      fa: شب و روز، فصل‌ها و چرخهٔ آب را توضیح دهید.
     check: null
-  - text:
-      en: Read a climate record and say what it shows.
-      fa: یک سابقهٔ آب‌وهوایی را بخوانید و بگویید چه چیزی نشان می‌دهد.
+  - level: high-school
+    text:
+      en: Explain how plates, oceans and the atmosphere shape the Earth, and read a climate record for what it shows.
+      fa: توضیح دهید صفحه‌های زمین، اقیانوس‌ها و جو چگونه زمین را شکل می‌دهند، و در یک سابقهٔ آب‌وهوایی ببینید چه چیزی نشان داده می‌شود.
+    check: null
+  - level: university
+    text:
+      en: Say how we know the age of the Earth and the distance to a star, and what a climate model can and cannot predict.
+      fa: بگویید سن زمین و فاصلهٔ یک ستاره را از کجا می‌دانیم، و یک مدل آب‌وهوایی چه چیزی را می‌تواند و چه چیزی را نمی‌تواند پیش‌بینی کند.
     check: null
   wiki:
   - wiki-earth-sciences
@@ -302,13 +402,20 @@ fields:
     en: How computers follow instructions, store information and are made to learn.
     fa: رایانه‌ها چگونه دستورها را دنبال می‌کنند، اطلاعات را نگه می‌دارند و وادار به یادگیری می‌شوند.
   objectives:
-  - text:
-      en: Read a short program and say what it does.
-      fa: یک برنامهٔ کوتاه را بخوانید و بگویید چه می‌کند.
+  - level: middle-school
+    text:
+      en: Write a short program with steps, choices and loops.
+      fa: برنامه‌ای کوتاه با گام، انتخاب و حلقه بنویسید.
     check: null
-  - text:
-      en: Say what a machine-learning model can and cannot know.
-      fa: بگویید یک مدل یادگیری ماشین چه چیزی را می‌تواند و چه چیزی را نمی‌تواند بداند.
+  - level: high-school
+    text:
+      en: Read a program and say what it does, and say how data is stored and sent.
+      fa: یک برنامه را بخوانید و بگویید چه می‌کند، و بگویید داده چگونه نگه‌داری و فرستاده می‌شود.
+    check: null
+  - level: university
+    text:
+      en: Choose a data structure and an algorithm for a problem and say what they cost; say what a machine-learning model can and cannot know.
+      fa: برای یک مسئله ساختار داده و الگوریتم برگزینید و بگویید چه هزینه‌ای دارند؛ بگویید یک مدل یادگیری ماشین چه چیزی را می‌تواند و چه چیزی را نمی‌تواند بداند.
     check: null
   wiki:
   - wiki-computer-science
@@ -325,13 +432,20 @@ fields:
     en: How people design and build things that work, and decide between trade-offs.
     fa: مردم چگونه چیزهایی طراحی و می‌سازند که کار می‌کنند، و میان بده‌بستان‌ها تصمیم می‌گیرند.
   objectives:
-  - text:
-      en: Name the requirements of a simple design.
-      fa: نیازمندی‌های یک طراحی ساده را نام ببرید.
+  - level: middle-school
+    text:
+      en: Build and test a simple design, and improve it once.
+      fa: یک طرح ساده را بسازید، بیازمایید و یک بار بهترش کنید.
     check: null
-  - text:
-      en: Say what trade-off a design made.
-      fa: بگویید یک طراحی چه بده‌بستانی را پذیرفته است.
+  - level: high-school
+    text:
+      en: Name the requirements of a design and the trade-off it made.
+      fa: نیازمندی‌های یک طراحی و بده‌بستانی را که پذیرفته است نام ببرید.
+    check: null
+  - level: university
+    text:
+      en: Model a system with mathematics and physics, and say how it can fail and how safe it must be.
+      fa: یک سامانه را با ریاضی و فیزیک مدل کنید و بگویید چگونه ممکن است از کار بیفتد و چقدر باید ایمن باشد.
     check: null
   wiki:
   - wiki-engineering
@@ -346,13 +460,20 @@ fields:
     en: How bodies stay well or fall ill, how we find out what helps, and how to read health news.
     fa: بدن‌ها چگونه سالم می‌مانند یا بیمار می‌شوند، چگونه می‌فهمیم چه چیزی کمک می‌کند، و خبر سلامت را چگونه بخوانیم.
   objectives:
-  - text:
-      en: Say how a treatment is tested.
-      fa: بگویید یک درمان چگونه آزموده می‌شود.
+  - level: middle-school
+    text:
+      en: Say how the body stays well (food, sleep, movement) and how infections spread.
+      fa: بگویید بدن چگونه سالم می‌ماند (غذا، خواب، حرکت) و عفونت‌ها چگونه پخش می‌شوند.
     check: null
-  - text:
+  - level: high-school
+    text:
       en: Tell a health claim with evidence from one without.
       fa: ادعای سلامت دارای شواهد را از ادعای بدون شواهد تشخیص دهید.
+    check: null
+  - level: university
+    text:
+      en: 'Say how a treatment is tested, and read the result of a trial: who was in it, what was measured, how large the effect was.'
+      fa: 'بگویید یک درمان چگونه آزموده می‌شود و نتیجهٔ یک کارآزمایی را بخوانید: چه کسانی در آن بودند، چه چیزی سنجیده شد و اثر چقدر بزرگ بود.'
     check: null
   wiki:
   - wiki-medicine

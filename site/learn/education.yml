@@ -2,10 +2,11 @@
 # idea + objectives are typed (en and fa). The state and every count of the third part (implementation) are computed by tools/learn_pages.py
 # from paths.yml; a typed `state` or count here stops the build. An objective's `today` is typed only where nothing can be counted
 # (`today`); otherwise `today_calc` names a computed value. AI draft (claude-sonnet-5-5), not reviewed by a person; the Farsi is an AI draft no native speaker has checked.
+# Idea widened and objective 3 split in two 2026-12-16 by claude-fable-5-2 (AI), UX review (docs/REVIEW-2026-12-16-EDUCATION.md); the changed Farsi lines are new AI drafts.
 # The idea and objectives are drafted from the design and are to be shown to the author before publishing.
 idea:
-  en: "One open school for every subject, from middle school to university, in your language."
-  fa: "یک مدرسهٔ باز برای هر موضوع، از دورهٔ اول متوسطه تا دانشگاه، به زبان شما."
+  en: "One open school for every subject, from middle school to university, in your language. Every subject is laid out as courses of short lessons: a text, a check, and a video wherever a good one exists. A lesson is written here or chosen by a person from the open courses of the world."
+  fa: "یک مدرسهٔ باز برای هر موضوع، از دورهٔ اول متوسطه تا دانشگاه، به زبان شما. هر موضوع به شکل دوره‌هایی از درس‌های کوتاه چیده می‌شود: متن، سنجش، و هر جا ویدیوی خوبی هست، ویدیو. هر درس یا همین‌جا نوشته می‌شود یا یک شخص آن را از دوره‌های باز جهان برمی‌گزیند."
 objectives:
   - text:
       en: "A newcomer finishes a course unaided and can retell its last lesson."
@@ -18,10 +19,15 @@ objectives:
     measure: {en: "Subject and level pairs with a reviewed course", fa: "جفت‌های موضوع و سطح که دورهٔ بررسی‌شده دارند"}
     today_calc: cells_reviewed
   - text:
-      en: "Every lesson of ours has a check, and a Farsi version a native speaker has read."
-      fa: "هر درس ما یک سنجش دارد و نسخهٔ فارسی‌ای که یک فارسی‌زبان خوانده است."
+      en: "Every lesson of ours has a check."
+      fa: "هر درس ما یک سنجش دارد."
     measure: {en: "Lessons with a check", fa: "درس‌های دارای سنجش"}
     today_calc: own_checks
+  - text:
+      en: "Every lesson of ours has a Farsi version a native speaker has read."
+      fa: "هر درس ما نسخهٔ فارسی‌ای دارد که یک فارسی‌زبان خوانده است."
+    measure: {en: "Farsi lessons read by a native speaker", fa: "درس‌های فارسی که یک فارسی‌زبان خوانده است"}
+    today: {en: "none; the build cannot count this yet", fa: "هیچ؛ ساخت هنوز نمی‌تواند این را بشمارد"}
   - text:
       en: "Every lesson from another site was read or watched in full by a named person, with its licence recorded."
       fa: "هر درس از سایتی دیگر را یک شخص نام‌برده کامل خوانده یا دیده و پروانهٔ آن ثبت شده است."
