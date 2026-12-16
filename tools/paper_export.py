@@ -16,39 +16,56 @@ AR = r"[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]"
 RUN = re.compile(AR + r"(?:[\s\d۰-۹٠-٩.,:;!?\-/()،؛؟‌_]*" + AR + r")*")
 
 
+def _opts(body):
+    o = dict(re.findall(r"^:(\w+):[ \t]*(.*)$", body, flags=re.M))
+    return o, re.sub(r"^:\w+:.*\n?", "", body, flags=re.M).strip()
+
+
+def _plain(c):
+    return re.sub(r"[*_`]", "", c).replace("\n", " ").strip()
+
+
+def _directives(t):
+    """Figure, subfigure group and table directives, found by their fences (the inner ones have fewer colons)."""
+    L, out, i = t.split("\n"), [], 0
+    while i < len(L):
+        m = re.match(r"^(:{3,})\{(figure|table)\}[ \t]*(.*)$", L[i])
+        if not m:
+            out.append(L[i]); i += 1; continue
+        n, kind, arg = len(m.group(1)), m.group(2), m.group(3).strip()
+        j = i + 1
+        while j < len(L) and not re.match(r"^:{%d}[ \t]*$" % n, L[j]): j += 1
+        body = "\n".join(L[i + 1:j]); i = j + 1
+        if kind == "table":
+            o, rest = _opts(body)
+            out += [rest, "", ": " + arg + (" {#" + o["label"] + "}" if o.get("label") else ""), ""]
+        elif arg:   # figure with a file
+            o, cap = _opts(body)
+            at = (["#" + o["label"]] if o.get("label") else []) + (["width=" + o["width"]] if o.get("width", "").endswith("%") else [])
+            out += [f"![{_plain(cap)}]({arg})" + ("{" + " ".join(at) + "}" if at else ""), ""]
+        else:       # a group of subfigures: inner figures, then the caption
+            files = re.findall(r"^:{3,}\{figure\}[ \t]*(\S+)", body, flags=re.M)
+            rest = re.sub(r"^:{3,}\{figure\}.*?^:{3,}[ \t]*$", "", body, flags=re.M | re.S)
+            o, cap = _opts(rest)
+            tex = "\\begin{figure}[htbp]\\centering\n" + "\n".join(f"\\includegraphics[width=0.9\\linewidth,height=0.22\\textheight,keepaspectratio]{{{f}}}\\par" for f in files)
+            tex += "\n\\caption{" + _plain(cap).replace("&", "\\&").replace("%", "\\%").replace("#", "\\#").replace("_", "\\_") + "}" + ("\\label{" + o["label"] + "}" if o.get("label") else "") + "\n\\end{figure}"
+            out += ["```{=latex}", tex, "```", ""]
+    return "\n".join(out)
+
+
 def myst_to_pandoc(t):
     t = re.sub(r"\A---\n.*?\n---[ \t]*\n", "", t, flags=re.S)
     t = re.sub(r"^\([^)\s]+\)=[ \t]*\n", "", t, flags=re.M)
     t = re.sub(r"(\$\$)[ \t]*\([^)\s]+\)[ \t]*$", r"\1", t, flags=re.M)
 
-    def fig(m):
-        path, body = m.group(2).strip(), m.group(4)
-        opts = dict(re.findall(r"^:(\w+):[ \t]*(.*)$", body, flags=re.M))
-        cap = re.sub(r"^:\w+:.*\n?", "", body, flags=re.M).strip().replace("\n", " ")
-        attrs = []
-        if opts.get("label"): attrs.append("#" + opts["label"])
-        if opts.get("width", "").endswith("%"): attrs.append("width=" + opts["width"])
-        return f"![{cap}]({path})" + ("{" + " ".join(attrs) + "}" if attrs else "") + "\n"
-    t = re.sub(r"^(:{3,4})\{figure\}[ \t]*(\S+)[ \t]*\n(.*?)^\1[ \t]*$", lambda m: fig(_Fig(m)), t, flags=re.M | re.S)
-
-    def tab(m):
-        cap, body = m.group(2).strip(), m.group(3)
-        lab = re.search(r"^:label:[ \t]*(\S+)", body, flags=re.M)
-        body = re.sub(r"^:\w+:.*\n", "", body, flags=re.M).strip()
-        return body + "\n\n: " + cap + (" {#" + lab.group(1) + "}" if lab else "") + "\n"
-    t = re.sub(r"^(:{3,4})\{table\}[ \t]*(.*)\n(.*?)^\1[ \t]*$", tab, t, flags=re.M | re.S)
+    t = _directives(t)
 
     def ref(m):
         k = m.group(1)
         word = "Figure" if k.startswith("fig") else "Table" if k.startswith(("tab", "top")) else "Section"
-        return f"{word}~\\ref{{{k}}}"
+        return f"`{word}~\\ref{{{k}}}`{{=latex}}"
     t = re.sub(r"\[\]\(#([^)\s]+)\)", ref, t)
     return t
-
-
-class _Fig:   # adapter so fig() reads groups 2 (path) and 4 (body)
-    def __init__(self, m): self.m = m
-    def group(self, i): return {2: self.m.group(2), 4: self.m.group(3)}[i]
 
 
 def persian(tex):
@@ -65,11 +82,13 @@ WRAP = r"""\documentclass[11pt,a4paper]{report}
 \usepackage{graphicx,booktabs,longtable,array,caption,natbib,amsmath,xcolor}
 % hyperref is left out on purpose: with natbib it ran out of memory on a footnote after a citation (R19)
 \usepackage{url}
-\providecommand{\href}[2]{#2}\providecommand{\hypertarget}[2]{#2}\providecommand{\hyperlink}[2]{#2}
+\providecommand{\hyperref}[2][]{#2}\providecommand{\href}[2]{#2}\providecommand{\hypertarget}[2]{#2}\providecommand{\hyperlink}[2]{#2}
+\providecommand{\pandocbounded}[1]{#1}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \setkeys{Gin}{width=\linewidth,height=0.45\textheight,keepaspectratio}
 \bibliographystyle{plainnat}
 \begin{document}
+\setcounter{chapter}{4}
 @@BODY@@
 \bibliography{references}
 \end{document}

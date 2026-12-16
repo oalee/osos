@@ -43,3 +43,26 @@ letter in Rich to see that nothing else changes on disk. Shots: `dev/shots/2026-
 
 Not done, listed: Rich text shows no list of references at the end (Source preview does); footnote definitions show as "1: text"
 in place, not at the end; the MyST label line `(sec:x)=` is visible text in Rich; no insert-citation dialog (keys are typed).
+
+## R19: export chapter 5 to LaTeX and PDF with the Persian text
+
+Tool: `tools/paper_export.py CHAPTER.md OUTDIR`. It rewrites the MyST blocks for Pandoc (docker `pandoc/core`), wraps every run of
+Persian letters in `\textpersian{}`, and runs XeLaTeX + BibTeX in a local docker image `osos-tex`. Run on chapter 5, it gives
+`chapter.tex` and a 37-page `chapter.pdf` (kept in the scratchpad, not in the repository; it is the private paper). Screenshots of
+PDF pages: `dev/shots/2026-12-16/reviewers/r19-pdf-*.png`. Persian text is set right to left in Amiri, with the English glosses in place.
+
+Building `osos-tex`: the `sharelatex/sharelatex:6.3.4` image has XeLaTeX but not polyglossia, bidi or the Amiri font, and its
+`tlmgr` must first update itself. Local Dockerfile (`FROM sharelatex/sharelatex:6.3.4`, then `tlmgr update --self` and
+`tlmgr install collection-latexrecommended polyglossia bidi amiri fontspec natbib booktabs caption threeparttable zref oberdiek ...`).
+Needs the network once. The thesis' own `latex/main.tex` (class `reportMaster`, polyglossia, font by name) was not tried: the class
+file and the font by name would need the same image plus fontconfig.
+
+What breaks or is not right (listed, not fixed):
+1. Cross-references to labels in other chapters (appendices, 21 labels such as `fig:wordcloud-community-0`, `tab:mma`) show "??":
+   a chapter cannot be exported alone with them. They need the whole paper.
+2. 4 bibliography keys used in chapter 5 are not in `references.bib` ("no database entry"); a zero-width joiner next to a Latin
+   letter has no glyph (2 places). `hyperref` is left out because with natbib it ran the memory out on a footnote.
+3. Citations print as "[Kermani, 2023]" (plainnat, numeric-looking); the journal's style is not chosen. Chapter number is set by hand to 5.
+4. Subfigure groups become one figure with the pictures stacked; the original sub-captions do not exist in the Markdown.
+5. Wide tables with long Persian cells are cramped (pandoc column widths from the pipe table).
+6. The editor has no "Export" button; the export is a command, not a click, for the author.
