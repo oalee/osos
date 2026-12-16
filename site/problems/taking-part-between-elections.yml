@@ -39,7 +39,7 @@ owner:
   named: false
 answer_by: "not set yet"
 outcomes: [Adopt, Partly adopt, Set aside, Reject]
-knowledge: [democracy, deliberative-democracy, digital-democracy, deliberative-polling, polis, civic-tech, civic-education, political-science, argumentation]
+knowledge: [democracy, deliberative-democracy, digital-democracy, deliberative-polling, polis, civic-tech, civic-education, political-science, argumentation, citizens-assemblies, vtaiwan, participation]
 facts:
   - text: "Ireland's Citizens' Assembly of 2016 to 2018 had 99 members of the public, selected at random to broadly reflect Irish society, and a chairperson. Its first topic was the Eighth Amendment of the Constitution, on abortion, and its conclusions went to parliament as reports and recommendations."
     text_fa: "مجمع شهروندان ایرلند در ۲۰۱۶ تا ۲۰۱۸ نود و نُه عضو از مردم داشت که به قید قرعه برگزیده شدند تا کمابیش بازتاب جامعهٔ ایرلند باشند، و یک رئیس. نخستین موضوعش اصلاحیهٔ هشتم قانون اساسی دربارهٔ سقط جنین بود و نتیجه‌هایش به شکل گزارش و توصیه به مجلس رفت."

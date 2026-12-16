@@ -35,7 +35,7 @@ owner:
   named: false
 answer_by: "not set yet"
 outcomes: [Adopt, Partly adopt, Set aside, Reject]
-knowledge: [replication, scientific-method, evidence, statistics, peer-review, open-science, open-data, psychology]
+knowledge: [replication, scientific-method, evidence, statistics, peer-review, open-science, open-data, psychology, preregistration, publication-bias, effect-size, meta-analysis, research-methods]
 facts:
   - text: "A project repeated 100 studies from three psychology journals. 97% of the original studies had statistically significant results; 36% of the repeated studies did, and the effects were half as large as the originals."
     text_fa: "طرحی ۱۰۰ پژوهش از سه مجلهٔ روان‌شناسی را تکرار کرد. ۹۷٪ پژوهش‌های اصلی نتیجهٔ معنادار آماری داشتند؛ ۳۶٪ تکرارها چنین بودند، و اثرها نصفِ اثرهای اصلی بود."

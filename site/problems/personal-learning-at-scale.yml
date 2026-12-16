@@ -38,7 +38,7 @@ owner:
   named: false
 answer_by: "not set yet"
 outcomes: [Adopt, Partly adopt, Set aside, Reject]
-knowledge: [education, educational-sciences, multimedia-learning, cognitive-load, plain-language, linguistics, artificial-intelligence, large-language-models]
+knowledge: [education, educational-sciences, multimedia-learning, cognitive-load, plain-language, linguistics, artificial-intelligence, large-language-models, tutoring, intelligent-tutoring-systems, personalised-learning, mother-tongue-education]
 facts:
   - text: "In 1984 Benjamin Bloom reported that the average student taught by a tutor was about two standard deviations above the average student in a conventional class of about 30: above 98% of that class."
     text_fa: "بنجامین بلوم در ۱۹۸۴ گزارش داد که دانش‌آموزِ میانگینی که با آموزگار خصوصی درس خوانده بود حدود دو انحراف معیار بالاتر از دانش‌آموزِ میانگینِ یک کلاس معمولیِ حدوداً ۳۰ نفره بود: بالاتر از ۹۸٪ آن کلاس."
