@@ -169,7 +169,7 @@ By level
 About Education                                   (the three-part block)
   The idea        One open school for every subject, from middle school to university, in your language.
   Objectives      1. A newcomer finishes a course unaided · today: not tested          2. ... 3. ... 4. ...
-  Implementation  ◐ Started · 4 courses · 21 lessons, all ours · 2 videos · 0 reviewed by a person
+  Implementation  ◐ Started · 4 courses · 22 lessons, all ours · 2 videos · 0 reviewed by a person
                   2 of 15 subjects have a course. Farsi: AI translation, not checked.
                   Next: lessons from open courses elsewhere, each chosen by a person.
 ```
@@ -338,5 +338,5 @@ records migration; Kolibri-style offline packs; prerequisites computed from the 
 - The UNESCO PDF of ISCED-F, Khan Academy's terms, the Kolibri library and OpenStax's licence announcement did not load. The rows
   say what was read instead. Narrow ISCED-F codes and school ages are left for the builder to take from the source.
 - No Farsi source was opened by someone who reads Farsi; the Farsi mockup words are not written here.
-- The counts in the mockups (4 courses, 21 lessons) assume ticket L2 as written; the builder's computed numbers win.
+- The counts in the mockups (4 courses, 22 lessons) assume ticket L2 as written; the builder's computed numbers win.
 - I did not measure whether the three-part block helps a learner. It is the author's request, shaped to do little harm.
