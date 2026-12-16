@@ -57,7 +57,7 @@ with sync_playwright() as p:
             # every target answers
             if lang == "en" and w == 1366:
                 for d in pg.evaluate("[...document.querySelectorAll('.ob-door')].map(a=>a.getAttribute('href'))"):
-                    if d in NOT_ON_PREVIEW: continue
+                    if d.startswith(("/git/", "/edit/")): continue
                     s = pg.request.get(BASE + d.split("#")[0]).status
                     if s != 200: fault("target %s answers %d" % (d, s))
             c.close()
