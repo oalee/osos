@@ -246,6 +246,8 @@ def build(dist):
     for d in problems:
         if d.get("case") in out:
             index["/en/problems/%s/" % d["id"]] = d["case"]
+        elif not d.get("case") and "osos" in out:
+            index["/en/problems/%s/" % d["id"]] = "osos"   # a world problem with no study yet: the platform hosts it
     for r in g.get("records", []):
         if r.get("scope") in out:
             index["/en/records/%s/%s/" % (r["scope"], r["id"])] = r["scope"]
