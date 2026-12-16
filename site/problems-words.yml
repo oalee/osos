@@ -24,6 +24,10 @@ en:
     raised_note: "These were read and approved. They become problems only when an owner takes them."
     simulated: simulated
     others: Other problems
+    platform_h: "The platform's own problems and questions"
+    platform_note: "What is wrong or undecided about OSOS itself. They live in the OSOS project, not here."
+    platform_go: "Open them in the OSOS project"
+    platform_url: "/explore/#/osos/open-problems"
   stations:
     problem: {name: Problem, short: Problem, id: problem}
     known: {name: What is known, short: Known, id: known}
@@ -57,6 +61,9 @@ en:
     inside_h: Narrower problems inside this one
     inside_note: "A wide problem is not answered as a whole. Each narrower problem below can be."
     read_on: Read on
+    layman: "In simple words"
+    knowledge_h: "Read about it: Knowledge"
+    knowledge_note: "Topics on this site that explain what this problem rests on."
   s2:
     h: What is known
     lead: "Each fact has its source. Nobody has checked the sources yet unless a card says so."
@@ -196,6 +203,9 @@ fa:
     raise_why: "چرا، و چه چیزی آن را باز می‌کند"
     raised_by_readers: "مطرح‌شده توسط خوانندگان، هنوز بدون مسئول"
     raised_note: "این‌ها خوانده و تأیید شده‌اند. فقط وقتی مسئله می‌شوند که یک مسئول آن را بپذیرد."
+    platform_h: "مسئله‌ها و پرسش‌های خودِ پلتفرم"
+    platform_note: "آنچه دربارهٔ خودِ OSOS اشتباه یا تصمیم‌نگرفته است. آن‌ها در پروژهٔ OSOS هستند، نه اینجا."
+    platform_go: "بازکردن آن‌ها در پروژهٔ OSOS"
     simulated: شبیه‌سازی‌شده
   stations:
     problem: {name: مسئله, short: مسئله, id: problem}
@@ -223,6 +233,9 @@ fa:
     raised_by: "مطرح‌کننده"
     part_of: "بخشی از"
     study: "مطالعه‌ای که این مسئله از آن آمد"
+    layman: "به زبان ساده"
+    knowledge_h: "دربارهٔ آن بخوانید: دانش"
+    knowledge_note: "موضوع‌هایی در این سایت که توضیح می‌دهند این مسئله بر چه چیزی استوار است."
     wider: "مسئلهٔ گسترده‌تر روی نقشه"
     inside_h: "مسئله‌های محدودتر در دل این مسئله"
     inside_note: "یک مسئلهٔ گسترده یکجا پاسخ داده نمی‌شود. هر مسئلهٔ محدودتر در زیر می‌تواند پاسخ بگیرد."

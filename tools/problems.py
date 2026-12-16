@@ -42,6 +42,28 @@ def project_info():
     return {p["slug"]: {"title": p.get("title", p["slug"]), "blind": bool(p.get("blind"))} for p in g.get("projects", [])}
 
 
+def topics():
+    g = load(os.path.join(ROOT, "site/map/graph.yml"))
+    return {t["id"]: t for t in g.get("topics", [])}
+
+
+def areas():
+    return load(os.path.join(ROOT, "site/map/areas.yml"))["areas"]
+
+
+def topic_id(x):
+    """a topic id, 'wiki-<id>' or a wiki path like /en/wiki-<id>/ -> the topic id"""
+    t = (x.get("topic") if isinstance(x, dict) else x)
+    if not isinstance(t, str):
+        return None
+    t = t.strip().strip("/").split("/")[-1]
+    return t[5:] if t.startswith("wiki-") else t
+
+
+def wiki_exists(tid):
+    return os.path.exists(os.path.join(ROOT, "site/wiki", "wiki-%s.md" % tid))
+
+
 def problems():
     out = []
     if os.path.isdir(PDIR):
@@ -169,6 +191,7 @@ def check():
     projs, bugs = graph()
     cases = {d for d in os.listdir(os.path.join(ROOT, "site/projects")) if os.path.isdir(os.path.join(ROOT, "site/projects", d))}
     seen = set()
+    tops, area_ids = topics(), {a["id"] for a in areas()}
     allp = [(fn, d) for fn, d in problems() if isinstance(d, dict)]
     ids = {d.get("id") for _, d in allp}
     kids = {d.get("parent") for _, d in allp if d.get("parent")}   # ids that have children
@@ -241,9 +264,25 @@ def check():
                 elif len(re.findall(r"[.!?؟]+(?:\s|$)", sm.strip())) > 3:
                     errs.append(w + k + " is more than 3 sentences")
         check_deliberation(d, w, errs)
+        if d.get("parent") is None:
+            if d.get("area") not in area_ids:
+                errs.append(w + "area must be one of: " + ", ".join(sorted(area_ids)))
+        elif "area" in d and d["area"] not in area_ids:
+            errs.append(w + "unknown area " + str(d["area"]))
+        for k in ("layman", "layman_fa"):
+            if k in d and not (isinstance(d[k], str) and len(d[k].strip()) >= 20):
+                errs.append(w + k + " must be text")
+        kn = d.get("knowledge")
+        if kn is not None:
+            if not isinstance(kn, list) or not kn:
+                errs.append(w + "knowledge must be a non-empty list of topic ids")
+            for x in kn if isinstance(kn, list) else []:
+                if topic_id(x) not in tops:
+                    errs.append(w + "knowledge: not a topic in site/map/graph.yml: " + str(x))
         props = d.get("proposals")
-        if not wide and (not isinstance(props, list) or not props):
-            errs.append(w + "proposals: at least one")
+        if props is not None and (not isinstance(props, list) or not props):
+            errs.append(w + "proposals: leave the key out when the platform has none")
+            props = []
         elif props is None:
             props = []
         else:
@@ -545,11 +584,20 @@ def page(d, projs, bugs, rows=(), ds=(), lang="en"):
     # 1 problem
     s1 = W["s1"]
     o.append('<section class="st" id="problem" aria-labelledby="h-problem"><p class="st-n" id="h-problem">1 · %s</p>' % e(W["stations"]["problem"]["name"]))
-    o.append('<h1>%s</h1><p class="ainote aid">%s</p><p class="plainp">%s</p>' % (loc(d, "title", lang, W), e(W["ai_note"].format(who=d["made_by"].replace("AI: ", ""))), loc(d, "plain", lang, W)))
+    lay = ('<div class="layman"><p class="lbl">%s</p><p class="plainp">%s</p></div>' % (e(s1["layman"]), loc(d, "layman", lang, W))) if d.get("layman") else ""
+    o.append('<h1>%s</h1><p class="ainote aid">%s</p>%s<p class="plainp">%s</p>' % (loc(d, "title", lang, W), e(W["ai_note"].format(who=d["made_by"].replace("AI: ", ""))), lay, loc(d, "plain", lang, W)))
     meta = ['<span class="lbl">%s</span> %s' % (e(s1["raised_by"]), loc(d, "raised_by", lang, W, False))]
     if parent:
         meta.append('<span class="lbl">%s</span> <a href="%s%s/">%s</a>' % (e(s1["part_of"]), P, e(parent["id"]), loc(parent, "title", lang, W, False)))
     o.append('<p class="pmeta">%s</p><div class="slot" data-slot="metoo"></div>' % '</p><p class="pmeta">'.join(meta))
+    tp = topics()
+    kn = []
+    for x in d.get("knowledge") or []:
+        tid = topic_id(x); t = tp[tid]
+        nm = e(t.get("title_fa")) if (lang == "fa" and t.get("title_fa")) else ('<span lang="en" dir="ltr">%s</span>' % e(t["title"]) if lang == "fa" else e(t["title"]))
+        kn.append('<li><a href="/%s/wiki-%s/">%s</a></li>' % (lang, e(tid), nm) if wiki_exists(tid) else "<li>%s</li>" % nm)
+    if kn:
+        o.append('<div class="pknow"><h2 class="sub">%s</h2><p class="muted">%s</p><ul class="pk-list">%s</ul></div>' % (e(s1["knowledge_h"]), e(s1["knowledge_note"]), "".join(kn)))
     links = []
     if d.get("case"):
         links.append('<a class="doorb" href="/en/case/%s/"><span>%s</span><span class="chev" aria-hidden="true">›</span></a>' % (e(d["case"]), e(s1["study"])))
@@ -631,27 +679,39 @@ def index_page(ds, projs, rows=(), lang="en"):
     o.append('<h1>%s</h1><p class="ainote aid">%s</p>' % (e(L["title"]), e(W["ai_note"].format(who="claude-sonnet-5-5"))))
     o.append('<p class="plainp">%s</p>' % e(L["lead"]))
     tops = sorted([d for d in ds if not d.get("parent")], key=sort_key)
-    for i, d in enumerate(tops):
-        kids = children(d, ds)
-        lead = i == 0
-        o.append('<section class="pl-card %s" aria-labelledby="pl-%s">' % ("pl-lead" if lead else "pl-small", e(d["id"])))
-        if lead:
-            o.append('<p class="pl-kind">%s</p>' % e(L["first"]))
-        o.append('<h2 id="pl-%s"><a href="%s%s/">%s</a></h2><p class="pl-plain">%s</p>' % (
-            e(d["id"]), P, e(d["id"]), loc(d, "title", lang, W, False), loc(d, "summary", lang, W)))
-        o.append(path_html(d, ds, labels=True, lang=lang))
-        o.append('<p class="pl-meta">%s</p>' % e(summary_line(d, ds, lang)))
-        o.append('<p class="pl-go"><a class="btn" href="%s%s/">%s <span aria-hidden="true">›</span></a></p>' % (P, e(d["id"]), e(L["follow"])))
-        sub = []
-        for r in case_rows(d, rows) or []:
-            links = '<a href="%s">%s</a>' % (e(r["u"]), e(L["read_study"]))
-            links += "".join(' · <a href="%s">%s</a>' % (e(x["url"]), e(x["label"])) for x in d.get("links") or [])
-            sub.append('<div class="pl-in"><p class="pl-kind">%s</p><h3><span lang="en" dir="ltr">%s</span></h3><p class="pl-links">%s</p></div>' % (e(L["case_study"]), e(r["t"]), links))
-        for k in kids:
-            sub.append('<div class="pl-in"><p class="pl-kind">%s</p><h3><a href="%s%s/">%s</a></h3>%s<p class="pl-meta">%s</p></div>' % (
-                e(L["inside"]), P, e(k["id"]), loc(k, "title", lang, W, False), path_html(k, ds, labels=False, lang=lang), e(summary_line(k, ds, lang))))
-        if sub:
-            o.append('<div class="pl-kids">%s</div>' % "".join(sub))
+    for ar in areas():
+        mine = [d for d in tops if d.get("area") == ar["id"]]
+        plat = ar["id"] == "platform"
+        if not mine and not plat:
+            continue
+        T = loc(ar, "title", lang, W, False)
+        o.append('<section class="pl-area" id="area-%s" aria-labelledby="ah-%s"><h2 class="pl-areah" id="ah-%s">%s</h2><p class="pl-areas">%s</p>' % (
+            e(ar["id"]), e(ar["id"]), e(ar["id"]), T, loc(ar, "sentence", lang, W, False)))
+        if plat:
+            o.append('<div class="pl-card pl-small pl-plat"><h3><a href="%s">%s</a></h3><p class="pl-plain">%s</p><p class="pl-go"><a class="btn" href="%s">%s <span aria-hidden="true">›</span></a></p></div>' % (
+                e(L["platform_url"]), e(L["platform_h"]), e(L["platform_note"]), e(L["platform_url"]), e(L["platform_go"])))
+        for d in mine:
+            kids = children(d, ds)
+            lead = d is tops[0]
+            o.append('<section class="pl-card %s" aria-labelledby="pl-%s">' % ("pl-lead" if lead else "pl-small", e(d["id"])))
+            if lead:
+                o.append('<p class="pl-kind">%s</p>' % e(L["first"]))
+            o.append('<h3 class="pl-t" id="pl-%s"><a href="%s%s/">%s</a></h3><p class="pl-plain">%s</p>' % (
+                e(d["id"]), P, e(d["id"]), loc(d, "title", lang, W, False), loc(d, "summary", lang, W)))
+            o.append(path_html(d, ds, labels=True, lang=lang))
+            o.append('<p class="pl-meta">%s</p>' % e(summary_line(d, ds, lang)))
+            o.append('<p class="pl-go"><a class="btn" href="%s%s/">%s <span aria-hidden="true">›</span></a></p>' % (P, e(d["id"]), e(L["follow"])))
+            sub = []
+            for r in case_rows(d, rows) or []:
+                links = '<a href="%s">%s</a>' % (e(r["u"]), e(L["read_study"]))
+                links += "".join(' · <a href="%s">%s</a>' % (e(x["url"]), e(x["label"])) for x in d.get("links") or [])
+                sub.append('<div class="pl-in"><p class="pl-kind">%s</p><h4><span lang="en" dir="ltr">%s</span></h4><p class="pl-links">%s</p></div>' % (e(L["case_study"]), e(r["t"]), links))
+            for k in kids:
+                sub.append('<div class="pl-in"><p class="pl-kind">%s</p><h4><a href="%s%s/">%s</a></h4>%s<p class="pl-meta">%s</p></div>' % (
+                    e(L["inside"]), P, e(k["id"]), loc(k, "title", lang, W, False), path_html(k, ds, labels=False, lang=lang), e(summary_line(k, ds, lang))))
+            if sub:
+                o.append('<div class="pl-kids">%s</div>' % "".join(sub))
+            o.append("</section>")
         o.append("</section>")
     rr = raised_rows()
     if rr:

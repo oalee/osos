@@ -172,3 +172,13 @@ button.metoo[aria-pressed=true]:hover{background:var(--accent)}
 @media (max-width:480px){.choices{grid-template-columns:1fr}}
 .srcl,.rsrc{white-space:normal;overflow-wrap:anywhere}
 .pos,.fact,.prop2{min-inline-size:0}
+.pl-area{margin:28px 0 8px}
+.pl-areah{font-size:clamp(20px,5vw,24px);margin:0 0 2px;border-block-end:2px solid var(--line);padding-block-end:4px}
+.pl-areas{margin:4px 0 14px;color:var(--muted,inherit);font-size:15px}
+.pl-t{font-size:clamp(18px,5vw,22px);line-height:1.25;margin:2px 0 6px}
+.pl-t a{color:var(--text);text-decoration:none}.pl-t a:hover{text-decoration:underline}
+.pl-in h4{margin:2px 0 6px;font-size:17px}
+.pl-plat h3{margin:2px 0 6px;font-size:17px}
+.layman{border-inline-start:4px solid var(--accent);padding-inline-start:12px;margin:12px 0}
+.pk-list{list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:8px}
+.pk-list li{border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--panel)}

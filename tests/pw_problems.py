@@ -1,5 +1,5 @@
 """Browser check of the problems pages at 375 and 1366 (docs/DESIGN-2026-12-16-PROBLEMS.md, P5). Needs the preview up.
-Run: sg docker -c "docker run --rm --network host --user 1000:1000 -e HOME=/tmp -v $PWD/tests:/t -v $PWD/dev/shots/2026-12-16/problems3:/out osos-pw python3 /t/pw_problems.py"
+Run: sg docker -c "docker run --rm --network host --user 1000:1000 -e HOME=/tmp -v $PWD/tests:/t -v $PWD/dev/shots/2026-12-16/problems4:/out osos-pw python3 /t/pw_problems.py"
 Checks per page and width: status 200, no sideways scroll, five station ids, every rail link lands on its station, with /say blocked
 no writing button, no 'opens soon' text; with dir=rtl set by hand the page does not overflow.
 Slice 2: en and fa; the position cards (one shown, answer saved on the device and kept after a reload, nothing sent, answers cleared);
@@ -20,7 +20,10 @@ def fault(m):
 with sync_playwright() as p:
     b = p.chromium.launch()
     for lang in LANGS:
-      PAGES = ["/%s/problems/" % lang, "/%s/problems/propaganda/" % lang, "/%s/problems/truth-about-iran-online/" % lang]
+      PAGES = ["/%s/problems/" % lang]
+      _c = b.new_context(); _p = _c.new_page(); _p.goto(BASE + PAGES[0])
+      PAGES += sorted(set(_p.evaluate("[...document.querySelectorAll('main a[href^=\\'/%s/problems/\\']')].map(a=>a.getAttribute('href'))" % lang)) - set(PAGES))
+      _c.close()
       for w, h in ((375, 800), (1366, 900)):
         c = b.new_context(viewport={"width": w, "height": h}); pg = c.new_page()
         posts = []
@@ -40,6 +43,13 @@ with sync_playwright() as p:
                 if leak in txt: fault(tag + " leaked note: " + leak)
             if u != PAGES[0] and pg.locator(".outs, .cbar").count() and not pg.locator(".cb-fund").count(): fault(tag + " cost bar without funded part")
             if u == PAGES[0]:
+                heads = pg.evaluate("[...document.querySelectorAll('.pl-area')].map(a=>a.id)")
+                if not heads or len(set(heads)) != len(heads): fault(tag + " areas missing or repeated: %r" % heads)
+                if "area-platform" not in heads or not pg.locator('#area-platform a[href="/explore/#/osos/open-problems"]').count(): fault(tag + " platform group card missing")
+                if pg.locator(".pl-area .pl-card").count() < 2: fault(tag + " problems not under their area")
+                if pg.evaluate("[...document.querySelectorAll('.pl-area')].some(a=>!a.querySelector('.pl-card'))"): fault(tag + " an empty area is drawn")
+                if lang == "fa" and "پلتفرم" not in pg.inner_text("#area-platform"): fault(tag + " area title not in Farsi")
+                if pg.locator("#pl-propaganda").count() and not pg.locator("#pl-propaganda").locator("xpath=ancestor::section[1]").locator(".pl-in a[href$='truth-about-iran-online/']").count(): fault(tag + " child not nested in parent")
                 marks = pg.evaluate("[...document.querySelectorAll('.pl-lead .pmk')].map(l=>l.dataset.s)")
                 if len(set(marks)) < 2: fault(tag + " list marks carry no information: %r" % marks)
             btns = pg.evaluate("[...document.querySelectorAll('main button')].filter(b=>!b.closest('#posbox')).map(b=>b.textContent.trim())")
@@ -57,6 +67,14 @@ with sync_playwright() as p:
                 if lang == "fa" and w > 900 and pg.evaluate("document.querySelector('.prail').getBoundingClientRect().left") < w / 2: fault(tag + " fa rail not on the right")
                 # positions
                 n = pg.locator("li.pos").count()
+                if n == 0:
+                    if len(pg.inner_text("#views .poslabel").strip()) < 10: fault(tag + " no-positions page does not say so")
+                    if pg.locator(".posbox, .choice").count(): fault(tag + " answer controls without positions")
+                    if pg.locator(".layman").count() and pg.evaluate("document.querySelector('.layman').getBoundingClientRect().top") > pg.evaluate("document.querySelector('.plainp:not(.layman .plainp)').getBoundingClientRect().top"): fault(tag + " layman text not first")
+                    for a in pg.locator(".pknow a").all():
+                        if pg.request.get(BASE + a.get_attribute("href")).status != 200: fault(tag + " knowledge link dead " + a.get_attribute("href"))
+                    pg.screenshot(path="/out/p4-%s-%d.png" % (u.strip("/").replace("/", "_"), w), full_page=True)
+                    continue
                 if n != 6: fault(tag + " %d positions" % n)
                 vis = pg.evaluate("[...document.querySelectorAll('li.pos')].filter(l=>l.offsetParent!==null).length")
                 if vis != 1: fault(tag + " %d positions visible, want 1" % vis)
@@ -70,16 +88,16 @@ with sync_playwright() as p:
                 pg.locator(".posnav .posbtn").nth(1).click()
                 pg.locator("li.pos.cur .choice").nth(1).click()
                 if pg.locator(".posyou .yousum").count() != 1: fault(tag + " no where-you-stand line")
-                pg.screenshot(path="/out/p2-%s-%d-positions.png" % (u.strip("/").replace("/", "_"), w))
+                pg.screenshot(path="/out/p4-%s-%d-positions.png" % (u.strip("/").replace("/", "_"), w))
                 pg.reload(wait_until="networkidle")
                 if pg.locator("li.pos .choice[aria-pressed=true]").count() != 2: fault(tag + " answers not kept after reload")
                 if posts: fault(tag + " sent a POST: %r" % posts)
                 pg.locator(".posyou .posbtn").click()
                 if pg.locator("li.pos .choice[aria-pressed=true]").count() != 0: fault(tag + " answers not cleared")
                 pg.goto(BASE + u, wait_until="networkidle")
-                pg.screenshot(path="/out/p2-%s-%d.png" % (u.strip("/").replace("/", "_"), w), full_page=True)
+                pg.screenshot(path="/out/p4-%s-%d.png" % (u.strip("/").replace("/", "_"), w), full_page=True)
             else:
-                pg.screenshot(path="/out/p2-%s-%d.png" % (u.strip("/").replace("/", "_"), w), full_page=True)
+                pg.screenshot(path="/out/p4-%s-%d.png" % (u.strip("/").replace("/", "_"), w), full_page=True)
             if lang == "en":
                 pg.evaluate("document.documentElement.setAttribute('dir','rtl')")
                 if pg.evaluate("document.documentElement.scrollWidth") > w: fault(tag + " rtl sideways scroll")

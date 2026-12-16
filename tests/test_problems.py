@@ -6,7 +6,7 @@ import problems as pr
 
 BASE = {"title": "A problem title", "plain": "Plain words about it.", "made_by": "AI: test", "human_reviewed": False,
         "stage": "raised", "outcomes": pr.OUTCOMES, "owner": {"role": "the owner", "named": False}, "answer_by": "not set yet",
-        "raised_by": "someone", "summary": "A short card text for the list.", "facts": [{"text": "A fact.", "source": {"label": "s", "url": "/x/"}}],
+        "raised_by": "someone", "area": "education", "summary": "A short card text for the list.", "facts": [{"text": "A fact.", "source": {"label": "s", "url": "/x/"}}],
         "proposals": [{"slug": "wlf-labelling", "cost": "c", "needs": "n"}]}
 
 
@@ -53,9 +53,60 @@ class T(unittest.TestCase):
         ok, err = self.run_check(prob("wide-one", answer_by="2027-01-31"), prob("narrow-one", parent="wide-one"))
         self.assertFalse(ok); self.assertIn("no answer date", err)
 
-    def test_narrow_problem_needs_owner_and_proposal(self):
+    def test_narrow_problem_needs_owner_but_not_a_proposal(self):
         d = prob("alone-one"); d.pop("proposals")
+        self.assertTrue(self.run_check(d)[0])
+        d.pop("owner")
         self.assertFalse(self.run_check(d)[0])
+
+    def test_area_and_knowledge_rules(self):
+        d = prob("area-one"); d.pop("area")
+        ok, err = self.run_check(d); self.assertFalse(ok); self.assertIn("area must be one of", err)
+        self.assertFalse(self.run_check(prob("area-two", area="nope"))[0])
+        child = prob("kid-one", parent="area-three"); child.pop("area")
+        self.assertTrue(self.run_check(prob("area-three"), child)[0])      # a child takes its parent's place
+        ok, err = self.run_check(prob("kn-one", knowledge=["not-a-topic"]))
+        self.assertFalse(ok); self.assertIn("not a topic", err)
+        self.assertTrue(self.run_check(prob("kn-two", knowledge=["open-science", "wiki-democracy", "/en/wiki-propaganda/"]))[0])
+
+    def build_with(self, *extra):
+        tmp, src = tempfile.mkdtemp(), tempfile.mkdtemp()
+        old = pr.PDIR
+        try:
+            for _, d in pr.problems():
+                yaml.safe_dump(d, open(os.path.join(src, d["id"] + ".yml"), "w"))
+            for d in extra:
+                yaml.safe_dump(d, open(os.path.join(src, d["id"] + ".yml"), "w"))
+            pr.PDIR = src
+            os.makedirs(os.path.join(tmp, "en/_app"))
+            with contextlib.redirect_stdout(io.StringIO()):
+                pr.build(tmp)
+            return tmp
+        finally:
+            pr.PDIR = old; shutil.rmtree(src)
+
+    def test_grouping_no_positions_layman_knowledge(self):
+        d = prob("open-one", area="science", title="An open science problem", layman="Plain words anyone can read first.", layman_fa="متن ساده‌ای که همه می‌توانند اول بخوانند.",
+                 knowledge=["open-science"], title_fa="مسئلهٔ علم باز")
+        d.pop("proposals")
+        tmp = self.build_with(d)
+        try:
+            for lang in ("en", "fa"):
+                idx = open(os.path.join(tmp, lang, "problems/index.html"), encoding="utf-8").read()
+                ids = ["area-%s" % a for a in ("science", "platform", "computational-propaganda")]
+                pos = [idx.index('id="%s"' % i) for i in ids]
+                self.assertEqual(pos, sorted(pos))                                 # areas.yml order: science, platform, then propaganda
+                self.assertIn("/explore/#/osos/open-problems", idx)
+                self.assertNotIn('id="area-education"', idx)                       # an area with no problem is not drawn
+                kid = idx.index('href="/%s/problems/truth-about-iran-online/"' % lang)
+                self.assertGreater(kid, idx.index('href="/%s/problems/propaganda/"' % lang))
+                pg = open(os.path.join(tmp, lang, "problems/open-one/index.html"), encoding="utf-8").read()
+                self.assertIn('class="layman"', pg); self.assertIn('/%s/wiki-open-science/' % lang, pg)
+                self.assertLess(pg.index('class="layman"'), pg.index('class="plainp"', pg.index('class="layman"') + 20))
+                self.assertNotIn('class="poslist"', pg)                            # no positions: no cards, no invented ones
+                self.assertIn('id="views"', pg); self.assertIn('id="proposals"', pg)
+        finally:
+            shutil.rmtree(tmp)
 
     def test_order_is_a_whole_number(self):
         self.assertFalse(self.run_check(prob("a-one", order="first"))[0])

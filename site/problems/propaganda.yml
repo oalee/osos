@@ -15,6 +15,7 @@ summary: "Propaganda is a bug in democracy: democracy expects people to form the
 made_by: "AI: claude-opus-5-5"
 human_reviewed: false
 case: wlf-propaganda
+area: computational-propaganda
 order: 1                          # the list shows problems by order, then title; never by a count (D-036)
 links:                            # more doors shown with the case study
   - {label: "Videos", url: "/en/video/"}
