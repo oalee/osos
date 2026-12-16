@@ -1,0 +1,190 @@
+OSOS
+فارسی
+⧖
+Versions
+◐
+Dark
+
+Problems › Published results that do not hold when the study is done again
+
+Problem
+closed
+Known
+content, not closed
+Views
+nothing to read yet
+Proposals
+nothing to read yet
+Results
+nothing to read yet
+
+1 · PROBLEM
+
+Published results that do not hold when the study is done again
+
+AI draft (claude-fable-5-2), not reviewed by a person.
+
+IN SIMPLE WORDS
+
+Imagine a friend tells you about a cake recipe that always works. You follow every step and the cake does not rise. Was your oven different, or was the recipe never as good as it sounded? Science has the same question. In 2015 a large group of researchers repeated 100 published psychology studies as carefully as they could. Almost all of the original studies had reported a clear result. Only about a third of the repeated studies found one. That does not mean the first researchers cheated. It means that one study alone is weaker proof than it looks, and that we often do not know which published results we can build on.
+
+A result counts as knowledge when others can get it again. Large projects that repeated published studies found that a big share did not give the same result, and that the effects that did appear were about half as strong as first reported. The size of the problem is disputed: it depends on how success is counted, and some researchers argue the repeated studies differed too much from the originals. What is not disputed is that repeating a study is rarely done, rarely rewarded and hard to publish, and that the data, materials and code needed to repeat it are often not shared. The problem is how to make it normal to check a result before others build on it, and how to show a reader how well checked each result is.
+
+RAISED BY The author, 2026-12-16
+
+Read about it: Knowledge
+
+Topics on this site that explain what this problem rests on.
+
+Replication
+Scientific method
+Evidence
+Statistics
+Peer review
+Open science
+Open data
+Psychology
+Preregistration and Registered Reports
+Publication bias
+Effect size
+Meta-analysis
+Research methods
+
+Next: What is known
+›
+
+2
+
+What is known
+
+Each fact has its source. Nobody has checked the sources yet unless a card says so.
+
+A project repeated 100 studies from three psychology journals. 97% of the original studies had statistically significant results; 36% of the repeated studies did, and the effects were half as large as the originals.
+
+SOURCE Open Science Collaboration 2015, Estimating the reproducibility of psychological science, Science 349(6251), abstract
+
+Source read by a person: not yet
+
+More detail
+
+A second project repeated 21 social science experiments published in Nature and Science between 2010 and 2015. 13 of them (62%) again showed a significant effect in the same direction, and the effects were on average about half the original size.
+
+SOURCE Camerer et al. 2018, Nature Human Behaviour, abstract
+
+Source read by a person: not yet
+
+More detail
+
+In a survey of 1,576 researchers by the journal Nature, more than 70% said they had tried and failed to reproduce another scientist's experiments, and 52% agreed that there is a significant crisis of reproducibility.
+
+SOURCE Baker 2016, 1,500 scientists lift the lid on reproducibility, Nature 533
+
+Source read by a person: not yet
+
+More detail
+What we do not know yet
+How large the share is outside psychology and the social sciences. The two projects above cover those fields only.
+Which published results will not hold. Most have never been tried again.
+How much of the gap comes from weak original studies, how much from results being picked for publication, and how much from differences between the original and the repeat.
+Which changes (sharing data and code, registering the plan beforehand, larger samples) raise the share that holds, and by how much.
+
+Next: Views
+›
+
+3
+
+Views
+
+STATE OF THIS ROUND
+
+Positions written from the sources
+Invited researchers answer
+Open to everyone
+
+Positions from the sources. Not what people think. Nobody has answered yet. What you tap stays on this device and is never sent.
+
+POSITION 1 OF 1
+
+Most published results in psychology cannot be relied on.
+
+FROM Open Science Collaboration 2015, Science
+
+Agree
+Disagree
+Not sure
+Show reasons
+‹ Back
+Next position ›
+Where you stand
+
+Only on this device. Nothing is sent. Not what people think.
+
+You have not answered any position yet.
+
+Views from readers are not open yet. What opens it ›
+
+Next: Proposals
+›
+
+4
+
+Proposals
+
+What is proposed, what it costs and what it needs.
+
+Nothing is proposed yet.
+
+Writing a proposal is not open yet. The nine questions ›
+
+Next: Results
+›
+
+5
+
+Results
+At work on this
+
+No project works on this yet.
+
+The answer
+
+Not given yet. The owner answers with one of four words, with reasons: adopt, partly adopt, set aside or reject.
+
+Owner
+The maintainer of OSOS (not confirmed by the author yet)
+Answer date
+not set yet
+
+Owner and date come first: the rule vTaiwan used
+
+Nothing here asks for your name, e-mail or phone number.
+
+All parts
+
+Basics
+Wiki
+Cases and videos
+Projects
+Write together
+Problems and questions
+Code and history
+Costs
+The platform itself
+Videos
+Decisions
+Progress
+Take part
+Versions
+Dashboard
+For programs
+Status of the data
+Education
+Knowledge
+Ideas
+Problems
+Projects
+Writing
+invite
+Git
+People
++

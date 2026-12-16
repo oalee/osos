@@ -1,0 +1,128 @@
+OSOS
+Education
+Knowledge
+Ideas
+Problems
+Projects
+Writing
+invite
+Git
+People
++
+Add
+فارسی
+Versions
+Dark
+
+Education › High school
+
+High school
+
+Standard: ISCED 2011, level 3, Upper secondary education
+
+Roughly ages 15 to 17. "High school" here means "at the level of": no country's curriculum is followed and nothing here leads to a certificate.
+
+THE IDEA
+
+What a high school teaches, open to anyone: every subject as short courses, each lesson with a text and a check, and a video wherever a good one exists, in Farsi and English.
+
+OBJECTIVES
+
+After this you can:
+
+Follow a first-year university course in the subject you chose. [no check yet]
+Use algebra, functions and graphs on a problem from science or society. [no check yet]
+Tell a claim with evidence from one without. [no check yet]
+IMPLEMENTATION
+
+○ Not started
+
+No course is written or chosen for this level.
+
+What comes next:
+Links to open high school courses, each read by a person first.
+
+Until then:
+Courses for everyone ›
+Suggest a course ›
+
+In each subject
+○
+How science works
+Not started
+○
+Learning and teaching
+Not started
+Plan your own study of a topic: what to practise, when to test yourself, how to spread it over time.
+○
+Language and literature
+Not started
+Write a clear essay that makes one argument and answers the strongest objection to it.
+○
+History, philosophy and arts
+Not started
+Tell a source from a retelling of it, and compare two accounts of one event.
+○
+Society and politics
+Not started
+Tell a social fact from an opinion about it, and say how the fact was measured.
+○
+Media and propaganda
+Not started
+Check where a picture or a claim first came from before you share it.
+○
+Economy and law
+Not started
+Explain what a price tells us and what it hides, with supply and demand.
+○
+Mathematics and statistics
+Not started
+Use functions, geometry and probability to model a problem, and read a chart for what it does not show.
+○
+Physics
+Not started
+Use the laws of motion, energy, waves and electricity to predict what happens, with algebra.
+○
+Chemistry
+Not started
+Balance a reaction, calculate amounts with the mole, and use the periodic table to predict how an element behaves.
+○
+Biology
+Not started
+Explain how a trait is passed on, and what evolution explains and what it does not.
+○
+Earth and space
+Not started
+Explain how plates, oceans and the atmosphere shape the Earth, and read a climate record for what it shows.
+○
+Computing
+Not started
+Read a program and say what it does, and say how data is stored and sent.
+○
+Engineering
+Not started
+Name the requirements of a design and the trade-off it made.
+○
+Health and medicine
+Not started
+Tell a health claim with evidence from one without.
+
+All parts
+
+Basics
+Wiki
+Cases and videos
+Projects
+Write together
+Problems and questions
+Code and history
+Costs
+The platform itself
+Videos
+Decisions
+Progress
+Take part
+Versions
+Dashboard
+For programs
+Status of the data

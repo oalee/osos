@@ -1,0 +1,87 @@
+OSOS
+Education
+Knowledge
+Ideas
+Problems
+Projects
+Writing
+invite
+Git
+People
++
+Add
+فارسی
+Versions
+Dark
+
+Education › Physics
+
+Physics
+THE IDEA
+
+Matter, energy, motion and the rules that hold from atoms to stars.
+
+OBJECTIVES
+
+After this you can:
+
+Middle school Describe everyday motion, forces, energy, light and electricity in words and simple graphs. [no check yet]
+High school Use the laws of motion, energy, waves and electricity to predict what happens, with algebra. [no check yet]
+University Solve problems in mechanics, electromagnetism, thermodynamics and quantum physics with calculus, and say where each model stops working. [no check yet]
+IMPLEMENTATION
+
+○ Not started
+
+No course is written or chosen for this subject.
+
+What comes next:
+The first course chosen from another site is planned here: high school physics, picked lesson by lesson by a person.
+
+Until then:
+Courses for everyone ›
+Suggest a course ›
+
+In each level
+○
+For everyone
+Not started
+○
+Middle school
+Not started
+Describe everyday motion, forces, energy, light and electricity in words and simple graphs.
+○
+High school
+Not started
+Use the laws of motion, energy, waves and electricity to predict what happens, with algebra.
+○
+University
+Not started
+Solve problems in mechanics, electromagnetism, thermodynamics and quantum physics with calculus, and say where each model stops working.
+Reading
+
+Overview pages on this topic. They are not a course.
+
+Physics
+Quantum mechanics
+
+Field: Natural sciences, mathematics and statistics (ISCED-F 05)
+
+All parts
+
+Basics
+Wiki
+Cases and videos
+Projects
+Write together
+Problems and questions
+Code and history
+Costs
+The platform itself
+Videos
+Decisions
+Progress
+Take part
+Versions
+Dashboard
+For programs
+Status of the data

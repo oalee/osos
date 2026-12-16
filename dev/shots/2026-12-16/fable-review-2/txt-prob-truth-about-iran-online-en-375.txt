@@ -1,0 +1,235 @@
+OSOS
+فارسی
+⧖
+Versions
+◐
+Dark
+
+Problems › Propaganda: a bug in democracy › I can't tell what is true about Iran online
+
+Problem
+closed
+Known
+content, not closed
+Views
+nothing to read yet
+Proposals
+content, not closed
+Results
+nothing to read yet
+
+1 · PROBLEM
+
+I can't tell what is true about Iran online
+
+AI draft (claude-sonnet-5-5), not reviewed by a person.
+
+IN SIMPLE WORDS
+
+Imagine you open Twitter during the Woman Life Freedom protests to find out what is happening in Iran. Under one hashtag you see thousands of posts. Some are from people in the street. Some come from organised groups that use the same hashtag to push their own message. They all look alike on your screen. A first study found three small groups of accounts that stood out, but it could not say who was behind them or what they wanted. To know that, people would have to read many posts one by one and mark what each is doing, and nobody has had the time and money to do it. Until then, neither a reader nor a computer can sort the real voices from the organised ones.
+
+During the Woman Life Freedom protests the same hashtags carried very different messages, and organised groups were pushing some of them. Readers cannot check who was pushing what, because the data behind the first study has no human labels.
+
+RAISED BY The first OSOS case, part 1 (a sentence from a person, as the case quotes it)
+
+PART OF Propaganda: a bug in democracy
+
+Read about it: Knowledge
+
+Topics on this site that explain what this problem rests on.
+
+Woman Life Freedom movement
+Computational propaganda
+Social media
+Social bots
+Social network analysis
+Data annotation
+Inter-annotator agreement
+Disinformation
+Media literacy
+Iranian studies
+The study this came from
+›
+The wider problem on the map: People can be manipulated: propaganda works
+›
+
+Next: What is known
+›
+
+2
+
+What is known
+
+Each fact has its source. Nobody has checked the sources yet unless a card says so.
+
+The first study found three small groups that stood out on Persian Twitter; most users were in no group.
+
+SOURCE the study, chapter 5
+
+Source read by a person: not yet
+
+More detail
+
+No tweet in the dataset has a human label for propaganda technique or ideology. Only a few hundred hashtags were labelled by hand.
+
+SOURCE what is missing today
+
+Source read by a person: not yet
+
+More detail
+
+An attempt to label tweets with a ChatGPT-assisted tool labelled about 350 tweets in three weeks and was dropped, because several labellers must agree and there were not enough resources.
+
+SOURCE why labelling stopped
+
+Source read by a person: not yet
+
+More detail
+
+Without labelled Persian tweets, no model can be trained or tested on them.
+
+SOURCE what is missing today
+
+Source read by a person: not yet
+
+What we do not know yet
+Who was behind each of the three groups
+How many of the dataset's tweets are propaganda, and of which kind
+Whether labelling by hashtag gives the same answer as labelling by tweet
+
+Next: Views
+›
+
+3
+
+Views
+
+STATE OF THIS ROUND
+
+Positions written from the sources
+Invited researchers answer
+Open to everyone
+
+Positions from the sources. Not what people think. Nobody has answered yet. What you tap stays on this device and is never sent.
+
+POSITION 1 OF 6
+
+The only way to test a claim about who pushed what is to label tweets by hand.
+
+FROM what is missing today
+
+Agree
+Disagree
+Not sure
+Show reasons
+‹ Back
+Next position ›
+Where you stand
+
+Only on this device. Nothing is sent. Not what people think.
+
+You have not answered any position yet.
+
+Views from readers are not open yet. What opens it ›
+
+Next: Proposals
+›
+
+4
+
+Proposals
+
+What is proposed, what it costs and what it needs.
+
+Research methodology for the WLF dataset
+
+Proposed, not started A revised, checkable method for the WLF tweet dataset: robust groups, human-labelled tweets, and no output that can identify anyone.
+
+COST About €3,600 to €7,500, an estimate. Researcher time is not included.
+
+FUNDED €0 so far. Giving is not open yet.
+
+NEEDS An ethics approval and legal check, researcher time, and funding (none yet).
+
+ANSWERS position 5 position 6
+
+Read the proposal
+What it would cost
+
+Label the WLF tweet dataset
+
+Proposed, not started Trained people label 3,000 Persian tweets three times each for stance and persuasion technique; agreement is measured; AI pre-labelling is tested against them.
+
+COST About €3,500 to €7,300, an estimate (trained students, an expert, AI pre-labelling).
+
+FUNDED €0 so far. Giving is not open yet.
+
+NEEDS Trained Persian-speaking labellers, an expert adjudicator, and funding (none yet).
+
+ANSWERS position 1 position 2 position 3
+
+Read the proposal
+What it would cost
+
+Costs are estimates.
+
+Writing a proposal is not open yet. The nine questions ›
+
+Next: Results
+›
+
+5
+
+Results
+At work on this
+Propaganda on Twitter around Woman Life Freedom
+
+A paper on propaganda on Twitter around the Woman Life Freedom movement, revised in the open.
+
+In progress
+Jolly Ocelot · Source
+
+DELIVERED Nothing delivered yet: this project has no deliverables written down.
+
+The answer
+
+Not given yet. The owner answers with one of four words, with reasons: adopt, partly adopt, set aside or reject.
+
+Owner
+The maintainer of OSOS (not confirmed by the author yet)
+Answer date
+not set yet
+
+Owner and date come first: the rule vTaiwan used
+
+Nothing here asks for your name, e-mail or phone number.
+
+All parts
+
+Basics
+Wiki
+Cases and videos
+Projects
+Write together
+Problems and questions
+Code and history
+Costs
+The platform itself
+Videos
+Decisions
+Progress
+Take part
+Versions
+Dashboard
+For programs
+Status of the data
+Education
+Knowledge
+Ideas
+Problems
+Projects
+Writing
+invite
+Git
+People
++

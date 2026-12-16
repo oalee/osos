@@ -1,0 +1,141 @@
+OSOS
+Education
+Knowledge
+Ideas
+Problems
+Projects
+Writing
+invite
+Git
+People
++
+Add
+فارسی
+Versions
+Dark
+Education
+
+One open school for every subject, from middle school to university, in your language.
+
+What do you want to learn?
+Start here
+How science works
+Claims, evidence, doubt and correction, then open science and open source.
+4 lessons · Read · For everyone
+By subject
+◐ How science works
+How claims become knowledge: evidence, doubt, correction, and the open ways science is done.
+2 courses
+◐ Media and propaganda
+How people are persuaded in public, and how to see it happening.
+2 courses
+Not started yet (13)
+○
+Learning and teaching
+○
+Language and literature
+○
+History, philosophy and arts
+○
+Society and politics
+○
+Economy and law
+○
+Mathematics and statistics
+○
+Physics
+○
+Chemistry
+○
+Biology
+○
+Earth and space
+○
+Computing
+○
+Engineering
+○
+Health and medicine
+By level
+◐
+For everyone
+3 courses
+○
+Middle school
+Not started
+○
+High school
+Not started
+◐
+University
+1 course
+Videos (2)
+
+Our own videos, each inside a course.
+
+▶ What is OSOS and why?
+3:43 · in What open science is
+▶ What is propaganda, and what did we find on Persian Twitter?
+2:26 · in How propaganda works
+About Education
+THE IDEA
+
+One open school for every subject, from middle school to university, in your language. Every subject is laid out as courses of short lessons: a text, a check, and a video wherever a good one exists. A lesson is written here or chosen by a person from the open courses of the world.
+
+OBJECTIVES
+
+Education is done when:
+
+A newcomer finishes a course unaided and can retell its last lesson.
+Measured by: Test T18 with real people: 4 of 5
+Today: not tested
+Every subject at every level has at least one course a person has reviewed.
+Measured by: Subject and level pairs with a reviewed course
+Today: 0 of 60
+Every lesson of ours has a check.
+Measured by: Lessons with a check
+Today: 4 of 20 lessons of ours have a check
+Every lesson of ours has a Farsi version a native speaker has read.
+Measured by: Farsi lessons read by a native speaker
+Today: 0 of 20 lessons of ours
+Every lesson from another site was read or watched in full by a named person, with its licence recorded.
+Measured by: Lessons from other sites with a named person
+Today: none exist
+IMPLEMENTATION
+
+◐ Started
+
+4 courses · 20 lessons, all ours · 2 videos · 19 in Farsi · 0 reviewed by a person · 4 with a check
+
+2 of 15 subjects have a course.
+
+2 of 4 levels have a course.
+
+The Farsi is an AI translation no native speaker has checked.
+
+What comes next:
+Lessons from open courses elsewhere, each chosen by a person.
+
+All topics by field →
+
+This is what there is today: texts are AI drafts, not yet checked by a person. Your ticks and answers stay in this browser and are never sent.
+
+All parts
+
+Basics
+Wiki
+Cases and videos
+Projects
+Write together
+Problems and questions
+Code and history
+Costs
+The platform itself
+Videos
+Decisions
+Progress
+Take part
+Versions
+Dashboard
+For programs
+Status of the data

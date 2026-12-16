@@ -1,0 +1,83 @@
+OSOS
+Education
+Knowledge
+Ideas
+Problems
+Projects
+Writing
+invite
+Git
+People
++
+Add
+فارسی
+Versions
+Dark
+Skip to content
+What is science?
+What is open science?
+What is open source?
+Why both: OSOS
+Vision
+All topics
+
+TOPIC
+
+Home › Wiki › Science › Scientific method › Peer review › Publication bias
+Publication bias
+Reading: Plain ▾
+Source in Git
+
+When the result of a study decides whether it is published, so that the published record favours positive findings. This page quotes Wikipedia’s summary, gives a plain version and shows where the topic connects to OSOS. Explain more simply
+on Peer review
+ ›
+
+Testing: written with AI, not yet reviewed by a person. Found an error? See how to take part.
+
+Plain draft
+
+Publication bias means that whether a study gets published depends on what it found. Studies with clear, statistically significant results are about three times more likely to be published than studies that found nothing. Most often the researchers themselves do not send in the null results. The published record then looks more positive than the real evidence, and researchers may be pushed to hunt for significant results. Ways to deal with it include asking authors to register their methods and analyses before they collect data, and other methods such as p-curve analysis, which tries to detect the bias. Studying it is a main topic of metascience, the science of how science is done.
+
+Read
+Map
+Timeline
+History
+Discuss
+Connections
+BROADER TOPICS (2)
+Peer reviewTOPIC
+StatisticsTOPIC
+Timeline
+
+No dated events for this item yet. A timeline appears here when works, versions or milestones are linked to it.
+
+Discuss
+
+Discussion is not open yet. Until it is, you can report an error or ask a question. Report an error or ask a question
+
+Wikipedia contributors (quoted lead summary); AI: claude-sonnet-5-5 (plain version, page assembly) · not yet reviewed by a person
+
+Next
+Peer review ›
+
+OSOS is open itself: every page has a public history. · How AI is used · AI provenance · About · Source code · Design document · Report an error · build 008e131
+
+All parts
+
+Basics
+Wiki
+Cases and videos
+Projects
+Write together
+Problems and questions
+Code and history
+Costs
+The platform itself
+Videos
+Decisions
+Progress
+Take part
+Versions
+Dashboard
+For programs
+Status of the data

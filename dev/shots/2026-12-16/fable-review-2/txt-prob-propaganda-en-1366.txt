@@ -1,0 +1,226 @@
+OSOS
+Education
+Knowledge
+Ideas
+Problems
+Projects
+Writing
+invite
+Git
+People
++
+Add
+فارسی
+Versions
+Dark
+
+Problems › Propaganda: a bug in democracy
+
+Problem
+1 narrower problem
+closed
+What is known
+3 facts, 2 open questions
+content, not closed
+Views
+6 positions · nobody has answered yet
+nothing to read yet
+Proposals
+1 proposal, not funded
+content, not closed
+Results
+1 study
+nothing to read yet
+
+1 · PROBLEM
+
+Propaganda: a bug in democracy
+
+AI draft (claude-opus-5-5), not reviewed by a person.
+
+IN SIMPLE WORDS
+
+Democracy rests on a simple idea: people look at the world, make up their own minds, and then decide together. Propaganda is the bug in that idea. It is the craft of getting people to believe or want something without their noticing that someone planned it. During the Woman Life Freedom protests in Iran, groups used the movement's own hashtag to push their own messages, so a reader who followed the hashtag could not tell who was speaking. Dictatorships use these tools to control their people, and so do others who want power or money. It works on all of us, because every mind takes shortcuts and makes the same kinds of errors. The protection is to learn those errors in our own thinking and to practise asking: who says this, how do they know, and what do they want from me?
+
+In software, a bug is something that goes wrong. Propaganda is a bug in democracy: democracy expects people to form their own views, but propaganda, brainwashing and manipulation steer what they think, and in many cases the biggest, best-run propaganda wins. Dictatorships and fascist states use it to control their people. It works because human thinking has errors: thinking shortcuts, cognitive biases and fallacies. Critical thinking guards against them, but it takes practice, most people have not had it, and those who want to control people have no reason to teach it. The case study is the Woman Life Freedom movement and the propaganda around it: to understand how it worked, to help people see it and learn the errors in their own thinking, and so to make propaganda by the regime or any other bad actor stop working.
+
+RAISED BY The author, 2026-12-16
+
+Read about it: Knowledge
+
+Topics on this site that explain what this problem rests on.
+
+Propaganda
+Persuasion
+Disinformation
+Computational propaganda
+Cognitive biases
+Logical fallacies
+Critical thinking
+Media literacy
+Prebunking
+Democracy
+Authoritarianism
+Digital authoritarianism
+Edward Bernays
+Manipulation
+The study this came from
+›
+The wider problem on the map: People can be manipulated: propaganda works
+›
+Narrower problems inside this one
+
+A wide problem is not answered as a whole. Each narrower problem below can be.
+
+I can't tell what is true about Iran online
+Problem: closed
+What is known: content, not closed
+Views: nothing to read yet
+Proposals: content, not closed
+Results: nothing to read yet
+
+4 facts · 6 positions · nobody has answered yet · 2 proposals, not funded · 1 study
+
+Next: What is known
+›
+
+2
+
+What is known
+
+Each fact has its source. Nobody has checked the sources yet unless a card says so.
+
+Propaganda is far older than the word: Darius I's inscription at Behistun says that, besides the carved text, a version was composed in Aryan script on clay tablets and on parchment, and that 'afterwards this inscription I sent off everywhere among the provinces.'
+
+SOURCE Behistun inscription, column iv, lines 87-92 (King and Thompson 1907 translation, as given on Livius.org)
+
+Source read by a person: not yet
+
+More detail
+
+In his book Propaganda (1928), Edward Bernays wrote that 'those who manipulate this unseen mechanism of society constitute an invisible government which is the true ruling power of our country.'
+
+SOURCE Bernays, Propaganda (1928), chapter I, Project Gutenberg ebook 78634
+
+Source read by a person: not yet
+
+More detail
+
+During the Woman Life Freedom protests, groups used the movement's hashtag to push their own ideologies, and activity spiked after events.
+
+SOURCE the case study
+
+Source read by a person: not yet
+
+What we do not know yet
+How much Iran's schools teach critical thinking. Middle school has a course called Thinking and Lifestyle, and Iranian studies of textbooks find critical thinking taught unevenly; whether it is left out on purpose has not been checked.
+Which ways of teaching critical thinking actually protect people against propaganda, and for how long.
+
+Next: Views
+›
+
+3
+
+Views
+
+STATE OF THIS ROUND
+
+Positions written from the sources
+Invited researchers answer
+Open to everyone
+
+Positions from the sources. Not what people think. Nobody has answered yet. What you tap stays on this device and is never sent.
+
+POSITION 1 OF 6
+
+Propaganda can change what large numbers of people believe.
+
+FROM Bernays, Propaganda (1928), chapter I
+
+Agree
+Disagree
+Not sure
+Show reasons
+‹ Back
+Next position ›
+Where you stand
+
+Only on this device. Nothing is sent. Not what people think.
+
+You have not answered any position yet.
+
+Views from readers are not open yet. What opens it ›
+
+Next: Proposals
+›
+
+4
+
+Proposals
+
+What is proposed, what it costs and what it needs.
+
+Research methodology for the WLF dataset
+
+Proposed, not started A revised, checkable method for the WLF tweet dataset: robust groups, human-labelled tweets, and no output that can identify anyone.
+
+COST About €3,600 to €7,500, an estimate. Researcher time is not included.
+
+FUNDED €0 so far. Giving is not open yet.
+
+NEEDS An ethics approval and legal check, researcher time, and funding (none yet).
+
+ANSWERS position 6
+
+Read the proposal
+What it would cost
+
+Costs are estimates.
+
+Writing a proposal is not open yet. The nine questions ›
+
+Next: Results
+›
+
+5
+
+Results
+At work on this
+Propaganda on Twitter around Woman Life Freedom
+
+A paper on propaganda on Twitter around the Woman Life Freedom movement, revised in the open.
+
+In progress
+Jolly Ocelot · Source
+
+DELIVERED Nothing delivered yet: this project has no deliverables written down.
+
+VIDEO SERIES Videos
+
+The answer
+
+This is a wide problem. It is answered through the narrower problems inside it, not as a whole.
+
+Nothing here asks for your name, e-mail or phone number.
+
+AI drafts, not reviewed by a person
+
+All parts
+
+Basics
+Wiki
+Cases and videos
+Projects
+Write together
+Problems and questions
+Code and history
+Costs
+The platform itself
+Videos
+Decisions
+Progress
+Take part
+Versions
+Dashboard
+For programs
+Status of the data

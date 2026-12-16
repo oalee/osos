@@ -38,7 +38,7 @@ owner:
   named: false
 answer_by: "not set yet"
 outcomes: [Adopt, Partly adopt, Set aside, Reject]
-knowledge: [open-access, open-science, open-data, peer-review, science-communication, economics, law, article-processing-charges, shadow-libraries, sanctions-and-science]
+knowledge: [open-access, article-processing-charges, shadow-libraries, sanctions-and-science, open-science, open-data, peer-review, science-communication, economics, law]
 facts:
   - text: "A 2018 study estimated that at least 28% of the scholarly literature is open access, about 19 million articles, and that the share is growing: 45% of the articles published in 2015 were open."
     text_fa: "پژوهشی در ۲۰۱۸ برآورد کرد که دست‌کم ۲۸٪ نوشته‌های علمی دسترسی باز دارد، حدود ۱۹ میلیون مقاله، و اینکه این سهم رو به افزایش است: ۴۵٪ مقاله‌های منتشرشده در ۲۰۱۵ باز بودند."

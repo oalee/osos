@@ -1,0 +1,335 @@
+OSOS
+فارسی
+⧖
+Versions
+◐
+Dark
+Skip to content
+Home › Basics › What is science?
+What is science?
+Source in Git
+On this page
+
+Where the ideas come from, step 1 of 4 · OSOS on one page
+
+Testing: written with AI, not yet reviewed by a person. Found an error? See how to take part.
+
+Nobody invented science in one day. People in many countries built the idea piece by piece, over more than two thousand years. This is the short history.
+
+Reason and observation
+
+Greece, about 350 BCE. Aristotle builds the first system of logic: rules for what follows from what. He also studies plants and animals closely. But he only watches. He does not set up experiments. His books shape thinking for many centuries.
+
+Sixteen moments in about 2,400 years. Each one added a piece to what we now call science.
+
+350 BCE
+
+Aristotle
+
+384 to 322 BCE · Born in Stagira, northern Greece
+
+He built the first system of logic: rules for what follows from what. He also said that knowing nature starts with looking at it carefully.
+
+Claim
+Evidence
+More
+Doubt the old books
+
+Between 900 and 1300, scholars from Central Asia to Egypt add doubt and experiment. In Rayy, near today’s Tehran, the doctor al-Razi writes “Doubts about Galen”, about the greatest medical authority of his time. In Cairo, Ibn al-Haytham studies light with experiments and geometry. He writes that a seeker of truth must “make himself an enemy of all that he reads”. Al-Biruni reports even the measurements he threw away. In Europe, Roger Bacon reads Ibn al-Haytham and sketches a method built on experiment.
+
+About 1,200 years
+
+900
+
+Abu Bakr al-Razi (Rhazes)
+
+865 to 925 · Rayy, near today's Tehran, and Baghdad
+
+A doctor who wrote a book called "Doubts about Galen". Galen was the greatest medical authority of the time, and al-Razi still listed his weak points.
+
+Doubt
+Test
+More
+
+1020
+
+Ibn al-Haytham (Alhazen)
+
+About 965 to about 1040 · Basra (today Iraq), then Cairo
+
+He studied light and sight with experiments and geometry, step by step. He wrote that a seeker of truth must not simply trust the old books, and must doubt his own judgement too.
+
+Evidence
+Doubt
+Test
+More
+
+1030
+
+Al-Biruni
+
+973 to 1048 · Kath in Khwarazm (today Uzbekistan), then Ghazna (today Ghazni, Afghanistan)
+
+He measured carefully and was open about error. He reported even the observations he had thrown away, so that a reader could judge them.
+
+Evidence
+Others check
+More
+
+1267
+
+Roger Bacon
+
+About 1220 to 1292 · Western Europe
+
+He read Ibn al-Haytham in Latin and sketched a method of science built on experiment, with the study of light as its model.
+
+Test
+More
+Test it and show it
+
+Europe, the 1600s. Galileo turns a telescope to the sky and describes nature with mathematics. In 1633 he is convicted of suspected heresy. Francis Bacon says: do not jump to big answers. Collect many observations and climb step by step.
+
+In 1660 the Royal Society starts in London. Its motto means “take nobody’s word for it”. In 1665 it begins the first scientific journal. Now results are printed, and anyone can check them. Newton adds a rule: a result holds until new evidence makes it more exact, or shows exceptions.
+
+About 350 years
+
+1610
+
+Galileo Galilei
+
+1610: the telescope book · Pisa and Florence, Italy
+
+He joined instruments, experiment and mathematics. Look for yourself, measure, and write the result in numbers.
+
+Evidence
+Test
+More
+
+1620
+
+Francis Bacon
+
+1620: Novum Organum · England
+
+Do not jump from a few cases to a big answer. Collect many observations in an orderly way and climb to general rules step by step.
+
+Evidence
+Test
+More
+
+1660
+
+The Royal Society and its journal
+
+1660 and 1665 · London
+
+A society of researchers took the motto "Nullius in verba": take nobody's word for it. In 1665 it began the first scientific journal, so results were printed for anyone to check.
+
+Doubt
+Others check
+More
+
+1687
+
+Isaac Newton
+
+1687: Principia · Cambridge, England
+
+Hold a result as true, or very nearly true, as long as the evidence supports it. Change it when new observations make it more exact or show exceptions.
+
+Evidence
+Correction
+More
+No final proof
+
+In 1739 David Hume asks a hard question. We have seen something happen many times. Does that prove it will happen next time? It does not. So science gives very good reasons, but never a final proof.
+
+The word “scientist” is invented only in 1833.
+
+Vienna, 1847. Ignaz Semmelweis shows with numbers that handwashing saves mothers. Deaths fall from 11 to 2 of every 100. Most doctors refuse to believe him. For years, rank beats evidence.
+
+1739
+
+David Hume
+
+1739: A Treatise of Human Nature
+
+However often we have seen something happen, that does not prove it will happen next time. So science can give very good reasons, but never a final proof.
+
+Doubt
+Correction
+More
+
+1833
+
+William Whewell
+
+1833
+
+He invented the English word "scientist". Before 1833 there was no such word: people said "natural philosopher" or "man of science".
+
+More
+
+1847
+
+Ignaz Semmelweis
+
+1847 · Vienna
+
+A case, not a new idea. A young doctor showed with numbers that handwashing saved mothers' lives. Most doctors refused to believe him: for years, rank beat evidence.
+
+Evidence
+Test
+Others check
+More
+Science checks itself
+
+Karl Popper (1935): a claim is scientific only if some observation could show it to be false. Robert Merton (1942): science is a community with rules. Findings belong to everyone. A claim is judged the same, whoever makes it. Thomas Kuhn (1962): scientists share one picture of their field, until too many results do not fit.
+
+In 2015 researchers repeat 100 psychology studies. Nearly all the originals had a clear result. Only about a third of the repeats do.
+
+1935
+
+Karl Popper
+
+1935: The Logic of Scientific Discovery (in German) · Vienna
+
+A claim is scientific only if some possible observation could show it to be false. A theory that fits whatever happens tells us nothing.
+
+Test
+Doubt
+More
+
+1942
+
+Robert K. Merton
+
+1942
+
+Science is also a community with shared rules. He named four: findings belong to everyone, a claim is judged the same whoever makes it, truth comes before personal gain, and doubt is organised.
+
+Others check
+Doubt
+More
+
+1962
+
+Thomas Kuhn
+
+1962: The Structure of Scientific Revolutions
+
+Scientists work inside a shared picture of their field. When too many results do not fit, trust in the picture breaks and a new one can replace it.
+
+Correction
+More
+
+2015
+
+The replication crisis
+
+2005 to today · Many countries
+
+Researchers repeated 100 published psychology studies. Nearly all the originals had reported a clear result. Only about a third of the repeats found one. "Others check" had been promised more often than done.
+
+Others check
+Correction
+More
+What science is
+
+The history arrives here. Science is a way of finding out, in six parts:
+
+Someone makes a claim.
+
+They show evidence.
+
+Anyone may doubt it, whoever made it.
+
+The claim is tested in a way that could show it to be false.
+
+Others check it openly: the method and the data are shared.
+
+Mistakes are corrected. The answer stays open to new evidence.
+
+Choose a part to see which steps fed it.
+
+Claim
+Evidence
+Doubt
+Test
+Others check
+Correction
+
+So you can ask anyone, “How do you know?” A title or a million followers is not evidence. And “We are not sure yet” is an honest answer.
+
+Part five is the weak one today. Most checking still happens out of sight. The next page shows how open science tries to fix that.
+
+Sources
+
+Stanford Encyclopedia of Philosophy, the Royal Society, Sabra on Ibn al-Haytham, MacTutor on al-Biruni, Stang and others 2022, Open Science Collaboration 2015. Every step, with its sources: the timeline data.
+
+References
+Stang, A., Standl, F., & Poole, C. (2022). A twenty-first century perspective on concepts of modern epidemiology in Ignaz Philipp Semmelweis’ work on puerperal sepsis. European Journal of Epidemiology, 37(5), 437–445. 10.1007/s10654-022-00871-8
+(2015). Science, 349(6251). 10.1126/science.aac4716
+Check yourself
+
+Three questions on what you just read. The answer shows at once, with the reason. AI draft, not reviewed by a person. Answers stay in your browser.
+
+1. About a thousand years ago Ibn al-Haytham wrote that a seeker of truth must "make himself an enemy of all that he reads". What did he mean?
+Old books are always wrong, so do not read them
+Do not trust a claim because a famous author wrote it: question it and ask for the argument and the evidence
+Only your own opinion counts
+
+2. In 1665 the Royal Society began the first scientific journal. What did printing results add to science?
+Printed results are always true
+Researchers no longer needed evidence
+Anyone could read a result and check it, not only the people in the room
+
+3. Someone says: "My theory explains everything. Whatever happens, it fits." What would Karl Popper answer?
+Then it is the best theory there is
+Then it is not science: no observation could ever show it to be false
+Then it has been proved
+
+4. In 2015 researchers repeated 100 published studies, and only about a third gave a clear result again. What does that show?
+That nothing in science can be trusted
+That a result is strong only after others have checked it, and that this checking had been missing
+That the first researchers lied
+
+Made with AI (model claude-fable-5-2) · from prompt 55 · not yet reviewed by a person · history · AI provenance
+
+Previous
+OSOS: Open Source Open Science
+Next
+What is open science? ›
+
+OSOS is open itself: every page has a public history. · How AI is used · AI provenance · About · Source code · Design document · Report an error · build 008e131
+
+All parts
+
+Basics
+Wiki
+Cases and videos
+Projects
+Write together
+Problems and questions
+Code and history
+Costs
+The platform itself
+Videos
+Decisions
+Progress
+Take part
+Versions
+Dashboard
+For programs
+Status of the data
+Education
+Knowledge
+Ideas
+Problems
+Projects
+Writing
+invite
+Git
+People
++

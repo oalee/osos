@@ -1,0 +1,185 @@
+OSOS
+Education
+Knowledge
+Ideas
+Problems
+Projects
+Writing
+invite
+Git
+People
++
+Add
+فارسی
+Versions
+Dark
+
+Problems › Between elections, people have almost no say
+
+Problem
+closed
+What is known
+4 facts, 6 open questions
+content, not closed
+Views
+no positions yet
+nothing to read yet
+Proposals
+nothing to read yet
+Results
+no answer yet
+nothing to read yet
+
+1 · PROBLEM
+
+Between elections, people have almost no say
+
+AI draft (claude-fable-5-2), not reviewed by a person.
+
+IN SIMPLE WORDS
+
+Every few years you get one vote. With that one mark on paper you must answer hundreds of questions at once: schools, hospitals, taxes, war. Then the decisions are made without you until the next election. A town meeting, where everyone can speak and listen, works for a village and not for a country of millions. Ireland tried something in between. In 2016 it chose 99 citizens at random, the way a jury is chosen, and asked them to study hard questions over many meetings, hear experts and each other, and then give advice to parliament. One of those questions, abortion, had divided the country for decades. The problem is how many more people, in many more places, can take part like this in the decisions that shape their lives.
+
+Representative democracy solved a problem of size: millions cannot meet in one square, so they choose a few to decide. The price is that most people take part only by voting, rarely, and on everything at once. Deliberation is the missing part: people who disagree hear the facts and each other, and look for what they can accept together. It has been shown to work in rooms of a few hundred people who were chosen at random and given time. Software now tries to carry it to thousands or more. Three questions stay open at that size. Who takes part, when it is not a random sample but whoever shows up? Can it be made safe from manipulation and from fake accounts, and safe for people in countries where speaking is dangerous? And does anyone with power have to answer what the people said? This problem is close to the propaganda problem: a public that deliberates is harder to manipulate, and a manipulated public cannot deliberate.
+
+RAISED BY The author, 2026-12-16 (problems for every area of the platform)
+
+Read about it: Knowledge
+
+Topics on this site that explain what this problem rests on.
+
+Democracy
+Deliberative democracy
+Digital democracy
+Deliberative polling
+Pol.is
+Civic tech
+Civic education
+Political science
+Argumentation
+Citizens' assemblies and sortition
+vTaiwan
+Participation
+
+Next: What is known
+›
+
+2
+
+What is known
+
+Each fact has its source. Nobody has checked the sources yet unless a card says so.
+
+Ireland's Citizens' Assembly of 2016 to 2018 had 99 members of the public, selected at random to broadly reflect Irish society, and a chairperson. Its first topic was the Eighth Amendment of the Constitution, on abortion, and its conclusions went to parliament as reports and recommendations.
+
+SOURCE The Citizens' Assembly (Ireland), page on the 2016 to 2018 Assembly
+
+Source read by a person: not yet
+
+More detail
+
+In a US experiment, more than 500 registered voters from around the country deliberated for a long weekend on five major issues. Compared with a control group, they showed large depolarising changes in their views on policy and large decreases in dislike of the other side.
+
+SOURCE Fishkin, Siu, Diamond and Bradburn 2021, Is Deliberation an Antidote to Extreme Partisan Polarization? Reflections on America in One Room, American Political Science Review, abstract
+
+Source read by a person: not yet
+
+More detail
+
+An OECD study of citizens' assemblies and similar bodies drew on 289 cases from 1986 to October 2019.
+
+SOURCE Mehr Demokratie, Catching the deliberative wave (a summary of OECD 2020, Innovative Citizen Participation and New Democratic Institutions)
+
+Source read by a person: not yet
+
+More detail
+
+The makers of Polis, an open-source web application for collecting and summarising what many people think, report that it has been used by decision-making bodies at local and national levels and has directly affected legislation.
+
+SOURCE Small et al. 2021, Polis: Scaling Deliberation by Mapping High Dimensional Opinion Spaces, Recerca, abstract
+
+Source read by a person: not yet
+
+More detail
+What we do not know yet
+Whether what is found in a room of a few hundred randomly chosen people also happens online with thousands of people who chose to come.
+Who takes part online and who stays away, and whether the result can be called the view of the public.
+How to keep an online deliberation safe from fake accounts and organised manipulation without asking people to prove who they are.
+How people in countries where speaking is dangerous can take part safely.
+How often public bodies act on what citizens advised, and what makes them answer.
+Whether the changes in people's views after deliberating last.
+
+Next: Views
+›
+
+3
+
+Views
+
+STATE OF THIS ROUND
+
+Positions written from the sources
+Invited researchers answer
+Open to everyone
+
+No positions are written for this problem yet. Nobody has answered.
+
+Views from readers are not open yet. What opens it ›
+
+Next: Proposals
+›
+
+4
+
+Proposals
+
+What is proposed, what it costs and what it needs.
+
+Nothing is proposed yet.
+
+Writing a proposal is not open yet. The nine questions ›
+
+Next: Results
+›
+
+5
+
+Results
+At work on this
+
+No project works on this yet.
+
+The answer
+
+Not given yet. The owner answers with one of four words, with reasons: adopt, partly adopt, set aside or reject.
+
+Owner
+The maintainer of OSOS (not confirmed by the author yet)
+Answer date
+not set yet
+
+Owner and date come first: the rule vTaiwan used
+
+Nothing here asks for your name, e-mail or phone number.
+
+AI drafts, not reviewed by a person
+
+All parts
+
+Basics
+Wiki
+Cases and videos
+Projects
+Write together
+Problems and questions
+Code and history
+Costs
+The platform itself
+Videos
+Decisions
+Progress
+Take part
+Versions
+Dashboard
+For programs
+Status of the data

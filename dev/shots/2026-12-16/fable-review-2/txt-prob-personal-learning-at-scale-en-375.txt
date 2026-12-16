@@ -1,0 +1,214 @@
+OSOS
+فارسی
+⧖
+Versions
+◐
+Dark
+
+Problems › A personal teacher for everyone, in every language and culture
+
+Problem
+closed
+Known
+content, not closed
+Views
+nothing to read yet
+Proposals
+nothing to read yet
+Results
+nothing to read yet
+
+1 · PROBLEM
+
+A personal teacher for everyone, in every language and culture
+
+AI draft (claude-fable-5-2), not reviewed by a person.
+
+IN SIMPLE WORDS
+
+Think of two children who are equally bright. Sara has a tutor who sits next to her, sees where she gets stuck and explains it again in another way. Omid sits in a class of thirty, where the lesson moves on whether he understood or not. In the 1980s the researcher Benjamin Bloom reported that tutored children learned far more than children in a normal class. Later studies found a smaller gain, but still a real one. The trouble is that no country can pay for a tutor for every child, and many children are not even taught in a language they understand. The problem is how to give every learner that kind of personal help, in their own language and in a way that fits their culture.
+
+One-to-one tutoring is the best way of teaching that has been measured, and it is too costly to give to everyone. Benjamin Bloom named this the 2 sigma problem in 1984: find a way of teaching many people at once that works as well as a personal tutor. Later reviews found that tutoring helps by less than Bloom reported, yet it still helps clearly, and that some tutoring software comes close to a human tutor. Two things make the problem wider than Bloom's. First, the world is short of teachers by tens of millions. Second, learning is not the same everywhere: a large share of people are taught in a language they do not understand well, and examples, stories and ways of teaching that fit one culture do not fit another. So the question is not only how to make teaching personal, but how to do it for every language and culture, at the scale of the whole world, and in the open so that anyone can check and improve it.
+
+RAISED BY The author, 2026-12-16
+
+Read about it: Knowledge
+
+Topics on this site that explain what this problem rests on.
+
+Education
+Educational sciences
+Multimedia learning
+Cognitive load
+Plain language
+Linguistics
+Artificial intelligence
+Large language models
+Tutoring and mastery learning
+Intelligent tutoring systems
+Personalised learning
+Mother-tongue (multilingual) education
+
+Next: What is known
+›
+
+2
+
+What is known
+
+Each fact has its source. Nobody has checked the sources yet unless a card says so.
+
+In 1984 Benjamin Bloom reported that the average student taught by a tutor was about two standard deviations above the average student in a conventional class of about 30: above 98% of that class.
+
+SOURCE Bloom 1984, The 2 Sigma Problem, Educational Researcher 13(6), page 4
+
+Source read by a person: not yet
+
+More detail
+
+A 2011 review of experiments did not confirm the two standard deviations. It found an effect of human tutoring of 0.79, and of intelligent tutoring systems of 0.76, 'nearly as effective as human tutoring'.
+
+SOURCE VanLehn 2011, Educational Psychologist, abstract
+
+Source read by a person: not yet
+
+More detail
+
+A 2020 review of tutoring experiments from preschool to the end of secondary school found 'consistent and substantial positive impacts', with a pooled effect of 0.37 standard deviations.
+
+SOURCE Nickow, Oreopoulos and Quan 2020, NBER working paper 27476, abstract
+
+Source read by a person: not yet
+
+More detail
+
+A 2024 re-examination of Bloom's claim concluded that it 'had some basis in fact, but it also contained elements of fiction': about one third of a standard deviation is the typical effect of a well-designed tutoring programme.
+
+SOURCE von Hippel 2024, Two-Sigma Tutoring: Separating Science Fiction from Science Fact, Education Next 24(2)
+
+Source read by a person: not yet
+
+More detail
+
+UNESCO's education monitoring report estimates that 'as much as 40% of the global population does not have access to an education in a language they speak or understand'.
+
+SOURCE UNESCO Global Education Monitoring Report, policy paper 24: If you don't understand, how can you learn?
+
+Source read by a person: not yet
+
+More detail
+
+The United Nations reported in 2024, from a UNESCO report, that the world needs 44 million more teachers by 2030, 15 million of them in sub-Saharan Africa.
+
+SOURCE UN News, February 2024: UN issues global alert over teacher shortage
+
+Source read by a person: not yet
+
+More detail
+What we do not know yet
+Whether tutoring by an AI language model, used in real schools for a year or more, helps as much as a human tutor. The reviews above are of human tutors and of older tutoring software.
+How well any tutoring software works in languages with little written material online, and for learners who cannot yet read.
+What it takes for teaching to fit a culture, beyond translating the words: which examples, stories and ways of asking questions, and who decides.
+What personal help costs per learner where there is no steady electricity, device or internet.
+Whether help that raises test scores in the short run also builds the ability to learn alone.
+
+Next: Views
+›
+
+3
+
+Views
+
+STATE OF THIS ROUND
+
+Positions written from the sources
+Invited researchers answer
+Open to everyone
+
+Positions from the sources. Not what people think. Nobody has answered yet. What you tap stays on this device and is never sent.
+
+POSITION 1 OF 1
+
+A personal tutor lifts the average learner far above a normal class.
+
+FROM Bloom 1984, Educational Researcher 13(6)
+
+Agree
+Disagree
+Not sure
+Show reasons
+‹ Back
+Next position ›
+Where you stand
+
+Only on this device. Nothing is sent. Not what people think.
+
+You have not answered any position yet.
+
+Views from readers are not open yet. What opens it ›
+
+Next: Proposals
+›
+
+4
+
+Proposals
+
+What is proposed, what it costs and what it needs.
+
+Nothing is proposed yet.
+
+Writing a proposal is not open yet. The nine questions ›
+
+Next: Results
+›
+
+5
+
+Results
+At work on this
+
+No project works on this yet.
+
+The answer
+
+Not given yet. The owner answers with one of four words, with reasons: adopt, partly adopt, set aside or reject.
+
+Owner
+The maintainer of OSOS (not confirmed by the author yet)
+Answer date
+not set yet
+
+Owner and date come first: the rule vTaiwan used
+
+Nothing here asks for your name, e-mail or phone number.
+
+All parts
+
+Basics
+Wiki
+Cases and videos
+Projects
+Write together
+Problems and questions
+Code and history
+Costs
+The platform itself
+Videos
+Decisions
+Progress
+Take part
+Versions
+Dashboard
+For programs
+Status of the data
+Education
+Knowledge
+Ideas
+Problems
+Projects
+Writing
+invite
+Git
+People
++

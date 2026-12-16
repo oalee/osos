@@ -1,0 +1,78 @@
+OSOS
+فارسی
+⧖
+Versions
+◐
+Dark
+Skip to content
+
+TOPIC
+
+Home › Wiki › Science › Social sciences › Political science › Democracy › Deliberative democracy › Digital democracy › vTaiwan
+vTaiwan
+Reading: Plain ▾
+Source in Git
+
+Taiwan’s open consultation process that mixes online and face-to-face talk to reach rough consensus and help draft laws. This page quotes Wikipedia’s summary, gives a plain version and shows where the topic connects to OSOS. Explain more simply
+on Digital democracy
+ ›
+
+Testing: written with AI, not yet reviewed by a person. Found an error? See how to take part.
+
+Plain draft
+
+vTaiwan is a way for people in Taiwan to discuss national questions, mostly about digital technology, online and face to face. Citizens, experts, officials and others take part, look for rough consensus and help draft laws. Volunteers from the g0v civic tech community created it after the 2014 Sunflower Movement, at the government’s invitation. It is best known for using the opinion-mapping software Pol.is, including in a 2015 consultation on regulating Uber. Government support declined, and in 2023 it was relaunched as a volunteer-run project about governing artificial intelligence.
+
+Read
+Map
+Timeline
+History
+Discuss
+Connections
+BROADER TOPICS (2)
+Digital democracyTOPIC
+Civic techTOPIC
+Timeline
+
+No dated events for this item yet. A timeline appears here when works, versions or milestones are linked to it.
+
+Discuss
+
+Discussion is not open yet. Until it is, you can report an error or ask a question. Report an error or ask a question
+
+Wikipedia contributors (quoted lead summary); AI: claude-sonnet-5-5 (plain version, page assembly) · not yet reviewed by a person
+
+Next
+Digital democracy ›
+
+OSOS is open itself: every page has a public history. · How AI is used · AI provenance · About · Source code · Design document · Report an error · build 008e131
+
+All parts
+
+Basics
+Wiki
+Cases and videos
+Projects
+Write together
+Problems and questions
+Code and history
+Costs
+The platform itself
+Videos
+Decisions
+Progress
+Take part
+Versions
+Dashboard
+For programs
+Status of the data
+Education
+Knowledge
+Ideas
+Problems
+Projects
+Writing
+invite
+Git
+People
++

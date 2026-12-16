@@ -1,0 +1,173 @@
+OSOS
+فارسی
+⧖
+Versions
+◐
+Dark
+
+Problems › Studies that find nothing are rarely published
+
+Problem
+closed
+Known
+content, not closed
+Views
+nothing to read yet
+Proposals
+nothing to read yet
+Results
+nothing to read yet
+
+1 · PROBLEM
+
+Studies that find nothing are rarely published
+
+AI draft (claude-fable-5-2), not reviewed by a person.
+
+IN SIMPLE WORDS
+
+Suppose ten shops test the same umbrella. In nine tests it leaks, in one it stays dry, and only the dry test is put in the window. Anyone walking past would think the umbrella is good. Something like this happens in science. A study that finds an effect is exciting and gets published. A study that finds nothing often stays in a drawer. When researchers compared the trials of twelve antidepressant drugs that the US drug agency had seen with the trials that were published, about half of the trials seen by the agency were positive, but in the journals it looked like 94%. So the medicines looked better in print than in the full record. The problem is how to make every honest result count, also the boring ones.
+
+This is called publication bias. Journals, reviewers and researchers all prefer results that show an effect, and a researcher's career depends on publications. Results that show nothing are often never written up at all. Each step is understandable and nobody has to lie, yet the sum is a published record that overstates how well things work. The effect is strongest where it matters most: in medicine, where treatments are chosen from the published trials. Known answers are to register a study before it starts, to have journals decide on publication before the results are known, and to publish every result in the open. The problem is how to make these normal, and how to give a null result the same standing as a positive one.
+
+RAISED BY The author, 2026-12-16
+
+Read about it: Knowledge
+
+Topics on this site that explain what this problem rests on.
+
+Peer review
+Evidence
+Hypothesis
+Statistics
+Replication
+Scientific method
+Research ethics
+Open science
+Medicine
+Publication bias
+Preregistration and Registered Reports
+Meta-analysis
+Effect size
+Research methods
+
+Next: What is known
+›
+
+2
+
+What is known
+
+Each fact has its source. Nobody has checked the sources yet unless a card says so.
+
+Among 221 social science experiments whose fate is fully known, strong results were 40 percentage points more likely to be published than null results, and 60 percentage points more likely to be written up.
+
+SOURCE Franco, Malhotra and Simonovits 2014, Publication bias in the social sciences: Unlocking the file drawer, Science 345(6203), abstract
+
+Source read by a person: not yet
+
+More detail
+
+Of 74 trials of 12 antidepressants registered with the US Food and Drug Administration, 31% were never published. In the published literature 94% of the trials appeared positive; in the agency's own analysis 51% were.
+
+SOURCE Turner et al. 2008, Selective Publication of Antidepressant Trials and Its Influence on Apparent Efficacy, New England Journal of Medicine 358(3), abstract
+
+Source read by a person: not yet
+
+More detail
+
+In psychology, 96% of a random sample of ordinary published studies reported a positive result for their first hypothesis. Among Registered Reports, where the journal decides to publish before the results are known, 44% did.
+
+SOURCE Scheel, Schijen and Lakens 2021, An Excess of Positive Results, Advances in Methods and Practices in Psychological Science, abstract
+
+Source read by a person: not yet
+
+More detail
+What we do not know yet
+How many studies were done and never published, in any field. They can be counted only where studies are registered before they start.
+How strong the effect is today. The studies above cover trials and experiments from before 2019.
+Whether registering studies and deciding on publication before the results are known can work for all kinds of research, also research that explores without a fixed hypothesis.
+What would make a researcher write up a result that shows nothing, when careers are built on publications in selective journals.
+
+Next: Views
+›
+
+3
+
+Views
+
+STATE OF THIS ROUND
+
+Positions written from the sources
+Invited researchers answer
+Open to everyone
+
+No positions are written for this problem yet. Nobody has answered.
+
+Views from readers are not open yet. What opens it ›
+
+Next: Proposals
+›
+
+4
+
+Proposals
+
+What is proposed, what it costs and what it needs.
+
+Nothing is proposed yet.
+
+Writing a proposal is not open yet. The nine questions ›
+
+Next: Results
+›
+
+5
+
+Results
+At work on this
+
+No project works on this yet.
+
+The answer
+
+Not given yet. The owner answers with one of four words, with reasons: adopt, partly adopt, set aside or reject.
+
+Owner
+The maintainer of OSOS (not confirmed by the author yet)
+Answer date
+not set yet
+
+Owner and date come first: the rule vTaiwan used
+
+Nothing here asks for your name, e-mail or phone number.
+
+All parts
+
+Basics
+Wiki
+Cases and videos
+Projects
+Write together
+Problems and questions
+Code and history
+Costs
+The platform itself
+Videos
+Decisions
+Progress
+Take part
+Versions
+Dashboard
+For programs
+Status of the data
+Education
+Knowledge
+Ideas
+Problems
+Projects
+Writing
+invite
+Git
+People
++

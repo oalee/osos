@@ -1,0 +1,179 @@
+OSOS
+فارسی
+⧖
+Versions
+◐
+Dark
+Problems
+
+AI draft (claude-sonnet-5-5), not reviewed by a person.
+
+We work on a problem in the open: what is known, what people think, what is proposed, what came of it.
+
+Education
+
+Helping people learn, from the basics up.
+
+THE FIRST PROBLEM
+
+A personal teacher for everyone, in every language and culture
+
+A learner with a good personal tutor learns more than a learner in a class of thirty, but no society can pay for a tutor for everyone. As much as 40% of people have no access to education in a language they speak or understand. The problem is how to give every learner personal help, in every language and culture.
+
+Problem: closed
+What is known: content, not closed
+Views: nothing to read yet
+Proposals: nothing to read yet
+Results: nothing to read yet
+
+6 facts · 1 position · nobody has answered yet
+
+Follow the path
+›
+
+Open science
+
+How knowledge is built, checked, shared and kept alive in the open.
+
+Published results that do not hold when the study is done again
+
+When published studies are done again, many do not give the same result. In one project that repeated 100 psychology studies, 97% of the originals had a statistically significant result and 36% of the repeats did. Readers, doctors and other researchers cannot easily tell which results will hold.
+
+Problem: closed
+What is known: content, not closed
+Views: nothing to read yet
+Proposals: nothing to read yet
+Results: nothing to read yet
+
+3 facts · 1 position · nobody has answered yet
+
+Follow the path
+›
+
+Studies that find nothing are rarely published
+
+A study that finds an effect is much more likely to be published than one that finds none. So the published record shows a rosier picture than the studies that were done. People who decide from that record, such as doctors, teachers and policy makers, are misled without anyone lying.
+
+Problem: closed
+What is known: content, not closed
+Views: nothing to read yet
+Proposals: nothing to read yet
+Results: nothing to read yet
+
+3 facts · no positions yet
+
+Follow the path
+›
+
+Research is locked away from many of the people who need it
+
+A large share of research articles cannot be read without paying, and publishing openly often costs the author thousands of dollars. Researchers in poorer countries and in countries under sanctions are shut out twice: from reading and from publishing. Science loses what they could have checked, used and added.
+
+Problem: closed
+What is known: content, not closed
+Views: nothing to read yet
+Proposals: nothing to read yet
+Results: nothing to read yet
+
+4 facts · no positions yet
+
+Follow the path
+›
+
+The platform
+
+The shared software, design, rules and money that projects, people and documents use.
+
+The platform's own problems and questions
+
+What is wrong or undecided about OSOS itself. They live in the OSOS project, not here.
+
+Open them in the OSOS project
+›
+
+Digital democracy
+
+Ways for citizens to take part in decisions, and to run deliberation and democracy online.
+
+Between elections, people have almost no say
+
+A vote every few years is a thin way to take part in the decisions that shape a life. Small groups of citizens chosen at random have shown that ordinary people can weigh hard questions together. The problem is how to do this for millions, online and between elections, so that it is fair, safe and listened to.
+
+Problem: closed
+What is known: content, not closed
+Views: nothing to read yet
+Proposals: nothing to read yet
+Results: nothing to read yet
+
+4 facts · no positions yet
+
+Follow the path
+›
+
+Computational propaganda
+
+How propaganda works, how it is spread with algorithms and coordinated accounts, and how to study it.
+
+Propaganda: a bug in democracy
+
+Propaganda is a bug in democracy: democracy expects people to form their own views, but manipulation steers them, and the biggest, best-run propaganda often wins. It works because human thinking has errors, and few people have learned to guard against them. We study the Woman Life Freedom movement to see how it worked, so that it can stop working.
+
+Problem: closed
+What is known: content, not closed
+Views: nothing to read yet
+Proposals: content, not closed
+Results: nothing to read yet
+
+3 facts · 6 positions · nobody has answered yet · 1 proposal, not funded · 1 study
+
+Follow the path
+›
+
+CASE STUDY
+
+Propaganda on Twitter around Woman Life Freedom
+
+Read the study · Videos
+
+A PROBLEM INSIDE IT
+
+I can't tell what is true about Iran online
+Problem: closed
+What is known: content, not closed
+Views: nothing to read yet
+Proposals: content, not closed
+Results: nothing to read yet
+
+4 facts · 6 positions · nobody has answered yet · 2 proposals, not funded · 1 study
+
+Raising a problem is not open yet. Why, and what opens it ›
+
+All parts
+
+Basics
+Wiki
+Cases and videos
+Projects
+Write together
+Problems and questions
+Code and history
+Costs
+The platform itself
+Videos
+Decisions
+Progress
+Take part
+Versions
+Dashboard
+For programs
+Status of the data
+Education
+Knowledge
+Ideas
+Problems
+Projects
+Writing
+invite
+Git
+People
++

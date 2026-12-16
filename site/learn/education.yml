@@ -11,7 +11,7 @@ objectives:
   - text:
       en: "A newcomer finishes a course unaided and can retell its last lesson."
       fa: "یک تازه‌وارد بدون کمک یک دوره را تمام می‌کند و می‌تواند آخرین درس آن را بازگو کند."
-    measure: {en: "Test T18 with real people: 4 of 5", fa: "آزمون T18 با آدم‌های واقعی: ۴ نفر از ۵ نفر"}
+    measure: {en: "A test with real newcomers: 4 of 5 can do it", fa: "آزمونی با تازه‌واردهای واقعی: ۴ نفر از ۵ نفر از پس آن برآیند"}
     today: {en: "not tested", fa: "آزمون نشده"}
   - text:
       en: "Every subject at every level has at least one course a person has reviewed."

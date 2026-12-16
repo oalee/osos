@@ -35,7 +35,7 @@ owner:
   named: false
 answer_by: "not set yet"
 outcomes: [Adopt, Partly adopt, Set aside, Reject]
-knowledge: [peer-review, evidence, hypothesis, statistics, replication, scientific-method, research-ethics, open-science, medicine, publication-bias, preregistration, meta-analysis, effect-size, research-methods]
+knowledge: [publication-bias, preregistration, meta-analysis, effect-size, peer-review, replication, research-methods, statistics, evidence, hypothesis, scientific-method, research-ethics, open-science, medicine]
 facts:
   - text: "Among 221 social science experiments whose fate is fully known, strong results were 40 percentage points more likely to be published than null results, and 60 percentage points more likely to be written up."
     text_fa: "در میان ۲۲۱ آزمایش علوم اجتماعی که سرنوشتشان کاملاً معلوم است، نتیجه‌های قوی ۴۰ واحد درصد بیشتر از نتیجه‌های «هیچ» منتشر شدند و ۶۰ واحد درصد بیشتر نوشته شدند."

@@ -1,0 +1,78 @@
+OSOS
+فارسی
+⧖
+Versions
+◐
+Dark
+Skip to content
+
+TOPIC
+
+Home › Wiki › Science › Social sciences › Iranian studies › Sanctions and science (Iran)
+Sanctions and science (Iran)
+Reading: Plain ▾
+Source in Git
+
+What international sanctions against Iran are, and what is said about their effect on Iranian universities and research. This page quotes Wikipedia’s summary, gives a plain version and shows where the topic connects to OSOS. Explain more simply
+on Iranian studies
+ ›
+
+Testing: written with AI, not yet reviewed by a person. Found an error? See how to take part.
+
+Plain draft
+
+International sanctions against Iran are punitive economic and diplomatic measures imposed by the United Nations, the United States, the European Union and others, over matters such as the nuclear programme. Wikipedia says they restrict access to the international financial system, and that this complicated even trade that is formally exempt, such as medicines. For science, it says sanctions make it difficult for Iranian universities to buy equipment or to send people to the United States to meetings, although Iran’s scientific community remains productive. How far sanctions block access to research papers is not covered in these sources.
+
+Read
+Map
+Timeline
+History
+Discuss
+Connections
+BROADER TOPICS (2)
+Iranian studiesTOPIC
+Political scienceTOPIC
+Timeline
+
+No dated events for this item yet. A timeline appears here when works, versions or milestones are linked to it.
+
+Discuss
+
+Discussion is not open yet. Until it is, you can report an error or ask a question. Report an error or ask a question
+
+Wikipedia contributors (quoted lead summary); AI: claude-sonnet-5-5 (plain version, page assembly) · not yet reviewed by a person
+
+Next
+Iranian studies ›
+
+OSOS is open itself: every page has a public history. · How AI is used · AI provenance · About · Source code · Design document · Report an error · build 008e131
+
+All parts
+
+Basics
+Wiki
+Cases and videos
+Projects
+Write together
+Problems and questions
+Code and history
+Costs
+The platform itself
+Videos
+Decisions
+Progress
+Take part
+Versions
+Dashboard
+For programs
+Status of the data
+Education
+Knowledge
+Ideas
+Problems
+Projects
+Writing
+invite
+Git
+People
++

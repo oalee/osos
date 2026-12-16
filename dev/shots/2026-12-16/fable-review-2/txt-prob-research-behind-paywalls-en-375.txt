@@ -1,0 +1,178 @@
+OSOS
+فارسی
+⧖
+Versions
+◐
+Dark
+
+Problems › Research is locked away from many of the people who need it
+
+Problem
+closed
+Known
+content, not closed
+Views
+nothing to read yet
+Proposals
+nothing to read yet
+Results
+nothing to read yet
+
+1 · PROBLEM
+
+Research is locked away from many of the people who need it
+
+AI draft (claude-fable-5-2), not reviewed by a person.
+
+IN SIMPLE WORDS
+
+Picture Maryam, a young doctor at a university in Iran. She finds the title of a study that could help her patients, clicks on it, and the page asks for money for one article. Her university cannot easily pay foreign publishers, and she cannot either. When she finishes her own study, some journals ask the author to pay to publish, often thousands of dollars, far more than she can pay. So she can neither read what others found nor easily share what she found. Much of this research was paid for with public money. For many people the wall is the price. For researchers in countries under sanctions it is also their passport.
+
+There are two walls. The first is in front of the reader: a subscription or a price per article. The second is in front of the author: many open-access journals moved the cost from the reader to the writer, as a fee per article. A researcher at a rich university meets neither wall, because the library and the funder pay. A researcher in a poorer country, an independent researcher, a doctor, a teacher or a citizen meets both. Sanctions add a third wall that money alone does not remove: researchers are denied chances to publish, to attend meetings and to reach supplies and information. Many people go around the walls with pirate libraries, which shows the need and is not a lawful or lasting answer. The problem is how research can be read and published by anyone, whatever their income or passport, in a way that still pays for the work of publishing.
+
+RAISED BY The author, 2026-12-16
+
+Read about it: Knowledge
+
+Topics on this site that explain what this problem rests on.
+
+Open access
+Open science
+Open data
+Peer review
+Science communication
+Economics
+Law
+Article processing charges
+Shadow libraries (Sci-Hub)
+Sanctions and science (Iran)
+
+Next: What is known
+›
+
+2
+
+What is known
+
+Each fact has its source. Nobody has checked the sources yet unless a card says so.
+
+A 2018 study estimated that at least 28% of the scholarly literature is open access, about 19 million articles, and that the share is growing: 45% of the articles published in 2015 were open.
+
+SOURCE Piwowar et al. 2018, The state of OA, PeerJ, abstract
+
+Source read by a person: not yet
+
+More detail
+
+In the six months to the end of February 2016 the pirate library Sci-Hub served 28 million documents. Iran, China, India, Russia and the United States made the most requests.
+
+SOURCE Elbakyan and Bohannon, Data from: Who's downloading pirated papers? Everyone (Dryad; the data behind Bohannon 2016, Science 352(6285))
+
+Source read by a person: not yet
+
+More detail
+
+A 2019 study of US sanctions and research in Iran reports that in periods of increased sanctions Iranian scholars 'were increasingly denied opportunities to publish scientific findings, attend scientific meetings, access to essential medical and laboratory supplies and information resources'.
+
+SOURCE Kokabisaghi et al. 2019, Impact of United States political sanctions on international collaborations and research in Iran, BMJ Global Health, abstract
+
+Source read by a person: not yet
+
+More detail
+
+An editorial by African health researchers states that where a journal charges about US$2,600 to publish an article, 'as is common', researchers in some countries would have to give up nearly 6 months of their entire earnings.
+
+SOURCE Nabyonga-Orem, Asamani, Nyirenda and Abimbola 2020, Article processing charges are stalling the progress of African researchers, BMJ Global Health (editorial)
+
+Source read by a person: not yet
+
+More detail
+What we do not know yet
+What share of research articles is free to read today. The figure above is from 2018.
+How many researchers do not submit to a journal, or do not start a study, because of the cost or because of their country. People who never submit are not counted anywhere.
+How often publishers refuse manuscripts from a country under sanctions, and on which legal ground. The reports are cases, not counts.
+Which way of paying for publishing keeps both reading and publishing free for the researcher and still lasts.
+What a platform such as OSOS may lawfully offer to researchers in a country under sanctions. No legal check has been done.
+
+Next: Views
+›
+
+3
+
+Views
+
+STATE OF THIS ROUND
+
+Positions written from the sources
+Invited researchers answer
+Open to everyone
+
+No positions are written for this problem yet. Nobody has answered.
+
+Views from readers are not open yet. What opens it ›
+
+Next: Proposals
+›
+
+4
+
+Proposals
+
+What is proposed, what it costs and what it needs.
+
+Nothing is proposed yet.
+
+Writing a proposal is not open yet. The nine questions ›
+
+Next: Results
+›
+
+5
+
+Results
+At work on this
+
+No project works on this yet.
+
+The answer
+
+Not given yet. The owner answers with one of four words, with reasons: adopt, partly adopt, set aside or reject.
+
+Owner
+The maintainer of OSOS (not confirmed by the author yet)
+Answer date
+not set yet
+
+Owner and date come first: the rule vTaiwan used
+
+Nothing here asks for your name, e-mail or phone number.
+
+All parts
+
+Basics
+Wiki
+Cases and videos
+Projects
+Write together
+Problems and questions
+Code and history
+Costs
+The platform itself
+Videos
+Decisions
+Progress
+Take part
+Versions
+Dashboard
+For programs
+Status of the data
+Education
+Knowledge
+Ideas
+Problems
+Projects
+Writing
+invite
+Git
+People
++

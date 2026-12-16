@@ -352,7 +352,7 @@ steps:
     who: {en: "Karl Popper", fa: "کارل پوپر"}
     when: {en: "1935: The Logic of Scientific Discovery (in German)", fa: "۱۹۳۵: «منطق اکتشاف علمی» (به آلمانی)"}
     place: {en: "Vienna", fa: "وین"}
-    adds: [test, doubt]
+    adds: [test]
     wiki: [philosophy-of-science, hypothesis]
     idea:
       en: "A claim is scientific only if some possible observation could show it to be false. A theory that fits whatever happens tells us nothing."
@@ -430,7 +430,7 @@ arrives:
       from: [aristotle]
     - key: evidence
       text: {en: "They show evidence: something others can look at.", fa: "شواهد نشان می‌دهد: چیزی که دیگران بتوانند به آن نگاه کنند."}
-      from: [aristotle, ibn-al-haytham, al-biruni, francis-bacon, galileo, newton]
+      from: [aristotle, ibn-al-haytham, al-biruni, francis-bacon, galileo, newton, semmelweis]
     - key: doubt
       text: {en: "Anyone may doubt it, whoever made it.", fa: "هر کسی می‌تواند به آن شک کند، گوینده‌اش هر که باشد."}
       from: [al-razi, ibn-al-haytham, royal-society, hume, merton]

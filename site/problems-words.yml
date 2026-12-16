@@ -36,8 +36,8 @@ en:
     results: {name: Results, short: Results, id: results}
   rail_label: The path of this problem
   mark:
-    full: closed
-    part: "content, not closed"
+    full: complete
+    part: "started, not complete"
     empty: "nothing to read yet"
   next: "Next: {name}"
   counts:
@@ -214,7 +214,7 @@ fa:
     proposals: {name: پیشنهادها, short: پیشنهاد, id: proposals}
     results: {name: نتیجه‌ها, short: نتیجه, id: results}
   rail_label: "مسیر این مسئله"
-  mark: {full: بسته‌شده, part: "محتوا هست، بسته نشده", empty: "هنوز چیزی برای خواندن نیست"}
+  mark: {full: کامل, part: "شروع شده، کامل نیست", empty: "هنوز چیزی برای خواندن نیست"}
   next: "بعدی: {name}"
   counts:
     facts: {one: "{n} واقعیت", other: "{n} واقعیت"}
