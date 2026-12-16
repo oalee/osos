@@ -59,6 +59,37 @@ def bilingual(v, where, errs):
 TYPED_STATE = ("state", "started", "count", "counts", "courses", "lessons", "videos", "reviewed", "implementation")
 
 
+def check_courses(d, checks, errs):
+    """L5: a course names a field and levels that exist, is not called level or subject, has objectives in en and fa whose check file exists, and types no state."""
+    _, levels, fdata = parts()
+    fids = {f["id"] for f in fdata.get("fields", [])}
+    lids = {x["id"] for x in levels}
+    for p in d["paths"]:
+        w = "path %s" % p["id"]
+        if p["id"] in ("level", "subject", "index"):
+            errs.append("%s: a course cannot be called %s (the address is taken)" % (w, p["id"]))
+        if p.get("field") not in fids:
+            errs.append("%s: field %r is not in fields.yml" % (w, p.get("field")))
+        if not p.get("levels") or any(x not in lids for x in p["levels"]):
+            errs.append("%s: levels %r are not all in levels.yml" % (w, p.get("levels")))
+        if not p.get("objectives"):
+            errs.append("%s has no objectives" % w)
+        bilingual({k: p.get(k) for k in ("title", "about", "objectives")}, w, errs)
+        for k in TYPED_STATE:
+            if k in p:
+                errs.append("%s: %r is computed by the build, never typed" % (w, k))
+    for name, items in [("level " + x["id"], x.get("objectives", [])) for x in levels] + [("field " + f["id"], f.get("objectives", [])) for f in fdata.get("fields", [])] + [("path " + p["id"], p.get("objectives", [])) for p in d["paths"]]:
+        for o in items:
+            if o.get("check") and o["check"] not in checks:
+                errs.append("%s: objective check %s has no file in checks/" % (name, o["check"]))
+    for f in fdata.get("fields", []):
+        if f.get("isced_f") not in fdata.get("broad", {}):
+            errs.append("field %s: isced_f %r is not a broad code of fields.yml" % (f["id"], f.get("isced_f")))
+        for slug in f.get("wiki", []):
+            if not source_md(slug):
+                errs.append("field %s: wiki page %s has no source" % (f["id"], slug))
+
+
 def check_parts(errs):
     """L1: every part has an idea and 2 to 5 objectives in en and fa, and no typed state."""
     edu, levels, fields = parts()
@@ -162,6 +193,7 @@ def check(d=None, checks=None, dist=None):
                     if not o.get(k):
                         errs.append("path %s: outside video of %s lacks %s" % (p["id"], key_of(s), k))
     check_parts(errs)
+    check_courses(d, checks, errs)
     for w in ("en", "fa"):
         for k in d["words"]["en"]:
             if k not in d["words"].get(w, {}):
