@@ -134,6 +134,7 @@ a{color:var(--ac)}.note{border-left:3px solid var(--ln);padding-left:1em;margin-
 <a href="/en/projects/wlf-propaganda/">&lsaquo; Project home</a>
 <a id="read" href="/en/case/wlf-propaganda/">Read the paper</a>
 </div>
+<p class="note"><b>Have a personal link?</b> Open it once in this browser; you stay signed in, and this address then opens the editor.</p>
 <p class="note"><b>How to ask for access.</b> A message box on the project page opens soon; until then, ask the person who told you about the paper.</p>
 </main>
 <script>
