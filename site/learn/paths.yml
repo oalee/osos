@@ -1,5 +1,5 @@
 # Education (docs/DESIGN-2026-12-16-EDUCATION.md): courses (`paths:`) of lessons (`steps:`) over pages and videos that already exist. The keys stay `paths` and `steps`; the words say course and lesson.
-# A step names a built page (`page: <slug>`, /en/<slug>/), a project page (`project: <project>/<page>`, /en/projects/<project>/<page>/), a case page (`case: <project>`, /en/case/<project>/) or one of our videos (`video: <id>`, /en/video/<id>/); its title,
+# A step names a built page (`page: <slug>`, /en/<slug>/), a page of a project (`project: <project>/<page>`, source site/projects/<project>/<page>.md, address /en/<page>/), a case page (`case: <project>`, /en/case/<project>/) or one of our videos (`video: <id>`, /en/video/<id>/); its title,
 # kind (Read, Watch) and reading time come from that page itself. Steps only from pages and videos that exist and are current: tools/learn_pages.py
 # stops the build on a step that does not resolve or on a video that is not `current` in videos.yml. The questions of a step are in checks/<page>.yml.
 # A course also names its `field` (a subject id of fields.yml), its `levels` (ids of levels.yml) and `objectives` (`check:` a file of checks/ or null = "no check yet").

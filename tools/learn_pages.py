@@ -97,7 +97,7 @@ def sub_of(step):
     if "page" in step:
         return step["page"]
     if "project" in step:
-        return "projects/" + step["project"]
+        return step["project"].split("/")[-1]
     if "case" in step:
         return "case/" + step["case"]
     return "video/" + step["video"]
@@ -372,7 +372,7 @@ def course_card(lg, W, p, fa_keys, show_levels=True):
 
 
 def crumb(lg, W, *trail):
-    t = ['<a href="/%s/learn/">%s</a>' % (lg, e(W["title"]))] + trail
+    t = ['<a href="/%s/learn/">%s</a>' % (lg, e(W["title"]))] + list(trail)
     return '<p class="crumb">%s</p>' % " &rsaquo; ".join(t)
 
 
