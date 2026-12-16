@@ -198,6 +198,8 @@ class Plan:
         self.root, self.docs, self.rid, self.change = root, docs, rid, change
         self.sentence, self.note, self.prov = sentence, note, prov
         self.files = [d.rel for d in docs.values() if d.text != d.old]
+        self.extra = list(trailers_extra)   # more trailer lines, e.g. "Suggested-by: a reviewer" (tools/raise.py)
+        self.day = None                     # when set (YYYY-MM-DD): author and commit date are that day, no hour
 
     def diff(self):
         out = []
@@ -212,7 +214,7 @@ class Plan:
             body += ["", self.note]
         if self.prov["by"] == "ai":
             body += ["", "AI draft, not reviewed by a person."]
-        body += ["", "Record: %s" % self.rid, "Change: %s" % self.change, "Made-by: %s" % trailer_made_by(self.prov)]
+        body += ["", "Record: %s" % self.rid, "Change: %s" % self.change, "Made-by: %s" % trailer_made_by(self.prov)] + self.extra
         return "\n".join(body)
 
 
@@ -478,5 +480,10 @@ def apply(plan, commit=True):
     if not (commit and in_git):
         return None
     git(root, "add", "--", *plan.files)
-    git(root, "commit", "-q", "-m", plan.message(), "--", *plan.files)
+    env = None
+    if getattr(plan, "day", None):
+        env = {**os.environ, "GIT_AUTHOR_DATE": plan.day + "T00:00:00", "GIT_COMMITTER_DATE": plan.day + "T00:00:00"}
+    p = subprocess.run(["git", "-C", root, "commit", "-q", "-m", plan.message(), "--", *plan.files], capture_output=True, text=True, env=env)
+    if p.returncode:
+        raise RecordError("git commit failed: " + (p.stderr or p.stdout).strip())
     return git(root, "rev-parse", "--short", "HEAD").stdout.strip()

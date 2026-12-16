@@ -327,8 +327,8 @@ def checks(s, ctx):
                      f'<p class="pc-one">{E(c["text"])}</p>'
                      f'<p class="pc-meta">Where it appears: {E(c["appears"])}</p>'
                      f'<p class="pc-meta">What would settle it: {E(c["settle"])}</p>'
-                     f'<p class="pc-meta">Raised by: {E(c["source"])}</p>'
-                     f'<p class="pc-meta">Thesis source: {forge_link(ctx, c["latex"])}</p>{fixed}</li>')
+                     f'<p class="pc-meta">Raised by: {E(c["source"])}</p>' +
+                     (f'<p class="pc-meta">Thesis source: {forge_link(ctx, c["latex"])}</p>' if c.get("latex") else "") + f'{fixed}</li>')
     co = ck.get("coming") or {}
     coming = f'<h3 class="sub">{E(co["title"])}</h3><p class="pc-meta">{E(co["text"])}</p>' if co.get("title") else ""
     return section("checks", "To correct or prove", f'<ul class="fgrid">{"".join(cards)}</ul>' + coming,

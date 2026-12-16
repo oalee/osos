@@ -384,7 +384,10 @@ def check(s, paras=None):
                 if not c.get(k):
                     e(f"checks.yml {i}: needs {k}")
             lt = c.get("latex") or {}
-            if not (lt.get("file") and lt.get("lines") and lt.get("commit")):
+            if str(c.get("source", "")).startswith("a reviewer"):   # promoted from the editor (tools/raise.py): placed in the paper, not in the thesis source
+                if not (c.get("paper") or {}).get("file"):
+                    e(f"checks.yml {i}: a promoted check needs paper: file and anchor")
+            elif not (lt.get("file") and lt.get("lines") and lt.get("commit")):
                 e(f"checks.yml {i}: latex needs file, lines and commit")
             if "fixed_by" not in c:
                 e(f"checks.yml {i}: fixed_by must be there (empty until a commit fixes it)")
