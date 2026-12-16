@@ -43,6 +43,9 @@ This text is made up for tests; it is not part of any paper.
 """
 chapter = Path(opt("--chapter", "wlf-paper-5-propaganda-analysis.md"))
 work = Path(tempfile.mkdtemp(prefix="osos-stage1-test-"))
+import atexit, os, shutil
+if not os.environ.get("OSOS_KEEP_SCRATCH"): atexit.register(shutil.rmtree, work, True)   # scratch clones are ~1 GB; /tmp filled up when they stayed
+
 shots = Path(opt("--shots", work / "shots")); shots.mkdir(parents=True, exist_ok=True)
 (work / "out").mkdir()
 scratch = work / "scratch"; scratch.mkdir(); subprocess.run(["git", "init", "-q", str(scratch)])

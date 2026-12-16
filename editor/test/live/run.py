@@ -17,6 +17,9 @@ HERE = Path(__file__).resolve().parent
 EDITOR = HERE.parent.parent
 args = sys.argv[1:]
 work = Path(args[args.index("--dir") + 1]) if "--dir" in args else Path(tempfile.mkdtemp(prefix="osos-live-test-"))
+import atexit, os, shutil
+if "--dir" not in args and not os.environ.get("OSOS_KEEP_SCRATCH"): atexit.register(shutil.rmtree, work, True)   # scratch clones are ~1 GB; /tmp filled up when they stayed
+
 secs = args[args.index("--secs") + 1] if "--secs" in args else "30"
 rest = [a for i, a in enumerate(args) if a not in ("--dir", "--secs") and (i == 0 or args[i - 1] not in ("--dir", "--secs"))]
 script, roles = rest[0], rest[1:] or ["author", "author", "reviewer"]
