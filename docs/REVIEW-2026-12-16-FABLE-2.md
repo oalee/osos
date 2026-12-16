@@ -17,7 +17,7 @@ reviewer (guest only), `tools/raise.py`.
 
 | # | Item | Verdict |
 |---|---|---|
-| 1 | Problems by area, 7 pages, "In simple words", Knowledge links | **Pass.** Every fix of the first review is live. Plain first, deeper second, counts honest. Links go one way only (ticket C1) |
+| 1 | Problems by area, 7 pages, "In simple words", Knowledge links | **Pass.** The first review's fixes I looked for are live (positions not "views", marks that differ, short summary on the list, answer words as a sentence, no builder notes); the cost bar and "Needs: your view" were not re-checked. Plain first, deeper second, counts honest. Links go one way only (ticket C1) |
 | 2 | What is science as a history timeline | **Needs fixes.** Cards, folds and marking work in both languages. Every era is told twice, and the labels are explained only at the end |
 | 3 | New wiki pages (4 of 17) | **Pass as pages, fails as connection.** Plain version reads well. No page links back to the problem that cites it; the bar marks them as Education |
 | 4 | `/learn/` after R1 to R7 | **Pass.** All seven tickets are live. Two leftovers |
