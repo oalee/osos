@@ -87,9 +87,31 @@ def videos():
 
 
 def source_md(page):
-    for p in (os.path.join(ROOT, "site", page + ".md"), os.path.join(ROOT, "site", "wiki", page + ".md")):
+    for p in (os.path.join(ROOT, "site", page + ".md"), os.path.join(ROOT, "site", "wiki", page + ".md"), os.path.join(ROOT, "site", "projects", page + ".md")):
         if os.path.exists(p):
             return p
+
+
+def sub_of(step):
+    """The address under /<lang>/ of a lesson: a page, a project page, a case page or a video."""
+    if "page" in step:
+        return step["page"]
+    if "project" in step:
+        return "projects/" + step["project"]
+    if "case" in step:
+        return "case/" + step["case"]
+    return "video/" + step["video"]
+
+
+def source_of(step):
+    """The source file a lesson comes from (None for a video)."""
+    if "page" in step:
+        return source_md(step["page"])
+    if "project" in step:
+        return source_md(step["project"])
+    if "case" in step:
+        f = os.path.join(ROOT, "site", "projects", step["case"], "case.yml")
+        return f if os.path.exists(f) else None
 
 
 def minutes(page):
@@ -104,7 +126,7 @@ def minutes(page):
 
 
 def key_of(step):
-    return step.get("page") or "video-" + step["video"]
+    return "video-" + step["video"] if "video" in step else sub_of(step)
 
 
 def check(d=None, checks=None, dist=None):
@@ -122,18 +144,18 @@ def check(d=None, checks=None, dist=None):
         if not p.get("steps"):
             errs.append("path %s has no steps" % p["id"])
         for s in p.get("steps", []):
-            if "page" in s:
-                if not source_md(s["page"]):
-                    errs.append("path %s: page %s has no source" % (p["id"], s["page"]))
-                if dist and not os.path.exists(os.path.join(dist, "en", s["page"], "index.html")):
-                    errs.append("path %s: page %s is not built" % (p["id"], s["page"]))
+            if "page" in s or "project" in s or "case" in s:
+                if not source_of(s):
+                    errs.append("path %s: %s has no source" % (p["id"], sub_of(s)))
+                if dist and not os.path.exists(os.path.join(dist, "en", sub_of(s), "index.html")):
+                    errs.append("path %s: %s is not built" % (p["id"], sub_of(s)))
             elif "video" in s:
                 if s["video"] not in vids:
                     errs.append("path %s: video %s is not in videos.yml" % (p["id"], s["video"]))
                 elif not vids[s["video"]]:
                     errs.append("path %s: video %s is not current (withdrawn, rejected or draft)" % (p["id"], s["video"]))
             else:
-                errs.append("path %s: a step names neither page nor video" % p["id"])
+                errs.append("path %s: a step names no page, project, case or video" % p["id"])
             o = s.get("outside")
             if o:
                 for k in ("url", "by", "minutes", "lang", "captions", "covers", "licence"):
@@ -176,14 +198,16 @@ def resolve(d, checks, dist):
         for p in d["paths"]:
             steps = []
             for s in p["steps"]:
-                sub = s["page"] if "page" in s else "video/" + s["video"]
+                sub = sub_of(s)
                 t_lg = page_title(dist, lg, sub)
                 eng = lg == "fa" and not t_lg
                 title = t_lg or page_title(dist, "en", sub) or key_of(s)
                 url = "/%s/%s/" % ("en" if eng else lg, sub)
-                st = {"key": key_of(s), "url": url, "title": title, "kind": "read" if "page" in s else "watch", "english": eng}
-                if "page" in s:
-                    st["min"] = minutes(s["page"])
+                st = {"key": key_of(s), "url": url, "title": title, "kind": "watch" if "video" in s else "read", "english": eng}
+                if "page" in s or "project" in s:
+                    st["min"] = minutes(s.get("page") or s["project"])
+                if s.get("reviewed_by") or p.get("reviewed_by"):
+                    st["reviewed"] = True
                 qs = []
                 for q in checks.get(s.get("page"), []):
                     ok = os.path.exists(os.path.join(dist, lg, s["page"], "index.html")) and 'id="%s"' % q["anchor"] in open(os.path.join(dist, lg, s["page"], "index.html"), encoding="utf-8").read()
