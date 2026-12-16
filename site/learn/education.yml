@@ -27,7 +27,7 @@ objectives:
       en: "Every lesson of ours has a Farsi version a native speaker has read."
       fa: "هر درس ما نسخهٔ فارسی‌ای دارد که یک فارسی‌زبان خوانده است."
     measure: {en: "Farsi lessons read by a native speaker", fa: "درس‌های فارسی که یک فارسی‌زبان خوانده است"}
-    today: {en: "none; the build cannot count this yet", fa: "هیچ؛ ساخت هنوز نمی‌تواند این را بشمارد"}
+    today_calc: fa_read
   - text:
       en: "Every lesson from another site was read or watched in full by a named person, with its licence recorded."
       fa: "هر درس از سایتی دیگر را یک شخص نام‌برده کامل خوانده یا دیده و پروانهٔ آن ثبت شده است."

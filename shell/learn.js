@@ -27,7 +27,6 @@
 
   /* the Education page: the box searches lesson pages only and says where a hit sits in its path */
   if (D.mode === 'home') {
-    var fold = document.getElementById('lfold'); if (fold && window.matchMedia && matchMedia('(min-width:900px)').matches) fold.open = true;
     var box = document.getElementById('lq'), hits = document.getElementById('lhits'), body = document.getElementById('lbody');
     box.addEventListener('input', function () {
       var t = box.value.trim().toLowerCase(); hits.textContent = '';

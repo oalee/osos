@@ -104,6 +104,10 @@ def check_parts(errs):
         bilingual({k: v for k, v in x.items() if k in ("title", "idea", "objectives", "next", "note", "isced")}, name, errs)
         if not x.get("idea") and name != "education":
             errs.append("%s has no idea" % name)
+        lids = {y.get("id") for y in levels}
+        for o in x.get("objectives") or []:
+            if o.get("level") and o["level"] not in lids:
+                errs.append("%s: an objective names level %r, which is not in levels.yml" % (name, o["level"]))
         for k in TYPED_STATE:
             if k in x:
                 errs.append("%s: %r is computed by the build, never typed" % (name, k))
@@ -114,6 +118,20 @@ def videos():
     for v in load(VIDEOS).get("videos", []):
         st = [x.get("state") for x in v.get("versions", [])]
         out[v["id"]] = "current" in st
+    return out
+
+
+def video_lengths(dist):
+    """Length (m:ss) of each video, read from the built video index (video_pages.py measures it); empty when that page is not built."""
+    f = os.path.join(dist, "en", "video", "index.html") if dist else ""
+    if not f or not os.path.exists(f):
+        return {}
+    h = open(f, encoding="utf-8").read()
+    out = {}
+    for m in re.finditer(r'/en/video/([a-z0-9-]+)/">', h):
+        t = re.search(r"(\d+:\d\d) min", re.sub(r"<[^>]+>", "|", h[m.end():m.end() + 900]).split("||||")[0])
+        if t and m.group(1) not in out:
+            out[m.group(1)] = t.group(1)
     return out
 
 
@@ -224,7 +242,7 @@ def page_title(dist, lang, url_path):
 
 def resolve(d, checks, dist):
     """Per language, the steps with their titles, kinds, minutes, addresses, questions and outside video."""
-    out = {}
+    out, vlen = {}, video_lengths(dist)
     for lg in ("en", "fa"):
         paths = []
         for p in d["paths"]:
@@ -240,6 +258,12 @@ def resolve(d, checks, dist):
                     st["min"] = minutes(s.get("page") or s["project"])
                 if s.get("reviewed_by") or p.get("reviewed_by"):
                     st["reviewed"] = True
+                if s.get("fa_read_by") or p.get("fa_read_by"):
+                    st["fa_read"] = True
+                if "video" in s:
+                    st["video"] = s["video"]
+                    if vlen.get(s["video"]):
+                        st["length"] = num(lg, vlen[s["video"]])
                 qs = []
                 for q in checks.get(s.get("page"), []):
                     ok = os.path.exists(os.path.join(dist, lg, s["page"], "index.html")) and 'id="%s"' % q["anchor"] in open(os.path.join(dist, lg, s["page"], "index.html"), encoding="utf-8").read()
@@ -328,7 +352,7 @@ def stats(paths, fa_keys):
     return {"courses": len(paths), "lessons": len(steps), "ours": len(steps) - len(outside), "elsewhere": len(outside),
             "videos": sum(1 for s in steps if s["kind"] == "watch"), "fa": sum(1 for s in steps if s["key"] in fa_keys),
             "reviewed": sum(1 for s in steps if s.get("reviewed")), "checks": sum(1 for s in steps if s.get("checks")),
-            "named": sum(1 for s in outside if s.get("picked_by"))}
+            "named": sum(1 for s in outside if s.get("picked_by")), "fa_read": sum(1 for s in steps if s.get("fa_read") and s["kind"] not in ("link", "embed"))}
 
 
 def counts_line(lg, W, st):
@@ -341,21 +365,21 @@ def chk_tag(lg, W, n):
     return '<span class="lchk">[%s]</span>' % e(F(lg, W["chk_n"], n=n) if n else W["chk_none"])
 
 
-def block(lg, W, idea, objs, st, nxt=None, extra=(), with_idea=True, empty_text=None, more_links=True, parts=("idea", "obj", "impl")):
+def block(lg, W, idea, objs, st, nxt=None, extra=(), with_idea=True, empty_text=None, more_links=True, parts=("idea", "obj", "impl"), lead=None):
     """The three-part block (design 2): idea and objectives are typed, the implementation is counted. objs: list of (text, n_questions, today, measure)."""
     out = []
     if "idea" in parts and with_idea:
         out.append('<div class="lb lb-idea"><h2>%s</h2><p>%s</p></div>' % (e(W["idea_h"]), e(idea)))
     if "obj" in parts:
         li = []
-        for t, n, today, meas in objs:
-            x = e(t) + ("" if n is None else " " + chk_tag(lg, W, n))
+        for t, n, today, meas, lab in objs:
+            x = ('<span class="llab">%s</span> ' % e(lab) if lab else "") + e(t) + ("" if n is None else " " + chk_tag(lg, W, n))
             if meas:
                 x += '<span class="lmeta">%s: %s</span>' % (e(W["measured"]), e(meas))
             if today:
                 x += '<span class="lmeta ltoday">%s: %s</span>' % (e(W["today"]), e(today))
             li.append("<li>%s</li>" % x)
-        out.append('<div class="lb lb-obj"><h2>%s</h2><p class="lmeta">%s</p><ol>%s</ol></div>' % (e(W["obj_h"]), e(W["obj_lead"]), "".join(li)))
+        out.append('<div class="lb lb-obj"><h2>%s</h2><p class="lmeta">%s</p><ol>%s</ol></div>' % (e(W["obj_h"]), e(lead or W["obj_lead"]), "".join(li)))
     if "impl" in parts:
         on = st["courses"] > 0
         h = ['<p class="lstate"><span class="lmark" aria-hidden="true">%s</span> <strong>%s</strong></p>' % ("◐" if on else "○", e(W["st_on"] if on else W["st_not"]))]
@@ -378,7 +402,7 @@ def block(lg, W, idea, objs, st, nxt=None, extra=(), with_idea=True, empty_text=
     return "".join(out)
 
 
-def objs_of(lg, W, items, checks, calc=None):
+def objs_of(lg, W, items, checks, calc=None, lvl=None):
     """Objectives of a part: text, number of questions of its check (0 = no check yet), today's typed value or computed one."""
     out = []
     for o in items:
@@ -388,7 +412,7 @@ def objs_of(lg, W, items, checks, calc=None):
             today = o["today"][lg]
         elif o.get("today_calc"):
             today = calc[o["today_calc"]]
-        out.append((o["text"][lg], n, today, (o.get("measure") or {}).get(lg)))
+        out.append((o["text"][lg], n, today, (o.get("measure") or {}).get(lg), lvl[o["level"]] if lvl and o.get("level") else None))
     return out
 
 
@@ -408,6 +432,34 @@ def crumb(lg, W, *trail):
     return '<p class="crumb">%s</p>' % " &rsaquo; ".join(t)
 
 
+def first_sentence(t):
+    m = re.match(r"(.+?[.؟!])(\s|$)", t)
+    return m.group(1) if m else t
+
+
+def level_objs(lg, f, x):
+    return [o["text"][lg] for o in f.get("objectives", []) if o.get("level") == x["id"]]
+
+
+def mark_state(lg, W, n):
+    """The mark, the state word and the count of courses of one cell (a subject at a level, a level, a subject)."""
+    return "◐" if n else "○", (N(lg, W, "cnt_courses", n) if n else W["st_not"])
+
+
+def video_row(lg, W, ctx):
+    """Our current videos, each linked to the lesson in the first course that holds it (R3)."""
+    seen, li = set(), []
+    for p in ctx["paths"]:
+        for s in p["steps"]:
+            if s["kind"] == "watch" and s.get("video") and s["video"] not in seen:
+                seen.add(s["video"])
+                meta = " · ".join(([s["length"]] if s.get("length") else []) + [F(lg, W["video_in"], course=p["title"])])
+                li.append('<li><a class="lcard lvid" href="%s?path=%s"><strong><span class="lplay" aria-hidden="true">&#9654;</span> %s</strong><span class="lmeta">%s</span></a></li>'
+                          % (e(s["url"]), e(p["id"]), e(s["title"]), e(meta)))
+    return seen, ('<section class="lvideos"><h2>%s (%s)</h2><p class="lmeta">%s</p><ul class="lcards">%s</ul></section>'
+                  % (e(W["videos_h"]), num(lg, len(seen)), e(W["videos_note"]), "".join(li))) if li else ""
+
+
 def home(lg, W, ctx):
     paths, fields, levels, st_all, calc = ctx["paths"], ctx["fields"], ctx["levels"], ctx["stats_all"], ctx["calc"]
     fa_keys = ctx["fa_keys"]
@@ -419,30 +471,33 @@ def home(lg, W, ctx):
         on.sort(key=lambda f: -fst[f["id"]]["fa"])
     sub = "".join('<li><a class="lcard" href="/%s/learn/subject/%s/"><strong><span class="lmark" aria-hidden="true">◐</span> %s</strong><span class="lab">%s</span><span class="lmeta">%s</span></a></li>'
                   % (lg, f["id"], e(f["title"][lg]), e(f["idea"][lg]), e(N(lg, W, "cnt_courses", fst[f["id"]]["courses"]))) for f in on)
-    chips = "".join('<li><a href="/%s/learn/subject/%s/">%s</a></li>' % (lg, f["id"], e(f["title"][lg])) for f in off)
+    chips = "".join('<li><a href="/%s/learn/subject/%s/"><span class="lmark" aria-hidden="true">○</span> %s</a></li>' % (lg, f["id"], e(f["title"][lg])) for f in off)
     lv = []
     for x in levels:
         n = len([p for p in paths if x["id"] in p["levels"]])
         lv.append('<li><a class="llevel" href="/%s/learn/level/%s/"><span class="lmark" aria-hidden="true">%s</span> <strong>%s</strong> <span class="lmeta">%s</span></a></li>'
                   % (lg, x["id"], "◐" if n else "○", e(x["title"][lg]), e(N(lg, W, "cnt_courses", n) if n else W["st_not"])))
-    about = block(lg, W, ctx["edu"]["idea"][lg], objs_of(lg, W, ctx["edu"]["objectives"], ctx["checks"], calc), st_all, ctx["edu"].get("next", {}).get(lg), extra=ctx["platform_extra"], more_links=False)
+    about = block(lg, W, ctx["edu"]["idea"][lg], objs_of(lg, W, ctx["edu"]["objectives"], ctx["checks"], calc), st_all, ctx["edu"].get("next", {}).get(lg), extra=ctx["platform_extra"],
+                  more_links=False, lead=W["obj_lead_platform"])
+    _, videos_h = video_row(lg, W, ctx)
     return """<h1>%s</h1>
-<p class="lead">%s</p>
+<p class="lead lidea">%s</p>
 <form class="lfind" role="search" onsubmit="return false"><label for="lq">%s</label><input id="lq" type="search" placeholder="%s" autocomplete="off"></form>
 <ul class="lhits" id="lhits" hidden aria-live="polite"></ul>
 <div id="lbody">
 <div class="lhomegrid">
 <section class="lstart"><h2>%s</h2><ul class="lcards">%s</ul></section>
+<section class="lsubj"><h2>%s</h2><ul class="lcards lsubjects">%s</ul>
+<h3 class="lnoth">%s</h3><ul class="lchips">%s</ul></section>
 <section class="llevels"><h2>%s</h2><ul class="llist">%s</ul></section>
 </div>
-<section><h2>%s</h2><ul class="lcards lsubjects">%s</ul>
-<details class="lfold" id="lfold"><summary>%s</summary><ul class="lchips">%s</ul></details></section>
+%s
 <section class="labout"><h2>%s</h2><div class="lblock lcols">%s</div></section>
 <p class="lmore"><a href="/%s/wiki/">%s &rarr;</a></p>
 </div>
 <p class="lhonest">%s</p>""" % (
-        e(W["title"]), e(W["lead"]), e(W["find_label"]), e(W["find_ph"]), e(W["start_here"]), "".join(course_card(lg, W, p, fa_keys) for p in start),
-        e(W["by_level"]), "".join(lv), e(W["by_subject"]), sub, e(F(lg, W["not_yet"], n=len(off))), chips, e(W["about_edu"]), about, lg, e(W["all_topics"]), e(W["honest"]))
+        e(W["title"]), e(first_sentence(ctx["edu"]["idea"][lg])), e(W["find_label"]), e(W["find_ph"]), e(W["start_here"]), "".join(course_card(lg, W, p, fa_keys) for p in start),
+        e(W["by_subject"]), sub, e(F(lg, W["not_yet"], n=len(off))), chips, e(W["by_level"]), "".join(lv), videos_h, e(W["about_edu"]), about, lg, e(W["all_topics"]), e(W["honest"]))
 
 
 def level_page(lg, W, ctx, x):
@@ -457,27 +512,43 @@ def level_page(lg, W, ctx, x):
         meta.append(x["note"][lg])
     metah = "".join('<p class="lmeta">%s</p>' % e(m) for m in meta)
     head = crumb(lg, W, e(x["title"][lg])) + "<h1>%s</h1>" % e(x["title"][lg])
-    if not mine:
-        return head + metah + '<div class="lblock lcols">%s</div>' % block(lg, W, x["idea"][lg], objs, st, x.get("next", {}).get(lg))
+    # the cross: every subject at this level, started ones first (R1, R2)
+    rows = sorted(fields, key=lambda f: 0 if any(p["field"] == f["id"] for p in mine) else 1)
     secs = []
-    for f in fields:
+    for f in rows:
         fp = [p for p in mine if p["field"] == f["id"]]
-        if fp:
-            secs.append('<section><h2><a href="/%s/learn/subject/%s/">%s</a></h2><ul class="lcards">%s</ul></section>' % (lg, f["id"], e(f["title"][lg]), "".join(course_card(lg, W, p, fa_keys, False) for p in fp)))
-    return head + '<p class="lead">%s</p>' % e(x["idea"][lg]) + metah + '<div class="lsplit"><div class="lmain">%s</div><aside class="laside">%s</aside></div>' % ("".join(secs), block(lg, W, "", objs, st, x.get("next", {}).get(lg), with_idea=False))
+        mk, stt = mark_state(lg, W, len(fp))
+        ob = "".join("<li>%s</li>" % e(t) for t in level_objs(lg, f, x))
+        secs.append('<li class="lsubrow"><h3><a href="/%s/learn/subject/%s/#%s"><span class="lmark" aria-hidden="true">%s</span> %s</a> <span class="lmeta">%s</span></h3>%s%s</li>'
+                    % (lg, f["id"], x["id"], mk, e(f["title"][lg]), e(stt), ('<ul class="lobj">%s</ul>' % ob) if ob else "",
+                       ('<ul class="lcards">%s</ul>' % "".join(course_card(lg, W, p, fa_keys, False) for p in fp)) if fp else ""))
+    main = '<section><h2>%s</h2><ul class="lsubrows">%s</ul></section>' % (e(W["in_each_subject"]), "".join(secs))
+    if not mine:
+        return head + metah + '<div class="lblock lcols">%s</div>' % block(lg, W, x["idea"][lg], objs, st, x.get("next", {}).get(lg)) + main
+    return head + '<p class="lead">%s</p>' % e(x["idea"][lg]) + metah + '<div class="lsplit"><div class="lmain">%s</div><aside class="laside">%s</aside></div>' % (main, block(lg, W, "", objs, st, x.get("next", {}).get(lg), with_idea=False))
 
 
 def subject_page(lg, W, ctx, f):
     paths, levels, checks, fa_keys = ctx["paths"], ctx["levels"], ctx["checks"], ctx["fa_keys"]
     mine = [p for p in paths if p["field"] == f["id"]]
     st = stats(mine, fa_keys)
-    objs = objs_of(lg, W, f["objectives"], checks)
+    lvl = {x["id"]: x["title"][lg] for x in levels}
+    objs = objs_of(lg, W, f["objectives"], checks, lvl=lvl)
     fld = F(lg, W["field_line"], name=ctx["broad"][f["isced_f"]][lg], code=num(lg, f["isced_f"]))
     head = crumb(lg, W, e(f["title"][lg])) + "<h1>%s</h1>" % e(f["title"][lg])
     foot = '<p class="lmeta lfield">%s</p>' % e(fld)
-    # reading: wiki overview pages, while the subject has no course
-    reading = ""
+    # the four levels, always, in order (R2)
+    secs = []
+    for x in levels:
+        lp = [p for p in mine if x["id"] in p["levels"]]
+        mk, stt = mark_state(lg, W, len(lp))
+        ob = "".join("<li>%s</li>" % e(t) for t in level_objs(lg, f, x))
+        secs.append('<li class="lsubrow" id="%s"><h3><a href="/%s/learn/level/%s/"><span class="lmark" aria-hidden="true">%s</span> %s</a> <span class="lmeta">%s</span></h3>%s%s</li>'
+                    % (x["id"], lg, x["id"], mk, e(x["title"][lg]), e(stt), ('<ul class="lobj">%s</ul>' % ob) if ob else "",
+                       ('<ul class="lcards">%s</ul>' % "".join(course_card(lg, W, p, fa_keys, False) for p in lp)) if lp else ""))
+    levels_sec = '<section><h2>%s</h2><ul class="lsubrows">%s</ul></section>' % (e(W["in_each_level"]), "".join(secs))
     if not mine:
+        reading = ""
         li = []
         for slug in f.get("wiki", []):
             t = page_title(ctx["dist"], lg, slug)
@@ -487,26 +558,14 @@ def subject_page(lg, W, ctx, f):
                 li.append('<li><a href="/%s/%s/" %s>%s</a>%s</li>' % ("en" if eng else lg, slug, 'lang="en" dir="ltr"' if eng else "", e(t), (' <span class="lmeta">%s</span>' % e(W["english"])) if eng else ""))
         if li:
             reading = '<section class="lreading"><h2>%s</h2><p class="lmeta">%s</p><ul>%s</ul></section>' % (e(W["reading_h"]), e(W["reading_note"]), "".join(li))
-        return head + '<div class="lblock lcols">%s</div>' % block(lg, W, f["idea"][lg], objs, st, f.get("next", {}).get(lg), empty_text=W["none_subject"]) + reading + foot
-    secs, empty = [], []
-    for x in levels:
-        lp = [p for p in mine if x["id"] in p["levels"]]
-        if lp:
-            secs.append('<section id="%s"><h2><a href="/%s/learn/level/%s/">%s</a></h2><ul class="lcards">%s</ul></section>' % (x["id"], lg, x["id"], e(x["title"][lg]), "".join(course_card(lg, W, p, fa_keys, False) for p in lp)))
-        else:
-            empty.append(x)
-    if empty:
-        note = F(lg, W["levels_none"], levels=" · ".join(x["title"][lg] for x in empty))
-        if any(x["id"] in ("middle-school", "high-school") for x in empty):
-            note += " " + W["school_note"]
-        secs.append('<section class="lempty"><p><span class="lmark" aria-hidden="true">○</span> %s</p></section>' % e(note))
-    return head + '<p class="lead">%s</p>' % e(f["idea"][lg]) + '<div class="lsplit"><div class="lmain">%s</div><aside class="laside">%s</aside></div>' % ("".join(secs), block(lg, W, "", objs, st, f.get("next", {}).get(lg), with_idea=False)) + foot
+        return head + '<div class="lblock lcols">%s</div>' % block(lg, W, f["idea"][lg], objs, st, f.get("next", {}).get(lg), empty_text=W["none_subject"]) + levels_sec + reading + foot
+    return head + '<p class="lead">%s</p>' % e(f["idea"][lg]) + '<div class="lsplit"><div class="lmain">%s</div><aside class="laside">%s</aside></div>' % (levels_sec, block(lg, W, "", objs, st, f.get("next", {}).get(lg), with_idea=False)) + foot
 
 
 def ladder(lg, p, W, ctx):
     li = []
     for i, s in enumerate(p["steps"], 1):
-        meta = [W["kind_" + s["kind"]] + (" " + F(lg, W["minutes"], n=s["min"]) if s.get("min") else "")]
+        meta = [("▶ " if s["kind"] == "watch" else "") + W["kind_" + s["kind"]] + (" " + F(lg, W["minutes"], n=s["min"]) if s.get("min") else "") + (" " + s["length"] if s.get("length") else "")]
         if s["english"]:
             meta.append(W["english"])
         li.append('<li data-key="%s"><span class="ln" aria-hidden="true">%s</span><a href="%s?path=%s" %s>%s</a><span class="lmeta">%s</span><span class="ltick" hidden>&#10003; %s</span></li>'
@@ -576,6 +635,7 @@ def build(dist):
         outside_n = sum(1 for p in paths for s in p["steps"] if s["kind"] in ("link", "embed"))
         calc = {"cells_reviewed": F(lg, W["calc_cells"], a=rev_cells, b=cells),
                 "own_checks": F(lg, W["calc_checks"], a=st_all["checks"], b=st_all["ours"]),
+                "fa_read": F(lg, W["calc_fa_read"], a=st_all["fa_read"], b=st_all["ours"]),
                 "outside_named": W["calc_none"] if not outside_n else F(lg, W["calc_named"], a=st_all["named"], b=outside_n)}
         started_f = len({p["field"] for p in paths})
         started_l = len([x for x in levels if any(x["id"] in p["levels"] for p in paths)])

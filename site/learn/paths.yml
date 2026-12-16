@@ -4,6 +4,7 @@
 # stops the build on a step that does not resolve or on a video that is not `current` in videos.yml. The questions of a step are in checks/<page>.yml.
 # A course also names its `field` (a subject id of fields.yml), its `levels` (ids of levels.yml) and `objectives` (`check:` a file of checks/ or null = "no check yet").
 # `reviewed_by: <person id>` on a course or a step (never an AI) is what the "reviewed by a person" count reads; none is set today.
+# `fa_read_by: <person id>` on a course or a step (a native Farsi speaker who read the Farsi version; never an AI) is what the "Farsi read by a native speaker" count reads; none is set today.
 # A step may name one outside video (`outside:`, I-058): a person picks it, topic by topic; the builder leaves it out when none is named.
 # Terms read 2026-12-16 (developers.google.com/youtube/terms/required-minimum-functionality; youtube.com/t/terms): the embedded player only, never a download or a copy;
 # no overlay in front of the player, the Referer header not suppressed (the player is created on a tap with referrerpolicy strict-origin-when-cross-origin), the player at least 200 px square.
@@ -63,6 +64,13 @@ words:
     idea_h: "The idea"
     obj_h: "Objectives"
     obj_lead: "After this you can:"
+    obj_lead_platform: "Education is done when:"
+    in_each_subject: "In each subject"
+    in_each_level: "In each level"
+    videos_h: "Videos"
+    videos_note: "Our own videos, each inside a course."
+    video_in: "in {course}"
+    calc_fa_read: "{a} of {b} lessons of ours"
     impl_h: "Implementation"
     chk_n: "{n} questions"
     chk_none: "no check yet"
@@ -164,6 +172,13 @@ words:
     idea_h: "ایده"
     obj_h: "هدف‌ها"
     obj_lead: "پس از این می‌توانید:"
+    obj_lead_platform: "آموزش وقتی کامل است که:"
+    in_each_subject: "در هر موضوع"
+    in_each_level: "در هر سطح"
+    videos_h: "ویدیوها"
+    videos_note: "ویدیوهای خودمان، هر کدام درون یک دوره."
+    video_in: "در {course}"
+    calc_fa_read: "{a} درس از {b} درس ما"
     impl_h: "پیاده‌سازی"
     chk_n: "{n} پرسش"
     chk_none: "هنوز سنجشی نیست"

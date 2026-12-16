@@ -70,7 +70,17 @@ html[lang=fa] .lb h2{letter-spacing:0;text-transform:none;font-size:16px}
 .llevel strong{color:var(--ob-accent,#1f5f8b)}
 .llevel:hover,.llevel:focus-visible{border-color:var(--ob-accent,#1f5f8b)}
 .lsubjects{margin-bottom:12px}
-.lfold{margin:6px 0 0}.lfold summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.lnoth{font-size:16px;margin:14px 0 0;color:var(--ob-muted,#585d65)}
+.lidea{font-size:19px;color:var(--ob-text,#1d1f23);margin:0 0 14px}
+.lchips .lmark{margin-inline-end:6px;color:var(--ob-muted,#585d65)}
+.llab{display:inline-block;margin-inline-end:6px;padding:0 8px;border-radius:10px;background:var(--ob-accent-bg,#e6f0f7);color:var(--ob-accent,#1f5f8b);font-size:13px;font-weight:600;white-space:nowrap}
+.lsubrows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lsubrow{padding:10px 14px;border:1px solid var(--ob-line,#d9d5cb);border-radius:12px;background:var(--ob-panel,#fff)}
+.lsubrow h3{font-size:18px;margin:0 0 4px}.lsubrow h3 a{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none}
+.lobj{margin:0 0 8px;padding-inline-start:20px}.lobj li{margin:2px 0}
+.lsubrow .lcards{margin:8px 0 0}
+.lplay{color:var(--ob-accent,#1f5f8b);font-size:15px}
+.lvideos{margin-top:8px}
 .lchips{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .lchips a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--ob-line,#d9d5cb);border-radius:22px;background:var(--ob-panel,#fff);text-decoration:none}
 .lsplit{display:grid;gap:18px}
@@ -81,8 +91,9 @@ html[lang=fa] .lb h2{letter-spacing:0;text-transform:none;font-size:16px}
 @media (min-width:900px){
   .lblock.lcols{grid-template-columns:repeat(3,1fr);align-items:start}
   .lblock.lcols:has(.lb:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}
-  .lhomegrid{grid-template-columns:1fr 1fr;gap:28px;align-items:start}
-  .lsubjects{grid-template-columns:repeat(2,1fr)}
+  .lhomegrid{grid-template-columns:1fr 1fr;grid-template-areas:"start levels" "subj subj";gap:8px 28px;align-items:start}
+  .lstart{grid-area:start}.llevels{grid-area:levels}.lsubj{grid-area:subj}
+  .lsubjects,.lvideos .lcards{grid-template-columns:repeat(2,1fr)}
   .lsplit{grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
   .laside{position:sticky;top:12px;display:grid;gap:14px}
   .laside .lb{margin:0}
