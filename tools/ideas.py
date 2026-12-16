@@ -160,6 +160,48 @@ class Graph:
                 return c
         return None
 
+    def set_subjects(self):
+        """KI1: `subject` (world | platform) on every node it applies to. Order: the record's own, the kind's (views.yml kinds), and for
+        `by-scope` platform when the record's project (the id before the slash) is `platform_project` or part of it, else world."""
+        errors = self.errors
+        top = self.cfg.get("platform_project")
+        rules = load("schema/rules.yml").get("subject") or {}
+        values = rules.get("values") or ["world", "platform"]
+        mine = {k["id"]: k.get("subject") for k in self.kinds}
+        for kid, v in (rules.get("kind_defaults") or {}).items():       # the two tables must agree on every kind they both name
+            if kid in mine and mine[kid] is not None and mine[kid] != v:
+                errors.append("subject of kind %s: views.yml says %s, schema/rules.yml says %s" % (kid, mine[kid], v))
+        parts = {top} if top else set()
+        grew = True
+        while grew:                                      # projects that are part of the platform project (links part-of, transitively)
+            grew = False
+            for a, t, b in self.edges:
+                if t == "part-of" and b in parts and a not in parts:
+                    parts.add(a); grew = True
+        for n in self.nodes.values():
+            own, kd = n.get("subject"), mine.get(n["kind"])
+            if own is not None and own not in values:
+                errors.append("%s: subject %r is not one of %s" % (n["id"], own, ", ".join(values)))
+                continue
+            if own is None:
+                if kd == "by-scope":
+                    scope = n["id"].split("/")[0]
+                    own = "platform" if scope in parts or any(a == n["id"] and t == "part-of" and b in parts for a, t, b in self.edges) else "world"
+                elif kd in values:
+                    own = kd
+            if own:
+                n["subject"] = own
+            else:
+                n.pop("subject", None)
+            if n["kind"] in ("research", "question", "problem", "topic") and not n.get("subject"):
+                errors.append("%s (%s) has no subject: a research file says it (subject: world or platform)" % (n["id"], n["kind"]))
+            if n["kind"] == "research" and n.get("subject") == "world" and n.get("used_in_design"):
+                errors.append("%s: used_in_design is set, so its subject cannot be world" % n["id"])
+            if n["kind"] in ("topic", "case") and n.get("subject") == "platform":
+                errors.append("%s: a %s with subject platform cannot be in the Knowledge lens" % (n["id"], n["kind"]))
+        for n in self.nodes.values():
+            n.pop("used_in_design", None)
+
     # -- sources
     def build(self):
         errors = self.errors
@@ -482,7 +524,7 @@ class Graph:
                      limits=[str(x) for x in (y.get("limits") or [])][:5],
                      moments=[{"text": "%s → %s" % (h.get("from_idea", ""), h.get("to_idea", "")), "status": h.get("status", ""), "how": str(h.get("relation", "")).replace("_", " ")} for h in (y.get("history") or []) if isinstance(h, dict)][:6],
                      review="Reviewed by a person" if y.get("reviewed_by_person") else "An AI wrote this and checked it against the sources; no person has reviewed it",
-                     url=None, file=y["_file"])
+                     url=None, file=y["_file"], subject=y.get("subject"), used_in_design=bool(y.get("used_in_design")))
             if "topic/" + tid in self.nodes:                 # the written version of a topic of the map: one place in the tree, not two
                 self.nodes["topic/" + tid]["content"] = rid
                 self.alias["tree/" + tid] = "topic/" + tid
@@ -810,6 +852,7 @@ class Graph:
         self.edges = [e for e in self.edges if e[0] in self.nodes and e[2] in self.nodes]
         for n in self.nodes.values():
             n.pop("audience", None)
+        self.set_subjects()
 
         chip = load("site/chipin.yml")
         ow = chip.get("open_writing") or {}

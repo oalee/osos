@@ -4,6 +4,7 @@
 id: people-directories-at-scale
 title: 'Showing many people: how large platforms list contributors'
 from_project: osos-ideas
+subject: platform
 field: design
 broader:
 - design

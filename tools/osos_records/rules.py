@@ -376,6 +376,18 @@ class Checker:
         # status notes
         self.status_notes(by_kind)
 
+    def subject_checks(self):
+        """KI1: subject says where a record is listed (world: Knowledge; platform: the platform project)"""
+        cfg = self.rules.get("subject") or {}
+        for rid, rec in self.s.records.items():
+            if not rid.startswith("research/"):
+                continue
+            sub = rec.get("subject")
+            if cfg.get("research_explicit") and not sub:
+                self.add("subject", rid, "a research note must say subject: world or platform", "research-needs-subject")
+            elif sub == "world" and (rec.get("extra") or {}).get("used_in_design"):
+                self.add("subject", rid, "used_in_design is set, so subject cannot be world", "design-note-is-platform")
+
     def bank_checks(self, of, by_kind):
         s, recs = self.s, self.s.records
         areas = {}
@@ -436,6 +448,7 @@ class Checker:
         self.ref_checks()
         self.field_checks()
         self.cross_checks()
+        self.subject_checks()
         for p in self.s.problems:
             if p.type.startswith("rule:"):
                 p = Disagreement("rule", p.file, p.line, p.id, p.msg, p.type[5:])

@@ -2,6 +2,7 @@
 id: video-in-learning
 title: "Video in learning"
 from_project: knowledge-tree-education-open-science
+subject: world
 field: educational-sciences
 broader: [multimedia-learning]
 grounds: [osos/D-025, osos/D-026]

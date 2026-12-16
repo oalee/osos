@@ -5,6 +5,7 @@
 topic: software-forges
 title: "Where open-source work happens: software forges"
 from_project: osos
+subject: platform
 infrastructure: software
 broader: [open-source, version-control, platform, infrastructure-school]
 layman: |

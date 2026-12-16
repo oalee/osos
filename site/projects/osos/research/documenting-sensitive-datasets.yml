@@ -5,6 +5,7 @@
 topic: documenting-sensitive-datasets
 title: 'Showing a dataset that cannot be published'
 from_project: osos
+subject: platform
 field: open-science
 broader:
 - open-science

@@ -485,8 +485,8 @@ class Loader:
             d = yamlines.load_file(path) or {}
             name = os.path.basename(path)[:-4]
             rid = "research/" + name
-            self.add(rid, "topic", d, rel, title=d.get("title"),
-                     extra={"topic": d.get("topic"), "from_project": d.get("from_project"), "layman": d.get("layman"), "expert": d.get("expert"), "topic_field_is_file_name": d.get("topic") == name,
+            self.add(rid, "topic", d, rel, title=d.get("title"), subject=d.get("subject"),
+                     extra={"topic": d.get("topic"), "used_in_design": d.get("used_in_design"), "from_project": d.get("from_project"), "layman": d.get("layman"), "expert": d.get("expert"), "topic_field_is_file_name": d.get("topic") == name,
                             "broader": ["topic/%s" % b for b in lst(d.get("broader"))], "claim_count": len(d.get("claims") or [])})
             for c in d.get("claims") or []:
                 self.add("claim/%s.%s" % (name, c.get("id")), "claim", c, rel, title=c.get("statement"), extra={"sources": c.get("sources")})

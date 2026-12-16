@@ -100,6 +100,13 @@
       },
       "uniqueItems": true
     },
+    "subject": {
+      "enum": [
+        "world",
+        "platform"
+      ],
+      "$comment": "KI1 of docs/DESIGN-2026-12-16-KNOWLEDGE-IDEAS.md. world = true and worth reading if OSOS did not exist (Knowledge); platform = only makes sense because OSOS exists (the platform project). Optional: a record without it gets the default of its kind (rules.yml subject.kind_defaults) or, for by-scope kinds, platform when its scope is rules.yml subject.platform_project. A research note must say it (rules.yml subject.research_explicit)."
+    },
     "visibility": {
       "enum": [
         "public",

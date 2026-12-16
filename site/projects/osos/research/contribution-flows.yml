@@ -8,6 +8,7 @@
 topic: contribution-flows
 title: "Working on someone else's idea: suggesting edits, challenging, and answering problems"
 from_project: osos
+subject: platform
 infrastructure: collaborative-problem-solving
 summary: "Platforms let a stranger improve another person's text through a held suggestion that the owner or a reviewer accepts or rejects with a reason, and they keep support for an idea apart from the reasons for it."
 broader: [participation, design]

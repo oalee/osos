@@ -5,6 +5,7 @@
 topic: versioned-research-artifacts
 title: 'Keeping the versions, runs and outputs of a research project'
 from_project: osos
+subject: platform
 field: open-science
 broader:
 - open-science

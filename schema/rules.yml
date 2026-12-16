@@ -349,6 +349,49 @@ checks:
   - {id: title-differs, source: "new", text: "title in graph.yml equals the title in decisions.md / explorations.md"}
   - {id: files-agree, source: "idea_map.py check()", text: "every record of graph.yml is in decisions.md and the other way round (history records excepted); same for explorations"}
 
+# KI1 (docs/DESIGN-2026-12-16-KNOWLEDGE-IDEAS.md): `subject: world | platform`, one field that says where a record is listed.
+# Order: the record's own `subject`; else kind_defaults; for `by-scope` the record is `platform` when its scope (the part of its id before the slash)
+# is platform_project or a project that is part of it, else `world`; `none` = the record is not sorted this way. site/map/views.yml `kinds:`
+# carries the same defaults for tools/ideas.py (which checks that the two agree); the checks are in tools/ideas.py and tools/osos_records/rules.py.
+subject:
+  values: [world, platform]
+  platform_project: osos
+  research_explicit: true          # every research note says its subject; one with used_in_design cannot be world
+  kind_defaults:
+    topic: world
+    work: world
+    claim: world
+    case: world
+    case-study: world
+    bug: world
+    research: explicit
+    idea: by-scope
+    question: by-scope
+    problem: by-scope
+    issue: by-scope
+    proposal: by-scope
+    project: by-scope
+    deliverable: by-scope
+    video: by-scope
+    discussion: by-scope
+    comment: by-scope
+    decision: platform
+    exploration: platform
+    goal: platform
+    way: platform
+    principle: platform
+    infrastructure: platform
+    feature: platform
+    story: platform
+    flow: platform
+    request: platform
+    requirement: platform
+    role: platform
+    area: none
+    person: none
+    persona: none
+    place: none
+
 # the idea bank: who is in it (tools/ideas.py BANK_AUDIENCE and `leads`)
 bank_audience: [general, feature]
 max_sentence: 140

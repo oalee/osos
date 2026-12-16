@@ -5,29 +5,34 @@
 # Kinds of record. `from` lists the kind words used in the sources (site/map/graph.yml records, the list names of site/map/*.yml files).
 # `hue` colours the mark; `mark` is the one letter or sign drawn in it.
 kinds:
-  - {id: person, label: Person, plural: People, hue: 200, mark: "●", hub: true}
-  - {id: idea, label: Idea, plural: Ideas, hue: 215, mark: "i", from: [idea, ideas]}
-  - {id: problem, label: Problem, plural: Problems, hue: 12, mark: "!", from: [problem, issue, bug, bugs, problems]}
-  - {id: question, label: Question, plural: Questions, hue: 35, mark: "?", from: [question, questions]}
-  - {id: requirement, label: Requirement, plural: Requirements, hue: 280, mark: "R", from: [requirement, requirements, needs]}
-  - {id: request, label: "Asked for", plural: "Asked of the platform", hue: 300, mark: "A", from: [author_requirements], title: "{requirement}", sentence: "", fields: {features: {type: meets, reverse: true}, records: {type: meets, reverse: true}}}
-  - {id: principle, label: Principle, plural: Principles, hue: 120, mark: "P", from: [principles], fields: {decisions: {type: serves, reverse: true}}}
-  - {id: decision, label: Decision, plural: Decisions, hue: 160, mark: "✓", from: [decision, decisions]}
-  - {id: exploration, label: "Something tried", plural: "Things tried", hue: 50, mark: "~", from: [exploration, explorations]}
-  - {id: proposal, label: Proposal, plural: Proposals, hue: 265, mark: "P", from: [proposals]}
-  - {id: project, label: Project, plural: Projects, hue: 180, mark: "▣", from: [projects]}
-  - {id: deliverable, label: Deliverable, plural: Deliverables, hue: 140, mark: "▸", from: [deliverables]}
-  - {id: feature, label: Feature, plural: Features, hue: 230, mark: "F", from: [feature, features]}
-  - {id: story, label: "User story", plural: "User stories", hue: 320, mark: "S", from: [story, stories, user-story], title: "I want {want}", sentence: "So that {so_that}"}
-  - {id: flow, label: "User flow", plural: "User flows", hue: 300, mark: "→", from: [flow, flows]}
-  - {id: infrastructure, label: Infrastructure, plural: Infrastructures, hue: 100, mark: "▦", from: [infrastructure, infrastructures], hub: true}
-  - {id: goal, label: Objective, plural: Objectives, hue: 345, mark: "★", from: [goals]}
-  - {id: way, label: "Way to get there", plural: "Ways to get there", hue: 75, mark: "W", from: [ways]}
-  - {id: persona, label: "Kind of user", plural: "Kinds of user", hue: 330, mark: "U", from: [personas], hub: true}
-  - {id: area, label: Area, plural: Areas, hue: 190, mark: "◆", hub: true}
-  - {id: topic, label: Topic, plural: Topics, hue: 250, mark: "T", from: [topics]}
+  - {id: person, label: Person, plural: People, hue: 200, mark: "●", hub: true, subject: none}
+  - {id: idea, label: Idea, plural: Ideas, hue: 215, mark: "i", from: [idea, ideas], subject: by-scope}
+  - {id: problem, label: Problem, plural: Problems, hue: 12, mark: "!", from: [problem, issue, bug, bugs, problems], subject: by-scope}
+  - {id: question, label: Question, plural: Questions, hue: 35, mark: "?", from: [question, questions], subject: by-scope}
+  - {id: requirement, label: Requirement, plural: Requirements, hue: 280, mark: "R", from: [requirement, requirements, needs], subject: platform}
+  - {id: request, label: "Asked for", plural: "Asked of the platform", hue: 300, mark: "A", from: [author_requirements], title: "{requirement}", sentence: "", fields: {features: {type: meets, reverse: true}, records: {type: meets, reverse: true}}, subject: platform}
+  - {id: principle, label: Principle, plural: Principles, hue: 120, mark: "P", from: [principles], fields: {decisions: {type: serves, reverse: true}}, subject: platform}
+  - {id: decision, label: Decision, plural: Decisions, hue: 160, mark: "✓", from: [decision, decisions], subject: platform}
+  - {id: exploration, label: "Something tried", plural: "Things tried", hue: 50, mark: "~", from: [exploration, explorations], subject: platform}
+  - {id: proposal, label: Proposal, plural: Proposals, hue: 265, mark: "P", from: [proposals], subject: by-scope}
+  - {id: project, label: Project, plural: Projects, hue: 180, mark: "▣", from: [projects], subject: by-scope}
+  - {id: deliverable, label: Deliverable, plural: Deliverables, hue: 140, mark: "▸", from: [deliverables], subject: by-scope}
+  - {id: feature, label: Feature, plural: Features, hue: 230, mark: "F", from: [feature, features], subject: platform}
+  - {id: story, label: "User story", plural: "User stories", hue: 320, mark: "S", from: [story, stories, user-story], title: "I want {want}", sentence: "So that {so_that}", subject: platform}
+  - {id: flow, label: "User flow", plural: "User flows", hue: 300, mark: "→", from: [flow, flows], subject: platform}
+  - {id: infrastructure, label: Infrastructure, plural: Infrastructures, hue: 100, mark: "▦", from: [infrastructure, infrastructures], hub: true, subject: platform}
+  - {id: goal, label: Objective, plural: Objectives, hue: 345, mark: "★", from: [goals], subject: platform}
+  - {id: way, label: "Way to get there", plural: "Ways to get there", hue: 75, mark: "W", from: [ways], subject: platform}
+  - {id: persona, label: "Kind of user", plural: "Kinds of user", hue: 330, mark: "U", from: [personas], hub: true, subject: none}
+  - {id: area, label: Area, plural: Areas, hue: 190, mark: "◆", hub: true, subject: none}
+  - {id: topic, label: Topic, plural: Topics, hue: 250, mark: "T", from: [topics], subject: world}
   - {id: research, label: Research, plural: Research, hue: 245, mark: "§"}
-  - {id: case, label: "Case study", plural: "Case studies", hue: 20, mark: "C", from: [case_studies]}
+  - {id: case, label: "Case study", plural: "Case studies", hue: 20, mark: "C", from: [case_studies], subject: world}
+
+# `subject` on a kind (KI1, docs/DESIGN-2026-12-16-KNOWLEDGE-IDEAS.md): where its records are listed. world = Knowledge (true if OSOS did not exist);
+# platform = the platform project; by-scope = platform when the record's project (the id before the slash) is `platform_project` or a part of it, else world;
+# none = not sorted this way. A record may say `subject:` itself and wins; research has no default (every note says it). schema/rules.yml subject.kind_defaults must agree.
+platform_project: osos
 
 # `hub: true` on a kind: a place, not a neighbour. A record linked to many others (the author, an area, an infrastructure) sits in the chip line of a record page, not in its rows.
 

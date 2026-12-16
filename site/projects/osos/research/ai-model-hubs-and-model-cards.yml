@@ -5,6 +5,7 @@
 topic: ai-model-hubs-and-model-cards
 title: "Open AI infrastructure: the Hugging Face Hub and model cards"
 from_project: osos
+subject: platform
 infrastructure: ai
 broader: [artificial-intelligence, large-language-models, machine-learning, open-source]
 layman: |
