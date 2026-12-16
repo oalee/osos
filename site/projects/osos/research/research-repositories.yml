@@ -22,15 +22,18 @@ expert: |
   running OSF as it is would need 4 to 5 million dollars a year (osf-projects-read-only).
 claims:
   - id: zenodo-doi-retention
+    title: "Zenodo gives every record a DOI and keeps it for the life of the repository"
     statement: "Zenodo issues a DOI to every published record, registered through DataCite; all metadata may be used under the CC0 waiver; data and metadata are retained for the lifetime of the repository, which Zenodo ties to its host CERN, whose experimental programme is defined for at least the next 20 years."
     sources: [{key: zenodo-principles, url: "https://about.zenodo.org/principles/", checked: "page read 2026-12-11 (the operator's own statement)"}]
   - id: zenodo-doi-versioning
     statement: "Zenodo says it pioneered DOI versioning."
     sources: [{key: zenodo-principles, url: "https://about.zenodo.org/principles/", checked: "page read 2026-12-11; how versioning works was not read"}]
   - id: osf-registrations
+    title: "OSF registrations are time-stamped, read-only versions of a project"
     statement: "OSF registrations create time-stamped, read-only versions of a project, used to preregister hypotheses and analysis plans; everything on OSF is private by default; OSF describes itself as free and open source."
     sources: [{key: cos-osf-product, url: "https://www.cos.io/products/osf", checked: "page read 2026-12-11 (the maker's product page)"}]
   - id: osf-projects-read-only
+    title: "OSF will stop new projects in November 2026 and go read-only in 2027"
     statement: "The Center for Open Science announced that no new OSF projects or components can be created after 16 November 2026 and that all public and private projects become read-only on 19 February 2027; registrations and preprints continue, links and DOIs keep resolving, and the stated reason is a funding environment in which the 4 to 5 million dollars a year needed could not be raised."
     sources:
       - {key: cos-osf-changes, url: "https://www.cos.io/osf-changes", checked: "page read 2026-12-11 (the operator's announcement)"}

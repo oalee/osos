@@ -64,68 +64,89 @@ not_checked:
   - {source: "https://support.kialo.com/en/hc/about-kialo/", why: "HTTP 404 on 2026-12-12; the kialo-edu help centre was read instead"}
 claims:
   - id: wikipedia-pending-changes
+    title: "Wikipedia pending changes: edits wait for review before readers see them"
     statement: "Under Wikipedia's pending changes protection, edits by unregistered users and new accounts are saved but marked as pending review; logged-out readers see the most recent accepted revision, logged-in users see the newest pending one; a pending changes reviewer or an administrator accepts them. The page says review should be resolved 'within reasonable time limits (at most a few hours)' and that, as of February 2025, pending changes are rarely unreviewed for longer than one to two days."
     sources: [{key: wikipedia-pending-changes, url: "https://en.wikipedia.org/wiki/Wikipedia:Pending_changes", verdict: confirmed, checked: "project page fetched 2026-12-12, read as quoted extracts"}]
   - id: wikipedia-pending-limits
+    title: "Wikipedia limits pending changes: not pre-emptive, not for content disputes"
     statement: "Wikipedia's policy says pending changes protection should not be used as a pre-emptive measure against violations that have not occurred, not on articles with very high edit rates, and never in genuine content disputes."
     sources: [{key: wikipedia-pending-changes, url: "https://en.wikipedia.org/wiki/Wikipedia:Pending_changes", verdict: confirmed, checked: "project page fetched 2026-12-12, read as quoted extracts"}]
   - id: wikipedia-talk-pages
+    title: "Wikipedia talk pages: signed, dated, indented replies"
     statement: "Wikipedia talk pages are administration pages where editors discuss improvements to articles or other pages; comments are signed and dated, each reply is indented one level more than the comment it answers, new discussions go at the bottom, old ones are archived, and people who are not logged in may post."
     sources: [{key: wikipedia-help-talk, url: "https://en.wikipedia.org/wiki/Help:Talk_pages", verdict: confirmed, checked: "help page fetched 2026-12-12; first 100,000 of 110,658 characters read as quoted extracts"}]
   - id: wikipedia-temporary-accounts
+    title: "Wikipedia gives unregistered editors a temporary account for about 90 days"
     statement: "Unregistered Wikipedia editors now edit under a temporary account with a generated name (a tilde, the year and a serial number) that lasts about 90 days; the IP address is not displayed publicly but is stored for 90 days after each edit and is available to administrators and users with a special right."
     sources: [{key: wikipedia-temporary-accounts, url: "https://en.wikipedia.org/wiki/Wikipedia:Temporary_accounts", verdict: confirmed, checked: "project page fetched 2026-12-12, read as quoted extracts"}]
   - id: stackexchange-suggested-edits
+    title: "Stack Exchange lets anyone suggest an edit; high-reputation users review it"
     statement: "Stack Exchange introduced suggested edits in 2011: anonymous, unregistered and 1-reputation users may submit edits to most content; users with 2,000 or more reputation review them and approve or reject; an approved edit earns its editor +2 reputation up to 1,000 in total. The stated aim was to bring less active users in as full members."
     sources: [{key: stackoverflow-blog-suggested-edits, url: "https://stackoverflow.blog/2011/02/05/suggested-edits-and-edit-review/", verdict: confirmed, checked: "company blog post of 2011 fetched 2026-12-12, read as quoted extracts; it does not say how many approvals are needed, and today's thresholds were not read"}]
   - id: stackexchange-reject-reasons
+    title: "Stack Overflow Teams: a rejected edit must carry one fixed reason"
     statement: "In the suggested-edit review queue of Stack Overflow's Teams product a reviewer can approve, improve the edit, reject and edit, reject, or skip; a rejection must carry one reason from a fixed list (spam or vandalism, no improvement whatsoever, irrelevant tags, clearly conflicts with author's intent, attempt to reply, causes harm)."
     sources: [{key: stackoverflow-teams-review, url: "https://stackoverflowteams.com/help/review-suggested-edits", verdict: confirmed, checked: "help page of the Teams product fetched 2026-12-12, read as quoted extracts; the page does not give the number of votes needed"}]
   - id: github-suggested-changes
+    title: "GitHub reviewers can suggest line changes; applying them credits the suggester"
     statement: "On GitHub a reviewer can suggest a specific change to one or several lines of a pull request; a person with write access applies one suggestion or a batch, which creates a single commit, and each person whose suggestion is included becomes a co-author of that commit."
     sources:
       - {key: github-docs-incorporating-feedback, url: "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/incorporating-feedback-in-your-pull-request", verdict: confirmed, checked: "documentation page fetched 2026-12-12, read as quoted extracts"}
       - {key: github-docs-commenting, url: "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/commenting-on-a-pull-request", verdict: confirmed, checked: "documentation page fetched 2026-12-12, read as quoted extracts"}
   - id: decidim-amendments
+    title: "Decidim: the author of a proposal accepts or rejects each amendment"
     statement: "In Decidim a participant amends a proposal by editing its text in an amendment draft; every change must be approved by the author of the original proposal, who accepts or rejects it; on acceptance the proposal is updated and shows that it was amended, with other versions linked; a rejected amendment can be promoted by its writer to a proposal of its own when that setting is on; amendments are visible to all or only to their authors, by setting."
     sources: [{key: decidim-docs-amendments, url: "https://docs.decidim.org/en/develop/admin/components/proposals/special_configurations/amendments.html", verdict: confirmed, checked: "administrator manual (develop branch) fetched 2026-12-12, read as quoted extracts; the page does not describe how the differences are displayed"}]
   - id: decidim-answer-locks
+    title: "Decidim: once an administrator answers a proposal, it cannot be edited"
     statement: "In Decidim's proposals component administrators or valuators can answer proposals, and once an administrator has answered a proposal it cannot be edited any more; a threshold sets how many votes a proposal needs to count as accepted; an author's own editing can be limited to a number of minutes after creation."
     sources: [{key: decidim-docs-proposals, url: "https://docs.decidim.org/en/develop/admin/components/proposals.html", verdict: confirmed, checked: "administrator manual (develop branch) fetched 2026-12-12, read as quoted extracts; proposal states and endorsements are not described on this page"}]
   - id: polis-statements
+    title: "Pol.is: short statements, agree or disagree, then opinion groups"
     statement: "In Pol.is participants submit short statements (under 140 characters) that are sent semi-randomly to others, who agree, disagree or pass; an algorithm sorts participants into clusters and identifies statements about which the clusters agree. The maker says it has been used with 40 to 40,000 people."
     sources: [{key: compdemocracy-polis, url: "https://compdemocracy.org/Polis/", verdict: confirmed, checked: "maker's page fetched 2026-12-12, read as quoted extracts; identity and moderation are not described on this page"}]
   - id: polis-group-consensus
+    title: "Pol.is group consensus: one opposed group lowers a statement sharply"
     statement: "Pol.is's group-informed consensus multiplies each opinion group's estimated probability of agreeing with a statement, so that one group opposed to it lowers the score sharply even when all other groups agree; the maker presents this as a guard against tyranny of the majority."
     sources: [{key: compdemocracy-group-consensus, url: "https://compdemocracy.org/group-informed-consensus/", verdict: confirmed, checked: "maker's knowledge-base page fetched 2026-12-12, read as quoted extracts"}]
   - id: polis-strict-moderation
+    title: "Pol.is by default shows no statement until a moderator accepts it"
     statement: "Pol.is's default is strict moderation, a whitelist model in which no statement is shown to participants until a moderator has accepted it; moderators are advised to reject spam, duplicates and statements that hold more than one idea."
     sources: [{key: compdemocracy-moderation, url: "https://compdemocracy.org/Moderation/", verdict: confirmed, checked: "maker's knowledge-base page fetched 2026-12-12, read as quoted extracts"}]
   - id: polis-anonymous-sybil
+    title: "Pol.is without login: one person can vote many times"
     statement: "When Pol.is does not require a login it sets a cookie, so a participant on a new device counts as a new participant; its documentation says that an anonymous participant using a private browser window could vote an unlimited number of times."
     sources: [{key: compdemocracy-identity, url: "https://compdemocracy.org/Identity/", verdict: confirmed, checked: "maker's knowledge-base page fetched 2026-12-12, read as quoted extracts; part of the page is marked by its authors as old content to clean up"}]
   - id: kialo-tree
+    title: "Kialo: claims form a pro and con tree under a thesis"
     statement: "Kialo is a structured debate platform in which claims of under 500 characters form a tree under a thesis, divided into pro and con; registered users rate a claim's impact on its parent and claims are sorted by the average."
     sources: [{key: wikipedia-kialo, url: "https://en.wikipedia.org/wiki/Kialo", verdict: confirmed, checked: "article fetched 2026-12-12; first 100,000 of 104,552 characters read as quoted extracts; secondary source"}]
   - id: kialo-voting-off
+    title: "Kialo education edition: voting is off until an owner turns it on"
     statement: "In Kialo (education edition) voting is disabled by default and must be enabled by an owner or admin; a vote rates a claim's impact on the claim above it from 0 to 4; admins choose whether all users see all votes, only admins see them, or users see only their own."
     sources: [{key: kialo-edu-voting, url: "https://support.kialo-edu.com/en/hc/about-voting/", verdict: confirmed, checked: "help page of Kialo Edu fetched 2026-12-12, read as quoted extracts; the public kialo.com help page returned 404"}]
   - id: kialo-suggested-claims
+    title: "Kialo Suggester role: claims stay hidden until an admin accepts them"
     statement: "A Kialo participant with the Suggester role cannot create claims directly; a suggested claim is visible only to its writer and to the discussion's owners and admins until accepted; an admin accepts it or comments on it to fix a problem together first; the suggester is notified of either."
     sources: [{key: kialo-edu-suggesting, url: "https://support.kialo-edu.com/hc/suggesting-claims", verdict: confirmed, checked: "help page of Kialo Edu fetched 2026-12-12, read as quoted extracts"}]
   - id: kialo-limits
+    title: "Kialo studies: little room beyond agreeing or disagreeing"
     statement: "Studies cited in Wikipedia's article on Kialo say that its argument structure leaves very little flexibility, that users can do little beyond agreeing or disagreeing with a side, and that because arguments often need moderator approval the moderators' beliefs and values may play a role."
     sources: [{key: wikipedia-kialo, url: "https://en.wikipedia.org/wiki/Kialo", verdict: adjusted, corrected: "stated as what the article reports; the studies themselves were not read", checked: "article fetched 2026-12-12, read as quoted extracts; secondary source"}]
   - id: loomio-reason-outcome
+    title: "Loomio: people give a reason, and the proposer publishes an outcome"
     statement: "Loomio has four proposal templates (sense check, advice, consent, consensus); participants choose a response and can explain it, may change it while the proposal is open, and after closing the proposer publishes an outcome that states the decision or next step."
     sources: [{key: loomio-docs-proposals, url: "https://www.loomio.com/docs/en/user_manual/polls/proposals", verdict: confirmed, checked: "maker's manual fetched 2026-12-12, read as quoted extracts; the individual vote options are on other pages, not read"}]
   - id: loomio-anonymous
+    title: "Loomio anonymous voting hides results until the poll closes"
     statement: "Loomio's anonymous voting stores the record of who voted apart from the votes with no shared identifier, hides results from everyone including administrators until the poll closes, and does not let an anonymous vote be changed or the poll be reopened."
     sources: [{key: loomio-docs-anonymous, url: "https://www.loomio.com/docs/en/user_manual/polls/anonymous_voting", verdict: confirmed, checked: "maker's manual fetched 2026-12-12, read as quoted extracts"}]
   - id: vtaiwan-stages
+    title: "vTaiwan works in four stages and reports decisive government action"
     statement: "vTaiwan describes four successive stages (proposal, opinion, reflection, legislation), uses Pol.is to collect opinion and live-streamed stakeholder dialogues, and reports that 80 percent of more than 28 cases led to decisive government action; in the UberX case the administration pledged to ratify the Pol.is consensus items. The page states no general rule that binds the government."
     sources: [{key: vtaiwan-info, url: "https://info.vtaiwan.tw/", verdict: confirmed, checked: "the project's own page fetched 2026-12-12, read as quoted extracts; self-reported figures"}]
   - id: forgejo-issue-forms
+    title: "Forgejo fills new issues from templates kept in the repository"
     statement: "Forgejo fills a new issue from templates kept on the repository's default branch; a template can be a YAML form with markdown, textarea, input, dropdown and checkbox elements and can assign labels; a repository may have several issue templates."
     sources: [{key: forgejo-docs-templates, url: "https://forgejo.org/docs/latest/user/issue-pull-request-templates/", verdict: confirmed, checked: "documentation page fetched 2026-12-12, read as quoted extracts"}]
 used_in_design:

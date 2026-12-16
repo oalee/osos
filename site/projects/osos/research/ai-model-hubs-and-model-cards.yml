@@ -21,6 +21,7 @@ expert: |
   example of AI as a tutor that OSOS has not planned.
 claims:
   - id: hf-model-card-content
+    title: "A Hugging Face model card says what the model is for, where it fails and how it was trained"
     statement: "The Hugging Face documentation says a model card should describe the model, its intended uses and potential limitations including biases and ethical considerations, the training parameters, the datasets used for training and the evaluation results; it is the README.md file of the model repository."
     sources: [{key: hf-docs-model-cards, url: "https://huggingface.co/docs/hub/model-cards", checked: "full page read 2026-12-11 (the maker's documentation)"}]
   - id: hf-model-card-metadata

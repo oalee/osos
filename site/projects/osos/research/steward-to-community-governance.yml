@@ -47,18 +47,23 @@ limits:
   - "The PEP 8016 page as read does not name the event that caused it; that the former sole decider had stepped down is not stated in what was read."
 claims:
   - id: python-council-restraint
+    title: "Python steering council should use its powers as little as possible"
     statement: "Python's governance (PEP 13) sets up a steering council of five people with broad authority to make decisions about the project; the text says the council should look for ways to use these powers as little as possible and that it is better to seek consensus than to vote. The council cannot modify the PEP or the core team's membership except by the mechanisms the PEP gives."
     sources: [{key: pep-13, url: "https://peps.python.org/pep-0013/", verdict: confirmed, checked: "the PEP fetched 2026-12-12, read as quoted extracts"}]
   - id: python-council-election
+    title: "Python core team elects the council after each release, with no term limits"
     statement: "Under PEP 13 the core team elects a new council after each feature release, each member giving zero to five stars to each candidate in an anonymous vote; there are no term limits; at most two council members may work for any single employer; changes to the document need at least a two-thirds majority in a core-team vote open for two weeks."
     sources: [{key: pep-13, url: "https://peps.python.org/pep-0013/", verdict: confirmed, checked: "the PEP fetched 2026-12-12, read as quoted extracts"}]
   - id: pep-8016-goals
+    title: "PEP 8016 names four goals: boring, simple, comprehensive, light-weight"
     statement: "PEP 8016, the steering council model, states four design goals: boring (mature, previously tested processes), simple (the minimum needed to make it workable), comprehensive, and flexible and light-weight (a minimal document keeps the most room to adjust later). It was accepted by a core-developer vote on 17 December 2018 and is kept for history; PEP 13 is now the governing text."
     sources: [{key: pep-8016, url: "https://peps.python.org/pep-8016/", verdict: confirmed, checked: "the PEP fetched 2026-12-12, read as quoted extracts; the page as read does not say why the PEP was written"}]
   - id: rust-leadership-council
+    title: "Rust replaced its core team with a Leadership Council of team representatives"
     statement: "Rust's RFC 3392 establishes a Leadership Council as the successor of the core team, saying the old arrangement had not scaled and had led to burnout. Each top-level team designates exactly one representative. The council decides by consent (representatives are asked 'do you object?'), must publicly seek feedback from the project before public decisions, should make every effort not to decide in private, must not have representatives disproportionately from one company, and reports on its work at least quarterly."
     sources: [{key: rust-rfc-3392, url: "https://raw.githubusercontent.com/rust-lang/rfcs/master/text/3392-leadership-council.md", verdict: confirmed, checked: "the RFC text fetched 2026-12-12, read as quoted extracts"}]
   - id: apache-way
+    title: "The Apache Way: earned authority, peers, open communication, consensus"
     statement: "The Apache Software Foundation's 'Apache Way' names earned authority (influence from publicly earned merit), a community of peers (individuals take part, not organisations, and votes hold equal weight), open communications, consensus decision making and vendor independence; it holds that a healthy community matters more than good code because strong communities can rectify problems with their code. When consensus is not possible a vote may be held."
     sources: [{key: apache-way, url: "https://www.apache.org/theapacheway/", verdict: confirmed, checked: "the foundation's page fetched 2026-12-12, read as quoted extracts; 'lazy consensus' is not named on this page"}]
 used_in_design:

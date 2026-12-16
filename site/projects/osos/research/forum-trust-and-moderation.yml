@@ -21,9 +21,11 @@ expert: |
   evaluation of their effect was read.
 claims:
   - id: discourse-trust-levels
+    title: "Discourse has five trust levels that rise with reading and activity"
     statement: "Discourse has five trust levels (0 new, 1 basic, 2 member, 3 regular, 4 leader); level 1 is reached by entering 5 topics, reading 30 posts and spending 10 minutes reading; level 3 requires sustained activity over 100 days and can be lost; level 4 is given only by staff."
     sources: [{key: discourse-blog-trust, url: "https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/", checked: "page read 2026-12-11 (the maker's blog, 2018; defaults may have changed since)"}]
   - id: discourse-trust-purpose
+    title: "Discourse trust levels protect new users and give experienced users more rights"
     statement: "Discourse states two purposes for trust levels: sandboxing new users so they and the community are protected while they learn, and granting experienced users more rights over time so they can help moderate."
     sources: [{key: discourse-blog-trust, url: "https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/", checked: "page read 2026-12-11"}]
 used_in_design:

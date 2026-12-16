@@ -20,6 +20,7 @@ expert: |
   person who cannot.
 claims:
   - id: forgejo-self-hosted
+    title: "Forgejo is a self-hosted, lightweight, free forge"
     statement: "Forgejo describes itself as a self-hosted lightweight software forge, easy to install and low in maintenance, with an interface familiar to GitHub users; it commits to remaining free and open-source software, is developed under Codeberg e.V., a non-profit organisation with democratic governance, and names federation as a goal."
     sources: [{key: forgejo-home, url: "https://forgejo.org/", checked: "page read 2026-12-11 (the maker's own description); pull requests, wiki and Actions are not named on this page"}]
   - id: hf-no-fork-prs

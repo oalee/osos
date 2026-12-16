@@ -51,6 +51,7 @@ expert: 'The Turing Way defines a research compendium as the collection of all d
   '
 claims:
 - id: C1
+  title: "A research compendium holds data, code and text in a conventional layout"
   statement: A research compendium is the collection of all digital parts of a research project, including data, code and texts; its files follow a conventional folder
     structure, data, methods and output are kept apart, and the computational environment is specified.
   effect: None stated in what was read.
@@ -62,6 +63,7 @@ claims:
     verdict: confirmed
     checked: full page, 2026-12-12
 - id: C2
+  title: "Reproducible, replicable and robust mean three different things"
   statement: A result is reproducible when the same analysis on the same data gives the same answer, replicable when the same analysis on different data gives
     qualitatively similar answers, and robust when different analyses of the same data answer the question the same way.
   effect: None stated in what was read.
@@ -100,6 +102,7 @@ claims:
     verdict: confirmed
     checked: full page, 2026-12-12
 - id: C5
+  title: "Zenodo files cannot change; a change is a new version with its own DOI"
   statement: In the Zenodo archive the files of a published record cannot be changed; a change of files is a new version with its own DOI, a concept DOI stands for all
     versions, the metadata of every record are public, and access to the files can be restricted.
   effect: None stated in what was read.
@@ -126,6 +129,7 @@ claims:
     verdict: confirmed
     checked: full page, 2026-12-12
 - id: C7
+  title: "Artifact badges keep available, functional and reproduced apart"
   statement: Artifact badges of a computing society keep three things apart; "available" means the artifacts are in a publicly accessible archival repository with a
     DOI or link and a unique identifier, "functional" means documented, consistent, complete and exercisable, "reusable" adds careful documentation and structure;
     a code-hosting site alone is not treated as archival by the conference page read.
@@ -148,6 +152,7 @@ claims:
     verdict: confirmed
     checked: first 100,000 characters of the page, 2026-12-12
 - id: C9
+  title: "The OSF operator will stop supporting projects, a library reports"
   statement: A university library reports that the operator of that platform announced on 11 August 2026 that it will stop supporting projects; no new projects or
     components after 16 November 2026, and all projects read-only after 19 February 2027, with links and DOIs kept.
   effect: None stated in what was read.

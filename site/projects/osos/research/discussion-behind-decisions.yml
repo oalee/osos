@@ -40,59 +40,75 @@ expert: |
   (ai-chat-share-accident). No source read here studies excerpts of AI conversations shown as the provenance of a decision.
 claims:
   - id: ibis-elements
+    title: "IBIS describes a discussion with issues, positions and arguments"
     statement: "IBIS (issue-based information system), invented by Werner Kunz and Horst Rittel in the 1960s, describes a discussion with three elements: issues (questions to be answered), positions (alternative answers) and arguments (for or against a position). Dialogue mapping is a facilitator recording a group's conversation in this notation on a shared display. Compendium and gIBIS are tools for it."
     sources: [{key: wikipedia-ibis, url: "https://en.wikipedia.org/wiki/Issue-based_information_system", verdict: confirmed, checked: "article read 2026-12-11; it states no criticism of IBIS; the 1970 paper by Kunz and Rittel was not read"}]
   - id: compendium-unmaintained
+    title: "Compendium, the open IBIS tool, is no longer maintained"
     statement: "Compendium, the open-source tool for IBIS maps (node types include question, answer, pro, con, decision, note and reference), can still be downloaded but is no longer actively maintained; its last release is version 2.1.3 of January 2014."
     sources: [{key: wikipedia-compendium, url: "https://en.wikipedia.org/wiki/Compendium_(software)", verdict: confirmed, checked: "article read 2026-12-11"}]
   - id: qoc-design-space
+    title: "QOC describes a design space with questions, options and criteria"
     statement: "QOC (questions, options, criteria) describes a design space: key design problems are questions, possible answers are options, criteria are the means to evaluate options, and a link between an option and a criterion is an assessment. It comes from MacLean, Young, Bellotti and Moran, Human-Computer Interaction 6(3), 1991, pages 201 to 250."
     sources:
       - {key: wikipedia-design-rationale, url: "https://en.wikipedia.org/wiki/Design_rationale", verdict: adjusted, corrected: "The article cites a 1996 reprint; the first publication is the 1991 journal article, as the Crossref record shows.", checked: "article read 2026-12-11"}
       - {key: maclean1991qoc, doi: "10.1207/s15327051hci0603&4_2", url: "https://doi.org/10.1207/s15327051hci0603&4_2", verdict: cannot_be_checked, checked: "only the Crossref record was read 2026-12-11 (title, authors, journal, volume, pages); the publisher refused the page, so the paper itself was not read"}
   - id: rationale-capture-cost
+    title: "Capturing design rationale has known ways and known costs"
     statement: "Wikipedia's article on design rationale lists ways to capture it (reconstruction from raw records, record and replay, a by-product of a method, an apprentice that asks questions, automatic generation, a historian that watches) and says that reconstruction can be costly and biased by the person who writes it, and that formal representations take more effort and are more intrusive than informal ones, which in turn are hard for a program to interpret."
     sources: [{key: wikipedia-design-rationale, url: "https://en.wikipedia.org/wiki/Design_rationale", verdict: confirmed, checked: "article read 2026-12-11; it has no section on whether such systems are used in practice"}]
   - id: adr-short-superseded
+    title: "An architecture decision record is short and marked superseded when reversed"
     statement: "An architecture decision record, as Michael Nygard proposed it in 2011, has a title, context, decision, status and consequences, is one or two pages long, and is kept and marked as superseded when the decision is reversed; his reason for small records is that large documents are neither read nor kept up to date."
     sources: [{key: nygard2011adr, url: "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions", verdict: confirmed, checked: "blog post read 2026-12-11 (the proposer's own text, not a study)"}]
   - id: kialo-tree
+    title: "Kialo arranges a debate as a tree of claims rated by impact"
     statement: "Kialo arranges a debate as a tree of claims under a thesis, each claim in a pro or a con column; registered users rate the impact of a claim on its parent and claims are sorted by that rating; a sunburst diagram shows the shape of a large debate. The article cites a preprint that calls its notion of argument structure too simplified to be flexible."
     sources: [{key: wikipedia-kialo, url: "https://en.wikipedia.org/wiki/Kialo", verdict: confirmed, checked: "first 100,000 of 104,552 characters of the article read 2026-12-11; the cited studies were not read"}]
   - id: polis-no-replies
+    title: "Pol.is has no replies and no reasons attached to votes"
     statement: "Pol.is collects short statements and agree, disagree or pass votes, sorts participants into opinion groups and reports statements that all groups agree on and statements that divide them; its own description names no replies or threads."
     sources: [{key: compdemocracy-polis, url: "https://compdemocracy.org/Polis/", verdict: confirmed, checked: "page read 2026-12-11 (the maker's own description)"}]
   - id: wikipedia-edit-summary
+    title: "Wikipedia edit summaries explain each edit in about 500 characters"
     statement: "On Wikipedia an edit summary is a brief explanation of an edit by its author, about 500 characters at most, shown in page histories, watchlists and above the difference view; the guidance is that all edits should be explained because the reason cannot always be read from the difference, and that a longer explanation goes on the talk page with 'see talk' in the summary."
     sources: [{key: wikipedia-help-edit-summary, url: "https://en.wikipedia.org/wiki/Help:Edit_summary", verdict: confirmed, checked: "help page read 2026-12-11"}]
   - id: wikipedia-talk-pages
+    title: "Wikipedia talk pages: hand-indented replies, signed, then archived"
     statement: "A Wikipedia talk page is where editors discuss improvements to a page; replies are indented by hand with colons and signed with four tildes, and old discussions are archived to keep the page at a manageable size. The Wikimedia Foundation's 2019 consultation page calls counting colons and typing tildes 'headaches for everyone'."
     sources:
       - {key: wikipedia-help-talk-pages, url: "https://en.wikipedia.org/wiki/Help:Talk_pages", verdict: confirmed, checked: "first 100,000 of 110,658 characters read 2026-12-11; the page does not say how hard talk pages are for newcomers"}
       - {key: mediawiki-talk-consultation-2019, url: "https://www.mediawiki.org/wiki/Talk_pages_consultation_2019", verdict: adjusted, corrected: "The page supports only the quoted words about colons and tildes; it lists the question about newcomers as asked and gives no findings on it.", checked: "page read 2026-12-11; it does not state the final decision"}
   - id: forge-linking
+    title: "GitHub and Forgejo link a pull request to the issue it fixes"
     statement: "On GitHub a keyword such as 'fixes' before an issue number in a pull request or commit message links the two; the issue closes when the pull request is merged and the link shows in the issue's sidebar. On Forgejo a reference to an issue, pull request or commit hash becomes a link, the referenced item gets a notice, and the same closing keywords work."
     sources:
       - {key: github-docs-linking, url: "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue", verdict: confirmed, checked: "page read 2026-12-11 (the maker's manual)"}
       - {key: forgejo-docs-linked-references, url: "https://forgejo.org/docs/latest/user/linked-references/", verdict: confirmed, checked: "page read 2026-12-11 (the maker's manual)"}
   - id: loomio-thread-milestones
+    title: "Loomio keeps comments, polls and decisions in one thread with milestones"
     statement: "A Loomio discussion keeps comments, replies, polls and proposals on one topic in one place; as people comment and vote the thread builds a record of milestones a reader can jump to, and a proposal is raised to record the decision."
     sources: [{key: loomio-docs-discussions, url: "https://www.loomio.com/docs/en/user_manual/discussions", verdict: confirmed, checked: "page read 2026-12-11 (the maker's manual); pinning and a summary at the top are not described there"}]
   - id: decidim-answer
+    title: "Decidim answers a proposal with a state and an optional explanation"
     statement: "In Decidim an administrator answers a proposal with a state (by default not answered, evaluating, accepted or rejected) and an optional explanation of why; the answer is public once published, and an answered proposal can no longer be edited."
     sources:
       - {key: decidim-docs-answers, url: "https://docs.decidim.org/en/develop/admin/components/proposals/answers.html", verdict: confirmed, checked: "page read 2026-12-11 (administrator manual); it does not say whether the proposal's author is told"}
       - {key: decidim-docs-proposals, url: "https://docs.decidim.org/en/develop/admin/components/proposals.html", verdict: confirmed, checked: "page read 2026-12-11 (administrator manual); version history is not described on this page"}
   - id: wikum-summary-tree
+    title: "Wikum summarises a long discussion as a tree of summaries"
     statement: "Wikum (Zhang, Verou and Karger, 2017) lets editors summarise a long threaded discussion bit by bit into a tree of summaries that opens down to the original comments. In its lab studies 20 people summarised faster in Wikum than in a shared document; among 13 readers, those with summaries (in Wikum or in a document) recalled more than those with the raw discussion, most of whom ran out of time before reading half of it, but no difference was statistically significant. Some readers disliked clicking to open a summary and wanted to see how much lay ahead; some found the tree drawing overwhelming, and the authors say it may be less needed for readers than for editors."
     sources: [{key: zhang2017wikum, doi: "10.1145/2998181.2998235", url: "https://homes.cs.washington.edu/~axz/papers/wikum.pdf", verdict: confirmed, checked: "pages 1 to 14 of the authors' PDF read as text 2026-12-11 (abstract, study design, results); a small lab study on three discussions"}]
   - id: tilda-structured-summaries
+    title: "Group-chat users prefer structured summaries to picked messages or free text"
     statement: "In interviews with 15 group-chat users (Zhang and Cranshaw, 2018), people disliked summaries made only of picked-out messages because they lacked context, and summaries written as free text because they were hard to skim; they found marks of what kind of act a message is (such as a question or a decision) helpful, and wanted to open a summary into more detail. In a lab study, people who followed links from a summary to the original discussion had an easier time; accuracy and time did not differ significantly."
     sources: [{key: zhang2018tilda, doi: "10.1145/3274465", url: "https://homes.cs.washington.edu/~axz/tilda.html", verdict: confirmed, checked: "the authors' project page with abstract and talk text read 2026-12-11; the paper itself was not read; Crossref confirms title, authors and venue"}]
   - id: contextual-integrity
+    title: "Contextual integrity: privacy depends on the context of an information flow"
     statement: "Contextual integrity is Helen Nissenbaum's theory of privacy: whether a flow of information is appropriate depends on its context, described by five parameters: the data subject, the sender, the recipient, the type of information and the transmission principle."
     sources: [{key: wikipedia-contextual-integrity, url: "https://en.wikipedia.org/wiki/Contextual_integrity", verdict: confirmed, checked: "article read 2026-12-11; the book (Privacy in Context, 2010) was not read"}]
   - id: ai-chat-share-accident
+    title: "OpenAI removed a chat-sharing option after chats appeared in web search"
     statement: "In 2025 OpenAI removed an opt-in tick, 'make this chat discoverable', that let a shared ChatGPT conversation appear in web search; its security chief said the feature 'introduced too many opportunities for folks to accidentally share things they didn't intend to'."
     sources: [{key: engadget2025chatgpt, url: "https://www.engadget.com/ai/openai-is-removing-chatgpt-conversations-from-google-194735704.html", verdict: confirmed, checked: "news article of 2025-08-01 read 2026-12-11; a press report quoting the company, not a study"}]
 used_in_design:

@@ -59,6 +59,7 @@ claims:
     verdict: confirmed
     checked: abstract on arXiv, 2026-12-12
 - id: C2
+  title: "On a large hub, the dataset card is the repository README"
   statement: On a large public hub the dataset card is the README file of the dataset's repository, shown as its main page; it carries licence, language and size as
     structured fields and is the place to state potential biases and how the data should be used.
   effect: None stated in what was read.
@@ -92,6 +93,7 @@ claims:
     verdict: confirmed
     checked: sections 3.2.4 to 3.2.5 and the passages on de-identification in the full text, 2026-12-12
 - id: C5
+  title: "An exact quote can identify its writer; de-identifying is not full anonymising"
   statement: An exact quote can make its writer identifiable through a string search, and current techniques can only de-identify data, not perfectly anonymise them;
     transformed quotes or composites are named as ways to lower the risk.
   effect: None stated in what was read.
@@ -103,6 +105,7 @@ claims:
     verdict: confirmed
     checked: the passages on informed consent at the dissemination stage (with footnote 11) and on de-identification in the full text, 2026-12-12
 - id: C6
+  title: "One platform restricts passing on its content to third parties"
   statement: The platform's developer policy restricts redistribution of its content to third parties to post and user identifiers, caps identifiers at 1,500,000 per
     recipient in 30 days without written permission, and lets academic researchers share identifiers for non-commercial research only.
   effect: None stated in what was read.
@@ -115,6 +118,7 @@ claims:
     verdict: confirmed
     checked: the section Content redistribution, 2026-12-12
 - id: C7
+  title: "In one health-records service researchers see only checked, aggregated outputs"
   statement: In one running service for health records, researchers write analysis code away from the data, the service runs it, and researchers see only aggregated
     outputs; outputs leave after output checkers review them.
   effect: None stated in what was read.

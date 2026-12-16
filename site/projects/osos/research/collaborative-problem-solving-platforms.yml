@@ -22,9 +22,11 @@ expert: |
   (zooniverse-tasks). Both are secondary accounts; no study of why they worked was read.
 claims:
   - id: polymath-open-comments
+    title: "Polymath solved a maths problem in open blog comments in seven weeks"
     statement: "The Polymath Project was started by Timothy Gowers on his blog in January 2009; contributors posted partial ideas in blog comments; after seven weeks Gowers announced that the first problem, a combinatorial proof of the density Hales-Jewett theorem, was probably solved; more than 40 people contributed and the papers appeared under the pseudonym D. H. J. Polymath."
     sources: [{key: wikipedia-polymath, url: "https://en.wikipedia.org/wiki/Polymath_Project", checked: "page read 2026-12-11; secondary source, Gowers's posts were not read"}]
   - id: zooniverse-tasks
+    title: "Zooniverse lets millions of volunteers do research tasks"
     statement: "Zooniverse is a citizen-science platform whose projects need volunteers to complete research tasks such as answering questions about an image; it had over 2.7 million registered volunteers by March 2025; anyone can create a project with workflows, tutorials, a field guide and a talk forum; its data supported more than 450 peer-reviewed publications."
     sources: [{key: wikipedia-zooniverse, url: "https://en.wikipedia.org/wiki/Zooniverse", checked: "first 100,000 of 132,442 characters read 2026-12-11; secondary source"}]
 used_in_design:

@@ -21,15 +21,19 @@ expert: |
   is a CC0, multilingual base of items (Q ids) with property and value statements that can cite sources (wikidata-model).
 claims:
   - id: khan-video-practice
+    title: "Khan Academy pairs short videos with interactive practice"
     statement: "Khan Academy lessons are typically short instructional videos paired with interactive practice; the platform tracks progress and teachers can follow their students; the organisation is a nonprofit and its materials are free."
     sources: [{key: wikipedia-khan-academy, url: "https://en.wikipedia.org/wiki/Khan_Academy", checked: "page read 2026-12-11; secondary source. Khan Academy's own help page on mastery levels refused the fetch (HTTP 403) and was not read"}]
   - id: mastery-learning-evidence
+    title: "Mastery learning: reach a set level before moving on; studies found gains"
     statement: "Mastery learning was first formally proposed by Benjamin Bloom in 1968; students must reach a set level (for example 80 to 90 per cent on a test) before moving on; Kulik and colleagues (1990) reviewed 108 studies and found positive effects, strongest for weaker students, while the largest effects essentially disappeared when standardised tests were used."
     sources: [{key: wikipedia-mastery-learning, url: "https://en.wikipedia.org/wiki/Mastery_learning", checked: "page read 2026-12-11; secondary source, the review itself was not read"}]
   - id: wikipedia-verifiability
+    title: "Wikipedia: the editor who adds material must show it is verifiable"
     statement: "Wikipedia's verifiability policy says the burden to demonstrate verifiability lies with the editor who adds or restores material, and is met by an inline citation to a reliable source that directly supports it."
     sources: [{key: wikipedia-policy-verifiability, url: "https://en.wikipedia.org/wiki/Wikipedia:Verifiability", checked: "first 100,000 of 104,617 characters read 2026-12-11 (primary: the policy itself)"}]
   - id: wikidata-model
+    title: "Wikidata is a free knowledge base of items, properties and sourced statements"
     statement: "Wikidata is a free, collaborative, multilingual knowledge base of structured data under CC0; each item has an id starting with Q, each statement pairs a property with a value and can cite its sources; people and bots edit it."
     sources: [{key: wikidata-introduction, url: "https://www.wikidata.org/wiki/Wikidata:Introduction", checked: "page read 2026-12-11 (primary: the project's own introduction)"}]
 used_in_design:

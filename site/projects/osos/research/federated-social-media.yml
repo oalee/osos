@@ -20,6 +20,7 @@ expert: |
   solutions and common ground: Mastodon ranks nothing.
 claims:
   - id: mastodon-federation
+    title: "Mastodon is federated through the open protocol ActivityPub"
     statement: "Mastodon is federated: instead of one central service there are many, and it implements federation with ActivityPub, a standardised open protocol, so other software that implements the protocol can communicate with it."
     sources: [{key: mastodon-docs, url: "https://docs.joinmastodon.org/", checked: "page read 2026-12-11 (the maker's documentation)"}]
   - id: mastodon-server-rules

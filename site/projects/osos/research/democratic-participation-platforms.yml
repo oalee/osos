@@ -24,21 +24,27 @@ expert: |
   clusters participants and reports statements that find agreement across clusters; it is AGPL-3 software (polis-mechanics).
 claims:
   - id: decidim-spaces-components
+    title: "Decidim: processes are spaces made of proposals, meetings, surveys and budgets"
     statement: "Decidim's documentation describes participatory processes and initiatives as spaces, and proposals, meetings, surveys and participatory budgets as parts of them, with statistics on meetings, proposals, votes and results per process."
     sources: [{key: decidim-docs-general, url: "https://docs.decidim.org/en/develop/features/general-features", checked: "page read 2026-12-11; debates and traceability are not named on this page"}]
   - id: decidim-accountability
+    title: "Decidim accountability shows how far a project is carried out"
     statement: "Decidim's accountability component lets participants see the status of a project's implementation: results carry a completion percentage, milestones and a history of changes, and can be linked to proposals, meetings or budget projects."
     sources: [{key: decidim-docs-accountability, url: "https://docs.decidim.org/en/develop/admin/components/accountability.html", checked: "page read 2026-12-11 (administrator manual)"}]
   - id: decidim-authorizations
+    title: "Decidim authorization: only verified people get a participation right"
     statement: "In Decidim an authorization grants a participation right, such as voting on proposals in one process, only to participants who passed a verification; the three default methods are identity documents, a code by postal letter and the organisation's census, and administrators can revoke verifications that are out of date."
     sources: [{key: decidim-docs-authorizations, url: "https://docs.decidim.org/en/develop/admin/participants/authorizations.html", checked: "page read 2026-12-11 (administrator manual)"}]
   - id: loomio-decision-types
+    title: "Loomio has four proposal types and six poll types"
     statement: "Loomio offers four proposal types (sense check, advice, consent, consensus) and six poll types (choose, score, allocate, rank, time poll, STV election); people can give a reason with a vote and change it while the poll is open."
     sources: [{key: loomio-docs-decisions, url: "https://www.loomio.com/docs/en/user_manual/polls/intro_to_decisions", checked: "page read 2026-12-11 (the maker's manual)"}]
   - id: loomio-closing-outcome
+    title: "Loomio polls close on time and show an outcome above the results"
     statement: "A Loomio poll closes automatically at its closing time, non-voters are reminded 24 hours before by default, and an outcome that states what was decided and what happens next is shown above the results."
     sources: [{key: loomio-docs-decisions, url: "https://www.loomio.com/docs/en/user_manual/polls/intro_to_decisions", checked: "page read 2026-12-11 (the maker's manual)"}]
   - id: polis-mechanics
+    title: "Pol.is: participants vote on short statements and an algorithm finds clusters"
     statement: "In Pol.is participants submit short statements (under 140 characters), are shown others' statements semi-randomly and answer agree, disagree or pass; an algorithm sorts participants into clusters and finds statements with agreement across clusters; real-time reports and a data export exist; the software is under the AGPL-3 licence."
     sources: [{key: compdemocracy-polis, url: "https://compdemocracy.org/Polis/", checked: "page read 2026-12-11 (the maker's own description); threaded replies are not described there"}]
 used_in_design:
