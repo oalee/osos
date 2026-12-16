@@ -7,7 +7,9 @@ AI draft, not reviewed by a person. Called by tools/learn_pages.py:
 Every word the reader sees is in `words` of the data file (en and fa). The code has none. The block is replaced on every build (idempotent).
 The labels become buttons in shell/learn.js (H4); without JavaScript they are plain text.
 """
-import html, json, os, re
+import html, json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "site", "learn", "history-of-science.yml")
@@ -44,6 +46,9 @@ def check():
     if not os.path.exists(DATA):
         return ["history: %s is missing" % DATA]
     d = load()
+    import people_of_science
+    pids = people_of_science.ids()
+    errs.extend(people_of_science.check())      # P1: the profiles file is validated here, so learn_pages.py --check covers it
     words = d.get("words") or {}
     for k in (words.get("en") or {}):
         if k == "fa_quote":
@@ -94,8 +99,11 @@ def check():
             if not wiki_exists(w):
                 errs.append("history: step %s: wiki page %r does not exist in site/wiki/" % (sid, w))
         pe = s.get("person")
-        if pe is not None and not os.path.exists(os.path.join(ROOT, "site", "people", "%s.yml" % pe)):
-            errs.append("history: step %s: person %r has no file in site/people/" % (sid, pe))
+        if pe is not None and pe not in pids:
+            errs.append("history: step %s: person %r has no profile in site/people-of-science.yml" % (sid, pe))
+        for pe in s.get("people_also") or []:
+            if pe not in pids:
+                errs.append("history: step %s: people_also %r has no profile in site/people-of-science.yml" % (sid, pe))
         q = s.get("quote")
         if q:
             for lg in ("en", "fa"):
