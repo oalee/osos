@@ -15,7 +15,8 @@ import { People, Profile } from "./Profile";
 import { Outline } from "./Outline";
 import { Preview } from "./Preview";
 import { ProposalBody, ProposalFacts } from "./Proposal";
-import { GraphView, Workspace, isFa } from "./Workspace";
+import { GraphView, Workspace, isFa, useW } from "./Workspace";
+import { Rich, TagChips } from "./Rich";
 
 
 
@@ -220,6 +221,7 @@ function Record({ g, via, wide, inv, n, ver, ws }: Ctx & { n: N }) {
   const who = n.by ? g.by.get(n.by) : null;
   const vision = n.vision ? g.by.get(n.vision) : null;
   const k = g.kind.get(n.kind);
+  const W = useW(g), rich = (t: string) => <Rich g={g} text={t} via={via} here={n.id} none={W("unresolved", "No note has this name")} />;
   const found = useTalk(n.id);           // the discussion behind this record, when the public record holds one
   const around: Around = { title: (id) => g.by.get(id)?.title, sentence: (id) => g.by.get(id)?.sentence, to: (id) => (g.by.has(id) ? toRec(g.by.get(id)!, via, n.id) : undefined), page: n.url, git: g.git?.base };
   const writable = n.kind !== "area";
@@ -229,9 +231,9 @@ function Record({ g, via, wide, inv, n, ver, ws }: Ctx & { n: N }) {
     <div class="detail">
       {writable && <YourTurn g={g} n={n} />}
       {q && <section><h2>{n.title} asks you</h2><p>{q}</p></section>}
-      {(n.why?.length ?? 0) > 0 && <section><h2>The reason given</h2>{n.why!.map((w) => <p class="quote">{w}</p>)}</section>}
+      {(n.why?.length ?? 0) > 0 && <section><h2>The reason given</h2>{n.why!.map((w) => <p class="quote">{rich(w)}</p>)}</section>}
       {(n.steps?.length ?? 0) > 0 && <section><h2>Step by step</h2><ol class="steps">{n.steps!.map((st) => <li class={"w-" + (st.works ?? "untested")}><b>{st.does}</b>{st.sees && <span>Sees: {st.sees}</span>}{st.breaks && <span class="brk">Stops here: {st.breaks}</span>}<em>{WORKS[st.works ?? ""] ?? st.works}</em></li>)}</ol></section>}
-      {n.note && <section><h2>Where it stands today</h2><p>{n.note}</p></section>}
+      {n.note && <section><h2>Where it stands today</h2><p>{rich(n.note)}</p></section>}
       {n.accept && <section><h2>Done when</h2><p>{n.accept}</p></section>}
       {(n.made_from?.length ?? 0) > 0 && <section><h2>Made from</h2><p>{n.made_from!.join(" · ")}</p></section>}
       <Knowledge g={g} n={n.content ? g.by.get(n.content) ?? n : n} via={via} ver={ver} />
@@ -253,7 +255,9 @@ function Record({ g, via, wide, inv, n, ver, ws }: Ctx & { n: N }) {
           <div class="pic"><div class="hub">
             <p class="kind"><Mark g={g} kind={n.kind} />{k?.label}{n.group ? " · " + n.group : ""}{n.contested && <span class="contested">{String(g.challenge_words?.contested ?? "Contested")}</span>}</p>
             <h1>{n.title}</h1>
-            {n.sentence && <p class="lead">{n.sentence}</p>}
+            {n.sentence && <p class="lead">{rich(n.sentence)}</p>}
+            <TagChips n={n} label={W("tags", "Tags")} hrefOf={(t) => href("/graph", { q: "#" + t })} />
+            {n.body && n.body.split(/\n{2,}/).map((t) => <p class="nbody">{rich(t)}</p>)}
             {vision && <p class="vis"><b>{vision.title}.</b> {vision.sentence}</p>}
             {lens && <TopicHead g={g} n={n} lens={lens} via={via} />}
             <PersonLine g={g} n={n} who={who} via={via} />

@@ -5,6 +5,7 @@
 # on an idea with no sentence, a sentence that is too long, or no area. AI drafts of plain words, not reviewed by a person.
 # T1 of docs/BUILD-SPEC-2026-12-12.md (an AI draft of the author's meaning, by: ai, for the author to correct): `infrastructures` are ids in site/map/infrastructures.yml
 # (part-of), `came_from` the ideas that led to this one (led-to), `outside_platform: true` an idea that is no part of any infrastructure.
+# `tags` (optional, a list of short words) show as chips on the note and are searched; `body` (optional) is note text in which [[I-003]] or [[a title]] becomes a link to that record (R11, R12; AI draft tags).
 # They live here because tools/idea_map.py allows part-of and led-to only for other kinds.
 hidden: [Q-022]             # kept off every public page: it states the fear that the thesis reads as an attack on a political camp (plan 6A3)
 states:                      # status in the graph -> one word on the page
@@ -15,13 +16,13 @@ states:                      # status in the graph -> one word on the page
   answered: Answered
   resolved: Done
 ideas:
-  I-001: {title: "AI assistants can read OSOS", sentence: "A public, read-only server that AI assistants can connect to.", infrastructures: [ai, software]}
-  I-002: {title: "A visible history for every page and record", sentence: "Every page and every record has a visible, selectable history.", infrastructures: [software], came_from: [I-048]}
-  I-003: {title: "Many people state positions and find agreement", sentence: "A way for many people to state positions and find agreement, like pol.is.", infrastructures: [democratic, forum], came_from: [I-048]}
-  I-005: {title: "Verification before anything is called reviewed", sentence: "People and experts check AI-made content against sources before anything is marked reviewed.", infrastructures: [ai, collaborative-problem-solving]}
+  I-001: {title: "AI assistants can read OSOS", sentence: "A public, read-only server that AI assistants can connect to.", infrastructures: [ai, software], tags: [ai, access]}
+  I-002: {title: "A visible history for every page and record", sentence: "Every page and every record has a visible, selectable history.", infrastructures: [software], came_from: [I-048], tags: [history, versions]}
+  I-003: {title: "Many people state positions and find agreement", sentence: "A way for many people to state positions and find agreement, like pol.is.", infrastructures: [democratic, forum], came_from: [I-048], tags: [deliberation, consensus]}
+  I-005: {title: "Verification before anything is called reviewed", sentence: "People and experts check AI-made content against sources before anything is marked reviewed.", infrastructures: [ai, collaborative-problem-solving], tags: [verification, review]}
   I-007: {title: "Deliberative digital democracy as research", sentence: "Research how to run real deliberation online, and build it.", infrastructures: [democratic]}
   I-010: {title: "A map of how ideas connect", area: platform, infrastructures: [software]}
-  I-012: {title: "A discussion under every problem, idea and question", sentence: "Each one gets its own discussion where people state positions and find common ground.", infrastructures: [forum, democratic], came_from: [I-048]}
+  I-012: {title: "A discussion under every problem, idea and question", sentence: "Each one gets its own discussion where people state positions and find common ground.", infrastructures: [forum, democratic], came_from: [I-048], tags: [discussion, deliberation]}
   I-013: {title: "Anyone can write a proposal", sentence: "A simple form of plain questions turns anyone's idea into a proper, open proposal.", area: digital-democracy, infrastructures: [collaborative-problem-solving]}
   I-014: {title: "Watch ideas change over time", sentence: "Step through earlier versions of the map and see what was added, changed or retired.", infrastructures: [software]}
   I-016: {title: "Fill the wiki with scientific knowledge", sentence: "Bring in Wikipedia's science articles, with plain versions and learning material on top.", area: education, infrastructures: [educational]}
@@ -33,7 +34,7 @@ ideas:
   # 2023: from the author's repository os-digital-democracy-iran (project digital-democracy-iran-2023); recorded 2026-12-11
   I-046: {title: "Charters written in the open", sentence: "A charter is written like open-source software: everyone sees each revision and who worked on it.", area: digital-democracy, infrastructures: [democratic]}
   I-047: {title: "Public questions, answered in one place", sentence: "Questions and reasoned criticism that people post in public are collected and answered in one open place.", area: digital-democracy, infrastructures: [forum]}
-  I-048: {title: "A wiki joined with Git, questions and discussions", sentence: "An open writing platform, like a wiki joined with Git, where each text has questions and discussions.", area: platform, infrastructures: [software, forum]}
+  I-048: {title: "A wiki joined with Git, questions and discussions", sentence: "An open writing platform, like a wiki joined with Git, where each text has questions and discussions.", area: platform, infrastructures: [software, forum], tags: [writing, git]}
   I-049: {title: "Every text at rising levels, down to children", sentence: "Each article comes at rising levels of difficulty, so that anyone, children included, can understand it.", area: education, infrastructures: [educational]}
   I-050: {title: "Trial zones for new technology", sentence: "A city tests a new technology for one year under relaxed rules; the law changes only after the effects are known.", area: digital-democracy, outside_platform: true}
   I-051: {title: "The community decides, not one steward", sentence: "Move decisions on OSOS from one steward to the people who take part, in steps, by an open proposal.", area: digital-democracy, infrastructures: [democratic]}

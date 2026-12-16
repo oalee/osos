@@ -422,7 +422,16 @@ workspace:
     - {id: knowledge, title: "Knowledge", title_fa: "دانش", type: tree, kinds: [topic, research], link: branch, lens: knowledge}
   graph:
     kinds: [project, idea, problem, proposal]      # the first picture: a few dozen things, not everything
-    color: kind                                    # area | kind
+    color: area                                    # area (the five categories of site/map/areas.yml) | kind
+    # One colour per category, keyed by the id in areas.yml. Checked 2026-12-16 with the dataviz validator (validate_palette.py --pairs all): light passes every
+    # check (colour-blind separation worst 8.8, normal vision worst 18.3); dark passes all but the lightness band for the amber (0.77, limit 0.70), kept
+    # because amber against orange needs it. Colour is never the only signal: every category has its name in the legend, the filter, the card and the list.
+    category_colors:
+      education: {light: "#2a6fdb", dark: "#3b82f0"}
+      science: {light: "#f0a000", dark: "#f0a000"}
+      platform: {light: "#00a07a", dark: "#00a07a"}
+      digital-democracy: {light: "#b8409a", dark: "#c850aa"}
+      computational-propaganda: {light: "#e0502a", dark: "#e8603a"}
     hidden_links: [by]                             # who raised a record is said on the record, never drawn as a line
     local_limit: 60                                # the most nodes the local graph draws at two steps
   words_fa:
@@ -457,4 +466,11 @@ workspace:
     as_list: "همین به صورت فهرست"
     open_graph: "باز کردن در نمای گراف"
     none: "هنوز پیوندی ندارد"
+    category: "دسته"
+    categories: "دسته‌ها"
+    all_categories: "همه دسته‌ها"
+    no_category: "بدون دسته"
+    tags: "برچسب‌ها"
+    unresolved: "یادداشتی با این نام نیست"
+    tag_search: "جستجوی برچسب"
 

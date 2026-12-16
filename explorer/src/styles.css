@@ -884,3 +884,24 @@ span.otog { cursor: default; }
 .pgroup h3 a { color: var(--accent); }
 .pgroup h3 { text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.8rem; }
 @media (max-width: 700px) { .profile .phead .addto { margin-left: 0; } }
+
+/* ---- R11 and R12: category filter, tags, [[links]] ---- */
+.catf { margin: 0.4rem 0 0.6rem; }
+.catl { display: block; margin: 0 0 0.25rem; font-size: 0.78rem; font-weight: 650; color: var(--muted); }
+.catb { display: flex; flex-direction: column; gap: 2px; }
+.catb button { display: flex; align-items: center; gap: 0.5rem; min-height: 36px; padding: 0.2rem 0.5rem; text-align: start; font: inherit; font-size: 0.88rem; color: var(--text); background: transparent; border: 1.5px solid transparent; border-radius: 8px; cursor: pointer; }
+.catb button:hover { background: var(--accent-soft); }
+.catb button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 650; }
+.catb button span { flex: 1; min-width: 0; }
+.catb button b { font-weight: 500; font-size: 0.78rem; color: var(--muted); }
+.catb .dot, .legend .dot, .ntree .dot { margin: 0; align-self: center; top: 0; display: inline-block; flex: none; width: 0.8rem; height: 0.8rem; border-radius: 50%; margin-inline-end: 0.2rem; }
+.ntree a .dot { margin-inline-end: 0.45rem; }
+.gside .catb { flex-direction: column; }
+@media (max-width: 899px) { .catb button { min-height: 44px; } }
+.tagrow { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; padding: 0; margin: 0.5rem 0 0; }
+.tagchip { display: inline-flex; align-items: center; min-height: 32px; padding: 0.1rem 0.7rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); font-size: 0.85rem; text-decoration: none; }
+.tagchip:hover, .tagchip:focus-visible { background: var(--accent-soft); border-color: var(--accent); }
+@media (max-width: 899px) { .tagchip { min-height: 44px; } }
+.nbody { margin: 0.7rem 0 0; }
+a.wl { color: var(--accent); text-decoration: underline; text-decoration-style: solid; text-underline-offset: 2px; }
+.wl-no { text-decoration: underline dotted; text-decoration-color: var(--muted); text-underline-offset: 3px; cursor: help; }

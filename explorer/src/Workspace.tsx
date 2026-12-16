@@ -6,6 +6,7 @@ import type { G, N } from "./common";
 import { ForceGraph } from "./ForceGraph";
 import type { FLink, FNode, FSettings } from "./ForceGraph";
 import { useDark } from "./theme";
+import { textMatch } from "./Rich";
 
 // The workspace (docs/DESIGN-2026-12-12-WORKSPACE.md, D-041): a record is a note between a navigator and its local graph with its links, the
 // way Obsidian shows a note. Wide screens show three panes; a phone shows one at a time, the note first. The graph view is the whole graph with
@@ -13,12 +14,12 @@ import { useDark } from "./theme";
 // `workspace:` in site/map/views.yml; kinds, link words and colours of kinds come from the graph file.
 export interface WsCfg {
   navigator?: { id: string; title: string; title_fa?: string; type: "groups" | "linked" | "tree"; parents?: string; field?: string; where?: string; kinds?: string[]; link?: string; lens?: string }[];
-  graph?: { kinds?: string[]; color?: string; hidden_links?: string[]; local_limit?: number };
+  graph?: { kinds?: string[]; color?: string; hidden_links?: string[]; local_limit?: number; category_colors?: Record<string, { light: string; dark: string }> };
   words_fa?: Record<string, string>;
 }
 const cfgOf = (g: G): WsCfg => (g as unknown as { workspace?: WsCfg }).workspace ?? {};
 export const isFa = () => new URLSearchParams(location.search).get("lang") === "fa";
-const useW = (g: G) => { const fa = isFa(), w = cfgOf(g).words_fa ?? {}; return (k: string, d: string) => (fa ? w[k] ?? d : d); };
+export const useW = (g: G) => { const fa = isFa(), w = cfgOf(g).words_fa ?? {}; return (k: string, d: string) => (fa ? w[k] ?? d : d); };
 const to = (n: N) => toRec(n, [], "");
 const openRec = (g: G) => (id: string, tab: boolean) => { const n = g.by.get(id); if (!n) return; const h = to(n); if (tab) window.open(location.pathname + location.search + h, "_blank", "noopener"); else location.hash = h.slice(1); };
 
@@ -47,23 +48,24 @@ export function linksOf(g: G, n: N): Lk[] {
   return out.sort((a, b) => (g.relOrder.get(a.type) ?? 99) - (g.relOrder.get(b.type) ?? 99) || a.n.title.localeCompare(b.n.title));
 }
 
-// ---- colours. A kind has its own hue in the data. Areas take the eight steps of one fixed list in the order the data lists them, so an area keeps its colour
-// under every filter. Eight colours cannot all be told apart by everyone: the legend lights up one group at a time, every node has its words, and the list says the same. ----
-const AREA_LIGHT = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"];
-const AREA_DARK = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"];
+// ---- colours. A kind has its own hue in the data. A category (an area of site/map/areas.yml) has its colour in `workspace.graph.category_colors`, chosen and checked for
+// colour-blind readers; it keeps its colour under every filter. Colour is never alone: the legend, the filter, the card and the lists all carry the category's name. ----
 const NONE_LIGHT = "#8a93a3", NONE_DARK = "#737c8c";
 const kindColor = (g: G, kind: string, dark: boolean) => "hsl(" + (g.kind.get(kind)?.hue ?? 210) + " " + (dark ? "45% 58%" : "48% 40%") + ")";
 function useColors(g: G) {
   const dark = useDark();
   return useMemo(() => {
     const areas = g.nodes.filter((n) => n.kind === "area").map((n) => slugOf(n.id));          // "area" is the field every record carries, not a record's name
-    const area = (a?: string) => { const i = a ? areas.indexOf(a) : -1; return i < 0 || i >= AREA_LIGHT.length ? (dark ? NONE_DARK : NONE_LIGHT) : (dark ? AREA_DARK : AREA_LIGHT)[i]; };
+    const pal = cfgOf(g).graph?.category_colors ?? {};     // one colour per category, from site/map/views.yml (validated there)
+    const area = (a?: string) => { const c = a ? pal[a] : undefined; return c ? (dark ? c.dark : c.light) : dark ? NONE_DARK : NONE_LIGHT; };
     return { areas, area, kind: (k: string) => kindColor(g, k, dark) };
   }, [g, dark]);
 }
+// the category of a record: its area, or itself when it is the area
+const catOf = (n: N): string | undefined => (n.kind === "area" ? slugOf(n.id) : n.area);
 const useDegree = (g: G) => useMemo(() => { const d = new Map<string, number>(); for (const [a, , b] of g.edges) { d.set(a, (d.get(a) ?? 0) + 1); d.set(b, (d.get(b) ?? 0) + 1); } return d; }, [g]);
 const fnode = (g: G, n: N, color: string, deg: number, centre = false): FNode =>
-  ({ id: n.id, label: n.title, color, mark: g.kind.get(n.kind)?.mark, deg, centre, sub: (g.kind.get(n.kind)?.label ?? n.kind) + (n.stage ? " · " + (g.stage.get(n.stage) ?? n.stage) : ""), text: n.sentence });
+  ({ id: n.id, label: n.title, color, mark: g.kind.get(n.kind)?.mark, deg, centre, sub: (g.kind.get(n.kind)?.label ?? n.kind) + (n.stage ? " · " + (g.stage.get(n.stage) ?? n.stage) : "") + (catOf(n) && g.by.get("area/" + catOf(n)) ? " · " + g.by.get("area/" + catOf(n))!.title : ""), text: n.sentence });
 function edgesAmong(g: G, ids: Set<string>, alias: Map<string, string> = new Map()): FLink[] {
   const hidden = new Set(cfgOf(g).graph?.hidden_links ?? []), seen = new Set<string>(), out: FLink[] = [];
   for (const [a0, t, b0] of g.edges) {
@@ -89,10 +91,12 @@ function LocalGraph({ g, n, depth, setDepth }: { g: G; n: N; depth: number; setD
       if (isHub(g, m.kind)) continue;
       for (const x of linksOf(g, m)) { if (ids.has(x.n.id) || alias.has(x.n.id)) continue; if (ids.size >= limit) { left++; continue; } ids.add(x.n.id); }
     }
-    return { nodes: [...ids].map((id) => fnode(g, g.by.get(id)!, col.kind(g.by.get(id)!.kind), deg.get(id) ?? 0, id === n.id)), links: edgesAmong(g, ids, alias), left };
+    const paint = (m: N) => (cfgOf(g).graph?.color === "kind" ? col.kind(m.kind) : col.area(catOf(m)));
+    return { nodes: [...ids].map((id) => fnode(g, g.by.get(id)!, paint(g.by.get(id)!), deg.get(id) ?? 0, id === n.id)), links: edgesAmong(g, ids, alias), left };
   }, [g, n, depth, col]);
   const settings = useMemo<FSettings>(() => ({ repel: nodes.length > 30 ? 380 : 520, dist: nodes.length > 30 ? 80 : 95, fade: 0 }), [nodes.length > 30]);
   const kinds = [...new Set(nodes.map((x) => g.by.get(x.id)!.kind))];
+  const cats = cfgOf(g).graph?.color === "kind" ? [] : [...new Set(nodes.map((x) => catOf(g.by.get(x.id)!) ?? ""))].sort((a, b) => (col.areas.indexOf(a) + 99) % 99 - (col.areas.indexOf(b) + 99) % 99);
   return (
     <section class="ws-sec lg" aria-labelledby="ws-lg">
       <div class="ws-h">
@@ -102,6 +106,7 @@ function LocalGraph({ g, n, depth, setDepth }: { g: G; n: N; depth: number; setD
       </div>
       <ForceGraph key={n.id} nodes={nodes} links={links} settings={settings} big onOpen={openRec(g)} words={gwords(W)}
         label={"A picture of " + n.title + " and the records linked to it. The same links are listed under Linked here and Outgoing links."} />
+      {cats.length > 0 && <p class="legend small" aria-label={W("categories", "Categories")}>{cats.map((a) => <span><i class="dot" style={{ background: col.area(a || undefined) }} />{a ? g.by.get("area/" + a)?.title ?? a : W("no_category", "No category")}</span>)}</p>}
       <p class="legend small" aria-hidden="true">{kinds.map((k) => <span><Mark g={g} kind={k} />{g.kind.get(k)?.label ?? k}</span>)}</p>
       {left > 0 && <p class="muted small">Two steps reach further than this picture shows.</p>}
       <p class="small"><a href={href("/graph", { focus: n.id, depth: String(depth) })}>{W("open_graph", "Open in graph view")}</a></p>
@@ -141,7 +146,23 @@ function LinksPane({ g, n }: { g: G; n: N }) {
   );
 }
 
-// ---- the navigator: trees read from the data, with a search over every title ----
+// ---- the category filter (R11): the five categories of site/map/areas.yml, each with its colour, its name and its count. One at a time; "All" clears it.
+// The same control filters the navigator and the graph view; the name is always written, the colour is the second signal. ----
+function CategoryFilter({ g, value, onChange, kinds, id }: { g: G; value: string; onChange: (v: string) => void; kinds?: string[]; id: string }) {
+  const W = useW(g), col = useColors(g), areas = g.nodes.filter((n) => n.kind === "area");
+  const count = (a: string) => g.nodes.filter((n) => n.kind !== "area" && n.area === a && (!kinds || kinds.includes(n.kind))).length;
+  return (
+    <div class="catf" role="group" aria-labelledby={id}>
+      <span id={id} class="catl">{W("categories", "Categories")}</span>
+      <div class="catb">
+        <button type="button" aria-pressed={!value} onClick={() => onChange("")}><span>{W("all_categories", "All categories")}</span></button>
+        {areas.map((a) => { const k = slugOf(a.id); return <button type="button" aria-pressed={value === k} title={a.sentence} onClick={() => onChange(value === k ? "" : k)}><i class="dot" style={{ background: col.area(k) }} /><span>{a.title}</span><b>{count(k)}</b></button>; })}
+      </div>
+    </div>
+  );
+}
+
+// ---- the navigator: trees read from the data, with a search over every title and tag ----
 interface TNode { id: string; n?: N; label: string; muted?: boolean; kids?: () => TNode[] }
 function useTrees(g: G): TNode[] {
   return useMemo(() => {
@@ -202,7 +223,12 @@ function Navigator({ g, cur }: { g: G; cur?: N }) {
   const W = useW(g), trees = useTrees(g);
   const [open, setOpen] = useState<Set<string>>(() => new Set(trees.map((t) => "/" + t.id)));
   const [focus, setFocus] = useState(""), [q, setQ] = useState("");
+  const [cat, setCat] = useStored("osos.ws.cat", "");
+  const col = useColors(g);
   const box = useRef<HTMLUListElement>(null);
+  // a row stays when it is in the category, or when something below it is
+  const keep = (t: TNode, d = 0): boolean => !cat || (t.n ? catOf(t.n) === cat : false) || (d < 7 && !!t.kids && t.kids().some((c) => keep(c, d + 1)));
+  const kidsOf = (t: TNode) => (t.kids ? t.kids().filter((c) => keep(c)) : []);
   useEffect(() => {                                   // show where the open note sits: open the rows above it
     if (!cur) return;
     const ids = selfIds(cur);
@@ -230,26 +256,28 @@ function Navigator({ g, cur }: { g: G; cur?: N }) {
   const first = "/" + (trees[0]?.id ?? "");
   const item = (t: TNode, path: string, level: number): ComponentChildren => {
     const key = path + "/" + t.id, isOpen = open.has(key), tab = focus === key || (!focus && key === first) ? 0 : -1;
+    const sub = cat && t.kids ? kidsOf(t) : null;
     const lens = t.n ? lensOf(g, t.n.kind) : undefined, written = !!t.n && !!lens && isWritten(g, t.n);
     return (
-      <li role="treeitem" aria-level={level} aria-expanded={t.kids ? isOpen : undefined} data-key={key} class={"titem" + (t.muted ? " unw" : "") + (level === 1 ? " tsec" : "")}>
+      <li role="treeitem" aria-level={level} aria-expanded={t.kids && (!sub || sub.length) ? isOpen : undefined} data-key={key} class={"titem" + (t.muted || (sub && !sub.length) ? " unw" : "") + (level === 1 ? " tsec" : "")}>
         <div class="trow">
-          {t.kids ? <button type="button" class="ttog" tabIndex={-1} aria-hidden="true" onClick={() => flip(key)}>{isOpen ? "▾" : "▸"}</button> : <span class="ttog" aria-hidden="true" />}
+          {t.kids && (!sub || sub.length) ? <button type="button" class="ttog" tabIndex={-1} aria-hidden="true" onClick={() => flip(key)}>{isOpen ? "▾" : "▸"}</button> : <span class="ttog" aria-hidden="true" />}
           {t.n ? <a href={to(t.n)} data-ft={key} tabIndex={tab} aria-current={curIds.includes(t.n.id) ? "page" : undefined} onFocus={() => setFocus(key)}>
-              <Mark g={g} kind={written ? lens!.written_when.kind : t.n.kind} dashed={!!lens && t.muted} /><span>{t.label}</span></a>
+              {t.n.kind === "area" ? <i class="dot" style={{ background: col.area(slugOf(t.n.id)) }} aria-hidden="true" /> : <Mark g={g} kind={written ? lens!.written_when.kind : t.n.kind} dashed={!!lens && t.muted} />}<span>{t.label}</span></a>
             : <button type="button" class="tsecb" data-ft={key} tabIndex={tab} onFocus={() => setFocus(key)} onClick={() => flip(key)}>{t.label}</button>}
         </div>
-        {isOpen && t.kids && <ul role="group">{t.kids().map((c) => item(c, key, level + 1))}</ul>}
+        {isOpen && t.kids && <ul role="group">{(sub ?? t.kids()).map((c) => item(c, key, level + 1))}</ul>}
       </li>
     );
   };
   const ql = q.trim().toLowerCase();
-  const found = ql.length > 1 ? g.nodes.filter((x) => x.title.toLowerCase().includes(ql)).sort((a, b) => Number(b.title.toLowerCase().startsWith(ql)) - Number(a.title.toLowerCase().startsWith(ql)) || a.title.localeCompare(b.title)).slice(0, 40) : null;
+  const found = ql.length > 1 ? g.nodes.filter((x) => (!cat || catOf(x) === cat) && textMatch(x, ql)).sort((a, b) => Number(b.title.toLowerCase().startsWith(ql)) - Number(a.title.toLowerCase().startsWith(ql)) || a.title.localeCompare(b.title)).slice(0, 40) : null;
   return (
     <nav class="navg" aria-label={W("navigator", "Navigator")}>
       <label class="navq"><span class="vh">{W("search", "Search")}</span><input type="search" value={q} placeholder={W("search", "Search") + "…"} onInput={(e) => setQ((e.target as HTMLInputElement).value)} /></label>
+      <CategoryFilter g={g} value={cat} onChange={setCat} id="nav-cat" kinds={cfgOf(g).navigator?.find((x) => x.type === "groups")?.kinds} />
       {found ? (
-        <ul class="navfound">{found.map((x) => <li><a href={to(x)}><Mark g={g} kind={x.kind} /><span>{x.title}</span></a></li>)}{!found.length && <li class="muted small">Nothing with that name.</li>}</ul>
+        <ul class="navfound">{found.map((x) => <li><a href={to(x)}><Mark g={g} kind={x.kind} /><span>{x.title}</span></a></li>)}{!found.length && <li class="muted small">Nothing with that name or tag.</li>}</ul>
       ) : (
         <ul role="tree" aria-label={W("navigator", "Navigator")} class="ntree" ref={box} onKeyDown={onKey as unknown as (e: Event) => void}>{trees.map((t) => item(t, "", 1))}</ul>
       )}
@@ -274,7 +302,7 @@ function Switcher({ g, close }: { g: G; close: () => void }) {
   const input = useRef<HTMLInputElement>(null), was = useRef(document.activeElement as HTMLElement | null);
   useEffect(() => { input.current?.focus(); return () => was.current?.focus?.(); }, []);
   const ql = q.trim().toLowerCase();
-  const rows = useMemo(() => (ql ? g.nodes.map((n) => ({ n, s: score(n.title, ql) })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 12).map((x) => x.n)
+  const rows = useMemo(() => (ql ? g.nodes.map((n) => ({ n, s: Math.max(score(n.title, ql.replace(/^#/, "")), textMatch(n, ql) ? 400 : -1) })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 12).map((x) => x.n)
     : recent().map((id) => g.by.get(id)).filter(Boolean) as N[]), [ql]);
   useEffect(() => setAt(0), [ql]);
   const pick = (n: N | undefined, tab: boolean) => { if (!n) return; if (tab) window.open(location.pathname + location.search + to(n), "_blank", "noopener"); else location.hash = to(n).slice(1); close(); };
@@ -408,7 +436,6 @@ export function GraphView({ g, params }: { g: G; params: URLSearchParams }) {
   const repel = num("rep", 140), dist = num("dist", 50), fade = num("fade", 1.3);
   const set = (p: Record<string, string | null>) => go("/graph", { ...Object.fromEntries(params), ...p }, true);
   const projects = useMemo(() => g.nodes.filter((n) => n.kind === "project").sort((a, b) => a.title.localeCompare(b.title)), [g]);
-  const areas = useMemo(() => g.nodes.filter((n) => n.kind === "area"), [g]);
 
   const { nodes, links, shown } = useMemo(() => {
     let ns = g.nodes.filter((n) => kinds.has(n.kind));
@@ -430,28 +457,28 @@ export function GraphView({ g, params }: { g: G; params: URLSearchParams }) {
   const groupOf = (n: N) => (color === "area" ? (n.kind === "area" ? slugOf(n.id) : n.area ?? "") : n.kind);
   const legend = useMemo(() => {
     const keys = [...new Set(shown.map(groupOf))];
-    return color === "area" ? [...col.areas.filter((a) => keys.includes(a)).map((a) => ({ key: a, label: g.by.get("area/" + a)?.title ?? a, c: col.area(a) })), ...(keys.includes("") || keys.some((k) => !col.areas.includes(k)) ? [{ key: "", label: "No area", c: col.area(undefined) }] : [])]
+    return color === "area" ? [...col.areas.filter((a) => keys.includes(a)).map((a) => ({ key: a, label: g.by.get("area/" + a)?.title ?? a, c: col.area(a) })), ...(keys.includes("") || keys.some((k) => !col.areas.includes(k)) ? [{ key: "", label: W("no_category", "No category"), c: col.area(undefined) }] : [])]
       : present.filter((k) => keys.includes(k.id)).map((k) => ({ key: k.id, label: k.plural, c: col.kind(k.id) }));
   }, [shown, color, col]);
   const ql = q.trim().toLowerCase(), lite = pin ?? spot;
-  const lit = useMemo(() => (ql.length > 1 ? new Set(shown.filter((n) => n.title.toLowerCase().includes(ql)).map((n) => n.id)) : lite !== null ? new Set(shown.filter((n) => (groupOf(n) || "") === lite || (lite === "" && color === "area" && !col.areas.includes(groupOf(n)))).map((n) => n.id)) : null), [ql, lite, shown, color]);
+  const lit = useMemo(() => (ql.length > 1 ? new Set(shown.filter((n) => textMatch(n, ql)).map((n) => n.id)) : lite !== null ? new Set(shown.filter((n) => (groupOf(n) || "") === lite || (lite === "" && color === "area" && !col.areas.includes(groupOf(n)))).map((n) => n.id)) : null), [ql, lite, shown, color]);
   const settings = useMemo<FSettings>(() => ({ repel, dist, fade }), [repel, dist, fade]);
   const flipKind = (k: string) => { const s = new Set(kinds); if (s.has(k)) s.delete(k); else s.add(k); set({ kinds: present.map((x) => x.id).filter((x) => s.has(x)).join(",") }); };
   const groups = useMemo(() => { const m = new Map<string, N[]>(); for (const n of shown) (m.get(n.kind) ?? m.set(n.kind, []).get(n.kind)!).push(n); return present.filter((k) => m.has(k.id)).map((k) => ({ k, ns: m.get(k.id)!.sort((a, b) => a.title.localeCompare(b.title)) })); }, [shown]);
 
   const controls = (
     <form class="gctl" onSubmit={(e) => e.preventDefault()}>
-      <label class="gf"><span>{W("search", "Search")}</span><input type="search" value={q} placeholder="lights up what matches" onInput={(e) => set({ q: (e.target as HTMLInputElement).value || null })} /></label>
+      <label class="gf"><span>{W("search", "Search")}</span><input type="search" value={q} placeholder={W("tag_search", "Title or #tag")} onInput={(e) => set({ q: (e.target as HTMLInputElement).value || null })} /></label>
+      <CategoryFilter g={g} value={area} onChange={(v) => set({ area: v || null })} id="g-cat" />
       {ql.length > 1 && <p class="small muted" role="status">{lit?.size ? "Matches are ringed and named." : "Nothing in this picture matches."}</p>}
       {focus && <p class="small gfocus"><b>Around:</b> {g.by.get(focus)!.title} <span class="sg" role="group" aria-label={W("depth", "Depth")}><span class="sgl">{W("depth", "Depth")}</span>{[1, 2, 3].map((d) => <button type="button" aria-pressed={depth === d} onClick={() => set({ depth: String(d) })}>{d}</button>)}</span> <button type="button" class="linkb" onClick={() => set({ focus: null, depth: null, kinds: null })}>Show the whole graph</button></p>}
       <fieldset><legend>{W("kinds", "Kinds")}</legend>
         <div class="gkinds">{present.map((k) => <label><input type="checkbox" checked={kinds.has(k.id)} onChange={() => flipKind(k.id)} /><Mark g={g} kind={k.id} />{k.plural}</label>)}</div>
         <p class="small"><button type="button" class="linkb" onClick={() => set({ kinds: present.map((k) => k.id).join(",") })}>{W("all", "All")}</button> · <button type="button" class="linkb" onClick={() => set({ kinds: null })}>{W("reset", "Reset")}</button></p>
       </fieldset>
-      <label class="gf"><span>{W("area", "Area")}</span><select value={area} onChange={(e) => set({ area: (e.target as HTMLSelectElement).value || null })}><option value="">{W("all", "All")}</option>{areas.map((a) => <option value={slugOf(a.id)}>{a.title}</option>)}</select></label>
       <label class="gf"><span>{W("project", "Project")}</span><select value={project} onChange={(e) => set({ project: (e.target as HTMLSelectElement).value || null })}><option value="">{W("all", "All")}</option>{projects.map((p) => <option value={p.id}>{p.title}</option>)}</select></label>
       <div class="gf"><span id="g-col">{W("color_by", "Colour by")}</span><span class="sg" role="group" aria-labelledby="g-col">
-        <button type="button" aria-pressed={color === "area"} onClick={() => { setPin(null); set({ color: "area" }); }}>{W("area", "Area")}</button><button type="button" aria-pressed={color === "kind"} onClick={() => { setPin(null); set({ color: "kind" }); }}>{W("kind", "Kind")}</button></span></div>
+        <button type="button" aria-pressed={color === "area"} onClick={() => { setPin(null); set({ color: "area" }); }}>{W("category", "Category")}</button><button type="button" aria-pressed={color === "kind"} onClick={() => { setPin(null); set({ color: "kind" }); }}>{W("kind", "Kind")}</button></span></div>
       <label class="gchk"><input type="checkbox" checked={orph} onChange={() => set({ orph: orph ? null : "1" })} />{W("orphans", "Show orphans")}</label>
       <details class="gforces"><summary>{W("forces", "Display and forces")}</summary>
         <label class="gf"><span>{W("labels", "Show names")}</span><input type="range" min="0.3" max="3" step="0.1" dir="ltr" value={3.3 - fade} onInput={(e) => set({ fade: String(Math.round((3.3 - Number((e.target as HTMLInputElement).value)) * 10) / 10) })} /></label>
@@ -470,7 +497,7 @@ export function GraphView({ g, params }: { g: G; params: URLSearchParams }) {
         <div class="gmain">
           <ForceGraph nodes={nodes} links={links} lit={lit} settings={settings} onOpen={openRec(g)} words={{ ...gwords(W), hint: "Nothing passes these filters. Tick more kinds, or show orphans." }}
             label="A picture of the records that pass the filters and the links between them. The same records are listed below the picture." />
-          <div class="glegend" role="group" aria-label={W("color_by", "Colour by") + " " + (color === "area" ? W("area", "Area") : W("kind", "Kind"))}>
+          <div class="glegend" role="group" aria-label={W("color_by", "Colour by") + " " + (color === "area" ? W("category", "Category") : W("kind", "Kind"))}>
             {legend.map((l) => <button type="button" aria-pressed={pin === l.key} onMouseEnter={() => setSpot(l.key)} onMouseLeave={() => setSpot(null)} onFocus={() => setSpot(l.key)} onBlur={() => setSpot(null)} onClick={() => setPin(pin === l.key ? null : l.key)}><i class="dot" style={{ background: l.c }} />{l.label}</button>)}
           </div>
         </div>
