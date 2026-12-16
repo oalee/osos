@@ -208,6 +208,8 @@ function replyBox(t, onSend) {
   ta.addEventListener('click', (e) => e.stopPropagation());
   return ta;
 }
+const STATE_LABEL = { open: 'Open', answered: 'Answered', closed: 'Closed', accepted: 'Accepted', declined: 'Declined' };
+function stateChip(t) { return t.state ? el('span', { class: 'state s-' + t.state, title: 'State of this thread' }, STATE_LABEL[t.state] || t.state) : ''; }
 function threadCard(t, it, { active, onFocus }) {
   const card = el('div', { class: `card ${t.kind === 'suggestion' ? 'suggest' : 'comment'}${active ? ' active' : ''}${S.highlight.includes(t.id) ? ' new' : ''}`, 'data-tid': t.id, onclick: () => onFocus && onFocus() });
   if (t.kind === 'suggestion') {
@@ -216,13 +218,13 @@ function threadCard(t, it, { active, onFocus }) {
     if (del && add) body.append(el('del', {}, short(del)), ' ', el('span', { class: 'arrow' }, 'becomes'), ' ', el('ins', {}, short(add)));
     else if (add) body.append(el('span', { class: 'arrow' }, 'add '), el('ins', {}, short(add)));
     else body.append(el('span', { class: 'arrow' }, 'delete '), el('del', {}, short(del)));
-    card.append(el('div', { class: 'who' }, avatar(t.author, t.uid), el('b', {}, t.author), el('span', { class: 'when' }, 'suggests · ' + fmtShort(t.created))), body);
+    card.append(el('div', { class: 'who' }, avatar(t.author, t.uid), el('b', {}, t.author), el('span', { class: 'when' }, 'suggests · ' + fmtShort(t.created)), stateChip(t)), body);
     if (t.messages.length) card.append(messageEls(t));
     const row = el('div', { class: 'row' });
-    if (!S.reviewer) row.append(el('button', { class: 'btn small primary', onclick: (e) => { e.stopPropagation(); decide(t.id, 'accepted', it); } }, 'Accept'), el('button', { class: 'btn small', onclick: (e) => { e.stopPropagation(); decide(t.id, 'rejected', it); } }, 'Reject'));
+    if (!S.reviewer) row.append(el('button', { class: 'btn small primary', onclick: (e) => { e.stopPropagation(); decide(t.id, 'accepted', it); } }, 'Accept'), el('button', { class: 'btn small', onclick: (e) => { e.stopPropagation(); composer({ title: 'Decline this suggestion', placeholder: 'Why? The person who suggested it will read this (you may leave it empty)', optional: true, submit: (why) => decide(t.id, 'rejected', it, why) }); } }, 'Reject'));
     card.append(row, replyBox(t, (v) => act({ action: 'reply', tid: t.id, text: v })));
   } else {
-    card.append(messageEls(t), replyBox(t, (v) => act({ action: 'reply', tid: t.id, text: v })),
+    card.append(stateChip(t), messageEls(t), replyBox(t, (v) => act({ action: 'reply', tid: t.id, text: v })),
       el('div', { class: 'row' }, el('button', { class: 'btn small', onclick: (e) => { e.stopPropagation(); resolveThread(t.id, it); } }, 'Resolve')));
   }
   return card;
@@ -345,9 +347,9 @@ function removeMark(tid, it) {
   if (S.view === 'rich') { const item = collectItems(rich.editor).find((x) => x.kind === 'comment' && x.ids && x.ids.includes(tid)); if (item) removeThread(rich.editor, item, tid); }
   else { const x = findCritic(source.get()).find((i) => i.ids && i.ids.includes(tid)); if (x) source.replace(removeThreadMark(source.get(), x, tid), source.view.state.selection.main.head); }
 }
-async function decide(tid, status_, it) {
+async function decide(tid, status_, it, reason) {
   const action = status_ === 'accepted' ? 'accept' : 'reject';
-  await api('api/decide', { id: S.id, items: [{ tid, status: status_ }] }).then((r) => setThreads(r.threads)).catch((e) => toast(e.message, 'err'));
+  await api('api/decide', { id: S.id, items: [{ tid, status: status_, reason: reason || undefined }] }).then((r) => setThreads(r.threads)).catch((e) => toast(e.message, 'err'));
   if (S.view === 'rich') { const item = collectItems(rich.editor).find((x) => x.id === tid); if (item) resolveSuggestion(rich.editor, item, action); }
   else { const x = findCritic(source.get()).find((i) => i.id === tid); if (x) source.replace(resolveItem(source.get(), x.index, action), source.view.state.selection.main.head); }
   await flushSave(); await act({ action: 'flush' });
@@ -548,21 +550,22 @@ function renderRevbar() {
   bar.className = 'on';
   const left = el('div', { class: 'since' });
   const sn = S.since;
-  if (sn && !sn.none && sn.counts && !S.sinceDismissed) {
-    const c = sn.counts, parts = [];
+  if (sn && !sn.none && sn.counts && !S.sinceDismissed && (sn.ids.length || (sn.mine_ids || []).length)) {
+    const c = sn.counts, parts = [], mn = sn.mine || {}, mt = (mn.answered || 0) + (mn.accepted || 0) + (mn.declined || 0);
     if (c.comments) parts.push(`left ${c.comments} comment${c.comments > 1 ? 's' : ''}`);
     if (c.suggestions) parts.push(`${c.suggestions} suggestion${c.suggestions > 1 ? 's' : ''}`);
     const who = sn.who.join(' and ');
     let line = `Since ${fmtShort(sn.since)}: ${who} ${parts.length ? parts.join(' and ') : ''}`;
+    if (mt) line = 'Since your last visit: ' + [mn.answered && `${mn.answered} answered`, mn.accepted && `${mn.accepted} accepted`, mn.declined && `${mn.declined} declined`].filter(Boolean).join(', ');
     const extra = []; if (c.replies) extra.push(`${parts.length ? 'answered' : 'answered'} ${c.replies}`); if (c.resolved) extra.push(`resolved ${c.resolved}`);
-    if (extra.length) line += (parts.length ? ', and ' : '') + extra.join(', ');
+    if (extra.length && !mt) line += (parts.length ? ', and ' : '') + extra.join(', ');
     left.append(el('span', {}, line + ' · '), el('button', { class: 'linkish', onclick: showSince }, S.highlight.length ? 'Next' : 'Show'), ' ', el('button', { class: 'linkish', title: 'Hide this line', onclick: () => { S.sinceDismissed = true; S.highlight = []; renderRevbar(); renderMargin(); } }, '×'));
   }
   bar.append(left, el('span', { class: 'grow' }));
   const all = Object.values(S.threads);
   const sugg = all.filter((t) => t.kind === 'suggestion' && t.status === 'open').length;
   if (!S.reviewer && sugg > 0) bar.append(el('button', { class: 'btn small primary', onclick: () => decideAll('accepted') }, `Accept all (${sugg})`), el('button', { class: 'btn small', onclick: () => decideAll('rejected') }, 'Reject all'));
-  const resolved = all.filter((t) => t.status === 'resolved'), lost = all.filter((t) => t.status === 'open' && !t.anchored && t.kind === 'comment');
+  const resolved = all.filter((t) => t.status === 'resolved' || (t.kind === 'suggestion' && (t.status === 'accepted' || t.status === 'rejected'))), lost = all.filter((t) => t.status === 'open' && !t.anchored && t.kind === 'comment');
   bar.append(el('button', { class: 'btn small', id: 'btn-resolved', onclick: () => { S.panel = !S.panel; renderPanel(); } }, `Resolved (${resolved.length})` + (lost.length ? ` · Text changed (${lost.length})` : '')));
   if (PHONE() && !left.childNodes.length && !(!S.reviewer && sugg > 0)) bar.className = '';   // nothing to show: the Resolved list is under More
   S.resolvedLabel = `Resolved (${resolved.length})` + (lost.length ? ` · Text changed (${lost.length})` : '');
@@ -570,7 +573,7 @@ function renderRevbar() {
   document.title = (S.highlight.length || (sn && sn.ids && !S.sinceDismissed) ? `(${(sn && sn.ids ? sn.ids.length : 0)}) ` : '') + 'OSOS Writing';
 }
 function showSince() {
-  const ids = (S.since && S.since.ids) || [];
+  const ids = [...new Set([...(S.since && S.since.mine_ids || []), ...((S.since && S.since.ids) || [])])];
   if (!ids.length) return;
   S.highlight = ids; S.sinceIdx = ((S.sinceIdx ?? -1) + 1) % ids.length;
   renderMargin(); renderRevbar();
@@ -585,12 +588,14 @@ function renderPanel() {
   let p = $('#resolved-panel');
   if (!S.panel || !S.id) { p.className = ''; return; }
   const all = Object.values(S.threads);
-  const resolved = all.filter((t) => t.status === 'resolved').sort((a, b) => (b.closed || '').localeCompare(a.closed || ''));
+  const resolved = all.filter((t) => t.status === 'resolved' || (t.kind === 'suggestion' && (t.status === 'accepted' || t.status === 'rejected'))).sort((a, b) => (b.closed || '').localeCompare(a.closed || ''));
   const lost = all.filter((t) => t.status === 'open' && !t.anchored && t.kind === 'comment');
   p.replaceChildren(el('div', { class: 'ptitle' }, 'Resolved comments', el('button', { class: 'x', onclick: () => { S.panel = false; renderPanel(); } }, '×')));
-  const row = (t, label, btn) => el('div', { class: 'prow' }, el('div', { class: 'pq' }, '“' + short(t.quote, 70) + '”'), el('div', { class: 'pm' }, `${t.messages[0].who}: ${short(t.messages[t.messages.length - 1].text, 90)}`), el('div', { class: 'pw' }, label), btn);
+  const row = (t, label, btn) => el('div', { class: 'prow' }, el('div', { class: 'pq' }, '“' + short(t.quote || (t.old ? t.old + ' \u2192 ' : '') + (t.new || ''), 70) + '”'), el('div', { class: 'pm' }, t.messages.length ? `${t.messages[0].who}: ${short(t.messages[t.messages.length - 1].text, 90)}` : `${t.author} suggested this`), el('div', { class: 'pw' }, label), btn);
   lost.forEach((t) => p.append(row(t, 'The text was changed, so this comment has no place in the text.', el('button', { class: 'btn small', onclick: () => act({ action: 'resolve', tid: t.id }) }, 'Resolve'))));
-  resolved.forEach((t) => p.append(row(t, `Resolved by ${t.closed_by || ''} ${t.closed ? fmtShort(t.closed) : ''}`, el('button', { class: 'btn small', onclick: () => reopenThread(t.id) }, 'Reopen'))));
+  resolved.forEach((t) => t.kind === 'suggestion'
+    ? p.append(row(t, `${t.status === 'accepted' ? 'Accepted' : 'Declined'} by ${t.closed_by || ''} ${t.closed ? fmtShort(t.closed) : ''}${t.reason ? ' · Reason: ' + t.reason : ''}`, null))
+    : p.append(row(t, `Resolved by ${t.closed_by || ''} ${t.closed ? fmtShort(t.closed) : ''}`, el('button', { class: 'btn small', onclick: () => reopenThread(t.id) }, 'Reopen'))));
   if (!resolved.length && !lost.length) p.append(el('div', { class: 'none' }, 'Nothing resolved yet.'));
   p.className = 'on';
 }
@@ -651,11 +656,11 @@ let cursorT = null;
 const cursorTick = () => { clearTimeout(cursorT); cursorT = setTimeout(pollOnce, 1200); };
 
 // ---- toolbar ----------------------------------------------------------------------------------------------
-function composer({ title, placeholder, submit, value = '', multiline = true }) {
+function composer({ title, placeholder, submit, value = '', multiline = true, optional = false }) {
   closeModal();
   const input = multiline ? el('textarea', { rows: 3, placeholder }) : el('input', { type: 'text', placeholder });
   input.value = value;
-  const go = () => { const v = input.value.trim(); if (!v) return; closeModal(); submit(v); };
+  const go = () => { const v = input.value.trim(); if (!v && !optional) return; closeModal(); submit(v); };
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey || !multiline)) { e.preventDefault(); go(); } if (e.key === 'Escape') closeModal(); });
   const box = el('div', { class: 'modal small', role: 'dialog', 'aria-label': title }, el('h3', {}, title), input,
     el('div', { class: 'row end' }, el('button', { class: 'btn ghost', onclick: closeModal }, 'Cancel'), el('button', { class: 'btn primary', onclick: go }, 'OK')));

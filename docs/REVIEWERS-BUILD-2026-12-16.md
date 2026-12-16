@@ -99,3 +99,14 @@ door (page map: a new page gets no door unless the author asks).
 Limits: 20 requests per person, claim 200 characters, table 1500, program 8000. The "within N days" promise is a fixed 14 in the
 code, not the author's choice (a setting is needed). The running editor needs a restart to read the new root. Test:
 `editor/test/live/ask-data.js` (pass); shots `r5-*.png`.
+
+## R6: thread states and "Since your last visit"
+
+Server (`editor/server.py`): every thread now carries a `state`: a comment is Open, Answered (the last message is from somebody
+else) or Closed; a suggestion is Open, Accepted or Declined. The author's Reject now asks for an optional reason (shown to the
+reviewer, kept as `reason`, cleared on undo). `since()` also counts what happened to the threads a person started.
+Editor: a small state chip on every thread card; the opening line for a person with threads of her own reads "Since your last
+visit: 1 answered, 1 accepted, 1 declined" (Show steps through them); the Resolved list now also holds decided suggestions
+("Accepted by X", "Declined by X · Reason: ...", no Reopen). Test: `editor/test/live/thread-states.js` (pass); shots `r6-*.png`.
+Not done: the state words are English only; "Closed" for a comment the reviewer herself resolved is not worded as "Accepted";
+the author's own line (what reviewers did) is unchanged and not reworded.

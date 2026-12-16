@@ -737,6 +737,17 @@ class Store:
         return {"merged": out, "conflicts": c, "version": hashlib.sha1(p.read_bytes()).hexdigest()}
 
     # ---- threads -----------------------------------------------------------------------------------------
+    @staticmethod
+    def thread_state(t):
+        """What the person who started a thread sees (R6): open | answered | closed for a comment; open | accepted | declined for a suggestion.
+        A comment is answered when the last message is from somebody else."""
+        if t["kind"] == "suggestion":
+            return {"accepted": "accepted", "rejected": "declined"}.get(t["status"], "open")
+        if t["status"] == "resolved":
+            return "closed"
+        msgs = t.get("messages") or []
+        return "answered" if msgs and msgs[-1].get("uid") != t.get("uid") else "open"
+
     def thread_list(self, fid, text=None):
         th = self.threads.load(fid)
         present = review.mark_ids(text) if text is not None else {}
@@ -744,6 +755,7 @@ class Store:
         for t in th.values():
             t = dict(t)
             t["anchored"] = t["id"] in present
+            t["state"] = self.thread_state(t)
             out.append(t)
         return out
 
@@ -773,7 +785,7 @@ class Store:
                     raise Api(403, "Only the author can undo a decision")
                 for i in d.get("tids") or []:
                     if i in th and th[i]["kind"] == "suggestion" and th[i]["status"] in ("accepted", "rejected"):
-                        th[i]["status"] = "open"; th[i].pop("closed_by", None); th[i].pop("closed", None)
+                        th[i]["status"] = "open"; th[i].pop("closed_by", None); th[i].pop("closed", None); th[i].pop("reason", None)
                 return
             t = th.get(tid)
             if not t:
@@ -797,6 +809,8 @@ class Store:
                 if st not in ("accepted", "rejected") or t["kind"] != "suggestion":
                     raise Api(400, "Bad decision")
                 t["status"] = st; t["closed_by"] = self.nm(user, fid); t["closed"] = me["t"]
+                if st == "rejected" and text:
+                    t["reason"] = text[:300]
             elif act == "delete_message":
                 i = int(d.get("index", -1))
                 if i < 1 or i >= len(t["messages"]) or t["messages"][i]["uid"] != user["id"]:
@@ -818,10 +832,12 @@ class Store:
         label, root, p = self.resolve(fid, user)
 
         def fn(th):
-            for tid, st in items:
+            for tid, st, why in items:
                 t = th.get(tid)
                 if t and t["kind"] == "suggestion" and st in ("accepted", "rejected") and t["status"] == "open":
                     t["status"] = st; t["closed_by"] = self.nm(user, fid); t["closed"] = review.now()
+                    if st == "rejected" and why:
+                        t["reason"] = str(why).strip()[:300]
         self.threads.update(fid, fn, self.nm(user, fid), f"{self.nm(user, fid)}: {len(items)} suggestion decisions in {fid}")
         with self.lock:
             e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": self.nm(user, fid), "comments": 0, "replies": 0, "suggestions": 0})
@@ -885,9 +901,21 @@ class Store:
             if t.get("closed") and t["closed"] > last and t.get("closed_by") != self.nm(user, fid):
                 n["resolved"] += 1; hit = True; who.add(t["closed_by"])
             if hit: ids.append(t["id"])
-        if not ids:
+        # what happened to the threads this person started (R6)
+        mine = {"answered": 0, "accepted": 0, "declined": 0}; mids = []
+        for t in self.threads.load(fid).values():
+            if t["uid"] != user["id"]:
+                continue
+            hit = None
+            if t["kind"] == "suggestion" and t.get("closed") and t["closed"] > last:
+                hit = "accepted" if t["status"] == "accepted" else "declined" if t["status"] == "rejected" else None
+            elif t["kind"] == "comment" and any(m["t"] > last and m["uid"] != user["id"] for m in t["messages"][1:]):
+                hit = "answered"
+            if hit:
+                mine[hit] += 1; mids.append(t["id"])
+        if not ids and not mids:
             return {"since": last, "none": True}
-        return {"since": last, "counts": n, "ids": ids, "who": sorted(who)}
+        return {"since": last, "counts": n, "ids": ids, "who": sorted(who), "mine": mine, "mine_ids": mids}
 
 
 def suggestions_in(text):
@@ -1121,7 +1149,7 @@ def make_handler(store, port, public_host):
                 if path == "/api/thread":
                     return self.send(200, store.thread_action(d.get("id"), usr, d))
                 if path == "/api/decide":
-                    return self.send(200, store.decide_many(d.get("id"), usr, [(x["tid"], x["status"]) for x in d.get("items", [])]))
+                    return self.send(200, store.decide_many(d.get("id"), usr, [(x["tid"], x["status"], x.get("reason")) for x in d.get("items", [])]))
                 if path == "/api/seen":
                     store.mark_seen(usr, d.get("id")); return self.send(200, {"ok": True})
                 if path == "/api/merge":
