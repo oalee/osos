@@ -61,10 +61,11 @@ principles:
     assumption: "Knowledge-creation could be more efficient if scientists worked together"
     title: "Collaboration"
     sentence: "Research gets better when people work on it together."
-    decisions: [D-002, D-010, D-037]
+    decisions: [D-002, D-010, D-037, D-042]
     implementations:
       - {ref: D-002, name: "Comments inside the writing editor", why: "Reviewers comment where they read the draft, not in a separate tool, so authors and reviewers work on the same text."}
       - {ref: D-037, name: "Suggest an edit", why: "A reader changes the words in place, the owner answers and the suggester is credited, so a text can be improved by someone other than its author."}
+      - {ref: D-042, name: "Papers are written here", why: "The paper, the comments of invited researchers and every change live in one place, so nothing is copied between tools and no history is lost."}
   - id: open-infrastructure
     ring: school
     school: "Infrastructure school"

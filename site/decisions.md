@@ -2184,6 +2184,24 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Pages affected: every decision and proposal card, the Platform page
   - Supersedes or revisits: a first, partial answer to [Q-012](#q-012); relates to [I-008](#i-008), [I-039](#i-039), [I-051](#i-051) and [D-039](#d-039)
 
+(d-042)=
+### D-042 · Decision · decided (2026-12-16)
+
+**Papers are written on the OSOS platform itself, not in Overleaf; invited researchers review and contribute there**
+
+`osos/D-042` · audience: general · The author's papers, starting with the Woman Life Freedom study, are written in OSOS, where invited researchers comment, suggest changes and discuss ideas; Git underneath keeps every change.
+
+- **Claim:** The author decided: "we write in our platform" (2026-12-16). Writing elsewhere and copying into Git loses the history and splits the comments.
+- **Options:** keep writing in Overleaf and sync with Git (a paid Overleaf feature, docs.overleaf.com, checked 2026-12-16); copy from Overleaf by hand now and then; write in OSOS.
+- **Reasons:** one place for the text, the comments and the history; every change has an author and a date in Git; no paid service in the way.
+- **Limits:** OSOS has no writing editor for papers yet (the project "Collaborative writing and review editor" is researching one), and live writing is off until D-038's checklist is met; invited researchers are its first step. The earlier history written in Overleaf with the supervisor is not in Git.
+- **How decided:** by the author, 2026-12-16. Design of the reviewer workspace: `docs/DESIGN-2026-12-16-REVIEWERS.md` (in progress).
+- **Status history:**
+  - 2026-12-16 decided by the author
+- **Links:**
+  - Pages affected: the WLF study, the collaborative editor project
+  - Supersedes or revisits: relates to [D-038](#d-038) and [D-039](#d-039)
+
 (d-041)=
 ### D-041 · Decision · proposed (2026-12-12)
 
