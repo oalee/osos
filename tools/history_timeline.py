@@ -180,7 +180,7 @@ def card(lg, W, s, parts, latin, dist):
     if s.get("person") is None:
         more.append('<p class="hnote">%s</p>' % e(W["no_profile"]))
     more.append('<p class="hnote">%s</p>' % e(W["draft"]))
-    place = ' <span class="hplace">%s</span>' % t(s["place"]) if s.get("place") else ""
+    place = ' · <span class="hplace">%s</span>' % t(s["place"]) if s.get("place") else ""
     return ('<li class="hcard" id="h-%s" data-step="%s"><p class="hyear">%s</p><div class="hbody">'
             '<p class="hwho"><strong>%s</strong></p><p class="hmeta">%s%s</p><p class="hidea">%s</p>'
             '<ul class="hadds" aria-label="%s">%s</ul>'

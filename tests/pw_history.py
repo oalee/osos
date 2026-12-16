@@ -5,11 +5,10 @@ At 375 and 1366, en and fa, light and dark: 16 cards in order under 5 era headin
 the year is left of the line at 1366 and above the card at 375 (mirrored in Farsi); with JavaScript off the cards are there and open; Choosing "Doubt" marks the five
 steps of the data file and a second choice clears; the labels are buttons with aria-pressed; Farsi: Persian digits in the years, no Latin letter outside bdi, the quote note;
 no English sentence in a Farsi card; every wiki and source link of the first card answers (wiki links all answer 200); contrast of year and label text at least 4.5 to 1. Exits 1 on any fault."""
-import os, re, sys, yaml
+import os, re, sys
 from playwright.sync_api import sync_playwright
 BASE = os.environ.get("BASE", "http://127.0.0.1:8094")
 OUT = os.environ.get("OUT", "/out")
-D = yaml.safe_load(open("/t/../site/learn/history-of-science.yml")) if os.path.exists("/t/../site/learn/history-of-science.yml") else None
 bad = []
 import functools; print = functools.partial(print, flush=True)
 
