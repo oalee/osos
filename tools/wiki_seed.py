@@ -88,12 +88,26 @@ TOPICS = {
     "critical-thinking": "Critical_thinking", "cognitive-biases": "Cognitive_bias", "logical-fallacies": "Fallacy",
     "civic-education": "Civics", "deliberative-polling": "Deliberative_opinion_poll", "polis": "Pol.is",
     "prebunking": "Inoculation_theory",
+    # added 2026-12-16: topics the Problems pages need. Pages with a second source carry `also` in their data file.
+    "edward-bernays": "Edward_Bernays", "manipulation": "Manipulation_(psychology)",
+    "publication-bias": "Publication_bias", "preregistration": "Preregistration_(science)",
+    "meta-analysis": "Meta-analysis", "effect-size": "Effect_size",
+    "article-processing-charges": "Article_processing_charge", "shadow-libraries": "Shadow_library",
+    "sanctions-and-science": "International_sanctions_against_Iran", "tutoring": "Tutoring",
+    "intelligent-tutoring-systems": "Intelligent_tutoring_system", "personalised-learning": "Personalized_learning",
+    "mother-tongue-education": "Multilingual_education", "citizens-assemblies": "Citizens'_assembly",
+    "vtaiwan": "VTaiwan", "participation": "Public_participation", "research-methods": "Research",
 }
 
 # The showcase subjects get a longer plain version (up to 120 words); the others up to 60 words.
 SHOWCASE = ["science", "scientific-method", "theory", "open-science", "democracy", "deliberative-democracy",
             "digital-democracy", "propaganda", "computational-propaganda", "critical-thinking", "cognitive-biases",
-            "logical-fallacies", "multimedia-learning", "education"]
+            "logical-fallacies", "multimedia-learning", "education",
+            # 2026-12-16: topics the Problems pages link to
+            "edward-bernays", "manipulation", "publication-bias", "preregistration", "meta-analysis", "effect-size",
+            "article-processing-charges", "shadow-libraries", "sanctions-and-science", "tutoring",
+            "intelligent-tutoring-systems", "personalised-learning", "mother-tongue-education", "citizens-assemblies",
+            "vtaiwan", "participation", "research-methods"]
 
 # Groups for the wiki index ("by discipline"): a page goes to the first group found on its broader chain.
 GROUPS = [("formal-sciences", "Formal sciences and computing"), ("natural-sciences", "Natural sciences"),
@@ -222,10 +236,13 @@ KIND_GROUP = {"project": "Projects", "proposal": "Proposals", "bug": "Bugs", "cl
               "decision": "Ideas, questions and decisions", "topic": "Narrower topics"}
 
 
-def deeper(slug, topic, summary, g):
+def deeper(slug, topic, summary, g, rec=None):
     title = summary["titles"]["canonical"]
     out = ["- [%s on Wikipedia](%s): the full article, its sources and its talk page" %
            (title.replace("_", " "), wikipedia_url(title))]
+    for a in (rec or {}).get("also") or []:
+        t2 = a["summary"]["titles"]["canonical"]
+        out.append("- [%s on Wikipedia](%s): the full article, its sources and its talk page" % (t2.replace("_", " "), wikipedia_url(t2)))
     u = topic.get("url")
     if u and "wikipedia.org" not in u:
         out.append("- [Source for the OSOS definition](%s)" % u)
@@ -240,6 +257,25 @@ def deeper(slug, topic, summary, g):
     return out
 
 
+def also_blocks(rec):
+    """Further quoted Wikipedia sources of a page (a topic that one article does not cover): same form as the first."""
+    out = []
+    for a in rec.get("also") or []:
+        sm = a["summary"]
+        c = sm["titles"]["canonical"]
+        ru = "https://en.wikipedia.org/w/index.php?title=%s&oldid=%s" % (urllib.parse.quote(c), sm.get("revision"))
+        hu = "https://en.wikipedia.org/w/index.php?title=%s&action=history" % urllib.parse.quote(c)
+        q = re.sub(r"\s+", " ", sm.get("extract") or "").strip()
+        if a.get("extra_quote"):
+            q += " " + a["extra_quote"]
+        out += ["> " + md_escape(q), "",
+                "*Source:* \"%s\", Wikipedia, [revision %s](%s) (%s) by [Wikipedia contributors](%s). Quoted unchanged from "
+                "Wikipedia (the summary%s); same licence as above." % (c.replace("_", " "), sm.get("revision"), ru,
+                                                       (sm.get("timestamp") or "")[:10], hu,
+                                                       " and further sentences from the opening of the article" if a.get("extra_quote") else ""), ""]
+    return out
+
+
 def write_page(slug, topic, rec, plain, nodes, links, pages, g):
     s = rec["summary"]
     canon = s["titles"]["canonical"]
@@ -248,9 +284,10 @@ def write_page(slug, topic, rec, plain, nodes, links, pages, g):
     hist_url = "https://en.wikipedia.org/w/index.php?title=%s&action=history" % urllib.parse.quote(canon)
     when = (s.get("timestamp") or "")[:10]
     title = topic["title"]
+    model = rec.get("model", MODEL)       # pages added later name the model that wrote them
     extract = re.sub(r"\s+", " ", s.get("extract") or "").strip()
     words = len(plain.split())
-    limit = 120 if slug in SHOWCASE else 60
+    limit = 120 if (slug in SHOWCASE or rec.get("also")) else 60
     if words > limit:
         sys.exit("plain version for %s has %d words (limit %d)" % (slug, words, limit))
     L = ["---",
@@ -258,7 +295,7 @@ def write_page(slug, topic, rec, plain, nodes, links, pages, g):
          "license: CC-BY-SA-4.0",
          "options:",
          "  provenance:",
-         "    made_by: %s" % yq("Wikipedia contributors (quoted lead summary); AI: %s (plain version, page assembly)" % MODEL),
+         "    made_by: %s" % yq("Wikipedia contributors (quoted lead summary); AI: %s (plain version, page assembly)" % model),
          "    prompt: %s" % PROMPT,
          "    human_reviewed: false",
          "  wiki:",
@@ -276,16 +313,18 @@ def write_page(slug, topic, rec, plain, nodes, links, pages, g):
          "",
          "## From Wikipedia",
          "",
-         "> " + md_escape(extract),
+         "> " + md_escape(extract + (" " + rec["extra_quote"] if rec.get("extra_quote") else "")),
          "",
          "*Source:* \"%s\", Wikipedia, [revision %s](%s) (%s) by [Wikipedia contributors](%s). "
-         "Text from Wikipedia, not written by OSOS; quoted unchanged from Wikipedia's page summary. "
+         "Text from Wikipedia, not written by OSOS; quoted unchanged from Wikipedia's page %s. "
          "Licence: [CC BY-SA 4.0](%s). This page is therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS." %
-         (canon.replace("_", " "), rev, rev_url, when, hist_url, LICENCE_URL),
+         (canon.replace("_", " "), rev, rev_url, when, hist_url,
+          "summary and further sentences from the opening of the article" if rec.get("extra_quote") else "summary", LICENCE_URL),
          "",
+         ] + also_blocks(rec) + [
          "## In plain words",
          "",
-         "*AI draft (%s) based on the summary above; not yet checked by a person ([osos/Q-011](../decisions.md#q-011)).*" % MODEL,
+         "*AI draft (%s) based on the summary above; not yet checked by a person ([osos/Q-011](../decisions.md#q-011)).*" % model,
          "",
          plain,
          "",
@@ -293,7 +332,7 @@ def write_page(slug, topic, rec, plain, nodes, links, pages, g):
          ""]
     L += connections(slug, nodes, links, pages)
     L += ["", "## Go deeper", ""]
-    L += deeper(slug, topic, s, g)
+    L += deeper(slug, topic, s, g, rec)
     L += ["", "Next: [all wiki topics](../wiki.md) · [how OSOS imports from Wikipedia](../proposals/wiki-import/wiki-import.md)", ""]
     with open(os.path.join(WIKI_DIR, "wiki-%s.md" % slug), "w", encoding="utf-8") as f:
         f.write("\n".join(L))

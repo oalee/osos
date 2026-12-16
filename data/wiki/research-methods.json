@@ -1,0 +1,102 @@
+{
+ "requested_title": "Research",
+ "fetched": "2026-12-16T18:02:31Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Research",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Research",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Research</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q42240",
+  "titles": {
+   "canonical": "Research",
+   "normalized": "Research",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Research</span></span>"
+  },
+  "pageid": 25524,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Gnome-network-wireless.svg/330px-Gnome-network-wireless.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 330
+  },
+  "originalimage": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Gnome-network-wireless.svg/60px-Gnome-network-wireless.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 48,
+   "height": 48
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1387524791",
+  "tid": "cb58f427-e7ef-11f1-bfbb-c79a9482ac63",
+  "timestamp": "2026-11-24T10:14:12Z",
+  "description": "Systematic study undertaken to increase knowledge",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Research",
+    "revisions": "https://en.wikipedia.org/wiki/Research?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Research?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Research"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Research",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Research",
+    "edit": "https://en.wikipedia.org/wiki/Research?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Research"
+   }
+  },
+  "extract": "Research is creative and systematic work undertaken to increase the stock of knowledge. It involves the collection, organization, and analysis of evidence to increase understanding of a topic, characterized by a particular attentiveness to controlling sources of bias and error. These activities are characterized by accounting and controlling for biases. A research project may be an expansion of past work in the field. To test the validity of instruments, procedures, or experiments, research may replicate elements of prior projects or the project as a whole.",
+  "extract_html": "<p><b>Research</b> is creative and systematic work undertaken to increase the stock of knowledge. It involves the collection, organization, and analysis of evidence to increase understanding of a topic, characterized by a particular attentiveness to controlling sources of bias and error. These activities are characterized by accounting and controlling for biases. A research project may be an expansion of past work in the field. To test the validity of instruments, procedures, or experiments, research may replicate elements of prior projects or the project as a whole.</p>"
+ },
+ "also": [
+  {
+   "requested_title": "Research_design",
+   "fetched": "2026-12-16T18:02:34Z",
+   "summary": {
+    "type": "standard",
+    "title": "Research design",
+    "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Research design</span></span>",
+    "namespace": {
+     "id": 0,
+     "text": ""
+    },
+    "wikibase_item": "Q1438035",
+    "titles": {
+     "canonical": "Research_design",
+     "normalized": "Research design",
+     "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Research design</span></span>"
+    },
+    "pageid": 3345681,
+    "lang": "en",
+    "dir": "ltr",
+    "revision": "1361189808",
+    "tid": "e1269794-712f-11f1-b2f4-db66d1b0a4d3",
+    "timestamp": "2026-06-26T07:23:08Z",
+    "description": "Overall strategy utilized to carry out research",
+    "description_source": "local",
+    "content_urls": {
+     "desktop": {
+      "page": "https://en.wikipedia.org/wiki/Research_design",
+      "revisions": "https://en.wikipedia.org/wiki/Research_design?action=history",
+      "edit": "https://en.wikipedia.org/wiki/Research_design?action=edit",
+      "talk": "https://en.wikipedia.org/wiki/Talk:Research_design"
+     },
+     "mobile": {
+      "page": "https://en.wikipedia.org/wiki/Research_design",
+      "revisions": "https://en.wikipedia.org/wiki/Special:History/Research_design",
+      "edit": "https://en.wikipedia.org/wiki/Research_design?action=edit",
+      "talk": "https://en.wikipedia.org/wiki/Talk:Research_design"
+     }
+    },
+    "extract": "Research design refers to the overall strategy utilized to answer research questions. A research design typically outlines the theories and models underlying a project; the research question(s) of a project; a strategy for gathering data and information; and a strategy for producing answers from the data. A strong research design yields valid answers to research questions while weak designs yield unreliable, imprecise or irrelevant answers.",
+    "extract_html": "<p><b>Research design</b> refers to the overall strategy utilized to answer research questions. A research design typically outlines the theories and models underlying a project; the research question(s) of a project; a strategy for gathering data and information; and a strategy for producing answers from the data. A strong research design yields valid answers to research questions while weak designs yield unreliable, imprecise or irrelevant answers.</p>"
+   },
+   "extra_quote": "The design of a study defines the study type (descriptive, correlational, semi-experimental, experimental, review, meta-analytic) and sub-type (e.g., descriptive-longitudinal case study), research problem, hypotheses, independent and dependent variables, experimental design, and, if applicable, data collection methods and a statistical analysis plan."
+  }
+ ],
+ "model": "claude-sonnet-5-5"
+}

@@ -1,0 +1,47 @@
+{
+ "requested_title": "Effect_size",
+ "fetched": "2026-12-16T18:01:47Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Effect_size",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Effect size",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Effect size</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q1287978",
+  "titles": {
+   "canonical": "Effect_size",
+   "normalized": "Effect size",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Effect size</span></span>"
+  },
+  "pageid": 437276,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390044551",
+  "tid": "187c926d-f1fe-11f1-9eef-2282b50bcb21",
+  "timestamp": "2026-12-07T05:21:46Z",
+  "description": "Statistical measure of the magnitude of a phenomenon",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Effect_size",
+    "revisions": "https://en.wikipedia.org/wiki/Effect_size?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Effect_size?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Effect_size"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Effect_size",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Effect_size",
+    "edit": "https://en.wikipedia.org/wiki/Effect_size?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Effect_size"
+   }
+  },
+  "extract": "In statistics, an effect size is a quantitative measure of the magnitude and often direction of a phenomenon. It can refer to the value of a statistic calculated from a sample of data, the value of one parameter for a hypothetical population, or the equation that operationalizes how statistics or parameters lead to the effect size value. Examples of effect sizes include the correlation between two variables, the regression coefficient in a regression, the mean difference, the standardised mean differences, and the risk of a particular event. Effect sizes are a complementary tool for statistical hypothesis testing, and play an important role in statistical power analyses to assess the sample size required for new experiments. Effect size calculations are fundamental to meta-analysis, which aims to provide the combined effect size based on data from multiple studies. The group of data-analysis methods concerning effect sizes is referred to as estimation statistics.",
+  "extract_html": "<p>In statistics, an <b>effect size</b> is a quantitative measure of the magnitude and often direction of a phenomenon. It can refer to the value of a statistic calculated from a sample of data, the value of one parameter for a hypothetical population, or the equation that operationalizes how statistics or parameters lead to the effect size value. Examples of effect sizes include the correlation between two variables, the regression coefficient in a regression, the mean difference, the standardised mean differences, and the risk of a particular event. Effect sizes are a complementary tool for statistical hypothesis testing, and play an important role in statistical power analyses to assess the sample size required for new experiments. Effect size calculations are fundamental to meta-analysis, which aims to provide the combined effect size based on data from multiple studies. The group of data-analysis methods concerning effect sizes is referred to as estimation statistics.</p>"
+ },
+ "extra_quote": "Reporting effect sizes or estimates thereof (effect estimate [EE], estimate of effect) is considered good practice when presenting empirical research findings in many fields. The reporting of effect sizes facilitates the interpretation of the importance of a research result, in contrast to its statistical significance.",
+ "model": "claude-sonnet-5-5"
+}

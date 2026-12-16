@@ -1,0 +1,46 @@
+{
+ "requested_title": "Intelligent_tutoring_system",
+ "fetched": "2026-12-16T18:02:08Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Intelligent_tutoring_system",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Intelligent tutoring system",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Intelligent tutoring system</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q3055492",
+  "titles": {
+   "canonical": "Intelligent_tutoring_system",
+   "normalized": "Intelligent tutoring system",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Intelligent tutoring system</span></span>"
+  },
+  "pageid": 3765637,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1387429661",
+  "tid": "72f10a37-e78d-11f1-a7d8-cc3ecc0e9d07",
+  "timestamp": "2026-11-23T22:30:13Z",
+  "description": "Computer system to provide instruction to learners",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Intelligent_tutoring_system",
+    "revisions": "https://en.wikipedia.org/wiki/Intelligent_tutoring_system?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Intelligent_tutoring_system?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Intelligent_tutoring_system"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Intelligent_tutoring_system",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Intelligent_tutoring_system",
+    "edit": "https://en.wikipedia.org/wiki/Intelligent_tutoring_system?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Intelligent_tutoring_system"
+   }
+  },
+  "extract": "An intelligent tutoring system (ITS) is a computer system that imitates human tutors and aims to provide immediate and customized instruction or feedback to learners, usually without requiring intervention from a human teacher. ITSs have the common goal of enabling learning in a meaningful and effective manner by using a variety of computing technologies. There are many examples of ITSs being used in both formal education and professional settings in which they have demonstrated their capabilities and limitations. There is a close relationship between intelligent tutoring, cognitive learning theories and design; and there is ongoing research to improve the effectiveness of ITS. An ITS typically aims to replicate the demonstrated benefits of one-to-one, personalized tutoring, in contexts where students would otherwise have access to one-to-many instruction from a single teacher, or no teacher at all. ITSs are often designed with the goal of providing access to high quality education to each and every student.",
+  "extract_html": "<p>An <b>intelligent tutoring system</b> (<b>ITS</b>) is a computer system that imitates human tutors and aims to provide immediate and customized instruction or feedback to learners, usually without requiring intervention from a human teacher. ITSs have the common goal of enabling learning in a meaningful and effective manner by using a variety of computing technologies. There are many examples of ITSs being used in both formal education and professional settings in which they have demonstrated their capabilities and limitations. There is a close relationship between intelligent tutoring, cognitive learning theories and design; and there is ongoing research to improve the effectiveness of ITS. An ITS typically aims to replicate the demonstrated benefits of one-to-one, personalized tutoring, in contexts where students would otherwise have access to one-to-many instruction from a single teacher, or no teacher at all. ITSs are often designed with the goal of providing access to high quality education to each and every student.</p>"
+ },
+ "model": "claude-sonnet-5-5"
+}

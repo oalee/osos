@@ -1,0 +1,103 @@
+{
+ "requested_title": "International_sanctions_against_Iran",
+ "fetched": "2026-12-16T18:01:57Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/International_sanctions_against_Iran",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "International sanctions against Iran",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">International sanctions against Iran</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q2038124",
+  "titles": {
+   "canonical": "International_sanctions_against_Iran",
+   "normalized": "International sanctions against Iran",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">International sanctions against Iran</span></span>"
+  },
+  "pageid": 25699056,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1391293537",
+  "tid": "7246fa2c-f6f1-11f1-b9f4-42d8abfba3ea",
+  "timestamp": "2026-12-13T12:33:49Z",
+  "description": "Economic sanctions against Iran by the United States and other countries",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/International_sanctions_against_Iran",
+    "revisions": "https://en.wikipedia.org/wiki/International_sanctions_against_Iran?action=history",
+    "edit": "https://en.wikipedia.org/wiki/International_sanctions_against_Iran?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:International_sanctions_against_Iran"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/International_sanctions_against_Iran",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/International_sanctions_against_Iran",
+    "edit": "https://en.wikipedia.org/wiki/International_sanctions_against_Iran?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:International_sanctions_against_Iran"
+   }
+  },
+  "extract": "International sanctions against Iran are a set of punitive economic and diplomatic measures imposed against Iran by the United Nations, and also unilaterally by the United States, the European Union, and numerous other countries and international bodies. These sanctions have been applied in response to a range of Iranian policies, including its nuclear programme, alleged support for terrorism, human rights violations, and its military conduct in the Persian Gulf. Iran was the most heavily sanctioned country in the world until Russia surpassed it following the 2022 Russian invasion of Ukraine.",
+  "extract_html": "<p><b>International sanctions against Iran</b> are a set of punitive economic and diplomatic measures imposed against Iran by the United Nations, and also unilaterally by the United States, the European Union, and numerous other countries and international bodies. These sanctions have been applied in response to a range of Iranian policies, including its nuclear programme, alleged support for terrorism, human rights violations, and its military conduct in the Persian Gulf. Iran was the most heavily sanctioned country in the world until Russia surpassed it following the 2022 Russian invasion of Ukraine.</p>"
+ },
+ "extra_quote": "The sanctions had significant effects on Iran's economy, contributing to a considerable currency depreciation, high inflation, declining oil revenues, and restrictions on access to the international financial system. Banking and financial restrictions also complicated the import of humanitarian goods, including medicines, despite formal exemptions for such trade.",
+ "also": [
+  {
+   "requested_title": "Science_and_technology_in_Iran",
+   "fetched": "2026-12-16T18:04:07Z",
+   "summary": {
+    "type": "standard",
+    "title": "Science and technology in Iran",
+    "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Science and technology in Iran</span></span>",
+    "namespace": {
+     "id": 0,
+     "text": ""
+    },
+    "wikibase_item": "Q3098436",
+    "titles": {
+     "canonical": "Science_and_technology_in_Iran",
+     "normalized": "Science and technology in Iran",
+     "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Science and technology in Iran</span></span>"
+    },
+    "pageid": 26656516,
+    "thumbnail": {
+     "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Omid_0665.jpg/330px-Omid_0665.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+     "width": 330,
+     "height": 248
+    },
+    "originalimage": {
+     "source": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Omid_0665.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+     "width": 3648,
+     "height": 2736
+    },
+    "lang": "en",
+    "dir": "ltr",
+    "revision": "1391617874",
+    "tid": "09c45962-f854-11f1-91e8-d89e4531974b",
+    "timestamp": "2026-12-15T06:52:05Z",
+    "description": "Overview of scientific and technological developments in Iran/Persia",
+    "description_source": "local",
+    "content_urls": {
+     "desktop": {
+      "page": "https://en.wikipedia.org/wiki/Science_and_technology_in_Iran",
+      "revisions": "https://en.wikipedia.org/wiki/Science_and_technology_in_Iran?action=history",
+      "edit": "https://en.wikipedia.org/wiki/Science_and_technology_in_Iran?action=edit",
+      "talk": "https://en.wikipedia.org/wiki/Talk:Science_and_technology_in_Iran"
+     },
+     "mobile": {
+      "page": "https://en.wikipedia.org/wiki/Science_and_technology_in_Iran",
+      "revisions": "https://en.wikipedia.org/wiki/Special:History/Science_and_technology_in_Iran",
+      "edit": "https://en.wikipedia.org/wiki/Science_and_technology_in_Iran?action=edit",
+      "talk": "https://en.wikipedia.org/wiki/Talk:Science_and_technology_in_Iran"
+     }
+    },
+    "extract": "Iran has made considerable advances in science and technology through education and training, despite international sanctions in almost all aspects of research during the past 30 years. Iran's university population increased from 100,000 in 1979 to 4.7 million in 2016. In recent years, the growth in Iran's scientific output is reported to be the fastest in the world.",
+    "extract_html": "<p>Iran has made considerable advances in science and technology through education and training, despite international sanctions in almost all aspects of research during the past 30 years. Iran's university population increased from 100,000 in 1979 to 4.7 million in 2016. In recent years, the growth in Iran's scientific output is reported to be the fastest in the world.</p>"
+   },
+   "extra_quote": "Considering the country's brain drain and its poor political relationship with the United States and some other Western countries, Iran's scientific community remains productive, even while economic sanctions make it difficult for universities to buy equipment or to send people to the United States to attend scientific meetings."
+  }
+ ],
+ "model": "claude-sonnet-5-5"
+}

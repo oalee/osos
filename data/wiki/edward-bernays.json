@@ -1,0 +1,57 @@
+{
+ "requested_title": "Edward_Bernays",
+ "fetched": "2026-12-16T18:01:29Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Edward_Bernays",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Edward Bernays",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Edward Bernays</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q434839",
+  "titles": {
+   "canonical": "Edward_Bernays",
+   "normalized": "Edward Bernays",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Edward Bernays</span></span>"
+  },
+  "pageid": 158130,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Edward_Bernays_cropped.png/330px-Edward_Bernays_cropped.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 412
+  },
+  "originalimage": {
+   "source": "https://upload.wikimedia.org/wikipedia/commons/6/61/Edward_Bernays_cropped.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "width": 403,
+   "height": 503
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1389809681",
+  "tid": "8174e4e6-f0ee-11f1-8586-bb0396eefedc",
+  "timestamp": "2026-12-05T20:57:39Z",
+  "description": "American public relations pioneer (1891–1995)",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Edward_Bernays",
+    "revisions": "https://en.wikipedia.org/wiki/Edward_Bernays?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Edward_Bernays?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Edward_Bernays"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Edward_Bernays",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Edward_Bernays",
+    "edit": "https://en.wikipedia.org/wiki/Edward_Bernays?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Edward_Bernays"
+   }
+  },
+  "extract": "Edward Louis Bernays was an Austrian-American pioneer in the field of public relations and propaganda, referred to in his obituary as \"the father of public relations\". While credited with advancing the profession of public relations, his techniques have been criticized for manipulating public opinion, often in ways that undermined individual autonomy and democratic values.",
+  "extract_html": "<p><b>Edward Louis Bernays</b> was an Austrian-American pioneer in the field of public relations and propaganda, referred to in his obituary as \"the father of public relations\". While credited with advancing the profession of public relations, his techniques have been criticized for manipulating public opinion, often in ways that undermined individual autonomy and democratic values.</p>"
+ },
+ "extra_quote": "Of his many books, Crystallizing Public Opinion (1923) and Propaganda (1928) gained special attention as early efforts to define and theorize the field of public relations. Citing works of writers such as Gustave Le Bon, Wilfred Trotter, Walter Lippmann, and Sigmund Freud (his own double uncle), he described the masses as irrational and subject to herd instinct—and he outlined how skilled practitioners could use crowd psychology and psychoanalysis to control them in desired ways.",
+ "model": "claude-sonnet-5-5"
+}

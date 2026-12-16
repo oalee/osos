@@ -1,0 +1,47 @@
+{
+ "requested_title": "Publication_bias",
+ "fetched": "2026-12-16T18:01:37Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Publication_bias",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Publication bias",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Publication bias</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q919364",
+  "titles": {
+   "canonical": "Publication_bias",
+   "normalized": "Publication bias",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Publication bias</span></span>"
+  },
+  "pageid": 511115,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1368850151",
+  "tid": "b5dff61d-957d-11f1-b433-9ba66f569316",
+  "timestamp": "2026-08-11T12:10:58Z",
+  "description": "Higher probability of publishing results showing a significant finding",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Publication_bias",
+    "revisions": "https://en.wikipedia.org/wiki/Publication_bias?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Publication_bias?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Publication_bias"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Publication_bias",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Publication_bias",
+    "edit": "https://en.wikipedia.org/wiki/Publication_bias?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Publication_bias"
+   }
+  },
+  "extract": "In published academic research, publication bias occurs when the outcome of an experiment or research study biases the decision to publish or otherwise distribute it. Publishing only results that show a significant finding disturbs the balance of findings in favor of positive results. The study of publication bias is an important topic in metascience.",
+  "extract_html": "<p>In published academic research, <b>publication bias</b> occurs when the outcome of an experiment or research study biases the decision to publish or otherwise distribute it. Publishing only results that show a significant finding disturbs the balance of findings in favor of positive results. The study of publication bias is an important topic in metascience.</p>"
+ },
+ "extra_quote": "Despite similar quality of execution and design, papers with statistically significant results are three times more likely to be published than those with null results. This unduly motivates researchers to manipulate their practices to ensure statistically significant results, such as by data dredging.",
+ "model": "claude-sonnet-5-5"
+}

@@ -166,6 +166,8 @@ project:
           hidden: true
         - file: wiki/wiki-argumentation.md
           hidden: true
+        - file: wiki/wiki-article-processing-charges.md
+          hidden: true
         - file: wiki/wiki-artificial-intelligence.md
           hidden: true
         - file: wiki/wiki-astronomy.md
@@ -177,6 +179,8 @@ project:
         - file: wiki/wiki-chemistry.md
           hidden: true
         - file: wiki/wiki-citizen-science.md
+          hidden: true
+        - file: wiki/wiki-citizens-assemblies.md
           hidden: true
         - file: wiki/wiki-civic-education.md
           hidden: true
@@ -224,6 +228,10 @@ project:
           hidden: true
         - file: wiki/wiki-educational-sciences.md
           hidden: true
+        - file: wiki/wiki-edward-bernays.md
+          hidden: true
+        - file: wiki/wiki-effect-size.md
+          hidden: true
         - file: wiki/wiki-engineering.md
           hidden: true
         - file: wiki/wiki-epistemology.md
@@ -252,6 +260,8 @@ project:
           hidden: true
         - file: wiki/wiki-information-retrieval.md
           hidden: true
+        - file: wiki/wiki-intelligent-tutoring-systems.md
+          hidden: true
         - file: wiki/wiki-inter-annotator-agreement.md
           hidden: true
         - file: wiki/wiki-internet-research-ethics.md
@@ -272,11 +282,17 @@ project:
           hidden: true
         - file: wiki/wiki-machine-learning.md
           hidden: true
+        - file: wiki/wiki-manipulation.md
+          hidden: true
         - file: wiki/wiki-mathematics.md
           hidden: true
         - file: wiki/wiki-media-literacy.md
           hidden: true
         - file: wiki/wiki-medicine.md
+          hidden: true
+        - file: wiki/wiki-meta-analysis.md
+          hidden: true
+        - file: wiki/wiki-mother-tongue-education.md
           hidden: true
         - file: wiki/wiki-multimedia-learning.md
           hidden: true
@@ -294,7 +310,11 @@ project:
           hidden: true
         - file: wiki/wiki-open-source.md
           hidden: true
+        - file: wiki/wiki-participation.md
+          hidden: true
         - file: wiki/wiki-peer-review.md
+          hidden: true
+        - file: wiki/wiki-personalised-learning.md
           hidden: true
         - file: wiki/wiki-persuasion.md
           hidden: true
@@ -312,6 +332,8 @@ project:
           hidden: true
         - file: wiki/wiki-prebunking.md
           hidden: true
+        - file: wiki/wiki-preregistration.md
+          hidden: true
         - file: wiki/wiki-privacy.md
           hidden: true
         - file: wiki/wiki-propaganda.md
@@ -320,17 +342,25 @@ project:
           hidden: true
         - file: wiki/wiki-public-health.md
           hidden: true
+        - file: wiki/wiki-publication-bias.md
+          hidden: true
         - file: wiki/wiki-quantum-mechanics.md
           hidden: true
         - file: wiki/wiki-replication.md
           hidden: true
         - file: wiki/wiki-research-ethics.md
           hidden: true
+        - file: wiki/wiki-research-methods.md
+          hidden: true
+        - file: wiki/wiki-sanctions-and-science.md
+          hidden: true
         - file: wiki/wiki-science-communication.md
           hidden: true
         - file: wiki/wiki-science.md
           hidden: true
         - file: wiki/wiki-scientific-method.md
+          hidden: true
+        - file: wiki/wiki-shadow-libraries.md
           hidden: true
         - file: wiki/wiki-social-bots.md
           hidden: true
@@ -348,7 +378,11 @@ project:
           hidden: true
         - file: wiki/wiki-theory.md
           hidden: true
+        - file: wiki/wiki-tutoring.md
+          hidden: true
         - file: wiki/wiki-version-control.md
+          hidden: true
+        - file: wiki/wiki-vtaiwan.md
           hidden: true
         - file: wiki/wiki-woman-life-freedom.md
           hidden: true

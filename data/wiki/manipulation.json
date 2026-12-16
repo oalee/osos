@@ -1,0 +1,102 @@
+{
+ "requested_title": "Manipulation_(psychology)",
+ "fetched": "2026-12-16T18:01:32Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Manipulation_%28psychology%29",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Manipulation (psychology)",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Manipulation (psychology)</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q905726",
+  "titles": {
+   "canonical": "Manipulation_(psychology)",
+   "normalized": "Manipulation (psychology)",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Manipulation (psychology)</span></span>"
+  },
+  "pageid": 24499728,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1391533159",
+  "tid": "b41491af-f804-11f1-97e0-2e80df61c543",
+  "timestamp": "2026-12-14T21:24:11Z",
+  "description": "Exploitative type of social influence",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Manipulation_(psychology)",
+    "revisions": "https://en.wikipedia.org/wiki/Manipulation_(psychology)?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Manipulation_(psychology)?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Manipulation_(psychology)"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Manipulation_(psychology)",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Manipulation_(psychology)",
+    "edit": "https://en.wikipedia.org/wiki/Manipulation_(psychology)?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Manipulation_(psychology)"
+   }
+  },
+  "extract": "In psychology, manipulation is defined as a deliberate action that aims to influence or control another person in an underhanded or subtle manner which facilitates one's personal motives. Methods someone may use to manipulate another person may include seduction, suggestion, coercion, and blackmail. Manipulation is generally considered a dishonest form of social influence as it is used at the expense of others. Humans are inherently capable of manipulative and deceptive behavior, with the main differences being that of specific personality characteristics or disorders.",
+  "extract_html": "<p>In psychology, <b>manipulation</b> is defined as a deliberate action that aims to influence or <span class=\"extiw\">control</span> another person in an underhanded or subtle manner which facilitates one's personal motives. Methods someone may use to manipulate another person may include seduction, suggestion, coercion, and blackmail. Manipulation is generally considered a dishonest form of social influence as it is used at the expense of others. Humans are inherently capable of manipulative and deceptive behavior, with the main differences being that of specific personality characteristics or disorders.</p>"
+ },
+ "also": [
+  {
+   "requested_title": "Media_manipulation",
+   "fetched": "2026-12-16T18:01:34Z",
+   "summary": {
+    "type": "standard",
+    "title": "Media manipulation",
+    "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Media manipulation</span></span>",
+    "namespace": {
+     "id": 0,
+     "text": ""
+    },
+    "wikibase_item": "Q12606852",
+    "titles": {
+     "canonical": "Media_manipulation",
+     "normalized": "Media manipulation",
+     "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Media manipulation</span></span>"
+    },
+    "pageid": 210661,
+    "thumbnail": {
+     "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Kozera_DTV.jpg/330px-Kozera_DTV.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+     "width": 330,
+     "height": 234
+    },
+    "originalimage": {
+     "source": "https://upload.wikimedia.org/wikipedia/commons/d/db/Kozera_DTV.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+     "width": 815,
+     "height": 577
+    },
+    "lang": "en",
+    "dir": "ltr",
+    "revision": "1389043939",
+    "tid": "46d819b6-ed8b-11f1-93ab-15ac5ea386e4",
+    "timestamp": "2026-12-01T13:29:47Z",
+    "description": "Techniques in which partisans create an image that favours their interests",
+    "description_source": "local",
+    "content_urls": {
+     "desktop": {
+      "page": "https://en.wikipedia.org/wiki/Media_manipulation",
+      "revisions": "https://en.wikipedia.org/wiki/Media_manipulation?action=history",
+      "edit": "https://en.wikipedia.org/wiki/Media_manipulation?action=edit",
+      "talk": "https://en.wikipedia.org/wiki/Talk:Media_manipulation"
+     },
+     "mobile": {
+      "page": "https://en.wikipedia.org/wiki/Media_manipulation",
+      "revisions": "https://en.wikipedia.org/wiki/Special:History/Media_manipulation",
+      "edit": "https://en.wikipedia.org/wiki/Media_manipulation?action=edit",
+      "talk": "https://en.wikipedia.org/wiki/Talk:Media_manipulation"
+     }
+    },
+    "extract": "Media manipulation refers to orchestrated campaigns in which actors exploit the distinctive features of broadcasting mass communications or digital media platforms to mislead, misinform, or create a narrative that advances the interests and agendas of perpetrators of such campaigns.",
+    "extract_html": "<p><b>Media manipulation</b> refers to orchestrated campaigns in which actors exploit the distinctive features of broadcasting mass communications or digital media platforms to mislead, misinform, or create a narrative that advances the interests and agendas of perpetrators of such campaigns.</p>"
+   },
+   "extra_quote": "In practice, media manipulation tactics may include the use of rhetorical strategies, including logical fallacies, deceptive content like disinformation, and propaganda techniques, and often involve the suppression of information or points of view by crowding them out, by inducing other people or groups of people to stop listening to certain arguments, or by simply diverting attention elsewhere."
+  }
+ ],
+ "model": "claude-sonnet-5-5"
+}

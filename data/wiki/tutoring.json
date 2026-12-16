@@ -1,0 +1,145 @@
+{
+ "requested_title": "Tutoring",
+ "fetched": "2026-12-16T18:02:00Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Tutoring",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Tutoring",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Tutoring</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q901222",
+  "titles": {
+   "canonical": "Tutoring",
+   "normalized": "Tutoring",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Tutoring</span></span>"
+  },
+  "pageid": 299965,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Jan_Lievens_%28Dutch_-_Prince_Charles_Louis_of_the_Palatinate_with_his_Tutor_Wolrad_von_Plessen_in_Historical_Dress_-_Google_Art_Project.jpg/330px-Jan_Lievens_%28Dutch_-_Prince_Charles_Louis_of_the_Palatinate_with_his_Tutor_Wolrad_von_Plessen_in_Historical_Dress_-_Google_Art_Project.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 354
+  },
+  "originalimage": {
+   "source": "https://upload.wikimedia.org/wikipedia/commons/7/71/Jan_Lievens_%28Dutch_-_Prince_Charles_Louis_of_the_Palatinate_with_his_Tutor_Wolrad_von_Plessen_in_Historical_Dress_-_Google_Art_Project.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "width": 3611,
+   "height": 3873
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1386656240",
+  "tid": "318cf0e3-e451-11f1-adf3-9dc5e558b4e1",
+  "timestamp": "2026-11-19T19:41:20Z",
+  "description": "Private academic lessons",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Tutoring",
+    "revisions": "https://en.wikipedia.org/wiki/Tutoring?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Tutoring?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Tutoring"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Tutoring",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Tutoring",
+    "edit": "https://en.wikipedia.org/wiki/Tutoring?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Tutoring"
+   }
+  },
+  "extract": "Tutoring is private academic help, usually provided by an expert teacher; someone with deep knowledge or defined expertise in a particular subject or set of subjects.",
+  "extract_html": "<p><b>Tutoring</b> is private academic help, usually provided by an expert teacher; someone with deep knowledge or defined expertise in a particular subject or set of subjects.</p>"
+ },
+ "also": [
+  {
+   "requested_title": "Mastery_learning",
+   "fetched": "2026-12-16T18:02:03Z",
+   "summary": {
+    "type": "standard",
+    "title": "Mastery learning",
+    "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Mastery learning</span></span>",
+    "namespace": {
+     "id": 0,
+     "text": ""
+    },
+    "wikibase_item": "Q861413",
+    "titles": {
+     "canonical": "Mastery_learning",
+     "normalized": "Mastery learning",
+     "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Mastery learning</span></span>"
+    },
+    "pageid": 3389587,
+    "lang": "en",
+    "dir": "ltr",
+    "revision": "1389949136",
+    "tid": "87c19d26-f19c-11f1-bc0b-6fc4fe3e02f8",
+    "timestamp": "2026-12-06T17:43:22Z",
+    "description": "Instructional strategy and educational philosophy",
+    "description_source": "local",
+    "content_urls": {
+     "desktop": {
+      "page": "https://en.wikipedia.org/wiki/Mastery_learning",
+      "revisions": "https://en.wikipedia.org/wiki/Mastery_learning?action=history",
+      "edit": "https://en.wikipedia.org/wiki/Mastery_learning?action=edit",
+      "talk": "https://en.wikipedia.org/wiki/Talk:Mastery_learning"
+     },
+     "mobile": {
+      "page": "https://en.wikipedia.org/wiki/Mastery_learning",
+      "revisions": "https://en.wikipedia.org/wiki/Special:History/Mastery_learning",
+      "edit": "https://en.wikipedia.org/wiki/Mastery_learning?action=edit",
+      "talk": "https://en.wikipedia.org/wiki/Talk:Mastery_learning"
+     }
+    },
+    "extract": "Mastery learning is an instructional strategy and educational philosophy that emphasizes the importance of students achieving a high level of competence in prerequisite knowledge before moving on to new material. This approach involves providing students with individualized support and repeated opportunities to demonstrate mastery through assessments. If a student does not initially achieve mastery, they receive additional instruction and support until they do. Mastery learning is based on the idea that all students can learn effectively with appropriate instruction and sufficient time, and it contrasts with traditional teaching methods that often focus on covering a set amount of material within a fixed timeframe, regardless of individual student needs.",
+    "extract_html": "<p><b>Mastery learning</b> is an instructional strategy and educational philosophy that emphasizes the importance of students achieving a high level of competence in prerequisite knowledge before moving on to new material. This approach involves providing students with individualized support and repeated opportunities to demonstrate mastery through assessments. If a student does not initially achieve mastery, they receive additional instruction and support until they do. Mastery learning is based on the idea that all students can learn effectively with appropriate instruction and sufficient time, and it contrasts with traditional teaching methods that often focus on covering a set amount of material within a fixed timeframe, regardless of individual student needs.</p>"
+   }
+  },
+  {
+   "requested_title": "Bloom's_2_sigma_problem",
+   "fetched": "2026-12-16T18:02:05Z",
+   "summary": {
+    "type": "standard",
+    "title": "Bloom's 2 sigma problem",
+    "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Bloom&#039;s 2 sigma problem</span></span>",
+    "namespace": {
+     "id": 0,
+     "text": ""
+    },
+    "wikibase_item": "Q4928133",
+    "titles": {
+     "canonical": "Bloom's_2_sigma_problem",
+     "normalized": "Bloom's 2 sigma problem",
+     "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Bloom&#039;s 2 sigma problem</span></span>"
+    },
+    "pageid": 25828468,
+    "lang": "en",
+    "dir": "ltr",
+    "revision": "1387638781",
+    "tid": "055fdfba-e85c-11f1-8305-46c28776fdf5",
+    "timestamp": "2026-11-24T23:08:55Z",
+    "description": "Educational phenomenon of greatly improved performance by tutored learners",
+    "description_source": "local",
+    "content_urls": {
+     "desktop": {
+      "page": "https://en.wikipedia.org/wiki/Bloom's_2_sigma_problem",
+      "revisions": "https://en.wikipedia.org/wiki/Bloom's_2_sigma_problem?action=history",
+      "edit": "https://en.wikipedia.org/wiki/Bloom's_2_sigma_problem?action=edit",
+      "talk": "https://en.wikipedia.org/wiki/Talk:Bloom's_2_sigma_problem"
+     },
+     "mobile": {
+      "page": "https://en.wikipedia.org/wiki/Bloom's_2_sigma_problem",
+      "revisions": "https://en.wikipedia.org/wiki/Special:History/Bloom's_2_sigma_problem",
+      "edit": "https://en.wikipedia.org/wiki/Bloom's_2_sigma_problem?action=edit",
+      "talk": "https://en.wikipedia.org/wiki/Talk:Bloom's_2_sigma_problem"
+     }
+    },
+    "extract": "Bloom's 2 sigma problem refers to the educational phenomenon that the average student tutored one-to-one using mastery learning techniques performed two standard deviations better than students educated in a classroom environment. It was originally observed by educational psychologist Benjamin Bloom and reported in 1984 in the journal Educational Researcher. Bloom's paper analyzed the dissertation results of University of Chicago PhD students Joanne Anania and Joseph Arthur Burke. Bloom reported that \"the average tutored student was above 98% of the students in the control class\". Additionally, the variation of the students' achievement changed: \"about 90% of the tutored students ... attained the level of summative achievement reached by only the highest 20%\" of the control class.",
+    "extract_html": "<p><b>Bloom's 2 sigma problem</b> refers to the educational phenomenon that the average student tutored one-to-one using mastery learning techniques performed two standard deviations better than students educated in a classroom environment. It was originally observed by educational psychologist Benjamin Bloom and reported in 1984 in the journal <i>Educational Researcher</i>. Bloom's paper analyzed the dissertation results of University of Chicago PhD students Joanne Anania and Joseph Arthur Burke. Bloom reported that \"the average tutored student was above 98% of the students in the control class\". Additionally, the variation of the students' achievement changed: \"about 90% of the tutored students ... attained the level of summative achievement reached by only the highest 20%\" of the control class.</p>"
+   },
+   "extra_quote": "The phenomenon's associated problem, as described by Bloom, was to \"find methods of group instruction as effective as one-to-one tutoring\"."
+  }
+ ],
+ "model": "claude-sonnet-5-5"
+}

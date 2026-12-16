@@ -1,0 +1,46 @@
+{
+ "requested_title": "Article_processing_charge",
+ "fetched": "2026-12-16T18:01:50Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Article_processing_charge",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Article processing charge",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Article processing charge</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q15291071",
+  "titles": {
+   "canonical": "Article_processing_charge",
+   "normalized": "Article processing charge",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Article processing charge</span></span>"
+  },
+  "pageid": 41201395,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1380640175",
+  "tid": "8658ca9d-c9c2-11f1-82e9-075b6f374c3b",
+  "timestamp": "2026-10-17T00:34:34Z",
+  "description": "Fee charged by some scholarly publication services",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Article_processing_charge",
+    "revisions": "https://en.wikipedia.org/wiki/Article_processing_charge?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Article_processing_charge?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Article_processing_charge"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Article_processing_charge",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Article_processing_charge",
+    "edit": "https://en.wikipedia.org/wiki/Article_processing_charge?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Article_processing_charge"
+   }
+  },
+  "extract": "An article processing charge (APC), also known as a publication fee, is a fee which is sometimes charged to authors. Most commonly, it is involved in making an academic work available as open access (OA), in either a full OA journal or in a hybrid journal. This fee may be paid by the author, the author's institution, or their research funder. \nSometimes, publication fees are also involved in traditional journals or for paywalled content.\nSome publishers waive the fee in cases of hardship or geographic location, but this is not a widespread practice. An article processing charge does not guarantee that the author retains copyright to the work, or that it will be made available under a Creative Commons license.",
+  "extract_html": "<p>An <b>article processing charge</b> (<b>APC</b>), also known as a <b>publication fee</b>, is a fee which is sometimes charged to authors. Most commonly, it is involved in making an academic work available as open access (OA), in either a full OA journal or in a hybrid journal. This fee may be paid by the author, the author's institution, or their research funder. \nSometimes, publication fees are also involved in traditional journals or for paywalled content.\nSome publishers waive the fee in cases of hardship or geographic location, but this is not a widespread practice. An article processing charge does not guarantee that the author retains copyright to the work, or that it will be made available under a Creative Commons license.</p>"
+ },
+ "model": "claude-sonnet-5-5"
+}

@@ -1,0 +1,46 @@
+{
+ "requested_title": "VTaiwan",
+ "fetched": "2026-12-16T18:02:24Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/VTaiwan",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "VTaiwan",
+  "displaytitle": "vTaiwan",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q140367007",
+  "titles": {
+   "canonical": "VTaiwan",
+   "normalized": "VTaiwan",
+   "display": "vTaiwan"
+  },
+  "pageid": 84837877,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1391893057",
+  "tid": "20a4a4a8-f961-11f1-b49f-841a6dddfe4a",
+  "timestamp": "2026-12-16T14:58:18Z",
+  "description": "Open consultation process for policymaking in Taiwan",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/VTaiwan",
+    "revisions": "https://en.wikipedia.org/wiki/VTaiwan?action=history",
+    "edit": "https://en.wikipedia.org/wiki/VTaiwan?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:VTaiwan"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/VTaiwan",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/VTaiwan",
+    "edit": "https://en.wikipedia.org/wiki/VTaiwan?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:VTaiwan"
+   }
+  },
+  "extract": "\n\nvTaiwan is an open consultation process in Taiwan that combines online and face-to-face discussion to bring together citizens, experts, stakeholders and government officials to deliberate on national issues, reach rough consensus and help draft legislation, chiefly on questions raised by digital technology. It was created by volunteers from the civic technology community g0v after the 2014 Sunflower Movement, at the invitation of the government. vTaiwan is best known for its use of the opinion-mapping software Pol.is, including in a 2015 consultation on regulating the ride-hailing company Uber. After government support declined, it was relaunched in 2023 as a volunteer-run community project focusing on the governance of artificial intelligence.",
+  "extract_html": "<p>\n\n<b>vTaiwan</b> is an open consultation process in Taiwan that combines online and face-to-face discussion to bring together citizens, experts, stakeholders and government officials to deliberate on national issues, reach rough consensus and help draft legislation, chiefly on questions raised by digital technology. It was created by volunteers from the civic technology community g0v after the 2014 Sunflower Movement, at the invitation of the government. vTaiwan is best known for its use of the opinion-mapping software Pol.is, including in a 2015 consultation on regulating the ride-hailing company Uber. After government support declined, it was relaunched in 2023 as a volunteer-run community project focusing on the governance of artificial intelligence.</p>"
+ },
+ "model": "claude-sonnet-5-5"
+}

@@ -1,0 +1,102 @@
+{
+ "requested_title": "Public_participation",
+ "fetched": "2026-12-16T18:02:26Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Public_participation",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Public participation",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Public participation</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q541936",
+  "titles": {
+   "canonical": "Public_participation",
+   "normalized": "Public participation",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Public participation</span></span>"
+  },
+  "pageid": 5265708,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1386028347",
+  "tid": "8b2bbbe2-e1c2-11f1-ac8c-62ae692a5ed1",
+  "timestamp": "2026-11-16T13:35:10Z",
+  "description": "Inclusion of the people in the activities of any organization or project",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Public_participation",
+    "revisions": "https://en.wikipedia.org/wiki/Public_participation?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Public_participation?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Public_participation"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Public_participation",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Public_participation",
+    "edit": "https://en.wikipedia.org/wiki/Public_participation?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Public_participation"
+   }
+  },
+  "extract": "\nPublic participation, also known as citizen participation or patient and public involvement, is the inclusion of the public in the activities of any organization or project. Public participation is similar to but more inclusive than stakeholder engagement.",
+  "extract_html": "<p>\n<b>Public participation</b>, also known as <b>citizen participation</b> or <b>patient and public involvement</b>, is the inclusion of the public in the activities of any organization or project. Public participation is similar to but more inclusive than stakeholder engagement.</p>"
+ },
+ "extra_quote": "The principle of public participation holds that those who are affected by a decision have a right to be involved in the decision-making process. Public participation implies that public contributions can influence decision-making outcomes.",
+ "also": [
+  {
+   "requested_title": "Public_participation_(decision_making)",
+   "fetched": "2026-12-16T18:02:29Z",
+   "summary": {
+    "type": "standard",
+    "title": "Public participation (decision making)",
+    "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Public participation (decision making)</span></span>",
+    "namespace": {
+     "id": 0,
+     "text": ""
+    },
+    "wikibase_item": "Q1773152",
+    "titles": {
+     "canonical": "Public_participation_(decision_making)",
+     "normalized": "Public participation (decision making)",
+     "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Public participation (decision making)</span></span>"
+    },
+    "pageid": 585538,
+    "thumbnail": {
+     "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Keskustelutilaisuus_Helsingin_yleiskaavasta.jpg/330px-Keskustelutilaisuus_Helsingin_yleiskaavasta.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+     "width": 330,
+     "height": 248
+    },
+    "originalimage": {
+     "source": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Keskustelutilaisuus_Helsingin_yleiskaavasta.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+     "width": 2048,
+     "height": 1536
+    },
+    "lang": "en",
+    "dir": "ltr",
+    "revision": "1388554066",
+    "tid": "b83482a5-eb61-11f1-9fdd-0ae4488bad1a",
+    "timestamp": "2026-11-28T19:27:16Z",
+    "description": "Concept in social science",
+    "description_source": "local",
+    "content_urls": {
+     "desktop": {
+      "page": "https://en.wikipedia.org/wiki/Public_participation_(decision_making)",
+      "revisions": "https://en.wikipedia.org/wiki/Public_participation_(decision_making)?action=history",
+      "edit": "https://en.wikipedia.org/wiki/Public_participation_(decision_making)?action=edit",
+      "talk": "https://en.wikipedia.org/wiki/Talk:Public_participation_(decision_making)"
+     },
+     "mobile": {
+      "page": "https://en.wikipedia.org/wiki/Public_participation_(decision_making)",
+      "revisions": "https://en.wikipedia.org/wiki/Special:History/Public_participation_(decision_making)",
+      "edit": "https://en.wikipedia.org/wiki/Public_participation_(decision_making)?action=edit",
+      "talk": "https://en.wikipedia.org/wiki/Talk:Public_participation_(decision_making)"
+     }
+    },
+    "extract": "Citizen participation or public participation in social science refers to different mechanisms for the public to express opinions—and ideally exert influence—regarding political, economic, managerial, or other social decisions. Participatory decision-making can take place along any realm of human social activity, including economic, political, management, cultural or familial.",
+    "extract_html": "<p><b>Citizen participation</b> or <b>public participation</b> in social science refers to different mechanisms for the public to express opinions—and ideally exert influence—regarding political, economic, managerial, or other social decisions. Participatory decision-making can take place along any realm of human social activity, including economic, political, management, cultural or familial.</p>"
+   }
+  }
+ ],
+ "model": "claude-sonnet-5-5"
+}

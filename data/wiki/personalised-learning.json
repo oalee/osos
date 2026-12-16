@@ -1,0 +1,46 @@
+{
+ "requested_title": "Personalized_learning",
+ "fetched": "2026-12-16T18:02:11Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Personalized_learning",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Personalized learning",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Personalized learning</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q3620943",
+  "titles": {
+   "canonical": "Personalized_learning",
+   "normalized": "Personalized learning",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Personalized learning</span></span>"
+  },
+  "pageid": 5868124,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1390754629",
+  "tid": "9d093163-f4d6-11f1-9e9e-ca4d25c0dc0f",
+  "timestamp": "2026-12-10T20:16:42Z",
+  "description": "Term referring to efforts to tailor education to meet the different needs of students",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Personalized_learning",
+    "revisions": "https://en.wikipedia.org/wiki/Personalized_learning?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Personalized_learning?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Personalized_learning"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Personalized_learning",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Personalized_learning",
+    "edit": "https://en.wikipedia.org/wiki/Personalized_learning?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Personalized_learning"
+   }
+  },
+  "extract": "Personalized learning refers to a type of learning where learners are provided with experiences that uniquely meet their needs, interests and educational outcomes.",
+  "extract_html": "<p><b>Personalized learning</b> refers to a type of learning where learners are provided with experiences that uniquely meet their needs, interests and educational outcomes.</p>"
+ },
+ "model": "claude-sonnet-5-5"
+}

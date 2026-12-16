@@ -1,0 +1,46 @@
+{
+ "requested_title": "Meta-analysis",
+ "fetched": "2026-12-16T18:01:45Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Meta-analysis",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Meta-analysis",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Meta-analysis</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q815382",
+  "titles": {
+   "canonical": "Meta-analysis",
+   "normalized": "Meta-analysis",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Meta-analysis</span></span>"
+  },
+  "pageid": 62329,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1389695484",
+  "tid": "555e52ef-f05f-11f1-8051-f82fef433adc",
+  "timestamp": "2026-12-05T03:52:47Z",
+  "description": "Statistical method that summarizes and/or integrates data from multiple sources",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Meta-analysis",
+    "revisions": "https://en.wikipedia.org/wiki/Meta-analysis?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Meta-analysis?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Meta-analysis"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Meta-analysis",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Meta-analysis",
+    "edit": "https://en.wikipedia.org/wiki/Meta-analysis?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Meta-analysis"
+   }
+  },
+  "extract": "Meta-analysis is a method of synthesis of quantitative data from multiple independent studies addressing a common research question. An important part of this method involves computing a combined effect size across all of the studies. As such, this statistical approach involves extracting effect sizes and variance measures from various studies. By combining these effect sizes the statistical power is improved and can resolve uncertainties or discrepancies found in individual studies. Meta-analyses are integral in supporting research grant proposals, shaping treatment guidelines, and influencing health policies. They are also pivotal in summarizing existing research to guide future studies, thereby cementing their role as a fundamental methodology in metascience. Meta-analyses are often, but not always, important components of a systematic review.",
+  "extract_html": "<p><b>Meta-analysis</b> is a method of synthesis of quantitative data from multiple independent studies addressing a common research question. An important part of this method involves computing a combined effect size across all of the studies. As such, this statistical approach involves extracting effect sizes and variance measures from various studies. By combining these effect sizes the statistical power is improved and can resolve uncertainties or discrepancies found in individual studies. Meta-analyses are integral in supporting research grant proposals, shaping treatment guidelines, and influencing health policies. They are also pivotal in summarizing existing research to guide future studies, thereby cementing their role as a fundamental methodology in metascience. Meta-analyses are often, but not always, important components of a systematic review.</p>"
+ },
+ "model": "claude-sonnet-5-5"
+}

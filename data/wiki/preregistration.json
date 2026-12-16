@@ -1,0 +1,91 @@
+{
+ "requested_title": "Preregistration_(science)",
+ "fetched": "2026-12-16T18:01:39Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Preregistration_%28science%29",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Preregistration (science)",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Preregistration (science)</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q60752967",
+  "titles": {
+   "canonical": "Preregistration_(science)",
+   "normalized": "Preregistration (science)",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Preregistration (science)</span></span>"
+  },
+  "pageid": 59031980,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1385417070",
+  "tid": "c065af6c-df21-11f1-848f-d4bcb6e56d0d",
+  "timestamp": "2026-11-13T05:19:08Z",
+  "description": "Scientific practice",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Preregistration_(science)",
+    "revisions": "https://en.wikipedia.org/wiki/Preregistration_(science)?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Preregistration_(science)?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Preregistration_(science)"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Preregistration_(science)",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Preregistration_(science)",
+    "edit": "https://en.wikipedia.org/wiki/Preregistration_(science)?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Preregistration_(science)"
+   }
+  },
+  "extract": "Preregistration is the practice of registering the hypotheses, methods, or analyses of a scientific study before it is conducted. Clinical trial registration is similar, although it may not require the registration of a study's analysis protocol. Finally, registered reports include the peer review and in principle acceptance of a study protocol prior to data collection.",
+  "extract_html": "<p><b>Preregistration</b> is the practice of registering the hypotheses, methods, or analyses of a scientific study before it is conducted. <b>Clinical trial registration</b> is similar, although it may not require the registration of a study's analysis protocol. Finally, registered reports include the peer review and in principle acceptance of a study protocol prior to data collection.</p>"
+ },
+ "also": [
+  {
+   "requested_title": "Registered_report",
+   "fetched": "2026-12-16T18:01:42Z",
+   "summary": {
+    "type": "standard",
+    "title": "Registered report",
+    "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Registered report</span></span>",
+    "namespace": {
+     "id": 0,
+     "text": ""
+    },
+    "wikibase_item": "Q51574783",
+    "titles": {
+     "canonical": "Registered_report",
+     "normalized": "Registered report",
+     "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Registered report</span></span>"
+    },
+    "pageid": 60911430,
+    "lang": "en",
+    "dir": "ltr",
+    "revision": "1391467816",
+    "tid": "09c44b39-f7bb-11f1-be04-16b7ccaa55bf",
+    "timestamp": "2026-12-14T12:36:52Z",
+    "description": "Scholarly publishing format",
+    "description_source": "local",
+    "content_urls": {
+     "desktop": {
+      "page": "https://en.wikipedia.org/wiki/Registered_report",
+      "revisions": "https://en.wikipedia.org/wiki/Registered_report?action=history",
+      "edit": "https://en.wikipedia.org/wiki/Registered_report?action=edit",
+      "talk": "https://en.wikipedia.org/wiki/Talk:Registered_report"
+     },
+     "mobile": {
+      "page": "https://en.wikipedia.org/wiki/Registered_report",
+      "revisions": "https://en.wikipedia.org/wiki/Special:History/Registered_report",
+      "edit": "https://en.wikipedia.org/wiki/Registered_report?action=edit",
+      "talk": "https://en.wikipedia.org/wiki/Talk:Registered_report"
+     }
+    },
+    "extract": "A registered report is a scholarly publishing format in which the research question, study design, and analysis plan are peer-reviewed before data are collected or analyzed. This publication model aims to reduce publication bias and improve research transparency by restricting the evaluation of scientific manuscripts to the research question, method, and analysis plan, without consideration of whether the results support the research question or not.",
+    "extract_html": "<p>A <b>registered report</b> is a scholarly publishing format in which the research question, study design, and analysis plan are peer-reviewed before data are collected or analyzed. This publication model aims to reduce publication bias and improve research transparency by restricting the evaluation of scientific manuscripts to the research question, method, and analysis plan, without consideration of whether the results support the research question or not.</p>"
+   }
+  }
+ ],
+ "model": "claude-sonnet-5-5"
+}

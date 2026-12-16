@@ -3313,6 +3313,257 @@
    "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/prebunking"
   },
   {
+   "id": "topic/edward-bernays",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Edward Bernays",
+   "definition": "Austrian-American pioneer of public relations and propaganda, called the father of public relations and criticised for manipulating public opinion.",
+   "source_url": null,
+   "broader": [
+    "topic/propaganda",
+    "topic/communication-studies"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/edward-bernays"
+  },
+  {
+   "id": "topic/manipulation",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Manipulation",
+   "definition": "Deliberate, underhanded influence on a person or a public that serves the manipulator's own aims, generally seen as dishonest.",
+   "source_url": null,
+   "broader": [
+    "topic/psychology",
+    "topic/persuasion"
+   ],
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/manipulation"
+  },
+  {
+   "id": "topic/publication-bias",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Publication bias",
+   "definition": "When the result of a study decides whether it is published, so that the published record favours positive findings.",
+   "source_url": null,
+   "broader": [
+    "topic/peer-review",
+    "topic/statistics"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/publication-bias"
+  },
+  {
+   "id": "topic/preregistration",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Preregistration and Registered Reports",
+   "definition": "Registering a study's hypotheses, methods and analysis before it is done, and journals that review and accept the plan before the data exist.",
+   "source_url": null,
+   "broader": [
+    "topic/scientific-method",
+    "topic/open-science"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/preregistration"
+  },
+  {
+   "id": "topic/meta-analysis",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Meta-analysis",
+   "definition": "A statistical method that combines the results of many independent studies of the same question into one combined effect.",
+   "source_url": null,
+   "broader": [
+    "topic/statistics",
+    "topic/evidence"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/meta-analysis"
+  },
+  {
+   "id": "topic/effect-size",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Effect size",
+   "definition": "A number that says how large a difference or relationship is, not only whether it is statistically significant.",
+   "source_url": null,
+   "broader": [
+    "topic/statistics"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/effect-size"
+  },
+  {
+   "id": "topic/article-processing-charges",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Article processing charges",
+   "definition": "Fees that authors, their institutions or funders sometimes pay to publish an article, most often to make it open access.",
+   "source_url": null,
+   "broader": [
+    "topic/open-access"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/article-processing-charges"
+  },
+  {
+   "id": "topic/shadow-libraries",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Shadow libraries (Sci-Hub)",
+   "definition": "Websites that offer paywalled research papers and books without the publishers' permission, of which Sci-Hub is the best known.",
+   "source_url": null,
+   "broader": [
+    "topic/open-access",
+    "topic/law"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/shadow-libraries"
+  },
+  {
+   "id": "topic/sanctions-and-science",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Sanctions and science (Iran)",
+   "definition": "What international sanctions against Iran are, and what is said about their effect on Iranian universities and research.",
+   "source_url": null,
+   "broader": [
+    "topic/iranian-studies",
+    "topic/political-science"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/sanctions-and-science"
+  },
+  {
+   "id": "topic/tutoring",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Tutoring and mastery learning",
+   "definition": "One-to-one academic help, mastery learning, and Bloom's 2 sigma finding that tutored students did far better than classroom students.",
+   "source_url": null,
+   "broader": [
+    "topic/educational-sciences"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/tutoring"
+  },
+  {
+   "id": "topic/intelligent-tutoring-systems",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Intelligent tutoring systems",
+   "definition": "Computer systems that imitate human tutors and give learners immediate, customised instruction or feedback.",
+   "source_url": null,
+   "broader": [
+    "topic/educational-sciences",
+    "topic/artificial-intelligence"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/intelligent-tutoring-systems"
+  },
+  {
+   "id": "topic/personalised-learning",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Personalised learning",
+   "definition": "Learning in which each learner gets experiences that fit their own needs, interests and goals.",
+   "source_url": null,
+   "broader": [
+    "topic/educational-sciences"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/personalised-learning"
+  },
+  {
+   "id": "topic/mother-tongue-education",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Mother-tongue (multilingual) education",
+   "definition": "Schooling that begins in the child's first language and moves step by step to further languages.",
+   "source_url": null,
+   "broader": [
+    "topic/educational-sciences",
+    "topic/linguistics"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/mother-tongue-education"
+  },
+  {
+   "id": "topic/citizens-assemblies",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "Citizens' assemblies and sortition",
+   "definition": "Groups of people chosen by lottery to deliberate on a public question, and the old idea of choosing officials by lot.",
+   "source_url": null,
+   "broader": [
+    "topic/deliberative-democracy",
+    "topic/democracy"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/citizens-assemblies"
+  },
+  {
+   "id": "topic/vtaiwan",
+   "type": "topic",
+   "kind": "topic",
+   "scope": null,
+   "audience": "general",
+   "status": null,
+   "title": "vTaiwan",
+   "definition": "Taiwan's open consultation process that mixes online and face-to-face talk to reach rough consensus and help draft laws.",
+   "source_url": null,
+   "broader": [
+    "topic/digital-democracy",
+    "topic/civic-tech"
+   ],
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/explore/#/map?focus=topic/vtaiwan"
+  },
+  {
    "id": "topic/formal-sciences",
    "type": "topic",
    "kind": "topic",
@@ -10148,6 +10399,136 @@
    "to": "topic/psychology"
   },
   {
+   "from": "topic/edward-bernays",
+   "type": "broader",
+   "to": "topic/propaganda"
+  },
+  {
+   "from": "topic/edward-bernays",
+   "type": "broader",
+   "to": "topic/communication-studies"
+  },
+  {
+   "from": "topic/manipulation",
+   "type": "broader",
+   "to": "topic/psychology"
+  },
+  {
+   "from": "topic/manipulation",
+   "type": "broader",
+   "to": "topic/persuasion"
+  },
+  {
+   "from": "topic/publication-bias",
+   "type": "broader",
+   "to": "topic/peer-review"
+  },
+  {
+   "from": "topic/publication-bias",
+   "type": "broader",
+   "to": "topic/statistics"
+  },
+  {
+   "from": "topic/preregistration",
+   "type": "broader",
+   "to": "topic/scientific-method"
+  },
+  {
+   "from": "topic/preregistration",
+   "type": "broader",
+   "to": "topic/open-science"
+  },
+  {
+   "from": "topic/meta-analysis",
+   "type": "broader",
+   "to": "topic/statistics"
+  },
+  {
+   "from": "topic/meta-analysis",
+   "type": "broader",
+   "to": "topic/evidence"
+  },
+  {
+   "from": "topic/effect-size",
+   "type": "broader",
+   "to": "topic/statistics"
+  },
+  {
+   "from": "topic/article-processing-charges",
+   "type": "broader",
+   "to": "topic/open-access"
+  },
+  {
+   "from": "topic/shadow-libraries",
+   "type": "broader",
+   "to": "topic/open-access"
+  },
+  {
+   "from": "topic/shadow-libraries",
+   "type": "broader",
+   "to": "topic/law"
+  },
+  {
+   "from": "topic/sanctions-and-science",
+   "type": "broader",
+   "to": "topic/iranian-studies"
+  },
+  {
+   "from": "topic/sanctions-and-science",
+   "type": "broader",
+   "to": "topic/political-science"
+  },
+  {
+   "from": "topic/tutoring",
+   "type": "broader",
+   "to": "topic/educational-sciences"
+  },
+  {
+   "from": "topic/intelligent-tutoring-systems",
+   "type": "broader",
+   "to": "topic/educational-sciences"
+  },
+  {
+   "from": "topic/intelligent-tutoring-systems",
+   "type": "broader",
+   "to": "topic/artificial-intelligence"
+  },
+  {
+   "from": "topic/personalised-learning",
+   "type": "broader",
+   "to": "topic/educational-sciences"
+  },
+  {
+   "from": "topic/mother-tongue-education",
+   "type": "broader",
+   "to": "topic/educational-sciences"
+  },
+  {
+   "from": "topic/mother-tongue-education",
+   "type": "broader",
+   "to": "topic/linguistics"
+  },
+  {
+   "from": "topic/citizens-assemblies",
+   "type": "broader",
+   "to": "topic/deliberative-democracy"
+  },
+  {
+   "from": "topic/citizens-assemblies",
+   "type": "broader",
+   "to": "topic/democracy"
+  },
+  {
+   "from": "topic/vtaiwan",
+   "type": "broader",
+   "to": "topic/digital-democracy"
+  },
+  {
+   "from": "topic/vtaiwan",
+   "type": "broader",
+   "to": "topic/civic-tech"
+  },
+  {
    "from": "topic/formal-sciences",
    "type": "broader",
    "to": "topic/science"
@@ -12414,33 +12795,33 @@
     "topic/humanities",
     "topic/open-science",
     "topic/knowledge-graphs",
-    "topic/participation",
     "topic/digital-democracy",
+    "topic/participation",
+    "topic/deliberative-democracy",
     "topic/platform",
     "topic/computer-science",
-    "topic/deliberative-democracy",
     "topic/social-media",
-    "topic/social-sciences",
     "topic/communication-studies",
-    "topic/open-source",
     "topic/peer-review",
+    "topic/social-sciences",
+    "topic/open-source",
     "topic/plain-language",
-    "topic/design",
     "topic/artificial-intelligence",
+    "topic/design",
     "topic/natural-language-processing",
-    "topic/version-control",
     "topic/psychology",
     "topic/scientific-method",
+    "topic/version-control",
     "topic/democracy",
     "topic/disinformation",
     "topic/information-retrieval",
+    "topic/iranian-studies",
     "topic/privacy",
     "topic/argumentation",
     "topic/biology",
-    "topic/deliberative-polling",
-    "topic/iranian-studies"
+    "topic/deliberative-polling"
    ],
-   "total": 106
+   "total": 121
   },
   {
    "key": "proposals",
@@ -12455,25 +12836,25 @@
     "wlf-propaganda",
     "topic/open-science",
     "topic/knowledge-graphs",
-    "osos",
     "topic/digital-democracy",
+    "osos",
+    "topic/deliberative-democracy",
     "topic/science-communication",
     "digital-democracy-iran-2023",
     "topic/computational-propaganda",
-    "topic/deliberative-democracy",
     "osos/I-015",
     "topic/plain-language",
     "way/w-5",
     "way/w-6",
-    "osos/I-016",
     "topic/persuasion",
+    "osos/I-016",
     "topic/data-annotation",
     "topic/large-language-models",
     "way/w-1",
     "taiwan-lessons-for-osos",
+    "topic/iranian-studies",
     "topic/privacy",
     "case/iran",
-    "topic/iranian-studies",
     "osos/E-015",
     "topic/digital-authoritarianism",
     "topic/inter-annotator-agreement",

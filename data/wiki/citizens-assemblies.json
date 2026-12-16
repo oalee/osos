@@ -1,0 +1,103 @@
+{
+ "requested_title": "Citizens'_assembly",
+ "fetched": "2026-12-16T18:02:18Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Citizens%27_assembly",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Citizens' assembly",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Citizens&#039; assembly</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q1021509",
+  "titles": {
+   "canonical": "Citizens'_assembly",
+   "normalized": "Citizens' assembly",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Citizens&#039; assembly</span></span>"
+  },
+  "pageid": 32810404,
+  "thumbnail": {
+   "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Buergerrat_Demokratie_Abstimmung.jpg/330px-Buergerrat_Demokratie_Abstimmung.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "width": 330,
+   "height": 220
+  },
+  "originalimage": {
+   "source": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Buergerrat_Demokratie_Abstimmung.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "width": 2048,
+   "height": 1367
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1391053219",
+  "tid": "a926ec43-f5d3-11f1-9018-e3bd23808319",
+  "timestamp": "2026-12-12T02:28:05Z",
+  "description": "Randomly selected people to deliberate on public issues",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Citizens'_assembly",
+    "revisions": "https://en.wikipedia.org/wiki/Citizens'_assembly?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Citizens'_assembly?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Citizens'_assembly"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Citizens'_assembly",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Citizens'_assembly",
+    "edit": "https://en.wikipedia.org/wiki/Citizens'_assembly?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Citizens'_assembly"
+   }
+  },
+  "extract": "Citizens' assembly is a group of people selected by lottery from the general population to deliberate on important public questions so as to exert an influence. Other names and variations of deliberative mini-publics include citizens' jury, citizens' panel, people's panel, people's jury, policy jury, consensus conference and citizens' convention.",
+  "extract_html": "<p><b>Citizens' assembly</b> is a group of people selected by lottery from the general population to deliberate on important public questions so as to exert an influence. Other names and variations of <b>deliberative mini-publics</b> include <b>citizens' jury</b>, <b>citizens' panel</b>, <b>people's panel</b>, <b>people's jury</b>, <b>policy jury</b>, <b>consensus conference</b> and <b>citizens' convention</b>.</p>"
+ },
+ "extra_quote": "A citizens' assembly uses elements of a jury to create public policy. Its members form a representative cross-section of the public, and are provided with time, resources and a broad range of viewpoints to learn deeply about an issue. Through skilled facilitation, the assembly members weigh trade-offs and work to find common ground on a shared set of recommendations.",
+ "also": [
+  {
+   "requested_title": "Sortition",
+   "fetched": "2026-12-16T18:02:21Z",
+   "summary": {
+    "type": "standard",
+    "title": "Sortition",
+    "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Sortition</span></span>",
+    "namespace": {
+     "id": 0,
+     "text": ""
+    },
+    "wikibase_item": "Q70196",
+    "titles": {
+     "canonical": "Sortition",
+     "normalized": "Sortition",
+     "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Sortition</span></span>"
+    },
+    "pageid": 19288053,
+    "lang": "en",
+    "dir": "ltr",
+    "revision": "1389724846",
+    "tid": "bdbe2b05-f081-11f1-bac9-fa691c108052",
+    "timestamp": "2026-12-05T07:59:05Z",
+    "description": "Selection of decision-makers by random sample",
+    "description_source": "local",
+    "content_urls": {
+     "desktop": {
+      "page": "https://en.wikipedia.org/wiki/Sortition",
+      "revisions": "https://en.wikipedia.org/wiki/Sortition?action=history",
+      "edit": "https://en.wikipedia.org/wiki/Sortition?action=edit",
+      "talk": "https://en.wikipedia.org/wiki/Talk:Sortition"
+     },
+     "mobile": {
+      "page": "https://en.wikipedia.org/wiki/Sortition",
+      "revisions": "https://en.wikipedia.org/wiki/Special:History/Sortition",
+      "edit": "https://en.wikipedia.org/wiki/Sortition?action=edit",
+      "talk": "https://en.wikipedia.org/wiki/Talk:Sortition"
+     }
+    },
+    "extract": "In governance, sortition is the selection of public officials or jurors at random, i.e., by lottery, in order to obtain a representative sample.",
+    "extract_html": "<p>In governance, <b>sortition</b> is the selection of public officials or jurors at random, i.e., by lottery, in order to obtain a representative sample.</p>"
+   },
+   "extra_quote": "In ancient Athenian democracy, sortition was the traditional and primary method for appointing political officials, and its use was regarded as a principal characteristic of democracy."
+  }
+ ],
+ "model": "claude-sonnet-5-5"
+}

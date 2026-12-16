@@ -1,0 +1,103 @@
+{
+ "requested_title": "Shadow_library",
+ "fetched": "2026-12-16T18:01:52Z",
+ "api": "https://en.wikipedia.org/api/rest_v1/page/summary/Shadow_library",
+ "user_agent": "OSOS-wiki-seed/0.1 (open science platform; +https://ososcience.duckdns.org)",
+ "summary": {
+  "type": "standard",
+  "title": "Shadow library",
+  "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Shadow library</span></span>",
+  "namespace": {
+   "id": 0,
+   "text": ""
+  },
+  "wikibase_item": "Q21040941",
+  "titles": {
+   "canonical": "Shadow_library",
+   "normalized": "Shadow library",
+   "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Shadow library</span></span>"
+  },
+  "pageid": 65399451,
+  "lang": "en",
+  "dir": "ltr",
+  "revision": "1391432654",
+  "tid": "28a9eb8f-f789-11f1-adc4-c585798b59d2",
+  "timestamp": "2026-12-14T06:39:49Z",
+  "description": "Online database of otherwise inaccessible content",
+  "description_source": "local",
+  "content_urls": {
+   "desktop": {
+    "page": "https://en.wikipedia.org/wiki/Shadow_library",
+    "revisions": "https://en.wikipedia.org/wiki/Shadow_library?action=history",
+    "edit": "https://en.wikipedia.org/wiki/Shadow_library?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Shadow_library"
+   },
+   "mobile": {
+    "page": "https://en.wikipedia.org/wiki/Shadow_library",
+    "revisions": "https://en.wikipedia.org/wiki/Special:History/Shadow_library",
+    "edit": "https://en.wikipedia.org/wiki/Shadow_library?action=edit",
+    "talk": "https://en.wikipedia.org/wiki/Talk:Shadow_library"
+   }
+  },
+  "extract": "Shadow libraries, also referred to as pirate libraries or black open access, are online repositories of freely available digital media that are normally paywalled, access-controlled, or otherwise not readily accessible. Shadow libraries usually contain textual works such as academic papers and ebooks, and may include other digital media like software, music, or films.",
+  "extract_html": "<p><b>Shadow libraries</b>, also referred to as <b>pirate libraries</b> or <b>black open access</b>, are online repositories of freely available digital media that are normally paywalled, access-controlled, or otherwise not readily accessible. Shadow libraries usually contain textual works such as academic papers and ebooks, and may include other digital media like software, music, or films.</p>"
+ },
+ "extra_quote": "Anna's Archive, Library Genesis, Sci-Hub, UbuWeb and Z-Library are some of the most popular shadow libraries for books and academic literature.",
+ "also": [
+  {
+   "requested_title": "Sci-Hub",
+   "fetched": "2026-12-16T18:01:55Z",
+   "summary": {
+    "type": "standard",
+    "title": "Sci-Hub",
+    "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Sci-Hub</span></span>",
+    "namespace": {
+     "id": 0,
+     "text": ""
+    },
+    "wikibase_item": "Q21980377",
+    "titles": {
+     "canonical": "Sci-Hub",
+     "normalized": "Sci-Hub",
+     "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Sci-Hub</span></span>"
+    },
+    "pageid": 48077208,
+    "thumbnail": {
+     "source": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/6d/Sci-Hub.png/330px-Sci-Hub.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+     "width": 330,
+     "height": 222
+    },
+    "originalimage": {
+     "source": "https://upload.wikimedia.org/wikipedia/en/6/6d/Sci-Hub.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+     "width": 385,
+     "height": 259
+    },
+    "lang": "en",
+    "dir": "ltr",
+    "revision": "1391322808",
+    "tid": "d3cd8bd6-f716-11f1-a12b-44e2ea209d25",
+    "timestamp": "2026-12-13T17:01:24Z",
+    "description": "Scientific research paper file sharing website",
+    "description_source": "local",
+    "content_urls": {
+     "desktop": {
+      "page": "https://en.wikipedia.org/wiki/Sci-Hub",
+      "revisions": "https://en.wikipedia.org/wiki/Sci-Hub?action=history",
+      "edit": "https://en.wikipedia.org/wiki/Sci-Hub?action=edit",
+      "talk": "https://en.wikipedia.org/wiki/Talk:Sci-Hub"
+     },
+     "mobile": {
+      "page": "https://en.wikipedia.org/wiki/Sci-Hub",
+      "revisions": "https://en.wikipedia.org/wiki/Special:History/Sci-Hub",
+      "edit": "https://en.wikipedia.org/wiki/Sci-Hub?action=edit",
+      "talk": "https://en.wikipedia.org/wiki/Talk:Sci-Hub"
+     }
+    },
+    "extract": "Sci-Hub is a shadow library that provides free access to millions of research papers, regardless of copyright, by bypassing publishers' paywalls in various ways. Unlike Library Genesis, it does not provide access to books. Sci-Hub was founded in Kazakhstan by Alexandra Elbakyan in 2011, in response to the rising costs of research papers behind paywalls. The site is extensively used worldwide. In September 2019, the site's operator(s) said that it served approximately 400,000 requests per day. \nIn addition to its intensive use, Sci-Hub stands out among other shadow libraries because of its easy use and reliability, as well as the enormous size of its collection. A 2018 study estimated that Sci-Hub provided access to almost all scholarly publications. On 15 July 2022, Sci-Hub reported that its collection comprised 88,343,822 files. In December 2020, the site paused uploads due to legal troubles. Since then, the site has archived a much lower fraction of new articles.",
+    "extract_html": "<p><b>Sci-Hub</b> is a shadow library that provides free access to millions of research papers, regardless of copyright, by bypassing publishers' paywalls in various ways. Unlike Library Genesis, it does not provide access to books. Sci-Hub was founded in Kazakhstan by Alexandra Elbakyan in 2011, in response to the rising costs of research papers behind paywalls. The site is extensively used worldwide. In September 2019, the site's operator(s) said that it served approximately 400,000 requests per day. \nIn addition to its intensive use, Sci-Hub stands out among other shadow libraries because of its easy use and reliability, as well as the enormous size of its collection. A 2018 study estimated that Sci-Hub provided access to almost all scholarly publications. On 15 July 2022, Sci-Hub reported that its collection comprised 88,343,822 files. In December 2020, the site paused uploads due to <span class=\"mw-selflink-fragment\">legal troubles</span>. Since then, the site has archived a much lower fraction of new articles.</p>"
+   },
+   "extra_quote": "Sci-Hub and Elbakyan were sued twice for copyright infringement in the United States, in 2015 and 2017, and lost both cases by default, leading to loss of some of its Internet domain names. The site has cycled through different domain names since then. Sci-Hub has been praised by some in the scientific, academic, and publishing communities for providing access to knowledge generated by the scientific community, which is usually funded by taxpayers (government grants) and with zero royalties paid to the authors. Publishers have criticized it for violating copyright, reducing the revenue of publishers, and potentially being linked to activities compromising universities' network security, though the cybersecurity threat posed by Sci-Hub may have been exaggerated by publishers."
+  }
+ ],
+ "model": "claude-sonnet-5-5"
+}
