@@ -10,14 +10,6 @@ questions:
       - {en: "That many people repeat it", fa: "اینکه افراد زیادی آن را تکرار می‌کنند"}
     answer: 1
     reason: {en: "A claim is not true because someone says it. It is believed to the degree that the evidence supports it.", fa: "یک ادعا فقط به این دلیل که کسی می‌گوید درست نیست. به اندازه‌ای باورپذیر است که شواهد از آن پشتیبانی کنند."}
-  - anchor: doubt-is-useful
-    q: {en: "Your three morning plants grew taller. Is the claim proven?", fa: "سه گیاهی که صبح آبیاری شدند بلندتر شدند. آیا ادعا ثابت شده است؟"}
-    options:
-      - {en: "Yes, the result is clear", fa: "بله، نتیجه روشن است"}
-      - {en: "Not yet: something else, such as sun or seeds, could explain it", fa: "هنوز نه: چیز دیگری مثل نور خورشید یا بذر می‌تواند آن را توضیح دهد"}
-      - {en: "No, one test can never show anything", fa: "نه، یک آزمایش هرگز چیزی را نشان نمی‌دهد"}
-    answer: 1
-    reason: {en: "Doubt means asking what else could explain the result. It is how mistakes get found.", fa: "شک یعنی پرسیدن اینکه چه چیز دیگری می‌تواند نتیجه را توضیح دهد. با همین کار اشتباه‌ها پیدا می‌شوند."}
   - anchor: others-check-your-work
     q: {en: "What is peer review?", fa: "داوری همتا چیست؟"}
     options:

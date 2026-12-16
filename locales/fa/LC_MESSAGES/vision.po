@@ -1,10 +1,9 @@
 # OSOS public site: fa translation.
 # Source: the English MyST page of the same path.
-# Written from site/vision.yml by tools/vision_page.py --text.
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-16 00:00+0000\n"
+"POT-Creation-Date: 2026-12-16 17:02+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -25,8 +24,18 @@ msgstr "چشم‌انداز"
 # date=2026-12-16
 #. type: Plain text
 #: vision.md
-msgid "The open knowledge base of humanity, built together as open science. Think of it as the public school of science. A public school is open to every child, whoever their parents are. We want the same for science: one open place where anyone can learn what humanity knows, question it, and help find out what nobody knows yet."
-msgstr "پایگاه دانشِ بازِ بشر، که با هم و به شیوهٔ علم باز ساخته می‌شود. آن را مدرسهٔ همگانیِ علم تصور کنید. درِ مدرسهٔ همگانی به روی هر کودکی باز است، پدر و مادرش هر که باشند. ما همین را برای علم می‌خواهیم: یک جای باز که هر کسی بتواند آنچه بشر می‌داند را یاد بگیرد، در آن تردید کند، و کمک کند آنچه هنوز هیچ‌کس نمی‌داند پیدا شود."
+msgid ""
+"The open knowledge base of humanity, built together as open science. Think "
+"of it as the public school of science. A public school is open to every "
+"child, whoever their parents are. We want the same for science: one open "
+"place where anyone can learn what humanity knows, question it, and help find"
+" out what nobody knows yet."
+msgstr ""
+"پایگاه دانشِ بازِ بشر، که با هم و به شیوهٔ علم باز ساخته می‌شود. آن را "
+"مدرسهٔ همگانیِ علم تصور کنید. درِ مدرسهٔ همگانی به روی هر کودکی باز است، پدر"
+" و مادرش هر که باشند. ما همین را برای علم می‌خواهیم: یک جای باز که هر کسی "
+"بتواند آنچه بشر می‌داند را یاد بگیرد، در آن تردید کند، و کمک کند آنچه هنوز "
+"هیچ‌کس نمی‌داند پیدا شود."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-16
@@ -40,29 +49,57 @@ msgstr "هر کسی می‌تواند هر چیزی را یاد بگیرد، ب�
 # date=2026-12-16
 #. type: Plain text
 #: vision.md
-msgid "The world today: Knowledge sits behind prices and expert language, and school teaches everyone the same way at the same speed."
-msgstr "دنیای امروز: دانش پشتِ دیوارِ پول و زبانِ تخصصی مانده است، و مدرسه به همه یک‌جور و با یک سرعت درس می‌دهد."
+msgid ""
+"The world today: Knowledge sits behind prices and expert language, and "
+"school teaches everyone the same way at the same speed."
+msgstr ""
+"دنیای امروز: دانش پشتِ دیوارِ پول و زبانِ تخصصی مانده است، و مدرسه به همه "
+"یک‌جور و با یک سرعت درس می‌دهد."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-16
 #. type: Plain text
 #: vision.md
-msgid "Whatever you want to understand, you start from where you are: in your language, at your depth, by reading, watching or asking. Everything humanity knows is one open place you can walk through, from the first questions people asked to what nobody knows yet. The people who first proposed each idea are there too, from Ibn Sina to Einstein."
-msgstr "هر چه را بخواهید بفهمید، از همان‌جایی که هستید شروع می‌کنید: به زبان خودتان، در عمقی که می‌خواهید، با خواندن، دیدن یا پرسیدن. همهٔ آنچه بشر می‌داند یک جای باز است که می‌شود در آن قدم زد، از اولین پرسش‌هایی که آدم‌ها پرسیدند تا آنچه هنوز هیچ‌کس نمی‌داند. کسانی که هر ایده را اولین بار مطرح کردند هم همان‌جا هستند، از ابن‌سینا تا اینشتین."
+msgid ""
+"Whatever you want to understand, you start from where you are: in your "
+"language, at your depth, by reading, watching or asking. Everything humanity"
+" knows is one open place you can walk through, from the first questions "
+"people asked to what nobody knows yet. The people who first proposed each "
+"idea are there too, from Ibn Sina to Einstein."
+msgstr ""
+"هر چه را بخواهید بفهمید، از همان‌جایی که هستید شروع می‌کنید: به زبان خودتان،"
+" در عمقی که می‌خواهید، با خواندن، دیدن یا پرسیدن. همهٔ آنچه بشر می‌داند یک "
+"جای باز است که می‌شود در آن قدم زد، از اولین پرسش‌هایی که آدم‌ها پرسیدند تا "
+"آنچه هنوز هیچ‌کس نمی‌داند. کسانی که هر ایده را اولین بار مطرح کردند هم "
+"همان‌جا هستند، از ابن‌سینا تا اینشتین."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-16
 #. type: Plain text
 #: vision.md
-msgid "How we get there: for now every topic has two levels, plain and detailed. Later, a short video for every paper, and more levels, down to one for children."
-msgstr "چطور به آن می‌رسیم: فعلاً هر موضوع دو سطح دارد: ساده و با جزئیات. بعدتر، برای هر مقاله یک ویدیوی کوتاه، و سطح‌های بیشتر، تا سطحی برای کودکان."
+msgid ""
+"How we get there: for now every topic has two levels, plain and detailed. "
+"Later, a short video for every paper, and more levels, down to one for "
+"children."
+msgstr ""
+"چطور به آن می‌رسیم: فعلاً هر موضوع دو سطح دارد: ساده و با جزئیات. بعدتر، "
+"برای هر مقاله یک ویدیوی کوتاه، و سطح‌های بیشتر، تا سطحی برای کودکان."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-16
 #. type: Plain text
 #: vision.md
-msgid "On OSOS today: a few plain pages, first videos and a small knowledge tree, all early drafts."
-msgstr "امروز در OSOS: چند صفحه به زبان ساده، اولین ویدیوها و یک درخت دانشِ کوچک؛ همه در حد پیش‌نویسِ اولیه."
+msgid ""
+"On OSOS today: a few plain pages, first videos and a small knowledge tree, "
+"all early drafts."
+msgstr ""
+"امروز در OSOS: چند صفحه به زبان ساده، اولین ویدیوها و یک درخت دانشِ کوچک؛ "
+"همه در حد پیش‌نویسِ اولیه."
+
+#. type: Plain text
+#: vision.md
+msgid "(living-knowledge)="
+msgstr ""
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-16
@@ -76,29 +113,55 @@ msgstr "هر کسی می‌تواند سهمی داشته باشد، هر که �
 # date=2026-12-16
 #. type: Plain text
 #: vision.md
-msgid "The world today: Most people can only watch science from outside, and who says something often counts for more than what is said."
-msgstr "دنیای امروز: بیشترِ مردم فقط می‌توانند علم را از بیرون تماشا کنند، و خیلی وقت‌ها این‌که چه کسی حرف می‌زند مهم‌تر از این است که چه می‌گوید."
+msgid ""
+"The world today: Most people can only watch science from outside, and who "
+"says something often counts for more than what is said."
+msgstr ""
+"دنیای امروز: بیشترِ مردم فقط می‌توانند علم را از بیرون تماشا کنند، و خیلی "
+"وقت‌ها این‌که چه کسی حرف می‌زند مهم‌تر از این است که چه می‌گوید."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-16
 #. type: Plain text
 #: vision.md
-msgid "You do not need a degree to notice something, to doubt something or to propose something. A question, an idea, a correction, a piece of data, a review: each is kept with the person who brought it, and judged by its argument and its evidence, not by a name or a title. You see the work, not only the result, so you can check it and add to it."
-msgstr "برای این‌که چیزی به چشمتان بیاید، در چیزی تردید کنید یا چیزی پیشنهاد بدهید، مدرک دانشگاهی لازم نیست. یک پرسش، یک ایده، یک تصحیح، یک تکه داده، یک داوری: هر کدام همراه با کسی که آن را آورده نگه داشته می‌شود و با استدلال و شواهدش سنجیده می‌شود، نه با نام و عنوان. خودِ کار را می‌بینید، نه فقط نتیجه را؛ پس می‌توانید آن را بسنجید و چیزی به آن اضافه کنید."
+msgid ""
+"You do not need a degree to notice something, to doubt something or to "
+"propose something. A question, an idea, a correction, a piece of data, a "
+"review: each is kept with the person who brought it, and judged by its "
+"argument and its evidence, not by a name or a title. You see the work, not "
+"only the result, so you can check it and add to it."
+msgstr ""
+"برای این‌که چیزی به چشمتان بیاید، در چیزی تردید کنید یا چیزی پیشنهاد بدهید، "
+"مدرک دانشگاهی لازم نیست. یک پرسش، یک ایده، یک تصحیح، یک تکه داده، یک داوری: "
+"هر کدام همراه با کسی که آن را آورده نگه داشته می‌شود و با استدلال و شواهدش "
+"سنجیده می‌شود، نه با نام و عنوان. خودِ کار را می‌بینید، نه فقط نتیجه را؛ پس "
+"می‌توانید آن را بسنجید و چیزی به آن اضافه کنید."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-16
 #. type: Plain text
 #: vision.md
-msgid "How we get there: every idea is written down with the person who recorded it first. Papers are written on the platform and reviewed on the same page, and every version is kept."
-msgstr "چطور به آن می‌رسیم: هر ایده همراه با کسی که اول آن را ثبت کرد نوشته می‌شود. مقاله‌ها روی همین پلتفرم نوشته و روی همان صفحه داوری می‌شوند، و همهٔ نسخه‌ها نگه داشته می‌شود."
+msgid ""
+"How we get there: every idea is written down with the person who recorded it"
+" first. Papers are written on the platform and reviewed on the same page, "
+"and every version is kept."
+msgstr ""
+"چطور به آن می‌رسیم: هر ایده همراه با کسی که اول آن را ثبت کرد نوشته می‌شود. "
+"مقاله‌ها روی همین پلتفرم نوشته و روی همان صفحه داوری می‌شوند، و همهٔ نسخه‌ها"
+" نگه داشته می‌شود."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-16
 #. type: Plain text
 #: vision.md
-msgid "On OSOS today: the ideas of the first researcher are here, and the first paper is being written on the platform. Reading is open to everyone; writing is by invitation for now."
-msgstr "امروز در OSOS: ایده‌های اولین پژوهشگر این‌جاست (به انگلیسی)، و اولین مقاله روی همین پلتفرم نوشته می‌شود. خواندن برای همه آزاد است؛ نوشتن فعلاً با دعوت است."
+msgid ""
+"On OSOS today: the ideas of the first researcher are here, and the first "
+"paper is being written on the platform. Reading is open to everyone; writing"
+" is by invitation for now."
+msgstr ""
+"امروز در OSOS: ایده‌های اولین پژوهشگر این‌جاست (به انگلیسی)، و اولین مقاله "
+"روی همین پلتفرم نوشته می‌شود. خواندن برای همه آزاد است؛ نوشتن فعلاً با دعوت "
+"است."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-16
@@ -112,29 +175,49 @@ msgstr "با هم به مشکل‌های مشترکمان می‌پردازیم"
 # date=2026-12-16
 #. type: Plain text
 #: vision.md
-msgid "The world today: People argue on platforms built to hold their attention, and the loudest voice wins."
-msgstr "دنیای امروز: مردم در پلتفرم‌هایی بحث می‌کنند که برای نگه داشتنِ توجهشان ساخته شده‌اند، و هر که صدایش بلندتر است برنده می‌شود."
+msgid ""
+"The world today: People argue on platforms built to hold their attention, "
+"and the loudest voice wins."
+msgstr ""
+"دنیای امروز: مردم در پلتفرم‌هایی بحث می‌کنند که برای نگه داشتنِ توجهشان "
+"ساخته شده‌اند، و هر که صدایش بلندتر است برنده می‌شود."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-16
 #. type: Plain text
 #: vision.md
-msgid "Anyone can say what is wrong, and find the others who share it. People gather what is known, weigh what could be done, and look for what most of them can agree on. Then the work is done in the open: every decision comes with its reasons, and every result can be checked."
-msgstr "هر کسی می‌تواند بگوید چه چیزی ایراد دارد و کسانی را که همان مشکل را دارند پیدا کند. مردم آنچه معلوم است را جمع می‌کنند، راه‌های ممکن را می‌سنجند، و دنبال چیزی می‌گردند که بیشترشان بتوانند بر سرش توافق کنند. بعد کار جلوی چشم همه انجام می‌شود: هر تصمیم دلیل‌هایش را همراه دارد، و هر نتیجه را می‌شود سنجید."
+msgid ""
+"Anyone can say what is wrong, and find the others who share it. People "
+"gather what is known, weigh what could be done, and look for what most of "
+"them can agree on. Then the work is done in the open: every decision comes "
+"with its reasons, and every result can be checked."
+msgstr ""
+"هر کسی می‌تواند بگوید چه چیزی ایراد دارد و کسانی را که همان مشکل را دارند "
+"پیدا کند. مردم آنچه معلوم است را جمع می‌کنند، راه‌های ممکن را می‌سنجند، و "
+"دنبال چیزی می‌گردند که بیشترشان بتوانند بر سرش توافق کنند. بعد کار جلوی چشم "
+"همه انجام می‌شود: هر تصمیم دلیل‌هایش را همراه دارد، و هر نتیجه را می‌شود "
+"سنجید."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-16
 #. type: Plain text
 #: vision.md
-msgid "How we get there: one public path from a problem to proposals, a decision and a result."
-msgstr "چطور به آن می‌رسیم: یک مسیرِ عمومی از مشکل تا پیشنهادها، تصمیم و نتیجه."
+msgid ""
+"How we get there: one public path from a problem to proposals, a decision "
+"and a result."
+msgstr ""
+"چطور به آن می‌رسیم: یک مسیرِ عمومی از مشکل تا پیشنهادها، تصمیم و نتیجه."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-16
 #. type: Plain text
 #: vision.md
-msgid "On OSOS today: the first problem is propaganda. It is written up with its facts and a first proposal."
-msgstr "امروز در OSOS: اولین مسئله پروپاگانداست. با واقعیت‌هایش و اولین پیشنهاد نوشته شده است (به انگلیسی)."
+msgid ""
+"On OSOS today: the first problem is propaganda. It is written up with its "
+"facts and a first proposal."
+msgstr ""
+"امروز در OSOS: اولین مسئله پروپاگانداست. با واقعیت‌هایش و اولین پیشنهاد "
+"نوشته شده است (به انگلیسی)."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-16
@@ -148,8 +231,12 @@ msgstr "علم باز، با هر پنج معنایش"
 # date=2026-12-16
 #. type: Plain text
 #: vision.md
-msgid "People mean five different things by open science. The vision is one place that provides all five."
-msgstr "مردم از علم باز پنج چیز مختلف در نظر دارند. چشم‌انداز ما یک جاست که هر پنج تا را فراهم می‌کند."
+msgid ""
+"People mean five different things by open science. The vision is one place "
+"that provides all five."
+msgstr ""
+"مردم از علم باز پنج چیز مختلف در نظر دارند. چشم‌انداز ما یک جاست که هر پنج "
+"تا را فراهم می‌کند."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-16
@@ -170,19 +257,42 @@ msgstr "یک دقیقه وقت: ویدیوی کوتاه دربارهٔ این ا
 # date=2026-12-16
 #. type: Plain text
 #: vision.md
-msgid "A question, a doubt or an idea: See how ideas are written down and who brought them. Writing is by invitation for now."
-msgstr "یک پرسش، یک تردید یا یک ایده: ببینید ایده‌ها چطور نوشته می‌شوند و چه کسی آن‌ها را آورده است. نوشتن فعلاً با دعوت است. (به انگلیسی)"
+msgid ""
+"A question, a doubt or an idea: See how ideas are written down and who "
+"brought them. Writing is by invitation for now."
+msgstr ""
+"یک پرسش، یک تردید یا یک ایده: ببینید ایده‌ها چطور نوشته می‌شوند و چه کسی "
+"آن‌ها را آورده است. نوشتن فعلاً با دعوت است. (به انگلیسی)"
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-16
 #. type: Plain text
 #: vision.md
-msgid "A problem you see in the world: Read how the first problem is being worked on."
-msgstr "مشکلی که در دنیا می‌بینید: بخوانید که روی اولین مسئله چطور کار می‌شود. (به انگلیسی)"
+msgid ""
+"A problem you see in the world: Read how the first problem is being worked "
+"on."
+msgstr ""
+"مشکلی که در دنیا می‌بینید: بخوانید که روی اولین مسئله چطور کار می‌شود. (به "
+"انگلیسی)"
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-16
 #. type: Plain text
 #: vision.md
-msgid "Knowledge of a field, or code: Review a paper, write one with others, or improve the open-source platform."
-msgstr "دانشِ یک رشته، یا برنامه‌نویسی: یک مقاله را داوری کنید، با دیگران مقاله بنویسید، یا این پلتفرمِ متن‌باز را بهتر کنید."
+msgid ""
+"Knowledge of a field, or code: Review a paper, write one with others, or "
+"improve the open-source platform."
+msgstr ""
+"دانشِ یک رشته، یا برنامه‌نویسی: یک مقاله را داوری کنید، با دیگران مقاله "
+"بنویسید، یا این پلتفرمِ متن‌باز را بهتر کنید."
+
+#. type: Plain text
+#: vision.md
+#, no-wrap
+msgid ""
+"*Made with AI (model claude-fable-5-2) from [prompt "
+"53](https://ososcience.duckdns.org/provenance-files/prompts/53-fable-vision-"
+"page-public-school-of-science.md) · not yet reviewed by a person · "
+"[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/vision.yml)"
+" · [AI provenance](provenance.md)*\n"
+msgstr ""

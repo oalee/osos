@@ -3,6 +3,8 @@
 # kind (Read, Watch) and reading time come from that page itself. Steps only from pages and videos that exist and are current: tools/learn_pages.py
 # stops the build on a step that does not resolve or on a video that is not `current` in videos.yml. The questions of a step are in checks/<page>.yml.
 # A step may name one outside video (`outside:`, I-058): a person picks it, topic by topic; the builder leaves it out when none is named.
+# Terms read 2026-12-16 (developers.google.com/youtube/terms/required-minimum-functionality; youtube.com/t/terms): the embedded player only, never a download or a copy;
+# no overlay in front of the player, the Referer header not suppressed (the player is created on a tap with referrerpolicy strict-origin-when-cross-origin), the player at least 200 px square.
 # Words of the page are in `words`, in English and Farsi. AI draft (claude-sonnet-5-5), not reviewed by a person; the Farsi is an AI draft no native speaker has checked.
 words:
   en:

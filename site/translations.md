@@ -15,7 +15,7 @@ Translations are gettext PO files stored in Git, one per page and language, in `
 
 ## Farsi (fa)
 
-Whole language: 4321 sentences translated (4216 of them AI drafts not yet reviewed by a person, 105 reviewed), 226 fuzzy, 2087 untranslated.
+Whole language: 4313 sentences translated (4208 of them AI drafts not yet reviewed by a person, 105 reviewed), 226 fuzzy, 2087 untranslated.
 
 | Page | Translated / fuzzy / untranslated | AI draft | Reviewed |
 | --- | --- | --- | --- |
@@ -159,7 +159,7 @@ Whole language: 4321 sentences translated (4216 of them AI drafts not yet review
 | [wiki/wiki-woman-life-freedom.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-woman-life-freedom.po) | 17 / 0 / 0 | 16 | 1 |
 | [decisions.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/decisions.po) | 780 / 184 / 462 | 777 | 3 |
 | [explorations.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/explorations.po) | 236 / 0 / 0 | 236 | 0 |
-| [vision.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/vision.po) | 32 / 0 / 2 | 32 | 0 |
+| [vision.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/vision.po) | 24 / 0 / 2 | 24 | 0 |
 | [roadmap.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/roadmap.po) | 50 / 0 / 0 | 50 | 0 |
 | [start-a-project.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/start-a-project.po) | 36 / 0 / 0 | 36 | 0 |
 | [contribute.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/contribute.po) | 61 / 0 / 0 | 61 | 0 |

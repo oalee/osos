@@ -79,7 +79,6 @@
    "repo": "osos/wlf-propaganda",
    "goal": "A paper on propaganda on Twitter around the Woman Life Freedom movement, revised in the open.",
    "topics": [
-    "research",
     "propaganda"
    ],
    "page": "projects/wlf-propaganda/wlf-overview.md",
@@ -97,7 +96,7 @@
    "repo": "osos/explaining-propaganda",
    "goal": "Plain explanations of how propaganda works, for the propaganda paper to build on.",
    "topics": [
-    "explaining",
+    "science-communication",
     "propaganda"
    ],
    "page": "projects/explaining-propaganda/explaining-propaganda.md",
@@ -115,8 +114,7 @@
    "repo": "osos/collaborative-editor",
    "goal": "Research to find an editor where people write, review and comment together.",
    "topics": [
-    "tools",
-    "research"
+    "platform"
    ],
    "page": "projects/collaborative-editor/collaborative-editor.md",
    "level": 2,
@@ -133,8 +131,8 @@
    "repo": "osos/video-explanations",
    "goal": "Find which pipeline makes narrated explainer videos that people learn from.",
    "topics": [
-    "explaining",
-    "video"
+    "science-communication",
+    "multimedia-learning"
    ],
    "page": "projects/video-explanations/video-explanations.md",
    "level": 2,
@@ -151,8 +149,7 @@
    "repo": "osos/dev-dashboard",
    "goal": "Software that helps people use AI to build software: the agent keeps working while a person answers questions and sets direction from one dashboard.",
    "topics": [
-    "tools",
-    "software"
+    "computer-science"
    ],
    "page": "projects/dev-dashboard/dev-dashboard.md",
    "level": 2,
@@ -201,9 +198,7 @@
    "topics": [
     "digital-democracy",
     "deliberative-democracy",
-    "civic-tech",
-    "taiwan",
-    "case-study"
+    "civic-tech"
    ],
    "page": "projects/taiwan-digital-democracy/taiwan-digital-democracy.md",
    "level": 2,
@@ -222,8 +217,7 @@
    "topics": [
     "digital-democracy",
     "deliberative-democracy",
-    "polis",
-    "taiwan"
+    "polis"
    ],
    "page": "projects/taiwan-vtaiwan/taiwan-vtaiwan.md",
    "level": 2,
@@ -242,8 +236,7 @@
    "topics": [
     "polis",
     "deliberative-democracy",
-    "consensus-measurement",
-    "taiwan"
+    "consensus-measurement"
    ],
    "page": "projects/taiwan-polis/taiwan-polis.md",
    "level": 2,
@@ -262,8 +255,7 @@
    "topics": [
     "digital-democracy",
     "civic-tech",
-    "e-petitions",
-    "taiwan"
+    "participation"
    ],
    "page": "projects/taiwan-join/taiwan-join.md",
    "level": 2,
@@ -282,8 +274,7 @@
    "topics": [
     "civic-tech",
     "open-source",
-    "open-data",
-    "taiwan"
+    "open-data"
    ],
    "page": "projects/taiwan-g0v/taiwan-g0v.md",
    "level": 2,
@@ -302,8 +293,7 @@
    "topics": [
     "open-data",
     "civic-tech",
-    "public-health",
-    "taiwan"
+    "public-health"
    ],
    "page": "projects/taiwan-mask-map/taiwan-mask-map.md",
    "level": 2,
@@ -322,8 +312,7 @@
    "topics": [
     "privacy",
     "public-health",
-    "digital-democracy",
-    "taiwan"
+    "digital-democracy"
    ],
    "page": "projects/taiwan-1922-sms/taiwan-1922-sms.md",
    "level": 2,
@@ -342,8 +331,7 @@
    "topics": [
     "disinformation",
     "civic-tech",
-    "prebunking",
-    "taiwan"
+    "prebunking"
    ],
    "page": "projects/taiwan-cofacts/taiwan-cofacts.md",
    "level": 2,
@@ -362,8 +350,7 @@
    "topics": [
     "deliberative-polling",
     "artificial-intelligence",
-    "deliberative-democracy",
-    "taiwan"
+    "deliberative-democracy"
    ],
    "page": "projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md",
    "level": 2,
@@ -382,8 +369,7 @@
    "topics": [
     "digital-democracy",
     "deliberative-democracy",
-    "platform",
-    "taiwan"
+    "platform"
    ],
    "page": "projects/taiwan-lessons-for-osos/taiwan-lessons-for-osos.md",
    "level": 2,
@@ -400,9 +386,8 @@
    "repo": "osos/localization-farsi",
    "goal": "Explain the same case in Farsi, to test video generation and the explanations feature. Goal: the first case (Persian Twitter during Woman Life Freedom) as a Farsi page in three audience versions, a Farsi video, and a listening page where a native speaker can judge the voices. Everything Farsi here i",
    "topics": [
-    "localization",
-    "farsi",
-    "video"
+    "linguistics",
+    "multimedia-learning"
    ],
    "page": "projects/localization-farsi/localization-farsi.md",
    "level": 2,
@@ -419,10 +404,8 @@
    "repo": "osos/video-explanations-farsi",
    "goal": "Persian speakers need the explainers in Farsi, spoken. Voices, pronunciation, right-to-left captions and listening tests with native speakers; research and tests so far, nothing published in Farsi audio.",
    "topics": [
-    "video",
-    "farsi",
-    "localization",
-    "text-to-speech"
+    "multimedia-learning",
+    "linguistics"
    ],
    "page": "projects/video-explanations-farsi/video-explanations-farsi.md",
    "level": 2,
@@ -4780,11 +4763,11 @@
    "scope": null,
    "audience": "general",
    "status": "not-measured",
-   "title": "The public school of science",
-   "summary": "The public school of science: everyone can learn anything, in the way and at the depth that suits them; a good idea is heard, whoever it comes from; people solve their shared problems by reasoning together; science is done in the open, by everyone who wants to take part; and propaganda no longer works, because people think critically.",
+   "title": "The open knowledge base of humanity",
+   "summary": "The open knowledge base of humanity, built together as open science: anyone can learn anything, in the way and at the depth that suits them; anyone can contribute, whoever they are; and together we address the problems we share, in the open.",
    "hypothesis": null,
    "measure": "People understand: the D-001 comprehension tasks (docs/UX.md section 6.1); not measured yet",
-   "note": "Rewritten on 2026-12-16 after the author said the points were implementation ideas, not vision: each point now says the end state, the world we want, not what the platform does (the author's example: personalized learning is the vision; two levels of text and a video for every paper are implementation ideas). 'The public school of science' is the author's phrase; the wording of the points is an AI draft for the author to confirm or rewrite.",
+   "note": "Rewritten twice on 2026-12-16. First the author said the points were implementation ideas, not vision. Then the author corrected the draft: propaganda is what the first problem addresses, not the vision; the vision is open science that provides the five schools, the open knowledge base of humanity, where anyone can learn, anyone can contribute, and we collaborate to address problems. The phrases are the author's; the wording is an AI draft for the author to confirm or rewrite.",
    "label": null,
    "evidence": null,
    "level": 1,
@@ -5873,7 +5856,7 @@
    "audience": "general",
    "status": "dropped",
    "outcome": "dropped",
-   "title": "Numbered projects (project #0, project #1)",
+   "title": "Numbered projects",
    "started": "2026-12-09T12:49:59",
    "decided": "2026-12-09T19:28:26",
    "commits": [
@@ -5935,7 +5918,7 @@
    "audience": "general",
    "status": "dropped",
    "outcome": "dropped",
-   "title": "Decorative images, share cards and a silent slideshow video",
+   "title": "Decorative images, share cards and a silent video",
    "started": "2026-12-09T13:09:20",
    "decided": "2026-12-09T19:11:14",
    "commits": [
@@ -5955,7 +5938,7 @@
    "audience": "feature",
    "status": "dropped",
    "outcome": "dropped",
-   "title": "A separate Learn view for non-technical readers",
+   "title": "A separate Learn view",
    "started": "2026-12-09T13:13:29",
    "decided": "2026-12-09T19:14:50",
    "commits": [
@@ -6129,7 +6112,7 @@
    "audience": "technical",
    "status": "in-progress",
    "outcome": "in-progress",
-   "title": "MediaWiki for the wiki layer (trial)",
+   "title": "MediaWiki for the wiki layer",
    "started": "2026-12-09T22:01:48",
    "decided": null,
    "commits": [
@@ -6148,7 +6131,7 @@
    "audience": "technical",
    "status": "in-progress",
    "outcome": "in-progress",
-   "title": "A custom reader for the wiki layer (trial)",
+   "title": "A custom reader for the wiki layer",
    "started": "2026-12-09T22:01:48",
    "decided": null,
    "commits": [

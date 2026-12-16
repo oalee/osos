@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-16 16:55+0000\n"
+"POT-Creation-Date: 2026-12-16 17:02+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -1510,8 +1510,8 @@ msgstr "Q-009 · پرسش · باز (2026-12-09)"
 #: decisions.md
 #, no-wrap
 msgid ""
-"**Moshkelat P3: how is discussion kept from manipulation (state trolls, "
-"brigading) with no central moderator to trust?**\n"
+"**Moshkelat P3: how is discussion kept from manipulation with no central "
+"moderator to trust?**\n"
 msgstr ""
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
