@@ -5,7 +5,5 @@
 		request_body {
 			max_size 128KB
 		}
-		reverse_proxy 127.0.0.1:8150 {
-			header_up X-Forwarded-For {remote_host}
-		}
+		reverse_proxy 127.0.0.1:8150
 	}

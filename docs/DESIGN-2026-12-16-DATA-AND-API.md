@@ -354,7 +354,7 @@ general knowledge, not measured here. The Farsi search and the day-only commit d
 `/records/<scope>/<id>` (record plus links out and in). The index is SQLite in memory, built from the files of Git `HEAD` (`git archive`, so
 uncommitted drafts never show) and rebuilt when HEAD moves. Privacy: a project with `blind: true` in `site/map/graph.yml` (or in the editor's
 `blind_roots` and not revealed) shows no person's name: people attached only to blind projects are withheld, others lose the blind projects, names are scrubbed
-from texts, link authors are dropped; notes pass `tools/api.py` `is_public`. No CORS header, no access log, 60 reads a minute per address in memory.
+from texts, link authors are dropped; notes pass `tools/api.py` `is_public`. No CORS header, no access log, one global token bucket of 600 requests a minute (no address kept, even in memory).
 Write, design only: `POST /api/v1/records` and `/records/<scope>/<id>/set|link|status` call `core.new/set/link/status` and return the diff and commit
 message with `written: false`; they need `Authorization: Bearer <invite token>` of an author (read-only check of `editor/users.local.json`), and `dry_run: false`
 is refused (403). Always made as an AI. Real writing stays off until the author decides.

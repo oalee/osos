@@ -115,6 +115,10 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(req(url, "POST", {"kind": "idea"}, token=self.token)[0], 422)
         self.assertEqual(req(url + "/osos/I-002/status", "POST", {"status": "proposed", "note": "n"}, token=self.token)[0], 200)
 
+    def test_global_limit(self):
+        lim = api.Limiter(3)
+        self.assertEqual([lim.allow() for _ in range(5)], [True, True, True, False, False])
+
     def test_rebuild_on_head_change(self):
         c, h1, _ = self.get("/health")
         sh(self.tmp, "commit", "-q", "--allow-empty", "-m", "x")

@@ -24,7 +24,7 @@ Privacy: a project with `blind: true` in site/map/graph.yml (or in the editor's 
 a person attached only to blind projects is withheld entirely, every other person loses the blind projects and their records from her
 lists, and the names are removed from every text. Notes pass tools/api.py is_public or become "(note withheld)". Private roots are
 outside site/, which is all this reads. CORS: no Access-Control-Allow-Origin header is ever sent (same origin only). No address is
-written or logged; the rate limit (60 reads a minute) lives in memory.
+written, logged or kept, not even in memory; the limit is one global bucket of 600 requests a minute.
 """
 import argparse, collections, hashlib, json, os, re, secrets, sqlite3, subprocess, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -37,7 +37,7 @@ from osos_records import core, loader  # noqa: E402
 
 WITHHELD = "(note withheld)"
 LIST_FIELDS = ("id", "kind", "scope", "title", "status", "date", "lang", "audience", "sentence")
-PER_MINUTE = 60
+PER_MINUTE = 600       # all reads and writes together, one global bucket
 MAX_BODY = 64 * 1024
 PATHS = ["site", "projects/repos.yml"]
 BLIND_KEYS = ("lead", "who", "authors", "people", "reviewers")
@@ -246,21 +246,20 @@ def author_for_token(token, users_file):
 
 # ------------------------------------------------------------------------------------------------------------------ server
 class Limiter:
+    """one global token bucket: no address is ever kept, not even in memory"""
     def __init__(self, per_minute=PER_MINUTE):
-        self.per_minute = per_minute
-        self.hits, self.lock = collections.defaultdict(list), threading.Lock()
+        self.cap, self.rate = float(per_minute), per_minute / 60.0
+        self.tokens, self.t, self.lock = float(per_minute), time.time(), threading.Lock()
 
-    def allow(self, key):
-        now = time.time()
+    def allow(self, key=None):
         with self.lock:
-            h = [t for t in self.hits[key] if now - t < 60]
-            ok = len(h) < self.per_minute
-            if ok:
-                h.append(now)
-            self.hits[key] = h
-            if len(self.hits) > 5000:
-                self.hits = collections.defaultdict(list, {k: v for k, v in self.hits.items() if v and now - v[-1] < 60})
-            return ok
+            now = time.time()
+            self.tokens = min(self.cap, self.tokens + (now - self.t) * self.rate)
+            self.t = now
+            if self.tokens >= 1:
+                self.tokens -= 1
+                return True
+            return False
 
 
 def make_handler(index, users_file, root, per_minute=PER_MINUTE):
@@ -286,13 +285,9 @@ def make_handler(index, users_file, root, per_minute=PER_MINUTE):
             self.end_headers()
             self.wfile.write(b)
 
-        def addr(self):
-            a = self.client_address[0]
-            return (self.headers.get("X-Forwarded-For", "").split(",")[-1].strip() or a) if a in ("127.0.0.1", "::1") else a
-
         def do_GET(self):
             u = urlparse(self.path)
-            if not limiter.allow(self.addr()):
+            if not limiter.allow():
                 return self.send(429, {"error": "too many requests"}, [("Retry-After", "30")])
             q = {k: v[0] for k, v in parse_qs(u.query).items()}
             p = u.path.rstrip("/")
@@ -316,7 +311,7 @@ def make_handler(index, users_file, root, per_minute=PER_MINUTE):
             self.send(404, {"error": "not found"})
 
         def do_POST(self):
-            if not limiter.allow(self.addr()):
+            if not limiter.allow():
                 return self.send(429, {"error": "too many requests"}, [("Retry-After", "30")])
             auth = self.headers.get("Authorization", "")
             user = author_for_token(auth[7:].strip(), users_file) if auth.startswith("Bearer ") else None
