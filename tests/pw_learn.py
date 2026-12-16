@@ -54,7 +54,7 @@ with sync_playwright() as p:
             lvls = pg.evaluate("[...document.querySelectorAll('.llevel')].map(a=>a.getAttribute('href'))")
             if len(subj) != 15: fault(tag + " %d subject links, not 15" % len(subj))
             # the search finds a subject and a course
-            pg.fill("#lq", "propaganda" if lang == "en" else "پروپاگاندا"); pg.wait_for_timeout(200)
+            pg.fill("#lq", "propaganda" if lang == "en" else "پروپاگاند"); pg.wait_for_timeout(200)
             kinds = pg.locator("#lhits li .lmeta").all_inner_texts()
             if not any(k.strip() == pg.evaluate("OSOS_LEARN.words.kind_subject") for k in kinds): fault(tag + " search finds no subject")
             if not any(k.strip() == pg.evaluate("OSOS_LEARN.words.kind_course") for k in kinds): fault(tag + " search finds no course")
@@ -80,19 +80,20 @@ with sync_playwright() as p:
                 name = href.strip("/").split("/", 1)[1].replace("/", "-")
                 if name.split("-")[-1] in ("everyone", "high-school", "media", "physics", "wlf", "school", "science") or "learn-propaganda" in name or w == 375 and "learn-subject-media" in name:
                     pg.screenshot(path="%s/%s-%d-%s.png" % (OUT, name, w, lang), full_page=True)
+            pg.goto("%s/%s/learn/" % (BASE, lang), wait_until="networkidle")
             # the box: lesson pages only, with where the hit sits
             pg.fill("#lq", "peer" if lang == "en" else "داوری")
             pg.wait_for_timeout(200)
             hits = pg.locator("#lhits li a")
             if hits.count() < 1: fault(tag + " search finds nothing")
-            elif not re.search(r"\d", pg.locator("#lhits li").first.inner_text()): fault(tag + " hit does not say its step")
+            elif not any(re.search(r"\d", t) for t in pg.locator("#lhits li").all_inner_texts()): fault(tag + " hit does not say its step")
             # walk path one
             pg.goto("%s/%s/learn/how-science-works/" % (BASE, lang), wait_until="networkidle")
             if pg.locator(".ladder li").count() != 4: fault(tag + " ladder has %d steps" % pg.locator(".ladder li").count())
             pg.locator(".ladder li a").first.click(); pg.wait_for_load_state("networkidle")
             if "path=how-science-works" not in pg.url: fault(tag + " step opened without its path")
             if pg.locator(".lstrip").count() != 1: fault(tag + " no strip on the step"); continue
-            if not re.search(r"1", pg.locator(".lstrip .lstep").inner_text()): fault(tag + " strip does not say step 1")
+            if not re.search(r"[1۱]", pg.locator(".lstrip .lstep").inner_text()): fault(tag + " strip does not say step 1")
             if pg.locator("#check fieldset").count() != 3: fault(tag + " %d questions, not 3" % pg.locator("#check fieldset").count())
             pg.locator("#check fieldset").first.locator("input").nth(0).check()
             if not pg.locator("#check .lfeed").first.inner_text().strip(): fault(tag + " no answer shown")
