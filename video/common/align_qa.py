@@ -8,8 +8,24 @@ from faster_whisper import WhisperModel
 sc, d, lang = sys.argv[1:4]
 data = json.load(open(sc, encoding="utf-8"))
 m = WhisperModel("small", device="cpu", compute_type="int8", download_root="/cache/hf")
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+def say(n):
+    """an English cardinal as the scripts write it ("three hundred and fourteen thousand"); years 1100-1999 as years"""
+    if n < 20: return ONES[n]
+    if n < 100: return TENS[n // 10] + ("" if n % 10 == 0 else " " + ONES[n % 10])
+    if n < 1000: return ONES[n // 100] + " hundred" + ("" if n % 100 == 0 else " and " + say(n % 100))
+    for big, name in ((10**9, "billion"), (10**6, "million"), (1000, "thousand")):
+        if n >= big: return say(n // big) + " " + name + ("" if n % big == 0 else (" and " if n % big < 100 else " ") + say(n % big))
+def spoken(m):
+    t = m.group(0).replace(",", ""); n = int(t)
+    if lang == "en" and len(t) == 4 and 1100 <= n <= 1999 and n % 100:
+        return say(n // 100) + " " + say(n % 100)        # 1995 -> nineteen ninety five (how a year is read)
+    return say(n) if lang == "en" else t
 def norm(s):
-    s = re.sub(r"[^\w\s]", " ", s.lower().replace("\u200c", " "))
+    s = s.lower().replace("\u200c", " ")
+    s = re.sub(r"\d{1,3}(?:,\d{3})+|\d+", spoken, s)   # Whisper writes digits where the script spells the number out
+    s = re.sub(r"[^\w\s]", " ", s)
     return s.split()
 def wer(ref, hyp):
     r, h = ref, hyp
