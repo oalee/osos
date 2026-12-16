@@ -199,7 +199,15 @@ A step is the existing page (Basics, wiki or video page) with a thin strip added
    comes from. Answers stay in the browser (`localStorage`) and are never sent.
 5. **Move on / Stay here**, then "Go deeper": the academic version, the sources, this topic in Knowledge, suggest a change.
 
-**Videos:** W-2 is untested and several videos are withdrawn; a step without a current video simply has no Watch.
+**Videos:** W-2 is untested and several of our videos are withdrawn; a step without a video simply has no Watch.
+**Videos made by others (I-058, the author, 2026-12-16): yes, in the first version.** A step may name one outside video, chosen
+by a person, topic by topic. It is shown as a card: title, who made it, length, language, captions, and one line on what it
+covers and leaves out. The creator's own player loads only when the learner taps the card, in the no-cookie form, with a link
+to the video on its own site; nothing is downloaded, cut or re-voiced unless the licence allows it. Three limits. The big video
+sites are blocked or slow for many Farsi readers, so the step must still work with the text alone. A video without Farsi
+captions carries the note "English"; that gap is where our own Farsi video is worth making. And a popular video can be wrong:
+it is a source like any other, and the check questions come from our text, not from the video. The terms of the video sites
+were not read today; the builder reads them before E8.
 **Progress:** ticks on this device only, and the page says so. No account, points, badges or streaks.
 **Farsi:** `/fa/learn/` is the mirror; path titles, strips and checks carry Farsi with the translation state of the data
 design (`machine`, `checked`); a step with no Farsi page is listed with the note "English". One Farsi video exists.
@@ -254,7 +262,7 @@ when it is clear what is left for Knowledge to be: the reference with sources, a
 | B5 | S | A way back from Code and Writing: an "OSOS" link in Forgejo's header (its custom templates folder; check the Forgejo 15 docs first, this is from memory) and on the editor's entry page | From `/git/` and `/edit/` the site is one click away |
 | B6 | S | `tests/pw_bar.py` at 375, 1024, 1366, in en and fa: bar height one row; no sideways scroll of the page; eight links, each answers 200; `aria-current` right on one sample address per platform; targets 44 px; note visible on Writing. Shots saved; a Fable UX pass on the shots before the author sees it | Test passes; shots reviewed |
 
-**Slice 2: Education, first version (about a week).** Order: E1, E2, E3, E4, E5, K1, E6, E7.
+**Slice 2: Education, first version (about a week).** Order: E1, E2, E3, E4, E5, E8, K1, E6, E7.
 
 | # | Size | What | Done when |
 |---|---|---|---|
@@ -265,6 +273,7 @@ when it is clear what is left for Knowledge to be: the reference with sources, a
 | E5 | S | The page-level switch For everyone / Academic on steps that have both versions (reuse the reader setting) | No switch where one version exists |
 | K1 | S | Knowledge: the "I want to learn" box becomes a link to Education; knowledge-only left pane; one breadcrumb | Title within the first 160 px at 375 |
 | E6 | S | Bar and vision link point to `/en/learn/`, note "basics" removed or changed to what is true; `learn/index.html` redirect updated; a row for Education in PAGE-MAP | Old addresses still land |
+| E8 | S | Outside videos (I-058): `video: {url, by, minutes, lang, captions, covers, licence}` on a step in `paths.yml`; the card of 4.3 with tap-to-load and a link out; one or two videos picked and watched by a person for the first path | No request to a video site before the tap; the step reads complete without it |
 | E7 | S | `tests/pw_learn.py` and shots; **the shots go to the author before publishing** (the Learn view was rejected once); then one real person walks one path (W-3, task T18) | Author has seen it; one test done and written down |
 
 Not in slice 2: checks for wiki topics, computed prerequisites, accounts, offline packs, more levels, past scientists, Discussions.
@@ -283,4 +292,8 @@ Not in slice 2: checks for wiki topics, computed prerequisites, accounts, offlin
 6. **Code and Writing in the bar** send a layman into Forgejo (English, no shared bar) or to a door most cannot open. They are
    there as asked, named "Code" not "Git", with the note "invite" on Writing and the way back of B5.
 7. **Knowledge has two faults.** The chrome is cheap to fix. The thin content is not a UX fault; no redesign fixes it.
-8. **Past scientists as profiles:** a large content job with the wiki's review problem. Saved as an idea under People.
+8. **Scientists of the past** (I-053, refined: in the flow of history, pick a year and see who brought what): later, at the
+   end of the queue, as the author says. It is a view of People and Knowledge over time, and a large content job with the
+   wiki's review problem. Not in either slice, no label in the bar.
+9. **Outside videos (I-058): agreed, with one caution.** An AI must not pick them from titles: a person watches each one
+   before it is put on a step. Otherwise Education becomes a list of links nobody here has checked.
