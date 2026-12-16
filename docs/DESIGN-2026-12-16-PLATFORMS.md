@@ -6,26 +6,19 @@ It answers the author (2026-12-16): Knowledge is not good; Education comes first
 anything"; ideas and discussions, collaborative writing and the rest are each a platform; the vision's points link to them; all
 of them, Git and the editor too, are in the top bar, each clickable.
 
-Read for this: `docs/PAGE-MAP.md`, `site/map/views.yml` (`doors:`), `shell/topbar.js`, `shell/topbar.css`, `site/landing.yml`,
-the goal and ways W-1 to W-3 in `site/map/graph.yml`, `docs/DESIGN-2026-12-16-DATA-AND-API.md`, `videos.yml`, the author's
-earlier verdicts on the Learn view and level tabs. Measured today on the preview (127.0.0.1:8094) with Playwright at 375, 1024
+Read for this: `docs/PAGE-MAP.md`, `views.yml` (`doors:`), `shell/topbar.js/css`, `site/landing.yml`, the goal and W-1 to W-3
+in `graph.yml`, `docs/DESIGN-2026-12-16-DATA-AND-API.md`, `videos.yml`, the author's verdicts on the Learn view. Measured today on the preview (127.0.0.1:8094) with Playwright at 375, 1024
 and 1366: the bar's widths and the Knowledge page. Fetched today: the pages in section 4.4.
 Not done: no bar was built, so every width in section 2 is arithmetic from today's measured labels, not a measurement of the
 new bar. Sizes: **S** up to half a day, **M** one to two days.
 
 ## 0. The answer on one page
 
-- **Eight platforms, one bar:** Education, Knowledge, Ideas, Problems, Projects, Writing, Code, People. Each is one click away
-  on every page at every width. They are eight doors into **one record store**, not eight systems.
-- **The bar fits** in one row at 1366 and at 1024 (search, Versions and theme give way first). On the phone the eight sit in
-  the bottom bar as one row that scrolls sideways, with Add pinned.
-- **Vision:** only the first link changes: "learn about anything" goes to Education instead of Knowledge.
-- **Education, first version:** one page that asks "What do you want to learn?", three ordered paths, each step = watch or
-  read, then check yourself, then move on. It reads the wiki, the Basics pages and the videos; it copies nothing.
-- **Knowledge** is weak because it poses as a learning page and is wrapped in five layers of workspace chrome. Two small fixes
-  now, the real redesign after Education.
-- **Disagreements** are in section 6. The main ones: no separate Discussions door yet, two levels instead of a scale, and
-  "learn about anything" is not true of the content we have.
+Eight platforms, each one click away in one bar: Education, Knowledge, Ideas, Problems, Projects, Writing, Code, People. They
+are eight doors into one record store. The bar fits in one row at 1366 and 1024; on the phone the eight are a bottom row that
+scrolls sideways. One vision link changes: "learn about anything" goes to Education. Education's first version is one page,
+three ordered paths, and steps of watch or read, check yourself, move on. Knowledge gets two small fixes now and its redesign
+after Education. Section 6 says where I disagree.
 
 ## 1. The platform family
 
@@ -234,16 +227,14 @@ these patterns teach; that needs the learning-science topics of the knowledge ba
 
 ### 4.5 What is wrong with Knowledge today (shots at 375 and 1366, preview, 2026-12-16)
 
-1. **Five layers before the title on the phone.** Bar, "OSOS › Map", back / forward / Find a note / Notes / Graph view, the
-   tabs Outline / Graph / Navigator, a second breadcrumb. "Knowledge" starts 260 px down; the first card at 450 of 800.
-2. **It says "I want to learn" and then shows research notes**, in alphabetical order: "A tree or a web? How the shape of a
-   map of knowledge affects beginners", "Forums: how Discourse lets newcomers in and keeps spam out". These are the platform's
-   own design reading. No start, no order, nothing a newcomer came for.
-3. **At 1366 the left third is about something else:** the idea categories with counts (Education 14, The platform 25), ideas
-   by area, schools, projects. The knowledge tree is the fourth group, below the fold.
-4. **The graph is dots:** two greys of purple, labels on top of each other ("Participation" over "Deliberative democracy").
-5. **Builder's marks:** "§", "T", "some written", "Not written yet: History, Law, Linguistics". Cards cut off with "…".
-6. **Thin content:** three trunks, most branches unwritten; the page is 2,600 px long on the phone all the same.
+1. **Five layers before the title on the phone:** bar, "OSOS › Map", back / forward / Find a note / Notes / Graph view, the
+   tabs Outline / Graph / Navigator, a second breadcrumb. "Knowledge" starts 260 px down, the first card at 450 of 800.
+2. **It says "I want to learn" and then lists research notes** in alphabetical order ("A tree or a web? How the shape of a map
+   of knowledge affects beginners", "Forums: how Discourse lets newcomers in and keeps spam out"): our own design reading.
+3. **At 1366 the left third is about something else:** idea categories with counts, ideas by area, schools, projects. The
+   knowledge tree is the fourth group, below the fold.
+4. **The graph is dots** in two shades, labels on top of each other. **Builder's marks:** "§", "T", "some written".
+5. **Thin content:** three trunks, most branches unwritten, yet 2,600 px long on the phone.
 
 So the author is right, and half of the fault is that this page was doing Education's job. **Order:** do not redesign it now.
 Two small fixes ride with slice 2 (ticket K1): the "I want to learn" box becomes a link to Education, and on the Knowledge route
@@ -276,28 +267,20 @@ when it is clear what is left for Knowledge to be: the reference with sources, a
 | E6 | S | Bar and vision link point to `/en/learn/`, note "basics" removed or changed to what is true; `learn/index.html` redirect updated; a row for Education in PAGE-MAP | Old addresses still land |
 | E7 | S | `tests/pw_learn.py` and shots; **the shots go to the author before publishing** (the Learn view was rejected once); then one real person walks one path (W-3, task T18) | Author has seen it; one test done and written down |
 
-Not in slice 2: checks for the wiki topics, computed prerequisites, accounts and saved progress, offline packs, more levels,
-profiles of past scientists, a Discussions place. Each is an idea until slice 2 has been used by a person.
+Not in slice 2: checks for wiki topics, computed prerequisites, accounts, offline packs, more levels, past scientists, Discussions.
 
 ## 6. Where I disagree with the author
 
-1. **"Each its own platform": yes as doors, no as systems.** Eight separately built platforms would mean eight stores, logins
-   and searches. They are eight views over one store with one bar. To a visitor that is the same thing; to us it is the
-   difference between a week and a year.
-2. **No Discussions door yet.** A discussion is always about something: an idea, a problem, a proposal. Writing is off and no
-   reader has ever posted, so a Discussions platform would be an empty room in the most visible place of the site. Discussion
-   lives inside Ideas and Problems; it gets a door when there are discussions to show. Also no Wiki door (it is Education's
-   text) and the Platform door goes to the footer: this removes a door the author had, so say if it should stay.
-3. **"Learn about anything" is not true yet.** There are 96 AI-written topics no person has reviewed, four Basics pages and a
-   few current videos, on a narrow band of subjects. The first version says what there is. More paths before one real person
-   has walked one would repeat the pattern of 2026-12-11: many surfaces, no users.
-4. **Levels "from layman to expert" stay two** (D-025). A scale of levels on every topic multiplies unreviewed AI text.
-5. **On the phone the platforms go at the bottom, not the top.** The thumb reaches the bottom; the top bar was halved on
-   purpose; two fixed rows of navigation would take a fifth of the screen.
-6. **Code in the bar for everyone** sends a layman into Forgejo: English only, no shared bar, a different look. It is in the
-   bar as asked, named "Code" rather than "Git", and B5 adds the way back. Writing is shown although most visitors cannot
-   enter; the note says "invite" and the page behind it explains.
-7. **Knowledge "not good at all" is two faults, not one.** The chrome is ours to fix cheaply; the thin content is not a UX
-   fault and no redesign fixes it.
-8. **Past scientists as profiles** is a good idea and a large content job with the same review problem as the wiki. Saved as
-   an idea under People, not built, not labelled in the bar.
+1. **"Each its own platform": yes as doors, no as systems.** Eight separately built platforms mean eight stores, logins and
+   searches. They are eight views over one store with one bar; a visitor sees no difference, we save most of the work.
+2. **No Discussions door yet.** A discussion is always about an idea, a problem or a proposal. Writing is off and no reader has
+   ever posted, so it would be an empty room in the most visible place. It lives inside Ideas and Problems until there is
+   something to show. Also no Wiki door, and the Platform door goes to the footer: the author had that door, so say if it stays.
+3. **"Learn about anything" is not true yet.** 96 AI-written topics no person has reviewed, four Basics pages, a few current
+   videos. The first version says what there is; more paths before one real person has walked one repeats 2026-12-11.
+4. **Levels stay two** (D-025). A scale of levels on every topic multiplies unreviewed AI text.
+5. **On the phone the platforms go at the bottom.** The thumb reaches it; the top bar was halved on purpose.
+6. **Code and Writing in the bar** send a layman into Forgejo (English, no shared bar) or to a door most cannot open. They are
+   there as asked, named "Code" not "Git", with the note "invite" on Writing and the way back of B5.
+7. **Knowledge has two faults.** The chrome is cheap to fix. The thin content is not a UX fault; no redesign fixes it.
+8. **Past scientists as profiles:** a large content job with the wiki's review problem. Saved as an idea under People.
