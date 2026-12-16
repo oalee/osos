@@ -198,6 +198,9 @@ ladder:
   - {id: features, rank: 5, title: Features, question: "What does it do today?", kinds: [feature], group_by: infrastructure}
   - {id: ideas, rank: 3, title: Ideas, question: "What is proposed?", kinds: [idea], group_by: infrastructure, only: infrastructure}
   - {id: proposals, rank: 4, title: Proposals, question: "What does someone offer to do?", kinds: [proposal], group_by: stage}
+  # KI5: what is wrong or undecided about OSOS itself, and what it read before deciding (subject: platform; docs/DESIGN-2026-12-16-KNOWLEDGE-IDEAS.md section 7)
+  - {id: open-problems, rank: 6, title: "Problems and questions", question: "What is wrong or undecided?", kinds: [problem, question], subject: platform, group_by: stage}
+  - {id: design-research, rank: 7, title: "Design research", question: "What did we read before deciding?", kinds: [research], subject: platform}
 
 # "Show only what is connected to …": the kinds a reader may filter by, and how many links away still counts.
 filters:
@@ -418,7 +421,7 @@ doors:
   - {id: education, label: Education, label_fa: "آموزش", target: "/en/learn/", match: ["/en/learn/", "/en/what-is-science/", "/en/what-is-open-science/", "/en/what-is-open-source/", "/en/wiki/", "/en/wiki-", "/en/open-source-open-science/", "/en/video/"]}
   - {id: knowledge, label: Knowledge, label_fa: "دانش", target: "/explore/#/knowledge", match: ["/explore/#/knowledge", "/explore/#/v/knowledge", "/explore/#/r/topic/", "/explore/#/r/research/"]}
   - {id: ideas, label: Ideas, label_fa: "ایده‌ها", target: "/explore/#/ideas", match: ["/explore/#/ideas", "/explore/#/views"]}
-  - {id: problems, label: Problems, label_fa: "مسئله‌ها", target: "/en/problems/", note_fa: "English", match: ["/en/problems/"]}
+  - {id: problems, label: Problems, label_fa: "مسئله‌ها", target: "/en/problems/", match: ["/en/problems/"]}
   - {id: projects, label: Projects, label_fa: "پروژه‌ها", target: "/en/projects/", match: ["/en/projects/", "/en/case/", "/explore/#/osos", "/explore/#/status"]}
   - {id: writing, label: Writing, label_fa: "نوشتن", target: "/edit/", state: invite, note: "invite", note_fa: "با دعوت", match: ["/edit/"]}
   - {id: git, label: Git, label_fa: "گیت", target: "/git/osos", note_fa: "English", match: ["/git/"]}

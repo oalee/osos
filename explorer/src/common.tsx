@@ -28,7 +28,7 @@ export interface Lens { id: string; kinds: string[]; subject?: string; written_w
 export interface Part { label: string; stages: string[] }
 export interface Section { id: string; type: string; title: string; kinds?: string[]; group_by?: string; route?: string; compact?: boolean; others?: boolean; parts?: Part[] }
 export interface Profile { sections: Section[] }
-export interface Rung { id: string; rank: number; title: string; question: string; kinds: string[]; group_by?: string; only?: string; other?: string; bare?: { kind: string; text: string } }
+export interface Rung { id: string; rank: number; title: string; question: string; kinds: string[]; subject?: string; group_by?: string; only?: string; other?: string; bare?: { kind: string; text: string } }
 export interface Nb { id: string; type: string; out: boolean }
 export interface G extends GV { by: Map<string, N>; adj: Map<string, Nb[]>; kind: Map<string, Kind>; rel: Map<string, Rel>; relOrder: Map<string, number>; stage: Map<string, string> }
 export interface Invite { pseudonym: string; question?: { text?: string } }
@@ -170,7 +170,7 @@ export const partsOf = (g: G, sec?: { parts?: Part[] }) => sec?.parts ?? g.stage
 export const groupTo = (base: string, route: string, key: string) => "/" + base + "/" + route + "/" + encodeURIComponent(key);
 
 // the records of a rung of the platform ladder, and its groups
-export const rungRecs = (g: G, r: Rung) => g.nodes.filter((n) => r.kinds.includes(n.kind) && (!r.only || (g.adj.get(n.id) ?? []).some((x) => g.by.get(x.id)?.kind === r.only)));
+export const rungRecs = (g: G, r: Rung) => g.nodes.filter((n) => r.kinds.includes(n.kind) && (!r.subject || n.subject === r.subject) && (!r.only || (g.adj.get(n.id) ?? []).some((x) => g.by.get(x.id)?.kind === r.only)));
 export const rungGroups = (g: G, r: Rung) => (r.group_by ? groupRecords(g, r.group_by, rungRecs(g, r), r.kinds, r.other) : []);
 // where a kind of record sits on the ladder: the index of its rung, or -1 when it is not on it
 export const rungIndex = (g: G, kind: string) => g.ladder.find((r) => r.kinds.includes(kind))?.rank ?? -1;
