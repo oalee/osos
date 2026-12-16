@@ -58,10 +58,16 @@ with sync_playwright() as p:
                     ys = pg.evaluate("[...document.querySelectorAll('.prow .pyear')].map(e=>{const t=e.textContent;const n=+t.match(/\\d+/)[0];return /BCE/.test(t)?-n:n})")
                     if ys != sorted(ys): fault(tag + " rows are not in year order")
                 if pg.evaluate("document.querySelectorAll('main img, main picture').length"): fault(tag + " an image on the page (no portraits)")
+                # P8: names index (34 names, grouped by period), phone page well under a third of the old 26,900px; no year 0
+                if pg.locator("#names .pnlist a").count() != 34: fault(tag + " the names index lists %d, not 34" % pg.locator("#names .pnlist a").count())
+                hgt = pg.evaluate("document.documentElement.scrollHeight")
+                if w == 375 and hgt > 9000: fault(tag + " the page is %dpx high, over 9000" % hgt)
+                if re.search(r"(^|\D)0(\D|$)", " ".join(pg.evaluate("[...document.querySelectorAll('.pchip,.pperiod h3')].map(e=>e.textContent)")).replace("۰", "0")): fault(tag + " a period named year 0")
+                if lang == "fa" and re.search(r"[A-Za-z]{5,}", pg.locator("#members .pmabout").first.inner_text()): fault(tag + " the member's description is English")
                 chips.nth(5).click(); pg.wait_for_timeout(200)
                 tgt = pg.evaluate("(()=>{const t=document.querySelector(location.hash);return t?Math.round(t.getBoundingClientRect().top):null})()")
                 if tgt is None or tgt > 200 or tgt < -5: fault(tag + " chip did not jump to its period (top %s)" % tgt)
-                for sel in (".pyear", ".pwho a", ".pchip", ".pnote", ".pperiod h3", ".lead"):
+                for sel in (".pyear", ".pwhon", ".pchip", ".pnote", ".pperiod h3", ".lead"):
                     pg.evaluate("window.scrollTo(0,0)")
                     if sel == ".pnote": continue
                     contrast(pg, sel, tag + " index")
@@ -83,6 +89,11 @@ with sync_playwright() as p:
                 if want not in txt: fault(tag + " born year is not shown as about: %r" % txt[:80])
                 if not pg.locator(".pfacts .pnote").count(): fault(tag + " the note on the uncertain birth is missing")
                 if not pg.locator(".pcontrib .pyear").first.inner_text().startswith("about" if lang == "en" else "حدود"): fault(tag + " first contribution year lacks 'about'")
+                pg.goto("%s/%s/people/brian-nosek/" % (BASE, lang), wait_until="networkidle")
+                if pg.locator(".pliving").count() != 1 or pg.locator(".pfacts dd", has_text=pg.locator(".pliving").inner_text()).count(): fault(tag + " a living person does not show one Living line")
+                pg.goto("%s/%s/people/edward-bernays/" % (BASE, lang), wait_until="networkidle")
+                if not pg.locator(".plabel").count(): fault(tag + " topic links have no label")
+                if not pg.locator("a[href*='/problems/propaganda/']").count(): fault(tag + " Bernays does not link to the propaganda problem")
                 pg.goto("%s/%s/people/galileo/" % (BASE, lang), wait_until="networkidle")
                 if pg.locator(".pdis").count(): fault(tag + " Galileo shows a disputed line it should not")
                 pg.goto("%s/%s/people/robert-grosseteste/" % (BASE, lang), wait_until="networkidle")
@@ -103,6 +114,7 @@ with sync_playwright() as p:
                 # wiki page and the door
                 pg.goto("%s/%s/wiki-physics/" % (BASE, lang), wait_until="networkidle")
                 if pg.locator(".wikipeople a").count() < 4: fault(tag + " wiki-physics lists %d people" % pg.locator(".wikipeople a").count())
+                if not pg.locator("#connections .wikipeople").count(): fault(tag + " the people are not inside Connections")
                 if theme == "light":
                     pg.goto("%s/%s/people/" % (BASE, lang), wait_until="networkidle")
                     d = pg.locator('a[data-door=people]')

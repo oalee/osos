@@ -98,9 +98,9 @@ def flat(d):
 def row(lg, W, p, c, latin=()):
     t = lambda v: wrap(lg, v[lg], latin)
     dis = '<p class="pdis"><strong>%s</strong></p>' % e(W["disputed"]) if c.get("disputed") else ""
-    return ('<li class="prow" data-person="%s"><p class="pyear">%s</p><p class="pwho"><a href="/%s/people/%s/">%s</a></p>'
-            '<details class="pbody"><summary class="pwork">%s</summary><p>%s</p>%s</details></li>'
-            % (e(p["id"]), e(ytxt(lg, W, c["year"], c["about"])), lg, e(p["id"]), t(p["name"]), t(c["work"]), t(c["text"]), dis))
+    return ('<li class="prow" data-person="%s"><details class="pbody"><summary><span class="pyear">%s</span><span class="pwhon">%s</span>'
+            '<span class="pwork">%s</span></summary><p>%s</p>%s<p class="pwho"><a href="/%s/people/%s/">%s</a></p></details></li>'
+            % (e(p["id"]), e(ytxt(lg, W, c["year"], c["about"])), t(p["name"]), t(c["work"]), t(c["text"]), dis, lg, e(p["id"]), t(p["name"])))
 
 
 def names_index(lg, W, d):
