@@ -48,9 +48,10 @@ def save(d):
     os.chmod(USERS, 0o600)
 
 
-def create_guest(role="reviewer", roots=None, start=None, real=None, token=None, bundle=False):
-    """A guest: no real name needed. Her pseudonym is made per project by pseudonym.py when she first appears there."""
-    return create(real or "Guest", role, roots=roots or [], start=start, guest=True, token=token, bundle=bundle)
+def create_guest(role="reviewer", roots=None, start=None, real=None, token=None, bundle=False, expires=None, sandbox=False):
+    """A guest: no real name needed. Her pseudonym is made per project by pseudonym.py when she first appears there.
+    expires (epoch seconds): the guest and her sessions stop working then (sandbox guests, see sandbox.py)."""
+    return create(real or "Guest", role, roots=roots or [], start=start, guest=True, token=token, bundle=bundle, expires=expires, sandbox=sandbox)
 
 
 def pseudonym_of(u, project):
@@ -58,7 +59,7 @@ def pseudonym_of(u, project):
     return pseudonym.get(project, u["id"])
 
 
-def create(name, role, roots=None, start=None, guest=False, token=None, bundle=False):
+def create(name, role, roots=None, start=None, guest=False, token=None, bundle=False, expires=None, sandbox=False):
     """New invite. Returns (user id, token). The token is shown once by the caller and is not recoverable."""
     name = " ".join((name or "").replace("<", "").replace(">", "").split())[:60]
     if not name or role not in ROLES:
@@ -68,10 +69,14 @@ def create(name, role, roots=None, start=None, guest=False, token=None, bundle=F
         d = load()
         uid = "u" + secrets.token_hex(3)
         d["users"][uid] = {"id": uid, "name": name, "role": role, "guest": guest, "bundle": bundle, "roots": roots or (["*"] if role == "author" else []),
-                           "color": COLORS[len(d["users"]) % len(COLORS)], "start": start, "token_hash": h(token), "revoked": False,
+                           "color": COLORS[len(d["users"]) % len(COLORS)], "start": start, "token_hash": h(token), "revoked": False, "expires": expires, "sandbox": sandbox,
                            "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "last_seen": None}
         save(d)
     return uid, token
+
+
+def expired(u):
+    return bool(u.get("expires")) and u["expires"] < time.time()
 
 
 def revoke(uid):
@@ -96,10 +101,10 @@ def redeem(token):
         th = h(token or "")
         for u in d["users"].values():
             if secrets.compare_digest(u["token_hash"], th):
-                if u["revoked"]:
+                if u["revoked"] or expired(u):
                     return u, None
                 cookie = secrets.token_urlsafe(32)
-                d["sessions"][h(cookie)] = {"uid": u["id"], "exp": time.time() + SESSION_DAYS * 86400}
+                d["sessions"][h(cookie)] = {"uid": u["id"], "exp": min(time.time() + SESSION_DAYS * 86400, u.get("expires") or 1e18)}
                 u["last_seen"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
                 now = time.time()
                 d["sessions"] = {k: v for k, v in d["sessions"].items() if v["exp"] > now}
@@ -125,7 +130,7 @@ def user_for_cookie(cookie):
     if not s or s["exp"] < time.time():
         return None
     u = d["users"].get(s["uid"])
-    return None if not u or u["revoked"] else u
+    return None if not u or u["revoked"] or expired(u) else u
 
 
 def local_user():
