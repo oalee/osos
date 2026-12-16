@@ -26,7 +26,7 @@
     };
   }
   /* Words of the bar on the Farsi pages. AI draft (claude-sonnet-5-5), not reviewed by a native speaker. */
-  var FAW = { search: 'جستجوی ایده‌ها و پروژه‌ها', theme: 'تغییر میان روشن و تاریک', themeBtn: 'پوسته', home: 'اوسوس، صفحهٔ اصلی', doors: 'بخش‌های اوسوس', parts: 'همهٔ بخش‌ها', partsLabel: 'همهٔ بخش‌های اوسوس', light: 'روشن', dark: 'تاریک', searchBtn: 'جستجو', source: 'متن در گیت', versions: 'نسخه‌ها' };
+  var FAW = { search: 'جستجوی ایده‌ها و پروژه‌ها', theme: 'تغییر میان روشن و تاریک', themeBtn: 'پوسته', home: 'اوسوس، صفحهٔ اصلی', doors: 'بخش‌های اوسوس', parts: 'همهٔ بخش‌ها', partsLabel: 'همهٔ بخش‌های اوسوس', light: 'روشن', dark: 'تاریک', searchBtn: 'جستجو', source: 'متن در گیت', versions: 'نسخه‌ها', more: 'بیشتر' };
   /* All parts of OSOS: the one list (the landing no longer repeats it). */
   var PARTS = [
     ['Basics', 'Science, open science, open source, in four short pages', '/en/what-is-science/'],
@@ -67,24 +67,28 @@
     if (lp.indexOf(path) !== 0) return false;
     return !hash || location.hash.indexOf(hash.replace(/^#/, '#')) === 0;
   }
-  function doorLinks(cls) {
+  function doorLinks(cls) {   /* the word, and under it the small honest note (basics, invite, English): in the link's name too, never colour alone */
     return NAV.doors.map(function (d) {
-      var a = el('a', { 'class': cls, href: d.target, 'data-door': d.id, text: d.label });
+      var a = el('a', { 'class': cls, href: d.target, 'data-door': d.id }, [el('span', { 'class': 'ob-dw', text: d.label })].concat(d.note ? [el('span', { 'class': 'ob-dn', text: d.note })] : []));
+      if (d.note) a.setAttribute('aria-label', d.label + ', ' + d.note);
       a._m = d.match || [d.target]; return a;
     });
   }
   var topDoors = doorLinks('ob-door'), dockDoors = doorLinks('ob-dockdoor');
-  var addTop = NAV.add ? el('a', { 'class': 'ob-btn ob-add', href: NAV.add.target, id: 'ob-add', text: '+ ' + NAV.add.label }) : null;
+  var addTop = NAV.add ? el('a', { 'class': 'ob-btn ob-add', href: NAV.add.target, id: 'ob-add', 'aria-label': NAV.add.label }, [el('span', { 'aria-hidden': 'true', text: '+ ' }), el('span', { 'class': 'ob-addtx', text: NAV.add.label })]) : null;
   var addDock = NAV.add ? el('a', { 'class': 'ob-dockadd', href: NAV.add.target, id: 'ob-dockadd', 'aria-label': NAV.add.label }, [el('span', { 'aria-hidden': 'true', text: '+' })]) : null;
   function mark() {   /* the door whose address the page is under; the longest match wins, so a project page is not the Projects door when it is the Platform's */
     var best = -1, bestLen = 0;
     topDoors.forEach(function (a, i) { a._m.forEach(function (m) { if (here(m) && m.length > bestLen) { best = i; bestLen = m.length; } }); });
     [topDoors, dockDoors].forEach(function (list) { list.forEach(function (a, i) { if (i === best) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); });
+    var cur = dockDoors[best];   /* the current platform is in view in the strips that scroll */
+    if (cur && cur.scrollIntoView) { try { cur.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} }
   }
   window.addEventListener('hashchange', mark); window.addEventListener('osos-route', mark);
   var doorNav = el('nav', { 'class': 'ob-doors', 'aria-label': W('doors', 'Sections of OSOS') }, topDoors);
+  /* phone: the platforms are a strip at the bottom that scrolls sideways; Add is pinned at its end */
   var dock = el('nav', { 'class': 'ob-dock', id: 'ob-dock', 'aria-label': W('doors', 'Sections of OSOS') },
-    dockDoors.slice(0, 2).concat(addDock ? [addDock] : [], dockDoors.slice(2)));
+    [el('div', { 'class': 'ob-dockrow' }, dockDoors)].concat(addDock ? [addDock] : []));
   /* Versions (docs/DESIGN-2026-12-12-VERSIONS.md section 3): the versions of THIS page, read from /osos-versions.json when the control is
      opened. Without JavaScript it is a plain link to the Versions page. The words come from the data (site/versions-words.yml). */
   var versBtn = el('a', { 'class': 'ob-btn ob-vers', id: 'ob-vers', href: (ROOT === '/fa' ? '/fa' : '') + '/versions/', 'aria-expanded': 'false', 'aria-controls': 'ob-versheet' },
@@ -156,8 +160,14 @@
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !versSheet.hidden) closeVers(true); });
   document.addEventListener('click', function (e) { if (!versSheet.hidden && !versSheet.contains(e.target) && !versBtn.contains(e.target)) closeVers(); });
+  /* between 761 and 1279 px Versions and the theme sit in a "more" menu; elsewhere the box is transparent (display: contents) */
+  var moreBtn = el('button', { 'class': 'ob-btn ob-morebtn', type: 'button', id: 'ob-more', 'aria-label': W('more', 'More'), 'aria-expanded': 'false', 'aria-controls': 'ob-extra' }, [el('span', { 'aria-hidden': 'true', text: '\u22EF' })]);
+  var extra = el('div', { 'class': 'ob-extra', id: 'ob-extra' }, [versBtn, themeBtn]);
+  moreBtn.onclick = function () { var o = !extra.classList.contains('ob-open'); extra.classList.toggle('ob-open', o); moreBtn.setAttribute('aria-expanded', o ? 'true' : 'false'); };
+  document.addEventListener('click', function (e) { if (extra.classList.contains('ob-open') && !extra.contains(e.target) && !moreBtn.contains(e.target)) { extra.classList.remove('ob-open'); moreBtn.setAttribute('aria-expanded', 'false'); } });
+  versBtn.addEventListener('click', function () { extra.classList.remove('ob-open'); moreBtn.setAttribute('aria-expanded', 'false'); });
   var bar = el('header', { id: 'osos-bar', role: 'banner' }, [brand, doorNav, searchBtn,
-    el('div', { 'class': 'ob-search', role: 'search' }, [input, results])].concat(addTop ? [addTop] : [], [versBtn], langBtn ? [langBtn] : [], [themeBtn, versSheet]));
+    el('div', { 'class': 'ob-search', role: 'search' }, [input, results])].concat(addTop ? [addTop] : [], langBtn ? [langBtn] : [], [moreBtn, extra, versSheet]));
   mark();
   /* the foot of every page: the other parts of the site and the Explorer's Status page */
   var foot = el('footer', { 'class': 'ob-foot', 'aria-label': W('parts', 'All parts') });

@@ -72,9 +72,13 @@ body:has(.ob-foot) footer.bar .sitenav{display:none}
   #osos-bar .ob-doors,#osos-bar .ob-add{min-height:44px;display:none}
   .ob-foot{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
   .ob-dock{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:1000;height:calc(60px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:var(--ob-bg);border-top:1px solid var(--ob-line);font:14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .ob-dock a{flex:1 1 0;min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 2px;color:var(--ob-text);text-decoration:none;font-weight:550}
+  .ob-dock a{min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 8px;color:var(--ob-text);text-decoration:none;font-weight:550}
+  .ob-dockrow{flex:1 1 auto;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
+  [dir=rtl] .ob-dockrow,:root:lang(fa) .ob-dockrow{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 28px),transparent)}
+  .ob-dockrow::-webkit-scrollbar{display:none}
+  .ob-dockrow a{flex:0 0 auto;min-width:84px;white-space:nowrap}
   .ob-dock a[aria-current]{color:var(--ob-accent);font-weight:700;box-shadow:inset 0 3px 0 var(--ob-accent)}
-  .ob-dock .ob-dockadd{flex:0 0 56px;font-size:30px;font-weight:400;color:var(--ob-accent)}
+  .ob-dock .ob-dockadd{flex:0 0 56px;padding:0;font-size:30px;font-weight:400;color:var(--ob-accent)}
   .ob-dock a:focus-visible{outline:3px solid var(--ob-accent);outline-offset:-3px}
 }
 @media print{.ob-dock,.ob-foot{display:none!important}}
@@ -103,3 +107,33 @@ body:has(.ob-foot) footer.bar .sitenav{display:none}
 }
 body:has(#ob-versheet:not([hidden])) .ob-dock{display:none}
 @media print{#osos-bar .ob-versheet{display:none!important}}
+
+/* The eight platforms (docs/DESIGN-2026-12-16-PLATFORMS.md section 2): one row that never wraps; the note (basics, invite, English) under the word */
+#osos-bar .ob-door{flex-direction:column;justify-content:center;line-height:1.15;white-space:nowrap;flex:0 0 auto}
+#osos-bar .ob-dn,.ob-dock .ob-dn{display:block;font-size:11px;font-weight:400;color:var(--ob-muted);line-height:1.1}
+#osos-bar .ob-door[aria-current] .ob-dn,.ob-dock a[aria-current] .ob-dn{color:inherit}
+#osos-bar .ob-morebtn{display:none}
+#osos-bar .ob-extra{display:contents}
+@media (min-width:761px){
+  #osos-bar{flex-wrap:nowrap}
+  #osos-bar .ob-doors{flex:0 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;margin-inline-start:2px}
+  #osos-bar .ob-doors::-webkit-scrollbar{display:none}
+  #osos-bar .ob-brand,#osos-bar .ob-btn,#osos-bar .ob-lang{flex:0 0 auto;white-space:nowrap}
+  #osos-bar .ob-search{flex:1 1 160px;min-width:120px;margin-inline-start:auto}
+}
+@media (min-width:761px) and (max-width:1279px){
+  #osos-bar .ob-door{padding:0 10px;font-size:15px}
+  #osos-bar .ob-searchbtn{display:inline-flex;justify-content:center;min-width:44px;padding:0;margin-inline-start:auto}
+  #osos-bar .ob-search{display:none;margin:0}
+  #osos-bar.ob-searching .ob-search{display:block;position:absolute;inset:0;max-width:none;padding:8px 16px;background:var(--ob-bg);z-index:2}
+  #osos-bar .ob-addtx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  #osos-bar .ob-add{min-width:44px;justify-content:center;padding:0}
+  #osos-bar .ob-morebtn{display:inline-flex;justify-content:center;min-width:44px;padding:0}
+  #osos-bar .ob-extra{display:none;position:absolute;top:100%;inset-inline-end:16px;flex-direction:column;gap:4px;padding:8px;background:var(--ob-panel);border:1px solid var(--ob-line);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.22);z-index:1002;min-width:180px}
+  #osos-bar .ob-extra.ob-open{display:flex}
+  #osos-bar .ob-extra .ob-btn{justify-content:flex-start}
+}
+@media (max-width:760px){
+  #osos-bar .ob-morebtn{display:none}
+}
+#osos-bar .ob-add>span:first-child{margin-inline-end:.35em}
