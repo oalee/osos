@@ -300,7 +300,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 (q-019)=
 ### Q-019 · Question · open (2026-12-11)
 
-**Moshkelat P3: how is discussion kept from manipulation (state trolls, brigading) with no central moderator to trust?**
+**Moshkelat P3: how is discussion kept from manipulation with no central moderator to trust?**
 
 `osos/Q-019` · audience: general · Who moderates, and how, when any moderator can be coerced or captured?
 
