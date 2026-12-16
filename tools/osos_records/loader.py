@@ -4,7 +4,7 @@ Nothing is written; no file is changed. Every record keeps (file, line) of where
 A record here is a dict shaped like the schema; the links of a record are kept in Store.links and joined at validation time.
 Where a file does not say something the schema asks for (date, lang, provenance, title), the field is left out, never invented.
 """
-import datetime, glob, os, re
+import datetime, functools, glob, os, re
 
 import yaml
 
@@ -14,6 +14,17 @@ from .yamlines import LDict, line_of
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 KINDS_LETTER = {"Q": "question", "P": "problem", "I": "idea", "D": "decision"}
 HISTORY_STATUS = ("retired", "superseded")           # tools/idea_map.py
+
+@functools.lru_cache(maxsize=1)
+def heading_status_map():
+    """decisions.md heading text -> graph.yml word: pairs schema/rules.yml declares as the same state (the heading is finer wording)"""
+    try:
+        with open(os.path.join(ROOT, "schema", "rules.yml"), encoding="utf-8") as f:
+            return {str(k).lower(): str(v).lower() for k, v in (yaml.safe_load(f).get("heading_status_map") or {}).items()}
+    except OSError:
+        return {}
+
+
 # the `kind` word of a decisions.md record, when graph.yml says issue for a P- record, is still problem there
 
 
@@ -236,7 +247,9 @@ class Loader:
                 word = d["status_text"].split(" ")[0].lower().rstrip(";,.")
                 if d["status_text"].lower() != str(r.get("status")).lower():
                     note = d["status_text"] if word == str(r.get("status")).lower() else None
-                    if word != str(r.get("status")).lower():
+                    if d["status_text"].lower() in heading_status_map() and heading_status_map()[d["status_text"].lower()] == str(r.get("status")).lower():
+                        top["status_note"] = d["status_text"]       # the same state in finer words (rules.yml heading_status_map)
+                    elif word != str(r.get("status")).lower():
                         s.problem("status-differs", df, d["line"], full, "graph.yml says status %r, the heading in decisions.md says %r"
                                   % (r.get("status"), d["status_text"]))
                     else:

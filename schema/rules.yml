@@ -26,7 +26,7 @@ disagreements_in_code:
       decisions.md headings carry words that graph.yml writes differently: "accepted for the next build; not yet implemented" (13 records, graph.yml:
       planned), "explored" (11, graph.yml: proposed), "built" (8, graph.yml: resolved), "proposed; queued with a cost analysis" (1, discussions only).
       tools/idea_map.py compares only the retired/superseded prefix, so it never notices. tools/ideas.py reads the first word of the heading as the
-      stage ("explored" and "built" are in views.yml stages). The loader reports each as status-differs; heading_status_map below records the pairs.
+      stage ("explored" and "built" are in views.yml stages). The loader reads heading_status_map below and takes each pair as the same state in finer words (kept as status_note); any other difference is status-differs.
   - id: serves-message-vs-condition
     text: >
       tools/idea_map.py check(): the condition for `serves` allows (way -> goal) or (project, proposal, exploration, idea, decision -> way or goal).
@@ -105,7 +105,7 @@ reserved_slugs: [goal, way, topic, work, proposal, bug, claim, case, api, explor
 # Status
 # ------------------------------------------------------------------------------------------------------------------------------
 # The words that bind are in record.schema.json (allOf). Not in the schema, because a schema cannot say them:
-heading_status_map:               # decisions.md heading text -> graph.yml word, as found on 2026-12-16 (the loader reports each pair)
+heading_status_map:               # decisions.md heading text -> graph.yml word, as found on 2026-12-16 (the loader takes a listed pair as agreeing; the record's status history says the same)
   "accepted for the next build; not yet implemented": planned
   "explored": proposed
   "built": resolved
