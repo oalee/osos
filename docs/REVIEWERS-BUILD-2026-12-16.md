@@ -24,3 +24,22 @@ What breaks or is rough (not fixed unless stated):
    after the decision commit (the text was right). Listed, not investigated.
 6. Phone: selected text is white on pale blue in the emulated browser (low contrast). Listed; may be the emulator.
 7. The "Since ..." line on the phone says "resolved 1" for an accepted suggestion; wording belongs to R6.
+
+## R18: what a paper needs in the editor
+
+Method: `editor/test/live/paper-features.js` opens a scratch file with each feature in Rich, Source and on the phone, and types one
+letter in Rich to see that nothing else changes on disk. Shots: `dev/shots/2026-12-16/reviewers/r18-*.png`.
+
+| Feature | Result |
+|---|---|
+| `{cite:p}`, `{cite:t}`, unknown key | Worked (unknown key shown in amber). |
+| `[@key]`, `[@a; @b]` (chapter 5's style) | Was raw text. Fixed (`docmodel.js`, `render.js`), uses the reference file already wired in. |
+| Inline `$x$`, display `$$..$$`, `{eq}` link | Worked. |
+| `$$..$$ (label)` (numbered equation) | Was raw text. Fixed: renders, number shown at the right. |
+| Figure with caption, label, `[](#fig:..)` link | Worked (image loads, "Figure 1"). |
+| `{table}` with caption and label | Was raw code. Fixed: real table, "Table 1. caption". |
+| Persian paragraph, Persian run in English, Persian in table cells | Was left-aligned. Fixed: each block takes its own direction (CSS `unicode-bidi: plaintext`). Persian fonts: only system fonts are used; a bundled Persian font is not added (list). |
+| Round trip (type one letter in Rich) | Only that letter changed on disk, with all of the above present. |
+
+Not done, listed: Rich text shows no list of references at the end (Source preview does); footnote definitions show as "1: text"
+in place, not at the end; the MyST label line `(sec:x)=` is visible text in Rich; no insert-citation dialog (keys are typed).
