@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""People of science pages (docs/DESIGN-2026-12-16-PEOPLE-OF-SCIENCE.md, tickets P2-P5). AI draft, not reviewed by a person.
+
+    people_pages.py DIST    writes /en/people/ and /fa/people/ (P2), one page per person (P3), api/people-of-science.json (P3)
+                            and the "People" line on the wiki topic pages (P5).
+
+Data: site/people-of-science.yml (every word of the pages is in its `words`, en and fa), api/people.json (platform members).
+The HTML is the same on every build (no dates, sorted lists). No script is needed to read it.
+"""
+import html, json, os, re, shutil, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+ROOT = os.path.dirname(HERE)
+import people_of_science as pos  # noqa: E402
+from history_timeline import dg, num, wrap, gap_years, wiki_title, GAP_MIN  # noqa: E402
+
+e = html.escape
+SITE_URL = os.environ.get("SITE_URL", "https://ososcience.duckdns.org")
+PERIODS = [-500, 0, 500, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000]
+
+
+def period_of(y):
+    return max(b for b in PERIODS if b <= y)
+
+
+def ytxt(lg, W, y, about=False):
+    t = "%s %s" % (dg(lg, -y), W["bce"]) if y < 0 else dg(lg, y)
+    return W["year_about"].replace("{y}", t) if about else t
+
+
+def alt(tail):
+    return "".join('<link rel="alternate" hreflang="%s" href="%s/%s/%s">' % (x, SITE_URL, x, tail) for x in ("en", "fa")) + \
+           '<link rel="alternate" hreflang="x-default" href="%s/en/%s">' % (SITE_URL, tail)
+
+
+def page(lg, title, desc, tail, body):
+    return """<!DOCTYPE html>
+<html lang="%s" dir="%s">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%s · OSOS</title>
+<meta name="description" content="%s">
+<link rel="canonical" href="%s/%s/%s">%s
+<link rel="stylesheet" href="/assets/osos-learn.css"><link rel="stylesheet" href="/assets/osos-people.css">
+<script>(function(){try{var v=localStorage.getItem('osos.theme');if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v);}catch(e){}})();</script>
+</head>
+<body class="learnpage">
+<link rel="stylesheet" href="/assets/osos-topbar.css"><script src="/assets/osos-topbar.js"></script>
+<main class="learn people" id="main">
+%s
+</main>
+</body></html>
+""" % (lg, "rtl" if lg == "fa" else "ltr", e(title), e(desc), SITE_URL, lg, tail, alt(tail), body)
+
+
+def members(dist):
+    f = os.path.join(dist, "api", "people.json")
+    out = []
+    if not os.path.exists(f):
+        return out
+    gv = {}
+    g = os.path.join(dist, "api", "graph-views.json")
+    if os.path.exists(g):
+        for n in json.load(open(g, encoding="utf-8")).get("nodes", []):
+            if n.get("kind") == "person" and n.get("file"):
+                gv[os.path.splitext(os.path.basename(n["file"]))[0]] = n["id"].split("/", 1)[1]
+    for p in json.load(open(f, encoding="utf-8")).get("people", []):
+        out.append({"name": p["display_name"], "role": p.get("role"), "about": p.get("about"), "to": "/explore/#/people/" + gv.get(p["id"], p["id"])})
+    return out
+
+
+def flat(d):
+    """Every contribution with its person, in year order (then person id, for a stable page)."""
+    rows = [(c["year"], p["id"], i, p, c) for p in d["people"] for i, c in enumerate(p["contributions"])]
+    rows.sort(key=lambda r: (r[0], r[1], r[2]))
+    return [(p, c) for _, _, _, p, c in rows]
+
+
+def row(lg, W, p, c, latin=()):
+    t = lambda v: wrap(lg, v[lg], latin)
+    dis = '<p class="pdis"><strong>%s</strong></p>' % e(W["disputed"]) if c.get("disputed") else ""
+    return ('<li class="prow" data-person="%s"><p class="pyear">%s</p><div class="pbody"><p class="pwork">%s</p><p>%s</p>%s'
+            '<p class="pwho"><a href="/%s/people/%s/">%s</a></p></div></li>'
+            % (e(p["id"]), e(ytxt(lg, W, c["year"], c["about"])), t(c["work"]), t(c["text"]), dis, lg, e(p["id"]), t(p["name"])))
+
+
+def index(lg, d, mem):
+    W = d["words"][lg]
+    rows = flat(d)
+    starts = sorted({period_of(c["year"]) for _, c in rows})
+    chips = "".join('<li><a class="pchip" href="#p-%s">%s</a></li>' % (b if b >= 0 else "m%d" % -b, e(ytxt(lg, W, b))) for b in starts)
+    items, prev, seen = [], None, set()
+    for p, c in rows:
+        if prev is not None and c["year"] - prev >= GAP_MIN:
+            items.append('<li class="pgap" aria-hidden="false">%s</li>' % e(W["gap"].replace("{n}", num(lg, gap_years(prev, c["year"])))))
+        b = period_of(c["year"])
+        if b not in seen:
+            seen.add(b)
+            items.append('<li class="pperiod" id="p-%s"><h3>%s</h3></li>' % (b if b >= 0 else "m%d" % -b, e(W["period_from"].replace("{y}", ytxt(lg, W, b)))))
+        items.append(row(lg, W, p, c, d.get("latin") or []))
+        prev = c["year"]
+    ml = []
+    for m in mem:
+        about = ""
+        if m.get("about"):
+            about = '<span class="pmabout" lang="en" dir="ltr">%s</span>' % e(m["about"]) if lg == "fa" else '<span class="pmabout">%s</span>' % e(m["about"])
+        nm = '<bdi dir="ltr">%s</bdi>' % e(m["name"]) if lg == "fa" else e(m["name"])
+        ml.append('<li class="pm"><a href="%s">%s</a>%s</li>' % (e(m["to"]), nm, about))
+    body = ('<h1>%s</h1><p class="lead">%s</p>'
+            '<section class="psec" id="science" aria-labelledby="h-sci"><h2 id="h-sci">%s</h2><p class="lead">%s</p>'
+            '<nav aria-label="%s"><p class="pjump">%s</p><ul class="pchips">%s</ul></nav>'
+            '<ol class="plist" aria-label="%s">%s</ol></section>'
+            '<section class="psec" id="members" aria-labelledby="h-mem"><h2 id="h-mem">%s</h2><p class="lead">%s</p><ul class="pmembers">%s</ul></section>'
+            '<p class="lhonest">%s</p>'
+            % (e(W["page_title"]), e(W["page_lead"]), e(W["title"]), e(W["lead"]), e(W["pick_year"]), e(W["jump"]), chips,
+               e(W["contributions"]), "".join(items), e(W["members_h"]), e(W["members_note"]),
+               "".join(ml) or "<li>%s</li>" % e(W["members_none"]), e(W["draft"])))
+    return page(lg, W["page_title"] + " · " + W["title"], W["page_lead"], "people/", body)
+
+
+def build(dist):
+    errs = pos.check()
+    if errs:
+        print("people_pages: FAULTS\n  " + "\n  ".join(errs), file=sys.stderr)
+        sys.exit(1)
+    d = pos.load()
+    os.makedirs(os.path.join(dist, "assets"), exist_ok=True)
+    shutil.copy(os.path.join(ROOT, "shell", "people.css"), os.path.join(dist, "assets", "osos-people.css"))
+    mem = members(dist)
+    n = 0
+    for lg in ("en", "fa"):
+        base = os.path.join(dist, lg, "people")
+        os.makedirs(base, exist_ok=True)
+        open(os.path.join(base, "index.html"), "w", encoding="utf-8").write(index(lg, d, mem))
+        n += 1
+    print("people_pages: %d index pages, %d members" % (n, len(mem)))
+
+
+if __name__ == "__main__":
+    build(sys.argv[1])

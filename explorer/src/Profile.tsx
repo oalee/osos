@@ -33,6 +33,7 @@ export function People({ g, inv }: { g: G; inv: Invite | null }) {
     <div dir={fa ? "rtl" : undefined}>
       <h1>{fa ? W("people") : view?.title ?? W("people")}</h1>
       <p class="lead">{fa ? W("people_note") : view?.sentence ?? W("people_note")}</p>
+      <p><a href={fa ? "/fa/people/" : "/en/people/"}>{fa ? "مردمان دانش" : "People of science"}</a></p>
       <ul class="pcards">
         {people.map((p) => (
           <li><a class="pcard" href={toRec(p, [], "")}>
