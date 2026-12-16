@@ -135,7 +135,7 @@ def vision(G, t):
     if len(parts) < 2:
         return '<p class="v3-vision"%s>%s</p>' % (mark, E(text))
     L = t.get("_vision_links") or []
-    item = lambda i, x: '<li><a href="%s">%s</a></li>' % (E(L[i]), E(x)) if len(L) == len(parts) else "<li>%s</li>" % E(x)
+    item = lambda i, x: '<li><a href="%s">%s</a></li>' % (E(L[i].replace("/en/", "/fa/", 1) if t["_lang"] == "fa" and L[i].startswith("/en/") else L[i]), E(x)) if len(L) == len(parts) else "<li>%s</li>" % E(x)
     label = '<span class="v3-vision-label">%s</span> ' % E(t["vision_label"]) if t.get("vision_label") else ""
     return '<div class="v3-vision"%s><p>%s%s</p><ul>%s</ul></div>' % (mark, label, E(head.strip()), "".join(item(i, x) for i, x in enumerate(parts)))
 

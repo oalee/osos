@@ -65,7 +65,7 @@ en:
       how: "for now every topic has two levels, plain and detailed. Later, a short video for every paper, and more levels, down to one for children."
       how_link: {text: "The ideas for it", href: "/explore/#/ideas"}
       now: "a few plain pages, first videos and a small knowledge tree, all early drafts."
-      link: {text: "Start with the basics", href: "/en/what-is-science/"}
+      link: {text: "Start with the basics", href: "/en/learn/"}
     - key: contribute
       h: "Anyone can contribute, whoever they are"
       was: "Most people can only watch science from outside, and who says something often counts for more than what is said."
@@ -136,7 +136,7 @@ fa:   # AI draft translation (claude-fable-5-2, 2026-12-16), not checked by a na
       how: "فعلاً هر موضوع دو سطح دارد: ساده و با جزئیات. بعدتر، برای هر مقاله یک ویدیوی کوتاه، و سطح‌های بیشتر، تا سطحی برای کودکان."
       how_link: {text: "ایده‌های مربوط به آن (به انگلیسی)", href: "/explore/#/ideas"}
       now: "چند صفحه به زبان ساده، اولین ویدیوها و یک درخت دانشِ کوچک؛ همه در حد پیش‌نویسِ اولیه."
-      link: {text: "از مبانی شروع کنید", href: "/fa/what-is-science/"}
+      link: {text: "از مبانی شروع کنید", href: "/fa/learn/"}
     - key: contribute
       h: "هر کسی می‌تواند سهمی داشته باشد، هر که باشد"
       was: "بیشترِ مردم فقط می‌توانند علم را از بیرون تماشا کنند، و خیلی وقت‌ها این‌که چه کسی حرف می‌زند مهم‌تر از این است که چه می‌گوید."
@@ -152,7 +152,7 @@ fa:   # AI draft translation (claude-fable-5-2, 2026-12-16), not checked by a na
       how: "یک مسیرِ عمومی از مشکل تا پیشنهادها، تصمیم و نتیجه."
       how_link: {text: "ایده‌های مربوط به آن (به انگلیسی)", href: "/explore/#/ideas"}
       now: "اولین مسئله پروپاگانداست. با واقعیت‌هایش و اولین پیشنهاد نوشته شده است (به انگلیسی)."
-      link: {text: "مسئله‌ها را ببینید", href: "/en/problems/"}
+      link: {text: "مسئله‌ها را ببینید", href: "/fa/problems/"}
   schools:
     h: "علم باز، با هر پنج معنایش"
     sub: "مردم از علم باز پنج چیز مختلف در نظر دارند. چشم‌انداز ما یک جاست که هر پنج تا را فراهم می‌کند."
@@ -165,7 +165,7 @@ fa:   # AI draft translation (claude-fable-5-2, 2026-12-16), not checked by a na
     items:
       - {have: "یک دقیقه وقت", text: "ویدیوی کوتاه دربارهٔ این ایده را ببینید.", href: "/fa/#video"}
       - {have: "یک پرسش، یک تردید یا یک ایده", text: "ببینید ایده‌ها چطور نوشته می‌شوند و چه کسی آن‌ها را آورده است. نوشتن فعلاً با دعوت است. (به انگلیسی)", href: "/explore/#/ideas"}
-      - {have: "مشکلی که در دنیا می‌بینید", text: "بخوانید که روی اولین مسئله چطور کار می‌شود. (به انگلیسی)", href: "/en/problems/"}
+      - {have: "مشکلی که در دنیا می‌بینید", text: "بخوانید که روی اولین مسئله چطور کار می‌شود. (به انگلیسی)", href: "/fa/problems/"}
       - {have: "دانشِ یک رشته، یا برنامه‌نویسی", text: "یک مقاله را داوری کنید، با دیگران مقاله بنویسید، یا این پلتفرمِ متن‌باز را بهتر کنید.", href: "/fa/projects/"}
   more:
     h: "برای کسانی که بیشتر می‌خواهند"

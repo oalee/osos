@@ -266,41 +266,231 @@ def kinds(steps, W):
     return ", ".join(ks)
 
 
-def home(lg, paths, W):
-    start = [p for p in paths if p["start"]]
-    rest = [p for p in paths if not p["start"]]
+FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 
-    def card(p):
-        return ('<li><a class="lcard" href="/%s/learn/%s/"><strong>%s</strong><span class="lab">%s</span><span class="lmeta">%s &middot; %s</span></a></li>'
-                % (lg, p["id"], e(p["title"]), e(p["about"]), e(fmt(W["steps_n"], n=len(p["steps"]))), e(kinds(p["steps"], W))))
+
+def num(lg, x):
+    return str(x).translate(FA_DIGITS) if lg == "fa" else str(x)
+
+
+def F(lg, tpl, **k):
+    """Fill {name} in a word; whole numbers are written in the digits of the language (Persian in fa)."""
+    for a, b in k.items():
+        tpl = tpl.replace("{" + a + "}", num(lg, b) if isinstance(b, int) else str(b))
+    return tpl
+
+
+def N(lg, W, key, n):
+    """A count with its word: key_1 for one, key otherwise."""
+    return F(lg, W[key + "_1"] if n == 1 and (key + "_1") in W else W[key], n=n)
+
+
+def stats(paths, fa_keys):
+    """State and counts of a part, computed from its courses: never typed."""
+    keys, seen = [], {}
+    for p in paths:
+        for s in p["steps"]:
+            seen.setdefault(s["key"], s)
+    steps = list(seen.values())
+    outside = [s for s in steps if s["kind"] in ("link", "embed")]
+    return {"courses": len(paths), "lessons": len(steps), "ours": len(steps) - len(outside), "elsewhere": len(outside),
+            "videos": sum(1 for s in steps if s["kind"] == "watch"), "fa": sum(1 for s in steps if s["key"] in fa_keys),
+            "reviewed": sum(1 for s in steps if s.get("reviewed")), "checks": sum(1 for s in steps if s.get("checks")),
+            "named": sum(1 for s in outside if s.get("picked_by"))}
+
+
+def counts_line(lg, W, st):
+    own = W["all_ours"] if not st["elsewhere"] else F(lg, W["ours_else"], a=st["ours"], b=st["elsewhere"])
+    return " · ".join([N(lg, W, "cnt_courses", st["courses"]), N(lg, W, "cnt_lessons", st["lessons"]) + ", " + own, N(lg, W, "cnt_videos", st["videos"]),
+                       F(lg, W["cnt_fa"], n=st["fa"]), F(lg, W["cnt_rev"], n=st["reviewed"]), F(lg, W["cnt_chk"], n=st["checks"])])
+
+
+def chk_tag(lg, W, n):
+    return '<span class="lchk">[%s]</span>' % e(F(lg, W["chk_n"], n=n) if n else W["chk_none"])
+
+
+def block(lg, W, idea, objs, st, nxt=None, extra=(), with_idea=True, empty_text=None, more_links=True, parts=("idea", "obj", "impl")):
+    """The three-part block (design 2): idea and objectives are typed, the implementation is counted. objs: list of (text, n_questions, today, measure)."""
+    out = []
+    if "idea" in parts and with_idea:
+        out.append('<div class="lb lb-idea"><h2>%s</h2><p>%s</p></div>' % (e(W["idea_h"]), e(idea)))
+    if "obj" in parts:
+        li = []
+        for t, n, today, meas in objs:
+            x = e(t) + " " + chk_tag(lg, W, n)
+            if meas:
+                x += '<span class="lmeta">%s: %s</span>' % (e(W["measured"]), e(meas))
+            if today:
+                x += '<span class="lmeta ltoday">%s: %s</span>' % (e(W["today"]), e(today))
+            li.append("<li>%s</li>" % x)
+        out.append('<div class="lb lb-obj"><h2>%s</h2><p class="lmeta">%s</p><ol>%s</ol></div>' % (e(W["obj_h"]), e(W["obj_lead"]), "".join(li)))
+    if "impl" in parts:
+        on = st["courses"] > 0
+        h = ['<p class="lstate"><span class="lmark" aria-hidden="true">%s</span> <strong>%s</strong></p>' % ("◐" if on else "○", e(W["st_on"] if on else W["st_not"]))]
+        if on:
+            h.append("<p>%s</p>" % e(counts_line(lg, W, st)))
+            for x in extra:
+                h.append("<p>%s</p>" % e(x))
+            h.append('<p class="lmeta">%s</p>' % e(W["fa_note"]))
+        else:
+            h.append("<p>%s</p>" % e(empty_text or W["none_part"]))
+            for x in extra:
+                h.append("<p>%s</p>" % e(x))
+        if nxt:
+            h.append('<p><span class="lmeta">%s</span> %s</p>' % (e(W["next_h"]), e(nxt)))
+        if not on and more_links:
+            h.append('<p class="lacts"><span class="lmeta">%s</span> <a href="/%s/learn/level/everyone/">%s &rsaquo;</a> <a href="/explore/#/add">%s &rsaquo;</a></p>' % (e(W["until"]), lg, e(W["for_everyone_courses"]), e(W["suggest_course"])))
+        elif on and more_links:
+            h.append('<p class="lacts"><a href="/explore/#/add">%s &rsaquo;</a></p>' % e(W["suggest_course"]))
+        out.append('<div class="lb lb-impl"><h2>%s</h2>%s</div>' % (e(W["impl_h"]), "".join(h)))
+    return "".join(out)
+
+
+def objs_of(lg, W, items, checks, calc=None):
+    """Objectives of a part: text, number of questions of its check (0 = no check yet), today's typed value or computed one."""
+    out = []
+    for o in items:
+        n = len(checks.get(o.get("check"), [])) if o.get("check") else 0
+        today = None
+        if o.get("today"):
+            today = o["today"][lg]
+        elif o.get("today_calc"):
+            today = calc[o["today_calc"]]
+        out.append((o["text"][lg], n, today, (o.get("measure") or {}).get(lg)))
+    return out
+
+
+def course_card(lg, W, p, fa_keys, show_levels=True):
+    ks = [s["key"] for s in p["steps"]]
+    meta = [N(lg, W, "steps_n", len(p["steps"])), kinds(p["steps"], W)]
+    if lg == "fa":
+        meta.append(F(lg, W["fa_of"], f=sum(1 for k in ks if k in fa_keys), n=len(ks)))
+    if show_levels:
+        meta.append(" / ".join(p["level_titles"]))
+    return ('<li><a class="lcard" href="/%s/learn/%s/"><strong>%s</strong><span class="lab">%s</span><span class="lmeta">%s</span></a></li>'
+            % (lg, p["id"], e(p["title"]), e(p["about"]), e(" · ".join(meta))))
+
+
+def crumb(lg, W, *trail):
+    t = ['<a href="/%s/learn/">%s</a>' % (lg, e(W["title"]))] + trail
+    return '<p class="crumb">%s</p>' % " &rsaquo; ".join(t)
+
+
+def home(lg, W, ctx):
+    paths, fields, levels, st_all, calc = ctx["paths"], ctx["fields"], ctx["levels"], ctx["stats_all"], ctx["calc"]
+    fa_keys = ctx["fa_keys"]
+    start = [p for p in paths if p["start"]]
+    fst = {f["id"]: stats([p for p in paths if p["field"] == f["id"]], fa_keys) for f in fields}
+    on = [f for f in fields if fst[f["id"]]["courses"]]
+    off = [f for f in fields if not fst[f["id"]]["courses"]]
+    if lg == "fa":
+        on.sort(key=lambda f: -fst[f["id"]]["fa"])
+    sub = "".join('<li><a class="lcard" href="/%s/learn/subject/%s/"><strong><span class="lmark" aria-hidden="true">◐</span> %s</strong><span class="lab">%s</span><span class="lmeta">%s</span></a></li>'
+                  % (lg, f["id"], e(f["title"][lg]), e(f["idea"][lg]), e(N(lg, W, "cnt_courses", fst[f["id"]]["courses"]))) for f in on)
+    chips = "".join('<li><a href="/%s/learn/subject/%s/">%s</a></li>' % (lg, f["id"], e(f["title"][lg])) for f in off)
+    lv = []
+    for x in levels:
+        n = len([p for p in paths if x["id"] in p["levels"]])
+        lv.append('<li><a class="llevel" href="/%s/learn/level/%s/"><span class="lmark" aria-hidden="true">%s</span> <strong>%s</strong> <span class="lmeta">%s</span></a></li>'
+                  % (lg, x["id"], "◐" if n else "○", e(x["title"][lg]), e(N(lg, W, "cnt_courses", n) if n else W["st_not"])))
+    about = block(lg, W, ctx["edu"]["idea"][lg], objs_of(lg, W, ctx["edu"]["objectives"], ctx["checks"], calc), st_all, ctx["edu"].get("next", {}).get(lg), extra=ctx["platform_extra"], more_links=False)
     return """<h1>%s</h1>
 <p class="lead">%s</p>
 <form class="lfind" role="search" onsubmit="return false"><label for="lq">%s</label><input id="lq" type="search" placeholder="%s" autocomplete="off"></form>
 <ul class="lhits" id="lhits" hidden aria-live="polite"></ul>
 <div id="lbody">
-<h2>%s</h2>
-<ul class="lcards">%s</ul>
-<h2>%s</h2>
-<ul class="lcards">%s</ul>
+<div class="lhomegrid">
+<section class="lstart"><h2>%s</h2><ul class="lcards">%s</ul></section>
+<section class="llevels"><h2>%s</h2><ul class="llist">%s</ul></section>
+</div>
+<section><h2>%s</h2><ul class="lcards lsubjects">%s</ul>
+<details class="lfold" id="lfold"><summary>%s</summary><ul class="lchips">%s</ul></details></section>
+<section class="labout"><h2>%s</h2><div class="lblock lcols">%s</div></section>
 <p class="lmore"><a href="/%s/wiki/">%s &rarr;</a></p>
 </div>
-<p class="lhonest">%s</p>""" % (e(W["title"]), e(W["lead"]), e(W["find_label"]), e(W["find_ph"]), e(W["start_here"]), "".join(card(p) for p in start),
-                              e(W["paths"]), "".join(card(p) for p in rest), lg, e(W["all_topics"]), e(W["honest"]))
+<p class="lhonest">%s</p>""" % (
+        e(W["title"]), e(W["lead"]), e(W["find_label"]), e(W["find_ph"]), e(W["start_here"]), "".join(course_card(lg, W, p, fa_keys) for p in start),
+        e(W["by_level"]), "".join(lv), e(W["by_subject"]), sub, e(F(lg, W["not_yet"], n=len(off))), chips, e(W["about_edu"]), about, lg, e(W["all_topics"]), e(W["honest"]))
 
 
-def ladder(lg, p, W):
+def level_page(lg, W, ctx, x):
+    paths, fields, checks, fa_keys = ctx["paths"], ctx["fields"], ctx["checks"], ctx["fa_keys"]
+    mine = [p for p in paths if x["id"] in p["levels"]]
+    st = stats(mine, fa_keys)
+    objs = objs_of(lg, W, x["objectives"], checks)
+    meta = []
+    if x.get("isced"):
+        meta.append(F(lg, W["isced_line"], l=num(lg, x["isced"]["level"]), name=x["isced"]["name"][lg]))
+    if x.get("note"):
+        meta.append(x["note"][lg])
+    metah = "".join('<p class="lmeta">%s</p>' % e(m) for m in meta)
+    head = crumb(lg, W, e(x["title"][lg])) + "<h1>%s</h1>" % e(x["title"][lg])
+    if not mine:
+        return head + metah + '<div class="lblock lcols">%s</div>' % block(lg, W, x["idea"][lg], objs, st, x.get("next", {}).get(lg))
+    secs = []
+    for f in fields:
+        fp = [p for p in mine if p["field"] == f["id"]]
+        if fp:
+            secs.append('<section><h2><a href="/%s/learn/subject/%s/">%s</a></h2><ul class="lcards">%s</ul></section>' % (lg, f["id"], e(f["title"][lg]), "".join(course_card(lg, W, p, fa_keys, False) for p in fp)))
+    return head + '<p class="lead">%s</p>' % e(x["idea"][lg]) + metah + '<div class="lsplit"><div class="lmain">%s</div><aside class="laside">%s</aside></div>' % ("".join(secs), block(lg, W, "", objs, st, x.get("next", {}).get(lg), with_idea=False))
+
+
+def subject_page(lg, W, ctx, f):
+    paths, levels, checks, fa_keys = ctx["paths"], ctx["levels"], ctx["checks"], ctx["fa_keys"]
+    mine = [p for p in paths if p["field"] == f["id"]]
+    st = stats(mine, fa_keys)
+    objs = objs_of(lg, W, f["objectives"], checks)
+    fld = F(lg, W["field_line"], name=ctx["broad"][f["isced_f"]][lg], code=num(lg, f["isced_f"]))
+    head = crumb(lg, W, e(f["title"][lg])) + "<h1>%s</h1>" % e(f["title"][lg])
+    foot = '<p class="lmeta lfield">%s</p>' % e(fld)
+    # reading: wiki overview pages, while the subject has no course
+    reading = ""
+    if not mine:
+        li = []
+        for slug in f.get("wiki", []):
+            t = page_title(ctx["dist"], lg, slug)
+            eng = lg == "fa" and not t
+            t = t or page_title(ctx["dist"], "en", slug)
+            if t:
+                li.append('<li><a href="/%s/%s/" %s>%s</a>%s</li>' % ("en" if eng else lg, slug, 'lang="en" dir="ltr"' if eng else "", e(t), (' <span class="lmeta">%s</span>' % e(W["english"])) if eng else ""))
+        if li:
+            reading = '<section class="lreading"><h2>%s</h2><p class="lmeta">%s</p><ul>%s</ul></section>' % (e(W["reading_h"]), e(W["reading_note"]), "".join(li))
+        return head + '<div class="lblock lcols">%s</div>' % block(lg, W, f["idea"][lg], objs, st, f.get("next", {}).get(lg), empty_text=W["none_subject"]) + reading + foot
+    secs, empty = [], []
+    for x in levels:
+        lp = [p for p in mine if x["id"] in p["levels"]]
+        if lp:
+            secs.append('<section id="%s"><h2><a href="/%s/learn/level/%s/">%s</a></h2><ul class="lcards">%s</ul></section>' % (x["id"], lg, x["id"], e(x["title"][lg]), "".join(course_card(lg, W, p, fa_keys, False) for p in lp)))
+        else:
+            empty.append(x)
+    if empty:
+        note = F(lg, W["levels_none"], levels=" · ".join(x["title"][lg] for x in empty))
+        if any(x["id"] in ("middle-school", "high-school") for x in empty):
+            note += " " + W["school_note"]
+        secs.append('<section class="lempty"><p><span class="lmark" aria-hidden="true">○</span> %s</p></section>' % e(note))
+    return head + '<p class="lead">%s</p>' % e(f["idea"][lg]) + '<div class="lsplit"><div class="lmain">%s</div><aside class="laside">%s</aside></div>' % ("".join(secs), block(lg, W, "", objs, st, f.get("next", {}).get(lg), with_idea=False)) + foot
+
+
+def ladder(lg, p, W, ctx):
     li = []
     for i, s in enumerate(p["steps"], 1):
-        meta = [W["kind_" + s["kind"]] + (" " + fmt(W["minutes"], n=s["min"]) if s.get("min") else "")]
+        meta = [W["kind_" + s["kind"]] + (" " + F(lg, W["minutes"], n=s["min"]) if s.get("min") else "")]
         if s["english"]:
             meta.append(W["english"])
-        li.append('<li data-key="%s"><span class="ln" aria-hidden="true">%d</span><a href="%s?path=%s" %s>%s</a><span class="lmeta">%s</span><span class="ltick" hidden>&#10003; %s</span></li>'
-                  % (e(s["key"]), i, e(s["url"]), e(p["id"]), 'lang="en" dir="ltr"' if s["english"] else "", e(s["title"]), e(" · ".join(meta)), e(W["ticked"])))
-    return """<p class="crumb"><a href="/%s/learn/">%s</a></p>
+        li.append('<li data-key="%s"><span class="ln" aria-hidden="true">%s</span><a href="%s?path=%s" %s>%s</a><span class="lmeta">%s</span><span class="ltick" hidden>&#10003; %s</span></li>'
+                  % (e(s["key"]), num(lg, i), e(s["url"]), e(p["id"]), 'lang="en" dir="ltr"' if s["english"] else "", e(s["title"]), e(" · ".join(meta)), e(W["ticked"])))
+    f = next(x for x in ctx["fields"] if x["id"] == p["field"])
+    st = stats([p], ctx["fa_keys"])
+    objs = objs_of(lg, W, p["objectives_raw"], ctx["checks"])
+    meta = '<p class="lmeta">%s: <a href="/%s/learn/subject/%s/">%s</a> · %s: %s</p>' % (e(W["subject_l"]), lg, f["id"], e(f["title"][lg]), e(W["level_l"]), " / ".join(
+        '<a href="/%s/learn/level/%s/">%s</a>' % (lg, x["id"], e(x["title"][lg])) for x in ctx["levels"] if x["id"] in p["levels"]))
+    return """%s
 <h1>%s</h1>
-<p class="lead">%s</p>
+<p class="lead">%s</p>%s
 <ol class="ladder">%s</ol>
-<p class="lhonest">%s</p>""" % (lg, e(W["title"]), e(p["title"]), e(p["about"]), "".join(li), e(W["honest"]))
+<div class="lblock lcols">%s</div>
+<p class="lhonest">%s</p>""" % (crumb(lg, W, '<a href="/%s/learn/subject/%s/">%s</a>' % (lg, f["id"], e(f["title"][lg])), e(p["title"])), e(p["title"]), e(p["about"]), meta, "".join(li),
+                                block(lg, W, "", objs, st, None, with_idea=False, more_links=False), e(W["honest"]))
 
 
 def inject(dist, lg, steps_by_key, paths, W, words):
@@ -335,24 +525,54 @@ def build(dist):
         print("learn_pages: " + "\n  ".join(["FAULTS"] + errs), file=sys.stderr)
         sys.exit(1)
     res = resolve(d, checks, dist)
+    edu, levels, fdata = parts()
+    fields, broad = fdata["fields"], fdata["broad"]
     for f in ("learn.js", "learn.css"):
         shutil.copy(os.path.join(ROOT, "shell", f), os.path.join(dist, "assets", "osos-" + f))
-    total = 0
+    fa_keys = {s["key"] for p in res["fa"] for s in p["steps"] if not s["english"]}
+    total, pages = 0, 0
     for lg in ("en", "fa"):
         W = d["words"][lg]
         paths = res[lg]
+        lt = {x["id"]: x["title"][lg] for x in levels}
+        for p, raw in zip(paths, d["paths"]):
+            p["field"], p["levels"], p["objectives_raw"] = raw["field"], raw["levels"], raw["objectives"]
+            p["level_titles"] = [lt[i] for i in raw["levels"]]
+        st_all = stats(paths, fa_keys)
+        cells = len(fields) * len(levels)
+        rev_cells = sum(1 for f in fields for x in levels if any(p["field"] == f["id"] and x["id"] in p["levels"] and any(s.get("reviewed") for s in p["steps"]) for p in paths))
+        outside_n = sum(1 for p in paths for s in p["steps"] if s["kind"] in ("link", "embed"))
+        calc = {"cells_reviewed": F(lg, W["calc_cells"], a=rev_cells, b=cells),
+                "own_checks": F(lg, W["calc_checks"], a=st_all["checks"], b=st_all["ours"]),
+                "outside_named": W["calc_none"] if not outside_n else F(lg, W["calc_named"], a=st_all["named"], b=outside_n)}
+        started_f = len({p["field"] for p in paths})
+        started_l = len([x for x in levels if any(x["id"] in p["levels"] for p in paths)])
+        extra = [F(lg, W["fields_with"], a=started_f, b=len(fields)), F(lg, W["levels_with"], a=started_l, b=len(levels))]
+        ctx = {"paths": paths, "fields": fields, "levels": levels, "edu": edu, "checks": checks, "fa_keys": fa_keys, "stats_all": st_all, "calc": calc,
+               "platform_extra": extra, "broad": broad, "dist": dist}
         flat = [{"title": s["title"], "url": s["url"], "path": p["id"], "pathTitle": p["title"], "n": i, "english": s["english"]} for p in paths for i, s in enumerate(p["steps"], 1)]
+        parts_idx = ([{"title": f["title"][lg], "info": f["idea"][lg], "url": "/%s/learn/subject/%s/" % (lg, f["id"]), "kind": "subject"} for f in fields]
+                     + [{"title": p["title"], "info": p["about"], "url": "/%s/learn/%s/" % (lg, p["id"]), "kind": "course"} for p in paths]
+                     + [{"title": x["title"][lg], "info": x["idea"][lg], "url": "/%s/learn/level/%s/" % (lg, x["id"]), "kind": "level"} for x in levels])
         base = os.path.join(dist, lg, "learn")
         os.makedirs(base, exist_ok=True)
         pj = lambda extra: json.dumps(dict(extra, lang=lg, words=W), ensure_ascii=False).replace("</", "<\\/")
-        open(os.path.join(base, "index.html"), "w", encoding="utf-8").write(
-            shell(lg, W["title"], W["lead"], "learn/", home(lg, paths, W), "home", pj({"mode": "home", "steps": flat}), W))
+
+        def put(rel, tail, title, desc, body, mode, extra_json=None):
+            global_pages = os.path.join(base, rel)
+            os.makedirs(global_pages, exist_ok=True)
+            open(os.path.join(global_pages, "index.html"), "w", encoding="utf-8").write(shell(lg, title, desc, tail, body, mode, pj(extra_json or {"mode": mode}), W))
+        put("", "learn/", W["title"], W["lead"], home(lg, W, ctx), "home", {"mode": "home", "steps": flat, "parts": parts_idx})
         for p in paths:
-            os.makedirs(os.path.join(base, p["id"]), exist_ok=True)
-            open(os.path.join(base, p["id"], "index.html"), "w", encoding="utf-8").write(
-                shell(lg, p["title"] + " · " + W["title"], p["about"], "learn/%s/" % p["id"], ladder(lg, p, W), "path", pj({"mode": "path"}), W))
+            put(p["id"], "learn/%s/" % p["id"], p["title"] + " · " + W["title"], p["about"], ladder(lg, p, W, ctx), "path")
+        for x in levels:
+            put("level/" + x["id"], "learn/level/%s/" % x["id"], x["title"][lg] + " · " + W["title"], x["idea"][lg], level_page(lg, W, ctx, x), "part")
+            pages += 1
+        for f in fields:
+            put("subject/" + f["id"], "learn/subject/%s/" % f["id"], f["title"][lg] + " · " + W["title"], f["idea"][lg], subject_page(lg, W, ctx, f), "part")
+            pages += 1
         total += inject(dist, lg, None, paths, W, None)
-    print("learn_pages: %d paths, step pages prepared %d" % (len(d["paths"]), total))
+    print("learn_pages: %d courses, %d level and subject pages, step pages prepared %d" % (len(d["paths"]), pages, total))
 
 
 if __name__ == "__main__":

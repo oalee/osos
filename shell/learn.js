@@ -10,12 +10,15 @@
     (kids || []).forEach(function (c) { e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
     return e;
   }
+  var FAD = '۰۱۲۳۴۵۶۷۸۹';
+  function dg(s) { return D.lang === 'fa' ? String(s).replace(/[0-9]/g, function (c) { return FAD[+c]; }) : String(s); }
   function fmt(s, o) { for (var k in o) s = s.replace('{' + k + '}', o[k]); return s; }
   function done() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
   function tick(key) { var d = done(); if (d.indexOf(key) < 0) { d.push(key); try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} } }
   var q = new URLSearchParams(location.search);
 
   /* the path page: a tick on the steps done on this device */
+  if (D.mode === 'part') return;
   if (D.mode === 'path') {
     var dn = done();
     Array.prototype.forEach.call(document.querySelectorAll('.ladder li'), function (li) { if (dn.indexOf(li.getAttribute('data-key')) >= 0) { li.classList.add('ldone'); li.querySelector('.ltick').hidden = false; } });
@@ -24,17 +27,22 @@
 
   /* the Education page: the box searches lesson pages only and says where a hit sits in its path */
   if (D.mode === 'home') {
+    var fold = document.getElementById('lfold'); if (fold && window.matchMedia && matchMedia('(min-width:900px)').matches) fold.open = true;
     var box = document.getElementById('lq'), hits = document.getElementById('lhits'), body = document.getElementById('lbody');
     box.addEventListener('input', function () {
       var t = box.value.trim().toLowerCase(); hits.textContent = '';
       if (!t) { hits.hidden = true; body.hidden = false; return; }
       body.hidden = true; hits.hidden = false;
-      var seen = {}, found = D.steps.filter(function (s) { return s.title.toLowerCase().indexOf(t) >= 0; });
+      var found = D.steps.filter(function (s) { return s.title.toLowerCase().indexOf(t) >= 0; });
+      var pf = (D.parts || []).filter(function (s) { return (s.title + ' ' + s.info).toLowerCase().indexOf(t) >= 0; });
+      pf.forEach(function (s) {
+        hits.appendChild(el('li', {}, [el('a', { href: s.url, text: s.title }), el('span', { 'class': 'lmeta', text: ' ' + W['kind_' + s.kind] })]));
+      });
       found.forEach(function (s) {
         var b = s.n - 1, tpl = b === 0 ? W.in_path_0 : b === 1 ? W.in_path_1 : W.in_path;
-        hits.appendChild(el('li', {}, [el('a', { href: s.url + '?path=' + s.path, text: s.title }), el('span', { 'class': 'lmeta', text: ' ' + fmt(tpl, { n: s.n, path: s.pathTitle, b: b }) })]));
+        hits.appendChild(el('li', {}, [el('a', { href: s.url + '?path=' + s.path, text: s.title }), el('span', { 'class': 'lmeta', text: ' ' + dg(fmt(tpl, { n: s.n, path: s.pathTitle, b: b })) })]));
       });
-      if (!found.length) hits.appendChild(el('li', { 'class': 'lnone', text: W.no_hit }));
+      if (!found.length && !pf.length) hits.appendChild(el('li', { 'class': 'lnone', text: W.no_hit }));
     });
     return;
   }
@@ -52,7 +60,7 @@
     var steps = path.steps, prev = steps[idx - 1], next = steps[idx + 1], cur = steps[idx];
     var strip = el('nav', { 'class': 'lstrip', 'aria-label': path.title }, [
       el('a', { 'class': 'lpath', href: D.home + path.id + '/', text: path.title }),
-      el('span', { 'class': 'lstep', text: fmt(W.step_of, { n: idx + 1, m: steps.length }) }),
+      el('span', { 'class': 'lstep', text: dg(fmt(W.step_of, { n: idx + 1, m: steps.length })) }),
       prev ? el('a', { 'class': 'lbtn', rel: 'prev', href: prev.url + '?path=' + path.id, text: '‹ ' + W.prev }) : el('span', { 'class': 'lbtn off', 'aria-hidden': 'true', text: '‹ ' + W.prev }),
       next ? el('a', { 'class': 'lbtn', rel: 'next', href: next.url + '?path=' + path.id, text: W.next + ' ›' }) : el('a', { 'class': 'lbtn', href: D.home + path.id + '/', text: W.back })
     ]);

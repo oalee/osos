@@ -2,7 +2,7 @@
 Run: sg docker -c "docker run --rm --network host --user 1000:1000 -e HOME=/tmp -v $PWD/tests:/t -v $PWD/dev/shots/2026-12-16/platforms:/out osos-pw python3 /t/pw_bar.py"
 At 375, 1024 and 1366, in English and Farsi: the bar is one row (52 px on the phone, under 70 elsewhere), the page does not scroll sideways, eight platform
 links exist (desktop row and phone strip), every target is 44 px or more, the platform row does not need to scroll at 1024 and 1366 in English, the phone
-strip is at most two screens wide, the right platform is aria-current on one sample address each, the note shows on Writing, and every target that the
+strip is at most two screens wide and the fifth platform is partly visible at its start (English), the right platform is aria-current on one sample address each, the note shows on Writing, and every target that the
 preview serves answers 200 (/git/ and /edit/ are proxied only on the live site). Shots go to /out. Exits 1 on any fault."""
 import os, sys
 from playwright.sync_api import sync_playwright
@@ -48,6 +48,14 @@ with sync_playwright() as p:
                 row = pg.locator(".ob-dockrow" if phone else ".ob-doors")
                 sw, cw = row.evaluate("e=>[e.scrollWidth,e.clientWidth]")
                 if phone and sw > 2 * cw + 2: fault(tag + " strip is %d wide for a %d window" % (sw, cw))
+                if phone and sw > cw + 2:
+                    rb = row.bounding_box(); fb = links.nth(4).bounding_box(); fo = links.nth(3).bounding_box()
+                    if not rb or not fb or not fo: fault(tag + " no boxes for the strip"); continue
+                    if lang == "en":   # row is scrolled to the current platform in some views; check from the start
+                        row.evaluate("e=>{e.scrollLeft=0}"); pg.wait_for_timeout(100); fb = links.nth(4).bounding_box()
+                        rb = row.bounding_box()
+                        vis = min(fb["x"] + fb["width"], rb["x"] + rb["width"]) - max(fb["x"], rb["x"])
+                        if not (10 < vis < fb["width"] - 10): fault(tag + " fifth platform is %d of %d px visible (should be part of it)" % (vis, fb["width"]))
                 if not phone and lang == "en" and sw > cw + 1: fault(tag + " platform row scrolls (%d > %d)" % (sw, cw))
                 wr = links.nth(5)
                 if not wr.locator(".ob-dn").is_visible(): fault(tag + " note not visible on Writing")

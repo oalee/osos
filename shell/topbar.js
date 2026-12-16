@@ -40,11 +40,13 @@
     ['The platform itself', 'Why OSOS exists, its principles and what is built', '/explore/#/osos'],
     ['Videos', 'Short videos and the text they are made from', '/en/video/'],
     ['Decisions', 'What was asked, decided and tried', '/en/decisions/'],
+    ['Progress', 'The roadmap: what is done and what is next', '/en/roadmap/'],
+    ['Take part', 'How to help, report an error or ask a question', '/en/contribute/'],
     ['Versions', 'Every stored version of every main page', '/versions/'],
     ['Dashboard', 'What waits for the steward (read only)', '/en/dashboard/'],
     ['For programs', 'Text index and MCP for AI tools', '/llms.txt']
   ];
-  var FAPARTS = { 'Basics': 'مبانی', 'Wiki': 'ویکی', 'Cases and videos': 'پرونده‌ها و ویدیوها', 'Projects': 'پروژه‌ها', 'Write together': 'نوشتن با هم', 'Problems and questions': 'مسئله‌ها و پرسش‌ها', 'Code and history': 'کد و تاریخچه', 'Costs': 'هزینه‌ها', 'For programs': 'برای برنامه‌ها', 'The platform itself': 'خود پلتفرم', 'Videos': 'ویدیوها', 'Decisions': 'تصمیم‌ها', 'Versions': 'نسخه‌ها', 'Dashboard': 'داشبورد' };
+  var FAPARTS = { 'Basics': 'مبانی', 'Wiki': 'ویکی', 'Cases and videos': 'پرونده‌ها و ویدیوها', 'Projects': 'پروژه‌ها', 'Write together': 'نوشتن با هم', 'Problems and questions': 'مسئله‌ها و پرسش‌ها', 'Code and history': 'کد و تاریخچه', 'Costs': 'هزینه‌ها', 'For programs': 'برای برنامه‌ها', 'The platform itself': 'خود پلتفرم', 'Videos': 'ویدیوها', 'Decisions': 'تصمیم‌ها', 'Versions': 'نسخه‌ها', 'Dashboard': 'داشبورد', 'Progress': 'پیشرفت', 'Take part': 'مشارکت' };
   function W(k, d) { return ROOT === '/fa' ? FAW[k] : d; }
 
   /* ---------- the bar ---------- */
@@ -204,18 +206,8 @@
   label();
   themeBtn.onclick = function () { setTheme(effective() === 'dark' ? 'light' : 'dark'); };
 
-  /* ---------- keep what the old headers offered, as a thin second row ---------- */
+  /* the old section row (Start here, Explore, Progress, Records, Take part) is gone: the bar replaces it; its links are in the foot */
   document.addEventListener('DOMContentLoaded', function () {
-    var nav = document.getElementById('sitenav');            /* the reader's section links */
-    if (nav) {
-      var sub = el('nav', { 'class': 'osos-sub', 'aria-label': 'Sections' });
-      Array.prototype.forEach.call(nav.querySelectorAll('a:not(.mobsub)'), function (a) {
-        var c = el('a', { href: a.getAttribute('href'), text: a.textContent });
-        if (a.getAttribute('aria-current')) c.setAttribute('aria-current', 'true');
-        sub.appendChild(c);
-      });
-      if (sub.children.length) bar.parentNode.insertBefore(sub, bar.nextSibling);
-    }
     /* reader view: no "Changes (N)" menu with dates and "Compare with current" (the author, 2026-12-11: two versions, plain and expert,
        not a list of changes). One quiet link to the page's source stays. Pages built after the reader change carry the link themselves. */
     var pb = document.querySelector('.pagebar');

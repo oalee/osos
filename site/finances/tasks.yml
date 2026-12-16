@@ -12,43 +12,46 @@ estimate: true
 rate_eur_per_hour: 32.31
 fx_usd_per_eur: 1.0855
 author:
-  typed_messages: 276
+  typed_messages: 278
   sessions: 24
-  active_minutes: 804.0
-  active_hours: 13.4
-  cost_eur: 432.95
+  active_minutes: 807.6
+  active_hours: 13.5
+  cost_eur: 434.89
 total:
-  author_eur: 432.95
+  author_eur: 434.89
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 700.23
-  ai_covered_eur: 645.08
-  money_spent_eur_excl_server: 572.95
-  tokens: 1682985151
-  requests: 12533
+  ai_covered_usd: 711.92
+  ai_covered_eur: 655.85
+  money_spent_eur_excl_server: 574.89
+  tokens: 1711069887
+  requests: 12712
   server_eur: null
 reconciliation:
   ai_usage_yml:
-    requests: 12532
-    tokens: 1682669007
-    cost_usd: 700.14
+    requests: 12710
+    tokens: 1710855769
+    cost_usd: 711.87
     api_usd: 0
-    covered_usd: 700.14
+    covered_usd: 711.87
   tasks_yml:
-    requests: 12533
-    tokens: 1682985151
-    cost_usd: 700.23
+    requests: 12712
+    tokens: 1711069887
+    cost_usd: 711.92
     api_usd: 0.0
-    covered_usd: 700.23
+    covered_usd: 711.92
   match: true
   note: ai-usage.yml is written by `tokens`; a difference means the transcripts grew between the two runs. Run `tokens` then `tasks` together.
-  author_minutes_total: 804.0
-  author_minutes_from_timestamps: 804.3
+  author_minutes_total: 807.6
+  author_minutes_from_timestamps: 807.9
   project_sums_match_total: true
   unmapped_task_labels:
+  - Add guest sandbox to the editor
   - Apply Fable's default answers
   - Author profile page for invites
+  - Build Education slice 1
+  - Build Knowledge and Ideas slice 1
   - Build chip-in flow on preview
   - Build deliverables lifecycle + Test & approve
   - Build home depth ladder + V0 video
@@ -104,6 +107,7 @@ reconciliation:
   - 'Fable spec: invite experts to chip in'
   - 'Fable spec: scalable projects page'
   - 'Fable spec: test & approve deliverables'
+  - Fable validates built work
   - 'Fable: Farsi video priority plan'
   - 'Fable: OSOS project page v2'
   - 'Fable: Obsidian-style workspace build'
@@ -186,6 +190,7 @@ reconciliation:
   - Project page fixes from UX gate
   - Prominent Source code buttons
   - Re-check numbers at original sources
+  - Redesign Education as full platform
   - Redesign Knowledge and Ideas content
   - Redesign the problems page
   - Review-2 items 4 to 6
@@ -226,24 +231,24 @@ reconciliation:
   - Writing editor with comments
 projects:
 - tickets: 76
-  author_minutes: 726.9
-  author_eur: 391.52
-  tokens_total: 1559595418
-  requests: 11772.0
+  author_minutes: 730.5
+  author_eur: 393.43
+  tokens_total: 1587680154
+  requests: 11951.0
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 661.33
-  ai_covered_eur: 609.24
+  ai_covered_usd: 673.02
+  ai_covered_eur: 620.01
   server_eur: null
-  total_eur_excl_server: 531.52
+  total_eur_excl_server: 533.43
   paid_by:
   - payer: the author (Claude subscription, 140 EUR/month)
     time_eur: 0.0
     ai_eur: 0.0
     server_eur: null
   - payer: the author (own time, unpaid)
-    time_eur: 391.61
+    time_eur: 393.51
     ai_eur: 0.0
     server_eur: null
   project: osos
@@ -346,22 +351,22 @@ tasks:
   title: 'Coordination (general): hours with no specific task'
   project: osos
   proposal: null
-  author_minutes: 364.3
-  author_eur: 196.19
+  author_minutes: 367.9
+  author_eur: 198.1
   tokens:
-    input: 2896
+    input: 2982
     cache_write_5m: 0
-    cache_write_1h: 2040942
-    cache_read: 195085599
-    output: 644011
-  tokens_total: 197773448
-  requests: 1155.0
+    cache_write_1h: 2083296
+    cache_read: 206080989
+    output: 658753
+  tokens_total: 208826020
+  requests: 1188.0
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 68.2365
-  ai_covered_eur: 62.8618
+  ai_covered_usd: 71.0696
+  ai_covered_eur: 65.4717
   list_usd_direct: 0.0
-  list_usd_coordinator_estimate: 68.2365
+  list_usd_coordinator_estimate: 71.0696
   server_eur: null
   agents: 0
   models:
@@ -374,7 +379,7 @@ tasks:
     ai_eur: 0.0
     server_eur: null
   - payer: the author (own time, unpaid)
-    time_eur: 196.1947
+    time_eur: 198.0969
     ai_eur: 0.0
     server_eur: null
   estimate: true
@@ -2802,21 +2807,21 @@ tasks:
   author_minutes: 0.0
   author_eur: 0.0
   tokens:
-    input: 14562
-    cache_write_5m: 25469093
+    input: 14870
+    cache_write_5m: 26035839
     cache_write_1h: 0
-    cache_read: 782593450
-    output: 7496013
-  tokens_total: 815573118
-  requests: 7067
+    cache_read: 798922323
+    output: 7632250
+  tokens_total: 832605282
+  requests: 7213
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 412.5168
-  ai_covered_eur: 380.0247
-  list_usd_direct: 412.5168
+  ai_covered_usd: 421.3732
+  ai_covered_eur: 388.1835
+  list_usd_direct: 421.3732
   list_usd_coordinator_estimate: 0.0
   server_eur: null
-  agents: 177
+  agents: 182
   models:
   - claude-fable-5-2
   - claude-haiku-5-5

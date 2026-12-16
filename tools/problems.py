@@ -233,6 +233,13 @@ def check():
         unk = d.get("unknown")
         if unk is not None and not (isinstance(unk, list) and all(isinstance(u, str) and u.strip() for u in unk)):
             errs.append(w + "unknown must be a list of texts")
+        for k in ("summary", "summary_fa"):
+            sm = d.get(k)
+            if k == "summary" or sm is not None:
+                if not isinstance(sm, str) or len(sm.strip()) < 20:
+                    errs.append(w + k + " must be text (the short card text)")
+                elif len(re.findall(r"[.!?؟]+(?:\s|$)", sm.strip())) > 3:
+                    errs.append(w + k + " is more than 3 sentences")
         check_deliberation(d, w, errs)
         props = d.get("proposals")
         if not wide and (not isinstance(props, list) or not props):
@@ -328,15 +335,17 @@ def marks(d, ds, rows=(), lang="en"):
     st["known"] = (known, ", ".join(x for x in (pl(c["facts"], len(facts)) if facts else "", pl(c["unknown"], len(unk)) if unk else "") if x))
     views = d.get("statements") or []
     rnd = d.get("round") or {}
-    if rnd.get("state") in ("invited", "open"):
+    people = rnd.get("state") in ("invited", "open") and (rnd.get("answered") or 0) > 0
+    if people:
         vc = c["round_" + rnd["state"]].format(n=rnd.get("answered", 0), m=rnd.get("invited", 0))
     else:
-        vc = pl(c["views_some"], len(views)) if views else c["views_none"]
-    st["views"] = ("part" if views else "empty", vc)
+        vc = (pl(c["views_some"], len(views)) + " · " + c["nobody"]) if views else c["views_none"]
+    st["views"] = ("part" if people else "empty", vc)   # positions written by an AI are not answers: part only once a person has answered
     st["proposals"] = ("part" if props else "empty", (pl(c["proposals"], len(props)) + ", " + c["notfunded"]) if props else "")
     has_case = bool(d.get("case"))
     answered = bool(d.get("answer"))
-    st["results"] = ("full" if answered else ("part" if has_case or kids else "empty"),
+    delivered = bool(has_case and deliverables_of(d["case"]))
+    st["results"] = ("full" if answered else ("part" if delivered else "empty"),
                      "" if answered else (pl(c["studies"], 1) if has_case else c["no_answer"]))
     return st
 
@@ -357,7 +366,7 @@ def summary_line(d, ds, lang="en"):
     W = words(lang)
     c = W["counts"]
     parts = [pl(c["facts"], len(d.get("facts") or []))]
-    parts.append(pl(c["views_some"], len(d["statements"])) if d.get("statements") else c["views_none"])
+    parts.append(marks(d, ds, lang=lang)["views"][1])
     pr = d.get("proposals") or []
     if pr:
         parts.append(pl(c["proposals"], len(pr)) + ", " + c["notfunded"])
@@ -420,12 +429,12 @@ def next_link(sid, W):
 def cost_bar(pr, W):
     s4 = W["s4"]
     lo, hi, fu = pr.get("cost_min"), pr.get("cost_max"), pr.get("funded", 0)
-    if lo is None or hi is None or hi <= 0:
-        return ""
-    pm, pf = round(100 * lo / hi, 1), round(100 * min(fu, hi) / hi, 1)
+    if lo is None or hi is None or lo <= 0 or not fu:
+        return ""          # nothing funded: no bar (an empty bar would still look like progress); the Funded line says so
+    pf = round(100 * min(fu, lo) / lo, 1)   # the bar is funded as a share of the minimum cost
     label = s4["bar_label"].format(lo=eur(lo), hi=eur(hi), fu=eur(fu))
-    return ('<div class="cbar" role="img" aria-label="%s"><span class="cb-min" style="inline-size:%s%%"></span><span class="cb-fund" style="inline-size:%s%%"></span></div>'
-            '<p class="cbl" aria-hidden="true"><bdi>%s</bdi><bdi>%s</bdi></p>') % (e(label), pm, pf, eur(lo), eur(hi))
+    return ('<div class="cbar" role="img" aria-label="%s"><span class="cb-fund" style="inline-size:%s%%"></span></div>'
+            '<p class="cbl" aria-hidden="true"><bdi>%s</bdi></p>') % (e(label), pf, e(s4["bar_text"].format(fu=eur(fu), lo=eur(lo))))
 
 
 def proposal_card(pr, g, W, lang, stids):
@@ -502,7 +511,6 @@ def views_station(d, W, lang, views):
         out.append('<ul class="msgs">%s</ul>' % "".join('<li><span class="mwho">%s · %s%s</span>%s</li>' % (
             e(m.get("name") or "?"), e(str(m["date"])), ' · <b class="simtag">%s</b>' % e(W["list"]["simulated"]) if m["simulated"] else "", e(m.get("text", ""))) for m in views))
     out.append('<p class="muted">%s <a href="%s">%s ›</a></p><div class="slot" data-slot="addview"></div>' % (e(s3["closed"]), e(s3["why_url"]), e(s3["why"])))
-    out.append('<p class="ainote">%s</p>' % e(s3["ainote"]))
     out.append(next_link("proposals", W) + "</section>")
     return "".join(out)
 
@@ -583,7 +591,7 @@ def page(d, projs, bugs, rows=(), ds=(), lang="en"):
     import project_pages as pp
     t = pp.STR[lang]
     o.append('<h3 class="sub">%s</h3>' % e(s5["work_h"]))
-    o.append(('<ul class="pgrid pcx">%s</ul>' % "".join(pp.card_html(r, t) for r in cr)) if cr else '<p class="muted">%s</p>' % e(s5["work_none"]))
+    o.append(('<ul class="pgrid pcx">%s</ul>' % "".join(pp.card_html(dict(r, n=[]), t) for r in cr)) if cr else '<p class="muted">%s</p>' % e(s5["work_none"]))
     if d.get("case"):
         dl = deliverables_of(d["case"])
         okn = sum(1 for x in dl if x.get("approved"))
@@ -597,8 +605,10 @@ def page(d, projs, bugs, rows=(), ds=(), lang="en"):
     else:
         own = d["owner"]
         role = own["role"][0].upper() + own["role"][1:] if lang == "en" else W["s5"]["owner_role"]
-        o.append('<p>%s</p><ul class="outs">%s</ul><dl class="who"><dt>%s</dt><dd>%s %s</dd><dt>%s</dt><dd>%s</dd></dl><p class="ainote"><a href="%s">%s</a></p>' % (
-            e(s5["answer_none"]), "".join("<li>%s</li>" % e(W["outcomes"][x]) for x in d["outcomes"]), e(s5["owner"]),
+        ow = [W["outcomes"][x] for x in d["outcomes"]]
+        ow = [x.lower() for x in ow] if lang == "en" else ow
+        o.append('<p>%s</p><dl class="who"><dt>%s</dt><dd>%s %s</dd><dt>%s</dt><dd>%s</dd></dl><p class="ainote"><a href="%s">%s</a></p>' % (
+            e(s5["answer_none"].format(words=", ".join(ow[:-1]) + " " + s5["or"] + " " + ow[-1])), e(s5["owner"]),
             e(role), "" if own["named"] else e(s5["owner_unconfirmed"]), e(s5["date"]), e(s5["not_set"] if d["answer_by"] == "not set yet" else d["answer_by"]), e(s5["taiwan_url"]), e(s5["taiwan"])))
     if d.get("case") and lang == "en":
         o.append('<div class="slot" data-slot="say" data-project="%s" data-part="problem-%s"></div>' % (e(d["case"]), e(pid)))
@@ -628,7 +638,7 @@ def index_page(ds, projs, rows=(), lang="en"):
         if lead:
             o.append('<p class="pl-kind">%s</p>' % e(L["first"]))
         o.append('<h2 id="pl-%s"><a href="%s%s/">%s</a></h2><p class="pl-plain">%s</p>' % (
-            e(d["id"]), P, e(d["id"]), loc(d, "title", lang, W, False), loc(d, "plain", lang, W)))
+            e(d["id"]), P, e(d["id"]), loc(d, "title", lang, W, False), loc(d, "summary", lang, W)))
         o.append(path_html(d, ds, labels=True, lang=lang))
         o.append('<p class="pl-meta">%s</p>' % e(summary_line(d, ds, lang)))
         o.append('<p class="pl-go"><a class="btn" href="%s%s/">%s <span aria-hidden="true">›</span></a></p>' % (P, e(d["id"]), e(L["follow"])))

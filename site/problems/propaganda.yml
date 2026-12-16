@@ -10,7 +10,8 @@ plain: >-
   it, and those who want to control people have no reason to teach it. The case study is the Woman Life Freedom movement and the
   propaganda around it: to understand how it worked, to help people see it and learn the errors in their own thinking, and so to
   make propaganda by the regime or any other bad actor stop working.
-raised_by: "The author, 2026-12-16, twice (put into plain English)"
+raised_by: "The author, 2026-12-16"
+summary: "Propaganda is a bug in democracy: democracy expects people to form their own views, but manipulation steers them, and the biggest, best-run propaganda often wins. It works because human thinking has errors, and few people have learned to guard against them. We study the Woman Life Freedom movement to see how it worked, so that it can stop working."
 made_by: "AI: claude-opus-5-5"
 human_reviewed: false
 case: wlf-propaganda
@@ -32,7 +33,8 @@ plain_fa: >-
   سوگیری‌های شناختی و مغالطه‌ها. تفکر انتقادی در برابر آن‌ها محافظ است، اما تمرین می‌خواهد، بیشتر مردم آن را ندیده‌اند و کسانی که می‌خواهند مردم را
   کنترل کنند دلیلی برای آموزش آن ندارند. مطالعهٔ موردی جنبش زن زندگی آزادی و تبلیغات پیرامون آن است: تا بفهمیم چگونه کار کرد، به مردم کمک کنیم آن را
   ببینند و خطاهای تفکر خودشان را بشناسند، و در نتیجه تبلیغات رژیم یا هر بازیگر بد دیگر دیگر کارگر نیفتد.
-raised_by_fa: "نویسنده، ۲۰۲۶-۱۲-۱۶، دو بار (به انگلیسی ساده برگردانده شده)"
+raised_by_fa: "نویسنده، ۲۰۲۶-۱۲-۱۶"
+summary_fa: "تبلیغات یک باگ در دموکراسی است: دموکراسی انتظار دارد مردم خودشان دیدگاهشان را بسازند، اما دست‌کاری آن را هدایت می‌کند و بزرگ‌ترین و بهترین‌اداره‌شده‌ترین تبلیغات اغلب برنده می‌شود. این کار می‌کند چون تفکر انسان خطا دارد و کم‌تر کسی یاد گرفته در برابر آن از خود محافظت کند. جنبش زن زندگی آزادی را بررسی می‌کنیم تا ببینیم چگونه کار کرد و بتوانیم آن را بی‌اثر کنیم."
 facts:
   - text: "Propaganda is far older than the word: Darius I's inscription at Behistun says that, besides the carved text, a version was composed in Aryan script on clay tablets and on parchment, and that 'afterwards this inscription I sent off everywhere among the provinces.'"
     text_fa: "تبلیغات بسیار قدیمی‌تر از این واژه است: کتیبهٔ داریوش یکم در بیستون می‌گوید جدا از متن کنده‌شده، نسخه‌ای به خط آریایی بر لوح گلی و پوست نوشته شد و «سپس این کتیبه را به همه جای ایالت‌ها فرستادم»."

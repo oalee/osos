@@ -43,7 +43,7 @@ v3:
     # form "head: part; part; part" is set as the head and one short line per part; `vision_links` gives each part, in order, the
     # place where it happens (used only when there are as many links as parts).
     vision_label: "Vision:"
-    vision_links: ["/en/what-is-science/", "/explore/#/ideas", "/en/problems/"]
+    vision_links: ["/en/learn/", "/explore/#/ideas", "/en/problems/"]
     lead: "Science is how we find out what is true. Most of the time we only get the result, not the work behind it. Open science means the work is open too: everyone can see it, check it and add to it. OSOS is a place to do science this way."
     why: {text: "Why it matters, and how OSOS works", href: /en/projects/osos/}
     script_link: "The text this video is made from: read it, see how it is made, suggest a change"

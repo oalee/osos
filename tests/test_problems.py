@@ -75,6 +75,12 @@ class T(unittest.TestCase):
         d = prob("a-one", unknown=["Q?"], facts=[{"text": "t", "source": {"label": "s", "url": "/x"}, "checked": True}])
         m = pr.marks(d, [d])
         self.assertEqual(m["known"][0], "full"); self.assertEqual(m["views"][0], "empty"); self.assertEqual(m["proposals"][0], "part")
+        self.assertEqual(pr.marks(d, [d])["results"][0], "empty")
+        d["statements"] = [self.stmt()]
+        self.assertEqual(pr.marks(d, [d])["views"][0], "empty")      # written positions, nobody answered
+        self.assertIn("nobody has answered yet", pr.marks(d, [d])["views"][1])
+        d["round"] = {"state": "invited", "invited": 7, "answered": 5}
+        self.assertEqual(pr.marks(d, [d])["views"][0], "part")
         d["facts"][0]["checked"] = False
         self.assertEqual(pr.marks(d, [d])["known"][0], "part")
 
@@ -158,13 +164,36 @@ class T(unittest.TestCase):
         tmp = self.build_tmp()
         try:
             h = self.read(tmp, "en/problems/truth-about-iran-online/index.html")
-            self.assertIn('class="cbar"', h); self.assertIn("Funded: \u20ac0", h); self.assertIn("position 1", h)
+            self.assertNotIn('class="cbar"', h)                   # nothing funded: no bar that looks half funded
+            self.assertIn("\u20ac0 so far", h); self.assertIn("position 1", h)
+            self.assertIn("nobody has answered yet", h); self.assertNotIn("6 views", h)
+            for bad in ("put into plain English", "No opinion map", "Needs: your view", 'class="outs"', "osos-doors.js"):
+                self.assertNotIn(bad, h)
+            self.assertIn("adopt, partly adopt, set aside or reject", h)
             self.assertNotIn('class="abar"', h)                  # no answers yet: no bar is drawn
         finally:
             shutil.rmtree(tmp)
         rnd = {"state": "invited", "invited": 7, "answered": 5, "facilitator": "Fay", "date": "2027-01-20"}
+        W = pr.words("en")
+        self.assertEqual(pr.cost_bar({"cost_min": 3600, "cost_max": 7500, "funded": 0}, W), "")
+        b = pr.cost_bar({"cost_min": 3600, "cost_max": 7500, "funded": 1800}, W)
+        self.assertIn("inline-size:50.0%", b)                    # funded of the minimum, not minimum of maximum
         bar = pr.answers_bar(self.stmt(answers={"agree": 3, "disagree": 1, "unsure": 1}), rnd, pr.words("en"))
         self.assertIn("3 of 5 invited researchers agree", bar)
+
+    def test_summary_is_short_and_on_the_list(self):
+        for _, d in pr.problems():
+            self.assertLessEqual(len(__import__("re").findall(r"[.!?]\s|[.!?]$", d["summary"].strip())), 3)
+            self.assertIn("summary_fa", d)
+        tmp = self.build_tmp()
+        try:
+            for lang in ("en", "fa"):
+                h = self.read(tmp, lang + "/problems/index.html")
+                d = next(x for _, x in pr.problems() if x["id"] == "propaganda")
+                self.assertIn(" ".join(d["summary" + ("_fa" if lang == "fa" else "")].split()), h.replace("&#x27;", "'"))
+                self.assertNotIn("In software, a bug is something", h)
+        finally:
+            shutil.rmtree(tmp)
 
     def test_letter_line(self):
         self.assertIn("/en/problems/propaganda/#views", pr.letter("propaganda"))

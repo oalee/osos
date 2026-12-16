@@ -32,15 +32,16 @@ en:
     results: {name: Results, short: Results, id: results}
   rail_label: The path of this problem
   mark:
-    full: complete
-    part: partly filled
-    empty: empty
+    full: closed
+    part: "content, not closed"
+    empty: "nothing to read yet"
   next: "Next: {name}"
   counts:
     facts: {one: "{n} fact", other: "{n} facts"}
     unknown: {one: "{n} open question", other: "{n} open questions"}
-    views_none: no views yet
-    views_some: {one: "{n} view", other: "{n} views"}
+    views_none: no positions yet
+    views_some: {one: "{n} position", other: "{n} positions"}
+    nobody: "nobody has answered yet"
     proposals: {one: "{n} proposal", other: "{n} proposals"}
     notfunded: not funded
     studies: {one: "{n} study", other: "{n} studies"}
@@ -89,7 +90,6 @@ en:
     closed: "Views from readers are not open yet."
     why: "What opens it"
     why_url: "/en/decisions/#d-038"
-    ainote: "No opinion map is drawn until real people have answered: an empty map would be the thing the study warns about."
   s4:
     h: Proposals
     lead: "What is proposed, what it costs and what it needs."
@@ -98,7 +98,8 @@ en:
     funded: Funded
     funded_none: "{eur} so far. Giving is not open yet."
     funded_some: "{eur} so far."
-    bar_label: "Estimated cost from {lo} to {hi}. Funded: {fu}."
+    bar_label: "{fu} funded of the {lo} minimum (the estimate runs to {hi})."
+    bar_text: "{fu} of {lo}"
     answers: Answers
     position_n: "position {n}"
     state_proposal: "Proposed, not started"
@@ -109,7 +110,7 @@ en:
     write_link: "The nine questions"
     write_url: "/en/projects/"
     none: "Nothing is proposed yet."
-    note: "Status and cost come from the project idea map. Costs are estimates."
+    note: "Costs are estimates."
   s5:
     h: Results
     work_h: At work on this
@@ -121,7 +122,8 @@ en:
     video: Video series
     owner_role: "The maintainer of OSOS"
     not_set: "not set yet"
-    answer_none: "Not given yet. The owner answers with one of four words, with reasons:"
+    answer_none: "Not given yet. The owner answers with one of four words, with reasons: {words}."
+    or: or
     owner: Owner
     owner_unconfirmed: "(not confirmed by the author yet)"
     date: Answer date
@@ -202,13 +204,14 @@ fa:
     proposals: {name: پیشنهادها, short: پیشنهاد, id: proposals}
     results: {name: نتیجه‌ها, short: نتیجه, id: results}
   rail_label: "مسیر این مسئله"
-  mark: {full: کامل, part: "تا حدی پر", empty: خالی}
+  mark: {full: بسته‌شده, part: "محتوا هست، بسته نشده", empty: "هنوز چیزی برای خواندن نیست"}
   next: "بعدی: {name}"
   counts:
     facts: {one: "{n} واقعیت", other: "{n} واقعیت"}
     unknown: {one: "{n} پرسش باز", other: "{n} پرسش باز"}
     views_none: "هنوز دیدگاهی نیست"
     views_some: {one: "{n} موضع", other: "{n} موضع"}
+    nobody: "هنوز کسی پاسخ نداده"
     proposals: {one: "{n} پیشنهاد", other: "{n} پیشنهاد"}
     notfunded: "بدون بودجه"
     studies: {one: "{n} مطالعه", other: "{n} مطالعه"}
@@ -253,7 +256,6 @@ fa:
     letter: "شش موضع دربارهٔ این مسئله از روی منبع‌ها نوشته شده، با دلیل له و علیه. لطفاً بخوانید و بگویید کجا اشتباه است: {url}"
     closed: "دیدگاه خوانندگان هنوز باز نیست."
     why: "چه چیزی آن را باز می‌کند"
-    ainote: "تا وقتی آدم‌های واقعی پاسخ نداده‌اند نقشهٔ نظر کشیده نمی‌شود: نقشهٔ خالی همان چیزی است که مطالعه دربارهٔ آن هشدار می‌دهد."
   s4:
     lead: "چه چیزی پیشنهاد شده، چه هزینه‌ای دارد و به چه نیاز دارد."
     cost: هزینه
@@ -261,7 +263,8 @@ fa:
     funded: تأمین‌شده
     funded_none: "{eur} تا اکنون. دادن بودجه هنوز باز نیست."
     funded_some: "{eur} تا اکنون."
-    bar_label: "هزینهٔ برآوردی از {lo} تا {hi}. تأمین‌شده: {fu}."
+    bar_label: "{fu} از حداقل {lo} تأمین شده (برآورد تا {hi} می‌رسد)."
+    bar_text: "{fu} از {lo}"
     answers: "پاسخ به"
     position_n: "موضع {n}"
     state_proposal: "پیشنهاد شده، شروع نشده"
@@ -270,7 +273,7 @@ fa:
     write_closed: "نوشتن پیشنهاد هنوز باز نیست."
     write_link: "نُه پرسش"
     none: "هنوز چیزی پیشنهاد نشده است."
-    note: "وضعیت و هزینه از نقشهٔ ایده‌های پروژه می‌آید. هزینه‌ها برآورد هستند."
+    note: "هزینه‌ها برآورد هستند."
   s5:
     work_h: "کسانی که روی این کار می‌کنند"
     work_none: "هنوز پروژه‌ای روی این کار نمی‌کند."
@@ -279,7 +282,8 @@ fa:
     delivered_some: "{n} تحویلی، {k} مورد را یک نفر خوانده و تأیید کرده است."
     video: "مجموعهٔ ویدیو"
     answer_h: پاسخ
-    answer_none: "هنوز داده نشده. مسئول با یکی از چهار کلمه و با دلیل پاسخ می‌دهد:"
+    answer_none: "هنوز داده نشده. مسئول با یکی از چهار کلمه و با دلیل پاسخ می‌دهد: {words}."
+    or: یا
     owner: مسئول
     owner_role: "نگهدارندهٔ OSOS"
     owner_unconfirmed: "(نویسنده هنوز تأیید نکرده است)"

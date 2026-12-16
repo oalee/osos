@@ -121,7 +121,8 @@ if os.path.exists(DOORS_JSON):
     for q in d["index"]:
         if not q.startswith("/en/projects/"):
             fa_strip.add(q)
-    fa_strip |= {"/en/finances/", "/en/print/", "/en/people/", "/en/problems/"}
+    fa_strip |= {"/en/finances/", "/en/print/", "/en/people/"}
+    fa_strip = {q for q in fa_strip if not q.startswith("/en/problems/")}   # no project strip on problem pages (Fable V3)
     fa_strip_prefix = ("/en/history/", "/en/people/")
 else:
     fa_strip_prefix = ()
