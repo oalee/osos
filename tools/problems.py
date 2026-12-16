@@ -83,6 +83,7 @@ def check():
         if pid in seen:
             errs.append(w + "duplicate id")
         seen.add(pid)
+        wide = pid in kids
         for k in ("title", "plain", "made_by"):
             if not isinstance(d.get(k), str) or len(d[k].strip()) < 5:
                 errs.append(w + "missing text: " + k)
@@ -92,7 +93,7 @@ def check():
             errs.append(w + "stage must be one of " + ", ".join(STAGES))
         if d.get("outcomes") != OUTCOMES and not (wide and "outcomes" not in d):
             errs.append(w + "outcomes must be exactly: " + ", ".join(OUTCOMES))
-        wide = pid in kids   # a wide problem (it has children) is answered through them: no owner, date, outcome or proposal is required of it
+        # (wide is set above) a wide problem (it has children) is answered through them: no owner, date, outcome or proposal is required of it
         par = d.get("parent")
         if par is not None:
             seen_p, cur = {pid}, par
@@ -238,7 +239,7 @@ def page(d, projs, bugs, rows=(), ds=()):
     for n, sid in enumerate(("problem", "known", "views", "proposals", "results"), 1):
         m, cnt = mk[sid]
         st = W["stations"][sid]
-        rail.append('<li class="pmk" data-s="%s"><a href="#%s" data-st="%s"><span class="pdot" aria-hidden="true"></span><span class="rn">%d</span><span class="rs">%s</span><span class="rf">%s</span><span class="rc">%s</span><span class="psr">%s</span></a></li>' % (
+        rail.append('<li class="pmk" data-s="%s"><a href="#%s" data-st="%s"><span class="pdot" aria-hidden="true"></span><span class="rn">%d</span><span class="rs">%s</span><span class="rf">%s</span><span class="rc"><bdi>%s</bdi></span><span class="psr">%s</span></a></li>' % (
             m, st["id"], st["id"], n, e(st["short"]), e(st["name"]), e(cnt), e(W["mark"][m])))
     o.append('<div class="pbody"><nav class="prail" aria-label="%s"><ol>%s</ol></nav><div class="pstations">' % (e(W["rail_label"]), "".join(rail)))
     # 1 problem

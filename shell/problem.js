@@ -120,6 +120,7 @@
     function pick() {
       var best = secs[0], line = window.innerHeight * 0.3;
       secs.forEach(function (s) { if (s.getBoundingClientRect().top <= line) best = s; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) best = secs[secs.length - 1];   /* the last station may be too short to reach the top */
       setCur(best.id);
     }
     var io = new IntersectionObserver(pick, { threshold: [0, 0.1, 0.5, 1] });

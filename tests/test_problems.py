@@ -1,0 +1,101 @@
+"""Problems pages (tools/problems.py): check rules (parent, order, wide problems, facts), list order, five station ids."""
+import contextlib, io, os, shutil, sys, tempfile, unittest
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+import yaml
+import problems as pr
+
+BASE = {"title": "A problem title", "plain": "Plain words about it.", "made_by": "AI: test", "human_reviewed": False,
+        "stage": "raised", "outcomes": pr.OUTCOMES, "owner": {"role": "the owner", "named": False}, "answer_by": "not set yet",
+        "raised_by": "someone", "facts": [{"text": "A fact.", "source": {"label": "s", "url": "/x/"}}],
+        "proposals": [{"slug": "wlf-labelling", "cost": "c", "needs": "n"}]}
+
+
+def prob(pid, **kw):
+    d = dict(BASE, id=pid); d.update(kw)
+    return d
+
+
+class T(unittest.TestCase):
+    def run_check(self, *ds):
+        tmp = tempfile.mkdtemp()
+        old = pr.PDIR
+        try:
+            for d in ds:
+                with open(os.path.join(tmp, d["id"] + ".yml"), "w") as f:
+                    yaml.safe_dump(d, f)
+            pr.PDIR = tmp
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+                ok = pr.check()
+            return ok, err.getvalue()
+        finally:
+            pr.PDIR = old; shutil.rmtree(tmp)
+
+    def test_real_files_pass(self):
+        self.assertTrue(self.run_check(*[d for _, d in pr.problems()])[0])
+
+    def test_parent_must_exist(self):
+        ok, err = self.run_check(prob("a-one", parent="nope"))
+        self.assertFalse(ok); self.assertIn("parent is not a problem", err)
+
+    def test_no_parent_loop(self):
+        ok, err = self.run_check(prob("a-one", parent="b-two"), prob("b-two", parent="a-one"))
+        self.assertFalse(ok); self.assertIn("parent loop", err)
+        self.assertFalse(self.run_check(prob("c-self", parent="c-self"))[0])
+
+    def test_parent_and_child_pass(self):
+        wide = prob("wide-one", order=1)
+        for k in ("proposals", "owner", "outcomes", "answer_by"):
+            wide.pop(k)
+        self.assertTrue(self.run_check(wide, prob("narrow-one", parent="wide-one"))[0])
+
+    def test_wide_problem_has_no_date_of_its_own(self):
+        ok, err = self.run_check(prob("wide-one", answer_by="2027-01-31"), prob("narrow-one", parent="wide-one"))
+        self.assertFalse(ok); self.assertIn("no answer date", err)
+
+    def test_narrow_problem_needs_owner_and_proposal(self):
+        d = prob("alone-one"); d.pop("proposals")
+        self.assertFalse(self.run_check(d)[0])
+
+    def test_order_is_a_whole_number(self):
+        self.assertFalse(self.run_check(prob("a-one", order="first"))[0])
+        self.assertTrue(self.run_check(prob("a-one", order=2))[0])
+
+    def test_fact_fields(self):
+        f = {"text": "A fact.", "source": {"label": "s", "url": "/x/"}}
+        self.assertFalse(self.run_check(prob("a-one", facts=[dict(f, checked="yes")]))[0])
+        self.assertTrue(self.run_check(prob("a-one", facts=[dict(f, checked=True, detail="More.")], unknown=["Q?"]))[0])
+        self.assertFalse(self.run_check(prob("a-one", unknown="not a list"))[0])
+
+    def test_sort_by_order_then_title_never_by_count(self):
+        ds = [prob("b-two", title="B", order=2), prob("a-one", title="A"), prob("c-three", title="C", order=1)]
+        self.assertEqual([d["id"] for d in sorted(ds, key=pr.sort_key)], ["c-three", "b-two", "a-one"])
+
+    def test_marks_from_data(self):
+        d = prob("a-one", unknown=["Q?"], facts=[{"text": "t", "source": {"label": "s", "url": "/x"}, "checked": True}])
+        m = pr.marks(d, [d])
+        self.assertEqual(m["known"][0], "full"); self.assertEqual(m["views"][0], "empty"); self.assertEqual(m["proposals"][0], "part")
+        d["facts"][0]["checked"] = False
+        self.assertEqual(pr.marks(d, [d])["known"][0], "part")
+
+    def test_page_has_five_stations_and_no_writing_control(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            os.makedirs(os.path.join(tmp, "en/_app"))
+            with contextlib.redirect_stdout(io.StringIO()):
+                pr.build(tmp)
+            html = open(os.path.join(tmp, "en/problems/truth-about-iran-online/index.html"), encoding="utf-8").read()
+            for sid in ("problem", "known", "views", "proposals", "results"):
+                self.assertIn('<section class="st" id="%s"' % sid, html)
+                self.assertIn('href="#%s"' % sid, html)
+            self.assertNotIn("<button", html)             # controls come only when /say answers
+            self.assertNotIn("opens soon", html.lower())
+            idx = open(os.path.join(tmp, "en/problems/index.html"), encoding="utf-8").read()
+            self.assertLess(idx.index('href="/en/problems/propaganda/"'), idx.index('href="/en/problems/truth-about-iran-online/"'))
+            self.assertNotIn("<button", idx)
+        finally:
+            shutil.rmtree(tmp)
+
+
+if __name__ == "__main__":
+    unittest.main()

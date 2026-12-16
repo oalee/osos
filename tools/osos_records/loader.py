@@ -18,10 +18,10 @@ HISTORY_STATUS = ("retired", "superseded")           # tools/idea_map.py
 
 
 class Disagreement:
-    __slots__ = ("type", "file", "line", "id", "msg")
+    __slots__ = ("type", "sub", "file", "line", "id", "msg")
 
-    def __init__(self, type_, file, line, id_, msg):
-        self.type, self.file, self.line, self.id, self.msg = type_, file, line, id_, msg
+    def __init__(self, type_, file, line, id_, msg, sub=""):
+        self.type, self.sub, self.file, self.line, self.id, self.msg = type_, sub, file, line, id_, msg
 
     def __repr__(self):
         return "%s %s:%s %s %s" % (self.type, self.file, self.line, self.id, self.msg)
@@ -37,8 +37,8 @@ class Store:
         self.projects = {}     # slug -> row of graph.yml
         self.lists = {}        # named lists the rules need: leads, bank, areas, ...
 
-    def problem(self, type_, file, line, id_, msg):
-        self.problems.append(Disagreement(type_, file, line, id_, msg))
+    def problem(self, type_, file, line, id_, msg, sub=""):
+        self.problems.append(Disagreement(type_, file, line, id_, msg, sub))
 
     def record_links(self, rid):
         return [{k: l[k] for k in ("type", "to", "by", "note") if l.get(k)} for l in self.links if l["from"] == rid]
@@ -193,9 +193,13 @@ class Loader:
         s.projects = {p["slug"]: p for p in g.get("projects") or []}
         pv = (self.yml("site/map/projects-view.yml") or {}).get("projects") or {}
         repos = self.yml("projects/repos.yml") or {}
+        s.lists["repos"] = set(repos)
+        s.lists["project_groups"] = [(gr, "site/map/projects-view.yml") for gr in (self.yml("site/map/projects-view.yml") or {}).get("groups") or []]
         for p in g.get("projects") or []:
             v = pv.get(p["slug"]) or {}
-            ex = {k: p.get(k) for k in ("goal", "repo", "topics", "page", "nested_in")}
+            ex = {k: p.get(k) for k in ("goal", "repo", "page")}
+            ex["nested_in"] = self.nid(p["nested_in"]) if p.get("nested_in") else None
+            ex["topics"] = ["topic/%s" % x for x in lst(p.get("topics"))]
             ex.update({"family": v.get("family"), "lead": v.get("lead") or None, "repo_paths": (repos.get(p["slug"]) or {}).get("paths"),
                        "fork_of": (repos.get(p["slug"]) or {}).get("fork_of"), "blind": p.get("blind")})
             self.add("project/" + p["slug"], "project", p, gf, title=p.get("title"), status=p.get("status"), extra=ex)
