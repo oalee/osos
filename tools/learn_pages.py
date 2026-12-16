@@ -36,6 +36,48 @@ def data():
     return d, checks
 
 
+def parts():
+    """The platform part, the four levels and the fifteen subjects (education.yml, levels.yml, fields.yml)."""
+    return load(os.path.join(LDIR, "education.yml")), load(os.path.join(LDIR, "levels.yml")).get("levels", []), load(os.path.join(LDIR, "fields.yml"))
+
+
+def bilingual(v, where, errs):
+    """Every {en: ..} has a non-empty fa, and the other way round; walks dicts and lists."""
+    if isinstance(v, dict):
+        if "en" in v or "fa" in v:
+            for lg in ("en", "fa"):
+                if not str(v.get(lg) or "").strip():
+                    errs.append("%s lacks %s" % (where, lg))
+        else:
+            for k, x in v.items():
+                bilingual(x, "%s.%s" % (where, k), errs)
+    elif isinstance(v, list):
+        for i, x in enumerate(v):
+            bilingual(x, "%s[%d]" % (where, i), errs)
+
+
+TYPED_STATE = ("state", "started", "count", "counts", "courses", "lessons", "videos", "reviewed", "implementation")
+
+
+def check_parts(errs):
+    """L1: every part has an idea and 2 to 5 objectives in en and fa, and no typed state."""
+    edu, levels, fields = parts()
+    entries = [("education", edu)] + [("level " + str(x.get("id")), x) for x in levels] + [("field " + str(x.get("id")), x) for x in fields.get("fields", [])]
+    if len(levels) != 4:
+        errs.append("levels.yml has %d levels, not 4" % len(levels))
+    if len(fields.get("fields", [])) != 15:
+        errs.append("fields.yml has %d subjects, not 15" % len(fields.get("fields", [])))
+    for name, x in entries:
+        if not (2 <= len(x.get("objectives") or []) <= 5):
+            errs.append("%s needs 2 to 5 objectives" % name)
+        bilingual({k: v for k, v in x.items() if k in ("title", "idea", "objectives", "next", "note", "isced")}, name, errs)
+        if not x.get("idea") and name != "education":
+            errs.append("%s has no idea" % name)
+        for k in TYPED_STATE:
+            if k in x:
+                errs.append("%s: %r is computed by the build, never typed" % (name, k))
+
+
 def videos():
     out = {}
     for v in load(VIDEOS).get("videos", []):
@@ -97,6 +139,7 @@ def check(d=None, checks=None, dist=None):
                 for k in ("url", "by", "minutes", "lang", "captions", "covers", "licence"):
                     if not o.get(k):
                         errs.append("path %s: outside video of %s lacks %s" % (p["id"], key_of(s), k))
+    check_parts(errs)
     for w in ("en", "fa"):
         for k in d["words"]["en"]:
             if k not in d["words"].get(w, {}):

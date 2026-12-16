@@ -1,0 +1,360 @@
+# Education subjects (design 1.2): fifteen subjects, each tied to an ISCED-F 2013 broad field (UNESCO Institute for Statistics; the broad names were read on Eurostat's page, 2026-12-16).
+# `isced_f_narrow` is null: the UNESCO manual did not load for the designer, and the narrow code is taken from it, not from memory. A person adds it.
+# `field` is the key courses use in paths.yml (`subject` is already a record key). `wiki:` lists wiki overview pages shown as "Reading" while a subject has no course.
+# `check` names a file in checks/ (an objective checked by three questions) or is null ("no check yet"). The state and counts are computed, never typed.
+# AI draft (claude-sonnet-5-5), not reviewed by a person; the Farsi is an AI draft no native speaker has checked.
+broad:
+  '00':
+    en: Generic programmes and qualifications
+    fa: برنامه‌ها و مدارک عمومی
+  '01':
+    en: Education
+    fa: آموزش
+  '02':
+    en: Arts and humanities
+    fa: هنرها و علوم انسانی
+  '03':
+    en: Social sciences, journalism and information
+    fa: علوم اجتماعی، روزنامه‌نگاری و اطلاعات
+  '04':
+    en: Business, administration and law
+    fa: کسب‌وکار، مدیریت و حقوق
+  '05':
+    en: Natural sciences, mathematics and statistics
+    fa: علوم طبیعی، ریاضیات و آمار
+  '06':
+    en: Information and Communication Technologies
+    fa: فناوری اطلاعات و ارتباطات
+  '07':
+    en: Engineering, manufacturing and construction
+    fa: مهندسی، ساخت و ساز
+  09:
+    en: Health and welfare
+    fa: سلامت و رفاه
+fields:
+- id: science
+  isced_f: '00'
+  isced_f_narrow: null
+  title:
+    en: How science works
+    fa: علم چگونه کار می‌کند
+  idea:
+    en: 'How claims become knowledge: evidence, doubt, correction, and the open ways science is done.'
+    fa: 'ادعاها چگونه به دانش تبدیل می‌شوند: شواهد، شک، اصلاح، و راه‌های بازی که علم با آن‌ها انجام می‌شود.'
+  objectives:
+  - text:
+      en: Explain how a claim becomes something we can trust.
+      fa: توضیح دهید یک ادعا چگونه به چیزی قابل اعتماد تبدیل می‌شود.
+    check: what-is-science
+  - text:
+      en: Name the parts of open science and what each one adds.
+      fa: اجزای علم باز را نام ببرید و بگویید هر کدام چه چیزی می‌افزاید.
+    check: what-is-open-science
+  wiki:
+  - wiki-science
+  - wiki-scientific-method
+- id: education
+  isced_f: '01'
+  isced_f_narrow: null
+  title:
+    en: Learning and teaching
+    fa: یادگیری و آموزش
+  idea:
+    en: How people learn, and how to teach so that more people learn.
+    fa: مردم چگونه یاد می‌گیرند، و چگونه آموزش دهیم تا بیشتر مردم یاد بگیرند.
+  objectives:
+  - text:
+      en: Say what makes a lesson easier or harder to learn from.
+      fa: بگویید چه چیزی یادگرفتن از یک درس را آسان‌تر یا سخت‌تر می‌کند.
+    check: null
+  - text:
+      en: Design a short lesson with a check.
+      fa: یک درس کوتاه با سنجش طراحی کنید.
+    check: null
+  wiki:
+  - wiki-education
+  - wiki-educational-sciences
+  - wiki-multimedia-learning
+- id: language
+  isced_f: '02'
+  isced_f_narrow: null
+  title:
+    en: Language and literature
+    fa: زبان و ادبیات
+  idea:
+    en: Reading, writing and speaking well, and the great texts, in Farsi and in other languages.
+    fa: خواندن، نوشتن و سخن گفتن خوب، و متن‌های بزرگ، به فارسی و زبان‌های دیگر.
+  objectives:
+  - text:
+      en: Say what a text claims in plain words.
+      fa: آنچه یک متن ادعا می‌کند را با کلمه‌های ساده بگویید.
+    check: null
+  - text:
+      en: Tell how two languages say the same thing differently.
+      fa: بگویید دو زبان یک چیز را چگونه به شکل‌های متفاوت می‌گویند.
+    check: null
+  wiki:
+  - wiki-linguistics
+  - wiki-plain-language
+- id: humanities
+  isced_f: '02'
+  isced_f_narrow: null
+  title:
+    en: History, philosophy and arts
+    fa: تاریخ، فلسفه و هنرها
+  idea:
+    en: What people did, thought and made, and how we know it.
+    fa: آنچه مردم کردند، اندیشیدند و ساختند، و اینکه چگونه آن را می‌دانیم.
+  objectives:
+  - text:
+      en: Tell a source from a retelling of it.
+      fa: منبع را از بازگویی آن تشخیص دهید.
+    check: null
+  - text:
+      en: Say how one idea changed over time.
+      fa: بگویید یک اندیشه در گذر زمان چگونه تغییر کرد.
+    check: null
+  wiki:
+  - wiki-humanities
+  - wiki-history
+  - wiki-philosophy
+- id: society
+  isced_f: '03'
+  isced_f_narrow: null
+  title:
+    en: Society and politics
+    fa: جامعه و سیاست
+  idea:
+    en: How people live together, decide together, and change things together.
+    fa: مردم چگونه با هم زندگی می‌کنند، با هم تصمیم می‌گیرند و با هم چیزها را تغییر می‌دهند.
+  objectives:
+  - text:
+      en: Explain how a group makes a decision.
+      fa: توضیح دهید یک گروه چگونه تصمیم می‌گیرد.
+    check: null
+  - text:
+      en: Tell a social fact from an opinion about it.
+      fa: یک واقعیت اجتماعی را از یک نظر دربارهٔ آن تشخیص دهید.
+    check: null
+  wiki:
+  - wiki-social-sciences
+  - wiki-sociology
+  - wiki-political-science
+  - wiki-democracy
+- id: media
+  isced_f: '03'
+  isced_f_narrow: null
+  title:
+    en: Media and propaganda
+    fa: رسانه و پروپاگاند
+  idea:
+    en: How people are persuaded in public, and how to see it happening.
+    fa: مردم در عرصهٔ عمومی چگونه متقاعد می‌شوند، و چگونه می‌توان دید که این رخ می‌دهد.
+  objectives:
+  - text:
+      en: Name three techniques of persuasion in a post you are shown.
+      fa: سه شگرد متقاعدسازی را در یک پست که به شما نشان می‌دهند نام ببرید.
+    check: null
+  - text:
+      en: Say what a study measured and what it could not show.
+      fa: بگویید یک پژوهش چه چیزی را سنجید و چه چیزی را نمی‌توانست نشان دهد.
+    check: null
+  wiki:
+  - wiki-media-literacy
+  - wiki-disinformation
+- id: economy-law
+  isced_f: '04'
+  isced_f_narrow: null
+  title:
+    en: Economy and law
+    fa: اقتصاد و حقوق
+  idea:
+    en: How people exchange, own and share things, and the rules that hold it together.
+    fa: مردم چگونه چیزها را مبادله می‌کنند، مالک می‌شوند و سهیم می‌شوند، و قواعدی که این را کنار هم نگه می‌دارد.
+  objectives:
+  - text:
+      en: Explain what a price tells us and what it hides.
+      fa: توضیح دهید قیمت چه چیزی را می‌گوید و چه چیزی را پنهان می‌کند.
+    check: null
+  - text:
+      en: Say what a law allows and forbids in one case.
+      fa: بگویید یک قانون در یک مورد چه چیزی را مجاز و چه چیزی را ممنوع می‌کند.
+    check: null
+  wiki:
+  - wiki-economics
+  - wiki-law
+- id: mathematics
+  isced_f: '05'
+  isced_f_narrow: null
+  title:
+    en: Mathematics and statistics
+    fa: ریاضیات و آمار
+  idea:
+    en: Counting, shape, change and chance, from arithmetic to proof, and how to read numbers honestly.
+    fa: شمارش، شکل، تغییر و شانس، از حساب تا اثبات، و اینکه اعداد را چگونه صادقانه بخوانیم.
+  objectives:
+  - text:
+      en: Solve a problem and show each step.
+      fa: یک مسئله را حل کنید و هر گام را نشان دهید.
+    check: null
+  - text:
+      en: Read a chart and say what it does not show.
+      fa: یک نمودار را بخوانید و بگویید چه چیزی را نشان نمی‌دهد.
+    check: null
+  wiki:
+  - wiki-mathematics
+  - wiki-statistics
+  - wiki-logic
+- id: physics
+  isced_f: '05'
+  isced_f_narrow: null
+  title:
+    en: Physics
+    fa: فیزیک
+  idea:
+    en: Matter, energy, motion and the rules that hold from atoms to stars.
+    fa: ماده، انرژی، حرکت و قاعده‌هایی که از اتم تا ستاره برقرارند.
+  objectives:
+  - text:
+      en: Read a distance-time graph.
+      fa: نمودار مسافت-زمان را بخوانید.
+    check: null
+  - text:
+      en: Predict what happens next in a simple motion.
+      fa: پیش‌بینی کنید در یک حرکت ساده بعد چه رخ می‌دهد.
+    check: null
+  wiki:
+  - wiki-physics
+  - wiki-quantum-mechanics
+- id: chemistry
+  isced_f: '05'
+  isced_f_narrow: null
+  title:
+    en: Chemistry
+    fa: شیمی
+  idea:
+    en: What things are made of, and how they change into other things.
+    fa: چیزها از چه ساخته شده‌اند و چگونه به چیزهای دیگر تبدیل می‌شوند.
+  objectives:
+  - text:
+      en: Tell an element from a compound.
+      fa: عنصر را از ترکیب تشخیص دهید.
+    check: null
+  - text:
+      en: Balance a simple reaction.
+      fa: یک واکنش ساده را موازنه کنید.
+    check: null
+  wiki:
+  - wiki-chemistry
+- id: biology
+  isced_f: '05'
+  isced_f_narrow: null
+  title:
+    en: Biology
+    fa: زیست‌شناسی
+  idea:
+    en: 'Living things: how they are built, how they pass on traits and how they change over time.'
+    fa: 'موجودات زنده: چگونه ساخته شده‌اند، چگونه ویژگی‌ها را منتقل می‌کنند و چگونه در گذر زمان تغییر می‌کنند.'
+  objectives:
+  - text:
+      en: Explain how a trait is passed on.
+      fa: توضیح دهید یک ویژگی چگونه منتقل می‌شود.
+    check: null
+  - text:
+      en: Say what evolution explains and what it does not.
+      fa: بگویید تکامل چه چیزی را توضیح می‌دهد و چه چیزی را نه.
+    check: null
+  wiki:
+  - wiki-biology
+  - wiki-evolution
+  - wiki-genetics
+  - wiki-ecology
+- id: earth-space
+  isced_f: '05'
+  isced_f_narrow: null
+  title:
+    en: Earth and space
+    fa: زمین و فضا
+  idea:
+    en: The planet we live on, its climate, and the sky around it.
+    fa: سیاره‌ای که روی آن زندگی می‌کنیم، آب‌وهوای آن، و آسمان پیرامونش.
+  objectives:
+  - text:
+      en: Explain why seasons happen.
+      fa: توضیح دهید چرا فصل‌ها رخ می‌دهند.
+    check: null
+  - text:
+      en: Read a climate record and say what it shows.
+      fa: یک سابقهٔ آب‌وهوایی را بخوانید و بگویید چه چیزی نشان می‌دهد.
+    check: null
+  wiki:
+  - wiki-earth-sciences
+  - wiki-astronomy
+  - wiki-climatology
+  - wiki-geography
+- id: computing
+  isced_f: '06'
+  isced_f_narrow: null
+  title:
+    en: Computing
+    fa: رایانش
+  idea:
+    en: How computers follow instructions, store information and are made to learn.
+    fa: رایانه‌ها چگونه دستورها را دنبال می‌کنند، اطلاعات را نگه می‌دارند و وادار به یادگیری می‌شوند.
+  objectives:
+  - text:
+      en: Read a short program and say what it does.
+      fa: یک برنامهٔ کوتاه را بخوانید و بگویید چه می‌کند.
+    check: null
+  - text:
+      en: Say what a machine-learning model can and cannot know.
+      fa: بگویید یک مدل یادگیری ماشین چه چیزی را می‌تواند و چه چیزی را نمی‌تواند بداند.
+    check: null
+  wiki:
+  - wiki-computer-science
+  - wiki-artificial-intelligence
+  - wiki-machine-learning
+  - wiki-version-control
+- id: engineering
+  isced_f: '07'
+  isced_f_narrow: null
+  title:
+    en: Engineering
+    fa: مهندسی
+  idea:
+    en: How people design and build things that work, and decide between trade-offs.
+    fa: مردم چگونه چیزهایی طراحی و می‌سازند که کار می‌کنند، و میان بده‌بستان‌ها تصمیم می‌گیرند.
+  objectives:
+  - text:
+      en: Name the requirements of a simple design.
+      fa: نیازمندی‌های یک طراحی ساده را نام ببرید.
+    check: null
+  - text:
+      en: Say what trade-off a design made.
+      fa: بگویید یک طراحی چه بده‌بستانی را پذیرفته است.
+    check: null
+  wiki:
+  - wiki-engineering
+  - wiki-applied-sciences
+- id: health
+  isced_f: 09
+  isced_f_narrow: null
+  title:
+    en: Health and medicine
+    fa: سلامت و پزشکی
+  idea:
+    en: How bodies stay well or fall ill, how we find out what helps, and how to read health news.
+    fa: بدن‌ها چگونه سالم می‌مانند یا بیمار می‌شوند، چگونه می‌فهمیم چه چیزی کمک می‌کند، و خبر سلامت را چگونه بخوانیم.
+  objectives:
+  - text:
+      en: Say how a treatment is tested.
+      fa: بگویید یک درمان چگونه آزموده می‌شود.
+    check: null
+  - text:
+      en: Tell a health claim with evidence from one without.
+      fa: ادعای سلامت دارای شواهد را از ادعای بدون شواهد تشخیص دهید.
+    check: null
+  wiki:
+  - wiki-medicine
+  - wiki-public-health
+  - wiki-neuroscience

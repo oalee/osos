@@ -1,0 +1,32 @@
+# Education as a platform (docs/DESIGN-2026-12-16-EDUCATION.md sections 2 and 5): the three-part block of the Education home.
+# idea + objectives are typed (en and fa). The state and every count of the third part (implementation) are computed by tools/learn_pages.py
+# from paths.yml; a typed `state` or count here stops the build. An objective's `today` is typed only where nothing can be counted
+# (`today`); otherwise `today_calc` names a computed value. AI draft (claude-sonnet-5-5), not reviewed by a person; the Farsi is an AI draft no native speaker has checked.
+# The idea and objectives are drafted from the design and are to be shown to the author before publishing.
+idea:
+  en: "One open school for every subject, from middle school to university, in your language."
+  fa: "یک مدرسهٔ باز برای هر موضوع، از دورهٔ اول متوسطه تا دانشگاه، به زبان شما."
+objectives:
+  - text:
+      en: "A newcomer finishes a course unaided and can retell its last lesson."
+      fa: "یک تازه‌وارد بدون کمک یک دوره را تمام می‌کند و می‌تواند آخرین درس آن را بازگو کند."
+    measure: {en: "Test T18 with real people: 4 of 5", fa: "آزمون T18 با آدم‌های واقعی: ۴ نفر از ۵ نفر"}
+    today: {en: "not tested", fa: "آزمون نشده"}
+  - text:
+      en: "Every subject at every level has at least one course a person has reviewed."
+      fa: "هر موضوع در هر سطح دست‌کم یک دوره دارد که انسانی آن را بررسی کرده است."
+    measure: {en: "Subject and level pairs with a reviewed course", fa: "جفت‌های موضوع و سطح که دورهٔ بررسی‌شده دارند"}
+    today_calc: cells_reviewed
+  - text:
+      en: "Every lesson of ours has a check, and a Farsi version a native speaker has read."
+      fa: "هر درس ما یک سنجش دارد و نسخهٔ فارسی‌ای که یک فارسی‌زبان خوانده است."
+    measure: {en: "Lessons with a check", fa: "درس‌های دارای سنجش"}
+    today_calc: own_checks
+  - text:
+      en: "Every lesson from another site was read or watched in full by a named person, with its licence recorded."
+      fa: "هر درس از سایتی دیگر را یک شخص نام‌برده کامل خوانده یا دیده و پروانهٔ آن ثبت شده است."
+    measure: {en: "Lessons from other sites with a named person", fa: "درس‌های سایت‌های دیگر با شخص نام‌برده"}
+    today_calc: outside_named
+next:
+  en: "Lessons from open courses elsewhere, each chosen by a person."
+  fa: "درس‌هایی از دوره‌های باز در جاهای دیگر، که هر کدام را یک شخص برمی‌گزیند."

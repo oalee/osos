@@ -1,0 +1,47 @@
+# Education levels (design 1.1). A level is a label on a course, not a separate site. The standard is ISCED 2011 (names read on Eurostat's ISCED page, 2026-12-16).
+# `idea` and `objectives` are typed; the state and counts are computed. An objective's `check` names a file in checks/ or is null ("no check yet").
+# AI draft (claude-sonnet-5-5), not reviewed by a person; the Farsi is an AI draft no native speaker has checked.
+levels:
+  - id: everyone
+    isced: null
+    title: {en: "For everyone", fa: "برای همه"}
+    idea:
+      en: "Learning for adults and anyone curious. No schooling is assumed, and you start from what you know."
+      fa: "یادگیری برای بزرگسالان و هر کس کنجکاو. هیچ سابقهٔ تحصیلی لازم نیست و از آنچه می‌دانید شروع می‌کنید."
+    objectives:
+      - {text: {en: "Explain how a claim becomes something we can trust.", fa: "توضیح دهید یک ادعا چگونه به چیزی قابل اعتماد تبدیل می‌شود."}, check: what-is-science}
+      - {text: {en: "Tell open science and open source apart, and say what they share.", fa: "علم باز و متن‌باز را از هم تشخیص دهید و بگویید چه چیزی مشترک دارند."}, check: open-source-open-science}
+    next: {en: "More subjects, one course at a time.", fa: "موضوع‌های بیشتر، هر بار یک دوره."}
+  - id: middle-school
+    isced: {level: 2, name: {en: "Lower secondary education", fa: "آموزش متوسطهٔ دورهٔ اول"}}
+    note: {en: "Roughly ages 12 to 14; ages differ by country. No country's curriculum is followed and nothing here leads to a certificate.", fa: "تقریباً ۱۲ تا ۱۴ سال؛ سن‌ها در هر کشور فرق می‌کند. هیچ برنامهٔ درسی کشوری دنبال نمی‌شود و چیزی در اینجا به گواهی نمی‌رسد."}
+    title: {en: "Middle school", fa: "دورهٔ اول متوسطه"}
+    idea:
+      en: "What a middle school teaches, open to anyone: short courses with a text, a video and a check for each lesson, in Farsi and English."
+      fa: "آنچه دورهٔ اول متوسطه می‌آموزد، برای همه باز: دوره‌های کوتاه که هر درس متن، ویدیو و سنجش دارد، به فارسی و انگلیسی."
+    objectives:
+      - {text: {en: "Read a short text and say what it claims.", fa: "یک متن کوتاه را بخوانید و بگویید چه ادعایی دارد."}, check: null}
+      - {text: {en: "Ask where a piece of information came from.", fa: "بپرسید یک اطلاعات از کجا آمده است."}, check: null}
+    next: {en: "Courses written with a teacher, and links to open middle school courses, each read by a person first.", fa: "دوره‌هایی که با یک معلم نوشته می‌شود و پیوند به دوره‌های باز دورهٔ اول متوسطه که هر کدام را نخست یک شخص خوانده است."}
+  - id: high-school
+    isced: {level: 3, name: {en: "Upper secondary education", fa: "آموزش متوسطهٔ دورهٔ دوم"}}
+    note: {en: "Roughly ages 15 to 17. \"High school\" here means \"at the level of\": no country's curriculum is followed and nothing here leads to a certificate.", fa: "تقریباً ۱۵ تا ۱۷ سال. «دبیرستان» در اینجا یعنی «در سطح»: هیچ برنامهٔ درسی کشوری دنبال نمی‌شود و چیزی در اینجا به گواهی نمی‌رسد."}
+    title: {en: "High school", fa: "دبیرستان"}
+    idea:
+      en: "What a high school teaches, open to anyone: every subject as short courses, each lesson with a video, a text and a check, in Farsi and English."
+      fa: "آنچه دبیرستان می‌آموزد، برای همه باز: هر موضوع در دوره‌های کوتاه، و هر درس با ویدیو، متن و سنجش، به فارسی و انگلیسی."
+    objectives:
+      - {text: {en: "Follow a first-year university course in the subject you chose.", fa: "یک دورهٔ سال اول دانشگاه را در موضوعی که برگزیده‌اید دنبال کنید."}, check: null}
+      - {text: {en: "Tell a claim with evidence from one without.", fa: "ادعای دارای شواهد را از ادعای بدون شواهد تشخیص دهید."}, check: null}
+    next: {en: "Links to open high school courses, each read by a person first.", fa: "پیوند به دوره‌های باز دبیرستان که هر کدام را نخست یک شخص خوانده است."}
+  - id: university
+    isced: {level: "6 and 7", name: {en: "Bachelor's or equivalent level, Master's or equivalent level", fa: "سطح کارشناسی یا معادل، سطح کارشناسی ارشد یا معادل"}}
+    note: {en: "First-year courses first. Nothing here leads to a degree or a certificate.", fa: "نخست درس‌های سال اول. چیزی در اینجا به مدرک یا گواهی نمی‌رسد."}
+    title: {en: "University", fa: "دانشگاه"}
+    idea:
+      en: "A university's course content, open to anyone: each course with its outcomes, its lessons in order and its sources, in Farsi and English."
+      fa: "محتوای درسی یک دانشگاه، برای همه باز: هر دوره با نتیجه‌های یادگیری، درس‌هایش به ترتیب و منبع‌هایش، به فارسی و انگلیسی."
+    objectives:
+      - {text: {en: "Say what a study measured and what it could not show.", fa: "بگویید یک پژوهش چه چیزی را سنجید و چه چیزی را نمی‌توانست نشان دهد."}, check: null}
+      - {text: {en: "Find the fault in a method.", fa: "خطا را در یک روش پیدا کنید."}, check: null}
+    next: {en: "Open university courses elsewhere, each chosen by a person.", fa: "دوره‌های باز دانشگاهی در جاهای دیگر، که هر کدام را یک شخص برمی‌گزیند."}
