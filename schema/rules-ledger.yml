@@ -1,0 +1,313 @@
+# Every error message of the nine old checkers, and where its rule went (ticket A1: "list every existing rule with where it went").
+# AI draft, not reviewed by a person. Made 2026-12-16 by walking the code of tools/idea_map.py, check_views_data.py, ideas.py, problems.py,
+# deliverables.py, discussions.py and video_pages.py for calls that add an error string; `line` is the line of that call on that day.
+# where: ported    = enforced by the record checker; `rule` names the check, field_rules id, refs or disagreement type that does it
+#        schema    = enforced by schema/record.schema.json
+#        not_ported = not enforced by the new check; `why` says why (nested data, file system, build state, private data, not loaded)
+# tools/proposals.py and tools/people.py write their messages in another form and were not walked; say/server.py and tools/api.py
+# (the privacy filter) were not walked: their lists are named in the design (1.3) and stay with them until ticket C1.
+# The old checks keep running. Nothing here changes them.
+entries:
+  - {file: tools/idea_map.py, line: 254, message: "'%s: file name is not a lowercase slug' % w", where: not_ported, why: "file-name slug of a Q and A file: loader does not check"}
+  - {file: tools/idea_map.py, line: 256, message: "'%s: id %r must equal the file name' % (w, q.get('id'))", where: ported, rule: "qa-id-equals-file-name (loader)"}
+  - {file: tools/idea_map.py, line: 258, message: "'%s: scope must be qa and kind question' % w", where: not_ported, why: "scope qa and kind question are set by the loader, so they cannot disagree"}
+  - {file: tools/idea_map.py, line: 260, message: "'%s: type must be one of %s, not %r' % (w, ', '.join(QUESTION_TYPES), q.get('type'))", where: ported, rule: "field_rules qa-type"}
+  - {file: tools/idea_map.py, line: 262, message: "'%s: bad status %r' % (w, q.get('status'))", where: schema, rule: "status enum of kind question"}
+  - {file: tools/idea_map.py, line: 264, message: "'%s: bad audience %r' % (w, q.get('audience'))", where: schema, rule: "audience enum"}
+  - {file: tools/idea_map.py, line: 266, message: "'%s: the title must be a question ending with '?'' % w", where: ported, rule: "field_rules qa-title-question"}
+  - {file: tools/idea_map.py, line: 268, message: "'%s: asked must be a date YYYY-MM-DD' % w", where: schema, rule: "day pattern (asked becomes date)"}
+  - {file: tools/idea_map.py, line: 270, message: "'%s: asked_by is needed (a pseudonym or 'a reader'; never an email or IP)' % w", where: ported, rule: "field_rules qa-asked-by"}
+  - {file: tools/idea_map.py, line: 273, message: "'%s: asks_about %r is not a node id' % (w, a)", where: ported, rule: "link-dangling (asks-about)"}
+  - {file: tools/idea_map.py, line: 276, message: "'%s: an e-mail address is in the file (never published)' % w", where: not_ported, why: "privacy filter (tools/api.py, design 3.4): meant to run on every write, not in this check"}
+  - {file: tools/idea_map.py, line: 278, message: "'%s: a phone-number-like string is in the file' % w", where: not_ported, why: "privacy filter (tools/api.py, design 3.4): meant to run on every write, not in this check"}
+  - {file: tools/idea_map.py, line: 284, message: "'%s: answer id must be A<n> and unique' % aid", where: not_ported, why: "inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 288, message: "'%s: answer status must be one of %s, not %r' % (aid, ', '.join(ANSWER_STATUS), st)", where: not_ported, why: "inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 291, message: "'%s: an ai-draft needs made_by (the model)' % aid", where: not_ported, why: "inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 294, message: "'%s: an ai-draft needs prompt: a saved prompt file, or 'pending: <why>'' % aid", where: not_ported, why: "inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 296, message: "'%s: ai-draft but checked_by is set; change the status when a person has checked' % aid", where: not_ported, why: "inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 298, message: "'%s: %s needs checked_by and checked_on' % (aid, st)", where: not_ported, why: "inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 301, message: "'%s: needs a short answer' % aid", where: not_ported, why: "inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 304, message: "'%s: short answer has %d words (at most %d)' % (aid, len(words_of(sh)), SHORT_MAX_WORDS)", where: not_ported, why: "inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 308, message: "'%s: short answer averages %.1f words per sentence (at most %d)' % (aid, avg, SHORT_MAX_SE", where: not_ported, why: "inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 310, message: "'%s: needs a full answer' % aid", where: not_ported, why: "inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 313, message: "'%s: an answer needs claims' % aid", where: not_ported, why: "inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 318, message: "'%s: claim id must be C<n> and unique' % cid", where: not_ported, why: "inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 321, message: "'%s: claim has no statement' % cid", where: not_ported, why: "inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 325, message: "'%s: ref %r is not a node id' % (cid, c['ref'])", where: not_ported, why: "inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 327, message: "'%s: opinion claims need a discussion export (not in this slice)' % cid", where: not_ported, why: "inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 329, message: "'%s: a claim needs a source_url (or a ref to a graph claim)' % cid", where: not_ported, why: "inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 331, message: "'%s: source_url must be https and come with a source_title' % cid", where: not_ported, why: "inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 334, message: "'%s: an AI draft may not rate certainty' % cid", where: not_ported, why: "inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 339, message: "'%s: counter-claim id must be X<n> and unique' % xid", where: not_ported, why: "inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 342, message: "'%s: counter-claim needs a statement and a status (%s)' % (xid, ', '.join(COUNTER_STATUS))", where: not_ported, why: "inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 344, message: "'%s: %s needs a reply' % (xid, x.get('status'))", where: not_ported, why: "inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 346, message: "'%s: source_url must be https' % xid", where: not_ported, why: "inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 349, message: "'%s: full answer cites [%s], which is not a claim' % (aid, m)", where: not_ported, why: "inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 353, message: "'%s: status answered needs a checked or accepted answer' % w", where: not_ported, why: "answer/status relations inside a Q and A file: inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 355, message: "'%s: status drafted needs an ai-draft answer' % w", where: not_ported, why: "answer/status relations inside a Q and A file: inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 357, message: "'%s: duplicate needs duplicate_of (a question id)' % w", where: not_ported, why: "answer/status relations inside a Q and A file: inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 359, message: "'%s: moved needs became (a node id)' % w", where: not_ported, why: "answer/status relations inside a Q and A file: inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 361, message: "'%s: needs a history' % w", where: not_ported, why: "answer/status relations inside a Q and A file: inside answers[] of a Q and A file; the loader keeps answers in extra.answers, no nested schema yet"}
+  - {file: tools/idea_map.py, line: 365, message: "'%s: needs a title and scope equal to the file name' % w", where: not_ported, why: "FAQ files (site/qa/faq/) are not loaded: they are a list of picks, not records"}
+  - {file: tools/idea_map.py, line: 368, message: "'%s: no entries' % w", where: not_ported, why: "FAQ files (site/qa/faq/) are not loaded: they are a list of picks, not records"}
+  - {file: tools/idea_map.py, line: 371, message: "'%s: every entry needs a unique integer order' % w", where: not_ported, why: "FAQ files (site/qa/faq/) are not loaded: they are a list of picks, not records"}
+  - {file: tools/idea_map.py, line: 375, message: "'%s: entry %r is not a question in site/qa/qa/' % (w, q)", where: not_ported, why: "FAQ files (site/qa/faq/) are not loaded: they are a list of picks, not records"}
+  - {file: tools/idea_map.py, line: 377, message: "'%s/%s: reason must be one of %s' % (w, q, ', '.join(FAQ_REASONS))", where: not_ported, why: "FAQ files (site/qa/faq/) are not loaded: they are a list of picks, not records"}
+  - {file: tools/idea_map.py, line: 379, message: "'%s/%s: says who picked it (picked_by)' % (w, q)", where: not_ported, why: "FAQ files (site/qa/faq/) are not loaded: they are a list of picks, not records"}
+  - {file: tools/idea_map.py, line: 381, message: "'%s/%s: lists the pages it was drafted from (source_pages)' % (w, q)", where: not_ported, why: "FAQ files (site/qa/faq/) are not loaded: they are a list of picks, not records"}
+  - {file: tools/idea_map.py, line: 384, message: "'%s/%s: source page needs a title and an https url' % (w, q)", where: not_ported, why: "FAQ files (site/qa/faq/) are not loaded: they are a list of picks, not records"}
+  - {file: tools/idea_map.py, line: 388, message: "'%s/%s: approved_by needs approved_on' % (w, q)", where: not_ported, why: "FAQ files (site/qa/faq/) are not loaded: they are a list of picks, not records"}
+  - {file: tools/idea_map.py, line: 390, message: "'%s/%s: approved, but the answer is not checked or accepted' % (w, q)", where: not_ported, why: "FAQ files (site/qa/faq/) are not loaded: they are a list of picks, not records"}
+  - {file: tools/idea_map.py, line: 392, message: "'%s/%s: without approved_by, picked_by must say 'AI draft, awaiting ...'' % (w, q)", where: not_ported, why: "FAQ files (site/qa/faq/) are not loaded: they are a list of picks, not records"}
+  - {file: tools/idea_map.py, line: 406, message: "'%s: cannot parse (%s)' % (name, e)", where: not_ported, why: "site/timelines/*.yml are not in the design's data model (no kind); not loaded"}
+  - {file: tools/idea_map.py, line: 408, message: "'%s: topic %r is not a topic' % (name, t.get('topic'))", where: not_ported, why: "site/timelines/*.yml are not in the design's data model (no kind); not loaded"}
+  - {file: tools/idea_map.py, line: 414, message: "'%s: duplicate event %s' % (name, i)", where: not_ported, why: "site/timelines/*.yml are not in the design's data model (no kind); not loaded"}
+  - {file: tools/idea_map.py, line: 417, message: "'%s: event %s: year must be a number' % (name, i)", where: not_ported, why: "site/timelines/*.yml are not in the design's data model (no kind); not loaded"}
+  - {file: tools/idea_map.py, line: 419, message: "'%s: event %s: bad kind %r' % (name, i, e.get('kind'))", where: not_ported, why: "site/timelines/*.yml are not in the design's data model (no kind); not loaded"}
+  - {file: tools/idea_map.py, line: 421, message: "'%s: event %s: bad lane %r' % (name, i, e.get('lane'))", where: not_ported, why: "site/timelines/*.yml are not in the design's data model (no kind); not loaded"}
+  - {file: tools/idea_map.py, line: 423, message: "'%s: event %s: needs title and text' % (name, i)", where: not_ported, why: "site/timelines/*.yml are not in the design's data model (no kind); not loaded"}
+  - {file: tools/idea_map.py, line: 425, message: "'%s: event %s: work %r is not a work key (every event names its source)' % (name, i, e.get", where: not_ported, why: "site/timelines/*.yml are not in the design's data model (no kind); not loaded"}
+  - {file: tools/idea_map.py, line: 427, message: "'%s: event %s: year is after its work (%s)' % (name, i, works[str(e['work']).lower()].get(", where: not_ported, why: "site/timelines/*.yml are not in the design's data model (no kind); not loaded"}
+  - {file: tools/idea_map.py, line: 431, message: "'%s: event %s: bad link %r' % (name, e['id'], l)", where: not_ported, why: "site/timelines/*.yml are not in the design's data model (no kind); not loaded"}
+  - {file: tools/idea_map.py, line: 433, message: "'%s: event %s: links to a later event %s' % (name, e['id'], l['to'])", where: not_ported, why: "site/timelines/*.yml are not in the design's data model (no kind); not loaded"}
+  - {file: tools/idea_map.py, line: 436, message: "'%s: model with bad lane %r' % (name, m.get('lane'))", where: not_ported, why: "site/timelines/*.yml are not in the design's data model (no kind); not loaded"}
+  - {file: tools/idea_map.py, line: 441, message: "'%s: model %s: %s names unknown event %r' % (name, m.get('lane'), k, i)", where: not_ported, why: "site/timelines/*.yml are not in the design's data model (no kind); not loaded"}
+  - {file: tools/idea_map.py, line: 444, message: "'%s: model %s: unknown source event %r' % (name, m.get('lane'), i)", where: not_ported, why: "site/timelines/*.yml are not in the design's data model (no kind); not loaded"}
+  - {file: tools/idea_map.py, line: 447, message: "'%s: `now` needs text and certainty 'not rated' (no certainty method is decided, Q-009)' %", where: not_ported, why: "site/timelines/*.yml are not in the design's data model (no kind); not loaded"}
+  - {file: tools/idea_map.py, line: 452, message: "'%s: argument %s: node without text' % (name, c.get('id'))", where: not_ported, why: "site/timelines/*.yml are not in the design's data model (no kind); not loaded"}
+  - {file: tools/idea_map.py, line: 454, message: "'%s: argument %s: every node needs a source (works) or a graph node' % (name, c.get('id'))", where: not_ported, why: "site/timelines/*.yml are not in the design's data model (no kind); not loaded"}
+  - {file: tools/idea_map.py, line: 457, message: "'%s: argument %s: %r is not a work key' % (name, c.get('id'), w)", where: not_ported, why: "site/timelines/*.yml are not in the design's data model (no kind); not loaded"}
+  - {file: tools/idea_map.py, line: 459, message: "'%s: argument %s: unknown node %r' % (name, c.get('id'), c['node'])", where: not_ported, why: "site/timelines/*.yml are not in the design's data model (no kind); not loaded"}
+  - {file: tools/idea_map.py, line: 461, message: "'%s: argument %s: an objection needs status open or addressed' % (name, c.get('id'))", where: not_ported, why: "site/timelines/*.yml are not in the design's data model (no kind); not loaded"}
+  - {file: tools/idea_map.py, line: 465, message: "'%s: argument %s: claim %r not in graph.yml' % (name, a.get('id'), a['claim'])", where: not_ported, why: "site/timelines/*.yml are not in the design's data model (no kind); not loaded"}
+  - {file: tools/idea_map.py, line: 474, message: "'duplicate project slug'", where: ported, rule: "duplicate-id"}
+  - {file: tools/idea_map.py, line: 477, message: "'project %s: bad status %r' % (p['slug'], p.get('status'))", where: schema, rule: "status enum of kind project"}
+  - {file: tools/idea_map.py, line: 479, message: "'project slug %r is not a lowercase slug' % p['slug']", where: ported, rule: "check project-slug"}
+  - {file: tools/idea_map.py, line: 481, message: "'project slug %r is reserved' % p['slug']", where: ported, rule: "check project-slug"}
+  - {file: tools/idea_map.py, line: 486, message: "'duplicate record %s' % full", where: ported, rule: "duplicate-id"}
+  - {file: tools/idea_map.py, line: 489, message: "'record %s: scope %r is not a project' % (full, r.get('scope'))", where: ported, rule: "check record-scope-is-project"}
+  - {file: tools/idea_map.py, line: 491, message: "'record %s: id and kind %r disagree' % (full, r.get('kind'))", where: ported, rule: "check record-id-matches-kind"}
+  - {file: tools/idea_map.py, line: 493, message: "'record %s: bad audience %r' % (full, r.get('audience'))", where: schema, rule: "audience enum"}
+  - {file: tools/idea_map.py, line: 495, message: "'record %s: bad status %r' % (full, r.get('status'))", where: schema, rule: "status enum of the record kinds"}
+  - {file: tools/idea_map.py, line: 497, message: "'id %s is also a project slug' % full", where: not_ported, why: "dropped: ids are project/<slug> now, so a record id cannot equal a project id"}
+  - {file: tools/idea_map.py, line: 503, message: "'%s is %s in decisions.md: remove it from graph.yml (history lives in Git)' % (full, d['st", where: ported, rule: "status-differs (the heading says retired or superseded, graph.yml says another word)"}
+  - {file: tools/idea_map.py, line: 506, message: "'decisions.md has %s but graph.yml has no node for it' % full", where: ported, rule: "missing-in-graph"}
+  - {file: tools/idea_map.py, line: 508, message: "'%s: graph.yml says %s/%s, decisions.md says %s/%s' % (full, r.get('kind'), r.get('audienc", where: ported, rule: "kind-audience-differs"}
+  - {file: tools/idea_map.py, line: 512, message: "'graph.yml has record %s that is not in decisions.md' % full", where: ported, rule: "missing-in-decisions"}
+  - {file: tools/idea_map.py, line: 519, message: "'topic id %r is not a lowercase slug' % s", where: schema, rule: "id pattern (not lowercase-only: the schema is more lenient)"}
+  - {file: tools/idea_map.py, line: 521, message: "'duplicate topic %s' % s", where: ported, rule: "duplicate-id"}
+  - {file: tools/idea_map.py, line: 525, message: "'topic %s: no title' % s", where: schema, rule: "title required"}
+  - {file: tools/idea_map.py, line: 527, message: "'topic %s: needs a one-line plain definition (one sentence, at most 260 characters, ending", where: ported, rule: "field_rules topic-definition"}
+  - {file: tools/idea_map.py, line: 529, message: "'topic %s: url must be https' % s", where: ported, rule: "field_rules topic-url"}
+  - {file: tools/idea_map.py, line: 531, message: "'topic %s: at most two broader topics' % s", where: ported, rule: "field_rules topic-broader-max"}
+  - {file: tools/idea_map.py, line: 533, message: "'topic %s: level must be 1 (discipline), 2 (field or main topic) or 3 (concept)' % s", where: ported, rule: "field_rules topic-level"}
+  - {file: tools/idea_map.py, line: 537, message: "'topic %s: broader %r is not a topic' % (s, b)", where: ported, rule: "refs topic.extra.broader"}
+  - {file: tools/idea_map.py, line: 539, message: "'topic %s is broader than itself' % s", where: ported, rule: "check topic-broader-acyclic"}
+  - {file: tools/idea_map.py, line: 546, message: "'topic %s: the broader chain has a cycle' % s", where: ported, rule: "check topic-broader-acyclic"}
+  - {file: tools/idea_map.py, line: 554, message: "'work key %r is not a BibTeX-style key' % k", where: ported, rule: "field_rules work-key"}
+  - {file: tools/idea_map.py, line: 556, message: "'duplicate work %s' % k", where: ported, rule: "duplicate-id"}
+  - {file: tools/idea_map.py, line: 560, message: "'work %s: no %s' % (k, f)", where: schema, rule: "title required"}
+  - {file: tools/idea_map.py, line: 562, message: "'work %s: year must be a number' % k", where: ported, rule: "field_rules work-year"}
+  - {file: tools/idea_map.py, line: 564, message: "'work %s: needs a doi or a url' % k", where: ported, rule: "field_rules work-source"}
+  - {file: tools/idea_map.py, line: 566, message: "'work %s: doi %r looks wrong' % (k, w['doi'])", where: ported, rule: "field_rules work-doi"}
+  - {file: tools/idea_map.py, line: 568, message: "'work %s: url must be https' % k", where: ported, rule: "field_rules work-url"}
+  - {file: tools/idea_map.py, line: 570, message: "'work %s: needs at least one `about` topic' % k", where: ported, rule: "check work-about-topic"}
+  - {file: tools/idea_map.py, line: 573, message: "'work %s: about %r is not a topic' % (k, a)", where: ported, rule: "link-table (about goes to a topic)"}
+  - {file: tools/idea_map.py, line: 581, message: "'proposal slug %r is not a lowercase slug' % s", where: schema, rule: "id pattern"}
+  - {file: tools/idea_map.py, line: 583, message: "'duplicate proposal %s' % s", where: ported, rule: "duplicate-id"}
+  - {file: tools/idea_map.py, line: 586, message: "'proposal %s: no title' % s", where: schema, rule: "title required"}
+  - {file: tools/idea_map.py, line: 588, message: "'proposal %s: bad status %r' % (s, p.get('status'))", where: schema, rule: "status enum of kind proposal"}
+  - {file: tools/idea_map.py, line: 590, message: "'proposal %s: needs a page or a summary' % s", where: ported, rule: "field_rules proposal-page-or-summary"}
+  - {file: tools/idea_map.py, line: 592, message: "'proposal %s: page %s does not exist' % (s, p['page'])", where: not_ported, why: "file existence (page: ...): the loader does not check that a path exists"}
+  - {file: tools/idea_map.py, line: 595, message: "'proposal %s: needs a cost estimate or 'not estimated'' % s", where: ported, rule: "field_rules proposal-cost"}
+  - {file: tools/idea_map.py, line: 598, message: "'proposal %s: about %r is not a topic' % (s, a)", where: ported, rule: "link-table (about goes to a topic)"}
+  - {file: tools/idea_map.py, line: 602, message: "'proposal %s: part_of %r is not a project or proposal' % (s, p['part_of'])", where: ported, rule: "refs proposal.extra.part_of"}
+  - {file: tools/idea_map.py, line: 604, message: "'proposal %s is part of itself' % s", where: ported, rule: "link-self"}
+  - {file: tools/idea_map.py, line: 607, message: "'proposal %s: addresses %r is not a record or proposal' % (s, a)", where: ported, rule: "link-table (addresses end kinds); note: the old check let a proposal address a proposal, the link table does not"}
+  - {file: tools/idea_map.py, line: 614, message: "'%s id %r is not a lowercase slug' % (kind, s_)", where: schema, rule: "id pattern"}
+  - {file: tools/idea_map.py, line: 616, message: "'duplicate %s %s' % (kind, s_)", where: ported, rule: "duplicate-id"}
+  - {file: tools/idea_map.py, line: 619, message: "'%s %s: needs a title and a measure (a way without a measure is not a way)' % (kind, s_)", where: ported, rule: "schema title required, field_rules goal-measure, way-measure"}
+  - {file: tools/idea_map.py, line: 622, message: "'way %s: needs a hypothesis' % s_", where: ported, rule: "field_rules way-hypothesis"}
+  - {file: tools/idea_map.py, line: 624, message: "'way %s: status must be one of %s, not %r' % (s_, ', '.join(WAY_STATUS), x.get('status'))", where: schema, rule: "status enum of kind way"}
+  - {file: tools/idea_map.py, line: 626, message: "'way %s: supported needs evidence (a test result with people)' % s_", where: ported, rule: "field_rules way-supported-evidence"}
+  - {file: tools/idea_map.py, line: 633, message: "'%s id %r is not a lowercase slug' % (kind, s_)", where: schema, rule: "id pattern"}
+  - {file: tools/idea_map.py, line: 636, message: "'duplicate %s %s' % (kind, s_)", where: ported, rule: "duplicate-id"}
+  - {file: tools/idea_map.py, line: 639, message: "'%s %s: needs a title and a %s' % (kind, s_, need)", where: ported, rule: "schema title required, field_rules claim-statement, bug-statement, case-summary"}
+  - {file: tools/idea_map.py, line: 641, message: "'%s %s: bad level %r' % (kind, s_, x.get('level'))", where: ported, rule: "field_rules claim-level (claims only; bugs and case studies: not checked)"}
+  - {file: tools/idea_map.py, line: 645, message: "'%s %s: %s %r is not a work key' % (kind, s_, f, w)", where: ported, rule: "link-dangling (cites to work/<key>)"}
+  - {file: tools/idea_map.py, line: 647, message: "'%s %s: source_url must be https' % (kind, s_)", where: ported, rule: "field_rules claim-source-url (claims only)"}
+  - {file: tools/idea_map.py, line: 649, message: "'claim %s: a claim needs a source (a work key) or a source_url' % s_", where: ported, rule: "field_rules claim-source"}
+  - {file: tools/idea_map.py, line: 651, message: "'bug %s: a bug needs evidence (work keys) or a source_url' % s_", where: ported, rule: "field_rules bug-evidence"}
+  - {file: tools/idea_map.py, line: 653, message: "'bug %s: say what it affects' % s_", where: ported, rule: "field_rules bug-affects"}
+  - {file: tools/idea_map.py, line: 655, message: "'case study %s: needs case_of topics' % s_", where: ported, rule: "field_rules case-case-of"}
+  - {file: tools/idea_map.py, line: 658, message: "'case study %s: case_of %r is not a topic' % (s_, c)", where: ported, rule: "refs case-study.extra.case_of"}
+  - {file: tools/idea_map.py, line: 665, message: "'exploration %s: id must be E-<n>' % full", where: ported, rule: "field_rules exploration-id"}
+  - {file: tools/idea_map.py, line: 667, message: "'duplicate exploration %s' % full", where: ported, rule: "duplicate-id"}
+  - {file: tools/idea_map.py, line: 670, message: "'exploration %s: scope %r is not a project' % (full, x.get('scope'))", where: ported, rule: "check record-scope-is-project"}
+  - {file: tools/idea_map.py, line: 672, message: "'exploration %s: bad audience %r' % (full, x.get('audience'))", where: schema, rule: "audience enum"}
+  - {file: tools/idea_map.py, line: 674, message: "'exploration %s: outcome must be one of %s, not %r' % (full, ', '.join(OUTCOMES), x.get('o", where: schema, rule: "status enum of kind exploration"}
+  - {file: tools/idea_map.py, line: 676, message: "'exploration %s: no title' % full", where: schema, rule: "title required"}
+  - {file: tools/idea_map.py, line: 680, message: "'exploration %s: %s %r is not a date (YYYY-MM-DD or YYYY-MM-DDTHH:MM:SS)' % (full, f, v)", where: ported, rule: "field_rules exploration-started-date, exploration-decided-date"}
+  - {file: tools/idea_map.py, line: 682, message: "'exploration %s: needs a started date' % full", where: ported, rule: "field_rules exploration-started"}
+  - {file: tools/idea_map.py, line: 684, message: "'exploration %s: in progress but has a decided date' % full", where: ported, rule: "field_rules exploration-in-progress"}
+  - {file: tools/idea_map.py, line: 687, message: "'exploration %s: commit %r is not a short sha (optionally repo:sha); quote it in graph.yml", where: ported, rule: "field_rules exploration-commits"}
+  - {file: tools/idea_map.py, line: 691, message: "'graph.yml has exploration %s that is not in site/explorations.md' % full", where: ported, rule: "missing-in-page, missing-in-graph"}
+  - {file: tools/idea_map.py, line: 693, message: "'%s: graph.yml says outcome %s, explorations.md says %s' % (full, x.get('outcome'), p['out", where: ported, rule: "status-differs"}
+  - {file: tools/idea_map.py, line: 696, message: "'site/explorations.md has %s but graph.yml has no node for it' % full", where: ported, rule: "missing-in-page, missing-in-graph"}
+  - {file: tools/idea_map.py, line: 700, message: "'way %s: must serve a goal (add a serves link to it)' % w", where: ported, rule: "check way-serves-goal"}
+  - {file: tools/idea_map.py, line: 705, message: "'question %s clashes with another id' % x", where: ported, rule: "duplicate-id"}
+  - {file: tools/idea_map.py, line: 720, message: "'exploration %s: tested %r is not a record, project or proposal id' % (full, t)", where: ported, rule: "link-table (tested, led-to)"}
+  - {file: tools/idea_map.py, line: 723, message: "'exploration %s: led_to %r is not a decision id' % (full, t)", where: ported, rule: "link-table (tested, led-to)"}
+  - {file: tools/idea_map.py, line: 727, message: "'%s: affects %r is not a topic or claim id' % (k, t)", where: ported, rule: "refs bug.extra.affects"}
+  - {file: tools/idea_map.py, line: 731, message: "'%s: %s %r is not a node id' % (k, f, t)", where: ported, rule: "link-dangling (supports, contradicts)"}
+  - {file: tools/idea_map.py, line: 735, message: "'work %s: cited_by %r is not a project, proposal, work, bug, claim or case study' % (w['ke", where: ported, rule: "link-table (cites), link-dangling"}
+  - {file: tools/idea_map.py, line: 754, message: "'%s: illegal link type %r (%s -> %s)' % (kind, t, a, b)", where: ported, rule: "link-type"}
+  - {file: tools/idea_map.py, line: 757, message: "'%s: dangling id %r in %s -%s-> %s' % (kind, x, a, t, b)", where: ported, rule: "link-dangling"}
+  - {file: tools/idea_map.py, line: 759, message: "'%s: %s links to itself' % (kind, a)", where: ported, rule: "link-self"}
+  - {file: tools/idea_map.py, line: 765, message: "'%s: part-of %s -> %s but %s does not declare nested_in: %s' % (kind, a, b, a, b)", where: ported, rule: "check project-nested-in-link"}
+  - {file: tools/idea_map.py, line: 767, message: "'%s: write part-of for proposal %s as its part_of field' % (kind, a)", where: ported, rule: "link-table"}
+  - {file: tools/idea_map.py, line: 769, message: "'%s: part-of is only for projects and proposals (%s)' % (kind, a)", where: ported, rule: "link-table"}
+  - {file: tools/idea_map.py, line: 771, message: "'%s: write broader for %s as the topic's broader field' % (kind, a)", where: ported, rule: "link-table"}
+  - {file: tools/idea_map.py, line: 773, message: "'%s: about must point to a topic (%s -> %s)' % (kind, a, b)", where: ported, rule: "link-table"}
+  - {file: tools/idea_map.py, line: 775, message: "'%s: a topic is not about a topic; use broader (%s -> %s)' % (kind, a, b)", where: ported, rule: "link-table"}
+  - {file: tools/idea_map.py, line: 777, message: "'%s: cites goes from a project, proposal, work, bug, claim or case study to a work (%s -> ", where: ported, rule: "link-table"}
+  - {file: tools/idea_map.py, line: 779, message: "'%s: addresses goes from a solution to a problem, question, idea or bug (%s -> %s)' % (kin", where: ported, rule: "link-table"}
+  - {file: tools/idea_map.py, line: 781, message: "'%s: supports runs between projects, or from a claim (%s -> %s)' % (kind, a, b)", where: ported, rule: "link-table"}
+  - {file: tools/idea_map.py, line: 783, message: "'%s: contradicts goes from a claim to a claim, idea, bug or topic (%s -> %s)' % (kind, a, ", where: ported, rule: "link-table"}
+  - {file: tools/idea_map.py, line: 785, message: "'%s: affects goes from a bug to a topic or claim (%s -> %s)' % (kind, a, b)", where: ported, rule: "link-table"}
+  - {file: tools/idea_map.py, line: 787, message: "'%s: case-of goes from a case study to a topic (%s -> %s)' % (kind, a, b)", where: ported, rule: "link-table"}
+  - {file: tools/idea_map.py, line: 790, message: "'%s: implements goes from a technical record or a proposal to an idea, decision or proposa", where: ported, rule: "link-table"}
+  - {file: tools/idea_map.py, line: 792, message: "'%s: tested goes from an exploration to a record, project or proposal (%s -> %s)' % (kind,", where: ported, rule: "link-table"}
+  - {file: tools/idea_map.py, line: 794, message: "'%s: led-to goes from an exploration to a decision (%s -> %s)' % (kind, a, b)", where: ported, rule: "link-table"}
+  - {file: tools/idea_map.py, line: 796, message: "'%s: serves goes from a way to a goal, or from a project, proposal, exploration or idea to", where: ported, rule: "link-table"}
+  - {file: tools/idea_map.py, line: 798, message: "'%s: asks-about goes from a question (%s -> %s)' % (kind, a, b)", where: ported, rule: "link-table"}
+  - {file: tools/idea_map.py, line: 800, message: "'%s: duplicate-of goes from a question to a question (%s -> %s)' % (kind, a, b)", where: ported, rule: "link-table"}
+  - {file: tools/idea_map.py, line: 802, message: "'%s: became goes from a question to a question, proposal, project, idea or discussion (%s ", where: ported, rule: "link-table"}
+  - {file: tools/idea_map.py, line: 804, message: "'%s: discusses goes from a discussion to a question, problem, idea, bug, claim or proposal", where: ported, rule: "link-table"}
+  - {file: tools/idea_map.py, line: 806, message: "'project_links: %s -> %s must join two projects' % (a, b)", where: ported, rule: "check project-links-join-projects"}
+  - {file: tools/idea_map.py, line: 809, message: "'project %s: nested_in %r is not a project' % (p['slug'], p['nested_in'])", where: ported, rule: "refs project.extra.nested_in"}
+  - {file: tools/check_views_data.py, line: 47, message: "f'a row has no id: {str(r)[:60]}'", where: not_ported, why: "a row with no id: the loader raises KeyError instead of reporting it (known gap)"}
+  - {file: tools/check_views_data.py, line: 49, message: "f'duplicate id {i}'", where: ported, rule: "duplicate-id"}
+  - {file: tools/check_views_data.py, line: 51, message: "f'id {i} does not match {pattern}'", where: ported, rule: "field_rules feature-id, story-id, flow-id"}
+  - {file: tools/check_views_data.py, line: 58, message: "f'{field}: {v!r} is not a known {what}'", where: ported, rule: "refs"}
+  - {file: tools/check_views_data.py, line: 70, message: "f'topic {topic!r} is not the file name'", where: ported, rule: "field_rules research-topic-is-file-name"}
+  - {file: tools/check_views_data.py, line: 73, message: "f'missing {k} (a topic has two versions, layman and expert, and claims)'", where: ported, rule: "field_rules research-layman, research-expert, research-from-project (the `claims` list: claim records)"}
+  - {file: tools/check_views_data.py, line: 79, message: "'no statement'", where: schema, rule: "title required (the statement is the title of a research claim)"}
+  - {file: tools/check_views_data.py, line: 81, message: "'no source'", where: ported, rule: "field_rules research-claim-sources"}
+  - {file: tools/check_views_data.py, line: 84, message: "f'source {s.get('key')} has no url or doi'", where: not_ported, why: "per-source url/doi and `checked` inside sources[]: kept in extra.sources, no nested rule"}
+  - {file: tools/check_views_data.py, line: 86, message: "f'source {s.get('key')} does not say what was read (checked:)'", where: not_ported, why: "per-source url/doi and `checked` inside sources[]: kept in extra.sources, no nested rule"}
+  - {file: tools/check_views_data.py, line: 94, message: "f'text names claim {name!r}, which is not in claims'", where: not_ported, why: "claim names inside the expert text: a text rule, not ported"}
+  - {file: tools/check_views_data.py, line: 103, message: "f'research: no topic file {RESEARCH}/{topic}.yml'", where: ported, rule: "refs (research)"}
+  - {file: tools/check_views_data.py, line: 105, message: "f'research: topic {topic} has no claim {claim!r}'", where: ported, rule: "refs (research)"}
+  - {file: tools/check_views_data.py, line: 124, message: "'missing (family and lead of the Projects page)'", where: not_ported, why: "missing projects-view.yml: the loader tolerates a missing file"}
+  - {file: tools/check_views_data.py, line: 130, message: "f'{s!r} is not a project in graph.yml'", where: not_ported, why: "an entry of projects-view.yml for a slug that is not a project is ignored by the loader"}
+  - {file: tools/check_views_data.py, line: 132, message: "f'{s}: family {d.get('family')!r} is not research or platform'", where: ported, rule: "field_rules project-family"}
+  - {file: tools/check_views_data.py, line: 135, message: "f'more than one lead project: {', '.join(leads)}'", where: ported, rule: "check projects-one-lead"}
+  - {file: tools/check_views_data.py, line: 138, message: "f'{s}: a project that is not a part needs family: research or platform'", where: ported, rule: "check projects-family-group"}
+  - {file: tools/check_views_data.py, line: 146, message: "f'missing {k}.{lang}'", where: not_ported, why: "groups of the Projects page are not records; only the membership test is ported (projects-family-group)"}
+  - {file: tools/check_views_data.py, line: 151, message: "f'{m!r} is not a project or proposal in graph.yml'", where: not_ported, why: "groups of the Projects page are not records; only the membership test is ported (projects-family-group)"}
+  - {file: tools/check_views_data.py, line: 153, message: "f'{m!r} is already in group {seen[m]}'", where: not_ported, why: "groups of the Projects page are not records; only the membership test is ported (projects-family-group)"}
+  - {file: tools/check_views_data.py, line: 156, message: "'main must be a project'", where: not_ported, why: "groups of the Projects page are not records; only the membership test is ported (projects-family-group)"}
+  - {file: tools/check_views_data.py, line: 158, message: "f'main {gr['main']} is nested in another project'", where: not_ported, why: "groups of the Projects page are not records; only the membership test is ported (projects-family-group)"}
+  - {file: tools/check_views_data.py, line: 161, message: "f'{s_}: a project that is not a part is in no group'", where: ported, rule: "check projects-family-group"}
+  - {file: tools/check_views_data.py, line: 163, message: "f'{s_}: nested in {p['nested_in']}, which is in no group'", where: ported, rule: "check projects-family-group"}
+  - {file: tools/check_views_data.py, line: 167, message: "f'{s}: lead_figure file {fig.get('file')!r} is not in site/projects/{s}/figures/'", where: not_ported, why: "lead_figure and lead_* fields of the Projects page: presentation, not record data"}
+  - {file: tools/check_views_data.py, line: 170, message: "f'{s}: a lead needs {k}'", where: not_ported, why: "lead_figure and lead_* fields of the Projects page: presentation, not record data"}
+  - {file: tools/check_views_data.py, line: 191, message: "f'schools_source.work {src.get('work')!r} is not a work in graph.yml'", where: not_ported, why: "schools_source of infrastructures.yml: not loaded"}
+  - {file: tools/check_views_data.py, line: 198, message: "f'missing {k}'", where: ported, rule: "field_rules infra-purpose, infra-schools, infra-status-note, infra-research, schema title required"}
+  - {file: tools/check_views_data.py, line: 200, message: "'missing built_from (an empty list means none yet)'", where: ported, rule: "rule infrastructure-built-from (loader)"}
+  - {file: tools/check_views_data.py, line: 202, message: "f'status {r.get('status')!r} is not one of {sorted(statuses)}'", where: schema, rule: "status enum of kind infrastructure"}
+  - {file: tools/check_views_data.py, line: 206, message: "f'schools: {s} is not a school of open science'", where: ported, rule: "field_rules infra-schools"}
+  - {file: tools/check_views_data.py, line: 209, message: "'built_from: a row has no tool'", where: not_ported, why: "built_from rows (tool, path): kept in extra.built_from, no nested rule; path existence not checked"}
+  - {file: tools/check_views_data.py, line: 211, message: "f'built_from: path {b['path']} does not exist'", where: not_ported, why: "built_from rows (tool, path): kept in extra.built_from, no nested rule; path existence not checked"}
+  - {file: tools/check_views_data.py, line: 214, message: "'no research topic'", where: ported, rule: "field_rules infra-research"}
+  - {file: tools/check_views_data.py, line: 226, message: "f'the {FROM_FEATURES_MD} features of docs/FEATURES.md are not all here exactly once: missi", where: ported, rule: "check features-from-md"}
+  - {file: tools/check_views_data.py, line: 233, message: "f'missing {k}'", where: ported, rule: "schema title required, field_rules feature-group, feature-source"}
+  - {file: tools/check_views_data.py, line: 236, message: "f'missing {k} (use [] for none)'", where: ported, rule: "rule feature-field-missing (loader)"}
+  - {file: tools/check_views_data.py, line: 238, message: "f'id does not keep the number of {f.get('was')}'", where: not_ported, why: "id keeps the number of `was`: not ported"}
+  - {file: tools/check_views_data.py, line: 240, message: "f'status {f.get('status')!r} is not one of {sorted(statuses)}'", where: schema, rule: "status enum of kind feature"}
+  - {file: tools/check_views_data.py, line: 242, message: "'partial without a note that names the missing part'", where: ported, rule: "field_rules feature-partial-note"}
+  - {file: tools/check_views_data.py, line: 244, message: "f'{f.get('status')} without where'", where: ported, rule: "field_rules feature-built-where, feature-partial-where"}
+  - {file: tools/check_views_data.py, line: 246, message: "f'source {f.get('source')!r}'", where: ported, rule: "field_rules feature-source"}
+  - {file: tools/check_views_data.py, line: 248, message: "'from research without a research link'", where: not_ported, why: "'from research without a research link': not ported"}
+  - {file: tools/check_views_data.py, line: 250, message: "'no infrastructure'", where: ported, rule: "field_rules feature-infra"}
+  - {file: tools/check_views_data.py, line: 252, message: "'no role'", where: ported, rule: "field_rules feature-roles"}
+  - {file: tools/check_views_data.py, line: 262, message: "f'where: file {x['file']} does not exist'", where: not_ported, why: "`where` rows (file exists, url in the built site): file system and build checks, not record rules"}
+  - {file: tools/check_views_data.py, line: 264, message: "f'where: neither file nor url in {x}'", where: not_ported, why: "`where` rows (file exists, url in the built site): file system and build checks, not record rules"}
+  - {file: tools/check_views_data.py, line: 268, message: "f'where: url {x['url']} is not in the built site {built}'", where: not_ported, why: "`where` rows (file exists, url in the built site): file system and build checks, not record rules"}
+  - {file: tools/check_views_data.py, line: 271, message: "f'note names {m}, which does not exist'", where: not_ported, why: "F-nnn named in a note must exist: a text rule, not ported"}
+  - {file: tools/check_views_data.py, line: 275, message: "f'infrastructure {i} has no feature'", where: ported, rule: "check coverage-infrastructure"}
+  - {file: tools/check_views_data.py, line: 277, message: "f'role {r} has no feature'", where: ported, rule: "check coverage-role"}
+  - {file: tools/check_views_data.py, line: 292, message: "f'missing {k}'", where: ported, rule: "field_rules story-as, story-want, story-so-that, story-acceptance, story-features; schema title required"}
+  - {file: tools/check_views_data.py, line: 294, message: "'missing persona (null for none)'", where: ported, rule: "rule story-persona-missing (loader)"}
+  - {file: tools/check_views_data.py, line: 301, message: "f'status {s.get('status')!r} is not one of {sorted(sstat)}'", where: schema, rule: "status enum of kind story"}
+  - {file: tools/check_views_data.py, line: 303, message: "'from research without a research link'", where: not_ported, why: "'from research without a research link': not ported"}
+  - {file: tools/check_views_data.py, line: 311, message: "f'missing {k}'", where: ported, rule: "field_rules flow-infra, flow-steps"}
+  - {file: tools/check_views_data.py, line: 321, message: "f'missing {k}'", where: not_ported, why: "steps[] of a flow (does, sees, works): kept in extra.steps, no nested rule"}
+  - {file: tools/check_views_data.py, line: 323, message: "f'works {st.get('works')!r} is not one of {sorted(wvals)}'", where: not_ported, why: "steps[] of a flow (works values, breaks): kept in extra.steps, no nested rule"}
+  - {file: tools/check_views_data.py, line: 325, message: "'does not work, and does not say where it breaks'", where: not_ported, why: "steps[] of a flow (works values, breaks): kept in extra.steps, no nested rule"}
+  - {file: tools/check_views_data.py, line: 329, message: "f'breaks names {m}, which does not exist'", where: not_ported, why: "steps[] of a flow (works values, breaks): kept in extra.steps, no nested rule"}
+  - {file: tools/check_views_data.py, line: 331, message: "f'infrastructure {i} has no story'", where: ported, rule: "check coverage-infrastructure"}
+  - {file: tools/check_views_data.py, line: 333, message: "f'infrastructure {i} is in no flow'", where: ported, rule: "check coverage-infrastructure"}
+  - {file: tools/check_views_data.py, line: 335, message: "f'persona {p} has no story'", where: ported, rule: "check coverage-persona"}
+  - {file: tools/check_views_data.py, line: 337, message: "f'persona {p} has no flow'", where: ported, rule: "check coverage-persona"}
+  - {file: tools/ideas.py, line: 180, message: "'area %s: topic %s is not in the graph' % (a['id'], t)", where: ported, rule: "refs area.extra.topics"}
+  - {file: tools/ideas.py, line: 192, message: "'area %s is not in site/map/areas.yml' % given", where: ported, rule: "refs any.area"}
+  - {file: tools/ideas.py, line: 213, message: "'persona %s: level %r is not in site/levels.yml' % (p['id'], p.get('level'))", where: not_ported, why: "persona level and language folder: file system and site/levels.yml, not loaded"}
+  - {file: tools/ideas.py, line: 215, message: "'persona %s: language %r has no folder in locales/' % (p['id'], p['language'])", where: not_ported, why: "persona level and language folder: file system and site/levels.yml, not loaded"}
+  - {file: tools/ideas.py, line: 225, message: "'lead %s is not a record in the graph' % k", where: ported, rule: "refs person.extra.lead"}
+  - {file: tools/ideas.py, line: 231, message: "'%s is the author but data/profile.yml has no pseudonym (tools/chipin.py profile-init)' % ", where: not_ported, why: "data/profile.yml pseudonym: private-ish profile data, not loaded"}
+  - {file: tools/ideas.py, line: 279, message: "'proposal %s has a record but is not in site/map/graph.yml' % slug_", where: not_ported, why: "site/proposals/*.yml (the proposal records) are not loaded; cost comparison needs them"}
+  - {file: tools/ideas.py, line: 282, message: "'proposal %s: cost in site/map/graph.yml differs from the record: %r' % (slug_, prop_tool.", where: not_ported, why: "site/proposals/*.yml (the proposal records) are not loaded; cost comparison needs them"}
+  - {file: tools/ideas.py, line: 415, message: "'%s: implementation %s does not resolve to a record' % (nid, (i_ or {}).get('ref') if isin", where: ported, rule: "link-dangling (principles.yml implementations)"}
+  - {file: tools/ideas.py, line: 417, message: "'%s: implementation %s has no `why` (one sentence: why it answers the principle)' % (nid, ", where: ported, rule: "rule principle-implementation-why (loader)"}
+  - {file: tools/ideas.py, line: 435, message: "'%s: %s %s does not resolve to a record' % (nid, fld, one)", where: ported, rule: "refs, link-dangling"}
+  - {file: tools/ideas.py, line: 577, message: "'%s: vision is not a goal in the graph' % n['id']", where: ported, rule: "refs person.extra.vision"}
+  - {file: tools/ideas.py, line: 685, message: "'place %s: decides.rule is missing (the record that says who decides)' % pid_", where: ported, rule: "field_rules place-rule"}
+  - {file: tools/ideas.py, line: 687, message: "'place %s: decides.rule %s is not a record' % (pid_, dd['rule'])", where: ported, rule: "refs place.extra.record_refs"}
+  - {file: tools/ideas.py, line: 689, message: "'place %s: decides.change %s is not a record' % (pid_, dd['change'])", where: ported, rule: "refs place.extra.record_refs"}
+  - {file: tools/ideas.py, line: 691, message: "'place %s: role %r has no words in views.yml decides.roles' % (pid_, dd.get('role'))", where: not_ported, why: "words of a role in views.yml decides.roles: not loaded"}
+  - {file: tools/ideas.py, line: 761, message: "'%s (%s): no area; add an about link to a topic of an area, or area: in site/map/ideas.yml", where: ported, rule: "check idea-bank (area is derived as in ideas.py; sentence: ideas.yml or the text)"}
+  - {file: tools/ideas.py, line: 763, message: "'%s (%s): no one-sentence summary; add sentence: in site/map/ideas.yml' % (k, n['title'])", where: ported, rule: "check idea-bank (area is derived as in ideas.py; sentence: ideas.yml or the text)"}
+  - {file: tools/ideas.py, line: 765, message: "'%s: the sentence is %d characters, at most %d' % (k, len(n['sentence']), MAX_SENTENCE)", where: ported, rule: "check idea-bank (area is derived as in ideas.py; sentence: ideas.yml or the text)"}
+  - {file: tools/ideas.py, line: 773, message: "'%s: no serves link to a way or a goal (site/map/graph.yml)' % k", where: ported, rule: "check idea-serves-way-or-goal"}
+  - {file: tools/ideas.py, line: 775, message: "'%s: no part-of link to an infrastructure; add one or outside_platform: true in site/map/i", where: ported, rule: "check idea-part-of-infrastructure"}
+  - {file: tools/ideas.py, line: 781, message: "'%s: no principle; list it under `decisions:` of a principle in site/map/principles.yml' %", where: ported, rule: "check decision-has-principle"}
+  - {file: tools/ideas.py, line: 789, message: "'%s: listed under `decisions:` of two principles (%s and %s); keep one, and name it under ", where: ported, rule: "check decision-one-principle-list"}
+  - {file: tools/ideas.py, line: 854, message: "'project %s has no repo in site/map/graph.yml (every project has a Git repository)' % s", where: ported, rule: "field_rules project-repo"}
+  - {file: tools/ideas.py, line: 858, message: "'project %s is not in projects/repos.yml, so no repository is made for it' % s", where: ported, rule: "check project-in-repos-yml"}
+  - {file: tools/problems.py, line: 79, message: "w + 'not a mapping'", where: not_ported, why: "a problem file that is not a mapping: the loader would fail on it"}
+  - {file: tools/problems.py, line: 82, message: "w + 'id must be a slug equal to the file name'", where: not_ported, why: "id equals file name: the loader takes the id from the file, not compared"}
+  - {file: tools/problems.py, line: 84, message: "w + 'duplicate id'", where: ported, rule: "duplicate-id"}
+  - {file: tools/problems.py, line: 89, message: "w + 'missing text: ' + k", where: ported, rule: "field_rules page-title, page-plain, page-made-by"}
+  - {file: tools/problems.py, line: 91, message: "w + 'human_reviewed must be true or false'", where: ported, rule: "field_rules page-reviewed"}
+  - {file: tools/problems.py, line: 93, message: "w + 'stage must be one of ' + ', '.join(STAGES)", where: ported, rule: "field_rules page-stage"}
+  - {file: tools/problems.py, line: 95, message: "w + 'outcomes must be exactly: ' + ', '.join(OUTCOMES)", where: ported, rule: "field_rules page-outcomes"}
+  - {file: tools/problems.py, line: 101, message: "w + 'parent is not a problem: ' + str(par)", where: not_ported, why: "parent, order and 'wide problem': fields no problem page has yet; not loaded"}
+  - {file: tools/problems.py, line: 106, message: "w + 'parent loop through ' + str(cur)", where: not_ported, why: "parent, order and 'wide problem': fields no problem page has yet; not loaded"}
+  - {file: tools/problems.py, line: 108, message: "w + 'order must be a whole number'", where: not_ported, why: "parent, order and 'wide problem': fields no problem page has yet; not loaded"}
+  - {file: tools/problems.py, line: 112, message: "w + 'owner needs role (text) and named (true/false)'", where: ported, rule: "field_rules page-owner (the `named` flag is not checked)"}
+  - {file: tools/problems.py, line: 115, message: "w + 'answer_by must be 'not set yet' or an ISO date (set by the owner, never invented)'", where: ported, rule: "field_rules page-answer-by"}
+  - {file: tools/problems.py, line: 117, message: "w + 'a wide problem has no answer date of its own: it is answered through its children'", where: not_ported, why: "parent, order and 'wide problem': fields no problem page has yet; not loaded"}
+  - {file: tools/problems.py, line: 119, message: "w + 'unknown case project ' + str(d['case'])", where: ported, rule: "refs problem.extra.case, problem.extra.bug"}
+  - {file: tools/problems.py, line: 121, message: "w + 'bug not in site/map/graph.yml: ' + str(d['bug'])", where: ported, rule: "refs problem.extra.case, problem.extra.bug"}
+  - {file: tools/problems.py, line: 124, message: "w + 'facts: at least one'", where: ported, rule: "field_rules page-facts"}
+  - {file: tools/problems.py, line: 129, message: "w + 'fact %d needs text and source {label, url}' % (i + 1)", where: not_ported, why: "facts[] and unknown[] of a problem page: kept in extra.facts, no nested rule"}
+  - {file: tools/problems.py, line: 131, message: "w + 'fact %d: checked must be true or false' % (i + 1)", where: not_ported, why: "facts[] and unknown[] of a problem page: kept in extra.facts, no nested rule"}
+  - {file: tools/problems.py, line: 133, message: "w + 'fact %d: detail must be text' % (i + 1)", where: not_ported, why: "facts[] and unknown[] of a problem page: kept in extra.facts, no nested rule"}
+  - {file: tools/problems.py, line: 136, message: "w + 'unknown must be a list of texts'", where: not_ported, why: "facts[] and unknown[] of a problem page: kept in extra.facts, no nested rule"}
+  - {file: tools/problems.py, line: 139, message: "w + 'proposals: at least one'", where: not_ported, why: "proposals: at least one: not ported"}
+  - {file: tools/problems.py, line: 145, message: "w + 'proposal not in graph.yml proposals: ' + str(pr.get('slug'))", where: ported, rule: "link-dangling (proposal addresses problem page)"}
+  - {file: tools/problems.py, line: 147, message: "w + 'proposal %s needs a needs line and a cost line' % pr['slug']", where: not_ported, why: "needs and cost lines of a proposal row on a problem page: nested, not ported"}
+  - {file: tools/problems.py, line: 150, message: "'messages/problems/%s.yml: bad row %r' % (pid, m)", where: not_ported, why: "site/messages/problems/*.yml (reader messages) are not records and not loaded"}
+  - {file: tools/problems.py, line: 152, message: "'messages/problems/%s.yml: target %r is not one of its proposals' % (pid, m['target'])", where: not_ported, why: "site/messages/problems/*.yml (reader messages) are not records and not loaded"}
+  - {file: tools/problems.py, line: 156, message: "'messages/problems/_raised.yml: bad row %r' % (m,)", where: not_ported, why: "site/messages/problems/*.yml (reader messages) are not records and not loaded"}
+  - {file: tools/deliverables.py, line: 386, message: "f'{w}: id empty or repeated'", where: ported, rule: "duplicate-id"}
+  - {file: tools/deliverables.py, line: 389, message: "f'{w}: unknown status {it['status']}'", where: schema, rule: "status enum of kind deliverable"}
+  - {file: tools/deliverables.py, line: 393, message: "f'{w}: approved by '{a.get('by')}', who is not a person in the dashboard config'", where: not_ported, why: "approval must match a dashboard event: depends on dashboard/config and the event log, not on the data files"}
+  - {file: tools/deliverables.py, line: 395, message: "f'{w}: no deliverable.approve event with this id and time (an approval typed by hand does ", where: not_ported, why: "approval must match a dashboard event: depends on dashboard/config and the event log, not on the data files"}
+  - {file: tools/deliverables.py, line: 399, message: "f'{w}: {it['status']} needs test.open, at least one step and minutes'", where: not_ported, why: "test.open/evidence of a deliverable: the loader keeps few deliverable fields; not ported"}
+  - {file: tools/deliverables.py, line: 401, message: "f'{w}: {it['status']} needs evidence'", where: not_ported, why: "test.open/evidence of a deliverable: the loader keeps few deliverable fields; not ported"}
+  - {file: tools/deliverables.py, line: 646, message: "f'{os.path.relpath(f, ROOT)}: differs from deliverables.yml (run tools/deliverables.py ren", where: not_ported, why: "generated table equals deliverables.yml: a build check"}
+  - {file: tools/discussions.py, line: 388, message: "'%s step %d: a step that is not public carries words' % (d['id'], s['n'])", where: not_ported, why: "steps of a discussion (public words only, quote found in a public file): steps are not loaded"}
+  - {file: tools/discussions.py, line: 392, message: "'%s step %d: %s is not found in a public file' % (d['id'], s['n'], k)", where: not_ported, why: "steps of a discussion (public words only, quote found in a public file): steps are not loaded"}

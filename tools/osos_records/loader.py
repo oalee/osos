@@ -130,7 +130,7 @@ class Loader:
     # ------------------------------------------------------------------ site/decisions.md and site/explorations.md
     def read_decisions(self):
         f = "site/decisions.md"
-        out, scope, cur, cur_id, hist_on = {}, None, None, None, False
+        out, scope, cur, cur_id, hist_on, tech = {}, None, None, None, False, False
         text = open(self.path(f), encoding="utf-8").read()
         lines = text.splitlines()
         for n, line in enumerate(lines, 1):
@@ -138,6 +138,7 @@ class Loader:
                 h = line[3:].strip()
                 m = re.match(r"([a-z][a-z0-9-]*):", h)
                 scope = m.group(1) if m else ("osos" if h.startswith("OSOS") else scope)
+                tech = "engineering" in h.lower()
                 cur, hist_on = None, False
                 continue
             m = re.match(r"### ([QPID])-(\d+) · [^·]*· (.*?)\s*(?:\((\d{4}-\d{2}-\d{2})[^)]*\))?\s*$", line)
@@ -145,7 +146,7 @@ class Loader:
                 rid = "%s/%s-%s" % (scope, m.group(1), m.group(2))
                 st = m.group(3).strip()
                 cur = out[rid] = {"kind": KINDS_LETTER[m.group(1)], "scope": scope, "line": n, "status_text": st, "head_date": m.group(4),
-                                  "title": None, "body": [], "history": [], "audience": None}
+                                  "title": None, "body": [], "history": [], "audience": "technical" if tech else "general"}
                 cur_id, hist_on = rid, False
                 continue
             if cur is None:
@@ -240,6 +241,8 @@ class Loader:
                                   % (r.get("status"), d["status_text"]))
                     else:
                         top["status_note"] = d["status_text"][len(word):].strip(" ;,") or None
+                if (r.get("kind") != d["kind"] and not (r.get("kind") == "issue" and d["kind"] == "problem")) or r.get("audience") != d["audience"]:
+                    s.problem("kind-audience-differs", df, d["line"], full, "graph.yml says %s/%s, decisions.md says %s/%s" % (r.get("kind"), r.get("audience"), d["kind"], d["audience"]))
                 if d["title"] and d["title"] != r.get("title"):
                     s.problem("title-differs", df, d["line"], full, "graph.yml title %r, decisions.md title %r" % (r.get("title"), d["title"]))
             rec = self.add(full, r.get("kind"), r, gf, title=r.get("title"), status=r.get("status"), extra=ex,
@@ -469,7 +472,7 @@ class Loader:
             name = os.path.basename(path)[:-4]
             rid = "research/" + name
             self.add(rid, "topic", d, rel, title=d.get("title"),
-                     extra={"topic": d.get("topic"), "from_project": d.get("from_project"), "layman": d.get("layman"), "expert": d.get("expert"),
+                     extra={"topic": d.get("topic"), "from_project": d.get("from_project"), "layman": d.get("layman"), "expert": d.get("expert"), "topic_field_is_file_name": d.get("topic") == name,
                             "broader": ["topic/%s" % b for b in lst(d.get("broader"))], "claim_count": len(d.get("claims") or [])})
             for c in d.get("claims") or []:
                 self.add("claim/%s.%s" % (name, c.get("id")), "claim", c, rel, title=c.get("statement"), extra={"sources": c.get("sources")})

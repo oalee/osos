@@ -332,3 +332,11 @@ span.raw-i:has(.xref) { white-space: normal; }
 .more-row:disabled { opacity: .5; }
 .more-row.close { align-items: center; justify-content: center; border-color: transparent; color: var(--muted); }
 @media (max-width: 699px) { .overlay:has(.modal.more) { align-items: flex-end; } .modal.more { width: 100%; max-height: 80vh; border-radius: 16px 16px 0 0; border-bottom: 0; } }
+
+/* Persian (and any right-to-left) text: each block takes the direction of its own first strong letter, so a Persian paragraph sits on the right and an English one on the left */
+.page p, .page li, .page h1, .page h2, .page h3, .page h4, .page h5, .page h6, .page td, .page th, .page blockquote, .page figcaption { unicode-bidi: plaintext; text-align: start; }
+.page { font-family: Georgia, "Iowan Old Style", "Times New Roman", "Vazirmatn", "Noto Naskh Arabic", "Noto Sans Arabic", "DejaVu Sans", serif; }
+/* tables of a paper ({table} directive) */
+.tbl { margin: 18px 0; overflow-x: auto; } .tbl figcaption { font: 14px/1.5 system-ui, sans-serif; color: var(--muted); margin-bottom: 6px; text-align: left; unicode-bidi: normal; }
+.tbl table { border-collapse: collapse; font-size: .92em; } .tbl th, .tbl td { border: 1px solid var(--line); padding: 4px 8px; }
+.math-block { position: relative; } .math-block .eqno { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }

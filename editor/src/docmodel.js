@@ -33,7 +33,7 @@ function unescapeOne(s) {
 }
 
 const encAttr = (s) => encodeURIComponent(s);
-const INLINE = /(`+)[^`]*?\1(?!`)|\{[A-Za-z0-9:_.-]+\}(`+)[^`\n]+?\2(?!`)|\[\]\((?:<[^>\n]*>|[^)\s]*)\)|(?<![\\$])\$(?!\$)[^$\n]*[^$\s\\\n]\$(?!\d)|\[\^[^\]\s]+\]|\\\([^\n]*?\\\)/g;
+const INLINE = /(`+)[^`]*?\1(?!`)|\{[A-Za-z0-9:_.-]+\}(`+)[^`\n]+?\2(?!`)|\[\]\((?:<[^>\n]*>|[^)\s]*)\)|(?<![\\$])\$(?!\$)[^$\n]*[^$\s\\\n]\$(?!\d)|\[\^[^\]\s]+\]|\[-?@[A-Za-z0-9_][^\]\[\n]*\](?!\()|\\\([^\n]*?\\\)/g;
 
 /** Replace MyST directives, fences, display math and inline math/roles by placeholders. */
 export function protect(body) {
@@ -75,7 +75,7 @@ export function protect(body) {
     }
     if (/^\s*\$\$/.test(l)) {
       let j = i;
-      if (!/^\s*\$\$[\s\S]*\$\$\s*$/.test(l)) { j = i + 1; while (j < lines.length && !/\$\$/.test(lines[j])) j++; }
+      if (!/^\s*\$\$[\s\S]*\$\$\s*(?:\([^)\s]+\))?\s*$/.test(l)) { j = i + 1; while (j < lines.length && !/\$\$/.test(lines[j])) j++; }
       if (j < lines.length) { pushRaw(lines.slice(i, j + 1).join('\n')); i = j + 1; continue; }
     }
     // normal line: protect inline pieces

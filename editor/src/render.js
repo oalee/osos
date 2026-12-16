@@ -35,7 +35,8 @@ function citeOne(key, textual) {
 }
 export const refText = (e) => `${e.authors.join(', ')}${e.year ? ' (' + e.year + ')' : ''}. ${e.title}${e.venue ? '. ' + e.venue : ''}`;
 export function cite(raw) {
-  const m = raw.match(/^\{cite(?::([pt]))?\}`([^`]+)`$/);
+  const pd = /^\[-?@[A-Za-z0-9_][^\]\[\n]*\]$/.test(raw);   // Pandoc and MyST style: [@key], [@a; @b], [see @a, p. 3]
+  const m = pd ? [raw, 'p', [...raw.matchAll(/@([A-Za-z0-9_][\w:.-]*)/g)].map((x) => x[1].replace(/[.:-]+$/, '')).join(';')] : raw.match(/^\{cite(?::([pt]))?\}`([^`]+)`$/);
   if (!m) return null;
   const textual = m[1] === 't';
   const parts = m[2].split(/\s*[;,]\s*/).filter(Boolean).map((k) => citeOne(k, textual));
@@ -128,6 +129,10 @@ function renderDirective(d) {
     const cap = d.name === 'figure' && d.body ? `<figcaption>${renderMd(d.body)}</figcaption>` : '';
     return `<figure class="fig"><img src="${esc(assetUrl(d.arg))}" alt="${esc(alt)}"${w} onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'fig-missing',textContent:'Image not found: ${esc(d.arg)}'}))">${cap}</figure>`;
   }
+  if (d.name === 'table') {
+    const lab = d.opts.label && ctx.labels[d.opts.label];
+    return `<figure class="tbl"><figcaption>${lab ? `<b>${esc(lab.text)}.</b> ` : ''}${esc(d.arg)}</figcaption>${renderMd(d.body)}</figure>`;
+  }
   if (d.name === 'math') return `<div class="math-block">${math(d.body, true)}</div>`;
   if (d.name === 'code-block' || d.name === 'code' || d.name === 'sourcecode') return `<pre class="code"><code>${esc(d.body)}</code></pre>`;
   return `<div class="raw-b"><div class="raw-label">${esc(d.name)} (shown as written)</div><pre>${esc(d.body)}</pre></div>`;
@@ -147,7 +152,10 @@ export function renderRaw(kind, text) {
   }
   const t = text.trim();
   let m;
-  if ((m = t.match(/^\$\$([\s\S]*)\$\$$/))) return `<div class="math-block">${math(m[1].trim(), true)}</div>`;
+  if ((m = t.match(/^\$\$([\s\S]*)\$\$(?:\s*\(([^)\s]+)\))?$/))) {
+    const no = m[2] && ctx.labels[m[2]] && !/\\tag\b/.test(m[1]) ? `<span class="eqno">(${esc(ctx.labels[m[2]].plain)})</span>` : '';
+    return `<div class="math-block">${math(m[1].trim(), true)}${no}</div>`;
+  }
   if (t.startsWith('<!--')) return `<div class="html-comment" title="HTML comment, kept as written"></div>`;
   const d = parseDirective(t);
   if (d) return renderDirective(d);

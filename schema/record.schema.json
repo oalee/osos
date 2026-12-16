@@ -1,0 +1,620 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ososcience.duckdns.org/api/schema/record.schema.json",
+  "$comment": "AI draft, not reviewed by a person. Ticket A1 of docs/DESIGN-2026-12-16-DATA-AND-API.md. Starts from the schema of that design (section 2.3) and changes only what today's code says differently; each change is named in a $comment and in schema/rules.yml (section 'differences_from_design'). Status words come from the constants of tools/idea_map.py, tools/deliverables.py and the status_values of site/map/features.yml and stories.yml.",
+  "title": "OSOS record",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "scope",
+    "title",
+    "date",
+    "lang",
+    "provenance"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "kind": {
+      "enum": [
+        "question",
+        "problem",
+        "issue",
+        "idea",
+        "decision",
+        "exploration",
+        "project",
+        "proposal",
+        "topic",
+        "work",
+        "claim",
+        "bug",
+        "case-study",
+        "goal",
+        "way",
+        "principle",
+        "area",
+        "infrastructure",
+        "place",
+        "feature",
+        "story",
+        "flow",
+        "request",
+        "role",
+        "person",
+        "persona",
+        "deliverable",
+        "video",
+        "discussion",
+        "comment"
+      ],
+      "$comment": "The design's 29 kinds plus 'role' (7 roles in features.yml, no kind in the design). 'comment' has no data yet."
+    },
+    "scope": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+      "$comment": "Equals the part of the id before the slash (rules.yml scope_is_id_prefix). For a record it is a project slug (idea_map.py); for the other kinds it is the reserved word of the kind (topic, work, claim, ...) or a table name (feature, story ...)."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "sentence": {
+      "type": "string",
+      "maxLength": 140,
+      "$comment": "Code: the 140 limit is checked only for the idea bank (tools/ideas.py MAX_SENTENCE). The design applies it to every kind; here too, so principles and areas that carry a longer sentence show up as disagreements."
+    },
+    "text": {
+      "type": "string",
+      "description": "Markdown; in the file it is the body, not a field"
+    },
+    "status": {
+      "type": "string"
+    },
+    "status_note": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "audience": {
+      "enum": [
+        "general",
+        "feature",
+        "technical"
+      ],
+      "$comment": "tools/idea_map.py AUDIENCES. In the design's schema but not listed there; the code needs it (technical records are hidden, implements depends on it)."
+    },
+    "area": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+      "$comment": "The design lists the five areas as an enum. The code does not name an area: site/map/areas.yml is data and tools/ideas.py reads it (docs say 'no area is named in code'). So here it is a slug, and rules.yml refs checks that area/<slug> exists."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]{1,40}$"
+      },
+      "uniqueItems": true
+    },
+    "visibility": {
+      "enum": [
+        "public",
+        "unlisted"
+      ],
+      "default": "public",
+      "$comment": "'unlisted' = the ids in site/map/ideas.yml hidden."
+    },
+    "date": {
+      "$ref": "#/$defs/day",
+      "description": "when it was first recorded here"
+    },
+    "lang": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}$",
+      "description": "language the text was written in"
+    },
+    "translations": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z]{2,3}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "state": {
+            "enum": [
+              "machine",
+              "checked",
+              "stale"
+            ]
+          },
+          "by": {
+            "type": "string"
+          },
+          "on": {
+            "$ref": "#/$defs/day"
+          },
+          "of": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "people": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "who",
+          "role"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "who": {
+            "$ref": "#/$defs/id"
+          },
+          "on": {
+            "$ref": "#/$defs/day"
+          },
+          "note": {
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "first-proposed",
+              "first-recorded",
+              "keeps",
+              "contributed",
+              "checked"
+            ]
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "by"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "enum": [
+            "person",
+            "ai"
+          ]
+        },
+        "model": {
+          "type": "string"
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "checked_by": {
+          "$ref": "#/$defs/id"
+        },
+        "checked_on": {
+          "$ref": "#/$defs/day"
+        }
+      },
+      "if": {
+        "properties": {
+          "by": {
+            "const": "ai"
+          }
+        },
+        "required": [
+          "by"
+        ]
+      },
+      "then": {
+        "required": [
+          "model"
+        ]
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/link"
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "on",
+          "event"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "on": {
+            "$ref": "#/$defs/day"
+          },
+          "event": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "extra": {
+      "type": "object",
+      "description": "fields only one kind has (doi, year, measure, cost ...); the required ones per kind are in rules.yml field_rules"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "question",
+              "issue",
+              "idea",
+              "decision"
+            ]
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "enum": [
+              "open",
+              "answered",
+              "proposed",
+              "accepted",
+              "planned",
+              "resolved",
+              "drafted",
+              "contested",
+              "duplicate",
+              "moved",
+              "retired",
+              "superseded"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "$comment": "tools/idea_map.py RECORD_STATUS (ten words, used for all four record kinds and for Q and A questions) plus HISTORY_STATUS (retired, superseded: only in decisions.md). Per-kind tighter lists proposed by the design (section 2.3) are in rules.yml under status_design_lists; they do not bind yet (design X10)."
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "problem"
+          },
+          "scope": {
+            "not": {
+              "const": "problems"
+            }
+          }
+        },
+        "required": [
+          "kind",
+          "scope"
+        ]
+      },
+      "then": {
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "open",
+              "answered",
+              "proposed",
+              "accepted",
+              "planned",
+              "resolved",
+              "drafted",
+              "contested",
+              "duplicate",
+              "moved",
+              "retired",
+              "superseded"
+            ]
+          }
+        }
+      },
+      "$comment": "A problem record (scope osos, ...) needs a status. A problem page (scope problems, site/problems/*.yml) has a stage instead (extra.stage, rules.yml field_rules), and no status."
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "problem"
+          },
+          "scope": {
+            "const": "problems"
+          }
+        },
+        "required": [
+          "kind",
+          "scope"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "enum": [
+              "open",
+              "answered",
+              "proposed",
+              "accepted",
+              "planned",
+              "resolved",
+              "drafted",
+              "contested",
+              "duplicate",
+              "moved",
+              "retired",
+              "superseded"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "project",
+              "proposal"
+            ]
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "enum": [
+              "idea",
+              "proposal",
+              "active",
+              "paused",
+              "done"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "$comment": "tools/idea_map.py PROJECT_STATUS (also used for proposals)."
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "way"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "enum": [
+              "untested",
+              "testing",
+              "supported",
+              "not-supported"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "$comment": "tools/idea_map.py WAY_STATUS. A goal has no status in the code (build_model shows 'not-measured')."
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "exploration"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "enum": [
+              "in-progress",
+              "kept",
+              "changed",
+              "dropped"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "$comment": "tools/idea_map.py OUTCOMES: the status of an exploration is its outcome."
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "feature",
+              "story",
+              "infrastructure"
+            ]
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "enum": [
+              "built",
+              "partial",
+              "planned",
+              "idea"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "$comment": "site/map/features.yml and stories.yml status_values: four words, 'idea' included (the design's list has three)."
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "request"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "enum": [
+              "done",
+              "partial",
+              "not_done",
+              "misread",
+              "superseded"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "$comment": "site/map/requirements-author.yml met_values."
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "deliverable"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "enum": [
+              "planned",
+              "building",
+              "ready",
+              "approved",
+              "sent_back"
+            ]
+          }
+        }
+      },
+      "$comment": "tools/deliverables.py STATUSES."
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}/[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$",
+      "$comment": "The design's pattern plus ':' in the local part, because work keys may contain it (idea_map.py: [A-Za-z][A-Za-z0-9_:-]*)."
+    },
+    "day": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?)?$",
+      "$comment": "The design allows seconds only; graph.yml explorations also carry YYYY-MM-DDTHH:MM (idea_map.py accepts both)."
+    },
+    "link": {
+      "type": "object",
+      "required": [
+        "type",
+        "to"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "depends-on",
+            "supports",
+            "part-of",
+            "addresses",
+            "answers",
+            "supersedes",
+            "relates-to",
+            "broader",
+            "about",
+            "cites",
+            "affects",
+            "contradicts",
+            "case-of",
+            "implements",
+            "tested",
+            "led-to",
+            "asks-about",
+            "duplicate-of",
+            "became",
+            "discusses",
+            "serves"
+          ],
+          "$comment": "tools/idea_map.py LINK_TYPES, 21 words, same order."
+        },
+        "to": {
+          "$ref": "#/$defs/id"
+        },
+        "on": {
+          "$ref": "#/$defs/day"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "by": {
+          "enum": [
+            "person",
+            "ai"
+          ]
+        },
+        "checked_by": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    }
+  }
+}

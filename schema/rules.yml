@@ -1,0 +1,340 @@
+# Rules that one record's schema cannot say: the link table, references between kinds, fields each kind needs, required links, coverage.
+# Ticket A1 of docs/DESIGN-2026-12-16-DATA-AND-API.md. AI draft, not reviewed by a person.
+# Read by tools/osos_records/rules.py (the checker of `python3 tools/records.py check`). Nothing else reads it yet (ticket A3 would move the old tools onto it).
+#
+# Every word below comes from the code as it is today (file named in `source`). Where the code disagrees with itself the line starts with
+# DISAGREES and both sides are named; nothing was chosen silently. The per-message list of every old rule and where it went is
+# schema/rules-ledger.yml.
+version: 1
+
+# ------------------------------------------------------------------------------------------------------------------------------
+# Where the code disagrees with itself or with the design (found while writing this file)
+# ------------------------------------------------------------------------------------------------------------------------------
+disagreements_in_code:
+  - id: status-words-in-seven-places
+    text: >
+      Status words live in tools/idea_map.py (RECORD_STATUS 10, PROJECT_STATUS 5, WAY_STATUS 4, OUTCOMES 4, ANSWER_STATUS 5, COUNTER_STATUS 3),
+      tools/deliverables.py (STATUSES 5), site/map/features.yml and stories.yml (status_values: built partial planned idea),
+      site/map/requirements-author.yml (met_values 5), site/map/ideas.yml (states: 6 words for the page), site/map/views.yml (stages: 30 words in
+      13 stages) and in the free text of a decisions.md heading. The schema takes the first six; the rest is listed here, not merged.
+  - id: record-status-header-vs-constant
+    text: >
+      site/map/graph.yml header says "Record statuses: open, answered, proposed, accepted, planned, resolved" (six words). tools/idea_map.py
+      RECORD_STATUS has ten (adds drafted, contested, duplicate, moved, for Q and A questions). The code (ten) is used.
+  - id: heading-words
+    text: >
+      decisions.md headings carry words that graph.yml writes differently: "accepted for the next build; not yet implemented" (13 records, graph.yml:
+      planned), "explored" (11, graph.yml: proposed), "built" (8, graph.yml: resolved), "proposed; queued with a cost analysis" (1, discussions only).
+      tools/idea_map.py compares only the retired/superseded prefix, so it never notices. tools/ideas.py reads the first word of the heading as the
+      stage ("explored" and "built" are in views.yml stages). The loader reports each as status-differs; heading_status_map below records the pairs.
+  - id: serves-message-vs-condition
+    text: >
+      tools/idea_map.py check(): the condition for `serves` allows (way -> goal) or (project, proposal, exploration, idea, decision -> way or goal).
+      Its message says "from a way to a goal, or from a project, proposal, exploration or idea to a way": no decision, and no goal as target.
+      The condition is used here. tools/ideas.py also makes `serves` links from decisions and features to a principle; idea_map would reject them
+      (see derived_links).
+  - id: solution-kinds-unused
+    text: >
+      tools/idea_map.py defines SOLUTION_KINDS = (idea, decision, project, proposal, topic, case-study) and the file header says `addresses` goes from a
+      solution to a problem; the check only refuses work and claim as the start. The check is used (from_not: work, claim).
+  - id: part-of-and-led-to-for-ideas
+    text: >
+      tools/idea_map.py allows part-of only from a project or proposal and led-to only from an exploration. site/map/ideas.yml (infrastructures,
+      came_from) holds idea -> infrastructure part-of links and idea -> idea led-to links "because tools/idea_map.py allows part-of and led-to only for
+      other kinds" (ideas.yml header); tools/ideas.py makes and requires them (every bank idea needs part-of an infrastructure). One of the two
+      has to change; the loader reports these links as link-table disagreements, sub-type ideas.yml.
+  - id: supports-start
+    text: >
+      graph.yml header says supports "also runs from a claim to what it backs"; the check allows (project or claim) as start with any end. Used as coded.
+  - id: link-words-views-yml
+    text: >
+      site/map/views.yml words 22 link types; 10 are not in idea_map.py LINK_TYPES (listed under derived_links). The design (1.2) keeps them derived.
+  - id: lengths
+    text: >
+      The sentence limit of 140 characters is checked in tools/ideas.py for the idea bank only; the design's schema applies it to every kind with a
+      `sentence`. Principles and areas have a `sentence` field (what the principle wants); the loader maps it, so those longer than 140 show up.
+  - id: areas
+    text: >
+      The design's schema lists the five areas as an enum. tools/ideas.py reads them from site/map/areas.yml and the header of that file says no area
+      is named in code. The schema takes a slug and refs checks it against area/<slug>.
+  - id: kind-role
+    text: >
+      The design's table counts 7 roles and its schema has no kind `role`. Added (site/map/features.yml roles).
+  - id: story-flow-video-have-no-title
+    text: >
+      The design requires a title on every record. Stories (as/want/so_that), videos (topic and level) and requests (`requirement`) have no title field
+      in their files; check_views_data.py requires none. Requests use `requirement` as title; stories and videos get none, so the schema reports them.
+  - id: problem-two-meanings
+    text: >
+      Kind `problem` is two things: a record P-nnn in decisions.md (status from the ten words) and a problem page site/problems/<id>.yml (stage:
+      raised, reactions, synthesis, answer; no status; tools/problems.py). The loader gives pages the scope `problems`.
+  - id: records-and-ids-of-others
+    text: >
+      Ids are bare slugs for projects in every file (the design wants project/<slug>), `case/<id>` for kind case-study, `work/<key lower-cased>`, and
+      three more id shapes the design does not mention: research topics (research/<topic>, kind topic), research claims (claim/<topic>.<id>), deliverables
+      (deliverable/<project>.<id>, files write <project>/<id>).
+  - id: date-lang-provenance
+    text: >
+      The design requires date, lang and provenance. Almost no file says them (decisions.md has dated status lines, Q and A questions have `asked` and
+      `fa`, goals and problem pages have made_by). The loader fills only what a file says. The check counts the missing ones (not a disagreement).
+
+# ------------------------------------------------------------------------------------------------------------------------------
+# Kinds
+# ------------------------------------------------------------------------------------------------------------------------------
+kind_groups:
+  record: [question, problem, issue, idea, decision]
+  node_kinds_of_idea_map: [project, proposal, topic, bug, claim, case-study, work, question, problem, issue, idea, decision, exploration, answer, discussion, goal, way]
+  # tools/idea_map.py NODE_KINDS (17). Not in it, but in data and in the design: principle, area, infrastructure, place, feature, story, flow, role,
+  # request, person, persona, deliverable, video (tools/ideas.py reads them as generic lists of site/map/*.yml, so they have kinds but no link rules).
+  # `answer` is in NODE_KINDS and has no records (answers live inside a Q and A file).
+
+# the reserved id prefixes that are not project slugs (tools/idea_map.py RESERVED) and the prefix each kind uses (PREFIX)
+id_prefix:
+  goal: goal
+  way: way
+  topic: topic
+  work: work
+  proposal: proposal
+  bug: bug
+  claim: claim
+  case-study: case
+  project: project
+reserved_slugs: [goal, way, topic, work, proposal, bug, claim, case, api, explore]
+
+# ------------------------------------------------------------------------------------------------------------------------------
+# Status
+# ------------------------------------------------------------------------------------------------------------------------------
+# The words that bind are in record.schema.json (allOf). Not in the schema, because a schema cannot say them:
+heading_status_map:               # decisions.md heading text -> graph.yml word, as found on 2026-12-16 (the loader reports each pair)
+  "accepted for the next build; not yet implemented": planned
+  "explored": proposed
+  "built": resolved
+page_states_ideas_yml:            # site/map/ideas.yml states: the word shown on the page; a record status without an entry shows no word
+  proposed: Proposed
+  accepted: Decided
+  planned: Decided
+  open: Open
+  answered: Answered
+  resolved: Done
+# DISAGREES: the status words drafted, contested, duplicate, moved are in RECORD_STATUS and have no page word in ideas.yml states.
+qa_answer_status: [ai-draft, checked, accepted, contested, superseded]     # tools/idea_map.py ANSWER_STATUS; inside a Q and A file, not a record
+qa_counter_status: [open, addressed, accepted]                              # COUNTER_STATUS
+problem_stages: [raised, reactions, synthesis, answer]                      # tools/problems.py STAGES (field extra.stage of a problem page)
+problem_outcomes: [Adopt, Partly adopt, Set aside, Reject]                  # tools/problems.py OUTCOMES, exactly this list
+# The design (2.3, X10) proposes tighter lists per kind. They do not bind. The check counts how many records today would fail them.
+status_design_lists:
+  question: [open, drafted, answered, contested, duplicate, moved, retired, superseded]
+  problem: [open, resolved, retired, superseded]
+  issue: [open, resolved, retired, superseded]
+  idea: [proposed, accepted, planned, resolved, retired, superseded]
+  decision: [proposed, accepted, planned, retired, superseded]
+  project: [idea, proposal, active, paused, done]
+  proposal: [idea, proposal, active, paused, done]
+  way: [untested, testing, supported, not-supported]
+  exploration: [in-progress, kept, changed, dropped]
+  feature: [built, partial, planned]
+  story: [built, partial, planned]
+
+# ------------------------------------------------------------------------------------------------------------------------------
+# Link table (tools/idea_map.py LINK_TYPES, INVERSE, OUTWORD and the loop at the end of check())
+# ------------------------------------------------------------------------------------------------------------------------------
+# from / to: kinds allowed at that end ("any": no rule in the code). from_not: kinds refused at the start. pairs: alternatives, one must match.
+# rows_forbidden: the word may not be written as a row of graph.yml `links:`; it has its own field (code message).
+# audience_from: the start must be a record of that audience, or one of the kinds in `or_kinds` (implements only).
+link_types:
+  depends-on:    {from: any, to: any, inverse: "needed by", phrase: "depends on"}
+  supports:      {from: [project, claim], to: any, inverse: "supported by", phrase: "supports", note: "code message: runs between projects, or from a claim; the end is not checked"}
+  part-of:       {from: [project, proposal], to: any, inverse: "contains", phrase: "is part of", note: "a project writes it as nested_in and a row of project_links; a proposal as its part_of field (rows_forbidden for a proposal)"}
+  addresses:     {from_not: [work, claim], to: [problem, issue, question, idea, bug], inverse: "addressed by", phrase: "addresses"}
+  answers:       {from: any, to: any, inverse: "answered by", phrase: "answers"}
+  supersedes:    {from: any, to: any, inverse: "superseded by", phrase: "supersedes"}
+  relates-to:    {from: any, to: any, inverse: "related to", phrase: "relates to"}
+  broader:       {from: [topic], to: [topic], rows_forbidden: true, inverse: "narrower", phrase: "is part of the broader topic", note: "the code forbids the row; the check of the end kinds is by the field rules (at most 2, no cycle)"}
+  about:         {from_not: [topic], to: [topic], inverse: "topic of", phrase: "is about"}
+  cites:         {from: [project, proposal, work, bug, claim, case-study], to: [work], inverse: "cited by", phrase: "cites"}
+  affects:       {from: [bug], to: [topic, claim], inverse: "affected by", phrase: "affects"}
+  contradicts:   {from: [claim], to: [claim, idea, bug, topic], inverse: "contradicted by", phrase: "contradicts"}
+  case-of:       {from: [case-study], to: [topic], inverse: "has case study", phrase: "is a case of"}
+  implements:    {audience_from: technical, or_kinds: [proposal], to: [idea, decision, proposal], inverse: "implemented by", phrase: "implements"}
+  tested:        {from: [exploration], to: [question, problem, issue, idea, decision, project, proposal], inverse: "tried out by", phrase: "tried out"}
+  led-to:        {from: [exploration], to: [decision], inverse: "came out of", phrase: "led to"}
+  asks-about:    {from: [question], to: any, inverse: "asked about by", phrase: "asks about"}
+  duplicate-of:  {from: [question], to: [question], inverse: "asked again as", phrase: "is a duplicate of"}
+  became:        {from: [question], to: [question, proposal, project, idea, discussion], inverse: "came from", phrase: "became"}
+  discusses:     {from: [discussion], to: [question, problem, idea, bug, claim, proposal], inverse: "discussed in", phrase: "discusses"}
+  serves:
+    pairs:
+      - {from: [way], to: [goal]}
+      - {from: [project, proposal, exploration, idea, decision], to: [way, goal]}
+    inverse: "served by"
+    phrase: "serves"
+    note: "see disagreements_in_code: serves-message-vs-condition"
+# link rows written in these files are held to the table; the other origins are reported as their own sub-type (the code of idea_map.py never saw them)
+link_rows_origins: ["graph.yml project_links", "graph.yml links"]
+# Words only site/map/views.yml knows (tools/ideas.py derives them from fields); they are views, not stored links (design 1.2). Not checked.
+derived_links: [meets, for, delivers, steps, by, works-on, in-area, prerequisite, branch, from-project]
+
+# ------------------------------------------------------------------------------------------------------------------------------
+# References: a field that holds record ids (the loader writes them as full ids). `to` lists the kinds allowed.
+# ------------------------------------------------------------------------------------------------------------------------------
+refs:
+  - {kind: project,        field: extra.nested_in,        to: [project],  source: "idea_map.py check(): nested_in is a project"}
+  - {kind: project,        field: extra.topics,           to: [topic],    source: "none: projects list topics, no tool checks them"}
+  - {kind: topic,          field: extra.broader,          to: [topic],    source: "idea_map.py check(): broader is a topic; check_views_data.py research_index()"}
+  - {kind: proposal,       field: extra.part_of,          to: [project, proposal], source: "idea_map.py check()"}
+  - {kind: bug,            field: extra.affects,          to: [topic, claim], source: "idea_map.py check()"}
+  - {kind: case-study,     field: extra.case_of,          to: [topic],    source: "idea_map.py check()"}
+  - {kind: claim,          field: extra.case_of,          to: [topic],    source: "idea_map.py check()"}
+  - {kind: infrastructure, field: extra.schools,          to: [topic],    source: "check_views_data.py run()"}
+  - {kind: infrastructure, field: extra.research,         to: [topic, claim], source: "check_views_data.py research_refs()"}
+  - {kind: role,           field: extra.personas,         to: [persona],  source: "check_views_data.py run()"}
+  - {kind: feature,        field: extra.infrastructures,  to: [infrastructure], source: "check_views_data.py run()"}
+  - {kind: feature,        field: extra.roles,            to: [role],     source: "check_views_data.py run()"}
+  - {kind: feature,        field: extra.personas,         to: [persona],  source: "check_views_data.py run()"}
+  - {kind: feature,        field: extra.motivated_by,     to: [question, problem, issue, idea, decision], source: "check_views_data.py run()"}
+  - {kind: feature,        field: extra.deliverables,     to: [deliverable], source: "check_views_data.py run()"}
+  - {kind: feature,        field: extra.research,         to: [topic, claim], source: "check_views_data.py research_refs()"}
+  - {kind: story,          field: extra.as,               to: [role],     source: "check_views_data.py run()"}
+  - {kind: story,          field: extra.persona,          to: [persona],  source: "check_views_data.py run()"}
+  - {kind: story,          field: extra.features,         to: [feature],  source: "check_views_data.py run()"}
+  - {kind: story,          field: extra.research,         to: [topic, claim], source: "check_views_data.py research_refs()"}
+  - {kind: flow,           field: extra.persona,          to: [persona],  source: "check_views_data.py run()"}
+  - {kind: flow,           field: extra.infrastructures,  to: [infrastructure], source: "check_views_data.py run()"}
+  - {kind: flow,           field: extra.step_features,    to: [feature],  source: "check_views_data.py run(): steps[].features"}
+  - {kind: request,        field: extra.features,         to: [feature],  source: "requirements-author.yml header: features are ids in features.yml"}
+  - {kind: request,        field: extra.records,          to: [question, problem, issue, idea, decision], source: "requirements-author.yml header"}
+  - {kind: person,         field: extra.projects,         to: [project],  source: "none"}
+  - {kind: person,         field: extra.vision,           to: [goal],     source: "tools/ideas.py: vision is not a goal in the graph"}
+  - {kind: person,         field: extra.lead,             to: [question, problem, issue, idea, decision], source: "tools/ideas.py: lead is not a record in the graph"}
+  - {kind: place,          field: extra.record_refs,      to: [question, problem, issue, idea, decision], source: "tools/ideas.py: decides.rule / decides.change are records"}
+  - {kind: place,          field: extra.person_refs,      to: [person],   source: "site/map/places.yml header"}
+  - {kind: area,           field: extra.topics,           to: [topic],    source: "tools/ideas.py: area topic is not in the graph"}
+  - {kind: any,            field: area,                   to: [area],     source: "tools/ideas.py: area is not in site/map/areas.yml"}
+  - {kind: problem,        field: extra.case,             to: [project],  source: "tools/problems.py check(): unknown case project"}
+  - {kind: problem,        field: extra.bug,              to: [bug],      source: "tools/problems.py check()"}
+  - {kind: deliverable,    field: extra.project,          to: [project],  source: "none"}
+  - {kind: video,          field: extra.project,          to: [project],  source: "tools/video_pages.py"}
+  - {kind: video,          field: extra.records,          to: [question, problem, issue, idea, decision], source: "tools/video_pages.py"}
+
+# ------------------------------------------------------------------------------------------------------------------------------
+# Fields a kind needs (the schema keeps `extra` open). Tests: required, any_of, min_len, max_len, max_items, min_items, pattern, enum, one_line,
+# ends_with, https, int, bool, equals, items_pattern. `when` limits a rule to records with that status/scope/file; `path` may start with extra.
+# ------------------------------------------------------------------------------------------------------------------------------
+field_rules:
+  # --- topics, works (tools/idea_map.py check())
+  - {id: topic-definition, kind: topic, path: extra.definition, required: true, one_line: true, max_len: 260, ends_with: ".", when: {file: "site/map/graph.yml"}, source: "idea_map.py: needs a one-line plain definition (one sentence, at most 260 characters, ending with a full stop)"}
+  - {id: topic-level, kind: topic, path: extra.level, enum: [1, 2, 3], required: true, when: {file: "site/map/graph.yml"}, source: "idea_map.py: level must be 1 discipline, 2 field, 3 concept"}
+  - {id: topic-url, kind: topic, path: extra.url, https: true, source: "idea_map.py: url must be https"}
+  - {id: topic-broader-max, kind: topic, path: extra.broader, max_items: 2, when: {file: "site/map/graph.yml"}, source: "idea_map.py: at most two broader topics"}
+  - {id: work-key, kind: work, path: extra.key, required: true, pattern: "^[A-Za-z][A-Za-z0-9_:-]*$", source: "idea_map.py: work key is a BibTeX-style key"}
+  - {id: work-authors, kind: work, path: extra.authors, required: true, source: "idea_map.py"}
+  - {id: work-year, kind: work, path: extra.year, required: true, int: true, source: "idea_map.py: year must be a number"}
+  - {id: work-source, kind: work, any_of: [extra.doi, extra.url], source: "idea_map.py: needs a doi or a url"}
+  - {id: work-doi, kind: work, path: extra.doi, pattern: "^10\\.\\d{4,9}/\\S+$", source: "idea_map.py: doi looks wrong"}
+  - {id: work-url, kind: work, path: extra.url, https: true, source: "idea_map.py: url must be https"}
+  # --- claim, bug, case study (graph.yml ones; research claims have their own rules)
+  - {id: claim-statement, kind: claim, path: extra.statement, required: true, when: {file: "site/map/graph.yml"}, source: "idea_map.py"}
+  - {id: claim-source, kind: claim, any_of: [extra.source, extra.source_url], when: {file: "site/map/graph.yml"}, source: "idea_map.py: a claim needs a source (a work key) or a source_url"}
+  - {id: claim-source-url, kind: claim, path: extra.source_url, https: true, source: "idea_map.py"}
+  - {id: claim-level, kind: claim, path: extra.level, enum: [1, 2, 3, 4], source: "idea_map.py: bad level"}
+  - {id: bug-statement, kind: bug, path: extra.statement, required: true, source: "idea_map.py"}
+  - {id: bug-evidence, kind: bug, any_of: [extra.evidence, extra.source_url], source: "idea_map.py: a bug needs evidence (work keys) or a source_url"}
+  - {id: bug-affects, kind: bug, path: extra.affects, required: true, source: "idea_map.py: say what it affects"}
+  - {id: case-summary, kind: case-study, path: extra.summary, required: true, source: "idea_map.py"}
+  - {id: case-case-of, kind: case-study, path: extra.case_of, required: true, source: "idea_map.py: needs case_of topics"}
+  # --- goals and ways
+  - {id: goal-measure, kind: goal, path: extra.measure, required: true, source: "idea_map.py: needs a title and a measure"}
+  - {id: way-measure, kind: way, path: extra.measure, required: true, source: "idea_map.py: a way without a measure is not a way"}
+  - {id: way-hypothesis, kind: way, path: extra.hypothesis, required: true, source: "idea_map.py"}
+  - {id: way-supported-evidence, kind: way, path: extra.evidence, required: true, when: {status: supported}, source: "idea_map.py: supported needs evidence"}
+  # --- proposals, projects, explorations
+  - {id: proposal-page-or-summary, kind: proposal, any_of: [extra.page, extra.summary], source: "idea_map.py: needs a page or a summary"}
+  - {id: proposal-cost, kind: proposal, path: extra.cost, required: true, source: "idea_map.py: needs a cost estimate or 'not estimated'"}
+  - {id: project-repo, kind: project, path: extra.repo, required: true, source: "ideas.py project_repo_problems(): every project has a repo"}
+  - {id: project-family, kind: project, path: extra.family, enum: [research, platform], source: "check_views_data.py projects_view()"}
+  - {id: exploration-started, kind: exploration, path: extra.started, required: true, source: "idea_map.py: needs a started date"}
+  - {id: exploration-id, kind: exploration, path: id, pattern: "^[a-z0-9-]+/E-\\d+$", source: "idea_map.py: id must be E-<n>"}
+  - {id: exploration-started-date, kind: exploration, path: extra.started, pattern: "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?)?$", source: "idea_map.py: not a date"}
+  - {id: exploration-decided-date, kind: exploration, path: extra.decided, pattern: "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?)?$", source: "idea_map.py: not a date"}
+  - {id: exploration-commits, kind: exploration, path: extra.commits, items_pattern: "^(?:[a-z][a-z0-9-]*:)?[0-9a-f]{7,40}$", source: "idea_map.py: commit is a short sha, optionally repo:sha"}
+  - {id: exploration-in-progress, kind: exploration, path: extra.decided, equals: null, when: {status: in-progress}, source: "idea_map.py: in progress but has a decided date"}
+  # --- research topics and their claims (tools/check_views_data.py research_index())
+  - {id: research-layman, kind: topic, path: extra.layman, required: true, when: {id_prefix: "research/"}, source: "check_views_data.py: a topic has two versions, layman and expert, and claims"}
+  - {id: research-expert, kind: topic, path: extra.expert, required: true, when: {id_prefix: "research/"}, source: "check_views_data.py"}
+  - {id: research-from-project, kind: topic, path: extra.from_project, required: true, when: {id_prefix: "research/"}, source: "check_views_data.py"}
+  - {id: research-topic-is-file-name, kind: topic, path: extra.topic_field_is_file_name, equals: true, when: {id_prefix: "research/"}, source: "check_views_data.py: topic is not the file name"}
+  - {id: research-claim-sources, kind: claim, path: extra.sources, min_items: 1, when: {file_prefix: "site/projects/osos/research/"}, source: "check_views_data.py: no source"}
+  # --- tables of site/map (tools/check_views_data.py run())
+  - {id: infra-purpose, kind: infrastructure, path: extra.purpose, required: true, source: "check_views_data.py"}
+  - {id: infra-schools, kind: infrastructure, path: extra.schools, required: true, items_pattern: "-school$", source: "check_views_data.py: schools: x is not a school of open science"}
+  - {id: infra-status-note, kind: infrastructure, path: status_note, required: true, source: "check_views_data.py"}
+  - {id: infra-research, kind: infrastructure, path: extra.research, required: true, source: "check_views_data.py: no research topic"}
+  - {id: feature-group, kind: feature, path: extra.group, required: true, source: "check_views_data.py"}
+  - {id: feature-source, kind: feature, path: extra.source, enum: [features-md, research, author], required: true, source: "check_views_data.py"}
+  - {id: feature-infra, kind: feature, path: extra.infrastructures, min_items: 1, source: "check_views_data.py: no infrastructure"}
+  - {id: feature-roles, kind: feature, path: extra.roles, min_items: 1, source: "check_views_data.py: no role"}
+  - {id: feature-partial-note, kind: feature, path: extra.note, required: true, when: {status: partial}, source: "check_views_data.py: partial without a note that names the missing part"}
+  - {id: feature-built-where, kind: feature, path: extra.where, min_items: 1, when: {status: built}, source: "check_views_data.py: built without where"}
+  - {id: feature-partial-where, kind: feature, path: extra.where, min_items: 1, when: {status: partial}, source: "check_views_data.py: partial without where"}
+  - {id: feature-id, kind: feature, path: id, pattern: "^feature/F-\\d{3}$", source: "check_views_data.py: id matches F-\\d{3}"}
+  - {id: story-id, kind: story, path: id, pattern: "^story/U-\\d{3}$", source: "check_views_data.py"}
+  - {id: flow-id, kind: flow, path: id, pattern: "^flow/FL-\\d{3}$", source: "check_views_data.py"}
+  - {id: story-as, kind: story, path: extra.as, required: true, source: "check_views_data.py"}
+  - {id: story-want, kind: story, path: extra.want, required: true, source: "check_views_data.py"}
+  - {id: story-so-that, kind: story, path: extra.so_that, required: true, source: "check_views_data.py"}
+  - {id: story-acceptance, kind: story, path: extra.acceptance, required: true, source: "check_views_data.py"}
+  - {id: story-features, kind: story, path: extra.features, min_items: 1, source: "check_views_data.py"}
+  - {id: flow-infra, kind: flow, path: extra.infrastructures, min_items: 1, source: "check_views_data.py"}
+  - {id: flow-steps, kind: flow, path: extra.steps, min_items: 1, source: "check_views_data.py"}
+  - {id: place-rule, kind: place, path: extra.decides.rule, required: true, source: "tools/ideas.py: place decides.rule is missing"}
+  # --- problem pages (tools/problems.py check())
+  - {id: page-title, kind: problem, path: title, min_len: 5, when: {scope: problems}, source: "problems.py: missing text: title"}
+  - {id: page-plain, kind: problem, path: extra.plain, min_len: 5, when: {scope: problems}, source: "problems.py"}
+  - {id: page-made-by, kind: problem, path: provenance, required: true, when: {scope: problems}, source: "problems.py: made_by"}
+  - {id: page-reviewed, kind: problem, path: extra.human_reviewed, bool: true, required: true, when: {scope: problems}, source: "problems.py: human_reviewed must be true or false"}
+  - {id: page-stage, kind: problem, path: extra.stage, enum: [raised, reactions, synthesis, answer], required: true, when: {scope: problems}, source: "problems.py STAGES"}
+  - {id: page-outcomes, kind: problem, path: extra.outcomes, equals: [Adopt, Partly adopt, Set aside, Reject], when: {scope: problems}, source: "problems.py OUTCOMES: exactly these four"}
+  - {id: page-owner, kind: problem, path: extra.owner.role, required: true, when: {scope: problems}, source: "problems.py: owner needs role and named"}
+  - {id: page-answer-by, kind: problem, path: extra.answer_by, pattern: "^(not set yet|\\d{4}-\\d{2}-\\d{2})$", when: {scope: problems}, source: "problems.py: not set yet, or an ISO date"}
+  - {id: page-facts, kind: problem, path: extra.facts, min_items: 1, when: {scope: problems}, source: "problems.py"}
+  # --- Q and A questions (tools/idea_map.py check_qa())
+  - {id: qa-type, kind: question, path: extra.qtype, enum: [fact, explanation, how-we-chose, values, research, error], required: true, when: {scope: qa}, source: "idea_map.py QUESTION_TYPES"}
+  - {id: qa-title-question, kind: question, path: title, ends_with: "?", when: {scope: qa}, source: "idea_map.py: the title must be a question ending with ?"}
+  - {id: qa-asked-by, kind: question, path: extra.asked_by, required: true, when: {scope: qa}, source: "idea_map.py"}
+  - {id: qa-answers, kind: question, path: extra.answers, min_items: 1, when: {scope: qa}, source: "idea_map.py: an answer needs claims (answers are inside the file)"}
+
+# ------------------------------------------------------------------------------------------------------------------------------
+# Required links and cross-record rules (names of the checks in tools/osos_records/rules.py)
+# ------------------------------------------------------------------------------------------------------------------------------
+checks:
+  - {id: scope-is-id-prefix, source: "design 2.1", text: "scope equals the part of the id before the slash"}
+  - {id: record-scope-is-project, source: "idea_map.py check()", text: "the scope of a Q, P, I, D record and of an exploration is a project slug"}
+  - {id: record-id-matches-kind, source: "idea_map.py check()", text: "Q-n is a question, P-n a problem or an issue, I-n an idea, D-n a decision"}
+  - {id: project-slug, source: "idea_map.py check()", text: "a project slug is a lowercase slug and not reserved"}
+  - {id: project-nested-in-link, source: "idea_map.py check()", text: "a part-of link between projects needs nested_in on the start project"}
+  - {id: topic-broader-acyclic, source: "idea_map.py check()", text: "no topic is broader than itself, and the broader chain has no cycle"}
+  - {id: link-dangling, source: "idea_map.py check()", text: "both ends of a link are records"}
+  - {id: link-self, source: "idea_map.py check()", text: "no link from a record to itself"}
+  - {id: link-duplicate, source: "design 2.3: a link is identified by from, type, to", text: "the same (from, type, to) written twice"}
+  - {id: link-table, source: "idea_map.py check()", text: "type, start kind and end kind agree with link_types"}
+  - {id: idea-bank, source: "tools/ideas.py main checks", text: "an idea of the bank (audience general or feature, scope osos, or a lead of a person) has an area, a sentence of at most 140 characters"}
+  - {id: idea-serves-way-or-goal, source: "tools/ideas.py", text: "a bank idea has a serves link to a way or a goal"}
+  - {id: idea-part-of-infrastructure, source: "tools/ideas.py", text: "a bank idea has a part-of link to an infrastructure, unless outside_platform: true"}
+  - {id: way-serves-goal, source: "idea_map.py check()", text: "a way has a serves link"}
+  - {id: decision-has-principle, source: "tools/ideas.py", text: "a decision of scope osos serves a principle"}
+  - {id: decision-one-principle-list, source: "tools/ideas.py", text: "a decision is listed under `decisions:` of at most one principle"}
+  - {id: work-about-topic, source: "idea_map.py check()", text: "a work is about at least one topic"}
+  - {id: coverage-infrastructure, source: "check_views_data.py", text: "every infrastructure has a feature, a story (through a feature) and a flow"}
+  - {id: coverage-role, source: "check_views_data.py", text: "every role has a feature"}
+  - {id: coverage-persona, source: "check_views_data.py", text: "every persona has a story and a flow"}
+  - {id: features-from-md, source: "check_views_data.py", text: "F-001 to F-042 are all present once (FROM_FEATURES_MD = 42)"}
+  - {id: projects-one-lead, source: "check_views_data.py projects_view()", text: "at most one project has lead: true"}
+  - {id: projects-family-group, source: "check_views_data.py projects_view()", text: "a project that is not a part has a family; every such project is in a group"}
+  - {id: project-in-repos-yml, source: "tools/ideas.py project_repo_problems()", text: "a project has a repo, and is in projects/repos.yml unless it is osos, wlf-propaganda or nested in a project that is"}
+  - {id: status-differs, source: "new (design 1.3: decisions.md and graph.yml say the same)", text: "status in graph.yml and the first word of the decisions.md heading agree"}
+  - {id: title-differs, source: "new", text: "title in graph.yml equals the title in decisions.md / explorations.md"}
+  - {id: files-agree, source: "idea_map.py check()", text: "every record of graph.yml is in decisions.md and the other way round (history records excepted); same for explorations"}
+
+# the idea bank: who is in it (tools/ideas.py BANK_AUDIENCE and `leads`)
+bank_audience: [general, feature]
+max_sentence: 140
