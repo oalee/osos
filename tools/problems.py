@@ -126,6 +126,13 @@ def check():
                 s = f.get("source") if isinstance(f, dict) else None
                 if not isinstance(f, dict) or not f.get("text") or not isinstance(s, dict) or not s.get("label") or not s.get("url"):
                     errs.append(w + "fact %d needs text and source {label, url}" % (i + 1))
+                elif "checked" in f and not isinstance(f["checked"], bool):
+                    errs.append(w + "fact %d: checked must be true or false" % (i + 1))
+                elif "detail" in f and not (isinstance(f["detail"], str) and f["detail"].strip()):
+                    errs.append(w + "fact %d: detail must be text" % (i + 1))
+        unk = d.get("unknown")
+        if unk is not None and not (isinstance(unk, list) and all(isinstance(u, str) and u.strip() for u in unk)):
+            errs.append(w + "unknown must be a list of texts")
         props = d.get("proposals")
         if not wide and (not isinstance(props, list) or not props):
             errs.append(w + "proposals: at least one")
@@ -182,8 +189,11 @@ def eur(n):
 def fact_card(f, W):
     s2 = W["s2"]
     src = f["source"]
-    return ('<li class="fact"><p class="ftext">%s</p><p class="fsrc"><span class="lbl">%s</span> <a class="srcl" href="%s">%s</a></p></li>' % (
-        e(f["text"]), e(s2["source"]), e(src["url"]), e(src["label"])))
+    ok = f.get("checked") is True
+    more = ('<details class="fmore"><summary>%s</summary><p>%s</p></details>' % (e(s2["more"]), e(" ".join(f["detail"].split())))) if f.get("detail") else ""
+    return ('<li class="fact"><p class="ftext">%s</p><p class="fsrc"><span class="lbl">%s</span> <a class="srcl" href="%s">%s</a></p>'
+            '<p class="fcheck" data-checked="%s">%s</p>%s</li>' % (
+        e(f["text"]), e(s2["source"]), e(src["url"]), e(src["label"]), "yes" if ok else "no", e(s2["checked_yes" if ok else "checked_no"]), more))
 
 
 def next_link(sid, W):

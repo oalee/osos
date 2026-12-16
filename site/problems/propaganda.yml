@@ -23,6 +23,7 @@ outcomes: [Adopt, Partly adopt, Set aside, Reject]
 facts:
   - text: "Propaganda is far older than the word: rulers such as Darius at Behistun sent one story, told their way, to every province."
     source: {label: "the fact sheet of the video series", url: "/git/osos/osos/src/branch/main/site/projects/explaining-propaganda/research/video-series-facts.md"}
+    detail: "Darius I had his account carved at Behistun in three languages, so each province read the same story. It is an early case of one source shaping what many people believe."
   - text: "Bernays, who renamed propaganda 'public relations', wrote in 1928 that an intelligent minority should guide the masses."
     source: {label: "the fact sheet of the video series", url: "/git/osos/osos/src/branch/main/site/projects/explaining-propaganda/research/video-series-facts.md"}
   - text: "During the Woman Life Freedom protests, groups used the movement's hashtag to push their own ideologies, and activity spiked after events."

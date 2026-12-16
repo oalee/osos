@@ -123,3 +123,8 @@ button.metoo[aria-pressed=true]:hover{background:var(--accent)}
  .facts2,.props2{grid-template-columns:1fr 1fr}
  .pgrid{grid-template-columns:1fr 1fr}
 }
+.fcheck{font-size:13px;color:var(--muted)}
+.fcheck[data-checked=yes]{color:var(--accent);font-weight:600}
+.fmore{margin-block-start:6px}
+.fmore summary{cursor:pointer;min-block-size:44px;display:flex;align-items:center;color:var(--accent);font-size:15px}
+.fmore p{margin:0 0 6px;font-size:15px}

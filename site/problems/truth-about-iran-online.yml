@@ -21,12 +21,19 @@ outcomes: [Adopt, Partly adopt, Set aside, Reject]
 facts:                            # O in the ORID method: what is known, each with its source
   - text: "The first study found three small groups that stood out on Persian Twitter; most users were in no group."
     source: {label: "the study, chapter 5", url: "/en/case/wlf-propaganda/"}
+    detail: "The groups were found from how accounts used hashtags and linked to each other, not from what a person judged. A group that stands out is a pattern in the data. It does not say who ran it or why."
   - text: "No tweet in the dataset has a human label for propaganda technique or ideology. Only a few hundred hashtags were labelled by hand."
     source: {label: "what is missing today", url: "/en/decisions/#wlf-propaganda-p-001"}
+    detail: "A label here means a person read a tweet and marked its technique or ideology. Labelled hashtags are a coarser stand-in, because one hashtag carries many kinds of tweets."
   - text: "An attempt to label tweets with a ChatGPT-assisted tool labelled about 350 tweets in three weeks and was dropped, because several labellers must agree and there were not enough resources."
     source: {label: "why labelling stopped", url: "/en/decisions/#wlf-propaganda-p-001"}
+    detail: "Labels are only trusted when several labellers agree on the same tweet, so every tweet has to be read more than once. That is what the time and the people were short of."
   - text: "Without labelled Persian tweets, no model can be trained or tested on them."
     source: {label: "what is missing today", url: "/en/decisions/#wlf-propaganda-p-001"}
+unknown:                          # what is not known yet (AI draft, to be read by a person)
+  - "Who was behind each of the three groups"
+  - "How many of the dataset's tweets are propaganda, and of which kind"
+  - "Whether labelling by hashtag gives the same answer as labelling by tweet"
 proposals:                        # slugs from site/map/graph.yml (proposals); status is read from there; cost is the graph figure rounded to one currency
   - slug: wlf-research-methodology
     cost: "About €3,600 to €7,500, an estimate. Researcher time is not included."
