@@ -765,8 +765,8 @@ def check(g, decs, qa=None):
                         errs.append("%s: part-of %s -> %s but %s does not declare nested_in: %s" % (kind, a, b, a, b))
                 elif ka == "proposal":
                     errs.append("%s: write part-of for proposal %s as its part_of field" % (kind, a))
-                else:
-                    errs.append("%s: part-of is only for projects and proposals (%s)" % (kind, a))
+                elif not (ka == "idea" and str(b).startswith("infrastructure/")):     # an idea is part of an infrastructure (site/map/ideas.yml; tools/ideas.py)
+                    errs.append("%s: part-of is only for projects and proposals, or from an idea to an infrastructure (%s)" % (kind, a))
             if t == "broader":
                 errs.append("%s: write broader for %s as the topic's broader field" % (kind, a))
             if t == "about" and kb != "topic":
@@ -790,18 +790,19 @@ def check(g, decs, qa=None):
                 errs.append("%s: implements goes from a technical record or a proposal to an idea, decision or proposal (%s -> %s)" % (kind, a, b))
             if t == "tested" and (ka != "exploration" or kb not in TESTED_KINDS):
                 errs.append("%s: tested goes from an exploration to a record, project or proposal (%s -> %s)" % (kind, a, b))
-            if t == "led-to" and (ka != "exploration" or kb != "decision"):
-                errs.append("%s: led-to goes from an exploration to a decision (%s -> %s)" % (kind, a, b))
-            if t == "serves" and not ((ka == "way" and kb == "goal") or (ka in ("project", "proposal", "exploration", "idea", "decision") and kb in ("way", "goal"))):
-                errs.append("%s: serves goes from a way to a goal, or from a project, proposal, exploration or idea to a way (%s -> %s)" % (kind, a, b))
+            if t == "led-to" and not ((ka == "exploration" and kb == "decision") or (ka == "idea" and kb == "idea")):
+                errs.append("%s: led-to goes from an exploration to a decision, or from an idea to a later idea (%s -> %s)" % (kind, a, b))
+            if t == "serves" and not ((ka == "way" and kb == "goal") or (ka in ("project", "proposal", "exploration", "idea", "decision") and kb in ("way", "goal"))
+                                      or (ka in ("idea", "decision", "feature") and str(b).startswith("principle/"))):
+                errs.append("%s: serves goes from a way to a goal, from a project, proposal, exploration, idea or decision to a way or goal, or from a decision, idea or feature to a principle (%s -> %s)" % (kind, a, b))
             if t == "asks-about" and ka != "question":
                 errs.append("%s: asks-about goes from a question (%s -> %s)" % (kind, a, b))
             if t == "duplicate-of" and (ka != "question" or kb != "question"):
                 errs.append("%s: duplicate-of goes from a question to a question (%s -> %s)" % (kind, a, b))
             if t == "became" and (ka != "question" or kb not in ("question", "proposal", "project", "idea", "discussion")):
                 errs.append("%s: became goes from a question to a question, proposal, project, idea or discussion (%s -> %s)" % (kind, a, b))
-            if t == "discusses" and (ka != "discussion" or kb not in ("question", "problem", "idea", "bug", "claim", "proposal")):
-                errs.append("%s: discusses goes from a discussion to a question, problem, idea, bug, claim or proposal (%s -> %s)" % (kind, a, b))
+            if t == "discusses" and (ka != "discussion" or kb not in ("question", "problem", "idea", "bug", "claim", "proposal", "decision")):
+                errs.append("%s: discusses goes from a discussion to a question, problem, idea, bug, claim, proposal or decision (%s -> %s)" % (kind, a, b))
             if kind == "project_links" and (a not in projects or b not in projects):
                 errs.append("project_links: %s -> %s must join two projects" % (a, b))
     for p in projects.values():
