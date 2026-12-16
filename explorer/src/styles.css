@@ -907,3 +907,8 @@ a.wl { color: var(--accent); text-decoration: underline; text-decoration-style: 
 .wl-no { text-decoration: underline dotted; text-decoration-color: var(--muted); text-underline-offset: 3px; cursor: help; }
 /* the workspace screens (Knowledge, Ideas, notes) have their own bar: the page-level project strip ("OSOS > Map") is one layer too many (K1) */
 body:has(.page.ws-page) nav[aria-label="This project"]{display:none}
+
+/* KI4: an idea in the Ideas list is its title and its one sentence */
+.ideas-home .idea-rows { list-style: none; padding: 0; margin: .4rem 0 1rem; }
+.ideas-home .idea-rows li { display: flex; flex-direction: column; gap: .1rem; padding: .45rem 0; border-top: 1px solid var(--line, #e3e6ea); }
+.ideas-home .idea-rows li:first-child { border-top: 0; }

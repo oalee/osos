@@ -59,19 +59,20 @@ function Trail({ g, via, here }: { g: G; via: string[]; here: string }) {
 
 // ---- the Ideas screen: every idea, problem, question and proposal under its category (the author's five), each a link to its note;
 // the navigator is on the left and the graph of these kinds on the right, as in the Knowledge workspace ----
-const IDEA_KINDS = ["idea", "problem", "question", "proposal"];
+// KI4: the kinds come from the view `ideas` of views.yml (today: idea only); questions and problems are listed with the platform project, proposals with their problem
+const ideaKinds = (g: G): string[] => g.views.find((x) => x.id === "ideas")?.kinds ?? [];
 function IdeasHome({ g, area }: { g: G; area: string }) {
-  const W = useW(g);
+  const W = useW(g), kinds = ideaKinds(g);
   const areas = g.nodes.filter((n) => n.kind === "area" && (!area || n.id === "area/" + area));
   return (
     <div class="ideas-home">
       <h1>{W("ideas", "Ideas")}</h1>
       {areas.map((a) => {
-        const items = g.nodes.filter((n) => IDEA_KINDS.includes(n.kind) && n.area === a.id.slice(5)).sort((x, y) => x.title.localeCompare(y.title));
+        const items = g.nodes.filter((n) => kinds.includes(n.kind) && n.area === a.id.slice(5)).sort((x, y) => x.title.localeCompare(y.title));
         return (
           <section>
             <h2><a href={href("/ideas/" + a.id.slice(5))}>{a.title}</a> <span class="muted">{items.length}</span></h2>
-            <ul>{items.map((n) => <li><a href={href("/r/" + n.id)}>{n.title}</a></li>)}</ul>
+            <ul class="idea-rows">{items.map((n) => <li><a href={href("/r/" + n.id)}>{n.title}</a>{n.sentence && <span class="muted small" dir="auto">{n.sentence}</span>}</li>)}</ul>
           </section>
         );
       })}
@@ -114,7 +115,7 @@ export function Views({ route }: { route: Route }) {
   else if (p === "/add" || p.startsWith("/add/")) body = <Add key={p + "?" + route.params.toString()} g={g} kind={p.slice(5)} params={route.params} />;
   else if (p === "/me") body = <Me />;
   else if (p === "/knowledge") { body = <Workspace g={g} lensKinds={g.lenses?.[0]?.kinds} only="knowledge"><Outline g={g} /></Workspace>; ws = true; }
-  else if (p === "/ideas" || p.startsWith("/ideas/")) { body = <Workspace g={g} lensKinds={IDEA_KINDS} only="ideas"><IdeasHome g={g} area={p.slice(7)} /></Workspace>; ws = true; }
+  else if (p === "/ideas" || p.startsWith("/ideas/")) { body = <Workspace g={g} lensKinds={ideaKinds(g)} only="ideas"><IdeasHome g={g} area={p.slice(7)} /></Workspace>; ws = true; }
   else if (p === "/people" || p === "/views") body = <><DoorTrail path={p} /><People g={g} inv={inv} /></>;
   else if (p.startsWith("/people/")) {
     const parts = p.slice(8).split("/"), who = g.by.get("person/" + decodeURIComponent(parts[0]));
