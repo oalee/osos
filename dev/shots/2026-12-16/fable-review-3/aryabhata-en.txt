@@ -1,0 +1,53 @@
+All people of science
+
+Aryabhata
+
+Also called: Aryabhata I
+
+He put the mathematics and astronomy of his time into one short book of verses, with a table of sines, a close value of pi and the idea that the Earth turns.
+
+Born
+476 · Kusumapura, thought to be near today's Patna, India (far from certain, says the source)
+The year is known because he says he was twenty-three when he wrote his book, finished in 499.
+Died
+550 · India
+Places
+Kusumapura, in the Gupta empire
+Contributions, in order
+
+499
+
+The Aryabhatiya: mathematics
+
+118 verses; the mathematical part gives 66 rules without proof. It has a table of sines and a rule that gives pi as 3.1416, which he calls approximate. MacTutor adds that most historians think his formulas for the volume of a sphere and of a pyramid are wrong; one scholar argues that this is a fault of translation.
+
+Sources disagree. The text says how.
+
+Mathematics
+
+Sources: MacTutor History of Mathematics, University of St Andrews: Aryabhata I
+
+499
+
+The Aryabhatiya: the turning Earth and the cause of eclipses
+
+He held that the sky seems to turn because the Earth turns on its axis, and that the Moon and planets shine by reflected sunlight. He explained eclipses of the Sun and Moon correctly; the belief before him was that a demon caused them. MacTutor says later commentators changed his text on the turning Earth because they could not accept it.
+
+Astronomy
+
+Sources: MacTutor History of Mathematics, University of St Andrews: Aryabhata I
+
+Not known from the sources read
+Where he was born: historians have proposed several places in the south and the north-east of India. Only one of his works survives.
+This profile rests on one source (MacTutor). No source in an Indian language was read.
+Sources
+MacTutor History of Mathematics, University of St Andrews: Aryabhata I
+
+Written by others from the sources below, not by the person.
+
+No picture: we use none unless it is free to use and checked by a person.
+
+AI draft from sources read on 16 December 2026. Not reviewed by a person.
+
+Earlier: Hypatia of Alexandria
+Later: Brahmagupta

@@ -43,7 +43,7 @@ words:
     sources: "Sources"
     not_known: "Not known from the sources read"
     no_portrait: "No picture: we use none unless it is free to use and checked by a person."
-    written_by_others: "Written by others from the sources below, not by the person."
+    written_by_others: "Written by others from the sources listed on this page, not by the person."
     draft: "AI draft from sources read on 16 December 2026. Not reviewed by a person."
     members: "People on this platform"
     profile: "Profile"
@@ -52,7 +52,7 @@ words:
     jump: "Jump to a period"
     period_from: "From {y}"
     gap: "About {n} years"
-    disputed: "Sources disagree. The text says how."
+    disputed: "Disputed. The text says how."
     year_about: "about {y}"
     members_h: "People on this platform"
     members_note: "The people who work here. Each profile is made from the record of their work."
@@ -83,7 +83,7 @@ words:
     sources: "منابع"
     not_known: "آنچه از منابعِ خوانده‌شده دانسته نیست"
     no_portrait: "بدون تصویر: تا تصویری آزاد نباشد و انسانی آن را بررسی نکرده باشد، تصویری نمی‌گذاریم."
-    written_by_others: "دیگران از روی منابع زیر نوشته‌اند، نه خودِ این شخص."
+    written_by_others: "دیگران از روی منابعِ همین صفحه نوشته‌اند، نه خودِ این شخص."
     draft: "پیش‌نویس هوش مصنوعی از منابعی که در ۱۶ دسامبر ۲۰۲۶ خوانده شد. انسانی آن را بازبینی نکرده است."
     members: "افراد این پلتفرم"
     profile: "نمایه"
@@ -92,7 +92,7 @@ words:
     jump: "رفتن به یک دوره"
     period_from: "از {y}"
     gap: "حدود {n} سال فاصله"
-    disputed: "منبع‌ها با هم اختلاف دارند. متن توضیح می‌دهد چگونه."
+    disputed: "محل اختلاف است. متن توضیح می‌دهد چگونه."
     year_about: "حدود {y}"
     members_h: "افراد این پلتفرم"
     members_note: "کسانی که اینجا کار می‌کنند. هر نمایه از روی سابقهٔ کارشان ساخته می‌شود."
@@ -1226,7 +1226,7 @@ people:
     sources: [aha-bernays, pg-bernays-propaganda, emerson-bernays, yale-lippmann]
     not_known:
       - {en: "The day and place of his death, and the day of his birth: the pages read give only the years 1891 and 1995 (a library heading) and Vienna as his birthplace.", fa: "روز و جای درگذشت او و روز تولدش: صفحه‌های خوانده‌شده تنها سال‌های ۱۸۹۱ و ۱۹۹۵ (در سرعنوانِ یک کتابخانه) و وین را به‌عنوان زادگاه می‌دهند."}
-      - {en: "Through which parent he was Freud's nephew: the source says only \"nephew\". Farsi has no single word for that, so the Farsi draft says \"relative\".", fa: "اینکه از سوی پدر با فروید خویشاوند بود یا مادر: منبع تنها واژهٔ nephew را می‌آورد که در فارسی برابرِ یگانه‌ای ندارد؛ پس پیش‌نویس فارسی «خویشاوند» می‌گوید."}
+      - {en: "Through which parent he was Freud's nephew: the source says only \"nephew\".", fa: "اینکه از سوی پدر با فروید خویشاوند بود یا مادر: منبع تنها واژهٔ nephew را می‌آورد که در فارسی برابرِ یگانه‌ای ندارد؛ پس پیش‌نویس فارسی «خویشاوند» می‌گوید."}
       - {en: "Whether his campaigns worked as he claimed: no measurement of their effect was read. Much of what is told about him comes from his own accounts.", fa: "اینکه آیا کارزارهایش چنان‌که ادعا می‌کرد اثر داشت: هیچ سنجشی از اثر آن‌ها خوانده نشد. بسیاری از آنچه دربارهٔ او گفته می‌شود از روایت‌های خودِ اوست."}
       - {en: "His work for the United Fruit Company: the source read names the company as a client and gives no detail, so none is given here. The Library of Congress, which holds his papers, refused the automated fetch.", fa: "کار او برای شرکت یونایتد فروت: منبعِ خوانده‌شده این شرکت را در شمار مشتریانش نام می‌برد و جزئیاتی نمی‌دهد؛ پس اینجا هم جزئیاتی نیامده است. کتابخانهٔ کنگره، که اسناد او را نگه می‌دارد، به واکشیِ خودکار پاسخ نداد."}
     living: false

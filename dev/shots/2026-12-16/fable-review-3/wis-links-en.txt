@@ -1,0 +1,19 @@
+/en/people/ | People
+/en/people/al-biruni/ | Al-Biruni
+/en/people/al-razi/ | Abu Bakr al-Razi (Rhazes)
+/en/people/aristotle/ | Aristotle
+/en/people/einstein/ | 
+/en/people/francis-bacon/ | Francis Bacon
+/en/people/galileo/ | Galileo Galilei
+/en/people/henry-oldenburg/ | 
+/en/people/hume/ | David Hume
+/en/people/ibn-al-haytham/ | Ibn al-Haytham (Alhazen)
+/en/people/ibn-sina/ | 
+/en/people/kuhn/ | Thomas Kuhn
+/en/people/merton/ | Robert K. Merton
+/en/people/newton/ | Isaac Newton
+/en/people/popper/ | Karl Popper
+/en/people/robert-grosseteste/ | 
+/en/people/roger-bacon/ | Roger Bacon
+/en/people/semmelweis/ | Ignaz Semmelweis
+/en/people/whewell/ | William Whewell

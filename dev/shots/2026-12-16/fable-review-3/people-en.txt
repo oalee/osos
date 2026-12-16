@@ -1,0 +1,676 @@
+People
+
+Two groups, kept apart: the people of science, whose work we read about, and the people who work on this platform.
+
+People of science
+
+People who added something to what we know, in order of time. An idea is not owned: these are the people who first proposed it or wrote it down, as far as the sources say.
+
+Jump to a period
+
+500 BCE
+0
+500
+800
+900
+1000
+1200
+1600
+1700
+1800
+1900
+2000
+From 500 BCE
+
+about 350 BCE
+
+Logic and the study of nature
+
+He wrote rules for what follows from what: the Stanford Encyclopedia calls it the first formal system of logic. He also described plants and animals in great detail. He watched, but did not set up controlled experiments.
+
+Aristotle
+
+335 BCE
+
+The Lyceum, his school in Athens
+
+He founded his own school in Athens, with assistants, books and maps. His works shaped thinking for many centuries, and later scholars had to learn to doubt them.
+
+Aristotle
+
+About 450 years
+From 0
+
+123
+
+Correcting the calendar from observation
+
+MacTutor says that in 123 he corrected the calendar to bring it into line with his accurate astronomical observations. He came to astronomy late: he first trained as a writer and was known as a poet.
+
+Zhang Heng
+
+about 125
+
+An armillary sphere, a count of the stars, and a value for pi
+
+MacTutor says he appears to have been the first person in China to build an equatorial armillary sphere, a set of rings for lining up stars, and that he made more accurate star maps with it. He proposed that pi is the square root of 10 (about 3.162): not very accurate, but reached by calculation and not by measuring. Later Chinese mathematicians criticised his results as imprecise.
+
+Zhang Heng
+
+132
+
+An instrument that detects earthquakes
+
+A copper vessel with eight dragon heads, each holding a ball, and a pendulum inside: when the ground shook, a ball fell and made a noise. MacTutor calls it the first seismograph. In 138 it showed an earthquake that nobody in the capital had felt; reports of it arrived several days later.
+
+Zhang Heng
+
+About 250 years
+
+about 400
+
+Head of the Platonist school at Alexandria
+
+She became head of the school in about 400 and lectured on mathematics and philosophy. Her students included prominent Christians; letters from one of them, Synesius, survive and ask her advice on building an astrolabe.
+
+Hypatia of Alexandria
+
+about 400
+
+Editing and explaining Ptolemy and Euclid, with her father Theon
+
+She helped her father Theon write his commentary on Ptolemy's Almagest, and it is thought she also helped with his new version of Euclid's Elements, the basis of later editions. MacTutor calls her the first woman to make a substantial contribution to the development of mathematics, and also says there is no evidence that she did original research: the titles of her works survive, the works do not.
+
+Hypatia of Alexandria
+
+499
+
+The Aryabhatiya: mathematics
+
+118 verses; the mathematical part gives 66 rules without proof. It has a table of sines and a rule that gives pi as 3.1416, which he calls approximate. MacTutor adds that most historians think his formulas for the volume of a sphere and of a pyramid are wrong; one scholar argues that this is a fault of translation.
+
+Sources disagree. The text says how.
+
+Aryabhata
+
+499
+
+The Aryabhatiya: the turning Earth and the cause of eclipses
+
+He held that the sky seems to turn because the Earth turns on its axis, and that the Moon and planets shine by reflected sunlight. He explained eclipses of the Sun and Moon correctly; the belief before him was that a demon caused them. MacTutor says later commentators changed his text on the turning Earth because they could not accept it.
+
+Aryabhata
+
+From 500
+
+628
+
+Brahmasphutasiddhanta: rules for zero and negative numbers
+
+He defined zero as what is left when a number is taken from itself, and gave rules for adding, subtracting and multiplying with zero, with "fortunes" (positive numbers) and "debts" (negative numbers). He also tried to divide by zero and said that zero divided by zero is zero. MacTutor: that is wrong, but the attempt to extend arithmetic was brilliant.
+
+Brahmagupta
+
+665
+
+Khandakhadyaka: a second book on astronomy
+
+Written when he was 67. It has a rule for finding the values of sines that lie between the values in a table. In astronomy he believed that the Earth does not move, unlike Aryabhata before him.
+
+Brahmagupta
+
+From 800
+
+about 820
+
+The book of calculation by completion and balancing (al-jabr wa'l-muqabala)
+
+A practical book: how to solve equations for inheritance, trade and measuring land. Its title gave us the word "algebra". MacTutor says it can be considered the first book written on algebra.
+
+Al-Khwarizmi
+
+about 820
+
+A book on Hindu-Arabic numerals
+
+He explained the way of writing numbers that came from India. The Arabic text is lost. Its Latin translation began with his name, and that gave us the word "algorithm".
+
+Al-Khwarizmi
+
+about 820
+
+Astronomical tables and a geography
+
+His astronomical tables built on Indian works. His geography, based on Ptolemy, gave the latitude and longitude of 2,402 places as the basis for a world map.
+
+Al-Khwarizmi
+
+From 900
+
+about 900
+
+Doubts about Galen
+
+Galen was the greatest medical authority of the time. Al-Razi respected him and still listed his weak points, saying that Galen himself had criticised the great names before him.
+
+Abu Bakr al-Razi (Rhazes)
+
+about 900
+
+Comparing two groups of patients
+
+A modern historian (Pormann, 2008, as reported by the Stanford Encyclopedia) credits him with using a control group: one group gets the treatment, one does not, and the two are compared.
+
+Abu Bakr al-Razi (Rhazes)
+
+about 900
+
+Smallpox and measles; the Comprehensive Book
+
+He wrote a well-known text on how to tell smallpox from measles. After his death his students put his medical notes together in a very large book.
+
+Abu Bakr al-Razi (Rhazes)
+
+From 1000
+
+about 1000
+
+Letters with Ibn Sina
+
+He argued by letter with Ibn Sina about heat and light, in what MacTutor calls "a rather confrontational fashion". Eighteen of Ibn Sina's answers are known.
+
+Al-Biruni
+
+about 1020
+
+The Optics (Kitab al-Manazir), seven books
+
+A book built from ordered experiments and geometrical proofs. It answered the old idea that the eye sends out rays: we see because light comes from the object into the eye. In Latin it was read by Roger Bacon, Kepler and Descartes.
+
+Ibn al-Haytham (Alhazen)
+
+about 1025
+
+Doubts against Ptolemy
+
+He listed his doubts about the astronomer Ptolemy, whom he greatly respected. He wrote that a reader must question what he reads and must also suspect his own judgement.
+
+Ibn al-Haytham (Alhazen)
+
+about 1025
+
+The Canon of Medicine
+
+A great book of medicine. Its Latin translation was the basis of medical teaching in European universities until the 1600s.
+
+Ibn Sina (Avicenna)
+
+about 1027
+
+The Cure (al-Shifa), also called The Book of Healing
+
+Not a medical book but an encyclopedia of knowledge: logic, the sciences of nature, mathematics, astronomy and music. The Stanford Encyclopedia says his work joined Greek thought and the early thought of the Islamic world into one system.
+
+Ibn Sina (Avicenna)
+
+about 1030
+
+Open about error
+
+The astronomer Ptolemy had dropped observations without telling the reader. Al-Biruni gave the discarded observations too, so that a reader could judge them. MacTutor calls him a leading exponent of the experimental method.
+
+Al-Biruni
+
+about 1030
+
+The size of the Earth
+
+He measured the Earth and found a radius of 6339.6 km. MacTutor says this value was not reached in the West until the 1500s. He also made a table of the positions of six hundred places.
+
+Al-Biruni
+
+about 1030
+
+Philosophy for Ala (Daneshname-ye Alai), in Persian
+
+He wrote mostly in Arabic. For his patron in Isfahan he also wrote a summary of philosophy in Persian.
+
+Ibn Sina (Avicenna)
+
+1072
+
+Director of the Astronomy Bureau: planned observations for a new calendar
+
+He set up a programme to measure the positions of the Moon and planets three times a night for five years. MacTutor says he dismissed six of the staff when he found they were falsifying data. The calendar came into use in 1075 and lasted about twenty years.
+
+Shen Kuo
+
+about 1088
+
+Brush Talks from Dream Brook (Meng ch'i pi t'an)
+
+Written in his last years, after he was banished from office. It covers mathematics, music, astronomy, calendars, maps, geology, optics and medicine, and refers to a magnetic compass. He saw a belt of seashells in a cliff of the T'ai-hang mountains and deduced that this had once been a seashore, though the sea was now hundreds of miles away. He also took fossil plants as evidence that the climate had changed.
+
+Shen Kuo
+
+From 1200
+
+about 1225
+
+Commentary on Aristotle's Posterior Analytics
+
+Likely written in the 1220s. It is among the earliest commentaries on this book that survive in the Latin West. The book asks what it means to know why something is so.
+
+Robert Grosseteste
+
+about 1230
+
+On Light, and work on optics
+
+He worked with mirrors and lenses. The sources disagree on how far he went: MacTutor says he believed a theory must be tested by experiment; the Stanford Encyclopedia says this was far from a method of controlled experiment. Roger Bacon built on his writings.
+
+Sources disagree. The text says how.
+
+Robert Grosseteste
+
+about 1267
+
+Opus maius (the Great Work)
+
+He sent this book to the Pope around 1267. In it he outlines a method of science that takes the study of light as its model, and he follows Ibn al-Haytham on how the eye works. The idea travelled: it did not start again from zero in Europe.
+
+Roger Bacon
+
+About 350 years
+From 1600
+
+1610
+
+The Starry Messenger (Sidereus nuncius)
+
+He improved the telescope in 1609 and printed what he saw in March 1610. The Stanford Encyclopedia says he was the first to report mountains on the Moon and the moons of Jupiter seen through a telescope.
+
+Galileo Galilei
+
+1620
+
+Novum Organum (the New Instrument)
+
+He criticised the method taught from Aristotle for leaping to general rules too quickly. He also listed the habits of mind that fool us, which he called idols.
+
+Francis Bacon
+
+1626
+
+New Atlantis
+
+A story in which he imagined Solomon's House: a place where people work together to study nature.
+
+Francis Bacon
+
+1632
+
+Dialogue Concerning the Two Chief World Systems
+
+A book comparing the old picture, with the Earth in the middle, and the new one of Copernicus, with the Sun in the middle. It clearly favours the new one. In June 1633 he was convicted and lived under house arrest.
+
+Galileo Galilei
+
+1638
+
+Two New Sciences
+
+His last book was smuggled out of Italy and printed in Holland. He worked out the law of falling bodies and checked it by careful measurement.
+
+Galileo Galilei
+
+1665
+
+Philosophical Transactions
+
+He was the first Secretary of the Royal Society. In March 1665 he launched the journal as its publisher and editor, using his letters with researchers across Europe. The Society calls it the world's first and longest-running scientific journal. He alone chose what to print: reports by expert referees began only in 1832.
+
+Henry Oldenburg
+
+about 1666
+
+The calculus
+
+He invented the calculus in the mid to late 1660s. Leibniz did so on his own most of a decade later, and Leibniz's version became the more used one.
+
+Isaac Newton
+
+1672
+
+First paper on light
+
+He published it in the Royal Society's journal, the Philosophical Transactions. His full book on light and colour, the Opticks, appeared in 1704.
+
+Isaac Newton
+
+1687
+
+Principia (Mathematical Principles of Natural Philosophy)
+
+The book of the laws of motion and of universal gravity. Its rule of reasoning: treat a result drawn from the evidence as true, or very nearly true, until new observations make it more exact or show exceptions.
+
+Isaac Newton
+
+From 1700
+
+1739
+
+A Treatise of Human Nature: the problem of induction
+
+He asked on what grounds we believe things we have not observed. Any proof that the future will be like the past already assumes that it will. He gave a shorter version in 1748. Philosophers still argue about the answer.
+
+David Hume
+
+From 1800
+
+1833
+
+The word "scientist"
+
+He made the word in answer to a challenge from the poet Coleridge. Before that, English had only "natural philosopher" and "man of science". He also made the words "anode", "cathode" and "ion" for Faraday.
+
+William Whewell
+
+1843
+
+Notes on the Analytical Engine
+
+She translated an article on Babbage's Analytical Engine from French and added notes about three times as long as the article, signed only A.A.L. The Computer History Museum says the notes hold the first published description of a stepwise sequence of operations for solving certain mathematical problems; MacTutor says many consider it the first computer program. The museum also says biographers debate how much of this was hers and how much Babbage's.
+
+Sources disagree. The text says how.
+
+Ada Lovelace
+
+1843
+
+The idea that a machine can work on more than numbers
+
+In the same notes she wrote that the engine "might act upon other things besides number", and gave music as an example: it might compose pieces of any length. The Computer History Museum says she was the first to express the potential of computers outside mathematics.
+
+Ada Lovelace
+
+1847
+
+Handwashing in the Vienna General Hospital
+
+In the doctors' clinic about 11 of every 100 women died of childbed fever. After everyone washed their hands in a chlorine solution, from May 1847, it was 2 of every 100. In 1849 he was dismissed. A check of his numbers in 2022 found the main result held.
+
+Ignaz Semmelweis
+
+1858
+
+Tests of a theory
+
+He wrote that a theory must pass tests before we accept it: it should foretell things not yet observed, and explain cases of a different kind from those it was made for. He argued with John Stuart Mill about how discovery works.
+
+William Whewell
+
+1861
+
+The Etiology, Concept and Prophylaxis of Childbed Fever
+
+He published his own account only fourteen years later, in Pest. He answered critics harshly, which made checking harder. His findings were accepted only after his death.
+
+Ignaz Semmelweis
+
+1896
+
+A medical degree, and work with children in Rome's asylums
+
+The Association Montessori Internationale says she became one of the first female doctors in Italy in 1896. Visiting asylums, she saw children kept in bare rooms and judged that the lack of things to touch and do made their condition worse. She studied the earlier work of Itard and Séguin and used their materials in new ways.
+
+Maria Montessori
+
+From 1900
+
+1903
+
+Research on radioactivity; the Nobel Prize in Physics, shared
+
+After Henri Becquerel found radioactivity in 1896, Marie and Pierre Curie tested many substances and minerals. One mineral, pitchblende, was more radioactive than uranium, so they concluded it must hold other radioactive substances, and from it they extracted polonium and radium. The 1903 prize went half to Becquerel and half to the two Curies.
+
+Marie Curie
+
+1905
+
+Light comes in packets (the photoelectric effect)
+
+He explained that light is made of quanta: packets with fixed energy. For this he received the Nobel Prize in Physics for 1921, not for relativity.
+
+Albert Einstein
+
+1905
+
+The special theory of relativity
+
+The laws of physics are the same for everyone moving steadily, and the speed of light is the same for all of them. Later that year he showed that mass and energy are equivalent. MacTutor notes he was not the first to propose every part: he joined the parts into one theory.
+
+Albert Einstein
+
+1906
+
+Professor of General Physics at the Sorbonne
+
+After Pierre Curie died in 1906 she took his place as professor in the Faculty of Sciences. The Nobel Foundation's biography says it was the first time a woman had held this position.
+
+Marie Curie
+
+1907
+
+The first Casa dei Bambini (Children's House)
+
+Opened on 6 January 1907 for the young children of working families in the San Lorenzo district of Rome. She put many activities and materials in the room and kept only those the children took up. Her conclusion: in a place made for their development, children can educate themselves. Her association says five-year-olds were soon reading and writing; no independent study of the results was read for this profile.
+
+Maria Montessori
+
+1909
+
+The first training course for teachers, and her first book
+
+In 1909 she taught her approach to about 100 students, and her notes became a book that appeared in English in 1912 as The Montessori Method. In 1929 she set up the Association Montessori Internationale to continue the work. In 1936, two years after she refused to let her schools become part of Mussolini's fascist youth movement, all Montessori schools in Italy were closed. In India during the war she and her son trained over 1,500 teachers.
+
+Maria Montessori
+
+1911
+
+Pure radium; the Nobel Prize in Chemistry
+
+In 1910 she produced radium as a pure metal, which, in the words of the Nobel Foundation, proved the new element's existence beyond a doubt. The 1911 prize was hers alone. The Foundation says she was the first person ever to be awarded two Nobel Prizes.
+
+Marie Curie
+
+about 1914
+
+Mobile X-ray teams in the First World War
+
+During the First World War she organized mobile X-ray teams. Radioactive compounds also became sources of radiation in medicine, where they are used to treat tumours.
+
+Marie Curie
+
+1915
+
+The general theory of relativity
+
+A new theory of gravity. It made predictions that could have failed. In 1919 British expeditions watching an eclipse of the Sun confirmed them. Karl Popper later used Einstein as his example of a theory that takes a risk.
+
+Albert Einstein
+
+about 1917
+
+Propagandist for the US government in the First World War
+
+A historian writing for the American Historical Association says he "served as a propagandist for the US Committee on Public Information during World War I". Later he worked for large American companies; the article names General Motors and the United Fruit Company.
+
+Edward Bernays
+
+1922
+
+Public Opinion
+
+The first chapter is called "The World Outside and the Pictures in Our Heads". Between a person and the real world, he wrote, stands a "pseudo-environment", and people respond to that. We see through stereotypes: "we define first and then see". He wrote of "the manufacture of consent": an old art that, joined to psychology and modern means of communication, had made persuasion "a regular organ of popular government". He described this; the book is an analysis, not a manual.
+
+Walter Lippmann
+
+1923
+
+Crystallizing Public Opinion
+
+This book came out the year after Walter Lippmann's Public Opinion, and the same historian says Lippmann's theories directly inspired it. Lippmann analysed how opinion is made; Bernays offered to make it for clients.
+
+Edward Bernays
+
+1928
+
+Propaganda
+
+The book opens: "The conscious and intelligent manipulation of the organized habits and opinions of the masses is an important element in democratic society." Those who do it, he wrote, are "an invisible government which is the true ruling power of our country". He presented this as normal and useful, and gave the specialist a new name: "public relations counsel". These are his claims about his own trade, not findings.
+
+Edward Bernays
+
+about 1929
+
+The "torches of freedom" parade, for a tobacco company
+
+The source sets the story in 1929 and dates the parade only as an Easter Sunday. Hired by the American Tobacco Company, he arranged for young women to smoke in public in New York's Easter parade. The cigarettes were presented as "torches of freedom", a phrase that came from a psychoanalyst: a product tied to women's emancipation to sell more of it. He is often portrayed as a sinister manipulator who applied the ideas of his uncle Sigmund Freud (in a documentary by Adam Curtis and a critique by Stuart Ewen). The historian read here argues that he was a publicist and tactician more than a theorist, "less Freud's protégé than he was his admiring nephew and literary agent".
+
+Sources disagree. The text says how.
+
+Edward Bernays
+
+1931
+
+The column "Today and Tomorrow"
+
+After seven years as an editor of the New Republic (1914 to 1921) and nine at the New York World, he began in 1931 a political column that Yale's guide to his writings says ran in over 200 newspapers and reached perhaps ten million readers. The same guide says that at the World he "learned to interpret the opinion of Americans and to guide it".
+
+Walter Lippmann
+
+1935
+
+The Logic of Scientific Discovery (in German; in English 1959)
+
+No number of cases can prove a general law, but one true counter-case can show it is false. So a good theory makes risky predictions and survives the tests. It is then supported, but never proved.
+
+Karl Popper
+
+1942
+
+The four norms of science
+
+A claim is judged the same whoever makes it. Findings are the common property of the community. The work is done for science, not for personal gain. Every claim is examined before it is accepted. These are ideals, and real science often falls short of them.
+
+Robert K. Merton
+
+1945
+
+The Open Society and Its Enemies
+
+A book against totalitarian rule. He published it in 1945, after teaching in New Zealand through the Second World War. In 1946 he moved to the London School of Economics.
+
+Karl Popper
+
+about 1948
+
+Founding the sociology of science
+
+He received the United States National Medal of Science "for founding the sociology of science". He also gave us the term "self-fulfilling prophecy".
+
+Robert K. Merton
+
+1951
+
+The Origins of Totalitarianism
+
+A study of the Nazi and Stalinist regimes. She held that totalitarian rule was a new form of government, different from older tyranny, and that its supporters were recruited through propaganda from masses of uprooted, lonely people. Her sentence: the ideal subject of such rule is not the convinced Nazi or Communist, "but people for whom the distinction between fact and fiction ... and the distinction between true and false ... no longer exist".
+
+Hannah Arendt
+
+1952
+
+X-ray diffraction images of DNA, among them "Photograph 51"
+
+By controlling how much water the samples held, she showed that DNA exists in two forms, A and B. In May 1952 she and her research student Raymond Gosling took the image of the B form now called Photograph 51. King's College London says her colleague Maurice Wilkins showed it to James Watson without her agreement or knowledge, and that it gave Watson and Francis Crick vital information for their model of 1953. A paper by Franklin and Gosling appeared in Nature beside theirs.
+
+Rosalind Franklin
+
+about 1955
+
+The structure of viruses, at Birkbeck College
+
+She left King's in 1953 and set up a research team at Birkbeck to study the structure of viruses. King's College London says the papers she and her team published before her death in 1958 laid the foundations of structural virology.
+
+Rosalind Franklin
+
+1962
+
+The Structure of Scientific Revolutions
+
+He called the shared picture a paradigm. Most of the time scientists solve puzzles inside it. When too many results do not fit, trust breaks, and a rival picture may take its place. He was trained as a physicist: his doctorate, in 1949, was in physics.
+
+Thomas Kuhn
+
+1963
+
+Eichmann in Jerusalem: A Report on the Banality of Evil
+
+She reported on the trial of a Nazi official who organised deportations, and saw in him a "clown" and not a "monster". The Stanford Encyclopedia calls it her most controversial book: many critics said she had mistaken a fanatical antisemite for a mere bureaucrat. The same entry notes that she never wrote that he only followed orders, held him fully responsible and supported the death sentence.
+
+Sources disagree. The text says how.
+
+Hannah Arendt
+
+about 1968
+
+The essay "Truth and Politics"
+
+She argued that a sound opinion is formed by thinking from the standpoint of others, and that this can only be learned and tested in public, where people exchange views. Opinion and truth are different things for her: a fact "precludes debate", while debate is the essence of political life. She cites Kant: whoever takes away the freedom to communicate thoughts in public also takes away the freedom to think.
+
+Hannah Arendt
+
+about 1973
+
+The Workshop in Political Theory and Policy Analysis, Indiana University
+
+She and Vincent Ostrom set up this research centre in the early 1970s so that scholars of economics, political science and other fields would work together. For a later forest programme in many countries, she writes, they did not fly in to collect data: researchers who lived in each country did the studies, and a core staff in each centre was trained in the methods of collecting data.
+
+Elinor Ostrom
+
+1991
+
+arXiv
+
+arXiv says it was founded by Paul Ginsparg in 1991. He was then on the staff of Los Alamos National Laboratory. The MacArthur Foundation says he wrote the software in his spare time and ran it on surplus equipment. All papers are free to read over the internet, also for people with no good research library.
+
+Paul Ginsparg
+
+From 2000
+
+2009
+
+The analysis of how commons are governed; the Prize in Economic Sciences, shared
+
+Economists had long held that a resource used in common would be over-used and destroyed. The Nobel Foundation says she disproved this with field studies of small communities: users set up rules over time for caring for the resource. The prize committee's words are more careful: the outcomes are, "more often than not, better than predicted by standard theories", and she described which rules lead to success. She received half of the 2009 prize, "for her analysis of economic governance, especially the commons".
+
+Elinor Ostrom
+
+2013
+
+The Center for Open Science
+
+The Center was founded in 2013 to start and spread open research practices. Its own page names Nosek as a co-founder and its Executive Director. Its aim, in its words: rigor, transparency, integrity and reproducibility across research fields.
+
+Brian Nosek
+
+People on this platform
+
+The people who work here. Each profile is made from the record of their work.
+
+OSOS maintainer
+Started OSOS and keeps it going: the platform, and a paper on propaganda on Twitter around the Woman Life Freedom movement.
+
+AI draft from sources read on 16 December 2026. Not reviewed by a person.

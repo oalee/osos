@@ -1,0 +1,53 @@
+All people of science
+
+Ada Lovelace
+
+Also called: Augusta Ada Byron; Augusta Ada King, Countess of Lovelace
+
+She described how Charles Babbage's Analytical Engine, a calculating machine, could be given a sequence of steps to follow, and saw that such a machine could work on more than numbers.
+
+Born
+1815 · Piccadilly, Middlesex (now in London), England
+Died
+1852 · Marylebone, London, England
+Places
+London
+Contributions, in order
+
+1843
+
+Notes on the Analytical Engine
+
+She translated an article on Babbage's Analytical Engine from French and added notes about three times as long as the article, signed only A.A.L. The Computer History Museum says the notes hold the first published description of a stepwise sequence of operations for solving certain mathematical problems; MacTutor says many consider it the first computer program. The museum also says biographers debate how much of this was hers and how much Babbage's.
+
+Sources disagree. The text says how.
+
+Computer science
+Mathematics
+
+Sources: MacTutor History of Mathematics, University of St Andrews: Ada Lovelace; Computer History Museum, The Babbage Engine: Ada Lovelace
+
+1843
+
+The idea that a machine can work on more than numbers
+
+In the same notes she wrote that the engine "might act upon other things besides number", and gave music as an example: it might compose pieces of any length. The Computer History Museum says she was the first to express the potential of computers outside mathematics.
+
+Computer science
+
+Sources: MacTutor History of Mathematics, University of St Andrews: Ada Lovelace; Computer History Museum, The Babbage Engine: Ada Lovelace
+
+Not known from the sources read
+How the work was shared with Babbage. Babbage's own account, quoted by MacTutor, says the choice of examples and the algebra were hers, except one case he worked out, in which she found his mistake.
+Sources
+MacTutor History of Mathematics, University of St Andrews: Ada Lovelace
+Computer History Museum, The Babbage Engine: Ada Lovelace
+
+Written by others from the sources below, not by the person.
+
+No picture: we use none unless it is free to use and checked by a person.
+
+AI draft from sources read on 16 December 2026. Not reviewed by a person.
+
+Earlier: William Whewell
+Later: Ignaz Semmelweis

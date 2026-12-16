@@ -1,0 +1,19 @@
+/fa/people/ | افراد
+/fa/people/al-biruni/ | ابوریحان بیرونی
+/fa/people/al-razi/ | محمد بن زکریای رازی
+/fa/people/aristotle/ | ارسطو
+/fa/people/einstein/ | 
+/fa/people/francis-bacon/ | فرانسیس بیکن
+/fa/people/galileo/ | گالیلئو گالیله
+/fa/people/henry-oldenburg/ | 
+/fa/people/hume/ | دیوید هیوم
+/fa/people/ibn-al-haytham/ | ابن هیثم
+/fa/people/ibn-sina/ | 
+/fa/people/kuhn/ | تامس کوهن
+/fa/people/merton/ | رابرت کی. مرتون
+/fa/people/newton/ | آیزاک نیوتن
+/fa/people/popper/ | کارل پوپر
+/fa/people/robert-grosseteste/ | 
+/fa/people/roger-bacon/ | راجر بیکن
+/fa/people/semmelweis/ | ایگناتس زملوایس
+/fa/people/whewell/ | ویلیام هیوئل
