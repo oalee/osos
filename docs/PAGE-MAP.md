@@ -1,0 +1,101 @@
+# Page map: where content goes
+
+AI draft (claude-fable-5-2, 2026-12-16), not reviewed by a person.
+
+Read this before you add or move any content. It exists because content was put on the wrong page more than once. The last
+time (2026-12-16): the author described the first problem OSOS works on, and it was added as a block on the landing page.
+The author: "not the first problem in landing page, that is in the problems page... fix this from the future too".
+
+## The three rules
+
+1. **Content has a kind, and each kind has one home.** A problem goes to the problems page, an idea to Ideas, a project to its
+   project home, a video to its video page, a decision to the decisions record. Find the kind first, then the page (section 3).
+2. **The landing page changes only when the author names it, and only the part named.** "Put this on the landing", "change the
+   vision line" name it. "The first problem OSOS works on is..." does not: that is a problem. If the author does not name a
+   page, the kind decides, never the landing.
+3. **Other pages link, they do not copy.** The record lives once, in its data file. A second page may link to it, and the
+   landing may link to it only if the author asks for that link.
+
+If no page fits, do not pick the nearest or the most visible one. Save the content as a record (site/map/graph.yml) or ask the
+author one question: "which page?".
+
+## 1. The pages
+
+| Page (address) | Its one job | Belongs there | Data, builder | Must NOT go there |
+|---|---|---|---|---|
+| **Landing** `/en/`, `/fa/` | Say what OSOS is in 30 seconds | See section 2: a fixed list of blocks | `site/landing.yml` (v3), `tools/landing_v3.py`, `tools/landing_art.py`, `shell/landing-v3.css/js` | Any single problem, idea, project, video series, decision, news, status, counts, lists of parts |
+| **Problems** `/en/problems/`, `/en/problems/<id>/` | What is wrong or unknown in the world or the research, and what answers it | One file per problem: plain words, facts with sources, owner, stage, proposals, the case it belongs to | `site/problems/<id>.yml`, `site/messages/problems/`, `tools/problems.py`, `shell/problem.js/css` | Bugs of the site or code (dev workbench). Ideas for features. The story of a study (case page) |
+| **Projects** `/en/projects/` | Find a project | One row per project and proposal, from the records | `site/map/graph.yml` (projects), `site/map/projects-view.yml`, `tools/project_pages.py index`, `shell/projects.js` | Text about one project. Hand-written rows. Problems or ideas as rows |
+| **Project home** `/en/projects/<slug>/` | One project: its doors (read, case, paper, data, method, costs...) and what it connects to | Overview, proposal, method, data, deliverables, research notes of that project | `site/projects/<slug>/*.md`, `deliverables.yml`, `story.yml`; `tools/doors.py`, `tools/project_pages.py homes` | Another project's content. Platform-wide rules. The problem statement itself (link to the problem) |
+| **Case pages** `/en/case/`, `/en/case/<slug>/` | One real study told in short parts, plain first | The question, the story steps, figures, the paper's blocks | `site/projects/<slug>/case.yml` (`case.fa.yml`), `tools/variant_data.py --case-pages`, `shell/case.html/js`, check: `tools/check_case.py` | The general problem (problems page). Explaining OSOS. Video scripts |
+| **Video pages** `/en/video/`, `/en/video/<id>/` | One video: watch it, read its text scene by scene, suggest a change, see its versions | Videos, series, scripts, rejected versions, the pipeline | `site/projects/video-explanations/videos.yml`, its `scripts/`, `video/`, `tools/video_pages.py`, `shell/video.css` | The facts research behind a series (project `research/`). The topic's problem statement |
+| **Versions** `/versions/`, `/versions/compare/` | Every stored version of every main page; try, compare, history | Only what Git and the stored releases say | `site/pages.yml`, `site/versions.yml`, `site/versions-words.yml`, `tools/versions_page.py`, `versions_compare.py`, `versions_history.py` | Hand-written notes, decisions, plans |
+| **Dashboard** `/en/dashboard/` (read-only) | What waits for the steward, what was decided | Only fields on the allow-list of the export | `dev/options.yml`, `tools/dashboard_export.py`. The working tool is local: `dashboard/` | Public content of any kind. Anything not on the allow-list |
+| **People / profile** `/explore/#/people`, `/people/<id>` | Who is here and what each person brought | A person's ideas, problems, decisions, work, generated from the records | `site/people/<id>.yml`, `tools/people.py`, `site/map/views.yml` (profile), `explorer/src/Profile.tsx` | Text not tied to a person. Content typed into the profile instead of into a record |
+| **Platform** `/explore/#/osos` | OSOS itself, from the reason it exists down to what is built | Vision, principles, features, stories, infrastructures, status of the platform | `site/map/vision.yml`, `principles.yml`, `features.yml`, `stories.yml`, `infrastructures.yml`, `site/projects/osos/`, `explorer/src/Ladder.tsx`, `Status.tsx` | Research content (propaganda, WLF). Ideas not about the platform |
+| **Knowledge** `/explore/#/knowledge` | What is known, from the trunk to the newest branch, with sources | Topics and research records, as a tree | `site/map/graph.yml` (topics, works), `tools/tree.py`, `explorer/src/Outline.tsx` | Opinions, ideas, plans. Long reading text (wiki) |
+| **Ideas** `/explore/#/ideas`, workspace `/explore/#/r/<id>` | Every idea, by area, tied to its person | Records of kind idea, in the author's five categories | `site/map/graph.yml` (records), `site/map/ideas.yml`, `areas.yml`, `tools/ideas.py`, `explorer/src/Workspace.tsx` | Problems (they are a kind of their own). Decisions. Ideas turned into built features without the author saying so: ideas are saved, not built |
+| **Add** `/explore/#/add` | A reader adds one thing: idea, problem, feature, comment | The form and its four choices only | `site/map/views.yml` (`add_choices`, `propose_form`), `explorer/src/Add.tsx`, `Propose.tsx` | Content. Explanations longer than a hint |
+| **Wiki** `/en/wiki/` | Long-form reading on one science topic, plain words | One page per topic | `site/wiki/wiki-<topic>.md`, `site/wiki.md`, MyST (`site/myst.yml`) | Anything about OSOS or its projects. Structures (trees, graphs: those are Explorer views) |
+| **Decisions** `/en/decisions/` | The public record of what was asked, decided and tried | Q, P, I, D records with their text | `site/decisions.md` (text), `site/map/graph.yml` (records and links); validated by `tools/idea_map.py` | Designs and plans (docs/). A decision the author has not made, written as decided |
+
+The top bar (`shell/topbar.js`) names nothing itself: its doors (People, Platform, Projects, Knowledge, + Add) come from
+`doors:` in `site/map/views.yml`, its footer from the `PARTS` list. A new page does not get a door or a footer line unless the
+author asks.
+
+## 2. The landing page
+
+What it holds today, top to bottom (`body()` in `tools/landing_v3.py`). This is the whole list:
+
+1. `h1`: the name, "OSOS: Open Source Open Science".
+2. The vision: label `vision_label`, the sentence read from the objective record (site/map/graph.yml, goals), one link per part.
+3. `lead`: the plain opening, and `why`: one link to the OSOS project home.
+4. `video`: the "What is OSOS" video, with `script_link`.
+5. The picture: open science in the middle and the five schools (`schools`), each with what it asks, how OSOS does it, ideas.
+6. More principles, the source line (Fecher and Friesike 2014), the detail switch.
+7. `doors`: three ways on. `quiet`: quiet links. `honest`: the one line about who built it.
+
+Rules:
+
+- It changes only when the author names the landing, and only the block named. A request about the vision line changes the
+  vision line, nothing next to it.
+- No new block without the author asking for a block on the landing in those words.
+- A problem, idea, project, video or decision never becomes landing text. At most a link, and only if the author asks.
+- A redesign is shown to the author as a preview before publishing (the five-block version of 2026-12-12 was published on
+  checks alone and rejected).
+- The `problem` block added on 2026-12-16 is not on the list above. Its content lives in `site/problems/propaganda.yml`.
+
+## 3. "I have new content X: which page?"
+
+1. Did the author name a page? Then that page, and only the part named. Stop.
+2. What kind is X? Problem in the world or research: Problems. Fault in the site or code: dev workbench, not public. Idea:
+   Ideas (record plus `site/map/ideas.yml`). Decision by the author: Decisions. Fact or topic: Knowledge or Wiki. About one
+   project: that project's folder. A video or script: Video pages. About how OSOS works: Platform. About a person: profile.
+3. X has two kinds (a problem with a case study and a video series)? Split it. Each part goes home; they link to each other.
+4. Does the home page read its words from a data file? Edit the data file, never the builder or the HTML.
+5. Still no page? Save it as a record and ask. Never the landing by default.
+
+Worked examples from this project:
+
+| Content | Goes to | Not to |
+|---|---|---|
+| "The first problem is propaganda; first case study Woman Life Freedom" (2026-12-16) | `site/problems/propaganda.yml`, with `case: wlf-propaganda`; the story stays on `/en/case/wlf-propaganda/` | A landing block |
+| The vision sentence reworded, labelled "Vision:" (2026-12-16) | The objective record plus `vision_label` in `site/landing.yml`: the author named the landing | Any other landing block |
+| "Language switch crashed" (2026-12-10) | Dev workbench and the decisions log: "technical problem, not a Problem about the idea" | Problems, idea map, Explorer |
+| "Papers are written on the platform, not in Overleaf" (D-042) | A D record in `site/decisions.md` and graph.yml, linked from its principle | A landing claim, a project page paragraph |
+| Ideas in five categories: education, open science, platform, digital democracy, computational propaganda | `site/map/areas.yml` and `ideas.yml`, shown in Ideas | Landing tiles (rejected 2026-12-12) |
+| The propaganda video series, five parts, and the rejected part 1 | `videos.yml` and scripts: Video pages. Facts: `site/projects/explaining-propaganda/research/` | The "What is OSOS" landing video slot |
+| The knowledge tree (2026-12-11) | The Knowledge view in the Explorer | MyST pages and a list ("MyST is not a tree") |
+| "The What is OSOS video must explain the ideas, not our projects" (2026-12-11) | The landing video's script; the WLF study stays on its case page | Leading the landing with a case |
+| A list of every part of the site | The top bar footer (`PARTS`) | The landing ("the landing no longer repeats it") |
+| A design for invited reviewers | `docs/DESIGN-*.md`, and a D record once the author decides | Any public page |
+
+## 4. A check that could be automated (suggestion, not built)
+
+- Add `allowed_blocks:` to `site/landing.yml`: the keys of section 2 (`title, description, h1, vision_label, vision_links,
+  vision, lead, ai, why, script_link, schools, doors, quiet, honest, source*, foot_note` and the small word keys).
+  `tools/landing_v3.py` or `tools/ux-lint.py` stops the build when the `v3.en` or `v3.fa` block has a key that is not on the
+  list, with the message "new landing block: did the author name the landing? See docs/PAGE-MAP.md".
+- A commit check: a commit that touches `site/landing.yml` or `tools/landing_v3.py` must say in its message which words of
+  the author named the landing, as the existing "(the author, date)" notes already do.
+- Count the sections `body()` writes; a change in the count fails `tests/` until the expected number is changed by hand.
