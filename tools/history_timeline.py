@@ -172,10 +172,16 @@ def wiki_title(dist, lg, w):
     return "en", w.replace("-", " ").capitalize()
 
 
+PEOPLE = {}
+
+
 def card(lg, W, s, parts, latin, dist):
     t = lambda v: wrap(lg, v[lg], latin)
     adds = "".join('<li><span class="hpart" data-part="%s">%s</span></li>' % (a, e(parts[a][lg])) for a in s.get("adds") or [])
     more = ['<p>%s</p>' % t(s["more"])]
+    who = t(s["who"])
+    if s.get("person") in PEOPLE:
+        who = '<a href="/%s/people/%s/">%s</a>' % (lg, s["person"], who)
     q = s.get("quote")
     if q:
         note = '<p class="hnote">%s</p>' % e(W["fa_quote"]) if lg == "fa" and q.get("fa_note") else ""
@@ -187,7 +193,11 @@ def card(lg, W, s, parts, latin, dist):
             links.append('<a href="/%s/wiki-%s/"%s>%s</a>' % (g, w, "" if g == lg else ' hreflang="en" lang="en"', e(ti)))
         more.append('<p class="hwiki">%s %s</p>' % (e(W["wiki"]), "، ".join(links) if lg == "fa" else ", ".join(links)))
     more.append('<p class="hsrc">%s: %s</p>' % (e(W["sources"]), "; ".join('<a href="%s" rel="noopener">%s</a>' % (e(r["url"]), wrap(lg, r["title"], latin)) for r in s["sources"])))
-    if s.get("person") is None:
+    also = [x for x in s.get("people_also") or [] if x in PEOPLE]
+    if also:
+        more.append('<p class="hpeople">%s: %s</p>' % (e(W["people_also"]), ("، " if lg == "fa" else ", ").join(
+            '<a href="/%s/people/%s/">%s</a>' % (lg, x, wrap(lg, PEOPLE[x]["name"][lg], latin)) for x in also)))
+    if s.get("person") is None and not also:
         more.append('<p class="hnote">%s</p>' % e(W["no_profile"]))
     more.append('<p class="hnote">%s</p>' % e(W["draft"]))
     if s.get("place"):
@@ -197,7 +207,7 @@ def card(lg, W, s, parts, latin, dist):
             '<p class="hwho"><strong>%s</strong></p><p class="hmeta">%s%s</p><p class="hidea">%s</p>'
             '<ul class="hadds" aria-label="%s">%s</ul>'
             '<details class="hmore"><summary>%s</summary><div class="hdetail">%s</div></details></div></li>'
-            % (s["id"], s["id"], year_text(lg, W, s["year"]), t(s["who"]), t(s["when"]), place, t(s["idea"]), e(W["adds"]), adds, e(W["more"]), "".join(more)))
+            % (s["id"], s["id"], year_text(lg, W, s["year"]), who, t(s["when"]), place, t(s["idea"]), e(W["adds"]), adds, e(W["more"]), "".join(more)))
 
 
 def from_adds(d):
@@ -239,6 +249,9 @@ def block(d, lg, dist):
 def inject(dist):
     """Under each era heading of the page in en and fa. Returns the number of pages written."""
     d = load()
+    import people_of_science
+    PEOPLE.clear()
+    PEOPLE.update({p["id"]: p for p in people_of_science.load().get("people") or []})
     heads = md_headings()
     n_era = len(d["eras"])
     n = 0
