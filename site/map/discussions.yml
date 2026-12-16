@@ -15,17 +15,17 @@ stages:
 - decided
 - recorded
 coverage:
-  ideas: 58
-  steps: 227
+  ideas: 59
+  steps: 229
   in_log: 31
   quote_exact: 6
   quote_edited: 26
   quote_not_in_log: 11
-  private_pending: 18
+  private_pending: 19
   challenged: 5
   with_commits: 40
   comments: 0
-  no_author_words: 16
+  no_author_words: 17
 discussions:
 - id: osos/I-002
   title: A visible history for every page and record
@@ -3578,6 +3578,43 @@ discussions:
     stage: recorded
     consent: public
     turning: false
+- id: osos/I-057
+  title: Learn the errors in your own thinking
+  kind: idea
+  state: proposed
+  story:
+    said: The author, 2026-12-16, in a conversation that is not public.
+    challenged: Nothing on record yet.
+    changed: '2026-12-16: recorded as an idea from the author''s direction (AI draft; not confirmed by a person).'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 1
+    recorded: 0
+  pending: 1
+  steps:
+  - n: 1
+    type: private
+    at: '2026-12-16'
+    by: author
+    source:
+      kind: private-chat
+    consent: pending
+    note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
+    stage: said
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-16'
+    text: recorded as an idea from the author's direction (AI draft; not confirmed by a person)
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-057
+    stage: decided
+    consent: public
+    turning: true
 - id: osos/I-056
   title: Profiles on the open social web
   kind: idea

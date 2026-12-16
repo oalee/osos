@@ -1316,6 +1316,22 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Implemented by: not implemented; saved as an idea
   - Supersedes or revisits: relates to the project [Farsi video explanations](projects/video-explanations-farsi/video-explanations-farsi.md)
 
+(i-057)=
+### I-057 · Idea · proposed (2026-12-16)
+
+**Learn the errors in your own thinking: fallacies, cognitive biases and critical thinking, as the defence against propaganda**
+
+`osos/I-057` · audience: general · Propaganda works through errors in human thinking, so OSOS teaches people to spot those errors in their own thinking, with examples from real propaganda such as the Woman Life Freedom case, in Farsi and English.
+
+- **Idea:** The author: propaganda is a bug in democracy; dictatorships and fascist states use it, with brainwashing and manipulation, to control people. Human thinking has errors unless we practise critical thinking, most people have not, and those who want to control people have no reason to teach it. So people should learn about fallacies and cognitive errors, their own included (the author's instructions of 2026-12-16, put into plain English).
+- **Problem addressed:** the problem "Propaganda: a bug in democracy" on the problems page.
+- **Coordinator's notes:** the author said critical thinking is not in the Islamic Republic's curriculum. Iran's middle schools do have a course called Thinking and Lifestyle, and Iranian textbook studies find critical thinking taught unevenly (search of 2026-12-16; not read in full), so the problem page lists this as not yet known rather than as a fact. Which ways of teaching critical thinking protect against propaganda, and for how long, needs a literature review before a course is designed. Part 2 of the propaganda video series (the mind's shortcuts) is a first piece. Saved as an idea; nothing is built.
+- **Status history:**
+  - 2026-12-16 recorded as an idea from the author's direction (AI draft; not confirmed by a person)
+- **Links:**
+  - Implemented by: not implemented; saved as an idea
+  - Supersedes or revisits: relates to [I-019](#i-019) (the propaganda series)
+
 (i-056)=
 ### I-056 · Idea · proposed (2026-12-12)
 

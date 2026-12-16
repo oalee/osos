@@ -1,12 +1,16 @@
 # A problem record for the problem -> proposal process (docs/VTAIWAN-FOR-OSOS.md, option C). AI draft, not reviewed by a person.
 # The first problem OSOS works on, in the author's words of 2026-12-16 (put into plain English). Listed first on /en/problems/.
 id: propaganda
-title: "Propaganda steers people, and the biggest propaganda often wins"
+title: "Propaganda: a bug in democracy"
 plain: >-
-  Propaganda can manipulate people and steer whole movements. In many cases the biggest, best-run propaganda wins,
-  and that is a danger to democracy. The first case study is the Woman Life Freedom movement and the propaganda around it:
-  to understand how it worked, to help people see it, and to make propaganda by the regime or any other bad actor stop working.
-raised_by: "The author, 2026-12-16 (put into plain English)"
+  In software, a bug is something that goes wrong. Propaganda is a bug in democracy: democracy expects people to form their own
+  views, but propaganda, brainwashing and manipulation steer what they think, and in many cases the biggest, best-run propaganda
+  wins. Dictatorships and fascist states use it to control their people. It works because human thinking has errors: thinking
+  shortcuts, cognitive biases and fallacies. Critical thinking guards against them, but it takes practice, most people have not had
+  it, and those who want to control people have no reason to teach it. The case study is the Woman Life Freedom movement and the
+  propaganda around it: to understand how it worked, to help people see it and learn the errors in their own thinking, and so to
+  make propaganda by the regime or any other bad actor stop working.
+raised_by: "The author, 2026-12-16, twice (put into plain English)"
 made_by: "AI: claude-opus-5-5"
 human_reviewed: false
 case: wlf-propaganda
@@ -32,3 +36,6 @@ proposals:
   - slug: wlf-research-methodology
     cost: "About €3,600 to €7,500, an estimate. Researcher time is not included."
     needs: "An ethics approval and legal check, researcher time, and funding (none yet)."
+unknown:                          # what we do not know yet (shown as such; never stated as a fact until sourced)
+  - "How much Iran's schools teach critical thinking. Middle school has a course called Thinking and Lifestyle, and Iranian studies of textbooks find critical thinking taught unevenly; whether it is left out on purpose has not been checked."
+  - "Which ways of teaching critical thinking actually protect people against propaganda, and for how long."

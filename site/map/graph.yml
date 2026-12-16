@@ -186,6 +186,7 @@ records:
   - {id: I-054, scope: osos, kind: idea, audience: general, status: proposed, title: "The thesis becomes papers; its future work becomes proposals"}
   - {id: I-055, scope: osos, kind: idea, audience: general, status: proposed, title: "Our own Farsi voice: an open recording, then a model trained on it"}
   - {id: I-056, scope: osos, kind: idea, audience: general, status: proposed, title: "Profiles on the open social web (a small ActivityPub server)"}
+  - {id: I-057, scope: osos, kind: idea, audience: general, status: proposed, title: "Learn the errors in your own thinking: fallacies, cognitive biases and critical thinking, as the defence against propaganda"}
   - {id: P-001, scope: wlf-propaganda, kind: problem, audience: general, status: open, title: "The WLF tweet data are not labelled"}
   - {id: Q-002, scope: osos, kind: question, audience: technical, status: open, title: "Which writing and review editor?"}
   - {id: Q-006, scope: osos, kind: question, audience: technical, status: open, title: "ORCID login"}
@@ -714,6 +715,8 @@ links:
   - {from: osos/I-055, type: relates-to, to: video-explanations-farsi}
   - {from: osos/I-055, type: serves, to: way/w-3, by: ai}
   - {from: osos/I-056, type: relates-to, to: osos/I-052}
+  - {from: osos/I-057, type: relates-to, to: osos/I-019}
+  - {from: osos/I-057, type: serves, to: way/w-5, by: ai}
   - {from: osos/D-042, type: relates-to, to: collaborative-editor}
   - {from: osos/D-042, type: relates-to, to: wlf-propaganda}
   - {from: osos/I-056, type: serves, to: way/w-4, by: ai}
@@ -988,7 +991,7 @@ proposals:
   - {slug: wiki-import, title: "Import scientific knowledge from Wikipedia", page: "proposals/wiki-import/wiki-import.md", repo: osos/osos, summary: "Queued, not started: bring Wikipedia's scientific articles into the OSOS wiki and map (CC BY-SA, attributed per revision), add plain versions, lessons and connections; three scopes from about 100 to 1.8 million articles, compared by cost.", status: proposal, cost: "AI tokens: A $2 to $33, B $32 to $1,010, C $5,686 to $334,276 (or on demand); hosting €0 to €1,026 a year; review 42 h (A) to 5,927 h (C) at a rate not yet set", part_of: osos, addresses: [osos/I-016], about: [open-science, knowledge-graphs, science-communication, plain-language]}
 # bugs: flaws found in a theory, argument, claim or institution. evidence lists work keys; affects lists topic or claim ids.
 bugs:
-  - {id: manipulation, title: "People can be manipulated: propaganda works", statement: "Democracy assumes that citizens form their own views, but organised campaigns use propaganda, bots and coordinated accounts to manipulate public opinion, and some of them change what people talk about.", evidence: [woolley2018computational, kermani2023mahsaamini], affects: [topic/democracy]}
+  - {id: manipulation, title: "People can be manipulated: propaganda works", statement: "Democracy assumes that citizens form their own views, but organised campaigns use propaganda, bots and coordinated accounts to manipulate public opinion, and some of them change what people talk about. Dictatorships use the same tools to control their people.", evidence: [woolley2018computational, kermani2023mahsaamini], affects: [topic/democracy]}
 # claims: one sourced statement each. source lists work keys; source_url is used when the source is not a work.
 claims:
   - {id: "vtaiwan-uber-regulation", title: "vTaiwan's Uber case ended in a new regulation", statement: "In the vTaiwan Uber case, the administration pledged on 23 May 2016 to ratify all Pol.is consensus items, and an amended regulation took effect on 25 October 2016.", source: [hsiao2018vtaiwan], source_url: "https://doi.org/10.31235/osf.io/xyhft", note: "Insider account: the authors ran vTaiwan. Accessed 2026-12-10.", supports: [case/vtaiwan, taiwan-vtaiwan], contradicts: []}
