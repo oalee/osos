@@ -15,12 +15,12 @@ Translations are gettext PO files stored in Git, one per page and language, in `
 
 ## Farsi (fa)
 
-Whole language: 4313 sentences translated (4208 of them AI drafts not yet reviewed by a person, 105 reviewed), 226 fuzzy, 2087 untranslated.
+Whole language: 4309 sentences translated (4204 of them AI drafts not yet reviewed by a person, 105 reviewed), 232 fuzzy, 2086 untranslated.
 
 | Page | Translated / fuzzy / untranslated | AI draft | Reviewed |
 | --- | --- | --- | --- |
 | [index.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/index.po) | 16 / 0 / 0 | 16 | 0 |
-| [what-is-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/what-is-science.po) | 24 / 0 / 1 | 24 | 0 |
+| [what-is-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/what-is-science.po) | 20 / 6 / 0 | 20 | 0 |
 | [what-is-open-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/what-is-open-science.po) | 27 / 0 / 1 | 27 | 0 |
 | [what-is-open-source.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/what-is-open-source.po) | 20 / 0 / 1 | 20 | 0 |
 | [open-source-open-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/open-source-open-science.po) | 23 / 0 / 2 | 23 | 0 |
@@ -337,7 +337,7 @@ Derived from the design document. How they are made: see the media README (`proj
 | [vision.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/vision.md) | AI: claude-fable-5-2, from the author's direction of 2026-12-16 | [prompt 53](/provenance/prompts/53-fable-vision-page-public-school-of-science.md) | no |
 | [what-is-open-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/what-is-open-science.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 31](/provenance/prompts/31-w5-basics-path-retire-tabs-learn-vision.md) | no |
 | [what-is-open-source.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/what-is-open-source.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 31](/provenance/prompts/31-w5-basics-path-retire-tabs-learn-vision.md) | no |
-| [what-is-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/what-is-science.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 31](/provenance/prompts/31-w5-basics-path-retire-tabs-learn-vision.md) | no |
+| [what-is-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/what-is-science.md) | AI: claude-fable-5-2 | [prompt 54](/provenance/prompts/54-fable-what-is-science-semmelweis.md) | no |
 | [wiki.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/wiki.md) | AI: claude-opus-5-5 (index); page summaries quoted from Wikipedia | [prompt 40](/provenance/prompts/40-opus-wiki-import-proposal-seed.md) | no |
 | [wiki/wiki-anthropology.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/wiki/wiki-anthropology.md) | Wikipedia contributors (quoted lead summary); AI: claude-opus-5-5 (plain version, page assembly) | [prompt 40](/provenance/prompts/40-opus-wiki-import-proposal-seed.md) | no |
 | [wiki/wiki-applied-sciences.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/wiki/wiki-applied-sciences.md) | Wikipedia contributors (quoted lead summary); AI: claude-opus-5-5 (plain version, page assembly) | [prompt 40](/provenance/prompts/40-opus-wiki-import-proposal-seed.md) | no |
