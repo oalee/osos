@@ -9,6 +9,7 @@ import TableHeader from '@tiptap/extension-table-header';
 import TableCell from '@tiptap/extension-table-cell';
 import { Markdown } from 'tiptap-markdown';
 import { Plugin, TextSelection } from '@tiptap/pm/state';
+import { Decoration, DecorationSet } from '@tiptap/pm/view';
 import { MarkdownSerializerState } from 'prosemirror-markdown';
 import { splitFront, protect, expand, splitBlocks, reconcile, joinPieces, unescapeCitations } from './docmodel.js';
 import { COMMENT_SEP, cleanComment, ID_RE, newId } from './critic.js';
@@ -156,6 +157,16 @@ function suggestPlugin(getMode, reviewer) {
   });
 }
 
+// a MyST label line such as `(sec:snap)=` is a target for links, not text for a reader: keep it in the file, do not show it
+const LABEL_LINE = /^\([A-Za-z0-9_:.\-]+\)=$/;
+function labelPlugin() {
+  return new Plugin({ props: { decorations(state) {
+    const out = [];
+    state.doc.forEach((n, off) => { if (n.type.name === 'paragraph' && LABEL_LINE.test(n.textContent.trim())) out.push(Decoration.node(off, off + n.nodeSize, { class: 'md-label', 'aria-hidden': 'true' })); });
+    return DecorationSet.create(state.doc, out);
+  } } });
+}
+
 export function createRich(el, { onChange, onSelect, reviewer = () => false }) {
   let suggesting = false;
   const editor = new Editor({
@@ -166,7 +177,7 @@ export function createRich(el, { onChange, onSelect, reviewer = () => false }) {
       Image, Table.configure({ resizable: false }), TableRow, TableHeader, TableCell,
       SuggestAdd, SuggestDel, CommentMark, CommentPoint, RawInline, RawBlock,
       Markdown.configure({ html: true, tightLists: true, bulletListMarker: '-', linkify: false, breaks: false, transformPastedText: false }),
-      Extension.create({ name: 'suggestMode', priority: 1000, addProseMirrorPlugins: () => [suggestPlugin(() => suggesting, reviewer)] }),
+      Extension.create({ name: 'suggestMode', priority: 1000, addProseMirrorPlugins: () => [suggestPlugin(() => suggesting, reviewer), labelPlugin()] }),
     ],
     editorProps: { attributes: { class: 'rich-doc', spellcheck: 'true' } },
     onUpdate: () => onChange && onChange(),

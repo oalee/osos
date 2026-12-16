@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 START = "try-me.md"
 SEED = """# Try the OSOS editor
 
-This is a practice document. Everything you write here is deleted within a day and is never published. Other visitors may be typing in it too. The editor opens in Source view; click "Rich text" at the top to see the page as it reads.
+This is a practice document. Everything you write here is deleted within a day and is never published. Other visitors may be typing in it too. The editor opens in Rich text view; click "Source" at the top to see the Markdown.
 
 ## What to try
 

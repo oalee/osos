@@ -809,6 +809,8 @@ class Store:
             elif act == "resolve":
                 if t["kind"] != "comment":
                     raise Api(400, "Suggestions are accepted or rejected")
+                if user["role"] == "reviewer":
+                    raise Api(403, "Only the author can resolve a comment")
                 t["status"] = "resolved"; t["closed_by"] = self.nm(user, fid); t["closed"] = me["t"]
             elif act == "reopen":
                 if t["status"] not in ("resolved",):

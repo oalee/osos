@@ -225,7 +225,7 @@ function threadCard(t, it, { active, onFocus }) {
     card.append(row, replyBox(t, (v) => act({ action: 'reply', tid: t.id, text: v })));
   } else {
     card.append(stateChip(t), messageEls(t), replyBox(t, (v) => act({ action: 'reply', tid: t.id, text: v })),
-      el('div', { class: 'row' }, el('button', { class: 'btn small', onclick: (e) => { e.stopPropagation(); resolveThread(t.id, it); } }, 'Resolve')));
+      S.reviewer ? '' : el('div', { class: 'row' }, el('button', { class: 'btn small', onclick: (e) => { e.stopPropagation(); resolveThread(t.id, it); } }, 'Resolve')));
   }
   return card;
 }
@@ -329,7 +329,7 @@ async function resolveThread(tid, it) {
     return;
   }
   await act({ action: 'resolve', tid });
-  toast('Comment resolved. It stays under Resolved.', 'ok', { label: 'Undo', fn: () => reopenThread(tid) });
+  toast('Comment resolved. It stays under Decided.', 'ok', { label: 'Undo', fn: () => reopenThread(tid) });
 }
 async function reopenThread(tid) {
   const t = th(tid); if (!t) return;
@@ -566,9 +566,9 @@ function renderRevbar() {
   const sugg = all.filter((t) => t.kind === 'suggestion' && t.status === 'open').length;
   if (!S.reviewer && sugg > 0) bar.append(el('button', { class: 'btn small primary', onclick: () => decideAll('accepted') }, `Accept all (${sugg})`), el('button', { class: 'btn small', onclick: () => decideAll('rejected') }, 'Reject all'));
   const resolved = all.filter((t) => t.status === 'resolved' || (t.kind === 'suggestion' && (t.status === 'accepted' || t.status === 'rejected'))), lost = all.filter((t) => t.status === 'open' && !t.anchored && t.kind === 'comment');
-  bar.append(el('button', { class: 'btn small', id: 'btn-resolved', onclick: () => { S.panel = !S.panel; renderPanel(); } }, `Resolved (${resolved.length})` + (lost.length ? ` · Text changed (${lost.length})` : '')));
+  bar.append(el('button', { class: 'btn small', id: 'btn-resolved', onclick: () => { S.panel = !S.panel; renderPanel(); } }, `Decided (${resolved.length})` + (lost.length ? ` · Text changed (${lost.length})` : '')));
   if (PHONE() && !left.childNodes.length && !(!S.reviewer && sugg > 0)) bar.className = '';   // nothing to show: the Resolved list is under More
-  S.resolvedLabel = `Resolved (${resolved.length})` + (lost.length ? ` · Text changed (${lost.length})` : '');
+  S.resolvedLabel = `Decided (${resolved.length})` + (lost.length ? ` · Text changed (${lost.length})` : '');
   renderPanel();
   document.title = (S.highlight.length || (sn && sn.ids && !S.sinceDismissed) ? `(${(sn && sn.ids ? sn.ids.length : 0)}) ` : '') + 'OSOS Writing';
 }
@@ -590,13 +590,13 @@ function renderPanel() {
   const all = Object.values(S.threads);
   const resolved = all.filter((t) => t.status === 'resolved' || (t.kind === 'suggestion' && (t.status === 'accepted' || t.status === 'rejected'))).sort((a, b) => (b.closed || '').localeCompare(a.closed || ''));
   const lost = all.filter((t) => t.status === 'open' && !t.anchored && t.kind === 'comment');
-  p.replaceChildren(el('div', { class: 'ptitle' }, 'Resolved comments', el('button', { class: 'x', onclick: () => { S.panel = false; renderPanel(); } }, '×')));
+  p.replaceChildren(el('div', { class: 'ptitle' }, 'Decided', el('button', { class: 'x', onclick: () => { S.panel = false; renderPanel(); } }, '×')));
   const row = (t, label, btn) => el('div', { class: 'prow' }, el('div', { class: 'pq' }, '“' + short(t.quote || (t.old ? t.old + ' \u2192 ' : '') + (t.new || ''), 70) + '”'), el('div', { class: 'pm' }, t.messages.length ? `${t.messages[0].who}: ${short(t.messages[t.messages.length - 1].text, 90)}` : `${t.author} suggested this`), el('div', { class: 'pw' }, label), btn);
-  lost.forEach((t) => p.append(row(t, 'The text was changed, so this comment has no place in the text.', el('button', { class: 'btn small', onclick: () => act({ action: 'resolve', tid: t.id }) }, 'Resolve'))));
+  lost.forEach((t) => p.append(row(t, 'The text was changed, so this comment has no place in the text.', S.reviewer ? null : el('button', { class: 'btn small', onclick: () => act({ action: 'resolve', tid: t.id }) }, 'Resolve'))));
   resolved.forEach((t) => t.kind === 'suggestion'
     ? p.append(row(t, `${t.status === 'accepted' ? 'Accepted' : 'Declined'} by ${t.closed_by || ''} ${t.closed ? fmtShort(t.closed) : ''}${t.reason ? ' · Reason: ' + t.reason : ''}`, null))
     : p.append(row(t, `Resolved by ${t.closed_by || ''} ${t.closed ? fmtShort(t.closed) : ''}`, el('button', { class: 'btn small', onclick: () => reopenThread(t.id) }, 'Reopen'))));
-  if (!resolved.length && !lost.length) p.append(el('div', { class: 'none' }, 'Nothing resolved yet.'));
+  if (!resolved.length && !lost.length) p.append(el('div', { class: 'none' }, 'Nothing decided yet.'));
   p.className = 'on';
 }
 
@@ -842,7 +842,7 @@ async function openFile(id) {
     enterView(S.view, f.text);
     S.dirty = false; status(status.last);
     // first visit (no view chosen yet): an author lands in Source when live typing works for this document (typing together only works there); otherwise Rich text
-    if (S.landAuto && !S.reviewer && S.view === 'rich' && await startLive(id)) { S.landAuto = false; enterView('source'); status('Live: changes are shared as you type and saved without a button'); }
+    if (S.landAuto && !S.reviewer && !S.me.guest && S.view === 'rich' && await startLive(id)) { S.landAuto = false; enterView('source'); status('Live: changes are shared as you type and saved without a button'); }
     else if (S.view === 'source' && await startLive(id)) { enterView(S.view); status('Live: changes are shared as you type and saved without a button'); }
     if (f.uncommitted && !S.reviewer) { if (PHONE()) banner('Earlier edits are saved along with yours.'); else toast('This file already had changes in Git that are not committed. They are included in the next save.', 'warn'); }
     renderFiles(); renderRevbar();
@@ -980,7 +980,7 @@ function openMore() {
   const row = (label, fn, { sub, disabled } = {}) => el('button', { class: 'more-row', disabled: disabled || null, onclick: () => { closeModal(); setTimeout(fn, 0); } }, el('span', {}, label), sub ? el('span', { class: 'sub' }, sub) : null);
   const n = S.openCount || 0, dark = document.documentElement.dataset.theme === 'dark';
   const rows = [row('Comments' + (n ? ` (${n})` : ''), () => $('#btn-sheet').click(), { sub: 'Read and answer', disabled: !S.id }),
-    row(S.resolvedLabel || 'Resolved (0)', () => { S.panel = true; renderPanel(); }, { disabled: !S.id })];
+    row(S.resolvedLabel || 'Decided (0)', () => { S.panel = true; renderPanel(); }, { disabled: !S.id })];
   if (!S.reviewer) rows.push(row('History', () => $('#btn-history').click(), { sub: 'Earlier versions of this file', disabled: $('#btn-history').disabled }),
     row('Save version', () => $('#btn-version').click(), { sub: 'Give this moment a name', disabled: !S.id }));
   if (!$('#btn-ask').hidden) rows.push(row('Ask the data', () => $('#btn-ask').click(), { sub: 'Ask the author to run a table' }));
@@ -1063,6 +1063,10 @@ async function start() {
   if (S.reviewer) S.view = 'rich';
   if (PHONE()) document.body.classList.add('nofiles');
   setName();
+  if (S.me.guest && (S.me.roots || []).length === 1 && S.me.roots[0] === 'Sandbox') {   // practice space: say once, in the page, that it is cleared
+    S.view = 'rich'; S.landAuto = false;
+    $('#revbar').before(el('div', { id: 'sandbox-note', role: 'note' }, 'Practice space: what you write here is deleted within a day and never published.'));
+  }
   if (S.reviewer) { $('#btn-version').hidden = true; $('#btn-history').hidden = true; }
   $('#btn-guest').hidden = S.reviewer || !!S.me.guest;
   $('#btn-more').replaceChildren('More', el('span', { class: 'badge', hidden: true }));

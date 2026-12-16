@@ -58,9 +58,9 @@ async function ctx(b, url, w = 1440, h = 900) {
   check('reviewer sees reply', rep >= 0, rep + 'ms');
   await a.click('.card.comment >> text=Resolve');
   await a.waitForTimeout(1500);
-  check('resolve keeps thread: author Resolved (1)', (await a.innerText('#btn-resolved')).includes('Resolved (1)'));
+  check('resolve keeps thread: author Decided (1)', (await a.innerText('#btn-resolved')).includes('Decided (1)'));
   check('mark removed from text but quote kept', await a.evaluate(() => !document.querySelector('.rich-doc mark.cm-hl') && window.__osos.rich.commit().includes('intricate interplay of propaganda') && !window.__osos.rich.commit().includes('{>>c')));
-  const rres = await wait(r, () => document.querySelector('#btn-resolved') && document.querySelector('#btn-resolved').textContent.includes('Resolved (1)'));
+  const rres = await wait(r, () => document.querySelector('#btn-resolved') && document.querySelector('#btn-resolved').textContent.includes('Decided (1)'));
   check('reviewer sees it resolved', rres >= 0);
   await r.click('#btn-resolved'); await r.screenshot({ path: '/shots/collab1-resolved-panel.png' });
   await r.click('#resolved-panel >> text=Reopen');

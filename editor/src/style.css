@@ -49,7 +49,14 @@ input[type=text], input[type=search], textarea { font: inherit; color: var(--ink
 .sep { width: 1px; height: 20px; background: var(--line); margin: 0 6px; }
 .hint { color: var(--muted); font-size: 13px; }
 #mode-switch button.on { background: var(--accent); }
-#pane-rich.suggesting .rich-doc { box-shadow: inset 3px 0 0 #2f9e5b; }
+/* the "you are suggesting" bar: authors only (a reviewer always suggests), and beside the text, never touching it */
+body:not(.reviewer) #pane-rich.suggesting .rich-doc { border-left: 3px solid #2f9e5b; padding-left: 12px; margin-left: -15px; }
+.rich-doc .md-label { display: none; }
+/* selected text: dark text on a clear blue, readable on a phone too */
+.rich-doc ::selection, .rich-doc::selection, #preview ::selection { background: #b3d4ff; color: #111; }
+.rich-doc .ProseMirror-selectednode { outline: 2px solid var(--accent); }
+[data-theme=dark] .rich-doc ::selection, [data-theme=dark] #preview ::selection { background: #2d5aa0; color: #fff; }
+#sandbox-note { padding: 5px 14px; font-size: 13px; background: var(--panel2); border-bottom: 1px solid var(--line); color: var(--muted); }
 
 #body { display: flex; flex: 1; min-height: 0; }
 #files { width: 250px; flex: none; background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 10px; gap: 8px; min-height: 0; }
@@ -270,7 +277,6 @@ span.raw-i code.raw-i { font: .85em ui-monospace, Menlo, Consolas, monospace; ba
   body.sel-on #toolbar .tb.sg { display: inline-block; }
   #toolbar .hint, #toolbar .seg { display: none; }
   #cm .cm-gutters { display: none; }
-  .reviewer #pane-rich.suggesting .rich-doc { box-shadow: none; }
   body.ed-focus .scroll, body.ed-focus #cm .cm-scroller { padding-bottom: 56px; }
   #status-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #revbar { padding: 5px 10px; }
