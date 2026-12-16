@@ -22,25 +22,25 @@ total:
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 754.76
-  ai_covered_eur: 695.31
+  ai_covered_usd: 755.66
+  ai_covered_eur: 696.14
   money_spent_eur_excl_server: 583.94
-  tokens: 1821453915
-  requests: 13650
+  tokens: 1826285058
+  requests: 13677
   server_eur: null
 reconciliation:
   ai_usage_yml:
-    requests: 13650
-    tokens: 1821453916
-    cost_usd: 754.76
+    requests: 13677
+    tokens: 1826285059
+    cost_usd: 755.66
     api_usd: 0
-    covered_usd: 754.76
+    covered_usd: 755.66
   tasks_yml:
-    requests: 13650
-    tokens: 1821453915
-    cost_usd: 754.76
+    requests: 13677
+    tokens: 1826285058
+    cost_usd: 755.66
     api_usd: 0.0
-    covered_usd: 754.76
+    covered_usd: 755.66
   match: true
   note: ai-usage.yml is written by `tokens`; a difference means the transcripts grew between the two runs. Run `tokens` then `tasks` together.
   author_minutes_total: 824.4
@@ -250,13 +250,13 @@ projects:
 - tickets: 76
   author_minutes: 747.3
   author_eur: 402.51
-  tokens_total: 1698064182
-  requests: 12889.0
+  tokens_total: 1702895325
+  requests: 12916.0
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 715.87
-  ai_covered_eur: 659.49
+  ai_covered_usd: 716.77
+  ai_covered_eur: 660.32
   server_eur: null
   total_eur_excl_server: 542.51
   paid_by:
@@ -371,19 +371,19 @@ tasks:
   author_minutes: 384.7
   author_eur: 207.18
   tokens:
-    input: 3266
+    input: 3288
     cache_write_5m: 0
-    cache_write_1h: 2304947
-    cache_read: 223952596
-    output: 707197
-  tokens_total: 226968006
-  requests: 1293.0
+    cache_write_1h: 2313552
+    cache_read: 225629063
+    output: 709158
+  tokens_total: 228655061
+  requests: 1300.0
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 77.3871
-  ai_covered_eur: 71.2917
+  ai_covered_usd: 77.8305
+  ai_covered_eur: 71.7002
   list_usd_direct: 0.0
-  list_usd_coordinator_estimate: 77.3871
+  list_usd_coordinator_estimate: 77.8305
   server_eur: null
   agents: 0
   models:
@@ -2824,18 +2824,18 @@ tasks:
   author_minutes: 0.0
   author_eur: 0.0
   tokens:
-    input: 16610
-    cache_write_5m: 28424453
+    input: 16656
+    cache_write_5m: 28445865
     cache_write_1h: 0
-    cache_read: 888081185
-    output: 8325076
-  tokens_total: 924847324
-  requests: 8046
+    cache_read: 891194491
+    output: 8334400
+  tokens_total: 927991412
+  requests: 8066
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 457.9028
-  ai_covered_eur: 421.8359
-  list_usd_direct: 457.9028
+  ai_covered_usd: 458.361
+  ai_covered_eur: 422.258
+  list_usd_direct: 458.361
   list_usd_coordinator_estimate: 0.0
   server_eur: null
   agents: 199

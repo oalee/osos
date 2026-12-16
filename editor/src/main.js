@@ -23,6 +23,7 @@ const TYPES = { comment: { sign: '\u201c', word: 'Comment', one: 'Comments' }, q
 const RAISE = [['question', 'Ask a question'], ['error', 'Report an error'], ['claim', 'Needs evidence'], ['idea', 'Propose an idea']];
 const DRAFT_HELP = { comment: 'Comment\u2026  (Enter to send, Esc to cancel)', question: 'Your question\u2026  (Enter to send, Esc to cancel)', error: 'What is wrong?  (Enter to send, Esc to cancel)',
   claim: 'Why does this need evidence?  (Enter to send, Esc to cancel)', idea: 'Your idea\u2026  (Enter to send, Esc to cancel)' };
+const PUBLISHABLE = { question: 'Publish as a question\u2026', idea: 'Publish as an idea\u2026', error: 'Publish as an error\u2026', claim: 'Publish as a claim\u2026' };
 const EXTRA_LABEL = { error: 'What it should say', claim: 'What would show it' };
 const typeOf = (t) => t.type || (t.kind === 'suggestion' ? 'suggestion' : 'comment');
 const WIDE = () => window.innerWidth >= 1100;
@@ -166,6 +167,7 @@ function adopt(text, version, note) {
   const top = sc ? sc.scrollTop : 0;
   const cur = captureCursor();
   S.version = version; S.saved = S.baseText = text;
+  if ($('#pane-history').classList.contains('on')) { S.pending = text; S.dirty = false; if (note) banner(note); return; }   // History is open: do not close it under the reader; the new text shows when she goes back
   enterView(S.view, text); S.dirty = false;
   if (sc) sc.scrollTop = top;
   restoreCursor(cur);
@@ -238,7 +240,9 @@ function threadCard(t, it, { active, onFocus }) {
     card.append(el('div', { class: 'thead' }, typeTag(t), stateChip(t)), messageEls(t),
       t.extra ? el('div', { class: 'extra', dir: 'auto' }, el('b', {}, (EXTRA_LABEL[ty] || 'More') + ': '), t.extra) : '',
       replyBox(t, (v) => act({ action: 'reply', tid: t.id, text: v })),
-      S.reviewer ? '' : el('div', { class: 'row' }, el('button', { class: 'btn small', onclick: (e) => { e.stopPropagation(); resolveThread(t.id, it); } }, CLOSE_LABEL[ty] || 'Resolve')));
+      S.reviewer ? '' : el('div', { class: 'row' }, el('button', { class: 'btn small', onclick: (e) => { e.stopPropagation(); resolveThread(t.id, it); } }, CLOSE_LABEL[ty] || 'Resolve'),
+        PUBLISHABLE[ty] && S.me.promote && !t.record && !t.check ? el('button', { class: 'btn small publish-thread', title: "Make this public in the project's record. You see exactly what is written first.", onclick: (e) => { e.stopPropagation(); publishThread(t); } }, PUBLISHABLE[ty]) : null),
+      t.record || t.check ? el('div', { class: 'notice' }, 'Published: ' + (t.record || t.check)) : '');
   }
   return card;
 }
@@ -280,7 +284,7 @@ async function act(body) {
 function setThreads(list) {
   const sig = JSON.stringify(list);
   S.threads = Object.fromEntries(list.map((t) => [t.id, t]));
-  if (sig !== S.threadSig) { S.threadSig = sig; renderMargin(); renderRevbar(); renderTypebar(); }
+  if (sig !== S.threadSig) { S.threadSig = sig; renderMargin(); renderRevbar(); renderTypebar(); updateDiscussBtn(); if (S.discussOpen) paintDiscussion(); }
 }
 
 // comment drafts
@@ -448,7 +452,15 @@ function checkEntry(ed, c) {
   return { top, card, check: c.id };
 }
 /** Open items whose words were changed: never dropped, listed first. */
-function lostThreads() { return Object.values(S.threads).filter((t) => t.status === 'open' && !t.anchored && t.kind === 'comment' && (!S.filter || typeOf(t) === S.filter)); }
+function lostThreads() { return Object.values(S.threads).filter((t) => t.status === 'open' && !t.anchored && !t.unplaced && t.kind === 'comment' && (!S.filter || typeOf(t) === S.filter)); }
+/** G7: questions the author made from the discussion: they belong to a part of the document, not to a sentence. */
+function looseThreads() { return Object.values(S.threads).filter((t) => t.status === 'open' && t.unplaced && (!S.filter || typeOf(t) === S.filter)); }
+function looseCard(list) {
+  const card = el('div', { class: 'card loose' }, el('div', { class: 'sghead' }, `From the discussion (${list.length})`),
+    el('div', { class: 'chk-text' }, 'Questions made from what people wrote in the discussion. They belong to a part of the document, not to a sentence.'));
+  list.forEach((t) => { const c = threadCard(t, {}, { active: false }); c.style.position = 'static'; c.classList.add('inlost'); c.insertBefore(el('div', { class: 'quote', dir: 'auto' }, 'In: ' + (t.section || 'the whole document')), c.children[1] || null); card.append(c); });
+  return card;
+}
 function lostCard(list) {
   const card = el('div', { class: 'card lost' }, el('div', { class: 'sghead' }, `Lost its place (${list.length})`),
     el('div', { class: 'chk-text' }, 'The words these were raised on were changed. They stay here until someone closes them.'));
@@ -504,8 +516,9 @@ function renderMargin() {
   const focused = ae && ae.classList && ae.classList.contains('reply-in') ? { tid: ae.dataset.tid, draft: S.draft && ae === S.draft.ta, pos: ae.selectionStart } : null;
   const entries = S.view === 'rich' ? richEntries() : sourceEntries();
   if (S.draft) entries.push({ top: S.draft.top || 0, card: draftCard(), draft: true });
-  const lost = lostThreads();
+  const lost = lostThreads(), loose = looseThreads();
   if (lost.length) entries.push({ top: -1e9, card: lostCard(lost), lost: true });
+  if (loose.length) entries.push({ top: -1e9 + 1, card: looseCard(loose), lost: true });
   if (WIDE()) {
     const margin = S.view === 'rich' ? $('#rich-margin') : $('#preview-margin'), wrap = S.view === 'rich' ? $('#rich-wrap') : $('#preview-wrap');
     layoutMargin(margin, wrap, entries);
@@ -521,7 +534,7 @@ function renderMargin() {
   if (focused) { const ta = focused.draft ? S.draft.ta : document.querySelector(`.reply-in[data-tid="${focused.tid}"]`); if (ta) { ta.focus(); ta.setSelectionRange(focused.pos, focused.pos); } }
   if (S.draft && !S.draft.focused) { S.draft.focused = true; S.draft.ta.focus(); }
   renderBars();
-  const n = entries.filter((e) => !e.draft && !e.lost).length + lost.length;
+  const n = entries.filter((e) => !e.draft && !e.lost).length + lost.length + loose.length;
   renderTypebar();
   $('#btn-sheet').textContent = 'Comments' + (n ? ` (${n})` : '');
   $('#btn-sheet').hidden = WIDE();
@@ -896,6 +909,7 @@ async function openFile(id) {
     try { const b = await api('api/bib?id=' + encodeURIComponent(id)); renderCtx.bib = b.entries; renderCtx.bibFiles = b.files; } catch { renderCtx.bib = {}; renderCtx.bibFiles = []; }
     S.id = id; if (rootOf(id) !== S.root && S.roots.includes(rootOf(id))) setRoot(rootOf(id)); if (f.me_name) { S.me.name = f.me_name; setName(); } S.version = f.version; S.saved = f.text; S.baseText = f.text; S.since = f.since; S.sinceDismissed = false; S.highlight = []; S.sinceIdx = undefined; S.draft = null;
     S.threads = Object.fromEntries((f.threads || []).map((t) => [t.id, t])); S.threadSig = JSON.stringify(f.threads || []);
+    updateDiscussBtn(); updatePublishBtn();
     const parts = id.split('/');
     $('#title-name').textContent = parts[parts.length - 1].replace(/\.md$/, '');
     $('#title-path').textContent = parts.slice(0, -1).join(' / ');
@@ -1009,22 +1023,37 @@ async function openHistory() {
     const list = el('div', { class: 'hlist' }), detail = el('div', { class: 'hdetail scroll' }, el('div', { class: 'empty' }, h.commits.length ? 'Pick a save on the left to see what changed.' : 'No saves in Git yet.'));
     const rows = [];
     async function show(c, row) {
-      rows.forEach((r) => r.classList.remove('on')); row.classList.add('on');
+      rows.forEach((r) => r.classList.remove('on')); if (row) row.classList.add('on');
       detail.replaceChildren(el('div', { class: 'empty' }, 'Loading'));
       try {
         const d = await api(`api/diff?id=${encodeURIComponent(S.id)}&rev=${c.hash}`);
         detail.replaceChildren(
-          el('div', { class: 'dhead' }, el('h3', {}, d.message.split('\n')[0] || c.subject), el('div', { class: 'meta' }, `${d.author}  ·  ${fmtDate(d.date)}  ·  commit ${c.short}`)),
+          el('div', { class: 'dhead' }, el('h3', {}, d.message.split('\n')[0] || c.subject), el('div', { class: 'meta' }, `${d.author}  ·  ${fmtDate(d.date)}` + (S.reviewer ? '' : `  ·  commit ${c.short}`) + (d.suggested_by ? '  ·  suggested by ' + d.suggested_by : ''))),
           d.patch ? renderPatch(d.patch) : el('div', { class: 'dnone' }, 'No text changes in this save.'),
-          el('div', { class: 'row' }, el('button', { class: 'btn', title: 'Put this older version back as the current text. It becomes a new version; nothing is lost.', onclick: () => restore(c) }, 'Restore this version')));
+          el('div', { class: 'row' }, ...(d.threads || []).map((x) => el('button', { class: 'btn open-thread', onclick: () => { closeHistory(); setTimeout(() => focusThread(x.id), 150); } }, `Open the thread (${(TYPES[x.type] || TYPES.comment).word.toLowerCase()}, ${(STATE_LABEL[x.state] || x.state).toLowerCase()})`)),
+            S.reviewer ? null : el('button', { class: 'btn', title: 'Put this older version back as the current text. It becomes a new version; nothing is lost.', onclick: () => restore(c) }, 'Restore this version')));
       } catch (e) { detail.replaceChildren(el('div', { class: 'empty' }, e.message)); }
     }
+    const who = el('div', { class: 'hlist who-list', hidden: true });
+    const whoBtn = el('button', { class: 'btn small', id: 'btn-who', 'aria-pressed': 'false', onclick: async () => {
+      const on = whoBtn.getAttribute('aria-pressed') !== 'true'; whoBtn.setAttribute('aria-pressed', String(on)); whoBtn.classList.toggle('on', on);
+      who.hidden = !on; list.hidden = on;
+      if (on && !who.dataset.done) {
+        who.dataset.done = '1'; who.replaceChildren(el('div', { class: 'empty' }, 'Loading'));
+        try {
+          const b = await api('api/blame?id=' + encodeURIComponent(S.id));
+          who.replaceChildren(el('div', { class: 'hnote' }, b.note || ''), ...b.paragraphs.map((p) => el('button', { class: 'hrow wrow', title: 'Open the save that last changed this paragraph', onclick: () => show({ hash: p.hash, short: p.short, subject: p.how }, null) },
+            el('div', { class: 'hsub wtext', dir: 'auto' }, p.text), el('div', { class: 'hmeta' }, el('b', {}, p.author), '  ' + new Date(p.date).toLocaleDateString(undefined, { dateStyle: 'medium' })))));
+          if (!b.paragraphs.length) who.append(el('div', { class: 'empty' }, 'Nothing saved in Git yet.'));
+        } catch (e) { who.replaceChildren(el('div', { class: 'empty' }, e.message)); }
+      }
+    } }, 'Who wrote this');
     h.commits.forEach((c) => {
       const row = el('button', { class: 'hrow', onclick: () => show(c, row) }, el('div', { class: 'hsub' + (/^Version: /.test(c.subject) ? ' named' : '') }, c.subject || '(no message)'), el('div', { class: 'hmeta' }, el('b', {}, c.author), '  ' + fmtDate(c.date)));
       rows.push(row); list.append(row);
     });
     pane.replaceChildren(el('div', { class: 'hwrap' }, el('div', { class: 'hside' },
-      el('div', { class: 'hbar' }, el('button', { class: 'btn', onclick: closeHistory }, 'Back to writing'), el('b', {}, 'History')), h.note ? el('div', { class: 'hnote' }, h.note.text) : null, list), detail));
+      el('div', { class: 'hbar' }, el('button', { class: 'btn', onclick: closeHistory }, 'Back to writing'), el('b', {}, 'History'), el('span', { class: 'grow' }), whoBtn), h.note ? el('div', { class: 'hnote' }, h.note.text) : null, list, who), detail));
     if (rows[0]) rows[0].click();
   } catch (e) { pane.replaceChildren(el('div', { class: 'empty' }, e.message)); }
 }
@@ -1043,8 +1072,10 @@ function openMore() {
   const n = S.openCount || 0, dark = document.documentElement.dataset.theme === 'dark';
   const rows = [row('Comments' + (n ? ` (${n})` : ''), () => $('#btn-sheet').click(), { sub: 'Read and answer', disabled: !S.id }),
     row(S.resolvedLabel || 'Decided (0)', () => { S.panel = true; renderPanel(); }, { disabled: !S.id })];
-  if (!S.reviewer) rows.push(row('History', () => $('#btn-history').click(), { sub: 'Earlier versions of this file', disabled: $('#btn-history').disabled }),
-    row('Save version', () => $('#btn-version').click(), { sub: 'Give this moment a name', disabled: !S.id }));
+  rows.push(row('Discussion' + (S.discussN ? ` (${S.discussN})` : ''), () => $('#btn-discuss').click(), { sub: 'Write to everyone in this document', disabled: !S.id }),
+    row('History', () => $('#btn-history').click(), { sub: 'Earlier versions of this file', disabled: $('#btn-history').disabled }));
+  if (!S.reviewer) rows.push(row('Save version', () => $('#btn-version').click(), { sub: 'Give this moment a name', disabled: !S.id }));
+  if (!$('#btn-publish').hidden) rows.push(row('Publish this version', () => $('#btn-publish').click(), { sub: 'Make the text public, without comments' }));
   if (!$('#btn-ask').hidden) rows.push(row('Ask the data', () => $('#btn-ask').click(), { sub: 'Ask the author to run a table' }));
   if (!$('#btn-guest').hidden) rows.push(row('Invite a guest', () => $('#btn-guest').click(), { sub: 'A link for one more person' }));
   rows.push(row(dark ? 'Light colours' : 'Dark colours', () => $('#btn-theme').click()));
@@ -1060,6 +1091,107 @@ function renderTip() {
   t.replaceChildren(el('span', {}, 'Select a sentence, then tap Comment.'), el('button', { class: 'x', 'aria-label': 'Hide this tip', onclick: () => { try { localStorage.setItem('osos-editor-tip', '1'); } catch {} renderTip(); } }, '\u00d7'));
 }
 window.matchMedia('(max-width: 699px)').addEventListener('change', () => { renderRevbar(); renderTip(); updateChip(); });
+
+// ---- G7: the recorded discussion of a document or of one heading -----------------------------------------------------
+const discussThreads = () => Object.values(S.threads).filter((t) => t.kind === 'discussion');
+function updateDiscussBtn() {
+  const n = discussThreads().reduce((a, t) => a + t.messages.length, 0); S.discussN = n;
+  const b = $('#btn-discuss'); b.hidden = !S.id; b.textContent = 'Discussion' + (n ? ` (${n})` : '');
+}
+function sectionsOf() {
+  const out = [];
+  for (const l of (S.id ? getText() : '').split('\n')) { const m = l.match(/^#{1,3}\s+(.*)/); if (m) { const h = m[1].replace(/\s+/g, ' ').trim().slice(0, 120); if (h && !out.includes(h)) out.push(h); } }
+  return out;
+}
+function paintDiscussion() {
+  const box = $('#discuss-msgs'); if (!box) return;
+  const sec = S.discussSec || '';
+  const th_ = discussThreads().find((t) => (t.section || '') === sec);
+  const total = discussThreads().filter((t) => (t.section || '') !== sec).reduce((a, t) => a + t.messages.length, 0);
+  box.replaceChildren();
+  if (!th_ || !th_.messages.length) box.append(el('div', { class: 'none' }, sec ? 'Nobody has written about this part yet.' : 'Nobody has written about this document yet.'));
+  (th_ ? th_.messages : []).forEach((m, i) => box.append(el('div', { class: 'msg dmsg' + (m.flagged ? ' flagged' : '') },
+    el('div', { class: 'who' }, avatar(m.who, m.uid), el('b', {}, m.who), el('span', { class: 'when' }, fmtShort(m.t))),
+    el('div', { class: 'text', dir: 'auto' }, m.text),
+    m.question ? el('div', { class: 'notice' }, 'This became a question in the margin.')
+      : S.reviewer ? '' : el('button', { class: 'btn small to-question', onclick: async () => { const r = await act({ action: 'to_question', tid: th_.id, index: i }); if (r) { toast('Now a question in the margin.', 'ok'); paintDiscussion(); } } }, 'Turn into a question'))));
+  const other = $('#discuss-other'); if (other) other.textContent = total ? `${total} more message${total > 1 ? 's' : ''} in other parts of this document.` : '';
+  box.scrollTop = box.scrollHeight;
+}
+async function sendDiscussion(ta, warnBox, confirm) {
+  const v = ta.value.trim(); if (!v) return;
+  try {
+    const r = await api('api/thread', { id: S.id, action: 'discuss', section: S.discussSec || '', text: v, confirm: confirm || undefined });
+    ta.value = ''; warnBox.replaceChildren(); setThreads(r.threads); paintDiscussion();
+  } catch (e) {
+    if (e.status === 409 && e.data && e.data.warn) {
+      warnBox.replaceChildren(el('div', { class: 'warn-box', role: 'alert' }, e.message, el('div', { class: 'row' }, el('button', { class: 'btn small', onclick: () => warnBox.replaceChildren() }, 'Let me change it'), el('button', { class: 'btn small primary', onclick: () => sendDiscussion(ta, warnBox, true) }, 'Send anyway'))));
+    } else toast(e.message, 'err');
+  }
+}
+$('#btn-discuss').addEventListener('click', () => {
+  if (!S.id) return;
+  S.discussSec = S.discussSec && sectionsOf().includes(S.discussSec) ? S.discussSec : '';
+  const sel = el('select', { id: 'discuss-sec', 'aria-label': 'Which part' }, el('option', { value: '' }, 'The whole document'), ...sectionsOf().map((h) => el('option', { value: h }, short(h, 60))));
+  sel.value = S.discussSec; sel.addEventListener('change', () => { S.discussSec = sel.value; paintDiscussion(); });
+  const ta = el('textarea', { rows: 2, dir: 'auto', placeholder: 'Write to everyone in this document', 'aria-label': 'Write to everyone in this document' });
+  const warnBox = el('div', { id: 'discuss-warn' });
+  ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendDiscussion(ta, warnBox); } if (e.key === 'Escape') closeDiscussion(); });
+  const close = () => closeDiscussion();
+  const box = el('div', { class: 'modal discuss', role: 'dialog', 'aria-label': 'Discussion' }, el('h3', {}, 'Discussion: ' + $('#title-name').textContent), sel,
+    el('div', { class: 'notice' }, S.sandbox ? 'Practice only: deleted within a day. Not public.' : "Kept in the project's record. Read by the author and the invited reviewers. Not public."),
+    el('div', { id: 'discuss-msgs', class: 'dmsgs' }), el('div', { id: 'discuss-other', class: 'hint' }), warnBox, ta,
+    el('div', { class: 'row end' }, el('button', { class: 'btn ghost', onclick: close }, 'Close'), el('button', { class: 'btn primary', onclick: () => sendDiscussion(ta, warnBox) }, 'Send')));
+  box.dataset.sticky = '1'; S.discussOpen = true; showModal(box); paintDiscussion(); ta.focus();
+});
+function closeDiscussion() { S.discussOpen = false; closeModal(); }
+function focusThread(tid) {
+  if (!S.threads[tid]) return toast('That thread is no longer here.', 'warn');
+  S.highlight = [tid]; if (!WIDE()) S.sheet = true;
+  renderMargin(); renderRevbar();
+  const c = document.querySelector(`.card[data-tid="${tid}"]`);
+  if (c) { c.scrollIntoView({ block: 'center', behavior: 'smooth' }); c.classList.add('pulse'); setTimeout(() => c.classList.remove('pulse'), 1600); }
+}
+
+// ---- G5: the author names a version and it goes to the paper's public repository ----------------------------------------
+function updatePublishBtn() { const b = $('#btn-publish'); b.hidden = !(S.id && S.me && (S.me.publish || []).includes(S.id.split('/')[0])); }
+$('#btn-publish').addEventListener('click', async () => {
+  if (!S.id) return;
+  await flushSave();
+  let info; try { info = await api('api/publish?id=' + encodeURIComponent(S.id)); } catch (e) { return toast(e.message, 'err'); }
+  const input = el('input', { type: 'text', 'aria-label': 'Name of this version', placeholder: 'For example: Chapter 5 after the first review' });
+  const go = el('button', { class: 'btn primary', onclick: async () => {
+    if (!input.value.trim()) return input.focus();
+    go.disabled = true;
+    try { const r = await api('api/publish', { id: S.id, message: input.value, write: true }); closeModal(); toast(`Published as commit ${r.commit.slice(0, 7)}. It is in the paper's Git; the next site publish sends it.`, 'ok'); }
+    catch (e) { go.disabled = false; toast(e.message, 'err'); }
+  } }, 'Publish');
+  const bad = info.problems.length || info.unchanged; go.disabled = !!bad;
+  showModal(el('div', { class: 'modal publish', role: 'dialog', 'aria-label': 'Publish this version' }, el('h3', {}, 'Publish this version'),
+    el('p', {}, `The text of this document, without any comment or suggestion, is saved as a public commit in the paper's Git repository. Name on it: ${info.as}. Date: ${info.day}, no hour.`),
+    el('ul', { class: 'plain' }, el('li', {}, `${info.added} line${info.added === 1 ? '' : 's'} added, ${info.removed} removed since the last public version.`),
+      el('li', {}, `${info.marks} comment or suggestion mark${info.marks === 1 ? '' : 's'} stay${info.marks === 1 ? 's' : ''} private.` + (info.suggestions_left_out ? ` ${info.suggestions_left_out} suggestion${info.suggestions_left_out > 1 ? 's are' : ' is'} not accepted yet, so the old words are published.` : '')),
+      info.suggested_by_reviewer ? el('li', {}, 'The commit says "Suggested-by: a reviewer", never a name.') : null),
+    info.problems.length ? el('div', { class: 'warn-box', role: 'alert' }, ...info.problems) : info.unchanged ? el('div', { class: 'notice' }, 'This is already the latest public version.') : el('div', { class: 'notice ok' }, 'Check passed: no word of the private list, no handle, no link to an account.'),
+    input, el('div', { class: 'row end' }, el('button', { class: 'btn ghost', onclick: closeModal }, 'Cancel'), go)));
+  input.focus();
+});
+
+// ---- G9: the author publishes what a reviewer raised, after seeing exactly what will be written -------------------------
+async function publishThread(t) {
+  const ty = typeOf(t), first = ((t.messages[0] || {}).text || '').split(/(?<=[.?!])\s/)[0].slice(0, 120);
+  const title = el('input', { type: 'text', value: first, dir: 'auto', 'aria-label': 'Title in the record' });
+  const pre = el('pre', { class: 'promote-pre', dir: 'auto' }, 'Checking');
+  const go = el('button', { class: 'btn primary', disabled: true }, 'Publish');
+  const run = async (write) => { try { return await api('api/promote', { id: S.id, tid: t.id, title: title.value, write }); } catch (e) { return { ok: false, error: e.message, threads: null }; } };
+  const check = async () => { pre.textContent = 'Checking'; pre.classList.remove('bad'); go.disabled = true; const r = await run(false); if (r.ok) { pre.textContent = r.text; go.disabled = false; } else { pre.textContent = r.error; pre.classList.add('bad'); } };
+  title.addEventListener('change', check);
+  go.addEventListener('click', async () => { go.disabled = true; const r = await run(true); closeModal(); if (r.threads) setThreads(r.threads); toast(r.ok ? 'Published. The thread now links to it.' : r.error, r.ok ? 'ok' : 'err'); });
+  showModal(el('div', { class: 'modal wide publish', role: 'dialog', 'aria-label': 'Publish this' }, el('h3', {}, 'Publish as ' + ({ question: 'a question', idea: 'an idea', error: 'an error', claim: 'a claim' }[ty] || 'a record')),
+    el('p', {}, 'Only the title and the first message are written, as "a reviewer". Names and the other messages stay private. Below is exactly what will be written.'),
+    el('label', {}, 'Title in the record'), title, pre, el('div', { class: 'row end' }, el('button', { class: 'btn ghost', onclick: closeModal }, 'Cancel'), go)));
+  check();
+}
 
 // ---- theme, start -----------------------------------------------------------------------------------------
 function applyTheme(t) { document.documentElement.dataset.theme = t; $('#btn-theme').textContent = t === 'dark' ? 'Light' : 'Dark'; }
@@ -1129,7 +1261,7 @@ async function start() {
     S.view = 'rich'; S.landAuto = false; S.sandbox = true;
     $('#revbar').before(el('div', { id: 'sandbox-note', role: 'note' }, 'Practice space: what you write here, comments and Raise included, is deleted within a day and never published.'));
   }
-  if (S.reviewer) { $('#btn-version').hidden = true; $('#btn-history').hidden = true; }
+  if (S.reviewer) { $('#btn-version').hidden = true; }
   $('#btn-guest').hidden = S.reviewer || !!S.me.guest;
   $('#btn-more').replaceChildren('More', el('span', { class: 'badge', hidden: true }));
   // (the More button is shown by the style sheet on a phone only)

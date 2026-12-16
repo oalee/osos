@@ -21,6 +21,11 @@ from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import auth, review, pseudonym, sandbox, outside
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+try:
+    import privacy_scan
+except Exception:   # the word list is optional for the editor; publishing refuses without it
+    privacy_scan = None
 
 HERE = Path(__file__).resolve().parent
 STATIC = HERE / "static"
@@ -152,8 +157,9 @@ TRY_FORM = ("<form class=\"note\" method=\"post\" action=\"%s/try\"><p><b>Just w
             "border:1px solid var(--ac);background:var(--ac);color:var(--bg);cursor:pointer\">Try it as a guest</button></p></form>")
 COMMITTER = {"GIT_COMMITTER_NAME": "OSOS editor", "GIT_COMMITTER_EMAIL": "editor@osos.local"}
 TYPES = ("comment", "question", "error", "claim", "idea")   # G3: what a comment thread is; old threads have no type and read as comment
-CHANGES = ("edit", "suggest", "accept", "decline", "comment", "raise", "restore", "version")
-TRAILER_RE = re.compile(r"^(File|Doc|Change|Thread|Suggested-by|Made-by|Record): .*$", re.M)
+CHANGES = ("edit", "suggest", "accept", "decline", "comment", "raise", "restore", "version", "publish", "discuss")
+HANDLE = re.compile(r"(?<![\w.])@[\w.]{2,}|(?:twitter|x)\.com/|t\.co/|https?://\S*(?:twitter|x)\.com", re.I)   # a handle or a link to a social account
+TRAILER_RE = re.compile(r"^(File|Doc|Change|Thread|Suggested-by|Made-by|Record|Outside-file|Published): .*$", re.M)
 
 
 def trailers(doc, change, thread=None, made_by="person"):
@@ -180,7 +186,10 @@ class Store:
         self.review_dir = Path(cfg.get("review_dir") or HERE.parent.parent / "osos-review")
         self.review_dir.mkdir(parents=True, exist_ok=True)
         os.chmod(self.review_dir, 0o700)
-        self.threads = review.Threads(self.review_dir)
+        self.cfg = cfg
+        self.threads = review.Threads(self.review_dir, cfg.get("private_roots", []), cfg.get("projects", {}))
+        self.publish_roots = set(cfg.get("publish_roots", []))   # G5: papers whose author may publish a named version to the public repository
+        self.osos_root = Path(cfg.get("osos_root") or HERE.parent)
         self.pending = {}    # (fid, uid) -> {first,last,name,comments,replies,suggestions}
         self.known = {}      # fid -> {version, by, at, external}
         self.presence = {}   # uid -> {...}
@@ -286,7 +295,7 @@ class Store:
         self.shadow_dirs[label] = d
         return d
 
-    def sync_outside(self, label, exclude=()):
+    def sync_outside(self, label, exclude=(), reason=None):
         """G1: before an editor commit, and on start: changes made in the paper's own repository since the private history last saw
         it become one commit "Changed outside the editor" (second parent = the paper's HEAD), so a person's save holds only her change."""
         top = self.top(label)
@@ -294,12 +303,22 @@ class Store:
             return None
         try:
             with SAVE_LOCK:
-                rep = outside.sync(self.shadow(label), top, write=True, exclude=exclude)
+                rep = outside.sync(self.shadow(label), top, write=True, exclude=exclude, reason=reason)
             if rep: sys.stderr.write(f"outside changes recorded for {label}: {len(rep['files'])} files, {rep['commit'][:10]}\n")
             return rep
         except Exception as ex:
             sys.stderr.write(f"outside sync failed for {label}: {ex}\n")
             return None
+
+    def pending_paths(self, label):
+        """paths (relative to the repository) of the editor's own work not yet in Git: that is not "outside" """
+        ex, top = [], self.top(label)
+        for k in list(self.pending):
+            try:
+                l2, _r, p2 = self.resolve(k[0])
+                if l2 == label: ex.append(str(p2.relative_to(top)))
+            except Exception: pass
+        return ex
 
     def guard_public(self, label):
         """Hooks in the project's public repository: refuse commits and pushes that contain review marks."""
@@ -721,13 +740,7 @@ class Store:
         slug = slugify(main["name"])
         ident = {"GIT_AUTHOR_NAME": main["name"], "GIT_AUTHOR_EMAIL": f"{slug}@editor.osos.local", **COMMITTER}
         if label in self.private:
-            ex = []
-            for k in self.pending:   # the editor's own pending work is not "outside"
-                try:
-                    l2, _r, p2 = self.resolve(k[0])
-                    if l2 == label: ex.append(str(p2.relative_to(v[0])))
-                except Exception: pass
-            self.sync_outside(label, ex)   # G1: other people's changes first, as their own commit
+            self.sync_outside(label, self.pending_paths(label))   # G1: other people's changes first, as their own commit
         git(v[0], *v[1], "add", "--", v[2], check=False)
         if not named and git(v[0], *v[1], "diff", "--cached", "--quiet", "--", v[2], check=False).returncode == 0:
             for k in keys:
@@ -786,7 +799,165 @@ class Store:
         head, _, patch = r.stdout.partition("\x1e")
         h, an, ad, body = (head.strip().split("\x1f") + ["", "", "", ""])[:4]
         i = patch.find("@@")
-        return {"hash": h, "author": self.hide_author(label, an), "date": ad, "message": self.hide_names(label, show_message(body)), "patch": patch[i:] if i >= 0 else ""}
+        ids = [x for m in re.findall(r"^Thread: (.*)$", body, re.M) for x in m.split(",") if x.strip()]
+        th = self.threads.load(fid) if ids else {}
+        links = [{"id": x, "type": (th[x].get("type") or ("suggestion" if th[x]["kind"] == "suggestion" else "comment")), "state": self.thread_state(th[x])} for x in ids if x in th and th[x].get("kind") != "discussion"]
+        return {"hash": h, "author": self.hide_author(label, an), "date": ad, "message": self.hide_names(label, show_message(body)), "patch": patch[i:] if i >= 0 else "", "threads": links,
+                "suggested_by": "a reviewer" if "Suggested-by:" in body else None}
+
+    # ---- the word list and handle check, before anything becomes public (G5, discussions) --------------------------
+    @staticmethod
+    def handle_hit(text):
+        """a handle or a link to a social account; citation groups [@key; @key2] of the paper's references are not handles"""
+        return bool(HANDLE.search(re.sub(r"\[[^\[\]]*@[^\[\]]*\]", "", text)))
+
+    def scan_paragraphs(self, text):
+        """-> (problems, paragraphs): problems are sentences with no word printed; paragraphs are the (1-based) numbers of blocks with a hit"""
+        probs, where = [], []
+        if not privacy_scan or not privacy_scan.words():
+            return ["There is no word list on this computer, so the text cannot be shown to be clean."], []
+        for i, para in enumerate(re.split(r"\n\s*\n", text), 1):
+            if privacy_scan.scan(para) or self.handle_hit(para):
+                where.append(i)
+        if where:
+            probs.append("The check for private words, handles and social-account links found something in %d paragraph%s (numbers: %s). Nothing was published." % (len(where), "" if len(where) == 1 else "s", ", ".join(map(str, where[:12]))))
+        return probs, where
+
+    def privacy_warn(self, text):
+        return bool(self.handle_hit(text) or (privacy_scan and privacy_scan.words() and privacy_scan.scan(text)))
+
+    # ---- G5: the author names a version and it goes to the paper's public repository --------------------------------------
+    def published_load(self):
+        try:
+            return json.loads((self.review_dir / "published.json").read_text())
+        except Exception:
+            return {}
+
+    def publish(self, fid, user, message, dry=True):
+        """Commit this document WITHOUT review marks to the paper's own (public) repository, without touching the folder, and only when the
+        author names the version. Never pushes: the paper step of publish.sh pushes it. Refused on a hit of the word list or a handle."""
+        label, root, p = self.resolve(fid, user)
+        if user["role"] != "author" or user.get("guest"):
+            raise Api(403, "Only the author can publish a version")
+        if label not in self.publish_roots:
+            raise Api(404, "Publishing is not set up for this project")
+        top = self.top(label)
+        rel = str(p.relative_to(top))
+        message = " ".join((message or "").split())[:200]
+        if not dry and not message:
+            raise Api(400, "Say in a few words what this version is.")
+        with SAVE_LOCK:
+            self.flush(fid)
+            if label in self.private:
+                self.sync_outside(label)
+            text = p.read_text("utf-8")
+            clean = review.strip(text)
+            head = git(top, "rev-parse", "HEAD").stdout.strip()
+            br = git(top, "symbolic-ref", "-q", "HEAD", check=False).stdout.strip()
+            if not br:
+                raise Api(409, "The paper's repository is not on a branch.")
+            old = git(top, "show", f"{head}:{rel}", check=False)
+            have = old.stdout if old.returncode == 0 else None
+            marks = len(review.RE.findall(text)); sugg = review.suggestion_count(text)
+            probs, where = self.scan_paragraphs(clean)
+            added = removed = 0
+            if have is not None:
+                import difflib
+                for l in difflib.ndiff(have.splitlines(), clean.splitlines()):
+                    if l.startswith("+ "): added += 1
+                    elif l.startswith("- "): removed += 1
+            else:
+                added = len(clean.splitlines())
+            name = self.nm(user, fid)
+            day = datetime.date.today().isoformat()
+            th = self.threads.load(fid)
+            since = (self.published_load().get(fid) or {}).get("at", "")
+            by_reviewer = any(t["kind"] == "suggestion" and t["status"] == "accepted" and t.get("closed", "") > since and t["uid"] != user["id"] for t in th.values())
+            info = {"as": name, "day": day, "branch": br.rsplit("/", 1)[-1], "added": added, "removed": removed, "marks": marks, "suggestions_left_out": sugg,
+                    "unchanged": have is not None and have == clean, "problems": probs, "paragraphs": where, "suggested_by_reviewer": by_reviewer, "file": rel}
+            if dry:
+                return info
+            if probs:
+                raise Api(422, probs[0], **{k: info[k] for k in ("paragraphs",)})
+            if info["unchanged"]:
+                raise Api(409, "This text is already the latest public version.")
+            msg = message + "\n\n" + "\n".join(trailers(rel, "version") + (["Suggested-by: a reviewer"] if by_reviewer else []) + ["Published: from the private review of this paper"])
+            stamp = f"{day}T00:00:00+0000"   # the day, not the hour
+            env = {"GIT_AUTHOR_NAME": name, "GIT_AUTHOR_EMAIL": f"{slugify(name)}@users.noreply.osos.local", "GIT_AUTHOR_DATE": stamp,
+                   "GIT_COMMITTER_NAME": "OSOS editor", "GIT_COMMITTER_EMAIL": "editor@osos.local", "GIT_COMMITTER_DATE": stamp}
+            with tempfile.TemporaryDirectory() as td:
+                ienv = {"GIT_INDEX_FILE": os.path.join(td, "index")}
+                git(top, "read-tree", head, env=ienv)
+                blob = git(top, "hash-object", "-w", "--stdin", input=clean).stdout.strip()
+                mode = git(top, "ls-tree", head, "--", rel, check=False).stdout.split(" ")[0] or "100644"
+                git(top, "update-index", "--add", "--cacheinfo", f"{mode},{blob},{rel}", env=ienv)
+                tree = git(top, "write-tree", env=ienv).stdout.strip()
+            c = git(top, "commit-tree", tree, "-p", head, "-m", msg, env=env).stdout.strip()
+            git(top, "update-ref", "-m", "published a version from the editor", br, c, head)   # fails if the branch moved meanwhile
+            ib = git(top, "ls-files", "-s", "--", rel, check=False).stdout.split()
+            if len(ib) > 1 and have is not None and ib[1] == git(top, "hash-object", "--stdin", input=have, check=False).stdout.strip():
+                git(top, "update-index", "--cacheinfo", f"{mode},{blob},{rel}", check=False)   # the index follows, so nothing looks staged
+            if label in self.private:
+                self.sync_outside(label, self.pending_paths(label), reason={"title": "Published a version to the paper's repository: " + message, "change": "publish", "name": "OSOS editor"})
+            pub = self.published_load(); pub[fid] = {"at": review.now(), "commit": c}
+            (self.review_dir / "published.json").write_text(json.dumps(pub))
+            info["commit"] = c
+            return info
+
+    # ---- G8: who wrote this, paragraph by paragraph (git blame of the last saved text, names as History shows them) -----------------
+    def blame(self, fid, user=None):
+        label, root, p = self.resolve(fid, user)
+        v = self.vcs(label, p)
+        r = git(v[0], *v[1], "blame", "--line-porcelain", "HEAD", "--", v[2], check=False)
+        if r.returncode != 0:
+            return {"paragraphs": [], "note": "Nothing is saved in Git for this file yet."}
+        lines, cur, meta = [], None, {}
+        for ln in r.stdout.split("\n"):
+            m = re.match(r"^([0-9a-f]{40}) \d+ \d+", ln)
+            if m: cur = m.group(1); meta.setdefault(cur, {})
+            elif ln.startswith("author ") and cur: meta[cur]["author"] = ln[7:]
+            elif ln.startswith("author-time ") and cur: meta[cur]["time"] = int(ln[12:])
+            elif ln.startswith("summary ") and cur: meta[cur]["summary"] = ln[8:]
+            elif ln.startswith("\t"): lines.append((cur, ln[1:]))
+        paras, buf = [], []
+        for c, t in lines + [(None, "")]:
+            if t.strip():
+                buf.append((c, t)); continue
+            if buf:
+                paras.append(buf); buf = []
+        out = []
+        for n, b in enumerate(paras, 1):
+            txt = " ".join(review.strip(" ".join(t for _, t in b)).split())
+            if not txt:
+                continue
+            c = max((c for c, _ in b), key=lambda x: meta[x].get("time", 0))
+            m = meta[c]
+            subj = self.hide_names(label, m.get("summary", ""))
+            out.append({"n": n, "text": txt[:110], "author": self.hide_author(label, m.get("author", "")), "date": datetime.datetime.fromtimestamp(m.get("time", 0), datetime.timezone.utc).date().isoformat(),
+                        "hash": c, "short": c[:7], "how": subj})
+        return {"paragraphs": out, "note": "As of the last save in Git. Words you have typed since are not counted yet."}
+
+    # ---- G9: the author publishes what a reviewer raised: the dry run first, then the command that does it ----------------------
+    def promote(self, fid, user, tid, title, addresses, write):
+        label, root, p = self.resolve(fid, user)
+        if user["role"] != "author":
+            raise Api(403, "Only the author can publish what a reviewer raised")
+        if label not in self.projects:
+            raise Api(404, "This project has no public store set up")
+        import tempfile as _t
+        with _t.TemporaryDirectory() as td:
+            cf = Path(td) / "config.json"; cf.write_text(json.dumps(self.cfg))
+            cmd = [sys.executable, str(HERE.parent / "tools" / "raise.py"), "--config", str(cf), "--review-dir", str(self.review_dir), "--osos-root", str(self.osos_root),
+                   "promote", label, fid.partition("/")[2], tid]
+            if title: cmd += ["--title", title[:200]]
+            if addresses: cmd += ["--addresses", addresses[:100]]
+            if write: cmd += ["--write"]
+            r = subprocess.run(cmd, capture_output=True, text=True, env={**os.environ, "OSOS_MADE_BY": "person"}, timeout=120)
+        out = (r.stdout or "").strip()
+        err = (r.stderr or "").replace("raise.py: ", "").strip()
+        if r.returncode != 0:
+            return {"ok": False, "error": err or out or "It did not work.", "threads": self.thread_list(fid, p.read_text("utf-8"))}
+        return {"ok": True, "text": out, "written": bool(write), "threads": self.thread_list(fid, p.read_text("utf-8"))}
 
     def merge(self, fid, base, mine, user=None):
         label, root, p = self.resolve(fid, user)
@@ -846,6 +1017,39 @@ class Store:
                 return
             if act == "flush":
                 return
+            if act == "discuss":   # G7: the recorded discussion of a document (section "") or of one heading
+                sec = " ".join((d.get("section") or "").split())[:120]
+                if not text:
+                    raise Api(400, "Write something first")
+                warn = self.privacy_warn(text)
+                if warn and not d.get("confirm"):
+                    raise Api(409, "This looks like it holds a handle, a link to an account, or a word from the private list. The discussion is kept in the project's record and is never public before the reveal, but the rule for this paper's data is: no account names, no post text. Send it anyway?", warn=True)
+                did = "d-" + (hashlib.sha1(sec.encode()).hexdigest()[:6] if sec else "doc")
+                t = th.get(did)
+                if not t:
+                    t = th[did] = {"id": did, "kind": "discussion", "type": "discussion", "status": "open", "uid": user["id"], "author": self.nm(user, fid), "created": me["t"],
+                                   "section": sec, "quote": "", "before": "", "after": "", "messages": []}
+                t["messages"].append({**me, "text": text, **({"flagged": True} if warn else {})})
+                change_of[0] = "discuss"; counters["replies"] = 1
+                d["tid"] = did
+                return
+            if act == "to_question":   # G7: the author turns one message of a discussion into a question of the margin
+                if user["role"] != "author":
+                    raise Api(403, "Only the author can turn a message into a question")
+                src = th.get(tid)
+                try:
+                    i = int(d.get("index", -1)); m = src["messages"][i]
+                except Exception:
+                    raise Api(404, "No such message")
+                if not src or src.get("kind") != "discussion" or m.get("question"):
+                    raise Api(400, "Not possible for this message")
+                nid = "c" + secrets.token_hex(3)
+                th[nid] = {"id": nid, "kind": "comment", "type": "question", "status": "open", "uid": m["uid"], "author": m["who"], "created": me["t"], "quote": "", "before": "", "after": "",
+                           "unplaced": True, "section": src.get("section", ""), "from_discussion": {"id": tid, "index": i}, "turned_by": self.nm(user, fid), "messages": [dict(m, question=None)]}
+                th[nid]["messages"][0].pop("question", None)
+                m["question"] = nid
+                change_of[0] = "raise"; d["tid"] = nid
+                return
             if act == "undo_decide":
                 if user["role"] != "author":
                     raise Api(403, "Only the author can undo a decision")
@@ -892,7 +1096,8 @@ class Store:
             else:
                 raise Api(400, "Unknown action")
         self.threads.update(fid, fn, self.nm(user, fid), f"{self.nm(user, fid)}: {act} {tid} in {fid}",
-                            trailers(fid.partition("/")[2], change_of[0], tid or None))
+                            lambda: trailers(fid.partition("/")[2], change_of[0], d.get("tid") or tid or None))   # read after fn ran: it sets the kind of change and the id of a new thread
+        tid = d.get("tid") or tid
         with self.lock:
             e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": self.nm(user, fid), "comments": 0, "replies": 0, "suggestions": 0})
             for k, n in counters.items(): e[k] += n
@@ -970,7 +1175,7 @@ class Store:
         ids, who = [], set()
         for t in self.threads.load(fid).values():
             hit = False
-            if t["created"] > last and t["uid"] != user["id"]:
+            if t["created"] > last and t["uid"] != user["id"] and t["kind"] != "discussion":
                 n["comments" if t["kind"] == "comment" else "suggestions"] += 1; hit = True; who.add(t["author"])
             for m in t["messages"][1 if t["kind"] == "comment" else 0:]:
                 if m["t"] > last and m["uid"] != user["id"]:
@@ -1120,7 +1325,9 @@ def make_handler(store, port, public_host):
                 if u.path == "/api/me":
                     return self.send(200, {k: usr.get(k) for k in ("id", "role", "color", "roots", "start")} | {"guest": bool(usr.get("guest")), "name": store.nm_any(usr), "local": bool(usr.get("local")),
                                                                                                                   "blind": any(store.is_blind(l) for l in store.roots if store.can_open(usr, l)),
-                                                                                                                  "projects": {l: p for l, p in store.projects.items() if l in store.roots and store.can_open(usr, l)}})
+                                                                                                                  "projects": {l: p for l, p in store.projects.items() if l in store.roots and store.can_open(usr, l)},
+                                                                                                                  "publish": [l for l in store.publish_roots if l in store.roots and store.can_open(usr, l)] if usr["role"] == "author" and not usr.get("guest") else [],
+                                                                                                                  "promote": usr["role"] == "author"})
                 if u.path == "/api/collab/auth":
                     label, root, p = store.resolve(q.get("id"), usr)
                     if usr["role"] != "author":
@@ -1158,6 +1365,10 @@ def make_handler(store, port, public_host):
                     return self.send(200, store.history(q.get("id"), usr))
                 if u.path == "/api/diff":
                     return self.send(200, store.diff(q.get("id"), q.get("rev"), usr))
+                if u.path == "/api/blame":
+                    return self.send(200, store.blame(q.get("id"), usr))
+                if u.path == "/api/publish":   # the dry run: what would be published, and the check
+                    return self.send(200, store.publish(q.get("id"), usr, q.get("message"), dry=True))
                 if u.path.startswith("/api/"):
                     raise Api(404, "Unknown call")
                 rel = "index.html" if u.path in ("/", "") else u.path.lstrip("/")
@@ -1251,6 +1462,10 @@ def make_handler(store, port, public_host):
                     return self.send(200, store.ask(d.get("id"), usr, d))
                 if path == "/api/thread":
                     return self.send(200, store.thread_action(d.get("id"), usr, d))
+                if path == "/api/publish":
+                    return self.send(200, store.publish(d.get("id"), usr, d.get("message"), dry=not d.get("write")))
+                if path == "/api/promote":
+                    return self.send(200, store.promote(d.get("id"), usr, d.get("tid") or "", d.get("title"), d.get("addresses"), bool(d.get("write"))))
                 if path == "/api/decide":
                     return self.send(200, store.decide_many(d.get("id"), usr, [(x["tid"], x["status"], x.get("reason")) for x in d.get("items", [])]))
                 if path == "/api/seen":

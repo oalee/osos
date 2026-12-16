@@ -364,6 +364,19 @@ def sources(e, s, ctx):
     return section("sources", "Sources", body)
 
 
+def review_line(slug, dist):
+    """G9: 'Review: 7 open, 4 answered, 2 accepted': numbers only, from api/review-totals.json (tools/review_totals.py); nothing a reviewer wrote"""
+    try:
+        import json
+        t = json.load(open(os.path.join(dist, "api/review-totals.json"), encoding="utf-8"))["projects"].get(slug)
+    except Exception:
+        return ""
+    if not t or not sum(t.values()):
+        return ""
+    parts = [f"{t[k]} {w}" for k, w in (("open", "open"), ("answered", "answered"), ("accepted", "accepted"), ("declined", "declined"), ("closed", "closed")) if t.get(k)]
+    return '<p class="aid2 review-line">Review: ' + ", ".join(parts) + '. What reviewers wrote is private while the review is blind.</p>'
+
+
 def page(slug, e, all_, dist, s, ctx):
     secs = [("journey", "Journey", journey(s)), ("answer", "The answer so far", findings(slug, s, ctx)), ("dataset", "Dataset", dataset(s, ctx)),
             ("method", "Method", pipeline(s, ctx)), ("runs", "Runs", runs(s, ctx)), ("paper", "Paper", paper(s, ctx)),
@@ -371,6 +384,9 @@ def page(slug, e, all_, dist, s, ctx):
             ("sources", "Sources", sources(e, s, ctx))]
     secs = [x for x in secs if x[2]]
     b = [head(slug, e, s, ctx), nav([(i, t) for i, t, _ in secs])] + [x for _, _, x in secs]
+    rl = review_line(slug, dist) if dist else ""
+    if rl:
+        b.append(rl)
     b.append(f'<p class="aid2"><a href="/explore/#/map?focus={E(slug)}">See what this is connected to</a></p>')
     b.append(f'<p class="aid2"><a href="/explore/#/r/{E(slug)}">{E(SOURCE_WORDS.get("connections", ""))}</a></p>')
     b.append('<h2>Say something about this project</h2><div id="saybox"><p class="ainote">Writing to the author opens soon; for now the author reads every message by hand.</p></div>')

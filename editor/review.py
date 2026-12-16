@@ -36,46 +36,142 @@ def suggestion_count(text):
     return sum(1 for m in RE.finditer(text) if m.group(5) is None and m.group(7) is None)
 
 
+def slug_of(label):
+    return re.sub(r"[^A-Za-z0-9]+", "-", label).strip("-").lower()
+
+
+def shadow_dir(review_dir, label):
+    """The private review repository of a paper (the bare copy the editor commits the text with marks to). The threads of that paper are a second
+    branch of it, `review` (ticket G6): one private repository per paper."""
+    return Path(review_dir) / (slug_of(label) + ".git")
+
+
+def _git(args, env=None, input=None):
+    return subprocess.run(["git", *args], capture_output=True, text=True, input=input, env={**os.environ, "GIT_TERMINAL_PROMPT": "0", **(env or {})})
+
+
+def thread_record(t, scope, doc):
+    """A thread in the shape of schema/record.schema.json (kind `comment`); everything the editor needs is kept whole in extra.thread."""
+    first = ((t.get("messages") or [{}])[0].get("text") or t.get("quote") or t.get("new") or t.get("old") or "Thread " + t["id"])
+    day = (t.get("created") or now())[:10]
+    return {"id": f"{scope}/C-{t['id']}", "kind": "comment", "scope": scope, "title": " ".join(first.split())[:120] or "Thread " + t["id"],
+            "status": t.get("status") or "open", "date": day, "lang": "en", "provenance": {"by": "person"}, "extra": {"doc": doc, "thread": t}}
+
+
 class Threads:
-    def __init__(self, review_dir):
-        self.base = Path(review_dir) / "threads"
+    """Threads of the editor: one YAML file per thread, in the shape of a `comment` record (G6).
+    A private root with a review repository keeps them on branch `review` of review_dir/<root>.git (work folder review_dir/<root>.review/threads/<doc>/<id>.yml);
+    any other root in review_dir/threads/<root>/<doc>/<id>.yml (its own small Git history). Old files <doc>.threads.jsonl are read as they were and
+    moved to YAML the first time that document is written (a new commit; the old history stays)."""
+
+    def __init__(self, review_dir, private=(), projects=None):
+        self.rd = Path(review_dir)
+        self.base = self.rd / "threads"
+        self.private = set(private)
+        self.projects = dict(projects or {})
         self.base.mkdir(parents=True, exist_ok=True)
         os.chmod(self.base, 0o700)
         if not (self.base / ".git").exists():
             subprocess.run(["git", "init", "-q", str(self.base)], capture_output=True)
 
-    def path(self, fid):
+    def place(self, fid):
+        """(git dir or None, work folder, folder of this document's thread files, label)"""
+        label, _, doc = fid.partition("/")
+        gd = shadow_dir(self.rd, label)
+        if label in self.private and gd.is_dir():
+            wt = self.rd / (slug_of(label) + ".review")
+            return gd, wt, wt / "threads" / doc, label
+        return None, self.base, self.base / label / doc, label
+
+    def legacy(self, fid):
         return self.base / (fid + ".threads.jsonl")
 
+    path = legacy   # (the name old callers use)
+
     def load(self, fid):
-        p = self.path(fid)
-        if not p.exists():
-            return {}
+        gd, wt, d, label = self.place(fid)
         out = {}
-        for line in p.read_text("utf-8").splitlines():
-            if line.strip():
-                t = json.loads(line); out[t["id"]] = t
+        if d.is_dir():
+            import yaml
+            for f in sorted(d.glob("*.yml")):
+                t = (yaml.safe_load(f.read_text("utf-8")) or {}).get("extra", {}).get("thread")
+                if t: out[t["id"]] = t
+            if out:
+                return out
+        p = self.legacy(fid)
+        if p.exists():
+            for line in p.read_text("utf-8").splitlines():
+                if line.strip():
+                    t = json.loads(line); out[t["id"]] = t
         return out
 
-    def write(self, fid, threads, who, msg, trailers=()):
-        p = self.path(fid)
-        p.parent.mkdir(parents=True, exist_ok=True)
-        tmp = p.with_suffix(".tmp")
-        tmp.write_text("".join(json.dumps(threads[k], ensure_ascii=False, sort_keys=True) + "\n" for k in sorted(threads)), "utf-8")
-        os.replace(tmp, p)
-        env = {**os.environ, "GIT_AUTHOR_NAME": who, "GIT_COMMITTER_NAME": "OSOS editor",
-               "GIT_AUTHOR_EMAIL": "editor@osos.local", "GIT_COMMITTER_EMAIL": "editor@osos.local"}
+    def _commit(self, gd, wt, msg, who, trailers):
+        env = {"GIT_AUTHOR_NAME": who, "GIT_COMMITTER_NAME": "OSOS editor", "GIT_AUTHOR_EMAIL": "editor@osos.local", "GIT_COMMITTER_EMAIL": "editor@osos.local"}
         if trailers:
             msg += "\n\n" + "\n".join(trailers)
-        subprocess.run(["git", "-C", str(self.base), "add", "-A"], capture_output=True)
-        subprocess.run(["git", "-C", str(self.base), "-c", "commit.gpgsign=false", "commit", "-q", "-m", msg], capture_output=True, env=env)
+        if gd is None:
+            subprocess.run(["git", "-C", str(wt), "add", "-A"], capture_output=True)
+            subprocess.run(["git", "-C", str(wt), "-c", "commit.gpgsign=false", "commit", "-q", "-m", msg], capture_output=True, env={**os.environ, **env})
+            return
+        # branch `review` of the paper's private repository, with its own index file; the text history (HEAD) is never touched
+        E = {"GIT_INDEX_FILE": str(gd / "review.index"), **env}
+        G = ["--git-dir", str(gd), "--work-tree", str(wt)]
+        _git(G + ["add", "-A"], E)
+        tree = _git(G + ["write-tree"], E).stdout.strip()
+        par = _git(["--git-dir", str(gd), "rev-parse", "-q", "--verify", "refs/heads/review"]).stdout.strip()
+        if par and _git(["--git-dir", str(gd), "rev-parse", par + "^{tree}"]).stdout.strip() == tree:
+            return
+        c = _git(["--git-dir", str(gd), "commit-tree", tree, *(["-p", par] if par else []), "-m", msg], E).stdout.strip()
+        if c:
+            _git(["--git-dir", str(gd), "update-ref", "refs/heads/review", c])
+
+    def write(self, fid, threads, who, msg, trailers=()):
+        import yaml
+        gd, wt, d, label = self.place(fid)
+        wt.mkdir(parents=True, exist_ok=True); os.chmod(wt, 0o700)
+        d.mkdir(parents=True, exist_ok=True)
+        scope = self.projects.get(label) or slug_of(label)
+        doc = fid.partition("/")[2]
+        keep = set()
+        for k in sorted(threads):
+            f = d / (k + ".yml"); keep.add(f.name)
+            body = yaml.safe_dump(thread_record(threads[k], scope, doc), allow_unicode=True, sort_keys=True, width=100000, default_flow_style=False)
+            if not f.exists() or f.read_text("utf-8") != body:
+                tmp = f.with_suffix(".tmp"); tmp.write_text(body, "utf-8"); os.replace(tmp, f)
+        for f in d.glob("*.yml"):
+            if f.name not in keep: f.unlink()
+        old = self.legacy(fid)
+        moved = old.exists()
+        if moved:
+            old.unlink()
+        self._commit(gd, wt, msg, who, trailers)
+        if moved and gd is not None:   # the old file leaves the small general history too
+            self._commit(None, self.base, "Moved " + fid + " to the paper's review repository", "OSOS editor", ())
 
     def update(self, fid, fn, who, msg, trailers=()):
         with _LOCK:
             th = self.load(fid)
             r = fn(th)
-            self.write(fid, th, who, msg, trailers)
+            self.write(fid, th, who, msg, trailers() if callable(trailers) else trailers)
             return r
+
+    def all_docs(self):
+        """[(fid, threads)] for every document that has threads, YAML or old files"""
+        seen, out = set(), []
+        for label in sorted(self.private):
+            gd, wt, d, _ = self.place(label + "/x")
+            root = wt / "threads"
+            if gd and root.is_dir():
+                for f in sorted(root.rglob("*.yml")):
+                    seen.add(label + "/" + str(f.parent.relative_to(root)))
+        for f in sorted(self.base.rglob("*.yml")):
+            if ".git" not in f.parts: seen.add(str(f.parent.relative_to(self.base)))
+        for f in sorted(self.base.rglob("*.threads.jsonl")):
+            seen.add(str(f.relative_to(self.base))[: -len(".threads.jsonl")])
+        for fid in sorted(seen):
+            th = self.load(fid)
+            if th: out.append((fid, th))
+        return out
 
 
 def now():

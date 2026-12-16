@@ -33,8 +33,8 @@ def plan(priv, top):
     return {"paper": paper, "private": _git(P + ["rev-parse", "HEAD"]).stdout.strip()}
 
 
-def sync(priv, top, write=False, exclude=()):
-    """Record outside changes. `exclude`: paths (relative to top) with the editor's own unsaved-to-Git work: not recorded here. Returns the report dict (with "commit" when written), or None when nothing is needed."""
+def sync(priv, top, write=False, exclude=(), reason=None):
+    """Record outside changes. `reason` {"title","change","name"}: a commit the editor itself made in the paper's repository (a published version), recorded with that title instead of "outside". `exclude`: paths (relative to top) with the editor's own unsaved-to-Git work: not recorded here. Returns the report dict (with "commit" when written), or None when nothing is needed."""
     p = plan(priv, top)
     if not p:
         return None
@@ -64,10 +64,15 @@ def sync(priv, top, write=False, exclude=()):
     if not write:
         return rep
     n = len(files)
-    msg = (f"Changed outside the editor: {n} file{'s' if n != 1 else ''}\n\n"
-           "Recorded so that later saves in the editor hold only the writer's own change. Second parent: the paper's repository.\n\n"
-           "Change: outside\n" + "".join(f"Outside-file: {f[1]}\n" for f in files[:50]))
-    env = {"GIT_AUTHOR_NAME": AUTHOR["name"], "GIT_AUTHOR_EMAIL": AUTHOR["email"], "GIT_COMMITTER_NAME": AUTHOR["name"], "GIT_COMMITTER_EMAIL": AUTHOR["email"]}
+    if reason:
+        msg = f"{reason['title']}\n\nRecorded in this private history; second parent: the paper's repository.\n\nChange: {reason['change']}\n"
+        who = {"name": reason.get("name") or "OSOS editor", "email": "editor@osos.local"}
+    else:
+        msg = (f"Changed outside the editor: {n} file{'s' if n != 1 else ''}\n\n"
+               "Recorded so that later saves in the editor hold only the writer's own change. Second parent: the paper's repository.\n\n"
+               "Change: outside\n" + "".join(f"Outside-file: {f[1]}\n" for f in files[:50]))
+        who = AUTHOR
+    env = {"GIT_AUTHOR_NAME": who["name"], "GIT_AUTHOR_EMAIL": who["email"], "GIT_COMMITTER_NAME": who["name"], "GIT_COMMITTER_EMAIL": who["email"]}
     c = _git(P + ["commit-tree", tree, "-p", p["private"], "-p", p["paper"], "-m", msg], env=env).stdout.strip()
     _git(P + ["update-ref", "-m", "outside changes", "HEAD", c, p["private"]])   # fails if HEAD moved meanwhile
     _git(P + ["read-tree", "HEAD"])   # the private index follows; the working folder is not touched

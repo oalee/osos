@@ -38,27 +38,29 @@ def config(path=None):
     return json.loads(Path(path or ROOT / "editor" / "config.json").read_text("utf-8"))
 
 
-def load_threads(review_dir, root, doc):
-    f = Path(review_dir) / "threads" / root / (doc + ".threads.jsonl")
-    if not f.is_file():
+def store(cfg, review_dir):
+    return review.Threads(review_dir, cfg.get("private_roots", []), cfg.get("projects"))
+
+
+def load_threads(cfg, review_dir, root, doc):
+    th = store(cfg, review_dir).load(root + "/" + doc)
+    if not th:
         raise Stop(f"no threads for {root}/{doc}")
-    return {t["id"]: t for t in (json.loads(l) for l in f.read_text("utf-8").splitlines() if l.strip())}
+    return th
 
 
 def cmd_list(a, cfg):
-    base = Path(a.review_dir) / "threads"
     n = 0
-    for f in sorted(base.rglob("*.threads.jsonl")) if base.is_dir() else []:
-        rel = f.relative_to(base)
-        if a.root and rel.parts[0] != a.root:
+    for fid, ths in store(cfg, a.review_dir).all_docs():
+        root, _, doc = fid.partition("/")
+        if a.root and root != a.root:
             continue
-        doc = "/".join(rel.parts[1:])[: -len(".threads.jsonl")]
-        for t in json.loads("[" + ",".join(l for l in f.read_text("utf-8").splitlines() if l.strip()) + "]"):
+        for t in ths.values():
             ty = t.get("type") or ("suggestion" if t.get("kind") == "suggestion" else "comment")
             if ty in KINDS:
                 n += 1
                 first = ((t.get("messages") or [{}])[0].get("text") or "")[:70].replace("\n", " ")
-                print(f"{rel.parts[0]} | {doc} | {t['id']} | {ty} | {t.get('status')} | {t.get('record') or t.get('check') or '-'} | {first}")
+                print(f"{root} | {doc} | {t['id']} | {ty} | {t.get('status')} | {t.get('record') or t.get('check') or '-'} | {first}")
     print(f"{n} item(s) that can be promoted")
 
 
@@ -120,7 +122,7 @@ def check_entry(cid, kind, doc, anchor, margin, text, settle):
 
 
 def cmd_promote(a, cfg):
-    ty_threads = load_threads(a.review_dir, a.root, a.doc)
+    ty_threads = load_threads(cfg, a.review_dir, a.root, a.doc)
     t = ty_threads.get(a.thread)
     if not t:
         raise Stop("no such thread")
@@ -189,7 +191,7 @@ def cmd_promote(a, cfg):
         Path(tmp).write_text(out["new"], "utf-8"); os.replace(tmp, out["path"])
         print("written:", out["path"])
         key, val = "check", out["id"]
-    th = review.Threads(a.review_dir)
+    th = store(cfg, a.review_dir)
     fid = a.root + "/" + a.doc
     from server import trailers   # noqa: E402  (editor/server.py)
     def fn(d):

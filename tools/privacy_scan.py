@@ -38,9 +38,10 @@ def scan(text):
     return sum(1 for w in words() if w and w in t)
 
 
-def comment_texts(review_dir=REVIEW, root=None):
-    """(label, text) for each message and quoted text of each thread the editor keeps (threads/<root>/<file>.threads.jsonl)."""
-    base = Path(review_dir) / "threads"
+def _thread_files(review_dir, root=None):
+    """(tag, thread dict) for every thread the editor keeps: YAML files per thread (G6) in review_dir/threads/<root>/<doc>/<id>.yml and in the
+    review branch's work folders review_dir/<root>.review/threads/<doc>/<id>.yml, and the older <doc>.threads.jsonl files."""
+    rd = Path(review_dir); base = rd / "threads"
     for f in sorted(base.rglob("*.threads.jsonl")):
         rel = f.relative_to(base)
         if root and rel.parts[0] != root:
@@ -50,12 +51,35 @@ def comment_texts(review_dir=REVIEW, root=None):
                 t = json.loads(line)
             except Exception:
                 continue
-            tag = f"{rel}#{t.get('id', n)}"
-            for i, m in enumerate(t.get("messages") or []):
-                yield f"{tag}.m{i}", str(m.get("text", ""))
-            for k in ("quote", "old", "new", "reason"):
-                if t.get(k):
-                    yield f"{tag}.{k}", str(t[k])
+            yield f"{rel}#{t.get('id', n)}", t
+    try:
+        import yaml
+    except Exception:
+        return
+    srcs = [(base, None)] + [(d / "threads", d.name[: -len(".review")]) for d in sorted(rd.glob("*.review"))]
+    for top, lab in srcs:
+        for f in sorted(top.rglob("*.yml")):
+            if ".git" in f.parts:
+                continue
+            rel = f.relative_to(top)
+            if root and (lab or rel.parts[0]) != root and not (lab and root.lower().replace(" ", "-") == lab):
+                continue
+            try:
+                t = (yaml.safe_load(f.read_text("utf-8")) or {}).get("extra", {}).get("thread")
+            except Exception:
+                continue
+            if t:
+                yield f"{lab or ''}/{rel}#{t.get('id')}", t
+
+
+def comment_texts(review_dir=REVIEW, root=None):
+    """(label, text) for each message and quoted text of each thread the editor keeps."""
+    for tag, t in _thread_files(review_dir, root):
+        for i, m in enumerate(t.get("messages") or []):
+            yield f"{tag}.m{i}", str(m.get("text", ""))
+        for k in ("quote", "old", "new", "reason", "extra"):
+            if t.get(k):
+                yield f"{tag}.{k}", str(t[k])
 
 
 def main():

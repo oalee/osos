@@ -6,6 +6,7 @@
                                                     every disagreement with file and line. --all lists every one (default: the first 6 of a type).
                                                     Exit 0 always unless --strict is given (then 1 when a disagreement is found): it runs
                                                     beside the old checks and does not stop a build.
+  python3 tools/records.py check --review DIR       also read the editor's thread files (one YAML record per thread) in the review folder DIR
   python3 tools/records.py dump [ID]                print the loaded record (or all ids)
 
 Changing records (ticket C1; tools/osos_records/core.py). Each is a DRY RUN that prints the diff, unless --write is given; --write writes
@@ -112,6 +113,9 @@ def main(argv):
     if cmd in ("new", "set", "link", "status"):
         return change(argv)
     store = loader.load_all()
+    if "--review" in argv:   # the editor's thread files (G6) are read as records of kind comment
+        from osos_records import threads
+        threads.add(store, argv[argv.index("--review") + 1])
     if cmd == "dump":
         if len(argv) > 1:
             r = store.records.get(argv[1])
