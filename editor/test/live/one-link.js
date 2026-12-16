@@ -10,9 +10,12 @@ const SH = '/out/shots'; fs.mkdirSync(SH, { recursive: true });
   await c.route(origin + '/edit/**', async (route) => {
     const u = new URL(route.request().url()); const rest = u.pathname.replace(/^\/edit/, '') || '/';
     const r = await route.fetch({ url: origin + rest + u.search, headers: { ...route.request().headers(), 'x-forwarded-prefix': '/edit', 'x-forwarded-host': 'ososcience.duckdns.org', 'x-forwarded-proto': 'https' }, maxRedirects: 0 });
+    console.log('ROUTE', u.pathname, '->', rest, r.status());
+    if (r.status() === 302) { const h = r.headers(); await route.fulfill({ status: 200, headers: { 'set-cookie': h['set-cookie'], 'content-type': 'text/html' }, body: `<script>location.replace(${JSON.stringify(h.location)})</script>` }); return; }
     await route.fulfill({ response: r });
   });
   const p = await c.newPage(); p.on('pageerror', (e) => { console.log('PAGEERROR', e.message); fail++; });
+  p.on('response', async (r) => { console.log('RESP', r.status(), r.url().replace(origin, '').slice(0, 60)); if (r.status() === 404) console.log('BODY', (await r.text()).slice(0, 200)); }); p.on('console', (m) => m.type() === 'error' && console.log('CONSOLE', m.text().slice(0, 150)));
   const tok = new URL(process.env.URL0).pathname.split('/').pop();
   await p.goto(origin + '/edit/i/' + tok); await p.waitForSelector('#file-list .file', { state: 'attached', timeout: 20000 }); await sleep(1500);
   const st = await p.evaluate(() => ({ hash: location.hash, s: sessionStorage.getItem('osos.chipin'), l: localStorage.getItem('osos-editor-i') }));

@@ -123,3 +123,19 @@ Checked on a made-up review folder and word list (`OSOS_PRIVACY_LISTS` overrides
 and a different letter case were found, the clean ones were not; the real review folder has no comments yet (0 scanned).
 Not done: no scan of the editor's private Git history (older versions of a text), nor of the paper's text itself (that is
 `privacy-check.sh` of the WLF repository); a reviewer who writes the name in another spelling or a translation is not caught.
+
+## R4: one invite link for the paper, the ideas workspace and the data card
+
+`tools/invite.py bundle [--roots "WLF paper"] [--question "..."]` makes one reviewer guest in the editor and, with the SAME token,
+one invite in the file of `tools/chipin.py` (persona academic, the author's profile, the same pseudonym). Both systems store only
+the SHA-256 of the token, so one token opens both; only ONE link is written, to `editor/invites.local.txt`. Revoking the editor
+user (`tools/invite.py revoke ID`) now also revokes the ideas invite. Opening the link: the editor sets its cookie as before and
+the redirect carries the token once in the address fragment (`#osos-i=...`, never sent to a server); the editor page keeps it under
+the same key the site's reply box and the Explorer use (`osos.chipin`), removes it from the address, and shows two new links in
+its top bar: Ideas (`/explore/?i=<token>#/ideas`) and Data (the project home, `#dataset`, where the data card is).
+Test: `editor/test/live/one-link.js` with the editor behind a `/edit/` prefix (pass); `bundle` checked on temporary files:
+hashes equal, one link written. Shot `r4-bar-1366.png`.
+Limits: the token is also kept in the browser's localStorage (so the links work in a new tab); an invite from before this change
+has no Ideas link. The reply box works only if the `say` service runs and the site's invites file is the one `chipin.py` writes
+(default is the preview scratch folder: set OSOS_CHIPIN_INVITES to the live one). The Explorer's greeting for persona academic
+was not looked at (the explorer folder is not mine). Not tested against the real site: the Ideas and Data pages themselves.
