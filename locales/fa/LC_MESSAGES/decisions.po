@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-12 23:41+0000\n"
+"POT-Creation-Date: 2026-12-16 16:08+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -11715,6 +11715,96 @@ msgid ""
 msgstr ""
 "جایگزین یا بازبینی‌کننده: مرتبط با [I-003](#i-003)، [I-007](#i-007)، "
 "[I-008](#i-008)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "D-023 · Decision · accepted (2026-12-09)"
+msgid "D-042 · Decision · accepted (2026-12-16)"
+msgstr "D-023 · تصمیم · پذیرفته شده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Papers are written on the OSOS platform itself, not in Overleaf; invited "
+"researchers review and contribute there**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/D-042` · audience: general · The author's papers, starting with the "
+"Woman Life Freedom study, are written in OSOS, where invited researchers "
+"comment, suggest changes and discuss ideas; Git underneath keeps every "
+"change."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Claim:** The author decided: \"we write in our platform\" (2026-12-16). "
+"Writing elsewhere and copying into Git loses the history and splits the "
+"comments."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Options:** keep writing in Overleaf and sync with Git (a paid Overleaf "
+"feature, docs.overleaf.com, checked 2026-12-16); copy from Overleaf by hand "
+"now and then; write in OSOS."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Reasons:** one place for the text, the comments and the history; every "
+"change has an author and a date in Git; no paid service in the way."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Limits:** OSOS has no writing editor for papers yet (the project "
+"\"Collaborative writing and review editor\" is researching one), and live "
+"writing is off until D-038's checklist is met; invited researchers are its "
+"first step. The earlier history written in Overleaf with the supervisor is "
+"not in Git."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**How decided:** by the author, 2026-12-16. Design of the reviewer "
+"workspace: `docs/DESIGN-2026-12-16-REVIEWERS.md` (in progress)."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "2026-12-09T17:09:09 proposed by the author"
+msgid "2026-12-16 decided by the author"
+msgstr "2026-12-09T17:09:09 توسط نویسنده پیشنهاد شد"
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid "Pages affected: the WLF study, the collaborative editor project"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "Supersedes or revisits: related to [D-003](#d-003), [Q-002](#q-002)"
+msgid "Supersedes or revisits: relates to [D-038](#d-038) and [D-039](#d-039)"
+msgstr "جایگزین یا بازبینی‌کننده: مرتبط با [D-003](#d-003)، [Q-002](#q-002)"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###

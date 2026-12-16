@@ -1441,6 +1441,18 @@
    "url": "https://ososcience.duckdns.org/en/records/osos/D-041/"
   },
   {
+   "id": "osos/D-042",
+   "type": "record",
+   "kind": "decision",
+   "scope": "osos",
+   "audience": "general",
+   "status": "accepted",
+   "title": "Papers are written on the OSOS platform itself, not in Overleaf; invited researchers review and contribute there",
+   "anchor": "d-042",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/D-042/"
+  },
+  {
    "id": "osos/I-021",
    "type": "record",
    "kind": "idea",
@@ -9095,6 +9107,16 @@
    "to": "osos/I-052"
   },
   {
+   "from": "osos/D-042",
+   "type": "relates-to",
+   "to": "collaborative-editor"
+  },
+  {
+   "from": "osos/D-042",
+   "type": "relates-to",
+   "to": "wlf-propaganda"
+  },
+  {
    "from": "osos/I-056",
    "type": "serves",
    "to": "way/w-4",
@@ -11811,6 +11833,7 @@
    "page": "https://ososcience.duckdns.org/explore/#/map",
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
+    "collaborative-editor",
     "dev-dashboard",
     "digital-democracy-iran-2023",
     "human-knowledge-tree",
@@ -11839,10 +11862,9 @@
     "osos/D-039",
     "osos/I-008",
     "osos/I-010",
-    "osos/I-017",
-    "osos/I-045"
+    "osos/I-017"
    ],
-   "total": 119
+   "total": 121
   },
   {
    "key": "questions",
@@ -11971,7 +11993,7 @@
     "osos/D-021",
     "osos/D-041"
    ],
-   "total": 81
+   "total": 83
   },
   {
    "key": "project-osos",
@@ -12010,7 +12032,7 @@
     "osos/I-045",
     "osos/Q-002"
    ],
-   "total": 136
+   "total": 137
   },
   {
    "key": "project-wlf-propaganda",
@@ -12026,9 +12048,10 @@
     "proposal/wlf-research-methodology",
     "proposal/wlf-labelling",
     "osos/D-033",
-    "osos/I-054"
+    "osos/I-054",
+    "osos/D-042"
    ],
-   "total": 9
+   "total": 10
   },
   {
    "key": "project-explaining-propaganda",
@@ -12050,9 +12073,10 @@
    "nodes": [
     "collaborative-editor",
     "osos",
-    "wlf-propaganda"
+    "wlf-propaganda",
+    "osos/D-042"
    ],
-   "total": 3
+   "total": 4
   },
   {
    "key": "project-video-explanations",

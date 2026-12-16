@@ -135,7 +135,8 @@ def vision(G, t):
         return '<p class="v3-vision"%s>%s</p>' % (mark, E(text))
     L = t.get("_vision_links") or []
     item = lambda i, x: '<li><a href="%s">%s</a></li>' % (E(L[i]), E(x)) if len(L) == len(parts) else "<li>%s</li>" % E(x)
-    return '<div class="v3-vision"%s><p>%s</p><ul>%s</ul></div>' % (mark, E(head.strip()), "".join(item(i, x) for i, x in enumerate(parts)))
+    label = '<p class="v3-vision-label">%s</p>' % E(t["vision_label"]) if t.get("vision_label") else ""
+    return '<div class="v3-vision"%s>%s<p>%s</p><ul>%s</ul></div>' % (mark, label, E(head.strip()), "".join(item(i, x) for i, x in enumerate(parts)))
 
 
 def tabs(items, name, label, cls):

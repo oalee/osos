@@ -58,6 +58,7 @@ html[dir=rtl] .art-flip .nf{transform-box:fill-box;transform-origin:center;trans
 .v3-vision{margin:0 0 12px;padding-block:6px;padding-inline:14px 0;border-inline-start:4px solid var(--accent);max-width:34em}
 .v3-vision,.v3-vision p{font-size:18.5px;line-height:1.4;font-weight:600}
 .v3-vision p{margin:0 0 2px}
+.v3-vision p.v3-vision-label{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
 .v3-vision ul{list-style:none;margin:0;padding:0}
 .v3-vision li{font-size:16.5px;line-height:1.4;font-weight:400}
 .v3-vision li a{display:flex;align-items:center;min-height:40px;padding:2px 0}
