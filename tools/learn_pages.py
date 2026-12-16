@@ -11,6 +11,9 @@ pages, reading time from the source text. Nothing the reader does is sent anywhe
 import html, json, math, os, re, shutil, sys
 import yaml
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import history_timeline
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LDIR = os.path.join(ROOT, "site", "learn")
 VIDEOS = os.path.join(ROOT, "site", "projects", "video-explanations", "videos.yml")
@@ -212,6 +215,7 @@ def check(d=None, checks=None, dist=None):
                         errs.append("path %s: outside video of %s lacks %s" % (p["id"], key_of(s), k))
     check_parts(errs)
     check_courses(d, checks, errs)
+    errs.extend(history_timeline.check())   # H1: site/learn/history-of-science.yml
     for w in ("en", "fa"):
         for k in d["words"]["en"]:
             if k not in d["words"].get(w, {}):
@@ -665,6 +669,7 @@ def build(dist):
             pages += 1
         total += inject(dist, lg, None, paths, W, None)
     print("learn_pages: %d courses, %d level and subject pages, step pages prepared %d" % (len(d["paths"]), pages, total))
+    print("learn_pages: history timeline on %d page(s)" % history_timeline.inject(dist))
 
 
 if __name__ == "__main__":

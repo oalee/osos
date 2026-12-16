@@ -17,6 +17,14 @@ const S = {
   me: null, reviewer: false, files: [], id: null, version: null, saved: '', dirty: false, view: localStorage.getItem('osos-editor-view') || 'rich',
   landAuto: !localStorage.getItem('osos-editor-view'), baseText: '', suggesting: false, threads: {}, threadSig: '', presence: [], draft: null, drafts: {}, since: null, highlight: [], sheet: false, panel: false,
 };
+// G3: the kinds of thing a person raises from the text. The word is always shown beside the sign, so colour is never the only signal.
+const TYPES = { comment: { sign: '\u201c', word: 'Comment', one: 'Comments' }, question: { sign: '?', word: 'Question', one: 'Questions' }, error: { sign: '\u00d7', word: 'Error', one: 'Errors' },
+  claim: { sign: '!', word: 'Needs evidence', one: 'Claims' }, idea: { sign: '*', word: 'Idea', one: 'Ideas' }, suggestion: { sign: '~', word: 'Suggestion', one: 'Suggestions' } };
+const RAISE = [['question', 'Ask a question'], ['error', 'Report an error'], ['claim', 'This needs evidence'], ['idea', 'Propose an idea']];
+const DRAFT_HELP = { comment: 'Comment\u2026  (Enter to send, Esc to cancel)', question: 'Your question\u2026  (Enter to send, Esc to cancel)', error: 'What is wrong?  (Enter to send, Esc to cancel)',
+  claim: 'Why does this need evidence?  (Enter to send, Esc to cancel)', idea: 'Your idea\u2026  (Enter to send, Esc to cancel)' };
+const EXTRA_LABEL = { error: 'What it should say', claim: 'What would show it' };
+const typeOf = (t) => t.type || (t.kind === 'suggestion' ? 'suggestion' : 'comment');
 const WIDE = () => window.innerWidth >= 1100;
 const PHONE = () => window.innerWidth < 700;
 
@@ -196,7 +204,7 @@ function messageEls(t, skipFirstLabel) {
   t.messages.forEach((m, i) => list.append(el('div', { class: 'msg' },
     el('div', { class: 'who' }, avatar(m.who, m.uid), el('b', {}, m.who), el('span', { class: 'when' }, fmtShort(m.t)),
       i > 0 && S.me && m.uid === S.me.id ? el('button', { class: 'x', title: 'Delete your reply', onclick: (e) => { e.stopPropagation(); act({ action: 'delete_message', tid: t.id, index: i }); } }, '×') : null),
-    el('div', { class: 'text' }, m.text))));
+    el('div', { class: 'text', dir: 'auto' }, m.text))));
   return list;
 }
 function replyBox(t, onSend) {
@@ -208,24 +216,29 @@ function replyBox(t, onSend) {
   ta.addEventListener('click', (e) => e.stopPropagation());
   return ta;
 }
-const STATE_LABEL = { open: 'Open', answered: 'Answered', closed: 'Closed', accepted: 'Accepted', declined: 'Declined' };
+const STATE_LABEL = { open: 'Open', answered: 'Answered', closed: 'Closed', settled: 'Settled', accepted: 'Accepted', declined: 'Declined' };
+const CLOSE_LABEL = { comment: 'Resolve', question: 'Close', error: 'Mark settled', claim: 'Mark settled', idea: 'Close' };
+function typeTag(t) { const ty = typeOf(t), m = TYPES[ty] || TYPES.comment; return el('span', { class: 'ttag t-' + ty }, el('span', { class: 'sign', 'aria-hidden': 'true' }, m.sign), ' ' + m.word); }
 function stateChip(t) { return t.state ? el('span', { class: 'state s-' + t.state, title: 'State of this thread' }, STATE_LABEL[t.state] || t.state) : ''; }
 function threadCard(t, it, { active, onFocus }) {
-  const card = el('div', { class: `card ${t.kind === 'suggestion' ? 'suggest' : 'comment'}${active ? ' active' : ''}${S.highlight.includes(t.id) ? ' new' : ''}`, 'data-tid': t.id, onclick: () => onFocus && onFocus() });
+  const card = el('div', { class: `card ${t.kind === 'suggestion' ? 'suggest' : 'comment'} type-${typeOf(t)}${active ? ' active' : ''}${S.highlight.includes(t.id) ? ' new' : ''}`, 'data-tid': t.id, onclick: () => onFocus && onFocus() });
   if (t.kind === 'suggestion') {
     const body = el('div', { class: 'sgbody' });
     const add = it.add ?? t.new, del = it.del ?? t.old;
     if (del && add) body.append(el('del', {}, short(del)), ' ', el('span', { class: 'arrow' }, 'becomes'), ' ', el('ins', {}, short(add)));
     else if (add) body.append(el('span', { class: 'arrow' }, 'add '), el('ins', {}, short(add)));
     else body.append(el('span', { class: 'arrow' }, 'delete '), el('del', {}, short(del)));
-    card.append(el('div', { class: 'who' }, avatar(t.author, t.uid), el('b', {}, t.author), el('span', { class: 'when' }, 'suggests · ' + fmtShort(t.created)), stateChip(t)), body);
+    card.append(typeTag(t), el('div', { class: 'who' }, avatar(t.author, t.uid), el('b', {}, t.author), el('span', { class: 'when' }, 'suggests · ' + fmtShort(t.created)), stateChip(t)), body);
     if (t.messages.length) card.append(messageEls(t));
     const row = el('div', { class: 'row' });
     if (!S.reviewer) row.append(el('button', { class: 'btn small primary', onclick: (e) => { e.stopPropagation(); decide(t.id, 'accepted', it); } }, 'Accept'), el('button', { class: 'btn small', onclick: (e) => { e.stopPropagation(); composer({ title: 'Decline this suggestion', placeholder: 'Why? The person who suggested it will read this (you may leave it empty)', optional: true, submit: (why) => decide(t.id, 'rejected', it, why) }); } }, 'Reject'));
     card.append(row, replyBox(t, (v) => act({ action: 'reply', tid: t.id, text: v })));
   } else {
-    card.append(stateChip(t), messageEls(t), replyBox(t, (v) => act({ action: 'reply', tid: t.id, text: v })),
-      S.reviewer ? '' : el('div', { class: 'row' }, el('button', { class: 'btn small', onclick: (e) => { e.stopPropagation(); resolveThread(t.id, it); } }, 'Resolve')));
+    const ty = typeOf(t);
+    card.append(el('div', { class: 'thead' }, typeTag(t), stateChip(t)), messageEls(t),
+      t.extra ? el('div', { class: 'extra', dir: 'auto' }, el('b', {}, (EXTRA_LABEL[ty] || 'More') + ': '), t.extra) : '',
+      replyBox(t, (v) => act({ action: 'reply', tid: t.id, text: v })),
+      S.reviewer ? '' : el('div', { class: 'row' }, el('button', { class: 'btn small', onclick: (e) => { e.stopPropagation(); resolveThread(t.id, it); } }, CLOSE_LABEL[ty] || 'Resolve')));
   }
   return card;
 }
@@ -242,12 +255,17 @@ function legacyCard(text, { onReply, onResolve, onFocus, active }) {
 function draftCard() {
   const d = S.draft;
   if (d.el) return d.el;
-  const ta = el('textarea', { class: 'reply-in draft-in', rows: 2, placeholder: 'Comment…  (Enter to send, Esc to cancel)', 'aria-label': 'Write a comment' });
-  ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); const v = ta.value.trim(); if (v) sendDraft(v); } if (e.key === 'Escape') cancelDraft(); });
-  const card = el('div', { class: 'card comment draft active' },
-    el('div', { class: 'who' }, avatar(S.me.name, S.me.id), el('b', {}, S.me.name), el('span', { class: 'when' }, 'new comment')),
-    el('div', { class: 'quote' }, '“' + short(d.quote, 90) + '”'), ta,
-    el('div', { class: 'row' }, el('button', { class: 'btn small primary', onclick: () => { const v = ta.value.trim(); if (v) sendDraft(v); } }, 'Send'), el('button', { class: 'btn small ghost', onclick: cancelDraft }, 'Cancel')));
+  const ty = d.type || 'comment', word = (TYPES[ty] || TYPES.comment).word.toLowerCase();
+  const ta = el('textarea', { class: 'reply-in draft-in', rows: 2, dir: 'auto', placeholder: DRAFT_HELP[ty] || DRAFT_HELP.comment, 'aria-label': 'Write ' + word });
+  const ex = EXTRA_LABEL[ty] ? el('textarea', { class: 'reply-in draft-extra', rows: 1, dir: 'auto', placeholder: EXTRA_LABEL[ty] + ' (optional)', 'aria-label': EXTRA_LABEL[ty] }) : null;
+  const go = () => { const v = ta.value.trim(); if (v) { d.extra = ex ? ex.value.trim() : ''; sendDraft(v); } };
+  for (const x of [ta, ex].filter(Boolean)) x.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); go(); } if (e.key === 'Escape') cancelDraft(); });
+  const card = el('div', { class: 'card comment draft active type-' + ty },
+    el('div', { class: 'thead' }, typeTag({ type: ty })),
+    el('div', { class: 'who' }, avatar(S.me.name, S.me.id), el('b', {}, S.me.name), el('span', { class: 'when' }, 'new ' + (ty === 'claim' ? 'claim' : word))),
+    el('div', { class: 'quote', dir: 'auto' }, '“' + short(d.quote, 90) + '”'), ta, ex,
+    ty === 'comment' ? '' : el('div', { class: 'notice' }, S.reviewer ? 'Seen by the author and the invited reviewers. Not public.' : 'Kept in the project\'s record. Not public.'),
+    el('div', { class: 'row' }, el('button', { class: 'btn small primary', onclick: go }, 'Send'), el('button', { class: 'btn small ghost', onclick: cancelDraft }, 'Cancel')));
   d.el = card; d.ta = ta;
   return card;
 }
@@ -262,11 +280,12 @@ async function act(body) {
 function setThreads(list) {
   const sig = JSON.stringify(list);
   S.threads = Object.fromEntries(list.map((t) => [t.id, t]));
-  if (sig !== S.threadSig) { S.threadSig = sig; renderMargin(); renderRevbar(); }
+  if (sig !== S.threadSig) { S.threadSig = sig; renderMargin(); renderRevbar(); renderTypebar(); }
 }
 
 // comment drafts
-function startComment() {
+function startComment(type) {
+  if (typeof type !== 'string') type = 'comment';   // used as a click handler too
   if (!S.id) return;
   let target, around;
   if (S.view === 'rich') {
@@ -281,7 +300,7 @@ function startComment() {
     if (!quote.trim()) return toast('Select some words first.');
     target = { quote, before: t.slice(Math.max(0, from - 40), from), after: t.slice(to, to + 40), top: 0 };
   }
-  S.draft = { id: newId('c'), ...target };
+  S.draft = { id: newId('c'), type, ...target };
   $('#chip').classList.remove('on');
   if (!WIDE()) S.sheet = true;
   renderMargin();
@@ -310,9 +329,9 @@ async function sendDraft(text) {
       status('Not sent. Select a shorter piece and try again.');
       return;
     }
-    await act({ action: 'new', tid: d.id, quote: d.quote, before: d.before, after: d.after, text: d.check ? `On the check \u201c${short(d.check.margin, 70)}\u201d: ${text}` : text });
+    await act({ action: 'new', tid: d.id, type: d.type || 'comment', extra: d.extra || undefined, quote: d.quote, before: d.before, after: d.after, text: d.check ? `On the check \u201c${short(d.check.margin, 70)}\u201d: ${text}` : text });
     await act({ action: 'flush' });
-    status('Comment sent');
+    status(d.type && d.type !== 'comment' ? (TYPES[d.type].word + ' sent') : 'Comment sent');
   } catch (e) { toast(e.message, 'err'); }
 }
 
@@ -338,7 +357,7 @@ async function reopenThread(tid) {
     if (S.view === 'rich') { const r = findQuote(rich.editor, t.quote, t.before); if (r) { markComment(rich.editor, r, tid); placed = true; } }
     else { const t2 = addCommentMark(source.get(), t.quote, t.before, tid); if (t2) { source.replace(t2, source.view.state.selection.main.head); placed = true; } }
   }
-  if (!placed && !t.anchored) toast('The text was changed, so this comment is listed under "Text changed".', 'warn');
+  if (!placed && !t.anchored) toast('The text was changed, so this is listed under "Lost its place".', 'warn');
   await flushSave();
   await act({ action: 'reopen', tid });
   await act({ action: 'flush' });
@@ -391,6 +410,7 @@ function threadEntry(it, top, { active, onFocus, legacy }) {
     const t = th(it.id);
     if (!t) return null;                       // mark just saved, thread still on its way
     if (t.status !== 'open') return null;
+    if (S.filter && typeOf(t) !== S.filter) return null;
     return { top, card: threadCard(t, it, { active, onFocus }), id: it.id };
   }
   return legacy ? { top, card: legacy() } : null;
@@ -398,7 +418,7 @@ function threadEntry(it, top, { active, onFocus, legacy }) {
 function richEntries() {
   const ed = rich.editor, view = ed.view, sel = ed.state.selection;
   const out = [];
-  for (const c of S.checks || []) { const e = checkEntry(ed, c); if (e) out.push(e); }
+  if (!S.filter) for (const c of S.checks || []) { const e = checkEntry(ed, c); if (e) out.push(e); }
   for (const it of collectItems(ed)) {
     let top; try { top = view.coordsAtPos(it.from).top; } catch { top = 0; }
     const focus = () => { ed.chain().focus().setTextSelection(it.point ? it.from : { from: it.from, to: it.to }).run(); };
@@ -426,6 +446,26 @@ function checkEntry(ed, c) {
     el('div', { class: 'chk-text' }, c.margin),
     el('div', { class: 'row' }, el('button', { class: 'btn small primary', onclick: (e) => { e.stopPropagation(); answer(); } }, 'Answer')));
   return { top, card, check: c.id };
+}
+/** Open items whose words were changed: never dropped, listed first. */
+function lostThreads() { return Object.values(S.threads).filter((t) => t.status === 'open' && !t.anchored && t.kind === 'comment' && (!S.filter || typeOf(t) === S.filter)); }
+function lostCard(list) {
+  const card = el('div', { class: 'card lost' }, el('div', { class: 'sghead' }, `Lost its place (${list.length})`),
+    el('div', { class: 'chk-text' }, 'The words these were raised on were changed. They stay here until someone closes them.'));
+  list.forEach((t) => { const c = threadCard(t, {}, { active: false }); c.style.position = 'static'; c.classList.add('inlost'); c.insertBefore(el('div', { class: 'quote', dir: 'auto' }, '\u201c' + short(t.quote || '', 90) + '\u201d'), c.children[1] || null); card.append(c); });
+  return card;
+}
+/** Filter chips with counts: shown when more than one kind of item is open. */
+function renderTypebar() {
+  const bar = $('#typebar'); if (!bar) return;
+  const open = S.id ? Object.values(S.threads).filter((t) => t.status === 'open' && (t.anchored || t.kind === 'comment')) : [];
+  const counts = {}; open.forEach((t) => { counts[typeOf(t)] = (counts[typeOf(t)] || 0) + 1; });
+  const kinds = Object.keys(TYPES).filter((k) => counts[k]);
+  if (S.filter && !counts[S.filter]) S.filter = null;
+  if (!S.id || (kinds.length < 2 && !S.filter)) { bar.className = ''; bar.replaceChildren(); return; }
+  const chip = (key, label, n) => el('button', { class: 'fchip' + ((S.filter || '') === key ? ' on' : ''), 'data-filter': key, 'aria-pressed': String((S.filter || '') === key), onclick: () => { S.filter = key || null; renderMargin(); } }, `${label} ${n}`);
+  bar.replaceChildren(chip('', 'All', open.length), ...kinds.map((k) => chip(k, TYPES[k].one, counts[k])));
+  bar.className = 'on';
 }
 function suggestPlain({ add, del, onAccept, onReject, onFocus }) {
   const card = el('div', { class: 'card suggest', onclick: () => onFocus && onFocus() });
@@ -464,20 +504,23 @@ function renderMargin() {
   const focused = ae && ae.classList && ae.classList.contains('reply-in') ? { tid: ae.dataset.tid, draft: S.draft && ae === S.draft.ta, pos: ae.selectionStart } : null;
   const entries = S.view === 'rich' ? richEntries() : sourceEntries();
   if (S.draft) entries.push({ top: S.draft.top || 0, card: draftCard(), draft: true });
+  const lost = lostThreads();
+  if (lost.length) entries.push({ top: -1e9, card: lostCard(lost), lost: true });
   if (WIDE()) {
     const margin = S.view === 'rich' ? $('#rich-margin') : $('#preview-margin'), wrap = S.view === 'rich' ? $('#rich-wrap') : $('#preview-wrap');
     layoutMargin(margin, wrap, entries);
   } else {
     const list = $('#sheet-list'); list.replaceChildren();
     entries.forEach((e) => { e.card.style.position = 'static'; list.append(e.card); });
-    if (!entries.length) list.append(el('div', { class: 'none' }, 'No open comments or suggestions in this document.'));
+    if (!entries.length) list.append(el('div', { class: 'none' }, S.filter ? 'Nothing of this kind is open.' : 'Nothing open in this document.'));
     $('#sheet').classList.toggle('on', S.sheet);
   }
   document.querySelectorAll('.reply-in:not(.draft-in)').forEach((ta) => { if (ta.value) ta.style.height = ta.scrollHeight + 'px'; });
   if (focused) { const ta = focused.draft ? S.draft.ta : document.querySelector(`.reply-in[data-tid="${focused.tid}"]`); if (ta) { ta.focus(); ta.setSelectionRange(focused.pos, focused.pos); } }
   if (S.draft && !S.draft.focused) { S.draft.focused = true; S.draft.ta.focus(); }
   renderBars();
-  const n = entries.filter((e) => !e.draft).length;
+  const n = entries.filter((e) => !e.draft && !e.lost).length + lost.length;
+  renderTypebar();
   $('#btn-sheet').textContent = 'Comments' + (n ? ` (${n})` : '');
   $('#btn-sheet').hidden = WIDE();
   S.openCount = n; const bd = $('#btn-more .badge'); if (bd) { bd.textContent = n || ''; bd.hidden = !n; }
@@ -528,19 +571,36 @@ if (window.visualViewport) {   // keep the strip above the on-screen keyboard
 function updateChip() {
   phoneBar();
   const chip = $('#chip');
-  if (!S.id || S.draft || !['rich', 'source'].includes(S.view) || $('#pane-history').classList.contains('on')) { chip.classList.remove('on'); return; }
+  if (!S.id || S.draft || !['rich', 'source'].includes(S.view) || $('#pane-history').classList.contains('on')) { chip.classList.remove('on'); $('#chip-raise').classList.remove('on'); return; }
   let c = null;
   try {
     if (S.view === 'rich') { const s = rich.editor.state.selection; if (!s.empty && rich.editor.isFocused) c = rich.editor.view.coordsAtPos(s.to); }
     else { const s = source.selection(); if (s.from !== s.to && source.view.hasFocus) c = source.view.coordsAtPos(s.to); }
   } catch { c = null; }
-  if (!c) { chip.classList.remove('on'); return; }
+  if (!c) { chip.classList.remove('on'); $('#chip-raise').classList.remove('on'); return; }
   chip.style.left = Math.max(8, Math.min(window.innerWidth - 120, c.left - 10)) + 'px';
   chip.style.top = Math.max(60, c.top - 40) + 'px';
   chip.classList.add('on');
+  const cr = $('#chip-raise'); cr.style.left = (chip.offsetLeft + chip.offsetWidth + 4) + 'px'; cr.style.top = chip.style.top; cr.classList.add('on');
 }
 $('#chip').addEventListener('mousedown', (e) => e.preventDefault());
 $('#chip').addEventListener('click', startComment);
+function raiseMenu(anchor) {
+  closeRaise();
+  if (!S.id) return;
+  const menu = el('div', { id: 'raise-menu', role: 'menu', 'aria-label': 'Raise' },
+    ...RAISE.map(([k, label]) => el('button', { role: 'menuitem', class: 'ritem t-' + k, onmousedown: (e) => e.preventDefault(), onclick: () => { closeRaise(); startComment(k); } }, el('span', { class: 'sign', 'aria-hidden': 'true' }, TYPES[k].sign), ' ' + label)));
+  document.body.append(menu);
+  if (PHONE()) menu.classList.add('sheet');
+  else { const r = anchor.getBoundingClientRect(); menu.style.left = Math.max(8, Math.min(window.innerWidth - 220, r.left)) + 'px'; menu.style.top = (r.bottom + 4) + 'px'; }
+  menu.querySelector('button').focus();
+  menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeRaise(); } });
+  setTimeout(() => document.addEventListener('mousedown', outsideRaise, true), 0);
+}
+function outsideRaise(e) { const m = $('#raise-menu'); if (m && !m.contains(e.target)) closeRaise(); }
+function closeRaise() { const m = $('#raise-menu'); if (m) m.remove(); document.removeEventListener('mousedown', outsideRaise, true); }
+$('#chip-raise').addEventListener('mousedown', (e) => e.preventDefault());
+$('#chip-raise').addEventListener('click', (e) => raiseMenu(e.currentTarget));
 document.addEventListener('keydown', (e) => { if (e.ctrlKey && e.altKey && e.key.toLowerCase() === 'm') { e.preventDefault(); startComment(); } });
 
 // ---- revbar: since line, counts, resolved list, accept all ---------------------------------------------------
@@ -566,9 +626,9 @@ function renderRevbar() {
   const sugg = all.filter((t) => t.kind === 'suggestion' && t.status === 'open').length;
   if (!S.reviewer && sugg > 0) bar.append(el('button', { class: 'btn small primary', onclick: () => decideAll('accepted') }, `Accept all (${sugg})`), el('button', { class: 'btn small', onclick: () => decideAll('rejected') }, 'Reject all'));
   const resolved = all.filter((t) => t.status === 'resolved' || (t.kind === 'suggestion' && (t.status === 'accepted' || t.status === 'rejected'))), lost = all.filter((t) => t.status === 'open' && !t.anchored && t.kind === 'comment');
-  bar.append(el('button', { class: 'btn small', id: 'btn-resolved', onclick: () => { S.panel = !S.panel; renderPanel(); } }, `Decided (${resolved.length})` + (lost.length ? ` · Text changed (${lost.length})` : '')));
+  bar.append(el('button', { class: 'btn small', id: 'btn-resolved', onclick: () => { S.panel = !S.panel; renderPanel(); } }, `Decided (${resolved.length})`));
   if (PHONE() && !left.childNodes.length && !(!S.reviewer && sugg > 0)) bar.className = '';   // nothing to show: the Resolved list is under More
-  S.resolvedLabel = `Decided (${resolved.length})` + (lost.length ? ` · Text changed (${lost.length})` : '');
+  S.resolvedLabel = `Decided (${resolved.length})`;
   renderPanel();
   document.title = (S.highlight.length || (sn && sn.ids && !S.sinceDismissed) ? `(${(sn && sn.ids ? sn.ids.length : 0)}) ` : '') + 'OSOS Writing';
 }
@@ -592,11 +652,10 @@ function renderPanel() {
   const lost = all.filter((t) => t.status === 'open' && !t.anchored && t.kind === 'comment');
   p.replaceChildren(el('div', { class: 'ptitle' }, 'Decided', el('button', { class: 'x', onclick: () => { S.panel = false; renderPanel(); } }, '×')));
   const row = (t, label, btn) => el('div', { class: 'prow' }, el('div', { class: 'pq' }, '“' + short(t.quote || (t.old ? t.old + ' \u2192 ' : '') + (t.new || ''), 70) + '”'), el('div', { class: 'pm' }, t.messages.length ? `${t.messages[0].who}: ${short(t.messages[t.messages.length - 1].text, 90)}` : `${t.author} suggested this`), el('div', { class: 'pw' }, label), btn);
-  lost.forEach((t) => p.append(row(t, 'The text was changed, so this comment has no place in the text.', S.reviewer ? null : el('button', { class: 'btn small', onclick: () => act({ action: 'resolve', tid: t.id }) }, 'Resolve'))));
   resolved.forEach((t) => t.kind === 'suggestion'
     ? p.append(row(t, `${t.status === 'accepted' ? 'Accepted' : 'Declined'} by ${t.closed_by || ''} ${t.closed ? fmtShort(t.closed) : ''}${t.reason ? ' · Reason: ' + t.reason : ''}`, null))
     : p.append(row(t, `Resolved by ${t.closed_by || ''} ${t.closed ? fmtShort(t.closed) : ''}`, el('button', { class: 'btn small', onclick: () => reopenThread(t.id) }, 'Reopen'))));
-  if (!resolved.length && !lost.length) p.append(el('div', { class: 'none' }, 'Nothing decided yet.'));
+  if (!resolved.length) p.append(el('div', { class: 'none' }, 'Nothing decided yet.'));
   p.className = 'on';
 }
 
@@ -676,8 +735,9 @@ function btn(label, title, fn, cls = '') { return el('button', { class: 'tb ' + 
 function buildToolbar() {
   const tb = $('#toolbar'); tb.replaceChildren();
   if (!S.id) return;
+  const raiseBtn = btn('Raise \u25be', 'Ask a question, report an error, say that something needs evidence, or propose an idea', (e) => raiseMenu(e.currentTarget), 'accent raise');
   const commentBtn = btn('Comment', 'Select some text, then click here (Ctrl+Alt+M). No selection: comments on this paragraph.', startComment, 'accent');
-  if (S.reviewer) { tb.append(commentBtn, el('span', { class: 'grow' }), el('span', { class: 'hint' }, 'Your typing is recorded as suggestions for the author.')); return; }
+  if (S.reviewer) { tb.append(commentBtn, raiseBtn, el('span', { class: 'grow' }), el('span', { class: 'hint' }, 'Your typing is recorded as suggestions for the author.')); return; }
   if (S.view === 'rich') {
     const ed = rich.editor, c = () => ed.chain().focus();
     tb.append(
@@ -687,7 +747,7 @@ function buildToolbar() {
       btn('Text', 'Normal paragraph', () => c().setParagraph().run()),
       el('span', { class: 'sep' }),
       btn('Bullets', 'Bulleted list', () => c().toggleBulletList().run()), btn('Numbers', 'Numbered list', () => c().toggleOrderedList().run()), btn('Quote', 'Quote', () => c().toggleBlockquote().run()),
-      el('span', { class: 'sep' }), commentBtn, el('span', { class: 'grow' }),
+      el('span', { class: 'sep' }), commentBtn, raiseBtn, el('span', { class: 'grow' }),
       el('div', { class: 'seg mode', id: 'mode-switch', title: 'Editing changes the text. Suggesting records your changes so the author can accept or reject them.' },
         el('button', { 'data-mode': 'edit', class: S.suggesting ? '' : 'on', onclick: () => setSuggesting(false) }, 'Editing'),
         el('button', { 'data-mode': 'suggest', class: S.suggesting ? 'on' : '', onclick: () => setSuggesting(true) }, 'Suggesting')));
@@ -700,7 +760,7 @@ function buildToolbar() {
       if (kind !== 'insert' && !sel) return toast('Select the text to replace first.');
       composer({ title: ask.title, placeholder: ask.ph, submit: (t) => apply(t) });
     };
-    tb.append(commentBtn,
+    tb.append(commentBtn, raiseBtn,
       btn('Suggest deletion', 'Mark the selected text for deletion', () => { const { from, to } = cmSel(); if (from === to) return toast('Select the text to delete first.'); act2('delete'); }, 'sg'),
       btn('Suggest replacement', 'Propose new wording for the selected text', () => act2('replace', { title: 'Suggest replacement', ph: 'The new wording' }), 'sg'),
       btn('Suggest insertion', 'Propose text to add at the cursor', () => act2('insert', { title: 'Suggest an addition', ph: 'The text to add' }), 'sg'),

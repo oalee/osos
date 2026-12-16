@@ -1,5 +1,29 @@
 /* Education (docs/DESIGN-2026-12-16-PLATFORMS.md section 4). Plain JS. The data and every word come from window.OSOS_LEARN, written by tools/learn_pages.py
    from site/learn/. Ticks and answers stay in localStorage on this device and are never sent. AI draft, not reviewed by a person. */
+/* The history timeline on /what-is-science/ (tools/history_timeline.py): the part labels become buttons; choosing one marks the steps that fed it. Enhancement only. */
+(function () {
+  'use strict';
+  var bar = document.querySelector('.hparts'); if (!bar) return;
+  var from = {}; try { from = JSON.parse(bar.getAttribute('data-from') || '{}'); } catch (e) {}
+  var lists = document.querySelectorAll('.hist'), state = bar.querySelector('.hstate'), cur = null, FAD = '\u06F0\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u06F8\u06F9';
+  var fa = document.documentElement.lang === 'fa';
+  function n(x) { x = String(x); return fa ? x.replace(/[0-9]/g, function (c) { return FAD[+c]; }) : x; }
+  Array.prototype.forEach.call(document.querySelectorAll('.hist .hpart, .hparts .hpart'), function (sp) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'hpart'; b.setAttribute('data-part', sp.getAttribute('data-part')); b.setAttribute('aria-pressed', 'false'); b.textContent = sp.textContent;
+    sp.parentNode.replaceChild(b, sp);
+  });
+  function show() {
+    var ids = cur ? from[cur] || [] : [];
+    Array.prototype.forEach.call(lists, function (l) { l.classList.toggle('hmarking', !!cur); });
+    Array.prototype.forEach.call(document.querySelectorAll('.hcard'), function (c) { c.classList.toggle('hmark', ids.indexOf(c.getAttribute('data-step')) >= 0); });
+    Array.prototype.forEach.call(document.querySelectorAll('button.hpart'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-part') === cur ? 'true' : 'false'); });
+    state.textContent = cur ? bar.getAttribute('data-marked').replace('{n}', n(ids.length)) + ' ' + bar.getAttribute('data-clear') : '';
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('button.hpart'); if (!b) return;
+    var k = b.getAttribute('data-part'); cur = cur === k ? null : k; show();
+  });
+})();
 (function () {
   'use strict';
   var D = window.OSOS_LEARN; if (!D) return;

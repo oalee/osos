@@ -356,3 +356,36 @@ span.raw-i:has(.xref) { white-space: normal; }
 
 .state { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 9px; font: 600 11px system-ui, sans-serif; border: 1px solid var(--line); color: var(--muted); }
 .state.s-answered, .state.s-accepted { color: var(--ok); border-color: var(--ok); } .state.s-declined { color: var(--err); border-color: var(--err); } .state.s-open { color: var(--warn); border-color: var(--warn); }
+
+/* G3: typed items (comment, question, error, claim, idea), the Raise menu, filter chips, "Lost its place" */
+:root { --t-question: #1f5fa8; --t-error: #a11d1d; --t-claim: #8a5a00; --t-idea: #6a3fa0; --t-comment: #7a6200; --t-suggestion: #0b6b3a; }
+:root[data-theme="dark"], [data-theme="dark"] { --t-question: #8fb7e0; --t-error: #ff9b9b; --t-claim: #f1c565; --t-idea: #cdb0f0; --t-comment: #d6ad1d; --t-suggestion: #7bdca0; }
+.thead { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+.ttag { display: inline-flex; align-items: center; gap: 2px; font: 700 11px system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+.ttag .sign { display: inline-block; min-width: 1.1em; text-align: center; font-size: 14px; }
+.ttag.t-question { color: var(--t-question); } .ttag.t-error { color: var(--t-error); } .ttag.t-claim { color: var(--t-claim); } .ttag.t-idea { color: var(--t-idea); }
+.ttag.t-comment { color: var(--t-comment); } .ttag.t-suggestion { color: var(--t-suggestion); }
+.card.type-question { border-left-color: var(--t-question); } .card.type-error { border-left-color: var(--t-error); } .card.type-claim { border-left-color: var(--t-claim); } .card.type-idea { border-left-color: var(--t-idea); }
+.card .extra { margin: 0 0 6px 28px; font-size: 13px; color: var(--muted); } .card .extra b { color: var(--ink); font-weight: 650; }
+.card .notice { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.card textarea.draft-extra { margin-top: 6px; }
+.card.lost { border-left: 3px solid var(--warn); background: var(--warn-bg); cursor: default; }
+.card.lost .inlost { margin-top: 8px; background: var(--panel); }
+.state.s-settled { color: var(--ok); border-color: var(--ok); }
+#typebar { display: none; flex-wrap: wrap; gap: 6px; padding: 5px 14px; background: var(--panel); border-bottom: 1px solid var(--line); }
+#typebar.on { display: flex; }
+.fchip { border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 999px; padding: 2px 10px; font: 600 12.5px system-ui, sans-serif; cursor: pointer; }
+.fchip.on { background: var(--accent-soft); border-color: var(--accent); }
+#chip-raise { background: var(--panel); color: var(--accent); border: 1px solid var(--accent); }
+#raise-menu { position: fixed; z-index: 60; min-width: 210px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); padding: 4px; display: flex; flex-direction: column; }
+#raise-menu .ritem { display: flex; align-items: center; gap: 8px; text-align: start; border: 0; background: transparent; color: var(--ink); padding: 8px 10px; border-radius: 7px; font: 14px system-ui, sans-serif; cursor: pointer; }
+#raise-menu .ritem:hover, #raise-menu .ritem:focus-visible { background: var(--accent-soft); outline: none; }
+#raise-menu .ritem .sign { width: 1.2em; text-align: center; font-weight: 800; }
+#raise-menu .ritem.t-question .sign { color: var(--t-question); } #raise-menu .ritem.t-error .sign { color: var(--t-error); } #raise-menu .ritem.t-claim .sign { color: var(--t-claim); } #raise-menu .ritem.t-idea .sign { color: var(--t-idea); }
+#raise-menu.sheet { left: 0; right: 0; bottom: 0; top: auto; z-index: 70; border-radius: 16px 16px 0 0; border-bottom: 0; padding: 8px 8px 14px; }
+#raise-menu.sheet .ritem { min-height: 48px; font-size: 16px; }
+@media (max-width: 699px) {
+  #typebar { padding: 5px 10px; flex-wrap: nowrap; overflow-x: auto; }
+  .fchip { white-space: nowrap; flex: none; }
+  .card textarea.reply-in { font-size: 16px; }
+}

@@ -32,6 +32,7 @@
   </header>
   <div id="toolbar"></div>
   <div id="revbar"></div>
+  <div id="typebar" role="group" aria-label="Show only"></div>
   <div id="banner" role="status"></div>
   <div id="tip" role="note" hidden></div>
   <div id="body">
@@ -47,8 +48,8 @@
   <footer id="status"><span id="status-text">Ready.</span><span class="grow"></span><span id="status-hint"></span></footer>
 </div>
 <div id="resolved-panel"></div>
-<button id="chip" class="chip">Comment</button>
-<div id="sheet" role="dialog" aria-label="Comments"><div class="sheet-bar"><b>Comments and suggestions</b><button id="sheet-close" class="btn small ghost">Close</button></div><div id="sheet-list"></div></div>
+<button id="chip" class="chip">Comment</button><button id="chip-raise" class="chip" aria-haspopup="menu">Raise &#9662;</button>
+<div id="sheet" role="dialog" aria-label="Comments"><div class="sheet-bar"><b>Comments, questions and suggestions</b><button id="sheet-close" class="btn small ghost">Close</button></div><div id="sheet-list"></div></div>
 <div id="modal-root"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>

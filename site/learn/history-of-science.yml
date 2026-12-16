@@ -37,8 +37,13 @@ words:
     wiki: "Read about"
     draft: "AI draft from sources read on 16 December 2026. Not reviewed by a person."
     fa_quote: ""
+    bce: "{n} BCE"
+    gap: "About {n} years"
+    pick: "Choose a part to see which steps fed it."
+    marked: "{n} steps fed this part."
+    clear: "Choose it again to clear."
   fa:
-    title: "ایدهٔ علم چگونه رشد کرد"
+    title: "اندیشهٔ علم چگونه شکل گرفت"
     lead: "شانزده لحظه در حدود ۲۴۰۰ سال. هر کدام تکه‌ای به چیزی افزود که امروز علم می‌نامیم."
     more: "بیشتر"
     less: "کمتر"
@@ -49,6 +54,14 @@ words:
     wiki: "بیشتر بخوانید:"
     draft: "پیش‌نویس هوش مصنوعی از منابعی که در ۱۶ دسامبر ۲۰۲۶ خوانده شد. هیچ انسانی آن را بازبینی نکرده و هیچ فارسی‌زبانی ترجمه را ندیده است."
     fa_quote: "ترجمه از روی ترجمهٔ انگلیسی، نه از متن اصلی."
+    bce: "{n} پیش از میلاد"
+    gap: "حدود {n} سال فاصله"
+    pick: "یک بخش را انتخاب کنید تا ببینید کدام گام‌ها آن را ساخته‌اند."
+    marked: "{n} گام این بخش را ساخته‌اند."
+    clear: "برای پاک کردن دوباره آن را انتخاب کنید."
+
+# Latin phrases in the texts: the builder marks them lang="la" (and, in Farsi, isolates them, left to right).
+latin: ["Nullius in verba", "Hypotheses non fingo"]
 
 # The parts of the definition the history arrives at, in order. `key` is used by `adds` below.
 parts:
@@ -384,7 +397,7 @@ steps:
       fa: "دانشمندان درون تصویری مشترک از رشتهٔ خود کار می‌کنند. وقتی نتیجه‌های بسیاری با آن جور درنیاید، اعتماد به آن تصویر می‌شکند و تصویری تازه می‌تواند جایش را بگیرد."
     more:
       en: "Kuhn (1922 to 1996) called the shared picture a paradigm. Most of the time scientists do \"puzzle-solving\" inside it. Results that will not fit are \"anomalies\". A wide loss of confidence is a \"crisis\", and it \"is followed by a scientific revolution if the existing paradigm is superseded by a rival\". His point for this page: correction in science is not only one person fixing one number. Sometimes a whole community changes its mind, and that is slow and human."
-      fa: "کوهن (۱۹۲۲ تا ۱۹۹۶) آن تصویر مشترک را «پارادایم» نامید. دانشمندان بیشتر وقت‌ها درون آن به «حل معما» مشغول‌اند. نتیجه‌هایی که جور درنمی‌آیند «ناهنجاری» نام دارند. از دست رفتن گستردهٔ اعتماد «بحران» است و «اگر رقیبی جای پارادایم موجود را بگیرد، انقلاب علمی در پی آن می‌آید». نکتهٔ او برای این صفحه: اصلاح در علم فقط این نیست که یک نفر یک عدد را درست کند. گاهی یک جامعهٔ کامل نظرش را عوض می‌کند، و این کند و انسانی است."
+      fa: "کوهن (۱۹۲۲ تا ۱۹۹۶) آن تصویر مشترک را «پارادایم» نامید. دانشمندان بیشتر وقت‌ها درون آن به «حل معما» مشغول‌اند. نتیجه‌هایی که جور درنمی‌آیند «نابهنجاری» نام دارند. از دست رفتن گستردهٔ اعتماد «بحران» است و «اگر رقیبی جای پارادایم موجود را بگیرد، انقلاب علمی در پی آن می‌آید». نکتهٔ او برای این صفحه: اصلاح در علم فقط این نیست که یک نفر یک عدد را درست کند. گاهی یک جامعهٔ کامل نظرش را عوض می‌کند، و این کند و انسانی است."
     sources:
       - {title: "Stanford Encyclopedia of Philosophy: Thomas Kuhn", url: "https://plato.stanford.edu/entries/thomas-kuhn/"}
 

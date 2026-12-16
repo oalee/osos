@@ -22,25 +22,25 @@ total:
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 732.7
-  ai_covered_eur: 674.99
+  ai_covered_usd: 745.48
+  ai_covered_eur: 686.76
   money_spent_eur_excl_server: 583.94
-  tokens: 1757698925
-  requests: 13147
+  tokens: 1785920263
+  requests: 13371
   server_eur: null
 reconciliation:
   ai_usage_yml:
-    requests: 13145
-    tokens: 1757515926
-    cost_usd: 731.98
+    requests: 13369
+    tokens: 1785628008
+    cost_usd: 745.4
     api_usd: 0
-    covered_usd: 731.98
+    covered_usd: 745.4
   tasks_yml:
-    requests: 13147
-    tokens: 1757698925
-    cost_usd: 732.7
+    requests: 13371
+    tokens: 1785920263
+    cost_usd: 745.48
     api_usd: 0.0
-    covered_usd: 732.7
+    covered_usd: 745.48
   match: true
   note: ai-usage.yml is written by `tokens`; a difference means the transcripts grew between the two runs. Run `tokens` then `tasks` together.
   author_minutes_total: 824.4
@@ -55,6 +55,7 @@ reconciliation:
   - Build Knowledge and Ideas slice 1
   - Build chip-in flow on preview
   - Build deliverables lifecycle + Test & approve
+  - Build editor-on-Git slice 1
   - Build home depth ladder + V0 video
   - Build home path + Try & compare tab
   - Build ideas categories and links
@@ -67,6 +68,7 @@ reconciliation:
   - Build reviewer editor slice
   - Build scalable projects page (P1-P3)
   - Build schema and records check
+  - Build science history timeline
   - Build versions first slice V1-V5
   - Build versions for all pages
   - Build workbench redesign B0-B7
@@ -237,19 +239,20 @@ reconciliation:
   - Verify the 23 education sources
   - Withdraw weak videos + build layman pilot
   - Workbench tasks 1,2,4,12
+  - Write missing Knowledge wiki pages
   - Write page map placement rules
   - Writing editor with comments
 projects:
 - tickets: 76
   author_minutes: 747.3
   author_eur: 402.51
-  tokens_total: 1634309192
-  requests: 12386.0
+  tokens_total: 1662530530
+  requests: 12610.0
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 693.81
-  ai_covered_eur: 639.16
+  ai_covered_usd: 706.58
+  ai_covered_eur: 650.93
   server_eur: null
   total_eur_excl_server: 542.51
   paid_by:
@@ -364,19 +367,19 @@ tasks:
   author_minutes: 384.7
   author_eur: 207.18
   tokens:
-    input: 3170
+    input: 3204
     cache_write_5m: 0
-    cache_write_1h: 2251203
-    cache_read: 216686569
-    output: 689814
-  tokens_total: 219630756
-  requests: 1258.0
+    cache_write_1h: 2270610
+    cache_read: 218955773
+    output: 696369
+  tokens_total: 221925956
+  requests: 1270.0
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 75.1559
-  ai_covered_eur: 69.2362
+  ai_covered_usd: 75.8962
+  ai_covered_eur: 69.9182
   list_usd_direct: 0.0
-  list_usd_coordinator_estimate: 75.1559
+  list_usd_coordinator_estimate: 75.8962
   server_eur: null
   agents: 0
   models:
@@ -2817,21 +2820,21 @@ tasks:
   author_minutes: 0.0
   author_eur: 0.0
   tokens:
-    input: 15650
-    cache_write_5m: 27100344
+    input: 16080
+    cache_write_5m: 27838790
     cache_write_1h: 0
-    cache_read: 833395035
-    output: 7918555
-  tokens_total: 868429584
-  requests: 7578
+    cache_read: 858322373
+    output: 8178479
+  tokens_total: 894355722
+  requests: 7790
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 438.0677
-  ai_covered_eur: 403.5631
-  list_usd_direct: 438.0677
+  ai_covered_usd: 450.1065
+  ai_covered_eur: 414.6536
+  list_usd_direct: 450.1065
   list_usd_coordinator_estimate: 0.0
   server_eur: null
-  agents: 192
+  agents: 195
   models:
   - claude-fable-5-2
   - claude-haiku-5-5

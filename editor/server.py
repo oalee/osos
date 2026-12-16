@@ -151,6 +151,7 @@ TRY_FORM = ("<form class=\"note\" method=\"post\" action=\"%s/try\"><p><b>Just w
             "deleted within a day and never published.</p><p><button type=\"submit\" style=\"font:inherit;font-weight:650;padding:.6em 1.1em;border-radius:999px;"
             "border:1px solid var(--ac);background:var(--ac);color:var(--bg);cursor:pointer\">Try it as a guest</button></p></form>")
 COMMITTER = {"GIT_COMMITTER_NAME": "OSOS editor", "GIT_COMMITTER_EMAIL": "editor@osos.local"}
+TYPES = ("comment", "question", "error", "claim", "idea")   # G3: what a comment thread is; old threads have no type and read as comment
 CHANGES = ("edit", "suggest", "accept", "decline", "comment", "raise", "restore", "version")
 TRAILER_RE = re.compile(r"^(File|Doc|Change|Thread|Suggested-by|Made-by|Record): .*$", re.M)
 
@@ -800,7 +801,7 @@ class Store:
         if t["kind"] == "suggestion":
             return {"accepted": "accepted", "rejected": "declined"}.get(t["status"], "open")
         if t["status"] == "resolved":
-            return "closed"
+            return "settled" if t.get("type") in ("error", "claim") else "closed"
         msgs = t.get("messages") or []
         return "answered" if msgs and msgs[-1].get("uid") != t.get("uid") else "open"
 
@@ -810,6 +811,7 @@ class Store:
         out = []
         for t in th.values():
             t = dict(t)
+            t["type"] = t.get("type") or ("suggestion" if t["kind"] == "suggestion" else "comment")
             t["anchored"] = t["id"] in present
             t["state"] = self.thread_state(t)
             out.append(t)
@@ -831,7 +833,14 @@ class Store:
                 if not review.ID.match(tid) or tid[0] != "c" or tid in th or not text:
                     raise Api(400, "Bad comment")
                 q = (d.get("quote") or "")[:600]
-                th[tid] = {"id": tid, "kind": "comment", "status": "open", "uid": user["id"], "author": self.nm(user, fid), "created": me["t"],
+                ty = d.get("type") or "comment"
+                if ty not in TYPES:
+                    raise Api(400, "Unknown kind of item")
+                ex = (d.get("extra") or "").strip()[:600]
+                if ex and ty not in ("error", "claim"):
+                    raise Api(400, "Only an error or a claim has a second line")
+                change_of[0] = "comment" if ty == "comment" else "raise"
+                th[tid] = {"id": tid, "kind": "comment", "type": ty, **({"extra": ex} if ex else {}), "status": "open", "uid": user["id"], "author": self.nm(user, fid), "created": me["t"],
                            "quote": q, "before": (d.get("before") or "")[-40:], "after": (d.get("after") or "")[:40], "messages": [{**me, "text": text}]}
                 counters["comments"] = 1
                 return
@@ -860,6 +869,10 @@ class Store:
             elif act == "reopen":
                 if t["status"] not in ("resolved",):
                     raise Api(400, "Nothing to reopen")
+                if user["role"] == "reviewer":   # the starter may say once that the answer does not settle it
+                    if t.get("uid") != user["id"] or t.get("reopened"):
+                        raise Api(403, "Only the author can reopen this")
+                    t["reopened"] = True
                 t["status"] = "open"; t.pop("closed_by", None); t.pop("closed", None)
             elif act == "decide":
                 if user["role"] != "author":

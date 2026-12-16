@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-16 18:06+0000\n"
+"POT-Creation-Date: 2026-12-16 18:14+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -28,6 +28,8 @@ msgid ""
 "Where the ideas come from, step 1 of 4 · [OSOS on one page](/en/#schools)"
 msgstr "ایده‌ها از کجا می‌آیند، گام ۱ از ۴ · [OSOS در یک صفحه](/en/#schools)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: what-is-science.md
 #, no-wrap
@@ -36,13 +38,19 @@ msgid ""
 "idea piece by piece, over more than two thousand years. This is the short "
 "history.**\n"
 msgstr ""
+"**هیچ‌کس علم را در یک روز اختراع نکرد. مردمی از کشورهای گوناگون این اندیشه "
+"را تکه‌تکه و در بیش از دو هزار سال ساختند. این تاریخچهٔ کوتاه آن است.**\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: what-is-science.md
 #, no-wrap
 msgid "Reason and observation"
-msgstr ""
+msgstr "استدلال و مشاهده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: what-is-science.md
 msgid ""
@@ -51,13 +59,21 @@ msgid ""
 " he only watches. He does not set up experiments. His books shape thinking "
 "for many centuries."
 msgstr ""
+"یونان، حدود ۳۵۰ پیش از میلاد. **ارسطو** نخستین دستگاه منطق را می‌سازد: "
+"قاعده‌هایی برای اینکه از چه چیزی چه نتیجه می‌شود. او گیاهان و جانوران را هم "
+"با دقت بررسی می‌کند. اما فقط نگاه می‌کند و آزمایش ترتیب نمی‌دهد. کتاب‌هایش "
+"قرن‌ها بر اندیشه اثر می‌گذارند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: what-is-science.md
 #, no-wrap
 msgid "Doubt the old books"
-msgstr ""
+msgstr "به کتاب‌های کهن شک کن"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: what-is-science.md
 msgid ""
@@ -70,13 +86,24 @@ msgid ""
 "Europe, **Roger Bacon** reads Ibn al-Haytham and sketches a method built on "
 "experiment."
 msgstr ""
+"میان سال‌های ۹۰۰ و ۱۳۰۰، دانشمندانی از آسیای میانه تا مصر شک و آزمایش را به "
+"علم می‌افزایند. در ری، نزدیک تهران امروز، پزشکی به نام **رازی** کتاب «شک‌ها "
+"بر جالینوس» را دربارهٔ بزرگ‌ترین مرجع پزشکی زمانش می‌نویسد. در قاهره، **ابن "
+"هیثم** نور را با آزمایش و هندسه بررسی می‌کند. او می‌نویسد جویندهٔ حقیقت باید"
+" «خود را دشمن هرچه می‌خواند بسازد». **بیرونی** حتی اندازه‌گیری‌هایی را که "
+"کنار گذاشته گزارش می‌کند. در اروپا، **راجر بیکن** ابن هیثم را می‌خواند و "
+"روشی بر پایهٔ آزمایش طرح می‌ریزد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: what-is-science.md
 #, no-wrap
 msgid "Test it and show it"
-msgstr ""
+msgstr "بیازما و نشان بده"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: what-is-science.md
 msgid ""
@@ -85,7 +112,13 @@ msgid ""
 "**Francis Bacon** says: do not jump to big answers. Collect many "
 "observations and climb step by step."
 msgstr ""
+"اروپا، قرن هفدهم. **گالیله** تلسکوپ را به آسمان می‌گیرد و طبیعت را با "
+"ریاضیات توصیف می‌کند. در ۱۶۳۳ او را به ظن بدعت‌گذاری محکوم می‌کنند. "
+"**فرانسیس بیکن** می‌گوید: به پاسخ‌های بزرگ نپر. مشاهده‌های بسیار گرد آور و "
+"گام‌به‌گام بالا برو."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: what-is-science.md
 msgid ""
@@ -94,13 +127,22 @@ msgid ""
 "results are printed, and anyone can check them. **Newton** adds a rule: a "
 "result holds until new evidence makes it more exact, or shows exceptions."
 msgstr ""
+"در ۱۶۶۰ **انجمن سلطنتی** در لندن آغاز به کار می‌کند. شعارش یعنی «حرف هیچ‌کس "
+"را بی‌دلیل نپذیر». در ۱۶۶۵ نخستین نشریهٔ علمی را راه می‌اندازد. حالا "
+"نتیجه‌ها چاپ می‌شوند و هر کس می‌تواند آن‌ها را بررسی کند. **نیوتن** قاعده‌ای"
+" می‌افزاید: نتیجه تا زمانی پابرجاست که شواهد تازه آن را دقیق‌تر کنند یا "
+"استثناهایی نشان دهند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: what-is-science.md
 #, no-wrap
 msgid "No final proof"
-msgstr ""
+msgstr "اثبات نهایی در کار نیست"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: what-is-science.md
 msgid ""
@@ -108,12 +150,19 @@ msgid ""
 "many times. Does that prove it will happen next time? It does not. So "
 "science gives very good reasons, but never a final proof."
 msgstr ""
+"در ۱۷۳۹ **دیوید هیوم** پرسشی دشوار می‌پرسد. ما چیزی را بارها دیده‌ایم که رخ "
+"می‌دهد. آیا این ثابت می‌کند که دفعهٔ بعد هم رخ می‌دهد؟ نه. پس علم دلیل‌های "
+"بسیار خوب می‌دهد، اما هرگز اثبات نهایی نمی‌دهد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: what-is-science.md
 msgid "The word \"scientist\" is invented only in 1833."
-msgstr ""
+msgstr "واژهٔ «دانشمند» (scientist) تنها در ۱۸۳۳ ساخته می‌شود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: what-is-science.md
 msgid ""
@@ -121,13 +170,20 @@ msgid ""
 " mothers. Deaths fall from 11 to 2 of every 100. Most doctors refuse to "
 "believe him. For years, rank beats evidence."
 msgstr ""
+"وین، ۱۸۴۷. **ایگناز زملوایس** با عدد نشان می‌دهد که شستن دست‌ها جان مادران "
+"را نجات می‌دهد. مرگ‌ها از ۱۱ به ۲ در هر ۱۰۰ می‌رسد. بیشتر پزشکان حاضر نیستند"
+" او را باور کنند. سال‌ها مقام بر شواهد غلبه می‌کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Title ##
 #: what-is-science.md
 #, no-wrap
 msgid "Science checks itself"
-msgstr ""
+msgstr "علم خودش را بررسی می‌کند"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: what-is-science.md
 #, no-wrap
@@ -138,13 +194,22 @@ msgid ""
 "makes it. **Thomas Kuhn** (1962): scientists share one picture of their "
 "field, until too many results do not fit.\n"
 msgstr ""
+"**کارل پوپر** (۱۹۳۵): ادعا فقط وقتی علمی است که مشاهده‌ای بتواند نادرستی‌اش "
+"را نشان دهد. **رابرت مرتون** (۱۹۴۲): علم جامعه‌ای با قاعده‌هاست. یافته‌ها از"
+" آنِ همه است. ادعا بدون توجه به گوینده‌اش سنجیده می‌شود. **توماس کوهن** "
+"(۱۹۶۲): دانشمندان تصویری مشترک از رشتهٔ خود دارند، تا وقتی که نتیجه‌های "
+"بسیاری با آن جور درنیایند.\n"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: what-is-science.md
 msgid ""
 "In 2015 researchers repeat 100 psychology studies. Nearly all the originals "
 "had a clear result. Only about a third of the repeats do."
 msgstr ""
+"در ۲۰۱۵ پژوهشگران ۱۰۰ پژوهش روان‌شناسی را تکرار می‌کنند. تقریباً همهٔ "
+"پژوهش‌های اصلی نتیجهٔ روشنی داشتند. اما فقط حدود یک‌سوم تکرارها چنین‌اند."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -155,41 +220,57 @@ msgstr ""
 msgid "What science is"
 msgstr "علم چیست؟"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: what-is-science.md
 msgid ""
 "The history arrives here. Science is a way of finding out, in six parts:"
-msgstr ""
+msgstr "تاریخچه به اینجا می‌رسد. علم راهی برای دانستن است، در شش بخش:"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '1. '
 #: what-is-science.md
 msgid "Someone makes a **claim**."
-msgstr ""
+msgstr "کسی یک **ادعا** می‌کند."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '2. '
 #: what-is-science.md
 msgid "They show **evidence**."
-msgstr ""
+msgstr "او **شواهد** را نشان می‌دهد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '3. '
 #: what-is-science.md
 msgid "Anyone may **doubt** it, whoever made it."
-msgstr ""
+msgstr "هر کسی می‌تواند به آن **شک** کند، گوینده‌اش هر که باشد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '4. '
 #: what-is-science.md
 msgid "The claim is **tested** in a way that could show it to be false."
-msgstr ""
+msgstr "ادعا به شیوه‌ای **آزموده** می‌شود که بتواند نادرستی آن را نشان دهد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '5. '
 #: what-is-science.md
 msgid "**Others check** it openly: the method and the data are shared."
 msgstr ""
+"**دیگران بررسی می‌کنند** آن را آشکارا: روش و داده‌ها به اشتراک گذاشته "
+"می‌شود."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Bullet: '6. '
 #: what-is-science.md
 msgid "Mistakes are **corrected**. The answer stays open to new evidence."
-msgstr ""
+msgstr "اشتباه‌ها **اصلاح** می‌شود. پاسخ به روی شواهد تازه باز می‌ماند."
 
 # AI draft: model=claude-opus-5-5, prompt=tools/translate.py v1,
 # date=2026-12-16
@@ -231,6 +312,8 @@ msgstr ""
 msgid "Sources"
 msgstr "منابع"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
 #. type: Plain text
 #: what-is-science.md
 msgid ""
@@ -246,6 +329,17 @@ msgid ""
 "data](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/site/learn/history-"
 "of-science.yml)."
 msgstr ""
+"[دانشنامهٔ فلسفهٔ استنفورد](https://plato.stanford.edu/entries/scientific-"
+"method/)، [انجمن سلطنتی](https://royalsociety.org/about-us/who-we-"
+"are/history/)، [صبره دربارهٔ ابن "
+"هیثم](https://www.harvardmagazine.com/2003/09/ibn-al-haytham-html)، "
+"[مک‌تیوتر دربارهٔ بیرونی](https://mathshistory.st-"
+"andrews.ac.uk/Biographies/Al-Biruni/)، [استنگ و دیگران "
+"۲۰۲۲](https://doi.org/10.1007/s10654-022-00871-8)، [همکاری علم باز "
+"۲۰۱۵](https://doi.org/10.1126/science.aac4716). هر گام، با منابعش: [داده‌های"
+" خط "
+"زمانی](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/site/learn/history-"
+"of-science.yml)."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
