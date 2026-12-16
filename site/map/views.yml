@@ -33,6 +33,7 @@ kinds:
 # platform = the platform project; by-scope = platform when the record's project (the id before the slash) is `platform_project` or a part of it, else world;
 # none = not sorted this way. A record may say `subject:` itself and wins; research has no default (every note says it). schema/rules.yml subject.kind_defaults must agree.
 platform_project: osos
+own_host: "https://ososcience.duckdns.org"      # a topic `page:` written as a full address on this host is a page of ours (KI3)
 
 # `hub: true` on a kind: a place, not a neighbour. A record linked to many others (the author, an area, an infrastructure) sits in the chip line of a record page, not in its rows.
 
@@ -43,8 +44,11 @@ lenses:
   - id: knowledge
     kinds: [topic, research]
     subject: world           # KI2: only what is true if OSOS did not exist; design research (subject: platform) is listed in the platform project
-    written_when: {kind: research, field: content}
+    written_when: {kind: research, field: content, also: [url]}      # a topic is written when it has a research note (with sources) or a page of ours (to read)
     words: {also_under: "Also under", from_project: "From project", proposal: "Proposed by an AI, not yet confirmed by a person", unwritten: "Not written yet", expert: "The expert version, with every source and what was checked", plain: "In plain words", up: "Knowledge"}
+    # Words of the Knowledge screen and of the outline (KI3). Farsi is an AI draft, not checked by a native speaker.
+    outline: {title: "Knowledge", sentence: "What is known, from the trunk to the newest branch, with sources.", learn: "Want to learn a topic step by step? Go to Education", find: "Find a topic", placeholder: "a topic, for example video", none: "No topic with that name yet.", written_so_far: "Written so far", show_more: "Show more written topics", whole: "The whole outline", with_sources: "With sources", to_read: "To read", not_written: "Not written yet", some: "some of it written", written: "Written"}
+    outline_fa: {title: "دانش", sentence: "آنچه می‌دانیم، از تنه تا تازه‌ترین شاخه، با منبع.", learn: "می‌خواهید گام‌به‌گام یاد بگیرید؟ به آموزش بروید", find: "یافتن یک موضوع", placeholder: "یک موضوع، برای نمونه ویدیو", none: "هنوز موضوعی با این نام نیست.", written_so_far: "تاکنون نوشته‌شده", show_more: "نمایش موضوع‌های نوشته‌شدهٔ بیشتر", whole: "کل رئوس مطالب", with_sources: "با منبع", to_read: "برای خواندن", not_written: "هنوز نوشته نشده", some: "بخشی نوشته شده", written: "نوشته‌شده"}
     rows:
       - {id: part-of, title: "Part of", at: above, links: [{type: branch, out: true}]}
       - {id: written-inside, title: "Written topics inside it", at: below, links: [{type: branch, out: false}], written: true}

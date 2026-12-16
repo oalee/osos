@@ -24,7 +24,7 @@ export interface PathCfg { kinds: string[]; steps: { id: string; label: string; 
 export interface ProposeForm { title: string; for: string; name_label: string; name_hint: string; intro: string; questions: { field: string; label: string; example: string }[]; deliverables: Record<string, string>; at_risk: string; fund: string; licence: string; save: string; step: string; next: string; back: string; send: string; sent: string }
 export interface Turn { acts: Record<string, { label: string; hint?: string; to?: string; action?: string; ready?: boolean; kinds?: string[] }>; default: string; by_kind: Record<string, { bar: string[]; more: string[] }> }
 export interface LensRow { id: string; title: string; at: "above" | "below"; links: { type: string; out: boolean }[]; written?: boolean; proposals?: boolean; note?: string }
-export interface Lens { id: string; kinds: string[]; subject?: string; written_when: { kind: string; field: string }; words: Record<string, string>; rows: LensRow[] }
+export interface Lens { id: string; kinds: string[]; subject?: string; written_when: { kind: string; field: string; also?: string[] }; outline?: Record<string, string>; outline_fa?: Record<string, string>; words: Record<string, string>; rows: LensRow[] }
 export interface Part { label: string; stages: string[] }
 export interface Section { id: string; type: string; title: string; kinds?: string[]; group_by?: string; route?: string; compact?: boolean; others?: boolean; parts?: Part[] }
 export interface Profile { sections: Section[] }
@@ -205,4 +205,10 @@ export function whereIs(g: G, path: string): Where | null {
 export const lensOf = (g: G, kind: string) => g.lenses?.find((l) => l.kinds.includes(kind));
 // KI2: a lens (views.yml) may say `subject: world`; it then keeps only the records of that subject (what the records say, never an id)
 export const inLens = (lens: Pick<Lens, "kinds" | "subject"> | undefined, n: N): boolean => !lens?.subject || !lens.kinds.includes(n.kind) || n.subject === lens.subject;
-export const isWritten = (g: G, n: N): boolean => { const w = lensOf(g, n.kind)?.written_when; return !!w && (n.kind === w.kind || !!(n as unknown as Record<string, unknown>)[w.field]); };
+export const isWritten = (g: G, n: N): boolean => { const w = lensOf(g, n.kind)?.written_when; const r = n as unknown as Record<string, unknown>; return !!w && (n.kind === w.kind || !!r[w.field] || !!w.also?.some((f) => !!r[f])); };
+// the state of a topic in three words (KI3): "with_sources" when its written version is a research note that has claims, "to_read" when it has a text (a note without claims or a page of ours), else "not_written"
+export const stateOf = (g: G, n: N): "with_sources" | "to_read" | "not_written" => {
+  if (!isWritten(g, n)) return "not_written";
+  const w = lensOf(g, n.kind)?.written_when, body = n.kind === w?.kind ? n : n.content ? g.by.get(n.content) : undefined;
+  return body?.claims?.length ? "with_sources" : "to_read";
+};

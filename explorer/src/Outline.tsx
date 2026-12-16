@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { go, href } from "./router";
-import { Mark, inLens, isWritten as writtenIn } from "./common";
+import { Mark, inLens, isWritten as writtenIn, stateOf } from "./common";
+import { isFa } from "./Workspace";
 import type { G, N } from "./common";
 
 // K1: the knowledge as an outline you can see as a whole (docs/DESIGN-2026-12-12-CONNECTIONS.md section 5.2).
@@ -41,12 +42,13 @@ const to = (n: N) => href("/r/" + n.id, { via: VIA });
 
 export function Outline({ g }: { g: G }) {
   const lens = g.lenses[0];
+  const L = (k: string) => (isFa() ? lens.outline_fa?.[k] : undefined) ?? lens.outline?.[k] ?? k;
   const t = useTree(g);
   const isWritten = (n: N) => writtenIn(g, n);
   const roots = useMemo(() => g.nodes.filter((n) => n.kind === lens.kinds[0] && inLens(lens, n) && !t.ups(n.id).length).sort((a, b) => Number(t.written(b.id)) - Number(t.written(a.id)) || a.title.localeCompare(b.title)), [g, t]);
   const writtenNodes = useMemo(() => {
     const content = new Set(g.nodes.filter((n) => n.content).map((n) => n.content!));
-    return g.nodes.filter((n) => inLens(lens, n) && (!!n.content || (isWritten(n) && !content.has(n.id) && t.ups(n.id).length))).sort((a, b) => a.title.localeCompare(b.title));
+    return g.nodes.filter((n) => inLens(lens, n) && !content.has(n.id) && stateOf(g, n) === "with_sources").sort((a, b) => a.title.localeCompare(b.title));
   }, [g, t]);
   // open at the start: the first level only; the rest opens in place, and the cards above are the short way to what is written
   const start = useMemo(() => {
@@ -100,7 +102,7 @@ export function Outline({ g }: { g: G }) {
           {kids.length ? <button type="button" class="otog" tabIndex={-1} aria-hidden="true" onClick={() => flip(key)}><span aria-hidden="true">{isOpen ? "▾" : "▸"}</span></button> : <span class="otog" aria-hidden="true">·</span>}
           <a href={to(n)} data-ft={key} tabIndex={cur === key || (!cur && key === "/" + (roots[0]?.id ?? "")) ? 0 : -1} onFocus={() => setCur(key)}>
             <Mark g={g} kind={own ? lens.written_when.kind : n.kind} dashed={!w} />{n.title}</a>
-          <span class="obadge">{own ? "written" : w ? "some written" : "not written yet"}</span>
+          <span class="obadge">{own ? L(stateOf(g, n)) : w ? L("some") : L("not_written")}</span>
         </div>
         {isOpen && kids.length > 0 && (
           <ul role="group">
@@ -119,7 +121,7 @@ export function Outline({ g }: { g: G }) {
       <li role="treeitem" aria-level={level} aria-setsize={size} aria-posinset={pos} aria-expanded={isOpen} data-key={key} class="oitem fold">
         <div class="orow">
           <button type="button" class="otog" tabIndex={-1} aria-hidden="true" onClick={() => flip(key)}><span aria-hidden="true">{isOpen ? "▾" : "▸"}</span></button>
-          <button type="button" class="ofold" data-ft={key} tabIndex={cur === key ? 0 : -1} aria-label={"Not written yet: " + names} onFocus={() => setCur(key)} onClick={() => flip(key)}><span class="muted">Not written yet:</span> {names}</button>
+          <button type="button" class="ofold" data-ft={key} tabIndex={cur === key ? 0 : -1} aria-label={L("not_written") + ": " + names} onFocus={() => setCur(key)} onClick={() => flip(key)}><span class="muted">{L("not_written")}:</span> {names}</button>
         </div>
         {isOpen && <ul role="group">{items.map((k, i) => item({ n: k, path: key, level: level + 1, size: items.length, pos: i + 1, seen: seen }))}</ul>}
       </li>
@@ -127,28 +129,27 @@ export function Outline({ g }: { g: G }) {
   };
 
   const liveRoots = roots.filter((r) => t.written(r.id)), emptyRoots = roots.filter((r) => !t.written(r.id));
-  const view = g.views.find((v) => v.visual === "tree");
   return (
     <>
-      <h1>{view?.title ?? "Knowledge"}</h1>
-      {view?.sentence && <p class="lead">{view.sentence}</p>}
+      <h1>{L("title")}</h1>
+      <p class="lead">{L("sentence")}</p>
       <div class="flt" role="search">
-        <p class="learnlink"><a href="/en/learn/">{document.documentElement.lang === "fa" ? "می‌خواهید گام‌به‌گام یاد بگیرید؟ به آموزش بروید" : "Want to learn a topic step by step? Go to Education"} →</a></p>
-        <label><span>{document.documentElement.lang === "fa" ? "یافتن یک موضوع" : "Find a topic"}</span>
-          <input type="search" value={q} placeholder="a topic, for example video" onInput={(e) => setQ((e.target as HTMLInputElement).value)}
+        <p class="learnlink"><a href="/en/learn/">{L("learn")} →</a></p>
+        <label><span>{L("find")}</span>
+          <input type="search" value={q} placeholder={L("placeholder")} onInput={(e) => setQ((e.target as HTMLInputElement).value)}
             onKeyDown={(e) => { if (e.key === "Enter" && found[0]) go("/r/" + found[0].id, { via: VIA }); }} /></label>
-        {found.length > 0 && <p class="found">{found.map((x) => <a href={to(x)}>{x.title}{t.written(x.id) ? "" : " (not written yet)"}</a>)}</p>}
-        {ql.length > 1 && !found.length && <p class="muted small">No topic with that name yet.</p>}
+        {found.length > 0 && <p class="found">{found.map((x) => <a href={to(x)}>{x.title}{t.written(x.id) ? "" : " (" + L("not_written").toLowerCase() + ")"}</a>)}</p>}
+        {ql.length > 1 && !found.length && <p class="muted small">{L("none")}</p>}
       </div>
       {writtenNodes.length > 0 && (
         <section class="psec" aria-labelledby="k-written">
-          <h2 id="k-written">Written so far</h2>
+          <h2 id="k-written">{L("written_so_far")}</h2>
           <ul class="lead-row wrapped">{(allCards ? writtenNodes : writtenNodes.slice(0, 8)).map((n) => <li><a class="card" href={to(n)}><span class="ctt"><Mark g={g} kind={lens.written_when.kind} />{n.title}</span><span class="chipw">{n.sentence.length > 90 ? n.sentence.slice(0, 88).replace(/\s+\S*$/, "") + "…" : n.sentence}</span></a></li>)}</ul>
-          {writtenNodes.length > 8 && !allCards && <p><button type="button" class="ghost" onClick={() => setAllCards(true)}>Show more written topics</button></p>}
+          {writtenNodes.length > 8 && !allCards && <p><button type="button" class="ghost" onClick={() => setAllCards(true)}>{L("show_more")}</button></p>}
         </section>
       )}
       <section class="psec" aria-labelledby="k-outline">
-        <h2 id="k-outline">The whole outline</h2>
+        <h2 id="k-outline">{L("whole")}</h2>
         <ul role="tree" aria-labelledby="k-outline" class="otree" ref={box} onKeyDown={onKey as unknown as (e: Event) => void}>
           {liveRoots.map((r, i) => item({ n: r, path: "", level: 1, size: liveRoots.length + (emptyRoots.length ? 1 : 0), pos: i + 1, seen: new Set() }))}
           {emptyRoots.length > 0 && fold({ items: emptyRoots, path: "", level: 1, pos: liveRoots.length + 1, size: liveRoots.length + 1, seen: new Set() })}

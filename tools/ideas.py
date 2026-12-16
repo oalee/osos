@@ -160,6 +160,13 @@ class Graph:
                 return c
         return None
 
+    def own_path(self, page):
+        """the path of a page of this site: `page:` may be written as a full address on our own host (views.yml own_host), then it is the path; any other address is not a page of ours"""
+        page, host = str(page or ""), (self.cfg.get("own_host") or "").rstrip("/")
+        if host and page.startswith(host + "/"):
+            page = page[len(host):]
+        return page if page.startswith("/") else None
+
     def set_subjects(self):
         """KI1: `subject` (world | platform) on every node it applies to. Order: the record's own, the kind's (views.yml kinds), and for
         `by-scope` platform when the record's project (the id before the slash) is `platform_project` or part of it, else world."""
@@ -283,7 +290,7 @@ class Graph:
 
         # topics
         for t, v in m.topics.items():
-            self.add("topic/" + t, "topic", v["title"], self.clean(v.get("definition"), 1), area=area_of_topic.get(t), url=v.get("page") if str(v.get("page") or "").startswith("/") else None, file="site/map/graph.yml")
+            self.add("topic/" + t, "topic", v["title"], self.clean(v.get("definition"), 1), area=area_of_topic.get(t), url=self.own_path(v.get("page")), file="site/map/graph.yml")
         for t, v in m.topics.items():
             for b in v.get("broader") or []:
                 if b in m.topics:

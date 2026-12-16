@@ -366,6 +366,7 @@ function useTop(ref: { current: HTMLElement | null }) {
 // a picture of one lens (the knowledge) for the pane beside the outline
 function LensMap({ g, kinds }: { g: G; kinds: string[] }) {
   const W = useW(g), col = useColors(g), deg = useDegree(g), lens = lensOf(g, kinds[0]);
+  const lw = (k: string) => (isFa() ? lens?.outline_fa?.[k] : undefined) ?? lens?.outline?.[k] ?? k;
   const { nodes, links } = useMemo(() => {
     const body = new Set(g.nodes.filter((x) => x.content).map((x) => x.content!)), alias = new Map(g.nodes.filter((x) => x.content).map((x) => [x.content!, x.id] as [string, string]));
     const ns = g.nodes.filter((x) => kinds.includes(x.kind) && inLens(lens, x) && !body.has(x.id)), ids = new Set(ns.map((x) => x.id));
@@ -376,7 +377,7 @@ function LensMap({ g, kinds }: { g: G; kinds: string[] }) {
     <section class="ws-sec lg tall" aria-labelledby="ws-lm">
       <div class="ws-h"><h2 id="ws-lm">{W("graph", "Graph")}</h2></div>
       <ForceGraph nodes={nodes} links={links} settings={settings} onOpen={openRec(g)} words={gwords(W)} label="A picture of the subjects and how they branch. The outline lists the same subjects." />
-      <p class="legend small" aria-hidden="true"><span><i class="dot" style={{ background: col.kind(lens?.written_when.kind ?? kinds[0]) }} />Written</span><span><i class="dot" style={{ background: col.area(undefined) }} />{lens?.words.unwritten ?? "Not written yet"}</span></p>
+      <p class="legend small" aria-hidden="true"><span><i class="dot" style={{ background: col.kind(lens?.written_when.kind ?? kinds[0]) }} />{lw("written")}</span><span><i class="dot" style={{ background: col.area(undefined) }} />{lw("not_written")}</span></p>
       <p class="small"><a href={href("/graph", { kinds: kinds.join(","), color: "kind" })}>{W("open_graph", "Open in graph view")}</a></p>
     </section>
   );
