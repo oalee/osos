@@ -1,5 +1,5 @@
 # Slice 2 in the browser (G5 to G9): Discussion, Publish this version, Publish as a question, History for reviewers, Who wrote this. Runs in the osos-pw image.
-import os, sys, time
+import os, re, sys, time
 from playwright.sync_api import sync_playwright
 SH = "/shots"; fails = 0; FILE = "WLF paper/chap.md"
 def check(n, ok, x=""):
@@ -68,7 +68,16 @@ with sync_playwright() as pw:
     r.click("#btn-history"); r.wait_for_selector(".hrow"); time.sleep(1.5)
     check("History for a reviewer: pen names only, no Restore", not any(x in r.inner_text(".hside") for x in ("Test Author", "Test Supervisor", "Guest")) and r.locator("text=Restore this version").count() == 0)
     r.screenshot(path=SH + "/10-history-reviewer-1366.png")
+    ht = r.inner_text(".hwrap")
+    check("E1 History shows no @@, {==, {>>, ## or commit id until the fold is opened", not any(x in ht for x in ("@@", "{==", "{>>", "##", "commit ")) and not re.search(r"\b[0-9a-f]{7,40}\b", ht), ht[:300])
+    check("E1 the fold 'Details for Git users' exists, closed", r.locator("details.gitfold:not([open])").count() == 1)
+    r.screenshot(path=SH + "/10b-history-plain-1366.png")
+    r.click("details.gitfold summary"); time.sleep(0.3); r.screenshot(path=SH + "/10c-history-details-1366.png"); r.click("details.gitfold summary")
+    check("E4 'Versions' above 'Saves' with the named version only in Versions", [x.lower() for x in r.locator(".hhead").all_inner_texts()[:2]] == ["versions", "saves"] and r.locator(".hrow.named").count() == 1, (r.locator(".hhead").all_inner_texts(), r.locator(".hrow.named").count()))
     r.click("#btn-who"); r.wait_for_selector(".wrow", timeout=10000); time.sleep(0.5)
+    wt = r.inner_text(".hdetail")
+    check("E2 the main pane shows the document with names, no # signs, no cut words", "#" not in wt and r.locator(".wp .ptext").count() >= 4 and "Chapter 5: Propaganda analysis" in wt, wt[:200])
+    check("E3 note says 'As of the last save.'", "As of the last save. What you typed after it is not shown yet." in wt)
     check("Who wrote this lists paragraphs with a name each", r.locator(".wrow").count() >= 4)
     r.screenshot(path=SH + "/11-who-wrote-this-1366.png")
     r.locator(".wrow").nth(1).click(); time.sleep(1.2); r.screenshot(path=SH + "/12-who-wrote-this-save-1366.png")
@@ -89,7 +98,14 @@ with sync_playwright() as pw:
     rp.click(".modal.discuss >> text=Close")
     rp.click("#btn-more"); rp.click(".modal.more >> text=History"); rp.wait_for_selector(".hrow", timeout=10000); time.sleep(1)
     check("phone history: no sideways scroll", hscroll(rp) <= 1, hscroll(rp)); rp.screenshot(path=SH + "/22-phone-history-375.png")
+    small = rp.evaluate("() => [...document.querySelectorAll('#pane-history button, #pane-history summary')].filter(e => e.offsetParent && e.getBoundingClientRect().height < 43.5).map(e => e.textContent.trim().slice(0, 20))")
+    check("E5 phone history: every button at least 44px", not small, small); rp.screenshot(path=SH + "/22b-phone-history-detail-375.png")
     rp.click("#btn-who"); rp.wait_for_selector(".wrow"); time.sleep(0.5); rp.screenshot(path=SH + "/23-phone-who-wrote-this-375.png")
+    small = rp.evaluate("() => [...document.querySelectorAll('#pane-history button')].filter(e => e.offsetParent && e.getBoundingClientRect().height < 43.5).map(e => e.textContent.trim().slice(0, 20))")
+    check("E2 phone: name line above each paragraph, one column", small == [] and rp.evaluate("() => document.querySelectorAll('.wp').length") >= 4 and rp.evaluate("() => { const w = document.querySelector('.wp'); return w.firstElementChild.getBoundingClientRect().bottom <= w.lastElementChild.getBoundingClientRect().top + 1; }"), (small, rp.evaluate("() => document.querySelectorAll('.wp').length")))
+    rp.screenshot(path=SH + "/23b-phone-who-full-375.png", full_page=False)
+    rp.evaluate("() => document.querySelector('.hdetail').scrollTop = 600"); time.sleep(0.3); rp.screenshot(path=SH + "/23c-phone-who-scrolled-375.png")
+    rp.click("#btn-more") if False else None
     ap.evaluate("() => { const ed = window.__osos.rich.editor; ed.chain().focus('end').insertContent('<p>One more sentence on the phone.</p>').run(); }"); time.sleep(3.5)
     ap.click("#btn-more"); time.sleep(0.5); check("phone More sheet has Publish this version for the author", "Publish this version" in ap.inner_text(".modal.more")); ap.click(".modal.more >> text=Publish this version")
     ap.wait_for_selector(".modal.publish"); time.sleep(1.2); check("phone publish: no sideways scroll", hscroll(ap) <= 1, hscroll(ap)); ap.screenshot(path=SH + "/24-phone-publish-375.png")

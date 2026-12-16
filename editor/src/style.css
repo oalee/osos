@@ -434,7 +434,7 @@ span.raw-i:has(.xref) { white-space: normal; }
 label.about { display: flex; align-items: center; gap: 6px; } label.about select { flex: 1; min-width: 0; }
 @media (max-width: 699px) {
   .whodoc .wp { grid-template-columns: 1fr; gap: 0; padding: 8px 0; }
-  .wname { display: flex; gap: 8px; align-items: baseline; min-height: 44px; align-content: center; flex-wrap: wrap; }
+  .wname { margin: 0 -6px; display: flex; gap: 8px; align-items: baseline; min-height: 44px; align-content: center; flex-wrap: wrap; }
   .wname b { display: inline; }
   #pane-history.who-on .hside .hlist, #pane-history.who-on .hside .hnote { display: none; }
   #pane-history.who-on .hside { max-height: none; }

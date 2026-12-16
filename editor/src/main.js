@@ -1014,24 +1014,24 @@ function renderPatch(patch) {
 // ---- history ----------------------------------------------------------------------------------------------
 const CHANGE_WORDS = { edit: 'edited the text', suggest: 'suggested a change', accept: 'accepted a suggestion', decline: 'declined a suggestion', comment: 'wrote a comment', raise: 'raised a question', restore: 'put back an older version', version: 'named a version', publish: 'published a version', discuss: 'wrote in the discussion' };
 const penName = (a) => (a === 'Earlier author' ? 'before the editor' : a);
-const isVersion = (c) => /^Version: /.test(c.subject || '');
-const saveWord = (c) => (isVersion(c) ? c.subject.replace(/^Version:\s*/, '') : CHANGE_WORDS[c.change] || (c.subject || '(no message)'));
+const isVersion = (c) => /^Version: /.test(c.subject || '') || c.change === 'version';
+const saveWord = (c) => (isVersion(c) ? (/^Version: /.test(c.subject || '') ? c.subject.replace(/^Version:\s*/, '') : c.subject || CHANGE_WORDS.version) : CHANGE_WORDS[c.change] || (c.subject || '(no message)'));
 const fmtDay = (iso) => { try { return new Date(iso).toLocaleDateString(undefined, { dateStyle: 'medium' }); } catch { return iso; } };
 function docTitle() {
   const m = (S.id ? getText() : '').match(/^#\s+(.+)$/m);
   const t = m ? m[1].replace(/\{#[^}]*\}|[*_`]|\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\s+/g, ' ').trim() : '';
   return t || $('#title-name').textContent;
 }
-function wordMarks(a, b, cls, side) {   // the words of `a` as a paragraph, the ones that differ from `b` marked
+function wordMarks(before, after, cls, side) {   // the paragraph before or after, the words that differ marked
   const out = el('p', { class: 'ptext', dir: 'auto' });
-  diffWords(a, b).forEach((p) => { if (p[side]) out.append(el('span', { class: cls }, p.value)); else if (!p.added && !p.removed) out.append(p.value); });
+  diffWords(before, after).forEach((p) => { if (p[side]) out.append(el('span', { class: cls }, p.value)); else if (!p.added && !p.removed) out.append(p.value); });
   return out;
 }
 function plainChanges(d) {
   const box = el('div', { class: 'plainchanges' });
   (d.changes || []).forEach((x) => {
     const one = el('div', { class: 'pchange' });
-    if (x.before && x.after) one.append(el('div', { class: 'pside before' }, el('span', { class: 'plabel' }, 'Before'), wordMarks(x.before, x.after, 'rm', 'removed')), el('div', { class: 'pside after' }, el('span', { class: 'plabel' }, 'After'), wordMarks(x.after, x.before, 'ad', 'added')));
+    if (x.before && x.after) one.append(el('div', { class: 'pside before' }, el('span', { class: 'plabel' }, 'Before'), wordMarks(x.before, x.after, 'rm', 'removed')), el('div', { class: 'pside after' }, el('span', { class: 'plabel' }, 'After'), wordMarks(x.before, x.after, 'ad', 'added')));
     else if (x.after) one.append(el('div', { class: 'pside after' }, el('span', { class: 'plabel' }, 'Added'), el('p', { class: 'ptext', dir: 'auto' }, el('span', { class: 'ad' }, x.after))));
     else one.append(el('div', { class: 'pside before' }, el('span', { class: 'plabel' }, 'Removed'), el('p', { class: 'ptext', dir: 'auto' }, el('span', { class: 'rm' }, x.before))));
     box.append(one);
