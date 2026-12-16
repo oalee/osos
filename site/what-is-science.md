@@ -15,31 +15,23 @@ Where the ideas come from, step 1 of 4 · [OSOS on one page](/en/#schools)
 
 ## Reason and observation
 
-Greece, about 350 BCE. **Aristotle** builds the first system of logic: rules for what follows from what. He also studies plants and animals closely. But he only watches. He does not set up experiments. His books shape thinking for many centuries.
+Greece, about 350 BCE. People start to reason about nature and to watch it closely, but nobody yet sets up experiments.
 
 ## Doubt the old books
 
-Between 900 and 1300, scholars from Central Asia to Egypt add doubt and experiment. In Rayy, near today's Tehran, the doctor **al-Razi** writes "Doubts about Galen", about the greatest medical authority of his time. In Cairo, **Ibn al-Haytham** studies light with experiments and geometry. He writes that a seeker of truth must "make himself an enemy of all that he reads". **Al-Biruni** reports even the measurements he threw away. In Europe, **Roger Bacon** reads Ibn al-Haytham and sketches a method built on experiment.
+Between 900 and 1300, scholars from Central Asia to Egypt add doubt and experiment to the old learning.
 
 ## Test it and show it
 
-Europe, the 1600s. **Galileo** turns a telescope to the sky and describes nature with mathematics. In 1633 he is convicted of suspected heresy. **Francis Bacon** says: do not jump to big answers. Collect many observations and climb step by step.
-
-In 1660 the **Royal Society** starts in London. Its motto means "take nobody's word for it". In 1665 it begins the first scientific journal. Now results are printed, and anyone can check them. **Newton** adds a rule: a result holds until new evidence makes it more exact, or shows exceptions.
+Europe, the 1600s. Nature is described in numbers, and results are printed so that anyone can check them.
 
 ## No final proof
 
-In 1739 **David Hume** asks a hard question. We have seen something happen many times. Does that prove it will happen next time? It does not. So science gives very good reasons, but never a final proof.
-
-The word "scientist" is invented only in 1833.
-
-Vienna, 1847. **Ignaz Semmelweis** shows with numbers that handwashing saves mothers. Deaths fall from 11 to 2 of every 100. Most doctors refuse to believe him. For years, rank beats evidence.
+Science gives very good reasons, but never a final proof. And for years, rank can still beat evidence.
 
 ## Science checks itself
 
-**Karl Popper** (1935): a claim is scientific only if some observation could show it to be false. **Robert Merton** (1942): science is a community with rules. Findings belong to everyone. A claim is judged the same, whoever makes it. **Thomas Kuhn** (1962): scientists share one picture of their field, until too many results do not fit.
-
-In 2015 researchers repeat 100 psychology studies. Nearly all the originals had a clear result. Only about a third of the repeats do.
+In the 1900s science starts to ask how it should work, and then to test itself. In 2015 researchers repeat 100 psychology studies. Only about a third of the repeats find what the originals found.
 
 ## What science is
 
@@ -58,7 +50,7 @@ Part five is the weak one today. Most checking still happens out of sight. The n
 
 ## Sources
 
-[Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/scientific-method/), [the Royal Society](https://royalsociety.org/about-us/who-we-are/history/), [Sabra on Ibn al-Haytham](https://www.harvardmagazine.com/2003/09/ibn-al-haytham-html), [MacTutor on al-Biruni](https://mathshistory.st-andrews.ac.uk/Biographies/Al-Biruni/), [Stang and others 2022](https://doi.org/10.1007/s10654-022-00871-8), [Open Science Collaboration 2015](https://doi.org/10.1126/science.aac4716). Every step, with its sources: [the timeline data](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/site/learn/history-of-science.yml).
+[Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/scientific-method/), [the Royal Society](https://royalsociety.org/about-us/who-we-are/history/), [Sabra on Ibn al-Haytham](https://www.harvardmagazine.com/2003/09/ibn-al-haytham-html), [MacTutor on al-Biruni](https://mathshistory.st-andrews.ac.uk/Biographies/Al-Biruni/), [Stang and others 2022](https://doi.org/10.1007/s10654-022-00871-8), [@openscience2015]. Every step, with its sources: [the timeline data](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/site/learn/history-of-science.yml).
 
 
 <!-- provenance-footer -->

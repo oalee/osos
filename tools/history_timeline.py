@@ -106,9 +106,11 @@ def check():
     for p in (d.get("arrives") or {}).get("parts", []):
         if p.get("key") not in parts:
             errs.append("history: arrives part %r is not in parts" % p.get("key"))
-        for sid in p.get("from") or []:
-            if sid not in ids:
-                errs.append("history: arrives part %s: from %r is not a step" % (p.get("key"), sid))
+        if "from" in p:       # H3: one source of truth. The list is computed from the cards' `adds`; a typed copy would drift.
+            errs.append("history: arrives part %s has a typed `from`; remove it (it is computed from `adds` of the steps)" % p.get("key"))
+    for k in parts:
+        if not any(k in (s.get("adds") or []) for s in d.get("steps", [])):
+            errs.append("history: part %s is added by no step" % k)
     return errs
 
 
@@ -180,12 +182,28 @@ def card(lg, W, s, parts, latin, dist):
     if s.get("person") is None:
         more.append('<p class="hnote">%s</p>' % e(W["no_profile"]))
     more.append('<p class="hnote">%s</p>' % e(W["draft"]))
-    place = ' · <span class="hplace">%s</span>' % t(s["place"]) if s.get("place") else ""
+    if s.get("place"):
+        more.insert(0, '<p class="hplace">%s</p>' % t(s["place"]))
+    place = ""
     return ('<li class="hcard" id="h-%s" data-step="%s"><p class="hyear">%s</p><div class="hbody">'
             '<p class="hwho"><strong>%s</strong></p><p class="hmeta">%s%s</p><p class="hidea">%s</p>'
             '<ul class="hadds" aria-label="%s">%s</ul>'
             '<details class="hmore"><summary>%s</summary><div class="hdetail">%s</div></details></div></li>'
             % (s["id"], s["id"], year_text(lg, W, s["year"]), t(s["who"]), t(s["when"]), place, t(s["idea"]), e(W["adds"]), adds, e(W["more"]), "".join(more)))
+
+
+def from_adds(d):
+    """H3: for each part, the ids of the steps that add it, in year order. The only list; computed from the cards."""
+    steps = sorted(d["steps"], key=lambda s: s["year"])
+    return {p["key"]: [s["id"] for s in steps if p["key"] in (s.get("adds") or [])] for p in d["parts"]}
+
+
+def intro(d, lg):
+    """H2: before the first era: what the labels are, in one line."""
+    W = d["words"][lg]
+    parts = ", ".join(p[lg] for p in d["parts"])
+    return ('<div class="hintro"><p class="hlead">%s</p><p class="hlabels">%s</p></div>'
+            % (e(W["lead"]), e(W["labels"].replace("{parts}", parts))))
 
 
 def block(d, lg, dist):
@@ -202,9 +220,8 @@ def block(d, lg, dist):
         items += [card(lg, W, s, parts, latin, dist) for s in mine]
         if mine:
             prev_year = mine[-1]["year"]
-        intro = '<p class="hlead">%s</p>' % e(W["lead"]) if i == 0 else ""
-        out.append(MARK[0] + '<div class="hist" data-era="%s">%s<ol class="hlist" aria-label="%s">%s</ol></div>' % (era["id"], intro, e(era["title"][lg]), "".join(items)) + MARK[1])
-    frm = {p["key"]: p.get("from") or [] for p in d["arrives"]["parts"]}
+        out.append(MARK[0] + '<div class="hist" data-era="%s"><ol class="hlist" aria-label="%s">%s</ol></div>' % (era["id"], e(era["title"][lg]), "".join(items)) + MARK[1])
+    frm = from_adds(d)
     bar = ('<div class="hparts" data-from="%s" data-marked="%s" data-clear="%s"><p class="hpick">%s</p><ul>%s</ul><p class="hstate" role="status" aria-live="polite"></p></div>'
            % (e(json.dumps(frm), quote=True), e(W["marked"]), e(W["clear"]), e(W["pick"]),
               "".join('<li><span class="hpart" data-part="%s">%s</span></li>' % (k, e(p[lg])) for k, p in parts.items())))
@@ -236,7 +253,7 @@ def inject(dist):
         if len(h2s) < first + n_era + 1:
             raise SystemExit("history_timeline: FAULT %s page has too few headings after %s" % (lg, d["eras"][0]["anchor"]))
         out, bar = block(d, lg, dist)
-        ins = []
+        ins = [(h2s[first][0], MARK[0] + intro(d, lg) + MARK[1])]
         for i in range(n_era):
             ins.append((h2s[first + i + 1][0], out[i]))
         end = t.find("</ol>", h2s[first + n_era][0])      # the definition list under the heading after the last era

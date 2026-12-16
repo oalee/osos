@@ -48,6 +48,7 @@ with sync_playwright() as p:
             top = pg.locator(".lstart .lcard").bounding_box()["y"]
             if top > h: fault(tag + " Start here is below the first screen (%d)" % top)
             if not pg.locator(".lhonest").is_visible(): fault(tag + " honest line missing")
+            if pg.locator(".lprobs").count() != 1: fault(tag + " home has no Problems row")
             if pg.locator(".ob-door[aria-current=page], .ob-dockdoor[aria-current=page]").first.get_attribute("data-door") != "education": fault(tag + " Education not current")
             pg.screenshot(path="%s/learn-home-%s-%d.png" % (OUT, lang, w), full_page=True)
             if pg.locator(".labout .lstate strong").inner_text() != pg.evaluate("OSOS_LEARN.words.st_on"): fault(tag + " platform state word is not Started")
@@ -73,7 +74,19 @@ with sync_playwright() as p:
                 if pg.evaluate("document.documentElement.scrollWidth") > w: fault(t2 + " scrolls sideways")
                 if pg.locator("h1").count() != 1: fault(t2 + " no single h1")
                 if pg.locator(".lb-obj li").count() < 2 or pg.locator(".lb-impl .lstate").count() != 1: fault(t2 + " block incomplete")
-                nc = pg.locator("main .lcard").count()
+                # L1: "no check yet" is said once per block (a quiet note), never after each objective; an objective is not listed twice
+                if pg.locator(".lb-obj li .lchk").filter(has_text=pg.evaluate("OSOS_LEARN.words.chk_none")).count(): fault(t2 + " 'no check yet' after an objective")
+                if pg.locator(".lb-obj .lchknote").count() > 1: fault(t2 + " more than one 'no check yet' note")
+                if pg.locator(".lb-obj li").count() and not pg.locator(".lb-obj li .lchk").count() and pg.locator(".lb-obj .lchknote").count() != 1 and "/learn/propaganda" not in href: fault(t2 + " no single 'no check yet' note")
+                otexts = [x.strip() for x in pg.evaluate("[...document.querySelectorAll('main .lb-obj li, main .lobj li')].map(e=>e.textContent.replace(/\\s+/g,' '))")]
+                if "/learn/subject/" in href and pg.locator(".lobj li").count(): fault(t2 + " subject objectives are also listed under each level")
+                # C1: Problems that rest on the same topics; links answer (checked below with the other links) or an honest line
+                if "/learn/level/" not in href:
+                    if pg.locator(".lprobs").count() != 1: fault(t2 + " no Problems row")
+                    elif not pg.locator(".lprobs .lcard").count() and not pg.locator(".lprobs .lmeta").count(): fault(t2 + " Problems row has neither a problem nor an honest line")
+                    for hh in pg.evaluate("[...document.querySelectorAll('.lprobs a')].map(a=>a.getAttribute('href'))"):
+                        if not re.match(r"/%s/problems/[a-z0-9-]+/$" % lang, hh): fault(t2 + " odd Problems link " + hh)
+                nc = pg.locator("main .lcard").count() - pg.locator(".lprobs .lcard").count()
                 state = pg.locator(".lb-impl .lstate strong").inner_text()
                 if "/learn/level/" in href or "/learn/subject/" in href:
                     if nc == 0 and pg.locator(".lb-idea").count() != 1: fault(t2 + " empty part without its idea")
@@ -107,7 +120,7 @@ with sync_playwright() as p:
             if "path=how-science-works" not in pg.url: fault(tag + " step opened without its path")
             if pg.locator(".lstrip").count() != 1: fault(tag + " no strip on the step"); continue
             if not re.search(r"[1۱]", pg.locator(".lstrip .lstep").inner_text()): fault(tag + " strip does not say step 1")
-            if pg.locator("#check fieldset").count() != 3: fault(tag + " %d questions, not 3" % pg.locator("#check fieldset").count())
+            if pg.locator("#check fieldset").count() != 4: fault(tag + " %d questions, not 4" % pg.locator("#check fieldset").count())
             pg.locator("#check fieldset").first.locator("input").nth(0).check()
             if not pg.locator("#check .lfeed").first.inner_text().strip(): fault(tag + " no answer shown")
             if w == 375: pg.locator(".lstrip").screenshot(path="%s/learn-strip-%s-%d.png" % (OUT, lang, w))

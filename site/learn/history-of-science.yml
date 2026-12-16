@@ -42,6 +42,7 @@ words:
     pick: "Choose a part to see which steps fed it."
     marked: "{n} steps fed this part."
     clear: "Choose it again to clear."
+    labels: "Science has six parts: {parts}. The labels on each card say which parts that step added. Choose a label to mark every step that added it."
   fa:
     title: "اندیشهٔ علم چگونه شکل گرفت"
     lead: "شانزده لحظه در حدود ۲۴۰۰ سال. هر کدام تکه‌ای به چیزی افزود که امروز علم می‌نامیم."
@@ -59,6 +60,7 @@ words:
     pick: "یک بخش را انتخاب کنید تا ببینید کدام گام‌ها آن را ساخته‌اند."
     marked: "{n} گام این بخش را ساخته‌اند."
     clear: "برای پاک کردن دوباره آن را انتخاب کنید."
+    labels: "علم شش بخش دارد: {parts}. برچسب‌های هر کارت می‌گویند آن گام کدام بخش‌ها را افزود. یک برچسب را انتخاب کنید تا همهٔ گام‌هایی که آن را افزودند علامت بخورند."
 
 # Latin phrases in the texts: the builder marks them lang="la" (and, in Farsi, isolates them, left to right).
 latin: ["Nullius in verba", "Hypotheses non fingo"]
@@ -421,28 +423,22 @@ steps:
       - {title: "Open Science Collaboration (2015), Estimating the reproducibility of psychological science, Science 349", url: "https://doi.org/10.1126/science.aac4716"}
       - {title: "Stanford Encyclopedia of Philosophy: Reproducibility of Scientific Results", url: "https://plato.stanford.edu/entries/scientific-reproducibility/"}
 
-# The definition the history arrives at. `from` lists the steps that fed each part; the component can light them up.
+# The definition the history arrives at. The steps that fed each part are NOT typed here: they are computed from the `adds` of the steps (tools/history_timeline.py, from_adds).
 arrives:
   title: {en: "What science is", fa: "علم چیست"}
   parts:
     - key: claim
       text: {en: "Someone makes a claim: a statement that could be true or false.", fa: "کسی ادعایی می‌کند: گزاره‌ای که می‌تواند درست یا نادرست باشد."}
-      from: [aristotle]
     - key: evidence
       text: {en: "They show evidence: something others can look at.", fa: "شواهد نشان می‌دهد: چیزی که دیگران بتوانند به آن نگاه کنند."}
-      from: [aristotle, ibn-al-haytham, al-biruni, francis-bacon, galileo, newton, semmelweis]
     - key: doubt
       text: {en: "Anyone may doubt it, whoever made it.", fa: "هر کسی می‌تواند به آن شک کند، گوینده‌اش هر که باشد."}
-      from: [al-razi, ibn-al-haytham, royal-society, hume, merton]
     - key: test
       text: {en: "The claim is tested in a way that could show it to be false.", fa: "ادعا به شیوه‌ای آزموده می‌شود که بتواند نادرستی آن را نشان دهد."}
-      from: [al-razi, ibn-al-haytham, roger-bacon, francis-bacon, galileo, semmelweis, popper]
     - key: check
       text: {en: "Others check it openly: the method and the data are shared.", fa: "دیگران آشکارا آن را بررسی می‌کنند: روش و داده‌ها به اشتراک گذاشته می‌شود."}
-      from: [al-biruni, royal-society, semmelweis, merton, replication]
     - key: correct
       text: {en: "Mistakes are corrected, and the answer stays open to new evidence.", fa: "اشتباه‌ها اصلاح می‌شود و پاسخ به روی شواهد تازه باز می‌ماند."}
-      from: [newton, hume, kuhn, replication]
   bridge:
     en: "Part five is the weak one today: most checking still happens out of sight. Open science tries to fix that."
     fa: "بخش پنجم امروز ضعیف‌ترین است: بیشتر بررسی‌ها هنوز دور از چشم انجام می‌شود. علم باز می‌کوشد این را درست کند."

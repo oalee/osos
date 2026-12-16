@@ -48,7 +48,12 @@ with sync_playwright() as p:
                     side = (box["y"][1] <= box["b"][0] + 1) if lang == "en" else (box["y"][0] >= box["b"][1] - 1)
                     if not side: fault(tag + " year is not beside the card on the line side: %s" % box)
                 else:
-                    if not box["y"][3] <= box["b"][2] + 2: fault(tag + " year is not above the card: %s" % box)
+                    inside = box["b"][2] <= box["y"][2] and box["y"][3] <= box["b"][3]
+                    on_end = (box["y"][0] > (box["b"][0] + box["b"][1]) / 2) if lang == "en" else (box["y"][1] < (box["b"][0] + box["b"][1]) / 2)
+                    if not (inside and on_end): fault(tag + " year is not at the end of the card's first line: %s" % box)
+                # H2: the labels are explained before the first era heading; H1: an era's text is one or two sentences
+                if not pg.evaluate("(()=>{const i=document.querySelector('.hintro .hlabels'),c=document.querySelector('.hcard');return !!i&&!!c&&(i.compareDocumentPosition(c)&4)>0&&document.querySelectorAll('.hintro').length===1&&document.querySelectorAll('.hparts li .hpart').length===6&&[...document.querySelectorAll('.hparts li .hpart')].every(e=>i.textContent.includes(e.textContent))})()"): fault(tag + " the six labels are not explained before the first card")
+                if pg.evaluate("[...document.querySelectorAll('.hist')].some(e=>{let x=e.previousElementSibling,n=0;while(x&&x.tagName!=='H2'){n+=(x.innerText.match(/[.!?]/g)||[]).length;x=x.previousElementSibling}return n>4})"): fault(tag + " an era text is longer than a few sentences")
                 # touch target of the fold at 375
                 sm = pg.locator("#h-ibn-al-haytham summary").bounding_box()
                 if sm["height"] < 43: fault(tag + " fold summary is %dpx high" % sm["height"])
