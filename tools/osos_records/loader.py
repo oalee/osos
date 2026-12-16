@@ -88,13 +88,14 @@ def provenance_of(made_by):
 
 
 class Loader:
-    def __init__(self, root=ROOT):
+    def __init__(self, root=ROOT, overlay=None):
         self.root = root
+        self.overlay = overlay or {}      # rel path -> absolute path of a replacement file (the record core checks an edit before it writes it)
         self.s = Store()
 
     # ------------------------------------------------------------------ helpers
     def path(self, rel):
-        return os.path.join(self.root, rel)
+        return self.overlay.get(rel) or os.path.join(self.root, rel)
 
     def yml(self, rel):
         p = self.path(rel)
@@ -570,5 +571,5 @@ class Loader:
                         s.problem("rule:principle-implementation-why", f, line_of(i, line_of(x)), rid, "implementation %s has no `why`" % ref)
 
 
-def load_all(root=ROOT):
-    return Loader(root).load()
+def load_all(root=ROOT, overlay=None):
+    return Loader(root, overlay).load()
