@@ -1317,6 +1317,22 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Implemented by: not implemented; saved as an idea
   - Supersedes or revisits: relates to the project [Farsi video explanations](projects/video-explanations-farsi/video-explanations-farsi.md)
 
+(i-059)=
+### I-059 · Idea · proposed (2026-12-16)
+
+**Every paper comes with a video and other artefacts, so each reader finds the form that suits them**
+
+`osos/I-059` · audience: general · A paper on OSOS is published with a narrated video, a plain version, a detailed version and its other artefacts (data, code, slides, figures), as one way towards personalized learning.
+
+- **Idea:** The author: the vision is personalized learning; the implementation for now is a layman and a detailed level, and each paper should have a video and different artefacts (the author's instructions of 2026-12-16, put into plain English).
+- **Problem addressed:** a paper alone reaches only readers who can read papers.
+- **Coordinator's notes:** the WLF study already has a plain overview, a method page, a video and its checks, so it is the first test. A video per paper costs time; reusing good public videos (I-058) and the narrated-slides pipeline keep it cheap. Saved as an idea; nothing new is built.
+- **Status history:**
+  - 2026-12-16 recorded as an idea from the author's direction (AI draft; not confirmed by a person)
+- **Links:**
+  - Implemented by: not implemented as a rule; the WLF study is a first example
+  - Supersedes or revisits: relates to [I-049](#i-049) (rising levels of difficulty) and [I-058](#i-058) (existing videos)
+
 (i-058)=
 ### I-058 · Idea · proposed (2026-12-16)
 
