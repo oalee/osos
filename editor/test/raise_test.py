@@ -26,7 +26,7 @@ ts = [th("cq1", "question", "Is the count of five per week or in all? It changes
 subprocess.run(["git", "init", "-q", str(rev / "threads")])
 words = W / "words.txt"; words.write_text("zebrafoo\n")
 cfg = W / "config.json"; cfg.write_text(json.dumps({"roots": [{"label": "WLF paper", "path": str(paper / "paper")}], "projects": {"WLF paper": "wlf-propaganda"}, "checks": {"WLF paper": str(paper / "study" / "checks.yml")}, "review_dir": str(rev)}))
-E = {"OSOS_PRIVACY_LISTS": str(words)}
+E = {"OSOS_PRIVACY_LISTS": str(words), "GIT_AUTHOR_NAME": "Test", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "Test", "GIT_COMMITTER_EMAIL": "t@t"}
 R = lambda *a, **k: run(sys.executable, str(OSOS / "tools" / "raise.py"), "--config", str(cfg), "--osos-root", str(osos), *a, env=E, **k)
 rc, o = R("list"); check("list shows the five raised items", "5 item(s)" in o.replace("6 item", "5 item") or o.count("| claim |") == 3, o)
 before = sh("git", "-C", str(osos), "log", "--oneline").count("\n")
@@ -34,7 +34,7 @@ rc, o = R("promote", "WLF paper", "chap.md", "cq1"); check("question dry run pri
 rc, o = R("promote", "WLF paper", "chap.md", "cq1", "--write", "--title", "Is the group threshold per week or in all?"); check("question written", rc == 0 and "commit" in o, o[-400:])
 last = sh("git", "-C", str(osos), "log", "-1", "--format=%an|%ad|%B", "--date=iso").strip()
 check("commit has Record, Change, Suggested-by and a day-only date", "Record: wlf-propaganda/Q-" in last and "Change: create" in last and "Suggested-by: a reviewer" in last and "00:00:00" in last, last)
-rc, o = run(sys.executable, str(OSOS / "tools" / "records.py"), "dump", cwd=osos); check("the question is in records.py dump", any(l.startswith("wlf-propaganda/Q-") for l in o.splitlines()), o[-200:])
+rc, o = run(sys.executable, str(osos / "tools" / "records.py"), "dump", cwd=osos); check("the question is in records.py dump", any(l.startswith("wlf-propaganda/Q-") for l in o.splitlines()), o[-200:])
 thr = (rev / "threads" / "WLF paper" / "chap.md.threads.jsonl").read_text(); check("the thread got record:", '"record": "wlf-propaganda/Q-' in thr)
 rc, o = R("promote", "WLF paper", "chap.md", "cq1", "--write"); check("a second promotion is refused", rc == 2 and "already promoted" in o, o)
 rc, o = R("promote", "WLF paper", "chap.md", "ci1", "--write", "--addresses", "wlf-propaganda/P-001"); check("an idea is written with `addresses`", rc == 0 and "commit" in o, o[-400:])
