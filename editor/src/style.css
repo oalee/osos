@@ -340,3 +340,6 @@ span.raw-i:has(.xref) { white-space: normal; }
 .tbl { margin: 18px 0; overflow-x: auto; } .tbl figcaption { font: 14px/1.5 system-ui, sans-serif; color: var(--muted); margin-bottom: 6px; text-align: left; unicode-bidi: normal; }
 .tbl table { border-collapse: collapse; font-size: .92em; } .tbl th, .tbl td { border: 1px solid var(--line); padding: 4px 8px; }
 .math-block { position: relative; } .math-block .eqno { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+
+.card.check { border-left: 3px solid var(--warn); background: var(--warn-bg); }
+.card.check .chk-text { font-size: 14px; margin: 4px 0 8px; }

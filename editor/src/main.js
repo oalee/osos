@@ -308,7 +308,7 @@ async function sendDraft(text) {
       status('Not sent. Select a shorter piece and try again.');
       return;
     }
-    await act({ action: 'new', tid: d.id, quote: d.quote, before: d.before, after: d.after, text });
+    await act({ action: 'new', tid: d.id, quote: d.quote, before: d.before, after: d.after, text: d.check ? `On the check \u201c${short(d.check.margin, 70)}\u201d: ${text}` : text });
     await act({ action: 'flush' });
     status('Comment sent');
   } catch (e) { toast(e.message, 'err'); }
@@ -396,6 +396,7 @@ function threadEntry(it, top, { active, onFocus, legacy }) {
 function richEntries() {
   const ed = rich.editor, view = ed.view, sel = ed.state.selection;
   const out = [];
+  for (const c of S.checks || []) { const e = checkEntry(ed, c); if (e) out.push(e); }
   for (const it of collectItems(ed)) {
     let top; try { top = view.coordsAtPos(it.from).top; } catch { top = 0; }
     const focus = () => { ed.chain().focus().setTextSelection(it.point ? it.from : { from: it.from, to: it.to }).run(); };
@@ -407,6 +408,22 @@ function richEntries() {
     } else out.push({ top, card: suggestPlain({ add: short(it.add), del: short(it.del), onFocus: focus, onAccept: () => resolveSuggestion(ed, it, 'accept'), onReject: () => resolveSuggestion(ed, it, 'reject') }) });
   }
   return out;
+}
+
+// ---- checks beside the text (R3): the open checks of the study register that touch a paragraph, shown in the margin ----------
+const plainAnchor = (a) => a.replace(/^\s*\d+\.\s+/, '').replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim();
+function checkEntry(ed, c) {
+  const key = plainAnchor(c.anchor || ''); if (!key) return null;
+  let at = -1, end = 0;
+  ed.state.doc.descendants((n, pos) => { if (at < 0 && n.isTextblock && n.textContent.replace(/\s+/g, ' ').includes(key)) { at = pos; end = pos + n.nodeSize; } return at < 0; });
+  if (at < 0) return null;
+  let top; try { top = ed.view.coordsAtPos(at + 1).top; } catch { top = 0; }
+  const answer = () => { ed.chain().focus().setTextSelection(at + 1).run(); setTimeout(() => { startComment(); if (S.draft) S.draft.check = c; }, 200); };   // after the selection has settled, so the margin is not redrawn under the new box
+  const card = el('div', { class: 'card check', 'data-check': c.id },
+    el('div', { class: 'sghead' }, c.kind === 'proof-needed' ? 'Open check: proof needed' : 'Open check'),
+    el('div', { class: 'chk-text' }, c.margin),
+    el('div', { class: 'row' }, el('button', { class: 'btn small primary', onclick: (e) => { e.stopPropagation(); answer(); } }, 'Answer')));
+  return { top, card, check: c.id };
 }
 function suggestPlain({ add, del, onAccept, onReject, onFocus }) {
   const card = el('div', { class: 'card suggest', onclick: () => onFocus && onFocus() });
@@ -795,6 +812,7 @@ async function openFile(id) {
   try {
     const f = await api('api/file?id=' + encodeURIComponent(id));
     renderCtx.fileId = id;
+    S.checks = []; api('api/checks?id=' + encodeURIComponent(id)).then((c) => { S.checks = c.checks || []; queueMargin(); }).catch(() => {});
     try { const b = await api('api/bib?id=' + encodeURIComponent(id)); renderCtx.bib = b.entries; renderCtx.bibFiles = b.files; } catch { renderCtx.bib = {}; renderCtx.bibFiles = []; }
     S.id = id; if (rootOf(id) !== S.root && S.roots.includes(rootOf(id))) setRoot(rootOf(id)); if (f.me_name) { S.me.name = f.me_name; setName(); } S.version = f.version; S.saved = f.text; S.baseText = f.text; S.since = f.since; S.sinceDismissed = false; S.highlight = []; S.sinceIdx = undefined; S.draft = null;
     S.threads = Object.fromEntries((f.threads || []).map((t) => [t.id, t])); S.threadSig = JSON.stringify(f.threads || []);

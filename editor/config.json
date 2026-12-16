@@ -23,5 +23,8 @@
   },
   "blind_roots": [
     "WLF paper"
-  ]
+  ],
+  "checks": {
+    "WLF paper": "/home/al/claude/osos-projects/wlf-propaganda/study/checks.yml"
+  }
 }

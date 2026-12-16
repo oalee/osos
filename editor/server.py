@@ -165,6 +165,7 @@ class Store:
         self.shadow_dirs = {}
         self.top_cache = {}
         self.blind = set(cfg.get("blind_roots", []))
+        self.checks_files = dict(cfg.get("checks", {}))
         self.projects = dict(cfg.get("projects", {}))   # root label -> project slug (the site's api/doors.json), for the project name and "See on the site"
         self.blind_file = self.review_dir / "blind.json"
         self.secret_file = self.review_dir / "collab.secret"
@@ -296,6 +297,26 @@ class Store:
             for k, v in parse_bib(f.read_text("utf-8", "replace")).items():
                 out.setdefault(k, v)
         return {"entries": out, "files": [str(f.name) for f in seen]}
+
+    def checks(self, fid):
+        """Open checks of the study register (R3) that touch this document: [{id, kind, margin, anchor}]. The register is a YAML file
+        named in config.json under "checks" (root label -> path); each check says where it sits with paper: {file, anchor} and gives one
+        plain sentence, margin. Checks of kind context, settled ones, and ones without a margin are not shown."""
+        label, root, p = self.resolve(fid)
+        path = self.checks_files.get(label)
+        if not path or not Path(path).is_file():
+            return {"checks": []}
+        try:
+            import yaml
+            doc = yaml.safe_load(Path(path).read_text("utf-8")) or {}
+        except Exception:
+            return {"checks": []}
+        out = []
+        for c in doc.get("checks") or []:
+            pp = c.get("paper") or {}
+            if c.get("state") == "open" and c.get("kind") != "context" and c.get("margin") and pp.get("file") == p.name and pp.get("anchor"):
+                out.append({"id": c["id"], "kind": c["kind"], "margin": c["margin"], "anchor": pp["anchor"]})
+        return {"checks": out}
 
     def asset(self, fid, rel):
         label, root, p = self.resolve(fid)
@@ -947,6 +968,9 @@ def make_handler(store, port, public_host):
                 if u.path == "/api/bib":
                     store.resolve(q.get("id"), usr)
                     return self.send(200, store.bib(q.get("id")))
+                if u.path == "/api/checks":
+                    store.resolve(q.get("id"), usr)
+                    return self.send(200, store.checks(q.get("id")))
                 if u.path == "/api/asset":
                     store.resolve(q.get("id"), usr)
                     f = store.asset(q.get("id"), q.get("p"))

@@ -66,3 +66,18 @@ What breaks or is not right (listed, not fixed):
 4. Subfigure groups become one figure with the pictures stacked; the original sub-captions do not exist in the Markdown.
 5. Wide tables with long Persian cells are cramped (pandoc column widths from the pipe table).
 6. The editor has no "Export" button; the export is a command, not a click, for the author.
+
+## R3: checks beside the text
+
+The study register (`study/checks.yml` in the WLF repository) now has, for 9 open checks that touch chapter 5, a `paper:` place
+(`file` and `anchor`, the first words of the paragraph) and `margin:`, one plain sentence for reviewers. Checks of kind `context`,
+settled ones and ones without a margin are never shown. The editor reads the file (config.json `"checks"`, root label to path;
+needs PyYAML) through `GET /api/checks?id=`, and in Rich text shows each as a yellow card in the margin beside its paragraph
+("Open check: proof needed" / "Open check"). "Answer" puts the cursor in that paragraph and opens the comment box; what is sent
+begins "On the check "...": " so the author sees which check it answers. On the phone the cards are in the Comments sheet.
+Test: `editor/test/live/checks-beside.js` (all pass); shots `r3-*.png`.
+
+Notes: the running editor on port 8130 must be restarted to read the new config key (not done: I did not start it). Paragraph
+numbers (5.86) are not stored; the place is found by its first words, which survives edits above it but not a rewrite of that
+sentence (then the card disappears; a check "lost its place" warning is not built). The remaining 7 open checks (chapters 3, 4,
+7) have no place yet. Source view shows no check cards (reviewers use Rich text).
