@@ -641,6 +641,14 @@ class Store:
             raise Api(403, "Reviewers can only comment and suggest. Your change to the text itself was not saved; "
                            "write it as a suggestion (Suggesting mode) and try again.")
         th = self.threads.load(fid)
+        # a mark someone else made stays as it is: not removed, not edited (only the author may, and accept/decline/resolve go another way)
+        before, after = review.mark_parts(cur), review.mark_parts(new)
+        for i, body in before.items():
+            t = th.get(i)
+            if t and t.get("uid") and t["uid"] != user["id"] and after.get(i) != body:
+                what = "suggestion" if i[0] == "s" else "comment"
+                raise Api(403, f"That change removed or altered a {what} that belongs to someone else, so it was not saved. "
+                               "Your own comments and suggestions you can change; to answer someone else's, reply to it.", restore=True)
         gone = set(review.mark_ids(cur)) - set(review.mark_ids(new))
         for i in gone:
             t = th.get(i)

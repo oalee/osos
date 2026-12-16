@@ -3,7 +3,7 @@ import json,os,subprocess,sys,tempfile
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
 import server
-W=Path(tempfile.mkdtemp(prefix="osos-g1-"))
+W=Path(tempfile.mkdtemp(prefix="osos-g1-")); import atexit, os, shutil; atexit.register(lambda: os.environ.get("OSOS_KEEP_SCRATCH") or shutil.rmtree(W, ignore_errors=True))
 def sh(*a,cwd=None): return subprocess.run(a,cwd=cwd,capture_output=True,text=True,check=True).stdout
 paper=W/"paper"; (paper/"d").mkdir(parents=True); sh("git","init","-q",str(paper))
 G=["git","-c","user.name=Maint","-c","user.email=m@m"]

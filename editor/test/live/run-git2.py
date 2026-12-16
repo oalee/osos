@@ -56,4 +56,6 @@ finally:
     srv.terminate()
     try: srv.wait(20)
     except Exception: srv.kill()
+import shutil
+if not os.environ.get("OSOS_KEEP_SCRATCH"): shutil.rmtree(W, ignore_errors=True)   # the clone of the OSOS folder is about 1 GB; /tmp filled up when these stayed
 print("work dir:", W, "| exit", rc); sys.exit(rc)

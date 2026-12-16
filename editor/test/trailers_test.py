@@ -4,7 +4,7 @@ import subprocess, sys, tempfile, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import server, review
-W = Path(tempfile.mkdtemp(prefix="osos-g2-")); repo = W / "r"; repo.mkdir()
+W = Path(tempfile.mkdtemp(prefix="osos-g2-")); import atexit, os, shutil; atexit.register(lambda: os.environ.get("OSOS_KEEP_SCRATCH") or shutil.rmtree(W, ignore_errors=True)); repo = W / "r"; repo.mkdir()
 def sh(*a): return subprocess.run(a, capture_output=True, text=True, check=True).stdout
 sh("git", "init", "-q", str(repo)); (repo / "a.md").write_text("one\n\ntwo\n")
 sh("git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@t", "add", "-A"); sh("git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "init")

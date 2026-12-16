@@ -32,6 +32,21 @@ def mark_ids(text):
     return {i: ('suggestion' if i[0] == 's' else 'comment') for i in ID_MARK.findall(text)}
 
 
+def mark_parts(text):
+    """{id: the exact marked text} for every mark with an id: the highlighted text of a comment, the whole {~~old~>new~~} / {++ ++} / {-- --} of a suggestion.
+    Used to see that a mark someone else made was neither removed nor changed."""
+    out, prev = {}, None
+    for m in RE.finditer(text):
+        if m.group(5) is not None:
+            for i in ID_MARK.findall(m.group(6) or ''): out[i] = strip(m.group(5))   # a comment added inside it does not count as a change
+        elif m.group(7) is not None:
+            ids = ID_MARK.findall(m.group(0))
+            body = prev.group(0) if prev is not None and prev.end() == m.start() and prev.group(7) is None and prev.group(5) is None else ''
+            for i in ids: out[i] = body
+        prev = m
+    return out
+
+
 def suggestion_count(text):
     return sum(1 for m in RE.finditer(text) if m.group(5) is None and m.group(7) is None)
 

@@ -5,7 +5,7 @@ Never touches the real paper, the real review folder or the real users/pseudonym
 import json, os, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 OSOS = Path(__file__).resolve().parents[2]
-W = Path(tempfile.mkdtemp(prefix="osos-g2b-"))
+W = Path(tempfile.mkdtemp(prefix="osos-g2b-")); import atexit, os, shutil; atexit.register(lambda: os.environ.get("OSOS_KEEP_SCRATCH") or shutil.rmtree(W, ignore_errors=True))
 os.environ["OSOS_EDITOR_USERS"] = str(W / "users.json")      # pseudonyms of this test live here, not in editor/
 words = W / "words.txt"; words.write_text("zebrafoo\n"); os.environ["OSOS_PRIVACY_LISTS"] = str(words)
 sys.path.insert(0, str(OSOS / "editor")); sys.path.insert(0, str(OSOS / "tools"))
@@ -148,5 +148,32 @@ line = study_html.review_line("wlf-propaganda", str(dist))
 check("G9 the project page line carries counts only", line.startswith('<p class="aid2 review-line">Review: ') and "five" not in line and a_name not in line, line)
 import privacy_scan
 check("G9 the private-comment scan reads YAML threads too", sum(1 for _ in privacy_scan.comment_texts(str(rev))) >= 4)
+# ---- hardening: a reviewer cannot remove or change a mark that someone else made (REVIEW-2026-12-16-REVIEWER-JOURNEY)
+p0 = top / "paper" / "chap.md"; ver = lambda: __import__("hashlib").sha1(p0.read_bytes()).hexdigest()
+M = "\nOwn {==mine==}{>>cr01rv<<} and {==theirs==}{>>ca01au<<} and {~~aa~>bb~~}{>>sa01au<<} and {~~cc~>dd~~}{>>sr01rv<<} end.\n"
+p0.write_text(P1 + M)
+def mk(th): th.update({"ca01au": {"id": "ca01au", "kind": "comment", "status": "open", "uid": "u1", "messages": []}, "sa01au": {"id": "sa01au", "kind": "suggestion", "status": "open", "uid": "u1", "messages": []},
+                       "cr01rv": {"id": "cr01rv", "kind": "comment", "status": "open", "uid": "u2", "messages": []}, "sr01rv": {"id": "sr01rv", "kind": "suggestion", "status": "open", "uid": "u2", "messages": []}})
+st.threads.update(FID, mk, "t", "t", [])
+def tryit(u, new):
+    try: st.save(FID, new, ver(), P1 + M, u); return None
+    except server.Api as e: return e
+cur = P1 + M
+e = tryit(RV, cur.replace("{==theirs==}{>>ca01au<<}", "theirs"))
+check("H1 a reviewer cannot remove someone else's comment mark", e and e.code == 403 and e.extra.get("restore") and p0.read_text() == cur, e and e.msg)
+e = tryit(RV, cur.replace("{==theirs==}", "{==theirs and more==}"))
+check("H1 nor change the words it marks", e and e.code == 403 and p0.read_text() == cur)
+e = tryit(RV, cur.replace("{~~aa~>bb~~}{>>sa01au<<}", "aa"))
+check("H1 nor remove someone else's suggestion", e and e.code == 403 and p0.read_text() == cur)
+e = tryit(RV, cur.replace("{~~aa~>bb~~}", "{~~aa~>bbb~~}"))
+check("H1 nor edit the new words of someone else's suggestion", e and e.code == 403 and p0.read_text() == cur)
+e = tryit(RV, cur.replace("{==mine==}{>>cr01rv<<}", "mine"))
+check("H1 her own comment mark can be removed", e is None and "cr01rv" not in p0.read_text())
+cur = p0.read_text()
+e = tryit(RV, cur.replace(" end.", " {==end==}{>>cz01rv<<}."))
+check("H1 a new comment of hers is saved, others' marks untouched", e is None and "ca01au" in p0.read_text() and "cz01rv" in p0.read_text(), e and e.msg)
+cur = p0.read_text()
+e = tryit(AU, cur.replace("{==theirs==}{>>ca01au<<}", "theirs"))
+check("H1 the author may remove a mark", e is None and "ca01au" not in p0.read_text())
 print("scratch:", W)
 sys.exit(1 if ok else 0)

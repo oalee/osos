@@ -154,6 +154,7 @@ async function autosave(opts = {}) {
       S.offline = false;
     } catch (e) {
       if (e.status === 409) { S.dirty = true; showConflict(text, e.data); status('Waiting for you: your change overlaps with someone else\'s'); }
+      else if (e.status === 403 && e.data && e.data.restore) { S.refused = false; status('Not saved: ' + e.message); toast(e.message, 'err'); try { const f = await api('api/file?id=' + encodeURIComponent(S.id)); adopt(f.text, f.version); } catch { /* keep */ } }   // someone else's mark was removed or changed: the editor shows the server's text, the mark is back
       else if (e.status === 403 || e.status === 401 || e.status === 413) { S.refused = true; if (!S.quiet) { status('Not saved: ' + e.message); toast(e.message, 'err'); } if (e.status === 401) location.reload(); }
       else if (e.status === 429) { status('Saving slowly: too many changes in a minute'); setTimeout(() => scheduleSave(), 5000); }
       else { S.offline = true; status('Offline: your changes are kept and will be sent'); setTimeout(() => scheduleSave(), 5000); }

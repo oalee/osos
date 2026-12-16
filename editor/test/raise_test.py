@@ -5,7 +5,7 @@ import json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 OSOS = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(OSOS / "editor"))
-W = Path(tempfile.mkdtemp(prefix="osos-g4-", dir=os.environ.get("TMPDIR")))
+W = Path(tempfile.mkdtemp(prefix="osos-g4-", dir=os.environ.get("TMPDIR"))); import atexit, os, shutil; atexit.register(lambda: os.environ.get("OSOS_KEEP_SCRATCH") or shutil.rmtree(W, ignore_errors=True))
 def run(*a, env=None, cwd=None):
     r = subprocess.run(a, capture_output=True, text=True, env={**os.environ, **(env or {})}, cwd=cwd); return r.returncode, r.stdout + r.stderr
 def sh(*a): return subprocess.run(a, capture_output=True, text=True, check=True).stdout
