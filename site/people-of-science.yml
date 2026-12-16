@@ -1,0 +1,905 @@
+# People of science: people of the past (and a few living pioneers of open science) and what each added.
+# Knowledge about the world (subject: world). NOT platform members: those stay in site/people/<id>.yml, which the privacy
+# gate and tools/people.py own. Design and builder tickets: docs/DESIGN-2026-12-16-PEOPLE-OF-SCIENCE.md. Idea I-053.
+# The author (2026-12-16): "Make profiles and go."
+#
+# Rules of this file:
+#   - Every fact was read on 2026-12-16 in one of the person's `sources` (keys of the `sources` map below): fetched that
+#     day by this task, or read that day for site/learn/history-of-science.yml. Nothing is from memory. What the sources
+#     did not give is null, and the reason is in `not_known` or `not_added`.
+#   - Written by others from sources, not by the person (I-053). A person did not own an idea: `contributions` reads as
+#     "first proposed or recorded by", often among others. "First" is said only when the source says it, and is named.
+#   - born / died: `year` is an integer (negative = BCE) or null; `about: true` when the source says "about", "possibly"
+#     or sources disagree; `note` says why. `place` is what the source gives, with today's country in brackets.
+#   - `year` of the person and of a contribution sorts the "pick a year" list. `about: true` = not dated exactly by the
+#     source; the year places it in the person's working life.
+#   - `added` is the one plain line. `contributions[].text` is one or two plain sentences (B1 English).
+#   - `wiki` lists topic pages in site/wiki/ (without "wiki-"). `step` is a step id in site/learn/history-of-science.yml.
+#   - `portrait: null` for everyone: no image is used unless it is public domain and a person has verified it.
+#   - `living: true`: only public professional facts from the person's own institution pages; no birth year, no private life.
+#   - Farsi: AI draft (claude-fable-5-2, 2026-12-16), not checked by a native speaker.
+made_by: "AI: claude-fable-5-2"
+read_on: 2026-12-16
+reviewed: false
+fa_checked: false
+subject: world
+kind: person
+
+words:
+  en:
+    title: "People of science"
+    lead: "People who added something to what we know, in order of time. An idea is not owned: these are the people who first proposed it or wrote it down, as far as the sources say."
+    pick_year: "Pick a year"
+    born: "Born"
+    died: "Died"
+    about: "about"
+    bce: "BCE"
+    living: "Living"
+    places: "Places"
+    added: "What they added"
+    contributions: "Contributions, in order"
+    on_timeline: "On the timeline of science"
+    topics: "Topics"
+    sources: "Sources"
+    not_known: "Not known from the sources read"
+    no_portrait: "No picture: we use none unless it is free to use and checked by a person."
+    written_by_others: "Written by others from the sources below, not by the person."
+    draft: "AI draft from sources read on 16 December 2026. Not reviewed by a person."
+    members: "People on this platform"
+    profile: "Profile"
+  fa:
+    title: "مردمان دانش"
+    lead: "کسانی که چیزی به دانستهٔ ما افزودند، به ترتیب زمان. اندیشه مالک ندارد: این‌ها کسانی‌اند که، تا جایی که منابع می‌گویند، نخستین بار آن را پیش نهادند یا نوشتند."
+    pick_year: "یک سال را برگزینید"
+    born: "زاده"
+    died: "درگذشته"
+    about: "حدود"
+    bce: "پیش از میلاد"
+    living: "زنده"
+    places: "جاها"
+    added: "چه افزود"
+    contributions: "آنچه افزود، به ترتیب"
+    on_timeline: "روی خط زمان دانش"
+    topics: "موضوع‌ها"
+    sources: "منابع"
+    not_known: "آنچه از منابعِ خوانده‌شده دانسته نیست"
+    no_portrait: "بدون تصویر: تا تصویری آزاد نباشد و انسانی آن را بررسی نکرده باشد، تصویری نمی‌گذاریم."
+    written_by_others: "دیگران از روی منابع زیر نوشته‌اند، نه خودِ این شخص."
+    draft: "پیش‌نویس هوش مصنوعی از منابعی که در ۱۶ دسامبر ۲۰۲۶ خوانده شد. انسانی آن را بازبینی نکرده است."
+    members: "افراد این پلتفرم"
+    profile: "نمایه"
+
+sources:
+  sep-aristotle: {title: "Stanford Encyclopedia of Philosophy: Aristotle", url: "https://plato.stanford.edu/entries/aristotle/"}
+  mt-aristotle: {title: "MacTutor History of Mathematics, University of St Andrews: Aristotle", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Aristotle/"}
+  sep-method: {title: "Stanford Encyclopedia of Philosophy: Scientific Method", url: "https://plato.stanford.edu/entries/scientific-method/"}
+  mt-khwarizmi: {title: "MacTutor History of Mathematics, University of St Andrews: Al-Khwarizmi", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/"}
+  sep-razi: {title: "Stanford Encyclopedia of Philosophy: Abu Bakr al-Razi", url: "https://plato.stanford.edu/entries/abu-bakr-al-razi/"}
+  sabra-haytham: {title: "A. I. Sabra, \"Ibn al-Haytham\", Harvard Magazine, September 2003", url: "https://www.harvardmagazine.com/2003/09/ibn-al-haytham-html"}
+  mt-haytham: {title: "MacTutor History of Mathematics, University of St Andrews: Ibn al-Haytham", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Haytham/"}
+  mt-biruni: {title: "MacTutor History of Mathematics, University of St Andrews: Al-Biruni", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Biruni/"}
+  sep-ibnsina: {title: "Stanford Encyclopedia of Philosophy: Ibn Sina", url: "https://plato.stanford.edu/entries/ibn-sina/"}
+  mt-avicenna: {title: "MacTutor History of Mathematics, University of St Andrews: Ibn Sina (Avicenna)", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Avicenna/"}
+  sep-grosseteste: {title: "Stanford Encyclopedia of Philosophy: Robert Grosseteste", url: "https://plato.stanford.edu/entries/grosseteste/"}
+  mt-grosseteste: {title: "MacTutor History of Mathematics, University of St Andrews: Robert Grosseteste", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Grosseteste/"}
+  sep-rbacon: {title: "Stanford Encyclopedia of Philosophy: Roger Bacon", url: "https://plato.stanford.edu/entries/roger-bacon/"}
+  mt-rbacon: {title: "MacTutor History of Mathematics, University of St Andrews: Roger Bacon", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Bacon/"}
+  sep-galileo: {title: "Stanford Encyclopedia of Philosophy: Galileo Galilei", url: "https://plato.stanford.edu/entries/galileo/"}
+  mt-galileo: {title: "MacTutor History of Mathematics, University of St Andrews: Galileo Galilei", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Galileo/"}
+  sep-fbacon: {title: "Stanford Encyclopedia of Philosophy: Francis Bacon", url: "https://plato.stanford.edu/entries/francis-bacon/"}
+  rs-history: {title: "The Royal Society: History of the Royal Society", url: "https://royalsociety.org/about-us/who-we-are/history/"}
+  rs-philtrans: {title: "The Royal Society: History of Philosophical Transactions", url: "https://royalsociety.org/journals/publishing-activities/publishing350/history-philosophical-transactions/"}
+  sep-newton: {title: "Stanford Encyclopedia of Philosophy: Isaac Newton", url: "https://plato.stanford.edu/entries/newton/"}
+  sep-principia: {title: "Stanford Encyclopedia of Philosophy: Newton's Philosophiae Naturalis Principia Mathematica", url: "https://plato.stanford.edu/entries/newton-principia/"}
+  sep-newton-phil: {title: "Stanford Encyclopedia of Philosophy: Newton's Philosophy", url: "https://plato.stanford.edu/entries/newton-philosophy/"}
+  mt-newton: {title: "MacTutor History of Mathematics, University of St Andrews: Isaac Newton", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Newton/"}
+  sep-hume: {title: "Stanford Encyclopedia of Philosophy: David Hume", url: "https://plato.stanford.edu/entries/hume/"}
+  sep-induction: {title: "Stanford Encyclopedia of Philosophy: The Problem of Induction", url: "https://plato.stanford.edu/entries/induction-problem/"}
+  sep-whewell: {title: "Stanford Encyclopedia of Philosophy: William Whewell", url: "https://plato.stanford.edu/entries/whewell/"}
+  mt-whewell: {title: "MacTutor History of Mathematics, University of St Andrews: William Whewell", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Whewell/"}
+  shi-semmelweis: {title: "Science History Institute: Ignaz Semmelweis", url: "https://www.sciencehistory.org/education/scientific-biographies/ignaz-semmelweis/"}
+  stang-2022: {title: "Stang, Standl and Poole (2022), European Journal of Epidemiology 37, 437-445", url: "https://doi.org/10.1007/s10654-022-00871-8"}
+  sep-popper: {title: "Stanford Encyclopedia of Philosophy: Karl Popper", url: "https://plato.stanford.edu/entries/popper/"}
+  bitss-merton: {title: "Berkeley Initiative for Transparency in the Social Sciences: Merton's norms and the scientific ethos", url: "https://www.bitss.org/?p=6596"}
+  nstmf-merton: {title: "National Science and Technology Medals Foundation: Robert K. Merton", url: "https://www.nationalmedals.org/laureate/robert-k-merton"}
+  upenn-merton: {title: "University of Pennsylvania Library (Garfield): R. K. Merton papers, \"Robert K. Merton 1910-2003\"", url: "https://garfield.library.upenn.edu/merton/list.html"}
+  sep-kuhn: {title: "Stanford Encyclopedia of Philosophy: Thomas Kuhn", url: "https://plato.stanford.edu/entries/thomas-kuhn/"}
+  mt-einstein: {title: "MacTutor History of Mathematics, University of St Andrews: Albert Einstein", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Einstein/"}
+  nobel-einstein: {title: "The Nobel Prize in Physics 1921: Albert Einstein, facts", url: "https://www.nobelprize.org/prizes/physics/1921/einstein/facts/"}
+  arxiv-about: {title: "arXiv: About arXiv", url: "https://info.arxiv.org/about/index.html"}
+  cornell-ginsparg: {title: "Cornell University, Department of Physics: Paul Ginsparg", url: "https://physics.cornell.edu/paul-ginsparg"}
+  macarthur-ginsparg: {title: "MacArthur Foundation: Paul Ginsparg, Class of 2002", url: "https://www.macfound.org/fellows/class-of-2002/paul-ginsparg"}
+  cos-nosek: {title: "Center for Open Science: Brian Nosek", url: "https://www.cos.io/team/brian-nosek"}
+  cos-about: {title: "Center for Open Science: About", url: "https://www.cos.io/about"}
+  uva-nosek: {title: "University of Virginia, Department of Psychology: Brian A. Nosek", url: "https://psychology.as.virginia.edu/people/brian-nosek"}
+
+people:
+  - id: aristotle
+    name: {en: "Aristotle", fa: "ارسطو"}
+    also: []
+    year: -350
+    born: {year: -384, about: false, place: {en: "Stagira (Stagirus), northern Greece", fa: "استاگیرا در شمال یونان"}, note: null}
+    died: {year: -322, about: false, place: {en: "Chalcis, on the island of Euboea, Greece", fa: "خالکیس در جزیرهٔ اوبویا، یونان"}, note: null}
+    places:
+      - {en: "Athens", fa: "آتن"}
+    added:
+      en: "He built the first system of logic and said that knowing nature starts with looking at it carefully."
+      fa: "نخستین نظام منطق را ساخت و گفت شناخت طبیعت با نگاهِ دقیق به آن آغاز می‌شود."
+    contributions:
+      - year: -350
+        about: true
+        work: {en: "Logic and the study of nature", fa: "منطق و مطالعهٔ طبیعت"}
+        text:
+          en: "He wrote rules for what follows from what: the Stanford Encyclopedia calls it the first formal system of logic. He also described plants and animals in great detail. He watched, but did not set up controlled experiments."
+          fa: "قاعده‌هایی نوشت برای اینکه چه چیزی از چه چیزی نتیجه می‌شود؛ دانشنامهٔ استنفورد آن را نخستین نظام صوریِ منطق می‌نامد. گیاهان و جانوران را هم با جزئیات بسیار وصف کرد. او نگاه می‌کرد، اما آزمایشِ کنترل‌شده ترتیب نمی‌داد."
+        wiki: [logic, philosophy-of-science]
+        step: aristotle
+        src: [sep-aristotle, sep-method]
+      - year: -335
+        about: false
+        work: {en: "The Lyceum, his school in Athens", fa: "لوکئوم، مدرسهٔ او در آتن"}
+        text:
+          en: "He founded his own school in Athens, with assistants, books and maps. His works shaped thinking for many centuries, and later scholars had to learn to doubt them."
+          fa: "در آتن مدرسهٔ خود را با دستیاران، کتاب‌ها و نقشه‌ها بنیاد نهاد. آثارش قرن‌ها اندیشه را شکل داد و دانشمندانِ بعدی ناچار شدند شک کردن در آن‌ها را بیاموزند."
+        wiki: [philosophy, education]
+        step: null
+        src: [mt-aristotle, sep-aristotle]
+    sources: [sep-aristotle, mt-aristotle, sep-method]
+    not_known: []
+    living: false
+    portrait: null
+
+  - id: al-khwarizmi
+    name: {en: "Al-Khwarizmi", fa: "محمد بن موسی خوارزمی"}
+    also: ["Abu Ja'far Muhammad ibn Musa al-Khwarizmi"]
+    year: 820
+    born: {year: 780, about: true, place: {en: "Possibly Baghdad (today Iraq)", fa: "شاید بغداد (عراق امروز)"}, note: {en: "The source says \"about 780, possibly Baghdad\" and that few details of his life are known.", fa: "منبع می‌گوید «حدود ۷۸۰، شاید بغداد» و اینکه از زندگی او جزئیات کمی دانسته است."}}
+    died: {year: 850, about: true, place: null, note: {en: "The source says \"about 850\".", fa: "منبع می‌گوید «حدود ۸۵۰»."}}
+    places:
+      - {en: "The House of Wisdom, Baghdad", fa: "بیت‌الحکمه، بغداد"}
+    added:
+      en: "He wrote the book that gave us the word \"algebra\", and the word \"algorithm\" comes from his name."
+      fa: "کتابی نوشت که واژهٔ «جبر» از آن آمده است، و واژهٔ «الگوریتم» از نام او گرفته شده است."
+    contributions:
+      - year: 820
+        about: true
+        work: {en: "The book of calculation by completion and balancing (al-jabr wa'l-muqabala)", fa: "کتاب حساب جبر و مقابله"}
+        text:
+          en: "A practical book: how to solve equations for inheritance, trade and measuring land. Its title gave us the word \"algebra\". MacTutor says it can be considered the first book written on algebra."
+          fa: "کتابی کاربردی: چگونه برای ارث، داد و ستد و اندازه‌گیری زمین معادله حل کنیم. واژهٔ «جبر» از عنوان آن آمده است. مک‌توتور می‌گوید می‌توان آن را نخستین کتابِ نوشته‌شده دربارهٔ جبر دانست."
+        wiki: [mathematics]
+        step: null
+        src: [mt-khwarizmi]
+      - year: 820
+        about: true
+        work: {en: "A book on Hindu-Arabic numerals", fa: "کتابی دربارهٔ عددنویسی هندی-عربی"}
+        text:
+          en: "He explained the way of writing numbers that came from India. The Arabic text is lost. Its Latin translation began with his name, and that gave us the word \"algorithm\"."
+          fa: "شیوهٔ نوشتن عددها را که از هند آمده بود توضیح داد. متن عربی گم شده است. ترجمهٔ لاتین آن با نام او آغاز می‌شد و واژهٔ «الگوریتم» از همین‌جا آمد."
+        wiki: [mathematics, computer-science]
+        step: null
+        src: [mt-khwarizmi]
+      - year: 820
+        about: true
+        work: {en: "Astronomical tables and a geography", fa: "جدول‌های نجومی و یک کتاب جغرافیا"}
+        text:
+          en: "His astronomical tables built on Indian works. His geography, based on Ptolemy, gave the latitude and longitude of 2,402 places as the basis for a world map."
+          fa: "جدول‌های نجومی او بر آثار هندی بنا شده بود. جغرافیای او، بر پایهٔ کار بطلمیوس، طول و عرض جغرافیایی ۲۴۰۲ جا را برای نقشه‌ای از جهان داد."
+        wiki: [astronomy, geography]
+        step: null
+        src: [mt-khwarizmi]
+    sources: [mt-khwarizmi]
+    not_known:
+      - {en: "The exact years of his books. He dedicated the algebra and the astronomy to Caliph al-Ma'mun, who ruled from 813; the year 820 only places him in time.", fa: "سال دقیق کتاب‌ها. او جبر و نجوم را به خلیفه مأمون تقدیم کرد که از ۸۱۳ فرمان می‌راند؛ سال ۸۲۰ فقط جای او را در زمان نشان می‌دهد."}
+      - {en: "Where he was born and where he died.", fa: "زادگاه و جای درگذشت او."}
+    living: false
+    portrait: null
+
+  - id: al-razi
+    name: {en: "Abu Bakr al-Razi (Rhazes)", fa: "محمد بن زکریای رازی"}
+    also: ["Rhazes"]
+    year: 900
+    born: {year: 865, about: false, place: {en: "Rayy, near today's Tehran", fa: "ری، نزدیک تهران امروز"}, note: null}
+    died: {year: 925, about: false, place: null, note: null}
+    places:
+      - {en: "Rayy", fa: "ری"}
+      - {en: "Baghdad", fa: "بغداد"}
+    added:
+      en: "A doctor who showed that even the greatest authority may be doubted, and wrote his doubts down."
+      fa: "پزشکی که نشان داد حتی در بزرگ‌ترین مرجع هم می‌توان شک کرد، و شک‌هایش را نوشت."
+    contributions:
+      - year: 900
+        about: true
+        work: {en: "Doubts about Galen", fa: "الشکوک علی جالینوس (شک‌ها بر جالینوس)"}
+        text:
+          en: "Galen was the greatest medical authority of the time. Al-Razi respected him and still listed his weak points, saying that Galen himself had criticised the great names before him."
+          fa: "جالینوس بزرگ‌ترین مرجع پزشکی آن روزگار بود. رازی او را بزرگ می‌داشت و باز هم نقطه‌های ضعفش را برشمرد و گفت خودِ جالینوس هم از بزرگانِ پیش از خود خرده گرفته بود."
+        wiki: [medicine, evidence]
+        step: al-razi
+        src: [sep-razi]
+      - year: 900
+        about: true
+        work: {en: "Comparing two groups of patients", fa: "مقایسهٔ دو گروه بیمار"}
+        text:
+          en: "A modern historian (Pormann, 2008, as reported by the Stanford Encyclopedia) credits him with using a control group: one group gets the treatment, one does not, and the two are compared."
+          fa: "یک تاریخ‌نگار امروزی (پورمان، ۲۰۰۸، به گزارش دانشنامهٔ استنفورد) به‌کارگیری گروه شاهد را به او نسبت می‌دهد: یک گروه درمان می‌گیرد، گروه دیگر نمی‌گیرد، و دو گروه با هم مقایسه می‌شوند."
+        wiki: [medicine, research-methods]
+        step: al-razi
+        src: [sep-razi]
+      - year: 900
+        about: true
+        work: {en: "Smallpox and measles; the Comprehensive Book", fa: "آبله و سرخک؛ کتاب «الحاوی»"}
+        text:
+          en: "He wrote a well-known text on how to tell smallpox from measles. After his death his students put his medical notes together in a very large book."
+          fa: "متنی پرآوازه نوشت دربارهٔ اینکه آبله را چگونه از سرخک بازشناسیم. پس از مرگش شاگردانش یادداشت‌های پزشکی او را در کتابی بسیار بزرگ گرد آوردند."
+        wiki: [medicine]
+        step: null
+        src: [sep-razi]
+    sources: [sep-razi]
+    not_known:
+      - {en: "The years of his books, and the language label often given to him: the source read gives places, not a nationality.", fa: "سال کتاب‌ها. منبعِ خوانده‌شده جاها را می‌گوید، نه ملیت را."}
+    living: false
+    portrait: null
+
+  - id: ibn-al-haytham
+    name: {en: "Ibn al-Haytham (Alhazen)", fa: "ابن هیثم"}
+    also: ["Alhazen"]
+    year: 1020
+    born: {year: 965, about: true, place: {en: "Possibly Basra (today Iraq)", fa: "شاید بصره (عراق امروز)"}, note: {en: "Year and place are both marked \"possibly\" by the source.", fa: "منبع سال و جا را هر دو با «شاید» آورده است."}}
+    died: {year: 1040, about: true, place: {en: "Possibly Cairo", fa: "شاید قاهره"}, note: {en: "Year and place are both marked \"possibly\" by the source.", fa: "منبع سال و جا را هر دو با «شاید» آورده است."}}
+    places:
+      - {en: "Basra", fa: "بصره"}
+      - {en: "Cairo", fa: "قاهره"}
+    added:
+      en: "He studied light and sight with experiments and geometry, and wrote that a seeker of truth must doubt the old books and himself."
+      fa: "نور و دیدن را با آزمایش و هندسه بررسی کرد و نوشت جویندهٔ حقیقت باید هم در کتاب‌های کهن شک کند و هم در خودش."
+    contributions:
+      - year: 1020
+        about: true
+        work: {en: "The Optics (Kitab al-Manazir), seven books", fa: "کتاب المناظر، در هفت مقاله"}
+        text:
+          en: "A book built from ordered experiments and geometrical proofs. It answered the old idea that the eye sends out rays: we see because light comes from the object into the eye. In Latin it was read by Roger Bacon, Kepler and Descartes."
+          fa: "کتابی ساخته از آزمایش‌های مرتب و برهان‌های هندسی. به این باور کهن که چشم پرتو می‌فرستد پاسخ داد: ما می‌بینیم چون نور از شیء به چشم می‌آید. ترجمهٔ لاتین آن را راجر بیکن، کپلر و دکارت خواندند."
+        wiki: [physics, scientific-method]
+        step: ibn-al-haytham
+        src: [sabra-haytham, mt-haytham]
+      - year: 1025
+        about: true
+        work: {en: "Doubts against Ptolemy", fa: "الشکوک علی بطلمیوس (شک‌ها بر بطلمیوس)"}
+        text:
+          en: "He listed his doubts about the astronomer Ptolemy, whom he greatly respected. He wrote that a reader must question what he reads and must also suspect his own judgement."
+          fa: "شک‌های خود را دربارهٔ بطلمیوسِ اخترشناس، که بسیار بزرگش می‌داشت، برشمرد. نوشت خواننده باید آنچه را می‌خواند به پرسش بگیرد و به داوریِ خودش هم بدگمان باشد."
+        wiki: [astronomy, critical-thinking]
+        step: ibn-al-haytham
+        src: [sabra-haytham]
+    sources: [sabra-haytham, mt-haytham]
+    not_known:
+      - {en: "A date for the Optics or for the Doubts: neither source gives one. The years 1020 and 1025 only place them late in his life, and their order is from Sabra (the Doubts is the later book).", fa: "تاریخ «المناظر» و «الشکوک»: هیچ‌یک از دو منبع تاریخی نمی‌دهد. سال‌های ۱۰۲۰ و ۱۰۲۵ فقط جای آن‌ها را در پایان زندگی او نشان می‌دهد."}
+    living: false
+    portrait: null
+
+  - id: al-biruni
+    name: {en: "Al-Biruni", fa: "ابوریحان بیرونی"}
+    also: ["Abu Rayhan al-Biruni"]
+    year: 1030
+    born: {year: 973, about: false, place: {en: "Kath in Khwarazm (today Uzbekistan)", fa: "کاث در خوارزم (ازبکستان امروز)"}, note: null}
+    died: {year: 1048, about: false, place: {en: "Ghazna (today Ghazni, Afghanistan)", fa: "غزنه (غزنی در افغانستان امروز)"}, note: null}
+    places:
+      - {en: "Khwarazm", fa: "خوارزم"}
+      - {en: "Ghazna", fa: "غزنه"}
+      - {en: "India", fa: "هند"}
+    added:
+      en: "He measured carefully and was open about error: he reported even the observations he had thrown away."
+      fa: "با دقت اندازه می‌گرفت و خطا را پنهان نمی‌کرد: حتی مشاهده‌هایی را که کنار گذاشته بود گزارش می‌کرد."
+    contributions:
+      - year: 1030
+        about: true
+        work: {en: "Open about error", fa: "آشکار گفتنِ خطا"}
+        text:
+          en: "The astronomer Ptolemy had dropped observations without telling the reader. Al-Biruni gave the discarded observations too, so that a reader could judge them. MacTutor calls him a leading exponent of the experimental method."
+          fa: "بطلمیوسِ اخترشناس مشاهده‌هایی را بی‌آنکه به خواننده بگوید کنار گذاشته بود. بیرونی مشاهده‌های کنارگذاشته را هم می‌آورد تا خواننده خود داوری کند. مک‌توتور او را از پیشگامان روش آزمایشی می‌نامد."
+        wiki: [evidence, astronomy]
+        step: al-biruni
+        src: [mt-biruni]
+      - year: 1030
+        about: true
+        work: {en: "The size of the Earth", fa: "اندازهٔ زمین"}
+        text:
+          en: "He measured the Earth and found a radius of 6339.6 km. MacTutor says this value was not reached in the West until the 1500s. He also made a table of the positions of six hundred places."
+          fa: "زمین را اندازه گرفت و شعاع آن را ۶۳۳۹٫۶ کیلومتر یافت. مک‌توتور می‌گوید غرب تا سدهٔ شانزدهم به چنین عددی نرسید. جدولی هم از جایگاه ششصد جا ساخت."
+        wiki: [geography, earth-sciences]
+        step: al-biruni
+        src: [mt-biruni]
+      - year: 1000
+        about: true
+        work: {en: "Letters with Ibn Sina", fa: "نامه‌نگاری با ابن سینا"}
+        text:
+          en: "He argued by letter with Ibn Sina about heat and light, in what MacTutor calls \"a rather confrontational fashion\". Eighteen of Ibn Sina's answers are known."
+          fa: "با ابن سینا دربارهٔ گرما و نور نامه‌نگاری و بحث کرد؛ مک‌توتور لحن آن را «نسبتاً ستیزه‌جویانه» می‌نامد. هجده پاسخ ابن سینا شناخته شده است."
+        wiki: [physics]
+        step: al-biruni
+        src: [mt-biruni]
+    sources: [mt-biruni]
+    not_known:
+      - {en: "The years of the measurements and of the letters; his languages of writing. All facts here rest on one source (MacTutor).", fa: "سال اندازه‌گیری‌ها و نامه‌ها؛ زبان‌های نوشتن او. همهٔ این دانسته‌ها از یک منبع (مک‌توتور) است."}
+    living: false
+    portrait: null
+
+  - id: ibn-sina
+    name: {en: "Ibn Sina (Avicenna)", fa: "ابن سینا"}
+    also: ["Avicenna"]
+    year: 1025
+    born: {year: 980, about: true, place: {en: "Near Bukhara (today Uzbekistan)", fa: "نزدیک بخارا (ازبکستان امروز)"}, note: {en: "Sources disagree. MacTutor gives 980. The Stanford Encyclopedia says \"some time in the 970s, perhaps as early as 964\" and that the year cannot be fixed more exactly.", fa: "منابع یکسان نیستند. مک‌توتور ۹۸۰ می‌گوید. دانشنامهٔ استنفورد می‌گوید «زمانی در دههٔ ۹۷۰، شاید حتی ۹۶۴» و اینکه سال را دقیق‌تر نمی‌توان تعیین کرد."}}
+    died: {year: 1037, about: false, place: {en: "Hamadan (today Iran), according to MacTutor", fa: "همدان (ایران امروز)، به گفتهٔ مک‌توتور"}, note: null}
+    places:
+      - {en: "Bukhara", fa: "بخارا"}
+      - {en: "Rayy", fa: "ری"}
+      - {en: "Hamadan", fa: "همدان"}
+      - {en: "Isfahan", fa: "اصفهان"}
+    added:
+      en: "A philosopher and doctor whose medical book was taught in the universities of Europe for centuries."
+      fa: "فیلسوف و پزشکی که کتاب پزشکی‌اش قرن‌ها در دانشگاه‌های اروپا درس داده می‌شد."
+    contributions:
+      - year: 1025
+        about: true
+        work: {en: "The Canon of Medicine", fa: "قانون در طب"}
+        text:
+          en: "A great book of medicine. Its Latin translation was the basis of medical teaching in European universities until the 1600s."
+          fa: "کتابی بزرگ در پزشکی. ترجمهٔ لاتین آن تا سدهٔ هفدهم پایهٔ آموزش پزشکی در دانشگاه‌های اروپا بود."
+        wiki: [medicine]
+        step: al-biruni
+        src: [sep-ibnsina, mt-avicenna]
+      - year: 1027
+        about: true
+        work: {en: "The Cure (al-Shifa), also called The Book of Healing", fa: "شفا"}
+        text:
+          en: "Not a medical book but an encyclopedia of knowledge: logic, the sciences of nature, mathematics, astronomy and music. The Stanford Encyclopedia says his work joined Greek thought and the early thought of the Islamic world into one system."
+          fa: "کتاب پزشکی نیست، دانشنامه‌ای از دانش است: منطق، دانش‌های طبیعت، ریاضی، نجوم و موسیقی. دانشنامهٔ استنفورد می‌گوید کار او اندیشهٔ یونانی و اندیشهٔ آغازینِ جهان اسلام را در یک نظام گرد آورد."
+        wiki: [philosophy, logic]
+        step: null
+        src: [mt-avicenna, sep-ibnsina]
+      - year: 1030
+        about: true
+        work: {en: "Philosophy for Ala (Daneshname-ye Alai), in Persian", fa: "دانشنامهٔ علائی، به فارسی"}
+        text:
+          en: "He wrote mostly in Arabic. For his patron in Isfahan he also wrote a summary of philosophy in Persian."
+          fa: "بیشتر به عربی می‌نوشت. برای پشتیبانش در اصفهان خلاصه‌ای از فلسفه را به فارسی هم نوشت."
+        wiki: [philosophy]
+        step: al-biruni
+        src: [sep-ibnsina]
+    sources: [sep-ibnsina, mt-avicenna, mt-biruni]
+    not_known:
+      - {en: "The famous claim that the Canon gives rules for testing a drug: not confirmed in the sources read, so it is not here.", fa: "این ادعای پرآوازه که «قانون» قاعده‌هایی برای آزمودن دارو می‌دهد: در منابعِ خوانده‌شده تأیید نشد و اینجا نیامده است."}
+      - {en: "Exact years of the books: he began the two great books in Hamadan (MacTutor), where he lived from 1015 to about 1024, and lived in Isfahan from about 1024 to 1037 (Stanford).", fa: "سال دقیق کتاب‌ها: دو کتاب بزرگ را در همدان آغاز کرد (مک‌توتور) که از ۱۰۱۵ تا حدود ۱۰۲۴ در آن زیست، و از حدود ۱۰۲۴ تا ۱۰۳۷ در اصفهان بود (استنفورد)."}
+    living: false
+    portrait: null
+
+  - id: robert-grosseteste
+    name: {en: "Robert Grosseteste", fa: "رابرت گروستست"}
+    also: []
+    year: 1225
+    born: {year: 1168, about: true, place: {en: "Stradbroke, Suffolk, England (MacTutor)", fa: "استرادبروک در سافک، انگلستان (مک‌توتور)"}, note: {en: "The Stanford Encyclopedia says \"about 1168\".", fa: "دانشنامهٔ استنفورد می‌گوید «حدود ۱۱۶۸»."}}
+    died: {year: 1253, about: false, place: {en: "Buckden, England", fa: "باکدن، انگلستان"}, note: null}
+    places:
+      - {en: "Oxford", fa: "آکسفورد"}
+      - {en: "Lincoln", fa: "لینکلن"}
+    added:
+      en: "A bishop who studied light, and one of the first in Latin Europe to explain Aristotle's book on what scientific knowledge is."
+      fa: "اسقفی که نور را بررسی کرد و از نخستین کسانی در اروپای لاتین بود که کتاب ارسطو دربارهٔ چیستیِ دانش علمی را شرح داد."
+    contributions:
+      - year: 1225
+        about: true
+        work: {en: "Commentary on Aristotle's Posterior Analytics", fa: "شرح «تحلیلات ثانی» ارسطو"}
+        text:
+          en: "Likely written in the 1220s. It is among the earliest commentaries on this book that survive in the Latin West. The book asks what it means to know why something is so."
+          fa: "احتمالاً در دههٔ ۱۲۲۰ نوشته شد. از کهن‌ترین شرح‌های این کتاب است که در غرب لاتین به جا مانده. کتاب می‌پرسد دانستنِ «چرا چنین است» یعنی چه."
+        wiki: [philosophy-of-science, logic]
+        step: roger-bacon
+        src: [sep-grosseteste]
+      - year: 1230
+        about: true
+        work: {en: "On Light, and work on optics", fa: "رسالهٔ «دربارهٔ نور» و کار در نورشناسی"}
+        text:
+          en: "He worked with mirrors and lenses. The sources disagree on how far he went: MacTutor says he believed a theory must be tested by experiment; the Stanford Encyclopedia says this was far from a method of controlled experiment. Roger Bacon built on his writings."
+          fa: "با آینه و عدسی کار کرد. منابع دربارهٔ اندازهٔ پیشرفت او یکسان نیستند: مک‌توتور می‌گوید باور داشت نظریه را باید با آزمایش سنجید؛ دانشنامهٔ استنفورد می‌گوید این از روشِ آزمایشِ کنترل‌شده بسیار دور بود. راجر بیکن بر نوشته‌های او بنا کرد."
+        wiki: [physics, scientific-method]
+        step: roger-bacon
+        src: [mt-grosseteste, sep-grosseteste, mt-rbacon]
+        disputed: true
+    sources: [sep-grosseteste, mt-grosseteste, mt-rbacon]
+    not_known:
+      - {en: "The year of On Light. The timeline step of Roger Bacon gives Grosseteste's birth as 1175; the two sources read for this profile say about 1168.", fa: "سال رسالهٔ «دربارهٔ نور». گامِ راجر بیکن در خط زمان زادسال گروستست را ۱۱۷۵ آورده است؛ دو منبعِ این نمایه حدود ۱۱۶۸ می‌گویند."}
+    living: false
+    portrait: null
+
+  - id: roger-bacon
+    name: {en: "Roger Bacon", fa: "راجر بیکن"}
+    also: []
+    year: 1267
+    born: {year: 1220, about: true, place: {en: "Ilchester, Somerset, England (MacTutor)", fa: "ایلچستر در سامرست، انگلستان (مک‌توتور)"}, note: {en: "Sources give 1214 or 1220.", fa: "منابع ۱۲۱۴ یا ۱۲۲۰ می‌گویند."}}
+    died: {year: 1292, about: false, place: {en: "Oxford, England (MacTutor)", fa: "آکسفورد، انگلستان (مک‌توتور)"}, note: null}
+    places:
+      - {en: "Paris", fa: "پاریس"}
+      - {en: "Oxford", fa: "آکسفورد"}
+    added:
+      en: "He read Ibn al-Haytham in Latin and sketched a method of science built on experiment."
+      fa: "ابن هیثم را به لاتین خواند و طرحی از روش علمی بر پایهٔ آزمایش کشید."
+    contributions:
+      - year: 1267
+        about: true
+        work: {en: "Opus maius (the Great Work)", fa: "«اثر بزرگ» (Opus maius)"}
+        text:
+          en: "He sent this book to the Pope around 1267. In it he outlines a method of science that takes the study of light as its model, and he follows Ibn al-Haytham on how the eye works. The idea travelled: it did not start again from zero in Europe."
+          fa: "این کتاب را حدود ۱۲۶۷ برای پاپ فرستاد. در آن طرح روشی علمی را می‌کشد که مطالعهٔ نور الگوی آن است، و در چگونگی کار چشم از ابن هیثم پیروی می‌کند. اندیشه سفر کرد: در اروپا از صفر آغاز نشد."
+        wiki: [scientific-method, physics]
+        step: roger-bacon
+        src: [sep-rbacon, sep-method]
+    sources: [sep-rbacon, mt-rbacon, sep-method]
+    not_known: []
+    living: false
+    portrait: null
+
+  - id: galileo
+    name: {en: "Galileo Galilei", fa: "گالیلئو گالیله"}
+    also: []
+    year: 1610
+    born: {year: 1564, about: false, place: {en: "Pisa, Italy", fa: "پیزا، ایتالیا"}, note: null}
+    died: {year: 1642, about: false, place: {en: "Arcetri, near Florence, Italy", fa: "آرچتری، نزدیک فلورانس، ایتالیا"}, note: null}
+    places:
+      - {en: "Pisa", fa: "پیزا"}
+      - {en: "Florence", fa: "فلورانس"}
+    added:
+      en: "He joined instruments, experiment and mathematics: look for yourself, measure, and write the result in numbers."
+      fa: "ابزار، آزمایش و ریاضی را به هم پیوند داد: خودت نگاه کن، اندازه بگیر و نتیجه را با عدد بنویس."
+    contributions:
+      - year: 1610
+        about: false
+        work: {en: "The Starry Messenger (Sidereus nuncius)", fa: "«پیام‌آور ستارگان»"}
+        text:
+          en: "He improved the telescope in 1609 and printed what he saw in March 1610. The Stanford Encyclopedia says he was the first to report mountains on the Moon and the moons of Jupiter seen through a telescope."
+          fa: "در ۱۶۰۹ تلسکوپ را بهتر کرد و در مارس ۱۶۱۰ آنچه را دید چاپ کرد. دانشنامهٔ استنفورد می‌گوید او نخستین کسی بود که کوه‌های ماه و ماه‌های مشتری را از پشت تلسکوپ گزارش کرد."
+        wiki: [astronomy, physics]
+        step: galileo
+        src: [sep-galileo, mt-galileo]
+      - year: 1632
+        about: false
+        work: {en: "Dialogue Concerning the Two Chief World Systems", fa: "«گفت‌وگو دربارهٔ دو نظام بزرگ جهان»"}
+        text:
+          en: "A book comparing the old picture, with the Earth in the middle, and the new one of Copernicus, with the Sun in the middle. It clearly favours the new one. In June 1633 he was convicted and lived under house arrest."
+          fa: "کتابی که تصویر کهن، با زمین در میانه، را با تصویر تازهٔ کوپرنیک، با خورشید در میانه، مقایسه می‌کند و آشکارا سوی تصویر تازه را می‌گیرد. در ژوئن ۱۶۳۳ محکوم شد و در حبس خانگی زیست."
+        wiki: [astronomy, evidence]
+        step: galileo
+        src: [sep-galileo]
+      - year: 1638
+        about: false
+        work: {en: "Two New Sciences", fa: "«دو دانش نو»"}
+        text:
+          en: "His last book was smuggled out of Italy and printed in Holland. He worked out the law of falling bodies and checked it by careful measurement."
+          fa: "واپسین کتابش پنهانی از ایتالیا بیرون برده و در هلند چاپ شد. او قانون سقوط اجسام را به دست آورد و با اندازه‌گیری دقیق آزمود."
+        wiki: [physics]
+        step: galileo
+        src: [sep-galileo, mt-galileo]
+    sources: [sep-galileo, mt-galileo]
+    not_known:
+      - {en: "The story of weights dropped from the tower of Pisa: not in the sources read. That the law of falling bodies is set out in Two New Sciences is also not stated in them; the two facts are only placed together here.", fa: "داستان انداختن وزنه از برج پیزا: در منابعِ خوانده‌شده نیست. اینکه قانون سقوط در «دو دانش نو» آمده نیز در آن‌ها گفته نشده؛ این دو دانسته اینجا فقط کنار هم آمده‌اند."}
+    living: false
+    portrait: null
+
+  - id: francis-bacon
+    name: {en: "Francis Bacon", fa: "فرانسیس بیکن"}
+    also: []
+    year: 1620
+    born: {year: 1561, about: false, place: {en: "London, England", fa: "لندن، انگلستان"}, note: null}
+    died: {year: 1626, about: false, place: null, note: null}
+    places:
+      - {en: "London", fa: "لندن"}
+    added:
+      en: "Do not jump from a few cases to a big answer: collect many observations in order and climb to general rules step by step."
+      fa: "از چند نمونه به پاسخی بزرگ نپرید: مشاهده‌های بسیار را به‌ترتیب گرد آورید و گام‌به‌گام به قاعده‌های کلی برسید."
+    contributions:
+      - year: 1620
+        about: false
+        work: {en: "Novum Organum (the New Instrument)", fa: "«ارغنون نو»"}
+        text:
+          en: "He criticised the method taught from Aristotle for leaping to general rules too quickly. He also listed the habits of mind that fool us, which he called idols."
+          fa: "از روشی که از ارسطو درس داده می‌شد خرده گرفت که زود به قاعده‌های کلی می‌پرد. عادت‌های ذهنی را هم که ما را می‌فریبند برشمرد و آن‌ها را «بت» نامید."
+        wiki: [scientific-method, hypothesis, cognitive-biases]
+        step: francis-bacon
+        src: [sep-fbacon, sep-method]
+      - year: 1626
+        about: false
+        work: {en: "New Atlantis", fa: "«آتلانتیس نو»"}
+        text:
+          en: "A story in which he imagined Solomon's House: a place where people work together to study nature."
+          fa: "داستانی که در آن «خانهٔ سلیمان» را تصور کرد: جایی که مردم با هم برای مطالعهٔ طبیعت کار می‌کنند."
+        wiki: [science]
+        step: francis-bacon
+        src: [sep-fbacon]
+    sources: [sep-fbacon, sep-method]
+    not_known:
+      - {en: "\"Founder of the experimental method\": not said by the sources read, so not said here.", fa: "«بنیان‌گذار روش آزمایشی»: منابعِ خوانده‌شده چنین نمی‌گویند، پس اینجا هم گفته نشده است."}
+    living: false
+    portrait: null
+
+  - id: henry-oldenburg
+    name: {en: "Henry Oldenburg", fa: "هنری اولدنبرگ"}
+    also: []
+    year: 1665
+    born: {year: 1619, about: true, place: null, note: {en: "The Royal Society gives \"c. 1619\".", fa: "انجمن سلطنتی «حدود ۱۶۱۹» می‌گوید."}}
+    died: {year: 1677, about: false, place: null, note: null}
+    places:
+      - {en: "London", fa: "لندن"}
+    added:
+      en: "He started the first scientific journal, so that results were printed for anyone to read and check."
+      fa: "نخستین نشریهٔ علمی را آغاز کرد تا نتیجه‌ها چاپ شود و هر کس بتواند آن‌ها را بخواند و بیازماید."
+    contributions:
+      - year: 1665
+        about: false
+        work: {en: "Philosophical Transactions", fa: "«فیلوسوفیکال ترنزکشنز» (Philosophical Transactions)"}
+        text:
+          en: "He was the first Secretary of the Royal Society. In March 1665 he launched the journal as its publisher and editor, using his letters with researchers across Europe. The Society calls it the world's first and longest-running scientific journal. He alone chose what to print: reports by expert referees began only in 1832."
+          fa: "او نخستین دبیر انجمن سلطنتی بود. در مارس ۱۶۶۵، با تکیه بر نامه‌نگاری‌هایش با پژوهشگران سراسر اروپا، نشریه را در جایگاه ناشر و سردبیر آغاز کرد. انجمن آن را نخستین و دیرپاترین نشریهٔ علمی جهان می‌نامد. او خود به‌تنهایی برمی‌گزید چه چاپ شود: گزارش داورانِ کارشناس تازه در ۱۸۳۲ آغاز شد."
+        wiki: [peer-review, open-access, science-communication]
+        step: royal-society
+        src: [rs-philtrans, rs-history]
+    sources: [rs-philtrans, rs-history]
+    not_known:
+      - {en: "Where he was born and died: not in the source read.", fa: "زادگاه و جای درگذشت: در منبعِ خوانده‌شده نیست."}
+    living: false
+    portrait: null
+
+  - id: newton
+    name: {en: "Isaac Newton", fa: "آیزاک نیوتن"}
+    also: []
+    year: 1687
+    born: {year: 1642, about: false, place: {en: "Woolsthorpe, Lincolnshire, England", fa: "وولزثورپ در لینکلن‌شر، انگلستان"}, note: {en: "25 December 1642 in the old calendar used in England then; 4 January 1643 in today's calendar.", fa: "۲۵ دسامبر ۱۶۴۲ در تقویم کهنِ آن روزِ انگلستان؛ ۴ ژانویهٔ ۱۶۴۳ در تقویم امروز."}}
+    died: {year: 1727, about: false, place: {en: "London, England", fa: "لندن، انگلستان"}, note: null}
+    places:
+      - {en: "Cambridge", fa: "کمبریج"}
+      - {en: "London", fa: "لندن"}
+    added:
+      en: "He described gravity and motion with mathematics, and gave a rule: hold a well-tested result as true until new observations correct it."
+      fa: "گرانش و حرکت را با ریاضی وصف کرد و قاعده‌ای داد: نتیجهٔ خوب‌آزموده را درست بدان تا مشاهده‌های تازه آن را اصلاح کند."
+    contributions:
+      - year: 1666
+        about: true
+        work: {en: "The calculus", fa: "حسابان"}
+        text:
+          en: "He invented the calculus in the mid to late 1660s. Leibniz did so on his own most of a decade later, and Leibniz's version became the more used one."
+          fa: "در نیمهٔ دوم دههٔ ۱۶۶۰ حسابان را پدید آورد. لایب‌نیتس نزدیک یک دهه بعد، جداگانه، همین کار را کرد و شیوهٔ او بیشتر به کار رفت."
+        wiki: [mathematics]
+        step: null
+        src: [sep-newton, mt-newton]
+      - year: 1672
+        about: false
+        work: {en: "First paper on light", fa: "نخستین مقاله دربارهٔ نور"}
+        text:
+          en: "He published it in the Royal Society's journal, the Philosophical Transactions. His full book on light and colour, the Opticks, appeared in 1704."
+          fa: "آن را در نشریهٔ انجمن سلطنتی چاپ کرد. کتاب کامل او دربارهٔ نور و رنگ، «اپتیکس»، در ۱۷۰۴ منتشر شد."
+        wiki: [physics, peer-review]
+        step: newton
+        src: [sep-principia, mt-newton]
+      - year: 1687
+        about: false
+        work: {en: "Principia (Mathematical Principles of Natural Philosophy)", fa: "«اصول ریاضی فلسفهٔ طبیعی»"}
+        text:
+          en: "The book of the laws of motion and of universal gravity. Its rule of reasoning: treat a result drawn from the evidence as true, or very nearly true, until new observations make it more exact or show exceptions."
+          fa: "کتابِ قانون‌های حرکت و گرانش جهانی. قاعدهٔ استدلال آن: نتیجه‌ای را که از شواهد به دست آمده درست، یا بسیار نزدیک به درست، بدان تا مشاهده‌های تازه آن را دقیق‌تر کند یا استثنا نشان دهد."
+        wiki: [physics, theory]
+        step: newton
+        src: [sep-principia, sep-newton-phil, sep-newton]
+    sources: [sep-newton, sep-principia, sep-newton-phil, mt-newton]
+    not_known: []
+    living: false
+    portrait: null
+
+  - id: hume
+    name: {en: "David Hume", fa: "دیوید هیوم"}
+    also: []
+    year: 1739
+    born: {year: 1711, about: false, place: {en: "Edinburgh, Scotland", fa: "ادینبرو، اسکاتلند"}, note: null}
+    died: {year: 1776, about: false, place: null, note: null}
+    places:
+      - {en: "Edinburgh", fa: "ادینبرو"}
+    added:
+      en: "He showed that seeing something happen many times does not prove it will happen next time."
+      fa: "نشان داد که بارها دیدنِ یک رخداد ثابت نمی‌کند بار دیگر هم رخ دهد."
+    contributions:
+      - year: 1739
+        about: false
+        work: {en: "A Treatise of Human Nature: the problem of induction", fa: "«رساله‌ای دربارهٔ طبیعت آدمی»: مسئلهٔ استقرا"}
+        text:
+          en: "He asked on what grounds we believe things we have not observed. Any proof that the future will be like the past already assumes that it will. He gave a shorter version in 1748. Philosophers still argue about the answer."
+          fa: "پرسید بر چه پایه‌ای به چیزهایی که ندیده‌ایم باور داریم. هر برهانی برای اینکه آینده مانند گذشته خواهد بود از پیش همین را فرض می‌گیرد. در ۱۷۴۸ روایت کوتاه‌تری داد. فیلسوفان هنوز دربارهٔ پاسخ بحث می‌کنند."
+        wiki: [epistemology, philosophy-of-science]
+        step: hume
+        src: [sep-induction, sep-method, sep-hume]
+    sources: [sep-hume, sep-induction, sep-method]
+    not_known:
+      - {en: "Where he died: not in the part of the source read.", fa: "جای درگذشت: در بخشِ خوانده‌شدهٔ منبع نیست."}
+    living: false
+    portrait: null
+
+  - id: whewell
+    name: {en: "William Whewell", fa: "ویلیام هیوئل"}
+    also: []
+    year: 1833
+    born: {year: 1794, about: false, place: {en: "Lancaster, England", fa: "لنکستر، انگلستان"}, note: null}
+    died: {year: 1866, about: false, place: {en: "Cambridge, England", fa: "کمبریج، انگلستان"}, note: null}
+    places:
+      - {en: "Cambridge", fa: "کمبریج"}
+    added:
+      en: "He invented the word \"scientist\", and said a good theory must pass tests, such as foretelling things nobody has seen yet."
+      fa: "واژهٔ «scientist» (دانشمند) را ساخت و گفت نظریهٔ خوب باید از آزمون‌ها بگذرد، مانند پیش‌گوییِ چیزهایی که هنوز کسی ندیده است."
+    contributions:
+      - year: 1833
+        about: false
+        work: {en: "The word \"scientist\"", fa: "واژهٔ «scientist»"}
+        text:
+          en: "He made the word in answer to a challenge from the poet Coleridge. Before that, English had only \"natural philosopher\" and \"man of science\". He also made the words \"anode\", \"cathode\" and \"ion\" for Faraday."
+          fa: "این واژه را در پاسخ به چالش کولریجِ شاعر ساخت. پیش از آن انگلیسی تنها «فیلسوف طبیعی» و «مرد علم» را داشت. واژه‌های «آند»، «کاتد» و «یون» را هم برای فارادی ساخت."
+        wiki: [science]
+        step: whewell
+        src: [sep-whewell, mt-whewell]
+      - year: 1858
+        about: false
+        work: {en: "Tests of a theory", fa: "آزمون‌های یک نظریه"}
+        text:
+          en: "He wrote that a theory must pass tests before we accept it: it should foretell things not yet observed, and explain cases of a different kind from those it was made for. He argued with John Stuart Mill about how discovery works."
+          fa: "نوشت نظریه پیش از پذیرفته شدن باید از آزمون‌ها بگذرد: باید چیزهایی را که هنوز دیده نشده پیش‌گویی کند و موردهایی از گونه‌ای دیگر، جز آنچه برایش ساخته شده، را توضیح دهد. با جان استوارت میل دربارهٔ چگونگیِ کشف بحث کرد."
+        wiki: [philosophy-of-science, hypothesis, theory]
+        step: whewell
+        src: [sep-whewell, sep-method]
+    sources: [sep-whewell, mt-whewell, sep-method]
+    not_known: []
+    living: false
+    portrait: null
+
+  - id: semmelweis
+    name: {en: "Ignaz Semmelweis", fa: "ایگناتس زملوایس"}
+    also: []
+    year: 1847
+    born: {year: 1818, about: false, place: {en: "Tabán (now part of Budapest), Hungary", fa: "تابان (امروز بخشی از بوداپست)، مجارستان"}, note: null}
+    died: {year: 1865, about: false, place: null, note: null}
+    places:
+      - {en: "Vienna", fa: "وین"}
+      - {en: "Pest (today part of Budapest)", fa: "پِشت (امروز بخشی از بوداپست)"}
+    added:
+      en: "A doctor who showed with numbers that handwashing saved mothers' lives, and was not believed for years."
+      fa: "پزشکی که با عدد نشان داد شستن دست‌ها جان مادران را نجات می‌دهد، و سال‌ها باورش نکردند."
+    contributions:
+      - year: 1847
+        about: false
+        work: {en: "Handwashing in the Vienna General Hospital", fa: "شستن دست‌ها در بیمارستان عمومی وین"}
+        text:
+          en: "In the doctors' clinic about 11 of every 100 women died of childbed fever. After everyone washed their hands in a chlorine solution, from May 1847, it was 2 of every 100. In 1849 he was dismissed. A check of his numbers in 2022 found the main result held."
+          fa: "در بخش پزشکان از هر ۱۰۰ زن حدود ۱۱ نفر از تب زایمان می‌مردند. پس از آنکه، از مه ۱۸۴۷، همه دست‌هایشان را در محلول کلر شستند، این عدد به ۲ در هر ۱۰۰ رسید. در ۱۸۴۹ برکنار شد. بازبینی عددهای او در ۲۰۲۲ نشان داد نتیجهٔ اصلی درست بوده است."
+        wiki: [medicine, public-health, evidence]
+        step: semmelweis
+        src: [shi-semmelweis, stang-2022]
+      - year: 1861
+        about: false
+        work: {en: "The Etiology, Concept and Prophylaxis of Childbed Fever", fa: "«سبب‌شناسی، مفهوم و پیشگیری تب زایمان»"}
+        text:
+          en: "He published his own account only fourteen years later, in Pest. He answered critics harshly, which made checking harder. His findings were accepted only after his death."
+          fa: "گزارش خود را تازه چهارده سال بعد، در پِشت، منتشر کرد. به منتقدان تند پاسخ داد و این کار وارسی را دشوارتر کرد. یافته‌هایش تنها پس از مرگش پذیرفته شد."
+        wiki: [medicine, science-communication]
+        step: semmelweis
+        src: [shi-semmelweis]
+    sources: [shi-semmelweis, stang-2022]
+    not_known: []
+    living: false
+    portrait: null
+
+  - id: einstein
+    name: {en: "Albert Einstein", fa: "آلبرت اینشتین"}
+    also: []
+    year: 1905
+    born: {year: 1879, about: false, place: {en: "Ulm, Germany", fa: "اولم، آلمان"}, note: null}
+    died: {year: 1955, about: false, place: {en: "Princeton, New Jersey, USA", fa: "پرینستون در نیوجرسی، آمریکا"}, note: null}
+    places:
+      - {en: "Zürich", fa: "زوریخ"}
+      - {en: "Berlin", fa: "برلین"}
+      - {en: "Princeton", fa: "پرینستون"}
+    added:
+      en: "He changed our picture of light, time, space and gravity, and his theory made a risky prediction that was then tested."
+      fa: "تصویر ما از نور، زمان، فضا و گرانش را دگرگون کرد، و نظریه‌اش پیش‌بینیِ پرخطری داشت که سپس آزموده شد."
+    contributions:
+      - year: 1905
+        about: false
+        work: {en: "Light comes in packets (the photoelectric effect)", fa: "نور بسته‌بسته می‌آید (اثر فوتوالکتریک)"}
+        text:
+          en: "He explained that light is made of quanta: packets with fixed energy. For this he received the Nobel Prize in Physics for 1921, not for relativity."
+          fa: "توضیح داد که نور از کوانتوم‌ها ساخته شده است: بسته‌هایی با انرژی معین. جایزهٔ نوبل فیزیکِ ۱۹۲۱ را برای همین گرفت، نه برای نسبیت."
+        wiki: [physics, quantum-mechanics]
+        step: null
+        src: [nobel-einstein, mt-einstein]
+      - year: 1905
+        about: false
+        work: {en: "The special theory of relativity", fa: "نظریهٔ نسبیت خاص"}
+        text:
+          en: "The laws of physics are the same for everyone moving steadily, and the speed of light is the same for all of them. Later that year he showed that mass and energy are equivalent. MacTutor notes he was not the first to propose every part: he joined the parts into one theory."
+          fa: "قانون‌های فیزیک برای همهٔ کسانی که یکنواخت حرکت می‌کنند یکی است و سرعت نور برای همه یکسان است. کمی بعد در همان سال نشان داد جرم و انرژی هم‌ارزند. مک‌توتور یادآور می‌شود او نخستین پیشنهاددهندهٔ همهٔ اجزا نبود: اجزا را در یک نظریه به هم پیوست."
+        wiki: [physics, theory]
+        step: null
+        src: [mt-einstein]
+      - year: 1915
+        about: false
+        work: {en: "The general theory of relativity", fa: "نظریهٔ نسبیت عام"}
+        text:
+          en: "A new theory of gravity. It made predictions that could have failed. In 1919 British expeditions watching an eclipse of the Sun confirmed them. Karl Popper later used Einstein as his example of a theory that takes a risk."
+          fa: "نظریه‌ای تازه دربارهٔ گرانش. پیش‌بینی‌هایی داشت که می‌توانست نادرست از آب درآید. در ۱۹۱۹ گروه‌های بریتانیایی که خورشیدگرفتگی را رصد می‌کردند آن‌ها را تأیید کردند. کارل پوپر بعدها اینشتین را نمونهٔ نظریه‌ای آورد که خطر می‌کند."
+        wiki: [physics, theory, hypothesis]
+        step: popper
+        src: [mt-einstein, sep-popper]
+    sources: [nobel-einstein, mt-einstein, sep-popper]
+    not_known: []
+    living: false
+    portrait: null
+
+  - id: popper
+    name: {en: "Karl Popper", fa: "کارل پوپر"}
+    also: []
+    year: 1935
+    born: {year: 1902, about: false, place: {en: "Vienna, Austria", fa: "وین، اتریش"}, note: null}
+    died: {year: 1994, about: false, place: null, note: null}
+    places:
+      - {en: "Vienna", fa: "وین"}
+      - {en: "New Zealand", fa: "نیوزیلند"}
+      - {en: "London", fa: "لندن"}
+    added:
+      en: "A claim is scientific only if some possible observation could show it to be false."
+      fa: "یک ادعا تنها وقتی علمی است که مشاهده‌ای ممکن بتواند نادرستیِ آن را نشان دهد."
+    contributions:
+      - year: 1935
+        about: false
+        work: {en: "The Logic of Scientific Discovery (in German; in English 1959)", fa: "«منطق اکتشاف علمی» (به آلمانی؛ به انگلیسی ۱۹۵۹)"}
+        text:
+          en: "No number of cases can prove a general law, but one true counter-case can show it is false. So a good theory makes risky predictions and survives the tests. It is then supported, but never proved."
+          fa: "هیچ شماری از نمونه‌ها نمی‌تواند قانونی کلی را ثابت کند، اما یک نمونهٔ خلافِ راستین می‌تواند نادرستی آن را نشان دهد. پس نظریهٔ خوب پیش‌بینی‌های پرخطر می‌کند و از آزمون‌ها جان به در می‌برد. آنگاه پشتیبانی می‌شود، اما هرگز ثابت نمی‌شود."
+        wiki: [philosophy-of-science, hypothesis]
+        step: popper
+        src: [sep-popper]
+      - year: 1945
+        about: false
+        work: {en: "The Open Society and Its Enemies", fa: "«جامعهٔ باز و دشمنان آن»"}
+        text:
+          en: "A book against totalitarian rule. He published it in 1945, after teaching in New Zealand through the Second World War. In 1946 he moved to the London School of Economics."
+          fa: "کتابی بر ضد حکومت تمامیت‌خواه. آن را در ۱۹۴۵ منتشر کرد، پس از آنکه سال‌های جنگ جهانی دوم را در نیوزیلند درس داده بود. در ۱۹۴۶ به مدرسهٔ اقتصاد لندن رفت."
+        wiki: [democracy, authoritarianism]
+        step: null
+        src: [sep-popper]
+    sources: [sep-popper]
+    not_known:
+      - {en: "Whether the German book was in the shops late in 1934: not confirmed. The source dates it 1935.", fa: "اینکه کتاب آلمانی در پایان ۱۹۳۴ به بازار آمده بود: تأیید نشد. منبع تاریخ آن را ۱۹۳۵ می‌دهد."}
+    living: false
+    portrait: null
+
+  - id: merton
+    name: {en: "Robert K. Merton", fa: "رابرت کی. مرتون"}
+    also: []
+    year: 1942
+    born: {year: 1910, about: false, place: null, note: null}
+    died: {year: 2003, about: false, place: null, note: null}
+    places:
+      - {en: "Columbia University, New York", fa: "دانشگاه کلمبیا، نیویورک"}
+    added:
+      en: "He described science as a community with shared rules, and the first rule of open science is one of them: findings belong to everyone."
+      fa: "علم را جامعه‌ای با قاعده‌های مشترک وصف کرد، و نخستین قاعدهٔ علم باز یکی از آن‌هاست: یافته‌ها از آنِ همه است."
+    contributions:
+      - year: 1942
+        about: false
+        work: {en: "The four norms of science", fa: "چهار هنجار علم"}
+        text:
+          en: "A claim is judged the same whoever makes it. Findings are the common property of the community. The work is done for science, not for personal gain. Every claim is examined before it is accepted. These are ideals, and real science often falls short of them."
+          fa: "ادعا را هر که بگوید یکسان می‌سنجند. یافته‌ها دارایی مشترک جامعهٔ علمی است. کار برای علم انجام می‌شود، نه برای سود شخصی. هر ادعا پیش از پذیرش وارسی می‌شود. این‌ها آرمان‌اند و علمِ واقعی بارها به آن‌ها نمی‌رسد."
+        wiki: [open-science, sociology, research-ethics]
+        step: merton
+        src: [bitss-merton]
+      - year: 1948
+        about: true
+        work: {en: "Founding the sociology of science", fa: "بنیاد نهادن جامعه‌شناسی علم"}
+        text:
+          en: "He received the United States National Medal of Science \"for founding the sociology of science\". He also gave us the term \"self-fulfilling prophecy\"."
+          fa: "نشان ملی علم ایالات متحده را «برای بنیاد نهادن جامعه‌شناسی علم» گرفت. اصطلاح «پیش‌گوییِ خودکامبخش» هم از اوست."
+        wiki: [sociology, social-sciences]
+        step: null
+        src: [nstmf-merton]
+    sources: [bitss-merton, nstmf-merton, upenn-merton]
+    not_known:
+      - {en: "The year he coined \"self-fulfilling prophecy\" and the year of the medal: not on the pages read; 1948 only places this in his working life. His places of birth and death. Columbia's own pages refused the automated fetch.", fa: "سال ساختن اصطلاح «پیش‌گویی خودکامبخش» و سال نشان: در صفحه‌های خوانده‌شده نیست؛ ۱۹۴۸ فقط جای آن را در دوران کاری او نشان می‌دهد. زادگاه و جای درگذشت. صفحه‌های خودِ دانشگاه کلمبیا به خواندنِ خودکار پاسخ ندادند."}
+    living: false
+    portrait: null
+
+  - id: kuhn
+    name: {en: "Thomas Kuhn", fa: "تامس کوهن"}
+    also: []
+    year: 1962
+    born: {year: 1922, about: false, place: null, note: null}
+    died: {year: 1996, about: false, place: null, note: null}
+    places:
+      - {en: "Harvard University", fa: "دانشگاه هاروارد"}
+      - {en: "Massachusetts Institute of Technology (MIT)", fa: "مؤسسهٔ فناوری ماساچوست (ام‌آی‌تی)"}
+    added:
+      en: "Scientists work inside a shared picture of their field, and sometimes a whole community changes that picture."
+      fa: "دانشمندان درون تصویری مشترک از رشتهٔ خود کار می‌کنند، و گاهی یک جامعهٔ علمیِ کامل آن تصویر را عوض می‌کند."
+    contributions:
+      - year: 1962
+        about: false
+        work: {en: "The Structure of Scientific Revolutions", fa: "«ساختار انقلاب‌های علمی»"}
+        text:
+          en: "He called the shared picture a paradigm. Most of the time scientists solve puzzles inside it. When too many results do not fit, trust breaks, and a rival picture may take its place. He was trained as a physicist: his doctorate, in 1949, was in physics."
+          fa: "آن تصویر مشترک را «پارادایم» نامید. دانشمندان بیشترِ وقت‌ها درون آن معما حل می‌کنند. وقتی نتیجه‌های ناسازگار بسیار شود، اعتماد می‌شکند و تصویری رقیب می‌تواند جای آن را بگیرد. او فیزیک خوانده بود: دکترایش در ۱۹۴۹ در فیزیک بود."
+        wiki: [philosophy-of-science, theory]
+        step: kuhn
+        src: [sep-kuhn]
+    sources: [sep-kuhn]
+    not_known:
+      - {en: "Places of birth and death: not in the part of the source read.", fa: "زادگاه و جای درگذشت: در بخشِ خوانده‌شدهٔ منبع نیست."}
+    living: false
+    portrait: null
+
+  - id: paul-ginsparg
+    name: {en: "Paul Ginsparg", fa: "پل گینسپارگ"}
+    also: []
+    year: 1991
+    born: {year: null, about: false, place: null, note: null}
+    died: null
+    places:
+      - {en: "Los Alamos National Laboratory, USA", fa: "آزمایشگاه ملی لوس آلاموس، آمریکا"}
+      - {en: "Cornell University, USA", fa: "دانشگاه کورنل، آمریکا"}
+    added:
+      en: "A physicist who started arXiv, where researchers share their papers free for anyone to read."
+      fa: "فیزیک‌دانی که آرکایو (arXiv) را راه انداخت؛ جایی که پژوهشگران مقاله‌هایشان را رایگان برای همه می‌گذارند."
+    contributions:
+      - year: 1991
+        about: false
+        work: {en: "arXiv", fa: "آرکایو (arXiv)"}
+        text:
+          en: "arXiv says it was founded by Paul Ginsparg in 1991. He was then on the staff of Los Alamos National Laboratory. The MacArthur Foundation says he wrote the software in his spare time and ran it on surplus equipment. All papers are free to read over the internet, also for people with no good research library."
+          fa: "آرکایو می‌گوید پل گینسپارگ آن را در ۱۹۹۱ بنیاد نهاد. او آن زمان کارمند آزمایشگاه ملی لوس آلاموس بود. بنیاد مک‌آرتور می‌گوید نرم‌افزار را در وقت آزادش نوشت و روی دستگاه‌های مازاد راه انداخت. همهٔ مقاله‌ها از راه اینترنت رایگان خوانده می‌شود، حتی برای کسانی که کتابخانهٔ پژوهشیِ خوبی ندارند."
+        wiki: [open-access, open-science, physics]
+        step: null
+        src: [arxiv-about, cornell-ginsparg, macarthur-ginsparg]
+    sources: [arxiv-about, cornell-ginsparg, macarthur-ginsparg]
+    not_known: []
+    living: true
+    portrait: null
+
+  - id: brian-nosek
+    name: {en: "Brian Nosek", fa: "برایان نوسک"}
+    also: []
+    year: 2013
+    born: {year: null, about: false, place: null, note: null}
+    died: null
+    places:
+      - {en: "University of Virginia, USA", fa: "دانشگاه ویرجینیا، آمریکا"}
+    added:
+      en: "A psychologist who co-founded the Center for Open Science, which builds tools and rules to make research open and checkable."
+      fa: "روان‌شناسی که از بنیان‌گذاران «مرکز علم باز» است؛ مرکزی که ابزار و قاعده می‌سازد تا پژوهش باز و وارسی‌پذیر شود."
+    contributions:
+      - year: 2013
+        about: false
+        work: {en: "The Center for Open Science", fa: "مرکز علم باز (Center for Open Science)"}
+        text:
+          en: "The Center was founded in 2013 to start and spread open research practices. Its own page names Nosek as a co-founder and its Executive Director. Its aim, in its words: rigor, transparency, integrity and reproducibility across research fields."
+          fa: "این مرکز در ۲۰۱۳ بنیاد نهاده شد تا شیوه‌های پژوهش باز را آغاز کند و بگستراند. صفحهٔ خودِ مرکز نوسک را از بنیان‌گذاران و مدیر اجرایی آن می‌نامد. هدف آن، به گفتهٔ خودش: دقت، شفافیت، درستی و تکرارپذیری در همهٔ رشته‌های پژوهش."
+        wiki: [open-science, replication, preregistration]
+        step: replication
+        src: [cos-nosek, cos-about, uva-nosek]
+    sources: [cos-nosek, cos-about, uva-nosek]
+    not_known:
+      - {en: "His part in the 2015 study that repeated 100 psychology studies (the last step of the timeline): the pages read today do not describe it, so it is not stated here.", fa: "نقش او در پژوهش ۲۰۱۵ که ۱۰۰ مطالعهٔ روان‌شناسی را تکرار کرد (گام پایانی خط زمان): صفحه‌های خوانده‌شدهٔ امروز آن را وصف نمی‌کنند، پس اینجا گفته نشده است."}
+    living: true
+    portrait: null
+
+# Asked for or expected, and not added, with the reason.
+not_added:
+  - what: "A person for the Budapest Open Access Initiative (14 February 2002)"
+    why: "The declaration (https://www.budapestopenaccessinitiative.org/read/, read 2026-12-16) is signed by sixteen named participants of a meeting, with first funding from the Open Society Institute. No one person is credited, so it is a moment for a timeline, not a profile."
+  - what: "Edward Bernays (named by the author for I-053 on 2026-12-16)"
+    why: "Not in this task's list. He has a wiki page (site/wiki/wiki-edward-bernays.md) and an event in site/timelines/propaganda.yml; a profile can be made from the sources of that page."
+  - what: "Portraits"
+    why: "None used. A picture needs a verified public-domain source and a person's check."
+  - what: "Hijri or Solar Hijri years beside the Gregorian ones"
+    why: "A wrong conversion is worse than none; a person decides (ticket H6 of the history design)."

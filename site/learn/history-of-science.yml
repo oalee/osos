@@ -14,7 +14,8 @@
 #     unless the source makes them, and then the source is named in the text.
 #   - `year` sorts the steps (negative = BCE). `when` is what the reader sees.
 #   - `place` may be null: the sources read did not give one.
-#   - `wiki` lists topic pages in site/wiki/ (without "wiki-"). `person: null` means no profile page exists yet.
+#   - `wiki` lists topic pages in site/wiki/ (without "wiki-"). `person` is the id of a profile in site/people-of-science.yml
+#     (null: the step is not one person). `people_also` lists other profiles named inside the step.
 #   - Farsi: AI draft (claude-fable-5-2, 2026-12-16), not checked by a native speaker. Quotes in Farsi are translated
 #     from the English translation, not from the Arabic, Latin or German original, and the page must say so (`quote.fa_note`).
 page: what-is-science
@@ -102,7 +103,7 @@ steps:
     era: antiquity
     year: -350
     kind: person
-    person: null
+    person: aristotle
     who: {en: "Aristotle", fa: "ارسطو"}
     when: {en: "384 to 322 BCE", fa: "۳۸۴ تا ۳۲۲ پیش از میلاد"}
     place: {en: "Born in Stagira, northern Greece", fa: "زادهٔ استاگیرا در شمال یونان"}
@@ -122,7 +123,7 @@ steps:
     era: doubt
     year: 900
     kind: person
-    person: null
+    person: al-razi
     who: {en: "Abu Bakr al-Razi (Rhazes)", fa: "محمد بن زکریای رازی"}
     when: {en: "865 to 925", fa: "۸۶۵ تا ۹۲۵ میلادی"}
     place: {en: "Rayy, near today's Tehran, and Baghdad", fa: "ری، نزدیک تهران امروز، و بغداد"}
@@ -141,7 +142,7 @@ steps:
     era: doubt
     year: 1020
     kind: person
-    person: null
+    person: ibn-al-haytham
     who: {en: "Ibn al-Haytham (Alhazen)", fa: "ابن هیثم"}
     when: {en: "About 965 to about 1040", fa: "حدود ۹۶۵ تا حدود ۱۰۴۰ میلادی"}
     place: {en: "Basra (today Iraq), then Cairo", fa: "بصره (عراق امروز)، سپس قاهره"}
@@ -166,7 +167,8 @@ steps:
     era: doubt
     year: 1030
     kind: person
-    person: null
+    person: al-biruni
+    people_also: [ibn-sina]
     who: {en: "Al-Biruni", fa: "ابوریحان بیرونی"}
     when: {en: "973 to 1048", fa: "۹۷۳ تا ۱۰۴۸ میلادی"}
     place: {en: "Kath in Khwarazm (today Uzbekistan), then Ghazna (today Ghazni, Afghanistan)", fa: "کاث در خوارزم (ازبکستان امروز)، سپس غزنه (غزنی در افغانستان امروز)"}
@@ -186,7 +188,8 @@ steps:
     era: doubt
     year: 1267
     kind: person
-    person: null
+    person: roger-bacon
+    people_also: [robert-grosseteste]
     who: {en: "Roger Bacon", fa: "راجر بیکن"}
     when: {en: "About 1220 to 1292", fa: "حدود ۱۲۲۰ تا ۱۲۹۲ میلادی"}
     place: {en: "Western Europe", fa: "اروپای غربی"}
@@ -206,7 +209,7 @@ steps:
     era: method
     year: 1620
     kind: person
-    person: null
+    person: francis-bacon
     who: {en: "Francis Bacon", fa: "فرانسیس بیکن"}
     when: {en: "1620: Novum Organum", fa: "۱۶۲۰: «ارغنون نو»"}
     place: {en: "England", fa: "انگلستان"}
@@ -226,7 +229,7 @@ steps:
     era: method
     year: 1610
     kind: person
-    person: null
+    person: galileo
     who: {en: "Galileo Galilei", fa: "گالیلئو گالیله"}
     when: {en: "1610: the telescope book", fa: "۱۶۱۰: کتاب تلسکوپ"}
     place: {en: "Pisa and Florence, Italy", fa: "پیزا و فلورانس، ایتالیا"}
@@ -246,6 +249,7 @@ steps:
     year: 1660
     kind: institution
     person: null
+    people_also: [henry-oldenburg]
     who: {en: "The Royal Society and its journal", fa: "انجمن سلطنتی و نشریهٔ آن"}
     when: {en: "1660 and 1665", fa: "۱۶۶۰ و ۱۶۶۵"}
     place: {en: "London", fa: "لندن"}
@@ -265,7 +269,7 @@ steps:
     era: method
     year: 1687
     kind: person
-    person: null
+    person: newton
     who: {en: "Isaac Newton", fa: "آیزاک نیوتن"}
     when: {en: "1687: Principia", fa: "۱۶۸۷: «اصول»"}
     place: {en: "Cambridge, England", fa: "کمبریج، انگلستان"}
@@ -290,7 +294,7 @@ steps:
     era: limits
     year: 1739
     kind: person
-    person: null
+    person: hume
     who: {en: "David Hume", fa: "دیوید هیوم"}
     when: {en: "1739: A Treatise of Human Nature", fa: "۱۷۳۹: «رساله‌ای دربارهٔ طبیعت آدمی»"}
     place: null
@@ -310,7 +314,7 @@ steps:
     era: limits
     year: 1833
     kind: person
-    person: null
+    person: whewell
     who: {en: "William Whewell", fa: "ویلیام هیوئل"}
     when: {en: "1833", fa: "۱۸۳۳"}
     place: null
@@ -330,7 +334,7 @@ steps:
     era: limits
     year: 1847
     kind: case
-    person: null
+    person: semmelweis
     who: {en: "Ignaz Semmelweis", fa: "ایگناتس زملوایس"}
     when: {en: "1847", fa: "۱۸۴۷"}
     place: {en: "Vienna", fa: "وین"}
@@ -350,7 +354,8 @@ steps:
     era: self
     year: 1935
     kind: person
-    person: null
+    person: popper
+    people_also: [einstein]
     who: {en: "Karl Popper", fa: "کارل پوپر"}
     when: {en: "1935: The Logic of Scientific Discovery (in German)", fa: "۱۹۳۵: «منطق اکتشاف علمی» (به آلمانی)"}
     place: {en: "Vienna", fa: "وین"}
@@ -369,7 +374,7 @@ steps:
     era: self
     year: 1942
     kind: person
-    person: null
+    person: merton
     who: {en: "Robert K. Merton", fa: "رابرت کی. مرتون"}
     when: {en: "1942", fa: "۱۹۴۲"}
     place: null
@@ -388,7 +393,7 @@ steps:
     era: self
     year: 1962
     kind: person
-    person: null
+    person: kuhn
     who: {en: "Thomas Kuhn", fa: "تامس کوهن"}
     when: {en: "1962: The Structure of Scientific Revolutions", fa: "۱۹۶۲: «ساختار انقلاب‌های علمی»"}
     place: null
