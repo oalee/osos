@@ -19,8 +19,8 @@ const S = {
 };
 // G3: the kinds of thing a person raises from the text. The word is always shown beside the sign, so colour is never the only signal.
 const TYPES = { comment: { sign: '\u201c', word: 'Comment', one: 'Comments' }, question: { sign: '?', word: 'Question', one: 'Questions' }, error: { sign: '\u00d7', word: 'Error', one: 'Errors' },
-  claim: { sign: '!', word: 'Needs evidence', one: 'Claims' }, idea: { sign: '*', word: 'Idea', one: 'Ideas' }, suggestion: { sign: '~', word: 'Suggestion', one: 'Suggestions' } };
-const RAISE = [['question', 'Ask a question'], ['error', 'Report an error'], ['claim', 'This needs evidence'], ['idea', 'Propose an idea']];
+  claim: { sign: '!', word: 'Needs evidence', one: 'Needs evidence' }, idea: { sign: '*', word: 'Idea', one: 'Ideas' }, suggestion: { sign: '~', word: 'Suggestion', one: 'Suggestions' } };
+const RAISE = [['question', 'Ask a question'], ['error', 'Report an error'], ['claim', 'Needs evidence'], ['idea', 'Propose an idea']];
 const DRAFT_HELP = { comment: 'Comment\u2026  (Enter to send, Esc to cancel)', question: 'Your question\u2026  (Enter to send, Esc to cancel)', error: 'What is wrong?  (Enter to send, Esc to cancel)',
   claim: 'Why does this need evidence?  (Enter to send, Esc to cancel)', idea: 'Your idea\u2026  (Enter to send, Esc to cancel)' };
 const EXTRA_LABEL = { error: 'What it should say', claim: 'What would show it' };
@@ -262,9 +262,9 @@ function draftCard() {
   for (const x of [ta, ex].filter(Boolean)) x.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); go(); } if (e.key === 'Escape') cancelDraft(); });
   const card = el('div', { class: 'card comment draft active type-' + ty },
     el('div', { class: 'thead' }, typeTag({ type: ty })),
-    el('div', { class: 'who' }, avatar(S.me.name, S.me.id), el('b', {}, S.me.name), el('span', { class: 'when' }, 'new ' + (ty === 'claim' ? 'claim' : word))),
+    el('div', { class: 'who' }, avatar(S.me.name, S.me.id), el('b', {}, S.me.name), el('span', { class: 'when' }, ty === 'claim' ? 'new item' : 'new ' + word)),
     el('div', { class: 'quote', dir: 'auto' }, '“' + short(d.quote, 90) + '”'), ta, ex,
-    ty === 'comment' ? '' : el('div', { class: 'notice' }, S.reviewer ? 'Seen by the author and the invited reviewers. Not public.' : 'Kept in the project\'s record. Not public.'),
+    ty === 'comment' ? '' : el('div', { class: 'notice' }, S.sandbox ? 'Practice only: deleted within a day. Not public.' : S.reviewer ? 'Seen by the author and the invited reviewers. Not public.' : 'Kept in the project\'s record. Not public.'),
     el('div', { class: 'row' }, el('button', { class: 'btn small primary', onclick: go }, 'Send'), el('button', { class: 'btn small ghost', onclick: cancelDraft }, 'Cancel')));
   d.el = card; d.ta = ta;
   return card;
@@ -511,7 +511,9 @@ function renderMargin() {
     layoutMargin(margin, wrap, entries);
   } else {
     const list = $('#sheet-list'); list.replaceChildren();
+    entries.sort((a, b) => (b.draft ? 1 : 0) - (a.draft ? 1 : 0));   // the box being written goes first, so the keyboard does not hide it
     entries.forEach((e) => { e.card.style.position = 'static'; list.append(e.card); });
+    if (S.draft && !S.draft.shown) { S.draft.shown = true; list.scrollTop = 0; }
     if (!entries.length) list.append(el('div', { class: 'none' }, S.filter ? 'Nothing of this kind is open.' : 'Nothing open in this document.'));
     $('#sheet').classList.toggle('on', S.sheet);
   }
@@ -593,7 +595,7 @@ function raiseMenu(anchor) {
   document.body.append(menu);
   if (PHONE()) menu.classList.add('sheet');
   else { const r = anchor.getBoundingClientRect(); menu.style.left = Math.max(8, Math.min(window.innerWidth - 220, r.left)) + 'px'; menu.style.top = (r.bottom + 4) + 'px'; }
-  menu.querySelector('button').focus();
+  if (!PHONE()) menu.querySelector('button').focus();   // on a touch screen a first item marked before any touch looks like a choice
   menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeRaise(); } });
   setTimeout(() => document.addEventListener('mousedown', outsideRaise, true), 0);
 }
@@ -1124,8 +1126,8 @@ async function start() {
   if (PHONE()) document.body.classList.add('nofiles');
   setName();
   if (S.me.guest && (S.me.roots || []).length === 1 && S.me.roots[0] === 'Sandbox') {   // practice space: say once, in the page, that it is cleared
-    S.view = 'rich'; S.landAuto = false;
-    $('#revbar').before(el('div', { id: 'sandbox-note', role: 'note' }, 'Practice space: what you write here is deleted within a day and never published.'));
+    S.view = 'rich'; S.landAuto = false; S.sandbox = true;
+    $('#revbar').before(el('div', { id: 'sandbox-note', role: 'note' }, 'Practice space: what you write here, comments and Raise included, is deleted within a day and never published.'));
   }
   if (S.reviewer) { $('#btn-version').hidden = true; $('#btn-history').hidden = true; }
   $('#btn-guest').hidden = S.reviewer || !!S.me.guest;

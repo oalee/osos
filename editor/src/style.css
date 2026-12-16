@@ -379,7 +379,8 @@ span.raw-i:has(.xref) { white-space: normal; }
 #chip-raise { background: var(--panel); color: var(--accent); border: 1px solid var(--accent); }
 #raise-menu { position: fixed; z-index: 60; min-width: 210px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); padding: 4px; display: flex; flex-direction: column; }
 #raise-menu .ritem { display: flex; align-items: center; gap: 8px; text-align: start; border: 0; background: transparent; color: var(--ink); padding: 8px 10px; border-radius: 7px; font: 14px system-ui, sans-serif; cursor: pointer; }
-#raise-menu .ritem:hover, #raise-menu .ritem:focus-visible { background: var(--accent-soft); outline: none; }
+#raise-menu .ritem:focus-visible { background: var(--accent-soft); outline: none; }
+@media (hover: hover) { #raise-menu .ritem:hover { background: var(--accent-soft); } }
 #raise-menu .ritem .sign { width: 1.2em; text-align: center; font-weight: 800; }
 #raise-menu .ritem.t-question .sign { color: var(--t-question); } #raise-menu .ritem.t-error .sign { color: var(--t-error); } #raise-menu .ritem.t-claim .sign { color: var(--t-claim); } #raise-menu .ritem.t-idea .sign { color: var(--t-idea); }
 #raise-menu.sheet { left: 0; right: 0; bottom: 0; top: auto; z-index: 70; border-radius: 16px 16px 0 0; border-bottom: 0; padding: 8px 8px 14px; }

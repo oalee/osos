@@ -1,0 +1,8 @@
+[Unit]
+Description=OSOS editor sandbox reset (delete guest files, comments, history; restore the sample)
+# Not installed by any script. To install: copy this file and osos-sandbox-reset.timer to ~/.config/systemd/user/, then:
+#   systemctl --user daemon-reload && systemctl --user enable --now osos-sandbox-reset.timer
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /home/al/claude/osos/editor/sandbox.py reset

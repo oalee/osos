@@ -34,7 +34,7 @@ const raise = async (p, word, label, text, extra) => {
   check('Escape closes the menu', !(await r.$('#raise-menu')));
   // typed margin signs
   await raise(r, 'alpha', 'Ask a question', 'Is alpha counted per week or in all?');
-  await raise(r, 'beta', 'This needs evidence', 'Where does this come from?', 'A table of beta by week.');
+  await raise(r, 'beta', 'Needs evidence', 'Where does this come from?', 'A table of beta by week.');
   await raise(r, 'gamma', 'Report an error', 'Gamma should be delta.', 'delta');
   await raise(r, 'Third', 'Propose an idea', 'Split this paragraph in two.');
   await select(r, 'First'); await r.click('#chip'); await r.waitForFunction(() => document.activeElement.classList.contains('draft-in')); await r.keyboard.type('A plain comment.'); await r.keyboard.press('Enter'); await sleep(2200);
@@ -47,7 +47,7 @@ const raise = async (p, word, label, text, extra) => {
   console.log('EXTRA', JSON.stringify(extra)); check('the second line shows on error and claim', extra.some((t) => /What would show it: A table/.test(t)) && extra.some((t) => /What it should say: delta/.test(t)));
   // filters
   const chips = await a.$$eval('#typebar .fchip', (x) => x.map((i) => i.textContent));
-  console.log('CHIPS', JSON.stringify(chips)); check('filter chips with counts', chips[0] === 'All 5' && chips.includes('Questions 1') && chips.includes('Errors 1') && chips.includes('Claims 1'));
+  console.log('CHIPS', JSON.stringify(chips)); check('filter chips with counts', chips[0] === 'All 5' && chips.includes('Questions 1') && chips.includes('Errors 1') && chips.includes('Needs evidence 1'));
   await a.click('#typebar .fchip[data-filter="claim"]'); await sleep(500);
   check('the claim filter shows one card', (await a.$$eval('#rich-margin .card:not(.check)', (x) => x.length)) === 1);
   await a.screenshot({ path: SH + '/03-filter-claims-1366.png' });
@@ -79,7 +79,7 @@ const raise = async (p, word, label, text, extra) => {
   await p.screenshot({ path: SH + '/05-phone-strip-375.png' });
   await p.locator('#toolbar .tb.raise').click(); await p.waitForSelector('#raise-menu.sheet'); await sleep(300);
   await p.screenshot({ path: SH + '/06-phone-raise-375.png' });
-  await p.click('#raise-menu >> text=This needs evidence'); await p.waitForSelector('#sheet.on .draft-in'); await sleep(500);
+  await p.click('#raise-menu >> text=Needs evidence'); await p.waitForSelector('#sheet.on .draft-in'); await sleep(500);
   await p.screenshot({ path: SH + '/07-phone-claim-box-375.png' });
   await p.fill('#sheet .draft-in', 'Phone claim: source?'); await p.fill('#sheet .draft-extra', 'The link.'); await p.keyboard.press('Enter'); await sleep(2500);
   await p.evaluate(() => { document.querySelector('#btn-more'); }); await p.screenshot({ path: SH + '/08-phone-after-375.png' });

@@ -10,7 +10,7 @@ it is ever published. Guests expire after `hours` (default 24); the sandbox is r
     python3 editor/sandbox.py cleanup    only remove expired guests (their pseudonyms too)
     python3 editor/sandbox.py status     live guests, cap
 
-Run `reset` once a day (no timer exists for the editor; add one only if the author asks). Cleanup of expired guests also
+Run `reset` once a day (deploy/osos-sandbox-reset.timer, for the author to install). Cleanup of expired guests also
 happens whenever a new guest is made. The cap on live guests and the per-minute limit on new guests are kept in memory;
 no address is stored or logged. Changing config: {"sandbox": {"root": "Sandbox", "max_guests": 50, "hours": 24, "per_minute": 6}}.
 """
@@ -32,7 +32,8 @@ This is a practice document. Everything you write here is deleted within a day a
 2. **Comment.** Select a few words of the next paragraph, click Comment, type a note and press Enter. Then reply to your own note.
 3. **Suggest.** Switch from Editing to Suggesting (Rich text view, top right of the writing area) and change a word in the next paragraph. Your change is recorded, not applied.
 4. **Accept.** Open the list of comments and suggestions and accept or decline your suggestion. Accepting changes the text.
-5. **History.** Click History to see every save, who made it, and what changed. You can put an older version back.
+5. **Raise.** Select a few words, click Raise and choose "Ask a question", "Report an error", "Needs evidence" or "Propose an idea". Nothing you raise here goes to anyone.
+6. **History.** Click History to see every save, who made it, and what changed. You can put an older version back.
 
 ## A paragraph to practise on
 
