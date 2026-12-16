@@ -418,8 +418,8 @@ person_line:
 # label under the word (8 letters at most; `note_fa` on the Farsi pages). A platform with no page that answers is not put here.
 # Git is named "Git" (the author's word), not "Code" as the design had it.
 doors:
-  - {id: education, label: Education, label_fa: "آموزش", target: "/en/learn/", match: ["/en/learn/", "/en/what-is-science/", "/en/what-is-open-science/", "/en/what-is-open-source/", "/en/wiki/", "/en/wiki-", "/en/open-source-open-science/", "/en/video/"]}
-  - {id: knowledge, label: Knowledge, label_fa: "دانش", target: "/explore/#/knowledge", match: ["/explore/#/knowledge", "/explore/#/v/knowledge", "/explore/#/r/topic/", "/explore/#/r/research/"]}
+  - {id: education, label: Education, label_fa: "آموزش", target: "/en/learn/", match: ["/en/learn/", "/en/what-is-science/", "/en/what-is-open-science/", "/en/what-is-open-source/", "/en/open-source-open-science/", "/en/video/"]}
+  - {id: knowledge, label: Knowledge, label_fa: "دانش", target: "/explore/#/knowledge", match: ["/explore/#/knowledge", "/en/wiki/", "/en/wiki-", "/explore/#/v/knowledge", "/explore/#/r/topic/", "/explore/#/r/research/"]}
   - {id: ideas, label: Ideas, label_fa: "ایده‌ها", target: "/explore/#/ideas", match: ["/explore/#/ideas", "/explore/#/views"]}
   - {id: problems, label: Problems, label_fa: "مسئله‌ها", target: "/en/problems/", match: ["/en/problems/"]}
   - {id: projects, label: Projects, label_fa: "پروژه‌ها", target: "/en/projects/", match: ["/en/projects/", "/en/case/", "/explore/#/osos", "/explore/#/status"]}

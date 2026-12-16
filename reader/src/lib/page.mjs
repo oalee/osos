@@ -45,6 +45,8 @@ export function buildPage(lang, slug) {
   let foot = [];
   const lastHr = blocks.map((b) => b.type).lastIndexOf('thematicBreak');
   if (lastHr >= 0 && blocks.length - lastHr <= 3 && blocks.slice(lastHr + 1).every((b) => b.type === 'paragraph')) { foot = blocks.slice(lastHr + 1); blocks = blocks.slice(0, lastHr); }
+  // K2: the AI note of a wiki page names a record id (osos/Q-011); the status line and the footer already say it is an AI draft
+  blocks = blocks.filter((b) => !(b.type === 'paragraph' && b.children?.[0]?.type === 'emphasis' && /osos\/Q-\d+/.test(textOf(b))));
   const ctx = { lang, cited: new Set(), footRefs: new Set(), footDefs: [], origin: SITE0 };
   const R = (nodes) => renderNodes(nodes, ctx);
   const id = slugToId.get(slug);
@@ -55,7 +57,7 @@ export function buildPage(lang, slug) {
   const shortOf = (html) => { const t = html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim(); return `<p>${firstSentences(t, 2)}</p>`; };
   if (it?.kind === 'topic' && secBy('In plain words') && secBy('From Wikipedia')) {
     const plainS = secBy('In plain words'), wp = secBy('From Wikipedia'), deeper = secBy('Go deeper');
-    const isAi = (b) => b.type === 'paragraph' && b.children?.[0]?.type === 'emphasis' && /^AI draft/.test(textOf(b));
+    const isAi = (b) => b.type === 'paragraph' && b.children?.[0]?.type === 'emphasis' && (/^AI draft/.test(textOf(b)) || /osos\/Q-\d+/.test(textOf(b)));   // K2: the note carries a record id (also in Farsi); the page already says "AI draft" in the status line and the footer
     const plainBody = plainS.blocks.filter((b) => !isAi(b));
     const aiNote = plainS.blocks.find(isAi);
     lead = R(head);

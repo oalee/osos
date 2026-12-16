@@ -24,11 +24,15 @@ export const people = readJson('api/people.json', { people: [] }).people;
 const qaJson = readJson('api/qa.json', { questions: [] });
 const faqJson = readJson('api/faq.json', { faqs: [] });
 // K9 fix 4: the problem page (site/problems/<id>.yml, tools/problems.py) that lists a proposal, the strip of a page (api/doors.json), the repo of a proposal (projects/repos.yml)
-const ROOTDIR = path.resolve(DIST, '../../..');
+const ROOTDIR = path.resolve(process.cwd(), '..');   // the repository (the reader runs in reader/)
 const doorsIndex = readJson('api/doors.json', { index: {} }).index || {};
 export const hasStrip = (p) => !!doorsIndex[p];
 const problemPages = new Map();
 try { const d = path.join(ROOTDIR, 'site/problems'); for (const f of fs.readdirSync(d)) if (f.endsWith('.yml')) { const y = yaml.load(fs.readFileSync(path.join(d, f), 'utf8')); for (const p of y?.proposals || []) problemPages.set(p.slug, { id: y.id, title: y.title, cost: p.cost || null }); } } catch {}
+// C1: the problems whose `knowledge:` lists a topic (computed here from site/problems/*.yml, nothing typed on the wiki page)
+const problemList = [];
+try { const d = path.join(ROOTDIR, 'site/problems'); for (const f of fs.readdirSync(d).sort()) if (f.endsWith('.yml')) { const y = yaml.load(fs.readFileSync(path.join(d, f), 'utf8')); if (y?.id) problemList.push({ id: y.id, title: y.title, title_fa: y.title_fa || null, order: y.order ?? 99, knowledge: (y.knowledge || []).map((x) => String((x && x.topic) || x).replace(/^\/?(en\/)?wiki-/, '')) }); } } catch {}
+export const problemsCiting = (tid) => problemList.filter((p) => p.knowledge.includes(tid)).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
 export const problemPageOf = (slug) => problemPages.get(slug) || null;
 let repoKeys = {}; try { repoKeys = yaml.load(fs.readFileSync(path.join(ROOTDIR, 'projects/repos.yml'), 'utf8')) || {}; } catch {}
 export const proposalRepo = (slug) => (repoKeys[slug] ? `/git/osos/${slug}` : null);
@@ -172,9 +176,20 @@ for (const it of items) {
 }
 
 // ---------- derived per-item helpers
-export function groups(it, cap = 10) {
+// K-extra: a Knowledge page lists world knowledge only (docs/DESIGN-2026-12-16-KNOWLEDGE-IDEAS.md section 3). `subject` on a node wins; until the
+// graph carries it, the kinds that are the platform's own plans and records (projects, proposals, ideas, decisions, questions...) count as platform.
+const PLATFORM_KINDS = new Set(['project', 'proposal', 'idea', 'decision', 'question', 'exploration', 'issue', 'way', 'goal']);
+export const isWorld = (o) => (o.subject ? o.subject === 'world' : !PLATFORM_KINDS.has(o.kind));
+export function platformCount(it) {
+  const seen = new Set();
+  for (const l of [...(out.get(it.id) || []), ...(inn.get(it.id) || [])]) { const o = byId.get(l.from === it.id ? l.to : l.from); if (o && !isWorld(o)) seen.add(o.id); }
+  return seen.size;
+}
+// the Farsi name of a topic: the title of Farsi Wikipedia's article on it (data/wiki/<topic>.json), else null
+export const faTitleOf = (o) => { if (o?.kind !== 'topic') return null; const w = wikiLangs(o.id.split('/')[1]); return w?.fa?.title || null; };
+export function groups(it, cap = 10, only = null) {
   const g = new Map();
-  const put = (label, other) => { (g.get(label) || g.set(label, []).get(label)).push(other); };
+  const put = (label, other) => { if (only && !only(other)) return; (g.get(label) || g.set(label, []).get(label)).push(other); };
   for (const l of out.get(it.id) || []) put(OUT[l.type] || l.type, byId.get(l.to));
   for (const l of inn.get(it.id) || []) put(IN[l.type] || l.type, byId.get(l.from));
   return [...g.entries()].sort((a, b) => (GROUP_ORDER.indexOf(a[0]) + 1 || 99) - (GROUP_ORDER.indexOf(b[0]) + 1 || 99))
@@ -232,6 +247,7 @@ export function placeOf(slug, it) {
   if (!slug) return it ? 'explore' : null;
   for (const p of PLACES) if (p.subs.includes(slug)) return p.key;
   if (slug === 'about') return 'start';
+  if (slug.startsWith('wiki-')) return null;   // K1: a wiki topic is Knowledge; no Education sub-row
   if (slug.startsWith('wiki')) return 'start';
   return 'explore'; // projects, proposals, paper chapters
 }

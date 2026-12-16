@@ -64,6 +64,42 @@ def wiki_exists(tid):
     return os.path.exists(os.path.join(ROOT, "site/wiki", "wiki-%s.md" % tid))
 
 
+def education_of(d, lang):
+    """courses and subjects of Education (site/learn/paths.yml, fields.yml; read only) that cover the knowledge topics of problem d.
+    Computed, never typed: a course covers a topic when one of its steps is that topic's wiki page; a subject when its `wiki:` list has it
+    or one of its courses does. Most matches first, then the order of the file. -> (courses, subjects), each a list of (url, title)."""
+    pages = {"wiki-%s" % topic_id(x) for x in d.get("knowledge") or []}
+    try:
+        paths = load(os.path.join(ROOT, "site/learn/paths.yml")).get("paths") or []
+        fields = load(os.path.join(ROOT, "site/learn/fields.yml")).get("fields") or []
+    except (OSError, yaml.YAMLError):
+        return [], []
+    courses, score = [], {}
+    for c in paths:
+        n = len(pages & {s.get("page") for s in c.get("steps") or [] if isinstance(s, dict)})
+        if n:
+            courses.append((n, c))
+            score[c["field"]] = score.get(c["field"], 0) + n
+    for f in fields:
+        score[f["id"]] = score.get(f["id"], 0) + len(pages & set(f.get("wiki") or []))
+    courses.sort(key=lambda x: -x[0])
+    subs = sorted([f for f in fields if score.get(f["id"])], key=lambda f: -score[f["id"]])
+    return ([("/%s/learn/%s/" % (lang, c["id"]), c["title"][lang]) for _, c in courses[:3]],
+            [("/%s/learn/subject/%s/" % (lang, f["id"]), f["title"][lang]) for f in subs[:3]])
+
+
+def ideas_of(d, lang, dist):
+    """the ideas of the same area as problem d, from api/graph-views.json of this build (tools/ideas.py puts each idea in an area). None when the
+    build has no such file (then the page says nothing rather than 'none')."""
+    p = os.path.join(dist or "", "api/graph-views.json")
+    if not dist or not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as f:
+        nodes = json.load(f)["nodes"]
+    mine = [n for n in nodes if n.get("kind") == "idea" and n.get("area") == d.get("area")]
+    return [("/explore/#/r/" + n["id"], (n.get("title_fa") if lang == "fa" and n.get("title_fa") else n["title"]), lang == "fa" and not n.get("title_fa")) for n in mine]
+
+
 def problems():
     out = []
     if os.path.isdir(PDIR):
@@ -598,6 +634,21 @@ def page(d, projs, bugs, rows=(), ds=(), lang="en"):
         kn.append('<li><a href="/%s/wiki-%s/">%s</a></li>' % (lang, e(tid), nm) if wiki_exists(tid) else "<li>%s</li>" % nm)
     if kn:
         o.append('<div class="pknow"><h2 class="sub">%s</h2><p class="muted">%s</p><ul class="pk-list">%s</ul></div>' % (e(s1["knowledge_h"]), e(s1["knowledge_note"]), "".join(kn)))
+    cs, ss = education_of(d, lang)
+    chips = "".join('<li><a href="%s">%s</a></li>' % (e(u), e(t)) for u, t in cs) if cs else ""
+    chips2 = "".join('<li><a href="%s">%s</a></li>' % (e(u), e(t)) for u, t in ss) if ss else ""
+    o.append('<div class="pknow plearn"><h2 class="sub">%s</h2><p class="muted">%s</p>%s</div>' % (e(s1["learn_h"]), e(s1["learn_note"]),
+        ('%s%s' % (('<p class="lbl">%s</p><ul class="pk-list">%s</ul>' % (e(s1["learn_courses"]), chips)) if cs else "",
+                   ('<p class="lbl">%s</p><ul class="pk-list">%s</ul>' % (e(s1["learn_subjects"]), chips2)) if ss else ""))
+        if (cs or ss) else '<p class="muted">%s <a href="/%s/learn/">%s ›</a></p>' % (e(s1["learn_none"]), lang, e(s1["learn_all"]))))
+    ids = ideas_of(d, lang, _DIST[0])
+    if ids is not None:
+        if ids:
+            li = "".join('<li><a href="%s"%s>%s</a></li>' % (e(u), ' lang="en" dir="ltr"' if nt else "", e(t)) for u, t, nt in ids[:5])
+            more = ('<p class="muted"><a href="/explore/#/ideas">%s ›</a></p>' % e(s1["ideas_more"].format(n=len(ids)))) if len(ids) > 5 else ""
+            o.append('<div class="pknow pideas"><h2 class="sub">%s</h2><p class="muted">%s</p><ul class="pk-list">%s</ul>%s</div>' % (e(s1["ideas_h"]), e(s1["ideas_note"]), li, more))
+        else:
+            o.append('<div class="pknow pideas"><h2 class="sub">%s</h2><p class="muted">%s</p></div>' % (e(s1["ideas_h"]), e(s1["ideas_none"])))
     links = []
     if d.get("case"):
         links.append('<a class="doorb" href="/en/case/%s/"><span>%s</span><span class="chev" aria-hidden="true">›</span></a>' % (e(d["case"]), e(s1["study"])))
@@ -652,12 +703,12 @@ def page(d, projs, bugs, rows=(), ds=(), lang="en"):
         o.append('<p>%s</p>' % e(s5["parent_note"]))
     else:
         own = d["owner"]
-        role = own["role"][0].upper() + own["role"][1:] if lang == "en" else W["s5"]["owner_role"]
+        role = (own["role"][0].upper() + own["role"][1:] if lang == "en" else W["s5"]["owner_role"]) if own["named"] else s5["owner_none"]   # P1: an owner nobody named is "not named yet", no note to the author
         ow = [W["outcomes"][x] for x in d["outcomes"]]
         ow = [x.lower() for x in ow] if lang == "en" else ow
-        o.append('<p>%s</p><dl class="who"><dt>%s</dt><dd>%s %s</dd><dt>%s</dt><dd>%s</dd></dl><p class="ainote"><a href="%s">%s</a></p>' % (
+        o.append('<p>%s</p><dl class="who"><dt>%s</dt><dd>%s%s</dd><dt>%s</dt><dd>%s</dd></dl><p class="ainote"><a href="%s">%s</a></p>' % (
             e(s5["answer_none"].format(words=", ".join(ow[:-1]) + " " + s5["or"] + " " + ow[-1])), e(s5["owner"]),
-            e(role), "" if own["named"] else e(s5["owner_unconfirmed"]), e(s5["date"]), e(s5["not_set"] if d["answer_by"] == "not set yet" else d["answer_by"]), e(s5["taiwan_url"]), e(s5["taiwan"])))
+            e(role), "", e(s5["date"]), e(s5["not_set"] if d["answer_by"] == "not set yet" else d["answer_by"]), e(s5["taiwan_url"]), e(s5["taiwan"])))
     if d.get("case") and lang == "en":
         o.append('<div class="slot" data-slot="say" data-project="%s" data-part="problem-%s"></div>' % (e(d["case"]), e(pid)))
     o.append("</section></div></div>")
@@ -730,9 +781,13 @@ def letter(pid, base="https://ososcience.duckdns.org"):
     return W["letter"].format(n=len(d.get("statements") or []), url="%s/en/problems/%s/#views" % (base, pid))
 
 
+_DIST = [None]
+
+
 def build(dist):
     if not check():
         sys.exit(1)
+    _DIST[0] = dist
     projs, bugs = graph()
     ds = [d for _, d in problems()]
     import project_pages as pp

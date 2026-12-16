@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro';
 import Search from './Search.astro';
 import QaBits from './QaBits.astro';
 import IdeaViews from './IdeaViews.astro';
-import { questionsAbout, KIND_LABEL, groups, argumentsOf, timelineOf, ideaViewsOf, breadcrumb, nextStep, mapUrl, historyUrl, hrefOf, navJson, versionsJson, placeOf, pageTitle, SITE, byId, hasStrip, problemPageOf, proposalRepo, projectOf, wikiLangs, wikiLangList } from '../lib/data.mjs';
+import { questionsAbout, KIND_LABEL, groups, argumentsOf, timelineOf, ideaViewsOf, breadcrumb, nextStep, mapUrl, historyUrl, hrefOf, navJson, versionsJson, placeOf, pageTitle, SITE, byId, hasStrip, problemPageOf, proposalRepo, projectOf, wikiLangs, wikiLangList, problemsCiting, isWorld, platformCount, faTitleOf } from '../lib/data.mjs';
 import { ui, isFallback, hasFa } from '../lib/ui.mjs';
 import { pages, out, inn, finances, people } from '../lib/data.mjs';
 import Finances from './Finances.astro';
@@ -28,7 +28,7 @@ const vlist = vinfo?.versions || [];
 const histHref = it ? historyUrl(it) : (nav?.path ? forgeBase + 'site/' + nav.path : forgeBase + 'site');
 // breadcrumbs
 let crumbs = [];
-if (it) { const wikiTitle = lang === 'fa' ? pageTitle('wiki', 'fa') : 'Wiki'; crumbs = [...(it.kind === 'topic' ? [{ title: wikiTitle, href: `/${lang}/wiki/` }] : []), ...breadcrumb(it).map((c) => ({ title: c.title, href: hrefOf(c.id, lang), en: true }))]; }
+if (it) { const wikiTitle = lang === 'fa' ? pageTitle('wiki', 'fa') : 'Wiki'; crumbs = [...(it.kind === 'topic' ? [{ title: wikiTitle, href: `/${lang}/wiki/` }] : []), ...breadcrumb(it).map((c) => { const f = lang === 'fa' ? faTitleOf(c) : null; return { title: f || c.title, href: hrefOf(c.id, lang), en: !f }; })]; }   // K3: Farsi Wikipedia's name for a topic when there is one
 else if (nav) crumbs = (nav.crumbs?.[lang] || []).filter((c) => c.title && c.slug !== slug).map((c) => ({ title: navT(c.title), href: c.slug ? `/${lang}/${c.slug}/` : null }));
 const tabs = nav?.project ? nav.tabs?.[lang] || [] : [];
 const records = nav?.records || [];
@@ -68,9 +68,14 @@ let injected = false;
 if (hasLead) { leadHtml = withTest(inject(leadHtml)); injected = true; } else if (!DIFFS.length && mainHtml) { mainHtml = withTest(inject(mainHtml)); injected = true; }
 const verHtml = (d, l) => { const h = fixL(versions[d][l]); return injected ? h : withTest(hasLead ? h : inject(h)); };
 const qs = it ? questionsAbout(it.id) : [];
-const gr = it ? groups(it) : []; const args = it ? argumentsOf(it) : { pro: [], con: [] }; const tl = it ? timelineOf(it, lang) : [];
+const isWikiTopic = it?.kind === 'topic' && !!slug && slug.startsWith('wiki-');
+const gr = it ? groups(it, 10, isWikiTopic ? isWorld : null) : [];   // K-extra: a Knowledge page lists world knowledge only
+const platN = isWikiTopic ? platformCount(it) : 0;
+const citing = isWikiTopic ? problemsCiting(it.id.split('/')[1]) : [];   // C1: problems whose knowledge list has this topic
+const up = isWikiTopic ? (out.get(it.id) || []).filter((l) => l.type === 'broader').map((l) => byId.get(l.to)).filter(Boolean)[0] : null;   // K4: "Up: ...", not a Next button
+const hasRecLink = !!(it?.url && it.url.includes('#') && it.url.includes('/en/')); const args = it ? argumentsOf(it) : { pro: [], con: [] }; const tl = it ? timelineOf(it, lang) : [];
 const iv = it ? ideaViewsOf(it) : null;
-const nx = it && !p.next ? nextStep(it) : null;
+const nx = it && !p.next && !isWikiTopic ? nextStep(it) : null;
 const nextHref = p.next ? `/${lang}${p.next.url}/`.replace(/\/+$/, '/') : null;
 const prevHref = p.prev ? `/${lang}${p.prev.url}/`.replace(/\/+$/, '/') : null;
 const statusWord = it?.status && it.status !== 'None' ? it.status : null;
@@ -92,6 +97,9 @@ if (/^Chapter \d/.test(p.fm?.title || '')) title = p.fm.title;
 // Wikipedia's own language versions of a wiki topic (reuse first, DESIGN section 11): Farsi lead on /fa/, languages line on /en/
 const wl = it?.kind === 'topic' && slug && slug.startsWith('wiki-') ? wikiLangs(slug.slice(5)) : null;
 const wfa = lang === 'fa' && wl ? wl.fa : null;
+// K3: the credit line of a wiki page in Farsi (the English line is data: "Wikipedia contributors (quoted lead summary); AI: <model> (plain version, page assembly)")
+const wikiModel = /AI: ([\w.-]+)/.exec(p.fm?.options?.provenance?.made_by || '')?.[1];
+const wikiCredit = lang === 'fa' && it?.kind === 'topic' && !!slug && slug.startsWith('wiki-') && p.fm?.options?.provenance ? `مشارکت‌کنندگان ویکی‌پدیا (خلاصهٔ نقل‌شده)؛ هوش مصنوعی${wikiModel ? ' (' + wikiModel + ')' : ''}: نسخهٔ ساده و ساخت صفحه · ${p.fm.options.provenance.human_reviewed ? 'بازبینی‌شده توسط انسان' : 'هنوز توسط انسان بازبینی نشده'}` : null;
 const wlist = lang === 'en' && wl ? wikiLangList(wl) : [];
 if (wfa?.title && !hasFa(title)) title = wfa.title;   // Farsi Wikipedia's title for the same topic (reuse first)
 const tEn = lang === 'fa' && !hasFa(title);
@@ -165,11 +173,11 @@ const pfMeta = `title:${title.replace(/[,:]/g, ' ')}${it ? `, id:${it.id}` : ''}
       <nav class="waysin" data-pagefind-ignore aria-label={lang === 'fa' ? 'راه‌های ورود' : 'Ways in'}>
         <a class="cur" href="#reading" aria-current="true">{T.read}</a>
         <a href={mapHref}>{T.map}</a>
-        <a href="#timeline">{T.timeline}</a>
+        {(tl.length > 0 || iv) && <a href="#timeline">{T.timeline}</a>}
         {iv && <a href="#compare">{T.iv.compare}</a>}
         {((args.pro.length + args.con.length) > 0 || iv) && <a href="#arguments">{T.arguments} ({iv ? iv.arguments.length : args.pro.length + args.con.length})</a>}
         <a href={histHref}>{T.history}</a>
-        <a href="#discuss">{T.discuss}</a>
+        {hasRecLink && <a href="#discuss">{T.discuss}</a>}
       </nav>
       {qs.length > 0 && <section class="cq" id="common-questions">
         <h2>{T.commonQuestions}</h2>
@@ -182,19 +190,23 @@ const pfMeta = `title:${title.replace(/[,:]/g, ' ')}${it ? `, id:${it.id}` : ''}
       <section class="conn" id="connections">
         <h2>{T.connections}</h2>
         <div>
-          {gr.length === 0 && <p class="placeholder">{T.noConn}</p>}
+          {gr.length === 0 && citing.length === 0 && platN === 0 && <p class="placeholder">{T.noConn}</p>}
           {gr.map((g) => <>
             <h3>{grLabel(g.label)} ({g.total})</h3>
-            <ul>{g.rows.map((r) => <li><a href={hrefOf(r.id, lang)} lang={lang === 'fa' ? 'en' : undefined} dir={lang === 'fa' ? 'ltr' : undefined}>{r.title}</a><span class="k">{kindOf(r.kind)}</span></li>)}</ul>
+            <ul>{g.rows.map((r) => <li><a href={hrefOf(r.id, lang)} lang={lang === 'fa' && !faTitleOf(r) ? 'en' : undefined} dir={lang === 'fa' && !faTitleOf(r) ? 'ltr' : undefined}>{(lang === 'fa' && faTitleOf(r)) || r.title}</a><span class="k">{kindOf(r.kind)}</span></li>)}</ul>
             {g.total > g.rows.length && <p class="more">{moreN(g.total - g.rows.length)}. <a href={mapHref}>{T.seeOnMap}</a></p>}
           </>)}
+          {citing.length > 0 && <>
+            <h3>{T.problemsCite} ({citing.length})</h3>
+            <ul>{citing.map((c) => <li><a href={`/${lang}/problems/${c.id}/`} lang={lang === 'fa' && !c.title_fa ? 'en' : undefined} dir={lang === 'fa' && !c.title_fa ? 'ltr' : undefined}>{lang === 'fa' && c.title_fa ? c.title_fa : c.title}</a><span class="k">{lang === 'fa' ? 'مسئله' : 'Problem'}</span></li>)}</ul>
+          </>}
+          {platN > 0 && <p class="more">{T.onPlatform.replace('{n}', platN)} · <a href={mapHref}>{T.seeThem}</a></p>}
         </div>
       </section>
       {iv && <IdeaViews iv={iv} lang={lang} />}
-      {!iv && <section id="timeline">
+      {!iv && tl.length > 0 && <section id="timeline">
         <h2>{T.timeline}</h2>
-        {tl.length ? <ul class="tl" lang={lang === 'fa' ? 'en' : undefined} dir={lang === 'fa' ? 'ltr' : undefined}>{tl.map((r) => <li><b>{r.when}</b>{r.id ? <a href={hrefOf(r.id, lang)}>{r.what}</a> : r.what}{r.by ? <span class="more"> · {r.by}</span> : ''}</li>)}</ul>
-          : <p class="placeholder">{T.noTl}</p>}
+        <ul class="tl" lang={lang === 'fa' ? 'en' : undefined} dir={lang === 'fa' ? 'ltr' : undefined}>{tl.map((r) => <li><b>{r.when}</b>{r.id ? <a href={hrefOf(r.id, lang)}>{r.what}</a> : r.what}{r.by ? <span class="more"> · {r.by}</span> : ''}</li>)}</ul>
       </section>}
       {!iv && (args.pro.length + args.con.length) > 0 && <section id="arguments">
         <h2>{T.arguments}</h2>
@@ -203,17 +215,18 @@ const pfMeta = `title:${title.replace(/[,:]/g, ' ')}${it ? `, id:${it.id}` : ''}
           {args.con.length > 0 && <><h3 class="kind">{ui(lang).contradicting}</h3>{args.con.map((c) => <div class="con"><a href={hrefOf(c.id, lang)}>{c.title}</a><br /><small class="more">{(c.summary || '').slice(0, 160)}</small></div>)}</>}
         </div>
       </section>}
-      <section id="discuss">
+      {hasRecLink && <section id="discuss">
         <h2>{T.discuss}</h2>
         <p class="placeholder">{T.discussNone} <a href={`/${lang}/contribute/`}>{T.report}</a></p>
-        {it.url && it.url.includes('#') && it.url.includes('/en/') && <p class="more"><a href={`/${lang}/${it.url.split('/en/')[1]}`}>{T.readInRecords}</a></p>}
-      </section>
+        {<p class="more"><a href={`/${lang}/${it.url.split('/en/')[1]}`}>{T.readInRecords}</a></p>}
+      </section>}
     </>}
 
     {(p.provHtml || p.fm?.options?.provenance) && <footer class="prov">
-      {p.provHtml ? <Fragment set:html={p.provHtml} /> : <p lang={lang === 'fa' ? 'en' : undefined} dir={lang === 'fa' ? 'ltr' : undefined}>{p.fm.options.provenance.made_by} · {p.fm.options.provenance.human_reviewed ? 'reviewed by a person' : 'not yet reviewed by a person'}</p>}
+      {p.provHtml ? <Fragment set:html={p.provHtml} /> : (lang === 'fa' && wikiCredit) ? <p>{wikiCredit}</p> : <p lang={lang === 'fa' ? 'en' : undefined} dir={lang === 'fa' ? 'ltr' : undefined}>{p.fm.options.provenance.made_by} · {p.fm.options.provenance.human_reviewed ? 'reviewed by a person' : 'not yet reviewed by a person'}</p>}
     </footer>}
 
+    {up && <p class="more up" data-pagefind-ignore>{T.up}: <a href={hrefOf(up.id, lang)} lang={lang === 'fa' && !faTitleOf(up) ? 'en' : undefined} dir={lang === 'fa' && !faTitleOf(up) ? 'ltr' : undefined}>{(lang === 'fa' && faTitleOf(up)) || up.title}</a></p>}
     <div class="pager" data-pagefind-ignore>
       {prevHref && <a href={prevHref}><small>{T.prev}</small>{navT(p.prev.title)}</a>}
       {nextHref && <a class="next" href={nextHref}><small>{T.next}</small>{navT(p.next.title)} ›</a>}

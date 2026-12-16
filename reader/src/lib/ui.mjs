@@ -10,7 +10,7 @@ const en = {
   qd: 'Questions & decisions about this page', recordsAbout: 'Records about this page',
   read: 'Read', map: 'Map', timeline: 'Timeline', arguments: 'Arguments', history: 'History', discuss: 'Discuss', notOpen: 'not open yet',
   connections: 'Connections', report: 'Report an error or ask a question', reading: 'Reading', plain: 'Plain', standard: 'Standard', expert: 'Expert',
-  short: 'Short', full: 'Full', difficulty: 'Difficulty', length: 'Length', resetPlain: 'Reset to plain', next: 'Next', prev: 'Previous',
+  short: 'Short', full: 'Full', up: 'Up', problemsCite: 'Problems that cite this', onPlatform: 'On the platform: {n} plans and records also link to this topic (not shown here)', seeThem: 'See them on the map', difficulty: 'Difficulty', length: 'Length', resetPlain: 'Reset to plain', next: 'Next', prev: 'Previous',
   onThisPage: 'On this page', references: 'References', footnotes: 'Notes', langSwitch: 'فارسی', langSwitchLabel: 'Read this page in Farsi',
   testing: 'Testing: written with AI, not yet reviewed by a person.',
   discussNone: 'Discussion is not open yet. Until it is, you can report an error or ask a question.',

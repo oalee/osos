@@ -93,11 +93,10 @@ class T(unittest.TestCase):
         try:
             for lang in ("en", "fa"):
                 idx = open(os.path.join(tmp, lang, "problems/index.html"), encoding="utf-8").read()
-                ids = ["area-%s" % a for a in ("science", "platform", "computational-propaganda")]
+                ids = ["area-%s" % a for a in ("education", "science", "platform", "digital-democracy", "computational-propaganda")]
                 pos = [idx.index('id="%s"' % i) for i in ids]
-                self.assertEqual(pos, sorted(pos))                                 # areas.yml order: science, platform, then propaganda
+                self.assertEqual(pos, sorted(pos))                                 # areas.yml order: education, science, platform, digital democracy, propaganda (all five have a problem now)
                 self.assertIn("/explore/#/osos/open-problems", idx)
-                self.assertNotIn('id="area-education"', idx)                       # an area with no problem is not drawn
                 kid = idx.index('href="/%s/problems/truth-about-iran-online/"' % lang)
                 self.assertGreater(kid, idx.index('href="/%s/problems/propaganda/"' % lang))
                 pg = open(os.path.join(tmp, lang, "problems/open-one/index.html"), encoding="utf-8").read()
@@ -183,7 +182,10 @@ class T(unittest.TestCase):
 
     def test_real_positions_and_farsi_fields(self):
         for _, d in pr.problems():
-            self.assertEqual(len(d["statements"]), 6)
+            if d["id"] in ("propaganda", "truth-about-iran-online"):
+                self.assertEqual(len(d["statements"]), 6)               # the only problems with a full round of positions
+            else:
+                self.assertLessEqual(len(d.get("statements") or []), 1)
             self.assertTrue(d.get("unknown_fa"))
 
     def build_tmp(self):

@@ -64,6 +64,16 @@ en:
     layman: "In simple words"
     knowledge_h: "Read about it: Knowledge"
     knowledge_note: "Topics on this site that explain what this problem rests on."
+    learn_h: "Learn it: Education"
+    learn_note: "Courses and subjects that cover the topics above. Worked out from the topics, not typed."
+    learn_courses: "Courses"
+    learn_subjects: "Subjects"
+    learn_none: "No course or subject covers these topics yet."
+    learn_all: "All of Education"
+    ideas_h: "Ideas for it"
+    ideas_note: "Ideas people proposed in the same area as this problem. They are proposals, not built."
+    ideas_none: "No idea is filed under this problem's area yet."
+    ideas_more: "All {n} ideas in this area"
   s2:
     h: What is known
     lead: "Each fact has its source. Nobody has checked the sources yet unless a card says so."
@@ -132,7 +142,7 @@ en:
     answer_none: "Not given yet. The owner answers with one of four words, with reasons: {words}."
     or: or
     owner: Owner
-    owner_unconfirmed: "(not confirmed by the author yet)"
+    owner_none: "not named yet"
     date: Answer date
     parent_note: "This is a wide problem. It is answered through the narrower problems inside it, not as a whole."
     taiwan: "Owner and date come first: the rule vTaiwan used"
@@ -236,6 +246,16 @@ fa:
     layman: "به زبان ساده"
     knowledge_h: "دربارهٔ آن بخوانید: دانش"
     knowledge_note: "موضوع‌هایی در این سایت که توضیح می‌دهند این مسئله بر چه چیزی استوار است."
+    learn_h: "یادگیری آن: آموزش"
+    learn_note: "دوره‌ها و حوزه‌هایی که موضوع‌های بالا را پوشش می‌دهند. از روی موضوع‌ها حساب می‌شود، نه دستی نوشته."
+    learn_courses: "دوره‌ها"
+    learn_subjects: "حوزه‌ها"
+    learn_none: "هنوز هیچ دوره یا حوزه‌ای این موضوع‌ها را پوشش نمی‌دهد."
+    learn_all: "همهٔ آموزش"
+    ideas_h: "ایده‌ها برای آن"
+    ideas_note: "ایده‌هایی که مردم در همین حوزه پیشنهاد کرده‌اند. پیشنهادند، نه ساخته‌شده."
+    ideas_none: "هنوز ایده‌ای در حوزهٔ این مسئله ثبت نشده است."
+    ideas_more: "همهٔ {n} ایده در این حوزه"
     wider: "مسئلهٔ گسترده‌تر روی نقشه"
     inside_h: "مسئله‌های محدودتر در دل این مسئله"
     inside_note: "یک مسئلهٔ گسترده یکجا پاسخ داده نمی‌شود. هر مسئلهٔ محدودتر در زیر می‌تواند پاسخ بگیرد."
@@ -299,7 +319,7 @@ fa:
     or: یا
     owner: مسئول
     owner_role: "نگهدارندهٔ OSOS"
-    owner_unconfirmed: "(نویسنده هنوز تأیید نکرده است)"
+    owner_none: "هنوز نام‌برده نشده"
     date: "تاریخ پاسخ"
     not_set: "هنوز تعیین نشده"
     parent_note: "این یک مسئلهٔ گسترده است. از راه مسئله‌های محدودتر در دل آن پاسخ می‌گیرد، نه یکجا."
