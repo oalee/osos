@@ -42,6 +42,7 @@ platform_project: osos
 lenses:
   - id: knowledge
     kinds: [topic, research]
+    subject: world           # KI2: only what is true if OSOS did not exist; design research (subject: platform) is listed in the platform project
     written_when: {kind: research, field: content}
     words: {also_under: "Also under", from_project: "From project", proposal: "Proposed by an AI, not yet confirmed by a person", unwritten: "Not written yet", expert: "The expert version, with every source and what was checked", plain: "In plain words", up: "Knowledge"}
     rows:

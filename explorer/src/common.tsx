@@ -6,7 +6,7 @@ import { href } from "./router";
 // Every screen is the same picture: one thing in the middle, at most nine things around it, tap to move on. Nothing here names a record, a kind,
 // a view or a person: kinds, link words, stages, views and filters all come from the file.
 export interface N {
-  id: string; kind: string; title: string; sentence: string; stage?: string; area?: string; by?: string; why?: string[];
+  id: string; kind: string; title: string; sentence: string; subject?: string; stage?: string; area?: string; by?: string; why?: string[];
   history?: { date: string; text: string }[]; url?: string; try_url?: string; file?: string; repo?: string; lead?: string[]; author?: boolean; vision?: string; state?: string;
   claims?: { text: string; limits?: string; sources: { ref: string; verdict: string }[] }[]; layman?: string[]; expert?: string[]; limits?: string[];
   proposed_needs?: string[]; moments?: { text: string; status: string; how: string }[]; content?: string; planned?: boolean; group?: string; accept?: string; made_from?: string[];
@@ -24,7 +24,7 @@ export interface PathCfg { kinds: string[]; steps: { id: string; label: string; 
 export interface ProposeForm { title: string; for: string; name_label: string; name_hint: string; intro: string; questions: { field: string; label: string; example: string }[]; deliverables: Record<string, string>; at_risk: string; fund: string; licence: string; save: string; step: string; next: string; back: string; send: string; sent: string }
 export interface Turn { acts: Record<string, { label: string; hint?: string; to?: string; action?: string; ready?: boolean; kinds?: string[] }>; default: string; by_kind: Record<string, { bar: string[]; more: string[] }> }
 export interface LensRow { id: string; title: string; at: "above" | "below"; links: { type: string; out: boolean }[]; written?: boolean; proposals?: boolean; note?: string }
-export interface Lens { id: string; kinds: string[]; written_when: { kind: string; field: string }; words: Record<string, string>; rows: LensRow[] }
+export interface Lens { id: string; kinds: string[]; subject?: string; written_when: { kind: string; field: string }; words: Record<string, string>; rows: LensRow[] }
 export interface Part { label: string; stages: string[] }
 export interface Section { id: string; type: string; title: string; kinds?: string[]; group_by?: string; route?: string; compact?: boolean; others?: boolean; parts?: Part[] }
 export interface Profile { sections: Section[] }
@@ -203,4 +203,6 @@ export function whereIs(g: G, path: string): Where | null {
 
 // ---- lenses (site/map/views.yml `lenses:`): which rows a kind of record shows, and what "written" means for it ----
 export const lensOf = (g: G, kind: string) => g.lenses?.find((l) => l.kinds.includes(kind));
+// KI2: a lens (views.yml) may say `subject: world`; it then keeps only the records of that subject (what the records say, never an id)
+export const inLens = (lens: Pick<Lens, "kinds" | "subject"> | undefined, n: N): boolean => !lens?.subject || !lens.kinds.includes(n.kind) || n.subject === lens.subject;
 export const isWritten = (g: G, n: N): boolean => { const w = lensOf(g, n.kind)?.written_when; return !!w && (n.kind === w.kind || !!(n as unknown as Record<string, unknown>)[w.field]); };

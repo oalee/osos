@@ -5,7 +5,7 @@ import type { Route } from "./router";
 import { OpenRow } from "./OpenRow";
 import { StoryLines, Strip, useTalk } from "./Discussion";
 import type { Around } from "./Discussion";
-import { Mark, Path, isHub, isWritten, lensOf, QUIET, Track, loadViews, neighbours, rungIndex, step, toRec, useInvite, useWide, whereIs } from "./common";
+import { Mark, Path, inLens, isHub, isWritten, lensOf, QUIET, Track, loadViews, neighbours, rungIndex, step, toRec, useInvite, useWide, whereIs } from "./common";
 import type { G, Invite, Nb, N, LensRow } from "./common";
 import { Ladder, RungScreen } from "./Ladder";
 import { GroupScreen } from "./Group";
@@ -170,7 +170,7 @@ function lensRows(g: G, n: N, lens: NonNullable<ReturnType<typeof lensOf>>, at: 
   const body = n.content ? g.by.get(n.content) : null, ids = [n.id, ...(body ? [body.id] : [])];
   const all = ids.flatMap((id) => neighbours(g, id)).filter((x) => !ids.includes(x.n.id));
   return lens.rows.filter((r) => r.at === at).map((r: LensRow) => {
-    const hit = all.filter((x) => r.links.some((l) => l.type === x.type && l.out === x.out) && (r.written === undefined || isWritten(g, x.n) === r.written));
+    const hit = all.filter((x) => r.links.some((l) => l.type === x.type && l.out === x.out) && (r.written === undefined || isWritten(g, x.n) === r.written) && inLens(lens, x.n));
     const seen = new Set<string>();
     return { r, hit: hit.filter((x) => (seen.has(x.n.id) ? false : (seen.add(x.n.id), true))) };
   }).filter((x) => x.hit.length);

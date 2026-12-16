@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { go, href } from "./router";
-import { Mark, isWritten as writtenIn } from "./common";
+import { Mark, inLens, isWritten as writtenIn } from "./common";
 import type { G, N } from "./common";
 
 // K1: the knowledge as an outline you can see as a whole (docs/DESIGN-2026-12-12-CONNECTIONS.md section 5.2).
@@ -12,13 +12,14 @@ const VIA = "t:";
 
 interface Tree { kids: (id: string) => N[]; written: (id: string) => boolean; ups: (id: string) => string[] }
 function useTree(g: G): Tree {
+  const lens = g.lenses[0];
   const isWritten = (n: N) => writtenIn(g, n);
   return useMemo(() => {
     const kid = new Map<string, N[]>(), up = new Map<string, string[]>();
     for (const [a, t, b] of g.edges) {
       if (t !== "branch") continue;
       const na = g.by.get(a), nb = g.by.get(b);
-      if (!na || !nb) continue;
+      if (!na || !nb || !inLens(lens, na) || !inLens(lens, nb)) continue;
       (kid.get(b) ?? kid.set(b, []).get(b)!).push(na);
       (up.get(a) ?? up.set(a, []).get(a)!).push(b);
     }
@@ -42,10 +43,10 @@ export function Outline({ g }: { g: G }) {
   const lens = g.lenses[0];
   const t = useTree(g);
   const isWritten = (n: N) => writtenIn(g, n);
-  const roots = useMemo(() => g.nodes.filter((n) => n.kind === lens.kinds[0] && !t.ups(n.id).length).sort((a, b) => Number(t.written(b.id)) - Number(t.written(a.id)) || a.title.localeCompare(b.title)), [g, t]);
+  const roots = useMemo(() => g.nodes.filter((n) => n.kind === lens.kinds[0] && inLens(lens, n) && !t.ups(n.id).length).sort((a, b) => Number(t.written(b.id)) - Number(t.written(a.id)) || a.title.localeCompare(b.title)), [g, t]);
   const writtenNodes = useMemo(() => {
     const content = new Set(g.nodes.filter((n) => n.content).map((n) => n.content!));
-    return g.nodes.filter((n) => !!n.content || (isWritten(n) && !content.has(n.id) && t.ups(n.id).length)).sort((a, b) => a.title.localeCompare(b.title));
+    return g.nodes.filter((n) => inLens(lens, n) && (!!n.content || (isWritten(n) && !content.has(n.id) && t.ups(n.id).length))).sort((a, b) => a.title.localeCompare(b.title));
   }, [g, t]);
   // open at the start: the first level only; the rest opens in place, and the cards above are the short way to what is written
   const start = useMemo(() => {
@@ -71,7 +72,7 @@ export function Outline({ g }: { g: G }) {
   const flip = (key: string, on?: boolean) => setOpen((o) => { const s = new Set(o); const v = on ?? !s.has(key); if (v) s.add(key); else s.delete(key); return s; });
 
   const ql = q.trim().toLowerCase();
-  const found = ql.length > 1 ? g.nodes.filter((x) => lens.kinds.includes(x.kind) && x.title.toLowerCase().includes(ql)).sort((a, b) => Number(t.written(b.id)) - Number(t.written(a.id)) || a.title.localeCompare(b.title)).slice(0, 8) : [];
+  const found = ql.length > 1 ? g.nodes.filter((x) => lens.kinds.includes(x.kind) && inLens(lens, x) && x.title.toLowerCase().includes(ql)).sort((a, b) => Number(t.written(b.id)) - Number(t.written(a.id)) || a.title.localeCompare(b.title)).slice(0, 8) : [];
 
   const onKey = (e: KeyboardEvent) => {
     const el = (e.target as HTMLElement).closest("[data-ft]") as HTMLElement | null;

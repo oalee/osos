@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { ComponentChildren } from "preact";
 import { go, href } from "./router";
-import { Mark, isHub, isWritten, lensOf, slugOf, toRec } from "./common";
+import { Mark, inLens, isHub, isWritten, lensOf, slugOf, toRec } from "./common";
 import type { G, N } from "./common";
 import { ForceGraph } from "./ForceGraph";
 import type { FLink, FNode, FSettings } from "./ForceGraph";
@@ -186,7 +186,7 @@ function useTrees(g: G): TNode[] {
         const body = new Set(g.nodes.filter((x) => x.content).map((x) => x.content!));
         for (const [a, t, b] of g.edges) {
           const na = g.by.get(a), nb = g.by.get(b);
-          if (t !== sec.link || !na || !nb || !ks.includes(na.kind) || !ks.includes(nb.kind) || body.has(a)) continue;
+          if (t !== sec.link || !na || !nb || !ks.includes(na.kind) || !ks.includes(nb.kind) || body.has(a) || !inLens(lens, na) || !inLens(lens, nb)) continue;
           (kid.get(b) ?? kid.set(b, []).get(b)!).push(na); up.add(a);
         }
         const memo = new Map<string, boolean>();
@@ -203,7 +203,7 @@ function useTrees(g: G): TNode[] {
           const ch = seen.has(x.id) ? [] : (kid.get(x.id) ?? []).filter((c, i, a) => a.indexOf(c) === i).sort(order), s2 = new Set(seen).add(x.id);
           return { id: x.id, n: x, label: x.title, muted: !has(x.id, new Set()), kids: ch.length ? () => ch.map((c) => node(c, s2)) : undefined };
         };
-        kids = () => g.nodes.filter((x) => x.kind === ks[0] && !up.has(x.id)).sort(order).map((x) => node(x, new Set()));
+        kids = () => g.nodes.filter((x) => x.kind === ks[0] && inLens(lens, x) && !up.has(x.id)).sort(order).map((x) => node(x, new Set()));
       }
       return { id: "~" + sec.id, label: fa ? sec.title_fa ?? sec.title : sec.title, kids };
     });
@@ -368,7 +368,7 @@ function LensMap({ g, kinds }: { g: G; kinds: string[] }) {
   const W = useW(g), col = useColors(g), deg = useDegree(g), lens = lensOf(g, kinds[0]);
   const { nodes, links } = useMemo(() => {
     const body = new Set(g.nodes.filter((x) => x.content).map((x) => x.content!)), alias = new Map(g.nodes.filter((x) => x.content).map((x) => [x.content!, x.id] as [string, string]));
-    const ns = g.nodes.filter((x) => kinds.includes(x.kind) && !body.has(x.id)), ids = new Set(ns.map((x) => x.id));
+    const ns = g.nodes.filter((x) => kinds.includes(x.kind) && inLens(lens, x) && !body.has(x.id)), ids = new Set(ns.map((x) => x.id));
     return { nodes: ns.map((x) => fnode(g, x, isWritten(g, x) ? col.kind(lens?.written_when.kind ?? x.kind) : col.area(undefined), deg.get(x.id) ?? 0)), links: edgesAmong(g, ids, alias) };
   }, [g, col]);
   const settings = useMemo<FSettings>(() => ({ repel: 110, dist: 36, fade: 0.9 }), []);
