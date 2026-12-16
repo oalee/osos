@@ -6,13 +6,13 @@ import { href } from "./router";
 // Every screen is the same picture: one thing in the middle, at most nine things around it, tap to move on. Nothing here names a record, a kind,
 // a view or a person: kinds, link words, stages, views and filters all come from the file.
 export interface N {
-  id: string; kind: string; title: string; sentence: string; subject?: string; stage?: string; area?: string; by?: string; why?: string[];
+  id: string; kind: string; title: string; sentence: string; subject?: string; title_fa?: string; sentence_fa?: string; stage?: string; area?: string; by?: string; why?: string[];
   history?: { date: string; text: string }[]; url?: string; try_url?: string; file?: string; repo?: string; lead?: string[]; author?: boolean; vision?: string; state?: string;
   claims?: { text: string; limits?: string; sources: { ref: string; verdict: string }[] }[]; layman?: string[]; expert?: string[]; limits?: string[];
   proposed_needs?: string[]; moments?: { text: string; status: string; how: string }[]; content?: string; planned?: boolean; group?: string; accept?: string; made_from?: string[];
   by_how?: string; contested?: boolean; challenges?: { id?: string; by: string; date: string; text: string; source?: string; sub?: string; answer?: { state: string; by: string; date: string; reason: string } }[]; decider?: { role: string; line: string; rule?: string; link?: string; process?: string; date?: string }; idea_by?: string; drafted_by?: string; credit?: string[]; path?: { reached: string[]; at: string; words: Record<string, string>; drafts: string[] }; proposal?: unknown; cost?: string; made_by?: string; origin?: { date: string; where: string; link?: string; year?: string }[]; steps?: { does?: string; sees?: string; works?: string; breaks?: string }[]; comments?: { by: string; date: string; text: string; sub?: string }[]; note?: string; tags?: string[]; body?: string; review?: string; guest?: boolean; theme?: string; work?: { title: string; home?: string; costs?: string | null; commits?: number; hours?: number }[];
 }
-export interface Kind { id: string; label: string; plural: string; hue: number; mark: string; hub?: boolean }
+export interface Kind { id: string; label: string; plural: string; label_fa?: string; plural_fa?: string; hue: number; mark: string; hub?: boolean }
 export interface Rel { type: string; out: string; in: string; tone: string }
 export interface ViewDef { id: string; title: string; sentence: string; kinds?: string[]; area?: string; group_by?: string; visual?: string; root?: string }
 export interface GV {
@@ -43,6 +43,10 @@ let cache: Promise<G | null> | null = null;
 export function loadViews(): Promise<G | null> {
   return cache ?? (cache = fetch("/api/graph-views.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((d: GV | null) => {
     if (!d) return null;
+    if (new URLSearchParams(location.search).get("lang") === "fa") {     // the words views.yml and areas.yml have in Farsi replace the English ones; a record's own text stays as written
+      for (const k of d.kinds) { if (k.label_fa) k.label = k.label_fa; if (k.plural_fa) k.plural = k.plural_fa; }
+      for (const n of d.nodes) if (n.kind === "area") { if (n.title_fa) n.title = n.title_fa; if (n.sentence_fa) n.sentence = n.sentence_fa; }
+    }
     const by = new Map(d.nodes.map((n) => [n.id, n] as [string, N])), adj = new Map<string, Nb[]>();
     for (const [a, t, b] of d.edges) {
       if (!by.has(a) || !by.has(b)) continue;

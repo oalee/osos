@@ -52,7 +52,7 @@ export function linksOf(g: G, n: N): Lk[] {
 // colour-blind readers; it keeps its colour under every filter. Colour is never alone: the legend, the filter, the card and the lists all carry the category's name. ----
 const NONE_LIGHT = "#8a93a3", NONE_DARK = "#737c8c";
 const kindColor = (g: G, kind: string, dark: boolean) => "hsl(" + (g.kind.get(kind)?.hue ?? 210) + " " + (dark ? "45% 58%" : "48% 40%") + ")";
-function useColors(g: G) {
+export function useColors(g: G) {
   const dark = useDark();
   return useMemo(() => {
     const areas = g.nodes.filter((n) => n.kind === "area").map((n) => slugOf(n.id));          // "area" is the field every record carries, not a record's name
@@ -148,9 +148,9 @@ function LinksPane({ g, n }: { g: G; n: N }) {
 
 // ---- the category filter (R11): the five categories of site/map/areas.yml, each with its colour, its name and its count. One at a time; "All" clears it.
 // The same control filters the navigator and the graph view; the name is always written, the colour is the second signal. ----
-function CategoryFilter({ g, value, onChange, kinds, id }: { g: G; value: string; onChange: (v: string) => void; kinds?: string[]; id: string }) {
+function CategoryFilter({ g, value, onChange, kinds, id, only }: { g: G; value: string; onChange: (v: string) => void; kinds?: string[]; id: string; only?: Set<string> }) {
   const W = useW(g), col = useColors(g), areas = g.nodes.filter((n) => n.kind === "area");
-  const count = (a: string) => g.nodes.filter((n) => n.kind !== "area" && n.area === a && (!kinds || kinds.includes(n.kind))).length;
+  const count = (a: string) => g.nodes.filter((n) => n.kind !== "area" && n.area === a && (!kinds || kinds.includes(n.kind)) && (!only || only.has(n.id))).length;
   return (
     <div class="catf" role="group" aria-labelledby={id}>
       <span id={id} class="catl">{W("categories", "Categories")}</span>
@@ -370,7 +370,7 @@ function LensMap({ g, kinds }: { g: G; kinds: string[] }) {
   const { nodes, links } = useMemo(() => {
     const body = new Set(g.nodes.filter((x) => x.content).map((x) => x.content!)), alias = new Map(g.nodes.filter((x) => x.content).map((x) => [x.content!, x.id] as [string, string]));
     const ns = g.nodes.filter((x) => kinds.includes(x.kind) && inLens(lens, x) && !body.has(x.id)), ids = new Set(ns.map((x) => x.id));
-    return { nodes: ns.map((x) => fnode(g, x, isWritten(g, x) ? col.kind(lens?.written_when.kind ?? x.kind) : col.area(undefined), deg.get(x.id) ?? 0)), links: edgesAmong(g, ids, alias) };
+    return { nodes: ns.map((x) => fnode(g, x, lens ? (isWritten(g, x) ? col.kind(lens.written_when.kind) : col.area(undefined)) : col.area(x.area), deg.get(x.id) ?? 0)), links: edgesAmong(g, ids, alias) };
   }, [g, col]);
   const settings = useMemo<FSettings>(() => ({ repel: 110, dist: 36, fade: 0.9 }), []);
   return (
@@ -378,6 +378,7 @@ function LensMap({ g, kinds }: { g: G; kinds: string[] }) {
       <div class="ws-h"><h2 id="ws-lm">{W("graph", "Graph")}</h2></div>
       <ForceGraph nodes={nodes} links={links} settings={settings} onOpen={openRec(g)} words={gwords(W)} label="A picture of the subjects and how they branch. The outline lists the same subjects." />
       {lens && <p class="legend small" aria-hidden="true"><span><i class="dot" style={{ background: col.kind(lens?.written_when.kind ?? kinds[0]) }} />{lw("written")}</span><span><i class="dot" style={{ background: col.area(undefined) }} />{lw("not_written")}</span></p>}
+      {!lens && <p class="legend small" aria-hidden="true">{col.areas.map((a) => <span><i class="dot" style={{ background: col.area(a) }} />{g.by.get("area/" + a)?.title ?? a}</span>)}</p>}
       <p class="small"><a href={href("/graph", { kinds: kinds.join(","), color: "kind" })}>{W("open_graph", "Open in graph view")}</a></p>
     </section>
   );
@@ -455,6 +456,13 @@ export function GraphView({ g, params }: { g: G; params: URLSearchParams }) {
     return { nodes: ns.map((n) => fnode(g, n, color === "area" ? col.area(n.kind === "area" ? slugOf(n.id) : n.area) : col.kind(n.kind), local.get(n.id) ?? 0, n.id === focus)), links: ls, shown: ns };
   }, [g, kinds, area, project, focus, depth, orph, color, col, deg]);
 
+  // the count beside a category is what ticking it will draw: only the ticked kinds, and (when orphans are hidden) only records that have a link to another drawn record
+  const counted = useMemo(() => {
+    const ticked = g.nodes.filter((n) => kinds.has(n.kind)), ids = new Set(ticked.map((n) => n.id));
+    if (orph) return ids;
+    const linked = new Set(edgesAmong(g, ids).flatMap((l) => [l.s, l.t]));
+    return new Set(ticked.filter((n) => linked.has(n.id)).map((n) => n.id));
+  }, [g, kinds, orph]);
   const groupOf = (n: N) => (color === "area" ? (n.kind === "area" ? slugOf(n.id) : n.area ?? "") : n.kind);
   const legend = useMemo(() => {
     const keys = [...new Set(shown.map(groupOf))];
@@ -470,7 +478,7 @@ export function GraphView({ g, params }: { g: G; params: URLSearchParams }) {
   const controls = (
     <form class="gctl" onSubmit={(e) => e.preventDefault()}>
       <label class="gf"><span>{W("search", "Search")}</span><input type="search" value={q} placeholder={W("tag_search", "Title or #tag")} onInput={(e) => set({ q: (e.target as HTMLInputElement).value || null })} /></label>
-      <CategoryFilter g={g} value={area} onChange={(v) => set({ area: v || null })} id="g-cat" />
+      <CategoryFilter g={g} value={area} onChange={(v) => set({ area: v || null })} id="g-cat" kinds={[...kinds]} only={counted} />
       {ql.length > 1 && <p class="small muted" role="status">{lit?.size ? "Matches are ringed and named." : "Nothing in this picture matches."}</p>}
       {focus && <p class="small gfocus"><b>Around:</b> {g.by.get(focus)!.title} <span class="sg" role="group" aria-label={W("depth", "Depth")}><span class="sgl">{W("depth", "Depth")}</span>{[1, 2, 3].map((d) => <button type="button" aria-pressed={depth === d} onClick={() => set({ depth: String(d) })}>{d}</button>)}</span> <button type="button" class="linkb" onClick={() => set({ focus: null, depth: null, kinds: null })}>Show the whole graph</button></p>}
       <fieldset><legend>{W("kinds", "Kinds")}</legend>

@@ -15,7 +15,7 @@ import { People, Profile } from "./Profile";
 import { Outline } from "./Outline";
 import { Preview } from "./Preview";
 import { ProposalBody, ProposalFacts } from "./Proposal";
-import { GraphView, Workspace, isFa, useW } from "./Workspace";
+import { GraphView, Workspace, isFa, useColors, useW } from "./Workspace";
 import { Rich, TagChips } from "./Rich";
 
 
@@ -62,7 +62,7 @@ function Trail({ g, via, here }: { g: G; via: string[]; here: string }) {
 // KI4: the kinds come from the view `ideas` of views.yml (today: idea only); questions and problems are listed with the platform project, proposals with their problem
 const ideaKinds = (g: G): string[] => g.views.find((x) => x.id === "ideas")?.kinds ?? [];
 function IdeasHome({ g, area }: { g: G; area: string }) {
-  const W = useW(g), kinds = ideaKinds(g);
+  const W = useW(g), kinds = ideaKinds(g), col = useColors(g);
   const areas = g.nodes.filter((n) => n.kind === "area" && (!area || n.id === "area/" + area));
   return (
     <div class="ideas-home">
@@ -71,7 +71,7 @@ function IdeasHome({ g, area }: { g: G; area: string }) {
         const items = g.nodes.filter((n) => kinds.includes(n.kind) && n.area === a.id.slice(5)).sort((x, y) => x.title.localeCompare(y.title));
         return (
           <section>
-            <h2><a href={href("/ideas/" + a.id.slice(5))}>{a.title}</a> <span class="muted">{items.length}</span></h2>
+            <h2><i class="dot" style={{ background: col.area(a.id.slice(5)) }} aria-hidden="true" /><a href={href("/ideas/" + a.id.slice(5))}>{a.title}</a> <span class="muted">{items.length}</span></h2>
             <ul class="idea-rows">{items.map((n) => <li><a href={href("/r/" + n.id)}>{n.title}</a>{n.sentence && <span class="muted small" dir="auto">{n.sentence}</span>}</li>)}</ul>
           </section>
         );
@@ -243,7 +243,7 @@ function Record({ g, via, wide, inv, n, ver, ws }: Ctx & { n: N }) {
   const linked = [...loud.filter((x) => !(lvl(x) >= 0 && lvl(x) !== mine)), ...quiet];
   const who = n.by ? g.by.get(n.by) : null;
   const vision = n.vision ? g.by.get(n.vision) : null;
-  const k = g.kind.get(n.kind);
+  const k = g.kind.get(n.kind), col = useColors(g), cat = n.area && n.kind !== "area" ? g.by.get("area/" + n.area) : undefined;
   const W = useW(g), rich = (t: string) => <Rich g={g} text={t} via={via} here={n.id} none={W("unresolved", "No note has this name")} />;
   const found = useTalk(n.id);           // the discussion behind this record, when the public record holds one
   const around: Around = { title: (id) => g.by.get(id)?.title, sentence: (id) => g.by.get(id)?.sentence, to: (id) => (g.by.has(id) ? toRec(g.by.get(id)!, via, n.id) : undefined), page: n.url, git: g.git?.base };
@@ -270,14 +270,15 @@ function Record({ g, via, wide, inv, n, ver, ws }: Ctx & { n: N }) {
   return (
     <>
       {lens ? <KnowledgeTrail g={g} n={n} lens={lens} via={via} /> : ws ? null : <Trail g={g} via={via} here={n.id} />}
+      {ws && !lens && <header class="nhead"><p class="kind"><Mark g={g} kind={n.kind} />{k?.label}{cat && <> · <span class="ncat"><i class="dot" style={{ background: col.area(cat.id.slice(5)) }} aria-hidden="true" />{cat.title}</span></>}{n.group ? " · " + n.group : ""}</p><h1>{n.title}</h1></header>}
       <div class={wide ? "cols" : ""}>
         <div class={writable ? "has-yt" : ""}>
           {lens ? <LensRows g={g} n={n} via={via} lens={lens} at="above" spine rows={rowsAbove} /> : <NRow g={g} title="Why" spine="down" rows={why} via={via} here={n.id} empty={mine > 0 ? (
             <p class="gap">Not linked to a reason yet. <button type="button" class="ghost" onClick={() => window.dispatchEvent(new CustomEvent("osos-add", { detail: { mode: "comment", on: n.id, text: "A reason for this: " } }))}>Suggest one</button></p>
           ) : undefined} />}
           <div class="pic"><div class="hub">
-            <p class="kind"><Mark g={g} kind={n.kind} />{k?.label}{n.group ? " · " + n.group : ""}{n.contested && <span class="contested">{String(g.challenge_words?.contested ?? "Contested")}</span>}</p>
-            <h1>{n.title}</h1>
+            <p class={"kind" + (ws && !lens ? " vh" : "")}><Mark g={g} kind={n.kind} />{k?.label}{n.group ? " · " + n.group : ""}{n.contested && <span class="contested">{String(g.challenge_words?.contested ?? "Contested")}</span>}</p>
+            {ws && !lens ? null : <h1>{n.title}</h1>}
             {n.sentence && <p class="lead">{rich(n.sentence)}</p>}
             <TagChips n={n} label={W("tags", "Tags")} hrefOf={(t) => href("/graph", { q: "#" + t })} />
             {n.body && n.body.split(/\n{2,}/).map((t) => <p class="nbody">{rich(t)}</p>)}

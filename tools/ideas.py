@@ -227,7 +227,7 @@ class Graph:
             for t in a["topics"]:
                 if t not in m.topics:
                     errors.append("area %s: topic %s is not in the graph" % (a["id"], t))
-            self.add("area/" + a["id"], "area", a["title"], a["sentence"])
+            self.add("area/" + a["id"], "area", a["title"], a["sentence"], title_fa=a.get("title_fa"), sentence_fa=a.get("sentence_fa"))
         area_of_topic = {}
         for t in m.topics:
             own = [a["id"] for a in areas if t in a["topics"]]

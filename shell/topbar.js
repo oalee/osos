@@ -67,6 +67,7 @@
   var brand = el('a', { 'class': 'ob-brand', href: ROOT + '/', id: 'ob-brand', 'aria-label': W('home', 'OSOS, home'), text: 'OSOS' });
   /* The doors (docs/UX-DESIGN.md section 2): People, Platform, Projects, Knowledge, then Add. The list, the words and the targets come from
      window.OSOS_NAV, which tools/inject_topbar.py writes into each page from `doors:` in site/map/views.yml. Nothing is named here. */
+  var EXFA = location.pathname.indexOf('/explore') === 0 && /[?&]lang=fa/.test(location.search);   /* the Explorer's own ?lang=fa: door words in Farsi */
   var NAV = window.OSOS_NAV || { doors: [], add: null, status: null };
   function here(m) {   /* an address prefix: "/path/" or "/path/#/hash" */
     var h = m.indexOf('#'), path = h < 0 ? m : m.slice(0, h), hash = h < 0 ? '' : m.slice(h);
@@ -76,7 +77,7 @@
   }
   function doorLinks(cls) {   /* the word, and under it the small honest note (basics, invite, English): in the link's name too, never colour alone */
     return NAV.doors.map(function (d) {
-      var a = el('a', { 'class': cls, href: d.target, 'data-door': d.id }, [el('span', { 'class': 'ob-dw', text: d.label })].concat(d.note ? [el('span', { 'class': 'ob-dn', text: d.note })] : []));
+      var a = el('a', { 'class': cls, href: d.target, 'data-door': d.id }, [el('span', { 'class': 'ob-dw', text: EXFA && d.label_fa ? d.label_fa : d.label })].concat(d.note ? [el('span', { 'class': 'ob-dn', text: d.note })] : []));
       if (d.note) a.setAttribute('aria-label', d.label + ', ' + d.note);
       a._m = d.match || [d.target]; return a;
     });

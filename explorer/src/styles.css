@@ -840,8 +840,8 @@ span.otog { cursor: default; }
 .gmain .fg-card.dock { bottom: 46px; }
 .gctl fieldset { border: 0; padding: 0; margin: 0.7rem 0; } .gctl legend, .gf > span { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 0.25rem; padding: 0; }
 .gf { display: block; margin: 0.7rem 0; } .gf input[type="range"] { width: 100%; }
-.gkinds { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.4rem; }
-.gkinds label, .gchk { display: flex; align-items: center; gap: 0.3rem; min-height: 30px; font-size: 0.82rem; }
+.gkinds { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 0.4rem; }
+.gkinds label, .gchk { overflow-wrap: anywhere; display: flex; align-items: center; gap: 0.3rem; min-height: 30px; font-size: 0.82rem; }
 .gkinds .mark { width: 1.05rem; height: 1.05rem; font-size: 0.6rem; margin-right: 0; }
 .gforces summary { min-height: 36px; display: flex; align-items: center; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
 .gfocus .sg { margin: 0.3rem 0; display: flex; }
@@ -912,3 +912,10 @@ body:has(.page.ws-page) nav[aria-label="This project"]{display:none}
 .ideas-home .idea-rows { list-style: none; padding: 0; margin: .4rem 0 1rem; }
 .ideas-home .idea-rows li { display: flex; flex-direction: column; gap: .1rem; padding: .45rem 0; border-top: 1px solid var(--line, #e3e6ea); }
 .ideas-home .idea-rows li:first-child { border-top: 0; }
+
+/* V6: a note's head (kind, category, title) comes first, above the reasons */
+.nhead { padding: 0.2rem 0 0.4rem; }
+.nhead h1 { margin: 0.1rem 0 0; }
+.ncat { display: inline-flex; align-items: center; gap: 0.3rem; }
+.ideas-home h2 .dot, .legend .dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; margin-inline-end: 0.4rem; }
+.ideas-home h2 .dot, .ncat .dot { margin-top: 0; align-self: center; }

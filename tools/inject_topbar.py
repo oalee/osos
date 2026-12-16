@@ -29,6 +29,8 @@ def nav(lang):
         if lang == "fa" and t.startswith("/en/") and os.path.exists(os.path.join(DIST, "fa", t[4:].split("#")[0], "index.html")):
             t = "/fa/" + t[4:]
         r = {"id": e.get("id"), "label": e.get("label_fa") if lang == "fa" and e.get("label_fa") else e["label"], "target": t, "match": e.get("match", [])}
+        if e.get("label_fa"):
+            r["label_fa"] = e["label_fa"]               # the Explorer shows it when its address says ?lang=fa
         note = (e.get("note_fa") if lang == "fa" else None) or e.get("note")   # the small honest label under the word (state: partial, invite)
         if note:
             r["note"] = note
