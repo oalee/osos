@@ -317,7 +317,7 @@ def block(lg, W, idea, objs, st, nxt=None, extra=(), with_idea=True, empty_text=
     if "obj" in parts:
         li = []
         for t, n, today, meas in objs:
-            x = e(t) + " " + chk_tag(lg, W, n)
+            x = e(t) + ("" if n is None else " " + chk_tag(lg, W, n))
             if meas:
                 x += '<span class="lmeta">%s: %s</span>' % (e(W["measured"]), e(meas))
             if today:
@@ -350,7 +350,7 @@ def objs_of(lg, W, items, checks, calc=None):
     """Objectives of a part: text, number of questions of its check (0 = no check yet), today's typed value or computed one."""
     out = []
     for o in items:
-        n = len(checks.get(o.get("check"), [])) if o.get("check") else 0
+        n = (len(checks.get(o.get("check"), [])) if o.get("check") else 0) if "check" in o else None
         today = None
         if o.get("today"):
             today = o["today"][lg]
