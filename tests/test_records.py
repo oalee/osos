@@ -8,11 +8,16 @@ import jsonschema  # noqa: E402
 from osos_records import loader, rules  # noqa: E402
 
 GOOD = {"id": "osos/I-900", "kind": "idea", "scope": "osos", "title": "A test idea", "sentence": "One short sentence.", "status": "proposed",
-        "audience": "general", "date": "2026-12-16", "lang": "en", "provenance": {"by": "ai", "model": "claude-sonnet-5-5"}}
+        "audience": "general", "date": "2026-12-16", "lang": "en", "provenance": {"by": "ai", "model": "claude-sonnet-5-5"},
+        "area": "platform", "extra": {"outside_platform": True}}
+AREA = {"id": "area/platform", "kind": "area", "scope": "area", "title": "The platform"}
+WAY = {"id": "way/w-1", "kind": "way", "scope": "way", "title": "A way", "status": "untested"}
+GOOD_LINKS = [("osos/I-900", "serves", "way/w-1")]       # a bank idea serves a way and has an area (tools/ideas.py)
 
 
 def store_with(*recs, links=()):
     s = loader.Store()
+    links = list(links) + GOOD_LINKS
     for r in recs:
         s.records[r["id"]] = copy.deepcopy(r)
         s.where[r["id"]] = ("test.yml", 1)
@@ -30,7 +35,7 @@ class T(unittest.TestCase):
         jsonschema.Draft202012Validator.check_schema(rules.load_schema())
 
     def test_good_record_passes(self):
-        out, _ = rules.validate(store_with(GOOD))
+        out, _ = rules.validate(store_with(GOOD, AREA, WAY))
         self.assertEqual(mine(out, GOOD["id"]), [])
 
     def test_bad_records_fail(self):
@@ -43,7 +48,7 @@ class T(unittest.TestCase):
             ("bad id", dict(GOOD, id="I-900"), "pattern id"),
         ]
         for name, rec, sub in cases:
-            out, _ = rules.validate(store_with(rec))
+            out, _ = rules.validate(store_with(rec, AREA, WAY))
             got = mine(out, rec["id"])
             self.assertTrue(got, name)
             if sub:
@@ -51,14 +56,14 @@ class T(unittest.TestCase):
 
     def test_missing_date_lang_provenance_is_a_note_not_a_disagreement(self):
         rec = {k: v for k, v in GOOD.items() if k not in ("date", "lang", "provenance")}
-        out, notes = rules.validate(store_with(rec))
+        out, notes = rules.validate(store_with(rec, AREA, WAY))
         self.assertEqual(mine(out, rec["id"]), [])
-        self.assertEqual(notes["missing date"][0], 1)
+        self.assertIn(rec["id"], notes["missing date"][1])
 
     def test_link_table(self):
         other = dict(GOOD, id="osos/I-901")
         topic = {"id": "topic/x", "kind": "topic", "scope": "topic", "title": "X"}
-        out, _ = rules.validate(store_with(GOOD, other, topic, links=[(GOOD["id"], "about", "topic/x"), (GOOD["id"], "about", other["id"]),
+        out, _ = rules.validate(store_with(GOOD, other, topic, AREA, WAY, links=[(GOOD["id"], "about", "topic/x"), (GOOD["id"], "about", other["id"]),
                                                                        (GOOD["id"], "relates-to", "osos/I-999")]))
         types = [(d.type, d.msg.split(" ")[0]) for d in mine(out, GOOD["id"])]
         self.assertIn(("link-table", "about"), types)          # about must point to a topic
