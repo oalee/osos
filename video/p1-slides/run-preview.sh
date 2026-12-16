@@ -4,7 +4,7 @@
 # The card of a scene is its "Preview card" line (flow: a > b > c, or chips: a | b; common/visuals_cards.py), not its "Visual idea" line,
 # which describes the diagram the video should get. Voice and pace as the layman pilot (Kokoro af_heart, speed 0.88, pause 1.6 s).
 # Writes video/out/<stem>-preview.mp4, .vtt, .jpg and .check.json (gate as p4-best/run-osos.sh: word error rate <= 5% in total,
-# no scene above 10%; our own threshold). A preview is for the author; it is never listed in video/publish.txt.
+# no scene above 10%; our own threshold). A preview may be listed in video/publish.txt as a labelled placeholder (the author, 2026-12-16).
 . "$(dirname "$0")/../common/lib.sh"
 need_models kokoro-v1.0.onnx voices-v1.0.bin
 export VIDEO_PAD="${VIDEO_PAD:-1.6}" SPEED="${SPEED:-0.88}"

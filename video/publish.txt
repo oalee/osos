@@ -5,3 +5,8 @@ osos-0-idea-en
 # AI drafts, speech check passed, not yet watched or heard by a person (video/out/*.check.json); the landing labels them so
 osos-pilot-layman-en
 osos-pilot-layman-fa
+# Listening previews of the propaganda series, plain cards, placeholders until the diagrams are drawn (the author, 2026-12-16: 'use the new video as placeholder')
+propaganda-origins-en-preview
+propaganda-a-unconscious-en-preview
+propaganda-b-bernays-en-preview
+propaganda-c-techniques-en-preview

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-12 19:57+0000\n"
+"POT-Creation-Date: 2026-12-12 23:41+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -5973,9 +5973,33 @@ msgstr ""
 #. type: Bullet: '- '
 #: decisions.md
 msgid ""
+"**Idea, refined (2026-12-13):** The author: an idea does not belong to a "
+"person; a person recorded or proposed it first. Picture the People pages "
+"holding all the scientists, such as Ibn Sina, al-Khwarizmi, Newton and "
+"Einstein, each shown as having proposed their ideas (put into plain "
+"English). So an idea links to people by \"first proposed by\" or \"first "
+"recorded by\", never by \"owned by\"; this holds for today's members too, "
+"the author included."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
 "**Coordinator's notes:** profiles of historical people would be marked as "
 "written by others from sources, not by the person; every claim needs a "
-"source. Saved as an idea; nothing is built."
+"source. \"First\" is often disputed or shared (two people at once, or an "
+"earlier source found later), so the link should allow several people, each "
+"with a source, and say \"disputed\" when the sources disagree. Today's "
+"profile page lists ideas as the author's own; under this rule the wording "
+"would become \"ideas first recorded by the author\". Saved as an idea; "
+"nothing is built."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid ""
+"2026-12-13 refined: ideas are not owned; people are linked as the first to "
+"propose or record them (AI draft; not confirmed by a person)"
 msgstr ""
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,

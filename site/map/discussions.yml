@@ -16,16 +16,16 @@ stages:
 - recorded
 coverage:
   ideas: 58
-  steps: 222
+  steps: 227
   in_log: 31
   quote_exact: 6
   quote_edited: 26
-  quote_not_in_log: 10
+  quote_not_in_log: 11
   private_pending: 18
   challenged: 5
   with_commits: 40
   comments: 0
-  no_author_words: 17
+  no_author_words: 16
 discussions:
 - id: osos/I-002
   title: A visible history for every page and record
@@ -3338,18 +3338,31 @@ discussions:
   kind: idea
   state: proposed
   story:
-    said: The author, 2026-12-12, in a conversation that is not public.
+    said: The author, 2026-12-12. Part of the talk is not public.
     challenged: Nothing on record yet.
-    changed: '2026-12-12: recorded as an idea from the author''s direction (AI draft; not confirmed by a person).'
+    changed: '2026-12-13: refined: ideas are not owned; people are linked as the first to propose or record them (AI draft; not confirmed by a person).'
     state: generated
   stages:
-    said: 1
+    said: 2
     challenged: 0
-    decided: 1
-    recorded: 3
+    decided: 2
+    recorded: 6
   pending: 1
   steps:
   - n: 1
+    type: quote
+    at: '2026-12-12'
+    by: author
+    quote: ideas first recorded by the author
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-053
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
     type: private
     at: '2026-12-12'
     by: author
@@ -3358,8 +3371,8 @@ discussions:
     consent: pending
     note: The record rests on the author's instructions of this day. Their words are not in the public log. Nothing is shown until the author releases an excerpt.
     stage: said
-    turning: true
-  - n: 2
+    turning: false
+  - n: 3
     type: change
     at: '2026-12-12'
     text: recorded as an idea from the author's direction (AI draft; not confirmed by a person)
@@ -3370,7 +3383,7 @@ discussions:
     stage: decided
     consent: public
     turning: true
-  - n: 3
+  - n: 4
     type: commit
     at: '2026-12-12'
     commit: 755e49d
@@ -3382,7 +3395,7 @@ discussions:
     stage: recorded
     consent: public
     turning: false
-  - n: 4
+  - n: 5
     type: commit
     at: '2026-12-12'
     commit: 8b13fd8
@@ -3394,7 +3407,7 @@ discussions:
     stage: recorded
     consent: public
     turning: false
-  - n: 5
+  - n: 6
     type: commit
     at: '2026-12-12'
     commit: baec51c
@@ -3403,6 +3416,53 @@ discussions:
       kind: git
       why: names the record
     text: Ideas I-052 (a collaboration measure for every person) and I-053 (historical scientists with profiles, in the tree of knowledge), from the author's direction
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 7
+    type: change
+    at: '2026-12-13'
+    text: 'refined: ideas are not owned; people are linked as the first to propose or record them (AI draft; not confirmed by a person)'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-053
+    stage: decided
+    consent: public
+    turning: false
+  - n: 8
+    type: commit
+    at: '2026-12-13'
+    commit: 9bd0fbe
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: Versions for every page, side-by-side compare (also experiments), history tab and history bar; I-053 refined. AI draft, not reviewed by a person.
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 9
+    type: commit
+    at: '2026-12-13'
+    commit: 417508d
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'I-053: neutral wording. AI draft, not reviewed by a person.'
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 10
+    type: commit
+    at: '2026-12-13'
+    commit: 856cfe2
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'I-053 refined: ideas are not owned; people are linked as the first to propose or record them (the author, 2026-12-13). AI draft, not reviewed by a person.'
     stage: recorded
     consent: public
     turning: false

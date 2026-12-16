@@ -181,13 +181,13 @@ videos:
     part: 1
     pipeline: p1-slides
     scripts: {en: propaganda-origins-en}
-    stems: {}
+    stems: {en: propaganda-origins-en-preview}   # listening preview with plain cards, a placeholder until the diagrams are drawn (the author, 2026-12-16)
     explains: {en: "Propaganda, from the beginning, part 1. Rulers spread their own story long before the word existed; the word comes from a Church office founded in Rome in 1622; it got its bad name in the First World War."}
     versions:
       - n: 1
         state: draft
         date: 2026-12-13
-        what: {en: "First draft of the text, 6 scenes, 381 words, a little over two minutes. Not rendered: the diagrams described in the text are not drawn yet."}
+        what: {en: "First draft of the text, 6 scenes, 381 words, a little over two minutes. Shown as a placeholder: the real voice over plain cards; the diagrams described in the text are not drawn yet."}
     records: [osos/I-019, osos/D-025, osos/D-026]
     links:
       - {text: "Next, part 2: Your mind can be steered", href: /en/video/propaganda-a-unconscious/}
@@ -204,13 +204,13 @@ videos:
     part: 2
     pipeline: p1-slides
     scripts: {en: propaganda-a-unconscious-en}
-    stems: {}
+    stems: {en: propaganda-a-unconscious-en-preview}   # listening preview with plain cards, a placeholder until the diagrams are drawn (the author, 2026-12-16)
     explains: {en: "Propaganda, from the beginning, part 2. Much of the mind runs by itself and takes in suggestions: memory, hypnosis, what we hear often, what others do, our own group. Whoever knows these paths can use them."}
     versions:
       - n: 2
         state: draft
         date: 2026-12-13
-        what: {en: "Rewritten and shortened: 7 scenes, 397 words, about two and a half minutes. Suggestion and hypnosis are new. Not rendered: the diagrams described in the text are not drawn yet."}
+        what: {en: "Rewritten and shortened: 7 scenes, 397 words, about two and a half minutes. Suggestion and hypnosis are new. Shown as a placeholder: the real voice over plain cards; the diagrams described in the text are not drawn yet."}
       - n: 1
         state: rejected
         date: 2026-12-13
@@ -238,13 +238,13 @@ videos:
     part: 3
     pipeline: p1-slides
     scripts: {en: propaganda-b-bernays-en}
-    stems: {}
+    stems: {en: propaganda-b-bernays-en-preview}   # listening preview with plain cards, a placeholder until the diagrams are drawn (the author, 2026-12-16)
     explains: {en: "Propaganda, from the beginning, part 3. Edward Bernays, Freud's nephew: from a wartime government office to the new name “public relations”, his view that the few must guide the public, the engineering of consent; and a president who used the new opinion polls."}
     versions:
       - n: 2
         state: draft
         date: 2026-12-13
-        what: {en: "Rewritten and shortened: 7 scenes, 489 words, just under three minutes, told in Bernays's own words; Roosevelt and the polls are new. Not rendered: the diagrams described in the text are not drawn yet."}
+        what: {en: "Rewritten and shortened: 7 scenes, 489 words, just under three minutes, told in Bernays's own words; Roosevelt and the polls are new. Shown as a placeholder: the real voice over plain cards; the diagrams described in the text are not drawn yet."}
       - n: 1
         state: replaced
         date: 2026-12-12
@@ -271,13 +271,13 @@ videos:
     part: 4
     pipeline: p1-slides
     scripts: {en: propaganda-c-techniques-en}
-    stems: {}
+    stems: {en: propaganda-c-techniques-en-preview}   # listening preview with plain cards, a placeholder until the diagrams are drawn (the author, 2026-12-16)
     explains: {en: "Propaganda, from the beginning, part 4. Public relations today: nearly seven specialists for every journalist in the United States. Then one trick to know well, the fake member who makes a whole group look crazy, and what a viewer can do."}
     versions:
       - n: 2
         state: draft
         date: 2026-12-13
-        what: {en: "Rewritten and shortened: 7 scenes, 424 words, about two and a half minutes. Public relations today is new; the fake member stays. Not rendered: the diagrams described in the text are not drawn yet."}
+        what: {en: "Rewritten and shortened: 7 scenes, 424 words, about two and a half minutes. Public relations today is new; the fake member stays. Shown as a placeholder: the real voice over plain cards; the diagrams described in the text are not drawn yet."}
       - n: 1
         state: replaced
         date: 2026-12-12

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-12 19:56+0000\n"
+"POT-Creation-Date: 2026-12-12 23:40+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -34,7 +34,11 @@ msgid ""
 "input for scripts, not a script. It was prepared for idea `osos/I-019` in "
 "the [decisions log](../../../decisions.md). Every fact below was fetched on "
 "**2026-12-12**; \"fetched\" means the page or the Crossref record was opened"
-" that day. Entries are in [references.bib](../references.bib).\n"
+" that day. On **2026-12-13** the series was rewritten after the author "
+"rejected part 1; the facts added that day are in [their own section](#added-"
+"on-2026-12-13-the-rewritten-series), which also says where the sources "
+"differ from the author's version. Entries are in "
+"[references.bib](../references.bib).\n"
 msgstr ""
 
 #. type: Plain text
@@ -565,6 +569,304 @@ msgstr ""
 #. type: Title ##
 #: projects/explaining-propaganda/research/video-series-facts.md
 #, no-wrap
+msgid "Added on 2026-12-13: the rewritten series"
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid ""
+"**Why this section exists.** The author watched the preview of part 1 on "
+"2026-12-13 and rejected it: too much hedging. The series was rewritten to "
+"state plainly what is well supported and to leave out what is not. The "
+"author named new content: propaganda is as old as humanity; the word comes "
+"from the Church; Bernays's argument that the public should be guided; "
+"Roosevelt and polling; public relations departments today. Every entry below"
+" was fetched on **2026-12-13** from the page named. \"Read in full\" means "
+"the text itself was opened and searched; otherwise the entry says what was "
+"read. Where a source differs from the author's version, it is said under "
+"[Where the sources and the author's version differ](#where-the-sources-and-"
+"the-authors-version-differ), and the narration leaves that point out; it "
+"does not argue with it.\n"
+msgstr ""
+
+#. type: Title ###
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid "The word and the old practice (part 1)"
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid ""
+"**D1. The word \"propaganda\" comes from a department of the Catholic Church founded in Rome in 1622, the Sacred Congregation *de Propaganda Fide*, \"for propagating the faith\".**\n"
+"Source: [Catholic Encyclopedia (1911), \"Sacred Congregation of Propaganda\"](https://www.newadvent.org/cathen/12456a.htm), article by U. Benigni. Read in full, 2026-12-13.\n"
+"Evidence: \"The Sacred Congregation de Propaganda Fide, whose official title is \"sacra congregatio christiano nomini propagando\" is the department of the pontifical administration charged with the spread of Catholicism and with the regulation of ecclesiastical affairs in non-Catholic countries.\" \"The honour of accomplishing this belongs to Gregory XV (1621-23). On 6 Jan., 1622, the pope summoned thirteen cardinals and two prelates, to whom he announced his intention of constituting a permanent and well-organized congregation for the propagation of Catholicism\". \"on 22 June of the same year appeared the Bull \"Inscrutabili Divinae\", by which the Sacred Congregation de propaganda fide was instituted, composed of thirteen cardinals and two prelates\".\n"
+"Limits: the encyclopedia is a Catholic reference work of 1911, not a modern history. Its college for training missionaries came later: \"the Bull \"Immortalis Dei\", of 1 Aug., 1627\", under Urban VIII. The dictionary that Bernays quotes in 1928 (D2) gives 1627 for the congregation too; that mixes up the congregation (1622) and its college (1627). Say 1622. The Vatican's own page for today's Dicastery for Evangelization was opened and says nothing about 1622. Etymonline, Britannica and the Notre Dame archive page refused the request (errors 403 and 404), so the date when the word entered English is **NOT VERIFIED** and is not used.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid ""
+"**D2. In 1928 Bernays himself traced the word to the cardinals in Rome and said that it got its bad name in the First World War.**\n"
+"Source: [Bernays, *Propaganda* (1928), Project Gutenberg ebook 78634](https://www.gutenberg.org/ebooks/78634), chapter II, \"The New Propaganda\". Read in full (the text file was downloaded and searched), 2026-12-13.\n"
+"Evidence: \"I am aware that the word “propaganda” carries to many minds an unpleasant connotation. Yet whether, in any instance, propaganda is good or bad depends upon the merit of the cause urged, and the correctness of the information published.\" He quotes a dictionary: \"A society of cardinals, the overseers of foreign missions\". He quotes *Scientific American*: \"The change took place mainly during the late war when the term took on a decidedly sinister complexion.\" His own definition: \"The mechanism by which ideas are disseminated on a large scale is propaganda, in the broad sense of an organized effort to spread a particular belief or doctrine.\"\n"
+"Limits: Bernays is arguing that the word deserves a good name; he is a party to the question. The issue and date of the *Scientific American* piece are not given in the book and were not looked up.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid ""
+"**D3. About 2,500 years ago the Persian king Darius I had the story of how he became king cut into a cliff at Behistun, in three languages, and wrote that he sent it to all the provinces.**\n"
+"Source: [L. W. King and R. C. Thompson, *The Sculptures and Inscription of Darius the Great on the Rock of Behistûn in Persia* (1907), the Persian text, on Wikisource](https://en.wikisource.org/wiki/The_Sculptures_and_Inscription_of_Darius_the_Great_on_the_Rock_of_Behist%C3%BBn_in_Persia/Annotated/The_Persian_Text); [Livius.org, \"Behistun\"](https://www.livius.org/articles/place/behistun/) (Jona Lendering). Both read through a page reader that returned the quoted sentences, 2026-12-13.\n"
+"Evidence: the inscription opens \"I am Darius [Dâryavuš], the great king, king of kings, the king of Persia [Pârsa], the king of countries\". Paragraph 70: \"it was composed on clay tablets and on parchment.\" \"Afterwards this inscription I sent off everywhere among the provinces.\" Paragraph 60: \"For the sake of the people, do not conceal it.\" Livius: \"it was the logical place for the Persian king Darius I the Great (r.522-486) to proclaim his military victories\"; \"Darius tells us how the supreme god Ahuramazda choose him to dethrone an usurper named Gaumâta\"; the text is in Old Persian, Babylonian and Elamite; the events are dated 522 to 519 BCE.\n"
+"Limits: this is the king's own account of a disputed succession; the video says only that he had his version cut in stone and sent out, not whether it is true. Neither source uses the word \"propaganda\"; calling it an early case of the same practice is our reading. That a copy in Aramaic was found at Elephantine in Egypt comes only from a search summary of an encyclopedia page, **NOT VERIFIED**, and is not used. The Encyclopaedia Iranica entry refused the request (403). The translation is from 1907; newer ones word paragraph 70 differently, so do not put the sentence on screen as an exact quote of Darius.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid ""
+"**D4. The Roman emperor Augustus wrote an account of his own deeds, wanted it engraved on bronze before his tomb, and copies in Latin and Greek stood on temples in what is now Turkey.**\n"
+"Source: [Introduction to the *Res Gestae Divi Augusti*, Loeb Classical Library edition, on Bill Thayer's LacusCurtius site (University of Chicago)](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/Introduction*.html). Read through a page reader that returned the quoted sentences, 2026-12-13.\n"
+"Evidence: it is \"the account of his steward­ship which the Emperor Augustus left among the papers deposited with the Vestal Virgins before his death\"; he wished \"a résumé of his acts which he wished to have engraved upon bronze tablets to be set up before his mausoleum\"; \"for by far the greater portion of the document we have the actual words of Augustus\"; the copy at Ancyra (today Ankara) has \"both the Latin text and a Greek version\"; further copies were found at Apollonia and at Antioch in Pisidia.\n"
+"Limits: the introduction does not call it propaganda; that is our reading. The editor's name and year of the Loeb volume were not on the page read.\n"
+msgstr ""
+
+#. type: Title ###
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid "Suggestion and hypnosis (part 2)"
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid ""
+"**D5. Hypnosis is real, defined by psychologists, and it works through suggestion.**\n"
+"Source: [American Psychological Association, Division 30 (Society of Psychological Hypnosis), official definitions](https://www.apadivisions.org/division-30/about); the paper behind them: [Elkins, Barabasz, Council and Spiegel 2015, American Journal of Clinical Hypnosis 57, 378–385, DOI 10.1080/00029157.2015.1011465](https://doi.org/10.1080/00029157.2015.1011465) (abstract read at Europe PMC). Fetched 2026-12-13.\n"
+"Evidence: hypnosis is \"A state of consciousness involving focused attention and reduced peripheral awareness characterized by an enhanced capacity for response to suggestion.\" Hypnotizability is \"An individual's ability to experience suggested alterations in physiology, sensations, emotions, thoughts or behavior during hypnosis.\"\n"
+"Limits: the definition deliberately leaves open how hypnosis works (\"allowing for alternative theories of the mechanisms\"). Nothing here says a hypnotised person can be made to do anything at all; the scripts do not say that.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid ""
+"**D6. In 85 controlled experiments with 3,632 people, hypnosis with a direct suggestion reduced pain, by 42 percent in the people who respond most and 29 percent in those in the middle.**\n"
+"Source: [Thompson and others 2019, Neuroscience and Biobehavioral Reviews 99, 298–310, DOI 10.1016/j.neubiorev.2019.02.013](https://doi.org/10.1016/j.neubiorev.2019.02.013). Abstract read in full at Europe PMC, 2026-12-13.\n"
+"Evidence: \"Eighty-five eligible studies (primarily crossover trials) were identified, consisting of 3632 participants\". \"optimal pain relief was obtained for hypnosis with direct analgesic suggestion administered to high and medium suggestibles, who respectively demonstrated 42% (p < .001) and 29% (p < .001) clinically meaningful reductions in pain. Minimal benefits were found for low suggestibles. These findings suggest that hypnotic intervention can deliver meaningful pain relief for most people\".\n"
+"Limits: pain made in a laboratory in healthy volunteers; the authors ask for clinical data on long-lasting pain. People differ: those who respond little got little. Only the abstract was read.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid ""
+"**D7. A wrong detail suggested after an event can change what people remember, and some people come to remember whole events that never happened.**\n"
+"Source: [Loftus 2005, \"Planting misinformation in the human mind: a 30-year investigation of the malleability of memory\", Learning & Memory 12, 361–366, DOI 10.1101/lm.94705](https://doi.org/10.1101/lm.94705). Abstract read in full at Europe PMC, 2026-12-13. The first experiment of this line: [Loftus and Palmer 1974, Journal of Verbal Learning and Verbal Behavior 13, 585–589, DOI 10.1016/S0022-5371(74)80011-3](https://doi.org/10.1016/S0022-5371(74)80011-3) (only the Crossref record was confirmed).\n"
+"Evidence: \"The misinformation effect refers to the impairment in memory for the past that arises after exposure to misleading information. The phenomenon has been investigated for at least 30 years\". The review ends with work on \"the processes by which people come to believe falsely that they experienced rich complex events that never, in fact, occurred.\"\n"
+"Limits: \"some groups of individuals are more susceptible than others\", and warnings \"sometimes work\". The well-known details of the 1974 experiment (the words \"smashed\" and \"hit\", the broken glass) could not be read at the source today (the publisher's page refused), so they are **NOT VERIFIED** here and the script does not use them.\n"
+msgstr ""
+
+#. type: Title ###
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid "Bernays in his own words (part 3)"
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid ""
+"**D8. Bernays wrote that an \"intelligent minority\" must guide the public.**\n"
+"Source: [Bernays, *Propaganda* (1928), Project Gutenberg ebook 78634](https://www.gutenberg.org/ebooks/78634). Read in full, 2026-12-13.\n"
+"Evidence, chapter I: \"We are governed, our minds are molded, our tastes formed, our ideas suggested, largely by men we have never heard of.\" \"It is they who pull the wires which control the public mind, who harness old social forces and contrive new ways to bind and guide the world.\" Chapter II: \"But clearly it is the intelligent minorities which need to make use of propaganda continuously and systematically.\" \"Only through the active energy of the intelligent few can the public at large become aware of and act upon new ideas.\" Chapter IV: \"If we understand the mechanism and motives of the group mind, is it not possible to control and regiment the masses according to our will without their knowing it? The recent practice of propaganda has proved that it is possible, at least up to a certain point and within certain limits.\" Chapter VI: \"Ours must be a leadership democracy administered by the intelligent minority who know how to regiment and guide the masses.\"\n"
+"Limits: his own claims about his own trade (see B4, B14). The words \"at least up to a certain point and within certain limits\" are his.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid ""
+"**D9. Bernays gave the propagandist a new name, \"public relations counsel\", and kept the work.**\n"
+"Source: [Bernays, *Propaganda* (1928)](https://www.gutenberg.org/ebooks/78634), chapter II, read in full; [*Crystallizing Public Opinion* (1923), Gutenberg 61364](https://www.gutenberg.org/ebooks/61364) (see B8); his own later account in the BBC series *The Century of the Self* (2002), as transcribed by [DeSmog, \"Drilled\", season 3, episode 6](https://www.desmog.com/s3ep6-manipulating-masses-and-predicting-future-edward-bernays-and-w-howard-chase/). Fetched 2026-12-13.\n"
+"Evidence, 1928: \"New activities call for new nomenclature. The propagandist who specializes in interpreting enterprises and ideas to the public, and in interpreting the public to promulgators of new enterprises and ideas, has come to be known by the name of “public relations counsel.”\" 1923, first line of the book: \"A new phrase has come into the language--counsel on public relations\". The interview, in the DeSmog transcript: \"propaganda had a sort of bad connotation because of the Germans. So what I did was to try to find some other word, and we came up with counsel on public relations.\" And: \"When I came back to the United States, I decided that if you could use propaganda for war, you could certainly use it for peace.\"\n"
+"Limits: the interview wording differs between transcripts on the web (\"got to be a bad word\" in others; \"Council\" for \"counsel\"); the film itself was not watched today. So the narration gives the sense and does not quote the interview. The two book quotes are exact. See the section on differences below: he kept using the word \"propaganda\" in 1928, and he was not the only founder of the trade (Do not say, 5).\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid ""
+"**D10. In 1947 Bernays called this work \"the engineering of consent\" and wrote that a leader often cannot wait for the people to understand.**\n"
+"Source: [Bernays 1947, \"The Engineering of Consent\", The Annals of the American Academy of Political and Social Science 250, 113–120, DOI 10.1177/000271624725000116](https://doi.org/10.1177/000271624725000116); the full text was read in a scan of the journal pages kept by the Internet Archive ([archived PDF](https://web.archive.org/web/20120813014102/http://gromitinc.com/lego/Library/Engineering_of_consent.pdf)). Read in full, 2026-12-13.\n"
+"Evidence: \"We reject government authoritarianism or regimentation, but we are willing to take action suggested to us by the written or spoken word. The engineering of consent is the very essence of the democratic process, the freedom to persuade and suggest.\" \"The average American adult has only six years of schooling behind him. With pressing crises and decisions to be faced, a leader frequently cannot wait for the people to arrive at even general understanding. In certain cases, democratic leaders must play their part in leading the public through the engineering of consent to socially constructive goals and values.\" He names the wartime office as the start: \"During World War I, the famous Committee on Public Information, organized by George Creel, dramatized in the public's consciousness the effectiveness of the war of words.\" And: \"In 1923 I defined this profession in my book, Crystallizing Public Opinion\".\n"
+"Limits: the same essay says the leader must also use \"the educational processes ... to bring about as complete an understanding as possible\", and \"Under no circumstances should the engineering of consent supersede or displace the functions of the educational system\". The scan is a copy on a private site saved by the Internet Archive, not the publisher's file; the citation matches the Crossref record.\n"
+msgstr ""
+
+#. type: Title ###
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid "Roosevelt and polling (part 3)"
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid ""
+"**D11. From 1940 President Franklin Roosevelt had the Princeton psychologist Hadley Cantril measure American opinion for him in private, starting with help for Britain.**\n"
+"Source: [Sudman 1982, \"The Presidents and the Polls\", Public Opinion Quarterly 46, 301–310, DOI 10.1086/268728](https://doi.org/10.1086/268728) (the presidential address of the American Association for Public Opinion Research; [PDF at aapor.org](https://aapor.org/wp-content/uploads/2022/11/Public-Opin-Q-1982-SUDMAN-301-10.pdf), read in full); [Roper Center, Cornell University, \"A History of Presidential Pollsters\"](https://ropercenter.cornell.edu/elections-and-presidents/history-presidential-pollsters). Fetched 2026-12-13.\n"
+"Evidence, Sudman: \"Roosevelt's first use of polls was in 1940 when he carefully studied public attitudes on aid to England. He requested that the same questions be asked periodically so that trends could be followed.\" \"Just as FDR reached out to the American people with his fireside chats, he listened to them through opinion polls.\" Roper Center: \"As the threat of war grew, Roosevelt turned to Handley Cantril of the Office of Public Opinion Research in Princeton to provide him insights into American public opinion for effective governing.\" \"Cantril gathered and interpreted public polling for the president, often before release.\"\n"
+"Limits: the Roper page spells the first name \"Handley\"; it is Hadley. Sudman's account rests on Cantril's own memoir.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid ""
+"**D12. Roosevelt used the polls to lead: to bring the public around to the course he thought best, not to pick what was popular.**\n"
+"Source: [Sudman 1982](https://aapor.org/wp-content/uploads/2022/11/Public-Opin-Q-1982-SUDMAN-301-10.pdf), who quotes Hadley Cantril's memoir *The Human Dimension: Experiences in Policy Research* (Rutgers University Press, 1967), pages 41 to 42. Read in full (Sudman), 2026-12-13.\n"
+"Evidence, Cantril as quoted by Sudman: \"Roosevelt regarded the reports sent him the way a general would regard information turned in by his intelligence services as he planned the strategy of a campaign. As far as I am aware, Roosevelt never altered his goals because public opinion appeared against him or was uninformed. Rather he utilized such information to try to bring the public around more quickly or more effectively to the course of action he felt was best for the country.\" Sudman's own words: FDR used opinion research \"not to promote programs and policies because they would be popular, but to guide the president as to how to lead the American people.\" \"He was always ahead, but not too far ahead of public sentiments.\"\n"
+"Limits: the memoir itself was not opened (the scan at the Internet Archive is for borrowing only), so the Cantril quote is second-hand, from a scholarly article that gives the pages. Cantril also wrote: \"no claim is made that the data provided the president were crucial in his decisions.\" A thesis found in a search reads the same material as Roosevelt reflecting opinion more than leading it; it was not opened. Steele 1974, \"The Pulse of the People. Franklin D. Roosevelt and the Gauging of American Public Opinion\" (Journal of Contemporary History 9, 195–216, [DOI 10.1177/002200947400900409](https://doi.org/10.1177/002200947400900409)), is the standard historical article; only its Crossref record was confirmed.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid ""
+"**D13. In 1943 a poll of more than 2,000 farmers showed that they did not know the government's farm programme, and Cantril advised the president to explain it in simple words.**\n"
+"Source: [Sudman 1982](https://aapor.org/wp-content/uploads/2022/11/Public-Opin-Q-1982-SUDMAN-301-10.pdf), from Cantril's memoir. Read in full, 2026-12-13.\n"
+"Evidence: \"Cantril conducted a survey of a specially designed national sample of over 2,000 American farmers. The outstanding disclosure of this survey was the widespread ignorance of farmers about the administration's farm program, although farm groups in Washington apparently assumed that the farmer was well informed.\" \"Cantril recommended that the primary aim in a speech should be clarification, sacrificing, if necessary, emotional oratory for simple phrasing.\" Cantril then \"got a letter from the president commending the report as both surprising and instructive.\"\n"
+"Limits: second-hand from the memoir, as D12. The source does not say what the speech then said or what farmers thought afterwards.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid ""
+"**D14. Roosevelt said in a radio talk in 1938 that liberty needs a people \"well enough informed\" to keep control of its government.**\n"
+"Source: Franklin D. Roosevelt, Fireside Chat of 14 April 1938: [The American Presidency Project, University of California, Santa Barbara](https://www.presidency.ucsb.edu/documents/fireside-chat-15) (date and the phrase confirmed); the full sentence was read in [*The Fireside Chats of Franklin Delano Roosevelt*, Project Gutenberg ebook 5767](https://www.gutenberg.org/ebooks/5767). Fetched 2026-12-13.\n"
+"Evidence: \"Therefore, the only sure bulwark of continuing liberty is a government strong enough to protect the interests of the people, and a people strong enough and well enough informed to maintain its sovereign control over its government.\"\n"
+"Limits: the talk is about the economy, not about polls. It shows what he said about an informed people; it is not a statement about polling.\n"
+msgstr ""
+
+#. type: Title ###
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid "Public relations today (part 4)"
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid ""
+"**D15. In the United States about 314,500 people worked as public relations specialists in 2025, against about 47,100 news analysts, reporters and journalists.**\n"
+"Source: US Bureau of Labor Statistics, Occupational Outlook Handbook: [Public Relations Specialists](https://www.bls.gov/ooh/media-and-communication/public-relations-specialists.htm) (page last modified 30 November 2026) and [News Analysts, Reporters, and Journalists](https://www.bls.gov/ooh/media-and-communication/reporters-correspondents-and-broadcast-news-analysts.htm). Fetched 2026-12-13.\n"
+"Evidence: public relations specialists: about 314,500 jobs in 2025; median pay 74,750 dollars a year in May 2025; projected growth 2 percent from 2025 to 2035. The Bureau's description: \"Public relations specialists create and maintain a positive public image for the clients they represent.\" News analysts, reporters and journalists: 47,100 jobs in 2025; projected change minus 6 percent. The ratio, 314,500 to 47,100, is about 6.7 to 1 (our arithmetic).\n"
+"Limits: one country. The count is of one job title; public relations managers, and people who do this work under other titles, are not in it. The figures were returned by a page reader; check them on the page before they go on screen. A world figure is not used: the estimates found in a search run from about 20 billion dollars a year (the agencies counted by an industry magazine) to over 100 billion (market-research firms that do not show their method), **NOT VERIFIED**.\n"
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid ""
+"**D16. The United States federal government spent about 1 billion dollars a year on advertising and public relations contracts, and employed about 4,400 to 5,200 public relations staff.**\n"
+"Source: [US Government Accountability Office, \"Public Relations Spending: Reported Data on Related Federal Activities\", GAO-16-877R, 30 September 2016](https://www.gao.gov/products/gao-16-877r). Summary page fetched 2026-12-13.\n"
+"Evidence: \"the federal government spent about $1 billion a year during fiscal years 2006-2015 on advertising and PR contracts.\" Salaries for public relations employees \"averaged about $430 million per year during fiscal years 2006-2014.\" Their number \"ranged from a low of 4,422 in fiscal year 2006 to a high of 5,238 in fiscal year 2011.\"\n"
+"Limits: the figures end in 2015. Much of this is ordinary public information (recruiting, health campaigns). The report itself (the PDF) was not opened, only its summary page.\n"
+msgstr ""
+
+#. type: Title ###
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
+msgid "Where the sources and the author's version differ"
+msgstr ""
+
+#. type: Plain text
+#: projects/explaining-propaganda/research/video-series-facts.md
+msgid ""
+"These are for the author and the coordinator. None of this is put into the "
+"narration as doubt; the narration says what the sources support and leaves "
+"the rest out."
+msgstr ""
+
+#. type: Bullet: '1. '
+#: projects/explaining-propaganda/research/video-series-facts.md
+msgid ""
+"**Roosevelt.** The author's version: Roosevelt thought that with scientific "
+"polling, when people understand what is going on and a policy is explained "
+"to them, they will choose what is right for themselves. No source found "
+"today has Roosevelt saying this, and it must not be shown as a quote. What "
+"the sources show is close in one half and different in the other. Close: he "
+"said liberty needs a people \"well enough informed\" (D14), and a poll that "
+"found people did not know a programme led to the advice to explain it in "
+"simple words (D13). Different: the man who ran the polls says Roosevelt "
+"\"never altered his goals\" because of opinion, and used the polls \"to try "
+"to bring the public around ... to the course of action he felt was best for "
+"the country\" (D12). That is leading the public where the leader thinks "
+"right, which is nearer to Bernays (D10) than to people choosing for "
+"themselves. The narration tells what he did (D11 to D14) in his and "
+"Cantril's words."
+msgstr ""
+
+#. type: Bullet: '2. '
+#: projects/explaining-propaganda/research/video-series-facts.md
+msgid ""
+"**\"Bernays renamed propaganda public relations.\"** Supported by his own "
+"account (D9), with two details the narration respects by its wording: the "
+"name he coined was \"counsel on public relations\", in 1923, for the person;"
+" and five years later he still called his book *Propaganda* and argued for "
+"the word (D2). He also was not the only founder of the trade (Do not say, "
+"5). The narration says he gave the work a new name and kept the work."
+msgstr ""
+
+#. type: Bullet: '3. '
+#: projects/explaining-propaganda/research/video-series-facts.md
+msgid ""
+"**\"Bernays's methods worked, and they still work.\"** That the methods are "
+"used everywhere today is well supported (D15, D16). That suggestion, "
+"repetition, the pull of the crowd and of one's own group move people is well"
+" supported (D5 to D7, C1, C5, C6). For Bernays's own campaigns the evidence "
+"of what they achieved is mostly his own telling (B13, B14), and careful "
+"tests of election campaigns find small effects (C10). So the narration "
+"states that the mind can be steered and that the trade is everywhere, and "
+"tells no story of a single Bernays campaign that changed a country. The "
+"cigarette parade of 1929 is left out for that reason."
+msgstr ""
+
+#. type: Bullet: '4. '
+#: projects/explaining-propaganda/research/video-series-facts.md
+msgid ""
+"**\"Psychology knows the unconscious exists.\"** Supported in the sense of "
+"A3 to A5: much of what the mind does happens without our noticing. The "
+"narration says exactly that. It does not present Freud's own theory as "
+"proven (A1), and it does not need to: Freud is named only as Bernays's "
+"uncle."
+msgstr ""
+
+#. type: Bullet: '5. '
+#: projects/explaining-propaganda/research/video-series-facts.md
+msgid ""
+"**\"People can be hypnotized.\"** Supported (D5, D6), with one detail kept "
+"in the narration as a plain fact, not a doubt: people differ, and most, not "
+"all, respond."
+msgstr ""
+
+#. type: Bullet: '6. '
+#: projects/explaining-propaganda/research/video-series-facts.md
+msgid ""
+"**The date.** Bernays's 1928 book quotes a dictionary that dates the "
+"cardinals' congregation to 1627. The Church's own encyclopedia gives 1622 "
+"for the congregation and 1627 for its college (D1). The script says 1622."
+msgstr ""
+
+#. type: Title ##
+#: projects/explaining-propaganda/research/video-series-facts.md
+#, no-wrap
 msgid "Do not say"
 msgstr ""
 
@@ -745,6 +1047,18 @@ msgstr ""
 #: projects/explaining-propaganda/research/video-series-facts.md
 #, no-wrap
 msgid "What I could not verify"
+msgstr ""
+
+#. type: Bullet: '- '
+#: projects/explaining-propaganda/research/video-series-facts.md
+msgid ""
+"Added 2026-12-13: Cantril's memoir *The Human Dimension* (1967) was not "
+"opened; its words on Roosevelt are quoted from Sudman 1982 (D12, D13). "
+"Steele 1974 was not read. The Century of the Self interview with Bernays was"
+" not watched; transcripts differ in wording (D9). Loftus and Palmer 1974 was"
+" not read (D7). Britannica, Etymonline, Encyclopaedia Iranica and the Notre "
+"Dame archive page refused the request. No world figure for the size of "
+"public relations was verified (D15)."
 msgstr ""
 
 #. type: Bullet: '- '
