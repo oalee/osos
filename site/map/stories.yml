@@ -17,6 +17,7 @@ status_values: [built, partial, planned, idea]
 works_values: ["yes", part, "no", untested]
 stories:
   - id: U-001
+    title: "Know in one screen what this is"
     was: U1
     as: visitor
     persona: layman
@@ -28,6 +29,7 @@ stories:
     note: "Untested with a person."
     source: features-md
   - id: U-002
+    title: "Read one study explained plainly"
     was: U2
     as: visitor
     persona: layman
@@ -39,6 +41,7 @@ stories:
     note: "Untested."
     source: features-md
   - id: U-003
+    title: "Choose how long and how hard an article is"
     was: U3
     as: learner
     persona: layman
@@ -49,6 +52,7 @@ stories:
     status: partial
     source: features-md
   - id: U-004
+    title: "Say \"me too\" or write to the author"
     was: U4
     as: visitor
     persona: layman
@@ -60,6 +64,7 @@ stories:
     note: "Closed on the live site."
     source: features-md
   - id: U-005
+    title: "See what was decided, open and dropped in my field"
     was: U5
     as: expert
     persona: contributor
@@ -71,6 +76,7 @@ stories:
     note: "Preview only."
     source: features-md
   - id: U-006
+    title: "Say what is wrong or missing on a record"
     was: U6
     as: expert
     persona: contributor
@@ -82,6 +88,7 @@ stories:
     note: "No answer step."
     source: features-md
   - id: U-007
+    title: "Comment on a paper without my name shown"
     was: U7
     as: expert
     persona: academic
@@ -93,6 +100,7 @@ stories:
     note: "Unused."
     source: features-md
   - id: U-008
+    title: "Start a project from the site without a terminal"
     was: U8
     as: proposer
     persona: contributor
@@ -104,6 +112,7 @@ stories:
     note: "The form is planned, not built."
     source: features-md
   - id: U-009
+    title: "Tie my proposal to a problem"
     was: U9
     as: proposer
     persona: contributor
@@ -114,6 +123,7 @@ stories:
     status: partial
     source: features-md
   - id: U-010
+    title: "See what a proposal costs and commit to it in public"
     was: U10
     as: funder
     persona: null
@@ -125,6 +135,7 @@ stories:
     note: "The ledger is planned, not built."
     source: features-md
   - id: U-011
+    title: "Mark a deliverable ready with evidence and test steps"
     was: U11
     as: deliverer
     persona: null
@@ -135,6 +146,7 @@ stories:
     status: built
     source: features-md
   - id: U-012
+    title: "Try a deliverable and approve it or ask for changes"
     was: U12
     as: funder
     persona: null
@@ -146,6 +158,7 @@ stories:
     note: "Never run for real."
     source: features-md
   - id: U-013
+    title: "See sent-back items first"
     was: U13
     as: deliverer
     persona: null
@@ -157,6 +170,7 @@ stories:
     note: "Never exercised."
     source: features-md
   - id: U-014
+    title: "See what a project cost and who or what wrote each part"
     was: U14
     as: visitor
     persona: null
@@ -167,6 +181,7 @@ stories:
     status: built
     source: features-md
   - id: U-015
+    title: "Nothing is marked reviewed unless a person did it"
     was: U15
     as: maintainer
     persona: null
@@ -179,6 +194,7 @@ stories:
 
   # The layman who reads Farsi
   - id: U-016
+    title: "A natural first screen and short video in Farsi"
     as: visitor
     persona: layman
     want: "the first screen and a short video in Farsi that reads and sounds natural"
@@ -189,6 +205,7 @@ stories:
     note: "A Farsi case page and one Farsi video exist. On the preview the Farsi home mirrors the English landing (the idea first, the video or a 'not ready yet' line; docs/PLAN-2026-12-11-LANDING-V2.md); the live /fa/ is still the old home. No Farsi speaker has read or heard any of it (video-explanations-farsi F2, F3 planned)."
     source: persona
   - id: U-017
+    title: "Answer in Farsi in one tap, without an account"
     as: visitor
     persona: layman
     want: "to answer in Farsi, in one line or one tap, without an account and without my name"
@@ -199,6 +216,7 @@ stories:
     note: "The box is closed on the live site; what is stored about a sender is not stated to her (Q-017)."
     source: persona
   - id: U-018
+    title: "Two or three questions after an explanation"
     as: learner
     persona: layman
     want: "two or three questions after an explanation"
@@ -211,6 +229,7 @@ stories:
 
   # The digital-democracy contributor
   - id: U-019
+    title: "See ideas on digital democracy and add mine"
     as: expert
     persona: contributor
     want: "to see the ideas and open questions about digital democracy, and add an idea, a criticism or a proposal"
@@ -221,6 +240,7 @@ stories:
     note: "Reading works (the ideas view is public). Adding is preview only and has no answer step (osos-ideas D5 planned)."
     source: persona
   - id: U-020
+    title: "Put a question to the group with a closing date"
     as: proposer
     persona: contributor
     want: "to put a question to the group with a closing date, and read the outcome afterwards"
@@ -231,6 +251,7 @@ stories:
     source: research
     research: ["democratic-participation-platforms#loomio-closing-outcome"]
   - id: U-021
+    title: "State a position and see where groups agree"
     as: proposer
     persona: contributor
     want: "to state a position in one sentence and see where groups agree"
@@ -241,6 +262,7 @@ stories:
     note: "Pol.is was run locally in a comparison of tools; nothing is offered to a visitor."
     source: infrastructure
   - id: U-022
+    title: "Take part without being identified"
     as: visitor
     persona: contributor
     want: "to take part without being identified, while one person cannot speak as a hundred"
@@ -254,6 +276,7 @@ stories:
 
   # The supervisor or academic
   - id: U-023
+    title: "One link that opens the paper where I am needed"
     as: expert
     persona: academic
     want: "one link that opens the paper where my student needs me, with nothing to install or set up"
@@ -264,6 +287,7 @@ stories:
     note: "Unused: the supervisor has not opened it."
     source: persona
   - id: U-024
+    title: "See what changed in a paper since I last read it"
     as: expert
     persona: academic
     want: "to see what changed in the paper since I last read it, as changed words"
@@ -274,6 +298,7 @@ stories:
     note: "The history exists in Git as a line diff on the code host (docs/UX.md US-21). Not in the reader."
     source: persona
   - id: U-025
+    title: "Cite one fixed version by a permanent identifier"
     as: expert
     persona: academic
     want: "to cite one fixed version of a paper or data set by a permanent identifier"
@@ -284,6 +309,7 @@ stories:
     source: research
     research: ["research-repositories#zenodo-doi-retention", "research-repositories#osf-projects-read-only"]
   - id: U-026
+    title: "Freeze my plan with a date before work starts"
     as: proposer
     persona: academic
     want: "my plan frozen with a date before the work starts"
@@ -296,6 +322,7 @@ stories:
 
   # One story at least for each infrastructure that the stories above do not cover
   - id: U-027
+    title: "Copy a whole project with its history"
     as: deliverer
     persona: null
     want: "to copy a whole project with its history from a public address"
@@ -306,6 +333,7 @@ stories:
     note: "One machine holds every copy (F-042)."
     source: infrastructure
   - id: U-028
+    title: "Know what each AI-made part is for and how it was checked"
     as: visitor
     persona: academic
     want: "to know, for each AI-made part, what the model is meant for, where it fails and how the output was checked"
@@ -317,6 +345,7 @@ stories:
     source: research
     research: ["ai-model-hubs-and-model-cards#hf-model-card-content"]
   - id: U-029
+    title: "Let my AI assistant read OSOS and answer from its records"
     as: expert
     persona: null
     want: "my own AI assistant to read OSOS and answer from its records"
@@ -327,6 +356,7 @@ stories:
     note: "Not tried by an outside person."
     source: infrastructure
   - id: U-030
+    title: "Follow a project or person in the order things happened"
     as: visitor
     persona: contributor
     want: "to follow a project or a person and get the updates in the order they happened"
@@ -337,6 +367,7 @@ stories:
     source: research
     research: ["federated-social-media#mastodon-chronological", "federated-social-media#mastodon-rss"]
   - id: U-031
+    title: "Join a discussion at once as a newcomer"
     as: visitor
     persona: contributor
     want: "a discussion under a problem or an idea, where I may write at once as a newcomer"
@@ -348,6 +379,7 @@ stories:
     source: research
     research: ["forum-trust-and-moderation#discourse-trust-purpose"]
   - id: U-032
+    title: "One small task I can finish in ten minutes"
     as: visitor
     persona: layman
     want: "one small task I can finish in ten minutes"
@@ -359,6 +391,7 @@ stories:
     source: research
     research: ["collaborative-problem-solving-platforms#zooniverse-tasks"]
   - id: U-033
+    title: "The source of a statement one tap away"
     as: learner
     persona: layman
     want: "the source of a statement one tap away, with what was checked"
@@ -370,6 +403,7 @@ stories:
     source: research
     research: ["learning-platforms-and-open-knowledge#wikipedia-verifiability"]
   - id: U-034
+    title: "See what became of a problem I raised"
     as: visitor
     persona: contributor
     want: "to see what became of a problem I raised: the proposal, the deliverables and how far they are"
