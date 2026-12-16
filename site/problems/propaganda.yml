@@ -32,7 +32,7 @@ plain_fa: >-
   سوگیری‌های شناختی و مغالطه‌ها. تفکر انتقادی در برابر آن‌ها محافظ است، اما تمرین می‌خواهد، بیشتر مردم آن را ندیده‌اند و کسانی که می‌خواهند مردم را
   کنترل کنند دلیلی برای آموزش آن ندارند. مطالعهٔ موردی جنبش زن زندگی آزادی و تبلیغات پیرامون آن است: تا بفهمیم چگونه کار کرد، به مردم کمک کنیم آن را
   ببینند و خطاهای تفکر خودشان را بشناسند، و در نتیجه تبلیغات رژیم یا هر بازیگر بد دیگر دیگر کارگر نیفتد.
-raised_by_fa: "نویسنده، ۱۳۹۵/۹/۲۶ (۲۰۲۶-۱۲-۱۶)، دو بار (به انگلیسی ساده برگردانده شده)"
+raised_by_fa: "نویسنده، ۲۰۲۶-۱۲-۱۶، دو بار (به انگلیسی ساده برگردانده شده)"
 facts:
   - text: "Propaganda is far older than the word: Darius I's inscription at Behistun says that, besides the carved text, a version was composed in Aryan script on clay tablets and on parchment, and that 'afterwards this inscription I sent off everywhere among the provinces.'"
     text_fa: "تبلیغات بسیار قدیمی‌تر از این واژه است: کتیبهٔ داریوش یکم در بیستون می‌گوید جدا از متن کنده‌شده، نسخه‌ای به خط آریایی بر لوح گلی و پوست نوشته شد و «سپس این کتیبه را به همه جای ایالت‌ها فرستادم»."
@@ -50,7 +50,123 @@ facts:
 proposals:
   - slug: wlf-research-methodology
     cost: "About €3,600 to €7,500, an estimate. Researcher time is not included."
+    cost_fa: "حدود ۳٬۶۰۰ تا ۷٬۵۰۰ یورو، برآورد. زمان پژوهشگر حساب نشده است."
+    cost_min: 3600
+    cost_max: 7500
+    funded: 0
     needs: "An ethics approval and legal check, researcher time, and funding (none yet)."
+    needs_fa: "تأیید اخلاقی و بررسی حقوقی، زمان پژوهشگر، و بودجه (هنوز هیچ)."
+    answers: [s6]
 unknown:                          # what we do not know yet (shown as such; never stated as a fact until sourced)
   - "How much Iran's schools teach critical thinking. Middle school has a course called Thinking and Lifestyle, and Iranian studies of textbooks find critical thinking taught unevenly; whether it is left out on purpose has not been checked."
   - "Which ways of teaching critical thinking actually protect people against propaganda, and for how long."
+unknown_fa:
+  - "اینکه مدرسه‌های ایران تا چه اندازه تفکر انتقادی را آموزش می‌دهند. در دورهٔ متوسطه درسی به نام «تفکر و سبک زندگی» هست و پژوهش‌های ایرانی دربارهٔ کتاب‌های درسی می‌گویند تفکر انتقادی نابرابر آموزش داده می‌شود؛ اینکه عمداً کنار گذاشته شده یا نه بررسی نشده است."
+  - "اینکه کدام شیوه‌های آموزش تفکر انتقادی واقعاً مردم را در برابر تبلیغات محافظت می‌کند و تا کی."
+# Positions (P6, P7): written by an AI from the sources named under each, each read at the source on 2026-12-16 (abstracts or the text);
+# no person has answered. For the invited round (P10) the author reads them first. A round, once held, is added by hand like this:
+#   round: {state: invited, invited: 7, answered: 5, facilitator: "name", date: "2027-01-20"}
+#   and per statement:  answers: {agree: 3, disagree: 1, unsure: 1}  (reasons from the round carry  by: "pen name")
+statements:
+  - id: s1
+    text: "Propaganda can change what large numbers of people believe."
+    text_fa: "تبلیغات می‌تواند باور شمار زیادی از مردم را تغییر دهد."
+    source: {label: "Bernays, Propaganda (1928), chapter I", url: "https://www.gutenberg.org/ebooks/78634"}
+    for:
+      - text: "False stories on Twitter reached more people, faster and deeper than true ones (about 126,000 stories, 2006 to 2017). Reaching many people is the easy first step. This measures spread, not belief."
+        text_fa: "در توییتر داستان‌های نادرست از داستان‌های درست به افراد بیشتر، سریع‌تر و عمیق‌تر رسیدند (حدود ۱۲۶٬۰۰۰ داستان، ۲۰۰۶ تا ۲۰۱۷). رسیدن به شمار زیادی از مردم گام نخست و آسان است. این اندازه‌گیری گسترش است، نه باور."
+        source: {label: "Vosoughi, Roy and Aral 2018, Science", url: "https://doi.org/10.1126/science.aap9559"}
+    against:
+      - text: "Linked survey and Twitter data from the 2016 US election found no evidence of a meaningful link between seeing the Russian campaign's accounts and changes in attitudes, polarisation or voting."
+        text_fa: "داده‌های پیمایش و توییتر در انتخابات ۲۰۱۶ آمریکا شواهدی از ارتباط معنادار میان دیدن حساب‌های کارزار روسی و تغییر نگرش، قطبی‌شدن یا رأی نیافت."
+        source: {label: "Eady et al. 2023, Nature Communications", url: "https://doi.org/10.1038/s41467-022-35576-9"}
+      - text: "A study of 1,239 Twitter users found no evidence that interacting with the same campaign's accounts substantially changed six measures of attitudes over one month. Its authors say they cannot tell whether it affected the 2016 election."
+        text_fa: "پژوهشی روی ۱٬۲۳۹ کاربر توییتر شواهدی نیافت که تعامل با حساب‌های همان کارزار شش سنجهٔ نگرش را در یک ماه به‌طور محسوس تغییر دهد. نویسندگان می‌گویند نمی‌توانند بگویند بر انتخابات ۲۰۱۶ اثر داشته یا نه."
+        source: {label: "Bail et al. 2019, PNAS", url: "https://doi.org/10.1073/pnas.1906420116"}
+    depends:
+      - text: "On whom it reaches. In the 2016 data only 1% of users accounted for 70% of exposures to the Russian accounts."
+        text_fa: "به اینکه به چه کسانی می‌رسد. در داده‌های ۲۰۱۶ تنها ۱٪ کاربران ۷۰٪ مواجهه با حساب‌های روسی را داشتند."
+        source: {label: "Eady et al. 2023, Nature Communications", url: "https://doi.org/10.1038/s41467-022-35576-9"}
+  - id: s2
+    text: "Propaganda works mostly on people who already agree."
+    text_fa: "تبلیغات بیشتر روی کسانی اثر می‌کند که از پیش موافق‌اند."
+    source: {label: "Eady et al. 2023, Nature Communications", url: "https://doi.org/10.1038/s41467-022-35576-9"}
+    for:
+      - text: "Exposure to the Russian accounts was concentrated among users who strongly identified as Republicans."
+        text_fa: "مواجهه با حساب‌های روسی در میان کاربرانی متمرکز بود که شدیداً خود را جمهوری‌خواه می‌دانستند."
+        source: {label: "Eady et al. 2023, Nature Communications", url: "https://doi.org/10.1038/s41467-022-35576-9"}
+      - text: "Interaction was most common among people with strong ideological homophily in their network, high interest in politics and heavy Twitter use, so the trolls may have failed to sow discord because they mostly met people who were already polarised."
+        text_fa: "تعامل در میان کسانی بیشتر بود که شبکه‌شان از نظر ایدئولوژی همگن بود، به سیاست علاقهٔ زیاد داشتند و زیاد توییتر می‌خواندند؛ پس شاید ترول‌ها چون بیشتر به کسانی رسیدند که از پیش قطبی بودند نتوانستند اختلاف بیندازند."
+        source: {label: "Bail et al. 2019, PNAS", url: "https://doi.org/10.1073/pnas.1906420116"}
+    against:
+      - text: "Both studies cover one campaign on one platform. A campaign with other methods, or aimed at people who do not yet hold a side, could behave differently. Neither study measured that."
+        text_fa: "هر دو پژوهش یک کارزار در یک پلتفرم را بررسی می‌کنند. کارزاری با روش‌های دیگر، یا هدف‌گرفته به سوی کسانی که هنوز طرفی ندارند، ممکن است متفاوت عمل کند. هیچ‌کدام این را اندازه نگرفته‌اند."
+        source: {label: "Bail et al. 2019, PNAS", url: "https://doi.org/10.1073/pnas.1906420116"}
+    depends:
+      - text: "On what is measured and for how long. One study looked at changes over one month."
+        text_fa: "به اینکه چه چیزی و تا چه مدت اندازه گرفته شود. یک پژوهش تغییرها را در یک ماه دید."
+        source: {label: "Bail et al. 2019, PNAS", url: "https://doi.org/10.1073/pnas.1906420116"}
+  - id: s3
+    text: "Critical thinking can be taught, so teaching it protects people."
+    text_fa: "تفکر انتقادی قابل آموزش است، پس آموزش آن مردم را محافظت می‌کند."
+    source: {label: "Abrami et al. 2015, Review of Educational Research", url: "https://doi.org/10.3102/0034654314551063"}
+    for:
+      - text: "A review of 341 effects from experiments found that teaching critical thinking works: an average effect of 0.30, at all levels of education and in all subjects."
+        text_fa: "مروری بر ۳۴۱ اثر در آزمایش‌ها نشان داد آموزش تفکر انتقادی اثر دارد: میانگین اثر ۰٫۳۰، در همهٔ سطوح آموزش و همهٔ رشته‌ها."
+        source: {label: "Abrami et al. 2015, Review of Educational Research", url: "https://doi.org/10.3102/0034654314551063"}
+    against:
+      - text: "The outcomes in that review were standard tests of critical thinking. They were not tests of whether people resist propaganda, so the step from the one to the other is not shown there."
+        text_fa: "نتیجه‌های آن مرور آزمون‌های استاندارد تفکر انتقادی بود، نه آزمونِ مقاومت مردم در برابر تبلیغات؛ پس گام از یکی به دیگری در آن نشان داده نشده است."
+        source: {label: "Abrami et al. 2015, Review of Educational Research", url: "https://doi.org/10.3102/0034654314551063"}
+    depends:
+      - text: "On how it is taught. Dialogue, real-life problems and mentoring had positive effects on critical thinking skills."
+        text_fa: "به شیوهٔ آموزش. گفت‌وگو، مسئله‌های واقعی و راهنمایی فردی بر مهارت‌های تفکر انتقادی اثر مثبت داشتند."
+        source: {label: "Abrami et al. 2015, Review of Educational Research", url: "https://doi.org/10.3102/0034654314551063"}
+  - id: s4
+    text: "Short videos that name manipulation techniques help people spot them."
+    text_fa: "ویدیوهای کوتاهی که شگردهای دست‌کاری را نام می‌برند به مردم کمک می‌کنند آن‌ها را تشخیص دهند."
+    source: {label: "Roozenbeek et al. 2022, Science Advances", url: "https://doi.org/10.1126/sciadv.abo6254"}
+    for:
+      - text: "In six randomised studies (6,464 people) and a field study on YouTube (22,632 people), five short videos improved recognition of manipulation techniques, confidence in spotting them, the ability to tell trustworthy from untrustworthy content, and the quality of sharing decisions."
+        text_fa: "در شش مطالعهٔ تصادفی (۶٬۴۶۴ نفر) و یک مطالعهٔ میدانی در یوتیوب (۲۲٬۶۳۲ نفر)، پنج ویدیوی کوتاه تشخیص شگردهای دست‌کاری، اعتماد به تشخیص آن‌ها، توان تمایز محتوای قابل اعتماد از نااعتماد و کیفیت تصمیم‌های اشتراک‌گذاری را بهتر کرد."
+        source: {label: "Roozenbeek et al. 2022, Science Advances", url: "https://doi.org/10.1126/sciadv.abo6254"}
+    against:
+      - text: "The abstract covers five named techniques, and measures recognition and sharing choices. It does not say how long the effect lasts or whether what people believe changes."
+        text_fa: "چکیده پنج شگرد نام‌برده را در بر می‌گیرد و تشخیص و انتخاب‌های اشتراک‌گذاری را می‌سنجد. نمی‌گوید اثر تا کی می‌ماند یا آیا باور مردم عوض می‌شود."
+        source: {label: "Roozenbeek et al. 2022, Science Advances", url: "https://doi.org/10.1126/sciadv.abo6254"}
+    depends:
+      - text: "On reaching people where they already are. The field study was run on YouTube."
+        text_fa: "به رسیدن به مردم در جایی که هستند. مطالعهٔ میدانی در یوتیوب انجام شد."
+        source: {label: "Roozenbeek et al. 2022, Science Advances", url: "https://doi.org/10.1126/sciadv.abo6254"}
+  - id: s5
+    text: "People, not bots, spread most false news."
+    text_fa: "مردم، نه ربات‌ها، بیشتر اخبار نادرست را پخش می‌کنند."
+    source: {label: "Vosoughi, Roy and Aral 2018, Science", url: "https://doi.org/10.1126/science.aap9559"}
+    for:
+      - text: "Robots sped up the spread of true and false news at the same rate, so false news spread more than the truth because humans were more likely to spread it."
+        text_fa: "ربات‌ها گسترش اخبار درست و نادرست را با نرخ یکسان تند کردند؛ پس اخبار نادرست بیش از حقیقت پخش شد چون انسان‌ها احتمال بیشتری داشت که آن را پخش کنند."
+        source: {label: "Vosoughi, Roy and Aral 2018, Science", url: "https://doi.org/10.1126/science.aap9559"}
+    against:
+      - text: "It covers stories that fact-checkers had checked, on Twitter, 2006 to 2017. A coordinated campaign is a different thing. The first Woman Life Freedom study found three small groups that stood out, and who ran them is not known."
+        text_fa: "این پژوهش داستان‌هایی را می‌بیند که راستی‌آزماها بررسی کرده بودند، در توییتر، ۲۰۰۶ تا ۲۰۱۷. کارزار هماهنگ چیز دیگری است. نخستین مطالعهٔ زن زندگی آزادی سه گروه کوچک برجسته یافت و معلوم نیست چه کسی آن‌ها را اداره می‌کرد."
+        source: {label: "the study, chapter 5", url: "/en/case/wlf-propaganda/"}
+    depends:
+      - text: "On the platform, the years and what counts as a bot."
+        text_fa: "به پلتفرم، سال‌ها و اینکه چه چیزی ربات حساب می‌شود."
+        source: {label: "Vosoughi, Roy and Aral 2018, Science", url: "https://doi.org/10.1126/science.aap9559"}
+  - id: s6
+    text: "Studying one real case, Woman Life Freedom, helps people see propaganda elsewhere."
+    text_fa: "مطالعهٔ یک نمونهٔ واقعی، زن زندگی آزادی، به مردم کمک می‌کند تبلیغات را جاهای دیگر هم ببینند."
+    source: {label: "the case study", url: "/en/case/wlf-propaganda/"}
+    for:
+      - text: "The first study found three small groups that stood out on Persian Twitter while most users were in no group. That is a concrete pattern a reader can look for."
+        text_fa: "نخستین مطالعه سه گروه کوچک برجسته در توییتر فارسی یافت در حالی که بیشتر کاربران در هیچ گروهی نبودند. این الگوی مشخصی است که خواننده می‌تواند دنبالش بگردد."
+        source: {label: "the study, chapter 5", url: "/en/case/wlf-propaganda/"}
+    against:
+      - text: "It is one platform and one dataset, and no tweet in it has a human label. So the study cannot say who ran the groups or why."
+        text_fa: "یک پلتفرم و یک مجموعه‌داده است و هیچ توییتی در آن برچسب انسانی ندارد. پس مطالعه نمی‌تواند بگوید چه کسی گروه‌ها را اداره می‌کرد یا چرا."
+        source: {label: "what is missing today", url: "/en/decisions/#wlf-propaganda-p-001"}
+    depends:
+      - text: "On labelled data. The method proposal asks for human-labelled tweets."
+        text_fa: "به داده‌های برچسب‌خورده. پیشنهاد روش‌شناسی توییت‌های برچسب‌خوردهٔ انسانی می‌خواهد."
+        source: {label: "Research methodology for the WLF dataset", url: "/en/wlf-research-methodology/"}

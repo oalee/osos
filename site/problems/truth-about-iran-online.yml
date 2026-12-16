@@ -6,6 +6,11 @@ plain: >-
   During the Woman Life Freedom protests the same hashtags carried very different messages, and organised groups
   were pushing some of them. Readers cannot check who was pushing what, because the data behind the first study has no human labels.
 raised_by: "The first OSOS case, part 1 (a sentence from a person, as the case quotes it)"
+title_fa: "نمی‌توانم تشخیص دهم در اینترنت دربارهٔ ایران چه چیزی درست است"
+plain_fa: >-
+  در اعتراض‌های زن زندگی آزادی همان هشتگ‌ها پیام‌های بسیار متفاوتی حمل می‌کردند و گروه‌های سازمان‌یافته برخی از آن‌ها را پیش می‌بردند.
+  خوانندگان نمی‌توانند بررسی کنند چه کسی چه چیزی را پیش می‌برد، چون داده‌های پشت نخستین مطالعه برچسب انسانی ندارد.
+raised_by_fa: "نخستین مورد OSOS، بخش ۱ (جمله‌ای از یک نفر، همان‌طور که مورد نقل می‌کند)"
 made_by: "AI: claude-sonnet-5-5"
 human_reviewed: false
 case: wlf-propaganda
@@ -20,24 +25,146 @@ answer_by: "not set yet"          # an ISO date (2027-01-31) once the owner sets
 outcomes: [Adopt, Partly adopt, Set aside, Reject]
 facts:                            # O in the ORID method: what is known, each with its source
   - text: "The first study found three small groups that stood out on Persian Twitter; most users were in no group."
+    text_fa: "نخستین مطالعه سه گروه کوچک برجسته در توییتر فارسی یافت؛ بیشتر کاربران در هیچ گروهی نبودند."
     source: {label: "the study, chapter 5", url: "/en/case/wlf-propaganda/"}
     detail: "The groups were found from how accounts used hashtags and linked to each other, not from what a person judged. A group that stands out is a pattern in the data. It does not say who ran it or why."
+    detail_fa: "گروه‌ها از روی چگونگی استفادهٔ حساب‌ها از هشتگ‌ها و پیوند دادن به یکدیگر پیدا شدند، نه از قضاوت یک انسان. گروهِ برجسته الگویی در داده‌هاست. نمی‌گوید چه کسی آن را اداره می‌کرد یا چرا."
   - text: "No tweet in the dataset has a human label for propaganda technique or ideology. Only a few hundred hashtags were labelled by hand."
+    text_fa: "هیچ توییتی در مجموعه‌داده برچسب انسانی برای شگرد تبلیغاتی یا ایدئولوژی ندارد. فقط چند صد هشتگ با دست برچسب خورده است."
     source: {label: "what is missing today", url: "/en/decisions/#wlf-propaganda-p-001"}
     detail: "A label here means a person read a tweet and marked its technique or ideology. Labelled hashtags are a coarser stand-in, because one hashtag carries many kinds of tweets."
+    detail_fa: "برچسب یعنی یک نفر توییتی را خوانده و شگرد یا ایدئولوژی آن را نشان کرده است. هشتگ‌های برچسب‌خورده جایگزین درشت‌تری هستند، چون یک هشتگ انواع توییت‌ها را در بر می‌گیرد."
   - text: "An attempt to label tweets with a ChatGPT-assisted tool labelled about 350 tweets in three weeks and was dropped, because several labellers must agree and there were not enough resources."
+    text_fa: "تلاشی برای برچسب‌زنی توییت‌ها با ابزاری به کمک ChatGPT در سه هفته حدود ۳۵۰ توییت را برچسب زد و رها شد، چون چند برچسب‌زن باید توافق کنند و منابع کافی نبود."
     source: {label: "why labelling stopped", url: "/en/decisions/#wlf-propaganda-p-001"}
     detail: "Labels are only trusted when several labellers agree on the same tweet, so every tweet has to be read more than once. That is what the time and the people were short of."
+    detail_fa: "برچسب‌ها فقط وقتی قابل اعتمادند که چند برچسب‌زن روی یک توییت توافق کنند، پس هر توییت باید بیش از یک بار خوانده شود. زمان و نیروی کافی برای این نبود."
   - text: "Without labelled Persian tweets, no model can be trained or tested on them."
+    text_fa: "بدون توییت‌های فارسیِ برچسب‌خورده، هیچ مدلی را نمی‌شود روی آن‌ها آموزش داد یا آزمود."
     source: {label: "what is missing today", url: "/en/decisions/#wlf-propaganda-p-001"}
 unknown:                          # what is not known yet (AI draft, to be read by a person)
   - "Who was behind each of the three groups"
   - "How many of the dataset's tweets are propaganda, and of which kind"
   - "Whether labelling by hashtag gives the same answer as labelling by tweet"
+unknown_fa:
+  - "اینکه چه کسی پشت هر یک از سه گروه بود"
+  - "اینکه چند توییت مجموعه‌داده تبلیغات است و از چه نوع"
+  - "اینکه برچسب‌زنی با هشتگ همان پاسخ برچسب‌زنی با توییت را می‌دهد یا نه"
 proposals:                        # slugs from site/map/graph.yml (proposals); status is read from there; cost is the graph figure rounded to one currency
   - slug: wlf-research-methodology
     cost: "About €3,600 to €7,500, an estimate. Researcher time is not included."
+    cost_fa: "حدود ۳٬۶۰۰ تا ۷٬۵۰۰ یورو، برآورد. زمان پژوهشگر حساب نشده است."
+    cost_min: 3600
+    cost_max: 7500
+    funded: 0
     needs: "An ethics approval and legal check, researcher time, and funding (none yet)."
+    needs_fa: "تأیید اخلاقی و بررسی حقوقی، زمان پژوهشگر، و بودجه (هنوز هیچ)."
+    answers: [s5, s6]
   - slug: wlf-labelling
     cost: "About €3,500 to €7,300, an estimate (trained students, an expert, AI pre-labelling)."
+    cost_fa: "حدود ۳٬۵۰۰ تا ۷٬۳۰۰ یورو، برآورد (دانشجوی آموزش‌دیده، یک متخصص، پیش‌برچسب‌زنی با هوش مصنوعی)."
+    cost_min: 3500
+    cost_max: 7300
+    funded: 0
     needs: "Trained Persian-speaking labellers, an expert adjudicator, and funding (none yet)."
+    needs_fa: "برچسب‌زن‌های آموزش‌دیدهٔ فارسی‌زبان، یک داور متخصص، و بودجه (هنوز هیچ)."
+    answers: [s1, s2, s3]
+# Positions (P6, P7): written by an AI from the sources named under each, read on 2026-12-16 (abstracts, or the project's own pages).
+# No person has answered. The author reads them before the invited round. See propaganda.yml for how a round is added by hand.
+statements:
+  - id: s1
+    text: "The only way to test a claim about who pushed what is to label tweets by hand."
+    text_fa: "تنها راه آزمودن ادعا دربارهٔ اینکه چه کسی چه چیزی را پیش برد، برچسب‌زدن دستی توییت‌هاست."
+    source: {label: "what is missing today", url: "/en/decisions/#wlf-propaganda-p-001"}
+    for:
+      - text: "No tweet in the dataset has a human label, so the hashtag labels cannot be checked against tweets and no model can be trained or tested on labelled Persian tweets."
+        text_fa: "هیچ توییتی در مجموعه‌داده برچسب انسانی ندارد؛ پس برچسب‌های هشتگ را نمی‌شود با توییت‌ها سنجید و هیچ مدلی را نمی‌شود روی توییت‌های فارسیِ برچسب‌خورده آموزش داد یا آزمود."
+        source: {label: "what is missing today", url: "/en/decisions/#wlf-propaganda-p-001"}
+    against:
+      - text: "A language model, used with no examples, was more accurate than crowd workers by about 25 percentage points on average, on relevance, stance, topic and frame labelling of tweets and news, at about thirty times lower cost. Machine labels may do part of the work."
+        text_fa: "یک مدل زبانیِ بدون نمونه، در برچسب‌زنی ربط، موضع، موضوع و چارچوب توییت‌ها و خبرها به‌طور میانگین حدود ۲۵ واحد درصد از کارگران جمعی دقیق‌تر بود، با هزینه‌ای حدود سی برابر کمتر. ممکن است برچسب ماشینی بخشی از کار را انجام دهد."
+        source: {label: "Gilardi, Alizadeh and Kubli 2023, PNAS", url: "https://doi.org/10.1073/pnas.2305016120"}
+    depends:
+      - text: "On the task. That study's tasks were relevance, stance, topics and frames. It does not name propaganda techniques or Persian."
+        text_fa: "به نوع کار. کارهای آن پژوهش ربط، موضع، موضوع و چارچوب بود. از شگردهای تبلیغاتی یا فارسی نامی نمی‌برد."
+        source: {label: "Gilardi, Alizadeh and Kubli 2023, PNAS", url: "https://doi.org/10.1073/pnas.2305016120"}
+  - id: s2
+    text: "Every tweet should be labelled by several people, and how well they agree should be measured."
+    text_fa: "هر توییت باید توسط چند نفر برچسب بخورد و میزان توافق آن‌ها اندازه گرفته شود."
+    source: {label: "Artstein and Poesio 2008, Computational Linguistics", url: "https://doi.org/10.1162/coli.07-034-R2"}
+    for:
+      - text: "Agreement among annotators is measured with coefficients such as Krippendorff's alpha, Scott's pi and Cohen's kappa, and a survey of these methods exists. The project's own labelling attempt was dropped because several labellers must agree."
+        text_fa: "توافق میان برچسب‌زن‌ها با ضریب‌هایی مانند آلفای کریپندورف، پی اسکات و کاپای کوهن اندازه گرفته می‌شود و مروری بر این روش‌ها هست. تلاش برچسب‌زنیِ خود پروژه رها شد چون چند برچسب‌زن باید توافق کنند."
+        source: {label: "Artstein and Poesio 2008, Computational Linguistics", url: "https://doi.org/10.1162/coli.07-034-R2"}
+    against:
+      - text: "It is slow and costly: an attempt to label tweets this way reached about 350 tweets in three weeks and was dropped for lack of resources."
+        text_fa: "کند و پرهزینه است: تلاشی برای برچسب‌زنی توییت‌ها به این شیوه در سه هفته به حدود ۳۵۰ توییت رسید و به‌دلیل کمبود منابع رها شد."
+        source: {label: "why labelling stopped", url: "/en/decisions/#wlf-propaganda-p-001"}
+    depends:
+      - text: "On the task and the coefficient. The survey argues that weighted, alpha-like coefficients may suit many tasks better, but they make the value harder to interpret."
+        text_fa: "به نوع کار و ضریب. این مرور استدلال می‌کند ضریب‌های وزنی از نوع آلفا ممکن است برای بسیاری از کارها مناسب‌تر باشند، اما تفسیر مقدارشان را سخت‌تر می‌کنند."
+        source: {label: "Artstein and Poesio 2008, Computational Linguistics", url: "https://doi.org/10.1162/coli.07-034-R2"}
+  - id: s3
+    text: "AI pre-labelling can do much of the labelling work."
+    text_fa: "پیش‌برچسب‌زنی با هوش مصنوعی می‌تواند بخش بزرگی از کار برچسب‌زنی را انجام دهد."
+    source: {label: "Gilardi, Alizadeh and Kubli 2023, PNAS", url: "https://doi.org/10.1073/pnas.2305016120"}
+    for:
+      - text: "On four samples (6,183 tweets and news articles) ChatGPT's intercoder agreement was higher than that of crowd workers and of trained annotators, on all tasks, and each label cost less than $0.003."
+        text_fa: "روی چهار نمونه (۶٬۱۸۳ توییت و خبر) توافق میان‌برچسب‌زنیِ ChatGPT در همهٔ کارها از کارگران جمعی و برچسب‌زن‌های آموزش‌دیده بیشتر بود و هر برچسب کمتر از ۰٫۰۰۳ دلار خرج داشت."
+        source: {label: "Gilardi, Alizadeh and Kubli 2023, PNAS", url: "https://doi.org/10.1073/pnas.2305016120"}
+    against:
+      - text: "The tasks tested were relevance, stance, topics and frames. Propaganda technique in Persian tweets was not tested, and the labelling proposal itself wants to test whether AI pre-labelling steers the people who check it."
+        text_fa: "کارهای آزموده‌شده ربط، موضع، موضوع و چارچوب بود. شگرد تبلیغاتی در توییت‌های فارسی آزموده نشده، و خود پیشنهاد برچسب‌زنی می‌خواهد بیازماید که پیش‌برچسب‌زنی با هوش مصنوعی کسانی را که بررسی می‌کنند جهت می‌دهد یا نه."
+        source: {label: "Label the WLF tweet dataset", url: "/en/wlf-labelling/"}
+    depends:
+      - text: "On a human-labelled test set. The proposal has trained people label 3,000 tweets three times each, and tests AI pre-labelling against them."
+        text_fa: "به یک مجموعهٔ آزمون با برچسب انسانی. پیشنهاد از افراد آموزش‌دیده می‌خواهد ۳٬۰۰۰ توییت را هر کدام سه بار برچسب بزنند و پیش‌برچسب‌زنی با هوش مصنوعی را با آن‌ها بسنجد."
+        source: {label: "Label the WLF tweet dataset", url: "/en/wlf-labelling/"}
+  - id: s4
+    text: "Labelling by hashtag is good enough."
+    text_fa: "برچسب‌زنی با هشتگ کافی است."
+    source: {label: "what is missing today", url: "/en/decisions/#wlf-propaganda-p-001"}
+    for:
+      - text: "A few hundred hashtags are already labelled by hand, so it is the cheapest place to start."
+        text_fa: "چند صد هشتگ از پیش با دست برچسب خورده‌اند؛ پس ارزان‌ترین جای شروع است."
+        source: {label: "what is missing today", url: "/en/decisions/#wlf-propaganda-p-001"}
+    against:
+      - text: "One hashtag carries many kinds of tweets, so a hashtag label is a coarse stand-in. The hashtag labels cannot be checked against tweets."
+        text_fa: "یک هشتگ انواع توییت‌ها را حمل می‌کند؛ پس برچسب هشتگ جایگزین درشتی است. برچسب‌های هشتگ را نمی‌شود با توییت‌ها سنجید."
+        source: {label: "what is missing today", url: "/en/decisions/#wlf-propaganda-p-001"}
+    depends:
+      - text: "On an open question: whether labelling by hashtag gives the same answer as labelling by tweet. Nobody has tested this."
+        text_fa: "به یک پرسش باز: اینکه برچسب‌زنی با هشتگ همان پاسخ برچسب‌زنی با توییت را می‌دهد یا نه. کسی این را نیازموده است."
+        source: {label: "what is missing today", url: "/en/decisions/#wlf-propaganda-p-001"}
+  - id: s5
+    text: "Groups that stand out in the data show who was pushing a message."
+    text_fa: "گروه‌هایی که در داده‌ها برجسته‌اند نشان می‌دهند چه کسی پیامی را پیش می‌برد."
+    source: {label: "the study, chapter 5", url: "/en/case/wlf-propaganda/"}
+    for:
+      - text: "The groups were found from how accounts used hashtags and linked to each other, so they are real patterns in the data, not guesses."
+        text_fa: "گروه‌ها از روی چگونگی استفادهٔ حساب‌ها از هشتگ‌ها و پیوند دادنشان به یکدیگر پیدا شدند؛ پس الگوهای واقعی در داده‌اند، نه حدس."
+        source: {label: "the study, chapter 5", url: "/en/case/wlf-propaganda/"}
+    against:
+      - text: "A group that stands out is a pattern. It does not say who ran it or why."
+        text_fa: "گروهِ برجسته یک الگوست. نمی‌گوید چه کسی آن را اداره می‌کرد یا چرا."
+        source: {label: "the study, chapter 5", url: "/en/case/wlf-propaganda/"}
+    depends:
+      - text: "On the revised method. The method proposal asks for robust groups and human-labelled tweets, with no output that can identify anyone."
+        text_fa: "به روش بازنگری‌شده. پیشنهاد روش‌شناسی گروه‌های استوار و توییت‌های برچسب‌خوردهٔ انسانی می‌خواهد، بدون خروجی‌ای که کسی را شناسایی کند."
+        source: {label: "Research methodology for the WLF dataset", url: "/en/wlf-research-methodology/"}
+  - id: s6
+    text: "Money should go to labelling before anything else."
+    text_fa: "بودجه باید پیش از هر چیز دیگر صرف برچسب‌زنی شود."
+    source: {label: "Label the WLF tweet dataset", url: "/en/wlf-labelling/"}
+    for:
+      - text: "Without labelled tweets no model can be trained or tested, and the labelling proposal is part of the method proposal rather than a separate wish."
+        text_fa: "بدون توییت‌های برچسب‌خورده هیچ مدلی را نمی‌شود آموزش داد یا آزمود، و پیشنهاد برچسب‌زنی بخشی از پیشنهاد روش‌شناسی است، نه آرزویی جدا."
+        source: {label: "what is missing today", url: "/en/decisions/#wlf-propaganda-p-001"}
+    against:
+      - text: "The labelling proposal is part of the method proposal, which also needs funding, an ethics approval and a legal check. It is not funded alone."
+        text_fa: "پیشنهاد برچسب‌زنی بخشی از پیشنهاد روش‌شناسی است که بودجه، تأیید اخلاقی و بررسی حقوقی هم می‌خواهد. تنها تأمین مالی نمی‌شود."
+        source: {label: "Research methodology for the WLF dataset", url: "/en/wlf-research-methodology/"}
+    depends:
+      - text: "On the ethics approval and the legal check, which the method proposal lists as needs."
+        text_fa: "به تأیید اخلاقی و بررسی حقوقی که پیشنهاد روش‌شناسی آن‌ها را از نیازها می‌شمارد."
+        source: {label: "Research methodology for the WLF dataset", url: "/en/wlf-research-methodology/"}
