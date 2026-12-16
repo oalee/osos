@@ -43,8 +43,6 @@ v3:
     # form "head: part; part; part" is set as the head and one short line per part; `vision_links` gives each part, in order, the
     # place where it happens (used only when there are as many links as parts).
     vision_label: "Vision:"
-    # the first problem OSOS works on (the author, 2026-12-16): shown under the opening text, with its links
-    problem: {h: "The first problem: propaganda", text: "Propaganda can manipulate people and steer whole movements. In many cases the biggest, best-run propaganda wins, and that is a danger to democracy. Our first case study is the Woman Life Freedom movement and the propaganda around it: to understand how it worked, to help people see it, and to make propaganda by the regime or any other bad actor stop working.", links: [{text: "How propaganda works, in short videos", href: /en/video/propaganda-origins/}, {text: "The case: Woman Life Freedom", href: /en/case/wlf-propaganda/}]}
     vision_links: ["/explore/#/knowledge", "/explore/#/ideas", "/en/problems/", "/en/projects/"]
     lead: "Science is how we find out what is true. Most of the time we only get the result, not the work behind it. Open science means the work is open too: everyone can see it, check it and add to it. OSOS is a place to do science this way."
     why: {text: "Why it matters, and how OSOS works", href: /en/projects/osos/}
@@ -175,7 +173,6 @@ v3:
     # the vision line: the Farsi of the objective record's sentence (AI translation). It is shown only while `of` is still that record's
     # sentence, word for word; when the record changes, the English sentence is shown (marked English) until this is translated again.
     vision_label: "چشم‌انداز:"
-    problem: {h: "نخستین مسئله: پروپاگاندا", text: "پروپاگاندا می‌تواند مردم را فریب دهد و جنبش‌هایی کامل را به سمتی ببرد. در بسیاری از موارد، بزرگ‌ترین و بهترین پروپاگاندا برنده می‌شود، و این خطری برای دموکراسی است. نخستین مطالعهٔ موردی ما جنبش «زن، زندگی، آزادی» و پروپاگاندای پیرامون آن است: برای این‌که بفهمیم چطور کار کرد، به مردم کمک کنیم آن را ببینند، و کاری کنیم که پروپاگاندای حکومت یا هر بازیگر بدِ دیگری دیگر اثر نکند.", links: [{text: "پروپاگاندا چطور کار می‌کند، در ویدیوهای کوتاه (به انگلیسی)", href: /en/video/propaganda-origins/}, {text: "مطالعهٔ موردی: زن، زندگی، آزادی", href: /fa/case/wlf-propaganda/}]}
     vision: {of: "The collaborative open scientific knowledge base of humanity: a place where anyone can learn about anything, whatever they already know; bring ideas and discuss them; solve problems together, by deliberation and proposals; and do research together, in the open.", text: "پایگاه دانشِ علمیِ باز و مشترکِ بشر: جایی که هر کسی می‌تواند دربارهٔ هر چیزی یاد بگیرد، با هر اندازه دانشی که از پیش دارد؛ ایده‌هایش را بیاورد و درباره‌شان گفت‌وگو کند؛ با هم مسئله‌ها را حل کند، با گفت‌وگو و سنجیدنِ راه‌ها و نوشتنِ پیشنهادها؛ و با دیگران، جلوی چشم همه، تحقیق کند."}
     ai: "ترجمهٔ هوش مصنوعی؛ هنوز هیچ فارسی‌زبانی آن را بازبینی نکرده است."
     why: {text: "چرا مهم است و OSOS چطور کار می‌کند (به انگلیسی)", href: /en/projects/osos/}

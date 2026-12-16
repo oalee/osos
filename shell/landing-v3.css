@@ -157,8 +157,3 @@ html[lang=fa] .wh-n,html[lang=fa] .wh-s{line-height:1.45}
   .v3-vision li a{min-height:36px}
 }
 
-.v3-problem{margin:22px 0 0;padding:14px 16px;border-radius:8px;background:color-mix(in srgb,var(--accent) 7%,transparent);max-width:34em}
-.v3-problem h2{font-size:19px;margin:0 0 6px}
-.v3-problem p{margin:0 0 6px;line-height:1.5}
-.v3-problem ul{margin:0;padding-inline-start:18px}
-.v3-problem li a{display:inline-block;min-height:32px;padding:4px 0}
