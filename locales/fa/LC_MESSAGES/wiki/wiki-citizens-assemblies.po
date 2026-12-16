@@ -1,0 +1,241 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-16 18:06+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Title #
+#: wiki/wiki-citizens-assemblies.md
+#, markdown-text, no-wrap
+msgid "Citizens' assemblies and sortition"
+msgstr "مجمع‌های شهروندی و انتخاب با قرعه"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-citizens-assemblies.md
+#, markdown-text, no-wrap
+msgid ""
+"**Groups of people chosen by lottery to deliberate on a public question, and"
+" the old idea of choosing officials by lot.** This page quotes Wikipedia's "
+"summary, gives a plain version and shows where the topic connects to OSOS.\n"
+msgstr ""
+"**گروه~هایی از مردم که با قرعه انتخاب می~شوند تا درباره~ی یک پرسش عمومی "
+"مشورت کنند، و ایده~ی قدیمی انتخاب مسئولان با قرعه.** این صفحه خلاصه‌ی "
+"ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به "
+"اوسوس پیوند می‌خورد.\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-citizens-assemblies.md
+#, markdown-text, no-wrap
+msgid "From Wikipedia"
+msgstr "از ویکی‌پدیا"
+
+#. type: Plain text
+#: wiki/wiki-citizens-assemblies.md
+#, markdown-text, no-wrap
+msgid ""
+"> Citizens' assembly is a group of people selected by lottery from the "
+"general population to deliberate on important public questions so as to "
+"exert an influence. Other names and variations of deliberative mini-publics "
+"include citizens' jury, citizens' panel, people's panel, people's jury, "
+"policy jury, consensus conference and citizens' convention. A citizens' "
+"assembly uses elements of a jury to create public policy. Its members form a"
+" representative cross-section of the public, and are provided with time, "
+"resources and a broad range of viewpoints to learn deeply about an issue. "
+"Through skilled facilitation, the assembly members weigh trade-offs and work"
+" to find common ground on a shared set of recommendations.\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-citizens-assemblies.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"Citizens' assembly\", Wikipedia, [revision "
+"1391053219](https://en.wikipedia.org/w/index.php?title=Citizens%27_assembly&oldid=1391053219)"
+" (2026-12-12) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=Citizens%27_assembly&action=history)."
+" Text from Wikipedia, not written by OSOS; quoted unchanged from Wikipedia's"
+" page summary and further sentences from the opening of the article. "
+"Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). "
+"This page is therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
+msgstr ""
+"*منبع:* «Citizens' assembly»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1391053219](https://en.wikipedia.org/w/index.php?title=Citizens%27_assembly&oldid=1391053219)"
+" (2026-12-12)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Citizens%27_assembly&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا و جمله‌های بعدی از بخش آغازین مقاله نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
+
+#. type: Plain text
+#: wiki/wiki-citizens-assemblies.md
+#, markdown-text, no-wrap
+msgid ""
+"> In governance, sortition is the selection of public officials or jurors at"
+" random, i.e., by lottery, in order to obtain a representative sample. In "
+"ancient Athenian democracy, sortition was the traditional and primary method"
+" for appointing political officials, and its use was regarded as a principal"
+" characteristic of democracy.\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-citizens-assemblies.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"Sortition\", Wikipedia, [revision "
+"1389724846](https://en.wikipedia.org/w/index.php?title=Sortition&oldid=1389724846)"
+" (2026-12-05) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=Sortition&action=history)."
+" Quoted unchanged from Wikipedia (the summary and further sentences from the"
+" opening of the article); same licence as above.\n"
+msgstr ""
+"*منبع:* «Sortition»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1389724846](https://en.wikipedia.org/w/index.php?title=Sortition&oldid=1389724846)"
+" (2026-12-05)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Sortition&action=history)."
+" بدون تغییر از ویکی‌پدیا نقل شده است (خلاصه و جمله‌های بعدی از بخش آغازین "
+"مقاله)؛ مجوز مانند بالا.\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-citizens-assemblies.md
+#, markdown-text, no-wrap
+msgid "In plain words"
+msgstr "به زبان ساده"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-citizens-assemblies.md
+#, markdown-text, no-wrap
+msgid ""
+"*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
+" a person ([osos/Q-011](../decisions.md#q-011)).*\n"
+msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-sonnet-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-citizens-assemblies.md
+#, markdown-text
+msgid ""
+"A citizens' assembly is a group of people chosen by lottery from the general"
+" population to think hard about an important public question and make "
+"recommendations. Choosing by lottery is called sortition. In ancient Athens "
+"it was the main way to appoint officials; today it is used to pick jurors. "
+"Assembly members are a cross-section of the public and get time, resources "
+"and many viewpoints, with skilled facilitation. Wikipedia says assemblies "
+"can be more representative and deliberative than polls or legislatures, and "
+"that the OECD found the use of such processes increasing since 2010. Other "
+"names include citizens' jury and citizens' panel."
+msgstr ""
+"مجمع شهروندی گروهی از مردم است که با قرعه از میان همه~ی مردم برگزیده می~شوند"
+" تا درباره~ی یک پرسش مهم عمومی بسیار فکر کنند و توصیه~هایی بدهند. انتخاب با "
+"قرعه را «سورتیشن» می~نامند. در آتن باستان راه اصلی گماردن مسئولان بود؛ امروز"
+" برای برگزیدن هیئت~منصفه به کار می~رود. اعضای مجمع برشی از جامعه~اند و با "
+"تسهیل~گری ماهر زمان، منابع و دیدگاه~های بسیار در اختیار دارند. ویکی~پدیا "
+"می~گوید مجمع~ها می~توانند از نظرسنجی~ها یا مجلس~ها نمایندگی~تر و مشورتی~تر "
+"باشند و OECD یافته است که کاربرد چنین فرایندهایی از ۲۰۱۰ رو به افزایش است. "
+"نام~های دیگر آن هیئت~منصفه~ی شهروندی و پانل شهروندی است."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-citizens-assemblies.md
+#, markdown-text, no-wrap
+msgid "Connections in OSOS"
+msgstr "پیوندها در اوسوس"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-citizens-assemblies.md
+#, markdown-text
+msgid ""
+"**Broader topics:** [Deliberative democracy](wiki-deliberative-democracy.md)"
+" · [Democracy](wiki-democracy.md)"
+msgstr ""
+"**موضوع‌های کلی‌تر:** [مردم‌سالاری مشورتی](wiki-deliberative-democracy.md) ·"
+" [دموکراسی](wiki-democracy.md)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-citizens-assemblies.md
+#, markdown-text
+msgid ""
+"[Show this topic and its neighbours in OSOS "
+"Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/citizens-"
+"assemblies)"
+msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/citizens-"
+"assemblies)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-citizens-assemblies.md
+#, markdown-text, no-wrap
+msgid "Go deeper"
+msgstr "ژرف‌تر بروید"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-citizens-assemblies.md
+#, markdown-text
+msgid ""
+"[Citizens' assembly on "
+"Wikipedia](https://en.wikipedia.org/wiki/Citizens%27_assembly): the full "
+"article, its sources and its talk page"
+msgstr ""
+"[«Citizens' assembly» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Citizens%27_assembly): مقاله‌ی کامل، "
+"منبع‌ها و صفحه‌ی بحث آن"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-citizens-assemblies.md
+#, markdown-text
+msgid ""
+"[Sortition on Wikipedia](https://en.wikipedia.org/wiki/Sortition): the full "
+"article, its sources and its talk page"
+msgstr ""
+"[«Sortition» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Sortition): مقاله‌ی کامل، منبع‌ها و "
+"صفحه‌ی بحث آن"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-citizens-assemblies.md
+#, markdown-text
+msgid ""
+"Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
+"Wikipedia](../proposals/wiki-import/wiki-import.md)"
+msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

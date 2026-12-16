@@ -1,0 +1,229 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-16 18:06+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title #
+#: wiki/wiki-tutoring.md
+#, markdown-text, no-wrap
+msgid "Tutoring and mastery learning"
+msgstr "تدریس خصوصی و یادگیری تسلطی"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-tutoring.md
+#, markdown-text, no-wrap
+msgid ""
+"**One-to-one academic help, mastery learning, and Bloom's 2 sigma finding "
+"that tutored students did far better than classroom students.** This page "
+"quotes Wikipedia's summary, gives a plain version and shows where the topic "
+"connects to OSOS.\n"
+msgstr ""
+"**کمک آموزشی یک~به~یک، یادگیری تسلطی، و یافته~ی «۲ سیگما»ی بلوم که دانش~آموزان تحت تدریس خصوصی بسیار بهتر از دانش~آموزان کلاس عملکرد داشتند.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-tutoring.md
+#, markdown-text, no-wrap
+msgid "From Wikipedia"
+msgstr "از ویکی‌پدیا"
+
+#. type: Plain text
+#: wiki/wiki-tutoring.md
+#, markdown-text, no-wrap
+msgid ""
+"> Tutoring is private academic help, usually provided by an expert teacher; "
+"someone with deep knowledge or defined expertise in a particular subject or "
+"set of subjects.\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-tutoring.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"Tutoring\", Wikipedia, [revision "
+"1386656240](https://en.wikipedia.org/w/index.php?title=Tutoring&oldid=1386656240)"
+" (2026-11-19) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=Tutoring&action=history)."
+" Text from Wikipedia, not written by OSOS; quoted unchanged from Wikipedia's"
+" page summary. Licence: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
+"therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
+msgstr ""
+"*منبع:* «Tutoring»، ویکی‌پدیای انگلیسی، [نسخه‌ی 1386656240](https://en.wikipedia.org/w/index.php?title=Tutoring&oldid=1386656240) (2026-11-19)، نوشته‌ی [مشارکت‌کنندگان ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Tutoring&action=history). متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
+
+#. type: Plain text
+#: wiki/wiki-tutoring.md
+#, markdown-text, no-wrap
+msgid ""
+"> Mastery learning is an instructional strategy and educational philosophy "
+"that emphasizes the importance of students achieving a high level of "
+"competence in prerequisite knowledge before moving on to new material. This "
+"approach involves providing students with individualized support and "
+"repeated opportunities to demonstrate mastery through assessments. If a "
+"student does not initially achieve mastery, they receive additional "
+"instruction and support until they do. Mastery learning is based on the idea"
+" that all students can learn effectively with appropriate instruction and "
+"sufficient time, and it contrasts with traditional teaching methods that "
+"often focus on covering a set amount of material within a fixed timeframe, "
+"regardless of individual student needs.\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-tutoring.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"Mastery learning\", Wikipedia, [revision "
+"1389949136](https://en.wikipedia.org/w/index.php?title=Mastery_learning&oldid=1389949136)"
+" (2026-12-06) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=Mastery_learning&action=history)."
+" Quoted unchanged from Wikipedia (the summary); same licence as above.\n"
+msgstr ""
+"*منبع:* «Mastery learning»، ویکی‌پدیای انگلیسی، [نسخه‌ی 1389949136](https://en.wikipedia.org/w/index.php?title=Mastery_learning&oldid=1389949136) (2026-12-06)، نوشته‌ی [مشارکت‌کنندگان ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Mastery_learning&action=history). بدون تغییر از ویکی‌پدیا نقل شده است (خلاصه)؛ مجوز مانند بالا.\n"
+
+#. type: Plain text
+#: wiki/wiki-tutoring.md
+#, markdown-text, no-wrap
+msgid ""
+"> Bloom's 2 sigma problem refers to the educational phenomenon that the "
+"average student tutored one-to-one using mastery learning techniques "
+"performed two standard deviations better than students educated in a "
+"classroom environment. It was originally observed by educational "
+"psychologist Benjamin Bloom and reported in 1984 in the journal Educational "
+"Researcher. Bloom's paper analyzed the dissertation results of University of"
+" Chicago PhD students Joanne Anania and Joseph Arthur Burke. Bloom reported "
+"that \"the average tutored student was above 98% of the students in the "
+"control class\". Additionally, the variation of the students' achievement "
+"changed: \"about 90% of the tutored students ... attained the level of "
+"summative achievement reached by only the highest 20%\" of the control "
+"class. The phenomenon's associated problem, as described by Bloom, was to "
+"\"find methods of group instruction as effective as one-to-one tutoring\".\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-tutoring.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"Bloom's 2 sigma problem\", Wikipedia, [revision "
+"1387638781](https://en.wikipedia.org/w/index.php?title=Bloom%27s_2_sigma_problem&oldid=1387638781)"
+" (2026-11-24) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=Bloom%27s_2_sigma_problem&action=history)."
+" Quoted unchanged from Wikipedia (the summary and further sentences from the"
+" opening of the article); same licence as above.\n"
+msgstr ""
+"*منبع:* «Bloom's 2 sigma problem»، ویکی‌پدیای انگلیسی، [نسخه‌ی 1387638781](https://en.wikipedia.org/w/index.php?title=Bloom%27s_2_sigma_problem&oldid=1387638781) (2026-11-24)، نوشته‌ی [مشارکت‌کنندگان ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Bloom%27s_2_sigma_problem&action=history). بدون تغییر از ویکی‌پدیا نقل شده است (خلاصه و جمله‌های بعدی از بخش آغازین مقاله)؛ مجوز مانند بالا.\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-tutoring.md
+#, markdown-text, no-wrap
+msgid "In plain words"
+msgstr "به زبان ساده"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-tutoring.md
+#, markdown-text, no-wrap
+msgid ""
+"*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
+" a person ([osos/Q-011](../decisions.md#q-011)).*\n"
+msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-sonnet-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-tutoring.md
+#, markdown-text
+msgid ""
+"Tutoring is private academic help, usually from someone who knows the "
+"subject well. Mastery learning is a way of teaching in which a student must "
+"master the basics before moving on and gets extra help and new chances until"
+" they do. In 1984 Benjamin Bloom reported that students tutored one-to-one "
+"with mastery learning scored two standard deviations above classroom "
+"students, a result known as the 2 sigma problem. Bloom's challenge was to "
+"find group teaching as effective as one-to-one tutoring. Wikipedia notes "
+"that the result has motivated research into other teaching methods, some "
+"reporting even larger gains."
+msgstr "تدریس خصوصی کمک آموزشی خصوصی است، معمولاً از کسی که موضوع را خوب می~شناسد. یادگیری تسلطی شیوه~ای از آموزش است که در آن دانش~آموز باید پیش از رفتن به مطلب بعدی بر پایه~ها مسلط شود و تا مسلط نشده کمک بیشتر و فرصت~های تازه می~گیرد. در ۱۹۸۴ بنجامین بلوم گزارش کرد دانش~آموزانی که یک~به~یک با یادگیری تسلطی آموزش دیدند دو انحراف معیار بالاتر از دانش~آموزان کلاس بودند، نتیجه~ای که «مسئله~ی ۲ سیگما» نام گرفت. چالش بلوم یافتن آموزش گروهی به همان اندازه مؤثر بود. ویکی~پدیا می~نویسد این نتیجه پژوهش درباره~ی شیوه~های دیگر آموزش را برانگیخته و برخی از آن~ها بهبودهای حتی بزرگ~تر گزارش کرده~اند."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-tutoring.md
+#, markdown-text, no-wrap
+msgid "Connections in OSOS"
+msgstr "پیوندها در اوسوس"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-tutoring.md
+#, markdown-text
+msgid ""
+"**Broader topics:** [Educational sciences](wiki-educational-sciences.md)"
+msgstr "**موضوع‌های کلی‌تر:** [علوم تربیتی](wiki-educational-sciences.md)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-tutoring.md
+#, markdown-text
+msgid ""
+"[Show this topic and its neighbours in OSOS "
+"Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/tutoring)"
+msgstr "[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/tutoring)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-tutoring.md
+#, markdown-text, no-wrap
+msgid "Go deeper"
+msgstr "ژرف‌تر بروید"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-tutoring.md
+#, markdown-text
+msgid ""
+"[Tutoring on Wikipedia](https://en.wikipedia.org/wiki/Tutoring): the full "
+"article, its sources and its talk page"
+msgstr "[«Tutoring» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Tutoring): مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-tutoring.md
+#, markdown-text
+msgid ""
+"[Mastery learning on "
+"Wikipedia](https://en.wikipedia.org/wiki/Mastery_learning): the full "
+"article, its sources and its talk page"
+msgstr "[«Mastery learning» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Mastery_learning): مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-tutoring.md
+#, markdown-text
+msgid ""
+"[Bloom's 2 sigma problem on "
+"Wikipedia](https://en.wikipedia.org/wiki/Bloom%27s_2_sigma_problem): the "
+"full article, its sources and its talk page"
+msgstr "[«Bloom's 2 sigma problem» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Bloom%27s_2_sigma_problem): مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-tutoring.md
+#, markdown-text
+msgid ""
+"Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
+"Wikipedia](../proposals/wiki-import/wiki-import.md)"
+msgstr "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد می‌کند](../proposals/wiki-import/wiki-import.md)"

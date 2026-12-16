@@ -1,0 +1,200 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-16 18:06+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title #
+#: wiki/wiki-sanctions-and-science.md
+#, markdown-text, no-wrap
+msgid "Sanctions and science (Iran)"
+msgstr "تحریم‌ها و علم (ایران)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-sanctions-and-science.md
+#, markdown-text, no-wrap
+msgid ""
+"**What international sanctions against Iran are, and what is said about "
+"their effect on Iranian universities and research.** This page quotes "
+"Wikipedia's summary, gives a plain version and shows where the topic "
+"connects to OSOS.\n"
+msgstr ""
+"**تحریم~های بین~المللی علیه ایران چیستند و درباره~ی اثر آن~ها بر دانشگاه~ها و پژوهش در ایران چه گفته می~شود.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-sanctions-and-science.md
+#, markdown-text, no-wrap
+msgid "From Wikipedia"
+msgstr "از ویکی‌پدیا"
+
+#. type: Plain text
+#: wiki/wiki-sanctions-and-science.md
+#, markdown-text, no-wrap
+msgid ""
+"> International sanctions against Iran are a set of punitive economic and "
+"diplomatic measures imposed against Iran by the United Nations, and also "
+"unilaterally by the United States, the European Union, and numerous other "
+"countries and international bodies. These sanctions have been applied in "
+"response to a range of Iranian policies, including its nuclear programme, "
+"alleged support for terrorism, human rights violations, and its military "
+"conduct in the Persian Gulf. Iran was the most heavily sanctioned country in"
+" the world until Russia surpassed it following the 2022 Russian invasion of "
+"Ukraine. The sanctions had significant effects on Iran's economy, "
+"contributing to a considerable currency depreciation, high inflation, "
+"declining oil revenues, and restrictions on access to the international "
+"financial system. Banking and financial restrictions also complicated the "
+"import of humanitarian goods, including medicines, despite formal exemptions"
+" for such trade.\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-sanctions-and-science.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"International sanctions against Iran\", Wikipedia, [revision "
+"1391293537](https://en.wikipedia.org/w/index.php?title=International_sanctions_against_Iran&oldid=1391293537)"
+" (2026-12-13) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=International_sanctions_against_Iran&action=history)."
+" Text from Wikipedia, not written by OSOS; quoted unchanged from Wikipedia's"
+" page summary and further sentences from the opening of the article. "
+"Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). "
+"This page is therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
+msgstr ""
+"*منبع:* «International sanctions against Iran»، ویکی‌پدیای انگلیسی، [نسخه‌ی 1391293537](https://en.wikipedia.org/w/index.php?title=International_sanctions_against_Iran&oldid=1391293537) (2026-12-13)، نوشته‌ی [مشارکت‌کنندگان ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=International_sanctions_against_Iran&action=history). متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی ویکی‌پدیا و جمله‌های بعدی از بخش آغازین مقاله نقل شده است. مجوز: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
+
+#. type: Plain text
+#: wiki/wiki-sanctions-and-science.md
+#, markdown-text, no-wrap
+msgid ""
+"> Iran has made considerable advances in science and technology through "
+"education and training, despite international sanctions in almost all "
+"aspects of research during the past 30 years. Iran's university population "
+"increased from 100,000 in 1979 to 4.7 million in 2016. In recent years, the "
+"growth in Iran's scientific output is reported to be the fastest in the "
+"world. Considering the country's brain drain and its poor political "
+"relationship with the United States and some other Western countries, Iran's"
+" scientific community remains productive, even while economic sanctions make"
+" it difficult for universities to buy equipment or to send people to the "
+"United States to attend scientific meetings.\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-sanctions-and-science.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"Science and technology in Iran\", Wikipedia, [revision "
+"1391617874](https://en.wikipedia.org/w/index.php?title=Science_and_technology_in_Iran&oldid=1391617874)"
+" (2026-12-15) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=Science_and_technology_in_Iran&action=history)."
+" Quoted unchanged from Wikipedia (the summary and further sentences from the"
+" opening of the article); same licence as above.\n"
+msgstr ""
+"*منبع:* «Science and technology in Iran»، ویکی‌پدیای انگلیسی، [نسخه‌ی 1391617874](https://en.wikipedia.org/w/index.php?title=Science_and_technology_in_Iran&oldid=1391617874) (2026-12-15)، نوشته‌ی [مشارکت‌کنندگان ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Science_and_technology_in_Iran&action=history). بدون تغییر از ویکی‌پدیا نقل شده است (خلاصه و جمله‌های بعدی از بخش آغازین مقاله)؛ مجوز مانند بالا.\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-sanctions-and-science.md
+#, markdown-text, no-wrap
+msgid "In plain words"
+msgstr "به زبان ساده"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-sanctions-and-science.md
+#, markdown-text, no-wrap
+msgid ""
+"*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
+" a person ([osos/Q-011](../decisions.md#q-011)).*\n"
+msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-sonnet-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-sanctions-and-science.md
+#, markdown-text
+msgid ""
+"International sanctions against Iran are punitive economic and diplomatic "
+"measures imposed by the United Nations, the United States, the European "
+"Union and others, over matters such as the nuclear programme. Wikipedia says"
+" they restrict access to the international financial system, and that this "
+"complicated even trade that is formally exempt, such as medicines. For "
+"science, it says sanctions make it difficult for Iranian universities to buy"
+" equipment or to send people to the United States to meetings, although "
+"Iran's scientific community remains productive. How far sanctions block "
+"access to research papers is not covered in these sources."
+msgstr "تحریم~های بین~المللی علیه ایران اقدام~های تنبیهی اقتصادی و دیپلماتیک هستند که سازمان ملل، ایالات متحده، اتحادیه~ی اروپا و دیگران بر سر مسائلی مانند برنامه~ی هسته~ای اعمال کرده~اند. ویکی~پدیا می~گوید این تحریم~ها دسترسی به نظام مالی بین~المللی را محدود می~کنند و حتی تجارتی را که رسماً معاف است، مانند دارو، پیچیده کرده~اند. درباره~ی علم، می~گوید تحریم~ها خرید تجهیزات یا فرستادن افراد به نشست~ها در آمریکا را برای دانشگاه~های ایران دشوار می~کنند، هرچند جامعه~ی علمی ایران همچنان پرکار است. اینکه تحریم~ها تا چه حد دسترسی به مقاله~های پژوهشی را مسدود می~کنند در این منبع~ها نیامده است."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-sanctions-and-science.md
+#, markdown-text, no-wrap
+msgid "Connections in OSOS"
+msgstr "پیوندها در اوسوس"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-sanctions-and-science.md
+#, markdown-text
+msgid ""
+"**Broader topics:** [Iranian studies](wiki-iranian-studies.md) · [Political "
+"science](wiki-political-science.md)"
+msgstr "**موضوع‌های کلی‌تر:** [ایران‌شناسی](wiki-iranian-studies.md) · [علوم سیاسی](wiki-political-science.md)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-sanctions-and-science.md
+#, markdown-text
+msgid ""
+"[Show this topic and its neighbours in OSOS "
+"Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/sanctions-"
+"and-science)"
+msgstr "[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/sanctions-and-science)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-sanctions-and-science.md
+#, markdown-text, no-wrap
+msgid "Go deeper"
+msgstr "ژرف‌تر بروید"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-sanctions-and-science.md
+#, markdown-text
+msgid ""
+"[International sanctions against Iran on "
+"Wikipedia](https://en.wikipedia.org/wiki/International_sanctions_against_Iran):"
+" the full article, its sources and its talk page"
+msgstr "[«International sanctions against Iran» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/International_sanctions_against_Iran): مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-sanctions-and-science.md
+#, markdown-text
+msgid ""
+"[Science and technology in Iran on "
+"Wikipedia](https://en.wikipedia.org/wiki/Science_and_technology_in_Iran): "
+"the full article, its sources and its talk page"
+msgstr "[«Science and technology in Iran» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Science_and_technology_in_Iran): مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-sanctions-and-science.md
+#, markdown-text
+msgid ""
+"Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
+"Wikipedia](../proposals/wiki-import/wiki-import.md)"
+msgstr "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد می‌کند](../proposals/wiki-import/wiki-import.md)"

@@ -1,0 +1,155 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-16 18:06+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title #
+#: wiki/wiki-meta-analysis.md
+#, markdown-text, no-wrap
+msgid "Meta-analysis"
+msgstr "فراتحلیل"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-meta-analysis.md
+#, markdown-text, no-wrap
+msgid ""
+"**A statistical method that combines the results of many independent studies"
+" of the same question into one combined effect.** This page quotes "
+"Wikipedia's summary, gives a plain version and shows where the topic "
+"connects to OSOS.\n"
+msgstr ""
+"**روشی آماری که نتیجه~ی بسیاری از پژوهش~های مستقل درباره~ی یک پرسش را در یک اثر ترکیبی گرد می~آورد.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-meta-analysis.md
+#, markdown-text, no-wrap
+msgid "From Wikipedia"
+msgstr "از ویکی‌پدیا"
+
+#. type: Plain text
+#: wiki/wiki-meta-analysis.md
+#, markdown-text, no-wrap
+msgid ""
+"> Meta-analysis is a method of synthesis of quantitative data from multiple "
+"independent studies addressing a common research question. An important part"
+" of this method involves computing a combined effect size across all of the "
+"studies. As such, this statistical approach involves extracting effect sizes"
+" and variance measures from various studies. By combining these effect sizes"
+" the statistical power is improved and can resolve uncertainties or "
+"discrepancies found in individual studies. Meta-analyses are integral in "
+"supporting research grant proposals, shaping treatment guidelines, and "
+"influencing health policies. They are also pivotal in summarizing existing "
+"research to guide future studies, thereby cementing their role as a "
+"fundamental methodology in metascience. Meta-analyses are often, but not "
+"always, important components of a systematic review.\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-meta-analysis.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"Meta-analysis\", Wikipedia, [revision "
+"1389695484](https://en.wikipedia.org/w/index.php?title=Meta-"
+"analysis&oldid=1389695484) (2026-12-05) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=Meta-"
+"analysis&action=history). Text from Wikipedia, not written by OSOS; quoted "
+"unchanged from Wikipedia's page summary. Licence: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
+"therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
+msgstr ""
+"*منبع:* «Meta-analysis»، ویکی‌پدیای انگلیسی، [نسخه‌ی 1389695484](https://en.wikipedia.org/w/index.php?title=Meta-analysis&oldid=1389695484) (2026-12-05)، نوشته‌ی [مشارکت‌کنندگان ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Meta-analysis&action=history). متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-meta-analysis.md
+#, markdown-text, no-wrap
+msgid "In plain words"
+msgstr "به زبان ساده"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-meta-analysis.md
+#, markdown-text, no-wrap
+msgid ""
+"*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
+" a person ([osos/Q-011](../decisions.md#q-011)).*\n"
+msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-sonnet-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-meta-analysis.md
+#, markdown-text
+msgid ""
+"A meta-analysis is a way of combining the numbers from many separate studies"
+" that ask the same question. For each study it takes the size of the effect "
+"found and how uncertain it is, and then computes one combined effect. This "
+"can give more statistical power than any single study and can settle "
+"uncertainties or disagreements between studies. Meta-analyses are used to "
+"support grant proposals, treatment guidelines and health policy, and they "
+"are often part of a systematic review."
+msgstr "فراتحلیل راهی است برای ترکیب عددهای پژوهش~های جداگانه~ی بسیاری که یک پرسش را بررسی می~کنند. از هر پژوهش اندازه~ی اثر و میزان عدم قطعیت آن را می~گیرد و سپس یک اثر ترکیبی حساب می~کند. این کار می~تواند توان آماری بیشتری از هر پژوهش تنها بدهد و ابهام~ها یا ناهمخوانی~های میان پژوهش~ها را روشن کند. فراتحلیل~ها در پیشنهاد~های پژوهشی، رهنمود~های درمان و سیاست~گذاری سلامت به کار می~روند و اغلب بخشی از یک مرور نظام~مند هستند."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-meta-analysis.md
+#, markdown-text, no-wrap
+msgid "Connections in OSOS"
+msgstr "پیوندها در اوسوس"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-meta-analysis.md
+#, markdown-text
+msgid ""
+"**Broader topics:** [Evidence](wiki-evidence.md) · [Statistics](wiki-"
+"statistics.md)"
+msgstr "**موضوع‌های کلی‌تر:** [گواه](wiki-evidence.md) · [آمار](wiki-statistics.md)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-meta-analysis.md
+#, markdown-text
+msgid ""
+"[Show this topic and its neighbours in OSOS "
+"Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/meta-"
+"analysis)"
+msgstr "[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/meta-analysis)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-meta-analysis.md
+#, markdown-text, no-wrap
+msgid "Go deeper"
+msgstr "ژرف‌تر بروید"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-meta-analysis.md
+#, markdown-text
+msgid ""
+"[Meta-analysis on Wikipedia](https://en.wikipedia.org/wiki/Meta-analysis): "
+"the full article, its sources and its talk page"
+msgstr "[«Meta-analysis» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Meta-analysis): مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-meta-analysis.md
+#, markdown-text
+msgid ""
+"Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
+"Wikipedia](../proposals/wiki-import/wiki-import.md)"
+msgstr "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد می‌کند](../proposals/wiki-import/wiki-import.md)"

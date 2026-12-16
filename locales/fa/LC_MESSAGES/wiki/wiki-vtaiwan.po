@@ -1,0 +1,155 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-16 18:06+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title #
+#: wiki/wiki-vtaiwan.md
+#, markdown-text, no-wrap
+msgid "vTaiwan"
+msgstr "وی‌تایوان (vTaiwan)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-vtaiwan.md
+#, markdown-text, no-wrap
+msgid ""
+"**Taiwan's open consultation process that mixes online and face-to-face talk"
+" to reach rough consensus and help draft laws.** This page quotes "
+"Wikipedia's summary, gives a plain version and shows where the topic "
+"connects to OSOS.\n"
+msgstr ""
+"**فرایند باز رایزنی در تایوان که گفت~وگوی برخط و رودررو را برای رسیدن به اجماع تقریبی و کمک به نگارش قانون~ها درهم می~آمیزد.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-vtaiwan.md
+#, markdown-text, no-wrap
+msgid "From Wikipedia"
+msgstr "از ویکی‌پدیا"
+
+#. type: Plain text
+#: wiki/wiki-vtaiwan.md
+#, markdown-text, no-wrap
+msgid ""
+"> vTaiwan is an open consultation process in Taiwan that combines online and"
+" face-to-face discussion to bring together citizens, experts, stakeholders "
+"and government officials to deliberate on national issues, reach rough "
+"consensus and help draft legislation, chiefly on questions raised by digital"
+" technology. It was created by volunteers from the civic technology "
+"community g0v after the 2014 Sunflower Movement, at the invitation of the "
+"government. vTaiwan is best known for its use of the opinion-mapping "
+"software Pol.is, including in a 2015 consultation on regulating the ride-"
+"hailing company Uber. After government support declined, it was relaunched "
+"in 2023 as a volunteer-run community project focusing on the governance of "
+"artificial intelligence.\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-vtaiwan.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"VTaiwan\", Wikipedia, [revision "
+"1391893057](https://en.wikipedia.org/w/index.php?title=VTaiwan&oldid=1391893057)"
+" (2026-12-16) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=VTaiwan&action=history)."
+" Text from Wikipedia, not written by OSOS; quoted unchanged from Wikipedia's"
+" page summary. Licence: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
+"therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
+msgstr ""
+"*منبع:* «VTaiwan»، ویکی‌پدیای انگلیسی، [نسخه‌ی 1391893057](https://en.wikipedia.org/w/index.php?title=VTaiwan&oldid=1391893057) (2026-12-16)، نوشته‌ی [مشارکت‌کنندگان ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=VTaiwan&action=history). متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-vtaiwan.md
+#, markdown-text, no-wrap
+msgid "In plain words"
+msgstr "به زبان ساده"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-vtaiwan.md
+#, markdown-text, no-wrap
+msgid ""
+"*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
+" a person ([osos/Q-011](../decisions.md#q-011)).*\n"
+msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-sonnet-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-vtaiwan.md
+#, markdown-text
+msgid ""
+"vTaiwan is a way for people in Taiwan to discuss national questions, mostly "
+"about digital technology, online and face to face. Citizens, experts, "
+"officials and others take part, look for rough consensus and help draft "
+"laws. Volunteers from the g0v civic tech community created it after the 2014"
+" Sunflower Movement, at the government's invitation. It is best known for "
+"using the opinion-mapping software Pol.is, including in a 2015 consultation "
+"on regulating Uber. Government support declined, and in 2023 it was "
+"relaunched as a volunteer-run project about governing artificial "
+"intelligence."
+msgstr "vTaiwan راهی است برای اینکه مردم تایوان درباره~ی پرسش~های ملی، بیشتر درباره~ی فناوری رقمی، هم برخط و هم رودررو گفت~وگو کنند. شهروندان، کارشناسان، مقام~ها و دیگران شرکت می~کنند، به دنبال اجماع تقریبی می~روند و در نگارش قانون~ها کمک می~کنند. داوطلبان جامعه~ی فناوری~مدنی g0v آن را پس از جنبش آفتاب~گردان ۲۰۱۴ و به دعوت دولت ساختند. بیشتر به خاطر استفاده از نرم~افزار نقشه~برداری نظر Pol.is شناخته می~شود، از جمله در رایزنی ۲۰۱۵ درباره~ی مقررات اوبر. حمایت دولت کم شد و در ۲۰۲۳ به شکل پروژه~ای داوطلبانه درباره~ی حکمرانی هوش مصنوعی دوباره راه افتاد."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-vtaiwan.md
+#, markdown-text, no-wrap
+msgid "Connections in OSOS"
+msgstr "پیوندها در اوسوس"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-vtaiwan.md
+#, markdown-text
+msgid ""
+"**Broader topics:** [Civic tech](wiki-civic-tech.md) · [Digital "
+"democracy](wiki-digital-democracy.md)"
+msgstr "**موضوع‌های کلی‌تر:** [فناوری شهروندی](wiki-civic-tech.md) · [دموکراسی الکترونیکی](wiki-digital-democracy.md)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-vtaiwan.md
+#, markdown-text
+msgid ""
+"[Show this topic and its neighbours in OSOS "
+"Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/vtaiwan)"
+msgstr "[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/vtaiwan)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-vtaiwan.md
+#, markdown-text, no-wrap
+msgid "Go deeper"
+msgstr "ژرف‌تر بروید"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-vtaiwan.md
+#, markdown-text
+msgid ""
+"[VTaiwan on Wikipedia](https://en.wikipedia.org/wiki/VTaiwan): the full "
+"article, its sources and its talk page"
+msgstr "[«VTaiwan» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/VTaiwan): مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-vtaiwan.md
+#, markdown-text
+msgid ""
+"Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
+"Wikipedia](../proposals/wiki-import/wiki-import.md)"
+msgstr "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد می‌کند](../proposals/wiki-import/wiki-import.md)"

@@ -1,0 +1,192 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-16 18:06+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Title #
+#: wiki/wiki-article-processing-charges.md
+#, markdown-text, no-wrap
+msgid "Article processing charges"
+msgstr "هزینه‌ی پردازش مقاله"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-article-processing-charges.md
+#, markdown-text, no-wrap
+msgid ""
+"**Fees that authors, their institutions or funders sometimes pay to publish "
+"an article, most often to make it open access.** This page quotes "
+"Wikipedia's summary, gives a plain version and shows where the topic "
+"connects to OSOS.\n"
+msgstr ""
+"**هزینه~هایی که نویسندگان، نهادهایشان یا حامیان مالی گاهی برای انتشار یک "
+"مقاله می~پردازند، بیشتر برای آزاد کردن دسترسی به آن.** این صفحه خلاصه‌ی "
+"ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به "
+"اوسوس پیوند می‌خورد.\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-article-processing-charges.md
+#, markdown-text, no-wrap
+msgid "From Wikipedia"
+msgstr "از ویکی‌پدیا"
+
+#. type: Plain text
+#: wiki/wiki-article-processing-charges.md
+#, markdown-text, no-wrap
+msgid ""
+"> An article processing charge (APC), also known as a publication fee, is a "
+"fee which is sometimes charged to authors. Most commonly, it is involved in "
+"making an academic work available as open access (OA), in either a full OA "
+"journal or in a hybrid journal. This fee may be paid by the author, the "
+"author's institution, or their research funder. Sometimes, publication fees "
+"are also involved in traditional journals or for paywalled content. Some "
+"publishers waive the fee in cases of hardship or geographic location, but "
+"this is not a widespread practice. An article processing charge does not "
+"guarantee that the author retains copyright to the work, or that it will be "
+"made available under a Creative Commons license.\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-article-processing-charges.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"Article processing charge\", Wikipedia, [revision "
+"1380640175](https://en.wikipedia.org/w/index.php?title=Article_processing_charge&oldid=1380640175)"
+" (2026-10-17) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=Article_processing_charge&action=history)."
+" Text from Wikipedia, not written by OSOS; quoted unchanged from Wikipedia's"
+" page summary. Licence: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
+"therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
+msgstr ""
+"*منبع:* «Article processing charge»، ویکی‌پدیای انگلیسی، [نسخه‌ی "
+"1380640175](https://en.wikipedia.org/w/index.php?title=Article_processing_charge&oldid=1380640175)"
+" (2026-10-17)، نوشته‌ی [مشارکت‌کنندگان "
+"ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Article_processing_charge&action=history)."
+" متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی "
+"ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز"
+" CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-article-processing-charges.md
+#, markdown-text, no-wrap
+msgid "In plain words"
+msgstr "به زبان ساده"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-article-processing-charges.md
+#, markdown-text, no-wrap
+msgid ""
+"*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
+" a person ([osos/Q-011](../decisions.md#q-011)).*\n"
+msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-sonnet-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط "
+"انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-article-processing-charges.md
+#, markdown-text
+msgid ""
+"An article processing charge, or APC, is a fee that authors are sometimes "
+"asked to pay to publish an article. Most often it is the price of making the"
+" article open access, free for everyone to read, either in a fully open "
+"journal or in a hybrid journal. The author, the author's university or the "
+"research funder pays it. Some publishers waive it in cases of hardship or "
+"for authors in some places, but this is not widespread. Paying a charge does"
+" not mean the author keeps the copyright or that the article gets a Creative"
+" Commons licence."
+msgstr ""
+"هزینه~ی پردازش مقاله یا APC هزینه~ای است که گاهی از نویسندگان برای انتشار "
+"مقاله خواسته می~شود. بیشتر اوقات بهای دسترسی آزاد کردن مقاله است، یعنی "
+"رایگان برای خواندن همگان، چه در مجله~ی کاملاً آزاد و چه در مجله~ی ترکیبی. آن"
+" را نویسنده، دانشگاه او یا حامی مالی پژوهش می~پردازد. برخی ناشران در موارد "
+"دشواری یا برای نویسندگان برخی مکان~ها آن را می~بخشند، اما این رایج نیست. "
+"پرداخت این هزینه به این معنا نیست که نویسنده حق نشر را نگه می~دارد یا مقاله "
+"پروانه~ی کریتیو کامنز می~گیرد."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-article-processing-charges.md
+#, markdown-text, no-wrap
+msgid "Connections in OSOS"
+msgstr "پیوندها در اوسوس"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-article-processing-charges.md
+#, markdown-text
+msgid "**Broader topics:** [Open access](wiki-open-access.md)"
+msgstr "**موضوع‌های کلی‌تر:** [دسترسی آزاد](wiki-open-access.md)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-article-processing-charges.md
+#, markdown-text
+msgid ""
+"[Show this topic and its neighbours in OSOS "
+"Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/article-"
+"processing-charges)"
+msgstr ""
+"[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان "
+"بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/article-"
+"processing-charges)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-article-processing-charges.md
+#, markdown-text, no-wrap
+msgid "Go deeper"
+msgstr "ژرف‌تر بروید"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-article-processing-charges.md
+#, markdown-text
+msgid ""
+"[Article processing charge on "
+"Wikipedia](https://en.wikipedia.org/wiki/Article_processing_charge): the "
+"full article, its sources and its talk page"
+msgstr ""
+"[«Article processing charge» در ویکی‌پدیای "
+"انگلیسی](https://en.wikipedia.org/wiki/Article_processing_charge): مقاله‌ی "
+"کامل، منبع‌ها و صفحه‌ی بحث آن"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-article-processing-charges.md
+#, markdown-text
+msgid ""
+"Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
+"Wikipedia](../proposals/wiki-import/wiki-import.md)"
+msgstr ""
+"بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
+"می‌کند](../proposals/wiki-import/wiki-import.md)"

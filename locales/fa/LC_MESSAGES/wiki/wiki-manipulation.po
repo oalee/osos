@@ -1,0 +1,194 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-16 18:06+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title #
+#: wiki/wiki-manipulation.md
+#, markdown-text, no-wrap
+msgid "Manipulation"
+msgstr "دست‌کاری"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-manipulation.md
+#, markdown-text, no-wrap
+msgid ""
+"**Deliberate, underhanded influence on a person or a public that serves the "
+"manipulator's own aims, generally seen as dishonest.** This page quotes "
+"Wikipedia's summary, gives a plain version and shows where the topic "
+"connects to OSOS.\n"
+msgstr ""
+"**تأثیرگذاری پنهانی و فریبکارانه بر یک فرد یا یک جمعیت در خدمت هدف~های خود دست~کارکننده، که عموماً نادرست و غیرصادقانه دانسته می~شود.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-manipulation.md
+#, markdown-text, no-wrap
+msgid "From Wikipedia"
+msgstr "از ویکی‌پدیا"
+
+#. type: Plain text
+#: wiki/wiki-manipulation.md
+#, markdown-text, no-wrap
+msgid ""
+"> In psychology, manipulation is defined as a deliberate action that aims to"
+" influence or control another person in an underhanded or subtle manner "
+"which facilitates one's personal motives. Methods someone may use to "
+"manipulate another person may include seduction, suggestion, coercion, and "
+"blackmail. Manipulation is generally considered a dishonest form of social "
+"influence as it is used at the expense of others. Humans are inherently "
+"capable of manipulative and deceptive behavior, with the main differences "
+"being that of specific personality characteristics or disorders.\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-manipulation.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"Manipulation (psychology)\", Wikipedia, [revision "
+"1391533159](https://en.wikipedia.org/w/index.php?title=Manipulation_%28psychology%29&oldid=1391533159)"
+" (2026-12-14) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=Manipulation_%28psychology%29&action=history)."
+" Text from Wikipedia, not written by OSOS; quoted unchanged from Wikipedia's"
+" page summary. Licence: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
+"therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
+msgstr ""
+"*منبع:* «Manipulation (psychology)»، ویکی‌پدیای انگلیسی، [نسخه‌ی 1391533159](https://en.wikipedia.org/w/index.php?title=Manipulation_%28psychology%29&oldid=1391533159) (2026-12-14)، نوشته‌ی [مشارکت‌کنندگان ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Manipulation_%28psychology%29&action=history). متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
+
+#. type: Plain text
+#: wiki/wiki-manipulation.md
+#, markdown-text, no-wrap
+msgid ""
+"> Media manipulation refers to orchestrated campaigns in which actors "
+"exploit the distinctive features of broadcasting mass communications or "
+"digital media platforms to mislead, misinform, or create a narrative that "
+"advances the interests and agendas of perpetrators of such campaigns. In "
+"practice, media manipulation tactics may include the use of rhetorical "
+"strategies, including logical fallacies, deceptive content like "
+"disinformation, and propaganda techniques, and often involve the suppression"
+" of information or points of view by crowding them out, by inducing other "
+"people or groups of people to stop listening to certain arguments, or by "
+"simply diverting attention elsewhere.\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-manipulation.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"Media manipulation\", Wikipedia, [revision "
+"1389043939](https://en.wikipedia.org/w/index.php?title=Media_manipulation&oldid=1389043939)"
+" (2026-12-01) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=Media_manipulation&action=history)."
+" Quoted unchanged from Wikipedia (the summary and further sentences from the"
+" opening of the article); same licence as above.\n"
+msgstr ""
+"*منبع:* «Media manipulation»، ویکی‌پدیای انگلیسی، [نسخه‌ی 1389043939](https://en.wikipedia.org/w/index.php?title=Media_manipulation&oldid=1389043939) (2026-12-01)، نوشته‌ی [مشارکت‌کنندگان ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Media_manipulation&action=history). بدون تغییر از ویکی‌پدیا نقل شده است (خلاصه و جمله‌های بعدی از بخش آغازین مقاله)؛ مجوز مانند بالا.\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-manipulation.md
+#, markdown-text, no-wrap
+msgid "In plain words"
+msgstr "به زبان ساده"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-manipulation.md
+#, markdown-text, no-wrap
+msgid ""
+"*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
+" a person ([osos/Q-011](../decisions.md#q-011)).*\n"
+msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-sonnet-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-manipulation.md
+#, markdown-text
+msgid ""
+"To manipulate someone is to influence or control them in a hidden or sneaky "
+"way that serves your own aims. The usual tools named are seduction, "
+"suggestion, coercion and blackmail. Persuasion, in the wide sense used in "
+"this wiki, is any attempt to change what people believe, feel or do. "
+"Manipulation is the underhanded kind: it is generally seen as a dishonest "
+"form of social influence, because it is used at the other person's expense. "
+"Manipulation can also be done to whole publics. Media manipulation means "
+"organised campaigns that use how mass media and online platforms work to "
+"mislead people, for example by spreading false content or by crowding out "
+"other views and drawing attention elsewhere."
+msgstr "دست~کاری کردن کسی یعنی او را پنهانی یا موذیانه چنان تحت تأثیر یا کنترل خود درآوردن که به هدف~های خود شما بخورد. ابزارهایی که نام برده می~شود اغواگری، اشاره و تلقین، اجبار و باج~خواهی است. متقاعد~سازی، به معنای گسترده~ای که در این ویکی به کار می~رود، هر کوششی است برای تغییر باور، احساس یا رفتار مردم. دست~کاری گونه~ی پنهان~کارانه~ی آن است: عموماً شکلی نادرست از اثرگذاری اجتماعی دانسته می~شود، چون به زیان طرف مقابل به کار می~رود. دست~کاری می~تواند متوجه جمعیت~ها هم باشد. دست~کاری رسانه~ای یعنی کارزارهای سازمان~یافته که از ویژگی~های رسانه~های جمعی و بسترهای برخط بهره می~برند تا مردم را گمراه کنند، مثلاً با پخش محتوای نادرست یا با کنار زدن دیدگاه~های دیگر و منحرف کردن توجه."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-manipulation.md
+#, markdown-text, no-wrap
+msgid "Connections in OSOS"
+msgstr "پیوندها در اوسوس"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-manipulation.md
+#, markdown-text
+msgid ""
+"**Broader topics:** [Persuasion](wiki-persuasion.md) · [Psychology](wiki-"
+"psychology.md)"
+msgstr "**موضوع‌های کلی‌تر:** [اقناع](wiki-persuasion.md) · [روان‌شناسی](wiki-psychology.md)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-manipulation.md
+#, markdown-text
+msgid ""
+"[Show this topic and its neighbours in OSOS "
+"Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/manipulation)"
+msgstr "[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/manipulation)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-manipulation.md
+#, markdown-text, no-wrap
+msgid "Go deeper"
+msgstr "ژرف‌تر بروید"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-manipulation.md
+#, markdown-text
+msgid ""
+"[Manipulation (psychology) on "
+"Wikipedia](https://en.wikipedia.org/wiki/Manipulation_%28psychology%29): the"
+" full article, its sources and its talk page"
+msgstr "[«Manipulation (psychology)» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Manipulation_%28psychology%29): مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-manipulation.md
+#, markdown-text
+msgid ""
+"[Media manipulation on "
+"Wikipedia](https://en.wikipedia.org/wiki/Media_manipulation): the full "
+"article, its sources and its talk page"
+msgstr "[«Media manipulation» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Media_manipulation): مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-manipulation.md
+#, markdown-text
+msgid ""
+"Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
+"Wikipedia](../proposals/wiki-import/wiki-import.md)"
+msgstr "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد می‌کند](../proposals/wiki-import/wiki-import.md)"

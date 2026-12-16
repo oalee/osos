@@ -1,0 +1,200 @@
+# OSOS public site: fa translation.
+# Source: the English MyST page of the same path.
+msgid ""
+msgstr ""
+"Project-Id-Version: osos-site\n"
+"POT-Creation-Date: 2026-12-16 18:06+0000\n"
+"Last-Translator: see the comment on each entry\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title #
+#: wiki/wiki-mother-tongue-education.md
+#, markdown-text, no-wrap
+msgid "Mother-tongue (multilingual) education"
+msgstr "آموزش به زبان مادری (چندزبانه)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-mother-tongue-education.md
+#, markdown-text, no-wrap
+msgid ""
+"**Schooling that begins in the child's first language and moves step by step"
+" to further languages.** This page quotes Wikipedia's summary, gives a plain"
+" version and shows where the topic connects to OSOS.\n"
+msgstr ""
+"**آموزشی که از زبان نخست کودک آغاز می~شود و گام به گام به زبان~های بیشتر می~رسد.** این صفحه خلاصه‌ی ویکی‌پدیا را نقل می‌کند، نسخه‌ای ساده می‌دهد و نشان می‌دهد این موضوع کجا به اوسوس پیوند می‌خورد.\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-mother-tongue-education.md
+#, markdown-text, no-wrap
+msgid "From Wikipedia"
+msgstr "از ویکی‌پدیا"
+
+#. type: Plain text
+#: wiki/wiki-mother-tongue-education.md
+#, markdown-text, no-wrap
+msgid ""
+"> Multilingual education (MLE) typically refers to \"first-language-first\" "
+"education, that is, schooling which begins in the mother tongue, or first "
+"language, and transitions to additional languages. Typically, MLE programs "
+"are situated in developing countries where speakers of minority languages, "
+"i.e. non-dominant languages, tend to be disadvantaged in the mainstream "
+"education system. There are increasing calls to provide first-language-first"
+" education to immigrant children from immigrant parents who have moved to "
+"the developed world. When students move to a new country, language and "
+"cultural barriers can affect their academic progress and well-being. Some "
+"suggest that providing instruction in their first language initially, as "
+"part of multilingual education (MLE) programs, could help ease their "
+"transition. By recognizing and respecting their linguistic and cultural "
+"backgrounds, these programs aim to create a supportive learning environment "
+"where students feel more comfortable and confident. While this approach may "
+"contribute to the preservation of heritage languages, implementing MLE "
+"programs present other potential benefits and challenges.\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-mother-tongue-education.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"Multilingual education\", Wikipedia, [revision "
+"1331165806](https://en.wikipedia.org/w/index.php?title=Multilingual_education&oldid=1331165806)"
+" (2026-01-04) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=Multilingual_education&action=history)."
+" Text from Wikipedia, not written by OSOS; quoted unchanged from Wikipedia's"
+" page summary. Licence: [CC BY-SA "
+"4.0](https://creativecommons.org/licenses/by-sa/4.0/). This page is "
+"therefore CC BY-SA 4.0 too, not CC-BY like the rest of OSOS.\n"
+msgstr ""
+"*منبع:* «Multilingual education»، ویکی‌پدیای انگلیسی، [نسخه‌ی 1331165806](https://en.wikipedia.org/w/index.php?title=Multilingual_education&oldid=1331165806) (2026-01-04)، نوشته‌ی [مشارکت‌کنندگان ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=Multilingual_education&action=history). متن از ویکی‌پدیاست و اوسوس ننوشته است؛ بدون تغییر از خلاصه‌ی صفحه‌ی ویکی‌پدیا نقل شده است. مجوز: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). بنابراین این صفحه نیز CC BY-SA 4.0 است، نه CC-BY مانند بقیه‌ی اوسوس.\n"
+
+#. type: Plain text
+#: wiki/wiki-mother-tongue-education.md
+#, markdown-text, no-wrap
+msgid ""
+"> A first language (L1), native language, native tongue, or mother tongue is"
+" the first language a person has been exposed to from birth or within the "
+"critical period. In some countries, the term native language or mother "
+"tongue refers to the language of one's ethnic group rather than the "
+"individual's actual first language. Generally, to state a language as a "
+"mother tongue, one must have full native fluency in that language. The first"
+" language of a child is part of that child's personal, social and cultural "
+"identity. On 17 November 1999, UNESCO designated 21 February as "
+"International Mother Language Day.\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-mother-tongue-education.md
+#, markdown-text, no-wrap
+msgid ""
+"*Source:* \"First language\", Wikipedia, [revision "
+"1367784417](https://en.wikipedia.org/w/index.php?title=First_language&oldid=1367784417)"
+" (2026-08-05) by [Wikipedia "
+"contributors](https://en.wikipedia.org/w/index.php?title=First_language&action=history)."
+" Quoted unchanged from Wikipedia (the summary and further sentences from the"
+" opening of the article); same licence as above.\n"
+msgstr ""
+"*منبع:* «First language»، ویکی‌پدیای انگلیسی، [نسخه‌ی 1367784417](https://en.wikipedia.org/w/index.php?title=First_language&oldid=1367784417) (2026-08-05)، نوشته‌ی [مشارکت‌کنندگان ویکی‌پدیا](https://en.wikipedia.org/w/index.php?title=First_language&action=history). بدون تغییر از ویکی‌پدیا نقل شده است (خلاصه و جمله‌های بعدی از بخش آغازین مقاله)؛ مجوز مانند بالا.\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-mother-tongue-education.md
+#, markdown-text, no-wrap
+msgid "In plain words"
+msgstr "به زبان ساده"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-mother-tongue-education.md
+#, markdown-text, no-wrap
+msgid ""
+"*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
+" a person ([osos/Q-011](../decisions.md#q-011)).*\n"
+msgstr ""
+"*پیش‌نویس هوش مصنوعی (claude-sonnet-5-5) بر پایه‌ی خلاصه‌ی بالا؛ هنوز توسط انسان بررسی نشده است ([osos/Q-011](../decisions.md#q-011)).*\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-mother-tongue-education.md
+#, markdown-text
+msgid ""
+"Multilingual education often means first-language-first schooling: children "
+"begin school in their mother tongue and then move step by step to further "
+"languages. It is mostly found in developing countries, where speakers of "
+"minority languages are disadvantaged in the main school system, and calls "
+"are growing to offer it to immigrant children. Such programmes aim to give "
+"children a supportive place to learn where they feel comfortable and "
+"confident; Wikipedia says they may also help preserve heritage languages, "
+"and notes other challenges. A mother tongue is the first language a person "
+"is exposed to from birth, and is part of their identity. UNESCO marks "
+"International Mother Language Day on 21 February."
+msgstr "آموزش چندزبانه اغلب یعنی آموزش «نخست زبان نخست»: کودکان مدرسه را به زبان مادری آغاز می~کنند و سپس گام به گام به زبان~های دیگر می~روند. بیشتر در کشورهای در حال توسعه دیده می~شود که گویشوران زبان~های اقلیت در نظام مدرسه~ی اصلی در موقعیت بدتری هستند، و درخواست برای ارائه~ی آن به کودکان مهاجر هم رو به افزایش است. چنین برنامه~هایی می~خواهند محیط یادگیری حمایتگر بدهند که کودک در آن راحت و با اعتماد~به~نفس باشد؛ ویکی~پدیا می~گوید ممکن است به حفظ زبان~های میراثی هم کمک کنند و دشواری~های دیگری را هم یادآور می~شود. زبان مادری نخستین زبانی است که شخص از زمان تولد با آن روبه~رو می~شود و بخشی از هویت اوست. یونسکو ۲۱ فوریه را روز جهانی زبان مادری اعلام کرده است."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-mother-tongue-education.md
+#, markdown-text, no-wrap
+msgid "Connections in OSOS"
+msgstr "پیوندها در اوسوس"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-mother-tongue-education.md
+#, markdown-text
+msgid ""
+"**Broader topics:** [Educational sciences](wiki-educational-sciences.md) · "
+"[Linguistics](wiki-linguistics.md)"
+msgstr "**موضوع‌های کلی‌تر:** [علوم تربیتی](wiki-educational-sciences.md) · [زبان‌شناسی](wiki-linguistics.md)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-mother-tongue-education.md
+#, markdown-text
+msgid ""
+"[Show this topic and its neighbours in OSOS "
+"Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/mother-"
+"tongue-education)"
+msgstr "[این موضوع و همسایه‌هایش را در کاوشگر اوسوس نشان بده](https://ososcience.duckdns.org/explore/#/map?focus=topic/mother-tongue-education)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Title ##
+#: wiki/wiki-mother-tongue-education.md
+#, markdown-text, no-wrap
+msgid "Go deeper"
+msgstr "ژرف‌تر بروید"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-mother-tongue-education.md
+#, markdown-text
+msgid ""
+"[Multilingual education on "
+"Wikipedia](https://en.wikipedia.org/wiki/Multilingual_education): the full "
+"article, its sources and its talk page"
+msgstr "[«Multilingual education» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/Multilingual_education): مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Bullet: '- '
+#: wiki/wiki-mother-tongue-education.md
+#, markdown-text
+msgid ""
+"[First language on Wikipedia](https://en.wikipedia.org/wiki/First_language):"
+" the full article, its sources and its talk page"
+msgstr "[«First language» در ویکی‌پدیای انگلیسی](https://en.wikipedia.org/wiki/First_language): مقاله‌ی کامل، منبع‌ها و صفحه‌ی بحث آن"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-16
+#. type: Plain text
+#: wiki/wiki-mother-tongue-education.md
+#, markdown-text
+msgid ""
+"Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
+"Wikipedia](../proposals/wiki-import/wiki-import.md)"
+msgstr "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد می‌کند](../proposals/wiki-import/wiki-import.md)"
