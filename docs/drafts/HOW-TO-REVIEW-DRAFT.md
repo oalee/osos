@@ -8,7 +8,7 @@ first page), J2 (reading the answer), J4 (deleting one's own comment) and J10 (I
 opens the notes of the whole platform, not of this paper. Put it back when it lands on the paper.
 
 **1. Open your link.** It opens Chapter 5 and signs you in. Your made-up name is at the top right. The link opens again whenever you
-like, on a computer or a phone. Keep it like a password.
+like, on a computer or a phone. Keep it private, like a house key.
 
 **2. Read.** The chapter appears as an ordinary page. The list on the left holds the other chapters (on a phone the page is the
 chapter only). Beside some paragraphs a yellow card says "Open check": something I know is unproven or unclear there. Reading the

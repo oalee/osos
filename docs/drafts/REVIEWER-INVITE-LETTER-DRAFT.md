@@ -59,7 +59,7 @@ account names, or which account is in which group. Lists of post IDs are not off
 collection like this one is not settled. [If Appendix D stays: the paper quotes a few posts; please do not copy them anywhere.]
 
 **Your link.** [LINK]
-It is yours only and it works like a password: it opens again on any device, and whoever has it writes under your name. Please do
+It is yours only and it works like a house key: it opens again on any device, and whoever has it writes under your name. Please do
 not forward this letter. If the link gets lost or passed on, tell me and I cancel it and send a new one.
 
 If you prefer not to, a short "no" is a perfectly good answer, and I will not mention it to anyone.
