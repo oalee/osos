@@ -210,6 +210,41 @@ def api(dist, d):
         json.dump(data, f, ensure_ascii=False, indent=1, sort_keys=True)
 
 
+MARK = ("<!--osos-people-->", "<!--/osos-people-->")
+
+
+def wiki_lines(dist, d):
+    """P5: on each wiki topic page, one line 'People: ...' computed from the `wiki` lists of the contributions."""
+    by = {}
+    for p in sorted(d["people"], key=lambda q: (q["year"], q["id"])):
+        for c in p["contributions"]:
+            for w in c.get("wiki") or []:
+                if p["id"] not in by.setdefault(w, []):
+                    by[w].append(p["id"])
+    names = {p["id"]: p["name"] for p in d["people"]}
+    latin = d.get("latin") or []
+    n = 0
+    for lg in ("en", "fa"):
+        W = d["words"][lg]
+        for f in sorted(os.listdir(os.path.join(dist, lg))):
+            if not f.startswith("wiki-"):
+                continue
+            fp = os.path.join(dist, lg, f, "index.html")
+            if not os.path.exists(fp):
+                continue
+            s = open(fp, encoding="utf-8", errors="surrogateescape").read()
+            s = re.sub(re.escape(MARK[0]) + ".*?" + re.escape(MARK[1]), "", s, flags=re.S)
+            ids = by.get(f[5:])
+            if ids and "</main>" in s:
+                links = ("، " if lg == "fa" else ", ").join('<a href="/%s/people/%s/">%s</a>' % (lg, i, wrap(lg, names[i][lg], latin)) for i in ids)
+                blk = '%s<link rel="stylesheet" href="/assets/osos-people.css"><p class="wikipeople" lang="%s" dir="%s"><strong>%s:</strong> %s</p>%s' % (
+                    MARK[0], lg, "rtl" if lg == "fa" else "ltr", e(W["wiki_people"]), links, MARK[1])
+                s = s.replace("</main>", blk + "</main>", 1)
+                n += 1
+            open(fp, "w", encoding="utf-8", errors="surrogateescape").write(s)
+    return n
+
+
 def build(dist):
     errs = pos.check()
     if errs:
@@ -231,7 +266,8 @@ def build(dist):
             open(os.path.join(base, p["id"], "index.html"), "w", encoding="utf-8").write(profile(lg, d, dist, p, order))
             n += 1
     api(dist, d)
-    print("people_pages: %d pages, %d members, api/people-of-science.json" % (n, len(mem)))
+    nw = wiki_lines(dist, d)
+    print("people_pages: %d pages, %d members, api/people-of-science.json, People line on %d wiki pages" % (n, len(mem), nw))
 
 
 if __name__ == "__main__":
