@@ -22,25 +22,25 @@ total:
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 770.72
-  ai_covered_eur: 710.01
+  ai_covered_usd: 775.06
+  ai_covered_eur: 714.01
   money_spent_eur_excl_server: 585.55
-  tokens: 1855925023
-  requests: 13878
+  tokens: 1865057500
+  requests: 13986
   server_eur: null
 reconciliation:
   ai_usage_yml:
-    requests: 13878
-    tokens: 1855925024
-    cost_usd: 770.72
+    requests: 13986
+    tokens: 1865057501
+    cost_usd: 775.06
     api_usd: 0
-    covered_usd: 770.72
+    covered_usd: 775.06
   tasks_yml:
-    requests: 13878
-    tokens: 1855925023
-    cost_usd: 770.72
+    requests: 13986
+    tokens: 1865057500
+    cost_usd: 775.06
     api_usd: 0.0
-    covered_usd: 770.72
+    covered_usd: 775.06
   match: true
   note: ai-usage.yml is written by `tokens`; a difference means the transcripts grew between the two runs. Run `tokens` then `tasks` together.
   author_minutes_total: 827.4
@@ -90,6 +90,7 @@ reconciliation:
   - Design data model and API
   - Design platforms bar and Education
   - Design researcher review workspace
+  - Editor E1-E5 from review 3
   - Editor fixes E1-E4
   - 'Editor: Fable''s two fixes'
   - 'Editor: H3 refusal page, bar, follow-up'
@@ -118,6 +119,7 @@ reconciliation:
   - 'Fable spec: scalable projects page'
   - 'Fable spec: test & approve deliverables'
   - Fable validates Education build
+  - Fable validates People and editor slice 2
   - Fable validates built work
   - Fable validates latest builds
   - Fable writes the problems content
@@ -202,6 +204,7 @@ reconciliation:
   - 'PM2: supervisor''s phone editor screen'
   - 'PM3: review sheet exploration'
   - 'Paper chapters: figures, tables, math'
+  - People pages P8-P13
   - People view becomes user profiles
   - Polish the live ideas view
   - Pre-publish fixes from K9
@@ -209,6 +212,7 @@ reconciliation:
   - Project READMEs and Farsi fork
   - Project page fixes from UX gate
   - Prominent Source code buttons
+  - Propose idea-to-problem links
   - Re-check numbers at original sources
   - Redesign Education as full platform
   - Redesign Knowledge and Ideas content
@@ -255,13 +259,13 @@ projects:
 - tickets: 76
   author_minutes: 750.3
   author_eur: 404.13
-  tokens_total: 1732535290
-  requests: 13117.0
+  tokens_total: 1741667767
+  requests: 13225.0
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 731.82
-  ai_covered_eur: 674.18
+  ai_covered_usd: 736.17
+  ai_covered_eur: 678.18
   server_eur: null
   total_eur_excl_server: 544.13
   paid_by:
@@ -376,19 +380,19 @@ tasks:
   author_minutes: 387.7
   author_eur: 208.8
   tokens:
-    input: 3356
+    input: 3376
     cache_write_5m: 0
-    cache_write_1h: 2344233
-    cache_read: 232319531
-    output: 721997
-  tokens_total: 235389117
-  requests: 1326.0
+    cache_write_1h: 2355990
+    cache_read: 234278691
+    output: 727291
+  tokens_total: 237365348
+  requests: 1333.0
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 79.6711
-  ai_covered_eur: 73.3958
+  ai_covered_usd: 80.263
+  ai_covered_eur: 73.941
   list_usd_direct: 0.0
-  list_usd_coordinator_estimate: 79.6711
+  list_usd_coordinator_estimate: 80.263
   server_eur: null
   agents: 0
   models:
@@ -2829,21 +2833,21 @@ tasks:
   author_minutes: 0.0
   author_eur: 0.0
   tokens:
-    input: 17012
-    cache_write_5m: 29162633
+    input: 17226
+    cache_write_5m: 29512258
     cache_write_1h: 0
-    cache_read: 913138142
-    output: 8579534
-  tokens_total: 950897321
-  requests: 8241
+    cache_read: 919866325
+    output: 8657758
+  tokens_total: 958053567
+  requests: 8342
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 471.5709
-  ai_covered_eur: 434.4274
-  list_usd_direct: 471.5709
+  ai_covered_usd: 475.3249
+  ai_covered_eur: 437.8856
+  list_usd_direct: 475.3249
   list_usd_coordinator_estimate: 0.0
   server_eur: null
-  agents: 204
+  agents: 208
   models:
   - claude-fable-5-2
   - claude-haiku-5-5
