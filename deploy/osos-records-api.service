@@ -1,0 +1,18 @@
+# Records API, read side (127.0.0.1:8150). NOT installed, NOT enabled. AI draft, not reviewed by a person.
+# To install later: cp to ~/.config/systemd/user/ ; systemctl --user daemon-reload ; systemctl --user enable --now osos-records-api
+[Unit]
+Description=OSOS records API v1 (read-only, 127.0.0.1:8150)
+After=network.target
+
+[Service]
+WorkingDirectory=/home/al/claude/osos
+ExecStart=/usr/bin/python3 /home/al/claude/osos/tools/osos_records/api.py --port 8150 --bind 127.0.0.1
+Restart=on-failure
+RestartSec=3
+KillSignal=SIGTERM
+TimeoutStopSec=20
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target

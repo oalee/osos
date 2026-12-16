@@ -347,3 +347,18 @@ Not read today: Gitea's or GitLab's APIs, Tina, Git-based wikis (Gollum), Activi
 No code, no schema file, no trial run. The rule counts are counts of error messages, so a rule with two messages counts twice
 and a rule enforced without a message is missed. The per-kind `extra` fields are not listed. Costs of Git at scale are from
 general knowledge, not measured here. The Farsi search and the day-only commit date need a test before anyone relies on them.
+
+## 8. Built: the records API, read side (2026-12-16, AI draft, not reviewed by a person)
+
+`tools/osos_records/api.py`, tests in `tests/test_records_api.py`. Read: `GET /api/v1/health`, `/kinds`, `/records?kind=&scope=&subject=&q=&limit=&offset=`,
+`/records/<scope>/<id>` (record plus links out and in). The index is SQLite in memory, built from the files of Git `HEAD` (`git archive`, so
+uncommitted drafts never show) and rebuilt when HEAD moves. Privacy: a project with `blind: true` in `site/map/graph.yml` (or in the editor's
+`blind_roots` and not revealed) shows no person's name: people attached only to blind projects are withheld, others lose the blind projects, names are scrubbed
+from texts, link authors are dropped; notes pass `tools/api.py` `is_public`. No CORS header, no access log, 60 reads a minute per address in memory.
+Write, design only: `POST /api/v1/records` and `/records/<scope>/<id>/set|link|status` call `core.new/set/link/status` and return the diff and commit
+message with `written: false`; they need `Authorization: Bearer <invite token>` of an author (read-only check of `editor/users.local.json`), and `dry_run: false`
+is refused (403). Always made as an AI. Real writing stays off until the author decides.
+
+Deploy, not applied: `deploy/osos-records-api.service` (systemd user unit, port 8150, not installed or enabled) and `deploy/records-api.caddy` (the
+`/api/v1/` route to paste into `deploy/site.Caddyfile`). To start: install the unit, add the snippet, reload Caddy.
+

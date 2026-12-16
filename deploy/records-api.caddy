@@ -1,0 +1,11 @@
+# Snippet for deploy/site.Caddyfile (inside the site block, before the final `handle`). NOT applied. AI draft, not reviewed by a person.
+# Add the service first (deploy/osos-records-api.service). No access log, no CORS header: same origin only.
+	@recapi path /api/v1 /api/v1/*
+	handle @recapi {
+		request_body {
+			max_size 128KB
+		}
+		reverse_proxy 127.0.0.1:8150 {
+			header_up X-Forwarded-For {remote_host}
+		}
+	}
