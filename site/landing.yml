@@ -30,8 +30,10 @@ video:
 # fallback if the record cannot be read. In Farsi, `vision` is the translation of that sentence; it is used only while `of` is still
 # the record's sentence. `vision_links` gives each part of the sentence, in order, the place where it happens.
 # The older landing (Landing V3) is history in site/landing-2026-12-16.yml.
-# Where the facts of `life` come from (read on 2026-12-17): site/problems/truth-about-iran-online.yml (`title`, `raised_by`, facts[0],
-# facts[1]) and site/proposals/wlf-labelling.md (status: proposal, not started; no funding yet; 3,000 posts).
+# `life` (the author, 2026-12-17: the Iran question was not a good example; Wegener's idea is): facts read on 2026-12-17 from NASA Earth
+# Observatory, Alfred Wegener (2001), and Wikipedia, Alfred Wegener: lecture 6 January 1912, book 1915, "withering criticism" from most
+# experts (Wikipedia, verbatim), "not accepted by mainstream geology until the 1960s" when "discoveries such as palaeomagnetism provided
+# strong support" (Wikipedia lead, verbatim).
 # Provenance: AI DRAFT (claude-fable-5-2, 2026-12-17), approved by the author on 2026-12-17, not otherwise reviewed by a person. The `fa`
 # block is an AI draft translation, not checked by a native speaker.
 # ---------------------------------------------------------------------------------------------------------------------------------
@@ -109,28 +111,28 @@ home:
         text: See the problems
         href: /en/problems/
     life:
-      h: One question, followed
-      sub: This is how it works, on a real example from OSOS. Nothing here is finished, and the record says so.
+      h: One idea, followed through time
+      sub: An idea can outlive the person who brought it. This is what OSOS keeps for every idea, shown on a real one from history.
       steps:
-      - did: Someone asks
-        text: “I can't tell what is true about Iran online.”
-        note: A sentence from a person, as the first study quotes it.
-      - did: A study brings evidence
-        text: On Persian Twitter, during the Woman Life Freedom protests, three small groups of accounts stood out. Most users were in no group.
-        note: The first study on OSOS.
-      - did: A doubt stays on the record
-        text: A group that stands out is a pattern in the data. It does not say who ran it or why, and no post has been read and labelled by a
-          person.
-        note: Written beside the finding, not hidden.
-      - did: 'Open: someone can carry it on'
-        text: A proposal to have people label 3,000 posts is written up. It has not started and has no funding yet.
-        note: The next person starts from here, not from zero.
+      - did: '1912: Wegener brings the idea'
+        text: In a lecture in Frankfurt, Alfred Wegener proposes that the continents move.
+        note: His book follows in 1915.
+      - did: 'For decades: most experts doubt it'
+        text: '“Withering criticism was the response of most experts.” Nobody could say what would move a continent.'
+        note: The doubt had reasons, and they are part of the story.
+      - did: '1960s: others carry it on'
+        text: New discoveries, such as the magnetism kept in old rocks, give it strong support.
+        note: The people who carried it on started from his idea, not from zero.
+      - did: 'Since then: accepted'
+        text: Mainstream geology accepts it in the 1960s, decades after Wegener died. Plate tectonics grows from it.
+        note: The record keeps both why it was doubted and why it was accepted.
+      source: {text: "Sources: NASA Earth Observatory, Alfred Wegener (2001); Wikipedia, Alfred Wegener (read 2026-12-17)", href: "https://science.nasa.gov/earth/earth-observatory/alfred-wegener"}
       links:
-      - text: Read the study in short parts
-        href: /en/case/wlf-propaganda/
-      - text: The problem and the proposal
-        href: /en/problems/truth-about-iran-online/
-    today:
+      - text: See how OSOS keeps its own ideas this way
+        href: /explore/#/ideas
+      - text: The tree of science on the vision page
+        href: /en/vision/
+        today:
       h: Where this stands today
       text: 'OSOS started in December 2026 and it is small: one researcher, a first paper being written, the first problems written up. Reading
         is open to everyone; writing is by invitation for now. Most of the text was drafted by AI and says so until a person has reviewed it.'
@@ -195,27 +197,28 @@ home:
         text: مسئله‌ها را ببینید
         href: /fa/problems/
     life:
-      h: یک پرسش، از آغاز تا امروز
-      sub: کار این‌طور پیش می‌رود؛ این یک نمونهٔ واقعی از OSOS است. هیچ‌چیزِ آن تمام نشده، و همین هم نوشته شده است.
+      h: یک ایده، در طولِ زمان
+      sub: یک ایده می‌تواند بیشتر از کسی که آن را آورده عمر کند. OSOS این را برای هر ایده نگه می‌دارد؛ این‌جا روی یک نمونهٔ واقعی از تاریخ.
       steps:
-      - did: کسی می‌پرسد
-        text: «نمی‌توانم تشخیص دهم در اینترنت دربارهٔ ایران چه چیزی درست است.»
-        note: جمله‌ای از یک نفر، همان‌طور که اولین پژوهش آن را نقل می‌کند.
-      - did: یک پژوهش شواهد می‌آورد
-        text: در توییتر فارسی، در روزهای اعتراض‌های «زن، زندگی، آزادی»، سه گروهِ کوچک از حساب‌ها برجسته بودند. بیشترِ کاربران در هیچ گروهی نبودند.
-        note: اولین پژوهش در OSOS.
-      - did: یک تردید ثبت می‌ماند
-        text: گروهِ برجسته فقط الگویی در داده‌هاست. نمی‌گوید چه کسی آن را اداره می‌کرد یا چرا، و هیچ نوشته‌ای را یک آدم نخوانده و برچسب نزده است.
-        note: کنارِ یافته نوشته شده، نه پنهان.
-      - did: 'باز است: کسی می‌تواند ادامه‌اش بدهد'
-        text: پیشنهادی نوشته شده که آدم‌ها ۳٬۰۰۰ نوشته را برچسب بزنند. هنوز شروع نشده و بودجه‌ای ندارد.
-        note: نفرِ بعدی از همین‌جا شروع می‌کند، نه از صفر.
+      - did: '۱۹۱۲: وگنر ایده را می‌آورد'
+        text: آلفرد وگنر در سخنرانی‌ای در فرانکفورت می‌گوید قاره‌ها حرکت می‌کنند.
+        note: کتابش در ۱۹۱۵ منتشر می‌شود.
+      - did: 'چند دهه: بیشترِ کارشناسان تردید می‌کنند'
+        text: پاسخِ بیشترِ کارشناسان نقدِ تند بود. هیچ‌کس نمی‌توانست بگوید چه چیزی یک قاره را جابه‌جا می‌کند.
+        note: تردید دلیل داشت، و آن دلیل‌ها هم بخشی از داستان‌اند.
+      - did: 'دههٔ ۱۹۶۰: دیگران ادامه‌اش می‌دهند'
+        text: کشف‌های تازه، مثلِ مغناطیسی که در سنگ‌های کهن مانده، از آن پشتیبانیِ محکمی می‌کنند.
+        note: کسانی که ادامه‌اش دادند از ایدهٔ او شروع کردند، نه از صفر.
+      - did: 'از آن زمان: پذیرفته شده'
+        text: زمین‌شناسیِ رایج آن را در دههٔ ۱۹۶۰ می‌پذیرد، دهه‌ها پس از مرگِ وگنر. زمین‌ساختِ صفحه‌ای از آن می‌روید.
+        note: هر دو ثبت می‌ماند: چرا در آن تردید شد، و چرا پذیرفته شد.
+      source: {text: "منبع‌ها: رصدخانهٔ زمینِ ناسا، آلفرد وگنر (۲۰۰۱)؛ ویکی‌پدیا، آلفرد وگنر (خوانده‌شده در ۲۰۲۶-۱۲-۱۷)", href: "https://science.nasa.gov/earth/earth-observatory/alfred-wegener"}
       links:
-      - text: پژوهش را در بخش‌های کوتاه بخوانید
-        href: /fa/case/wlf-propaganda/
-      - text: مسئله و پیشنهاد
-        href: /fa/problems/truth-about-iran-online/
-    today:
+      - text: ببینید OSOS ایده‌های خودش را چطور نگه می‌دارد
+        href: /explore/#/ideas
+      - text: درختِ علم در صفحهٔ چشم‌انداز
+        href: /fa/vision/
+        today:
       h: امروز کجا هستیم
       text: 'OSOS در دسامبر ۲۰۲۶ شروع شده و هنوز کوچک است: یک پژوهشگر، اولین مقاله که در حال نوشته شدن است، و اولین مسئله‌ها که نوشته شده‌اند.
         خواندن برای همه آزاد است؛ نوشتن فعلاً با دعوت است. بیشترِ متن‌ها را هوش مصنوعی پیش‌نویس کرده است، و تا وقتی کسی آن‌ها را بازبینی نکرده،
