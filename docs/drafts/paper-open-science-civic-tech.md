@@ -19,7 +19,7 @@ An earlier version of this paper was drafted by another AI (OpenAI Codex) on the
 
 ## Abstract
 
-Open science is usually described as a set of things made open: articles, data, code, reviews. This paper argues that it is better understood as a civic process: a public procedure by which people bring claims, give evidence, raise doubts, answer them with reasons, and pick up work that others left. On that view, the software and rules that carry the procedure are civic technology, and they can be designed, criticised and changed like any other public institution. The paper has three parts. The first reviews what exists: how research is published, reviewed and corrected today, where ideas and doubts are lost, and who can take part, drawing on the literature on open science, open peer review and versioned publishing, digital democracy and open-source governance. The second states the view, including one idea that the reviewed literature treats only in passing: that an idea should outlive the person who brought it, so the public record should keep who brought it, who doubted it, who carried it on, and why. The third describes an implementation: a change request whose description is a list of claims, issue findings raised on a paper, a four-step "life strip" (Brought, Evidence, Doubted, Carried on), and roles with a route of appeal, all of which apply to the platform itself as well as to the papers on it. One small platform, OSOS, is described as a first attempt, with what exists, what is planned and what failed as of 17 December 2026. No field trial is reported. The paper states what would falsify the view and proposes an evaluation that separates the features.
+Open science is usually described as a set of things made open: articles, data, code, reviews. This paper argues that it is better understood as a civic process: a public procedure by which people bring claims, give evidence, raise doubts, answer them with reasons, and pick up work that others left. On that view, the software and rules that carry the procedure are civic technology, and they can be designed, criticised and changed like any other public institution. The paper has three parts. The first reviews what exists: how research is published, reviewed and corrected today, where ideas and doubts are lost, and who can take part, drawing on the literature on open science, open peer review and versioned publishing, digital democracy and open-source governance. The second states the view, including one idea that the reviewed literature treats only in passing: that an idea should outlive the person who brought it, so the public record should keep who brought it, who doubted it, who carried it on, and why. The third describes an implementation: a change request whose description is a list of claims, issue findings raised on a paper, a four-step "life strip" (Brought, Evidence, Doubted, Carried on), roles with a route of appeal, and recursive design: the platform's own design, code and rules are open to the same process as the papers on it. The working definition of open science is the human author's own, related here to the five schools of Fecher and Friesike and to UNESCO's Recommendation. One small platform, OSOS, is described as a first attempt, with what exists, what is planned and what failed as of 17 December 2026. No field trial is reported. The paper states what would falsify the view and proposes an evaluation that separates the features.
 
 ## Lay summary
 
@@ -33,7 +33,7 @@ Much has been built to change this: open access, open data, public reviews, vers
 
 **A view.** Open science can be read as a civic process and its infrastructure as civic technology. The question "is this paper open?" becomes "what can a person do with a claim here, and what must the people responsible do in return?" One part of the view concerns time: an idea should be able to outlive the person who brought it, and the record of who brought it, who doubted it and who carried it on is itself a public good (the author's idea, recorded as I-066 in the project's public decisions record; see section 4.3).
 
-**An implementation.** Four connected mechanisms: a change request that states its claims; issue findings on a paper; a life strip that shows where any item stands (Brought, Evidence, Doubted, Carried on); and roles with a duty to answer and a route of appeal. The platform that carries them is subject to the same mechanisms.
+**An implementation.** Five connected elements: a change request that states its claims; issue findings on a paper; a life strip that shows where any item stands (Brought, Evidence, Doubted, Carried on); roles with a duty to answer and a route of appeal; and recursive design, the author's term for a platform whose own design is open to the same mechanisms, so that the people who use it improve it together (record I-072).
 
 The paper does not report that any of this works. It reports one early attempt honestly (section 6), says what would count against the view (section 7), and proposes how to test it (section 8).
 
@@ -53,11 +53,38 @@ The cases in section 3 were chosen because each makes one decision visible: who 
 
 ### 3.1 What "open science" means
 
-UNESCO's 2021 Recommendation defines open science as "an inclusive construct that combines various movements and practices aiming to make multilingual scientific knowledge openly available, accessible and reusable for everyone, to increase scientific collaborations and sharing of information for the benefits of science and society, and to open the processes of scientific knowledge creation, evaluation and communication to societal actors beyond the traditional scientific community" [1, para. 6]. The last clause matters for this paper: the definition covers processes and actors, as well as outputs. The Recommendation names "open engagement of societal actors" and "open dialogue with other knowledge systems" among its pillars [1, paras. 10 and 11], and it does not equate openness with exposure: access should be "as open as possible", with restrictions that are "proportionate and justified" [1, para. 8].
+**The working definition.** This paper starts from the definition given by its human author on 17 December 2026 (record I-071 in the project's public decisions record; put into plain English there from the author's messages):
 
-Fecher and Friesike call open science "an umbrella term that encompasses a multitude of assumptions about the future of knowledge creation and dissemination" and sort the discourse into five schools: infrastructure (technological architecture), public (accessibility of knowledge creation), measurement (alternative impact measurement), democratic (access to knowledge) and pragmatic (collaborative research) [2, abstract]. The schools describe motivations. They can pull apart: a platform may serve the infrastructure school well while doing nothing for the public school.
+> "What is open science? Science that is open. It is not closed science that only a few can access or that sits behind a paywall. It can also be called open if everyone can understand it (the democratic school), if it is collaborative and done in the open, and if everything is transparent: its history, its changes, its arguments. With digital infrastructure we can tackle these things and innovate, combining open-source methods with science, such as open-sourcing a paper so it can be updated when mistakes are found."
 
-Two sets of data principles mark the same tension. The FAIR principles ask that data be findable, accessible, interoperable and reusable, and they allow controlled access: a retrieval protocol may include "an authentication and authorization procedure, where necessary" [3, Box 2, A1.2]. The CARE principles for Indigenous data governance were written to complement FAIR's data-centred approach with principles that are "people- and purpose-oriented": collective benefit, authority to control, responsibility, ethics [4, abstract]. Openness in the first sense does not supply permission in the second.
+The author adds a practical clause (record I-072): "Practically we can do some of this, but we can collaborate to work towards the vision. The platform itself is open, so we can make it better together."
+
+Read as a definition, this has five elements and one stance:
+
+1. **Not closed.** Science that is not reserved for a few and does not sit behind a paywall.
+2. **Open to understand.** Access to a file is not enough; a person must be able to understand what it says.
+3. **Collaborative and done in the open.** The work, and not only its result, is visible while it is done, and others can join it.
+4. **Transparent in everything: its history, its changes and its arguments.** This is the widest element. It asks for the record of how a claim came to be, how it was altered and what was said for and against it.
+5. **Carried by digital infrastructure and open-source methods.** The example is the definition's own: a paper that is open-sourced so that it is updated when mistakes are found.
+
+The stance is that the definition describes a direction. A project does parts of it and works with others towards the rest, and the platform that carries it is open to the same improvement (recursive design, section 5.7).
+
+The definition is the author's. What follows, relating it to the literature, is this paper's reading and has not been checked by the author.
+
+**Against the five schools.** Fecher and Friesike call open science "an umbrella term that encompasses a multitude of assumptions about the future of knowledge creation and dissemination" and sort the discourse into five schools: infrastructure (technological architecture), public (accessibility of knowledge creation), measurement (alternative impact measurement), democratic (access to knowledge) and pragmatic (collaborative research) [2, abstract]. The schools describe motivations, and they can pull apart: a platform may serve the infrastructure school well while doing nothing for the public school.
+
+| Element of the author's definition | School in Fecher and Friesike [2] | Note |
+|---|---|---|
+| Not closed, no paywall | Democratic (access to knowledge) | A direct match |
+| Open to understand | Public (accessibility of knowledge creation, which in their account includes the comprehensibility of the result) | The author names the democratic school here. In Fecher and Friesike's scheme, understanding belongs to the public school and access to the democratic one. The author's wording joins the two: access that a person cannot understand is not yet access. The paper keeps the author's point and notes the difference in labels |
+| Collaborative, done in the open | Pragmatic (collaborative research) and public (the research process made accessible) | |
+| Transparent history, changes, arguments | No school of its own | The schools are sorted by motive, and none has the record of changes and arguments as its aim. It is the element this paper develops most (sections 3.3, 4.3, 5.1) |
+| Digital infrastructure, open-source methods | Infrastructure (technological architecture) | For the author it is the means to the other four, not a fifth goal |
+| (not named) | Measurement (alternative impact measurement) | Absent from the author's definition. Section 4.3 touches it through credit for doubts and continuations, but the paper does not treat measurement |
+
+**Against UNESCO.** UNESCO's 2021 Recommendation defines open science as "an inclusive construct that combines various movements and practices aiming to make multilingual scientific knowledge openly available, accessible and reusable for everyone, to increase scientific collaborations and sharing of information for the benefits of science and society, and to open the processes of scientific knowledge creation, evaluation and communication to societal actors beyond the traditional scientific community" [1, para. 6]. The two definitions agree on access ("openly available, accessible and reusable for everyone"), on collaboration, and on opening the processes and not only the outputs, which is the author's "done in the open". They differ in three places. UNESCO adds multilingualism, which the author's "everyone can understand" implies without naming. UNESCO names dialogue with other knowledge systems and sets limits on openness (below), on which the author's definition is silent. And the author's definition is more specific than UNESCO's on one point: it asks for the history, the changes and the arguments to be open, and it names a mechanism, the open-sourced paper that is corrected when a mistake is found. The Recommendation names "open engagement of societal actors" and "open dialogue with other knowledge systems" among its pillars [1, paras. 10 and 11], and it does not equate openness with exposure: access should be "as open as possible", with restrictions that are "proportionate and justified" [1, para. 8].
+
+**Limits.** Two sets of data principles mark the tension between openness and control, which a definition that begins with "not closed" must keep in view. The FAIR principles ask that data be findable, accessible, interoperable and reusable, and they allow controlled access: a retrieval protocol may include "an authentication and authorization procedure, where necessary" [3, Box 2, A1.2]. The CARE principles for Indigenous data governance were written to complement FAIR's data-centred approach with principles that are "people- and purpose-oriented": collective benefit, authority to control, responsibility, ethics [4, abstract]. Openness in the first sense does not supply permission in the second.
 
 ### 3.2 How research is published, reviewed and corrected
 
@@ -139,7 +166,7 @@ Each row has a working precedent. No system reviewed here combines them for rese
 
 ### 4.1 Civic technology
 
-"Civic technology" has no settled definition. Zhang and colleagues, reviewing 224 papers in human-computer interaction and cooperative work, describe it as "initiatives that take advantage of information and communication technologies to serve civic purposes", and they close by urging the field toward the phase of "by the citizens" [31, abstract]. Their review shows that many systems called civic tech are services designed for citizens with little input from them [31, section on definitions]. Audrey Tang, one of the authors of the vTaiwan paper, puts the distinction in a sentence: "social innovation is innovation with people, not for people" [32, pp. 34–35].
+"Civic technology" has no settled definition. Zhang and colleagues, reviewing 224 papers in human-computer interaction and cooperative work, describe it as "initiatives that take advantage of information and communication technologies to serve civic purposes", and they close by urging the field toward the phase of "by the citizens" [31, abstract]. Their review shows that many systems called civic tech are services designed for citizens with little input from them [31, section on definitions]. Audrey Tang, one of the authors of the vTaiwan paper, puts the distinction in a sentence, which this paper cites as a source it read and does not attribute to its own author: "social innovation is innovation with people, not for people" [32, pp. 34–35].
 
 We use the term in the demanding sense. A system is civic technology when the people it affects can take part in the decisions it carries, and can take part in changing the system. A portal that publishes open-access papers is a public service. It becomes civic technology when a reader can do something to a claim and the people responsible must do something in return.
 
@@ -151,7 +178,7 @@ Three commitments follow.
 
 1. **A claim needs evidence, and a doubt needs a reason.** Both are contributions, and both are attributed. (The first half is the author's wording on the project's vision page.)
 2. **A doubt is owed a reasoned response.** The response may be "you are right", "you are wrong, because", "we do not know yet", or "we disagree, and both readings stay". Silence is shown as silence. This transfers vTaiwan's reply duty [18] and Decidim's traceability clause [20] to research.
-3. **The rules are part of the record.** The platform, its code, its categories and its decisions can be doubted and changed by the same mechanisms. Kelty's term "recursive public", which the vTaiwan authors apply to themselves [18, section 2], names this property: a public that can work on the conditions of its own existence. (Kelty's text was not read for this paper; the term is used as the vTaiwan paper uses it.)
+3. **The rules are part of the record.** The platform, its code, its categories and its decisions can be doubted and changed by the same mechanisms. The author calls this recursive design (section 5.7). Kelty's term "recursive public", which the vTaiwan authors apply to themselves [18, section 2], names this property: a public that can work on the conditions of its own existence. (Kelty's text was not read for this paper; the term is used as the vTaiwan paper uses it.)
 
 ### 4.3 Continuity: an idea outlives the person who brought it
 
@@ -180,7 +207,7 @@ The civic analogy fails in specific places, and the design must respect each of 
 
 ## 5. An implementation
 
-The mechanisms below are stated as a design. Section 6 says which exist.
+The elements below are stated as a design: the record and its life strip (5.1), the change request with claims (5.2), issue findings (5.3), roles and appeal (5.4), moderation (5.5), funding (5.6) and recursive design (5.7). Together they are one way to carry out the working definition of section 3.1: 5.1 to 5.3 make the history, the changes and the arguments transparent; 5.2 is the open-sourced paper that is updated when a mistake is found; 5.7 applies all of it to the platform. Section 6 says which exist.
 
 ### 5.1 One record, and a life strip on every item
 
@@ -253,9 +280,20 @@ Identity is the hard trade. Verification by phone number resists flooding and co
 
 The duty to answer (5.4) is labour. The design's only answer so far is transparency: each project shows what it has cost and who paid, and a proposal carries an estimate. That does not fund a facilitator. Section 7 treats this as the most likely point of failure.
 
-### 5.7 The platform under its own process
+### 5.7 Recursive design: the platform under its own process
 
-The platform's code, design documents, decisions and costs are records like any other. A reader can raise an issue finding on a rule, file a change request against the code or the wording of a page, and see the decision with its reason. The claim that makes the platform civic technology in the sense of 4.1 is testable: over a period, did anyone other than the maintainers change a rule, and can the record show it?
+Recursive design is the author's term (record I-072): "The platform itself is open, so we can make it better together … the design of the system is open too." It is an element of the implementation in its own right, and it has four parts.
+
+1. **The design is a record.** The platform's code, design documents, rules, decisions and costs are records like any other, in the same repositories, with the same provenance labels and the same life strip. A rule has a "Brought" step (who proposed it and why) and a "Doubted" step.
+2. **The same tools apply.** A reader can raise an issue finding on a rule or a page, and file a change request with claims against the code, a design document or the wording of the vision. The form of 5.2 is unchanged: what do you claim, what does it rest on, what would show you are wrong.
+3. **The same duties apply.** A maintainer owes a doubt about the platform a reasoned response with one of the outcomes of 5.2, cannot close a doubt about their own design alone (5.4, rule 1), and publishes every rule change with its reason. A declined proposal stays on record with the reason, and the proposer may run a changed copy: the code and content licences permit a fork.
+4. **The current design is explained where people arrive.** The author asks that the first page say how the system works now and that it can be changed, so that the invitation to improve the design is not hidden in a repository.
+
+Recursion has a floor. Some rules cannot be changed by the ordinary process without removing its protections: that a person reads what becomes public, that an AI cannot accept, that private review material is not published without consent. The design treats these as needing a slower procedure with a public notice period, which is not yet specified.
+
+It also has a known failure. vTaiwan describes itself as a recursive public, open to "transformation and reformulation" [18, section 2], and reports that very few issues were proposed by citizens [18, section 5]. Open-source projects are open to change by anyone and are in practice changed by few [27]. An open design that only its maintainers change is open in licence and closed in fact.
+
+So the claim that makes the platform civic technology in the sense of 4.1 is stated as a test: over a period, did anyone other than the maintainers change a rule, a page or the code, and can the record show who proposed it, who doubted it and who decided?
 
 ## 6. A design case: OSOS on 17 December 2026
 
@@ -276,6 +314,7 @@ OSOS (Open Source Open Science) is a small platform at ososcience.duckdns.org, b
 | Pen-name review | **Exists.** Reviewers enter by a personal link and appear under a generated pen name; review threads are private until each writer agrees to publication |
 | Change request with claims (5.2) | **Planned.** Recorded as an idea on 17 December. No code |
 | Facilitator role, appeal (5.4) | **Planned.** The software knows two roles, author and reviewer. With one person on the platform, no appeal is possible |
+| Recursive design (5.7) | **Partly.** The code, the design documents, every decision with its reason, the costs and the earlier versions of pages are public and under open licences, and the design documents record where the AI designer disagreed with the author. But every change so far was made by the author or by AI models working for the author; a visitor has no working way to raise an issue or file a change against the platform; and the first page does not yet explain the design as changeable |
 | Public writing | **Off by decision.** Writing is by invitation until a public checklist is met: review within a stated time, limits against flooding, a way to report and remove, a privacy text in two languages, an off-site backup, a signed threat model, and hosting away from a home connection |
 | Problems with facts, positions, proposals (after vTaiwan) | **Partly.** Seven problems are written up with sourced facts. The positions for and against were written by an AI from sources. No person has taken part in a round; no owner or answer date is set |
 
@@ -388,13 +427,13 @@ The design case is too young to count as support. Its most honest result so far 
 
 ## 10. Conclusion
 
-Open science can be seen as a civic process: claims are brought with evidence, doubts are raised with reasons, responses are owed, decisions are recorded with who made them, and the rules are open to the same treatment. The tools that carry this are civic technology and can be judged as such. A change request that states its claims, issue findings on a paper, a strip that shows who brought, evidenced, doubted and carried on an idea, and roles with an appeal are one way to build it. The test of the view is plain: a person who doubts a sentence should be able to say so, receive a reasoned response, see what became of the doubt, and, years later, someone else should be able to find all of it and continue.
+Open science can be seen as a civic process: claims are brought with evidence, doubts are raised with reasons, responses are owed, decisions are recorded with who made them, and the rules are open to the same treatment. The tools that carry this are civic technology and can be judged as such. A change request that states its claims, issue findings on a paper, a strip that shows who brought, evidenced, doubted and carried on an idea, roles with an appeal, and a platform whose own design is open to the same process are one way to build it. The definition it starts from, the author's, is that open science is science that is not closed: open to reach, open to understand, done together in the open, and transparent in its history, its changes and its arguments. The test of the view is plain: a person who doubts a sentence should be able to say so, receive a reasoned response, see what became of the doubt, and, years later, someone else should be able to find all of it and continue.
 
 ## 11. Earlier version and credit
 
 An earlier draft of this paper was written on 17 December 2026 by OpenAI Codex from the same author's direction (commit `d6021f3` of the OSOS repository). This version keeps from it, with credit: the sentence that a maintainer cannot settle a scientific dispute by merging a sentence, and the observation that two analyses may warrant parallel publication (4.4); the point that a majority preference adds no measurement (4.4); the idea of a reasoned response as the core of the civic claim (4.2); the private intake stage before a public record (5.5); the limits drawn from the CARE principles (3.1, 4.4); the attention to participation costs (4.4); and the rule that a person should not adjudicate an appeal against their own decision (5.4). Codex's own list of the draft's weaknesses, in the project's coordination notes, set much of the agenda for this version.
 
-The ideas of the view and the design are the human author's, as recorded in the project's public decisions record on 10, 11 and 17 December 2026 (I-017, I-024, I-065 to I-070). The wording, the selection and reading of sources, and all errors are the AI's.
+The ideas of the view and the design are the human author's, as recorded in the project's public decisions record on 10, 11 and 17 December 2026 (I-017, I-024, I-065 to I-072). The working definition of open science in section 3.1 (I-071) and the term and idea of recursive design in section 5.7 (I-072) are the author's; the mapping of the definition onto the five schools and UNESCO is the AI's reading. The wording, the selection and reading of sources, and all errors are the AI's.
 
 ## References
 
@@ -477,7 +516,7 @@ All reading was done on 17 December 2026 by the AI model, by downloading each so
 | Ref. | What was read | How much |
 |---|---|---|
 | 1 | Zenodo copy of the Recommendation (PDF) | Parts: preamble, paras. 5 to 11, part of para. 18 |
-| 2 | The 2013 working paper, not the Springer chapter (the publisher's page did not load for the reader) | Parts: abstract, introduction, passages on the public and democratic schools. The chapter may differ in wording |
+| 2 | The 2013 working paper, not the Springer chapter (the publisher's page did not load for the reader) | Parts: abstract, introduction, passages on the public and democratic schools. The placing of "comprehensibility of the research result" in the public school rests on the introduction; the public-school section itself was not read in full. The chapter may differ in wording |
 | 3 | Article page at nature.com | Parts: Box 2 (the principles), the passage on machine-actionability |
 | 4 | Article page at the journal | Parts: abstract, background, development of the principles |
 | 5 | Article page at PLOS | Parts: summary, introduction, corollaries |
@@ -510,7 +549,7 @@ All reading was done on 17 December 2026 by the AI model, by downloading each so
 | 34 | Web page | Parts: from the 1912 presentation to "Vindication of a Visionary" |
 | 35 | Two web pages | "Historical perspective": full. "Developing the theory": parts |
 
-**OSOS materials** (not external sources): the public decisions record (ideas I-017, I-024, I-065 to I-070), the vision file, the system redesign and editor-on-Git design documents, the reviewer build log and second reviewer-journey review, the threat-model draft, the vTaiwan-for-OSOS note, the record tool and schema, the life-strip tool and its words file, the public case file, problem record and checks register of the first study, the landing text, and the output of the record checker, all as of 17 December 2026.
+**OSOS materials** (not external sources): the public decisions record (ideas I-017, I-024, I-065 to I-072), the vision file, the system redesign and editor-on-Git design documents, the reviewer build log and second reviewer-journey review, the threat-model draft, the vTaiwan-for-OSOS note, the record tool and schema, the life-strip tool and its words file, the public case file, problem record and checks register of the first study, the landing text, and the output of the record checker, all as of 17 December 2026.
 
 **Looked for and not used.** Vicente-Saez and Martinez-Fuentes (2018), the integrated definition cited in the earlier version: the publisher's page refused the reader, so it is not cited. PubPub's and Hypothes.is's own descriptions and the COPE position on AI tools could not be retrieved or gave nothing quotable; PubPub and Hypothes.is are therefore not discussed, and the W3C annotation standard [17] and the ICMJE text [33] stand in for the points they would have supported. Wegener's 1912 paper (Geologische Rundschau 3, 276–292, DOI 10.1007/BF02202896, verified through Crossref) was not read.
 

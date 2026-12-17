@@ -19,6 +19,8 @@ The paper: `docs/drafts/paper-open-science-civic-tech.md`. Codex's version: `git
 
 Kept from Codex, credited in section 11: "a maintainer cannot settle a scientific dispute by merging a sentence"; parallel analyses; a majority adds no measurement; reasoned response; private intake; CARE limits; participation costs; no one judges an appeal against their own decision.
 
+**Revision 2 (2026-12-17, later).** The working definition of open science now starts from the author's own (record I-071), quoted and credited in section 3.1, split into five elements and related to Fecher and Friesike's five schools (table) and to UNESCO. Recursive design (record I-072) is an explicit element of the implementation (section 5.7, four parts, a floor, a known failure, a test) and a row in 6.1. The assumption about the redacted name in prompt 9 is removed (question 8).
+
 ## 2. What I could not verify, and where I doubt the paper
 
 1. **Nothing was read by a person.** "Read" means the model downloaded the text and read or searched it. For long sources only parts were read (Appendix A). Summaries of Tennant et al., Roads and Bridges, the equity review and Zhang et al. rest on a few sections each.
@@ -32,6 +34,7 @@ Kept from Codex, credited in section 11: "a maintainer cannot settle a scientifi
 9. **The worked example** uses the public case file, the problem record and the checks register (counts and paraphrased margins). It gives no post, handle, account figure or group percentage, does not use Appendix D, and does not call the study a thesis or give its year. The author should still read section 6.2 for anything that points to him.
 10. **Sample sizes** assume a 40% baseline that I invented. The arithmetic was run (arcsine formula); the assumption has no support.
 11. **The central claim may be too weak or too strong.** Too weak: "a doubt is owed a reasoned response" could be satisfied by a platform whose maintainers answer everything and change nothing (Codex's own worry). Falsifiers 3 and 4 are my answer; they may not be enough. Too strong: calling research a "polity" is an analogy, and section 4.4 lists where it fails.
+13. **Labels in the author's definition.** The author ties "everyone can understand it" to the democratic school. In Fecher and Friesike's working paper, comprehensibility of the result sits in the public school and access in the democratic school. I kept the author's words, and said so in the table of 3.1. I read only the abstract and introduction of their paper for this, so my placement needs a human check too.
 12. **The Wegener case cuts against us too:** print carried the idea for fifty years without any platform. The paper says this; a reviewer may say it undermines the need.
 
 ## 3. Open questions for the author
@@ -43,6 +46,8 @@ Kept from Codex, credited in section 11: "a maintainer cannot settle a scientifi
 5. **Section 6.1 lists failures by name** (the Add button, the withdrawn videos, the private file pushed on 11 December, the home connection, the old Git host). Are you content to publish all of them?
 6. **Section 6.2** says every doubt on the study so far came from you or from an AI. True as far as I can see; is it fair?
 7. **The claims form** (Appendix B) has six fields. Is that "easy to do", as you asked in I-069, or already too much? Field 3 ("what would show you are wrong?") is the one I would defend.
-8. **The redacted name in your prompt 9** ("the same way [removed] says"): I assumed Audrey Tang and cited the Ding interview Codex had found ("innovation with people, not for people"). Correct?
+8. **The redacted name in your prompt 9** ("the same way [removed] says"): who is it, and which saying did you mean? I do not know and the paper no longer assumes. The paper cites one interview with Audrey Tang ("innovation with people, not for people") as a source it read, on its own account, and does not attribute it to you. Tell me whom you meant and I will read and cite that source, or remove the Tang quote if it is not the point you wanted.
 9. **Where does this paper live?** You said a paper is also a project with questions. I wrote two files in `docs/drafts/` only. It should become a project with its own repository, a question record ("Can open science be built as civic technology?") and its own register of open checks: the items of section 2 above are that register's first entries.
+11. **Your definition (section 3.1).** I split it into five elements and wrote that it leaves out measurement, multilingualism by name, other knowledge systems and limits on openness. Is the split right, and are those omissions meant?
+12. **Recursive design has a floor (section 5.7).** I wrote that a few rules (a person reads before publication, an AI cannot accept, consent before review material is public) should need a slower procedure to change. Do you agree that anything is harder to change than the rest?
 10. **Human review.** The paper asks for a human check of every source summary. Who?
