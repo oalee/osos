@@ -84,6 +84,12 @@ A reviewer checks whether the evidence bears on the exact claim. An editor recor
 
 Git can record versions of text and code behind this interface. The reader need never learn a command. An export should carry the question identifiers, contribution records and decision history alongside the source files. Otherwise a copy of the repository would preserve the prose while losing the arguments that shaped it.
 
+### What the software would store
+
+A minimal implementation needs a stable identifier for each question and each claim. A revision points to the exact version it challenges, the replacement text, the reason and any supporting material. A separate review record names the role of the decision maker, the outcome, the reasoning and the revision it considered. If two readers edit the same sentence, both proposals remain attached to the original. The second reviewer can see what changed before applying either proposal to the current text.
+
+A public record needs a private intake stage. A well-intentioned correction might include a home address or identify a participant. A moderator should remove sensitive details before publication and ask the contributor to confirm that the edited proposal still conveys the objection. The public record can state that material was withheld and why without preserving the material itself.
+
 ## 5. A worked example from a fictional city
 
 Suppose a city map reports temperatures of 30 °C and 34 °C at sensors A and B. The point midway between them has no sensor. A simple interpolation gives it equal weight from each endpoint, so its estimate is (30 + 34) / 2 = 32 °C. These invented values illustrate provenance. They provide no evidence about the temperature of any real street.
