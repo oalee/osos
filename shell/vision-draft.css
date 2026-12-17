@@ -63,3 +63,25 @@ html[dir=rtl] .vd-h{letter-spacing:0;font-size:14.5px}
 .vd-when{display:block;font-size:13px;font-weight:700;color:var(--muted)}
 .vd-chain i{font-style:normal;color:var(--k);font-weight:650}
 .vd-what{display:block;color:var(--muted)}
+/* best of both (2026-12-17): parts kept from the page of 2026-12-16 inside the new frame.
+   The world today, one quiet line above the world we want; the tree of science in the part about learning; the five schools as a part of their own. */
+.vd-was{font-size:15px;line-height:1.45;color:var(--muted);max-width:40em;margin-bottom:8px!important}
+.vd-was b{font-weight:650}
+.vd-more p{border:0;padding-inline-start:20px}
+.vd-point .vz-tree{margin:18px 0 6px}
+.vd-sch{padding:26px 0}
+.vd-sch h2{font-size:clamp(22px,5.4vw,30px)}
+.vd-sch li{border-top-width:1px}
+@media (min-width:900px){.vd-sch{padding:34px 0}}
+@media (max-width:699px){
+  .vd-sch ol{grid-template-columns:minmax(0,1fr);gap:0;margin:12px 0 10px;border-top:1px solid var(--line)}
+  .vd-sch li,.vd-sch li:last-child:nth-child(odd){grid-column:auto;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0}
+  .vd-sch li b{display:inline;margin-inline-end:8px}
+}
+/* from 900: a point with a picture (the tree, the chain) sets it beside its text */
+@media (min-width:900px){
+  .vd-point .vz-want:has(>.vz-tree,>.vd-chain){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);column-gap:44px;align-content:start}
+  .vd-point .vz-want:has(>.vz-tree,>.vd-chain)>*{grid-column:1}
+  .vd-point .vz-want>.vz-tree,.vd-point .vz-want>.vd-chain{grid-column:2;grid-row:1/span 6;margin:0;align-self:start}
+  .vd-point .vz-want>.vd-chain{margin-top:8px}
+}

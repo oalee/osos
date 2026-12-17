@@ -3,15 +3,16 @@
 
 Usage:
   vision_page.py DIST      write DIST/<lang>/vision/index.html for every language of site/vision.yml whose folder exists in DIST, copy
-                           shell/vision.css and shell/vision-draft.css to DIST/en/_app/, and write the redirects from the old preview
+                           shell/vision.css, shell/vision-draft.css and shell/vision.js to DIST/en/_app/, and write the redirects from the old preview
                            address /<lang>/vision-draft/ to /<lang>/vision/ (build hook tools/build_hooks/vision-page.sh)
   vision_page.py --text    write the text copy site/vision.md (search, the MyST tree, text readers) and its Farsi PO file
                            locales/fa/LC_MESSAGES/vision.po from the same words
 
 The page in one screen: the vision in one line and two sentences, with its four parts as one row; what exists today, said once;
-then one short part per point (the end state, what exists on OSOS today; the world today and how we get there open on request;
-one part carries a chain, one idea told as who brought it, who doubted it, who carried it on); the questions people ask (the five
-schools among them); how a person takes part.
+then one short part per point (the world today in one quiet line, the end state, a picture where it helps, what exists on OSOS
+today; how we get there opens on request). The part about learning carries the tree of science through time, six real moments;
+the part about carrying an idea further carries a chain, one branch of that tree told as who brought it, who doubted it, who
+carried it on. Then open science in its five meanings (the five schools), the questions people ask, and how a person takes part.
 
 All words come from site/vision.yml, including the vision sentence (the objective record of site/map/graph.yml and the landing are
 the author's to change; see docs/VISION-REEVALUATION-2026-12-17.md). The five schools are read from site/landing.yml.
@@ -40,11 +41,45 @@ def part(p):
         E(p["h"]), E(p["sub"]), li)
 
 
+# the branches of the tree picture (a 100 x 100 field, y grows downwards): class, path
+BRANCHES = (
+    ("far", "M19,80 Q9,50 11,6"), ("far", "M81,71 Q92,44 90,6"), ("far", "M27,27 L25,6"), ("far", "M77,23 L78,6"),
+    ("", "M50,97 L50,62"), ("", "M50,89 Q33,88 19,80"), ("", "M50,81 Q67,80 81,71"),
+    ("", "M50,62 Q46,56 40,53"), ("", "M40,53 Q31,42 27,27"), ("", "M50,62 Q62,57 71,47"), ("dash", "M71,47 Q77,36 77,23"),
+)
+
+
+def tree(tr, spots):
+    """the tree of science through time (kept from the page of 2026-12-16): six real moments as buttons on a drawn tree; their
+    texts are a list under it (all shown without scripts; with shell/vision.js the chosen one)"""
+    lines = "".join('<path class="vz-br %s" d="%s"/>' % (c, d) for c, d in BRANCHES)
+    btn = "".join('<button type="button" class="vz-node vz-nd-%s" style="left:%s%%;top:%s%%" aria-controls="vz-t-%s" aria-pressed="false">'
+                  '<span class="vz-dot" aria-hidden="true"></span><strong>%s</strong><span>%s</span></button>' % (
+                      E(n["key"]), spots[n["key"]][0], spots[n["key"]][1], E(n["key"]), E(n["name"]), E(n["when"])) for n in tr["nodes"])
+    li = "".join('<li id="vz-t-%s"><span class="vz-tf">%s</span> <strong>%s, %s.</strong> %s</li>' % (
+        E(n["key"]), E(n["field"]), E(n["name"]), E(n["when"]), E(n["text"])) for n in tr["nodes"])
+    return ('<figure class="vz-tree" aria-label="%s"><p class="vz-ttop">%s</p><div class="vz-canvas">'
+            '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">%s</svg>%s</div><p class="vz-troot">%s</p>'
+            '<p class="vz-thint">%s</p><ul class="vz-tlist" aria-live="polite">%s</ul><p class="vz-tleg"><span aria-hidden="true"></span>%s</p></figure>') % (
+        E(tr["label"]), E(tr["top"]), lines, btn, E(tr["root"]), E(tr["hint"]), li, E(tr["legend"]))
+
+
+def schools(t, lang):
+    """open science in its five meanings: the five schools of the landing (their plain names and short lines are read from
+    site/landing.yml, never typed here), as one row; one link to where each is shown in full"""
+    sc = t["schools"]
+    S = (((load("site/landing.yml").get("v3") or {}).get(lang) or {}).get("schools") or [])[1:]   # the first entry is the middle, not a school
+    li = "".join("<li><b>%s</b><span>%s</span></li>" % (E(x["name"]), E(x["sub"])) for x in S)
+    return ('<section class="vz-schools vd-sch" id="open-science" aria-labelledby="h-schools"><h2 id="h-schools">%s</h2><p class="vz-sub">%s</p><ol>%s</ol>'
+            '<p class="vz-slink"><a href="%s">%s</a> <span>%s</span></p></section>') % (E(sc["h"]), E(sc["sub"]), li, E(sc["link"]["href"]), E(sc["link"]["text"]), E(sc["source"]))
+
+
 def page(cfg, lang):
     """the vision page of one language, all words from site/vision.yml: the vision in one line and two sentences with the four parts as one
-    row, what exists today said once and early, then one short part per point (the end state, what exists today; the world today and
-    how we get there open on request; one part may carry a `chain`: one idea told as who brought it, who doubted it, who carried it
-    on), the questions people ask (the five schools among them), and how to take part."""
+    row, what exists today said once and early, then one short part per point (the world today as one quiet line, the end state, a
+    picture where the point has one, what exists today; how we get there opens on request; a point may carry a `tree`, six moments of
+    science through time, or a `chain`: one idea told as who brought it, who doubted it, who carried it on), open science in its five
+    meanings, the questions people ask, and how to take part."""
     t = cfg[lang]; fa = t["dir"] == "rtl"
     chain = lambda c: "" if not c else '<ol class="vd-chain" aria-label="%s">%s</ol>' % (E(c["label"]), "".join(
         '<li><span class="vd-when">%s</span><b>%s</b> <i>%s</i><span class="vd-what">%s</span></li>' % (E(x["when"]), E(x["who"]), E(x["did"]), E(x["text"])) for x in c["steps"]))
@@ -53,25 +88,18 @@ def page(cfg, lang):
         E(p["key"]), E(p["key"]), num(n, t), E(p["short"])) for n, p in enumerate(t["points"], 1))
     parts = "".join(
         '<section class="vz-idea vd-point vz-k-%s" id="%s" aria-labelledby="h-%s">%s<span class="vz-num" aria-hidden="true">%s</span><div class="vz-want">'
-        '<h2 id="h-%s">%s</h2><p class="vz-text">%s</p>%s<p class="vz-now"><b>%s</b> %s <a href="%s">%s</a></p>'
-        '<details class="vd-more"><summary>%s</summary><p><b>%s</b> %s</p><p><b>%s</b> %s</p></details></div></section>' % (
-            E(p["key"]), E(p["key"]), E(p["key"]), '<span id="living-knowledge"></span>' if p["key"] == "contribute" else "", num(n, t), E(p["key"]), E(p["h"]), E(p["text"]), chain(p.get("chain")), E(t["now"]), E(p["now"]),
-            E(p["link"]["href"]), E(p["link"]["text"]), E(t["more"]), E(t["was"]), E(p["was"]), E(t["how"]), E(p["how"]))
+        '<p class="vd-was"><b>%s</b> %s</p><h2 id="h-%s">%s</h2><p class="vz-text">%s</p>%s%s<p class="vz-now"><b>%s</b> %s <a href="%s">%s</a></p>'
+        '<details class="vd-more"><summary>%s</summary><p>%s</p></details></div></section>' % (
+            E(p["key"]), E(p["key"]), E(p["key"]), '<span id="living-knowledge"></span>' if p["key"] == "contribute" else "", num(n, t),
+            E(t["was"]), E(p["was"]), E(p["key"]), E(p["h"]), E(p["text"]), tree(p["tree"], cfg["tree_spots"]) if p.get("tree") else "", chain(p.get("chain")),
+            E(t["now"]), E(p["now"]), E(p["link"]["href"]), E(p["link"]["text"]), E(t["more"]), E(p["how"][0].upper() + p["how"][1:]))
         for n, p in enumerate(t["points"], 1))
-    S = (((load("site/landing.yml").get("v3") or {}).get(lang) or {}).get("schools") or [])[1:]   # the first entry is the middle, not a school
-    qs = ""
-    for q in t["questions"]["items"]:
-        extra = ""
-        if q.get("schools"):
-            extra = '<ol class="vd-schools">%s</ol><p class="vz-slink"><a href="%s">%s</a> <span>%s</span></p>' % (
-                "".join("<li><b>%s</b><span>%s</span></li>" % (E(x["name"]), E(x["sub"])) for x in S),
-                E(q["link"]["href"]), E(q["link"]["text"]), E(q["source"]))
-        qs += "<details><summary>%s</summary><p>%s</p>%s</details>" % (E(q["q"]), E(q["a"]), extra)
+    qs = "".join("<details><summary>%s</summary><p>%s</p></details>" % (E(q["q"]), E(q["a"])) for q in t["questions"]["items"])
     more = "".join('<li><a href="%s">%s</a></li>' % (E(l["href"]), E(l["text"])) for l in t["more_links"]["links"])
     body = ('<section class="vd-hero"><p class="vz-kicker">%s</p><h1>%s</h1><p class="vz-lead">%s</p>'
               '<nav class="vd-jump" aria-label="%s"><ol>%s</ol></nav></section>' % (E(t["kicker"]), E(t["h1"]), E(t["lead"]), E(t["jump_label"]), jump)
             + '<section class="vd-today" aria-labelledby="h-today"><h2 id="h-today">%s</h2><p>%s</p></section>' % (E(t["today"]["h"]), E(t["today"]["text"]))
-            + '<h2 class="vd-h">%s</h2>' % E(t["points_h"]) + parts
+            + '<h2 class="vd-h">%s</h2>' % E(t["points_h"]) + parts + schools(t, lang)
             + '<section class="vd-qs" id="questions" aria-labelledby="h-qs"><h2 id="h-qs">%s</h2>%s</section>' % (E(t["questions"]["h"]), qs)
             + part(t["part"])
             + '<section class="vz-quiet" aria-labelledby="h-more"><h2 id="h-more">%s</h2><ul>%s</ul></section>' % (E(t["more_links"]["h"]), more))
@@ -105,6 +133,7 @@ PAGE = """<!DOCTYPE html>
 %(body)s
 </main>
 <footer class="bar vz-bar"><span class="note">%(foot)s</span></footer>
+<script src="/en/_app/vision.js" defer></script>
 </body>
 </html>
 """
@@ -142,7 +171,7 @@ def build(dist):
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(REDIRECT % dict(
             lang=lang, dir=cfg[lang]["dir"], title=E(cfg[lang]["title"]), to="/%s/vision/" % lang))
     os.makedirs(os.path.join(dist, "en/_app"), exist_ok=True)
-    for f in ("vision.css", "vision-draft.css"):
+    for f in ("vision.css", "vision-draft.css", "vision.js"):
         shutil.copy(os.path.join(ROOT, "shell", f), os.path.join(dist, "en/_app", f))
     return made
 
@@ -156,11 +185,13 @@ def blocks(cfg, lang):
     for p in t["points"]:
         if p["key"] == "contribute":
             out.append(("label", "(living-knowledge)="))   # older pages link to vision.md#living-knowledge
-        out += [("###", p["h"]), ("p", p["text"])]
+        out += [("p", "%s %s" % (t["was"], p["was"])), ("###", p["h"]), ("p", p["text"])]
+        if p.get("tree"):
+            out += [("p", "%s: %s" % (p["tree"]["label"], " ".join("%s, %s (%s): %s" % (x["name"], x["when"], x["field"], x["text"]) for x in p["tree"]["nodes"])))]
         if p.get("chain"):
             out += [("p", "%s: %s" % (p["chain"]["label"], " ".join("%s, %s %s: %s" % (x["when"], x["who"], x["did"], x["text"]) for x in p["chain"]["steps"])))]
-        out += [("p", "%s %s" % (t["now"], p["now"])), ("p", "%s %s" % (t["was"], p["was"])), ("p", "%s %s" % (t["how"], p["how"]))]
-    out += [("##", t["questions"]["h"])]
+        out += [("p", "%s %s" % (t["now"], p["now"])), ("p", "%s %s" % (t["how"], p["how"]))]
+    out += [("##", t["schools"]["h"]), ("p", t["schools"]["sub"]), ("##", t["questions"]["h"])]
     for q in t["questions"]["items"]:
         out += [("###", q["q"]), ("p", q["a"])]
     out += [("##", t["part"]["h"]), ("p", t["part"]["sub"])]

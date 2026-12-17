@@ -13,7 +13,7 @@
       }
       nodes.forEach(function (b) { b.addEventListener('click', function () { choose(b); }); });
       tree.classList.add('js');
-      choose(tree.querySelector('.vz-nd-wegener') || nodes[0]);
+      choose(nodes[0]);   /* the oldest moment first; the Wegener branch is told as a chain further down the page */
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

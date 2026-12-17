@@ -18,12 +18,28 @@
 # (site/map/graph.yml, goals) and the landing still carry the older sentence until the author changes them
 # (see docs/VISION-REEVALUATION-2026-12-17.md). When the record changes, move the sentence there and read it from it.
 # The names and short lines of the five schools are read from site/landing.yml (v3.<lang>.schools), never typed here.
+#
+# Best of both (the author, 2026-12-17: "Some parts of the previous vision were good though. So make the vision and landing page
+# the best."). The frame is the new one. Brought back from the 2026-12-16 page (site/vision-2026-12-16.yml), and why, is listed in
+# docs/SYSTEM-REDESIGN-2026-12-17.md section 7: the tree of science with six real moments and the people from Ibn Sina to Einstein
+# (point `learn`, `tree`; the chain of `contribute` is now one branch of that tree, up close); "judged by its argument and its
+# evidence, not by a name or a title" (point `contribute`); the school open to every child (one sentence in `learn`, without the
+# words "public school"); "the world today" shown beside "the world we want" again (`was` is a visible line, only `how` opens on
+# request); the five schools as a part of the page of their own (`schools`), no longer inside a question.
 # site/vision.md (the text copy for search and text readers) and locales/fa/LC_MESSAGES/vision.po are written from this file by
 # `python3 tools/vision_page.py --text`: change the words here, then run it.
 #
 # Provenance: AI draft (claude-fable-5-2, 2026-12-17). The author approved the wording direction on 2026-12-17; the exact text has
 # not been reviewed by a person (human_reviewed: false). The `fa` block is an AI draft translation (claude-fable-5-2, 2026-12-17),
 # not checked by a native speaker.
+# where the moments of the tree stand in the picture (per cent of the picture: x from the left, y from the top); the same in every language
+tree_spots:
+  khwarizmi: [19, 80]
+  ibnsina: [81, 71]
+  newton: [40, 53]
+  einstein: [27, 27]
+  wegener: [71, 47]
+  accepted: [77, 23]
 provenance:
   made_by: "AI: claude-fable-5-2, from the author's direction of 2026-12-17 (the author approved the wording direction; the exact text is not yet reviewed by a person)"
   model: claude-fable-5-2
@@ -43,7 +59,7 @@ en:
     h: "Where this stands today"
     text: "OSOS started in December 2026 and it is small: one researcher, a first paper being written, a first problem written up. Reading is open to everyone; writing is by invitation for now. Most of the text was drafted by AI and says so until a person has reviewed it."
   points_h: "The world we want"
-  more: "The world today, and how we get there"
+  more: "How we get there"
   was: "The world today:"
   how: "How we get there:"
   now: "On OSOS today:"
@@ -51,7 +67,20 @@ en:
     - key: learn
       short: "Learn"
       h: "Anyone can learn anything, in the way that suits them"
-      text: "Whatever you want to understand, you start from where you are: in your language, at your depth, by reading, watching or asking. Nothing sits behind a price or behind expert words."
+      text: "Whatever you want to understand, you start from where you are: in your language, at your depth, by reading, watching or asking. Nothing sits behind a price or behind expert words. Like a school that is open to every child, whoever their parents are, it is one open place you can walk through, from the first questions people asked to what nobody knows yet. The people who first proposed each idea are there too, from Ibn Sina to Einstein."
+      tree:
+        label: "A sketch of the tree of science through time, with six real moments"
+        hint: "A sketch of that place, with six real moments. Choose one."
+        root: "The first questions"
+        top: "Today: the open questions"
+        legend: "Dashed line: proposed, but not accepted yet"
+        nodes:
+          - {key: khwarizmi, name: "al-Khwarizmi", when: "about 820", field: "Mathematics", text: "He wrote the book that gave algebra its name: a way to solve a whole kind of problem step by step."}
+          - {key: ibnsina, name: "Ibn Sina", when: "1025", field: "Medicine", text: "He finished the Canon of Medicine. Doctors in Asia and Europe learned from it for centuries."}
+          - {key: newton, name: "Newton", when: "1687", field: "Physics", text: "One law of gravity for the falling apple and for the moon."}
+          - {key: einstein, name: "Einstein", when: "1915", field: "Physics", text: "He showed that gravity is the bending of space and time. Newton's law was not thrown away: it stayed as a very good approximation."}
+          - {key: wegener, name: "Wegener", when: "1912", field: "Earth science", text: "He proposed that the continents move. Most geologists rejected the idea for about fifty years."}
+          - {key: accepted, name: "Accepted", when: "1960s", field: "Earth science", text: "New measurements of the sea floor showed that Wegener was right. The tree keeps both: when the idea was rejected, and why it was accepted."}
       was: "Knowledge sits behind prices and expert language, and school teaches everyone the same way at the same speed."
       how: "for now every topic has two levels, plain and detailed. Later, a short video for every paper, and more levels, down to one for children."
       now: "a few plain pages, first videos and a small knowledge tree, all early drafts."
@@ -59,7 +88,7 @@ en:
     - key: check
       short: "Check"
       h: "Anyone can check what is claimed"
-      text: "A claim needs evidence. Every claim comes with what it rests on, who made it and who reviewed it, and every earlier version is kept. You do not have to trust a name or a title: you can look for yourself, or see who did."
+      text: "A claim needs evidence. Every claim comes with what it rests on, who made it and who reviewed it, and every earlier version is kept. You do not have to take anyone's word for it: you can look for yourself, or see who did."
       was: "You are asked to trust the expert, the headline or the loudest account. The data and the working are usually out of sight."
       how: "papers are written on the platform and reviewed on the same page, with their data beside them. Every version is kept. A text written by AI says so until a person has reviewed it."
       now: "one study can be followed from its question to its data. Few texts have been reviewed by a person yet, and each one says so."
@@ -67,9 +96,9 @@ en:
     - key: contribute
       short: "Carry further"
       h: "Anyone can carry an idea further, whoever they are and whenever they come"
-      text: "Someone writes down an idea with its evidence and its open questions. Someone else can pick it up, next week or in a hundred years, and the record keeps the chain: who brought it, who doubted it, who carried it on, and why. You do not need a degree to be one of them."
+      text: "Someone writes down an idea with its evidence and its open questions. Someone else can pick it up, next week or in a hundred years, and the record keeps the chain: who brought it, who doubted it, who carried it on, and why. You do not need a degree to be one of them: a question, a doubt, a correction or a piece of data is judged by its argument and its evidence, not by a name or a title."
       chain:
-        label: "One idea, four people or groups, fifty years"
+        label: "One branch of the tree, up close: one idea, four people or groups, fifty years"
         steps:
           - {when: "1912", who: "Wegener", did: "brings the idea", text: "The continents move."}
           - {when: "1912 to the 1950s", who: "Most geologists", did: "doubt it", text: "Nobody can say what would move a continent."}
@@ -98,11 +127,11 @@ en:
         a: "Nobody can promise that. What we can do is keep everything in open formats and in a public record that anyone can copy in full, so that no single server or company is needed. Today it runs on one small server, and lasting copies elsewhere are not arranged yet."
       - q: "What does AI do here?"
         a: "AI drafts, translates and checks. That is how a few people can build something this size. Everything AI wrote says so until a person has reviewed it, and only a person approves."
-      - q: "What does open science mean here?"
-        a: "People mean five different things by open science. We want one place that provides all five."
-        schools: true
-        link: {text: "See how OSOS does each one", href: "/en/#open-science"}
-        source: "The five schools of thought of open science: Fecher and Friesike, 2014."
+  schools:
+    h: "Open science, in all five of its meanings"
+    sub: "People mean five different things by open science. We want one place that provides all five."
+    link: {text: "See how OSOS does each one", href: "/en/#open-science"}
+    source: "The five schools of thought of open science: Fecher and Friesike, 2014."
   part:
     h: "Take part"
     sub: "Start with what you have."
@@ -130,7 +159,7 @@ fa:   # AI draft translation (claude-fable-5-2, 2026-12-17), not checked by a na
     h: "امروز کجا هستیم"
     text: "OSOS در دسامبر ۲۰۲۶ شروع شده و هنوز کوچک است: یک پژوهشگر، اولین مقاله که در حال نوشته شدن است، و اولین مسئله که نوشته شده است. خواندن برای همه آزاد است؛ نوشتن فعلاً با دعوت است. بیشترِ متن‌ها را هوش مصنوعی پیش‌نویس کرده است، و تا وقتی کسی آن‌ها را بازبینی نکرده، همین روی آن‌ها نوشته شده است."
   points_h: "دنیایی که می‌خواهیم"
-  more: "دنیای امروز، و این‌که چطور به آن می‌رسیم"
+  more: "چطور به آن می‌رسیم"
   was: "دنیای امروز:"
   how: "چطور به آن می‌رسیم:"
   now: "امروز در OSOS:"
@@ -138,7 +167,20 @@ fa:   # AI draft translation (claude-fable-5-2, 2026-12-17), not checked by a na
     - key: learn
       short: "یاد گرفتن"
       h: "هر کسی می‌تواند هر چیزی را یاد بگیرد، به شیوه‌ای که به کارش می‌آید"
-      text: "هر چه را بخواهید بفهمید، از همان‌جایی که هستید شروع می‌کنید: به زبان خودتان، در عمقی که می‌خواهید، با خواندن، دیدن یا پرسیدن. هیچ چیز پشتِ دیوارِ پول یا زبانِ تخصصی نمی‌ماند."
+      text: "هر چه را بخواهید بفهمید، از همان‌جایی که هستید شروع می‌کنید: به زبان خودتان، در عمقی که می‌خواهید، با خواندن، دیدن یا پرسیدن. هیچ چیز پشتِ دیوارِ پول یا زبانِ تخصصی نمی‌ماند. مثل مدرسه‌ای که درش به روی هر کودکی باز است، پدر و مادرش هر که باشند، این‌جا یک جای باز است که می‌شود در آن قدم زد، از اولین پرسش‌هایی که آدم‌ها پرسیدند تا آنچه هنوز هیچ‌کس نمی‌داند. کسانی که هر ایده را اول مطرح کردند هم آن‌جا هستند، از ابن‌سینا تا اینشتین."
+      tree:
+        label: "طرحی از درخت علم در گذر زمان، با شش لحظهٔ واقعی"
+        hint: "طرحی از آن‌جا، با شش لحظهٔ واقعی. یکی را انتخاب کنید."
+        root: "اولین پرسش‌ها"
+        top: "امروز: پرسش‌های باز"
+        legend: "خط‌چین: مطرح شده، ولی هنوز پذیرفته نشده"
+        nodes:
+          - {key: khwarizmi, name: "خوارزمی", when: "حدود ۸۲۰ میلادی", field: "ریاضیات", text: "کتابی نوشت که نام جبر از آن آمده است: راهی برای حل یک دسته مسئلهٔ کامل، قدم به قدم."}
+          - {key: ibnsina, name: "ابن‌سینا", when: "۱۰۲۵ میلادی", field: "پزشکی", text: "«قانون در طب» را تمام کرد. پزشکان در آسیا و اروپا قرن‌ها از روی آن درس خواندند."}
+          - {key: newton, name: "نیوتن", when: "۱۶۸۷", field: "فیزیک", text: "یک قانون گرانش، هم برای سیبی که می‌افتد و هم برای ماه."}
+          - {key: einstein, name: "اینشتین", when: "۱۹۱۵", field: "فیزیک", text: "نشان داد که گرانش همان خم شدنِ فضا و زمان است. قانون نیوتن دور انداخته نشد: به‌عنوان یک تقریب بسیار خوب باقی ماند."}
+          - {key: wegener, name: "وگنر", when: "۱۹۱۲", field: "زمین‌شناسی", text: "گفت که قاره‌ها حرکت می‌کنند. بیشتر زمین‌شناسان حدود پنجاه سال این ایده را رد کردند."}
+          - {key: accepted, name: "پذیرفته شد", when: "دههٔ ۱۹۶۰", field: "زمین‌شناسی", text: "اندازه‌گیری‌های تازه از کف اقیانوس نشان داد که حق با وگنر بود. درخت هر دو را نگه می‌دارد: این‌که ایده چه زمانی رد شد، و چرا پذیرفته شد."}
       was: "دانش پشتِ دیوارِ پول و زبانِ تخصصی مانده است، و مدرسه به همه یک‌جور و با یک سرعت درس می‌دهد."
       how: "فعلاً هر موضوع دو سطح دارد: ساده و با جزئیات. بعدتر، برای هر مقاله یک ویدیوی کوتاه، و سطح‌های بیشتر، تا سطحی برای کودکان."
       now: "چند صفحه به زبان ساده، اولین ویدیوها و یک درخت دانشِ کوچک؛ همه در حد پیش‌نویسِ اولیه."
@@ -146,7 +188,7 @@ fa:   # AI draft translation (claude-fable-5-2, 2026-12-17), not checked by a na
     - key: check
       short: "سنجیدن"
       h: "هر کسی می‌تواند هر ادعا را بسنجد"
-      text: "ادعا شواهد می‌خواهد. هر ادعا همراه است با آنچه بر آن تکیه دارد، کسی که آن را مطرح کرده و کسانی که آن را داوری کرده‌اند، و همهٔ نسخه‌های قبلی‌اش نگه داشته می‌شود. لازم نیست به یک نام یا یک عنوان اعتماد کنید: می‌توانید خودتان نگاه کنید، یا ببینید چه کسی نگاه کرده است."
+      text: "ادعا شواهد می‌خواهد. هر ادعا همراه است با آنچه بر آن تکیه دارد، کسی که آن را مطرح کرده و کسانی که آن را داوری کرده‌اند، و همهٔ نسخه‌های قبلی‌اش نگه داشته می‌شود. لازم نیست حرفِ کسی را دربست بپذیرید: می‌توانید خودتان نگاه کنید، یا ببینید چه کسی نگاه کرده است."
       was: "از شما می‌خواهند اعتماد کنید: به متخصص، به تیترِ خبر، یا به هر که صدایش بلندتر است. داده‌ها و روشِ کار معمولاً دیده نمی‌شوند."
       how: "مقاله‌ها روی همین پلتفرم نوشته و روی همان صفحه داوری می‌شوند، و داده‌هایشان کنارشان است. همهٔ نسخه‌ها نگه داشته می‌شود. متنی که هوش مصنوعی نوشته، تا وقتی کسی آن را بازبینی نکرده، همین را می‌گوید."
       now: "یک پژوهش را می‌شود از پرسشش تا داده‌هایش دنبال کرد. هنوز کمتر متنی را کسی بازبینی کرده است، و روی هر متن همین نوشته شده است."
@@ -154,9 +196,9 @@ fa:   # AI draft translation (claude-fable-5-2, 2026-12-17), not checked by a na
     - key: contribute
       short: "ادامه دادن"
       h: "هر کسی می‌تواند یک ایده را ادامه بدهد، هر که باشد و هر وقت که برسد"
-      text: "کسی ایده‌ای را با شواهد و پرسش‌های بازش می‌نویسد. کس دیگری می‌تواند آن را بردارد و ادامه بدهد، هفتهٔ بعد یا صد سال بعد، و همه‌چیز ثبت می‌ماند: چه کسی آن را آورد، چه کسی در آن تردید کرد، چه کسی ادامه‌اش داد، و چرا. برای این‌که یکی از آن‌ها باشید مدرک دانشگاهی لازم نیست."
+      text: "کسی ایده‌ای را با شواهد و پرسش‌های بازش می‌نویسد. کس دیگری می‌تواند آن را بردارد و ادامه بدهد، هفتهٔ بعد یا صد سال بعد، و همه‌چیز ثبت می‌ماند: چه کسی آن را آورد، چه کسی در آن تردید کرد، چه کسی ادامه‌اش داد، و چرا. برای این‌که یکی از آن‌ها باشید مدرک دانشگاهی لازم نیست: هر پرسش، تردید، اصلاح یا داده با استدلال و شواهدش سنجیده می‌شود، نه با نام یا عنوانِ کسی."
       chain:
-        label: "یک ایده، چهار نفر یا گروه، پنجاه سال"
+        label: "یک شاخه از همان درخت، از نزدیک: یک ایده، چهار نفر یا گروه، پنجاه سال"
         steps:
           - {when: "۱۹۱۲", who: "وگنر", did: "ایده را می‌آورد", text: "قاره‌ها حرکت می‌کنند."}
           - {when: "۱۹۱۲ تا دههٔ ۱۹۵۰", who: "بیشترِ زمین‌شناسان", did: "در آن تردید می‌کنند", text: "هیچ‌کس نمی‌تواند بگوید چه چیزی یک قاره را جابه‌جا می‌کند."}
@@ -185,11 +227,11 @@ fa:   # AI draft translation (claude-fable-5-2, 2026-12-17), not checked by a na
         a: "هیچ‌کس نمی‌تواند چنین قولی بدهد. کاری که می‌توانیم بکنیم این است که همه‌چیز را در قالب‌های باز و در جایی عمومی نگه داریم که هر کسی بتواند یک نسخهٔ کامل از آن بردارد، تا به هیچ سرور یا شرکتِ خاصی وابسته نباشد. امروز روی یک سرورِ کوچک است، و هنوز جای دیگری برای نگه‌داریِ بلندمدتِ نسخه‌هایش در نظر گرفته نشده است."
       - q: "هوش مصنوعی این‌جا چه می‌کند؟"
         a: "هوش مصنوعی پیش‌نویس می‌نویسد، ترجمه می‌کند و وارسی می‌کند. این‌طور است که چند نفر می‌توانند چیزی به این بزرگی بسازند. هر چه هوش مصنوعی نوشته، تا وقتی کسی آن را بازبینی نکرده، همین را می‌گوید، و فقط آدم‌ها تأیید می‌کنند."
-      - q: "علم باز این‌جا یعنی چه؟"
-        a: "مردم از علم باز پنج چیز مختلف در نظر دارند. ما یک جا می‌خواهیم که هر پنج تا را فراهم کند."
-        schools: true
-        link: {text: "ببینید OSOS هر کدام را چطور انجام می‌دهد", href: "/fa/#open-science"}
-        source: "پنج مکتبِ فکریِ علم باز: فِچِر و فریزیکه، ۲۰۱۴."
+  schools:
+    h: "علم باز، با هر پنج معنایش"
+    sub: "مردم از علم باز پنج چیز مختلف در نظر دارند. ما یک جا می‌خواهیم که هر پنج تا را فراهم کند."
+    link: {text: "ببینید OSOS هر کدام را چطور انجام می‌دهد", href: "/fa/#open-science"}
+    source: "پنج مکتبِ فکریِ علم باز: فِچِر و فریزیکه، ۲۰۱۴."
   part:
     h: "شما هم شرکت کنید"
     sub: "با همان چیزی که دارید شروع کنید."

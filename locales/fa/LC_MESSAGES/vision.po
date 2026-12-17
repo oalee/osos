@@ -1,9 +1,10 @@
 # OSOS public site: fa translation.
 # Source: the English MyST page of the same path.
+# Written from site/vision.yml by tools/vision_page.py --text.
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-17 13:25+0000\n"
+"POT-Creation-Date: 2026-12-17 00:00+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -24,17 +25,8 @@ msgstr "چشم‌اندازِ OSOS"
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
-msgid ""
-"Science that everyone can learn, check and carry further. An idea should "
-"outlive the person who brought it. We want one open place where every idea "
-"is kept with its evidence, its open questions and its history, so that "
-"anyone can learn it, check it and carry it further, and so that together we "
-"can work on the problems we share."
-msgstr ""
-"علمی که هر کسی بتواند یاد بگیرد، بسنجد و ادامه بدهد. ایده باید بیشتر از کسی "
-"که آن را آورده عمر کند. ما یک جای باز می‌خواهیم که هر ایده در آن با شواهدش، "
-"پرسش‌های بازش و سرگذشتش نگه داشته شود، تا هر کسی بتواند آن را یاد بگیرد، "
-"بسنجد و ادامه بدهد، و تا با هم روی مشکل‌های مشترکمان کار کنیم."
+msgid "Science that everyone can learn, check and carry further. An idea should outlive the person who brought it. We want one open place where every idea is kept with its evidence, its open questions and its history, so that anyone can learn it, check it and carry it further, and so that together we can work on the problems we share."
+msgstr "علمی که هر کسی بتواند یاد بگیرد، بسنجد و ادامه بدهد. ایده باید بیشتر از کسی که آن را آورده عمر کند. ما یک جای باز می‌خواهیم که هر ایده در آن با شواهدش، پرسش‌های بازش و سرگذشتش نگه داشته شود، تا هر کسی بتواند آن را یاد بگیرد، بسنجد و ادامه بدهد، و تا با هم روی مشکل‌های مشترکمان کار کنیم."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
@@ -48,16 +40,8 @@ msgstr "امروز کجا هستیم"
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
-msgid ""
-"OSOS started in December 2026 and it is small: one researcher, a first paper"
-" being written, a first problem written up. Reading is open to everyone; "
-"writing is by invitation for now. Most of the text was drafted by AI and "
-"says so until a person has reviewed it."
-msgstr ""
-"OSOS در دسامبر ۲۰۲۶ شروع شده و هنوز کوچک است: یک پژوهشگر، اولین مقاله که در "
-"حال نوشته شدن است، و اولین مسئله که نوشته شده است. خواندن برای همه آزاد است؛"
-" نوشتن فعلاً با دعوت است. بیشترِ متن‌ها را هوش مصنوعی پیش‌نویس کرده است، و "
-"تا وقتی کسی آن‌ها را بازبینی نکرده، همین روی آن‌ها نوشته شده است."
+msgid "OSOS started in December 2026 and it is small: one researcher, a first paper being written, a first problem written up. Reading is open to everyone; writing is by invitation for now. Most of the text was drafted by AI and says so until a person has reviewed it."
+msgstr "OSOS در دسامبر ۲۰۲۶ شروع شده و هنوز کوچک است: یک پژوهشگر، اولین مقاله که در حال نوشته شدن است، و اولین مسئله که نوشته شده است. خواندن برای همه آزاد است؛ نوشتن فعلاً با دعوت است. بیشترِ متن‌ها را هوش مصنوعی پیش‌نویس کرده است، و تا وقتی کسی آن‌ها را بازبینی نکرده، همین روی آن‌ها نوشته شده است."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
@@ -66,6 +50,13 @@ msgstr ""
 #, no-wrap
 msgid "The world we want"
 msgstr "دنیایی که می‌خواهیم"
+
+# AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: vision.md
+msgid "The world today: Knowledge sits behind prices and expert language, and school teaches everyone the same way at the same speed."
+msgstr "دنیای امروز: دانش پشتِ دیوارِ پول و زبانِ تخصصی مانده است، و مدرسه به همه یک‌جور و با یک سرعت درس می‌دهد."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
@@ -79,48 +70,36 @@ msgstr "هر کسی می‌تواند هر چیزی را یاد بگیرد، ب�
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
-msgid ""
-"Whatever you want to understand, you start from where you are: in your "
-"language, at your depth, by reading, watching or asking. Nothing sits behind"
-" a price or behind expert words."
-msgstr ""
-"هر چه را بخواهید بفهمید، از همان‌جایی که هستید شروع می‌کنید: به زبان خودتان،"
-" در عمقی که می‌خواهید، با خواندن، دیدن یا پرسیدن. هیچ چیز پشتِ دیوارِ پول یا"
-" زبانِ تخصصی نمی‌ماند."
+msgid "Whatever you want to understand, you start from where you are: in your language, at your depth, by reading, watching or asking. Nothing sits behind a price or behind expert words. Like a school that is open to every child, whoever their parents are, it is one open place you can walk through, from the first questions people asked to what nobody knows yet. The people who first proposed each idea are there too, from Ibn Sina to Einstein."
+msgstr "هر چه را بخواهید بفهمید، از همان‌جایی که هستید شروع می‌کنید: به زبان خودتان، در عمقی که می‌خواهید، با خواندن، دیدن یا پرسیدن. هیچ چیز پشتِ دیوارِ پول یا زبانِ تخصصی نمی‌ماند. مثل مدرسه‌ای که درش به روی هر کودکی باز است، پدر و مادرش هر که باشند، این‌جا یک جای باز است که می‌شود در آن قدم زد، از اولین پرسش‌هایی که آدم‌ها پرسیدند تا آنچه هنوز هیچ‌کس نمی‌داند. کسانی که هر ایده را اول مطرح کردند هم آن‌جا هستند، از ابن‌سینا تا اینشتین."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
-msgid ""
-"On OSOS today: a few plain pages, first videos and a small knowledge tree, "
-"all early drafts."
-msgstr ""
-"امروز در OSOS: چند صفحه به زبان ساده، اولین ویدیوها و یک درخت دانشِ کوچک؛ "
-"همه در حد پیش‌نویسِ اولیه."
+msgid "A sketch of the tree of science through time, with six real moments: al-Khwarizmi, about 820 (Mathematics): He wrote the book that gave algebra its name: a way to solve a whole kind of problem step by step. Ibn Sina, 1025 (Medicine): He finished the Canon of Medicine. Doctors in Asia and Europe learned from it for centuries. Newton, 1687 (Physics): One law of gravity for the falling apple and for the moon. Einstein, 1915 (Physics): He showed that gravity is the bending of space and time. Newton's law was not thrown away: it stayed as a very good approximation. Wegener, 1912 (Earth science): He proposed that the continents move. Most geologists rejected the idea for about fifty years. Accepted, 1960s (Earth science): New measurements of the sea floor showed that Wegener was right. The tree keeps both: when the idea was rejected, and why it was accepted."
+msgstr "طرحی از درخت علم در گذر زمان، با شش لحظهٔ واقعی: خوارزمی, حدود ۸۲۰ میلادی (ریاضیات): کتابی نوشت که نام جبر از آن آمده است: راهی برای حل یک دسته مسئلهٔ کامل، قدم به قدم. ابن‌سینا, ۱۰۲۵ میلادی (پزشکی): «قانون در طب» را تمام کرد. پزشکان در آسیا و اروپا قرن‌ها از روی آن درس خواندند. نیوتن, ۱۶۸۷ (فیزیک): یک قانون گرانش، هم برای سیبی که می‌افتد و هم برای ماه. اینشتین, ۱۹۱۵ (فیزیک): نشان داد که گرانش همان خم شدنِ فضا و زمان است. قانون نیوتن دور انداخته نشد: به‌عنوان یک تقریب بسیار خوب باقی ماند. وگنر, ۱۹۱۲ (زمین‌شناسی): گفت که قاره‌ها حرکت می‌کنند. بیشتر زمین‌شناسان حدود پنجاه سال این ایده را رد کردند. پذیرفته شد, دههٔ ۱۹۶۰ (زمین‌شناسی): اندازه‌گیری‌های تازه از کف اقیانوس نشان داد که حق با وگنر بود. درخت هر دو را نگه می‌دارد: این‌که ایده چه زمانی رد شد، و چرا پذیرفته شد."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
-msgid ""
-"The world today: Knowledge sits behind prices and expert language, and "
-"school teaches everyone the same way at the same speed."
-msgstr ""
-"دنیای امروز: دانش پشتِ دیوارِ پول و زبانِ تخصصی مانده است، و مدرسه به همه "
-"یک‌جور و با یک سرعت درس می‌دهد."
+msgid "On OSOS today: a few plain pages, first videos and a small knowledge tree, all early drafts."
+msgstr "امروز در OSOS: چند صفحه به زبان ساده، اولین ویدیوها و یک درخت دانشِ کوچک؛ همه در حد پیش‌نویسِ اولیه."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
-msgid ""
-"How we get there: for now every topic has two levels, plain and detailed. "
-"Later, a short video for every paper, and more levels, down to one for "
-"children."
-msgstr ""
-"چطور به آن می‌رسیم: فعلاً هر موضوع دو سطح دارد: ساده و با جزئیات. بعدتر، "
-"برای هر مقاله یک ویدیوی کوتاه، و سطح‌های بیشتر، تا سطحی برای کودکان."
+msgid "How we get there: for now every topic has two levels, plain and detailed. Later, a short video for every paper, and more levels, down to one for children."
+msgstr "چطور به آن می‌رسیم: فعلاً هر موضوع دو سطح دارد: ساده و با جزئیات. بعدتر، برای هر مقاله یک ویدیوی کوتاه، و سطح‌های بیشتر، تا سطحی برای کودکان."
+
+# AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: vision.md
+msgid "The world today: You are asked to trust the expert, the headline or the loudest account. The data and the working are usually out of sight."
+msgstr "دنیای امروز: از شما می‌خواهند اعتماد کنید: به متخصص، به تیترِ خبر، یا به هر که صدایش بلندتر است. داده‌ها و روشِ کار معمولاً دیده نمی‌شوند."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
@@ -134,134 +113,72 @@ msgstr "هر کسی می‌تواند هر ادعا را بسنجد"
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
-msgid ""
-"A claim needs evidence. Every claim comes with what it rests on, who made it"
-" and who reviewed it, and every earlier version is kept. You do not have to "
-"trust a name or a title: you can look for yourself, or see who did."
-msgstr ""
-"ادعا شواهد می‌خواهد. هر ادعا همراه است با آنچه بر آن تکیه دارد، کسی که آن را"
-" مطرح کرده و کسانی که آن را داوری کرده‌اند، و همهٔ نسخه‌های قبلی‌اش نگه "
-"داشته می‌شود. لازم نیست به یک نام یا یک عنوان اعتماد کنید: می‌توانید خودتان "
-"نگاه کنید، یا ببینید چه کسی نگاه کرده است."
+msgid "A claim needs evidence. Every claim comes with what it rests on, who made it and who reviewed it, and every earlier version is kept. You do not have to take anyone's word for it: you can look for yourself, or see who did."
+msgstr "ادعا شواهد می‌خواهد. هر ادعا همراه است با آنچه بر آن تکیه دارد، کسی که آن را مطرح کرده و کسانی که آن را داوری کرده‌اند، و همهٔ نسخه‌های قبلی‌اش نگه داشته می‌شود. لازم نیست حرفِ کسی را دربست بپذیرید: می‌توانید خودتان نگاه کنید، یا ببینید چه کسی نگاه کرده است."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
-msgid ""
-"On OSOS today: one study can be followed from its question to its data. Few "
-"texts have been reviewed by a person yet, and each one says so."
-msgstr ""
-"امروز در OSOS: یک پژوهش را می‌شود از پرسشش تا داده‌هایش دنبال کرد. هنوز کمتر"
-" متنی را کسی بازبینی کرده است، و روی هر متن همین نوشته شده است."
+msgid "On OSOS today: one study can be followed from its question to its data. Few texts have been reviewed by a person yet, and each one says so."
+msgstr "امروز در OSOS: یک پژوهش را می‌شود از پرسشش تا داده‌هایش دنبال کرد. هنوز کمتر متنی را کسی بازبینی کرده است، و روی هر متن همین نوشته شده است."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
-msgid ""
-"The world today: You are asked to trust the expert, the headline or the "
-"loudest account. The data and the working are usually out of sight."
-msgstr ""
-"دنیای امروز: از شما می‌خواهند اعتماد کنید: به متخصص، به تیترِ خبر، یا به هر "
-"که صدایش بلندتر است. داده‌ها و روشِ کار معمولاً دیده نمی‌شوند."
+msgid "How we get there: papers are written on the platform and reviewed on the same page, with their data beside them. Every version is kept. A text written by AI says so until a person has reviewed it."
+msgstr "چطور به آن می‌رسیم: مقاله‌ها روی همین پلتفرم نوشته و روی همان صفحه داوری می‌شوند، و داده‌هایشان کنارشان است. همهٔ نسخه‌ها نگه داشته می‌شود. متنی که هوش مصنوعی نوشته، تا وقتی کسی آن را بازبینی نکرده، همین را می‌گوید."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
-msgid ""
-"How we get there: papers are written on the platform and reviewed on the "
-"same page, with their data beside them. Every version is kept. A text "
-"written by AI says so until a person has reviewed it."
-msgstr ""
-"چطور به آن می‌رسیم: مقاله‌ها روی همین پلتفرم نوشته و روی همان صفحه داوری "
-"می‌شوند، و داده‌هایشان کنارشان است. همهٔ نسخه‌ها نگه داشته می‌شود. متنی که "
-"هوش مصنوعی نوشته، تا وقتی کسی آن را بازبینی نکرده، همین را می‌گوید."
-
-#. type: Plain text
-#: vision.md
-msgid "(living-knowledge)="
-msgstr ""
+msgid "The world today: An idea often ends with the person who had it. Why something was rejected is rarely written down, so the same work is done again."
+msgstr "دنیای امروز: خیلی وقت‌ها ایده با کسی که آن را داشت تمام می‌شود. این‌که چرا چیزی رد شد کمتر جایی نوشته می‌شود، و همان کار دوباره از اول انجام می‌شود."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
 #. type: Title ###
 #: vision.md
 #, no-wrap
-msgid ""
-"Anyone can carry an idea further, whoever they are and whenever they come"
+msgid "Anyone can carry an idea further, whoever they are and whenever they come"
 msgstr "هر کسی می‌تواند یک ایده را ادامه بدهد، هر که باشد و هر وقت که برسد"
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
-msgid ""
-"Someone writes down an idea with its evidence and its open questions. "
-"Someone else can pick it up, next week or in a hundred years, and the record"
-" keeps the chain: who brought it, who doubted it, who carried it on, and "
-"why. You do not need a degree to be one of them."
-msgstr ""
-"کسی ایده‌ای را با شواهد و پرسش‌های بازش می‌نویسد. کس دیگری می‌تواند آن را "
-"بردارد و ادامه بدهد، هفتهٔ بعد یا صد سال بعد، و همه‌چیز ثبت می‌ماند: چه کسی "
-"آن را آورد، چه کسی در آن تردید کرد، چه کسی ادامه‌اش داد، و چرا. برای این‌که "
-"یکی از آن‌ها باشید مدرک دانشگاهی لازم نیست."
+msgid "Someone writes down an idea with its evidence and its open questions. Someone else can pick it up, next week or in a hundred years, and the record keeps the chain: who brought it, who doubted it, who carried it on, and why. You do not need a degree to be one of them: a question, a doubt, a correction or a piece of data is judged by its argument and its evidence, not by a name or a title."
+msgstr "کسی ایده‌ای را با شواهد و پرسش‌های بازش می‌نویسد. کس دیگری می‌تواند آن را بردارد و ادامه بدهد، هفتهٔ بعد یا صد سال بعد، و همه‌چیز ثبت می‌ماند: چه کسی آن را آورد، چه کسی در آن تردید کرد، چه کسی ادامه‌اش داد، و چرا. برای این‌که یکی از آن‌ها باشید مدرک دانشگاهی لازم نیست: هر پرسش، تردید، اصلاح یا داده با استدلال و شواهدش سنجیده می‌شود، نه با نام یا عنوانِ کسی."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
-msgid ""
-"One idea, four people or groups, fifty years: 1912, Wegener brings the idea:"
-" The continents move. 1912 to the 1950s, Most geologists doubt it: Nobody "
-"can say what would move a continent. 1960s, Other researchers carry it on: "
-"They measure the sea floor and find it spreading. Since then, Geology "
-"accepts it: The record keeps both: why it was doubted and why it was "
-"accepted."
-msgstr ""
-"یک ایده، چهار نفر یا گروه، پنجاه سال: ۱۹۱۲, وگنر ایده را می‌آورد: قاره‌ها "
-"حرکت می‌کنند. ۱۹۱۲ تا دههٔ ۱۹۵۰, بیشترِ زمین‌شناسان در آن تردید می‌کنند: "
-"هیچ‌کس نمی‌تواند بگوید چه چیزی یک قاره را جابه‌جا می‌کند. دههٔ ۱۹۶۰, "
-"پژوهشگرانِ دیگر آن را ادامه می‌دهند: کفِ اقیانوس را اندازه می‌گیرند و "
-"می‌بینند که در حالِ باز شدن است. از آن زمان, زمین‌شناسی آن را می‌پذیرد: هر "
-"دو ثبت می‌ماند: این‌که چرا در آن تردید شد، و چرا پذیرفته شد."
+msgid "One branch of the tree, up close: one idea, four people or groups, fifty years: 1912, Wegener brings the idea: The continents move. 1912 to the 1950s, Most geologists doubt it: Nobody can say what would move a continent. 1960s, Other researchers carry it on: They measure the sea floor and find it spreading. Since then, Geology accepts it: The record keeps both: why it was doubted and why it was accepted."
+msgstr "یک شاخه از همان درخت، از نزدیک: یک ایده، چهار نفر یا گروه، پنجاه سال: ۱۹۱۲, وگنر ایده را می‌آورد: قاره‌ها حرکت می‌کنند. ۱۹۱۲ تا دههٔ ۱۹۵۰, بیشترِ زمین‌شناسان در آن تردید می‌کنند: هیچ‌کس نمی‌تواند بگوید چه چیزی یک قاره را جابه‌جا می‌کند. دههٔ ۱۹۶۰, پژوهشگرانِ دیگر آن را ادامه می‌دهند: کفِ اقیانوس را اندازه می‌گیرند و می‌بینند که در حالِ باز شدن است. از آن زمان, زمین‌شناسی آن را می‌پذیرد: هر دو ثبت می‌ماند: این‌که چرا در آن تردید شد، و چرا پذیرفته شد."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
-msgid ""
-"On OSOS today: the ideas of the first researcher are written down this way. "
-"Writing is by invitation for now."
-msgstr ""
-"امروز در OSOS: ایده‌های اولین پژوهشگر همین‌طور نوشته شده‌اند (به انگلیسی). "
-"نوشتن فعلاً با دعوت است."
+msgid "On OSOS today: the ideas of the first researcher are written down this way. Writing is by invitation for now."
+msgstr "امروز در OSOS: ایده‌های اولین پژوهشگر همین‌طور نوشته شده‌اند (به انگلیسی). نوشتن فعلاً با دعوت است."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
-msgid ""
-"The world today: An idea often ends with the person who had it. Why "
-"something was rejected is rarely written down, so the same work is done "
-"again."
-msgstr ""
-"دنیای امروز: خیلی وقت‌ها ایده با کسی که آن را داشت تمام می‌شود. این‌که چرا "
-"چیزی رد شد کمتر جایی نوشته می‌شود، و همان کار دوباره از اول انجام می‌شود."
+msgid "How we get there: every idea is written down with the person who recorded it first, its evidence and its open questions. Whoever doubts it or carries it on is added to the same record, and nothing is deleted."
+msgstr "چطور به آن می‌رسیم: هر ایده همراه با کسی که اول آن را ثبت کرد، شواهدش و پرسش‌های بازش نوشته می‌شود. هر که در آن تردید کند یا آن را ادامه بدهد به همان‌جا اضافه می‌شود، و هیچ چیز پاک نمی‌شود."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
-msgid ""
-"How we get there: every idea is written down with the person who recorded it"
-" first, its evidence and its open questions. Whoever doubts it or carries it"
-" on is added to the same record, and nothing is deleted."
-msgstr ""
-"چطور به آن می‌رسیم: هر ایده همراه با کسی که اول آن را ثبت کرد، شواهدش و "
-"پرسش‌های بازش نوشته می‌شود. هر که در آن تردید کند یا آن را ادامه بدهد به "
-"همان‌جا اضافه می‌شود، و هیچ چیز پاک نمی‌شود."
+msgid "The world today: People argue on platforms built to hold their attention, and the loudest voice wins."
+msgstr "دنیای امروز: مردم در پلتفرم‌هایی بحث می‌کنند که برای نگه داشتنِ توجهشان ساخته شده‌اند، و هر که صدایش بلندتر است برنده می‌شود."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
@@ -275,48 +192,37 @@ msgstr "با هم روی مشکل‌های مشترکمان کار می‌کنی
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
-msgid ""
-"Anyone can say what is wrong, and find the others who see it too. People "
-"gather what is known, weigh what could be done, and look for what most of "
-"them can agree on. Every decision comes with its reasons, and every result "
-"can be checked."
-msgstr ""
-"هر کسی می‌تواند بگوید چه چیزی ایراد دارد و کسانی را که همان را می‌بینند پیدا"
-" کند. مردم آنچه معلوم است را جمع می‌کنند، راه‌های ممکن را می‌سنجند، و دنبال "
-"چیزی می‌گردند که بیشترشان بتوانند بر سرش توافق کنند. هر تصمیم دلیل‌هایش را "
-"همراه دارد، و هر نتیجه را می‌شود سنجید."
+msgid "Anyone can say what is wrong, and find the others who see it too. People gather what is known, weigh what could be done, and look for what most of them can agree on. Every decision comes with its reasons, and every result can be checked."
+msgstr "هر کسی می‌تواند بگوید چه چیزی ایراد دارد و کسانی را که همان را می‌بینند پیدا کند. مردم آنچه معلوم است را جمع می‌کنند، راه‌های ممکن را می‌سنجند، و دنبال چیزی می‌گردند که بیشترشان بتوانند بر سرش توافق کنند. هر تصمیم دلیل‌هایش را همراه دارد، و هر نتیجه را می‌شود سنجید."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
-msgid ""
-"On OSOS today: the first problem is propaganda. It is written up with its "
-"facts and a first proposal."
-msgstr ""
-"امروز در OSOS: اولین مسئله پروپاگانداست. با واقعیت‌هایش و اولین پیشنهاد "
-"نوشته شده است (به انگلیسی)."
+msgid "On OSOS today: the first problem is propaganda. It is written up with its facts and a first proposal."
+msgstr "امروز در OSOS: اولین مسئله پروپاگانداست. با واقعیت‌هایش و اولین پیشنهاد نوشته شده است (به انگلیسی)."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
-msgid ""
-"The world today: People argue on platforms built to hold their attention, "
-"and the loudest voice wins."
-msgstr ""
-"دنیای امروز: مردم در پلتفرم‌هایی بحث می‌کنند که برای نگه داشتنِ توجهشان "
-"ساخته شده‌اند، و هر که صدایش بلندتر است برنده می‌شود."
+msgid "How we get there: one public path from a problem to proposals, a decision and a result."
+msgstr "چطور به آن می‌رسیم: یک مسیرِ عمومی از مشکل تا پیشنهادها، تصمیم و نتیجه."
+
+# AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
+# date=2026-12-17
+#. type: Title ##
+#: vision.md
+#, no-wrap
+msgid "Open science, in all five of its meanings"
+msgstr "علم باز، با هر پنج معنایش"
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
-msgid ""
-"How we get there: one public path from a problem to proposals, a decision "
-"and a result."
-msgstr ""
-"چطور به آن می‌رسیم: یک مسیرِ عمومی از مشکل تا پیشنهادها، تصمیم و نتیجه."
+msgid "People mean five different things by open science. We want one place that provides all five."
+msgstr "مردم از علم باز پنج چیز مختلف در نظر دارند. ما یک جا می‌خواهیم که هر پنج تا را فراهم کند."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
@@ -338,15 +244,8 @@ msgstr "فرقِ این با یک دانشنامه چیست؟"
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
-msgid ""
-"An encyclopedia sums up what was published somewhere else. Here the work "
-"itself is done in the open: the paper, its data, its reviews and every "
-"version of it. And it does not stop at knowing: people use what is known to "
-"work on problems."
-msgstr ""
-"دانشنامه آنچه را جای دیگری منتشر شده خلاصه می‌کند. این‌جا خودِ کار جلوی چشم "
-"همه انجام می‌شود: مقاله، داده‌هایش، داوری‌هایش و همهٔ نسخه‌هایش. و به دانستن"
-" ختم نمی‌شود: مردم از آنچه معلوم است برای کار روی مشکل‌ها استفاده می‌کنند."
+msgid "An encyclopedia sums up what was published somewhere else. Here the work itself is done in the open: the paper, its data, its reviews and every version of it. And it does not stop at knowing: people use what is known to work on problems."
+msgstr "دانشنامه آنچه را جای دیگری منتشر شده خلاصه می‌کند. این‌جا خودِ کار جلوی چشم همه انجام می‌شود: مقاله، داده‌هایش، داوری‌هایش و همهٔ نسخه‌هایش. و به دانستن ختم نمی‌شود: مردم از آنچه معلوم است برای کار روی مشکل‌ها استفاده می‌کنند."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
@@ -360,14 +259,8 @@ msgstr "چه کسی تصمیم می‌گیرد چه چیزی درست است؟"
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
-msgid ""
-"Nobody decides by rank. A claim stands on its evidence and its reviews, and "
-"both are public. When people disagree, the disagreement is kept beside the "
-"claim, not removed."
-msgstr ""
-"هیچ‌کس به خاطرِ مقامش تصمیم نمی‌گیرد. هر ادعا به شواهد و داوری‌هایش تکیه "
-"دارد، و هر دو را همه می‌بینند. وقتی مردم اختلاف نظر دارند، آن اختلاف کنارِ "
-"ادعا نگه داشته می‌شود و پاک نمی‌شود."
+msgid "Nobody decides by rank. A claim stands on its evidence and its reviews, and both are public. When people disagree, the disagreement is kept beside the claim, not removed."
+msgstr "هیچ‌کس به خاطرِ مقامش تصمیم نمی‌گیرد. هر ادعا به شواهد و داوری‌هایش تکیه دارد، و هر دو را همه می‌بینند. وقتی مردم اختلاف نظر دارند، آن اختلاف کنارِ ادعا نگه داشته می‌شود و پاک نمی‌شود."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
@@ -381,17 +274,8 @@ msgstr "صد سال بعد هم این‌جا خواهد بود؟"
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
-msgid ""
-"Nobody can promise that. What we can do is keep everything in open formats "
-"and in a public record that anyone can copy in full, so that no single "
-"server or company is needed. Today it runs on one small server, and lasting "
-"copies elsewhere are not arranged yet."
-msgstr ""
-"هیچ‌کس نمی‌تواند چنین قولی بدهد. کاری که می‌توانیم بکنیم این است که همه‌چیز "
-"را در قالب‌های باز و در جایی عمومی نگه داریم که هر کسی بتواند یک نسخهٔ کامل "
-"از آن بردارد، تا به هیچ سرور یا شرکتِ خاصی وابسته نباشد. امروز روی یک سرورِ "
-"کوچک است، و هنوز جای دیگری برای نگه‌داریِ بلندمدتِ نسخه‌هایش در نظر گرفته "
-"نشده است."
+msgid "Nobody can promise that. What we can do is keep everything in open formats and in a public record that anyone can copy in full, so that no single server or company is needed. Today it runs on one small server, and lasting copies elsewhere are not arranged yet."
+msgstr "هیچ‌کس نمی‌تواند چنین قولی بدهد. کاری که می‌توانیم بکنیم این است که همه‌چیز را در قالب‌های باز و در جایی عمومی نگه داریم که هر کسی بتواند یک نسخهٔ کامل از آن بردارد، تا به هیچ سرور یا شرکتِ خاصی وابسته نباشد. امروز روی یک سرورِ کوچک است، و هنوز جای دیگری برای نگه‌داریِ بلندمدتِ نسخه‌هایش در نظر گرفته نشده است."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
@@ -405,33 +289,8 @@ msgstr "هوش مصنوعی این‌جا چه می‌کند؟"
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
-msgid ""
-"AI drafts, translates and checks. That is how a few people can build "
-"something this size. Everything AI wrote says so until a person has reviewed"
-" it, and only a person approves."
-msgstr ""
-"هوش مصنوعی پیش‌نویس می‌نویسد، ترجمه می‌کند و وارسی می‌کند. این‌طور است که "
-"چند نفر می‌توانند چیزی به این بزرگی بسازند. هر چه هوش مصنوعی نوشته، تا وقتی "
-"کسی آن را بازبینی نکرده، همین را می‌گوید، و فقط آدم‌ها تأیید می‌کنند."
-
-# AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
-# date=2026-12-17
-#. type: Title ###
-#: vision.md
-#, no-wrap
-msgid "What does open science mean here?"
-msgstr "علم باز این‌جا یعنی چه؟"
-
-# AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
-# date=2026-12-17
-#. type: Plain text
-#: vision.md
-msgid ""
-"People mean five different things by open science. We want one place that "
-"provides all five."
-msgstr ""
-"مردم از علم باز پنج چیز مختلف در نظر دارند. ما یک جا می‌خواهیم که هر پنج تا "
-"را فراهم کند."
+msgid "AI drafts, translates and checks. That is how a few people can build something this size. Everything AI wrote says so until a person has reviewed it, and only a person approves."
+msgstr "هوش مصنوعی پیش‌نویس می‌نویسد، ترجمه می‌کند و وارسی می‌کند. این‌طور است که چند نفر می‌توانند چیزی به این بزرگی بسازند. هر چه هوش مصنوعی نوشته، تا وقتی کسی آن را بازبینی نکرده، همین را می‌گوید، و فقط آدم‌ها تأیید می‌کنند."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
@@ -459,42 +318,19 @@ msgstr "یک دقیقه وقت: ویدیوی کوتاه دربارهٔ این ا
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
-msgid ""
-"A question, a doubt or an idea: See how ideas are written down and who "
-"brought them. Writing is by invitation for now."
-msgstr ""
-"یک پرسش، یک تردید یا یک ایده: ببینید ایده‌ها چطور نوشته می‌شوند و چه کسی "
-"آن‌ها را آورده است. نوشتن فعلاً با دعوت است. (به انگلیسی)"
+msgid "A question, a doubt or an idea: See how ideas are written down and who brought them. Writing is by invitation for now."
+msgstr "یک پرسش، یک تردید یا یک ایده: ببینید ایده‌ها چطور نوشته می‌شوند و چه کسی آن‌ها را آورده است. نوشتن فعلاً با دعوت است. (به انگلیسی)"
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
-msgid ""
-"A problem you see in the world: Read how the first problem is being worked "
-"on."
-msgstr ""
-"مشکلی که در دنیا می‌بینید: بخوانید که روی اولین مسئله چطور کار می‌شود. (به "
-"انگلیسی)"
+msgid "A problem you see in the world: Read how the first problem is being worked on."
+msgstr "مشکلی که در دنیا می‌بینید: بخوانید که روی اولین مسئله چطور کار می‌شود. (به انگلیسی)"
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
-msgid ""
-"Knowledge of a field, or code: Review a paper, write one with others, or "
-"improve the open-source platform."
-msgstr ""
-"دانشِ یک رشته، یا برنامه‌نویسی: یک مقاله را داوری کنید، با دیگران مقاله "
-"بنویسید، یا این پلتفرمِ متن‌باز را بهتر کنید."
-
-#. type: Plain text
-#: vision.md
-#, no-wrap
-msgid ""
-"*Made with AI (model claude-fable-5-2) from [prompt "
-"56](https://ososcience.duckdns.org/provenance-files/prompts/56-fable-vision-"
-"reevaluation-draft.md) · not yet reviewed by a person · "
-"[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/vision.yml)"
-" · [AI provenance](provenance.md)*\n"
-msgstr ""
+msgid "Knowledge of a field, or code: Review a paper, write one with others, or improve the open-source platform."
+msgstr "دانشِ یک رشته، یا برنامه‌نویسی: یک مقاله را داوری کنید، با دیگران مقاله بنویسید، یا این پلتفرمِ متن‌باز را بهتر کنید."

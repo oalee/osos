@@ -20,38 +20,42 @@ OSOS started in December 2026 and it is small: one researcher, a first paper bei
 
 ## The world we want
 
+The world today: Knowledge sits behind prices and expert language, and school teaches everyone the same way at the same speed.
+
 ### Anyone can learn anything, in the way that suits them
 
-Whatever you want to understand, you start from where you are: in your language, at your depth, by reading, watching or asking. Nothing sits behind a price or behind expert words.
+Whatever you want to understand, you start from where you are: in your language, at your depth, by reading, watching or asking. Nothing sits behind a price or behind expert words. Like a school that is open to every child, whoever their parents are, it is one open place you can walk through, from the first questions people asked to what nobody knows yet. The people who first proposed each idea are there too, from Ibn Sina to Einstein.
+
+A sketch of the tree of science through time, with six real moments: al-Khwarizmi, about 820 (Mathematics): He wrote the book that gave algebra its name: a way to solve a whole kind of problem step by step. Ibn Sina, 1025 (Medicine): He finished the Canon of Medicine. Doctors in Asia and Europe learned from it for centuries. Newton, 1687 (Physics): One law of gravity for the falling apple and for the moon. Einstein, 1915 (Physics): He showed that gravity is the bending of space and time. Newton's law was not thrown away: it stayed as a very good approximation. Wegener, 1912 (Earth science): He proposed that the continents move. Most geologists rejected the idea for about fifty years. Accepted, 1960s (Earth science): New measurements of the sea floor showed that Wegener was right. The tree keeps both: when the idea was rejected, and why it was accepted.
 
 On OSOS today: a few plain pages, first videos and a small knowledge tree, all early drafts.
 
-The world today: Knowledge sits behind prices and expert language, and school teaches everyone the same way at the same speed.
-
 How we get there: for now every topic has two levels, plain and detailed. Later, a short video for every paper, and more levels, down to one for children.
+
+The world today: You are asked to trust the expert, the headline or the loudest account. The data and the working are usually out of sight.
 
 ### Anyone can check what is claimed
 
-A claim needs evidence. Every claim comes with what it rests on, who made it and who reviewed it, and every earlier version is kept. You do not have to trust a name or a title: you can look for yourself, or see who did.
+A claim needs evidence. Every claim comes with what it rests on, who made it and who reviewed it, and every earlier version is kept. You do not have to take anyone's word for it: you can look for yourself, or see who did.
 
 On OSOS today: one study can be followed from its question to its data. Few texts have been reviewed by a person yet, and each one says so.
-
-The world today: You are asked to trust the expert, the headline or the loudest account. The data and the working are usually out of sight.
 
 How we get there: papers are written on the platform and reviewed on the same page, with their data beside them. Every version is kept. A text written by AI says so until a person has reviewed it.
 
 (living-knowledge)=
+The world today: An idea often ends with the person who had it. Why something was rejected is rarely written down, so the same work is done again.
+
 ### Anyone can carry an idea further, whoever they are and whenever they come
 
-Someone writes down an idea with its evidence and its open questions. Someone else can pick it up, next week or in a hundred years, and the record keeps the chain: who brought it, who doubted it, who carried it on, and why. You do not need a degree to be one of them.
+Someone writes down an idea with its evidence and its open questions. Someone else can pick it up, next week or in a hundred years, and the record keeps the chain: who brought it, who doubted it, who carried it on, and why. You do not need a degree to be one of them: a question, a doubt, a correction or a piece of data is judged by its argument and its evidence, not by a name or a title.
 
-One idea, four people or groups, fifty years: 1912, Wegener brings the idea: The continents move. 1912 to the 1950s, Most geologists doubt it: Nobody can say what would move a continent. 1960s, Other researchers carry it on: They measure the sea floor and find it spreading. Since then, Geology accepts it: The record keeps both: why it was doubted and why it was accepted.
+One branch of the tree, up close: one idea, four people or groups, fifty years: 1912, Wegener brings the idea: The continents move. 1912 to the 1950s, Most geologists doubt it: Nobody can say what would move a continent. 1960s, Other researchers carry it on: They measure the sea floor and find it spreading. Since then, Geology accepts it: The record keeps both: why it was doubted and why it was accepted.
 
 On OSOS today: the ideas of the first researcher are written down this way. Writing is by invitation for now.
 
-The world today: An idea often ends with the person who had it. Why something was rejected is rarely written down, so the same work is done again.
-
 How we get there: every idea is written down with the person who recorded it first, its evidence and its open questions. Whoever doubts it or carries it on is added to the same record, and nothing is deleted.
+
+The world today: People argue on platforms built to hold their attention, and the loudest voice wins.
 
 ### Together we work on the problems we share
 
@@ -59,9 +63,11 @@ Anyone can say what is wrong, and find the others who see it too. People gather 
 
 On OSOS today: the first problem is propaganda. It is written up with its facts and a first proposal.
 
-The world today: People argue on platforms built to hold their attention, and the loudest voice wins.
-
 How we get there: one public path from a problem to proposals, a decision and a result.
+
+## Open science, in all five of its meanings
+
+People mean five different things by open science. We want one place that provides all five.
 
 ## Questions people ask
 
@@ -80,10 +86,6 @@ Nobody can promise that. What we can do is keep everything in open formats and i
 ### What does AI do here?
 
 AI drafts, translates and checks. That is how a few people can build something this size. Everything AI wrote says so until a person has reviewed it, and only a person approves.
-
-### What does open science mean here?
-
-People mean five different things by open science. We want one place that provides all five.
 
 ## Take part
 

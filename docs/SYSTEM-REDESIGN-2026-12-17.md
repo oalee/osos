@@ -1,8 +1,9 @@
 # The whole system, redesigned around the new vision
 
 By claude-fable-5-2 (AI), UX and system designer, 2026-12-17. **AI draft, not reviewed by a person.**
-This file builds nothing and replaces nothing live. The only thing built with it is a preview of a landing page
-(section 6), at an address nothing links to.
+This file builds nothing. Two things were built beside it: a preview of a landing page at an address nothing links to
+(section 6), and, after the author asked for it, the vision page made the best of its two versions (section 7), in the
+source the next publish puts live.
 
 The author (2026-12-17): "The draft kinda looks [like a] better landing page. I like the new vision draft. Although the whole
 system and subsystems need redesign." And later the same day: "Some parts of the previous vision were good though. So make the
@@ -282,3 +283,43 @@ four words, numbers and colours. **The landing says what you can do here today. 
 landing has the real example from OSOS; the vision has the example from history.
 
 Farsi is an AI draft translation, not checked by a native speaker.
+
+---
+
+## 7. The vision page: the best of both
+
+The author (2026-12-17): "Some parts of the previous vision were good though. So make the vision and landing page the best."
+The frame is the new one. I went through the page of 2026-12-16 (kept in `site/vision-2026-12-16.yml`) part by part.
+Changed: `site/vision.yml` (words), `tools/vision_page.py`, `shell/vision-draft.css`, `shell/vision.js`. Pictures:
+`dev/shots/2026-12-17/vision-best/`.
+
+| Part | From | Kept? | Why |
+|---|---|---|---|
+| Headline "Science that everyone can learn, check and carry further" | new | kept | The author chose it. It says what changes for a person |
+| "An idea should outlive the person who brought it" as the first sentence | new | kept | The author's own direction |
+| Four parts as one row at the top; "Where this stands today" said once | new | kept | The first screen shows the whole vision, and a big vision beside an honest "today" reads as ambition |
+| A part of its own for **Check** ("a claim needs evidence") | new | kept | It is what makes it science; the old page had no such part |
+| The chain: who brought an idea, who doubted it, who carried it on | new | kept, now labelled "one branch of the tree, up close" | It shows what the record keeps |
+| **The tree of science with six real moments**, al-Khwarizmi and Ibn Sina to Einstein | old | **brought back**, in the part about learning | The only picture the page had, and it shows that the people are in the record. On a wide screen it stands beside the text. It opens on the oldest moment, so Wegener is not told twice in a row |
+| "One open place you can walk through, from the first questions people asked to what nobody knows yet. The people who first proposed each idea are there too" | old | **brought back** | It says what learning here feels like, and it is what the tree draws |
+| "A public school is open to every child, whoever their parents are" | old | **brought back as one sentence**, as "a school that is open to every child" | The strongest image of "for everyone". Without the words "public school", which in British English mean an expensive private school, and no longer as the frame of the whole page |
+| "Judged by its argument and its evidence, not by a name or a title" | old | **brought back**, in the part about carrying further | The clearest sentence on who may take part. The Check part now says "you do not have to take anyone's word for it", so the phrase is not said twice |
+| "The world today" beside "the world we want" | old | **brought back** as one quiet line above each heading | The contrast is what makes each part a vision. In the draft it was hidden behind a click |
+| "On OSOS today", the honest line with its link | both | kept | The most valuable line of each part |
+| "How we get there" | both | kept, opens on request | Implementation ideas are not the vision (the author, 2026-12-16) |
+| **The five schools of open science as a part of their own** | old | **brought back**, after the four parts | The author: the vision is "open science that provides the five schools". Inside a question it was hidden. On a phone it is five short lines |
+| "The open knowledge base of humanity" as the headline | old | not kept | A software word; Wikipedia could say it of itself |
+| "Anyone can contribute, whoever they are" as a heading | old | not kept as a heading | "Carry an idea further, whoever they are and whenever they come" says the same and adds time |
+| The question "What does open science mean here?" | new | removed | The five schools are a part of the page again |
+
+**The cost.** The page is longer on a phone: about 6,000 px, against 4,500 for the draft and 5,100 for the old page. What I
+called heavy in the old page was that the first screen showed none of the points and that every point showed four layers.
+Both stay fixed. If it reads as too long, the first thing to shorten is "Take part", which repeats the four links.
+
+**One system with the landing draft.** Same headline, same four words, numbers and colours, the same dotted line for a
+life through time. The landing: what you can do here today, with a real example from OSOS. The vision: the world we want,
+with the examples from history.
+
+**One more question for the author (12).** "A school that is open to every child": is that the sentence you want, or do
+you want your phrase "the public school of science" back as it was?
+
