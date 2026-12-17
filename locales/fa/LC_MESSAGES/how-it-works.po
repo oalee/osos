@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-17 14:38+0000\n"
+"POT-Creation-Date: 2026-12-17 21:52+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -11,569 +11,519 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-OSOS-AI-Prompt: provenance/prompts/09-restructure-site-language-as-setting.md\n"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
 #. type: Title #
 #: how-it-works.md
 #, no-wrap
-msgid "How it works"
-msgstr "چگونه کار می‌کند"
+msgid "How OSOS works"
+msgstr "اوسوس چگونه کار می‌کند"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"OSOS is a place to do science in the open. This page says what we mean by "
+"open, how the site is built for it today, and how the design itself can be "
+"changed."
+msgstr ""
+"اوسوس جایی برای علم‌ورزی در برابر چشم همه است. این صفحه می‌گوید منظور ما از "
+"«باز» چیست، سایت امروز چطور برای آن ساخته شده، و خودِ طراحی چطور می‌تواند "
+"تغییر کند."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
 #. type: Title ##
 #: how-it-works.md
 #, no-wrap
-msgid "The principles"
-msgstr "اصول"
+msgid "What open science means here"
+msgstr "علم باز این‌جا یعنی چه"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"OSOS is built on open science, open source, radical transparency and "
-"accessibility. The [basics](what-is-science.md) explain these values. In "
-"short:"
+"Open science is science that is open. The person who started OSOS describes "
+"it in four parts:"
 msgstr ""
-"اوسوس بر علم باز، متن‌باز، شفافیت کامل و دسترس‌پذیری بنا شده است. این "
-"ارزش‌ها در [مبانی](what-is-science.md) توضیح داده شده‌اند. به‌اختصار:"
+"علم باز علمی است که باز باشد. کسی که اوسوس را شروع کرده آن را در چهار بخش "
+"توصیف می‌کند:"
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
-#. type: Bullet: '- '
-#: how-it-works.md
-msgid ""
-"**Open science and open source.** Knowledge, code and data are free to read "
-"and reuse, and the tools are open and can be self-hosted."
-msgstr ""
-"**علم باز و متن‌باز.** دانش، کد و داده آزادانه خواندنی و قابل استفاده‌ی "
-"دوباره‌اند، و ابزارها باز هستند و می‌توان روی سرور خود نصب‌شان کرد."
-
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
-#. type: Bullet: '- '
-#: how-it-works.md
-msgid ""
-"**Transparency.** Not only the results but the whole process is public: "
-"drafts, reviews, decisions, money and the use of AI."
-msgstr ""
-"**شفافیت.** فقط نتیجه‌ها نه، کل روند کار عمومی است: پیش‌نویس‌ها، بازبینی‌ها،"
-" تصمیم‌ها، پول و استفاده از هوش مصنوعی."
-
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
-#. type: Bullet: '- '
-#: how-it-works.md
-msgid ""
-"**Accessibility.** Free to read, with no account, in plain language at "
-"several levels and in people's own language."
-msgstr ""
-"**دسترس‌پذیری.** خواندن رایگان است، بدون حساب کاربری، به زبان ساده در چند "
-"سطح و به زبان خود مردم."
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"The rest of this page shows how OSOS puts these principles into practice."
-msgstr "بقیه‌ی این صفحه نشان می‌دهد اوسوس این اصول را چگونه به عمل درمی‌آورد."
+"Open to reach: It is not closed science that only a few can access, or that "
+"sits behind a paywall."
+msgstr ""
+"باز برای دسترسی: علمِ بسته‌ای نیست که فقط چند نفر به آن دسترسی داشته باشند "
+"یا پشت دیوار پرداخت باشد."
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid "Open to understand: Everyone can understand it, not only specialists."
+msgstr "باز برای فهمیدن: همه می‌توانند آن را بفهمند، نه فقط متخصص‌ها."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"OSOS has two faces. The **collaborative workspace** is where researchers "
-"write, comment and review. The **public education site** (this site) is "
-"where anyone can learn from the same work at the depth they choose. "
-"Reviewers never need to see Git, and public readers never need an account."
-msgstr ""
-"اوسوس دو چهره دارد. **فضای کار مشترک** جایی است که پژوهشگران می‌نویسند، نظر "
-"می‌دهند و بازبینی می‌کنند. **سایت آموزشی عمومی** (همین سایت) جایی است که هر "
-"کس می‌تواند از همان کار بیاموزد، در عمقی که خودش انتخاب می‌کند. بازبین‌ها "
-"هرگز لازم نیست Git را ببینند و خوانندگان عمومی هرگز به حساب کاربری نیاز "
-"ندارند."
+"Open to take part: It is collaborative, and the work is done in the open."
+msgstr "باز برای مشارکت: کار گروهی است و در برابر چشم همه انجام می‌شود."
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"Open all the way through: Everything is transparent: the history, the "
+"changes, the arguments."
+msgstr "باز از اول تا آخر: همه‌چیز شفاف است: سرگذشت، تغییرها، استدلال‌ها."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"Digital tools let us try this, and try new things. One of them is to treat a"
+" paper the way open-source software is treated: when someone finds a "
+"mistake, the paper can be updated, and everyone can see what changed and "
+"why."
+msgstr ""
+"ابزارهای دیجیتال به ما امکان می‌دهند این را امتحان کنیم و چیزهای تازه هم "
+"بیازماییم. یکی از آن‌ها این است که با مقاله مثل نرم‌افزار متن‌باز رفتار "
+"کنیم: وقتی کسی اشتباهی پیدا می‌کند، مقاله به‌روز می‌شود و همه می‌بینند چه "
+"چیزی عوض شده و چرا."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"In practice OSOS can do only some of this today. The rest is the vision we "
+"work towards together."
+msgstr ""
+"در عمل اوسوس امروز فقط بخشی از این را می‌تواند انجام بدهد. بقیه چشم‌اندازی "
+"است که با هم به سمتش کار می‌کنیم."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"The definition is the author's (17 December 2026, put into plain English)."
+msgstr ""
+"این تعریف از نویسنده است (۱۷ دسامبر ۲۰۲۶، به زبان ساده برگردانده شده)."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"Researchers who study open science have sorted its meanings into five "
+"groups, called schools: access, the public, collaboration, open tools and "
+"fair measurement (Fecher and Friesike, 2014). The author's four parts touch "
+"the first four."
+msgstr ""
+"پژوهشگرانی که علم باز را بررسی کرده‌اند معناهای آن را در پنج گروه گذاشته‌اند"
+" که به آن‌ها «مکتب» می‌گویند: دسترسی، مردم، همکاری، ابزار باز و سنجش منصفانه"
+" (فِشِر و فریزیکه، ۲۰۱۴). چهار بخشِ نویسنده به چهار مکتب اول مربوط است."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"One difference in names: the author calls “everyone can understand it” the "
+"democratic school. In that paper the democratic school is about free access "
+"to knowledge, and making science understandable belongs to the public "
+"school. The author's words are kept as said."
+msgstr ""
+"یک تفاوت در نام‌ها: نویسنده «همه بتوانند آن را بفهمند» را مکتب دموکراتیک "
+"می‌نامد. در آن مقاله مکتب دموکراتیک دربارهٔ دسترسی آزاد به دانش است و "
+"فهم‌پذیر کردن علم به مکتب عمومی تعلق دارد. حرف نویسنده همان‌طور که گفته شده "
+"نگه داشته شده است."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
 #. type: Title ##
 #: how-it-works.md
 #, no-wrap
-msgid "Levels, artifacts and language"
-msgstr "سطح‌ها، محصول‌ها و زبان"
+msgid "How OSOS is built to do it today"
+msgstr "اوسوس امروز چطور برای این ساخته شده"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"An idea on OSOS is not a stack of layers. It is a grid with independent "
-"axes, and a reader picks a cell."
+"There are five places to go. Four of them hold the science. Everything in "
+"them goes through the same four steps, and every step is kept."
 msgstr ""
-"یک ایده در اوسوس پشته‌ای از لایه‌ها نیست. شبکه‌ای با محورهای مستقل است و "
-"خواننده یک خانه را انتخاب می‌کند."
+"پنج جا برای رفتن هست. چهار تای آن‌ها علم را نگه می‌دارند. هر چیزی در آن‌ها "
+"از همان چهار گام می‌گذرد و هر گام نگه داشته می‌شود."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Plain text
-#: how-it-works.md
-#, no-wrap
-msgid "| Axis | Choices |\n"
-msgstr "| محور | گزینه‌ها |\n"
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Plain text
-#: how-it-works.md
-#, no-wrap
-msgid ""
-"| Level of knowledge (how deep) | Easy (with a variant for children), "
-"Standard, Informed, Expert, and Research (the paper, method, data and code) "
-"|\n"
-msgstr ""
-"| سطح دانش (چقدر عمیق) | آسان (با نسخه‌ای برای کودکان)، استاندارد، آگاه، "
-"متخصص، و پژوهشی (مقاله، روش، داده و کد) |\n"
-
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
-#. type: Plain text
-#: how-it-works.md
-#, no-wrap
-msgid ""
-"| Artifact (what form) | Summary, explainer text, image or infographic, "
-"video, interactive, paper, method, data, code, reviews and discussion |\n"
-msgstr ""
-"| محصول (چه شکلی) | خلاصه، توضیح متنی، تصویر یا اینفوگرافیک، ویدیو، تعاملی، "
-"مقاله، روش، داده، کد، بازبینی و بحث |\n"
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Plain text
-#: how-it-works.md
-#, no-wrap
-msgid "| Language | A site setting: Farsi, English, more later |\n"
-msgstr "| زبان | یک تنظیم سایت: فارسی، انگلیسی، و بعداً زبان‌های بیشتر |\n"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"The levels come from a method, described on [how audience levels are "
-"chosen](decisions.md#d-001) (interim decision D-001, validation not yet "
-"done). A short summary exists for each level, rather than as a layer of its "
-"own. Each project page shows which cells exist and which are missing. "
-"Missing cells are where help is needed."
+"You go to one of five places: Learn (a page is about a topic), Research (a "
+"study), Ideas (an idea), Problems (a problem) and About (OSOS itself)."
 msgstr ""
-"سطح‌ها از یک روش می‌آیند که در [چگونه سطح‌های مخاطب انتخاب "
-"می‌شوند](decisions.md#d-001) شرح داده شده است (تصمیم موقت D-001؛ اعتبارسنجی "
-"هنوز انجام نشده). برای هر سطح یک خلاصه‌ی کوتاه هست، نه به‌عنوان یک لایه‌ی "
-"جدا. صفحه‌ی هر پروژه نشان می‌دهد کدام خانه‌ها وجود دارند و کدام ندارند. "
-"خانه‌های خالی جاهایی هستند که کمک لازم است."
+"به یکی از پنج جا می‌روید: یادگیری (هر صفحه دربارهٔ یک موضوع است)، پژوهش (یک "
+"پژوهش)، ایده‌ها (یک ایده)، مسئله‌ها (یک مسئله) و درباره (خودِ اوسوس)."
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"Transparency is not an axis. Every artifact in every cell carries its "
-"history, which person or AI made it, the prompt, its review status and the "
-"version of its source."
+"In the four places that hold the science, a page shows the same life in four"
+" steps. Brought: who brought it, and when. Evidence: what it rests on. "
+"Doubted: the errors and questions people raised. Carried on: what someone "
+"made of it next, such as a new version."
 msgstr ""
-"شفافیت یک محور نیست. هر محصول در هر خانه تاریخچه‌اش، اینکه چه کسی یا کدام "
-"هوش مصنوعی آن را ساخته، دستور، وضعیت بازبینی و نسخه‌ی منبعش را همراه دارد."
+"در چهار جایی که علم را نگه می‌دارند، هر صفحه همان زندگی را در چهار گام نشان "
+"می‌دهد. مطرح‌شده: چه کسی آن را آورده و کِی. شواهد: به چه چیزی تکیه دارد. "
+"مورد تردید: خطاها و پرسش‌هایی که دیگران مطرح کرده‌اند. ادامه‌یافته: کسی "
+"بعداً از آن چه ساخته، مثلاً نسخه‌ای تازه."
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
-#. type: Title ##
-#: how-it-works.md
-#, no-wrap
-msgid "The workflow"
-msgstr "روند کار"
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"We are currently testing writing and review tools. When contribution opens, "
-"you will be able to review, suggest fixes, translate and propose projects "
-"without a GitHub account. The public record is read-only: nobody edits it "
-"directly. What follows is the planned workflow."
-msgstr ""
-"اکنون ابزارهای نوشتن و بازبینی را آزمایش می‌کنیم. وقتی مشارکت باز شود، "
-"می‌توانید بدون حساب گیت‌هاب بازبینی کنید، اصلاح پیشنهاد دهید، ترجمه کنید و "
-"پروژه پیشنهاد دهید. سابقه‌ی عمومی فقط‌خواندنی است: هیچ‌کس مستقیم آن را "
-"ویرایش نمی‌کند. آنچه در ادامه می‌آید روند کار برنامه‌ریزی‌شده است."
+"A step with nothing in it is shown as empty. An empty step is an invitation."
+msgstr "گامی که چیزی در آن نیست خالی نشان داده می‌شود. گامِ خالی یک دعوت است."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"The editor is where people work; the Git repository is the public record; "
-"everything the public sees is built from that record. The only custom code "
-"is the glue: export on publish, the site build, and the experiment runs."
+"Every step is kept in the record. The record lives in Git, a tool from open-"
+"source software that keeps every change to a file: who made it, when and "
+"why."
 msgstr ""
-"ویرایشگر جایی است که مردم کار می‌کنند؛ مخزن Git سابقه‌ی عمومی است؛ و هر چه "
-"عموم می‌بینند از همان سابقه ساخته می‌شود. تنها کدی که خودمان می‌نویسیم همین "
-"چسب میان اجزاست: خروجی گرفتن هنگام انتشار، ساخت سایت و اجرای آزمایش‌ها."
+"هر گام در سابقه نگه داشته می‌شود. سابقه در گیت است؛ گیت ابزاری از دنیای "
+"نرم‌افزار متن‌باز است که هر تغییرِ یک فایل را نگه می‌دارد: چه کسی، کِی و "
+"چرا."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"Diagram: authors write in the editor, publishing exports to Git, the site is"
-" rebuilt from Git, and Zenodo gives each released version a DOI."
+"People decide what is accepted. An AI may draft, and what it writes is "
+"labelled until a person has checked it."
 msgstr ""
-"نمودار: نویسندگان در ویرایشگر می‌نویسند، انتشار به Git خروجی می‌گیرد، سایت "
-"از Git دوباره ساخته می‌شود، و Zenodo به هر نسخه‌ی منتشرشده یک DOI می‌دهد."
+"آدم‌ها تصمیم می‌گیرند چه چیزی پذیرفته شود. هوش مصنوعی می‌تواند پیش‌نویس "
+"بنویسد، و نوشته‌اش تا وقتی کسی آن را بازبینی نکرده برچسب دارد."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Plain text
-#: how-it-works.md
-msgid "How the pieces fit together."
-msgstr "اجزا چگونه به هم وصل می‌شوند."
-
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
-#. type: Bullet: '1. '
-#: how-it-works.md
-msgid ""
-"An author writes a section in the editor, with citations from Zotero, and "
-"links each figure to its experiment page."
-msgstr ""
-"نویسنده در ویرایشگر بخشی را می‌نویسد، با ارجاع از Zotero، و هر شکل را به "
-"صفحه‌ی آزمایش آن پیوند می‌دهد."
-
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
-#. type: Bullet: '2. '
-#: how-it-works.md
-msgid ""
-"Co-authors and reviewers are invited by email. They comment, tag each "
-"comment as a problem, a question or a suggestion, and propose fixes."
-msgstr ""
-"هم‌نویسندگان و بازبین‌ها با ایمیل دعوت می‌شوند. آن‌ها نظر می‌دهند، هر نظر را"
-" به‌عنوان مشکل، پرسش یا پیشنهاد برچسب می‌زنند و اصلاح پیشنهاد می‌کنند."
-
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
-#. type: Bullet: '3. '
-#: how-it-works.md
-msgid ""
-"The author accepts or rejects suggestions and replies to each, so the reason"
-" is on record."
-msgstr ""
-"نویسنده پیشنهادها را می‌پذیرد یا رد می‌کند و به هر کدام پاسخ می‌دهد، تا دلیل"
-" ثبت شود."
-
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
-#. type: Bullet: '4. '
-#: how-it-works.md
-msgid ""
-"Publishing a version exports it to Git, archives it on Zenodo with a DOI, "
-"and rebuilds the public site and explainer."
-msgstr ""
-"انتشار یک نسخه آن را به Git می‌فرستد، با DOI در Zenodo بایگانی می‌کند، و "
-"سایت عمومی و توضیح ساده را دوباره می‌سازد."
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Bullet: '5. '
-#: how-it-works.md
-msgid ""
-"Readers arrive with no sign-in, read the one-liner and explainer, and go "
-"deeper if they like. Planned: they can ask a question or flag an error, and "
-"authors answer in public."
-msgstr ""
-"خوانندگان بدون ورود می‌رسند، خلاصه‌ی یک‌خطی و توضیح ساده را می‌خوانند و اگر "
-"خواستند عمیق‌تر می‌روند. برنامه این است که بتوانند سؤال بپرسند یا خطایی را "
-"گزارش کنند و نویسندگان علنی پاسخ دهند."
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Title ##
-#: how-it-works.md
-#, no-wrap
-msgid "Transparency"
-msgstr "شفافیت"
-
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"OSOS is run in the open from day one. Its decisions, rules, money and "
-"moderation are public, just like the research on it."
+"The dashed line: the design of OSOS is kept in the same record and goes "
+"through the same four steps."
 msgstr ""
-"اوسوس از روز اول در برابر چشم همه اداره می‌شود. تصمیم‌ها، قاعده‌ها، پول و "
-"نظارت آن عمومی است، درست مثل پژوهش‌هایی که روی آن هستند."
+"خط‌چین: طراحیِ اوسوس در همین سابقه نگه داشته می‌شود و از همین چهار گام "
+"می‌گذرد."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Bullet: '- '
-#: how-it-works.md
-msgid ""
-"[Every page has a public history of "
-"changes.](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main)"
-msgstr ""
-"[هر صفحه سابقه‌ی عمومی تغییرها "
-"دارد.](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main)"
-
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
-#. type: Bullet: '- '
-#: how-it-works.md
-msgid ""
-"Every suggestion, comment, problem, fix and decision is recorded in the "
-"project's process log."
-msgstr ""
-"هر پیشنهاد، نظر، مشکل، اصلاح و تصمیم در گزارش روند کار پروژه ثبت می‌شود."
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Bullet: '- '
-#: how-it-works.md
-msgid ""
-"The platform's code, design documents and decision log are public. Costs, "
-"donations and spending are to appear in a public ledger."
-msgstr ""
-"کد بستر، سندهای طراحی و گزارش تصمیم‌ها عمومی‌اند. هزینه‌ها، کمک‌های مالی و "
-"مخارج قرار است در یک دفتر عمومی بیایند."
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Bullet: '- '
-#: how-it-works.md
-msgid ""
-"AI use is disclosed: every page says in its footer which AI model made it "
-"and links to the exact prompt. The full list is on the [AI "
-"provenance](provenance.md) page."
-msgstr ""
-"استفاده از هوش مصنوعی اعلام می‌شود: پاورقی هر صفحه می‌گوید کدام مدل هوش "
-"مصنوعی آن را ساخته و به دستور دقیق آن پیوند می‌دهد. فهرست کامل در صفحه‌ی "
-"[منشأ هوش مصنوعی](provenance.md) است."
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Bullet: '- '
-#: how-it-works.md
-msgid ""
-"Moderation follows a public [code of conduct](code-of-conduct.md). Moderated"
-" content is hidden with a reason, not deleted, and every moderation action "
-"is logged in public."
-msgstr ""
-"نظارت از یک [آیین‌نامه‌ی رفتاری](code-of-conduct.md) عمومی پیروی می‌کند. "
-"محتوای نظارت‌شده با ذکر دلیل پنهان می‌شود، نه حذف، و هر اقدام نظارتی به‌صورت"
-" عمومی ثبت می‌شود."
-
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
 #. type: Title ###
 #: how-it-works.md
 #, no-wrap
-msgid "Translations and media"
-msgstr "ترجمه‌ها و رسانه‌ها"
+msgid "What works, and what does not yet"
+msgstr "چه چیزی کار می‌کند و چه چیزی هنوز نه"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"Each translation records which version of its English source it came from, "
-"who made it and who reviewed it. When the source changes, the translation is"
-" marked outdated. The status of every translation and every diagram, card "
-"and video is public on the [translation status](translations.md) page, "
-"together with the AI model and prompt that made it."
+"Works today, for everyone: Reading everything, with no account: the lessons,"
+" one study from its question to its data, the ideas, the problems. The four "
+"steps on every idea page and problem page. Most steps are still empty. The "
+"history of every file, and the decisions, the costs and who made what. A "
+"label on text that an AI wrote and no person has reviewed. Today that is "
+"most of the text."
 msgstr ""
-"هر ترجمه ثبت می‌کند از کدام نسخه‌ی متن انگلیسی آمده، چه کسی آن را ساخته و چه"
-" کسی بازبینی کرده است. وقتی متن مبدأ تغییر کند، ترجمه «قدیمی» علامت می‌خورد."
-" وضعیت هر ترجمه و هر نمودار، کارت و ویدیو، همراه با مدل هوش مصنوعی و دستوری "
-"که آن را ساخته، در صفحه‌ی [وضعیت ترجمه‌ها](translations.md) عمومی است."
+"امروز کار می‌کند، برای همه: خواندن همه‌چیز، بدون حساب کاربری: درس‌ها، یک "
+"پژوهش از پرسش تا داده‌هایش، ایده‌ها، مسئله‌ها. چهار گام در صفحهٔ هر ایده و "
+"هر مسئله. بیشترِ گام‌ها هنوز خالی‌اند. سرگذشت هر فایل، و تصمیم‌ها، هزینه‌ها "
+"و این‌که چه کسی چه چیزی را ساخته است. برچسب روی متنی که هوش مصنوعی نوشته و "
+"کسی بازبینی نکرده است. امروز بیشترِ متن‌ها این‌طورند."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"By invitation today: Writing and reviewing a paper in the shared editor. "
+"Bringing an idea, raising a problem, reporting an error."
+msgstr ""
+"امروز با دعوت: نوشتن و داوری مقاله در ویرایشگر مشترک. آوردن ایده، طرح مسئله،"
+" گزارش خطا."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"Planned, not built: Anyone can report an error, ask a question or propose a "
+"change, with no invitation. This opens in steps, once a written checklist is"
+" met. Your own copy of a paper, and a change request that says what the "
+"change claims. This is designed; a first practice version is being built. "
+"The four steps on topic pages and on papers. Copies of the record kept by "
+"others, so it outlasts the people who run OSOS. Nobody answers for this yet."
+msgstr ""
+"برنامه‌ریزی‌شده، هنوز ساخته نشده: هر کسی بتواند بدون دعوت خطا گزارش کند، "
+"پرسش بپرسد یا تغییری پیشنهاد بدهد. این کار گام‌به‌گام باز می‌شود، وقتی یک "
+"فهرست نوشته‌شده از شرط‌ها برآورده شود. نسخهٔ خودتان از یک مقاله، و درخواست "
+"تغییری که بگوید آن تغییر چه ادعایی دارد. این طراحی شده است؛ اولین نسخهٔ "
+"تمرینی در حال ساخت است. چهار گام در صفحهٔ موضوع‌ها و مقاله‌ها. نسخه‌هایی از "
+"سابقه که دیگران نگه می‌دارند، تا سابقه بیشتر از گردانندگان اوسوس عمر کند. "
+"هنوز کسی مسئول این کار نیست."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"Git repositories: The record itself. Every accepted change is saved with a "
+"name or a pen name, a date, a sentence that says what changed, and whether a"
+" person or an AI made it."
+msgstr ""
+"مخزن‌های گیت: خودِ سابقه. هر تغییرِ پذیرفته‌شده با یک نام یا نام مستعار، یک "
+"تاریخ، جمله‌ای که می‌گوید چه چیزی عوض شده، و این‌که آدم آن را ساخته یا هوش "
+"مصنوعی، ذخیره می‌شود."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"The records: Ideas, problems, questions and decisions are small files in Git"
+" with links between them. One set of rules checks them."
+msgstr ""
+"رکوردها: ایده‌ها، مسئله‌ها، پرسش‌ها و تصمیم‌ها فایل‌های کوچکی در گیت‌اند که "
+"به هم پیوند دارند. یک مجموعه قاعده آن‌ها را بررسی می‌کند."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"The editor: Where invited people write and review a paper. Ordinary saves "
+"and review comments stay private; a version the author names is published."
+msgstr ""
+"ویرایشگر: جایی که دعوت‌شده‌ها مقاله می‌نویسند و داوری می‌کنند. ذخیره‌های "
+"معمولی و نظرهای داوری خصوصی می‌مانند؛ نسخه‌ای که نویسنده نام‌گذاری کند منتشر"
+" می‌شود."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"The build: A program that turns the files into these pages, in English and "
+"Farsi. Pages go live only when the maintainer publishes, after a privacy "
+"check."
+msgstr ""
+"ساخت: برنامه‌ای که فایل‌ها را به این صفحه‌ها تبدیل می‌کند، به انگلیسی و "
+"فارسی. صفحه‌ها فقط وقتی روی سایت می‌روند که نگه‌دارنده منتشر کند، بعد از "
+"بررسی حریم خصوصی."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"The Git host: A website that shows every file and its history to anyone, "
+"with no account."
+msgstr ""
+"میزبان گیت: وب‌سایتی که هر فایل و سرگذشتش را به هر کسی نشان می‌دهد، بدون "
+"حساب کاربری."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
 #. type: Title ##
 #: how-it-works.md
 #, no-wrap
-msgid "Who decides, now"
-msgstr "چه کسی اکنون تصمیم می‌گیرد"
+msgid "The design is open too"
+msgstr "طراحی هم باز است"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
-#, no-wrap
-msgid "| Question | Now (MVP) | Later |\n"
-msgstr "| پرسش | اکنون (MVP) | بعدها |\n"
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Plain text
-#: how-it-works.md
-#, no-wrap
 msgid ""
-"| Who owns a project? | Its authors; the lead author is the maintainer | The"
-" same; a project can be handed over or forked |\n"
+"OSOS is one of its own projects. What it asks of a paper, it asks of itself:"
+" its design, its code and its decisions are kept in the same record, and "
+"they are open to the same doubt and the same changes. A better design should"
+" be able to replace this one, with the reason on record."
 msgstr ""
-"| مالک یک پروژه کیست؟ | نویسندگان آن؛ نویسنده‌ی اصلی نگه‌دارنده است | همین؛ "
-"پروژه را می‌شود واگذار یا شاخه (fork) کرد |\n"
+"اوسوس یکی از پروژه‌های خودش است. هر چه از یک مقاله می‌خواهد، از خودش هم "
+"می‌خواهد: طراحی، کد و تصمیم‌هایش در همین سابقه نگه داشته می‌شوند و در برابر "
+"همان تردید و همان تغییرها بازند. طراحیِ بهتر باید بتواند جای این یکی را "
+"بگیرد، و دلیلش ثبت شود."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Plain text
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Title ###
 #: how-it-works.md
 #, no-wrap
-msgid ""
-"| Who approves changes to a paper? | Authors accept or reject each "
-"suggestion, and the reason is recorded | A second reviewer signs off before "
-"a new version is published |\n"
-msgstr ""
-"| چه کسی تغییرهای مقاله را تأیید می‌کند؟ | نویسندگان هر پیشنهاد را می‌پذیرند"
-" یا رد می‌کنند و دلیل ثبت می‌شود | پیش از انتشار نسخه‌ی تازه، بازبین دومی آن"
-" را تأیید می‌کند |\n"
+msgid "Where to read it"
+msgstr "کجا می‌شود آن را خواند"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
 #. type: Plain text
+#: how-it-works.md
+msgid ""
+"The design, in one page: The overview: who OSOS is for, the places, the "
+"record, the principles"
+msgstr ""
+"طراحی، در یک صفحه (به انگلیسی): نمای کلی: اوسوس برای کیست، جاها، سابقه، "
+"اصل‌ها"
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"The design, part by part: Every part: what it owns, what is built, what is "
+"missing"
+msgstr ""
+"طراحی، بخش به بخش (به انگلیسی): هر بخش: چه چیزی دارد، چه ساخته شده، چه کم "
+"است"
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid "The decisions: What was asked, decided and tried, with reasons"
+msgstr "تصمیم‌ها: چه پرسیده شد، چه تصمیمی گرفته شد و چه امتحان شد، با دلیل"
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid "The code: Every file and every change, in Git"
+msgstr "کد (به انگلیسی): هر فایل و هر تغییر، در گیت"
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"The two design documents are AI drafts. Neither the author nor anyone else "
+"has approved them yet. They are written for the people who build OSOS, so "
+"they are less plain than this page."
+msgstr ""
+"دو سندِ طراحی پیش‌نویس هوش مصنوعی‌اند. نه نویسنده و نه کس دیگری هنوز آن‌ها "
+"را تأیید نکرده است. برای سازندگان اوسوس نوشته شده‌اند و به سادگیِ این صفحه "
+"نیستند."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Title ###
 #: how-it-works.md
 #, no-wrap
-msgid ""
-"| Who approves an explainer? | The author plus one human reviewer, before "
-"release | A pool of subject reviewers |\n"
-msgstr ""
-"| چه کسی توضیح ساده را تأیید می‌کند؟ | نویسنده به‌علاوه‌ی یک بازبین انسانی، "
-"پیش از انتشار | گروهی از بازبین‌های متخصص در هر موضوع |\n"
+msgid "How to raise an issue or propose a change today"
+msgstr "امروز چطور می‌شود ایرادی مطرح کرد یا تغییری پیشنهاد داد"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
-#, no-wrap
 msgid ""
-"| Who runs the platform? | The founder decides, under a published sunset "
-"clause | The community governs through proposals |\n"
+"Anyone: You can read all of it and check it against what the site does. You "
+"cannot yet send anything through the site: there is no public form for "
+"issues, and accounts on the Git host are not open."
 msgstr ""
-"| چه کسی بستر را اداره می‌کند؟ | بنیان‌گذار، تحت یک بند غروب منتشرشده | "
-"جامعه از راه پیشنهادها آن را اداره می‌کند |\n"
+"هر کسی: می‌توانید همه‌اش را بخوانید و با کاری که سایت واقعاً می‌کند مقایسه "
+"کنید. هنوز نمی‌توانید از راه سایت چیزی بفرستید: فرم عمومی برای ایرادها وجود "
+"ندارد و ساخت حساب در میزبان گیت باز نیست."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
-#, no-wrap
 msgid ""
-"| Who moderates? | The founder, under a public code of conduct | Rotating or"
-" elected moderators, with appeals |\n"
+"With an invitation: You can report an error or a question in the shared "
+"editor, and propose a change to a text. A person decides, with a reason, and"
+" both are kept."
 msgstr ""
-"| چه کسی نظارت می‌کند؟ | بنیان‌گذار، تحت یک آیین‌نامه‌ی رفتاری عمومی | "
-"ناظران چرخشی یا منتخب، همراه با امکان اعتراض |\n"
+"با دعوت: می‌توانید در ویرایشگر مشترک خطا یا پرسشی را گزارش کنید و برای یک "
+"متن تغییری پیشنهاد بدهید. یک آدم تصمیم می‌گیرد و دلیلش را می‌نویسد، و هر دو "
+"نگه داشته می‌شوند."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
-#, fuzzy
-#| msgid "More on the [about page](about.md)."
-msgid "More on the [governance page](governance.md)."
-msgstr "بیشتر در [صفحه‌ی درباره‌ی اوسوس](about.md)."
+msgid ""
+"What happens to it: An accepted change becomes a new version in Git. A "
+"change that is not accepted is set aside with the reason, not erased."
+msgstr ""
+"بعد چه می‌شود: تغییرِ پذیرفته‌شده نسخهٔ تازه‌ای در گیت می‌شود. تغییری که "
+"پذیرفته نشود با دلیلش کنار گذاشته می‌شود، پاک نمی‌شود."
 
-# AI draft: claude-sonnet-5-5 (heading only; not yet reviewed by a person)
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"This is the weakest part of OSOS today. The design says anyone may question "
+"it, and so far only invited people can. One person maintains it, and nobody "
+"from outside has tested the design."
+msgstr ""
+"این ضعیف‌ترین بخش اوسوس در امروز است. طراحی می‌گوید هر کسی می‌تواند آن را "
+"زیر سؤال ببرد، ولی تا امروز فقط دعوت‌شده‌ها می‌توانند. یک نفر آن را نگه "
+"می‌دارد و هیچ‌کس از بیرون این طراحی را نیازموده است."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
 #. type: Title ##
 #: how-it-works.md
 #, no-wrap
-msgid "Connect your AI assistant"
-msgstr "اتصال دستیار هوش مصنوعی شما"
+msgid "Make it better together"
+msgstr "با هم بهترش کنیم"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"OSOS has a read-only [Model Context "
-"Protocol](https://modelcontextprotocol.io) (MCP) server, so an AI assistant "
-"can search and read OSOS for you and give you links to the sources. It will "
-"be available at `https://ososcience.duckdns.org/mcp` once it is switched on."
-" Until then, it does not answer."
+"Nobody can build open science alone, and this is a first attempt. If "
+"something here is wrong, unclear or missing, that is a finding, and OSOS is "
+"meant to keep it and act on it. Start by reading: the ideas behind the "
+"platform, the problems it has not solved, the decisions made so far."
 msgstr ""
-"اوسوس یک سرور فقط‌خواندنی [Model Context "
-"Protocol](https://modelcontextprotocol.io) (MCP) دارد، تا یک دستیار هوش "
-"مصنوعی بتواند اوسوس را برای شما جست‌وجو و بخواند و پیوند منبع‌ها را به شما "
-"بدهد. پس از روشن شدن، در نشانی `https://ososcience.duckdns.org/mcp` در دسترس"
-" خواهد بود. تا آن زمان پاسخ نمی‌دهد."
+"هیچ‌کس نمی‌تواند علم باز را تنها بسازد، و این اولین تلاش است. اگر چیزی "
+"این‌جا غلط، مبهم یا ناقص است، خودش یک یافته است و اوسوس قرار است آن را نگه "
+"دارد و به آن عمل کند. با خواندن شروع کنید: ایده‌های پشت این سامانه، "
+"مسئله‌هایی که هنوز حل نکرده، و تصمیم‌هایی که تا امروز گرفته شده است."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Plain text
-#: how-it-works.md
-msgid ""
-"What the assistant can do: search the pages in English or Farsi; read a "
-"page, or just one audience level of an explainer; list the projects, the "
-"audience levels and the public record of questions, problems, ideas and "
-"decisions; and show a page's Git history, AI provenance and place in the "
-"site. It cannot change anything, read private data or reach other websites "
-"through OSOS. Every answer carries the public URL of its source. Because "
-"OSOS is in testing, most content is an AI draft that no person has verified."
-msgstr ""
-"کارهایی که دستیار می‌تواند بکند: جست‌وجو در صفحه‌ها به انگلیسی یا فارسی؛ "
-"خواندن یک صفحه، یا فقط یکی از سطح‌های مخاطب در یک توضیح ساده؛ فهرست کردن "
-"پروژه‌ها، سطح‌های مخاطب و سابقه‌ی عمومی پرسش‌ها، مشکل‌ها، ایده‌ها و "
-"تصمیم‌ها؛ و نمایش تاریخچه‌ی Git، منشأ هوش مصنوعی و جایگاه یک صفحه در سایت. "
-"نمی‌تواند چیزی را تغییر دهد، داده‌ی خصوصی بخواند یا از راه اوسوس به "
-"وب‌سایت‌های دیگر برسد. هر پاسخ نشانی عمومی منبعش را دارد. چون اوسوس در "
-"مرحله‌ی آزمایش است، بیشتر محتوا پیش‌نویس هوش مصنوعی است که هیچ انسانی تأییدش"
-" نکرده."
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Plain text
-#: how-it-works.md
-msgid ""
-"For an assistant that accepts a remote MCP server with Streamable HTTP, add "
-"this to its settings (the exact file and field names depend on the "
-"assistant):"
-msgstr ""
-"برای دستیاری که سرور MCP راه‌دور با Streamable HTTP را می‌پذیرد، این را به "
-"تنظیم‌هایش اضافه کنید (نام دقیق پرونده و فیلدها به دستیار بستگی دارد):"
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Fenced code block (json)
-#: how-it-works.md
-#, no-wrap
-msgid ""
-"{\n"
-"  \"mcpServers\": {\n"
-"    \"osos\": { \"type\": \"http\", \"url\": \"https://ososcience.duckdns.org/mcp\" }\n"
-"  }\n"
-"}\n"
-msgstr ""
-"{\n"
-"  \"mcpServers\": {\n"
-"    \"osos\": { \"type\": \"http\", \"url\": \"https://ososcience.duckdns.org/mcp\" }\n"
-"  }\n"
-"}\n"
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Plain text
-#: how-it-works.md
-msgid ""
-"Assistants that read web pages instead can start from "
-"[llms.txt](https://ososcience.duckdns.org/llms.txt), a plain list of the "
-"main pages."
-msgstr ""
-"دستیارهایی که به‌جای آن صفحه‌های وب را می‌خوانند می‌توانند از "
-"[llms.txt](https://ososcience.duckdns.org/llms.txt) شروع کنند، فهرستی ساده "
-"از صفحه‌های اصلی."
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Title ##
-#: how-it-works.md
-#, no-wrap
-msgid "Next"
-msgstr "گام بعد"
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Plain text
-#: how-it-works.md
-msgid ""
-"See the [projects](projects.md), or [start a project](start-a-project.md)."
-msgstr ""
-"[پروژه‌ها](projects.md) را ببینید، یا [یک پروژه را شروع کنید](start-a-"
-"project.md)."
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: how-it-works.md
 #, no-wrap
 msgid ""
-"*Made with AI (model claude-sonnet-5-5) from [prompt "
-"09](/provenance/prompts/09-restructure-site-language-as-setting.md) · not "
-"yet reviewed by a person · "
+"*Made with AI (model claude-fable-5-2) from [prompt "
+"57](https://ososcience.duckdns.org/provenance-files/prompts/57-fable-how-"
+"osos-works.md) · not yet reviewed by a person · "
 "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/how-"
-"it-works.md) · [AI provenance](provenance.md)*\n"
+"it-works.yml) · [AI provenance](provenance.md)*\n"
 msgstr ""
-"*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور "
-"۰۹](/provenance/prompts/09-restructure-site-language-as-setting.md) · هنوز "
-"توسط انسان بازبینی نشده · "
-"[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/how-"
-"it-works.md) · [منشأ هوش مصنوعی](provenance.md)*\n"

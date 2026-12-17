@@ -1,0 +1,271 @@
+# The page "How OSOS works", /en/how-it-works/ and /fa/how-it-works/ (docs/PAGE-MAP.md). Written by tools/how_page.py (build hook
+# tools/build_hooks/how-page.sh); styles shell/how.css. All words are here, none in code. The words of the diagram (`diagram`) are also
+# used by the small diagram on the landing (tools/landing_home.py, `how` in site/landing.yml), so the two pictures cannot disagree.
+# Source: the author, 2026-12-17, on what open science means and on the platform's own design being open ("recursive design"); the
+# author's words are kept in the decisions record. The picture of the system follows docs/system/00-overview.md and the state of each
+# part follows docs/system/01-subsystems.md (both AI drafts, approved by neither the author nor anyone else yet; the page says so).
+# No internal ids on the page. The old text of this page (principles, levels grid, planned workflow, MCP) is history in Git.
+# Provenance: AI DRAFT (claude-fable-5-2, 2026-12-17), not reviewed by a person. The `fa` block is an AI draft translation, not checked
+# by a native speaker.
+provenance:
+  made_by: "AI: claude-fable-5-2, from the author's direction of 2026-12-17"
+  model: claude-fable-5-2
+  prompt: provenance/prompts/57-fable-how-osos-works.md
+  date: "2026-12-17"
+  human_reviewed: false
+
+en:
+  dir: ltr
+  title: "How OSOS works"
+  description: "What open science means here, how OSOS is built to do it today, and how you can read and change the design itself."
+  kicker: "About OSOS"
+  h1: "How OSOS works"
+  lead: "OSOS is a place to do science in the open. This page says what we mean by open, how the site is built for it today, and how the design itself can be changed."
+  ai: "AI draft (claude-fable-5-2), not reviewed by a person."
+  nav_label: "On this page"
+  nav:
+    - {text: "What open science means", href: "#open"}
+    - {text: "How it is built today", href: "#design"}
+    - {text: "The design is open too", href: "#recursive"}
+    - {text: "Make it better together", href: "#together"}
+
+  open:
+    h: "What open science means here"
+    intro: "Open science is science that is open. The person who started OSOS describes it in four parts:"
+    points:
+      - {name: "Open to reach", text: "It is not closed science that only a few can access, or that sits behind a paywall."}
+      - {name: "Open to understand", text: "Everyone can understand it, not only specialists."}
+      - {name: "Open to take part", text: "It is collaborative, and the work is done in the open."}
+      - {name: "Open all the way through", text: "Everything is transparent: the history, the changes, the arguments."}
+    tools: "Digital tools let us try this, and try new things. One of them is to treat a paper the way open-source software is treated: when someone finds a mistake, the paper can be updated, and everyone can see what changed and why."
+    some: "In practice OSOS can do only some of this today. The rest is the vision we work towards together."
+    credit: "The definition is the author's (17 December 2026, put into plain English)."
+    credit_link: {text: "The author's words in the record", href: "/en/decisions/#i-071"}
+    deeper:
+      summary: "Where this sits among other definitions"
+      text:
+        - "Researchers who study open science have sorted its meanings into five groups, called schools: access, the public, collaboration, open tools and fair measurement (Fecher and Friesike, 2014). The author's four parts touch the first four."
+        - "One difference in names: the author calls “everyone can understand it” the democratic school. In that paper the democratic school is about free access to knowledge, and making science understandable belongs to the public school. The author's words are kept as said."
+      links:
+        - {text: "The five schools on the vision page", href: "/en/vision/#open-science"}
+        - {text: "What is open science? A plain introduction", href: "/en/what-is-open-science/"}
+
+  design:
+    h: "How OSOS is built to do it today"
+    sub: "There are five places to go. Four of them hold the science. Everything in them goes through the same four steps, and every step is kept."
+    diagram:
+      label: "How OSOS works, as a picture"
+      places_label: "Where you go"
+      places:
+        - {key: learn, name: "Learn", sub: "a topic"}
+        - {key: research, name: "Research", sub: "a study"}
+        - {key: ideas, name: "Ideas", sub: "an idea"}
+        - {key: problems, name: "Problems", sub: "a problem"}
+        - {key: about, name: "About", sub: "OSOS itself"}
+      show: "each page shows"
+      life_label: "The life of an idea"
+      steps:
+        - {name: "Brought", sub: "who, and when"}
+        - {name: "Evidence", sub: "what it rests on"}
+        - {name: "Doubted", sub: "errors, questions"}
+        - {name: "Carried on", sub: "a new version"}
+      kept: "each step is kept in"
+      record: "The record, in Git"
+      record_sub: "every change: who made it, when and why"
+      legend_self: "OSOS's own design is in the same record and goes through the same steps."
+      legend_rule: "People decide. What an AI writes is labelled."
+      small_label: "The life of an idea on OSOS: brought, evidence, doubted, carried on. Every step is kept in the record, in Git, with who made it, when and why."
+    words_summary: "The picture in words"
+    words:
+      - "You go to one of five places: Learn (a page is about a topic), Research (a study), Ideas (an idea), Problems (a problem) and About (OSOS itself)."
+      - "In the four places that hold the science, a page shows the same life in four steps. Brought: who brought it, and when. Evidence: what it rests on. Doubted: the errors and questions people raised. Carried on: what someone made of it next, such as a new version."
+      - "A step with nothing in it is shown as empty. An empty step is an invitation."
+      - "Every step is kept in the record. The record lives in Git, a tool from open-source software that keeps every change to a file: who made it, when and why."
+      - "People decide what is accepted. An AI may draft, and what it writes is labelled until a person has checked it."
+      - "The dashed line: the design of OSOS is kept in the same record and goes through the same four steps."
+    state:
+      h: "What works, and what does not yet"
+      groups:
+        - key: now
+          h: "Works today, for everyone"
+          items:
+            - "Reading everything, with no account: the lessons, one study from its question to its data, the ideas, the problems."
+            - "The four steps on every idea page and problem page. Most steps are still empty."
+            - "The history of every file, and the decisions, the costs and who made what."
+            - "A label on text that an AI wrote and no person has reviewed. Today that is most of the text."
+        - key: invite
+          h: "By invitation today"
+          items:
+            - "Writing and reviewing a paper in the shared editor."
+            - "Bringing an idea, raising a problem, reporting an error."
+        - key: plan
+          h: "Planned, not built"
+          items:
+            - "Anyone can report an error, ask a question or propose a change, with no invitation. This opens in steps, once a written checklist is met."
+            - "Your own copy of a paper, and a change request that says what the change claims. This is designed; a first practice version is being built."
+            - "The four steps on topic pages and on papers."
+            - "Copies of the record kept by others, so it outlasts the people who run OSOS. Nobody answers for this yet."
+    deeper:
+      summary: "The parts underneath, for the curious"
+      items:
+        - {name: "Git repositories", text: "The record itself. Every accepted change is saved with a name or a pen name, a date, a sentence that says what changed, and whether a person or an AI made it."}
+        - {name: "The records", text: "Ideas, problems, questions and decisions are small files in Git with links between them. One set of rules checks them."}
+        - {name: "The editor", text: "Where invited people write and review a paper. Ordinary saves and review comments stay private; a version the author names is published."}
+        - {name: "The build", text: "A program that turns the files into these pages, in English and Farsi. Pages go live only when the maintainer publishes, after a privacy check."}
+        - {name: "The Git host", text: "A website that shows every file and its history to anyone, with no account."}
+
+  recursive:
+    h: "The design is open too"
+    text: "OSOS is one of its own projects. What it asks of a paper, it asks of itself: its design, its code and its decisions are kept in the same record, and they are open to the same doubt and the same changes. A better design should be able to replace this one, with the reason on record."
+    read_h: "Where to read it"
+    read:
+      - {text: "The design, in one page", sub: "The overview: who OSOS is for, the places, the record, the principles", href: "/git/osos/osos/src/branch/main/docs/system/00-overview.md"}
+      - {text: "The design, part by part", sub: "Every part: what it owns, what is built, what is missing", href: "/git/osos/osos/src/branch/main/docs/system/01-subsystems.md"}
+      - {text: "The decisions", sub: "What was asked, decided and tried, with reasons", href: "/en/decisions/"}
+      - {text: "The code", sub: "Every file and every change, in Git", href: "/git/osos/osos"}
+    read_note: "The two design documents are AI drafts. Neither the author nor anyone else has approved them yet. They are written for the people who build OSOS, so they are less plain than this page."
+    change_h: "How to raise an issue or propose a change today"
+    change:
+      - {name: "Anyone", text: "You can read all of it and check it against what the site does. You cannot yet send anything through the site: there is no public form for issues, and accounts on the Git host are not open."}
+      - {name: "With an invitation", text: "You can report an error or a question in the shared editor, and propose a change to a text. A person decides, with a reason, and both are kept."}
+      - {name: "What happens to it", text: "An accepted change becomes a new version in Git. A change that is not accepted is set aside with the reason, not erased."}
+    honest: "This is the weakest part of OSOS today. The design says anyone may question it, and so far only invited people can. One person maintains it, and nobody from outside has tested the design."
+    honest_link: {text: "The decision on when writing opens", href: "/en/decisions/#d-038"}
+
+  together:
+    h: "Make it better together"
+    text: "Nobody can build open science alone, and this is a first attempt. If something here is wrong, unclear or missing, that is a finding, and OSOS is meant to keep it and act on it. Start by reading: the ideas behind the platform, the problems it has not solved, the decisions made so far."
+    links:
+      - {text: "The ideas", href: "/explore/#/ideas"}
+      - {text: "The problems", href: "/en/problems/"}
+      - {text: "The vision", href: "/en/vision/"}
+      - {text: "Ways to take part", href: "/en/contribute/"}
+      - {text: "About OSOS", href: "/en/about/"}
+
+fa:   # AI draft translation, not checked by a native speaker
+  dir: rtl
+  title: "اوسوس چگونه کار می‌کند"
+  description: "علم باز این‌جا چه معنایی دارد، اوسوس امروز چطور برای آن ساخته شده، و چطور می‌توانید خودِ طراحی را بخوانید و تغییر بدهید."
+  kicker: "دربارهٔ اوسوس"
+  h1: "اوسوس چگونه کار می‌کند"
+  lead: "اوسوس جایی برای علم‌ورزی در برابر چشم همه است. این صفحه می‌گوید منظور ما از «باز» چیست، سایت امروز چطور برای آن ساخته شده، و خودِ طراحی چطور می‌تواند تغییر کند."
+  ai: "ترجمهٔ پیش‌نویس هوش مصنوعی (claude-fable-5-2)؛ هنوز هیچ فارسی‌زبانی آن را بازبینی نکرده است."
+  nav_label: "در این صفحه"
+  nav:
+    - {text: "علم باز یعنی چه", href: "#open"}
+    - {text: "امروز چطور ساخته شده", href: "#design"}
+    - {text: "طراحی هم باز است", href: "#recursive"}
+    - {text: "با هم بهترش کنیم", href: "#together"}
+
+  open:
+    h: "علم باز این‌جا یعنی چه"
+    intro: "علم باز علمی است که باز باشد. کسی که اوسوس را شروع کرده آن را در چهار بخش توصیف می‌کند:"
+    points:
+      - {name: "باز برای دسترسی", text: "علمِ بسته‌ای نیست که فقط چند نفر به آن دسترسی داشته باشند یا پشت دیوار پرداخت باشد."}
+      - {name: "باز برای فهمیدن", text: "همه می‌توانند آن را بفهمند، نه فقط متخصص‌ها."}
+      - {name: "باز برای مشارکت", text: "کار گروهی است و در برابر چشم همه انجام می‌شود."}
+      - {name: "باز از اول تا آخر", text: "همه‌چیز شفاف است: سرگذشت، تغییرها، استدلال‌ها."}
+    tools: "ابزارهای دیجیتال به ما امکان می‌دهند این را امتحان کنیم و چیزهای تازه هم بیازماییم. یکی از آن‌ها این است که با مقاله مثل نرم‌افزار متن‌باز رفتار کنیم: وقتی کسی اشتباهی پیدا می‌کند، مقاله به‌روز می‌شود و همه می‌بینند چه چیزی عوض شده و چرا."
+    some: "در عمل اوسوس امروز فقط بخشی از این را می‌تواند انجام بدهد. بقیه چشم‌اندازی است که با هم به سمتش کار می‌کنیم."
+    credit: "این تعریف از نویسنده است (۱۷ دسامبر ۲۰۲۶، به زبان ساده برگردانده شده)."
+    credit_link: {text: "حرف‌های نویسنده در سابقه (به انگلیسی)", href: "/fa/decisions/#i-071"}
+    deeper:
+      summary: "جای این تعریف در میان تعریف‌های دیگر"
+      text:
+        - "پژوهشگرانی که علم باز را بررسی کرده‌اند معناهای آن را در پنج گروه گذاشته‌اند که به آن‌ها «مکتب» می‌گویند: دسترسی، مردم، همکاری، ابزار باز و سنجش منصفانه (فِشِر و فریزیکه، ۲۰۱۴). چهار بخشِ نویسنده به چهار مکتب اول مربوط است."
+        - "یک تفاوت در نام‌ها: نویسنده «همه بتوانند آن را بفهمند» را مکتب دموکراتیک می‌نامد. در آن مقاله مکتب دموکراتیک دربارهٔ دسترسی آزاد به دانش است و فهم‌پذیر کردن علم به مکتب عمومی تعلق دارد. حرف نویسنده همان‌طور که گفته شده نگه داشته شده است."
+      links:
+        - {text: "پنج مکتب در صفحهٔ چشم‌انداز", href: "/fa/vision/#open-science"}
+        - {text: "علم باز چیست؟ معرفی به زبان ساده", href: "/fa/what-is-open-science/"}
+
+  design:
+    h: "اوسوس امروز چطور برای این ساخته شده"
+    sub: "پنج جا برای رفتن هست. چهار تای آن‌ها علم را نگه می‌دارند. هر چیزی در آن‌ها از همان چهار گام می‌گذرد و هر گام نگه داشته می‌شود."
+    diagram:
+      label: "اوسوس چگونه کار می‌کند، به شکل تصویر"
+      places_label: "کجا می‌روید"
+      places:
+        - {key: learn, name: "یادگیری", sub: "یک موضوع"}
+        - {key: research, name: "پژوهش", sub: "یک پژوهش"}
+        - {key: ideas, name: "ایده‌ها", sub: "یک ایده"}
+        - {key: problems, name: "مسئله‌ها", sub: "یک مسئله"}
+        - {key: about, name: "درباره", sub: "خودِ اوسوس"}
+      show: "هر صفحه نشان می‌دهد"
+      life_label: "زندگیِ یک ایده"
+      steps:
+        - {name: "مطرح‌شده", sub: "چه کسی و کِی"}
+        - {name: "شواهد", sub: "به چه تکیه دارد"}
+        - {name: "مورد تردید", sub: "خطاها، پرسش‌ها"}
+        - {name: "ادامه‌یافته", sub: "نسخه‌ای تازه"}
+      kept: "هر گام نگه داشته می‌شود در"
+      record: "سابقه، در گیت"
+      record_sub: "هر تغییر: چه کسی، کِی و چرا"
+      legend_self: "طراحیِ خودِ اوسوس هم در همین سابقه است و از همین گام‌ها می‌گذرد."
+      legend_rule: "آدم‌ها تصمیم می‌گیرند. نوشتهٔ هوش مصنوعی برچسب دارد."
+      small_label: "زندگی یک ایده در اوسوس: مطرح‌شده، شواهد، مورد تردید، ادامه‌یافته. هر گام در سابقه، در گیت، نگه داشته می‌شود: چه کسی، کِی و چرا."
+    words_summary: "تصویر به زبان نوشته"
+    words:
+      - "به یکی از پنج جا می‌روید: یادگیری (هر صفحه دربارهٔ یک موضوع است)، پژوهش (یک پژوهش)، ایده‌ها (یک ایده)، مسئله‌ها (یک مسئله) و درباره (خودِ اوسوس)."
+      - "در چهار جایی که علم را نگه می‌دارند، هر صفحه همان زندگی را در چهار گام نشان می‌دهد. مطرح‌شده: چه کسی آن را آورده و کِی. شواهد: به چه چیزی تکیه دارد. مورد تردید: خطاها و پرسش‌هایی که دیگران مطرح کرده‌اند. ادامه‌یافته: کسی بعداً از آن چه ساخته، مثلاً نسخه‌ای تازه."
+      - "گامی که چیزی در آن نیست خالی نشان داده می‌شود. گامِ خالی یک دعوت است."
+      - "هر گام در سابقه نگه داشته می‌شود. سابقه در گیت است؛ گیت ابزاری از دنیای نرم‌افزار متن‌باز است که هر تغییرِ یک فایل را نگه می‌دارد: چه کسی، کِی و چرا."
+      - "آدم‌ها تصمیم می‌گیرند چه چیزی پذیرفته شود. هوش مصنوعی می‌تواند پیش‌نویس بنویسد، و نوشته‌اش تا وقتی کسی آن را بازبینی نکرده برچسب دارد."
+      - "خط‌چین: طراحیِ اوسوس در همین سابقه نگه داشته می‌شود و از همین چهار گام می‌گذرد."
+    state:
+      h: "چه چیزی کار می‌کند و چه چیزی هنوز نه"
+      groups:
+        - key: now
+          h: "امروز کار می‌کند، برای همه"
+          items:
+            - "خواندن همه‌چیز، بدون حساب کاربری: درس‌ها، یک پژوهش از پرسش تا داده‌هایش، ایده‌ها، مسئله‌ها."
+            - "چهار گام در صفحهٔ هر ایده و هر مسئله. بیشترِ گام‌ها هنوز خالی‌اند."
+            - "سرگذشت هر فایل، و تصمیم‌ها، هزینه‌ها و این‌که چه کسی چه چیزی را ساخته است."
+            - "برچسب روی متنی که هوش مصنوعی نوشته و کسی بازبینی نکرده است. امروز بیشترِ متن‌ها این‌طورند."
+        - key: invite
+          h: "امروز با دعوت"
+          items:
+            - "نوشتن و داوری مقاله در ویرایشگر مشترک."
+            - "آوردن ایده، طرح مسئله، گزارش خطا."
+        - key: plan
+          h: "برنامه‌ریزی‌شده، هنوز ساخته نشده"
+          items:
+            - "هر کسی بتواند بدون دعوت خطا گزارش کند، پرسش بپرسد یا تغییری پیشنهاد بدهد. این کار گام‌به‌گام باز می‌شود، وقتی یک فهرست نوشته‌شده از شرط‌ها برآورده شود."
+            - "نسخهٔ خودتان از یک مقاله، و درخواست تغییری که بگوید آن تغییر چه ادعایی دارد. این طراحی شده است؛ اولین نسخهٔ تمرینی در حال ساخت است."
+            - "چهار گام در صفحهٔ موضوع‌ها و مقاله‌ها."
+            - "نسخه‌هایی از سابقه که دیگران نگه می‌دارند، تا سابقه بیشتر از گردانندگان اوسوس عمر کند. هنوز کسی مسئول این کار نیست."
+    deeper:
+      summary: "بخش‌های زیرین، برای کنجکاوها"
+      items:
+        - {name: "مخزن‌های گیت", text: "خودِ سابقه. هر تغییرِ پذیرفته‌شده با یک نام یا نام مستعار، یک تاریخ، جمله‌ای که می‌گوید چه چیزی عوض شده، و این‌که آدم آن را ساخته یا هوش مصنوعی، ذخیره می‌شود."}
+        - {name: "رکوردها", text: "ایده‌ها، مسئله‌ها، پرسش‌ها و تصمیم‌ها فایل‌های کوچکی در گیت‌اند که به هم پیوند دارند. یک مجموعه قاعده آن‌ها را بررسی می‌کند."}
+        - {name: "ویرایشگر", text: "جایی که دعوت‌شده‌ها مقاله می‌نویسند و داوری می‌کنند. ذخیره‌های معمولی و نظرهای داوری خصوصی می‌مانند؛ نسخه‌ای که نویسنده نام‌گذاری کند منتشر می‌شود."}
+        - {name: "ساخت", text: "برنامه‌ای که فایل‌ها را به این صفحه‌ها تبدیل می‌کند، به انگلیسی و فارسی. صفحه‌ها فقط وقتی روی سایت می‌روند که نگه‌دارنده منتشر کند، بعد از بررسی حریم خصوصی."}
+        - {name: "میزبان گیت", text: "وب‌سایتی که هر فایل و سرگذشتش را به هر کسی نشان می‌دهد، بدون حساب کاربری."}
+
+  recursive:
+    h: "طراحی هم باز است"
+    text: "اوسوس یکی از پروژه‌های خودش است. هر چه از یک مقاله می‌خواهد، از خودش هم می‌خواهد: طراحی، کد و تصمیم‌هایش در همین سابقه نگه داشته می‌شوند و در برابر همان تردید و همان تغییرها بازند. طراحیِ بهتر باید بتواند جای این یکی را بگیرد، و دلیلش ثبت شود."
+    read_h: "کجا می‌شود آن را خواند"
+    read:
+      - {text: "طراحی، در یک صفحه (به انگلیسی)", sub: "نمای کلی: اوسوس برای کیست، جاها، سابقه، اصل‌ها", href: "/git/osos/osos/src/branch/main/docs/system/00-overview.md"}
+      - {text: "طراحی، بخش به بخش (به انگلیسی)", sub: "هر بخش: چه چیزی دارد، چه ساخته شده، چه کم است", href: "/git/osos/osos/src/branch/main/docs/system/01-subsystems.md"}
+      - {text: "تصمیم‌ها", sub: "چه پرسیده شد، چه تصمیمی گرفته شد و چه امتحان شد، با دلیل", href: "/fa/decisions/"}
+      - {text: "کد (به انگلیسی)", sub: "هر فایل و هر تغییر، در گیت", href: "/git/osos/osos"}
+    read_note: "دو سندِ طراحی پیش‌نویس هوش مصنوعی‌اند. نه نویسنده و نه کس دیگری هنوز آن‌ها را تأیید نکرده است. برای سازندگان اوسوس نوشته شده‌اند و به سادگیِ این صفحه نیستند."
+    change_h: "امروز چطور می‌شود ایرادی مطرح کرد یا تغییری پیشنهاد داد"
+    change:
+      - {name: "هر کسی", text: "می‌توانید همه‌اش را بخوانید و با کاری که سایت واقعاً می‌کند مقایسه کنید. هنوز نمی‌توانید از راه سایت چیزی بفرستید: فرم عمومی برای ایرادها وجود ندارد و ساخت حساب در میزبان گیت باز نیست."}
+      - {name: "با دعوت", text: "می‌توانید در ویرایشگر مشترک خطا یا پرسشی را گزارش کنید و برای یک متن تغییری پیشنهاد بدهید. یک آدم تصمیم می‌گیرد و دلیلش را می‌نویسد، و هر دو نگه داشته می‌شوند."}
+      - {name: "بعد چه می‌شود", text: "تغییرِ پذیرفته‌شده نسخهٔ تازه‌ای در گیت می‌شود. تغییری که پذیرفته نشود با دلیلش کنار گذاشته می‌شود، پاک نمی‌شود."}
+    honest: "این ضعیف‌ترین بخش اوسوس در امروز است. طراحی می‌گوید هر کسی می‌تواند آن را زیر سؤال ببرد، ولی تا امروز فقط دعوت‌شده‌ها می‌توانند. یک نفر آن را نگه می‌دارد و هیچ‌کس از بیرون این طراحی را نیازموده است."
+    honest_link: {text: "تصمیم دربارهٔ این‌که نوشتن کِی باز می‌شود (به انگلیسی)", href: "/fa/decisions/#d-038"}
+
+  together:
+    h: "با هم بهترش کنیم"
+    text: "هیچ‌کس نمی‌تواند علم باز را تنها بسازد، و این اولین تلاش است. اگر چیزی این‌جا غلط، مبهم یا ناقص است، خودش یک یافته است و اوسوس قرار است آن را نگه دارد و به آن عمل کند. با خواندن شروع کنید: ایده‌های پشت این سامانه، مسئله‌هایی که هنوز حل نکرده، و تصمیم‌هایی که تا امروز گرفته شده است."
+    links:
+      - {text: "ایده‌ها", href: "/explore/?lang=fa#/ideas"}
+      - {text: "مسئله‌ها", href: "/fa/problems/"}
+      - {text: "چشم‌انداز", href: "/fa/vision/"}
+      - {text: "راه‌های مشارکت", href: "/fa/contribute/"}
+      - {text: "دربارهٔ اوسوس", href: "/fa/about/"}

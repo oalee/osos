@@ -51,6 +51,16 @@ def vision_story(story):
         % (E(story["alt"]), steps, links))
 
 
+def how_block(how, rtl):
+    """How it works, in short, after the four actions: a few sentences, the small diagram (drawn by tools/how_page.py from the words of
+    site/how-it-works.yml, the same as on the page /<lang>/how-it-works/) and two links."""
+    import how_page
+    words = how_page.config()["fa" if rtl else "en"]["design"]["diagram"]
+    links = "".join('<a href="%s">%s</a>' % (E(l["href"]), E(l["text"])) for l in how["links"])
+    return ('<section class="hw-how" aria-labelledby="h-how"><h2 id="h-how">%s</h2><p>%s</p><figure class="hw-fig">%s</figure>'
+            '<p class="hw-links">%s</p></section>' % (E(how["h"]), E(how["text"]), how_page.diagram(words, rtl, small=True), links))
+
+
 def page(cfg, lang, vid, stem, G):
     t = cfg[lang]; t["_vision_links"] = cfg["en"].get("vision_links"); fa = t["dir"] == "rtl"
     num = lambda n: str(n).translate(FA_DIGITS) if fa else str(n)
@@ -73,6 +83,7 @@ def page(cfg, lang, vid, stem, G):
               '<div class="ld-video" id="video"><!-- landing-video %s -->%s<!-- /landing-video -->%s</div>' % (lang, vid, script))
         + vision_story(t["vision_story"])
         + '<section class="ld-do" aria-labelledby="h-do"><h2 id="h-do" class="ld-h">%s</h2><ol>%s</ol></section>' % (E(t["do_h"]), do)
+        + how_block(t["how"], fa)
         + '<section class="ld-life" aria-labelledby="h-life"><div class="ld-lhead"><h2 id="h-life">%s</h2><p>%s</p></div>'
           '<ol class="ld-chain">%s</ol>%s<p class="ld-llinks">%s</p></section>' % (E(L["h"]), E(L["sub"]), steps,
           ('<p class="ld-source"><a href="%s">%s</a></p>' % (E(L["source"]["href"]), E(L["source"]["text"]))) if L.get("source") else "", llinks)
@@ -99,6 +110,7 @@ PAGE = """<!DOCTYPE html>
 <link rel="stylesheet" href="/en/_app/ladder.css">
 <link rel="stylesheet" href="/en/_app/landing-home.css">
 <link rel="stylesheet" href="/en/_app/landing-vision.css">
+<link rel="stylesheet" href="/en/_app/how.css">
 %(others)s
 <script>(function(){try{var v=localStorage.getItem('osos.theme');if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v);}catch(e){}})();</script>
 </head>
@@ -131,7 +143,7 @@ def build(root, dist, cfg, block, G):
     app = os.path.join(dist, "en/_app")
     images = os.path.join(app, "img", "landing-vision")
     os.makedirs(images, exist_ok=True)
-    for css in ("landing-home.css", "landing-vision.css"):
+    for css in ("landing-home.css", "landing-vision.css", "how.css"):
         shutil.copy(os.path.join(root, "shell", css), app)
     shutil.copy(os.path.join(root, "shell", "img", "landing-vision", "notebook.webp"), images)
     return made

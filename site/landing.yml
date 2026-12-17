@@ -134,6 +134,17 @@ home:
       link:
         text: See the problems
         href: /en/problems/
+    # `how` (the author, 2026-12-17: "the landing page needs to explain how the system works: the current design, and the nature of
+    # recursive design"): a short block after the four cards. The diagram's words are read from site/how-it-works.yml (`diagram`).
+    how:
+      h: How it works
+      text: 'Every idea and every problem on OSOS shows the same four steps. Each step is kept in Git, the tool open-source software
+        uses to remember every change: who made it, when and why. People decide what is accepted, and what an AI writes is labelled.'
+      links:
+      - text: How OSOS works
+        href: /en/how-it-works/
+      - text: Read the design
+        href: /git/osos/osos/src/branch/main/docs/system/00-overview.md
     life:
       h: One idea, followed through time
       sub: An idea can outlive the person who brought it. This is what OSOS keeps for every idea, shown on a real one from history.
@@ -243,6 +254,15 @@ home:
       link:
         text: مسئله‌ها را ببینید
         href: /fa/problems/
+    how:
+      h: چطور کار می‌کند
+      text: 'هر ایده و هر مسئله در OSOS همان چهار گام را نشان می‌دهد. هر گام در گیت نگه داشته می‌شود، ابزاری که نرم‌افزار متن‌باز با آن
+        هر تغییر را به یاد می‌سپارد: چه کسی، کِی و چرا. آدم‌ها تصمیم می‌گیرند چه چیزی پذیرفته شود، و نوشتهٔ هوش مصنوعی برچسب دارد.'
+      links:
+      - text: OSOS چگونه کار می‌کند
+        href: /fa/how-it-works/
+      - text: طراحی را بخوانید (به انگلیسی)
+        href: /git/osos/osos/src/branch/main/docs/system/00-overview.md
     life:
       h: یک ایده، در طولِ زمان
       sub: یک ایده می‌تواند بیشتر از کسی که آن را آورده عمر کند. OSOS این را برای هر ایده نگه می‌دارد؛ این‌جا روی یک نمونهٔ واقعی از تاریخ.
