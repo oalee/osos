@@ -1,0 +1,178 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:02.050
+What is science?
+
+00:00:02.675 --> 00:00:06.684
+It's a way of asking questions about
+the world, and testing our
+
+00:00:06.684 --> 00:00:08.275
+answers against evidence.
+
+00:00:08.500 --> 00:00:12.350
+We make a prediction. We observe or
+measure what happens.
+
+00:00:12.575 --> 00:00:15.200
+Then we ask, does the evidence fit?
+
+00:00:15.425 --> 00:00:19.675
+And if it doesn't, we change our
+explanation and test it again.
+
+00:00:20.300 --> 00:00:23.700
+Now imagine all you can see is the
+conclusion.
+
+00:00:23.925 --> 00:00:28.719
+The paper costs money to read. The
+data are missing. Nobody explains
+
+00:00:28.719 --> 00:00:30.975
+how the numbers were calculated.
+
+00:00:31.200 --> 00:00:34.275
+How would you know if the conclusion
+holds up?
+
+00:00:34.900 --> 00:00:39.203
+Open science means opening up the
+whole process, from the first
+
+00:00:39.203 --> 00:00:41.525
+question to the latest correction.
+
+00:00:41.750 --> 00:00:46.325
+That's the idea behind our project,
+Open Source Open Science.
+
+00:00:46.550 --> 00:00:48.325
+What would that look like?
+
+00:00:48.950 --> 00:00:51.700
+First, anyone should be able to learn.
+
+00:00:51.925 --> 00:00:56.150
+A paper can be free and still be
+impossible to understand.
+
+00:00:56.375 --> 00:01:00.100
+Imagine starting with a short
+explanation in your language,
+
+00:01:00.325 --> 00:01:04.775
+then following the same idea all the
+way down to the equations.
+
+00:01:05.400 --> 00:01:09.075
+Next, you should be able to see how an
+answer was reached.
+
+00:01:09.300 --> 00:01:12.725
+Take a graph like this one. What went
+into that line?
+
+00:01:12.950 --> 00:01:16.917
+Here are the measurements. Here are
+the steps that turned them into
+
+00:01:16.917 --> 00:01:17.450
+averages.
+
+00:01:17.675 --> 00:01:21.725
+And here's the note explaining why one
+measurement was left out.
+
+00:01:22.350 --> 00:01:24.850
+Now you can check the work yourself.
+
+00:01:25.075 --> 00:01:29.246
+Put that missing value back in. Watch
+what happens to the last
+
+00:01:29.246 --> 00:01:29.650
+point.
+
+00:01:29.875 --> 00:01:32.350
+The line goes down instead of up.
+
+00:01:32.575 --> 00:01:36.788
+That's a question worth asking. Was
+there a good reason to leave
+
+00:01:36.788 --> 00:01:37.775
+that value out?
+
+00:01:38.400 --> 00:01:41.625
+You might spot something the original
+team missed.
+
+00:01:41.850 --> 00:01:46.186
+Someone else might repeat the test
+with new data, or translate the
+
+00:01:46.186 --> 00:01:48.025
+explanation for a classroom.
+
+00:01:48.250 --> 00:01:52.602
+All of that work deserves credit. Who
+checked the numbers? Who made
+
+00:01:52.602 --> 00:01:54.550
+the idea easier to understand?
+
+00:01:55.175 --> 00:01:59.342
+In open source software, people can
+see how the code changed and
+
+00:01:59.342 --> 00:02:01.100
+build on each other's work.
+
+00:02:01.325 --> 00:02:03.775
+We want the same thing for knowledge.
+
+00:02:04.000 --> 00:02:08.900
+Our project uses a tool called Git to
+keep the history of each page.
+
+00:02:09.125 --> 00:02:13.717
+Imagine following an idea through
+years of questions, corrections,
+
+00:02:13.717 --> 00:02:14.900
+and new evidence.
+
+00:02:15.125 --> 00:02:19.531
+Even if the person who started it
+moves on, someone else can pick it
+
+00:02:19.531 --> 00:02:19.725
+up.
+
+00:02:20.350 --> 00:02:24.512
+We're at the beginning. You can
+already read for free and explore
+
+00:02:24.512 --> 00:02:25.600
+earlier versions.
+
+00:02:25.825 --> 00:02:30.851
+Writing is by invitation for now. Most
+pages are drafts written with
+
+00:02:30.851 --> 00:02:34.325
+artificial intelligence, awaiting
+human review.
+
+00:02:34.550 --> 00:02:38.700
+You can start with this very video.
+Open the script below.
+
+00:02:38.925 --> 00:02:42.918
+Which idea would you question, explain
+differently, or carry
+
+00:02:42.918 --> 00:02:43.450
+further?
+

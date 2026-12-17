@@ -3,7 +3,7 @@
 # When none is, the page shows the `coming` line: never an empty player. Nothing here is typed in code.
 video:
   en:
-    stems: [osos-pilot-layman-en, osos-0-idea-en]
+    stems: [osos-pilot-layman-v4-en]
     label: "Watch · {length} · draft, not yet heard by a person"
     aria: "Draft video: the idea of open science and OSOS, {length}, with captions"
     play: "Play the video, {length}, with captions"

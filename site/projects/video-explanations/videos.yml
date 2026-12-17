@@ -21,6 +21,27 @@ say:                                     # the "Suggest a change" door: say/serv
 # {placeholders} are filled at build time from the check file, video/fa-voice.yml and the script: voice, licence, pace, model,
 # gate, length, words, scenes, date. A setting whose placeholder has no value is left out.
 pipelines:
+  vision:
+    runner: video/landing/render.py
+    steps:
+      - id: script
+        who: people
+        tool: {en: "Editable English script · AI draft"}
+        sources: ["{script_path}"]
+      - id: voice
+        tool: {en: "Kokoro af_heart · synthetic narration"}
+        sources: [video/landing/voice.py]
+      - id: pictures
+        tool: {en: "Animated diagrams drawn with Cairo"}
+        sources: [video/landing/render.py]
+      - id: render
+        tool: {en: "FFmpeg · 1280 × 720 · 24 fps · English captions"}
+        sources: [video/landing/render.py]
+      - id: check
+        tool: {en: "Partial automated transcription check only. Human review pending."}
+      - id: published
+        tool: {en: "Landing video selection"}
+        sources: [video/publish.txt]
   p4-osos:
     runner: video/p4-best/run-osos.sh
     steps:
@@ -127,12 +148,19 @@ videos:
     topic: what-is-osos
     level: layman
     pipeline: p4-osos
+    pipeline_by_language: {en: vision}
     scripts: {en: osos-pilot-layman-en, fa: osos-pilot-layman-fa}
-    stems: {en: osos-pilot-layman-en, fa: osos-pilot-layman-fa}
+    stems: {en: osos-pilot-layman-v4-en, fa: osos-pilot-layman-fa}
     explains:
-      en: "What science is for, what is closed today, the five things people mean by open science, the word that ties them together, and what OSOS is."
+      en: "What makes an idea testable, how to check a graph, and why OSOS aims to make science accessible, transparent, verifiable and collaborative."
       fa: "علم برای چیست، امروز چه چیزی بسته است، پنج معنای علم باز، کلمه‌ای که آن‌ها را به هم وصل می‌کند، و OSOS چیست."
     versions:
+      - n: 4
+        languages: [en]
+        state: current
+        date: 2026-12-17
+        commit: a5e98d6
+        what: {en: "What is science? Nine animated scenes connect testable ideas and evidence to the OSOS vision. An illustrative graph lets viewers check an omitted measurement."}
       - n: 3
         state: current
         date: 2026-12-12

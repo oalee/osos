@@ -53,7 +53,7 @@ def page(cfg, lang, vid, stem, G):
     llinks = "".join('<a href="%s">%s</a>' % (E(l["href"]), E(l["text"])) for l in L["links"])
     more = "".join('<li><a href="%s">%s</a></li>' % (E(l["href"]), E(l["text"])) for l in t["more"]["links"])
     vlabel, h1, parts = vision(G, t, lang)
-    script = '<p class="ld-script"><a href="/%s/video/%s/">%s</a></p>' % (lang, E(re.sub(r"-%s$" % lang, "", stem)), E(t["script_link"])) if stem and t.get("script_link") else ""
+    script = '<p class="ld-script"><a href="/%s/video/%s/">%s</a></p>' % (lang, E(re.sub(r"(?:-v[0-9]+)?-%s$" % lang, "", stem)), E(t["script_link"])) if stem and t.get("script_link") else ""
     body = (
         '<section class="ld-hero ld-hasvideo"><div class="ld-htext"><p class="ld-kicker">%s</p>'
           '<p class="ld-vlabel">%s</p><h1>%s</h1>%s<p class="ld-lead">%s</p></div>%s</section>' % (

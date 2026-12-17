@@ -507,6 +507,12 @@ class Site:
 
     def page(self, v, lang, scripts):
         W = lambda k, **kw: self.w(lang, k, **kw)
+        # A new language edition need not replace every translation.
+        versions = [dict(row) for row in v["versions"] if lang in row.get("languages", [lang])]
+        for row in versions[1:]:
+            if row["state"] == "current":
+                row["state"] = "replaced"
+        v = dict(v, versions=versions, pipeline=v.get("pipeline_by_language", {}).get(lang, v["pipeline"]))
         sc = scripts[lang]
         f = self.facts(v, lang, sc)
         outdir = os.path.join(self.out, lang, "video", v["id"])

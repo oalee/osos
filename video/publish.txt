@@ -10,3 +10,5 @@ propaganda-origins-en-preview
 propaganda-a-unconscious-en-preview
 propaganda-b-bernays-en-preview
 propaganda-c-techniques-en-preview
+# English vision film, version 4, AI draft awaiting human review
+osos-pilot-layman-v4-en
