@@ -22,25 +22,25 @@ total:
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 827.76
-  ai_covered_eur: 762.56
+  ai_covered_usd: 827.98
+  ai_covered_eur: 762.76
   money_spent_eur_excl_server: 600.96
-  tokens: 1981082471
-  requests: 14853
+  tokens: 1981832214
+  requests: 14857
   server_eur: null
 reconciliation:
   ai_usage_yml:
-    requests: 14853
-    tokens: 1981082472
-    cost_usd: 827.76
+    requests: 14857
+    tokens: 1981832215
+    cost_usd: 827.97
     api_usd: 0
-    covered_usd: 827.76
+    covered_usd: 827.97
   tasks_yml:
-    requests: 14853
-    tokens: 1981082471
-    cost_usd: 827.76
+    requests: 14857
+    tokens: 1981832214
+    cost_usd: 827.98
     api_usd: 0.0
-    covered_usd: 827.76
+    covered_usd: 827.98
   match: true
   note: ai-usage.yml is written by `tokens`; a difference means the transcripts grew between the two runs. Run `tokens` then `tasks` together.
   author_minutes_total: 856.0
@@ -276,13 +276,13 @@ projects:
 - tickets: 76
   author_minutes: 778.9
   author_eur: 419.51
-  tokens_total: 1857692738
-  requests: 14092.0
+  tokens_total: 1858442481
+  requests: 14096.0
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 788.86
-  ai_covered_eur: 726.73
+  ai_covered_usd: 789.08
+  ai_covered_eur: 726.93
   server_eur: null
   total_eur_excl_server: 559.51
   paid_by:
@@ -397,19 +397,19 @@ tasks:
   author_minutes: 416.3
   author_eur: 224.18
   tokens:
-    input: 3720
+    input: 3728
     cache_write_5m: 0
-    cache_write_1h: 2692003
-    cache_read: 258378039
-    output: 794241
-  tokens_total: 261868003
-  requests: 1467.0
+    cache_write_1h: 2696154
+    cache_read: 259121760
+    output: 796104
+  tokens_total: 262617746
+  requests: 1471.0
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 89.1113
-  ai_covered_eur: 82.0924
+  ai_covered_usd: 89.3306
+  ai_covered_eur: 82.2944
   list_usd_direct: 0.0
-  list_usd_coordinator_estimate: 89.1113
+  list_usd_coordinator_estimate: 89.3306
   server_eur: null
   agents: 0
   models:
