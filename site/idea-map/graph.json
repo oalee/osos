@@ -2132,6 +2132,102 @@
    "url": "https://ososcience.duckdns.org/en/records/osos/I-064/"
   },
   {
+   "id": "osos/I-065",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Open science as civic technology",
+   "anchor": "i-065",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-065/"
+  },
+  {
+   "id": "osos/I-066",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "An idea outlives the person who brought it",
+   "anchor": "i-066",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-066/"
+  },
+  {
+   "id": "osos/I-067",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Each paper is a workspace: text, issues, questions, ideas, results, experiments, discussions",
+   "anchor": "i-067",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-067/"
+  },
+  {
+   "id": "osos/I-068",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Read first, edit on click: a paper's publication view, its wiki page and its project",
+   "anchor": "i-068",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-068/"
+  },
+  {
+   "id": "osos/I-069",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "A fork and a change request that asks for your claims",
+   "anchor": "i-069",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-069/"
+  },
+  {
+   "id": "osos/I-070",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Accommodate every kind of user, but start with what is manageable",
+   "anchor": "i-070",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-070/"
+  },
+  {
+   "id": "osos/I-071",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "What open science means, and how digital tools can do it",
+   "anchor": "i-071",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-071/"
+  },
+  {
+   "id": "osos/I-072",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Recursive design: the platform's own design is open and improved together",
+   "anchor": "i-072",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-072/"
+  },
+  {
    "id": "topic/science",
    "type": "topic",
    "kind": "topic",
@@ -10069,6 +10165,54 @@
    "by": "ai"
   },
   {
+   "from": "osos/I-065",
+   "type": "serves",
+   "to": "goal/accessible-knowledge",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-066",
+   "type": "serves",
+   "to": "goal/accessible-knowledge",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-067",
+   "type": "serves",
+   "to": "goal/accessible-knowledge",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-068",
+   "type": "serves",
+   "to": "goal/accessible-knowledge",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-069",
+   "type": "serves",
+   "to": "goal/accessible-knowledge",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-070",
+   "type": "serves",
+   "to": "goal/accessible-knowledge",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-071",
+   "type": "serves",
+   "to": "goal/accessible-knowledge",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-072",
+   "type": "serves",
+   "to": "goal/accessible-knowledge",
+   "by": "ai"
+  },
+  {
    "from": "topic/philosophy",
    "type": "broader",
    "to": "topic/humanities"
@@ -12477,7 +12621,7 @@
     "osos/I-010",
     "osos/I-017"
    ],
-   "total": 129
+   "total": 137
   },
   {
    "key": "questions",
@@ -12567,7 +12711,7 @@
     "osos/I-019",
     "osos/I-022"
    ],
-   "total": 114
+   "total": 122
   },
   {
    "key": "decisions",
@@ -12645,7 +12789,7 @@
     "osos/I-045",
     "osos/I-049"
    ],
-   "total": 145
+   "total": 153
   },
   {
    "key": "project-wlf-propaganda",

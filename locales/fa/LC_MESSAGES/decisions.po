@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-17 14:38+0000\n"
+"POT-Creation-Date: 2026-12-17 21:47+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12531,6 +12531,315 @@ msgid ""
 "final printed version. It removes no fee for the writer and does not pay for"
 " the work of publishing. It does nothing for a researcher whom a journal "
 "turns away because of sanctions."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-010 · Idea · proposed (2026-12-09)"
+msgid "I-065 · Idea · proposed (2026-12-17)"
+msgstr "I-010 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Open science as civic technology**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-065` · audience: general · OSOS is civic technology, and open "
+"science can be viewed as civic technology too. That opens room to innovate "
+"both in how open science is understood and in how it is built."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"The platform is civic technology, and open science "
+"can be viewed that way as well, and we can innovate in how we view it and "
+"how we implement it.\" (The author, 2026-12-17, put into plain English; "
+"recorded from the author's messages by AI.)"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid "2026-12-09T17:07:10 raised by the author"
+msgid "2026-12-17 raised by AI, not checked by a person"
+msgstr "2026-12-09T17:07:10 توسط نویسنده مطرح شد"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-010 · Idea · proposed (2026-12-09)"
+msgid "I-066 · Idea · proposed (2026-12-17)"
+msgstr "I-010 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**An idea outlives the person who brought it**\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "`osos/I-011` · audience: general · Money is held by an outside organisation,"
+#| " and everyone can read the ledger."
+msgid ""
+"`osos/I-066` · audience: general · An idea is kept with its evidence and "
+"open questions, so someone can carry it on, even a hundred years later."
+msgstr ""
+"`osos/I-011` · مخاطب: عمومی · پول نزد یک سازمان بیرونی نگه داشته می‌شود و "
+"همه می‌توانند دفتر کل را بخوانند."
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"We make it with a person behind it, but it is more "
+"than that: someone can bring the idea, and even a hundred years later "
+"someone else can work on it.\" (The author, 2026-12-17, put into plain "
+"English; recorded from the author's messages by AI.)"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-010 · Idea · proposed (2026-12-09)"
+msgid "I-067 · Idea · proposed (2026-12-17)"
+msgstr "I-010 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Each paper is a workspace: text, issues, questions, ideas, results, "
+"experiments, discussions**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-067` · audience: general · Each paper has its text, issues, "
+"questions, ideas, results, experiments and discussions, on Git, built for "
+"researchers."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"A collaborative writing platform that is connected "
+"to Git under the hood. I can see a GitHub-like experience, but only for "
+"editor changes, and designed for researchers instead of developers. Each "
+"paper has its main text as the main branch, issues, questions, ideas, "
+"results, experiments and discussions, and other people can make a bug "
+"report, an issue finding.\" (The author, 2026-12-17, put into plain English;"
+" recorded from the author's messages by AI.)"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-010 · Idea · proposed (2026-12-09)"
+msgid "I-068 · Idea · proposed (2026-12-17)"
+msgstr "I-010 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Read first, edit on click: a paper's publication view, its wiki page and "
+"its project**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-068` · audience: general · A paper opens as a reading view first, in"
+" proper publication format (a PDF-like view); Edit opens the editor. Each "
+"paper also has a Wikipedia-like page, plain and technical, and a project "
+"that corresponds to it."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"For them it is easy to open the paper as a view "
+"first, and clicking edit goes to the editor. Imagine a PDF view of the paper"
+" in proper publication format for researchers, a Wikipedia-like page for it "
+"too, plain and more technical, and a project corresponding to it.\" (The "
+"author, 2026-12-17, put into plain English; recorded from the author's "
+"messages by AI.)"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-010 · Idea · proposed (2026-12-09)"
+msgid "I-069 · Idea · proposed (2026-12-17)"
+msgstr "I-010 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**A fork and a change request that asks for your claims**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-069` · audience: general · Anyone can make their own copy of a paper"
+" with an easy flow, change it, and submit a request. The request asks for "
+"the claims the change makes, like a pull request whose description is a set "
+"of claims, and it should be easy to do."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"Make a fork easy with good UX: you change, then "
+"submit a request, and it asks for your claims, basically a pull request "
+"where the description is your claims, and it is easy to do.\" (The author, "
+"2026-12-17, put into plain English; recorded from the author's messages by "
+"AI.)"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-010 · Idea · proposed (2026-12-09)"
+msgid "I-070 · Idea · proposed (2026-12-17)"
+msgstr "I-010 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Accommodate every kind of user, but start with what is manageable**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-070` · audience: general · The platform wants to serve everyone, "
+"every kind of user and way of working, which is a lot. In practice it starts"
+" with what is manageable: an Overleaf-like editor, a paper view, and a text "
+"view with comments."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"The platform is very big because it wants to "
+"accommodate everyone, every UX and user type, which is a lot; practically we"
+" start with what is manageable: Overleaf-like, a paper view, a text view "
+"with comments.\" (The author, 2026-12-17, put into plain English; recorded "
+"from the author's messages by AI.)"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-010 · Idea · proposed (2026-12-09)"
+msgid "I-071 · Idea · proposed (2026-12-17)"
+msgstr "I-010 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**What open science means, and how digital tools can do it**\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "`osos/Q-004` · audience: general · What contribution turns a reviewer into a"
+#| " co-author?"
+msgid ""
+"`osos/I-071` · audience: general · What open science means, and how digital "
+"tools can do it"
+msgstr ""
+"`osos/Q-004` · مخاطب: عمومی · چه مشارکتی یک بازبین را همنویسنده می‌کند؟"
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"What is open science? Science that is open. It is "
+"not closed science that only a few can access or that sits behind a paywall."
+" It can also be called open if everyone can understand it (the democratic "
+"school), if it is collaborative and done in the open, and if everything is "
+"transparent: its history, its changes, its arguments. With digital "
+"infrastructure we can tackle these things and innovate, combining open-"
+"source methods with science, such as open-sourcing a paper so it can be "
+"updated when mistakes are found.\" (The author, 2026-12-17, put into plain "
+"English; recorded from the author's messages by AI.)"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-010 · Idea · proposed (2026-12-09)"
+msgid "I-072 · Idea · proposed (2026-12-17)"
+msgstr "I-010 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Recursive design: the platform's own design is open and improved "
+"together**\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "`osos/Q-012` · audience: general · Who decides how the platform is run, once"
+#| " people other than the author take part?"
+msgid ""
+"`osos/I-072` · audience: general · Recursive design: the platform's own "
+"design is open and improved together"
+msgstr ""
+"`osos/Q-012` · مخاطب: عمومی · وقتی افرادی جز نویسنده مشارکت کنند، چه کسی "
+"تصمیم می‌گیرد بستر چگونه اداره شود؟"
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** The author: \"Practically we can do some of this, but we can "
+"collaborate to work towards the vision. The platform itself is open, so we "
+"can make it better together. The landing page needs to explain how the "
+"system works: the current design, and the nature of recursive design, that "
+"we can make it better together; the design of the system is open too.\" (The"
+" author, 2026-12-17, put into plain English; recorded from the author's "
+"messages by AI.)"
 msgstr ""
 
 #. type: Plain text

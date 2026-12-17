@@ -15,15 +15,15 @@ stages:
 - decided
 - recorded
 coverage:
-  ideas: 66
-  steps: 257
+  ideas: 74
+  steps: 293
   in_log: 31
   quote_exact: 6
   quote_edited: 26
-  quote_not_in_log: 11
+  quote_not_in_log: 19
   private_pending: 21
   challenged: 5
-  with_commits: 51
+  with_commits: 59
   comments: 0
   no_author_words: 24
 discussions:
@@ -4250,6 +4250,574 @@ discussions:
       kind: git
       why: names the record
     text: Ideas I-060 to I-064 for the two problems that had none; nine people of science (Africa south of the Sahara, 19th to 21st centuries)
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-065
+  title: Open science as civic technology
+  kind: idea
+  state: proposed
+  story:
+    said: The author, 2026-12-17.
+    challenged: Nothing on record yet.
+    changed: '2026-12-17: raised by AI, not checked by a person.'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 1
+    recorded: 2
+  pending: 0
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-17'
+    by: author
+    quote: The platform is civic technology, and open science can be viewed that way as well, and we can innovate in how we view it and how we implement it.
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-065
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-17'
+    text: raised by AI, not checked by a person
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-065
+    stage: decided
+    consent: public
+    turning: true
+  - n: 3
+    type: commit
+    at: '2026-12-17'
+    commit: f650eee
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Ideas I-065 to I-070 (the author''s ideas of 2026-12-17): the author''s words as the Idea line, the summary as the sentence. AI draft, not reviewed by a person.'
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 4
+    type: commit
+    at: '2026-12-17'
+    commit: e31c798
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Create idea osos/I-065: Open science as civic technology'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-066
+  title: An idea outlives the person who brought it
+  kind: idea
+  state: proposed
+  story:
+    said: The author, 2026-12-17.
+    challenged: Nothing on record yet.
+    changed: '2026-12-17: raised by AI, not checked by a person.'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 1
+    recorded: 3
+  pending: 0
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-17'
+    by: author
+    quote: 'We make it with a person behind it, but it is more than that: someone can bring the idea, and even a hundred years later someone else can work on it.'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-066
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-17'
+    text: raised by AI, not checked by a person
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-066
+    stage: decided
+    consent: public
+    turning: true
+  - n: 3
+    type: commit
+    at: '2026-12-17'
+    commit: a8d301a
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Ideas I-066 and I-067: sentences shortened to the 140-character limit the build checks. AI draft, not reviewed by a person.'
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 4
+    type: commit
+    at: '2026-12-17'
+    commit: f650eee
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Ideas I-065 to I-070 (the author''s ideas of 2026-12-17): the author''s words as the Idea line, the summary as the sentence. AI draft, not reviewed by a person.'
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-17'
+    commit: f92558d
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Create idea osos/I-066: An idea outlives the person who brought it'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-067
+  title: 'Each paper is a workspace: text, issues, questions, ideas, results, experiments, discussions'
+  kind: idea
+  state: proposed
+  story:
+    said: The author, 2026-12-17.
+    challenged: Nothing on record yet.
+    changed: '2026-12-17: raised by AI, not checked by a person.'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 1
+    recorded: 3
+  pending: 0
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-17'
+    by: author
+    quote: A collaborative writing platform that is connected to Git under the hood. I can see a GitHub-like experience, but only for editor changes, and designed for researchers instead of developers.
+      Each paper has its main text as the main branch, issues, questions, ideas, results, experiments and discussions, and other people can make a bug report, an issue finding.
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-067
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-17'
+    text: raised by AI, not checked by a person
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-067
+    stage: decided
+    consent: public
+    turning: true
+  - n: 3
+    type: commit
+    at: '2026-12-17'
+    commit: a8d301a
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Ideas I-066 and I-067: sentences shortened to the 140-character limit the build checks. AI draft, not reviewed by a person.'
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 4
+    type: commit
+    at: '2026-12-17'
+    commit: f650eee
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Ideas I-065 to I-070 (the author''s ideas of 2026-12-17): the author''s words as the Idea line, the summary as the sentence. AI draft, not reviewed by a person.'
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-17'
+    commit: 576feb7
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Create idea osos/I-067: Each paper is a workspace: text, issues, questions, ideas, results, experiments, discussions'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-068
+  title: 'Read first, edit on click: a paper''s publication view, its wiki page and its project'
+  kind: idea
+  state: proposed
+  story:
+    said: The author, 2026-12-17.
+    challenged: Nothing on record yet.
+    changed: '2026-12-17: raised by AI, not checked by a person.'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 1
+    recorded: 2
+  pending: 0
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-17'
+    by: author
+    quote: For them it is easy to open the paper as a view first, and clicking edit goes to the editor. Imagine a PDF view of the paper in proper publication format for researchers, a Wikipedia-like page
+      for it too, plain and more technical, and a project corresponding to it.
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-068
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-17'
+    text: raised by AI, not checked by a person
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-068
+    stage: decided
+    consent: public
+    turning: true
+  - n: 3
+    type: commit
+    at: '2026-12-17'
+    commit: f650eee
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Ideas I-065 to I-070 (the author''s ideas of 2026-12-17): the author''s words as the Idea line, the summary as the sentence. AI draft, not reviewed by a person.'
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 4
+    type: commit
+    at: '2026-12-17'
+    commit: ef2d749
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Create idea osos/I-068: Read first, edit on click: a paper''s publication view, its wiki page and its project'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-069
+  title: A fork and a change request that asks for your claims
+  kind: idea
+  state: proposed
+  story:
+    said: The author, 2026-12-17.
+    challenged: Nothing on record yet.
+    changed: '2026-12-17: raised by AI, not checked by a person.'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 1
+    recorded: 2
+  pending: 0
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-17'
+    by: author
+    quote: 'Make a fork easy with good UX: you change, then submit a request, and it asks for your claims, basically a pull request where the description is your claims, and it is easy to do.'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-069
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-17'
+    text: raised by AI, not checked by a person
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-069
+    stage: decided
+    consent: public
+    turning: true
+  - n: 3
+    type: commit
+    at: '2026-12-17'
+    commit: f650eee
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Ideas I-065 to I-070 (the author''s ideas of 2026-12-17): the author''s words as the Idea line, the summary as the sentence. AI draft, not reviewed by a person.'
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 4
+    type: commit
+    at: '2026-12-17'
+    commit: ab9843e
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Create idea osos/I-069: A fork and a change request that asks for your claims'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-070
+  title: Accommodate every kind of user, but start with what is manageable
+  kind: idea
+  state: proposed
+  story:
+    said: The author, 2026-12-17.
+    challenged: Nothing on record yet.
+    changed: '2026-12-17: raised by AI, not checked by a person.'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 1
+    recorded: 2
+  pending: 0
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-17'
+    by: author
+    quote: 'The platform is very big because it wants to accommodate everyone, every UX and user type, which is a lot; practically we start with what is manageable: Overleaf-like, a paper view, a text view
+      with comments.'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-070
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-17'
+    text: raised by AI, not checked by a person
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-070
+    stage: decided
+    consent: public
+    turning: true
+  - n: 3
+    type: commit
+    at: '2026-12-17'
+    commit: f650eee
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Ideas I-065 to I-070 (the author''s ideas of 2026-12-17): the author''s words as the Idea line, the summary as the sentence. AI draft, not reviewed by a person.'
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 4
+    type: commit
+    at: '2026-12-17'
+    commit: 09e0668
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Create idea osos/I-070: Accommodate every kind of user, but start with what is manageable'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-071
+  title: What open science means, and how digital tools can do it
+  kind: idea
+  state: proposed
+  story:
+    said: The author, 2026-12-17.
+    challenged: Nothing on record yet.
+    changed: '2026-12-17: raised by AI, not checked by a person.'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 1
+    recorded: 3
+  pending: 0
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-17'
+    by: author
+    quote: 'What is open science? Science that is open. It is not closed science that only a few can access or that sits behind a paywall. It can also be called open if everyone can understand it (the democratic
+      school), if it is collaborative and done in the open, and if everything is transparent: its history, its changes, its arguments. With digital infrastructure we can tackle these things and innovate,
+      combining open-source methods with science, such as open-sourcing a paper so it can be updated when mistakes are found.'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-071
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-17'
+    text: raised by AI, not checked by a person
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-071
+    stage: decided
+    consent: public
+    turning: true
+  - n: 3
+    type: commit
+    at: '2026-12-17'
+    commit: afde802
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Paper revision 2: the working definition of open science starts from the author''s own (I-071), related to the five schools and UNESCO; recursive design (I-072) as an explicit element of the
+      implementation; the assumption about the redacted name removed and left as a question. AI draft, not reviewed by a person.'
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 4
+    type: commit
+    at: '2026-12-17'
+    commit: ae2a1e1
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea I-071: the author''s words as the Idea line. AI draft, not reviewed by a person.'
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-17'
+    commit: 1a5dfcc
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Create idea osos/I-071: What open science means, and how digital tools can do it'
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-072
+  title: 'Recursive design: the platform''s own design is open and improved together'
+  kind: idea
+  state: proposed
+  story:
+    said: The author, 2026-12-17.
+    challenged: Nothing on record yet.
+    changed: '2026-12-17: raised by AI, not checked by a person.'
+    state: generated
+  stages:
+    said: 1
+    challenged: 0
+    decided: 1
+    recorded: 3
+  pending: 0
+  steps:
+  - n: 1
+    type: quote
+    at: '2026-12-17'
+    by: author
+    quote: 'Practically we can do some of this, but we can collaborate to work towards the vision. The platform itself is open, so we can make it better together. The landing page needs to explain how the
+      system works: the current design, and the nature of recursive design, that we can make it better together; the design of the system is open too.'
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-072
+    quote_matches_log: not in log
+    stage: said
+    consent: public
+    turning: true
+  - n: 2
+    type: change
+    at: '2026-12-17'
+    text: raised by AI, not checked by a person
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-072
+    stage: decided
+    consent: public
+    turning: true
+  - n: 3
+    type: commit
+    at: '2026-12-17'
+    commit: afde802
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Paper revision 2: the working definition of open science starts from the author''s own (I-071), related to the five schools and UNESCO; recursive design (I-072) as an explicit element of the
+      implementation; the assumption about the redacted name removed and left as a question. AI draft, not reviewed by a person.'
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 4
+    type: commit
+    at: '2026-12-17'
+    commit: c45831e
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Idea I-072: the author''s words as the Idea line. AI draft, not reviewed by a person.'
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 5
+    type: commit
+    at: '2026-12-17'
+    commit: a517afd
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: 'Create idea osos/I-072: Recursive design: the platform''s own design is open and improved together'
     stage: recorded
     consent: public
     turning: false
