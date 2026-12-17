@@ -15,7 +15,7 @@ Translations are gettext PO files stored in Git, one per page and language, in `
 
 ## Farsi (fa)
 
-Whole language: 4571 sentences translated (4466 of them AI drafts not yet reviewed by a person, 105 reviewed), 231 fuzzy, 2113 untranslated.
+Whole language: 4569 sentences translated (4464 of them AI drafts not yet reviewed by a person, 105 reviewed), 232 fuzzy, 2119 untranslated.
 
 | Page | Translated / fuzzy / untranslated | AI draft | Reviewed |
 | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ Whole language: 4571 sentences translated (4466 of them AI drafts not yet review
 | [projects/wlf-propaganda/wlf-paper-1-introduction.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-paper-1-introduction.po) | 33 / 0 / 0 | 33 | 0 |
 | [projects/wlf-propaganda/wlf-paper-7-discussion.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-paper-7-discussion.po) | 15 / 0 / 0 | 15 | 0 |
 | [projects/wlf-propaganda/wlf-method.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-method.po) | 33 / 1 / 16 | 33 | 0 |
-| [projects/wlf-propaganda/wlf-data.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-data.po) | 15 / 1 / 0 | 15 | 0 |
+| [projects/wlf-propaganda/wlf-data.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-data.po) | 13 / 2 / 6 | 13 | 0 |
 | [projects/wlf-propaganda/wlf-process-log.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-process-log.po) | 16 / 0 / 2 | 16 | 0 |
 | [projects/video-explanations/video-explanations.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/video-explanations/video-explanations.po) | 19 / 3 / 13 | 19 | 0 |
 | [projects/video-explanations/video-explanations-explanation.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/video-explanations/video-explanations-explanation.po) | 44 / 0 / 0 | 44 | 0 |

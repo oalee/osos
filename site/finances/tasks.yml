@@ -22,25 +22,25 @@ total:
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 790.53
-  ai_covered_eur: 728.26
+  ai_covered_usd: 794.76
+  ai_covered_eur: 732.16
   money_spent_eur_excl_server: 587.17
-  tokens: 1893218949
-  requests: 14201
+  tokens: 1919287433
+  requests: 14316
   server_eur: null
 reconciliation:
   ai_usage_yml:
-    requests: 14201
-    tokens: 1893218950
-    cost_usd: 790.53
+    requests: 14315
+    tokens: 1919222790
+    cost_usd: 794.74
     api_usd: 0
-    covered_usd: 790.53
+    covered_usd: 794.74
   tasks_yml:
-    requests: 14201
-    tokens: 1893218949
-    cost_usd: 790.53
+    requests: 14316
+    tokens: 1919287433
+    cost_usd: 794.76
     api_usd: 0.0
-    covered_usd: 790.53
+    covered_usd: 794.76
   match: true
   note: ai-usage.yml is written by `tokens`; a difference means the transcripts grew between the two runs. Run `tokens` then `tasks` together.
   author_minutes_total: 830.4
@@ -188,6 +188,7 @@ reconciliation:
   - Fix editor per Fable review V5
   - Fix end-of-night blockers 1 and 2
   - Fix problems page per Fable review
+  - Fix promote test and protect marks
   - Group projects page into five groups
   - 'Haiku: versions bar, Explorer K4, Farsi H5'
   - History and Education fixes
@@ -264,13 +265,13 @@ projects:
 - tickets: 76
   author_minutes: 753.3
   author_eur: 405.74
-  tokens_total: 1769829216
-  requests: 13440.0
+  tokens_total: 1795897700
+  requests: 13555.0
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 751.64
-  ai_covered_eur: 692.44
+  ai_covered_usd: 755.87
+  ai_covered_eur: 696.34
   server_eur: null
   total_eur_excl_server: 545.74
   paid_by:
@@ -385,19 +386,19 @@ tasks:
   author_minutes: 390.7
   author_eur: 210.41
   tokens:
-    input: 3458
+    input: 3472
     cache_write_5m: 0
-    cache_write_1h: 2390098
-    cache_read: 243184711
-    output: 740251
-  tokens_total: 246318518
-  requests: 1362.0
+    cache_write_1h: 2396312
+    cache_read: 244807433
+    output: 742761
+  tokens_total: 247949978
+  requests: 1367.0
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 82.5766
-  ai_covered_eur: 76.0724
+  ai_covered_usd: 83.0011
+  ai_covered_eur: 76.4635
   list_usd_direct: 0.0
-  list_usd_coordinator_estimate: 82.5766
+  list_usd_coordinator_estimate: 83.0011
   server_eur: null
   agents: 0
   models:
@@ -2838,21 +2839,21 @@ tasks:
   author_minutes: 0.0
   author_eur: 0.0
   tokens:
-    input: 17618
-    cache_write_5m: 30263876
+    input: 17838
+    cache_write_5m: 30449885
     cache_write_1h: 0
-    cache_read: 938136837
-    output: 8843515
-  tokens_total: 977261846
-  requests: 8528
+    cache_read: 962295075
+    output: 8936072
+  tokens_total: 1001698870
+  requests: 8638
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 488.4832
-  ai_covered_eur: 450.0076
-  list_usd_direct: 488.4832
+  ai_covered_usd: 492.2901
+  ai_covered_eur: 453.5146
+  list_usd_direct: 492.2901
   list_usd_coordinator_estimate: 0.0
   server_eur: null
-  agents: 213
+  agents: 214
   models:
   - claude-fable-5-2
   - claude-haiku-5-5
