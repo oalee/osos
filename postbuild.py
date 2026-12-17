@@ -129,7 +129,7 @@ def main(dist):
             open(os.path.join(p, "index.html"), "w", encoding="utf-8").write(redirect_page("/%s/%s/" % (lang, new)))
     for slug, target in FA_PROJECT_REDIRECTS.items():
         p = os.path.join(dist, "fa", "projects", slug)
-        if os.path.isdir(os.path.join(dist, "en", "projects", slug)) and not os.path.isfile(os.path.join(p, "index.html")) and os.path.isfile(os.path.join(dist, target.strip("/"), "index.html")):
+        if not os.path.isfile(os.path.join(p, "index.html")):   # the project pages are written by later build hooks, so their existence is not checked here
             os.makedirs(p, exist_ok=True)
             open(os.path.join(p, "index.html"), "w", encoding="utf-8").write(redirect_page(target))
 
