@@ -18,6 +18,10 @@ LOCK="${OSOS_BUILD_LOCK:-$B/build.lock}"
 if [ -z "$OSOS_LOCKED" ]; then mkdir -p "$B"; OSOS_LOCKED=1 exec flock -o "$LOCK" "$0" "$@"; fi   # same lock as build-sites.sh
 
 [ -f "$STAGE/.build-ok" ] && [ -f "$STAGE/html/en/index.html" ] || { echo "promote: no finished staging build (run ./build-sites.sh; a failed build leaves no marker)" >&2; exit 1; }
+# publish.sh passes OSOS_RUN_ID to the build and OSOS_EXPECT_RUN here: only the build of the same run may go live
+if [ -n "$OSOS_EXPECT_RUN" ]; then
+  [ -f "$STAGE/.build-run" ] && [ "$(cat "$STAGE/.build-run")" = "$OSOS_EXPECT_RUN" ] || { echo "promote: staging was not built by this run (marker .build-run differs); refusing" >&2; exit 1; }
+fi
 NAME="$(date +%Y%m%d-%H%M%S)"; REL="$B/releases/$NAME"
 mkdir -p "$B/releases" "$STAGE/variants"
 echo "promote: copying staging ($(cat "$STAGE/.build-ok")) to releases/$NAME"

@@ -50,7 +50,7 @@ if [ -n "$ONLY" ]; then
   # fast path: needs a complete base build in staging
   [ -f "$STAGE/.base-ok" ] && [ -f "$DIST/en/about-osos/index.html" ] && [ -f "$DIST/en/_app/content.json" ] && [ -f "$DIST/explore/index.html" ] && [ -d "$DIST/_reader" ] || {
     echo "build-sites --only shell: $STAGE has no complete base build (.base-ok); run ./build-sites.sh once without --only." >&2; exit 1; }
-  rm -f "$STAGE/.build-ok"      # until this run has finished, staging must not be promoted
+  rm -f "$STAGE/.build-ok" "$STAGE/.build-run"      # until this run has finished, staging must not be promoted
   rsync -a --delete --exclude _build /home/al/claude/osos-projects/wlf-propaganda/paper/ "$ROOT/site/projects/wlf-propaganda/"   # case.yml etc. (step 1)
   rsync -a --delete /home/al/claude/osos-projects/wlf-propaganda/study/ "$ROOT/site/projects/wlf-propaganda/study/"   # the study data the project page draws (P5)
 else
@@ -137,7 +137,7 @@ cp -r "$ROOT/learn/." "$DIST/learn/"
 fi   # end of the base build (skipped by --only shell)
 
 # 5b. UX variants for side-by-side comparison (/variants/a|b|c/ and /variants/history/...)
-"$ROOT/variants/build.sh" "$VARIANTS" || echo "variants build failed (non-fatal)"
+"$ROOT/variants/build.sh" "$VARIANTS"   # fatal (set -e): a failed shell-data check must not ship its content.json (BUGHUNT-01 item 9)
 
 # 5c. explainer videos (rendered locally by video/*/run.sh; media is git-ignored) served at /variants/video/
 # only the stems listed in video/publish.txt are copied (an allow-list: Farsi samples and drafts stay off the live site)
@@ -188,6 +188,8 @@ if [ -n "$HOOK_FAILS" ]; then
   exit 1
 fi
 date -u +%Y-%m-%dT%H:%M:%SZ > "$STAGE/.build-ok"   # tools/promote_staging.sh refuses a staging without this marker
+# the run this build belongs to (set by publish.sh): promote refuses a staging that another run built (BUGHUNT-01 item 5)
+if [ -n "$OSOS_RUN_ID" ]; then printf '%s\n' "$OSOS_RUN_ID" > "$STAGE/.build-run"; else rm -f "$STAGE/.build-run"; fi
 if [ -z "$ONLY" ]; then
   date -u +%Y-%m-%dT%H:%M:%SZ > "$STAGE/.base-ok"  # a complete base build: --only shell may reuse it
   # swap: staging.new and staging change places in one atomic exchange (renameat2 RENAME_EXCHANGE); the old build is deleted afterwards
