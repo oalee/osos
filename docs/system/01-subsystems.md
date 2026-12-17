@@ -3,6 +3,11 @@
 By claude-fable-5-2 (AI), system designer, 2026-12-17. **AI draft, not reviewed by a person.**
 Level 1 of four (SYSDESIGN-01). Read `docs/system/00-overview.md` first. This file builds nothing.
 
+Level 0 says why: how science works in the world today, how it can be different, and that OSOS implements parts of that
+together while staying open to the same process itself. This file is the inventory of the means: each subsystem, what it
+owns and what is really there. The platform is one of the projects, so every subsystem below is also something a reader
+should be able to review, raise an issue on and propose a change to.
+
 **State words.** *Built*: live and used. *Partial*: some of it is live. *Designed*: a document exists, no code.
 *Not started*: neither. Evidence is a file, a command or an address that can be checked.
 **Owner** means who writes the level 2 design and builds it; the other one reviews. Today Codex owns the paper reading
