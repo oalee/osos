@@ -128,23 +128,26 @@ function textForSave() {
   if (t2 !== t) { source.silent = true; source.replace(t2, source.view.state.selection.main.head); source.silent = false; }
   return t2;
 }
+/** Saves the open document. Resolves to true when everything is acknowledged by the server (or nothing needed saving), false when it failed or is waiting. */
 async function autosave(opts = {}) {
-  if (!S.id) return;
+  if (!S.id) return true;
   if (S.live) {
     if (opts.named) {
       await liveFlush();
       try { const r = await api('api/save', { id: S.id, text: S.live.ytext.toString(), base_version: null, base: null, named: true, message: opts.message, force: true }); if (r.commit) toast('Version saved: ' + r.commit.subject.replace(/^Version: /, ''), 'ok'); } catch (e) { toast(e.message, 'err'); }
     }
-    return;
+    return true;
   }
   if (S.saving) { S.again = true; return S.saving; }
   const text = textForSave();
-  if (text === S.saved && !opts.named) { S.dirty = false; return; }
+  if (text === S.saved && !opts.named) { S.dirty = false; return true; }
+  const docId = S.id;   // a save belongs to the document it was made in
   S.saving = (async () => {
+    let ok = false;
     status('Saving…');
     try {
-      const r = await api('api/save', { id: S.id, text, base_version: S.version, base: S.baseText, named: !!opts.named, message: opts.message, force: !!opts.force });
-      S.refused = false;
+      const r = await api('api/save', { id: docId, text, base_version: S.version, base: S.baseText, named: !!opts.named, message: opts.message, force: !!opts.force });
+      S.refused = false; ok = true;
       if (r.merged && r.text) {
         if (getText() === text) { adopt(r.text, r.version, 'Merged with the latest changes of others.'); }
         else { setTimeout(() => scheduleSave(300), 0); }
@@ -160,10 +163,17 @@ async function autosave(opts = {}) {
       else if (e.status === 429) { status('Saving slowly: too many changes in a minute'); setTimeout(() => scheduleSave(), 5000); }
       else { S.offline = true; status('Offline: your changes are kept and will be sent'); setTimeout(() => scheduleSave(), 5000); }
     } finally { S.saving = null; if (S.again) { S.again = false; scheduleSave(200); } }
+    return ok;
   })();
   return S.saving;
 }
-async function flushSave() { if (S.live) { await liveFlush(); return; } clearTimeout(saveTimer); if (S.saving) await S.saving; await autosave(); if (S.saving) await S.saving; }
+/** Resolves to true only when nothing of this document is left unsaved. */
+async function flushSave() {
+  if (S.live) { await liveFlush(); return true; }
+  clearTimeout(saveTimer); if (S.saving) await S.saving;
+  const ok = await autosave(); if (S.saving) await S.saving;
+  return ok !== false && !S.dirty;
+}
 
 /** Show text that came from the server (others' changes, or a merge) without losing the reader's place. */
 function adopt(text, version, note) {
@@ -236,18 +246,43 @@ function withdrawRow(t, it) {
     el('button', { class: 'btn small ghost', onclick: (e2) => { e2.stopPropagation(); row.replaceChildren(ask); } }, 'Keep it')); } }, 'Withdraw');
   row.append(ask); return row;
 }
-async function withdrawThread(tid, it) {
-  const t = th(tid); if (!t) return;
-  const r = await act({ action: 'withdraw', tid });
-  if (!r) return;   // refused: the message was shown
+function dropMark(t, tid, it) {
   if (t.kind === 'suggestion') {
     if (S.view === 'rich') { const item = collectItems(rich.editor).find((x) => x.id === tid); if (item) resolveSuggestion(rich.editor, item, 'reject'); }
     else { const x = findCritic(source.get()).find((i) => i.id === tid); if (x) source.replace(resolveItem(source.get(), x.index, 'reject'), source.view.state.selection.main.head); }
   } else removeMark(tid, it);
+}
+/** true when the server holds the document without the mark: saved, then read back */
+async function markGone(tid, id) {
+  if (S.id !== id) return false;
+  const ok = await flushSave(); if (!ok) return false;
+  try { const f = await api('api/file?id=' + encodeURIComponent(id)); return !f.text.includes('{>>' + tid + '<<}'); } catch { return false; }
+}
+S.withdrawing = S.withdrawing || new Map();   // tid -> {id, tries}: taken back, the document save not yet acknowledged
+async function settleWithdrawals() {
+  for (const [tid, w] of [...S.withdrawing]) {
+    if (S.id !== w.id) continue;   // the document stays open until this is done (openFile refuses), so this only waits
+    const t = th(tid); if (t) dropMark(t, tid);
+    if (await markGone(tid, w.id)) { S.withdrawing.delete(tid); toast('Taken back. It is gone for everyone who reads this.', 'ok'); }
+    else w.tries++;
+  }
+  if (S.withdrawing.size) { clearTimeout(settleWithdrawals.t); settleWithdrawals.t = setTimeout(settleWithdrawals, 3000); }
+  renderMargin();
+}
+async function withdrawThread(tid, it) {
+  const t = th(tid); if (!t) return;
+  const r = await act({ action: 'withdraw', tid });
+  if (!r) return;   // refused: the message was shown
+  dropMark(t, tid, it);
   S.refused = false; S.quiet = true;
-  try { await flushSave(); } finally { S.quiet = false; }
-  if (S.refused) { clearTimeout(saveTimer); S.refused = false; try { const f = await api('api/file?id=' + encodeURIComponent(S.id)); adopt(f.text, f.version); } catch { /* keep */ } renderMargin(); }
-  toast('Taken back. It is gone for everyone who reads this.', 'ok');
+  let gone = false;
+  try { gone = await markGone(tid, S.id); } finally { S.quiet = false; }
+  if (S.refused) { clearTimeout(saveTimer); S.refused = false; try { const f = await api('api/file?id=' + encodeURIComponent(S.id)); adopt(f.text, f.version); gone = !f.text.includes('{>>' + tid + '<<}'); } catch { /* keep */ } renderMargin(); }
+  if (gone) return toast('Taken back. It is gone for everyone who reads this.', 'ok');
+  S.withdrawing.set(tid, { id: S.id, tries: 0 });   // not final: others can still read it until the document is saved
+  status('Taking it back: not final yet, trying again');
+  toast('Not final yet: the page could not be saved. It stays visible to others until it is; trying again.', 'warn');
+  clearTimeout(settleWithdrawals.t); settleWithdrawals.t = setTimeout(settleWithdrawals, 3000);
 }
 function threadCard(t, it, { active, onFocus }) {
   const card = el('div', { class: `card ${t.kind === 'suggestion' ? 'suggest' : 'comment'} type-${typeOf(t)}${active ? ' active' : ''}${S.highlight.includes(t.id) ? ' new' : ''}`, 'data-tid': t.id, onclick: () => onFocus && onFocus() });
@@ -311,7 +346,7 @@ async function act(body) {
 function setThreads(list) {
   const sig = JSON.stringify(list);
   S.threads = Object.fromEntries(list.map((t) => [t.id, t]));
-  if (sig !== S.threadSig) { S.threadSig = sig; renderMargin(); renderRevbar(); renderTypebar(); updateDiscussBtn(); if (S.discussOpen) paintDiscussion(); }
+  if (sig !== S.threadSig) { S.threadSig = sig; try { updateProposeUi(); if (S.changesOpen) paintChanges(); } catch { /* not started yet */ } renderMargin(); renderRevbar(); renderTypebar(); updateDiscussBtn(); if (S.discussOpen) paintDiscussion(); }
 }
 
 // comment drafts
@@ -404,14 +439,14 @@ async function decide(tid, status_, it, reason) {
   else { const x = findCritic(source.get()).find((i) => i.id === tid); if (x) source.replace(resolveItem(source.get(), x.index, action), source.view.state.selection.main.head); }
   await flushSave(); await act({ action: 'flush' });
 }
-async function decideAll(status_) {
+async function decideAll(status_, only, reason) {
   const action = status_ === 'accepted' ? 'accept' : 'reject';
   const before = getText();
   let text = before;
-  const items = findCritic(text).filter((x) => ['add', 'del', 'sub'].includes(x.type));
+  const items = findCritic(text).filter((x) => ['add', 'del', 'sub'].includes(x.type) && (!only || only.includes(x.id)));
   if (!items.length) return;
   for (const x of [...items].reverse()) text = resolveItem(text, x.index, action);
-  const ids = items.filter((x) => x.id).map((x) => ({ tid: x.id, status: status_ }));
+  const ids = items.filter((x) => x.id).map((x) => ({ tid: x.id, status: status_, reason: reason || undefined }));
   try { const r = await api('api/decide', { id: S.id, items: ids }); setThreads(r.threads); } catch (e) { return toast(e.message, 'err'); }
   const sc = $(S.view === 'rich' ? '#pane-rich .scroll' : '#preview-scroll'); const top = sc ? sc.scrollTop : 0;
   enterView(S.view, text); S.dirty = true; if (sc) sc.scrollTop = top;
@@ -663,7 +698,7 @@ function renderRevbar() {
     const extra = []; if (c.replies) extra.push(`${parts.length ? 'answered' : 'answered'} ${c.replies}`); if (c.resolved) extra.push(`resolved ${c.resolved}`);
     if (extra.length && !mt) line += (parts.length ? ', and ' : '') + extra.join(', ');
     if (dn && !/data question/.test(line)) line += ' \u00b7 ' + dn;
-    left.append(el('span', {}, line + ' · '), el('button', { class: 'linkish', onclick: () => (sn.ids.length || (sn.mine_ids || []).length ? showSince() : $('#btn-ask').click()) }, S.highlight.length ? 'Next' : 'Show'), ' ', el('button', { class: 'linkish', title: 'Hide this line', onclick: () => { S.sinceDismissed = true; S.highlight = []; renderRevbar(); renderMargin(); } }, '×'));
+    left.append(el('span', {}, line + (sn.reasons && sn.reasons.length ? '. Reason: ' + sn.reasons.join('; ') : '') + ' · '), el('button', { class: 'linkish', onclick: () => (sn.ids.length || (sn.mine_ids || []).length ? showSince() : $('#btn-ask').click()) }, S.highlight.length ? 'Next' : 'Show'), ' ', el('button', { class: 'linkish', title: 'Hide this line', onclick: () => { S.sinceDismissed = true; S.highlight = []; renderRevbar(); renderMargin(); } }, '×'));
   }
   bar.append(left, el('span', { class: 'grow' }));
   const all = Object.values(S.threads);
@@ -702,6 +737,149 @@ function renderPanel() {
   if (!resolved.length) p.append(el('div', { class: 'none' }, 'Nothing decided yet.'));
   p.className = 'on';
 }
+
+// ---- W1 to W4: propose a change (the practice room only) ---------------------------------------------------------------------------
+const AFFECT_WORDS = { 'main result': 'The main result', abstract: 'The abstract or "In short"', 'table or figure': 'A table or a figure', method: 'The method', wording: 'Only the wording' };
+const AFFECT_KEYS = Object.keys(AFFECT_WORDS);
+const isCopy = () => !!(S.copy && S.copy.label);
+const proposable = () => !!(S.me && S.me.proposals && S.id && !S.reviewer && (isCopy() || rootOf(S.id) === S.me.proposals.of));
+function updateProposeUi() {
+  const b = $('#btn-propose'), bar = $('#copybar');
+  b.hidden = !proposable();
+  b.textContent = isCopy() ? 'Send for review…' : S.me && S.me.proposals && S.me.proposals.copy ? 'Go to my copy' : 'Propose a change';
+  b.title = isCopy() ? 'Tell the author what you changed and why' : 'Get your own copy of this text. The paper itself does not change until the author accepts.';
+  const ch = Object.values(S.threads).filter((t) => t.kind === 'change'), nopen = ch.filter((t) => t.status === 'open').length;
+  const bc = $('#btn-changes'); bc.hidden = isCopy() || !ch.length; bc.textContent = 'Changes' + (nopen ? ` (${nopen})` : '');
+  if (!isCopy()) { bar.className = ''; bar.replaceChildren(); return; }
+  bar.replaceChildren(el('div', { class: 'cptext' }, el('b', {}, 'This is your copy. '), 'Change anything. The paper itself does not change until the author accepts.', el('span', { id: 'cpstate', class: 'cpstate' })),
+    el('div', { class: 'cpbtns' }, el('button', { class: 'btn small primary', id: 'cp-send', onclick: () => openSendForm() }, 'Send for review…'),
+      el('button', { class: 'btn small', id: 'cp-back', onclick: () => openFile(`${S.copy.of}/${S.id.split('/').slice(1).join('/')}`) }, 'Back to the practice text'),
+      el('button', { class: 'btn small ghost', id: 'cp-throw', onclick: throwCopy }, 'Throw my copy away')));
+  bar.className = 'on'; refreshCopyState();
+}
+async function refreshCopyState() {
+  if (!isCopy()) return;
+  try {
+    const c = await api('api/copy?label=' + encodeURIComponent(S.copy.label)), box = $('#cpstate'); if (!box) return;
+    S.copyStatus = c;
+    if (!c.request) { box.textContent = c.changes.length ? ` ${c.changes.length} paragraph${c.changes.length > 1 ? 's' : ''} changed so far.` : ' Nothing changed yet.'; return; }
+    const p = c.request.paragraphs, n = (k) => p.filter((x) => x.state === k).length, why = p.filter((x) => x.reason).map((x) => x.reason);
+    box.textContent = ` Sent to the author${c.request.sent > 1 ? ` (${c.request.sent} times)` : ''}: ${n('accepted')} accepted, ${n('declined')} declined, ${n('open')} waiting.` + (why.length ? ' Reason: ' + why.join('; ') : '');
+  } catch { /* the line is a help */ }
+}
+async function startCopy() {
+  await flushSave();
+  try {
+    const r = await api('api/copy', { action: 'start', doc: S.id.split('/').slice(1).join('/') });
+    S.me = await api('api/me'); await loadFiles(); await openFile(r.start);
+    if (r.created) toast('This is your copy. Change anything; the paper itself does not change until the author accepts.', 'ok');
+  } catch (e) { toast(e.message, 'err'); }
+}
+async function throwCopy() {
+  if (!confirm('Throw your copy away? Everything you changed in it is deleted. The paper is not touched.')) return;
+  try { const r = await api('api/copy', { action: 'discard', label: S.copy.label }); S.id = null; S.copy = null; S.me = await api('api/me'); await loadFiles(); await openFile(r.start); toast('Your copy is gone.', 'ok'); }
+  catch (e) { toast(e.message, 'err'); }
+}
+$('#btn-propose').addEventListener('click', () => { if (isCopy()) openSendForm(); else if (S.me.proposals.copy) openFile(`${S.me.proposals.copy}/${S.id.split('/').slice(1).join('/')}`); else startCopy(); });
+async function openSendForm() {
+  if (!(await flushSave())) return toast('Your last changes are not saved yet. Try again in a moment.', 'warn');
+  let c; try { c = await api('api/copy?label=' + encodeURIComponent(S.copy.label)); } catch (e) { return toast(e.message, 'err'); }
+  const err = el('div', { class: 'ferr', role: 'alert' });
+  if (!c.changes.length) return toast('Nothing is different in your copy yet. Change a paragraph first.', 'warn');
+  const summary = el('input', { type: 'text', id: 'fr-summary', required: true, maxlength: 300, placeholder: 'For example: Brighter lamps, earlier song' });
+  const wording = el('input', { type: 'checkbox', id: 'fr-wording' });
+  const claimsBox = el('div', { class: 'claims' });
+  const mkClaim = () => {
+    const stmt = el('input', { type: 'text', class: 'cl-stmt', maxlength: 300, 'aria-label': 'The claim, in one sentence', placeholder: 'One sentence, for example: Bright lamps make blackbirds sing earlier.' });
+    const ev = el('select', { class: 'cl-ev', 'aria-label': 'What it rests on' }, el('option', { value: 'source' }, 'A source or a link'), el('option', { value: 'result' }, 'A result in this paper'), el('option', { value: 'needs' }, 'It still needs evidence'));
+    const src = el('input', { type: 'text', class: 'cl-src', maxlength: 300 }), settle = el('input', { type: 'text', class: 'cl-settle', maxlength: 300, 'aria-label': 'What would show it', placeholder: 'What would show it? (optional)' });
+    const sync = () => { const v = ev.value; src.hidden = v === 'needs'; settle.hidden = v !== 'needs'; src.placeholder = v === 'source' ? 'The source, or a link (https://…)' : 'Which result? For example: Table 2'; src.setAttribute('aria-label', v === 'source' ? 'The source or link' : 'Which result'); };
+    ev.addEventListener('change', sync); sync();
+    const paras = el('fieldset', { class: 'cl-paras' }, el('legend', {}, 'Which changed paragraphs does it support?'), ...c.changes.map((x) => el('label', { class: 'chk' }, el('input', { type: 'checkbox', value: String(x.n), checked: true }), ' ' + x.n)));
+    const row = el('div', { class: 'claim' }, stmt, ev, src, settle, paras, el('button', { type: 'button', class: 'btn small ghost', onclick: () => row.remove() }, 'Remove this claim'));
+    return row;
+  };
+  claimsBox.append(mkClaim());
+  const claimsWrap = el('div', { class: 'claimswrap' }, el('h4', {}, 'What does your change claim?'), claimsBox, el('button', { type: 'button', class: 'btn small', id: 'fr-addclaim', onclick: () => claimsBox.append(mkClaim()) }, 'Add a claim'));
+  wording.addEventListener('change', () => { claimsWrap.hidden = wording.checked; });
+  const affects = AFFECT_KEYS.map((k) => el('label', { class: 'chk' }, el('input', { type: 'checkbox', value: k, class: 'fr-aff' }), ' ' + AFFECT_WORDS[k]));
+  const ai = el('input', { type: 'checkbox', id: 'fr-ai' });
+  const list = el('div', { class: 'plainchanges' }, ...c.changes.map((x) => el('div', { class: 'pchange' }, el('span', { class: 'plabel' }, 'Paragraph ' + x.n),
+    x.before && x.after ? wordMarks(x.before, x.after, 'ad', 'added') : el('p', { class: 'ptext', dir: 'auto' }, el('span', { class: x.after ? 'ad' : 'rm' }, x.after || x.before)))));
+  const go = el('button', { class: 'btn primary', id: 'fr-send', type: 'submit' }, 'Send to the author');
+  const form = el('form', { class: 'modal send', role: 'dialog', 'aria-label': 'Send for review', novalidate: true },
+    el('h3', {}, 'Send for review'), el('p', {}, 'The author reads this and decides, paragraph by paragraph. You can keep working and send again.'),
+    el('h4', {}, 'What did you change?'), list, el('label', { for: 'fr-summary' }, 'In one line'), summary,
+    el('label', { class: 'chk' }, wording, ' Only wording: no new claim'), claimsWrap,
+    el('h4', {}, 'What does it affect?'), el('div', { class: 'chks' }, ...affects),
+    el('h4', {}, 'Who wrote it?'), el('label', { class: 'chk' }, ai, ' An AI wrote or rewrote part of this'),
+    el('p', { class: 'hint' }, `The author reads this under your made-up name, ${S.me.name}. Please do not write names of people or accounts.`),
+    err, el('div', { class: 'row end' }, el('button', { type: 'button', class: 'btn ghost', onclick: closeModal }, 'Cancel'), go));
+  form.dataset.sticky = '1';
+  form.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); err.textContent = '';
+    if (!summary.value.trim()) { err.textContent = 'Say in one line what you changed.'; return summary.focus(); }
+    const claims = wording.checked ? [] : [...claimsBox.children].map((r) => {
+      const ev = r.querySelector('.cl-ev').value, v = r.querySelector('.cl-src').value.trim();
+      return { statement: r.querySelector('.cl-stmt').value, evidence: ev, source: /^https?:\/\//.test(v) ? '' : v, source_url: /^https?:\/\//.test(v) ? v : '', settle: r.querySelector('.cl-settle').value,
+        paragraphs: [...r.querySelectorAll('.cl-paras input:checked')].map((i) => +i.value) };
+    });
+    if (!wording.checked && !claims.length) { err.textContent = 'Add a claim, or tick "Only wording: no new claim".'; return $('#fr-addclaim').focus(); }
+    const bad = claims.findIndex((x) => !x.statement.trim());
+    if (bad >= 0) { err.textContent = 'Each claim needs a sentence.'; return claimsBox.children[bad].querySelector('.cl-stmt').focus(); }
+    go.disabled = true;
+    try {
+      const r = await api('api/copy', { action: 'send', copy: S.copy.label, summary: summary.value, wording_only: wording.checked, claims, affects: [...form.querySelectorAll('.fr-aff:checked')].map((i) => i.value), ai: ai.checked });
+      closeModal(); toast(`Sent to the author. You can keep working and send again.` + (r.both_wordings ? ` ${r.both_wordings} paragraph${r.both_wordings > 1 ? 's were' : ' was'} also changed in the text since your copy was made; the author sees both wordings.` : ''), 'ok');
+      refreshCopyState();
+    } catch (e2) { go.disabled = false; err.textContent = e2.message; }
+  });
+  showModal(form); summary.focus();
+}
+
+// The author's side: the Changes list. Each changed paragraph is one of the ordinary suggestions of the text; the buttons here decide them the same way.
+function changeThreads() { return Object.values(S.threads).filter((t) => t.kind === 'change').sort((a, b) => (b.created || '').localeCompare(a.created || '')); }
+function paintChanges() {
+  const box = $('#changes-box'); if (!box) return;
+  const list = changeThreads(); box.replaceChildren();
+  if (!list.length) box.append(el('p', {}, 'Nobody has proposed a change to this text yet.'));
+  list.forEach((c) => {
+    const sg = Object.values(S.threads).filter((t) => t.kind === 'suggestion' && t.change === c.id && t.status !== 'withdrawn').sort((a, b) => (a.para || 0) - (b.para || 0));
+    const open = sg.filter((t) => t.status === 'open');
+    const card = el('section', { class: 'chcard', 'data-change': c.id },
+      el('div', { class: 'chhead' }, avatar(c.author, c.uid), el('b', {}, c.author), el('span', { class: 'when' }, ' proposes a change' + (c.sent > 1 ? ` (sent ${c.sent} times)` : '') + ' · ' + fmtShort(c.created)), c.ai ? el('span', { class: 'aitag', title: 'The proposer says an AI wrote or rewrote part of this' }, 'written with AI') : null),
+      el('p', { class: 'chsum', dir: 'auto' }, c.summary),
+      c.claims.length ? el('ul', { class: 'chclaims' }, ...c.claims.map((x) => el('li', { class: 'chclaim st-' + (x.state || 'open').replace(' ', '-') }, el('span', { dir: 'auto' }, x.statement + ' '),
+        el('span', { class: 'evchip ' + (x.evidence === 'needs' ? 'needs' : 'has') }, x.evidence === 'needs' ? 'Needs evidence' : 'Has evidence'), ' ',
+        x.evidence !== 'needs' && (x.source || x.source_url) ? el('span', { class: 'src', dir: 'auto' }, x.source_url || x.source) : null, ' ',
+        x.state && x.state !== 'open' ? el('span', { class: 'evchip ' + (x.state === 'accepted' ? 'ok' : 'no') }, x.state === 'accepted' ? 'Accepted' : 'Not accepted') : null))) : el('p', { class: 'hint' }, 'Only wording: no new claim.'),
+      c.affects.length ? el('p', { class: 'hint' }, 'Affects: ' + c.affects.map((a) => AFFECT_WORDS[a] || a).join(', ')) : null);
+    sg.forEach((t) => {
+      const st = t.status === 'accepted' ? 'Accepted' : t.status === 'rejected' ? 'Declined' + (t.reason ? ': ' + t.reason : '') : '';
+      const row = el('div', { class: 'chpara st-' + t.status, 'data-tid': t.id }, el('span', { class: 'plabel' }, 'Paragraph ' + t.para),
+        t.conflict ? el('div', { class: 'both', role: 'note' }, el('b', {}, 'The text changed here since this copy was made. '), 'Both wordings:',
+          el('div', { class: 'pside before' }, el('span', { class: 'plabel' }, 'The text now'), el('p', { class: 'ptext', dir: 'auto' }, t.theirs || '(removed)')),
+          el('div', { class: 'pside after' }, el('span', { class: 'plabel' }, 'Their wording'), el('p', { class: 'ptext', dir: 'auto' }, t.mine || '(removed)'))) :
+        t.old_plain && t.new_plain ? el('div', {}, el('div', { class: 'pside before' }, el('span', { class: 'plabel' }, 'Before'), wordMarks(t.old_plain, t.new_plain, 'rm', 'removed')), el('div', { class: 'pside after' }, el('span', { class: 'plabel' }, 'After'), wordMarks(t.old_plain, t.new_plain, 'ad', 'added'))) :
+        el('div', { class: 'pside ' + (t.new_plain ? 'after' : 'before') }, el('span', { class: 'plabel' }, t.new_plain ? 'Added' : 'Removed'), el('p', { class: 'ptext', dir: 'auto' }, el('span', { class: t.new_plain ? 'ad' : 'rm' }, t.new_plain || t.old_plain))),
+        st ? el('div', { class: 'chstate' }, st) : S.reviewer ? null : el('div', { class: 'row' },
+          el('button', { class: 'btn small primary ch-accept', onclick: () => decideAll('accepted', [t.id]) }, 'Accept'),
+          el('button', { class: 'btn small ch-decline', onclick: () => composer({ title: 'Decline this paragraph', placeholder: 'Why? The person who proposed it will read this (you may leave it empty)', optional: true, submit: (why) => decideAll('rejected', [t.id], why) }) }, 'Decline…')));
+      card.append(row);
+    });
+    if (open.length > 1 && !S.reviewer) card.append(el('div', { class: 'row' }, el('button', { class: 'btn primary ch-all', onclick: () => decideAll('accepted', open.map((t) => t.id)) }, `Accept all (${open.length})`)));
+    box.append(card);
+  });
+}
+function openChanges() {
+  S.changesOpen = true;
+  const box = el('div', { id: 'changes-box' });
+  showModal(el('div', { class: 'modal wide changes', role: 'dialog', 'aria-label': 'Changes proposed' }, el('h3', {}, 'Changes proposed by others'), box,
+    el('div', { class: 'row end' }, el('button', { class: 'btn ghost', onclick: () => { S.changesOpen = false; closeModal(); } }, 'Close'))));
+  paintChanges();
+}
+$('#btn-changes').addEventListener('click', openChanges);
 
 // ---- presence ---------------------------------------------------------------------------------------------
 function renderPeople() {
@@ -948,8 +1126,15 @@ function renderFiles() {
 $('#file-q').addEventListener('input', renderFiles);
 $('#btn-files').addEventListener('click', () => document.body.classList.toggle('nofiles'));
 
-async function openFile(id) {
-  if (S.id && S.id !== id) { leave(); await flushSave(); stopLive(); }
+async function openFile(id, opts = {}) {
+  if (S.id && S.id !== id) {
+    const saved = await flushSave();
+    if (!saved && !opts.discard) {   // the open document stays open until the server has it, or the person says to let it go
+      toast('Your last changes here are not saved yet, so this document stays open.', 'warn', { label: 'Leave without saving', fn: () => openFile(id, { discard: true }) });
+      return false;
+    }
+    clearTimeout(saveTimer); leave(); stopLive();
+  }
   try {
     const f = await api('api/file?id=' + encodeURIComponent(id));
     renderCtx.fileId = id;
@@ -958,6 +1143,7 @@ async function openFile(id) {
     S.id = id; refreshAsk();   // after S.id is set: refreshAsk reads it (J1: the button was missing on the first document)
     if (rootOf(id) !== S.root && S.roots.includes(rootOf(id))) setRoot(rootOf(id)); if (f.me_name) { S.me.name = f.me_name; setName(); } S.version = f.version; S.saved = f.text; S.baseText = f.text; S.since = f.since; S.sinceDismissed = false; S.highlight = []; S.sinceIdx = undefined; S.draft = null;
     S.threads = Object.fromEntries((f.threads || []).map((t) => [t.id, t])); S.threadSig = JSON.stringify(f.threads || []);
+    S.copy = f.copy || null; updateProposeUi();
     updateDiscussBtn(); updatePublishBtn();
     const parts = id.split('/');
     const ent = S.files.find((x) => x.id === id);
@@ -1065,7 +1251,7 @@ function renderPatch(patch) {
 // ---- history ----------------------------------------------------------------------------------------------
 const RAISED_WORDS = { question: 'asked a question', error: 'reported an error', claim: 'said this needs evidence', idea: 'proposed an idea' };
 const BROUGHT_IN = 'The text as it was brought in';
-const CHANGE_WORDS = { marks: 'changed a comment or suggestion', withdraw: 'took back a comment', edit: 'edited the text', suggest: 'suggested a change', accept: 'accepted a suggestion', decline: 'declined a suggestion', comment: 'wrote a comment', raise: 'raised a question', restore: 'put back an older version', version: 'named a version', publish: 'published a version', discuss: 'wrote in the discussion' };
+const CHANGE_WORDS = { marks: 'changed a comment or suggestion', withdraw: 'took back a comment', edit: 'edited the text', suggest: 'suggested a change', accept: 'accepted a suggestion', decline: 'declined a suggestion', comment: 'wrote a comment', raise: 'raised a question', restore: 'put back an older version', version: 'named a version', publish: 'published a version', discuss: 'wrote in the discussion', request: 'sent a change for review', copy: 'started a copy' };
 const penName = (a) => (a === 'Earlier author' ? 'As brought in' : a);
 const isVersion = (c) => /^Version: /.test(c.subject || '') || c.change === 'version';
 const saveWord = (c) => (c.change === 'raise' && RAISED_WORDS[c.raised] ? RAISED_WORDS[c.raised] : !c.change && /^(init|initial commit)$/i.test(c.subject || '') ? BROUGHT_IN : isVersion(c) ? (/^Version: /.test(c.subject || '') ? c.subject.replace(/^Version:\s*/, '') : c.subject || CHANGE_WORDS.version) : CHANGE_WORDS[c.change] || (c.subject || '(no message)'));
@@ -1165,6 +1351,8 @@ function openMore() {
     row('History', () => $('#btn-history').click(), { sub: 'Earlier versions of this file', disabled: $('#btn-history').disabled }));
   if (!S.reviewer) rows.push(row('Save version', () => $('#btn-version').click(), { sub: 'Give this moment a name', disabled: !S.id }));
   if (!$('#btn-publish').hidden) rows.push(row('Publish this version', () => $('#btn-publish').click(), { sub: 'Make the text public, without comments' }));
+  if (!$('#btn-propose').hidden) rows.push(row($('#btn-propose').textContent, () => $('#btn-propose').click(), { sub: isCopy() ? 'Tell the author what you changed' : 'Your own copy of this text' }));
+  if (!$('#btn-changes').hidden) rows.push(row($('#btn-changes').textContent, () => $('#btn-changes').click(), { sub: 'What others propose' }));
   if (!$('#btn-ask').hidden) rows.push(row('Ask the data', () => $('#btn-ask').click(), { sub: 'Ask the author to run a table' }));
   if (!$('#btn-guest').hidden) rows.push(row('Invite a guest', () => $('#btn-guest').click(), { sub: 'A link for one more person' }));
   rows.push(row(dark ? 'Light colours' : 'Dark colours', () => $('#btn-theme').click()));

@@ -39,6 +39,7 @@
   "requests": {
     "WLF paper": "WLF data requests"
   },
+  "proposals": {"dir": "/home/al/claude/osos-copies"},
   "sandbox": {
     "root": "Sandbox",
     "max_guests": 50,

@@ -20,7 +20,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import auth, review, pseudonym, sandbox, outside
+import auth, review, pseudonym, sandbox, outside, proposals
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 try:
     import privacy_scan
@@ -35,6 +35,9 @@ DEFAULT_ROOTS = [
 ]
 SAVE_LOCK = threading.RLock()
 MAX_BYTES = 5_000_000
+
+
+PUBLIC_500 = "Something went wrong on the server. Try again in a moment; if it keeps happening, tell the author."
 
 
 class Api(Exception):
@@ -157,9 +160,9 @@ TRY_FORM = ("<form class=\"note\" method=\"post\" action=\"%s/try\"><p><b>Just w
             "border:1px solid var(--ac);background:var(--ac);color:var(--bg);cursor:pointer\">Try it as a guest</button></p></form>")
 COMMITTER = {"GIT_COMMITTER_NAME": "OSOS editor", "GIT_COMMITTER_EMAIL": "editor@osos.local"}
 TYPES = ("comment", "question", "error", "claim", "idea")   # G3: what a comment thread is; old threads have no type and read as comment
-CHANGES = ("edit", "suggest", "accept", "decline", "comment", "raise", "restore", "version", "publish", "discuss", "marks", "withdraw")
+CHANGES = ("edit", "suggest", "accept", "decline", "comment", "raise", "restore", "version", "publish", "discuss", "marks", "withdraw", "copy", "request")
 HANDLE = re.compile(r"(?<![\w.])@[\w.]{2,}|(?:twitter|x)\.com/|t\.co/|https?://\S*(?:twitter|x)\.com", re.I)   # a handle or a link to a social account
-TRAILER_RE = re.compile(r"^(File|Doc|Change|Thread|Suggested-by|Made-by|Record|Outside-file|Published): .*$", re.M)
+TRAILER_RE = re.compile(r"^(File|Doc|Change|Thread|Suggested-by|Change-request|AI-help|Made-by|Record|Outside-file|Published): .*$", re.M)
 
 
 def trailers(doc, change, thread=None, made_by="person"):
@@ -217,6 +220,13 @@ class Store:
                 sys.exit("sandbox root must be a root that is neither private nor blind")
             if not (self.roots[sl] / sandbox.START).exists():
                 sandbox.seed(self.roots[sl])
+        self.proposals = proposals.cfg_of(cfg, self.sandbox, self.review_dir)   # W1 to W4: "Propose a change", practice room only (proposals.py)
+        self.copies = {}
+        if self.proposals:
+            self.copies = proposals.load(self.review_dir)
+            for label, c in self.copies.items():
+                if Path(c["dir"]).is_dir():
+                    self.roots[label] = Path(c["dir"]).resolve()
         for label in self.private:
             if label in self.roots:
                 self.shadow(label)
@@ -528,9 +538,11 @@ class Store:
             raise Api(404, "File not found")
         return label, root, p
 
-    @staticmethod
-    def can_open(user, label):
-        return "*" in user["roots"] or label in user["roots"]
+    def can_open(self, user, label):
+        if "*" in user["roots"] or label in user["roots"]:
+            return True
+        c = self.copies.get(label)   # a copy is opened by the person it belongs to, and by nobody else
+        return bool(c and c["uid"] == user["id"])
 
     def hidden_for(self, user, label, rel):
         """J3: files a reviewer is not invited to read, by config: "reviewer_files" {root label: [globs]} lists the ONLY files she may open,
@@ -604,12 +616,18 @@ class Store:
             c = dict(c, author=self.hide_author(label, c["author"]), subject=self.hide_names(label, c["subject"]))
         return c
 
+    def own_revision(self, label, v, rev):
+        """a copy shows only commits of its own branch: another person's copy shares the repository, but not its saves"""
+        if label in self.copies and git(v[0], "merge-base", "--is-ancestor", rev, "HEAD", check=False).returncode != 0:
+            raise Api(404, "No such save")
+
     def read(self, fid, rev=None, user=None):
         label, root, p = self.resolve(fid, user)
         if rev:
             if not re.fullmatch(r"[0-9a-f]{7,40}", rev):
                 raise Api(400, "Bad revision")
             v = self.vcs(label, p)
+            self.own_revision(label, v, rev)
             r = git(v[0], *v[1], "show", f"{rev}:{v[2]}")
             return {"text": r.stdout, "version": hashlib.sha1(r.stdout.encode()).hexdigest(), "rev": rev}
         data = p.read_bytes()
@@ -619,7 +637,8 @@ class Store:
             dirty = bool(git(v[0], "status", "--porcelain", "--", v[2], check=False).stdout.strip())
         return {"id": fid, "text": data.decode("utf-8"), "version": hashlib.sha1(data).hexdigest(),
                 "repo": v[0].name if v else None, "git": bool(v), "uncommitted": dirty, "private": label in self.private,
-                "last": self.hide_commit(label, self.last_commit(label, p)) if v else None, "me_name": self.nm(user, fid) if user else None}
+                "last": self.hide_commit(label, self.last_commit(label, p)) if v else None, "me_name": self.nm(user, fid) if user else None,
+                "copy": {"label": label, "of": self.copies[label]["root"]} if label in self.copies else None}
 
     # ---- saving: autosave, merge, role check, batched commits ----------------------------------------------
     def merge3(self, base, mine, disk):
@@ -835,6 +854,7 @@ class Store:
             msg = f"{main['name']}: " + (", ".join(parts) + " in " if parts else "changes in ") + self.title_of(fid)
             extra = []
         extra += trailers(v[2], change, main.get("thread"))
+        extra += self.credit_lines({"names": main.get("suggested_by") or [], "ids": main.get("change_request") or []})   # W4: the person whose paragraph this is
         extra += [f"Co-authored-by: {n} <{slugify(n)}@editor.osos.local>" for n in sorted(set(others))]
         msg += "\n\n" + "\n".join(extra)
         slug = slugify(main["name"])
@@ -878,11 +898,12 @@ class Store:
     def history(self, fid, user=None):
         label, root, p = self.resolve(fid, user)
         v = self.vcs(label, p)
-        r = git(v[0], *v[1], "log", "-n", "300", "--follow", "--format=%H%x1f%an%x1f%aI%x1f%s%x1f%(trailers:key=Change,valueonly,separator=)%x1f%(trailers:key=Thread,valueonly,separator=%x2c)", "--", v[2], check=False)
+        rng = [f"{self.copies[label]['start']}..HEAD"] if label in self.copies else []   # W1: the History of a copy holds only her own saves
+        r = git(v[0], *v[1], "log", "-n", "300", "--follow", *rng, "--format=%H%x1f%an%x1f%aI%x1f%s%x1f%(trailers:key=Change,valueonly,separator=)%x1f%(trailers:key=Thread,valueonly,separator=%x2c)", "--", v[2], check=False)
         cs = self.parse_log(r.stdout)
         # a named version saved when nothing had changed is an empty commit: it is in no file's log, but carries "File: <path>"
         seen = {c["hash"] for c in cs}
-        r2 = git(v[0], *v[1], "log", "-n", "300", "--fixed-strings", "--grep", "File: " + v[2], "--format=%H%x1f%an%x1f%aI%x1f%s%x1f%(trailers:key=Change,valueonly,separator=)%x1f%(trailers:key=Thread,valueonly,separator=%x2c)%x1e", check=False)
+        r2 = git(v[0], *v[1], "log", "-n", "300", *rng, "--fixed-strings", "--grep", "File: " + v[2], "--format=%H%x1f%an%x1f%aI%x1f%s%x1f%(trailers:key=Change,valueonly,separator=)%x1f%(trailers:key=Thread,valueonly,separator=%x2c)%x1e", check=False)
         for rec in r2.stdout.split("\x1e"):
             rec = rec.strip("\n")
             if rec:
@@ -907,6 +928,7 @@ class Store:
         if not re.fullmatch(r"[0-9a-f]{7,40}", rev or ""):
             raise Api(400, "Bad revision")
         v = self.vcs(label, p)
+        self.own_revision(label, v, rev)
         r = git(v[0], *v[1], "show", "--no-color", "--format=%H%x1f%an%x1f%aI%x1f%B%x1e", "-U2", "--follow", rev, "--", v[2])
         if not r.stdout.strip():   # an empty commit (a named version saved with nothing changed) touches no file: git prints nothing for it with a path
             r = git(v[0], *v[1], "show", "-s", "--no-color", "--format=%H%x1f%an%x1f%aI%x1f%B%x1e", rev, check=False)
@@ -1059,12 +1081,14 @@ class Store:
         changes no line (see blame_lines) and so credits nobody."""
         label, root, p = self.resolve(fid, user)
         v = self.vcs(label, p)
-        r = git(v[0], *v[1], "log", "--first-parent", "--follow", "--reverse", "-n", "400", "--format=%H%x1f%an%x1f%at%x1f%s", "--", v[2], check=False)
-        commits = [x.split("\x1f") for x in r.stdout.splitlines() if x.strip()]
+        r = git(v[0], *v[1], "log", "--first-parent", "--follow", "--reverse", "-n", "400", "--format=%H%x1f%an%x1f%at%x1f%s%x1f%(trailers:key=Thread,valueonly,separator=%x2c)%x1f%(trailers:key=Suggested-by,valueonly,separator=%x2c)", "--", v[2], check=False)
+        commits = [(x.split("\x1f") + ["", ""])[:6] for x in r.stdout.splitlines() if x.strip()]
         if r.returncode != 0 or not commits:
             return {"paragraphs": [], "note": "Nothing is saved for this file yet."}
         meta, prev, attr = {}, None, []
-        for h, an, at, sub in commits:
+        credit = {}   # commit -> thread ids, when the commit carries "Suggested-by:" (an accepted change request, W4)
+        for h, an, at, sub, tids, sb in commits:
+            if sb.strip(): credit[h] = [x.strip() for x in tids.replace("\n", ",").split(",") if x.strip()]
             x = git(v[0], *v[1], "show", f"{h}:{v[2]}", check=False)
             if x.returncode != 0:
                 continue
@@ -1083,7 +1107,7 @@ class Store:
                 buf.append((c, t)); continue
             if buf:
                 paras.append(buf); buf = []
-        out = []
+        out, th_all = [], None
         pens = self.author_pens()
         for n, b in enumerate(paras, 1):
             txt = " ".join(" ".join(t for _, t in b).split())
@@ -1093,7 +1117,18 @@ class Store:
             m = meta[c]
             subj = self.hide_names(label, m.get("summary", ""))
             author = self.hide_author(label, m.get("author", ""))
-            out.append({"n": n, "text": txt[:110], "plain": self.plain(" ".join(t for _, t in b)), "heading": bool(re.match(r"\s*#{1,6}\s", b[0][1])), "author": author,
+            proposer = None
+            if c in credit:   # W4: the paragraph that an accepted suggestion of a change request brought in names the proposer, not the person who pressed Accept
+                th = th_all if th_all is not None else self.threads.load(fid)
+                th_all = th
+                pl = self.plain(" ".join(t for _, t in b))
+                for i in credit[c]:
+                    t = th.get(i)
+                    if t and t.get("change") and t.get("status") == "accepted" and self.plain(t.get("new") or "") and self.plain(t["new"]) in pl:
+                        proposer = t["author"]
+            if proposer and not self.is_blind(label):
+                author = proposer
+            out.append({"proposed": bool(proposer), "n": n, "text": txt[:110], "plain": self.plain(" ".join(t for _, t in b)), "heading": bool(re.match(r"\s*#{1,6}\s", b[0][1])), "author": author,
                         "role": "author" if author in pens else None, "date": datetime.datetime.fromtimestamp(m.get("time", 0), datetime.timezone.utc).date().isoformat(),
                         "hash": c, "short": c[:7], "how": subj})
         out = [o for o in out if o["plain"]]
@@ -1133,6 +1168,8 @@ class Store:
         A comment is answered when the last message is from somebody else."""
         if t["kind"] == "suggestion":
             return {"accepted": "accepted", "rejected": "declined"}.get(t["status"], "open")
+        if t["kind"] == "change":
+            return "closed" if t["status"] == "decided" else "open"
         if t["status"] == "resolved":
             return "settled" if t.get("type") in ("error", "claim") else "closed"
         msgs = t.get("messages") or []
@@ -1160,6 +1197,8 @@ class Store:
                 t["closed_by"] = self.alias(label, t["closed_by"])
             t["messages"] = [dict(m, who=self.alias(label, m.get("who")), role="author" if m.get("uid") in authors else None, uid=self.handle(m.get("uid"))) for m in t.get("messages") or []]
             t["uid"] = self.handle(t.get("uid"))
+            if t["kind"] == "change":   # the way to the copy stays on the server
+                for k in ("copy", "branch", "base", "head"): t.pop(k, None)
             t["type"] = t.get("type") or ("suggestion" if t["kind"] == "suggestion" else "comment")
             t["anchored"] = t["id"] in present
             t["state"] = self.thread_state(t)
@@ -1176,6 +1215,8 @@ class Store:
         me = {"uid": user["id"], "who": self.nm(user, fid), "t": review.now()}
         counters = {"comments": 0, "replies": 0, "suggestions": 0}
         change_of = ["comment"]   # for the commit trailer; "decide" becomes accept or decline below
+        cr = {"names": [], "ids": []}   # W4: who proposed what was just accepted, and in which change request
+        cr = {"names": [], "ids": []}   # W4: who proposed what was just accepted, and in which change request
 
         def fn(th):
             if act == "new":
@@ -1234,6 +1275,8 @@ class Store:
                 for i in d.get("tids") or []:
                     if i in th and th[i]["kind"] == "suggestion" and th[i]["status"] in ("accepted", "rejected"):
                         th[i]["status"] = "open"; th[i].pop("closed_by", None); th[i].pop("closed", None); th[i].pop("reason", None)
+                for c in {th[i].get("change") for i in d.get("tids") or [] if i in th}:
+                    if c: proposals.refresh(th, c)
                 return
             t = th.get(tid)
             if not t:
@@ -1266,6 +1309,8 @@ class Store:
                 change_of[0] = "accept" if st == "accepted" else "decline"
                 if st == "rejected" and text:
                     t["reason"] = text[:300]
+                if t.get("change"):
+                    proposals.refresh(th, t["change"]); cr["names"], cr["ids"] = self.credit(th, [tid])
             elif act == "withdraw":
                 if t.get("kind") == "discussion":
                     raise Api(400, "A discussion message cannot be withdrawn")
@@ -1288,19 +1333,35 @@ class Store:
             else:
                 raise Api(400, "Unknown action")
         self.threads.update(fid, fn, self.nm(user, fid), f"{self.nm(user, fid)}: {act} {tid} in {fid}",
-                            lambda: trailers(fid.partition("/")[2], change_of[0], d.get("tid") or tid or None))   # read after fn ran: it sets the kind of change and the id of a new thread
+                            lambda: trailers(fid.partition("/")[2], change_of[0], d.get("tid") or tid or None) + self.credit_lines(cr))   # read after fn ran: it sets the kind of change and the id of a new thread
         tid = d.get("tid") or tid
         with self.lock:
             e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": self.nm(user, fid), "comments": 0, "replies": 0, "suggestions": 0})
             for k, n in counters.items(): e[k] += n
             e["last"] = time.time()
             if change_of[0] != "comment" or tid: e["change"], e["thread"] = change_of[0], tid or None
+            if cr["ids"]: e["suggested_by"], e["change_request"] = cr["names"], cr["ids"]
         commit = self.flush(fid, user["id"])
         return {"threads": self.thread_list(fid, p.read_text("utf-8")), "commit": commit}
+
+    def credit(self, th, tids):
+        """W4: the proposers and the change requests behind the ACCEPTED suggestions among tids"""
+        names, ids = [], []
+        for i in tids:
+            t = th.get(i)
+            if t and t.get("change") and t.get("status") == "accepted":
+                if t["author"] not in names: names.append(t["author"])
+                if t["change"] not in ids: ids.append(t["change"])
+        return names, ids
+
+    @staticmethod
+    def credit_lines(cr):
+        return [f"Suggested-by: {n}" for n in cr["names"]] + [f"Change-request: {c}" for c in cr["ids"]]
 
     def decide_many(self, fid, user, items):
         if user["role"] != "author":
             raise Api(403, "Only the author can accept or reject suggestions")
+        cr = {"names": [], "ids": []}
         label, root, p = self.resolve(fid, user)
 
         def fn(th):
@@ -1310,13 +1371,156 @@ class Store:
                     t["status"] = st; t["closed_by"] = self.nm(user, fid); t["closed"] = review.now()
                     if st == "rejected" and why:
                         t["reason"] = str(why).strip()[:300]
+            for c in {th[i[0]].get("change") for i in items if i[0] in th}:
+                if c: proposals.refresh(th, c)
+            cr["names"], cr["ids"] = self.credit(th, [i[0] for i in items])
         chg = "accept" if any(i[1] == "accepted" for i in items) else "decline"
         self.threads.update(fid, fn, self.nm(user, fid), f"{self.nm(user, fid)}: {len(items)} suggestion decisions in {fid}",
-                            trailers(fid.partition("/")[2], chg, ",".join(i[0] for i in items) or None))
+                            lambda: trailers(fid.partition("/")[2], chg, ",".join(i[0] for i in items) or None) + self.credit_lines(cr))
         with self.lock:
             e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": self.nm(user, fid), "comments": 0, "replies": 0, "suggestions": 0})
             e["decided"] = e.get("decided", 0) + len(items); e["last"] = time.time(); e["change"] = chg; e["thread"] = ",".join(i[0] for i in items) or None
+            if cr["ids"]: e["suggested_by"], e["change_request"] = cr["names"], cr["ids"]
         return {"threads": self.thread_list(fid, p.read_text("utf-8"))}
+
+    # ---- W1 to W4: propose a change (the practice room only; proposals.py) ----------------------------------------------------------
+    def need_proposals(self, user):
+        if not self.proposals or not user.get("sandbox"):
+            raise Api(404, "Proposing a change is not set up here")
+
+    def my_copy(self, user, label=None):
+        self.need_proposals(user)
+        reg = proposals.load(self.review_dir)
+        l, c = proposals.mine(reg, user["id"])
+        if not c or (label and label != l):
+            raise Api(404, "You have no copy")
+        return l, c
+
+    def copy_info(self, user):
+        """what /api/me tells: whether this person may propose a change, and her copy (named by its folder label, which holds only her own made-up name)"""
+        if not self.proposals or not user.get("sandbox"):
+            return None
+        l, c = proposals.mine(proposals.load(self.review_dir), user["id"])
+        if c and not Path(c["dir"]).is_dir():
+            l, c = None, None
+        return {"of": self.proposals["root"], "copy": l, "sent": bool(c and c.get("change"))}
+
+    def copy_start(self, user, doc=None):
+        self.need_proposals(user)
+        root = self.proposals["root"]
+        self.flush()   # the practice text as it is now is in Git before the copy starts
+        pen = pseudonym.get(root, user["id"])
+        try:
+            label, c, created = proposals.create(self.review_dir, self.proposals, self.roots[root], root, user["id"], pen)
+        except proposals.Refused as e:
+            raise Api(e.code, e.msg)
+        self.copies[label] = c; self.roots[label] = Path(c["dir"]).resolve(); self.top_cache.pop(label, None)
+        doc = doc if doc and re.fullmatch(r"[\w.\- ]+\.md", doc) and not doc.startswith(".") and (self.roots[label] / doc).is_file() else sandbox.START
+        return {"copy": label, "start": f"{label}/{doc}", "created": created}
+
+    def copy_discard(self, user, label):
+        l, c = self.my_copy(user, label)
+        self.flush()
+        proposals.discard(self.review_dir, l)
+        self.copies.pop(l, None); self.roots.pop(l, None); self.top_cache.pop(l, None)
+        for k in [k for k in self.pending if k[0].partition("/")[0] == l]: self.pending.pop(k, None)
+        return {"ok": True, "start": f"{self.proposals['root']}/{sandbox.START}"}
+
+    def _copy_units(self, c, head=None):
+        """the changed paragraphs of a copy (its working folder, or the pinned head) against its base, in paper words: (units, per-file data)"""
+        wdir = Path(c["dir"])
+        files, out, n0 = [], [], 0
+        names = sorted(set(proposals.md_changed(wdir, c["base"], "HEAD")) | {f for f in proposals._git(wdir, "ls-files", "-m", "*.md").stdout.splitlines()})
+        for rel in names:
+            base_clean = review.strip(proposals.show(wdir, c["base"], rel))
+            if head:
+                head_clean = review.strip(proposals.show(wdir, head, rel))
+            else:
+                p = wdir / rel
+                head_clean = review.strip(p.read_text("utf-8")) if p.is_file() else ""
+            us = proposals.units(base_clean, head_clean, self.plain)
+            for u in us: u["file"] = rel; u["n"] += n0
+            files.append((rel, base_clean, head_clean, n0)); out += us; n0 += len(us)
+        return out, files
+
+    def copy_status(self, user, label):
+        """for the form and the banner of a copy: the changed paragraphs (paper words) and, once sent, what became of each and of each claim"""
+        l, c = self.my_copy(user, label)
+        self.flush()
+        us, files = self._copy_units(c)
+        res = {"changes": [{k: u[k] for k in ("n", "kind", "before", "after")} for u in us], "sent": bool(c.get("change")), "affects": list(proposals.AFFECTS)}
+        if c.get("change"):
+            th = self.threads.load(c["root"] + "/" + sandbox.START)
+            t = th.get(c["change"])
+            if t:
+                sg = {s: th[s] for s in t.get("suggestions", []) if s in th}
+                res["request"] = {"summary": t["summary"], "sent": t.get("sent", 1), "claims": [{"statement": x["statement"], "evidence": x["evidence"], "state": x.get("state", "open")} for x in t["claims"]],
+                                  "paragraphs": [{"n": x.get("para"), "before": x.get("old_plain", ""), "after": x.get("new_plain", ""), "state": {"accepted": "accepted", "rejected": "declined"}.get(x["status"], "open"), "reason": x.get("reason", "")}
+                                                 for x in sg.values() if x["status"] != "withdrawn"]}
+        return res
+
+    def send_change(self, user, d):
+        """W2: the form. One thread of type `change` in the thread files of the practice document, pinning the base and the head commit of the copy;
+        W3: each changed paragraph (as of that head) becomes a suggestion in the practice text under this request's id."""
+        label, c = self.my_copy(user, d.get("copy"))
+        root = self.proposals["root"]
+        wdir = Path(c["dir"])
+        self.flush()
+        us, _ = self._copy_units(c)
+        if not us:
+            raise Api(400, "Nothing is different in your copy yet.")
+        try:
+            form = proposals.check_form(d, len(us), self.privacy_warn)
+        except proposals.Refused as e:
+            raise Api(e.code, e.msg)
+        with SAVE_LOCK:
+            cid = c.get("change") or "x" + secrets.token_hex(3)
+            pen = c["pen"]
+            msg = f"Sent for review: {form['summary']}\n\n" + "\n".join(trailers("copy", "request") + [f"Change-request: {cid}"] + (["AI-help: yes"] if form["ai"] else []))
+            ident = {"GIT_AUTHOR_NAME": pen, "GIT_AUTHOR_EMAIL": f"{slugify(pen)}@editor.osos.local", **COMMITTER}
+            git(wdir, "add", "-A")
+            git(wdir, "-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty", "-m", msg, env=ident)
+            head = git(wdir, "rev-parse", "HEAD").stdout.strip()   # pinned: everything below is made from this commit, never from the working folder
+            us, files = self._copy_units(c, head)
+            if len(files) != 1:
+                raise Api(400, "A change request holds the changes of one document in the practice room.")
+            rel, base_clean, head_clean, n0 = files[0]
+            fid = f"{root}/{rel}"
+            _l, _r, p = self.resolve(fid, user)
+            th0 = self.threads.load(fid)
+            prev = th0.get(c.get("change") or "")
+            old_open = [i for i in (prev or {}).get("suggestions", []) if th0.get(i, {}).get("status") == "open"]
+            cur_t = proposals.unmark(p.read_text("utf-8"), set(old_open))   # sending again takes the earlier open paragraphs back
+            new_text, items = proposals.plan(base_clean, head_clean, cur_t, self.plain)
+            ver = hashlib.sha1(p.read_bytes()).hexdigest()
+            if new_text != p.read_text("utf-8"):
+                self.save(fid, new_text, ver, None, user)
+            sid_of = {it["n"] + n0: it["id"] for it in items}
+            for it in items: it["n"] += n0
+            now = review.now()
+            name = self.nm(user, fid)
+
+            def fn(th):
+                for it in items:
+                    t = th.get(it["id"])
+                    if not t:
+                        continue
+                    t.update({"change": cid, "para": it["n"], "old_plain": it["old"], "new_plain": it["new"], "proposer": name, "conflict": bool(it["conflict"])})
+                    if it["conflict"]:
+                        t["theirs"], t["mine"] = it["theirs"], it["mine"]
+                keep = [i for i in (prev or {}).get("suggestions", []) if i in th and th[i]["status"] in ("accepted", "rejected")]
+                claims = [dict(x, supports=[sid_of[q] for q in x["paragraphs"] if q in sid_of]) for x in form["claims"]]
+                th[cid] = {"id": cid, "kind": "change", "type": "change", "status": "open", "uid": user["id"], "author": name, "created": (prev or {}).get("created") or now,
+                           "quote": "", "before": "", "after": "", "messages": [], "summary": form["summary"], "claims": claims, "affects": form["affects"], "wording_only": form["wording_only"],
+                           "ai": form["ai"], "made_by": "person", "copy": label, "branch": c["branch"], "base": c["base"], "head": head, "docs": [rel],
+                           "suggestions": keep + [it["id"] for it in items], "sent": ((prev or {}).get("sent") or 0) + 1, "sent_at": now}
+                proposals.refresh(th, cid)
+            self.threads.update(fid, fn, name, f"{name}: sent a change request in {fid}", trailers(rel, "request", cid) + [f"Change-request: {cid}"] + (["AI-help: yes"] if form["ai"] else []))
+            reg = proposals.load(self.review_dir)
+            if label in reg:
+                reg[label].update({"change": cid, "head": head}); proposals._save(self.review_dir, reg); self.copies[label] = reg[label]
+        self.flush(fid)
+        return {"ok": True, "id": cid, "paragraphs": len(items), "both_wordings": sum(1 for i in items if i["conflict"]), "sent": ((prev or {}).get("sent") or 0) + 1}
 
     # ---- presence, since, poll ---------------------------------------------------------------------------------
     def report(self, user, fid, para, section):
@@ -1375,7 +1579,7 @@ class Store:
         ids, who = [], set()
         for t in self.threads.load(fid).values():
             hit = False
-            if t.get("status") == "withdrawn":
+            if t.get("status") == "withdrawn" or t.get("kind") == "change":
                 continue
             if t["created"] > last and t["uid"] != user["id"] and t["kind"] != "discussion":
                 n["comments" if t["kind"] == "comment" else "suggestions"] += 1; hit = True; who.add(t["author"])
@@ -1386,20 +1590,25 @@ class Store:
                 n["resolved"] += 1; hit = True; who.add(t["closed_by"])
             if hit: ids.append(t["id"])
         # what happened to the threads this person started (R6)
-        mine = {"answered": 0, "accepted": 0, "declined": 0}; mids = []
-        for t in self.threads.load(fid).values():
-            if t["uid"] != user["id"]:
+        mine = {"answered": 0, "accepted": 0, "declined": 0}; mids = []; reasons = []
+        own = list(self.threads.load(fid).values())
+        cp = self.copies.get(fid.partition("/")[0])
+        if cp and cp.get("change"):   # W4: in her copy, "since your last visit" tells what happened to the paragraphs she sent
+            own += [t for t in self.threads.load(cp["root"] + "/" + fid.partition("/")[2]).values() if t.get("change") == cp["change"]]
+        for t in own:
+            if t["uid"] != user["id"] or t.get("kind") == "change":
                 continue
             hit = None
             if t["kind"] == "suggestion" and t.get("closed") and t["closed"] > last:
                 hit = "accepted" if t["status"] == "accepted" else "declined" if t["status"] == "rejected" else None
+                if hit == "declined" and t.get("reason"): reasons.append(t["reason"])
             elif t["kind"] == "comment" and any(m["t"] > last and m["uid"] != user["id"] for m in t["messages"][1:]):
                 hit = "answered"
             if hit:
                 mine[hit] += 1; mids.append(t["id"])
         if not ids and not mids and not data_new:
             return {"since": last, "none": True}
-        return {"since": last, "counts": n, "ids": ids, "who": sorted(who), "mine": mine, "mine_ids": mids, "data": data_new}
+        return {"since": last, "counts": n, "ids": ids, "who": sorted(who), "mine": mine, "mine_ids": mids, "data": data_new, "reasons": reasons}
 
 
 def suggestions_in(text):
@@ -1529,7 +1738,7 @@ def make_handler(store, port, public_host):
                                                                                                                   "blind": any(store.is_blind(l) for l in store.roots if store.can_open(usr, l)),
                                                                                                                   "projects": {l: p for l, p in store.projects.items() if l in store.roots and store.can_open(usr, l)},
                                                                                                                   "publish": [l for l in store.publish_roots if l in store.roots and store.can_open(usr, l)] if usr["role"] == "author" and not usr.get("guest") else [],
-                                                                                                                  "promote": usr["role"] == "author", "question": usr.get("question")})
+                                                                                                                  "promote": usr["role"] == "author", "question": usr.get("question"), "proposals": store.copy_info(usr)})
                 if u.path == "/api/collab/auth":
                     label, root, p = store.resolve(q.get("id"), usr)
                     if usr["role"] != "author":
@@ -1544,6 +1753,8 @@ def make_handler(store, port, public_host):
                         j["threads"] = store.thread_list(q.get("id"), j["text"])
                         store.known.setdefault(q.get("id"), {"version": j["version"], "by": None, "at": review.now(), "external": False})
                     return self.send(200, j)
+                if u.path == "/api/copy":
+                    return self.send(200, store.copy_status(usr, q.get("label")))
                 if u.path == "/api/poll":
                     return self.send(200, store.poll(usr, q.get("id")))
                 if u.path == "/api/bib":
@@ -1584,7 +1795,8 @@ def make_handler(store, port, public_host):
             except Api as e:
                 self.send(e.code, {"error": e.msg, **e.extra})
             except Exception as e:  # keep the service alive
-                self.send(500, {"error": f"{type(e).__name__}: {e}"})
+                sys.stderr.write(f"error in {self.command} {urlparse(self.path).path}: {type(e).__name__}: {e}\n")   # the details stay in the log; the browser gets a constant message
+                self.send(500, {"error": PUBLIC_500})
 
         def try_guest(self):
             """The button on the entry page: a sandbox guest, signed in at once, opened on the practice document. Nothing about the
@@ -1600,7 +1812,7 @@ def make_handler(store, port, public_host):
             if not limits.ok(("try",), sc["per_minute"]):
                 return self.notice("Many people are trying the editor right now. Wait a minute and try again.", 429)
             try:
-                uid, token, name = sandbox.create(sc)
+                uid, token, name = sandbox.create(sc, store.review_dir)
             except ValueError:
                 return self.notice("The practice space is full for now. Try again later today.", 503)
             usr, cookie = auth.redeem(token)
@@ -1664,6 +1876,12 @@ def make_handler(store, port, public_host):
                     return self.send(200, store.ask(d.get("id"), usr, d))
                 if path == "/api/askread":
                     return self.send(200, store.ask_read(d.get("id"), usr, d.get("rid")))
+                if path == "/api/copy":
+                    act = d.get("action")
+                    if act == "start": return self.send(200, store.copy_start(usr, d.get("doc")))
+                    if act == "discard": return self.send(200, store.copy_discard(usr, d.get("label")))
+                    if act == "send": return self.send(200, store.send_change(usr, d))
+                    raise Api(400, "Unknown action")
                 if path == "/api/thread":
                     return self.send(200, store.thread_action(d.get("id"), usr, d))
                 if path == "/api/publish":
@@ -1680,7 +1898,8 @@ def make_handler(store, port, public_host):
             except Api as e:
                 self.send(e.code, {"error": e.msg, **e.extra})
             except Exception as e:
-                self.send(500, {"error": f"{type(e).__name__}: {e}"})
+                sys.stderr.write(f"error in {self.command} {urlparse(self.path).path}: {type(e).__name__}: {e}\n")   # the details stay in the log; the browser gets a constant message
+                self.send(500, {"error": PUBLIC_500})
 
     return H
 

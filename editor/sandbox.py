@@ -71,7 +71,7 @@ def live_guests():
     return [u for u in auth.load()["users"].values() if u.get("sandbox") and not u["revoked"] and not auth.expired(u)]
 
 
-def cleanup():
+def cleanup(rd=None):
     """Remove expired (or revoked) sandbox guests, their sessions and their pseudonyms. Returns how many."""
     with auth.locked():
         d = auth.load()
@@ -81,6 +81,12 @@ def cleanup():
         d["sessions"] = {k: v for k, v in d["sessions"].items() if v["uid"] in d["users"]}
         if gone:
             auth.save(d)
+    if gone and rd:
+        try:
+            import proposals
+            proposals.discard_uids(rd, set(gone))   # their copies go with them
+        except Exception:
+            pass
     if gone:
         with pseudonym._locked():
             p = pseudonym._load()
@@ -91,9 +97,9 @@ def cleanup():
     return len(gone)
 
 
-def create(sc):
+def create(sc, rd=None):
     """A new sandbox guest. Returns (user id, token, shown name) or raises ValueError('full')."""
-    cleanup()
+    cleanup(rd)
     if len(live_guests()) >= sc["max_guests"]:
         raise ValueError("full")
     uid, token = auth.create_guest("author", roots=[sc["root"]], start=f"{sc['root']}/{START}", expires=time.time() + sc["hours"] * 3600, sandbox=True)
@@ -107,7 +113,12 @@ def reset(root_path, review_dir, label):
     """Delete everything guests made: expire all guests, wipe the folder, comments and history, restore the sample."""
     for u in live_guests():
         auth.revoke(u["id"])
-    n = cleanup()
+    n = cleanup(review_dir)
+    try:
+        import proposals
+        proposals.wipe(review_dir)   # every copy of the practice room goes with the room
+    except Exception:
+        pass
     root_path = Path(root_path)
     if root_path.exists():
         shutil.rmtree(root_path)
@@ -128,7 +139,7 @@ def main():
     if cmd == "reset":
         print(f"sandbox reset; {reset(path, review, sc['root'])} guests removed; restart is not needed")
     elif cmd == "cleanup":
-        print(f"{cleanup()} expired guests removed")
+        print(f"{cleanup(review)} expired guests removed")
     elif cmd == "status":
         print(f"{len(live_guests())} live guests of {sc['max_guests']}")
     else:

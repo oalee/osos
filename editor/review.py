@@ -67,7 +67,7 @@ def _git(args, env=None, input=None):
 
 def thread_record(t, scope, doc):
     """A thread in the shape of schema/record.schema.json (kind `comment`); everything the editor needs is kept whole in extra.thread."""
-    first = ((t.get("messages") or [{}])[0].get("text") or t.get("quote") or t.get("new") or t.get("old") or "Thread " + t["id"])
+    first = (t.get("summary") or (t.get("messages") or [{}])[0].get("text") or t.get("quote") or t.get("new") or t.get("old") or "Thread " + t["id"])
     day = (t.get("created") or now())[:10]
     return {"id": f"{scope}/C-{t['id']}", "kind": "comment", "scope": scope, "title": " ".join(first.split())[:120] or "Thread " + t["id"],
             "status": t.get("status") or "open", "date": day, "lang": "en", "provenance": {"by": "person"}, "extra": {"doc": doc, "thread": t}}

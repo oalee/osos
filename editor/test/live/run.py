@@ -35,7 +35,7 @@ if not openr.exists():   # a second, NOT blind root (like the public Site)
     openr.mkdir(); subprocess.run(["git", "init", "-q", str(openr)]); (openr / "open.md").write_text("# Open\n\nPublic text.\n")
     subprocess.run(["git", "-C", str(openr), "add", "-A"]); subprocess.run(["git", "-C", str(openr), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "init"])
 (work / "config.json").write_text(json.dumps({"port": 8230, "collab_port": 8231, "roots": [{"label": "Scratch", "path": str(scratch)}, {"label": "Open", "path": str(openr)}, {"label": "Sandbox", "path": str(work / "sandbox")}] + ([{"label": "Requests", "path": str(work / "requests")}] if (work / "requests").exists() else []), "blind_roots": ["Scratch"], "projects": {"Scratch": "wlf-propaganda"}, "private_roots": (["Requests"] if (work / "requests").exists() else []), "requests": ({"Scratch": "Requests"} if (work / "requests").exists() else {}),
-                                              "sandbox": {"root": "Sandbox", "max_guests": int(os.environ.get("SANDBOX_MAX", "50")), "hours": 24, "per_minute": 6}, "review_dir": str(review), "public_host": "ososcience.duckdns.org", **({"roots_extra": 1} if False else {}), **({"checks": {"Scratch": str(work / "checks.yml")}} if (work / "checks.yml").exists() else {})}))
+                                              "sandbox": {"root": "Sandbox", "max_guests": int(os.environ.get("SANDBOX_MAX", "50")), "hours": 24, "per_minute": 6}, "proposals": {"dir": str(work / "copies")}, "review_dir": str(review), "public_host": "ososcience.duckdns.org", **({"roots_extra": 1} if False else {}), **({"checks": {"Scratch": str(work / "checks.yml")}} if (work / "checks.yml").exists() else {})}))
 if not (work / "profile.yml").exists():   # the author's pen name for this scratch run (the real one is data/profile.yml and is never read here)
     (work / "profile.yml").write_text("pseudonym: Amber Falcon\n")
 if (work / "config_extra.json").exists():   # more config for one test (reviewer_hide, ...)
@@ -69,7 +69,7 @@ try:
         rc = subprocess.run([sys.executable, str(HERE / script)], env=dict(env, WORK=str(work))).returncode
     else:
         pe = " ".join(f"-e URL{i}" for i in range(len(roles)))
-        rc = subprocess.run(f"sg docker -c \"docker run --rm --network host -e NAMES -e TEST_SECS {pe} -v {HERE}:/src:ro -v {work}/out:/out -v {scratch}:/scratch -v {work}/requests:/requests -w /tmp "
+        rc = subprocess.run(f"sg docker -c \"docker run --rm --network host -e NAMES -e TEST_SECS -e W1W {pe} -v {HERE}:/src:ro -v {work}/out:/out -v {scratch}:/scratch -v {work}/requests:/requests -w /tmp "
                             f"mcr.microsoft.com/playwright:v1.49.0-noble sh -c 'npm i -s playwright@1.49.0 >/dev/null 2>&1 && cp /src/{script} . && node {script}'\"", shell=True, env=env).returncode
     stop.set()
 finally:
