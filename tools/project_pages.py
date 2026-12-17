@@ -136,6 +136,13 @@ def home_body(slug, e, all_, dist=None):
     sw = (yaml.safe_load(open(os.path.join(ROOT, "site/map/views.yml"), encoding="utf-8")) or {}).get("source_words", {}).get("en", {})
     src = next((d["url"] for d in e["doors"] if d["id"] == "code" and d["state"] == "ok"), None)
     hist = next((d["url"] for d in e["doors"] if d["id"] == "history" and d["state"] == "ok"), None)
+    # The late papers hook supplies the academic reader for these projects.
+    paper_dir = f"site/projects/{slug}"
+    has_paper = os.path.isfile(os.path.join(ROOT, paper_dir, "paper.yml")) and not e.get("blind")
+    if has_paper and src and src.rstrip("/") == "/git/osos/osos":
+        src = f"/git/osos/osos/src/branch/main/{paper_dir}"
+        if hist:
+            hist = f"/git/osos/osos/commits/branch/main/{paper_dir}"
     b.append('<p class="srcrow">' + (f'<a class="lad-btn srcbtn" href="{E(src)}">{E(sw.get("button", ""))}</a>' if src else "" if e.get("blind") else f'<span class="pc-meta">{E(sw.get("none", ""))}</span>')
              + (f' <a class="lad-next srcalt" href="{E(hist)}">{E(sw.get("history", ""))}</a>' if hist else "") + "</p>")
     if e.get("goal"):
@@ -165,7 +172,7 @@ def home_body(slug, e, all_, dist=None):
         if d["state"] == "ok":
             b.append(f'<li><a class="door" href="{E(d["url"])}" data-door="{d["id"]}"><span class="dn">{E(d["label"])}</span><span class="df">{E(d.get("fact", ""))}</span><span class="go" aria-hidden="true">›</span></a></li>')
     b.append("</ul>")
-    grey = [d["label"].lower() for d in e["doors"] if d["state"] != "ok"]
+    grey = [d["label"].lower() for d in e["doors"] if d["state"] != "ok" and not (has_paper and d["id"] == "read")]
     if grey:    # missing parts collapse into one quiet line, never a list of apologies
         b.append(f'<p class="notyet">Not yet: {E(", ".join(grey))}.</p>')
     b.append(f'<p class="aid2"><a href="/explore/#/map?focus={E(slug)}">See on the map</a></p>')

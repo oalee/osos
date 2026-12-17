@@ -15,6 +15,7 @@
 # Project and proposal statuses: idea, proposal, active, paused, done. Record statuses: open, answered, proposed, accepted, planned, resolved.
 version: 1
 projects:
+  - {slug: open-science-civic-tech, title: "Open science as civic technology", status: active, repo: osos/osos, goal: "Study how people can check scientific claims and propose changes to research tools and rules.", topics: [open-science, civic-tech]}
   - {slug: osos, page: "projects/osos/osos-overview.md", title: "OSOS platform", status: active, repo: osos/osos, goal: "An open platform where research is written, reviewed, explained and reproduced in public.", topics: [platform, open-science]}
   - {slug: wlf-propaganda, page: "projects/wlf-propaganda/wlf-overview.md", title: "Propaganda on Twitter around Woman Life Freedom", status: active, repo: osos/wlf-propaganda, goal: "A paper on propaganda on Twitter around the Woman Life Freedom movement, revised in the open.", topics: [propaganda]}
   - {slug: explaining-propaganda, page: "projects/explaining-propaganda/explaining-propaganda.md", title: "Explaining propaganda", status: idea, repo: osos/explaining-propaganda, goal: "Plain explanations of how propaganda works, for the propaganda paper to build on.", topics: [science-communication, propaganda]}

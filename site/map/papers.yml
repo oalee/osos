@@ -1,0 +1,23 @@
+# Existing reader editions. New projects can instead provide site/projects/<slug>/paper.yml.
+wlf-propaganda:
+  url: /en/wlf-paper/
+  type: Empirical paper
+  status: Thesis under revision
+  summary: A study of political groups and changes in public conversation on Persian Twitter. The analysis describes patterns without establishing causal effects.
+  code_url: /en/wlf-data/
+  history: /git/osos/wlf-propaganda/commits/branch/main/paper
+  questions:
+    - slug: propaganda-and-conversation
+      title: What patterns of propaganda appeared during Woman Life Freedom?
+      answer: The study examines which groups promoted particular messages and how phrases spread. The effect on individual beliefs remains uncertain.
+osos:
+  title: The OSOS platform design
+  url: /en/osos-paper/
+  type: Design paper
+  status: Working draft
+  summary: The original platform design and its proposals for writing, reviewing and reproducing research in public.
+  code_url: /git/osos/osos
+  history: /git/osos/osos/commits/branch/main/site/projects/osos/osos-paper.md
+  questions:
+    - slug: civic-technology
+      answer: The design document proposes a shared workspace where people can inspect the research process. The civic technology paper examines who can change its rules.

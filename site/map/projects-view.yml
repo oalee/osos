@@ -7,6 +7,7 @@
 # Round numbers only on the lead card (the exact ones are the author's call, ticket P0). Nothing here comes from Appendix D.
 # AI draft; the author has not checked the wording.
 projects:
+  open-science-civic-tech: {family: research}
   wlf-propaganda:
     family: research
     lead: true
