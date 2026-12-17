@@ -84,11 +84,6 @@ try:
         G = None
     print("landing:", " ".join(landing_home.build(ROOT, DIST, CFG, block, G)))
 except Exception as e:   # noqa: BLE001
-    print("landing: generator failed (%r); using the copies in shell/" % (e,))
-    for lang, name in (("en", "index.html"), ("fa", "index.fa.html")):
-        if os.path.isdir(os.path.join(DIST, lang)):
-            new, used = fill(open(os.path.join(ROOT, "shell", name), encoding="utf-8").read())
-            open(os.path.join(DIST, lang, "index.html"), "w", encoding="utf-8").write(new)
-    print("landing: the generator failed; the stale copies of the 2026-12-12 landing stand in until it is fixed")
-    for f in ("landing-v3.css", "landing-v3.js"):
-        shutil.copy(os.path.join(ROOT, "shell", f), os.path.join(DIST, "en/_app", f))
+    # a failed generator fails the build, so live keeps the last good landing (the old fallback put the 2026-12-12 landing live on 2026-12-17)
+    print("landing: generator failed (%r); the build stops and live keeps the last good landing" % (e,))
+    sys.exit(1)
