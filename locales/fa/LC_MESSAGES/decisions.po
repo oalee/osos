@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-17 11:27+0000\n"
+"POT-Creation-Date: 2026-12-17 14:38+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -14115,7 +14115,11 @@ msgstr ""
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '  - '
 #: decisions.md
-msgid "Pages affected: [contribute](contribute.md), [about](about.md)"
+#, fuzzy
+#| msgid ""
+#| "Pages affected: [contribute](contribute.md), [about](about.md)"
+msgid ""
+"Pages affected: [contribute](contribute.md), [governance](governance.md)"
 msgstr "صفحه‌های مرتبط: [مشارکت](contribute.md), [درباره‌ی اوسوس](about.md)"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)

@@ -15,7 +15,7 @@ Translations are gettext PO files stored in Git, one per page and language, in `
 
 ## Farsi (fa)
 
-Whole language: 4595 sentences translated (4490 of them AI drafts not yet reviewed by a person, 105 reviewed), 238 fuzzy, 2144 untranslated.
+Whole language: 4593 sentences translated (4488 of them AI drafts not yet reviewed by a person, 105 reviewed), 240 fuzzy, 2144 untranslated.
 
 | Page | Translated / fuzzy / untranslated | AI draft | Reviewed |
 | --- | --- | --- | --- |
@@ -174,15 +174,15 @@ Whole language: 4595 sentences translated (4490 of them AI drafts not yet review
 | [wiki/wiki-version-control.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-version-control.po) | 16 / 0 / 0 | 15 | 1 |
 | [wiki/wiki-vtaiwan.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-vtaiwan.po) | 13 / 0 / 1 | 13 | 0 |
 | [wiki/wiki-woman-life-freedom.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-woman-life-freedom.po) | 17 / 0 / 0 | 16 | 1 |
-| [decisions.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/decisions.po) | 780 / 190 / 493 | 777 | 3 |
+| [decisions.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/decisions.po) | 779 / 191 / 493 | 776 | 3 |
 | [explorations.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/explorations.po) | 236 / 0 / 0 | 236 | 0 |
 | [vision.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/vision.po) | 44 / 0 / 2 | 44 | 0 |
 | [roadmap.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/roadmap.po) | 50 / 0 / 0 | 50 | 0 |
 | [start-a-project.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/start-a-project.po) | 36 / 0 / 0 | 36 | 0 |
 | [contribute.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/contribute.po) | 61 / 0 / 0 | 61 | 0 |
 | [code-of-conduct.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/code-of-conduct.po) | 39 / 0 / 0 | 39 | 0 |
-| [about.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/about.po) | 28 / 0 / 0 | 28 | 0 |
-| [how-it-works.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/how-it-works.po) | 52 / 0 / 0 | 52 | 0 |
+| [governance.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/governance.po) | 28 / 0 / 0 | 28 | 0 |
+| [how-it-works.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/how-it-works.po) | 51 / 1 / 0 | 51 | 0 |
 
 Not translated yet (shown in English, with a notice): 28 pages, 1569 sentences. Pages: `projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md`, `projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md`, `projects/wlf-propaganda/wlf-paper-4-dataset.md`, `projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md`, `projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md`, `projects/wlf-propaganda/wlf-paper-8-appendices.md`, `projects/dev-dashboard/dev-dashboard.md`, `projects/explaining-propaganda/research/video-series-facts.md`, `projects/taiwan-digital-democracy/taiwan-digital-democracy.md`, `projects/taiwan-vtaiwan/taiwan-vtaiwan.md`, `projects/taiwan-polis/taiwan-polis.md`, `projects/taiwan-join/taiwan-join.md`, `projects/taiwan-g0v/taiwan-g0v.md`, `projects/taiwan-mask-map/taiwan-mask-map.md`, `projects/taiwan-1922-sms/taiwan-1922-sms.md`, `projects/taiwan-cofacts/taiwan-cofacts.md`, `projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md`, `projects/taiwan-lessons-for-osos/taiwan-lessons-for-osos.md`, `projects/localization-farsi/localization-farsi.md`, `projects/video-explanations-farsi/video-explanations-farsi.md`, `projects/levels-of-depth/levels-of-depth.md`, `projects/human-knowledge-tree/human-knowledge-tree.md`, `projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md`, `projects/osos-ideas/osos-ideas.md`, `projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md`, `idea-map.md`, `translations.md`, `provenance.md`.
 
@@ -210,11 +210,11 @@ Derived from the design document. How they are made: see the media README (`proj
 | Page | Made by | Prompt | Reviewed by a person |
 | --- | --- | --- | --- |
 | [_parts/sidebar-footer.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/_parts/sidebar-footer.md) | (not recorded) |  | no |
-| [about.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/about.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 01](/provenance/prompts/01-build-myst-public-site-skeleton.md) | no |
 | [code-of-conduct.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/code-of-conduct.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 02](/provenance/prompts/02-write-contribute-and-explainer-content.md) | no |
 | [contribute.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/contribute.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 02](/provenance/prompts/02-write-contribute-and-explainer-content.md) | no |
 | [decisions.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/decisions.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 25](/provenance/prompts/25-w1-navigation-decisions-levels.md) | no |
 | [explorations.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/explorations.md) | AI: claude-opus-5-5, from the Git history, the prompts and the author's instructions | [prompt 43](/provenance/prompts/43-explorations-log-records.md) | no |
+| [governance.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/governance.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 01](/provenance/prompts/01-build-myst-public-site-skeleton.md) | no |
 | [how-it-works.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/how-it-works.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 09](/provenance/prompts/09-restructure-site-language-as-setting.md) | no |
 | [idea-map.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/idea-map.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 32](/provenance/prompts/32-w6-idea-map-and-project-graph.md) | no |
 | [index.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/index.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 31](/provenance/prompts/31-w5-basics-path-retire-tabs-learn-vision.md) | no |

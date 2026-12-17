@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 02:10+0000\n"
+"POT-Creation-Date: 2026-12-17 14:38+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -455,7 +455,9 @@ msgstr ""
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: how-it-works.md
-msgid "More on the [about page](about.md)."
+#, fuzzy
+#| msgid "More on the [about page](about.md)."
+msgid "More on the [governance page](governance.md)."
 msgstr "بیشتر در [صفحه‌ی درباره‌ی اوسوس](about.md)."
 
 # AI draft: claude-sonnet-5-5 (heading only; not yet reviewed by a person)
