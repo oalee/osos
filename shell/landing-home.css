@@ -1,4 +1,4 @@
-/* The DRAFT of the landing page (/en/landing-draft/, tools/landing_draft.py, words: site/landing-draft.yml). Loaded after shell.css
+/* The landing page (/en/, /fa/; tools/landing_home.py, words: site/landing.yml `home`). Loaded after shell.css
    and ladder.css (the video player). It stands on its own: it does not load vision.css, but it speaks the same visual language
    as the vision page (the small kicker, the large headline, one colour and one number per part of the vision, the line with a dot
    per step, the quiet "today" box), so the two pages read as one system. Phone first (375), then 700 and 960 and up.
@@ -89,3 +89,13 @@ html[dir=rtl] .ld-today h2{letter-spacing:0;font-size:14.5px}
   .ld-llinks{grid-column:1;grid-row:2}
   .ld-today{margin-top:40px}
 }
+
+/* the "Vision:" label (the word links to the vision page), the parts of the vision sentence, the line under the video */
+.ld-vlabel{font-size:17px;font-weight:700;margin:0 0 4px!important}
+.ld-vlabel a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.ld-parts{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:16px}
+.ld-parts li{display:flex;align-items:baseline}
+.ld-parts li::before{content:"\2022";margin-inline-end:7px;color:var(--muted)}
+.ld-parts a{display:inline-flex;align-items:center;min-height:32px;font-weight:600}
+.ld-script{font-size:14px;margin-top:8px!important}
+.ld-script a{display:inline-flex;align-items:center;min-height:44px}

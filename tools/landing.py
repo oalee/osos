@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """The home page in two languages (docs/DESIGN-2026-12-12-LANDING-V3.md; the video rule is from docs/PLAN-2026-12-11-LANDING-V2.md).
 Usage: landing.py DIST
-  - writes DIST/en/index.html and DIST/fa/index.html with tools/landing_v3.py (words: site/landing.yml; drawings: tools/landing_art.py);
+  - writes DIST/en/index.html and DIST/fa/index.html with tools/landing_home.py (words: site/landing.yml, `home`);
     the reader's old Farsi home is kept at DIST/fa/about-osos/index.html;
-  - the video of a language is the first video of site/landing.yml that is allowed on the site (video/publish.txt) and is in this
+  - the video of a language is the first video of site/landing.yml (`video`) that is allowed on the site (video/publish.txt) and is in this
     build (variants/video/); when there is none, one 'not ready yet' line stands in its place (never an empty player);
   - copies the landing's styles to DIST/en/_app/.
 No text is typed here: labels come from site/landing.yml."""
@@ -65,7 +65,8 @@ def fill(text):
     return MARK.sub(rep, text), used
 
 
-# The home page of every language is written by tools/landing_v3.py from site/landing.yml (docs/DESIGN-2026-12-12-LANDING-V3.md).
+# The home page of every language is written by tools/landing_home.py from site/landing.yml (`home`; the page of the landing draft, approved
+# by the author on 2026-12-17). The old Landing V3 is history (site/landing-2026-12-16.yml).
 # The reader's old Farsi home moves aside once per base build. If the generator fails, the copies in shell/ (index.html,
 # index.fa.html) are used with their video filled, so the site never loses its home page.
 fa_dir = os.path.join(DIST, "fa"); fa = os.path.join(fa_dir, "index.html")
@@ -76,13 +77,18 @@ os.makedirs(os.path.join(DIST, "en/_app"), exist_ok=True)
 shutil.copy(os.path.join(ROOT, "shell/landing.css"), os.path.join(DIST, "en/_app/landing.css"))
 try:
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import landing_v3
-    print("landing:", " ".join(landing_v3.build(ROOT, DIST, CFG, block, VID)))
+    import landing_home
+    try:
+        G = json.load(open(os.path.join(DIST, "api", "graph-views.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        G = None
+    print("landing:", " ".join(landing_home.build(ROOT, DIST, CFG, block, G)))
 except Exception as e:   # noqa: BLE001
     print("landing: generator failed (%r); using the copies in shell/" % (e,))
     for lang, name in (("en", "index.html"), ("fa", "index.fa.html")):
         if os.path.isdir(os.path.join(DIST, lang)):
             new, used = fill(open(os.path.join(ROOT, "shell", name), encoding="utf-8").read())
             open(os.path.join(DIST, lang, "index.html"), "w", encoding="utf-8").write(new)
+    print("landing: the generator failed; the stale copies of the 2026-12-12 landing stand in until it is fixed")
     for f in ("landing-v3.css", "landing-v3.js"):
         shutil.copy(os.path.join(ROOT, "shell", f), os.path.join(DIST, "en/_app", f))

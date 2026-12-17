@@ -272,7 +272,7 @@ def build(root, dist, cfg, block, vid_dir):
 
 if __name__ == "__main__":
     ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    CFG = yaml.safe_load(open(os.path.join(ROOT, "site/landing.yml"), encoding="utf-8"))
+    CFG = yaml.safe_load(open(os.path.join(ROOT, "site/landing-2026-12-16.yml"), encoding="utf-8"))
     if sys.argv[1:] == ["--shell"]:
         for lang, name in (("en", "index.html"), ("fa", "index.fa.html")):
             open(os.path.join(ROOT, "shell", name), "w", encoding="utf-8").write(render(ROOT, None, CFG, lang))

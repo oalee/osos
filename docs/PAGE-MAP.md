@@ -23,7 +23,7 @@ author one question: "which page?".
 
 | Page (address) | Its one job | Belongs there | Data, builder | Must NOT go there |
 |---|---|---|---|---|
-| **Landing** `/en/`, `/fa/` | Say what OSOS is in 30 seconds | See section 2: a fixed list of blocks | `site/landing.yml` (v3), `tools/landing_v3.py`, `tools/landing_art.py`, `shell/landing-v3.css/js` | Any single problem, idea, project, video series, decision, news, status, counts, lists of parts |
+| **Landing** `/en/`, `/fa/` | Say what OSOS is in 30 seconds | See section 2: a fixed list of blocks | `site/landing.yml` (`home`; its `video` and `schools` are read by `tools/landing.py` and `tools/vision_page.py`), `tools/landing_home.py`, `shell/landing-home.css` (the Landing V3 files are kept only as the stale fallback shell) | Any single problem, idea, project, video series, decision, news, status, counts, lists of parts |
 | **Vision** `/en/vision/`, `/fa/vision/` | The world OSOS wants, in a minute: the points of the vision, each as an end state | Per point: the world today, the world we want, one quiet "how we get there" line, one honest line of what exists today; how to take part. The vision sentence itself is the objective record, shared with the landing | `site/vision.yml` (the vision sentence is typed there since 2026-12-17; the older wording is history in `site/vision-2026-12-16.yml`), `tools/vision_page.py`, `shell/vision.css`, `shell/vision-draft.css` (`site/vision.md` and its PO file are written by `vision_page.py --text`) | Implementation ideas as headings (they are Ideas). AI process rules, record ids, status lists. A point the vision sentence does not have |
 | **Problems** `/en/problems/`, `/en/problems/<id>/` | What is wrong or unknown in the world or the research, and what answers it | One file per problem: plain words, facts with sources, owner, stage, proposals, the case it belongs to. Every problem belongs to a project. The platform's own open problems and questions are listed as one group that links to the platform project (design, not built) | `site/problems/<id>.yml`, `site/messages/problems/`, `tools/problems.py`, `shell/problem.js/css` | Bugs of the site or code (dev workbench). The platform's problems mixed in with the world's. Ideas for features. The story of a study (case page) |
 | **Projects** `/en/projects/` | Find a project | One row per project and proposal, from the records | `site/map/graph.yml` (projects), `site/map/projects-view.yml`, `tools/project_pages.py index`, `shell/projects.js` | Text about one project. Hand-written rows. Problems or ideas as rows |
@@ -51,15 +51,18 @@ author asks.
 
 ## 2. The landing page
 
-What it holds today, top to bottom (`body()` in `tools/landing_v3.py`). This is the whole list:
+What it holds today, top to bottom (`page()` in `tools/landing_home.py`; replaced the Landing V3 on 2026-12-17, the author approved the
+landing draft "but also have Vision: linked to the vision page"). This is the whole list:
 
-1. `h1`: the name, "OSOS: Open Source Open Science".
-2. The vision: label `vision_label`, the sentence read from the objective record (site/map/graph.yml, goals), one link per part.
-3. `lead`: the plain opening, and `why`: one link to the OSOS project home.
-4. `video`: the "What is OSOS" video, with `script_link`.
-5. The picture: open science in the middle and the five schools (`schools`), each with what it asks, how OSOS does it, ideas.
-6. More principles, the source line (Fecher and Friesike 2014), the detail switch.
-7. `doors`: three ways on. `quiet`: quiet links. `honest`: the one line about who built it.
+1. The kicker "OSOS · Open Source Open Science", then the label "Vision:" (the word links to `/en/vision/`, `/fa/vision/`) and the
+   headline `h1`: the head of the vision sentence, read from the objective record (site/map/graph.yml, goals). Under it the parts of
+   the sentence, one link each (`vision_links`). Then `lead`: what OSOS is in two sentences.
+2. `video`: the "What is OSOS" video, with `script_link`.
+3. `do`: what you can do here, four things (learn, check, carry further, work together), each with what exists today and one link.
+4. `life`: one question followed through its life (a real example, with its sources named in the yaml header).
+5. `today`: where this stands today. `more`: the quiet links, everything in the open.
+
+The older landing (picture of the five schools, three doors) is history in `site/landing-2026-12-16.yml`.
 
 Rules:
 
@@ -86,7 +89,7 @@ Worked examples from this project:
 | Content | Goes to | Not to |
 |---|---|---|
 | "The first problem is propaganda; first case study Woman Life Freedom" (2026-12-16) | `site/problems/propaganda.yml`, with `case: wlf-propaganda`; the story stays on `/en/case/wlf-propaganda/` | A landing block |
-| The vision sentence reworded, labelled "Vision:" (2026-12-16) | The objective record plus `vision_label` in `site/landing.yml`: the author named the landing | Any other landing block |
+| The vision sentence reworded, labelled "Vision:" (2026-12-16) | The objective record plus `vision_word` in `site/landing.yml` (`home`): the author named the landing | Any other landing block |
 | "Language switch crashed" (2026-12-10) | Dev workbench and the decisions log: "technical problem, not a Problem about the idea" | Problems, idea map, Explorer |
 | "Papers are written on the platform, not in Overleaf" (D-042) | A D record in `site/decisions.md` and graph.yml, linked from its principle | A landing claim, a project page paragraph |
 | Ideas in five categories: education, open science, platform, digital democracy, computational propaganda | `site/map/areas.yml` and `ideas.yml`, shown in Ideas | Landing tiles (rejected 2026-12-12) |

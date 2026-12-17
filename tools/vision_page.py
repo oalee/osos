@@ -68,7 +68,7 @@ def schools(t, lang):
     """open science in its five meanings: the five schools of the landing (their plain names and short lines are read from
     site/landing.yml, never typed here), as one row; one link to where each is shown in full"""
     sc = t["schools"]
-    S = (((load("site/landing.yml").get("v3") or {}).get(lang) or {}).get("schools") or [])[1:]   # the first entry is the middle, not a school
+    S = ((load("site/landing.yml").get("schools") or {}).get(lang) or [])
     li = "".join("<li><b>%s</b><span>%s</span></li>" % (E(x["name"]), E(x["sub"])) for x in S)
     return ('<section class="vz-schools vd-sch" id="open-science" aria-labelledby="h-schools"><h2 id="h-schools">%s</h2><p class="vz-sub">%s</p><ol>%s</ol>'
             '<p class="vz-slink"><a href="%s">%s</a> <span>%s</span></p></section>') % (E(sc["h"]), E(sc["sub"]), li, E(sc["link"]["href"]), E(sc["link"]["text"]), E(sc["source"]))

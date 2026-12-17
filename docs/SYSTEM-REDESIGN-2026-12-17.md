@@ -257,6 +257,8 @@ get their own design note first.
 
 ## 6. The preview of the landing
 
+**Update 2026-12-17 (later): the author approved this draft as the landing. It is now /en/ and /fa/ (words `site/landing.yml` `home`, builder `tools/landing_home.py`, styles `shell/landing-home.css`); /en/landing-draft/ redirects to /en/. The text below describes the draft as it was.**
+
 **Address:** `/en/landing-draft/` and `/fa/landing-draft/`. Not linked from anywhere, marked noindex. The landing, its data
 file and its builder are untouched.
 **Files:** words `site/landing-draft.yml`, builder `tools/landing_draft.py`, styles `shell/landing-draft.css`, build hook

@@ -24,254 +24,223 @@ video:
     minutes: "{n} دقیقه"
     persian_digits: true
 # ---------------------------------------------------------------------------------------------------------------------------------
-# The home page (Landing V3, docs/DESIGN-2026-12-12-LANDING-V3.md): written by tools/landing_v3.py to /en/ and /fa/. All its words
-# are here, none in code. One picture: "Open science" in the middle, the five schools of Fecher and Friesike (2014) around it, in the
-# order of the layman video. The first entry (`see`) is the middle: transparency, what the five share (not a school of the paper).
-# `name` is the plain name, `sub` the words under it. `scene` is the scene of the video (its captions tell the time).
-# In the English block, used for every language: `principle` is the record of site/map/principles.yml (its implementations, each
-# with its why, and the paper's own words come from there); `areas` are the idea areas of site/map/areas.yml whose ideas are shown
-# (an area may stand under two schools, an idea is shown once); `ideas` are records shown first.
-# `alt_open` / `alt_closed` are the text alternatives of the drawings (tools/landing_art.py; the closed drawings are kept for a
-# later Closed / Open switch). AI DRAFT (claude-fable-5-2, 2026-12-12), not reviewed by a person.
-v3:
+# The home page (/en/, /fa/), written by tools/landing_home.py. Approved by the author on 2026-12-17: the page that was the landing
+# draft, with "Vision:" linked to the vision page. All its words are here, except the vision: the head and the parts of the vision
+# sentence are read from the objective record (site/map/graph.yml, goals), so it is one sentence everywhere. `h1` below is only the
+# fallback if the record cannot be read. In Farsi, `vision` is the translation of that sentence; it is used only while `of` is still
+# the record's sentence. `vision_links` gives each part of the sentence, in order, the place where it happens.
+# The older landing (Landing V3) is history in site/landing-2026-12-16.yml.
+# Where the facts of `life` come from (read on 2026-12-17): site/problems/truth-about-iran-online.yml (`title`, `raised_by`, facts[0],
+# facts[1]) and site/proposals/wlf-labelling.md (status: proposal, not started; no funding yet; 3,000 posts).
+# Provenance: AI DRAFT (claude-fable-5-2, 2026-12-17), approved by the author on 2026-12-17, not otherwise reviewed by a person. The `fa`
+# block is an AI draft translation, not checked by a native speaker.
+# ---------------------------------------------------------------------------------------------------------------------------------
+home_provenance:
+  made_by: 'AI: claude-fable-5-2, from the author''s direction of 2026-12-17'
+  model: claude-fable-5-2
+  date: '2026-12-17'
+  human_reviewed: false
+  fa: AI draft translation (claude-fable-5-2, 2026-12-17), not checked by a native speaker
+
+# The plain names of the five schools of open science (Fecher and Friesike, 2014), read by tools/vision_page.py for the vision page.
+schools:
+  en:
+  - name: Access
+    sub: knowledge free for everyone
+  - name: The public
+    sub: science for and with the public
+  - name: Collaboration
+    sub: research done together
+  - name: Open tools
+    sub: shared, open to inspect
+  - name: Measurement
+    sub: fair credit
+  fa:
+  - name: دسترسی
+    sub: دانش رایگان برای همه
+  - name: مردم
+    sub: علم برای مردم و با مردم
+  - name: همکاری
+    sub: تحقیق با هم
+  - name: ابزار باز
+    sub: مشترک و قابل بررسی
+  - name: سنجش
+    sub: ارزش منصفانه
+
+home:
   en:
     dir: ltr
-    title: "OSOS: Open Source Open Science"
-    description: "Open science means the work is open, not only the result: everyone can see it, check it and add to it. OSOS is a place to do science this way."
-    h1: "OSOS: Open Source Open Science"
-    # The vision under the name is the sentence of the objective record (site/map/graph.yml, goals), read at build. A sentence of the
-    # form "head: part; part; part" is set as the head and one short line per part; `vision_links` gives each part, in order, the
-    # place where it happens (used only when there are as many links as parts).
-    vision_label: "Vision:"
-    vision_links: ["/en/learn/", "/explore/#/ideas", "/en/problems/"]
-    lead: "Science is how we find out what is true. Most of the time we only get the result, not the work behind it. Open science means the work is open too: everyone can see it, check it and add to it. OSOS is a place to do science this way."
-    why: {text: "Why it matters, and how OSOS works", href: /en/projects/osos/}
-    script_link: "The text this video is made from: read it, see how it is made, suggest a change"
-    ask: "Open science asks"
-    here: "On OSOS"
-    plain: "Plain words"
-    expert: "More detail"
-    depth_label: "How much detail"
-    watch_part: "Watch this part"
-    source: "The five come from Fecher and Friesike (2014), “Open Science: One Term, Five Schools of Thought”, who call them schools of thought. Transparency is not one of their five: it runs through all of them. The plain names and the wording here are ours."
-    source_href: "https://doi.org/10.1007/978-3-319-00026-8_2"
-    source_link: "doi:10.1007/978-3-319-00026-8_2"
-    x_h: "People mean five different things by open science. OSOS connects them."
-    x_hint: "Choose one to see what it asks for, how OSOS does it, and the ideas for it."
-    x_label: "What people mean by open science"
-    paper_says: "The paper:"
-    impl_h: "How OSOS does it"
-    more_h: "More principles OSOS keeps"
-    rules_h: "How we build"
-    hub: "Open science"
-    ideas_h: "Ideas for this"
-    ideas_all: "All ideas in"
-    next_h: "Where next"
-    doors:
-      # {question} is the question of the lead project's case file (site/projects/<lead>/case.yml, case.fa.yml), {slug} its folder: read at build
-      - {title: "Follow one real study", text: "{question}", href: "/en/case/{slug}/"}
-      - {title: "See the ideas and who has them", text: "Every idea is tied to a person, a problem and a project.", href: "/explore/#/people/@author"}
-      - {title: "Add your idea or doubt", text: "Say what is missing or wrong. Sending opens soon.", href: "/explore/#/add"}
-    quiet:
-      - {text: "The paper about OSOS", href: /en/osos-paper/}
-      - {text: "Method", href: /en/osos-method/}
-      - {text: "Source of this page in Git", href: /git/osos/osos/src/branch/main/site/landing.yml}
-    honest: 'Built by <a href="/explore/#/people/@author">one researcher</a> with AI. Every page is an AI draft until a person has reviewed it.'
-    foot_note: "AI drafts, not reviewed by a person"
-    schools:
-      - key: see
-        principle: transparency
-        scene: 9
-        name: "Open science"
-        sub: "the work is open, not only the result"
-        title: "Open science: you can see the work"
-        areas: [platform, science]
-        school: "Transparency is not one of the five schools of thought of the paper. It runs through all of them."
-        asks: "The work is open, not only the result. Transparency runs through all of it: you can see the work, every change and who decided."
-        here: "Every page links to its source and its history. Decisions are written down in public."
-        closed: "You get only the result. You can trust it, or not."
-        links: [{text: Decisions, href: /en/decisions/}, {text: Who made what, href: /en/provenance/}]
-        alt_open: "Drawing: a study shown as a building with a glass wall. A person outside sees the question, the test, the measurement, the result and every earlier version."
-        alt_closed: "Drawing: the same building with its wall covered. Only the result comes out, and the person outside has a question."
-      - key: read
-        principle: understandable
-        scene: 4
-        name: "Access"
-        sub: "knowledge free for everyone"
-        title: "Access: knowledge free for everyone to read and understand"
-        areas: [education, design]
-        school: "Democratic school. The author puts education here, with access; the paper puts explaining science to the public under the Public school."
-        asks: "Knowledge should be open to everyone, not only to people who pay or who studied the subject."
-        here: "Everything is free to read, with no account. Every idea starts in the simplest words and goes deeper step by step."
-        closed: "The paper costs money and is written only for experts."
-        links: [{text: Wiki, href: /en/wiki/}, {text: Cases and videos, href: /en/case/}]
-        alt_open: "Drawing: an open gate. A person reaches the same idea on two pages: a short page with a picture and a long, detailed page."
-        alt_closed: "Drawing: a person stopped at a gate that asks for money. Behind it is one dense, locked page."
-      - key: part
-        principle: public
-        scene: 5
-        name: "The public"
-        sub: "science for and with the public"
-        title: "Science for and with the public"
-        areas: [participation, civic-tech, digital-democracy]
-        school: "Public school. Citizen science is one of its tools."
-        asks: "Science should be made accessible to the public, and citizens should be able to take part in it."
-        here: "The open problems and questions are public. Sending your own opens soon."
-        closed: "Only researchers ask the questions and collect the answers."
-        links: [{text: Problems and questions, href: /en/problems/}]
-        alt_open: "Drawing: four homes each send a small count to one shared study, and a question goes back to the researcher."
-        alt_closed: "Drawing: one researcher alone with a small study. The homes around are not connected to it."
-      - key: together
-        principle: collaboration
-        scene: 6
-        name: "Collaboration"
-        sub: "research done together"
-        title: "Collaboration: people do research together"
-        areas: [participation]
-        school: "Pragmatic school."
-        asks: "Research gets better when people work on it together."
-        here: "Authors and reviewers write and comment on the same paper in a shared editor. It is invite only for now."
-        closed: "Each team works alone, so both make the same mistake."
-        links: [{text: Write together, href: /edit/}]
-        alt_open: "Drawing: four people around one page. Each has written lines on it in their own colour."
-        alt_closed: "Drawing: two people with a wall between them. Each has their own page, with the same mistake on it."
-      - key: tools
-        principle: open-infrastructure
-        scene: 7
-        name: "Open tools"
-        sub: "shared, open to inspect"
-        title: "Open tools that keep every version"
-        areas: [platform]
-        school: "Infrastructure school."
-        asks: "Research needs open tools that anyone can use and inspect."
-        here: "Every project keeps its full history. A paper can be updated, and every earlier version stays."
-        closed: "Data and tools are private, so nobody can build on them."
-        links: [{text: Code and history, href: /git/osos/osos}]
-        alt_open: "Drawing: three houses on one shared road that carries text and data. A new house joins the road in one step."
-        alt_closed: "Drawing: three houses, each with its own short road that ends at a barrier. A new house cannot reach any of them."
-      - key: value
-        principle: measurement
-        scene: 8
-        name: "Measurement"
-        sub: "fair credit"
-        title: "Measurement: you can see what it achieved and what it cost"
-        areas: [funding]
-        ideas: [osos/I-052]   # the author (2026-12-12): money, credit and deliverables go under measurement, and so does how much each person collaborated
-        school: "Measurement school."
-        asks: "There should be new, open ways to show what research is worth."
-        here: "Every project lists results that can be checked, and its costs are public."
-        closed: "Research is judged by one number: how often other papers mention it."
-        links: [{text: Projects and their deliverables, href: /en/projects/}, {text: Costs, href: /en/finances/}]
-        alt_open: "Drawing: scales. On one pan a card with the number of mentions. On the other pan shared data, a found mistake and a lesson, which weigh more."
-        alt_closed: "Drawing: scales with only a card with the number of mentions on one pan. The other pan is empty."
-  fa:   # AI translation (claude-fable-5-2), not checked by a native speaker. The five titles, asks and here lines are the ones of shell/index.fa.html.
+    title: 'OSOS: Open Source Open Science'
+    description: 'Open science means the work is open, not only the result: everyone can see it, check it and add to it. OSOS is a place to do
+      science this way.'
+    kicker: OSOS · Open Source Open Science
+    h1: Science that everyone can learn, check and carry further
+    lead: 'OSOS is an open place to do science. The work is open, not only the result: every idea is kept with its evidence, its open questions
+      and its history, so an idea can outlive the person who brought it.'
+    do_h: What you can do here
+    today_label: 'Today:'
+    do:
+    - key: learn
+      verb: Learn
+      text: Start from a question or a subject, in plain words, and go as deep as you want.
+      today: a first course on how science works, and first videos.
+      link:
+        text: Start learning
+        href: /en/learn/
+    - key: check
+      verb: Check
+      text: 'See what a claim rests on: the study, its data, who wrote it and every earlier version.'
+      today: one study can be followed from its question to its data.
+      link:
+        text: Follow one real study
+        href: /en/case/wlf-propaganda/
+    - key: carry
+      verb: Carry further
+      text: Every idea is written down with who brought it and what is still open, so someone else can pick it up.
+      today: the ideas of the first researcher. Writing is by invitation.
+      link:
+        text: See the ideas
+        href: /explore/#/ideas
+    - key: together
+      verb: Work together
+      text: Say what is wrong in the world, see what is known about it, and weigh what could be done.
+      today: the first problems are written up, each with its facts and sources.
+      link:
+        text: See the problems
+        href: /en/problems/
+    life:
+      h: One question, followed
+      sub: This is how it works, on a real example from OSOS. Nothing here is finished, and the record says so.
+      steps:
+      - did: Someone asks
+        text: “I can't tell what is true about Iran online.”
+        note: A sentence from a person, as the first study quotes it.
+      - did: A study brings evidence
+        text: On Persian Twitter, during the Woman Life Freedom protests, three small groups of accounts stood out. Most users were in no group.
+        note: The first study on OSOS.
+      - did: A doubt stays on the record
+        text: A group that stands out is a pattern in the data. It does not say who ran it or why, and no post has been read and labelled by a
+          person.
+        note: Written beside the finding, not hidden.
+      - did: 'Open: someone can carry it on'
+        text: A proposal to have people label 3,000 posts is written up. It has not started and has no funding yet.
+        note: The next person starts from here, not from zero.
+      links:
+      - text: Read the study in short parts
+        href: /en/case/wlf-propaganda/
+      - text: The problem and the proposal
+        href: /en/problems/truth-about-iran-online/
+    today:
+      h: Where this stands today
+      text: 'OSOS started in December 2026 and it is small: one researcher, a first paper being written, the first problems written up. Reading
+        is open to everyone; writing is by invitation for now. Most of the text was drafted by AI and says so until a person has reviewed it.'
+    more:
+      h: Everything is in the open
+      links:
+      - text: The projects
+        href: /en/projects/
+      - text: What it has cost
+        href: /en/finances/
+      - text: Who made what, people and AI
+        href: /en/provenance/
+      - text: Every decision
+        href: /en/decisions/
+      - text: The code and every change
+        href: /git/osos/osos
+    vision_label: 'Vision:'
+    vision_word: Vision
+    script_link: 'The text this video is made from: read it, see how it is made, suggest a change'
+    foot_note: AI drafts, not reviewed by a person
+    vision_links:
+    - /en/learn/
+    - /explore/#/ideas
+    - /en/problems/
+  fa:
     dir: rtl
-    title: "OSOS: علم باز، متن‌باز"
-    description: "علم باز یعنی خودِ کار هم باز باشد، نه فقط نتیجه: هر کسی بتواند آن را ببیند، بسنجد و چیزی به آن اضافه کند."
-    h1: '<span lang="en" dir="ltr">OSOS</span>: علم باز، متن‌باز'
-    lead: 'علم راهی است برای فهمیدن این‌که چه چیزی درست است. بیشتر وقت‌ها فقط نتیجه به دست ما می‌رسد، نه کاری که پشت آن بوده است. علم باز یعنی خودِ کار هم باز باشد: هر کسی بتواند آن را ببیند، آن را بسنجد و چیزی به آن اضافه کند. <span lang="en" dir="ltr">OSOS</span> جایی است برای این‌جور علم.'
-    # the vision line: the Farsi of the objective record's sentence (AI translation). It is shown only while `of` is still that record's
-    # sentence, word for word; when the record changes, the English sentence is shown (marked English) until this is translated again.
-    vision_label: "چشم‌انداز:"
-    vision: {of: "Science that everyone can learn, check and carry further: anyone can learn anything, in the way and at the depth that suits them; anyone can check an idea against its evidence and carry it further, whoever they are and whenever they come; and together we work on the problems we share, in the open.", text: "علمی که هر کسی بتواند یاد بگیرد، بسنجد و ادامه بدهد: هر کسی می‌تواند هر چیزی را یاد بگیرد، به شیوه و در عمقی که به کارش می‌آید؛ هر کسی می‌تواند یک ایده را با شواهدش بسنجد و آن را ادامه بدهد، هر که باشد و هر زمان که بیاید؛ و با هم، جلوی چشم همه، روی مشکل‌های مشترکمان کار می‌کنیم."}
-    ai: "ترجمهٔ هوش مصنوعی؛ هنوز هیچ فارسی‌زبانی آن را بازبینی نکرده است."
-    why: {text: "چرا مهم است و OSOS چطور کار می‌کند (به انگلیسی)", href: /en/projects/osos/}
-    script_link: "متنی که این ویدیو از آن ساخته شده: آن را بخوانید، ببینید چطور ساخته می‌شود، تغییری پیشنهاد کنید"   # AI translation, not checked
-    ask: "علم باز می‌خواهد"
-    here: "در OSOS"
-    plain: "ساده"
-    expert: "با جزئیات"
-    depth_label: "چقدر جزئیات"
-    watch_part: "همین بخش را ببینید"
-    source: "این پنج تا از نوشتهٔ فِچِر و فریزیکه (۲۰۱۴) گرفته شده است که آن‌ها را مکتب فکری می‌نامند. شفافیت یکی از آن پنج تا نیست: در همهٔ آن‌ها هست. نام‌های ساده و جمله‌بندی از ماست."
-    source_href: "https://doi.org/10.1007/978-3-319-00026-8_2"
-    source_link: "doi:10.1007/978-3-319-00026-8_2"
-    x_h: "مردم از علم باز پنج چیز مختلف در نظر دارند. OSOS آن‌ها را به هم وصل می‌کند."
-    x_hint: "یکی را انتخاب کنید تا ببینید چه می‌خواهد و OSOS برایش چه می‌کند."
-    x_label: "آنچه مردم از علم باز در نظر دارند"
-    paper_says: "در مقاله:"
-    hub: "علم باز"
-    ideas_h: "ایده‌ها برای این (به انگلیسی)"
-    ideas_all: "همهٔ ایده‌ها در"
-    next_h: "بعد کجا بروم"
-    doors:
-      - {title: "یک تحقیق واقعی را دنبال کنید", text: "{question}", href: "/fa/case/{slug}/"}
-      - {title: "ایده‌ها و صاحبانشان را ببینید", text: "هر ایده به یک آدم، یک مسئله و یک پروژه وصل است. (به انگلیسی)", href: "/explore/#/people/@author"}
-      - {title: "ایده یا تردید خودتان را بگویید", text: "بگویید چه چیزی کم است یا اشتباه است. فرستادن به‌زودی ممکن می‌شود.", href: "/explore/#/add"}
-    quiet:
-      - {text: "متن این صفحه در گیت", href: /git/osos/osos/src/branch/main/site/landing.yml}
-    honest: 'این سایت را <a href="/explore/#/people/@author">یک محقق</a> با کمک هوش مصنوعی می‌سازد. هر صفحه، تا وقتی آدمی آن را بازبینی نکرده، پیش‌نویسِ هوش مصنوعی است.'
-    foot_note: "AI translation, not checked by a native speaker"
-    schools:
-      - key: see
-        scene: 9
-        name: "علم باز"
-        sub: "خودِ کار باز است، نه فقط نتیجه"
-        title: "علم باز: خودِ کار را می‌بینید"
-        school: "شفافیت یکی از پنج مکتب فکریِ آن مقاله نیست. در همهٔ آن‌ها هست."
-        asks: "خودِ کار باز است، نه فقط نتیجه. شفافیت در همهٔ آن هست: خودِ کار را می‌بینید، هر تغییری را که در آن داده شده، و این‌که چه کسی تصمیم گرفته است."
-        here: "هر صفحه به متن اصلی و تاریخچه‌اش وصل است. تصمیم‌ها جلوی چشم همه نوشته می‌شوند."
-        closed: "فقط نتیجه به دست شما می‌رسد. یا باید به آن اعتماد کنید، یا نکنید."
-        links: []
-        alt_open: "نقاشی: یک تحقیق به شکل ساختمانی با دیوار شیشه‌ای. آدمی از بیرون پرسش، آزمایش، اندازه‌گیری، نتیجه و همهٔ نسخه‌های قبلی را می‌بیند."
-        alt_closed: "نقاشی: همان ساختمان با دیوار پوشیده. فقط نتیجه بیرون می‌آید و آدمِ بیرون سؤال دارد."
-      - key: read
-        scene: 4
-        name: "دسترسی"
-        sub: "دانش رایگان برای همه"
-        title: "دسترسی: دانش رایگان برای همه، برای خواندن و فهمیدن"
-        school: "مکتب دموکراتیک. نویسنده آموزش را هم این‌جا، کنار دسترسی، می‌گذارد؛ مقاله توضیح دادن علم برای مردم را در مکتب عمومی می‌گذارد."
-        asks: "دانش برای همه باشد، نه فقط برای کسانی که پول می‌دهند یا آن رشته را خوانده‌اند."
-        here: "خواندن همه‌چیز رایگان است و ثبت‌نام نمی‌خواهد. هر موضوع اول با ساده‌ترین کلمه‌ها توضیح داده می‌شود و بعد قدم‌به‌قدم کامل‌تر می‌شود."
-        closed: "خواندن مقاله پول می‌خواهد و فقط برای متخصص‌ها نوشته شده است."
-        links: []
-        alt_open: "نقاشی: دروازه‌ای باز. آدمی به یک ایده در دو صفحه می‌رسد: صفحه‌ای کوتاه با تصویر و صفحه‌ای بلند با جزئیات."
-        alt_closed: "نقاشی: آدمی پشت دروازه‌ای که پول می‌خواهد مانده است. پشت دروازه یک صفحهٔ فشرده و قفل‌شده است."
-      - key: part
-        scene: 5
-        name: "مردم"
-        sub: "علم برای مردم و با مردم"
-        title: "علم برای مردم و با مردم"
-        school: "مکتب عمومی. علم شهروندی یکی از ابزارهای آن است."
-        asks: "علم فقط مال دانشمندان نیست. مردم هم باید بتوانند در آن شریک شوند."
-        here: "مسئله‌ها و پرسش‌های باز را همه می‌توانند ببینند. فرستادن پرسشِ خودتان به‌زودی ممکن می‌شود."
-        closed: "فقط محقق‌ها سؤال می‌پرسند و جواب‌ها را جمع می‌کنند."
-        links: []
-        alt_open: "نقاشی: چهار خانه هر کدام یک شمارش کوچک را به یک تحقیق مشترک می‌فرستند و یک سؤال به محقق برمی‌گردد."
-        alt_closed: "نقاشی: یک محقق تنها با یک تحقیق کوچک. خانه‌های اطراف به آن وصل نیستند."
-      - key: together
-        scene: 6
-        name: "همکاری"
-        sub: "تحقیق با هم"
-        title: "همکاری: آدم‌ها با هم تحقیق کنند"
-        school: "مکتب عمل‌گرا."
-        asks: "تحقیق وقتی بهتر می‌شود که آدم‌ها با هم روی آن کار کنند."
-        here: "نویسنده‌ها و کسانی که کار را بررسی می‌کنند روی یک متن مشترک می‌نویسند و نظر می‌دهند. این بخش فعلاً فقط با دعوت باز است."
-        closed: "هر گروه تنها کار می‌کند و هر دو همان اشتباه را می‌کنند."
-        links: []
-        alt_open: "نقاشی: چهار نفر دور یک صفحه. هر کدام با رنگ خودش خط‌هایی روی آن نوشته است."
-        alt_closed: "نقاشی: دو نفر که دیواری بینشان است. هر کدام صفحهٔ خودش را دارد و روی هر دو همان اشتباه هست."
-      - key: tools
-        scene: 7
-        name: "ابزار باز"
-        sub: "مشترک و قابل بررسی"
-        title: "ابزارهای باز که همهٔ نسخه‌ها را نگه می‌دارند"
-        school: "مکتب زیرساخت."
-        asks: "تحقیق ابزارهای باز لازم دارد: ابزارهایی که هر کسی بتواند از آن‌ها استفاده کند و درونشان را ببیند."
-        here: "هر پروژه همهٔ تاریخچه‌اش را نگه می‌دارد. یک مقاله می‌تواند عوض شود و نسخه‌های قبلی‌اش سر جایشان می‌مانند."
-        closed: "داده‌ها و ابزارها خصوصی‌اند و کسی نمی‌تواند چیزی روی آن‌ها بسازد."
-        links: []
-        alt_open: "نقاشی: سه خانه کنار یک جادهٔ مشترک که متن و داده را می‌برد. خانه‌ای تازه با یک قدم به جاده وصل می‌شود."
-        alt_closed: "نقاشی: سه خانه که هر کدام جادهٔ کوتاه خودش را دارد و به مانع می‌رسد. خانهٔ تازه به هیچ‌کدام راه ندارد."
-      - key: value
-        scene: 8
-        name: "سنجش"
-        sub: "ارزش منصفانه"
-        title: "سنجش: ببینید چه به دست آمد و چقدر خرج شد"
-        school: "مکتب سنجش."
-        asks: "راه‌های تازه و باز لازم است تا ارزش یک تحقیق دیده شود."
-        here: "هر پروژه نتیجه‌هایی را فهرست می‌کند که می‌شود آن‌ها را سنجید، و هزینه‌هایش هم عمومی است."
-        closed: "ارزش تحقیق را با یک عدد می‌سنجند: مقاله‌های دیگر چند بار از آن نام برده‌اند."
-        links: []
-        alt_open: "نقاشی: ترازو. در یک کفه کارتی با تعداد نام‌بردن‌ها. در کفهٔ دیگر دادهٔ مشترک، اشتباهِ پیداشده و یک درس، که سنگین‌ترند."
-        alt_closed: "نقاشی: ترازویی که فقط در یک کفه‌اش کارتی با تعداد نام‌بردن‌ها هست. کفهٔ دیگر خالی است."
+    title: 'OSOS: علم باز، متن‌باز'
+    description: 'علم باز یعنی خودِ کار هم باز باشد، نه فقط نتیجه: هر کسی بتواند آن را ببیند، بسنجد و چیزی به آن اضافه کند.'
+    kicker: OSOS · علم باز، متن‌باز
+    h1: علمی که هر کسی بتواند یاد بگیرد، بسنجد و ادامه بدهد
+    lead: 'OSOS جایی باز برای علم‌ورزی است. این‌جا خودِ کار باز است، نه فقط نتیجه: هر ایده با شواهدش، پرسش‌های بازش و سرگذشتش نگه داشته می‌شود،
+      تا ایده بیشتر از کسی که آن را آورده عمر کند.'
+    do_h: این‌جا چه کار می‌توانید بکنید
+    today_label: 'امروز:'
+    do:
+    - key: learn
+      verb: یاد گرفتن
+      text: از یک پرسش یا یک موضوع شروع کنید، به زبان ساده، و تا هر عمقی که می‌خواهید پیش بروید.
+      today: اولین درس دربارهٔ این‌که علم چطور کار می‌کند، و اولین ویدیوها.
+      link:
+        text: یادگیری را شروع کنید
+        href: /fa/learn/
+    - key: check
+      verb: سنجیدن
+      text: 'ببینید هر ادعا به چه چیزی تکیه دارد: پژوهش، داده‌هایش، نویسنده‌اش و همهٔ نسخه‌های قبلی‌اش.'
+      today: یک پژوهش را می‌شود از پرسشش تا داده‌هایش دنبال کرد.
+      link:
+        text: یک پژوهشِ واقعی را دنبال کنید
+        href: /fa/case/wlf-propaganda/
+    - key: carry
+      verb: ادامه دادن
+      text: هر ایده همراه با کسی که آن را آورده و آنچه هنوز باز مانده نوشته می‌شود، تا کس دیگری بتواند آن را ادامه بدهد.
+      today: ایده‌های اولین پژوهشگر (به انگلیسی). نوشتن فعلاً با دعوت است.
+      link:
+        text: ایده‌ها را ببینید
+        href: /explore/?lang=fa#/ideas
+    - key: together
+      verb: کار با هم
+      text: بگویید چه چیزی در دنیا ایراد دارد، ببینید درباره‌اش چه می‌دانیم، و راه‌های ممکن را بسنجید.
+      today: اولین مسئله‌ها نوشته شده‌اند، هر کدام با واقعیت‌ها و منبع‌هایش.
+      link:
+        text: مسئله‌ها را ببینید
+        href: /fa/problems/
+    life:
+      h: یک پرسش، از آغاز تا امروز
+      sub: کار این‌طور پیش می‌رود؛ این یک نمونهٔ واقعی از OSOS است. هیچ‌چیزِ آن تمام نشده، و همین هم نوشته شده است.
+      steps:
+      - did: کسی می‌پرسد
+        text: «نمی‌توانم تشخیص دهم در اینترنت دربارهٔ ایران چه چیزی درست است.»
+        note: جمله‌ای از یک نفر، همان‌طور که اولین پژوهش آن را نقل می‌کند.
+      - did: یک پژوهش شواهد می‌آورد
+        text: در توییتر فارسی، در روزهای اعتراض‌های «زن، زندگی، آزادی»، سه گروهِ کوچک از حساب‌ها برجسته بودند. بیشترِ کاربران در هیچ گروهی نبودند.
+        note: اولین پژوهش در OSOS.
+      - did: یک تردید ثبت می‌ماند
+        text: گروهِ برجسته فقط الگویی در داده‌هاست. نمی‌گوید چه کسی آن را اداره می‌کرد یا چرا، و هیچ نوشته‌ای را یک آدم نخوانده و برچسب نزده است.
+        note: کنارِ یافته نوشته شده، نه پنهان.
+      - did: 'باز است: کسی می‌تواند ادامه‌اش بدهد'
+        text: پیشنهادی نوشته شده که آدم‌ها ۳٬۰۰۰ نوشته را برچسب بزنند. هنوز شروع نشده و بودجه‌ای ندارد.
+        note: نفرِ بعدی از همین‌جا شروع می‌کند، نه از صفر.
+      links:
+      - text: پژوهش را در بخش‌های کوتاه بخوانید
+        href: /fa/case/wlf-propaganda/
+      - text: مسئله و پیشنهاد
+        href: /fa/problems/truth-about-iran-online/
+    today:
+      h: امروز کجا هستیم
+      text: 'OSOS در دسامبر ۲۰۲۶ شروع شده و هنوز کوچک است: یک پژوهشگر، اولین مقاله که در حال نوشته شدن است، و اولین مسئله‌ها که نوشته شده‌اند.
+        خواندن برای همه آزاد است؛ نوشتن فعلاً با دعوت است. بیشترِ متن‌ها را هوش مصنوعی پیش‌نویس کرده است، و تا وقتی کسی آن‌ها را بازبینی نکرده،
+        همین روی آن‌ها نوشته شده است.'
+    more:
+      h: همه‌چیز جلوی چشم همه است
+      links:
+      - text: پروژه‌ها
+        href: /fa/projects/
+      - text: هزینه‌ها تا امروز
+        href: /fa/finances/
+      - text: چه کسی چه چیزی را ساخته، آدم‌ها و هوش مصنوعی
+        href: /fa/provenance/
+      - text: همهٔ تصمیم‌ها
+        href: /fa/decisions/
+      - text: کد و همهٔ تغییرها (به انگلیسی)
+        href: /git/osos/osos
+    vision_label: 'چشم‌انداز:'
+    vision_word: چشم‌انداز
+    script_link: 'متنی که این ویدیو از آن ساخته شده: آن را بخوانید، ببینید چطور ساخته می‌شود، تغییری پیشنهاد کنید'
+    foot_note: AI translation, not checked by a native speaker
+    vision:
+      of: 'Science that everyone can learn, check and carry further: anyone can learn anything, in the way and at the depth that suits them; anyone
+        can check an idea against its evidence and carry it further, whoever they are and whenever they come; and together we work on the problems
+        we share, in the open.'
+      text: 'علمی که هر کسی بتواند یاد بگیرد، بسنجد و ادامه بدهد: هر کسی می‌تواند هر چیزی را یاد بگیرد، به شیوه و در عمقی که به کارش می‌آید؛ هر
+        کسی می‌تواند یک ایده را با شواهدش بسنجد و آن را ادامه بدهد، هر که باشد و هر زمان که بیاید؛ و با هم، جلوی چشم همه، روی مشکل‌های مشترکمان
+        کار می‌کنیم.'

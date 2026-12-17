@@ -23,6 +23,7 @@ pages:
     own:
       - en/index.html
       - fa/index.html
+      - en/_app/landing-home.css
       - en/_app/landing-v3.css
       - en/_app/landing-v3.js
       - en/_app/landing.css
