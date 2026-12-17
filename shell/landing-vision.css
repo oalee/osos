@@ -1,0 +1,42 @@
+/* One continuous illustration, read in the same direction as the three steps. */
+.ld-story {
+  margin-block-end: 2rem;
+  border-block-end: 1px solid var(--line);
+  padding-block-end: .75rem;
+}
+.ld-story img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+[dir=rtl] .ld-story img { transform: scaleX(-1); }
+.ld-story ol {
+  display: grid;
+  gap: 1.25rem;
+  list-style: none;
+  padding: 0;
+  margin-block: 1.25rem .5rem;
+  line-height: 1.6;
+}
+.ld-story h2 {
+  margin: 0 0 .35rem;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+.ld-story > p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+.ld-story a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 650;
+  text-underline-offset: .2em;
+}
+@media (min-width: 800px) {
+  .ld-story ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  .ld-story > p { justify-content: flex-end; }
+}
