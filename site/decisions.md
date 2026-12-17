@@ -2433,8 +2433,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 `osos/I-072` · audience: general · Recursive design: the platform's own design is open and improved together
 
-- **Idea:** The platform shows how it works and how it is designed, and that design is open to the same process: anyone can review it and propose changes, so we make it better together.
-- **idea:** X
+- **Idea:** The author: "Practically we can do some of this, but we can collaborate to work towards the vision. The platform itself is open, so we can make it better together. The landing page needs to explain how the system works: the current design, and the nature of recursive design, that we can make it better together; the design of the system is open too." (The author, 2026-12-17, put into plain English; recorded from the author's messages by AI.)
 - **Status history:**
   - 2026-12-17 raised by AI, not checked by a person
 
