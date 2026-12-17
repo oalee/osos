@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Paper workspace (draft mock) · OSOS</title>
+<link rel="stylesheet" href="workspace-draft.css">
+</head><body>
+<!-- A clickable MOCK of the paper home and the "Send for review" form (docs/DESIGN-2026-12-17-PAPER-WORKSPACE.md).
+     Invented paper, invented names, invented numbers. Nothing is saved or sent. Not linked from any page; noindex.
+     AI draft (claude-fable-5-2), not reviewed by a person. -->
+<main id="main" class="wsd" data-as="reader" data-view="home">
+
+<aside class="wsd-mock" aria-label="About this mock">
+  <p><b>Mock.</b> An invented paper to show the design. Nothing here is saved or sent. AI draft, not reviewed by a person.</p>
+  <label>See it as
+    <select id="wsd-as">
+      <option value="reader">a reader (not signed in)</option>
+      <option value="reviewer">an invited reviewer</option>
+      <option value="author">the author</option>
+      <option value="guest">a guest in the practice room</option>
+    </select>
+  </label>
+  <button type="button" id="wsd-rtl" aria-pressed="false">Right to left (layout check)</button>
+</aside>
+
+<!-- ============ the paper's home ============ -->
+<header class="wsd-head">
+  <p class="wsd-kicker">Paper · Research › Street lamps and birdsong</p>
+  <h1>Do street lamps make city blackbirds sing earlier?</h1>
+  <p class="wsd-by">Amber Lynx <span class="wsd-tag">author</span> · with changes by Quiet Heron · <span class="wsd-ver">Version 3, 14 December</span> · <span class="wsd-state">Under review</span></p>
+  <p class="wsd-you" data-for="reviewer">You are <b>Solar Wren</b>, an invited reviewer. Your real name is not shown to anyone here.</p>
+  <p class="wsd-you" data-for="author">You are <b>Amber Lynx</b>, the author.</p>
+  <p class="wsd-you" data-for="guest">You are <b>Guest Solar Wren</b>. Practice only: deleted within a day. Not public.</p>
+
+  <div class="wsd-actions">
+    <button type="button" class="wsd-btn" data-for="reviewer author guest" data-go="editor">Edit</button>
+    <button type="button" class="wsd-btn wsd-primary" data-go="copy">Propose a change</button>
+    <button type="button" class="wsd-btn" data-report="">Report an error</button>
+    <a class="wsd-btn wsd-quiet" href="#" data-noop="The PDF is built from the same source as this page, once for each version.">Download PDF <small>version 3</small></a>
+  </div>
+
+  <ol class="wsd-life" aria-label="Where this paper is in its life">
+    <li><b>Brought</b><span>by Amber Lynx, 2 December</span></li>
+    <li><b>Evidence</b><span>2 results, 1 data set</span></li>
+    <li><b>Doubted</b><span>3 errors reported, 1 claim needs evidence</span></li>
+    <li><b>Carried on</b><span>1 change proposed, no copies yet</span></li>
+  </ol>
+</header>
+
+<nav class="wsd-tabs" role="tablist" aria-label="Parts of this paper">
+  <button role="tab" aria-selected="true" data-tab="read">Read</button>
+  <button role="tab" aria-selected="false" data-tab="issues">Errors <span class="wsd-n" id="wsd-n-issues">3</span></button>
+  <button role="tab" aria-selected="false" data-tab="questions">Questions <span class="wsd-n">2</span></button>
+  <button role="tab" aria-selected="false" data-tab="changes">Changes <span class="wsd-n" id="wsd-n-changes">1</span></button>
+  <button role="tab" aria-selected="false" data-tab="results">Results <span class="wsd-n">2</span></button>
+  <button role="tab" aria-selected="false" data-tab="talk">Discussion</button>
+  <button role="tab" aria-selected="false" data-tab="versions">Versions <span class="wsd-n">3</span></button>
+</nav>
+
+<!-- Read: plain first, then the paper in publication format -->
+<section class="wsd-panel" data-panel="read">
+  <div class="wsd-short">
+    <h2>In short</h2>
+    <p>On streets with bright lamps, blackbirds started singing about half an hour earlier than on dark streets. We counted on 24 streets for six weeks. We do not know yet whether the light is the reason or the traffic that comes with it.</p>
+    <p class="wsd-deeper"><a href="#wsd-paper">Read the full paper</a> · <a href="#" data-noop="Opens the topic page in Learn: the same subject explained from the start.">Learn about light and birds</a> · <a href="#" data-noop="Opens the project: its data, its code and what it cost.">The project behind it</a></p>
+  </div>
+
+  <article class="wsd-paper" id="wsd-paper" aria-label="The paper">
+    <p class="wsd-paper-note">Invented example · the same text as the PDF</p>
+    <h2 class="wsd-title">Do street lamps make city blackbirds sing earlier? A count on 24 streets</h2>
+    <p class="wsd-authors">Amber Lynx · Version 3 · 14 December</p>
+    <div class="wsd-abstract"><b>Abstract.</b> We listened for the first blackbird song on 24 streets of one town on 42 mornings. On the 12 brightly lit streets the first song came a median of 38 minutes earlier than on the 12 dark streets. The difference stayed when we compared only mornings with the same weather. Lit streets also carry more traffic, and this study cannot separate the two.</div>
+
+    <h3>1 Why we asked</h3>
+    <p class="wsd-p" id="p-1-1"><span class="wsd-pn">1.1</span>People who live near bright lamps often say the birds start in the middle of the night. Earlier counts were made in parks, not on streets where people live.<button type="button" class="wsd-flag" data-report="1.1" aria-label="Report an error in paragraph 1.1">Report</button></p>
+
+    <h3>2 What we did</h3>
+    <p class="wsd-p" id="p-2-1"><span class="wsd-pn">2.1</span>Two listeners stood on each street from two hours before sunrise and wrote down the minute of the first full song. Each street was visited on 42 mornings between March and April.<button type="button" class="wsd-flag" data-report="2.1" aria-label="Report an error in paragraph 2.1">Report</button></p>
+    <p class="wsd-p" id="p-2-2"><span class="wsd-pn">2.2</span>A street counted as lit when the lamp nearest the listening point measured more than 10 lux at the ground.<button type="button" class="wsd-flag" data-report="2.2" aria-label="Report an error in paragraph 2.2">Report</button> <a class="wsd-mark" href="#" data-tabto="questions" title="1 question on this paragraph">?&nbsp;1</a></p>
+
+    <h3>3 What we found</h3>
+    <p class="wsd-p" id="p-3-1"><span class="wsd-pn">3.1</span>On lit streets blackbirds sang 38 minutes earlier.<button type="button" class="wsd-flag" data-report="3.1" aria-label="Report an error in paragraph 3.1">Report</button> <a class="wsd-mark" href="#" data-tabto="changes" title="1 change proposed for this paragraph">~&nbsp;1</a></p>
+    <div class="wsd-tablewrap"><table>
+      <caption>Table 1. Minutes before sunrise of the first song (median over 42 mornings)</caption>
+      <thead><tr><th>Streets</th><th>How many</th><th>First song</th></tr></thead>
+      <tbody><tr><td>Lit (more than 10 lux)</td><td>12</td><td>71 minutes before sunrise</td></tr>
+      <tr><td>Dark</td><td>12</td><td>33 minutes before sunrise</td></tr></tbody>
+    </table></div>
+    <p class="wsd-p" id="p-3-2"><span class="wsd-pn">3.2</span>The difference was 35 minutes on clear mornings and 40 minutes on cloudy ones.<button type="button" class="wsd-flag" data-report="3.2" aria-label="Report an error in paragraph 3.2">Report</button> <a class="wsd-mark" href="#" data-tabto="issues" title="1 error reported on this paragraph">!&nbsp;1</a></p>
+
+    <h3>4 What we cannot say</h3>
+    <p class="wsd-p" id="p-4-1"><span class="wsd-pn">4.1</span>Lit streets are also busier. This count cannot tell light from noise.<button type="button" class="wsd-flag" data-report="4.1" aria-label="Report an error in paragraph 4.1">Report</button></p>
+    <p class="wsd-p" dir="auto" id="p-4-2"><span class="wsd-pn">4.2</span>چکیدهٔ فارسی (نمونهٔ ساختگی، پیش‌نویس هوش مصنوعی): در خیابان‌های روشن، توکاها زودتر می‌خوانند.</p>
+  </article>
+</section>
+
+<!-- Errors: anyone reports, the author sorts -->
+<section class="wsd-panel" data-panel="issues" hidden>
+  <p class="wsd-lead">An error is something in the paper that looks wrong: a number, a sentence, a source. Anyone can report one. The author answers each one in the open.</p>
+  <ul class="wsd-list" id="wsd-issues">
+    <li><span class="wsd-st st-new">New</span><div><b>"35 minutes on clear mornings and 40 on cloudy ones"</b> <a href="#p-3-2" data-tabto="read">3.2</a><p>Table 1 gives one number, 38. Where do 35 and 40 come from?</p><small>A reader · 15 December · read by a person before it was shown</small>
+      <div class="wsd-triage" data-for="author"><button type="button" data-st="confirmed">Yes, an error</button><button type="button" data-st="not">Not an error…</button><button type="button" data-st="dup">Same as another</button></div></div></li>
+    <li><span class="wsd-st st-confirmed">Confirmed</span><div><b>"more than 10 lux"</b> <a href="#p-2-2" data-tabto="read">2.2</a><p>The method file says 5 lux.</p><small>Quiet Heron · 12 December · the author: "The file is right. I will fix the text."</small></div></li>
+    <li><span class="wsd-st st-fixed">Fixed in version 3</span><div><b>"36 mornings"</b> <a href="#p-2-1" data-tabto="read">2.1</a><p>The data set has 42 mornings for every street.</p><small>Quiet Heron · 9 December · <a href="#" data-tabto="versions">what changed</a></small></div></li>
+  </ul>
+  <p><button type="button" class="wsd-btn" data-report="">Report an error</button></p>
+</section>
+
+<section class="wsd-panel" data-panel="questions" hidden>
+  <p class="wsd-lead">Questions about the paper, and ideas for what to do next.</p>
+  <ul class="wsd-list">
+    <li><span class="wsd-st st-answered">Answered</span><div><b>Is 10 lux measured at the ground or at the height of a nest?</b> <a href="#p-2-2" data-tabto="read">2.2</a><p>The author: at the ground, under the nearest lamp.</p><small>Solar Wren · 13 December</small></div></li>
+    <li><span class="wsd-st st-new">Open</span><div><b>Idea: count again on a street where the lamps are switched off at midnight.</b><p>That would separate light from traffic.</p><small>Quiet Heron · 14 December · idea</small></div></li>
+  </ul>
+</section>
+
+<!-- Changes: a change request in paper words -->
+<section class="wsd-panel" data-panel="changes" hidden>
+  <p class="wsd-lead">A change is proposed in a person's own copy and sent with the claims it makes. The author takes all of it, part of it, or says why not.</p>
+  <article class="wsd-cr" id="wsd-cr-1">
+    <header><span class="wsd-st st-new">Waiting for the author</span><h2>Say "median" and name the streets left out</h2><p class="wsd-by">Quiet Heron · 15 December · 2 paragraphs changed · 2 claims</p></header>
+    <h3>What changed</h3>
+    <div class="wsd-diff" data-part="1"><p class="wsd-where">3.1 · What we found</p>
+      <p>On lit streets blackbirds <del>sang 38 minutes earlier</del><ins>started singing a median of 38 minutes earlier (12 lit streets, 12 dark)</ins>.</p>
+      <div class="wsd-decide" data-for="author"><button type="button" data-d="accepted">Accept</button><button type="button" data-d="declined">Decline…</button></div><span class="wsd-decided" hidden></span></div>
+    <div class="wsd-diff" data-part="2"><p class="wsd-where">4.1 · What we cannot say</p>
+      <p>Lit streets are also busier. This count cannot tell light from noise. <ins>Leaving out the four streets beside the railway does not change the result.</ins></p>
+      <div class="wsd-decide" data-for="author"><button type="button" data-d="accepted">Accept</button><button type="button" data-d="declined">Decline…</button></div><span class="wsd-decided" hidden></span></div>
+    <p class="wsd-key"><del>removed</del> <ins>added</ins></p>
+    <h3>The claims it makes</h3>
+    <ul class="wsd-claims">
+      <li><span class="wsd-ev ev-yes">Has evidence</span><div><b>The result holds without the four streets beside the railway.</b><p>Evidence: a result in this paper, "Count without railway streets" (20 streets, 37 minutes).</p></div></li>
+      <li><span class="wsd-ev ev-no">Needs evidence</span><div><b>Traffic noise explains part of the difference.</b><p>What would show it: a count on lit streets that are closed to cars.</p></div></li>
+    </ul>
+    <p class="wsd-affects"><b>It affects:</b> the main result (3.1) · the limits (4.1). It does not change the abstract or Table 1.</p>
+    <div class="wsd-all" data-for="author"><button type="button" class="wsd-btn wsd-primary" data-all="accepted">Accept all</button><button type="button" class="wsd-btn" data-noop="Opens a reply box. The reply is kept with the change.">Reply</button></div>
+    <p class="wsd-note" data-for="reader reviewer guest">Only the author can accept a change. An AI cannot.</p>
+  </article>
+  <div id="wsd-cr-new"></div>
+</section>
+
+<section class="wsd-panel" data-panel="results" hidden>
+  <p class="wsd-lead">What the data showed, each with the run that produced it.</p>
+  <ul class="wsd-list">
+    <li><span class="wsd-st st-fixed">Checked</span><div><b>First song, lit against dark streets</b><p>24 streets, 42 mornings: 38 minutes earlier on lit streets (median).</p><small>Run of 10 December · <a href="#" data-noop="Opens the code and the table of this run in the project.">see the run</a></small></div></li>
+    <li><span class="wsd-st st-new">Not checked by a second person</span><div><b>Count without railway streets</b><p>20 streets: 37 minutes earlier.</p><small>Run of 15 December, by Quiet Heron in her copy</small></div></li>
+  </ul>
+  <p class="wsd-note">Experiments that are planned and not yet run show here too, marked "planned".</p>
+</section>
+
+<section class="wsd-panel" data-panel="talk" hidden>
+  <p class="wsd-lead">One recorded conversation for the whole paper. Not private messages.</p>
+  <ul class="wsd-talk">
+    <li><b>Quiet Heron</b> · 12 December<p>Sections 3 and 4 use "earlier" for two things: earlier in the morning and earlier in the season.</p></li>
+    <li><b>Amber Lynx</b> <span class="wsd-tag">author</span> · 13 December<p>Agreed. I will keep it for the morning only.</p></li>
+  </ul>
+  <p class="wsd-note" data-for="reader">Reading only. Writing here is by invitation for now.</p>
+  <p class="wsd-note" data-for="reviewer author guest">Kept in the paper's record. Read by the author and the invited reviewers. Not public.</p>
+</section>
+
+<section class="wsd-panel" data-panel="versions" hidden>
+  <p class="wsd-lead">Every version the author named. Each has its own PDF.</p>
+  <ul class="wsd-list">
+    <li><span class="wsd-st st-fixed">Version 3</span><div><b>14 December · after the first two reviews</b><p>Amber Lynx changed 4 paragraphs; 2 came from suggestions by Quiet Heron.</p><small><a href="#" data-noop="Shows the two versions side by side, changed words marked.">Compare with version 2</a> · <a href="#" data-noop="The PDF of this version.">PDF</a> · <a href="#" data-noop="Shows a name beside each paragraph: who last changed its words.">Who wrote this</a></small></div></li>
+    <li><span class="wsd-st">Version 2</span><div><b>9 December · sent to two reviewers</b><small><a href="#" data-noop="The PDF of this version.">PDF</a></small></div></li>
+    <li><span class="wsd-st">Version 1</span><div><b>2 December · first full draft</b><small><a href="#" data-noop="The PDF of this version.">PDF</a></small></div></li>
+  </ul>
+  <details class="wsd-git"><summary>Details for Git users</summary><p>The paper is a Git repository. The text you read is the branch <code>main</code>; a version is a tag (<code>v3</code>); a proposed change is a branch. Clone address and history are in the project's Git page.</p></details>
+</section>
+
+<!-- Edit (stands in for the editor that exists) -->
+<section class="wsd-panel" data-panel="editor" hidden>
+  <p class="wsd-crumb"><a href="#" data-go="home">← Back to the paper</a></p>
+  <h2>The editor</h2>
+  <p class="wsd-lead">"Edit" opens the writing space that exists today: the text with a margin for comments, suggestions, questions and reported errors, a history, and "Who wrote this". It is not redrawn in this mock.</p>
+  <p class="wsd-note" data-for="reviewer">As a reviewer you comment and suggest in the author's text. To rewrite freely, use "Propose a change": you get your own copy.</p>
+  <p class="wsd-note" data-for="author">As the author you edit the main text directly.</p>
+  <p class="wsd-note" data-for="guest">In the practice room you edit a sample paper. Nothing leaves it.</p>
+</section>
+
+<!-- Propose a change, step 1: your copy -->
+<section class="wsd-panel" data-panel="copy" hidden>
+  <p class="wsd-crumb"><a href="#" data-go="home">← Back to the paper</a></p>
+  <ol class="wsd-steps"><li aria-current="step">1 Change your copy</li><li>2 Send for review</li><li>3 The author decides</li></ol>
+  <div class="wsd-gate" data-for="reader">
+    <h2>Writing is by invitation for now</h2>
+    <p>You can read everything and report an error. To propose a change you need an invite from the author. You can try how it works in the practice room, on a sample paper.</p>
+    <p><button type="button" class="wsd-btn wsd-primary" id="wsd-try">Try it in the practice room</button></p>
+  </div>
+  <div data-for="reviewer author guest">
+    <h2>Your copy of the paper</h2>
+    <p class="wsd-banner">This is <b>your copy</b>. Change anything. The paper itself does not change until the author accepts. Your copy is saved as you type; only you and the author can open it.</p>
+    <div class="wsd-edit" aria-label="Your copy (two paragraphs of it)">
+      <p class="wsd-where">3.1 · What we found</p>
+      <p class="wsd-ed" contenteditable="true" data-p="3.1" data-orig="On lit streets blackbirds sang 38 minutes earlier." dir="auto">On lit streets blackbirds sang 38 minutes earlier.</p>
+      <p class="wsd-where">4.1 · What we cannot say</p>
+      <p class="wsd-ed" contenteditable="true" data-p="4.1" data-orig="Lit streets are also busier. This count cannot tell light from noise." dir="auto">Lit streets are also busier. This count cannot tell light from noise.</p>
+    </div>
+    <p class="wsd-hint">In the real editor this is the whole paper, with the same tools as "Edit".</p>
+    <p class="wsd-row"><button type="button" class="wsd-btn wsd-primary" id="wsd-tosend">Send for review…</button> <button type="button" class="wsd-btn wsd-quiet" data-noop="Your copy is deleted. The paper is untouched.">Throw my copy away</button> <span id="wsd-changed" class="wsd-hint" role="status"></span></p>
+  </div>
+</section>
+
+<!-- Propose a change, step 2: the form -->
+<section class="wsd-panel" data-panel="send" hidden>
+  <p class="wsd-crumb"><a href="#" data-go="copy">← Back to my copy</a></p>
+  <ol class="wsd-steps"><li>1 Change your copy</li><li aria-current="step">2 Send for review</li><li>3 The author decides</li></ol>
+  <h2>Send for review</h2>
+  <form id="wsd-form" novalidate>
+    <fieldset><legend>1. What did you change?</legend>
+      <ul class="wsd-chg" id="wsd-chg"></ul>
+      <label for="wsd-sum">Say it in one line</label>
+      <input id="wsd-sum" type="text" maxlength="120" dir="auto" autocomplete="off" aria-describedby="wsd-sum-err">
+      <p class="wsd-err" id="wsd-sum-err" hidden>Write one line, so the author knows what this is.</p>
+    </fieldset>
+
+    <fieldset><legend>2. What does your change claim?</legend>
+      <p class="wsd-hint">A claim is something your change says is true. Give what shows it, or say honestly that it still needs evidence. Only fixing wording? Then there is no claim.</p>
+      <label class="wsd-check"><input type="checkbox" id="wsd-noclaim"> Only wording: no new claim</label>
+      <div id="wsd-claims"></div>
+      <button type="button" class="wsd-btn" id="wsd-addclaim">Add another claim</button>
+    </fieldset>
+
+    <fieldset><legend>3. What does it affect?</legend>
+      <div class="wsd-checks">
+        <label class="wsd-check"><input type="checkbox" name="aff" value="the main result"> The main result</label>
+        <label class="wsd-check"><input type="checkbox" name="aff" value="the abstract"> The abstract or "In short"</label>
+        <label class="wsd-check"><input type="checkbox" name="aff" value="a table or figure"> A table or figure</label>
+        <label class="wsd-check"><input type="checkbox" name="aff" value="the method"> The method</label>
+        <label class="wsd-check"><input type="checkbox" name="aff" value="only the wording"> Only the wording</label>
+      </div>
+    </fieldset>
+
+    <fieldset><legend>4. Who wrote it?</legend>
+      <label class="wsd-check"><input type="checkbox" id="wsd-ai"> An AI wrote or rewrote part of this</label>
+      <p class="wsd-hint">Then those paragraphs are marked "written with AI" for everyone, and stay marked.</p>
+    </fieldset>
+
+    <p class="wsd-sees">Sent as <b>Solar Wren</b>. Read by the author and the invited reviewers. Not public until the author accepts it; then your made-up name stands beside the paragraphs you changed.</p>
+    <p class="wsd-row"><button type="submit" class="wsd-btn wsd-primary">Send to the author</button> <a href="#" class="wsd-btn wsd-quiet" data-go="copy">Not yet</a></p>
+  </form>
+</section>
+
+<!-- step 3 -->
+<section class="wsd-panel" data-panel="sent" hidden>
+  <ol class="wsd-steps"><li>1 Change your copy</li><li>2 Send for review</li><li aria-current="step">3 The author decides</li></ol>
+  <h2 tabindex="-1" id="wsd-sent-h">Sent to the author</h2>
+  <p class="wsd-lead">Amber Lynx sees your changes paragraph by paragraph, with your claims, and can accept all, accept part, or decline with a reason. You can keep working in your copy and send again.</p>
+  <p class="wsd-row"><button type="button" class="wsd-btn wsd-primary" id="wsd-see">See it under Changes</button> <a href="#" class="wsd-btn wsd-quiet" data-go="home">Back to the paper</a></p>
+</section>
+
+<!-- Report an error -->
+<dialog class="wsd-dialog" id="wsd-report" aria-labelledby="wsd-report-h">
+  <form method="dialog" id="wsd-report-form" novalidate>
+    <h2 id="wsd-report-h">Report an error</h2>
+    <label for="wsd-r-where">Where?</label>
+    <select id="wsd-r-where"><option value="">The whole paper</option><option>1.1</option><option>2.1</option><option>2.2</option><option>3.1</option><option>3.2</option><option>4.1</option><option>Table 1</option></select>
+    <label for="wsd-r-quote">The words that look wrong <small>(optional)</small></label>
+    <input id="wsd-r-quote" type="text" dir="auto" autocomplete="off">
+    <label for="wsd-r-what">What is wrong?</label>
+    <textarea id="wsd-r-what" rows="3" dir="auto" aria-describedby="wsd-r-err"></textarea>
+    <p class="wsd-err" id="wsd-r-err" hidden>Say in a sentence what looks wrong.</p>
+    <label for="wsd-r-how">How do you know? <small>(optional: a source, a page, a calculation)</small></label>
+    <input id="wsd-r-how" type="text" dir="auto" autocomplete="off">
+    <p class="wsd-sees" data-for="reader">You get a made-up name. A person reads your report before it is shown. Do not write names of people or accounts.</p>
+    <p class="wsd-sees" data-for="reviewer guest">Sent as <b>Solar Wren</b>. Seen by the author and the invited reviewers. Not public.</p>
+    <p class="wsd-sees" data-for="author">Recorded as found by the author.</p>
+    <p class="wsd-row"><button type="submit" class="wsd-btn wsd-primary" value="send">Send</button> <button type="button" class="wsd-btn wsd-quiet" id="wsd-r-cancel">Cancel</button></p>
+  </form>
+</dialog>
+
+<p class="wsd-toast" id="wsd-toast" role="status" aria-live="polite" hidden></p>
+</main>
+<script src="workspace-draft.js"></script>
+</body></html>
