@@ -277,6 +277,30 @@ named. The paper workspace document (`docs/DESIGN-2026-12-17-PAPER-WORKSPACE.md`
 - **Level 2.** `docs/DESIGN-2026-12-12-VIDEO-PAGE.md` exists for the pages. Needed from Codex: one page on the landing
   film (what it must say, its versions, how a new version is handed over).
 
+## The core objects: where each is stored today
+
+Moved here from level 0, which names the objects and how they relate.
+
+| Object | Stored today as | State |
+|---|---|---|
+| Person / pen name | `site/people/*.yml` (1 public person); pen names in a private file outside Git | built |
+| Idea | record, kind `idea` (70) | built |
+| Claim | record, kind `claim` (140) | built for reading |
+| Evidence | a link (`supports`, `cites`, `tested`) to a work, a fact or a study; not a kind of its own | built |
+| Question | record, kind `question` (30); questions with answers in `site/qa/` | built |
+| Problem | record plus `site/problems/<id>.yml` (7 pages) | built |
+| Project | record, kind `project` (25); `site/projects/<slug>/`; one repository each | built |
+| Paper | Markdown files in the project; `paper.yml` on Codex's branch; not a record kind | partial |
+| Version | a Git commit; a named version in the editor; a stored release of the whole site | built |
+| Change request with claims | nothing yet | designed (level 2, paper workspace) |
+| Issue finding | in the editor a thread of type `error`; no public form | partial |
+| Decision | record, kind `decision` (42) | built |
+
+**The platform under its own process** (level 0, section 3). Built: the platform is a project with a public repository,
+its decisions, costs, provenance and versions are public pages. Not built: any way for a person without an invite to
+raise an issue or propose a change on it; sign-up on the Git host is off and the message service is closed on the live
+site. This is subsystem 6's gap, and it applies to OSOS itself as much as to papers.
+
 ---
 
 ## Shared interfaces: the contracts two owners must agree on
