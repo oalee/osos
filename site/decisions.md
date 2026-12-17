@@ -2426,6 +2426,18 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Status history:**
   - 2026-12-17 raised by AI, not checked by a person
 
+(i-072)=
+### I-072 · Idea · proposed (2026-12-17)
+
+**Recursive design: the platform's own design is open and improved together**
+
+`osos/I-072` · audience: general · Recursive design: the platform's own design is open and improved together
+
+- **Idea:** The platform shows how it works and how it is designed, and that design is open to the same process: anyone can review it and propose changes, so we make it better together.
+- **idea:** X
+- **Status history:**
+  - 2026-12-17 raised by AI, not checked by a person
+
 (project-osos-engineering)=
 ## OSOS engineering
 
