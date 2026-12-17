@@ -401,7 +401,7 @@ project:
         - file: start-a-project.md
         - file: contribute.md
         - file: code-of-conduct.md
-        - file: about.md
+        - file: governance.md
         - file: how-it-works.md
           children:
             - file: translations.md

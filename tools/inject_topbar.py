@@ -37,7 +37,7 @@ def nav(lang):
         if e.get("state"):
             r["state"] = e["state"]
         return r
-    data = {"doors": [one(d) for d in v.get("doors") or []], "add": one(v["add"]) if v.get("add") else None,
+    data = {"doors": [one(d) for d in v.get("doors") or []], "add": one(v["add"]) if v.get("add") and v.get("show_add") else None,
             "status": one(v["status_link"]) if v.get("status_link") else None}
     return '<script>window.OSOS_NAV=%s</script>' % json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 

@@ -27,26 +27,15 @@
   }
   /* Words of the bar on the Farsi pages. AI draft (claude-sonnet-5-5), not reviewed by a native speaker. */
   var FAW = { search: 'جستجوی ایده‌ها و پروژه‌ها', theme: 'تغییر میان روشن و تاریک', themeBtn: 'پوسته', home: 'اوسوس، صفحهٔ اصلی', doors: 'بخش‌های اوسوس', parts: 'همهٔ بخش‌ها', partsLabel: 'همهٔ بخش‌های اوسوس', light: 'روشن', dark: 'تاریک', searchBtn: 'جستجو', source: 'متن در گیت', versions: 'نسخه‌ها', more: 'بیشتر' };
-  /* All parts of OSOS: the one list (the landing no longer repeats it). */
-  var PARTS = [
-    ['Basics', 'Science, open science, open source, in four short pages', '/en/what-is-science/'],
-    ['Wiki', '96 science topics in plain words', '/en/wiki/'],
-    ['Cases and videos', 'One study told in short parts, with video', '/en/case/'],
-    ['Projects', 'The research projects and their papers', '/en/projects/'],
-    ['Write together', 'The shared editor for papers (invite only for now)', '/edit/'],
-    ['Problems and questions', 'What is open and unsolved. Asking opens soon.', '/en/problems/'],
-    ['Code and history', 'Every file and every change, in Git', '/git/osos/osos'],
-    ['Costs', 'What this has cost so far', '/en/finances/'],
-    ['The platform itself', 'Why OSOS exists, its principles and what is built', '/explore/#/osos'],
-    ['Videos', 'Short videos and the text they are made from', '/en/video/'],
-    ['Decisions', 'What was asked, decided and tried', '/en/decisions/'],
-    ['Progress', 'The roadmap: what is done and what is next', '/en/roadmap/'],
-    ['Take part', 'How to help, report an error or ask a question', '/en/contribute/'],
-    ['Versions', 'Every stored version of every main page', '/versions/'],
-    ['Dashboard', 'What waits for the steward (read only)', '/en/dashboard/'],
-    ['For programs', 'Text index and MCP for AI tools', '/llms.txt']
+  /* The foot of every page: the parts of the site grouped under the five doors of the bar (docs/SYSTEM-REDESIGN-2026-12-17.md slice 2).
+     [heading, its address, [[label, address, Farsi label], ...]] */
+  var GROUPS = [
+    ['Learn', '/en/learn/', 'یادگیری', [['Basics', '/en/what-is-science/', 'مبانی'], ['Wiki', '/en/wiki/', 'ویکی'], ['Videos', '/en/video/', 'ویدیوها'], ['Knowledge', '/explore/#/knowledge', 'دانش'], ['People of science', '/en/people/', 'دانشمندان']]],
+    ['Research', '/en/projects/', 'پژوهش', [['Projects', '/en/projects/', 'پروژه‌ها'], ['Cases and videos', '/en/case/', 'پرونده‌ها و ویدیوها']]],
+    ['Ideas', '/explore/#/ideas', 'ایده‌ها', [['All ideas', '/explore/#/ideas', 'همهٔ ایده‌ها']]],
+    ['Problems', '/en/problems/', 'مسئله‌ها', [['Problems and questions', '/en/problems/', 'مسئله‌ها و پرسش‌ها']]],
+    ['About', '/en/about/', 'درباره', [['Vision', '/en/vision/', 'چشم‌انداز'], ['How OSOS works', '/en/how-it-works/', 'اوسوس چگونه کار می‌کند'], ['Roadmap', '/en/roadmap/', 'نقشهٔ راه'], ['Decisions', '/en/decisions/', 'تصمیم‌ها'], ['Costs', '/en/finances/', 'هزینه‌ها'], ['Who made what', '/en/provenance/', 'چه کسی چه ساخته'], ['Versions', '/versions/', 'نسخه‌ها'], ['Take part', '/en/contribute/', 'مشارکت'], ['Write and review', '/edit/', 'نوشتن و بازبینی'], ['Code and history', '/git/osos/osos', 'کد و تاریخچه'], ['Dashboard', '/en/dashboard/', 'داشبورد'], ['For programs', '/llms.txt', 'برای برنامه‌ها']]]
   ];
-  var FAPARTS = { 'Basics': 'مبانی', 'Wiki': 'ویکی', 'Cases and videos': 'پرونده‌ها و ویدیوها', 'Projects': 'پروژه‌ها', 'Write together': 'نوشتن با هم', 'Problems and questions': 'مسئله‌ها و پرسش‌ها', 'Code and history': 'کد و تاریخچه', 'Costs': 'هزینه‌ها', 'For programs': 'برای برنامه‌ها', 'The platform itself': 'خود پلتفرم', 'Videos': 'ویدیوها', 'Decisions': 'تصمیم‌ها', 'Versions': 'نسخه‌ها', 'Dashboard': 'داشبورد', 'Progress': 'پیشرفت', 'Take part': 'مشارکت' };
   function W(k, d) { return ROOT === '/fa' ? FAW[k] : d; }
 
   /* ---------- the bar ---------- */
@@ -180,10 +169,16 @@
   /* the foot of every page: the other parts of the site and the Explorer's Status page */
   var foot = el('footer', { 'class': 'ob-foot', 'aria-label': W('parts', 'All parts') });
   foot.appendChild(el('p', { 'class': 'ob-footh', text: W('parts', 'All parts') }));
-  var fl = el('ul', {});
-  PARTS.forEach(function (p) { fl.appendChild(el('li', {}, [el('a', { href: p[2], text: ROOT === '/fa' ? FAPARTS[p[0]] : p[0] })])); });
-  if (NAV.status) fl.appendChild(el('li', {}, [el('a', { href: NAV.status.target, text: NAV.status.label })]));
-  foot.appendChild(fl);
+  var FAPAGES = /^\/en\/(learn|what-is-science|wiki|people|projects|problems|dashboard|vision|how-it-works|roadmap|decisions|finances|provenance|contribute|about)\//;
+  function fhref(h) { return ROOT === '/fa' && FAPAGES.test(h) ? '/fa/' + h.slice(4) : h; }   /* Farsi pages link to the Farsi mirror where the page has one */
+  var fgrid = el('div', { 'class': 'ob-footgrid' });
+  GROUPS.forEach(function (g) {
+    var fa = ROOT === '/fa', ul = el('ul', {});
+    g[3].forEach(function (p) { ul.appendChild(el('li', {}, [el('a', { href: fa ? fhref(p[1]) : p[1], text: fa ? p[2] : p[0] })])); });
+    if (g[0] === 'About' && NAV.status) ul.appendChild(el('li', {}, [el('a', { href: NAV.status.target, text: NAV.status.label })]));
+    fgrid.appendChild(el('section', { 'class': 'ob-footcol' }, [el('h2', { 'class': 'ob-footgh' }, [el('a', { href: fa ? fhref(g[1]) : g[1], text: fa ? g[2] : g[0] })]), ul]));
+  });
+  foot.appendChild(fgrid);
   searchBtn.onclick = function () {
     var open = !bar.classList.contains('ob-searching');
     bar.classList.toggle('ob-searching', open); searchBtn.setAttribute('aria-expanded', open ? 'true' : 'false');

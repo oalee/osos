@@ -76,7 +76,7 @@ Each translation records which version of its English source it came from, who m
 | Who runs the platform? | The founder decides, under a published sunset clause | The community governs through proposals |
 | Who moderates? | The founder, under a public code of conduct | Rotating or elected moderators, with appeals |
 
-More on the [about page](about.md).
+More on the [governance page](governance.md).
 
 ## Connect your AI assistant
 

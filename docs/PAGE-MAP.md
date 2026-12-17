@@ -40,14 +40,16 @@ author one question: "which page?".
 | **Add** `/explore/#/add` | A reader adds one thing: idea, problem, feature, comment | The form and its four choices only | `site/map/views.yml` (`add_choices`, `propose_form`), `explorer/src/Add.tsx`, `Propose.tsx` | Content. Explanations longer than a hint |
 | **Wiki** `/en/wiki/` | Long-form reading on one science topic, plain words | One page per topic | `site/wiki/wiki-<topic>.md`, `site/wiki.md`, MyST (`site/myst.yml`) | Anything about OSOS or its projects. Structures (trees, graphs: those are Explorer views) |
 | **Decisions** `/en/decisions/` | The public record of what was asked, decided and tried | Q, P, I, D records with their text | `site/decisions.md` (text), `site/map/graph.yml` (records and links); validated by `tools/idea_map.py` | Designs and plans (docs/). A decision the author has not made, written as decided |
+| **About** `/en/about/`, `/fa/about/` | Say what OSOS is, and be the one door to its open record | One paragraph on what OSOS is, then grouped links: vision, how it works, governance, roadmap, status of the data, decisions, take part, costs, who made what, versions, who is here, the editor, Git, for programs. Links only, no copies | `site/about.yml`, `tools/about_page.py`, hook `tools/build_hooks/about-page.sh`, `shell/about.css` | The text of any linked page. Counts or status typed by hand. The governance text (it is `/en/governance/`, `site/governance.md`, the old About page) |
 
 The rows for Knowledge, Ideas, Problems and the platform project state the line drawn on 2026-12-16
 (`docs/DESIGN-2026-12-16-KNOWLEDGE-IDEAS.md`). It holds for where new content goes from now on. The field `subject` and the
 filters that make the pages follow it are designed, not built: until then the pages still show the old mix.
 
-The top bar (`shell/topbar.js`) names nothing itself: its doors (People, Platform, Projects, Knowledge, + Add) come from
-`doors:` in `site/map/views.yml`, its footer from the `PARTS` list. A new page does not get a door or a footer line unless the
-author asks.
+The top bar (`shell/topbar.js`) names nothing itself: its five doors (Learn, Research, Ideas, Problems, About) come from
+`doors:` in `site/map/views.yml` (slice 2 of `docs/SYSTEM-REDESIGN-2026-12-17.md`; the Add button is out of the bar, `show_add`),
+its footer from the `GROUPS` list in the same file, grouped under the same five headings. A new page does not get a door or a
+footer line unless the author asks.
 
 ## 2. The landing page
 

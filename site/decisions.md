@@ -2608,7 +2608,7 @@ Things that broke or fell short while building the platform. They are not proble
 - **Links:**
   - Source: [author's instructions](/provenance/direction.md) (2026-12-09T16:42:34) and [author's instructions](/provenance/direction.md) (2026-12-09T16:45:16); [prompt 20-followup-3: Testing-phase wording; no local addresses](/provenance/prompts/20-followup-3.md)
   - Implemented by: [commits mentioning P-002](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=P-002); [f566bcd](https://ososcience.duckdns.org/git/osos/osos/commit/f566bcd)
-  - Pages affected: [contribute](contribute.md), [about](about.md)
+  - Pages affected: [contribute](contribute.md), [governance](governance.md)
   - Supersedes or revisits: none
 
 (p-003)=
