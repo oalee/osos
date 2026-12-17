@@ -2354,10 +2354,9 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 **Open science as civic technology**
 
-`osos/I-065` · audience: general · Open science as civic technology
+`osos/I-065` · audience: general · OSOS is civic technology, and open science can be viewed as civic technology too. That opens room to innovate both in how open science is understood and in how it is built.
 
-- **Idea:** OSOS is civic technology, and open science can be viewed as civic technology too. That opens room to innovate both in how open science is understood and in how it is built.
-- **idea:** The author: "The platform is civic technology, and open science can be viewed that way as well, and we can innovate in how we view it and how we implement it." (The author, 2026-12-17, put into plain English; recorded from the author's messages by AI.)
+- **Idea:** The author: "The platform is civic technology, and open science can be viewed that way as well, and we can innovate in how we view it and how we implement it." (The author, 2026-12-17, put into plain English; recorded from the author's messages by AI.)
 - **Status history:**
   - 2026-12-17 raised by AI, not checked by a person
 
@@ -2366,10 +2365,9 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 **An idea outlives the person who brought it**
 
-`osos/I-066` · audience: general · An idea outlives the person who brought it
+`osos/I-066` · audience: general · Someone records an idea with its evidence and open questions; even a hundred years later someone else can pick it up and carry it further, and the record keeps the chain: who brought it, who doubted it, who carried it on, and why.
 
-- **Idea:** Someone records an idea with its evidence and open questions; even a hundred years later someone else can pick it up and carry it further, and the record keeps the chain: who brought it, who doubted it, who carried it on, and why.
-- **idea:** The author: "We make it with a person behind it, but it is more than that: someone can bring the idea, and even a hundred years later someone else can work on it." (The author, 2026-12-17, put into plain English; recorded from the author's messages by AI.)
+- **Idea:** The author: "We make it with a person behind it, but it is more than that: someone can bring the idea, and even a hundred years later someone else can work on it." (The author, 2026-12-17, put into plain English; recorded from the author's messages by AI.)
 - **Status history:**
   - 2026-12-17 raised by AI, not checked by a person
 
@@ -2378,10 +2376,9 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 **Each paper is a workspace: text, issues, questions, ideas, results, experiments, discussions**
 
-`osos/I-067` · audience: general · Each paper is a workspace: text, issues, questions, ideas, results, experiments, discussions
+`osos/I-067` · audience: general · A collaborative writing platform connected to Git underneath, with a GitHub-like experience limited to what writing needs and designed for researchers, not developers. Each paper has its main text (the main branch), issues, questions, ideas, results, experiments and discussions, and anyone can file an issue finding, the paper's version of a bug report.
 
-- **Idea:** A collaborative writing platform connected to Git underneath, with a GitHub-like experience limited to what writing needs and designed for researchers, not developers. Each paper has its main text (the main branch), issues, questions, ideas, results, experiments and discussions, and anyone can file an issue finding, the paper's version of a bug report.
-- **idea:** The author: "A collaborative writing platform that is connected to Git under the hood. I can see a GitHub-like experience, but only for editor changes, and designed for researchers instead of developers. Each paper has its main text as the main branch, issues, questions, ideas, results, experiments and discussions, and other people can make a bug report, an issue finding." (The author, 2026-12-17, put into plain English; recorded from the author's messages by AI.)
+- **Idea:** The author: "A collaborative writing platform that is connected to Git under the hood. I can see a GitHub-like experience, but only for editor changes, and designed for researchers instead of developers. Each paper has its main text as the main branch, issues, questions, ideas, results, experiments and discussions, and other people can make a bug report, an issue finding." (The author, 2026-12-17, put into plain English; recorded from the author's messages by AI.)
 - **Status history:**
   - 2026-12-17 raised by AI, not checked by a person
 
@@ -2390,10 +2387,9 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 **Read first, edit on click: a paper's publication view, its wiki page and its project**
 
-`osos/I-068` · audience: general · Read first, edit on click: a paper's publication view, its wiki page and its project
+`osos/I-068` · audience: general · A paper opens as a reading view first, in proper publication format (a PDF-like view); Edit opens the editor. Each paper also has a Wikipedia-like page, plain and technical, and a project that corresponds to it.
 
-- **Idea:** A paper opens as a reading view first, in proper publication format (a PDF-like view); Edit opens the editor. Each paper also has a Wikipedia-like page, plain and technical, and a project that corresponds to it.
-- **idea:** The author: "For them it is easy to open the paper as a view first, and clicking edit goes to the editor. Imagine a PDF view of the paper in proper publication format for researchers, a Wikipedia-like page for it too, plain and more technical, and a project corresponding to it." (The author, 2026-12-17, put into plain English; recorded from the author's messages by AI.)
+- **Idea:** The author: "For them it is easy to open the paper as a view first, and clicking edit goes to the editor. Imagine a PDF view of the paper in proper publication format for researchers, a Wikipedia-like page for it too, plain and more technical, and a project corresponding to it." (The author, 2026-12-17, put into plain English; recorded from the author's messages by AI.)
 - **Status history:**
   - 2026-12-17 raised by AI, not checked by a person
 
@@ -2402,10 +2398,9 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 **A fork and a change request that asks for your claims**
 
-`osos/I-069` · audience: general · A fork and a change request that asks for your claims
+`osos/I-069` · audience: general · Anyone can make their own copy of a paper with an easy flow, change it, and submit a request. The request asks for the claims the change makes, like a pull request whose description is a set of claims, and it should be easy to do.
 
-- **Idea:** Anyone can make their own copy of a paper with an easy flow, change it, and submit a request. The request asks for the claims the change makes, like a pull request whose description is a set of claims, and it should be easy to do.
-- **idea:** The author: "Make a fork easy with good UX: you change, then submit a request, and it asks for your claims, basically a pull request where the description is your claims, and it is easy to do." (The author, 2026-12-17, put into plain English; recorded from the author's messages by AI.)
+- **Idea:** The author: "Make a fork easy with good UX: you change, then submit a request, and it asks for your claims, basically a pull request where the description is your claims, and it is easy to do." (The author, 2026-12-17, put into plain English; recorded from the author's messages by AI.)
 - **Status history:**
   - 2026-12-17 raised by AI, not checked by a person
 
@@ -2414,10 +2409,9 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 **Accommodate every kind of user, but start with what is manageable**
 
-`osos/I-070` · audience: general · Accommodate every kind of user, but start with what is manageable
+`osos/I-070` · audience: general · The platform wants to serve everyone, every kind of user and way of working, which is a lot. In practice it starts with what is manageable: an Overleaf-like editor, a paper view, and a text view with comments.
 
-- **Idea:** The platform wants to serve everyone, every kind of user and way of working, which is a lot. In practice it starts with what is manageable: an Overleaf-like editor, a paper view, and a text view with comments.
-- **idea:** The author: "The platform is very big because it wants to accommodate everyone, every UX and user type, which is a lot; practically we start with what is manageable: Overleaf-like, a paper view, a text view with comments." (The author, 2026-12-17, put into plain English; recorded from the author's messages by AI.)
+- **Idea:** The author: "The platform is very big because it wants to accommodate everyone, every UX and user type, which is a lot; practically we start with what is manageable: Overleaf-like, a paper view, a text view with comments." (The author, 2026-12-17, put into plain English; recorded from the author's messages by AI.)
 - **Status history:**
   - 2026-12-17 raised by AI, not checked by a person
 
