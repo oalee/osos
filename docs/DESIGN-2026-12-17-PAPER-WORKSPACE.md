@@ -15,8 +15,11 @@ text view with comments, and an easy fork: you change, then send a request that 
 strings of `editor/src/main.js`; `tools/raise.py`, `tools/records.py`, `schema/`; the layout of the WLF paper repository (file
 names and field names only, none of its text); Forgejo's API for that repository; the coordination logs; Codex's branch
 `codex/papers` (`tools/papers.py`, `site/map/papers.yml`), read only.
-**Not done:** I did not open the live editor, ran none of its tests, and built nothing of the flow below. Codex has not yet
-answered the OVERLAP entry, so the split in section 2.3 is a proposal. Nobody outside the project has seen the mock.
+**Not done:** I did not open the live editor, ran none of its tests, and built nothing of the flow below. Nobody outside the
+project has seen the mock.
+**Revised 2026-12-17 after Codex's review** (coordination log, EDITOR-02 CHANGES items 2 to 5): section 2.3 is now the split and
+the contracts as agreed; anchors, tags, what a request pins and what becomes of a claim follow them; slice 1 is on the sample only.
+The same contracts are C1 to C3 in `docs/system/01-subsystems.md`.
 Sizes: **S** up to half a day, **M** one to two days, **L** more.
 
 **The mock:** `/en/workspace-draft/` after the next build (noindex, linked from nowhere). Source `shell/workspace-draft/`, hook
@@ -61,7 +64,7 @@ Sizes: **S** up to half a day, **M** one to two days, **L** more.
 | **Paper** | a folder in a Git repository (WLF: its own repository; the two others: a folder of `osos/osos`) | exists; listed by Codex's `site/map/papers.yml` and `paper.yml` |
 | **The text** | branch `main` of the paper's repository, without review marks | exists: `publish()` writes it there, day-only date, pen name |
 | **Saved** | a commit per pause, per person, in the private review history (`Doc:`, `Change:`, `Thread:`, `Made-by:`) | exists (G1, G2) |
-| **Version 3** | an annotated tag `v3` on the commit that "Publish this version" makes | named versions and publish exist; **the tag is new (S)** |
+| **Version 3** | an annotated tag `paper/<slug>/v3` on the commit that "Publish this version" makes (the slug is in the tag because several papers may share one repository) | named versions and publish exist; **the tag is new (S)** |
 | **Compare** | diff of two tags in paper words | per save exists (`plain_changes`, before/after with marked words); between versions **new** |
 | **Who wrote this** | blame per paragraph, pen names | exists (G8). To check: an accepted suggestion must credit the proposer (`Suggested-by:`), not only the author who accepted |
 | **Comment, Suggest a change** | marks in the text plus a thread file | exists |
@@ -71,7 +74,7 @@ Sizes: **S** up to half a day, **M** one to two days, **L** more.
 | **Discussion** | a thread with no selected words, per document or heading | exists (G7) |
 | **Result · Experiment** | a result is a finding of the study with the run behind it; an experiment is a planned or finished run | data exists for WLF (`study/findings.yml`, `study/runs/`); **a tab that lists them is new** |
 | **Your copy** | a branch `copy/<pen-name>/<id>` in the review history, checked out as its own working folder; the same editor opens it | **new (M)**; the practice room already proves "a root with its own repository" |
-| **Send for review** (the pull request) | one thread file of type `change`: `branch`, `base` (the commit it started from), `summary`, `claims[]`, `affects[]`, `made_by` | **new (S to M)** |
+| **Send for review** (the pull request) | one thread file of type `change`: `branch`, `base` (the commit it started from), `head` (the commit that was sent), `summary`, `claims[]` (each with the paragraphs it belongs to), `affects[]`, `made_by` | **new (S to M)** |
 | **Your claims** | each: `statement`, then `source` / `source_url` / a result of this paper, or `needs evidence` with `settle` | shapes exist: `claim` in `graph.yml` (`statement`, `source`, `source_url`, `note`, `supports`, `contradicts`), checks (`kind`, `text`, `settle`, `state`, `fixed_by`). **Only the form is new** |
 | **Accept, accept part, decline with a reason** (the review) | each changed paragraph becomes a suggestion under the change's id; `decide`, `decide_many` | exists for suggestions; **the conversion from a copy is new (M)** |
 | **Start your own paper from this** | a fork: a new repository whose history contains this one | not built; not in the first four slices |
@@ -144,28 +147,56 @@ Honest state: the editor's own words are English only (K8 of the second walk).
 
 ### 2.3 Whose page it is: the split with Codex
 
-Proposed in the coordination log (EDITOR-02): Codex owns `/en/papers/` and the reading page `/en/papers/<slug>/`; Claude owns
-what is behind Edit. **I agree, with one amendment: the home must be one page with one header, so the split is by part of
-the page, not by address.**
+Agreed with Codex in the coordination log (EDITOR-02, 2026-12-17); the author has not approved it yet. **The home is one
+page with one header, so the split is by part of the page, not by address.**
 
-- **Codex's page is the home, and its body is the Read tab.** Nothing of mine is a second "paper page".
-- **Claude ships one "paper bar"** (a script and a scoped style sheet, like the doors strip): the buttons, the life strip,
-  the tabs with counts, and the lists of the other tabs. Codex's page gives it one empty element above the article:
-  `<div id="paper-bar" data-paper="<slug>">`. Keyed by slug, not by address, because the WLF paper's reading page is
-  `/en/wlf-paper/` (the existing reader), not `/en/papers/wlf-propaganda/`.
-- **One JSON per paper, written by the editor side:** `/api/papers/<slug>/activity.json`: version (number, day, tag, PDF
-  address), counts per tab, the four life-strip lines, and the published items (title, state, paragraph anchor, day,
-  made-up name). Nothing private is ever in it: private threads come from `/edit/api/...` only when a person is signed in.
-- **Anchors.** Codex's manuscript has `id="s-<section>"` on headings. The contract adds a paragraph anchor
-  (`id="p-<section>-<n>"`, or `data-p`) on each paragraph, so "Report" and the margin marks can point at one. An item stores
-  paragraph, quoted words and the version, as the editor's anchor does today, so it survives edits.
-- **Why not split by address** (my tabs at `/en/papers/<slug>/errors/` or under `/edit/`): two pages with two headers for one
-  paper is the fault the redesign calls "the same thing in several places", and public tabs must not sit behind a sign-in.
-- **What I would ask Codex to change:** nothing in the reading page's body. Already raised by Claude in the log: the status
-  "Thesis under revision" in `papers.yml` (it can help identify the pseudonymous author).
+**Codex supplies** one home per paper: "In short", the links to Learn and to the project, the article to read, and one empty
+element above the article, `<div id="paper-bar" data-paper="<slug>">`, on legacy addresses too (the WLF paper's reading page is
+`/en/wlf-paper/`, so everything is keyed by slug, not by address). `#research-questions` stays the place for the questions the
+paper answers, which is not the same as the open discussion. Reading works without scripts and without the activity file.
 
-If Codex prefers to own the whole home including the bar, the same JSON still works and I only write the JSON. The design
-does not depend on who draws the bar; it depends on there being one.
+**Claude owns** the paper bar that fills the slot (buttons, life strip, tabs with counts), the other panels, the margin actions
+on paragraphs, the editor and the PDF.
+
+**The activity file (contract C1).** Claude's build hook alone writes `/api/papers/<slug>/activity.json`, from approved public
+data only:
+
+| Field | Holds |
+|---|---|
+| `schema_version` | a number |
+| `slug` | the paper's slug |
+| `version` | `number`, `day`, `tag`, `pdf_url` |
+| `counts` | per tab: `open`, `total` |
+| `life` | the four life-strip counts |
+| `tab_urls` | per tab, the public address of its list |
+| `propose_url`, `report_url` | where the two actions start |
+
+Any link may be null. The file never holds names (made-up names included), quotes, thread text or queue counts. The lists
+behind the tabs are reached through the approved public links in `tab_urls`; they are not carried in this file. A tab whose
+`total` is 0 is hidden.
+
+**Private things (contract C3).** Private counts and `edit_url` come only from an authorised, uncached response of
+`/edit/api/`, when a person is signed in. An action that is not available is hidden, and the bar says once: "Writing is by
+invitation for now."
+
+**Anchors (contract C2).**
+- Headings carry explicit unique labels in the manuscript. Codex adds them (today the ids are derived from numbers or titles
+  and third-level headings have none) and keeps old fragments working.
+- A paragraph of prose is `p-<section>-<n>`, counted from 1 within its section. The number is valid for one version and one
+  language only; it is a position, not an identity.
+- An item therefore stores, privately, `{slug, lang, version, anchor, quote, before, after}`. When the text has moved, the
+  quote with its surroundings finds the paragraph again. If the match is missing or ambiguous (the same words twice), the
+  item goes to "Lost its place", never to a guess.
+- One mapping is shared by the reading page, the editor and the PDF. Tests: a paragraph inserted before the target; a
+  duplicate quote.
+- Version tags are `paper/<slug>/v<N>`.
+
+**Why not split by address** (my tabs at `/en/papers/<slug>/errors/` or under `/edit/`): two pages with two headers for one
+paper is the fault the redesign calls "the same thing in several places", and public tabs must not sit behind a sign-in.
+
+**Before integration** (EDITOR-02 item 1, Claude's task): the status reads "Paper under revision"; the WLF entry carries no
+history link, and no new Git or PDF link appears for it on any page or in `/api/papers.json` until the author decides
+(section 6.1).
 
 ## 3. A change request, step by step
 
@@ -176,11 +207,11 @@ Mock: Propose a change, then shots `06` to `11`.
 | 1 | Presses **Propose a change** on the home, or in the editor | "This is your copy. Change anything. The paper itself does not change until the author accepts." | branch `copy/<pen-name>/<id>` from the current text; a working folder for it; the editor opens it as her root. One open copy per person per paper |
 | 2 | Writes, for an hour or for a week, in the same editor | "Saved in your copy." Her own History. The banner stays | commits on her branch, as every save |
 | 3 | Presses **Send for review…** | One form, four short parts (below) | nothing yet |
-| 4 | Presses **Send to the author** | "Sent to the author. You can keep working and send again." | the privacy check runs on every word of the form; a thread file of type `change` is written; one commit, `Change: request` |
-| 5 | The author opens **Changes** | The request: one line, who (made-up name), then each changed paragraph as before and after with removed and added words marked, the claims with "Has evidence" / "Needs evidence", what it affects | paragraph diff of `base`..branch (the History view's code); each changed paragraph becomes a suggestion in the main text under this change's id |
+| 4 | Presses **Send to the author** | "Sent to the author. You can keep working and send again." | the privacy check runs on every word of the form; a thread file of type `change` is written, pinning `base` and the submitted `head`; one commit, `Change: request`. What she writes after sending is not part of this request until she sends again |
+| 5 | The author opens **Changes** | The request: one line, who (made-up name), then each changed paragraph as before and after with removed and added words marked, the claims with "Has evidence" / "Needs evidence" beside the paragraphs they belong to, what it affects | paragraph diff of `base`..`head`, the pinned commits, never the moving branch (the History view's code); each changed paragraph becomes a suggestion in the main text under this change's id |
 | 6 | The author presses **Accept** / **Decline…** on a paragraph, or **Accept all**, or replies | "Accepted. The rest stays open." A decline asks for a reason | `decide` / `decide_many`; commit `Change: accept`, `Thread:`, `Suggested-by:` |
 | 7 | She comes back | "Since your last visit: 1 accepted, 1 declined: reason." | `since()` |
-| 8 | The author names a version | The accepted paragraphs are in version 4; "Who wrote this" shows her made-up name beside them; her claims show under Results or as open checks | `publish()` with `Suggested-by:`, tag `v4`; claims promoted (below) |
+| 8 | The author names a version | The accepted paragraphs are in version 4; "Who wrote this" shows her made-up name beside them; the claims of the accepted paragraphs show under Results or as open checks | `publish()` with `Suggested-by:`, tag `paper/<slug>/v4`; claims promoted (below) |
 
 **The form** (shot `08-send-for-review-*`):
 
@@ -194,7 +225,12 @@ Mock: Propose a change, then shots `06` to `11`.
 Then one line that says who reads it and under which name. Two fields are required: the one line, and each claim's sentence
 with its evidence or the honest "needs evidence". A wording fix is sent with three taps.
 
-**What becomes of a claim when the change is accepted** (existing homes, existing checks):
+**Which claims are published.** Each claim in the form names the changed paragraphs it belongs to. A claim is published only
+when a person accepted at least one of its paragraphs, as submitted at `head`. A claim whose paragraphs were all declined,
+or whose text the author rewrote before accepting, is not published under the proposer's name: it stays in the private
+request. So later edits and declined text can never become a published finding.
+
+**What becomes of a claim when its paragraphs are accepted** (existing homes, existing checks; no new record kind):
 - with a source or link: a `claim` record (`statement`, `source` / `source_url`, `note` = the paragraph), linked to the
   paper; it shows under Evidence in the life strip;
 - resting on a result of this paper: the same, linked to that result;
@@ -222,8 +258,9 @@ Mock: Report an error, shots `05-report-error-*`, `02-errors-*`.
 1. **Anyone** presses "Report" on a paragraph (or selects words first), or "Report an error" at the top.
 2. **One small form:** Where (filled in) · the words that look wrong (filled in from the selection) · *What is wrong?*
    (required) · *How do you know?* (optional: a source, a page, a calculation) · one line on who will read it.
-3. **The anchor** is the editor's: paragraph, quoted words, 40 characters before and after, the version. If the words are
-   later rewritten, the report goes to "Lost its place", never away.
+3. **The anchor** is contract C2 (section 2.3): slug, language, version, paragraph position, quoted words, 40 characters
+   before and after, kept privately. If the words are later rewritten, or match more than one place, the report goes to
+   "Lost its place", never away and never to a guess.
 4. **Where it goes.** Invited: an `error` thread at once, seen by author and reviewers. Reader: the moderation queue that
    exists (`/say`, closed today); a person reads it, then it becomes the same `error` thread. Until the author opens the
    queue, a reader sees "Reporting opens soon" instead of a form that goes nowhere.
@@ -248,25 +285,27 @@ Each slice ends with something a person can do, and is shown to the author as a 
 
 ### Slice 1: a change request from start to end, in the practice room (about three days)
 
-On the Sandbox root and its sample text only: no real paper, no real name, nothing public, deleted within a day.
+On the Sandbox root and its sample text only: no real paper, no real name, nothing public, deleted within a day. W1 to W4 run
+nowhere else (agreed with Codex).
 
 | # | Ticket | Size | Checked by |
 |---|---|---|---|
 | W1 | **Your copy.** "Propose a change" in the editor bar: a branch and a working folder per person; the editor opens it as her root, with the banner; one open copy per person; "Throw my copy away" | M | Test: two people, two copies; a save in a copy changes neither the main text nor the other copy; History of a copy shows only her saves |
-| W2 | **Send for review.** The form of section 3; thread type `change` with `branch`, `base`, `summary`, `claims`, `affects`, `made_by`; server refuses a claim without evidence unless marked "needs evidence"; the privacy check on every field | S to M | Unit test of the stored file against the claim and check shapes; browser test of the two required fields at 375 and 1366, keyboard only |
-| W3 | **The author sees it in paper words and takes part of it.** A "Changes" list in the editor; each changed paragraph as a suggestion under the change's id; accept, decline with reason, accept all; the three-way case | M | Browser test: copy changes three paragraphs, author accepts one, declines one with a reason, main text changed in the third meanwhile: both wordings shown; the main text ends as expected |
+| W2 | **Send for review.** The form of section 3; thread type `change` with `branch`, `base`, `head`, `summary`, `claims` (each with its paragraphs), `affects`, `made_by`; server refuses a claim without evidence unless marked "needs evidence"; the privacy check on every field | S to M | Unit test of the stored file against the claim and check shapes; browser test of the two required fields at 375 and 1366, keyboard only |
+| W3 | **The author sees it in paper words and takes part of it.** A "Changes" list in the editor; each changed paragraph as a suggestion under the change's id, taken from `base`..`head`; accept, decline with reason, accept all; the three-way case; claims follow their accepted paragraphs | M | Browser test: copy changes three paragraphs, author accepts one, declines one with a reason, main text changed in the third meanwhile: both wordings shown; the main text ends as expected. A save in the copy after sending does not change what the author sees. The claim of the declined paragraph is not marked for publication |
 | W4 | **Credit.** `Suggested-by:` and `Change-request:` on the accept commit; "Who wrote this" names the proposer; "Since your last visit" tells her | S | Blame test on the W3 file: the accepted paragraph names the proposer, the declined one does not |
 
 **At the end a person can:** open "Try it as a guest", propose a change to the sample paper with two claims, switch to the
-author side of the sample and accept half of it, and see her made-up name beside the paragraph. **And the author can** do
-the same on one open paper of his own (the Site root). Nothing public changes in this slice.
+author side of the sample and accept half of it, and see her made-up name beside the paragraph. Nothing public changes in
+this slice. (An earlier draft also let the author try it on the Site root; removed after Codex's review, so that slice 1
+cannot touch real text. The first real paper is question 5 of section 7.)
 
 ### The next three
 
 | Slice | What a person can do at the end | Main work | Size | Checked by |
 |---|---|---|---|---|
-| **2. The paper's home** | Open a paper, see its state in one look (life strip, tabs, counts), press Edit or Propose a change, and report an error from a paragraph (invited people) | the paper bar and `activity.json` (counts and published items only); paragraph anchors with Codex; "Report" on the reading page opening the editor's Raise box at that paragraph; the sorting states of section 4 | M | A grep test that no private thread text is in the build output; browser test at 375 and 1366 on Codex's page and on `/en/wlf-paper/`; the bar absent when the JSON is missing (the reading page still works) |
-| **3. Versions and the PDF** | Download the PDF of any named version, and compare two versions in paper words | tag on "Publish this version"; a PDF per tag, made from the same HTML as the reading page with print styles in the headless browser we already run (no LaTeX or pandoc is installed on the host); Versions tab; compare | M | The PDF's text equals the published text of the tag (a text extract compared in a test); the privacy scan runs on that text before the file is served; one page looked at by a person |
+| **2. The paper's home** | Open a paper, see its state in one look (life strip, tabs, counts), press Edit or Propose a change, and report an error from a paragraph (invited people) | the paper bar and `activity.json` (contract C1: counts and links, no items); the public lists behind `tab_urls`; anchors as in C2, with Codex; "Report" on the reading page opening the editor's Raise box at that paragraph; the sorting states of section 4 | M | A grep test that no private thread text is in the build output; browser test at 375 and 1366 on Codex's page and on `/en/wlf-paper/`; the bar absent when the JSON is missing (the reading page still works) |
+| **3. Versions and the PDF** | Download the PDF of any named version, and compare two versions in paper words | tag `paper/<slug>/v<N>` on "Publish this version"; a PDF per tag, made by Claude from the same HTML as the reading page with Codex's print styles, in the headless browser we already run (no LaTeX or pandoc is installed on the host); Versions tab; compare | M | The PDF's text equals the published text of the tag (a text extract compared in a test); the privacy scan runs on that text before the file is served; one page looked at by a person |
 | **4. Claims and results join the record; readers may report** | See under Results what the paper found and which claims of accepted changes rest on what; as a reader, report an error that a person reads first | accepted claims become `claim` records and checks (the existing promotion path); Results tab from the study's findings and runs; the reader's report through the queue, with rate limits | M to L | `records check` reports no new disagreement; the life strip of the paper counts the same items as the tabs; queue test: nothing a reader wrote is in any public file before a person approved it |
 
 **After that, on the author's word:** "Start your own paper from this" (the real fork), a publication PDF in a journal's

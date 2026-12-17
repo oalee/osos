@@ -7,26 +7,25 @@ Internal ids (I-066, D-038) are used here because this is an internal document; 
 
 ## 1. The world today
 
-This is the general picture, in plain words. It is not sourced here; the sourced version belongs in the paper on open
-science as civic technology and in Learn.
+This is the general picture, in plain words. Each line says "often" or "may" on purpose: practice differs between fields,
+and none of this is sourced here. The sourced version belongs in the paper on open science as civic technology and in
+Learn.
 
-- **How science is done.** Mostly inside institutions, by people with a position there, in groups that outsiders do not
-  see. The work in progress (the question, the failed attempts, the data, the code) usually stays private.
-- **How it is published.** As a finished paper, a fixed document, often behind a price. The reader gets the result, not
-  the path to it. Results that found nothing are often never published at all.
-- **How it is reviewed.** By a few invited people, once, before publication, usually in private. Their doubts and the
-  authors' answers are mostly not kept beside the paper.
-- **How it is corrected.** Slowly and rarely. A reader who finds an error has no obvious place to say so, and no promise
-  of an answer. A correction is a new document somewhere else, not a new version of the same one.
-- **Who can take part.** People with the right title, language, money and connections. A good argument from someone
-  outside has no door to knock on.
-- **Where ideas and doubts get lost.** An idea that is not yet a paper lives in one person's notes and ends with that
-  person's interest, funding or life. A doubt lives in a rejected review, a hallway, a thread. Later nobody can see who
-  proposed what, who doubted it, and why it was dropped or kept.
+- **How science is done.** Mostly inside institutions, by people who work there. The work in progress (the question, the
+  attempts that failed, the data, the code) is often not shared.
+- **How it is published.** Usually as a finished paper. Many papers cost money to read. The reader gets the result more
+  easily than the path to it, and studies that found nothing are published less often.
+- **How it is reviewed and corrected.** Review often happens in private and can take several rounds. Readers may struggle
+  to find the evidence, report a mistake or follow a correction.
+- **Who can take part.** It is easier with a position, the right language, money and contacts. Someone outside may have a
+  good argument and not know where to bring it.
+- **Where ideas and doubts get lost.** An idea that is not yet a paper often lives in one person's notes, and may end
+  when that person stops. A doubt may live in a private review or a conversation. Later it can be hard to see who proposed
+  what, who doubted it, and why it was dropped or kept.
 
 Much of this is changing already: open access, open data, preprints, open review, citizen science, open source. Those
-are real, and OSOS builds on them. What is still missing is one place where the idea, its evidence, its doubts and its
-history stay together and stay open to the next person.
+are real, and OSOS builds on them. We want an idea, its evidence and its unanswered questions to stay together so someone
+else can continue it.
 
 ## 2. How it can be different
 
@@ -47,11 +46,15 @@ it, who carried it on, and why.
 
 We cannot build that world. **We implement parts of it, together, and the platform itself is open to the same process.**
 
-Open science here is **civic technology** (I-065): a public tool that the people who use it can inspect, question and
-change. So everything OSOS asks of a paper, it asks of itself:
+**Today** you can inspect OSOS's design, code, ideas and decisions. Writing here is by invitation. **We want** anyone to
+report a problem, propose a fix and see how people decided together.
 
-- Anyone can **review the system**: its vision, its design, its code, its costs, its decisions. They are public, with
-  their history.
+Open science here is **civic technology** (I-065): a public tool that the people who use it can inspect, question and
+change. So everything OSOS asks of a paper, it asks of itself.
+
+**Our goal** (the first line is true today; the others are true for invited people only):
+
+- Anyone can **review the system**: its vision, its design, its code, its costs, its decisions, with their history.
 - Anyone can **raise an issue** about it: an error on a page, a flaw in a rule, a doubt about an idea behind it.
 - Anyone can **propose a change** and say what the change claims. A person decides, with a reason, and both stay on the
   record.
@@ -60,10 +63,10 @@ change. So everything OSOS asks of a paper, it asks of itself:
 That is the idea. OSOS is not a finished product that hosts open science; it is the first project done the way it
 proposes, and it is small on purpose (I-070: serve everyone in the end, start with what is manageable).
 
-**Honest today:** one maintainer, one finished study, most text drafted by AI and labelled so. Everything is free to
-read, and the platform's code, decisions and costs are public. Invited people can write and review. A stranger cannot yet
-send anything; that opens when the written checklist of D-038 is met. No person outside the project has tested this
-design.
+**Honest today:** one maintainer, one finished study, most text drafted by AI and labelled so. A stranger cannot yet send
+anything; that opens when the written checklist of D-038 is met. "An idea outlives the person" is not yet a promise we
+can keep: the record sits on one disk with a public copy on GitHub, and independent archives have no owner and no
+restore test yet. No person outside the project has tested this design.
 
 ## 4. The means
 
@@ -99,15 +102,18 @@ because an empty step is an invitation.
 - A **person** (or **pen name**) brings an **idea**, raises a **problem**, asks a **question**. Everything carries who
   made it and when.
 - An **idea** is for a problem or a question. It may have no evidence yet.
-- A **project** tests an idea and works on a problem. It has its own repository and may have a **paper**.
+- A **project** tests an idea and works on a problem. A project has a source repository and a path in it. Several projects
+  may share one repository; some have public mirrors. A project may have a **paper**.
 - A paper makes **claims**. A claim rests on **evidence**. Claims answer questions.
 - Anyone may doubt. An **issue finding** points at a place in a paper, like a bug report. A **change request** is made on
   your own copy and states the claims the change makes.
-- A person answers with a **decision** and a reason. An accepted change is a new **version**. Nothing is deleted; an item
-  is set aside with the reason.
+- A person answers with a **decision** and a reason. An accepted change is a new **version**. Public decisions and their
+  reasons are kept; an item is set aside with the reason, not erased (removal for safety is the exception, principle 7).
 - What was found is explained in Learn, where a learner sees what is still open and raises it. The circle closes.
 
 The platform is one of the projects. Its design is a paper, its rules are decisions, its faults are issue findings.
+
+**Our goal, not the state today.** The diagram shows how the parts are meant to fit. What works today is in level 1.
 
 ```mermaid
 flowchart TB
@@ -152,7 +158,7 @@ flowchart TB
 
   subgraph under["Underneath"]
     direction LR
-    git[("Git repositories<br/>one per project,<br/>the platform included")]
+    git[("Git repositories<br/>every project has a repository and path,<br/>the platform included")]
     store["records store"]
     editor["editor"]
     build["build"]
@@ -167,15 +173,16 @@ flowchart TB
   places --> objects
   objects --> under
   build -- publishes --> places
-  A -. "anyone can review, raise an issue,<br/>propose a change" .-> git
+  A -. "goal: anyone can review, raise an issue,<br/>propose a change" .-> git
 ```
 
 Text equivalent: the world today loses ideas and doubts; the vision answers with four things a person can do; the
 platform implements parts of that and is itself open to review. A visitor meets five places. The places show one record
-of linked objects, as listed above. The record lives in Git repositories, one per project, the platform among them. The
+of linked objects, as listed above. The record lives in Git repositories; every project has a repository and a path in it (several may share one), the
+platform among them. The
 editor and the records store write to Git; the build makes the pages from Git; the Git host shows the history. The dotted
-line is the point of section 3: from About, anyone can reach the platform's own repository and do to it what they can do
-to a paper.
+line is the goal of section 3: from About, anyone can reach the platform's own repository and do to it what they can do
+to a paper. Today the reading half of that line works; the writing half is by invitation.
 
 Diagram format: Mermaid, because this file is read on the Git host and on GitHub, which should draw Mermaid in Markdown
 and remove inline SVG. Not checked in a browser. `docs/` is not built into the public site.
@@ -183,9 +190,11 @@ and remove inline SVG. Not checked in a browser. `docs/` is not built into the p
 ### 4.4 What sits underneath
 
 1. **Git repositories are the record.** Every accepted change is a commit with a name or pen name, a date, a plain
-   sentence and a label for who made it, person or AI.
+   sentence and a label for who made it, person or AI. A project is a repository and a path; several projects may share
+   one repository, and some have public mirrors.
 2. **The records store**: one schema, one table of rules, one way in for every writer. A database is only an index.
 3. **The editor**: where people write and review a paper, with comments, suggestions and history, saving to Git.
+   Ordinary saves and review threads stay private; a version the author names goes to the paper's public repository.
 4. **The build**: turns the files into the public pages, in English and Farsi. Only the maintainer's publish step makes
    them live, after a privacy check.
 5. **The Git host**: shows every repository and its history to anyone, with no account.
@@ -208,15 +217,19 @@ the "paper" is the platform's own design.
 5. **Open by default, with explicit exceptions.** Everything is public unless a written rule says no (review in progress,
    private data, the queue of what waits for review). Each exception is named, with its reason and when it ends.
 6. **The platform is under its own rules.** Whatever a reader may do to a paper, they may do to OSOS.
-7. **Nothing is deleted.** An item is set aside with the reason; the history stays.
-8. **Start manageable** (I-070). Serve one kind of user well before the next.
+7. **Keep public decisions and reasons, with safety exceptions for removal.** An item is set aside with the reason, not
+   erased. Something that puts a person at risk is removed, and the removal itself is recorded without the content.
+8. **Continuity needs an owner.** We promise that the record outlasts us only once independent archives exist, someone
+   answers for them, and a restore from them has been tested.
+9. **Start manageable** (I-070). Serve one kind of user well before the next.
 
 ## 6. Open questions for the author
 
-1. Is section 1 the picture of the world you mean, and is anything in it too strong to say without a source beside it?
-2. "Anyone can raise an issue about the platform": today that needs an account on the Git host, which is closed. Is the
-   first open door for strangers an issue about OSOS itself, before issues on papers?
-3. Is a change request a record in the store (so the life strip shows it as "Doubted"), or only a thing on the Git host?
-   Proposed: a record, copied one way to the Git host.
+1. Is section 1 the picture of the world you mean? It was softened after Codex's review ("often", "may"); say if it is
+   now too weak.
+2. "Anyone can raise an issue about the platform": today that needs an invite. Is the first open door for strangers an
+   issue about OSOS itself, before issues on papers?
+3. Agreed with Codex, for you to confirm: change requests and error reports stay private threads in the editor; only
+   approved claims and checks are published through the record. No new record kinds for now.
 4. Which users come next after readers and invited researchers: people who bring ideas, or people who raise problems?
-5. Where do lasting copies of the record live, beyond one disk and GitHub? "Outlives the person" needs an answer.
+5. Who answers for independent copies of the record, where do they live, and when is the first restore test?
