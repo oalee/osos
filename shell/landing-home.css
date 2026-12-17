@@ -99,3 +99,5 @@ html[dir=rtl] .ld-today h2{letter-spacing:0;font-size:14.5px}
 .ld-parts a{display:inline-flex;align-items:center;min-height:32px;font-weight:600}
 .ld-script{font-size:14px;margin-top:8px!important}
 .ld-script a{display:inline-flex;align-items:center;min-height:44px}
+.ld-source{margin:.6rem 0 0;font-size:.85rem;color:var(--muted,#666)}
+.ld-source a{color:inherit}

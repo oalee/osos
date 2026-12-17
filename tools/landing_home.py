@@ -61,7 +61,8 @@ def page(cfg, lang, vid, stem, G):
               '<div class="ld-video" id="video"><!-- landing-video %s -->%s<!-- /landing-video -->%s</div>' % (lang, vid, script))
         + '<section class="ld-do" aria-labelledby="h-do"><h2 id="h-do" class="ld-h">%s</h2><ol>%s</ol></section>' % (E(t["do_h"]), do)
         + '<section class="ld-life" aria-labelledby="h-life"><div class="ld-lhead"><h2 id="h-life">%s</h2><p>%s</p></div>'
-          '<ol class="ld-chain">%s</ol><p class="ld-llinks">%s</p></section>' % (E(L["h"]), E(L["sub"]), steps, llinks)
+          '<ol class="ld-chain">%s</ol>%s<p class="ld-llinks">%s</p></section>' % (E(L["h"]), E(L["sub"]), steps,
+          ('<p class="ld-source"><a href="%s">%s</a></p>' % (E(L["source"]["href"]), E(L["source"]["text"]))) if L.get("source") else "", llinks)
         + '<section class="ld-today" aria-labelledby="h-today"><h2 id="h-today">%s</h2><p>%s</p></section>' % (E(t["today"]["h"]), E(t["today"]["text"]))
         + '<section class="ld-quiet" aria-labelledby="h-more"><h2 id="h-more">%s</h2><ul>%s</ul></section>' % (E(t["more"]["h"]), more))
     pv = cfg["provenance"]
