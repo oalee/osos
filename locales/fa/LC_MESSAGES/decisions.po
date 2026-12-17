@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-16 17:02+0000\n"
+"POT-Creation-Date: 2026-12-17 11:27+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12183,6 +12183,354 @@ msgid ""
 " picture on trial) and [D-031](#d-031) (the topic page keeps its content and"
 " gains the workspace); relates to [D-032](#d-032) (the Projects page stays "
 "as it is)"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-010 · Idea · proposed (2026-12-09)"
+msgid "I-060 · Idea · proposed (2026-12-17)"
+msgstr "I-010 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Registered Reports: a journal accepts a study before its results exist**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-060` · audience: general · A journal reviews the question and the "
+"method and agrees to publish before the study is run, whatever it finds."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** Registered Reports are an existing kind of journal article. "
+"Researchers send the journal their question and their plan. Reviewers judge "
+"those, and the journal accepts the study before any data are collected. When"
+" the study is done it is published, even if it finds nothing. So a result of"
+" 'no effect' can no longer be turned away for being dull."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** studies that find nothing are rarely published "
+"(problem results-that-are-never-published)."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Evidence:** In psychology, 44% of 71 Registered Reports reported a "
+"positive result for their first hypothesis, against 96% of 152 ordinary "
+"articles (Scheel, Schijen and Lakens 2021, "
+"https://doi.org/10.1177/25152459211007467, abstract). A review by two of the"
+" people who built the format says early evidence shows it is 'working as "
+"intended' (Chambers and Tzavella 2022, "
+"https://doi.org/10.1038/s41562-021-01193-7, abstract read through Europe "
+"PMC)."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Limits:** The same review says Registered Reports 'are not a universal "
+"solution for irreproducibility'. The format fits a study that tests a "
+"question fixed in advance, not open-ended exploring. A journal has to offer "
+"it, and a researcher has to choose it. The 44% and 96% come from comparing "
+"two groups of studies that may differ in what they test, so the gap is not "
+"proof of the cause. The review is written by supporters of the format. How "
+"many journals offer it today was not checked."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Coordinator's notes:** An existing approach, written up from sources read "
+"on 2026-12-17 (AI: claude-fable-5-2). Saved as an idea; nothing is built. No"
+" person has checked the sources."
+msgstr ""
+
+#. type: Bullet: '  - '
+#: decisions.md
+msgid "2026-12-17 raised by AI (claude-fable-5-2), not checked by a person"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-010 · Idea · proposed (2026-12-09)"
+msgid "I-061 · Idea · proposed (2026-12-17)"
+msgstr "I-010 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Every clinical trial is registered before it starts and reports its "
+"results in the registry**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-061` · audience: general · Each clinical trial is listed in a public"
+" register before it starts and posts its results there, journal or no "
+"journal."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** A public register lists a trial before it begins, so everyone can "
+"see that it exists. Afterwards the people who ran it must put the results in"
+" the same register. A reader can then find the result of a trial that no "
+"journal published, and can count the trials that stayed silent. In the "
+"United States a law of 2007 (the FDAAA) requires this for certain trials, "
+"within one year of the end of the trial."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** studies that find nothing are rarely published "
+"(problem results-that-are-never-published). Registration is also what makes "
+"the missing studies countable."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Evidence:** Of 4,209 trials that were due to report under the US law, "
+"1,722 (40.9%) reported within the one-year deadline and 2,686 (63.8%) had "
+"reported at any time (DeVito, Bacon and Goldacre 2020, The Lancet, "
+"https://doi.org/10.1016/S0140-6736(19)33220-9, abstract read through Europe "
+"PMC; data of 16 September 2019)."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Limits:** The same study concludes that compliance 'is poor, and not "
+"improving' and that this likely reflects a lack of enforcement. A rule that "
+"is not enforced is followed by less than half on time. The law covers "
+"certain clinical trials in one country; most research in other fields has no"
+" register and no such duty. A table of results in a register is not a "
+"reviewed article, and few readers look there. Rules in other countries were "
+"not read."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-010 · Idea · proposed (2026-12-09)"
+msgid "I-062 · Idea · proposed (2026-12-17)"
+msgstr "I-010 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Preprints: authors post the manuscript on a free public server**\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "`osos/Q-005` · audience: general · Do the target journals accept a public "
+#| "draft and an open review history?"
+msgid ""
+"`osos/I-062` · audience: general · Authors put their manuscript on a free "
+"public server such as arXiv, so anyone can read it without paying."
+msgstr ""
+"`osos/Q-005` · مخاطب: عمومی · آیا مجله‌های هدف، پیش‌نویس عمومی و سابقه‌ی "
+"داوری باز را می‌پذیرند؟"
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** A preprint is the author's own version of a paper, placed on a "
+"public server before or beside the journal version. Reading is free and so "
+"is posting. The oldest large server, arXiv, was founded by Paul Ginsparg in "
+"1991 and says it now hosts more than three million articles in eight subject"
+" areas; it charges no fee to submit."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** research is locked away from many of the people who "
+"need it (problem research-behind-paywalls): the wall in front of the reader,"
+" and the fee in front of the writer."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Evidence:** arXiv's own description "
+"(https://info.arxiv.org/about/index.html, read 2026-12-17). A 2018 study of "
+"open access found that copies in repositories are one of the routes by which"
+" articles are free to read (Piwowar et al. 2018, "
+"https://doi.org/10.7717/peerj.4375, abstract)."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Limits:** arXiv states: 'Material is not peer-reviewed by arXiv'. "
+"Moderators check only that a text fits the subject and has scholarly value, "
+"so a reader gets no sign of quality. arXiv covers physics, mathematics, "
+"computer science and five neighbouring fields; other fields have other "
+"servers or none, and those were not read. A preprint does not count like a "
+"journal article in many careers, so the writer still needs a journal. A "
+"server needs money and staff: arXiv names a foundation, member institutions "
+"and donors. Whether a server may serve researchers in a country under "
+"sanctions was not checked."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-007 · Idea · proposed (2026-12-09)"
+msgid "I-063 · Idea · proposed (2026-12-17)"
+msgstr "I-007 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Diamond open access: journals that charge neither the reader nor the "
+"writer**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-063` · audience: general · Journals paid for by universities, "
+"societies and public money, with no fee to read and no fee to publish."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** A diamond journal is open to read and asks no fee from the writer."
+" Someone else carries the cost: a university, a scholarly society, a "
+"government, and a great deal of unpaid work. Such journals already exist in "
+"large numbers. A study in 2020 and 2021, ordered by the funders' group "
+"cOAlition S, surveyed 1,619 of them and listed 1,048 more that the main "
+"directory of open journals did not hold."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** research is locked away from many of the people who "
+"need it (problem research-behind-paywalls): this is the one model here that "
+"removes both the reader's wall and the writer's fee."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Evidence:** Bosman, Frantsvåg, Kramer, Langlais and Proudman 2021, OA "
+"Diamond Journals Study, Part 1: Findings, "
+"https://doi.org/10.5281/zenodo.4558704 (the summary on Zenodo was read, not "
+"the full report). It describes the field as 'a wide archipelago of "
+"relatively small journals serving diverse communities'."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Limits:** The same summary names 'an economy that largely depends on "
+"volunteers, universities and government' and 'a mix of scientific strengths "
+"and operational challenges'. So the money is not secure and the work rests "
+"on people's free time. The journals are small, and a small journal counts "
+"for less in hiring and promotion, which pushes writers back to the costly "
+"ones. The study was ordered by funders who favour open access. No figure for"
+" the share of all articles was read."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-010 · Idea · proposed (2026-12-09)"
+msgid "I-064 · Idea · proposed (2026-12-17)"
+msgstr "I-010 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid ""
+"**Rights retention: the author keeps the right to share the accepted "
+"manuscript at once**\n"
+msgstr ""
+
+#. type: Plain text
+#: decisions.md
+msgid ""
+"`osos/I-064` · audience: general · A funder or university requires authors "
+"to keep the right to post their accepted manuscript openly on the day it is "
+"published."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** Normally an author signs the rights to a paper over to the "
+"publisher, who then decides who may read it. With rights retention the "
+"author keeps enough rights to place the accepted manuscript (the text after "
+"peer review, before the publisher's layout) in a public repository under an "
+"open licence, on the day of publication. The group of funders called "
+"cOAlition S made this a grant condition: the manuscript carries a Creative "
+"Commons Attribution licence, with no waiting period."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Problem addressed:** research is locked away from many of the people who "
+"need it (problem research-behind-paywalls): the wall in front of the reader,"
+" also for papers in subscription journals."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Evidence:** cOAlition S, Rights Retention Strategy "
+"(https://www.coalition-s.org/rights-retention-strategy/, read 2026-12-17). "
+"The page says the prior licence or obligation takes 'legal precedence over "
+"any later Licence to Publish or Copyright Transfer Agreement', and that in "
+"July 2020 about 150 publishers were told of it."
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Limits:** It helps only authors whose funder or university has such a "
+"rule; a researcher with no grant gains nothing. The claim of legal "
+"precedence is the funders' own; no court ruling and no count of how "
+"publishers responded was read. The free copy is the manuscript, not the "
+"final printed version. It removes no fee for the writer and does not pay for"
+" the work of publishing. It does nothing for a researcher whom a journal "
+"turns away because of sanctions."
 msgstr ""
 
 #. type: Plain text

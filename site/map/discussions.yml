@@ -15,17 +15,17 @@ stages:
 - decided
 - recorded
 coverage:
-  ideas: 61
-  steps: 247
+  ideas: 66
+  steps: 257
   in_log: 31
   quote_exact: 6
   quote_edited: 26
   quote_not_in_log: 11
   private_pending: 21
   challenged: 5
-  with_commits: 46
+  with_commits: 51
   comments: 0
-  no_author_words: 19
+  no_author_words: 24
 discussions:
 - id: osos/I-002
   title: A visible history for every page and record
@@ -4055,6 +4055,201 @@ discussions:
       kind: git
       why: names the record
     text: Link implementing commit from D-011, D-012, D-022
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-060
+  title: Journals say yes before the results exist
+  kind: idea
+  state: proposed
+  story:
+    said: Not on record.
+    challenged: Nothing on record yet.
+    changed: '2026-12-17: raised by AI (claude-fable-5-2), not checked by a person.'
+    state: generated
+  stages:
+    said: 0
+    challenged: 0
+    decided: 1
+    recorded: 1
+  pending: 0
+  steps:
+  - n: 1
+    type: change
+    at: '2026-12-17'
+    text: raised by AI (claude-fable-5-2), not checked by a person
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-060
+    stage: decided
+    consent: public
+    turning: true
+  - n: 2
+    type: commit
+    at: '2026-12-17'
+    commit: 5d4a6da
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: Ideas I-060 to I-064 for the two problems that had none; nine people of science (Africa south of the Sahara, 19th to 21st centuries)
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-061
+  title: Trial results go into a public register
+  kind: idea
+  state: proposed
+  story:
+    said: Not on record.
+    challenged: Nothing on record yet.
+    changed: '2026-12-17: raised by AI (claude-fable-5-2), not checked by a person.'
+    state: generated
+  stages:
+    said: 0
+    challenged: 0
+    decided: 1
+    recorded: 1
+  pending: 0
+  steps:
+  - n: 1
+    type: change
+    at: '2026-12-17'
+    text: raised by AI (claude-fable-5-2), not checked by a person
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-061
+    stage: decided
+    consent: public
+    turning: true
+  - n: 2
+    type: commit
+    at: '2026-12-17'
+    commit: 5d4a6da
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: Ideas I-060 to I-064 for the two problems that had none; nine people of science (Africa south of the Sahara, 19th to 21st centuries)
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-062
+  title: Preprints anyone can read
+  kind: idea
+  state: proposed
+  story:
+    said: Not on record.
+    challenged: Nothing on record yet.
+    changed: '2026-12-17: raised by AI (claude-fable-5-2), not checked by a person.'
+    state: generated
+  stages:
+    said: 0
+    challenged: 0
+    decided: 1
+    recorded: 1
+  pending: 0
+  steps:
+  - n: 1
+    type: change
+    at: '2026-12-17'
+    text: raised by AI (claude-fable-5-2), not checked by a person
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-062
+    stage: decided
+    consent: public
+    turning: true
+  - n: 2
+    type: commit
+    at: '2026-12-17'
+    commit: 5d4a6da
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: Ideas I-060 to I-064 for the two problems that had none; nine people of science (Africa south of the Sahara, 19th to 21st centuries)
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-063
+  title: Journals free to read and free to publish in
+  kind: idea
+  state: proposed
+  story:
+    said: Not on record.
+    challenged: Nothing on record yet.
+    changed: '2026-12-17: raised by AI (claude-fable-5-2), not checked by a person.'
+    state: generated
+  stages:
+    said: 0
+    challenged: 0
+    decided: 1
+    recorded: 1
+  pending: 0
+  steps:
+  - n: 1
+    type: change
+    at: '2026-12-17'
+    text: raised by AI (claude-fable-5-2), not checked by a person
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-063
+    stage: decided
+    consent: public
+    turning: true
+  - n: 2
+    type: commit
+    at: '2026-12-17'
+    commit: 5d4a6da
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: Ideas I-060 to I-064 for the two problems that had none; nine people of science (Africa south of the Sahara, 19th to 21st centuries)
+    stage: recorded
+    consent: public
+    turning: false
+- id: osos/I-064
+  title: Authors keep the right to share their paper
+  kind: idea
+  state: proposed
+  story:
+    said: Not on record.
+    challenged: Nothing on record yet.
+    changed: '2026-12-17: raised by AI (claude-fable-5-2), not checked by a person.'
+    state: generated
+  stages:
+    said: 0
+    challenged: 0
+    decided: 1
+    recorded: 1
+  pending: 0
+  steps:
+  - n: 1
+    type: change
+    at: '2026-12-17'
+    text: raised by AI (claude-fable-5-2), not checked by a person
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-064
+    stage: decided
+    consent: public
+    turning: true
+  - n: 2
+    type: commit
+    at: '2026-12-17'
+    commit: 5d4a6da
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: Ideas I-060 to I-064 for the two problems that had none; nine people of science (Africa south of the Sahara, 19th to 21st centuries)
     stage: recorded
     consent: public
     turning: false
