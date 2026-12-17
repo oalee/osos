@@ -1,0 +1,25 @@
+title: Open science as civic technology
+type: Conceptual paper
+status: AI draft, not reviewed by a person
+date: '2026-12-17'
+source: open-science-civic-tech-paper.md
+code: heat_map.py
+summary: How can people challenge a finding and improve the tools used to produce it? A design for open research, illustrated with a fictional heat map.
+questions:
+  - slug: open-science
+    title: What is open science?
+    section: 1
+    answer: It means people can understand, inspect and reuse research, and have a meaningful way to contribute. The paper compares five different ways to put that into practice.
+  - slug: open-source-review
+    title: How can open source review work for scientific claims?
+    section: 4
+    answer: A reader can point to a sentence, propose a revision and explain the evidence. A reviewer can record a decision while keeping competing explanations visible.
+  - slug: civic-technology
+    title: When does a research platform become civic technology?
+    section: 6
+    answer: The paper argues that people affected by research should be able to challenge the tools and rules behind it and receive a reasoned response.
+  - slug: testing-revisions
+    title: Do revision proposals help people catch unsupported claims?
+    section: 7
+    open: true
+    answer: The study has yet to be run. The proposed test compares a revision tool with a general comment box using the same evidence in both groups.
