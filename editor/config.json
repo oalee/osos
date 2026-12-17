@@ -53,5 +53,21 @@
       "wlf-process-log.md",
       "research/*"
     ]
+  },
+  "reviewer_files": {
+    "WLF paper": [
+      "wlf-paper-1-*.md",
+      "wlf-paper-2-*.md",
+      "wlf-paper-3-*.md",
+      "wlf-paper-4-*.md",
+      "wlf-paper-5-*.md",
+      "wlf-paper-6-*.md",
+      "wlf-paper-7-*.md",
+      "wlf-paper-8-*.md",
+      "wlf-overview.md",
+      "wlf-method.md",
+      "wlf-explainer.md",
+      "wlf-data.md"
+    ]
   }
 }

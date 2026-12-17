@@ -329,7 +329,7 @@ span.raw-i:has(.xref) { white-space: normal; }
 #root-pick { font: inherit; font-size: 12px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 2px 4px; }
 #see-site { position: fixed; z-index: 40; font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); color: var(--accent); text-decoration: none; box-shadow: var(--shadow); cursor: pointer; }
 #see-site:hover { border-color: var(--accent); }
-@media (max-width: 760px) { #osos-bar { padding: 3px 10px; gap: 6px; } #bar-paper { display: none; } #osos-bar .who-am-i { margin-left: auto; max-width: 48vw; overflow: hidden; text-overflow: ellipsis; } .bar-project { flex: 0 1 auto; } }
+@media (max-width: 760px) { #osos-bar { padding: 3px 10px; gap: 6px; } #bar-paper { display: none; } #osos-bar .who-am-i { margin-left: auto; max-width: 60vw; flex: 0 0 auto; overflow: hidden; text-overflow: ellipsis; } .bar-project { flex: 0 100 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
 
 /* the More sheet (a phone shows it from the bottom) */
 .modal.more { display: grid; gap: 6px; padding: 12px; }

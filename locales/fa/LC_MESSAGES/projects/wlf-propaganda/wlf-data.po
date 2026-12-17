@@ -181,19 +181,22 @@ msgstr ""
 "**گروه‌های کوچک حذف می‌شوند.** خوشه‌های کوچک‌تر از یک حداقل اندازه گزارش "
 "نخواهند شد."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-17
 #. type: Title ###
 #: projects/wlf-propaganda/wlf-data.md
 #, no-wrap
 msgid "What an invited reviewer gets"
-msgstr ""
+msgstr "آنچه یک بازبین دعوت‌شده دریافت می‌کند"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-17
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-data.md
 msgid ""
 "**What you can get.** A table of totals for a question you ask: counts or "
 "shares per group, never a number about fewer than 10 accounts."
-msgstr ""
+msgstr "**آنچه می‌توانید بگیرید.** جدولی از مجموع‌ها برای پرسشی که می‌پرسید: شمار یا سهم هر گروه، هرگز عددی دربارهٔ کمتر از ۱۰ حساب کاربری."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-17
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-data.md
 msgid ""
@@ -201,29 +204,32 @@ msgid ""
 "question on the private data and answers within 14 days. The question and "
 "the answer are then published, without the name of the person who asked. "
 "Sending a program to be run is planned, not built."
-msgstr ""
+msgstr "**چگونه.** در فضای نوشتن دکمهٔ «Ask the data» را بزنید. نویسنده پرسش شما را روی داده‌های خصوصی اجرا می‌کند و ظرف ۱۴ روز پاسخ می‌دهد. سپس پرسش و پاسخ، بدون نام پرسنده، منتشر می‌شود. فرستادن یک برنامه برای اجرا برنامه‌ریزی شده است، ساخته نشده است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-17
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-data.md
 msgid ""
 "**What you never get.** The tweets, the account names, which account is in "
 "which group, or any number about one account."
-msgstr ""
+msgstr "**آنچه هرگز نمی‌گیرید.** توییت‌ها، نام حساب‌ها، اینکه کدام حساب در کدام گروه است، یا هر عددی دربارهٔ یک حساب."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-17
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-data.md
 msgid ""
 "**Post IDs.** Lists of post IDs are not offered now. Whether the IDs of a "
 "collection made with snscrape may be shared for others to fetch again is not"
 " settled, and the author has not decided."
-msgstr ""
+msgstr "**شناسهٔ پست‌ها.** فهرست شناسهٔ پست‌ها اکنون ارائه نمی‌شود. اینکه شناسهٔ مجموعه‌ای که با snscrape گردآوری شده برای واکشی دوباره توسط دیگران به اشتراک گذاشته شود یا نه، روشن نیست و نویسنده هنوز تصمیم نگرفته است."
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1, date=2026-12-17
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-data.md
 msgid ""
 "**Who holds the data.** The author. It stays with the author and is not "
 "shared."
-msgstr ""
+msgstr "**چه کسی داده را نگه می‌دارد.** نویسنده. داده نزد نویسنده می‌ماند و به اشتراک گذاشته نمی‌شود."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text

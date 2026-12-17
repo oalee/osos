@@ -21,6 +21,7 @@ const S = {
 const TYPES = { comment: { sign: '\u201c', word: 'Comment', one: 'Comments' }, question: { sign: '?', word: 'Question', one: 'Questions' }, error: { sign: '\u00d7', word: 'Error', one: 'Errors' },
   claim: { sign: '!', word: 'Needs evidence', one: 'Needs evidence' }, idea: { sign: '*', word: 'Idea', one: 'Ideas' }, suggestion: { sign: '~', word: 'Suggestion', one: 'Suggestions' } };
 const RAISE = [['question', 'Ask a question'], ['error', 'Report an error'], ['claim', 'Needs evidence'], ['idea', 'Propose an idea']];
+const draftHelp = (ty) => { const h = DRAFT_HELP[ty] || DRAFT_HELP.comment; return PHONE() || (S.me && Object.values(S.threads).some((x) => x.uid === S.me.handle)) ? h.replace(/\s+\(Enter to send, Esc to cancel\)/, '') : h; };   // K9: the hint goes on a phone and once a comment was sent
 const DRAFT_HELP = { comment: 'Comment\u2026  (Enter to send, Esc to cancel)', question: 'Your question\u2026  (Enter to send, Esc to cancel)', error: 'What is wrong?  (Enter to send, Esc to cancel)',
   claim: 'Why does this need evidence?  (Enter to send, Esc to cancel)', idea: 'Your idea\u2026  (Enter to send, Esc to cancel)' };
 const PUBLISHABLE = { question: 'Publish as a question\u2026', idea: 'Publish as an idea\u2026', error: 'Publish as an error\u2026', claim: 'Publish as a claim\u2026' };
@@ -48,7 +49,7 @@ const fmtDate = (iso) => { try { return new Date(iso).toLocaleString(undefined, 
 const fmtShort = (iso) => { try { const d = new Date(iso); const sameDay = d.toDateString() === new Date().toDateString(); return sameDay ? d.toLocaleTimeString(undefined, { timeStyle: 'short' }) : d.toLocaleDateString(undefined, { weekday: 'short' }) + ' ' + d.toLocaleTimeString(undefined, { timeStyle: 'short' }); } catch { return iso; } };
 const initials = (n) => (n || '?').split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 const PALETTE = ['#d9480f', '#1c7ed6', '#2f9e44', '#ae3ec9', '#e8590c', '#0c8599', '#c2255c', '#5f3dc4'];
-const colorFor = (uid) => { const p = S.presence.find((x) => x.id === uid); if (p) return p.color; if (S.me && S.me.id === uid) return S.me.color; let h = 0; for (const c of uid || '') h = (h * 31 + c.charCodeAt(0)) >>> 0; return PALETTE[h % PALETTE.length]; };
+const colorFor = (uid) => { const p = S.presence.find((x) => x.id === uid); if (p) return p.color; if (S.me && S.me.handle === uid) return S.me.color; let h = 0; for (const c of uid || '') h = (h * 31 + c.charCodeAt(0)) >>> 0; return PALETTE[h % PALETTE.length]; };
 const avatar = (name, uid, cls = '') => el('span', { class: 'av ' + cls, style: `background:${colorFor(uid)}`, title: name }, initials(name));
 /** J7: a small word beside the name of the author (the role only, never a name that is not her pen name). */
 const roleTag = (role) => (role === 'author' ? el('span', { class: 'role-tag', title: 'The author of the paper' }, 'author') : null);
@@ -208,7 +209,7 @@ function messageEls(t, skipFirstLabel) {
   const list = el('div', { class: 'msgs' });
   t.messages.forEach((m, i) => list.append(el('div', { class: 'msg' },
     el('div', { class: 'who' }, avatar(m.who, m.uid), el('b', {}, m.who), roleTag(m.role), el('span', { class: 'when' }, fmtShort(m.t)),
-      i > 0 && S.me && m.uid === S.me.id ? el('button', { class: 'x', title: 'Delete your reply', onclick: (e) => { e.stopPropagation(); act({ action: 'delete_message', tid: t.id, index: i }); } }, '×') : null),
+      i > 0 && S.me && m.uid === S.me.handle ? el('button', { class: 'x', title: 'Delete your reply', onclick: (e) => { e.stopPropagation(); act({ action: 'delete_message', tid: t.id, index: i }); } }, '×') : null),
     el('div', { class: 'text', dir: 'auto' }, m.text))));
   return list;
 }
@@ -227,7 +228,7 @@ function typeTag(t) { const ty = typeOf(t), m = TYPES[ty] || TYPES.comment; retu
 function stateChip(t) { return t.state ? el('span', { class: 'state s-' + t.state, title: 'State of this thread' }, STATE_LABEL[t.state] || t.state) : ''; }
 /** J4: her own words, taken back, while nobody has answered. Two clicks, because it cannot be undone. */
 function withdrawRow(t, it) {
-  if (!S.me || t.uid !== S.me.id || t.kind === 'discussion' || t.status !== 'open' || t.messages.some((m) => m.uid !== S.me.id)) return null;
+  if (!S.me || t.uid !== S.me.handle || t.kind === 'discussion' || t.status !== 'open' || t.messages.some((m) => m.uid !== S.me.handle)) return null;
   const row = el('div', { class: 'row own' });
   const ask = el('button', { class: 'btn small ghost withdraw', title: 'Take back what you wrote. Nobody has answered yet.', onclick: (e) => { e.stopPropagation(); row.replaceChildren(
     el('span', { class: 'hint' }, 'Take it back for everyone? '),
@@ -286,13 +287,13 @@ function draftCard() {
   const d = S.draft;
   if (d.el) return d.el;
   const ty = d.type || 'comment', word = (TYPES[ty] || TYPES.comment).word.toLowerCase();
-  const ta = el('textarea', { class: 'reply-in draft-in', rows: 2, dir: 'auto', placeholder: DRAFT_HELP[ty] || DRAFT_HELP.comment, 'aria-label': 'Write ' + word });
+  const ta = el('textarea', { class: 'reply-in draft-in', rows: 2, dir: 'auto', placeholder: draftHelp(ty), 'aria-label': 'Write ' + word });
   const ex = EXTRA_LABEL[ty] ? el('textarea', { class: 'reply-in draft-extra', rows: 1, dir: 'auto', placeholder: EXTRA_LABEL[ty] + ' (optional)', 'aria-label': EXTRA_LABEL[ty] }) : null;
   const go = () => { const v = ta.value.trim(); if (v) { d.extra = ex ? ex.value.trim() : ''; sendDraft(v); } };
   for (const x of [ta, ex].filter(Boolean)) x.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); go(); } if (e.key === 'Escape') cancelDraft(); });
   const card = el('div', { class: 'card comment draft active type-' + ty },
     el('div', { class: 'thead' }, typeTag({ type: ty })),
-    el('div', { class: 'who' }, avatar(S.me.name, S.me.id), el('b', {}, S.me.name), el('span', { class: 'when' }, ty === 'claim' ? 'new item' : 'new ' + word)),
+    el('div', { class: 'who' }, avatar(S.me.name, S.me.handle), el('b', {}, S.me.name), el('span', { class: 'when' }, ty === 'claim' ? 'new item' : 'new ' + word)),
     el('div', { class: 'quote', dir: 'auto' }, '“' + short(d.quote, 90) + '”'), ta, ex,
     ty === 'comment' ? '' : el('div', { class: 'notice' }, S.sandbox ? 'Practice only: deleted within a day. Not public.' : S.reviewer ? 'Seen by the author and the invited reviewers. Not public.' : 'Kept in the project\'s record. Not public.'),
     el('div', { class: 'row' }, el('button', { class: 'btn small primary', onclick: go }, 'Send'), el('button', { class: 'btn small ghost', onclick: cancelDraft }, 'Cancel')));
@@ -560,7 +561,7 @@ function renderMargin() {
   if (focused) { const ta = focused.draft ? S.draft.ta : document.querySelector(`.reply-in[data-tid="${focused.tid}"]`); if (ta) { ta.focus(); ta.setSelectionRange(focused.pos, focused.pos); } }
   if (S.draft && !S.draft.focused) { S.draft.focused = true; S.draft.ta.focus(); }
   renderBars();
-  const n = entries.filter((e) => !e.draft && !e.lost).length + lost.length + loose.length;
+  const n = entries.filter((e) => !e.draft && !e.lost && !e.check).length + lost.length + loose.length;
   renderTypebar();
   $('#btn-sheet').textContent = 'Comments' + (n ? ` (${n})` : '');
   $('#btn-sheet').hidden = WIDE();
@@ -669,8 +670,8 @@ function renderRevbar() {
   const sugg = all.filter((t) => t.kind === 'suggestion' && t.status === 'open').length;
   if (!S.reviewer && sugg > 0) bar.append(el('button', { class: 'btn small primary', onclick: () => decideAll('accepted') }, `Accept all (${sugg})`), el('button', { class: 'btn small', onclick: () => decideAll('rejected') }, 'Reject all'));
   const resolved = all.filter((t) => t.status === 'resolved' || (t.kind === 'suggestion' && (t.status === 'accepted' || t.status === 'rejected'))), lost = all.filter((t) => t.status === 'open' && !t.anchored && t.kind === 'comment');
-  bar.append(el('button', { class: 'btn small', id: 'btn-resolved', onclick: () => { S.panel = !S.panel; renderPanel(); } }, `Decided (${resolved.length})`));
-  if (PHONE() && !left.childNodes.length && !(!S.reviewer && sugg > 0)) bar.className = '';   // nothing to show: the Resolved list is under More
+  if (resolved.length || S.panel) bar.append(el('button', { class: 'btn small', id: 'btn-resolved', onclick: () => { S.panel = !S.panel; renderPanel(); } }, `Decided (${resolved.length})`));   // K10: not shown at zero
+  if (PHONE() && !left.childNodes.length && !(!S.reviewer && sugg > 0) && !(resolved.length || S.panel)) bar.className = '';   // nothing to show: the Resolved list is under More
   S.resolvedLabel = `Decided (${resolved.length})`;
   renderPanel();
   document.title = (S.highlight.length || (sn && sn.ids && !S.sinceDismissed) ? `(${(sn && sn.ids ? sn.ids.length : 0)}) ` : '') + 'OSOS Writing';
@@ -706,11 +707,11 @@ function renderPanel() {
 function renderPeople() {
   const box = $('#people'); box.replaceChildren();
   const here = S.presence.filter((p) => p.file === S.id);
-  here.forEach((p) => box.append(el('span', { class: 'av' + (S.me && p.id === S.me.id ? ' me' : ''), style: `background:${p.color}`, tabindex: 0, title: `${p.name}${S.me && p.id === S.me.id ? ' (you)' : ''} · ${p.section || 'this document'} · ${p.age < 15 ? 'now' : p.age + ' s ago'}`, 'aria-label': p.name }, initials(p.name))));
+  here.forEach((p) => box.append(el('span', { class: 'av' + (S.me && p.id === S.me.handle ? ' me' : ''), style: `background:${p.color}`, tabindex: 0, title: `${p.name}${S.me && p.id === S.me.handle ? ' (you)' : ''} · ${p.section || 'this document'} · ${p.age < 15 ? 'now' : p.age + ' s ago'}`, 'aria-label': p.name }, initials(p.name))));
   box.setAttribute('aria-label', 'In this document now: ' + here.map((p) => p.name).join(', '));
   document.querySelectorAll('#file-list .file').forEach((b) => {
     b.querySelectorAll('.pdot').forEach((d) => d.remove());
-    S.presence.filter((p) => p.file === b.dataset.id && (!S.me || p.id !== S.me.id)).forEach((p) => b.append(el('span', { class: 'pdot', style: `background:${p.color}`, title: p.name + ' is here' })));
+    S.presence.filter((p) => p.file === b.dataset.id && (!S.me || p.id !== S.me.handle)).forEach((p) => b.append(el('span', { class: 'pdot', style: `background:${p.color}`, title: p.name + ' is here' })));
   });
   renderBars();
 }
@@ -718,7 +719,7 @@ function renderBars() {
   const layer = $('#bars'); layer.replaceChildren();
   if (S.view !== 'rich' || !S.id || !$('#pane-rich').classList.contains('on')) return;
   const dom = rich.editor.view.dom, wrap = $('#rich-wrap').getBoundingClientRect();
-  S.presence.filter((p) => p.file === S.id && S.me && p.id !== S.me.id && p.para != null && p.para >= 0).forEach((p) => {
+  S.presence.filter((p) => p.file === S.id && S.me && p.id !== S.me.handle && p.para != null && p.para >= 0).forEach((p) => {
     const b = dom.children[p.para]; if (!b) return;
     const r = b.getBoundingClientRect();
     layer.append(el('div', { class: 'pbar', style: `top:${r.top - wrap.top}px;height:${Math.max(r.height, 20)}px;background:${p.color}` }, el('span', { class: 'flag', style: `background:${p.color}` }, p.name)));
@@ -881,7 +882,7 @@ function welcome(force) {
     S.me.question ? el('div', { class: 'wq', dir: 'auto' }, el('div', { class: 'hint' }, 'The author asks you'), el('b', {}, S.me.question)) : null,
     ent ? el('p', {}, 'Start with ', el('b', {}, ent.title || 'the paper'), '.') : null,
     el('p', {}, PHONE() ? 'Select a sentence, then tap Comment at the bottom. To propose new wording, type over the words: it is recorded as a suggestion.' : 'Select a sentence, then press Comment. To propose new wording, just type over the words: it is recorded as a suggestion, and the author accepts or declines it.'),
-    el('p', { class: 'hint' }, `You appear under a made-up name. Please do not write your own name, a city or a university. What you write is seen by the author and the invited reviewers, and is not public. Press your name at the top to read this again.`),
+    el('p', { class: 'hint' }, `You appear under a made-up name. Please do not write your own name, a city or a university. What you write is seen by the author and the invited reviewers, and is not public. Others in the document can see which section you are reading. Press your name at the top to read this again.`),
     el('div', { class: 'row end' }, go)].filter(Boolean));
   box.hidden = false;
 }
@@ -910,8 +911,8 @@ function renderBar() {
   const pa = $('#bar-paper'); pa.hidden = !(SITE && p.slug); if (!pa.hidden) pa.href = `${SITE}/en/case/${p.slug}/`;
   let ti = ''; try { ti = localStorage.getItem('osos-editor-i') || ''; } catch { /* none */ }
   const bi = $('#bar-ideas'), bd = $('#bar-data');
-  bi.hidden = !(SITE && ti); if (!bi.hidden) { bi.href = p.slug ? `${SITE}/explore/?i=${encodeURIComponent(ti)}#/r/${encodeURIComponent(p.slug)}` : `${SITE}/explore/?i=${encodeURIComponent(ti)}#/ideas`; bi.title = p.slug ? 'The ideas and questions that belong to this paper' : 'Ideas'; }
-  bd.hidden = !(SITE && p.slug); if (!bd.hidden) bd.href = `${SITE}/en/projects/${p.slug}/#dataset`;
+  bi.hidden = !(SITE && ti) || S.reviewer;   // K2: an invited reviewer has nothing to do on the Ideas page yet if (!bi.hidden) { bi.href = p.slug ? `${SITE}/explore/?i=${encodeURIComponent(ti)}#/r/${encodeURIComponent(p.slug)}` : `${SITE}/explore/?i=${encodeURIComponent(ti)}#/ideas`; bi.target = '_blank'; bi.rel = 'noopener'; bi.title = p.slug ? 'The ideas and questions that belong to this paper' : 'Ideas'; }
+  bd.hidden = !(SITE && p.slug); if (!bd.hidden) { bd.href = `${SITE}/en/projects/${p.slug}/#dataset`; bd.target = '_blank'; bd.rel = 'noopener'; bd.title = 'Opens in a new tab'; }
   const pick = $('#root-pick'); pick.hidden = (S.roots || []).length < 2;
   if (!pick.hidden) pick.replaceChildren(...S.roots.map((r) => el('option', { value: r, selected: r === S.root }, projectOf(r).title)));
   document.title = p.title + ' · OSOS Writing';
@@ -937,7 +938,7 @@ function renderFiles() {
   for (const [root, fs] of Object.entries(roots)) {
     for (const f of fs) {
       const parts = f.path.split('/'); const name = parts.pop();
-      box.append(el('button', { class: 'file' + (f.id === S.id ? ' on' : ''), 'data-id': f.id, title: f.path, onclick: () => { openFile(f.id); if (PHONE()) document.body.classList.add('nofiles'); } },
+      box.append(el('button', { class: 'file' + (f.id === S.id ? ' on' : ''), 'data-id': f.id, ...(S.reviewer ? {} : { title: f.path }), onclick: () => { openFile(f.id); if (PHONE()) document.body.classList.add('nofiles'); } },
         el('span', { class: 'fname' }, f.title || name), parts.length ? el('span', { class: 'fdir' }, parts.join('/')) : null));
     }
   }
@@ -963,7 +964,7 @@ async function openFile(id) {
     $('#title-name').textContent = (ent && ent.title) || parts[parts.length - 1].replace(/\.md$/, '');
     $('#title-path').textContent = parts.slice(0, -1).join(' / ');
     $('#btn-history').disabled = !f.git;
-    status.last = f.last ? (f.last.author === 'Earlier author' ? `Last saved before the editor, ${fmtDate(f.last.date)}` : `Last saved by ${f.last.author}, ${fmtDate(f.last.date)}`) : 'Opened';
+    status.last = f.last ? (f.last.author === 'Earlier author' ? `Last saved as it was brought in, ${fmtDate(f.last.date)}` : `Last saved by ${f.last.author}, ${fmtDate(f.last.date)}`) : 'Opened';
     enterView(S.view, f.text);
     S.dirty = false; status(status.last);
     // first visit (no view chosen yet): an author lands in Source when live typing works for this document (typing together only works there); otherwise Rich text
@@ -1065,7 +1066,7 @@ function renderPatch(patch) {
 const RAISED_WORDS = { question: 'asked a question', error: 'reported an error', claim: 'said this needs evidence', idea: 'proposed an idea' };
 const BROUGHT_IN = 'The text as it was brought in';
 const CHANGE_WORDS = { marks: 'changed a comment or suggestion', withdraw: 'took back a comment', edit: 'edited the text', suggest: 'suggested a change', accept: 'accepted a suggestion', decline: 'declined a suggestion', comment: 'wrote a comment', raise: 'raised a question', restore: 'put back an older version', version: 'named a version', publish: 'published a version', discuss: 'wrote in the discussion' };
-const penName = (a) => (a === 'Earlier author' ? 'Before the editor' : a);
+const penName = (a) => (a === 'Earlier author' ? 'As brought in' : a);
 const isVersion = (c) => /^Version: /.test(c.subject || '') || c.change === 'version';
 const saveWord = (c) => (c.change === 'raise' && RAISED_WORDS[c.raised] ? RAISED_WORDS[c.raised] : !c.change && /^(init|initial commit)$/i.test(c.subject || '') ? BROUGHT_IN : isVersion(c) ? (/^Version: /.test(c.subject || '') ? c.subject.replace(/^Version:\s*/, '') : c.subject || CHANGE_WORDS.version) : CHANGE_WORDS[c.change] || (c.subject || '(no message)'));
 const fmtDay = (iso) => { try { return new Date(iso).toLocaleDateString(undefined, { dateStyle: 'medium' }); } catch { return iso; } };
@@ -1158,8 +1159,8 @@ $('#btn-history').addEventListener('click', openHistory);
 function openMore() {
   const row = (label, fn, { sub, disabled } = {}) => el('button', { class: 'more-row', disabled: disabled || null, onclick: () => { closeModal(); setTimeout(fn, 0); } }, el('span', {}, label), sub ? el('span', { class: 'sub' }, sub) : null);
   const n = S.openCount || 0, dark = document.documentElement.dataset.theme === 'dark';
-  const rows = [row('Comments' + (n ? ` (${n})` : ''), () => $('#btn-sheet').click(), { sub: 'Read and answer', disabled: !S.id }),
-    row(S.resolvedLabel || 'Decided (0)', () => { S.panel = true; renderPanel(); }, { disabled: !S.id })];
+  const rows = [row('Comments' + (n ? ` (${n})` : ''), () => $('#btn-sheet').click(), { sub: 'Read and answer', disabled: !S.id })];
+  if (S.resolvedLabel && !/\(0\)$/.test(S.resolvedLabel)) rows.push(row(S.resolvedLabel, () => { S.panel = true; renderPanel(); }, { disabled: !S.id }));
   rows.push(row('Discussion' + (S.discussN ? ` (${S.discussN})` : ''), () => $('#btn-discuss').click(), { sub: 'Write to everyone in this document', disabled: !S.id }),
     row('History', () => $('#btn-history').click(), { sub: 'Earlier versions of this file', disabled: $('#btn-history').disabled }));
   if (!S.reviewer) rows.push(row('Save version', () => $('#btn-version').click(), { sub: 'Give this moment a name', disabled: !S.id }));
@@ -1174,7 +1175,7 @@ $('#title').addEventListener('click', () => { if (PHONE() && !(S.reviewer && S.f
 /** One line of help under the bar, until the first comment is sent or the person closes it. */
 function renderTip() {
   const t = $('#tip'); let gone = false; try { gone = localStorage.getItem('osos-editor-tip') === '1'; } catch {}
-  const show = PHONE() && S.id && !gone && !S.draft && !Object.values(S.threads).some((x) => S.me && x.uid === S.me.id);
+  const show = PHONE() && S.id && !gone && !S.draft && !Object.values(S.threads).some((x) => S.me && x.uid === S.me.handle);
   t.hidden = !show; if (!show) return;
   t.replaceChildren(el('span', {}, 'Select a sentence, then tap Comment.'), el('button', { class: 'x', 'aria-label': 'Hide this tip', onclick: () => { try { localStorage.setItem('osos-editor-tip', '1'); } catch {} renderTip(); } }, '\u00d7'));
 }
@@ -1310,7 +1311,7 @@ $('#btn-ask').addEventListener('click', async () => {
         const det = el('div', { class: 'ask-detail', hidden: true },
           el('div', { class: 'hint' }, 'The table you asked for'), el('div', { class: 'ask-table', dir: 'auto' }, m.table || ''),
           m.status === 'answered' ? el('div', { class: 'ask-answer', dir: 'auto' }, el('b', {}, 'The answer' + (m.answered ? ' (' + m.answered + ')' : '')), el('div', { class: 'ask-text' }, m.answer ? link(m.answer) : 'The author has marked this answered, but has not written the totals yet.'),
-            el('p', { class: 'hint' }, m.public ? 'It is also on the public page of answered questions, without your name.' : 'It is published, without your name, once the author has read it. That page is updated when the author publishes.')) : null,
+            el('p', { class: 'hint' }, m.public ? 'It is also published, without your name, on the paper\'s page of answered questions, once the author has published the site.' : 'It is published, without your name, once the author has read it. That page is updated when the author publishes.')) : null,
           m.status === 'declined' ? el('div', { class: 'ask-answer' }, el('b', {}, 'Declined'), el('div', { class: 'ask-text', dir: 'auto' }, m.reason || 'No reason was given.')) : null,
           m.status === 'asked' ? el('div', { class: 'hint' }, 'Waiting for the author. You will see the answer here, and in the line at the top, when it is written.') : null);
         const head = el('button', { class: 'ask-open', 'aria-expanded': 'false', onclick: () => {
@@ -1416,7 +1417,7 @@ function paraOf(el0) {
     const r = cur.b.getBoundingClientRect(), s = cur.b.closest('.scroll').getBoundingClientRect();
     if (r.bottom < s.top + 24 || r.top > s.bottom - 24) { a.hidden = true; return; }
     a.hidden = false;
-    a.style.top = Math.min(Math.max(r.top + 2, s.top + 4), r.bottom - 26) + 'px';
+    { const above = r.top - 26; a.style.top = Math.min(above >= s.top + 2 ? above : r.bottom + 2, s.bottom - 28) + 'px'; }   // K9: above the paragraph (below when there is no room), not over its words
     a.style.left = Math.max(4, Math.min(r.right - a.offsetWidth - 6, innerWidth - a.offsetWidth - 6)) + 'px';
   };
   const show = (t) => {

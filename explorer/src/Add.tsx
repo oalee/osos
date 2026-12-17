@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { G, N } from "./common";
-import { Mark, slugOf } from "./common";
+import { Mark, slugOf, useInvite } from "./common";
 import { href } from "./router";
 
 // The Add screen (docs/UX-DESIGN.md section 6, first three choices): comment, an idea, a feature for OSOS. Everything goes through the /say service into the
@@ -30,6 +30,7 @@ export const post = (body: object) => fetch("/say", { method: "POST", headers: {
 // the bar at the foot of a record: fixed at the bottom on a phone, a panel at the side on a wide screen. Which acts it offers is data (views.yml `turn:`): two in the bar, the rest behind ⋯
 export function YourTurn({ g, n }: { g: G; n: N }) {
   const [s] = useStatus();
+  const inv = useInvite();
   const [more, setMore] = useState(false), [msg, setMsg] = useState("");
   const opener = useRef<HTMLButtonElement>(null);
   const turn = g.turn;
@@ -37,6 +38,12 @@ export function YourTurn({ g, n }: { g: G; n: N }) {
   const ready = (ids: string[]) => ids.map((id) => ({ id, ...turn!.acts[id] })).filter((x) => x.ready !== false && x.label && (!x.kinds || x.kinds.includes(n.kind)));
   useEffect(() => { if (!more) return; const k = (e: KeyboardEvent) => { if (e.key === "Escape") { setMore(false); opener.current?.focus(); } }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [more]);
   if (s === undefined || !turn || !set) return null;
+  // K1: an invited reviewer writes in the writing space (private to the author and the invited reviewers); the public ways to write are not offered to her here
+  if (inv) return (
+    <aside class="yt" aria-label="Your turn">
+      <p class="small">You review this paper as <b>{inv.pseudonym}</b>. Write in the <a href="/edit/">writing space</a>. What you write there is not public.</p>
+    </aside>
+  );
   const bar = ready(set.bar), rest = ready(set.more);
   const act = (x: Act) => {
     if (x.action === "metoo") { post({ project: "open", pen: pen(), part: n.id, kind: "metoo" }).then(({ ok, j }) => { if (ok) { try { localStorage.setItem(PEN, j.pen); } catch { /* no storage */ } } setMsg(ok ? "Sent. A person reads it before it shows." : j.error || "That could not be sent."); setMore(false); }); }

@@ -574,6 +574,11 @@ class Store:
             else:
                 rels = sorted(str(p.relative_to(root)) for p in root.rglob("*.md")
                               if not any(x in ("_build", "node_modules") or x.startswith(".") for x in p.relative_to(root).parts))
+            allow = (self.cfg.get("reviewer_files") or {}).get(label) if user.get("role") == "reviewer" else None
+            if allow:   # K4: the reviewer's list follows the order of reviewer_files (chapters first, then the rest), not the alphabet
+                import fnmatch
+                pos = lambda r: next((i for i, g in enumerate(allow) if fnmatch.fnmatch(r, g)), len(allow))
+                rels = sorted(rels, key=lambda r: (pos(r), r))
             for rel in rels:
                 if (root / rel).is_file() and not any(x.startswith(".") for x in Path(rel).parts) and not self.hidden_for(user, label, rel):
                     out.append({"id": f"{label}/{rel}", "root": label, "path": rel, "title": self.file_title(root / rel)})
@@ -1046,7 +1051,8 @@ class Store:
         not there), no MyST label lines and no directive fences. A save that changes none of these lines is not a text change."""
         t = re.sub(r"\A---\n.*?\n---\n", "", text, count=1, flags=re.S)
         t = review.strip(t)
-        return [l for l in t.split("\n") if not re.match(r"^\s*\([\w:.\-]+\)=\s*$", l) and not re.match(r"^\s*:{3,}(\{[^}]*\}.*)?\s*$", l)]
+        return [l for l in t.split("\n") if not re.match(r"^\s*\([\w:.\-]+\)=\s*$", l) and not re.match(r"^\s*:{3,}(\{[^}]*\}.*)?\s*$", l)
+                and not re.match(r"^\s*:[\w-]+:(\s.*)?$", l)]
 
     def blame(self, fid, user=None):
         """G8, J5: who wrote this, paragraph by paragraph. Credited only for changes of the words: a save that only added or took back a comment or a suggestion
@@ -1132,6 +1138,12 @@ class Store:
         msgs = t.get("messages") or []
         return "answered" if msgs and msgs[-1].get("uid") != t.get("uid") else "open"
 
+    _HKEY = secrets.token_bytes(16)   # K6: per-run key; other people's internal ids never leave the server, only opaque handles
+
+    @classmethod
+    def handle(cls, uid):
+        return hashlib.sha256(cls._HKEY + str(uid).encode()).hexdigest()[:10] if uid else uid
+
     def thread_list(self, fid, text=None):
         th = self.threads.load(fid)
         present = review.mark_ids(text) if text is not None else {}
@@ -1146,7 +1158,8 @@ class Store:
             t["author_role"] = "author" if t.get("uid") in authors else None
             if t.get("closed_by"):
                 t["closed_by"] = self.alias(label, t["closed_by"])
-            t["messages"] = [dict(m, who=self.alias(label, m.get("who")), role="author" if m.get("uid") in authors else None) for m in t.get("messages") or []]
+            t["messages"] = [dict(m, who=self.alias(label, m.get("who")), role="author" if m.get("uid") in authors else None, uid=self.handle(m.get("uid"))) for m in t.get("messages") or []]
+            t["uid"] = self.handle(t.get("uid"))
             t["type"] = t.get("type") or ("suggestion" if t["kind"] == "suggestion" else "comment")
             t["anchored"] = t["id"] in present
             t["state"] = self.thread_state(t)
@@ -1323,7 +1336,7 @@ class Store:
         with self.lock:
             for k in [k for k, v in self.presence.items() if now - v["t"] > 30]:
                 del self.presence[k]
-            return [dict(v, age=int(now - v["t"])) for v in self.presence.values()
+            return [dict(v, id=self.handle(v["id"]), age=int(now - v["t"])) for v in self.presence.values()
                     if v.get("file") and self.can_open(user, v["file"].partition("/")[0])
                     and not self.hidden_for(user, v["file"].partition("/")[0], v["file"].partition("/")[2])]
 
@@ -1512,7 +1525,7 @@ def make_handler(store, port, public_host):
                     return self.send(200, page.encode(), "text/html; charset=utf-8")
                 q = {k: v[0] for k, v in parse_qs(u.query).items()}
                 if u.path == "/api/me":
-                    return self.send(200, {k: usr.get(k) for k in ("id", "role", "color", "roots", "start")} | {"guest": bool(usr.get("guest")), "name": store.nm_any(usr), "local": bool(usr.get("local")),
+                    return self.send(200, {k: usr.get(k) for k in ("id", "role", "color", "roots", "start")} | {"handle": store.handle(usr["id"]), "guest": bool(usr.get("guest")), "name": store.nm_any(usr), "local": bool(usr.get("local")),
                                                                                                                   "blind": any(store.is_blind(l) for l in store.roots if store.can_open(usr, l)),
                                                                                                                   "projects": {l: p for l, p in store.projects.items() if l in store.roots and store.can_open(usr, l)},
                                                                                                                   "publish": [l for l in store.publish_roots if l in store.roots and store.can_open(usr, l)] if usr["role"] == "author" and not usr.get("guest") else [],

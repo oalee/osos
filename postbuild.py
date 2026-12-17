@@ -19,6 +19,8 @@ import os, re, sys
 
 LANGS = {"en": "ltr", "fa": "rtl"}
 DEFAULT = "en"
+# K8: Persian pages of the project pages that do not exist as /fa/projects/SLUG/ yet: the address answers with a redirect, not a 404
+FA_PROJECT_REDIRECTS = {"wlf-propaganda": "/fa/wlf-propaganda/"}
 OLD_SLUGS = {"fa": {"osos-explainer-fa": "osos-explainer", "osos-overview-fa": "osos-overview"}}
 SITE_URL = os.environ.get("SITE_URL", "https://ososcience.duckdns.org").rstrip("/")
 RESERVED = {"en", "fa", "learn", "assets", "provenance-files"}
@@ -125,6 +127,11 @@ def main(dist):
             p = os.path.join(dist, lang, old)
             os.makedirs(p, exist_ok=True)
             open(os.path.join(p, "index.html"), "w", encoding="utf-8").write(redirect_page("/%s/%s/" % (lang, new)))
+    for slug, target in FA_PROJECT_REDIRECTS.items():
+        p = os.path.join(dist, "fa", "projects", slug)
+        if os.path.isdir(os.path.join(dist, "en", "projects", slug)) and not os.path.isfile(os.path.join(p, "index.html")) and os.path.isfile(os.path.join(dist, target.strip("/"), "index.html")):
+            os.makedirs(p, exist_ok=True)
+            open(os.path.join(p, "index.html"), "w", encoding="utf-8").write(redirect_page(target))
 
 
 if __name__ == "__main__":
