@@ -15,7 +15,7 @@ Translations are gettext PO files stored in Git, one per page and language, in `
 
 ## Farsi (fa)
 
-Whole language: 4575 sentences translated (4470 of them AI drafts not yet reviewed by a person, 105 reviewed), 238 fuzzy, 2144 untranslated.
+Whole language: 4594 sentences translated (4489 of them AI drafts not yet reviewed by a person, 105 reviewed), 238 fuzzy, 2144 untranslated.
 
 | Page | Translated / fuzzy / untranslated | AI draft | Reviewed |
 | --- | --- | --- | --- |
@@ -176,7 +176,7 @@ Whole language: 4575 sentences translated (4470 of them AI drafts not yet review
 | [wiki/wiki-woman-life-freedom.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-woman-life-freedom.po) | 17 / 0 / 0 | 16 | 1 |
 | [decisions.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/decisions.po) | 780 / 190 / 493 | 777 | 3 |
 | [explorations.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/explorations.po) | 236 / 0 / 0 | 236 | 0 |
-| [vision.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/vision.po) | 24 / 0 / 2 | 24 | 0 |
+| [vision.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/vision.po) | 43 / 0 / 2 | 43 | 0 |
 | [roadmap.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/roadmap.po) | 50 / 0 / 0 | 50 | 0 |
 | [start-a-project.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/start-a-project.po) | 36 / 0 / 0 | 36 | 0 |
 | [contribute.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/contribute.po) | 61 / 0 / 0 | 61 | 0 |
@@ -351,7 +351,7 @@ Derived from the design document. How they are made: see the media README (`proj
 | [roadmap.new.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/roadmap.new.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 25](/provenance/prompts/25-w1-navigation-decisions-levels.md) | no |
 | [start-a-project.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/start-a-project.md) | AI: claude-opus-5-5 | [prompt 35](/provenance/prompts/35-opus-write-real-project-proposals.md) | no |
 | [translations.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/translations.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 09](/provenance/prompts/09-restructure-site-language-as-setting.md) | no |
-| [vision.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/vision.md) | AI: claude-fable-5-2, from the author's direction of 2026-12-16 | [prompt 53](/provenance/prompts/53-fable-vision-page-public-school-of-science.md) | no |
+| [vision.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/vision.md) | AI: claude-fable-5-2, from the author's direction of 2026-12-17 (the author approved the wording direction; the exact text is not yet reviewed by a person) | [prompt 56](/provenance/prompts/56-fable-vision-reevaluation-draft.md) | no |
 | [what-is-open-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/what-is-open-science.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 31](/provenance/prompts/31-w5-basics-path-retire-tabs-learn-vision.md) | no |
 | [what-is-open-source.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/what-is-open-source.md) | AI: claude-sonnet-5-5, coordinated by claude-opus-5-5 | [prompt 31](/provenance/prompts/31-w5-basics-path-retire-tabs-learn-vision.md) | no |
 | [what-is-science.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/what-is-science.md) | AI: claude-fable-5-2 | [prompt 55](/provenance/prompts/55-fable-what-is-science-history.md) | no |
