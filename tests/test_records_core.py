@@ -55,6 +55,18 @@ class CoreTest(unittest.TestCase):
         self.assertIn("+  - {id: %s, scope: osos, kind: idea" % plan.rid[5:], plan.diff())
         self.assertEqual(sh(self.tmp, "status", "--porcelain"), "")
 
+    def test_apply_refuses_a_file_changed_after_planning(self):   # BUGHUNT-01 item 7
+        plan = self.c.new(**NEW_IDEA)
+        other = core.Core(self.tmp, AI).new(**{**NEW_IDEA, "title": "Other idea"})
+        core.apply(other)                              # a second writer commits first
+        after = self.read("site/map/graph.yml")
+        with self.assertRaises(core.RecordError) as cm:
+            core.apply(plan)                           # the older plan must not replace the newer file
+        self.assertIn("Plan it again", str(cm.exception))
+        self.assertEqual(self.read("site/map/graph.yml"), after)
+        self.assertEqual(sh(self.tmp, "status", "--porcelain"), "")
+        core.apply(core.Core(self.tmp, AI).new(**NEW_IDEA))   # a fresh plan goes through
+
     def test_new_apply_commits_with_trailers_and_only_its_files(self):
         with open(os.path.join(self.tmp, "site/other.txt"), "w") as f:
             f.write("someone else's file")

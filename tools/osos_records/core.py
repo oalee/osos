@@ -461,10 +461,32 @@ def git(root, *args, check=True):
     return p
 
 
+def _lock_path(root, in_git):
+    if in_git:
+        g = git(root, "rev-parse", "--git-path", "osos-records.lock", check=False).stdout.strip()
+        if g:
+            return g if os.path.isabs(g) else os.path.join(root, g)
+    import hashlib
+    return os.path.join(tempfile.gettempdir(), "osos-records-%s.lock" % hashlib.sha1(os.path.abspath(root).encode()).hexdigest()[:12])
+
+
 def apply(plan, commit=True):
-    """write the files, then one commit with only those files. Returns the commit id, or None."""
+    """write the files, then one commit with only those files. Returns the commit id, or None.
+    One lock is held from the check of the files to the end of the commit; every file the plan read must still be what it planned
+    against, else nothing is written and the caller has to plan again (BUGHUNT-01 item 7)."""
+    import fcntl
     root = plan.root
     in_git = git(root, "rev-parse", "--is-inside-work-tree", check=False).returncode == 0
+    with open(_lock_path(root, in_git), "a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return _apply_locked(plan, commit, root, in_git)
+
+
+def _apply_locked(plan, commit, root, in_git):
+    for rel, d in plan.docs.items():
+        with open(os.path.join(root, rel), encoding="utf-8") as f:
+            if f.read() != d.old:
+                raise RecordError("%s changed after this change was planned; nothing was written. Plan it again." % rel)
     if commit and in_git:
         dirty = git(root, "status", "--porcelain", "--", *plan.files).stdout.strip()
         if dirty:
