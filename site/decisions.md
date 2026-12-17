@@ -2373,6 +2373,18 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Status history:**
   - 2026-12-17 raised by AI, not checked by a person
 
+(i-067)=
+### I-067 · Idea · proposed (2026-12-17)
+
+**Each paper is a workspace: text, issues, questions, ideas, results, experiments, discussions**
+
+`osos/I-067` · audience: general · Each paper is a workspace: text, issues, questions, ideas, results, experiments, discussions
+
+- **Idea:** A collaborative writing platform connected to Git underneath, with a GitHub-like experience limited to what writing needs and designed for researchers, not developers. Each paper has its main text (the main branch), issues, questions, ideas, results, experiments and discussions, and anyone can file an issue finding, the paper's version of a bug report.
+- **idea:** The author: "A collaborative writing platform that is connected to Git under the hood. I can see a GitHub-like experience, but only for editor changes, and designed for researchers instead of developers. Each paper has its main text as the main branch, issues, questions, ideas, results, experiments and discussions, and other people can make a bug report, an issue finding." (The author, 2026-12-17, put into plain English; recorded from the author's messages by AI.)
+- **Status history:**
+  - 2026-12-17 raised by AI, not checked by a person
+
 (project-osos-engineering)=
 ## OSOS engineering
 

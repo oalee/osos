@@ -85,3 +85,4 @@ ideas:
   I-064: {title: "Authors keep the right to share their paper", sentence: "A funder or university requires authors to keep the right to post their accepted manuscript openly on the day it is published.", area: science, outside_platform: true}
   I-065: {area: science, infrastructures: [democratic]}
   I-066: {area: science, infrastructures: [social]}
+  I-067: {area: platform, infrastructures: [software]}
