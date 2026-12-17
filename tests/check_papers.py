@@ -1,5 +1,6 @@
 """Check the rendered research routes. Run python3 tests/check_papers.py DIST."""
 import json
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 import runpy
@@ -37,7 +38,44 @@ for slug, paper in papers.items():
     assert url in Page('/en/papers/').links
     assert url in Page(paper['project']).links
     view = Page(url)
-    assert paper['project'] in view.links and paper['history'] in view.links
+    assert paper['project'] in view.links
+    fa_url = url.replace('/en/', '/fa/')
+    fa = Page(fa_url)
+    assert fa_url in Page('/fa/papers/').links and fa_url in view.links and url in fa.links
+    assert 'dir="rtl"' in fa.source and paper['summary_fa'] in fa.source
+    for route, edition in ((url, view), (fa_url, fa)):
+        assert edition.source.count(f'id="paper-bar" data-paper="{slug}"') == 1
+        assert 'research-questions' in edition.ids
+        assert '/en/_app/papers.js' in edition.source
+        block = edition.source.split('class="rp-hub"', 1)[1].split('</section>', 1)[0]
+        assert 'PDF' in block or 'پی‌دی‌اف' in block
+        assert all(f'value="{level}"' in block and re.search(
+            f'data-levels="[^"]*{level}', block) for level in ('new','background','expert'))
+        for href in re.findall('href="([^"]+)"', block):
+            target = urlsplit(urljoin(route, href))
+            if target.path.startswith('/git/'):
+                assert slug != 'wlf-propaganda'
+                continue
+            assert (dist/target.path.strip('/')).exists(), href
+            if target.fragment:
+                assert target.fragment in Page(target.path).ids, href
+    if slug == 'wlf-propaganda':
+        assert not {'date','history','git','pdf'} & paper.keys()
+        assert paper['status'] == 'Paper under revision'
+        for page in (view, fa, Page(paper['project'])):
+            injected = page.source.split('<!-- research:start -->')[1].split('<!-- research:end -->')[0]
+            assert not re.search(r'/git/|\.pdf|thesis|20[0-9]{2}', injected, re.I)
+        assert {'/en/video/wlf-propaganda/', '/en/case/wlf-propaganda/', '/en/wlf-data/'} <= view.links
+        assert '/fa/case/wlf-propaganda/' in fa.links
+        assert '/en/video/wlf-propaganda/' in fa.links and 'ویدیوی فارسی پژوهش' in fa.source
+    else:
+        assert paper['history'] in view.links
+    if slug == 'osos':
+        assert '/fa/video/osos-pilot-layman/' in fa.links
+        assert '/en/video/osos-0-idea/' in view.links
+    if slug == 'open-science-civic-tech':
+        assert url+'#reading' in fa.links and 'متن فارسی مقاله' in fa.source
+        assert 'p-1-1' in view.ids and '/en/wiki-open-science/' in view.links
     for item in paper['questions']:
         question = questions[item['slug']]['url']
         assert question in Page('/en/questions/').links and question in view.links

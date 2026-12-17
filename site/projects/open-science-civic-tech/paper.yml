@@ -23,3 +23,8 @@ questions:
     section: 7
     open: true
     answer: The study has yet to be run. The proposed test compares a revision tool with a general comment box using the same evidence in both groups.
+title_fa: علم باز به‌عنوان فناوری مدنی
+summary_fa: چگونه می‌توان یافته‌ای را به چالش کشید و ابزار بررسی آن را بهتر کرد؟ این مقاله با نمونه‌ای خیالی از نقشهٔ گرما، راهی برای مشارکت پیشنهاد می‌کند.
+artifacts:
+  - {kind: learn, id: what-open-science-is, languages: [en, fa], levels: [background]}
+  - {kind: topic, id: open-science, languages: [en, fa], levels: [new, background]}

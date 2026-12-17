@@ -11,7 +11,7 @@ projects:
   wlf-propaganda:
     family: research
     lead: true
-    lead_line: "a thesis becoming a paper"
+    lead_line: "a paper under revision"
     lead_figure:
       file: user_date_month_year.png
       alt: "Bar chart of Twitter accounts created per month, 2022 to 2023"
@@ -22,7 +22,7 @@ projects:
     lead_needs: "people who read Persian to label posts; someone to check the method"
     lead_watch: {label: "Watch the video", url: "/en/case/wlf-propaganda/#watch"}
     lead_steps:     # stand-in until study/journey.yml exists (ticket P5): three of the six steps of design 4.2
-      - {t: "Thesis, 2023", state: done}
+      - {t: "Initial study", state: done}
       - {t: "Paper in revision", state: now}
       - {t: "Reviewed by others", state: next}
   osos: {family: platform}
