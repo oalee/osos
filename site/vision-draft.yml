@@ -1,0 +1,210 @@
+# A DRAFT of the vision page for the author to compare with the live one: /en/vision-draft/ and /fa/vision-draft/.
+# NOT the vision page. Nothing links to it, search engines are told not to list it (noindex), and it changes nothing on
+# /en/vision/, the landing or the objective record (site/map/graph.yml, goals): the author decides.
+# Written by tools/vision_page.py (function draft_page; build hook tools/build_hooks/vision-page.sh); extra styles: shell/vision-draft.css.
+# Why it exists and what it changes: docs/VISION-REEVALUATION-2026-12-17.md (candidate A of that document).
+#
+# The author (2026-12-17): "I think we need to re-evaluate the vision (how we word it) and the vision page too."
+# The author's earlier direction it keeps (2026-12-16, put into plain English): the vision is open science that provides the
+# five schools; anyone can learn, anyone can contribute, we collaborate to address problems; propaganda is the first problem,
+# not the vision; no AI process rules on the vision page; a point says the end state, how we get there is a quiet line.
+# The author, on what makes it science: "a claim needs evidence".
+# The author (2026-12-17, put into plain English): an idea outlives the person who brought it. Someone records an idea, its
+# evidence and its open questions; even a hundred years later someone else can pick it up and carry it further, and the record
+# keeps the chain: who brought it, who doubted it, who carried it on, and why. (Here: the first sentence of `lead`, the point
+# `contribute` with its `chain`, and one question.)
+#
+# Unlike site/vision.yml, the vision sentence is typed HERE (h1, lead, the headings of `points`), because this draft proposes a
+# new wording and the objective record must not change before the author decides. If the author accepts it, the sentence moves
+# to the record and this file replaces site/vision.yml.
+# The names and short lines of the five schools are read from site/landing.yml (v3.<lang>.schools), never typed here.
+#
+# Provenance: AI DRAFT (claude-fable-5-2, 2026-12-17), not reviewed by a person. The `fa` block is an AI DRAFT TRANSLATION
+# (claude-fable-5-2, 2026-12-17), not checked by a native speaker.
+provenance:
+  made_by: "AI: claude-fable-5-2, from the author's direction of 2026-12-17"
+  model: claude-fable-5-2
+  date: "2026-12-17"
+  prompt: provenance/prompts/56-fable-vision-reevaluation-draft.md
+  human_reviewed: false
+  fa: "AI draft translation (claude-fable-5-2, 2026-12-17), not checked by a native speaker"
+en:
+  dir: ltr
+  title: "Draft of the vision page · OSOS"
+  description: "A draft wording of the vision of OSOS, for comparison: science that everyone can learn, check and carry further."
+  draft_note: "A draft to compare, not the vision page."
+  draft_link: {text: "See the current page", href: "/en/vision/"}
+  kicker: "The vision of OSOS"
+  h1: "Science that everyone can learn, check and carry further"
+  lead: "An idea should outlive the person who brought it. We want one open place where every idea is kept with its evidence, its open questions and its history, so that anyone can learn it, check it and carry it further, and so that together we can work on the problems we share."
+  jump_label: "The four parts of the vision"
+  today:
+    h: "Where this stands today"
+    text: "OSOS started in December 2026 and it is small: one researcher, a first paper being written, a first problem written up. Reading is open to everyone; writing is by invitation for now. Most of the text was drafted by AI and says so until a person has reviewed it."
+  points_h: "The world we want"
+  more: "The world today, and how we get there"
+  was: "The world today:"
+  how: "How we get there:"
+  now: "On OSOS today:"
+  points:
+    - key: learn
+      short: "Learn"
+      h: "Anyone can learn anything, in the way that suits them"
+      text: "Whatever you want to understand, you start from where you are: in your language, at your depth, by reading, watching or asking. Nothing sits behind a price or behind expert words."
+      was: "Knowledge sits behind prices and expert language, and school teaches everyone the same way at the same speed."
+      how: "for now every topic has two levels, plain and detailed. Later, a short video for every paper, and more levels, down to one for children."
+      now: "a few plain pages, first videos and a small knowledge tree, all early drafts."
+      link: {text: "Start with the basics", href: "/en/learn/"}
+    - key: check
+      short: "Check"
+      h: "Anyone can check what is claimed"
+      text: "A claim needs evidence. Every claim comes with what it rests on, who made it and who reviewed it, and every earlier version is kept. You do not have to trust a name or a title: you can look for yourself, or see who did."
+      was: "You are asked to trust the expert, the headline or the loudest account. The data and the working are usually out of sight."
+      how: "papers are written on the platform and reviewed on the same page, with their data beside them. Every version is kept. A text written by AI says so until a person has reviewed it."
+      now: "one study can be followed from its question to its data. Few texts have been reviewed by a person yet, and each one says so."
+      link: {text: "Follow one real study", href: "/en/case/"}
+    - key: contribute
+      short: "Carry further"
+      h: "Anyone can carry an idea further, whoever they are and whenever they come"
+      text: "Someone writes down an idea with its evidence and its open questions. Someone else can pick it up, next week or in a hundred years, and the record keeps the chain: who brought it, who doubted it, who carried it on, and why. You do not need a degree to be one of them."
+      chain:
+        label: "One idea, four people or groups, fifty years"
+        steps:
+          - {when: "1912", who: "Wegener", did: "brings the idea", text: "The continents move."}
+          - {when: "1912 to the 1950s", who: "Most geologists", did: "doubt it", text: "Nobody can say what would move a continent."}
+          - {when: "1960s", who: "Other researchers", did: "carry it on", text: "They measure the sea floor and find it spreading."}
+          - {when: "Since then", who: "Geology", did: "accepts it", text: "The record keeps both: why it was doubted and why it was accepted."}
+      was: "An idea often ends with the person who had it. Why something was rejected is rarely written down, so the same work is done again."
+      how: "every idea is written down with the person who recorded it first, its evidence and its open questions. Whoever doubts it or carries it on is added to the same record, and nothing is deleted."
+      now: "the ideas of the first researcher are written down this way. Writing is by invitation for now."
+      link: {text: "See the ideas", href: "/explore/#/ideas"}
+    - key: problems
+      short: "Work together"
+      h: "Together we work on the problems we share"
+      text: "Anyone can say what is wrong, and find the others who see it too. People gather what is known, weigh what could be done, and look for what most of them can agree on. Every decision comes with its reasons, and every result can be checked."
+      was: "People argue on platforms built to hold their attention, and the loudest voice wins."
+      how: "one public path from a problem to proposals, a decision and a result."
+      now: "the first problem is propaganda. It is written up with its facts and a first proposal."
+      link: {text: "See the problems", href: "/en/problems/"}
+  questions:
+    h: "Questions people ask"
+    items:
+      - q: "How is this different from an encyclopedia?"
+        a: "An encyclopedia sums up what was published somewhere else. Here the work itself is done in the open: the paper, its data, its reviews and every version of it. And it does not stop at knowing: people use what is known to work on problems."
+      - q: "Who decides what is true?"
+        a: "Nobody decides by rank. A claim stands on its evidence and its reviews, and both are public. When people disagree, the disagreement is kept beside the claim, not removed."
+      - q: "Will it still be here in a hundred years?"
+        a: "Nobody can promise that. What we can do is keep everything in open formats and in a public record that anyone can copy in full, so that no single server or company is needed. Today it runs on one small server, and lasting copies elsewhere are not arranged yet."
+      - q: "What does AI do here?"
+        a: "AI drafts, translates and checks. That is how a few people can build something this size. Everything AI wrote says so until a person has reviewed it, and only a person approves."
+      - q: "What does open science mean here?"
+        a: "People mean five different things by open science. We want one place that provides all five."
+        schools: true
+        link: {text: "See how OSOS does each one", href: "/en/#open-science"}
+        source: "The five schools of thought of open science: Fecher and Friesike, 2014."
+  part:
+    h: "Take part"
+    sub: "Start with what you have."
+    have: "You have"
+    items:
+      - {have: "One minute", text: "Watch the short video about the idea.", href: "/en/#video"}
+      - {have: "A question, a doubt or an idea", text: "See how ideas are written down and who brought them. Writing is by invitation for now.", href: "/explore/#/ideas"}
+      - {have: "A problem you see in the world", text: "Read how the first problem is being worked on.", href: "/en/problems/"}
+      - {have: "Knowledge of a field, or code", text: "Review a paper, write one with others, or improve the open-source platform.", href: "/en/projects/"}
+  more_links:
+    h: "For those who want more"
+    links:
+      - {text: "The current vision page", href: "/en/vision/"}
+      - {text: "OSOS, from the reason it exists to what is built", href: "/explore/#/osos"}
+      - {text: "Every decision, in public", href: "/en/decisions/"}
+  foot_note: "A draft to compare. AI draft, not reviewed by a person"
+fa:   # AI draft translation (claude-fable-5-2, 2026-12-17), not checked by a native speaker
+  dir: rtl
+  title: "پیش‌نویسِ صفحهٔ چشم‌انداز · OSOS"
+  description: "پیش‌نویسی از بیانِ چشم‌انداز OSOS، برای مقایسه: علمی که هر کسی بتواند یاد بگیرد، بسنجد و ادامه بدهد."
+  draft_note: "این یک پیش‌نویس برای مقایسه است، نه صفحهٔ چشم‌انداز."
+  draft_link: {text: "صفحهٔ فعلی را ببینید", href: "/fa/vision/"}
+  kicker: "چشم‌انداز OSOS"
+  h1: "علمی که هر کسی بتواند یاد بگیرد، بسنجد و ادامه بدهد"
+  lead: "ایده باید بیشتر از کسی که آن را آورده عمر کند. ما یک جای باز می‌خواهیم که هر ایده در آن با شواهدش، پرسش‌های بازش و سرگذشتش نگه داشته شود، تا هر کسی بتواند آن را یاد بگیرد، بسنجد و ادامه بدهد، و تا با هم روی مشکل‌های مشترکمان کار کنیم."
+  jump_label: "چهار بخشِ چشم‌انداز"
+  today:
+    h: "امروز کجا هستیم"
+    text: "OSOS در دسامبر ۲۰۲۶ شروع شده و هنوز کوچک است: یک پژوهشگر، اولین مقاله که در حال نوشته شدن است، و اولین مسئله که نوشته شده است. خواندن برای همه آزاد است؛ نوشتن فعلاً با دعوت است. بیشترِ متن‌ها را هوش مصنوعی پیش‌نویس کرده است، و تا وقتی کسی آن‌ها را بازبینی نکرده، همین روی آن‌ها نوشته شده است."
+  points_h: "دنیایی که می‌خواهیم"
+  more: "دنیای امروز، و این‌که چطور به آن می‌رسیم"
+  was: "دنیای امروز:"
+  how: "چطور به آن می‌رسیم:"
+  now: "امروز در OSOS:"
+  points:
+    - key: learn
+      short: "یاد گرفتن"
+      h: "هر کسی می‌تواند هر چیزی را یاد بگیرد، به شیوه‌ای که به کارش می‌آید"
+      text: "هر چه را بخواهید بفهمید، از همان‌جایی که هستید شروع می‌کنید: به زبان خودتان، در عمقی که می‌خواهید، با خواندن، دیدن یا پرسیدن. هیچ چیز پشتِ دیوارِ پول یا زبانِ تخصصی نمی‌ماند."
+      was: "دانش پشتِ دیوارِ پول و زبانِ تخصصی مانده است، و مدرسه به همه یک‌جور و با یک سرعت درس می‌دهد."
+      how: "فعلاً هر موضوع دو سطح دارد: ساده و با جزئیات. بعدتر، برای هر مقاله یک ویدیوی کوتاه، و سطح‌های بیشتر، تا سطحی برای کودکان."
+      now: "چند صفحه به زبان ساده، اولین ویدیوها و یک درخت دانشِ کوچک؛ همه در حد پیش‌نویسِ اولیه."
+      link: {text: "از مبانی شروع کنید", href: "/fa/learn/"}
+    - key: check
+      short: "سنجیدن"
+      h: "هر کسی می‌تواند هر ادعا را بسنجد"
+      text: "ادعا شواهد می‌خواهد. هر ادعا همراه است با آنچه بر آن تکیه دارد، کسی که آن را مطرح کرده و کسانی که آن را داوری کرده‌اند، و همهٔ نسخه‌های قبلی‌اش نگه داشته می‌شود. لازم نیست به یک نام یا یک عنوان اعتماد کنید: می‌توانید خودتان نگاه کنید، یا ببینید چه کسی نگاه کرده است."
+      was: "از شما می‌خواهند اعتماد کنید: به متخصص، به تیترِ خبر، یا به هر که صدایش بلندتر است. داده‌ها و روشِ کار معمولاً دیده نمی‌شوند."
+      how: "مقاله‌ها روی همین پلتفرم نوشته و روی همان صفحه داوری می‌شوند، و داده‌هایشان کنارشان است. همهٔ نسخه‌ها نگه داشته می‌شود. متنی که هوش مصنوعی نوشته، تا وقتی کسی آن را بازبینی نکرده، همین را می‌گوید."
+      now: "یک پژوهش را می‌شود از پرسشش تا داده‌هایش دنبال کرد. هنوز کمتر متنی را کسی بازبینی کرده است، و روی هر متن همین نوشته شده است."
+      link: {text: "یک پژوهشِ واقعی را دنبال کنید", href: "/fa/case/wlf-propaganda/"}
+    - key: contribute
+      short: "ادامه دادن"
+      h: "هر کسی می‌تواند یک ایده را ادامه بدهد، هر که باشد و هر وقت که برسد"
+      text: "کسی ایده‌ای را با شواهد و پرسش‌های بازش می‌نویسد. کس دیگری می‌تواند آن را بردارد و ادامه بدهد، هفتهٔ بعد یا صد سال بعد، و همه‌چیز ثبت می‌ماند: چه کسی آن را آورد، چه کسی در آن تردید کرد، چه کسی ادامه‌اش داد، و چرا. برای این‌که یکی از آن‌ها باشید مدرک دانشگاهی لازم نیست."
+      chain:
+        label: "یک ایده، چهار نفر یا گروه، پنجاه سال"
+        steps:
+          - {when: "۱۹۱۲", who: "وگنر", did: "ایده را می‌آورد", text: "قاره‌ها حرکت می‌کنند."}
+          - {when: "۱۹۱۲ تا دههٔ ۱۹۵۰", who: "بیشترِ زمین‌شناسان", did: "در آن تردید می‌کنند", text: "هیچ‌کس نمی‌تواند بگوید چه چیزی یک قاره را جابه‌جا می‌کند."}
+          - {when: "دههٔ ۱۹۶۰", who: "پژوهشگرانِ دیگر", did: "آن را ادامه می‌دهند", text: "کفِ اقیانوس را اندازه می‌گیرند و می‌بینند که در حالِ باز شدن است."}
+          - {when: "از آن زمان", who: "زمین‌شناسی", did: "آن را می‌پذیرد", text: "هر دو ثبت می‌ماند: این‌که چرا در آن تردید شد، و چرا پذیرفته شد."}
+      was: "خیلی وقت‌ها ایده با کسی که آن را داشت تمام می‌شود. این‌که چرا چیزی رد شد کمتر جایی نوشته می‌شود، و همان کار دوباره از اول انجام می‌شود."
+      how: "هر ایده همراه با کسی که اول آن را ثبت کرد، شواهدش و پرسش‌های بازش نوشته می‌شود. هر که در آن تردید کند یا آن را ادامه بدهد به همان‌جا اضافه می‌شود، و هیچ چیز پاک نمی‌شود."
+      now: "ایده‌های اولین پژوهشگر همین‌طور نوشته شده‌اند (به انگلیسی). نوشتن فعلاً با دعوت است."
+      link: {text: "ایده‌ها را ببینید", href: "/explore/#/ideas"}
+    - key: problems
+      short: "کار با هم"
+      h: "با هم روی مشکل‌های مشترکمان کار می‌کنیم"
+      text: "هر کسی می‌تواند بگوید چه چیزی ایراد دارد و کسانی را که همان را می‌بینند پیدا کند. مردم آنچه معلوم است را جمع می‌کنند، راه‌های ممکن را می‌سنجند، و دنبال چیزی می‌گردند که بیشترشان بتوانند بر سرش توافق کنند. هر تصمیم دلیل‌هایش را همراه دارد، و هر نتیجه را می‌شود سنجید."
+      was: "مردم در پلتفرم‌هایی بحث می‌کنند که برای نگه داشتنِ توجهشان ساخته شده‌اند، و هر که صدایش بلندتر است برنده می‌شود."
+      how: "یک مسیرِ عمومی از مشکل تا پیشنهادها، تصمیم و نتیجه."
+      now: "اولین مسئله پروپاگانداست. با واقعیت‌هایش و اولین پیشنهاد نوشته شده است (به انگلیسی)."
+      link: {text: "مسئله‌ها را ببینید", href: "/fa/problems/"}
+  questions:
+    h: "پرسش‌هایی که مردم می‌پرسند"
+    items:
+      - q: "فرقِ این با یک دانشنامه چیست؟"
+        a: "دانشنامه آنچه را جای دیگری منتشر شده خلاصه می‌کند. این‌جا خودِ کار جلوی چشم همه انجام می‌شود: مقاله، داده‌هایش، داوری‌هایش و همهٔ نسخه‌هایش. و به دانستن ختم نمی‌شود: مردم از آنچه معلوم است برای کار روی مشکل‌ها استفاده می‌کنند."
+      - q: "چه کسی تصمیم می‌گیرد چه چیزی درست است؟"
+        a: "هیچ‌کس به خاطرِ مقامش تصمیم نمی‌گیرد. هر ادعا به شواهد و داوری‌هایش تکیه دارد، و هر دو را همه می‌بینند. وقتی مردم اختلاف نظر دارند، آن اختلاف کنارِ ادعا نگه داشته می‌شود و پاک نمی‌شود."
+      - q: "صد سال بعد هم این‌جا خواهد بود؟"
+        a: "هیچ‌کس نمی‌تواند چنین قولی بدهد. کاری که می‌توانیم بکنیم این است که همه‌چیز را در قالب‌های باز و در جایی عمومی نگه داریم که هر کسی بتواند یک نسخهٔ کامل از آن بردارد، تا به هیچ سرور یا شرکتِ خاصی وابسته نباشد. امروز روی یک سرورِ کوچک است، و هنوز جای دیگری برای نگه‌داریِ بلندمدتِ نسخه‌هایش در نظر گرفته نشده است."
+      - q: "هوش مصنوعی این‌جا چه می‌کند؟"
+        a: "هوش مصنوعی پیش‌نویس می‌نویسد، ترجمه می‌کند و وارسی می‌کند. این‌طور است که چند نفر می‌توانند چیزی به این بزرگی بسازند. هر چه هوش مصنوعی نوشته، تا وقتی کسی آن را بازبینی نکرده، همین را می‌گوید، و فقط آدم‌ها تأیید می‌کنند."
+      - q: "علم باز این‌جا یعنی چه؟"
+        a: "مردم از علم باز پنج چیز مختلف در نظر دارند. ما یک جا می‌خواهیم که هر پنج تا را فراهم کند."
+        schools: true
+        link: {text: "ببینید OSOS هر کدام را چطور انجام می‌دهد", href: "/fa/#open-science"}
+        source: "پنج مکتبِ فکریِ علم باز: فِچِر و فریزیکه، ۲۰۱۴."
+  part:
+    h: "شما هم شرکت کنید"
+    sub: "با همان چیزی که دارید شروع کنید."
+    have: "شما دارید"
+    items:
+      - {have: "یک دقیقه وقت", text: "ویدیوی کوتاه دربارهٔ این ایده را ببینید.", href: "/fa/#video"}
+      - {have: "یک پرسش، یک تردید یا یک ایده", text: "ببینید ایده‌ها چطور نوشته می‌شوند و چه کسی آن‌ها را آورده است. نوشتن فعلاً با دعوت است. (به انگلیسی)", href: "/explore/#/ideas"}
+      - {have: "مشکلی که در دنیا می‌بینید", text: "بخوانید که روی اولین مسئله چطور کار می‌شود. (به انگلیسی)", href: "/fa/problems/"}
+      - {have: "دانشِ یک رشته، یا برنامه‌نویسی", text: "یک مقاله را داوری کنید، با دیگران مقاله بنویسید، یا این پلتفرمِ متن‌باز را بهتر کنید.", href: "/fa/projects/"}
+  more_links:
+    h: "برای کسانی که بیشتر می‌خواهند"
+    links:
+      - {text: "صفحهٔ فعلیِ چشم‌انداز", href: "/fa/vision/"}
+      - {text: "OSOS، از دلیلِ وجودش تا آنچه ساخته شده (به انگلیسی)", href: "/explore/#/osos"}
+      - {text: "همهٔ تصمیم‌ها، جلوی چشم همه", href: "/fa/decisions/"}
+  foot_note: "پیش‌نویس برای مقایسه. پیش‌نویس و ترجمهٔ هوش مصنوعی؛ هنوز هیچ‌کس آن را بازبینی نکرده است"

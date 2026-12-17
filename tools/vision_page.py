@@ -4,6 +4,8 @@
 Usage:
   vision_page.py DIST      write DIST/<lang>/vision/index.html for every language of site/vision.yml whose folder exists in DIST,
                            and copy shell/vision.css and shell/vision.js to DIST/en/_app/ (build hook tools/build_hooks/vision-page.sh)
+                           also, while site/vision-draft.yml exists, a draft for comparison at DIST/<lang>/vision-draft/ (noindex,
+                           not linked from anywhere; function draft_page)
   vision_page.py --text    write the text copy site/vision.md (search, the MyST tree, text readers) and its Farsi PO file
                            locales/fa/LC_MESSAGES/vision.po from the same words
 
@@ -172,6 +174,74 @@ def build(dist):
     os.makedirs(os.path.join(dist, "en/_app"), exist_ok=True)
     for f in ("vision.css", "vision.js"):
         shutil.copy(os.path.join(ROOT, "shell", f), os.path.join(dist, "en/_app", f))
+    return made + build_draft(dist)
+
+
+# ---- the draft for comparison --------------------------------------------------------------------------------------------------
+
+DRAFT = "site/vision-draft.yml"
+
+
+def draft_page(cfg, lang):
+    """a draft of the vision page for the author to compare (site/vision-draft.yml), at /<lang>/vision-draft/: not linked from
+    anywhere and marked noindex. Its own shape: the vision in one line and two sentences with the four parts as one row, what
+    exists today said once and early, then one short part per point (the end state, what exists today; the world today and how
+    we get there open on request; one part may carry a `chain`, one idea told as who brought it, who doubted it, who carried
+    it on), the questions people ask (the five schools among them), and how to take part."""
+    t = cfg[lang]; fa = t["dir"] == "rtl"
+    chain = lambda c: "" if not c else '<ol class="vd-chain" aria-label="%s">%s</ol>' % (E(c["label"]), "".join(
+        '<li><span class="vd-when">%s</span><b>%s</b> <i>%s</i><span class="vd-what">%s</span></li>' % (E(x["when"]), E(x["who"]), E(x["did"]), E(x["text"])) for x in c["steps"]))
+    others = "".join('<link rel="alternate" hreflang="%s" href="/%s/vision-draft/">' % (l, l) for l in cfg["_langs"])   # the language switch of the top bar
+    jump = "".join('<li class="vz-k-%s"><a href="#%s"><span class="vz-num" aria-hidden="true">%s</span>%s</a></li>' % (
+        E(p["key"]), E(p["key"]), num(n, t), E(p["short"])) for n, p in enumerate(t["points"], 1))
+    parts = "".join(
+        '<section class="vz-idea vd-point vz-k-%s" id="%s" aria-labelledby="h-%s"><span class="vz-num" aria-hidden="true">%s</span><div class="vz-want">'
+        '<h2 id="h-%s">%s</h2><p class="vz-text">%s</p>%s<p class="vz-now"><b>%s</b> %s <a href="%s">%s</a></p>'
+        '<details class="vd-more"><summary>%s</summary><p><b>%s</b> %s</p><p><b>%s</b> %s</p></details></div></section>' % (
+            E(p["key"]), E(p["key"]), E(p["key"]), num(n, t), E(p["key"]), E(p["h"]), E(p["text"]), chain(p.get("chain")), E(t["now"]), E(p["now"]),
+            E(p["link"]["href"]), E(p["link"]["text"]), E(t["more"]), E(t["was"]), E(p["was"]), E(t["how"]), E(p["how"]))
+        for n, p in enumerate(t["points"], 1))
+    S = (((load("site/landing.yml").get("v3") or {}).get(lang) or {}).get("schools") or [])[1:]   # the first entry is the middle, not a school
+    qs = ""
+    for q in t["questions"]["items"]:
+        extra = ""
+        if q.get("schools"):
+            extra = '<ol class="vd-schools">%s</ol><p class="vz-slink"><a href="%s">%s</a> <span>%s</span></p>' % (
+                "".join("<li><b>%s</b><span>%s</span></li>" % (E(x["name"]), E(x["sub"])) for x in S),
+                E(q["link"]["href"]), E(q["link"]["text"]), E(q["source"]))
+        qs += "<details><summary>%s</summary><p>%s</p>%s</details>" % (E(q["q"]), E(q["a"]), extra)
+    more = "".join('<li><a href="%s">%s</a></li>' % (E(l["href"]), E(l["text"])) for l in t["more_links"]["links"])
+    body = ('<p class="vd-draft">%s <a href="%s">%s</a></p>' % (E(t["draft_note"]), E(t["draft_link"]["href"]), E(t["draft_link"]["text"]))
+            + '<section class="vd-hero"><p class="vz-kicker">%s</p><h1>%s</h1><p class="vz-lead">%s</p>'
+              '<nav class="vd-jump" aria-label="%s"><ol>%s</ol></nav></section>' % (E(t["kicker"]), E(t["h1"]), E(t["lead"]), E(t["jump_label"]), jump)
+            + '<section class="vd-today" aria-labelledby="h-today"><h2 id="h-today">%s</h2><p>%s</p></section>' % (E(t["today"]["h"]), E(t["today"]["text"]))
+            + '<h2 class="vd-h">%s</h2>' % E(t["points_h"]) + parts
+            + '<section class="vd-qs" id="questions" aria-labelledby="h-qs"><h2 id="h-qs">%s</h2>%s</section>' % (E(t["questions"]["h"]), qs)
+            + part(t["part"])
+            + '<section class="vz-quiet" aria-labelledby="h-more"><h2 id="h-more">%s</h2><ul>%s</ul></section>' % (E(t["more_links"]["h"]), more))
+    head = PAGE.replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"').replace(
+        '<link rel="stylesheet" href="/en/_app/vision.css">', '<link rel="stylesheet" href="/en/_app/vision.css">\n<link rel="stylesheet" href="/en/_app/vision-draft.css">').replace(
+        "The vision page. GENERATED by tools/vision_page.py from site/vision.yml", "A DRAFT of the vision page, for comparison. GENERATED by tools/vision_page.py from site/vision-draft.yml").replace(
+        '<script src="/en/_app/vision.js" defer></script>\n', "")
+    return head % dict(lang=lang, dir=t["dir"], title=E(t["title"]), desc=E(t["description"]), others=others, body=body, foot=E(t["foot_note"]),
+                       prov=E("AI draft (%s, %s), not reviewed by a person.%s" % (cfg["provenance"]["model"], cfg["provenance"]["date"],
+                                                                                  " " + cfg["provenance"][lang] + "." if cfg["provenance"].get(lang) else "")),
+                       font='<link rel="stylesheet" href="/assets/vazirmatn.css">\n' if fa else "")
+
+
+def build_draft(dist):
+    """the draft pages, when site/vision-draft.yml exists: /<lang>/vision-draft/ (no hreflang links, no text copy, no search entry)"""
+    if not os.path.isfile(os.path.join(ROOT, DRAFT)):
+        return []
+    cfg = load(DRAFT); made = []
+    cfg["_langs"] = [k for k, v in cfg.items() if isinstance(v, dict) and v.get("dir")]
+    for lang in cfg["_langs"]:
+        if not os.path.isdir(os.path.join(dist, lang)):
+            continue
+        d = os.path.join(dist, lang, "vision-draft"); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(draft_page(cfg, lang))
+        made.append("/%s/vision-draft/" % lang)
+    shutil.copy(os.path.join(ROOT, "shell", "vision-draft.css"), os.path.join(dist, "en/_app", "vision-draft.css"))
     return made
 
 

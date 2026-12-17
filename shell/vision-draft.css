@@ -1,0 +1,65 @@
+/* The DRAFT of the vision page (/en/vision-draft/, tools/vision_page.py draft_page, words: site/vision-draft.yml). Loaded after
+   vision.css and only by the draft: it adds the few parts the draft has and the live page has not. Phone first, then 900 and up.
+   Only logical properties, so the Farsi page mirrors by itself. */
+.vz-k-check{--k:var(--c-research)}
+.vd-draft{font-size:14px;line-height:1.4;color:var(--muted);background:var(--soft);border:1px dashed var(--line);border-radius:8px;padding:7px 12px;margin-bottom:14px!important}
+.vd-draft a{font-weight:600;white-space:nowrap}
+.vd-hero{padding:0 0 18px}
+.vd-hero h1{font-size:clamp(29px,7.6vw,52px);line-height:1.1;margin:0 0 12px;font-weight:780;letter-spacing:-.01em;text-wrap:balance;max-width:17em}
+html[dir=rtl] .vd-hero h1{line-height:1.4;letter-spacing:0}
+.vd-hero .vz-lead{font-size:17.5px;line-height:1.5;max-width:36em}
+.vd-jump ol{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.vd-jump a{display:flex;align-items:center;gap:9px;min-height:46px;padding:4px 10px;box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--text);font-weight:650;font-size:16px;line-height:1.2}
+.vd-jump a:hover{border-color:var(--k)}
+.vd-today{background:var(--panel);border:1px solid var(--line);border-inline-start:4px solid var(--muted);border-radius:10px;padding:12px 14px;margin:4px 0 26px}
+.vd-today h2{font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+html[dir=rtl] .vd-today h2{letter-spacing:0;font-size:14.5px}
+.vd-today p{font-size:15.5px;line-height:1.5;max-width:46em}
+.vd-h{font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+html[dir=rtl] .vd-h{letter-spacing:0;font-size:14.5px}
+.vd-point{grid-template-columns:auto minmax(0,1fr);gap:12px;padding:22px 0}
+.vd-point h2{font-size:clamp(22px,5.4vw,30px);margin-bottom:8px}
+.vd-point .vz-text{font-size:17px;line-height:1.55}
+.vd-point .vz-now{margin-top:12px}
+.vd-more{border:0;padding:0;margin-top:6px}
+.vd-more summary{font-size:15px;font-weight:600;color:var(--muted);min-height:40px;display:flex;align-items:center;gap:6px;padding:0}
+.vd-more summary::before{content:"+";font-weight:700;width:1em;text-align:center}
+.vd-more[open] summary::before{content:"\2212"}
+.vd-more summary::-webkit-details-marker{display:none}
+.vd-more summary{list-style:none}
+.vd-more p{font-size:15px;line-height:1.5;color:var(--muted);max-width:44em;padding-inline-start:12px;border-inline-start:3px solid var(--line);margin-bottom:8px}
+.vd-more p b{color:var(--text);font-weight:650}
+.vd-qs{border-top:1px solid var(--line);padding:26px 0 8px;scroll-margin-top:64px}
+.vd-qs h2{font-size:clamp(22px,5.4vw,30px);line-height:1.2;margin:0 0 10px;font-weight:750}
+.vd-qs details{padding:2px 0}
+.vd-qs details:first-of-type{border-top:0}
+.vd-qs summary{font-size:17px;min-height:48px;display:flex;align-items:center;box-sizing:border-box}
+.vd-qs details>p{font-size:16.5px;line-height:1.55;max-width:40em;padding-bottom:12px}
+.vd-schools{list-style:none;margin:2px 0 10px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.vd-schools li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14.5px;line-height:1.4;color:var(--muted)}
+.vd-schools li:last-child:nth-child(odd){grid-column:1/-1}
+.vd-schools li b{display:block;font-size:16px;color:var(--text)}
+.vd-qs .vz-slink{padding-bottom:12px}
+@media (min-width:700px){
+  .vd-jump ol{grid-template-columns:repeat(4,auto);justify-content:start}
+  .vd-schools{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .vd-schools li:last-child:nth-child(odd){grid-column:auto}
+}
+@media (min-width:900px){
+  .vd-hero{padding:18px 0 26px}
+  .vd-hero .vz-lead{font-size:20px}
+  .vd-today{margin-bottom:40px}
+  .vd-point{grid-template-columns:auto minmax(0,1fr);gap:20px;padding:30px 0}
+  .vd-point .vz-num{width:36px;height:36px;font-size:18px;margin-top:2px}
+  .vd-point .vz-text{font-size:18px}
+}
+/* one idea told as a chain: who brought it, who doubted it, who carried it on (a line with a dot per step) */
+.vd-chain{list-style:none;margin:16px 0 4px;padding:0;max-width:34em}
+.vd-chain li{position:relative;padding:0 0 14px;padding-inline-start:24px;border-inline-start:3px solid var(--k);margin-inline-start:6px;font-size:15.5px;line-height:1.45}
+.vd-chain li:nth-child(2){border-inline-start-style:dotted}
+.vd-chain li:last-child{padding-bottom:0;border-inline-start-color:transparent}
+.vd-chain li::before{content:"";position:absolute;inset-inline-start:-9.5px;top:2px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;border:3.5px solid var(--k);background:var(--bg)}
+.vd-chain li:last-child::before{background:var(--k)}
+.vd-when{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+.vd-chain i{font-style:normal;color:var(--k);font-weight:650}
+.vd-what{display:block;color:var(--muted)}
