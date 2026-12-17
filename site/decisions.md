@@ -2385,6 +2385,18 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Status history:**
   - 2026-12-17 raised by AI, not checked by a person
 
+(i-068)=
+### I-068 · Idea · proposed (2026-12-17)
+
+**Read first, edit on click: a paper's publication view, its wiki page and its project**
+
+`osos/I-068` · audience: general · Read first, edit on click: a paper's publication view, its wiki page and its project
+
+- **Idea:** A paper opens as a reading view first, in proper publication format (a PDF-like view); Edit opens the editor. Each paper also has a Wikipedia-like page, plain and technical, and a project that corresponds to it.
+- **idea:** The author: "For them it is easy to open the paper as a view first, and clicking edit goes to the editor. Imagine a PDF view of the paper in proper publication format for researchers, a Wikipedia-like page for it too, plain and more technical, and a project corresponding to it." (The author, 2026-12-17, put into plain English; recorded from the author's messages by AI.)
+- **Status history:**
+  - 2026-12-17 raised by AI, not checked by a person
+
 (project-osos-engineering)=
 ## OSOS engineering
 
