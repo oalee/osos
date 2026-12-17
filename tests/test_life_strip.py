@@ -52,6 +52,19 @@ class IdeaStrip(unittest.TestCase):
         b = self.steps("osos/I-2")["brought"]["items"][0]
         self.assertEqual((b["rel"], b["model"], b["date"]), ("raised_ai", "claude-x", "2026-12-17"))
 
+    def test_explicit_ai_origin_beats_a_person_edge(self):   # BUGHUNT-01 item 12
+        self.edges.append(["osos/I-2", "by", "person/a"])
+        b = self.steps("osos/I-2")["brought"]["items"]
+        self.assertEqual(b[0]["rel"], "raised_ai")
+        self.assertNotIn("raised_by", [i["rel"] for i in b])
+
+    def test_short_hard_cuts_one_long_word(self):   # BUGHUNT-01 item 15
+        for n in (120, 10, 2):
+            out = ls._short("a" * 300, n)
+            self.assertLessEqual(len(out), n)
+            self.assertTrue(out.endswith("\u2026"))
+        self.assertEqual(ls._short("a b c", 120), "a b c")
+
     def test_empty_steps_stay_empty(self):
         s = self.steps("osos/I-2")
         for k in ("evidence", "doubted", "carried"):

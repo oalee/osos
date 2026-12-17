@@ -81,8 +81,10 @@ def status_history():
 
 
 class Graph:
-    def __init__(self, errors, live=False):
+    def __init__(self, errors, live=False, dist=None):
         self.errors, self.live = errors, live
+        # record-page addresses are checked against THIS output folder (after promote removed pages the switches keep off), never against staging
+        self.dist = dist or os.path.join(ROOT, "site", "_build", "staging", "html")
         self.cfg = load("site/map/views.yml")
         self.kinds = self.cfg.get("kinds") or []
         self.kind_of_word = {w: k["id"] for k in self.kinds for w in [k["id"]] + (k.get("from") or [])}
@@ -364,7 +366,8 @@ class Graph:
                         why.append(t); break
             raised = " ".join(sec["fields"].get(x, "") for x in ("Raised by", "Idea", "Problem addressed", "Decided by")) + " ".join(t for _, t in hist.get(r["id"], []) if osos)
             said = bool(r.get("raised_by")) or bool(re.search(r"\bthe author\b", raised, re.I))
-            by = self.alias.get("person/" + str(r.get("raised_by")), None) if r.get("raised_by") else (author_id if (r["kind"] in default_by or kind in default_by or said) else None)
+            ai_raised = any(re.search(r"raised by AI", t or "") for _, t in hist.get(r["id"], []) if osos)   # explicit origin wins over the default author (BUGHUNT-01 item 12)
+            by = self.alias.get("person/" + str(r.get("raised_by")), None) if r.get("raised_by") else (author_id if (r["kind"] in default_by or kind in default_by or said) and not ai_raised else None)
             kept = bool(by) and not said and kind in kept_kinds      # the record does not say who raised it: the person keeps it, and the page says "kept by"
             hs = [{"date": d, "text": self.clean(t, 1, 160)} for d, t in (hist.get(r["id"], []) if osos else [])]
             if r["kind"] == "exploration" and r.get("started"):
@@ -372,7 +375,7 @@ class Graph:
             n = self.add(k, kind, o.get("title") or r["title"], o.get("sentence") or self.clean(sec["sentence"], 1, 400), stage=self.stage(status),
                          area=area_for(m.about.get(k, []), o.get("area")), by=by, by_how="kept" if kept else None, why=why, tags=[str(t).strip().lstrip("#") for t in (o.get("tags") or []) if str(t).strip()], body=o.get("body"), history=[h for h in hs if h["text"]][:8],
                          file=("site/explorations.md" if r["kind"] == "exploration" else "site/decisions.md") if osos else None, audience=r.get("audience"), replies=len(field.replies_for(field.slug_of(r["scope"], r["id"]))) or None,
-                         url="/en/record/%s/" % field.slug_of(r["scope"], r["id"]) if os.path.isdir(os.path.join(ROOT, "site/_build/staging/html/en/record", field.slug_of(r["scope"], r["id"]))) else None)
+                         url="/en/record/%s/" % field.slug_of(r["scope"], r["id"]) if os.path.isdir(os.path.join(self.dist, "en", "record", field.slug_of(r["scope"], r["id"]))) else None)
             if r["kind"] == "idea":
                 mine_ = [{"problem": l["problem"], "why": l["why"], "state": l["state"]} for l in IDEA_LINKS.get(r["id"], [])]
                 if mine_:
@@ -921,7 +924,7 @@ def main(argv):
     rest = [a for a in argv if not a.startswith("--")]
     dist = rest[0] if rest else os.path.join(ROOT, "site", "_build", "staging", "html")
     errors = []
-    data = Graph(errors, live).build()
+    data = Graph(errors, live, dist).build()
     errors += project_repo_problems()
     if errors:
         print("ideas: %d problem(s):" % len(errors), file=sys.stderr)

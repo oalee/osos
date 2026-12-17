@@ -59,10 +59,10 @@ def idea_strip(n, by, edges):
     # Brought: by whom and when, what it came from, which problem it is for (a proposed link is marked proposed)
     brought = []
     persons = [by[b] for a, t, b in out if t == "by" and by[b]["kind"] == "person"]
-    if persons:
+    ai = next((re.search(r"raised by AI(?: \(([^)]+)\))?", h.get("text") or "") for h in n.get("history") or [] if re.search(r"raised by AI", h.get("text") or "")), None)
+    if persons and not ai:   # an explicit "raised by AI" in the history is never overridden by a person edge (BUGHUNT-01 item 12)
         brought += [_item("raised_by", p, href=_person_href(p), date=date) for p in persons]
     else:
-        ai = next((re.search(r"raised by AI(?: \(([^)]+)\))?", h.get("text") or "") for h in n.get("history") or [] if re.search(r"raised by AI", h.get("text") or "")), None)
         brought.append(_item("raised_ai", model=(ai.group(1) if ai else None), date=date))
     brought += [_item("came_from", by[a]) for a, t, b in inn if t == "led-to" and by[a]["kind"] == "idea"]
     for l in n.get("answers_proposed") or []:
@@ -105,7 +105,11 @@ def idea_strip(n, by, edges):
 
 def _short(t, n=120):
     t = " ".join(str(t or "").split())
-    return t if len(t) <= n else t[: t.rfind(" ", 0, n)].rstrip(",;:") + "…"
+    if len(t) <= n:
+        return t
+    cut = t.rfind(" ", 0, n)
+    # no space to cut at (one long word): hard cut, leaving room for the ellipsis so the result is never longer than n
+    return (t[:cut] if cut > 0 else t[: n - 1]).rstrip(",;:") + "…"
 
 
 def problem_strip(d, ideas=(), proposal_titles=None):
