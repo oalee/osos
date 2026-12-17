@@ -2365,7 +2365,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 **An idea outlives the person who brought it**
 
-`osos/I-066` · audience: general · Someone records an idea with its evidence and open questions; even a hundred years later someone else can pick it up and carry it further, and the record keeps the chain: who brought it, who doubted it, who carried it on, and why.
+`osos/I-066` · audience: general · An idea is kept with its evidence and open questions, so someone can carry it on, even a hundred years later.
 
 - **Idea:** The author: "We make it with a person behind it, but it is more than that: someone can bring the idea, and even a hundred years later someone else can work on it." (The author, 2026-12-17, put into plain English; recorded from the author's messages by AI.)
 - **Status history:**
@@ -2376,7 +2376,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 **Each paper is a workspace: text, issues, questions, ideas, results, experiments, discussions**
 
-`osos/I-067` · audience: general · A collaborative writing platform connected to Git underneath, with a GitHub-like experience limited to what writing needs and designed for researchers, not developers. Each paper has its main text (the main branch), issues, questions, ideas, results, experiments and discussions, and anyone can file an issue finding, the paper's version of a bug report.
+`osos/I-067` · audience: general · Each paper has its text, issues, questions, ideas, results, experiments and discussions, on Git, built for researchers.
 
 - **Idea:** The author: "A collaborative writing platform that is connected to Git under the hood. I can see a GitHub-like experience, but only for editor changes, and designed for researchers instead of developers. Each paper has its main text as the main branch, issues, questions, ideas, results, experiments and discussions, and other people can make a bug report, an issue finding." (The author, 2026-12-17, put into plain English; recorded from the author's messages by AI.)
 - **Status history:**
