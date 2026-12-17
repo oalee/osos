@@ -173,7 +173,7 @@ v3:
     # the vision line: the Farsi of the objective record's sentence (AI translation). It is shown only while `of` is still that record's
     # sentence, word for word; when the record changes, the English sentence is shown (marked English) until this is translated again.
     vision_label: "چشم‌انداز:"
-    vision: {of: "The open knowledge base of humanity, built together as open science: anyone can learn anything, in the way and at the depth that suits them; anyone can contribute, whoever they are; and together we address the problems we share, in the open.", text: "پایگاه دانشِ بازِ بشر، که با هم و به شیوهٔ علم باز ساخته می‌شود: هر کسی می‌تواند هر چیزی را یاد بگیرد، به شیوه و در عمقی که به کارش می‌آید؛ هر کسی می‌تواند در آن سهمی داشته باشد، هر که باشد؛ و با هم، جلوی چشم همه، به مشکل‌های مشترکمان می‌پردازیم."}
+    vision: {of: "Science that everyone can learn, check and carry further: anyone can learn anything, in the way and at the depth that suits them; anyone can check an idea against its evidence and carry it further, whoever they are and whenever they come; and together we work on the problems we share, in the open.", text: "علمی که هر کسی بتواند یاد بگیرد، بسنجد و ادامه بدهد: هر کسی می‌تواند هر چیزی را یاد بگیرد، به شیوه و در عمقی که به کارش می‌آید؛ هر کسی می‌تواند یک ایده را با شواهدش بسنجد و آن را ادامه بدهد، هر که باشد و هر زمان که بیاید؛ و با هم، جلوی چشم همه، روی مشکل‌های مشترکمان کار می‌کنیم."}
     ai: "ترجمهٔ هوش مصنوعی؛ هنوز هیچ فارسی‌زبانی آن را بازبینی نکرده است."
     why: {text: "چرا مهم است و OSOS چطور کار می‌کند (به انگلیسی)", href: /en/projects/osos/}
     script_link: "متنی که این ویدیو از آن ساخته شده: آن را بخوانید، ببینید چطور ساخته می‌شود، تغییری پیشنهاد کنید"   # AI translation, not checked
