@@ -335,7 +335,7 @@ def check(dist, data=None):
     for slug, e in data["projects"].items():
         if not e.get("blind"):
             continue
-        text = json.dumps(e)
+        text = "\n".join(_strings(e))   # decoded strings: a Persian name is compared as itself, not as its \\u escape (BUGHUNT-01 item 10)
         for n in names:
             if n in text:
                 errs.append("%s is blind but doors.json names %r" % (slug, n))
@@ -343,6 +343,18 @@ def check(dist, data=None):
             if d["id"] in ("history", "code") and d["state"] != "grey":
                 errs.append("%s is blind but the %s door is open" % (slug, d["id"]))
     return errs
+
+
+def _strings(x):
+    if isinstance(x, str):
+        yield x
+    elif isinstance(x, dict):
+        for k, v in x.items():
+            yield from _strings(k)
+            yield from _strings(v)
+    elif isinstance(x, (list, tuple)):
+        for v in x:
+            yield from _strings(v)
 
 
 def self_test():
