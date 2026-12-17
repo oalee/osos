@@ -2349,6 +2349,18 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Status history:**
   - 2026-12-17 raised by AI (claude-fable-5-2), not checked by a person
 
+(i-065)=
+### I-065 · Idea · proposed (2026-12-17)
+
+**Open science as civic technology**
+
+`osos/I-065` · audience: general · Open science as civic technology
+
+- **Idea:** OSOS is civic technology, and open science can be viewed as civic technology too. That opens room to innovate both in how open science is understood and in how it is built.
+- **idea:** The author: "The platform is civic technology, and open science can be viewed that way as well, and we can innovate in how we view it and how we implement it." (The author, 2026-12-17, put into plain English; recorded from the author's messages by AI.)
+- **Status history:**
+  - 2026-12-17 raised by AI, not checked by a person
+
 (project-osos-engineering)=
 ## OSOS engineering
 
