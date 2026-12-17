@@ -29,7 +29,7 @@ PAGE = """<!DOCTYPE html>
 <h1>%(h1)s</h1>
 <p class="vz-lead">%(lead)s</p>
 %(groups)s
-<p class="ab-note">%(note)s</p>
+<p class="ab-note ai-line">%(note)s</p>
 </main>
 </body>
 </html>

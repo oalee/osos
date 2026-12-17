@@ -478,7 +478,7 @@ STR = {
         "notmeasured": "not measured yet", "committed": "committed", "estimate": "estimate", "parts1": "1 part", "parts": "{n} parts",
         "allparts": "All parts on the project’s page ›", "open": "Open the project ›", "source": "Source", "norepo": "No repository yet",
         "approved": "{k} of {n} approved", "last": "Last change", "more": "More detail", "simple": "Simple", "start": "Start a project",
-        "idea": "Have an idea?", "foot": "Made from the project records, which are AI drafts not yet reviewed by a person.",
+        "idea": "Have an idea?", "foot": "Made from the project records. AI draft, not reviewed by a person.",
         "dataprivate": "", "fig": "Figure", "stateof": "State", "empty": "Nothing matches yet.", "results": "Projects found", "andmore": "And {n} more: type in the search field to find them.",
         "st_idea": "Idea", "st_proposal": "Proposal", "st_progress": "In progress", "st_check": "Check", "st_done": "Done", "st_paused": "Paused", "st_changes": "Changes asked",
         "step_idea": "Idea", "step_proposal": "Proposal", "step_progress": "In progress", "step_check": "Check", "step_done": "Done",

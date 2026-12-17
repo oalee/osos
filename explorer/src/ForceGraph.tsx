@@ -116,7 +116,7 @@ export function ForceGraph({ nodes, links, lit, settings, big, onOpen, label, wo
   // colours follow the theme: read from the page's own tokens
   useEffect(() => {
     const cs = getComputedStyle(wrap.current!), v = (n: string, d: string) => cs.getPropertyValue(n).trim() || d;
-    s.col = { text: v("--text", "#1c2230"), muted: v("--muted", "#596273"), line: v("--g-line", "#b8bfcc"), bg: v("--g-bg", "#fff"), accent: v("--accent", "#0b6e6e") };
+    s.col = { text: v("--text", "#1c2230"), muted: v("--muted", "#596273"), line: v("--g-line", "#b8bfcc"), bg: v("--g-bg", "#fff"), accent: v("--accent", "#1f5f8b") };
     ask();
   }, [dark]);
 

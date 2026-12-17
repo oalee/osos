@@ -13,11 +13,6 @@ html[dir=rtl] .vz-lbl{letter-spacing:0;font-size:13.5px}
 
 /* the opening: the name of the vision, what it means in three lines, and its points */
 .vz-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding:10px 0 30px}
-.vz-kicker{font-size:14px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-html[dir=rtl] .vz-kicker{letter-spacing:0;font-size:15px}
-.vz h1{font-size:clamp(31px,8.4vw,50px);line-height:1.1;margin:0 0 14px;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
-html[dir=rtl] .vz h1{letter-spacing:0;line-height:1.35}
-.vz-lead{font-size:19px;line-height:1.5;max-width:30em}
 .vz-points{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 8px 6px}
 .vz-points h2{font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 4px;padding:0 8px}
 html[dir=rtl] .vz-points h2{letter-spacing:0;font-size:14.5px}

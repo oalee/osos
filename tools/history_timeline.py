@@ -199,7 +199,7 @@ def card(lg, W, s, parts, latin, dist):
             '<a href="/%s/people/%s/">%s</a>' % (lg, x, wrap(lg, PEOPLE[x]["name"][lg], latin)) for x in also)))
     if s.get("person") is None and not also:
         more.append('<p class="hnote">%s</p>' % e(W["no_profile"]))
-    more.append('<p class="hnote">%s</p>' % e(W["draft"]))
+    more.append('<p class="hnote">%s</p>' % re.sub(r"(claude-[a-z0-9-]+)", r"<bdi>\1</bdi>", e(W["draft"])))
     if s.get("place"):
         more.insert(0, '<p class="hplace">%s</p>' % t(s["place"]))
     place = ""

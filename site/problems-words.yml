@@ -158,7 +158,7 @@ en:
     costs: Costs
     about: About OSOS
     code: Code
-    note: AI drafts, not reviewed by a person
+    note: AI draft, not reviewed by a person.
     noscript: "Reading works without JavaScript. Sending a message needs it."
   privacy: "Nothing here asks for your name, e-mail or phone number."
   # words that shell/problem.js shows (passed to it in the page)
@@ -339,7 +339,7 @@ fa:
     costs: هزینه‌ها
     about: "دربارهٔ OSOS"
     code: کد
-    note: "پیش‌نویس‌های هوش مصنوعی، بررسی‌نشده"
+    note: "پیش‌نویس هوش مصنوعی؛ هنوز کسی آن را بررسی نکرده است."
     noscript: "خواندن بدون جاوااسکریپت کار می‌کند. فرستادن پیام به آن نیاز دارد."
   privacy: "اینجا نام، ایمیل یا شمارهٔ تلفن شما را نمی‌خواهیم."
   js:

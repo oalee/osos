@@ -19,7 +19,7 @@ words:
     paths: "Courses"
     steps_n: "{n} lessons"
     all_topics: "All topics by field"
-    honest: "This is what there is today: texts are AI drafts, not yet checked by a person. Your ticks and answers stay in this browser and are never sent."
+    honest: "This is what there is today: texts are an AI draft, not reviewed by a person. Your ticks and answers stay in this browser and are never sent."
     kind_read: "Read"
     kind_watch: "Watch"
     minutes: "{n} min"

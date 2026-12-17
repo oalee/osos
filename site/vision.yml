@@ -146,7 +146,7 @@ en:
     links:
       - {text: "OSOS, from the reason it exists to what is built", href: "/explore/#/osos"}
       - {text: "Every decision, in public", href: "/en/decisions/"}
-  foot_note: "AI draft. The author approved the wording direction on 2026-12-17; the exact text is not yet reviewed by a person"
+  foot_note: "AI draft (claude-fable-5-2), not reviewed by a person. The author approved the wording direction on 2026-12-17; the exact text is not."
 fa:   # AI draft translation (claude-fable-5-2, 2026-12-17), not checked by a native speaker
   dir: rtl
   title: "چشم‌اندازِ OSOS"

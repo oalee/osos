@@ -7,7 +7,7 @@ en:
   kicker: "About"
   h1: "Why OSOS exists, who runs it, and how it is built"
   lead: "OSOS is an open place where anyone can learn science, check the work behind a claim, bring an idea, doubt it or carry it on, and work together on problems. Everything here is kept in the open, including who made what, what it costs and every decision, so you can judge it for yourself."
-  more_note: "Part of this is written by an AI and not yet checked by a person. Each page says so."
+  more_note: "AI draft (claude-sonnet-5-5), not reviewed by a person. Each page says so."
   groups:
     - h: "Why and what"
       items:
@@ -36,7 +36,7 @@ fa:
   kicker: "درباره"
   h1: "چرا اوسوس هست، چه کسی آن را اداره می‌کند و چگونه ساخته شده"
   lead: "اوسوس جایی باز است که هر کس می‌تواند علم بیاموزد، کار پشت یک ادعا را بررسی کند، ایده‌ای بیاورد، در آن شک کند یا آن را ادامه دهد، و با دیگران روی مسئله‌ها کار کند. همه‌چیز اینجا آشکار نگه داشته می‌شود، از جمله اینکه چه کسی چه ساخته، چه هزینه‌ای داشته و هر تصمیم، تا خودتان داوری کنید."
-  more_note: "بخشی از این نوشته‌ها را هوش مصنوعی نوشته و هنوز کسی بررسی نکرده است. هر صفحه این را می‌گوید."
+  more_note: "پیش‌نویس هوش مصنوعی (claude-sonnet-5-5)؛ هنوز کسی آن را بررسی نکرده است. هر صفحه این را می‌گوید."
   groups:
     - h: "چرا و چه"
       items:

@@ -266,7 +266,7 @@ HEAD = """<!DOCTYPE html>
 <body class="chipinpage">
 <link rel="stylesheet" href="/assets/osos-topbar.css"><script src="/assets/osos-topbar.js"></script>
 """
-FOOT = """<footer class="bar casefoot"><span class="note">AI drafts, not reviewed by a person</span></footer>
+FOOT = """<footer class="bar casefoot"><span class="note">AI draft, not reviewed by a person.</span></footer>
 <noscript><p style="padding:16px">Reading works without JavaScript. Replying needs it.</p></noscript>
 <script src="/en/_app/chipin.js"></script>
 </body>

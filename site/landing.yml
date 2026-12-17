@@ -152,7 +152,7 @@ home:
     vision_label: 'Vision:'
     vision_word: Vision
     script_link: 'The text this video is made from: read it, see how it is made, suggest a change'
-    foot_note: AI drafts, not reviewed by a person
+    foot_note: AI draft, not reviewed by a person.
     vision_links:
     - /en/learn/
     - /explore/#/ideas

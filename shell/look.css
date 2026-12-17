@@ -1,0 +1,32 @@
+/* ONE LOOK (docs/SYSTEM-REDESIGN-2026-12-17.md 2.5, 3.5, slice 3). The shared tokens and the shared style of the headline, the kicker, the lead,
+   the quiet "today" box and the AI line. build-sites.sh appends this file to assets/osos-topbar.css, which every page loads (the drawn pages, the
+   reader pages and the Explorer), so a page does not import it by hand. Page style sheets keep only their own layout.
+   Only logical properties; Farsi gets a taller line and no letter-spacing. AI draft (claude-sonnet-5-5), not reviewed by a person. */
+:root{--ol-accent:#1f5f8b;--ol-accent-bg:#e6f0f7;--ol-accent-ink:#fff;
+  --ol-h1:clamp(28px,7vw,44px);--ol-h1-weight:780;--ol-h1-lh:1.12;--ol-h1-ls:-.01em;
+  --ol-lead:17.5px;--ol-lead-lg:19.5px;--ol-lead-lh:1.5;
+  --ol-kick:13.5px;--ol-kick-weight:700;--ol-kick-ls:.07em}
+[data-theme=dark]{--ol-accent:#86c0e8;--ol-accent-bg:#1f2f3b;--ol-accent-ink:#0b2230}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ol-accent:#86c0e8;--ol-accent-bg:#1f2f3b;--ol-accent-ink:#0b2230}}
+
+/* the headline of a page: pages with their own wrapper class list it here (the wrapper stays theirs for layout) */
+.ol-h1,main#main>h1,:is(.vz,.vd-hero,.ld,.prob,.learn,.pj,.ph,.study,.chip,.story) h1{font-size:var(--ol-h1);font-weight:var(--ol-h1-weight);line-height:var(--ol-h1-lh);letter-spacing:var(--ol-h1-ls);text-wrap:balance;margin:0 0 12px}
+html[dir=rtl] .ol-h1,html[dir=rtl] main#main>h1,html[dir=rtl] :is(.vz,.vd-hero,.ld,.prob,.learn,.pj,.ph,.study,.chip,.story) h1{line-height:1.4;letter-spacing:0}
+
+/* the label above the headline, and the small headings of a block */
+.ol-kicker,.vz-kicker,.ld-kicker{font-size:var(--ol-kick);font-weight:var(--ol-kick-weight);letter-spacing:var(--ol-kick-ls);text-transform:uppercase;color:var(--muted,var(--ob-muted));margin:0 0 8px}
+html[dir=rtl] :is(.ol-kicker,.vz-kicker,.ld-kicker){letter-spacing:0;font-size:15px;text-transform:none}
+
+/* the short lead under the headline */
+.ol-lead,.vz-lead,.ld-lead,.vd-hero .vz-lead,:is(.chip,.pj,.learn) .lead{font-size:var(--ol-lead);line-height:var(--ol-lead-lh);max-width:34em;color:var(--text,var(--ob-text))}
+@media (min-width:900px){.ol-lead,.vz-lead,.ld-lead,.vd-hero .vz-lead{font-size:var(--ol-lead-lg)}}
+
+/* the quiet box for "today": what exists now, said once */
+.ol-today,.ld-today,.vd-today{background:var(--panel,var(--ob-panel));border:1px solid var(--line,var(--ob-line));border-inline-start:4px solid var(--muted,var(--ob-muted));border-radius:10px;padding:12px 14px}
+.ol-today h2,.ld-today h2,.vd-today h2{font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted,var(--ob-muted));margin:0 0 4px}
+html[dir=rtl] :is(.ol-today,.ld-today,.vd-today) h2{letter-spacing:0;font-size:14.5px;text-transform:none}
+.ol-today p,.ld-today p,.vd-today p{font-size:15.5px;line-height:1.5;max-width:46em;margin:0}
+
+/* the one line about AI: "AI draft (model), not reviewed by a person." Said one way on every page; the model name is kept where it is known. */
+.ol-ai,.ainote.aid,.ai-line{font-size:14px;line-height:1.45;color:var(--muted,var(--ob-muted));margin:0 0 10px}
+.bar .note,.casefoot .note{font-size:13.5px;color:var(--muted,var(--ob-muted))}

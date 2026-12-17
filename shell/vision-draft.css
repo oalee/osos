@@ -5,16 +5,12 @@
 .vd-draft{font-size:14px;line-height:1.4;color:var(--muted);background:var(--soft);border:1px dashed var(--line);border-radius:8px;padding:7px 12px;margin-bottom:14px!important}
 .vd-draft a{font-weight:600;white-space:nowrap}
 .vd-hero{padding:0 0 18px}
-.vd-hero h1{font-size:clamp(29px,7.6vw,52px);line-height:1.1;margin:0 0 12px;font-weight:780;letter-spacing:-.01em;text-wrap:balance;max-width:17em}
-html[dir=rtl] .vd-hero h1{line-height:1.4;letter-spacing:0}
-.vd-hero .vz-lead{font-size:17.5px;line-height:1.5;max-width:36em}
+.vd-hero h1{max-width:17em}
+.vd-hero .vz-lead{max-width:36em}
 .vd-jump ol{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .vd-jump a{display:flex;align-items:center;gap:9px;min-height:46px;padding:4px 10px;box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--text);font-weight:650;font-size:16px;line-height:1.2}
 .vd-jump a:hover{border-color:var(--k)}
-.vd-today{background:var(--panel);border:1px solid var(--line);border-inline-start:4px solid var(--muted);border-radius:10px;padding:12px 14px;margin:4px 0 26px}
-.vd-today h2{font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
-html[dir=rtl] .vd-today h2{letter-spacing:0;font-size:14.5px}
-.vd-today p{font-size:15.5px;line-height:1.5;max-width:46em}
+.vd-today{margin:4px 0 26px}
 .vd-h{font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
 html[dir=rtl] .vd-h{letter-spacing:0;font-size:14.5px}
 .vd-point{grid-template-columns:auto minmax(0,1fr);gap:12px;padding:22px 0}
@@ -47,7 +43,6 @@ html[dir=rtl] .vd-h{letter-spacing:0;font-size:14.5px}
 }
 @media (min-width:900px){
   .vd-hero{padding:18px 0 26px}
-  .vd-hero .vz-lead{font-size:20px}
   .vd-today{margin-bottom:40px}
   .vd-point{grid-template-columns:auto minmax(0,1fr);gap:20px;padding:30px 0}
   .vd-point .vz-num{width:36px;height:36px;font-size:18px;margin-top:2px}

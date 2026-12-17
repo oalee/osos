@@ -150,7 +150,7 @@ def index(lg, d, mem):
             '<p class="lhonest">%s</p>'
             % (e(W["page_title"]), e(W["page_lead"]), e(W["title"]), e(W["lead"]), names_index(lg, W, d), e(W["pick_year"]), e(W["jump"]), chips,
                e(W["contributions"]), "".join(items), e(W["members_h"]), e(W["members_note"]),
-               "".join(ml) or "<li>%s</li>" % e(W["members_none"]), e(W["draft"])))
+               "".join(ml) or "<li>%s</li>" % e(W["members_none"]), re.sub(r"(claude-[a-z0-9-]+)", r"<bdi>\1</bdi>", e(W["draft"]))))
     return page(lg, W["page_title"] + " · " + W["title"], W["page_lead"], "people/", body)
 
 
@@ -250,7 +250,7 @@ def profile(lg, d, dist, p, order, probs=()):
             '<p class="pnote">%s</p><p class="pnote">%s</p><p class="pnote">%s</p>%s'
             % (lg, e(W["back"]), t(p["name"]), also, t(p["added"]), '<dl class="pfacts">%s</dl>' % facts if facts else "", e(W["contributions"]), "".join(cs), nk,
                e(W["sources"]), "".join("<li>%s</li>" % x for x in src_links(lg, d, p["sources"], latin)),
-               e(W["written_by_others"]), e(W["no_portrait"]), e(W["draft"]), nav))
+               e(W["written_by_others"]), e(W["no_portrait"]), re.sub(r"(claude-[a-z0-9-]+)", r"<bdi>\1</bdi>", e(W["draft"])), nav))
     return page(lg, re.sub(r"<[^>]+>", "", p["name"][lg]) + " · " + W["title"], p["added"][lg], "people/%s/" % p["id"], body)
 
 

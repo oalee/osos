@@ -1,6 +1,6 @@
 :root {
-  --bg: #fafafb; --surface: #ffffff; --text: #1c2230; --muted: #596273; --border: #e1e4ea; --accent: #0b6e6e; --accent-ink: #ffffff;
-  --accent-soft: #e3f3f2; --shadow: 0 1px 2px rgba(20, 30, 50, 0.06), 0 4px 16px rgba(20, 30, 50, 0.06); --focus: #1a73e8;
+  --bg: #fafafb; --surface: #ffffff; --text: #1c2230; --muted: #596273; --border: #e1e4ea; --accent: #1f5f8b; --accent-ink: #ffffff;
+  --accent-soft: #e6f0f7; --shadow: 0 1px 2px rgba(20, 30, 50, 0.06), 0 4px 16px rgba(20, 30, 50, 0.06); --focus: #1a73e8;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --header-h: 56px;
   color-scheme: light dark;
@@ -9,13 +9,13 @@
 :root[data-theme="dark"] { color-scheme: dark; }
 /* dark: chosen explicitly, or System with a dark OS setting */
 :root[data-theme="dark"] {
-  --bg: #0f1218; --surface: #171b23; --text: #e6e8ec; --muted: #9aa3b2; --border: #272d38; --accent: #5cc8c8; --accent-ink: #06201f;
-  --accent-soft: #14302f; --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.35); --focus: #7ab4ff;
+  --bg: #0f1218; --surface: #171b23; --text: #e6e8ec; --muted: #9aa3b2; --border: #272d38; --accent: #86c0e8; --accent-ink: #0b2230;
+  --accent-soft: #1f2f3b; --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.35); --focus: #7ab4ff;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0f1218; --surface: #171b23; --text: #e6e8ec; --muted: #9aa3b2; --border: #272d38; --accent: #5cc8c8; --accent-ink: #06201f;
-    --accent-soft: #14302f; --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.35); --focus: #7ab4ff;
+    --bg: #0f1218; --surface: #171b23; --text: #e6e8ec; --muted: #9aa3b2; --border: #272d38; --accent: #86c0e8; --accent-ink: #0b2230;
+    --accent-soft: #1f2f3b; --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.35); --focus: #7ab4ff;
   }
 }
 * { box-sizing: border-box; }
@@ -261,8 +261,8 @@ progress { width: 6rem; vertical-align: middle; accent-color: var(--accent); }
 .ov-list h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0.9rem 0 0.4rem; }
 .ov-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
 .ov-cards a { display: grid; grid-template-columns: auto 1fr auto; gap: 0 0.5rem; align-items: center; padding: 0.55rem 0.7rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: inherit; text-decoration: none; }
-.ov-cards a:hover { border-color: var(--accent, #0b6e6e); }
-.ov-cards a:focus-visible { outline: 3px solid var(--accent, #0b6e6e); outline-offset: 2px; }
+.ov-cards a:hover { border-color: var(--accent, #1f5f8b); }
+.ov-cards a:focus-visible { outline: 3px solid var(--accent, #1f5f8b); outline-offset: 2px; }
 .ov-t { font-weight: 650; }
 .ov-n { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--muted); }
 .ov-s { grid-column: 2 / 4; font-size: 0.84rem; color: var(--muted); }

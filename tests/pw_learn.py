@@ -49,7 +49,7 @@ with sync_playwright() as p:
             if top > h: fault(tag + " Start here is below the first screen (%d)" % top)
             if not pg.locator(".lhonest").is_visible(): fault(tag + " honest line missing")
             if pg.locator(".lprobs").count() != 1: fault(tag + " home has no Problems row")
-            if pg.locator(".ob-door[aria-current=page], .ob-dockdoor[aria-current=page]").first.get_attribute("data-door") != "education": fault(tag + " Education not current")
+            if pg.locator(".ob-door[aria-current=page], .ob-dockdoor[aria-current=page]").first.get_attribute("data-door") != "learn": fault(tag + " Education not current")
             pg.screenshot(path="%s/learn-home-%s-%d.png" % (OUT, lang, w), full_page=True)
             if pg.locator(".labout .lstate strong").inner_text() != pg.evaluate("OSOS_LEARN.words.st_on"): fault(tag + " platform state word is not Started")
             hrefs = pg.evaluate("[...new Set([...document.querySelectorAll('main a[href^=\"/\"]')].map(a=>a.getAttribute('href').split('#')[0]))]")
