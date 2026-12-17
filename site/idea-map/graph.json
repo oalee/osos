@@ -2072,6 +2072,66 @@
    "url": "https://ososcience.duckdns.org/en/records/osos/D-010/"
   },
   {
+   "id": "osos/I-060",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Registered Reports: a journal accepts a study before its results exist",
+   "anchor": "i-060",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-060/"
+  },
+  {
+   "id": "osos/I-061",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Every clinical trial is registered before it starts and reports its results in the registry",
+   "anchor": "i-061",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-061/"
+  },
+  {
+   "id": "osos/I-062",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Preprints: authors post the manuscript on a free public server",
+   "anchor": "i-062",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-062/"
+  },
+  {
+   "id": "osos/I-063",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Diamond open access: journals that charge neither the reader nor the writer",
+   "anchor": "i-063",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-063/"
+  },
+  {
+   "id": "osos/I-064",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Rights retention: the author keeps the right to share the accepted manuscript at once",
+   "anchor": "i-064",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-064/"
+  },
+  {
    "id": "topic/science",
    "type": "topic",
    "kind": "topic",
@@ -9889,6 +9949,126 @@
    "by": "ai"
   },
   {
+   "from": "osos/I-060",
+   "type": "serves",
+   "to": "goal/accessible-knowledge",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-060",
+   "type": "about",
+   "to": "topic/preregistration",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-060",
+   "type": "about",
+   "to": "topic/publication-bias",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-060",
+   "type": "about",
+   "to": "topic/peer-review",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-061",
+   "type": "serves",
+   "to": "goal/accessible-knowledge",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-061",
+   "type": "about",
+   "to": "topic/preregistration",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-061",
+   "type": "about",
+   "to": "topic/publication-bias",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-061",
+   "type": "about",
+   "to": "topic/medicine",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-062",
+   "type": "serves",
+   "to": "goal/accessible-knowledge",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-062",
+   "type": "about",
+   "to": "topic/open-access",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-062",
+   "type": "about",
+   "to": "topic/peer-review",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-062",
+   "type": "about",
+   "to": "topic/open-science",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-063",
+   "type": "serves",
+   "to": "goal/accessible-knowledge",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-063",
+   "type": "about",
+   "to": "topic/open-access",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-063",
+   "type": "about",
+   "to": "topic/article-processing-charges",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-063",
+   "type": "about",
+   "to": "topic/economics",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-064",
+   "type": "serves",
+   "to": "goal/accessible-knowledge",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-064",
+   "type": "about",
+   "to": "topic/open-access",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-064",
+   "type": "about",
+   "to": "topic/law",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-064",
+   "type": "about",
+   "to": "topic/open-science",
+   "by": "ai"
+  },
+  {
    "from": "topic/philosophy",
    "type": "broader",
    "to": "topic/humanities"
@@ -12297,7 +12477,7 @@
     "osos/I-010",
     "osos/I-017"
    ],
-   "total": 124
+   "total": 129
   },
   {
    "key": "questions",
@@ -12387,7 +12567,7 @@
     "osos/I-019",
     "osos/I-022"
    ],
-   "total": 109
+   "total": 114
   },
   {
    "key": "decisions",
@@ -12465,7 +12645,7 @@
     "osos/I-045",
     "osos/I-049"
    ],
-   "total": 140
+   "total": 145
   },
   {
    "key": "project-wlf-propaganda",
@@ -12798,11 +12978,11 @@
     "topic/digital-democracy",
     "topic/participation",
     "topic/deliberative-democracy",
+    "topic/peer-review",
     "topic/platform",
     "topic/computer-science",
     "topic/social-media",
     "topic/communication-studies",
-    "topic/peer-review",
     "topic/social-sciences",
     "topic/open-source",
     "topic/plain-language",
@@ -12816,10 +12996,10 @@
     "topic/disinformation",
     "topic/information-retrieval",
     "topic/iranian-studies",
+    "topic/open-access",
     "topic/privacy",
     "topic/argumentation",
-    "topic/biology",
-    "topic/deliberative-polling"
+    "topic/biology"
    ],
    "total": 121
   },

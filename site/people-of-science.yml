@@ -18,6 +18,8 @@
 #   - `portrait: null` for everyone: no image is used unless it is public domain and a person has verified it.
 #   - `living: true`: only public professional facts from the person's own institution pages; no birth year, no private life.
 #   - Farsi: AI draft (claude-fable-5-2, 2026-12-16), not checked by a native speaker.
+#   - Fourth round, 2026-12-17: nine people were added (see the comment above them). Their facts were read on 2026-12-17,
+#     not 2026-12-16; `read_on` below keeps the first day. Same rules, same AI, Farsi equally unchecked.
 made_by: "AI: claude-fable-5-2"
 read_on: 2026-12-16
 reviewed: false
@@ -44,7 +46,7 @@ words:
     not_known: "Not known from the sources read"
     no_portrait: "No picture: we use none unless it is free to use and checked by a person."
     written_by_others: "Written by others from the sources listed on this page, not by the person."
-    draft: "AI draft from sources read on 16 December 2026. Not reviewed by a person."
+    draft: "AI draft from sources read on 16 and 17 December 2026. Not reviewed by a person."
     members: "People on this platform"
     profile: "Profile"
     page_title: "People"
@@ -89,7 +91,7 @@ words:
     not_known: "آنچه از منابعِ خوانده‌شده دانسته نیست"
     no_portrait: "بدون تصویر: تا تصویری آزاد نباشد و انسانی آن را بررسی نکرده باشد، تصویری نمی‌گذاریم."
     written_by_others: "دیگران از روی منابعِ همین صفحه نوشته‌اند، نه خودِ این شخص."
-    draft: "پیش‌نویس هوش مصنوعی از منابعی که در ۱۶ دسامبر ۲۰۲۶ خوانده شد. انسانی آن را بازبینی نکرده است."
+    draft: "پیش‌نویس هوش مصنوعی از منابعی که در ۱۶ و ۱۷ دسامبر ۲۰۲۶ خوانده شد. انسانی آن را بازبینی نکرده است."
     members: "افراد این پلتفرم"
     profile: "نمایه"
     page_title: "افراد"
@@ -210,6 +212,23 @@ sources:
   nobel-maathai-bio: {title: "The Nobel Peace Prize 2004: Wangari Maathai, biographical", url: "https://www.nobelprize.org/prizes/peace/2004/maathai/biographical/"}
   nobel-maathai-press: {title: "The Nobel Peace Prize 2004: press release", url: "https://www.nobelprize.org/prizes/peace/2004/press-release/"}
   lse-maathai: {title: "London School of Economics, Hub for African Thought: Wangari Maathai", url: "https://www.lse.ac.uk/africa/hub-for-african-thought/thinkers/wangari-maathai"}
+  # Fourth round, read on 2026-12-17: people from Africa south of the Sahara and from the 19th to the 21st century.
+  kcl-horton: {title: "King's College London, people: Africanus Horton", url: "https://www.kcl.ac.uk/people/africanus-horton"}
+  kclpast-horton: {title: "King's College London, King's Past: James Africanus Horton as a touchstone for Black complexities", url: "https://kingspast.kcl.ac.uk/moments/02/africanus-horton"}
+  mt-nightingale: {title: "MacTutor History of Mathematics, University of St Andrews: Florence Nightingale", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Nightingale/"}
+  sep-peirce: {title: "Stanford Encyclopedia of Philosophy: Charles Sanders Peirce", url: "https://plato.stanford.edu/entries/peirce/"}
+  nobel-theiler-bio: {title: "The Nobel Prize in Physiology or Medicine 1951: Max Theiler, biographical", url: "https://www.nobelprize.org/prizes/medicine/1951/theiler/biographical/"}
+  nobel-theiler-facts: {title: "The Nobel Prize in Physiology or Medicine 1951: Max Theiler, facts", url: "https://www.nobelprize.org/prizes/medicine/1951/theiler/facts/"}
+  rla-lemma: {title: "Right Livelihood: Aklilu Lemma, 1989 Laureate", url: "https://rightlivelihood.org/the-change-makers/find-a-laureate/aklilu-lemma/"}
+  icipe-history: {title: "International Centre of Insect Physiology and Ecology (icipe): Our History", url: "https://www.icipe.org/about/our_history"}
+  aas-odhiambo: {title: "The African Academy of Sciences, Fellows: Odhiambo Thomas Risley", url: "https://aasciences.africa/fellows/odhiambo-thomas-risley"}
+  scientist-odhiambo: {title: "The Scientist, 2 November 1987: Odhiambo on Science in Africa (interview)", url: "https://www.the-scientist.com/odhiambo-on-science-in-africa-63363"}
+  sep-african-sage: {title: "Stanford Encyclopedia of Philosophy: African Sage Philosophy (Dismas Masolo)", url: "https://plato.stanford.edu/entries/african-sage/"}
+  asr-hountondji: {title: "Bado Ndoye, \"Paulin Hountondji\" (obituary), African Studies Review 67(2), 2024", url: "https://doi.org/10.1017/asr.2024.60"}
+  ascl-hountondji: {title: "African Studies Centre Leiden, Library Weekly: Paulin J. Hountondji", url: "https://www.ascleiden.nl/content/library-weekly/paulin-j-hountondji"}
+  w3c-berners-lee: {title: "World Wide Web Consortium (W3C), People: Tim Berners-Lee", url: "https://www.w3.org/People/Berners-Lee/"}
+  cern-licensing-web: {title: "CERN, The birth of the Web: Licensing the Web", url: "https://home.cern/science/computing/the-birth-of-the-web/licensing-web/"}
+  cern-30-years-web: {title: "CERN: 30 years of a free and open Web", url: "https://home.cern/30-years-free-and-open-web/"}
 
 people:
   - id: aristotle
@@ -2154,6 +2173,447 @@ people:
     living: true
     portrait: null
 
+  # Fourth round (2026-12-17): nine people, read on that day. Six are from Africa south of the Sahara (Horton, Theiler, Lemma,
+  # Odhiambo, Odera Oruka, Hountondji); three fill the 19th to 21st centuries (Nightingale, Peirce, Berners-Lee).
+  - id: africanus-horton
+    name: {en: "Africanus Horton", fa: "آفریکانوس هورتون"}
+    also: ["James Africanus Beale Horton"]
+    year: 1868
+    born: {year: 1835, about: false, place: {en: "Gloucester, a village just outside Freetown, Sierra Leone", fa: "گلاستر، روستایی نزدیکِ فری‌تاون، سیرالئون"}, note: null}
+    died: {year: 1883, about: false, place: null, note: null}
+    places:
+      - {en: "Fourah Bay Institution, Freetown (from 1853)", fa: "مؤسسهٔ فورا بِی، فری‌تاون (از ۱۸۵۳)"}
+      - {en: "King's College London (graduated 1858) and Edinburgh (MD)", fa: "کینگز کالجِ لندن (فارغ‌التحصیل ۱۸۵۸) و ادینبورگ (دکترای پزشکی)"}
+      - {en: "British West Africa, as an army surgeon for twenty years", fa: "غربِ آفریقای زیرِ حکومتِ بریتانیا، بیست سال در مقامِ جراحِ ارتش"}
+    added:
+      en: "An army doctor from Sierra Leone who answered, in print and with argument, the scientists of his day who said Africans were born inferior; he also wrote on the diseases and plants of West Africa."
+      fa: "پزشکِ ارتش از سیرالئون که در نوشته‌هایش، با استدلال، به دانشمندانِ روزگارش پاسخ داد که می‌گفتند آفریقایی‌ها ذاتاً فروترند؛ او دربارهٔ بیماری‌ها و گیاهانِ غربِ آفریقا هم نوشت."
+    contributions:
+      - year: 1858
+        about: false
+        work: {en: "A medical education in London and Edinburgh", fa: "آموزشِ پزشکی در لندن و ادینبورگ"}
+        text:
+          en: "His parents were of Igbo ancestry and had been freed from a slave ship by the British navy. In 1855 he was chosen for a British War Office scholarship to study medicine. He spent three years at King's College London, graduating in 1858, and then took an MD at Edinburgh. As a student he added the name 'Africanus'. King's College says he became one of the first Africans in the officer class of the British Army."
+          fa: "پدر و مادرش تبارِ ایگبو داشتند و نیروی دریاییِ بریتانیا آنان را از یک کشتیِ برده‌بری آزاد کرده بود. در ۱۸۵۵ برای بورسِ وزارتِ جنگِ بریتانیا برگزیده شد تا پزشکی بخواند. سه سال در کینگز کالجِ لندن بود، در ۱۸۵۸ فارغ‌التحصیل شد و سپس در ادینبورگ دکترای پزشکی گرفت. در دورهٔ دانشجویی نامِ «آفریکانوس» را به نامش افزود. کینگز کالج می‌گوید او از نخستین آفریقایی‌ها در ردهٔ افسرانِ ارتشِ بریتانیا شد."
+        wiki: [medicine, education]
+        step: null
+        src: [kcl-horton]
+      - year: 1868
+        about: false
+        work: {en: "West African Countries and Peoples, and a Vindication of the African Race", fa: "«کشورها و مردمانِ غربِ آفریقا، و دفاعی از نژادِ آفریقایی»"}
+        text:
+          en: "At the time, scientists in London's new societies for the study of peoples argued over whether humans were one species or several, and official reports doubted that Africans could govern themselves. Horton answered in two books, The Political Economy of British West Africa (1865) and this one (1868). King's College says they defended Africans against the idea that they were inferior in body and mind, and calls him the first modern African political thinker to campaign openly for self-government in the West African colonies. The second King's page adds a limit: he kept his period's ranking of societies as savage, half-barbarous and civilised, and saw Christianity and schooling as a civilising force."
+          fa: "در آن زمان دانشمندانِ انجمن‌های تازهٔ مردم‌شناسی در لندن بر سرِ این بحث می‌کردند که انسان‌ها یک گونه‌اند یا چند گونه، و گزارش‌های رسمی تردید داشتند که آفریقایی‌ها بتوانند خودشان را اداره کنند. هورتون در دو کتاب پاسخ داد: «اقتصادِ سیاسیِ غربِ آفریقای بریتانیا» (۱۸۶۵) و این کتاب (۱۸۶۸). کینگز کالج می‌گوید این کتاب‌ها از آفریقایی‌ها در برابرِ این فکر دفاع کردند که در تن و ذهن فروترند، و او را نخستین اندیشمندِ سیاسیِ آفریقاییِ دورانِ نو می‌نامد که آشکارا برای خودگردانیِ مستعمره‌های غربِ آفریقا کوشید. صفحهٔ دومِ کینگز یک محدودیت را هم می‌گوید: او رده‌بندیِ روزگارش را نگه داشت که جامعه‌ها را وحشی، نیمه‌بربر و متمدن می‌شمرد، و مسیحیت و آموزش را نیرویی تمدن‌ساز می‌دانست."
+        wiki: [anthropology, political-science, evidence]
+        step: null
+        src: [kcl-horton, kclpast-horton]
+      - year: 1870
+        about: true
+        work: {en: "Writing on the medicine and plants of West Africa", fa: "نوشته‌هایی دربارهٔ پزشکی و گیاهانِ غربِ آفریقا"}
+        text:
+          en: "During twenty years as an army surgeon he wrote on tropical disease, remedies and botany. King's College calls these important contributions to the medical and botanical literature of West Africa. The second King's page says they include some of the earliest records and studies of sickle cell anaemia; it names no source for this, and the works themselves are not named or dated on either page."
+          fa: "در بیست سال کارِ جراحی در ارتش، دربارهٔ بیماری‌های گرمسیری، درمان‌ها و گیاه‌شناسی نوشت. کینگز کالج این‌ها را سهمی مهم در نوشته‌های پزشکی و گیاه‌شناسیِ غربِ آفریقا می‌نامد. صفحهٔ دومِ کینگز می‌گوید برخی از نخستین ثبت‌ها و بررسی‌های کم‌خونیِ داسی‌شکل در میانِ آن‌هاست؛ برای این سخن منبعی نام نمی‌برد، و خودِ آثار در هیچ‌یک از دو صفحه نام یا تاریخ ندارند."
+        wiki: [medicine, biology]
+        step: null
+        src: [kcl-horton, kclpast-horton]
+    sources: [kcl-horton, kclpast-horton]
+    not_known:
+      - {en: "The titles and dates of his medical and botanical works, what exactly he recorded about sickle cell anaemia, the year of his Edinburgh degree and the place of his death: the pages read do not give them. The year 1870 for his medical writing only places it in his army career.", fa: "نام و تاریخِ آثارِ پزشکی و گیاه‌شناسیِ او، اینکه دربارهٔ کم‌خونیِ داسی‌شکل دقیقاً چه ثبت کرد، سالِ مدرکِ ادینبورگ و جای درگذشتش: صفحه‌های خوانده‌شده نمی‌گویند. سالِ ۱۸۷۰ برای نوشته‌های پزشکی‌اش فقط آن را در دورهٔ خدمتِ ارتشی‌اش جا می‌دهد."}
+      - {en: "Both sources are pages of one university, King's College London, and the second is an essay. The University of Edinburgh's page refused the automated fetch on 2026-12-17. His books and the biography by Christopher Fyfe (1972) were not read. No source from Sierra Leone was read.", fa: "هر دو منبع صفحه‌های یک دانشگاه‌اند، کینگز کالجِ لندن، و دومی یک جستار است. صفحهٔ دانشگاهِ ادینبورگ در ۲۰۲۶-۱۲-۱۷ خواندنِ خودکار را نپذیرفت. کتاب‌های خودِ او و زندگی‌نامهٔ نوشتهٔ کریستوفر فایف (۱۹۷۲) خوانده نشد. منبعی از سیرالئون خوانده نشد."}
+    living: false
+    portrait: null
+
+  - id: florence-nightingale
+    name: {en: "Florence Nightingale", fa: "فلورانس نایتینگل"}
+    also: []
+    year: 1858
+    born: {year: 1820, about: false, place: {en: "Florence, Italy", fa: "فلورانس، ایتالیا"}, note: null}
+    died: {year: 1910, about: false, place: {en: "East Wellow, England", fa: "ایست وِلو، انگلستان"}, note: null}
+    places:
+      - {en: "Scutari, near Constantinople (now Istanbul): the British army hospitals, from 1854", fa: "اسکوتاری، نزدیکِ قسطنطنیه (استانبولِ امروز): بیمارستان‌های ارتشِ بریتانیا، از ۱۸۵۴"}
+      - {en: "London", fa: "لندن"}
+    added:
+      en: "A nurse who counted. She kept records of who died in army hospitals and of what, and drew the numbers as pictures so that ministers could not miss them: most soldiers were dying of disease, not of wounds."
+      fa: "پرستاری که می‌شمرد. ثبت کرد که در بیمارستان‌های ارتش چه کسانی و از چه می‌میرند، و عددها را به شکلِ تصویر کشید تا وزیران نتوانند نادیده‌شان بگیرند: بیشترِ سربازان از بیماری می‌مردند، نه از زخم."
+    contributions:
+      - year: 1854
+        about: false
+        work: {en: "Records and death rates in the hospitals at Scutari", fa: "ثبتِ داده و نرخِ مرگ در بیمارستان‌های اسکوتاری"}
+        text:
+          en: "She arrived at Scutari on 4 November 1854 with 38 nurses, during the Crimean War. MacTutor says she collected data, set up a system of record keeping and worked out the death rate in the hospital, and that her figures showed better sanitation would mean fewer deaths. It gives the death rate as falling from 60% to 42.7% by February 1855 and to 2.2% by the spring, after a supply of fresh water and other changes."
+          fa: "در ۴ نوامبر ۱۸۵۴، در جنگِ کریمه، با ۳۸ پرستار به اسکوتاری رسید. مک‌توتور می‌گوید او داده گرد آورد، نظامی برای ثبتِ پرونده‌ها ساخت و نرخِ مرگ در بیمارستان را حساب کرد، و عددهایش نشان داد بهداشتِ بهتر یعنی مرگِ کمتر. به گفتهٔ این منبع، نرخِ مرگ تا فوریهٔ ۱۸۵۵ از ۶۰٪ به ۴۲٫۷٪ و تا بهار، پس از تأمینِ آبِ پاکیزه و تغییرهای دیگر، به ۲٫۲٪ رسید."
+        wiki: [statistics, public-health, evidence]
+        step: null
+        src: [mt-nightingale]
+      - year: 1858
+        about: true
+        work: {en: "The polar area diagram: numbers drawn so that people see them", fa: "نمودارِ قطبی: عددهایی که کشیده شدند تا دیده شوند"}
+        text:
+          en: "She drew the deaths of each month of the war as wedges of a circle, each wedge's area in proportion to the number: blue for diseases such as cholera and typhus, red for wounds, black for all other causes. In January 1855, 2,761 soldiers died of contagious disease and 83 of wounds. Back in London she also found that soldiers in peacetime, aged 20 to 35, died at twice the rate of civilians. Her call for an inquiry led in May 1857 to the Royal Commission on the Health of the Army. In 1858 she was elected a Fellow of the Royal Statistical Society; MacTutor says she was the first woman to be."
+          fa: "مرگ‌های هر ماهِ جنگ را به شکلِ برش‌های یک دایره کشید، مساحتِ هر برش به نسبتِ عدد: آبی برای بیماری‌هایی مانندِ وبا و تیفوس، سرخ برای زخم، سیاه برای علت‌های دیگر. در ژانویهٔ ۱۸۵۵، ۲٬۷۶۱ سرباز از بیماریِ واگیر مردند و ۸۳ نفر از زخم. پس از بازگشت به لندن همچنین دریافت که سربازانِ ۲۰ تا ۳۵ ساله در زمانِ صلح دو برابرِ غیرنظامیان می‌میرند. درخواستِ او برای تحقیق در مهٔ ۱۸۵۷ به «کمیسیونِ سلطنتیِ سلامتِ ارتش» انجامید. در ۱۸۵۸ به عضویتِ انجمنِ سلطنتیِ آمار برگزیده شد؛ مک‌توتور می‌گوید او نخستین زنی بود که چنین شد."
+        wiki: [statistics, science-communication, public-health]
+        step: null
+        src: [mt-nightingale]
+      - year: 1860
+        about: false
+        work: {en: "Notes on Nursing and a school for nurses", fa: "«یادداشت‌هایی دربارهٔ پرستاری» و آموزشگاهِ پرستاران"}
+        text:
+          en: "She wrote Notes on Hospitals (1859) and Notes on Nursing (1860), which MacTutor calls the first textbook made for teaching nurses. The Nightingale Training School opened at St Thomas's Hospital in 1860. Ill and in bed for much of her later life, she went on campaigning by writing: about 200 books, reports and pamphlets."
+          fa: "«یادداشت‌هایی دربارهٔ بیمارستان‌ها» (۱۸۵۹) و «یادداشت‌هایی دربارهٔ پرستاری» (۱۸۶۰) را نوشت؛ مک‌توتور دومی را نخستین کتابِ درسی می‌نامد که برای آموزشِ پرستاران نوشته شد. آموزشگاهِ پرستاریِ نایتینگل در ۱۸۶۰ در بیمارستانِ سنت توماس گشوده شد. در بیشترِ سال‌های بعد بیمار و بستری بود، اما با نوشتن به کوشش ادامه داد: حدودِ ۲۰۰ کتاب، گزارش و جزوه."
+        wiki: [medicine, education, public-health]
+        step: null
+        src: [mt-nightingale]
+    sources: [mt-nightingale]
+    not_known:
+      - {en: "The year she first published the polar area diagram: MacTutor describes it and does not date it, so 1858 only places it beside her election as a statistician. Her work with other statisticians and on the health of the army in India is named on the page and not described.", fa: "سالی که نمودارِ قطبی را نخستین بار منتشر کرد: مک‌توتور آن را وصف می‌کند و تاریخ نمی‌دهد، پس ۱۸۵۸ فقط آن را کنارِ برگزیده‌شدنش به‌عنوانِ آمارشناس می‌گذارد. کارش با آمارشناسانِ دیگر و دربارهٔ سلامتِ ارتش در هند در صفحه نام برده شده و وصف نشده است."}
+      - {en: "This profile rests on MacTutor alone. How much of the fall in deaths at Scutari was caused by her changes, and how much by other things, is a question for historians; no historian's study was read, so the figures stand here as one source gives them.", fa: "این نمایه فقط بر مک‌توتور تکیه دارد. اینکه چه اندازه از کاهشِ مرگ در اسکوتاری حاصلِ تغییرهای او بود و چه اندازه حاصلِ چیزهای دیگر، پرسشی برای تاریخ‌نگاران است؛ پژوهشِ هیچ تاریخ‌نگاری خوانده نشد، پس عددها همان‌گونه که یک منبع داده اینجا آمده‌اند."}
+    living: false
+    portrait: null
+
+  - id: charles-peirce
+    name: {en: "Charles Sanders Peirce", fa: "چارلز سندرز پرس"}
+    also: ["C. S. Peirce"]
+    year: 1877
+    born: {year: 1839, about: false, place: {en: "Cambridge, Massachusetts, USA", fa: "کیمبریج، ماساچوست، آمریکا"}, note: null}
+    died: {year: 1914, about: false, place: {en: "Milford, Pennsylvania, USA", fa: "میلفورد، پنسیلوانیا، آمریکا"}, note: null}
+    places:
+      - {en: "Harvard University (student; a degree in chemistry, 1863)", fa: "دانشگاهِ هاروارد (دانشجو؛ مدرکِ شیمی، ۱۸۶۳)"}
+      - {en: "The United States Coast and Geodetic Survey (1859 to 1891)", fa: "ادارهٔ نقشه‌برداریِ ساحلی و زمین‌سنجیِ آمریکا (۱۸۵۹ تا ۱۸۹۱)"}
+      - {en: "Johns Hopkins University (taught logic, 1879 to 1884)", fa: "دانشگاهِ جانز هاپکینز (تدریسِ منطق، ۱۸۷۹ تا ۱۸۸۴)"}
+    added:
+      en: "A working scientist and logician who described science as a loop: guess an explanation, work out what must follow from it, test that, and guess again. He held that any result may turn out wrong, and that nobody may close a question to further inquiry."
+      fa: "دانشمند و منطق‌دانی اهلِ عمل که علم را یک چرخه وصف کرد: توضیحی را حدس بزن، ببین از آن چه باید نتیجه شود، آن را بیازما، و دوباره حدس بزن. او می‌گفت هر نتیجه‌ای ممکن است نادرست از آب درآید، و هیچ‌کس حق ندارد راهِ پرسش را بر ادامهٔ پژوهش ببندد."
+    contributions:
+      - year: 1865
+        about: true
+        work: {en: "A third kind of reasoning: the informed guess (abduction)", fa: "گونهٔ سومِ استدلال: حدسِ سنجیده (ابداکشن)"}
+        text:
+          en: "Before about 1865, the Stanford Encyclopedia says, logicians sorted arguments into two kinds: deduction, where the conclusion must follow, and induction, where it probably does. About then Peirce began to hold that a third kind exists, which he called abduction or hypothesis: a conjecture that would explain something surprising. In his mature view the three are the phases of scientific method. Abduction proposes a hypothesis, deduction works out what else must be true if it holds, and induction tests those consequences by experiment. If they fail, the scientist loops back and guesses again."
+          fa: "دانشنامهٔ استنفورد می‌گوید تا حدودِ ۱۸۶۵ منطق‌دانان استدلال‌ها را دو گونه می‌دانستند: قیاس، که نتیجه در آن ناگزیر است، و استقرا، که نتیجه در آن محتمل است. در همان حدود پرس به این باور رسید که گونهٔ سومی هم هست و آن را ابداکشن یا فرضیه نامید: حدسی که چیزی شگفت‌آور را توضیح می‌دهد. در دیدگاهِ پختهٔ او این سه، مرحله‌های روشِ علمی‌اند. ابداکشن فرضیه‌ای پیش می‌نهد، قیاس نشان می‌دهد اگر فرضیه درست باشد چه چیزهای دیگری باید درست باشد، و استقرا آن پیامدها را با آزمایش می‌سنجد. اگر پیامدها درست درنیایند، دانشمند برمی‌گردد و دوباره حدس می‌زند."
+        wiki: [logic, hypothesis, scientific-method]
+        step: null
+        src: [sep-peirce]
+      - year: 1877
+        about: false
+        work: {en: "\"The Fixation of Belief\" and \"How to Make Our Ideas Clear\"", fa: "«تثبیتِ باور» و «چگونه اندیشه‌هایمان را روشن کنیم»"}
+        text:
+          en: "These are the first two of six articles, Illustrations of the Logic of Science, printed in Popular Science Monthly from November 1877 to August 1878; the encyclopedia calls them probably his best-known works. The first defends the scientific method as better than other ways of settling doubt. The second says a clear idea is one whose practical consequences we can state: what we would expect to observe if it were true. The encyclopedia calls Peirce the founder of American pragmatism."
+          fa: "این دو، نخستین مقاله‌ها از شش مقالهٔ «نمونه‌هایی از منطقِ علم»‌اند که از نوامبر ۱۸۷۷ تا اوتِ ۱۸۷۸ در ماهنامهٔ «پاپیولار ساینس» چاپ شد؛ دانشنامه آن‌ها را احتمالاً شناخته‌شده‌ترین آثارِ او می‌نامد. مقالهٔ نخست از روشِ علمی دفاع می‌کند که از راه‌های دیگرِ فرونشاندنِ شک بهتر است. مقالهٔ دوم می‌گوید اندیشهٔ روشن آن است که بتوانیم پیامدهای عملی‌اش را بگوییم: اگر درست باشد، انتظار داریم چه چیزی مشاهده کنیم. دانشنامه پرس را بنیان‌گذارِ پراگماتیسمِ آمریکایی می‌نامد."
+        wiki: [philosophy-of-science, scientific-method, epistemology]
+        step: null
+        src: [sep-peirce]
+      - year: 1890
+        about: true
+        work: {en: "Fallibilism: science is public, repeatable and corrects itself", fa: "خطاپذیری: علم همگانی و تکرارپذیر است و خودش را اصلاح می‌کند"}
+        text:
+          en: "Peirce held that knowledge has no fixed, certain starting point, and that every single result of science is provisional. For him the method is public and reproducible, and it corrects itself: wherever researchers start, if they keep to it their results will in time come together. The encyclopedia reports that he called one rule his first principle of reason: \"Do not block the way of inquiry!\" For thirty-two years he earned his living making very exact measurements for the Coast and Geodetic Survey, and the encyclopedia ties his views to that work."
+          fa: "پرس بر آن بود که دانش نقطهٔ آغازِ ثابت و قطعی ندارد و هر نتیجهٔ علم موقتی است. به نظرِ او روشِ علم همگانی و تکرارپذیر است و خودش را اصلاح می‌کند: پژوهشگران از هر جا آغاز کنند، اگر به روش پایبند بمانند، نتیجه‌هایشان با گذشتِ زمان به هم می‌رسد. دانشنامه گزارش می‌کند که او قاعده‌ای را نخستین اصلِ عقل می‌نامید: «راهِ پژوهش را نبندید!» او سی‌ودو سال با اندازه‌گیری‌های بسیار دقیق برای ادارهٔ نقشه‌برداریِ ساحلی روزگار گذراند، و دانشنامه دیدگاه‌هایش را به همین کار پیوند می‌دهد."
+        wiki: [philosophy-of-science, epistemology, replication]
+        step: null
+        src: [sep-peirce]
+    sources: [sep-peirce]
+    not_known:
+      - {en: "The year and the text in which he wrote \"Do not block the way of inquiry!\": the encyclopedia entry quotes the rule without a date in the part read, so 1890 only places his fallibilism in his working life. The same holds for 1865, which the entry gives as \"about\".", fa: "سال و متنی که در آن نوشت «راهِ پژوهش را نبندید!»: مدخلِ دانشنامه، در بخشی که خوانده شد، این قاعده را بدونِ تاریخ می‌آورد، پس ۱۸۹۰ فقط خطاپذیریِ او را در دورهٔ کاری‌اش جا می‌دهد. همین دربارهٔ ۱۸۶۵ درست است که مدخل آن را «حدود» می‌گوید."}
+      - {en: "This profile rests on one encyclopedia entry, and the last sixth of that long entry was not read. His work in mathematics, in the theory of signs and on the design of experiments is left out. None of his own papers was read.", fa: "این نمایه بر یک مدخلِ دانشنامه تکیه دارد و یک‌ششمِ پایانیِ آن مدخلِ بلند خوانده نشد. کارِ او در ریاضیات، نظریهٔ نشانه‌ها و طرحِ آزمایش کنار گذاشته شده است. هیچ‌یک از مقاله‌های خودِ او خوانده نشد."}
+    living: false
+    portrait: null
+
+  - id: max-theiler
+    name: {en: "Max Theiler", fa: "ماکس تایلر"}
+    also: []
+    year: 1937
+    born: {year: 1899, about: false, place: {en: "Pretoria, South Africa", fa: "پرتوریا، آفریقای جنوبی"}, note: null}
+    died: {year: 1972, about: false, place: {en: "New Haven, Connecticut, USA", fa: "نیوهِیوِن، کانتیکت، آمریکا"}, note: null}
+    places:
+      - {en: "Rhodes University College, Grahamstown, and the University of Cape Town Medical School, South Africa (1916 to 1918)", fa: "کالجِ دانشگاهیِ رودز در گراهامزتاون و دانشکدهٔ پزشکیِ دانشگاهِ کیپ‌تاون، آفریقای جنوبی (۱۹۱۶ تا ۱۹۱۸)"}
+      - {en: "St Thomas' Hospital and the London School of Tropical Medicine (medical degree 1922)", fa: "بیمارستانِ سنت توماس و مدرسهٔ پزشکیِ گرمسیریِ لندن (مدرکِ پزشکی ۱۹۲۲)"}
+      - {en: "Harvard Medical School, Boston (from 1922)", fa: "دانشکدهٔ پزشکیِ هاروارد، بوستون (از ۱۹۲۲)"}
+      - {en: "The Rockefeller Foundation, New York (from 1930)", fa: "بنیادِ راکفلر، نیویورک (از ۱۹۳۰)"}
+    added:
+      en: "A doctor born in South Africa who showed that yellow fever can be studied in mice, which made the research far cheaper, and who then helped make the 17D vaccine against the disease. He did this work in the United States."
+      fa: "پزشکی زادهٔ آفریقای جنوبی که نشان داد تبِ زرد را می‌توان در موش بررسی کرد، و این کار پژوهش را بسیار ارزان‌تر کرد؛ سپس در ساختنِ واکسنِ 17D برای این بیماری سهم داشت. این کارها را در آمریکا انجام داد."
+    contributions:
+      - year: 1927
+        about: true
+        work: {en: "Yellow fever is caused by a virus, and mice can carry it", fa: "عاملِ تبِ زرد ویروس است، و موش هم به آن دچار می‌شود"}
+        text:
+          en: "By 1927, his Nobel biography says, he and his colleagues at Harvard had proved that yellow fever is caused not by a bacterium but by a virus small enough to pass through a filter. He also showed that the disease could easily be given to mice. Until then the laboratory work had been done on monkeys; with mice the cost of the research fell greatly, so more of it could be done."
+          fa: "زندگی‌نامهٔ نوبلِ او می‌گوید تا ۱۹۲۷ او و همکارانش در هاروارد ثابت کرده بودند که عاملِ تبِ زرد باکتری نیست، بلکه ویروسی است چنان ریز که از صافی می‌گذرد. او همچنین نشان داد که بیماری را به‌آسانی می‌توان به موش منتقل کرد. تا آن زمان کارِ آزمایشگاهی روی میمون انجام می‌شد؛ با موش هزینهٔ پژوهش بسیار پایین آمد و می‌شد پژوهشِ بیشتری کرد."
+        wiki: [medicine, biology, research-methods]
+        step: null
+        src: [nobel-theiler-bio, nobel-theiler-facts]
+      - year: 1937
+        about: false
+        work: {en: "The 17D vaccine against yellow fever", fa: "واکسنِ 17D برای تبِ زرد"}
+        text:
+          en: "When the virus was passed from mouse to mouse, a weakened form appeared that could make monkeys immune. In 1937, the Nobel Foundation says, Theiler obtained a still weaker variant, called 17D, which came to be used as a vaccine for people. His biography says he and his colleagues at the Rockefeller Foundation developed it as a safe, standardised vaccine that was easy to produce in large amounts."
+          fa: "وقتی ویروس از موشی به موشِ دیگر منتقل شد، شکلی ضعیف‌شده پدید آمد که می‌توانست میمون را ایمن کند. بنیادِ نوبل می‌گوید تایلر در ۱۹۳۷ گونه‌ای باز هم ضعیف‌تر به دست آورد، به نامِ 17D، که واکسنِ انسانی شد. زندگی‌نامه‌اش می‌گوید او و همکارانش در بنیادِ راکفلر آن را به شکلِ واکسنی ایمن و استاندارد درآوردند که تولیدِ انبوهش آسان بود."
+        wiki: [medicine, public-health]
+        step: null
+        src: [nobel-theiler-facts, nobel-theiler-bio]
+      - year: 1951
+        about: false
+        work: {en: "The Nobel Prize in Physiology or Medicine", fa: "جایزهٔ نوبلِ فیزیولوژی یا پزشکی"}
+        text:
+          en: "He received the whole prize of 1951, \"for his discoveries concerning yellow fever and how to combat it\". In the same year he became Director of Laboratories of the Rockefeller Foundation's Division of Medicine and Public Health in New York."
+          fa: "او همهٔ جایزهٔ ۱۹۵۱ را گرفت، «برای کشف‌هایش دربارهٔ تبِ زرد و راهِ مبارزه با آن». در همان سال مدیرِ آزمایشگاه‌های بخشِ پزشکی و بهداشتِ عمومیِ بنیادِ راکفلر در نیویورک شد."
+        wiki: [medicine]
+        step: null
+        src: [nobel-theiler-facts, nobel-theiler-bio]
+    sources: [nobel-theiler-bio, nobel-theiler-facts]
+    not_known:
+      - {en: "Who else did the work: the Nobel pages say \"he and his colleagues\" and name none of them. How the vaccine was tested on people, and what harm earlier vaccines did, is not on the pages read. The year 1927 is the year by which the result was proved, not the year of one paper.", fa: "اینکه چه کسانِ دیگری در این کار بودند: صفحه‌های نوبل می‌گویند «او و همکارانش» و نامِ هیچ‌کدام را نمی‌آورند. اینکه واکسن چگونه روی انسان آزموده شد و واکسن‌های پیشین چه آسیبی زدند در صفحه‌های خوانده‌شده نیست. ۱۹۲۷ سالی است که تا آن زمان نتیجه ثابت شده بود، نه سالِ یک مقاله."}
+      - {en: "He was born and first schooled in South Africa and did all the work described here in England and the United States; the pages read say nothing of work in Africa. Both sources are pages of the Nobel Foundation.", fa: "او در آفریقای جنوبی زاده شد و آموزشِ نخستینش را آنجا دید، و همهٔ کارهایی که اینجا آمده در انگلستان و آمریکا انجام شد؛ صفحه‌های خوانده‌شده از کاری در آفریقا چیزی نمی‌گویند. هر دو منبع صفحه‌های بنیادِ نوبل‌اند."}
+    living: false
+    portrait: null
+
+  - id: aklilu-lemma
+    name: {en: "Aklilu Lemma", fa: "آکلیلو لِما"}
+    also: []
+    year: 1964
+    born: {year: 1934, about: true, place: {en: "Ethiopia", fa: "اتیوپی"}, note: {en: "The Right Livelihood page gives the date of birth as 18 September 1934, and in its text the years 1935 to 1997.", fa: "صفحهٔ «رایت لایولی‌هود» تاریخِ زادروز را ۱۸ سپتامبر ۱۹۳۴ می‌دهد و در متنش سال‌های ۱۹۳۵ تا ۱۹۹۷ را."}}
+    died: {year: 1997, about: false, place: null, note: null}
+    places:
+      - {en: "Johns Hopkins University, Baltimore, USA (doctorate in pathobiology)", fa: "دانشگاهِ جانز هاپکینز، بالتیمور، آمریکا (دکترای پاتوبیولوژی)"}
+      - {en: "The Institute of Pathobiology, Addis Ababa University, Ethiopia (founded 1966)", fa: "مؤسسهٔ پاتوبیولوژیِ دانشگاهِ آدیس‌آبابا، اتیوپی (بنیادنهاده در ۱۹۶۶)"}
+      - {en: "The United Nations system from 1976, including UNICEF's centre in Florence, Italy", fa: "نظامِ سازمانِ ملل از ۱۹۷۶، از جمله مرکزِ یونیسف در فلورانس، ایتالیا"}
+    added:
+      en: "An Ethiopian scientist who noticed that a berry women had long used as soap kills the snails that carry bilharzia, and spent years testing it as a cheap defence that villages could grow themselves. He also said plainly why the world's medical bodies were slow to take it up."
+      fa: "دانشمندی اتیوپیایی که دریافت دانه‌ای که زنان از دیرباز به جای صابون به کار می‌بردند حلزون‌های ناقلِ بیلارزیا را می‌کشد، و سال‌ها آن را آزمود تا دفاعی ارزان باشد که روستاها خودشان بتوانند بکارند. او همچنین بی‌پرده گفت چرا نهادهای پزشکیِ جهان در پذیرفتنش کند بودند."
+    contributions:
+      - year: 1964
+        about: false
+        work: {en: "Endod: the soapberry that kills the snails of bilharzia", fa: "اِندود: دانه‌ای صابونی که حلزون‌های بیلارزیا را می‌کشد"}
+        text:
+          en: "Bilharzia (schistosomiasis) is a slow, weakening disease carried by water snails; the Right Livelihood page says it afflicts more than 200 million people in 74 countries. In 1964 Lemma found that the suds of the fruit of endod (Phytolacca dodecandra), a common African plant that women had used as soap for centuries, kill those snails. The chemicals then sold to kill the snails were far too costly for the communities that needed them."
+          fa: "بیلارزیا (شیستوزومیازیس) بیماری‌ای کند و فرساینده است که حلزون‌های آبزی ناقلِ آن‌اند؛ صفحهٔ «رایت لایولی‌هود» می‌گوید بیش از ۲۰۰ میلیون نفر در ۷۴ کشور به آن دچارند. لِما در ۱۹۶۴ دریافت که کفِ میوهٔ اِندود (Phytolacca dodecandra)، گیاهی رایج در آفریقا که زنان قرن‌ها به جای صابون به کار برده بودند، آن حلزون‌ها را می‌کشد. مواد شیمیایی‌ای که آن زمان برای کشتنِ حلزون‌ها فروخته می‌شد برای مردمی که به آن نیاز داشتند بسیار گران بود."
+        wiki: [medicine, public-health, chemistry]
+        step: null
+        src: [rla-lemma]
+      - year: 1966
+        about: false
+        work: {en: "Ten years of systematic research at an institute in Addis Ababa", fa: "ده سال پژوهشِ نظام‌مند در مؤسسه‌ای در آدیس‌آبابا"}
+        text:
+          en: "To follow up the finding he set up the Institute of Pathobiology at Addis Ababa University in 1966 and led a team there for ten years; Legesse Wolde-Yohannes joined the work in 1974. Later a network for research on endod linked five African countries, and the plant was grown and used in trials to control the disease."
+          fa: "برای پیگیریِ این یافته، در ۱۹۶۶ مؤسسهٔ پاتوبیولوژی را در دانشگاهِ آدیس‌آبابا بنیاد نهاد و ده سال گروهی را در آن رهبری کرد؛ لِگِسه وُلده‌یوهانس در ۱۹۷۴ به این کار پیوست. بعدها شبکه‌ای برای پژوهش دربارهٔ اِندود پنج کشورِ آفریقایی را به هم پیوند داد، و این گیاه کاشته شد و در آزمایش‌هایی برای مهارِ بیماری به کار رفت."
+        wiki: [research-methods, public-health]
+        step: null
+        src: [rla-lemma]
+      - year: 1989
+        about: false
+        work: {en: "The Right Livelihood Award, and a plain word about bias", fa: "جایزهٔ «رایت لایولی‌هود»، و سخنی بی‌پرده دربارهٔ سوگیری"}
+        text:
+          en: "The award's citation reads: \"For discovering and campaigning relentlessly for an affordable preventative against bilharzia.\" The page says progress in getting endod to the people who needed it was extremely slow, for reasons that show biases and failings of the international medical community. It quotes Lemma: \"We have learned the hard way that the root problems of scientific research in Africa are not only the lack of facilities and funds but also the biases of individuals and organisations in industrialised countries.\""
+          fa: "جایزه «برای کشف و پیگیریِ خستگی‌ناپذیرِ راهی ارزان برای پیشگیری از بیلارزیا» داده شد. صفحه می‌گوید رساندنِ اِندود به مردمی که به آن نیاز داشتند بسیار کند پیش رفت، به دلایلی که سوگیری‌ها و کاستی‌های جامعهٔ پزشکیِ بین‌المللی را نشان می‌دهد. از لِما نقل می‌کند: «ما به تجربهٔ تلخ آموخته‌ایم که ریشهٔ مشکلاتِ پژوهشِ علمی در آفریقا فقط کمبودِ امکانات و پول نیست، بلکه سوگیری‌های افراد و سازمان‌ها در کشورهای صنعتی نیز هست.»"
+        wiki: [research-ethics, public-health, science]
+        step: null
+        src: [rla-lemma]
+    sources: [rla-lemma]
+    not_known:
+      - {en: "How well endod works against the disease in practice, how safe it is, and whether health services use it today: the page read reports the promise and the trials, not their results. What exactly the international bodies objected to is not said either, so their side is missing here.", fa: "اینکه اِندود در عمل چه اندازه بر بیماری اثر دارد، چه اندازه ایمن است، و آیا امروز خدماتِ بهداشتی آن را به کار می‌برند: صفحهٔ خوانده‌شده از نوید و آزمایش‌ها می‌گوید، نه از نتیجه‌هایشان. اینکه نهادهای بین‌المللی دقیقاً چه ایرادی داشتند هم گفته نشده، پس سخنِ آن طرف اینجا نیست."}
+      - {en: "This profile rests on one page, written by the foundation that gave him its award. The words quoted from him stand on that page with his name and \"1989 Laureate\"; where he first said them is not given. No scientific paper and no Ethiopian source was read.", fa: "این نمایه بر یک صفحه تکیه دارد، نوشتهٔ بنیادی که به او جایزه داد. سخنی که از او نقل شده در همان صفحه با نامِ او و «برندهٔ ۱۹۸۹» آمده است؛ اینکه نخستین بار کجا گفته شده داده نشده. هیچ مقالهٔ علمی و هیچ منبعِ اتیوپیایی خوانده نشد."}
+    living: false
+    portrait: null
+
+  - id: thomas-odhiambo
+    name: {en: "Thomas Risley Odhiambo", fa: "توماس ریزلی اودیامبو"}
+    also: ["Thomas R. Odhiambo"]
+    year: 1970
+    born: {year: 1931, about: false, place: null, note: null}
+    died: {year: 2003, about: false, place: null, note: null}
+    places:
+      - {en: "Maseno School, Kenya; Makerere University, Uganda", fa: "مدرسهٔ ماسِنو، کنیا؛ دانشگاهِ ماکِرِره، اوگاندا"}
+      - {en: "Cambridge University, England (PhD 1965)", fa: "دانشگاهِ کیمبریج، انگلستان (دکتری ۱۹۶۵)"}
+      - {en: "University of Nairobi, Kenya", fa: "دانشگاهِ نایروبی، کنیا"}
+      - {en: "The International Centre of Insect Physiology and Ecology (icipe), Nairobi", fa: "مرکزِ بین‌المللیِ فیزیولوژی و بوم‌شناسیِ حشرات (icipe)، نایروبی"}
+    added:
+      en: "A Kenyan insect scientist who argued that Africa's problems of food and disease need research done in Africa by African scientists, and who built the places for it: an insect research centre in Nairobi and the African Academy of Sciences."
+      fa: "حشره‌شناسی کنیایی که استدلال کرد مشکلاتِ خوراک و بیماری در آفریقا به پژوهشی نیاز دارد که در آفریقا و به دستِ دانشمندانِ آفریقایی انجام شود، و جاهایش را هم ساخت: مرکزی برای پژوهشِ حشرات در نایروبی و فرهنگستانِ علومِ آفریقا."
+    contributions:
+      - year: 1965
+        about: false
+        work: {en: "A doctorate on the desert locust", fa: "دکتری دربارهٔ ملخِ صحرایی"}
+        text:
+          en: "He took his PhD at Cambridge in 1965 on how the desert locust reproduces; icipe's history says the thesis gave fourteen papers. Back in Kenya he taught zoology at the University of Nairobi. The Scientist says he became the first professor of its new department of entomology, the study of insects."
+          fa: "در ۱۹۶۵ در کیمبریج دکتری گرفت، دربارهٔ اینکه ملخِ صحرایی چگونه تولیدِ مثل می‌کند؛ تاریخچهٔ icipe می‌گوید از این رساله چهارده مقاله درآمد. پس از بازگشت به کنیا در دانشگاهِ نایروبی جانورشناسی درس داد. نشریهٔ «ساینتیست» می‌گوید او نخستین استادِ گروهِ تازهٔ حشره‌شناسیِ آن دانشگاه شد."
+        wiki: [biology, ecology]
+        step: null
+        src: [icipe-history, scientist-odhiambo, aas-odhiambo]
+      - year: 1967
+        about: false
+        work: {en: "A review of science in Africa, and the case for a few strong centres", fa: "مروری بر علم در آفریقا، و دلیل برای چند مرکزِ نیرومند"}
+        text:
+          en: "In 1967 the journal Science asked him to review the state of science in Africa. According to icipe, he wrote that research was urgently needed to grow more food safely and to fight diseases carried by insects, and that it should serve small farmers. He also wrote that Africa's own scientific community was \"woefully small\". His answer was to put effort into a few centres of excellence with the best equipment, a permanent staff and training for young African researchers."
+          fa: "در ۱۹۶۷ نشریهٔ «ساینس» از او خواست وضعِ علم در آفریقا را مرور کند. به گفتهٔ icipe، او نوشت که برای تولیدِ ایمنِ خوراکِ بیشتر و مبارزه با بیماری‌هایی که حشرات منتقل می‌کنند فوراً به پژوهش نیاز است، و این پژوهش باید به کارِ کشاورزانِ خرده‌پا بیاید. همچنین نوشت که جامعهٔ علمیِ خودِ آفریقا «به‌طرزِ اسف‌باری کوچک» است. پاسخِ او این بود که نیرو در چند مرکزِ برتر گذاشته شود، با بهترین ابزار، کارکنانِ دائمی و آموزش برای پژوهشگرانِ جوانِ آفریقایی."
+        wiki: [science, economics, education]
+        step: null
+        src: [icipe-history]
+      - year: 1970
+        about: false
+        work: {en: "icipe, a research centre for insects in Nairobi", fa: "icipe، مرکزِ پژوهشِ حشرات در نایروبی"}
+        text:
+          en: "With the American chemist Carl Djerassi he won the support of 21 national academies of science, and icipe opened in 1970. The Scientist says it began in a garage in Nairobi with a staff of three, and that by 1987 it had about 450 staff in three countries. It studies insects that spread disease, such as mosquitoes and tsetse flies, pests of crops, and useful insects such as bees. Today, icipe says, it has more than 400 staff and is run mainly by African scientists."
+          fa: "او همراه با کارل جراسی، شیمی‌دانِ آمریکایی، پشتیبانیِ ۲۱ فرهنگستانِ ملیِ علوم را به دست آورد و icipe در ۱۹۷۰ گشوده شد. «ساینتیست» می‌گوید این مرکز در گاراژی در نایروبی با سه کارمند آغاز شد و تا ۱۹۸۷ حدودِ ۴۵۰ کارمند در سه کشور داشت. این مرکز حشراتِ ناقلِ بیماری مانندِ پشه و مگسِ تسه‌تسه، آفت‌های کشتزار، و حشراتِ سودمند مانندِ زنبورِ عسل را بررسی می‌کند. icipe می‌گوید امروز بیش از ۴۰۰ کارمند دارد و بیشتر به دستِ دانشمندانِ آفریقایی اداره می‌شود."
+        wiki: [biology, public-health, ecology]
+        step: null
+        src: [icipe-history, scientist-odhiambo]
+      - year: 1985
+        about: false
+        work: {en: "The African Academy of Sciences", fa: "فرهنگستانِ علومِ آفریقا"}
+        text:
+          en: "The Academy lists him as a Founding Fellow, elected in 1985, and says he helped to set up three academies: the Third World Academy of Sciences, the Kenya National Academy of Sciences and the African Academy of Sciences. The Scientist says he led the effort to found the African Academy and became its first president in 1985."
+          fa: "فرهنگستان او را عضوِ بنیان‌گذار می‌شمارد که در ۱۹۸۵ برگزیده شد، و می‌گوید او در برپاییِ سه فرهنگستان سهم داشت: فرهنگستانِ علومِ جهانِ سوم، فرهنگستانِ ملیِ علومِ کنیا و فرهنگستانِ علومِ آفریقا. «ساینتیست» می‌گوید او کوشش برای بنیادنهادنِ فرهنگستانِ آفریقا را رهبری کرد و در ۱۹۸۵ نخستین رئیسِ آن شد."
+        wiki: [science]
+        step: null
+        src: [aas-odhiambo, scientist-odhiambo]
+      - year: 1987
+        about: false
+        work: {en: "On how science is taught", fa: "دربارهٔ شیوهٔ آموزشِ علم"}
+        text:
+          en: "Asked in 1987 why few young Africans chose science, he gave four reasons: few African scientists to look up to, poor conditions for research, poor pay and standing, and bad teaching. On the teaching he said: \"We teach science as an academic subject without hands-on experience of how to discover.\" He added that science in Africa would last only if African scientists did it over a long time: \"It is not something to be purchased.\""
+          fa: "در ۱۹۸۷ از او پرسیدند چرا جوانانِ آفریقاییِ اندکی به علم رو می‌آورند. چهار دلیل آورد: کم‌بودنِ دانشمندانِ آفریقایی که الگو باشند، شرایطِ بدِ پژوهش، دستمزد و جایگاهِ پایین، و آموزشِ بد. دربارهٔ آموزش گفت: «ما علم را مانندِ یک درسِ دانشگاهی یاد می‌دهیم، بدونِ تجربهٔ عملیِ چگونه کشف‌کردن.» و افزود که علم در آفریقا تنها وقتی می‌ماند که دانشمندانِ آفریقایی در زمانی دراز به آن بپردازند: «علم چیزی نیست که بشود خرید.»"
+        wiki: [education, science-communication, science]
+        step: null
+        src: [scientist-odhiambo]
+    sources: [icipe-history, aas-odhiambo, scientist-odhiambo]
+    not_known:
+      - {en: "Where he was born and where he died: the three pages read do not say. His 1967 article in Science was not read; what it says is taken from icipe's account of it. What icipe's research has changed for farmers and for health, in measured terms, is not on the pages read.", fa: "اینکه کجا زاده شد و کجا درگذشت: سه صفحهٔ خوانده‌شده نمی‌گویند. مقالهٔ ۱۹۶۷ او در «ساینس» خوانده نشد؛ آنچه دربارهٔ آن آمده از روایتِ icipe است. اینکه پژوهش‌های icipe، با اندازه‌گیری، برای کشاورزان و سلامت چه چیزی را دگرگون کرده در صفحه‌های خوانده‌شده نیست."}
+      - {en: "Two of the three sources are the institutions he founded, which have reason to praise him. The Academy's page says its biography is based on historical records and names none. The obituaries in Nature and in the International Journal of Tropical Insect Science were not read.", fa: "دو منبع از سه منبع نهادهایی‌اند که خودش بنیاد نهاد و دلیل دارند او را بستایند. صفحهٔ فرهنگستان می‌گوید زندگی‌نامه‌اش بر پایهٔ اسنادِ تاریخی است و نامِ هیچ سندی را نمی‌آورد. یادنامه‌های او در «نیچر» و در «نشریهٔ بین‌المللیِ علمِ حشراتِ گرمسیری» خوانده نشد."}
+    living: false
+    portrait: null
+
+  - id: henry-odera-oruka
+    name: {en: "Henry Odera Oruka", fa: "هنری اودِرا اوروکا"}
+    also: ["H. Odera Oruka"]
+    year: 1990
+    born: {year: 1944, about: false, place: null, note: null}
+    died: {year: 1995, about: false, place: null, note: null}
+    places:
+      - {en: "Kenya", fa: "کنیا"}
+    added:
+      en: "A Kenyan philosopher who went to wise people in the villages, asked them hard questions and published their answers under their own names, as evidence that careful, critical thinking does not need writing or a university."
+      fa: "فیلسوفی کنیایی که نزدِ فرزانگانِ روستاها رفت، پرسش‌های دشوار از آنان پرسید و پاسخ‌هایشان را با نامِ خودشان منتشر کرد، به‌عنوانِ گواهی بر اینکه اندیشهٔ دقیق و نقادانه به نوشتن یا دانشگاه نیاز ندارد."
+    contributions:
+      - year: 1990
+        about: false
+        work: {en: "Sage Philosophy: Indigenous Thinkers and Modern Debate on African Philosophy", fa: "«فلسفهٔ فرزانگان: اندیشمندانِ بومی و بحثِ امروز دربارهٔ فلسفهٔ آفریقایی»"}
+        text:
+          en: "It had been claimed that philosophy can only be written, so that a people without writing has none, and that African thought is the shared, nameless belief of a whole people. Oruka set out to test this with evidence. He and his students interviewed sages in Kenyan communities on questions such as what truth is, what freedom and equality are, and what happens at death, and printed the dialogues with each sage's name. He compared his part to that of Socrates: the trained philosopher only provokes, and the ideas belong to the sage."
+          fa: "ادعا شده بود که فلسفه فقط نوشتنی است، پس مردمی که خط ندارند فلسفه ندارند، و اینکه اندیشهٔ آفریقایی باورِ مشترک و بی‌نامِ همهٔ یک قوم است. اوروکا بر آن شد که این را با شواهد بیازماید. او و شاگردانش با فرزانگانِ جامعه‌های کنیا گفت‌وگو کردند، دربارهٔ پرسش‌هایی مانندِ اینکه حقیقت چیست، آزادی و برابری چیست، و هنگامِ مرگ چه رخ می‌دهد، و گفت‌وگوها را با نامِ هر فرزانه چاپ کردند. او نقشِ خود را با نقشِ سقراط سنجید: فیلسوفِ درس‌خوانده فقط برمی‌انگیزد، و اندیشه‌ها از آنِ فرزانه است."
+        wiki: [epistemology, research-methods, anthropology, evidence]
+        step: null
+        src: [sep-african-sage]
+      - year: 1990
+        about: true
+        work: {en: "The folk sage and the philosophic sage", fa: "فرزانهٔ عامه و فرزانهٔ فیلسوف"}
+        text:
+          en: "Oruka did not count every wise elder as a philosopher. A folk sage, in his terms, tells the beliefs and myths of the community very well and stays inside them. A philosophic sage examines those beliefs with his or her own reason, and accepts or rejects them on that ground; such a person is loyal to reason before custom. Not being content with what everyone believes was one of his tests for the second kind."
+          fa: "اوروکا هر پیرِ دانایی را فیلسوف نمی‌شمرد. به تعبیرِ او، فرزانهٔ عامه باورها و اسطوره‌های جامعه را بسیار خوب بازمی‌گوید و درونِ آن‌ها می‌ماند. فرزانهٔ فیلسوف آن باورها را با عقلِ خودش می‌سنجد و بر همان پایه می‌پذیرد یا رد می‌کند؛ چنین کسی پیش از رسم به عقل وفادار است. خرسندنبودن به آنچه همه باور دارند یکی از سنجه‌های او برای گونهٔ دوم بود."
+        wiki: [critical-thinking, epistemology]
+        step: null
+        src: [sep-african-sage]
+    sources: [sep-african-sage]
+    not_known:
+      - {en: "Where he was born, where he studied and taught, and in which year the interviews began: the entry read gives his years (1944 to 1995), calls him Kenyan and dates the book, and no more. The second contribution has no date of its own; it is placed with the book.", fa: "اینکه کجا زاده شد، کجا درس خواند و درس داد، و گفت‌وگوها در چه سالی آغاز شد: مدخلِ خوانده‌شده سال‌های زندگی‌اش (۱۹۴۴ تا ۱۹۹۵) را می‌دهد، او را کنیایی می‌نامد و تاریخِ کتاب را می‌گوید، و نه بیشتر. بخشِ دوم تاریخِ جداگانه ندارد و کنارِ کتاب گذاشته شده است."}
+      - {en: "The method has critics. The entry reports Peter Bodunrin's objection: showing that some sages can think philosophically is not the same as showing a tradition of organised philosophy, and the questions of the trained interviewer shape the answers. This profile rests on one encyclopedia entry; Oruka's book was not read.", fa: "این روش منتقدانی دارد. مدخل ایرادِ پیتر بودونرین را گزارش می‌کند: نشان‌دادنِ اینکه برخی فرزانگان می‌توانند فلسفی بیندیشند همان نشان‌دادنِ سنتی از فلسفهٔ سازمان‌یافته نیست، و پرسش‌های پرسشگرِ درس‌خوانده به پاسخ‌ها شکل می‌دهد. این نمایه بر یک مدخلِ دانشنامه تکیه دارد؛ کتابِ اوروکا خوانده نشد."}
+    living: false
+    portrait: null
+
+  - id: paulin-hountondji
+    name: {en: "Paulin Hountondji", fa: "پولن هونتونجی"}
+    also: ["Paulin Jidenu Hountondji"]
+    year: 1977
+    born: {year: 1942, about: false, place: null, note: null}
+    died: {year: 2024, about: false, place: {en: "Cotonou, Benin", fa: "کوتونو، بنین"}, note: null}
+    places:
+      - {en: "École Normale Supérieure, Paris (student)", fa: "اکول نرمال سوپریور، پاریس (دانشجو)"}
+      - {en: "National University of Benin, Cotonou (professor of philosophy, from the 1970s)", fa: "دانشگاهِ ملیِ بنین، کوتونو (استادِ فلسفه، از دههٔ ۱۹۷۰)"}
+    added:
+      en: "A philosopher from Benin who asked who gets to produce knowledge. He said African researchers are too often used as collectors of facts that are turned into theory elsewhere, and that Africa needs its own places of open argument and its own science."
+      fa: "فیلسوفی از بنین که پرسید چه کسی دانش را می‌سازد. او گفت پژوهشگرانِ آفریقایی بیش از اندازه گردآورندهٔ داده‌هایی شده‌اند که جای دیگری به نظریه بدل می‌شود، و آفریقا به جاهایی از آنِ خود برای بحثِ آزاد و به علمِ خودش نیاز دارد."
+    contributions:
+      - year: 1977
+        about: true
+        work: {en: "Sur la \"philosophie africaine\": the critique of ethnophilosophy", fa: "«دربارهٔ \"فلسفهٔ آفریقایی\"»: نقدِ قوم‌فلسفه"}
+        text:
+          en: "Some writers held that African philosophy already existed, complete, in the tales, myths and customs of each people, and only had to be collected. Hountondji called this ethnophilosophy and rejected it. His reasons, as his obituary in African Studies Review gives them: a whole people cannot be the author of a philosophy, the picture hides the disagreements inside African societies, and the collector's own views slip in unseen. For him philosophy is made by named people who write, argue and answer for what they say. He did not doubt that Africa has philosophy or that its wisdoms have worth."
+          fa: "برخی نویسندگان می‌گفتند فلسفهٔ آفریقایی از پیش، کامل، در قصه‌ها، اسطوره‌ها و رسم‌های هر قوم هست و فقط باید گردآوری شود. هونتونجی این را «قوم‌فلسفه» نامید و رد کرد. دلیل‌هایش، آن‌گونه که یادنامه‌اش در «آفریکن استادیز ریویو» می‌آورد: یک قوم نمی‌تواند نویسندهٔ یک فلسفه باشد، این تصویر اختلاف‌های درونِ جامعه‌های آفریقایی را پنهان می‌کند، و دیدگاه‌های خودِ گردآورنده نادیده به درون می‌خزد. به نظرِ او فلسفه را آدم‌هایی با نام‌ونشان می‌سازند که می‌نویسند، استدلال می‌کنند و پاسخ‌گوی گفتهٔ خودند. او تردید نداشت که آفریقا فلسفه دارد یا حکمت‌هایش ارزش دارند."
+        wiki: [epistemology, anthropology, argumentation]
+        step: null
+        src: [asr-hountondji, ascl-hountondji]
+      - year: 1980
+        about: true
+        work: {en: "Endogenous knowledge, and research that looks outward", fa: "دانشِ درون‌زا، و پژوهشی که رو به بیرون دارد"}
+        text:
+          en: "From the late 1970s he studied what he called endogenous knowledge: what Africans know about people, plants, animals and the world, to be weighed against the newest science, not simply praised. He also described how research is shared out across the world. Africa, he wrote, is mostly the \"field\" where facts are gathered, to be worked into theory in the North; the North sets the questions, the methods and the money, and African researchers take part as juniors. The obituary calls this the extraversion of African research and says he raised it when almost no one yet spoke of decolonising knowledge."
+          fa: "از اواخرِ دههٔ ۱۹۷۰ چیزی را بررسی کرد که «دانشِ درون‌زا» می‌نامید: آنچه آفریقایی‌ها دربارهٔ انسان، گیاه، جانور و جهان می‌دانند، تا در برابرِ تازه‌ترین علم سنجیده شود، نه اینکه فقط ستوده شود. او همچنین وصف کرد که کارِ پژوهش در جهان چگونه تقسیم شده است. نوشت که آفریقا بیشتر «میدانی» است که داده‌ها در آن گرد می‌آید تا در شمال به نظریه بدل شود؛ شمال پرسش‌ها، روش‌ها و پول را تعیین می‌کند و پژوهشگرانِ آفریقایی در جایگاهِ زیردست شرکت می‌کنند. یادنامه این را «برون‌گراییِ» پژوهشِ آفریقا می‌نامد و می‌گوید او زمانی این را پیش کشید که هنوز تقریباً کسی از استعمارزدایی از دانش سخن نمی‌گفت."
+        wiki: [science, open-science, epistemology, economics]
+        step: null
+        src: [asr-hountondji]
+      - year: 1992
+        about: false
+        work: {en: "A critic of dictatorship who served in government", fa: "منتقدِ دیکتاتوری که در دولت خدمت کرد"}
+        text:
+          en: "He had been a well-known critic of the military government of Benin. When the country returned to democracy he served as Minister of Education and as Minister for Culture and Communications, resigned, and went back to the university in 1994."
+          fa: "او منتقدِ سرشناسِ حکومتِ نظامیِ بنین بود. وقتی کشور به دموکراسی بازگشت، وزیرِ آموزش و سپس وزیرِ فرهنگ و ارتباطات شد، کناره گرفت و در ۱۹۹۴ به دانشگاه بازگشت."
+        wiki: [democracy, authoritarianism]
+        step: null
+        src: [ascl-hountondji]
+    sources: [asr-hountondji, ascl-hountondji]
+    not_known:
+      - {en: "The year of his first book: the obituary gives 1977 (Maspero, Paris); other listings give 1976, and no copy was seen. The year 1980 only places his work on endogenous knowledge, which the obituary dates \"from the late 1970s\". The Leiden page dates the return to democracy to 1992 and does not give the years of each ministry. His place of birth is not on the pages read.", fa: "سالِ نخستین کتابش: یادنامه ۱۹۷۷ را می‌دهد (ماسپرو، پاریس)؛ فهرست‌های دیگر ۱۹۷۶ را می‌آورند، و نسخه‌ای دیده نشد. سالِ ۱۹۸۰ فقط کارِ او دربارهٔ دانشِ درون‌زا را جا می‌دهد که یادنامه آن را «از اواخرِ دههٔ ۱۹۷۰» می‌داند. صفحهٔ لیدن بازگشت به دموکراسی را ۱۹۹۲ می‌گوید و سال‌های هر وزارت را نمی‌دهد. زادگاهش در صفحه‌های خوانده‌شده نیست."}
+      - {en: "His critics are only touched on: the obituary says many saw his demand for universal standards as giving in to the West, and it answers for him. Their own texts were not read, and neither were his books. An obituary is written by an admirer.", fa: "از منتقدانش فقط اشاره‌ای آمده: یادنامه می‌گوید بسیاری پافشاریِ او بر معیارهای جهان‌شمول را کوتاه‌آمدن در برابرِ غرب می‌دیدند، و خودش به جای او پاسخ می‌دهد. متن‌های خودِ منتقدان خوانده نشد، و کتاب‌های او هم خوانده نشد. یادنامه را ستایشگر می‌نویسد."}
+    living: false
+    portrait: null
+
+  - id: tim-berners-lee
+    name: {en: "Tim Berners-Lee", fa: "تیم برنرز-لی"}
+    also: ["Sir Tim Berners-Lee"]
+    year: 1989
+    born: {year: null, about: false, place: null, note: null}
+    died: null
+    places:
+      - {en: "CERN, the European particle physics laboratory, Geneva (until 1994)", fa: "سرن، آزمایشگاهِ فیزیکِ ذراتِ اروپا، ژنو (تا ۱۹۹۴)"}
+      - {en: "Massachusetts Institute of Technology (MIT), USA", fa: "مؤسسهٔ فناوریِ ماساچوست (MIT)، آمریکا"}
+      - {en: "University of Oxford, England", fa: "دانشگاهِ آکسفورد، انگلستان"}
+    added:
+      en: "The inventor of the World Wide Web, built so that scientists far apart could share what they knew. It reached everyone because his laboratory gave the software away, and he then set up a body to keep the Web's rules common to all."
+      fa: "پدیدآورندهٔ وبِ جهان‌گستر، که ساخته شد تا دانشمندانِ دور از هم بتوانند دانسته‌هایشان را همرسانی کنند. وب از آن رو به همه رسید که آزمایشگاهش نرم‌افزار را رایگان واگذار کرد، و او سپس نهادی ساخت تا قاعده‌های وب میانِ همه مشترک بماند."
+    contributions:
+      - year: 1989
+        about: false
+        work: {en: "The World Wide Web", fa: "وبِ جهان‌گستر"}
+        text:
+          en: "His page at the World Wide Web Consortium says he invented the Web in 1989 while at CERN and wrote the first web client and server in 1990. CERN says he proposed it so that scientists and institutes working on CERN's data around the world could share information accurately and quickly. His descriptions of the three parts that make it work (the address of a page, the way a page is fetched, and the way it is written: URIs, HTTP and HTML) were refined as the Web spread."
+          fa: "صفحهٔ او در کنسرسیومِ وبِ جهان‌گستر می‌گوید او وب را در ۱۹۸۹ در سرن پدید آورد و در ۱۹۹۰ نخستین مرورگر و کارسازِ وب را نوشت. سرن می‌گوید او آن را پیشنهاد کرد تا دانشمندان و مؤسسه‌هایی که در سراسرِ جهان روی داده‌های سرن کار می‌کردند بتوانند اطلاعات را دقیق و سریع همرسانی کنند. توصیف‌های او از سه بخشی که وب را به کار می‌اندازد (نشانیِ صفحه، شیوهٔ گرفتنِ صفحه، و شیوهٔ نوشتنِ آن: URI، HTTP و HTML) با گسترشِ وب پخته‌تر شد."
+        wiki: [computer-science, open-science, science-communication]
+        step: null
+        src: [w3c-berners-lee, cern-30-years-web]
+      - year: 1993
+        about: false
+        work: {en: "CERN gives the Web's software to everyone", fa: "سرن نرم‌افزارِ وب را به همه واگذار می‌کند"}
+        text:
+          en: "On 30 April 1993 CERN put the three parts of the Web software (the basic browser, the basic server and the shared code) in the public domain: it gave up all rights to the code, and anyone could use, copy, change and pass it on. The document was signed by two of CERN's directors, Walter Hoogland and Helmut Weber, so this step was the laboratory's and not his alone. CERN calls the release the source of the Web's success. From 1994 CERN released new versions under an open-source licence instead, keeping the copyright so that nobody could turn the software into a closed product."
+          fa: "در ۳۰ آوریلِ ۱۹۹۳ سرن سه بخشِ نرم‌افزارِ وب (مرورگرِ پایه، کارسازِ پایه و کدِ مشترک) را در مالکیتِ عمومی گذاشت: از همهٔ حقوقِ کد گذشت، و هر کس می‌توانست آن را به کار ببرد، رونوشت کند، تغییر دهد و به دیگران بدهد. سند را دو مدیرِ سرن، والتر هوخلاند و هلموت وبر، امضا کردند؛ پس این گام کارِ آزمایشگاه بود، نه تنها کارِ او. سرن این واگذاری را سرچشمهٔ موفقیتِ وب می‌داند. از ۱۹۹۴ سرن نسخه‌های تازه را به جای آن با پروانهٔ متن‌باز منتشر کرد و حقِ نشر را نگه داشت تا کسی نتواند نرم‌افزار را به محصولی بسته بدل کند."
+        wiki: [open-source, open-access, law]
+        step: null
+        src: [cern-licensing-web, cern-30-years-web]
+      - year: 1994
+        about: false
+        work: {en: "The World Wide Web Consortium (W3C)", fa: "کنسرسیومِ وبِ جهان‌گستر (W3C)"}
+        text:
+          en: "In the summer of 1994 he left CERN and founded the World Wide Web Consortium at MIT. It is a body that writes the Web's shared standards, so that pages and programs made by different people work together. His page there names him its founder and emeritus director. It also says he is a director of the World Wide Web Foundation, launched in 2009, and president and co-founder of the Open Data Institute in London."
+          fa: "در تابستانِ ۱۹۹۴ از سرن رفت و کنسرسیومِ وبِ جهان‌گستر را در MIT بنیاد نهاد. این نهاد استانداردهای مشترکِ وب را می‌نویسد تا صفحه‌ها و برنامه‌هایی که آدم‌های گوناگون می‌سازند با هم کار کنند. صفحهٔ او در آنجا او را بنیان‌گذار و مدیرِ بازنشستهٔ آن می‌نامد. همان صفحه می‌گوید او از مدیرانِ بنیادِ وبِ جهان‌گستر است که در ۲۰۰۹ آغاز به کار کرد، و رئیس و از بنیان‌گذارانِ «مؤسسهٔ دادهٔ باز» در لندن."
+        wiki: [computer-science, open-data, open-source]
+        step: null
+        src: [w3c-berners-lee, cern-licensing-web]
+    sources: [w3c-berners-lee, cern-licensing-web, cern-30-years-web]
+    not_known:
+      - {en: "His own part in the decision of 1993 to give the software away: the two CERN pages name the directors who signed and do not say who argued for it. The two pages also give the sentence of the 1993 statement in slightly different words, so it is described here and not quoted.", fa: "نقشِ خودِ او در تصمیمِ ۱۹۹۳ برای واگذاریِ نرم‌افزار: دو صفحهٔ سرن مدیرانی را نام می‌برند که امضا کردند و نمی‌گویند چه کسی برایش استدلال کرد. این دو صفحه جملهٔ بیانیهٔ ۱۹۹۳ را هم با واژه‌هایی اندکی متفاوت می‌آورند؛ پس اینجا وصف شده و نقل نشده است."}
+      - {en: "A living person: only public professional facts from the pages of his own institutions (W3C and CERN) are given. What the Web has since become, good and bad, is outside this profile.", fa: "او زنده است: فقط واقعیت‌های حرفه‌ایِ همگانی از صفحه‌های نهادهای خودش (W3C و سرن) آمده است. اینکه وب از آن پس چه شده، خوب و بد، بیرون از این نمایه است."}
+    living: true
+    portrait: null
+
 # Asked for or expected, and not added, with the reason.
 not_added:
   - what: "A person for the Budapest Open Access Initiative (14 February 2002)"
@@ -2178,3 +2638,5 @@ not_added:
     why: "None used. A picture needs a verified public-domain source and a person's check."
   - what: "Hijri or Solar Hijri years beside the Gregorian ones"
     why: "A wrong conversion is worse than none; a person decides (ticket H6 of the history design)."
+  - what: "Fourth round (2026-12-17): who was added, who was looked at and left out"
+    why: "Added: Africanus Horton, Max Theiler, Aklilu Lemma, Thomas Odhiambo, Henry Odera Oruka and Paulin Hountondji for Africa south of the Sahara; Florence Nightingale, Charles Sanders Peirce and Tim Berners-Lee for the 19th to 21st centuries. Left out: Archie Cochrane (the Cochrane organisation's page gives two sentences on him and the James Lind Library one line on his 1972 book, too little for a profile); living African scientists such as those behind recent outbreak and HIV research (the rule for a living person asks for their own institution's pages, and none was fetched in the time); Cheikh Anta Diop stays out for the reason given above. Six of the nine new profiles rest on one source or on one institution's pages, and Theiler did his work outside Africa; each profile says so. The choice still follows what answers an automated fetch in English: Britannica, the University of Edinburgh, a Cambridge college and the Internet Encyclopedia of Philosophy refused or returned an error on 2026-12-17. No woman from Africa was added in this round. A historian should say who is missing (ticket P7)."

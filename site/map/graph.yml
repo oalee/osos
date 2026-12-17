@@ -202,6 +202,11 @@ records:
   - {id: D-008, scope: osos, kind: decision, audience: technical, status: accepted, title: "Localization with gettext and po4a, served at /en and /fa"}
   - {id: D-009, scope: osos, kind: decision, audience: technical, status: accepted, title: "Public hosting: static site and read-only Git record; editors stay private while testing"}
   - {id: D-010, scope: osos, kind: decision, audience: technical, status: accepted, title: "Fidus Writer chosen as first editor candidate"}
+  - {id: I-060, scope: osos, kind: idea, audience: general, status: proposed, title: "Registered Reports: a journal accepts a study before its results exist", raised_by: ai}
+  - {id: I-061, scope: osos, kind: idea, audience: general, status: proposed, title: "Every clinical trial is registered before it starts and reports its results in the registry", raised_by: ai}
+  - {id: I-062, scope: osos, kind: idea, audience: general, status: proposed, title: "Preprints: authors post the manuscript on a free public server", raised_by: ai}
+  - {id: I-063, scope: osos, kind: idea, audience: general, status: proposed, title: "Diamond open access: journals that charge neither the reader nor the writer", raised_by: ai}
+  - {id: I-064, scope: osos, kind: idea, audience: general, status: proposed, title: "Rights retention: the author keeps the right to share the accepted manuscript at once", raised_by: ai}
 links:
   - {from: taiwan-digital-democracy, type: about, to: topic/digital-democracy}
   - {from: taiwan-digital-democracy, type: about, to: topic/democracy}
@@ -813,6 +818,26 @@ links:
   - {from: osos/I-049, type: serves, to: way/w-1, by: ai}
   - {from: osos/I-025, type: serves, to: way/w-5, by: ai}
   - {from: osos/I-050, type: serves, to: goal/accessible-knowledge, by: ai}
+  - {from: osos/I-060, type: serves, to: goal/accessible-knowledge, by: ai}
+  - {from: osos/I-060, type: about, to: topic/preregistration, by: ai}
+  - {from: osos/I-060, type: about, to: topic/publication-bias, by: ai}
+  - {from: osos/I-060, type: about, to: topic/peer-review, by: ai}
+  - {from: osos/I-061, type: serves, to: goal/accessible-knowledge, by: ai}
+  - {from: osos/I-061, type: about, to: topic/preregistration, by: ai}
+  - {from: osos/I-061, type: about, to: topic/publication-bias, by: ai}
+  - {from: osos/I-061, type: about, to: topic/medicine, by: ai}
+  - {from: osos/I-062, type: serves, to: goal/accessible-knowledge, by: ai}
+  - {from: osos/I-062, type: about, to: topic/open-access, by: ai}
+  - {from: osos/I-062, type: about, to: topic/peer-review, by: ai}
+  - {from: osos/I-062, type: about, to: topic/open-science, by: ai}
+  - {from: osos/I-063, type: serves, to: goal/accessible-knowledge, by: ai}
+  - {from: osos/I-063, type: about, to: topic/open-access, by: ai}
+  - {from: osos/I-063, type: about, to: topic/article-processing-charges, by: ai}
+  - {from: osos/I-063, type: about, to: topic/economics, by: ai}
+  - {from: osos/I-064, type: serves, to: goal/accessible-knowledge, by: ai}
+  - {from: osos/I-064, type: about, to: topic/open-access, by: ai}
+  - {from: osos/I-064, type: about, to: topic/law, by: ai}
+  - {from: osos/I-064, type: about, to: topic/open-science, by: ai}
 
 goals:
   - {id: accessible-knowledge, title: "The open knowledge base of humanity", statement: "The open knowledge base of humanity, built together as open science: anyone can learn anything, in the way and at the depth that suits them; anyone can contribute, whoever they are; and together we address the problems we share, in the open.", measure: "People understand: the D-001 comprehension tasks (docs/UX.md section 6.1); not measured yet", made_by: "AI: claude-fable-5-2", review: {statement: ai_draft}, human_reviewed: false, reviewed_by: null, at: "2026-12-16", note: "Rewritten twice on 2026-12-16. First the author said the points were implementation ideas, not vision. Then the author corrected the draft: propaganda is what the first problem addresses, not the vision; the vision is open science that provides the five schools, the open knowledge base of humanity, where anyone can learn, anyone can contribute, and we collaborate to address problems. The phrases are the author's; the wording is an AI draft for the author to confirm or rewrite."}

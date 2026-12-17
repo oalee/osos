@@ -78,3 +78,8 @@ ideas:
   I-025: {infrastructures: [collaborative-problem-solving, forum]}
   D-017: {title: "Every project in the open: proposal, deliverables, costs", sentence: "No project exists without a repository, a proposal and deliverables with a measure and a due date."}
   D-022: {title: "Explain from the basics, by narrated video", sentence: "Every reading path starts with what science is."}
+  I-060: {title: "Journals say yes before the results exist", sentence: "A journal reviews the question and the method and agrees to publish before the study is run, whatever it finds.", area: science, outside_platform: true}
+  I-061: {title: "Trial results go into a public register", sentence: "Each clinical trial is listed in a public register before it starts and posts its results there, journal or no journal.", area: science, outside_platform: true}
+  I-062: {title: "Preprints anyone can read", sentence: "Authors put their manuscript on a free public server such as arXiv, so anyone can read it without paying.", area: science, outside_platform: true}
+  I-063: {title: "Journals free to read and free to publish in", sentence: "Journals paid for by universities, societies and public money, with no fee to read and no fee to publish.", area: science, outside_platform: true}
+  I-064: {title: "Authors keep the right to share their paper", sentence: "A funder or university requires authors to keep the right to post their accepted manuscript openly on the day it is published.", area: science, outside_platform: true}

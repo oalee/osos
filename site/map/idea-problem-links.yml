@@ -3,7 +3,9 @@
 # An AI cannot accept a link. The author confirms or drops one with tools/idea_links.py (accept / reject, person only).
 # Fields: idea (id, e.g. I-003), problem (id of site/problems/<id>.yml), why (one plain sentence), state, made_by.
 # Ideas not listed here answer none of the 7 problems today. That is a judgement, not a gap: most platform ideas are about
-# how OSOS itself works. No link is made for a problem that no idea honestly answers (paywalls, never-published results).
+# how OSOS itself works. No link is made for a problem that no idea honestly answers.
+# 2026-12-17: paywalls and never-published results had no idea. I-060 to I-064 were added for them (existing approaches from
+# outside OSOS, each with its limits in site/decisions.md), and linked below. They are proposals by an AI like every other line.
 links:
   - {idea: I-003, problem: taking-part-between-elections, why: "It lets many people state positions and find what they agree on, which is the missing step between one vote and a real say.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
   - {idea: I-007, problem: taking-part-between-elections, why: "It researches how to run real deliberation online, which is what taking part between elections needs.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
@@ -30,3 +32,8 @@ links:
   - {idea: I-006, problem: results-that-do-not-replicate, why: "Showing each claim's history, counter-claims and who accepts it tells a reader which results are holding up.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
   - {idea: I-025, problem: results-that-do-not-replicate, why: "A bug report against a claim or argument gives a public place to say a result did not hold.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
   - {idea: I-059, problem: results-that-do-not-replicate, why: "Data and code with every paper let others rerun the study, which is how a result is tested again.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
+  - {idea: I-060, problem: results-that-are-never-published, why: "A journal that accepts a study before its results exist cannot turn a result away for showing nothing.", state: proposed, made_by: "ai:claude-fable-5-2"}
+  - {idea: I-061, problem: results-that-are-never-published, why: "A public register holds the results of a trial that no journal published, and shows which trials stayed silent.", state: proposed, made_by: "ai:claude-fable-5-2"}
+  - {idea: I-062, problem: research-behind-paywalls, why: "A manuscript on a free public server can be read by anyone and costs its writer nothing, though it is not peer reviewed.", state: proposed, made_by: "ai:claude-fable-5-2"}
+  - {idea: I-063, problem: research-behind-paywalls, why: "A journal with no fee to read and no fee to publish removes both walls, as long as someone keeps paying for it.", state: proposed, made_by: "ai:claude-fable-5-2"}
+  - {idea: I-064, problem: research-behind-paywalls, why: "An author who keeps the right to share the accepted manuscript can make it free to read even when the journal is not.", state: proposed, made_by: "ai:claude-fable-5-2"}
