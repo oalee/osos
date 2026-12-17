@@ -2422,8 +2422,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 `osos/I-071` · audience: general · What open science means, and how digital tools can do it
 
-- **Idea:** Open science is science that is not closed: open to read, open to understand, done together and transparent in its history, changes and arguments; digital tools and open-source methods can carry it out.
-- **idea:** X
+- **Idea:** The author: "What is open science? Science that is open. It is not closed science that only a few can access or that sits behind a paywall. It can also be called open if everyone can understand it (the democratic school), if it is collaborative and done in the open, and if everything is transparent: its history, its changes, its arguments. With digital infrastructure we can tackle these things and innovate, combining open-source methods with science, such as open-sourcing a paper so it can be updated when mistakes are found." (The author, 2026-12-17, put into plain English; recorded from the author's messages by AI.)
 - **Status history:**
   - 2026-12-17 raised by AI, not checked by a person
 
