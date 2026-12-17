@@ -2415,6 +2415,18 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Status history:**
   - 2026-12-17 raised by AI, not checked by a person
 
+(i-071)=
+### I-071 · Idea · proposed (2026-12-17)
+
+**What open science means, and how digital tools can do it**
+
+`osos/I-071` · audience: general · What open science means, and how digital tools can do it
+
+- **Idea:** Open science is science that is not closed: open to read, open to understand, done together and transparent in its history, changes and arguments; digital tools and open-source methods can carry it out.
+- **idea:** X
+- **Status history:**
+  - 2026-12-17 raised by AI, not checked by a person
+
 (project-osos-engineering)=
 ## OSOS engineering
 
