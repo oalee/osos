@@ -2397,6 +2397,18 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Status history:**
   - 2026-12-17 raised by AI, not checked by a person
 
+(i-069)=
+### I-069 · Idea · proposed (2026-12-17)
+
+**A fork and a change request that asks for your claims**
+
+`osos/I-069` · audience: general · A fork and a change request that asks for your claims
+
+- **Idea:** Anyone can make their own copy of a paper with an easy flow, change it, and submit a request. The request asks for the claims the change makes, like a pull request whose description is a set of claims, and it should be easy to do.
+- **idea:** The author: "Make a fork easy with good UX: you change, then submit a request, and it asks for your claims, basically a pull request where the description is your claims, and it is easy to do." (The author, 2026-12-17, put into plain English; recorded from the author's messages by AI.)
+- **Status history:**
+  - 2026-12-17 raised by AI, not checked by a person
+
 (project-osos-engineering)=
 ## OSOS engineering
 

@@ -211,6 +211,7 @@ records:
   - {id: I-066, scope: osos, kind: idea, audience: general, status: proposed, title: "An idea outlives the person who brought it"}
   - {id: I-067, scope: osos, kind: idea, audience: general, status: proposed, title: "Each paper is a workspace: text, issues, questions, ideas, results, experiments, discussions"}
   - {id: I-068, scope: osos, kind: idea, audience: general, status: proposed, title: "Read first, edit on click: a paper's publication view, its wiki page and its project"}
+  - {id: I-069, scope: osos, kind: idea, audience: general, status: proposed, title: "A fork and a change request that asks for your claims"}
 links:
   - {from: taiwan-digital-democracy, type: about, to: topic/digital-democracy}
   - {from: taiwan-digital-democracy, type: about, to: topic/democracy}
@@ -846,6 +847,7 @@ links:
   - {from: osos/I-066, type: serves, to: goal/accessible-knowledge, by: ai}
   - {from: osos/I-067, type: serves, to: goal/accessible-knowledge, by: ai}
   - {from: osos/I-068, type: serves, to: goal/accessible-knowledge, by: ai}
+  - {from: osos/I-069, type: serves, to: goal/accessible-knowledge, by: ai}
 
 goals:
   - {id: accessible-knowledge, title: "Science that everyone can learn, check and carry further", statement: "Science that everyone can learn, check and carry further: anyone can learn anything, in the way and at the depth that suits them; anyone can check an idea against its evidence and carry it further, whoever they are and whenever they come; and together we work on the problems we share, in the open.", measure: "People understand: the D-001 comprehension tasks (docs/UX.md section 6.1); not measured yet", made_by: "AI: claude-fable-5-2", review: {statement: ai_draft}, human_reviewed: false, reviewed_by: null, at: "2026-12-17", note: "Rewritten on 2026-12-17: the author approved the new vision (learn, check, carry further; an idea outlives the person who brought it) and asked to keep the best of the old one; the wording is an AI draft for the author to confirm. Before that, rewritten twice on 2026-12-16. First the author said the points were implementation ideas, not vision. Then the author corrected the draft: propaganda is what the first problem addresses, not the vision; the vision is open science that provides the five schools, the open knowledge base of humanity, where anyone can learn, anyone can contribute, and we collaborate to address problems. The phrases are the author's; the wording is an AI draft for the author to confirm or rewrite."}
