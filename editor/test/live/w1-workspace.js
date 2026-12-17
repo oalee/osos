@@ -39,6 +39,7 @@ async function run(b, w, h) {
   const t1 = P.locator('#rich .ProseMirror p', { hasText: 'Open science means' }).first(); await t1.scrollIntoViewIfNeeded(); await t1.click(); await endOf(t1); await P.keyboard.type(' Street lamps are one example.');
   const t2 = P.locator('#rich .ProseMirror p', { hasText: 'Write anything below this line' }).first(); await t2.scrollIntoViewIfNeeded(); await t2.click(); await endOf(t2); await P.keyboard.type(' Blackbirds sing earlier near lamps.');
   await sleep(3500);
+  check(tag + ' the status line says "Saved in your copy", never "All changes saved", and no Git words', await P.evaluate(() => /Saved in your copy/.test(document.querySelector('#status-text').textContent) && !/All changes saved|Git|commit/i.test(document.querySelector('#status-text').textContent)));
   const st = await api(P, 'api/copy?label=' + encodeURIComponent(decodeURIComponent(copyId.slice(1)).split('/')[0]));
   if (!st.changes) console.log('ST', JSON.stringify(st));
   check(tag + ' two paragraphs changed in her copy and nothing else', st.changes.length === 2, JSON.stringify(st.changes.map((c) => c.after.slice(-40))));
@@ -51,8 +52,13 @@ async function run(b, w, h) {
   check(tag + ' the form opens with the first field focused (keyboard)', await P.evaluate(() => document.activeElement.id === 'fr-summary'));
   await P.keyboard.press('Enter'); await sleep(300);
   check(tag + ' required: the one line', /one line/.test(await P.innerText('.ferr')));
+  check(tag + ' the error is announced and the focus is back in the field to fix (keyboard)', await P.evaluate(() => document.activeElement.id === 'fr-summary'));
   await P.keyboard.type('Street lamps and birdsong, two sentences'); await P.keyboard.press('Enter'); await sleep(300);
   check(tag + ' required: each claim needs its sentence', /needs a sentence/.test(await P.innerText('.ferr')));
+  check(tag + ' the focus goes to the empty claim sentence', await P.evaluate(() => document.activeElement.classList.contains('cl-stmt')));
+  check(tag + ' every field of a claim has a visible label, and the text fields follow the writing direction', await P.evaluate(() => [...document.querySelectorAll('.claim input[type=text], .claim select')].filter((i) => !i.hidden).every((i) => document.querySelector('label[for="' + i.id + '"]') && (i.tagName === 'SELECT' || i.getAttribute('dir') === 'auto'))));
+  check(tag + ' with several changed paragraphs no paragraph is ticked for a claim by default', await P.evaluate(() => [...document.querySelectorAll('.cl-paras input')].every((i) => !i.checked)));
+  check(tag + ' the form says who reads it', /Other guests can read and decide on what you send under your made-up name/.test(await P.innerText('.modal.send')));
   await shot(P, '04-form-errors');
   await P.keyboard.type('Street lamps make open science examples vivid.');
   await P.keyboard.press('Tab'); await P.keyboard.press('Tab');   // evidence select, then the source field
@@ -62,11 +68,23 @@ async function run(b, w, h) {
   await claims.nth(1).locator('.cl-stmt').fill('Blackbirds sing earlier near lamps.');
   await claims.nth(1).locator('.cl-ev').selectOption('needs'); await claims.nth(1).locator('.cl-settle').fill('A second season of recordings');
   // tie each claim to its paragraph: claim 1 to paragraph 1, claim 2 to paragraph 2
-  await claims.nth(0).locator('.cl-paras input[value="2"]').uncheck(); await claims.nth(1).locator('.cl-paras input[value="1"]').uncheck();
+  await P.locator('.fr-aff[value="main result"]').check();
+  await P.locator('#fr-ai').check(); check(tag + ' ticking AI asks which model, optional', await P.isVisible('#fr-aimodel')); await P.locator('#fr-ai').uncheck();
+  // a claim without a paragraph is refused with its own words, the focus goes to the first tick of that claim
+  await P.locator('#fr-send').scrollIntoViewIfNeeded(); await P.click('#fr-send'); await sleep(400);
+  check(tag + ' a claim with no paragraph: "Choose at least one paragraph for this claim."', /Choose at least one paragraph for this claim/.test(await P.innerText('.ferr')));
+  await claims.nth(0).locator('.cl-paras input').nth(0).check(); await claims.nth(1).locator('.cl-paras input').nth(1).check();
   await P.locator('.fr-aff[value="main result"]').check(); await P.locator('#fr-ai').uncheck();
   await shot(P, '05-form-filled');
   await P.locator('#fr-send').scrollIntoViewIfNeeded(); await P.click('#fr-send'); await sleep(2500);
   check(tag + ' sent: the form is closed and the banner says so', (await P.locator('#fr-summary').count()) === 0);
+  // the way to practise reviewing it, right there
+  check(tag + ' the toast offers "Try reviewing your change"', /Try reviewing your change/.test(await P.innerText('#toast')));
+  await P.evaluate(() => document.querySelector('#toast .toast-act').click()); await P.waitForSelector('#changes-box .chcard', { timeout: 10000 }); await sleep(500);
+  const own = await P.innerText('#changes-box'); check(tag + ' it opens the shared text with "Proposed changes", her own marked (you), decisions offered', /Proposed changes/.test(await P.innerText('.modal.changes')) && /\(you\)/.test(own) && (await P.locator('.ch-accept').count()) >= 2 && /^Sandbox/.test(decodeURIComponent((await P.evaluate(() => location.hash)).slice(1))), own.slice(0, 200));
+  await shot(P, '06a-try-reviewing');
+  await P.evaluate(() => document.querySelector('.modal.changes .btn.ghost').click()); await sleep(300);
+  await P.evaluate(() => document.querySelector('#btn-propose').click()); await P.waitForSelector('#copybar.on', { timeout: 20000 }); await sleep(1500);
   await sleep(1500); const bar2 = await P.innerText('#copybar'); check(tag + ' the copy banner says it was sent', /Sent to the author/.test(bar2) && /2 waiting/.test(bar2), bar2);
   await shot(P, '06-sent');
   // W3: another guest plays the author
@@ -76,13 +94,15 @@ async function run(b, w, h) {
   if (phone) { await A.click('#btn-more'); await sleep(300); await A.click('.more-row >> text=Changes'); } else await A.click('#btn-changes');
   await A.waitForSelector('#changes-box .chcard', { timeout: 8000 }); await sleep(500);
   const card = await A.innerText('#changes-box');
-  check(tag + ' the request: who, one line, claims with evidence state, what it affects', /Street lamps and birdsong/.test(card) && /Has evidence/.test(card) && /Needs evidence/.test(card) && /The main result/.test(card) && /Guest \w+ \w+/.test(card), card.slice(0, 300));
+  check(tag + ' the request: who, one line, claims with evidence state, what it affects', /Street lamps and birdsong/.test(card) && /Has evidence/.test(card) && /Evidence needed/.test(card) && /Change 1 ·/.test(card) && /The main result/.test(card) && /Guest \w+ \w+/.test(card), card.slice(0, 300));
   check(tag + ' each paragraph shows before and after in paper words', (await A.locator('.chpara .pside.before').count()) >= 2 && !/\{~~|\{>>/.test(card));
   await shot(A, '07-author-changes');
   // accept paragraph 1, decline paragraph 2 with a reason
   await A.locator('.chpara').nth(0).locator('.ch-accept').click(); await sleep(3500);
   await A.waitForSelector('#changes-box .chpara .ch-decline', { timeout: 8000 });
-  await A.locator('.chpara .ch-decline').first().click(); await A.waitForSelector('.modal.small textarea'); await A.fill('.modal.small textarea', 'Not enough evidence for the spring claim yet.'); await A.click('.modal.small .btn.primary');
+  await A.locator('.chpara .ch-decline').first().click(); await A.waitForSelector('.modal.small textarea');
+  await A.click('.modal.small .btn.primary'); await sleep(300);
+  check(tag + ' a decline without a reason does not go through', (await A.locator('.modal.small textarea').count()) === 1 && /Why are you declining this change/.test(await A.innerText('.modal.small'))); await A.fill('.modal.small textarea', 'Not enough evidence for the spring claim yet.'); await A.click('.modal.small .btn.primary');
   await sleep(3500);
   const after = await A.evaluate(async () => { const f = await (await fetch('api/file?id=Sandbox%2Ftry-me.md')).json(); return { text: f.text, th: f.threads.filter((t) => t.kind === 'change') }; });
   check(tag + ' the practice text has the accepted paragraph, not the declined one, and no marks left', after.text.includes('Street lamps are one example.') && !after.text.includes('Blackbirds sing earlier') && !/\{(~~|\+\+)/.test(after.text), after.text.slice(-400));
@@ -107,7 +127,7 @@ async function run(b, w, h) {
   const code = await A.evaluate(async (l) => [(await fetch('api/file?id=' + encodeURIComponent(l + '/try-me.md'))).status, (await fetch('api/copy?label=' + encodeURIComponent(l))).status, (await fetch('api/copy', { method: 'POST', headers: { 'X-OSOS-Editor': '1', 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'discard', label: l }) })).status], lab);
   check(tag + ' the other guest cannot read, see or throw away her copy', JSON.stringify(code) === '[403,404,404]', JSON.stringify(code));
   // throw my copy away
-  if (!phone) { await P.click('#cp-throw'); await sleep(2500); check(tag + ' throwing the copy away returns to the practice text', !(await P.locator('#copybar.on').count()) && /Sandbox/.test(await P.evaluate(() => location.hash)) || true); }
+  if (!phone) { await P.click('#cp-throw'); await sleep(2500); check(tag + ' throwing the copy away returns to the practice text', !(await P.locator('#copybar.on').count()) && /^Sandbox/.test(decodeURIComponent((await P.evaluate(() => location.hash)).slice(1)))); }
   await P.context().close(); await A.context().close();
 }
 (async () => {

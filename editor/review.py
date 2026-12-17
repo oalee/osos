@@ -79,8 +79,10 @@ class Threads:
     any other root in review_dir/threads/<root>/<doc>/<id>.yml (its own small Git history). Old files <doc>.threads.jsonl are read as they were and
     moved to YAML the first time that document is written (a new commit; the old history stays)."""
 
-    def __init__(self, review_dir, private=(), projects=None):
+    def __init__(self, review_dir, private=(), projects=None, disposable=None):
         self.rd = Path(review_dir)
+        self.practice = self.rd / "practice-threads"   # the practice room and its copies: no Git history, deleted with the room
+        self.disposable = disposable or (lambda label: False)
         self.base = self.rd / "threads"
         self.private = set(private)
         self.projects = dict(projects or {})
@@ -92,6 +94,8 @@ class Threads:
     def place(self, fid):
         """(git dir or None, work folder, folder of this document's thread files, label)"""
         label, _, doc = fid.partition("/")
+        if self.disposable(label):
+            return None, self.practice, self.practice / label / doc, label
         gd = shadow_dir(self.rd, label)
         if label in self.private and gd.is_dir():
             wt = self.rd / (slug_of(label) + ".review")
@@ -124,6 +128,8 @@ class Threads:
         env = {"GIT_AUTHOR_NAME": who, "GIT_COMMITTER_NAME": "OSOS editor", "GIT_AUTHOR_EMAIL": "editor@osos.local", "GIT_COMMITTER_EMAIL": "editor@osos.local"}
         if trailers:
             msg += "\n\n" + "\n".join(trailers)
+        if gd is None and wt == self.practice:
+            return   # disposable: the files are the record until the daily reset deletes them
         if gd is None:
             subprocess.run(["git", "-C", str(wt), "add", "-A"], capture_output=True)
             subprocess.run(["git", "-C", str(wt), "-c", "commit.gpgsign=false", "commit", "-q", "-m", msg], capture_output=True, env={**os.environ, **env})
@@ -181,6 +187,8 @@ class Threads:
                     seen.add(label + "/" + str(f.parent.relative_to(root)))
         for f in sorted(self.base.rglob("*.yml")):
             if ".git" not in f.parts: seen.add(str(f.parent.relative_to(self.base)))
+        for f in sorted(self.practice.rglob("*.yml")):
+            seen.add(str(f.parent.relative_to(self.practice)))
         for f in sorted(self.base.rglob("*.threads.jsonl")):
             seen.add(str(f.relative_to(self.base))[: -len(".threads.jsonl")])
         for fid in sorted(seen):

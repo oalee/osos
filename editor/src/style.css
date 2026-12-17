@@ -485,4 +485,7 @@ label.about { display: flex; align-items: center; gap: 6px; } label.about select
 .modal.changes .chpara { border-top: 1px solid var(--line); padding: 8px 0; } .modal.changes .both { background: var(--accent-soft); border-radius: 8px; padding: 6px 10px; margin: 4px 0; }
 .modal.changes .evchip { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; border: 1px solid var(--line); } .evchip.needs, .evchip.no { color: #b3261e; } .evchip.has, .evchip.ok { color: #1b6e3a; }
 .modal.changes .chclaims { padding-left: 1.1em; } .modal.changes .chstate { font-weight: 600; margin-top: 4px; } .modal.changes .aitag { font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; }
+.modal.send [hidden] { display: none !important; }
+.chlabel { font-size: 12px; font-weight: 600; margin: 4px 0; color: var(--muted); } .aitag { font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; white-space: nowrap; }
+.evchip { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; border: 1px solid var(--line); } .card .chclaims { padding-left: 1em; margin: 4px 0; font-size: 13px; } .linknote { margin: 4px 0; } .modal.send .airow { margin: 4px 0 6px; }
 @media (max-width: 699px) { .modal.send, .modal.changes { width: 100vw; max-height: 94vh; border-radius: 12px; padding: 14px 14px; } }

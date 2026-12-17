@@ -32,7 +32,7 @@ const endOf = (loc) => loc.evaluate((el) => { const r = document.createRange(); 
     await p.selectOption('#root-pick', { label: 'Open' }).catch(() => {}); await sleep(300);
     await p.locator('#file-list .file').first().evaluate((x) => x.click()); await sleep(2500);
     check(tag + ' 1: with the save refused (429) the document stays open', (await p.innerText('#title-name')) === title, await p.innerText('#title-name'));
-    check(tag + ' 1: the person is told, and may leave without saving', /not saved yet/.test((await p.evaluate(() => window.__toasts)).join(' ')) && (await p.locator('.toast-act').count()) >= 0);
+    check(tag + ' 1: the person is told, and is offered "Discard unsaved edits" (the action must exist)', /not saved yet/.test((await p.evaluate(() => window.__toasts)).join(' ')) && /Keep editing/.test((await p.evaluate(() => window.__toasts)).join(' ')) && (await p.locator('.toast-act').count()) === 1 && /Discard unsaved edits/.test(await p.innerText('.toast-act')));
     check(tag + ' 1: the typed words are still in the editor', (await p.innerText('#rich')).includes('EDITA' + tag));
     await throttle(p, false); await sleep(7500);   // the retry now saves A, to A
     const a = await get(p, 'api/file?id=Scratch%2Fnote.md'), o = await get(p, 'api/file?id=Open%2Fopen.md');
@@ -43,11 +43,21 @@ const endOf = (loc) => loc.evaluate((el) => { const r = document.createRange(); 
     await throttle(p, true);
     await para.click(); await endOf(para); await p.keyboard.type(' DROPPED' + tag); await sleep(3200);
     await p.locator('#file-list .file').first().evaluate((x) => x.click()); await sleep(800);
-    await p.evaluate(() => document.querySelector('.toast-act') && document.querySelector('.toast-act').click()); await sleep(2500);
-    check(tag + ' 1: "Leave without saving" opens B', (await p.innerText('#title-name')) !== title);
-    await throttle(p, false); await sleep(1500);
+    check(tag + ' 1: the discard action exists', (await p.locator('.toast-act').count()) === 1 && /Discard unsaved edits/.test(await p.innerText('.toast-act')));
+    await throttle(p, false);   // the connection comes back just before the person presses the action
+    await p.evaluate(() => document.querySelector('.toast-act').click()); await sleep(2500);
+    check(tag + ' 1: "Discard unsaved edits" opens the other document', (await p.innerText('#title-name')) !== title);
+    await sleep(8000);   // every retry timer has had its chance
     const a2 = await get(p, 'api/file?id=Scratch%2Fnote.md'), o2 = await get(p, 'api/file?id=Open%2Fopen.md');
-    check(tag + ' 1: discarded words were never saved anywhere', !a2.text.includes('DROPPED') && !o2.text.includes('DROPPED'));
+    check(tag + ' 1: discarded words were never saved anywhere (also not when the connection came back first)', !a2.text.includes('DROPPED') && !o2.text.includes('DROPPED'));
+    // a click on the document that is already open is guarded the same way
+    await throttle(p, true);
+    const op = p.locator('#rich .ProseMirror p', { hasText: 'Public text' }).first(); await op.click(); await endOf(op); await p.keyboard.type(' SAMEFILE' + tag); await sleep(3200);
+    await p.evaluate(() => { window.__toasts = []; });
+    await p.locator('#file-list .file.on').first().evaluate((x) => x.click()); await sleep(1200);
+    check(tag + ' 1: clicking the open document does not reload it from disk over unsaved words', (await p.innerText('#rich')).includes('SAMEFILE' + tag) && /not saved yet/.test((await p.evaluate(() => window.__toasts)).join(' ')));
+    await throttle(p, false); await sleep(7500);
+    check(tag + ' 1: and they are saved once the connection is back', (await get(p, 'api/file?id=Open%2Fopen.md')).text.includes('SAMEFILE' + tag));
     await p.context().close();
     // ---- 2
     p = await open(b, w, h);
@@ -70,6 +80,25 @@ const endOf = (loc) => loc.evaluate((el) => { const r = document.createRange(); 
     const t2 = (await p.evaluate(() => window.__toasts)).join(' | ');
     check(tag + ' 2: once the save goes through it is confirmed', /gone for everyone/.test(t2), t2);
     check(tag + ' 2: the server document no longer holds the mark', !(await hasMark()));
+    await p.context().close();
+    // ---- 3 (REVIEW-W1 14): the save went through, the read-back fails, the person opens another document: it is still confirmed, by the original document
+    p = await open(b, w, h);
+    const t3 = p.locator('#rich .ProseMirror p', { hasText: 'Second paragraph' }).first(); await t3.click({ clickCount: 3 }); await sleep(400);
+    await p.waitForSelector('#chip.on', { state: 'attached', timeout: 5000 }); await p.evaluate(() => document.querySelector('#chip').click());
+    await p.waitForFunction(() => document.activeElement.classList.contains('draft-in')); await p.keyboard.type('Withdraw me too ' + tag); await p.keyboard.press('Enter'); await sleep(3000);
+    if (w < 500) await p.evaluate(() => document.querySelector('#btn-sheet').click()); await sleep(500);
+    await p.route(/api\/file\?id=Scratch/, (r) => r.abort());
+    await p.evaluate(() => { window.__toasts = []; });
+    await p.locator('.card button.withdraw').first().evaluate((x) => x.click()); await sleep(300); await p.locator('.card button.withdraw-yes').first().evaluate((x) => x.click());
+    await sleep(3500);
+    const t3a = (await p.evaluate(() => window.__toasts)).join(' | ');
+    check(tag + ' 3: saved but not yet confirmed: "Removal saved. Checking that the comment is gone."', /Removal saved\. Checking that the comment is gone/.test(t3a) && !/gone for everyone/.test(t3a), t3a);
+    await p.evaluate(() => { document.body.classList.remove('nofiles'); }); await p.selectOption('#root-pick', { label: 'Open' }).catch(() => {}); await sleep(300); await p.locator('#file-list .file').first().evaluate((x) => x.click()); await sleep(2500);
+    check(tag + ' 3: another document can be opened (the removal is saved)', (await p.innerText('#title-name')) !== title);
+    await p.unroute(/api\/file\?id=Scratch/); await p.evaluate(() => { window.__toasts = []; });
+    await p.waitForFunction(() => window.__toasts.some((t) => /gone for everyone/.test(t)), null, { timeout: 20000 }).catch(() => {});
+    check(tag + ' 3: it is confirmed by the original document, away from it', /gone for everyone/.test((await p.evaluate(() => window.__toasts)).join(' | ')) && (await p.innerText('#title-name')) !== title);
+    check(tag + ' 3: the document that is open now was not edited', !(await get(p, 'api/file?id=Open%2Fopen.md')).text.includes('Withdraw'));
     await p.context().close();
   }
   console.log(fail ? 'FAILED ' + fail : 'ALL PASSED'); await b.close(); process.exit(fail ? 1 : 0);

@@ -190,7 +190,10 @@ class Store:
         self.review_dir.mkdir(parents=True, exist_ok=True)
         os.chmod(self.review_dir, 0o700)
         self.cfg = cfg
-        self.threads = review.Threads(self.review_dir, cfg.get("private_roots", []), cfg.get("projects", {}))
+        self.copies = {}
+        self.sandbox = sandbox.cfg_of(cfg)
+        self.threads = review.Threads(self.review_dir, cfg.get("private_roots", []), cfg.get("projects", {}),
+                                      disposable=lambda l: bool(self.sandbox and (l == self.sandbox["root"] or l in self.copies)))   # the practice room keeps its threads in a disposable store
         self.publish_roots = set(cfg.get("publish_roots", []))   # G5: papers whose author may publish a named version to the public repository
         self.osos_root = Path(cfg.get("osos_root") or HERE.parent)
         self.pending = {}    # (fid, uid) -> {first,last,name,comments,replies,suggestions}
@@ -213,15 +216,14 @@ class Store:
         self.seen_file = self.review_dir / "seen.json"
         self.seen_t = {}
         self.lock = SAVE_LOCK
-        self.sandbox = sandbox.cfg_of(cfg)   # "Try it as a guest": one practice root, outside every repository of the papers (sandbox.py)
-        if self.sandbox:
+        self.undo = {}       # token -> a decision of a proposed change that can still be undone while the text is as it was left
+        if self.sandbox:   # "Try it as a guest": one practice root, outside every repository of the papers (sandbox.py)
             sl = self.sandbox["root"]
             if sl not in self.roots or sl in self.private or sl in self.blind:
                 sys.exit("sandbox root must be a root that is neither private nor blind")
             if not (self.roots[sl] / sandbox.START).exists():
                 sandbox.seed(self.roots[sl])
         self.proposals = proposals.cfg_of(cfg, self.sandbox, self.review_dir)   # W1 to W4: "Propose a change", practice room only (proposals.py)
-        self.copies = {}
         if self.proposals:
             self.copies = proposals.load(self.review_dir)
             for label, c in self.copies.items():
@@ -817,18 +819,40 @@ class Store:
             pass
         return Path(fid).stem
 
-    def flush(self, fid=None, uid=None, named=None):
+    def reconcile(self):
+        """Forget copies that were removed behind this process's back (expiry, the daily reset in another process): their roots, caches and pending work."""
+        if not self.proposals:
+            return
+        reg = proposals.load(self.review_dir)
+        gone = [l for l, c in self.copies.items() if l not in reg or not Path(c["dir"]).is_dir()]
+        with self.lock:
+            for l in gone:
+                self.copies.pop(l, None); self.roots.pop(l, None); self.top_cache.pop(l, None)
+            for k in [k for k in self.pending if k[0].partition("/")[0] in gone or (k[0].partition("/")[0] not in self.roots)]:
+                self.pending.pop(k, None)
+        for l, c in reg.items():   # a copy made by another process
+            if l not in self.copies and Path(c["dir"]).is_dir():
+                self.copies[l] = c; self.roots[l] = Path(c["dir"]).resolve()
+
+    def flush(self, fid=None, uid=None, named=None, label=None):
         """Commit pending work. Per person: when she pauses (2 min), leaves, or after 10 min of steady typing; named versions and
-        thread actions at once. Others with unsaved-to-Git work on the same file become Co-authored-by."""
+        thread actions at once. Others with unsaved-to-Git work on the same file become Co-authored-by. `label` limits it to one root.
+        A document that no longer exists (an expired practice copy) never stops the others from being saved."""
         commit = None
         with self.lock:
-            keys = [k for k in self.pending if (fid is None or k[0] == fid) and (uid is None or k[1] == uid)]
+            keys = [k for k in self.pending if (fid is None or k[0] == fid) and (uid is None or k[1] == uid) and (label is None or k[0].partition("/")[0] == label)]
             byfile = {}
             for k in keys:
                 byfile.setdefault(k[0], []).append(k)
             for f, ks in byfile.items():
-                with SAVE_LOCK:
-                    commit = self.commit_file(f, ks, named) or commit
+                try:
+                    with SAVE_LOCK:
+                        commit = self.commit_file(f, ks, named) or commit
+                except Api as e:
+                    if fid is not None and f == fid:
+                        raise
+                    for k in ks: self.pending.pop(k, None)
+                    sys.stderr.write(f"flush: {f} skipped ({e.msg})\n")
         return commit
 
     def commit_file(self, fid, keys, named):
@@ -855,6 +879,7 @@ class Store:
             extra = []
         extra += trailers(v[2], change, main.get("thread"))
         extra += self.credit_lines({"names": main.get("suggested_by") or [], "ids": main.get("change_request") or []})   # W4: the person whose paragraph this is
+        if main.get("ai"): extra.append("AI-help: yes" + (f" ({main['ai']})" if isinstance(main["ai"], str) else ""))   # text an AI wrote, kept apart from who decided
         extra += [f"Co-authored-by: {n} <{slugify(n)}@editor.osos.local>" for n in sorted(set(others))]
         msg += "\n\n" + "\n".join(extra)
         slug = slugify(main["name"])
@@ -1117,18 +1142,17 @@ class Store:
             m = meta[c]
             subj = self.hide_names(label, m.get("summary", ""))
             author = self.hide_author(label, m.get("author", ""))
-            proposer = None
+            proposer = None; ai_paragraph = False
             if c in credit:   # W4: the paragraph that an accepted suggestion of a change request brought in names the proposer, not the person who pressed Accept
                 th = th_all if th_all is not None else self.threads.load(fid)
                 th_all = th
-                pl = self.plain(" ".join(t for _, t in b))
-                for i in credit[c]:
-                    t = th.get(i)
-                    if t and t.get("change") and t.get("status") == "accepted" and self.plain(t.get("new") or "") and self.plain(t["new"]) in pl:
-                        proposer = t["author"]
+                pl = " ".join(self.plain(" ".join(t for _, t in b)).split())
+                cands = [th[i] for i in credit[c] if i in th and th[i].get("change") and th[i].get("status") == "accepted" and th[i].get("landed") and th[i]["landed"] == pl]
+                if cands and len({t["author"] for t in cands}) == 1:   # exactly this paragraph as accepted; two proposers of the same words: nobody is named
+                    proposer = cands[0]["author"]; ai_paragraph = any(t.get("ai") for t in cands)
             if proposer and not self.is_blind(label):
                 author = proposer
-            out.append({"proposed": bool(proposer), "n": n, "text": txt[:110], "plain": self.plain(" ".join(t for _, t in b)), "heading": bool(re.match(r"\s*#{1,6}\s", b[0][1])), "author": author,
+            out.append({"proposed": bool(proposer), "ai": ai_paragraph, "n": n, "text": txt[:110], "plain": self.plain(" ".join(t for _, t in b)), "heading": bool(re.match(r"\s*#{1,6}\s", b[0][1])), "author": author,
                         "role": "author" if author in pens else None, "date": datetime.datetime.fromtimestamp(m.get("time", 0), datetime.timezone.utc).date().isoformat(),
                         "hash": c, "short": c[:7], "how": subj})
         out = [o for o in out if o["plain"]]
@@ -1199,7 +1223,9 @@ class Store:
             t["uid"] = self.handle(t.get("uid"))
             if t["kind"] == "change":   # the way to the copy stays on the server
                 for k in ("copy", "branch", "base", "head"): t.pop(k, None)
+                t["submissions"] = [{k: v for k, v in s.items() if k != "head"} for s in t.get("submissions") or []]
             t["type"] = t.get("type") or ("suggestion" if t["kind"] == "suggestion" else "comment")
+            t.pop("mark", None)   # the exact submitted mark stays on the server
             t["anchored"] = t["id"] in present
             t["state"] = self.thread_state(t)
             out.append(t)
@@ -1272,6 +1298,8 @@ class Store:
             if act == "undo_decide":
                 if user["role"] != "author":
                     raise Api(403, "Only the author can undo a decision")
+                if any(th.get(i, {}).get("change") for i in d.get("tids") or []):
+                    raise Api(409, "A decision on a proposed change is undone with its Undo button right after it. It can no longer be undone from here.")
                 for i in d.get("tids") or []:
                     if i in th and th[i]["kind"] == "suggestion" and th[i]["status"] in ("accepted", "rejected"):
                         th[i]["status"] = "open"; th[i].pop("closed_by", None); th[i].pop("closed", None); th[i].pop("reason", None)
@@ -1305,6 +1333,10 @@ class Store:
                 st = d.get("status")
                 if st not in ("accepted", "rejected") or t["kind"] != "suggestion":
                     raise Api(400, "Bad decision")
+                if t.get("change"):
+                    raise Api(409, "A proposed change is decided in the Changes list, so that exactly the submitted wording is used.")
+                if t["status"] != "open":
+                    raise Api(409, "This was already decided.")
                 t["status"] = st; t["closed_by"] = self.nm(user, fid); t["closed"] = me["t"]
                 change_of[0] = "accept" if st == "accepted" else "decline"
                 if st == "rejected" and text:
@@ -1367,6 +1399,8 @@ class Store:
         def fn(th):
             for tid, st, why in items:
                 t = th.get(tid)
+                if t and t.get("change"):
+                    raise Api(409, "A proposed change is decided in the Changes list, so that exactly the submitted wording is used.")
                 if t and t["kind"] == "suggestion" and st in ("accepted", "rejected") and t["status"] == "open":
                     t["status"] = st; t["closed_by"] = self.nm(user, fid); t["closed"] = review.now()
                     if st == "rejected" and why:
@@ -1388,11 +1422,19 @@ class Store:
         if not self.proposals or not user.get("sandbox"):
             raise Api(404, "Proposing a change is not set up here")
 
+    def privacy_ready(self):
+        """The check for handles and private words can only be trusted when its word list is there."""
+        try:
+            return bool(privacy_scan and privacy_scan.words())
+        except Exception:
+            return False
+
     def my_copy(self, user, label=None):
         self.need_proposals(user)
+        self.reconcile()
         reg = proposals.load(self.review_dir)
         l, c = proposals.mine(reg, user["id"])
-        if not c or (label and label != l):
+        if not c or (label and label != l) or not Path(c["dir"]).is_dir():
             raise Api(404, "You have no copy")
         return l, c
 
@@ -1407,8 +1449,9 @@ class Store:
 
     def copy_start(self, user, doc=None):
         self.need_proposals(user)
+        self.reconcile()
         root = self.proposals["root"]
-        self.flush()   # the practice text as it is now is in Git before the copy starts
+        self.flush(label=root)   # the practice text as it is now is in Git before the copy starts (only this room: nobody else's work is touched)
         pen = pseudonym.get(root, user["id"])
         try:
             label, c, created = proposals.create(self.review_dir, self.proposals, self.roots[root], root, user["id"], pen)
@@ -1420,10 +1463,12 @@ class Store:
 
     def copy_discard(self, user, label):
         l, c = self.my_copy(user, label)
-        self.flush()
-        proposals.discard(self.review_dir, l)
+        self.flush(label=l)
+        if not proposals.discard(self.review_dir, l):
+            raise Api(500, "Your copy could not be deleted completely. Try again in a moment.")
         self.copies.pop(l, None); self.roots.pop(l, None); self.top_cache.pop(l, None)
-        for k in [k for k in self.pending if k[0].partition("/")[0] == l]: self.pending.pop(k, None)
+        with self.lock:
+            for k in [k for k in self.pending if k[0].partition("/")[0] == l]: self.pending.pop(k, None)
         return {"ok": True, "start": f"{self.proposals['root']}/{sandbox.START}"}
 
     def _copy_units(self, c, head=None):
@@ -1438,89 +1483,257 @@ class Store:
             else:
                 p = wdir / rel
                 head_clean = review.strip(p.read_text("utf-8")) if p.is_file() else ""
-            us = proposals.units(base_clean, head_clean, self.plain)
+            us = proposals.units(base_clean, head_clean, self.plain, rel)
             for u in us: u["file"] = rel; u["n"] += n0
             files.append((rel, base_clean, head_clean, n0)); out += us; n0 += len(us)
         return out, files
 
+    def _sent_by_key(self, c):
+        """{key: (suggestion id, thread)} of the latest suggestion of each changed paragraph of this copy's request, and the request"""
+        if not c.get("change"):
+            return {}, None
+        th = self.threads.load(c["root"] + "/" + sandbox.START)
+        t = th.get(c["change"])
+        out = {}
+        for sid in (t or {}).get("suggestions", []):
+            s = th.get(sid)
+            if s and s.get("key") and s["status"] != "withdrawn":
+                out[s["key"]] = (sid, s)
+        return out, t
+
     def copy_status(self, user, label):
-        """for the form and the banner of a copy: the changed paragraphs (paper words) and, once sent, what became of each and of each claim"""
+        """for the form and the banner of a copy: the changed paragraphs (paper words, with a stable key) and, once sent, what became of each and of each claim"""
         l, c = self.my_copy(user, label)
-        self.flush()
+        self.flush(label=l)
         us, files = self._copy_units(c)
-        res = {"changes": [{k: u[k] for k in ("n", "kind", "before", "after")} for u in us], "sent": bool(c.get("change")), "affects": list(proposals.AFFECTS)}
-        if c.get("change"):
+        sent, t = self._sent_by_key(c)
+        changes = []
+        for u in us:
+            s = sent.get(u["key"])
+            state = "new" if not s else {"open": "waiting", "accepted": "accepted", "rejected": "declined"}.get(s[1]["status"], "new")
+            changes.append({**{k: u[k] for k in ("n", "key", "kind", "before", "after", "links_before", "links_after")}, "state": state})
+        res = {"changes": changes, "fingerprint": proposals.fingerprint(c["base"], [u["key"] for u in us]), "sent": bool(c.get("change")), "affects": list(proposals.AFFECTS),
+               "outstanding": [x["key"] for x in changes if x["state"] in ("new", "declined")]}
+        if t:
             th = self.threads.load(c["root"] + "/" + sandbox.START)
-            t = th.get(c["change"])
-            if t:
-                sg = {s: th[s] for s in t.get("suggestions", []) if s in th}
-                res["request"] = {"summary": t["summary"], "sent": t.get("sent", 1), "claims": [{"statement": x["statement"], "evidence": x["evidence"], "state": x.get("state", "open")} for x in t["claims"]],
-                                  "paragraphs": [{"n": x.get("para"), "before": x.get("old_plain", ""), "after": x.get("new_plain", ""), "state": {"accepted": "accepted", "rejected": "declined"}.get(x["status"], "open"), "reason": x.get("reason", "")}
-                                                 for x in sg.values() if x["status"] != "withdrawn"]}
+            sg = {s: th[s] for s in t.get("suggestions", []) if s in th}
+            res["request"] = {"summary": t["summary"], "sent": t.get("sent", 1),
+                              "claims": [{"statement": x["statement"], "evidence": x["evidence"], "state": x.get("state", "open")} for x in t["claims"]],
+                              "paragraphs": [{"n": x.get("para"), "key": x.get("key"), "before": x.get("old_plain", ""), "after": x.get("new_plain", ""),
+                                              "state": {"accepted": "accepted", "rejected": "declined"}.get(x["status"], "open"), "reason": x.get("reason", "")}
+                                             for x in sg.values() if x["status"] != "withdrawn"]}
         return res
 
     def send_change(self, user, d):
         """W2: the form. One thread of type `change` in the thread files of the practice document, pinning the base and the head commit of the copy;
-        W3: each changed paragraph (as of that head) becomes a suggestion in the practice text under this request's id."""
+        W3: each changed paragraph (as of that head) becomes a suggestion in the practice text under this request's id. Sending again adds a submission:
+        the earlier ones, their paragraphs, claims and decisions stay as they were."""
         label, c = self.my_copy(user, d.get("copy"))
         root = self.proposals["root"]
         wdir = Path(c["dir"])
-        self.flush()
-        us, _ = self._copy_units(c)
-        if not us:
-            raise Api(400, "Nothing is different in your copy yet.")
-        try:
-            form = proposals.check_form(d, len(us), self.privacy_warn)
-        except proposals.Refused as e:
-            raise Api(e.code, e.msg)
+        if not self.privacy_ready():
+            raise Api(503, "Privacy check unavailable. Please try again later.")
+        self.flush(label=label)
         with SAVE_LOCK:
-            cid = c.get("change") or "x" + secrets.token_hex(3)
-            pen = c["pen"]
-            msg = f"Sent for review: {form['summary']}\n\n" + "\n".join(trailers("copy", "request") + [f"Change-request: {cid}"] + (["AI-help: yes"] if form["ai"] else []))
-            ident = {"GIT_AUTHOR_NAME": pen, "GIT_AUTHOR_EMAIL": f"{slugify(pen)}@editor.osos.local", **COMMITTER}
-            git(wdir, "add", "-A")
-            git(wdir, "-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty", "-m", msg, env=ident)
-            head = git(wdir, "rev-parse", "HEAD").stdout.strip()   # pinned: everything below is made from this commit, never from the working folder
-            us, files = self._copy_units(c, head)
+            us, files = self._copy_units(c)   # (the copy cannot change while the lock is held: its saves take it too)
+            if not us:
+                raise Api(400, "Nothing is different in your copy yet.")
             if len(files) != 1:
                 raise Api(400, "A change request holds the changes of one document in the practice room.")
-            rel, base_clean, head_clean, n0 = files[0]
+            keys = [u["key"] for u in us]
+            if d.get("fingerprint") != proposals.fingerprint(c["base"], keys):
+                raise Api(409, "Your copy changed. Check which paragraphs each claim belongs to.", changed=True)
+            rel = files[0][0]
             fid = f"{root}/{rel}"
             _l, _r, p = self.resolve(fid, user)
             th0 = self.threads.load(fid)
             prev = th0.get(c.get("change") or "")
-            old_open = [i for i in (prev or {}).get("suggestions", []) if th0.get(i, {}).get("status") == "open"]
-            cur_t = proposals.unmark(p.read_text("utf-8"), set(old_open))   # sending again takes the earlier open paragraphs back
-            new_text, items = proposals.plan(base_clean, head_clean, cur_t, self.plain)
+            prev_sugg = {i: th0[i] for i in (prev or {}).get("suggestions", []) if i in th0}
+            kept = {s["key"]: i for i, s in prev_sugg.items() if s["status"] == "open" and s.get("key") in keys}   # still waiting, unchanged: stays as it is
+            done = {s["key"] for s in prev_sugg.values() if s["status"] == "accepted" and s.get("key")}
+            outstanding = [u["key"] for u in us if u["key"] not in kept and u["key"] not in done]
+            if not outstanding:
+                raise Api(400, "No new changes to send.")
+            try:
+                form = proposals.check_form(d, outstanding, self.privacy_warn)
+            except proposals.Refused as e:
+                raise Api(e.code, e.msg)
+            cid = c.get("change") or "x" + secrets.token_hex(3)
+            pen = c["pen"]
+            ai_line = ("AI-help: yes" + (f" ({form['ai_model']})" if form["ai_model"] else "")) if form["ai"] else None
+            msg = f"Sent for review: {form['summary']}\n\n" + "\n".join(trailers("copy", "request") + [f"Change-request: {cid}"] + ([ai_line] if ai_line else []))
+            ident = {"GIT_AUTHOR_NAME": pen, "GIT_AUTHOR_EMAIL": f"{slugify(pen)}@editor.osos.local", **COMMITTER}
+            git(wdir, "add", "-A")
+            git(wdir, "-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty", "-m", msg, env=ident)
+            head = git(wdir, "rev-parse", "HEAD").stdout.strip()   # pinned: everything below is made from this commit, never from the working folder
+            us2, files = self._copy_units(c, head)
+            if [u["key"] for u in us2] != keys:
+                raise Api(409, "Your copy changed. Check which paragraphs each claim belongs to.", changed=True)
+            rel, base_clean, head_clean, n0 = files[0]
+            old_open = [i for i, s in prev_sugg.items() if s["status"] == "open" and i not in kept.values()]
+            cur_t = proposals.unmark(p.read_text("utf-8"), set(old_open))   # an earlier open paragraph that was changed again is taken back and replaced
+            new_text, items = proposals.plan(base_clean, head_clean, cur_t, self.plain, rel=rel, skip=set(kept) | done)
+            if not items and not kept:
+                raise Api(400, "The paper already has these words, so there is nothing to decide.")
             ver = hashlib.sha1(p.read_bytes()).hexdigest()
             if new_text != p.read_text("utf-8"):
                 self.save(fid, new_text, ver, None, user)
-            sid_of = {it["n"] + n0: it["id"] for it in items}
             for it in items: it["n"] += n0
+            id_of = {it["key"]: it["id"] for it in items}
             now = review.now()
             name = self.nm(user, fid)
 
             def fn(th):
                 for it in items:
                     t = th.get(it["id"])
+                    if not t and it["unplaced"]:   # no mark can hold it: it exists as an item that can only be kept as it is, or declined
+                        t = th[it["id"]] = {"id": it["id"], "kind": "suggestion", "status": "open", "uid": user["id"], "author": name, "created": now, "quote": it["old"],
+                                            "old": it["old"], "new": "", "before": "", "after": "", "messages": []}
                     if not t:
                         continue
-                    t.update({"change": cid, "para": it["n"], "old_plain": it["old"], "new_plain": it["new"], "proposer": name, "conflict": bool(it["conflict"])})
+                    t.update({"change": cid, "para": it["n"], "key": it["key"], "old_plain": it["old"], "new_plain": it["new"], "proposer": name, "conflict": bool(it["conflict"]),
+                              "solo": bool(it["solo"]), "unplaced": bool(it["unplaced"]), "beside": bool(it.get("beside")), "mark": it["mark"], "ai": form["ai"], "ai_model": form["ai_model"],
+                              "links_before": it["links_before"], "links_after": it["links_after"], "sent_n": ((prev or {}).get("sent") or 0) + 1})
                     if it["conflict"]:
                         t["theirs"], t["mine"] = it["theirs"], it["mine"]
-                keep = [i for i in (prev or {}).get("suggestions", []) if i in th and th[i]["status"] in ("accepted", "rejected")]
-                claims = [dict(x, supports=[sid_of[q] for q in x["paragraphs"] if q in sid_of]) for x in form["claims"]]
-                th[cid] = {"id": cid, "kind": "change", "type": "change", "status": "open", "uid": user["id"], "author": name, "created": (prev or {}).get("created") or now,
-                           "quote": "", "before": "", "after": "", "messages": [], "summary": form["summary"], "claims": claims, "affects": form["affects"], "wording_only": form["wording_only"],
-                           "ai": form["ai"], "made_by": "person", "copy": label, "branch": c["branch"], "base": c["base"], "head": head, "docs": [rel],
-                           "suggestions": keep + [it["id"] for it in items], "sent": ((prev or {}).get("sent") or 0) + 1, "sent_at": now}
+                keep_ids = [i for i in (prev or {}).get("suggestions", []) if i in th]
+                new_claims = [dict(x, supports=[id_of[k] for k in x["paragraphs"] if k in id_of], unmapped=len([k for k in x["paragraphs"] if k not in id_of])) for x in form["claims"]]
+                sub = {"n": ((prev or {}).get("sent") or 0) + 1, "at": now, "head": head, "summary": form["summary"], "ai": form["ai"], "ai_model": form["ai_model"], "affects": form["affects"],
+                       "wording_only": form["wording_only"], "claims": [x["statement"] for x in form["claims"]], "suggestions": [it["id"] for it in items]}
+                th[cid] = {"id": cid, "kind": "change", "type": "change", "status": "open", "uid": (prev or {}).get("uid") or user["id"], "author": (prev or {}).get("author") or name,
+                           "created": (prev or {}).get("created") or now, "quote": "", "before": "", "after": "", "messages": [], "summary": form["summary"],
+                           "claims": list((prev or {}).get("claims") or []) + new_claims, "affects": form["affects"], "wording_only": form["wording_only"],
+                           "ai": bool((prev or {}).get("ai")) or form["ai"], "made_by": "person", "copy": label, "branch": c["branch"], "base": c["base"], "head": head, "docs": [rel],
+                           "suggestions": keep_ids + [it["id"] for it in items], "submissions": list((prev or {}).get("submissions") or []) + [sub],
+                           "sent": ((prev or {}).get("sent") or 0) + 1, "sent_at": now}
                 proposals.refresh(th, cid)
-            self.threads.update(fid, fn, name, f"{name}: sent a change request in {fid}", trailers(rel, "request", cid) + [f"Change-request: {cid}"] + (["AI-help: yes"] if form["ai"] else []))
-            reg = proposals.load(self.review_dir)
-            if label in reg:
-                reg[label].update({"change": cid, "head": head}); proposals._save(self.review_dir, reg); self.copies[label] = reg[label]
+            self.threads.update(fid, fn, name, f"{name}: sent a change request in {fid}", trailers(rel, "request", cid) + [f"Change-request: {cid}"] + ([ai_line] if ai_line else []))
+            if proposals.update_entry(self.review_dir, label, change=cid, head=head) is None:
+                raise Api(404, "You have no copy")
+            self.copies[label] = proposals.load(self.review_dir)[label]
         self.flush(fid)
-        return {"ok": True, "id": cid, "paragraphs": len(items), "both_wordings": sum(1 for i in items if i["conflict"]), "sent": ((prev or {}).get("sent") or 0) + 1}
+        unmapped = sum(len([k for k in x["paragraphs"] if k not in id_of]) for x in form["claims"])
+        return {"ok": True, "id": cid, "paragraphs": len(items), "both_wordings": sum(1 for i in items if i["conflict"]), "sent": ((prev or {}).get("sent") or 0) + 1,
+                "unmapped": unmapped, "unplaced": sum(1 for i in items if i["unplaced"])}
+
+    # ---- deciding a proposed change: one operation that applies exactly what was submitted and records it (items 2, 3) --------------------------
+    def change_decide(self, fid, user, d):
+        """Accept or decline paragraphs of a change request. Under the save lock: the open suggestions must be open and their marks in the text must be exactly the
+        submitted ones; then the text, the decisions and the credit are written together and committed as one change; if anything fails, all of it is put back."""
+        if user["role"] != "author":
+            raise Api(403, "Only the author can accept or reject suggestions")
+        status = d.get("status")
+        tids = list(dict.fromkeys(str(x) for x in d.get("tids") or []))
+        reason = " ".join(str(d.get("reason") or "").split())[:300]
+        if status not in ("accepted", "rejected") or not tids:
+            raise Api(400, "Bad decision")
+        if status == "rejected" and not reason:
+            raise Api(400, "Why are you declining this change?")
+        shown = d.get("shown") or {}
+        label, root, p = self.resolve(fid, user)
+        name = self.nm(user, fid)
+        with SAVE_LOCK:
+            self.flush(fid)   # what others typed so far is committed as their own work first
+            cur = p.read_text("utf-8")
+            th = self.threads.load(fid)
+            for tid in tids:
+                t = th.get(tid)
+                if not t or t.get("kind") != "suggestion" or not t.get("change"):
+                    raise Api(404, "This is not a proposed change")
+                if t["status"] != "open":
+                    raise Api(409, "This was already decided. Reload to see the latest.", stale=True)
+                if tid in shown and (t.get("new_plain") or "") != shown[tid]:
+                    raise Api(409, "This paragraph changed. Review the latest wording before deciding.", stale=True)
+                if t.get("mark") is None:
+                    if status == "accepted":
+                        raise Api(409, "Lost its place. Choose where this belongs.", stale=True)
+                elif proposals.mark_of(cur, tid) != t["mark"]:
+                    raise Api(409, "This paragraph changed. Review the latest wording before deciding.", stale=True)
+            snap = {t: dict(th[t]) for t in tids}
+            new = proposals.apply(cur, {t: status == "accepted" for t in tids if th[t].get("mark") is not None})
+            cr = {"names": [], "ids": []}
+            acc = []
+            if status == "accepted":
+                for t in tids:
+                    s = th[t]
+                    if s["author"] not in cr["names"]: cr["names"].append(s["author"])
+                    if s["change"] not in cr["ids"]: cr["ids"].append(s["change"])
+                acc = [th[t] for t in tids]
+            ai = next((s.get("ai_model") or True for s in acc if s.get("ai")), False)
+            chg = "accept" if status == "accepted" else "decline"
+            now = review.now()
+
+            def fn(th2):
+                for tid in tids:
+                    t = th2.get(tid)
+                    if not t or t["status"] != "open":
+                        raise Api(409, "This was already decided. Reload to see the latest.", stale=True)
+                    t["status"] = status; t["closed_by"] = name; t["closed"] = now
+                    if status == "rejected": t["reason"] = reason
+                    else: t["landed"] = " ".join((t.get("new_plain") or "").split())
+                for c in {th2[i].get("change") for i in tids}:
+                    if c: proposals.refresh(th2, c)
+
+            def back(th2):
+                for tid, s in snap.items(): th2[tid] = s
+                for c in {s.get("change") for s in snap.values()}:
+                    if c: proposals.refresh(th2, c)
+            self.threads.update(fid, fn, name, f"{name}: {len(tids)} suggestion decisions in {fid}", trailers(fid.partition("/")[2], chg, ",".join(tids)) + self.credit_lines(cr))
+            try:
+                if new != cur:
+                    self.save(fid, new, hashlib.sha1(cur.encode()).hexdigest(), None, user, force=True)
+                with self.lock:
+                    e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": name, "comments": 0, "replies": 0, "suggestions": 0})
+                    e.update({"decided": len(tids), "last": time.time(), "change": chg, "thread": ",".join(tids), "suggested_by": cr["names"], "change_request": cr["ids"], "ai": ai})
+                commit = self.flush(fid, user["id"])
+                if new != cur and commit is None:
+                    raise Api(500, "The decision could not be saved. Nothing was changed.")
+            except Exception:
+                try:
+                    if p.read_text("utf-8") != cur:
+                        self.save(fid, cur, None, None, user, force=True)
+                except Exception as e2:
+                    sys.stderr.write(f"decision: the text could not be put back: {e2}\n")
+                try:
+                    self.threads.update(fid, back, name, f"{name}: decision put back in {fid}", trailers(fid.partition("/")[2], "marks", ",".join(tids)))
+                except Exception as e2:
+                    sys.stderr.write(f"decision: the threads could not be put back: {e2}\n")
+                with self.lock:
+                    self.pending.pop((fid, user["id"]), None)
+                raise
+            token = secrets.token_urlsafe(9)
+            self.undo[token] = {"fid": fid, "uid": user["id"], "version": hashlib.sha1(new.encode()).hexdigest(), "before": cur, "snap": snap, "status": status}
+            while len(self.undo) > 50: self.undo.pop(next(iter(self.undo)))
+        return {"threads": self.thread_list(fid, new), "text": new, "version": hashlib.sha1(new.encode()).hexdigest(), "undo": token, "commit": commit}
+
+    def change_undo(self, fid, user, token):
+        """Undo of a decision right after it: only while the text is exactly as the decision left it."""
+        u = self.undo.get(token)
+        if user["role"] != "author" or not u or u["fid"] != fid or u["uid"] != user["id"]:
+            raise Api(409, "This can no longer be undone.", stale=True)
+        label, root, p = self.resolve(fid, user)
+        name = self.nm(user, fid)
+        with SAVE_LOCK:
+            self.flush(fid)
+            cur = p.read_text("utf-8")
+            if hashlib.sha1(cur.encode()).hexdigest() != u["version"]:
+                raise Api(409, "The text changed after that decision, so it can no longer be undone here.", stale=True)
+            th = self.threads.load(fid)
+            if any(th.get(t, {}).get("status") != u["status"] for t in u["snap"]):
+                raise Api(409, "This was changed since. Reload to see the latest.", stale=True)
+
+            def fn(th2):
+                for tid, s in u["snap"].items(): th2[tid] = dict(s)
+                for c in {s.get("change") for s in u["snap"].values()}:
+                    if c: proposals.refresh(th2, c)
+            self.threads.update(fid, fn, name, f"{name}: decision undone in {fid}", trailers(fid.partition("/")[2], "restore", ",".join(u["snap"])))
+            self.save(fid, u["before"], u["version"], None, user, force=True)
+            with self.lock:
+                e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": name, "comments": 0, "replies": 0, "suggestions": 0})
+                e.update({"last": time.time(), "change": "restore", "thread": ",".join(u["snap"])})
+            self.flush(fid, user["id"])
+            self.undo.pop(token, None)
+        return {"threads": self.thread_list(fid, u["before"]), "text": u["before"], "version": hashlib.sha1(u["before"].encode()).hexdigest()}
 
     # ---- presence, since, poll ---------------------------------------------------------------------------------
     def report(self, user, fid, para, section):
@@ -1888,6 +2101,10 @@ def make_handler(store, port, public_host):
                     return self.send(200, store.publish(d.get("id"), usr, d.get("message"), dry=not d.get("write")))
                 if path == "/api/promote":
                     return self.send(200, store.promote(d.get("id"), usr, d.get("tid") or "", d.get("title"), d.get("addresses"), bool(d.get("write"))))
+                if path == "/api/changedecide":
+                    return self.send(200, store.change_decide(d.get("id"), usr, d))
+                if path == "/api/changeundo":
+                    return self.send(200, store.change_undo(d.get("id"), usr, d.get("token")))
                 if path == "/api/decide":
                     return self.send(200, store.decide_many(d.get("id"), usr, [(x["tid"], x["status"], x.get("reason")) for x in d.get("items", [])]))
                 if path == "/api/seen":

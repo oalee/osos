@@ -81,12 +81,13 @@ def cleanup(rd=None):
         d["sessions"] = {k: v for k, v in d["sessions"].items() if v["uid"] in d["users"]}
         if gone:
             auth.save(d)
-    if gone and rd:
+    if rd:
         try:
             import proposals
             proposals.discard_uids(rd, set(gone))   # their copies go with them
-        except Exception:
-            pass
+            proposals.sweep(rd, set(auth.load()["users"]))   # and any copy an earlier cleanup could not remove: tried again every time
+        except Exception as e:
+            sys.stderr.write(f"sandbox cleanup of copies failed, will be tried again: {e}\n")
     if gone:
         with pseudonym._locked():
             p = pseudonym._load()
@@ -114,16 +115,22 @@ def reset(root_path, review_dir, label):
     for u in live_guests():
         auth.revoke(u["id"])
     n = cleanup(review_dir)
+    import proposals
+    errors = []
     try:
-        import proposals
-        proposals.wipe(review_dir)   # every copy of the practice room goes with the room
-    except Exception:
-        pass
+        proposals.wipe(review_dir)   # every copy of the practice room goes with the room, and the practice threads (their own store, no Git history)
+    except Exception as e:
+        errors.append(str(e))
     root_path = Path(root_path)
     if root_path.exists():
         shutil.rmtree(root_path)
     seed(root_path)
-    shutil.rmtree(Path(review_dir) / "threads" / label, ignore_errors=True)
+    for d in (Path(review_dir) / "threads" / label, proposals.practice_threads(review_dir)):   # (the first is where older versions kept them)
+        shutil.rmtree(d, ignore_errors=True)
+        if d.exists():
+            errors.append(f"could not remove {d.name}")
+    if errors:
+        raise RuntimeError("sandbox reset incomplete: " + "; ".join(errors))
     return n
 
 
@@ -137,7 +144,10 @@ def main():
     review = cfg.get("review_dir") or str(HERE.parent.parent / "osos-review")
     cmd = sys.argv[1]
     if cmd == "reset":
-        print(f"sandbox reset; {reset(path, review, sc['root'])} guests removed; restart is not needed")
+        try:
+            print(f"sandbox reset; {reset(path, review, sc['root'])} guests removed; restart is not needed")
+        except RuntimeError as e:
+            sys.exit(str(e))
     elif cmd == "cleanup":
         print(f"{cleanup(review)} expired guests removed")
     elif cmd == "status":

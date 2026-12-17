@@ -13,12 +13,30 @@ W3  Each changed paragraph becomes a suggestion mark `{~~old~>new~~}{>>sXXXXXX<<
 W4  `Suggested-by:` and `Change-request:` on the accept commit (server.py), and blame names the proposer.
 A claim is tied to the paragraphs it supports; a claim of a declined paragraph is "not accepted" and only accepted claims can become records.
 """
-import difflib, json, os, re, secrets, shutil, subprocess, threading, time
+import contextlib, difflib, fcntl, hashlib, json, os, re, secrets, shutil, subprocess, sys, threading, time
 from pathlib import Path
 
 import review
 
 LOCK = threading.RLock()
+_depth = threading.local()
+
+
+@contextlib.contextmanager
+def locked(rd):
+    """One lock for the registry of copies: between threads, and between this process and the daily reset (another process)."""
+    with LOCK:
+        if getattr(_depth, "n", 0):
+            _depth.n += 1
+            try: yield
+            finally: _depth.n -= 1
+            return
+        Path(rd).mkdir(parents=True, exist_ok=True)
+        with open(Path(rd) / "copies.lock", "a") as f:
+            fcntl.flock(f, fcntl.LOCK_EX); _depth.n = 1
+            try: yield
+            finally:
+                _depth.n = 0; fcntl.flock(f, fcntl.LOCK_UN)
 EVIDENCE = ("source", "result", "needs")
 AFFECTS = ("main result", "abstract", "table or figure", "method", "wording")
 SEP = re.compile(r"(\n[ \t]*\n\s*)")
@@ -74,7 +92,7 @@ def mine(reg, uid):
 
 def create(rd, pc, root_path, root_label, uid, pen):
     """W1. Returns (label, record, created). One open copy per person."""
-    with LOCK:
+    with locked(rd):
         reg = load(rd)
         label, c = mine(reg, uid)
         if c and Path(c["dir"]).is_dir():
@@ -106,35 +124,75 @@ def create(rd, pc, root_path, root_label, uid, pen):
         return label, c, True
 
 
+def practice_threads(rd):
+    """The thread files of the practice room and of every copy: a disposable store (no Git history), deleted with the room."""
+    return Path(rd) / "practice-threads"
+
+
 def discard(rd, label):
-    """"Throw my copy away": the working folder, the branch and its threads. The main text and other copies are not touched."""
-    with LOCK:
-        reg = load(rd); c = reg.pop(label, None)
+    """"Throw my copy away": the working folder, the branch and its threads. The main text and other copies are not touched.
+    Returns True when everything is gone. When something could not be removed the entry stays in the registry, so the next cleanup tries again."""
+    with locked(rd):
+        reg = load(rd); c = reg.get(label)
         if not c:
-            return False
+            return True
+        ok = True
         r = _git(c["root_path"], "worktree", "remove", "--force", c["dir"], check=False)
         shutil.rmtree(c["dir"], ignore_errors=True)
         _git(c["root_path"], "worktree", "prune", check=False)
-        _git(c["root_path"], "branch", "-D", c["branch"], check=False)
-        shutil.rmtree(Path(rd) / "threads" / label, ignore_errors=True)
-        _save(rd, reg)
-        return True
+        b = _git(c["root_path"], "branch", "-D", c["branch"], check=False)
+        if Path(c["dir"]).exists():
+            ok = False
+        if b.returncode and _git(c["root_path"], "rev-parse", "--verify", "-q", "refs/heads/" + c["branch"], check=False).returncode == 0:
+            ok = False
+        for d in (practice_threads(rd) / label, Path(rd) / "threads" / label):
+            shutil.rmtree(d, ignore_errors=True)
+            if d.exists(): ok = False
+        if ok:
+            reg.pop(label, None); _save(rd, reg)
+        else:
+            sys.stderr.write(f"copy {label}: cleanup incomplete, will be tried again\n")
+        return ok
 
 
 def discard_uids(rd, uids):
-    reg = load(rd)
-    return sum(discard(rd, l) for l, c in list(reg.items()) if c["uid"] in uids)
+    """Returns the number of copies removed; the ones that could not be removed stay registered (swept again by sweep())."""
+    with locked(rd):
+        reg = load(rd)
+        return sum(1 for l, c in list(reg.items()) if c["uid"] in uids and discard(rd, l))
+
+
+def sweep(rd, live_uids):
+    """Copies whose owner is gone (expired, revoked): the retry of a cleanup that failed earlier."""
+    with locked(rd):
+        reg = load(rd)
+        return sum(1 for l, c in list(reg.items()) if c["uid"] not in live_uids and discard(rd, l))
 
 
 def wipe(rd):
-    """Daily reset of the practice room: every copy goes (the repository is made again by sandbox.reset)."""
-    with LOCK:
-        reg = load(rd)
+    """Daily reset of the practice room: every copy goes with its threads (the repository is made again by sandbox.reset). Raises when something is left."""
+    with locked(rd):
+        reg = load(rd); bad = []
         for label, c in reg.items():
-            shutil.rmtree(c["dir"], ignore_errors=True)
-            shutil.rmtree(Path(rd) / "threads" / label, ignore_errors=True)
+            if not discard(rd, label):
+                bad.append(label)
+        shutil.rmtree(practice_threads(rd), ignore_errors=True)
+        if practice_threads(rd).exists():
+            bad.append("practice-threads")
+        if bad:
+            raise Refused("Cleanup incomplete: " + ", ".join(bad), 500)
         _save(rd, {})
         return len(reg)
+
+
+def update_entry(rd, label, **kw):
+    """Change one registry entry under the lock; returns the new entry, or None when the copy is gone."""
+    with locked(rd):
+        reg = load(rd)
+        if label not in reg:
+            return None
+        reg[label].update(kw); _save(rd, reg)
+        return reg[label]
 
 
 # ---- paragraphs ------------------------------------------------------------------------------------------------------------------
@@ -165,31 +223,62 @@ def md_changed(wdir, base, head):
     return [f for f in _git(wdir, "diff", "--name-only", "--no-renames", base, head, "--", "*.md").stdout.splitlines() if f]
 
 
-def units(base_clean, head_clean, plain):
-    """The changed paragraphs of a copy against its base, in paper words: [{n, kind, before, after, bi, cj}] (n starts at 1)."""
+def _key(rel, before, after, seen):
+    """A stable name of a changed paragraph: the same change keeps the same key whatever else is changed in the copy (the number on the screen does not)."""
+    k = hashlib.sha1(("%s\0%s\0%s" % (rel, norm(before), norm(after))).encode()).hexdigest()[:10]
+    seen[k] = seen.get(k, 0) + 1
+    return k if seen[k] == 1 else "%s-%d" % (k, seen[k])
+
+
+def units(base_clean, head_clean, plain, rel=""):
+    """The changed paragraphs of a copy against its base, in paper words: [{n, key, kind, before, after, bi, cj}] (n starts at 1; key is stable)."""
     B, _ = blocks(base_clean); C, _ = blocks(head_clean)
     nb, nc = [norm(x) for x in B], [norm(x) for x in C]
-    out = []
+    out, seen = [], {}
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, nb, nc, autojunk=False).get_opcodes():
         if op == "equal": continue
         for k in range(max(i2 - i1, j2 - j1)):
             bi = i1 + k if i1 + k < i2 else None
             cj = j1 + k if j1 + k < j2 else None
-            out.append({"kind": "sub" if bi is not None and cj is not None else "add" if cj is not None else "del", "bi": bi, "cj": cj,
-                        "before": plain(B[bi]) if bi is not None else "", "after": plain(C[cj]) if cj is not None else ""})
+            u = {"kind": "sub" if bi is not None and cj is not None else "add" if cj is not None else "del", "bi": bi, "cj": cj,
+                 "before": plain(B[bi]) if bi is not None else "", "after": plain(C[cj]) if cj is not None else "",
+                 "links_before": links_of(B[bi]) if bi is not None else [], "links_after": links_of(C[cj]) if cj is not None else []}
+            u["key"] = _key(rel, u["before"] + "".join(u["links_before"]), u["after"] + "".join(u["links_after"]), seen)
+            out.append(u)
     for n, u in enumerate(out, 1):
         u["n"] = n
     return out
 
 
-def _marks(kind, old, new, sid):
-    return {"sub": "{~~%s~>%s~~}", "add": "{++%s++}", "del": "{--%s--}"}[kind] % ((old, new) if kind == "sub" else (new,) if kind == "add" else (old,)) + "{>>%s<<}" % sid
+LINK = re.compile(r"\]\(\s*([^)\s]+)")
 
 
-def plan(base_clean, head_clean, main_raw, plain, new_id=None):
+def links_of(raw):
+    """the link destinations of a paragraph (the paper words hide them, so a changed destination is shown separately)"""
+    return LINK.findall(review.strip(raw))
+
+
+def fingerprint(base, keys):
+    return hashlib.sha1((base + "\0" + "\0".join(keys)).encode()).hexdigest()[:16]
+
+
+def _head_to_base(B, C):
+    nb, nc = [norm(x) for x in B], [norm(x) for x in C]
+    m = {}
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, nb, nc, autojunk=False).get_opcodes():
+        if op == "equal":
+            for k in range(i2 - i1): m[j1 + k] = i1 + k
+        else:
+            for k in range(min(i2 - i1, j2 - j1)): m[j1 + k] = i1 + k
+    return m
+
+
+def plan(base_clean, head_clean, main_raw, plain, new_id=None, rel="", skip=()):
     """The marked text of the practice document and the suggestions, from the pinned head.
-    Returns (new_main_text, items); an item: {n, id, kind, old, new, conflict, theirs, mine}. A paragraph that both the copy and the main text
-    changed is a conflict: the mark offers the copy's words in place of the main text's, and the item keeps both wordings."""
+    Returns (new_main_text, items); an item: {n, id, kind, old, new, mark, conflict, solo, unplaced, theirs, mine}.
+    - A paragraph that both the copy and the main text changed is a conflict: the mark offers the copy's words in place of the main text's.
+    - `solo` items need their own decision and are not part of "Accept all": conflicts, and words offered beside a paragraph that holds other people's marks.
+    - An `unplaced` item has no mark in the text (a deletion over a paragraph that holds other people's marks): it can only be kept as it is or declined."""
     new_id = new_id or (lambda: "s" + secrets.token_hex(3))
     B, _ = blocks(base_clean); C, _ = blocks(head_clean); M, seps = blocks(main_raw)
     nb, nm = [norm(x) for x in B], [norm(x) for x in M]
@@ -199,85 +288,107 @@ def plan(base_clean, head_clean, main_raw, plain, new_id=None):
             for k in range(i2 - i1): where[i1 + k] = (j1 + k, True)
         elif op == "replace" and i2 - i1 == j2 - j1:
             for k in range(i2 - i1): where[i1 + k] = (j1 + k, False)
+    h2b = _head_to_base(B, C)
     repl, after, items = {}, {}, []
-    anchor_of = lambda bi: where[bi][0] if bi is not None and bi in where else None
-    for u in units(base_clean, head_clean, plain):
+
+    def at_for(cj):   # the main paragraph after which an added paragraph goes: the counterpart of the nearest paragraph before it in the copy, changed or not
+        for k in range(cj - 1, -1, -1):
+            bi = h2b.get(k)
+            if bi is not None and bi in where: return where[bi][0]
+        return -1
+
+    def add_after(at, text, sid):
+        after.setdefault(at, []).append("{++%s++}{>>%s<<}" % (text.rstrip(), sid))
+    for u in units(base_clean, head_clean, plain, rel):
+        if u["key"] in skip:
+            continue   # already sent and still waiting, or already accepted
         bi, cj = u["bi"], u["cj"]
         mi, same = where.get(bi, (None, False)) if bi is not None else (None, False)
         if cj is not None and bi is not None and mi is not None and not same and norm(M[mi]) == norm(C[cj]):
             continue   # both sides made the same change: nothing to decide
-        if bi is not None and mi is not None and repl.get(mi) is not None:
-            continue
-        if bi is None:   # an added paragraph goes after the main text's counterpart of the paragraph before it
-            mi = None
-            prev = [anchor_of(x) for x in range(min(len(B) - 1, _prev_b(base_clean, head_clean, cj)), -1, -1) if x in where]
-            at = prev[0] if prev else -1
-            sid = new_id(); after.setdefault(at, []).append("{++%s++}{>>%s<<}" % (C[cj].rstrip(), sid))
-            items.append({**u, "id": sid, "old": "", "new": u["after"], "conflict": False})
+        if bi is None:   # an added paragraph
+            sid = new_id(); add_after(at_for(cj), C[cj], sid)
+            items.append({**u, "id": sid, "old": "", "new": u["after"], "mark": "{++%s++}" % C[cj].rstrip(), "conflict": False, "solo": False, "unplaced": False})
             continue
         if cj is None:   # a deleted paragraph
             if mi is None:
-                continue   # the main text dropped it already
-            if review.RE.search(M[mi]):
-                continue   # holds other people's marks: nothing can wrap it (a limit of this slice)
-            core = M[mi].rstrip(); sid = new_id()
+                continue   # the main text dropped it already: nothing is left to decide
+            sid = new_id()
+            if review.RE.search(M[mi]):   # other people's marks sit in it: nothing can wrap it. It is kept as an item to keep or decline, never silently dropped
+                items.append({**u, "id": sid, "old": plain(M[mi]), "new": "", "mark": None, "conflict": True, "solo": True, "unplaced": True, "theirs": plain(M[mi]), "mine": ""})
+                continue
+            core = M[mi].rstrip()
             repl[mi] = "{--%s--}{>>%s<<}" % (core, sid) + M[mi][len(core):]
-            items.append({**u, "id": sid, "old": plain(M[mi]), "new": "", "conflict": not same, "theirs": plain(M[mi]) if not same else None, "mine": "" if not same else None})
+            items.append({**u, "id": sid, "old": plain(M[mi]), "new": "", "mark": "{--%s--}" % core, "conflict": not same, "solo": not same, "unplaced": False,
+                          "theirs": plain(M[mi]) if not same else None, "mine": "" if not same else None})
             continue
         if mi is None:   # the main text dropped or rewrote it beyond recognition: offered as an added paragraph
             sid = new_id(); at = max([v[0] for k, v in where.items() if k < bi] or [-1])
-            after.setdefault(at, []).append("{++%s++}{>>%s<<}" % (C[cj].rstrip(), sid))
-            items.append({**u, "id": sid, "old": "", "new": u["after"], "conflict": True, "theirs": "", "mine": u["after"]})
+            add_after(at, C[cj], sid)
+            items.append({**u, "id": sid, "old": "", "new": u["after"], "mark": "{++%s++}" % C[cj].rstrip(), "conflict": True, "solo": True, "unplaced": False, "theirs": "", "mine": u["after"], "beside": True})
             continue
         if review.RE.search(M[mi]):   # the main text's paragraph holds other people's marks: a mark cannot sit inside a mark, so the copy's words are offered as an added paragraph beside it
-            sid = new_id(); after.setdefault(mi, []).append("{++%s++}{>>%s<<}" % (C[cj].rstrip(), sid))
-            items.append({**u, "id": sid, "old": "", "new": u["after"], "conflict": True, "theirs": plain(M[mi]), "mine": u["after"]})
+            sid = new_id(); add_after(mi, C[cj], sid)
+            items.append({**u, "id": sid, "old": "", "new": u["after"], "mark": "{++%s++}" % C[cj].rstrip(), "conflict": True, "solo": True, "unplaced": False, "theirs": plain(M[mi]), "mine": u["after"], "beside": True})
             continue
-        core = M[mi].rstrip(); sid = new_id()
-        repl[mi] = "{~~%s~>%s~~}{>>%s<<}" % (core, C[cj].rstrip(), sid) + M[mi][len(core):]
-        items.append({**u, "id": sid, "old": plain(M[mi]), "new": u["after"], "conflict": not same, "theirs": plain(M[mi]) if not same else None, "mine": u["after"] if not same else None})
+        core = M[mi].rstrip(); sid = new_id(); mk = "{~~%s~>%s~~}" % (core, C[cj].rstrip())
+        repl[mi] = mk + "{>>%s<<}" % sid + M[mi][len(core):]
+        items.append({**u, "id": sid, "old": plain(M[mi]), "new": u["after"], "mark": mk, "conflict": not same, "solo": not same, "unplaced": False,
+                      "theirs": plain(M[mi]) if not same else None, "mine": u["after"] if not same else None})
     out = ["\n\n".join(after[-1]) + "\n\n"] if -1 in after else []
     for i, b in enumerate(M):
-        out.append(repl.get(i, b))
-        sep = seps[i] if i < len(seps) else ""
+        piece = repl.get(i, b); last = i >= len(seps)
         if after.get(i):
-            out.append("\n\n" + "\n\n".join(after[i]) + (sep or "\n"))
+            out += [piece.rstrip() if last else piece, "\n\n" if last else seps[i], "\n\n".join(after[i]), "\n" if last else seps[i]]
         else:
-            out.append(sep)
-    text = "".join(out)
-    return text, items
+            out += [piece, "" if last else seps[i]]
+    return "".join(out), items
 
 
-def _prev_b(base_clean, head_clean, cj):
-    """index in the base of the paragraph that comes before head paragraph cj (the nearest equal one), or -1"""
-    B, _ = blocks(base_clean); C, _ = blocks(head_clean)
-    nb, nc = [norm(x) for x in B], [norm(x) for x in C]
-    best = -1
-    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, nb, nc, autojunk=False).get_opcodes():
-        if op == "equal":
-            for k in range(i2 - i1):
-                if j1 + k < cj: best = i1 + k
-    return best
+def _gap_before(text, pos):
+    return pos == 0 or re.search(r"\n[ \t]*\n\s*\Z", text[:pos]) is not None
 
 
-def unmark(text, ids):
-    """The text with the given suggestions taken back (declined, with their marks removed): what the main text was before they were offered."""
+def apply(text, decisions):
+    """The decision renderer for the marks of a change request: {id: True (accept) / False (decline)}. A paragraph that goes away takes its separator with it,
+    so accepting or declining every mark gives back exactly the text without a gap or a doubled blank line."""
     out, pos = [], 0
     for m in review.RE.finditer(text):
         if m.group(5) is not None or m.group(7) is not None:
             continue
         nxt = review.ID_MARK.match(text, m.end())
-        if not nxt or nxt.group(1) not in ids:
+        if not nxt or nxt.group(1) not in decisions:
             continue
-        out.append(text[pos:m.start()])
-        rep = m.group(2) if m.group(2) is not None else m.group(3) if m.group(3) is not None else ""
-        out.append(rep)
-        pos = nxt.end()
-        if not rep:   # an added paragraph leaves no gap behind
-            gap = SEP.match(text, pos)
-            if gap: pos = gap.end()
+        acc = decisions[nxt.group(1)]
+        if m.group(1) is not None: rep = m.group(1) if acc else ""
+        elif m.group(2) is not None: rep = "" if acc else m.group(2)
+        else: rep = m.group(4) if acc else m.group(3)
+        out.append(text[pos:m.start()]); pos = nxt.end()
+        if rep:
+            out.append(rep); continue
+        gap = SEP.match(text, pos)
+        if gap and _gap_before(text, m.start()):
+            pos = gap.end()
+        elif not text[pos:].strip() and _gap_before(text, m.start()) and out and m.start():
+            out[-1] = re.sub(r"\n[ \t]*\n\s*\Z", "", out[-1])
     out.append(text[pos:])
     return "".join(out)
+
+
+def unmark(text, ids):
+    """The text with the given suggestions taken back (declined, with their marks removed): what the main text was before they were offered."""
+    return apply(text, {i: False for i in ids})
+
+
+def mark_of(text, sid):
+    """the exact mark of a suggestion in the text (without its id mark), or None"""
+    for m in review.RE.finditer(text):
+        if m.group(5) is not None or m.group(7) is not None:
+            continue
+        nxt = review.ID_MARK.match(text, m.end())
+        if nxt and nxt.group(1) == sid:
+            return m.group(0)
+    return None
 
 
 # ---- the form, W2 ---------------------------------------------------------------------------------------------------------------
@@ -285,9 +396,10 @@ def one_line(s, n):
     return " ".join(str(s or "").split())[:n]
 
 
-def check_form(d, n_units, warn):
-    """Validate the "Send for review" form. `warn(text)` is the privacy check (handles, word list); every field goes through it.
-    Returns the clean fields or raises Refused. Two things are required: what changed (one line), and per claim its sentence with evidence or the honest "needs evidence"."""
+def check_form(d, keys, warn):
+    """Validate the "Send for review" form. `keys` are the stable names of the changed paragraphs in order; `warn(text)` is the privacy check (handles, word list).
+    Returns the clean fields or raises Refused. Required: what changed (one line), and per claim its sentence, its evidence or the honest "needs evidence", and
+    at least one changed paragraph it belongs to (named by key, never by position)."""
     summary = one_line(d.get("summary"), 300)
     if not summary:
         raise Refused("Say in one line what you changed.")
@@ -307,29 +419,35 @@ def check_form(d, n_units, warn):
             raise Refused('Say which result of this paper the claim rests on, or choose "It still needs evidence".')
         if url and not re.match(r"https?://[^\s]+$", url):
             raise Refused("A link must start with http:// or https://.")
-        sup = [int(x) for x in (c.get("paragraphs") or []) if str(x).isdigit() and 1 <= int(x) <= n_units]
+        sel = c.get("paragraphs")
+        sel = [str(x) for x in sel] if isinstance(sel, list) else []
+        if not sel:
+            raise Refused("Choose at least one paragraph for this claim.")
+        if any(x not in keys for x in sel):
+            raise Refused("Your copy changed. Check which paragraphs each claim belongs to.", 409)
         claims.append({"statement": st, "evidence": ev, "source": src if ev != "needs" else "", "source_url": url if ev == "source" else "", "settle": settle if ev == "needs" else "",
-                       "paragraphs": sorted(set(sup)) or list(range(1, n_units + 1))})
+                       "paragraphs": [k for k in keys if k in sel]})
     if wording and claims:
         raise Refused('You ticked "Only wording": remove the claims, or untick it.')
     if not wording and not claims:
         raise Refused('Add a claim, or tick "Only wording: no new claim".')
     affects = [a for a in (d.get("affects") or []) if a in AFFECTS]
-    for t in [summary] + [x for c in claims for x in (c["statement"], c["source"], c["source_url"], c["settle"])]:
+    ai = bool(d.get("ai")); model = one_line(d.get("ai_model"), 80) if ai else ""
+    for t in [summary, model] + [x for c in claims for x in (c["statement"], c["source"], c["source_url"], c["settle"])]:
         if t and warn(t):
             raise Refused("This looks like it holds a handle, a link to an account, or a word from the private list. Take it out and send again.", 422)
-    return {"summary": summary, "claims": claims, "affects": affects, "wording_only": wording, "ai": bool(d.get("ai"))}
+    return {"summary": summary, "claims": claims, "affects": affects, "wording_only": wording, "ai": ai, "ai_model": model}
 
 
 def claim_state(claim, sugg):
-    """accepted: every paragraph it supports was accepted; not accepted: one of them was declined (or taken back); open: otherwise.
-    A wording-only change has no claims. A claim that supports no paragraph can never be accepted."""
+    """Design section 3: a claim is accepted when at least one paragraph it rests on was accepted exactly as submitted; "not accepted" when every paragraph it
+    rests on was decided and none accepted; open while a decision that could still make it eligible remains (or when it rests on no paragraph)."""
     sts = [sugg[s]["status"] for s in claim.get("supports", []) if s in sugg]
     if not sts:
         return "open"
-    if any(x in ("rejected", "withdrawn") for x in sts):
-        return "not accepted"
-    return "accepted" if all(x == "accepted" for x in sts) else "open"
+    if any(x == "accepted" for x in sts):
+        return "accepted"
+    return "not accepted" if all(x in ("rejected", "withdrawn") for x in sts) else "open"
 
 
 def refresh(th, cid):
@@ -340,20 +458,22 @@ def refresh(th, cid):
     sugg = {s: th[s] for s in t.get("suggestions", []) if s in th}
     for c in t.get("claims", []):
         c["state"] = claim_state(c, sugg)
+        c["accepted_supports"] = [s for s in c.get("supports", []) if s in sugg and sugg[s]["status"] == "accepted"]
     sts = [x["status"] for x in sugg.values()]
     t["status"] = "open" if not sts or any(x == "open" for x in sts) else "decided"
 
 
 def records(t):
     """What an accepted claim becomes later (slice 4 does the writing): a `claim` record when it has a source or a result, a `proof-needed` check when it
-    needs evidence. Only claims of ACCEPTED paragraphs are listed; a declined paragraph leaves nothing behind."""
+    needs evidence. Only claims with at least one accepted paragraph are listed, and they keep only those paragraphs as their references."""
     out = []
     for c in t.get("claims", []):
         if c.get("state") != "accepted":
             continue
+        refs = c.get("accepted_supports") or []
         if c["evidence"] == "needs":
-            out.append({"check": {"kind": "proof-needed", "text": c["statement"], "settle": c.get("settle") or "", "state": "open"}})
+            out.append({"check": {"kind": "proof-needed", "text": c["statement"], "settle": c.get("settle") or "", "state": "open", "refs": refs}})
         else:
-            out.append({"claim": {"statement": c["statement"], "source": c.get("source") or "", "source_url": c.get("source_url") or "",
+            out.append({"claim": {"statement": c["statement"], "source": c.get("source") or "", "source_url": c.get("source_url") or "", "refs": refs,
                                   "note": "a change request of " + t.get("author", "a proposer")}})
     return out

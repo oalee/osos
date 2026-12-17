@@ -106,11 +106,13 @@ function liveIndicator() {
   i.title = L ? (L.connected ? 'Changes are shared as you type' : 'Your changes are kept and sent when the connection is back') : 'Live typing could not start, changes are saved when you pause';
 }
 setInterval(liveIndicator, 2000);
-function markSaved() { status.last = 'All changes saved ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); status(status.last); S.dirty = false; }
+const savedWord = () => (typeof isCopy === 'function' && isCopy() ? 'Saved in your copy' : 'All changes saved');   // (the count of changed paragraphs follows below)
+function markSaved() { status.last = savedWord() + ' ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); status(status.last); S.dirty = false; }
 function stopLive() { if (!S.live) return; try { source.bind(null); } catch {} S.live.destroy(); S.live = null; liveIndicator(); }
+/** Resolves to true only when the live service acknowledged that it holds everything (false: offline, or no answer in 3 seconds). */
 function liveFlush() {
-  const L = S.live; if (!L) return Promise.resolve();
-  return new Promise((res) => { const t = setTimeout(res, 3000); L.flushed = () => { clearTimeout(t); res(); }; L.send({ type: 'flush' }); if (!L.connected) { clearTimeout(t); res(); } });
+  const L = S.live; if (!L) return Promise.resolve(true);
+  return new Promise((res) => { if (!L.connected) return res(false); const t = setTimeout(() => res(false), 3000); L.flushed = () => { clearTimeout(t); res(true); }; L.send({ type: 'flush' }); });
 }
 /** Put a whole new text (restore, accept all) into the shared text as one small change. */
 function liveSetText(text) {
@@ -152,24 +154,27 @@ async function autosave(opts = {}) {
         if (getText() === text) { adopt(r.text, r.version, 'Merged with the latest changes of others.'); }
         else { setTimeout(() => scheduleSave(300), 0); }
       } else { S.version = r.version; S.saved = S.baseText = text; S.dirty = getText() !== text; }
-      status.last = 'All changes saved ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      status.last = savedWord() + ' ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
       status(status.last);
+      if (typeof isCopy === 'function' && isCopy()) refreshCopyState();   // the count of changed paragraphs follows the acknowledged save
       if (r.commit) toast('Version saved: ' + r.commit.subject.replace(/^Version: /, ''), 'ok');
       S.offline = false;
     } catch (e) {
       if (e.status === 409) { S.dirty = true; showConflict(text, e.data); status('Waiting for you: your change overlaps with someone else\'s'); }
       else if (e.status === 403 && e.data && e.data.restore) { S.refused = false; status('Not saved: ' + e.message); toast(e.message, 'err'); try { const f = await api('api/file?id=' + encodeURIComponent(S.id)); adopt(f.text, f.version); } catch { /* keep */ } }   // someone else's mark was removed or changed: the editor shows the server's text, the mark is back
       else if (e.status === 403 || e.status === 401 || e.status === 413) { S.refused = true; if (!S.quiet) { status('Not saved: ' + e.message); toast(e.message, 'err'); } if (e.status === 401) location.reload(); }
-      else if (e.status === 429) { status('Saving slowly: too many changes in a minute'); setTimeout(() => scheduleSave(), 5000); }
-      else { S.offline = true; status('Offline: your changes are kept and will be sent'); setTimeout(() => scheduleSave(), 5000); }
+      else if (e.status === 429) { status('Saving slowly: too many changes in a minute'); clearTimeout(S.retryT); S.retryT = setTimeout(() => scheduleSave(), 5000); }
+      else { S.offline = true; status('Offline: your changes are kept and will be sent'); clearTimeout(S.retryT); S.retryT = setTimeout(() => scheduleSave(), 5000); }
     } finally { S.saving = null; if (S.again) { S.again = false; scheduleSave(200); } }
     return ok;
   })();
   return S.saving;
 }
+/** Stops every pending or retrying save of the open document (used when its unsaved words are given up on purpose). */
+function cancelSaves() { clearTimeout(saveTimer); clearTimeout(S.retryT); S.again = false; S.dirty = false; }
 /** Resolves to true only when nothing of this document is left unsaved. */
 async function flushSave() {
-  if (S.live) { await liveFlush(); return true; }
+  if (S.live) return await liveFlush();   // a session that is offline or silent has not saved anything
   clearTimeout(saveTimer); if (S.saving) await S.saving;
   const ok = await autosave(); if (S.saving) await S.saving;
   return ok !== false && !S.dirty;
@@ -252,19 +257,20 @@ function dropMark(t, tid, it) {
     else { const x = findCritic(source.get()).find((i) => i.id === tid); if (x) source.replace(resolveItem(source.get(), x.index, 'reject'), source.view.state.selection.main.head); }
   } else removeMark(tid, it);
 }
-/** true when the server holds the document without the mark: saved, then read back */
-async function markGone(tid, id) {
-  if (S.id !== id) return false;
-  const ok = await flushSave(); if (!ok) return false;
-  try { const f = await api('api/file?id=' + encodeURIComponent(id)); return !f.text.includes('{>>' + tid + '<<}'); } catch { return false; }
+/** What the server holds for the document `id`: 'gone' (without the mark), 'unsaved' (our save was not acknowledged), 'present' (saved, yet the mark is still there)
+ *  or 'saved' (our save went through but the read-back failed). It works for the document by its own id, also after the person has opened another one. */
+async function markState(tid, id) {
+  if (S.id === id && !(await flushSave())) return 'unsaved';
+  try { const f = await api('api/file?id=' + encodeURIComponent(id)); return f.text.includes('{>>' + tid + '<<}') ? 'present' : 'gone'; } catch { return 'saved'; }
 }
-S.withdrawing = S.withdrawing || new Map();   // tid -> {id, tries}: taken back, the document save not yet acknowledged
+S.withdrawing = S.withdrawing || new Map();   // tid -> {id, tries, saved}: taken back, the removal not yet confirmed by a read-back
 async function settleWithdrawals() {
   for (const [tid, w] of [...S.withdrawing]) {
-    if (S.id !== w.id) continue;   // the document stays open until this is done (openFile refuses), so this only waits
-    const t = th(tid); if (t) dropMark(t, tid);
-    if (await markGone(tid, w.id)) { S.withdrawing.delete(tid); toast('Taken back. It is gone for everyone who reads this.', 'ok'); }
-    else w.tries++;
+    if (S.id === w.id) { const t = th(tid); if (t) dropMark(t, tid); }   // only the document it belongs to is ever edited
+    const s = await markState(tid, w.id);
+    if (s === 'gone') { S.withdrawing.delete(tid); toast('Taken back. It is gone for everyone who reads this.', 'ok'); continue; }
+    w.saved = s === 'saved' || s === 'present'; w.tries++;
+    if (w.tries >= 8) { S.withdrawing.delete(tid); toast('Removal not confirmed. Open the document it was in and take the comment back again.', 'warn', { label: 'Check again', fn: () => { S.withdrawing.set(tid, { ...w, tries: 0 }); settleWithdrawals(); } }); }
   }
   if (S.withdrawing.size) { clearTimeout(settleWithdrawals.t); settleWithdrawals.t = setTimeout(settleWithdrawals, 3000); }
   renderMargin();
@@ -275,13 +281,13 @@ async function withdrawThread(tid, it) {
   if (!r) return;   // refused: the message was shown
   dropMark(t, tid, it);
   S.refused = false; S.quiet = true;
-  let gone = false;
-  try { gone = await markGone(tid, S.id); } finally { S.quiet = false; }
-  if (S.refused) { clearTimeout(saveTimer); S.refused = false; try { const f = await api('api/file?id=' + encodeURIComponent(S.id)); adopt(f.text, f.version); gone = !f.text.includes('{>>' + tid + '<<}'); } catch { /* keep */ } renderMargin(); }
-  if (gone) return toast('Taken back. It is gone for everyone who reads this.', 'ok');
-  S.withdrawing.set(tid, { id: S.id, tries: 0 });   // not final: others can still read it until the document is saved
-  status('Taking it back: not final yet, trying again');
-  toast('Not final yet: the page could not be saved. It stays visible to others until it is; trying again.', 'warn');
+  const doc = S.id; let state = 'unsaved';
+  try { state = await markState(tid, doc); } finally { S.quiet = false; }
+  if (S.refused) { clearTimeout(saveTimer); S.refused = false; try { const f = await api('api/file?id=' + encodeURIComponent(S.id)); adopt(f.text, f.version); state = f.text.includes('{>>' + tid + '<<}') ? 'unsaved' : 'gone'; } catch { /* keep */ } renderMargin(); }
+  if (state === 'gone') return toast('Taken back. It is gone for everyone who reads this.', 'ok');
+  S.withdrawing.set(tid, { id: doc, tries: 0, saved: state === 'saved' || state === 'present' });   // not final: others can still read it until the document is saved
+  if (state === 'saved') { status('Removal saved. Checking that the comment is gone.'); toast('Removal saved. Checking that the comment is gone.', 'warn'); }
+  else { status('Taking it back: not final yet, trying again'); toast('Not final yet: the page could not be saved. It stays visible to others until it is; trying again.', 'warn'); }
   clearTimeout(settleWithdrawals.t); settleWithdrawals.t = setTimeout(settleWithdrawals, 3000);
 }
 function threadCard(t, it, { active, onFocus }) {
@@ -293,9 +299,10 @@ function threadCard(t, it, { active, onFocus }) {
     else if (add) body.append(el('span', { class: 'arrow' }, 'add '), el('ins', {}, short(add)));
     else body.append(el('span', { class: 'arrow' }, 'delete '), el('del', {}, short(del)));
     card.append(typeTag(t), el('div', { class: 'who' }, avatar(t.author, t.uid), el('b', {}, t.author), roleTag(t.author_role), el('span', { class: 'when' }, 'suggests · ' + fmtShort(t.created)), stateChip(t)), body);
+    if (t.change) card.append(el('div', { class: 'chlabel' }, changeLabel(t), ' ', aiTag(t) || ''), claimLines(t) || '', linkNote(t) || '', t.solo ? el('p', { class: 'hint' }, t.unplaced ? 'Lost its place. Choose where this belongs.' : 'The text changed here since this copy was made. Decide this one on its own.') : '');
     if (t.messages.length) card.append(messageEls(t));
     const row = el('div', { class: 'row' });
-    if (!S.reviewer) row.append(el('button', { class: 'btn small primary', onclick: (e) => { e.stopPropagation(); decide(t.id, 'accepted', it); } }, 'Accept'), el('button', { class: 'btn small', onclick: (e) => { e.stopPropagation(); composer({ title: 'Decline this suggestion', placeholder: 'Why? The person who suggested it will read this (you may leave it empty)', optional: true, submit: (why) => decide(t.id, 'rejected', it, why) }); } }, 'Reject'));
+    if (!S.reviewer) row.append(el('button', { class: 'btn small primary', onclick: (e) => { e.stopPropagation(); decide(t.id, 'accepted', it); } }, 'Accept'), el('button', { class: 'btn small', onclick: (e) => { e.stopPropagation(); if (t.change) askReason('Why are you declining this change?', (why) => decide(t.id, 'rejected', it, why)); else composer({ title: 'Decline this suggestion', placeholder: 'Why? The person who suggested it will read this (you may leave it empty)', optional: true, submit: (why) => decide(t.id, 'rejected', it, why) }); } }, t.change ? 'Decline…' : 'Reject'));
     card.append(row, withdrawRow(t, it) || '', replyBox(t, (v) => act({ action: 'reply', tid: t.id, text: v })));
   } else {
     const ty = typeOf(t);
@@ -432,14 +439,62 @@ function removeMark(tid, it) {
   if (S.view === 'rich') { const item = collectItems(rich.editor).find((x) => x.kind === 'comment' && x.ids && x.ids.includes(tid)); if (item) removeThread(rich.editor, item, tid); }
   else { const x = findCritic(source.get()).find((i) => i.ids && i.ids.includes(tid)); if (x) source.replace(removeThreadMark(source.get(), x, tid), source.view.state.selection.main.head); }
 }
+const isChangeSug = (t) => !!(t && t.kind === 'suggestion' && t.change);
+const opening = (s) => { const w = (s || '').split(/\s+/).filter(Boolean); return w.slice(0, 6).join(' ') + (w.length > 6 ? '…' : ''); };
+const changeLabel = (t) => `Change ${t.para} · ${opening(t.new_plain || t.old_plain)}`;
+const claimsOf = (t) => { const c = th(t.change); return c ? (c.claims || []).filter((x) => (x.supports || []).includes(t.id)) : []; };
+/** The claims that go with one proposed paragraph, and what would show a claim that still needs evidence. */
+function claimLines(t) {
+  const cl = claimsOf(t); if (!cl.length) return null;
+  return el('ul', { class: 'chclaims for-para' }, ...cl.map((x) => el('li', { class: 'chclaim st-' + (x.state || 'open').replace(' ', '-') }, el('span', { dir: 'auto' }, 'Claim: ' + x.statement + ' '),
+    x.evidence === 'needs' ? el('span', { class: 'evchip needs' }, 'Evidence needed' + (x.settle ? ' · ' + x.settle : '')) : el('span', { class: 'evchip has' }, 'Has evidence' + (x.source || x.source_url ? ' · ' + (x.source_url || x.source) : '')))));
+}
+/** A link that changed, or a change that is only formatting, which the paper words alone would hide. */
+function linkNote(t) {
+  const lb = (t.links_before || []).join(', '), la = (t.links_after || []).join(', ');
+  if (lb !== la) return el('p', { class: 'hint linknote', dir: 'auto' }, 'Link changed: ' + (lb || 'none') + ' → ' + (la || 'none'));
+  if (t.old_plain && t.new_plain && t.old_plain === t.new_plain && !t.conflict) return el('p', { class: 'hint linknote' }, 'Only formatting changed: the words are the same.');
+  return null;
+}
+const aiTag = (t) => (t && t.ai ? el('span', { class: 'aitag', title: t.ai_model ? 'Written with AI: ' + t.ai_model : 'The proposer says an AI wrote or rewrote this' }, 'Written with AI') : null);
+/** One server operation for proposed changes: it applies exactly the wording that was submitted, records the decision and the credit and saves, or does nothing. */
+async function decideChange(ids, status_, reason) {
+  if (!(await flushSave())) { toast('Your last changes are not saved yet. Try again in a moment.', 'warn'); return false; }
+  const shown = Object.fromEntries(ids.map((i) => [i, (th(i) || {}).new_plain || '']));
+  let r;
+  try { r = await api('api/changedecide', { id: S.id, status: status_, tids: ids, reason: reason || undefined, shown }); }
+  catch (e) {
+    toast(e.message, 'err');
+    if (e.status === 409) { try { const f = await api('api/file?id=' + encodeURIComponent(S.id)); setThreads(f.threads || []); if (!S.live) adopt(f.text, f.version); } catch { /* keep what is shown */ } }
+    return false;
+  }
+  setThreads(r.threads); if (!S.live) adopt(r.text, r.version);
+  toast(`${ids.length} change${ids.length === 1 ? '' : 's'} ${status_ === 'accepted' ? 'accepted' : 'declined'}.`, 'ok', { label: 'Undo', fn: async () => {
+    try { const u = await api('api/changeundo', { id: S.id, token: r.undo }); setThreads(u.threads); if (!S.live) adopt(u.text, u.version); toast('Undone.', 'ok'); } catch (e) { toast(e.message, 'err'); }
+  } });
+  return true;
+}
+function askReason(title, submit) { composer({ title, placeholder: 'Why are you declining this change? The person who proposed it will read this.', submit }); }
 async function decide(tid, status_, it, reason) {
+  if (isChangeSug(th(tid))) { if (status_ === 'rejected' && !reason) return askReason('Why are you declining this change?', (why) => decide(tid, status_, it, why)); return decideChange([tid], status_, reason); }
   const action = status_ === 'accepted' ? 'accept' : 'reject';
-  await api('api/decide', { id: S.id, items: [{ tid, status: status_, reason: reason || undefined }] }).then((r) => setThreads(r.threads)).catch((e) => toast(e.message, 'err'));
+  try { const r = await api('api/decide', { id: S.id, items: [{ tid, status: status_, reason: reason || undefined }] }); setThreads(r.threads); }
+  catch (e) { toast(e.message, 'err'); return false; }   // refused: nothing is applied to the text
   if (S.view === 'rich') { const item = collectItems(rich.editor).find((x) => x.id === tid); if (item) resolveSuggestion(rich.editor, item, action); }
   else { const x = findCritic(source.get()).find((i) => i.id === tid); if (x) source.replace(resolveItem(source.get(), x.index, action), source.view.state.selection.main.head); }
   await flushSave(); await act({ action: 'flush' });
 }
 async function decideAll(status_, only, reason) {
+  const items = findCritic(getText()).filter((x) => ['add', 'del', 'sub'].includes(x.type) && (!only || only.includes(x.id)));
+  const chg = items.filter((x) => isChangeSug(th(x.id)) && (only || !th(x.id).solo)).map((x) => x.id);   // "all" never takes the ones that need their own decision
+  const plainIds = items.filter((x) => !isChangeSug(th(x.id))).map((x) => x.id);
+  const lost = only ? only.filter((i) => isChangeSug(th(i)) && !chg.includes(i)) : [];   // proposed changes that have no mark in the text (they cannot be accepted)
+  if (chg.length + lost.length && status_ === 'rejected' && !reason) return askReason('Why are you declining?', (why) => decideAll(status_, only, why));
+  if (plainIds.length) await decidePlain(status_, plainIds, reason);
+  const todo = [...chg, ...lost];
+  if (todo.length) await decideChange(todo, status_, reason);
+}
+async function decidePlain(status_, only, reason) {
   const action = status_ === 'accepted' ? 'accept' : 'reject';
   const before = getText();
   let text = before;
@@ -702,7 +757,7 @@ function renderRevbar() {
   }
   bar.append(left, el('span', { class: 'grow' }));
   const all = Object.values(S.threads);
-  const sugg = all.filter((t) => t.kind === 'suggestion' && t.status === 'open').length;
+  const sugg = all.filter((t) => t.kind === 'suggestion' && t.status === 'open' && !(t.change && t.solo)).length;   // the ones that need their own decision are not part of "all"
   if (!S.reviewer && sugg > 0) bar.append(el('button', { class: 'btn small primary', onclick: () => decideAll('accepted') }, `Accept all (${sugg})`), el('button', { class: 'btn small', onclick: () => decideAll('rejected') }, 'Reject all'));
   const resolved = all.filter((t) => t.status === 'resolved' || (t.kind === 'suggestion' && (t.status === 'accepted' || t.status === 'rejected'))), lost = all.filter((t) => t.status === 'open' && !t.anchored && t.kind === 'comment');
   if (resolved.length || S.panel) bar.append(el('button', { class: 'btn small', id: 'btn-resolved', onclick: () => { S.panel = !S.panel; renderPanel(); } }, `Decided (${resolved.length})`));   // K10: not shown at zero
@@ -776,69 +831,98 @@ async function startCopy() {
   } catch (e) { toast(e.message, 'err'); }
 }
 async function throwCopy() {
-  if (!confirm('Throw your copy away? Everything you changed in it is deleted. The paper is not touched.')) return;
-  try { const r = await api('api/copy', { action: 'discard', label: S.copy.label }); S.id = null; S.copy = null; S.me = await api('api/me'); await loadFiles(); await openFile(r.start); toast('Your copy is gone.', 'ok'); }
+  if (!confirm('Delete your copy? Changes you already sent stay in the practice room.')) return;
+  try { const r = await api('api/copy', { action: 'discard', label: S.copy.label }); cancelSaves(); S.id = null; S.copy = null; S.me = await api('api/me'); await loadFiles(); await openFile(r.start); toast('Your copy is deleted.', 'ok'); }
   catch (e) { toast(e.message, 'err'); }
 }
 $('#btn-propose').addEventListener('click', () => { if (isCopy()) openSendForm(); else if (S.me.proposals.copy) openFile(`${S.me.proposals.copy}/${S.id.split('/').slice(1).join('/')}`); else startCopy(); });
+const WAITING = { new: '', waiting: 'Waiting for review', accepted: 'Already accepted', declined: 'Declined earlier' };
 async function openSendForm() {
   if (!(await flushSave())) return toast('Your last changes are not saved yet. Try again in a moment.', 'warn');
   let c; try { c = await api('api/copy?label=' + encodeURIComponent(S.copy.label)); } catch (e) { return toast(e.message, 'err'); }
-  const err = el('div', { class: 'ferr', role: 'alert' });
+  const err = el('div', { class: 'ferr', role: 'alert', tabindex: '-1' });
   if (!c.changes.length) return toast('Nothing is different in your copy yet. Change a paragraph first.', 'warn');
-  const summary = el('input', { type: 'text', id: 'fr-summary', required: true, maxlength: 300, placeholder: 'For example: Brighter lamps, earlier song' });
+  const out = c.changes.filter((x) => c.outstanding.includes(x.key));
+  if (!out.length) return toast('No new changes to send. ' + c.changes.map((x) => `Change ${x.n}: ${WAITING[x.state]}`).join(' · '), 'warn');
+  const summary = el('input', { type: 'text', id: 'fr-summary', required: true, maxlength: 300, dir: 'auto', placeholder: 'For example: Brighter lamps, earlier song' });
   const wording = el('input', { type: 'checkbox', id: 'fr-wording' });
   const claimsBox = el('div', { class: 'claims' });
+  let nclaim = 0;
   const mkClaim = () => {
-    const stmt = el('input', { type: 'text', class: 'cl-stmt', maxlength: 300, 'aria-label': 'The claim, in one sentence', placeholder: 'One sentence, for example: Bright lamps make blackbirds sing earlier.' });
-    const ev = el('select', { class: 'cl-ev', 'aria-label': 'What it rests on' }, el('option', { value: 'source' }, 'A source or a link'), el('option', { value: 'result' }, 'A result in this paper'), el('option', { value: 'needs' }, 'It still needs evidence'));
-    const src = el('input', { type: 'text', class: 'cl-src', maxlength: 300 }), settle = el('input', { type: 'text', class: 'cl-settle', maxlength: 300, 'aria-label': 'What would show it', placeholder: 'What would show it? (optional)' });
-    const sync = () => { const v = ev.value; src.hidden = v === 'needs'; settle.hidden = v !== 'needs'; src.placeholder = v === 'source' ? 'The source, or a link (https://…)' : 'Which result? For example: Table 2'; src.setAttribute('aria-label', v === 'source' ? 'The source or link' : 'Which result'); };
+    const k = ++nclaim;
+    const stmt = el('input', { type: 'text', id: 'cl-stmt-' + k, class: 'cl-stmt', maxlength: 300, dir: 'auto', placeholder: 'One sentence, for example: Bright lamps make blackbirds sing earlier.' });
+    const ev = el('select', { id: 'cl-ev-' + k, class: 'cl-ev' }, el('option', { value: 'source' }, 'A source or a link'), el('option', { value: 'result' }, 'A result in this paper'), el('option', { value: 'needs' }, 'It still needs evidence'));
+    const src = el('input', { type: 'text', id: 'cl-src-' + k, class: 'cl-src', maxlength: 300, dir: 'auto' }), settle = el('input', { type: 'text', id: 'cl-settle-' + k, class: 'cl-settle', maxlength: 300, dir: 'auto', placeholder: 'What would show it? (optional)' });
+    const srcL = el('label', { for: 'cl-src-' + k }, ''), setL = el('label', { for: 'cl-settle-' + k }, 'What would show it? (optional)');
+    const sync = () => { const v = ev.value; src.hidden = srcL.hidden = v === 'needs'; settle.hidden = setL.hidden = v !== 'needs'; srcL.textContent = v === 'source' ? 'The source, or a link' : 'Which result of this paper'; src.placeholder = v === 'source' ? 'https://… or a reference' : 'For example: Table 2'; };
     ev.addEventListener('change', sync); sync();
-    const paras = el('fieldset', { class: 'cl-paras' }, el('legend', {}, 'Which changed paragraphs does it support?'), ...c.changes.map((x) => el('label', { class: 'chk' }, el('input', { type: 'checkbox', value: String(x.n), checked: true }), ' ' + x.n)));
-    const row = el('div', { class: 'claim' }, stmt, ev, src, settle, paras, el('button', { type: 'button', class: 'btn small ghost', onclick: () => row.remove() }, 'Remove this claim'));
+    const only = out.length === 1;   // a lone changed paragraph is the default; with several, she chooses
+    const paras = el('fieldset', { class: 'cl-paras' }, el('legend', {}, 'Which changed paragraphs does it support?'), ...out.map((x) => el('label', { class: 'chk' }, el('input', { type: 'checkbox', value: x.key, checked: only }), ' ' + `Change ${x.n} · ${opening(x.after || x.before)}`)));
+    const row = el('div', { class: 'claim' }, el('label', { for: 'cl-stmt-' + k }, 'The claim, in one sentence'), stmt, el('label', { for: 'cl-ev-' + k }, 'What it rests on'), ev, srcL, src, setL, settle, paras,
+      el('button', { type: 'button', class: 'btn small ghost', onclick: () => row.remove() }, 'Remove this claim'));
     return row;
   };
   claimsBox.append(mkClaim());
   const claimsWrap = el('div', { class: 'claimswrap' }, el('h4', {}, 'What does your change claim?'), claimsBox, el('button', { type: 'button', class: 'btn small', id: 'fr-addclaim', onclick: () => claimsBox.append(mkClaim()) }, 'Add a claim'));
   wording.addEventListener('change', () => { claimsWrap.hidden = wording.checked; });
   const affects = AFFECT_KEYS.map((k) => el('label', { class: 'chk' }, el('input', { type: 'checkbox', value: k, class: 'fr-aff' }), ' ' + AFFECT_WORDS[k]));
-  const ai = el('input', { type: 'checkbox', id: 'fr-ai' });
-  const list = el('div', { class: 'plainchanges' }, ...c.changes.map((x) => el('div', { class: 'pchange' }, el('span', { class: 'plabel' }, 'Paragraph ' + x.n),
-    x.before && x.after ? wordMarks(x.before, x.after, 'ad', 'added') : el('p', { class: 'ptext', dir: 'auto' }, el('span', { class: x.after ? 'ad' : 'rm' }, x.after || x.before)))));
-  const go = el('button', { class: 'btn primary', id: 'fr-send', type: 'submit' }, 'Send to the author');
+  const ai = el('input', { type: 'checkbox', id: 'fr-ai' }), aiModel = el('input', { type: 'text', id: 'fr-aimodel', maxlength: 80, dir: 'auto', placeholder: 'For example: the name of the model' });
+  const aiRow = el('div', { class: 'airow', hidden: true }, el('label', { for: 'fr-aimodel' }, 'Which AI? (optional)'), aiModel);
+  ai.addEventListener('change', () => { aiRow.hidden = !ai.checked; });
+  const list = el('div', { class: 'plainchanges' }, ...out.map((x) => el('div', { class: 'pchange' }, el('span', { class: 'plabel' }, `Change ${x.n} · ${opening(x.after || x.before)}`),
+    x.before && x.after ? wordMarks(x.before, x.after, 'ad', 'added') : el('p', { class: 'ptext', dir: 'auto' }, el('span', { class: x.after ? 'ad' : 'rm' }, x.after || x.before)),
+    linkNote({ old_plain: x.before, new_plain: x.after, links_before: x.links_before, links_after: x.links_after }) || '')));
+  const rest = c.changes.filter((x) => !c.outstanding.includes(x.key));
+  const done = rest.length ? el('p', { class: 'hint' }, rest.map((x) => `Change ${x.n}: ${WAITING[x.state]}`).join(' · ')) : null;
+  const go = el('button', { class: 'btn primary', id: 'fr-send', type: 'submit' }, 'Send for others to review');
   const form = el('form', { class: 'modal send', role: 'dialog', 'aria-label': 'Send for review', novalidate: true },
-    el('h3', {}, 'Send for review'), el('p', {}, 'The author reads this and decides, paragraph by paragraph. You can keep working and send again.'),
-    el('h4', {}, 'What did you change?'), list, el('label', { for: 'fr-summary' }, 'In one line'), summary,
+    el('h3', {}, 'Send for review'), el('p', {}, 'Other guests can read and decide on what you send under your made-up name. They decide paragraph by paragraph. You can keep working and send again.'),
+    el('h4', {}, 'What did you change?'), list, done || '', el('label', { for: 'fr-summary' }, 'In one line'), summary,
     el('label', { class: 'chk' }, wording, ' Only wording: no new claim'), claimsWrap,
     el('h4', {}, 'What does it affect?'), el('div', { class: 'chks' }, ...affects),
-    el('h4', {}, 'Who wrote it?'), el('label', { class: 'chk' }, ai, ' An AI wrote or rewrote part of this'),
-    el('p', { class: 'hint' }, `The author reads this under your made-up name, ${S.me.name}. Please do not write names of people or accounts.`),
+    el('h4', {}, 'Who wrote it?'), el('label', { class: 'chk' }, ai, ' An AI wrote or rewrote part of this'), aiRow,
+    el('p', { class: 'hint' }, `They read it under your made-up name, ${S.me.name}. Please do not write names of people or accounts.`),
     err, el('div', { class: 'row end' }, el('button', { type: 'button', class: 'btn ghost', onclick: closeModal }, 'Cancel'), go));
   form.dataset.sticky = '1';
   form.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+  const fail = (msg, target) => { err.textContent = msg; err.focus(); if (target) setTimeout(() => target.focus(), 0); return false; };
   form.addEventListener('submit', async (e) => {
     e.preventDefault(); err.textContent = '';
-    if (!summary.value.trim()) { err.textContent = 'Say in one line what you changed.'; return summary.focus(); }
-    const claims = wording.checked ? [] : [...claimsBox.children].map((r) => {
+    if (!summary.value.trim()) return fail('Say in one line what you changed.', summary);
+    const rows = wording.checked ? [] : [...claimsBox.children];
+    const claims = rows.map((r) => {
       const ev = r.querySelector('.cl-ev').value, v = r.querySelector('.cl-src').value.trim();
       return { statement: r.querySelector('.cl-stmt').value, evidence: ev, source: /^https?:\/\//.test(v) ? '' : v, source_url: /^https?:\/\//.test(v) ? v : '', settle: r.querySelector('.cl-settle').value,
-        paragraphs: [...r.querySelectorAll('.cl-paras input:checked')].map((i) => +i.value) };
+        paragraphs: [...r.querySelectorAll('.cl-paras input:checked')].map((i) => i.value) };
     });
-    if (!wording.checked && !claims.length) { err.textContent = 'Add a claim, or tick "Only wording: no new claim".'; return $('#fr-addclaim').focus(); }
+    if (!wording.checked && !claims.length) return fail('Add a claim, or tick "Only wording: no new claim".', $('#fr-addclaim'));
     const bad = claims.findIndex((x) => !x.statement.trim());
-    if (bad >= 0) { err.textContent = 'Each claim needs a sentence.'; return claimsBox.children[bad].querySelector('.cl-stmt').focus(); }
+    if (bad >= 0) return fail('Each claim needs a sentence.', rows[bad].querySelector('.cl-stmt'));
+    const none = claims.findIndex((x) => !x.paragraphs.length);
+    if (none >= 0) return fail('Choose at least one paragraph for this claim.', rows[none].querySelector('.cl-paras input'));
     go.disabled = true;
     try {
-      const r = await api('api/copy', { action: 'send', copy: S.copy.label, summary: summary.value, wording_only: wording.checked, claims, affects: [...form.querySelectorAll('.fr-aff:checked')].map((i) => i.value), ai: ai.checked });
-      closeModal(); toast(`Sent to the author. You can keep working and send again.` + (r.both_wordings ? ` ${r.both_wordings} paragraph${r.both_wordings > 1 ? 's were' : ' was'} also changed in the text since your copy was made; the author sees both wordings.` : ''), 'ok');
+      const r = await api('api/copy', { action: 'send', copy: S.copy.label, fingerprint: c.fingerprint, summary: summary.value, wording_only: wording.checked, claims, affects: [...form.querySelectorAll('.fr-aff:checked')].map((i) => i.value), ai: ai.checked, ai_model: ai.checked ? aiModel.value : '' });
+      closeModal();
+      toast('Sent. Other guests can now read it and decide.' + (r.both_wordings ? ` ${r.both_wordings} paragraph${r.both_wordings > 1 ? 's were' : ' was'} also changed in the text since your copy was made; they see both wordings.` : '') + (r.unmapped ? ` ${r.unmapped} claim link${r.unmapped > 1 ? 's point' : ' points'} to a paragraph that needs no decision.` : '') + (r.unplaced ? ` ${r.unplaced} could not be placed in the text and is listed on its own.` : ''), 'ok', { label: 'Try reviewing your change', fn: tryReviewing });
       refreshCopyState();
-    } catch (e2) { go.disabled = false; err.textContent = e2.message; }
+    } catch (e2) {
+      go.disabled = false; err.textContent = e2.message;
+      if (e2.status === 409 && e2.data && e2.data.changed) err.append(' ', el('button', { type: 'button', class: 'btn small', onclick: () => { closeModal(); openSendForm(); } }, 'Check again'));
+      err.focus();
+    }
   });
   showModal(form); summary.focus();
 }
+/** After sending: the shared practice text, with the list of proposed changes open, as the person who decides would see it. */
+async function tryReviewing() {
+  if (!S.copy) return;
+  const target = `${S.copy.of}/${S.id.split('/').slice(1).join('/')}`;
+  if (await openFile(target) === false) return;
+  openChanges();
+}
 
-// The author's side: the Changes list. Each changed paragraph is one of the ordinary suggestions of the text; the buttons here decide them the same way.
+// The author's side: the list of proposed changes. Each changed paragraph is one of the ordinary suggestions of the text; the buttons here decide them with one server operation.
 function changeThreads() { return Object.values(S.threads).filter((t) => t.kind === 'change').sort((a, b) => (b.created || '').localeCompare(a.created || '')); }
 function paintChanges() {
   const box = $('#changes-box'); if (!box) return;
@@ -846,36 +930,45 @@ function paintChanges() {
   if (!list.length) box.append(el('p', {}, 'Nobody has proposed a change to this text yet.'));
   list.forEach((c) => {
     const sg = Object.values(S.threads).filter((t) => t.kind === 'suggestion' && t.change === c.id && t.status !== 'withdrawn').sort((a, b) => (a.para || 0) - (b.para || 0));
-    const open = sg.filter((t) => t.status === 'open');
+    const open = sg.filter((t) => t.status === 'open'), allable = open.filter((t) => !t.solo), solo = open.filter((t) => t.solo);
+    const mine = S.me && c.author === S.me.name;
     const card = el('section', { class: 'chcard', 'data-change': c.id },
-      el('div', { class: 'chhead' }, avatar(c.author, c.uid), el('b', {}, c.author), el('span', { class: 'when' }, ' proposes a change' + (c.sent > 1 ? ` (sent ${c.sent} times)` : '') + ' · ' + fmtShort(c.created)), c.ai ? el('span', { class: 'aitag', title: 'The proposer says an AI wrote or rewrote part of this' }, 'written with AI') : null),
+      el('div', { class: 'chhead' }, avatar(c.author, c.uid), el('b', {}, c.author + (mine ? ' (you)' : '')), el('span', { class: 'when' }, ' proposes a change' + (c.sent > 1 ? ` (sent ${c.sent} times)` : '') + ' · ' + fmtShort(c.created)), c.ai ? el('span', { class: 'aitag', title: 'The proposer says an AI wrote or rewrote part of this' }, 'Written with AI') : null),
       el('p', { class: 'chsum', dir: 'auto' }, c.summary),
       c.claims.length ? el('ul', { class: 'chclaims' }, ...c.claims.map((x) => el('li', { class: 'chclaim st-' + (x.state || 'open').replace(' ', '-') }, el('span', { dir: 'auto' }, x.statement + ' '),
-        el('span', { class: 'evchip ' + (x.evidence === 'needs' ? 'needs' : 'has') }, x.evidence === 'needs' ? 'Needs evidence' : 'Has evidence'), ' ',
+        x.evidence === 'needs' ? el('span', { class: 'evchip needs' }, 'Evidence needed' + (x.settle ? ' · ' + x.settle : '')) : el('span', { class: 'evchip has' }, 'Has evidence'), ' ',
         x.evidence !== 'needs' && (x.source || x.source_url) ? el('span', { class: 'src', dir: 'auto' }, x.source_url || x.source) : null, ' ',
-        x.state && x.state !== 'open' ? el('span', { class: 'evchip ' + (x.state === 'accepted' ? 'ok' : 'no') }, x.state === 'accepted' ? 'Accepted' : 'Not accepted') : null))) : el('p', { class: 'hint' }, 'Only wording: no new claim.'),
+        x.state && x.state !== 'open' ? el('span', { class: 'evchip ' + (x.state === 'accepted' ? 'ok' : 'no') }, x.state === 'accepted' ? 'Accepted' : 'Not accepted') : null,
+        x.unmapped ? el('span', { class: 'hint' }, ' Not tied to a paragraph that needs a decision.') : null))) : el('p', { class: 'hint' }, 'Only wording: no new claim.'),
       c.affects.length ? el('p', { class: 'hint' }, 'Affects: ' + c.affects.map((a) => AFFECT_WORDS[a] || a).join(', ')) : null);
     sg.forEach((t) => {
       const st = t.status === 'accepted' ? 'Accepted' : t.status === 'rejected' ? 'Declined' + (t.reason ? ': ' + t.reason : '') : '';
-      const row = el('div', { class: 'chpara st-' + t.status, 'data-tid': t.id }, el('span', { class: 'plabel' }, 'Paragraph ' + t.para),
-        t.conflict ? el('div', { class: 'both', role: 'note' }, el('b', {}, 'The text changed here since this copy was made. '), 'Both wordings:',
+      const keep = () => decideChange([t.id], 'rejected', 'Kept the current wording.');
+      const buttons = t.unplaced ? [el('button', { class: 'btn small ch-keep', onclick: keep }, 'Keep current wording')]
+        : t.conflict ? [el('button', { class: 'btn small ch-keep', onclick: keep }, 'Keep current wording'), el('button', { class: 'btn small primary ch-accept', onclick: () => decideChange([t.id], 'accepted') }, t.beside ? 'Keep both' : 'Use proposed wording')]
+        : [el('button', { class: 'btn small primary ch-accept', onclick: () => decideChange([t.id], 'accepted') }, 'Accept'),
+          el('button', { class: 'btn small ch-decline', onclick: () => askReason('Why are you declining this change?', (why) => decideChange([t.id], 'rejected', why)) }, 'Decline…')];
+      const row = el('div', { class: 'chpara st-' + t.status, 'data-tid': t.id }, el('span', { class: 'plabel' }, changeLabel(t)), ' ', aiTag(t) || '',
+        t.unplaced ? el('div', { class: 'both', role: 'note' }, el('b', {}, 'Lost its place. Choose where this belongs. '), 'Their change removes this paragraph, but other people have comments or suggestions in it. It cannot be applied here without losing those.',
+          el('div', { class: 'pside before' }, el('span', { class: 'plabel' }, 'The text now'), el('p', { class: 'ptext', dir: 'auto' }, t.theirs || ''))) :
+        t.conflict ? el('div', { class: 'both', role: 'note' }, el('b', {}, 'The text changed here since this copy was made. '), t.beside ? 'Other people have comments or suggestions in this paragraph, so their wording is offered as a new paragraph beside it. "Keep both" adds it and keeps the current one. To use their wording instead, decide the other suggestions on this paragraph first.' : 'Both wordings:',
           el('div', { class: 'pside before' }, el('span', { class: 'plabel' }, 'The text now'), el('p', { class: 'ptext', dir: 'auto' }, t.theirs || '(removed)')),
           el('div', { class: 'pside after' }, el('span', { class: 'plabel' }, 'Their wording'), el('p', { class: 'ptext', dir: 'auto' }, t.mine || '(removed)'))) :
         t.old_plain && t.new_plain ? el('div', {}, el('div', { class: 'pside before' }, el('span', { class: 'plabel' }, 'Before'), wordMarks(t.old_plain, t.new_plain, 'rm', 'removed')), el('div', { class: 'pside after' }, el('span', { class: 'plabel' }, 'After'), wordMarks(t.old_plain, t.new_plain, 'ad', 'added'))) :
         el('div', { class: 'pside ' + (t.new_plain ? 'after' : 'before') }, el('span', { class: 'plabel' }, t.new_plain ? 'Added' : 'Removed'), el('p', { class: 'ptext', dir: 'auto' }, el('span', { class: t.new_plain ? 'ad' : 'rm' }, t.new_plain || t.old_plain))),
-        st ? el('div', { class: 'chstate' }, st) : S.reviewer ? null : el('div', { class: 'row' },
-          el('button', { class: 'btn small primary ch-accept', onclick: () => decideAll('accepted', [t.id]) }, 'Accept'),
-          el('button', { class: 'btn small ch-decline', onclick: () => composer({ title: 'Decline this paragraph', placeholder: 'Why? The person who proposed it will read this (you may leave it empty)', optional: true, submit: (why) => decideAll('rejected', [t.id], why) }) }, 'Decline…')));
+        linkNote(t) || '', claimLines(t) || '',
+        st ? el('div', { class: 'chstate' }, st) : S.reviewer ? null : el('div', { class: 'row' }, ...buttons));
       card.append(row);
     });
-    if (open.length > 1 && !S.reviewer) card.append(el('div', { class: 'row' }, el('button', { class: 'btn primary ch-all', onclick: () => decideAll('accepted', open.map((t) => t.id)) }, `Accept all (${open.length})`)));
+    if (allable.length > 1 && !S.reviewer) card.append(el('div', { class: 'row' }, el('button', { class: 'btn primary ch-all', onclick: () => decideChange(allable.map((t) => t.id), 'accepted') }, `Accept all (${allable.length})`)));
+    if (solo.length && !S.reviewer) card.append(el('p', { class: 'hint' }, `${solo.length} change${solo.length > 1 ? 's need' : ' needs'} a decision of ${solo.length > 1 ? 'their own' : 'its own'}: it is not part of "Accept all".`));
     box.append(card);
   });
 }
 function openChanges() {
   S.changesOpen = true;
   const box = el('div', { id: 'changes-box' });
-  showModal(el('div', { class: 'modal wide changes', role: 'dialog', 'aria-label': 'Changes proposed' }, el('h3', {}, 'Changes proposed by others'), box,
+  showModal(el('div', { class: 'modal wide changes', role: 'dialog', 'aria-label': 'Proposed changes' }, el('h3', {}, 'Proposed changes'), box,
     el('div', { class: 'row end' }, el('button', { class: 'btn ghost', onclick: () => { S.changesOpen = false; closeModal(); } }, 'Close'))));
   paintChanges();
 }
@@ -1127,11 +1220,16 @@ $('#file-q').addEventListener('input', renderFiles);
 $('#btn-files').addEventListener('click', () => document.body.classList.toggle('nofiles'));
 
 async function openFile(id, opts = {}) {
-  if (S.id && S.id !== id) {
-    const saved = await flushSave();
-    if (!saved && !opts.discard) {   // the open document stays open until the server has it, or the person says to let it go
-      toast('Your last changes here are not saved yet, so this document stays open.', 'warn', { label: 'Leave without saving', fn: () => openFile(id, { discard: true }) });
-      return false;
+  if (S.id) {
+    if (opts.discard) cancelSaves();   // letting go on purpose: no retry may save these words after all
+    else {
+      const stillRemoving = [...S.withdrawing.values()].some((w) => w.id === S.id && !w.saved);
+      const saved = (await flushSave()) && !stillRemoving;
+      if (!saved) {   // the open document stays open until the server has it, or the person says to let it go (this holds for a click on the document that is already open, too)
+        toast('Your last changes here are not saved yet, so this document stays open. Keep editing, or discard them.', 'warn', { label: 'Discard unsaved edits', fn: () => openFile(id, { discard: true }) });
+        return false;
+      }
+      if (S.id === id) return true;   // nothing to reload: everything is saved and it is the same document
     }
     clearTimeout(saveTimer); leave(); stopLive();
   }
@@ -1156,7 +1254,7 @@ async function openFile(id, opts = {}) {
     // first visit (no view chosen yet): an author lands in Source when live typing works for this document (typing together only works there); otherwise Rich text
     if (S.landAuto && !S.reviewer && !S.me.guest && S.view === 'rich' && await startLive(id)) { S.landAuto = false; enterView('source'); status('Live: changes are shared as you type and saved without a button'); }
     else if (S.view === 'source' && await startLive(id)) { enterView(S.view); status('Live: changes are shared as you type and saved without a button'); }
-    if (f.uncommitted && !S.reviewer) { if (PHONE()) banner('Earlier edits are saved along with yours.'); else toast('This file already had changes in Git that are not committed. They are included in the next save.', 'warn'); }
+    if (f.uncommitted && !S.reviewer) { if (PHONE()) banner('Earlier edits are saved along with yours.'); else toast('This file already had earlier edits that were not saved to its history. They will be included in your next save.', 'warn'); }
     renderFiles(); renderRevbar();
     welcome();
     const h = location.hash.match(/p=(\d+)/);   // read the paragraph before the address is rewritten
@@ -1312,7 +1410,7 @@ async function openHistory() {
       try {
         const b = await api('api/blame?id=' + encodeURIComponent(S.id));
         who.replaceChildren(el('div', { class: 'hnote' }, b.note || ''), ...b.paragraphs.map((p) => el('div', { class: 'wp' + (p.heading ? ' head' : '') },
-          el('button', { class: 'wrow wname', title: 'Open the save that last changed this paragraph', onclick: () => show({ hash: p.hash, short: p.short, subject: p.how, change: '' }, null) }, el('b', {}, penName(p.author)), roleTag(p.role), el('span', { class: 'wdate' }, fmtDay(p.date))),
+          el('button', { class: 'wrow wname', title: 'Open the save that last changed this paragraph', onclick: () => show({ hash: p.hash, short: p.short, subject: p.how, change: '' }, null) }, el('b', {}, penName(p.author)), roleTag(p.role), p.ai ? el('span', { class: 'aitag' }, 'Written with AI') : null, el('span', { class: 'wdate' }, fmtDay(p.date))),
           el('p', { class: 'ptext', dir: 'auto' }, p.plain || p.text))));
         if (!b.paragraphs.length) who.append(el('div', { class: 'empty' }, 'Nothing saved yet.'));
         detail.replaceChildren(who);
