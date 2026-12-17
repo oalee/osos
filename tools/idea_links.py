@@ -22,6 +22,13 @@ def load():
         return (yaml.safe_load(f) or {}).get("links") or []
 
 
+def declared_idea_ids():
+    """the ideas that exist: records of kind idea and scope osos read by the record loader, never a bare mention in a link or a sentence"""
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    from osos_records import loader
+    return {i.split("/", 1)[1] for i, r in loader.load_all(ROOT).records.items() if r.get("kind") == "idea" and r.get("scope") == "osos"}
+
+
 def by_problem(lang_unused=None):
     """-> {problem id: [link, ...]} without the rejected ones."""
     out = {}
@@ -39,15 +46,15 @@ def by_idea():
     return out
 
 
-def check(idea_ids=None, problem_ids=None):
+def check(idea_ids=None, problem_ids=None, links=None):
+    """links: the rows to check (default: the file); a candidate text is checked in memory before it is written"""
     errs, seen = [], set()
     if idea_ids is None:
-        txt = open(os.path.join(ROOT, "site/map/graph.yml"), encoding="utf-8").read() + open(os.path.join(ROOT, "site/map/ideas.yml"), encoding="utf-8").read()
-        idea_ids = set(re.findall(r"\bI-\d{3}\b", txt))
+        idea_ids = declared_idea_ids()
     if problem_ids is None:
         d = os.path.join(ROOT, "site/problems")
         problem_ids = {f[:-4] for f in os.listdir(d) if f.endswith(".yml")}
-    for l in load():
+    for l in (load() if links is None else links):
         w = "%s: %s -> %s: " % (FILE, l.get("idea"), l.get("problem"))
         if l.get("idea") not in idea_ids:
             errs.append(w + "no such idea")
@@ -75,7 +82,10 @@ def set_state(idea, problem, state, commit=True):
     if not is_person():
         raise SystemExit("idea_links.py: only a person can %s a link: set OSOS_MADE_BY=person in your own shell" % {"accepted": "accept", "rejected": "reject"}[state])
     p = os.path.join(ROOT, FILE)
-    lines = open(p, encoding="utf-8").read().split("\n")
+    if commit and _dirty():
+        raise SystemExit("idea_links.py: %s has changes that are not committed, so a commit would carry them too; commit or stash them, or use --no-commit" % FILE)
+    with open(p, encoding="utf-8") as f:
+        lines = f.read().split("\n")
     hit = [i for i, ln in enumerate(lines) if re.search(r"\bidea: %s, problem: %s," % (re.escape(idea), re.escape(problem)), ln)]
     if len(hit) != 1:
         raise SystemExit("idea_links.py: no link %s -> %s" % (idea, problem))
@@ -86,17 +96,30 @@ def set_state(idea, problem, state, commit=True):
     if state == "accepted":
         ln = ln.rstrip().rstrip("}") + ", accepted_by: person}"
     lines[hit[0]] = ln
-    open(p, "w", encoding="utf-8").write("\n".join(lines))
-    errs = check()
+    new = "\n".join(lines)
+    # validate the candidate in memory: the file on disk is not touched unless the result is good
+    try:
+        rows = (yaml.safe_load(new) or {}).get("links") or []
+    except yaml.YAMLError as e:
+        raise SystemExit("idea_links.py: not written, the file would not parse: %s" % e)
+    errs = check(links=rows)
     if errs:
-        subprocess.run(["git", "-C", ROOT, "checkout", "--", FILE])
         raise SystemExit("idea_links.py: not written, the file would fail its check:\n  " + "\n  ".join(errs))
+    tmp = p + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(new)
+    os.replace(tmp, p)
     print("%s: %s -> %s" % (state, idea, problem))
     if commit:
         msg = "Idea link %s -> %s %s by a person.\n\nRecord: %s\nChange: link %s answers %s %s\nMade-by: person\n" % (
             idea, problem, state, idea, idea, problem, state)
         subprocess.run(["git", "-C", ROOT, "add", "--", FILE], check=True)
         subprocess.run(["git", "-C", ROOT, "commit", "-m", msg, "--", FILE], check=True)
+
+
+def _dirty():
+    p = subprocess.run(["git", "-C", ROOT, "status", "--porcelain", "--", FILE], capture_output=True, text=True)
+    return bool(p.stdout.strip())
 
 
 def main(argv):
