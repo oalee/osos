@@ -1,0 +1,91 @@
+/* The DRAFT of the landing page (/en/landing-draft/, tools/landing_draft.py, words: site/landing-draft.yml). Loaded after shell.css
+   and ladder.css (the video player). It stands on its own: it does not load vision.css, but it speaks the same visual language
+   as the vision page (the small kicker, the large headline, one colour and one number per part of the vision, the line with a dot
+   per step, the quiet "today" box), so the two pages read as one system. Phone first (375), then 700 and 960 and up.
+   Only logical properties, so the Farsi page mirrors by itself. */
+.ld{--c-learn:#2c5aa0;--c-check:#1f7551;--c-carry:#8a5d00;--c-together:#6f48a8;--on:#fff;--soft:#f1efe8;
+  max-width:1080px;margin:0 auto;padding:18px 16px 40px;box-sizing:border-box}
+[data-theme=dark] .ld{--c-learn:#7fb0ea;--c-check:#5fc79a;--c-carry:#e0b04a;--c-together:#b99cf0;--on:#14171a;--soft:#1f2429}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ld{--c-learn:#7fb0ea;--c-check:#5fc79a;--c-carry:#e0b04a;--c-together:#b99cf0;--on:#14171a;--soft:#1f2429}}
+.ld-k-learn{--k:var(--c-learn)}.ld-k-check{--k:var(--c-check)}.ld-k-carry{--k:var(--c-carry)}.ld-k-together{--k:var(--c-together)}
+.ld p{margin:0}
+.ld-draft{font-size:14px;line-height:1.4;color:var(--muted);background:var(--soft);border:1px dashed var(--line);border-radius:8px;padding:7px 12px;margin-bottom:14px!important}
+.ld-draft a{font-weight:600;white-space:nowrap}
+
+/* the opening: the name, the headline of the vision, what OSOS is, the video */
+.ld-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:4px 0 26px}
+.ld-kicker{font-size:14px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:8px!important}
+html[dir=rtl] .ld-kicker{letter-spacing:0;font-size:15px}
+.ld h1{font-size:clamp(29px,7.6vw,50px);line-height:1.1;margin:0 0 12px;font-weight:780;letter-spacing:-.01em;text-wrap:balance;max-width:17em}
+html[dir=rtl] .ld h1{line-height:1.4;letter-spacing:0}
+.ld-lead{font-size:17.5px;line-height:1.5;max-width:34em}
+.ld-vlink{margin-top:12px!important;font-size:16px}
+.ld-vlink a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:650}
+.ld-video .lad-video{margin:0;max-width:none}
+.ld-video .lad-player{margin:0}
+.ld-video[hidden]{display:none}
+
+/* small headings */
+.ld-h{font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+html[dir=rtl] .ld-h{letter-spacing:0;font-size:14.5px}
+
+/* the four things a person can do here: one card each, the whole card is the link */
+.ld-do ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.ld-do a{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:4px;align-items:center;height:100%;box-sizing:border-box;
+  background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--k);border-radius:12px;padding:14px 16px 12px;text-decoration:none;color:var(--text)}
+.ld-do a:hover{border-color:var(--k);background:var(--accent-bg)}
+.ld-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--k);color:var(--on);font-weight:700;font-size:15.5px;line-height:1}
+.ld-do strong{font-size:22px;line-height:1.2;font-weight:750}
+.ld-text,.ld-now,.ld-go{grid-column:1/-1}
+.ld-text{font-size:16.5px;line-height:1.45;margin-top:4px}
+.ld-now{font-size:14.5px;line-height:1.45;color:var(--muted);padding-inline-start:10px;border-inline-start:3px solid var(--k);margin-top:4px}
+.ld-now b{color:var(--text);font-weight:650}
+.ld-go{font-size:16px;font-weight:650;color:var(--accent);text-decoration:underline;text-underline-offset:2px;min-height:32px;display:flex;align-items:center;gap:6px;align-self:end}
+
+/* one real question, followed: a line with a dot per step; the last dot is open, because the work is */
+.ld-life{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;border-top:1px solid var(--line);margin-top:30px;padding:26px 0 6px;--k:var(--c-carry)}
+.ld-life h2{font-size:clamp(22px,5.4vw,30px);line-height:1.2;margin:0 0 6px;font-weight:750;text-wrap:balance}
+html[dir=rtl] .ld-life h2{line-height:1.45}
+.ld-lhead p{font-size:16px;line-height:1.5;color:var(--muted);max-width:30em}
+.ld-llinks{display:flex;flex-direction:column}
+.ld-llinks a{display:inline-flex;align-items:center;min-height:40px;font-weight:600;font-size:15.5px}
+.ld-chain{list-style:none;margin:0;padding:0;max-width:36em}
+.ld-chain li{position:relative;padding:0 0 18px;padding-inline-start:24px;border-inline-start:3px solid var(--k);margin-inline-start:8px;font-size:16px;line-height:1.45}
+.ld-chain li:nth-last-child(2){border-inline-start-style:dotted}
+.ld-chain li:last-child{padding-bottom:0;border-inline-start-color:transparent}
+.ld-chain li::before{content:"";position:absolute;inset-inline-start:-10.5px;top:2px;width:18px;height:18px;box-sizing:border-box;border-radius:50%;border:3.5px solid var(--k);background:var(--k)}
+.ld-chain li:last-child::before{background:var(--bg);border-style:dashed}
+.ld-chain b{display:block;font-size:14.5px;font-weight:700;color:var(--k)}
+.ld-what{display:block}
+.ld-note{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+
+/* what exists today, said once */
+.ld-today{background:var(--panel);border:1px solid var(--line);border-inline-start:4px solid var(--muted);border-radius:10px;padding:12px 14px;margin:30px 0 0}
+.ld-today h2{font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+html[dir=rtl] .ld-today h2{letter-spacing:0;font-size:14.5px}
+.ld-today p{font-size:15.5px;line-height:1.5;max-width:46em}
+
+/* the quiet links */
+.ld-quiet{padding-top:22px}
+.ld-quiet h2{font-size:15px;font-weight:700;color:var(--muted);margin:0 0 4px}
+.ld-quiet ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 22px;font-size:15px}
+.ld-quiet a{display:inline-flex;align-items:center;min-height:40px}
+.ld-bar .note{display:inline}
+
+@media (min-width:700px){
+  .ld-do ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:960px){
+  .ld{padding:26px 24px 56px}
+  .ld-hero{padding:18px 0 40px}
+  .ld-hero.ld-hasvideo{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:44px;align-items:center}
+  .ld-lead{font-size:20px}
+  .ld-do ol{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .ld-do a{grid-template-rows:auto auto 1fr auto;padding:16px 16px 12px}
+  .ld-text{align-self:start}
+  .ld-now{align-self:start}
+  .ld-life{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px 44px;grid-template-rows:auto 1fr;margin-top:44px;padding-top:40px}
+  .ld-chain{grid-column:2;grid-row:1/3}
+  .ld-llinks{grid-column:1;grid-row:2}
+  .ld-today{margin-top:40px}
+}

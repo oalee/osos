@@ -1,0 +1,145 @@
+# A DRAFT of the landing page for the author to compare with the live one: /en/landing-draft/ and /fa/landing-draft/.
+# NOT the landing page. Nothing links to it, search engines are told not to list it (noindex), and it changes nothing on /en/,
+# /fa/, site/landing.yml or the objective record: the author decides (docs/PAGE-MAP.md, section 2: a redesign of the landing is
+# shown as a preview first).
+# Written by tools/landing_draft.py (build hook tools/build_hooks/zzzzzzzzzzz-landing-draft.sh); styles: shell/landing-draft.css.
+# Why it exists and the structure it previews: docs/SYSTEM-REDESIGN-2026-12-17.md.
+#
+# The author (2026-12-17): "The draft kinda looks [like a] better landing page. I like the new vision draft. Although the whole
+# system and subsystems need redesign." And: "make the vision and landing page the best."
+#
+# How it differs from the vision page, so the two read as one system and do not repeat each other:
+#   - the vision page says the world we want, in four parts (learn, check, carry further, work together);
+#   - this page says what OSOS is and what a person can do here TODAY, under the same four words, and sends them on.
+# The headline is the vision's headline, typed here only because this is a draft (the live landing reads the vision sentence
+# from the objective record; if the author accepts this page, it will read it from the record too).
+#
+# What is NOT typed here: the video (the one the live landing shows, taken from the built landing page of the same language).
+#
+# Where the facts of `life` come from (read on 2026-12-17):
+#   step 1: site/problems/truth-about-iran-online.yml, `title` and `raised_by` (a sentence from a person, as the first case quotes it)
+#   step 2: the same file, facts[0] ("three small groups that stood out on Persian Twitter; most users were in no group") and its detail
+#   step 3: the same file, facts[0].detail ("It does not say who ran it or why") and facts[1] ("No tweet in the dataset has a human label")
+#   step 4: site/proposals/wlf-labelling.md ("Status: proposal, not started", "Funding: none yet", 3,000 tweets)
+# `today`: the same words as the vision draft of 2026-12-17.
+#
+# Provenance: AI DRAFT (claude-fable-5-2, 2026-12-17), not reviewed by a person. The `fa` block is an AI DRAFT TRANSLATION
+# (claude-fable-5-2, 2026-12-17), not checked by a native speaker.
+provenance:
+  made_by: "AI: claude-fable-5-2, from the author's direction of 2026-12-17"
+  model: claude-fable-5-2
+  date: "2026-12-17"
+  human_reviewed: false
+  fa: "AI draft translation (claude-fable-5-2, 2026-12-17), not checked by a native speaker"
+en:
+  dir: ltr
+  title: "Draft of the landing page · OSOS"
+  description: "A draft of the OSOS landing page, for comparison: science that everyone can learn, check and carry further."
+  draft_note: "A draft to compare, not the landing page."
+  draft_link: {text: "See the current page", href: "/en/"}
+  kicker: "OSOS · Open Source Open Science"
+  h1: "Science that everyone can learn, check and carry further"
+  lead: "OSOS is an open place to do science. The work is open, not only the result: every idea is kept with its evidence, its open questions and its history, so an idea can outlive the person who brought it."
+  vision_link: {text: "Read the vision", href: "/en/vision/"}
+  do_h: "What you can do here"
+  today_label: "Today:"
+  do:
+    - key: learn
+      verb: "Learn"
+      text: "Start from a question or a subject, in plain words, and go as deep as you want."
+      today: "a first course on how science works, and first videos."
+      link: {text: "Start learning", href: "/en/learn/"}
+    - key: check
+      verb: "Check"
+      text: "See what a claim rests on: the study, its data, who wrote it and every earlier version."
+      today: "one study can be followed from its question to its data."
+      link: {text: "Follow one real study", href: "/en/case/wlf-propaganda/"}
+    - key: carry
+      verb: "Carry further"
+      text: "Every idea is written down with who brought it and what is still open, so someone else can pick it up."
+      today: "the ideas of the first researcher. Writing is by invitation."
+      link: {text: "See the ideas", href: "/explore/#/ideas"}
+    - key: together
+      verb: "Work together"
+      text: "Say what is wrong in the world, see what is known about it, and weigh what could be done."
+      today: "the first problems are written up, each with its facts and sources."
+      link: {text: "See the problems", href: "/en/problems/"}
+  life:
+    h: "One question, followed"
+    sub: "This is how it works, on a real example from OSOS. Nothing here is finished, and the record says so."
+    steps:
+      - {did: "Someone asks", text: "“I can't tell what is true about Iran online.”", note: "A sentence from a person, as the first study quotes it."}
+      - {did: "A study brings evidence", text: "On Persian Twitter, during the Woman Life Freedom protests, three small groups of accounts stood out. Most users were in no group.", note: "The first study on OSOS."}
+      - {did: "A doubt stays on the record", text: "A group that stands out is a pattern in the data. It does not say who ran it or why, and no post has been read and labelled by a person.", note: "Written beside the finding, not hidden."}
+      - {did: "Open: someone can carry it on", text: "A proposal to have people label 3,000 posts is written up. It has not started and has no funding yet.", note: "The next person starts from here, not from zero."}
+    links:
+      - {text: "Read the study in short parts", href: "/en/case/wlf-propaganda/"}
+      - {text: "The problem and the proposal", href: "/en/problems/truth-about-iran-online/"}
+  today:
+    h: "Where this stands today"
+    text: "OSOS started in December 2026 and it is small: one researcher, a first paper being written, the first problems written up. Reading is open to everyone; writing is by invitation for now. Most of the text was drafted by AI and says so until a person has reviewed it."
+  more:
+    h: "Everything is in the open"
+    links:
+      - {text: "The projects", href: "/en/projects/"}
+      - {text: "What it has cost", href: "/en/finances/"}
+      - {text: "Who made what, people and AI", href: "/en/provenance/"}
+      - {text: "Every decision", href: "/en/decisions/"}
+      - {text: "The code and every change", href: "/git/osos/osos"}
+  foot_note: "A draft to compare. AI draft, not reviewed by a person"
+fa:   # AI draft translation (claude-fable-5-2, 2026-12-17), not checked by a native speaker
+  dir: rtl
+  title: "پیش‌نویسِ صفحهٔ اول · OSOS"
+  description: "پیش‌نویسی از صفحهٔ اولِ OSOS، برای مقایسه: علمی که هر کسی بتواند یاد بگیرد، بسنجد و ادامه بدهد."
+  draft_note: "این یک پیش‌نویس برای مقایسه است، نه صفحهٔ اول."
+  draft_link: {text: "صفحهٔ فعلی را ببینید", href: "/fa/"}
+  kicker: "OSOS · علم باز، متن‌باز"
+  h1: "علمی که هر کسی بتواند یاد بگیرد، بسنجد و ادامه بدهد"
+  lead: "OSOS جایی باز برای علم‌ورزی است. این‌جا خودِ کار باز است، نه فقط نتیجه: هر ایده با شواهدش، پرسش‌های بازش و سرگذشتش نگه داشته می‌شود، تا ایده بیشتر از کسی که آن را آورده عمر کند."
+  vision_link: {text: "چشم‌انداز را بخوانید", href: "/fa/vision/"}
+  do_h: "این‌جا چه کار می‌توانید بکنید"
+  today_label: "امروز:"
+  do:
+    - key: learn
+      verb: "یاد گرفتن"
+      text: "از یک پرسش یا یک موضوع شروع کنید، به زبان ساده، و تا هر عمقی که می‌خواهید پیش بروید."
+      today: "اولین درس دربارهٔ این‌که علم چطور کار می‌کند، و اولین ویدیوها."
+      link: {text: "یادگیری را شروع کنید", href: "/fa/learn/"}
+    - key: check
+      verb: "سنجیدن"
+      text: "ببینید هر ادعا به چه چیزی تکیه دارد: پژوهش، داده‌هایش، نویسنده‌اش و همهٔ نسخه‌های قبلی‌اش."
+      today: "یک پژوهش را می‌شود از پرسشش تا داده‌هایش دنبال کرد."
+      link: {text: "یک پژوهشِ واقعی را دنبال کنید", href: "/fa/case/wlf-propaganda/"}
+    - key: carry
+      verb: "ادامه دادن"
+      text: "هر ایده همراه با کسی که آن را آورده و آنچه هنوز باز مانده نوشته می‌شود، تا کس دیگری بتواند آن را ادامه بدهد."
+      today: "ایده‌های اولین پژوهشگر (به انگلیسی). نوشتن فعلاً با دعوت است."
+      link: {text: "ایده‌ها را ببینید", href: "/explore/?lang=fa#/ideas"}
+    - key: together
+      verb: "کار با هم"
+      text: "بگویید چه چیزی در دنیا ایراد دارد، ببینید درباره‌اش چه می‌دانیم، و راه‌های ممکن را بسنجید."
+      today: "اولین مسئله‌ها نوشته شده‌اند، هر کدام با واقعیت‌ها و منبع‌هایش."
+      link: {text: "مسئله‌ها را ببینید", href: "/fa/problems/"}
+  life:
+    h: "یک پرسش، از آغاز تا امروز"
+    sub: "کار این‌طور پیش می‌رود؛ این یک نمونهٔ واقعی از OSOS است. هیچ‌چیزِ آن تمام نشده، و همین هم نوشته شده است."
+    steps:
+      - {did: "کسی می‌پرسد", text: "«نمی‌توانم تشخیص دهم در اینترنت دربارهٔ ایران چه چیزی درست است.»", note: "جمله‌ای از یک نفر، همان‌طور که اولین پژوهش آن را نقل می‌کند."}
+      - {did: "یک پژوهش شواهد می‌آورد", text: "در توییتر فارسی، در روزهای اعتراض‌های «زن، زندگی، آزادی»، سه گروهِ کوچک از حساب‌ها برجسته بودند. بیشترِ کاربران در هیچ گروهی نبودند.", note: "اولین پژوهش در OSOS."}
+      - {did: "یک تردید ثبت می‌ماند", text: "گروهِ برجسته فقط الگویی در داده‌هاست. نمی‌گوید چه کسی آن را اداره می‌کرد یا چرا، و هیچ نوشته‌ای را یک آدم نخوانده و برچسب نزده است.", note: "کنارِ یافته نوشته شده، نه پنهان."}
+      - {did: "باز است: کسی می‌تواند ادامه‌اش بدهد", text: "پیشنهادی نوشته شده که آدم‌ها ۳٬۰۰۰ نوشته را برچسب بزنند. هنوز شروع نشده و بودجه‌ای ندارد.", note: "نفرِ بعدی از همین‌جا شروع می‌کند، نه از صفر."}
+    links:
+      - {text: "پژوهش را در بخش‌های کوتاه بخوانید", href: "/fa/case/wlf-propaganda/"}
+      - {text: "مسئله و پیشنهاد", href: "/fa/problems/truth-about-iran-online/"}
+  today:
+    h: "امروز کجا هستیم"
+    text: "OSOS در دسامبر ۲۰۲۶ شروع شده و هنوز کوچک است: یک پژوهشگر، اولین مقاله که در حال نوشته شدن است، و اولین مسئله‌ها که نوشته شده‌اند. خواندن برای همه آزاد است؛ نوشتن فعلاً با دعوت است. بیشترِ متن‌ها را هوش مصنوعی پیش‌نویس کرده است، و تا وقتی کسی آن‌ها را بازبینی نکرده، همین روی آن‌ها نوشته شده است."
+  more:
+    h: "همه‌چیز جلوی چشم همه است"
+    links:
+      - {text: "پروژه‌ها", href: "/fa/projects/"}
+      - {text: "هزینه‌ها تا امروز", href: "/fa/finances/"}
+      - {text: "چه کسی چه چیزی را ساخته، آدم‌ها و هوش مصنوعی", href: "/fa/provenance/"}
+      - {text: "همهٔ تصمیم‌ها", href: "/fa/decisions/"}
+      - {text: "کد و همهٔ تغییرها (به انگلیسی)", href: "/git/osos/osos"}
+  foot_note: "پیش‌نویس برای مقایسه. پیش‌نویس و ترجمهٔ هوش مصنوعی؛ هنوز هیچ‌کس آن را بازبینی نکرده است"
