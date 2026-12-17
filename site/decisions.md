@@ -2409,6 +2409,18 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Status history:**
   - 2026-12-17 raised by AI, not checked by a person
 
+(i-070)=
+### I-070 · Idea · proposed (2026-12-17)
+
+**Accommodate every kind of user, but start with what is manageable**
+
+`osos/I-070` · audience: general · Accommodate every kind of user, but start with what is manageable
+
+- **Idea:** The platform wants to serve everyone, every kind of user and way of working, which is a lot. In practice it starts with what is manageable: an Overleaf-like editor, a paper view, and a text view with comments.
+- **idea:** The author: "The platform is very big because it wants to accommodate everyone, every UX and user type, which is a lot; practically we start with what is manageable: Overleaf-like, a paper view, a text view with comments." (The author, 2026-12-17, put into plain English; recorded from the author's messages by AI.)
+- **Status history:**
+  - 2026-12-17 raised by AI, not checked by a person
+
 (project-osos-engineering)=
 ## OSOS engineering
 
