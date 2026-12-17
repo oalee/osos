@@ -2361,6 +2361,18 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Status history:**
   - 2026-12-17 raised by AI, not checked by a person
 
+(i-066)=
+### I-066 · Idea · proposed (2026-12-17)
+
+**An idea outlives the person who brought it**
+
+`osos/I-066` · audience: general · An idea outlives the person who brought it
+
+- **Idea:** Someone records an idea with its evidence and open questions; even a hundred years later someone else can pick it up and carry it further, and the record keeps the chain: who brought it, who doubted it, who carried it on, and why.
+- **idea:** The author: "We make it with a person behind it, but it is more than that: someone can bring the idea, and even a hundred years later someone else can work on it." (The author, 2026-12-17, put into plain English; recorded from the author's messages by AI.)
+- **Status history:**
+  - 2026-12-17 raised by AI, not checked by a person
+
 (project-osos-engineering)=
 ## OSOS engineering
 

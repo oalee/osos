@@ -84,3 +84,4 @@ ideas:
   I-063: {title: "Journals free to read and free to publish in", sentence: "Journals paid for by universities, societies and public money, with no fee to read and no fee to publish.", area: science, outside_platform: true}
   I-064: {title: "Authors keep the right to share their paper", sentence: "A funder or university requires authors to keep the right to post their accepted manuscript openly on the day it is published.", area: science, outside_platform: true}
   I-065: {area: science, infrastructures: [democratic]}
+  I-066: {area: science, infrastructures: [social]}
