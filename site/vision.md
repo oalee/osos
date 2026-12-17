@@ -42,9 +42,9 @@ On OSOS today: one study can be followed from its question to its data. Few text
 
 How we get there: papers are written on the platform and reviewed on the same page, with their data beside them. Every version is kept. A text written by AI says so until a person has reviewed it.
 
-(living-knowledge)=
 The world today: An idea often ends with the person who had it. Why something was rejected is rarely written down, so the same work is done again.
 
+(living-knowledge)=
 ### Anyone can carry an idea further, whoever they are and whenever they come
 
 Someone writes down an idea with its evidence and its open questions. Someone else can pick it up, next week or in a hundred years, and the record keeps the chain: who brought it, who doubted it, who carried it on, and why. You do not need a degree to be one of them: a question, a doubt, a correction or a piece of data is judged by its argument and its evidence, not by a name or a title.

@@ -183,9 +183,10 @@ def blocks(cfg, lang):
     t = cfg[lang]
     out = [("#", t["title"]), ("p", "%s. %s" % (t["h1"], t["lead"])), ("##", t["today"]["h"]), ("p", t["today"]["text"]), ("##", t["points_h"])]
     for p in t["points"]:
+        out.append(("p", "%s %s" % (t["was"], p["was"])))
         if p["key"] == "contribute":
-            out.append(("label", "(living-knowledge)="))   # older pages link to vision.md#living-knowledge
-        out += [("p", "%s %s" % (t["was"], p["was"])), ("###", p["h"]), ("p", p["text"])]
+            out.append(("label", "(living-knowledge)="))   # older pages link to vision.md#living-knowledge; a MyST label must stand right above its heading
+        out += [("###", p["h"]), ("p", p["text"])]
         if p.get("tree"):
             out += [("p", "%s: %s" % (p["tree"]["label"], " ".join("%s, %s (%s): %s" % (x["name"], x["when"], x["field"], x["text"]) for x in p["tree"]["nodes"])))]
         if p.get("chain"):
