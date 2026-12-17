@@ -79,6 +79,30 @@ home:
     h1: Science that everyone can learn, check and carry further
     lead: 'OSOS is an open place to do science. The work is open, not only the result: every idea is kept with its evidence, its open questions
       and its history, so an idea can outlive the person who brought it.'
+    # LANDING-VISION-01, 2026-12-17. Codex AI draft, not reviewed by a person.
+    vision_story:
+      alt: A locked notebook opens to drawings of ferns under a magnifying glass. Two people compare a drawing with a living fern.
+      steps:
+        - h: The world today
+          text: >-
+            You hear about a discovery, but you may have to pay to read the paper. Even if you can read it,
+            you may never see the data or learn what the researchers still doubt. If they stop,
+            how can you pick up where they left off?
+        - h: What could be
+          text: >-
+            Imagine every idea comes with its evidence, its history and the questions still open.
+            Years later, anyone could learn how it started, check the evidence and propose a change,
+            explaining what they think is true and why.
+        - h: Let’s build it together
+          text: >-
+            We’re trying this with OSOS itself. Review the ideas behind the platform, its design or its code.
+            Spot a problem? Raise an issue and suggest a fix. Or pick a problem we share and work on it
+            with others in the open.
+      links:
+        - {text: About, href: /en/about/}
+        - {text: Ideas, href: /explore/#/ideas}
+        - {text: Problems, href: /en/problems/}
+        - {text: Code on Git, href: /git/osos}
     do_h: What you can do here
     today_label: 'Today:'
     do:
@@ -165,6 +189,29 @@ home:
     h1: علمی که هر کسی بتواند یاد بگیرد، بسنجد و ادامه بدهد
     lead: 'OSOS جایی باز برای علم‌ورزی است. این‌جا خودِ کار باز است، نه فقط نتیجه: هر ایده با شواهدش، پرسش‌های بازش و سرگذشتش نگه داشته می‌شود،
       تا ایده بیشتر از کسی که آن را آورده عمر کند.'
+    # LANDING-VISION-01, 2026-12-17. Codex AI draft translation, not checked by a native speaker.
+    vision_story:
+      alt: دفتر قفل‌شده‌ای باز می‌شود. زیر ذره‌بین طرح‌هایی از سرخس دیده می‌شود. دو نفر یکی از طرح‌ها را با سرخسی زنده مقایسه می‌کنند.
+      steps:
+        - h: دنیای امروز
+          text: >-
+            خبر کشفی را می‌شنوید، اما شاید برای خواندن مقاله مجبور شوید پول بدهید. حتی اگر مقاله را بخوانید، شاید هرگز
+            داده‌ها را نبینید یا نفهمید پژوهشگران هنوز به چه چیزی شک دارند. اگر آن‌ها کار را کنار بگذارند،
+            شما چطور می‌توانید از همان‌جا ادامه بدهید؟
+        - h: چه می‌شود اگر…
+          text: >-
+            تصور کنید همراه هر ایده، شواهد، سرگذشت و پرسش‌های بی‌پاسخش هم بماند. سال‌ها بعد هر کسی می‌تواند
+            بفهمد ایده از کجا آمده، شواهد را بسنجد و تغییری پیشنهاد کند و بگوید چه چیزی را درست می‌داند و چرا.
+        - h: بیایید با هم بسازیم
+          text: >-
+            داریم همین روش را روی خودِ OSOS امتحان می‌کنیم. ایده‌های پشت این سامانه، طراحی یا کد آن را بررسی کنید.
+            ایرادی دیدید؟ آن را گزارش کنید و راه‌حلی پیشنهاد بدهید. یا یکی از مشکلات مشترکمان را انتخاب کنید
+            و در برابر چشم همه با دیگران برای حلش کار کنید.
+      links:
+        - {text: دربارهٔ ما, href: /fa/about/}
+        - {text: ایده‌ها, href: /explore/#/ideas}
+        - {text: مشکلات, href: /fa/problems/}
+        - {text: کد در گیت, href: /git/osos}
     do_h: این‌جا چه کار می‌توانید بکنید
     today_label: 'امروز:'
     do:
