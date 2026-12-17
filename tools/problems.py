@@ -647,6 +647,10 @@ def page(d, projs, bugs, rows=(), ds=(), lang="en"):
     if parent:
         meta.append('<span class="lbl">%s</span> <a href="%s%s/">%s</a>' % (e(s1["part_of"]), P, e(parent["id"]), loc(parent, "title", lang, W, False)))
     o.append('<p class="pmeta">%s</p><div class="slot" data-slot="metoo"></div>' % '</p><p class="pmeta">'.join(meta))
+    import life_strip
+    lk_ = idea_links_of(d, lang, _DIST[0]) or ([], [])
+    ideas_ = [{"title": t, "href": u, "state": "accepted", "why": w_} for u, t, _, w_ in lk_[0]] + [{"title": t, "href": u, "state": "proposed", "why": w_} for u, t, _, w_ in lk_[1]]
+    o.append(life_strip.render_html(life_strip.problem_strip(d, ideas_, {k: v.get("title") for k, v in projs.items()}), lang, problem=True))   # Brought, Evidence, Doubted, Carried on
     tp = topics()
     kn = []
     for x in d.get("knowledge") or []:

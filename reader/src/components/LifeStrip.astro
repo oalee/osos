@@ -1,0 +1,32 @@
+---
+// The life strip of an idea: Brought, Evidence, Doubted, Carried on (docs/SYSTEM-REDESIGN-2026-12-17.md slice 4). The data and the words are made
+// once, by tools/life_strip.py and site/map/life-strip.yml, and read here from api/graph-views.json; the Explorer draws the same data.
+import { lifeOf, lifeWords, hrefOf, byId } from '../lib/data.mjs';
+const { id, lang = 'en' } = Astro.props;
+const life = lifeOf(id), all = lifeWords;
+const W = all ? (all[lang] || all.en) : null;
+const fa = lang === 'fa';
+const link = (it) => {
+  const t = (fa && it.title_fa) || it.title;
+  const h = it.href ? it.href.replace('{lang}', lang) : it.id && byId.has(it.id) ? hrefOf(it.id, lang) : null;
+  return { t, h };
+};
+---
+{life && W && <section class="life" aria-labelledby="life-h" data-pagefind-ignore>
+  <h2 id="life-h" class="life-title">{W.title}</h2>
+  <ol class="life-steps">
+    {life.steps.map((s, i) => <li class={`life-step${s.items.length === 0 ? ' is-empty' : ''}`}>
+      <p class="life-head"><span class="life-n" aria-hidden="true">{fa ? ['۱','۲','۳','۴'][i] : i + 1}</span> <b>{W.steps[s.id].label}</b></p>
+      {s.items.length === 0 ? <p class="life-none">{W.steps[s.id].empty}</p> : <ul class="life-items">
+        {s.items.map((it) => { const { t, h } = link(it); return <li>
+          <span class="life-rel">{it.rel === 'raised_ai' && it.model ? W.rel.raised_ai_model.replace('{model}', it.model) : (W.rel[it.rel] || it.rel).replace('{by}', it.by || '')}</span>{' '}
+          {t && (h ? <a href={h} {...(fa && !it.title_fa ? { lang: 'en', dir: 'ltr' } : {})}>{t}</a> : <span {...(fa && !it.title_fa ? { lang: 'en', dir: 'ltr' } : {})}>{t}</span>)}
+          {it.proposed && <span class="life-prop"> {W.proposed}</span>}
+          {it.date && it.rel.startsWith('raised') && <span class="life-date" dir="ltr"> {it.date}</span>}
+          {it.why && <span class="life-why">{it.why}</span>}
+        </li>; })}
+        {s.more > 0 && <li class="life-more">{W.more.replace('{n}', String(s.more))}</li>}
+      </ul>}
+    </li>)}
+  </ol>
+</section>}

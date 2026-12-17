@@ -3,6 +3,7 @@
 // answer pair, related records, map and history, provenance. Content comes from the MyST page site/decisions.md (split at the record).
 import Base from '../layouts/Base.astro';
 import { recBlocks, recBlocksFa, recHref, hrefOf, groups, byId, mapUrl, historyUrl, decisionsFm, EXPLORE } from '../lib/data.mjs';
+import LifeStrip from './LifeStrip.astro';
 import { recordParts } from '../lib/records.mjs';
 import { textOf } from '../lib/mdast.mjs';
 import { ui } from '../lib/ui.mjs';
@@ -50,6 +51,8 @@ const sectionIds = parts.sections.map((s) => ({ id: s.id, label: s.label }));
       {it.qa_slug && <a class="btn" href={`/${lang}/questions/${it.qa_slug}/`}>{R.qaPage}</a>}
       <a class="btn" href={L('decisions')}>{R.index}</a>
     </div>
+
+    {letter === 'I' && <LifeStrip id={r.id} lang={lang} />}
 
     {pair.length > 0 && <section class="recpair" aria-labelledby="pair-h" data-pagefind-ignore>
       <h2 id="pair-h">{R.pairHead}</h2>

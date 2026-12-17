@@ -21,6 +21,9 @@ const projects = readJson('api/projects.json');
 const status = readJson('api/status.json');
 export const finances = readJson('api/finances.json', { projects: [], settings: {}, method: '' });
 export const people = readJson('api/people.json', { people: [] }).people;
+const viewsJson = readJson('api/graph-views.json', { nodes: [] });   // tools/ideas.py: the life strip of every idea (tools/life_strip.py)
+export const lifeWords = viewsJson.life_words || null;
+export const lifeOf = (id) => (viewsJson.nodes.find((n) => n.id === id) || {}).life || null;
 const qaJson = readJson('api/qa.json', { questions: [] });
 const faqJson = readJson('api/faq.json', { faqs: [] });
 // K9 fix 4: the problem page (site/problems/<id>.yml, tools/problems.py) that lists a proposal, the strip of a page (api/doors.json), the repo of a proposal (projects/repos.yml)

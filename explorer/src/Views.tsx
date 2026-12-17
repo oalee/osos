@@ -9,6 +9,7 @@ import { Mark, Path, inLens, isHub, isWritten, lensOf, QUIET, Track, loadViews, 
 import type { G, Invite, Nb, N, LensRow } from "./common";
 import { Ladder, RungScreen } from "./Ladder";
 import { GroupScreen } from "./Group";
+import { LifeStrip } from "./LifeStrip";
 import { Add, Me, Talk, YourTurn, pen, post, useStatus } from "./Add";
 import { Propose } from "./Propose";
 import { People, Profile } from "./Profile";
@@ -285,6 +286,7 @@ function Record({ g, via, wide, inv, n, ver, ws }: Ctx & { n: N }) {
             {vision && <p class="vis"><b>{vision.title}.</b> {vision.sentence}</p>}
             {lens && <TopicHead g={g} n={n} lens={lens} via={via} />}
             <PersonLine g={g} n={n} who={who} via={via} />
+            {n.kind === "idea" && <LifeStrip g={g} n={n} via={via} />}
             {n.path ? <Path g={g} n={n} /> : <Track g={g} n={n} />}
             <DecidedBy g={g} n={n} via={via} />
             {found && <StoryLines talk={found.talk} around={around} />}

@@ -1,0 +1,77 @@
+# Words of the life strip on every idea page and problem page (docs/SYSTEM-REDESIGN-2026-12-17.md sections 3.2 and 4, slice 4).
+# Read by tools/life_strip.py (data), the Explorer record page and the static record page, and tools/problems.py. AI draft, not reviewed by a person.
+# The Farsi words are an unreviewed AI draft for a native speaker to correct. An empty step is an invitation, never a made-up entry.
+en:
+  title: "Where this idea is in its life"
+  title_problem: "Where this problem is in its life"
+  proposed: "proposed"
+  more: "and {n} more"
+  steps:
+    brought: {label: "Brought", empty: "Who brought this is not on record yet."}
+    evidence: {label: "Evidence", empty: "No evidence on record yet."}
+    doubted: {label: "Doubted", empty: "No one has doubted this on record yet."}
+    carried: {label: "Carried on", empty: "No one has carried this on yet."}
+  rel:
+    raised_by: "Raised by"
+    raised_ai: "Raised by AI"
+    raised_ai_model: "Raised by AI ({model}), not checked by a person"
+    for_problem: "Brought for the problem"
+    came_from: "Came from the idea"
+    claim: "Claim"
+    research: "Research"
+    tried: "Tried"
+    fact: "Fact with a source"
+    challenge: "Doubted by"
+    challenge_answered: "Doubted by {by}, answered"
+    contradicts: "Contradicted by"
+    open_question: "Still open"
+    against: "Against"
+    led_to: "Led to the idea"
+    built_on: "Built on by"
+    implemented: "Made real as"
+    stage_underway: "Being worked on now"
+    stage_built: "Built"
+    decision: "Decision"
+    proposal: "Proposal"
+    project: "Project"
+    idea_for: "Idea for it"
+    outcome: "Answer"
+  today:
+    asked: "Raised"
+fa:
+  title: "این ایده در چرخهٔ زندگی‌اش کجاست"
+  title_problem: "این مسئله در چرخهٔ زندگی‌اش کجاست"
+  proposed: "پیشنهادی"
+  more: "و {n} مورد دیگر"
+  steps:
+    brought: {label: "مطرح‌شده", empty: "هنوز ثبت نشده که چه کسی این را مطرح کرده است."}
+    evidence: {label: "شواهد", empty: "هنوز شاهدی ثبت نشده است."}
+    doubted: {label: "مورد تردید", empty: "هنوز کسی در سابقه به این تردید نکرده است."}
+    carried: {label: "ادامه‌یافته", empty: "هنوز کسی این را ادامه نداده است."}
+  rel:
+    raised_by: "مطرح‌کننده"
+    raised_ai: "مطرح‌شده توسط هوش مصنوعی"
+    raised_ai_model: "مطرح‌شده توسط هوش مصنوعی ({model})، بررسی‌نشده توسط انسان"
+    for_problem: "برای مسئلهٔ"
+    came_from: "برآمده از ایدهٔ"
+    claim: "ادعا"
+    research: "پژوهش"
+    tried: "آزموده‌شده"
+    fact: "واقعیت با منبع"
+    challenge: "تردید از"
+    challenge_answered: "تردید از {by}، پاسخ داده شده"
+    contradicts: "مخالف با"
+    open_question: "هنوز باز است"
+    against: "برخلاف"
+    led_to: "منجر به ایدهٔ"
+    built_on: "پایهٔ کار"
+    implemented: "عملی‌شده به‌صورت"
+    stage_underway: "اکنون در دست کار است"
+    stage_built: "ساخته شده"
+    decision: "تصمیم"
+    proposal: "پیشنهاد"
+    project: "پروژه"
+    idea_for: "ایده برای آن"
+    outcome: "پاسخ"
+  today:
+    asked: "مطرح شد"

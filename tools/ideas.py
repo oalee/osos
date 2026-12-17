@@ -25,6 +25,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import field  # noqa: E402  (its record reader and plain-sentence helpers)
 import idea_links  # noqa: E402
+import life_strip  # noqa: E402
 IDEA_LINKS = idea_links.by_idea()
 
 MAX_SENTENCE = 140
@@ -937,6 +938,7 @@ def main(argv):
     api = os.path.join(dist, "api")
     os.makedirs(api, exist_ok=True)
     fold_people(data, api)
+    life_strip.attach(data)      # the life strip of every idea (docs/SYSTEM-REDESIGN-2026-12-17.md slice 4)
     json.dump(data, open(os.path.join(api, "graph-views.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("ideas: wrote %s/graph-views.json: %s" % (api, summary))
 
