@@ -1,0 +1,435 @@
+# The Contribute page, /en/contribute/ and /fa/contribute/: every word of it, in both languages.
+# Design: docs/design/contributor-path.md. NOT RENDERED YET: no builder reads this file until that design is built.
+# Placeholders the builder fills: {days} (join_days of site/chipin.yml), {paper} (a paper's title from the papers data),
+# {code} (the receipt of a request), {n} (a count), {name} (a pen name). Paper titles are never typed here.
+# Rules for whoever edits this file: never call the WLF study a thesis; no year for it; no handle, account name or tweet.
+# Languages (the author, 2026-12-18): paper writing is English only, so the paper track (`paper`, `wlf`) exists only under `en`.
+# The Farsi page offers `plain` instead (questions, answers and plain-language texts for the general public) plus the platform track.
+# AI draft (claude-fable-5-2, 2026-12-18), not reviewed by a person. The Farsi is an AI draft, not checked by a native speaker.
+
+switches:            # documentation of the switches the page obeys; the values live where `source` says
+  ask_to_join: {source: "site/chipin.yml ask_to_join.<site>", default: false, built: false}   # NOT BUILT: the future route. Until it is built the page always shows form.off
+  reader_reports: {source: "editor/config.json reader_reports", default: false}
+  wlf_text: {source: "site/chipin.yml wlf_text", default: false}
+papers:              # order on the page; title, status and address come from the papers data by slug
+  - {slug: open-science-civic-tech, track: open}
+  - {slug: wlf-propaganda, track: wlf}
+links:
+  tasks: "/{lang}/contribute/tasks/"
+  rules: "/{lang}/contribute/rules/"
+  readme: "/git/osos/osos/src/branch/main/README.md"
+  contributing: "/git/osos/osos/src/branch/main/CONTRIBUTING.md"
+  design: "/{lang}/how-it-works/#parts"
+  code: "/git/osos/osos"
+  papers: "/{lang}/papers/"
+  conduct: "/{lang}/code-of-conduct/"
+  decision_open: "/{lang}/decisions/#d-038"
+  questions: "/{lang}/questions/"
+  learn: "/{lang}/learn/"
+  en_page: "/en/contribute/#paper"
+  fa_page: "/fa/contribute/#plain"
+
+en:
+  entry: {label: "Contribute", paper_bar: "Improve this paper", system: "Improve the platform", landing: "Contribute: improve a paper or the platform"}
+  title: "Contribute to OSOS"
+  kicker: "Contribute"
+  h1: "Help make a paper or the platform better"
+  lead: "There are two things you can improve here: a paper, or OSOS itself. Both follow the same four steps. You can stop at any step, and you never have to give your real name."
+  plain_note: "Papers are written in English. Farsi speakers help in another way: with questions, answers and plain-language texts for the general public."
+  plain_link: "مشارکت به فارسی"
+  ai_note: "AI draft, not reviewed by a person."
+  today:
+    h: "What works today"
+    off: "Today you can read everything and check it. Sending something through the site is not built yet, so the steps below that need it are marked “not open yet”, and invitations come from the author directly. One person runs OSOS, and nobody else has contributed so far."
+    on: "Today you can read everything, and you can ask to join with the short form below. A person reads every request within {days} days."
+  tracks:
+    h: "What do you want to improve?"
+    paper: {name: "A paper", text: "Find an error, question a claim, improve the wording, add a source.", go: "Improve a paper"}
+    platform: {name: "The platform", text: "Code, design, Farsi, documentation, accessibility.", go: "Improve the platform"}
+  state: {open: "Open", invite: "By invitation", off: "Not open yet", proposed: "Proposed, not decided"}
+  steps_h: "The four steps"
+  after: "What happens next"
+  who: "Who decides"
+  time: "How long"
+  paper:
+    h: "Improve a paper"
+    intro: "Choose a paper. Each one says which steps are open for it. Papers are written, changed and reviewed in English."
+    open_now: "Open to invited contributors"
+    read: "Read the paper"
+    steps:
+      - name: "1. Read and report an error"
+        need: "No account."
+        text: "Read the paper. Under each paragraph there is “Report an error”. Say what is wrong and, if you can, where the right answer is."
+        after: "Your report is private until the author has read it. The author answers it: fixed, not an error (with the reason), or still open. An accepted report is listed on the paper's Errors tab."
+        who: "The author of the paper."
+        time: "Read within {days} days."
+        off: "Reporting from the page is not open yet. Until it is, keep the page link and the passage, and ask to join (step 2) when that opens."
+      - name: "2. Ask to join"
+        need: "No account. A short private note."
+        text: "Tell the author what you would like to do on this paper. Choose a pen name. A way to reach you is optional."
+        after: "You get a code. With the code you can see the answer on this page, without e-mail. If the answer is yes, it comes with your personal invitation link."
+        who: "The author of the paper, alone, for now."
+        time: "Answered within {days} days."
+        off: "This step is not built yet. For now invitations come from the author directly: if you know the author, ask."
+      - name: "3. Invited contributor"
+        need: "Your invitation link. No password, no Git."
+        text: "The link opens the paper in the shared editor under your pen name. You can comment, report errors, and change the text in your own copy. The paper itself does not change until the author accepts."
+        after: "You send your changes for review, each with what it claims and its source. The author accepts or declines each paragraph, and a declined one always comes with a reason you can read. Accepted text enters the next version, and the history names you."
+        who: "The author of the paper. An AI may draft or check, but it can never accept a change."
+        time: "Decided within {days} days of sending."
+      - name: "4. Maintainer of a part"
+        need: "Offered by the author after sustained accepted work."
+        text: "You look after one part of the paper, for example one section. You may accept other people's changes in that part, never your own."
+        after: "Your role is recorded with the paper. The author still releases each version."
+        who: "The author offers it, with the reason on record. You can say no."
+        time: "No fixed time."
+        proposed: "This step is a proposed rule. The author has not decided it yet."
+    none: "No paper is open for contributions yet."
+  wlf:
+    h: "The propaganda paper (Woman, Life, Freedom)"
+    off: "This paper is not open for contributions. It is a study of real accounts on Persian Twitter, and protecting the people in it comes first. You can read it and its method."
+    on_intro: "Part of this paper's text is open to invited contributors. The rest stays closed to protect the people in the study."
+    open_h: "Open for changes"
+    open: ["The introduction, the background chapters and the discussion: the prose only", "Figure captions"]
+    closed_h: "Never open"
+    closed: ["Tweets and their text", "Handles and account names", "Any table or figure with data about single accounts", "The data set itself"]
+    rule: "A proposed change that names an account, a handle or quotes a tweet is refused before it is stored."
+    read: "Read the paper"
+    method: "Read the method"
+  platform:
+    h: "Improve the platform"
+    intro: "OSOS is one of its own projects. Its code, design and decisions are public, and a better design should be able to replace this one."
+    areas_h: "Where help is needed"
+    areas:
+      - {id: code, name: "Code", text: "Python and JavaScript, no framework to learn. Start from a task."}
+      - {id: design, name: "Design", text: "Find where a page confuses people, and propose a better one."}
+      - {id: farsi, name: "Farsi", text: "The Farsi text is an AI draft. Read it as a native speaker and correct it."}
+      - {id: docs, name: "Documentation", text: "Make a page shorter, clearer or correct."}
+      - {id: a11y, name: "Accessibility", text: "Try a page with a keyboard or a screen reader and report what fails."}
+    dev_h: "For developers"
+    dev:
+      - {text: "Run OSOS on your computer", sub: "The README", href: readme}
+      - {text: "Tasks to pick up", sub: "Small first tasks, with size and skills", href: tasks}
+      - {text: "How to contribute code", sub: "Review, tests, credit and privacy (CONTRIBUTING)", href: contributing}
+      - {text: "The system design", sub: "Each part, what it runs on, what is missing", href: design}
+      - {text: "The code and every change", sub: "Public, no sign-in needed to read or copy", href: code}
+    licence: "Code is under the MIT licence. Text is under CC BY 4.0."
+    steps:
+      - name: "1. Read, run and report a fault"
+        need: "No account."
+        text: "Read the design, copy the code, run it. If something is broken or wrong, say so with the form below: choose “Something is wrong on the site”."
+        after: "A person reads it. A confirmed fault becomes a task on the task list, without your words unless you agree."
+        who: "The founder."
+        time: "Read within {days} days."
+        off: "Reporting through the site is not built yet. You can still read, copy and run everything, and prepare a change on your own computer."
+      - name: "2. Ask to join"
+        need: "No account. A short private note."
+        text: "Say what you would like to work on: a task from the list, or your own idea. Choose a pen name. A way to reach you is optional."
+        after: "You get a code to see the answer on this page. If the answer is yes, it says how you get access for your kind of work."
+        who: "The founder, alone, for now."
+        time: "Answered within {days} days."
+        off: "This step is not built yet, and accounts on the Git host are closed. For now invitations come from the founder directly: if you know the founder, ask."
+      - name: "3. Invited contributor"
+        need: "An invitation."
+        text: "For code: an account on the Git host under your pen name, your own copy of the code, and a change request. For words (Farsi, documentation): the same shared editor the papers use. For design and accessibility: your findings become tasks."
+        after: "One person other than you checks the change: tests, both languages, keyboard use, privacy. The founder accepts, declines with a reason, or asks for changes. An accepted change goes out with the next release."
+        who: "The founder. An AI may draft or check, but it can never accept a change."
+        time: "A first answer within {days} days."
+      - name: "4. Maintainer of an area"
+        need: "Offered by the founder after sustained accepted work."
+        text: "You look after one area, for example the Farsi text, accessibility or the editor. You may accept changes in that area after one other person has checked them."
+        after: "Your role is recorded in the public decisions. Releases stay with the founder for now."
+        who: "The founder offers it, with the reason on record. You can say no."
+        time: "No fixed time."
+        proposed: "This step is a proposed rule. The founder has not decided it yet."
+    decide:
+      h: "How a change to the platform is decided"
+      proposed: "Proposed rule, not yet decided by the author."
+      steps:
+        - "Propose: say what the problem is, who meets it, and what you would change. Include the option of doing nothing."
+        - "Open for comment: the proposal is public for 7 days. Small fixes (a typo, a broken link, a correction to the Farsi) skip this."
+        - "Decide: the founder accepts, declines or asks for changes, and answers every objection in writing."
+        - "Record: the decision, its reason and the change are linked in the public record. A declined proposal is kept, not erased."
+      more: "The full rule for code is in CONTRIBUTING"
+    tasks_none: "No tasks are listed right now. You can still report a fault or propose your own change."
+  credit:
+    h: "How your work is credited"
+    items:
+      - "Under the pen name you choose. A real name is never required, and you can keep one pen name across papers."
+      - "By role, not by rank. A paper lists each contributor with roles from the CRediT list (for example Validation, Writing: review and editing). Platform work uses the same idea: Software, Design, Translation, Documentation, Accessibility review."
+      - "From the record, not from memory. The history shows what you proposed, who accepted it and when."
+      - "AI is always labelled. Text or code drafted by an AI says so, with the model's name and who checked it. An AI is never listed as an author."
+      - "Co-authorship of a paper is offered under the authorship rule, which is still a draft."
+    rules_link: "The credit and authorship rules in full"
+    none: "Nobody but the founder has contributed yet. You would be the first."
+  leave:
+    h: "Leaving, and removing your name"
+    items:
+      - "You can stop at any time. You do not have to say why."
+      - "Once the form is built: to withdraw a request that is still waiting, enter your code below and press “Withdraw”. It is deleted at once."
+      - "To remove your name, ask in the editor or (once it is built) with the form below. Within {days} days your pen name is replaced by “a contributor (name removed)” on the pages, in the contributor lists and in every later version."
+      - "One honest limit: versions already published and the Git history keep the pen name as it was written. This is why we ask for a pen name and not your real name."
+  form:
+    h: "Ask to join"
+    private: "This note is private. Only the person who runs OSOS reads it. It is never published and never put in Git."
+    topic_l: "I want to"
+    topics:
+      - {id: paper, text: "Work on a paper"}
+      - {id: platform, text: "Work on the platform"}
+      - {id: fault, text: "Report that something is wrong on the site"}
+      - {id: remove, text: "Have my name removed"}
+    # the Farsi page has `plain` in place of `paper`
+    paper_l: "Which paper"
+    area_l: "Which kind of work (choose any)"
+    pen_l: "Pen name"
+    pen_hint: "The name your work will be credited under. Not your real name, unless you want that. Leave it empty and we suggest one."
+    text_l: "What would you like to do?"
+    text_hint: "Two or three sentences are enough. Please do not name other people."
+    reach_l: "How to reach you (optional)"
+    reach_hint: "An e-mail address or any other handle. Leave it empty and use your code to read the answer here."
+    send: "Send privately"
+    privacy: "No account, no cookies. Your network address is not stored. The note is deleted 30 days after it is answered."
+    off_h: "Asking to join is not built yet"
+    off: "This is how joining will work, but the form is not built yet. Until it is, the person who runs OSOS invites people directly. No date is promised."
+    off_today_h: "What you can do today"
+    off_today:
+      - "Read the papers and check them against their sources."
+      - "Keep the link and the passage of anything you find wrong."
+      - "Developers: copy the code, run it, pick a task and prepare your change on your own computer."
+      - "If you know the person who runs OSOS, ask them directly for an invitation."
+    off_why: "Why writing is not open yet"
+    checking: "Checking whether the form is open…"
+    sent_h: "Sent. Your code is {code}"
+    sent: "Write this code down. It is the only way to see the answer if you gave no way to reach you. A person reads your note within {days} days."
+    code_l: "Your code"
+    code_go: "See the answer"
+    withdraw: "Withdraw"
+    states:
+      waiting: "Your note is waiting to be read. It was sent {n} days ago."
+      invited: "Yes. Here is your personal invitation link. Do not share it."
+      answered: "The answer:"
+      declined: "Not this time. The reason:"
+      removed: "Your name has been removed."
+      withdrawn: "Your note has been deleted."
+      late: "This has taken longer than the {days} days we promised. We are sorry. Your note is still waiting."
+    errors:
+      short: "Please write a few words about what you would like to do."
+      long: "That is too long. Please keep it under 1,000 characters."
+      pen: "A pen name can have letters, spaces and hyphens, up to 48 characters."
+      private_words: "Please leave out links, handles and names of other people, then send again."
+      rate: "Too many notes from this connection. Please try again in a minute."
+      full: "The inbox is full for now. Nothing was sent. Please try again in a few days."
+      down: "Not sent: the service did not answer. Your text is still here. Please try again."
+      closed: "The form was switched off while you were writing. Nothing was sent. Your text is still here, so you can copy it."
+      code: "We do not know this code. Check it, or it may have been deleted 30 days after the answer."
+  rules_note: "Please read the code of conduct before you start."
+  writer:              # the reading page and the writer, docs/design/contributor-path.md section 6. English only.
+    report: "Report an error"
+    suggest: "Suggest an edit"
+    back: "Back to reading"
+    invite_only: "Suggesting is by invitation for now."
+    invite_link: "How to ask to join"
+    tracking: "You are suggesting. Your changes are marked and nothing in the paper changes until the author accepts."
+    panel_h: "Send for review"
+    changed: "{n} paragraphs changed"
+    claim_l: "What does this change claim?"
+    claim_none: "No new claim (wording only)"
+    claim_same: "Same claim as the paragraph above"
+    source_l: "Source"
+    source_hint: "A link, a reference in words, or a source from this paper's list."
+    source_missing: "A change that makes a claim needs a source."
+    send: "Send for review"
+    sent: "Sent. The author decides within {days} days. Follow it here:"
+    states: {waiting: "Waiting", review: "In review", accepted: "Accepted", declined: "Declined", back: "Sent back to you"}
+    declined: "Declined: {reason}"
+    revise: "Revise and send again"
+    accepted_by: "Your change was accepted by {name}."
+    in_version: "In version {n}"
+    changes_none: "No changes proposed yet."
+    name_once: "Your work here is credited as {name}. You can change this name before you send your first change."
+
+fa:
+  entry: {label: "مشارکت", paper_bar: "دربارهٔ این مقاله بپرسید یا متن ساده‌اش را بهتر کنید", system: "اوسوس را بهتر کنید", landing: "مشارکت: بپرسید، ساده توضیح بدهید یا خودِ اوسوس را بهتر کنید"}
+  title: "مشارکت در اوسوس"
+  kicker: "مشارکت"
+  h1: "کمک کنید علم برای همه فهمیدنی‌تر شود و خودِ اوسوس بهتر"
+  lead: "اینجا دو چیز را می‌توانید بهتر کنید: پرسش‌ها، پاسخ‌ها و متن‌های ساده‌ای که برای همه نوشته می‌شوند، یا خودِ اوسوس. هر دو چهار گام یکسان دارند. در هر گامی می‌توانید بایستید و هیچ‌وقت لازم نیست نام واقعی‌تان را بگویید."
+  ai_note: "پیش‌نویس هوش مصنوعی؛ هنوز هیچ انسانی آن را بازبینی نکرده است."
+  today:
+    h: "امروز چه چیزی کار می‌کند"
+    off: "امروز می‌توانید همه‌چیز را بخوانید و درستی‌اش را بسنجید. فرستادن پیام از راه سایت هنوز ساخته نشده است؛ برای همین کنار گام‌هایی که به آن نیاز دارند نوشته‌ایم «هنوز باز نیست» و فعلاً بنیان‌گذار خودش افراد را دعوت می‌کند. اوسوس را یک نفر اداره می‌کند و تا امروز کس دیگری در آن مشارکت نکرده است."
+    on: "امروز می‌توانید همه‌چیز را بخوانید و با فرم کوتاه پایین همین صفحه درخواست همکاری بدهید. هر درخواست را یک انسان تا {days} روز می‌خواند."
+  tracks:
+    h: "چه چیزی را می‌خواهید بهتر کنید؟"
+    plain: {name: "پرسش، پاسخ و متن‌های ساده", text: "بپرسید، به زبان ساده پاسخ بدهید، متن‌های فارسی را روشن‌تر کنید.", go: "کار روی پرسش‌ها و متن‌های ساده"}
+    platform: {name: "خودِ اوسوس", text: "کد، طراحی، متن فارسی، مستندات، دسترس‌پذیری.", go: "بهتر کردن اوسوس"}
+  state: {open: "باز", invite: "با دعوت", off: "هنوز باز نیست", proposed: "پیشنهاد است؛ هنوز تصمیمی گرفته نشده"}
+  steps_h: "چهار گام"
+  after: "بعد چه می‌شود"
+  who: "چه کسی تصمیم می‌گیرد"
+  time: "چقدر طول می‌کشد"
+  paper_note: "مقاله‌های علمی به انگلیسی نوشته می‌شوند؛ نوشتن، پیشنهاد تغییر و گزارش خطا در متن مقاله هم به انگلیسی است."
+  paper_link: "مشارکت در مقاله‌ها (صفحهٔ انگلیسی)"
+  plain:
+    h: "پرسش، پاسخ و متن‌های ساده"
+    intro: "هدف این بخش آن است که هر کسی، بدون پیشینهٔ دانشگاهی، بتواند بفهمد یک پژوهش چه می‌گوید و چه نمی‌گوید. کار شما پرسیدن، پاسخ دادن به زبان ساده و بهتر کردن متن‌های فارسی است."
+    where_h: "کجا را بخوانید"
+    where:
+      - {text: "پرسش‌ها و پاسخ‌ها", sub: "پرسش‌هایی که مردم می‌پرسند، با پاسخ کوتاه و منبع", href: questions}
+      - {text: "یادگیری", sub: "متن‌های ساده و درس‌ها", href: learn}
+    steps:
+      - name: "۱. بخوانید و بپرسید"
+        need: "حساب کاربری لازم نیست."
+        text: "پرسش‌ها و متن‌های ساده را بخوانید. اگر چیزی را نفهمیدید، پاسخی به نظرتان نادرست آمد یا پرسشی داشتید که جایش خالی است، همان را بگویید. پرسشِ خوب نشان می‌دهد متن کجا گنگ است."
+        after: "یک انسان پرسش شما را می‌خواند. پرسشی که پذیرفته شود با پاسخش به صفحهٔ پرسش‌ها می‌آید؛ اگر پاسخی هنوز نداریم، همین را می‌نویسیم."
+        who: "بنیان‌گذار."
+        time: "تا {days} روز خوانده می‌شود."
+        off: "فرستادن پرسش از راه سایت هنوز ساخته نشده است. تا آن زمان، پرسش و نشانی صفحه را برای خودتان نگه دارید."
+      - name: "۲. درخواست همکاری بدهید"
+        need: "حساب کاربری لازم نیست. یک یادداشت کوتاه و خصوصی."
+        text: "بگویید چه کاری می‌خواهید بکنید: پاسخ دادن به پرسش‌ها، ساده‌تر کردن یک متن، یا بازخوانی فارسیِ صفحه‌ها. یک نام مستعار انتخاب کنید. دادن راه تماس اختیاری است."
+        after: "یک کد می‌گیرید. با آن کد، پاسخ را در همین صفحه می‌بینید و به ایمیل نیازی نیست. اگر پاسخ مثبت باشد، پیوند دعوت شخصی‌تان هم همراهش است."
+        who: "فعلاً فقط بنیان‌گذار."
+        time: "تا {days} روز پاسخ می‌گیرید."
+        off: "این گام هنوز ساخته نشده است. فعلاً بنیان‌گذار خودش افراد را دعوت می‌کند؛ اگر او را می‌شناسید، از خودش بخواهید."
+      - name: "۳. مشارکت‌کنندهٔ دعوت‌شده"
+        need: "پیوند دعوت شما. نه گذرواژه می‌خواهد، نه گیت."
+        text: "پیوند، متن‌های ساده و پرسش‌ها را در ویرایشگر مشترک با نام مستعار شما باز می‌کند. می‌توانید به پرسشی پاسخ بدهید، پاسخی را روشن‌تر کنید یا متن فارسی را روان‌تر بنویسید. تا پذیرفته نشود، چیزی روی سایت تغییر نمی‌کند."
+        after: "هر پاسخ باید منبع داشته باشد و نباید بیشتر از آنچه خودِ مقاله می‌گوید ادعا کند. بنیان‌گذار هر تغییر را می‌پذیرد یا رد می‌کند و اگر رد کند، دلیلش را می‌نویسد تا شما بخوانید. متنِ پذیرفته‌شده منتشر می‌شود و نام شما در تاریخچه می‌ماند."
+        who: "بنیان‌گذار. هوش مصنوعی می‌تواند پیش‌نویس بنویسد یا بررسی کند، اما هیچ‌وقت نمی‌تواند تغییری را بپذیرد."
+        time: "تا {days} روز پس از فرستادن، تصمیم گرفته می‌شود."
+      - name: "۴. مسئول متن‌های فارسی"
+        need: "بنیان‌گذار پس از چند کارِ پذیرفته‌شده و پیوسته این را پیشنهاد می‌کند."
+        text: "بخشی از متن‌های فارسی به شما سپرده می‌شود؛ مثلاً پرسش‌های یک موضوع. می‌توانید تغییرهای دیگران را در آن بخش بپذیرید، اما تغییر خودتان را نه."
+        after: "نقش شما در تصمیم‌های عمومی ثبت می‌شود. انتشار فعلاً با بنیان‌گذار می‌ماند."
+        who: "بنیان‌گذار پیشنهاد می‌کند و دلیلش ثبت می‌شود. می‌توانید نپذیرید."
+        time: "زمان مشخصی ندارد."
+        proposed: "این گام فعلاً یک قاعدهٔ پیشنهادی است. بنیان‌گذار هنوز درباره‌اش تصمیم نگرفته است."
+    none: "هنوز پرسشی ثبت نشده است. نخستین پرسش را شما بپرسید."
+    safe: "دربارهٔ پژوهش‌هایی که به آدم‌های واقعی مربوط است، در پرسش و پاسخ از هیچ حساب، شناسه یا توییتی نام نبرید."
+  platform:
+    h: "بهتر کردن اوسوس"
+    intro: "اوسوس خودش یکی از پروژه‌های اوسوس است. کد، طراحی و تصمیم‌هایش عمومی است و اگر طرح بهتری پیدا شود، باید بتواند جای این یکی را بگیرد."
+    areas_h: "کجا به کمک نیاز داریم"
+    areas:
+      - {id: code, name: "کد", text: "پایتون و جاوااسکریپت؛ لازم نیست چارچوب تازه‌ای یاد بگیرید. از یکی از کارها شروع کنید."}
+      - {id: design, name: "طراحی", text: "ببینید کجای یک صفحه آدم را گیج می‌کند و طرح بهتری پیشنهاد کنید."}
+      - {id: farsi, name: "فارسی", text: "متن فارسی را هوش مصنوعی نوشته است. با چشم یک فارسی‌زبان بخوانید و درستش کنید."}
+      - {id: docs, name: "مستندات", text: "یک صفحه را کوتاه‌تر، روشن‌تر یا درست‌تر کنید."}
+      - {id: a11y, name: "دسترس‌پذیری", text: "یک صفحه را فقط با صفحه‌کلید یا با صفحه‌خوان امتحان کنید و بگویید کجا کار نمی‌کند."}
+    dev_h: "برای برنامه‌نویس‌ها"
+    dev:
+      - {text: "اوسوس را روی رایانهٔ خودتان اجرا کنید", sub: "راهنمای آغاز (README، به انگلیسی)", href: readme}
+      - {text: "کارهایی که می‌توانید بردارید", sub: "کارهای کوچک برای شروع، با اندازه و مهارت لازم", href: tasks}
+      - {text: "راهنمای مشارکت در کد", sub: "بازبینی، آزمون، ثبت سهم و حریم خصوصی (CONTRIBUTING، به انگلیسی)", href: contributing}
+      - {text: "طراحی سامانه", sub: "هر بخش چه می‌کند، روی چه اجرا می‌شود و چه کم دارد", href: design}
+      - {text: "کد و همهٔ تغییرها", sub: "عمومی است؛ برای خواندن و رونوشت گرفتن ورود لازم نیست", href: code}
+    licence: "کد با پروانهٔ MIT و متن با پروانهٔ CC BY 4.0 منتشر می‌شود."
+    steps:
+      - name: "۱. بخوانید، اجرا کنید و ایراد را گزارش کنید"
+        need: "حساب کاربری لازم نیست."
+        text: "طراحی را بخوانید، از کد رونوشت بگیرید و اجرایش کنید. اگر چیزی خراب یا نادرست است، با فرم پایین صفحه بگویید و گزینهٔ «چیزی در سایت درست کار نمی‌کند» را انتخاب کنید."
+        after: "یک انسان آن را می‌خواند. ایرادِ تأییدشده به فهرست کارها می‌رود؛ جمله‌های خودتان فقط با اجازهٔ شما آنجا می‌آید."
+        who: "بنیان‌گذار."
+        time: "تا {days} روز خوانده می‌شود."
+        off: "گزارش دادن از راه سایت هنوز ساخته نشده است. همچنان می‌توانید همه‌چیز را بخوانید، رونوشت بگیرید، اجرا کنید و تغییرتان را روی رایانهٔ خودتان آماده کنید."
+      - name: "۲. درخواست همکاری بدهید"
+        need: "حساب کاربری لازم نیست. یک یادداشت کوتاه و خصوصی."
+        text: "بگویید روی چه چیزی می‌خواهید کار کنید: یکی از کارهای فهرست، یا ایدهٔ خودتان. یک نام مستعار انتخاب کنید. دادن راه تماس اختیاری است."
+        after: "یک کد می‌گیرید تا پاسخ را در همین صفحه ببینید. اگر پاسخ مثبت باشد، در آن نوشته‌ایم برای کاری که انتخاب کرده‌اید چطور دسترسی می‌گیرید."
+        who: "فعلاً فقط بنیان‌گذار."
+        time: "تا {days} روز پاسخ می‌گیرید."
+        off: "این گام هنوز ساخته نشده است و ساختن حساب در میزبان گیت هم بسته است. فعلاً بنیان‌گذار خودش افراد را دعوت می‌کند؛ اگر او را می‌شناسید، از خودش بخواهید."
+      - name: "۳. مشارکت‌کنندهٔ دعوت‌شده"
+        need: "دعوت‌نامه."
+        text: "برای کد: یک حساب در میزبان گیت با نام مستعارتان، نسخه‌ای از کد برای خودتان و یک درخواست تغییر. برای متن (فارسی و مستندات): همان ویرایشگر مشترک. برای طراحی و دسترس‌پذیری: یافته‌های شما به فهرست کارها می‌رود."
+        after: "کسی جز خودتان تغییر را وارسی می‌کند: آزمون‌ها، هر دو زبان، کار با صفحه‌کلید و حریم خصوصی. بنیان‌گذار می‌پذیرد، با دلیل رد می‌کند یا اصلاح می‌خواهد. تغییرِ پذیرفته‌شده با انتشار بعدی روی سایت می‌آید."
+        who: "بنیان‌گذار. هوش مصنوعی می‌تواند پیش‌نویس بنویسد یا بررسی کند، اما هیچ‌وقت نمی‌تواند تغییری را بپذیرد."
+        time: "تا {days} روز نخستین پاسخ را می‌گیرید."
+      - name: "۴. مسئول یک حوزه"
+        need: "بنیان‌گذار پس از چند کارِ پذیرفته‌شده و پیوسته این را پیشنهاد می‌کند."
+        text: "یک حوزه به شما سپرده می‌شود؛ مثلاً متن فارسی، دسترس‌پذیری یا ویرایشگر. پس از آنکه یک نفر دیگر تغییری را وارسی کرد، می‌توانید آن را در حوزهٔ خودتان بپذیرید."
+        after: "نقش شما در تصمیم‌های عمومی ثبت می‌شود. انتشار فعلاً با بنیان‌گذار می‌ماند."
+        who: "بنیان‌گذار پیشنهاد می‌کند و دلیلش ثبت می‌شود. می‌توانید نپذیرید."
+        time: "زمان مشخصی ندارد."
+        proposed: "این گام فعلاً یک قاعدهٔ پیشنهادی است. بنیان‌گذار هنوز درباره‌اش تصمیم نگرفته است."
+    decide:
+      h: "دربارهٔ تغییر در اوسوس چطور تصمیم گرفته می‌شود"
+      proposed: "قاعدهٔ پیشنهادی؛ نویسنده هنوز درباره‌اش تصمیم نگرفته است."
+      steps:
+        - "پیشنهاد: بگویید مشکل چیست، چه کسانی با آن روبه‌رو می‌شوند و چه چیزی را تغییر می‌دهید. «هیچ کاری نکنیم» را هم در گزینه‌ها بیاورید."
+        - "نظرخواهی: پیشنهاد ۷ روز در دید همه می‌ماند. اصلاح‌های کوچک (غلط تایپی، پیوند خراب، اصلاح متن فارسی) این مرحله را ندارند."
+        - "تصمیم: بنیان‌گذار می‌پذیرد، رد می‌کند یا اصلاح می‌خواهد و به هر مخالفت کتبی پاسخ می‌دهد."
+        - "ثبت: تصمیم، دلیلش و خودِ تغییر در سابقهٔ عمومی به هم پیوند می‌خورند. پیشنهادِ ردشده پاک نمی‌شود؛ نگه داشته می‌شود."
+      more: "قاعدهٔ کامل برای کد در CONTRIBUTING آمده است"
+    tasks_none: "الان کاری در فهرست نیست. باز هم می‌توانید ایرادی را گزارش کنید یا تغییر خودتان را پیشنهاد بدهید."
+  credit:
+    h: "سهم شما چطور ثبت می‌شود"
+    items:
+      - "با نام مستعاری که خودتان انتخاب می‌کنید. نام واقعی هیچ‌وقت لازم نیست و می‌توانید یک نام مستعار را همه‌جا نگه دارید."
+      - "با نقش، نه با رتبه. کنار نام هر مشارکت‌کننده نقشش می‌آید: پاسخ به زبان ساده، ترجمه، بازخوانی فارسی، نرم‌افزار، طراحی، مستندات، بازبینی دسترس‌پذیری. مقاله‌ها برای این کار فهرست نقش‌های CRediT را به کار می‌برند."
+      - "از روی سابقه، نه از روی حافظه. تاریخچه نشان می‌دهد چه پیشنهادی دادید، چه کسی آن را پذیرفت و چه زمانی."
+      - "کار هوش مصنوعی همیشه برچسب دارد. متن یا کدی که هوش مصنوعی پیش‌نویسش را نوشته، همین را می‌گوید و نام مدل و کسی را که آن را وارسی کرده می‌آورد. هوش مصنوعی هیچ‌وقت در فهرست نویسندگان نمی‌آید."
+      - "پاسخ دادن به پرسش‌ها یا بهتر کردن متن ساده، شما را نویسندهٔ مقاله نمی‌کند. هم‌نویسندگی طبق «قاعدهٔ نویسندگی» پیشنهاد می‌شود که خودش هنوز پیش‌نویس است."
+    rules_link: "متن کامل قاعده‌های ثبت سهم و نویسندگی"
+    none: "تا امروز جز بنیان‌گذار کسی مشارکت نکرده است. شما می‌توانید نخستین نفر باشید."
+  leave:
+    h: "کنار رفتن و برداشتن نام"
+    items:
+      - "هر وقت بخواهید می‌توانید کنار بروید. لازم نیست دلیلی بیاورید."
+      - "وقتی فرم ساخته شد: برای پس گرفتن درخواستی که هنوز خوانده نشده، کدتان را پایین صفحه وارد کنید و «پس گرفتن» را بزنید. همان لحظه پاک می‌شود."
+      - "برای برداشتن نامتان، در ویرایشگر یا (وقتی ساخته شد) با فرم پایین صفحه درخواست بدهید. تا {days} روز، در صفحه‌ها، در فهرست مشارکت‌کنندگان و در همهٔ نسخه‌های بعدی به‌جای نام مستعارتان نوشته می‌شود «یک مشارکت‌کننده (نام برداشته شده)»."
+      - "یک محدودیت را هم باید روراست بگوییم: نسخه‌هایی که پیش‌تر منتشر شده‌اند و تاریخچهٔ گیت، نام مستعار را همان‌طور که نوشته شده نگه می‌دارند. برای همین است که نام مستعار می‌خواهیم، نه نام واقعی."
+  form:
+    h: "درخواست همکاری"
+    private: "این یادداشت خصوصی است. فقط کسی که اوسوس را اداره می‌کند آن را می‌خواند. هیچ‌وقت منتشر نمی‌شود و در گیت هم ثبت نمی‌شود."
+    topic_l: "می‌خواهم"
+    topics:
+      - {id: plain, text: "روی پرسش‌ها و متن‌های ساده کار کنم"}
+      - {id: question, text: "پرسشی بپرسم"}
+      - {id: platform, text: "روی خودِ اوسوس کار کنم"}
+      - {id: fault, text: "بگویم چیزی در سایت درست کار نمی‌کند"}
+      - {id: remove, text: "نامم برداشته شود"}
+    area_l: "چه نوع کاری (هر چند تا که می‌خواهید)"
+    pen_l: "نام مستعار"
+    pen_hint: "سهم شما با این نام ثبت می‌شود. نام واقعی‌تان را ننویسید، مگر اینکه خودتان بخواهید. اگر خالی بگذارید، ما یک نام پیشنهاد می‌کنیم."
+    text_l: "چه کاری می‌خواهید بکنید؟"
+    text_hint: "دو سه جمله کافی است. لطفاً از دیگران نام نبرید."
+    reach_l: "راه تماس با شما (اختیاری)"
+    reach_hint: "نشانی ایمیل یا هر شناسهٔ دیگری. اگر خالی بگذارید، پاسخ را با کدتان در همین صفحه می‌خوانید."
+    send: "فرستادن خصوصی"
+    privacy: "بدون حساب کاربری و بدون کوکی. نشانی شبکهٔ شما ذخیره نمی‌شود. یادداشت ۳۰ روز پس از پاسخ پاک می‌شود."
+    off_h: "درخواست همکاری هنوز ساخته نشده است"
+    off: "همکاری قرار است این‌طور آغاز شود، اما فرمش هنوز ساخته نشده است. تا آن زمان، کسی که اوسوس را اداره می‌کند خودش افراد را دعوت می‌کند. تاریخی هم وعده نمی‌دهیم."
+    off_today_h: "امروز چه کاری از شما برمی‌آید"
+    off_today:
+      - "پرسش‌ها و متن‌های ساده را بخوانید و ببینید کجا گنگ یا نادرست است."
+      - "اگر چیزی به نظرتان نادرست آمد، نشانی صفحه و همان تکه از متن را نگه دارید."
+      - "برنامه‌نویس‌ها: از کد رونوشت بگیرید، اجرایش کنید، یکی از کارها را بردارید و تغییرتان را روی رایانهٔ خودتان آماده کنید."
+      - "اگر کسی را که اوسوس را اداره می‌کند می‌شناسید، مستقیم از خودش دعوت‌نامه بخواهید."
+    off_why: "چرا نوشتن هنوز باز نیست"
+    checking: "در حال بررسی اینکه فرم باز است یا نه…"
+    sent_h: "فرستاده شد. کد شما: {code}"
+    sent: "این کد را جایی یادداشت کنید. اگر راه تماسی نداده‌اید، تنها راه دیدن پاسخ همین کد است. یک انسان یادداشت شما را تا {days} روز می‌خواند."
+    code_l: "کد شما"
+    code_go: "دیدن پاسخ"
+    withdraw: "پس گرفتن"
+    states:
+      waiting: "یادداشت شما هنوز خوانده نشده است. {n} روز پیش فرستاده شده."
+      invited: "بله. این پیوند دعوت شخصی شماست. آن را به کسی ندهید."
+      answered: "پاسخ:"
+      declined: "این بار نه. دلیل:"
+      removed: "نام شما برداشته شد."
+      withdrawn: "یادداشت شما پاک شد."
+      late: "بیشتر از {days} روزی که قول داده بودیم طول کشیده است. پوزش می‌خواهیم. یادداشت شما هنوز در نوبت است."
+    errors:
+      short: "لطفاً چند کلمه بنویسید که چه کاری می‌خواهید بکنید."
+      long: "خیلی بلند است. لطفاً کمتر از ۱٬۰۰۰ نویسه بنویسید."
+      pen: "نام مستعار می‌تواند حرف، فاصله و خط تیره داشته باشد و حداکثر ۴۸ نویسه باشد."
+      private_words: "لطفاً پیوند، شناسه و نام دیگران را بردارید و دوباره بفرستید."
+      rate: "از این اتصال پیام‌های زیادی رسیده است. لطفاً یک دقیقهٔ دیگر دوباره تلاش کنید."
+      full: "صندوق فعلاً پر است و چیزی فرستاده نشد. لطفاً چند روز دیگر دوباره تلاش کنید."
+      down: "فرستاده نشد؛ سرویس پاسخ نداد. متن شما سر جایش است. لطفاً دوباره تلاش کنید."
+      closed: "وقتی داشتید می‌نوشتید، فرم خاموش شد و چیزی فرستاده نشد. متن شما سر جایش است و می‌توانید از آن رونوشت بگیرید."
+      code: "این کد را نمی‌شناسیم. دوباره نگاهش کنید؛ شاید هم ۳۰ روز پس از پاسخ پاک شده باشد."
+  rules_note: "لطفاً پیش از شروع، آیین‌نامهٔ رفتاری را بخوانید."
