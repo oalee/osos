@@ -1,5 +1,5 @@
 # The Contribute page, /en/contribute/ and /fa/contribute/: every word of it, in both languages.
-# Design: docs/design/contributor-path.md. NOT RENDERED YET: no builder reads this file until that design is built.
+# Design: docs/design/contributor-path.md. Rendered by tools/contribute_page.py.
 # Placeholders the builder fills: {days} (join_days of site/chipin.yml), {paper} (a paper's title from the papers data),
 # {code} (the receipt of a request), {n} (a count), {name} (a pen name). Paper titles are never typed here.
 # Rules for whoever edits this file: never call the WLF study a thesis; no year for it; no handle, account name or tweet.
@@ -23,13 +23,15 @@ links:
   code: "/git/osos/osos"
   papers: "/{lang}/papers/"
   conduct: "/{lang}/code-of-conduct/"
-  decision_open: "/{lang}/decisions/#d-038"
+  decision_open: "/{lang}/decisions/#opening-writing"
+  faq: "/{lang}/faq/"
   questions: "/{lang}/questions/"
   learn: "/{lang}/learn/"
   en_page: "/en/contribute/#paper"
   fa_page: "/fa/contribute/#plain"
 
 en:
+  empty_tab: "none yet"
   entry: {label: "Contribute", paper_bar: "Improve this paper", system: "Improve the platform", landing: "Contribute: improve a paper or the platform"}
   title: "Contribute to OSOS"
   kicker: "Contribute"
@@ -40,13 +42,13 @@ en:
   ai_note: "AI draft, not reviewed by a person."
   today:
     h: "What works today"
-    off: "Today you can read everything and check it. Sending something through the site is not built yet, so the steps below that need it are marked “not open yet”, and invitations come from the author directly. One person runs OSOS, and nobody else has contributed so far."
-    on: "Today you can read everything, and you can ask to join with the short form below. A person reads every request within {days} days."
+    "off": "Today you can read everything and check it. Sending something through the site is not built yet, so the steps below that need it are marked “not open yet”, and invitations come from the author directly. One person runs OSOS, and nobody else has contributed so far."
+    "on": "Today you can read everything, and you can ask to join with the short form below. A person reads every request within {days} days."
   tracks:
     h: "What do you want to improve?"
     paper: {name: "A paper", text: "Find an error, question a claim, improve the wording, add a source.", go: "Improve a paper"}
     platform: {name: "The platform", text: "Code, design, Farsi, documentation, accessibility.", go: "Improve the platform"}
-  state: {open: "Open", invite: "By invitation", off: "Not open yet", proposed: "Proposed, not decided"}
+  state: {open: "Open", invite: "By invitation", "off": "Not open yet", proposed: "Proposed, not decided"}
   steps_h: "The four steps"
   after: "What happens next"
   who: "Who decides"
@@ -63,14 +65,14 @@ en:
         after: "Your report is private until the author has read it. The author answers it: fixed, not an error (with the reason), or still open. An accepted report is listed on the paper's Errors tab."
         who: "The author of the paper."
         time: "Read within {days} days."
-        off: "Reporting from the page is not open yet. Until it is, keep the page link and the passage, and ask to join (step 2) when that opens."
+        "off": "Reporting from the page is not open yet. Until it is, keep the page link and the passage, and ask to join (step 2) when that opens."
       - name: "2. Ask to join"
         need: "No account. A short private note."
         text: "Tell the author what you would like to do on this paper. Choose a pen name. A way to reach you is optional."
         after: "You get a code. With the code you can see the answer on this page, without e-mail. If the answer is yes, it comes with your personal invitation link."
         who: "The author of the paper, alone, for now."
         time: "Answered within {days} days."
-        off: "This step is not built yet. For now invitations come from the author directly: if you know the author, ask."
+        "off": "This step is not built yet. For now invitations come from the author directly: if you know the author, ask."
       - name: "3. Invited contributor"
         need: "Your invitation link. No password, no Git."
         text: "The link opens the paper in the shared editor under your pen name. You can comment, report errors, and change the text in your own copy. The paper itself does not change until the author accepts."
@@ -87,7 +89,7 @@ en:
     none: "No paper is open for contributions yet."
   wlf:
     h: "The propaganda paper (Woman, Life, Freedom)"
-    off: "This paper is not open for contributions. It is a study of real accounts on Persian Twitter, and protecting the people in it comes first. You can read it and its method."
+    "off": "This paper is not open for contributions. It is a study of real accounts on Persian Twitter, and protecting the people in it comes first. You can read it and its method."
     on_intro: "Part of this paper's text is open to invited contributors. The rest stays closed to protect the people in the study."
     open_h: "Open for changes"
     open: ["The introduction, the background chapters and the discussion: the prose only", "Figure captions"]
@@ -121,14 +123,14 @@ en:
         after: "A person reads it. A confirmed fault becomes a task on the task list, without your words unless you agree."
         who: "The founder."
         time: "Read within {days} days."
-        off: "Reporting through the site is not built yet. You can still read, copy and run everything, and prepare a change on your own computer."
+        "off": "Reporting through the site is not built yet. You can still read, copy and run everything, and prepare a change on your own computer."
       - name: "2. Ask to join"
         need: "No account. A short private note."
         text: "Say what you would like to work on: a task from the list, or your own idea. Choose a pen name. A way to reach you is optional."
         after: "You get a code to see the answer on this page. If the answer is yes, it says how you get access for your kind of work."
         who: "The founder, alone, for now."
         time: "Answered within {days} days."
-        off: "This step is not built yet, and accounts on the Git host are closed. For now invitations come from the founder directly: if you know the founder, ask."
+        "off": "This step is not built yet, and accounts on the Git host are closed. For now invitations come from the founder directly: if you know the founder, ask."
       - name: "3. Invited contributor"
         need: "An invitation."
         text: "For code: an account on the Git host under your pen name, your own copy of the code, and a change request. For words (Farsi, documentation): the same shared editor the papers use. For design and accessibility: your findings become tasks."
@@ -147,7 +149,7 @@ en:
       proposed: "Proposed rule, not yet decided by the author."
       steps:
         - "Propose: say what the problem is, who meets it, and what you would change. Include the option of doing nothing."
-        - "Open for comment: the proposal is public for 7 days. Small fixes (a typo, a broken link, a correction to the Farsi) skip this."
+        - "Open for comment: the proposal is public for {days} days. Small fixes (a typo, a broken link, a correction to the Farsi) skip this."
         - "Decide: the founder accepts, declines or asks for changes, and answers every objection in writing."
         - "Record: the decision, its reason and the change are linked in the public record. A declined proposal is kept, not erased."
       more: "The full rule for code is in CONTRIBUTING"
@@ -190,7 +192,8 @@ en:
     send: "Send privately"
     privacy: "No account, no cookies. Your network address is not stored. The note is deleted 30 days after it is answered."
     off_h: "Asking to join is not built yet"
-    off: "This is how joining will work, but the form is not built yet. Until it is, the person who runs OSOS invites people directly. No date is promised."
+    "off": "This is how joining will work, but the form is not built yet. Until it is, the person who runs OSOS invites people directly. No date is promised."
+    guest: "There is one guest account for testing. There is no sign-up."
     off_today_h: "What you can do today"
     off_today:
       - "Read the papers and check them against their sources."
@@ -249,6 +252,7 @@ en:
     name_once: "Your work here is credited as {name}. You can change this name before you send your first change."
 
 fa:
+  empty_tab: "هنوز موردی نیست"
   entry: {label: "مشارکت", paper_bar: "دربارهٔ این مقاله بپرسید یا متن ساده‌اش را بهتر کنید", system: "اوسوس را بهتر کنید", landing: "مشارکت: بپرسید، ساده توضیح بدهید یا خودِ اوسوس را بهتر کنید"}
   title: "مشارکت در اوسوس"
   kicker: "مشارکت"
@@ -257,13 +261,13 @@ fa:
   ai_note: "پیش‌نویس هوش مصنوعی؛ هنوز هیچ انسانی آن را بازبینی نکرده است."
   today:
     h: "امروز چه چیزی کار می‌کند"
-    off: "امروز می‌توانید همه‌چیز را بخوانید و درستی‌اش را بسنجید. فرستادن پیام از راه سایت هنوز ساخته نشده است؛ برای همین کنار گام‌هایی که به آن نیاز دارند نوشته‌ایم «هنوز باز نیست» و فعلاً بنیان‌گذار خودش افراد را دعوت می‌کند. اوسوس را یک نفر اداره می‌کند و تا امروز کس دیگری در آن مشارکت نکرده است."
-    on: "امروز می‌توانید همه‌چیز را بخوانید و با فرم کوتاه پایین همین صفحه درخواست همکاری بدهید. هر درخواست را یک انسان تا {days} روز می‌خواند."
+    "off": "امروز می‌توانید همه‌چیز را بخوانید و درستی‌اش را بسنجید. فرستادن پیام از راه سایت هنوز ساخته نشده است؛ برای همین کنار گام‌هایی که به آن نیاز دارند نوشته‌ایم «هنوز باز نیست» و فعلاً بنیان‌گذار خودش افراد را دعوت می‌کند. اوسوس را یک نفر اداره می‌کند و تا امروز کس دیگری در آن مشارکت نکرده است."
+    "on": "امروز می‌توانید همه‌چیز را بخوانید و با فرم کوتاه پایین همین صفحه درخواست همکاری بدهید. هر درخواست را یک انسان تا {days} روز می‌خواند."
   tracks:
     h: "چه چیزی را می‌خواهید بهتر کنید؟"
     plain: {name: "پرسش، پاسخ و متن‌های ساده", text: "بپرسید، به زبان ساده پاسخ بدهید، متن‌های فارسی را روشن‌تر کنید.", go: "کار روی پرسش‌ها و متن‌های ساده"}
     platform: {name: "خودِ اوسوس", text: "کد، طراحی، متن فارسی، مستندات، دسترس‌پذیری.", go: "بهتر کردن اوسوس"}
-  state: {open: "باز", invite: "با دعوت", off: "هنوز باز نیست", proposed: "پیشنهاد است؛ هنوز تصمیمی گرفته نشده"}
+  state: {open: "باز", invite: "با دعوت", "off": "هنوز باز نیست", proposed: "پیشنهاد است؛ هنوز تصمیمی گرفته نشده"}
   steps_h: "چهار گام"
   after: "بعد چه می‌شود"
   who: "چه کسی تصمیم می‌گیرد"
@@ -276,6 +280,7 @@ fa:
     where_h: "کجا را بخوانید"
     where:
       - {text: "پرسش‌ها و پاسخ‌ها", sub: "پرسش‌هایی که مردم می‌پرسند، با پاسخ کوتاه و منبع", href: questions}
+      - {text: "پرسش‌های رایج", sub: "پاسخ‌های کوتاه دربارهٔ اوسوس", href: faq}
       - {text: "یادگیری", sub: "متن‌های ساده و درس‌ها", href: learn}
     steps:
       - name: "۱. بخوانید و بپرسید"
@@ -284,14 +289,14 @@ fa:
         after: "یک انسان پرسش شما را می‌خواند. پرسشی که پذیرفته شود با پاسخش به صفحهٔ پرسش‌ها می‌آید؛ اگر پاسخی هنوز نداریم، همین را می‌نویسیم."
         who: "بنیان‌گذار."
         time: "تا {days} روز خوانده می‌شود."
-        off: "فرستادن پرسش از راه سایت هنوز ساخته نشده است. تا آن زمان، پرسش و نشانی صفحه را برای خودتان نگه دارید."
+        "off": "فرستادن پرسش از راه سایت هنوز ساخته نشده است. تا آن زمان، پرسش و نشانی صفحه را برای خودتان نگه دارید."
       - name: "۲. درخواست همکاری بدهید"
         need: "حساب کاربری لازم نیست. یک یادداشت کوتاه و خصوصی."
         text: "بگویید چه کاری می‌خواهید بکنید: پاسخ دادن به پرسش‌ها، ساده‌تر کردن یک متن، یا بازخوانی فارسیِ صفحه‌ها. یک نام مستعار انتخاب کنید. دادن راه تماس اختیاری است."
         after: "یک کد می‌گیرید. با آن کد، پاسخ را در همین صفحه می‌بینید و به ایمیل نیازی نیست. اگر پاسخ مثبت باشد، پیوند دعوت شخصی‌تان هم همراهش است."
         who: "فعلاً فقط بنیان‌گذار."
         time: "تا {days} روز پاسخ می‌گیرید."
-        off: "این گام هنوز ساخته نشده است. فعلاً بنیان‌گذار خودش افراد را دعوت می‌کند؛ اگر او را می‌شناسید، از خودش بخواهید."
+        "off": "این گام هنوز ساخته نشده است. فعلاً بنیان‌گذار خودش افراد را دعوت می‌کند؛ اگر او را می‌شناسید، از خودش بخواهید."
       - name: "۳. مشارکت‌کنندهٔ دعوت‌شده"
         need: "پیوند دعوت شما. نه گذرواژه می‌خواهد، نه گیت."
         text: "پیوند، متن‌های ساده و پرسش‌ها را در ویرایشگر مشترک با نام مستعار شما باز می‌کند. می‌توانید به پرسشی پاسخ بدهید، پاسخی را روشن‌تر کنید یا متن فارسی را روان‌تر بنویسید. تا پذیرفته نشود، چیزی روی سایت تغییر نمی‌کند."
@@ -332,14 +337,14 @@ fa:
         after: "یک انسان آن را می‌خواند. ایرادِ تأییدشده به فهرست کارها می‌رود؛ جمله‌های خودتان فقط با اجازهٔ شما آنجا می‌آید."
         who: "بنیان‌گذار."
         time: "تا {days} روز خوانده می‌شود."
-        off: "گزارش دادن از راه سایت هنوز ساخته نشده است. همچنان می‌توانید همه‌چیز را بخوانید، رونوشت بگیرید، اجرا کنید و تغییرتان را روی رایانهٔ خودتان آماده کنید."
+        "off": "گزارش دادن از راه سایت هنوز ساخته نشده است. همچنان می‌توانید همه‌چیز را بخوانید، رونوشت بگیرید، اجرا کنید و تغییرتان را روی رایانهٔ خودتان آماده کنید."
       - name: "۲. درخواست همکاری بدهید"
         need: "حساب کاربری لازم نیست. یک یادداشت کوتاه و خصوصی."
         text: "بگویید روی چه چیزی می‌خواهید کار کنید: یکی از کارهای فهرست، یا ایدهٔ خودتان. یک نام مستعار انتخاب کنید. دادن راه تماس اختیاری است."
         after: "یک کد می‌گیرید تا پاسخ را در همین صفحه ببینید. اگر پاسخ مثبت باشد، در آن نوشته‌ایم برای کاری که انتخاب کرده‌اید چطور دسترسی می‌گیرید."
         who: "فعلاً فقط بنیان‌گذار."
         time: "تا {days} روز پاسخ می‌گیرید."
-        off: "این گام هنوز ساخته نشده است و ساختن حساب در میزبان گیت هم بسته است. فعلاً بنیان‌گذار خودش افراد را دعوت می‌کند؛ اگر او را می‌شناسید، از خودش بخواهید."
+        "off": "این گام هنوز ساخته نشده است و ساختن حساب در میزبان گیت هم بسته است. فعلاً بنیان‌گذار خودش افراد را دعوت می‌کند؛ اگر او را می‌شناسید، از خودش بخواهید."
       - name: "۳. مشارکت‌کنندهٔ دعوت‌شده"
         need: "دعوت‌نامه."
         text: "برای کد: یک حساب در میزبان گیت با نام مستعارتان، نسخه‌ای از کد برای خودتان و یک درخواست تغییر. برای متن (فارسی و مستندات): همان ویرایشگر مشترک. برای طراحی و دسترس‌پذیری: یافته‌های شما به فهرست کارها می‌رود."
@@ -358,7 +363,7 @@ fa:
       proposed: "قاعدهٔ پیشنهادی؛ نویسنده هنوز درباره‌اش تصمیم نگرفته است."
       steps:
         - "پیشنهاد: بگویید مشکل چیست، چه کسانی با آن روبه‌رو می‌شوند و چه چیزی را تغییر می‌دهید. «هیچ کاری نکنیم» را هم در گزینه‌ها بیاورید."
-        - "نظرخواهی: پیشنهاد ۷ روز در دید همه می‌ماند. اصلاح‌های کوچک (غلط تایپی، پیوند خراب، اصلاح متن فارسی) این مرحله را ندارند."
+        - "نظرخواهی: پیشنهاد {days} روز در دید همه می‌ماند. اصلاح‌های کوچک (غلط تایپی، پیوند خراب، اصلاح متن فارسی) این مرحله را ندارند."
         - "تصمیم: بنیان‌گذار می‌پذیرد، رد می‌کند یا اصلاح می‌خواهد و به هر مخالفت کتبی پاسخ می‌دهد."
         - "ثبت: تصمیم، دلیلش و خودِ تغییر در سابقهٔ عمومی به هم پیوند می‌خورند. پیشنهادِ ردشده پاک نمی‌شود؛ نگه داشته می‌شود."
       more: "قاعدهٔ کامل برای کد در CONTRIBUTING آمده است"
@@ -400,7 +405,8 @@ fa:
     send: "فرستادن خصوصی"
     privacy: "بدون حساب کاربری و بدون کوکی. نشانی شبکهٔ شما ذخیره نمی‌شود. یادداشت ۳۰ روز پس از پاسخ پاک می‌شود."
     off_h: "درخواست همکاری هنوز ساخته نشده است"
-    off: "همکاری قرار است این‌طور آغاز شود، اما فرمش هنوز ساخته نشده است. تا آن زمان، کسی که اوسوس را اداره می‌کند خودش افراد را دعوت می‌کند. تاریخی هم وعده نمی‌دهیم."
+    "off": "همکاری قرار است این‌طور آغاز شود، اما فرمش هنوز ساخته نشده است. تا آن زمان، کسی که اوسوس را اداره می‌کند خودش افراد را دعوت می‌کند. تاریخی هم وعده نمی‌دهیم."
+    guest: "یک حساب مهمان برای آزمایش وجود دارد. امکان ثبت‌نام نیست."
     off_today_h: "امروز چه کاری از شما برمی‌آید"
     off_today:
       - "پرسش‌ها و متن‌های ساده را بخوانید و ببینید کجا گنگ یا نادرست است."
