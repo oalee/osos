@@ -1,0 +1,462 @@
+<!doctype html>
+<!-- Mock for docs/design/accounts-ux.md. AI draft (claude-fable-5-2), not reviewed by a person. Not a page of the site.
+     Every person, number and item here is invented. Nothing is sent anywhere; the forms do nothing.
+     Parameters: ?s=<screen>&lang=en|fa
+     screens: bar, join-code, join-name, join-key, join-codes, signin, recover, profile, profile-test, profile-agent,
+              profile-left, people, set-profile, set-signin, set-notify, set-delete, you, you-author -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock: accounts</title>
+<style>
+:root{--bg:#fbfaf7;--panel:#fff;--text:#1d1f23;--muted:#585d65;--line:#d9d5cb;--accent:#1f5f8b;--accent-bg:#e6f0f7;--warn:#7a4b00;--warn-bg:#fbf1dc;--bad:#8c1d18;--bad-bg:#fbe9e7;--ok:#1d5e3a;--ok-bg:#e4f3ea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Vazirmatn","Noto Sans Arabic",sans-serif;overflow-x:hidden}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1{font-size:clamp(25px,4.2vw,32px);line-height:1.2;margin:18px 0 6px}
+h2{font-size:20px;margin:26px 0 8px}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 10px}
+.muted{color:var(--muted)} .small{font-size:14.5px}
+/* top bar */
+.top{display:flex;gap:6px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--line);font-size:16px;background:var(--bg);position:relative}
+.top b.logo{font-size:20px;margin-inline-end:14px;letter-spacing:.02em}
+.top a.d{color:var(--text);text-decoration:none;padding:9px 12px;border-radius:8px}
+.top a.d.on{background:var(--accent-bg);color:var(--accent)}
+.top .sp{flex:1}
+.top .lang{color:var(--muted);text-decoration:none;padding:9px 8px;font-size:15px}
+.signin{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);text-decoration:none}
+.me{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 10px 0 6px;border:1px solid var(--line);border-radius:999px;background:var(--panel);cursor:pointer;max-width:230px}
+[dir=rtl] .me{padding:0 6px 0 10px}
+.me .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{background:var(--accent);color:#fff;border-radius:999px;font-size:12.5px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px;font-variant-numeric:tabular-nums}
+.av{width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:15px;flex:none}
+.av.big{width:84px;height:84px;font-size:36px}
+.av.mid{width:44px;height:44px;font-size:19px}
+.av.agent{border-radius:8px;background:#fff!important;color:var(--text);border:2px solid var(--text)}
+.av.test{background:repeating-linear-gradient(135deg,#8a8f98 0 6px,#a5aab2 6px 12px)!important}
+.menu{position:absolute;inset-inline-end:16px;top:58px;width:290px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.13);padding:6px;z-index:5}
+.menu .who{padding:10px 12px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.menu a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:8px;color:var(--text);text-decoration:none}
+.menu a:hover,.menu a.hl{background:var(--accent-bg)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+.mk{font-size:12px;color:var(--warn);background:var(--warn-bg);border-radius:6px;padding:3px 8px;white-space:nowrap}
+.dock{display:none}
+main{max-width:1000px;margin:0 auto;padding:0 16px 60px}
+main.narrow{max-width:520px}
+.cap{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:26px 0 6px}
+[dir=rtl] .cap{letter-spacing:0;font-size:14px}
+.frame{border:1px solid var(--line);border-radius:10px;overflow:visible;background:var(--bg);position:relative}
+.frame.h{min-height:330px}
+/* forms */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+label.f{display:block;font-weight:600;margin:14px 0 4px}
+.hint{color:var(--muted);font-size:14.5px;margin:2px 0 6px}
+input[type=text],input[type=password],input[type=email],textarea,select{width:100%;min-height:46px;padding:9px 12px;border:1px solid #8b8f96;border-radius:8px;background:var(--panel)}
+textarea{min-height:84px}
+.btn{min-height:46px;padding:0 18px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn.sec{background:var(--panel);color:var(--accent)}
+.btn.q{background:var(--panel);color:var(--text);border-color:var(--line);font-weight:400}
+.btn.bad{background:var(--bad);border-color:var(--bad)}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.45}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.steps{display:flex;gap:6px;margin:16px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.steps li{flex:1;border-top:4px solid var(--line);padding-top:5px}
+.steps li.done{border-color:var(--accent)} .steps li.now{border-color:var(--accent);color:var(--text);font-weight:600}
+.note{background:var(--accent-bg);border-radius:10px;padding:12px 14px;margin:14px 0;font-size:15.5px}
+.note.warn{background:var(--warn-bg);color:#3d2600}
+.note.bad{background:var(--bad-bg);color:#4a0f0c}
+.note.ok{background:var(--ok-bg);color:#0f3a22}
+.note ul{margin:6px 0 0;padding-inline-start:20px} .note li{margin:3px 0}
+.err{color:var(--bad);font-size:14.5px;margin:4px 0 0}
+.okl{color:var(--ok);font-size:14.5px;margin:4px 0 0}
+.choice{display:block;border:2px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;background:var(--panel);cursor:pointer}
+.choice.on{border-color:var(--accent);background:var(--accent-bg)}
+.choice b{font-size:18px}
+.choice ul{margin:6px 0 0;padding-inline-start:20px;font-size:15px}
+.codes{display:grid;grid-template-columns:1fr 1fr;gap:8px;font:600 18px/1.3 ui-monospace,Menlo,Consolas,monospace;direction:ltr;margin:12px 0;letter-spacing:.04em}
+.codes span{background:var(--bg);border:1px dashed #8b8f96;border-radius:8px;padding:9px;text-align:center}
+.ck{display:flex;gap:10px;align-items:flex-start;margin:12px 0}
+.ck input{width:22px;height:22px;margin-top:3px;flex:none}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);margin:14px 0;font-size:14.5px}
+.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+/* badges */
+.bdg{display:inline-block;font-size:12.5px;font-weight:600;border-radius:5px;padding:1px 7px;vertical-align:middle;white-space:nowrap}
+.bdg.test{background:#e9eaec;color:#3d4147;border:1px dashed #6b7079}
+.bdg.agent{background:#fff;color:var(--text);border:1.5px solid var(--text)}
+.bdg.role{background:var(--accent-bg);color:var(--accent)}
+.bdg.draft{background:var(--warn-bg);color:var(--warn);font-weight:400}
+/* profile */
+.ph{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 18px;margin-top:22px;align-items:start}
+.ph h1{margin:0}
+.ph .facts{color:var(--muted);font-size:15px;display:flex;flex-wrap:wrap;gap:0 8px}
+.ph .facts span+span::before{content:"·";margin-inline-end:8px}
+.stats{display:flex;flex-wrap:wrap;gap:0;margin:18px 0 0;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+.stats a{flex:1 1 120px;padding:10px 14px;text-decoration:none;color:var(--text);border-inline-end:1px solid var(--line);min-height:44px}
+.stats a:last-child{border:0}
+.stats b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.stats span{font-size:14px;color:var(--muted)}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);flex-wrap:wrap;margin-top:16px}
+.tabs a{padding:10px 13px;min-height:44px;text-decoration:none;color:var(--text);border-bottom:3px solid transparent;margin-bottom:-1px;font-size:16px;display:flex;gap:6px;align-items:center}
+.tabs a[aria-current]{border-color:var(--accent);color:var(--accent);font-weight:600}
+.n{color:var(--muted);font-weight:400;font-size:13.5px;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+ol.rows{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+ol.rows li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;padding:11px 14px;border-bottom:1px solid var(--line);align-items:start}
+ol.rows li:last-child{border-bottom:0}
+.t{font-weight:600;font-size:17px;line-height:1.3;text-decoration:none;color:var(--text)}
+.sum{font-size:15px;opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;gap:0 6px}
+.meta>span+span::before{content:"·";margin-inline-end:6px}
+.cnt{color:var(--muted);font-size:13.5px;white-space:nowrap;padding-top:4px;text-align:end;font-variant-numeric:tabular-nums}
+.cnt b{color:var(--text)}
+.kd{justify-self:start;font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 6px;white-space:nowrap;margin-top:3px}
+.kinds{display:flex;margin:18px 0 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:max-content;max-width:100%;background:var(--panel);flex-wrap:wrap}
+.kinds a{padding:9px 16px;min-height:44px;display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--text);border-inline-end:1px solid var(--line);font-size:15.5px}
+.kinds a:last-child{border:0}
+.kinds a[aria-current]{background:var(--accent-bg);color:var(--accent);font-weight:600}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 6px}
+.tools input{flex:1 1 220px;width:auto}
+.fbtn,.tools select{width:auto;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:15.5px}
+.fbtn[data-on]{border-color:var(--accent);background:var(--accent-bg);color:var(--accent)}
+.count{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:14.5px;margin:10px 0 6px;flex-wrap:wrap}
+.pager{display:flex;gap:6px;justify-content:center;margin:16px 0;flex-wrap:wrap}
+.pager a,.pager span{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);text-decoration:none;color:var(--text)}
+.pager [aria-current]{background:var(--accent);border-color:var(--accent);color:#fff}
+.pager .gap{border:0;background:none;min-width:20px;padding:0}
+/* settings */
+.set{display:grid;grid-template-columns:220px minmax(0,1fr);gap:26px;margin-top:8px}
+.snav{display:flex;flex-direction:column;gap:2px;position:sticky;top:10px;align-self:start}
+.snav a{min-height:44px;display:flex;align-items:center;padding:0 12px;border-radius:8px;color:var(--text);text-decoration:none}
+.snav a[aria-current]{background:var(--accent-bg);color:var(--accent);font-weight:600}
+.snav a.del{color:var(--bad)}
+.zone{border:2px solid var(--line);border-radius:12px;padding:0 16px 16px;margin:16px 0;background:var(--panel)}
+.zone>.zh{margin:0 -16px 6px;padding:10px 16px;border-radius:10px 10px 0 0;font-weight:600;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.zone.pub{border-color:var(--accent)} .zone.pub>.zh{background:var(--accent-bg);color:#12405f}
+.zone.priv{border-color:#6b7079;border-style:dashed} .zone.priv>.zh{background:#eeeef0;color:#2d3035}
+.zh small{font-weight:400;font-size:14px}
+.tg{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.tg:last-child{border:0}
+.sw{width:46px;height:26px;border-radius:999px;background:#9a9ea6;position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.sw.on{background:var(--accent)} .sw.on::after{inset-inline-start:23px}
+@media (max-width:760px){
+  .top a.d,.top .lang{display:none}
+  .me .nm{display:none} .me{padding:0 6px}
+  .dock{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--line);z-index:4}
+  .dock a{flex:1;text-align:center;font-size:12.5px;padding:10px 0;color:var(--text);text-decoration:none;min-height:48px}
+  .dock a.on{color:var(--accent);font-weight:600}
+  .menu{inset-inline:8px;width:auto}
+  .two,.set{grid-template-columns:minmax(0,1fr)}
+  .snav{flex-direction:row;overflow-x:auto;position:static;border-bottom:1px solid var(--line);padding-bottom:6px}
+  .snav a{white-space:nowrap}
+  .ph{grid-template-columns:auto minmax(0,1fr)} .ph .act{grid-column:1/-1}
+  .av.big{width:60px;height:60px;font-size:26px}
+  ol.rows li{grid-template-columns:auto minmax(0,1fr)} .cnt{grid-column:2;text-align:start;padding:0}
+  .stats a{flex:1 1 33%;border-bottom:1px solid var(--line)}
+  .codes{font-size:16px;grid-template-columns:1fr}
+  ol.rows li>:nth-child(3):not(.cnt){grid-column:2;justify-self:start}
+  main{padding-bottom:90px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const P=new URLSearchParams(location.search), L=P.get('lang')==='fa'?'fa':'en', S=P.get('s')||'bar';
+document.documentElement.lang=L; document.documentElement.dir=L==='fa'?'rtl':'ltr';
+const t=(en,fa)=>L==='fa'?fa:en;
+const n=x=>L==='fa'?Number(x).toLocaleString('fa-IR'):Number(x).toLocaleString('en-US');
+const d=s=>L==='fa'?String(s).replace(/\d/g,c=>'۰۱۲۳۴۵۶۷۸۹'[c]):s;
+const me={name:t('Saba Rood','سرو آزاد'),ini:t('S','س'),col:'#7a4b8b',addr:t('saba-rood','sarv-azad')};
+window.ME=me;
+const av=(ini,col,cls='')=>`<span class="av ${cls}" style="background:${col}" aria-hidden="true">${ini}</span>`;
+const doors=()=>[['Learn','یادگیری'],['Research','پژوهش'],['Papers','مقاله‌ها'],['Ideas','ایده‌ها'],['Problems','مسئله‌ها'],['About','درباره']];
+function bar(state,opt={}){
+  const on=opt.on??-1;
+  const me=(state==='author'||opt.author)?{name:t('OSOS maintainer','نگه‌دار OSOS'),ini:t('O','ن'),col:'#1f5f8b'}:window.ME;
+  const ds=doors().map((x,i)=>`<a class="d${i===on?' on':''}" href="#">${t(...x)}</a>`).join('');
+  const lang=`<a class="lang" href="#">${t('فارسی','English')}</a>`;
+  let acct='';
+  if(state==='out') acct=`<a class="signin" href="?s=signin&lang=${L}">${t('Sign in','ورود')}</a>`;
+  if(state==='in'||state==='menu'||state==='author') acct=`<button class="me" aria-haspopup="menu" aria-expanded="${state!=='in'}" aria-label="${t('Your account','حساب شما')}: ${me.name}, ${n(opt.wait??3)} ${t('waiting','در انتظار')}">${av(me.ini,me.col)}<span class="nm">${me.name}</span><span class="dot">${n(opt.wait??3)}</span></button>`;
+  let menu='';
+  if(state==='menu'||state==='author') menu=`<div class="menu" role="menu">
+    <div class="who"><b>${me.name}</b><div class="muted small">${t('Signed in. Everything you add is shown under this name.','وارد شده‌اید. هر چه بیفزایید با همین نام نشان داده می‌شود.')}</div></div>
+    <a role="menuitem" class="hl" href="#">${t('For you','برای شما')} <span class="dot">${n(opt.wait??3)}</span></a>
+    <a role="menuitem" href="#">${t('Your profile','نمایهٔ شما')}</a>
+    <a role="menuitem" href="#">${t('Settings','تنظیمات')}</a>
+    ${state==='author'?`<hr><a role="menuitem" href="#">${t('Dashboard: decisions','پیشخوان: تصمیم‌ها')} <span class="dot">${n(7)}</span></a><a role="menuitem" href="#">${t('Invites','دعوت‌ها')}</a>`:''}
+    <hr><a role="menuitem" href="#">${t('Sign out','خروج')}</a></div>`;
+  return `<header class="top"><b class="logo">OSOS</b>${ds}<span class="sp"></span>${opt.mock===false?'':`<span class="mk">${t('Mock, invented people','ماکت، افراد ساختگی')}</span>`}${lang}${acct}${menu}</header>`;
+}
+const dock=(on=-1)=>`<nav class="dock">${doors().map((x,i)=>`<a class="${i===on?'on':''}" href="#">${t(...x)}</a>`).join('')}</nav>`;
+const edbar=(state)=>`<header class="top" style="background:#f1efe9"><b class="logo" style="font-size:16px">OSOS · ${t('Writer','نویسنده')}</b><span class="small muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t('Propaganda on Twitter: section 3','تبلیغات در توییتر: بخش ۳')}</span><span class="sp"></span>${state==='out'?`<span class="small muted">${t('Reading only.','فقط خواندن.')}</span> <a class="signin" href="#">${t('Sign in to comment or edit','برای نظر یا ویرایش وارد شوید')}</a>`:`<span class="small muted">${t('Saved','ذخیره شد')}</span><button class="me">${av(me.ini,me.col)}<span class="nm">${me.name}</span><span class="dot">${n(3)}</span></button>`}</header>`;
+
+const steps=(i)=>{const s=[t('Invite','دعوت'),t('Pen name','نام قلمی'),t('Sign-in','روش ورود'),t('Recovery codes','کدهای بازیابی')];
+  return `<ol class="steps" aria-label="${t('Step '+(i+1)+' of 4','گام '+d(i+1)+' از ۴')}">${s.map((x,k)=>`<li class="${k<i?'done':k===i?'now':''}">${d(k+1)}. ${x}</li>`).join('')}</ol>`};
+
+const SC={};
+SC.bar=()=>`<main style="max-width:1100px">
+<h1>${t('The top bar: account states','نوار بالا: حالت‌های حساب')}</h1>
+<p class="cap">${t('1. Signed out (every page)','۱. بیرون از حساب (همهٔ صفحه‌ها)')}</p><div class="frame">${bar('out',{on:2})}</div>
+<p class="cap">${t('2. Signed in, 3 things waiting','۲. وارد شده، ۳ مورد در انتظار')}</p><div class="frame">${bar('in',{on:2})}</div>
+<p class="cap">${t('3. The account menu','۳. منوی حساب')}</p><div class="frame h">${bar('menu',{on:2})}</div>
+<p class="cap">${t('4. The menu of a person who decides (owner): two more lines','۴. منوی کسی که تصمیم می‌گیرد (مسئول متن): دو سطر بیشتر')}</p><div class="frame h" style="min-height:430px">${bar('author',{on:2,wait:10})}</div>
+<p class="cap">${t('5. The writer (editor), signed out and signed in: same control, same corner','۵. نویسنده (ویرایشگر)، بیرون و درون حساب: همان دکمه، همان گوشه')}</p>
+<div class="frame">${edbar('out')}</div><div style="height:8px"></div><div class="frame">${edbar('in')}</div>
+</main>`;
+
+SC['join-code']=()=>`${bar('out')}<main class="narrow">${steps(0)}
+<h1>${t('Join OSOS','پیوستن به OSOS')}</h1>
+<p>${t('For now you need an invite code to make an account. Reading needs no account.','فعلاً برای ساختن حساب به کد دعوت نیاز دارید. خواندن حساب نمی‌خواهد.')}</p>
+<div class="card"><label class="f" for="c">${t('Invite code','کد دعوت')}</label>
+<p class="hint" id="ch">${t('You opened an invite link, so the code is already here. To use another code, paste it.','پیوند دعوت را باز کرده‌اید، پس کد همین‌جاست. برای کد دیگر، آن را اینجا بچسبانید.')}</p>
+<input id="c" type="text" dir="ltr" value="••••••••••••••••••••••" aria-describedby="ch" autocomplete="off" autocapitalize="characters">
+<p class="okl">✓ ${t('This code works. It was made by OSOS maintainer and lets you <b>review the paper “Propaganda on Twitter”</b>. It can be used once and ends on 18 January 2027.','این کد معتبر است. «نگه‌دار OSOS» آن را ساخته و به شما اجازه می‌دهد <b>مقالهٔ «تبلیغات در توییتر» را بازبینی کنید</b>. یک بار قابل استفاده است و ۲۸ دی ۱۴۰۵ پایان می‌یابد.')}</p>
+<p style="margin-top:14px"><a class="btn wide" href="?s=join-name&lang=${L}">${t('Continue','ادامه')}</a></p></div>
+<p class="small muted" style="margin-top:14px">${t('No code? <a href="#">Ask to join</a>. Already have an account? <a href="#">Sign in</a>.','کد ندارید؟ <a href="#">درخواست پیوستن بدهید</a>. حساب دارید؟ <a href="#">وارد شوید</a>.')}</p>
+</main>${dock()}`;
+
+SC['join-name']=()=>`${bar('out')}<main class="narrow">${steps(1)}
+<h1>${t('Choose your pen name','نام قلمی خود را انتخاب کنید')}</h1>
+<p>${t('A pen name is the name your work appears under. It is the only name OSOS knows you by. We do not ask for your real name, an email or a phone number.','نام قلمی نامی است که کارهای شما با آن دیده می‌شود. OSOS شما را فقط با همین نام می‌شناسد. نام واقعی، ایمیل یا شمارهٔ تلفن از شما نمی‌خواهیم.')}</p>
+<div class="note warn"><b>${t('If being identified could put you at risk','اگر شناخته شدن برایتان خطر دارد')}</b>
+<ul><li>${t('Do not use your real name, or a name you use on Telegram, Instagram, X or anywhere else.','نام واقعی‌تان یا نامی را که در تلگرام، اینستاگرام، ایکس یا جای دیگر دارید به کار نبرید.')}</li>
+<li>${t('Everything you publish here is public and stays in the open record under this name.','هر چه اینجا منتشر کنید عمومی است و با همین نام در سابقهٔ باز می‌ماند.')}</li>
+<li>${t('A name hides who you are. It does not hide how you write or when you are online.','نام قلمی هویت شما را پنهان می‌کند، اما شیوهٔ نوشتن و ساعت‌های حضورتان را نه.')}</li></ul>
+<a href="#">${t('More about staying safe','بیشتر دربارهٔ ایمن ماندن')}</a></div>
+<div class="card"><label class="f" for="pn">${t('Pen name','نام قلمی')}</label>
+<p class="hint" id="pnh">${t('2 to 40 characters, in any script. One name for the whole site: papers, comments and the writer.','۲ تا ۴۰ نویسه، با هر خطی. یک نام برای همهٔ سایت: مقاله‌ها، نظرها و نویسنده.')}</p>
+<div class="row"><input id="pn" type="text" value="${me.name}" aria-describedby="pnh pnok" style="flex:1 1 200px;width:auto" autocomplete="off"><button class="btn q" type="button">${t('Suggest one','یکی پیشنهاد بده')}</button></div>
+<p class="okl" id="pnok">✓ ${t('This name is free.','این نام آزاد است.')}</p>
+<label class="f" for="ad">${t('Your profile address','نشانی نمایهٔ شما')}</label>
+<p class="hint">${t('Small Latin letters, numbers and hyphens. You sign in with it. It cannot be changed later, and it does not have to match your pen name.','حروف کوچک لاتین، رقم و خط تیره. با همین وارد می‌شوید. بعداً نمی‌شود عوضش کرد و لازم نیست با نام قلمی‌تان یکی باشد.')}</p>
+<div class="row" dir="ltr" style="gap:4px"><span class="muted small">ososcience.duckdns.org/people/</span><input id="ad" type="text" value="${me.addr}" style="flex:1 1 120px;width:auto" autocomplete="username"></div>
+<p class="hint" style="margin-top:10px">${t('You can change your pen name later, at most once every 90 days. The address stays.','بعداً می‌توانید نام قلمی را عوض کنید، حداکثر هر ۹۰ روز یک بار. نشانی همان می‌ماند.')}</p>
+<p style="margin-top:14px"><a class="btn wide" href="?s=join-key&lang=${L}">${t('Continue','ادامه')}</a></p></div>
+</main>${dock()}`;
+
+SC['join-key']=()=>`${bar('out')}<main class="narrow">${steps(2)}
+<h1>${t('How will you sign in?','چگونه وارد می‌شوید؟')}</h1>
+<p>${t('Choose one. You can add the other later in Settings.','یکی را انتخاب کنید. دیگری را بعداً در تنظیمات می‌توانید بیفزایید.')}</p>
+<label class="choice"><input type="radio" name="k"> <b>${t('A passkey','کلید عبور (Passkey)')}</b>
+<ul><li>${t('You sign in with your fingerprint, face or screen lock. Nothing to remember.','با اثر انگشت، چهره یا قفل صفحه وارد می‌شوید. چیزی برای به خاطر سپردن نیست.')}</li>
+<li>${t('It is kept on this device, or in your Google or Apple account. Someone who can open your phone can see that you have an account here.','روی همین دستگاه یا در حساب گوگل یا اپل شما می‌ماند. کسی که بتواند گوشی شما را باز کند می‌بیند که اینجا حساب دارید.')}</li>
+<li>${t('Does not work in Tor Browser.','در مرورگر تور کار نمی‌کند.')}</li></ul></label>
+<label class="choice on"><input type="radio" name="k" checked> <b>${t('A password','گذرواژه')}</b>
+<ul><li>${t('Works in every browser, including Tor Browser.','در همهٔ مرورگرها کار می‌کند، از جمله مرورگر تور.')}</li>
+<li>${t('Leaves nothing on your device if you do not save it in the browser.','اگر آن را در مرورگر ذخیره نکنید، چیزی روی دستگاه شما نمی‌ماند.')}</li>
+<li>${t('You have to remember it. We cannot send it to you.','باید آن را به خاطر بسپارید. ما نمی‌توانیم آن را برایتان بفرستیم.')}</li></ul>
+<div style="margin-top:10px"><label class="f" for="pw" style="margin-top:0">${t('Password','گذرواژه')}</label>
+<p class="hint" id="pwh">${t('At least 15 characters. A few words in a row are easy to remember and hard to guess.','دست‌کم ۱۵ نویسه. چند واژه پشت سر هم آسان به یاد می‌ماند و سخت حدس زده می‌شود.')}</p>
+<div class="row"><input id="pw" type="password" value="xxxxxxxxxxxxxxxxxx" aria-describedby="pwh" autocomplete="new-password" style="flex:1 1 200px;width:auto" dir="ltr"><button class="btn q" type="button">${t('Show','نمایش')}</button></div>
+<p class="okl">✓ ${t('18 characters. Long enough.','۱۸ نویسه. به اندازهٔ کافی بلند است.')}</p></div></label>
+<p style="margin-top:14px"><a class="btn wide" href="?s=join-codes&lang=${L}">${t('Make my account','حسابم را بساز')}</a></p>
+<p class="small muted" style="margin-top:10px">${t('By making an account you agree that what you publish here is open: text under CC BY 4.0, code under MIT. <a href="#">The rules</a>.','با ساختن حساب می‌پذیرید که آنچه اینجا منتشر می‌کنید باز است: متن با مجوز CC BY 4.0 و کد با مجوز MIT. <a href="#">قاعده‌ها</a>.')}</p>
+</main>${dock()}`;
+
+const codes=['4KQ7-M2XD-T9RF-8HWA','B3NC-6YPL-W5JD-2GKE','H8VA-7QMT-R2XE-9CNB','P6LG-3TWK-D7MH-5FRA','X4ZB-9RQC-M7TD-2HNE','K8WF-5GYA-J3PV-6CMT','N2DH-7XKR-Q9BE-4TWG','V6MC-3FNA-Y8JP-5ZKD'];
+SC['join-codes']=()=>`${bar('out')}<main class="narrow">${steps(3)}
+<h1>${t('Save your recovery codes','کدهای بازیابی را نگه دارید')}</h1>
+<p>${t('Your account is made. One last thing, and it matters.','حساب شما ساخته شد. یک کار مانده است و مهم است.')}</p>
+<div class="note bad"><b>${t('These 8 codes are the only way back in if you forget your password or lose your device.','این ۸ کد تنها راه بازگشت است اگر گذرواژه را فراموش کنید یا دستگاهتان را از دست بدهید.')}</b> ${t('We have no email for you, so nobody, not even the people who run OSOS, can reset your account. We show the codes only now.','ما ایمیلی از شما نداریم؛ پس هیچ‌کس، حتی گردانندگان OSOS، نمی‌تواند حساب شما را بازنشانی کند. کدها فقط همین حالا نشان داده می‌شوند.')}</div>
+<div class="card"><div class="codes" aria-label="${t('Recovery codes','کدهای بازیابی')}">${codes.map(c=>`<span>${c}</span>`).join('')}</div>
+<div class="row"><button class="btn sec">${t('Copy','رونوشت')}</button><button class="btn sec">${t('Download as a file','بارگیری به شکل پرونده')}</button><button class="btn sec">${t('Print','چاپ')}</button></div>
+<p class="hint" style="margin-top:10px">${t('Any one of these codes lets you set a new password. When you use one, all eight are replaced by a new set. The file is called codes.txt and does not contain the name OSOS or your pen name. Keep it where only you can reach it: a password manager, or on paper away from your devices.','با هر یک از این کدها می‌توانید گذرواژهٔ تازه بگذارید. وقتی یکی را به کار ببرید، هر هشت کد با دسته‌ای تازه جایگزین می‌شود. نام پرونده codes.txt است و نام OSOS یا نام قلمی شما در آن نیست. آن را جایی نگه دارید که فقط دست خودتان به آن برسد: یک برنامهٔ مدیریت گذرواژه، یا روی کاغذ و دور از دستگاه‌هایتان.')}</p>
+<label class="ck"><input type="checkbox" checked><span>${t('I have saved these codes. I understand that without them a lost password means a lost account.','این کدها را نگه داشته‌ام. می‌دانم که بدون آن‌ها، فراموش کردن گذرواژه یعنی از دست رفتن حساب.')}</span></label>
+<a class="btn wide" href="?s=you&lang=${L}">${t('Done: take me to the paper','تمام شد: مرا به مقاله ببر')}</a></div>
+<p class="small muted" style="margin-top:12px">${t('Your work is never lost with the account: accepted changes stay in the record under your pen name.','کار شما با حساب از دست نمی‌رود: تغییرهای پذیرفته‌شده با نام قلمی شما در سابقه می‌مانند.')}</p>
+</main>${dock()}`;
+
+SC.signin=()=>`${bar('out')}<main class="narrow">
+<h1>${t('Sign in','ورود')}</h1>
+<div class="card">
+<button class="btn sec wide" type="button">${t('Sign in with a passkey','ورود با کلید عبور')}</button>
+<div class="or">${t('or','یا')}</div>
+<label class="f" for="u" style="margin-top:0">${t('Pen name or profile address','نام قلمی یا نشانی نمایه')}</label>
+<input id="u" type="text" autocomplete="username webauthn" value="${me.name}">
+<label class="f" for="p">${t('Password','گذرواژه')}</label>
+<div class="row"><input id="p" type="password" value="xxxxxxxxx" autocomplete="current-password" style="flex:1 1 200px;width:auto" dir="ltr" aria-describedby="pe"><button class="btn q" type="button">${t('Show','نمایش')}</button></div>
+<p class="err" id="pe" role="alert">${t('That did not work. Check the name and the password. After 5 tries there is a 15-minute wait.','انجام نشد. نام و گذرواژه را بررسی کنید. پس از ۵ بار تلاش باید ۱۵ دقیقه صبر کنید.')}</p>
+<label class="ck"><input type="checkbox"><span>${t('Keep me signed in on this device for 30 days. Without this you are signed out when you close the browser. Leave it off on a shared or borrowed device.','مرا تا ۳۰ روز روی این دستگاه در حساب نگه دار. بدون این، با بستن مرورگر از حساب خارج می‌شوید. روی دستگاه مشترک یا امانتی خاموش بگذارید.')}</span></label>
+<button class="btn wide">${t('Sign in','ورود')}</button>
+<p style="margin:14px 0 0"><a href="?s=recover&lang=${L}">${t('Forgot your password or lost your passkey?','گذرواژه را فراموش کرده‌اید یا کلید عبور را از دست داده‌اید؟')}</a></p></div>
+<p class="small muted" style="margin-top:14px">${t('New here? Reading needs no account. To take part: <a href="#">join with an invite code</a>.','تازه آمده‌اید؟ خواندن حساب نمی‌خواهد. برای مشارکت: <a href="#">با کد دعوت بپیوندید</a>.')}</p>
+</main>${dock()}`;
+
+SC.recover=()=>`${bar('out')}<main class="narrow">
+<h1>${t('Get back into your account','بازگشت به حساب')}</h1>
+<p>${t('Use one of the recovery codes you saved when you joined.','یکی از کدهای بازیابی را که هنگام پیوستن نگه داشتید به کار ببرید.')}</p>
+<div class="card">
+<label class="f" for="u" style="margin-top:0">${t('Pen name or profile address','نام قلمی یا نشانی نمایه')}</label><input id="u" type="text" value="${me.name}" autocomplete="username">
+<label class="f" for="rc">${t('One recovery code','یک کد بازیابی')}</label><input id="rc" type="text" dir="ltr" value="B3NC-6YPL-W5JD-2GKE" autocomplete="off">
+<label class="f" for="np">${t('New password','گذرواژهٔ تازه')}</label><p class="hint">${t('At least 15 characters.','دست‌کم ۱۵ نویسه.')}</p><input id="np" type="password" autocomplete="new-password" dir="ltr">
+<div class="note">${t('When you finish: you are signed out on every other device, all eight old codes stop working, and we show you a new set of eight to save.','پس از پایان: از همهٔ دستگاه‌های دیگر خارج می‌شوید، هر هشت کد قدیمی از کار می‌افتد و دسته‌ای تازه از هشت کد نشانتان می‌دهیم تا نگه دارید.')}</div>
+<button class="btn wide">${t('Set new sign-in','تنظیم ورود تازه')}</button></div>
+<h2>${t('No codes left?','کدی ندارید؟')}</h2>
+<p>${t('Then we cannot open this account for you: we have no other way to know it is you. Your accepted work stays in the record under your pen name. You can <a href="#">ask for a new invite</a> and start again under a new name. We do not join the two profiles: we never say that two names are the same person.','در این صورت نمی‌توانیم این حساب را برایتان باز کنیم: راه دیگری نداریم که بدانیم خود شما هستید. کارهای پذیرفته‌شدهٔ شما با نام قلمی‌تان در سابقه می‌ماند. می‌توانید <a href="#">دعوت تازه بخواهید</a> و با نامی تازه از نو آغاز کنید. دو نمایه را به هم وصل نمی‌کنیم: هرگز نمی‌گوییم دو نام از آنِ یک نفر است.')}</p>
+</main>${dock()}`;
+
+/* ---------- profile ---------- */
+const acts=()=>[
+ ['ch',t('Change','تغییر'),t('Clearer definition of “coordinated account” in section 3','تعریف روشن‌تر «حساب هماهنگ» در بخش ۳'),t('Accepted by OSOS maintainer','پذیرفتهٔ نگه‌دار OSOS'),t('Paper: Propaganda on Twitter','مقاله: تبلیغات در توییتر'),'3 Dec 2026','۱۲ آذر ۱۴۰۵'],
+ ['co',t('Comment','نظر'),t('The sample in table 2 leaves out replies; say so in the caption','نمونهٔ جدول ۲ پاسخ‌ها را ندارد؛ در زیرنویس بگویید'),t('2 replies','۲ پاسخ'),t('Paper: Propaganda on Twitter','مقاله: تبلیغات در توییتر'),'1 Dec 2026','۱۰ آذر ۱۴۰۵'],
+ ['an',t('Answer','پاسخ'),t('What is a bot, and how can you tell?','ربات چیست و از کجا می‌شود فهمید؟'),t('Checked by a person','بررسی‌شده به دست انسان'),t('Questions','پرسش‌ها'),'28 Nov 2026','۷ آذر ۱۴۰۵'],
+ ['ch',t('Change','تغییر'),t('Farsi wording of the “Contribute” page, step 2','عبارت‌های فارسی صفحهٔ «مشارکت»، گام ۲'),t('Waiting for a decision','در انتظار تصمیم'),t('The platform','پلتفرم'),'27 Nov 2026','۶ آذر ۱۴۰۵'],
+ ['pr',t('Problem','مسئله'),t('Farsi readers cannot search papers by Farsi keywords','خوانندهٔ فارسی‌زبان نمی‌تواند مقاله‌ها را با کلیدواژهٔ فارسی جست‌وجو کند'),t('Step 2 of 5','گام ۲ از ۵'),t('The platform','پلتفرم'),'20 Nov 2026','۲۹ آبان ۱۴۰۵'],
+];
+const actRows=()=>`<ol class="rows">${acts().map(a=>`<li><span class="kd">${a[1]}</span><div><a class="t" href="#">${a[2]}</a><div class="meta"><span>${a[3]}</span><span>${a[4]}</span><span>${t(a[5],a[6])}</span></div></div><span></span></li>`).join('')}</ol>`;
+function profile(kind){
+  const P={
+   person:{name:me.name,ini:me.ini,col:me.col,cls:'',badge:`<span class="bdg role">${t('Reviewer','بازبین')}</span>`,about:t('I read methods sections for a living. Here I check the statistics of the propaganda paper and help with the Farsi wording of the site.','کارم خواندن بخش روش پژوهش‌هاست. اینجا آمار مقالهٔ تبلیغات را بررسی می‌کنم و در عبارت‌های فارسی سایت کمک می‌کنم.'),
+     facts:[t('Joined November 2026','پیوسته در آبان ۱۴۰۵'),t('Active this month','فعال در این ماه'),t('Works in Farsi and English','به فارسی و انگلیسی کار می‌کند')],st:[41,126,3,2,9]},
+   test:{name:'Linden Dunmore',ini:'L',col:'#888',cls:'test',badge:`<span class="bdg test">${t('Test account','حساب آزمایشی')}</span>`,about:'',facts:[t('Made December 2026','ساخته‌شده در آذر ۱۴۰۵'),t('Run by: OSOS maintainer','گرداننده: نگه‌دار OSOS')],st:[0,6,1,1,0]},
+   agent:{name:'Claude',ini:'AI',col:'#fff',cls:'agent',badge:`<span class="bdg agent">${t('AI agent','عامل هوش مصنوعی')}</span>`,about:'',facts:[t('Model: claude-fable-5-2 (Anthropic)','مدل: claude-fable-5-2 (Anthropic)'),t('Run by: OSOS maintainer','گرداننده: نگه‌دار OSOS'),t('Since December 2026','از آذر ۱۴۰۵')],st:[312,41,1840,0,0]},
+  }[kind];
+  const sl=kind==='agent'?[t('Drafts written','پیش‌نویس نوشته'),t('Checked by a person','بررسی‌شده به دست انسان'),t('Code changes','تغییر کد')]:[t('Accepted changes','تغییر پذیرفته'),t('Comments','نظر'),t('Papers','مقاله'),t('Projects','پروژه'),t('Ideas, problems, questions','ایده، مسئله، پرسش')];
+  const banner=kind==='test'?`<div class="note warn" style="margin-top:16px"><b>${t('This is a test account, not a real person.','این یک حساب آزمایشی است، نه یک شخص واقعی.')}</b> ${t('It was made to try the site from start to finish. Everything it writes is marked as a test and is left out of the counts and the lists of open work.','برای آزمودن سایت از آغاز تا پایان ساخته شده است. هر چه بنویسد آزمایشی علامت می‌خورد و در شمارش‌ها و فهرست کارهای باز نمی‌آید.')}</div>`
+   :kind==='agent'?`<div class="note" style="margin-top:16px"><b>${t('This is an AI agent, not a person.','این یک عامل هوش مصنوعی است، نه یک شخص.')}</b> ${t('It drafts text and writes code when a person asks. It cannot accept or decline a change, decide anything, or invite anyone. Everything it writes says “AI draft, not reviewed by a person” until a person has checked it. The person who runs it answers for what it does.','وقتی شخصی بخواهد، متن پیش‌نویس می‌کند و کد می‌نویسد. نمی‌تواند تغییری را بپذیرد یا رد کند، تصمیمی بگیرد یا کسی را دعوت کند. هر چه بنویسد تا وقتی انسانی آن را بررسی نکرده، برچسب «پیش‌نویس هوش مصنوعی، بررسی‌نشده به دست انسان» دارد. پاسخ‌گوی کارهایش کسی است که آن را می‌گرداند.')}</div>`:'';
+  const tabs=kind==='agent'?[[t('Overview','نما'),''],[t('Drafts','پیش‌نویس‌ها'),312],[t('Code changes','تغییرهای کد'),1840]]:[[t('Overview','نما'),''],[t('Changes','تغییرها'),kind==='test'?0:44],[t('Comments','نظرها'),P.st[1]],[t('Papers','مقاله‌ها'),P.st[2]],[t('Projects','پروژه‌ها'),P.st[3]],[t('Ideas, problems, questions','ایده، مسئله، پرسش'),P.st[4]]];
+  return `${bar(kind==='person'?'in':'out')}<main>
+<div class="ph">${av(P.ini,P.col,'big '+P.cls)}<div><h1>${P.name} ${P.badge}</h1>
+<div class="facts">${P.facts.map(f=>`<span>${f}</span>`).join('')}</div>
+${P.about?`<p style="margin:10px 0 0;max-width:62ch">${P.about}</p>`:''}</div>
+<div class="act row">${kind==='person'?`<a class="btn sec" href="#">${t('Edit profile','ویرایش نمایه')}</a>`:''}</div></div>
+${banner}
+<div class="stats">${sl.map((s,i)=>`<a href="#"><b>${n(P.st[i])}</b><span>${s}</span></a>`).join('')}</div>
+<nav class="tabs">${tabs.map((x,i)=>`<a href="#" ${i===0?'aria-current="page"':''}>${x[0]} ${x[1]!==''?`<span class="n">${n(x[1])}</span>`:''}</a>`).join('')}</nav>
+${kind==='person'?`<div class="two"><section><h2>${t('Working on now','اکنون روی این‌ها کار می‌کند')}</h2><ol class="rows">
+<li><span class="kd">${t('Paper','مقاله')}</span><div><a class="t" href="#">${t('Propaganda on Twitter around Woman Life Freedom','تبلیغات در توییتر پیرامون زن، زندگی، آزادی')}</a><div class="meta"><span>${t('Reviewer','بازبین')}</span><span>${t('31 accepted changes','۳۱ تغییر پذیرفته')}</span></div></div><span></span></li>
+<li><span class="kd">${t('Area','حوزه')}</span><div><a class="t" href="#">${t('The platform in Farsi','پلتفرم به فارسی')}</a><div class="meta"><span>${t('Contributor','مشارکت‌کننده')}</span><span>${t('10 accepted changes','۱۰ تغییر پذیرفته')}</span></div></div><span></span></li></ol></section>
+<section><h2>${t('Put first by Saba','برگزیدهٔ خود سرو')}</h2><ol class="rows">
+<li><span class="kd">${t('Answer','پاسخ')}</span><div><a class="t" href="#">${t('What is a bot, and how can you tell?','ربات چیست و از کجا می‌شود فهمید؟')}</a></div><span></span></li>
+<li><span class="kd">${t('Problem','مسئله')}</span><div><a class="t" href="#">${t('Farsi readers cannot search papers by Farsi keywords','خوانندهٔ فارسی‌زبان نمی‌تواند مقاله‌ها را با کلیدواژهٔ فارسی جست‌وجو کند')}</a></div><span></span></li></ol></section></div>
+<h2>${t('Latest work','تازه‌ترین کارها')}</h2>${actRows()}
+<p style="margin-top:10px"><a href="#">${t('All 44 changes','هر ۴۴ تغییر')}</a> · <a href="#">${t('All 126 comments','هر ۱۲۶ نظر')}</a> · <a href="#">${t('Follow this person’s work (feed)','دنبال کردن کار این شخص (خوراک)')}</a></p>`
+ :kind==='test'?`<h2>${t('Latest work (all marked as tests)','تازه‌ترین کارها (همه با علامت آزمایشی)')}</h2><ol class="rows"><li><span class="kd">${t('Comment','نظر')}</span><div><a class="t" href="#">${t('Test comment on paragraph 4','نظر آزمایشی بر بند ۴')}</a> <span class="bdg test">${t('Test','آزمایشی')}</span><div class="meta"><span>${t('Paper: Propaganda on Twitter','مقاله: تبلیغات در توییتر')}</span><span>${t('18 Dec 2026','۲۷ آذر ۱۴۰۵')}</span></div></div><span></span></li></ol>`
+ :`<h2>${t('Latest drafts','تازه‌ترین پیش‌نویس‌ها')}</h2><ol class="rows">
+<li><span class="kd">${t('Design','طرح')}</span><div><a class="t" href="#">${t('Accounts: profiles and sign-in','حساب‌ها: نمایه و ورود')}</a> <span class="bdg draft">${t('AI draft, not reviewed by a person','پیش‌نویس هوش مصنوعی، بررسی‌نشده به دست انسان')}</span><div class="meta"><span>${t('Asked by: OSOS maintainer','به درخواست: نگه‌دار OSOS')}</span><span>${t('18 Dec 2026','۲۷ آذر ۱۴۰۵')}</span></div></div><span></span></li>
+<li><span class="kd">${t('Answer','پاسخ')}</span><div><a class="t" href="#">${t('What is peer review?','داوری همتا چیست؟')}</a> <span class="bdg role">${t('Checked by Saba Rood','بررسی‌شده به دست سرو آزاد')}</span><div class="meta"><span>${t('Asked by: OSOS maintainer','به درخواست: نگه‌دار OSOS')}</span><span>${t('11 Dec 2026','۲۰ آذر ۱۴۰۵')}</span></div></div><span></span></li></ol>`}
+<p class="small muted" style="margin-top:22px">${t('This page is made from the open record. Only the short text under the name is written by the person. <a href="#">Report a problem with this profile</a>.','این صفحه از سابقهٔ باز ساخته می‌شود. فقط متن کوتاه زیر نام را خود شخص نوشته است. <a href="#">گزارش مشکل در این نمایه</a>.')}</p>
+</main>${dock()}`;
+}
+SC.profile=()=>profile('person'); SC['profile-test']=()=>profile('test'); SC['profile-agent']=()=>profile('agent');
+SC['profile-left']=()=>`${bar('out')}<main>
+<div class="ph">${av('·','#9a9ea6','big')}<div><h1>${t('Juniper Tarn','سپیدار کوهی')}</h1><div class="facts"><span>${t('Left OSOS in December 2026','در آذر ۱۴۰۵ از OSOS رفت')}</span></div>
+<p style="margin:10px 0 0;max-width:62ch">${t('This person closed their account. Their accepted work stays in the record and stays credited to this name, as they chose.','این شخص حساب خود را بسته است. کارهای پذیرفته‌شده‌اش در سابقه می‌ماند و به خواست خودش به همین نام ثبت است.')}</p></div><span></span></div>
+<div class="stats"><a href="#"><b>${n(17)}</b><span>${t('Accepted changes','تغییر پذیرفته')}</span></a><a href="#"><b>${n(3)}</b><span>${t('Papers','مقاله')}</span></a></div>
+<p class="cap">${t('If they had chosen to remove the name, there is no page: this is how a row looks','اگر خواسته بود نامش برداشته شود، صفحه‌ای نیست: یک سطر چنین دیده می‌شود')}</p>
+<ol class="rows"><li><span class="kd">${t('Change','تغییر')}</span><div><a class="t" href="#">${t('Fix the date range in figure 3','اصلاح بازهٔ تاریخ در شکل ۳')}</a><div class="meta"><span>${t('by a former contributor','از یک مشارکت‌کنندهٔ پیشین')}</span><span>${t('Accepted by OSOS maintainer','پذیرفتهٔ نگه‌دار OSOS')}</span><span>${t('2 Dec 2026','۱۱ آذر ۱۴۰۵')}</span></div></div><span></span></li></ol>
+</main>${dock()}`;
+
+/* ---------- people index ---------- */
+const ppl=()=>[
+ [me.name,me.ini,me.col,'',t('I read methods sections for a living. Here I check the statistics of the propaganda paper.','کارم خواندن بخش روش پژوهش‌هاست. اینجا آمار مقالهٔ تبلیغات را بررسی می‌کنم.'),[t('Reviewer','بازبین')],t('Farsi, English','فارسی، انگلیسی'),t('Propaganda on Twitter','تبلیغات در توییتر'),41,t('this week','این هفته')],
+ [t('OSOS maintainer','نگه‌دار OSOS'),t('O','ن'),'#1f5f8b','',t('Started OSOS and keeps it going: the platform, and a paper on propaganda on Twitter.','OSOS را آغاز کرده و ادامه می‌دهد: خود پلتفرم و مقاله‌ای دربارهٔ تبلیغات در توییتر.'),[t('Owner','مسئول متن')],t('English, Farsi','انگلیسی، فارسی'),t('OSOS, Propaganda on Twitter','OSOS، تبلیغات در توییتر'),904,t('today','امروز')],
+ [t('Nilufar Abi','نیلوفر آبی'),t('N','ن'),'#2f7d5b','',t('Translator. Plain-language answers in Farsi.','مترجم. پاسخ‌های ساده به فارسی.'),[t('Maintainer: Farsi','نگه‌دار: فارسی')],t('Farsi','فارسی'),t('Questions and answers','پرسش و پاسخ'),212,t('this week','این هفته')],
+ [t('Quiet Heron','حواصیل آرام'),t('Q','ح'),'#a05a2c','',t('No text yet.','هنوز متنی ننوشته.'),[],t('English','انگلیسی'),t('Open science and civic tech','علم باز و فناوری مدنی'),3,t('this month','این ماه')],
+ [t('Dara K.','دارا ک.'),t('D','د'),'#4a5fa8','',t('Network analysis. Checks the graphs.','تحلیل شبکه. نمودارها را بررسی می‌کند.'),[t('Reviewer','بازبین')],t('English, German','انگلیسی، آلمانی'),t('Propaganda on Twitter','تبلیغات در توییتر'),58,t('this month','این ماه')],
+ [t('Mahtab','مهتاب'),t('M','م'),'#8b3a62','',t('Teacher. Writes questions that students really ask.','آموزگار. پرسش‌هایی می‌نویسد که دانش‌آموزان واقعاً می‌پرسند.'),[],t('Farsi','فارسی'),t('Questions and answers','پرسش و پاسخ'),27,t('in November','در آبان')],
+];
+SC.people=()=>`${bar('out',{on:5})}<main>
+<nav class="kinds"><a href="#" aria-current="page">${t('People on OSOS','افراد در OSOS')} <span class="n">${n(1000)}</span></a><a href="#">${t('AI agents','عامل‌های هوش مصنوعی')} <span class="n">${n(2)}</span></a><a href="#">${t('People of science','اهل دانش در تاریخ')} <span class="n">${n(54)}</span></a></nav>
+<h1>${t('People on OSOS','افراد در OSOS')}</h1>
+<p>${t('Everyone who has an account. Most work under a pen name. Each profile is made from the record of that person’s work.','همهٔ کسانی که حساب دارند. بیشترشان با نام قلمی کار می‌کنند. هر نمایه از سابقهٔ کار همان شخص ساخته می‌شود.')}</p>
+<nav class="tabs"><a href="#" aria-current="page">${t('Active this month','فعال در این ماه')} <span class="n">${n(214)}</span></a><a href="#">${t('Reviewers and maintainers','بازبین‌ها و نگه‌دارها')} <span class="n">${n(38)}</span></a><a href="#">${t('New','تازه‌واردها')} <span class="n">${n(61)}</span></a><a href="#">${t('All','همه')} <span class="n">${n(1000)}</span></a></nav>
+<div class="tools"><input type="text" placeholder="${t('Search names and profile texts','جست‌وجو در نام‌ها و متن نمایه‌ها')}" aria-label="${t('Search people','جست‌وجوی افراد')}">
+<button class="fbtn" data-on>${t('Language · 1','زبان · ۱')} ▾</button><button class="fbtn">${t('Project','پروژه')} ▾</button><button class="fbtn">${t('Role','نقش')} ▾</button>
+<select aria-label="${t('Sort','ترتیب')}"><option>${t('Sort: Recently active','ترتیب: تازه‌ترین فعالیت')}</option><option>${t('Name','نام')}</option><option>${t('Newest','تازه‌ترین عضو')}</option></select></div>
+<div class="row small"><button class="fbtn" data-on style="border-radius:999px;min-height:36px;padding:4px 11px">${t('Language: Farsi','زبان: فارسی')} ✕</button><a href="#">${t('Clear filters','پاک کردن پالایه‌ها')}</a></div>
+<div class="count"><span>${t('1 to 50 of 143','۱ تا ۵۰ از ۱۴۳')}</span><span>${t('12 test accounts are not shown.','۱۲ حساب آزمایشی نشان داده نمی‌شود.')} <a href="#">${t('Show them','نشان بده')}</a> · <a href="#">${t('Copy link to this view','رونوشت پیوند این نما')}</a></span></div>
+<ol class="rows">${ppl().map(p=>`<li>${av(p[1],p[2],'mid')}<div><a class="t" href="?s=profile&lang=${L}">${p[0]}</a> ${p[5].map(r=>`<span class="bdg role">${r}</span>`).join(' ')}<div class="sum">${p[4]}</div><div class="meta"><span>${p[6]}</span><span>${p[7]}</span></div></div><div class="cnt"><b>${n(p[8])}</b> ${t('accepted changes','تغییر پذیرفته')}<br>${t('active','فعال')} ${p[9]}</div></li>`).join('')}</ol>
+<nav class="pager"><span aria-current="page">${n(1)}</span><a href="#">${n(2)}</a><a href="#">${n(3)}</a><a href="#">${t('Next','بعدی')}</a></nav>
+</main>${dock(5)}`;
+
+/* ---------- settings ---------- */
+function setShell(cur,body){const it=[['profile',t('Profile','نمایه')],['signin',t('Sign-in and devices','ورود و دستگاه‌ها')],['lang',t('Languages','زبان‌ها')],['notify',t('Notifications','آگاه‌سازی‌ها')],['data',t('Your data','داده‌های شما')],['delete',t('Delete account','حذف حساب')]];
+ return `${bar('in')}<main><h1>${t('Settings','تنظیمات')}</h1><div class="set"><nav class="snav" aria-label="${t('Settings','تنظیمات')}">${it.map(x=>`<a href="#" class="${x[0]==='delete'?'del':''}" ${x[0]===cur?'aria-current="page"':''}>${x[1]}</a>`).join('')}</nav><div>${body}</div></div></main>${dock()}`}
+const tg=(l,on,h='')=>`<div class="tg"><span>${l}${h?`<br><span class="hint">${h}</span>`:''}</span><span class="sw ${on?'on':''}" role="switch" aria-checked="${!!on}" tabindex="0"></span></div>`;
+SC['set-profile']=()=>setShell('profile',`
+<div class="row" style="justify-content:space-between"><h2 style="margin:0">${t('Profile','نمایه')}</h2><a href="#">${t('See your profile as a reader sees it','نمایه‌تان را آن‌گونه ببینید که خواننده می‌بیند')}</a></div>
+<section class="zone pub"><div class="zh">${t('Public','عمومی')} <small>${t('Anyone can read this. It is kept in the open record, where older versions stay even after you change or delete them.','هر کسی می‌تواند این را بخواند. در سابقهٔ باز نگه داشته می‌شود و نسخه‌های قدیمی حتی پس از تغییر یا حذف همان‌جا می‌مانند.')}</small></div>
+<label class="f">${t('Pen name','نام قلمی')}</label><div class="row"><input type="text" value="${me.name}" disabled style="flex:1 1 200px;width:auto"><button class="btn q">${t('Change name','تغییر نام')}</button></div>
+<p class="hint">${t('You can change it once every 90 days. Pages show the new name; your profile address stays the same, and older versions in the public history keep the old name.','هر ۹۰ روز یک بار می‌توانید عوضش کنید. صفحه‌ها نام تازه را نشان می‌دهند؛ نشانی نمایه همان می‌ماند و نسخه‌های قدیمی در تاریخچهٔ عمومی نام پیشین را نگه می‌دارند.')}</p>
+<label class="f" for="ab">${t('About you, in English','دربارهٔ شما، به انگلیسی')} <span class="muted" style="font-weight:400">${t('(optional, 600 characters)','(اختیاری، ۶۰۰ نویسه)')}</span></label>
+<textarea id="ab" dir="ltr">I read methods sections for a living. Here I check the statistics of the propaganda paper and help with the Farsi wording of the site.</textarea>
+<label class="f" for="abf">${t('About you, in Farsi','دربارهٔ شما، به فارسی')} <span class="muted" style="font-weight:400">${t('(optional)','(اختیاری)')}</span></label>
+<textarea id="abf" dir="rtl">کارم خواندن بخش روش پژوهش‌هاست. اینجا آمار مقالهٔ تبلیغات را بررسی می‌کنم و در عبارت‌های فارسی سایت کمک می‌کنم.</textarea>
+<p class="hint">${t('Do not write your city, workplace, university or anything else that could point to you, unless you want to be known.','شهر، محل کار، دانشگاه یا هر چیز دیگری که به شما اشاره کند ننویسید، مگر بخواهید شناخته شوید.')}</p>
+<label class="f">${t('Languages you work in','زبان‌هایی که با آن‌ها کار می‌کنید')}</label><div class="row"><label class="ck" style="margin:0"><input type="checkbox" checked> ${t('Farsi','فارسی')}</label><label class="ck" style="margin:0"><input type="checkbox" checked> ${t('English','انگلیسی')}</label><a href="#" class="small">${t('Add a language','افزودن زبان')}</a></div>
+<h3 style="margin-top:16px">${t('What your profile shows','نمایه‌تان چه چیزهایی را نشان می‌دهد')}</h3>
+${tg(t('Accepted changes, papers and projects','تغییرهای پذیرفته، مقاله‌ها و پروژه‌ها'),1,t('Always shown: this is the credit for your work.','همیشه نشان داده می‌شود: این اعتبار کار شماست.'))}
+${tg(t('Your comments, as a list on your profile','نظرهای شما، به شکل فهرست در نمایه'),1,t('Off hides the list. Each comment still shows your name where it was written.','اگر خاموش شود فهرست پنهان می‌شود. هر نظر همچنان در جای خودش نام شما را دارد.'))}
+${tg(t('Show me in the list of people','مرا در فهرست افراد نشان بده'),1,t('Off: your profile still opens from your work, but the list and the search do not show you.','اگر خاموش شود: نمایه‌تان همچنان از روی کارهایتان باز می‌شود، اما در فهرست و جست‌وجو نمی‌آیید.'))}
+${tg(t('“Active this month”','«فعال در این ماه»'),1,t('We never show the hour or that you are online now.','ساعت فعالیت یا برخط بودن شما هرگز نشان داده نمی‌شود.'))}
+${tg(t('Hours and payments, if you are paid for work here','ساعت‌ها و پرداخت‌ها، اگر برای کار در اینجا مزد می‌گیرید'),0)}
+</section>
+<section class="zone priv"><div class="zh">${t('Private','خصوصی')} <small>${t('Only you see this. It is never published and is not in the open record.','فقط خودتان می‌بینید. هرگز منتشر نمی‌شود و در سابقهٔ باز نیست.')}</small></div>
+<label class="f" for="em">${t('Email for notifications','ایمیل برای آگاه‌سازی')} <span class="muted" style="font-weight:400">${t('(optional; none set)','(اختیاری؛ ثبت نشده)')}</span></label>
+<input id="em" type="email" dir="ltr" placeholder="" autocomplete="off">
+<p class="hint">${t('An email address can identify you. Use one that is not tied to your name. You can use OSOS fully without one.','نشانی ایمیل می‌تواند شما را بشناساند. ایمیلی به کار ببرید که به نامتان وصل نباشد. بدون ایمیل هم می‌توانید از همهٔ OSOS استفاده کنید.')}</p>
+<label class="f">${t('Who invited you','چه کسی شما را دعوت کرد')}</label><p class="muted">${t('OSOS maintainer, November 2026. Only you and the people who decide on invites can see this.','نگه‌دار OSOS، آبان ۱۴۰۵. فقط شما و کسانی که دربارهٔ دعوت‌ها تصمیم می‌گیرند این را می‌بینند.')}</p>
+</section>
+<div class="row"><button class="btn">${t('Save','ذخیره')}</button><span class="small muted">${t('Public changes show on the site after the next release of the site.','تغییرهای عمومی پس از انتشار بعدی سایت دیده می‌شوند.')}</span></div>`);
+
+SC['set-signin']=()=>setShell('signin',`<h2 style="margin-top:0">${t('Sign-in and devices','ورود و دستگاه‌ها')}</h2>
+<div class="card">${tg(`<b>${t('Password','گذرواژه')}</b>`,1,t('Set in November 2026.','تنظیم‌شده در آبان ۱۴۰۵.'))}<div class="row" style="margin:8px 0 14px"><button class="btn q">${t('Change password','تغییر گذرواژه')}</button></div>
+<div class="tg"><span><b>${t('Passkeys','کلیدهای عبور')}</b><br><span class="hint">${t('None yet.','هنوز ندارید.')}</span></span><button class="btn q">${t('Add a passkey','افزودن کلید عبور')}</button></div>
+<div class="tg"><span><b>${t('Recovery codes','کدهای بازیابی')}</b><br><span class="hint">${t('A set of 8, made in November 2026.','دسته‌ای ۸تایی، ساخته‌شده در آبان ۱۴۰۵.')}</span></span><button class="btn q">${t('Make a new set','ساختن دستهٔ تازه')}</button></div></div>
+<h2>${t('Where you are signed in','کجاها وارد شده‌اید')}</h2>
+<p>${t('You are signed in on <b>2</b> browsers: this one and one other.','در <b>۲</b> مرورگر وارد شده‌اید: همین و یکی دیگر.')}</p>
+<p class="hint" style="margin-top:8px">${t('We do not keep your IP address or location with your account, so we cannot tell you which devices these are.','نشانی IP یا مکان شما را کنار حسابتان نگه نمی‌داریم؛ پس نمی‌توانیم بگوییم کدام دستگاه‌ها هستند.')}</p>
+<p><button class="btn sec">${t('Sign out everywhere','خروج از همه‌جا')}</button></p>
+<p class="hint">${t('Ends every session, this one too. Use it if a device was lost, taken or borrowed.','همهٔ نشست‌ها را پایان می‌دهد، همین یکی را هم. اگر دستگاهی گم شد، گرفته شد یا امانت رفت این را بزنید.')}</p>`);
+
+SC['set-notify']=()=>setShell('notify',`<h2 style="margin-top:0">${t('Notifications','آگاه‌سازی‌ها')}</h2>
+<p>${t('Everything that needs you is always listed in <a href="#">For you</a>, and the number beside your name counts it. That needs no email.','هر چه به شما نیاز دارد همیشه در <a href="#">برای شما</a> فهرست می‌شود و عدد کنار نامتان آن را می‌شمارد. این به ایمیل نیاز ندارد.')}</p>
+<div class="card"><h3>${t('Count as “waiting for you”','چه چیزهایی «در انتظار شما» شمرده شود')}</h3>
+${tg(t('A decision on a change you sent','تصمیم دربارهٔ تغییری که فرستاده‌اید'),1)}${tg(t('A reply to your comment or question','پاسخ به نظر یا پرسش شما'),1)}${tg(t('Someone asks you to review or check something','کسی از شما بازبینی یا بررسی می‌خواهد'),1)}${tg(t('News on things you follow','خبر تازه از چیزهایی که دنبال می‌کنید'),0,t('Shown under “Following”, not counted.','زیر «دنبال‌شده‌ها» می‌آید و شمرده نمی‌شود.'))}</div>
+<div class="card" style="margin-top:16px"><h3>${t('Email','ایمیل')}</h3>
+${tg(t('Send me an email when something is waiting','وقتی چیزی در انتظار است برایم ایمیل بفرست'),0,t('Off. You have not given an email address.','خاموش. نشانی ایمیلی نداده‌اید.'))}
+<p class="hint" style="margin-top:8px">${t('If you turn this on: at most one email a day. It says only “Something is waiting for you on OSOS” with a link. It never contains your pen name, the title of a paper or anyone’s words.','اگر روشن کنید: حداکثر روزی یک ایمیل. فقط می‌گوید «چیزی در OSOS در انتظار شماست» و یک پیوند دارد. هرگز نام قلمی شما، عنوان مقاله یا نوشتهٔ کسی در آن نیست.')}</p></div>`);
+
+SC['set-delete']=()=>setShell('delete',`<h2 style="margin-top:0">${t('Delete account','حذف حساب')}</h2>
+<div class="two"><div class="note ok" style="margin:0"><b>${t('Deleted','حذف می‌شود')}</b><ul><li>${t('Your sign-in, passkeys and recovery codes','ورود، کلیدهای عبور و کدهای بازیابی شما')}</li><li>${t('Your email, settings, follows and drafts nobody else has seen','ایمیل، تنظیمات، دنبال‌شده‌ها و پیش‌نویس‌هایی که کسی ندیده است')}</li><li>${t('Your profile text, from the site. Its older versions stay in the public history.','متن نمایه‌تان، از روی سایت. نسخه‌های قدیمی آن در تاریخچهٔ عمومی می‌ماند.')}</li></ul></div>
+<div class="note warn" style="margin:0"><b>${t('Stays','می‌ماند')}</b><ul><li>${t('Accepted changes, comments, answers and items you published. They are part of the open record, and other people built on them.','تغییرهای پذیرفته، نظرها، پاسخ‌ها و مواردی که منتشر کرده‌اید. این‌ها بخشی از سابقهٔ بازند و دیگران بر پایهٔ آن‌ها کار کرده‌اند.')}</li><li>${t('Older stored versions of pages, and copies other people made, may still show your pen name. We cannot pull those back.','نسخه‌های ذخیره‌شدهٔ قدیمی صفحه‌ها و رونوشت‌هایی که دیگران برداشته‌اند شاید هنوز نام قلمی شما را نشان دهند. آن‌ها را نمی‌توانیم پس بگیریم.')}</li></ul></div></div>
+<div class="card" style="margin-top:16px"><h3>${t('What should happen to the credit for your work?','اعتبار کارهایتان چه شود؟')}</h3>
+<label class="choice on"><input type="radio" name="c" checked> <b style="font-size:17px">${t('Keep my pen name on it','نام قلمی‌ام روی آن بماند')}</b><div class="hint">${t('Your 41 accepted changes stay credited to “Saba Rood”. Your profile becomes one line: “left OSOS in December 2026”, with the list of accepted work.','۴۱ تغییر پذیرفتهٔ شما به نام «سرو آزاد» می‌ماند. نمایه‌تان یک سطر می‌شود: «در آذر ۱۴۰۵ از OSOS رفت»، همراه با فهرست کارهای پذیرفته.')}</div></label>
+<label class="choice"><input type="radio" name="c"> <b style="font-size:17px">${t('Remove my name','نامم برداشته شود')}</b><div class="hint">${t('Your work stays but says “by a former contributor”. Your profile page is gone, and nothing on the site ties those pieces of work to each other. Your name and address are never given to anyone else, so nobody can pass as you.','کارتان می‌ماند اما می‌گوید «از یک مشارکت‌کنندهٔ پیشین». صفحهٔ نمایه برداشته می‌شود و در سایت چیزی این کارها را به هم وصل نمی‌کند. نام و نشانی شما هرگز به کس دیگری داده نمی‌شود تا کسی خود را جای شما نزند.')}</div></label>
+<p class="hint" style="margin-top:10px">${t('Deleting happens at once and cannot be undone.','حذف بی‌درنگ انجام می‌شود و برگشتی ندارد.')}</p>
+<label class="f" for="cf">${t('To confirm, type your pen name and your password','برای تأیید، نام قلمی و گذرواژه‌تان را بنویسید')}</label>
+<div class="row"><input id="cf" type="text" placeholder="${me.name}" style="flex:1 1 160px;width:auto"><input type="password" aria-label="${t('Password','گذرواژه')}" style="flex:1 1 160px;width:auto" autocomplete="current-password"></div>
+<div class="row" style="margin-top:14px"><button class="btn bad" disabled>${t('Delete my account','حسابم را حذف کن')}</button><a href="#">${t('First download a copy of my data','اول یک رونوشت از داده‌هایم بگیرم')}</a></div></div>`);
+
+/* ---------- your work ---------- */
+function you(author){return `${bar('in',{wait:author?10:3,author})}<main>
+<h1>${t('For you','برای شما')}</h1>
+<p class="muted small">${t('Only you can see this page.','این صفحه را فقط خودتان می‌بینید.')}</p>
+${author?`<div class="note" style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><span><b>${t('7 things wait for your decision','۷ مورد در انتظار تصمیم شماست')}</b><br><span class="small">${t('4 changes to accept or decline · 2 requests to join · 1 report','۴ تغییر برای پذیرفتن یا رد · ۲ درخواست پیوستن · ۱ گزارش')}</span></span><a class="btn" href="#">${t('Open the dashboard','باز کردن پیشخوان')}</a></div>`:''}
+<nav class="tabs"><a href="#" aria-current="page">${t('Waiting for you','منتظر شما')} <span class="n">${n(3)}</span></a><a href="#">${t('Yours','کارهای شما')} <span class="n">${n(3)}</span></a><a href="#">${t('Following','دنبال‌شده‌ها')} <span class="n">${n(14)}</span></a><a href="#">${t('Done','انجام‌شده')} <span class="n">${n(170)}</span></a></nav>
+<h2>${t('Waiting for you','منتظر شما')}</h2>
+<ol class="rows">
+<li><span class="kd">${t('Declined','رد شد')}</span><div><a class="t" href="#">${t('Your change to section 4, paragraph 2 was declined, with a reason','تغییر شما در بخش ۴، بند ۲ رد شد، با دلیل')}</a><div class="sum">${t('“The new sentence claims more than table 3 shows. Can you soften it?”','«جملهٔ تازه بیش از آنچه جدول ۳ نشان می‌دهد ادعا می‌کند. می‌توانید ملایم‌ترش کنید؟»')}</div><div class="meta"><span>${t('OSOS maintainer','نگه‌دار OSOS')}</span><span>${t('Paper: Propaganda on Twitter','مقاله: تبلیغات در توییتر')}</span><span>${t('yesterday','دیروز')}</span></div></div><a class="btn sec" href="#">${t('Read and revise','بخوان و بازنویسی کن')}</a></li>
+<li><span class="kd">${t('Reply','پاسخ')}</span><div><a class="t" href="#">${t('Dara K. replied to your comment on table 2','دارا ک. به نظر شما دربارهٔ جدول ۲ پاسخ داد')}</a><div class="meta"><span>${t('Paper: Propaganda on Twitter','مقاله: تبلیغات در توییتر')}</span><span>${t('2 days ago','دو روز پیش')}</span></div></div><a class="btn sec" href="#">${t('Open','باز کن')}</a></li>
+<li><span class="kd">${t('Asked','درخواست')}</span><div><a class="t" href="#">${t('Nilufar Abi asks you to check a Farsi answer: “What is peer review?”','نیلوفر آبی از شما می‌خواهد یک پاسخ فارسی را بررسی کنید: «داوری همتا چیست؟»')}</a><div class="meta"><span>${t('Questions','پرسش‌ها')}</span><span>${t('3 days ago','سه روز پیش')}</span></div></div><a class="btn sec" href="#">${t('Check it','بررسی کن')}</a></li></ol>
+<h2>${t('Yours','کارهای شما')}</h2>
+<ol class="rows">
+<li><span class="kd">${t('Change','تغییر')}</span><div><a class="t" href="#">${t('Farsi wording of the “Contribute” page, step 2','عبارت‌های فارسی صفحهٔ «مشارکت»، گام ۲')}</a><div class="meta"><span>${t('OSOS maintainer decides','نگه‌دار OSOS تصمیم می‌گیرد')}</span><span>${t('sent 4 days ago; usually within 7 days','۴ روز پیش فرستاده شد؛ معمولاً ظرف ۷ روز')}</span></div></div><span></span></li>
+<li><span class="kd">${t('Change','تغییر')}</span><div><a class="t" href="#">${t('Caption of table 2: say that replies are left out','زیرنویس جدول ۲: گفته شود که پاسخ‌ها کنار گذاشته شده‌اند')}</a><div class="meta"><span>${t('OSOS maintainer decides','نگه‌دار OSOS تصمیم می‌گیرد')}</span><span>${t('sent today','امروز فرستاده شد')}</span></div></div><span></span></li></ol>
+<div class="two"><section><h2>${t('Yours, not sent yet','کارهای شما، هنوز فرستاده‌نشده')}</h2><ol class="rows"><li><span class="kd">${t('Your copy','نسخهٔ شما')}</span><div><a class="t" href="#">${t('Section 5: limits of the study','بخش ۵: محدودیت‌های پژوهش')}</a><div class="meta"><span>${t('not sent yet','هنوز فرستاده نشده')}</span><span>${t('edited 2 days ago','دو روز پیش ویرایش شد')}</span></div></div><a class="btn sec" href="#">${t('Continue','ادامه')}</a></li></ol></section>
+<section><h2>${t('Following','دنبال‌شده‌ها')} <span class="n">${n(14)}</span></h2><ol class="rows"><li><span class="kd">${t('Problem','مسئله')}</span><div><a class="t" href="#">${t('Studies that find nothing are rarely published','پژوهش‌هایی که چیزی نمی‌یابند کمتر منتشر می‌شوند')}</a><div class="meta"><span>${t('2 new replies','۲ پاسخ تازه')}</span></div></div><span></span></li><li><span class="kd">${t('Paper','مقاله')}</span><div><a class="t" href="#">${t('Propaganda on Twitter','تبلیغات در توییتر')}</a><div class="meta"><span>${t('3 changes accepted this week','۳ تغییر در این هفته پذیرفته شد')}</span></div></div><span></span></li></ol><p class="small" style="margin-top:8px"><a href="#">${t('All 14','هر ۱۴ مورد')}</a></p></section></div>
+</main>${dock()}`}
+SC.you=()=>you(false); SC['you-author']=()=>you(true);
+
+document.getElementById('app').innerHTML=(SC[S]||SC.bar)();
+</script>
+</body>
+</html>
