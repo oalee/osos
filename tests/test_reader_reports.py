@@ -55,7 +55,7 @@ class Reports(unittest.TestCase):
         return json.loads(payload)
 
     def test_closed(self):
-        self.assertIs(json.loads((ROOT / 'editor/config.json').read_text())['reader_reports'], False)
+        self.assertIs(json.loads((ROOT / 'editor/config.json').read_text())['features']['reader_reports'], False)
         for enabled in (False, 'true'):
             store = server.Store(dict(self.cfg, reader_reports=enabled))
             self.handler = server.make_handler(store, 1234, 'fixture.test')

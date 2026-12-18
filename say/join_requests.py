@@ -104,3 +104,12 @@ class Inbox:
             if not db.execute("UPDATE requests SET state=?,reason=? WHERE receipt=? AND state='waiting'",
                               (data["state"], reason, data["receipt"])).rowcount:
                 raise ValueError()
+
+
+def pending_metadata():
+    """Private editor projection. A read must never provision the join database."""
+    path = Path(DEFAULT_PENDING).absolute().parent / "join-private" / "requests.sqlite"
+    if path.resolve() != path or path.parent.stat().st_mode & 0o077 or path.parent.stat().st_uid != os.getuid():
+        raise PermissionError
+    with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
+        return db.execute("SELECT receipt,created FROM requests WHERE state='waiting'").fetchall()

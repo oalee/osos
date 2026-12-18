@@ -56,7 +56,7 @@ class Queue:
             if re.search(r'[\x00-\x08\x0b-\x1f\x7f\ud800-\udfff\u202a-\u202e\u2066-\u2069]', text) or LINK.search(text) or self.scan(text):
                 raise ValueError('Leave out links and private words')
 
-    def submit(self, visitor, *, slug, lang, version, anchor, problem, quote='', before='', after='', evidence='', pen=''):
+    def submit(self, visitor, *, slug, lang, version, anchor, problem, quote='', before='', after='', evidence='', pen='', test_account=False):
         self.check()
         if (any(type(x) is not str for x in (visitor, slug, lang, anchor, problem, evidence, pen, quote, before, after))
                 or len(pen) > 48 or (pen and not all(c.isalpha() or c in ' -‌' for c in pen))
@@ -67,6 +67,8 @@ class Queue:
             raise ValueError('Check the paragraph and report')
         body = dict(slug=slug, lang=lang, version=version, anchor=anchor, quote=quote,
                     before=before, after=after, problem=problem, evidence=evidence, pen=pen.strip())
+        if test_account:
+            body["test_account"] = True
         self.validate(body)
         token = hmac.new(self.secret, visitor.encode(), 'sha256').hexdigest()
         receipt = secrets.token_urlsafe(24)
@@ -85,6 +87,13 @@ class Queue:
             except sqlite3.IntegrityError:
                 raise ValueError('This paragraph already has an open report') from None
         return receipt
+
+    def pending_metadata(self):
+        self.check()
+        with closing(sqlite3.connect(self.path.as_uri() + "?mode=ro", uri=True)) as db:
+            return [(receipt, created, bool(test)) for receipt, created, test in db.execute(
+                """SELECT id, created, json_extract(body, '$.test_account')
+                   FROM reports WHERE state='waiting'""")]
 
     def waiting(self):
         self.check()
