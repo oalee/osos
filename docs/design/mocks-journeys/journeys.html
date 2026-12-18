@@ -1,0 +1,173 @@
+<!doctype html>
+<!-- Mock for docs/design/contribution-journeys.md. AI draft (claude-fable-5-2), not reviewed by a person. Invented text only.
+     ?screen=door|form|receipt|status|inbox  &lang=en|fa  &sheet=1 (door: first tile open) -->
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock: contribution journeys</title>
+<style>
+@font-face{font-family:Vazirmatn;src:url(../../../video/fonts/Vazirmatn-Regular.woff2);font-weight:400}
+@font-face{font-family:Vazirmatn;src:url(../../../video/fonts/Vazirmatn-Bold.woff2);font-weight:700}
+:root{--bg:#faf9f5;--panel:#fff;--line:#d9d6cc;--text:#1d2326;--muted:#5c6468;--accent:#0f5a5e;--accent-bg:#e4f0ef;--warn:#8a4b00;--warn-bg:#fbf0dd;--ok:#1e6b3a;--ok-bg:#e5f3e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[lang=fa] body{font-family:Vazirmatn,system-ui,sans-serif;line-height:1.9}
+.bar{display:flex;gap:18px;align-items:center;padding:12px 18px;border-block-end:1px solid var(--line);background:var(--panel);font-size:15px}
+.bar b{font-size:18px;letter-spacing:.02em}.bar span{color:var(--muted)}.bar .mock{margin-inline-start:auto;border:1px dashed var(--muted);border-radius:1em;padding:0 .7em;font-size:12.5px}
+main{max-inline-size:1000px;margin-inline:auto;padding:28px 16px 80px}
+main.narrow{max-inline-size:560px}
+h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.25;margin:0 0 .3em}
+h2{font-size:1.15rem;margin:1.6em 0 .5em}
+.lead{font-size:1.12em;max-inline-size:36em;margin:0}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-block-end:22px}
+a{color:var(--accent);text-underline-offset:.2em}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;min-block-size:44px}
+.tile.on{border:2px solid var(--accent);padding:17px}
+.tile strong{font-size:1.15em;line-height:1.35;color:var(--accent)}
+.tile small{color:var(--muted);font-size:.88em;border-block-start:1px solid var(--line);padding-block-start:8px;margin-block-start:auto}
+.rows{list-style:none;margin:16px 0 0;padding:0;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.rows li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px;min-block-size:56px;border-block-start:1px solid var(--line)}
+.rows li:first-child{border:0}.rows p{margin:0}.rows .sub{color:var(--muted);font-size:.88em}
+.chip{flex:none;border:1px solid currentColor;border-radius:1.5em;padding:0 .75em;font-size:.8em;white-space:nowrap}
+.chip.open{color:var(--accent)}.chip.invite{color:var(--text)}.chip.off{color:var(--muted);border-style:dashed}
+.meter{background:var(--panel);border:1px solid var(--line);border-inline-start:4px solid var(--muted);border-radius:10px;padding:12px 16px;margin-block-start:24px}
+.meter h2{margin:0 0 2px;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.meter p{margin:0}.meter .sub{color:var(--muted);font-size:.9em}
+.ai{color:var(--muted);font-size:.85em;margin-block-start:28px}
+/* forms */
+.quote{background:var(--accent-bg);border-inline-start:4px solid var(--accent);border-radius:8px;padding:10px 14px;margin:14px 0}
+label,legend{font-weight:700;display:block;margin:16px 0 6px;padding:0}
+fieldset{border:0;padding:0;margin:0}
+.radio{display:flex;gap:10px;align-items:center;min-block-size:44px;font-weight:400;margin:0}
+.radio i{inline-size:20px;block-size:20px;border:2px solid var(--muted);border-radius:50%;flex:none}
+.radio.sel i{border:6px solid var(--accent)}
+.field{border:1px solid var(--muted);border-radius:8px;background:var(--panel);min-block-size:44px;padding:8px 12px;color:var(--muted)}
+.field.big{min-block-size:96px}
+.btn{display:flex;align-items:center;justify-content:center;min-block-size:48px;border-radius:10px;background:var(--accent);color:#fff;font-weight:700;margin-block-start:18px;padding-inline:18px;text-decoration:none}
+.btn.ghost{background:none;color:var(--accent);border:1px solid var(--accent)}
+.hint{color:var(--muted);font-size:.9em;margin:6px 0 0}
+details.safe{border:1px solid var(--line);border-radius:10px;background:var(--warn-bg);padding:10px 14px;margin-block-start:18px}
+details.safe summary{font-weight:700;color:var(--warn);min-block-size:32px;cursor:pointer}
+details.safe p{margin:.4em 0 0;font-size:.93em}
+.code{font:700 1.5rem/1.2 ui-monospace,Menlo,monospace;letter-spacing:.06em;background:var(--panel);border:1px dashed var(--muted);border-radius:10px;padding:14px;text-align:center;direction:ltr;margin:8px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-block:16px}
+.state{display:inline-flex;gap:8px;align-items:center;font-weight:700}
+.state::before{content:"";inline-size:10px;block-size:10px;border-radius:50%;background:currentColor}
+.state.ok{color:var(--ok)}.state.no{color:var(--warn)}.state.wait{color:var(--muted)}
+.kind{color:var(--muted);font-size:.9em;margin:0}
+blockquote{margin:8px 0;padding-inline-start:12px;border-inline-start:3px solid var(--line)}
+.two{display:flex;gap:10px;flex-wrap:wrap}.two .btn{flex:1}
+/* inbox */
+.inbox{display:grid;grid-template-columns:210px minmax(0,1fr) 330px;min-block-size:calc(100vh - 106px)}
+.ihead{display:flex;gap:18px;align-items:center;padding:10px 18px;border-block-end:1px solid var(--line);font-size:15px}
+.ihead b{font-size:18px}.ihead .r{margin-inline-start:auto;display:flex;gap:8px}
+.pill{border:1px solid var(--line);border-radius:8px;padding:4px 10px;background:var(--panel);font-size:14px}
+.lanes{border-inline-end:1px solid var(--line);padding:12px 0;font-size:14.5px}
+.lanes h3{font-size:12px;letter-spacing:.08em;color:var(--muted);margin:10px 16px 4px}
+.lanes div{display:flex;justify-content:space-between;padding:6px 16px}
+.lanes .cur{background:var(--accent-bg);font-weight:700;border-inline-start:3px solid var(--accent);padding-inline-start:13px}
+.lanes .safe{color:var(--warn);font-weight:700}
+.list{padding:0 0 60px;position:relative}
+.list .lh{display:flex;justify-content:space-between;padding:10px 16px;color:var(--muted);font-size:14px;border-block-end:1px solid var(--line)}
+.r1{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 16px;border-block-end:1px solid var(--line);font-size:14.5px}
+.r1.cur{background:var(--accent-bg)}.r1 .box{inline-size:16px;block-size:16px;border:1.5px solid var(--muted);border-radius:3px}
+.r1.sel .box{background:var(--accent);border-color:var(--accent)}
+.r1 .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r1 .t span{color:var(--muted)}
+.r1 .n{font-weight:700;min-inline-size:34px;text-align:end}.r1 .age{color:var(--muted);min-inline-size:52px;text-align:end}
+.r1 .late{color:var(--warn);font-weight:700}
+.aisug{margin:14px 16px;padding:10px 14px;border:1px dashed var(--muted);border-radius:10px;font-size:14px;color:var(--muted)}
+.batch{position:absolute;inset-inline:0;inset-block-end:0;background:var(--panel);border-block-start:1px solid var(--line);padding:10px 16px;display:flex;gap:8px;align-items:center;font-size:14px;flex-wrap:wrap}
+.batch .b{border:1px solid var(--accent);color:var(--accent);border-radius:8px;padding:5px 12px;font-weight:700}
+.batch .b.p{background:var(--accent);color:#fff}.batch .next{margin-inline-start:auto;color:var(--muted)}
+.pane{border-inline-start:1px solid var(--line);padding:16px;font-size:14.5px;background:var(--panel)}
+.pane h3{margin:0;font-size:16px}.pane .diff{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;margin:12px 0;font-size:15.5px}
+del{background:#f6d9d5;color:#7a1f14}ins{background:#d8efdd;color:#14532d;text-decoration:none}
+.pane dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0;color:var(--muted)}.pane dd{margin:0;color:var(--text)}
+.pane .b{display:block;text-align:center;border:1px solid var(--accent);color:var(--accent);border-radius:8px;padding:8px;font-weight:700;margin-block-start:8px}
+.pane .b.p{background:var(--accent);color:#fff}.keys{color:var(--muted);font-size:13px;margin-block-start:14px}
+@media(max-width:760px){.tiles{grid-template-columns:1fr;gap:10px}.tile{padding:14px}.bar span{display:none}main{padding:20px 16px 80px}}
+</style></head><body><script>
+const P=new URLSearchParams(location.search),fa=P.get('lang')==='fa',screen=P.get('screen')||'door',sheet=P.get('sheet');
+document.documentElement.lang=fa?'fa':'en';document.documentElement.dir=fa?'rtl':'ltr';
+const E=fa?{
+ bar:['اوسوس','یادگیری','پژوهش','مقاله‌ها','ایده‌ها','مسئله‌ها','درباره'],mock:'نمونهٔ طراحی',
+ h1:'می‌خواهید چه کاری بکنید؟',lead:'یکی را انتخاب کنید. بیشترشان چند دقیقه وقت می‌گیرند. هیچ‌وقت لازم نیست نام واقعی‌تان را بگویید.',
+ status:'پیش‌تر چیزی فرستاده‌اید؟ ببینید چه شد',small:'کوچک‌ترین قدم: ',
+ tiles:[['چیزی که خواندم نادرست یا نامفهوم است','یک غلط نوشتاری، یک خطا، منبعی که نیست','بگویید کدام جمله روشن نبود · ۳۰ ثانیه'],
+  ['بپرسم یا پاسخ بدهم','دربارهٔ یک خلاصهٔ ساده یا یک درس','یک پرسش · ۲ دقیقه'],
+  ['مسئله یا ایده‌ای دارم','برای علم یا برای خودِ اوسوس','ایده در یک جمله · ۲ دقیقه'],
+  ['بررسی و داوری','یک ادعا، یک نتیجه یا یک مقالهٔ کامل','سنجیدن یک ادعا با منبعش · ۵ دقیقه'],
+  ['با مهارتم کمک کنم','نوشتن، ترجمه، برنامه‌نویسی، طراحی، داده','بهتر کردن یک جملهٔ ترجمه · ۲ دقیقه'],
+  ['پشتیبانی و نگهداری','منابع، نظارت، نگهداری یک بخش','یک پیشنهاد در یک جمله · ۲ دقیقه']],
+ rows:[['یک جملهٔ نادرست یا نامفهوم در متن فارسی','بدون حساب','off','فعلاً بسته'],['ترجمه‌ای که روشن نیست','بدون حساب','off','فعلاً بسته'],
+  ['خطایی در یک مقاله (به انگلیسی)','مقاله‌ها به انگلیسی نوشته می‌شوند؛ فرم هم انگلیسی است','off','فعلاً بسته'],['صفحه‌ای که کار نمی‌کند','بدون حساب','off','فعلاً بسته']],
+ offline:'این بخش طراحی شده ولی هنوز روشن نیست. امروز می‌توانید: متن را بخوانید و پیوند و جمله را نگه دارید.',
+ meterH:'چقدر زود پاسخ می‌دهیم',meter:'هنوز چیزی فرستاده نشده. شما می‌توانید نخستین نفر باشید.',meterSub:'یک نفر اوسوس را اداره می‌کند. قول ما: پاسخ تا ۷ روز.',
+ ai:'پیش‌نویس هوش مصنوعی؛ هنوز هیچ انسانی آن را بازبینی نکرده است.',
+ back:'‹ بازگشت به متن',fh:'گزارش یک خطا',q:'«وقتی پژوهش‌های منتشرشده تکرار می‌شوند، ۳۶ درصدشان همان نتیجه را می‌دهند.»',what:'چه چیزی نادرست است؟',
+ kinds:['غلط نوشتاری یا جملهٔ نامفهوم','خطا در محتوا','منبع ندارد یا منبعش نادرست است'],text:'توضیح',th:'یک یا دو جمله کافی است. لطفاً نام کسی را ننویسید.',
+ src:'منبع (اگر دارید)',sh:'یک پیوند، یک DOI یا نشانی منبع به زبان خودتان.',safeH:'آیا این برای من امن است؟',
+ safe:'کسی از شما نمی‌پرسد که هستید. این سایت نشانی اینترنتی شما را ذخیره نمی‌کند و چیزی روی دستگاه شما نگه نمی‌دارد، مگر اینکه خودتان بخواهید. نام مستعار نام شما را پنهان می‌کند، اما شیوهٔ نوشتن و زمان نوشتن شما را پنهان نمی‌کند. اگر پیوند خوردن این نوشته به شما می‌تواند خودتان یا خانواده‌تان را به خطر بیندازد، امروز آن را اینجا ننویسید.',
+ send:'فرستادن خصوصی',promise:'بدون حساب، بدون کوکی. یک انسان تا ۷ روز دیگر آن را می‌خواند.',dupe:'۳ نفر پیش از شما همین را گزارش کرده‌اند.',metoo:'من هم همین را دیدم',
+ sth:'آنچه فرستاده‌اید',code:'کد',show:'نمایش',k1:'گزارش خطا · بند ۳ از «نتیجه‌هایی که تکرار نمی‌شوند»',acc:'پذیرفته شد',
+ ans:'«درست می‌گویید: این رقم فقط برای روان‌شناسی است. جمله اصلاح شد و منبع افزوده شد.»',who:'نویسنده (انسان) · ۲ روز پیش',inv:'در نسخهٔ ۳ دیده می‌شود',diff:'مقایسهٔ قبل و بعد',
+ cred:'ثبت شد به نام: یک خواننده',claim:'به نام مستعار من ثبت شود',k2:'پرسش · خلاصهٔ ساده',wait:'فرستاده شد؛ در انتظار',w2:'یک انسان تا ۵ روز دیگر آن را می‌خواند.',undo:'پس گرفتن',
+ nextH:'قدم بعدی، اگر بخواهید',next:'همین بند یک ادعای بی‌منبع دیگر دارد ›',clear:'همه‌چیز را از این دستگاه پاک کن'
+}:{
+ bar:['OSOS','Learn','Research','Papers','Ideas','Problems','About'],mock:'Mock',
+ h1:'What would you like to do?',lead:'Pick one. Most of these take a few minutes. You never have to give your real name.',
+ status:'Sent something already? See what happened',small:'Smallest step: ',
+ tiles:[['Fix or flag something I read','A typo, an error, a missing source','say which sentence was unclear · 30 seconds'],
+  ['Ask or answer a question','About a plain summary or a lesson','one question · 2 minutes'],
+  ['Bring a problem or an idea','For science, or for OSOS itself','an idea in one sentence · 2 minutes'],
+  ['Check or review','One claim, one result, or a whole paper','check one claim against its source · 5 minutes'],
+  ['Make something with a skill','Writing, translation, code, design, data','run it and report the first step that failed · 15 minutes'],
+  ['Support or help run it','Resources, moderating, looking after a part','an offer in one sentence · 2 minutes']],
+ rows:[['A typo or a clumsy sentence','No account needed','off','Off for now'],['An error','No account needed · a source helps','off','Off for now'],
+  ['A missing or wrong source','No account needed','off','Off for now'],['A page that does not work','No account needed','off','Off for now']],
+ offline:'This is designed and not switched on. Today you can: read the text and keep the link and the passage.',
+ meterH:'How fast we answer',meter:'Nothing has been sent yet. You could be the first.',meterSub:'One person runs OSOS. Our promise: an answer within 7 days.',
+ ai:'AI draft, not reviewed by a person.'
+};
+const el=(h)=>{document.body.insertAdjacentHTML('beforeend',h)};
+el(`<div class="bar"><b>${E.bar[0]}</b>${E.bar.slice(1).map(x=>`<span>${x}</span>`).join('')}<span class="mock">${E.mock}</span></div>`);
+if(screen==='door'){
+ el(`<main><div class="head"><div><h1>${E.h1}</h1><p class="lead">${E.lead}</p></div><a href="#">${E.status}</a></div>
+ <ul class="tiles">${E.tiles.map((t,i)=>`<li class="tile${sheet&&i==0?' on':''}"><strong>${t[0]}</strong><span>${t[1]}</span><small>${E.small}${t[2]}</small></li>`).join('')}</ul>
+ ${sheet?`<ul class="rows">${E.rows.map(r=>`<li><div><p>${r[0]}</p><p class="sub">${r[1]}</p></div><span class="chip ${r[2]}">${r[3]}</span></li>`).join('')}<li><p class="sub">${E.offline}</p></li></ul>`:''}
+ <div class="meter"><h2>${E.meterH}</h2><p>${E.meter}</p><p class="sub">${E.meterSub}</p></div><p class="ai">${E.ai}</p></main>`);
+ if(sheet&&innerWidth<=760){const r=document.querySelector('.rows'),t=document.querySelector('.tile.on');t.after(r);r.style.margin='0'}
+}
+if(screen==='form'){
+ el(`<main class="narrow"><a href="#">${E.back}</a><h1>${E.fh}</h1><div class="quote">${E.q}</div>
+ <div class="card" style="margin-block:10px"><p class="kind">${E.dupe}</p><a class="btn ghost" style="margin-block-start:8px">${E.metoo}</a></div>
+ <fieldset><legend>${E.what}</legend>${E.kinds.map((k,i)=>`<label class="radio${i==1?' sel':''}"><i></i>${k}</label>`).join('')}</fieldset>
+ <label>${E.text}</label><div class="field big"></div><p class="hint">${E.th}</p>
+ <label>${E.src}</label><div class="field"></div><p class="hint">${E.sh}</p>
+ <details class="safe" open><summary>${E.safeH}</summary><p>${E.safe}</p></details>
+ <a class="btn">${E.send}</a><p class="hint">${E.promise}</p></main>`);
+}
+if(screen==='status'){
+ el(`<main class="narrow"><h1>${E.sth}</h1><label>${E.code}</label><div class="two"><div class="field" style="flex:3;direction:ltr;font-family:ui-monospace,monospace;color:var(--text)">K7QD-2MXP-9RTA</div><a class="btn ghost" style="margin:0;flex:1">${E.show}</a></div>
+ <div class="card"><p class="kind">${E.k1}</p><p class="state ok">${E.acc}</p><blockquote>${E.ans}</blockquote><p class="kind">${E.who}</p>
+ <p><a href="#">${E.inv} ›</a> · <a href="#">${E.diff} ›</a></p><p class="kind">${E.cred}</p><a class="btn ghost">${E.claim}</a></div>
+ <div class="card"><p class="kind">${E.k2}</p><p class="state wait">${E.wait}</p><p class="kind">${E.w2}</p><a class="btn ghost">${E.undo}</a></div>
+ <h2>${E.nextH}</h2><p><a href="#">${E.next}</a></p><p class="ai"><a href="#">${E.clear}</a></p></main>`);
+}
+if(screen==='inbox'){
+ const lanes=[['Safety',3,'safe'],['Past promise',37,''],['Quick',148,'cur'],['Needs reading',96,''],['Questions',71,''],['New items',44,''],['Changes',12,''],['Reviews',2,''],['Code',5,''],['Private',31,'']];
+ const rows=[['“recieve” → “receive”','Open science paper · §3.2',14,'9 d',1,1,1],['«پژوهشگر ها» → «پژوهشگران»','Plain summary (fa)',6,'8 d',1,1,0],['Unclear: “life strip” is not explained','Open science paper · §2.1',3,'6 d',0,0,0],
+  ['“it’s” → “its”','How OSOS works',2,'6 d',0,1,0],['Translation: one sentence','Lesson 2 (fa)',1,'5 d',0,1,0],['Typo in the caption of figure 2','Open science paper',1,'5 d',0,0,0],
+  ['Claim check: “source says this” ×5 yes','Open science paper · §4.1',5,'4 d',0,0,0],['“data is” → “data are”','Open science paper · §5',1,'3 d',0,0,0],['Unclear: what is a “receipt”?','Contribute page',4,'2 d',0,0,0]];
+ el(`<div class="ihead"><b>Inbox</b><span>412 waiting · <span style="color:var(--warn);font-weight:700">37 past the promise</span> · oldest 11 days</span><div class="r"><span class="pill">Promise: 7 days ▾</span><span class="pill">Pause kinds ▾</span><span class="pill">Assigned: anyone ▾</span></div></div>
+ <div class="inbox"><nav class="lanes"><h3>LANES</h3>${lanes.map(l=>`<div class="${l[2]}"><span>${l[0]}</span><span>${l[1]}</span></div>`).join('')}<h3>ASSIGNED</h3><div><span>Me</span><span>143</span></div><div><span>Farsi maintainer</span><span>77</span></div><div><span>Unassigned</span><span>192</span></div></nav>
+ <section class="list"><div class="lh"><span>Quick · 148 notes in 61 groups</span><span>sort: oldest first ▾</span></div>
+ ${rows.map(r=>`<div class="r1${r[6]?' cur':''}${r[5]?' sel':''}"><span class="box"></span><span class="t">${r[0]} <span>· ${r[1]}</span></span><span class="n">×${r[2]}</span><span class="age${r[4]?' late':''}">${r[3]}</span></div>`).join('')}
+ <div class="aisug">AI sorting suggestion, not a decision: 9 notes in this lane look like advertisements. <a href="#">Look at these 9</a></div>
+ <div class="batch"><span>With 4 groups selected (23 notes):</span><span class="b p">Accept  a</span><span class="b">Return  r</span><span class="b">Not accepted…  d</span><span class="b">Assign to…  m</span><span class="next">Outcomes go out at 18:00 UTC · Undo  u</span></div></section>
+ <aside class="pane"><h3>Wording · paragraph 3.2</h3><p class="kind">Open science as civic technology · version 3</p>
+ <div class="diff">…so that readers can <del>recieve</del> <ins>receive</ins> an answer and see what changed.</div>
+ <dl><dt>Sent by</dt><dd>14 people (11 readers, 3 pen names)</dd><dt>First</dt><dd>9 days ago · 2 days past the promise</dd><dt>AI-assisted</dt><dd>2 of 14</dd><dt>Changes</dt><dd>1 word · no number, name or source</dd></dl>
+ <span class="b p">Accept · all 14 hear back</span><span class="b">Return</span><span class="b">Not accepted…</span><span class="b">Assign to…</span>
+ <p class="keys">j / k move · x select · a accept · r return · d not accepted · m assign · u undo</p></aside></div>`);
+}
+</script></body></html>
