@@ -103,5 +103,6 @@
       .catch(function () {});
     window.addEventListener('hashchange', render);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  /* Deferred scripts run while interactive. Let the bar install shared doors.json fetching first. */
+  if (document.readyState === 'loading' || (document.currentScript && document.currentScript.defer && document.readyState === 'interactive')) document.addEventListener('DOMContentLoaded', start); else start();
 })();
