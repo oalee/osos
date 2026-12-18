@@ -54,21 +54,24 @@ assert.match(content, /Lost its place/);
 assert.match(content, /Reply/);
 assert.doesNotMatch(content, /Resolve/);
 
-// More is hidden above 699px. Both roles need a toolbar entry on desktop.
+// A single toolbar command, including when paragraph comments are disabled.
 const main = read('editor/src/main.js');
+assert.doesNotMatch(main, /Paragraph comments/);
 const toolbar = main.slice(main.indexOf('function buildToolbar()'), main.indexOf('function setSuggesting('));
-for (const allowed of [false, true]) {
+const start = main.slice(main.indexOf('function startComment('), main.indexOf('function cancelDraft('));
+const words = JSON.parse(read('editor/writer.yml')).en;
+for (const reviewer of [false, true]) for (const allowed of [false, true]) {
   const tb = el();
-  let opened;
-  const S = { id, reviewer: true, me: allowed ? me : {} };
-  runInNewContext(toolbar + '\nbuildToolbar()', { S, commentPaper, el, $: () => tb,
-    isPaper: () => false, startComment() {}, btn: (label, title, onclick) => ({label, onclick}),
-    openComments: (...args) => { opened = args; }, api });
-  const button = tb.children.find(x => x.label === 'Paragraph comments');
-  assert.equal(!!button, allowed);
-  if (button) {
-    button.onclick();
-    assert.equal(opened[0], id);
-    assert.equal(opened[1], false);
-  }
+  const S = { id, reviewer, view: 'source', me: allowed ? me : {} };
+  const source = { get: () => 'Water flows.', selection: () => ({ from: 0, to: 5 }) };
+  let panels = 0;
+  runInNewContext(toolbar + start + '\nbuildToolbar()', { S, commentPaper, words, el,
+    isPaper: () => false, btn: (label, title, onclick) => ({label, onclick}),
+    paperPanel: () => panels++, source, newId: () => 'c12345', WIDE: () => true,
+    renderMargin() {}, $: selector => selector === '#toolbar' ? tb : {classList: {remove() {}}} });
+  const commands = tb.children.filter(x => x.label === words.comment);
+  assert.equal(commands.length, 1);
+  commands[0].onclick({type: 'click'});
+  assert.equal(panels, Number(allowed));
+  assert.equal(S.draft?.quote, allowed ? undefined : 'Water');
 }

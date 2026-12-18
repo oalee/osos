@@ -232,6 +232,32 @@ def browser(f, scenario=None):
     serve(f, start)
 
 
+def discussion(page, *, shortcut=False):
+    if shortcut:
+        page.keyboard.press("Control+Alt+m")
+    else:
+        page.locator("#toolbar").get_by_role("button", name="Comment", exact=True).click()
+    return page.get_by_role("dialog", name="Discussion", exact=True)
+
+
+def discussion_action(page, panel, name):
+    # A copy or live edit can still be saving when the panel opens.
+    prompt = json.loads((EDITOR / "writer.yml").read_text())["en"]["confirm"]
+
+    def confirm(dialog):
+        if dialog.type == "confirm" and dialog.message == prompt:
+            dialog.accept()
+        else:
+            dialog.dismiss()
+            raise AssertionError("Unexpected editor dialog")
+
+    page.on("dialog", confirm)
+    try:
+        panel.get_by_role("button", name=name, exact=True).click()
+    finally:
+        page.remove_listener("dialog", confirm)
+
+
 def drive(pw, f, origin):
     from playwright.sync_api import expect
     shots = Path(tempfile.mkdtemp(prefix="collab-shots-"))
@@ -260,10 +286,6 @@ def drive(pw, f, origin):
         page.keyboard.press("Home")
         page.keyboard.type(text)
 
-    def discussion(page):
-        page.locator("#toolbar").get_by_text("Paragraph comments", exact=True).click()
-        return page.get_by_role("dialog", name="Discussion")
-
     rev = sign("Dana Reviewer", "reviewer")
     rev.goto(reading)
     target = rev.locator("#p-abstract-1")
@@ -290,21 +312,30 @@ def drive(pw, f, origin):
     insert(rev, "Several observers", "Secondly, ")
     expect(rev.locator("#rich .sg-add").first).to_contain_text("Firstly")
     shot(rev, "03-copy")
+    # Quote saved words even though this paragraph now has a suggested prefix.
+    rev.locator(rich + " > p").filter(has_text="Water flows").click()
+    rev.keyboard.press("Home")
+    for _ in "Firstly, ":
+        rev.keyboard.press("ArrowRight")
+    rev.keyboard.press("Control+Shift+ArrowRight")
     panel = discussion(rev)
-    paragraph = panel.get_by_label("Paragraph", exact=True)
-    if not paragraph.input_value():
-        paragraph.select_option(index=1)
+    expect(panel.locator("blockquote")).to_have_text("Water")
     panel.get_by_label("Start a thread").fill("Check this description.")
-    panel.get_by_role("button", name="Send comment", exact=True).click()
+    discussion_action(rev, panel, "Send comment")
     expect(panel.locator("article")).to_contain_text("Check this description.")
     panel.get_by_text("Close", exact=True).click()
+    owner.locator(rich + " > p").filter(has_text="Water flows").click()
     panel = discussion(owner)
-    panel.locator("summary").first.click()
-    panel.get_by_label("Reply", exact=True).fill("Checked.")
-    panel.get_by_text("Reply", exact=True).click()
-    expect(panel.locator("article")).to_contain_text("Checked.")
-    panel.get_by_text("Resolve", exact=True).click()
-    expect(panel.locator("article")).to_contain_text("Resolved")
+    expect(panel.locator("blockquote").first).to_have_text("Water flows through the narrow channel into the river.")
+    card = panel.locator("article").filter(has_text="Check this description.")
+    card.locator("summary").click()
+    expect(card.locator("blockquote")).to_have_text("Water")
+    card.get_by_label("Reply", exact=True).fill("Checked.")
+    discussion_action(owner, panel, "Reply")
+    expect(card).to_contain_text("Checked.")
+    card.locator("summary").click()
+    discussion_action(owner, panel, "Resolve")
+    expect(card).to_contain_text("Resolved")
     shot(owner, "04-thread")
     panel.get_by_text("Close", exact=True).click()
     rev.click("#cp-send")
@@ -353,11 +384,11 @@ def drive(pw, f, origin):
     owner.locator(rich + " > p").first.click()
     owner.keyboard.press("Home")
     owner.keyboard.press("Control+Shift+ArrowRight")
-    owner.keyboard.press("Control+Alt+m")
-    expect(owner.locator(".draft .quote")).to_contain_text("Water")
-    owner.fill(".draft-in", "Check the term.")
-    owner.keyboard.press("Enter")
-    expect(owner.locator(".card.type-comment:not(.draft)").first).to_contain_text("Check the term.")
+    panel = discussion(owner, shortcut=True)
+    expect(panel.locator("blockquote").first).to_have_text("Water")
+    panel.get_by_label("Start a thread").fill("Check the term.")
+    discussion_action(owner, panel, "Send comment")
+    expect(panel.locator("article").filter(has_text="Check the term.")).to_be_visible()
     shot(owner, "09-selection")
     rev.locator("#p-abstract-1 .pb-report").click()
     rev.fill(".draft-in", "Check the width against the source.")

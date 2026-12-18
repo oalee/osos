@@ -8,8 +8,9 @@ const me = { role: owner ? 'author' : 'reviewer', id:'fixture', handle:'sample',
   proposals:owner ? null : {kind:'paper',copy:'Copy',slug:'study',of:'Paper',doc:'sample.md'} };
 const row = { id:'one', author:'Green Lake', text:'Question on the paragraph', kind:'question',
   quote:'The other paragraph is here.', anchor:'p-intro-2',state:'open',time:'2026-01-01',replies:[] };
-const calls = [];
-window.fetch = async url => {
+const calls = [], posts = [];
+window.fetch = async (url, options) => {
+  if (url === 'api/comments' && options?.body) posts.push(JSON.parse(options.body));
   calls.push(url);
   const data = {
     'api/me': me,
@@ -34,7 +35,28 @@ async function checkComment() {
   if (!panel || panel.querySelectorAll('article').length !== 2 ||
       panel.querySelector('blockquote')?.textContent !== row.quote ||
       panel.scrollWidth > panel.clientWidth || document.documentElement.scrollWidth > innerWidth) return;
+  panel.close();
+  const editor = document.querySelector('#rich .ProseMirror');
+  editor.focus();
+  // Headless screenshot windows can update activeElement without a native focus event.
+  editor.dispatchEvent(new FocusEvent('focus'));
+  const node = editor.querySelectorAll('p')[1].firstChild;
+  getSelection().setBaseAndExtent(node, 4, node, 9);
+  document.dispatchEvent(new Event('selectionchange'));
+  await new Promise(requestAnimationFrame);
+  if (!buttons[0].getClientRects().length) return;
+  buttons[0].click();
+  for (let i=0; i<40; i++) await Promise.resolve();
+  const selected = document.querySelector('dialog.paper-panel[open]');
+  if (selected?.querySelector('blockquote')?.textContent !== 'other') return;
+  const message = selected.querySelector('textarea');
+  message.value = 'Check these words.';
+  message.nextElementSibling.click();
+  for (let i=0; i<40; i++) await Promise.resolve();
+  const post = posts[0];
+  if (posts.length !== 1 || post.id !== shared || post.paragraph !== 'p' ||
+      post.quote !== 'other' || post.text !== message.value || post.kind !== 'comment') return;
   const flag = document.createElement('div');
   flag.style = 'position:fixed;top:0;left:0;width:10px;height:10px;background:lime';
-  panel.append(flag);
+  selected.append(flag);
 }

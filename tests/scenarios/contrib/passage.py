@@ -2,13 +2,16 @@
 
 
 def run(ctx):
-    from common import thread
+    from common import journey, position, thread
     thread(ctx, phone=True)
     # Resolution is an author action. The shared case also probes reviewer resolution.
     if ctx.gaps == ['Only authors can resolve paragraph comments']:
         ctx.gaps[0] = 'THREAD · only authors can resolve paragraph comments'
         author = ctx.pages[0]
-        author.locator('#toolbar').get_by_text('Paragraph comments', exact=True).click()
-        panel = author.get_by_role('dialog', name='Discussion')
-        panel.get_by_role('button', name='Resolve', exact=True).click()
-        panel.get_by_role('button', name='Reopen', exact=True).wait_for()
+        position(author, "Spring Water")
+        panel = journey.discussion(author)
+        card = panel.locator("article").filter(has_text="Which water?")
+        card.locator("summary").click()
+        journey.discussion_action(author, panel, "Resolve")
+        card.locator("summary").filter(has_text="Resolved").click()
+        card.get_by_role("button", name="Reopen", exact=True).wait_for()
