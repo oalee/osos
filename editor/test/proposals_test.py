@@ -553,7 +553,8 @@ form = {"copy": lr, "fingerprint": cs["fingerprint"], "summary": "Say who may re
     {"statement": "Open science is open to everybody.", "evidence": "source", "source": "UNESCO 2021", "source_url": "https://example.org/u", "paragraphs": [ks[0]]},
     {"statement": "Reviews take months.", "evidence": "needs", "settle": "a count", "paragraphs": [ks[1]]}], "affects": ["wording"], "ai": False}
 sent = st2.send_change(REV, form)
-raw = (pdir / "open-paper.md").read_text()
+raw = st2.read(fm, user=REV)["text"]
+check("2A main stays clean while waiting", (pdir / "open-paper.md").read_text() == PAPER)
 check("2A sending writes marks into the paper's text and one change thread", sent["paragraphs"] == 2 and raw.count("{~~") == 2 and any(t["kind"] == "change" for t in st2.thread_list(fm)), raw)
 sg2 = sorted([t for t in st2.thread_list(fm) if t.get("change") == sent["id"]], key=lambda t: t["para"])
 check("2A the invited reviewer sees the change request on the paper (Q3)", any(t["kind"] == "change" for t in st2.thread_list(fm)) and len(sg2) == 2)
@@ -565,7 +566,7 @@ accepted_entry = st2.history(fm, REV)["commits"][0]
 check("2A History credits both people", accepted_entry.get("proposer") == REV["name"] and accepted_entry["author"] == OWNER["name"], accepted_entry)
 check("2A Who wrote this credits the same proposer", any(x["author"] == REV["name"] and "everybody" in x["plain"] for x in st2.blame(fm, REV)["paragraphs"]))
 raw2 = (pdir / "open-paper.md").read_text()
-check("2A the owner accepts one paragraph: its words are in the paper, the other is still waiting", "science is open to everybody." in raw2 and raw2.count("{~~") == 1 and "reviews take long" in raw2)
+check("2A the owner accepts one paragraph: its words are in the paper, the other is still waiting", "science is open to everybody." in raw2 and raw2.count("{~~") == 0 and st2.read(fm, user=REV)["text"].count("{~~") == 1 and "reviews take long" in raw2)
 body = sh("git", "-C", str(main), "log", "-1", "--format=%B")
 check("2A it is a commit on main with Suggested-by, Change-request and Made-by", sh("git", "-C", str(main), "rev-parse", "HEAD").strip() != last_before and "Suggested-by: Dana Reviewer" in body and ("Change-request: " + sent["id"]) in body and "Made-by: person" in body and "Change: accept" in body, body)
 check("2A only the paper's file was committed (another builder's dirty file was not)", sh("git", "-C", str(main), "show", "--name-only", "--format=", "HEAD").split() == ["site/projects/open-paper/open-paper.md"] and "dirty" in (main / "unrelated.txt").read_text(), sh("git", "-C", str(main), "show", "--name-only", "--format=", "HEAD"))
