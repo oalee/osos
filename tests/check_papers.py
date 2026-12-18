@@ -49,6 +49,17 @@ for slug, paper in papers.items():
         assert 'research-questions' in edition.ids
         assert '/en/_app/papers.js' in edition.source
         block = edition.source.split('class="rp-hub"', 1)[1].split('</section>', 1)[0]
+        assert re.findall(r'data-tab="([^"]+)"', block) == [
+            'read', 'errors', 'questions', 'changes', 'results', 'discussion', 'versions']
+        assert 'data-tab="read" aria-current="page"' in block
+        assert 'id="paper-versions"' in block and 'data-pdf=' in block
+        assert (f'data-slug="{slug}"' in block) == (slug != 'wlf-propaganda')
+        assert 'Git ' not in block
+        if edition is fa:
+            assert url+'#reading' in fa.links and 'متن مقاله (به انگلیسی)' in block
+            assert 'پی‌دی‌اف (به انگلیسی)' in block
+        else:
+            assert 'PDF: coming later' in block
         assert 'PDF' in block or 'پی‌دی‌اف' in block
         assert all(f'value="{level}"' in block and re.search(
             f'data-levels="[^"]*{level}', block) for level in ('new','background','expert'))
