@@ -713,11 +713,27 @@ FA_CHROME = [
 FA_FIRST_CASE = 'نخستین پرونده: از یک مسئله تا یک مقاله ›'   # AI draft, not reviewed by a native speaker
 
 
+def case_panel(data):
+    """Only fields read by shell/case.js. Chapter bodies already load on demand."""
+    fields = ("id", "title", "file", "site_url", "finance")
+    rows = []
+    for group in ("extras", "case_docs", "items"):
+        for item in data.get(group) or []:
+            row = {k: item[k] for k in fields if k in item}
+            if item.get("doc"):
+                row["doc"] = True
+            rows.append(row)
+    return {"items": rows}
+
+
 def write_case_pages(dist):
     """/en/case/ (the list) and /en/case/<project>/ for every case; /fa/case/<project>/ where a case.fa.yml exists.
     All are the one template shell/case.html; case.js reads the project from the address."""
     tpl = open(os.path.join(ROOT, "shell/case.html"), encoding="utf-8").read()
     data = json.load(open(os.path.join(dist, "en/_app/content.json"), encoding="utf-8"))
+    with open(os.path.join(dist, "en/_app/case-panel.json"), "w", encoding="utf-8") as out:
+        json.dump(case_panel(data), out, ensure_ascii=False, separators=(",", ":"))
+
     def inline(obj):
         # the page's own data, so case.js can draw before content.json arrives; "</" and "<!--" cannot end the script early
         j = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")

@@ -21,7 +21,7 @@
   var ORD = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth'], caseNo = 0;
   var data, C, items = {}, parts = [], current = 0, pushed = false, docCache = {}, katex = false;
   /* The story is drawn from the case's own data inside the page (script#case-data, written by tools/variant_data.py --case-pages);
-     content.json and doors.json come afterwards and only feed the panel, the doors and the links. */
+     case-panel.json and doors.json come afterwards and only feed the panel, the doors and the links. */
   var META = {}, VIDEO = null, SETTLED = false, READY = false, pending = null, later = [];
   function defer(fn) { if (READY) fn(); else later.push(fn); }
   var $ = function (id) { return document.getElementById(id); };
@@ -578,7 +578,7 @@
 
   /* ---------- start ---------- */
   /* 1. draw the case from its own data (inline in the page, or built from content.json when a page has none)
-     2. after the first paint, fetch doors.json, content.json, paper-blocks.json and the message box state
+     2. after the first paint, fetch doors.json, case-panel.json, paper-blocks.json and the message box state
      3. settle(): the panel, the doors, History/Source links and the Farsi project name get what they need */
   function metaFrom(d) {
     if (!SLUG) return { list: d.cases.map(function (c) { return { project: c.project, question: c.question, n: c.parts.length }; }) };
@@ -625,7 +625,8 @@
     if (SLUG && window.OSOSsay) window.OSOSsay.probe(function (on) { if (!on) { CLOSED = true; parts.forEach(function (p, i) { quiet(document.getElementById(p.id), i); }); } });
     var doorsP = json('/api/doors.json').catch(function () { return null; });
     json(APP + 'paper-blocks.json').then(function (j) { blocks = j; }).catch(function () {});
-    return json(APP + 'content.json').then(function (d) { return doorsP.then(function (dj) { settle(d, dj, true); }); })
+    return json(APP + 'case-panel.json').catch(function () { return json(APP + 'content.json'); })
+      .then(function (d) { return doorsP.then(function (dj) { settle(d, dj, true); }); })
       .catch(function () { return doorsP.then(function (dj) { settle(null, dj, false); }); });
   }
   var node = $('case-data'), inline = null;

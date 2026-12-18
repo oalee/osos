@@ -8,8 +8,8 @@ import json, os, re, sys
 import yaml
 DIST = sys.argv[1]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TAG = '<link rel="stylesheet" href="/assets/osos-topbar.css"><script src="/assets/osos-topbar.js"></script>'
-DOORS_TAG = '<link rel="stylesheet" href="/assets/osos-doors.css"><script src="/assets/osos-doors.js"></script>'
+TAG = '<link rel="stylesheet" href="/assets/osos-topbar.css"><script src="/assets/osos-topbar.js" defer></script>'
+DOORS_TAG = '<link rel="stylesheet" href="/assets/osos-doors.css"><script src="/assets/osos-doors.js" defer></script>'
 
 
 def pages(sub):
@@ -58,24 +58,25 @@ def put(p, tag):
     s = open(p, encoding="utf-8", errors="surrogateescape").read()
     if 'http-equiv="refresh"' in s:
         return False
+    original = s
+    # Some templates already load the bar. Keep learn after it for #ob-lang.
+    for name in ("topbar", "doors", "learn"):
+        src = f'<script src="/assets/osos-{name}.js"'
+        s = s.replace(src + '>', src + ' defer>')
     nav_s = tag[:tag.index("</script>") + 9] if tag.startswith("<script>window.OSOS_NAV=") else ""
     old = re.search(r"<script>window\.OSOS_NAV=.*?</script>", s)
-    if nav_s and old:
-        new = s[:old.start()] + nav_s + s[old.end():]
-        if new != s:
-            open(p, "w", encoding="utf-8", errors="surrogateescape").write(new)
-            return True
-        return False
-    if tag in s:
-        return False
     bar = tag[len(nav_s):]
-    if nav_s and bar in s:
+    if nav_s and old:
+        s = s[:old.start()] + nav_s + s[old.end():]
+    elif nav_s and bar in s:
         s = s.replace(bar, nav_s + bar, 1)
-    else:
+    elif tag not in s:
         m = re.search(r"<body[^>]*>", s)
         if not m:
             return False
         s = s[:m.end()] + tag + s[m.end():]
+    if s == original:
+        return False
     open(p, "w", encoding="utf-8", errors="surrogateescape").write(s)
     return True
 

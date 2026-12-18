@@ -1,10 +1,11 @@
 ---
 import '../styles/global.css';
-import 'katex/dist/katex.min.css';
+import mathCSS from 'katex/dist/katex.min.css?url';
 import Search from '../components/Search.astro';
 import { PLACES, EXPLORE, SITE, stats, pageTitle } from '../lib/data.mjs';
 import { ui, navLabel } from '../lib/ui.mjs';
 const { title, lang = 'en', desc = 'OSOS: knowledge that anyone can find, understand, check and add to.', place = null, slug = null, path = '', landing = false, nosub = false } = Astro.props;
+const content = await Astro.slots.render('default');
 const T = ui(lang);
 const rtl = lang === 'fa';
 const other = lang === 'fa' ? 'en' : 'fa';
@@ -26,6 +27,7 @@ const cur = PLACES.find((p) => p.key === place);
   <link rel="alternate" hreflang="x-default" href={`${SITE}/en${path}`} />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="color-scheme" content="light dark" />
+  {content.includes('class="katex') && <link rel="stylesheet" href={mathCSS} />}
   {rtl && <link rel="stylesheet" href="/assets/vazirmatn.css" />}
   <script is:inline>
     (function () { var d = document.documentElement; d.classList.add('js');
@@ -50,7 +52,7 @@ const cur = PLACES.find((p) => p.key === place);
     </nav>
   </header>
   {cur && !nosub && <nav class="subnav" aria-label={T.nav[cur.key]}>{subItems(cur).map((s) => <a href={s.href} aria-current={s.slug && s.slug === slug ? 'page' : undefined}>{s.text}</a>)}</nav>}
-  <slot />
+  <Fragment set:html={content} />
   <footer class="site">
     <p>{T.footerLead} ·
       <a href={`/${lang}/how-it-works/`}>{T.footer.how}</a> · <a href={`/${lang}/provenance/`}>{T.footer.prov}</a> · <a href={`/${lang}/about/`}>{T.footer.about}</a> ·
