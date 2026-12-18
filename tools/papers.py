@@ -103,12 +103,15 @@ def slug_anchor(title):
     return re.sub('[^a-z0-9]+', '-', title.lower().split('. ')[0]).strip('-') or 'section'
 
 
-def manuscript(text, displayed_draft=None):
+def manuscript(text, displayed_draft=None, collect=None):
     """Restricted format for project papers. Every source paragraph is escaped."""
     body = text.split('\n---\n', 1)[-1]
     result = []
     anchor, paragraph = "intro", 0
+    line = text.count('\n') - body.lstrip().count('\n') + 1
     for block in body.strip().split('\n\n'):
+        first = line
+        line += block.count('\n') + 2
         lines = block.split('\n')
         if block.startswith('# '):
             continue
@@ -147,6 +150,8 @@ def manuscript(text, displayed_draft=None):
             if displayed_draft and anchor == "intro" and paragraph == 1:
                 block = block.removeprefix(f"**{displayed_draft}** ").lstrip()
             result.append(f'<p id="p-{esc(anchor)}-{paragraph}">' + inline(block) + '</p>')
+        if collect:
+            collect(first, line - 2, result[-1])
     return '\n'.join(result)
 
 

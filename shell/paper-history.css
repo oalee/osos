@@ -1,0 +1,14 @@
+.ph-open,.ph-diff button,.ph-list a,.ph-diff a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+.ph-open,.ph-diff button{color:inherit;background:transparent;font:inherit;font-size:.88rem;cursor:pointer;border:1px solid currentColor;border-radius:.5rem;padding-inline:.75rem}
+.ph-open{margin-block:0 1rem}
+.ph-open:focus-visible,.ph-diff :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+dialog.ph-diff{color:inherit;background:#fbfaf5;width:min(42rem,85vw);max-height:80vh;border:1px solid;border-radius:1rem;padding:1.2rem;overscroll-behavior:contain}
+[data-theme=dark] dialog.ph-diff{background:#122326}
+.ph-diff::backdrop{background:#0008}
+.ph-diff button{position:sticky;top:0;background:Canvas;color:CanvasText;float:inline-end}
+.ph-list li,.ph-diff section{border-block-start:1px solid;padding-block:1rem}
+.ph-diff,.ph-list{overflow-wrap:anywhere}
+.ph-diff ins{background:#27b47632;text-decoration:underline}
+.ph-diff del{background:#e7655930;text-decoration:line-through}
+.ph-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media print{.ph-open{display:none}}

@@ -5,10 +5,13 @@ import { diffArrays } from 'diff';
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const tokens = s => s.match(/[\p{L}\p{M}\p{N}\u200c\u200d]+|\s+|./gu) || [];
 
-function words(before, after) {
+function words(before, after, structured = false) {
   // Tokenize here so Persian words and their joining characters stay together.
   const parts = diffArrays(tokens(before), tokens(after), { maxEditLength: 1500 }) ||
     [{ removed: true, value: [before] }, { added: true, value: [after] }];
+  if (structured) return parts.map(part => [
+    part.added ? 'ins' : part.removed ? 'del' : '', part.value.join('')
+  ]);
   return parts.map(part => {
     const text = escape(part.value.join('')).replaceAll('\n', '¶<br>');
     if (!part.added && !part.removed) return text;
@@ -134,13 +137,17 @@ function align(old, next, paired) {
   return rows;
 }
 
-export function proseRows(before, after) {
+export function proseRows(before, after, withRanges = false) {
   const old = blocks(before), next = blocks(after);
   // One supplied pair can be a complete rewrite.
   const paired = old.length === 1 && next.length === 1;
   return align(old, next, paired).map(({ a, b, stable }) => {
     const kind = !a ? 'added' : !b ? 'removed' : a.size > 1 ? 'merged' :
       b.size > 1 ? 'split' : !stable ? 'moved' : a.text === b.text ? 'same' : 'changed';
+    if (withRanges) return [
+      kind, a && [a.start, a.size], b && [b.start, b.size],
+      kind === 'same' ? [] : words(a?.text || '', b?.text || '', true)
+    ];
     const section = b ? next[b.start].section : old[a.start].section;
     const movement = a && b && !stable ? ` from block ${a.start + 1} to ${b.start + 1}` : '';
     const label = kind === 'same' ? 'Unchanged' : kind[0].toUpperCase() + kind.slice(1) +
