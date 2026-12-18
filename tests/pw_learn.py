@@ -36,15 +36,12 @@ with sync_playwright() as p:
             if pg.locator(".lsubjects .lcard").count() != 2: fault(tag + " %d started subjects, not 2" % pg.locator(".lsubjects .lcard").count())
             if pg.locator(".llevel").count() != 4: fault(tag + " %d levels, not 4" % pg.locator(".llevel").count())
             if pg.locator(".lchips a").count() != 13: fault(tag + " %d not-started subjects, not 13" % pg.locator(".lchips a").count())
-            if pg.locator(".labout .lb").count() != 3: fault(tag + " the about block has %d parts, not 3" % pg.locator(".labout .lb").count())
             if not all(pg.locator(".lchips a").nth(i).is_visible() for i in range(13)): fault(tag + " not all 15 subject names are visible without a tap")
             if pg.locator(".lvideos .lvid").count() != 2: fault(tag + " %d videos in the Videos row, not 2" % pg.locator(".lvideos .lvid").count())
             if pg.locator("h1 + .lidea").count() != 1: fault(tag + " no idea sentence directly under the title")
             order = pg.evaluate("[...document.querySelectorAll('.lhomegrid > section')].map(e=>e.className)")
             ys = pg.evaluate("[...document.querySelectorAll('.lhomegrid > section')].map(e=>Math.round(e.getBoundingClientRect().top))")
             if w < 900 and not (ys[1] < ys[2]): fault(tag + " at phone width By subject is not before By level")
-            if not re.match(r"[^:]*:\s*[0۰] ", pg.locator(".labout .lb-obj li").nth(3).inner_text().split("\n")[-1]): fault(tag + " Farsi-read count is not computed (0)")
-            if pg.locator(".labout .lb-obj > p.lmeta").inner_text().strip() != pg.evaluate("OSOS_LEARN.words.obj_lead_platform"): fault(tag + " platform objectives lead is not their own")
             first = pg.locator(".lg-guide [data-topic]:visible ol li").first
             top = first.bounding_box()["y"]
             for level, kind in (("new", "plain"), ("background", "wiki"), ("expert", "paper")):
@@ -63,7 +60,13 @@ with sync_playwright() as p:
             if pg.locator(".lprobs").count() != 1: fault(tag + " home has no Problems row")
             if pg.locator(".ob-door[aria-current=page], .ob-dockdoor[aria-current=page]").first.get_attribute("data-door") != "learn": fault(tag + " Education not current")
             pg.screenshot(path="%s/learn-home-%s-%d.png" % (OUT, lang, w), full_page=True)
+            if pg.locator(".lb-obj, .ltoday").count(): fault(tag + " platform metrics on learner home")
+            pg.locator('a[href="/%s/learn/progress/"]' % lang).click()
+            if pg.locator(".labout .lb").count() != 3: fault(tag + " the about block has %d parts, not 3" % pg.locator(".labout .lb").count())
+            if not re.match(r"[^:]*:\s*[0۰] ", pg.locator(".labout .lb-obj li").nth(3).inner_text().split("\n")[-1]): fault(tag + " Farsi-read count is not computed (0)")
+            if pg.locator(".labout .lb-obj > p.lmeta").inner_text().strip() != pg.evaluate("OSOS_LEARN.words.obj_lead_platform"): fault(tag + " platform objectives lead is not their own")
             if pg.locator(".labout .lstate strong").inner_text() != pg.evaluate("OSOS_LEARN.words.st_on"): fault(tag + " platform state word is not Started")
+            pg.go_back(wait_until="networkidle")
             hrefs = pg.evaluate("[...new Set([...document.querySelectorAll('main a[href^=\"/\"]')].map(a=>a.getAttribute('href').split('#')[0]))]")
             for href in hrefs:
                 if href not in seen_ok:

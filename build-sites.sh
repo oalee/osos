@@ -158,7 +158,7 @@ python3 "$ROOT/tools/home_plots.py" "$DIST/en/index.html" "$DIST/api/finances.js
 python3 "$ROOT/tools/school_anchors.py" "$DIST"   # an id for each of the five schools on the Why-both page
 cp "$ROOT/shell/shell.js" "$ROOT/shell/shell.css" "$ROOT/shell/case.js" "$ROOT/shell/say.js" "$DIST/en/_app/"
 # the case page (docs/CORE-EXPERIENCE.md T2): story from site/projects/wlf-propaganda/case.yml via content.json
-cp "$ROOT/shell/topbar.js" "$DIST/assets/osos-topbar.js"; cat "$ROOT/shell/topbar.css" "$ROOT/shell/look.css" > "$DIST/assets/osos-topbar.css"   # the one top bar of every page
+cat "$ROOT/shell/topbar.js" "$ROOT/shell/reader-help.js" > "$DIST/assets/osos-topbar.js"; cat "$ROOT/shell/topbar.css" "$ROOT/shell/look.css" > "$DIST/assets/osos-topbar.css"   # the one top bar of every page
 cp "$VARIANTS/content.json" "$DIST/en/_app/content.json"
 python3 "$ROOT/tools/variant_data.py" --case-pages "$DIST"   # /en/case/ (list), /en/case/<project>/ for every site/projects/*/case.yml, /fa/case/<project>/ where case.fa.yml exists
 rm -rf "$DIST/en/_app/src"; cp -r "$VARIANTS/src" "$DIST/en/_app/src"

@@ -111,6 +111,8 @@ h2 { font-size:1.25rem; margin:2rem 0 .5rem; line-height:1.3; } h3 { font-size:1
 .ver[hidden] { display:none; } .vcap { font-size:.78rem; color:var(--mute); margin:0 0 .3rem; }
 .toc { font-size:.9rem; margin:.5rem 0 1rem; } .toc summary { cursor:pointer; color:var(--mute); } .toc ol { margin:.3rem 0; padding-inline-start:1.3rem; }
 /* article content (rendered MyST) */
+html[dir="rtl"] #reading { min-width:0; overflow-wrap:anywhere; overflow-x:clip; overflow-clip-margin:4px; }
+html[dir="rtl"] #reading :is(ul,ol) { padding-inline-start:1.75rem; }
 article blockquote { margin:.6rem 0; padding:.2rem 1rem; border-inline-start:4px solid var(--line); background:var(--surface); }
 article ul, article ol { padding-inline-start:1.4rem; } article li { margin:.2rem 0; }
 article pre { background:var(--code); padding:.7rem .9rem; overflow:auto; border-radius:6px; font-size:.85rem; } article code { background:var(--code); padding:.05rem .3rem; border-radius:4px; font-size:.88em; } article pre code { padding:0; background:none; }

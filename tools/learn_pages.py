@@ -468,9 +468,9 @@ def video_row(lg, W, ctx):
         for s in p["steps"]:
             if s["kind"] == "watch" and s.get("video") and s["video"] not in seen:
                 seen.add(s["video"])
-                meta = " · ".join(([W["english"]] if s["english"] else []) + ([s["length"]] if s.get("length") else []) + [F(lg, W["video_in"], course=p["title"])])
+                meta = " · ".join(([s["length"]] if s.get("length") else []) + [F(lg, W["video_in"], course=p["title"])])
                 li.append('<li><a class="lcard lvid" href="%s?path=%s"><strong><span class="lplay" aria-hidden="true">&#9654;</span> %s</strong><span class="lmeta">%s</span></a></li>'
-                          % (e(s["url"]), e(p["id"]), e(s["title"]), e(meta)))
+                          % (e(s["url"]), e(p["id"]), e(s["title"]) + (" (به انگلیسی)" if s["english"] else ""), e(meta)))
     return seen, ('<section class="lvideos"><h2>%s (%s)</h2><p class="lmeta">%s</p><ul class="lcards">%s</ul></section>'
                   % (e(W["videos_h"]), num(lg, len(seen)), e(W["videos_note"]), "".join(li))) if li else ""
 
@@ -625,7 +625,7 @@ def guide(lg, ctx, current=None):
                 continue
             url = "/%s/%s/" % (lang, sub) + topic.get(kind + "_suffix", "")
             if lang != lg:
-                note = "English"
+                note = "به انگلیسی" if lg == "fa" else "English"
             steps.append('<li data-kind="%s"><a href="%s">%s · <bdi lang="%s">%s</bdi></a>%s</li>' %
                          (kind, e(url), e(label), lang, e(title), " (" + e(note) + ")" if note else ""))
         extra = key.startswith("wiki-")
@@ -645,8 +645,15 @@ def guide(lg, ctx, current=None):
             (e(json.dumps(config["orders"])), choose, levels, e(w["steps"]), prompts + "".join(panels), e(w["local"]), e(w["draft"]))) + '<script src="/assets/osos-learn-guide.js" defer></script>'
 
 
+def progress(lg, W, ctx):
+    st_all, calc = ctx["stats_all"], ctx["calc"]
+    about = block(lg, W, ctx["edu"]["idea"][lg], objs_of(lg, W, ctx["edu"]["objectives"], ctx["checks"], calc), st_all, ctx["edu"].get("next", {}).get(lg), extra=ctx["platform_extra"],
+                  more_links=False, lead=W["obj_lead_platform"])
+    return '<h1>%s</h1><div class="labout lblock lcols">%s</div><p class="lhonest">%s</p>' % (e(W["progress"]), about, e(W["honest"]))
+
+
 def home(lg, W, ctx):
-    paths, fields, levels, st_all, calc = ctx["paths"], ctx["fields"], ctx["levels"], ctx["stats_all"], ctx["calc"]
+    paths, fields, levels = ctx["paths"], ctx["fields"], ctx["levels"]
     fa_keys = ctx["fa_keys"]
     start = [p for p in paths if p["start"]]
     fst = {f["id"]: stats([p for p in paths if p["field"] == f["id"]], fa_keys) for f in fields}
@@ -662,8 +669,6 @@ def home(lg, W, ctx):
         n = len([p for p in paths if x["id"] in p["levels"]])
         lv.append('<li><a class="llevel" href="/%s/learn/level/%s/"><span class="lmark" aria-hidden="true">%s</span> <strong>%s</strong> <span class="lmeta">%s</span></a></li>'
                   % (lg, x["id"], "◐" if n else "○", e(x["title"][lg]), e(N(lg, W, "cnt_courses", n) if n else W["st_not"])))
-    about = block(lg, W, ctx["edu"]["idea"][lg], objs_of(lg, W, ctx["edu"]["objectives"], ctx["checks"], calc), st_all, ctx["edu"].get("next", {}).get(lg), extra=ctx["platform_extra"],
-                  more_links=False, lead=W["obj_lead_platform"])
     _, videos_h = video_row(lg, W, ctx)
     return """<h1>%s</h1>
 <p class="lead lidea">%s</p>
@@ -679,12 +684,12 @@ def home(lg, W, ctx):
 </div>
 %s
 %s
-<section class="labout"><h2>%s</h2><div class="lblock lcols">%s</div></section>
+<p class="lmeta"><a href="/%s/learn/progress/">%s</a></p>
 <p class="lmore"><a href="/%s/wiki/">%s &rarr;</a></p>
 </div>
 <p class="lhonest">%s</p>""" % (
         e(W["title"]), e(first_sentence(ctx["edu"]["idea"][lg])), guide(lg, ctx), e(ctx["guide"]["words"][lg]["search"]), e(W["find_ph"]), e(W["paths"]), "".join(course_card(lg, W, p, fa_keys) for p in start),
-        e(W["by_subject"]), sub, e(F(lg, W["not_yet"], n=len(off))), chips, e(W["by_level"]), "".join(lv), videos_h + '<p><a href="/%s/video/">%s</a></p>' % (lg, e(ctx["guide"]["words"][lg]["videos"])), problems_row(lg, W, ctx, topics_of([s for p in paths for s in p["steps"]])), e(W["about_edu"]), about, lg, e(W["all_topics"]), e(W["honest"]))
+        e(W["by_subject"]), sub, e(F(lg, W["not_yet"], n=len(off))), chips, e(W["by_level"]), "".join(lv), videos_h + '<p><a href="/%s/video/">%s</a></p>' % (lg, e(ctx["guide"]["words"][lg]["videos"])), problems_row(lg, W, ctx, topics_of([s for p in paths for s in p["steps"]])), lg, e(W["progress"]), lg, e(W["all_topics"]), e(W["honest"]))
 
 
 def level_page(lg, W, ctx, x):
@@ -850,6 +855,7 @@ def build(dist):
             global_pages = os.path.join(base, rel)
             os.makedirs(global_pages, exist_ok=True)
             open(os.path.join(global_pages, "index.html"), "w", encoding="utf-8").write(shell(lg, title, desc, tail, body, mode, pj(extra_json or {"mode": mode}), W))
+        put("progress", "learn/progress/", W["progress"], W["about_edu"], progress(lg, W, ctx), "part")
         put("", "learn/", W["title"], W["lead"], home(lg, W, ctx), "home", {"mode": "home", "steps": flat, "parts": parts_idx})
         for p in paths:
             put(p["id"], "learn/%s/" % p["id"], p["title"] + " · " + W["title"], p["about"], ladder(lg, p, W, ctx), "path")
