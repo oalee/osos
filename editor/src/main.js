@@ -765,7 +765,7 @@ function renderRevbar() {
   if (PHONE() && !left.childNodes.length && !(!S.reviewer && sugg > 0) && !(resolved.length || S.panel)) bar.className = '';   // nothing to show: the Resolved list is under More
   S.resolvedLabel = `Decided (${resolved.length})`;
   renderPanel();
-  document.title = (S.highlight.length || (sn && sn.ids && !S.sinceDismissed) ? `(${(sn && sn.ids ? sn.ids.length : 0)}) ` : '') + 'OSOS Writing';
+  document.title = (S.highlight.length || (sn && sn.ids && !S.sinceDismissed) ? `(${(sn && sn.ids ? sn.ids.length : 0)}) ` : '') + (S.titleBase || 'OSOS Writing');
 }
 function showSince() {
   const ids = [...new Set([...(S.since && S.since.mine_ids || []), ...((S.since && S.since.ids) || [])])];
@@ -1255,7 +1255,8 @@ function renderBar() {
   bd.hidden = !(SITE && p.slug); if (!bd.hidden) { bd.href = `${SITE}/en/projects/${p.slug}/#dataset`; bd.target = '_blank'; bd.rel = 'noopener'; bd.title = 'Opens in a new tab'; }
   const pick = $('#root-pick'); pick.hidden = (S.roots || []).length < 2;
   if (!pick.hidden) pick.replaceChildren(...S.roots.map((r) => el('option', { value: r, selected: r === S.root }, projectOf(r).title)));
-  document.title = p.title + ' · OSOS Writing';
+  S.titleBase = p.title + ' · OSOS Writing';
+  document.title = S.titleBase;
 }
 function setRoot(root) { S.root = root; renderBar(); renderFiles(); }
 $('#root-pick').addEventListener('change', (e) => { setRoot(e.target.value); const f = S.files.find((x) => x.root === S.root); if (f && !S.me.start) { /* stay on the open file; the list shows the other project */ } });
