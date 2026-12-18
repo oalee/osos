@@ -282,6 +282,7 @@ def hub(dist, slug, p, lang, videos, allowed):
     notice = 'برخی صفحه‌ها فقط بخشی از متن را به فارسی دارند.' if fa else ''
     return f'''<div id="paper-bar" data-paper="{esc(slug)}"></div>
 <section class="rp-hub" lang="{lang}" dir="{tr('ltr','rtl')}">
+<link rel="stylesheet" href="/en/_app/paper-versions.css">
 <nav class="rp-work" {feed} aria-label="{tr('Paper','مقاله')}">
 <a data-tab="read" aria-current="page" href="{esc(text_url)}">{tr('Read','خواندن (به انگلیسی)')}</a>
 {activity}
@@ -290,6 +291,7 @@ def hub(dist, slug, p, lang, videos, allowed):
 <div id="paper-versions">
 <span data-pdf="{pdf}">{pdf}{tr(': coming later','، در دست تهیه')}</span></div>
 <a hreflang="{other}" lang="{other}" href="{esc(twin)}">{tr('فارسی','English')}</a> · {link(text_url, text_label)}{draft}
+<!-- citation -->
 <p class="rp-links"><strong>{tr('In short','خلاصه')}</strong><br>{esc(p[tr('summary','summary_fa')])}</p>
 {notice}
 <details class="rp-more"><summary>{tr('More ways to explore this paper','راه‌های دیگر برای آشنایی با مقاله')}</summary>

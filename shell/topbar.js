@@ -89,9 +89,11 @@
     [el('div', { 'class': 'ob-dockrow' }, dockDoors)].concat(addDock ? [addDock] : []));
   /* Versions (docs/DESIGN-2026-12-12-VERSIONS.md section 3): the versions of THIS page, read from /osos-versions.json when the control is
      opened. Without JavaScript it is a plain link to the Versions page. The words come from the data (site/versions-words.yml). */
+  var versionsLabel = /^\/(en|fa)\/(papers|osos-paper|wlf-paper)\//.test(location.pathname)
+    ? (ROOT === '/fa' ? 'نسخه‌های سایت' : 'Site versions') : W('versions', 'Versions');
   var versBtn = el('a', { 'class': 'ob-btn ob-vers', id: 'ob-vers', href: (ROOT === '/fa' ? '/fa' : '') + '/versions/', 'aria-expanded': 'false', 'aria-controls': 'ob-versheet' },
-    [el('span', { 'class': 'ob-ic', 'aria-hidden': 'true', text: '\u29D6' }), el('span', { 'class': 'ob-tx', text: W('versions', 'Versions') })]);
-  var versSheet = el('div', { id: 'ob-versheet', 'class': 'ob-versheet', role: 'region', 'aria-label': W('versions', 'Versions'), hidden: 'hidden' });
+    [el('span', { 'class': 'ob-ic', 'aria-hidden': 'true', text: '\u29D6' }), el('span', { 'class': 'ob-tx', text: versionsLabel })]);
+  var versSheet = el('div', { id: 'ob-versheet', 'class': 'ob-versheet', role: 'region', 'aria-label': versionsLabel, hidden: 'hidden' });
   var versData = null;
   function vw(path, fill) {   /* a word of the versions data, in this page's language */
     var n = versData && versData.words, k = path.split('.');
@@ -121,6 +123,7 @@
     var close = el('button', { 'class': 'ob-vclose', type: 'button', text: vw('control.close') });
     close.onclick = function () { closeVers(true); };
     versSheet.appendChild(close);
+    if (!pg) versSheet.appendChild(el('p', { text: lg === 'fa' ? 'هنوز نسخه‌ای برای این صفحه ثبت نشده است.' : 'No versions recorded for this page yet.' }));
     if (pg) {
       versSheet.appendChild(el('p', { 'class': 'ob-vh', text: vw('control.of_page', { x: pg.title[lg] || pg.title.en }) }));
       var ul = el('ul', { 'class': 'ob-vlist' });
@@ -152,9 +155,30 @@
     if (!versSheet.hidden) { closeVers(); return; }
     versSheet.hidden = false; versBtn.setAttribute('aria-expanded', 'true');
     if (versData) { drawVers(); return; }
-    versSheet.textContent = '\u2026';
-    fetch('/osos-versions.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { versData = d; drawVers(); },
-      function () { location.href = versBtn.getAttribute('href'); });
+    var fa = ROOT === '/fa';
+    versSheet.textContent = '';
+    var status = el('p', { role: 'status', text: fa ? 'در حال دریافت نسخه‌ها…' : 'Loading versions…' });
+    versSheet.appendChild(status);
+    var fallback = el('a', { href: versBtn.href, text: fa ? 'همهٔ نسخه‌های سایت' : 'All site versions' });
+    versSheet.appendChild(fallback);
+    var controller = new AbortController();
+    var timeout = setTimeout(function () { controller.abort(); }, 8000);
+    fetch('/osos-versions.json', { cache: 'no-store', signal: controller.signal }).then(function (r) {
+      if (!r.ok) throw Error();
+      return r.json();
+    }).then(function (d) {
+      if (!status.parentNode) return;
+      if (!d.words || !d.words.control || !Array.isArray(d.pages)) throw Error();
+      versData = d;
+      try { drawVers(); }
+      catch (error) {
+        versData = null;
+        versSheet.replaceChildren(status, fallback);
+        throw error;
+      }
+    }).catch(function () {
+      status.textContent = fa ? 'دریافت نسخه‌ها ممکن نشد.' : 'Could not load versions.';
+    }).finally(function () { clearTimeout(timeout); });
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !versSheet.hidden) closeVers(true); });
   document.addEventListener('click', function (e) { if (!versSheet.hidden && !versSheet.contains(e.target) && !versBtn.contains(e.target)) closeVers(); });

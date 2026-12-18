@@ -1,8 +1,8 @@
 """Browser check of People of science (docs/DESIGN-2026-12-16-PEOPLE-OF-SCIENCE.md, P6). AI draft, not reviewed by a person.
 Needs a preview (BASE, default http://127.0.0.1:8094). Run:
 sg docker -c "docker run --rm --network host --user 1000:1000 -e HOME=/tmp -v $PWD/tests:/t -v $PWD/dev/shots/2026-12-16/people:/out osos-pw python3 /t/pw_people.py"
-At 375 and 1366, en and fa, light and dark: /people/ (the right direction, no sideways scroll, 118 contribution rows in year order, People of science before
-platform members, chips of 44px that jump to their period, the same rows with JavaScript off), a profile with uncertain dates (Ibn Sina: "about", the note,
+At 375 and 1366, en and fa, light and dark: /people/ (the right direction, no sideways scroll, 118 contribution rows in year order, platform members before
+People of science, chips of 44px that jump to their period, the same rows with JavaScript off), a profile with uncertain dates (Ibn Sina: "about", the note,
 the disputed line) and one with firm dates, 44px targets on chips and the previous/next links, contrast of 4.5 to 1, Farsi: Persian digits in years and no
 English sentence outside bdi or lang=en, every internal link and every one of the 45 profiles answers 200 in both languages, sources are https, no image,
 the People door leads to /people/, the wiki page of physics lists its people. Shots go to /out. Exits 1 on any fault."""
@@ -45,7 +45,7 @@ with sync_playwright() as p:
                 if pg.evaluate("document.documentElement.dir") != ("rtl" if lang == "fa" else "ltr"): fault(tag + " wrong direction")
                 n = pg.locator(".prow").count()
                 if n != 118: fault(tag + " %d contribution rows, not 118" % n)
-                if not pg.evaluate("(()=>{const a=document.querySelector('#science'),m=document.querySelector('#members');return !!a&&!!m&&(a.compareDocumentPosition(m)&4)>0})()"): fault(tag + " People of science is not before the members")
+                if not pg.evaluate("(()=>{const a=document.querySelector('#science'),m=document.querySelector('#members');return !!a&&!!m&&(m.compareDocumentPosition(a)&4)>0})()"): fault(tag + " members should come before People of science")
                 if pg.locator("#members .pm").count() < 1: fault(tag + " no platform member listed")
                 chips = pg.locator(".pchip")
                 if chips.count() < 8: fault(tag + " only %d period chips" % chips.count())

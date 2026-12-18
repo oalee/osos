@@ -33,8 +33,58 @@ function localLink(url) {
   return typeof url === 'string' && /^\/(?!\/)/.test(url) && !url.includes('\\')
 }
 
+const emptyActivity = {
+  errors: ['No errors have been reported publicly yet. Reports will describe the mistake and how it was addressed.',
+    'هنوز خطایی به‌صورت عمومی گزارش نشده است. شرح خطا و نحوهٔ رسیدگی به آن اینجا می‌آید.'],
+  changes: ['No changes have been proposed publicly yet. Suggestions and the author’s responses will appear here.',
+    'هنوز تغییری به‌صورت عمومی پیشنهاد نشده است. پیشنهادها و پاسخ نویسنده اینجا می‌آید.'],
+  results: ['No results have been posted yet. Findings from studies that test this paper’s claims will appear here.',
+    'هنوز نتیجه‌ای منتشر نشده است. یافته‌های پژوهش‌هایی که ادعاهای مقاله را می‌آزمایند اینجا می‌آید.'],
+  discussion: ['No public discussion yet. Readers’ comments and replies will appear here.',
+    'هنوز گفت‌وگوی عمومی شکل نگرفته است. نظرهای خوانندگان و پاسخ‌ها اینجا می‌آید.']
+}
+
+function emptyButton(nav, tab, key, fa, invited) {
+  const button = document.createElement('button')
+  button.type = 'button'
+  button.dataset.tab = key
+  button.textContent = tab.textContent
+  const panel = document.createElement('div')
+  panel.className = 'rp-empty'
+  panel.id = 'paper-' + key
+  panel.hidden = true
+  const link = document.createElement('a')
+  link.href = fa ? '/fa/contribute/' : '/en/contribute/'
+  link.textContent = fa ? 'چگونه مشارکت کنیم' : 'How to take part'
+  panel.append(emptyActivity[key][fa ? 1 : 0])
+  if (invited) panel.append(fa
+    ? ' مشارکت در نوشتن فعلاً با دعوت است. از کسی که مقاله را به شما معرفی کرده دعوت‌نامه بخواهید. '
+    : ' Writing is by invitation for now. Ask the person who shared the paper with you for an invitation. ')
+  else panel.append(fa
+    ? ' ویرایش گروهی این مقاله فعال نیست. برای مشارکت در دیگر کارهای اوسوس دعوت‌نامه لازم است. '
+    : ' This paper is closed to collaborative editing. Other OSOS work is open by invitation. ')
+  panel.append(link)
+  button.setAttribute('aria-controls', panel.id)
+  button.setAttribute('aria-expanded', 'false')
+  button.onclick = () => {
+    const open = panel.hidden
+    for (const other of nav.querySelectorAll('button[aria-controls]')) {
+      document.getElementById(other.getAttribute('aria-controls')).hidden = true
+      other.setAttribute('aria-expanded', 'false')
+    }
+    panel.hidden = !open
+    button.setAttribute('aria-expanded', String(open))
+  }
+  nav.after(panel)
+  tab.replaceWith(button)
+  return button
+}
+
 async function showActivity(nav) {
-  const data = await paperFeed(nav.dataset.slug, 'activity')
+  // A read-only hub has no workspace feed or writing links.
+  const data = nav.dataset.slug ? await paperFeed(nav.dataset.slug, 'activity') : {
+    counts: Object.fromEntries(Object.keys(emptyActivity).map(key => [key, {total: 0}]))
+  }
   if (!data) return
   const fa = nav.matches(':lang(fa)')
   for (const tab of nav.querySelectorAll('[data-tab]')) {
@@ -49,7 +99,9 @@ async function showActivity(nav) {
     const showNumber = total > 0 || (key === 'results' && localLink(url))
     const badge = document.createElement(showNumber ? 'bdi' : 'small')
     badge.textContent = showNumber ? total.toLocaleString(fa ? 'fa' : 'en') : (fa ? 'هنوز موردی نیست' : 'none yet')
-    tab.append(' ', badge)
+    // Results stays a real link at zero; the other empty tabs become explaining buttons.
+    const control = total === 0 && !showNumber && emptyActivity[key] ? emptyButton(nav, tab, key, fa, data.propose_url) : tab
+    control.append(' ', badge)
   }
 }
 
@@ -57,8 +109,7 @@ async function showVersions(slug, slot, tab) {
   const data = await paperFeed(slug, 'versions')
   if (!data) return
   if (tab) {
-    tab.href = '/en/papers/' + slug + '/versions/'
-    if (tab.matches(':lang(fa)')) tab.firstChild.textContent += ' (به انگلیسی)'
+    tab.href = (tab.matches(':lang(fa)') ? '/fa/' : '/en/') + 'papers/' + slug + '/versions/'
   }
   const pdf = data.latest?.pdf_url
   if (!localLink(pdf)) return
@@ -69,11 +120,28 @@ async function showVersions(slug, slot, tab) {
   slot.replaceChildren(link)
 }
 
-for (const nav of document.querySelectorAll('.rp-work[data-slug]')) {
+for (const nav of document.querySelectorAll('.rp-work')) {
   showActivity(nav)
-  showVersions(nav.dataset.slug, nav.closest('.rp-hub').querySelector('[data-pdf]'),
+  if (nav.dataset.slug) showVersions(nav.dataset.slug, nav.closest('.rp-hub').querySelector('[data-pdf]'),
     nav.querySelector('[data-tab="versions"]'))
 }
 for (const slot of document.querySelectorAll('li[data-pdf]')) {
   showVersions(slot.dataset.slug, slot)
+}
+
+for (const button of document.querySelectorAll('.pv-cite button')) {
+  button.hidden = false
+  button.onclick = async () => {
+    const fa = button.matches(':lang(fa)')
+    const status = button.nextElementSibling
+    const text = button.previousElementSibling
+    try {
+      await navigator.clipboard.writeText(text.textContent)
+      status.textContent = fa ? ' کپی شد' : ' Copied'
+    } catch {
+      const selection = window.getSelection()
+      selection.selectAllChildren(text)
+      status.textContent = fa ? ' متن انتخاب شد. آن را کپی کنید.' : ' Text selected. Use your device’s Copy command.'
+    }
+  }
 }

@@ -143,14 +143,16 @@ def index(lg, d, mem):
         nm = '<bdi dir="ltr">%s</bdi>' % e(m["name"]) if lg == "fa" else e(m["name"])
         ml.append('<li class="pm"><a href="%s">%s</a>%s</li>' % (e(m["to"]), nm, about))
     body = ('<h1>%s</h1><p class="lead">%s</p>'
+            '<section class="psec" id="members" aria-labelledby="h-mem"><h2 id="h-mem">%s</h2><p class="lead">%s</p><ul class="pmembers">%s</ul></section>'
             '<section class="psec" id="science" aria-labelledby="h-sci"><h2 id="h-sci">%s</h2><p class="lead">%s</p>'
             '%s<nav aria-label="%s"><p class="pjump">%s</p><ul class="pchips">%s</ul></nav>'
             '<ol class="plist" aria-label="%s">%s</ol></section>'
-            '<section class="psec" id="members" aria-labelledby="h-mem"><h2 id="h-mem">%s</h2><p class="lead">%s</p><ul class="pmembers">%s</ul></section>'
             '<p class="lhonest">%s</p>'
-            % (e(W["page_title"]), e(W["page_lead"]), e(W["title"]), e(W["lead"]), names_index(lg, W, d), e(W["pick_year"]), e(W["jump"]), chips,
-               e(W["contributions"]), "".join(items), e(W["members_h"]), e(W["members_note"]),
-               "".join(ml) or "<li>%s</li>" % e(W["members_none"]), re.sub(r"(claude-[a-z0-9-]+)", r"<bdi>\1</bdi>", e(W["draft"]))))
+            % (e(W["page_title"]), e(W["page_lead"]), e(W["members_h"]), e(W["members_note"]),
+               "".join(ml) + '<li class="pm">%s</li>' % e(W["agents"]),
+               e(W["title"]), e(W["lead"]), names_index(lg, W, d), e(W["pick_year"]), e(W["jump"]), chips,
+               e(W["contributions"]), "".join(items),
+               re.sub(r"(claude-[a-z0-9-]+)", r"<bdi>\1</bdi>", e(W["draft"]))))
     return page(lg, W["page_title"] + " · " + W["title"], W["page_lead"], "people/", body)
 
 

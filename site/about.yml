@@ -3,6 +3,9 @@
 # part moves (slices 5 to 7) change the address here. The Farsi words are an AI draft, not checked by a native speaker.
 # AI draft (claude-sonnet-5-5, 2026-12-17), not reviewed by a person.
 en:
+  runs: Who runs OSOS
+  maintainer: One researcher founded OSOS and runs it under the pen name {name}. AI tools drafted most of the text and help with translation and code. The founder makes decisions and records the reasons publicly.
+  rules: How decisions are made
   title: "About OSOS"
   kicker: "About"
   h1: "Why OSOS exists, who runs it, and how it is built"
@@ -32,6 +35,9 @@ en:
         - {text: "Code and history", sub: "Every file and every change, in Git", href: "/git/osos"}
         - {text: "For programs", sub: "Text index and MCP for AI tools", href: "/llms.txt"}
 fa:
+  runs: چه کسی اوسوس را اداره می‌کند؟
+  maintainer: یک پژوهشگر اوسوس را بنیان گذاشته و با نام مستعار {name} آن را اداره می‌کند. ابزارهای هوش مصنوعی پیش‌نویس بیشتر متن‌ها را نوشته‌اند و در ترجمه و برنامه‌نویسی کمک می‌کنند. بنیان‌گذار تصمیم می‌گیرد و دلیل تصمیم‌ها را علنی ثبت می‌کند.
+  rules: شیوهٔ تصمیم‌گیری
   title: "دربارهٔ اوسوس"
   kicker: "درباره"
   h1: "چرا اوسوس هست، چه کسی آن را اداره می‌کند و چگونه ساخته شده"
