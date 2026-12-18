@@ -567,7 +567,7 @@ You are proposing a change to:  <paper, version, passage>
 5. What are you unsure about?
 6. Anything that might bias you?              (competing interests)
 
-Who will read this: the author and <n> invited reviewers. A person reads it before it is public.
+The author and invited reviewers will read this. A person reads it before it is public.
 You will get one of: accepted · accepted in part · declined with a reason · kept as a second reading.
 If you are declined, you can ask once for a second decision by someone else, and you can publish your copy as your own version.
 ```
