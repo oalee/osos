@@ -10,8 +10,9 @@ export function getStaticPaths() {
 const { lang, id } = Astro.props;
 const it = byId.get(id);
 const isRec = it.type === 'record';
+const redirectLabel = lang === 'fa' ? 'رفتن به صفحهٔ سابقه' : it.title;
 const p = isRec ? null : { title: it.title, desc: it.summary || it.definition || '', versions: it.versions, caps: it.kind === 'topic' ? { plain: 'Definition', expert: 'Source' } : { plain: 'Summary', standard: 'More detail', expert: 'Sources and detail' }, lead: '', main: '', testing: '', provHtml: '', refsHtml: '', footnotes: '', fm: {}, headings: [] };
 ---
 {isRec
-  ? <html lang={lang}><head><meta charset="utf-8" /><meta http-equiv="refresh" content={`0; url=${recHref(id, lang)}`} /><link rel="canonical" href={recHref(id, lang)} /><meta name="robots" content="noindex" /><title>{it.title}</title></head><body><p><a href={recHref(id, lang)}>{it.title}</a></p></body></html>
+  ? <html lang={lang} dir={lang === 'fa' ? 'rtl' : 'ltr'}><head><meta charset="utf-8" /><meta http-equiv="refresh" content={`0; url=${recHref(id, lang)}`} /><link rel="canonical" href={recHref(id, lang)} /><meta name="robots" content="noindex" /><title>{redirectLabel}</title></head><body><p><a href={recHref(id, lang)}>{redirectLabel}</a></p></body></html>
   : <Article p={p} it={it} lang={lang} slug={null} path={`/item/${id}/`} />}

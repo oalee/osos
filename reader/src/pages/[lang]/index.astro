@@ -70,7 +70,7 @@ const tiles = fa ? faCards.map((c) => ({ b: '', t: c.title, s: c.sub, href: c.hr
         <div><h2>{LT.all_h}</h2><p>{LT.all_t}</p><a href={hrefOf(START_IDEA, lang)}>{LT.all_l}</a></div>
       </div>
       <p class="try"><a href={L('vision')}>{LT.why}</a></p>
-      {fa && !hasFa(faLead) && <p class="notice" role="status"><span lang="fa" dir="rtl">این بخش هنوز ترجمه نشده است</span> / <span lang="en" dir="ltr">This part is not translated yet</span></p>}
+      {fa && !hasFa(faLead) && <p class="notice" role="status" lang="fa" dir="rtl">{T.untranslated}</p>}
       <Search big lang={lang} placeholder={fa ? T.searchOrAsk : 'Search or ask'} />
       <p class="try"><a href={L('ask')}>{LT.ask}</a> · <a href={L('faq')}>{LT.faq}</a> · <a href={L('questions')}>{LT.questions}</a></p>
       <p class="try">{LT.try} <a href="#" data-q={fa ? 'پروپاگاندا' : 'propaganda'}>{LT.t1}</a> · <a href="#" data-q={fa ? 'دموکراسی' : 'democracy'}>{LT.t2}</a> · <a href="#" data-q="woman life freedom">{LT.t3}</a></p>

@@ -24,7 +24,7 @@ const en = {
   searchOrAsk: 'Search or ask', allTopics: 'All topics', explorerSub: 'Explorer: map, projects, status', wiki: 'Wiki',
   errorLink: 'Found an error? See how to take part',
   footerLead: 'OSOS is open itself: every page has a public history.', build: 'build',
-  untranslated: '', untranslatedBoth: '',
+  untranslated: '', bibliographyReference: 'Reference (from the bibliography)',
   project: 'Project', commonQuestions: 'Common questions', allQuestions: 'All questions', askAbout: 'How asking will work', andMore: 'and {n} more', seeOnMap: 'See all on the map',
   estCost: 'Estimated cost', path: 'Path', inOtherLangs: 'In other languages on Wikipedia',
   readingNoVersion: 'This item has no {d} version yet. Showing {s}.', readingFromLink: 'Shown at {s}{l} because the link asked for it. ', useMine: 'use my setting ({d})', shortLabel: ', short',

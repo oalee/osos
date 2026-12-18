@@ -160,7 +160,10 @@ def build(root, dist, cfg, block, G):
 def redirect(dist, lang):
     """the draft's address now leads to the landing"""
     d = os.path.join(dist, lang, "landing-draft"); os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(
-        '<!DOCTYPE html>\n<html lang="%s"><head><meta charset="utf-8"><title>OSOS</title><meta name="robots" content="noindex">'
-        '<link rel="canonical" href="/%s/"><meta http-equiv="refresh" content="0; url=/%s/"></head>'
-        '<body><p><a href="/%s/">/%s/</a></p></body></html>\n' % (lang, lang, lang, lang, lang))
+    direction = "rtl" if lang == "fa" else "ltr"
+    with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as page:
+        page.write(
+            f'<!DOCTYPE html>\n<html lang="{lang}" dir="{direction}"><head><meta charset="utf-8"><title>OSOS</title>'
+            f'<meta name="robots" content="noindex"><link rel="canonical" href="/{lang}/">'
+            f'<meta http-equiv="refresh" content="0; url=/{lang}/"></head>'
+            f'<body><p><a href="/{lang}/">/{lang}/</a></p></body></html>\n')

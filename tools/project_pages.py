@@ -276,7 +276,8 @@ def view_fields():
     """slug -> the page's own fields (family, lead, lead_*) from site/map/projects-view.yml (ticket P1)"""
     f = os.path.join(ROOT, "site/map/projects-view.yml")
     try:
-        return (yaml.safe_load(open(f, encoding="utf-8")) or {}).get("projects") or {}
+        with open(f, encoding="utf-8") as source:
+            return (yaml.safe_load(source) or {}).get("projects") or {}
     except OSError:
         return {}
 
@@ -462,10 +463,22 @@ def lead_card(rows, lang="en"):
         js = st["journey"]["steps"]
         pick = [js[0], next((x for x in js if x["state"] == "now"), js[0]), js[-1]]
         steps = [{"t": x["title"], "state": x["state"]} for i, x in enumerate(pick) if x not in pick[:i]]
-    return {"slug": r["s"], "url": r["u"], "title": q or r["t"], "line": v.get("lead_line"), "state": r["st"],
+    card = {"slug": r["s"], "url": r["u"], "title": q or r["t"], "line": v.get("lead_line"), "state": r["st"],
             "figure": ({"url": f"/en/projects/{r['s']}/figures/{fig['file']}", **{k: fig.get(k) for k in ("alt", "caption", "source")}} if fig.get("file") else None),
             "data": v.get("lead_data"), "open": v.get("lead_open"), "needs": v.get("lead_needs"), "watch": v.get("lead_watch"),
             "steps": steps, "by": r["by"], "bu": r.get("bu"), "src": r["src"]}
+    if lang == "fa" and v.get("lead_fa"):
+        words = v["lead_fa"]
+        for obj, keys in [(card, ("line", "data", "open", "needs")),
+                          (card["figure"], ("alt", "caption", "source"))]:
+            if obj:
+                for key in keys:
+                    obj[key] = words.get(obj[key], obj[key])
+        if card["watch"]:
+            watch = card["watch"]
+            card["watch"] = {**watch, "label": words.get(watch["label"], watch["label"])}
+        card["steps"] = [{**step, "t": words.get(step["t"], step["t"])} for step in steps]
+    return card
 
 
 # ---- the page (design 3.2, 3.3): lead card, switch, chips, cards in groups. Plain HTML; pages for each switch/chip combination are
