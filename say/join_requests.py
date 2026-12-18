@@ -92,7 +92,7 @@ class Inbox:
             return [dict(row) for row in db.execute(
                 "SELECT * FROM requests ORDER BY state='waiting' DESC, created DESC LIMIT 500")]
 
-    def decide(self, data):
+    def decide(self, data, *, day=None, invite=None):
         if (type(data) is not dict or set(data) != {"receipt", "state", "reason"}
                 or type(data["receipt"]) is not str or not re.fullmatch(r'[A-Za-z0-9_-]{32}', data["receipt"])
                 or data["state"] not in ("invited", "not now")):
@@ -104,12 +104,21 @@ class Inbox:
             if not db.execute("UPDATE requests SET state=?,reason=? WHERE receipt=? AND state='waiting'",
                               (data["state"], reason, data["receipt"])).rowcount:
                 raise ValueError()
+            if day:
+                db.execute("CREATE TABLE IF NOT EXISTS answers(receipt TEXT PRIMARY KEY, day TEXT, invitation INTEGER)")
+                if invite:
+                    invite(db.execute("SELECT pen FROM requests WHERE receipt=?", (data["receipt"],)).fetchone()[0])
+                db.execute("INSERT INTO answers VALUES(?,?,?)", (data["receipt"], day, int(bool(invite))))
 
 
-def pending_metadata():
+def pending_metadata(*, detail=False):
     """Private editor projection. A read must never provision the join database."""
     path = Path(DEFAULT_PENDING).absolute().parent / "join-private" / "requests.sqlite"
     if path.resolve() != path or path.parent.stat().st_mode & 0o077 or path.parent.stat().st_uid != os.getuid():
         raise PermissionError
     with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
+        if detail:
+            db.row_factory = sqlite3.Row
+            return [dict(row) for row in db.execute(
+                "SELECT receipt,created,pen,track,area,text FROM requests WHERE state='waiting'")]
         return db.execute("SELECT receipt,created FROM requests WHERE state='waiting'").fetchall()

@@ -12,7 +12,7 @@ const words = {
   report: ['Reader report', 'گزارش خواننده'], reports: ['Reader reports', 'گزارش‌های خوانندگان'],
   reviews: ['Changes and comments', 'تغییرها و نظرها'], paragraphs: ['Paragraph comments', 'نظرهای روی بندها'],
   outcomes: ['Decisions and replies', 'تصمیم‌ها و پاسخ‌ها'], copies: ['Your copies', 'رونوشت‌های شما'],
-  people: ['People', 'افراد'], failed: ['could not be loaded.', 'بارگذاری نشد.'],
+  queue: ['Notes', 'یادداشت‌ها'], people: ['People', 'افراد'], failed: ['could not be loaded.', 'بارگذاری نشد.'],
   accepted: ['Accepted', 'پذیرفته شد'], rejected: ['Not accepted', 'پذیرفته نشد'],
   declined: ['Not accepted', 'پذیرفته نشد'], resolved: ['Resolved', 'بسته شد'], open: ['Open', 'باز'],
   partial: ['Accepted in part', 'بخشی پذیرفته شد'], para: ['Paragraph', 'بند'],
@@ -43,25 +43,163 @@ export function forYou({ api, el, navigate, name, fa, count }) {
     } catch {
       data = { waiting: [], yours: [], errors: ['title'] };
     }
-    const n = data.errors.length ? null : data.waiting.length;
+    const n = data.errors.length ? null : (data.total ?? data.waiting.length);
     count(n);
     trigger.textContent = w('title') + (n ? ' (' + n + ')' : '');
-    if (show || (first && (n || data.errors.length || data.yours.some(x => x.read === false)))) {
-      if (first && !n && !data.errors.length) page = 'yours';
+    if (show || (first && (n || data.undo?.length || data.errors.length || data.yours.some(x => x.read === false)))) {
+      if (first && !n && !data.errors.length && !data.undo?.length) page = 'yours';
       render();
       if (!panel.open) panel.showModal();
     }
     return panel.open;
   }
+  // The working view is English. Reader and reviewer tabs retain their locale.
+  let lane, largest = false, generation = 0;
+  function work() {
+    const version = ++generation;
+    const rows = data.waiting;
+    const fits = (row, key) => key === 'Past promise' ? row.late : row.lane === key;
+    const counts = key => rows.reduce((n, r) =>
+      n + (key === 'Past promise' ? r.late : r.lane === key ? r.size : 0), 0);
+    if (!lane || !counts(lane)) lane = data.lanes.find(counts) || data.lanes[0];
+    const lanes = el('div', { class: 'fy-lanes', role: 'group', 'aria-label': 'Lanes' });
+    const list = el('div', { class: 'fy-list' });
+    const pane = el('section', { class: 'fy-detail', tabindex: '-1', 'aria-label': 'Review' });
+    const footer = el('footer', {}, 'Outcomes go out with the next batch at ' + data.next + ' UTC.');
+    const area = el('div', { class: 'fy-work', lang: 'en', dir: 'ltr' },
+      line(data.total + ' waiting · ' + data.late + ' past the ' + data.days + '-day promise' +
+        (rows.length ? ' · oldest ' + rows[0].day : '')),
+      el('div', { class: 'fy-columns' }, lanes, list, pane), footer);
+    body.append(area);
+    const refresh = () => load(true);
+    function problem(host) {
+      host.append(el('p', { role: 'alert' }, 'Check the reason and refresh to review the current group. ',
+        button('Refresh', refresh)));
+    }
+    async function send(host, payload) {
+      for (const b of host.querySelectorAll('button')) b.disabled = true;
+      try {
+        await api('api/inbox/decide', payload);
+        await refresh();
+      } catch {
+        for (const b of host.querySelectorAll('button')) b.disabled = false;
+        problem(host);
+      }
+    }
+    for (const job of data.undo) {
+      footer.append(el('div', {}, el('bdi', {}, job.label), ' · ' + job.action + ' ×' + job.size + ' · ' + job.day + ' ',
+        button('Undo', () => send(footer, { undo: job.operation }))));
+    }
+    for (const key of data.lanes) {
+      const b = button(key + ' ' + counts(key), () => { lane = key; draw(); });
+      b.dataset.lane = key;
+      lanes.append(b);
+    }
+    let selection;
+    function draw() {
+      selection = null;
+      for (const b of lanes.children) b.setAttribute('aria-pressed', b.dataset.lane === lane);
+      const shown = rows.filter(r => fits(r, lane));
+      if (largest) shown.sort((a, b) => b.size - a.size);
+      const sort = button(largest ? 'Largest group first' : 'Oldest first', () => { largest = !largest; draw(); });
+      list.replaceChildren(el('div', { class: 'fy-sort' }, shown.length + ' groups', sort));
+      pane.replaceChildren(line(shown.length ? 'Open a group to review it.' : 'Nothing waiting here.'));
+      if (!data.total && !data.errors.length) pane.replaceChildren(line('Nothing is waiting.' +
+        (data.last ? ' Last answer ' + data.last + '.' : '')));
+      for (const row of shown) {
+        const b = button([row.test && 'TEST', row.kind, '×' + row.size, row.ai && 'AI-assisted ' + row.ai]
+          .filter(Boolean).join(' · '), () => reviewGroup(row, b));
+        b.className = 'for-you-row';
+        b.append(el('span', { dir: 'auto' }, row.title),
+          el('small', {}, el('bdi', {}, row.target), row.day, row.late ? 'Past promise' : ''));
+        list.append(b);
+      }
+      list.scrollTop = 0;
+    }
+    function field(key, value) {
+      if (Array.isArray(value)) {
+        const parts = document.createDocumentFragment();
+        for (const part of value) {
+          const block = el('div', { class: 'fy-part' });
+          for (const [k,v] of Object.entries(part)) if (k !== 'key' && v != null && v !== '') block.append(field(k, v));
+          parts.append(block);
+        }
+        return parts;
+      }
+      if (value && typeof value === 'object') {
+        return el('div', {}, ...Object.entries(value).map(([k,v]) => field(k, v)));
+      }
+      const tag = ['old', 'before', 'old_plain'].includes(key) ? 'del' :
+        ['new', 'after', 'new_plain'].includes(key) ? 'ins' : 'span';
+      return el('p', {}, el('strong', {}, key === 'ai_model' ? 'AI assistance' : key.replaceAll('_', ' ')),
+        ' ', el(tag, { dir: 'auto' }, String(value)));
+    }
+    async function reviewGroup(row, entry) {
+      selection?.setAttribute('aria-pressed', false);
+      selection = entry;
+      entry.setAttribute('aria-pressed', true);
+      pane.replaceChildren(line('Loading…'));
+      let detail;
+      try { detail = await api('api/inbox?group=' + row.group); }
+      catch { if (entry === selection) { pane.replaceChildren(); problem(pane); } return; }
+      if (version !== generation || entry !== selection || !pane.isConnected) return;
+      pane.replaceChildren(el('h3', {}, row.kind + ' ×' + row.size));
+      for (const [i, item] of detail.items.entries()) {
+        if (row.size > 1) pane.append(el('h4', {}, (i + 1) + ' of ' + row.size));
+        for (const [key, value] of Object.entries(item)) pane.append(field(key, value));
+      }
+      if (detail.link) pane.append(button('Open in editor', () => go(detail.link)));
+      const controls = el('div', { class: 'fy-controls' });
+      const form = el('div');
+      pane.append(controls, form);
+      const labels = { accept: detail.source === 'report' ? 'Accept, fix later' : 'Accept',
+        decline: 'Not accepted', return: 'Return', invite: 'Invite', resolve: 'Resolve' };
+      for (const action of detail.actions) {
+        controls.append(button(labels[action] + '…', () => {
+          form.replaceChildren();
+          const coded = action === 'decline' && ['open', 'note'].includes(detail.source);
+          const required = !coded && (['decline', 'return'].includes(action) || detail.source === 'report');
+          const reason = el('select', {}, el('option', { value: '' }, 'Choose a reason'),
+            ...detail.reasons.map(x => el('option', {value:x}, x.replaceAll('-', ' '))));
+          if (coded) form.append(el('label', {}, 'Reason (required)', reason));
+          const note = el('textarea', { maxlength: '300', rows: '3', dir: 'auto' });
+          const label = action === 'decline' && !coded ? 'Reason (required)' :
+            action === 'accept' && detail.source === 'report' ? 'Public summary (required). Use your own words.' :
+            action === 'return' ? 'What to change (required)' : 'A sentence for the sender (optional)';
+          if (action !== 'resolve') form.append(el('label', {}, label, note));
+          const confirm = button('Confirm · ' + labels[action] + ' ×' + row.size, () =>
+            send(pane, { group: row.group, opened: detail.opened, action, reason: reason.value, note: note.value }));
+          const preview = line('');
+          if (action === 'decline') form.append(preview);
+          const validate = () => {
+            confirm.disabled = (coded && !reason.value) || (required && !note.value.trim());
+            preview.textContent = ['Not accepted', reason.value.replaceAll('-', ' '), note.value.trim()]
+              .filter(Boolean).join(' · ');
+          };
+          reason.onchange = note.oninput = validate;
+          validate();
+          form.append(confirm, button('Cancel', () => form.replaceChildren()));
+          (coded ? reason : action === 'resolve' ? confirm : note).focus();
+        }));
+      }
+      pane.scrollTop = 0;
+      pane.focus();
+    }
+    draw();
+  }
   function render() {
     tabs.replaceChildren();
     for (const key of ['waiting', 'yours']) {
-      const tab = button(w(key) + (data.errors.length ? '' : ' (' + data[key].length + ')'),
+      const tab = button(w(key) + (data.errors.length ? '' : ' (' + (key === 'waiting' ? (data.total ?? data[key].length) : data[key].length) + ')'),
         () => { page = key; render(); });
       tab.setAttribute('aria-pressed', page === key);
       tabs.append(tab);
     }
     body.replaceChildren(...data.errors.map(k => failed(k, () => load(true))));
+    if (page === 'waiting' && data.lanes) {
+      panel.scrollTop = 0;
+      return work();
+    }
     let rows = data[page];
     if (page === 'yours') {
       const check = el('input', { type: 'checkbox', checked: sentOnly, onchange: () => { sentOnly = check.checked; render(); } });

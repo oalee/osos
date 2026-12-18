@@ -124,7 +124,22 @@ class Queue:
                 self.validate(body)
                 return dict(type='error', **body)
 
-    def moderate(self, receipt, action, text):
+    def moderate(self, receipt, action, text, *, day=None):
+        # One exact-target group, one transaction. A stale member rolls it all back.
+        self.check()
+        keys = receipt if isinstance(receipt, list) and day else [receipt]
+        if not keys:
+            raise ValueError('Empty group')
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute('BEGIN IMMEDIATE')
+            if day:
+                db.execute('CREATE TABLE IF NOT EXISTS answers(receipt TEXT PRIMARY KEY, day TEXT)')
+            for key in keys:
+                self._moderate(db, key, action, text)
+                if day:
+                    db.execute('INSERT INTO answers VALUES(?,?)', (key, day))
+
+    def _moderate(self, db, receipt, action, text):
         """Called only after the editor checks author access. Never promote raw input."""
         self.check()
         states = {'accept': 'approved', 'decline': 'declined', 'spam': 'spam'}
@@ -133,19 +148,18 @@ class Queue:
                 or len(text) > 1000 or (action == 'spam' and text)
                 or (action != 'spam' and not text.strip())):
             raise ValueError('Check decision')
-        with closing(sqlite3.connect(self.path)) as db, db:
-            changed = db.execute("UPDATE reports SET state=? WHERE id=? AND state='waiting'",
-                                 (states[action], receipt))
-            if not changed.rowcount:
-                raise ValueError('Already reviewed or unknown')
-            if action == 'accept':
-                body = json.loads(db.execute('SELECT body FROM reports WHERE id=?', (receipt,)).fetchone()[0])
-                self.validate(body)
-                self.validate({'problem': text})
-                if '/' in unicodedata.normalize('NFKC', text) or '\\' in text or re.search(r'[A-Za-z0-9_-]{32,}', text):
-                    raise ValueError('Leave out paths and receipts')
-            db.execute('INSERT INTO reviews VALUES(?,?,?)',
-                       (receipt, text if action == 'accept' else None, text if action == 'decline' else None))
+        changed = db.execute("UPDATE reports SET state=? WHERE id=? AND state='waiting'",
+                             (states[action], receipt))
+        if not changed.rowcount:
+            raise ValueError('Already reviewed or unknown')
+        if action == 'accept':
+            body = json.loads(db.execute('SELECT body FROM reports WHERE id=?', (receipt,)).fetchone()[0])
+            self.validate(body)
+            self.validate({'problem': text})
+            if '/' in unicodedata.normalize('NFKC', text) or '\\' in text or re.search(r'[A-Za-z0-9_-]{32,}', text):
+                raise ValueError('Leave out paths and receipts')
+        db.execute('INSERT INTO reviews VALUES(?,?,?)',
+                   (receipt, text if action == 'accept' else None, text if action == 'decline' else None))
 
     def public(self, include_resolved=False):
         self.check()

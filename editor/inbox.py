@@ -46,12 +46,13 @@ def stamp(value):
     return int(datetime.fromisoformat(value).timestamp())
 
 
-def paragraphs(store, fid):
+def paragraphs(store, fid, *, detail=False):
     folder = store.threads.base / fid / "paragraphs"
     if not folder.resolve().is_relative_to(store.threads.base.resolve()):
         raise PermissionError
     for path in folder.glob("*.json"):
-        yield paragraph(json.loads(path.read_text()))
+        raw = json.loads(path.read_text())
+        yield paragraph(raw) | ({"raw": raw} if detail else {})
 
 
 def paragraph(t):
@@ -142,7 +143,7 @@ def outcomes(store, uid, current, opening):
     return list(rows.values())
 
 
-def project(store, user, opening=None, *, count_only=False):
+def project(store, user, opening=None, *, count_only=False, sources=None):
     """Recheck grants on every list and open. No source-specific unauthorized totals."""
     uid = user["id"]
     waiting, yours, current, errors = {}, [], {}, set()
@@ -193,6 +194,8 @@ def project(store, user, opening=None, *, count_only=False):
             row.update(state="reply", event=latest)
         else:
             return
+        if sources is not None and documents[fid] == "author" and owner != uid:
+            sources[fid, tid] = (t, [threads[key] for key in t.get("suggestions", []) if key in threads])
         waiting[fid, tid] = row
 
     for fid in documents:
@@ -208,7 +211,7 @@ def project(store, user, opening=None, *, count_only=False):
         if store.paragraph_comments:
             try:
                 with review._LOCK:
-                    for t in paragraphs(store, fid):
+                    for t in paragraphs(store, fid, detail=sources is not None):
                         add(fid, t, {})
             except Exception:
                 errors.add("paragraphs")
@@ -231,6 +234,8 @@ def project(store, user, opening=None, *, count_only=False):
     if store.report_author(user) and any(f.startswith(store.report_label + "/") and role == "author"
                                          for f, role in documents.items()):
         try:
+            if sources is not None:
+                sources.update({("report", key): body for key, body in store.reports.waiting()})
             for receipt, created, test in store.reports.pending_metadata():
                 waiting["report", receipt] = dict(kind="report", receipt=receipt, at=created,
                                                   paper=store.report_label, test=test)
@@ -238,6 +243,9 @@ def project(store, user, opening=None, *, count_only=False):
             errors.add("reports")
     if join_requests.enabled() and can_join(user):
         try:
+            if sources is not None:
+                sources.update({("join", item["receipt"]): item
+                                for item in join_requests.pending_metadata(detail=True)})
             for receipt, created in join_requests.pending_metadata():
                 waiting["join", receipt] = dict(kind="join", at=created, receipt=receipt)
         except Exception:
@@ -260,4 +268,4 @@ def project(store, user, opening=None, *, count_only=False):
 
 def can_join(user):
     return bool(user and auth.is_real_author(user) and not features.identity(user).ai
-                and ("roles" not in user or features.identity(user).role("*") == "author"))
+                and ("roles" not in user or user["roles"].get("*") == "author"))

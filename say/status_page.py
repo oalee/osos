@@ -49,6 +49,13 @@ def result(row, lang, days, code, confirm):
     kind = row.get('kind')
     label = s[kind if kind in ('report', 'join') else 'note']
     body = f'<article aria-live="polite"><p>{label}</p><h2>{escape(title)}</h2>'
+    day = outcome.get('date')
+    if isinstance(day, str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', day):
+        body += f'<time datetime="{day}" dir="ltr">{num(day, lang)}</time>'
+    if kind == 'join' and state == 'answered' and row.get('invitation'):
+        invite = 'Open your invitation' if lang == 'en' else 'دعوت‌نامه‌تان را باز کنید'
+        body += (f'<form method="post" action="/edit/api/join/claim" autocomplete="off">'
+                 f'<input type="hidden" name="code" value="{escape(code)}"><button>{invite}</button></form>')
     if state in WAITING:
         late = (date.today() - date.fromisoformat(row['sent'])).days > days
         body += '<p>' + s['late' if late else 'wait'].format(days=num(days, lang)) + '</p>'

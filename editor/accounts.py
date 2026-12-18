@@ -89,6 +89,18 @@ def edit():
                 db.execute("UPDATE grants SET invite=?, profile=? WHERE uid=?", (u["token_hash"], json.dumps(u), uid))
 
 
+def invite_contributor(code, paper=None):
+    """Same one-day setup as tools/accounts.py. No project means no grants."""
+    key = identity.digest(code)
+    with connect(write=True) as db:
+        if not platform(db):
+            raise ValueError("Platform accounts are off")
+        if db.execute("SELECT 1 FROM invites WHERE digest=?", (key,)).fetchone():
+            return
+        uid = identity.grant(db, "reviewer", [paper]) if paper else None
+        db.execute("INSERT INTO invites VALUES(?,?,?)", (key, uid, time.time() + 86400))
+
+
 def redeem(invite, digest, lifetime):
     """Serialize spent check and cookie creation across editor processes."""
     with connect(write=True) as db:

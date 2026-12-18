@@ -14,7 +14,7 @@
   --pending FILE                     the queue (default: the preview queue; or env OSOS_SAY_PENDING)
 
 What the sender can see about these steps is in outcomes.jsonl beside the queue (private, chmod 600, no words; docs/DESIGN-2026-12-12-CONTRIBUTE.md 5.1).
-Only a person, or an AI the author told to, runs approve. The queue is private and outside Git; contributions.yml is public.
+Only a person runs approve. The queue is private and outside Git; contributions.yml is public.
 Nothing but the generated name, the date and the words is published: no address is ever stored, and the pen hash stays in the queue.
 """
 import fcntl, json, os, sys
@@ -91,6 +91,27 @@ def answer_row(args, state, reason, argv):
     sys.exit("no such published contribution: " + args[1])
 
 
+def decide(pending, rows, selected, action, reason, note, day, write):
+    """Private outcomes under the caller's exclusive pending lock. Never export a note."""
+    if os.environ.get("OSOS_MADE_BY", "person") != "person":
+        raise PermissionError("Human decision required")
+    if action == "decline" and reason not in say.REPORT_CODES:
+        raise ValueError("A moderation reason is required")
+    if action == "return" and not note.strip():
+        raise ValueError("Say what to change")
+    if action == "accept" and any(m["project"] != "note" for m in selected):
+        raise ValueError("Public writing needs separate approval")
+    state = {"decline": "not-published", "return": "returned", "accept": "accepted"}[action]
+    for m in selected:
+        if action == "return":
+            m.update(returned=note, returned_on=day)
+        say.add_outcome(pending, m.get("pen", ""), m["id"], m["kind"], m["part"], state,
+                        code=reason, note=note, receipt_hash=m.get("receipt_hash"),
+                        day=day, sent=m["time"][:10])
+    ids = {m["id"] for m in selected}
+    write(rows if action == "return" else [r for r in rows if r.get("id") not in ids])
+
+
 def main(argv):
     args = [a for a in argv if not a.startswith("--")]
     reason = ""
@@ -102,6 +123,8 @@ def main(argv):
     state = ""
     if "--state" in argv:
         state = argv[argv.index("--state") + 1]; args.remove(state)
+    if args and args[0] != "list" and os.environ.get("OSOS_MADE_BY", "person") != "person":
+        sys.exit("Human decision required")
     if args and args[0] == "answer":
         return answer_row(args, state, reason, argv)
     if not args or args[0] not in ("list", "approve", "decline", "return", "seen") or (args[0] != "list" and len(args) < 2) or (args[0] == "return" and len(args) < 3):
@@ -146,15 +169,14 @@ def main(argv):
         if args[0] == "seen":
             m["seen"] = m.get("seen") or datetime.now().strftime("%Y-%m-%d")
             write(rows); print("seen: %s" % m["id"]); return
-        if args[0] == "return":
-            m["returned"] = args[2][:300]
-            m["returned_on"] = datetime.now().strftime("%Y-%m-%d")
-            say.add_outcome(pending, m.get("pen", ""), m["id"], m["kind"], m["part"], "returned", note=m["returned"], receipt_hash=m.get("receipt_hash"))
-            write(rows); print("returned: %s" % m["id"]); return
-        if args[0] == "decline":
-            if reason not in say.REPORT_CODES:
-                sys.exit("decline needs --reason CODE, one of: " + " ".join(sorted(say.REPORT_CODES)))
-            say.add_outcome(pending, m.get("pen", ""), m["id"], m["kind"], m["part"], "not-published", code=reason, receipt_hash=m.get("receipt_hash"))
+        if args[0] in ("return", "decline"):
+            try:
+                decide(pending, rows, [m], args[0], reason, args[2][:300] if args[0] == "return" else "",
+                       datetime.now().date().isoformat(), write)
+            except ValueError as exc:
+                sys.exit(str(exc))
+            print("%s: %s" % (args[0], m["id"]))
+            return
         if args[0] == "approve":
             if m["kind"] not in APPROVABLE:
                 sys.exit("approving a %s is not built yet (ticket W3)" % m["kind"])

@@ -155,17 +155,25 @@ def pseudonym_peek(u, project):
     return pseudonym.peek(project, u["id"])
 
 
-def create(name, role, roots=None, start=None, guest=False, token=None, bundle=False, expires=None, sandbox=False, question=None, note=None):
+def create(name, role, roots=None, start=None, guest=False, token=None, bundle=False, expires=None, sandbox=False, question=None, note=None, *, single_use=False):
     """New invite. Returns (user id, token). The token is shown once by the caller and is not recoverable."""
     name = " ".join((name or "").replace("<", "").replace(">", "").split())[:60]
     if not name or role not in ROLES:
         raise ValueError("name and a role (author or reviewer) are required")
     token = token or secrets.token_urlsafe(16)  # 128 random bits (a bundle link, R4, brings its own: the same token opens the ideas workspace)
     with edit() as d:
+        if single_use:
+            for existing in d["users"].values():
+                if existing["token_hash"] == h(token):
+                    if existing.get("single_use") and existing["roots"] == roots and existing["role"] == role:
+                        return existing["id"], token
+                    raise ValueError("Invitation conflict")
         uid = "u" + secrets.token_hex(16 if accounts.DB else 3)
         d["users"][uid] = {"id": uid, "name": name, "role": role, "guest": guest, "bundle": bundle, "roots": roots or (["*"] if role == "author" else []),
                            "color": COLORS[len(d["users"]) % len(COLORS)], "start": start, "token_hash": h(token), "revoked": False, "expires": expires, "sandbox": sandbox, "question": clean_question(question),
                            "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "last_seen": None}
+        if single_use:
+            d["users"][uid]["single_use"] = True
         if guest and note is not None:
             d["users"][uid]["note"] = note
     return uid, token
@@ -213,6 +221,8 @@ def open_invite(token, current_cookie=None):
                     return u, None, "expired"
                 if u.get("spent"):
                     return None, None, "used"
+                if u.get("single_use"):
+                    u["spent"] = True
                 cookie = secrets.token_urlsafe(32)
                 d["sessions"][h(cookie)] = {"uid": u["id"], "exp": min(time.time() + SESSION_DAYS * 86400, u.get("expires") or 1e18)}
                 u["last_seen"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")

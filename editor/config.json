@@ -2,6 +2,8 @@
   "features": {
     "co_writers": false,
     "inbox": false,
+    "inbox_decisions": false,
+    "inbox_invites": false,
     "inbox_invited": false,
     "paragraph_comments": false,
     "mentions": false,

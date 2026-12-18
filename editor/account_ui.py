@@ -50,11 +50,12 @@ def me(request, store):
     waiting = None
     if store.cfg.get("features", {}).get("inbox"):
         try:
-            import inbox
+            import decisions, inbox
             if inbox.available(store, user):
-                result = inbox.project(store, user, count_only=True)
+                result = (decisions.present(store, user) if decisions.author(store, user)
+                          else inbox.project(store, user, count_only=True))
                 if not result["errors"]:
-                    waiting = len(result["waiting"])
+                    waiting = result.get("total", len(result["waiting"]))
         except (ImportError, OSError, ValueError, sqlite3.Error):
             pass
     available = [label for label in store.roots if store.can_open(user, label)]
