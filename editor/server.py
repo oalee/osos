@@ -29,6 +29,7 @@ except Exception:   # the word list is optional for the editor; publishing refus
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
+import marks
 from say import reader_reports, join_requests
 
 REPORT_ROUTES = {"/api/reader-reports/appeal", "/api/reader-reports", "/api/reader-reports/inbox"}
@@ -247,6 +248,7 @@ class Store:
 
         for l in (self.proposals or {}).get("denied", []):
             sys.stderr.write(f"proposals: {l!r} is not allowed (private, blind, WLF, or not set up) and is left out\n")
+        self.review_papers = marks.papers(cfg, self.review_dir)
         self.paper_labels = {l for l, sp in (self.proposals or {}).get("spaces", {}).items() if sp["kind"] == "paper"}
         if self.proposals:
             self.copies = proposals.load(self.review_dir)
@@ -562,6 +564,9 @@ class Store:
             raise Api(404, "Unknown file")
         if not p.is_file():
             raise Api(404, "File not found")
+        for paper in self.review_papers:
+            if self.roots[paper] in p.parents and fid != paper + "/" + p.relative_to(self.roots[paper]).as_posix():
+                raise Api(403, "Open this document through its paper workspace.")
         return label, root, p
 
     def can_open(self, user, label):
@@ -651,6 +656,47 @@ class Store:
         if label in self.copies and git(v[0], "merge-base", "--is-ancestor", rev, "HEAD", check=False).returncode != 0:
             raise Api(404, "No such save")
 
+    def record_edit(self, fid, old, new, entry):
+        if fid.partition("/")[0] not in self.review_papers or marks.clean(old) == marks.clean(new):
+            return
+        entry["canonical"] = True
+        removed = review.mark_ids(old).keys() - review.mark_ids(new).keys()
+        if removed:
+            threads = self.threads.load(fid)
+            for tid in sorted(removed):
+                t = threads.get(tid, {})
+                if t.get("kind") == "suggestion" and t.get("status") == "accepted":
+                    entry["change"] = "accept"
+                    names = entry.setdefault("suggested_by", [])
+                    if t["author"] not in names:
+                        names.append(t["author"])
+
+    def document(self, fid, path):
+        if fid.partition("/")[0] not in self.review_papers:
+            return path.read_bytes().decode()
+        with SAVE_LOCK:
+            try:
+                return marks.Draft(self.review_dir, fid, path).read(self.merge3)
+            except marks.Conflict as exc:
+                raise Api(409, str(exc))
+
+    def write_document(self, fid, path, old, text):
+        if fid.partition("/")[0] not in self.review_papers:
+            return marks.atomic(path, text.encode(), path.stat().st_mode & 0o777)
+        try:
+            marks.Draft(self.review_dir, fid, path).write(old, text)
+        except marks.Conflict as exc:
+            raise Api(409, str(exc))
+
+    def pending_reviews(self, user):
+        counts = {}
+        for label, paper in self.review_papers.items():
+            if self.can_open(user, label) and not self.hidden_for(user, label, paper["doc"]):
+                threads = self.threads.load(label + "/" + paper["doc"])
+                counts[paper["slug"]] = sum(t.get("status") == "open" and
+                    t.get("kind") in ("comment", "suggestion") for t in threads.values())
+        return counts
+
     def read(self, fid, rev=None, user=None):
         label, root, p = self.resolve(fid, user)
         if rev:
@@ -660,7 +706,7 @@ class Store:
             self.own_revision(label, v, rev)
             r = git(v[0], *v[1], "show", f"{rev}:{v[2]}")
             return {"text": r.stdout, "version": hashlib.sha1(r.stdout.encode()).hexdigest(), "rev": rev}
-        data = p.read_bytes()
+        data = self.document(fid, p).encode()
         v = self.vcs(label, p)
         dirty = False
         if v and label not in self.private:
@@ -691,7 +737,12 @@ class Store:
 
     def check_reviewer(self, user, cur, new, label, fid):
         """A reviewer's change is accepted only if rejecting every suggestion in it gives back the text that was there."""
-        if review.strip(new) != review.strip(cur):
+        plain = marks.clean if label in self.review_papers else review.strip
+        try:
+            changed = plain(new) != plain(cur)
+        except marks.Conflict as exc:
+            raise Api(409, str(exc))
+        if changed:
             raise Api(403, "Reviewers can only comment and suggest. Your change to the text itself was not saved; "
                            "write it as a suggestion (Suggesting mode) and try again.")
         th = self.threads.load(fid)
@@ -717,7 +768,7 @@ class Store:
             raise Api(403, "Only the author can name a version")
         merged = False
         with SAVE_LOCK:
-            cur = p.read_bytes()
+            cur = self.document(fid, p).encode()
             cur_v = hashlib.sha1(cur).hexdigest()
             cur_t = cur.decode("utf-8")
             if cur_v != base_version and not force:
@@ -738,18 +789,12 @@ class Store:
                     e["last"] = time.time()
                     return {"unchanged": True, "version": cur_v, "text": text if merged else None, "commit": self.flush(fid, user["id"], named=message)}
                 return {"unchanged": True, "version": cur_v, "text": text if merged else None}
-            fd, tmp = tempfile.mkstemp(dir=p.parent, prefix=".edit-")
-            try:
-                os.write(fd, data); os.close(fd)
-                os.chmod(tmp, p.stat().st_mode & 0o777)
-                os.replace(tmp, p)
-            except Exception:
-                if os.path.exists(tmp): os.unlink(tmp)
-                raise
+            self.write_document(fid, p, cur_t, text)
             ver = hashlib.sha1(data).hexdigest()
             self.known[fid] = {"version": ver, "by": self.nm(user, fid), "at": review.now(), "external": False}
             self.note_threads(fid, cur_t, text, user)
             e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": self.nm(user, fid), "comments": 0, "replies": 0, "suggestions": 0})
+            self.record_edit(fid, cur_t, text, e)
             e["last"] = time.time()
         res = {"version": ver, "text": text if merged else None, "merged": merged, "git": bool(self.top(label))}
         if named:
@@ -759,12 +804,12 @@ class Store:
     # ---- live typing: the websocket service (editor/collab) keeps the shared text and calls these over localhost ----------
     def collab_load(self, fid):
         label, root, p = self.resolve(fid)
-        data = p.read_bytes()
+        data = self.document(fid, p).encode()
         return {"text": data.decode("utf-8"), "version": hashlib.sha1(data).hexdigest()}
 
     def collab_disk(self, fid, v):
         label, root, p = self.resolve(fid)
-        data = p.read_bytes()
+        data = self.document(fid, p).encode()
         ver = hashlib.sha1(data).hexdigest()
         if ver == v:
             return {"changed": False}
@@ -778,26 +823,21 @@ class Store:
             raise Api(413, "File too large")
         users = auth.load()["users"]
         with SAVE_LOCK:
-            cur = p.read_bytes(); cur_v = hashlib.sha1(cur).hexdigest(); cur_t = cur.decode("utf-8")
+            cur = self.document(fid, p).encode(); cur_v = hashlib.sha1(cur).hexdigest(); cur_t = cur.decode("utf-8")
             by, conflict, merged = None, False, False
             if cur_v != base_version:
                 k = self.known.get(fid)
                 by = k["by"] if k and k["version"] == cur_v and k["by"] else None
                 out, c = self.merge3(base_text or "", text, cur_t)
+                if c and label in self.review_papers:
+                    raise Api(409, "Overlapping paper changes. Reload before saving.")
                 if c:
                     out, conflict = self.union(base_text or "", text, cur_t), True
                 merged = out != text
                 text = out
             data = text.encode("utf-8")
             if data != cur:
-                fd, tmp = tempfile.mkstemp(dir=p.parent, prefix=".edit-")
-                try:
-                    os.write(fd, data); os.close(fd)
-                    os.chmod(tmp, p.stat().st_mode & 0o777)
-                    os.replace(tmp, p)
-                except Exception:
-                    if os.path.exists(tmp): os.unlink(tmp)
-                    raise
+                self.write_document(fid, p, cur_t, text)
             ver = hashlib.sha1(data).hexdigest()
             names = []
             for uid in uids:
@@ -807,6 +847,7 @@ class Store:
                 names.append(self.nm(u, fid))
                 e = self.pending.setdefault((fid, uid), {"first": time.time(), "name": self.nm(u, fid), "comments": 0, "replies": 0, "suggestions": 0})
                 e["last"] = time.time()
+                self.record_edit(fid, cur_t, text, e)
                 if data != cur:
                     self.note_threads(fid, cur_t, text, u)
             self.known[fid] = {"version": ver, "by": ", ".join(names) or by, "at": review.now(), "external": False}
@@ -889,6 +930,16 @@ class Store:
         if not v:
             for k in keys: self.pending.pop(k, None)
             return None
+        if label in self.review_papers:
+            self.document(fid, p)  # refuses unmigrated marks even on a thread-only flush
+            # A private save must never commit an unrelated working-tree edit.
+            if not named:
+                for k in keys:
+                    if not self.pending[k].get("canonical"):
+                        self.pending.pop(k)
+                keys = [k for k in keys if k in self.pending]
+                if not keys:
+                    return None
         ents = [(k, self.pending[k]) for k in keys]
         main_k, main = ents[0]
         others = [e["name"] for k, e in ents[1:] if e["name"] != main["name"]]
@@ -905,7 +956,7 @@ class Store:
         else:
             msg = f"{main['name']}: " + (", ".join(parts) + " in " if parts else "changes in ") + self.title_of(fid)
             extra = []
-        extra += trailers(v[2], change, main.get("thread"))
+        extra += trailers(v[2], change, None if label in self.review_papers else main.get("thread"))
         extra += self.credit_lines({"names": main.get("suggested_by") or [], "ids": main.get("change_request") or []})   # W4: the person whose paragraph this is
         if main.get("ai"): extra.append("AI-help: yes" + (f" ({main['ai']})" if isinstance(main["ai"], str) else ""))   # text an AI wrote, kept apart from who decided
         extra += [f"Co-authored-by: {n} <{slugify(n)}@editor.osos.local>" for n in sorted(set(others))]
@@ -952,11 +1003,11 @@ class Store:
         label, root, p = self.resolve(fid, user)
         v = self.vcs(label, p)
         rng = [f"{self.copies[label]['start']}..HEAD"] if label in self.copies else []   # W1: the History of a copy holds only her own saves
-        r = git(v[0], *v[1], "log", "-n", "300", "--follow", *rng, "--format=%H%x1f%an%x1f%aI%x1f%s%x1f%(trailers:key=Change,valueonly,separator=)%x1f%(trailers:key=Thread,valueonly,separator=%x2c)%x1f%(trailers:key=Suggested-by,valueonly,separator=%x2c)", "--", v[2], check=False)
+        r = git(v[0], *v[1], "log", "-n", "300", "--follow", *rng, "--format=%H%x1f%an%x1f%aI%x1f%s%x1f%(trailers:key=Change,valueonly,separator=)%x1f%(trailers:key=Thread,key=Change-request,valueonly,separator=%x2c)%x1f%(trailers:key=Suggested-by,valueonly,separator=%x2c)", "--", v[2], check=False)
         cs = self.parse_log(r.stdout, credit=not self.is_blind(label))
         # a named version saved when nothing had changed is an empty commit: it is in no file's log, but carries "File: <path>"
         seen = {c["hash"] for c in cs}
-        r2 = git(v[0], *v[1], "log", "-n", "300", *rng, "--fixed-strings", "--grep", "File: " + v[2], "--format=%H%x1f%an%x1f%aI%x1f%s%x1f%(trailers:key=Change,valueonly,separator=)%x1f%(trailers:key=Thread,valueonly,separator=%x2c)%x1e", check=False)
+        r2 = git(v[0], *v[1], "log", "-n", "300", *rng, "--fixed-strings", "--grep", "File: " + v[2], "--format=%H%x1f%an%x1f%aI%x1f%s%x1f%(trailers:key=Change,valueonly,separator=)%x1f%(trailers:key=Thread,key=Change-request,valueonly,separator=%x2c)%x1e", check=False)
         for rec in r2.stdout.split("\x1e"):
             rec = rec.strip("\n")
             if rec:
@@ -1139,7 +1190,7 @@ class Store:
         changes no line (see blame_lines) and so credits nobody."""
         label, root, p = self.resolve(fid, user)
         v = self.vcs(label, p)
-        r = git(v[0], *v[1], "log", "--first-parent", "--follow", "--reverse", "-n", "400", "--format=%H%x1f%an%x1f%at%x1f%s%x1f%(trailers:key=Thread,valueonly,separator=%x2c)%x1f%(trailers:key=Suggested-by,valueonly,separator=%x2c)", "--", v[2], check=False)
+        r = git(v[0], *v[1], "log", "--first-parent", "--follow", "--reverse", "-n", "400", "--format=%H%x1f%an%x1f%at%x1f%s%x1f%(trailers:key=Thread,key=Change-request,valueonly,separator=%x2c)%x1f%(trailers:key=Suggested-by,valueonly,separator=%x2c)", "--", v[2], check=False)
         commits = [(x.split("\x1f") + ["", ""])[:6] for x in r.stdout.splitlines() if x.strip()]
         if r.returncode != 0 or not commits:
             return {"paragraphs": [], "note": "Nothing is saved for this file yet."}
@@ -1180,7 +1231,8 @@ class Store:
                 th = th_all if th_all is not None else self.threads.load(fid)
                 th_all = th
                 pl = " ".join(self.plain(" ".join(t for _, t in b)).split())
-                cands = [th[i] for i in credit[c] if i in th and th[i].get("change") and th[i].get("status") == "accepted" and th[i].get("landed") and th[i]["landed"] == pl]
+                ids = {tid for key in credit[c] for tid in th.get(key, {}).get("suggestions", [key])}
+                cands = [th[i] for i in ids if i in th and th[i].get("change") and th[i].get("status") == "accepted" and th[i].get("landed") and th[i]["landed"] == pl]
                 if cands and len({t["author"] for t in cands}) == 1:   # exactly this paragraph as accepted; two proposers of the same words: nobody is named
                     proposer = cands[0]["author"]; ai_paragraph = any(t.get("ai") for t in cands)
             if proposer and not self.is_blind(label):
@@ -1212,13 +1264,14 @@ class Store:
         out = (r.stdout or "").strip()
         err = (r.stderr or "").replace("raise.py: ", "").strip()
         if r.returncode != 0:
-            return {"ok": False, "error": err or out or "It did not work.", "threads": self.thread_list(fid, p.read_text("utf-8"))}
-        return {"ok": True, "text": out, "written": bool(write), "threads": self.thread_list(fid, p.read_text("utf-8"))}
+            return {"ok": False, "error": err or out or "It did not work.", "threads": self.thread_list(fid, self.document(fid, p))}
+        return {"ok": True, "text": out, "written": bool(write), "threads": self.thread_list(fid, self.document(fid, p))}
 
     def merge(self, fid, base, mine, user=None):
         label, root, p = self.resolve(fid, user)
-        out, c = self.merge3(base, mine, p.read_text("utf-8"))
-        return {"merged": out, "conflicts": c, "version": hashlib.sha1(p.read_bytes()).hexdigest()}
+        current = self.document(fid, p)
+        out, c = self.merge3(base, mine, current)
+        return {"merged": out, "conflicts": c, "version": hashlib.sha1(current.encode()).hexdigest()}
 
     # ---- threads -----------------------------------------------------------------------------------------
     @staticmethod
@@ -1411,7 +1464,7 @@ class Store:
             if change_of[0] != "comment" or tid: e["change"], e["thread"] = change_of[0], tid or None
             if cr["ids"]: e["suggested_by"], e["change_request"] = cr["names"], cr["ids"]
         commit = self.flush(fid, user["id"])
-        return {"threads": self.thread_list(fid, p.read_text("utf-8")), "commit": commit}
+        return {"threads": self.thread_list(fid, self.document(fid, p)), "commit": commit}
 
     def credit(self, th, tids):
         """W4: the proposers and the change requests behind the ACCEPTED suggestions among tids"""
@@ -1451,7 +1504,7 @@ class Store:
             e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": self.nm(user, fid), "comments": 0, "replies": 0, "suggestions": 0})
             e["decided"] = e.get("decided", 0) + len(items); e["last"] = time.time(); e["change"] = chg; e["thread"] = ",".join(i[0] for i in items) or None
             if cr["ids"]: e["suggested_by"], e["change_request"] = cr["names"], cr["ids"]
-        return {"threads": self.thread_list(fid, p.read_text("utf-8"))}
+        return {"threads": self.thread_list(fid, self.document(fid, p))}
 
     # ---- W1 to W4: propose a change (the practice room only; proposals.py) ----------------------------------------------------------
     def report_author(self, user):
@@ -1632,12 +1685,13 @@ class Store:
                 raise Api(409, "Your copy changed. Check which paragraphs each claim belongs to.", changed=True)
             rel, base_clean, head_clean, n0 = files[0]
             old_open = [i for i, s in prev_sugg.items() if s["status"] == "open" and i not in kept.values()]
-            cur_t = proposals.unmark(p.read_text("utf-8"), set(old_open))   # an earlier open paragraph that was changed again is taken back and replaced
+            current = self.document(fid, p)
+            cur_t = proposals.unmark(current, set(old_open))   # an earlier open paragraph that was changed again is taken back and replaced
             new_text, items = proposals.plan(base_clean, head_clean, cur_t, self.plain, rel=rel, skip=set(kept) | done)
             if not items and not kept:
                 raise Api(400, "The paper already has these words, so there is nothing to decide.")
-            ver = hashlib.sha1(p.read_bytes()).hexdigest()
-            if new_text != p.read_text("utf-8"):
+            ver = hashlib.sha1(current.encode()).hexdigest()
+            if new_text != current:
                 self.save(fid, new_text, ver, None, user)
             for it in items: it["n"] += n0
             id_of = {it["key"]: it["id"] for it in items}
@@ -1694,7 +1748,7 @@ class Store:
         name = self.nm(user, fid)
         with SAVE_LOCK:
             self.flush(fid)   # what others typed so far is committed as their own work first
-            cur = p.read_text("utf-8")
+            cur = self.document(fid, p)
             th = self.threads.load(fid)
             for tid in tids:
                 t = th.get(tid)
@@ -1751,11 +1805,12 @@ class Store:
                     e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": name, "comments": 0, "replies": 0, "suggestions": 0})
                     e.update({"decided": len(tids), "last": time.time(), "change": chg, "thread": ",".join(tids), "suggested_by": cr["names"], "change_request": cr["ids"], "ai": ai})
                 commit = self.flush(fid, user["id"])
-                if new != cur and commit is None:
+                changed = marks.clean(new) != marks.clean(cur) if label in self.review_papers else new != cur
+                if changed and commit is None:
                     raise Api(500, "The decision could not be saved. Nothing was changed.")
             except Exception:
                 try:
-                    if p.read_text("utf-8") != cur:
+                    if self.document(fid, p) != cur:
                         self.save(fid, cur, None, None, user, force=True)
                 except Exception as e2:
                     sys.stderr.write(f"decision: the text could not be put back: {e2}\n")
@@ -1781,7 +1836,7 @@ class Store:
         name = self.nm(user, fid)
         with SAVE_LOCK:
             self.flush(fid)
-            cur = p.read_text("utf-8")
+            cur = self.document(fid, p)
             if hashlib.sha1(cur.encode()).hexdigest() != u["version"]:
                 raise Api(409, "The text changed after that decision, so it can no longer be undone here.", stale=True)
             th = self.threads.load(fid)
@@ -1825,7 +1880,7 @@ class Store:
 
     def poll(self, user, fid):
         label, root, p = self.resolve(fid, user)
-        data = p.read_bytes()
+        data = self.document(fid, p).encode()
         ver = hashlib.sha1(data).hexdigest()
         k = self.known.get(fid)
         if not k or k["version"] != ver:
@@ -2113,6 +2168,7 @@ def make_handler(store, port, public_host):
                 if u.path == "/api/me":
                     return self.send(200, {k: usr.get(k) for k in ("id", "role", "color", "roots", "start")} | {"handle": store.handle(usr["id"]), "guest": bool(usr.get("guest")), "name": store.nm_any(usr), "local": bool(usr.get("local")),
                                                                                                                   "blind": any(store.is_blind(l) for l in store.roots if store.can_open(usr, l)),
+                                                                                                                  "pending_reviews": store.pending_reviews(usr),
                                                                                                                   "projects": {l: p for l, p in store.projects.items() if l in store.roots and store.can_open(usr, l)},
                                                                                                                   "publish": [l for l in store.publish_roots if l in store.roots and store.can_open(usr, l)] if usr["role"] == "author" and not usr.get("guest") else [],
                                                                                                                   "join_requests": auth.is_real_author(usr) and join_requests.enabled(),

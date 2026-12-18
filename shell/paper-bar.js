@@ -141,6 +141,8 @@
       }
       var link = function (text, href, cls) { var x = document.createElement('a'); x.className = 'pb-btn ' + cls; x.href = href; x.textContent = text; box.appendChild(x); };
       link(W.edit, a.propose_url.replace(/&go=[a-z]+/, '') + (me.role === 'author' ? '' : '&go=edit'), 'pb-edit');
+      var count = me.pending_reviews?.[slug];
+      if (count > 0) link(fa ? count + ' مورد در انتظار بررسی' : 'Pending reviews (' + count + ')', a.propose_url.replace(/&go=[a-z]+/, ''), 'pb-reviews');
       if (me.role !== 'author') link(W.propose, a.propose_url, 'pb-propose');
       if (feed) return;
       // "Report an error" on each paragraph of the reading page: the editor opens its Raise box on that paragraph (found by its first words)
