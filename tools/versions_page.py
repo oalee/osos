@@ -238,6 +238,10 @@ def main(snaps, dist):
     versions_compare.write(dist, W, CSS)
     data = {"versions": vs, "pages": pgs, "words": {k: W[k] for k in ("tags", "bar", "control", "title_prefix", "timeline")}}
     json.dump(data, open(os.path.join(dist, "osos-versions.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False, default=str)
+    # Both staging and the release snapshot now have their public release list.
+    if os.path.isfile(os.path.join(dist, "api/papers.json")):
+        import feeds
+        feeds.build(dist, vs)
     print("versions page: %d pages, %d whole-site versions (%d stored)" % (len(pgs), len(vs), sum(v["stored"] for v in vs)))
 
 
