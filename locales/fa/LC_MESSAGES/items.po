@@ -1,0 +1,1664 @@
+msgid ""
+msgstr ""
+"Language: fa\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A revised, checkable method for the WLF tweet dataset: robust groups, human-labelled tweets, and no output that can identify anyone."
+msgstr "روش بازبینی‌پذیر برای تحلیل توییت‌های جنبش زن، زندگی، آزادی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Trained people label 3,000 Persian tweets three times each for stance and persuasion technique; agreement is measured; AI pre-labelling is tested against them."
+msgstr "سه بار برچسب‌گذاری هر یک از سه هزار توییت فارسی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Literature review, threat model and, only if safe, a Pol.is-style deliberation pilot with the Iranian diaspora."
+msgstr "مرور پژوهش‌ها و ارزیابی خطر پیش از آزمودن گفت‌وگوی جمعی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Queued, not started: bring Wikipedia's scientific articles into the OSOS wiki and map (CC BY-SA, attributed per revision), add plain versions, lessons and…"
+msgstr "ورود مقاله‌های علمی ویکی‌پدیا هنوز آغاز نشده است"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Answered by \"Interim audience levels\" (interim)."
+msgstr "سطح‌های موقت مخاطبان پاسخی به این پرسش است"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Can a reader cite a single section or experiment, not just a version?"
+msgstr "آیا می‌توان به یک بخش یا آزمایش ارجاع داد؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "What contribution turns a reviewer into a co-author?"
+msgstr "چه میزان مشارکت داور را به نویسنده تبدیل می‌کند؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Do the target journals accept a public draft and an open review history?"
+msgstr "آیا مجله پیش‌نویس عمومی و سابقهٔ داوری باز را می‌پذیرد؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "How does a pseudonymous author fit with ORCID and journal authorship?"
+msgstr "نام مستعار چه نسبتی با شناسهٔ پژوهشگر دارد؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Who assigns them, how are raters chosen, and how is the rating protected from gaming and from pressure by any camp?"
+msgstr "چه کسی ارزیابان را انتخاب می‌کند و چگونه از دستکاری جلوگیری می‌شود؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Keep OSOS as the working name, or choose a public name now?"
+msgstr "نام کنونی بماند یا نامی عمومی انتخاب شود؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "There is no verification process yet."
+msgstr "هنوز روشی برای راستی‌آزمایی وجود ندارد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Who decides how the platform is run, once people other than the author take part?"
+msgstr "با پیوستن افراد دیگر چه کسی تصمیم می‌گیرد؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "People cannot sign up yet, so there is no public way to take part."
+msgstr "ثبت‌نام عمومی هنوز ممکن نیست"
+
+# AI draft: Codex, not reviewed by a person
+msgid "People may offer a video or a pipeline for making videos."
+msgstr "افراد می‌توانند ویدیو یا روش ساخت آن را پیشنهاد کنند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Shared costs are split by hours logged per project."
+msgstr "هزینه‌های مشترک بر پایهٔ ساعت کار هر پروژه تقسیم می‌شود"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Videos must be narrated in Farsi as well as English."
+msgstr "ویدیوها باید به فارسی و انگلیسی روایت شوند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "How are users kept safe from surveillance?"
+msgstr "حفاظت از کاربران در برابر نظارت"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Who could be identified, by what, and what can reduce it?"
+msgstr "چه کسی را با چه اطلاعاتی می‌توان شناسایی کرد؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "How are people who share a problem counted without identities and without fake accounts?"
+msgstr "شمارش افراد بدون افشای هویت یا حساب‌های جعلی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A count is only worth showing if it cannot be inflated or used to unmask people."
+msgstr "شمارش باید در برابر دستکاری و شناسایی افراد ایمن باشد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "How is discussion kept from manipulation with no central moderator to trust?"
+msgstr "جلوگیری از دستکاری گفت‌وگو بدون ناظر مرکزی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Who moderates, and how, when any moderator can be coerced or captured?"
+msgstr "اگر ناظر زیر فشار باشد چه کسی بر گفت‌وگو نظارت می‌کند؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "How can anonymous experts be trusted?"
+msgstr "اعتماد به متخصصان ناشناس"
+
+# AI draft: Codex, not reviewed by a person
+msgid "How does a pseudonym earn reputation without revealing who it is?"
+msgstr "چگونه با نام مستعار اعتبار به دست می‌آید؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "How can projects be funded from or into a sanctioned or censored country?"
+msgstr "تأمین مالی در شرایط تحریم یا سانسور"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Money, sanctions law, and the safety of donors and recipients."
+msgstr "قانون تحریم و امنیت پرداخت‌کننده و دریافت‌کننده چه محدودیت‌هایی دارند؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Every page and every record has a visible, selectable history."
+msgstr "می‌توان تاریخچهٔ هر صفحه و رکورد را مرور کرد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A way for many people to state positions and find agreement, like pol.is."
+msgstr "بیان دیدگاه‌های گوناگون و یافتن نقاط توافق"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Show when humanity got new arguments, when they were accepted, and how certain we are."
+msgstr "نمایش زمان پیدایش و پذیرش استدلال‌های تازه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "People and experts check AI-made content against sources before anything is marked reviewed."
+msgstr "مردم و متخصصان نوشته‌های هوش مصنوعی را با منابع می‌سنجند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Papers stay alive; every claim shows its history, counter-claims, who accepts it and why."
+msgstr "هر ادعا تاریخچه و نقدهای خود را دارد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Research how to run real deliberation online, and build it."
+msgstr "پژوهش و پیاده‌سازی گفت‌وگوی جمعی آنلاین"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A governing text in precise legal language, with a plain version everyone understands."
+msgstr "متن حقوقی دقیق همراه با نسخه‌ای ساده برای همه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A social platform whose ranking rewards solutions and agreement, not attention."
+msgstr "اولویت دادن به راه‌حل و توافق در شبکهٔ اجتماعی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A map of how ideas, problems, questions, decisions and projects connect."
+msgstr "نمایش ارتباط ایده‌ها، مسئله‌ها، پرسش‌ها، تصمیم‌ها و پروژه‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Money is held by an outside organisation, and everyone can read the ledger."
+msgstr "نگهداری پول در نهادی مستقل با دفتر حساب عمومی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Each one gets its own discussion where people state positions and find common ground."
+msgstr "گفت‌وگو و یافتن نقاط توافق برای هر موضوع"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A simple form of plain questions turns anyone's idea into a proper, open proposal."
+msgstr "تبدیل ایده به پیشنهاد با پرسش‌های ساده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "One difficulty scale anchored to published frameworks; test-reader profiles check it."
+msgstr "یک مقیاس دشواری بر پایهٔ چارچوب‌های منتشرشده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Reviewers comment where they read the draft, not in a separate tool."
+msgstr "داور در همان صفحهٔ مطالعه نظر می‌دهد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Reviewers sign in with email or ORCID, never GitHub."
+msgstr "ورود داور با ایمیل یا شناسهٔ پژوهشگر"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The platform comes before any single research project, and it is a project too."
+msgstr "خود سامانه هم یک پروژه است"
+
+# AI draft: Codex, not reviewed by a person
+msgid "An idea is a grid of how deep (level) and what form (artifact)."
+msgstr "هر ایده را می‌توان در سطح‌ها و قالب‌های مختلف توضیح داد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "No level choice before reading."
+msgstr "مطالعه بدون انتخاب سطح آغاز می‌شود"
+
+# AI draft: Codex, not reviewed by a person
+msgid "An image must show a relation, process or data better than text."
+msgstr "تصویر باید رابطه یا داده را بهتر از متن نشان دهد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "One graph file with typed links, drawn as static SVG."
+msgstr "یک پرونده برای پیوندهای گوناگون و نمایش نقشه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "No numbers, no tree."
+msgstr "حذف شماره‌گذاری و ساختار درختی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "One navigation system, two clicks to anything important."
+msgstr "دسترسی به بخش‌های اصلی با دو کلیک"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Engineering records appear only in their project's engineering section."
+msgstr "نمایش رکوردهای فنی در بخش مهندسی پروژه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "No project exists without a repository, a proposal and deliverables with a measure and a due date."
+msgstr "هر پروژه مخزن، پیشنهاد و خروجی مشخص دارد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Every cost is public per project: a ledger in Git, time at a stated rate, a shared-cost rule, and privacy limits."
+msgstr "هزینه و زمان هر پروژه در دفتر عمومی ثبت می‌شود"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The idea map, the projects page and the status page are generated at each publish."
+msgstr "بازسازی خودکار نقشه، فهرست پروژه‌ها و وضعیت آن‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The design is a file in Git."
+msgstr "طرح در گیت نگهداری می‌شود"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The English design is finished first."
+msgstr "ابتدا طرح انگلیسی کامل می‌شود"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Every reading path starts with what science is."
+msgstr "هر مسیر یادگیری از تعریف علم آغاز می‌شود"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Projects dashboard, idea map and status live in one app at /explore/, built with Sigma.js and graphology."
+msgstr "نمایش نقشه و وضعیت پروژه‌ها در یک برنامه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "One system, different ways in: wiki, Git, collaborative writing, education, exploration, deliberation and machines, all linked by one identity per item."
+msgstr "راه‌های گوناگون برای دسترسی به یک سامانه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Step through earlier versions of the map and see what was added, changed or retired."
+msgstr "مرور تغییرات نقشه در نسخه‌های پیشین"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Research how digital democracy can work where people live under a dictatorship, starting with Iran."
+msgstr "پژوهش دربارهٔ دموکراسی دیجیتال در حکومت‌های استبدادی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A tree of science through time"
+msgstr "درخت علم در گذر زمان"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Science in time order, from its beginnings to today, with a video at every branch."
+msgstr "روایت تاریخ علم با ویدیو در هر شاخه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Documentaries that grow"
+msgstr "مستندهای دنباله‌دار"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Videos on one topic form a series: an hour first, then more episodes that go deeper."
+msgstr "هر موضوع با یک برنامه آغاز می‌شود و با قسمت‌های تازه ادامه می‌یابد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Propaganda, told from the beginning"
+msgstr "روایت تبلیغات از آغاز"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A learning path from definitions and history to how propaganda works on the mind."
+msgstr "از تعریف و تاریخ تا شیوهٔ اثرگذاری تبلیغات"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Learn a subject with what it builds on"
+msgstr "یادگیری همراه با پیش‌نیازها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Choosing a subject also loads the topics it needs, such as cognitive biases for propaganda."
+msgstr "با انتخاب هر موضوع، پیش‌نیازهای آن هم نمایش داده می‌شود"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Two video levels for now: one for everyone, one academic"
+msgstr "دو سطح عمومی و دانشگاهی برای ویدیوها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Videos come in two versions for now: a layman version anyone can follow, and a detailed academic presentation."
+msgstr "هر ویدیو در دو نسخه ارائه می‌شود"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Video length follows content, in learner-controlled segments, judged by a real-people understanding test; 75 s is a hypothesis"
+msgstr "تعیین زمان ویدیو بر پایهٔ محتوا و آزمون یادگیری"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A video is as long as its content needs."
+msgstr "بیننده می‌تواند بخش‌ها را جداگانه ببیند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Decisions rest on research; the research becomes knowledge-tree topics"
+msgstr "پژوهش به‌عنوان پایهٔ تصمیم‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Before OSOS acts on something the author has only described, it looks up the research, acts on what the research supports, and writes what it found into the…"
+msgstr "پیش از اقدام، شواهد بررسی و در درخت دانش ثبت می‌شوند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Connections are shown around one thing: links both ways, a small picture, a preview; no picture of everything as a way in"
+msgstr "نمایش پیوندهای هر موضوع در دو جهت"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Every record and every topic shows what it is linked to in both directions, grouped by what the link means."
+msgstr "نقشهٔ کوچک و پیش‌نمایش، ارتباط‌ها را نشان می‌دهند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "People are reached through the work; the People screen changes shape as people join, and never ranks them"
+msgstr "معرفی افراد از راه کارشان"
+
+# AI draft: Codex, not reviewed by a person
+msgid "With few people the People screen shows a card each."
+msgstr "صفحهٔ افراد با رشد جمع تغییر می‌کند و رتبه‌بندی ندارد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The home page opens with the vision, then why, how, the ideas, and how to join"
+msgstr "آشنایی با هدف در صفحهٔ نخست"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The first words on the home page are what OSOS is for."
+msgstr "پس از چشم‌انداز، روش کار و راه پیوستن توضیح داده می‌شود"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The knowledge tree is an outline first; a topic page shows its links like any record, with what to learn first"
+msgstr "نمای کلی درخت دانش"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Knowledge opens as an outline of subjects that can be seen as a whole, with what is written marked."
+msgstr "صفحهٔ هر موضوع پیوندها و پیش‌نیازها را نشان می‌دهد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Projects stays one page; it leads with one case study and shows the rest as cards, parts inside their parent"
+msgstr "یک صفحه برای پروژه‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The Projects page keeps its address and is still one generated page in English and Farsi."
+msgstr "ابتدا یک مطالعهٔ موردی و سپس سایر پروژه‌ها نمایش داده می‌شوند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A research project page is a frame for the author's study: whose words, which version, what is unfinished"
+msgstr "صفحهٔ پروژهٔ پژوهشی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The page of a research project shows the study in the author's own structure: the way from thesis to paper, the answer so far as single findings, the dataset as a…"
+msgstr "نویسنده، نسخه و کارهای باقی‌مانده مشخص می‌شوند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The project repository holds the study: run notes and small outputs in Git, a permanent copy at submission, private data never leaves"
+msgstr "نگهداری پژوهش در مخزن پروژه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A research project keeps its paper, method, code, environment file, run notes and small public outputs in fixed folders of its own repository."
+msgstr "مقاله، روش و کد کنار هم می‌مانند و داده‌های خصوصی منتشر نمی‌شوند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "One way to contribute to any record: six plain acts, each held for review, drawn dashed until accepted, with a trail the sender can follow"
+msgstr "روش مشترک مشارکت در هر رکورد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "On any record a reader can comment, challenge it with a reason or a source, build on it with an idea of their own, suggest an edit to its words, raise a problem,…"
+msgstr "نظر و نقد مستند پیش از انتشار بررسی می‌شوند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Support is shown as reasons and sources, never as a score; \"I have this problem too\" is a count in words that orders nothing"
+msgstr "پشتیبانی با دلیل و منبع"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A problem page lists its solution ideas, each with reasons for and against and the sources given."
+msgstr "برای هر راه‌حل دلیل‌های موافق و مخالف ثبت می‌شود"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Suggest an edit: change the words in place, see old and new side by side, the owner answers, the suggester is credited"
+msgstr "پیشنهاد ویرایش در متن"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A reader can change the title, the sentence or a paragraph of a record in a plain text box."
+msgstr "دو نسخه کنار هم قرار می‌گیرند و صاحب نوشته پاسخ می‌دهد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Writing opens on the live site only when a written checklist is met, and then in three steps; nothing a reader writes is public before a person has read it"
+msgstr "شرط‌های آغاز نگارش عمومی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The switch that lets everyone write on the public site stays off until every line of a go or no-go list is true: review within a stated time, limits against…"
+msgstr "انتشار نوشتهٔ خواننده به بررسی یک نفر نیاز دارد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Every idea has a person; a proposal is a structured record; one path from idea to checked deliverables is shown on the idea itself"
+msgstr "مسیر ایده تا نتیجهٔ بررسی‌شده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Every idea, problem and solution shows who raised it as a link to that person's profile, with the date and where it came from."
+msgstr "هر ایده و راه‌حل به پیشنهاددهندهٔ آن پیوند دارد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The steward decides for now; who decides is written on every decision and can be changed by a proposal"
+msgstr "مسئول تصمیم‌گیری"
+
+# AI draft: Codex, not reviewed by a person
+msgid "An idea is offered to a place that can take it up: today the OSOS platform, later any project."
+msgstr "فعلاً سرپرست تصمیم می‌گیرد و می‌توان تغییر این روش را پیشنهاد کرد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A record opens as a note in a workspace: a navigator, the note, its local graph and its links; the whole graph is a view with filters"
+msgstr "هر رکورد به شکل یادداشت"
+
+# AI draft: Codex, not reviewed by a person
+msgid "An idea, a topic or a project opens as a note."
+msgstr "در کنار یادداشت، نقشهٔ محلی و پیوندها دیده می‌شوند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Papers are written on the OSOS platform itself, not in Overleaf; invited researchers review and contribute there"
+msgstr "نگارش مقاله در خود سامانه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The author's papers, starting with the Woman Life Freedom study, are written in OSOS, where invited researchers comment, suggest changes and discuss ideas; Git…"
+msgstr "پژوهشگران دعوت‌شده در نگارش و داوری مشارکت می‌کنند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Moshkelat: from a shared problem to a funded project"
+msgstr "از مسئلهٔ مشترک تا پروژهٔ دارای بودجه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "People raise problems, see who shares them, and carry them to funded projects."
+msgstr "افراد مسئله را مطرح و همراهان خود را پیدا می‌کنند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Bring in Wikipedia's science articles, with plain versions and learning material on top."
+msgstr "افزودن مقاله‌های علمی ویکی‌پدیا همراه با توضیح ساده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Every page says which AI made it, and from which prompt"
+msgstr "معرفی هوش مصنوعی سازندهٔ هر صفحه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Every page and translation names the AI model that made it and the prompt it was made from."
+msgstr "نام مدل و دستور تولید در صفحه و ترجمه ثبت می‌شوند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The platform is an implementation of the five schools of open science"
+msgstr "پنج مکتب علم باز"
+
+# AI draft: Codex, not reviewed by a person
+msgid "OSOS is built to carry out all five schools of open science, and is open itself, so anyone can correct it."
+msgstr "سامانه برای اجرای هر پنج رویکرد ساخته می‌شود"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The same work through the interface each person prefers"
+msgstr "انتخاب رابط کاربری دلخواه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "One body of work in Git, reached through the interface each person is used to."
+msgstr "همه از راه‌های مختلف به محتوای مشترک گیت دسترسی دارند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Report a bug in science or in an argument"
+msgstr "گزارش خطای علمی یا استدلالی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Anyone can file a bug against a claim or an argument, as programmers do against software."
+msgstr "هر کس می‌تواند ایرادی را در یک ادعا ثبت کند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The whole platform has versions, not only its text"
+msgstr "نسخه‌های کامل سامانه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Any earlier version of the whole site can be opened: its pages, its interface and its behaviour."
+msgstr "می‌توان صفحه‌ها و ابزارهای نسخه‌های قبلی را دید"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A shared task board for developing software and ideas together"
+msgstr "تابلوی مشترک کارها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A board of tasks, like Jira, connected to the platform, so several people can develop software and ideas together."
+msgstr "افراد می‌توانند در توسعهٔ نرم‌افزار و ایده‌ها همکاری کنند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A public CV for each contributor, with an anonymous form"
+msgstr "کارنامهٔ عمومی مشارکت‌کننده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Each contributor has a public page that says who did the work and at what rate, under a pseudonym if needed."
+msgstr "شرح کار هر فرد می‌تواند با نام مستعار منتشر شود"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Random names: double-blind writing and guest voices"
+msgstr "نام‌های تصادفی برای نگارش ناشناس"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Everyone in the editor writes under a random name until the paper is published; guests get random names too."
+msgstr "نویسندگان تا انتشار مقاله از نام‌های تصادفی استفاده می‌کنند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A landing page that links each principle to the tool that provides it"
+msgstr "پیوند اصول به ابزارها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The landing page explains open source open science and links each principle to the tool that provides it."
+msgstr "صفحهٔ آغازین روش اجرای هر اصل را توضیح می‌دهد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A funded project is done only when a person has verified what was delivered"
+msgstr "تأیید نتیجهٔ پروژهٔ دارای بودجه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A proposal answers a problem, someone funds it, the work is delivered, and a person verifies it or asks for changes."
+msgstr "پایان کار به بررسی خروجی توسط یک نفر نیاز دارد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Pay to start: a proposal waits until someone funds it, in whole or in part"
+msgstr "شروع کار با تأمین بودجه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A proposal can wait, paused, and start when a funder pays; a funder can also pay for one small part only."
+msgstr "حامی می‌تواند همه یا بخشی از هزینه را بپردازد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Start a project from inside the platform"
+msgstr "ساخت پروژه از داخل سامانه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A person starts a project on the platform itself and gets its repository, proposal and deliverables list."
+msgstr "با ایجاد پروژه مخزن آن هم ساخته می‌شود"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Videos are made from a script on the platform that anyone can propose changes to"
+msgstr "ساخت ویدیو از متن قابل ویرایش"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Each video is generated from a script kept as text on the platform, which anyone can read and propose changes to."
+msgstr "همه می‌توانند تغییر متن ویدیو را پیشنهاد کنند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Social media posts as a kind of explanation"
+msgstr "توضیح در شبکه‌های اجتماعی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Short posts and clips made for social media are one more form an explanation can take, in several formats."
+msgstr "کلیپ و نوشتهٔ کوتاه هم قالبی برای توضیح‌اند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Chip in: share the thinking with one person and let them add to it"
+msgstr "دعوت به همفکری"
+
+# AI draft: Codex, not reviewed by a person
+msgid "An invited person sees the ideas, what was explored and what was rejected, and adds ideas, problems and criticism."
+msgstr "فرد دعوت‌شده ایده‌ها و تجربه‌های قبلی را می‌بیند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Two places to talk: a forum and a Mastodon instance"
+msgstr "انجمن و ماستودون"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Discussion happens in a forum and on a Mastodon instance, each used for a different purpose."
+msgstr "دو فضا برای گفت‌وگو با کاربردهای متفاوت"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Start from an idea, and build on someone else's"
+msgstr "آغاز از ایدهٔ خود یا دیگران"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A person can start with only an idea, build on another person's idea, or suggest a change to it."
+msgstr "می‌توان کار قبلی را ادامه داد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Choose a default now; let tests or the community change it later"
+msgstr "انتخاب موقت و بازنگری بعدی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "When a choice is unclear, pick one default now and let an A/B test or a community decision change it later."
+msgstr "آزمون یا تصمیم جمعی می‌تواند گزینهٔ پیش‌فرض را تغییر دهد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Light and dark theme, always both"
+msgstr "نمای روشن و تیره"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Every page and tool works in a light and a dark theme."
+msgstr "هر صفحه و ابزار در هر دو حالت کار می‌کند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Public editing in the browser"
+msgstr "ویرایش عمومی در مرورگر"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Anyone can edit a page in the browser, as on a wiki, with every change kept in Git."
+msgstr "هر تغییر در تاریخچه نگهداری می‌شود"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Every task is measured: time, AI tokens and who paid"
+msgstr "ثبت هزینهٔ هر کار"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Each task records the time spent, the AI tokens used and who paid, so every cost can be traced to work."
+msgstr "زمان، مصرف هوش مصنوعی و پرداخت‌کننده مشخص می‌شوند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A budget of AI work, spent on the projects that matter most for the goal"
+msgstr "بودجهٔ هوش مصنوعی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The AI work available is a budget, spent first on the projects that matter most for the goal."
+msgstr "پروژه‌های مهم‌تر برای هدف مشترک اولویت دارند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A stronger AI model plans and checks before a cheaper model builds"
+msgstr "برنامه‌ریزی با مدل قوی‌تر"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A stronger AI model analyses and reviews the plan before cheaper models do the work, and checks the result."
+msgstr "پس از بررسی طرح، مدل کم‌هزینه‌تر آن را اجرا می‌کند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A fair, open method to decide pay for contributions"
+msgstr "پرداخت منصفانه برای مشارکت"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A fair, open method decides what a contribution is paid."
+msgstr "روش تعیین دستمزد عمومی است"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Charters written in the open"
+msgstr "نگارش باز منشور"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A charter is written like open-source software: everyone sees each revision and who worked on it."
+msgstr "همه می‌توانند هر ویرایش را ببینند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Public questions, answered in one place"
+msgstr "پاسخ یکجا به پرسش‌های عمومی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Questions and reasoned criticism that people post in public are collected and answered in one open place."
+msgstr "پرسش‌ها و نقدهای مستند عمومی گردآوری می‌شوند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A wiki joined with Git, questions and discussions"
+msgstr "ویکی همراه با گیت و گفت‌وگو"
+
+# AI draft: Codex, not reviewed by a person
+msgid "An open writing platform, like a wiki joined with Git, where each text has questions and discussions."
+msgstr "هر نوشته فضایی برای پرسش و بحث دارد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Every text at rising levels, down to children"
+msgstr "سطح‌های مختلف برای هر نوشته"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Each article comes at rising levels of difficulty, so that anyone, children included, can understand it."
+msgstr "مطالب از سطح کودکان تا سطح تخصصی ارائه می‌شوند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Trial zones for new technology"
+msgstr "مناطق آزمایشی فناوری"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A city tests a new technology for one year under relaxed rules; the law changes only after the effects are known."
+msgstr "شهر یک سال فناوری تازه را با مقررات ساده‌تر می‌آزماید"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The community decides, not one steward"
+msgstr "تصمیم‌گیری جمعی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Move decisions on OSOS from one steward to the people who take part, in steps, by an open proposal."
+msgstr "اختیار از سرپرست به مشارکت‌کنندگان منتقل می‌شود"
+
+# AI draft: Codex, not reviewed by a person
+msgid "How much each person collaborated"
+msgstr "سهم هر فرد در همکاری"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Each person's profile shows how much they contributed to each piece of work: collaboration measured with money, credit and deliverables."
+msgstr "نمایهٔ فرد مشارکت او را در هر کار نشان می‌دهد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Historical scientists with profiles"
+msgstr "نمایهٔ دانشمندان گذشته"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Scientists of the past each get a profile with their ideas, so you meet them in the tree of knowledge and see whose work a topic builds on."
+msgstr "خواننده با دانشمندان از راه ایده‌هایشان آشنا می‌شود"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The thesis becomes papers"
+msgstr "تبدیل پایان‌نامه به مقاله‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Split the Woman Life Freedom thesis into papers others can check, and turn its future work into proposals."
+msgstr "مطالعهٔ زن، زندگی، آزادی به بخش‌های قابل بررسی تقسیم می‌شود"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Our own Farsi voice"
+msgstr "صدای فارسی خودمان"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Record one consenting Farsi narrator, publish the recordings openly, and fine-tune an open voice model on them."
+msgstr "ضبط با رضایت گوینده و انتشار باز صدا"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Profiles on the open social web"
+msgstr "نمایه در شبکهٔ اجتماعی باز"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Profiles and their ideas live on a small OSOS server that Mastodon users can follow and reply to."
+msgstr "کاربران ماستودون می‌توانند ایده‌ها را دنبال کنند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Learn the errors in your own thinking"
+msgstr "شناخت خطاهای فکری خود"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Spot fallacies and thinking errors, your own first, with examples from real propaganda, in Farsi and English."
+msgstr "تشخیص مغالطه با نمونه‌های واقعی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Use good videos that already exist"
+msgstr "استفاده از ویدیوهای خوب موجود"
+
+# AI draft: Codex, not reviewed by a person
+msgid "For each topic, point learners to the best public video, credited and embedded, and make our own only where none is good."
+msgstr "برای هر موضوع ویدیوی عمومی با ذکر منبع معرفی می‌شود"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A video and artefacts for every paper"
+msgstr "ویدیو و پیوست‌های هر مقاله"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Each paper comes with a narrated video, plain and detailed versions, data and code, so every reader finds a way in."
+msgstr "روایت صوتی، توضیح ساده و داده‌ها همراه مقاله می‌آیند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "No editor is final."
+msgstr "انتخاب ویرایشگر قطعی نیست"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Does Fidus Writer's login system support ORCID as configured?"
+msgstr "آیا ورود با شناسهٔ پژوهشگر پشتیبانی می‌شود؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Where does the server run, who pays, and what is the backup plan?"
+msgstr "میزبانی، پرداخت هزینه و پشتیبان‌گیری چگونه انجام می‌شود؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A public, read-only server that AI assistants can connect to."
+msgstr "دسترسی فقط برای خواندن از طریق دستیار هوش مصنوعی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The site is built with MyST Markdown."
+msgstr "ساخت سایت با مارک‌داون"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Every project's history is public in its own repository."
+msgstr "هر پروژه در مخزن خود تاریخچهٔ عمومی دارد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Translations are PO files; English is the source."
+msgstr "متن انگلیسی مبنای پرونده‌های ترجمه است"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Only the finished site and the Git history are public."
+msgstr "فقط سایت نهایی و تاریخچهٔ گیت عمومی‌اند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A first candidate to test, not a final choice."
+msgstr "نخستین گزینه برای آزمایش است"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Journals say yes before the results exist"
+msgstr "پذیرش پیش از روشن شدن نتایج"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A journal reviews the question and the method and agrees to publish before the study is run, whatever it finds."
+msgstr "مجله پرسش و روش پژوهش را پیش از اجرا داوری می‌کند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Trial results go into a public register"
+msgstr "ثبت عمومی نتایج کارآزمایی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Each clinical trial is listed in a public register before it starts and posts its results there, journal or no journal."
+msgstr "هر کارآزمایی بالینی پیش از آغاز ثبت می‌شود"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Preprints anyone can read"
+msgstr "پیش‌چاپ در دسترس همه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Authors put their manuscript on a free public server such as arXiv, so anyone can read it without paying."
+msgstr "نویسندگان نسخهٔ مقاله را روی سروری رایگان می‌گذارند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Journals free to read and free to publish in"
+msgstr "مجلهٔ رایگان برای خواننده و نویسنده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Journals paid for by universities, societies and public money, with no fee to read and no fee to publish."
+msgstr "دانشگاه‌ها، انجمن‌ها یا بودجهٔ عمومی هزینه را می‌پردازند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Authors keep the right to share their paper"
+msgstr "حفظ حق اشتراک‌گذاری مقاله"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A funder or university requires authors to keep the right to post their accepted manuscript openly on the day it is published."
+msgstr "نویسنده حق انتشار نسخهٔ خود را نگه می‌دارد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Open science as civic technology"
+msgstr "علم باز به‌عنوان فناوری مدنی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "OSOS is civic technology, and open science can be viewed as civic technology too."
+msgstr "ابزارهای علم باز می‌توانند به مشارکت مدنی کمک کنند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "An idea outlives the person who brought it"
+msgstr "ادامهٔ زندگی ایده پس از پدیدآورنده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "An idea is kept with its evidence and open questions, so someone can carry it on, even a hundred years later."
+msgstr "شواهد و پرسش‌های باز برای ادامهٔ کار حفظ می‌شوند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Each paper is a workspace: text, issues, questions, ideas, results, experiments, discussions"
+msgstr "هر مقاله یک فضای کار"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Each paper has its text, issues, questions, ideas, results, experiments and discussions, on Git, built for researchers."
+msgstr "متن، مسئله‌ها، آزمایش‌ها و نتایج کنار هم هستند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Read first, edit on click: a paper's publication view, its wiki page and its project"
+msgstr "ابتدا مطالعه و سپس ویرایش"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A paper opens as a reading view first, in proper publication format (a PDF-like view); Edit opens the editor."
+msgstr "مقاله ابتدا در قالب انتشار باز می‌شود"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A fork and a change request that asks for your claims"
+msgstr "نسخهٔ مستقل و درخواست تغییر"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Anyone can make their own copy of a paper with an easy flow, change it, and submit a request."
+msgstr "پژوهشگر نسخه‌ای می‌سازد و ادعاهایش را همراه تغییر می‌فرستد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Accommodate every kind of user, but start with what is manageable"
+msgstr "شروع با دامنهٔ قابل مدیریت"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The platform wants to serve everyone, every kind of user and way of working, which is a lot."
+msgstr "هدف نهایی پاسخ به شیوه‌های گوناگون کار است"
+
+# AI draft: Codex, not reviewed by a person
+msgid "What open science means, and how digital tools can do it"
+msgstr "معنای علم باز و ابزارهای دیجیتال"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Recursive design: the platform's own design is open and improved together"
+msgstr "طراحی مشارکتی خود سامانه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Fidus Writer was the first choice for the writing editor."
+msgstr "فیدوس نخستین گزینهٔ نگارش بود"
+
+# AI draft: Codex, not reviewed by a person
+msgid "First every idea had six layers, starting with a one-liner."
+msgstr "هر ایده در آغاز شش لایه داشت"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Projects were called \"project #0\" and \"project #1\"."
+msgstr "پروژه‌ها با شماره معرفی می‌شدند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The same explanation in tabs for each audience level."
+msgstr "توضیح هر سطح در زبانه‌ای جدا قرار داشت"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Farsi was first a second, hand-copied site."
+msgstr "نسخهٔ فارسی نخست سایتی جداگانه بود"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Diagrams, share cards and a captioned slideshow video with no sound."
+msgstr "نمودارها و ویدیوی زیرنویس‌دار بدون صدا آزمایش شدند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A phone-first \"story mode\" app for readers with no technical background."
+msgstr "برنامهٔ موبایلی برای خوانندگان غیرمتخصص"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Projects shown as a grid of cards."
+msgstr "نمایش پروژه‌ها در جدول کارت‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Each project and its pages sat in the left sidebar."
+msgstr "فهرست پروژه‌ها و صفحه‌ها در نوار کناری قرار داشت"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Overleaf's free edition handles LaTeX perfectly, but it has no comments and no track changes."
+msgstr "نسخهٔ رایگان اورلیف امکانات نظر دادن را نداشت"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The levels now come from published frameworks."
+msgstr "سطح‌ها اکنون بر چارچوب‌های منتشرشده تکیه دارند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "People's AI assistants can connect to OSOS and search it."
+msgstr "دستیارهای هوش مصنوعی می‌توانند در سامانه جست‌وجو کنند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The first idea maps were pictures."
+msgstr "نخستین نقشه‌ها تصویر ثابت بودند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The interactive map was laid out three ways in one evening; it now shows one level at a time."
+msgstr "سه چیدمان برای نقشهٔ تعاملی آزمایش شد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A small set of main topics, quoted from Wikipedia with a plain version, as a showcase of what a wiki page can look like."
+msgstr "گزیده‌ای از موضوع‌های اصلی ویکی‌پدیا با توضیح ساده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Should the wiki layer run on MediaWiki, the software of Wikipedia, so the public can edit in the browser?"
+msgstr "آیا نرم‌افزار ویکی‌پدیا برای ویکی مناسب است؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Would a small reading site built for OSOS fit the wiki layer better than MyST or MediaWiki?"
+msgstr "آیا خوانشگر اختصاصی برای ویکی مناسب‌تر است؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "What patterns of propaganda appeared during Woman Life Freedom?"
+msgstr "چه الگوهایی از تبلیغات در جنبش زن، زندگی، آزادی دیده شد؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The study examines which groups promoted particular messages and how phrases spread. The effect on individual beliefs remains uncertain."
+msgstr "مطالعه به گروه‌های مروج پیام‌ها و تغییر عبارت‌ها می‌پردازد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "When does a research platform become civic technology?"
+msgstr "چه زمانی سامانهٔ پژوهشی به فناوری مدنی تبدیل می‌شود؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The design document proposes a shared workspace where people can inspect the research process. The civic technology paper examines who can change its rules."
+msgstr "طرح، فضای کاری مشترک برای بررسی پژوهش پیشنهاد می‌کند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "What is open science?"
+msgstr "علم باز چیست؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Science that is not closed: open to reach, open to understand, done together in the open, and transparent in its history, its changes and its arguments. The paper…"
+msgstr "علمی در دسترس و قابل فهم با همکاری دیگران"
+
+# AI draft: Codex, not reviewed by a person
+msgid "How can open source review work for scientific claims?"
+msgstr "داوری متن‌باز ادعاهای علمی چگونه انجام می‌شود؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A reader sends a change request whose description is a list of claims, or raises an issue finding on selected words. Reasons, decisions and who made them stay on…"
+msgstr "خواننده ادعاهای خود را در درخواست تغییر فهرست می‌کند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Do revision proposals help people catch unsupported claims?"
+msgstr "آیا پیشنهاد بازنگری به کشف ادعاهای بی‌پشتوانه کمک می‌کند؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Not tested yet. The paper proposes an experiment that crosses two features, with real texts whose later correction documents an unsupported inference, and a field…"
+msgstr "آزمایش پیشنهادی هنوز انجام نشده است"
+
+# AI draft: Codex, not reviewed by a person
+msgid "AI dev workbench"
+msgstr "میز کار توسعه با هوش مصنوعی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Collaborative writing and review editor"
+msgstr "ویرایشگر مشارکتی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Digital democracy for Iran: open science research (2023)"
+msgstr "پژوهش دموکراسی دیجیتال برای ایران"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Farsi video explanations"
+msgstr "توضیح ویدیویی فارسی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Human knowledge tree"
+msgstr "درخت دانش بشر"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Knowledge tree: education science and open science"
+msgstr "علوم تربیتی و علم باز"
+
+# AI draft: Codex, not reviewed by a person
+msgid "OSOS ideas: a shared idea bank with profiles"
+msgstr "بانک ایده‌های اوسوس"
+
+# AI draft: Codex, not reviewed by a person
+msgid "OSOS platform"
+msgstr "سامانهٔ اوسوس"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Pol.is and opinion mapping"
+msgstr "پولیس و نقشهٔ دیدگاه‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Propaganda on Twitter around Woman Life Freedom"
+msgstr "تبلیغات در توییتر دربارهٔ زن، زندگی، آزادی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Questions and answers"
+msgstr "پرسش و پاسخ"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Video explanations with AI"
+msgstr "توضیح ویدیویی با هوش مصنوعی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "What OSOS can learn from Taiwan"
+msgstr "درس‌های تایوان برای اوسوس"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Argumentation"
+msgstr "استدلال"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Article processing charges"
+msgstr "هزینهٔ پردازش مقاله"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Artificial intelligence"
+msgstr "هوش مصنوعی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Authoritarianism"
+msgstr "اقتدارگرایی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Citizen science"
+msgstr "علم شهروندی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Citizens' assemblies and sortition"
+msgstr "مجمع شهروندان و قرعه‌کشی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Civic education"
+msgstr "آموزش شهروندی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Civic tech"
+msgstr "فناوری مدنی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Cognitive biases"
+msgstr "سوگیری‌های شناختی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Cognitive load"
+msgstr "بار شناختی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Computational propaganda"
+msgstr "تبلیغات رایانشی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Computer science"
+msgstr "علوم رایانه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Consensus measurement"
+msgstr "سنجش توافق"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Critical thinking"
+msgstr "تفکر انتقادی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Data annotation"
+msgstr "برچسب‌گذاری داده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Deliberative democracy"
+msgstr "دموکراسی گفت‌وگویی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Deliberative polling"
+msgstr "نظرسنجی مشورتی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Democracy"
+msgstr "دموکراسی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Design"
+msgstr "طراحی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Digital authoritarianism"
+msgstr "اقتدارگرایی دیجیتال"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Digital democracy"
+msgstr "دموکراسی دیجیتال"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Disinformation"
+msgstr "اطلاعات گمراه‌کننده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Economics"
+msgstr "اقتصاد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Education"
+msgstr "آموزش"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Educational sciences"
+msgstr "علوم تربیتی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Edward Bernays"
+msgstr "ادوارد برنیز"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Effect size"
+msgstr "اندازهٔ اثر"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Evidence"
+msgstr "شواهد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "History"
+msgstr "تاریخچه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Hypothesis"
+msgstr "فرضیه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Information retrieval"
+msgstr "بازیابی اطلاعات"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Intelligent tutoring systems"
+msgstr "سامانه‌های آموزشی هوشمند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Inter-annotator agreement"
+msgstr "توافق برچسب‌گذاران"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Internet research ethics"
+msgstr "اخلاق پژوهش اینترنتی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Iranian studies"
+msgstr "ایران‌شناسی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Knowledge graphs"
+msgstr "گراف‌های دانش"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Large language models"
+msgstr "مدل‌های زبانی بزرگ"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Law"
+msgstr "حقوق"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Linguistics"
+msgstr "زبان‌شناسی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Logical fallacies"
+msgstr "مغالطه‌های منطقی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Manipulation"
+msgstr "دستکاری"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Measurement school of open science"
+msgstr "مکتب سنجش علم باز"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Media literacy"
+msgstr "سواد رسانه‌ای"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Medicine"
+msgstr "پزشکی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Meta-analysis"
+msgstr "فراتحلیل"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Mother-tongue (multilingual) education"
+msgstr "آموزش به زبان مادری"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Multimedia learning"
+msgstr "یادگیری چندرسانه‌ای"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Natural language processing"
+msgstr "پردازش زبان طبیعی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Open access"
+msgstr "دسترسی باز"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Open data"
+msgstr "دادهٔ باز"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Open science"
+msgstr "علم باز"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Open source"
+msgstr "متن‌باز"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Participation"
+msgstr "مشارکت"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Peer review"
+msgstr "داوری همتا"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Personalised learning"
+msgstr "یادگیری شخصی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Persuasion"
+msgstr "اقناع"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Plain language"
+msgstr "زبان ساده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Platform"
+msgstr "سامانه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Pol.is"
+msgstr "پولیس"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Political science"
+msgstr "علوم سیاسی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Prebunking"
+msgstr "پیشگیری از فریب"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Preregistration and Registered Reports"
+msgstr "پیش‌ثبت و گزارش ثبت‌شده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Privacy"
+msgstr "حریم خصوصی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Propaganda"
+msgstr "تبلیغات"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Psychology"
+msgstr "روان‌شناسی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Publication bias"
+msgstr "سوگیری انتشار"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Replication"
+msgstr "تکرار پژوهش"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Research ethics"
+msgstr "اخلاق پژوهش"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Research methods"
+msgstr "روش‌های پژوهش"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Sanctions and science (Iran)"
+msgstr "تحریم و علم در ایران"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Science"
+msgstr "علم"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Science communication"
+msgstr "ارتباطات علم"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Scientific method"
+msgstr "روش علمی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Shadow libraries (Sci-Hub)"
+msgstr "کتابخانه‌های سایه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Social bots"
+msgstr "ربات‌های اجتماعی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Social media"
+msgstr "شبکه‌های اجتماعی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Social network analysis"
+msgstr "تحلیل شبکه‌های اجتماعی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Statistics"
+msgstr "آمار"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Tutoring and mastery learning"
+msgstr "تدریس خصوصی و یادگیری کامل"
+
+# AI draft: Codex, not reviewed by a person
+msgid "VTaiwan"
+msgstr "وی‌تایوان"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Version control"
+msgstr "کنترل نسخه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Woman Life Freedom movement"
+msgstr "جنبش زن، زندگی، آزادی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Ideas"
+msgstr "ایده‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Questions"
+msgstr "پرسش‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Problems"
+msgstr "مسئله‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Idea"
+msgstr "ایده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Decision"
+msgstr "تصمیم"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Proposal"
+msgstr "پیشنهاد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Problem"
+msgstr "مسئله"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Question"
+msgstr "پرسش"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Kind"
+msgstr "نوع"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Status"
+msgstr "وضعیت"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Project"
+msgstr "پروژه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Topic"
+msgstr "موضوع"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Language"
+msgstr "زبان"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Reviewed"
+msgstr "بازبینی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Sort"
+msgstr "ترتیب"
+
+# AI draft: Codex, not reviewed by a person
+msgid "All"
+msgstr "همه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Search"
+msgstr "جست‌وجو"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Recently active"
+msgstr "تازه‌ترین فعالیت"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Newest"
+msgstr "جدیدترین"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Most linked"
+msgstr "بیشترین پیوند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Needs help"
+msgstr "نیازمند کمک"
+
+# AI draft: Codex, not reviewed by a person
+msgid "AI draft"
+msgstr "پیش‌نویس هوش مصنوعی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Reviewed by a person"
+msgstr "بازبینی‌شده توسط انسان"
+
+# AI draft: Codex, not reviewed by a person
+msgid "English"
+msgstr "انگلیسی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Persian"
+msgstr "فارسی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Proposed"
+msgstr "پیشنهادشده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Kept"
+msgstr "حفظ‌شده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Accepted"
+msgstr "پذیرفته‌شده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Raised"
+msgstr "مطرح‌شده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Planned"
+msgstr "برنامه‌ریزی‌شده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Resolved"
+msgstr "حل‌شده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "In progress"
+msgstr "در حال انجام"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Answered"
+msgstr "پاسخ‌داده‌شده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Drafted"
+msgstr "پیش‌نویس"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Open"
+msgstr "باز"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Dropped"
+msgstr "کنارگذاشته‌شده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Changed"
+msgstr "تغییریافته"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Answers"
+msgstr "پاسخ‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Links"
+msgstr "پیوندها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Facts"
+msgstr "واقعیت‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Positions"
+msgstr "دیدگاه‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Contributors"
+msgstr "مشارکت‌کنندگان"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Updated"
+msgstr "به‌روزرسانی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Previous"
+msgstr "قبلی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Next"
+msgstr "بعدی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Browse by"
+msgstr "مرور بر اساس"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Reset"
+msgstr "پاک کردن"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Who worked on this"
+msgstr "چه کسانی روی این موضوع کار کرده‌اند؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The author"
+msgstr "نویسنده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "No public credits"
+msgstr "نامی منتشر نشده است"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Linked items"
+msgstr "موارد مرتبط"
+
+# AI draft: Codex, not reviewed by a person
+msgid "No linked items"
+msgstr "مورد مرتبطی نیست"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Follow site"
+msgstr "دنبال کردن سایت"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Papers"
+msgstr "مقاله‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Projects"
+msgstr "پروژه‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "FAQ"
+msgstr "پرسش‌های متداول"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Ask"
+msgstr "طرح پرسش"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Idea map"
+msgstr "نقشهٔ ایده‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "AI drafts have not been reviewed by a person."
+msgstr "پیش‌نویس‌های هوش مصنوعی هنوز توسط انسان بازبینی نشده‌اند."
+
+# AI draft: Codex, not reviewed by a person
+msgid "Results"
+msgstr "نتایج"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Only in English"
+msgstr "فقط به انگلیسی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Page"
+msgstr "صفحه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Research questions"
+msgstr "پرسش‌های پژوهش"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Explore"
+msgstr "کاوش"
+
+# AI draft: Codex, not reviewed by a person
+msgid "The WLF tweet data are not labelled"
+msgstr "توییت‌های این مجموعه هنوز برچسب ندارند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "How much do the group proportions (Islamic Republic 4.1%, Monarchy 3.5%, MEK 0.2% in the thesis, Chapter 7) change with neutral sampling terms, other thresholds, other numbers of hashtags and other clustering resolutions?"
+msgstr "با تغییر روش نمونه‌گیری و خوشه‌بندی، نسبت گروه‌ها چقدر تغییر می‌کند؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Do the hashtag-based labels agree with what trained people see in the tweets themselves?"
+msgstr "آیا برچسب‌های مبتنی بر هشتگ با نظر افراد آموزش‌دیده همخوانی دارند؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Which persuasion techniques does each group use in tweets, not only in hashtags, before and after September 2022?"
+msgstr "هر گروه پیش و پس از سپتامبر ۲۰۲۲ از چه روش‌های اقناع در متن توییت‌ها استفاده کرده است؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "When do bursts of a slogan start, and which group starts them? (The thesis traced \"Men Homeland Prosperity\" to the Monarchy group by hand.)"
+msgstr "موج انتشار یک شعار چه زمانی آغاز می‌شود و کدام گروه آن را آغاز می‌کند؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Can a model trained or prompted with the labelled tweets find techniques in Persian tweets well enough to help, and how far are its labels from human labels?"
+msgstr "مدل تا چه حد می‌تواند روش‌های اقناع را در توییت‌های فارسی تشخیص دهد و چقدر با انسان اختلاف دارد؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "What is known about online deliberation and participation under authoritarian rule: what has been tried, what harmed participants, what worked?"
+msgstr "از تجربهٔ گفت‌وگوی آنلاین در حکومت‌های استبدادی چه می‌دانیم و چه کارهایی زیان‌بار یا مؤثر بوده‌اند؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "What threat model and safeguards make online deliberation safe enough for participants and their families? What must never be collected?"
+msgstr "چه تدابیری امنیت افراد و خانواده‌هایشان را حفظ می‌کند و چه داده‌هایی هرگز نباید گردآوری شوند؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "In a pilot with diaspora participants, do people take part, does the opinion map show groups and statements that bridge them, and does manipulation appear?"
+msgstr "آیا ایرانیان خارج از کشور در آزمون اولیه شرکت می‌کنند و نقشهٔ دیدگاه‌ها توافق یا دستکاری را نشان می‌دهد؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "What carries over from deliberation in democracies (for example vTaiwan) to authoritarian settings, and what does not? Cases are chosen in the literature review."
+msgstr "کدام تجربه‌های گفت‌وگوی جمعی در دموکراسی‌ها، مانند تجربهٔ تایوان، در شرایط استبدادی کاربرد دارند؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Can ordinary people really shape what a government decides?"
+msgstr "آیا مردم عادی می‌توانند بر تصمیم دولت اثر بگذارند؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "\"I give my view online and nothing happens.\" Since 2014, Taiwan has tried ways for citizens to shape decisions. Does it work? Partly. In one case, about the taxi…"
+msgstr "در تایوان مشارکت آنلاین مردم گاهی به تغییر مقررات انجامیده است"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Taiwan's digital democracy (case study)"
+msgstr "دموکراسی دیجیتال در تایوان"
