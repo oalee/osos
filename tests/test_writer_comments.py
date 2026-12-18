@@ -57,6 +57,7 @@ class HTTP(unittest.TestCase):
         s.paragraph_comments = True
         s.roots = {"Paper": root}
         s.paper_labels = {"Paper"}
+        s.review_papers = {"Paper": {}}
         self.space = dict(kind="paper", main=root, doc="sample.md", docs=["sample.md"], slug="sample")
         s.proposals = dict(spaces={"Paper": self.space})
         self.user = dict(id="test", name="Blue Lake", roots=["Paper"], role="reviewer")
