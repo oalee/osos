@@ -1906,6 +1906,7 @@ $('#copybar').after(paperTools);
 const workSlug = () => S.me?.paper_work?.[sharedPaper(S)];
 function openComments(id, author, api, el, selected) {
   return showComments(id, author, api, el, { selected, language, words, dirty: () => false,
+    cursor: selected ? null : selection(S.view, rich.editor, source),
     go: async p => { await openFile(id); if (S.id === id) visitParagraph(p.anchor, p.plain || p.text); } });
 }
 function paperPanel(list) {
