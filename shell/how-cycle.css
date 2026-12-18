@@ -1,0 +1,54 @@
+/* One example on the landing and How pages. List order follows the arrows. */
+.hc{--ink:var(--accent);--wash:var(--accent-bg);--size:52px;--gap:26px;--row:28px}
+.hc:lang(fa){font-family:Vazirmatn,Tahoma,system-ui,sans-serif}
+.hc p{text-wrap:balance}
+.hc ol{list-style:none;padding:0;margin:20px 0;display:grid;grid-template-columns:minmax(0,1fr);row-gap:16px}
+.hc li{position:relative;padding-inline-start:calc(var(--size) + 14px);font-size:16px;line-height:1.45;overflow-wrap:anywhere;text-wrap:balance}
+.hc:lang(fa) li{line-height:1.75}
+.hc li a{display:flex;align-items:center;font-size:18px;font-weight:700;min-height:44px;text-underline-offset:4px;scroll-margin-block:90px}
+.hc :is(a,button):focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.hc-mark{position:absolute;inset-inline-start:0;top:6px;display:grid;place-items:center;width:var(--size);height:var(--size);border-radius:50%;background:var(--wash);color:var(--ink)}
+.hc-mark svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hc-mark span{position:absolute;inset-inline-start:-5px;top:-6px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:14px;line-height:22px;width:22px;text-align:center}
+.hc-text{display:block}
+.hc-text strong{display:block;color:var(--ink);margin:3px 0}
+.hc-label{font-size:14px;padding-inline:6px;border-radius:4px;color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--bg))}
+.hc-text strong span{display:inline-block}
+.hc li:last-child strong{font-size:18px}
+.hc-next svg{vertical-align:-4px;color:var(--ink)}
+.hc-next:lang(fa) svg{scale:-1 1}
+.hc li a:hover .hc-mark,.hc li a:focus-visible .hc-mark{box-shadow:0 0 0 2px var(--ink)}
+.hc li a:hover,.hc li a:focus-visible{text-decoration-thickness:2px}
+.hc .hc-also{max-width:none;margin:0;padding-top:6px;padding-inline-start:14px;border-inline-start:3px solid var(--ink)}
+.hc-also a{display:block;font-weight:650;padding-block:8px;min-height:44px;width:fit-content;text-wrap:balance}
+/* Phone. Keep a clear gap at both ends of each arrow. */
+.hc li:not(:last-child)::before,.hc li:not(:last-child)::after{content:"";position:absolute;pointer-events:none}
+.hc li::after{border:solid var(--ink);border-width:0 2px 2px 0;width:8px;height:8px}
+@media(max-width:779px){
+  .hc li::before{inset-inline-start:25px;border-inline-start:2px solid var(--ink);top:62px;bottom:-12px}
+  .hc li::after{inset-inline-start:21px;bottom:-12px;transform:rotate(45deg)}
+  .hc-mark svg{width:34px;height:34px}
+}
+/* Wide. The first row owns both turns, so translation can change either row's height. */
+@media(min-width:780px){
+  .hc{--size:64px;--reach:calc(50% + 42px)}
+  .hc ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--row) var(--gap);padding-inline:30px;margin-block:26px}
+  .hc li{padding:70px 0 0;text-align:center}
+  .hc li:nth-child(4){grid-area:2/3}
+  .hc li:nth-child(5){grid-area:2/2}
+  .hc li a{justify-content:center;margin:0 auto 3px;width:fit-content}
+  .hc-mark{top:0;inset-inline-start:calc(50% - 32px)}
+  .hc li::before{top:32px;inset-inline-start:var(--reach);width:calc(100% + var(--gap) - 84px);border-top:2px solid var(--ink)}
+  .hc li::after{top:28px;inset-inline-start:calc(150% + var(--gap) - 52px);transform:rotate(-45deg)}
+  .hc li:nth-child(n+4)::before,.hc li:nth-child(n+4)::after{inset-inline-start:calc(42px - 50% - var(--gap))}
+  .hc li:nth-child(n+4)::after{transform:rotate(135deg)}
+  .hc li:first-child a::before,.hc li:first-child a::after{content:"";position:absolute;pointer-events:none}
+  .hc li:nth-child(3)::before,.hc li:first-child a::before{
+    top:32px;bottom:calc(-34px - var(--row));width:calc(50% - 14px);border:2px solid var(--ink)
+  }
+  .hc li:nth-child(3)::before{border-inline-start:0;border-start-end-radius:38px;border-end-end-radius:38px}
+  .hc li:nth-child(3)::after{inset-inline-start:var(--reach);top:calc(100% + var(--row) + 28px);transform:rotate(135deg)}
+  .hc li:first-child a::before{inset-inline-end:var(--reach);border-inline-end:0;border-start-start-radius:38px;border-end-start-radius:38px}
+  .hc li:first-child a::after{inset-inline-end:var(--reach);top:28px;border:solid var(--ink);border-width:0 2px 2px 0;width:8px;height:8px;transform:rotate(-45deg)}
+  .hc:lang(fa) li::after,.hc:lang(fa) li:first-child a::after{scale:-1 1}
+}
