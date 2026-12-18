@@ -87,18 +87,18 @@ AUTHOR = next((pid for pid, a in PEOPLE.values() if a), "")
 
 # /en/people/<id>/ and /fa/people/<id>/ are a redirect page to the one profile in the Explorer (T4): only one page shows a person
 REDIRECT = """<!DOCTYPE html>
-<html lang="%(lang)s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="%(lang)s" dir="%(dir)s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>%(title)s</title>
 <link rel="canonical" href="%(to)s"><meta http-equiv="refresh" content="0; url=%(to)s">
 <script>location.replace(%(js)s + location.search)</script></head>
-<body><p><a href="%(to)s">%(title)s</a></p></body></html>
+<body><main><p><a href="%(to)s">%(title)s</a></p></main></body></html>
 """
 for lang, words in (("en", "Go to the profile"), ("fa", "\u0631\u0641\u062a\u0646 \u0628\u0647 \u0635\u0641\u062d\u0647\u0654 \u0646\u0645\u0627\u06cc\u0647")):
     for fid, (pid, _a) in PEOPLE.items():
         d = os.path.join(DIST, lang, "people", fid)
         if os.path.isdir(d):
             to = "/explore/#/people/" + pid
-            open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(REDIRECT % {"lang": lang, "title": words, "to": to, "js": json.dumps(to)})
+            open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(REDIRECT % {"lang": lang, "dir": "rtl" if lang == "fa" else "ltr", "title": words, "to": to, "js": json.dumps(to)})
 # the home pages carry one link to the author's profile (the template link @author)
 for lang in ("en", "fa"):
     hp = os.path.join(DIST, lang, "index.html")

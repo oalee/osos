@@ -7,8 +7,8 @@
 #osos-bar *{box-sizing:border-box}
 #osos-bar .ob-brand{font-weight:700;font-size:20px;text-decoration:none;color:var(--ob-text);letter-spacing:.02em;padding:4px 2px}
 #osos-bar .ob-search{flex:1 1 220px;position:relative;max-width:520px;min-width:0}
-#osos-bar input{width:100%;padding:8px 12px;border:1px solid var(--ob-line);border-radius:8px;background:var(--ob-panel);color:var(--ob-text);font:inherit;min-height:40px;margin:0}
-#osos-bar .ob-btn{border:1px solid var(--ob-line);background:var(--ob-panel);color:var(--ob-text);border-radius:8px;padding:8px 14px;min-height:40px;font:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;margin:0}
+#osos-bar input{width:100%;padding:8px 12px;border:1px solid var(--ob-line);border-radius:8px;background:var(--ob-panel);color:var(--ob-text);font:inherit;min-height:44px;margin:0}
+#osos-bar .ob-btn{border:1px solid var(--ob-line);background:var(--ob-panel);color:var(--ob-text);border-radius:8px;padding:8px 14px;min-height:44px;font:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;margin:0}
 #osos-bar .ob-btn:hover{background:var(--ob-accent-bg)}
 #osos-bar :focus-visible{outline:3px solid var(--ob-accent);outline-offset:2px}
 #osos-bar .ob-results{position:absolute;left:0;right:0;top:46px;margin:0;padding:4px;list-style:none;background:var(--ob-panel);border:1px solid var(--ob-line);border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.22);z-index:1001;max-height:70vh;overflow:auto;min-width:min(520px,calc(100vw - 24px))}
@@ -21,9 +21,9 @@
 #osos-bar mark{background:#ffe38a;color:#1d1f23;border-radius:2px;padding:0 1px}
 #osos-bar .ob-head{padding:6px 10px;font-size:13px;color:var(--ob-muted);border-top:1px solid var(--ob-line)}
 #osos-bar .ob-head:first-child{border-top:0}
-#osos-bar .ob-all{border:0;background:none;color:var(--ob-accent);text-decoration:underline;font:inherit;padding:4px 2px;min-height:32px;cursor:pointer}
+#osos-bar .ob-all{border:0;background:none;color:var(--ob-accent);text-decoration:underline;font:inherit;padding:4px 2px;min-height:44px;cursor:pointer}
 .osos-sub{display:flex;gap:4px 14px;flex-wrap:wrap;padding:6px 16px;border-bottom:1px solid var(--ob-line);background:var(--ob-bg);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.osos-sub a{color:var(--ob-accent);text-decoration:none;padding:6px 2px;min-height:32px}
+.osos-sub a{color:var(--ob-accent);text-decoration:none;padding:6px 2px;min-height:44px}
 .osos-sub a[aria-current]{font-weight:700;text-decoration:underline}
 .osos-note{margin:0;padding:6px 16px;font:14px/1.4 system-ui,sans-serif;color:var(--ob-muted);background:var(--ob-bg);border-bottom:1px solid var(--ob-line)}
 /* the old headers of the reader and of the history pages are replaced by the shared bar */
@@ -93,7 +93,7 @@ body:has(.ob-foot) footer.bar .sitenav{display:none}
 #osos-bar .ob-vers .ob-ic{display:none}
 #osos-bar .ob-versheet{position:absolute;top:100%;inset-inline-end:16px;width:min(26rem,calc(100vw - 24px));max-height:75vh;overflow:auto;background:var(--ob-panel);color:var(--ob-text);border:1px solid var(--ob-line);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.25);padding:12px 14px;z-index:1003;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 #osos-bar .ob-versheet[hidden]{display:none}
-#osos-bar .ob-vclose{float:inline-end;border:1px solid var(--ob-line);background:var(--ob-bg);color:var(--ob-text);border-radius:8px;min-height:36px;padding:0 10px;font:inherit;cursor:pointer}
+#osos-bar .ob-vclose{float:inline-end;border:1px solid var(--ob-line);background:var(--ob-bg);color:var(--ob-text);border-radius:8px;min-height:44px;padding:0 10px;font:inherit;cursor:pointer}
 #osos-bar .ob-vh{margin:0 0 6px;font-weight:700}
 #osos-bar .ob-vlist{list-style:none;margin:0;padding:0}
 #osos-bar .ob-vlist li>*{display:grid;grid-template-columns:1.2em 1fr;gap:0 6px;padding:8px 6px;border-radius:8px;color:var(--ob-text);text-decoration:none;min-height:44px;align-content:center}

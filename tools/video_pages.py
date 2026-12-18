@@ -573,9 +573,9 @@ class Site:
                 state = W("script_only") + " · " + state
             switch = (' · <a href="%s" lang="%s" hreflang="%s">%s</a>' %
                       (twin["url"], other, other, E(W("lang_" + other)))) if twin else ""
-            items += ('<li class="vp-item"><a class="vp-ithumb" href="%s" tabindex="-1" aria-hidden="true">%s</a><div><h2><a href="%s">%s</a></h2><p>%s</p>'
+            items += ('<li class="vp-item"><a class="vp-ithumb" href="%s" aria-label="%s">%s</a><div><h2><a href="%s">%s</a></h2><p>%s</p>'
                       '<p class="vp-note">%s · %s%s%s</p></div></li>'
-                      % (r["url"], poster, r["url"], E(r["title"]), E(r["explains"]), E(lv.get(r["level"], r["level"])), E(state),
+                      % (r["url"], E(r["title"]), poster, r["url"], E(r["title"]), E(r["explains"]), E(lv.get(r["level"], r["level"])), E(state),
                          (" · " + E(r["length"])) if r["length"] else "", switch))
         main = ('<main class="vp-main" id="main"><header class="vp-head"><h1>%s</h1>'
                 '<p class="vp-lead">%s</p><p class="vp-note">%s</p></header>'

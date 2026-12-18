@@ -154,7 +154,7 @@ REDIRECT = """<!DOCTYPE html>
 <link rel="canonical" href="%(to)s">
 <meta http-equiv="refresh" content="0; url=%(to)s">
 </head>
-<body><p><a href="%(to)s">%(to)s</a></p></body>
+<body><main><p><a href="%(to)s">%(to)s</a></p></main></body>
 </html>
 """
 

@@ -163,7 +163,7 @@ if (unknownTypes.size) console.log('unknown node types', [...unknownTypes]);
   const rows = Array.from({ length: 24 }, () => '<tr><td></td><td></td><td></td></tr>').join('');
   const toc = order.map((id) => `<li><a href="#ch${CH[id]}">${esc(TITLES[id] || id)}</a></li>`).join('');
   const page = `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The WLF paper, printable, with numbered paragraphs · OSOS</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="/en/_app/katex/katex.min.css"><link rel="stylesheet" href="/assets/osos-topbar.css">

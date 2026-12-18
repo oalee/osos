@@ -10,7 +10,7 @@
 .lad-btn:hover{filter:brightness(1.1)}.lad-next:hover{background:var(--accent-bg)}
 .lad-open{margin:0 0 10px!important}
 .lad-all{margin:0 0 8px;font-size:15px}.lad-all summary{cursor:pointer;color:var(--accent);min-height:44px;line-height:44px}
-.lad-all[open] summary{line-height:32px;min-height:32px}
+.lad-all[open] summary{line-height:32px;min-height:44px}
 @media (min-width:600px){.lad-btn,.lad-next{display:inline-block}}
 [data-theme=dark] .lad-player video:not([controls]){filter:brightness(.82)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lad-player video:not([controls]){filter:brightness(.82)}}

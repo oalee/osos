@@ -581,7 +581,9 @@ def related(lg, ctx):
                      '<details class="lg-more"><summary>%s</summary>%s%s</details><!--/learn-links-->'
                      % (e(w["steps"]), anchors, content))
         clean = re.sub(r"<!--learn-links-->.*?<!--/learn-links-->", "", before, flags=re.S)
-        after = re.sub(r"<main\b[^>]*>", lambda m: m.group() + block, clean, count=1)
+        # Keep the suggested order heading below the topic title.
+        anchor = r"</h1>" if sub in ctx["wiki"] and "</h1>" in clean else r"<main\b[^>]*>"
+        after = re.sub(anchor, lambda m: m.group() + block, clean, count=1)
         if before != after:
             with open(path, "w", encoding="utf-8") as f:
                 f.write(after)
