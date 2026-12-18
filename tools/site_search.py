@@ -8,7 +8,7 @@ from urllib.parse import quote
 from bs4 import BeautifulSoup
 
 BUDGET = 1024 * 1024  # uncompressed bytes per language
-PAGES = set("""about about-osos ask code-of-conduct contribute decisions faq finances goal
+PAGES = set("""about about-osos ask code-of-conduct contribute contribute/tasks decisions faq finances goal
 governance how-it-works idea-map projects provenance qa roadmap start-a-project
 translations tree vision what-is-science what-is-open-source what-is-open-science
 open-source-open-science osos-overview osos-method osos-explainer""".split())
@@ -70,7 +70,13 @@ def page(path, url, lang):
     if main.select_one('article#reading'):
         words = clean(main.select_one('article#reading').get_text(' ', strip=True))
     body = ' '.join(t for t in words.split() if not UNSAFE.search(t))
-    return dict(url=url, title=title, text=body[:1800], label=label)
+    row = dict(url=url, title=title, text=body[:1800], label=label)
+    if url == f'/{lang}/how-it-works/' and (parts := main.select_one('section#parts')):
+        words = clean(parts.get_text(' ', strip=True))
+        row['design'] = dict(url=url + '#parts', label=label,
+                             title='طراحی سامانه' if lang == 'fa' else 'System design',
+                             text=' '.join(t for t in words.split() if not UNSAFE.search(t))[:1800])
+    return row
 
 
 def feed(root, name, key):
@@ -103,7 +109,10 @@ def records(root, lang):
         if row:
             if url in aliases:
                 row['aliases'] = aliases[url]
+            design = row.pop("design", None)
             yield row
+            if design:
+                yield design
 
     # Explorer has one public English record per idea. Only use its public card.
     if not public_file(root, root / 'explore/index.html'):

@@ -1,0 +1,131 @@
+"""Public developer tasks. AI draft, not reviewed by a person."""
+from html import escape
+from pathlib import Path
+import re
+import sys
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+INFRA = 'docs/system/02-infrastructure.md'
+FORGE = '/git/osos/osos/src/branch/main/'
+
+# Match the subject, not a row number. Each suggestion is a local first test.
+# English | Persian | size | skills
+SUGGESTIONS = {
+    'Recovery': 'Test an alert when a backup is missing|هشدار نبود نسخهٔ پشتیبان را بیازمایید|S|Python',
+    'Hosting': 'Check exported history for accidental disclosure|سابقهٔ خروجی را برای افشای ناخواسته بررسی کنید|M|Git, Python',
+    'Accounts': 'Test that guests cannot see private previews|بررسی کنید که مهمان پیش‌نمایش خصوصی را نمی‌بیند|M|HTTP, Python',
+    'Editor': 'Check credit after a crash during a shared edit|ثبت سهم افراد را پس از توقف ویرایشگر بیازمایید|M|Git, Python',
+    'Records': 'Compare public records with approved fields|سابقهٔ عمومی را با فیلدهای تأییدشده بسنجید|M|JSON, Python',
+    'Build': 'Check that a PDF matches its release|نسخهٔ پی‌دی‌اف را با نسخهٔ منتشرشده بسنجید|M|PDF, Git',
+    'Search': 'Try the same search with both forms of Persian yeh|جست‌وجو را با ی فارسی و ي عربی بیازمایید|S|JavaScript, Unicode',
+    'Platform': 'Test a patch without access to private files|وصله را بدون دسترسی به پرونده‌های خصوصی بیازمایید|M|Linux, Git',
+    'Inventory': 'Simulate restoring a backup with a missing thread|بازیابی نسخه‌ای با یک گفت‌وگوی گمشده را شبیه‌سازی کنید|M|Python, SQLite',
+    'Audit': 'Test that preview writes stay in temporary storage|محدود بودن تغییرات پیش‌نمایش به فضای موقت را بیازمایید|S|Python, Linux',
+    'Parallel': 'Simulate a hosting outage and rollback|قطعی میزبان و بازگشت به نسخهٔ پیشین را شبیه‌سازی کنید|L|DNS, Linux',
+    'Migrate': 'Try redeeming one synthetic invitation twice at once|یک دعوت آزمایشی را هم‌زمان دو بار به کار ببرید|M|Python, SQLite',
+    'Pilot': 'Replay two competing edits on a sample paper|دو ویرایش هم‌زمان را روی مقالهٔ نمونه بازپخش کنید|L|Git, Python',
+    'Private': 'Test who can read a sample report|دسترسی به گزارش نمونه را بیازمایید|M|HTTP, Python',
+    'Isolated': 'Make the build reject a damaged PDF|رد شدن پی‌دی‌اف خراب را هنگام ساخت بیازمایید|M|Python, PDF',
+    'Search and platform': 'Trace a sample patch through independent review|مسیر وصلهٔ نمونه تا بازبینی مستقل را بررسی کنید|M|Git, Markdown',
+    'Only after': 'Rehearse closing a mock moderation queue|بستن صف آزمایشی بررسی پیام‌ها را تمرین کنید|M|Python, HTTP',
+    'Level-tab': 'Test how readers find lessons without level tabs|یافتن درس‌ها بدون زبانه‌های سطح را بیازمایید|S|HTML, UX',
+    'Explanations': 'Check narration against captions in one explainer|گفتار یک ویدیو را با زیرنویس آن بسنجید|S|WebVTT',
+    'The sidebar': 'Test whether readers can find a project from navigation|یافتن پروژه از منو را بیازمایید|S|HTML, UX',
+}
+UNSAFE = re.compile(r'[/\\@<>:`]|\b[A-Z][A-Z0-9]*(?:-[A-Z]+)*-\d+\b|\b(?:localhost|WLF)\b', re.I)
+
+
+def suggestion(subject, link):
+    for prefix in sorted(SUGGESTIONS, key=len, reverse=True):
+        if subject.startswith(prefix):
+            return (*SUGGESTIONS[prefix].split('|'), link)
+    if subject and not UNSAFE.search(subject):
+        return subject, subject, 'M', 'Python', link
+    raise ValueError('Add safe bilingual task wording for this source')
+
+
+def infrastructure(doc):
+    section = None
+    for line in doc.splitlines():
+        if line.startswith('## '):
+            section = line.split()[1]
+        if section not in ('3.', '4.') or not re.match(r'^\| *\d+ *\|', line):
+            continue
+        _, number, change, *rest = (part.strip() for part in line.split('|'))
+        # The migration preamble explicitly records steps 1 and 2 as implemented.
+        if section == '4.' and (int(number) <= 2 or re.search(r'\((done|implemented|complete)\)', change, re.I)):
+            continue
+        anchor = '3-gaps-in-order-of-impact' if section == '3.' else '4-migration-with-stop-tests'
+        yield section, suggestion(change, FORGE + INFRA + '#' + anchor)
+
+
+def problems(root):
+    records = yaml.safe_load((root / 'site/map/graph.yml').read_text())['records']
+    pages = [yaml.safe_load(p.read_text()) for p in sorted((root / 'site/problems').glob('*.yml'))]
+    for item in records + pages:
+        if item.get('status') != 'open' or item.get('private') or item.get('visibility', 'public') != 'public':
+            continue
+        if item.get('scope') == 'wlf-propaganda' or item.get('draft') or item.get('public') is False:
+            continue
+        if item.get('kind') == 'issue' and item.get('scope') == 'osos':
+            yield suggestion(item['title'], 'decisions/#project-osos')
+        elif item.get('kind', 'problem') == 'problem' and (
+                item.get('platform') is True or item.get('area') == 'platform' or 'platform' in (item.get('tags') or [])):
+            yield suggestion(item['title'], 'problems/')
+
+
+def findings(root):
+    # Only public, structured summaries. Never copy prose from coordination logs.
+    for path in sorted(root.glob('**/findings-*.md')):
+        if path.is_symlink() or '_build' in path.parts:
+            continue
+        for line in path.read_text().splitlines():
+            if not line.lower().startswith('- [open] '):
+                continue
+            en, fa, size, skills, link = (s.strip() for s in line[9:].split('|'))
+            if (not en or not fa or not skills or UNSAFE.search(en + ' ' + fa + ' ' + skills)
+                    or size not in ('S', 'M', 'L') or link not in ('how-it-works/#parts', 'contribute/', 'problems/')):
+                raise ValueError('Invalid public finding')
+            yield en, fa, size, skills, link
+
+
+def build(dist, root=ROOT):
+    rows = list(infrastructure((root / INFRA).read_text()))
+    groups = [
+        ('Infrastructure gaps', 'کاستی‌های زیرساخت', [t for k, t in rows if k == '3.']),
+        ('Unfinished steps', 'گام‌های ناتمام', [t for k, t in rows if k == '4.']),
+        ('Open platform problems', 'مشکلات باز سامانه', list(problems(root))),
+        ('Open findings', 'یافته‌های باز', list(findings(root / 'docs'))),
+    ]
+    for lang in ('en', 'fa'):
+        fa = lang == 'fa'
+        title = 'کارهایی که می‌توانید انجام دهید' if fa else 'Tasks to pick up'
+        intro = ('برای توسعهٔ سامانه از دادهٔ ساختگی و محیط محلی استفاده کنید. هنوز راه عمومی برای ارسال کد نداریم. اندازهٔ تقریبی کار از کوچک تا بزرگ است. سند فنی به انگلیسی است.'
+                 if fa else 'Use local fixtures to contribute code. Public submissions are still closed. Each link gives context for a first check. Sizes estimate that check, not the whole project.')
+        sizes = ('کوچک', 'متوسط', 'بزرگ') if fa else ('Small', 'Medium', 'Large')
+        back = 'راهنمای مشارکت' if fa else 'How to contribute'
+        label = 'پیش‌نویس هوش مصنوعی، بازبینی انسانی نشده' if fa else 'AI draft, not reviewed by a person.'
+        body = [f'<a href="/{lang}/contribute/">{back}</a><h1>{title}</h1><p>{intro}</p>']
+        for english, persian, tasks in groups:
+            if not tasks:
+                continue
+            body.append(f'<h2>{persian if fa else english}</h2><ul>')
+            for en, translated, size, skills, link in tasks:
+                url = link if link.startswith('/') else f'/{lang}/{link}'
+                body.append(f'<li><a href="{escape(url)}"><bdi>{escape(translated if fa else en)}</bdi></a>'
+                            f' · {sizes["SML".index(size)]} · <bdi>{escape(skills)}</bdi></li>')
+            body.append('</ul>')
+        out = dist / lang / 'contribute/tasks'
+        out.mkdir(parents=True, exist_ok=True)
+        (out / 'index.html').write_text(f"""<!doctype html>
+<html lang="{lang}" dir="{'rtl' if fa else 'ltr'}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} · OSOS</title>
+<link rel="stylesheet" href="/assets/vazirmatn.css">
+<style>body{{font:1.1rem/1.7 Vazirmatn,system-ui,sans-serif}}main{{max-width:45rem;margin:auto;padding:2rem 1rem}}li{{margin-block:1rem}}h1,h2{{line-height:1.3}}</style>
+</head><body><main>{''.join(body)}<p>{label}</p></main></body></html>""")
+
+
+if __name__ == '__main__':
+    build(Path(sys.argv[1]))
