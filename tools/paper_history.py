@@ -82,7 +82,7 @@ def metadata(author, day, message, names, proposals, secrets, ai_source):
     return dict(day=day, people=people, ai=ai, proposals=numbers, summary=title[:180])
 
 
-def history(root, source, draft=None):
+def history(root, source, draft=None, parse=snapshot):
     filename = source.relative_to(root).as_posix()
 
     def git(*args):
@@ -103,7 +103,7 @@ def history(root, source, draft=None):
     previous, paths, events, proposals = [], [], [], {}
     for sha, day, author, message in reversed(commits):
         raw = git('show', sha.strip() + ':' + filename)
-        current = snapshot(raw, draft, secrets)
+        current = parse(raw, draft, secrets)
         if [b[2] for b in current] == [b[2] for b in previous]:
             continue
         ai_source = re.search(r'^\s*made_by: *["\x27]?AI\b', raw.partition('\n---\n')[0], re.M)
@@ -129,7 +129,7 @@ def history(root, source, draft=None):
             events.append(dict(event, edits=changes))
         previous, paths = current, updated
     # Never attach a stale paragraph's credit to an uncommitted preview.
-    rendered = snapshot(source.read_text(), draft, secrets)
+    rendered = parse(source.read_text(), draft, secrets)
     if not events or [b[2] for b in rendered] != [b[2] for b in previous]:
         return
     by_line = {block[0]: path for block, path in zip(rendered, paths)}
@@ -167,8 +167,8 @@ def diff_html(edits, fa):
     return ''.join(result)
 
 
-def build(root, dist, source, paper, url):
-    data = history(root, source, papers.label_for(paper, False))
+def build(root, dist, source, paper, url, parse=snapshot):
+    data = history(root, source, papers.label_for(paper, False), parse)
     if not data:
         return ''
     for suffix in ('css', 'js'):
@@ -197,3 +197,57 @@ def build(root, dist, source, paper, url):
         papers.page(dist, route, title, STYLE + back + ' · ' + other +
                     f'<h1>{title}</h1><ol class="ph-list" reversed>{"".join(rows)}</ol>')
     return STYLE + f'<script defer src="/en/_app/paper-history.js" data-history="{escape(url)}history.json"></script>'
+
+
+def myst_snapshot(text, draft, secrets):
+    """The original design paper uses one paragraph or list item per line."""
+    blocks = []
+    offset = text.index('\n---\n') + 5 if text.startswith('---\n') else 0
+    for line, raw in enumerate(papers.strip_marks(text[offset:]).splitlines(), text.count('\n', 0, offset) + 1):
+        raw = raw.strip()
+        if not raw or raw.startswith((':::', ':alt:', '<!--', '---')):
+            continue
+        kind = 'h2' if raw.startswith('#') else 'table' if raw.startswith('|') else 'p'
+        raw = re.sub(r'^(?:[-*]|\d+\.|#+)\s+(?:\[[ x]\] )?', '', raw)
+        raw = re.sub(r'\[([^]]+)\]\([^)]+\)', r'\1', raw)
+        value = plain(papers.inline(raw))
+        blocks.append(((line, line), f'paragraph-{len(blocks)+1}' if kind == 'p' else None,
+                       [kind, public(value, secrets)]))
+    return blocks
+
+
+MYST_P = re.compile(r'<p(?: lang="en" dir="ltr")?>(.*?)</p>', re.S)
+
+
+def myst_keys(blocks, html):
+    def norm(text):
+        return re.sub(r'\W', '', text.casefold())
+    available = {}
+    for _, key, (_, value) in blocks:
+        if key:
+            available.setdefault(norm(value), []).append(key)
+    keys = []
+    for match in MYST_P.finditer(html):
+        options = available.get(norm(plain(match[1])))
+        keys.append(options.pop(0) if options else None)
+    return keys
+
+def annotate_myst(dist, url, source):
+    """Match English text first. Only pair the translated edition with identical structure."""
+    keys = None
+    for route in (url, url.replace('/en/', '/fa/')):
+        path = papers.path(dist, route)
+        before, sep, body = path.read_text().partition(papers.END)
+        main, end, rest = body.partition('</main>')
+        main = re.sub(r' data-history-key="paragraph-\d+"', '', main)
+        if keys is None:
+            keys = myst_keys(myst_snapshot(source.read_text(), None, []), main)
+        elif len(keys) != len(MYST_P.findall(main)):
+            continue
+        indices = iter(keys)
+
+        def mark(match):
+            key = next(indices)
+            return match[0].replace('<p', f'<p data-history-key="{key}"', 1) if key else match[0]
+
+        path.write_text(before + sep + MYST_P.sub(mark, main) + end + rest)

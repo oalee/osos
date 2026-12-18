@@ -199,7 +199,7 @@ def draft_in_status(p):
     return label_for(p, False).rstrip('.') == p['status'].rstrip('.')
 
 
-def hub(dist, slug, p, lang, videos, allowed, article=""):
+def hub(dist, slug, p, lang, videos, allowed, article="", changes=False):
     fa = lang == 'fa'
 
     def tr(en, persian):
@@ -218,6 +218,10 @@ def hub(dist, slug, p, lang, videos, allowed, article=""):
     read_url = '#paper-summary' if fa and 'source' in p else '#reading'
     read_label = tr('Read', 'خلاصهٔ فارسی' if 'source' in p else 'خواندن متن فارسی')
     text_label = tr('Academic text', 'متن مقاله (به انگلیسی)')
+    accepted = ''
+    if changes:
+        route = p['url'].replace('/en/', f'/{lang}/') + 'changes/'
+        accepted = ' · ' + link(route, tr('Accepted changes', 'تغییرهای پذیرفته‌شده'))
     sections = [('errors', 'Errors', 'خطاها'), ('questions', 'Questions', 'پرسش‌ها'),
                 ('changes', 'Changes', 'تغییرها'), ('results', 'Results', 'نتیجه‌ها'),
                 ('discussion', 'Discussion', 'گفت‌وگو')]
@@ -303,7 +307,7 @@ def hub(dist, slug, p, lang, videos, allowed, article=""):
 </nav>
 <div id="paper-versions">
 <span data-pdf="{pdf}">{pdf}{tr(': coming later','، در دست تهیه')}</span></div>
-<a hreflang="{other}" lang="{other}" href="{esc(twin)}">{tr('فارسی','English')}</a> · {link(text_url, text_label)}{draft}
+<a hreflang="{other}" lang="{other}" href="{esc(twin)}">{tr('فارسی','English')}</a> · {link(text_url, text_label)}{accepted}{draft}
 <!-- citation -->
 {follow}
 <p class="rp-links" id="paper-summary"><strong>{tr('In short','خلاصه')}</strong><br>{esc(p[tr('summary','summary_fa')])}</p>
@@ -385,11 +389,23 @@ def build(dist):
         intro = nav(study, project, 'Study')
         prefix = tabs(None)
         fa_prefix = link('/fa/papers/', 'مقاله‌ها')
-        article = ''
+        article = history_assets = fa_reading = ''
         if 'source' in p:
             article = manuscript(strip_marks(source.read_text()), displayed_draft=label_for(p, False))
-        en_hub = hub(dist, slug, p, 'en', videos, allowed, article)
-        fa_hub = hub(dist, slug, p, 'fa', videos, allowed)
+            if source.suffix.lower() in ('.md', '.markdown'):
+                import paper_history
+                history_assets = paper_history.build(ROOT, dist, source, p, url)
+                if history_assets:
+                    fa_reading = ('<details class="rp-more"><summary>متن انگلیسی با تاریخچهٔ هر بند</summary>'
+                                  f'<article class="ph-reading" lang="en" dir="ltr">{article}</article></details>')
+        elif slug != 'wlf-propaganda' and p.get('history'):
+            # Existing MyST pages keep their own reader and translation.
+            source = ROOT/'site/projects'/slug/(url.strip('/').split('/')[-1]+'.md')
+            if source.is_file():
+                import paper_history
+                history_assets = paper_history.build(ROOT, dist, source, p, url, paper_history.myst_snapshot)
+        en_hub = hub(dist, slug, p, 'en', videos, allowed, article, bool(history_assets))
+        fa_hub = hub(dist, slug, p, 'fa', videos, allowed, changes=bool(history_assets))
         cards.append(f'<section class="rp-row">{info}' + ('' if draft_in_status(p) else f'<p class="rp-meta">{esc(label_for(p, False))}</p>') +
                      f'<h2>{link(url,title)}</h2><p>{esc(p["summary"])}</p>'
                      f'<p>{link(project,"Project")} · {link(url+"#research-questions","Related questions")}</p>'
@@ -407,10 +423,10 @@ def build(dist):
                     raise ValueError(f'Missing section for {item["slug"]}')
             assets = (link(url+p['source'], 'Manuscript')+' · '+link(p['git'],'Source files')+
                       ' · '+link('#revisions','Revisions'))
-            page(dist, url, title, prefix+f'<article>{info}<h1>{esc(title)}</h1>'+
+            page(dist, url, title, prefix+history_assets+f'<article>{info}<h1>{esc(title)}</h1>'+
                  en_hub+related_html+f'<div id="reading"><p class="rp-actions">{assets}</p>{article}</div></article>'
                  f'<section id="revisions"><h2>Revision history</h2>{revision_list(source)}</section>')
-            page(dist, fa_url, fa_title, fa_prefix+f'<h1>{esc(fa_title)}</h1>'+fa_hub+fa_related)
+            page(dist, fa_url, fa_title, fa_prefix+f'<h1>{esc(fa_title)}</h1>'+fa_hub+fa_related+history_assets+fa_reading)
             for name in (p['source'], p['code']):
                 (path(dist, url).parent/name).write_text(strip_marks((directory/name).read_text()), encoding='utf-8') if name.endswith('.md') else shutil.copyfile(directory/name, path(dist, url).parent/name)
             intro += f'<div class="rp-links"><strong>{link(url,"Read the academic paper")}</strong> · {link(p["git"],"Git source")} · {link(url+"#revisions","Revisions")}<p>{esc(p["summary"])}</p></div>'
@@ -424,8 +440,10 @@ def build(dist):
             if path(dist,flat).exists():
                 path(dist,flat).write_text(f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url={esc(url)}"><title>{esc(title)}</title>'+link(url,title))
         else:
-            insert(path(dist,url), prefix+en_hub+related_html)
-            insert(path(dist,fa_url), fa_prefix+fa_hub+fa_related)
+            insert(path(dist,url), prefix+history_assets+en_hub+related_html)
+            insert(path(dist,fa_url), fa_prefix+history_assets+fa_hub+fa_related)
+            if history_assets:
+                paper_history.annotate_myst(dist, url, source)
         insert(path(dist, project), intro)
         doors['search'].append(dict(k='paper', t=title, x=p['summary'], u=url, p=slug, d='read'))
 

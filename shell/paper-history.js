@@ -51,8 +51,9 @@
   }
 
   let pending
-  for (const [index, paragraph] of document.querySelectorAll('#reading p[id], .ph-reading p[id]').entries()) {
+  for (const [index, paragraph] of document.querySelectorAll('#reading p[id], .ph-reading p[id], p[data-history-key]').entries()) {
     const button = element('button', history)
+    button.lang = document.documentElement.lang
     button.className = 'ph-open'
     const label = history + tr(' of paragraph ', ' بند ') + (index + 1)
     button.setAttribute('aria-label', label)
@@ -69,7 +70,7 @@
           return response.json()
         })
         const data = await pending
-        const rows = data.paragraphs[paragraph.id]
+        const rows = data.paragraphs[paragraph.dataset.historyKey || paragraph.id]
         if (!rows?.length) throw Error()
         body.replaceChildren(...rows.map(([i, j]) => revision(data.events[i], i, j)))
       } catch {
