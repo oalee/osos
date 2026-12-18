@@ -1,3 +1,5 @@
+import { renderProseDiff } from './prose-diff.mjs';
+import './prose-diff.css';
 import writerWords from '../writer.yml';
 import { matchParagraph } from './anchor.mjs';
 import './style.css';
@@ -1781,11 +1783,13 @@ async function proposalPage(id) {
   page.append(el('a', { href: '/en/papers/' + encodeURIComponent(grant.slug) + '/' }, writer.back),
     el('h2', { dir: 'auto' }, request.summary));
   for (const row of request.paragraphs) {
+    const comparison = el('div', { class: 'proposal-diff' });
+    comparison.innerHTML = renderProseDiff(row.before, row.after);
     const version = (label, text) => el('div', {}, el('strong', {}, label), el('p', { dir: 'auto' }, text || writer.empty));
     page.append(el('section', { 'data-state': row.state },
       el('h3', {}, writer.paragraph + ' ' + row.n + ' · ' + writer[row.state]),
       row.reason ? el('p', { dir: 'auto' }, row.reason) : null,
-      el('div', { class: 'versions' }, version(writer.original, row.before), version(writer.suggested, row.after))));
+      comparison, el('div', { class: 'versions' }, version(writer.original, row.before), version(writer.suggested, row.after))));
   }
 }
 
