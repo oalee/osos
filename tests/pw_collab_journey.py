@@ -333,6 +333,7 @@ def drive(pw, f, origin):
     expect(rev.locator("#reading")).to_contain_text("Firstly")
     shot(rev, "07-render")
     owner.reload()
+    expect(owner.locator("#rich .ProseMirror")).to_contain_text("Firstly")   # History does nothing until a file is open
     owner.click("#btn-history")
     owner.click("#btn-who")
     expect(owner.locator(".whodoc")).to_contain_text("Dana Reviewer")
