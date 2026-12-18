@@ -1,0 +1,263 @@
+"""Private For you. Waiting rows are projections, never stored notifications."""
+from contextlib import closing
+from datetime import datetime
+import hashlib
+import json
+from pathlib import Path
+import sqlite3
+
+import auth
+import features
+import proposals
+import review
+from say import join_requests
+
+
+def available(store, user):
+    if (not features.enabled(store.cfg, "inbox") or not user or user.get("guest")
+            or user.get("sandbox") or user.get("local") or user.get("revoked")):
+        return False
+    person = features.identity(user)
+    return bool(person.id and person.id != "local" and not person.ai and any(
+        person.role(label) == "author" or
+        (person.role(label) == "reviewer" and features.enabled(store.cfg, "inbox_invited"))
+        for label in person.roles))
+
+
+def allowed(store, user):
+    """Use only canonical paper documents, never a copy, alias or blind root."""
+    person = features.identity(user)
+    for label, paper in store.review_papers.items():
+        doc = paper["doc"]
+        role = person.role(label)
+        if role not in ("author", "reviewer") or label in store.private | store.blind:
+            continue
+        if role != "author" and not features.enabled(store.cfg, "inbox_invited"):
+            continue
+        scoped = dict(user, role=role)
+        if not store.can_open(scoped, label) or store.hidden_for(scoped, label, doc):
+            continue
+        if proposals.forbidden(label, store.projects.get(label), paper["slug"], store.roots[label] / doc):
+            continue
+        yield label + "/" + doc, role
+
+
+def stamp(value):
+    return int(datetime.fromisoformat(value).timestamp())
+
+
+def paragraphs(store, fid):
+    folder = store.threads.base / fid / "paragraphs"
+    if not folder.resolve().is_relative_to(store.threads.base.resolve()):
+        raise PermissionError
+    for path in folder.glob("*.json"):
+        yield paragraph(json.loads(path.read_text()))
+
+
+def paragraph(t):
+    return dict(id=t["id"], kind="paragraph", uid=t.get("uid"), author=t["author"],
+                test_account=t.get("test_account"), created=t["time"], status=t["state"],
+                messages=[dict(uid=m.get("uid"), who=m["author"], t=m["time"],
+                               test_account=m.get("test_account")) for m in t["replies"]],
+                closed_by=t.get("decision", {}).get("author"), closed=t.get("decision", {}).get("time"))
+
+
+def events(fid, t):
+    """Only addressing and decision metadata. Neither marks nor reply/copy text."""
+    owner = t.get("uid")
+    if t["status"] == "withdrawn":
+        return
+    base = dict(fid=fid, tid=t["id"], kind=t["kind"], change=t.get("change"), para=t.get("para"))
+    if owner and t["status"] in ("accepted", "rejected", "resolved"):
+        yield owner, dict(base, state=t["status"], actor=t.get("closed_by"), at=stamp(t["closed"]),
+                          reason=t.get("reason", ""))
+    participants = {owner} if owner else set()
+    for i, msg in enumerate(t.get("messages") or []):
+        writer = msg.get("uid")
+        if writer:
+            for uid in participants - {writer}:
+                yield uid, dict(base, state="reply", actor=msg["who"], at=stamp(msg["t"]), position=i)
+            participants.add(writer)
+
+
+def event_key(uid, data):
+    return hashlib.sha256(json.dumps([uid, data], sort_keys=True).encode()).hexdigest()
+
+
+def database(store):
+    path = store.review_dir / "outcomes.sqlite"
+    if path.is_symlink():
+        raise PermissionError
+    return sqlite3.connect(path)
+
+
+def record(store, fid, threads):
+    """Called after successful writes. A later projection can replay missed inserts."""
+    if not features.enabled(store.cfg, "inbox"):
+        return
+    label, _, doc = fid.partition("/")
+    paper = store.review_papers.get(label)
+    if not paper or doc != paper["doc"] or proposals.forbidden(
+            fid, store.projects.get(label), paper["slug"], store.roots[label] / doc):
+        return
+    try:
+        rows = [e for thread in threads for e in events(fid, thread)]
+        persist(store, rows)
+    except (OSError, sqlite3.Error, KeyError, ValueError, TypeError):
+        # The source write already succeeded. Do not retry the user's operation.
+        # The next inbox read replays the source or reports Outcomes unavailable.
+        pass
+
+
+def persist(store, rows):
+    if not rows:
+        return
+    with closing(database(store)) as db, db:
+        db.execute("""CREATE TABLE IF NOT EXISTS outcomes(
+            recipient TEXT, event TEXT, details TEXT NOT NULL, opened INTEGER DEFAULT 0,
+            PRIMARY KEY(recipient,event))""")
+        db.executemany("INSERT OR IGNORE INTO outcomes(recipient,event,details) VALUES(?,?,?)",
+                       [(uid, event_key(uid, data), json.dumps(data)) for uid, data in rows])
+
+
+def outcomes(store, uid, current, opening):
+    # Intersect with eligible, still-current events to exclude undone decisions,
+    # deleted replies, disabled sources and papers whose grant was revoked.
+    if not current:
+        return []
+    # A GET never writes. Older decisions and replies can be projected from
+    # their durable source and inserted idempotently at first explicit open.
+    if opening in current:
+        persist(store, [(uid, current[opening])])
+    rows = {key: dict(data, event=key, read=False) for key, data in current.items()}
+    path = store.review_dir / "outcomes.sqlite"
+    if path.exists():
+        with closing(database(store)) as db, db:
+            if opening in current:
+                db.execute("UPDATE outcomes SET opened=1 WHERE recipient=? AND event=?", (uid, opening))
+            for key, details, opened in db.execute(
+                    "SELECT event, details, opened FROM outcomes WHERE recipient=?", (uid,)):
+                if key in current:
+                    rows[key] = dict(json.loads(details), event=key, read=bool(opened))
+    return list(rows.values())
+
+
+def project(store, user, opening=None, *, count_only=False):
+    """Recheck grants on every list and open. No source-specific unauthorized totals."""
+    uid = user["id"]
+    waiting, yours, current, errors = {}, [], {}, set()
+    documents = dict(allowed(store, user))
+    progress = {}
+    tests = set()
+    if documents:
+        try:
+            tests = {key for key, u in auth.load()["users"].items() if features.identity(u).test}
+        except (OSError, KeyError, ValueError, sqlite3.Error):
+            errors.add("people")
+
+    def add(fid, t, threads):
+        kind, tid = t["kind"], t["id"]
+        owner = t.get("uid")
+        if kind == "change" and owner == uid:
+            states = [threads[key]["status"] for key in t["suggestions"] if key in threads
+                      and threads[key]["status"] != "withdrawn"]
+            accepted = states.count("accepted")
+            if 0 < accepted < len(states):
+                progress[fid, tid] = f"{accepted}/{len(states)}"
+        latest = None
+        if not count_only:
+            for recipient, details in events(fid, t):
+                if recipient == uid:
+                    latest = event_key(uid, details)
+                    current[latest] = details
+        if t["status"] != "open" or t.get("change"):
+            return
+        row = dict(kind=kind, fid=fid, tid=tid, at=stamp(t["created"]), actor=t.get("author"),
+                   test=bool(t.get("test_account") or owner in tests))
+        if kind == "change":
+            row.update(summary=t["summary"], count=sum(
+                threads.get(sid, {}).get("status") == "open" for sid in set(t["suggestions"])))
+        messages = t.get("messages") or []
+        last = messages[-1] if messages else {}
+        reply = (last.get("uid") and last["uid"] != uid and
+                 (owner == uid or any(m.get("uid") == uid for m in messages[:-1])))
+        if reply:
+            row.update(actor=last["who"], at=stamp(last["t"]),
+                       test=bool(row["test"] or last.get("test_account") or last["uid"] in tests))
+        if owner == uid and kind in ("change", "suggestion"):
+            yours.append(dict(row, state="sent"))
+        if documents[fid] == "author" and owner != uid:
+            if kind in ("comment", "paragraph", "discussion") and last.get("uid") == uid:
+                return
+        elif reply:
+            row.update(state="reply", event=latest)
+        else:
+            return
+        waiting[fid, tid] = row
+
+    for fid in documents:
+        try:
+            with store.lock, review._LOCK:
+                store.resolve(fid, dict(user, role=documents[fid]))
+                threads = store.threads.load(fid)
+                for t in threads.values():
+                    add(fid, t, threads)
+        except Exception:
+            errors.add("reviews")
+            continue
+        if store.paragraph_comments:
+            try:
+                with review._LOCK:
+                    for t in paragraphs(store, fid):
+                        add(fid, t, {})
+            except Exception:
+                errors.add("paragraphs")
+
+    if documents and not count_only:
+        try:
+            # Strict read: proposals.load treats damaged registries as empty.
+            registry = proposals._file(store.review_dir)
+            copies = json.loads(registry.read_text()) if registry.exists() else {}
+            for label, c in copies.items():
+                if c["uid"] != uid or c.get("kind") != "paper":
+                    continue
+                fid = c["root"] + "/" + c["doc"]
+                if fid in documents and not c.get("change") and Path(c["dir"]).is_dir():
+                    yours.append(dict(fid=fid, kind="change", state="draft", at=stamp(c["created"]),
+                                      copy=label + "/" + c["doc"]))
+        except Exception:
+            errors.add("copies")
+
+    if store.report_author(user) and any(f.startswith(store.report_label + "/") and role == "author"
+                                         for f, role in documents.items()):
+        try:
+            for receipt, created, test in store.reports.pending_metadata():
+                waiting["report", receipt] = dict(kind="report", receipt=receipt, at=created,
+                                                  paper=store.report_label, test=test)
+        except Exception:
+            errors.add("reports")
+    if join_requests.enabled() and can_join(user):
+        try:
+            for receipt, created in join_requests.pending_metadata():
+                waiting["join", receipt] = dict(kind="join", at=created, receipt=receipt)
+        except Exception:
+            errors.add("join")
+
+    if count_only:
+        return dict(waiting=waiting, errors=errors)
+    try:
+        yours.extend(outcomes(store, uid, current, opening))
+    except (OSError, sqlite3.Error, ValueError):
+        errors.add("outcomes")
+    for row in [*yours, *waiting.values()]:
+        if "fid" in row:
+            row["paper"] = row["fid"].partition("/")[0]
+            if (row["fid"], row.get("change")) in progress:
+                row["partial"] = progress[row["fid"], row["change"]]
+    return dict(waiting=sorted(waiting.values(), key=lambda r: r["at"]),
+                yours=sorted(yours, key=lambda r: -r["at"]), errors=sorted(errors))
+
+
+def can_join(user):
+    return bool(user and auth.is_real_author(user) and not features.identity(user).ai
+                and ("roles" not in user or features.identity(user).role("*") == "author"))

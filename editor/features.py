@@ -1,0 +1,54 @@
+"""Private editor rollout and the invite/account boundary."""
+from dataclasses import dataclass
+
+import auth
+
+NAMES = ("co_writers", "inbox", "inbox_invited", "paragraph_comments", "mentions",
+         "issue_lists", "review_requests", "reader_reports", "public_discussion",
+         "public_live", "own_paper_from_this", "outside_delivery")
+
+
+def enabled(config, name):
+    if name == "join":
+        from say import join_requests
+        return join_requests.enabled()
+    if name == "proposals.wlf_text":
+        return False  # isolated manuscript policy is never a collaboration grant
+    block = config.get("features", {})
+    if "features" not in config and name in ("reader_reports", "paragraph_comments"):
+        block = config  # pre-block scratch configurations
+    return name in NAMES and isinstance(block, dict) and block.get(name) is True
+
+
+def switches(config):
+    return {name: enabled(config, name) for name in (*NAMES, "join", "proposals.wlf_text")}
+
+
+@dataclass(frozen=True)
+class Identity:
+    id: str
+    display_name: str
+    roles: dict
+    test: bool
+    ai: bool
+
+    def role(self, label):
+        role = self.roles.get(label, self.roles.get("*"))
+        return "author" if role == "maintainer" else role
+
+
+def identity(user):
+    user = user or {}
+    roles = user.get("roles")
+    if roles is None:
+        roles = dict.fromkeys(user.get("roots", []), user.get("role"))
+    flags = user.get("flags") or {}
+    test = flags.get("test") or user.get("test") or user.get("test_account")
+    if hasattr(auth, "test_account"):
+        test = test or auth.test_account(user)
+    elif (user.get("role") == "reviewer" and user.get("roots") == ["Open science paper"]
+          and not user.get("guest") and not user.get("bundle")):
+        test = test or user.get("name") in {"Linden Dunmore", "Mira Halloway"}
+    ai = flags.get("ai") or user.get("ai") or user.get("role") in ("ai", "agent")
+    return Identity(user.get("id"), user.get("display_name") or user.get("name"),
+                    roles, bool(test), bool(ai))

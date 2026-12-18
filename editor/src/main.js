@@ -3,6 +3,8 @@ import './prose-diff.css';
 import writerWords from '../writer.yml';
 import { matchParagraph } from './anchor.mjs';
 import './style.css';
+import './inbox.css';
+import { forYou } from './inbox.mjs';
 import { commentPaper, openComments } from './comments.js';
 import { createRich, collectItems, resolveSuggestion, removeComment, removeThread, ensureSuggestionIds, findQuote, commentTarget, markComment, textAround } from './rich.js';
 import { createSource, renderPreview } from './source.js';
@@ -792,7 +794,7 @@ function renderRevbar() {
   if (PHONE() && !left.childNodes.length && !(!S.reviewer && sugg > 0) && !(resolved.length || S.panel)) bar.className = '';   // nothing to show: the Resolved list is under More
   S.resolvedLabel = `Decided (${resolved.length})`;
   renderPanel();
-  document.title = (S.highlight.length || (sn && sn.ids && !S.sinceDismissed) ? `(${(sn && sn.ids ? sn.ids.length : 0)}) ` : '') + (S.titleBase || 'OSOS Writing');
+  document.title = (S.waiting || '') + (S.highlight.length || (sn && sn.ids && !S.sinceDismissed) ? `(${(sn && sn.ids ? sn.ids.length : 0)}) ` : '') + (S.titleBase || 'OSOS Writing');
 }
 function showSince() {
   const ids = [...new Set([...(S.since && S.since.mine_ids || []), ...((S.since && S.since.ids) || [])])];
@@ -1296,7 +1298,7 @@ function renderBar() {
   const pick = $('#root-pick'); pick.hidden = (S.roots || []).length < 2;
   if (!pick.hidden) pick.replaceChildren(...S.roots.map((r) => el('option', { value: r, selected: r === S.root }, projectOf(r).title)));
   S.titleBase = p.title + ' · OSOS Writing';
-  document.title = S.titleBase;
+  document.title = (S.waiting || '') + S.titleBase;
 }
 function setRoot(root) { S.root = root; renderBar(); renderFiles(); }
 $('#root-pick').addEventListener('change', (e) => { setRoot(e.target.value); const f = S.files.find((x) => x.root === S.root); if (f && !S.me.start) { /* stay on the open file; the list shows the other project */ } });
@@ -1559,7 +1561,7 @@ $('#btn-history').addEventListener('click', openHistory);
 
 
 // ---- phone: the "More" sheet, the one-line tip, the file name that opens Files ---------------------------------------
-async function joinInbox() {
+async function joinInbox(selected) {
   const path = 'api/join/inbox';
   try {
     const requests = await api(path);
@@ -1568,6 +1570,7 @@ async function joinInbox() {
       el('h3', {}, 'Join requests (' + requests.length + ')'),
       el('p', {}, 'Decisions stay private. No message or invitation is sent. No access is granted.'));
     for (const r of requests) {
+      if (typeof selected === 'string' && selected !== r.receipt) continue;
       const card = el('section', { class: 'reader-card' },
         el('strong', { dir: 'auto' }, r.pen), el('p', {}, r.track + ' · ' + fmtDate(r.created * 1000)),
         el('p', { dir: 'auto' }, r.area), el('p', { dir: 'auto' }, r.text),
@@ -1594,7 +1597,7 @@ async function joinInbox() {
   } catch (e) { toast(e.message, 'err'); }
 }
 
-async function readerInbox() {
+async function readerInbox(selected) {
   const path = 'api/reader-reports/inbox';
   try {
     const reports = await api(path);
@@ -1602,6 +1605,7 @@ async function readerInbox() {
       el('button', { class: 'btn', onclick: closeModal }, 'Close'),
       el('h3', {}, 'Open science paper · Reader reports (' + reports.length + ')'));
     for (const [receipt, r] of reports) {
+      if (typeof selected === 'string' && selected !== receipt) continue;
       const field = el('textarea', { maxlength: 1000, rows: 4, dir: 'auto', 'aria-label': 'Summary or reason' });
       const decide = async action => {
         const text = action === 'spam' ? '' : field.value.trim();
@@ -1906,6 +1910,24 @@ async function fromReading(params) {
   setTimeout(() => { try { rich.editor.view.dispatch(rich.editor.view.state.tr.setMeta('readingTarget', null).setMeta('addToHistory', false)); } catch { /* editor closed */ } }, 6000);
 }
 
+async function fromInbox(row) {
+  if (row.kind === 'join') return joinInbox(row.receipt);
+  if (row.kind === 'report') return readerInbox(row.receipt);
+  if (row.copy) return openFile(row.copy);
+  if (row.kind === 'paragraph') return openComments(row.fid, S.me.role === 'author', api, el, row.tid);
+  if (await openFile(row.fid) === false || S.id !== row.fid) return;
+  if (row.kind === 'change' || row.change) {
+    openChanges();
+    const card = [...document.querySelectorAll('#changes-box [data-change]')]
+      .find(c => c.dataset.change === (row.change || row.tid));
+    if (card) { card.tabIndex = -1; card.focus(); card.scrollIntoView({ block: 'start' }); }
+  } else if (row.kind === 'discussion') {
+    $('#btn-discuss').click();
+    S.discussSec = S.threads[row.tid]?.section || '';
+    paintDiscussion();
+  } else focusThread(row.tid);
+}
+
 async function start() {
   try { S.me = await api('api/me'); } catch (e) { document.body.textContent = 'This is the private writing space. You need an invite link.'; return; }
   const proposal = new URLSearchParams(location.search).get('proposal');
@@ -1929,6 +1951,20 @@ async function start() {
   await loadFiles();
   if (S.reviewer && S.files.length <= 1) document.body.classList.add('nofiles');
   loadParas();
+  if (S.me.inbox_available) {
+    const params = new URLSearchParams(location.search);
+    const inbox = forYou({ api, el, navigate: fromInbox, name: S.me.name,
+      fa: (params.get('lang') || navigator.language).startsWith('fa'),
+      count: n => {
+        S.waiting = n ? '(' + n + ') ' : '';
+        document.title = S.waiting + (S.titleBase || 'OSOS Writing');
+      } });
+    $('#btn-name').before(inbox.trigger);
+    if (await inbox.load(params.has('inbox'), !location.hash)) {
+      document.body.classList.remove('nofiles');
+      return;
+    }
+  }
   if (location.hash.startsWith('#suggest=')) return fromReading(new URLSearchParams(location.hash.slice(1)));
   const h = decodeURIComponent(location.hash.slice(1).split('&')[0]);   // the file id; &p= and &q= follow it
   const paper = isPaper() && S.me.proposals.of + '/' + S.me.proposals.doc;

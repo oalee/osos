@@ -68,6 +68,8 @@ class Queue:
             raise ValueError('Check the paragraph and report')
         body = dict(slug=slug, lang=lang, version=version, anchor=anchor, quote=quote,
                     before=before, after=after, problem=problem, evidence=evidence, pen=pen.strip())
+        if test_account:
+            body["test_account"] = True
         self.validate(body)
         if test_account:
             body["test_account"] = True
@@ -92,6 +94,13 @@ class Queue:
             except sqlite3.IntegrityError:
                 raise ValueError('This paragraph already has an open report') from None
         return receipt
+
+    def pending_metadata(self):
+        self.check()
+        with closing(sqlite3.connect(self.path.as_uri() + "?mode=ro", uri=True)) as db:
+            return [(receipt, created, bool(test)) for receipt, created, test in db.execute(
+                """SELECT id, created, json_extract(body, '$.test_account')
+                   FROM reports WHERE state='waiting'""")]
 
     def waiting(self):
         self.check()

@@ -9,6 +9,7 @@ import secrets
 import auth
 import proposals
 import review
+import features
 
 
 def paragraphs(markdown):
@@ -112,6 +113,8 @@ def change(store, user, fid, folder, rows, threads, data, error):
     stamp = dict(author=pen, time=review.now())
     if auth.test_account(user):
         stamp["test_account"] = True
+    if features.enabled(store.cfg, "inbox"):
+        stamp["uid"] = user["id"]
     if action in ("create", "reply"):
         body = data.get("text")
         if not isinstance(body, str) or not 1 <= len(body.strip()) <= 4000 or store.privacy_warn(body):
@@ -137,18 +140,21 @@ def change(store, user, fid, folder, rows, threads, data, error):
         if action == "reply" and thread["state"] == "open":
             thread["replies"].append(stamp)
         elif action in ("resolve", "reopen"):
-            if user["role"] != "author":
+            if features.identity(user).role(fid.partition("/")[0]) != "author":
                 raise error(403, "Only the author can change the review state")
             thread.update(state="resolved" if action == "resolve" else "open", decision=stamp)
         else:
             raise error(409, "Check the thread and try again.")
     save(store.threads.base, folder / (thread["id"] + ".json"), thread, pen)
+    if features.enabled(store.cfg, "inbox"):
+        import inbox
+        inbox.record(store, fid, [inbox.paragraph(thread)])
 
 
 def request(store, user, data, write, error):
     if not store.paragraph_comments or not store.proposals:
         raise error(404, "Paragraph comments are off")
-    if not invited(user):
+    if not invited(user) or features.identity(user).ai:
         raise error(403, "Invitation required")
     if not isinstance(data, dict):
         raise error(400, "Expected a comment")
@@ -174,6 +180,8 @@ def request(store, user, data, write, error):
         if write:
             change(store, user, fid, folder, rows, threads, data, error)
     for thread in threads:
+        for post in (thread, *thread["replies"], thread.get("decision", {})):
+            post.pop("uid", None)
         thread["anchor"], thread["match"] = locate(thread, rows)
     if counts:
         return {"counts": Counter(t["anchor"] for t in threads if t["anchor"] and t["state"] == "open")}

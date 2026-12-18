@@ -179,6 +179,11 @@
       }
       var link = function (text, href, cls) { var x = document.createElement('a'); x.className = 'pb-btn ' + cls; x.href = href; x.textContent = text; box.appendChild(x); };
       link(W.edit, a.propose_url.replace(/&go=[a-z]+/, '') + (me.role === 'author' ? '' : '&go=edit'), 'pb-edit');
+      if (me.inbox_available) {
+        get('/edit/api/inbox?count=1', true).catch(() => ({})).then(({ waiting }) => {
+          link('For you' + (waiting ? ' (' + waiting + ')' : ''), '/edit/inbox/', 'pb-inbox');
+        });
+      }
       var count = me.pending_reviews?.[slug];
       if (count > 0) link(fa ? count + ' مورد در انتظار بررسی' : 'Pending reviews (' + count + ')', a.propose_url.replace(/&go=[a-z]+/, ''), 'pb-reviews');
       if (me.role !== 'author') link(W.propose, a.propose_url, 'pb-propose');

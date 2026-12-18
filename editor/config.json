@@ -1,5 +1,18 @@
 {
-  "reader_reports": false,
+  "features": {
+    "co_writers": false,
+    "inbox": false,
+    "inbox_invited": false,
+    "paragraph_comments": false,
+    "mentions": false,
+    "issue_lists": false,
+    "review_requests": false,
+    "reader_reports": false,
+    "public_discussion": false,
+    "public_live": false,
+    "own_paper_from_this": false,
+    "outside_delivery": false
+  },
   "port": 8130,
   "roots": [
     {
@@ -45,6 +58,7 @@
     "WLF paper": "WLF data requests"
   },
   "proposals": {
+    "wlf_text": false,
     "dir": "/home/al/claude/osos-copies",
     "allow": ["Sandbox", "Open science paper"],
     "papers": {

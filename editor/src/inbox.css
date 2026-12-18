@@ -1,0 +1,29 @@
+.for-you {
+  box-sizing: border-box;
+  width: min(45rem, 100vw);
+  max-width: 100%;
+  max-height: 95dvh;
+  padding: clamp(12px, 3vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.for-you::backdrop { background: rgb(12 18 32 / 55%); }
+.for-you header, .for-you nav, .for-you-row small { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.for-you header { margin-block-end: 1rem; }
+.for-you h2 { margin: 0; }
+.for-you header bdi { flex: 1 1 7rem; }
+.for-you nav { margin-block-end: .75rem; }
+.for-you button { max-width: 100%; min-height: 44px; white-space: normal; overflow-wrap: anywhere; }
+.for-you button[aria-pressed=true] { color: var(--accent-ink); background: var(--accent); }
+.for-you-row {
+  display: block; width: 100%; text-align: start; padding: 1rem .5rem;
+  font-weight: 600; cursor: pointer; border: 0; border-top: 1px solid var(--line); background: transparent;
+}
+.for-you-row:hover, .for-you-row:focus-visible { background: var(--accent-soft); }
+.for-you-row small, .for-you-row span { font-weight: 400; margin-block-start: .3rem; }
+.for-you-row small { color: var(--muted); }
+.for-you-row span { display: block; }
+#osos-bar:has(#for-you-open) { flex-wrap: wrap; }

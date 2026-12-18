@@ -5,7 +5,7 @@ export function commentPaper(state) {
   return state.me.comment_papers?.includes(id) ? id : null;
 }
 
-export function openComments(id, author, api, el) {
+export function openComments(id, author, api, el, selected) {
   const panel = el('dialog', { 'aria-label': 'Paragraph comments' });
   panel.style.cssText = 'margin:0 0 0 auto;width:min(100%,28rem);height:100dvh;max-height:100dvh;max-width:100%;box-sizing:border-box;border:0;padding:1.2rem;overflow-wrap:anywhere';
   const button = (label, onclick) => el('button', { class: 'btn', onclick }, label);
@@ -69,6 +69,7 @@ export function openComments(id, author, api, el) {
       if (author) card.append(button(open ? 'Resolve' : 'Reopen',
         () => load({ action: open ? 'resolve' : 'reopen', thread: t.id })));
       body.append(card);
+      if (selected === t.id) card.scrollIntoView({ block: 'start' });
     }
   }
   load();
