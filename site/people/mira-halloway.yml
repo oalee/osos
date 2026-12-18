@@ -1,0 +1,8 @@
+id: mira-halloway
+display_name: "Mira Halloway"
+pseudonym: true
+role: "Contributor (test account)"
+about: "A second test account with a made-up name, used with Linden Dunmore to try two people working on one paper. Not a real person; anything it writes is marked as a test."
+about_fa: "حساب آزمایشی دوم با نامی ساختگی، برای آزمودن کار دو نفر روی یک مقاله همراه با Linden Dunmore. این حساب متعلق به فرد واقعی نیست و هرچه بنویسد آزمایشی است."
+projects: [open-science-civic-tech]
+show: {role: true, about: true, projects: true, commits: true, pages: true, records: true, hours: false, finances: false}
