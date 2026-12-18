@@ -28,6 +28,10 @@ except Exception:   # the word list is optional for the editor; publishing refus
     privacy_scan = None
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from say import reader_reports
+
+REPORT_ROUTES = {"/api/reader-reports/appeal", "/api/reader-reports", "/api/reader-reports/inbox"}
 STATIC = HERE / "static"
 DEFAULT_ROOTS = [
     {"label": "Site", "path": str(HERE.parent / "site")},
@@ -230,6 +234,17 @@ class Store:
             if not (self.roots[sl] / sandbox.START).exists():
                 sandbox.seed(self.roots[sl])
         self.proposals = proposals.cfg_of(cfg, self.sandbox, self.review_dir)   # W1 to W4: "Propose a change", on the allow-list only (proposals.py; never the WLF study)
+        self.reports = None
+        if cfg.get("reader_reports") is True and self.proposals:
+            for label, space in self.proposals["spaces"].items():
+                if (space["slug"] == reader_reports.PAPER and label not in self.private | self.blind
+                        and not proposals.forbidden(label, space["main"], space["slug"], *space["docs"])):
+                    self.report_label = label
+                    key = hashlib.sha256(b"reader-reports:" + self.secret.encode()).digest()
+                    self.reports = reader_reports.Queue(self.review_dir / "reader-reports", key,
+                                                        self.privacy_warn, enabled=True)
+                    break
+
         for l in (self.proposals or {}).get("denied", []):
             sys.stderr.write(f"proposals: {l!r} is not allowed (private, blind, WLF, or not set up) and is left out\n")
         self.paper_labels = {l for l, sp in (self.proposals or {}).get("spaces", {}).items() if sp["kind"] == "paper"}
@@ -1439,6 +1454,10 @@ class Store:
         return {"threads": self.thread_list(fid, p.read_text("utf-8"))}
 
     # ---- W1 to W4: propose a change (the practice room only; proposals.py) ----------------------------------------------------------
+    def report_author(self, user):
+        return bool(self.reports and user and user.get("role") == "author" and not user.get("guest")
+                    and not user.get("sandbox") and self.can_open(user, self.report_label))
+
     def space_for(self, user):
         """The place where this person may propose a change, or None: a practice guest has the practice room; an invited reviewer has the open papers she can open.
         Never a guest on a paper, never the owner (who edits the paper itself), never anything of the WLF study (proposals.forbidden)."""
@@ -1961,10 +1980,77 @@ def make_handler(store, port, public_host):
         def notice(self, text, code=401):
             self.send(code, (NOTICE % text).encode(), "text/html; charset=utf-8")
 
+        def reader_reports(self, path):
+            queue = getattr(store, 'reports', None)
+            if queue is None:
+                raise Api(404, "Reports closed")
+            if path.endswith("/appeal"):
+                raise Api(501, "Appeals are not open yet")
+            private = path == "/api/reader-reports/inbox"
+            if private and not store.report_author(self.user()):
+                raise Api(403, "Author only")
+            if self.command == "GET":
+                if private:
+                    return self.send(200, queue.waiting())
+                if not limits.ok(("public-errors", self.client()), 30):
+                    raise Api(429, "Slow down")
+                return self.send(200, {"errors": queue.public()})
+            if (self.headers.get("X-OSOS-Editor") != "1" or self.headers.get_content_type() != "application/json"
+                    or urlparse(self.headers.get("Origin", "")).netloc != self.headers.get("Host")):
+                raise Api(403, "Same site only")
+            if not limits.ok(("reports", private, self.client()), 60 if private else 20):
+                raise Api(429, "Slow down")
+            length = self.headers.get("Content-Length", "")
+            if (not re.fullmatch("[0-9]{1,5}", length) or int(length) > 16384
+                    or self.headers.get("Transfer-Encoding") or len(self.headers.get_all("Content-Length")) != 1):
+                raise Api(413, "Check report size")
+
+            def unique(pairs):
+                if len(dict(pairs)) != len(pairs):
+                    raise ValueError()
+                return dict(pairs)
+
+            try:
+                data = json.loads(self.rfile.read(int(length)).decode(), object_pairs_hook=unique)
+                if type(data) is not dict:
+                    raise ValueError()
+                if private:
+                    if set(data) != {"receipt", "action", "text"}:
+                        raise ValueError()
+                    if data["action"] == "accept" and not store.privacy_ready():
+                        raise Api(503, "Privacy check unavailable")
+                    queue.moderate(**data)
+                    return self.send(200, {"ok": True})
+                required = {"slug", "lang", "version", "anchor", "problem"}
+                if (not required <= data.keys() <= required | {"evidence", "pen"}
+                        or data["slug"] != reader_reports.PAPER or type(data["anchor"]) is not str):
+                    raise ValueError()
+                if not store.privacy_ready():
+                    raise Api(503, "Privacy check unavailable")
+                # Only the current published manuscript, never the editor's working copy.
+                root = store.osos_root / "site/_build/html"
+                slug = reader_reports.PAPER
+                try:
+                    activity = json.loads((root / "api/papers" / slug / "activity.json").read_text())
+                    page = (root / "en/papers" / slug / "index.html").read_text()
+                except OSError:
+                    raise Api(503, "Paper unavailable")
+                if (data["version"] != activity["version"]["number"] or not activity.get("propose_url")
+                        or data["anchor"] not in re.findall(r'<p id="(p-[a-z0-9-]+)">', page)):
+                    raise ValueError()
+                receipt = queue.submit(self.client(), **data)
+                return self.send(201, {"receipt": receipt})
+            except reader_reports.Full:
+                raise Api(429, "Try later")
+            except (ValueError, RecursionError):
+                raise Api(400, "Check fields, paragraph and version. Leave out links and private details.")
+
         def do_GET(self):
             try:
                 self.guard()
                 u = urlparse(self.path)
+                if u.path in REPORT_ROUTES:
+                    return self.reader_reports(u.path)
                 m = re.fullmatch(r"/i/([A-Za-z0-9_-]{10,80})", u.path)
                 if m:
                     if "Authorization" in self.headers:
@@ -1997,7 +2083,7 @@ def make_handler(store, port, public_host):
                                                                                                                   "blind": any(store.is_blind(l) for l in store.roots if store.can_open(usr, l)),
                                                                                                                   "projects": {l: p for l, p in store.projects.items() if l in store.roots and store.can_open(usr, l)},
                                                                                                                   "publish": [l for l in store.publish_roots if l in store.roots and store.can_open(usr, l)] if usr["role"] == "author" and not usr.get("guest") else [],
-                                                                                                                  "promote": usr["role"] == "author", "question": usr.get("question"), "proposals": store.copy_info(usr)})
+                                                                                                                  "reader_reports": store.report_author(usr), "promote": usr["role"] == "author", "question": usr.get("question"), "proposals": store.copy_info(usr)})
                 if u.path == "/api/collab/auth":
                     label, root, p = store.resolve(q.get("id"), usr)
                     if usr["role"] != "author" or proposals.forbidden(label, root, p, store.projects.get(label)):
@@ -2099,6 +2185,8 @@ def make_handler(store, port, public_host):
                     return self.send(201, {"ok": True})
                 if "Authorization" in self.headers:
                     raise Api(403, "Agent credentials are draft-only")
+                if path in REPORT_ROUTES:
+                    return self.reader_reports(path)
                 if path == "/api/collab/write":
                     self.internal()
                     d = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length", "0")), MAX_BYTES * 2)) or b"{}")

@@ -1,4 +1,4 @@
-"""Private moderation store. No HTTP handler, public export or build dependency."""
+"""Private moderation store with explicit, human-written public summaries."""
 from contextlib import closing
 import hmac
 import json
@@ -9,14 +9,20 @@ import sqlite3
 import time
 import unicodedata
 
-CONFIG = Path(__file__).with_suffix('.json')
-ROOT = CONFIG.parent.parent.resolve()
+ROOT = Path(__file__).resolve().parents[1]
+PAPER = 'open-science-civic-tech'
+
+
+class Full(ValueError):
+    pass
+
+
 LINK = re.compile(r'@|://|www\.|\b[\w-]+(?:\.[\w-]+)*\.[^\W\d_]{2,}\b|\]\s*\(|//|[<>]', re.I)
 
 
 class Queue:
-    def __init__(self, directory, secret, scan, config=CONFIG):
-        self.enabled = json.loads(config.read_text()).get('enabled') is True
+    def __init__(self, directory, secret, scan, config=None, *, enabled=False):
+        self.enabled = (json.loads(config.read_text()).get('enabled') if config else enabled) is True
         if not self.enabled:
             return
         directory = Path(directory).resolve()
@@ -29,11 +35,14 @@ class Queue:
         self.secret, self.scan = secret, scan
         with closing(sqlite3.connect(self.path)) as db:
             db.executescript("""
+                CREATE TABLE IF NOT EXISTS reviews (
+                    receipt TEXT PRIMARY KEY, summary TEXT, reason TEXT);
                 CREATE TABLE IF NOT EXISTS reports (
                     id TEXT PRIMARY KEY, visitor TEXT, paragraph TEXT, created REAL,
                     body TEXT, state TEXT DEFAULT 'waiting');
                 CREATE UNIQUE INDEX IF NOT EXISTS one_open ON reports(visitor, paragraph)
                     WHERE state IN ('waiting','approved');
+                CREATE INDEX IF NOT EXISTS recent ON reports(created);
                 CREATE INDEX IF NOT EXISTS rate ON reports(visitor, created);
             """)
 
@@ -42,20 +51,22 @@ class Queue:
             raise PermissionError('Reporting opens soon')
 
     def validate(self, body):
-        for field in ('quote', 'before', 'after', 'problem', 'evidence'):
-            text = unicodedata.normalize('NFKC', body[field])
-            if LINK.search(text) or self.scan(text):
+        for field in ('quote', 'before', 'after', 'problem', 'evidence', 'pen'):
+            text = unicodedata.normalize('NFKC', body.get(field, ''))
+            if re.search(r'[\x00-\x08\x0b-\x1f\x7f\ud800-\udfff\u202a-\u202e\u2066-\u2069]', text) or LINK.search(text) or self.scan(text):
                 raise ValueError('Leave out links and private words')
 
-    def submit(self, visitor, *, slug, lang, version, anchor, problem, quote='', before='', after='', evidence=''):
+    def submit(self, visitor, *, slug, lang, version, anchor, problem, quote='', before='', after='', evidence='', pen=''):
         self.check()
-        if (not visitor or slug != 'open-science-civic-tech' or lang not in ('en', 'fa')
+        if (any(type(x) is not str for x in (visitor, slug, lang, anchor, problem, evidence, pen, quote, before, after))
+                or len(pen) > 48 or (pen and not all(c.isalpha() or c in ' -‌' for c in pen))
+                or not visitor or slug != PAPER or lang not in ('en', 'fa')
                 or type(version) is not int or version < 1 or not re.fullmatch(r'p-[a-z0-9-]{1,120}-[1-9]\d{0,5}', anchor)
                 or not problem.strip() or max(map(len, (problem, evidence, quote))) > 1500
                 or max(len(before), len(after)) > 40):
             raise ValueError('Check the paragraph and report')
         body = dict(slug=slug, lang=lang, version=version, anchor=anchor, quote=quote,
-                    before=before, after=after, problem=problem, evidence=evidence)
+                    before=before, after=after, problem=problem, evidence=evidence, pen=pen.strip())
         self.validate(body)
         token = hmac.new(self.secret, visitor.encode(), 'sha256').hexdigest()
         receipt = secrets.token_urlsafe(24)
@@ -64,7 +75,10 @@ class Queue:
             now = time.time()
             if db.execute('SELECT count(*) FROM reports WHERE visitor=? AND created>?',
                           (token, now - 60)).fetchone()[0] >= 5:
-                raise ValueError('Try again in a minute')
+                raise Full('Try again in a minute')
+            if (db.execute('SELECT count(*) FROM reports WHERE created>?', (now - 60,)).fetchone()[0] >= 60
+                    or db.execute("SELECT count(*) FROM reports WHERE state='waiting'").fetchone()[0] >= 500):
+                raise Full('Queue busy')
             try:
                 db.execute('INSERT INTO reports(id,visitor,paragraph,created,body) VALUES(?,?,?,?,?)',
                            (receipt, token, f'{slug}/{lang}/{anchor}', now, json.dumps(body)))
@@ -93,3 +107,40 @@ class Queue:
                 body = json.loads(db.execute('SELECT body FROM reports WHERE id=?', (receipt,)).fetchone()[0])
                 self.validate(body)
                 return dict(type='error', **body)
+
+    def moderate(self, receipt, action, text):
+        """Called only after the editor checks author access. Never promote raw input."""
+        self.check()
+        states = {'accept': 'approved', 'decline': 'declined', 'spam': 'spam'}
+        if (not all(type(v) is str for v in (receipt, action, text)) or action not in states
+                or not re.fullmatch(r'[A-Za-z0-9_-]{32}', receipt) or re.search(r'[\ud800-\udfff]', text)
+                or len(text) > 1000 or (action == 'spam' and text)
+                or (action != 'spam' and not text.strip())):
+            raise ValueError('Check decision')
+        with closing(sqlite3.connect(self.path)) as db, db:
+            changed = db.execute("UPDATE reports SET state=? WHERE id=? AND state='waiting'",
+                                 (states[action], receipt))
+            if not changed.rowcount:
+                raise ValueError('Already reviewed or unknown')
+            if action == 'accept':
+                body = json.loads(db.execute('SELECT body FROM reports WHERE id=?', (receipt,)).fetchone()[0])
+                self.validate(body)
+                self.validate({'problem': text})
+                if '/' in unicodedata.normalize('NFKC', text) or '\\' in text or re.search(r'[A-Za-z0-9_-]{32,}', text):
+                    raise ValueError('Leave out paths and receipts')
+            db.execute('INSERT INTO reviews VALUES(?,?,?)',
+                       (receipt, text if action == 'accept' else None, text if action == 'decline' else None))
+
+    def public(self):
+        self.check()
+        with closing(sqlite3.connect(self.path)) as db:
+            rows = db.execute("""SELECT body, summary FROM reports JOIN reviews ON reports.id=reviews.receipt
+                                 WHERE state='approved' AND summary IS NOT NULL ORDER BY created DESC""")
+            result = []
+            for raw, summary in rows:
+                body = json.loads(raw)
+                item = dict(anchor=body['anchor'], version=body['version'], summary=summary)
+                if body.get('pen'):
+                    item['pen'] = body['pen']
+                result.append(item)
+            return result

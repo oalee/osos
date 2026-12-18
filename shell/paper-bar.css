@@ -15,3 +15,9 @@
 @media screen and (max-width:699px), screen and (pointer:coarse){
   #reading .pb-report,.pb-note a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;box-sizing:border-box;opacity:1}
 }
+.pb-dialog{width:min(28rem,85vw);box-sizing:border-box;border:1px solid;border-radius:1rem;font:1rem/1.5 system-ui;overflow-wrap:anywhere}
+.pb-dialog::backdrop{background:#0007}
+.pb-dialog label,.pb-dialog input,.pb-dialog textarea{display:block;width:100%;box-sizing:border-box;font:inherit;margin-block:.5rem}
+.pb-dialog textarea{min-height:6rem}
+.pb-dialog button,button.pb-report{min-height:44px;background:transparent;color:inherit;border:1px solid;border-radius:.5rem;padding:.5rem;cursor:pointer}
+#paper-errors{overflow-wrap:anywhere;margin-block:1rem}

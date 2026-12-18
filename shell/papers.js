@@ -89,6 +89,7 @@ async function showActivity(nav) {
   const fa = nav.matches(':lang(fa)')
   for (const tab of nav.querySelectorAll('[data-tab]')) {
     const key = tab.dataset.tab
+    if (tab.dataset.reviewed) continue
     const total = data.counts?.[key]?.total
     const url = data.tab_urls?.[key]
     if (key !== 'read' && key !== 'versions' && (total !== 0 || key === 'results') && localLink(url)) {
