@@ -12,7 +12,7 @@ git archive HEAD editor tools tests/scenarios tests/pw_collab_journey.py \
     site/map/{graph,papers,areas,views,life-strip,ideas}.yml site/{ladder,reader-questions,chipin,about,problems-words}.yml \
     site/problems site/projects/open-science-civic-tech/paper.yml \
     shell/{contribute.js,contribute.css,shell.css,how.css} \
-    site/people site/contribute.yml shell/paper-bar.js say/join_requests.py say/reader_reports.py say/join.json |
+    site/people site/contribute.yml shell/paper-bar.js say |
     tar -xf - -C "$source_dir"
 mkdir -p "$source_dir/editor/node_modules"
 printf 'Screenshots on host in %s\n' "$output"
