@@ -66,8 +66,37 @@
     }
   }
 
+  // Hook of the pages' own markup: <span class="gl" data-term="git|open-source"> wraps a first use. Turn it into the same button.
+  const defs = {
+    'open-source': fa ? 'همه می‌توانند کد را ببینند، تغییر دهند و با دیگران به اشتراک بگذارند' : 'anyone can read, change and share the code',
+    git: fa ? 'ابزاری که تغییرات فایل‌ها را ثبت می‌کند تا بتوانید نسخه‌های قبلی را ببینید' : 'a tool that records file changes so you can see earlier versions'
+  }
+  function marked() {
+    let found = false
+    for (const span of document.querySelectorAll('span.gl[data-term]')) {
+      const definition = defs[span.dataset.term]
+      if (!definition) continue
+      found = true
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.className = 'osos-term'
+      button.textContent = span.textContent
+      button.setAttribute('aria-expanded', 'false')
+      const meaning = document.createElement('span')
+      meaning.hidden = true
+      meaning.textContent = ' (' + definition + ')'
+      button.addEventListener('click', () => {
+        meaning.hidden = !meaning.hidden
+        button.setAttribute('aria-expanded', String(!meaning.hidden))
+      })
+      span.replaceWith(button, meaning)
+    }
+    return found
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     draftNotice()
+    if (marked()) return // The page marks its own terms; do not guess a second time.
     const root = document.querySelector('[data-glossary]') ||
       (/^\/(en|fa)\/((how-it-works|contribute)\/)?$/.test(location.pathname) && (document.querySelector('main article#reading') || document.querySelector('main')))
     if (!root) return
