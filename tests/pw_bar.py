@@ -52,6 +52,30 @@ with sync_playwright() as p:
                 if sw > cw + 2: fault(tag + " the row of places scrolls (%d > %d)" % (sw, cw))
                 if pg.locator(".ob-dockadd:visible, .ob-add:visible").count(): fault(tag + " Add shows, but sending is not open")
                 if k == "research": pg.screenshot(path="%s/bar-%s-%d.png" % (OUT, lang, w))
+                if u.endswith('/papers/open-science-civic-tech/') and w == 1366:
+                    for key in ('errors', 'changes', 'results', 'discussion'):
+                        tab = pg.locator(f'button[data-tab="{key}"]')
+                        assert tab.locator('small').inner_text() == ('none yet' if lang == 'en' else 'هنوز موردی نیست')
+                        tab.click()
+                        panel = pg.locator('.rp-empty:visible')
+                        assert panel.count() == 1 and panel.get_attribute('id') == 'paper-' + key
+                        assert panel.locator('a').get_attribute('href') == f'/{lang}/contribute/'
+                    pg.locator('.pv-cite summary').click()
+                    pg.evaluate("()=>{Object.defineProperty(navigator,'clipboard',{value:{writeText:t=>window.copied=t}})}")
+                    for button in pg.locator('.pv-cite button').all():
+                        button.click()
+                        assert pg.evaluate('window.copied') == button.evaluate('b=>b.previousElementSibling.textContent')
+                    assert pg.evaluate("document.documentElement.scrollWidth") <= w
+                    site = pg.locator('#ob-vers')
+                    assert site.locator('.ob-tx').inner_text() == ('Site versions' if lang == 'en' else 'نسخه‌های سایت')
+                    pg.route('**/osos-versions.json', lambda route: route.abort())
+                    site.click()
+                    pg.locator('#ob-versheet [role=status]').filter(has_text='Could not' if lang == 'en' else 'ممکن نشد').wait_for()
+                    assert pg.locator('#ob-versheet a').is_visible()
+                    site.click()
+                    pg.unroute('**/osos-versions.json')
+                    site.click()
+                    pg.locator('#ob-versheet .ob-vlinks').wait_for()
             # every target answers
             if lang == "en" and w == 1366:
                 for d in pg.evaluate("[...document.querySelectorAll('.ob-door')].map(a=>a.getAttribute('href'))"):

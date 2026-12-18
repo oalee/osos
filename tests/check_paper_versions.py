@@ -50,3 +50,26 @@ assert f'/papers/{slug}/v1.pdf' in page and f'/papers/{slug}/v2.pdf' in page and
 cmp = (dist / f'en/papers/{slug}/versions/v2/index.html').read_text()
 assert '<ins>' in cmp and '<del>' in cmp and 'Added' in cmp
 print('OK')
+
+for lang in ('en', 'fa'):
+    base = dist / lang / 'papers' / slug
+    hub = (base / 'index.html').read_text()
+    listing = (base / 'versions/index.html').read_text()
+    assert f'href="/{lang}/papers/{slug}/versions/"' in hub
+    for v in versions:
+        n = v['number']
+        row = listing.split(f'id="v{n}"', 1)[1].split('</li>', 1)[0]
+        meta, _ = pv.split_front(pv.manuscript_at(slug, v['tag']))
+        for source in [row] + ([hub] if v == versions[-1] else []):
+            cite = source.split('class="pv-cite"', 1)[1].split('</details>', 1)[0]
+            assert cite.count('<button') == 2 and '@misc{' in cite
+            assert ('DOI: not yet' if lang == 'en' else 'هنوز DOI ندارد') in cite
+            for value in ('Jolly Ocelot', pv.esc(meta['title']), v['day'], f'/versions/#v{n}', f'/{slug}/v{n}.pdf'):
+                assert cite.count(value) >= 2, (lang, n, value)
+            assert 'latest.pdf' not in cite
+    about = (dist / lang / 'about/index.html').read_text()
+    assert 'Jolly Ocelot' in about and f'/{lang}/governance/' in about
+    people = (dist / lang / 'people/index.html').read_text()
+    group = people.split('id="science"')[0].split('id="members"')[1]
+    assert 'OSOS maintainer' in group and ('AI agents' if lang == 'en' else 'هوش مصنوعی') in group
+print('Bilingual citation, About and People checks passed.')

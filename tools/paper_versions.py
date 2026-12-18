@@ -6,7 +6,7 @@ A version is a Git tag paper/<slug>/v<N> on the commit that holds the manuscript
                                             headless Chromium in the docker image osos-pw)
   * writes the versions page, the compare pages and /api/papers/<slug>/versions.json into a build folder
                                             python3 tools/paper_versions.py build <DIST>
-The academic text and the PDF are English only. Nothing here is translated.
+The academic text and the PDF are English only. The version list and citation controls are bilingual.
 """
 from html import escape as esc, unescape
 from pathlib import Path
@@ -293,25 +293,67 @@ def compare_page(slug, title, old, new, rows):
             f'<h1>{esc(title)}: what changed from version {old["number"]} to version {new["number"]}</h1>'
             f'<p>Version {old["number"]} is from {day_words(old["day"])}, version {new["number"]} from {day_words(new["day"])}. '
             f'{summary} <ins>New words</ins> are underlined, <del>removed words</del> are struck through. '
-            f'The text is English only.</p>' + ''.join(out))
+            f'The text is English only.</p>' + citation(slug, new) +
+            '<script defer src="/en/_app/papers.js"></script>' + ''.join(out))
 
 
-def versions_page(slug, title, versions, label):
+def citation(slug, v, fa=False):
+    n, day, title = v['number'], v['day'], v['title']
+    origin = os.environ.get('SITE_URL', 'https://ososcience.duckdns.org').rstrip('/')
+    url = f'{origin}/en/papers/{slug}/versions/#v{n}'
+    pdf = origin + v['pdf_url']
+    name = v['author']
+    plain = f'{name}. {title}. OSOS, version {n}, {day}.\n{url}\nPDF: {pdf}'
+    bib = f"""@misc{{{slug}-v{n},
+  author = {{{{{name}}}}},
+  title = {{{{{title}}}}},
+  year = {{{day[:4]}}},
+  date = {{{day}}},
+  version = {{{n}}},
+  note = {{OSOS, version {n}, {day}}},
+  url = {{{url}}},
+  howpublished = {{PDF: {pdf}}}
+}}"""
+    heading = 'ارجاع به این نسخه' if fa else 'Cite this version'
+    doi = 'هنوز DOI ندارد' if fa else 'DOI: not yet'
+
+    def block(text, label):
+        return (f'<pre dir="ltr" lang="en">{esc(text)}</pre>'
+                f'<button type="button" hidden>{label}</button><span role="status"></span>')
+
+    return (f'<details class="pv-cite"><summary>{heading} (v{n})</summary><p>{doi}</p>'
+            + block(plain, 'کپی متن' if fa else 'Copy text')
+            + block(bib, 'کپی BibTeX' if fa else 'Copy BibTeX') + '</details>')
+
+
+def versions_page(slug, title, versions, label, fa=False):
     base = f'/en/papers/{slug}/'
     rows = []
     for v in reversed(versions):
         n = v['number']
-        change = (f'<a href="{base}versions/v{n}/">What changed from version {n-1}</a>' if n > 1 and any(x['number'] == n-1 for x in versions)
-                  else 'The first version')
-        rows.append(f'<li class="pv-row"><strong>Version {n}</strong>{" (latest)" if v is versions[-1] else ""} · {day_words(v["day"])}'
-                    f'<br><a href="/papers/{slug}/v{n}.pdf">PDF</a> · {change}</li>')
+        change = 'نخستین نسخه' if fa else 'The first version'
+        if any(x['number'] == n-1 for x in versions):
+            text = f'تغییرات نسبت به نسخهٔ {n-1} (انگلیسی)' if fa else f'What changed from version {n-1}'
+            change = f'<a href="{base}versions/v{n}/">{text}</a>'
+        version = f'نسخهٔ {n}' if fa else f'Version {n}'
+        if v is versions[-1]:
+            version += ' (تازه‌ترین)' if fa else ' (latest)'
+        day = v['day'] if fa else day_words(v['day'])
+        rows.append(f'<li class="pv-row" id="v{n}"><strong>{version}</strong> · <bdi>{day}</bdi>'
+                    f'<br><a href="{v["pdf_url"]}">PDF</a> · {change}{citation(slug, v, fa)}</li>')
     note = f'<p class="rp-meta">{esc(label)}</p>' if label else ''
-    return (papers.tabs('/en/papers/') +
-            f'<p class="rp-meta"><a href="{base}">Back to the paper</a></p><h1>{esc(title)}: versions</h1>{note}'
-            '<p>A version is a state of the paper that its author has named. Each has a PDF made from the same text as the reading page. '
-            'The paper and its PDF are English only.</p>'
-            f'<ul class="pv-list">{"".join(rows)}</ul>'
-            f'<p><a href="/papers/{slug}/latest.pdf">Latest PDF</a></p>')
+    if fa:
+        intro = (f'<a href="/fa/papers/{slug}/">بازگشت به مقاله</a><h1>نسخه‌های <bdi>{esc(title)}</bdi></h1>{note}'
+                 '<p>هر نسخه متن مقاله در تاریخی مشخص است. متن مقاله و فایل‌های پی‌دی‌اف فقط به انگلیسی هستند.</p>')
+    else:
+        intro = (papers.tabs('/en/papers/') +
+                 f'<p class="rp-meta"><a href="{base}">Back to the paper</a></p><h1>{esc(title)}: versions</h1>{note}'
+                 '<p>A version is a state of the paper that its author has named. Each has a PDF made from the same text as the reading page. '
+                 'The paper and its PDF are English only.</p>')
+    latest = 'تازه‌ترین پی‌دی‌اف' if fa else 'Latest PDF'
+    return (intro + f'<ul class="pv-list">{"".join(rows)}</ul>'
+            f'<p><a href="/papers/{slug}/latest.pdf">{latest}</a></p>'
+            '<script defer src="/en/_app/papers.js"></script>')
 
 
 def with_css(file):
@@ -337,6 +379,10 @@ def build(dist, scan=True):
         pdf_dir = dist / 'papers' / slug
         pdf_dir.mkdir(parents=True, exist_ok=True)
         for v in versions:
+            meta, _ = split_front(manuscript_at(slug, v['tag']))
+            v['title'] = meta.get('title') or title
+            # Keep the public pen name attached to the tag, even after a profile change.
+            v['author'] = yaml.safe_load(git('show', v['tag'] + ':data/profile.yml'))['pseudonym']
             pdf = make_pdf(slug, v['tag'])
             if scan:
                 privacy_scan(pdf_text(pdf))
@@ -354,9 +400,17 @@ def build(dist, scan=True):
                         pdf_url=f'/papers/{slug}/latest.pdf'),
             versions=[{k: v[k] for k in ('number', 'day', 'tag', 'commit', 'pdf_url', 'versions_url', 'compare_url')}
                       for v in versions]), indent=2))
-        url = f'/en/papers/{slug}/versions/'
-        papers.page(dist, url, f'{title}: versions', versions_page(slug, title, versions, label))
-        with_css(papers.path(dist, url))
+        for lang in ('en', 'fa'):
+            fa = lang == 'fa'
+            base = f'/{lang}/papers/{slug}/'
+            url = base + 'versions/'
+            notice = rec.get('draft_fa', '') if fa else label
+            heading = 'نسخه‌ها' if fa else 'versions'
+            papers.page(dist, url, f'{title}: {heading}', versions_page(slug, title, versions, notice, fa))
+            with_css(papers.path(dist, url))
+            reader = papers.path(dist, base)
+            html = reader.read_text().replace('<!-- citation -->', citation(slug, latest, fa))
+            reader.write_text(html.replace('href="#paper-versions"', f'href="{url}"', 1))
         for old, new in zip(versions, versions[1:]):
             rows = compare(manuscript_at(slug, old['tag']), manuscript_at(slug, new['tag']))
             curl = f'/en/papers/{slug}/versions/v{new["number"]}/'
