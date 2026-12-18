@@ -68,7 +68,7 @@ class Inbox:
                 CREATE INDEX IF NOT EXISTS pending ON requests(state);
             """)
 
-    def submit(self, values, track):
+    def submit(self, values, track, receipt_hash=None):
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("BEGIN IMMEDIATE")
             now = datetime.now(timezone.utc)
@@ -78,7 +78,7 @@ class Inbox:
                 return False
             db.execute("""INSERT INTO requests(receipt,created,week,pen,track,area,text,contact)
                           VALUES(?,?,?,?,?,?,?,?)""",
-                       (secrets.token_urlsafe(24), int(now.timestamp()), now.strftime("%G-W%V"),
+                       (receipt_hash or secrets.token_urlsafe(24), int(now.timestamp()), now.strftime("%G-W%V"),
                         values["pen"], track, values["area"], values["text"], values["contact"]))
             return True
 

@@ -10,6 +10,10 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 
 
+sys.path.insert(0, str(ROOT))
+from say import status_page
+
+
 def read(name):
     return yaml.safe_load((ROOT / 'site' / name).read_text())
 
@@ -41,7 +45,7 @@ def paper_cards(entries, t, steps, fmt):
     return ('' if opened else f"<p>{fmt(t['paper']['none'])}</p>") + ''.join(cards)
 
 
-def page(cfg, lang, days, has_questions, has_tasks):
+def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False):
     fa = lang == 'fa'
     other, direction, first, cross = ('en', 'rtl', 'plain', 'paper') if fa else ('fa', 'ltr', 'paper', 'plain')
     t = cfg[lang]
@@ -91,6 +95,11 @@ def page(cfg, lang, days, has_questions, has_tasks):
         (first, t['tracks'][first]['name']),
         ('platform', t['tracks']['platform']['name']), ('credit', credit['h']),
         ('leave', leave['h']), ('ask', form['h'])))
+    plain = ''
+    if join:
+        plain += f'<a href="/say?join-form&amp;lang={lang}">{fmt(form["h"])}</a>'
+    if reports and not fa:
+        plain += '<a href="/edit/api/reader-reports/form">Report an error on the open science paper</a>'
     errors = ''.join(f'<span data-error="{k}">{fmt(v)}</span>' for k, v in form['errors'].items())
     return f"""<!doctype html>
 <html lang="{lang}" dir="{direction}"><head><meta charset="utf-8">
@@ -104,7 +113,8 @@ def page(cfg, lang, days, has_questions, has_tasks):
 <main class="contribute"><header><strong>{fmt(t['kicker'])}</strong><h1>{fmt(t['h1'])}</h1>
 <p>{fmt(t['lead'])}</p><small data-ai-draft>{fmt(t['ai_note'])}</small></header>
 <div class="guide-index"><nav>{nav}</nav></div>
-<section id="today"><h2>{fmt(t['today']['h'])}</h2><p>{fmt(t['today']['off'])}</p></section>
+<section id="today"><h2>{fmt(t['today']['h'])}</h2><p>{fmt(t['today']['off'])}</p>
+<a href="/{lang}/contribute/status/">{fmt(t['status']['check'])}</a> {plain}</section>
 <section id="tracks"><h2>{fmt(t['tracks']['h'])}</h2><div>{tracks}</div>
 <p>{fmt(t[cross+'_note'])} <a href="{links[other+'_page']}" lang="{other}" dir="{'rtl' if not fa else 'ltr'}">{fmt(t[cross+'_link'])}</a></p></section>
 <section id="{first}"><h2>{fmt(track['h'])}</h2><p>{fmt(track['intro'])}</p>{primary}</section>
@@ -127,17 +137,27 @@ def page(cfg, lang, days, has_questions, has_tasks):
 
 def build(dist):
     cfg = read('contribute.yml')
-    days = read('chipin.yml').get('join_days', 7)
+    settings = read('chipin.yml')
+    days = settings['answer_days']
+    reports = yaml.safe_load((ROOT / 'editor/config.json').read_text()).get('reader_reports') is True
+    join = settings['ask_to_join']['live'] is True and yaml.safe_load((ROOT / 'say/join.json').read_text()).get('enabled') is True
     assets = dist / 'en/_app'
     assets.mkdir(parents=True, exist_ok=True)
     for name in ('contribute.css', 'contribute.js'):
         shutil.copy(ROOT / 'shell' / name, assets)
+    (dist / 'assets').mkdir(exist_ok=True)
+    shutil.copy(ROOT / 'shell/receipt.js', dist / 'assets')
     for lang in ('en', 'fa'):
+        status = dist / lang / 'contribute/status'
+        status.mkdir(parents=True, exist_ok=True)
+        (status / 'index.html').write_text(status_page.page(lang, days, reports=reports))
+        if lang == 'en':
+            shutil.copytree(status, dist / 'contribute/status', dirs_exist_ok=True)
         out = dist / lang / 'contribute'
         out.mkdir(parents=True, exist_ok=True)
         tasks = out / 'tasks/index.html'
         html = page(cfg, lang, days, any((dist / lang / 'questions').glob('*/index.html')),
-                    tasks.exists() and '<li>' in tasks.read_text())
+                    tasks.exists() and '<li>' in tasks.read_text(), join=join, reports=reports)
         (out / 'index.html').write_text(html)
 
 

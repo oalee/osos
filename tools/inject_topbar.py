@@ -57,7 +57,7 @@ def author_id():
 def put(p, tag):
     """Insert tag (a nav script plus the bar's own tag) at the start of the body. Idempotent; a nav script from an earlier build is replaced."""
     s = open(p, encoding="utf-8", errors="surrogateescape").read()
-    if 'http-equiv="refresh"' in s:
+    if 'http-equiv="refresh"' in s or 'id="lookup" method="post" action="/say?status"' in s:
         return False
     original = s
     # Some templates already load the bar. Keep learn after it for #ob-lang.

@@ -149,16 +149,16 @@ def main(argv):
         if args[0] == "return":
             m["returned"] = args[2][:300]
             m["returned_on"] = datetime.now().strftime("%Y-%m-%d")
-            say.add_outcome(pending, m.get("pen", ""), m["id"], m["kind"], m["part"], "returned", note=m["returned"])
+            say.add_outcome(pending, m.get("pen", ""), m["id"], m["kind"], m["part"], "returned", note=m["returned"], receipt_hash=m.get("receipt_hash"))
             write(rows); print("returned: %s" % m["id"]); return
         if args[0] == "decline":
             if reason not in say.REPORT_CODES:
                 sys.exit("decline needs --reason CODE, one of: " + " ".join(sorted(say.REPORT_CODES)))
-            say.add_outcome(pending, m.get("pen", ""), m["id"], m["kind"], m["part"], "not-published", code=reason)
+            say.add_outcome(pending, m.get("pen", ""), m["id"], m["kind"], m["part"], "not-published", code=reason, receipt_hash=m.get("receipt_hash"))
         if args[0] == "approve":
             if m["kind"] not in APPROVABLE:
                 sys.exit("approving a %s is not built yet (ticket W3)" % m["kind"])
-            say.add_outcome(pending, m.get("pen", ""), m["id"], m["kind"], m["part"], "published", ref=m["id"])
+            say.add_outcome(pending, m.get("pen", ""), m["id"], m["kind"], m["part"], "published", ref=m["id"], receipt_hash=m.get("receipt_hash"), credit=m.get("pseudonym"))
             if m["kind"] == "proposal":
                 return approve_proposal(m, rows, write)
             if m["kind"] == "answer":
