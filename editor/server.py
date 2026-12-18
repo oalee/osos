@@ -22,7 +22,7 @@ from urllib.parse import urlparse, parse_qs
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import features
 import paper_work
-import accounts, auth, review, pseudonym, sandbox, outside, proposals, comments
+import account_ui, accounts, auth, identity, review, pseudonym, sandbox, outside, proposals, comments
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 try:
     import privacy_scan
@@ -187,7 +187,7 @@ COMMITTER = {"GIT_COMMITTER_NAME": "OSOS editor", "GIT_COMMITTER_EMAIL": "editor
 TYPES = ("comment", "question", "error", "claim", "idea")   # G3: what a comment thread is; old threads have no type and read as comment
 CHANGES = ("edit", "suggest", "accept", "decline", "comment", "raise", "restore", "version", "publish", "discuss", "marks", "withdraw", "copy", "request")
 HANDLE = re.compile(r"(?<![\w.])@[\w.]{2,}|(?:twitter|x)\.com/|t\.co/|https?://\S*(?:twitter|x)\.com", re.I)   # a handle or a link to a social account
-TRAILER_RE = re.compile(r"^(File|Doc|Change|Thread|Suggested-by|Change-request|AI-help|Made-by|Record|Outside-file|Published): .*$", re.M)
+TRAILER_RE = re.compile(r"^(File|Doc|Change|Thread|Suggested-by|Change-request|Account-credit|Test-account|AI-help|Made-by|Record|Outside-file|Published): .*$", re.M)
 
 
 def trailers(doc, change, thread=None, made_by="person"):
@@ -316,7 +316,7 @@ class Store:
             return text
         for u in auth.load()["users"].values():
             p = auth.pseudonym_peek(u, label)
-            old = pseudonym.peek(label, u["id"])
+            old = None if u.get("account") else pseudonym.peek(label, u["id"])
             if old and p and old != p:   # the author's earlier random name of this project: now the one pen name
                 text = re.sub(r"(?<![\w])" + re.escape(old) + r"(?![\w])", p, text)
             if p and u.get("name") and u["name"] not in (p, "Guest"):
@@ -342,7 +342,7 @@ class Store:
         if not name or not self.is_blind(label):
             return name
         for k, u in auth.load()["users"].items():
-            if auth.is_real_author(u):
+            if auth.is_real_author(u) and not u.get("account"):
                 p, old = auth.pseudonym_peek(u, label), pseudonym.peek(label, k)
                 if old and p and name == old:
                     return p
@@ -595,8 +595,17 @@ class Store:
                 raise Api(403, "Open this document through its paper workspace.")
         return label, root, p
 
+    def scoped_user(self, user, label):
+        if not user.get("account"):
+            return user
+        copy = self.copies.get(label)
+        project = copy["root"] if copy and copy["uid"] == user["id"] else label
+        return identity.scope(user, project)
+
     def can_open(self, user, label):
         if proposals.forbidden(label, self.roots.get(label), self.projects.get(label)):
+            return False
+        if user.get("account") and self.scoped_user(user.copy(), label)["role"] == "reader":
             return False
         if label in self.paper_labels and (user.get("guest") or user.get("sandbox")):
             return False   # an open paper's own text is for invited people, never for a guest
@@ -610,7 +619,7 @@ class Store:
     def hidden_for(self, user, label, rel):
         """J3: files a reviewer is not invited to read, by config: "reviewer_files" {root label: [globs]} lists the ONLY files she may open,
         "reviewer_hide" {root label: [globs]} lists the ones she may not. Globs match the path inside the root. Refused on the server (403), not only left out of the list."""
-        if user.get("role") != "reviewer":
+        if self.scoped_user(user.copy(), label).get("role") != "reviewer":
             return False
         import fnmatch
         allow = (self.cfg.get("reviewer_files") or {}).get(label)
@@ -905,6 +914,8 @@ class Store:
                 if i not in th:
                     th[i] = {"id": i, "kind": "suggestion", "status": "open", "uid": user["id"], "author": self.nm(user, fid), "created": review.now(),
                              "quote": sg[i]["old"] or sg[i]["new"], "old": sg[i]["old"], "new": sg[i]["new"], "before": sg[i]["before"], "after": sg[i]["after"], "messages": []}
+                    if user.get("account"):
+                        th[i]["account_credit"] = True
                     e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": self.nm(user, fid), "comments": 0, "replies": 0, "suggestions": 0})
                     e["suggestions"] += 1
             for i in gone:
@@ -995,6 +1006,24 @@ class Store:
             extra = []
         extra += trailers(v[2], change, None if label in self.review_papers else main.get("thread"))
         extra += self.credit_lines({"names": main.get("suggested_by") or [], "ids": main.get("change_request") or []})   # W4: the person whose paragraph this is
+        # Credit through the public handle so future releases can honour pen
+        # changes and deletion choices. Never project a private reviewer ID.
+        platform = accounts.enabled()
+        if (platform and label not in self.private and label not in self.blind
+                and label not in self.copies and not proposals.forbidden(label, p)
+                and change in ("accept", "comment")):
+            contributors = main.get("accepted_uids", []) if change == "accept" else [main_k[1]]
+            with accounts.connect() as db:
+                for uid in sorted(set(filter(None, contributors))):
+                    row = db.execute("SELECT handle,test FROM accounts WHERE id=? AND handle IS NOT NULL", (uid,)).fetchone()
+                    if row:
+                        extra.append("Account-credit: " + row[0])
+                        if row[1]:
+                            extra.append("Test-account: TEST")
+        if platform:
+            with accounts.connect() as db:
+                if db.execute("SELECT 1 FROM accounts WHERE id=? AND test", (main_k[1],)).fetchone():
+                    msg = "TEST · " + msg
         if main.get("ai"): extra.append("AI-help: yes" + (f" ({main['ai']})" if isinstance(main["ai"], str) else ""))   # text an AI wrote, kept apart from who decided
         extra += [f"Co-authored-by: {n} <{slugify(n)}@editor.osos.local>" for n in sorted(set(others))]
         msg += "\n\n" + "\n".join(extra)
@@ -1353,6 +1382,7 @@ class Store:
                 t["submissions"] = [{k: v for k, v in s.items() if k != "head"} for s in t.get("submissions") or []]
             t["type"] = t.get("type") or ("suggestion" if t["kind"] == "suggestion" else "comment")
             t.pop("mark", None)   # the exact submitted mark stays on the server
+            t.pop("account_credit", None)
             t["anchored"] = t["id"] in present
             t["state"] = self.thread_state(t)
             out.append(t)
@@ -1373,7 +1403,7 @@ class Store:
         counters = {"comments": 0, "replies": 0, "suggestions": 0}
         change_of = ["comment"]   # for the commit trailer; "decide" becomes accept or decline below
         changed = []
-        cr = {"names": [], "ids": []}   # W4: who proposed what was just accepted, and in which change request
+        cr = {"names": [], "ids": [], "accepted": []}   # W4: who proposed what was just accepted, and in which change request
 
         def fn(th):
             if act == "new":
@@ -1473,6 +1503,8 @@ class Store:
                     raise Api(409, "This was already decided.")
                 t["status"] = st; t["closed_by"] = self.nm(user, fid); t["closed"] = me["t"]
                 change_of[0] = "accept" if st == "accepted" else "decline"
+                if st == "accepted" and t.get("account_credit"):
+                    cr["accepted"].append(t["uid"])
                 if text:
                     t["reason"] = text[:300]
                 if t.get("change"):
@@ -1506,6 +1538,7 @@ class Store:
             for k, n in counters.items(): e[k] += n
             e["last"] = time.time()
             if change_of[0] != "comment" or tid: e["change"], e["thread"] = change_of[0], tid or None
+            if cr["accepted"]: e["accepted_uids"] = cr["accepted"]
             if cr["ids"]: e["suggested_by"], e["change_request"] = cr["names"], cr["ids"]
         commit = self.flush(fid, user["id"])
         inbox.record(self, fid, changed)
@@ -1527,7 +1560,7 @@ class Store:
 
     def decide_many(self, fid, user, items):
         require_decider(user, fid)
-        cr = {"names": [], "ids": []}
+        cr = {"names": [], "ids": [], "accepted": []}
         label, root, p = self.resolve(fid, user)
 
         changed = []
@@ -1540,6 +1573,8 @@ class Store:
                 if t and t["kind"] == "suggestion" and st in ("accepted", "rejected") and t["status"] == "open":
                     t["status"] = st; t["closed_by"] = self.nm(user, fid); t["closed"] = review.now()
                     changed.append(t)
+                    if st == "accepted" and t.get("account_credit"):
+                        cr["accepted"].append(t["uid"])
                     if why:
                         t["reason"] = str(why).strip()[:300]
             for c in {th[i[0]].get("change") for i in items if i[0] in th}:
@@ -1551,6 +1586,7 @@ class Store:
         with self.lock:
             e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": self.nm(user, fid), "comments": 0, "replies": 0, "suggestions": 0})
             e["decided"] = e.get("decided", 0) + len(items); e["last"] = time.time(); e["change"] = chg; e["thread"] = ",".join(i[0] for i in items) or None
+            if cr["accepted"]: e.setdefault("accepted_uids", []).extend(cr["accepted"])
             if cr["ids"]: e["suggested_by"], e["change_request"] = cr["names"], cr["ids"]
         inbox.record(self, fid, changed)
         return {"threads": self.thread_list(fid, self.document(fid, p))}
@@ -1574,7 +1610,7 @@ class Store:
         if user.get("guest") or user.get("id") == "local" or user.get("role") != "reviewer":
             return None
         for l, s in sp.items():
-            if s["kind"] == "paper" and not proposals.forbidden(l, s["main"], s["slug"], *s["docs"]) and self.can_open(user, l):
+            if s["kind"] == "paper" and not proposals.forbidden(l, s["main"], s["slug"], *s["docs"]) and self.can_open(user, l) and self.scoped_user(user.copy(), l)["role"] == "reviewer":
                 return s
         return None
 
@@ -1616,7 +1652,7 @@ class Store:
         root = sp["label"]
         with SAVE_LOCK:
             self.flush(label=root)   # the text as it is now is in Git before the copy starts (only this root: nobody else's work is touched)
-            pen = self.nm(user, root) if sp["kind"] == "paper" else pseudonym.get(root, user["id"])
+            pen = self.nm(user, root) if sp["kind"] == "paper" or user.get("account") else pseudonym.get(root, user["id"])
             try:
                 start = proposals.mirror_sync(sp) if sp["kind"] == "paper" else None   # an open paper: the copy starts from its clean text, in a repository of its own
                 label, c, created = proposals.create(self.review_dir, self.proposals, sp["path"] if sp["kind"] == "paper" else self.roots[root], root, user["id"], pen, space=sp)
@@ -1783,6 +1819,8 @@ class Store:
                                             "old": it["old"], "new": "", "before": "", "after": "", "messages": []}
                     if not t:
                         continue
+                    if user.get("account"):
+                        t["account_credit"] = True
                     t.update({"change": cid, "para": it["n"], "key": it["key"], "old_plain": it["old"], "new_plain": it["new"], "proposer": name, "conflict": bool(it["conflict"]),
                               "solo": bool(it["solo"]), "unplaced": bool(it["unplaced"]), "beside": bool(it.get("beside")), "mark": it["mark"], "ai": form["ai"], "ai_model": form["ai_model"],
                               "links_before": it["links_before"], "links_after": it["links_after"], "sent_n": ((prev or {}).get("sent") or 0) + 1})
@@ -1883,6 +1921,9 @@ class Store:
                     self.save(fid, new, hashlib.sha1(cur.encode()).hexdigest(), None, user, force=True)
                 with self.lock:
                     e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": name, "comments": 0, "replies": 0, "suggestions": 0})
+                    # Pre-migration work keeps its original credit. Never join
+                    # old blind names to a newly claimed public handle by UID.
+                    e["accepted_uids"] = [s["uid"] for s in acc if s.get("account_credit")]
                     e.update({"decided": len(tids), "last": time.time(), "change": chg, "thread": ",".join(tids), "suggested_by": cr["names"], "change_request": cr["ids"], "ai": ai})
                 commit = self.flush(fid, user["id"])
                 changed = marks.clean(new) != marks.clean(cur) if label in self.review_papers else new != cur
@@ -2081,7 +2122,8 @@ def make_handler(store, port, public_host):
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("X-Robots-Tag", "noindex, nofollow")
-            self.send_header("Referrer-Policy", "no-referrer")
+            # no-referrer would also suppress the Origin of a form POST.
+            self.send_header("Referrer-Policy", "same-origin" if self.path.startswith("/account/") else "no-referrer")
             for k, v in headers:
                 self.send_header(k, v)
             self.end_headers()
@@ -2130,6 +2172,8 @@ def make_handler(store, port, public_host):
             return auth.user_for_cookie(self.session_cookie())
 
         def session_cookie(self):
+            if accounts.DB and (session := account_ui.cookie(self, account_ui.SESSION)):
+                return session
             cookie = SimpleCookie(self.headers.get("Cookie", "")).get("osos_ed")
             return cookie.value if cookie else None
 
@@ -2239,6 +2283,12 @@ def make_handler(store, port, public_host):
             if params or len(links) != 1 or not re.fullmatch(r"[A-Za-z0-9_-]{10,80}", links[0]):
                 return self.notice(invite_error("invalid"), 410)
             token = links[0]
+            if accounts.enabled():
+                with accounts.connect() as db:
+                    invite = db.execute("SELECT digest FROM invites WHERE digest=? AND (expires IS NULL OR expires>?)",
+                                        (auth.h(token), time.time())).fetchone()
+                if invite and secrets.compare_digest(invite[0], auth.h(token)):
+                    return account_ui.begin(self, token)
             usr, cookie, error = auth.open_invite(token, self.session_cookie())
             if error:
                 return self.notice(invite_error(error), 410)
@@ -2253,6 +2303,12 @@ def make_handler(store, port, public_host):
             try:
                 self.guard()
                 u = urlparse(self.path)
+                if u.path == "/account/style.css":
+                    return self.send(200, (HERE / "account.css").read_bytes(), "text/css; charset=utf-8")
+                if u.path.startswith("/account/"):
+                    return account_ui.page(self, u)
+                if u.path == "/api/me" and not self.prefix() and accounts.enabled():
+                    return account_ui.me(self, store)
                 if u.path.startswith("/api/"):
                     self.collaboration_target(u.path, {k: v[0] for k, v in parse_qs(u.query).items()})
                 if u.path == "/api/join/inbox":
@@ -2292,9 +2348,13 @@ def make_handler(store, port, public_host):
                         return self.send(401, {"error": "Not signed in"})
                     # A real page for strangers, with status 200 (the site's link check treats any other status on a linked address as
                     # broken). It is not a lie: the address does answer with a page; the editor itself and every /api/ call stay 401.
+                    if accounts.enabled():
+                        return account_ui.redirect(self, "/account/login/?next=/edit/")
                     page = REFUSED.replace("<!--TRY-->", TRY_FORM % self.prefix() if store.sandbox else "")
                     return self.send(200, page.encode(), "text/html; charset=utf-8")
                 q = {k: v[0] for k, v in parse_qs(u.query).items()}
+                if usr.get("account") and q.get("id"):
+                    store.scoped_user(usr, q["id"].partition("/")[0])
                 if u.path == "/api/paper-work":
                     return self.send(200, paper_work.request(store, usr, q, Api))
                 if u.path == "/api/comments":
@@ -2317,7 +2377,8 @@ def make_handler(store, port, public_host):
                                 return self.send(200, store.request_status(threads, change))
                     raise Api(404, "Not found")
                 if u.path == "/api/me":
-                    return self.send(200, {k: usr.get(k) for k in ("id", "role", "color", "roots", "start")} | {"test_account": auth.test_account(usr), "handle": store.handle(usr["id"]), "guest": bool(usr.get("guest")), "name": store.nm_any(usr), "local": bool(usr.get("local")),
+                    return self.send(200, {"account": usr.get("account"), "test_account": auth.test_account(usr)} |
+                                     {k: usr.get(k) for k in ("id", "role", "color", "roots", "start")} | {"handle": store.handle(usr["id"]), "guest": bool(usr.get("guest")), "name": store.nm_any(usr), "local": bool(usr.get("local")),
                                                                                                                   "blind": any(store.is_blind(l) for l in store.roots if store.can_open(usr, l)),
                                                                                                                   "features": store.cfg.get("features", {}),
                                                                                                                   "pending_reviews": store.pending_reviews(usr),
@@ -2340,6 +2401,8 @@ def make_handler(store, port, public_host):
                     return self.send(200, {"files": store.list(usr), "roots": [r for r in store.roots if store.can_open(usr, r)]})
                 if u.path == "/api/file":
                     j = store.read(q.get("id"), q.get("rev"), usr)
+                    if usr.get("account"):
+                        j["me_role"] = usr["role"]
                     if not q.get("rev"):
                         j["since"] = store.since(usr, q.get("id"))
                         j["threads"] = store.thread_list(q.get("id"), j["text"])
@@ -2389,10 +2452,10 @@ def make_handler(store, port, public_host):
             except Api as e:
                 self.send(e.code, {"error": e.msg, **e.extra})
             except Exception as e:  # keep the service alive
-                if self.path.startswith("/i/") or self.path.startswith("/?"):
+                if self.path.startswith(("/i/", "/?", "/account/")):
                     sys.stderr.write(f"Editor entry failed: {type(e).__name__}\n")
                 else:
-                    sys.stderr.write(f"error in {self.command} {urlparse(self.path).path}: {type(e).__name__}: {e}\n")   # the details stay in the log; the browser gets a constant message
+                    sys.stderr.write(f"Editor request failed: {type(e).__name__}\n")
                 self.send(500, {"error": PUBLIC_500})
 
         def try_guest(self):
@@ -2422,6 +2485,8 @@ def make_handler(store, port, public_host):
             try:
                 self.guard()
                 path = urlparse(self.path).path
+                if path.startswith("/account/"):
+                    return account_ui.page(self, urlparse(self.path))
                 if path.startswith("/api/"):
                     self.collaboration_target(path, {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()})
                 if accounts.DB and path == "/api/agent/draft":
@@ -2470,12 +2535,20 @@ def make_handler(store, port, public_host):
                     raise Api(403, "Missing header")
                 if path == "/api/logout":
                     auth.sign_out(self.session_cookie())
+                    if usr.get("account"):
+                        return self.send(200, {"ok": True}, headers=[account_ui.set_cookie(account_ui.SESSION, "", 0)])
                     return self.send(200, {"ok": True}, headers=[
                         ("Set-Cookie", f"osos_ed=; Path={self.prefix()}/; Max-Age=0; HttpOnly; SameSite=Lax")])
                 n = int(self.headers.get("Content-Length", "0"))
                 if n > MAX_BYTES * 2:
                     raise Api(413, "Too large")
                 d = json.loads(self.rfile.read(n) or b"{}")
+                if usr.get("account") and path != "/api/copy":
+                    label = d.get("root") if path == "/api/guest" else (d.get("id") or "").partition("/")[0]
+                    if label:
+                        store.scoped_user(usr, label)
+                        if not store.can_open(usr, label):
+                            raise Api(403, "Unavailable project")
                 self.collaboration_target(path, d)
                 if features.identity(usr).ai:
                     raise Api(403, "Agent credentials are draft-only")
@@ -2489,7 +2562,7 @@ def make_handler(store, port, public_host):
                     if root not in store.roots or not store.can_open(usr, root):
                         raise Api(400, "Open a document first: a guest is invited to the project of the open document")
                     uid, token = auth.create_guest(role, roots=[root], start=d.get("start"))
-                    return self.send(200, {"id": uid, "pseudonym": pseudonym.get(root, uid), "role": role, "root": root, "token": token})
+                    return self.send(200, {"id": uid, "pseudonym": "Invited contributor" if usr.get("account") else pseudonym.get(root, uid), "role": role, "root": root, "token": token})
                 if path != "/api/presence" and not limits.ok(("w", usr["id"]), 60):
                     raise Api(429, "Too many changes in a minute. Wait a few seconds.")
                 if path == "/api/inbox/read":
@@ -2545,7 +2618,7 @@ def make_handler(store, port, public_host):
             except Api as e:
                 self.send(e.code, {"error": e.msg, **e.extra})
             except Exception as e:
-                sys.stderr.write(f"error in {self.command} {urlparse(self.path).path}: {type(e).__name__}: {e}\n")   # the details stay in the log; the browser gets a constant message
+                sys.stderr.write(f"Editor request failed: {type(e).__name__}\n")
                 self.send(500, {"error": PUBLIC_500})
 
     return H
@@ -2588,6 +2661,8 @@ def main():
     ap.add_argument("--port", type=int)
     ap.add_argument("--config", default=str(HERE / "config.json"))
     a = ap.parse_args()
+    if not accounts.DB and not os.getenv("OSOS_EDITOR_USERS"):
+        ap.error("Set OSOS_EDITOR_DB. JSON requires an explicit test fixture.")
     cfg = load_config(a.config)
     port = a.port or cfg["port"]
     store = Store(cfg)

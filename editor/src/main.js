@@ -1232,7 +1232,11 @@ document.querySelectorAll('#view-switch button').forEach((b) => b.addEventListen
 // ---- files ------------------------------------------------------------------------------------------------
 const SITE = location.pathname.startsWith('/edit/') ? location.origin : '';   // the site's own address, when the editor runs behind it
 async function siteJson(p) { if (!SITE) return null; try { const r = await fetch(SITE + p); return r.ok ? await r.json() : null; } catch { return null; } }
-function setName() { const n = $('#btn-name'); n.replaceChildren(el('i', { style: `background:${S.me.color || '#888'}` }), S.me.test_account ? 'Test account · ' + S.me.name : S.me.name || ''); }
+function setName() {
+  const n = $('#btn-name');
+  if (S.me.account) n.title = 'Open your account menu';
+  n.replaceChildren(el('i', { style: `background:${S.me.color || '#888'}` }), S.me.test_account ? 'Test account · ' + S.me.name : S.me.name || '');
+}
 /** J6: the first thing an invited reviewer sees, on every width: who she is here, the author's question, where to start, how to comment. The name chip shows it again. */
 function writingGuide() {
   return el('details', { class: 'writing-guide' }, el('summary', {}, 'How to contribute · راهنمای همکاری'),
@@ -1255,8 +1259,8 @@ function welcome(force) {
   if (paper) {
     go.textContent = 'Confirm pen name and start reading';
     box.replaceChildren(el('h3', {}, 'Your pen name is ', el('bdi', {}, S.me.name)),
-      el('p', {}, 'Only this pen name appears publicly in credits and History, and your real name never appears unless you choose it as your pen name.'),
-      el('p', {}, 'For a different name, contact the author before writing.'),
+      el('p', {}, S.me.account ? 'Public credit uses your pen name and profile address. Your writing and timing may also identify you.' : 'Only this pen name appears publicly in credits and History, and your real name never appears unless you choose it as your pen name.'),
+      S.me.account ? el('a', { href: '/account/' }, 'Edit your profile') : el('p', {}, 'For a different name, contact the author before writing.'),
       askText() ? el('p', { dir: 'auto' }, askText()) : null,
       el('div', { class: 'row end' }, go), writingGuide());
     box.hidden = false;
@@ -1266,12 +1270,16 @@ function welcome(force) {
     askText() ? el('div', { class: 'wq', dir: 'auto' }, el('div', { class: 'hint' }, 'The author asks you'), el('b', {}, askText())) : null,
     ent ? el('p', {}, 'Start with ', el('b', {}, ent.title || 'the paper'), '.') : null,
     el('p', {}, PHONE() ? 'Select a sentence, then tap Comment at the bottom. To propose new wording, type over the words: it is recorded as a suggestion.' : 'Select a sentence, then press Comment. To propose new wording, just type over the words: it is recorded as a suggestion, and the author accepts or declines it.'),
-    el('p', { class: 'hint' }, `You appear under a made-up name. Please do not write your own name, a city or a university. What you write is seen by the author and the invited reviewers, and is not public. Others in the document can see which section you are reading. Press your name at the top to read this again.`),
+    el('p', { class: 'hint' }, 'Leave out your real name, city and university. Other participants can see which section you are reading. Accepted work may become public.'),
     el('div', { class: 'row end' }, go)].filter(Boolean));
   box.hidden = false;
 }
-$('#btn-name').addEventListener('click', () => welcome(true));
-$('#btn-name').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); welcome(true); } });
+function openIdentity() {
+  if (S.me?.account) openMore();
+  else welcome(true);
+}
+$('#btn-name').addEventListener('click', openIdentity);
+$('#btn-name').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openIdentity(); } });
 const rootOf = (id) => id.split('/')[0];
 /** The project of a root: its title and home from the site's api/doors.json, when the root is tied to one (config "projects"). */
 function projectOf(root) {
@@ -1350,6 +1358,12 @@ async function openFile(id, opts = {}) {
   }
   try {
     const f = await api('api/file?id=' + encodeURIComponent(id));
+    if (f.me_role) {
+      S.me.role = f.me_role;
+      S.reviewer = f.me_role !== 'author';
+      $('#btn-version').hidden = S.reviewer;
+      $('#btn-guest').hidden = S.reviewer || !!S.me.guest;
+    }
     renderCtx.fileId = id;
     S.checks = []; api('api/checks?id=' + encodeURIComponent(id)).then((c) => { S.checks = c.checks || []; queueMargin(); }).catch(() => {});
     try { const b = await api('api/bib?id=' + encodeURIComponent(id)); renderCtx.bib = b.entries; renderCtx.bibFiles = b.files; } catch { renderCtx.bib = {}; renderCtx.bibFiles = []; }
@@ -1639,6 +1653,7 @@ function openMore() {
   const row = (label, fn, { sub, disabled } = {}) => el('button', { class: 'more-row', disabled: disabled || null, onclick: () => { closeModal(); setTimeout(fn, 0); } }, el('span', {}, label), sub ? el('span', { class: 'sub' }, sub) : null);
   const n = S.openCount || 0, dark = document.documentElement.dataset.theme === 'dark';
   const rows = [row('Comments' + (n ? ` (${n})` : ''), () => $('#btn-sheet').click(), { sub: 'Read and answer', disabled: !S.id })];
+  if (S.me.account) rows.push(row(S.me.test_account ? 'Test account · Settings' : 'Account settings', () => { location.href = '/account/'; }));
   if (S.resolvedLabel && !/\(0\)$/.test(S.resolvedLabel)) rows.push(row(S.resolvedLabel, () => { S.panel = true; renderPanel(); }, { disabled: !S.id }));
   rows.push(row('Discussion' + (S.discussN ? ` (${S.discussN})` : ''), () => $('#btn-discuss').click(), { sub: 'Write to everyone in this document', disabled: !S.id }),
     row('History', () => $('#btn-history').click(), { sub: 'Earlier versions of this file', disabled: $('#btn-history').disabled }));

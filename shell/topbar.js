@@ -188,6 +188,60 @@
   versBtn.addEventListener('click', function () { extra.classList.remove('ob-open'); moreBtn.setAttribute('aria-expanded', 'false'); });
   var bar = el('header', { id: 'osos-bar', role: 'banner' }, [brand, doorNav, searchBtn,
     el('div', { 'class': 'ob-search', role: 'search' }, [input, results])].concat(addTop ? [addTop] : [], langBtn ? [langBtn] : [], [moreBtn, extra, versSheet]));
+  var accountLang = ROOT === '/fa' ? '?lang=fa' : '';
+  function accountWord(en, fa) { return ROOT === '/fa' ? fa : en; }
+  var signIn = el('a', { 'class': 'ob-btn ob-signin', href: '/account/login/' + accountLang + (accountLang ? '&' : '?') + 'next=' + encodeURIComponent(location.pathname),
+    text: accountWord('Sign in', 'ورود') });
+  var account = el('div', { 'class': 'ob-account' }, [signIn]);
+  bar.insertBefore(account, versSheet);
+  function refreshAccount() {
+    account.replaceChildren(signIn);
+    fetch('/api/me', { cache: 'no-store', credentials: 'same-origin', redirect: 'error' })
+      .then(function (r) { return r.ok && r.json(); })
+      .then(function (me) {
+        if (!me || !me.signed_in || !/^[a-z][a-z0-9-]+$/.test(me.handle)) return;
+        var name = me.display_name;
+        var logout = el('form', { method: 'post', action: '/account/logout/' + accountLang }, [
+          el('input', { type: 'hidden', name: 'csrf', value: me.logout_csrf }),
+          el('input', { type: 'hidden', name: 'next', value: location.pathname }),
+          el('button', { type: 'submit', 'class': 'ob-btn', text: accountWord('Sign out', 'خروج') })
+        ]);
+        var menu = el('details', {}, [
+          el('summary', { 'class': 'ob-btn', 'aria-label': accountWord('Account', 'حساب') + ' · ' + name,
+            text: Array.from(name)[0] }),
+          el('div', { 'class': 'ob-account-links' }, [
+            el('bdi', { text: name }),
+            el('a', { href: '/account/' + accountLang, text: accountWord('Account settings', 'تنظیمات حساب') }),
+            logout
+          ])
+        ]);
+        var links = menu.lastChild;
+        if (me.can_edit) logout.before(el('a', { href: '/edit/', text: accountWord('Open editor', 'ویرایشگر') }));
+        if (me.profile_ready) links.firstChild.after(el('a', { href: ROOT + '/people/' + me.handle + '/',
+          text: accountWord('Your profile', 'نمایهٔ شما') }));
+        menu.firstChild.firstChild.replaceWith(el('span', { 'aria-hidden': 'true', 'class': 'ob-initial', text: Array.from(name)[0] }));
+        var caption = el('bdi', { 'class': 'ob-account-name', text: name });
+        menu.firstChild.appendChild(caption);
+        if (me.waiting !== null && me.waiting > 0) {
+          menu.firstChild.appendChild(el('span', { text: String(me.waiting) }));
+          links.firstChild.after(el('a', { href: '/edit/inbox/', text: accountWord('For you', 'برای شما') + ' · ' + me.waiting }));
+        }
+        if (me.test_account) menu.className = 'ob-test';
+        if (me.test_account) menu.lastChild.prepend(el('strong', { text: accountWord('Test account', 'حساب آزمایشی') }));
+        account.replaceChildren(menu);
+      }).catch(function () { /* Reading also works offline. */ });
+  }
+  refreshAccount();
+  window.addEventListener('pageshow', function (e) { if (e.persisted) refreshAccount(); });
+  document.addEventListener('click', function (e) {
+    if (!account.contains(e.target) && account.firstChild.open) account.firstChild.open = false;
+  });
+  account.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && account.firstChild.open) {
+      account.firstChild.open = false;
+      account.querySelector('summary').focus();
+    }
+  });
   if (NAV.contribute) {
     var contribute = el('a', { 'class': 'ob-contribute', href: EXFA ? '/fa/contribute/' : NAV.contribute.target,
       text: EXFA ? NAV.contribute.label_fa : NAV.contribute.label });

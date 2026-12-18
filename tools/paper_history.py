@@ -43,6 +43,11 @@ def profiles(root):
         profile = papers.read(file)
         name = profile.get('display_name')
         if name and profile.get('show', {}).get('commits', True) and not PRIVATE.search(name):
+            if profile.get('platform_account'):
+                # Use the stable, public address only. An old alias or a matching
+                # byline is not consent to connect those identities.
+                names['account:' + file.stem] = ('TEST ' if profile.get('test') else '') + name
+                continue
             for key in (profile.get('id'), file.stem, name):
                 if key:
                     names[key.casefold()] = name
@@ -60,6 +65,17 @@ def metadata(author, day, message, names, proposals, secrets, ai_source):
     suggested = values('Suggested-by|Proposed-by|Contributor|Author')
     credits = (suggested or [author]) + values('Co-authored-by')
     people = []
+    # A missing platform profile after deletion gets generic credit. Do
+    # not let another person's matching byline re-identify that account.
+    addresses = values('Account-credit')
+    if addresses:
+        credits = []
+        for address in addresses:
+            test = f'Account-credit: {address.strip()}\nTest-account: TEST' in message
+            missing = ('TEST ' if test else '') + 'a former contributor'
+            pen = names.get('account:' + address.strip(), missing)
+            if pen not in people:
+                people.append(pen)
     for value in credits:
         pen = value.split('<')[0].strip().casefold()
         if pen in names and names[pen] not in people:
@@ -145,7 +161,9 @@ KINDS = dict(added='افزوده', changed='ویرایش', removed='حذف', spl
 
 
 def describe(event, fa):
-    people = event['people'].copy()
+    people = [name.replace('a former contributor', 'مشارکت‌کنندهٔ پیشین')
+              if fa and name in ('a former contributor', 'TEST a former contributor') else name
+              for name in event['people']]
     if event['ai']:
         people.append('هوش مصنوعی' if fa else 'AI')
     labels = ['، '.join(people) if fa else ', '.join(people)]

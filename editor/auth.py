@@ -1,6 +1,6 @@
 """Invite links, sessions and roles for the OSOS editor (stdlib only). Used by server.py and tools/invite.py.
 
-Without OSOS_EDITOR_DB, state lives in editor/users.local.json (git-ignored, mode 600): users with a HASHED invite token, and sessions with
+Without OSOS_EDITOR_DB only explicit JSON test fixtures are supported. Users have a hashed invitation and sessions with
 HASHED cookie values. A token or cookie value is never stored in clear and never logged.
 Roles: author (everything), reviewer (comments, replies, resolve, suggestions only; limited to the roots listed for her).
 """
@@ -23,6 +23,7 @@ def h(s):
 
 @contextmanager
 def locked():
+    fixture_only()
     lock = USERS.with_suffix(".lock")
     lock.touch(mode=0o600, exist_ok=True)
     with open(lock) as f:
@@ -33,10 +34,16 @@ def locked():
             fcntl.flock(f, fcntl.LOCK_UN)
 
 
+def fixture_only():
+    if USERS.resolve() == (HERE / "users.local.json").resolve():
+        raise RuntimeError("Set OSOS_EDITOR_DB or point OSOS_EDITOR_USERS at a JSON test fixture")
+
+
 def load():
     if accounts.DB:
         with accounts.connect() as db:
             return accounts.snapshot(db)
+    fixture_only()
     try:
         return json.loads(USERS.read_text())
     except FileNotFoundError:
@@ -67,6 +74,8 @@ def edit():
 
 def test_account(user):
     """Recognize only scoped reviewer grants, including the two original fixtures."""
+    if user and user.get("account"):
+        return bool(user.get("test"))
     return bool(user and user.get("role") == "reviewer" and not user.get("guest")
                 and not user.get("bundle") and user.get("roots") == ["Open science paper"]
                 and (user.get("test_account") or user.get("name") in {"Linden Dunmore", "Mira Halloway"}))
@@ -119,12 +128,16 @@ def create_guest(role="reviewer", roots=None, start=None, real=None, token=None,
 
 
 def is_real_author(u):
+    if u.get("account") and u.get("roles", {}).get("*") not in ("maintainer", "author"):
+        return False
     return u.get("role") == "author" and not u.get("guest") and not u.get("sandbox")
 
 
 def pseudonym_of(u, project):
     """Pseudonym of a user in a project (one per person per project; see pseudonym.py). The author (not a guest) has ONE pen name,
     the one of the site's data/profile.yml, in every blind project, so the editor and the site name the same person the same way."""
+    if u.get("account"):
+        return u["name"]
     if is_real_author(u):
         pen = pseudonym.author_pen()
         if pen:
@@ -133,6 +146,8 @@ def pseudonym_of(u, project):
 
 
 def pseudonym_peek(u, project):
+    if u.get("account"):
+        return u["name"]
     if is_real_author(u):
         pen = pseudonym.author_pen()
         if pen:
@@ -220,6 +235,7 @@ def user_for_cookie(cookie):
     if accounts.DB:
         u = accounts.session(h(cookie))
         return None if not u or u["revoked"] or expired(u) else PersonSession(u)
+    fixture_only()
     try:
         m = USERS.stat().st_mtime_ns
     except FileNotFoundError:
