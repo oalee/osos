@@ -53,7 +53,9 @@ with sync_playwright() as p:
                 if pg.locator(".ob-dockadd:visible, .ob-add:visible").count(): fault(tag + " Add shows, but sending is not open")
                 if k == "research": pg.screenshot(path="%s/bar-%s-%d.png" % (OUT, lang, w))
                 if u.endswith('/papers/open-science-civic-tech/') and w == 1366:
-                    for key in ('errors', 'changes', 'results', 'discussion'):
+                    # Results is a link to its own page (UTFIX-EN), not an empty-panel button.
+                    assert pg.locator(f'a[data-tab="results"][href="/{lang}/papers/open-science-civic-tech/results/"]').count() == 1
+                    for key in ('errors', 'changes', 'discussion'):
                         tab = pg.locator(f'button[data-tab="{key}"]')
                         assert tab.locator('small').inner_text() == ('none yet' if lang == 'en' else 'هنوز موردی نیست')
                         tab.click()

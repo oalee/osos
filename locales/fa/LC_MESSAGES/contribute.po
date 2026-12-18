@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-18 18:52+0000\n"
+"POT-Creation-Date: 2026-12-18 19:17+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -39,14 +39,32 @@ msgstr ""
 " گزارش دهید. هنوز فرم عمومی برای درخواست دعوت یا گزارش خطا نداریم.\n"
 
 # AI draft: Codex, not reviewed by a person
+#. type: Title ##
 #: contribute.md
+#, no-wrap
 msgid "Contribute code"
 msgstr "مشارکت در توسعهٔ نرم‌افزار"
 
 # AI draft: Codex, not reviewed by a person
+#. type: Plain text
 #: contribute.md
-msgid "Pick a task from [Tasks to pick up](/contribute/tasks/) or explore the [system design](/how-it-works#parts). Use the [README](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/README.md) to run OSOS locally. [CONTRIBUTING](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/CONTRIBUTING.md) explains review, credit and privacy. You can prepare a patch now. There is no public channel to send it yet."
-msgstr "از [فهرست کارها](/contribute/tasks/) کاری انتخاب کنید یا [طراحی سامانه](/how-it-works#parts) را ببینید. برای اجرای محلی، [راهنمای راه‌اندازی](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/README.md) را بخوانید. [راهنمای مشارکت](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/CONTRIBUTING.md) دربارهٔ بازبینی، ثبت سهم افراد و حریم خصوصی است. هر دو راهنما به انگلیسی‌اند. می‌توانید تغییرات را آماده کنید، اما هنوز راه عمومی برای ارسالشان نداریم."
+msgid ""
+"Pick a task from [Tasks to pick up](/contribute/tasks/) or explore the "
+"[system design](/how-it-works#parts). Use the "
+"[README](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/README.md)"
+" to run OSOS locally. "
+"[CONTRIBUTING](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/CONTRIBUTING.md)"
+" explains review, credit and privacy. You can prepare a patch now. There is "
+"no public channel to send it yet."
+msgstr ""
+"از [فهرست کارها](/contribute/tasks/) کاری انتخاب کنید یا [طراحی "
+"سامانه](/how-it-works#parts) را ببینید. برای اجرای محلی، [راهنمای "
+"راه‌اندازی](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/README.md)"
+" را بخوانید. [راهنمای "
+"مشارکت](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/CONTRIBUTING.md)"
+" دربارهٔ بازبینی، ثبت سهم افراد و حریم خصوصی است. هر دو راهنما به "
+"انگلیسی‌اند. می‌توانید تغییرات را آماده کنید، اما هنوز راه عمومی برای "
+"ارسالشان نداریم."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
@@ -421,6 +439,7 @@ msgstr ""
 "بگذارید و تغییر دهید."
 
 # AI draft: Codex, not reviewed by a person
+#. type: Bullet: '- '
 #: contribute.md
 msgid "**Code** is available under the MIT licence."
 msgstr "**کد** با پروانهٔ MIT منتشر می‌شود."
@@ -449,9 +468,11 @@ msgstr ""
 "گزینه‌های دیگر در دست بررسی است."
 
 # AI draft: Codex, not reviewed by a person
+#. type: Bullet: '- '
 #: contribute.md
 msgid "**Reading papers requires no GitHub account or Git knowledge.**"
-msgstr "**برای خواندن مقاله‌ها به حساب گیت‌هاب یا آشنایی با گیت نیاز ندارید.**"
+msgstr ""
+"**برای خواندن مقاله‌ها به حساب گیت‌هاب یا آشنایی با گیت نیاز ندارید.**"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '

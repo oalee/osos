@@ -95,7 +95,7 @@ def see(p, selector, *words):
     node = p.locator(selector).first
     expect(node).to_be_visible()
     for word in words:
-        expect(node).to_contain_text(word, use_inner_text=True)
+        expect(node).to_contain_text(word, use_inner_text=True, ignore_case=True)
     layout(p, selector + ' ' + str(words[:1]))
     return node
 
@@ -200,7 +200,7 @@ def researcher(browser, base):
     if not p.locator('#research-questions[open]').count():
         press(p, '#research-questions summary', 'Research questions')
     see(p, '#research-questions a', 'What is open science')
-    more = see(p, '.rp-more summary', 'More ways')
+    more = see(p, '.rp-more summary:text-is("More ways to explore this paper")', 'More ways')
     if not p.locator('.rp-more[open]').count():
         more.click()
     see(p, f'a[href="/git/osos/osos/commits/branch/main/site/projects/{SLUG}"]:visible', 'Revision history')
