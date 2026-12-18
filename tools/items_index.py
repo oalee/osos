@@ -19,6 +19,7 @@ FACETS = dict(kind='kind', status='status', project='projects', topic='topics',
               language='languages', reviewed='review')
 SORTS = ('recent', 'newest', 'linked', 'help')
 SIZE = 50
+READER_QUESTIONS = ROOT/'site/reader-questions.yml'
 
 
 def read(path):
@@ -27,7 +28,7 @@ def read(path):
 
 def persian(value):
     # Keep suffixes separated even in older translations.
-    value = re.sub(r'\b(ادعا|خطا|ابزار|کار|مرکز|تصویر|نیاز|ویدیو|نظر|دستیار|ویرایشگر|رکورد|پیوند|مستند|نمودار|نقد|الگو|کاربرد|نما)ها', r'\1‌ها', value)
+    value = re.sub(r'\b(پیشنهاد|ادعا|خطا|ابزار|کار|مرکز|تصویر|نیاز|ویدیو|نظر|دستیار|ویرایشگر|رکورد|پیوند|مستند|نمودار|نقد|الگو|کاربرد|نما)ها', r'\1‌ها', value)
     return value.translate(str.maketrans('0123456789','۰۱۲۳۴۵۶۷۸۹'))
 
 
@@ -255,6 +256,32 @@ def collect(dist):
             (actual or [pairs[0][1]['answer']])[0], project=ids, count=len(actual),
             topics={t for p in ids for t in projects[p]['topics']})
         detail[key]['files'] = files
+    # Newer readers also publish plain-language answers, distinct from the
+    # research questions. Only index entries the reader actually renders.
+    if READER_QUESTIONS.is_file():
+        public = read(READER_QUESTIONS)
+
+        def reader_entry(entry, project, source, research=None):
+            title, answer = entry['en'][:2]
+            fa_title, fa_answer = entry['fa'][:2]
+            slug = slugify(title)
+            key = 'reader/'+slug
+            if research:
+                edges[key].add(research)
+                edges[research].add(key)
+            add(key, 'question', dict(title=title), '/en/questions/entry/'+slug+'/',
+                'site/reader-questions.yml', 'answered', answer, fa_title, fa_answer,
+                project=[project], topics=projects[project]['topics'], count=1)
+            detail[key].update(body_fa=persian(plain(fa_answer)), source=source)
+
+        for entry in public['faq']:
+            reader_entry(entry, 'osos', 'faq/')
+        for research, question in papers['questions'].items():
+            for project, _ in question['papers']:
+                entry = public['papers'].get(project, {}).get(research)
+                if entry and project in projects:
+                    reader_entry(entry, project, f'papers/{project}/questions/', 'research/'+research)
+
     history = dates({p for d in detail.values() for p in d.get('files',[d['path']])})
     for key, row in rows.items():
         d = detail[key]
@@ -461,7 +488,10 @@ def details(dist, rows, detail):
                     if lang not in r['languages']:
                         continue
                     body = f'<h1>{esc(title)}</h1><p>{tr(r["status"])} · {tr(r["review"])}</p>'
-                    body += f'<p>{esc(d["body"] if lang=="en" else local(r,"summary",lang))}</p>'
+                    text = d['body'] if lang=='en' else d.get('body_fa',local(r,'summary',lang))
+                    body += f'<p>{esc(text)}</p>'
+                    if d.get('source'):
+                        body += anchor(f'/{lang}/'+d['source'],tr('FAQ') if d['source']=='faq/' else tr('Questions'))
                     if d.get('case'):
                         body += anchor(f'/{lang}/projects/{d["case"]}/',tr('Project'))
                     if lang == 'en':

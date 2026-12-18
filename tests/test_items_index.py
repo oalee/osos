@@ -9,6 +9,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 from items_fixture import generate
 
@@ -71,7 +72,22 @@ class Items(unittest.TestCase):
                 self.assertIn('/en/questions/research/civic-technology/',page)
                 self.assertNotIn('Draft, written with AI',page)
                 self.assertIn('name="reviewed"',page)
-            items.build(dist)
+            curated = dist/'reader.yml'
+            curated.write_text('''faq:
+  - en: ["How does this work?", "Read the article.", "Article"]
+    fa: ["چگونه کار می‌کند؟", "مقاله را بخوانید.", "مقاله"]
+papers:
+  osos:
+    civic-technology:
+      en: ["Can I inspect a study?", "Yes, read the study."]
+      fa: ["می‌توانم پژوهش را بررسی کنم؟", "بله، پژوهش را بخوانید."]
+''')
+            with patch.object(items,'READER_QUESTIONS',curated):
+                items.build(dist)
+            reader = (dist/'fa/questions/entry/can-i-inspect-a-study/index.html').read_text()
+            self.assertIn('پژوهش را بخوانید',reader)
+            self.assertIn('/fa/papers/osos/questions/',reader)
+            self.assertIn('/en/questions/research/civic-technology/',reader)
             detail = (dist/qa.strip('/')/'index.html').read_text()
             self.assertIn('Existing Q&amp;A',detail)
             self.assertEqual(detail.count('item-back'),1)

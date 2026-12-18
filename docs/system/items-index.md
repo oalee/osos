@@ -73,3 +73,8 @@ all static facet and sort pages and pagination from normalized rows. Its
 budgets are 15 seconds, 100 KB raw and 15 KB gzip for the first English
 list before shared shell injection. Browser layout and full site build
 time require separate integration checks.
+
+When the reader Q&A hook is present, the index also reads its curated
+`site/reader-questions.yml`. It includes the additional FAQ answers and
+only the public paper entries selected by the papers hook. Plain-language
+questions and their corresponding research questions link to one another.
