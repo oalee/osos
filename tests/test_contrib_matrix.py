@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+from time import perf_counter
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -14,7 +15,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'tests/scenarios'), str(ROOT / 'tools'), str(ROOT)]
 from contrib import CASES
-from say import server as say
+from say import join_requests, reader_reports, server as say
 import open_queue
 
 PUBLIC = dict(zip(
@@ -28,6 +29,16 @@ PRIVATE = {'wording', 'citation', 'passage', 'co-write', 'ai-draft', 'owner', 'a
 
 
 class Matrix(unittest.TestCase):
+    def private_paper(self, home):
+        import pw_collab_journey as journey
+        self.enterContext(patch.dict(os.environ))
+        # The editor caches configuration on import. Rebind it for subsequent fixtures too.
+        if 'server' in sys.modules:
+            import server
+            self.enterContext(patch.object(server.auth, 'USERS', home / 'users.json'))
+            self.enterContext(patch.object(server.privacy_scan, 'LISTS', [home / 'words']))
+        return journey.Fixture(home)
+
     def test_scenarios(self):
         self.assertEqual(len(CASES), 33)
         self.assertEqual(set(CASES), set(PUBLIC) | PRIVATE)
@@ -58,25 +69,50 @@ class Matrix(unittest.TestCase):
         self.assertFalse({'problem', 'reason', 'metoo', 'report'} & open_queue.APPROVABLE)
         self.assertTrue({'proposal', 'idea'} <= open_queue.APPROVABLE)
 
+    @unittest.skipUnless((ROOT/'tests/pw_collab_journey.py').exists(), 'requires SCENARIOS-01 fixture')
     def test_inbox_workload(self):
-        # Acceptance fixture for INBOX. Count attention groups, never merge senders or decisions.
-        rows = [(store, i, f'target {i}', 'typo', 'page 4')
-                for store in ('report', 'join', 'open', 'change') for i in range(100)]
-        for i in range(14):
-            rows[i] = ('report', i, 'line 1', 'typo', 'page 4')
-        rows[14] = ('report', 14, 'line 1', 'typo', 'page 5')
-        rows[15] = ('report', 15, 'line 1', 'wrong number', 'page 4')
-        groups = Counter((store, target, reason, evidence)
-                         for store, _, target, reason, evidence in rows)
-        self.assertEqual(len({(store, i) for store, i, *_ in rows}), 400)
-        self.assertEqual(groups.most_common(1)[0][1], 14)
-        self.assertEqual(len(groups), 387)
+        # Four private fixture stores, no inferences about UI latency or a human decision.
+        with tempfile.TemporaryDirectory() as work:
+            home = Path(work)
+            f = self.private_paper(home)
+            pending = home / 'pending.jsonl'
+            joins = join_requests.Inbox(pending)
+            reports = reader_reports.Queue(home / 'reports', b'x' * 32, lambda _: False, enabled=True)
+            changes = f.store.threads.legacy(f.fid)
+            changes.parent.mkdir(parents=True, exist_ok=True)
+            with changes.open('w') as stream, patch.object(say, 'PENDING', str(pending)):
+                for i in range(100):
+                    values = join_requests.validate(dict(kind='join', pen='Finch', area='Methods',
+                                                         text=f'Offer {i}', track='paper'))
+                    self.assertTrue(joins.submit(*values))
+                    self.assertTrue(say.store(dict(project='open', kind='idea', part='new',
+                                                    id=f'idea{i}', text=f'Idea {i}')))
+                    # Spread visits over two minutes. Fourteen repeat the very same typo.
+                    with patch.object(reader_reports.time, 'time', return_value=1700000000 + 2*i):
+                        reports.submit(f'visitor {i}', slug=reader_reports.PAPER, lang='en', version=1,
+                                       anchor=f'p-study-{1 if i < 16 else i}', problem='Number' if i == 15 else 'Typo',
+                                       evidence='page 5' if i == 14 else 'page 4')
+                    item = dict(kind='change', id=f'change{i}', uid='reader', author='Dana',
+                                status='open', summary=f'Edit {i}', suggestions=[], claims=[])
+                    stream.write(json.dumps(item) + '\n')
+            start = perf_counter()
+            # Use the same filter as open_queue.list without its side effect of marking items seen.
+            ideas = [json.loads(line) for line in pending.read_text().splitlines()]
+            offers, edits, errors = joins.listing(), f.store.thread_list(f.fid), reports.waiting()
+            self.assertEqual([len(rows) for rows in (offers, edits, errors, ideas)], [100] * 4)
+            self.assertTrue(all(i['project'] == 'open' for i in ideas))
+            keys = ('slug', 'lang', 'version', 'anchor', 'problem', 'evidence')
+            counts = Counter(tuple(body[k] for k in keys) for _, body in errors)
+            self.assertEqual(counts.most_common(1)[0][1], 14)
+            self.assertEqual(sum(map(len, (offers, edits, ideas, counts))), 387)
+            self.assertEqual(len(reports.waiting()), 100)
+            print(f'Fixture read and grouping only, 400 submissions in {1000*(perf_counter()-start):.1f} ms')
 
     @unittest.skipUnless((ROOT/'tests/pw_collab_journey.py').exists(), 'requires SCENARIOS-01 fixture')
     def test_invited_citation_and_disclosure(self):
         import pw_collab_journey as journey
-        with tempfile.TemporaryDirectory() as work, patch.dict(os.environ):
-            f = journey.Fixture(Path(work))
+        with tempfile.TemporaryDirectory() as work:
+            f = self.private_paper(Path(work))
             import server
             import proposals
             s = f.store

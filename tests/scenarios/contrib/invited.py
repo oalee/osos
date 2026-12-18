@@ -37,6 +37,7 @@ def submit(ctx, *, reference=False, assistant=False):
     expect(status.locator('.proposal-diff ins').first).to_contain_text(change.split()[0].rstrip(","))
     assert change not in ctx.f.render()
     owner.reload()
+    expect(owner.locator('#rich .ProseMirror')).to_contain_text('Water flows')
     owner.click('#btn-changes')
     expect(owner.locator('.chpara .ad').first).to_contain_text(change.split()[0].rstrip(","))
     if reference:
