@@ -1,0 +1,11 @@
+# Template only. NOT INSTALLED. Scheduling is OFF.
+[Unit]
+Description=OSOS health checks every five minutes
+
+[Timer]
+OnCalendar=*:0/5
+AccuracySec=10s
+Unit=osos-health.service
+
+[Install]
+WantedBy=timers.target
