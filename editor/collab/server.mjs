@@ -5,6 +5,7 @@
 //   - writes the text back through the Python service about a second after typing (it merges with changes made outside).
 // Usage: node collab/server.mjs   env: PORT (8131), PY (http://127.0.0.1:8130), SECRET_FILE
 import { WebSocketServer } from 'ws';
+import { trackOwners } from './owners.mjs';
 import { watchAccess } from './access.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -48,6 +49,7 @@ async function getDoc(id) {
     const f = await py('/api/collab/load?id=' + encodeURIComponent(id));
     d.base = { text: f.text, version: f.version };
     ydoc.transact(() => d.ytext.insert(0, f.text), 'init');
+    d.owners = trackOwners(d.ytext);
     ydoc.on('update', (update, origin) => {
       const enc = encoding.createEncoder(); encoding.writeVarUint(enc, MSG_SYNC); sync.writeUpdate(enc, update);
       const m = encoding.toUint8Array(enc);
@@ -88,8 +90,10 @@ async function write(d, outside = false) {
   d.writing = true;
   try {
     const text = d.ytext.toString(), uids = [...d.dirty];
-    const r = await py('/api/collab/write', { method: 'POST', body: { id: d.id, text, base_version: d.base.version, base_text: d.base.text, uids } });
-    for (const u of uids) d.dirty.delete(u);
+    d.dirty.clear(); // edits during the request belong to the next batch
+    const owners = Object.fromEntries(d.owners);
+    const r = await py('/api/collab/write', { method: 'POST', body: { id: d.id, text, base_version: d.base.version, base_text: d.base.text, uids, owners } })
+      .catch(error => { for (const uid of uids) d.dirty.add(uid); throw error; });
     if (r.text !== text) {
       if (d.ytext.toString() === text) {
         const [p, s] = prefixSuffix(text, r.text);
