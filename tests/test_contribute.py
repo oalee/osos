@@ -63,7 +63,7 @@ class Contributor(unittest.TestCase):
                     self.assertFalse(doc.select('#paper, [data-paper]'))
                     self.assertNotIn(t['plain']['none'], doc.main.text)
                     self.assertEqual({a['href'] for a in doc.select('#plain a')},
-                                     {'/fa/questions/', '/fa/faq/', '/fa/learn/'})
+                                     {'/fa/questions/?tab=help', '/fa/faq/', '/fa/learn/'})
                     self.assertTrue(doc.select_one('bdi[dir=ltr]').text)
                 else:
                     self.assertFalse(doc.select('#plain'))

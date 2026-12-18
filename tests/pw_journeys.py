@@ -141,6 +141,20 @@ def follow(p, base, path, text=None):
     layout(p, path)
 
 
+def find_sources(browser, base):
+    """Three taps from the unchanged landing to an evidenced gap."""
+    for lang in ('en','fa'):
+        p = page(browser,base,phone=True,fa=lang=='fa')
+        visit(p,base,f'/{lang}/')
+        press(p,'.ob-dockdoor[data-door="problems"]')
+        press(p,'.item-tabs a[data-tab="help"]')
+        see(p,'.item-tabs a[aria-current="page"]','Needs help' if lang=='en' else 'کمک می‌خواهد')
+        need = 'sources' if lang=='en' else 'منبع'
+        press(p,f'.item-row:has(strong:text("{need}")) h2 a')
+        see(p,'#needs',need)
+        p.context.close()
+
+
 def tasks(browser, base):
     for lang in ('en', 'fa'):
         for phone in (True, False):
@@ -390,7 +404,7 @@ def main():
     parser.add_argument('BASE', nargs='?', default=DEFAULT, type=origin)
     parser.add_argument('--fixture', action='store_true', help=argparse.SUPPRESS)
     args = parser.parse_args()
-    jobs = [(farsi, args.BASE), (researcher, args.BASE), (tasks, args.BASE)]
+    jobs = [(find_sources, args.BASE), (farsi, args.BASE), (researcher, args.BASE), (tasks, args.BASE)]
     if args.fixture:
         jobs.append((collaborator, json.load(sys.stdin)))
     else:

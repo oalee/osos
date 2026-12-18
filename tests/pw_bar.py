@@ -7,8 +7,8 @@ BASE = os.environ.get("BASE", "http://127.0.0.1:8094")
 OUT = os.environ.get("OUT", "/out")
 IDS = ["learn", "research", "papers", "ideas", "problems", "about"]
 N = len(IDS)
-SAMPLES = {"learn": "/en/what-is-science/", "ideas": "/explore/#/ideas", "problems": "/en/problems/", "research": "/en/projects/", "about": "/en/about/"}
-FA_SAMPLES = {"learn": "/fa/what-is-science/", "research": "/fa/projects/", "about": "/fa/about/"}
+SAMPLES = {"learn": "/en/what-is-science/", "ideas": "/en/ideas/", "problems": "/en/problems/", "research": "/en/projects/", "about": "/en/about/"}
+FA_SAMPLES = {"ideas": "/fa/ideas/", "learn": "/fa/what-is-science/", "research": "/fa/projects/", "about": "/fa/about/"}
 # Check both indexes and detail routes.
 EXTRA = {"en": ["/en/contribute/", "/en/contribute/rules/", "/en/contribute/tasks/", "/en/papers/", "/en/papers/open-science-civic-tech/", "/en/questions/", "/en/questions/research/open-science/"],
          "fa": ["/fa/contribute/", "/fa/contribute/rules/", "/fa/contribute/tasks/", "/fa/papers/", "/fa/papers/open-science-civic-tech/", "/fa/questions/"]}
