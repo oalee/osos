@@ -161,7 +161,7 @@ def index(lg, d, mem):
         prev = c["year"]
     ml, test_members = [], []
     for m in mem:
-        if m.get("former"):
+        if m.get("former") or not m.get("listed", True):
             continue
         about = ""
         if lg == "fa" and m.get("about_fa"):

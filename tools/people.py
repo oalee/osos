@@ -31,20 +31,23 @@ def pages(slug):
 def contributions(records):
     """Aggregate only explicit public credits. No matching on display names."""
     counts = defaultdict(Counter)
-    fmt = ("--format=%(trailers:key=Change,valueonly,separator=)%x1f"
-           "%(trailers:key=Contributor,valueonly,separator=%x2c)")
     if os.path.exists(os.path.join(ROOT, ".git")):
-        history = subprocess.check_output(["git", "-C", ROOT, "log", fmt, "--", "site/projects",
+        history = subprocess.check_output(["git", "-C", ROOT, "log", "-z", "--format=%B",
+                                           "--grep=^Account-credit: ", "--", "site/projects",
                                            ":(exclude,icase)site/projects/*wlf*"], text=True, errors="replace")
-        for line in history.splitlines():
-            change, _, handles = line.partition("\x1f")
-            key = {"accept": "accepted", "comment": "comments"}.get(change)
-            if key:
-                for handle in set(handles.split(",")):
-                    if handle:
-                        counts[handle][key] += 1
+        for message in history.split("\0"):
+            # A draft disclaimer following the trailers hides them from Git's
+            # trailers formatter. Only consider the last attribution block.
+            body = message.rstrip().removesuffix("AI draft, not reviewed by a person.").rstrip()
+            lines = body.rpartition("\n\n")[2].splitlines()
+            changes = [line for line in lines if line.startswith("Change: ")]
+            if changes in (["Change: accept"], ["Change: comment"]):
+                key = "accepted" if changes[0] == "Change: accept" else "comments"
+                for line in set(lines):
+                    if line.startswith("Account-credit: "):
+                        counts[line.removeprefix("Account-credit: ").strip()][key] += 1
     for record in records:
-        if "wlf" in record.get("scope", "").lower():
+        if "wlf" in (record.get("scope") or "").lower():
             continue
         handle = (record.get("fields") or {}).get("Contributor")
         if isinstance(handle, str):
@@ -87,6 +90,7 @@ def main(argv):
         out["about_fa"] = y.get("about_fa") if on("about") else None
         out["test"] = bool(y.get("test") or "test account" in (y.get("role") or "").lower())
         out["former"] = bool(y.get("former"))
+        out["listed"] = bool(y.get("listed", True))
         out["contributions"] = {k: credits[out["id"]][k] for k in ("accepted", "comments", "records")}
         people.append(out)
     data = {"generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

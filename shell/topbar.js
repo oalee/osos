@@ -212,11 +212,11 @@
           el('div', { 'class': 'ob-account-links' }, [
             el('bdi', { text: name }),
             el('a', { href: '/account/' + accountLang, text: accountWord('Account settings', 'تنظیمات حساب') }),
-            el('a', { href: '/edit/', text: accountWord('Open editor', 'ویرایشگر') }),
             logout
           ])
         ]);
         var links = menu.lastChild;
+        if (me.can_edit) logout.before(el('a', { href: '/edit/', text: accountWord('Open editor', 'ویرایشگر') }));
         if (me.profile_ready) links.firstChild.after(el('a', { href: ROOT + '/people/' + me.handle + '/',
           text: accountWord('Your profile', 'نمایهٔ شما') }));
         menu.firstChild.firstChild.replaceWith(el('span', { 'aria-hidden': 'true', 'class': 'ob-initial', text: Array.from(name)[0] }));
@@ -224,7 +224,7 @@
         menu.firstChild.appendChild(caption);
         if (me.waiting !== null && me.waiting > 0) {
           menu.firstChild.appendChild(el('span', { text: String(me.waiting) }));
-          links.firstChild.after(el('a', { href: '/edit/', text: accountWord('For you', 'برای شما') + ' · ' + me.waiting }));
+          links.firstChild.after(el('a', { href: '/edit/inbox/', text: accountWord('For you', 'برای شما') + ' · ' + me.waiting }));
         }
         if (me.test_account) menu.className = 'ob-test';
         if (me.test_account) menu.lastChild.prepend(el('strong', { text: accountWord('Test account', 'حساب آزمایشی') }));

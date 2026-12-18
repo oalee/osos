@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import warnings
 from unittest.mock import patch
 
 import yaml
@@ -13,10 +14,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import people
 import people_pages
+import paper_history
 
 
 class Pages(unittest.TestCase):
     def setUp(self):
+        self.enterContext(warnings.catch_warnings())
+        warnings.filterwarnings("ignore", category=ResourceWarning, module="people.*")
         self.repo = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.enterContext(patch.object(people, "ROOT", str(self.repo)))
         self.dist = self.repo / "out"
@@ -35,7 +39,7 @@ class Pages(unittest.TestCase):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(str(i))
             self.git("add", "site")
-            self.git("commit", "-qm", f"Example\n\nChange: {change}\nContributor: example-pen")
+            self.git("commit", "-qm", f"Example\n\nChange: {change}\nAccount-credit: example-pen\n\nAI draft, not reviewed by a person.")
         records = [dict(kind="decision", scope="osos", fields={"Contributor": "example-pen"},
                         id="D-472", title="Never expose internal fields"),
                    dict(kind="idea", scope="osos", fields={"Contributor": "somebody-else"}),
@@ -50,6 +54,19 @@ class Pages(unittest.TestCase):
 
     def inject(self):
         subprocess.run([sys.executable, "-B", ROOT/"tools/inject_topbar.py", self.dist], check=True)
+
+    def test_stable_credit(self):
+        def credit(extra=""):
+            names = paper_history.profiles(self.repo)
+            message = "A change\n\nChange: accept\nSuggested-by: Old Pen\nAccount-credit: example-pen" + extra
+            event = paper_history.metadata("Owner", "2026-01-01", message, names, {}, set(), False)
+            return event["people"]
+        self.assertEqual(credit(), ["TEST Example Pen"])
+        self.profile.write_text(self.profile.read_text().replace("Example Pen", "New Pen"))
+        self.assertEqual(credit(), ["TEST New Pen"])
+        self.profile.unlink()
+        self.assertEqual(credit(), ["a former contributor"])
+        self.assertEqual(credit("\nTest-account: TEST"), ["TEST a former contributor"])
 
     def test_build(self):
         people.main([str(self.dist)])
@@ -83,6 +100,15 @@ class Pages(unittest.TestCase):
             id="example-pen", display_name="<script>", about_fa="<img src=x>", projects=[]))
         self.assertNotIn("<img", page)
         self.assertIn("&lt;script&gt;", page)
+
+    def test_unlisted(self):
+        self.profile.write_text(self.profile.read_text() + "listed: false\n")
+        people.main([str(self.dist)])
+        people_pages.build(self.dist)
+        for lang in ("en", "fa"):
+            base = self.dist / lang / "people"
+            self.assertNotIn("example-pen", (base / "index.html").read_text())
+            self.assertTrue((base / "example-pen/index.html").is_file())
 
 
 if __name__ == "__main__":
