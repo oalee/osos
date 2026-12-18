@@ -10,8 +10,8 @@ Run by tools/build_hooks/zzzzzzzzzzzzz-paper-workspace.sh after the papers hook 
        questions   the research questions the paper answers (open = the paper says it has not tested it yet)
        changes     change requests ACCEPTED on the paper: commits of the manuscript with a Change-request trailer (open = 0 here)
        versions    paper/<slug>/vN tags, from /api/papers/<slug>/versions.json when the versions hook made it
-       errors, results, discussion   0 until something is published for the paper
-       life        brought 1 (the paper), evidence 0, doubted = open questions, carried = accepted change requests
+       errors, discussion   0 until something is published for the paper
+       life        brought 1 (the paper), evidence = public findings and claims, doubted = open questions, carried = accepted change requests
      propose_url and report_url exist only for papers on the editor's allow-list (editor/config.json "proposals"); the WLF study is
      refused by proposals.forbidden() whatever the config says. Everything else gets null.
   2. shell/paper-bar.js and paper-bar.css are copied to /en/_app/ and linked from every built page that holds <div id="paper-bar">.
@@ -71,14 +71,23 @@ def activity(slug, rec, dist, allow):
     if slug in allow:
         label, doc = allow[slug]
         pid = EDIT + "#" + quote(f"{label}/{doc}", safe="")
-    counts = {"errors": (0, 0), "questions": (oq, nq), "changes": (0, nc), "results": (0, 0), "discussion": (0, 0), "versions": (0, len(versions))}
+    # Use the exact public feed produced earlier in this build. Never read a private queue.
+    total = 0
+    feed = dist / "api/papers" / slug / "results.json"
+    if not proposals.forbidden(slug) and feed.is_file():
+        data = json.loads(feed.read_text())
+        if data["slug"] != slug:
+            raise ValueError(f"Results feed does not belong to {slug}")
+        total = len(data["findings"]) + len(data["claims"])
+    results_url = f"/en/papers/{slug}/results/" if total else None
+    counts = {"errors": (0, 0), "questions": (oq, nq), "changes": (0, nc), "results": (0, total), "discussion": (0, 0), "versions": (0, len(versions))}
     return {
         "schema_version": 1, "slug": slug,
         "version": {"number": latest.get("number"), "day": latest.get("day") or rec.get("date"), "tag": latest.get("tag"), "pdf_url": latest.get("pdf_url")},
         "counts": {k: {"open": o, "total": t} for k, (o, t) in counts.items()},
-        "life": {"brought": 1 if "source" in rec else 0, "evidence": 0, "doubted": oq, "carried": nc},
+        "life": {"brought": 1 if "source" in rec else 0, "evidence": total, "doubted": oq, "carried": nc},
         "tab_urls": {"read": url, "errors": None, "questions": url + "#research-questions" if nq else None,
-                     "changes": None, "results": None, "discussion": None, "versions": latest and f"/en/papers/{slug}/versions/" or None},
+                     "changes": None, "results": results_url, "discussion": None, "versions": latest and f"/en/papers/{slug}/versions/" or None},
         "propose_url": pid + "&go=propose" if pid else None,
         "report_url": pid + "&raise=error" if pid else None,
     }
