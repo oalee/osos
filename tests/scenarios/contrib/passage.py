@@ -9,6 +9,6 @@ def run(ctx):
         ctx.gaps[0] = 'THREAD · only authors can resolve paragraph comments'
         author = ctx.pages[0]
         author.locator('#toolbar').get_by_text('Paragraph comments', exact=True).click()
-        panel = author.get_by_role('dialog', name='Paragraph comments')
+        panel = author.get_by_role('dialog', name='Discussion')
         panel.get_by_role('button', name='Resolve', exact=True).click()
         panel.get_by_role('button', name='Reopen', exact=True).wait_for()

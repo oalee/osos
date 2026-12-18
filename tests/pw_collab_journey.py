@@ -262,7 +262,7 @@ def drive(pw, f, origin):
 
     def discussion(page):
         page.locator("#toolbar").get_by_text("Paragraph comments", exact=True).click()
-        return page.get_by_role("dialog", name="Paragraph comments")
+        return page.get_by_role("dialog", name="Discussion")
 
     rev = sign("Dana Reviewer", "reviewer")
     rev.goto(reading)
@@ -291,17 +291,20 @@ def drive(pw, f, origin):
     expect(rev.locator("#rich .sg-add").first).to_contain_text("Firstly")
     shot(rev, "03-copy")
     panel = discussion(rev)
-    panel.get_by_label("Quote from the paragraph").fill("narrow channel")
+    paragraph = panel.get_by_label("Paragraph", exact=True)
+    if not paragraph.input_value():
+        paragraph.select_option(index=1)
     panel.get_by_label("Start a thread").fill("Check this description.")
-    panel.get_by_role("button", name="Comment", exact=True).click()
+    panel.get_by_role("button", name="Send comment", exact=True).click()
     expect(panel.locator("article")).to_contain_text("Check this description.")
     panel.get_by_text("Close", exact=True).click()
     panel = discussion(owner)
-    panel.get_by_label("Your reply").fill("Checked.")
+    panel.locator("summary").first.click()
+    panel.get_by_label("Reply", exact=True).fill("Checked.")
     panel.get_by_text("Reply", exact=True).click()
     expect(panel.locator("article")).to_contain_text("Checked.")
     panel.get_by_text("Resolve", exact=True).click()
-    expect(panel.locator("article")).to_contain_text("resolved")
+    expect(panel.locator("article")).to_contain_text("Resolved")
     shot(owner, "04-thread")
     panel.get_by_text("Close", exact=True).click()
     rev.click("#cp-send")
