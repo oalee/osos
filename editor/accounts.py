@@ -74,17 +74,21 @@ def redeem(invite, digest, lifetime):
     with connect(write=True) as db:
         row = db.execute("SELECT profile FROM grants WHERE invite=?", (invite,)).fetchone()
         if not row:
-            return None
+            return None, "invalid"
         u = json.loads(row[0])
         now = time.time()
         expiry = min(now + lifetime, u.get("expires") or float("inf"))
-        if u["revoked"] or u.get("spent") or expiry <= now:
-            return None
+        if u["revoked"]:
+            return None, "revoked"
+        if expiry <= now:
+            return None, "expired"
+        if u.get("spent"):
+            return None, "used"
         u.update(spent=True, last_seen=time.strftime("%Y-%m-%dT%H:%M:%S%z"))
         db.execute("UPDATE grants SET profile=? WHERE invite=?", (json.dumps(u), invite))
         db.execute("DELETE FROM sessions WHERE expires<=?", (now,))
         db.execute("INSERT INTO sessions VALUES(?,?,?)", (digest, u["id"], expiry))
-        return u
+        return u, None
 
 
 def session(digest):
