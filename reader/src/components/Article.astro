@@ -43,7 +43,7 @@ const diffHint = lang === 'en' && it?.kind === 'topic' ? { plain: 'AI plain vers
 // ONE status line per page (after the first paragraph): AI draft + a door that works today (how to take part)
 const escH = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const statusText = it?.kind === 'work' && it.prov?.label ? it.prov.label : T.testing;
-const statusHtml = `<p class="testnote" data-pagefind-ignore>${escH(statusText)} <a href="/${lang}/contribute/">${escH(T.errorLink)}</a>.</p>`;
+const statusHtml = `<p class="testnote" data-pagefind-ignore>${statusText === T.testing ? `<span data-ai-draft>${escH(statusText)}</span>` : escH(statusText)} <a href="/${lang}/contribute/">${escH(T.errorLink)}</a>.</p>`;
 const withTest = (html) => (html && html.includes('</p>') ? html.replace('</p>', `</p>${statusHtml}`) : (html ? html + statusHtml : html));
 const hasLead = !!p.lead;
 const fixL = (h) => (h || '').replaceAll('{L}', '/' + lang);

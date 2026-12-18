@@ -30,3 +30,9 @@ html[dir=rtl] :is(.ol-today,.ld-today,.vd-today) h2{letter-spacing:0;font-size:1
 /* the one line about AI: "AI draft (model), not reviewed by a person." Said one way on every page; the model name is kept where it is known. */
 .ol-ai,.ainote.aid,.ai-line{font-size:14px;line-height:1.45;color:var(--muted,var(--ob-muted));margin:0 0 10px}
 .bar .note,.casefoot .note{font-size:13.5px;color:var(--muted,var(--ob-muted))}
+
+button.osos-term, button.osos-draft {
+  display:inline; font:inherit; color:inherit; background:none; border:0; padding:0;
+  text-decoration:underline dotted; text-underline-offset:.2em; cursor:pointer; text-align:start;
+}
+button.osos-draft { font-size:max(14px, 1em); }

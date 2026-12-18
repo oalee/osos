@@ -106,7 +106,8 @@ export function renderNode(n, ctx) {
       if ((n.class || '').includes('osos-testing')) { ctx.testing = ctx.testing || textOf((n.children || []).filter((c) => c.type !== 'admonitionTitle')); return ''; }
       const title = (n.children || []).find((c) => c.type === 'admonitionTitle');
       const rest = (n.children || []).filter((c) => c.type !== 'admonitionTitle');
-      return `<aside class="adm adm-${esc(n.kind || 'note')}"><p class="adm-t">${title ? renderNodes(title.children, ctx) : esc(n.kind || 'Note')}</p>${renderNodes(rest, ctx)}</aside>`;
+      const heading = title ? renderNodes(title.children, ctx) : esc(n.kind || 'Note');
+      return `<aside class="adm adm-${esc(n.kind || 'note')}"><p class="adm-t">${ctx.lang === 'fa' && /^note$/i.test(heading) ? 'یادداشت' : heading}</p>${renderNodes(rest, ctx)}</aside>`;
     }
     case 'grid': return `<div class="cards">${kids()}</div>`;
     case 'card': {
