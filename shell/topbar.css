@@ -143,3 +143,7 @@ body:has(#ob-versheet:not([hidden])) .ob-dock{display:none}
   #osos-bar .ob-morebtn{display:none}
 }
 #osos-bar .ob-add>span:first-child{margin-inline-end:.35em}
+.ob-footdet>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:.4em;list-style:none}
+.ob-footdet>summary::-webkit-details-marker{display:none}
+.ob-footdet>summary::after{content:"+";font-weight:400}
+.ob-footdet[open]>summary::after{content:"−"}

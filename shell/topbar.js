@@ -169,7 +169,9 @@
   mark();
   /* the foot of every page: the other parts of the site and the Explorer's Status page */
   var foot = el('footer', { 'class': 'ob-foot', 'aria-label': W('parts', 'All parts') });
-  foot.appendChild(el('p', { 'class': 'ob-footh', text: W('parts', 'All parts') }));
+  /* closed by default (2026-12-18, the author found the long list too heavy): one line "All parts", opened on demand */
+  var fdet = el('details', { 'class': 'ob-footdet' }, [el('summary', { 'class': 'ob-footh', text: W('parts', 'All parts') })]);
+  foot.appendChild(fdet);
   var FAPAGES = /^\/en\/(learn|what-is-science|wiki|people|projects|papers|problems|dashboard|vision|how-it-works|roadmap|decisions|finances|provenance|contribute|about)\//;
   function fhref(h) { return ROOT === '/fa' && FAPAGES.test(h) ? '/fa/' + h.slice(4) : h; }   /* Farsi pages link to the Farsi mirror where the page has one */
   var fgrid = el('div', { 'class': 'ob-footgrid' });
@@ -179,7 +181,7 @@
     if (g[0] === 'About' && NAV.status) ul.appendChild(el('li', {}, [el('a', { href: NAV.status.target, text: NAV.status.label })]));
     fgrid.appendChild(el('section', { 'class': 'ob-footcol' }, [el('h2', { 'class': 'ob-footgh' }, [el('a', { href: fa ? fhref(g[1]) : g[1], text: fa ? g[2] : g[0] })]), ul]));
   });
-  foot.appendChild(fgrid);
+  fdet.appendChild(fgrid);
   searchBtn.onclick = function () {
     var open = !bar.classList.contains('ob-searching');
     bar.classList.toggle('ob-searching', open); searchBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
