@@ -12,6 +12,9 @@ IDS = ["learn", "research", "ideas", "problems", "about"]
 N = len(IDS)
 SAMPLES = {"learn": "/en/what-is-science/", "ideas": "/explore/#/ideas", "problems": "/en/problems/", "research": "/en/projects/", "about": "/en/about/"}
 FA_SAMPLES = {"learn": "/fa/what-is-science/", "research": "/fa/projects/", "about": "/fa/about/"}
+# more addresses of the Research door: the papers, a paper, the questions (Farsi pages count as the English address)
+EXTRA = {"en": ["/en/papers/", "/en/papers/open-science-civic-tech/", "/en/questions/", "/en/questions/research/open-science/"],
+         "fa": ["/fa/papers/", "/fa/papers/open-science-civic-tech/", "/fa/questions/"]}
 NOT_ON_PREVIEW = {"/git/", "/edit/"}
 bad = []
 
@@ -26,7 +29,7 @@ with sync_playwright() as p:
         for w, h in ((375, 700), (1024, 600), (1366, 600)):
             phone = w < 761
             c = b.new_context(viewport={"width": w, "height": h}); pg = c.new_page()
-            for k, u in (SAMPLES if lang == "en" else FA_SAMPLES).items():
+            for k, u in list((SAMPLES if lang == "en" else FA_SAMPLES).items()) + [("research", x) for x in EXTRA[lang]]:
                 tag = "%s %s@%d" % (lang, u, w)
                 r = pg.goto(BASE + u, wait_until="networkidle")
                 if r is None: pg.reload(wait_until="networkidle")    # only the #route changed

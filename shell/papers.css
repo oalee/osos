@@ -42,3 +42,7 @@ html[data-theme=dark] .rp-page{background:#122326;color:#f2efe6}
 .rp-table :is(th,td){border:1px solid #83979777;padding:.4rem .6rem;text-align:start;vertical-align:top}
 .rp pre{overflow-x:auto;max-inline-size:100%;font-size:.88rem;padding:.8rem;background:#649b9417}
 .rp code{font-size:.92em}
+.rp-pending{list-style:none;padding:0;margin-block:.5rem;display:flex;flex-wrap:wrap;gap:.2rem 1.2rem}
+.rp-pending li.rp-later{padding-block:.2rem;color:#5d6f72;font-style:italic;opacity:.85;font-size:.92rem}
+.rp-pending li.rp-later span::before{content:"\25CB\00a0";font-style:normal}
+[data-theme=dark] .rp-pending li.rp-later{color:#a9bcbc}

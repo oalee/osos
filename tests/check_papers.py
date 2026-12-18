@@ -1,4 +1,5 @@
 """Check the rendered research routes. Run python3 tests/check_papers.py DIST."""
+import html
 import json
 import re
 from html.parser import HTMLParser
@@ -95,6 +96,24 @@ for slug, paper in papers.items():
     assert 'Not yet: the story, read' not in Page(paper['project']).source
     assert all(f'ref-{i}' in view.ids for i in range(1,12))
     assert 'revisions' in view.ids
+OWN = 'Draft, written with AI from the author'
+for slug, paper in papers.items():
+    en, fa = Page(paper['url']), Page(paper['url'].replace('/en/', '/fa/'))
+    for route, label in (('/en/papers/', paper.get('draft')), ('/fa/papers/', paper.get('draft_fa'))):
+        if label:
+            assert label in html.unescape(Page(route).source), (route, slug)
+    if paper.get('draft'):
+        for item in paper['questions']:
+            q = Page(questions[item['slug']]['url']).source
+            if len(questions[item['slug']]['papers']) == 1:
+                q = html.unescape(q); assert paper['draft'] in q and 'AI draft, not reviewed by a person' not in q, item['slug']
+# index cards: greyed items; Farsi never says coming later for the PDF
+for route in ('/en/papers/', '/fa/papers/'):
+    src = Page(route).source
+    assert 'class="rp-later"' in src, route
+    assert 'در دست تهیه' in src if route == '/fa/papers/' else 'coming later' in src
+fa_src = Page('/fa/papers/').source
+assert re.search(r'<span>پی‌دی‌اف \(به انگلیسی\)</span>', fa_src) and 'پی‌دی‌اف (به انگلیسی): ' not in fa_src
 example = runpy.run_path(str(Path(__file__).resolve().parents[1]/'site/projects/open-science-civic-tech/heat_map.py'))
 a, midpoint, b = example['example']()
 assert (a['degrees_C']+b['degrees_C'])/2 == midpoint['degrees_C'] == 32

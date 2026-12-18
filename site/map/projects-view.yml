@@ -69,6 +69,11 @@ groups:
     main: taiwan-digital-democracy
     folded: {en: "{n} case studies", fa: "{n} مطالعهٔ موردی"}
     parts: [digital-democracy-iran-2023, digital-democracy-iran]
+  - id: civic-tech
+    title: {en: "Open science as civic technology", fa: "علم باز به‌عنوان فناوری مدنی"}
+    line: {en: "A paper on how people can bring claims, raise doubts and carry unfinished work further, with its research questions.", fa: "مقاله‌ای دربارهٔ اینکه مردم چگونه می‌توانند ادعا بیاورند، تردید مطرح کنند و کار نیمه‌تمام را ادامه دهند، همراه با پرسش‌های پژوهش آن."}
+    main: open-science-civic-tech
+    parts: []
   - id: knowledge
     title: {en: "Knowledge", fa: "دانش"}
     line: {en: "A tree of what humans know, each topic in a plain and a technical version.", fa: "درختی از آنچه انسان‌ها می‌دانند، هر موضوع در یک نسخهٔ ساده و یک نسخهٔ فنی."}

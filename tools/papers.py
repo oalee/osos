@@ -171,6 +171,21 @@ FORMATS = {
 FA_DRAFT = 'پیش‌نویس هوش مصنوعی، هنوز انسانی آن را بازبینی نکرده است'
 
 
+pending = {}
+
+
+def later_item(name, level, fa):
+    """One greyed, non-link item. The PDF is English only, so on Farsi pages it says so instead of 'coming later'."""
+    note = 'در دست تهیه' if fa else 'coming later'
+    if fa and name.startswith('پی‌دی‌اف'):
+        return f'<li class="rp-later" data-levels="{level}"><span>{esc(name)}</span></li>'
+    return f'<li class="rp-later" data-levels="{level}"><span>{esc(name)}: {note}</span></li>'
+
+
+def label_for(p, fa):
+    return p.get('draft_fa', FA_DRAFT) if fa else p.get('draft', DRAFT)
+
+
 def hub(dist, slug, p, lang, videos, allowed):
     fa = lang == 'fa'
 
@@ -239,8 +254,8 @@ def hub(dist, slug, p, lang, videos, allowed):
         if not have & set(kinds):
             later.append((name, level))
     for name, level in later:
-        rows.append(((level != 'new', True), f'<li class="rp-later" data-levels="{level}"><span>{esc(name)}: '
-                     f'{tr("coming later", "در دست تهیه")}</span></li>'))
+        rows.append(((level != 'new', True), later_item(name, level, fa)))
+    pending[(slug, lang)] = [later_item(n, l, fa) for n, l in later]
     note = tr('Git links and raw data are omitted here for privacy.',
               'برای حفظ حریم خصوصی پیوند گیت و داده‌های خام اینجا نمایش داده نمی‌شوند.') if slug == 'wlf-propaganda' else ''
     rows.sort(key=lambda item: item[0])
@@ -301,8 +316,6 @@ def build(dist):
         related = [questions[item['slug']] for item in p['questions']]
         qlinks = ''.join('<li>'+link(q['url'], q['title'])+'</li>' for q in related)
         info = f'<p class="rp-meta">{esc(p["type"])} · {esc(p["status"])}</p>'
-        cards.append(f'<section class="rp-row">{info}<h2>{link(url,title)}</h2><p>{esc(p["summary"])}</p>'
-                     f'<p>{link(project,"Project")} · {link(url+"#research-questions","Related questions")}</p></section>')
         if 'source' in p:
             directory = ROOT/'site/projects'/slug
             source = directory/p['source']
@@ -313,8 +326,6 @@ def build(dist):
             p['git'] = f'{base}/src/branch/main/{folder}'
         fa_url = url.replace('/en/', '/fa/')
         fa_title = p['title_fa']
-        fa_cards.append(f'<section class="rp-row"><h2>{link(fa_url,fa_title)}</h2>'
-                        f'<p>{esc(p["summary_fa"])}</p></section>')
         study = [('Project', project), ('Paper', url), ('Questions', url+'#research-questions'),
                  ('Data and code' if slug == 'wlf-propaganda' else 'Code', p['code_url'])]
         if p.get('history'):
@@ -324,6 +335,13 @@ def build(dist):
         fa_prefix = nav([('مقاله‌ها','/fa/papers/')], '/fa/papers/', 'پژوهش')
         en_hub = hub(dist, slug, p, 'en', videos, allowed)
         fa_hub = hub(dist, slug, p, 'fa', videos, allowed)
+        cards.append(f'<section class="rp-row">{info}' + ('' if label_for(p, False).rstrip('.') == p['status'].rstrip('.') else f'<p class="rp-meta">{esc(label_for(p, False))}</p>') +
+                     f'<h2>{link(url,title)}</h2><p>{esc(p["summary"])}</p>'
+                     f'<p>{link(project,"Project")} · {link(url+"#research-questions","Related questions")}</p>'
+                     f'<ul class="rp-pending">{"".join(pending[(slug, "en")])}</ul></section>')
+        fa_cards.append(f'<section class="rp-row"><p class="rp-meta">{esc(label_for(p, True))}</p>'
+                        f'<h2>{link(fa_url,fa_title)}</h2><p>{esc(p["summary_fa"])}</p>'
+                        f'<ul class="rp-pending">{"".join(pending[(slug, "fa")])}</ul></section>')
         related_html = (f'<details class="rp-links" id="research-questions"><summary>Research questions</summary>'
                         f'<ul>{qlinks}</ul></details>')
         fa_related = related_html.replace('Research questions','پرسش‌های پژوهش (به انگلیسی)').replace(
@@ -358,15 +376,16 @@ def build(dist):
         doors['search'].append(dict(k='paper', t=title, x=p['summary'], u=url, p=slug, d='read'))
 
     page(dist, '/en/papers/', 'Papers', tabs('/en/papers/')+
-         link('/fa/papers/', 'فارسی')+f'<p class="rp-meta">Research · {DRAFT}</p><h1>Papers</h1>'
+         link('/fa/papers/', 'فارسی')+'<h1>Papers</h1>'
          '<p>Read the academic text, trace its evidence or explore the project behind it.</p>'+''.join(cards))
     page(dist, '/fa/papers/', 'مقاله‌ها', nav([('پروژه‌ها','/fa/projects/'), ('مقاله‌ها','/fa/papers/'),
          ('پرسش‌ها','/fa/questions/'), ('English','/en/papers/')], '/fa/papers/', 'پژوهش')+
-         f'<p class="rp-meta">{FA_DRAFT}</p><h1>مقاله‌ها</h1>'+''.join(fa_cards))
+         '<h1>مقاله‌ها</h1>'+''.join(fa_cards))
     listing = []
     for q in questions.values():
         url, title = q['url'], q['title']
-        listing.append(f'<li>{link(url,title)}</li>')
+        own = {label_for(records[s_], False) for s_, _ in q['papers']} - {DRAFT}
+        listing.append(f'<li>{link(url,title)}' + (f' <small>({esc("; ".join(sorted(own)))})</small>' if own else '') + '</li>')
         answers = []
         for slug, item in q['papers']:
             p = records[slug]
@@ -376,12 +395,13 @@ def build(dist):
                            f'<h2>{link(target,p["title"])}</h2><p>{esc(item["answer"])}</p>'
                            f'<p>{link(target,"Read the paper")} · {link(p["project"],"View project")}</p></section>')
             doors['search'].append(dict(k='research-question', t=title, x=p['title'], u=url, p=slug, d='read'))
+        labels = list(dict.fromkeys(label_for(records[s_], False) for s_, _ in q['papers']))
         page(dist, url, title, tabs('/en/questions/')+
-             f'<p class="rp-meta">Research question · {DRAFT}</p><h1>{esc(title)}</h1>'+''.join(answers))
+             f'<p class="rp-meta">Research question · {esc(" / ".join(labels))}</p><h1>{esc(title)}</h1>'+''.join(answers))
         if len(q['papers']) == 1:
             doors['index'][url] = q['papers'][0][0]
     insert(path(dist, '/en/questions/'), tabs('/en/questions/')+
-           f'<section class="rp-links"><h2>Research questions</h2><p>{DRAFT}</p><ul>'+''.join(listing)+'</ul></section>')
+           f'<section class="rp-links"><h2>Research questions</h2><p>Each question carries the label of the paper it comes from. Other questions: {DRAFT}.</p><ul>'+''.join(listing)+'</ul></section>')
     doors_file.write_text(json.dumps(doors, ensure_ascii=False))
     (dist/'api/papers.json').write_text(json.dumps(dict(papers=records,questions=questions),ensure_ascii=False,indent=2))
     print(f'{len(records)} papers · {len(questions)} questions')
