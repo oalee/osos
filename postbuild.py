@@ -26,10 +26,12 @@ SITE_URL = os.environ.get("SITE_URL", "https://ososcience.duckdns.org").rstrip("
 RESERVED = {"en", "fa", "learn", "assets", "provenance-files"}
 
 
-def redirect_page(url, title="Redirect"):
-    return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>%s</title>'
+def redirect_page(url, title=None):
+    lang = "fa" if url.startswith("/fa/") else DEFAULT
+    title = title or ("رفتن به صفحهٔ جدید" if lang == "fa" else "Redirect")
+    return ('<!DOCTYPE html><html lang="%s" dir="%s"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>%s</title>'
             '<meta http-equiv="refresh" content="0;url=%s"><link rel="canonical" href="%s"></head>'
-            '<body><a href="%s">%s</a></body></html>' % (title, url, url, url, url))
+            '<body><a href="%s">%s</a></body></html>' % (lang, LANGS[lang], title, url, url, url, url))
 
 
 def choose_page(rest):

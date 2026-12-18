@@ -12,6 +12,21 @@ projects:
     family: research
     lead: true
     lead_line: "a paper under revision"
+    # Exact matches only, so changed study wording cannot inherit an old translation.
+    lead_fa:
+      "a paper under revision": "مقاله در حال بازنگری است"
+      "Thesis finished": "پایان‌نامه تکمیل شد"
+      "Method being revised": "روش پژوهش در حال بازنگری است"
+      "Reviewed by others": "بازبینی دیگران"
+      "Initial study": "مطالعهٔ اولیه"
+      "Paper in revision": "بازنگری مقاله"
+      "Watch the video": "تماشای ویدیو"
+      "Bar chart of Twitter accounts created per month, 2022 to 2023": "نمودار میله‌ای تعداد حساب‌های توییتر ساخته‌شده در هر ماه از ۲۰۲۲ تا ۲۰۲۳"
+      "Accounts created per month after 2022.": "تعداد حساب‌های ساخته‌شده در هر ماه پس از ۲۰۲۲."
+      "From the paper, chapter 4": "از فصل ۴ مقاله"
+      "About 1 billion posts by about 465,000 accounts collected, kept private; not all were analysed.": "حدود یک میلیارد پست از حدود ۴۶۵ هزار حساب گردآوری شده و خصوصی نگه داشته شده‌اند. تنها بخشی از پست‌ها تحلیل شده‌اند."
+      "No post has a human label yet.": "هنوز کسی هیچ پستی را برچسب‌گذاری نکرده است."
+      "people who read Persian to label posts; someone to check the method": "کسانی که فارسی می‌خوانند برای برچسب‌گذاری پست‌ها و فردی برای بررسی روش پژوهش"
     lead_figure:
       file: user_date_month_year.png
       alt: "Bar chart of Twitter accounts created per month, 2022 to 2023"

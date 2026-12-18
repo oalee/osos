@@ -42,7 +42,7 @@ const caps = p.caps || {};
 const diffHint = lang === 'en' && it?.kind === 'topic' ? { plain: 'AI plain version', standard: 'Wikipedia lead', expert: 'Wikipedia lead and links' } : {};
 // ONE status line per page (after the first paragraph): AI draft + a door that works today (how to take part)
 const escH = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const statusText = it?.kind === 'work' && it.prov?.label ? it.prov.label : T.testing;
+const statusText = it?.kind === 'work' ? T.bibliographyReference : T.testing;
 const statusHtml = `<p class="testnote" data-pagefind-ignore>${statusText === T.testing ? `<span data-ai-draft>${escH(statusText)}</span>` : escH(statusText)} <a href="/${lang}/contribute/">${escH(T.errorLink)}</a>.</p>`;
 const withTest = (html) => (html && html.includes('</p>') ? html.replace('</p>', `</p>${statusHtml}`) : (html ? html + statusHtml : html));
 const hasLead = !!p.lead;
@@ -139,7 +139,7 @@ const pfMeta = `title:${title.replace(/[,:]/g, ' ')}${it ? `, id:${it.id}` : ''}
       </div>}
     </div>
     {showReading && <div class="notice" data-pagefind-ignore id="reading-notice" hidden role="status" aria-live="polite"></div>}
-    {lang === 'fa' && (p.untranslated || (wl && !wfa)) && <p class="notice" role="status"><span lang="fa" dir="rtl">{T.untranslated}</span> / <span lang="en" dir="ltr">This part is not translated yet</span></p>}
+    {lang === 'fa' && (p.untranslated || (wl && !wfa)) && <p class="notice" role="status" lang="fa" dir="rtl">{T.untranslated}</p>}
     {lang === 'fa' && p.fm?.options?.ai_draft_share > 0 && <p class="notice aidraft" role="status" lang="fa" dir="rtl"><a href="/fa/provenance/">ترجمه با هوش مصنوعی، هنوز بازبینی نشده ({String(p.fm.options.ai_draft_share).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d])}٪)</a></p>}
     {p.headings && p.headings.length >= 6 && <details class="toc" data-pagefind-ignore><summary>{T.onThisPage}</summary><ol>{p.headings.map((h) => <li><a href={'#' + h.id}>{h.text}</a></li>)}</ol></details>}
 

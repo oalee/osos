@@ -37,7 +37,7 @@ const sectionIds = parts.sections.map((s) => ({ id: s.id, label: s.label }));
   <main id="main" data-pagefind-body data-item={r.id}>
     <span hidden data-pagefind-filter={`kind:${it.kind}`}></span><span hidden data-pagefind-meta={`id:${r.id}`}></span><span hidden data-pagefind-meta={`hist:${hist}`}></span><span hidden data-pagefind-meta={`title:${shortId} ${title.replace(/[,:]/g, ' ')}`}></span>
     <div {...(fa && !useFa ? { lang: 'en', dir: 'ltr', style: 'text-align:left' } : {})}>
-    {fa && !useFa && <p class="notice" role="status"><span lang="fa" dir="rtl">{T.untranslated || 'این بخش هنوز ترجمه نشده است'}</span> / <span lang="en" dir="ltr">This part is not translated yet</span></p>}
+    {fa && !useFa && <p class="notice" role="status" lang="fa" dir="rtl">{T.untranslated}</p>}
     {useFa && <p class="notice" role="status" data-pagefind-ignore>{T.testing}</p>}
     <nav class="crumbs" data-pagefind-ignore aria-label="Path"><a href={L('')} >{fa ? T.home : 'Home'}</a>{' › '}<a href={L('decisions')}>{fa ? R.crumb : 'Decisions and questions'}</a>{' › '}<span aria-current="page">{shortId}</span></nav>
     <p class="kind">{kindWord} · <span dir="ltr">{r.id}</span>{r.scope !== 'osos' && <> · {R.scopeLabel}: {scopeName}</>}</p>

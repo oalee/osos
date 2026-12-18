@@ -62,7 +62,7 @@
   var strip = null;
   function mount() {
     if (strip) return;
-    strip = el('nav', { id: 'osos-strip', 'aria-label': 'This project' });
+    strip = el('nav', { id: 'osos-strip', 'aria-label': FA ? 'این پروژه' : 'This project' });
     var bar = document.getElementById('osos-bar');
     if (bar) bar.parentNode.insertBefore(strip, bar.nextSibling);
     else document.body.insertBefore(strip, document.body.firstChild);
@@ -79,7 +79,7 @@
     }
     var p = DOORS.projects[slug], cur = doorOf(DOORS, slug), curDoor = null;
     document.body.classList.add('os-has-strip');
-    var title = (FA && document.getElementById('paper-bar') && p.title_fa) || p.title;
+    var title = (FA && p.title_fa) || p.title;
     var row = el('div', { 'class': 'os-row' }, [el('a', { 'class': 'os-name', href: fa(p.home), text: title })]);
     var sheet = el('ul', { 'class': 'os-sheet', id: 'os-sheet' });
     sheet.appendChild(el('li', {}, [el('a', { href: fa(p.home), text: (FA ? 'صفحه پروژه: ' : 'Project home: ') + title })]));

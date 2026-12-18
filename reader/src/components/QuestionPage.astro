@@ -28,7 +28,7 @@ const EN = { lang: 'en', dir: 'ltr' };            // source titles, quotes and i
   <main id="main" data-pagefind-body data-item={q.id}>
     <span hidden data-pagefind-filter="kind:question"></span><span hidden data-pagefind-meta={`id:${q.id}`}></span><span hidden data-pagefind-meta={`hist:${q.history_url}`}></span>
     <div {...wrap}>
-    {fa && !useFa && <p class="notice" role="status"><span lang="fa" dir="rtl">{T.untranslated || 'این بخش هنوز ترجمه نشده است'}</span> / <span lang="en" dir="ltr">This part is not translated yet</span></p>}
+    {fa && !useFa && <p class="notice" role="status" lang="fa" dir="rtl">{T.untranslated}</p>}
     {useFa && <p class="notice" role="status" data-pagefind-ignore>{T.testing}</p>}
     <p class="kind">{Q.question} · {Q.qtype[q.type] || q.type} · {statusKey.split(':')[0]}</p>
     <nav class="crumbs" data-pagefind-ignore aria-label={Q.crumbPath}><a href={L('')}>{Q.home}</a>{' › '}<a href={L('questions')}>{Q.questions}</a>{' › '}<span aria-current="page">{title}</span></nav>
