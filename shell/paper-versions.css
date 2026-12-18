@@ -1,0 +1,10 @@
+.pv-list{list-style:none;padding:0}
+.pv-row{border-top:1px solid #83979777;padding:.9rem 0;font:1rem/1.6 system-ui,sans-serif}
+.pv-sec{font-size:1.2rem;margin:1.8rem 0 .5rem}
+.pv-item{border-inline-start:4px solid #839797;padding:.2rem 1rem;margin:.8rem 0;background:#8397970d}
+.pv-item p{margin:.3rem 0;font:1.02rem/1.65 Georgia,serif}
+.pv-kind{font:700 .78rem/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.pv-added{border-color:#1d7a4f}.pv-removed{border-color:#b3402a}.pv-changed{border-color:#b98a1c}
+.pv-same{font:.9rem system-ui,sans-serif;color:#667;margin:.8rem 0}
+.rp ins{background:#1d7a4f26;text-decoration:underline;text-underline-offset:.15em}
+.rp del{background:#b3402a1f;text-decoration:line-through}

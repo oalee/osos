@@ -1,0 +1,17 @@
+/* Paper PDF: loaded after papers.css (its @media print rules apply). Plain serif, black on white. */
+.pv-print,.pv-print .rp-page{background:#fff;color:#111}
+.pv-print{font:10.5pt/1.5 "Liberation Serif","Times New Roman",Georgia,serif}
+.pv-print .rp{max-width:none;padding:0}
+.pv-head{border-bottom:1px solid #444;margin-bottom:1.2em;padding-bottom:.8em}
+.pv-venue{font:8.5pt system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#555;margin:0}
+.pv-print .rp h1{font:700 21pt/1.15 Georgia,"Liberation Serif",serif;letter-spacing:0;margin:.3em 0 .2em}
+.pv-sub{font:italic 12pt Georgia,serif;margin:.1em 0 .6em}
+.pv-label{font:700 9.5pt system-ui,sans-serif;border:1px solid #111;padding:.35em .6em;display:inline-block;margin:.4em 0 0}
+.pv-print .rp h2{font:700 13.5pt/1.25 Georgia,"Liberation Serif",serif;margin:1.4em 0 .4em}
+.pv-print .rp h3{font:700 11pt Georgia,serif;margin:1.1em 0 .3em}
+.pv-print .rp article>p:not([class]),.pv-print .rp blockquote,.pv-print p{font:10.5pt/1.5 "Liberation Serif","Times New Roman",serif;text-align:justify;hyphens:none;margin:.5em 0}
+.pv-print .rp-ref{font:9.5pt/1.4 "Liberation Serif",serif;padding-left:2em;text-indent:-2em;text-align:left;overflow-wrap:anywhere}
+.pv-print table{border-collapse:collapse;font:9pt system-ui,sans-serif;width:100%}
+.pv-print th,.pv-print td{border:1px solid #888;padding:.2em .4em;text-align:left;vertical-align:top}
+.pv-print pre{font:8.5pt/1.35 monospace;white-space:pre-wrap;border:1px solid #bbb;padding:.5em}
+.pv-print a{color:#111;text-decoration:none}
