@@ -94,3 +94,10 @@ html[dir=rtl] .ld-life h2{line-height:1.45}
 .ld-script a{display:inline-flex;align-items:center;min-height:44px}
 .ld-source{margin:.6rem 0 0;font-size:.85rem;color:var(--muted,#666)}
 .ld-source a{color:inherit}
+
+/* What open science means (author's definition), replaces the three-step story 2026-12-18 */
+.ld-open { max-width: 46rem; margin: 2.5rem auto; padding: 0 1rem; }
+.ld-open ul { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: .75rem; }
+.ld-open li { padding-inline-start: .9rem; border-inline-start: 3px solid var(--accent, #2a6f5f); }
+.ld-open li strong { display: block; }
+.ld-open-links a { text-decoration: underline; }

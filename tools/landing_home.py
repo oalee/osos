@@ -51,6 +51,17 @@ def vision_story(story):
         % (steps, links))
 
 
+def open_block(lang):
+    """What open science means, in the author's words: the same text as the "open" part of /<lang>/how-it-works/
+    (site/how-it-works.yml), so the definition is kept in one place. It replaced the three-step story on 2026-12-18 at the author's request."""
+    o = yaml.safe_load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site", "how-it-works.yml"), encoding="utf-8"))[lang]["open"]
+    pts = "".join('<li><strong>%s</strong> %s</li>' % (E(p["name"]), E(p["text"])) for p in o["points"])
+    more = {"en": "How OSOS works", "fa": "اوسوس چطور کار می‌کند"}[lang]
+    return ('<section class="ld-open" aria-labelledby="h-open"><h2 id="h-open" class="ld-h">%s</h2><p>%s</p><ul>%s</ul>'
+            '<p>%s</p><p>%s</p><p class="ld-open-links"><a href="/%s/how-it-works/#open">%s</a> · <a href="%s">%s</a></p></section>'
+            % (E(o["h"]), E(o["intro"]), pts, E(o["tools"]), E(o["some"]), lang, more, E(o["credit_link"]["href"]), E(o["credit_link"]["text"])))
+
+
 def how_block(how, rtl):
     """How it works, in short, after the four actions: a few sentences, the small diagram (drawn by tools/how_page.py from the words of
     site/how-it-works.yml, the same as on the page /<lang>/how-it-works/) and two links."""
@@ -81,7 +92,7 @@ def page(cfg, lang, vid, stem, G):
           '<p class="ld-vlabel">%s</p><h1>%s</h1>%s<p class="ld-lead">%s</p></div>%s</section>' % (
               E(t["kicker"]), vlabel, h1, parts, E(t["lead"]),
               '<div class="ld-video" id="video"><!-- landing-video %s -->%s<!-- /landing-video -->%s</div>' % (lang, vid, script))
-        + vision_story(t["vision_story"])
+        + open_block(lang)
         + '<section class="ld-do" aria-labelledby="h-do"><h2 id="h-do" class="ld-h">%s</h2><ol>%s</ol></section>' % (E(t["do_h"]), do)
         + how_block(t["how"], fa)
         + '<section class="ld-life" aria-labelledby="h-life"><div class="ld-lhead"><h2 id="h-life">%s</h2><p>%s</p></div>'
