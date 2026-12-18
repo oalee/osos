@@ -35,13 +35,13 @@ Much has been built to change this: open access, open data, public reviews, vers
 
 **An implementation.** Five connected elements: a change request that states its claims; issue findings on a paper; a life strip that shows where any item stands (Brought, Evidence, Doubted, Carried on); roles with a duty to answer and a route of appeal; and recursive design, the author's term for a platform whose own design is open to the same mechanisms, so that the people who use it improve it together (record I-072).
 
-{~~The paper does not report that any of this works. It reports one early attempt honestly (section 6), says what would count against the view (section 7), and proposes how to test it (section 8).~>The paper does not report that any of this works. It reports one early attempt (section 6), says what would count against the view (section 7), and proposes how to test it (section 8).~~}{>>s23224e<<}
+The paper does not report that any of this works. It reports one early attempt honestly (section 6), says what would count against the view (section 7), and proposes how to test it (section 8).
 
 ## 2. Method
 
 This is a conceptual paper with one design case. Its claims are of three kinds, and each is supported differently.
 
-1. **{==Claims about what exists** (section 3) rest on sources read for this paper on 17 December 2026. Appendix A lists, for each source, what was read: the full text, selected sections, or only an abstract. A source that could not be read is not cited. Every DOI in the reference list was resolved through the Crossref API on the same day (one arXiv DOI through DataCite). Quotations give a section, paragraph or page.==}{>>cbvhlb<<}
+1. **Claims about what exists** (section 3) rest on sources read for this paper on 17 December 2026. Appendix A lists, for each source, what was read: the full text, selected sections, or only an abstract. A source that could not be read is not cited. Every DOI in the reference list was resolved through the Crossref API on the same day (one arXiv DOI through DataCite). Quotations give a section, paragraph or page.
 2. **Claims about the design case** (section 6) rest on the public repository and public pages of OSOS as they stood on 17 December 2026, and on the project's own design and review documents. Counts were taken by running the project's tools or reading its files that day. The worked example uses only public, aggregate descriptions of one study; no post, account or private review material is used.
 3. **Claims of the view and the design** (sections 4 and 5) are proposals. They are argued, not demonstrated.
 
