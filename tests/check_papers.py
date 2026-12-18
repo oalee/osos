@@ -1,0 +1,102 @@
+"""Check the rendered research routes. Run python3 tests/check_papers.py DIST."""
+import json
+import re
+from html.parser import HTMLParser
+from pathlib import Path
+import runpy
+import sys
+from urllib.parse import urljoin, urlsplit
+
+dist = Path(sys.argv[1])
+api = json.loads((dist/'api/papers.json').read_text())
+papers = api['papers']
+questions = api['questions']
+
+
+class Page(HTMLParser):
+    def __init__(self, url):
+        super().__init__()
+        self.links, self.ids = set(), set()
+        self.source = (dist/url.strip('/')/'index.html').read_text()
+        self.feed(self.source)
+        assert self.source.count('<!-- research:start -->') <= 1
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if 'id' in values:
+            self.ids.add(values['id'])
+        if tag == 'a' and 'href' in values:
+            self.links.add(values['href'])
+
+
+for url in ('/en/questions/', '/en/projects/', '/en/papers/'):
+    assert {'/en/papers/', '/en/questions/', '/en/projects/'} <= Page(url).links, url
+assert '/en/questions/what-is-osos/' in Page('/en/questions/').links
+assert len(questions['civic-technology']['papers']) >= 2
+for slug, paper in papers.items():
+    url = paper['url']
+    assert url in Page('/en/papers/').links
+    assert url in Page(paper['project']).links
+    view = Page(url)
+    assert paper['project'] in view.links
+    fa_url = url.replace('/en/', '/fa/')
+    fa = Page(fa_url)
+    assert fa_url in Page('/fa/papers/').links and fa_url in view.links and url in fa.links
+    assert 'dir="rtl"' in fa.source and paper['summary_fa'] in fa.source
+    for route, edition in ((url, view), (fa_url, fa)):
+        assert edition.source.count(f'id="paper-bar" data-paper="{slug}"') == 1
+        assert 'research-questions' in edition.ids
+        assert '/en/_app/papers.js' in edition.source
+        block = edition.source.split('class="rp-hub"', 1)[1].split('</section>', 1)[0]
+        assert 'PDF' in block or 'پی‌دی‌اف' in block
+        assert all(f'value="{level}"' in block and re.search(
+            f'data-levels="[^"]*{level}', block) for level in ('new','background','expert'))
+        for href in re.findall('href="([^"]+)"', block):
+            target = urlsplit(urljoin(route, href))
+            if target.path.startswith('/git/'):
+                assert slug != 'wlf-propaganda'
+                continue
+            assert (dist/target.path.strip('/')).exists(), href
+            if target.fragment:
+                assert target.fragment in Page(target.path).ids, href
+    if slug == 'wlf-propaganda':
+        assert not {'date','history','git','pdf'} & paper.keys()
+        assert paper['status'] == 'Paper under revision'
+        for page in (view, fa, Page(paper['project'])):
+            injected = page.source.split('<!-- research:start -->')[1].split('<!-- research:end -->')[0]
+            assert not re.search(r'/git/|\.pdf|thesis|20[0-9]{2}', injected, re.I)
+        assert {'/en/video/wlf-propaganda/', '/en/case/wlf-propaganda/', '/en/wlf-data/'} <= view.links
+        assert '/fa/case/wlf-propaganda/' in fa.links
+        assert '/en/video/wlf-propaganda/' in fa.links and 'ویدیوی فارسی پژوهش' in fa.source
+    else:
+        assert paper['history'] in view.links
+    if slug == 'osos':
+        assert '/fa/video/osos-pilot-layman/' in fa.links
+        assert '/en/video/osos-0-idea/' in view.links
+    if slug == 'open-science-civic-tech':
+        assert url+'#reading' in fa.links and 'متن فارسی مقاله' in fa.source
+        assert 'p-1-1' in view.ids and '/en/wiki-open-science/' in view.links
+    for item in paper['questions']:
+        question = questions[item['slug']]['url']
+        assert question in Page('/en/questions/').links and question in view.links
+        answer = Page(question)
+        target = url + (f'#s-{item["section"]}' if 'section' in item else '')
+        assert target in answer.links and paper['project'] in answer.links
+    if 'source' not in paper:
+        continue
+    for href in view.links:
+        link = urlsplit(urljoin(url,href))
+        if link.scheme or link.path.startswith(('/git/', '/explore/', '/add/')):
+            continue
+        if link.path == url and link.fragment:
+            assert link.fragment in view.ids, href
+        if link.path.startswith('/en/'):
+            assert (dist/link.path.strip('/')).exists(), href
+    assert 'Not yet: the story, read' not in Page(paper['project']).source
+    assert all(f'ref-{i}' in view.ids for i in range(1,12))
+    assert 'revisions' in view.ids
+example = runpy.run_path(str(Path(__file__).resolve().parents[1]/'site/projects/open-science-civic-tech/heat_map.py'))
+a, midpoint, b = example['example']()
+assert (a['degrees_C']+b['degrees_C'])/2 == midpoint['degrees_C'] == 32
+assert midpoint['origin'] == 'estimate' and 'sensor' not in midpoint
+print('Paper, question, project, section, source and example checks passed.')

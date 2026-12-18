@@ -1,0 +1,39 @@
+# Existing reader editions. New projects can instead provide site/projects/<slug>/paper.yml.
+wlf-propaganda:
+  title_fa: تبلیغات در جنبش زن، زندگی، آزادی
+  summary_fa: این پژوهش الگوهای انتشار پیام‌های گروه‌های سیاسی در توییتر فارسی را بررسی می‌کند. این الگوها به‌تنهایی رابطهٔ علت و معلولی را نشان نمی‌دهند.
+  artifacts:
+    - {kind: video, id: wlf-propaganda, languages: [en], levels: [new]}
+    - {kind: plain, id: wlf-explainer, languages: [en, fa], levels: [new]}
+    - {kind: case, id: wlf-propaganda, languages: [en, fa], levels: [new]}
+    - {kind: learn, id: propaganda-study-wlf, languages: [en, fa], levels: [background]}
+    - {kind: topic, id: propaganda, languages: [en, fa], levels: [background]}
+    - {kind: method, id: wlf-method, languages: [en, fa], levels: [expert]}
+    - {kind: data, id: wlf-data, languages: [en, fa], levels: [expert]}
+  url: /en/wlf-paper/
+  type: Empirical paper
+  status: Paper under revision
+  summary: A study of political groups and changes in public conversation on Persian Twitter. The analysis describes patterns without establishing causal effects.
+  code_url: /en/wlf-data/
+  questions:
+    - slug: propaganda-and-conversation
+      title: What patterns of propaganda appeared during Woman Life Freedom?
+      answer: The study examines which groups promoted particular messages and how phrases spread. The effect on individual beliefs remains uncertain.
+osos:
+  title: The OSOS platform design
+  url: /en/osos-paper/
+  type: Design paper
+  status: Working draft
+  summary: The original platform design and its proposals for writing, reviewing and reproducing research in public.
+  code_url: /git/osos/osos
+  history: /git/osos/osos/commits/branch/main/site/projects/osos/osos-paper.md
+  questions:
+    - slug: civic-technology
+      answer: The design document proposes a shared workspace where people can inspect the research process. The civic technology paper examines who can change its rules.
+  title_fa: طراحی بستر اوسوس
+  summary_fa: طرح اولیهٔ اوسوس توضیح می‌دهد که چگونه می‌توان پژوهش را در برابر دید همگان نوشت، بررسی و بازتولید کرد.
+  artifacts:
+    - {kind: background-video, id: osos-pilot-layman, languages: [en, fa], levels: [new]}
+    - {kind: background-video, id: osos-0-idea, languages: [en], levels: [new]}
+    - {kind: learn, id: what-open-science-is, languages: [en, fa], levels: [background]}
+    - {kind: topic, id: open-science, languages: [en, fa], levels: [background]}
