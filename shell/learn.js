@@ -81,6 +81,13 @@
   var checks = D.checks || [];
 
   if (path) {
+    // Keep the validated course when the reader switches languages mid-lesson.
+    document.querySelectorAll('a.langsw, #ob-lang').forEach(function (a) {
+      var twin = new URL(a.href, location.href);
+      if (twin.pathname.slice(3) !== location.pathname.slice(3)) return;
+      twin.searchParams.set('path', path.id);
+      a.href = twin.href;
+    });
     var steps = path.steps, prev = steps[idx - 1], next = steps[idx + 1], cur = steps[idx];
     var strip = el('nav', { 'class': 'lstrip', 'aria-label': path.title }, [
       el('a', { 'class': 'lpath', href: D.home + path.id + '/', text: path.title }),

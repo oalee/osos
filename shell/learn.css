@@ -166,3 +166,21 @@ html[dir=rtl] .hist .hcard.hmark .hbody{box-shadow:inset -4px 0 0 var(--ob-accen
 
 .lcheckbox>summary{cursor:pointer;font-size:21px;font-weight:600;min-height:44px;display:flex;align-items:center}
 .lcheckbox>summary:focus-visible{outline:3px solid var(--ob-accent,#1f5f8b);outline-offset:2px}
+
+.learn .lg-guide{margin-block:1rem 2rem;border-inline-start-color:var(--ol-accent)}
+.lg-choices:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.lg-choices label{font-weight:650;min-width:0}
+.lg-choices select{display:block;width:100%;margin-block-start:.4rem;padding:.5rem;min-height:44px;font:inherit;font-weight:400;background:var(--ob-bg);color:inherit;border:1px solid var(--ob-muted);border-radius:8px}
+.lg-guide h2{margin-block:.65rem .25rem}
+.lg-guide ol,.lg-guide ul{margin:0;padding-inline-start:1.75rem}
+.lg-guide li{padding-block:.45rem;overflow-wrap:anywhere}
+.lg-guide ol li:first-child{font-weight:700}
+.lg-guide li::marker{font-weight:700;color:var(--ol-accent)}
+.lg-guide .lg-missing,.lg-guide .lg-missing li::marker{color:var(--ob-muted)}
+.lg-guide .lmeta{margin-block:.75rem 0}
+html[dir=rtl] .lg-guide{line-height:1.85;list-style-type:persian}
+html[dir=rtl] .lg-guide ol{list-style-type:persian}
+.lg-guide h3{margin-block:.5rem;font-size:1.1rem}
+.lg-more{margin-block:.75rem}
+.lg-more summary{cursor:pointer;color:var(--ol-accent);padding-block:.6rem;font-weight:650}
+.lg-more .lg-guide{margin-block:.6rem}

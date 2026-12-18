@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """One page per video (docs/DESIGN-2026-12-12-VIDEO-PAGE.md): /en/video/<id>/, /fa/video/<id>/ where a Farsi text exists, and the
-list /en/video/. Each page: the video with captions and its versions, the pipeline as a picture (six steps, only the script is
+lists /en/video/ and /fa/video/. Each page: the video with captions and its versions, the pipeline as a picture (six steps, only the script is
 written by people), the text scene by scene with "Suggest a change" (say/ door, kind edit), what it is connected to, more detail.
 
   video_pages.py DIST [OUT]   DIST is the built html folder (site/_build/staging/html); the videos are in DIST/../variants/video/.
@@ -427,7 +427,7 @@ class Site:
                 '<details><summary>%s</summary><ul class="vp-list vp-files">%s</ul></details>' % (E(W("built_from")), bl) if bl else "")
         if others:
             out += '<div class="vp-card vp-wide"><h3>%s</h3><ul class="vp-list vp-others">%s</ul><p><a href="%s">%s</a></p></div>' % (
-                E(W("other_h")), "".join(others), self.url("en"), E(W("all_videos")))
+                E(W("other_h")), "".join(others), self.url(lang), E(W("all_videos")))
         return '<section class="vp-sec" id="connected" aria-labelledby="vp-con-h"><h2 id="vp-con-h">%s</h2><div class="vp-cards">%s</div></section>' % (E(W("connected_h")), out)
 
     def more(self, lang, v, f, sc):
@@ -542,7 +542,7 @@ class Site:
         badge += ('<p class="vp-note vp-sync">%s</p>' % E(tn)) if tn else ""
         crumbs = '<nav class="vp-crumbs" aria-label="%s"><a href="%s"%s>%s</a> <span aria-hidden="true">›</span> <a href="%s">%s</a></nav>' % (
             E(W("project")), E(pr.get("url") or "/en/projects/%s/" % self.d["project"]), ' lang="en" dir="ltr"' if lang != "en" else "",
-            E(pr.get("title") or self.d["project"]), self.url("en"), E(W("videos")))
+            E(pr.get("title") or self.d["project"]), self.url(lang), E(W("videos")))
         data = {"lang": lang, "part": self.d["say"]["part"].format(script=v["scripts"][lang]), "kind": self.d["say"]["kind"], "max": self.d["say"]["max"],
                 "base": f["base"], "mine": "/explore/#/me",
                 "w": {k: W(k) for k in ("sg_label", "sg_why", "sg_diff", "sg_none", "sg_send", "sg_cancel", "sg_checking", "sg_closed", "sg_sent", "sg_mine", "sg_fail", "sg_same")}}
@@ -560,22 +560,32 @@ class Site:
                 "date": v["versions"][0].get("date", ""), "level": v["level"], "length": f.get("length", ""), "shown": f["shown"], "stem": f["stem"],
                 "explains": self.tr(lang, v.get("explains"))}
 
-    def index(self, rows):
-        W = lambda k, **kw: self.w("en", k, **kw)
-        lv = {l["id"]: l["en"] for l in self.d["levels"]}
+    def index(self, rows, lang):
+        W = lambda k, **kw: self.w(lang, k, **kw)
+        lv = {l["id"]: l[lang] for l in self.d["levels"]}
+        other = "fa" if lang == "en" else "en"
         items = ""
-        for r in [x for x in rows if x["lang"] == "en"]:
-            fa = next((x for x in rows if x["id"] == r["id"] and x["lang"] == "fa"), None)
+        for r in [x for x in rows if x["lang"] == lang]:
+            twin = next((x for x in rows if x["id"] == r["id"] and x["lang"] == other), None)
             poster = '<img src="/variants/video/%s.jpg" alt="" width="320" height="180" loading="lazy">' % r["stem"] if r["shown"] and os.path.exists(os.path.join(self.vid, r["stem"] + ".jpg")) else '<span class="vp-noposter" aria-hidden="true"></span>'
             state = W("state_" + r["state"], date=r["date"])
+            if not r["shown"]:
+                state = W("script_only") + " · " + state
+            switch = (' · <a href="%s" lang="%s" hreflang="%s">%s</a>' %
+                      (twin["url"], other, other, E(W("lang_" + other)))) if twin else ""
             items += ('<li class="vp-item"><a class="vp-ithumb" href="%s" tabindex="-1" aria-hidden="true">%s</a><div><h2><a href="%s">%s</a></h2><p>%s</p>'
                       '<p class="vp-note">%s · %s%s%s</p></div></li>'
                       % (r["url"], poster, r["url"], E(r["title"]), E(r["explains"]), E(lv.get(r["level"], r["level"])), E(state),
-                         (" · " + E(r["length"])) if r["length"] else "", (' · <a href="%s" lang="fa" hreflang="fa">%s</a>' % (fa["url"], E(W("lang_fa")))) if fa else ""))
-        main = '<main class="vp-main" id="main"><header class="vp-head"><h1>%s</h1><p class="vp-lead">%s</p></header><ul class="vp-index">%s</ul></main>\n</body>\n</html>\n' % (
-            E(W("videos")), E(W("index_lead")), items)
-        os.makedirs(os.path.join(self.out, "en", "video"), exist_ok=True)
-        open(os.path.join(self.out, "en", "video", "index.html"), "w", encoding="utf-8").write(self.head("en", W("videos"), W("index_lead"), self.url("en"), []) + main)
+                         (" · " + E(r["length"])) if r["length"] else "", switch))
+        main = ('<main class="vp-main" id="main"><header class="vp-head"><h1>%s</h1>'
+                '<p class="vp-lead">%s</p><p class="vp-note">%s</p></header>'
+                '<ul class="vp-index">%s</ul><p><a href="/%s/learn/">%s</a></p></main></body></html>'
+                % (E(W("videos")), E(W("index_lead")), E(W("index_draft")), items, lang, E(W("learn"))))
+        folder = os.path.join(self.out, lang, "video")
+        os.makedirs(folder, exist_ok=True)
+        alts = [(l, self.site_url + self.url(l)) for l in ("en", "fa")]
+        with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as page:
+            page.write(self.head(lang, W("videos"), W("index_lead"), self.url(lang), alts) + main)
 
     def build(self):
         rows, bad = [], []
@@ -586,7 +596,8 @@ class Site:
                     rows.append(self.page(v, lang, scripts))
             except Exception as e:   # one unreadable video never stops the others
                 bad.append("%s: %s: %s" % (v.get("id"), type(e).__name__, e))
-        self.index(rows)
+        for lang in ("en", "fa"):
+            self.index(rows, lang)
         os.makedirs(os.path.join(self.out, "api"), exist_ok=True)
         json.dump({"videos": rows}, open(os.path.join(self.out, "api", "videos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
         print("video pages: %d written (%s)%s" % (len(rows), ", ".join(sorted({r["id"] for r in rows})), "; LEFT OUT: " + "; ".join(bad) if bad else ""))

@@ -45,8 +45,20 @@ with sync_playwright() as p:
             if w < 900 and not (ys[1] < ys[2]): fault(tag + " at phone width By subject is not before By level")
             if not re.match(r"[^:]*:\s*[0۰] ", pg.locator(".labout .lb-obj li").nth(3).inner_text().split("\n")[-1]): fault(tag + " Farsi-read count is not computed (0)")
             if pg.locator(".labout .lb-obj > p.lmeta").inner_text().strip() != pg.evaluate("OSOS_LEARN.words.obj_lead_platform"): fault(tag + " platform objectives lead is not their own")
-            top = pg.locator(".lstart .lcard").bounding_box()["y"]
-            if top > h: fault(tag + " Start here is below the first screen (%d)" % top)
+            first = pg.locator(".lg-guide [data-topic]:visible ol li").first
+            top = first.bounding_box()["y"]
+            for level, kind in (("new", "plain"), ("background", "wiki"), ("expert", "paper")):
+                pg.select_option("#lg-level", level)
+                if first.get_attribute("data-kind") != kind: fault(tag + " wrong first step for " + level)
+            pg.select_option("#lg-topic", "how-science-works")
+            if pg.input_value("#lg-level") != "new": fault(tag + " level leaked across topics")
+            if pg.locator(".lg-guide [data-topic]:visible .lg-missing li").count() != 1: fault(tag + " missing paper")
+            pg.select_option("#lg-topic", "what-open-science-is")
+            pg.locator("#ob-lang").click()
+            if pg.input_value("#lg-level") != "expert": fault(tag + " lost level on language change")
+            pg.locator("#ob-lang").click()
+            pg.select_option("#lg-level", "new")
+            if top > h: fault(tag + " First suggested step is below the first screen (%d)" % top)
             if not pg.locator(".lhonest").is_visible(): fault(tag + " honest line missing")
             if pg.locator(".lprobs").count() != 1: fault(tag + " home has no Problems row")
             if pg.locator(".ob-door[aria-current=page], .ob-dockdoor[aria-current=page]").first.get_attribute("data-door") != "learn": fault(tag + " Education not current")
