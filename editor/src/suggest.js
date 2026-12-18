@@ -1,3 +1,4 @@
+import { ui } from './i18n.js';
 // Markdown owns the change. The two marks and the trailing thread point are
 // one undoable transaction, including on the very first live keystroke.
 import { Plugin, TextSelection } from '@tiptap/pm/state';
@@ -8,7 +9,7 @@ import { newId } from './critic.js';
 export function suggestionMode(enabled, items, mine, warn) {
   const local = new Set();
   const owns = id => id && (local.has(id) || mine(id));
-  const blocked = () => { warn('Suggest words in one paragraph at a time, outside other review marks.'); return true; };
+  const blocked = () => { warn(ui('Suggest words in one paragraph at a time, outside other review marks.')); return true; };
 
   function replace(view, from, to, text, back = false) {
     const { state } = view, { doc, schema, tr } = state;
@@ -128,10 +129,10 @@ export function paragraphButtons(editor, changes, item, card, decide, eligible) 
   if (group.length < 2 || group[0] !== item || !group.every(i => eligible(i.id))) return;
   const row = document.createElement('div');
   row.className = 'row';
-  for (const [label, status] of [['Accept', 'accepted'], ['Reject', 'rejected']]) {
+  for (const [label, status] of [[ui('Accept'), 'accepted'], [ui('Reject'), 'rejected']]) {
     const button = document.createElement('button');
     button.className = 'btn small';
-    button.textContent = label + ' paragraph';
+    button.textContent = label + ui(' paragraph');
     button.onclick = event => {
       event.stopPropagation();
       decide(status, group.map(i => i.id));

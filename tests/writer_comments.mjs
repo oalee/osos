@@ -61,14 +61,13 @@ for (const allowed of [false, true]) {
   const tb = el();
   let opened;
   const S = { id, reviewer: true, me: allowed ? me : {} };
-  runInNewContext(toolbar + '\nbuildToolbar()', { S, commentPaper, el, $: () => tb,
+  runInNewContext(toolbar + '\nbuildToolbar()', { S, commentPaper, el, ui: text => text, words: {comment: "Comment"}, $: () => tb,
     isPaper: () => false, startComment() {}, btn: (label, title, onclick) => ({label, onclick}),
-    openComments: (...args) => { opened = args; }, api });
+    paperPanel: list => { opened = {list}; }, api });
   const button = tb.children.find(x => x.label === 'Paragraph comments');
   assert.equal(!!button, allowed);
   if (button) {
     button.onclick();
-    assert.equal(opened[0], id);
-    assert.equal(opened[1], false);
+    assert.equal(opened.list, false);
   }
 }

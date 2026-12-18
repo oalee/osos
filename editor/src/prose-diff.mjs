@@ -5,7 +5,9 @@ import { diffArrays } from 'diff';
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const tokens = s => s.match(/[\p{L}\p{M}\p{N}\u200c\u200d]+|\s+|./gu) || [];
 
-function words(before, after, structured = false) {
+const identity = (text, ...values) => typeof text === 'string' ? text : String.raw({ raw: text }, ...values);
+
+function words(before, after, structured, ui, lang) {
   // Tokenize here so Persian words and their joining characters stay together.
   const parts = diffArrays(tokens(before), tokens(after), { maxEditLength: 1500 }) ||
     [{ removed: true, value: [before] }, { added: true, value: [after] }];
@@ -16,8 +18,8 @@ function words(before, after, structured = false) {
     const text = escape(part.value.join('')).replaceAll('\n', '¶<br>');
     if (!part.added && !part.removed) return text;
     const [tag, label] = part.added ? ['ins', 'Added'] : ['del', 'Removed'];
-    const cue = s => `<bdi class="pv-a11y" lang="en">${s}</bdi>`;
-    return cue(label + ': ') + `<${tag}>${text}</${tag}>` + cue(' End of ' + label.toLowerCase() + ' text. ');
+    const cue = s => `<bdi class="pv-a11y" lang="${lang}">${s}</bdi>`;
+    return cue(ui(label) + ': ') + `<${tag}>${text}</${tag}>` + cue(ui` End of ${ui(label.toLowerCase())} text. `);
   }).join('');
 }
 
@@ -150,7 +152,7 @@ function align(old, next, paired, withRanges) {
   return rows;
 }
 
-export function proseRows(before, after, withRanges = false) {
+export function proseRows(before, after, withRanges = false, ui = identity, lang = 'en') {
   const old = blocks(before), next = blocks(after);
   // One supplied pair can be a complete rewrite.
   const paired = old.length === 1 && next.length === 1;
@@ -162,15 +164,15 @@ export function proseRows(before, after, withRanges = false) {
       kind === 'same' ? [] : words(a?.text || '', b?.text || '', true)
     ];
     const section = b ? next[b.start].section : old[a.start].section;
-    const movement = a && b && !stable ? ` from block ${a.start + 1} to ${b.start + 1}` : '';
-    const label = kind === 'same' ? 'Unchanged' : kind[0].toUpperCase() + kind.slice(1) +
-      (a?.size > 1 ? ` ${a.size} paragraphs` : b?.size > 1 ? ` into ${b.size} paragraphs` : '') +
-      (movement && kind !== 'moved' ? ' and moved' : '') + movement;
-    const body = kind === 'same' ? escape(b.text) : words(a?.text || '', b?.text || '');
-    return [kind, section, `<div class="pv-item pv-${kind}"><span class="pv-kind" lang="en">${label}</span><p dir="auto">${body}</p></div>`];
+    const movement = a && b && !stable ? ui` from block ${a.start + 1} to ${b.start + 1}` : '';
+    const label = kind === 'same' ? ui('Unchanged') : ui(kind[0].toUpperCase() + kind.slice(1)) +
+      (a?.size > 1 ? ui` ${a.size} paragraphs` : b?.size > 1 ? ui` into ${b.size} paragraphs` : '') +
+      (movement && kind !== 'moved' ? ui(' and moved') : '') + movement;
+    const body = kind === 'same' ? escape(b.text) : words(a?.text || '', b?.text || '', false, ui, lang);
+    return [kind, section, `<div class="pv-item pv-${kind}"><span class="pv-kind" lang="${lang}">${label}</span><p dir="auto">${body}</p></div>`];
   });
 }
 
-export function renderProseDiff(before, after) {
-  return proseRows(before || '', after || '').map(row => row[2]).join('');
+export function renderProseDiff(before, after, ui, lang) {
+  return proseRows(before || '', after || '', false, ui, lang).map(row => row[2]).join('');
 }

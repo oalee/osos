@@ -525,3 +525,15 @@ label.about { display: flex; align-items: center; gap: 6px; } label.about select
 #paper-tools {font-size:.875rem;max-height:24vh;overflow:auto;background:var(--panel2)}
 #paper-tools input {max-width:100%;min-height:44px}
 #toolbar .paper-comment {order:-1}
+/* Persian controls surround an English manuscript and left-to-right source. */
+[dir="rtl"] :is(.file, .hrow, .more-row) { text-align: start; }
+[dir="rtl"] #split, [dir="rtl"] .diffbox { direction: ltr; }
+[dir="rtl"] #preview-margin { direction: rtl; }
+[dir="rtl"] #files { border-right: 0; border-inline-end: 1px solid var(--line); }
+[dir="rtl"] #top { overflow-x: auto; }
+[dir="rtl"] #toolbar .tb { white-space: nowrap; }
+[dir="rtl"] :is(#title-name, .fname, .sgbody ins, .sgbody del, .pv-item p) { unicode-bidi: plaintext; }
+[dir="rtl"] :is(.role-tag, .hint, .btn, .tb, .more-row, .meta) { letter-spacing: normal; }
+@media (max-width: 699px) {
+  [dir="rtl"] #files { left: auto; right: 0; }
+}
