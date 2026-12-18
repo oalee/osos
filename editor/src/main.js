@@ -1654,6 +1654,8 @@ function openMore() {
   const n = S.openCount || 0, dark = document.documentElement.dataset.theme === 'dark';
   const rows = [row('Comments' + (n ? ` (${n})` : ''), () => $('#btn-sheet').click(), { sub: 'Read and answer', disabled: !S.id })];
   if (S.me.account) rows.push(row(S.me.test_account ? 'Test account · Settings' : 'Account settings', () => { location.href = '/account/'; }));
+  const paper = commentPaper(S);
+  if (paper) rows.push(row('Paragraph comments', () => openComments(paper, S.me.role === 'author', api, el)));
   if (S.resolvedLabel && !/\(0\)$/.test(S.resolvedLabel)) rows.push(row(S.resolvedLabel, () => { S.panel = true; renderPanel(); }, { disabled: !S.id }));
   rows.push(row('Discussion' + (S.discussN ? ` (${S.discussN})` : ''), () => $('#btn-discuss').click(), { sub: 'Write to everyone in this document', disabled: !S.id }),
     row('History', () => $('#btn-history').click(), { sub: 'Earlier versions of this file', disabled: $('#btn-history').disabled }));
