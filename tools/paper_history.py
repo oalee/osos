@@ -42,7 +42,7 @@ def profiles(root):
     for file in (root / 'site/people').glob('*.yml'):
         profile = papers.read(file)
         name = profile.get('display_name')
-        if name and not PRIVATE.search(name):
+        if name and profile.get('show', {}).get('commits', True) and not PRIVATE.search(name):
             for key in (profile.get('id'), file.stem, name):
                 if key:
                     names[key.casefold()] = name
@@ -69,7 +69,7 @@ def metadata(author, day, message, names, proposals, secrets, ai_source):
     if not change and not values('Made-by') and not suggested and ai_source:
         ai = True
     numbers = []
-    if change in ('accept', 'accepted') or suggested:
+    if change in ('accept', 'accepted') or values('Change-request|Proposal'):
         for key in values('Change-request|Proposal') or values('Thread'):
             for item in key.split(','):
                 if item.strip():
@@ -78,8 +78,10 @@ def metadata(author, day, message, names, proposals, secrets, ai_source):
     # Editor subjects often prefix a private account and end with the document path.
     if values('Doc') or title.startswith(author + ':'):
         title = title.partition(':')[2].strip() or title
-    title = public(title, secrets)
-    return dict(day=day, people=people, ai=ai, proposals=numbers, summary=title[:180])
+    title = public(title, secrets | ({author} if author.casefold() not in names else set()))
+    if len(title) > 180:
+        title = title[:180].rsplit(' ', 1)[0] + '…'
+    return dict(day=day, people=people, ai=ai, proposals=numbers, summary=title)
 
 
 def history(root, source, draft=None, parse=snapshot):
@@ -94,12 +96,14 @@ def history(root, source, draft=None, parse=snapshot):
     log = git('log', '--topo-order', '--no-patch', '--format=%H%x00%as%x00%an%x00%B%x00',
               '-L', '1,:' + filename)
     fields = log.split('\0')[:-1]
-    commits = list(zip(*[iter(fields)] * 4))
+    commits = [fields[i:i+4] for i in range(0, len(fields), 4)]
     names = profiles(root)
     secrets = {key for key, name in names.items() if key != name.casefold() and key != 'maintainer'}
     for _, _, _, message in commits:
         for value in re.findall(r'^(?:OSOS-)?(?:Thread|Change-request|Proposal): (.+)$', message, re.M | re.I):
             secrets.update(x.strip() for x in value.split(',') if x.strip())
+    # Each current block inherits references to earlier edits. Splits share
+    # references and merges take their union, without duplicating diff text.
     previous, paths, events, proposals = [], [], [], {}
     for sha, day, author, message in reversed(commits):
         raw = git('show', sha.strip() + ':' + filename)
@@ -231,6 +235,7 @@ def myst_keys(blocks, html):
         options = available.get(norm(plain(match[1])))
         keys.append(options.pop(0) if options else None)
     return keys
+
 
 def annotate_myst(dist, url, source):
     """Match English text first. Only pair the translated edition with identical structure."""

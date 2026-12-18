@@ -100,6 +100,16 @@ Made-by: person''')
             for key in data['paragraphs']:
                 self.assertEqual(html.count(f'data-history-key="{key}"'), 1)
 
+    def test_full_rewrite_and_untrusted_subject(self):
+        self.commit('Start.\n\nOld.\n\nEnd.', 'Start')
+        self.commit('Start.\n\nNew.\n\nEnd.', 'Unpublished Author: <script> I-099\n\nOSOS-Made-by: AI')
+        data = history.history(self.root, self.source)
+        self.assertEqual(data['paragraphs']['p-intro-2'], [(1, 0), (0, 1)])
+        self.assertTrue(data['events'][1]['ai'])
+        self.assertEqual(data['events'][1]['summary'], '<script> …')
+        history.build(self.root, self.dist, self.source, dict(title='Test', title_fa='آزمون'), '/en/test/')
+        self.assertIn('&lt;script&gt;', (self.dist/'en/test/changes/index.html').read_text())
+
     def test_missing_and_deleted(self):
         self.assertIsNone(history.history(self.root, self.source))
         self.commit('Keep.\n\nRemove.', 'Start')
