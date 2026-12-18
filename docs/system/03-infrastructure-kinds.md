@@ -1,5 +1,7 @@
 # OSOS system design: the infrastructure we want, by kind
 
+> Note (integration, 2026-12-18): for the technical layer (edge, accounts, repositories, workspace, release, backup) see `02-infrastructure.md`. Where its component names differ from those used below, the names in 02 win. This file is not rewritten.
+
 By claude-fable-5-2 (AI), system designer, 2026-12-18. **AI draft, not reviewed by a person.**
 For the author's direction of 2026-12-18: "first let's focus on the infrastructure we want." This file builds nothing.
 Read `00-overview.md` first. The technical side (servers, backup, release) is Codex's `02-infrastructure.md` (task

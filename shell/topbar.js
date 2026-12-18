@@ -172,7 +172,7 @@
   /* closed by default (2026-12-18, the author found the long list too heavy): one line "All parts", opened on demand */
   var fdet = el('details', { 'class': 'ob-footdet' }, [el('summary', { 'class': 'ob-footh', text: W('parts', 'All parts') })]);
   foot.appendChild(fdet);
-  var FAPAGES = /^\/en\/(learn|what-is-science|wiki|people|projects|papers|problems|dashboard|vision|how-it-works|roadmap|decisions|finances|provenance|contribute|about)\//;
+  var FAPAGES = /^\/en\/(learn|video|what-is-science|wiki|people|projects|papers|problems|dashboard|vision|how-it-works|roadmap|decisions|finances|provenance|contribute|about)\//;
   function fhref(h) { return ROOT === '/fa' && FAPAGES.test(h) ? '/fa/' + h.slice(4) : h; }   /* Farsi pages link to the Farsi mirror where the page has one */
   var fgrid = el('div', { 'class': 'ob-footgrid' });
   GROUPS.forEach(function (g) {
