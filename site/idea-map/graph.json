@@ -51,6 +51,24 @@
  ],
  "nodes": [
   {
+   "id": "open-science-civic-tech",
+   "type": "project",
+   "kind": "project",
+   "scope": "open-science-civic-tech",
+   "audience": "general",
+   "status": "active",
+   "title": "Open science as civic technology",
+   "repo": "osos/osos",
+   "goal": "Study how people can check scientific claims and propose changes to research tools and rules.",
+   "topics": [
+    "open-science",
+    "civic-tech"
+   ],
+   "page": null,
+   "level": 2,
+   "url": "https://ososcience.duckdns.org/en/projects/"
+  },
+  {
    "id": "osos",
    "type": "project",
    "kind": "project",
@@ -12751,6 +12769,16 @@
     "osos/D-041"
    ],
    "total": 83
+  },
+  {
+   "key": "project-open-science-civic-tech",
+   "title": "Open science as civic technology",
+   "page": "https://ososcience.duckdns.org/explore/#/map",
+   "svg": "https://ososcience.duckdns.org/explore/#/map",
+   "nodes": [
+    "open-science-civic-tech"
+   ],
+   "total": 1
   },
   {
    "key": "project-osos",

@@ -261,6 +261,7 @@ Derived from the design document. How they are made: see the media README (`proj
 | [projects/levels-of-depth/levels-of-depth.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/levels-of-depth/levels-of-depth.md) | (not recorded) |  | no |
 | [projects/localization-farsi/localization-farsi-proposal.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/localization-farsi/localization-farsi-proposal.md) | (not recorded) |  | no |
 | [projects/localization-farsi/localization-farsi.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/localization-farsi/localization-farsi.md) | (not recorded) |  | no |
+| [projects/open-science-civic-tech/open-science-civic-tech-paper.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/open-science-civic-tech/open-science-civic-tech-paper.md) | AI: claude-fable-5-2, from the author's direction |  | no |
 | [projects/osos-ideas/osos-ideas-1min.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos-ideas/osos-ideas-1min.md) | (not recorded) |  | no |
 | [projects/osos-ideas/osos-ideas-details.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos-ideas/osos-ideas-details.md) | (not recorded) |  | no |
 | [projects/osos-ideas/osos-ideas-explanation.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos-ideas/osos-ideas-explanation.md) | (not recorded) |  | no |

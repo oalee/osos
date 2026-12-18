@@ -16,7 +16,7 @@ stages:
 - recorded
 coverage:
   ideas: 74
-  steps: 293
+  steps: 301
   in_log: 31
   quote_exact: 6
   quote_edited: 26
@@ -4266,7 +4266,7 @@ discussions:
     said: 1
     challenged: 0
     decided: 1
-    recorded: 2
+    recorded: 3
   pending: 0
   steps:
   - n: 1
@@ -4296,6 +4296,19 @@ discussions:
   - n: 3
     type: commit
     at: '2026-12-17'
+    commit: c3fe38c
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: Landing vision story (Codex) and How it works; How OSOS works page; one shared look; Propose a change in the practice room; 15 bug fixes found by Codex; the author's ideas I-065 to I-072; system
+      design drafts. AI draft, not reviewed by a person.
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 4
+    type: commit
+    at: '2026-12-17'
     commit: f650eee
     repo: osos/osos
     source:
@@ -4305,7 +4318,7 @@ discussions:
     stage: recorded
     consent: public
     turning: false
-  - n: 4
+  - n: 5
     type: commit
     at: '2026-12-17'
     commit: e31c798
@@ -4330,7 +4343,7 @@ discussions:
     said: 1
     challenged: 0
     decided: 1
-    recorded: 3
+    recorded: 4
   pending: 0
   steps:
   - n: 1
@@ -4360,6 +4373,19 @@ discussions:
   - n: 3
     type: commit
     at: '2026-12-17'
+    commit: c3fe38c
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: Landing vision story (Codex) and How it works; How OSOS works page; one shared look; Propose a change in the practice room; 15 bug fixes found by Codex; the author's ideas I-065 to I-072; system
+      design drafts. AI draft, not reviewed by a person.
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 4
+    type: commit
+    at: '2026-12-17'
     commit: a8d301a
     repo: osos/osos
     source:
@@ -4369,7 +4395,7 @@ discussions:
     stage: recorded
     consent: public
     turning: false
-  - n: 4
+  - n: 5
     type: commit
     at: '2026-12-17'
     commit: f650eee
@@ -4381,7 +4407,7 @@ discussions:
     stage: recorded
     consent: public
     turning: false
-  - n: 5
+  - n: 6
     type: commit
     at: '2026-12-17'
     commit: f92558d
@@ -4406,7 +4432,7 @@ discussions:
     said: 1
     challenged: 0
     decided: 1
-    recorded: 3
+    recorded: 4
   pending: 0
   steps:
   - n: 1
@@ -4437,6 +4463,19 @@ discussions:
   - n: 3
     type: commit
     at: '2026-12-17'
+    commit: c3fe38c
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: Landing vision story (Codex) and How it works; How OSOS works page; one shared look; Propose a change in the practice room; 15 bug fixes found by Codex; the author's ideas I-065 to I-072; system
+      design drafts. AI draft, not reviewed by a person.
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 4
+    type: commit
+    at: '2026-12-17'
     commit: a8d301a
     repo: osos/osos
     source:
@@ -4446,7 +4485,7 @@ discussions:
     stage: recorded
     consent: public
     turning: false
-  - n: 4
+  - n: 5
     type: commit
     at: '2026-12-17'
     commit: f650eee
@@ -4458,7 +4497,7 @@ discussions:
     stage: recorded
     consent: public
     turning: false
-  - n: 5
+  - n: 6
     type: commit
     at: '2026-12-17'
     commit: 576feb7
@@ -4483,7 +4522,7 @@ discussions:
     said: 1
     challenged: 0
     decided: 1
-    recorded: 2
+    recorded: 3
   pending: 0
   steps:
   - n: 1
@@ -4514,6 +4553,19 @@ discussions:
   - n: 3
     type: commit
     at: '2026-12-17'
+    commit: c3fe38c
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: Landing vision story (Codex) and How it works; How OSOS works page; one shared look; Propose a change in the practice room; 15 bug fixes found by Codex; the author's ideas I-065 to I-072; system
+      design drafts. AI draft, not reviewed by a person.
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 4
+    type: commit
+    at: '2026-12-17'
     commit: f650eee
     repo: osos/osos
     source:
@@ -4523,7 +4575,7 @@ discussions:
     stage: recorded
     consent: public
     turning: false
-  - n: 4
+  - n: 5
     type: commit
     at: '2026-12-17'
     commit: ef2d749
@@ -4548,7 +4600,7 @@ discussions:
     said: 1
     challenged: 0
     decided: 1
-    recorded: 2
+    recorded: 3
   pending: 0
   steps:
   - n: 1
@@ -4578,6 +4630,19 @@ discussions:
   - n: 3
     type: commit
     at: '2026-12-17'
+    commit: c3fe38c
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: Landing vision story (Codex) and How it works; How OSOS works page; one shared look; Propose a change in the practice room; 15 bug fixes found by Codex; the author's ideas I-065 to I-072; system
+      design drafts. AI draft, not reviewed by a person.
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 4
+    type: commit
+    at: '2026-12-17'
     commit: f650eee
     repo: osos/osos
     source:
@@ -4587,7 +4652,7 @@ discussions:
     stage: recorded
     consent: public
     turning: false
-  - n: 4
+  - n: 5
     type: commit
     at: '2026-12-17'
     commit: ab9843e
@@ -4612,7 +4677,7 @@ discussions:
     said: 1
     challenged: 0
     decided: 1
-    recorded: 2
+    recorded: 3
   pending: 0
   steps:
   - n: 1
@@ -4643,6 +4708,19 @@ discussions:
   - n: 3
     type: commit
     at: '2026-12-17'
+    commit: c3fe38c
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: Landing vision story (Codex) and How it works; How OSOS works page; one shared look; Propose a change in the practice room; 15 bug fixes found by Codex; the author's ideas I-065 to I-072; system
+      design drafts. AI draft, not reviewed by a person.
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 4
+    type: commit
+    at: '2026-12-17'
     commit: f650eee
     repo: osos/osos
     source:
@@ -4652,7 +4730,7 @@ discussions:
     stage: recorded
     consent: public
     turning: false
-  - n: 4
+  - n: 5
     type: commit
     at: '2026-12-17'
     commit: 09e0668
@@ -4677,7 +4755,7 @@ discussions:
     said: 1
     challenged: 0
     decided: 1
-    recorded: 3
+    recorded: 4
   pending: 0
   steps:
   - n: 1
@@ -4709,6 +4787,19 @@ discussions:
   - n: 3
     type: commit
     at: '2026-12-17'
+    commit: c3fe38c
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: Landing vision story (Codex) and How it works; How OSOS works page; one shared look; Propose a change in the practice room; 15 bug fixes found by Codex; the author's ideas I-065 to I-072; system
+      design drafts. AI draft, not reviewed by a person.
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 4
+    type: commit
+    at: '2026-12-17'
     commit: afde802
     repo: osos/osos
     source:
@@ -4719,7 +4810,7 @@ discussions:
     stage: recorded
     consent: public
     turning: false
-  - n: 4
+  - n: 5
     type: commit
     at: '2026-12-17'
     commit: ae2a1e1
@@ -4731,7 +4822,7 @@ discussions:
     stage: recorded
     consent: public
     turning: false
-  - n: 5
+  - n: 6
     type: commit
     at: '2026-12-17'
     commit: 1a5dfcc
@@ -4756,7 +4847,7 @@ discussions:
     said: 1
     challenged: 0
     decided: 1
-    recorded: 3
+    recorded: 4
   pending: 0
   steps:
   - n: 1
@@ -4787,6 +4878,19 @@ discussions:
   - n: 3
     type: commit
     at: '2026-12-17'
+    commit: c3fe38c
+    repo: osos/osos
+    source:
+      kind: git
+      why: names the record
+    text: Landing vision story (Codex) and How it works; How OSOS works page; one shared look; Propose a change in the practice room; 15 bug fixes found by Codex; the author's ideas I-065 to I-072; system
+      design drafts. AI draft, not reviewed by a person.
+    stage: recorded
+    consent: public
+    turning: false
+  - n: 4
+    type: commit
+    at: '2026-12-17'
     commit: afde802
     repo: osos/osos
     source:
@@ -4797,7 +4901,7 @@ discussions:
     stage: recorded
     consent: public
     turning: false
-  - n: 4
+  - n: 5
     type: commit
     at: '2026-12-17'
     commit: c45831e
@@ -4809,7 +4913,7 @@ discussions:
     stage: recorded
     consent: public
     turning: false
-  - n: 5
+  - n: 6
     type: commit
     at: '2026-12-17'
     commit: a517afd
