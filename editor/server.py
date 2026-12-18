@@ -1714,6 +1714,11 @@ class Store:
             cr = {"names": [], "ids": []}
             acc = []
             if status == "accepted":
+                space = (self.proposals or {}).get("spaces", {}).get(label)
+                try:
+                    proposals.pre_accept(space, root, fid.partition("/")[2], new)
+                except proposals.Refused as e:
+                    raise Api(e.code, e.msg)
                 for t in tids:
                     s = th[t]
                     if s["author"] not in cr["names"]: cr["names"].append(s["author"])

@@ -3,8 +3,8 @@
 WHERE IT WORKS (workspace slice 2): only on the places named in an explicit allow-list in editor/config.json:
     "proposals": {"dir": "/path/for/copies", "allow": ["Sandbox", "Open science paper"],
                   "papers": {"Open science paper": {"slug": "open-science-civic-tech", "doc": "open-science-civic-tech-paper.md"}}}
-The practice room ("Sandbox", guests) and open papers (invited people only, never guests). Anything that looks like the WLF study is DENIED
-here in code (see FORBIDDEN and `forbidden`): a config cannot allow it. A copy of an open paper is made from a small repository of its own
+The practice room ("Sandbox", guests) and open papers (invited people only, never guests). WLF is excluded from collaborative editing.
+Only proposals.wlf_text=true permits isolated, checked manuscript proposals. A copy of an open paper is made from a small repository of its own
 (the paper's clean text, `mirror_sync`), so the main repository gets no branches and no working folders.
 
 W1  Your copy: a Git branch `copy/<pen-name>/<id>` of the practice room's repository, checked out as its own working folder (git worktree)
@@ -17,6 +17,8 @@ W4  `Suggested-by:` and `Change-request:` on the accept commit (server.py), and 
 A claim is tied to the paragraphs it supports; a claim of a declined paragraph is "not accepted" and only accepted claims can become records.
 """
 import contextlib, difflib, fcntl, hashlib, json, os, re, secrets, shutil, subprocess, sys, threading, time
+import tempfile
+from urllib.parse import unquote
 from pathlib import Path
 
 import review
@@ -51,19 +53,102 @@ class Refused(Exception):
         super().__init__(msg); self.msg, self.code = msg, code
 
 
-# The WLF study can never be proposed on, whatever the config says (author's rule, 2026-12-18). Matched on the label, on every part of the
-# path and on the document name, case-insensitively. This list is code on purpose: there is no config key for it.
+# Keep the broad deny for collaborative editing, reports, sandbox and history.
+# Only proposal text can take the explicit exception below.
 FORBIDDEN = re.compile(r"wlf", re.I)
-FORBIDDEN_DIRS = ("/osos-projects/wlf-propaganda",)
+WLF_ROOT = Path(__file__).resolve().parents[2] / "osos-projects/wlf-propaganda"
+WLF_SECTIONS = frozenset({
+    "01_intro.tex", "02_computional_propaganda.tex", "02_preliminaries.tex",
+    "02_ptc.tex", "03_iran.tex", "03_methodology.tex", "03_twitter.tex",
+    "04_dataset.tex", "05_deadend.tex", "06_analysis.tex", "07_discussion.tex",
+})
 
 
 def forbidden(*things):
-    """True when any of the given labels, paths or file names belongs to the WLF study."""
-    for t in things:
-        s = str(t or "")
-        if FORBIDDEN.search(s) or any(d in s.replace("\\", "/") for d in FORBIDDEN_DIRS):
+    """Conservative detector, including encoded names and aliases into WLF."""
+    for thing in things:
+        s = str(thing or "")
+        for _ in range(5):
+            if FORBIDDEN.search(s):
+                return True
+            decoded = unquote(s)
+            if decoded == s:
+                break
+            s = decoded
+        else:
             return True
+        if os.path.isabs(s) or isinstance(thing, Path):
+            try:
+                if FORBIDDEN.search(str(Path(s).resolve())):
+                    return True
+            except (ValueError, RuntimeError, OSError):
+                return True
     return False
+
+
+def _privacy_check(text):
+    """Run the repository gate by reference. Never expose diagnostics or copy its list."""
+    if "\0" in text or re.search(r"[@＠]\w", text):
+        raise Refused("Manuscript failed privacy review", 403)
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            for name in ("privacy-check.sh", "privacy-words.txt"):
+                src = WLF_ROOT / name
+                if src.is_symlink() or not src.is_file() or not src.stat().st_size:
+                    raise Refused("Privacy check unavailable", 503)
+                (work / name).symlink_to(src)
+            (work / "candidate.txt").write_text(text, encoding="utf-8")
+            env = {"PATH": os.defpath, "HOME": tmp, "GIT_CONFIG_NOSYSTEM": "1"}
+            subprocess.run(["git", "init", "-q"], cwd=work, env=env, capture_output=True,
+                           timeout=5, check=True)
+            # The script counts grep output even on error. Require a completed
+            # nonempty scan with no diagnostics as well as a successful exit.
+            result = subprocess.run(["bash", "./privacy-check.sh"], cwd=work, env=env,
+                                    capture_output=True, timeout=30)
+    except (OSError, UnicodeError, subprocess.SubprocessError):
+        raise Refused("Privacy check unavailable", 503) from None
+    if (result.returncode or result.stderr or
+            not re.fullmatch(rb"(word [0-9]+: 0 file\(s\)\n)+Privacy gate: all 0\.\n", result.stdout)):
+        raise Refused("Manuscript failed privacy review", 403)
+
+
+def wlf_text(root, doc, *, enabled):
+    """Return checked prose only for an exact, existing repository path."""
+    root = Path(root)
+    if root not in (WLF_ROOT, WLF_ROOT / "paper", WLF_ROOT / "latex", WLF_ROOT / "latex/sections"):
+        raise Refused("Not available for this paper", 404)
+    src = root / doc
+    paper = src.parent == WLF_ROOT / "paper" and re.fullmatch(
+        r"wlf-(?:paper-[a-z0-9]+(?:-[a-z0-9]+)*|overview|explainer|method)\.md", src.name)
+    section = src.parent == WLF_ROOT / "latex/sections" and src.name in WLF_SECTIONS
+    if (enabled is not True or not (paper or section) or Path(doc).is_absolute() or str(Path(doc)) != doc
+            or ".." in src.parts):
+        raise Refused("Not available for this paper", 404)
+    try:
+        if src.resolve(strict=True) != src or not src.is_file() or src.stat().st_nlink != 1:
+            raise Refused("Not available for this paper", 404)
+        text = src.read_text("utf-8")
+    except (ValueError, RuntimeError, OSError, UnicodeError):
+        raise Refused("Not available for this paper", 404) from None
+    _privacy_check(text)
+    clean = review.strip(text)
+    if clean != text:
+        _privacy_check(clean)
+    return clean
+
+
+def pre_accept(space, root, doc, text):
+    """Revalidate the source and the actual merged result before recording acceptance."""
+    if not (space or {}).get("wlf_text") and not forbidden(root, doc, Path(root) / doc):
+        return
+    if not space or space["main"] != Path(root) or space["docs"] != [doc]:
+        raise Refused("Not available for this paper", 404)
+    wlf_text(root, doc, enabled=space.get("wlf_text"))
+    _privacy_check(text)
+    clean = review.strip(text)
+    if clean != text:
+        _privacy_check(clean)
 
 
 def cfg_of(cfg, sandbox_cfg, review_dir):
@@ -81,9 +166,22 @@ def cfg_of(cfg, sandbox_cfg, review_dir):
     for label in allow:
         r = roots.get(label)
         meta = (pd.get("papers") or {}).get(label) or {}
-        if not r or label in private or forbidden(label, r.get("path"), meta.get("slug"), meta.get("doc"), r.get("bib")):
+        if not r or label in private:
             denied.append(label); continue
-        if sandbox_cfg and label == sandbox_cfg["root"]:
+        main, doc = Path(r["path"]), meta.get("doc")
+        practice = sandbox_cfg and label == sandbox_cfg["root"]
+        if forbidden(label, main, meta.get("slug"), doc, r.get("bib"), main / (doc or "")):
+            try:
+                if (practice or r.get("bib") or not doc or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", meta.get("slug") or "")
+                        or str(main) != str(r["path"]) or forbidden(cdir)):
+                    raise Refused("Unavailable")
+                wlf_text(main, doc, enabled=pd.get("wlf_text"))
+            except Refused:
+                denied.append(label); continue
+            spaces[label] = {"label": label, "kind": "paper", "main": main, "docs": [doc],
+                             "doc": doc, "slug": meta["slug"], "wlf_text": True,
+                             "path": cdir / "_mirror" / "isolated"}
+        elif practice:
             spaces[label] = {"label": label, "kind": "sandbox", "path": Path(r["path"]), "main": Path(r["path"]), "docs": None, "doc": None, "slug": None}
         elif meta.get("slug") and meta.get("doc"):
             if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", meta["slug"]) or not re.fullmatch(r"[\w.\-]+\.md", meta["doc"]):
@@ -138,12 +236,26 @@ def mine(reg, uid, root=None):
 def mirror_sync(sp):
     """The open paper's clean text (review marks taken out) as a repository of its own. Copies start from it, so nothing is added to the main repository.
     Returns the commit the copies of this moment start from."""
-    if forbidden(sp["label"], sp["main"], sp["slug"], *sp["docs"]):
+    isolated = sp.get("wlf_text") is True
+    if isolated:
+        if sp["docs"] != [sp["doc"]]:
+            raise Refused("Unavailable", 404)
+        clean = wlf_text(sp["main"], sp["doc"], enabled=True)
+        # No shared history between manuscript snapshots or sibling files.
+        md = Path(sp["path"]).with_name("isolated-" + secrets.token_hex(16))
+        if forbidden(md):
+            raise Refused("Unavailable", 404)
+        md.mkdir(parents=True, mode=0o700)
+        sp["path"] = md
+        (md / sp["doc"]).parent.mkdir(parents=True, exist_ok=True)
+        (md / sp["doc"]).write_text(clean, "utf-8")
+    elif forbidden(sp["label"], sp["main"], sp["slug"], *sp["docs"],
+                   *(Path(sp["main"]) / d for d in sp["docs"])):
         raise Refused("Not available for this paper", 404)
     md = Path(sp["path"]); md.mkdir(parents=True, exist_ok=True)
     if not (md / ".git").exists():
         _git(md, "init", "-q", "-b", "main")
-    for doc in sp["docs"]:
+    for doc in ([] if isolated else sp["docs"]):
         src = Path(sp["main"]) / doc
         if not src.is_file():
             raise Refused("The paper is not there", 404)
@@ -157,7 +269,15 @@ def mirror_sync(sp):
 
 def create(rd, pc, root_path, root_label, uid, pen, space=None):
     """W1. Returns (label, record, created). One open copy per person and place. `space` is the entry of pc["spaces"]; `root_path` is where the copy starts from."""
-    if forbidden(root_label, root_path) or (space and forbidden(space["label"], space["main"], space.get("slug"), *(space.get("docs") or []))):
+    if space and space.get("wlf_text") is True:
+        if (pc["spaces"].get(root_label) is not space or Path(root_path) != space["path"]
+                or forbidden(root_path) or space["docs"] != [space["doc"]]):
+            raise Refused("Unavailable", 404)
+        clean = wlf_text(space["main"], space["doc"], enabled=True)
+        if (_git(root_path, "ls-tree", "-r", "--name-only", "HEAD").stdout != space["doc"] + "\n"
+                or show(root_path, "HEAD", space["doc"]) != clean):
+            raise Refused("Unavailable", 404)
+    elif forbidden(root_label, root_path) or (space and forbidden(space["label"], space["main"], space.get("slug"), *(space.get("docs") or []))):
         raise Refused("Not available for this paper", 404)
     with locked(rd):
         reg = load(rd)
