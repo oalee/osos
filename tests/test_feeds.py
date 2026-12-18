@@ -8,6 +8,7 @@ import unittest
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'tools'))
+import fa_check
 import feeds
 import papers
 
@@ -103,7 +104,13 @@ class Feeds(unittest.TestCase):
     def test_follow(self):
         for lang, label in [('en', 'Follow'), ('fa', 'دنبال کردن')]:
             html = papers.hub(self.dist, 'art', self.paper, lang, {}, set())
-            self.assertIn('<summary>'+label+'</summary>', html)
+            self.assertIn('<details class="rp-follow"><summary>'+label+'</summary>', html)
+            self.assertEqual(html.count('class="rp-more"'), 1)
+            if lang == 'fa':
+                follow = html.split('<details class="rp-follow">')[1].split('</details>')[0]
+                self.assertNotIn('Atom', follow)
+                self.assertIn('اتم', follow)
+                self.assertFalse(fa_check.check(follow)['counts'].get('english'))
             for name in ('art', 'site'):
                 self.assertIn(f'href="/{lang}/feeds/{name}.atom"', html)
             self.assertNotIn('.atom', papers.hub(self.dist, 'wlf-propaganda', self.paper, lang, {}, set()))

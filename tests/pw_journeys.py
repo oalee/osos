@@ -141,6 +141,27 @@ def follow(p, base, path, text=None):
     layout(p, path)
 
 
+def tasks(browser, base):
+    for lang in ('en', 'fa'):
+        for phone in (True, False):
+            p = page(browser, base, phone=phone, fa=lang == 'fa')
+            visit(p, base, f'/{lang}/contribute/tasks/')
+            see(p, '#osos-bar')
+            main = see(p, 'main#tasks')
+            expect(main).to_have_css('direction', 'rtl' if lang == 'fa' else 'ltr')
+            grid = see(p, '.hw-cards')
+            expect(grid).to_have_css('display', 'grid')
+            columns = grid.evaluate('e => getComputedStyle(e).gridTemplateColumns.split(" ").length')
+            assert columns == (1 if phone else 2), (lang, phone, columns)
+            cards = main.locator('.hw-cards a')
+            expect(cards.first).to_be_visible()
+            assert cards.evaluate_all("""links => links.every(link => {
+                const b = link.getBoundingClientRect()
+                return b.height >= 44 && b.left >= 0 && b.right <= innerWidth
+            })"""), (lang, phone)
+            p.context.close()
+
+
 def farsi(browser, base):
     p = page(browser, base, phone=True, fa=True)
     visit(p, base, '/fa/')
@@ -200,7 +221,9 @@ def researcher(browser, base):
     if not p.locator('#research-questions[open]').count():
         press(p, '#research-questions summary', 'Research questions')
     see(p, '#research-questions a', 'What is open science')
-    more = see(p, '.rp-more summary:text-is("More ways to explore this paper")', 'More ways')
+    press(p, '.rp-follow summary', 'Follow')
+    see(p, '.rp-follow a[href$="/site.atom"]', 'All OSOS news')
+    more = see(p, '.rp-more summary', 'More ways')
     if not p.locator('.rp-more[open]').count():
         more.click()
     see(p, f'a[href="/git/osos/osos/commits/branch/main/site/projects/{SLUG}"]:visible', 'Revision history')
@@ -367,7 +390,7 @@ def main():
     parser.add_argument('BASE', nargs='?', default=DEFAULT, type=origin)
     parser.add_argument('--fixture', action='store_true', help=argparse.SUPPRESS)
     args = parser.parse_args()
-    jobs = [(farsi, args.BASE), (researcher, args.BASE)]
+    jobs = [(farsi, args.BASE), (researcher, args.BASE), (tasks, args.BASE)]
     if args.fixture:
         jobs.append((collaborator, json.load(sys.stdin)))
     else:
