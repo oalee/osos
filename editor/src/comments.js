@@ -59,7 +59,7 @@ export function openComments(id, author, api, el) {
         el('blockquote', { dir: 'auto' }, t.quote), el('strong', {}, t.kind));
       if (i >= 0) card.append(el('details', {}, el('summary', {}, 'Current paragraph'), el('p', { dir: 'auto' }, paragraphs[i].text)));
       for (const post of [t, ...t.replies]) {
-        card.append(el('p', {}, el('bdi', {}, post.author), ' · ', post.time), el('p', { dir: 'auto' }, post.text));
+        card.append(el('p', {}, el('bdi', {}, post.test_account ? 'TEST · ' + post.author : post.author), ' · ', post.time), el('p', { dir: 'auto' }, post.text));
       }
       const open = t.state === 'open';
       if (open) {

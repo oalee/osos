@@ -56,7 +56,7 @@ class Queue:
             if re.search(r'[\x00-\x08\x0b-\x1f\x7f\ud800-\udfff\u202a-\u202e\u2066-\u2069]', text) or LINK.search(text) or self.scan(text):
                 raise ValueError('Leave out links and private words')
 
-    def submit(self, visitor, *, slug, lang, version, anchor, problem, quote='', before='', after='', evidence='', pen=''):
+    def submit(self, visitor, *, slug, lang, version, anchor, problem, quote='', before='', after='', evidence='', pen='', test_account=False):
         self.check()
         if (any(type(x) is not str for x in (visitor, slug, lang, anchor, problem, evidence, pen, quote, before, after))
                 or len(pen) > 48 or (pen and not all(c.isalpha() or c in ' -‌' for c in pen))
@@ -68,6 +68,8 @@ class Queue:
         body = dict(slug=slug, lang=lang, version=version, anchor=anchor, quote=quote,
                     before=before, after=after, problem=problem, evidence=evidence, pen=pen.strip())
         self.validate(body)
+        if test_account:
+            body["test_account"] = True
         token = hmac.new(self.secret, visitor.encode(), 'sha256').hexdigest()
         receipt = secrets.token_urlsafe(24)
         with closing(sqlite3.connect(self.path)) as db, db:

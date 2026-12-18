@@ -1317,11 +1317,13 @@ class Store:
         out = []
         label = fid.partition("/")[0]
         authors = self.author_uids()
+        users = auth.load()["users"] if th else {}
         for t in th.values():
             t = dict(t)
             if t.get("status") == "withdrawn":   # J4: only the stub is shown to anyone; the words are gone
                 t["messages"] = []
             t["author"] = self.alias(label, t.get("author"))
+            t["test_account"] = auth.test_account(users.get(t.get("uid")))
             t["author_role"] = "author" if t.get("uid") in authors else None
             if t.get("closed_by"):
                 t["closed_by"] = self.alias(label, t["closed_by"])
@@ -2167,7 +2169,7 @@ def make_handler(store, port, public_host):
                 if (data["version"] != activity["version"]["number"] or not activity.get("propose_url")
                         or data["anchor"] not in re.findall(r'<p id="(p-[a-z0-9-]+)">', page)):
                     raise ValueError()
-                receipt = queue.submit(self.client(), **data)
+                receipt = queue.submit(self.client(), test_account=auth.test_account(auth.user_for_cookie(self.session_cookie())), **data)
                 return self.send(201, {"receipt": receipt})
             except reader_reports.Full:
                 raise Api(429, "Try later")
@@ -2225,7 +2227,7 @@ def make_handler(store, port, public_host):
                 if u.path == "/api/comments":
                     return self.send(200, comments.request(store, usr, q, False, Api))
                 if u.path == "/api/me":
-                    return self.send(200, {k: usr.get(k) for k in ("id", "role", "color", "roots", "start")} | {"handle": store.handle(usr["id"]), "guest": bool(usr.get("guest")), "name": store.nm_any(usr), "local": bool(usr.get("local")),
+                    return self.send(200, {k: usr.get(k) for k in ("id", "role", "color", "roots", "start")} | {"test_account": auth.test_account(usr), "handle": store.handle(usr["id"]), "guest": bool(usr.get("guest")), "name": store.nm_any(usr), "local": bool(usr.get("local")),
                                                                                                                   "blind": any(store.is_blind(l) for l in store.roots if store.can_open(usr, l)),
                                                                                                                   "pending_reviews": store.pending_reviews(usr),
                                                                                                                   "projects": {l: p for l, p in store.projects.items() if l in store.roots and store.can_open(usr, l)},
@@ -2368,6 +2370,10 @@ def make_handler(store, port, public_host):
                     return self.send(200, {"ok": True})
                 if self.headers.get("X-OSOS-Editor") != "1":
                     raise Api(403, "Missing header")
+                if path == "/api/logout":
+                    auth.sign_out(self.session_cookie())
+                    return self.send(200, {"ok": True}, headers=[
+                        ("Set-Cookie", f"osos_ed=; Path={self.prefix()}/; Max-Age=0; HttpOnly; SameSite=Lax")])
                 n = int(self.headers.get("Content-Length", "0"))
                 if n > MAX_BYTES * 2:
                     raise Api(413, "Too large")

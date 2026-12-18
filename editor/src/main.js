@@ -312,7 +312,7 @@ function threadCard(t, it, { active, onFocus }) {
     if (del && add) body.append(el('del', {}, short(del)), ' ', el('span', { class: 'arrow' }, 'becomes'), ' ', el('ins', {}, short(add)));
     else if (add) body.append(el('span', { class: 'arrow' }, 'add '), el('ins', {}, short(add)));
     else body.append(el('span', { class: 'arrow' }, 'delete '), el('del', {}, short(del)));
-    card.append(typeTag(t), el('div', { class: 'who' }, avatar(t.author, t.uid), el('b', {}, t.author), roleTag(t.author_role), el('span', { class: 'when' }, 'suggests · ' + fmtShort(t.created)), stateChip(t)), body);
+    card.append(typeTag(t), el('div', { class: 'who' }, avatar(t.author, t.uid), t.test_account ? el('strong', {}, 'TEST') : null, el('b', {}, t.author), roleTag(t.author_role), el('span', { class: 'when' }, 'suggests · ' + fmtShort(t.created)), stateChip(t)), body);
     if (t.change) card.append(el('div', { class: 'chlabel' }, changeLabel(t), ' ', aiTag(t) || ''), claimLines(t) || '', linkNote(t) || '', t.solo ? el('p', { class: 'hint' }, t.unplaced ? 'Lost its place. Choose where this belongs.' : 'The text changed here since this copy was made. Decide this one on its own.') : '');
     if (t.messages.length) card.append(messageEls(t));
     const row = el('div', { class: 'row' });
@@ -1016,7 +1016,7 @@ function paintChanges() {
     const open = sg.filter((t) => t.status === 'open'), allable = open.filter((t) => !t.solo), solo = open.filter((t) => t.solo);
     const mine = S.me && c.author === S.me.name;
     const card = el('section', { class: 'chcard', 'data-change': c.id },
-      el('div', { class: 'chhead' }, avatar(c.author, c.uid), el('b', {}, c.author + (mine ? ' (you)' : '')), el('span', { class: 'when' }, ' proposes a change' + (c.sent > 1 ? ` (sent ${c.sent} times)` : '') + ' · ' + fmtShort(c.created)), c.ai ? el('span', { class: 'aitag', title: 'The proposer says an AI wrote or rewrote part of this' }, 'Written with AI') : null),
+      el('div', { class: 'chhead' }, avatar(c.author, c.uid), c.test_account ? el('strong', {}, 'TEST') : null, el('b', {}, c.author + (mine ? ' (you)' : '')), el('span', { class: 'when' }, ' proposes a change' + (c.sent > 1 ? ` (sent ${c.sent} times)` : '') + ' · ' + fmtShort(c.created)), c.ai ? el('span', { class: 'aitag', title: 'The proposer says an AI wrote or rewrote part of this' }, 'Written with AI') : null),
       el('p', { class: 'chsum', dir: 'auto' }, c.summary),
       c.claims.length ? el('ul', { class: 'chclaims' }, ...c.claims.map((x) => el('li', { class: 'chclaim st-' + (x.state || 'open').replace(' ', '-') }, el('span', { dir: 'auto' }, x.statement + ' '),
         x.evidence === 'needs' ? el('span', { class: 'evchip needs' }, 'Evidence needed' + (x.settle ? ' · ' + x.settle : '')) : el('span', { class: 'evchip has' }, 'Has evidence'), ' ',
@@ -1227,7 +1227,7 @@ document.querySelectorAll('#view-switch button').forEach((b) => b.addEventListen
 // ---- files ------------------------------------------------------------------------------------------------
 const SITE = location.pathname.startsWith('/edit/') ? location.origin : '';   // the site's own address, when the editor runs behind it
 async function siteJson(p) { if (!SITE) return null; try { const r = await fetch(SITE + p); return r.ok ? await r.json() : null; } catch { return null; } }
-function setName() { const n = $('#btn-name'); n.replaceChildren(el('i', { style: `background:${S.me.color || '#888'}` }), S.me.name || ''); }
+function setName() { const n = $('#btn-name'); n.replaceChildren(el('i', { style: `background:${S.me.color || '#888'}` }), S.me.test_account ? 'Test account · ' + S.me.name : S.me.name || ''); }
 /** J6: the first thing an invited reviewer sees, on every width: who she is here, the author's question, where to start, how to comment. The name chip shows it again. */
 function writingGuide() {
   return el('details', { class: 'writing-guide' }, el('summary', {}, 'How to contribute · راهنمای همکاری'),
@@ -1616,7 +1616,7 @@ async function readerInbox() {
         el('a', { href: '/en/papers/open-science-civic-tech/#' + r.anchor, target: '_blank', rel: 'noopener' },
           'Current paragraph (reported on version ' + r.version + ')'),
         el('p', { dir: 'auto' }, r.problem), r.evidence && el('p', { dir: 'auto' }, r.evidence),
-        el('p', {}, r.pen ? 'Public pen name · ' + r.pen : 'Anonymous'),
+        el('p', {}, (r.test_account ? 'TEST · ' : '') + (r.pen ? 'Public pen name · ' + r.pen : 'Anonymous')),
         el('label', {}, 'Write a public summary without personal details, or a private reason for declining.', field),
         el('div', { class: 'row wrap' }, ...[['accept', 'Accept and publish'], ['decline', 'Decline'], ['spam', 'Spam']]
           .map(([action, label]) => el('button', { class: 'btn', onclick: () => decide(action) }, label))));
@@ -1648,6 +1648,14 @@ function openMore() {
   if (S.me.join_requests) rows.push(row('Join requests', joinInbox));
   if (S.me.reader_reports) rows.push(row('Reader reports', readerInbox));
   if (!$('#btn-guest').hidden) rows.push(row('Invite a guest', () => $('#btn-guest').click(), { sub: 'A link for one more person' }));
+  if (!S.me.local) rows.push(row('Sign out', async () => {
+    try {
+      if (S.live) { if (!await liveFlush()) throw new Error("Still offline. Save before signing out."); }
+      else if (!await autosave()) return;
+      await api('api/logout', {});
+      location.replace(location.pathname);
+    } catch (e) { toast(e.message, 'err'); }
+  }));
   rows.push(row(dark ? 'Light colours' : 'Dark colours', () => $('#btn-theme').click()));
   showModal(el('div', { class: 'modal more', role: 'dialog', 'aria-label': 'More' }, ...rows, el('button', { class: 'more-row close', onclick: closeModal }, 'Close')));
 }
