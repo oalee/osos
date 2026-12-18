@@ -54,7 +54,7 @@ html[data-theme=dark] .rp-page{color-scheme:dark;background:#122326;color:#f2efe
 .rp-work a:has(small){flex-direction:column;justify-content:center;gap:0}
 .rp-work small{font-weight:400}
 .rp-work bdi{padding-inline:.4em;background:var(--ol-accent-bg);color:var(--ol-accent);border-radius:1em}
-.rp-more summary{color:var(--ol-accent);font-weight:600}
+.rp-more summary,.rp-follow summary{color:var(--ol-accent);font-weight:600}
 #paper-versions{display:flex;flex-wrap:wrap;gap:.4rem 1rem;padding-block:.5rem;font-size:.94rem;color:var(--ob-muted)}
 #paper-versions:target{background:var(--ol-accent-bg)}
 #paper-versions,#reading{scroll-margin-block-start:5rem}

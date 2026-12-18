@@ -12,6 +12,7 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
+import fa_check
 import how_page
 import site_search
 import tasks
@@ -55,6 +56,26 @@ class Tasks(unittest.TestCase):
             for item in page.select('li'):
                 self.assertEqual(len(item.select('bdi')), 2)
                 self.assertTrue(item.a['href'].startswith(('/git/', f'/{lang}/')))
+
+    def test_shared_cards_and_language(self):
+        tasks.build(self.dist)
+        subprocess.run([sys.executable, '-B', ROOT / 'tools/inject_topbar.py', self.dist], check=True)
+        for lang in ('en', 'fa'):
+            html = (self.dist / lang / 'contribute/tasks/index.html').read_text()
+            page = BeautifulSoup(html, 'html.parser')
+            for path in ('/en/_app/shell.css', '/en/_app/how.css', '/assets/osos-topbar.css'):
+                self.assertEqual(len(page.select(f'link[href="{path}"]')), 1)
+            self.assertEqual(len(page.select('script[src="/assets/osos-topbar.js"]')), 1)
+            self.assertTrue(page.select_one('main.hw h1.ol-h1'))
+            cards = page.select('.hw-sec .hw-cards > li > a')
+            self.assertTrue(cards)
+            self.assertEqual(len(cards), len(page.select('main li')))
+            for card in cards:
+                self.assertTrue(card.strong.bdi.text)
+                self.assertTrue(card.span.bdi.text)
+            if lang == 'fa':
+                self.assertNotRegex(page.main.get_text(), '[A-Za-z]')
+                self.assertFalse(fa_check.check(html)['counts'].get('english'))
 
     def test_unsafe_finding(self):
         p = self.root / 'findings-example.md'

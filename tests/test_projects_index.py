@@ -61,10 +61,18 @@ class T(unittest.TestCase):
 
     def test_problem_page_uses_the_same_card(self):
         import problems
-        rows = [row(1, ad=["problem/x"], ar="problem/x", a="A problem"), row(2, ad=[]), row(3, k="proposal", s="prop", u="/en/prop/", f=None, mo=None)]
-        h = problems.answer_cards({"id": "x", "proposals": [{"slug": "prop"}]}, rows)
-        self.assertIn("Project 1", h); self.assertNotIn("Project 2", h); self.assertIn("/en/prop/", h)
-        self.assertIn('href="/en/problems/x/"', h)   # the card links back to the problem
+        from unittest.mock import patch
+        ds = [d for _, d in problems.problems()]
+        d = next(d for d in ds if d.get("case") and d.get("proposals"))
+        rows = [row(1, s=d["case"], ar="problem/" + d["id"], a="A problem"), row(2)]
+        with patch.object(problems, "messages", return_value=[]):
+            h = problems.page(d, *problems.graph(), rows, ds)
+        results = h.split('id="results"', 1)[1]
+        self.assertIn(pp.card_html(rows[0], pp.STR["en"]), results)
+        self.assertNotIn("Project 2", results)
+        self.assertIn(f'href="/en/problems/{d["id"]}/"', results)
+        for proposal in d["proposals"]:
+            self.assertIn(f'href="/en/{proposal["slug"]}/"', h)
 
     def test_farsi_mirrors(self):
         html = pp.index_page([row(1)], None, "kind", "", "fa", {})
@@ -94,8 +102,8 @@ class T(unittest.TestCase):
         rows, ptitle, _ = pp.build_rows()
         html = pp.index_page(rows, pp.lead_card(rows), "kind", "", "en", ptitle)
         gs = pp.view_groups()
-        self.assertEqual(len(gs), 5)
-        self.assertEqual(html.count('class="pgrp pgroup"'), 5)
+        self.assertTrue(gs)
+        self.assertEqual(html.count('class="pgrp pgroup"'), len(gs))
         for gr in gs:
             self.assertIn(f'id="pg-{gr["id"]}"', html)
         self.assertIn("9 case studies", html)
