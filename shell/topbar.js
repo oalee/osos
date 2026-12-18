@@ -31,7 +31,7 @@
     ['Papers', '/en/papers/', 'مقاله‌ها', [['All papers', '/en/papers/', 'همهٔ مقاله‌ها']]],
     ['Ideas', '/explore/#/ideas', 'ایده‌ها', [['All ideas', '/explore/#/ideas', 'همهٔ ایده‌ها']]],
     ['Problems', '/en/problems/', 'مسئله‌ها', [['Problems and questions', '/en/problems/', 'مسئله‌ها و پرسش‌ها']]],
-    ['About', '/en/about/', 'درباره', [['Vision', '/en/vision/', 'چشم‌انداز'], ['How OSOS works', '/en/how-it-works/', 'اوسوس چگونه کار می‌کند'], ['Roadmap', '/en/roadmap/', 'نقشهٔ راه'], ['Decisions', '/en/decisions/', 'تصمیم‌ها'], ['Costs', '/en/finances/', 'هزینه‌ها'], ['Who made what', '/en/provenance/', 'چه کسی چه ساخته'], ['Versions', '/versions/', 'نسخه‌ها'], ['Take part', '/en/contribute/', 'مشارکت'], ['Write and review', '/edit/', 'نوشتن و بازبینی'], ['Code and history', '/git/osos/osos', 'کد و تاریخچه'], ['Dashboard', '/en/dashboard/', 'داشبورد'], ['For programs', '/llms.txt', 'برای برنامه‌ها']]]
+    ['About', '/en/about/', 'درباره', [['Vision', '/en/vision/', 'چشم‌انداز'], ['How OSOS works', '/en/how-it-works/', 'اوسوس چگونه کار می‌کند'], ['Roadmap', '/en/roadmap/', 'نقشهٔ راه'], ['Decisions', '/en/decisions/', 'تصمیم‌ها'], ['Costs', '/en/finances/', 'هزینه‌ها'], ['Who made what', '/en/provenance/', 'چه کسی چه ساخته'], ['Versions', '/versions/', 'نسخه‌ها'], ['Write and review', '/edit/', 'نوشتن و بازبینی'], ['Code and history', '/git/osos/osos', 'کد و تاریخچه'], ['Dashboard', '/en/dashboard/', 'داشبورد'], ['For programs', '/llms.txt', 'برای برنامه‌ها']]]
   ];
   function W(k, d) { return ROOT === '/fa' ? FAW[k] : d; }
 
@@ -186,6 +186,21 @@
   versBtn.addEventListener('click', function () { extra.classList.remove('ob-open'); moreBtn.setAttribute('aria-expanded', 'false'); });
   var bar = el('header', { id: 'osos-bar', role: 'banner' }, [brand, doorNav, searchBtn,
     el('div', { 'class': 'ob-search', role: 'search' }, [input, results])].concat(addTop ? [addTop] : [], langBtn ? [langBtn] : [], [moreBtn, extra, versSheet]));
+  if (NAV.contribute) {
+    var contribute = el('a', { 'class': 'ob-contribute', href: EXFA ? '/fa/contribute/' : NAV.contribute.target,
+      text: EXFA ? NAV.contribute.label_fa : NAV.contribute.label });
+    doorNav.after(contribute);
+    var about = dock.querySelector('[data-door="about"]');
+    if (about && window.HTMLDialogElement && HTMLDialogElement.prototype.showModal) {
+      var sheet = el('dialog', { 'class': 'ob-about', 'aria-label': about.textContent },
+        [contribute.cloneNode(true), el('a', { href: about.href, text: about.textContent }),
+         el('button', { type: 'button', text: '×', 'aria-label': ROOT === '/fa' ? 'بستن' : 'Close' })]);
+      bar.appendChild(sheet);
+      about.setAttribute('aria-haspopup', 'dialog');
+      about.onclick = function (e) { e.preventDefault(); sheet.showModal(); };
+      sheet.onclick = function (e) { if (e.target === sheet || e.target.tagName === 'BUTTON') sheet.close(); };
+    }
+  }
   mark();
   /* the foot of every page: the other parts of the site and the Explorer's Status page */
   var foot = el('footer', { 'class': 'ob-foot', 'aria-label': W('parts', 'All parts') });
@@ -201,6 +216,10 @@
     if (g[0] === 'About' && NAV.status) ul.appendChild(el('li', {}, [el('a', { href: NAV.status.target, text: NAV.status.label })]));
     fgrid.appendChild(el('section', { 'class': 'ob-footcol' }, [el('h2', { 'class': 'ob-footgh' }, [el('a', { href: fa ? fhref(g[1]) : g[1], text: fa ? g[2] : g[0] })]), ul]));
   });
+  if (NAV.contribute) fgrid.appendChild(el('section', { 'class': 'ob-footcol' }, [
+    el('h2', { 'class': 'ob-footgh', text: ROOT === '/fa' ? 'همکاری' : 'Take part' }),
+    el('ul', {}, [el('li', {}, [contribute.cloneNode(true)])])
+  ]));
   fdet.appendChild(fgrid);
   searchBtn.onclick = function () {
     var open = !bar.classList.contains('ob-searching');

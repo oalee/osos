@@ -58,3 +58,4 @@ html[data-theme=dark] .rp-page{background:#122326;color:#f2efe6}
 #paper-versions{display:flex;flex-wrap:wrap;gap:.4rem 1rem;padding-block:.5rem;font-size:.94rem;color:var(--ob-muted)}
 #paper-versions:target{background:var(--ol-accent-bg)}
 #paper-versions,#reading{scroll-margin-block-start:5rem}
+.rp-contribute{display:inline-flex;align-items:center;min-block-size:44px}

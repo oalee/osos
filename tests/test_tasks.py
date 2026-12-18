@@ -80,12 +80,9 @@ class Tasks(unittest.TestCase):
                                            'locales/fa/LC_MESSAGES/contribute.po')).read_text())
 
     def test_reader_links(self):
-        links = re.findall(r'\]\(([^)]+)\)', (ROOT / 'site/contribute.md').read_text().split(
-            '## Contribute code')[1].split('## Ways')[0])
-        po = (ROOT / 'locales/fa/LC_MESSAGES/contribute.po').read_text()
-        self.assertEqual(len(links), 4)
-        for url in links:
-            self.assertGreaterEqual(po.count('](' + url + ')'), 2)
+        # The contributor hub now owns these links. Keep checking Markdown
+        # routing for authors linking the task list and system design.
+        links = ['/contribute/tasks/', '/how-it-works#parts']
         if not shutil.which('node'):
             self.skipTest('Node is needed to exercise reader rendering')
         subprocess.run(['node', '--input-type=module', '-e', """

@@ -10,8 +10,8 @@ N = len(IDS)
 SAMPLES = {"learn": "/en/what-is-science/", "ideas": "/explore/#/ideas", "problems": "/en/problems/", "research": "/en/projects/", "about": "/en/about/"}
 FA_SAMPLES = {"learn": "/fa/what-is-science/", "research": "/fa/projects/", "about": "/fa/about/"}
 # Check both indexes and detail routes.
-EXTRA = {"en": ["/en/papers/", "/en/papers/open-science-civic-tech/", "/en/questions/", "/en/questions/research/open-science/"],
-         "fa": ["/fa/papers/", "/fa/papers/open-science-civic-tech/", "/fa/questions/"]}
+EXTRA = {"en": ["/en/contribute/", "/en/contribute/rules/", "/en/contribute/tasks/", "/en/papers/", "/en/papers/open-science-civic-tech/", "/en/questions/", "/en/questions/research/open-science/"],
+         "fa": ["/fa/contribute/", "/fa/contribute/rules/", "/fa/contribute/tasks/", "/fa/papers/", "/fa/papers/open-science-civic-tech/", "/fa/questions/"]}
 NOT_ON_PREVIEW = {"/git/", "/edit/"}
 bad = []
 
@@ -26,7 +26,7 @@ with sync_playwright() as p:
         for w, h in ((375, 700), (1024, 600), (1366, 600)):
             phone = w < 761
             c = b.new_context(viewport={"width": w, "height": h}); pg = c.new_page()
-            for k, u in list((SAMPLES if lang == "en" else FA_SAMPLES).items()) + [("papers" if "/papers/" in x else "research", x) for x in EXTRA[lang]]:
+            for k, u in list((SAMPLES if lang == "en" else FA_SAMPLES).items()) + [("about" if "/contribute/" in x else "papers" if "/papers/" in x else "research", x) for x in EXTRA[lang]]:
                 tag = "%s %s@%d" % (lang, u, w)
                 r = pg.goto(BASE + u, wait_until="networkidle")
                 if r is None: pg.reload(wait_until="networkidle")    # only the #route changed
@@ -51,9 +51,29 @@ with sync_playwright() as p:
                 sw, cw = row.evaluate("e=>[e.scrollWidth,e.clientWidth]")
                 if sw > cw + 2: fault(tag + " the row of places scrolls (%d > %d)" % (sw, cw))
                 if pg.locator(".ob-dockadd:visible, .ob-add:visible").count(): fault(tag + " Add shows, but sending is not open")
+                if u == f'/{lang}/contribute/':
+                    target = f'/{lang}/contribute/'
+                    assert pg.locator('#osos-bar > .ob-contribute').is_visible() == (not phone)
+                    assert pg.locator('#osos-bar > .ob-contribute').get_attribute('href') == target
+                    assert pg.locator('.steps details[open]').count() == (2 if phone else 8)
+                    if phone:
+                        pg.locator('.ob-dockdoor[data-door="about"]').click()
+                        assert pg.locator('.ob-about[open] a').first.is_visible()
+                        assert pg.locator('.ob-about[open] a').first.get_attribute('href') == target
+                        pg.keyboard.press('Escape')
+                        pg.locator('.steps summary').first.press('Enter')
+                        assert pg.locator('.steps details').first.evaluate('e => e.open')
+                    assert pg.locator('main a, main summary').evaluate_all('els => els.every(e => e.offsetHeight >= 44)')
                 if k == "research": pg.screenshot(path="%s/bar-%s-%d.png" % (OUT, lang, w))
                 if u.endswith('/papers/open-science-civic-tech/') and w == 1366:
-                    for key in ('errors', 'changes', 'results', 'discussion'):
+                    target = '/en/contribute/?paper=open-science-civic-tech#paper' if lang == 'en' else '/fa/contribute/#plain'
+                    assert pg.locator('#paper-bar .rp-contribute').get_attribute('href') == target
+                    for key in ('errors', 'changes'):
+                        tab = pg.locator(f'a[data-tab="{key}"]')
+                        assert tab.get_attribute('href') == target
+                        assert tab.locator('small').inner_text() == ('none yet' if lang == 'en' else 'هنوز موردی نیست')
+                    assert pg.locator('a[data-tab="results"]').get_attribute('href') == f'/{lang}/papers/open-science-civic-tech/results/'
+                    for key in ('discussion',):
                         tab = pg.locator(f'button[data-tab="{key}"]')
                         assert tab.locator('small').inner_text() == ('none yet' if lang == 'en' else 'هنوز موردی نیست')
                         tab.click()
