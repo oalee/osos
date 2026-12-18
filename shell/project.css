@@ -7,7 +7,7 @@ body.projhome{padding-bottom:0}
 .ph .pill{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--bg);color:var(--muted)}
 .ph .goal{margin:2px 0 8px;font-size:16px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
 .ph .goal.open{display:block;overflow:visible}
-.ph .goalmore{background:none;border:0;padding:0 0 4px;color:var(--accent);font-size:14px;text-decoration:underline;min-height:28px}
+.ph .goalmore{background:none;border:0;padding:0 0 4px;color:var(--accent);font-size:14px;text-decoration:underline;min-height:44px}
 .ph h2{font-size:17px;margin:20px 0 6px}
 .ph h2.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
 .ph .crumb .t{display:none}
@@ -263,7 +263,7 @@ html[dir=rtl] .study .sdet{text-align:start}
 .chapgrid{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:10px}
 @media (min-width:600px){.chapgrid{grid-template-columns:1fr 1fr}}@media (min-width:900px){.chapgrid{grid-template-columns:repeat(4,1fr)}}
 .chap .clinks{display:flex;flex-wrap:wrap;gap:4px 10px}
-.hbtn{min-height:40px;font-size:.9rem}
+.hbtn{min-height:44px;font-size:.9rem}
 .hc .sayform{margin-top:6px}
 .m3{grid-template-columns:1fr}@media (min-width:600px){.m3{grid-template-columns:repeat(3,1fr)}}
 .thesisnot{margin:0;padding:10px 14px;border:1px solid var(--pc-border);border-radius:12px;background:var(--pc-soft)}

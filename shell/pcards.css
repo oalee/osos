@@ -28,10 +28,10 @@
 .pcard>.pc-parts{margin-top:auto}
 .pcard>.pc-parts~.pc-foot{margin-top:0}
 .pc-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:4px;font-size:.85rem;color:var(--pc-muted)}
-.pc-foot a{min-height:24px;display:inline-block}
+.pc-foot a{min-height:44px;display:inline-block}
 
 /* chip: a small pill, text always present */
-.pchip2{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid var(--pc-border);border-radius:999px;background:var(--pc-surface);color:var(--pc-text);font-size:.85rem;text-decoration:none;white-space:nowrap}
+.pchip2{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--pc-border);border-radius:999px;background:var(--pc-surface);color:var(--pc-text);font-size:.85rem;text-decoration:none;white-space:nowrap}
 a.pchip2{color:var(--pc-accent)}
 .pchip2[aria-current=true],.pchip2.on{background:var(--pc-soft);border-color:var(--pc-accent);font-weight:650}
 

@@ -18,7 +18,7 @@ html[dir=rtl] .vd-h{letter-spacing:0;font-size:14.5px}
 .vd-point .vz-text{font-size:17px;line-height:1.55}
 .vd-point .vz-now{margin-top:12px}
 .vd-more{border:0;padding:0;margin-top:6px}
-.vd-more summary{font-size:15px;font-weight:600;color:var(--muted);min-height:40px;display:flex;align-items:center;gap:6px;padding:0}
+.vd-more summary{font-size:15px;font-weight:600;color:var(--muted);min-height:44px;display:flex;align-items:center;gap:6px;padding:0}
 .vd-more summary::before{content:"+";font-weight:700;width:1em;text-align:center}
 .vd-more[open] summary::before{content:"\2212"}
 .vd-more summary::-webkit-details-marker{display:none}

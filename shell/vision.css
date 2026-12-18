@@ -90,7 +90,7 @@ html[dir=rtl] .vz-schools h2{line-height:1.45}
 .vz-quiet{padding-top:20px}
 .vz-quiet h2{font-size:15px;font-weight:700;color:var(--muted);margin:0 0 4px}
 .vz-quiet ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 22px;font-size:15px}
-.vz-quiet a{display:inline-flex;align-items:center;min-height:40px}
+.vz-quiet a{display:inline-flex;align-items:center;min-height:44px}
 .vz-bar .note{display:inline}
 
 @media (min-width:700px){

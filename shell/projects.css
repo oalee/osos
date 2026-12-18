@@ -42,7 +42,7 @@ body.pjfind{padding-bottom:24px}
 .pj-sw{display:inline-flex;gap:6px}
 .pj-chips{display:flex;gap:6px;align-items:center;max-width:100%;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
 .pj-chips>*{flex:0 0 auto}
-.pj-ctl .pchip2{min-height:36px}
+.pj-ctl .pchip2{min-height:44px}
 
 /* groups and cards */
 .pgrp{margin:0 0 22px}
@@ -54,7 +54,7 @@ body.pjfind{padding-bottom:24px}
 .more .pdetail{display:block!important}
 .more .pc-foot .pdetail{display:inline!important}
 .pc-parts{margin-top:2px}
-.pc-parts summary{cursor:pointer;color:var(--pc-accent);min-height:40px;display:flex;align-items:center;font-size:.9rem;font-weight:600}
+.pc-parts summary{cursor:pointer;color:var(--pc-accent);min-height:44px;display:flex;align-items:center;font-size:.9rem;font-weight:600}
 .pc-kids{display:grid;grid-template-columns:1fr;gap:8px;margin-top:6px}
 .pcard-s{padding:8px 12px;gap:2px;box-shadow:none;border-radius:10px}
 .pcard-s .pc-t{font-size:.92rem;font-weight:600}
@@ -86,7 +86,7 @@ body.pjfind{padding-bottom:24px}
 .pg-parts{display:grid;grid-template-columns:1fr;gap:6px;margin:8px 0 0!important;padding-inline-start:14px!important;border-inline-start:3px solid var(--pc-border)}
 .prow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline;padding:8px 12px;background:var(--pc-surface);border:1px solid var(--pc-border);border-radius:10px;min-width:0}
 .prow .pr-h{grid-column:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;min-width:0}
-.prow .pr-t{font-weight:650;color:var(--pc-accent);text-decoration:none;min-height:24px;overflow-wrap:anywhere}
+.prow .pr-t{display:inline-block;font-weight:650;color:var(--pc-accent);text-decoration:none;min-height:44px;overflow-wrap:anywhere}
 .prow .pr-t:hover{text-decoration:underline}
 .prow .pr-st{grid-column:2;grid-row:1;font-size:.8rem;color:var(--pc-muted);white-space:nowrap}
 .prow .pr-tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--pc-border);border-radius:999px;padding:0 8px;color:var(--pc-muted)}

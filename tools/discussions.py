@@ -95,15 +95,20 @@ def log_page():
     """the public log as one readable page, a place to land on for every message (same words as the file, nothing added)"""
     import html
     rows = []
+    seen = {}
     for m in re.finditer(r"^\*\*(%s)\*\*\n\n((?:>.*\n?)+)" % TS, read(LOG), re.M):
         said = "\n".join(l[1:].strip() for l in m.group(2).strip().split("\n")).strip()
-        rows.append('<article id="%s"%s><time>%s</time><p>%s</p></article>' % (anchor(m.group(1)), ' class="omitted"' if said == OMITTED else "", m.group(1).replace("T", " "),
+        key = anchor(m.group(1))
+        seen[key] = seen.get(key, 0) + 1
+        if seen[key] > 1:
+            key += "-" + str(seen[key])
+        rows.append('<article id="%s"%s><time>%s</time><p>%s</p></article>' % (key, ' class="omitted"' if said == OMITTED else "", m.group(1).replace("T", " "),
                                                                              "Left out: private." if said == OMITTED else html.escape(said).replace("\n", "<br>")))
     return LOG_PAGE.replace("ROWS", "\n".join(rows))
 
 
 LOG_PAGE = """<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The author's instructions, word for word · OSOS</title>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The author's instructions, word for word · OSOS</title>
 <style>
 :root{color-scheme:light dark;--bg:#fafafb;--s:#fff;--t:#1c2230;--m:#596273;--b:#e1e4ea;--a:#0b6e6e;--as:#e3f3f2}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1218;--s:#171b23;--t:#e6e8ec;--m:#9aa3b2;--b:#272d38;--a:#5cc8c8;--as:#14302f}}

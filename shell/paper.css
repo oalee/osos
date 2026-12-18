@@ -25,18 +25,18 @@ body.lb-open{overflow:hidden}
 .citepop{position:absolute;z-index:900;max-width:min(420px,calc(100vw - 20px));box-sizing:border-box;background:var(--panel,#fff);color:var(--text,#1d1f23);border:1px solid var(--line,#d9d5cb);border-left:4px solid var(--accent,#1f5f8b);border-radius:8px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.22);font:14px/1.45 system-ui,sans-serif}
 .citepop p{margin:0 0 6px}
 .citepop .cp-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.citepop button,.citepop a.cp-go{min-height:40px;display:inline-flex;align-items:center;border:1px solid var(--line,#d9d5cb);background:var(--panel,#fff);color:var(--text,#1d1f23);border-radius:8px;padding:0 12px;font:inherit;text-decoration:none;cursor:pointer}
+.citepop button,.citepop a.cp-go{min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line,#d9d5cb);background:var(--panel,#fff);color:var(--text,#1d1f23);border-radius:8px;padding:0 12px;font:inherit;text-decoration:none;cursor:pointer}
 
 /* back where you stopped */
 .resume{position:fixed;left:10px;right:10px;bottom:10px;z-index:800;max-width:460px;margin:0 auto;display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--panel,#fff);color:var(--text,#1d1f23);border:1px solid var(--line,#d9d5cb);border-radius:10px;padding:8px 10px;box-shadow:0 4px 18px rgba(0,0,0,.22);font:14px/1.3 system-ui,sans-serif}
-.resume button{min-height:40px;border:1px solid var(--line,#d9d5cb);background:var(--panel,#fff);color:var(--text,#1d1f23);border-radius:8px;padding:0 12px;font:inherit;cursor:pointer}
+.resume button{min-height:44px;border:1px solid var(--line,#d9d5cb);background:var(--panel,#fff);color:var(--text,#1d1f23);border-radius:8px;padding:0 12px;font:inherit;cursor:pointer}
 
 /* chapter end: previous / next as two big targets, close to the last line */
 .doc .chapnav{margin-top:1.4em}
 
 /* the paragraph number is a button that opens a small menu: Copy link, Comment, History (docs/CONNECTIONS.md H4) */
 .doc.nums p[data-pn].pm::before{content:none}
-.doc .pnbtn{position:relative;display:inline-block;font:600 12px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--accent);background:var(--accent-bg);border:0;border-radius:4px;padding:0 5px;margin:0 6px 0 0;vertical-align:1px;cursor:pointer;min-width:2.4em;text-align:center}
+.doc .pnbtn{position:relative;display:inline-block;font:600 12px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--accent);background:var(--accent-bg);border:0;border-radius:4px;padding:0 5px;margin:0 6px 0 0;vertical-align:1px;cursor:pointer;min-width:44px;text-align:center}
 .doc .pnbtn::before{content:attr(data-pn)}
 .doc .pnbtn::after{content:'';position:absolute;inset:-12px -6px}
 .doc .pnbtn[aria-expanded=true]{background:var(--accent);color:var(--panel,#fff)}
@@ -44,7 +44,7 @@ body.lb-open{overflow:hidden}
 .pnmenu{margin:4px 0 12px;padding:8px 10px;border:1px solid var(--line,#d9d5cb);border-left:4px solid var(--accent,#1f5f8b);border-radius:8px;background:var(--panel,#fff);color:var(--text,#1d1f23);font:15px/1.4 system-ui,sans-serif}
 .pnmenu .pn-row{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
 .pnmenu .pn-row b{margin-right:4px}
-.pnmenu button,.pnmenu .pn-hist a{min-height:40px;display:inline-flex;align-items:center;border:1px solid var(--line,#d9d5cb);background:var(--panel,#fff);color:var(--text,#1d1f23);border-radius:8px;padding:0 12px;font:inherit;text-decoration:none;cursor:pointer}
+.pnmenu button,.pnmenu .pn-hist a{min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line,#d9d5cb);background:var(--panel,#fff);color:var(--text,#1d1f23);border-radius:8px;padding:0 12px;font:inherit;text-decoration:none;cursor:pointer}
 .pnmenu button[aria-expanded=true]{background:var(--accent-bg,#e6f0f7);border-color:var(--accent,#1f5f8b)}
 .pnmenu .pn-status{margin:6px 0 0;font-size:14px;color:var(--muted,#585d65);overflow-wrap:anywhere}
 .pnmenu .pn-note{font-size:14px;color:var(--muted,#585d65);margin:8px 0 0}

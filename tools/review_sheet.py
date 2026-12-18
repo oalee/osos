@@ -319,7 +319,7 @@ def build(project):
     stats['total_words'] = row_words + stats['unlinked_simple_words']
     h = []
     A = h.append
-    A(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Review sheet: {esc(project)}</title><style>{CSS}</style></head><body><main>')
+    A(f'<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Review sheet: {esc(project)}</title><style>{CSS}</style></head><body><main>')
     A(f'<p class="lede">Review sheet, local only. Made by tools/review_sheet.py from the case file and its sources. It judges nothing.</p>')
     A(f'<h1>{esc(case["question"])}</h1>')
     A(f'<p class="lede">Case: {esc(project)} · made by {esc(case.get("made_by",""))} · reviewed by a person: <b>{"yes" if case.get("human_reviewed") else "no"}</b></p>')

@@ -733,7 +733,7 @@ def write_case_pages(dist):
         t = re.sub(r"<title>.*?</title>", "<title>%s</title>" % html.escape(title), tpl, 1)
         t = re.sub(r'(<meta name="description" content=")[^"]*"', lambda m: m.group(1) + html.escape(desc, quote=True) + '"', t, 1)
         if lang == "fa":
-            t = t.replace('<html lang="en">', '<html lang="fa" dir="rtl">', 1).replace('<body class="casepage">', '<body class="casepage" data-lang="fa">', 1)
+            t = t.replace('<html lang="en" dir="ltr">', '<html lang="fa" dir="rtl">', 1).replace('<body class="casepage">', '<body class="casepage" data-lang="fa">', 1)
             for a, b in FA_CHROME: t = t.replace(a, b, 1)
         t = t.replace("<!--case-data-->", inline(obj) if obj is not None else "", 1)
         # the two small files the first draw needs are written into the page: a phone asks for only a few files at once

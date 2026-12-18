@@ -490,7 +490,7 @@ HEAD = """<!DOCTYPE html>
 
 def head(title, desc, lang, path):
     alt = "fa" if lang == "en" else "en"
-    return HEAD % {"lang": lang, "dir": ' dir="rtl"' if lang == "fa" else "", "title": e(title), "desc": e(desc), "alt": alt, "alturl": "/%s/problems/%s" % (alt, path)}
+    return HEAD % {"lang": lang, "dir": ' dir="rtl"' if lang == "fa" else ' dir="ltr"', "title": e(title), "desc": e(desc), "alt": alt, "alturl": "/%s/problems/%s" % (alt, path)}
 
 
 def foot(lang="en"):
@@ -561,7 +561,7 @@ def reason_col(st, kind, lang, W):
         return ""
     lis = "".join('<li>%s <span class="rsrc">%s</span>%s</li>' % (
         loc(r, "text", lang, W), src_link(r["source"], "srcl rl"), (' <span class="rby">%s</span>' % e(W["s3"]["by"].format(name=r["by"]))) if r.get("by") else "") for r in items)
-    return '<div class="rcol r%s"><h4>%s</h4><ul>%s</ul></div>' % (kind, e(W["s3"]["r_" + kind]), lis)
+    return '<div class="rcol r%s"><h3>%s</h3><ul>%s</ul></div>' % (kind, e(W["s3"]["r_" + kind]), lis)
 
 
 def answers_bar(st, rnd, W):

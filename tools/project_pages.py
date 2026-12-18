@@ -26,10 +26,11 @@ E = html.escape
 
 def redirect_page(lang, url, title):
     t = E(title)
-    return (f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>{t} · OSOS</title>'
+    direction = "rtl" if lang == "fa" else "ltr"
+    return (f'<!doctype html><html lang="{lang}" dir="{direction}"><head><meta charset="utf-8"><title>{t} · OSOS</title>'
             f'<meta name="robots" content="noindex"><link rel="canonical" href="{url}">'
             f'<meta http-equiv="refresh" content="0; url={url}"></head>'
-            f'<body><p>Going to <a href="{url}">{t}</a>.</p></body></html>')
+            f'<body><main><p>Going to <a href="{url}">{t}</a>.</p></main></body></html>')
 
 
 def redirects(dist):
@@ -721,7 +722,7 @@ def index_page(rows, lead=None, group="kind", needs="", lang="en", ptitle=None):
     sw = "".join(f'<a class="pchip2" href="{vurl(lang, g, needs)}" data-g="{g}" data-n="{needs}"' + (' aria-current="true"' if g == group else "") + f'>{E(t["by" + g])}</a>' for g in GROUPS)
     ch = (f'<a class="pchip2" href="{vurl(lang, group, "")}" data-g="{group}" data-n=""' + (' aria-current="true"' if not needs else "") + f'>{E(t["all"])}</a>'
           + "".join(f'<a class="pchip2" href="{vurl(lang, group, k)}" data-g="{group}" data-n="{k}"' + (' aria-current="true"' if needs == k else "") + f'>{E(t["n_" + k])}</a>' for k in NEEDS_KINDS))
-    rtl = ' dir="rtl"' if lang == "fa" else ""
+    rtl = ' dir="rtl"' if lang == "fa" else ' dir="ltr"'
     note = f'<p class="pc-meta pj-note" lang="fa">{E(t["note"])}</p>' if t["note"] else ""
     alt = {"en": "fa", "fa": "en"}[lang]
     return f"""<!DOCTYPE html>

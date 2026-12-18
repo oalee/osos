@@ -244,15 +244,15 @@ def store(page, vid, kind, files, meta, W):
     if entry:   # an app page: one address, its own language switch
         a0 = page["addresses"]["en"][0]
         app = base + "/" + entry.rsplit("index.html", 1)[0] + ("#" + a0.split("#", 1)[1] if "#" in a0 else "")
-        chooser = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>%s</title>'
-                   '<script>location.replace("%s")</script></head><body><p><a href="%s">%s</a></p><script src="/osos-version-bar.js" defer></script></body></html>') % (
+        chooser = ('<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>%s</title>'
+                   '<script>location.replace("%s")</script></head><body><main><p><a href="%s">%s</a></p></main><script src="/osos-version-bar.js" defer></script></body></html>') % (
             L.tr(page["title"], "en"), app, app, L.tr(page["title"], "en"))
     else:       # a page in one or two languages: the chooser sends the reader to the right one
         adr = {lg: base + (page["addresses"].get(lg) or [""])[0] for lg in L.LANGS
                if (page["addresses"].get(lg) or [""])[0].strip("/").split("/") and any(f.startswith(lg + "/") for f in files)}
-        chooser = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        chooser = ('<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">'
                    '<title>%s</title><script>(function(){var a=%s,l="en";try{l=localStorage.getItem("osos-lang")==="fa"?"fa":"en"}catch(e){}location.replace(a[l]||a.en||a.fa)})()</script></head>'
-                   '<body>%s<script src="/osos-version-bar.js" defer></script></body></html>') % (
+                   '<body><main>%s</main><script src="/osos-version-bar.js" defer></script></body></html>') % (
             L.tr(page["title"], "en"), json.dumps(adr),
             " ".join('<p><a href="%s" lang="%s">%s</a></p>' % (u, lg, L.tr(page["title"], lg)) for lg, u in adr.items()))
     open(os.path.join(tmp, "index.html"), "w", encoding="utf-8").write(chooser)
