@@ -106,6 +106,21 @@ def build(dist, root=ROOT):
         ('Open platform problems', 'مشکلات باز سامانه', list(problems(root))),
         ('Open findings', 'یافته‌های باز', list(findings(root / 'docs'))),
     ]
+    categories = {
+        'code': {'Python','JavaScript','Git','HTTP','Linux'},
+        'design': {'UX','HTML'},
+        'data': {'JSON','SQLite'},
+        'translate': {'Unicode','WebVTT'},
+    }
+    for skill in ('', *categories):
+        filtered = [(en, fa, [row for row in tasks if not skill or
+                     categories[skill].intersection(map(str.strip, row[3].split(',')))])
+                    for en, fa, tasks in groups]
+        if not skill or any(rows for _, _, rows in filtered):
+            render(dist, skill, filtered)
+
+
+def render(dist, skill, groups):
     for lang in ('en', 'fa'):
         fa = lang == 'fa'
         title = 'فرصت‌های مشارکت' if fa else 'Tasks to pick up'
@@ -127,7 +142,7 @@ def build(dist, root=ROOT):
                 body.append(f'<li><a href="{escape(url)}"><strong><bdi>{escape(translated if fa else en)}</bdi></strong>'
                             f' <span>{sizes["SML".index(size)]} · <bdi>{escape(skills)}</bdi></span></a></li>')
             body.append('</ul></section>')
-        out = dist / lang / 'contribute/tasks'
+        out = dist / lang / 'contribute/tasks' / skill
         out.mkdir(parents=True, exist_ok=True)
         (out / 'index.html').write_text(f"""<!doctype html>
 <html lang="{lang}" dir="{'rtl' if fa else 'ltr'}"><head><meta charset="utf-8">

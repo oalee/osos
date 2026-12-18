@@ -47,3 +47,28 @@
   .contribute nav{inline-size:155px;margin-inline-start:calc(100% + 16px);margin-block:0;max-block-size:calc(100vh - 100px);display:block;padding:0}
   .contribute nav a{display:flex;white-space:normal;border:none;padding-inline:6px;border-radius:6px}
 }
+
+.contribute .tiles,.contribute .choices{list-style:none;padding:0}
+.contribute .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.contribute .tiles li{display:flex;margin:0}
+.contribute .tiles a{display:flex;flex-direction:column;align-items:stretch;gap:8px;flex:1;padding:16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:var(--panel)}
+.contribute .tiles span{color:var(--text)}
+.contribute .tiles strong{font-size:1.15em;line-height:1.4}
+.contribute .tiles small{border-block-start:1px solid var(--line);padding-block-start:8px;margin-block-start:auto}
+.contribute .tiles a:hover,.contribute .choices li:hover,.contribute .meter{background:var(--accent-bg)}
+.contribute .meter{padding:18px;border-radius:14px;border:0;margin-block:24px}
+.contribute .meter p{margin:0}
+.contribute #growth,.contribute #safety{margin-block:14px}
+.contribute dialog{background:var(--panel,#fff);color:var(--text);border:1px solid var(--line);border-radius:18px;width:min(34rem,100%);box-sizing:border-box;max-height:85dvh;overflow:auto;overscroll-behavior:contain}
+.contribute dialog::backdrop{background:#122b3088}
+.contribute dialog button{float:inline-end;margin-inline-start:1em;font:inherit;color:inherit;border:1px solid var(--line);background:transparent;border-radius:8px;padding-inline:14px;cursor:pointer}
+.contribute .choices{clear:both}
+.contribute .choices li{padding:14px 8px;border-block-start:1px solid var(--line);margin:0}
+.contribute .choices li>a{display:block}
+.contribute .choices span{display:inline-block;margin-inline-start:10px;padding:2px 9px;border:1px solid currentColor;border-radius:20px;font-size:.86em}
+.contribute .choices small{display:block}
+.contribute :focus-visible{outline:3px solid var(--accent,#18645c);outline-offset:3px}
+@media(max-width:760px){
+  .contribute .tiles{grid-template-columns:1fr;gap:10px}
+  .contribute dialog{margin:auto 0 0;max-width:100%;border-radius:18px 18px 0 0}
+}

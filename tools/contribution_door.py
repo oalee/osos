@@ -1,0 +1,103 @@
+"""Static intent pages and the identical rows for the enhanced door."""
+from html import escape
+from functools import lru_cache
+from pathlib import Path
+import sys
+from urllib.parse import urlencode
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from say import notes, status_page
+
+
+@lru_cache(maxsize=1)
+def live_kinds():
+    return notes.enabled(notes.settings(None))
+
+
+def context(lang, kind, place, kinds=None):
+    if kinds is None:
+        kinds = live_kinds()
+    if kind in kinds:
+        return '/say?note&' + urlencode(dict(lang=lang, do=kind, on=place))
+    return f'/{lang}/contribute/?' + urlencode(dict(do=kind, on=place))
+
+
+def route(lang, action, kinds, skills, writer):
+    prefix = '/' + lang
+    if action in kinds:
+        language = 'en' if action == 'error' else lang
+        return 'open', 'reader', context(language, action, '', kinds)
+    if action in skills:
+        return 'open', 'reader', f'{prefix}/contribute/tasks/{action}/'
+    if action == 'answer':
+        return 'invite', 'invite', prefix + '/questions/browse/tab/help/'
+    if action == 'write' and writer:
+        return 'invite', 'invite', notes.PAPER + '#reading'
+    if action == 'reproduce':
+        return 'open', 'reader', prefix + '/papers/open-science-civic-tech/results/'
+    if action == 'check':
+        return 'open', 'reader', prefix + '/questions/browse/needs/check/'
+    # No public form is built for these journeys yet. Link to a useful
+    # read-only destination, never to an unrelated intake or another guide.
+    need = ('role' if action in ('moderate','maintain') else 'account'
+            if action in ('discussion','project','problem','idea','ai','write','translate') else 'reader')
+    fallback = dict(ask='questions/', unclear='questions/', problem='problems/', idea='ideas/',
+                    discussion='ideas/browse/tab/help/', project='projects/', translate='learn/',
+                    code='contribute/tasks/', design='contribute/tasks/', data='contribute/tasks/',
+                    fault='', support='', moderate='problems/', maintain='ideas/browse/tab/help/')
+    return 'off', need, prefix + '/' + fallback.get(action, 'papers/' if lang == 'en' else 'questions/')
+
+
+def rows(lang, d, tile, kinds, skills, writer):
+    result = []
+    for key, label in tile['rows'].items():
+        state, need, url = route(lang, key, kinds, skills, writer)
+        title = f'<strong>{escape(label)}</strong><span>{d["chip"][state]}</span>'
+        detail = f'<small>{d["need"]} · {d["needs"][need]}</small>'
+        if state == 'off':
+            today = f'<a href="{escape(url)}">{d["today"]}</a>'
+            link = f'{title}{detail}<div>{d["when"]} {d["off_line"].format(today=today)}</div>'
+        else:
+            link = f'<a href="{escape(url)}">{title}{detail}</a>'
+        result.append(f'<li data-action="{key}" data-state="{state}">{link}</li>')
+    return '<ul class="choices">' + ''.join(result) + '</ul>'
+
+
+def meter(lang, words, days, counts):
+    text = words['unavailable']
+    if counts is not None:
+        # Only allow aggregate integers across the build boundary.
+        values = {k: counts[k] for k in ('waiting','median','done','ads','names','total')}
+        if not all(type(v) is int and v >= 0 for v in values.values()):
+            raise ValueError('Expected counts only')
+        values['days'] = max(days, values['median'])
+        v = {k:status_page.num(n,lang) for k,n in values.items()}
+        text = words['line'].format(**v) if values['total'] else words['none']
+        if values['ads'] or values['names']:
+            text += f'</p><p>{words["declines"]} · {v["ads"]} {words["ads"]} · {v["names"]} {words["names"]}'
+    return f'<section class="meter"><h2>{words["h"]}</h2><p>{text}</p></section>'
+
+
+def render(t, lang, days, kinds, skills, writer, counts, selected):
+    d = t['door']
+    base = f'/{lang}/contribute/'
+    if selected:
+        tile = d['tiles'][selected]
+        return f'''<a href="{base}">{d["back"]}</a><h1>{tile["title"]}</h1>
+{rows(lang,d,tile,kinds,skills,writer)}'''
+    tiles, sheets = [], []
+    for key, tile in d['tiles'].items():
+        body = rows(lang,d,tile,kinds,skills,writer)
+        title = tile['title']
+        first = dict(fix='wording', questions='ask', bring='idea', review='check',
+                     skills='translate' if lang == 'fa' else 'code', support='support')[key]
+        step = tile['step'] if route(lang,first,kinds,skills,writer)[0] == 'open' else d['save']
+        tiles.append(f'''<li><a href="{base}{key}/" data-tile="{key}">
+<strong>{title}</strong><span>{tile["example"]}</span><small>{step}</small></a></li>''')
+        sheets.append(f'''<dialog id="sheet-{key}" aria-labelledby="heading-{key}">
+<button type="button" autofocus>{d["close"]}</button><h2 id="heading-{key}">{title}</h2>{body}</dialog>''')
+    return f'''<header><strong>{t["kicker"]}</strong><h1>{d["h1"]}</h1><p>{d["lead"]}</p>
+<a href="{base}status/">{d["status_link"]}</a></header>
+<div id="context" hidden><a>{t["forms"]["note"]["back"]}</a></div>
+<ul class="tiles">{"".join(tiles)}</ul>{"".join(sheets)}
+{meter(lang,d["meter"],days,counts)}'''
