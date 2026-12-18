@@ -51,8 +51,16 @@ function toast(msg, kind = '', action) {
   clearTimeout(toast.t); toast.t = setTimeout(() => (t.className = ''), action ? 6000 : 4200);
 }
 const status = (m) => ($('#status-text').textContent = m);
-const fmtDate = (iso) => { try { return new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }); } catch { return iso; } };
-const fmtShort = (iso) => { try { const d = new Date(iso); const sameDay = d.toDateString() === new Date().toDateString(); return sameDay ? d.toLocaleTimeString(undefined, { timeStyle: 'short' }) : d.toLocaleDateString(undefined, { weekday: 'short' }) + ' ' + d.toLocaleTimeString(undefined, { timeStyle: 'short' }); } catch { return iso; } };
+const localTime = { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' };
+function fmtDate(iso, short = false) {
+  // Review timestamps use +HHMM, while Git uses the ISO +HH:MM offset.
+  const d = new Date(typeof iso === 'string' ? iso.replace(/([+-]\d{2})(\d{2})$/, '$1:$2') : iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  const today = short && d.toDateString() === new Date().toDateString();
+  const date = today ? {} : { day: 'numeric', month: 'short', year: 'numeric' };
+  return d.toLocaleString(undefined, { ...date, ...localTime });
+}
+const fmtShort = iso => fmtDate(iso, true);
 const initials = (n) => (n || '?').split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 const PALETTE = ['#d9480f', '#1c7ed6', '#2f9e44', '#ae3ec9', '#e8590c', '#0c8599', '#c2255c', '#5f3dc4'];
 const colorFor = (uid) => { const p = S.presence.find((x) => x.id === uid); if (p) return p.color; if (S.me && S.me.handle === uid) return S.me.color; let h = 0; for (const c of uid || '') h = (h * 31 + c.charCodeAt(0)) >>> 0; return PALETTE[h % PALETTE.length]; };
@@ -113,7 +121,7 @@ function liveIndicator() {
 }
 setInterval(liveIndicator, 2000);
 const savedWord = () => (typeof isCopy === 'function' && isCopy() ? 'Saved in your copy' : 'All changes saved');   // (the count of changed paragraphs follows below)
-function markSaved() { status.last = savedWord() + ' ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); status(status.last); S.dirty = false; }
+function markSaved() { status.last = savedWord() + ' ' + fmtShort(Date.now()); status(status.last); S.dirty = false; }
 function stopLive() { rich.bind(null); if (!S.live) return; try { source.bind(null); } catch {} S.live.destroy(); S.live = null; liveIndicator(); }
 /** Resolves to true only when the live service acknowledged that it holds everything (false: offline, or no answer in 3 seconds). */
 function liveFlush() {
@@ -160,7 +168,7 @@ async function autosave(opts = {}) {
         if (getText() === text) { adopt(r.text, r.version, 'Merged with the latest changes of others.'); }
         else { setTimeout(() => scheduleSave(300), 0); }
       } else { S.version = r.version; S.saved = S.baseText = text; S.dirty = getText() !== text; }
-      status.last = savedWord() + ' ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      status.last = savedWord() + ' ' + fmtShort(Date.now());
       status(status.last);
       if (typeof isCopy === 'function' && isCopy()) refreshCopyState();   // the count of changed paragraphs follows the acknowledged save
       if (r.commit) toast('Version saved: ' + r.commit.subject.replace(/^Version: /, ''), 'ok');
@@ -714,6 +722,7 @@ function phoneBar() {
   } catch { /* leave as is */ }
   document.body.classList.toggle('ed-focus', focus && !S.draft); document.body.classList.toggle('sel-on', sel);
 }
+$('#rich').addEventListener('focusin', () => requestAnimationFrame(phoneBar));
 document.addEventListener('focusout', () => setTimeout(() => updateChip(), 250));
 if (window.visualViewport) {   // keep the strip above the on-screen keyboard
   const kb = () => { const v = window.visualViewport; document.documentElement.style.setProperty('--kb', Math.max(0, window.innerHeight - v.height - v.offsetTop) + 'px'); };
@@ -814,7 +823,7 @@ function renderPanel() {
 
 // ---- W1 to W4: propose a change (the practice room only) ---------------------------------------------------------------------------
 const AFFECT_WORDS = { 'main result': 'The main result', abstract: 'The abstract or "In short"', 'table or figure': 'A table or a figure', method: 'The method', wording: 'Only the wording' };
-const AFFECT_KEYS = Object.keys(AFFECT_WORDS);
+const AFFECT_KEYS = Object.keys(AFFECT_WORDS).filter(k => k !== 'wording');
 const isCopy = () => !!(S.copy && S.copy.label);
 const proposable = () => !!(S.me && S.me.proposals && S.id && (isCopy() || rootOf(S.id) === S.me.proposals.of));
 const isPaper = () => !!(S.me && S.me.proposals && S.me.proposals.kind === 'paper');
@@ -904,7 +913,7 @@ async function openSendForm() {
   const out = c.changes.filter((x) => c.outstanding.includes(x.key));
   if (!out.length) return toast('No new changes to send. Check the decisions in your copy.', 'warn');
   const summary = el('input', { type: 'text', id: 'fr-summary', required: true, maxlength: 300, dir: 'auto', placeholder: 'For example: Brighter lamps, earlier song' });
-  const wording = el('input', { type: 'checkbox', id: 'fr-wording' });
+  const wording = el('input', { type: 'checkbox', id: 'fr-wording', class: 'fr-aff', value: 'wording' });
   const claimsBox = el('div', { class: 'claims' });
   let nclaim = 0;
   const describe = x => (x.state === 'declined' ? 'Declined: revise and resend' + (x.reason ? ' · ' + x.reason : '') : 'Change ' + x.n) + ' · ' + opening(x.after || x.before);
@@ -1126,6 +1135,9 @@ function buildToolbar() {
   if (!S.id) return;
   const raiseBtn = btn(isPaper() && proposable() ? 'Ask or report ▾' : 'Raise \u25be', 'Ask a question, report an error, say that something needs evidence, or propose an idea', (e) => raiseMenu(e.currentTarget), 'accent raise');
   const commentBtn = btn('Comment', 'Select some text, then click here (Ctrl+Alt+M). No selection: comments on this paragraph.', startComment, 'accent');
+  if (S.reviewer && isPaper() && proposable()) {
+    tb.append(btn('Report an error', 'Report an error in this paragraph', () => startComment('error'), 'accent phone-report'));
+  }
   if (S.reviewer) { tb.append(commentBtn, raiseBtn, el('span', { class: 'grow' }), el('span', { class: 'hint' }, 'Your typing is recorded as suggestions for the author.')); return; }
   if (S.view === 'rich') {
     const ed = rich.editor, c = () => ed.chain().focus();
@@ -1641,6 +1653,12 @@ $('#title').addEventListener('click', () => { if (PHONE() && !(S.reviewer && S.f
 /** One line of help under the bar, until the first comment is sent or the person closes it. */
 function renderTip() {
   const t = $('#tip'); let gone = false; try { gone = localStorage.getItem('osos-editor-tip') === '1'; } catch {}
+  if (PHONE() && S.id && S.me?.role === 'reviewer' && isPaper() && proposable()) {
+    t.hidden = !!S.draft;
+    t.replaceChildren(el('span', {}, 'You are ', el('bdi', {}, S.me.name),
+      isCopy() ? ' · Edit your copy and send it for review.' : ' · Tap a paragraph to comment or report an error.'));
+    return;
+  }
   const show = PHONE() && S.id && !gone && !S.draft && !Object.values(S.threads).some((x) => S.me && x.uid === S.me.handle);
   t.hidden = !show; if (!show) return;
   t.replaceChildren(el('span', {}, 'Select a sentence, then tap Comment.'), el('button', { class: 'x', 'aria-label': 'Hide this tip', onclick: () => { try { localStorage.setItem('osos-editor-tip', '1'); } catch {} renderTip(); } }, '\u00d7'));
