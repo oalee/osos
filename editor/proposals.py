@@ -310,10 +310,10 @@ def _key(rel, before, after, seen):
     return k if seen[k] == 1 else "%s-%d" % (k, seen[k])
 
 
-def units(base_clean, head_clean, plain, rel=""):
+def units(base_clean, head_clean, plain, rel="", *, exact=False):
     """The changed paragraphs of a copy against its base, in paper words: [{n, key, kind, before, after, bi, cj}] (n starts at 1; key is stable)."""
     B, _ = blocks(base_clean); C, _ = blocks(head_clean)
-    nb, nc = [norm(x) for x in B], [norm(x) for x in C]
+    nb, nc = (B, C) if exact else ([norm(x) for x in B], [norm(x) for x in C])
     out, seen = [], {}
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, nb, nc, autojunk=False).get_opcodes():
         if op == "equal": continue
@@ -324,6 +324,8 @@ def units(base_clean, head_clean, plain, rel=""):
                  "before": plain(B[bi]) if bi is not None else "", "after": plain(C[cj]) if cj is not None else "",
                  "links_before": links_of(B[bi]) if bi is not None else [], "links_after": links_of(C[cj]) if cj is not None else []}
             u["key"] = _key(rel, u["before"] + "".join(u["links_before"]), u["after"] + "".join(u["links_after"]), seen)
+            if exact:
+                u["gap"] = i2
             out.append(u)
     for n, u in enumerate(out, 1):
         u["n"] = n
@@ -557,3 +559,50 @@ def records(t):
             out.append({"claim": {"statement": c["statement"], "source": c.get("source") or "", "source_url": c.get("source_url") or "", "refs": refs,
                                   "note": "a change request of " + t.get("author", "a proposer")}})
     return out
+
+
+def anchored_units(base, submitted, doc):
+    """Keep Markdown, links and spacing verbatim. Additions anchor to a gap."""
+    blocks_before, _ = blocks(base)
+    items = units(base, submitted, lambda x: x, doc, exact=True)
+    for u in items:
+        i = u["gap"] if u["bi"] is None else u["bi"]
+        j = i if u["bi"] is None else i + 1
+        u.update(status="open", quote=u["before"], left=blocks_before[i-1] if i else None,
+                 right=blocks_before[j] if j < len(blocks_before) else None)
+    return {u["key"]: u for u in items}
+
+
+def locate(parts, u):
+    if u["kind"] == "add":
+        padded = [None, *parts, None]
+        hits = [i for i in range(len(parts)+1)
+                if padded[i:i+2] == [u["left"], u["right"]]]
+    else:
+        hits = [i for i, part in enumerate(parts) if part == u["quote"]]
+    return hits[0] if len(hits) == 1 else None
+
+
+def land(text, items):
+    """Resolve against one snapshot, then splice backwards in submission order."""
+    parts, separators = blocks(text)
+    edits = []
+    for u in items:
+        i = locate(parts, u)
+        if i is None:
+            raise Refused("Lost its place. Choose where this belongs.", 409)
+        edits.append((i, u))
+    for i, u in reversed(edits):
+        if u["kind"] == "del":
+            parts.pop(i)
+            if separators:
+                separators.pop(min(i, len(separators)-1))
+        elif u["kind"] == "add":
+            parts.insert(i, u["after"])
+            separators.insert(i, "\n\n")
+        else:
+            parts[i] = u["after"]
+    result = join(parts, separators)
+    if blocks(result)[0] != parts or result == text:
+        raise Refused("Paragraph boundaries changed. Review again.", 409)
+    return result

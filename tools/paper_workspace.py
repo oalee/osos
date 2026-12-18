@@ -111,5 +111,15 @@ def main(dist):
     print(f"paper workspace: activity.json for {len(api['papers'])} papers, bar linked in {inject(dist)} pages, writing from the reading page for {sorted(allow)}")
 
 
+def scratch_workspace(directory, grants, *, enabled=False):
+    """Seed a new private pilot from the tracked civic manuscript only. Never run by the build."""
+    from paper_journal import DOC, SLUG, Workspace
+    if enabled is not True:
+        raise proposals.Refused("Pilot unavailable", 404)
+    source = f"site/projects/{SLUG}/{DOC}"
+    text = subprocess.check_output(["git", "-C", str(ROOT), "show", "HEAD:" + source]).decode()
+    return Workspace(directory, grants, enabled=True, seed=proposals.review.strip(text))
+
+
 if __name__ == "__main__":
     main(sys.argv[1])
