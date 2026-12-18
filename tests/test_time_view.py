@@ -6,7 +6,7 @@ import subprocess
 import sys
 import tempfile
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[min(1, len(Path(__file__).resolve().parents) - 1)]
 
 
 def build(dist):
