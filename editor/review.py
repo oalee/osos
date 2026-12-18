@@ -79,13 +79,15 @@ class Threads:
     any other root in review_dir/threads/<root>/<doc>/<id>.yml (its own small Git history). Old files <doc>.threads.jsonl are read as they were and
     moved to YAML the first time that document is written (a new commit; the old history stays)."""
 
-    def __init__(self, review_dir, private=(), projects=None, disposable=None):
+    def __init__(self, review_dir, private=(), projects=None, disposable=None, *, initialize=True):
         self.rd = Path(review_dir)
         self.practice = self.rd / "practice-threads"   # the practice room and its copies: no Git history, deleted with the room
         self.disposable = disposable or (lambda label: False)
         self.base = self.rd / "threads"
         self.private = set(private)
         self.projects = dict(projects or {})
+        if not initialize:
+            return
         self.base.mkdir(parents=True, exist_ok=True)
         os.chmod(self.base, 0o700)
         if not (self.base / ".git").exists():

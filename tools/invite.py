@@ -36,6 +36,10 @@ def _shown(p):
         return str(p)
 
 
+def write_link(stream, name, token):
+    stream.write(f"{name}\n{BASE}/i/{token}\n\n")
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -57,7 +61,7 @@ def main():
             sys.exit(str(e))
         fd = os.open(OUT, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
         with os.fdopen(fd, "a") as f:
-            f.write(f"{a.id}  renewed\n{BASE}/i/{token}\n\n")
+            write_link(f, f"{a.id}  renewed", token)
         print(f"renewed {a.id}")
     elif a.cmd == "create":
         roots = [x.strip() for x in a.roots.split(",")] if a.roots else None

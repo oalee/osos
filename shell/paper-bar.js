@@ -11,7 +11,7 @@
   if (fa) return; // Persian contributions go to the plain-text track.
   var get = function (u, cred) { var c = window.AbortController ? new AbortController() : null; if (c) setTimeout(function () { c.abort(); }, 4000); return fetch(u, cred ? { credentials: 'same-origin', headers: { Accept: 'application/json' }, signal: c && c.signal } : { signal: c && c.signal }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
   const endpoint = '/edit/api/reader-reports';
-  function reporting(activity, errors) {
+  function reporting(activity, errors, testAccount) {
     const persian = fa || new URLSearchParams(location.search).get('report') === 'fa';
     const tr = (en, ir) => persian ? ir : en;
     const node = (tag, text) => {
@@ -91,7 +91,7 @@
         event.preventDefault();
         send.disabled = true;
         try {
-          const response = await fetch(endpoint, { method: 'POST', credentials: 'omit',
+          const response = await fetch(endpoint, { method: 'POST', credentials: testAccount ? "same-origin" : "omit",
             headers: { 'Content-Type': 'application/json', 'X-OSOS-Editor': '1' },
             body: JSON.stringify({ slug, anchor, version: activity.version.number, lang: panel.lang,
               problem: problem.value, evidence: evidence.value, pen: pen.value }) });
@@ -152,7 +152,7 @@
     return Promise.all([get('/edit/api/me', true).catch(() => null), reports]).then(function ([me, feed]) {
       suggestions(me?.proposals?.kind === 'paper' && me.proposals.slug === slug);
       if (feed) {
-        reporting(a, feed.errors);
+        reporting(a, feed.errors, me?.test_account);
         W.note = fa ? 'ویرایش مقاله به دعوت نیاز دارد، اما گزارش خطا برای همه آزاد است.' :
           'Editing requires an invitation. Anyone can report an error.';
       }

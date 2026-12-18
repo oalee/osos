@@ -6,6 +6,7 @@ import json
 import re
 import secrets
 
+import auth
 import proposals
 import review
 
@@ -109,6 +110,8 @@ def change(store, user, fid, folder, rows, threads, data, error):
     action = data.get("action")
     pen = store.nm(user, fid)
     stamp = dict(author=pen, time=review.now())
+    if auth.test_account(user):
+        stamp["test_account"] = True
     if action in ("create", "reply"):
         body = data.get("text")
         if not isinstance(body, str) or not 1 <= len(body.strip()) <= 4000 or store.privacy_warn(body):

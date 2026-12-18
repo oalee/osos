@@ -65,13 +65,26 @@ def edit():
                 _save_json(data)
 
 
-def renew(uid):
+def test_account(user):
+    """Recognize only scoped reviewer grants, including the two original fixtures."""
+    return bool(user and user.get("role") == "reviewer" and not user.get("guest")
+                and not user.get("bundle") and user.get("roots") == ["Open science paper"]
+                and (user.get("test_account") or user.get("name") in {"Linden Dunmore", "Mira Halloway"}))
+
+
+def sign_out(cookie):
+    if cookie:
+        with edit() as data:
+            data["sessions"].pop(h(cookie), None)
+
+
+def renew(uid, *, test_only=False):
     """Operator issues a replacement single-use invitation for the same pen."""
-    if not accounts.DB:
+    if not accounts.DB and not test_only:
         raise ValueError("Renewal requires SQLite")
     with edit() as data:
         u = data["users"].get(uid)
-        if not u or u["revoked"] or expired(u) or u.get("bundle"):
+        if (test_only and not test_account(u)) or not u or u["revoked"] or expired(u) or u.get("bundle"):
             raise ValueError("Cannot renew this invitation")
         token = secrets.token_urlsafe(32)
         u.update(token_hash=h(token), spent=False)
