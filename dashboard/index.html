@@ -885,7 +885,7 @@ function tile(item, o) {
       (o.reason || o.why || o.sources) ? h("details", { class: "why" }, h("summary", {}, "Why?"), h("p", { style: "margin:6px 0;font-size:.8125rem" }, o.reason || o.why || ""), o.sources ? h("ul", { class: "plain small" }, [].concat(o.sources).map(x => h("li", {}, /^(https?:|doc:|docs\/)/.test(x) ? linkEl({ label: x, url: x }) : x))) : null) : null,
       fbTxt ? h("div", { class: "fb" }, fbTxt) : null,
       h("div", { class: "acts" }, o.url ? h("a", { class: "btn small", href: o.url, target: "_blank", rel: "noopener" }, "Try it \u2197") : null,
-        (inUse && (item.current.by === "author" || isMe(item.current.by)) ? h("button", { type: "button", class: "btn small", title: "Go back to what was in use before", onclick: () => sendOpt({ item: item.id, option: o.id, action: "undo" }) }, "Undo pick")
+        (inUse && picked(item) ? h("button", { type: "button", class: "btn small", title: "Go back to what was in use before", onclick: () => sendOpt({ item: item.id, option: o.id, action: "undo" }) }, "Undo pick")
           : h("button", { type: "button", class: "btn small primary", disabled: inUse && !(o.audio || o.noaudio), onclick: () => sendOpt({ item: item.id, option: o.id, action: "use" }) }, inUse && !(o.audio || o.noaudio) ? "In use" : "Use this")), o.audio || o.noaudio ? null : [btn("More like this", "more"), btn("Drop", "drop")])));
 }
 const isVoiceItem = item => !!item.text_fa && (item.options || []).some(o => o.audio);
@@ -1344,7 +1344,7 @@ function workingPanel() {
 }
 /* one list, one count: the Needs you panel and the header chip both use needsRows() */
 const previewUrl = ref => { const [sl, id] = ref.split("/"); return location.protocol + "//" + location.hostname + ":8094/en/projects/" + sl + "/#deliverable-" + id; };
-const picked = i => i.current && (i.current.by === "author" || isMe(i.current.by));
+const picked = i => i.current && isMe(i.current.by);
 const minsText = n => n ? n + " min" : "";
 function needsRows() {
   const rows = [];
