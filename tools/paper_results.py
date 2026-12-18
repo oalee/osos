@@ -68,7 +68,11 @@ def results(slug, root=ROOT, graph=None):
         if not any(claim.get(k) for k in ('finding', 'source', 'source_url')):
             raise ValueError('Missing evidence')
         claims.append(claim)
-    return dict(schema_version=1, slug=slug, findings=list(found.values()), claims=claims)
+    checks = root / 'site/projects' / slug / 'checks.yml'
+    rows = (yaml.safe_load(checks.read_text()) or {}).get('checks') if checks.is_file() else []
+    doubts = [dict(statement=row['text'], settle=row['settle']) for row in rows or []
+              if row.get('kind') == 'proof-needed' and row.get('state') == 'open']
+    return dict(schema_version=1, slug=slug, findings=list(found.values()), claims=claims, doubts=doubts)
 
 
 def counts(data):
@@ -91,6 +95,10 @@ def render(data, paper, fa):
            f'<h1>{title}</h1>', '<p class="ol-ai">' + tr(
                'AI draft (Codex), not reviewed by a person.',
                'پیش‌نویس هوش مصنوعی (Codex) است و هنوز کسی آن را بررسی نکرده است. متن یافته‌ها و ادعاها به انگلیسی است.') + '</p>']
+    if not counts(data)['total']:
+        out.append('<p>' + tr(
+            'No results recorded yet. A result is something the study found or a claim you can check against a source or a finding.',
+            'هنوز نتیجه‌ای ثبت نشده است. نتیجه می‌تواند یافته‌ای از پژوهش یا ادعایی باشد که بتوانید آن را با مراجعه به یک منبع یا یافته بررسی کنید.') + '</p>')
     for group, heading in [('findings', tr('What the study found', 'یافته‌های پژوهش')),
                            ('claims', tr('What the claims rest on', 'پشتوانهٔ ادعاها'))]:
         if not data[group]:
@@ -114,10 +122,18 @@ def render(data, paper, fa):
                 label = tr('Finding', 'یافته') if 'finding' in item else tr('Source', 'منبع')
                 evidence = escape(item.get('finding') or item.get('source') or '')
                 if item.get('source_url'):
-                    label = f'<a href="{escape(item["source_url"])}">{label}</a>'
+                    evidence = f'<a href="{escape(item["source_url"])}">{evidence or escape(item["source_url"])}</a>'
                 out.append(f'<p>{label} <bdi>{evidence}</bdi></p>')
             out.append('</li>')
         out.append('</ol>')
+    if data.get('doubts'):
+        out.append('<h2>' + tr('Doubts', 'تردیدها') + '</h2><p>' +
+                   tr('These claims still need evidence.', 'این ادعاها هنوز به شواهد نیاز دارند.') + '</p><ul>')
+        for item in data['doubts']:
+            out.append('<li><p lang="en" dir="ltr">' + escape(item['statement']) + '</p><p>' +
+                       tr('What would settle this?', 'چه چیزی این تردید را برطرف می‌کند؟') +
+                       ' <bdi lang="en">' + escape(item['settle']) + '</bdi></p></li>')
+        out.append('</ul>')
     return title, ''.join(out)
 
 
@@ -132,8 +148,6 @@ def build(dist, root=ROOT):
         (folder / 'results.json').write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
         for lang in ('en', 'fa'):
             title, body = render(data, paper, lang == 'fa')
-            if not counts(data)['total']:
-                body += '<p>' + ('هنوز نتیجه‌ای ثبت نشده است.' if lang == 'fa' else 'No results recorded yet.') + '</p>'
             papers.page(dist, f'/{lang}/papers/{slug}/results/', title, body)
 
 

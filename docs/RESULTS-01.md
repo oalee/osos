@@ -22,7 +22,7 @@ A person reviews the source, wording, privacy and diff. Only a person with `OSOS
 
 The hook runs after the catalog. For each eligible paper it writes `/api/papers/<slug>/results.json` with `schema_version` 1, `slug`, `findings` and `claims`, plus English and Farsi pages at `/<lang>/papers/<slug>/results/`. WLF stays excluded. Findings carry the public statement, caveat, run label, record availability and review state. Claims show the source or finding they rest on. Only current findings and accepted paper claims count. An unavailable finding behind an accepted claim stops the build for review.
 
-The activity writer owns C1 in `docs/system/01-subsystems.md`. Use `paper_results.activity(slug)` for `counts.results` and its total for `life.evidence`. Use the English HTML path for `tab_urls.results`. The reader localizes the path. Open proof checks belong with doubts. No reader reports enter these counts.
+The activity writer owns C1 in `docs/system/01-subsystems.md`. The writer counts findings and claims in the built feed for `counts.results` and `life.evidence`. The English HTML path in `tab_urls.results` stays available even at zero. The reader localizes the path. The feed’s `doubts` list contains only the statement and settlement test of each open proof-needed check. These checks add to open questions in `life.doubted` and appear separately on the results page. No reader reports enter these counts.
 
 Run `python3 tests/check_results.py` for isolated tests, `python3 tools/records.py check --strict` for disagreements and `python3 tests/check_results.py "$DIST"` after the activity build for count and link checks.
 
