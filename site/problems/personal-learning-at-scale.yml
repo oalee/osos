@@ -22,8 +22,8 @@ plain: >-
   anyone can check and improve it.
 plain_fa: >-
   آموزش یک‌به‌یک بهترین شیوهٔ آموزشی است که اندازه‌گیری شده، و آن‌قدر گران است که نمی‌توان به همه داد. بنجامین بلوم در ۱۹۸۴ نام آن را
-  «مسئلهٔ دو سیگما» گذاشت: راهی برای آموزش هم‌زمان افراد بسیار پیدا کنید که به خوبیِ آموزگار شخصی کار کند. مرورهای بعدی نشان دادند
-  آموزش خصوصی کمتر از آنچه بلوم گزارش کرد کمک می‌کند، اما همچنان آشکارا کمک می‌کند، و برخی نرم‌افزارهای آموزش به آموزگار انسانی
+  «مسئلهٔ دو سیگما» گذاشت: راهی برای آموزش هم‌زمان افراد بسیار پیدا کنید که به خوبیِ آموزگار شخصی کار کند. مرور‌های بعدی نشان دادند
+  آموزش خصوصی کمتر از آنچه بلوم گزارش کرد کمک می‌کند، اما همچنان آشکارا کمک می‌کند، و برخی نرم‌افزار‌های آموزش به آموزگار انسانی
   نزدیک می‌شوند. دو چیز این مسئله را از مسئلهٔ بلوم گسترده‌تر می‌کند. نخست، جهان ده‌ها میلیون آموزگار کم دارد. دوم، یادگیری همه جا
   یکسان نیست: بخش بزرگی از مردم به زبانی درس می‌خوانند که خوب نمی‌فهمند، و مثال‌ها، داستان‌ها و شیوه‌های آموزشی که با یک فرهنگ جور
   است با فرهنگ دیگر جور نیست. پس پرسش فقط این نیست که چگونه آموزش را شخصی کنیم، بلکه این است که چگونه این کار را برای هر زبان و
@@ -51,15 +51,15 @@ facts:
     source: {label: "VanLehn 2011, Educational Psychologist, abstract", url: "https://doi.org/10.1080/00461520.2011.611369"}
     checked: false
     detail: "The effect sizes compare each kind of tutoring with teaching the same content without tutoring. The belief the review tested was 0.3 for answer-based software, 1.0 for intelligent tutoring systems and 2.0 for human tutors."
-    detail_fa: "این اندازه‌های اثر هر نوع آموزش خصوصی را با آموزش همان محتوا بدون آموزش خصوصی مقایسه می‌کنند. باوری که این مرور آزمود ۰٫۳ برای نرم‌افزارهای پاسخ‌محور، ۱٫۰ برای سامانه‌های هوشمند و ۲٫۰ برای آموزگار انسانی بود."
+    detail_fa: "این اندازه‌های اثر هر نوع آموزش خصوصی را با آموزش همان محتوا بدون آموزش خصوصی مقایسه می‌کنند. باوری که این مرور آزمود ۰٫۳ برای نرم‌افزار‌های پاسخ‌محور، ۱٫۰ برای سامانه‌های هوشمند و ۲٫۰ برای آموزگار انسانی بود."
   - text: "A 2020 review of tutoring experiments from preschool to the end of secondary school found 'consistent and substantial positive impacts', with a pooled effect of 0.37 standard deviations."
-    text_fa: "مروری در ۲۰۲۰ بر آزمایش‌های آموزش خصوصی از پیش‌دبستان تا پایان دبیرستان «اثرهای مثبتِ پایدار و چشمگیر» یافت، با اثر تجمیعیِ ۰٫۳۷ انحراف معیار."
+    text_fa: "مروری در ۲۰۲۰ بر آزمایش‌های آموزش خصوصی از پیش‌دبستان تا پایان دبیرستان «اثر‌های مثبتِ پایدار و چشمگیر» یافت، با اثر تجمیعیِ ۰٫۳۷ انحراف معیار."
     source: {label: "Nickow, Oreopoulos and Quan 2020, NBER working paper 27476, abstract", url: "https://doi.org/10.3386/w27476"}
     checked: false
     detail: "Effects were stronger for tutoring by teachers and paraprofessionals than by volunteers and parents, strongest in the earlier grades, and larger for tutoring during school than after school."
     detail_fa: "اثر برای آموزش به دست آموزگاران و دستیاران آموزشی بیشتر از داوطلبان و والدین بود، در پایه‌های پایین‌تر بیشترین بود، و برای آموزش در ساعت مدرسه بیشتر از پس از مدرسه."
   - text: "A 2024 re-examination of Bloom's claim concluded that it 'had some basis in fact, but it also contained elements of fiction': about one third of a standard deviation is the typical effect of a well-designed tutoring programme."
-    text_fa: "بازبینیِ ادعای بلوم در ۲۰۲۴ نتیجه گرفت که این ادعا «پایه‌ای در واقعیت داشت، اما عنصرهایی از خیال هم داشت»: اثر معمولِ یک برنامهٔ خوب‌طراحی‌شدهٔ آموزش خصوصی حدود یک‌سوم انحراف معیار است."
+    text_fa: "بازبینیِ ادعای بلوم در ۲۰۲۴ نتیجه گرفت که این ادعا «پایه‌ای در واقعیت داشت، اما عنصر‌هایی از خیال هم داشت»: اثر معمولِ یک برنامهٔ خوب‌طراحی‌شدهٔ آموزش خصوصی حدود یک‌سوم انحراف معیار است."
     source: {label: "von Hippel 2024, Two-Sigma Tutoring: Separating Science Fiction from Science Fact, Education Next 24(2)", url: "https://www.educationnext.org/two-sigma-tutoring-separating-science-fiction-from-science/"}
     checked: false
     detail: "The article says the two-sigma results were obtained on a narrow, specialised test and not by tutoring alone: the tutored students also got extra quizzes and feedback, and the tutors extra training. It reports that none of the 96 studies in the 2020 review produced a two-sigma effect. It is a magazine article by a professor of public affairs, not a peer-reviewed study."
@@ -83,8 +83,8 @@ unknown:
   - "What personal help costs per learner where there is no steady electricity, device or internet."
   - "Whether help that raises test scores in the short run also builds the ability to learn alone."
 unknown_fa:
-  - "اینکه آموزش به دست یک مدل زبانی هوش مصنوعی، در مدرسه‌های واقعی و به مدت یک سال یا بیشتر، به اندازهٔ آموزگار انسانی کمک می‌کند یا نه. مرورهای بالا دربارهٔ آموزگاران انسانی و نرم‌افزارهای قدیمی‌ترند."
-  - "اینکه نرم‌افزارهای آموزش در زبان‌هایی که نوشتهٔ کمی در اینترنت دارند، و برای یادگیرندگانی که هنوز خواندن نمی‌دانند، چقدر خوب کار می‌کنند."
+  - "اینکه آموزش به دست یک مدل زبانی هوش مصنوعی، در مدرسه‌های واقعی و به مدت یک سال یا بیشتر، به اندازهٔ آموزگار انسانی کمک می‌کند یا نه. مرور‌های بالا دربارهٔ آموزگاران انسانی و نرم‌افزار‌های قدیمی‌ترند."
+  - "اینکه نرم‌افزار‌های آموزش در زبان‌هایی که نوشتهٔ کمی در اینترنت دارند، و برای یادگیرندگانی که هنوز خواندن نمی‌دانند، چقدر خوب کار می‌کنند."
   - "اینکه برای جور شدن آموزش با یک فرهنگ، جدا از ترجمهٔ واژه‌ها، چه لازم است: کدام مثال‌ها، داستان‌ها و شیوه‌های پرسیدن، و چه کسی تصمیم می‌گیرد."
   - "اینکه کمک شخصی برای هر یادگیرنده، جایی که برق، دستگاه یا اینترنت پایدار نیست، چقدر هزینه دارد."
   - "اینکه کمکی که نمرهٔ آزمون را در کوتاه‌مدت بالا می‌برد توان یادگیریِ مستقل را هم می‌سازد یا نه."
@@ -103,7 +103,7 @@ statements:
         source: {label: "Nickow, Oreopoulos and Quan 2020, NBER working paper 27476", url: "https://doi.org/10.3386/w27476"}
     against:
       - text: "The gain in later reviews is much smaller than Bloom's two standard deviations: 0.79 in one review and 0.37 in another."
-        text_fa: "سود در مرورهای بعدی بسیار کوچک‌تر از دو انحراف معیارِ بلوم است: ۰٫۷۹ در یک مرور و ۰٫۳۷ در مروری دیگر."
+        text_fa: "سود در مرور‌های بعدی بسیار کوچک‌تر از دو انحراف معیارِ بلوم است: ۰٫۷۹ در یک مرور و ۰٫۳۷ در مروری دیگر."
         source: {label: "VanLehn 2011, Educational Psychologist", url: "https://doi.org/10.1080/00461520.2011.611369"}
       - text: "Bloom's figure came from short studies with a narrow test, and the tutored students got more than tutoring."
         text_fa: "عدد بلوم از پژوهش‌های کوتاه با آزمونی باریک آمد، و دانش‌آموزان چیزی بیش از آموزش خصوصی گرفته بودند."

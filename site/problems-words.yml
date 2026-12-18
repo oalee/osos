@@ -225,7 +225,7 @@ fa:
     problem: {name: مسئله, short: مسئله, id: problem}
     known: {name: "آنچه می‌دانیم", short: "دانسته", id: known}
     views: {name: دیدگاه‌ها, short: دیدگاه, id: views}
-    proposals: {name: پیشنهادها, short: پیشنهاد, id: proposals}
+    proposals: {name: پیشنهاد‌ها, short: پیشنهاد, id: proposals}
     results: {name: نتیجه‌ها, short: نتیجه, id: results}
   rail_label: "مسیر این مسئله"
   mark: {full: کامل, part: "شروع شده، کامل نیست", empty: "هنوز چیزی برای خواندن نیست"}

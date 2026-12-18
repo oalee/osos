@@ -19,7 +19,7 @@ case: wlf-propaganda
 parent: propaganda               # the wider problem this one is part of
 # layman and knowledge: added 2026-12-16 by claude-fable-5-2 (AI draft) after the author asked that each problem be explained plainly, for laymen too, and be connected to Knowledge.
 layman: "Imagine you open Twitter during the Woman Life Freedom protests to find out what is happening in Iran. Under one hashtag you see thousands of posts. Some are from people in the street. Some come from organised groups that use the same hashtag to push their own message. They all look alike on your screen. A first study found three small groups of accounts that stood out, but it could not say who was behind them or what they wanted. To know that, people would have to read many posts one by one and mark what each is doing, and nobody has had the time and money to do it. Until then, neither a reader nor a computer can sort the real voices from the organised ones."
-layman_fa: "فرض کنید در روزهای اعتراض‌های زن زندگی آزادی توییتر را باز می‌کنید تا بفهمید در ایران چه می‌گذرد. زیر یک هشتگ هزاران نوشته می‌بینید. برخی از مردمِ خیابان است. برخی از گروه‌های سازمان‌یافته‌ای می‌آید که از همان هشتگ برای پیش بردن پیام خودشان استفاده می‌کنند. روی صفحهٔ شما همه شبیه هم‌اند. نخستین مطالعه سه گروه کوچک از حساب‌ها را یافت که برجسته بودند، اما نتوانست بگوید چه کسی پشت آن‌ها بود یا چه می‌خواستند. برای دانستن این، باید کسانی نوشته‌های بسیار را یکی‌یکی بخوانند و نشان بزنند هر کدام چه می‌کند، و هیچ‌کس وقت و پول این کار را نداشته است. تا آن زمان، نه خواننده و نه رایانه نمی‌تواند صداهای واقعی را از صداهای سازمان‌یافته جدا کند."
+layman_fa: "فرض کنید در روز‌های اعتراض‌های زن زندگی آزادی توییتر را باز می‌کنید تا بفهمید در ایران چه می‌گذرد. زیر یک هشتگ هزاران نوشته می‌بینید. برخی از مردمِ خیابان است. برخی از گروه‌های سازمان‌یافته‌ای می‌آید که از همان هشتگ برای پیش بردن پیام خودشان استفاده می‌کنند. روی صفحهٔ شما همه شبیه هم‌اند. نخستین مطالعه سه گروه کوچک از حساب‌ها را یافت که برجسته بودند، اما نتوانست بگوید چه کسی پشت آن‌ها بود یا چه می‌خواستند. برای دانستن این، باید کسانی نوشته‌های بسیار را یکی‌یکی بخوانند و نشان بزنند هر کدام چه می‌کند، و هیچ‌کس وقت و پول این کار را نداشته است. تا آن زمان، نه خواننده و نه رایانه نمی‌تواند صدا‌های واقعی را از صدا‌های سازمان‌یافته جدا کند."
 knowledge: [woman-life-freedom, computational-propaganda, social-media, social-bots, social-network-analysis, data-annotation, inter-annotator-agreement, disinformation, media-literacy, iranian-studies]
 order: 1
 bug: manipulation                 # site/map/graph.yml, bugs: "People can be manipulated: propaganda works"
@@ -88,11 +88,11 @@ statements:
         source: {label: "what is missing today", url: "/en/decisions/#wlf-propaganda-p-001"}
     against:
       - text: "A language model, used with no examples, was more accurate than crowd workers by about 25 percentage points on average, on relevance, stance, topic and frame labelling of tweets and news, at about thirty times lower cost. Machine labels may do part of the work."
-        text_fa: "یک مدل زبانیِ بدون نمونه، در برچسب‌زنی ربط، موضع، موضوع و چارچوب توییت‌ها و خبرها به‌طور میانگین حدود ۲۵ واحد درصد از کارگران جمعی دقیق‌تر بود، با هزینه‌ای حدود سی برابر کمتر. ممکن است برچسب ماشینی بخشی از کار را انجام دهد."
+        text_fa: "یک مدل زبانیِ بدون نمونه، در برچسب‌زنی ربط، موضع، موضوع و چارچوب توییت‌ها و خبر‌ها به‌طور میانگین حدود ۲۵ واحد درصد از کارگران جمعی دقیق‌تر بود، با هزینه‌ای حدود سی برابر کمتر. ممکن است برچسب ماشینی بخشی از کار را انجام دهد."
         source: {label: "Gilardi, Alizadeh and Kubli 2023, PNAS", url: "https://doi.org/10.1073/pnas.2305016120"}
     depends:
       - text: "On the task. That study's tasks were relevance, stance, topics and frames. It does not name propaganda techniques or Persian."
-        text_fa: "به نوع کار. کارهای آن پژوهش ربط، موضع، موضوع و چارچوب بود. از شگردهای تبلیغاتی یا فارسی نامی نمی‌برد."
+        text_fa: "به نوع کار. کار‌های آن پژوهش ربط، موضع، موضوع و چارچوب بود. از شگرد‌های تبلیغاتی یا فارسی نامی نمی‌برد."
         source: {label: "Gilardi, Alizadeh and Kubli 2023, PNAS", url: "https://doi.org/10.1073/pnas.2305016120"}
   - id: s2
     text: "Every tweet should be labelled by several people, and how well they agree should be measured."
@@ -108,7 +108,7 @@ statements:
         source: {label: "why labelling stopped", url: "/en/decisions/#wlf-propaganda-p-001"}
     depends:
       - text: "On the task and the coefficient. The survey argues that weighted, alpha-like coefficients may suit many tasks better, but they make the value harder to interpret."
-        text_fa: "به نوع کار و ضریب. این مرور استدلال می‌کند ضریب‌های وزنی از نوع آلفا ممکن است برای بسیاری از کارها مناسب‌تر باشند، اما تفسیر مقدارشان را سخت‌تر می‌کنند."
+        text_fa: "به نوع کار و ضریب. این مرور استدلال می‌کند ضریب‌های وزنی از نوع آلفا ممکن است برای بسیاری از کار‌ها مناسب‌تر باشند، اما تفسیر مقدارشان را سخت‌تر می‌کنند."
         source: {label: "Artstein and Poesio 2008, Computational Linguistics", url: "https://doi.org/10.1162/coli.07-034-R2"}
   - id: s3
     text: "AI pre-labelling can do much of the labelling work."
@@ -116,11 +116,11 @@ statements:
     source: {label: "Gilardi, Alizadeh and Kubli 2023, PNAS", url: "https://doi.org/10.1073/pnas.2305016120"}
     for:
       - text: "On four samples (6,183 tweets and news articles) ChatGPT's intercoder agreement was higher than that of crowd workers and of trained annotators, on all tasks, and each label cost less than $0.003."
-        text_fa: "روی چهار نمونه (۶٬۱۸۳ توییت و خبر) توافق میان‌برچسب‌زنیِ ChatGPT در همهٔ کارها از کارگران جمعی و برچسب‌زن‌های آموزش‌دیده بیشتر بود و هر برچسب کمتر از ۰٫۰۰۳ دلار خرج داشت."
+        text_fa: "روی چهار نمونه (۶٬۱۸۳ توییت و خبر) توافق میان‌برچسب‌زنیِ ChatGPT در همهٔ کار‌ها از کارگران جمعی و برچسب‌زن‌های آموزش‌دیده بیشتر بود و هر برچسب کمتر از ۰٫۰۰۳ دلار خرج داشت."
         source: {label: "Gilardi, Alizadeh and Kubli 2023, PNAS", url: "https://doi.org/10.1073/pnas.2305016120"}
     against:
       - text: "The tasks tested were relevance, stance, topics and frames. Propaganda technique in Persian tweets was not tested, and the labelling proposal itself wants to test whether AI pre-labelling steers the people who check it."
-        text_fa: "کارهای آزموده‌شده ربط، موضع، موضوع و چارچوب بود. شگرد تبلیغاتی در توییت‌های فارسی آزموده نشده، و خود پیشنهاد برچسب‌زنی می‌خواهد بیازماید که پیش‌برچسب‌زنی با هوش مصنوعی کسانی را که بررسی می‌کنند جهت می‌دهد یا نه."
+        text_fa: "کار‌های آزموده‌شده ربط، موضع، موضوع و چارچوب بود. شگرد تبلیغاتی در توییت‌های فارسی آزموده نشده، و خود پیشنهاد برچسب‌زنی می‌خواهد بیازماید که پیش‌برچسب‌زنی با هوش مصنوعی کسانی را که بررسی می‌کنند جهت می‌دهد یا نه."
         source: {label: "Label the WLF tweet dataset", url: "/en/wlf-labelling/"}
     depends:
       - text: "On a human-labelled test set. The proposal has trained people label 3,000 tweets three times each, and tests AI pre-labelling against them."
@@ -148,7 +148,7 @@ statements:
     source: {label: "the study, chapter 5", url: "/en/case/wlf-propaganda/"}
     for:
       - text: "The groups were found from how accounts used hashtags and linked to each other, so they are real patterns in the data, not guesses."
-        text_fa: "گروه‌ها از روی چگونگی استفادهٔ حساب‌ها از هشتگ‌ها و پیوند دادنشان به یکدیگر پیدا شدند؛ پس الگوهای واقعی در داده‌اند، نه حدس."
+        text_fa: "گروه‌ها از روی چگونگی استفادهٔ حساب‌ها از هشتگ‌ها و پیوند دادنشان به یکدیگر پیدا شدند؛ پس الگو‌های واقعی در داده‌اند، نه حدس."
         source: {label: "the study, chapter 5", url: "/en/case/wlf-propaganda/"}
     against:
       - text: "A group that stands out is a pattern. It does not say who ran it or why."
@@ -172,5 +172,5 @@ statements:
         source: {label: "Research methodology for the WLF dataset", url: "/en/wlf-research-methodology/"}
     depends:
       - text: "On the ethics approval and the legal check, which the method proposal lists as needs."
-        text_fa: "به تأیید اخلاقی و بررسی حقوقی که پیشنهاد روش‌شناسی آن‌ها را از نیازها می‌شمارد."
+        text_fa: "به تأیید اخلاقی و بررسی حقوقی که پیشنهاد روش‌شناسی آن‌ها را از نیاز‌ها می‌شمارد."
         source: {label: "Research methodology for the WLF dataset", url: "/en/wlf-research-methodology/"}

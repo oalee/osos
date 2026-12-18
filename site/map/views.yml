@@ -14,12 +14,12 @@ kinds:
   - {id: principle, label: Principle, plural: Principles, hue: 120, mark: "P", from: [principles], fields: {decisions: {type: serves, reverse: true}}, subject: platform, label_fa: "اصل", plural_fa: "اصل‌ها"}
   - {id: decision, label: Decision, plural: Decisions, hue: 160, mark: "✓", from: [decision, decisions], subject: platform, label_fa: "تصمیم", plural_fa: "تصمیم‌ها"}
   - {id: exploration, label: "Something tried", plural: "Things tried", hue: 50, mark: "~", from: [exploration, explorations], subject: platform, label_fa: "آزمون", plural_fa: "آزمون‌ها"}
-  - {id: proposal, label: Proposal, plural: Proposals, hue: 265, mark: "P", from: [proposals], subject: by-scope, label_fa: "پیشنهاد", plural_fa: "پیشنهادها"}
+  - {id: proposal, label: Proposal, plural: Proposals, hue: 265, mark: "P", from: [proposals], subject: by-scope, label_fa: "پیشنهاد", plural_fa: "پیشنهاد‌ها"}
   - {id: project, label: Project, plural: Projects, hue: 180, mark: "▣", from: [projects], subject: by-scope, label_fa: "پروژه", plural_fa: "پروژه‌ها"}
   - {id: deliverable, label: Deliverable, plural: Deliverables, hue: 140, mark: "▸", from: [deliverables], subject: by-scope, label_fa: "خروجی", plural_fa: "خروجی‌ها"}
   - {id: feature, label: Feature, plural: Features, hue: 230, mark: "F", from: [feature, features], subject: platform, label_fa: "قابلیت", plural_fa: "قابلیت‌ها"}
   - {id: story, label: "User story", plural: "User stories", hue: 320, mark: "S", from: [story, stories, user-story], title: "I want {want}", sentence: "So that {so_that}", subject: platform, label_fa: "داستان کاربر", plural_fa: "داستان‌های کاربر"}
-  - {id: flow, label: "User flow", plural: "User flows", hue: 300, mark: "→", from: [flow, flows], subject: platform, label_fa: "مسیر کاربر", plural_fa: "مسیرهای کاربر"}
+  - {id: flow, label: "User flow", plural: "User flows", hue: 300, mark: "→", from: [flow, flows], subject: platform, label_fa: "مسیر کاربر", plural_fa: "مسیر‌های کاربر"}
   - {id: infrastructure, label: Infrastructure, plural: Infrastructures, hue: 100, mark: "▦", from: [infrastructure, infrastructures], hub: true, subject: platform, label_fa: "زیرساخت", plural_fa: "زیرساخت‌ها"}
   - {id: goal, label: Objective, plural: Objectives, hue: 345, mark: "★", from: [goals], subject: platform, label_fa: "هدف", plural_fa: "هدف‌ها"}
   - {id: way, label: "Way to get there", plural: "Ways to get there", hue: 75, mark: "W", from: [ways], subject: platform, label_fa: "راه رسیدن", plural_fa: "راه‌های رسیدن"}
@@ -360,7 +360,7 @@ propose_form:
 # The words of the "Source code" button: the Explorer note, the project page and the video page read these (tools/ideas.py, tools/project_pages.py, tools/video_pages.py).
 source_words:
   en: {button: "Source code", none: "No repository yet", history: "History", history_more: "Show {n} older", connections: "Explore its connections"}
-  fa: {button: "کد منبع", none: "هنوز مخزنی نیست", history: "تاریخچه", history_more: "نمایش {n} مورد قدیمی‌تر", connections: "پیوندهای آن را بکاوید"}
+  fa: {button: "کد منبع", none: "هنوز مخزنی نیست", history: "تاریخچه", history_more: "نمایش {n} مورد قدیمی‌تر", connections: "پیوند‌های آن را بکاوید"}
 
 # The words of a proposal page (tools/proposals.py draws its fields, the Explorer draws these words).
 proposal_words:
@@ -457,28 +457,28 @@ workspace:
     note: "یادداشت"
     ideas: "ایده‌ها"
     graph: "گراف"
-    links: "پیوندها"
+    links: "پیوند‌ها"
     navigator: "فهرست"
     graph_view: "نمای گراف"
     find: "یافتن یادداشت"
     back: "عقب"
     forward: "جلو"
     linked_here: "پیوند به اینجا"
-    outgoing: "پیوندهای خروجی"
+    outgoing: "پیوند‌های خروجی"
     local_graph: "گراف محلی"
     depth: "عمق"
     search: "جستجو"
     open: "باز کردن"
     close: "بستن"
-    filters: "فیلترها"
+    filters: "فیلتر‌ها"
     kinds: "انواع"
     area: "حوزه"
     project: "پروژه"
     all: "همه"
     color_by: "رنگ بر پایه"
     kind: "نوع"
-    orphans: "نمایش بی‌پیوندها"
-    forces: "نیروها"
+    orphans: "نمایش بی‌پیوند‌ها"
+    forces: "نیرو‌ها"
     repel: "دافعه"
     distance: "فاصله پیوند"
     labels: "نمایش برچسب‌ها"

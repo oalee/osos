@@ -82,7 +82,7 @@ words:
     about: "حدود"
     bce: "پیش از میلاد"
     living: "زنده"
-    places: "جاها"
+    places: "جا‌ها"
     added: "چه افزود"
     contributions: "آنچه افزود، به ترتیب"
     on_timeline: "روی خط زمان دانش"
@@ -276,14 +276,14 @@ people:
       - {en: "Lo-yang (Luoyang), the capital of the Eastern Han emperors", fa: "لویانگ، پایتخت امپراتوران هانِ شرقی"}
     added:
       en: "A court astronomer in Han China who corrected the calendar from his own observations and built an instrument that showed an earthquake far away."
-      fa: "اخترشناسِ دربار در چینِ دورهٔ هان که تقویم را از روی رصدهای خودش درست کرد و ابزاری ساخت که زمین‌لرزه‌ای دوردست را نشان داد."
+      fa: "اخترشناسِ دربار در چینِ دورهٔ هان که تقویم را از روی رصد‌های خودش درست کرد و ابزاری ساخت که زمین‌لرزه‌ای دوردست را نشان داد."
     contributions:
       - year: 123
         about: false
         work: {en: "Correcting the calendar from observation", fa: "درست کردن تقویم از روی رصد"}
         text:
           en: "MacTutor says that in 123 he corrected the calendar to bring it into line with his accurate astronomical observations. He came to astronomy late: he first trained as a writer and was known as a poet."
-          fa: "مک‌توتور می‌گوید او در سال ۱۲۳ تقویم را درست کرد تا با رصدهای دقیقِ خودش بخواند. او دیر به اخترشناسی رسید: نخست نویسندگی آموخته بود و به شاعری شناخته می‌شد."
+          fa: "مک‌توتور می‌گوید او در سال ۱۲۳ تقویم را درست کرد تا با رصد‌های دقیقِ خودش بخواند. او دیر به اخترشناسی رسید: نخست نویسندگی آموخته بود و به شاعری شناخته می‌شد."
         wiki: [astronomy]
         step: null
         src: [mt-zhangheng]
@@ -382,7 +382,7 @@ people:
         src: [mt-aryabhata]
     sources: [mt-aryabhata]
     not_known:
-      - {en: "Where he was born: historians have proposed several places in the south and the north-east of India. Only one of his works survives.", fa: "زادگاه او: تاریخ‌نگاران جاهای گوناگونی در جنوب و شمال‌شرق هند پیش نهاده‌اند. از آثارش تنها یکی مانده است."}
+      - {en: "Where he was born: historians have proposed several places in the south and the north-east of India. Only one of his works survives.", fa: "زادگاه او: تاریخ‌نگاران جا‌های گوناگونی در جنوب و شمال‌شرق هند پیش نهاده‌اند. از آثارش تنها یکی مانده است."}
       - {en: "This profile rests on one source (MacTutor). No source in an Indian language was read.", fa: "این نمایه بر یک منبع (مک‌توتور) تکیه دارد. هیچ منبعی به زبان‌های هند خوانده نشد."}
     living: false
     portrait: null
@@ -398,11 +398,11 @@ people:
       - {en: "The observatory at Ujjain, which he headed", fa: "رصدخانهٔ اوجین که سرپرستش بود"}
     added:
       en: "He wrote rules for calculating with zero and with negative numbers, treating zero as a number like the others."
-      fa: "برای حساب با صفر و با عددهای منفی قاعده نوشت و صفر را عددی مانند عددهای دیگر گرفت."
+      fa: "برای حساب با صفر و با عدد‌های منفی قاعده نوشت و صفر را عددی مانند عدد‌های دیگر گرفت."
     contributions:
       - year: 628
         about: false
-        work: {en: "Brahmasphutasiddhanta: rules for zero and negative numbers", fa: "«براهماسپوتاسیدانتا»: قاعده‌های صفر و عددهای منفی"}
+        work: {en: "Brahmasphutasiddhanta: rules for zero and negative numbers", fa: "«براهماسپوتاسیدانتا»: قاعده‌های صفر و عدد‌های منفی"}
         text:
           en: "He defined zero as what is left when a number is taken from itself, and gave rules for adding, subtracting and multiplying with zero, with \"fortunes\" (positive numbers) and \"debts\" (negative numbers). He also tried to divide by zero and said that zero divided by zero is zero. MacTutor: that is wrong, but the attempt to extend arithmetic was brilliant."
           fa: "صفر را چنین تعریف کرد: آنچه می‌ماند وقتی عددی را از خودش کم کنیم. برای جمع، تفریق و ضرب با صفر و با «دارایی» (عدد مثبت) و «بدهی» (عدد منفی) قاعده داد. کوشید بر صفر هم تقسیم کند و گفت صفر تقسیم بر صفر می‌شود صفر. مک‌توتور: این نادرست است، اما تلاش برای گسترشِ حساب درخشان بود."
@@ -414,7 +414,7 @@ people:
         work: {en: "Khandakhadyaka: a second book on astronomy", fa: "«کَنداکادیاکا»: کتاب دوم در اخترشناسی"}
         text:
           en: "Written when he was 67. It has a rule for finding the values of sines that lie between the values in a table. In astronomy he believed that the Earth does not move, unlike Aryabhata before him."
-          fa: "آن را در ۶۷سالگی نوشت. قاعده‌ای دارد برای یافتنِ سینوس‌هایی که میانِ مقدارهای جدول می‌افتند. در اخترشناسی باور داشت زمین حرکت نمی‌کند؛ برخلافِ آریابهاتا که پیش از او بود."
+          fa: "آن را در ۶۷سالگی نوشت. قاعده‌ای دارد برای یافتنِ سینوس‌هایی که میانِ مقدار‌های جدول می‌افتند. در اخترشناسی باور داشت زمین حرکت نمی‌کند؛ برخلافِ آریابهاتا که پیش از او بود."
         wiki: [mathematics, astronomy]
         step: null
         src: [mt-brahmagupta, mt-aryabhata]
@@ -451,7 +451,7 @@ people:
         work: {en: "A book on Hindu-Arabic numerals", fa: "کتابی دربارهٔ عددنویسی هندی-عربی"}
         text:
           en: "He explained the way of writing numbers that came from India. The Arabic text is lost. Its Latin translation began with his name, and that gave us the word \"algorithm\"."
-          fa: "شیوهٔ نوشتن عددها را که از هند آمده بود توضیح داد. متن عربی گم شده است. ترجمهٔ لاتین آن با نام او آغاز می‌شد و واژهٔ «الگوریتم» از همین‌جا آمد."
+          fa: "شیوهٔ نوشتن عدد‌ها را که از هند آمده بود توضیح داد. متن عربی گم شده است. ترجمهٔ لاتین آن با نام او آغاز می‌شد و واژهٔ «الگوریتم» از همین‌جا آمد."
         wiki: [mathematics, computer-science]
         step: null
         src: [mt-khwarizmi]
@@ -513,7 +513,7 @@ people:
         src: [sep-razi]
     sources: [sep-razi]
     not_known:
-      - {en: "The years of his books, and the language label often given to him: the source read gives places, not a nationality.", fa: "سال کتاب‌ها. منبعِ خوانده‌شده جاها را می‌گوید، نه ملیت را."}
+      - {en: "The years of his books, and the language label often given to him: the source read gives places, not a nationality.", fa: "سال کتاب‌ها. منبعِ خوانده‌شده جا‌ها را می‌گوید، نه ملیت را."}
     living: false
     portrait: null
 
@@ -665,7 +665,7 @@ people:
     contributions:
       - year: 1072
         about: false
-        work: {en: "Director of the Astronomy Bureau: planned observations for a new calendar", fa: "ریاست ادارهٔ اخترشناسی: رصدهای برنامه‌ریزی‌شده برای تقویم تازه"}
+        work: {en: "Director of the Astronomy Bureau: planned observations for a new calendar", fa: "ریاست ادارهٔ اخترشناسی: رصد‌های برنامه‌ریزی‌شده برای تقویم تازه"}
         text:
           en: "He set up a programme to measure the positions of the Moon and planets three times a night for five years. MacTutor says he dismissed six of the staff when he found they were falsifying data. The calendar came into use in 1075 and lasted about twenty years."
           fa: "برنامه‌ای ریخت تا جای ماه و سیاره‌ها پنج سال، هر شب سه بار، اندازه گرفته شود. مک‌توتور می‌گوید شش تن از کارکنان را برکنار کرد چون دریافت داده‌ها را جعل می‌کنند. تقویم در ۱۰۷۵ به کار رفت و حدود بیست سال دوام آورد."
@@ -674,7 +674,7 @@ people:
         src: [mt-shenkua]
       - year: 1088
         about: true
-        work: {en: "Brush Talks from Dream Brook (Meng ch'i pi t'an)", fa: "«گفت‌وگوهای قلم از جویبار رؤیا»"}
+        work: {en: "Brush Talks from Dream Brook (Meng ch'i pi t'an)", fa: "«گفت‌وگو‌های قلم از جویبار رؤیا»"}
         text:
           en: "Written in his last years, after he was banished from office. It covers mathematics, music, astronomy, calendars, maps, geology, optics and medicine, and refers to a magnetic compass. He saw a belt of seashells in a cliff of the T'ai-hang mountains and deduced that this had once been a seashore, though the sea was now hundreds of miles away. He also took fossil plants as evidence that the climate had changed."
           fa: "آن را در واپسین سال‌های زندگی نوشت، پس از آنکه از کار دولتی رانده شد. از ریاضیات، موسیقی، اخترشناسی، تقویم، نقشه، زمین‌شناسی، نورشناسی و پزشکی می‌گوید و به قطب‌نمای مغناطیسی اشاره دارد. او نواری از صدف‌های دریایی را در صخره‌ای از کوه‌های تای‌هانگ دید و نتیجه گرفت که آنجا روزگاری کرانهٔ دریا بوده است، هرچند دریا اکنون صدها مایل دور است. سنگواره‌های گیاهی را هم نشانهٔ دگرگونیِ آب‌وهوا دانست."
@@ -782,7 +782,7 @@ people:
         work: {en: "Why historians go wrong", fa: "چرا تاریخ‌نگاران خطا می‌کنند"}
         text:
           en: "He writes that a historian who trusts reports as they were handed down, without knowing \"the nature of civilization\" and without comparing old material with what can be seen now, \"often cannot avoid stumbling\". The Routledge encyclopedia lists the causes of error he names: taking sides, too much trust in one's sources, not understanding what was meant, the wish to please people of high rank, exaggeration, and, most of all, not knowing how societies change."
-          fa: "می‌نویسد تاریخ‌نگاری که خبرها را همان‌گونه که به او رسیده بپذیرد، بی آنکه «طبیعتِ عمران» را بشناسد و بی آنکه گزارش‌های کهن را با آنچه اکنون دیده می‌شود بسنجد، «اغلب از لغزش در امان نمی‌ماند». دانشنامهٔ راتلج علت‌های خطا را که او نام می‌برد چنین می‌شمارد: جانب‌داری، اعتمادِ بیش از اندازه به منبع، نفهمیدنِ مقصود، میل به خوشایندِ بلندپایگان، گزافه‌گویی، و از همه مهم‌تر، ندانستنِ اینکه جامعه‌ها چگونه دگرگون می‌شوند."
+          fa: "می‌نویسد تاریخ‌نگاری که خبر‌ها را همان‌گونه که به او رسیده بپذیرد، بی آنکه «طبیعتِ عمران» را بشناسد و بی آنکه گزارش‌های کهن را با آنچه اکنون دیده می‌شود بسنجد، «اغلب از لغزش در امان نمی‌ماند». دانشنامهٔ راتلج علت‌های خطا را که او نام می‌برد چنین می‌شمارد: جانب‌داری، اعتمادِ بیش از اندازه به منبع، نفهمیدنِ مقصود، میل به خوشایندِ بلندپایگان، گزافه‌گویی، و از همه مهم‌تر، ندانستنِ اینکه جامعه‌ها چگونه دگرگون می‌شوند."
         wiki: [history, critical-thinking, evidence]
         step: null
         src: [muq-intro, rep-khaldun]
@@ -829,7 +829,7 @@ people:
         work: {en: "Books, instruments and support for scholars", fa: "کتاب، ابزار و پشتیبانی از دانشوران"}
         text:
           en: "The Asia Society's account says he saw books as a means of spreading education among his people and ordered works such as a handbook of better farming methods. He set up grants so that young scholars could give their time to study, had improvements made to movable metal type, and sponsored instruments such as the rain gauge, the sundial, the water clock and celestial globes."
-          fa: "به روایتِ انجمن آسیا (Asia Society)، او کتاب را راهی برای گستردنِ آموزش میانِ مردمش می‌دانست و نوشتنِ کتاب‌هایی مانندِ راهنمای شیوه‌های بهترِ کشاورزی را سفارش داد. کمک‌هزینه‌هایی برقرار کرد تا دانشورانِ جوان وقتشان را به آموختن بدهند، حروفِ فلزیِ متحرکِ چاپ را بهتر کرد، و از ساختِ ابزارهایی مانندِ باران‌سنج، ساعتِ آفتابی، ساعتِ آبی و کرهٔ آسمانی پشتیبانی کرد."
+          fa: "به روایتِ انجمن آسیا (Asia Society)، او کتاب را راهی برای گستردنِ آموزش میانِ مردمش می‌دانست و نوشتنِ کتاب‌هایی مانندِ راهنمای شیوه‌های بهترِ کشاورزی را سفارش داد. کمک‌هزینه‌هایی برقرار کرد تا دانشورانِ جوان وقتشان را به آموختن بدهند، حروفِ فلزیِ متحرکِ چاپ را بهتر کرد، و از ساختِ ابزار‌هایی مانندِ باران‌سنج، ساعتِ آفتابی، ساعتِ آبی و کرهٔ آسمانی پشتیبانی کرد."
         wiki: [education, astronomy]
         step: null
         src: [asia-sejong]
@@ -838,7 +838,7 @@ people:
         work: {en: "Hangul, an alphabet for the Korean language", fa: "هانگول، الفبایی برای زبان کره‌ای"}
         text:
           en: "Koreans wrote with Chinese characters, which fitted the sounds of Korean badly and were too hard for any but a privileged few to master. The two sources differ on who did the work and when. The Asia Society says the king commissioned a group of scholars to devise a script for the sounds of Korean \"that could be easily learned by all people\", completed in 1443. The University of Hawaiʻi library says King Sejong created it, in 1444 (the twelfth lunar month of 1443)."
-          fa: "کره‌ای‌ها با نویسه‌های چینی می‌نوشتند، که با آواهای زبان کره‌ای خوب جور نبود و جز برای اندکی برخوردار، آموختنش بسیار دشوار بود. دو منبع دربارهٔ اینکه کار را چه کسی کرد و کی، یکسان نمی‌گویند. انجمن آسیا می‌گوید پادشاه گروهی از دانشوران را گماشت تا خطی برای آواهای کره‌ای بسازند «که همهٔ مردم بتوانند آسان بیاموزند» و کار در ۱۴۴۳ به پایان رسید. کتابخانهٔ دانشگاه هاوایی می‌گوید خودِ شاه سجونگ آن را ساخت، در ۱۴۴۴ (ماهِ دوازدهمِ قمریِ سال ۱۴۴۳)."
+          fa: "کره‌ای‌ها با نویسه‌های چینی می‌نوشتند، که با آوا‌های زبان کره‌ای خوب جور نبود و جز برای اندکی برخوردار، آموختنش بسیار دشوار بود. دو منبع دربارهٔ اینکه کار را چه کسی کرد و کی، یکسان نمی‌گویند. انجمن آسیا می‌گوید پادشاه گروهی از دانشوران را گماشت تا خطی برای آوا‌های کره‌ای بسازند «که همهٔ مردم بتوانند آسان بیاموزند» و کار در ۱۴۴۳ به پایان رسید. کتابخانهٔ دانشگاه هاوایی می‌گوید خودِ شاه سجونگ آن را ساخت، در ۱۴۴۴ (ماهِ دوازدهمِ قمریِ سال ۱۴۴۳)."
         wiki: [linguistics, education, mother-tongue-education]
         step: null
         src: [asia-sejong, uhm-hangul]
@@ -848,13 +848,13 @@ people:
         work: {en: "Putting the new script to use, against opposition", fa: "به‌کار‌بستنِ خطِ تازه، با وجودِ مخالفت"}
         text:
           en: "Many scholars and officials opposed the script: they argued it would harm education and government, which both depended on Chinese writing. The king had popular poems, religious verses and well-known proverbs put into it to encourage its use. The script is still used by Koreans today. UNESCO added the Hunminjeongeum manuscript (\"The Correct Sounds for the Instruction of the People\") to its Memory of the World register in 1997, and a UNESCO literacy prize set up in 1989, which gives special weight to literacy in the mother language, carries the king's name."
-          fa: "بسیاری از دانشوران و دیوانیان با این خط مخالف بودند: می‌گفتند به آموزش و ادارهٔ کشور، که هر دو بر نوشتارِ چینی تکیه داشت، زیان می‌زند. پادشاه دستور داد شعرهای مردم‌پسند، سروده‌های دینی و مثل‌های آشنا را به این خط برگردانند تا به‌کاربردنش رواج یابد. کره‌ای‌ها امروز هم همین خط را به کار می‌برند. یونسکو در ۱۹۹۷ دست‌نوشتهٔ «هون‌مین‌جونگ‌اوم» («آواهای درست برای آموزشِ مردم») را در فهرستِ «حافظهٔ جهانی» ثبت کرد، و یک جایزهٔ سوادآموزیِ یونسکو که در ۱۹۸۹ برپا شد و به سوادآموزی به زبان مادری توجهِ ویژه دارد، نامِ این پادشاه را بر خود دارد."
+          fa: "بسیاری از دانشوران و دیوانیان با این خط مخالف بودند: می‌گفتند به آموزش و ادارهٔ کشور، که هر دو بر نوشتارِ چینی تکیه داشت، زیان می‌زند. پادشاه دستور داد شعر‌های مردم‌پسند، سروده‌های دینی و مثل‌های آشنا را به این خط برگردانند تا به‌کاربردنش رواج یابد. کره‌ای‌ها امروز هم همین خط را به کار می‌برند. یونسکو در ۱۹۹۷ دست‌نوشتهٔ «هون‌مین‌جونگ‌اوم» («آوا‌های درست برای آموزشِ مردم») را در فهرستِ «حافظهٔ جهانی» ثبت کرد، و یک جایزهٔ سوادآموزیِ یونسکو که در ۱۹۸۹ برپا شد و به سوادآموزی به زبان مادری توجهِ ویژه دارد، نامِ این پادشاه را بر خود دارد."
         wiki: [mother-tongue-education, education, linguistics]
         step: null
         src: [asia-sejong, uhm-hangul, unesco-literacy]
     sources: [asia-sejong, uhm-hangul, unesco-literacy]
     not_known:
-      - {en: "How much of the script was the king's own work and how much his scholars': the two pages read differ, and neither is a work of history. The year the script was made public, the names of the scholars, and the dates of the books and instruments are not on the pages read; 1430 and 1444 only place those rows inside his reign.", fa: "اینکه چه اندازه از این خط کارِ خودِ شاه بود و چه اندازه کارِ دانشورانش: دو صفحهٔ خوانده‌شده یکسان نمی‌گویند و هیچ‌کدام اثری تاریخ‌پژوهانه نیست. سالِ اعلامِ همگانیِ خط، نامِ دانشوران، و تاریخِ کتاب‌ها و ابزارها در صفحه‌های خوانده‌شده نیست؛ سال‌های ۱۴۳۰ و ۱۴۴۴ فقط جای آن ردیف‌ها را در دورهٔ پادشاهیِ او نشان می‌دهند."}
+      - {en: "How much of the script was the king's own work and how much his scholars': the two pages read differ, and neither is a work of history. The year the script was made public, the names of the scholars, and the dates of the books and instruments are not on the pages read; 1430 and 1444 only place those rows inside his reign.", fa: "اینکه چه اندازه از این خط کارِ خودِ شاه بود و چه اندازه کارِ دانشورانش: دو صفحهٔ خوانده‌شده یکسان نمی‌گویند و هیچ‌کدام اثری تاریخ‌پژوهانه نیست. سالِ اعلامِ همگانیِ خط، نامِ دانشوران، و تاریخِ کتاب‌ها و ابزار‌ها در صفحه‌های خوانده‌شده نیست؛ سال‌های ۱۴۳۰ و ۱۴۴۴ فقط جای آن ردیف‌ها را در دورهٔ پادشاهیِ او نشان می‌دهند."}
       - {en: "UNESCO's own register page for the manuscript did not answer the automated fetch on 2026-12-16, so the 1997 listing is reported from the university library's page. No Korean source and no historian's work was read.", fa: "صفحهٔ خودِ یونسکو برای این دست‌نوشته در ۲۰۲۶-۱۲-۱۶ به دریافتِ خودکار پاسخ نداد؛ پس ثبتِ سال ۱۹۹۷ از صفحهٔ کتابخانهٔ دانشگاه نقل شده است. هیچ منبعِ کره‌ای و هیچ اثرِ تاریخ‌پژوهانه‌ای خوانده نشد."}
     living: false
     portrait: null
@@ -994,7 +994,7 @@ people:
         work: {en: "Determinants; magic squares", fa: "دترمینان؛ مربع‌های جادویی"}
         text:
           en: "MacTutor says he was the first person to study determinants, in 1683, and that Leibniz used them ten years later, independently, to solve sets of equations. In the same work he wrote on magic squares, the first treatment of the topic in Japan according to MacTutor, after studying a Chinese work. MacTutor also says he found the Bernoulli numbers before Jacob Bernoulli."
-          fa: "مک‌توتور می‌گوید او نخستین کسی بود که دترمینان را بررسی کرد، در ۱۶۸۳، و لایب‌نیتس ده سال بعد، مستقل از او، آن را برای حلِ دستگاهِ معادله‌ها به کار برد. در همان اثر دربارهٔ مربع‌های جادویی نوشت، که به گفتهٔ مک‌توتور نخستین پرداختن به این موضوع در ژاپن بود، پس از خواندنِ یک اثرِ چینی. مک‌توتور همچنین می‌گوید او عددهای برنولی را پیش از یاکوب برنولی یافت."
+          fa: "مک‌توتور می‌گوید او نخستین کسی بود که دترمینان را بررسی کرد، در ۱۶۸۳، و لایب‌نیتس ده سال بعد، مستقل از او، آن را برای حلِ دستگاهِ معادله‌ها به کار برد. در همان اثر دربارهٔ مربع‌های جادویی نوشت، که به گفتهٔ مک‌توتور نخستین پرداختن به این موضوع در ژاپن بود، پس از خواندنِ یک اثرِ چینی. مک‌توتور همچنین می‌گوید او عدد‌های برنولی را پیش از یاکوب برنولی یافت."
         wiki: [mathematics]
         step: null
         src: [mt-seki]
@@ -1009,7 +1009,7 @@ people:
         src: [mt-seki]
     sources: [mt-seki]
     not_known:
-      - {en: "Which results were his own and which his pupils': the source itself says secrecy makes this hard to determine. When and where he found the Bernoulli numbers is not dated on the page read.", fa: "اینکه کدام نتیجه از خودِ او بود و کدام از شاگردانش: خودِ منبع می‌گوید پنهان‌کاری دانستنِ این را دشوار می‌کند. زمان و جای یافتنِ عددهای برنولی در صفحهٔ خوانده‌شده تاریخ ندارد."}
+      - {en: "Which results were his own and which his pupils': the source itself says secrecy makes this hard to determine. When and where he found the Bernoulli numbers is not dated on the page read.", fa: "اینکه کدام نتیجه از خودِ او بود و کدام از شاگردانش: خودِ منبع می‌گوید پنهان‌کاری دانستنِ این را دشوار می‌کند. زمان و جای یافتنِ عدد‌های برنولی در صفحهٔ خوانده‌شده تاریخ ندارد."}
       - {en: "The whole profile rests on one short MacTutor page, last updated in February 1997. \"First to study determinants\" is that page's statement; no second source and no Japanese source was read.", fa: "همهٔ این صفحه بر یک صفحهٔ کوتاهِ مک‌توتور تکیه دارد که آخرین بار در فوریهٔ ۱۹۹۷ به‌روز شده است. «نخستین کسی که دترمینان را بررسی کرد» گفتهٔ همان صفحه است؛ منبعِ دوم و منبعِ ژاپنی خوانده نشد."}
     living: false
     portrait: null
@@ -1076,7 +1076,7 @@ people:
         work: {en: "A Treatise of Human Nature: the problem of induction", fa: "«رساله‌ای دربارهٔ طبیعت آدمی»: مسئلهٔ استقرا"}
         text:
           en: "He asked on what grounds we believe things we have not observed. Any proof that the future will be like the past already assumes that it will. He gave a shorter version in 1748. Philosophers still argue about the answer."
-          fa: "پرسید بر چه پایه‌ای به چیزهایی که ندیده‌ایم باور داریم. هر برهانی برای اینکه آینده مانند گذشته خواهد بود از پیش همین را فرض می‌گیرد. در ۱۷۴۸ روایت کوتاه‌تری داد. فیلسوفان هنوز دربارهٔ پاسخ بحث می‌کنند."
+          fa: "پرسید بر چه پایه‌ای به چیز‌هایی که ندیده‌ایم باور داریم. هر برهانی برای اینکه آینده مانند گذشته خواهد بود از پیش همین را فرض می‌گیرد. در ۱۷۴۸ روایت کوتاه‌تری داد. فیلسوفان هنوز دربارهٔ پاسخ بحث می‌کنند."
         wiki: [epistemology, philosophy-of-science]
         step: hume
         src: [sep-induction, sep-method, sep-hume]
@@ -1096,7 +1096,7 @@ people:
       - {en: "Cambridge", fa: "کمبریج"}
     added:
       en: "He invented the word \"scientist\", and said a good theory must pass tests, such as foretelling things nobody has seen yet."
-      fa: "واژهٔ «scientist» (دانشمند) را ساخت و گفت نظریهٔ خوب باید از آزمون‌ها بگذرد، مانند پیش‌گوییِ چیزهایی که هنوز کسی ندیده است."
+      fa: "واژهٔ «scientist» (دانشمند) را ساخت و گفت نظریهٔ خوب باید از آزمون‌ها بگذرد، مانند پیش‌گوییِ چیز‌هایی که هنوز کسی ندیده است."
     contributions:
       - year: 1833
         about: false
@@ -1112,7 +1112,7 @@ people:
         work: {en: "Tests of a theory", fa: "آزمون‌های یک نظریه"}
         text:
           en: "He wrote that a theory must pass tests before we accept it: it should foretell things not yet observed, and explain cases of a different kind from those it was made for. He argued with John Stuart Mill about how discovery works."
-          fa: "نوشت نظریه پیش از پذیرفته شدن باید از آزمون‌ها بگذرد: باید چیزهایی را که هنوز دیده نشده پیش‌گویی کند و موردهایی از گونه‌ای دیگر، جز آنچه برایش ساخته شده، را توضیح دهد. با جان استوارت میل دربارهٔ چگونگیِ کشف بحث کرد."
+          fa: "نوشت نظریه پیش از پذیرفته شدن باید از آزمون‌ها بگذرد: باید چیز‌هایی را که هنوز دیده نشده پیش‌گویی کند و مورد‌هایی از گونه‌ای دیگر، جز آنچه برایش ساخته شده، را توضیح دهد. با جان استوارت میل دربارهٔ چگونگیِ کشف بحث کرد."
         wiki: [philosophy-of-science, hypothesis, theory]
         step: whewell
         src: [sep-whewell, sep-method]
@@ -1131,7 +1131,7 @@ people:
       - {en: "London", fa: "لندن"}
     added:
       en: "She described how Charles Babbage's Analytical Engine, a calculating machine, could be given a sequence of steps to follow, and saw that such a machine could work on more than numbers."
-      fa: "شرح داد که چگونه می‌توان به ماشین تحلیلیِ چارلز ببیج، که ماشینی حسابگر بود، رشته‌ای از گام‌ها داد تا دنبال کند، و دریافت که چنین ماشینی می‌تواند روی چیزهایی جز عدد هم کار کند."
+      fa: "شرح داد که چگونه می‌توان به ماشین تحلیلیِ چارلز ببیج، که ماشینی حسابگر بود، رشته‌ای از گام‌ها داد تا دنبال کند، و دریافت که چنین ماشینی می‌تواند روی چیز‌هایی جز عدد هم کار کند."
     contributions:
       - year: 1843
         about: false
@@ -1145,10 +1145,10 @@ people:
         disputed: true
       - year: 1843
         about: false
-        work: {en: "The idea that a machine can work on more than numbers", fa: "این اندیشه که ماشین می‌تواند روی چیزهایی جز عدد کار کند"}
+        work: {en: "The idea that a machine can work on more than numbers", fa: "این اندیشه که ماشین می‌تواند روی چیز‌هایی جز عدد کار کند"}
         text:
           en: "In the same notes she wrote that the engine \"might act upon other things besides number\", and gave music as an example: it might compose pieces of any length. The Computer History Museum says she was the first to express the potential of computers outside mathematics."
-          fa: "در همان یادداشت‌ها نوشت که این ماشین «می‌تواند روی چیزهایی جز عدد نیز کار کند» و موسیقی را مثال زد: شاید قطعه‌هایی به هر اندازه بسازد. موزهٔ تاریخ رایانه می‌گوید او نخستین کسی بود که از تواناییِ رایانه‌ها در بیرون از ریاضیات سخن گفت."
+          fa: "در همان یادداشت‌ها نوشت که این ماشین «می‌تواند روی چیز‌هایی جز عدد نیز کار کند» و موسیقی را مثال زد: شاید قطعه‌هایی به هر اندازه بسازد. موزهٔ تاریخ رایانه می‌گوید او نخستین کسی بود که از تواناییِ رایانه‌ها در بیرون از ریاضیات سخن گفت."
         wiki: [computer-science]
         step: null
         src: [mt-lovelace, chm-lovelace]
@@ -1176,7 +1176,7 @@ people:
         work: {en: "Handwashing in the Vienna General Hospital", fa: "شستن دست‌ها در بیمارستان عمومی وین"}
         text:
           en: "In the doctors' clinic about 11 of every 100 women died of childbed fever. After everyone washed their hands in a chlorine solution, from May 1847, it was 2 of every 100. In 1849 he was dismissed. A check of his numbers in 2022 found the main result held."
-          fa: "در بخش پزشکان از هر ۱۰۰ زن حدود ۱۱ نفر از تب زایمان می‌مردند. پس از آنکه، از مه ۱۸۴۷، همه دست‌هایشان را در محلول کلر شستند، این عدد به ۲ در هر ۱۰۰ رسید. در ۱۸۴۹ برکنار شد. بازبینی عددهای او در ۲۰۲۲ نشان داد نتیجهٔ اصلی درست بوده است."
+          fa: "در بخش پزشکان از هر ۱۰۰ زن حدود ۱۱ نفر از تب زایمان می‌مردند. پس از آنکه، از مه ۱۸۴۷، همه دست‌هایشان را در محلول کلر شستند، این عدد به ۲ در هر ۱۰۰ رسید. در ۱۸۴۹ برکنار شد. بازبینی عدد‌های او در ۲۰۲۲ نشان داد نتیجهٔ اصلی درست بوده است."
         wiki: [medicine, public-health, evidence]
         step: semmelweis
         src: [shi-semmelweis, stang-2022]
@@ -1268,7 +1268,7 @@ people:
         work: {en: "A medical degree, and work with children in Rome's asylums", fa: "مدرک پزشکی و کار با کودکان در آسایشگاه‌های رم"}
         text:
           en: "The Association Montessori Internationale says she became one of the first female doctors in Italy in 1896. Visiting asylums, she saw children kept in bare rooms and judged that the lack of things to touch and do made their condition worse. She studied the earlier work of Itard and Séguin and used their materials in new ways."
-          fa: "انجمن بین‌المللی مونته‌سوری می‌گوید او در ۱۸۹۶ یکی از نخستین پزشکانِ زن در ایتالیا شد. در بازدید از آسایشگاه‌ها کودکانی را دید که در اتاق‌های خالی نگه داشته می‌شدند و داوری کرد که نبودِ چیزی برای لمس کردن و کاری برای انجام دادن حالشان را بدتر می‌کند. کارهای پیشینِ ایتار و سگَن را خواند و ابزارهای آنان را به شیوه‌هایی تازه به کار برد."
+          fa: "انجمن بین‌المللی مونته‌سوری می‌گوید او در ۱۸۹۶ یکی از نخستین پزشکانِ زن در ایتالیا شد. در بازدید از آسایشگاه‌ها کودکانی را دید که در اتاق‌های خالی نگه داشته می‌شدند و داوری کرد که نبودِ چیزی برای لمس کردن و کاری برای انجام دادن حالشان را بدتر می‌کند. کار‌های پیشینِ ایتار و سگَن را خواند و ابزار‌های آنان را به شیوه‌هایی تازه به کار برد."
         wiki: [medicine, education]
         step: null
         src: [ami-montessori]
@@ -1277,7 +1277,7 @@ people:
         work: {en: "The first Casa dei Bambini (Children's House)", fa: "نخستین «خانهٔ کودکان» (Casa dei Bambini)"}
         text:
           en: "Opened on 6 January 1907 for the young children of working families in the San Lorenzo district of Rome. She put many activities and materials in the room and kept only those the children took up. Her conclusion: in a place made for their development, children can educate themselves. Her association says five-year-olds were soon reading and writing; no independent study of the results was read for this profile."
-          fa: "در ۶ ژانویهٔ ۱۹۰۷ برای خردسالانِ خانواده‌های کارگر در محلهٔ سن لورنتسوی رم گشوده شد. او کارها و ابزارهای بسیاری در اتاق گذاشت و تنها آن‌هایی را نگه داشت که کودکان به سراغشان می‌رفتند. نتیجه‌ای که گرفت: در جایی که برای رشدشان ساخته شده باشد، کودکان می‌توانند خودشان را آموزش دهند. انجمنِ او می‌گوید پنج‌ساله‌ها به‌زودی می‌خواندند و می‌نوشتند؛ برای این نمایه هیچ پژوهشِ مستقلی دربارهٔ نتیجه‌ها خوانده نشد."
+          fa: "در ۶ ژانویهٔ ۱۹۰۷ برای خردسالانِ خانواده‌های کارگر در محلهٔ سن لورنتسوی رم گشوده شد. او کار‌ها و ابزار‌های بسیاری در اتاق گذاشت و تنها آن‌هایی را نگه داشت که کودکان به سراغشان می‌رفتند. نتیجه‌ای که گرفت: در جایی که برای رشدشان ساخته شده باشد، کودکان می‌توانند خودشان را آموزش دهند. انجمنِ او می‌گوید پنج‌ساله‌ها به‌زودی می‌خواندند و می‌نوشتند؛ برای این نمایه هیچ پژوهشِ مستقلی دربارهٔ نتیجه‌ها خوانده نشد."
         wiki: [education, educational-sciences]
         step: null
         src: [ami-montessori]
@@ -1389,14 +1389,14 @@ people:
         work: {en: "Head of public health in Brazil", fa: "ریاستِ بهداشتِ همگانی در برزیل"}
         text:
           en: "Director of the Oswaldo Cruz Institute from 1917 until his death, he also led the new National Department of Public Health until 1926 (Fiocruz dates his term from 1919, the magazine from 1920). In that post, the magazine says, he prepared a health code, fought diseases of the countryside, and opened the first professional nursing school in Brazil."
-          fa: "از ۱۹۱۷ تا پایانِ زندگی مدیرِ مؤسسهٔ اسوالدو کروز بود و تا ۱۹۲۶ ادارهٔ تازهٔ ملیِ بهداشتِ همگانی را هم اداره کرد (فیوکروز آغازِ این دوره را ۱۹۱۹ می‌داند و مجله ۱۹۲۰). به گفتهٔ مجله، در این مقام آیین‌نامهٔ بهداشت را فراهم کرد، با بیماری‌های روستاها جنگید و نخستین آموزشگاهِ حرفه‌ایِ پرستاری در برزیل را گشود."
+          fa: "از ۱۹۱۷ تا پایانِ زندگی مدیرِ مؤسسهٔ اسوالدو کروز بود و تا ۱۹۲۶ ادارهٔ تازهٔ ملیِ بهداشتِ همگانی را هم اداره کرد (فیوکروز آغازِ این دوره را ۱۹۱۹ می‌داند و مجله ۱۹۲۰). به گفتهٔ مجله، در این مقام آیین‌نامهٔ بهداشت را فراهم کرد، با بیماری‌های روستا‌ها جنگید و نخستین آموزشگاهِ حرفه‌ایِ پرستاری در برزیل را گشود."
         wiki: [public-health]
         step: null
         src: [fiocruz-chagas, fapesp-chagas]
     sources: [fiocruz-chagas, fapesp-chagas]
     not_known:
       - {en: "Why he did not receive a Nobel Prize although he was formally nominated: the magazine says nobody knows, and reports one unproven explanation.", fa: "اینکه چرا با وجودِ نامزدیِ رسمی جایزهٔ نوبل نگرفت: مجله می‌گوید کسی نمی‌داند، و یک توضیحِ اثبات‌نشده را نقل می‌کند."}
-      - {en: "The magazine says the finding was \"the result of one person's work\", yet its own account gives Oswaldo Cruz the laboratory test. How the work was shared is not settled by the two pages read. Both come from Brazilian research institutions; one is the archive of his own institute. His 1909 note itself was not read.", fa: "مجله می‌گوید این یافته «حاصلِ کارِ یک نفر» بود، ولی در روایتِ خودش آزمایشِ آزمایشگاهی کارِ اسوالدو کروز است. دو صفحهٔ خوانده‌شده روشن نمی‌کنند کار چگونه تقسیم شده بود. هر دو از نهادهای پژوهشیِ برزیل‌اند؛ یکی بایگانیِ مؤسسهٔ خودِ اوست. خودِ یادداشتِ ۱۹۰۹ خوانده نشد."}
+      - {en: "The magazine says the finding was \"the result of one person's work\", yet its own account gives Oswaldo Cruz the laboratory test. How the work was shared is not settled by the two pages read. Both come from Brazilian research institutions; one is the archive of his own institute. His 1909 note itself was not read.", fa: "مجله می‌گوید این یافته «حاصلِ کارِ یک نفر» بود، ولی در روایتِ خودش آزمایشِ آزمایشگاهی کارِ اسوالدو کروز است. دو صفحهٔ خوانده‌شده روشن نمی‌کنند کار چگونه تقسیم شده بود. هر دو از نهاد‌های پژوهشیِ برزیل‌اند؛ یکی بایگانیِ مؤسسهٔ خودِ اوست. خودِ یادداشتِ ۱۹۰۹ خوانده نشد."}
     living: false
     portrait: null
 
@@ -1415,7 +1415,7 @@ people:
     contributions:
       - year: 1911
         about: false
-        work: {en: "A paper on Bernoulli numbers in the Journal of the Indian Mathematical Society", fa: "مقاله‌ای دربارهٔ عددهای برنولی در مجلهٔ انجمنِ ریاضیِ هند"}
+        work: {en: "A paper on Bernoulli numbers in the Journal of the Indian Mathematical Society", fa: "مقاله‌ای دربارهٔ عدد‌های برنولی در مجلهٔ انجمنِ ریاضیِ هند"}
         text:
           en: "He had failed his college examination in every subject but mathematics, so he could not enter the University of Madras. He went on working alone, with little more to guide him than one book of formulas published in 1886. He began by setting and solving problems in the Society's journal; MacTutor says this paper gained him recognition."
           fa: "در آزمونِ کالج در همهٔ درس‌ها جز ریاضی رد شده بود و از این رو نتوانست به دانشگاهِ مَدرَس راه یابد. تنها به کار ادامه داد و راهنمایش کمابیش فقط یک کتابِ فرمول بود که در ۱۸۸۶ چاپ شده بود. کار را با طرح و حلِ مسئله در مجلهٔ انجمن آغاز کرد؛ مک‌توتور می‌گوید این مقاله او را شناسانْد."
@@ -1427,31 +1427,31 @@ people:
         work: {en: "The letter to G. H. Hardy", fa: "نامه به جی. اچ. هاردی"}
         text:
           en: "A clerk in the Madras port office, he wrote to the Cambridge mathematician Hardy in January 1913 with a long list of theorems without proofs: \"I have had no university education ... I am striking out a new path for myself.\" Two other mathematicians he had written to did not reply. Hardy answered in February that, to judge the work, \"it is essential that I should see proofs of some of your assertions\". MacTutor says the letters held many fascinating results, that some of his theorems on prime numbers were completely wrong, and that he had only a vague idea of what a mathematical proof is."
-          fa: "او که کارمندِ دفترِ بندرِ مَدرَس بود، در ژانویهٔ ۱۹۱۳ به هاردی، ریاضی‌دانِ کمبریج، نامه نوشت و فهرستی بلند از قضیه‌های بی‌اثبات فرستاد: «من آموزشِ دانشگاهی ندیده‌ام ... دارم راهی تازه برای خودم می‌گشایم.» دو ریاضی‌دانِ دیگر که برایشان نوشته بود پاسخ نداده بودند. هاردی در فوریه پاسخ داد که برای داوری دربارهٔ این کار «ضروری است اثباتِ برخی از ادعاهای شما را ببینم». مک‌توتور می‌گوید نامه‌ها نتیجه‌های شگفت‌انگیزِ بسیاری داشت، برخی قضیه‌های او دربارهٔ عددهای اول یکسره نادرست بود، و او از اینکه اثباتِ ریاضی چیست تنها تصوری مبهم داشت."
+          fa: "او که کارمندِ دفترِ بندرِ مَدرَس بود، در ژانویهٔ ۱۹۱۳ به هاردی، ریاضی‌دانِ کمبریج، نامه نوشت و فهرستی بلند از قضیه‌های بی‌اثبات فرستاد: «من آموزشِ دانشگاهی ندیده‌ام ... دارم راهی تازه برای خودم می‌گشایم.» دو ریاضی‌دانِ دیگر که برایشان نوشته بود پاسخ نداده بودند. هاردی در فوریه پاسخ داد که برای داوری دربارهٔ این کار «ضروری است اثباتِ برخی از ادعا‌های شما را ببینم». مک‌توتور می‌گوید نامه‌ها نتیجه‌های شگفت‌انگیزِ بسیاری داشت، برخی قضیه‌های او دربارهٔ عدد‌های اول یکسره نادرست بود، و او از اینکه اثباتِ ریاضی چیست تنها تصوری مبهم داشت."
         wiki: [mathematics, evidence]
         step: null
         src: [mt-ramanujan]
       - year: 1916
         about: false
-        work: {en: "Highly composite numbers; a Cambridge degree by research", fa: "عددهای بسیار مرکب؛ مدرکِ پژوهشیِ کمبریج"}
+        work: {en: "Highly composite numbers; a Cambridge degree by research", fa: "عدد‌های بسیار مرکب؛ مدرکِ پژوهشیِ کمبریج"}
         text:
           en: "Hardy brought him to Trinity College, Cambridge, in 1914; the university let him enrol without the usual qualifications. In March 1916 he received a degree by research for a dissertation on highly composite numbers, made up of seven papers he had published in England."
-          fa: "هاردی در ۱۹۱۴ او را به کالج ترینیتیِ کمبریج آورد؛ دانشگاه پذیرفت که بی مدرک‌های معمول نام‌نویسی کند. در مارس ۱۹۱۶ برای رساله‌ای دربارهٔ عددهای بسیار مرکب، که از هفت مقالهٔ چاپ‌شده‌اش در انگلستان فراهم آمده بود، مدرکِ پژوهشی گرفت."
+          fa: "هاردی در ۱۹۱۴ او را به کالج ترینیتیِ کمبریج آورد؛ دانشگاه پذیرفت که بی مدرک‌های معمول نام‌نویسی کند. در مارس ۱۹۱۶ برای رساله‌ای دربارهٔ عدد‌های بسیار مرکب، که از هفت مقالهٔ چاپ‌شده‌اش در انگلستان فراهم آمده بود، مدرکِ پژوهشی گرفت."
         wiki: [mathematics]
         step: null
         src: [mt-ramanujan]
       - year: 1918
         about: true
-        work: {en: "The number of partitions of a whole number, with Hardy", fa: "شمارِ افرازهای یک عددِ درست، همراه هاردی"}
+        work: {en: "The number of partitions of a whole number, with Hardy", fa: "شمارِ افراز‌های یک عددِ درست، همراه هاردی"}
         text:
           en: "A partition is a way of writing a whole number as a sum. In a joint paper he and Hardy gave a formula for how many ways there are, and from tables of numbers he guessed remarkable properties, some proved by himself and others only after his death. In 1918 he was elected a Fellow of the Royal Society and of Trinity College. He left notebooks full of theorems; one mathematician alone, G. N. Watson, published nearly thirty papers inspired by his work."
-          fa: "افراز یعنی نوشتنِ یک عددِ درست به شکلِ جمعِ چند عدد. او و هاردی در مقاله‌ای مشترک فرمولی برای شمارِ این راه‌ها دادند، و او از روی جدول‌های عددی ویژگی‌های چشمگیری را حدس زد که برخی را خودش ثابت کرد و برخی تنها پس از مرگش ثابت شد. در ۱۹۱۸ به عضویتِ انجمنِ سلطنتی و کالج ترینیتی برگزیده شد. دفترهایی پر از قضیه به جا گذاشت؛ تنها یک ریاضی‌دان، جی. اِن. واتسون، نزدیک به سی مقاله با الهام از کارِ او منتشر کرد."
+          fa: "افراز یعنی نوشتنِ یک عددِ درست به شکلِ جمعِ چند عدد. او و هاردی در مقاله‌ای مشترک فرمولی برای شمارِ این راه‌ها دادند، و او از روی جدول‌های عددی ویژگی‌های چشمگیری را حدس زد که برخی را خودش ثابت کرد و برخی تنها پس از مرگش ثابت شد. در ۱۹۱۸ به عضویتِ انجمنِ سلطنتی و کالج ترینیتی برگزیده شد. دفتر‌هایی پر از قضیه به جا گذاشت؛ تنها یک ریاضی‌دان، جی. اِن. واتسون، نزدیک به سی مقاله با الهام از کارِ او منتشر کرد."
         wiki: [mathematics]
         step: null
         src: [mt-ramanujan]
     sources: [mt-ramanujan]
     not_known:
-      - {en: "The year of the joint paper on partitions: the page read does not date it, so 1918, the year of his two fellowships, places it. The illness he died of is not settled on the page read, which quotes the doctors' changing opinions.", fa: "سالِ مقالهٔ مشترک دربارهٔ افرازها: صفحهٔ خوانده‌شده تاریخی برایش نمی‌دهد؛ پس سال ۱۹۱۸، سالِ دو عضویتِ او، جایش را نشان می‌دهد. بیماری‌ای که از آن درگذشت در صفحهٔ خوانده‌شده روشن نیست؛ آن صفحه نظرهای دگرگون‌شوندهٔ پزشکان را نقل می‌کند."}
+      - {en: "The year of the joint paper on partitions: the page read does not date it, so 1918, the year of his two fellowships, places it. The illness he died of is not settled on the page read, which quotes the doctors' changing opinions.", fa: "سالِ مقالهٔ مشترک دربارهٔ افراز‌ها: صفحهٔ خوانده‌شده تاریخی برایش نمی‌دهد؛ پس سال ۱۹۱۸، سالِ دو عضویتِ او، جایش را نشان می‌دهد. بیماری‌ای که از آن درگذشت در صفحهٔ خوانده‌شده روشن نیست؛ آن صفحه نظر‌های دگرگون‌شوندهٔ پزشکان را نقل می‌کند."}
       - {en: "The profile rests on MacTutor alone. No source in an Indian language was read.", fa: "این صفحه تنها بر مک‌توتور تکیه دارد. هیچ منبعی به زبان‌های هند خوانده نشد."}
     living: false
     portrait: null
@@ -1493,7 +1493,7 @@ people:
         work: {en: "Democracy and Education", fa: "«دموکراسی و آموزش‌وپرورش»"}
         text:
           en: "He called this the book in which his philosophy was for many years most fully set out. In it democracy is \"more than a form of government; it is primarily a mode of associated living, of conjoint communicated experience\". The Stanford Encyclopedia says this is far from seeing democracy as majority rule or as a procedure for choosing those who govern, and that for Dewey it reaches well beyond politics into other institutions of social life."
-          fa: "خودش این کتاب را اثری خواند که فلسفه‌اش سال‌ها در آن کامل‌تر از هر جای دیگر بیان شده بود. در این کتاب دموکراسی «بیش از شکلی از حکومت است؛ پیش از هر چیز شیوه‌ای از زندگیِ جمعی و تجربه‌ای مشترک و در میان‌نهاده است». دانشنامهٔ استنفورد می‌گوید این با دیدنِ دموکراسی به‌عنوانِ حکومتِ اکثریت یا روالی برای برگزیدنِ حاکمان فاصلهٔ بسیار دارد، و نزدِ دیویی دموکراسی از سیاست بسیار فراتر می‌رود و به نهادهای دیگرِ زندگیِ اجتماعی می‌رسد."
+          fa: "خودش این کتاب را اثری خواند که فلسفه‌اش سال‌ها در آن کامل‌تر از هر جای دیگر بیان شده بود. در این کتاب دموکراسی «بیش از شکلی از حکومت است؛ پیش از هر چیز شیوه‌ای از زندگیِ جمعی و تجربه‌ای مشترک و در میان‌نهاده است». دانشنامهٔ استنفورد می‌گوید این با دیدنِ دموکراسی به‌عنوانِ حکومتِ اکثریت یا روالی برای برگزیدنِ حاکمان فاصلهٔ بسیار دارد، و نزدِ دیویی دموکراسی از سیاست بسیار فراتر می‌رود و به نهاد‌های دیگرِ زندگیِ اجتماعی می‌رسد."
         wiki: [democracy, education, civic-education, philosophy]
         step: null
         src: [sep-dewey, sep-dewey-political]
@@ -1534,14 +1534,14 @@ people:
       - {en: "New York: the New Republic, the New York World, the New York Herald Tribune", fa: "نیویورک: نشریهٔ نیو ریپابلیک، روزنامه‌های نیویورک ورلد و نیویورک هرالد تریبیون"}
     added:
       en: "A journalist who argued that people do not act on the world itself but on the pictures of it in their heads, and that those who supply the pictures can make public opinion."
-      fa: "روزنامه‌نگاری که گفت مردم نه بر پایهٔ خودِ جهان، بلکه بر پایهٔ تصویرهایی که از آن در سر دارند رفتار می‌کنند، و هر که این تصویرها را فراهم کند می‌تواند افکار عمومی را بسازد."
+      fa: "روزنامه‌نگاری که گفت مردم نه بر پایهٔ خودِ جهان، بلکه بر پایهٔ تصویر‌هایی که از آن در سر دارند رفتار می‌کنند، و هر که این تصویر‌ها را فراهم کند می‌تواند افکار عمومی را بسازد."
     contributions:
       - year: 1922
         about: false
         work: {en: "Public Opinion", fa: "«افکار عمومی» (Public Opinion)"}
         text:
           en: "The first chapter is called \"The World Outside and the Pictures in Our Heads\". Between a person and the real world, he wrote, stands a \"pseudo-environment\", and people respond to that. We see through stereotypes: \"we define first and then see\". He wrote of \"the manufacture of consent\": an old art that, joined to psychology and modern means of communication, had made persuasion \"a regular organ of popular government\". He described this; the book is an analysis, not a manual."
-          fa: "نام فصل نخست این است: «جهانِ بیرون و تصویرهای درون سرِ ما». او نوشت که میان انسان و جهانِ واقعی یک «شبه‌محیط» جای دارد و مردم به همان پاسخ می‌دهند. ما از پشتِ کلیشه‌ها می‌بینیم: «نخست تعریف می‌کنیم و سپس می‌بینیم». از «ساختنِ رضایت» نوشت: هنری کهن که در پیوند با روان‌شناسی و ابزارهای نوینِ ارتباط، اقناع را «اندامی همیشگی از حکومت مردمی» کرده بود. او این را وصف کرد؛ کتاب تحلیل است، نه دستورِ کار."
+          fa: "نام فصل نخست این است: «جهانِ بیرون و تصویر‌های درون سرِ ما». او نوشت که میان انسان و جهانِ واقعی یک «شبه‌محیط» جای دارد و مردم به همان پاسخ می‌دهند. ما از پشتِ کلیشه‌ها می‌بینیم: «نخست تعریف می‌کنیم و سپس می‌بینیم». از «ساختنِ رضایت» نوشت: هنری کهن که در پیوند با روان‌شناسی و ابزار‌های نوینِ ارتباط، اقناع را «اندامی همیشگی از حکومت مردمی» کرده بود. او این را وصف کرد؛ کتاب تحلیل است، نه دستورِ کار."
         wiki: [propaganda, communication-studies, democracy, media-literacy]
         step: null
         src: [pg-lippmann-po, yale-lippmann]
@@ -1596,7 +1596,7 @@ people:
         work: {en: "Propaganda", fa: "«پروپاگاندا» (Propaganda)"}
         text:
           en: "The book opens: \"The conscious and intelligent manipulation of the organized habits and opinions of the masses is an important element in democratic society.\" Those who do it, he wrote, are \"an invisible government which is the true ruling power of our country\". He presented this as normal and useful, and gave the specialist a new name: \"public relations counsel\". These are his claims about his own trade, not findings."
-          fa: "کتاب چنین آغاز می‌شود: «دست‌کاریِ آگاهانه و هوشمندانهٔ عادت‌ها و عقیده‌های سازمان‌یافتهٔ توده‌ها عنصری مهم در جامعهٔ دموکراتیک است.» به نوشتهٔ او، کسانی که چنین می‌کنند «دولتی نادیدنی‌اند که قدرتِ راستینِ فرمانروا در کشور ماست». او این را عادی و سودمند نشان داد و به این کارشناس نامی تازه داد: «مشاور روابط عمومی». این‌ها ادعاهای او دربارهٔ پیشهٔ خودش است، نه یافتهٔ پژوهشی."
+          fa: "کتاب چنین آغاز می‌شود: «دست‌کاریِ آگاهانه و هوشمندانهٔ عادت‌ها و عقیده‌های سازمان‌یافتهٔ توده‌ها عنصری مهم در جامعهٔ دموکراتیک است.» به نوشتهٔ او، کسانی که چنین می‌کنند «دولتی نادیدنی‌اند که قدرتِ راستینِ فرمانروا در کشور ماست». او این را عادی و سودمند نشان داد و به این کارشناس نامی تازه داد: «مشاور روابط عمومی». این‌ها ادعا‌های او دربارهٔ پیشهٔ خودش است، نه یافتهٔ پژوهشی."
         wiki: [propaganda, edward-bernays, manipulation, democracy]
         step: null
         src: [pg-bernays-propaganda]
@@ -1605,7 +1605,7 @@ people:
         work: {en: "The \"torches of freedom\" parade, for a tobacco company", fa: "راه‌پیمایی «مشعل‌های آزادی» برای یک شرکت دخانیات"}
         text:
           en: "The source sets the story in 1929 and dates the parade only as an Easter Sunday. Hired by the American Tobacco Company, he arranged for young women to smoke in public in New York's Easter parade. The cigarettes were presented as \"torches of freedom\", a phrase that came from a psychoanalyst: a product tied to women's emancipation to sell more of it. He is often portrayed as a sinister manipulator who applied the ideas of his uncle Sigmund Freud (in a documentary by Adam Curtis and a critique by Stuart Ewen). The historian read here argues that he was a publicist and tactician more than a theorist, \"less Freud's protégé than he was his admiring nephew and literary agent\"."
-          fa: "منبع این ماجرا را در سال ۱۹۲۹ می‌گذارد و تاریخ راه‌پیمایی را تنها «یک یکشنبهٔ عید پاک» می‌گوید. او که شرکت دخانیات آمریکا (American Tobacco) به کارش گرفته بود، ترتیبی داد تا زنانِ جوان در راه‌پیماییِ عید پاکِ نیویورک در برابر چشم مردم سیگار بکشند. سیگارها «مشعل‌های آزادی» نامیده شدند، عبارتی که از یک روان‌کاو آمد: پیوند زدنِ یک کالا به آزادیِ زنان برای فروشِ بیشتر. او را اغلب دست‌کاری‌کننده‌ای شوم نشان می‌دهند که اندیشه‌های خویشاوندش زیگموند فروید را به کار بست (در مستندی از آدام کرتیس و نقدی از استوارت یوئن). تاریخ‌نگارِ خوانده‌شده در اینجا می‌گوید او بیشتر تبلیغات‌چی و اهلِ تاکتیک بود تا نظریه‌پرداز، و «کمتر دست‌پروردهٔ فروید و بیشتر خویشاوندِ ستایشگر و کارگزارِ ادبیِ او»."
+          fa: "منبع این ماجرا را در سال ۱۹۲۹ می‌گذارد و تاریخ راه‌پیمایی را تنها «یک یکشنبهٔ عید پاک» می‌گوید. او که شرکت دخانیات آمریکا (American Tobacco) به کارش گرفته بود، ترتیبی داد تا زنانِ جوان در راه‌پیماییِ عید پاکِ نیویورک در برابر چشم مردم سیگار بکشند. سیگار‌ها «مشعل‌های آزادی» نامیده شدند، عبارتی که از یک روان‌کاو آمد: پیوند زدنِ یک کالا به آزادیِ زنان برای فروشِ بیشتر. او را اغلب دست‌کاری‌کننده‌ای شوم نشان می‌دهند که اندیشه‌های خویشاوندش زیگموند فروید را به کار بست (در مستندی از آدام کرتیس و نقدی از استوارت یوئن). تاریخ‌نگارِ خوانده‌شده در اینجا می‌گوید او بیشتر تبلیغات‌چی و اهلِ تاکتیک بود تا نظریه‌پرداز، و «کمتر دست‌پروردهٔ فروید و بیشتر خویشاوندِ ستایشگر و کارگزارِ ادبیِ او»."
         wiki: [persuasion, manipulation, edward-bernays]
         step: null
         src: [aha-bernays]
@@ -1614,7 +1614,7 @@ people:
     not_known:
       - {en: "The day and place of his death, and the day of his birth: the pages read give only the years 1891 and 1995 (a library heading) and Vienna as his birthplace.", fa: "روز و جای درگذشت او و روز تولدش: صفحه‌های خوانده‌شده تنها سال‌های ۱۸۹۱ و ۱۹۹۵ (در سرعنوانِ یک کتابخانه) و وین را به‌عنوان زادگاه می‌دهند."}
       - {en: "Through which parent he was Freud's nephew: the source says only \"nephew\".", fa: "اینکه از سوی پدر با فروید خویشاوند بود یا مادر: منبع تنها واژهٔ nephew را می‌آورد که در فارسی برابرِ یگانه‌ای ندارد؛ پس پیش‌نویس فارسی «خویشاوند» می‌گوید."}
-      - {en: "Whether his campaigns worked as he claimed: no measurement of their effect was read. Much of what is told about him comes from his own accounts.", fa: "اینکه آیا کارزارهایش چنان‌که ادعا می‌کرد اثر داشت: هیچ سنجشی از اثر آن‌ها خوانده نشد. بسیاری از آنچه دربارهٔ او گفته می‌شود از روایت‌های خودِ اوست."}
+      - {en: "Whether his campaigns worked as he claimed: no measurement of their effect was read. Much of what is told about him comes from his own accounts.", fa: "اینکه آیا کارزار‌هایش چنان‌که ادعا می‌کرد اثر داشت: هیچ سنجشی از اثر آن‌ها خوانده نشد. بسیاری از آنچه دربارهٔ او گفته می‌شود از روایت‌های خودِ اوست."}
       - {en: "His work for the United Fruit Company: the source read names the company as a client and gives no detail, so none is given here. The Library of Congress, which holds his papers, refused the automated fetch.", fa: "کار او برای شرکت یونایتد فروت: منبعِ خوانده‌شده این شرکت را در شمار مشتریانش نام می‌برد و جزئیاتی نمی‌دهد؛ پس اینجا هم جزئیاتی نیامده است. کتابخانهٔ کنگره، که اسناد او را نگه می‌دارد، به واکشیِ خودکار پاسخ نداد."}
     living: false
     portrait: null
@@ -1647,7 +1647,7 @@ people:
         work: {en: "The Indian Journal of Physics", fa: "مجلهٔ فیزیکِ هند (Indian Journal of Physics)"}
         text:
           en: "He founded this journal in 1926 and edited it; two years later he published his main discovery in it. He also sponsored the founding of the Indian Academy of Sciences and started its Proceedings, where much of his later work appeared."
-          fa: "این مجله را در ۱۹۲۶ بنیاد نهاد و سردبیرش بود؛ دو سال بعد کشفِ اصلی‌اش را در همان چاپ کرد. از بنیاد‌گذاریِ فرهنگستانِ علومِ هند نیز پشتیبانی کرد و نشریهٔ آن را به راه انداخت، که بسیاری از کارهای بعدی‌اش در آن چاپ شد."
+          fa: "این مجله را در ۱۹۲۶ بنیاد نهاد و سردبیرش بود؛ دو سال بعد کشفِ اصلی‌اش را در همان چاپ کرد. از بنیاد‌گذاریِ فرهنگستانِ علومِ هند نیز پشتیبانی کرد و نشریهٔ آن را به راه انداخت، که بسیاری از کار‌های بعدی‌اش در آن چاپ شد."
         wiki: [physics, science-communication]
         step: null
         src: [nobel-raman-bio]
@@ -1665,7 +1665,7 @@ people:
         work: {en: "The Raman Research Institute, Bangalore", fa: "مؤسسهٔ پژوهشیِ رامان، بنگلور"}
         text:
           en: "A professor at the Indian Institute of Science from 1933 to 1948, he then became the director of a research institute that, in the words of his Nobel biography, was \"established and endowed by himself\". There he studied crystals, diamond and the colours of minerals and pearls."
-          fa: "از ۱۹۳۳ تا ۱۹۴۸ استادِ مؤسسهٔ علومِ هند بود و سپس مدیرِ مؤسسه‌ای پژوهشی شد که به گفتهٔ زندگی‌نامهٔ نوبلِ او «خود بنیاد نهاده و هزینه‌اش را خود فراهم کرده بود». در آنجا بلورها، الماس و رنگ‌های کانی‌ها و مروارید را بررسی کرد."
+          fa: "از ۱۹۳۳ تا ۱۹۴۸ استادِ مؤسسهٔ علومِ هند بود و سپس مدیرِ مؤسسه‌ای پژوهشی شد که به گفتهٔ زندگی‌نامهٔ نوبلِ او «خود بنیاد نهاده و هزینه‌اش را خود فراهم کرده بود». در آنجا بلور‌ها، الماس و رنگ‌های کانی‌ها و مروارید را بررسی کرد."
         wiki: [physics]
         step: null
         src: [nobel-raman-bio]
@@ -1777,7 +1777,7 @@ people:
         work: {en: "Dismissed for speaking for democracy; an institute outside the university", fa: "برکناری به سببِ دفاع از دموکراسی؛ مؤسسه‌ای بیرون از دانشگاه"}
         text:
           en: "In 1943, his Nobel biography says, the government then in power took his post from him \"as a result of his voicing his opinion that there should be effective democracy in the country\". He had invitations from abroad but stayed, and went on working in a new institute that he organised with money from the Sauberan Foundation and other bodies. A later government gave him back his university post in 1955."
-          fa: "زندگی‌نامهٔ نوبلِ او می‌گوید در ۱۹۴۳ دولتِ وقت مقامش را از او گرفت، «در پیِ آنکه نظرش را گفته بود که باید در کشور دموکراسیِ واقعی برقرار باشد». از خارج دعوت‌نامه داشت، ولی ماند و در مؤسسه‌ای تازه که با پولِ بنیادِ سوبران و نهادهای دیگر سازمان داد به کار ادامه داد. دولتی دیگر در ۱۹۵۵ او را به مقامِ دانشگاهی‌اش بازگرداند."
+          fa: "زندگی‌نامهٔ نوبلِ او می‌گوید در ۱۹۴۳ دولتِ وقت مقامش را از او گرفت، «در پیِ آنکه نظرش را گفته بود که باید در کشور دموکراسیِ واقعی برقرار باشد». از خارج دعوت‌نامه داشت، ولی ماند و در مؤسسه‌ای تازه که با پولِ بنیادِ سوبران و نهاد‌های دیگر سازمان داد به کار ادامه داد. دولتی دیگر در ۱۹۵۵ او را به مقامِ دانشگاهی‌اش بازگرداند."
         wiki: [democracy, authoritarianism]
         step: null
         src: [nobel-houssay-bio]
@@ -1824,7 +1824,7 @@ people:
         work: {en: "Eichmann in Jerusalem: A Report on the Banality of Evil", fa: "«آیشمن در اورشلیم: گزارشی دربارهٔ ابتذال شر»"}
         text:
           en: "She reported on the trial of a Nazi official who organised deportations, and saw in him a \"clown\" and not a \"monster\". The Stanford Encyclopedia calls it her most controversial book: many critics said she had mistaken a fanatical antisemite for a mere bureaucrat. The same entry notes that she never wrote that he only followed orders, held him fully responsible and supported the death sentence."
-          fa: "او از دادگاهِ یک مأمورِ نازی که تبعیدها را سازمان می‌داد گزارش نوشت و در او «دلقک» دید، نه «هیولا». دانشنامهٔ استنفورد این کتاب را جنجالی‌ترین اثر او می‌نامد: منتقدانِ بسیاری گفتند او یک یهودستیزِ متعصب را با کارمندی ساده اشتباه گرفته است. همان مدخل یادآوری می‌کند که آرنت هرگز ننوشت او فقط دستور اجرا می‌کرد؛ او را کاملاً مسئول دانست و از حکم اعدام پشتیبانی کرد."
+          fa: "او از دادگاهِ یک مأمورِ نازی که تبعید‌ها را سازمان می‌داد گزارش نوشت و در او «دلقک» دید، نه «هیولا». دانشنامهٔ استنفورد این کتاب را جنجالی‌ترین اثر او می‌نامد: منتقدانِ بسیاری گفتند او یک یهودستیزِ متعصب را با کارمندی ساده اشتباه گرفته است. همان مدخل یادآوری می‌کند که آرنت هرگز ننوشت او فقط دستور اجرا می‌کرد؛ او را کاملاً مسئول دانست و از حکم اعدام پشتیبانی کرد."
         wiki: [ethics, authoritarianism]
         step: null
         src: [sep-arendt]
@@ -1834,7 +1834,7 @@ people:
         work: {en: "The essay \"Truth and Politics\"", fa: "جستار «حقیقت و سیاست»"}
         text:
           en: "She argued that a sound opinion is formed by thinking from the standpoint of others, and that this can only be learned and tested in public, where people exchange views. Opinion and truth are different things for her: a fact \"precludes debate\", while debate is the essence of political life. She cites Kant: whoever takes away the freedom to communicate thoughts in public also takes away the freedom to think."
-          fa: "او استدلال کرد که عقیدهٔ سنجیده از اندیشیدن از جایگاهِ دیگران ساخته می‌شود، و این تنها در میدان عمومی، جایی که مردم نظرهایشان را با هم در میان می‌گذارند، آموخته و آزموده می‌شود. نزد او عقیده و حقیقت دو چیزند: واقعیت «راهِ بحث را می‌بندد»، حال آنکه بحث جوهرِ زندگیِ سیاسی است. از کانت نقل می‌کند: هر که آزادیِ بیانِ اندیشه در برابر همگان را بگیرد، آزادیِ اندیشیدن را هم گرفته است."
+          fa: "او استدلال کرد که عقیدهٔ سنجیده از اندیشیدن از جایگاهِ دیگران ساخته می‌شود، و این تنها در میدان عمومی، جایی که مردم نظر‌هایشان را با هم در میان می‌گذارند، آموخته و آزموده می‌شود. نزد او عقیده و حقیقت دو چیزند: واقعیت «راهِ بحث را می‌بندد»، حال آنکه بحث جوهرِ زندگیِ سیاسی است. از کانت نقل می‌کند: هر که آزادیِ بیانِ اندیشه در برابر همگان را بگیرد، آزادیِ اندیشیدن را هم گرفته است."
         wiki: [democracy, deliberative-democracy, epistemology]
         step: null
         src: [sep-arendt]
@@ -1862,7 +1862,7 @@ people:
     contributions:
       - year: 1952
         about: false
-        work: {en: "X-ray diffraction images of DNA, among them \"Photograph 51\"", fa: "تصویرهای پراش پرتو ایکس از دی‌ان‌ای، از جمله «عکس ۵۱»"}
+        work: {en: "X-ray diffraction images of DNA, among them \"Photograph 51\"", fa: "تصویر‌های پراش پرتو ایکس از دی‌ان‌ای، از جمله «عکس ۵۱»"}
         text:
           en: "By controlling how much water the samples held, she showed that DNA exists in two forms, A and B. In May 1952 she and her research student Raymond Gosling took the image of the B form now called Photograph 51. King's College London says her colleague Maurice Wilkins showed it to James Watson without her agreement or knowledge, and that it gave Watson and Francis Crick vital information for their model of 1953. A paper by Franklin and Gosling appeared in Nature beside theirs."
           fa: "او با مهارِ مقدارِ آبِ نمونه‌ها نشان داد که دی‌ان‌ای دو شکل دارد: A و B. در مه ۱۹۵۲ او و دانشجوی پژوهشی‌اش ریموند گاسلینگ تصویری از شکل B گرفتند که امروز «عکس ۵۱» نام دارد. کینگز کالج لندن می‌گوید همکارش موریس ویلکینز آن را بی رضایت و بی آگاهیِ او به جیمز واتسون نشان داد، و این تصویر برای مدلِ سال ۱۹۵۳ به واتسون و فرانسیس کریک آگاهیِ حیاتی داد. مقاله‌ای از فرانکلین و گاسلینگ در مجلهٔ نیچر کنارِ مقالهٔ آنان چاپ شد."
@@ -1880,7 +1880,7 @@ people:
         src: [kcl-franklin]
     sources: [kcl-franklin, kcl-franklin-dna, nobel-dna-1962]
     not_known:
-      - {en: "The credit. The 1962 Nobel Prize went to Watson, Crick and Wilkins. The Nobel Foundation's own summary says that Wilkins and Franklin provided the key X-ray patterns the model was built on. King's says she could not be given the prize because she had died in 1958. How much she herself had understood of the structure was not in the pages read.", fa: "سهمِ او در اعتبارِ این کشف. جایزهٔ نوبل ۱۹۶۲ به واتسون، کریک و ویلکینز رسید. خلاصهٔ خودِ بنیاد نوبل می‌گوید ویلکینز و فرانکلین الگوهای کلیدیِ پرتو ایکس را فراهم کردند که مدل بر آن‌ها ساخته شد. کینگز می‌گوید جایزه نمی‌توانست به او داده شود چون در ۱۹۵۸ درگذشته بود. اینکه خودش چه اندازه از ساختار را دریافته بود در صفحه‌های خوانده‌شده نبود."}
+      - {en: "The credit. The 1962 Nobel Prize went to Watson, Crick and Wilkins. The Nobel Foundation's own summary says that Wilkins and Franklin provided the key X-ray patterns the model was built on. King's says she could not be given the prize because she had died in 1958. How much she herself had understood of the structure was not in the pages read.", fa: "سهمِ او در اعتبارِ این کشف. جایزهٔ نوبل ۱۹۶۲ به واتسون، کریک و ویلکینز رسید. خلاصهٔ خودِ بنیاد نوبل می‌گوید ویلکینز و فرانکلین الگو‌های کلیدیِ پرتو ایکس را فراهم کردند که مدل بر آن‌ها ساخته شد. کینگز می‌گوید جایزه نمی‌توانست به او داده شود چون در ۱۹۵۸ درگذشته بود. اینکه خودش چه اندازه از ساختار را دریافته بود در صفحه‌های خوانده‌شده نبود."}
       - {en: "Where and on what day she was born and died. When she came to King's: one King's page says she joined in 1950, another that she was a research fellow from 1951 to 1953. Both pages are by the college where she worked; the US National Library of Medicine's profile and Nature could not be fetched.", fa: "جا و روز تولد و درگذشت او. زمانِ آمدنش به کینگز: یک صفحهٔ کینگز می‌گوید در ۱۹۵۰ پیوست و صفحهٔ دیگر می‌گوید از ۱۹۵۱ تا ۱۹۵۳ پژوهشگر آنجا بود. هر دو صفحه از همان دانشگاهی است که او در آن کار می‌کرد؛ نمایهٔ کتابخانهٔ ملی پزشکی آمریکا و مجلهٔ نیچر واکشی نشدند."}
     living: false
     portrait: null
@@ -1932,7 +1932,7 @@ people:
         work: {en: "Cultural circles: teaching adults to read", fa: "حلقه‌های فرهنگی: خواندن‌آموزی به بزرگسالان"}
         text:
           en: "In Brazil then, only people who could read could vote for president. Freire called his classes \"cultural circles\", the teachers \"coordinators\" and the learners \"participants\". In place of lectures and school primers there was dialogue, starting from words of the learners' own lives, such as tijolo (brick), broken into syllables to build new words. From June 1963 to March 1964 he and his team trained people to lead such circles; the plan was more than 20,000 circles and five million adult learners in two years."
-          fa: "در برزیلِ آن روز فقط کسانی که خواندن می‌دانستند می‌توانستند به رئیس‌جمهور رأی بدهند. فریره کلاس‌هایش را «حلقهٔ فرهنگی» نامید، آموزگاران را «هماهنگ‌کننده» و نوآموزان را «شرکت‌کننده». به جای سخنرانی و کتابِ الفبای مدرسه گفت‌وگو بود، با آغاز از واژه‌های زندگیِ خودِ نوآموزان، مانندِ tijolo (آجر) که به هجاها شکسته می‌شد تا واژه‌های تازه ساخته شود. از ژوئن ۱۹۶۳ تا مارس ۱۹۶۴ او و گروهش کسانی را برای گرداندنِ این حلقه‌ها آموزش دادند؛ برنامه بیش از ۲۰٬۰۰۰ حلقه و پنج میلیون نوآموزِ بزرگسال در دو سال بود."
+          fa: "در برزیلِ آن روز فقط کسانی که خواندن می‌دانستند می‌توانستند به رئیس‌جمهور رأی بدهند. فریره کلاس‌هایش را «حلقهٔ فرهنگی» نامید، آموزگاران را «هماهنگ‌کننده» و نوآموزان را «شرکت‌کننده». به جای سخنرانی و کتابِ الفبای مدرسه گفت‌وگو بود، با آغاز از واژه‌های زندگیِ خودِ نوآموزان، مانندِ tijolo (آجر) که به هجا‌ها شکسته می‌شد تا واژه‌های تازه ساخته شود. از ژوئن ۱۹۶۳ تا مارس ۱۹۶۴ او و گروهش کسانی را برای گرداندنِ این حلقه‌ها آموزش دادند؛ برنامه بیش از ۲۰٬۰۰۰ حلقه و پنج میلیون نوآموزِ بزرگسال در دو سال بود."
         wiki: [education, democracy, civic-education]
         step: null
         src: [iep-freire]
@@ -1941,7 +1941,7 @@ people:
         work: {en: "Jail and sixteen years of exile", fa: "زندان و شانزده سال تبعید"}
         text:
           en: "After the military coup of 1 April 1964 he lost his post and his teaching materials were seized. The new government judged the literacy project subversive and stopped its money. He was questioned, accused of being a communist and held for 75 days in jail, where he began his first book, Education as the Practice of Freedom (published 1967). He lived outside Brazil until 1980 and went on with literacy work among farmers in Chile."
-          fa: "پس از کودتای نظامیِ ۱ آوریل ۱۹۶۴ مقامش را از دست داد و ابزارهای آموزشی‌اش را ضبط کردند. حکومتِ تازه طرحِ سوادآموزی را براندازانه دانست و پولش را قطع کرد. او را بازجویی کردند، به کمونیست‌بودن متهم کردند و ۷۵ روز در زندان نگه داشتند؛ همان‌جا نوشتنِ نخستین کتابش، «آموزش به‌مثابهٔ تمرینِ آزادی» (چاپ ۱۹۶۷)، را آغاز کرد. تا ۱۹۸۰ بیرون از برزیل زیست و کارِ سوادآموزی را میانِ کشاورزانِ شیلی ادامه داد."
+          fa: "پس از کودتای نظامیِ ۱ آوریل ۱۹۶۴ مقامش را از دست داد و ابزار‌های آموزشی‌اش را ضبط کردند. حکومتِ تازه طرحِ سوادآموزی را براندازانه دانست و پولش را قطع کرد. او را بازجویی کردند، به کمونیست‌بودن متهم کردند و ۷۵ روز در زندان نگه داشتند؛ همان‌جا نوشتنِ نخستین کتابش، «آموزش به‌مثابهٔ تمرینِ آزادی» (چاپ ۱۹۶۷)، را آغاز کرد. تا ۱۹۸۰ بیرون از برزیل زیست و کارِ سوادآموزی را میانِ کشاورزانِ شیلی ادامه داد."
         wiki: [authoritarianism, education]
         step: null
         src: [iep-freire]
@@ -1987,7 +1987,7 @@ people:
         work: {en: "A collection of 640 recipes against malaria", fa: "مجموعه‌ای از ۶۴۰ نسخه برای مالاریا"}
         text:
           en: "Malaria parasites had become resistant to the usual drugs, and a national office in China, called 523, coordinated the search for new ones. By her own account she was appointed to lead a group to look among traditional Chinese medicines. In three months she gathered over two thousand recipes, some of them from practitioners of Chinese medicine, summed up 640 of them in a booklet, and in April 1969 had copies sent to the other research groups."
-          fa: "انگل‌های مالاریا به داروهای رایج مقاوم شده بودند و در چین دفتری ملی به نام ۵۲۳ جست‌وجوی داروهای تازه را هماهنگ می‌کرد. به روایتِ خودش، او را به سرپرستیِ گروهی گماشتند تا در میانِ داروهای سنتیِ چینی بگردد. در سه ماه بیش از دو هزار نسخه گرد آورد، برخی از درمانگرانِ طبِ چینی، ۶۴۰ تا را در دفترچه‌ای خلاصه کرد و در آوریل ۱۹۶۹ نسخه‌هایی از آن را برای گروه‌های پژوهشیِ دیگر فرستاد."
+          fa: "انگل‌های مالاریا به دارو‌های رایج مقاوم شده بودند و در چین دفتری ملی به نام ۵۲۳ جست‌وجوی دارو‌های تازه را هماهنگ می‌کرد. به روایتِ خودش، او را به سرپرستیِ گروهی گماشتند تا در میانِ دارو‌های سنتیِ چینی بگردد. در سه ماه بیش از دو هزار نسخه گرد آورد، برخی از درمانگرانِ طبِ چینی، ۶۴۰ تا را در دفترچه‌ای خلاصه کرد و در آوریل ۱۹۶۹ نسخه‌هایی از آن را برای گروه‌های پژوهشیِ دیگر فرستاد."
         wiki: [medicine, public-health]
         step: null
         src: [nobel-tu-bio]
@@ -2014,7 +2014,7 @@ people:
         work: {en: "The Nobel Prize in Physiology or Medicine, shared", fa: "جایزهٔ نوبل فیزیولوژی یا پزشکی، مشترک"}
         text:
           en: "She received half of the 2015 prize, \"for her discoveries concerning a novel therapy against Malaria\". The Nobel Assembly's press release says she was the first to show that the substance was highly effective against the parasite in infected animals and in humans, and that artemisinin, used together with other drugs, is estimated to lower deaths from malaria by more than 20 per cent overall and by more than 30 per cent in children."
-          fa: "نیمی از جایزهٔ ۲۰۱۵ به او رسید، «برای کشف‌هایش دربارهٔ درمانی نو برای مالاریا». بیانیهٔ مجمعِ نوبل می‌گوید او نخستین کسی بود که نشان داد این ماده در جانورانِ آلوده و در انسان بر انگل بسیار کارگر است، و برآورد می‌شود که آرتمیزینین، در کنارِ داروهای دیگر، مرگ از مالاریا را در کل بیش از ۲۰ درصد و در کودکان بیش از ۳۰ درصد کم می‌کند."
+          fa: "نیمی از جایزهٔ ۲۰۱۵ به او رسید، «برای کشف‌هایش دربارهٔ درمانی نو برای مالاریا». بیانیهٔ مجمعِ نوبل می‌گوید او نخستین کسی بود که نشان داد این ماده در جانورانِ آلوده و در انسان بر انگل بسیار کارگر است، و برآورد می‌شود که آرتمیزینین، در کنارِ دارو‌های دیگر، مرگ از مالاریا را در کل بیش از ۲۰ درصد و در کودکان بیش از ۳۰ درصد کم می‌کند."
         wiki: [medicine, public-health]
         step: null
         src: [nobel-tu-facts, nobel-tu-press]
@@ -2052,7 +2052,7 @@ people:
         work: {en: "The Green Belt Movement", fa: "جنبشِ کمربندِ سبز"}
         text:
           en: "She brought the idea of planting trees with the people to the National Council of Women of Kenya in 1976, and it grew into a grassroots movement, started in 1977, in which groups of women plant trees on farms and around schools and churches. The London School of Economics page says she linked the loss of forest to drying water, less food, and women walking further for firewood, and that the movement has trained 30,000 women in skills such as forestry and beekeeping and holds seminars on the environment. The count of trees differs with the date of the page: more than 20 million in her Nobel biography, 30 million in the 2004 prize announcement, over 51 million on the later LSE page."
-          fa: "در ۱۹۷۶ فکرِ درخت‌کاری همراهِ مردم را به شورای ملیِ زنانِ کنیا برد، و این فکر به جنبشی مردمی بدل شد که در ۱۹۷۷ آغاز شد و در آن گروه‌های زنان در کشتزارها و پیرامونِ مدرسه‌ها و کلیساها درخت می‌کارند. صفحهٔ مدرسهٔ اقتصادِ لندن می‌گوید او ازدست‌رفتنِ جنگل را به خشکیدنِ آب، کم‌شدنِ خوراک و راهِ درازترِ زنان برای هیزم پیوند داد، و اینکه جنبش به ۳۰٬۰۰۰ زن مهارت‌هایی مانندِ جنگل‌داری و زنبورداری آموخته و دربارهٔ محیط زیست کارگاه برگزار می‌کند. شمارِ درختان با تاریخِ هر صفحه فرق می‌کند: بیش از ۲۰ میلیون در زندگی‌نامهٔ نوبلِ او، ۳۰ میلیون در اعلامِ جایزهٔ ۲۰۰۴، و بیش از ۵۱ میلیون در صفحهٔ تازه‌ترِ مدرسهٔ اقتصادِ لندن."
+          fa: "در ۱۹۷۶ فکرِ درخت‌کاری همراهِ مردم را به شورای ملیِ زنانِ کنیا برد، و این فکر به جنبشی مردمی بدل شد که در ۱۹۷۷ آغاز شد و در آن گروه‌های زنان در کشتزار‌ها و پیرامونِ مدرسه‌ها و کلیسا‌ها درخت می‌کارند. صفحهٔ مدرسهٔ اقتصادِ لندن می‌گوید او ازدست‌رفتنِ جنگل را به خشکیدنِ آب، کم‌شدنِ خوراک و راهِ درازترِ زنان برای هیزم پیوند داد، و اینکه جنبش به ۳۰٬۰۰۰ زن مهارت‌هایی مانندِ جنگل‌داری و زنبورداری آموخته و دربارهٔ محیط زیست کارگاه برگزار می‌کند. شمارِ درختان با تاریخِ هر صفحه فرق می‌کند: بیش از ۲۰ میلیون در زندگی‌نامهٔ نوبلِ او، ۳۰ میلیون در اعلامِ جایزهٔ ۲۰۰۴، و بیش از ۵۱ میلیون در صفحهٔ تازه‌ترِ مدرسهٔ اقتصادِ لندن."
         wiki: [ecology, participation, social-movements, feminism]
         step: null
         src: [nobel-maathai-bio, nobel-maathai-facts, nobel-maathai-press, lse-maathai]
@@ -2126,7 +2126,7 @@ people:
         work: {en: "The Workshop in Political Theory and Policy Analysis, Indiana University", fa: "«کارگاه نظریهٔ سیاسی و تحلیل سیاست» در دانشگاه ایندیانا"}
         text:
           en: "She and Vincent Ostrom set up this research centre in the early 1970s so that scholars of economics, political science and other fields would work together. For a later forest programme in many countries, she writes, they did not fly in to collect data: researchers who lived in each country did the studies, and a core staff in each centre was trained in the methods of collecting data."
-          fa: "او و وینسنت اوستروم این مرکز پژوهشی را در آغاز دههٔ ۱۹۷۰ ساختند تا پژوهشگرانِ اقتصاد، علوم سیاسی و رشته‌های دیگر با هم کار کنند. او می‌نویسد که برای برنامه‌ای بعدی دربارهٔ جنگل‌ها در کشورهای بسیار، خودشان برای گردآوریِ داده پرواز نکردند: پژوهشگرانی که در هر کشور می‌زیستند مطالعه‌ها را انجام دادند و در هر مرکز گروهی اصلی شیوه‌های گردآوریِ داده را آموزش دید."
+          fa: "او و وینسنت اوستروم این مرکز پژوهشی را در آغاز دههٔ ۱۹۷۰ ساختند تا پژوهشگرانِ اقتصاد، علوم سیاسی و رشته‌های دیگر با هم کار کنند. او می‌نویسد که برای برنامه‌ای بعدی دربارهٔ جنگل‌ها در کشور‌های بسیار، خودشان برای گردآوریِ داده پرواز نکردند: پژوهشگرانی که در هر کشور می‌زیستند مطالعه‌ها را انجام دادند و در هر مرکز گروهی اصلی شیوه‌های گردآوریِ داده را آموزش دید."
         wiki: [political-science, research-methods]
         step: null
         src: [nobel-ostrom-bio]
@@ -2200,7 +2200,7 @@ people:
         src: [kcl-horton]
       - year: 1868
         about: false
-        work: {en: "West African Countries and Peoples, and a Vindication of the African Race", fa: "«کشورها و مردمانِ غربِ آفریقا، و دفاعی از نژادِ آفریقایی»"}
+        work: {en: "West African Countries and Peoples, and a Vindication of the African Race", fa: "«کشور‌ها و مردمانِ غربِ آفریقا، و دفاعی از نژادِ آفریقایی»"}
         text:
           en: "At the time, scientists in London's new societies for the study of peoples argued over whether humans were one species or several, and official reports doubted that Africans could govern themselves. Horton answered in two books, The Political Economy of British West Africa (1865) and this one (1868). King's College says they defended Africans against the idea that they were inferior in body and mind, and calls him the first modern African political thinker to campaign openly for self-government in the West African colonies. The second King's page adds a limit: he kept his period's ranking of societies as savage, half-barbarous and civilised, and saw Christianity and schooling as a civilising force."
           fa: "در آن زمان دانشمندانِ انجمن‌های تازهٔ مردم‌شناسی در لندن بر سرِ این بحث می‌کردند که انسان‌ها یک گونه‌اند یا چند گونه، و گزارش‌های رسمی تردید داشتند که آفریقایی‌ها بتوانند خودشان را اداره کنند. هورتون در دو کتاب پاسخ داد: «اقتصادِ سیاسیِ غربِ آفریقای بریتانیا» (۱۸۶۵) و این کتاب (۱۸۶۸). کینگز کالج می‌گوید این کتاب‌ها از آفریقایی‌ها در برابرِ این فکر دفاع کردند که در تن و ذهن فروترند، و او را نخستین اندیشمندِ سیاسیِ آفریقاییِ دورانِ نو می‌نامد که آشکارا برای خودگردانیِ مستعمره‌های غربِ آفریقا کوشید. صفحهٔ دومِ کینگز یک محدودیت را هم می‌گوید: او رده‌بندیِ روزگارش را نگه داشت که جامعه‌ها را وحشی، نیمه‌بربر و متمدن می‌شمرد، و مسیحیت و آموزش را نیرویی تمدن‌ساز می‌دانست."
@@ -2234,20 +2234,20 @@ people:
       - {en: "London", fa: "لندن"}
     added:
       en: "A nurse who counted. She kept records of who died in army hospitals and of what, and drew the numbers as pictures so that ministers could not miss them: most soldiers were dying of disease, not of wounds."
-      fa: "پرستاری که می‌شمرد. ثبت کرد که در بیمارستان‌های ارتش چه کسانی و از چه می‌میرند، و عددها را به شکلِ تصویر کشید تا وزیران نتوانند نادیده‌شان بگیرند: بیشترِ سربازان از بیماری می‌مردند، نه از زخم."
+      fa: "پرستاری که می‌شمرد. ثبت کرد که در بیمارستان‌های ارتش چه کسانی و از چه می‌میرند، و عدد‌ها را به شکلِ تصویر کشید تا وزیران نتوانند نادیده‌شان بگیرند: بیشترِ سربازان از بیماری می‌مردند، نه از زخم."
     contributions:
       - year: 1854
         about: false
         work: {en: "Records and death rates in the hospitals at Scutari", fa: "ثبتِ داده و نرخِ مرگ در بیمارستان‌های اسکوتاری"}
         text:
           en: "She arrived at Scutari on 4 November 1854 with 38 nurses, during the Crimean War. MacTutor says she collected data, set up a system of record keeping and worked out the death rate in the hospital, and that her figures showed better sanitation would mean fewer deaths. It gives the death rate as falling from 60% to 42.7% by February 1855 and to 2.2% by the spring, after a supply of fresh water and other changes."
-          fa: "در ۴ نوامبر ۱۸۵۴، در جنگِ کریمه، با ۳۸ پرستار به اسکوتاری رسید. مک‌توتور می‌گوید او داده گرد آورد، نظامی برای ثبتِ پرونده‌ها ساخت و نرخِ مرگ در بیمارستان را حساب کرد، و عددهایش نشان داد بهداشتِ بهتر یعنی مرگِ کمتر. به گفتهٔ این منبع، نرخِ مرگ تا فوریهٔ ۱۸۵۵ از ۶۰٪ به ۴۲٫۷٪ و تا بهار، پس از تأمینِ آبِ پاکیزه و تغییرهای دیگر، به ۲٫۲٪ رسید."
+          fa: "در ۴ نوامبر ۱۸۵۴، در جنگِ کریمه، با ۳۸ پرستار به اسکوتاری رسید. مک‌توتور می‌گوید او داده گرد آورد، نظامی برای ثبتِ پرونده‌ها ساخت و نرخِ مرگ در بیمارستان را حساب کرد، و عدد‌هایش نشان داد بهداشتِ بهتر یعنی مرگِ کمتر. به گفتهٔ این منبع، نرخِ مرگ تا فوریهٔ ۱۸۵۵ از ۶۰٪ به ۴۲٫۷٪ و تا بهار، پس از تأمینِ آبِ پاکیزه و تغییر‌های دیگر، به ۲٫۲٪ رسید."
         wiki: [statistics, public-health, evidence]
         step: null
         src: [mt-nightingale]
       - year: 1858
         about: true
-        work: {en: "The polar area diagram: numbers drawn so that people see them", fa: "نمودارِ قطبی: عددهایی که کشیده شدند تا دیده شوند"}
+        work: {en: "The polar area diagram: numbers drawn so that people see them", fa: "نمودارِ قطبی: عدد‌هایی که کشیده شدند تا دیده شوند"}
         text:
           en: "She drew the deaths of each month of the war as wedges of a circle, each wedge's area in proportion to the number: blue for diseases such as cholera and typhus, red for wounds, black for all other causes. In January 1855, 2,761 soldiers died of contagious disease and 83 of wounds. Back in London she also found that soldiers in peacetime, aged 20 to 35, died at twice the rate of civilians. Her call for an inquiry led in May 1857 to the Royal Commission on the Health of the Army. In 1858 she was elected a Fellow of the Royal Statistical Society; MacTutor says she was the first woman to be."
           fa: "مرگ‌های هر ماهِ جنگ را به شکلِ برش‌های یک دایره کشید، مساحتِ هر برش به نسبتِ عدد: آبی برای بیماری‌هایی مانندِ وبا و تیفوس، سرخ برای زخم، سیاه برای علت‌های دیگر. در ژانویهٔ ۱۸۵۵، ۲٬۷۶۱ سرباز از بیماریِ واگیر مردند و ۸۳ نفر از زخم. پس از بازگشت به لندن همچنین دریافت که سربازانِ ۲۰ تا ۳۵ ساله در زمانِ صلح دو برابرِ غیرنظامیان می‌میرند. درخواستِ او برای تحقیق در مهٔ ۱۸۵۷ به «کمیسیونِ سلطنتیِ سلامتِ ارتش» انجامید. در ۱۸۵۸ به عضویتِ انجمنِ سلطنتیِ آمار برگزیده شد؛ مک‌توتور می‌گوید او نخستین زنی بود که چنین شد."
@@ -2266,7 +2266,7 @@ people:
     sources: [mt-nightingale]
     not_known:
       - {en: "The year she first published the polar area diagram: MacTutor describes it and does not date it, so 1858 only places it beside her election as a statistician. Her work with other statisticians and on the health of the army in India is named on the page and not described.", fa: "سالی که نمودارِ قطبی را نخستین بار منتشر کرد: مک‌توتور آن را وصف می‌کند و تاریخ نمی‌دهد، پس ۱۸۵۸ فقط آن را کنارِ برگزیده‌شدنش به‌عنوانِ آمارشناس می‌گذارد. کارش با آمارشناسانِ دیگر و دربارهٔ سلامتِ ارتش در هند در صفحه نام برده شده و وصف نشده است."}
-      - {en: "This profile rests on MacTutor alone. How much of the fall in deaths at Scutari was caused by her changes, and how much by other things, is a question for historians; no historian's study was read, so the figures stand here as one source gives them.", fa: "این نمایه فقط بر مک‌توتور تکیه دارد. اینکه چه اندازه از کاهشِ مرگ در اسکوتاری حاصلِ تغییرهای او بود و چه اندازه حاصلِ چیزهای دیگر، پرسشی برای تاریخ‌نگاران است؛ پژوهشِ هیچ تاریخ‌نگاری خوانده نشد، پس عددها همان‌گونه که یک منبع داده اینجا آمده‌اند."}
+      - {en: "This profile rests on MacTutor alone. How much of the fall in deaths at Scutari was caused by her changes, and how much by other things, is a question for historians; no historian's study was read, so the figures stand here as one source gives them.", fa: "این نمایه فقط بر مک‌توتور تکیه دارد. اینکه چه اندازه از کاهشِ مرگ در اسکوتاری حاصلِ تغییر‌های او بود و چه اندازه حاصلِ چیز‌های دیگر، پرسشی برای تاریخ‌نگاران است؛ پژوهشِ هیچ تاریخ‌نگاری خوانده نشد، پس عدد‌ها همان‌گونه که یک منبع داده اینجا آمده‌اند."}
     living: false
     portrait: null
 
@@ -2289,7 +2289,7 @@ people:
         work: {en: "A third kind of reasoning: the informed guess (abduction)", fa: "گونهٔ سومِ استدلال: حدسِ سنجیده (ابداکشن)"}
         text:
           en: "Before about 1865, the Stanford Encyclopedia says, logicians sorted arguments into two kinds: deduction, where the conclusion must follow, and induction, where it probably does. About then Peirce began to hold that a third kind exists, which he called abduction or hypothesis: a conjecture that would explain something surprising. In his mature view the three are the phases of scientific method. Abduction proposes a hypothesis, deduction works out what else must be true if it holds, and induction tests those consequences by experiment. If they fail, the scientist loops back and guesses again."
-          fa: "دانشنامهٔ استنفورد می‌گوید تا حدودِ ۱۸۶۵ منطق‌دانان استدلال‌ها را دو گونه می‌دانستند: قیاس، که نتیجه در آن ناگزیر است، و استقرا، که نتیجه در آن محتمل است. در همان حدود پرس به این باور رسید که گونهٔ سومی هم هست و آن را ابداکشن یا فرضیه نامید: حدسی که چیزی شگفت‌آور را توضیح می‌دهد. در دیدگاهِ پختهٔ او این سه، مرحله‌های روشِ علمی‌اند. ابداکشن فرضیه‌ای پیش می‌نهد، قیاس نشان می‌دهد اگر فرضیه درست باشد چه چیزهای دیگری باید درست باشد، و استقرا آن پیامدها را با آزمایش می‌سنجد. اگر پیامدها درست درنیایند، دانشمند برمی‌گردد و دوباره حدس می‌زند."
+          fa: "دانشنامهٔ استنفورد می‌گوید تا حدودِ ۱۸۶۵ منطق‌دانان استدلال‌ها را دو گونه می‌دانستند: قیاس، که نتیجه در آن ناگزیر است، و استقرا، که نتیجه در آن محتمل است. در همان حدود پرس به این باور رسید که گونهٔ سومی هم هست و آن را ابداکشن یا فرضیه نامید: حدسی که چیزی شگفت‌آور را توضیح می‌دهد. در دیدگاهِ پختهٔ او این سه، مرحله‌های روشِ علمی‌اند. ابداکشن فرضیه‌ای پیش می‌نهد، قیاس نشان می‌دهد اگر فرضیه درست باشد چه چیز‌های دیگری باید درست باشد، و استقرا آن پیامد‌ها را با آزمایش می‌سنجد. اگر پیامد‌ها درست درنیایند، دانشمند برمی‌گردد و دوباره حدس می‌زند."
         wiki: [logic, hypothesis, scientific-method]
         step: null
         src: [sep-peirce]
@@ -2298,7 +2298,7 @@ people:
         work: {en: "\"The Fixation of Belief\" and \"How to Make Our Ideas Clear\"", fa: "«تثبیتِ باور» و «چگونه اندیشه‌هایمان را روشن کنیم»"}
         text:
           en: "These are the first two of six articles, Illustrations of the Logic of Science, printed in Popular Science Monthly from November 1877 to August 1878; the encyclopedia calls them probably his best-known works. The first defends the scientific method as better than other ways of settling doubt. The second says a clear idea is one whose practical consequences we can state: what we would expect to observe if it were true. The encyclopedia calls Peirce the founder of American pragmatism."
-          fa: "این دو، نخستین مقاله‌ها از شش مقالهٔ «نمونه‌هایی از منطقِ علم»‌اند که از نوامبر ۱۸۷۷ تا اوتِ ۱۸۷۸ در ماهنامهٔ «پاپیولار ساینس» چاپ شد؛ دانشنامه آن‌ها را احتمالاً شناخته‌شده‌ترین آثارِ او می‌نامد. مقالهٔ نخست از روشِ علمی دفاع می‌کند که از راه‌های دیگرِ فرونشاندنِ شک بهتر است. مقالهٔ دوم می‌گوید اندیشهٔ روشن آن است که بتوانیم پیامدهای عملی‌اش را بگوییم: اگر درست باشد، انتظار داریم چه چیزی مشاهده کنیم. دانشنامه پرس را بنیان‌گذارِ پراگماتیسمِ آمریکایی می‌نامد."
+          fa: "این دو، نخستین مقاله‌ها از شش مقالهٔ «نمونه‌هایی از منطقِ علم»‌اند که از نوامبر ۱۸۷۷ تا اوتِ ۱۸۷۸ در ماهنامهٔ «پاپیولار ساینس» چاپ شد؛ دانشنامه آن‌ها را احتمالاً شناخته‌شده‌ترین آثارِ او می‌نامد. مقالهٔ نخست از روشِ علمی دفاع می‌کند که از راه‌های دیگرِ فرونشاندنِ شک بهتر است. مقالهٔ دوم می‌گوید اندیشهٔ روشن آن است که بتوانیم پیامد‌های عملی‌اش را بگوییم: اگر درست باشد، انتظار داریم چه چیزی مشاهده کنیم. دانشنامه پرس را بنیان‌گذارِ پراگماتیسمِ آمریکایی می‌نامد."
         wiki: [philosophy-of-science, scientific-method, epistemology]
         step: null
         src: [sep-peirce]
@@ -2331,7 +2331,7 @@ people:
       - {en: "The Rockefeller Foundation, New York (from 1930)", fa: "بنیادِ راکفلر، نیویورک (از ۱۹۳۰)"}
     added:
       en: "A doctor born in South Africa who showed that yellow fever can be studied in mice, which made the research far cheaper, and who then helped make the 17D vaccine against the disease. He did this work in the United States."
-      fa: "پزشکی زادهٔ آفریقای جنوبی که نشان داد تبِ زرد را می‌توان در موش بررسی کرد، و این کار پژوهش را بسیار ارزان‌تر کرد؛ سپس در ساختنِ واکسنِ 17D برای این بیماری سهم داشت. این کارها را در آمریکا انجام داد."
+      fa: "پزشکی زادهٔ آفریقای جنوبی که نشان داد تبِ زرد را می‌توان در موش بررسی کرد، و این کار پژوهش را بسیار ارزان‌تر کرد؛ سپس در ساختنِ واکسنِ 17D برای این بیماری سهم داشت. این کار‌ها را در آمریکا انجام داد."
     contributions:
       - year: 1927
         about: true
@@ -2363,7 +2363,7 @@ people:
     sources: [nobel-theiler-bio, nobel-theiler-facts]
     not_known:
       - {en: "Who else did the work: the Nobel pages say \"he and his colleagues\" and name none of them. How the vaccine was tested on people, and what harm earlier vaccines did, is not on the pages read. The year 1927 is the year by which the result was proved, not the year of one paper.", fa: "اینکه چه کسانِ دیگری در این کار بودند: صفحه‌های نوبل می‌گویند «او و همکارانش» و نامِ هیچ‌کدام را نمی‌آورند. اینکه واکسن چگونه روی انسان آزموده شد و واکسن‌های پیشین چه آسیبی زدند در صفحه‌های خوانده‌شده نیست. ۱۹۲۷ سالی است که تا آن زمان نتیجه ثابت شده بود، نه سالِ یک مقاله."}
-      - {en: "He was born and first schooled in South Africa and did all the work described here in England and the United States; the pages read say nothing of work in Africa. Both sources are pages of the Nobel Foundation.", fa: "او در آفریقای جنوبی زاده شد و آموزشِ نخستینش را آنجا دید، و همهٔ کارهایی که اینجا آمده در انگلستان و آمریکا انجام شد؛ صفحه‌های خوانده‌شده از کاری در آفریقا چیزی نمی‌گویند. هر دو منبع صفحه‌های بنیادِ نوبل‌اند."}
+      - {en: "He was born and first schooled in South Africa and did all the work described here in England and the United States; the pages read say nothing of work in Africa. Both sources are pages of the Nobel Foundation.", fa: "او در آفریقای جنوبی زاده شد و آموزشِ نخستینش را آنجا دید، و همهٔ کار‌هایی که اینجا آمده در انگلستان و آمریکا انجام شد؛ صفحه‌های خوانده‌شده از کاری در آفریقا چیزی نمی‌گویند. هر دو منبع صفحه‌های بنیادِ نوبل‌اند."}
     living: false
     portrait: null
 
@@ -2379,7 +2379,7 @@ people:
       - {en: "The United Nations system from 1976, including UNICEF's centre in Florence, Italy", fa: "نظامِ سازمانِ ملل از ۱۹۷۶، از جمله مرکزِ یونیسف در فلورانس، ایتالیا"}
     added:
       en: "An Ethiopian scientist who noticed that a berry women had long used as soap kills the snails that carry bilharzia, and spent years testing it as a cheap defence that villages could grow themselves. He also said plainly why the world's medical bodies were slow to take it up."
-      fa: "دانشمندی اتیوپیایی که دریافت دانه‌ای که زنان از دیرباز به جای صابون به کار می‌بردند حلزون‌های ناقلِ بیلارزیا را می‌کشد، و سال‌ها آن را آزمود تا دفاعی ارزان باشد که روستاها خودشان بتوانند بکارند. او همچنین بی‌پرده گفت چرا نهادهای پزشکیِ جهان در پذیرفتنش کند بودند."
+      fa: "دانشمندی اتیوپیایی که دریافت دانه‌ای که زنان از دیرباز به جای صابون به کار می‌بردند حلزون‌های ناقلِ بیلارزیا را می‌کشد، و سال‌ها آن را آزمود تا دفاعی ارزان باشد که روستا‌ها خودشان بتوانند بکارند. او همچنین بی‌پرده گفت چرا نهاد‌های پزشکیِ جهان در پذیرفتنش کند بودند."
     contributions:
       - year: 1964
         about: false
@@ -2404,13 +2404,13 @@ people:
         work: {en: "The Right Livelihood Award, and a plain word about bias", fa: "جایزهٔ «رایت لایولی‌هود»، و سخنی بی‌پرده دربارهٔ سوگیری"}
         text:
           en: "The award's citation reads: \"For discovering and campaigning relentlessly for an affordable preventative against bilharzia.\" The page says progress in getting endod to the people who needed it was extremely slow, for reasons that show biases and failings of the international medical community. It quotes Lemma: \"We have learned the hard way that the root problems of scientific research in Africa are not only the lack of facilities and funds but also the biases of individuals and organisations in industrialised countries.\""
-          fa: "جایزه «برای کشف و پیگیریِ خستگی‌ناپذیرِ راهی ارزان برای پیشگیری از بیلارزیا» داده شد. صفحه می‌گوید رساندنِ اِندود به مردمی که به آن نیاز داشتند بسیار کند پیش رفت، به دلایلی که سوگیری‌ها و کاستی‌های جامعهٔ پزشکیِ بین‌المللی را نشان می‌دهد. از لِما نقل می‌کند: «ما به تجربهٔ تلخ آموخته‌ایم که ریشهٔ مشکلاتِ پژوهشِ علمی در آفریقا فقط کمبودِ امکانات و پول نیست، بلکه سوگیری‌های افراد و سازمان‌ها در کشورهای صنعتی نیز هست.»"
+          fa: "جایزه «برای کشف و پیگیریِ خستگی‌ناپذیرِ راهی ارزان برای پیشگیری از بیلارزیا» داده شد. صفحه می‌گوید رساندنِ اِندود به مردمی که به آن نیاز داشتند بسیار کند پیش رفت، به دلایلی که سوگیری‌ها و کاستی‌های جامعهٔ پزشکیِ بین‌المللی را نشان می‌دهد. از لِما نقل می‌کند: «ما به تجربهٔ تلخ آموخته‌ایم که ریشهٔ مشکلاتِ پژوهشِ علمی در آفریقا فقط کمبودِ امکانات و پول نیست، بلکه سوگیری‌های افراد و سازمان‌ها در کشور‌های صنعتی نیز هست.»"
         wiki: [research-ethics, public-health, science]
         step: null
         src: [rla-lemma]
     sources: [rla-lemma]
     not_known:
-      - {en: "How well endod works against the disease in practice, how safe it is, and whether health services use it today: the page read reports the promise and the trials, not their results. What exactly the international bodies objected to is not said either, so their side is missing here.", fa: "اینکه اِندود در عمل چه اندازه بر بیماری اثر دارد، چه اندازه ایمن است، و آیا امروز خدماتِ بهداشتی آن را به کار می‌برند: صفحهٔ خوانده‌شده از نوید و آزمایش‌ها می‌گوید، نه از نتیجه‌هایشان. اینکه نهادهای بین‌المللی دقیقاً چه ایرادی داشتند هم گفته نشده، پس سخنِ آن طرف اینجا نیست."}
+      - {en: "How well endod works against the disease in practice, how safe it is, and whether health services use it today: the page read reports the promise and the trials, not their results. What exactly the international bodies objected to is not said either, so their side is missing here.", fa: "اینکه اِندود در عمل چه اندازه بر بیماری اثر دارد، چه اندازه ایمن است، و آیا امروز خدماتِ بهداشتی آن را به کار می‌برند: صفحهٔ خوانده‌شده از نوید و آزمایش‌ها می‌گوید، نه از نتیجه‌هایشان. اینکه نهاد‌های بین‌المللی دقیقاً چه ایرادی داشتند هم گفته نشده، پس سخنِ آن طرف اینجا نیست."}
       - {en: "This profile rests on one page, written by the foundation that gave him its award. The words quoted from him stand on that page with his name and \"1989 Laureate\"; where he first said them is not given. No scientific paper and no Ethiopian source was read.", fa: "این نمایه بر یک صفحه تکیه دارد، نوشتهٔ بنیادی که به او جایزه داد. سخنی که از او نقل شده در همان صفحه با نامِ او و «برندهٔ ۱۹۸۹» آمده است؛ اینکه نخستین بار کجا گفته شده داده نشده. هیچ مقالهٔ علمی و هیچ منبعِ اتیوپیایی خوانده نشد."}
     living: false
     portrait: null
@@ -2428,7 +2428,7 @@ people:
       - {en: "The International Centre of Insect Physiology and Ecology (icipe), Nairobi", fa: "مرکزِ بین‌المللیِ فیزیولوژی و بوم‌شناسیِ حشرات (icipe)، نایروبی"}
     added:
       en: "A Kenyan insect scientist who argued that Africa's problems of food and disease need research done in Africa by African scientists, and who built the places for it: an insect research centre in Nairobi and the African Academy of Sciences."
-      fa: "حشره‌شناسی کنیایی که استدلال کرد مشکلاتِ خوراک و بیماری در آفریقا به پژوهشی نیاز دارد که در آفریقا و به دستِ دانشمندانِ آفریقایی انجام شود، و جاهایش را هم ساخت: مرکزی برای پژوهشِ حشرات در نایروبی و فرهنگستانِ علومِ آفریقا."
+      fa: "حشره‌شناسی کنیایی که استدلال کرد مشکلاتِ خوراک و بیماری در آفریقا به پژوهشی نیاز دارد که در آفریقا و به دستِ دانشمندانِ آفریقایی انجام شود، و جا‌هایش را هم ساخت: مرکزی برای پژوهشِ حشرات در نایروبی و فرهنگستانِ علومِ آفریقا."
     contributions:
       - year: 1965
         about: false
@@ -2478,7 +2478,7 @@ people:
     sources: [icipe-history, aas-odhiambo, scientist-odhiambo]
     not_known:
       - {en: "Where he was born and where he died: the three pages read do not say. His 1967 article in Science was not read; what it says is taken from icipe's account of it. What icipe's research has changed for farmers and for health, in measured terms, is not on the pages read.", fa: "اینکه کجا زاده شد و کجا درگذشت: سه صفحهٔ خوانده‌شده نمی‌گویند. مقالهٔ ۱۹۶۷ او در «ساینس» خوانده نشد؛ آنچه دربارهٔ آن آمده از روایتِ icipe است. اینکه پژوهش‌های icipe، با اندازه‌گیری، برای کشاورزان و سلامت چه چیزی را دگرگون کرده در صفحه‌های خوانده‌شده نیست."}
-      - {en: "Two of the three sources are the institutions he founded, which have reason to praise him. The Academy's page says its biography is based on historical records and names none. The obituaries in Nature and in the International Journal of Tropical Insect Science were not read.", fa: "دو منبع از سه منبع نهادهایی‌اند که خودش بنیاد نهاد و دلیل دارند او را بستایند. صفحهٔ فرهنگستان می‌گوید زندگی‌نامه‌اش بر پایهٔ اسنادِ تاریخی است و نامِ هیچ سندی را نمی‌آورد. یادنامه‌های او در «نیچر» و در «نشریهٔ بین‌المللیِ علمِ حشراتِ گرمسیری» خوانده نشد."}
+      - {en: "Two of the three sources are the institutions he founded, which have reason to praise him. The Academy's page says its biography is based on historical records and names none. The obituaries in Nature and in the International Journal of Tropical Insect Science were not read.", fa: "دو منبع از سه منبع نهاد‌هایی‌اند که خودش بنیاد نهاد و دلیل دارند او را بستایند. صفحهٔ فرهنگستان می‌گوید زندگی‌نامه‌اش بر پایهٔ اسنادِ تاریخی است و نامِ هیچ سندی را نمی‌آورد. یادنامه‌های او در «نیچر» و در «نشریهٔ بین‌المللیِ علمِ حشراتِ گرمسیری» خوانده نشد."}
     living: false
     portrait: null
 
@@ -2492,14 +2492,14 @@ people:
       - {en: "Kenya", fa: "کنیا"}
     added:
       en: "A Kenyan philosopher who went to wise people in the villages, asked them hard questions and published their answers under their own names, as evidence that careful, critical thinking does not need writing or a university."
-      fa: "فیلسوفی کنیایی که نزدِ فرزانگانِ روستاها رفت، پرسش‌های دشوار از آنان پرسید و پاسخ‌هایشان را با نامِ خودشان منتشر کرد، به‌عنوانِ گواهی بر اینکه اندیشهٔ دقیق و نقادانه به نوشتن یا دانشگاه نیاز ندارد."
+      fa: "فیلسوفی کنیایی که نزدِ فرزانگانِ روستا‌ها رفت، پرسش‌های دشوار از آنان پرسید و پاسخ‌هایشان را با نامِ خودشان منتشر کرد، به‌عنوانِ گواهی بر اینکه اندیشهٔ دقیق و نقادانه به نوشتن یا دانشگاه نیاز ندارد."
     contributions:
       - year: 1990
         about: false
         work: {en: "Sage Philosophy: Indigenous Thinkers and Modern Debate on African Philosophy", fa: "«فلسفهٔ فرزانگان: اندیشمندانِ بومی و بحثِ امروز دربارهٔ فلسفهٔ آفریقایی»"}
         text:
           en: "It had been claimed that philosophy can only be written, so that a people without writing has none, and that African thought is the shared, nameless belief of a whole people. Oruka set out to test this with evidence. He and his students interviewed sages in Kenyan communities on questions such as what truth is, what freedom and equality are, and what happens at death, and printed the dialogues with each sage's name. He compared his part to that of Socrates: the trained philosopher only provokes, and the ideas belong to the sage."
-          fa: "ادعا شده بود که فلسفه فقط نوشتنی است، پس مردمی که خط ندارند فلسفه ندارند، و اینکه اندیشهٔ آفریقایی باورِ مشترک و بی‌نامِ همهٔ یک قوم است. اوروکا بر آن شد که این را با شواهد بیازماید. او و شاگردانش با فرزانگانِ جامعه‌های کنیا گفت‌وگو کردند، دربارهٔ پرسش‌هایی مانندِ اینکه حقیقت چیست، آزادی و برابری چیست، و هنگامِ مرگ چه رخ می‌دهد، و گفت‌وگوها را با نامِ هر فرزانه چاپ کردند. او نقشِ خود را با نقشِ سقراط سنجید: فیلسوفِ درس‌خوانده فقط برمی‌انگیزد، و اندیشه‌ها از آنِ فرزانه است."
+          fa: "ادعا شده بود که فلسفه فقط نوشتنی است، پس مردمی که خط ندارند فلسفه ندارند، و اینکه اندیشهٔ آفریقایی باورِ مشترک و بی‌نامِ همهٔ یک قوم است. اوروکا بر آن شد که این را با شواهد بیازماید. او و شاگردانش با فرزانگانِ جامعه‌های کنیا گفت‌وگو کردند، دربارهٔ پرسش‌هایی مانندِ اینکه حقیقت چیست، آزادی و برابری چیست، و هنگامِ مرگ چه رخ می‌دهد، و گفت‌وگو‌ها را با نامِ هر فرزانه چاپ کردند. او نقشِ خود را با نقشِ سقراط سنجید: فیلسوفِ درس‌خوانده فقط برمی‌انگیزد، و اندیشه‌ها از آنِ فرزانه است."
         wiki: [epistemology, research-methods, anthropology, evidence]
         step: null
         src: [sep-african-sage]
@@ -2508,13 +2508,13 @@ people:
         work: {en: "The folk sage and the philosophic sage", fa: "فرزانهٔ عامه و فرزانهٔ فیلسوف"}
         text:
           en: "Oruka did not count every wise elder as a philosopher. A folk sage, in his terms, tells the beliefs and myths of the community very well and stays inside them. A philosophic sage examines those beliefs with his or her own reason, and accepts or rejects them on that ground; such a person is loyal to reason before custom. Not being content with what everyone believes was one of his tests for the second kind."
-          fa: "اوروکا هر پیرِ دانایی را فیلسوف نمی‌شمرد. به تعبیرِ او، فرزانهٔ عامه باورها و اسطوره‌های جامعه را بسیار خوب بازمی‌گوید و درونِ آن‌ها می‌ماند. فرزانهٔ فیلسوف آن باورها را با عقلِ خودش می‌سنجد و بر همان پایه می‌پذیرد یا رد می‌کند؛ چنین کسی پیش از رسم به عقل وفادار است. خرسندنبودن به آنچه همه باور دارند یکی از سنجه‌های او برای گونهٔ دوم بود."
+          fa: "اوروکا هر پیرِ دانایی را فیلسوف نمی‌شمرد. به تعبیرِ او، فرزانهٔ عامه باور‌ها و اسطوره‌های جامعه را بسیار خوب بازمی‌گوید و درونِ آن‌ها می‌ماند. فرزانهٔ فیلسوف آن باور‌ها را با عقلِ خودش می‌سنجد و بر همان پایه می‌پذیرد یا رد می‌کند؛ چنین کسی پیش از رسم به عقل وفادار است. خرسندنبودن به آنچه همه باور دارند یکی از سنجه‌های او برای گونهٔ دوم بود."
         wiki: [critical-thinking, epistemology]
         step: null
         src: [sep-african-sage]
     sources: [sep-african-sage]
     not_known:
-      - {en: "Where he was born, where he studied and taught, and in which year the interviews began: the entry read gives his years (1944 to 1995), calls him Kenyan and dates the book, and no more. The second contribution has no date of its own; it is placed with the book.", fa: "اینکه کجا زاده شد، کجا درس خواند و درس داد، و گفت‌وگوها در چه سالی آغاز شد: مدخلِ خوانده‌شده سال‌های زندگی‌اش (۱۹۴۴ تا ۱۹۹۵) را می‌دهد، او را کنیایی می‌نامد و تاریخِ کتاب را می‌گوید، و نه بیشتر. بخشِ دوم تاریخِ جداگانه ندارد و کنارِ کتاب گذاشته شده است."}
+      - {en: "Where he was born, where he studied and taught, and in which year the interviews began: the entry read gives his years (1944 to 1995), calls him Kenyan and dates the book, and no more. The second contribution has no date of its own; it is placed with the book.", fa: "اینکه کجا زاده شد، کجا درس خواند و درس داد، و گفت‌وگو‌ها در چه سالی آغاز شد: مدخلِ خوانده‌شده سال‌های زندگی‌اش (۱۹۴۴ تا ۱۹۹۵) را می‌دهد، او را کنیایی می‌نامد و تاریخِ کتاب را می‌گوید، و نه بیشتر. بخشِ دوم تاریخِ جداگانه ندارد و کنارِ کتاب گذاشته شده است."}
       - {en: "The method has critics. The entry reports Peter Bodunrin's objection: showing that some sages can think philosophically is not the same as showing a tradition of organised philosophy, and the questions of the trained interviewer shape the answers. This profile rests on one encyclopedia entry; Oruka's book was not read.", fa: "این روش منتقدانی دارد. مدخل ایرادِ پیتر بودونرین را گزارش می‌کند: نشان‌دادنِ اینکه برخی فرزانگان می‌توانند فلسفی بیندیشند همان نشان‌دادنِ سنتی از فلسفهٔ سازمان‌یافته نیست، و پرسش‌های پرسشگرِ درس‌خوانده به پاسخ‌ها شکل می‌دهد. این نمایه بر یک مدخلِ دانشنامه تکیه دارد؛ کتابِ اوروکا خوانده نشد."}
     living: false
     portrait: null
@@ -2530,7 +2530,7 @@ people:
       - {en: "National University of Benin, Cotonou (professor of philosophy, from the 1970s)", fa: "دانشگاهِ ملیِ بنین، کوتونو (استادِ فلسفه، از دههٔ ۱۹۷۰)"}
     added:
       en: "A philosopher from Benin who asked who gets to produce knowledge. He said African researchers are too often used as collectors of facts that are turned into theory elsewhere, and that Africa needs its own places of open argument and its own science."
-      fa: "فیلسوفی از بنین که پرسید چه کسی دانش را می‌سازد. او گفت پژوهشگرانِ آفریقایی بیش از اندازه گردآورندهٔ داده‌هایی شده‌اند که جای دیگری به نظریه بدل می‌شود، و آفریقا به جاهایی از آنِ خود برای بحثِ آزاد و به علمِ خودش نیاز دارد."
+      fa: "فیلسوفی از بنین که پرسید چه کسی دانش را می‌سازد. او گفت پژوهشگرانِ آفریقایی بیش از اندازه گردآورندهٔ داده‌هایی شده‌اند که جای دیگری به نظریه بدل می‌شود، و آفریقا به جا‌هایی از آنِ خود برای بحثِ آزاد و به علمِ خودش نیاز دارد."
     contributions:
       - year: 1977
         about: true
@@ -2562,7 +2562,7 @@ people:
     sources: [asr-hountondji, ascl-hountondji]
     not_known:
       - {en: "The year of his first book: the obituary gives 1977 (Maspero, Paris); other listings give 1976, and no copy was seen. The year 1980 only places his work on endogenous knowledge, which the obituary dates \"from the late 1970s\". The Leiden page dates the return to democracy to 1992 and does not give the years of each ministry. His place of birth is not on the pages read.", fa: "سالِ نخستین کتابش: یادنامه ۱۹۷۷ را می‌دهد (ماسپرو، پاریس)؛ فهرست‌های دیگر ۱۹۷۶ را می‌آورند، و نسخه‌ای دیده نشد. سالِ ۱۹۸۰ فقط کارِ او دربارهٔ دانشِ درون‌زا را جا می‌دهد که یادنامه آن را «از اواخرِ دههٔ ۱۹۷۰» می‌داند. صفحهٔ لیدن بازگشت به دموکراسی را ۱۹۹۲ می‌گوید و سال‌های هر وزارت را نمی‌دهد. زادگاهش در صفحه‌های خوانده‌شده نیست."}
-      - {en: "His critics are only touched on: the obituary says many saw his demand for universal standards as giving in to the West, and it answers for him. Their own texts were not read, and neither were his books. An obituary is written by an admirer.", fa: "از منتقدانش فقط اشاره‌ای آمده: یادنامه می‌گوید بسیاری پافشاریِ او بر معیارهای جهان‌شمول را کوتاه‌آمدن در برابرِ غرب می‌دیدند، و خودش به جای او پاسخ می‌دهد. متن‌های خودِ منتقدان خوانده نشد، و کتاب‌های او هم خوانده نشد. یادنامه را ستایشگر می‌نویسد."}
+      - {en: "His critics are only touched on: the obituary says many saw his demand for universal standards as giving in to the West, and it answers for him. Their own texts were not read, and neither were his books. An obituary is written by an admirer.", fa: "از منتقدانش فقط اشاره‌ای آمده: یادنامه می‌گوید بسیاری پافشاریِ او بر معیار‌های جهان‌شمول را کوتاه‌آمدن در برابرِ غرب می‌دیدند، و خودش به جای او پاسخ می‌دهد. متن‌های خودِ منتقدان خوانده نشد، و کتاب‌های او هم خوانده نشد. یادنامه را ستایشگر می‌نویسد."}
     living: false
     portrait: null
 
@@ -2603,14 +2603,14 @@ people:
         work: {en: "The World Wide Web Consortium (W3C)", fa: "کنسرسیومِ وبِ جهان‌گستر (W3C)"}
         text:
           en: "In the summer of 1994 he left CERN and founded the World Wide Web Consortium at MIT. It is a body that writes the Web's shared standards, so that pages and programs made by different people work together. His page there names him its founder and emeritus director. It also says he is a director of the World Wide Web Foundation, launched in 2009, and president and co-founder of the Open Data Institute in London."
-          fa: "در تابستانِ ۱۹۹۴ از سرن رفت و کنسرسیومِ وبِ جهان‌گستر را در MIT بنیاد نهاد. این نهاد استانداردهای مشترکِ وب را می‌نویسد تا صفحه‌ها و برنامه‌هایی که آدم‌های گوناگون می‌سازند با هم کار کنند. صفحهٔ او در آنجا او را بنیان‌گذار و مدیرِ بازنشستهٔ آن می‌نامد. همان صفحه می‌گوید او از مدیرانِ بنیادِ وبِ جهان‌گستر است که در ۲۰۰۹ آغاز به کار کرد، و رئیس و از بنیان‌گذارانِ «مؤسسهٔ دادهٔ باز» در لندن."
+          fa: "در تابستانِ ۱۹۹۴ از سرن رفت و کنسرسیومِ وبِ جهان‌گستر را در MIT بنیاد نهاد. این نهاد استاندارد‌های مشترکِ وب را می‌نویسد تا صفحه‌ها و برنامه‌هایی که آدم‌های گوناگون می‌سازند با هم کار کنند. صفحهٔ او در آنجا او را بنیان‌گذار و مدیرِ بازنشستهٔ آن می‌نامد. همان صفحه می‌گوید او از مدیرانِ بنیادِ وبِ جهان‌گستر است که در ۲۰۰۹ آغاز به کار کرد، و رئیس و از بنیان‌گذارانِ «مؤسسهٔ دادهٔ باز» در لندن."
         wiki: [computer-science, open-data, open-source]
         step: null
         src: [w3c-berners-lee, cern-licensing-web]
     sources: [w3c-berners-lee, cern-licensing-web, cern-30-years-web]
     not_known:
       - {en: "His own part in the decision of 1993 to give the software away: the two CERN pages name the directors who signed and do not say who argued for it. The two pages also give the sentence of the 1993 statement in slightly different words, so it is described here and not quoted.", fa: "نقشِ خودِ او در تصمیمِ ۱۹۹۳ برای واگذاریِ نرم‌افزار: دو صفحهٔ سرن مدیرانی را نام می‌برند که امضا کردند و نمی‌گویند چه کسی برایش استدلال کرد. این دو صفحه جملهٔ بیانیهٔ ۱۹۹۳ را هم با واژه‌هایی اندکی متفاوت می‌آورند؛ پس اینجا وصف شده و نقل نشده است."}
-      - {en: "A living person: only public professional facts from the pages of his own institutions (W3C and CERN) are given. What the Web has since become, good and bad, is outside this profile.", fa: "او زنده است: فقط واقعیت‌های حرفه‌ایِ همگانی از صفحه‌های نهادهای خودش (W3C و سرن) آمده است. اینکه وب از آن پس چه شده، خوب و بد، بیرون از این نمایه است."}
+      - {en: "A living person: only public professional facts from the pages of his own institutions (W3C and CERN) are given. What the Web has since become, good and bad, is outside this profile.", fa: "او زنده است: فقط واقعیت‌های حرفه‌ایِ همگانی از صفحه‌های نهاد‌های خودش (W3C و سرن) آمده است. اینکه وب از آن پس چه شده، خوب و بد، بیرون از این نمایه است."}
     living: true
     portrait: null
 

@@ -121,7 +121,7 @@ compare:
   show: {en: "Show", fa: "نمایش"}
   live_name: {en: "Live (today)", fa: "زنده (امروز)"}
   changed_h: {en: "What changed", fa: "چه تغییر کرد"}
-  changed_intro: {en: "Lines of visible text. A plus sign and green mark a line that is only in B; a minus sign and red mark a line that is only in A.", fa: "سطرهای متن دیدنی. علامت به‌اضافه و رنگ سبز یعنی سطر فقط در ب هست؛ علامت منها و رنگ قرمز یعنی سطر فقط در الف هست."}
+  changed_intro: {en: "Lines of visible text. A plus sign and green mark a line that is only in B; a minus sign and red mark a line that is only in A.", fa: "سطر‌های متن دیدنی. علامت به‌اضافه و رنگ سبز یعنی سطر فقط در ب هست؛ علامت منها و رنگ قرمز یعنی سطر فقط در الف هست."}
   added: {en: "Added in B", fa: "افزوده‌شده در ب"}
   removed: {en: "Removed from A", fa: "حذف‌شده از الف"}
   same: {en: "Same in both", fa: "در هر دو یکسان"}
@@ -142,8 +142,8 @@ history:
   h: {en: "History of the platform", fa: "تاریخچهٔ پلتفرم"}
   intro:
     en: "The record of every change, newest first. By default it shows what was published and the named versions. A card shows the date, what was done in plain words, the pages it touched, and a link to try or compare when that moment is kept as a page version."
-    fa: "فهرست همهٔ تغییرها، تازه‌ترین بالا. به‌طور پیش‌فرض آنچه منتشر شده و نسخه‌های نام‌دار را نشان می‌دهد. هر کارت تاریخ، کاری که انجام شد با واژه‌های ساده، صفحه‌هایی که تغییر کردند، و در صورت نگه‌داشتن آن لحظه به‌صورت نسخهٔ صفحه، پیوند امتحان یا مقایسه را نشان می‌دهد."
-  every: {en: "Show every commit", fa: "نمایش همهٔ تغییرها"}
+    fa: "فهرست همهٔ تغییر‌ها، تازه‌ترین بالا. به‌طور پیش‌فرض آنچه منتشر شده و نسخه‌های نام‌دار را نشان می‌دهد. هر کارت تاریخ، کاری که انجام شد با واژه‌های ساده، صفحه‌هایی که تغییر کردند، و در صورت نگه‌داشتن آن لحظه به‌صورت نسخهٔ صفحه، پیوند امتحان یا مقایسه را نشان می‌دهد."
+  every: {en: "Show every commit", fa: "نمایش همهٔ تغییر‌ها"}
   fewer: {en: "Show published only", fa: "فقط منتشرشده‌ها"}
   published: {en: "Published", fa: "منتشرشده"}
   labelled: {en: "Named version", fa: "نسخهٔ نام‌دار"}
@@ -152,8 +152,8 @@ history:
   git: {en: "Open in Git", fa: "دیدن در گیت"}
   try: {en: "Try this version", fa: "امتحان این نسخه"}
   compare: {en: "Compare with live", fa: "مقایسه با نسخهٔ زنده"}
-  keys: {en: "Use the up and down arrow keys to move between the cards.", fa: "با کلیدهای جهت بالا و پایین میان کارت‌ها بروید."}
-  graph_label: {en: "Line of changes, newest at the top", fa: "خط تغییرها، تازه‌ترین در بالا"}
+  keys: {en: "Use the up and down arrow keys to move between the cards.", fa: "با کلید‌های جهت بالا و پایین میان کارت‌ها بروید."}
+  graph_label: {en: "Line of changes, newest at the top", fa: "خط تغییر‌ها، تازه‌ترین در بالا"}
   other_pages: {en: "Other parts of the platform", fa: "بخش‌های دیگر پلتفرم"}
   small_change: {en: "A small change", fa: "تغییری کوچک"}
 timeline:

@@ -48,24 +48,24 @@ words:
 groups:
   - id: osos
     title: {en: "The OSOS platform", fa: "پلتفرم OSOS"}
-    line: {en: "The open platform itself: where research is written, reviewed and explained, and the tools it is built from.", fa: "خود پلتفرم باز: جایی که پژوهش نوشته، بررسی و توضیح داده می‌شود، و ابزارهایی که از آن ساخته شده است."}
+    line: {en: "The open platform itself: where research is written, reviewed and explained, and the tools it is built from.", fa: "خود پلتفرم باز: جایی که پژوهش نوشته، بررسی و توضیح داده می‌شود، و ابزار‌هایی که از آن ساخته شده است."}
     main: osos
     parts: [osos-ideas, collaborative-editor, dev-dashboard, qa, levels-of-depth, landing-page]
   - id: propaganda
     title: {en: "Propaganda research", fa: "پژوهش دربارهٔ تبلیغات"}
-    line: {en: "The study of propaganda on Twitter around the Woman Life Freedom protests, and the plain explanations and proposals around it.", fa: "مطالعهٔ تبلیغات در توییتر پیرامون اعتراضات زن زندگی آزادی، و توضیح‌های ساده و پیشنهادهای پیرامون آن."}
+    line: {en: "The study of propaganda on Twitter around the Woman Life Freedom protests, and the plain explanations and proposals around it.", fa: "مطالعهٔ تبلیغات در توییتر پیرامون اعتراضات زن زندگی آزادی، و توضیح‌های ساده و پیشنهاد‌های پیرامون آن."}
     main: wlf-propaganda
     parts: [explaining-propaganda, wlf-research-methodology, wlf-labelling]
   - id: video
     title: {en: "Explaining with video", fa: "توضیح با ویدیو"}
-    line: {en: "Finding which pipeline makes narrated explainer videos people can trust, in English and in Farsi.", fa: "یافتن روشی که ویدیوهای توضیحی گویا و قابل‌اعتماد بسازد، به انگلیسی و فارسی."}
+    line: {en: "Finding which pipeline makes narrated explainer videos people can trust, in English and in Farsi.", fa: "یافتن روشی که ویدیو‌های توضیحی گویا و قابل‌اعتماد بسازد، به انگلیسی و فارسی."}
     main: video-explanations
     parts:
       - {project: video-explanations-farsi, tag: {en: "fork", fa: "انشعاب"}}
       - localization-farsi
   - id: democracy
     title: {en: "Digital democracy", fa: "دموکراسی دیجیتال"}
-    line: {en: "How citizens shape policy with digital tools: Taiwan's case studies and the author's earlier Iran research.", fa: "چگونه شهروندان با ابزارهای دیجیتال سیاست‌گذاری را شکل می‌دهند: مطالعه‌های موردی تایوان و پژوهش پیشین دربارهٔ ایران."}
+    line: {en: "How citizens shape policy with digital tools: Taiwan's case studies and the author's earlier Iran research.", fa: "چگونه شهروندان با ابزار‌های دیجیتال سیاست‌گذاری را شکل می‌دهند: مطالعه‌های موردی تایوان و پژوهش پیشین دربارهٔ ایران."}
     main: taiwan-digital-democracy
     folded: {en: "{n} case studies", fa: "{n} مطالعهٔ موردی"}
     parts: [digital-democracy-iran-2023, digital-democracy-iran]

@@ -14,7 +14,7 @@ broad:
     fa: آموزش
   '02':
     en: Arts and humanities
-    fa: هنرها و علوم انسانی
+    fa: هنر‌ها و علوم انسانی
   '03':
     en: Social sciences, journalism and information
     fa: علوم اجتماعی، روزنامه‌نگاری و اطلاعات
@@ -42,7 +42,7 @@ fields:
     fa: علم چگونه کار می‌کند
   idea:
     en: 'How claims become knowledge: evidence, doubt, correction, and the open ways science is done.'
-    fa: 'ادعاها چگونه به دانش تبدیل می‌شوند: شواهد، شک، اصلاح، و راه‌های بازی که علم با آن‌ها انجام می‌شود.'
+    fa: 'ادعا‌ها چگونه به دانش تبدیل می‌شوند: شواهد، شک، اصلاح، و راه‌های بازی که علم با آن‌ها انجام می‌شود.'
   objectives:
   - level: everyone
     text:
@@ -132,7 +132,7 @@ fields:
   isced_f_narrow: null
   title:
     en: History, philosophy and arts
-    fa: تاریخ، فلسفه و هنرها
+    fa: تاریخ، فلسفه و هنر‌ها
   idea:
     en: What people did, thought and made, and how we know it.
     fa: آنچه مردم کردند، اندیشیدند و ساختند، و اینکه چگونه آن را می‌دانیم.
@@ -164,7 +164,7 @@ fields:
     fa: جامعه و سیاست
   idea:
     en: How people live together, decide together, and change things together.
-    fa: مردم چگونه با هم زندگی می‌کنند، با هم تصمیم می‌گیرند و با هم چیزها را تغییر می‌دهند.
+    fa: مردم چگونه با هم زندگی می‌کنند، با هم تصمیم می‌گیرند و با هم چیز‌ها را تغییر می‌دهند.
   objectives:
   - level: middle-school
     text:
@@ -225,7 +225,7 @@ fields:
     fa: اقتصاد و حقوق
   idea:
     en: How people exchange, own and share things, and the rules that hold it together.
-    fa: مردم چگونه چیزها را مبادله می‌کنند، مالک می‌شوند و سهیم می‌شوند، و قواعدی که این را کنار هم نگه می‌دارد.
+    fa: مردم چگونه چیز‌ها را مبادله می‌کنند، مالک می‌شوند و سهیم می‌شوند، و قواعدی که این را کنار هم نگه می‌دارد.
   objectives:
   - level: middle-school
     text:
@@ -287,7 +287,7 @@ fields:
   - level: middle-school
     text:
       en: Describe everyday motion, forces, energy, light and electricity in words and simple graphs.
-      fa: حرکت، نیرو، انرژی، نور و الکتریسیتهٔ روزمره را با کلمه و نمودارهای ساده توصیف کنید.
+      fa: حرکت، نیرو، انرژی، نور و الکتریسیتهٔ روزمره را با کلمه و نمودار‌های ساده توصیف کنید.
     check: null
   - level: high-school
     text:
@@ -313,7 +313,7 @@ fields:
     fa: شیمی
   idea:
     en: What things are made of, and how they change into other things.
-    fa: چیزها از چه ساخته شده‌اند و چگونه به چیزهای دیگر تبدیل می‌شوند.
+    fa: چیز‌ها از چه ساخته شده‌اند و چگونه به چیز‌های دیگر تبدیل می‌شوند.
   objectives:
   - level: middle-school
     text:
@@ -323,7 +323,7 @@ fields:
   - level: high-school
     text:
       en: Balance a reaction, calculate amounts with the mole, and use the periodic table to predict how an element behaves.
-      fa: یک واکنش را موازنه کنید، مقدارها را با مول حساب کنید و با جدول تناوبی پیش‌بینی کنید یک عنصر چگونه رفتار می‌کند.
+      fa: یک واکنش را موازنه کنید، مقدار‌ها را با مول حساب کنید و با جدول تناوبی پیش‌بینی کنید یک عنصر چگونه رفتار می‌کند.
     check: null
   - level: university
     text:
@@ -400,7 +400,7 @@ fields:
     fa: رایانش
   idea:
     en: How computers follow instructions, store information and are made to learn.
-    fa: رایانه‌ها چگونه دستورها را دنبال می‌کنند، اطلاعات را نگه می‌دارند و وادار به یادگیری می‌شوند.
+    fa: رایانه‌ها چگونه دستور‌ها را دنبال می‌کنند، اطلاعات را نگه می‌دارند و وادار به یادگیری می‌شوند.
   objectives:
   - level: middle-school
     text:
@@ -430,7 +430,7 @@ fields:
     fa: مهندسی
   idea:
     en: How people design and build things that work, and decide between trade-offs.
-    fa: مردم چگونه چیزهایی طراحی و می‌سازند که کار می‌کنند، و میان بده‌بستان‌ها تصمیم می‌گیرند.
+    fa: مردم چگونه چیز‌هایی طراحی و می‌سازند که کار می‌کنند، و میان بده‌بستان‌ها تصمیم می‌گیرند.
   objectives:
   - level: middle-school
     text:
