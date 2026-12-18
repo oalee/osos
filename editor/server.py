@@ -604,7 +604,7 @@ class Store:
 
     def isolated(self, user):
         """WLF isolation applies to platform grants and whenever any collaboration switch is on; with everything off the old invite sessions behave as before."""
-        return bool(user and (user.get("account") or "roles" in user)) or any(features.enabled(self.cfg, n) for n in features.NAMES)
+        return bool(user and (user.get("account") or "roles" in user)) or any(features.enabled(getattr(self, "cfg", None) or {}, n) for n in features.NAMES)
 
     def can_open(self, user, label):
         if self.isolated(user) and proposals.forbidden(label, self.roots.get(label), self.projects.get(label)):
@@ -2159,6 +2159,8 @@ def make_handler(store, port, public_host):
         def collaboration_target(self, path, data):
             if not isinstance(data, dict):
                 raise Api(400, "Invalid request")
+            if path in ("/api/paper-work", "/api/paper-waiting"):
+                return   # these answer 404 for isolated papers themselves
             for key in ("id", "root", "label", "copy", "paper", "slug", "doc", "start", "project"):
                 target = data.get(key)
                 if isinstance(target, str):
