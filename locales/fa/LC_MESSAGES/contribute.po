@@ -27,6 +27,16 @@ msgstr "چگونه مشارکت کنیم"
 msgid "**How to take part today.** You can [read the papers](/papers) and [follow progress](/dashboard) without an account. Found a mistake? Save the page link and the passage. To report it in the shared editor, ask the author directly for an invitation to that paper if you are in contact. There is no public request or reporting form yet."
 msgstr "**امروز چگونه می‌توانید مشارکت کنید؟** بدون حساب کاربری [مقاله‌ها را بخوانید](/papers) و [پیشرفت کار را دنبال کنید](/dashboard). خطایی پیدا کردید؟ پیوند صفحه و عبارت مورد نظر را نگه دارید. اگر با نویسنده در تماسید، از او بخواهید شما را به ویرایشگر مشترک همان مقاله دعوت کند تا بتوانید خطا را گزارش دهید. هنوز فرم عمومی برای درخواست دعوت یا گزارش خطا نداریم."
 
+# AI draft: Codex, not reviewed by a person
+#: contribute.md
+msgid "Contribute code"
+msgstr "مشارکت در توسعهٔ نرم‌افزار"
+
+# AI draft: Codex, not reviewed by a person
+#: contribute.md
+msgid "Pick a task from [Tasks to pick up](/contribute/tasks/) or explore the [system design](/how-it-works#parts). Use the [README](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/README.md) to run OSOS locally. [CONTRIBUTING](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/CONTRIBUTING.md) explains review, credit and privacy. You can prepare a patch now. There is no public channel to send it yet."
+msgstr "از [فهرست کارها](/contribute/tasks/) کاری انتخاب کنید یا [طراحی سامانه](/how-it-works#parts) را ببینید. برای اجرای محلی، [راهنمای راه‌اندازی](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/README.md) را بخوانید. [راهنمای مشارکت](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/CONTRIBUTING.md) دربارهٔ بازبینی، ثبت سهم افراد و حریم خصوصی است. هر دو راهنما به انگلیسی‌اند. می‌توانید تغییرات را آماده کنید، اما هنوز راه عمومی برای ارسالشان نداریم."
+
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: contribute.md
@@ -393,15 +403,10 @@ msgstr ""
 "پروانه‌ی CC BY 4.0 منتشر می‌شود. می‌توانید با ذکر منبع آن را به اشتراک "
 "بگذارید و تغییر دهید."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Bullet: '- '
+# AI draft: Codex, not reviewed by a person
 #: contribute.md
-msgid ""
-"**Code** is released under an OSI-approved open-source licence. The licence "
-"is to be chosen."
-msgstr ""
-"**کد** با پروانه‌ی متن‌بازِ تأییدشده‌ی OSI منتشر می‌شود. پروانه هنوز انتخاب "
-"نشده است."
+msgid "**Code** is available under the MIT licence."
+msgstr "**کد** با پروانهٔ MIT منتشر می‌شود."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
@@ -427,10 +432,9 @@ msgstr ""
 "گزینه‌های دیگر در دست بررسی است."
 
 # AI draft: Codex, not reviewed by a person
-#. type: Bullet: '- '
 #: contribute.md
-msgid "**You never need a GitHub account.** You never need to see Git."
-msgstr "**هرگز به حساب گیت‌هاب نیاز ندارید.** لازم نیست با گیت کار کنید."
+msgid "**Reading papers requires no GitHub account or Git knowledge.**"
+msgstr "**برای خواندن مقاله‌ها به حساب گیت‌هاب یا آشنایی با گیت نیاز ندارید.**"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
