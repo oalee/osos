@@ -52,7 +52,7 @@ class HTTP(unittest.TestCase):
         s = self.store = server.Store.__new__(server.Store)
         s.lock = server.SAVE_LOCK
         s.threads = review.Threads(root / "private")
-        s.projects, s.copies, s.cfg, s.blind = {}, {}, {}, set()
+        s.projects, s.copies, s.cfg, s.blind, s.review_papers = {}, {}, {}, set(), {}
         s.privacy_warn = lambda text: "blocked" in text
         s.paragraph_comments = True
         s.roots = {"Paper": root}
