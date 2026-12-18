@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'say')]
 import claims_promote as promote
 import paper_results as results
+import paper_workspace
 import reader_reports
 import idea_map
 import review
@@ -39,11 +40,12 @@ def parity(dist):
         total = len(feed['findings']) + len(feed['claims'])
         assert activity['counts']['results'] == {'total': total, 'open': 0}, slug
         assert activity['life']['evidence'] == total, slug
-        if total:
-            assert activity['tab_urls']['results'] == f'/en/papers/{slug}/results/', slug
-            for lang in ('en', 'fa'):
-                page = (dist / lang / 'papers' / slug / 'results/index.html').read_text()
-                assert page.count('<li>') >= total
+        assert activity['tab_urls']['results'] == f'/en/papers/{slug}/results/', slug
+        assert activity['life']['doubted'] == activity['counts']['questions']['open'] + len(feed['doubts'])
+        for lang, explanation in [('en', 'A result is'), ('fa', 'نتیجه می‌تواند')]:
+            page = (dist / lang / 'papers' / slug / 'results/index.html').read_text()
+            assert page.count('<li>') >= total + len(feed['doubts'])
+            assert (explanation in page) == (total == 0)
 
 
 class Results(unittest.TestCase):
@@ -55,7 +57,7 @@ class Results(unittest.TestCase):
         (self.dist / 'api').mkdir(parents=True)
         catalog = {PAPER: dict(url=f'/en/papers/{PAPER}/', title='Example'),
                    'wlf-propaganda': dict(url='/en/wlf-paper/', title='Excluded')}
-        (self.dist / 'api/papers.json').write_text(json.dumps(dict(papers=catalog)))
+        (self.dist / 'api/papers.json').write_text(json.dumps(dict(papers=catalog, questions={})))
         self.file = self.tmp / 'change.yml'
         self.root = self.tmp / 'checkout'
         (self.root / 'projects').mkdir(parents=True)
@@ -84,6 +86,13 @@ class Results(unittest.TestCase):
         with patch.object(promote.privacy_scan, 'words', return_value=['blockedword']):
             return promote.prepare(self.file, 1, root=self.root)
 
+    def build_activity(self):
+        results.build(self.dist, self.root)
+        activity = paper_workspace.activity(PAPER, {}, self.dist, {})
+        (self.dist / 'api/papers' / PAPER / 'activity.json').write_text(json.dumps(activity))
+        parity(self.dist)
+        return activity
+
     def test_claim(self):
         self.thread('source', 'rejected', 'https://example.org/')
         with self.assertRaises(core.RecordError):
@@ -111,6 +120,12 @@ class Results(unittest.TestCase):
         with self.assertRaises(core.RecordError):
             self.plan()
 
+        self.assertEqual(self.build_activity()['life']['evidence'], 1)
+        for lang in ('en', 'fa'):
+            page = (self.dist / lang / 'papers' / PAPER / 'results/index.html').read_text()
+            self.assertIn('A test claim', page)
+            self.assertIn('href="https://example.org/"', page)
+
     def test_check(self):
         self.thread('needs')
         plan = self.plan()
@@ -119,6 +134,22 @@ class Results(unittest.TestCase):
         self.assertEqual(plan.files, [f'site/projects/{PAPER}/checks.yml'])
         with self.assertRaises(core.RecordError):
             promote.write(plan)
+
+        checks = self.project / 'checks.yml'
+        checks.write_text(plan.docs[plan.files[0]].text)
+        with checks.open('a') as f:
+            f.write('\n  - {kind: proof-needed, state: closed}\n  - {kind: other, state: open}\n')
+        activity = self.build_activity()
+        self.assertEqual(activity['life']['doubted'], 1)
+        self.assertEqual(activity['life']['evidence'], 0)
+        self.assertNotIn('A test claim', str(activity))
+        feed = json.loads((self.dist / 'api/papers' / PAPER / 'results.json').read_text())
+        self.assertEqual(feed['doubts'], [dict(statement='A test claim', settle='Repeat the observation')])
+        for lang, heading in [('en', 'Doubts'), ('fa', 'تردیدها')]:
+            page = (self.dist / lang / 'papers' / PAPER / 'results/index.html').read_text()
+            self.assertIn(heading, page)
+            self.assertIn('Repeat the observation', page)
+            self.assertNotIn(DOC, page)
 
     def test_finding(self):
         self.thread('result', source='Observation')
@@ -142,10 +173,7 @@ class Results(unittest.TestCase):
         self.assertIn('dir="rtl"', page)
         self.assertIn('هوش مصنوعی', page)
         self.assertEqual(page.count('<li>'), 2)
-        c1 = dict(counts=dict(results=results.activity(PAPER, self.root)),
-                  life=dict(evidence=2), tab_urls=dict(results=f'/en/papers/{PAPER}/results/'))
-        (folder / 'activity.json').write_text(json.dumps(c1))
-        parity(self.dist)
+        c1 = self.build_activity()
         c1['life']['evidence'] = 1
         (folder / 'activity.json').write_text(json.dumps(c1))
         with self.assertRaises(AssertionError):

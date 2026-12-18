@@ -41,13 +41,14 @@ async function showActivity(nav) {
     const key = tab.dataset.tab
     const total = data.counts?.[key]?.total
     const url = data.tab_urls?.[key]
-    if (key !== 'read' && key !== 'versions' && total !== 0 && localLink(url)) {
+    if (key !== 'read' && key !== 'versions' && (total !== 0 || key === 'results') && localLink(url)) {
       tab.href = fa && key === 'results' ? url.replace(/^\/en\//, '/fa/') : url
       tab.removeAttribute('aria-disabled')
     }
     if (!Number.isSafeInteger(total) || total < 0) continue
-    const badge = document.createElement(total ? 'bdi' : 'small')
-    badge.textContent = total ? total.toLocaleString(fa ? 'fa' : 'en') : (fa ? 'هنوز موردی نیست' : 'none yet')
+    const showNumber = total > 0 || (key === 'results' && localLink(url))
+    const badge = document.createElement(showNumber ? 'bdi' : 'small')
+    badge.textContent = showNumber ? total.toLocaleString(fa ? 'fa' : 'en') : (fa ? 'هنوز موردی نیست' : 'none yet')
     tab.append(' ', badge)
   }
 }

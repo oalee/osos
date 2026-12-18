@@ -56,6 +56,8 @@ for slug, paper in papers.items():
         assert 'data-tab="read" aria-current="page"' in block
         assert 'id="paper-versions"' in block and 'data-pdf=' in block
         assert (f'data-slug="{slug}"' in block) == (slug != 'wlf-propaganda')
+        result = f'/{"fa" if edition is fa else "en"}/papers/{slug}/results/'
+        assert (result in edition.links) == (slug != 'wlf-propaganda')
         assert 'Git ' not in block
         if edition is fa:
             assert url+'#reading' in fa.links and 'متن مقاله (به انگلیسی)' in block
