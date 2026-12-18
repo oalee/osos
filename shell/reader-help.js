@@ -4,19 +4,12 @@
 
   function draftNotice() {
     const labels = document.querySelectorAll('[data-ai-draft], .hw-ai, .ab-note.ai-line, .rp-row > .rp-meta, .rp-hub > small, .notice.aidraft a')
-    let seen
-    const key = 'osos.draft.seen'
-    try {
-      seen = sessionStorage.getItem(key)
-    } catch { return } // No storage: keep full notices.
+    let seen = false // Only abbreviate subsequent notices on this page.
     for (const label of labels) {
       const full = label.textContent.trim()
       if (label.children.length || !/^(AI draft|پیش‌نویس|ترجمه)/.test(full)) continue
       if (!seen && label.matches('.aidraft a') && document.querySelector('[data-ai-draft]')) continue
       if (!seen) {
-        try {
-          sessionStorage.setItem(key, '1')
-        } catch { return }
         seen = true
         continue
       }

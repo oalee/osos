@@ -227,7 +227,7 @@
   function meToo(id, sec) {
     /* the same state and words as the problem page's own button ("Me too · be the first", "Me too · 3", "You said me too"),
        and it does not leave the case: it sends the one message the problem page sends, or says the box is closed */
-    var key = 'osos.metoo.' + id, done = false; try { done = localStorage.getItem(key) === '1'; } catch (e) {}
+
     var lab = el('span', { text: T('metoo', 'Me too') }), cnt = el('span', { 'class': 'cnt' });
     var b = el('button', { type: 'button', 'class': 'say act metoo', 'aria-pressed': 'false' }, [lab, cnt]);
     var note = null;
@@ -236,8 +236,7 @@
       note.className = cls; note.textContent = t;
     }
     function mark() { b.setAttribute('aria-pressed', 'true'); b.disabled = true; lab.textContent = T('youmetoo', 'You said me too'); cnt.textContent = ''; cnt.hidden = true; }
-    if (done) mark();
-    else defer(function () {   /* the count is fetched after the first draw */
+    defer(function () {   /* the count is fetched after the first draw */
       if (b.disabled) return;
       fetch('/en/problems/' + id + '/').then(function (r) { return r.text(); }).then(function (t) {
         var m = /data-count="(\d+)"/.exec(t); if (m && !b.disabled) cnt.textContent = ' \u00b7 ' + (+m[1] ? m[1] : T('first', 'be the first'));   /* never after a tap: "You said me too" stands alone */
@@ -250,7 +249,7 @@
         fetch('/say', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ project: 'problems', part: id, kind: 'metoo', text: '' }) })
           .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return [r.status, j]; }); })
           .then(function (a) {
-            if (a[0] === 200 && a[1].ok) { try { localStorage.setItem(key, '1'); } catch (e) {} mark(); say(T('metoodone', 'Received. A person approves it, and the count changes after the next build.'), 'ainote'); }
+            if (a[0] === 200 && a[1].ok) { mark(); say(T('metoodone', 'Received. A person approves it, and the count changes after the next build.'), 'ainote'); }
             else { b.disabled = false; say(a[1].error || window.OSOSsay.fail(), 'sayoff'); }
           }).catch(function () { b.disabled = false; say(window.OSOSsay.fail(), 'sayoff'); });
       });

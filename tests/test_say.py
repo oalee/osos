@@ -1,13 +1,12 @@
 """say service, ticket W1: the new kinds, per-kind switches, limits, and no address on disk.
-Starts say/server.py on a free port with a scratch queue, scratch chipin.yml and scratch contributions.yml. Run: python3 tests/test_say.py"""
-import json, os, socket, subprocess, sys, tempfile, time, unittest, urllib.error, urllib.request
+Runs say/server.py in memory with a scratch queue, scratch chipin.yml and scratch contributions.yml. Run: python3 tests/test_say.py"""
+import json, os, subprocess, sys, tempfile, time, unittest
+from collections import defaultdict, deque
+from unittest.mock import patch
+from say_fixture import request, server
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ADDR = "203.0.113.%d"          # documentation range; must never appear on disk
-
-
-def free_port():
-    s = socket.socket(); s.bind(("127.0.0.1", 0)); p = s.getsockname()[1]; s.close(); return p
 
 
 class Base(unittest.TestCase):
@@ -18,22 +17,16 @@ class Base(unittest.TestCase):
         cls.q = os.path.join(d, "q", "pending.jsonl")
         cls.chip = os.path.join(d, "chipin.yml")
         cls.contrib = os.path.join(d, "contributions.yml")
-        cls.set_chip("{preview: [comment, challenge, edit, problem, solution, reason, metoo, answer, report], live: []}\nreview_days: 3")
+        cls.set_chip("{preview: [comment, challenge, edit, problem, solution, reason, metoo, answer, report], live: []}\nanswer_days: 3")
         open(cls.contrib, "w").write("records:\n- {id: o-owned1, kind: idea, by: Quiet Heron 1, parent: osos/I-001}\n")
-        cls.port = free_port()
-        assert cls.port != 8141
-        cls.proc = subprocess.Popen([sys.executable, os.path.join(ROOT, "say", "server.py"), "--port", str(cls.port), "--pending", cls.q,
-                                     "--site", "preview", "--chipin", cls.chip, "--contrib", cls.contrib], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-        for _ in range(50):
-            try:
-                cls.get("/say"); break
-            except OSError:
-                time.sleep(0.1)
+        os.mkdir(os.path.dirname(cls.q))
+        cls.enterClassContext(patch.multiple(server, PENDING=cls.q, CHIPIN=cls.chip, CONTRIB=cls.contrib,
+                                           SITE='preview', HITS=defaultdict(deque), PEN_DAY={}, HOUR=deque()))
         Base.n = 1; Base.ok = 0
 
     @classmethod
     def tearDownClass(cls):
-        cls.proc.terminate(); cls.proc.wait(); cls.tmp.cleanup()
+        cls.tmp.cleanup()
 
     @classmethod
     def set_chip(cls, ow):
@@ -41,16 +34,16 @@ class Base(unittest.TestCase):
 
     @classmethod
     def get(cls, path):
-        return json.load(urllib.request.urlopen("http://127.0.0.1:%d%s" % (cls.port, path)))
+        status, response = request(path)
+        assert status == 200
+        return json.loads(response)
 
     def post(self, body, addr=None):
         Base.n += 1
-        req = urllib.request.Request("http://127.0.0.1:%d/say" % self.port, json.dumps(body).encode(),
-                                     {"Content-Type": "application/json", "X-Forwarded-For": addr or (ADDR % (Base.n % 250 + 1) + "")})
-        try:
-            r = urllib.request.urlopen(req); j = json.load(r); Base.ok += r.status == 200 and body.get("kind") != "undo" and not j.get("duplicate"); return r.status, j
-        except urllib.error.HTTPError as e:
-            return e.code, json.load(e)
+        status, response = request('/say', json.dumps(body).encode(), address=addr or ADDR % (Base.n % 250 + 1))
+        data = json.loads(response)
+        Base.ok += status == 200 and body.get("kind") != "undo" and not data.get("duplicate")
+        return status, data
 
     def rows(self):
         return [json.loads(l) for l in open(self.q) if l.strip()]
@@ -114,7 +107,6 @@ class Say(Base):
         code, r = self.post({"project": "open", "part": "o-nothere", "kind": "answer", "state": "linked", "pen": pen_other})
         self.assertEqual(code, 403)
         # the owner: find the pen whose name is "Quiet Heron 1": none will match by chance, so write a record owned by a known pen
-        sys.path.insert(0, os.path.join(ROOT, "say")); import server
         name = server.pen_name("e" * 20)
         open(self.contrib, "a").write("- {id: o-mine, kind: idea, by: %s}\n" % name)
         code, r = self.post({"project": "open", "part": "o-mine", "kind": "answer", "state": "not-linked", "reason": "does not fit", "target": "o-x1", "pen": "e" * 20})
@@ -144,7 +136,6 @@ class Say(Base):
         c, r = self.post({"project": "open", "part": "osos/I-001", "kind": "comment", "text": "flood over"})
         self.assertEqual(c, 429); self.assertIn("slowed", r["error"])
         # a pen that already has something published may still write
-        sys.path.insert(0, os.path.join(ROOT, "say")); import server
         open(self.contrib, "a").write("- {id: o-old, kind: idea, by: %s}\n" % server.pen_name("g" * 20))
         c, r = self.post({"project": "open", "part": "osos/I-001", "kind": "comment", "text": "trusted here", "pen": "g" * 20})
         self.assertEqual(c, 200, r)
@@ -173,7 +164,7 @@ class Trail(Base):
             c, r = self.post(dict(extra, project="open", part="osos/I-001", kind=kind, pen=pen)); self.assertEqual(c, 200); ids.append(r["id"])
         m = self.mine(pen)
         self.assertEqual([w["seen"] for w in m["waiting"]], [False] * 3)
-        self.assertEqual(m["review_days"], 3)
+        self.assertEqual(m["answer_days"], 3)
         self.queue_cli("list")
         self.assertEqual([w["seen"] for w in self.mine(pen)["waiting"]], [True] * 3)
         # decline with a reason: state and reason, no words, anywhere the sender can read
@@ -207,7 +198,7 @@ class Trail(Base):
         open(self.q, "w").write("".join(json.dumps(r) + "\n" for r in rows))
         self.assertEqual(self.mine(pen)["returned"], [])
         # paused_until in the future: the form is told, new writing is refused with the date, a past date is ignored
-        self.__class__.set_chip("{preview: [comment], live: []}\nreview_days: 2\npaused_until: \"2999-12-20\"")
+        self.__class__.set_chip("{preview: [comment], live: []}\nanswer_days: 2\npaused_until: \"2999-12-20\"")
         self.assertEqual(self.get("/say")["paused_until"], "2999-12-20")
         c, r = self.post({"project": "open", "part": "osos/I-001", "kind": "comment", "text": "hello", "pen": pen}); self.assertEqual(c, 503); self.assertIn("2999-12-20", r["error"])
         self.__class__.set_chip("{preview: [comment], live: []}\npaused_until: \"2020-01-01\"")

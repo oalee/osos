@@ -81,15 +81,14 @@
   function writing() {
     if (!pid) return;
     slots('metoo').forEach(function (h) {
-      var key = 'osos.metoo.' + pid, done = false; try { done = localStorage.getItem(key) === '1'; } catch (e) {}
+
       var mt = el('button', { type: 'button', 'class': 'metoo', 'aria-pressed': 'false' }, [el('span', { 'class': 'mt', text: T.metoo })]);
       var help = el('span', { 'class': 'metoohelp', text: T.metoo_help });
       function mark() { mt.setAttribute('aria-pressed', 'true'); mt.disabled = true; mt.querySelector('.mt').textContent = T.metoo_done; help.textContent = T.metoo_received; }
-      if (done) mark();
       mt.onclick = function () {
         mt.disabled = true;
         post({ project: 'problems', part: pid, kind: 'metoo', text: '' }).then(function (a) {
-          if (a[0] === 200 && a[1].ok) { try { localStorage.setItem(key, '1'); } catch (e) {} mark(); }
+          if (a[0] === 200 && a[1].ok) { mark(); }
           else { mt.disabled = false; help.textContent = a[1].error || T.sending_failed; }
         }).catch(function () { mt.disabled = false; help.textContent = T.sending_failed; });
       };
@@ -115,7 +114,14 @@
   if (box) (function () {
     var items = Array.prototype.slice.call(box.querySelectorAll('li.pos')), key = 'osos.pos.' + pid, mine = {}, cur = 0;
     try { mine = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (x) { mine = {}; }
-    function save() { try { localStorage.setItem(key, JSON.stringify(mine)); } catch (x) {} }
+    var remember = el('input', {type: 'checkbox'});
+    box.querySelector('.posnav').appendChild(el('label', {}, [remember,
+      document.documentElement.lang === 'fa' ? ' پاسخ‌ها روی این دستگاه بماند' : ' Remember my answers on this device']));
+    function save() { if (remember.checked) try { localStorage.setItem(key, JSON.stringify(mine)); } catch (x) {} }
+    remember.onchange = function () {
+      if (remember.checked) save();
+      else try { localStorage.removeItem(key); } catch (x) {}
+    };
     var CH = [['agree', T.pos_agree], ['disagree', T.pos_disagree], ['unsure', T.pos_unsure]];
     var back = el('button', { type: 'button', 'class': 'posbtn', text: '\u2039 ' + T.pos_back });
     var next = el('button', { type: 'button', 'class': 'posbtn', text: T.pos_next + ' \u203a' });
@@ -155,7 +161,7 @@
         you.appendChild(el('p', { 'class': 'yourest' }, [fmt(T.you_rest, { n: n }) + ' ', el('a', { href: '#proposals', text: '\u203a' })]));
       });
       var clr = el('button', { type: 'button', 'class': 'posbtn soft', text: T.you_clear });
-      clr.onclick = function () { mine = {}; save(); items.forEach(paint); summary(); var m = el('p', { 'class': 'saymsg', role: 'status', text: T.you_cleared }); you.appendChild(m); };
+      clr.onclick = function () { mine = {}; try { localStorage.removeItem(key); } catch (x) {} items.forEach(paint); summary(); var m = el('p', { 'class': 'saymsg', role: 'status', text: T.you_cleared }); you.appendChild(m); };
       you.appendChild(clr);
     }
     function show(i) {

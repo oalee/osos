@@ -11,9 +11,10 @@ ideas_live: true
 # The say service reads this at each request (say/server.py --site preview|live), so a change needs no restart.
 open_writing: {preview: [comment, idea, feature, topic, offer, challenge, edit, problem, solution, reason, metoo, answer, report, proposal], live: []}
 # How long a person takes to read what is sent (the form promises it), and, when the reviewer is away, the first day writing is open again.
-review_days: 3
+answer_days: 7
 paused_until: ""
 
-join_days: 7
 ask_to_join: {preview: false, live: false}
 wlf_text: false
+# Receipt holders can delete a still-waiting note after a second POST.
+receipt_withdraw: false

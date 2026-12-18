@@ -127,10 +127,8 @@ class Site:
             self.fa_voice = yaml.safe_load(open(os.path.join(ROOT, "video/fa-voice.yml"), encoding="utf-8")) or {}
         except (OSError, yaml.YAMLError):
             self.fa_voice = {}
-        self.review_days = 3
-        m = re.search(r"^review_days:\s*(\d+)", open(os.path.join(ROOT, "site/chipin.yml"), encoding="utf-8").read(), re.M) if os.path.exists(os.path.join(ROOT, "site/chipin.yml")) else None
-        if m:
-            self.review_days = int(m.group(1))
+        with open(os.path.join(ROOT, "site/chipin.yml"), encoding="utf-8") as settings:
+            self.answer_days = yaml.safe_load(settings)["answer_days"]
 
     # ---- words
     def w(self, lang, key, **kw):
@@ -546,7 +544,7 @@ class Site:
         data = {"lang": lang, "part": self.d["say"]["part"].format(script=v["scripts"][lang]), "kind": self.d["say"]["kind"], "max": self.d["say"]["max"],
                 "base": f["base"], "mine": "/explore/#/me",
                 "w": {k: W(k) for k in ("sg_label", "sg_why", "sg_diff", "sg_none", "sg_send", "sg_cancel", "sg_checking", "sg_closed", "sg_sent", "sg_mine", "sg_fail", "sg_same")}}
-        data["w"]["sg_open"] = W("sg_open", days=self.num(lang, self.review_days))
+        data["w"]["sg_open"] = W("sg_open", days=self.num(lang, self.answer_days))
         main = ('<main class="vp-main" id="main">%s<header class="vp-head"><h1>%s</h1>%s%s%s</header>'
                 '<div class="vp-top"><div class="vp-watch">%s</div>%s</div>%s%s%s%s</main>\n'
                 '<script type="application/json" id="vp-data">%s</script>\n<script src="/en/_app/video.js" defer></script>\n</body>\n</html>\n'

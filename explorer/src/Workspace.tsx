@@ -286,9 +286,9 @@ function Navigator({ g, cur, only }: { g: G; cur?: N; only?: string }) {
 }
 
 // ---- the quick switcher: Ctrl or Cmd with K, type some letters of a title, Enter ----
-const RECENT = "osos.ws.recent";
-const recent = (): string[] => { try { return JSON.parse(sessionStorage.getItem(RECENT) || "[]"); } catch { return []; } };
-export function remember(id: string) { try { sessionStorage.setItem(RECENT, JSON.stringify([id, ...recent().filter((x) => x !== id)].slice(0, 8))); } catch { /* no storage */ } }
+let visited: string[] = [];
+const recent = () => visited;
+export function remember(id: string) { visited = [id, ...visited.filter((x) => x !== id)].slice(0, 8); }
 function score(title: string, q: string): number {
   const t = title.toLowerCase(), at = t.indexOf(q);
   if (at >= 0) return 1000 - at - t.length / 100;

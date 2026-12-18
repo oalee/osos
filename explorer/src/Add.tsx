@@ -4,18 +4,27 @@ import { Mark, slugOf, useInvite } from "./common";
 import { href } from "./router";
 
 // The Add screen (docs/UX-DESIGN.md section 6, first three choices): comment, an idea, a feature for OSOS. Everything goes through the /say service into the
-// private queue; nothing shows in public before a person has read it. A draft is kept in this browser until it is sent, so a reload or a closed service loses nothing.
-export const PEN = "osos.pen", DRAFT = "osos.draft";
-export const pen = () => { try { return localStorage.getItem(PEN) || ""; } catch { return ""; } };
+// private queue. Keep drafts in memory only.
+import { mine, pen, usePen } from "./pen";
+export { pen };
+
+export function Remember({ value, change }: { value: boolean; change: (v: boolean) => void }) {
+  return <label class="check"><input type="checkbox" checked={value} onChange={(e) => change(e.currentTarget.checked)} />
+    Remember me on this device. Leave off on a shared device.</label>;
+}
+
+export function Receipt({ code }: { code: string }) {
+  return code ? <p>Write down your private code <bdi>{code}</bdi>. <a href="/contribute/status/">Check a receipt</a></p> : null;
+}
+
 interface Mine { id: string; part: string; kind: string; title: string; text: string }
-interface Status { open: boolean; name: string; waiting: Mine[]; review_days?: number }
+interface Status { open: boolean; name: string; waiting: Mine[]; answer_days?: number }
 
 let status: Promise<Status | null> | null = null;
 export function loadStatus(fresh = false): Promise<Status | null> {
   if (fresh || !status) {
-    const p = pen();
-    status = fetch("/say" + (p ? "?mine=" + encodeURIComponent(p) : ""), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null))
-      .then((j) => (j && j.ok ? { open: !!j.open, name: j.name || "", waiting: j.waiting || [], review_days: j.review_days } : null)).catch(() => null);
+    status = mine().then((r) => (r.ok ? r.json() : null))
+      .then((j) => (j && j.ok ? { open: !!j.open, name: j.name || "", waiting: j.waiting || [], answer_days: j.answer_days } : null)).catch(() => null);
   }
   return status;
 }
@@ -46,7 +55,7 @@ export function YourTurn({ g, n }: { g: G; n: N }) {
   );
   const bar = ready(set.bar), rest = ready(set.more);
   const act = (x: Act) => {
-    if (x.action === "metoo") { post({ project: "open", pen: pen(), part: n.id, kind: "metoo" }).then(({ ok, j }) => { if (ok) { try { localStorage.setItem(PEN, j.pen); } catch { /* no storage */ } } setMsg(ok ? "Sent. A person reads it before it shows." : j.error || "That could not be sent."); setMore(false); }); }
+    if (x.action === "metoo") { post({ project: "open", pen: pen(), part: n.id, kind: "metoo" }).then(({ ok, j }) => { if (ok) usePen(j.pen); setMsg(ok ? "Sent. A person reads it before it shows. " + (j.receipt || "") : j.error || "That could not be sent."); setMore(false); }); }
   };
   const btn = (x: Act, cls: string) => x.action ? <button type="button" class={"btn " + cls} onClick={() => act(x)}>{x.label}</button> : <a class={"btn " + cls} href={href(x.to!, { on: n.id })}>{x.label}</a>;
   return (
@@ -58,7 +67,7 @@ export function YourTurn({ g, n }: { g: G; n: N }) {
           {rest.length > 0 && <button type="button" class="btn alt more" ref={opener} aria-haspopup="dialog" aria-expanded={more} aria-label="More ways to take part" onClick={() => setMore(true)}>⋯</button>}
           <ul class="ytside" aria-label="More ways to take part">{rest.map((x) => <li>{x.action ? <button type="button" class="lk" onClick={() => act(x)}>{x.label}</button> : <a href={href(x.to!, { on: n.id })}>{x.label}</a>}</li>)}</ul>
           {msg && <p class="small" role="status">{msg}</p>}
-          <p class="muted small ytnote">A person reads everything before it shows{s.review_days ? ", usually within " + s.review_days + " days" : ""}.</p>
+          <p class="muted small ytnote">A person reads everything before it shows{s.answer_days ? ", usually within " + s.answer_days + " days" : ""}.</p>
           {more && (
             <div class="sheet" role="dialog" aria-modal="true" aria-label="What do you want to do?">
               <div class="sheetbox">
@@ -139,17 +148,15 @@ const HEAD: Record<Kind, string> = { comment: "Comment", idea: "An idea", featur
 export function Add({ g, kind, params }: { g: G; kind: string; params: URLSearchParams }) {
   const [s, reload] = useStatus();
   const [f, setF] = useState<Form>(() => {
-    let d: Partial<Form> = {};
-    try { d = JSON.parse(localStorage.getItem(DRAFT) || "{}"); } catch { /* no draft */ }
-    const k = (KINDS.includes(kind as Kind) ? kind : d.kind || "") as Kind | "";
-    const start = { ...EMPTY, ...(k && d.kind === k ? d : {}), kind: (k || "comment") as Kind };
+    const start = { ...EMPTY, kind: (KINDS.includes(kind as Kind) ? kind : "comment") as Kind };
     for (const key of ["on", "area", "text", "sub"] as const) { const v = params.get(key); if (v) start[key] = v; }
     if (params.get("on") && start.kind === "idea") { start.builds = params.get("on")!; start.on = ""; }
     return start;
   });
+  const [remember, setRemember] = useState(false);
   const [chosen, setChosen] = useState(!!kind);
-  const [busy, setBusy] = useState(false), [err, setErr] = useState(""), [sent, setSent] = useState<{ id: string; name: string; pen: string; back: string } | null>(null);
-  const set = (p: Partial<Form>) => { const n = { ...f, ...p }; setF(n); try { localStorage.setItem(DRAFT, JSON.stringify(n)); } catch { /* no storage: the draft lasts until the page closes */ } };
+  const [busy, setBusy] = useState(false), [err, setErr] = useState(""), [sent, setSent] = useState<{ id: string; name: string; receipt: string; pen: string; back: string } | null>(null);
+  const set = (p: Partial<Form>) => setF({ ...f, ...p });
   useEffect(() => { setChosen(!!kind); }, [kind]);
   const areas = g.nodes.filter((n) => n.kind === "area"), personas = g.nodes.filter((n) => n.kind === "persona"), infras = g.nodes.filter((n) => n.kind === "infrastructure");
   const text = f.kind === "idea" || f.kind === "problem" || f.kind === "solution" ? f.title : f.kind === "feature" ? f.title + " " + f.text : "";
@@ -186,8 +193,8 @@ export function Add({ g, kind, params }: { g: G; kind: string; params: URLSearch
     post({ project: "open", pen: pen(), ...body }).then(({ ok: good, j }) => {
       setBusy(false);
       if (!good) return setErr(j.error || "That could not be sent. Your draft is kept here.");
-      try { localStorage.setItem(PEN, j.pen); localStorage.removeItem(DRAFT); } catch { /* no storage */ }
-      window.scrollTo(0, 0); setSent({ id: j.id, name: j.pseudonym, pen: j.pen, back: f.on || f.builds }); setF({ ...EMPTY, kind: f.kind }); reload();
+      usePen(j.pen, remember);
+      window.scrollTo(0, 0); setSent({ id: j.id, name: j.pseudonym, pen: j.pen, receipt: j.receipt, back: f.on || f.builds }); setF({ ...EMPTY, kind: f.kind }); reload();
     }).catch(() => { setBusy(false); setErr("That could not be sent. Your draft is kept here."); });
   };
 
@@ -196,7 +203,7 @@ export function Add({ g, kind, params }: { g: G; kind: string; params: URLSearch
   return (
     <div class="addp">
       <h1>{chosen ? HEAD[f.kind] : "Add"}</h1>
-      {s !== undefined && !ok && <p class="notice small" role="status">Writing opens soon. You can write now; your draft is kept in this browser.</p>}
+      {s !== undefined && !ok && <p class="notice small" role="status">Writing opens soon. You can write now; keep this page open while you write.</p>}
       {!chosen ? (
         <>
           <p class="lead">{ch?.question ?? "What do you want to add?"}</p>
@@ -256,24 +263,26 @@ export function Add({ g, kind, params }: { g: G; kind: string; params: URLSearch
               <ul>{like.map((n) => <li><span><Mark g={g} kind={n.kind} />{n.title}</span> <button type="button" class="ghost" onClick={() => { set({ kind: "comment", on: n.id, text: "" }); }}>Comment there</button></li>)}</ul>
             </div>
           )}
-          <p class="muted small">{s?.name ? "You write as " + s.name + ". " : "You get a made-up name; no account, and your address is not stored. "}A person reads it before it shows{s?.review_days ? ", usually within " + s.review_days + " days" : ""}. It is public once approved.</p>
+          <Remember value={remember} change={setRemember} />
+          <p class="muted small">{s?.name ? "You write as " + s.name + ". " : "You get a made-up name. No account needed. "}A person reads it before it shows{s?.answer_days ? ", usually within " + s.answer_days + " days" : ""}. It is public once approved.</p>
           {err && <p class="err" role="alert">{err}</p>}
-          <p class="acts"><button type="submit" class="btn" disabled={busy || !ok}>{ok ? "Send for review" : "Writing opens soon"}</button><a class="ghost" href={f.on ? href("/r/" + f.on) : "#/people"} onClick={() => { /* the draft stays */ }}>Cancel</a></p>
+          <p class="acts"><button type="submit" class="btn" disabled={busy || !ok}>{ok ? "Send for review" : "Writing opens soon"}</button><a class="ghost" href={f.on ? href("/r/" + f.on) : "#/people"}>Cancel</a></p>
         </form>
       )}
     </div>
   );
 }
 
-function Sent({ g, sent, back }: { g: G; sent: { id: string; name: string; pen: string }; back: string }) {
+function Sent({ g, sent, back }: { g: G; sent: { id: string; name: string; receipt: string; pen: string }; back: string }) {
   const [msg, setMsg] = useState("");
   const [undone, setUndone] = useState(false);
   const copy = () => { (navigator.clipboard?.writeText(sent.pen) ?? Promise.reject()).then(() => setMsg("Copied."), () => setMsg("Your key: " + sent.pen)); };
-  const undo = () => post({ project: "open", part: sent.id, kind: "undo", pen: pen() }).then(() => setUndone(true));
+  const undo = () => post({ project: "open", part: sent.id, kind: "undo", pen: sent.pen }).then(({ ok }) => ok ? setUndone(true) : setMsg("Could not take it back."));
   const rec = back ? g.by.get(back) : null;
   return (
     <div class="addp">
       <h1>{undone ? "Taken back" : "Sent for review"}</h1>
+      {!undone && <Receipt code={sent.receipt} />}
       {!undone && <p class="lead">You are {sent.name} here. A person reads it first; it is public once approved.</p>}
       <p class="muted small">{sent.name} is a name made up for this browser. Keep the key to write as the same name later; without it the name cannot be recovered.</p>
       <p class="acts"><button type="button" class="btn alt" onClick={copy}>Copy my key</button>{!undone && <button type="button" class="ghost" onClick={undo}>Undo</button>}</p>
@@ -289,7 +298,8 @@ export function Me() {
   return (
     <div class="addp">
       <h1>What I sent</h1>
-      <p class="muted small">{s?.name ? "You are " + s.name + ". " : ""}The name lives in this browser and cannot be recovered without the key.</p>
+      <a href="/contribute/status/">Check a receipt</a>
+      <p class="muted small">{s?.name ? "You are " + s.name + ". " : ""}Keep your key to use this name again.</p>
       {s === undefined ? <p class="muted">Loading…</p> : !s?.waiting.length ? <p class="muted">Nothing is waiting for review.</p> : (
         <ul class="mine">{s.waiting.map((m) => (
           <li><b>{m.title || m.text}</b><span class="pill">Waiting for review</span>{" "}

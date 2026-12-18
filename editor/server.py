@@ -32,7 +32,8 @@ sys.path.insert(0, str(HERE.parent))
 import marks
 from say import reader_reports, join_requests
 
-REPORT_ROUTES = {"/api/reader-reports/appeal", "/api/reader-reports", "/api/reader-reports/inbox"}
+REPORT_FORMS = {"/api/reader-reports/form", "/api/reader-reports/status"}
+REPORT_ROUTES = REPORT_FORMS | {"/api/reader-reports/appeal", "/api/reader-reports", "/api/reader-reports/inbox"}
 STATIC = HERE / "static"
 DEFAULT_ROOTS = [
     {"label": "Site", "path": str(HERE.parent / "site")},
@@ -2115,6 +2116,11 @@ def make_handler(store, port, public_host):
             queue = getattr(store, 'reports', None)
             if queue is None:
                 raise Api(404, "Reports closed")
+            if path in REPORT_FORMS:
+                from say import report_form
+                if not limits.ok(("reports", False, self.client()), 20):
+                    raise Api(429, "Slow down")
+                return report_form.respond(self, store, path, auth.test_account(auth.user_for_cookie(self.session_cookie())))
             if path.endswith("/appeal"):
                 raise Api(501, "Appeals are not open yet")
             private = path == "/api/reader-reports/inbox"

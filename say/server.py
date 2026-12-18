@@ -15,7 +15,7 @@ POST /say with project "reply": a reply on a record, ONLY with a valid invite to
 POST /say with project "open": writing that is open to everyone, no invite (docs/PLAN-2026-12-11-PROFILES-IDEAS.md section 8): {project:"open",
                          part:"<record id>" (an idea or feature may name an area/<id> or infrastructure/<id> instead), kind: comment|idea|feature|topic|offer, text,
                          title? (idea, feature), link?: answers|relates-to|builds-on, area? and persona? (idea, feature), pen?}. "pen" is a random
-                         token the reader's browser keeps; the public name is derived from it ("Quiet Heron 4821"), so one reader keeps one name
+                         token the reader may choose to keep; the public name is derived from it ("Quiet Heron 4821"), so one reader keeps one name
                          with no account. The answer gives id, pseudonym and pen. kind "undo" (part = message id, same pen) takes it back.
                          Only when site/chipin.yml open_writing says so for this site (--site preview|live); else 403 and nothing is stored.
 GET  /say?mine=PEN       {"ok": true, "open": bool, "waiting": [{id, part, kind, title}]}: what this reader sent that still waits for review.
@@ -24,7 +24,7 @@ GET  /say?mine=PEN       {"ok": true, "open": bool, "waiting": [{id, part, kind,
                          source?; part = the solution, idea or proposal), metoo (no words; part = the problem), answer (state, reason; part = a record the
                          pen owns, target? = the contribution answered), report (code; part = the contribution). Each kind has its own switch.
 GET /say?mine=PEN also gives "outcomes" (what the reviewer did: state seen|published|returned|not-published, a reason code and note, never the words),
-                         "returned" (a returned draft, to open again in the form), "review_days" and "paused_until" (docs/DESIGN-2026-12-12-CONTRIBUTE.md
+                         "returned" (a returned draft, to open again in the form), "answer_days" and "paused_until" (docs/DESIGN-2026-12-12-CONTRIBUTE.md
                          section 5.1, ticket W2). Outcomes live in outcomes.jsonl beside the queue (chmod 600, same backup folder), 90 days.
 Binds to 127.0.0.1 only; the site's Caddy would forward /say here once the author has said yes (not yet).
 
@@ -38,12 +38,13 @@ mode); 500 characters for a reason, 4000 each for the old and new text of an edi
 """
 import argparse, collections, fcntl, hashlib, json, os, re, sys, threading, time
 from datetime import datetime
+from urllib.parse import parse_qsl, urlsplit
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 if __package__:
-    from . import join_requests
+    from . import join_requests, receipts, status_page
 else:
-    import join_requests
+    import join_requests, receipts, status_page
 
 PENDING = join_requests.DEFAULT_PENDING
 INVITES = None            # private invites file (tools/chipin.py); default: invites.json next to the queue
@@ -165,10 +166,12 @@ def outcomes_path(pending=None):
     return os.path.join(os.path.dirname(pending or PENDING), "outcomes.jsonl")
 
 
-def add_outcome(pending, pen_hash, mid, kind, part, state, code="", note="", ref=""):
+def add_outcome(pending, pen_hash, mid, kind, part, state, code="", note="", ref="", receipt_hash="", credit=""):
     """one line per thing the reviewer did, with NO words of the sender; the caller holds the queue lock"""
     row = {"id": mid, "pen": pen_hash, "kind": kind, "part": part, "state": state, "code": code, "note": note, "ref": ref,
            "date": datetime.now().strftime("%Y-%m-%d")}
+    if receipt_hash:
+        row.update(receipt_hash=receipt_hash, credit=credit)
     fd = os.open(outcomes_path(pending), os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
     with os.fdopen(fd, "a", encoding="utf-8") as f:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
@@ -266,8 +269,8 @@ def paused_until():
         return ""
 
 
-def review_days():
-    v = chipin_value("review_days")
+def answer_days():
+    v = chipin_value("answer_days")
     return int(v) if v.isdigit() else 0
 
 
@@ -409,9 +412,48 @@ class H(BaseHTTPRequestHandler):
         xf = self.headers.get("X-Forwarded-For")
         return xf.split(",")[-1].strip() if xf else self.client_address[0]
 
+    def receipt_post(self, n):
+        if limited("lookup:" + self.addr(), 60):
+            return self.send(429, {"error": "Please try later."})
+        if (self.headers.get_content_type() != 'application/x-www-form-urlencoded'
+                or self.headers.get("Transfer-Encoding") or len(self.headers.get_all("Content-Length", [])) != 1
+                or self.headers.get('Sec-Fetch-Site', 'same-origin') != 'same-origin'):
+            return self.send(403, {"error": "Same site only."})
+        lang = 'en'
+        try:
+            origin = self.headers.get('Origin')
+            if origin and urlsplit(origin).netloc != self.headers.get('Host'):
+                return self.send(403, {"error": "Same site only."})
+            data = join_requests.unique(parse_qsl(self.rfile.read(n).decode(), keep_blank_values=True,
+                                                   strict_parsing=True, max_num_fields=12))
+            lang = 'fa' if data.pop('lang', '') == 'fa' else 'en'
+            if self.path == '/say?join-form':
+                if SITE != 'live' or not join_requests.enabled():
+                    return self.send(403, {"enabled": False})
+                if limited(self.addr()):
+                    return self.send(429, {"error": "Please try later."})
+                values, track = join_requests.validate(dict(data, kind='join'))
+                code = receipts.issue()
+                if not values['website'] and not join_requests.Inbox(PENDING).submit(values, track, receipts.digest(code)):
+                    return self.send(429, {"error": "Please try later."})
+                return status_page.send(self, status_page.page(lang, answer_days(), code=code, issued=True))
+            action = data.pop('action', 'show')
+            if set(data) != {'code'} or action not in ('show', 'confirm', 'withdraw'):
+                raise ValueError()
+            code = data['code']
+            row = receipts.lookup(PENDING, code, undo=action == 'withdraw',
+                                  can_withdraw=chipin_value('receipt_withdraw') == 'true')
+            return status_page.send(self, status_page.page(lang, answer_days(), row, code=code, confirm=action == 'confirm'))
+        except (ValueError, KeyError, OSError, join_requests.sqlite3.Error):
+            return status_page.send(self, status_page.page(lang, answer_days(), {'state': 'unavailable'}), 400)
+
     def do_GET(self):
         if self.path.split("?")[0].rstrip("/") == "/say":
             q = self.path.partition("?")[2]
+            if q in ('join-form', 'join-form&lang=en', 'join-form&lang=fa'):
+                if SITE != 'live' or not join_requests.enabled():
+                    return self.send(403, {"enabled": False})
+                return status_page.send(self, status_page.intake('fa' if q.endswith('=fa') else 'en', answer_days()))
             if q == "join":
                 return self.join()
             m = re.search(r"(?:^|&)invite=([A-Za-z0-9_-]{16,80})(?:&|$)", q)
@@ -421,12 +463,15 @@ class H(BaseHTTPRequestHandler):
                                                               "question": inv.get("question") or {}, "id": inv.get("id", "")}})
             mm = re.search(r"(?:^|&)mine=([A-Za-z0-9_-]{16,80})(?:&|$)", q)
             if mm and not limited("g" + self.addr(), 60):
-                prune()
-                return self.send(200, {"ok": True, "open": open_on(), "kinds": sorted(open_kinds()), "name": pen_name(mm.group(1)), "waiting": waiting_of(token_hash(mm.group(1))),
-                                              "returned": waiting_of(token_hash(mm.group(1)), True), "outcomes": outcomes_of(token_hash(mm.group(1))),
-                                              "review_days": review_days(), "paused_until": paused_until()})
-            return self.send(200, {"ok": True, "open": open_on(), "kinds": sorted(open_kinds()), "review_days": review_days(), "paused_until": paused_until()})
+                return self.mine(mm.group(1))
+            return self.send(200, {"ok": True, "open": open_on(), "kinds": sorted(open_kinds()), "answer_days": answer_days(), "paused_until": paused_until()})
         self.send(404, {"error": "not found"})
+
+    def mine(self, pen):
+        prune()
+        return self.send(200, {"ok": True, "open": open_on(), "kinds": sorted(open_kinds()), "name": pen_name(pen), "waiting": waiting_of(token_hash(pen)),
+                                      "returned": waiting_of(token_hash(pen), True), "outcomes": outcomes_of(token_hash(pen)),
+                                      "answer_days": answer_days(), "paused_until": paused_until()})
 
     def join(self, data=None):
         if SITE != "live" or not join_requests.enabled():
@@ -450,7 +495,7 @@ class H(BaseHTTPRequestHandler):
             return self.send(503, {"error": "Requests unavailable."})
 
     def do_POST(self):
-        if self.path.split("?")[0].rstrip("/") != "/say":
+        if self.path.split("?")[0].rstrip("/") != "/say" and self.path != "/contribute/status/":
             return self.send(404, {"error": "not found"})
         try:
             n = int(self.headers.get("Content-Length") or 0)
@@ -459,11 +504,17 @@ class H(BaseHTTPRequestHandler):
         if n < 0 or n > MAX_EDIT_BODY:
             return self.send(413, {"error": "That message is too long."})
         try:
+            if self.path in ('/say?status', '/say?join-form', '/contribute/status/'):
+                return self.receipt_post(n)
             d = json.loads(self.rfile.read(n) or b"{}", object_pairs_hook=join_requests.unique)
             if not isinstance(d, dict):
                 raise ValueError
         except (ValueError, RecursionError):
             return self.send(400, {"error": "That could not be read."})
+        if set(d) == {'mine'} and isinstance(d['mine'], str) and PEN.fullmatch(d['mine']):
+            if limited('g' + self.addr(), 60):
+                return self.send(429, {"error": "Please try later."})
+            return self.mine(d['mine'])
         if n > MAX_BODY and clean(d.get("kind", ""), 20) not in ("edit", "proposal"):
             return self.send(413, {"error": "That message is too long."})
         if limited(self.addr()):
@@ -634,10 +685,12 @@ class H(BaseHTTPRequestHandler):
                 if SLUG.match(v):
                     msg[f] = v
         msg.update(extra)
+        code = receipts.issue()
+        msg['receipt_hash'] = receipts.digest(code)
         if not store(msg):
             return self.send(503, {"error": "The box is full for now. Please try again later."})
         count_accepted(ph, now)
-        self.send(200, {"ok": True, "id": msg["id"], "pseudonym": msg["pseudonym"], "pen": pen})
+        self.send(200, {"ok": True, "id": msg["id"], "pseudonym": msg["pseudonym"], "pen": pen, "receipt": code})
 
     def log_message(self, *a):      # no access log: it would hold addresses
         pass
