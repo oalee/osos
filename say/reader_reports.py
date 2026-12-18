@@ -1,6 +1,5 @@
 """Private moderation store with explicit, human-written public summaries."""
 from contextlib import closing
-import hmac
 import json
 from pathlib import Path
 import re
@@ -32,7 +31,9 @@ class Queue:
         self.path = directory / 'reports.sqlite'
         if directory.stat().st_mode & 0o077 or self.path.is_symlink():
             raise PermissionError('Use a private directory')
-        self.secret, self.scan = secret, scan
+        # Short-lived, process-local rate buckets. Never persist an address or its hash.
+        self.recent = {}
+        self.scan = scan
         with closing(sqlite3.connect(self.path)) as db:
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS reviews (
@@ -56,7 +57,7 @@ class Queue:
             if re.search(r'[\x00-\x08\x0b-\x1f\x7f\ud800-\udfff\u202a-\u202e\u2066-\u2069]', text) or LINK.search(text) or self.scan(text):
                 raise ValueError('Leave out links and private words')
 
-    def submit(self, visitor, *, slug, lang, version, anchor, problem, quote='', before='', after='', evidence='', pen='', test_account=False):
+    def submit(self, visitor, *, slug, lang, version, anchor, problem, quote='', before='', after='', evidence='', pen='', test_account=False, receipt_hash=None):
         self.check()
         if (any(type(x) is not str for x in (visitor, slug, lang, anchor, problem, evidence, pen, quote, before, after))
                 or len(pen) > 48 or (pen and not all(c.isalpha() or c in ' -‌' for c in pen))
@@ -70,20 +71,24 @@ class Queue:
         self.validate(body)
         if test_account:
             body["test_account"] = True
-        token = hmac.new(self.secret, visitor.encode(), 'sha256').hexdigest()
-        receipt = secrets.token_urlsafe(24)
+        receipt = receipt_hash or secrets.token_urlsafe(24)
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute('BEGIN IMMEDIATE')
             now = time.time()
-            if db.execute('SELECT count(*) FROM reports WHERE visitor=? AND created>?',
-                          (token, now - 60)).fetchone()[0] >= 5:
+            self.recent = {addr: [r for r in rows if r[0] > now - 60]
+                           for addr, rows in self.recent.items() if rows[-1][0] > now - 60}
+            recent = self.recent.get(visitor, [])
+            if len(recent) >= 5:
                 raise Full('Try again in a minute')
+            if any(previous == anchor for _, previous in recent):
+                raise ValueError('This paragraph already has an open report')
             if (db.execute('SELECT count(*) FROM reports WHERE created>?', (now - 60,)).fetchone()[0] >= 60
                     or db.execute("SELECT count(*) FROM reports WHERE state='waiting'").fetchone()[0] >= 500):
                 raise Full('Queue busy')
             try:
                 db.execute('INSERT INTO reports(id,visitor,paragraph,created,body) VALUES(?,?,?,?,?)',
-                           (receipt, token, f'{slug}/{lang}/{anchor}', now, json.dumps(body)))
+                           (receipt, None, f'{slug}/{lang}/{anchor}', now, json.dumps(body)))
+                self.recent.setdefault(visitor, []).append((now, anchor))
             except sqlite3.IntegrityError:
                 raise ValueError('This paragraph already has an open report') from None
         return receipt

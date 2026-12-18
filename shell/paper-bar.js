@@ -62,6 +62,7 @@
       const title = tr('Report an error', 'گزارش خطا');
       dialog.setAttribute('aria-label', title);
       const form = node('form');
+      form.autocomplete = 'off';
       // AI draft, not reviewed by a person.
       form.append(node('h2', title), node('p', tr(
         'No email or account is needed, and your report stays private for human review. Only a reviewed summary and any public pen name you choose can appear here.',
@@ -104,6 +105,9 @@
           form.remove();
           status.replaceChildren(tr('Sent for review. Keep this private receipt. Appeals are not open yet. ',
             'برای بررسی ارسال شد. این رسید محرمانه را نگه دارید. هنوز امکان اعتراض وجود ندارد. '), node('bdi', result.receipt));
+          const check = node('a', tr('Check a receipt', 'پیگیری با کد رسید'));
+          check.href = '/' + panel.lang + '/contribute/status/';
+          status.append(' ', check);
         } catch {
           status.textContent = tr('Could not send. Check for links, personal details or a duplicate report.',
             'ارسال نشد. پیوند، اطلاعات شخصی یا گزارش تکراری را بررسی کنید.');
