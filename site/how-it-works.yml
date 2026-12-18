@@ -1,7 +1,8 @@
 # The page "How OSOS works", /en/how-it-works/ and /fa/how-it-works/ (docs/PAGE-MAP.md). Written by tools/how_page.py (build hook
-# tools/build_hooks/how-page.sh); styles shell/how.css. All words are here, none in code. The words of the diagram (`diagram`) are also
-# used by the diagram on the landing (tools/landing_home.py, `system` in site/landing.yml: the names of the places with their `href`
-# and the names of the steps), so the two pictures cannot disagree.
+# tools/build_hooks/how-page.sh); styles shell/how.css.
+# design.idea_steps supplies the landing's Wegener labels. design.cycle supplies both diagrams and the text copy.
+# Cycle and Farsi translation by GPT-6, 2026-12-18, AI draft, not reviewed by a person. The edit is hypothetical.
+# Source: site/problems/research-behind-paywalls.yml, first fact and first unknown (Piwowar et al., 2018).
 # Source: the author, 2026-12-17, on what open science means and on the platform's own design being open ("recursive design"); the
 # author's words are kept in the decisions record. The picture of the system follows docs/system/00-overview.md and the state of each
 # part follows docs/system/01-subsystems.md (both AI drafts, approved by neither the author nor anyone else yet; the page says so).
@@ -18,6 +19,8 @@ provenance:
   prompt: provenance/prompts/57-fable-how-osos-works.md
   date: "2026-12-17"
   human_reviewed: false
+  cycle_model: GPT-6
+  cycle_date: "2026-12-18"
 
 en:
   dir: ltr
@@ -26,7 +29,7 @@ en:
   kicker: "About OSOS"
   h1: "How OSOS works"
   lead: "OSOS is a place to do science in the open. This page is its system design for readers: what we mean by open, how the site is built today, each part of the system, and how the design itself can be changed."
-  ai: "AI draft (claude-fable-5-2), not reviewed by a person."
+  ai: "AI draft (claude-fable-5-2, diagram by GPT-6), not reviewed by a person."
   nav_label: "On this page"
   nav:
     - {text: "What open science means", href: "#open"}
@@ -58,38 +61,38 @@ en:
 
   design:
     h: "How OSOS is built to do it today"
-    sub: "There are six places to go. Five of them hold the science. Everything in them goes through the same four steps, and every step is kept."
-    diagram:
-      label: "How OSOS works, as a picture"
-      places_label: "Where you go"
-      places:
-        - {key: learn, name: "Learn", sub: "a topic", href: "/en/learn/"}
-        - {key: research, name: "Research", sub: "a study", href: "/en/projects/"}
-        - {key: papers, name: "Papers", sub: "a paper", href: "/en/papers/"}
-        - {key: ideas, name: "Ideas", sub: "an idea", href: "/explore/#/ideas"}
-        - {key: problems, name: "Problems", sub: "a problem", href: "/en/problems/"}
-        - {key: about, name: "About", sub: "OSOS itself", href: "/en/about/"}
-      show: "each page shows"
-      life_label: "The life of an idea"
+    idea_steps:
+      - {name: "Brought", sub: "who, and when"}
+      - {name: "Evidence", sub: "what it rests on"}
+      - {name: "Doubted", sub: "errors, questions"}
+      - {name: "Carried on", sub: "a new version"}
+    cycle:
+      intro: "Imagine an edit to our page on paywalls. Writing is by invitation. Only people decide."
       steps:
-        - {name: "Brought", sub: "who, and when"}
-        - {name: "Evidence", sub: "what it rests on"}
-        - {name: "Doubted", sub: "errors, questions"}
-        - {name: "Carried on", sub: "a new version"}
-      kept: "each step is kept in"
-      record: "The record, in Git"
-      record_sub: "every change: who made it, when and why"
-      legend_self: "OSOS's own design is in the same record and goes through the same steps."
-      legend_rule: "People decide. What an AI writes is labelled."
-      small_label: "The life of an idea on OSOS: brought, evidence, doubted, carried on. Every step is kept in the record, in Git, with who made it, when and why."
-    words_summary: "The picture in words"
-    words:
-      - "You go to one of six places: Learn (a page is about a topic), Research (a study), Papers (a paper), Ideas (an idea), Problems (a problem) and About (OSOS itself)."
-      - "In the five places that hold the science, a page is meant to show the same life in four steps. Brought: who brought it, and when. Evidence: what it rests on. Doubted: the errors and questions people raised. Carried on: what someone made of it next, such as a new version."
-      - "A step with nothing in it is shown as empty. An empty step is an invitation."
-      - "Every step is kept in the record. The record lives in Git, a tool from open-source software that keeps every change to a file: who made it, when and why."
-      - "People decide what is accepted. An AI may draft, and what it writes is labelled until a person has checked it."
-      - "The dashed line: the design of OSOS is kept in the same record and goes through the same four steps."
+        - name: A reader asks
+          href: /en/problems/research-behind-paywalls/
+          text: How much research is free to read?
+        - name: Contributors write
+          href: /en/contribute/#platform
+          text: Their public draft cites a 2018 study.
+          label: AI agent’s draft
+          sample: 28% was free.
+        - name: A reviewer checks
+          href: /en/problems/research-behind-paywalls/#known
+          text: "“Exactly 28%? The study says ‘at least’. Let’s add that.”"
+        - name: The author decides
+          href: /en/decisions/
+          text: "Public reply — “Accepted. The study gives a lower limit.”"
+        - name: The open record
+          href: /git/osos/osos/commits/branch/main/site/problems/research-behind-paywalls.yml
+          text: "Git keeps each edit. See who added “at least”, when and why."
+        - name: OSOS updates the page
+          href: /en/problems/research-behind-paywalls/#known
+          sample: At least 28% was free.
+          next: What share is free today?
+      other: We publish pages, papers and results this way.
+      platform: "Maintainers build OSOS this way too."
+      href: /en/how-it-works/#recursive
     state:
       h: "What works, and what does not yet"
       groups:
@@ -270,7 +273,7 @@ fa:   # AI draft translation, not checked by a native speaker
   kicker: "دربارهٔ OSOS"
   h1: "OSOS چگونه کار می‌کند"
   lead: "OSOS جایی برای علم‌ورزی در برابر چشم همه است. این صفحه طراحیِ سامانه را برای خواننده‌ها توضیح می‌دهد: منظور ما از «باز» چیست، سایت امروز چطور ساخته شده، هر بخشِ سامانه چه می‌کند، و خودِ طراحی چطور می‌تواند تغییر کند."
-  ai: "ترجمهٔ پیش‌نویس هوش مصنوعی (claude-fable-5-2)؛ هنوز هیچ فارسی‌زبانی آن را بازبینی نکرده است."
+  ai: "ترجمهٔ پیش‌نویس هوش مصنوعی (claude-fable-5-2، نمودار با GPT-6)؛ هنوز هیچ فارسی‌زبانی آن را بازبینی نکرده است."
   nav_label: "در این صفحه"
   nav:
     - {text: "علم باز یعنی چه", href: "#open"}
@@ -302,38 +305,38 @@ fa:   # AI draft translation, not checked by a native speaker
 
   design:
     h: "OSOS امروز چطور برای این ساخته شده"
-    sub: "شش جا برای رفتن هست. پنج تای آن‌ها علم را نگه می‌دارند. هر چیزی در آن‌ها از همان چهار گام می‌گذرد و هر گام نگه داشته می‌شود."
-    diagram:
-      label: "OSOS چگونه کار می‌کند، به شکل تصویر"
-      places_label: "کجا می‌روید"
-      places:
-        - {key: learn, name: "یادگیری", sub: "یک موضوع", href: "/fa/learn/"}
-        - {key: research, name: "پژوهش", sub: "یک پژوهش", href: "/fa/projects/"}
-        - {key: papers, name: "مقاله‌ها", sub: "یک مقاله", href: "/fa/papers/"}
-        - {key: ideas, name: "ایده‌ها", sub: "یک ایده", href: "/explore/?lang=fa#/ideas"}
-        - {key: problems, name: "مسئله‌ها", sub: "یک مسئله", href: "/fa/problems/"}
-        - {key: about, name: "درباره", sub: "خودِ OSOS", href: "/fa/about/"}
-      show: "هر صفحه نشان می‌دهد"
-      life_label: "زندگیِ یک ایده"
+    idea_steps:
+      - {name: "مطرح‌شده", sub: "چه کسی و کِی"}
+      - {name: "شواهد", sub: "به چه تکیه دارد"}
+      - {name: "مورد تردید", sub: "خطاها، پرسش‌ها"}
+      - {name: "ادامه‌یافته", sub: "نسخه‌ای تازه"}
+    cycle:
+      intro: "فرض کنیم صفحهٔ مقاله‌های پولی را ویرایش می‌کنیم. نوشتن فعلاً با دعوت است. فقط آدم‌ها تصمیم می‌گیرند."
       steps:
-        - {name: "مطرح‌شده", sub: "چه کسی و کِی"}
-        - {name: "شواهد", sub: "به چه تکیه دارد"}
-        - {name: "مورد تردید", sub: "خطاها، پرسش‌ها"}
-        - {name: "ادامه‌یافته", sub: "نسخه‌ای تازه"}
-      kept: "هر گام نگه داشته می‌شود در"
-      record: "سابقه، در گیت"
-      record_sub: "هر تغییر: چه کسی، کِی و چرا"
-      legend_self: "طراحیِ خودِ OSOS هم در همین سابقه است و از همین گام‌ها می‌گذرد."
-      legend_rule: "آدم‌ها تصمیم می‌گیرند. نوشتهٔ هوش مصنوعی برچسب دارد."
-      small_label: "زندگی یک ایده در OSOS: مطرح‌شده، شواهد، مورد تردید، ادامه‌یافته. هر گام در سابقه، در گیت، نگه داشته می‌شود: چه کسی، کِی و چرا."
-    words_summary: "تصویر به زبان نوشته"
-    words:
-      - "به یکی از شش جا می‌روید: یادگیری (هر صفحه دربارهٔ یک موضوع است)، پژوهش (یک پژوهش)، مقاله‌ها (یک مقاله)، ایده‌ها (یک ایده)، مسئله‌ها (یک مسئله) و درباره (خودِ OSOS)."
-      - "در پنج جایی که علم را نگه می‌دارند، قرار است هر صفحه همان زندگی را در چهار گام نشان بدهد. مطرح‌شده: چه کسی آن را آورده و کِی. شواهد: به چه چیزی تکیه دارد. مورد تردید: خطاها و پرسش‌هایی که دیگران مطرح کرده‌اند. ادامه‌یافته: کسی بعداً از آن چه ساخته، مثلاً نسخه‌ای تازه."
-      - "گامی که چیزی در آن نیست خالی نشان داده می‌شود. گامِ خالی یک دعوت است."
-      - "هر گام در سابقه نگه داشته می‌شود. سابقه در گیت است؛ گیت ابزاری از دنیای نرم‌افزار متن‌باز است که هر تغییرِ یک فایل را نگه می‌دارد: چه کسی، کِی و چرا."
-      - "آدم‌ها تصمیم می‌گیرند چه چیزی پذیرفته شود. هوش مصنوعی می‌تواند پیش‌نویس بنویسد، و نوشته‌اش تا وقتی کسی آن را بازبینی نکرده برچسب دارد."
-      - "خط‌چین: طراحیِ OSOS در همین سابقه نگه داشته می‌شود و از همین چهار گام می‌گذرد."
+        - name: خواننده می‌پرسد
+          href: /fa/problems/research-behind-paywalls/
+          text: چه سهمی از پژوهش‌ها را می‌توانم رایگان بخوانم؟
+        - name: همکاران می‌نویسند
+          href: /fa/contribute/#platform
+          text: در پیش‌نویس عمومی به پژوهشی در سال ۲۰۱۸ استناد می‌کنند.
+          label: پیش‌نویس هوش مصنوعی
+          sample: ۲۸٪ رایگان بود.
+        - name: بازبین منبع را می‌خواند
+          href: /fa/problems/research-behind-paywalls/#known
+          text: "دقیقاً ۲۸٪؟ در پژوهش آمده «دست‌کم». این واژه را اضافه کنیم."
+        - name: نویسنده تصمیم می‌گیرد
+          href: /fa/decisions/
+          text: "پاسخ علنی او — «می‌پذیرم، چون این رقم حد پایین برآورد است.»"
+        - name: سابقهٔ عمومی
+          href: /git/osos/osos/commits/branch/main/site/problems/research-behind-paywalls.yml
+          text: "گیت هر ویرایش را ثبت می‌کند. چه کسی، چه وقت و چرا «دست‌کم» را افزود؟"
+        - name: صفحه به‌روز می‌شود
+          href: /fa/problems/research-behind-paywalls/#known
+          sample: دست‌کم ۲۸٪ رایگان بود.
+          next: امروز چه سهمی رایگان است؟
+      other: صفحه‌ها، مقاله‌ها و نتایج را این‌طور منتشر می‌کنیم.
+      platform: "گردانندگان OSOS هم سایت را همین‌طور می‌سازند."
+      href: /fa/how-it-works/#recursive
     state:
       h: "چه چیزی کار می‌کند و چه چیزی هنوز نه"
       groups:

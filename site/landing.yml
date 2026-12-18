@@ -28,7 +28,7 @@ video:
 # are repeating different things, and the style and everything is bad"): each thing said once. Five blocks since the system block of the same day. Its words are here, except
 # things with their own single source: the vision sentence (the objective record, site/map/graph.yml, goals; `h1` below is only the
 # fallback, and in Farsi `vision` is the translation, used only while `of` is still the record's sentence), the definition of open
-# science (`open` in site/how-it-works.yml) and the names of the four steps and the six places (`design.diagram`, same file).
+# science (`open` in site/how-it-works.yml) and the four steps of an idea and the example edit (`design`, same file).
 # `vision_story` (Codex, LANDING-VISION-01) is kept but not shown. The page of 2026-12-17 (four cards, How it works, the Wegener
 # timeline) is history in Git; the older Landing V3 is in site/landing-2026-12-16.yml.
 # `idea.steps`, facts read on 2026-12-18: lecture in Frankfurt, 6 January 1912; book 1915; the jigsaw fit, fossils and rock on both
@@ -107,7 +107,7 @@ home:
     # LANDING-REDESIGN-02 (the author, 2026-12-18: "the landing page is not good, we are repeating different things, and the style and
     # everything is bad"): one story, each thing said once. `open`: per part of the author's definition (names and sentences are read
     # from `open.points` in site/how-it-works.yml, in that order) what exists here today and one link. `idea`: the four steps (names
-    # read from `design.diagram.steps` in site/how-it-works.yml, in that order) on one real idea. `close`: today, and the open record.
+    # read from `design.idea_steps` in site/how-it-works.yml, in that order) on one real idea. `close`: today, and the open record.
     # The four cards (`do`), the block `how`, the timeline `life` and the list `more` of 2026-12-17 are history in Git.
     open:
       today_label: 'Here today:'
@@ -136,18 +136,9 @@ home:
         text: New discoveries, such as the magnetism kept in old rocks, give it strong support. Geology accepts it, decades after
           Wegener died.
       source: {text: "Sources: NASA Earth Observatory, Alfred Wegener (2001); Wikipedia, Alfred Wegener (read 2026-12-18)", href: "https://science.nasa.gov/earth/earth-observatory/alfred-wegener"}
-    # LANDING-SYSTEM-01 (the author, 2026-12-18: "where is the system design page and where is the system explanation in the landing
-    # page (high level)?"): the system in one look, as a diagram in HTML and CSS. It replaced the paragraph `idea.record` and its link.
-    # The names of the six places and of the four steps are read from `design.diagram` in site/how-it-works.yml. About 55 words.
+    # The example and its links come from design.cycle in site/how-it-works.yml.
     system:
       h: How OSOS works
-      places_label: Six places
-      flow: each idea goes through
-      kept: each step is kept in
-      record: The record, in Git
-      record_sub: 'who, when, why'
-      rule: People decide. What an AI writes is labelled.
-      loop: OSOS's own design goes through the same steps.
       links:
       - {text: How OSOS works, href: /en/how-it-works/}
       - {text: The system design, href: '/en/how-it-works/#parts'}
@@ -227,16 +218,9 @@ home:
         text: کشف‌های تازه، مثلِ مغناطیسی که در سنگ‌های کهن مانده، از آن پشتیبانیِ محکمی می‌کنند. زمین‌شناسی آن را می‌پذیرد، دهه‌ها پس
           از مرگِ وگنر.
       source: {text: "منبع‌ها (به انگلیسی): رصدخانهٔ زمینِ ناسا، آلفرد وگنر (۲۰۰۱)؛ ویکی‌پدیا، آلفرد وگنر (خوانده‌شده در ۲۰۲۶-۱۲-۱۸)", href: "https://science.nasa.gov/earth/earth-observatory/alfred-wegener"}
-    # LANDING-SYSTEM-01, 2026-12-18. AI draft translation, not checked by a native speaker.
+    # The example and its links come from design.cycle in site/how-it-works.yml.
     system:
       h: OSOS چگونه کار می‌کند
-      places_label: شش جا
-      flow: هر ایده از این گام‌ها می‌گذرد
-      kept: هر گام نگه داشته می‌شود در
-      record: سابقه، در گیت
-      record_sub: 'چه کسی، کِی، چرا'
-      rule: آدم‌ها تصمیم می‌گیرند. نوشتهٔ هوش مصنوعی برچسب دارد.
-      loop: طراحیِ خودِ OSOS هم از همین گام‌ها می‌گذرد.
       links:
       - {text: OSOS چگونه کار می‌کند, href: /fa/how-it-works/}
       - {text: طراحیِ سامانه, href: '/fa/how-it-works/#parts'}

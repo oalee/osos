@@ -159,87 +159,61 @@ msgstr ""
 msgid "How OSOS is built to do it today"
 msgstr "OSOS امروز چطور برای این ساخته شده"
 
-# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
-# date=2026-12-17
+# AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-18
 #. type: Plain text
 #: how-it-works.md
-msgid ""
-"There are six places to go. Five of them hold the science. Everything in "
-"them goes through the same four steps, and every step is kept."
-msgstr ""
-"شش جا برای رفتن هست. پنج تای آن‌ها علم را نگه می‌دارند. هر چیزی در آن‌ها از "
-"همان چهار گام می‌گذرد و هر گام نگه داشته می‌شود."
+msgid "Imagine an edit to our page on paywalls. Writing is by invitation. Only people decide."
+msgstr "فرض کنیم صفحهٔ مقاله‌های پولی را ویرایش می‌کنیم. نوشتن فعلاً با دعوت است. فقط آدم‌ها تصمیم می‌گیرند."
 
-# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
-# date=2026-12-17
+# AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-18
 #. type: Plain text
 #: how-it-works.md
-msgid ""
-"You go to one of six places: Learn (a page is about a topic), Research (a "
-"study), Papers (a paper), Ideas (an idea), Problems (a problem) and About "
-"(OSOS itself)."
-msgstr ""
-"به یکی از شش جا می‌روید: یادگیری (هر صفحه دربارهٔ یک موضوع است)، پژوهش (یک "
-"پژوهش)، مقاله‌ها (یک مقاله)، ایده‌ها (یک ایده)، مسئله‌ها (یک مسئله) و درباره"
-" (خودِ OSOS)."
+msgid "A reader asks. How much research is free to read?"
+msgstr "خواننده می‌پرسد. چه سهمی از پژوهش‌ها را می‌توانم رایگان بخوانم؟"
 
-# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
-# date=2026-12-17
+# AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-18
 #. type: Plain text
 #: how-it-works.md
-msgid ""
-"In the five places that hold the science, a page is meant to show the same "
-"life in four steps. Brought: who brought it, and when. Evidence: what it "
-"rests on. Doubted: the errors and questions people raised. Carried on: what "
-"someone made of it next, such as a new version."
-msgstr ""
-"در پنج جایی که علم را نگه می‌دارند، قرار است هر صفحه همان زندگی را در چهار "
-"گام نشان بدهد. مطرح‌شده: چه کسی آن را آورده و کِی. شواهد: به چه چیزی تکیه "
-"دارد. مورد تردید: خطاها و پرسش‌هایی که دیگران مطرح کرده‌اند. ادامه‌یافته: "
-"کسی بعداً از آن چه ساخته، مثلاً نسخه‌ای تازه."
+msgid "Contributors write. Their public draft cites a 2018 study. AI agent’s draft. 28% was free."
+msgstr "همکاران می‌نویسند. در پیش‌نویس عمومی به پژوهشی در سال ۲۰۱۸ استناد می‌کنند. پیش‌نویس هوش مصنوعی. ۲۸٪ رایگان بود."
 
-# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
-# date=2026-12-17
+# AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-18
 #. type: Plain text
 #: how-it-works.md
-msgid ""
-"A step with nothing in it is shown as empty. An empty step is an invitation."
-msgstr "گامی که چیزی در آن نیست خالی نشان داده می‌شود. گامِ خالی یک دعوت است."
+msgid "A reviewer checks. “Exactly 28%? The study says ‘at least’. Let’s add that.”"
+msgstr "بازبین منبع را می‌خواند. دقیقاً ۲۸٪؟ در پژوهش آمده «دست‌کم». این واژه را اضافه کنیم."
 
-# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
-# date=2026-12-17
+# AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-18
 #. type: Plain text
 #: how-it-works.md
-msgid ""
-"Every step is kept in the record. The record lives in Git, a tool from open-"
-"source software that keeps every change to a file: who made it, when and "
-"why."
-msgstr ""
-"هر گام در سابقه نگه داشته می‌شود. سابقه در گیت است؛ گیت ابزاری از دنیای "
-"نرم‌افزار متن‌باز است که هر تغییرِ یک فایل را نگه می‌دارد: چه کسی، کِی و "
-"چرا."
+msgid "The author decides. Public reply — “Accepted. The study gives a lower limit.”"
+msgstr "نویسنده تصمیم می‌گیرد. پاسخ علنی او — «می‌پذیرم، چون این رقم حد پایین برآورد است.»"
 
-# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
-# date=2026-12-17
+# AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-18
 #. type: Plain text
 #: how-it-works.md
-msgid ""
-"People decide what is accepted. An AI may draft, and what it writes is "
-"labelled until a person has checked it."
-msgstr ""
-"آدم‌ها تصمیم می‌گیرند چه چیزی پذیرفته شود. هوش مصنوعی می‌تواند پیش‌نویس "
-"بنویسد، و نوشته‌اش تا وقتی کسی آن را بازبینی نکرده برچسب دارد."
+msgid "The open record. Git keeps each edit. See who added “at least”, when and why."
+msgstr "سابقهٔ عمومی. گیت هر ویرایش را ثبت می‌کند. چه کسی، چه وقت و چرا «دست‌کم» را افزود؟"
 
-# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
-# date=2026-12-17
+# AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-18
 #. type: Plain text
 #: how-it-works.md
-msgid ""
-"The dashed line: the design of OSOS is kept in the same record and goes "
-"through the same four steps."
-msgstr ""
-"خط‌چین: طراحیِ OSOS در همین سابقه نگه داشته می‌شود و از همین چهار گام "
-"می‌گذرد."
+msgid "OSOS updates the page. At least 28% was free. What share is free today?"
+msgstr "صفحه به‌روز می‌شود. دست‌کم ۲۸٪ رایگان بود. امروز چه سهمی رایگان است؟"
+
+# AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-18
+#. type: Plain text
+#: how-it-works.md
+msgid "We publish pages, papers and results this way. Maintainers build OSOS this way too."
+msgstr "صفحه‌ها، مقاله‌ها و نتایج را این‌طور منتشر می‌کنیم. گردانندگان OSOS هم سایت را همین‌طور می‌سازند."
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
@@ -941,7 +915,7 @@ msgstr ""
 msgid ""
 "*Made with AI (model claude-fable-5-2) from [prompt "
 "57](https://ososcience.duckdns.org/provenance-files/prompts/57-fable-how-"
-"osos-works.md) · not yet reviewed by a person · "
+"osos-works.md) · diagram by GPT-6 · not yet reviewed by a person · "
 "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/how-"
 "it-works.yml) · [AI provenance](provenance.md)*\n"
 msgstr ""

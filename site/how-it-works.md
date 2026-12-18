@@ -38,19 +38,21 @@ One difference in names: the author calls “everyone can understand it” the d
 
 ## How OSOS is built to do it today
 
-There are six places to go. Five of them hold the science. Everything in them goes through the same four steps, and every step is kept.
+Imagine an edit to our page on paywalls. Writing is by invitation. Only people decide.
 
-You go to one of six places: Learn (a page is about a topic), Research (a study), Papers (a paper), Ideas (an idea), Problems (a problem) and About (OSOS itself).
+A reader asks. How much research is free to read?
 
-In the five places that hold the science, a page is meant to show the same life in four steps. Brought: who brought it, and when. Evidence: what it rests on. Doubted: the errors and questions people raised. Carried on: what someone made of it next, such as a new version.
+Contributors write. Their public draft cites a 2018 study. AI agent’s draft. 28% was free.
 
-A step with nothing in it is shown as empty. An empty step is an invitation.
+A reviewer checks. “Exactly 28%? The study says ‘at least’. Let’s add that.”
 
-Every step is kept in the record. The record lives in Git, a tool from open-source software that keeps every change to a file: who made it, when and why.
+The author decides. Public reply — “Accepted. The study gives a lower limit.”
 
-People decide what is accepted. An AI may draft, and what it writes is labelled until a person has checked it.
+The open record. Git keeps each edit. See who added “at least”, when and why.
 
-The dashed line: the design of OSOS is kept in the same record and goes through the same four steps.
+OSOS updates the page. At least 28% was free. What share is free today?
+
+We publish pages, papers and results this way. Maintainers build OSOS this way too.
 
 ### What works, and what does not yet
 
@@ -161,4 +163,4 @@ Nobody can build open science alone, and this is a first attempt. If something h
 <!-- provenance-footer -->
 ---
 
-*Made with AI (model claude-fable-5-2) from [prompt 57](https://ososcience.duckdns.org/provenance-files/prompts/57-fable-how-osos-works.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/how-it-works.yml) · [AI provenance](provenance.md)*
+*Made with AI (model claude-fable-5-2) from [prompt 57](https://ososcience.duckdns.org/provenance-files/prompts/57-fable-how-osos-works.md) · diagram by GPT-6 · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/how-it-works.yml) · [AI provenance](provenance.md)*

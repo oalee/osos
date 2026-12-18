@@ -15,12 +15,10 @@ on today and what is missing, and the links to the design documents; this is the
 open too (where to read the design, the decisions and the code, and how to raise an issue or propose a change today); make it better
 together. All words come from site/how-it-works.yml.
 
-The diagram is an inline SVG drawn here from the words of the yaml, in two layouts (wide, and narrow for phones; CSS shows one). For a
-right-to-left language every x position is mirrored in the drawing itself, so arrows point the way the text reads and no text is
-flipped. `diagram(words, rtl, small=True)` is an older small version (the four steps and the record); the landing now draws its own
-diagram in HTML from the same words (tools/landing_home.py `system`). `gloss()` marks the first use of "open source" and "Git" for the
+The diagram is one ordered list shared with the landing. The connectors
+are drawn in shell/how-cycle.css. `gloss()` marks the first use of "open source" and "Git" for the
 shared glossary of the shell.
-AI draft (claude-fable-5-2, 2026-12-17), not reviewed by a person."""
+AI draft (claude-fable-5-2, diagram by GPT-6), not reviewed by a person."""
 import html, json, os, shutil, sys
 import yaml
 
@@ -29,125 +27,75 @@ E = lambda s: html.escape(str(s), quote=True)
 
 
 def config():
-    cfg = yaml.safe_load(open(os.path.join(ROOT, "site", "how-it-works.yml"), encoding="utf-8"))
+    with open(os.path.join(ROOT, "site", "how-it-works.yml"), encoding="utf-8") as source:
+        cfg = yaml.safe_load(source)
     cfg["_langs"] = [k for k, v in cfg.items() if isinstance(v, dict) and v.get("dir")]
     return cfg
 
 
 # ---- the diagram -------------------------------------------------------------------------------------------------------------
 
-class Draw:
-    """A small SVG pen on a field W wide. Positions are given for left-to-right; with rtl every x is mirrored."""
+FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 
-    def __init__(self, w, h, rtl):
-        self.W, self.H, self.rtl, self.o = w, h, rtl, []
-
-    def x(self, x):
-        return self.W - x if self.rtl else x
-
-    def rect(self, x, y, w, h, cls, r=10):
-        self.o.append('<rect class="%s" x="%s" y="%s" width="%s" height="%s" rx="%s"/>' % (cls, self.W - x - w if self.rtl else x, y, w, h, r))
-
-    def text(self, x, y, s, cls, anchor="middle"):
-        """anchor 'start' is the side where reading starts: left in English, right in Farsi (the SVG follows the page's direction)"""
-        self.o.append('<text class="%s" x="%s" y="%s" text-anchor="%s">%s</text>' % (cls, self.x(x), y, anchor, E(s)))
-
-    def arrow(self, x1, y1, x2, y2, cls="hw-arrow", head=7):
-        """a line with a head at (x2, y2); horizontal or vertical only"""
-        a, b = self.x(x1), self.x(x2)
-        if y1 == y2:
-            d = 1 if b > a else -1
-            tip = "%s,%s %s,%s %s,%s" % (b, y2, b - d * head, y2 - head * .62, b - d * head, y2 + head * .62)
-            line = (a, y1, b - d * (head - 1), y2)
-        else:
-            d = 1 if y2 > y1 else -1
-            tip = "%s,%s %s,%s %s,%s" % (b, y2, b - head * .62, y2 - d * head, b + head * .62, y2 - d * head)
-            line = (a, y1, b, y2 - d * (head - 1))
-        self.o.append('<line class="%s" x1="%s" y1="%s" x2="%s" y2="%s"/><polygon class="%s-head" points="%s"/>' % ((cls,) + line + (cls, tip)))
-
-    def svg(self, cls, label):
-        return ('<svg class="hw-svg %s" viewBox="0 0 %s %s" role="img" aria-label="%s" focusable="false">%s</svg>'
-                % (cls, self.W, self.H, E(label), "".join(self.o)))
+# The first four marks pair a person with the object of their work. Their text
+# equivalents are the links and sentences, always in reading order.
+CYCLE_ICONS = (
+    # reader and question
+    'M3 39q0-12 12-12t12 12M9 15a6 6 0 1 1 12 0v3a6 6 0 0 1-12 0zM9 15l7-3 5 3'
+    'M25 5h19v16H33l-5 5v-5h-3zM31 11a3 3 0 1 1 5 2l-2 1m0 3v.2',
+    # contributor and manuscript
+    'M3 39q0-12 12-12t12 12M8 16a7 7 0 1 1 14 0v2a7 7 0 1 1-14 0zM8 16q5 1 9-5l5 5'
+    'M26 7h15v14m-15-14v17m4-12h7m-7 5h5M30 39l1-5 10-10 4 4-10 10z',
+    # reviewer checking a source
+    'M2 39q0-12 12-12t12 12M8 16a6 7 0 1 0 12 0 6 7 0 1 0-12 0M5 24V15a9 9 0 0 1 18 0v9'
+    'M8 15q5 0 7-4l5 4M26 19a8 8 0 1 0 16 0 8 8 0 1 0-16 0M39 25l6 8M31 17h6m-6 4h4',
+    # author and public reply
+    'M3 39q0-12 12-12t12 12M8 16a7 7 0 1 1 14 0v2a7 7 0 0 1-14 0zM8 16l5-3 9 3M10 28l5 6 5-6'
+    'M25 5h19v16H33l-5 5v-5h-3zM29 13l4 4 7-8',
+    # two changes in the history
+    'M12 14v18m0 0q1-8 12-8t12-10M12 14a5 5 0 1 0 0-10 5 5 0 1 0 0 10'
+    'M12 42a5 5 0 1 0 0-10 5 5 0 1 0 0 10M36 14a5 5 0 1 0 0-10 5 5 0 1 0 0 10',
+    # published pages
+    'M24 13Q16 6 4 9v27q12-3 20 4 8-7 20-4V9q-12-3-20 4v27'
+    'M10 16l8 2m-8 5 8 2m12-7 8-2m-8 9 8-2',
+)
 
 
-def _full_wide(d, rtl):
-    g = Draw(760, 312, rtl)
-    g.text(6, 14, d["places_label"], "hw-lbl", "start")
-    for i, p in enumerate(d["places"]):                      # six places, 110 wide, 18 apart
-        x = 5 + i * 128
-        g.rect(x, 24, 110, 62, "hw-place hw-k-%s" % p["key"])
-        g.rect(x, 24, 110, 6, "hw-top hw-k-%s" % p["key"], 3)
-        g.text(x + 55, 54, p["name"], "hw-name"); g.text(x + 55, 74, p["sub"], "hw-sub")
-    g.arrow(316, 88, 316, 120); g.text(328, 109, d["show"], "hw-note", "start")
-    g.rect(5, 122, 622, 98, "hw-band", 12)                   # the life of an idea, under the five places that hold the science
-    g.text(19, 143, d["life_label"], "hw-lbl", "start")
-    for i, s in enumerate(d["steps"]):                       # four steps, 128 wide, 28 apart
-        x = 17 + i * 156
-        g.rect(x, 152, 128, 56, "hw-step")
-        g.text(x + 64, 176, s["name"], "hw-name"); g.text(x + 64, 196, s["sub"], "hw-sub")
-        if i:
-            g.arrow(x - 25, 180, x - 3, 180)
-    g.arrow(316, 222, 316, 250); g.text(328, 241, d["kept"], "hw-note", "start")
-    g.rect(5, 252, 750, 56, "hw-record", 12)
-    g.text(380, 276, d["record"], "hw-name"); g.text(380, 296, d["record_sub"], "hw-sub")
-    g.arrow(700, 250, 700, 89, "hw-self")                    # the platform's own design: from the record up to About
-    return g.svg("hw-wide", d["label"])
+def cycle(c, rtl):
+    """The visible diagram is its own text alternative. The two pages share it."""
+    items = []
+    for i, (step, path) in enumerate(zip(c["steps"], CYCLE_ICONS, strict=True), 1):
+        number = str(i).translate(FA_DIGITS) if rtl else str(i)
+        mark = (
+            '<span class="hc-mark" aria-hidden="true">'
+            '<svg viewBox="0 0 48 48" width="40" height="40" focusable="false">'
+            f'<path d="{path}"/></svg><span>{number}</span></span>')
+        detail = E(step.get("text", ""))
+        if "sample" in step:
+            label = f'<span class="hc-label">{E(step["label"])}</span> ' if "label" in step else ""
+            detail += f' <strong>{label}<span>{E(step["sample"])}</span></strong>'
+        if "next" in step:
+            detail += (
+                ' <span class="hc-next"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20">'
+                '<path d="M3 9a7 7 0 1 1 2 6M3 3v6h6" fill="none" stroke="currentColor" stroke-width="2"/></svg> '
+                f'{E(step["next"])}</span>')
+        items.append(
+            f'<li><a href="{E(step["href"])}">{mark}{E(step["name"])}</a>'
+            f'<span class="hc-text">{detail}</span></li>')
+    return (
+        f'<div class="hc"><p>{E(c["intro"])}</p><ol role="list">{"".join(items)}</ol>'
+        f'<p class="hc-also">{E(c["other"])} <a href="{E(c["href"])}">{E(c["platform"])}</a></p></div>')
 
 
-def _full_narrow(d, rtl):
-    g = Draw(340, 516, rtl)
-    g.text(5, 14, d["places_label"], "hw-lbl", "start")
-    for i, p in enumerate(d["places"]):                      # six places three by two; About is the last, above the dashed line
-        x, y = 4 + (i % 3) * 113, 24 + (i // 3) * 58
-        g.rect(x, y, 106, 50, "hw-place hw-k-%s" % p["key"])
-        g.rect(x, y, 106, 5, "hw-top hw-k-%s" % p["key"], 2.5)
-        g.text(x + 53, y + 25, p["name"], "hw-name"); g.text(x + 53, y + 42, p["sub"], "hw-sub")
-    g.arrow(40, 134, 40, 156); g.text(52, 150, d["show"], "hw-note", "start")
-    g.rect(4, 158, 248, 268, "hw-band", 12)
-    g.text(16, 179, d["life_label"], "hw-lbl", "start")
-    for i, s in enumerate(d["steps"]):                       # the four steps, one under the other
-        y = 188 + i * 60
-        g.rect(16, y, 224, 44, "hw-step")
-        g.text(128, y + 19, s["name"], "hw-name"); g.text(128, y + 36, s["sub"], "hw-sub")
-        if i:
-            g.arrow(128, y - 15, 128, y - 2)
-    g.arrow(40, 428, 40, 450); g.text(52, 444, d["kept"], "hw-note", "start")
-    g.rect(4, 452, 332, 60, "hw-record", 12)
-    g.text(170, 477, d["record"], "hw-name"); g.text(170, 497, d["record_sub"], "hw-sub")
-    g.arrow(283, 450, 283, 135, "hw-self")
-    return g.svg("hw-narrow", d["label"])
-
-
-def _small_wide(d, rtl):
-    g = Draw(760, 104, rtl)
-    for i, s in enumerate(d["steps"]):                       # four steps, 158 wide, 40 apart, each standing on the record
-        x = 4 + i * 198
-        g.rect(x, 3, 158, 40, "hw-step")
-        g.text(x + 79, 28, s["name"], "hw-name")
-        if i:
-            g.arrow(x - 34, 23, x - 5, 23)
-        g.o.append('<line class="hw-tick" x1="%s" y1="44" x2="%s" y2="60"/>' % (g.x(x + 79), g.x(x + 79)))
-    g.rect(4, 60, 752, 40, "hw-record", 10)
-    g.text(380, 85, "%s · %s" % (d["record"], d["record_sub"]), "hw-rec1")
-    return g.svg("hw-wide", d["small_label"])
-
-
-def _small_narrow(d, rtl):
-    g = Draw(340, 226, rtl)
-    for i, s in enumerate(d["steps"]):                       # one under the other, as on the full diagram
-        y = 3 + i * 44
-        g.rect(40, y, 260, 32, "hw-step")
-        g.text(170, y + 21, s["name"], "hw-name")
-        if i:
-            g.arrow(170, y - 11, 170, y - 2)
-    g.rect(4, 176, 332, 46, "hw-record", 10)
-    g.text(170, 195, d["record"], "hw-rec1"); g.text(170, 213, d["record_sub"], "hw-sub")
-    return g.svg("hw-narrow", d["small_label"])
-
-
-def diagram(d, rtl, small=False):
-    """the two layouts of the diagram (CSS shows the one that fits); `d` is the `diagram` block of site/how-it-works.yml"""
-    return (_small_wide(d, rtl) + _small_narrow(d, rtl)) if small else (_full_wide(d, rtl) + _full_narrow(d, rtl))
+def cycle_words(c):
+    yield c["intro"]
+    for step in c["steps"]:
+        words = [step["name"] + ".", step.get("text")]
+        if "label" in step:
+            words.append(step["label"] + ".")
+        words.extend([step.get("sample"), step.get("next")])
+        yield " ".join(filter(None, words)).replace("\u00a0", " ")
+    yield c["other"] + " " + c["platform"]
 
 
 # ---- the page ----------------------------------------------------------------------------------------------------------------
@@ -216,14 +164,9 @@ def page(cfg, lang):
           '<details class="hw-more"><summary>%s</summary>%s%s</details></section>' % (
               E(o["h"]), E(o["intro"]), points, E(o["tools"]), E(o["some"]), E(o["credit"]), E(o["credit_link"]["href"]), E(o["credit_link"]["text"]),
               E(o["deeper"]["summary"]), "".join("<p>%s</p>" % E(x) for x in o["deeper"]["text"]), links(o["deeper"]["links"], "hw-links"))
-        + '<section class="hw-sec" id="design" aria-labelledby="h-design"><h2 id="h-design">%s</h2><p>%s</p>'
-          '<figure class="hw-fig">%s<figcaption><span class="hw-leg"><span class="hw-dash" aria-hidden="true"></span>%s</span>'
-          '<span class="hw-leg">%s</span></figcaption></figure>'
-          '<details class="hw-more hw-words"><summary>%s</summary><ol>%s</ol></details>'
+        + '<section class="hw-sec" id="design" aria-labelledby="h-design"><h2 id="h-design">%s</h2>%s'
           '<h3>%s</h3><div class="hw-state">%s</div></section>' % (
-              E(d["h"]), E(d["sub"]), diagram(d["diagram"], rtl), E(d["diagram"]["legend_self"]), E(d["diagram"]["legend_rule"]),
-              E(d["words_summary"]), "".join("<li>%s</li>" % E(x) for x in d["words"]),
-              E(d["state"]["h"]), state)
+              E(d["h"]), cycle(d["cycle"], rtl), E(d["state"]["h"]), state)
         + system(t["system"])
         + '<section class="hw-sec" id="recursive" aria-labelledby="h-rec"><h2 id="h-rec">%s</h2><p>%s</p>'
           '<h3>%s</h3><ul class="hw-cards">%s</ul><p class="hw-quiet">%s</p>'
@@ -247,9 +190,10 @@ PAGE = """<!DOCTYPE html>
 <title>%(title)s</title>
 <meta name="description" content="%(desc)s">
 %(others)s
-<!-- How OSOS works. GENERATED by tools/how_page.py from site/how-it-works.yml: change the words there. AI draft (claude-fable-5-2, 2026-12-17), not reviewed by a person. -->
+<!-- How OSOS works. GENERATED by tools/how_page.py from site/how-it-works.yml: change the words there. AI draft (claude-fable-5-2, diagram by GPT-6), not reviewed by a person. -->
 %(font)s<link rel="stylesheet" href="/en/_app/shell.css">
 <link rel="stylesheet" href="/en/_app/how.css">
+<link rel="stylesheet" href="/en/_app/how-cycle.css">
 <script>(function(){try{var v=localStorage.getItem('osos.theme');if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v);}catch(e){}})();</script>
 </head>
 <body>
@@ -265,12 +209,14 @@ PAGE = """<!DOCTYPE html>
 def build(dist):
     cfg = config(); made = []
     os.makedirs(os.path.join(dist, "en", "_app"), exist_ok=True)
-    shutil.copy(os.path.join(ROOT, "shell", "how.css"), os.path.join(dist, "en", "_app", "how.css"))
+    for css in ("how.css", "how-cycle.css"):
+        shutil.copy(os.path.join(ROOT, "shell", css), os.path.join(dist, "en", "_app"))
     for lang in cfg["_langs"]:
         if not os.path.isdir(os.path.join(dist, lang)):
             continue
         d = os.path.join(dist, lang, "how-it-works"); os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(cfg, lang))
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as output:
+            output.write(page(cfg, lang))
         made.append("/%s/how-it-works/" % lang)
     return made
 
@@ -283,7 +229,7 @@ def blocks(t):
     out = [("#", t["title"]), ("p", t["lead"]), ("##", o["h"]), ("p", o["intro"])]
     out += [("p", "%s: %s" % (p["name"], p["text"])) for p in o["points"]]
     out += [("p", o["tools"]), ("p", o["some"]), ("p", o["credit"])] + [("p", x) for x in o["deeper"]["text"]]
-    out += [("##", d["h"]), ("p", d["sub"])] + [("p", x) for x in d["words"]] + [("###", d["state"]["h"])]
+    out += [("##", d["h"])] + [("p", x) for x in cycle_words(d["cycle"])] + [("###", d["state"]["h"])]
     for s in d["state"]["groups"]:
         out += [("p", "%s: %s" % (s["h"], " ".join(s["items"])))]
     out += [("##", y["h"]), ("p", y["intro"]), ("p", y["honest"])]
@@ -302,14 +248,15 @@ def blocks(t):
 
 def text():
     cfg = config(); pv = cfg["provenance"]; en = blocks(cfg["en"])
+    diagram = set(cycle_words(cfg["en"]["design"]["cycle"]))
     n = os.path.basename(pv["prompt"]).split("-")[0]
     md = ['---\ntitle: %s\noptions:\n  provenance:\n    made_by: "%s"\n    prompt: %s\n    human_reviewed: false\n---\n' % (cfg["en"]["title"], pv["made_by"], pv["prompt"]),
           "<!-- GENERATED by `python3 tools/how_page.py --text` from site/how-it-works.yml: change the words there. This is the text copy of the page;\n"
           "     the page people see at /en/how-it-works/ is drawn from the same words by tools/how_page.py. -->\n"]
     for k, x in en:
         md.append(x + "\n" if k == "p" else "%s %s\n" % (k, x))
-    md.append("<!-- provenance-footer -->\n---\n\n*Made with AI (model %s) from [prompt %s](https://ososcience.duckdns.org/provenance-files/prompts/%s) · not yet reviewed by a person · "
-              "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/how-it-works.yml) · [AI provenance](provenance.md)*" % (pv["model"], n, os.path.basename(pv["prompt"])))
+    md.append("<!-- provenance-footer -->\n---\n\n*Made with AI (model %s) from [prompt %s](https://ososcience.duckdns.org/provenance-files/prompts/%s) · diagram by %s · not yet reviewed by a person · "
+              "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/how-it-works.yml) · [AI provenance](provenance.md)*" % (pv["model"], n, os.path.basename(pv["prompt"]), pv["cycle_model"]))
     open(os.path.join(ROOT, "site/how-it-works.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
     q = lambda s: json.dumps(s, ensure_ascii=False)
     for lang in cfg["_langs"]:
@@ -324,8 +271,9 @@ def text():
                 continue
             seen.add(a)
             kind = "Plain text" if k == "p" else "Title " + k
+            prefix = "cycle_" if a in diagram else ""
             po.append("# AI draft: model=%s, prompt=site/how-it-works.yml (%s block),\n# date=%s\n#. type: %s\n#: how-it-works.md\n%smsgid %s\nmsgstr %s\n" % (
-                pv["model"], lang, pv["date"], kind, "" if k == "p" else "#, no-wrap\n", q(a), q(b)))
+                pv[prefix+"model"], lang, pv[prefix+"date"], kind, "" if k == "p" else "#, no-wrap\n", q(a), q(b)))
         open(os.path.join(ROOT, "locales", lang, "LC_MESSAGES", "how-it-works.po"), "w", encoding="utf-8").write("\n".join(po))
     print("wrote site/how-it-works.md and the PO file of", ", ".join(l for l in cfg["_langs"] if l != "en"))
 
