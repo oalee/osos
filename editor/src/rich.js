@@ -159,6 +159,33 @@ function suggestPlugin(getMode, reviewer) {
 
 // a MyST label line such as `(sec:snap)=` is a target for links, not text for a reader: keep it in the file, do not show it
 const LABEL_LINE = /^\([A-Za-z0-9_:.\-]+\)=$/;
+// Review outcomes are view decorations only. Never serialize them into the manuscript.
+function outcomePlugin() {
+  const clean = (s) => s.replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  return new Plugin({
+    state: {
+      init: () => DecorationSet.empty,
+      apply(tr, previous) {
+        const rows = tr.getMeta('copyOutcomes');
+        if (!rows) return tr.docChanged ? DecorationSet.empty : previous;
+        const blocks = new Map(), marks = [];
+        tr.doc.forEach((node, pos) => {
+          const key = clean(node.textContent);
+          if (key) blocks.set(key, blocks.has(key) ? null : { node, pos });
+        });
+        for (const row of rows) {
+          const block = blocks.get(clean(row.after));
+          if (!block) continue; // deleted or ambiguous text remains in the outcome list
+          marks.push(Decoration.node(block.pos, block.pos + block.node.nodeSize,
+            { class: 'copy-outcome', 'data-outcome': row.label }));
+        }
+        return DecorationSet.create(tr.doc, marks);
+      },
+    },
+    props: { decorations(state) { return this.getState(state); } },
+  });
+}
+
 function labelPlugin() {
   return new Plugin({ props: { decorations(state) {
     const out = [];
@@ -177,7 +204,7 @@ export function createRich(el, { onChange, onSelect, reviewer = () => false }) {
       Image, Table.configure({ resizable: false }), TableRow, TableHeader, TableCell,
       SuggestAdd, SuggestDel, CommentMark, CommentPoint, RawInline, RawBlock,
       Markdown.configure({ html: true, tightLists: true, bulletListMarker: '-', linkify: false, breaks: false, transformPastedText: false }),
-      Extension.create({ name: 'suggestMode', priority: 1000, addProseMirrorPlugins: () => [suggestPlugin(() => suggesting, reviewer), labelPlugin()] }),
+      Extension.create({ name: 'suggestMode', priority: 1000, addProseMirrorPlugins: () => [suggestPlugin(() => suggesting, reviewer), labelPlugin(), outcomePlugin()] }),
     ],
     editorProps: { attributes: { class: 'rich-doc', spellcheck: 'true' } },
     onUpdate: () => onChange && onChange(),

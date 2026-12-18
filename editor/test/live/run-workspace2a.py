@@ -65,11 +65,12 @@ try:
     rc = subprocess.run(f"sg docker -c \"docker run --rm --network host -e URL0 -e URL1 -v {HERE}:/t:ro -v {shots}:/shots -w /tmp osos-pw python3 /t/workspace2a-ui.py\"", shell=True, env=env).returncode
     log = sh("git", "-C", str(main), "log", "-3", "--format=%an|%s%n%b---")
     print("scratch main log:\n" + log)
-    c = sh("git", "-C", str(main), "log", "-1", "--format=%B")
-    ok = all(x in c for x in ("Suggested-by: Dana Reviewer", "Change-request: ", "Made-by: person", "Change: accept")) and sh("git", "-C", str(main), "show", "--name-only", "--format=", "HEAD").split() == [f"site/projects/{SLUG}/{DOC}"]
+    accepted = sh("git", "-C", str(main), "log", "-1", "--grep=^Change: accept$", "--format=%H").strip()
+    c = sh("git", "-C", str(main), "log", "-1", "--format=%B", accepted)
+    ok = all(x in c for x in ("Suggested-by: Dana Reviewer", "Change-request: ", "Made-by: person", "Change: accept")) and sh("git", "-C", str(main), "show", "--name-only", "--format=", accepted).split() == [f"site/projects/{SLUG}/{DOC}"]
     print(("PASS " if ok else "FAIL ") + "the accepted paragraph is a commit on main with Suggested-by, Change-request and Made-by, touching only the paper")
     stripped = subprocess.run([sys.executable, str(OSOS / "tools/strip_critic.py"), "--check", str(pdir / DOC)], capture_output=True, text=True)
-    print("INFO the file read by the build still holds the other paragraph's mark (the build strips it): strip_critic --check exit", stripped.returncode)
+    print("INFO after both decisions: strip_critic --check exit", stripped.returncode)
     rc = rc or (0 if ok else 1)
 finally:
     for u in ids: auth.revoke(u)

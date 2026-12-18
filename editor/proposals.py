@@ -46,7 +46,8 @@ SEP = re.compile(r"(\n[ \t]*\n\s*)")
 
 
 class Refused(Exception):
-    def __init__(self, msg, code=400):
+    def __init__(self, msg, code=400, *, source_index=None):
+        self.source_index = source_index
         super().__init__(msg); self.msg, self.code = msg, code
 
 
@@ -168,7 +169,7 @@ def create(rd, pc, root_path, root_label, uid, pen, space=None):
         if len([1 for x in reg.values() if x.get("root") == root_label]) >= (20 if (space or {}).get("kind") == "paper" else pc["max"]):
             raise Refused("There are too many copies open for now. Try again later.", 503)
         cid = secrets.token_hex(3)
-        label = "Copy by " + pen
+        label = "Copy by " + pen.replace("/", "∕")
         if label in reg:
             label += " " + cid
         branch = f"copy/{slug(pen)}/{cid}"
@@ -476,6 +477,16 @@ def one_line(s, n):
     return " ".join(str(s or "").split())[:n]
 
 
+def valid_link(url):
+    from urllib.parse import urlsplit
+    try:
+        parts = urlsplit(url)
+        return bool(parts.scheme in ("http", "https") and parts.hostname and parts.port != 0
+                    and not re.search(r"[\s\\]", url))
+    except ValueError:
+        return False
+
+
 def check_form(d, keys, warn):
     """Validate the "Send for review" form. `keys` are the stable names of the changed paragraphs in order; `warn(text)` is the privacy check (handles, word list).
     Returns the clean fields or raises Refused. Required: what changed (one line), and per claim its sentence, its evidence or the honest "needs evidence", and
@@ -485,7 +496,7 @@ def check_form(d, keys, warn):
         raise Refused("Say in one line what you changed.")
     wording = bool(d.get("wording_only"))
     claims = []
-    for c in d.get("claims") or []:
+    for index, c in enumerate(d.get("claims") or []):
         st = one_line(c.get("statement"), 300)
         if not st:
             raise Refused("Each claim needs a sentence. Remove the empty claim or write it.")
@@ -494,11 +505,15 @@ def check_form(d, keys, warn):
             raise Refused("Say for each claim: a source or a link, a result in this paper, or that it still needs evidence.")
         src, url, settle = one_line(c.get("source"), 300), one_line(c.get("source_url"), 300), one_line(c.get("settle"), 300)
         if ev == "source" and not (src or url):
-            raise Refused('A claim with a source needs the source or a link. If you have none, choose "It still needs evidence".')
+            raise Refused('A claim with a source needs the source or a link. If you have none, choose "It still needs evidence".', source_index=index)
         if ev == "result" and not src:
-            raise Refused('Say which result of this paper the claim rests on, or choose "It still needs evidence".')
-        if url and not re.match(r"https?://[^\s]+$", url):
-            raise Refused("A link must start with http:// or https://.")
+            raise Refused('Say which result of this paper the claim rests on, or choose "It still needs evidence".', source_index=index)
+        if ev == "source" and not url and re.match(r"(?:https?:|www\.|//|[a-z][\w+.-]*://)", src, re.I):
+            src, url = "", src
+        if url and not valid_link(url):
+            raise Refused("Enter a full http:// or https:// link without spaces, or a plain reference.", source_index=index)
+        if any(t and warn(t) for t in (src, url)):
+            raise Refused("Remove private details and account links from this source.", 422, source_index=index)
         sel = c.get("paragraphs")
         sel = [str(x) for x in sel] if isinstance(sel, list) else []
         if not sel:
@@ -513,7 +528,7 @@ def check_form(d, keys, warn):
         raise Refused('Add a claim, or tick "Only wording: no new claim".')
     affects = [a for a in (d.get("affects") or []) if a in AFFECTS]
     ai = bool(d.get("ai")); model = one_line(d.get("ai_model"), 80) if ai else ""
-    for t in [summary, model] + [x for c in claims for x in (c["statement"], c["source"], c["source_url"], c["settle"])]:
+    for t in [summary, model] + [x for c in claims for x in (c["statement"], c["settle"])]:
         if t and warn(t):
             raise Refused("This looks like it holds a handle, a link to an account, or a word from the private list. Take it out and send again.", 422)
     return {"summary": summary, "claims": claims, "affects": affects, "wording_only": wording, "ai": ai, "ai_model": model}
