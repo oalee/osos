@@ -6,7 +6,7 @@
 Serves the editor page and a JSON API: list / open / autosave / threads (comments, replies, suggestions) / presence /
 history / diff. Binds to 127.0.0.1 only; https://ososcience.duckdns.org/edit/ reaches it through the site's Caddy.
 It never pushes: it only commits locally. Access is by personal invite link (auth.py); requests that came through the
-proxy need a session, requests straight to 127.0.0.1 are the person at this computer (the first author).
+proxy need a session. Only in legacy mode, requests straight to 127.0.0.1 are the person at this computer (the first author).
 
 RATE LIMITS (enforced here, the caddy:2-alpine image has no rate-limit module): signed-in people 60 writes a minute;
 invite-link tries 10 a minute and anything without a session 30 requests a minute, per client address.
@@ -20,7 +20,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import auth, review, pseudonym, sandbox, outside, proposals
+import accounts, auth, review, pseudonym, sandbox, outside, proposals
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 try:
     import privacy_scan
@@ -177,6 +177,12 @@ def show_message(body):
 
 
 HOOK_RE = r"\{>>[cs][a-z0-9]{4,8}<<\}"
+
+
+def require_decider(user):
+    if user.get("role") != "author" or (accounts.DB and (
+            not isinstance(user, auth.PersonSession) or os.environ.get("OSOS_MADE_BY") != "person")):
+        raise Api(403, "A signed-in human author is required")
 
 
 class Store:
@@ -1168,6 +1174,8 @@ class Store:
         label, root, p = self.resolve(fid, user)
         if user["role"] != "author":
             raise Api(403, "Only the author can publish what a reviewer raised")
+        if accounts.DB:
+            require_decider(user)
         if label not in self.projects:
             raise Api(404, "This project has no public store set up")
         import tempfile as _t
@@ -1237,6 +1245,8 @@ class Store:
         return out
 
     def thread_action(self, fid, user, d):
+        if d.get("action") == "decide":
+            require_decider(user)
         label, root, p = self.resolve(fid, user)
         act = d.get("action")
         tid = d.get("tid") or ""
@@ -1396,8 +1406,7 @@ class Store:
         return [f"Suggested-by: {n}" for n in cr["names"]] + [f"Change-request: {c}" for c in cr["ids"]]
 
     def decide_many(self, fid, user, items):
-        if user["role"] != "author":
-            raise Api(403, "Only the author can accept or reject suggestions")
+        require_decider(user)
         cr = {"names": [], "ids": []}
         label, root, p = self.resolve(fid, user)
 
@@ -1646,8 +1655,7 @@ class Store:
     def change_decide(self, fid, user, d):
         """Accept or decline paragraphs of a change request. Under the save lock: the open suggestions must be open and their marks in the text must be exactly the
         submitted ones; then the text, the decisions and the credit are written together and committed as one change; if anything fails, all of it is put back."""
-        if user["role"] != "author":
-            raise Api(403, "Only the author can accept or reject suggestions")
+        require_decider(user)
         status = d.get("status")
         tids = list(dict.fromkeys(str(x) for x in d.get("tids") or []))
         reason = " ".join(str(d.get("reason") or "").split())[:300]
@@ -1734,6 +1742,7 @@ class Store:
 
     def change_undo(self, fid, user, token):
         """Undo of a decision right after it: only while the text is exactly as the decision left it."""
+        require_decider(user)
         u = self.undo.get(token)
         if user["role"] != "author" or not u or u["fid"] != fid or u["uid"] != user["id"]:
             raise Api(409, "This can no longer be undone.", stale=True)
@@ -1934,7 +1943,9 @@ def make_handler(store, port, public_host):
                 raise Api(403, "Bad host")
 
         def user(self):
-            if not self.remote():
+            if "Authorization" in self.headers:
+                raise Api(403, "Agent credentials are draft-only")
+            if not accounts.DB and not self.remote():
                 return {**auth.local_user(), "local": True}
             c = SimpleCookie(self.headers.get("Cookie", ""))
             m = c.get("osos_ed")
@@ -1949,13 +1960,15 @@ def make_handler(store, port, public_host):
                 u = urlparse(self.path)
                 m = re.fullmatch(r"/i/([A-Za-z0-9_-]{10,80})", u.path)
                 if m:
+                    if "Authorization" in self.headers:
+                        raise Api(403, "Use a personal invitation")
                     if not limits.ok(("invite", self.client()), 10):
                         return self.notice("Too many tries. Wait a minute.", 429)
                     usr, cookie = auth.redeem(m.group(1))
                     if not usr or not cookie:
                         return self.notice("This link no longer works. Ask the author for a new one.", 410)
                     pre = self.prefix()
-                    secure = "; Secure" if (self.headers.get("X-Forwarded-Proto") == "https" or pre) else ""
+                    secure = "; Secure" if accounts.DB or (self.headers.get("X-Forwarded-Proto") == "https" or pre) else ""
                     ck = f"osos_ed={cookie}; Path={pre or ''}/; HttpOnly; SameSite=Lax; Max-Age={auth.SESSION_DAYS*86400}{secure}"
                     return self.send(302, b"", "text/plain", [("Set-Cookie", ck), ("Location", (pre or "") + "/" + ("#osos-i=" + m.group(1) if usr.get("bundle") else ""))])
                 if u.path in ("/api/collab/load", "/api/collab/disk"):
@@ -1980,7 +1993,7 @@ def make_handler(store, port, public_host):
                                                                                                                   "promote": usr["role"] == "author", "question": usr.get("question"), "proposals": store.copy_info(usr)})
                 if u.path == "/api/collab/auth":
                     label, root, p = store.resolve(q.get("id"), usr)
-                    if usr["role"] != "author":
+                    if usr["role"] != "author" or proposals.forbidden(label, root, p, store.projects.get(label)):
                         raise Api(403, "Live typing is for authors")
                     return self.send(200, {"uid": usr["id"], "name": store.nm(usr, q.get("id")), "color": usr["color"], "role": usr["role"], "port": store.collab_port})
                 if u.path == "/api/files":
@@ -2056,7 +2069,7 @@ def make_handler(store, port, public_host):
                 return self.notice("The practice space is full for now. Try again later today.", 503)
             usr, cookie = auth.redeem(token)
             pre = self.prefix()
-            secure = "; Secure" if (self.headers.get("X-Forwarded-Proto") == "https" or pre) else ""
+            secure = "; Secure" if accounts.DB or (self.headers.get("X-Forwarded-Proto") == "https" or pre) else ""
             ck = f"osos_ed={cookie}; Path={pre or ''}/; HttpOnly; SameSite=Lax; Max-Age={int(sc['hours'] * 3600)}{secure}"
             return self.send(303, b"", "text/plain", [("Set-Cookie", ck), ("Location", (pre or "") + "/#" + sc["root"].replace(" ", "%20") + "/" + sandbox.START)])
 
@@ -2064,6 +2077,21 @@ def make_handler(store, port, public_host):
             try:
                 self.guard()
                 path = urlparse(self.path).path
+                if accounts.DB and path == "/api/agent/draft":
+                    key = self.headers.get("Authorization", "")
+                    n = int(self.headers.get("Content-Length", "0"))
+                    if not key.startswith("Bearer agent.") or not 0 < n <= MAX_BYTES:
+                        raise Api(403, "Draft credential required")
+                    d = json.loads(self.rfile.read(n))
+                    project, text = d.get("project"), d.get("text")
+                    if (not isinstance(project, str) or project not in store.roots
+                            or proposals.forbidden(project, store.roots[project], store.projects.get(project))
+                            or not isinstance(text, str) or not text.strip()
+                            or not accounts.draft(auth.h(key[7:]), project, text)):
+                        raise Api(403, "Draft refused")
+                    return self.send(201, {"ok": True})
+                if "Authorization" in self.headers:
+                    raise Api(403, "Agent credentials are draft-only")
                 if path == "/api/collab/write":
                     self.internal()
                     d = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length", "0")), MAX_BYTES * 2)) or b"{}")
@@ -2076,6 +2104,8 @@ def make_handler(store, port, public_host):
                 origin = self.headers.get("Origin")
                 if origin and urlparse(origin).netloc != self.headers.get("Host", ""):
                     raise Api(403, "Bad origin")
+                if accounts.DB and not origin and path == "/api/leave":
+                    raise Api(403, "Missing origin")
                 if path == "/api/leave":
                     # sendBeacon cannot add headers: the cookie plus the origin check above stand in for them
                     n = int(self.headers.get("Content-Length", "0"))

@@ -5,6 +5,7 @@
 //   - writes the text back through the Python service about a second after typing (it merges with changes made outside).
 // Usage: node collab/server.mjs   env: PORT (8131), PY (http://127.0.0.1:8130), SECRET_FILE
 import { WebSocketServer } from 'ws';
+import { watchAccess } from './access.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -124,14 +125,23 @@ server.on('upgrade', async (req, socket, head) => {
     const origin = req.headers.origin;
     if (origin && new URL(origin).hostname !== String(req.headers.host).replace(/:\d+$/, '')) return fail(403);   // same site (the port may differ when run directly)
     const fwd = {};
-    for (const h of ['cookie', 'host', 'x-forwarded-for', 'x-forwarded-host', 'x-forwarded-proto', 'x-forwarded-prefix']) if (req.headers[h]) fwd[h] = req.headers[h];
+    for (const h of ['cookie', 'authorization', 'host', 'x-forwarded-for', 'x-forwarded-host', 'x-forwarded-proto', 'x-forwarded-prefix']) if (req.headers[h]) fwd[h] = req.headers[h];
     if (/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(fwd.host || '')) fwd.host = new URL(PY).host;   // direct local use: the port differs
-    const r = await fetch(PY + '/api/collab/auth?id=' + encodeURIComponent(id), { headers: fwd });
+    const check = () => fetch(PY + '/api/collab/auth?id=' + encodeURIComponent(id),
+      { headers: fwd, signal: AbortSignal.timeout(3000) });
+    const r = await check();
     if (!r.ok) { console.error('auth refused', r.status, await r.text().catch(() => '')); return fail(r.status === 401 ? 401 : 403); }
     const user = await r.json();
     if ((perUser.get(user.uid) || 0) >= 8) return fail(429);
     const d = await getDoc(id);
-    wss.handleUpgrade(req, socket, head, (ws) => connect(ws, d, user));
+    wss.handleUpgrade(req, socket, head, (ws) => {
+      connect(ws, d, user);
+      watchAccess(ws, user.uid, async () => {
+        const response = await check();
+        if (!response.ok) throw new Error('Access ended');
+        return response.json();
+      });
+    });
   } catch (e) { console.error('upgrade', e.message); fail(500); }
 });
 

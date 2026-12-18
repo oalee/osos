@@ -229,7 +229,8 @@ class Index:
 # ------------------------------------------------------------------------------------------------------------------ auth (read only)
 def author_for_token(token, users_file):
     """invite token -> user dict when it is a live author invite; never writes the users file, never makes a session"""
-    if not token or not os.path.exists(users_file):
+    # An archived JSON invite must never authorize a dry run after cutover.
+    if os.environ.get("OSOS_EDITOR_DB") or not token or not os.path.exists(users_file):
         return None
     try:
         users = json.load(open(users_file, encoding="utf-8")).get("users", {})
