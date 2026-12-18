@@ -1,0 +1,10 @@
+# Public profile of a person. Everything shown is generated from the record (Git, the graph, the finance ledger) except `about`.
+# TEST ACCOUNT: made-up name, created 2026-12-18 by the AI coordinator at the author's request, to try contributing end to end.
+id: linden-dunmore
+display_name: "Linden Dunmore"
+pseudonym: true
+role: "Contributor (test account)"
+about: "A test account with a made-up name, made to try contributing to OSOS from start to finish. Not a real person; anything it writes is marked as a test."
+about_fa: "حساب آزمایشی با نامی ساختگی، برای آزمودن مسیر مشارکت در OSOS از آغاز تا پایان. این حساب متعلق به شخص واقعی نیست و هر چه بنویسد آزمایشی علامت خورده است."
+projects: [open-science-civic-tech]
+show: {role: true, about: true, projects: true, commits: true, pages: true, records: true, hours: false, finances: false}
