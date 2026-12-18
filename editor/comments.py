@@ -1,0 +1,191 @@
+"""Paragraph review in the editor's private per-document Git tree."""
+from collections import Counter
+from difflib import SequenceMatcher
+import hashlib
+import json
+import re
+import secrets
+
+import proposals
+import review
+
+
+def paragraphs(markdown):
+    """Match tools/papers.manuscript's restricted Markdown and numbering."""
+    section, n = "intro", 0
+    body = review.strip(markdown).split("\n---\n", 1)[-1]
+    result = []
+    for block in body.strip().split("\n\n"):
+        if block.startswith("## "):
+            title = block[3:]
+            number = re.match(r"(\d+)\.", title)
+            section = number[1] if number else re.sub("[^a-z0-9]+", "-", title.lower().split(". ")[0]).strip("-") or "section"
+            n = 0
+            continue
+        if (block.startswith(("# ", "### ", "```", "|", "> ")) or re.match(r"\[\d+\] .+", block, re.S)
+                or all(re.match(r"([-*]|\d+\.) ", line) for line in block.split("\n"))):
+            continue
+        n += 1
+        text = " ".join(block.split())
+        if text:
+            anchor = f"p-{section}-{n}"
+            digest = hashlib.sha256(text.encode()).hexdigest()[:20]
+            result.append(dict(anchor=anchor, id=f"{anchor}-{digest}", text=text))
+    return result
+
+
+def locate(thread, rows):
+    """Keep the original selector forever. A split belongs to its first fragment."""
+    quote = thread["quote"]
+    for row in rows:
+        if row["id"] == thread["paragraph"] and quote in row["text"]:
+            return row["anchor"], "exact"
+    # A moved paragraph may contain a phrase also found elsewhere.
+    fingerprint = thread["paragraph"].rsplit("-", 1)[1]
+    moved = [r for r in rows if r["id"].endswith("-" + fingerprint) and quote in r["text"]]
+    if len(moved) == 1:
+        return moved[0]["anchor"], "exact"
+    full = " ".join(row["text"] for row in rows)
+    pos = full.find(quote)
+    if pos >= 0:
+        if full.find(quote, pos + 1) >= 0:
+            return None, "lost"
+        for row in rows:
+            if pos < len(row["text"]):
+                return row["anchor"], "exact"
+            pos -= len(row["text"]) + 1
+
+    # Compare against a local window so a merge doesn't dilute a short quote.
+    # Require a clear winner. A recycled paragraph number alone proves nothing.
+    q = quote.casefold()
+    scores = []
+    if len(q) >= 10:
+        for i, row in enumerate(rows):
+            original = row["text"].casefold()
+            text = original
+            if i + 1 < len(rows):
+                text += " " + rows[i + 1]["text"].casefold()[:len(q)]
+            matcher = SequenceMatcher(None, q, text)
+            match = matcher.find_longest_match(0, len(q), 0, len(text))
+            start = max(0, match.b - match.a)
+            if match.size < 4 or start >= len(original):
+                continue
+            window = text[start:start + len(q)]
+            score = SequenceMatcher(None, q, window).ratio()
+            if start == 0 and len(original) >= .7 * len(q):
+                # An edited standalone paragraph can be shorter than its quote.
+                score = max(score, SequenceMatcher(None, q, original).ratio())
+            scores.append((score, row["anchor"]))
+    scores.sort(reverse=True)
+    if scores and scores[0][0] >= .75 and (len(scores) == 1 or scores[0][0] - scores[1][0] >= .08):
+        return scores[0][1], "fuzzy"
+    return None, "lost"
+
+
+def save(base, path, thread, pen):
+    """Caller holds review._LOCK, shared with the existing YAML writer."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    rel = str(path.relative_to(base))
+    old = path.read_bytes() if path.exists() else None
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(thread, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
+    try:
+        if old is None:
+            proposals._git(base, "add", "-N", "--", rel)
+        proposals._git(base, "commit", "--only", "-qm", "Paragraph review", "--", rel,
+                       env={"GIT_AUTHOR_NAME": pen, "GIT_AUTHOR_EMAIL": "review@osos.local",
+                            "GIT_COMMITTER_NAME": "OSOS editor", "GIT_COMMITTER_EMAIL": "editor@osos.local"})
+    except Exception:
+        if old is None:
+            path.unlink()
+            proposals._git(base, "rm", "--cached", "--", rel, check=False)
+        else:
+            path.write_bytes(old)
+        raise
+
+
+def change(store, user, fid, folder, rows, threads, data, error):
+    action = data.get("action")
+    pen = store.nm(user, fid)
+    stamp = dict(author=pen, time=review.now())
+    if action in ("create", "reply"):
+        body = data.get("text")
+        if not isinstance(body, str) or not 1 <= len(body.strip()) <= 4000 or store.privacy_warn(body):
+            raise error(400, "Check the message length and remove private words or handles.")
+        stamp["text"] = body.strip()
+    if action == "create":
+        row = next((r for r in rows if r["id"] == data.get("paragraph")), None)
+        if not row:
+            raise error(409, "The paragraph changed. Refresh and check your quote.")
+        quote = data.get("quote", row["text"])
+        kind = data.get("kind", "question")
+        if not isinstance(quote, str) or not quote.strip() or quote not in row["text"]:
+            raise error(400, "Quote words from this paragraph.")
+        if kind not in ("question", "error", "claim", "idea"):
+            raise error(400, "Unknown comment type")
+        thread = dict(stamp, id=secrets.token_hex(12), paragraph=row["id"], quote=quote,
+                      kind=kind, replies=[], state="open")
+        threads.append(thread)
+    else:
+        thread = next((t for t in threads if t["id"] == data.get("thread")), None)
+        if not thread:
+            raise error(404, "Unknown thread")
+        if action == "reply" and thread["state"] == "open":
+            thread["replies"].append(stamp)
+        elif action in ("resolve", "reopen"):
+            if user["role"] != "author":
+                raise error(403, "Only the author can change the review state")
+            thread.update(state="resolved" if action == "resolve" else "open", decision=stamp)
+        else:
+            raise error(409, "Check the thread and try again.")
+    save(store.threads.base, folder / (thread["id"] + ".json"), thread, pen)
+
+
+def request(store, user, data, write, error):
+    if not store.paragraph_comments or not store.proposals:
+        raise error(404, "Paragraph comments are off")
+    if not invited(user):
+        raise error(403, "Invitation required")
+    if not isinstance(data, dict):
+        raise error(400, "Expected a comment")
+    counts = not write and "paper" in data
+    for label, sp in store.proposals["spaces"].items():
+        if sp["kind"] != "paper":
+            continue
+        fid = label + "/" + sp["doc"]
+        if (sp["slug"] == data.get("paper") if counts else fid == data.get("id")):
+            break
+    else:
+        raise error(404, "Unknown paper")
+    _, root, source = store.resolve(fid, user)
+    if proposals.forbidden(label, root, source, sp["slug"], *sp["docs"], store.projects.get(label)):
+        raise error(403, "Paper unavailable")
+    base = store.threads.base
+    folder = base / fid / "paragraphs"
+    if not folder.resolve().is_relative_to(base.resolve()) or not (base / ".git").is_dir():
+        raise error(503, "Private review history unavailable")
+    with store.lock, review._LOCK:
+        rows = paragraphs(source.read_text("utf-8"))
+        threads = [json.loads(p.read_text("utf-8")) for p in sorted(folder.glob("*.json"))]
+        if write:
+            change(store, user, fid, folder, rows, threads, data, error)
+    for thread in threads:
+        thread["anchor"], thread["match"] = locate(thread, rows)
+    if counts:
+        return {"counts": Counter(t["anchor"] for t in threads if t["anchor"] and t["state"] == "open")}
+    return dict(paragraphs=rows, threads=sorted(threads, key=lambda t: t["time"]))
+
+
+def invited(user):
+    return (not user.get("guest") and not user.get("sandbox") and user.get("id") != "local"
+            and user.get("role") in ("author", "reviewer"))
+
+
+def available(store, user):
+    if not store.paragraph_comments or not store.proposals or not invited(user):
+        return []
+    return [label + "/" + sp["doc"] for label, sp in store.proposals["spaces"].items()
+            if sp["kind"] == "paper" and store.can_open(user, label)
+            and not store.hidden_for(user, label, sp["doc"])
+            and not proposals.forbidden(label, sp["main"], sp["slug"], *sp["docs"], store.projects.get(label))]
