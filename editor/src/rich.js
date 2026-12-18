@@ -101,6 +101,24 @@ function outcomePlugin() {
   });
 }
 
+// The paragraph a reader came from (a view decoration, so the editor's own redraws cannot drop it). Set with the meta 'readingTarget' (block position, or null).
+function targetPlugin() {
+  return new Plugin({
+    state: {
+      init: () => null,
+      apply(tr, pos) {
+        const set = tr.getMeta('readingTarget');
+        if (set !== undefined) return set;
+        return pos == null ? null : tr.mapping.map(pos);
+      },
+    },
+    props: { decorations(state) {
+      const pos = this.getState(state), node = pos == null ? null : state.doc.nodeAt(pos);
+      return node ? DecorationSet.create(state.doc, [Decoration.node(pos, pos + node.nodeSize, { class: 'reading-target' })]) : DecorationSet.empty;
+    } },
+  });
+}
+
 function labelPlugin() {
   return new Plugin({ props: { decorations(state) {
     const out = [];
@@ -120,7 +138,7 @@ export function createRich(el, { onChange, onSelect, mine = () => false, warn = 
       Image, Table.configure({ resizable: false }), TableRow, TableHeader, TableCell,
       SuggestAdd, SuggestDel, CommentMark, CommentPoint, RawInline, RawBlock,
       Markdown.configure({ html: true, tightLists: true, bulletListMarker: '-', linkify: false, breaks: false, transformPastedText: false }),
-      Extension.create({ name: 'suggestMode', priority: 1000, addProseMirrorPlugins: () => [mode.plugin, labelPlugin(), outcomePlugin()] }),
+      Extension.create({ name: 'suggestMode', priority: 1000, addProseMirrorPlugins: () => [mode.plugin, labelPlugin(), outcomePlugin(), targetPlugin()] }),
     ],
     editorProps: { attributes: { class: 'rich-doc', spellcheck: 'true' } },
     onUpdate: () => onChange && onChange(),

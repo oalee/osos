@@ -1899,13 +1899,11 @@ async function fromReading(params) {
     return;
   }
   commands.setTextSelection(view.posAtDOM(block, 0));
-  // The live text may be re-drawn right after opening (the shared document arrives), which drops a class set once: keep it on for 6 seconds.
-  const pm = () => document.querySelector('#rich .ProseMirror');
-  const mark = () => { const root = pm(); const b = root && matchParagraph(root.children, anchor, params.get('quote') || ''); if (b && !b.classList.contains('reading-target')) b.classList.add('reading-target'); return b; };
-  const live = mark() || block;
-  requestAnimationFrame(() => live.scrollIntoView({ block: 'center' }));
-  const keep = setInterval(mark, 200);
-  setTimeout(() => { clearInterval(keep); document.querySelectorAll('#rich .reading-target').forEach((b) => b.classList.remove('reading-target')); }, 6000);
+  // A view decoration (not a class set by hand): the editor redraws paragraphs when the shared text arrives and would drop a plain class.
+  const { view: pmView } = rich.editor, at = pmView.state.doc.resolve(pmView.posAtDOM(block, 0)).before(1);
+  pmView.dispatch(pmView.state.tr.setMeta('readingTarget', at).setMeta('addToHistory', false));
+  requestAnimationFrame(() => { const t = document.querySelector('#rich .reading-target') || block; t.scrollIntoView({ block: 'center' }); });
+  setTimeout(() => { try { rich.editor.view.dispatch(rich.editor.view.state.tr.setMeta('readingTarget', null).setMeta('addToHistory', false)); } catch { /* editor closed */ } }, 6000);
 }
 
 async function start() {
