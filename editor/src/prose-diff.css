@@ -1,0 +1,9 @@
+.pv-item { overflow-wrap: anywhere; }
+.pv-item ins { text-decoration: underline; text-underline-offset: .15em; }
+.pv-item del { text-decoration: line-through; }
+.pv-a11y { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (forced-colors: active) {
+  .pv-item ins, .pv-item del { color: CanvasText; text-decoration-color: currentColor; }
+}
+.proposal-diff .pv-kind { font-weight: bold; }
+.proposal-diff ins, .proposal-diff del { color: inherit; }

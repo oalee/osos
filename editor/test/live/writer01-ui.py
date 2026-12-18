@@ -53,6 +53,7 @@ with sync_playwright() as pw:
     status = opened.value
     row = status.locator("#proposal-status section")
     expect(row).to_have_attribute("data-state", "open")
+    expect(row.locator(".proposal-diff ins").first).to_contain_text("In brief")
     expect(row.locator(".versions > div").first).not_to_contain_text("In brief")
     expect(row.locator(".versions > div").last).to_contain_text("In brief")
 
