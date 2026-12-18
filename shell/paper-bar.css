@@ -31,3 +31,12 @@
   .pb-suggest button[aria-expanded=true]+a{display:inline-block}
 }
 @media print{.pb-suggest{display:none}}
+#paper-lists {margin-block:1rem;overflow-wrap:anywhere}
+#paper-lists ul {list-style:none;padding:0}
+#paper-lists li {border-block-start:1px solid;padding-block:.65rem}
+#paper-lists small {display:block;padding-inline-start:1.4rem}
+#paper-lists summary,.pb-jump,.pb-resume a {display:inline-flex;align-items:center;min-height:44px;cursor:pointer}
+#paper-lists summary {display:list-item;padding-block:.6rem;box-sizing:border-box}
+.pb-jump {margin-inline-start:.6rem;font:500 .85rem/1.5 system-ui,sans-serif}
+.pb-resume {flex-basis:100%;overflow-wrap:anywhere}
+@media print{.pb-jump,.pb-resume{display:none}}
