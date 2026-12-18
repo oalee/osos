@@ -67,14 +67,14 @@ for slug, paper in papers.items():
             assert not re.search(r'/git/|\.pdf|thesis|20[0-9]{2}', injected, re.I)
         assert {'/en/video/wlf-propaganda/', '/en/case/wlf-propaganda/', '/en/wlf-data/'} <= view.links
         assert '/fa/case/wlf-propaganda/' in fa.links
-        assert '/en/video/wlf-propaganda/' in fa.links and 'ویدیوی فارسی پژوهش' in fa.source
+        assert '/en/video/wlf-propaganda/' in fa.links and 'ویدیو: در دست تهیه' in fa.source
     else:
         assert paper['history'] in view.links
     if slug == 'osos':
         assert '/fa/video/osos-pilot-layman/' in fa.links
         assert '/en/video/osos-0-idea/' in view.links
     if slug == 'open-science-civic-tech':
-        assert url+'#reading' in fa.links and 'متن فارسی مقاله' in fa.source
+        assert url+'#reading' in fa.links and 'متن مقاله (به انگلیسی)' in fa.source
         assert 'p-1-1' in view.ids and '/en/wiki-open-science/' in view.links
     for item in paper['questions']:
         question = questions[item['slug']]['url']

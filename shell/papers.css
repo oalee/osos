@@ -34,3 +34,11 @@ html[data-theme=dark] .rp-page{background:#122326;color:#f2efe6}
 .rp-hub:lang(fa){line-height:1.9}
 .rp-links:lang(fa) li{margin-inline:1.1em 0}
 @media print{.rp-hub{display:none}}
+.rp-hub li.rp-later{padding-block:.62rem;color:#5d6f72;font-style:italic;opacity:.85}
+.rp-hub li.rp-later span::before{content:"\25CB\00a0";font-style:normal}
+[data-theme=dark] .rp-hub li.rp-later{color:#a9bcbc}
+.rp-table{overflow-x:auto;max-inline-size:100%;margin:1.2rem 0}
+.rp-table table{border-collapse:collapse;font:.92rem/1.5 system-ui,sans-serif;min-inline-size:34rem}
+.rp-table :is(th,td){border:1px solid #83979777;padding:.4rem .6rem;text-align:start;vertical-align:top}
+.rp pre{overflow-x:auto;max-inline-size:100%;font-size:.88rem;padding:.8rem;background:#649b9417}
+.rp code{font-size:.92em}

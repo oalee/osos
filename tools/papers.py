@@ -66,29 +66,83 @@ def page(dist, url, title, contents):
 </head><body class="rp-page"><main id="main" class="rp" data-pagefind-body>{contents}</main></body></html>''')
 
 
+def inline(text):
+    """Escape first, then apply a small safe subset: code, bold, italic, links and citations."""
+    keep = []
+
+    def hold(html):
+        keep.append(html)
+        return f'\x00{len(keep)-1}\x00'
+
+    text = esc(text, quote=False)
+    text = re.sub(r'`([^`]+)`', lambda m: hold('<code>' + m.group(1) + '</code>'), text)
+
+    def url(m):
+        raw = m.group(0)
+        tail = re.search(r'[.,;:]+$', raw)
+        tail = tail.group(0) if tail else ''
+        raw = raw[:len(raw) - len(tail)]
+        return hold(f'<a href="{raw}">{raw}</a>') + tail
+    text = re.sub(r'https?://[^\s<>)]+', url, text)
+    text = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', text)
+    text = re.sub(r'(?<![*\w])\*([^*\n]+)\*(?!\*)', r'<em>\1</em>', text)
+
+    def cite(m):
+        nums = re.sub(r'\d+', lambda n: f'<a href="#ref-{n.group(0)}">{n.group(0)}</a>', m.group(1))
+        return '[' + nums + m.group(2) + ']'
+    text = re.sub(r'\[(\d+(?:, ?\d+)*)([^\]\[]*)\]', cite, text)
+    return re.sub('\x00(\\d+)\x00', lambda m: keep[int(m.group(1))], text)
+
+
+def slug_anchor(title):
+    number = re.match(r'(\d+)\.', title)
+    if number:
+        return number.group(1)
+    return re.sub('[^a-z0-9]+', '-', title.lower().split('. ')[0]).strip('-') or 'section'
+
+
 def manuscript(text):
     """Restricted format for project papers. Every source paragraph is escaped."""
     body = text.split('\n---\n', 1)[-1]
     result = []
     anchor, paragraph = "intro", 0
     for block in body.strip().split('\n\n'):
+        lines = block.split('\n')
         if block.startswith('# '):
             continue
         if block.startswith('## '):
             title = block[3:]
-            anchor = title.split('.')[0] if title[0].isdigit() else title.lower()
+            anchor = slug_anchor(title)
             paragraph = 0
             result.append(f'<h2 id="s-{esc(anchor)}">{esc(title)}</h2>')
         elif block.startswith('### '):
-            result.append('<h3>' + esc(block[4:]) + '</h3>')
+            title = block[4:]
+            number = re.match(r'(\d+)\.(\d+)', title)
+            ident = f' id="s-{number.group(1)}-{number.group(2)}"' if number else ''
+            result.append(f'<h3{ident}>{esc(title)}</h3>')
+        elif block.startswith('```'):
+            code = '\n'.join(l for l in lines if not l.startswith('```'))
+            result.append('<pre>' + esc(code) + '</pre>')
+        elif block.startswith('|'):
+            rows = [[c.strip() for c in l.strip().strip('|').split('|')] for l in lines]
+            rows = [r for r in rows if not all(re.fullmatch(r':?-+:?', c) for c in r)]
+            head, rest = rows[0], rows[1:]
+            result.append('<div class="rp-table"><table><thead><tr>' + ''.join(f'<th>{inline(c)}</th>' for c in head) +
+                          '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{inline(c)}</td>' for c in r) + '</tr>' for r in rest) +
+                          '</tbody></table></div>')
+        elif all(re.match(r'([-*]|\d+\.) ', l) for l in lines):
+            tag = 'ol' if lines[0][0].isdigit() else 'ul'
+            items = ''.join('<li>' + inline(re.sub(r'^([-*]|\d+\.) ', '', l)) + '</li>' for l in lines)
+            result.append(f'<{tag}>{items}</{tag}>')
         elif block.startswith('> '):
-            result.append('<blockquote>' + esc(block[2:]).replace('\n>\n> ', '<br><br>') + '</blockquote>')
-        elif ref := re.fullmatch(r'\[(\d+)\] (.+) (https://\S+)', block):
-            num, name, url = ref.groups()
-            result.append(f'<p class="rp-ref" id="ref-{num}">[{num}] {link(url, name)}</p>')
+            quote = '\n'.join(re.sub(r'^> ?', '', l) for l in lines)
+            result.append('<blockquote>' + inline(quote).replace('\n\n', '<br><br>') + '</blockquote>')
+        elif ref := re.match(r'\[(\d+)\] (.+)', block, re.S):
+            num, rest = ref.groups()
+            result.append(f'<p class="rp-ref" id="ref-{num}">[{num}] {inline(rest)}</p>')
         else:
             paragraph += 1
-            result.append(f'<p id="p-{esc(anchor)}-{paragraph}">' + re.sub(r'\[(\d+)\]', r'<a href="#ref-\1">[\1]</a>', esc(block)) + '</p>')
+            result.append(f'<p id="p-{esc(anchor)}-{paragraph}">' + inline(block) + '</p>')
     return '\n'.join(result)
 
 
@@ -126,17 +180,17 @@ def hub(dist, slug, p, lang, videos, allowed):
     other = tr('fa', 'en')
     twin = p['url'].replace('/en/', f'/{other}/')
     rows = []
-    available = set()
+    available, native = set(), set()
 
     def add(url, name, levels, english=False):
         if fa and english:
-            name += ' (انگلیسی)'
+            name += ' (به انگلیسی)'
         rank = ('new' not in levels, fa and english)
         rows.append((rank, f'<li data-levels="{esc(levels)}">{link(url, name)}</li>'))
 
     local_text = not (fa and 'source' in p)
     text_url = '#reading' if local_text else p['url']+'#reading'
-    text_label = tr('Academic text', 'متن مقاله' if local_text else 'متن مقاله (انگلیسی)')
+    text_label = tr('Academic text', 'متن مقاله' if local_text else 'متن مقاله (به انگلیسی)')
     add(text_url, text_label, 'expert')
     for artifact in p.get('artifacts', []):
         kind, key = artifact['kind'], artifact['id']
@@ -160,8 +214,9 @@ def hub(dist, slug, p, lang, videos, allowed):
             if not levels or not set(levels) <= {'new', 'background', 'expert'}:
                 raise ValueError(f'Invalid audience for {key}')
             add(url, label, ' '.join(levels), edition == 'en')
+            available.add(kind)
             if edition == lang:
-                available.add(kind)
+                native.add(kind)
             break
 
     add('#research-questions', tr('Research questions', 'پرسش‌های پژوهش'), 'background', True)
@@ -174,23 +229,25 @@ def hub(dist, slug, p, lang, videos, allowed):
     if p.get('history'):
         add(p['history'], tr('Git history', 'تاریخچهٔ گیت'), 'expert', True)
 
-    gaps = [tr('PDF', 'پی‌دی‌اف'), tr('plain and technical paper wiki', 'ویکی ساده و تخصصی مقاله'),
-            tr('linked ideas and people', 'ایده‌ها و افراد مرتبط'),
-            tr('reviews, errors and change requests', 'داوری‌ها، خطاها و درخواست‌های تغییر')]
-    if 'video' not in available:
-        gaps.append(tr('study video', 'ویدیوی فارسی پژوهش'))
-    if 'data' not in available:
-        gaps.append(tr('study dataset', 'داده‌های پژوهش'))
-    if not local_text:
-        gaps.append('متن فارسی مقاله')
-    if slug == 'wlf-propaganda':
-        gaps.append(tr('Git links and raw data omitted here for privacy',
-                       'برای حفظ حریم خصوصی پیوند گیت و داده‌های خام اینجا نمایش داده نمی‌شوند'))
+    later = [(tr('PDF', 'پی‌دی‌اف (به انگلیسی)'), 'expert')]
+    # Only the plain summary, the wiki-style description and the video are written in Farsi.
+    slots = [(('plain', 'case'), tr('Plain summary', 'خلاصهٔ ساده'), 'new', native),
+             (('topic',), tr('Wiki-style description', 'توضیح ویکی‌گونه'), 'background', native),
+             (('video', 'background-video'), tr('Video', 'ویدیو'), 'new', native),
+             (('data',), tr('Study dataset', 'داده‌های پژوهش'), 'expert', available)]
+    for kinds, name, level, have in slots:
+        if not have & set(kinds):
+            later.append((name, level))
+    for name, level in later:
+        rows.append(((level != 'new', True), f'<li class="rp-later" data-levels="{level}"><span>{esc(name)}: '
+                     f'{tr("coming later", "در دست تهیه")}</span></li>'))
+    note = tr('Git links and raw data are omitted here for privacy.',
+              'برای حفظ حریم خصوصی پیوند گیت و داده‌های خام اینجا نمایش داده نمی‌شوند.') if slug == 'wlf-propaganda' else ''
     rows.sort(key=lambda item: item[0])
     notice = 'برخی صفحه‌ها فقط بخشی از متن را به فارسی دارند.' if fa else ''
     return f'''<div id="paper-bar" data-paper="{esc(slug)}"></div>
 <section class="rp-hub" lang="{lang}" dir="{tr('ltr','rtl')}">
-<a hreflang="{other}" lang="{other}" href="{esc(twin)}">{tr('فارسی','English')}</a> · {link(text_url, text_label)}<br><small>{tr(DRAFT, FA_DRAFT)}</small>
+<a hreflang="{other}" lang="{other}" href="{esc(twin)}">{tr('فارسی','English')}</a> · {link(text_url, text_label)}<br><small>{esc(tr(p.get('draft', DRAFT), p.get('draft_fa', FA_DRAFT)))}</small>
 <p class="rp-links"><strong>{tr('In short','خلاصه')}</strong><br>{esc(p[tr('summary','summary_fa')])}</p>
 {notice}
 <label hidden>{tr('Show first for','اولویت نمایش برای')}
@@ -198,8 +255,7 @@ def hub(dist, slug, p, lang, videos, allowed):
 <option value="background">{tr('Some background','آشنا با موضوع')}</option>
 <option value="expert">{tr('Expert','متخصص')}</option></select></label>
 <ul>{''.join(row for _, row in rows)}</ul>
-<details><summary>{tr('Unavailable here','در اینجا در دسترس نیست')}</summary>
-{tr(', ', '، ').join(gaps)}</details></section>
+<p class="rp-meta">{note}</p></section>
 <script defer src="/en/_app/papers.js"></script>'''
 
 
@@ -270,7 +326,7 @@ def build(dist):
         fa_hub = hub(dist, slug, p, 'fa', videos, allowed)
         related_html = (f'<details class="rp-links" id="research-questions"><summary>Research questions</summary>'
                         f'<ul>{qlinks}</ul></details>')
-        fa_related = related_html.replace('Research questions','پرسش‌های پژوهش (انگلیسی)').replace(
+        fa_related = related_html.replace('Research questions','پرسش‌های پژوهش (به انگلیسی)').replace(
             '<ul>', '<ul lang="en" dir="ltr">')
         if 'source' in p:
             article = manuscript(source.read_text())

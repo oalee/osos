@@ -1,30 +1,32 @@
-title: Open science as civic technology
-type: Conceptual paper
-status: AI draft, not reviewed by a person
-date: '2026-12-17'
+title: "Carrying ideas further: open science as civic technology"
+type: Conceptual paper with a design case
+status: Draft, written with AI from the author's ideas; not yet approved by the author
+draft: Draft, written with AI from the author's ideas; not yet approved by the author.
+draft_fa: پیش‌نویس نوشته‌شده با هوش مصنوعی از ایده‌های نویسنده؛ هنوز مورد تأیید نویسنده نیست.
+date: '2026-12-18'
 source: open-science-civic-tech-paper.md
 code: heat_map.py
-summary: How can people challenge a finding and improve the tools used to produce it? A design for open research, illustrated with a fictional heat map.
+summary: Open science seen as a civic process, in which people bring claims, raise doubts, receive reasoned answers and pick up work that others left. The paper reviews what exists, states the view, describes a first attempt (OSOS, with what failed) and proposes how to test it. No field trial is reported.
 questions:
   - slug: open-science
     title: What is open science?
-    section: 1
-    answer: It means people can understand, inspect and reuse research, and have a meaningful way to contribute. The paper compares five different ways to put that into practice.
+    section: 3
+    answer: "Science that is not closed: open to reach, open to understand, done together in the open, and transparent in its history, its changes and its arguments. The paper relates this working definition to the five schools of thought and to UNESCO's Recommendation."
   - slug: open-source-review
     title: How can open source review work for scientific claims?
-    section: 4
-    answer: A reader can point to a sentence, propose a revision and explain the evidence. A reviewer can record a decision while keeping competing explanations visible.
+    section: 5
+    answer: "A reader sends a change request whose description is a list of claims, or raises an issue finding on selected words. Reasons, decisions and who made them stay on the record, with a route of appeal."
   - slug: civic-technology
     title: When does a research platform become civic technology?
-    section: 6
-    answer: The paper argues that people affected by research should be able to challenge the tools and rules behind it and receive a reasoned response.
+    section: 4
+    answer: "When people other than its maintainers can change a rule, a page or the code, and the record shows who proposed the change, who doubted it and who decided. An idea should also outlive the person who brought it."
   - slug: testing-revisions
     title: Do revision proposals help people catch unsupported claims?
-    section: 7
+    section: 8
     open: true
-    answer: The study has yet to be run. The proposed test compares a revision tool with a general comment box using the same evidence in both groups.
-title_fa: علم باز به‌عنوان فناوری مدنی
-summary_fa: چگونه می‌توان یافته‌ای را به چالش کشید و ابزار بررسی آن را بهتر کرد؟ این مقاله با نمونه‌ای خیالی از نقشهٔ گرما، راهی برای مشارکت پیشنهاد می‌کند.
+    answer: "Not tested yet. The paper proposes an experiment that crosses two features, with real texts whose later correction documents an unsupported inference, and a field observation."
+title_fa: "ادامه‌دادن ایده‌ها: علم باز به‌عنوان فناوری مدنی"
+summary_fa: علم باز را می‌توان فرایندی مدنی دید که در آن مردم ادعا می‌آورند، تردید مطرح می‌کنند، پاسخ مستدل می‌گیرند و کار نیمه‌تمام دیگران را ادامه می‌دهند. این مقاله وضع موجود را مرور می‌کند، دیدگاه را می‌گوید، نخستین تلاش (اوسوس) را با شکست‌هایش شرح می‌دهد و راه آزمودنش را پیشنهاد می‌کند. هنوز آزمایش میدانی انجام نشده است.
 artifacts:
   - {kind: learn, id: what-open-science-is, languages: [en, fa], levels: [background]}
   - {kind: topic, id: open-science, languages: [en, fa], levels: [new, background]}
