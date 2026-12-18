@@ -57,7 +57,6 @@ async function showVersions(slug, slot, tab) {
   if (!data) return
   if (tab) {
     tab.href = '/en/papers/' + slug + '/versions/'
-    if (tab.matches(':lang(fa)')) tab.firstChild.textContent += ' (به انگلیسی)'
   }
   const pdf = data.latest?.pdf_url
   if (!localLink(pdf)) return
