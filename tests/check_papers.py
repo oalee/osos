@@ -19,6 +19,8 @@ class Page(HTMLParser):
         super().__init__()
         self.links, self.ids = set(), set()
         self.source = (dist/url.strip('/')/'index.html').read_text()
+        for tabs in re.findall(r'<nav class="rp-tabs" aria-label="(?:Research|پژوهش)">(.*?)</nav>', self.source, re.S):
+            assert '/papers/' not in tabs, url
         self.feed(self.source)
         assert self.source.count('<!-- research:start -->') <= 1
 
@@ -31,7 +33,7 @@ class Page(HTMLParser):
 
 
 for url in ('/en/questions/', '/en/projects/', '/en/papers/'):
-    assert {'/en/papers/', '/en/questions/', '/en/projects/'} <= Page(url).links, url
+    assert {'/en/questions/', '/en/projects/'} <= Page(url).links, url
 assert '/en/questions/what-is-osos/' in Page('/en/questions/').links
 assert len(questions['civic-technology']['papers']) >= 2
 for slug, paper in papers.items():
@@ -86,6 +88,8 @@ for slug, paper in papers.items():
         assert '/fa/video/osos-pilot-layman/' in fa.links
         assert '/en/video/osos-0-idea/' in view.links
     if slug == 'open-science-civic-tech':
+        assert html.unescape(view.source).count(paper['status']) == 1
+        assert html.unescape(fa.source).count(paper['draft_fa']) == 1
         assert url+'#reading' in fa.links and 'متن مقاله (به انگلیسی)' in fa.source
         assert 'p-1-1' in view.ids and '/en/wiki-open-science/' in view.links
     for item in paper['questions']:
