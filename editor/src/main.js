@@ -3,7 +3,8 @@ import './prose-diff.css';
 import writerWords from '../writer.yml';
 import { matchParagraph } from './anchor.mjs';
 import './style.css';
-import { commentPaper, openComments } from './comments.js';
+import { destination, resumeState, publishedParagraph, focusParagraph } from './paper-work.mjs';
+import { commentPaper, sharedPaper, selection, openComments as showComments } from './comments.js';
 import { createRich, collectItems, resolveSuggestion, removeComment, removeThread, ensureSuggestionIds, findQuote, commentTarget, markComment, textAround } from './rich.js';
 import { createSource, renderPreview } from './source.js';
 import { findCritic, resolveItem, markupFor, splitComment, parseComment, COMMENT_SEP, cleanComment, ensureIds, newId, addCommentMark, ID_RE, removeThreadMark } from './critic.js';
@@ -375,6 +376,7 @@ function startComment(type) {
   $('#welcome').hidden = true;
   if (typeof type !== 'string') type = 'comment';   // used as a click handler too
   if (!S.id) return;
+  if (type === 'comment' && commentPaper(S)) return paperPanel(false);
   let target, around;
   if (S.view === 'rich') {
     const r = commentTarget(rich.editor);
@@ -731,7 +733,7 @@ if (window.visualViewport) {   // keep the strip above the on-screen keyboard
 function updateChip() {
   phoneBar();
   const chip = $('#chip');
-  if (!S.id || S.draft || !['rich', 'source'].includes(S.view) || $('#pane-history').classList.contains('on')) { chip.classList.remove('on'); $('#chip-raise').classList.remove('on'); return; }
+  if (!S.id || commentPaper(S) || S.draft || !['rich', 'source'].includes(S.view) || $('#pane-history').classList.contains('on')) { chip.classList.remove('on'); $('#chip-raise').classList.remove('on'); return; }
   let c = null;
   try {
     if (S.view === 'rich') { const s = rich.editor.state.selection; if (!s.empty && rich.editor.isFocused) c = rich.editor.view.coordsAtPos(s.to); }
@@ -868,6 +870,7 @@ async function refreshCopyState() {
     const id = S.id, c = await api('api/copy?label=' + encodeURIComponent(S.copy.label)), box = $('#cpstate');
     if (!box || id !== S.id) return;
     S.copyStatus = c;
+    showResume(c);
     if (!c.request) { box.textContent = c.changes.length ? ` ${c.changes.length} paragraph${c.changes.length > 1 ? 's' : ''} changed so far.` : ' Nothing changed yet.'; return; }
     if (!isPaper()) {
       const paras = c.request.paragraphs, count = k => paras.filter(x => x.state === k).length;
@@ -1134,7 +1137,7 @@ function buildToolbar() {
   const tb = $('#toolbar'); tb.replaceChildren();
   if (!S.id) return;
   const raiseBtn = btn(isPaper() && proposable() ? 'Ask or report ▾' : 'Raise \u25be', 'Ask a question, report an error, say that something needs evidence, or propose an idea', (e) => raiseMenu(e.currentTarget), 'accent raise');
-  const commentBtn = btn('Comment', 'Select some text, then click here (Ctrl+Alt+M). No selection: comments on this paragraph.', startComment, 'accent');
+  const commentBtn = btn(commentPaper(S) ? words.comment : 'Comment', 'Select some text, then click here (Ctrl+Alt+M). No selection: comments on this paragraph.', startComment, commentPaper(S) ? 'accent paper-comment' : 'accent');
   if (S.reviewer && isPaper() && proposable()) {
     tb.append(btn('Report an error', 'Report an error in this paragraph', () => startComment('error'), 'accent phone-report'));
   }
@@ -1350,7 +1353,7 @@ async function openFile(id, opts = {}) {
     if (rootOf(id) !== S.root && S.roots.includes(rootOf(id))) setRoot(rootOf(id)); if (f.me_name) { S.me.name = f.me_name; setName(); } S.version = f.version; S.saved = f.text; S.baseText = f.text; S.since = f.since; S.sinceDismissed = false; S.highlight = []; S.sinceIdx = undefined; S.draft = null;
     S.threads = Object.fromEntries((f.threads || []).map((t) => [t.id, t])); S.threadSig = JSON.stringify(f.threads || []);
     S.copyStatus = null; S.copy = f.copy || null; syncRole(); updateProposeUi();
-    updateDiscussBtn(); updatePublishBtn();
+    updateDiscussBtn(); updatePublishBtn(); showPaperTools();
     const parts = id.split('/');
     const ent = S.files.find((x) => x.id === id);
     $('#title-name').textContent = (ent && ent.title) || parts[parts.length - 1].replace(/\.md$/, '');
@@ -1371,7 +1374,8 @@ async function openFile(id, opts = {}) {
     const rz = /[&]raise=(question|error|claim|idea|comment)(?:&|$)/.exec(location.hash), go0 = /[&]go=(propose|edit)(?:&|$)/.exec(location.hash);   // from the reading page: "Report an error" at a paragraph, "Edit", "Propose a change"
     const norm = (t) => t.replace(/[^\p{L}\p{N}]+/gu, ' ').trim().toLowerCase();
     const q = qm ? norm(decodeURIComponent(qm[1])).split(' ').slice(0, 10).join(' ') : '';
-    if (history.replaceState) history.replaceState(null, '', '#' + encodeURIComponent(id));
+    if (history.replaceState) history.replaceState(null, '', workSlug()
+      ? '#' + new URLSearchParams({ paper: workSlug(), lang: language }) : '#' + encodeURIComponent(id));
     pollOnce();
     if (go0 && S.me.proposals && S.me.proposals.kind === 'paper' && !isCopy() && rootOf(id) === S.me.proposals.of) { if (S.me.proposals.copy) { openFile(`${S.me.proposals.copy}/${id.split('/').slice(1).join('/')}`); return; } startCopy(); return; }   // an invited reviewer's Edit and Propose a change: her own copy
     if (h || q) {
@@ -1628,8 +1632,6 @@ function openMore() {
   const row = (label, fn, { sub, disabled } = {}) => el('button', { class: 'more-row', disabled: disabled || null, onclick: () => { closeModal(); setTimeout(fn, 0); } }, el('span', {}, label), sub ? el('span', { class: 'sub' }, sub) : null);
   const n = S.openCount || 0, dark = document.documentElement.dataset.theme === 'dark';
   const rows = [row('Comments' + (n ? ` (${n})` : ''), () => $('#btn-sheet').click(), { sub: 'Read and answer', disabled: !S.id })];
-  const paper = commentPaper(S);
-  if (paper) rows.push(row('Paragraph comments', () => openComments(paper, S.me.role === 'author', api, el)));
   if (S.resolvedLabel && !/\(0\)$/.test(S.resolvedLabel)) rows.push(row(S.resolvedLabel, () => { S.panel = true; renderPanel(); }, { disabled: !S.id }));
   rows.push(row('Discussion' + (S.discussN ? ` (${S.discussN})` : ''), () => $('#btn-discuss').click(), { sub: 'Write to everyone in this document', disabled: !S.id }),
     row('History', () => $('#btn-history').click(), { sub: 'Earlier versions of this file', disabled: $('#btn-history').disabled }));
@@ -1864,6 +1866,103 @@ async function proposalPage(id) {
   }
 }
 
+const language = new URLSearchParams(location.hash.slice(1)).get('lang') === 'fa' ? 'fa' : 'en';
+const words = writerWords[language];
+const paperTools = el('div', { id: 'paper-tools', lang: language, dir: language === 'fa' ? 'rtl' : 'ltr' });
+$('#copybar').after(paperTools);
+const workSlug = () => S.me?.paper_work?.[sharedPaper(S)];
+function openComments(id, author, api, el, selected) {
+  return showComments(id, author, api, el, { selected, language, words, dirty: () => false,
+    go: async p => { await openFile(id); if (S.id === id) visitParagraph(p.anchor, p.plain || p.text); } });
+}
+function paperPanel(list) {
+  const id = sharedPaper(S);
+  showComments(id, S.me.role === 'author', api, el, {
+    list, language, words, paper: workSlug(), paragraphs: !!commentPaper(S),
+    cursor: list ? null : selection(S.view, rich.editor, source),
+    dirty: () => !!(S.dirty || S.saving || S.live && S.live.ytext.toString() !== S.saved),
+    go: p => visitParagraph(p.anchor, p.plain || p.text)
+  });
+}
+async function visitParagraph(anchor, quote) {
+  if (S.view !== 'rich') await switchView('rich');
+  focusParagraph(rich.editor, anchor, quote, paperTools, el, words);
+}
+function showPaperTools() {
+  paperTools.replaceChildren();
+  if (!workSlug()) return;
+  paperTools.append(el('button', { class: 'btn', onclick: () => paperPanel(true) }, words.lists));
+  if (!isCopy() && isPaper()) {
+    const mine = changeThreads().filter(c => c.uid === S.me.handle)[0];
+    if (mine) api('api/proposal?id=' + encodeURIComponent(mine.id)).then(request => {
+      if (S.id === sharedPaper(S) && S.threads[mine.id]) showResume({ request, changes: [] });
+    }).catch(() => {});
+  }
+}
+function showResume(status) {
+  const slug = workSlug();
+  if (!slug) return;
+  const state = resumeState(status, words);
+  const old = paperTools.querySelector('.resume');
+  if (!state) return old?.remove();
+  const run = () => {
+    if (state.action === 'send') return openSendForm();
+    if (state.action === 'paragraph') return visitParagraph('p-intro-1', (isCopy() ? state.row.after : state.row.before) || state.row.before || state.row.after);
+    window.open(statusUrl(status.request.id), '_blank', 'noopener');
+  };
+  const strip = el('div', { class: 'resume' }, state.text, ' · ', el('button', { class: 'btn', onclick: run }, state.label));
+  if (state.action === 'reason') strip.append(' · ', el('a', { href: '/en/papers/' + slug + '/#revisions', target: '_blank', rel: 'noopener' }, words.version));
+  if (old) old.replaceWith(strip); else paperTools.append(strip);
+}
+
+async function jump(params) {
+  const slug = params.get('paper'), anchor = params.get('anchor'), action = params.get('resume');
+  const refused = () => { paperTools.replaceChildren(el('p', { role: 'alert' }, words.noGrant)); };
+  try {
+    if (!S.me.features?.issue_lists) return refused();
+    const work = await api('api/paper-work?paper=' + encodeURIComponent(slug));
+    let target = destination(S.me, slug, work.mode);
+    if (!target) return refused();
+    if (action === 'reason' && work.mode === 'copy') {
+      const file = await api('api/file?id=' + encodeURIComponent(target.shared));
+      const mine = file.threads.filter(t => t.kind === 'change' && t.uid === S.me.handle)
+        .sort((a, b) => b.sent_at.localeCompare(a.sent_at))[0];
+      if (!mine) return refused();
+      return proposalPage(mine.id);
+    }
+    if (!target.id) {
+      if (action === 'paragraph' && work.resume?.open) target.id = target.shared;
+      else {
+        const created = await api('api/copy', { action: 'start', doc: S.me.proposals.doc });
+        S.me = await api('api/me');
+        target = destination(S.me, slug, work.mode);
+        if (!target?.id || target.id !== created.start) return refused();
+        await loadFiles();
+      }
+    }
+    const href = '/en/papers/' + slug + '/' + (anchor ? '#' + encodeURIComponent(anchor) : '');
+    S.reading = { id: target.id, href };
+    S.view = 'rich'; S.landAuto = false;
+    await openFile(target.id);
+    if (S.id !== target.id) return refused();
+    $('#welcome').hidden = true;
+    if (action === 'send' && isCopy()) return openSendForm();
+    if (action === 'changes' && !isCopy()) return openChanges();
+    if (action === 'paragraph') {
+      let row;
+      if (isCopy()) {
+        const status = await api('api/copy?label=' + encodeURIComponent(S.copy.label));
+        row = status.request?.paragraphs.find(x => x.state === 'open');
+      } else row = Object.values(S.threads).find(t => t.change && t.uid === S.me.handle && t.status === 'open');
+      if (S.id === target.id) return visitParagraph('p-intro-1', row?.after || row?.before || row?.old_plain || '');
+    }
+    if (anchor) {
+      const quote = await publishedParagraph(slug, anchor);
+      if (target.id === S.id) return visitParagraph(anchor, quote);
+    }
+  } catch { refused(); }
+}
+
 async function fromReading(params) {
   const grant = S.me.proposals;
   if (!isPaper() || params.get('suggest') !== grant.slug) return toast(writer.unavailable, 'warn');
@@ -1915,6 +2014,7 @@ async function start() {
   await loadFiles();
   if (S.reviewer && S.files.length <= 1) document.body.classList.add('nofiles');
   loadParas();
+  if (location.hash.startsWith('#paper=')) return jump(new URLSearchParams(location.hash.slice(1)));
   if (location.hash.startsWith('#suggest=')) return fromReading(new URLSearchParams(location.hash.slice(1)));
   const h = decodeURIComponent(location.hash.slice(1).split('&')[0]);   // the file id; &p= and &q= follow it
   const paper = isPaper() && S.me.proposals.of + '/' + S.me.proposals.doc;
