@@ -8,6 +8,10 @@ yaml=$(python3 -B -c 'from pathlib import Path; import yaml; print(Path(yaml.__f
 source_dir=$(mktemp -d)
 output=$(mktemp -d)
 git archive HEAD editor tools tests/scenarios tests/pw_collab_journey.py \
+    CONTRIBUTING.md docs/proposal-template.md docs/system/02-infrastructure.md \
+    site/map/{graph,papers,areas,views,life-strip,ideas}.yml site/{ladder,reader-questions,chipin,about,problems-words}.yml \
+    site/problems site/projects/open-science-civic-tech/paper.yml \
+    shell/{contribute.js,contribute.css,shell.css,how.css} \
     site/people site/contribute.yml shell/paper-bar.js say/join_requests.py say/reader_reports.py say/join.json |
     tar -xf - -C "$source_dir"
 mkdir -p "$source_dir/editor/node_modules"
