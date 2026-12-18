@@ -1,0 +1,15 @@
+{
+  "platform": {"repos/platform.bundle": ["refs/heads/main", "refs/tags/paper/open-science-civic-tech/v1", "refs/tags/paper/open-science-civic-tech/v2"]},
+  "projects": {"repos/project.bundle": ["refs/heads/main"]},
+  "review": {"repos/shadow.bundle": ["refs/heads/main", "refs/heads/review"], "repos/threads.bundle": ["refs/heads/main"]},
+  "forge": ["forge/version", "forge/forgejo-db.sql", "forge/settings", "forge/attachments.tar"],
+  "editor": ["editor/roots.json", "editor/identities.json"],
+  "grants": ["editor/grants.json"],
+  "drafts": ["worktrees/paper/draft.md"],
+  "threads": ["review/paper.review/threads/draft.md/c1234.yml", "review/threads/project/notes.md/c1235.yml"],
+  "records": ["records/site/map/graph.yml", "records/site/decisions.md", "records/private.tar"],
+  "queue": ["say/pending.jsonl"],
+  "assets": ["assets/originals.tar"],
+  "releases": ["build/live.json", "build/releases/example/html/en/index.html", "build/releases/example/html/fa/index.html", "build/releases/example/manifest.json", "build/snapshots.tar", "build/pages.tar"],
+  "withdrawals": ["private/withdrawals.json"]
+}
