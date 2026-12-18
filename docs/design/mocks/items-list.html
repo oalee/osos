@@ -1,0 +1,218 @@
+<!doctype html>
+<!-- Mock for docs/design/items-at-scale.md. AI draft (claude-fable-5-2), not reviewed by a person. Not a page of the site.
+     Every item past the first seven problems is invented, to show the list at 10,000 items.
+     Parameters: ?kind=problems|questions|ideas|changes  &lang=en|fa  &n=<how many items>  then the view grammar of the design:
+     &tab=all|help|new|active|closed (all = every open item, the default)  &q=  &area=  &status=  &needs=  &sort=active|new|old|linked  &page= -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock: the list</title>
+<style>
+:root{--bg:#fbfaf7;--panel:#fff;--text:#1d1f23;--muted:#585d65;--line:#d9d5cb;--accent:#1f5f8b;--accent-bg:#e6f0f7;--warn:#7a4b00;--warn-bg:#fbf1dc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Vazirmatn","Noto Sans Arabic",sans-serif;overflow-x:hidden}
+a{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;gap:6px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--line);font-size:16px}
+.top b{font-size:20px;margin-inline-end:14px;letter-spacing:.02em}
+.top a{color:var(--text);text-decoration:none;padding:9px 12px;border-radius:8px}
+.top a.on{background:var(--accent-bg);color:var(--accent)}
+.top .sp{flex:1}
+.top .mk{font-size:12px;color:var(--warn);background:var(--warn-bg);border-radius:6px;padding:3px 8px}
+main{max-width:1000px;margin:0 auto;padding:0 16px 60px}
+.kinds{display:flex;gap:0;margin:18px 0 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:max-content;max-width:100%;background:var(--panel)}
+.kinds a{padding:9px 16px;min-height:44px;display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--text);border-inline-end:1px solid var(--line);font-size:15.5px}
+.kinds a:last-child{border:0}
+.kinds a[aria-current]{background:var(--accent-bg);color:var(--accent);font-weight:600}
+.n{color:var(--muted);font-weight:400;font-size:13.5px;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(26px,4.4vw,34px);line-height:1.15;margin:16px 0 4px}
+.lead{margin:0 0 2px;max-width:70ch}
+.draft{font-size:13.5px;color:var(--muted);margin:2px 0 14px}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tabs a{padding:10px 13px;min-height:44px;text-decoration:none;color:var(--text);border-bottom:3px solid transparent;margin-bottom:-1px;font-size:16px;display:flex;gap:6px;align-items:center}
+.tabs a[aria-current]{border-color:var(--accent);color:var(--accent);font-weight:600}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 6px}
+.tools input[type=search]{flex:1 1 240px;min-width:0;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.fbtn,.tools select{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);cursor:pointer;font-size:15.5px}
+.fbtn[data-on]{border-color:var(--accent);background:var(--accent-bg);color:var(--accent)}
+.only-phone{display:none!important}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0 0;font-size:14.5px}
+.chip{border:1px solid var(--accent);background:var(--accent-bg);color:var(--accent);border-radius:999px;padding:5px 11px;min-height:36px;cursor:pointer}
+.chips a{font-size:14.5px;padding:6px 4px}
+.count{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:14.5px;margin:10px 0 4px;flex-wrap:wrap}
+.count button{background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;padding:8px 0;font-size:14.5px}
+ol.rows{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+ol.rows li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:2px 10px;padding:11px 14px;border-bottom:1px solid var(--line);align-items:start}
+ol.rows li:last-child{border-bottom:0}
+ol.rows li.pin{background:linear-gradient(to right,var(--accent-bg),var(--panel) 40%)}
+[dir=rtl] ol.rows li.pin{background:linear-gradient(to left,var(--accent-bg),var(--panel) 40%)}
+.st{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--accent);margin-top:3px;flex:none}
+.st.active{background:linear-gradient(to right,var(--accent) 50%,transparent 50%)}
+.st.done{background:var(--accent)}
+.st.aside{border-color:var(--muted);background:repeating-linear-gradient(135deg,transparent 0 3px,var(--muted) 3px 5px)}
+.t{font-weight:600;font-size:17px;line-height:1.3;text-decoration:none;color:var(--text)}
+.t:hover{color:var(--accent);text-decoration:underline}
+.sum{color:var(--text);opacity:.86;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.meta{color:var(--muted);font-size:13.5px;margin-top:2px;display:flex;flex-wrap:wrap;gap:0 6px;align-items:baseline}
+.meta>span+span:not(.need)::before{content:"·";margin-inline-end:6px}
+.meta .stw{color:var(--text);font-weight:600}
+.need{color:var(--warn);background:var(--warn-bg);border-radius:5px;padding:0 6px;font-size:13px}
+.pinl{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);display:block}
+[dir=rtl] .pinl{letter-spacing:0;font-size:12.5px}
+.cnt{display:flex;gap:14px;color:var(--muted);font-size:13.5px;white-space:nowrap;padding-top:4px;font-variant-numeric:tabular-nums}
+.cnt b{color:var(--text);font-weight:600}
+.pager{display:flex;gap:6px;justify-content:center;align-items:center;margin:16px 0;flex-wrap:wrap}
+.pager a,.pager span{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);text-decoration:none;color:var(--text);font-variant-numeric:tabular-nums}
+.pager [aria-current]{background:var(--accent);border-color:var(--accent);color:#fff}
+.pager .gap{border:0;background:none;min-width:20px;padding:0}
+.pager .off{color:var(--muted);opacity:.5}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:26px 20px;text-align:center;background:var(--panel)}
+.empty p{margin:0 0 8px}
+.foot{color:var(--muted);font-size:14px;margin-top:10px;display:flex;gap:14px;flex-wrap:wrap}
+.sheet{position:fixed;inset:auto 0 0 0;background:var(--panel);border-top:1px solid var(--line);border-radius:14px 14px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.2);padding:14px 16px 18px;max-height:78vh;overflow:auto;z-index:10}
+.sheet h2{font-size:18px;margin:0 0 6px}
+.sheet h3{font-size:14px;color:var(--muted);margin:12px 0 4px;font-weight:600}
+.sheet label{display:flex;justify-content:space-between;gap:8px;min-height:44px;align-items:center;border-bottom:1px solid var(--line)}
+.sheet .go{width:100%;min-height:48px;margin-top:14px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:600}
+.pop{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:6px;min-width:260px;z-index:10;margin-top:4px}
+.pop label{display:flex;justify-content:space-between;gap:14px;padding:8px 10px;border-radius:6px;min-height:40px;align-items:center;font-size:15.5px;cursor:pointer}
+.pop label:hover{background:var(--accent-bg)}
+.rel{position:relative}
+@media (max-width:760px){
+  body{font-size:16px}
+  .top a:not(.on){display:none}
+  main{padding:0 12px 60px}
+  .kinds{width:100%}.kinds a{flex:1;justify-content:center;padding:9px 6px}
+  .only-phone{display:inline!important}.only-desk{display:none!important}
+  ol.rows{border-inline:0;border-radius:0;margin-inline:-12px}
+  ol.rows li{grid-template-columns:26px minmax(0,1fr);padding:11px 12px}
+  .sum,.cnt{display:none}
+  .t{font-size:16.5px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs a{white-space:nowrap;padding:10px 10px}
+}
+</style>
+</head>
+<body>
+<div class="top" id="top"></div>
+<main id="app"></main>
+<script>
+const P=new URLSearchParams(location.search);
+const lang=P.get('lang')==='fa'?'fa':'en', kind=P.get('kind')||'problems', N=+(P.get('n')||7);
+document.documentElement.lang=lang; document.documentElement.dir=lang==='fa'?'rtl':'ltr';
+const fa=lang==='fa';
+const num=n=>fa?Number(n).toLocaleString('fa-IR'):Number(n).toLocaleString('en-US');
+const W={en:{
+ doors:['Learn','Research','Papers','Ideas','Problems','About'],mock:'Mock, invented items',
+ kinds:{problems:'Problems',questions:'Questions',ideas:'Ideas',changes:'Proposed changes'},
+ lead:{problems:'What is wrong or unknown, and what answers it. Each problem is worked on in the open.',questions:'What people ask, with a short answer, a full answer and the sources behind it.',ideas:'What people propose, for the world and for OSOS, each with the problem or question it answers.',changes:'Changes people proposed to this paper. A person reads each one and accepts all, part or none, with a reason.'},
+ draft:'Every row is an AI draft unless it says "Checked by a person".',
+ tabs:{all:'Open',help:'Needs help',new:'New',active:'Active',closed:'Closed'},
+ search:{problems:'Search these problems',questions:'Search these questions',ideas:'Search these ideas',changes:'Search these changes'},
+ area:'Area',status:'Status',needs:'Needs',more:'More filters',filter:'Filter',sort:'Sort',
+ sorts:{active:'Recently active',new:'Newest',old:'Oldest',linked:'Most linked'},
+ clear:'Clear filters',copy:'Copy link to this view',feed:'Follow this view (feed)',
+ showing:(a,b,t)=>`${num(a)} to ${num(b)} of ${num(t)}`,prev:'Previous',next:'Next',
+ state:{open:'Open',active:'Being worked on',done:{problems:'Answered',questions:'Answered',ideas:'Done',changes:'Accepted'},aside:{problems:'Set aside',questions:'Set aside',ideas:'Set aside',changes:'Declined'}},
+ needsw:{sources:'sources',view:'a view',proposal:'a proposal',check:'a check by a person',fa:'a Farsi text',owner:'an owner'},
+ need:'Needs',pinned:'Pinned by the steward',step:(a,n)=>`Step ${a} of 5: ${n}`,steps:['Problem','What is known','Views','Proposals','Results'],
+ ago:d=>d===0?'today':d===1?'yesterday':d<31?`${d} days ago`:d<365?`${Math.round(d/30)} months ago`:`${Math.round(d/365)} years ago`,
+ changed:'changed',by:'by',replies:'replies',links:'links',checked:'Checked by a person',
+ areas:{education:'Education',science:'Open science',platform:'The platform','digital-democracy':'Digital democracy','computational-propaganda':'Computational propaganda'},
+ empty:{filter:['Nothing matches these filters.','Remove a filter, or see all.'],help:['Nothing is waiting for help right now.','Every open item has what it needs for its next step.'],new:['Nothing new in the last 14 days.','See what is active, or all.'],seeall:'See all',apply:'Show results'}
+},fa:{
+ doors:['یادگیری','پژوهش','مقاله‌ها','ایده‌ها','مسئله‌ها','درباره'],mock:'نمونهٔ طراحی، موارد ساختگی',
+ kinds:{problems:'مسئله‌ها',questions:'پرسش‌ها',ideas:'ایده‌ها',changes:'تغییرهای پیشنهادی'},
+ lead:{problems:'آنچه نادرست یا نادانسته است و آنچه به آن پاسخ می‌دهد. روی هر مسئله آشکارا کار می‌شود.',questions:'آنچه مردم می‌پرسند، با پاسخ کوتاه، پاسخ کامل و منبع‌های پشت آن.',ideas:'آنچه مردم پیشنهاد می‌کنند، برای جهان و برای OSOS، هر کدام با مسئله یا پرسشی که به آن پاسخ می‌دهد.',changes:'تغییرهایی که برای این مقاله پیشنهاد شده است.'},
+ draft:'هر ردیف پیش‌نویس هوش مصنوعی است، مگر آنکه نوشته باشد «بررسی‌شده به دست انسان».',
+ tabs:{all:'باز',help:'کمک می‌خواهد',new:'تازه',active:'فعال',closed:'بسته‌شده'},
+ search:{problems:'جست‌وجو در مسئله‌ها',questions:'جست‌وجو در پرسش‌ها',ideas:'جست‌وجو در ایده‌ها',changes:'جست‌وجو در تغییرها'},
+ area:'حوزه',status:'وضعیت',needs:'نیاز',more:'فیلترهای بیشتر',filter:'فیلتر',sort:'ترتیب',
+ sorts:{active:'تازه‌ترین فعالیت',new:'جدیدترین',old:'قدیمی‌ترین',linked:'بیشترین پیوند'},
+ clear:'پاک کردن فیلترها',copy:'کپی پیوند این نما',feed:'دنبال کردن این نما (خوراک)',
+ showing:(a,b,t)=>`${num(a)} تا ${num(b)} از ${num(t)}`,prev:'قبلی',next:'بعدی',
+ state:{open:'باز',active:'در دست کار',done:{problems:'پاسخ داده‌شده',questions:'پاسخ داده‌شده',ideas:'انجام‌شده',changes:'پذیرفته‌شده'},aside:{problems:'کنار گذاشته‌شده',questions:'کنار گذاشته‌شده',ideas:'کنار گذاشته‌شده',changes:'پذیرفته‌نشده'}},
+ needsw:{sources:'منبع',view:'دیدگاه',proposal:'پیشنهاد',check:'بررسی انسانی',fa:'متن فارسی',owner:'مسئول'},
+ need:'نیاز دارد به',pinned:'سنجاق‌شده به دست مسئول سایت',step:(a,n)=>`گام ${num(a)} از ${num(5)}: ${n}`,steps:['مسئله','آنچه می‌دانیم','دیدگاه‌ها','پیشنهادها','نتیجه‌ها'],
+ ago:d=>d===0?'امروز':d===1?'دیروز':d<31?`${num(d)} روز پیش`:d<365?`${num(Math.round(d/30))} ماه پیش`:`${num(Math.round(d/365))} سال پیش`,
+ changed:'تغییر',by:'از',replies:'پاسخ',links:'پیوند',checked:'بررسی‌شده به دست انسان',
+ areas:{education:'آموزش',science:'علم باز',platform:'پلتفرم','digital-democracy':'دموکراسی دیجیتال','computational-propaganda':'پروپاگاندای محاسباتی'},
+ empty:{filter:['چیزی با این فیلترها پیدا نشد.','یک فیلتر را بردارید یا همه را ببینید.'],help:['اکنون چیزی منتظر کمک نیست.','هر مورد باز آنچه برای گام بعدی‌اش لازم است دارد.'],new:['در ۱۴ روز گذشته چیز تازه‌ای نبوده است.','موارد فعال یا همه را ببینید.'],seeall:'دیدن همه',apply:'نمایش نتیجه‌ها'}
+}}[lang];
+
+// ---- data: seven real problem titles, then invented ones (seeded, so every run is the same)
+let seed=7; const rnd=()=>(seed=(seed*1103515245+12345)&0x7fffffff)/0x7fffffff, pick=a=>a[Math.floor(rnd()*a.length)];
+const AREAS=Object.keys(W.areas), NEEDS=Object.keys(W.needsw), PEN=['Linden D.','Rowan A.','Sima K.','Arash M.','Juniper T.','Nika R.','claude (AI)','codex (AI)'];
+const REAL=[['A personal teacher for everyone, in every language and culture','یک آموزگار شخصی برای هر کس، به هر زبان و در هر فرهنگ','education','A learner with a good personal tutor learns more than a learner in a class of thirty, but no society can pay for a tutor for everyone.','یادگیرنده‌ای که آموزگار شخصی خوبی دارد بیشتر از یادگیرندهٔ یک کلاس سی‌نفره می‌آموزد، اما هیچ جامعه‌ای نمی‌تواند برای همه آموزگار شخصی بگیرد.'],
+['Published results that do not hold when the study is done again','نتیجه‌های منتشرشده‌ای که با تکرار پژوهش پابرجا نمی‌مانند','science','When published studies are done again, many do not give the same result.','وقتی پژوهش‌های منتشرشده تکرار می‌شوند، بسیاری همان نتیجه را نمی‌دهند.'],
+['Studies that find nothing are rarely published','پژوهش‌هایی که چیزی نمی‌یابند کمتر منتشر می‌شوند','science','A study that finds an effect is much more likely to be published than one that finds none.','پژوهشی که اثری می‌یابد بسیار بیشتر از پژوهشی که چیزی نمی‌یابد منتشر می‌شود.'],
+['Research is locked away from many of the people who need it','پژوهش از دسترس بسیاری از کسانی که به آن نیاز دارند بیرون است','science','Most research articles sit behind a price that most people and many universities cannot pay.','بیشتر مقاله‌های پژوهشی پشت بهایی هستند که بیشتر مردم و بسیاری از دانشگاه‌ها توان پرداختش را ندارند.'],
+['Between elections, people have almost no say','میان دو انتخابات، مردم تقریباً هیچ نقشی در تصمیم‌ها ندارند','digital-democracy','People vote once every few years and have few ways to shape decisions in between.','مردم هر چند سال یک بار رأی می‌دهند و در این میان راه چندانی برای اثرگذاری بر تصمیم‌ها ندارند.'],
+['Propaganda: a bug in democracy','تبلیغات: یک باگ در دموکراسی','computational-propaganda','Organised accounts can make a few voices look like many.','حساب‌های سازمان‌یافته می‌توانند چند صدا را مانند صداهای بسیار نشان دهند.'],
+["I can't tell what is true about Iran online",'نمی‌توانم تشخیص دهم در اینترنت دربارهٔ ایران چه چیزی درست است','computational-propaganda','A reader sees many confident claims and has no way to check who is behind them.','خواننده ادعاهای پرشمار و مطمئنی می‌بیند و راهی ندارد که بفهمد چه کسی پشت آن‌هاست.']];
+const A_en=['Peer review','Open data','School maths','Citations','Replication','Farsi sources','Public budgets','Vaccines trials','Bot networks','Lecture videos','Local councils','Preprints','Teacher training','Survey methods','Climate records'],
+      A_fa=['داوری همتا','دادهٔ باز','ریاضی مدرسه','ارجاع‌ها','تکرار پژوهش','منبع‌های فارسی','بودجه‌های عمومی','کارآزمایی واکسن','شبکه‌های ربات','ویدیوهای درسی','شوراهای محلی','پیش‌چاپ‌ها','تربیت معلم','روش‌های پیمایش','داده‌های اقلیمی'];
+const T={problems:[[a=>`${a}: readers cannot tell what was checked`,a=>`${a}: خواننده نمی‌داند چه چیزی بررسی شده است`],[a=>`${a} is out of reach for people without a university`,a=>`${a} برای کسانی که دانشگاه ندارند در دسترس نیست`],[a=>`Nobody keeps ${a.toLowerCase()} up to date`,a=>`کسی ${a} را به‌روز نگه نمی‌دارد`]],
+ questions:[[a=>`How do we know ${a.toLowerCase()} can be trusted?`,a=>`از کجا بدانیم ${a} قابل اعتماد است؟`],[a=>`Who pays for ${a.toLowerCase()}, and does it matter?`,a=>`هزینهٔ ${a} را چه کسی می‌دهد و آیا مهم است؟`],[a=>`What changed in ${a.toLowerCase()} in the last ten years?`,a=>`در ده سال گذشته چه چیزی در ${a} تغییر کرده است؟`]],
+ ideas:[[a=>`${a}: a plain version beside every text`,a=>`${a}: یک نسخهٔ ساده کنار هر متن`],[a=>`Let readers mark what they could not follow in ${a.toLowerCase()}`,a=>`خواننده بتواند در ${a} نشان دهد کجا را نفهمیده است`],[a=>`A shared list of open tasks for ${a.toLowerCase()}`,a=>`فهرست مشترک کارهای باز برای ${a}`]],
+ changes:[[a=>`Section on ${a.toLowerCase()}: add the missing source`,a=>`بخش ${a}: افزودن منبعِ جاافتاده`],[a=>`Shorter wording for the paragraph on ${a.toLowerCase()}`,a=>`بازنویسی کوتاه‌تر بند ${a}`],[a=>`Correct the number in the table on ${a.toLowerCase()}`,a=>`اصلاح عدد جدول ${a}`]]};
+const items=[];
+for(let i=0;i<N;i++){
+  const real=kind==='problems'&&i<REAL.length?REAL[i]:null, ai=Math.floor(rnd()*A_en.length), tp=pick(T[kind]||T.problems);
+  const r=rnd(), state=N<=10?(i===0?'active':'open'):(r<.5?'open':r<.72?'active':r<.93?'done':'aside');
+  const opened=N<=10?Math.floor(3+rnd()*60):Math.floor(Math.pow(rnd(),2)*1400), changed=Math.floor(opened*Math.pow(rnd(),2));
+  const needs=state==='done'||state==='aside'?[]:NEEDS.filter(()=>rnd()<(N<=10?.45:.22)).slice(0,2);
+  items.push({id:i,title:real?real[fa?1:0]:tp[fa?1:0]((fa?A_fa:A_en)[ai])+(N>60&&!real?'':''),sum:real?real[fa?4:3]:(fa?'یک جمله که می‌گوید این مورد دربارهٔ چیست و چرا اهمیت دارد.':'One sentence that says what this is about and why it matters to someone.'),
+    area:real?real[2]:pick(AREAS),state,step:1+Math.floor(rnd()*(state==='done'?1:4))+(state==='done'?4:0),opened,changed,by:pick(PEN),needs,replies:Math.floor(Math.pow(rnd(),3)*40),links:Math.floor(1+Math.pow(rnd(),2)*30),checked:rnd()<.06&&!needs.includes('check'),pin:i===0&&kind==='problems'});
+}
+// ---- the view: everything about it is in the address
+const V={tab:P.get('tab')||'all',q:P.get('q')||'',area:P.getAll('area'),status:P.getAll('status'),needs:P.getAll('needs'),sort:P.get('sort')||'active',page:+(P.get('page')||1),sheet:P.get('sheet'),pop:P.get('pop')};
+const closed=s=>s==='done'||s==='aside';
+const inTab={help:x=>!closed(x.state)&&x.needs.length,new:x=>x.opened<=14,active:x=>!closed(x.state)&&x.changed<=14,all:x=>!closed(x.state),closed:x=>closed(x.state)};
+const t0=performance.now();
+const base=items.filter(x=>(!V.q||x.title.toLowerCase().includes(V.q.toLowerCase()))&&(!V.area.length||V.area.includes(x.area))&&(!V.status.length||V.status.includes(x.state))&&(!V.needs.length||x.needs.some(n=>V.needs.includes(n))));
+const tabN={};for(const k in inTab)tabN[k]=base.filter(inTab[k]).length;
+let rows=base.filter(inTab[V.tab]);
+rows.sort({active:(a,b)=>a.changed-b.changed,new:(a,b)=>a.opened-b.opened,old:(a,b)=>b.opened-a.opened,linked:(a,b)=>b.links-a.links}[V.sort]);
+if(V.tab==='all'&&!V.q&&!V.area.length)rows.sort((a,b)=>(b.pin|0)-(a.pin|0));
+const PER=50,total=rows.length,pages=Math.max(1,Math.ceil(total/PER)),page=Math.min(V.page,pages),shown=rows.slice((page-1)*PER,page*PER);
+window.__ms=performance.now()-t0; window.__bytes=JSON.stringify(items.map(x=>[x.id,x.title,x.area,x.state,x.opened,x.changed,x.needs,x.replies,x.links])).length;
+const url=o=>{const p=new URLSearchParams();p.set('kind',kind);p.set('lang',lang);p.set('n',N);const v={...V,sheet:null,pop:null,...o};for(const k of['tab','q','sort'])if(v[k])p.set(k,v[k]);for(const k of['area','status','needs'])v[k].forEach(x=>p.append(k,x));if(v.page>1)p.set('page',v.page);return '?'+p};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const stateWord=x=>x.state==='open'?W.state.open:x.state==='active'?W.state.active:W.state[x.state][kind];
+const big=N>12;
+document.getElementById('top').innerHTML=`<b>OSOS</b>`+W.doors.map((d,i)=>`<a href="#" class="${(kind==='ideas'&&i===3)||(kind!=='ideas'&&kind!=='changes'&&i===4)||(kind==='changes'&&i===2)?'on':''}">${d}</a>`).join('')+`<span class="sp"></span><span class="mk">${W.mock}</span>`;
+const kn={problems:kind==='problems'?N:7,questions:kind==='questions'?N:21,ideas:kind==='ideas'?N:72};
+let h='';
+if(kind!=='changes')h+=`<nav class="kinds" aria-label="">${['problems','questions','ideas'].map(k=>`<a href="?kind=${k}&lang=${lang}&n=${N}" ${k===kind?'aria-current="page"':''}>${W.kinds[k]} <span class="n">${num(kn[k])}</span></a>`).join('')}</nav>`;
+h+=`<h1>${W.kinds[kind]}</h1><p class="lead">${W.lead[kind]}</p><p class="draft">${W.draft}</p>`;
+h+=`<nav class="tabs">${Object.keys(W.tabs).map(k=>`<a href="${url({tab:k,page:1})}" ${k===V.tab?'aria-current="page"':''}>${W.tabs[k]} <span class="n">${num(tabN[k])}</span></a>`).join('')}</nav>`;
+if(big){
+  const nf=V.area.length+V.status.length+V.needs.length;
+  h+=`<div class="tools"><input type="search" placeholder="${W.search[kind]}" value="${esc(V.q)}" aria-label="${W.search[kind]}">
+  <span class="rel only-desk"><button class="fbtn" ${V.area.length?'data-on':''} aria-expanded="${V.pop==='area'}">${W.area}${V.area.length?' · '+num(V.area.length):''} ▾</button>${V.pop==='area'?`<div class="pop">${AREAS.map(a=>`<label><span><input type="checkbox" ${V.area.includes(a)?'checked':''}> ${W.areas[a]}</span><span class="n">${num(items.filter(x=>x.area===a&&inTab[V.tab](x)).length)}</span></label>`).join('')}</div>`:''}</span>
+  <button class="fbtn only-desk" ${V.status.length?'data-on':''}>${W.status} ▾</button><button class="fbtn only-desk" ${V.needs.length?'data-on':''}>${W.needs} ▾</button><button class="fbtn only-desk">${W.more} ▾</button>
+  <button class="fbtn only-phone" ${nf?'data-on':''}>${W.filter}${nf?' · '+num(nf):''}</button>
+  <select aria-label="${W.sort}">${Object.keys(W.sorts).map(k=>`<option ${k===V.sort?'selected':''}>${W.sort}: ${W.sorts[k]}</option>`).join('')}</select></div>`;
+  if(nf||V.q)h+=`<div class="chips">${V.q?`<button class="chip">“${esc(V.q)}” ✕</button>`:''}${V.area.map(a=>`<button class="chip">${W.area}: ${W.areas[a]} ✕</button>`).join('')}${V.status.map(a=>`<button class="chip">${W.status}: ${a==='open'?W.state.open:W.state.active} ✕</button>`).join('')}${V.needs.map(a=>`<button class="chip">${W.needs}: ${W.needsw[a]} ✕</button>`).join('')}<a href="${url({q:'',area:[],status:[],needs:[],page:1})}">${W.clear}</a></div>`;
+}
+if(total){
+  h+=`<div class="count"><span>${big?W.showing((page-1)*PER+1,Math.min(page*PER,total),total):''}</span>${big?`<span class="only-desk"><button>${W.copy}</button> &nbsp; <button>${W.feed}</button></span>`:''}</div>`;
+  h+=`<ol class="rows">`+shown.map(x=>{
+    const needs=x.needs.length?`<span class="need">${W.need} ${x.needs.map(n=>W.needsw[n]).join(fa?'، ':', ')}</span>`:'';
+    const stw=kind==='problems'&&!closed(x.state)?W.step(Math.min(x.step,5),W.steps[Math.min(x.step,5)-1]):stateWord(x);
+    return `<li class="${x.pin&&V.tab==='all'?'pin':''}"><span class="st ${x.state}" role="img" aria-label="${stateWord(x)}"></span><div>${x.pin&&V.tab==='all'?`<span class="pinl">${W.pinned}</span>`:''}<a class="t" href="item-page.html?lang=${lang}">${esc(x.title)}</a><div class="sum">${esc(x.sum)}</div><div class="meta"><span class="stw">${stw}</span>${needs}<span>${W.areas[x.area]}</span><span>${W.changed} ${W.ago(x.changed)}</span><span>${W.by} ${x.by}</span>${x.checked?`<span>${W.checked}</span>`:''}<span class="only-phone">${num(x.replies)} ${W.replies}</span></div></div><div class="cnt"><span><b>${num(x.replies)}</b> ${W.replies}</span><span><b>${num(x.links)}</b> ${W.links}</span></div></li>`}).join('')+`</ol>`;
+  if(pages>1){
+    const set=[...new Set([1,2,page-1,page,page+1,pages].filter(v=>v>=1&&v<=pages))].sort((a,b)=>a-b),nums=[];set.forEach((v,i)=>{if(i&&v-set[i-1]>1)nums.push('…');nums.push(v)});
+    h+=`<nav class="pager" aria-label="pages"><a class="${page===1?'off':''}" href="${url({page:Math.max(1,page-1)})}">${fa?'›':'‹'} ${W.prev}</a>${nums.map(v=>v==='…'?'<span class="gap">…</span>':`<a href="${url({page:v})}" ${v===page?'aria-current="page"':''}>${num(v)}</a>`).join('')}<a class="${page===pages?'off':''}" href="${url({page:Math.min(pages,page+1)})}">${W.next} ${fa?'‹':'›'}</a></nav>`;
+  }
+}else{
+  const e=(V.q||V.area.length||V.status.length||V.needs.length)?W.empty.filter:(W.empty[V.tab]||W.empty.filter);
+  h+=`<div class="empty" style="margin-top:14px"><p><b>${e[0]}</b></p><p>${e[1]}</p><a href="${url({tab:'all',q:'',area:[],status:[],needs:[],page:1})}">${W.empty.seeall}</a></div>`;
+}
+if(V.sheet)h+=`<div class="sheet" role="dialog"><h2>${W.filter}</h2><h3>${W.area}</h3>${AREAS.map(a=>`<label><span><input type="checkbox" ${V.area.includes(a)?'checked':''}> ${W.areas[a]}</span><span class="n">${num(items.filter(x=>x.area===a&&inTab[V.tab](x)).length)}</span></label>`).join('')}<h3>${W.needs}</h3>${NEEDS.slice(0,3).map(a=>`<label><span><input type="checkbox" ${V.needs.includes(a)?'checked':''}> ${W.needsw[a]}</span><span class="n">${num(items.filter(x=>x.needs.includes(a)&&inTab[V.tab](x)).length)}</span></label>`).join('')}<button class="go">${W.empty.apply} (${num(total)})</button></div>`;
+document.getElementById('app').innerHTML=h;
+</script>
+</body>
+</html>
