@@ -1,6 +1,6 @@
 ---
 // One question: short answer first, reading setting short/full, claims with sources and counter-claims, status badge,
-// "Challenge this claim", related items. Same template for site/qa questions and for decision-answered questions (osos/Q-001).
+// Contribution guidance, related items. Same template for site/qa questions and for decision-answered questions (osos/Q-001).
 // Farsi: when the question file has a `fa:` draft (api.json "fa"), the page is Farsi (title, answers, claim statements, counter-claims);
 // quotes and source titles stay in their original language. Without a Farsi draft the English page is shown with a notice.
 import Base from '../layouts/Base.astro';
@@ -74,7 +74,9 @@ const EN = { lang: 'en', dir: 'ltr' };            // source titles, quotes and i
           <p class="kind">{Q.counterClaims}</p>
           {c.counter_claims.map((x) => { const fx = F?.counter_claims?.[x.id]; const rep = fx ? fx.reply : x.reply; return <p class={'con cc-' + x.status}><b>{x.id} ({x.status}).</b> {fx?.statement || x.statement}{x.source_url && <> <a href={x.source_url} rel="noopener" {...(useFa ? EN : {})}>{x.source_title || Q.sourceWord}</a></>}{rep && <><br /><span class="more">{Q.reply}: {rep}</span></>}</p>; })}
         </div> : <p class="more">{Q.noCounter}</p>}
-        <p data-pagefind-ignore><a class="btn" href={L('contribute')}>{Q.challenge}</a></p>
+        <p data-pagefind-ignore lang={lang} dir={fa ? 'rtl' : 'ltr'}>
+          {T.challengeClosed} <a href={L('contribute')}>{T.report}</a>
+        </p>
       </article>)}
     </section>
 

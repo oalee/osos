@@ -19,7 +19,7 @@ en:
     read_study: Read the study
     raise_closed: "Raising a problem is not open yet."
     raise_why: "Why, and what opens it"
-    raise_url: "/en/decisions/#d-038"
+    raise_url: "/en/decisions/#opening-writing"
     raised_by_readers: "Raised by readers, no owner yet"
     raised_note: "These were read and approved. They become problems only when an owner takes them."
     simulated: simulated
@@ -110,7 +110,7 @@ en:
     letter: "Six positions on this problem are written from sources, with reasons for and against. Please read them and tell us where they are wrong: {url}"
     closed: "Views from readers are not open yet."
     why: "What opens it"
-    why_url: "/en/decisions/#d-038"
+    why_url: "/en/decisions/#opening-writing"
   s4:
     h: Proposals
     lead: "What is proposed, what it costs and what it needs."
@@ -215,6 +215,7 @@ fa:
     read_study: "خواندن مطالعه"
     raise_closed: "طرح مسئلهٔ تازه هنوز باز نیست."
     raise_why: "چرا، و چه چیزی آن را باز می‌کند"
+    raise_url: "/fa/decisions/#opening-writing"
     raised_by_readers: "مطرح‌شده توسط خوانندگان، هنوز بدون مسئول"
     raised_note: "این‌ها خوانده و تأیید شده‌اند. فقط وقتی مسئله می‌شوند که یک مسئول آن را بپذیرد."
     platform_h: "مسئله‌ها و پرسش‌های خودِ پلتفرم"
@@ -297,6 +298,7 @@ fa:
     letter: "شش موضع دربارهٔ این مسئله از روی منبع‌ها نوشته شده، با دلیل له و علیه. لطفاً بخوانید و بگویید کجا اشتباه است: {url}"
     closed: "دیدگاه خوانندگان هنوز باز نیست."
     why: "چه چیزی آن را باز می‌کند"
+    why_url: "/fa/decisions/#opening-writing"
   s4:
     lead: "چه چیزی پیشنهاد شده، چه هزینه‌ای دارد و به چه نیاز دارد."
     cost: هزینه

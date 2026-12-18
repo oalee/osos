@@ -67,10 +67,12 @@ def page(cfg, lang, days, has_questions, has_tasks):
             facts = ''.join(f'<div><dt>{fmt(t[k])}</dt><dd>{fmt(step[k])}</dd></div>'
                             for k in ('after', 'who', 'time'))
             note = f'<p class="note">{fmt(step[state])}</p>' if state in step else ''
+            # Do not advertise a form, receipt or response time when intake is closed.
+            body = note if state == 'off' else (
+                f'<p><strong>{fmt(step["need"])}</strong> {fmt(step["text"])}</p><dl>{facts}</dl>{note}')
             cards.append(f"""<li><details open data-state="{state}">
                 <summary><h3>{fmt(step['name'])} <span>{fmt(t['state'][state])}</span></h3></summary>
-                <p><strong>{fmt(step['need'])}</strong> {fmt(step['text'])}</p>
-                <dl>{facts}</dl>{note}</details></li>""")
+                {body}</details></li>""")
         return f"""<h3>{fmt(t['steps_h'])}</h3><ol class="steps">{''.join(cards)}</ol>"""
 
     track = t[first]

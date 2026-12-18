@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import contribute_page as guide
 import tasks
+import problems
 
 DIST = Path(sys.argv.pop(1)) if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else None
 
@@ -58,7 +59,10 @@ class Contributor(unittest.TestCase):
                     self.assertEqual([e['data-state'] for e in steps.select('li details[open]')],
                                      ['off', 'off', 'invite', 'proposed'])
                     self.assertEqual(len(steps.select('summary h3')), 4)
-                    self.assertEqual(len(steps.select('dl dt')), 12)
+                    self.assertEqual(len(steps.select('dl dt')), 6)
+                    for card in steps.select('[data-state=off]'):
+                        self.assertTrue(card.select_one('p.note').text)
+                        self.assertFalse(card.select('dl, p:not(.note)'))
                 if lang == 'fa':
                     self.assertFalse(doc.select('#paper, [data-paper]'))
                     self.assertNotIn(t['plain']['none'], doc.main.text)
@@ -75,6 +79,14 @@ class Contributor(unittest.TestCase):
                     href = self.cfg['links'][item['href']].format(lang=lang)
                     self.assertTrue(doc.select_one(f'#platform a[href="{href}"]'))
             self.assertNotIn('WLF paper/', (ROOT / 'shell/paper.js').read_text())
+
+    def test_contribution_links(self):
+        for lang in ('en', 'fa'):
+            reason = f'/{lang}/decisions/#opening-writing'
+            words = problems.words(lang)
+            self.assertEqual(words['list']['raise_url'], reason)
+            self.assertEqual(words['s3']['why_url'], reason)
+            self.assertEqual(guide.read('how-it-works.yml')[lang]['recursive']['honest_link']['href'], reason)
 
     def test_empty_and_closed(self):
         cfg = self.cfg
@@ -93,6 +105,14 @@ class Contributor(unittest.TestCase):
         for lang in ('en', 'fa'):
             entry = self.cfg[lang]['entry']
             home = DIST / lang
+            reason = f'/{lang}/decisions/#opening-writing'
+            self.assertTrue(parse(home / 'how-it-works/index.html').find('a', href=reason))
+            self.assertTrue(parse(home / 'decisions/index.html').find(id='opening-writing'))
+            question = parse(home / 'questions/how-can-i-take-part/index.html')
+            label = 'راه‌های مشارکت' if lang == 'fa' else 'Ways to contribute'
+            links = question.select(f'article p[lang="{lang}"] a[href="/{lang}/contribute/"]')
+            self.assertTrue(links)
+            self.assertEqual({a.text for a in links}, {label})
             for source, label, fragment in [('index.html', 'landing', ''), ('how-it-works/index.html', 'system', '#platform')]:
                 self.assertTrue(parse(home / source).find('a', href=f'/{lang}/contribute/{fragment}', string=entry[label]))
             for slug, paper in json.loads((DIST / 'api/papers.json').read_text())['papers'].items():
