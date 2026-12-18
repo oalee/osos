@@ -39,7 +39,8 @@ WHY = "Keep the original wording here."
 
 
 class Fixture:
-    def __init__(self, work):
+    def __init__(self, work, *, label=LABEL, slug=SLUG, doc=DOC, reports=False):
+        self.slug, self.fid = slug, label + "/" + doc
         self.work = work
         words = work / "words"
         words.write_text("fixtureblocked\n")
@@ -53,18 +54,19 @@ class Fixture:
                           GIT_COMMITTER_NAME="Fixture", GIT_COMMITTER_EMAIL="fixture@example.invalid")
         import server
         self.repo = work / "repo"
-        self.path = self.repo / "site/projects" / SLUG / DOC
+        self.path = self.repo / "site/projects" / slug / doc
         self.path.parent.mkdir(parents=True)
         self.path.write_text(TEXT)
         self.git("init", "-q", "-b", "main")
         self.git("add", ".")
         self.git("commit", "-qm", "Fixture paper. AI draft, not reviewed by a person.")
         self.store = server.Store(dict(
-            roots=[dict(label=LABEL, path=str(self.path.parent))],
+            osos_root=str(self.repo), reader_reports=reports,
+            roots=[dict(label=label, path=str(self.path.parent))],
             review_dir=str(work / "review"), paragraph_comments=True, collab_start=False,
-            proposals=dict(dir=str(work / "copies"), allow=[LABEL],
-                           papers={LABEL: dict(slug=SLUG, doc=DOC)})))
-        assert self.store.review_papers.keys() == {LABEL}
+            proposals=dict(dir=str(work / "copies"), allow=[label],
+                           papers={label: dict(slug=slug, doc=doc)})))
+        assert self.store.review_papers.keys() == {label}
 
     def git(self, *args):
         return subprocess.check_output(["git", *args], cwd=self.repo, text=True)
@@ -72,7 +74,7 @@ class Fixture:
     def render(self):
         import papers
         accepted = self.git("show", "HEAD:" + self.path.relative_to(self.repo).as_posix())
-        return '<div id="paper-bar" data-paper="river-study"></div><main id="reading">' + (
+        return f'<div id="paper-bar" data-paper="{self.slug}"></div><main id="reading">' + (
             papers.manuscript(accepted) + '</main><script src="/bar.js"></script>')
 
     def check_credit(self):
@@ -172,9 +174,8 @@ def build(f):
     return (ROOT / "shell/paper-bar.js").read_text().replace("/*WRITER_WORDS*/null", json.dumps(words))
 
 
-def browser(f):
+def serve(f, callback):
     import server
-    from playwright.sync_api import sync_playwright
     bar = build(f)
     with ThreadingHTTPServer(("127.0.0.1", 0), None) as http:
         port = http.server_port
@@ -185,13 +186,13 @@ def browser(f):
 
         class Site(server.make_handler(f.store, port, "fixture.invalid")):
             def do_GET(self):
-                if self.path == "/en/papers/river-study/":
+                if self.path == f"/en/papers/{f.slug}/":
                     return self.send(200, f.render().encode(), "text/html")
                 if self.path == "/bar.js":
                     return self.send(200, bar.encode(), "application/javascript")
-                if self.path == "/api/papers/river-study/activity.json":
-                    link = "/edit/#" + quote(FID, safe="")
-                    return self.send(200, dict(propose_url=link + "&go=propose",
+                if self.path == f"/api/papers/{f.slug}/activity.json":
+                    link = "/edit/#" + quote(f.fid, safe="")
+                    return self.send(200, dict(version=dict(number=1), propose_url=link + "&go=propose",
                                                report_url=link + "&raise=error"))
                 if self.path.startswith("/edit/"):
                     self.path = self.path[5:]
@@ -210,8 +211,7 @@ def browser(f):
             with subprocess.Popen([os.environ.get("NODE", "node"), "collab/server.mjs"],
                                   cwd=EDITOR, env=env) as relay:
                 try:
-                    with sync_playwright() as pw:
-                        drive(pw, f, origin)
+                    callback(origin)
                 finally:
                     relay.terminate()
                     try:
@@ -220,6 +220,16 @@ def browser(f):
                         relay.kill()
         finally:
             http.shutdown()
+
+
+def browser(f, scenario=None):
+    from playwright.sync_api import sync_playwright
+
+    def start(origin):
+        with sync_playwright() as pw:
+            (scenario or drive)(pw, f, origin)
+
+    serve(f, start)
 
 
 def drive(pw, f, origin):
