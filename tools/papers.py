@@ -32,7 +32,7 @@ def nav(entries, active, label):
 
 
 def tabs(active):
-    return nav([('Projects', '/en/projects/'), ('Papers', '/en/papers/'),
+    return nav([('Projects', '/en/projects/'),
                 ('Questions', '/en/questions/')], active, 'Research')
 
 
@@ -103,7 +103,7 @@ def slug_anchor(title):
     return re.sub('[^a-z0-9]+', '-', title.lower().split('. ')[0]).strip('-') or 'section'
 
 
-def manuscript(text):
+def manuscript(text, displayed_draft=None):
     """Restricted format for project papers. Every source paragraph is escaped."""
     body = text.split('\n---\n', 1)[-1]
     result = []
@@ -144,6 +144,8 @@ def manuscript(text):
             result.append(f'<p class="rp-ref" id="ref-{num}">[{num}] {inline(rest)}</p>')
         else:
             paragraph += 1
+            if displayed_draft and anchor == "intro" and paragraph == 1:
+                block = block.removeprefix(f"**{displayed_draft}** ").lstrip()
             result.append(f'<p id="p-{esc(anchor)}-{paragraph}">' + inline(block) + '</p>')
     return '\n'.join(result)
 
@@ -186,6 +188,10 @@ def later_item(name, level, fa, slug=None):
 
 def label_for(p, fa):
     return p.get('draft_fa', FA_DRAFT) if fa else p.get('draft', DRAFT)
+
+
+def draft_in_status(p):
+    return label_for(p, False).rstrip('.') == p['status'].rstrip('.')
 
 
 def hub(dist, slug, p, lang, videos, allowed):
@@ -268,6 +274,9 @@ def hub(dist, slug, p, lang, videos, allowed):
     note = tr('Some links and raw data are omitted for privacy.',
               'برای حفظ حریم خصوصی برخی پیوندها و داده‌های خام نمایش داده نمی‌شوند.') if slug == 'wlf-propaganda' else ''
     rows.sort(key=lambda item: item[0])
+    draft = ''
+    if fa or 'source' not in p or not draft_in_status(p):
+        draft = f'<br><small>{esc(label_for(p, fa))}</small>'
     notice = 'برخی صفحه‌ها فقط بخشی از متن را به فارسی دارند.' if fa else ''
     return f'''<div id="paper-bar" data-paper="{esc(slug)}"></div>
 <section class="rp-hub" lang="{lang}" dir="{tr('ltr','rtl')}">
@@ -278,7 +287,7 @@ def hub(dist, slug, p, lang, videos, allowed):
 </nav>
 <div id="paper-versions">
 <span data-pdf="{pdf}">{pdf}{tr(': coming later','، در دست تهیه')}</span></div>
-<a hreflang="{other}" lang="{other}" href="{esc(twin)}">{tr('فارسی','English')}</a> · {link(text_url, text_label)}<br><small>{esc(tr(p.get('draft', DRAFT), p.get('draft_fa', FA_DRAFT)))}</small>
+<a hreflang="{other}" lang="{other}" href="{esc(twin)}">{tr('فارسی','English')}</a> · {link(text_url, text_label)}{draft}
 <p class="rp-links"><strong>{tr('In short','خلاصه')}</strong><br>{esc(p[tr('summary','summary_fa')])}</p>
 {notice}
 <details class="rp-more"><summary>{tr('More ways to explore this paper','راه‌های دیگر برای آشنایی با مقاله')}</summary>
@@ -348,11 +357,11 @@ def build(dist):
         if p.get('history'):
             study.append(('History', p['history']))
         intro = nav(study, project, 'Study')
-        prefix = tabs('/en/papers/')
-        fa_prefix = nav([('مقاله‌ها','/fa/papers/')], '/fa/papers/', 'پژوهش')
+        prefix = tabs(None)
+        fa_prefix = link('/fa/papers/', 'مقاله‌ها')
         en_hub = hub(dist, slug, p, 'en', videos, allowed)
         fa_hub = hub(dist, slug, p, 'fa', videos, allowed)
-        cards.append(f'<section class="rp-row">{info}' + ('' if label_for(p, False).rstrip('.') == p['status'].rstrip('.') else f'<p class="rp-meta">{esc(label_for(p, False))}</p>') +
+        cards.append(f'<section class="rp-row">{info}' + ('' if draft_in_status(p) else f'<p class="rp-meta">{esc(label_for(p, False))}</p>') +
                      f'<h2>{link(url,title)}</h2><p>{esc(p["summary"])}</p>'
                      f'<p>{link(project,"Project")} · {link(url+"#research-questions","Related questions")}</p>'
                      f'<ul class="rp-pending">{"".join(pending[(slug, "en")])}</ul></section>')
@@ -364,7 +373,7 @@ def build(dist):
         fa_related = related_html.replace('Research questions','پرسش‌های پژوهش (به انگلیسی)').replace(
             '<ul>', '<ul lang="en" dir="ltr">')
         if 'source' in p:
-            article = manuscript(strip_marks(source.read_text()))
+            article = manuscript(strip_marks(source.read_text()), displayed_draft=label_for(p, False))
             for item in p['questions']:
                 if f'id="s-{item["section"]}"' not in article:
                     raise ValueError(f'Missing section for {item["slug"]}')
@@ -392,11 +401,11 @@ def build(dist):
         insert(path(dist, project), intro)
         doors['search'].append(dict(k='paper', t=title, x=p['summary'], u=url, p=slug, d='read'))
 
-    page(dist, '/en/papers/', 'Papers', tabs('/en/papers/')+
+    page(dist, '/en/papers/', 'Papers', tabs(None)+
          link('/fa/papers/', 'فارسی')+'<h1>Papers</h1>'
          '<script defer src="/en/_app/papers.js"></script><p>Read the academic text, trace its evidence or explore the project behind it.</p>'+''.join(cards))
-    page(dist, '/fa/papers/', 'مقاله‌ها', nav([('پروژه‌ها','/fa/projects/'), ('مقاله‌ها','/fa/papers/'),
-         ('پرسش‌ها','/fa/questions/'), ('English','/en/papers/')], '/fa/papers/', 'پژوهش')+
+    page(dist, '/fa/papers/', 'مقاله‌ها', nav([('پروژه‌ها','/fa/projects/'),
+         ('پرسش‌ها','/fa/questions/')], None, 'پژوهش')+link('/en/papers/', 'English')+
          '<script defer src="/en/_app/papers.js"></script><h1>مقاله‌ها</h1>'+''.join(fa_cards))
     listing = []
     for q in questions.values():
