@@ -165,6 +165,19 @@ class Inbox(unittest.TestCase):
         self.assertEqual(self.call(user=READER)["yours"], [])
         self.assertFalse((self.store.review_dir / "outcomes.sqlite").exists())
 
+    def test_private_note_model(self):
+        from say import notes
+        self.cfg["features"]["reader_reports"] = True
+        self.restart()
+        values = notes.validate(dict(text="Private words", ai="yes", model="Model 2.5"))
+        with patch.object(notes, "scan"), patch.object(notes, "enabled", return_value={"error"}):
+            code = notes.submit(join_requests.DEFAULT_PENDING, "en", "error", notes.PAPER + "#p-intro-1", values)
+            data = self.call()
+            self.assertEqual(data["waiting"][0]["ai_model"], "Model 2.5")
+            self.assertNotIn(code, json.dumps(data))
+            self.assertNotIn("Private words", json.dumps(data))
+            self.assertFalse(self.call(user=READER)["waiting"])
+
     def test_moderation_and_failure(self):
         self.cfg["features"]["reader_reports"] = True
         self.restart()

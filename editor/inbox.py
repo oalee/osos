@@ -10,7 +10,7 @@ import auth
 import features
 import proposals
 import review
-from say import join_requests
+from say import join_requests, notes
 
 
 def available(store, user):
@@ -236,6 +236,17 @@ def project(store, user, opening=None, *, count_only=False):
                                                   paper=store.report_label, test=test)
         except Exception:
             errors.add("reports")
+    if features.enabled(store.cfg, "reader_reports") and can_join(user):
+        try:
+            if notes.enabled(notes.settings(None)):
+                with notes.locked(join_requests.DEFAULT_PENDING) as messages:
+                    for m in messages:
+                        if m.get("project") != "note" or not m.get("private"):
+                            continue
+                        waiting["note", m["id"]] = dict(kind="note", at=stamp(m["time"]),
+                            paper=m["kind"], ai_model=m["ai_model"])
+        except (ValueError, KeyError, OSError):
+            errors.add("note")
     if join_requests.enabled() and can_join(user):
         try:
             for receipt, created in join_requests.pending_metadata():
