@@ -16,29 +16,29 @@ answers:
     prompt: "provenance/prompts/49-q-a-and-faq-first-slice.md"
     checked_by: null
     checked_on: null
-    short: "Reading needs no account. Writing and reporting errors require an invitation. For now, ideas reach the author, who records them with credit to you."
+    short: "Reading needs no account. Writing and reporting errors require an invitation. Save your idea locally unless you already know the author."
     full: |
       Reading needs no account [C1].
 
       The ways to help that OSOS plans are asking questions, flagging errors, commenting, suggesting fixes, reviewing and co-authoring. Writing and reporting errors currently require an invitation [C2].
 
-      For now, ideas reach the author directly, and the author records them with credit to the person [C3]. The page "Asking is not open yet" explains how asking will work.
+      If you already know the author, share your idea directly and agree how to credit it [C3]. The page "Asking is not open yet" explains how asking will work.
     claims:
       - id: C1
         statement: "Reading OSOS needs no account."
-        source_url: "https://ososcience.duckdns.org/en/contribute/"
-        source_title: "How to contribute, OSOS page"
+        source_url: "https://ososcience.duckdns.org/en/contribute/rules/#accounts-and-privacy"
+        source_title: "OSOS contribution rules, accounts and privacy"
         quote: "Reading needs no account."
       - id: C2
         statement: "Writing and reporting errors are by invitation only."
         source_url: "https://ososcience.duckdns.org/en/contribute/"
         source_title: "How to contribute, OSOS page"
-        quote: "Writing and reporting errors are by invitation only."
+        quote: "You can comment, report errors, and change the text in your own copy."
       - id: C3
-        statement: "The interim answer in the OSOS records is that taking part is not open yet; ideas reach the author directly, who records them with credit to the person."
-        source_url: "https://ososcience.duckdns.org/en/decisions/#q-013"
-        source_title: "OSOS records page, question osos/Q-013"
-        quote: "Ideas reach the author directly, and the author records them here with credit to the person."
+        statement: "Online proposals are closed. People who know the author can agree on credit directly."
+        source_url: "https://ososcience.duckdns.org/en/start-a-project/"
+        source_title: "OSOS guide to proposing an idea or a project"
+        quote: "If you already know the author, you can share your idea directly and agree how to credit it."
 history:
   - {date: 2026-12-10, event: drafted, by: "AI: claude-sonnet-5-5"}
   - {date: 2026-12-18, event: updated, by: "AI: Codex"}
@@ -50,14 +50,14 @@ fa:
   note: Farsi draft of the answer, translated from the English text in this file; no native speaker has checked it. Quotes of sources stay in their original language.
   date: '2026-12-10'
   title: چگونه می‌توانم مشارکت کنم؟
-  short: خواندن به حساب کاربری نیاز ندارد. نوشتن و گزارش خطا فقط با دعوت ممکن است. فعلاً ایده‌ها به نویسنده می‌رسند و او با ذکر نام شما ثبتشان می‌کند.
+  short: خواندن به حساب کاربری نیاز ندارد. نوشتن و گزارش خطا فقط با دعوت ممکن است. اگر نویسنده را نمی‌شناسید، فعلاً ایده را نزد خود نگه دارید.
   full: |
     خواندن به حساب کاربری نیاز ندارد [C1].
 
     راه‌های کمکی که اوسوس برنامه‌ریزی کرده عبارت‌اند از پرسیدن، علامت‌زدن خطا‌ها، نظردادن، پیشنهاد اصلاح، بازبینی و همنویسندگی. فعلاً نوشتن و گزارش خطا فقط با دعوت ممکن است [C2].
 
-    فعلاً ایده‌ها مستقیم به نویسنده می‌رسند و نویسنده آن‌ها را با ذکر نام صاحبشان ثبت می‌کند [C3]. صفحه‌ی «پرسیدن هنوز باز نیست» توضیح می‌دهد پرسیدن چگونه کار خواهد کرد.
+    اگر نویسنده را می‌شناسید، می‌توانید ایده را مستقیم با او در میان بگذارید و دربارهٔ شیوهٔ ذکر نامتان توافق کنید [C3]. صفحه‌ی «پرسیدن هنوز باز نیست» توضیح می‌دهد پرسیدن چگونه کار خواهد کرد.
   claims:
     C1: خواندن اوسوس به حساب کاربری نیاز ندارد.
     C2: فعلاً نوشتن و گزارش خطا فقط با دعوت ممکن است.
-    C3: پاسخ موقت در سوابق اوسوس این است که مشارکت هنوز باز نیست؛ ایده‌ها مستقیم به نویسنده می‌رسند و او با ذکر نام صاحبشان ثبتشان می‌کند.
+    C3: ارسال اینترنتی طرح فعلاً بسته است. کسانی که نویسنده را می‌شناسند می‌توانند با او دربارهٔ شیوهٔ ذکر نامشان توافق کنند.

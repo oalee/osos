@@ -1,8 +1,8 @@
 # Proposal template
 
-Online submission is closed. Save a local copy and answer in your own words. You do not need to be an expert: short, honest answers are better than long ones. Leave a question empty or write "I don't know" if you are not sure; that is a useful answer too.
+Online submission is closed. Save a local copy and answer in your own words. Short, honest answers are enough. Leave a question empty or write "I don't know" if you are unsure.
 
-After approval for publication, a proposal is published under CC-BY 4.0, kept in Git with every version, and becomes a record on OSOS (idea, then proposal, then project). Guide: [Propose an idea or a project](../site/start-a-project.md).
+Agree on credit before publication. Approved public proposals are shared under CC-BY 4.0 and kept in Git with their earlier versions. Starting a project is a separate decision. See [Propose an idea or a project](../site/start-a-project.md).
 
 ---
 
