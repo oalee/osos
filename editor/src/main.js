@@ -1518,6 +1518,41 @@ $('#btn-history').addEventListener('click', openHistory);
 
 
 // ---- phone: the "More" sheet, the one-line tip, the file name that opens Files ---------------------------------------
+async function joinInbox() {
+  const path = 'api/join/inbox';
+  try {
+    const requests = await api(path);
+    const box = el('div', { class: 'modal', role: 'dialog', 'aria-label': 'Join requests' },
+      el('button', { class: 'btn', onclick: closeModal }, 'Close'),
+      el('h3', {}, 'Join requests (' + requests.length + ')'),
+      el('p', {}, 'Decisions stay private. No message or invitation is sent. No access is granted.'));
+    for (const r of requests) {
+      const card = el('section', { class: 'reader-card' },
+        el('strong', { dir: 'auto' }, r.pen), el('p', {}, r.track + ' · ' + fmtDate(r.created * 1000)),
+        el('p', { dir: 'auto' }, r.area), el('p', { dir: 'auto' }, r.text),
+        el('p', { dir: 'auto' }, r.contact || 'No contact provided'));
+      box.append(card);
+      if (r.state !== 'waiting') {
+        card.append(el('p', { dir: 'auto' }, r.state + ' · ' + r.reason));
+        continue;
+      }
+      const reason = el('textarea', { maxlength: 1000, rows: 2, dir: 'auto' });
+      const decide = async state => {
+        if (!reason.value.trim()) return toast('Write a private reason first.', 'err');
+        try {
+          await api(path, { receipt: r.receipt, state, reason: reason.value });
+          controls.replaceWith(el('p', { dir: 'auto' }, state + ' · ' + reason.value));
+        } catch (e) { toast(e.message, 'err'); }
+      };
+      const controls = el('div', {}, el('label', {}, 'Private reason', reason),
+        el('button', { class: 'btn', onclick: () => decide('invited') }, 'Invited'),
+        el('button', { class: 'btn', onclick: () => decide('not now') }, 'Not now'));
+      card.append(controls);
+    }
+    showModal(box);
+  } catch (e) { toast(e.message, 'err'); }
+}
+
 async function readerInbox() {
   const path = 'api/reader-reports/inbox';
   try {
@@ -1568,6 +1603,7 @@ function openMore() {
   if (!$('#btn-propose').hidden) rows.push(row($('#btn-propose').textContent, () => $('#btn-propose').click(), { sub: isCopy() ? 'Tell the author what you changed' : 'Your own copy of this text' }));
   if (!$('#btn-changes').hidden) rows.push(row($('#btn-changes').textContent, () => $('#btn-changes').click(), { sub: 'What others propose' }));
   if (!$('#btn-ask').hidden) rows.push(row('Ask the data', () => $('#btn-ask').click(), { sub: 'Ask the author to run a table' }));
+  if (S.me.join_requests) rows.push(row('Join requests', joinInbox));
   if (S.me.reader_reports) rows.push(row('Reader reports', readerInbox));
   if (!$('#btn-guest').hidden) rows.push(row('Invite a guest', () => $('#btn-guest').click(), { sub: 'A link for one more person' }));
   rows.push(row(dark ? 'Light colours' : 'Dark colours', () => $('#btn-theme').click()));
@@ -1769,6 +1805,7 @@ async function start() {
     $('#revbar').before(el('div', { id: 'sandbox-note', role: 'note' }, 'Practice space: what you write here, comments and Raise included, is deleted within a day and never published.'));
   }
   if (S.reviewer) { $('#btn-version').hidden = true; }
+  if (S.me.join_requests) $('#btn-guest').before(el('button', { class: 'btn', onclick: joinInbox }, 'Join requests'));
   if (S.me.reader_reports) $('#btn-guest').before(el('button', { id: 'btn-reports', class: 'btn', onclick: readerInbox }, 'Reader reports'));
   $('#btn-guest').hidden = S.reviewer || !!S.me.guest;
   $('#btn-more').replaceChildren('More', el('span', { class: 'badge', hidden: true }));

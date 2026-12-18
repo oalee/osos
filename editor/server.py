@@ -29,7 +29,7 @@ except Exception:   # the word list is optional for the editor; publishing refus
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from say import reader_reports
+from say import reader_reports, join_requests
 
 REPORT_ROUTES = {"/api/reader-reports/appeal", "/api/reader-reports", "/api/reader-reports/inbox"}
 STATIC = HERE / "static"
@@ -1980,6 +1980,31 @@ def make_handler(store, port, public_host):
         def notice(self, text, code=401):
             self.send(code, (NOTICE % text).encode(), "text/html; charset=utf-8")
 
+        def join_inbox(self):
+            user = self.user()
+            if not user or not auth.is_real_author(user):
+                raise Api(403, "Author only")
+            require_decider(user)
+            if not join_requests.enabled():
+                raise Api(404, "Requests closed")
+            try:
+                inbox = join_requests.Inbox(join_requests.DEFAULT_PENDING)
+                if self.command == "GET":
+                    return self.send(200, inbox.listing())
+                if (self.headers.get("X-OSOS-Editor") != "1" or self.headers.get_content_type() != "application/json"
+                        or urlparse(self.headers.get("Origin", "")).netloc != self.headers.get("Host")):
+                    raise Api(403, "Same site only")
+                length = self.headers.get("Content-Length", "")
+                if (not re.fullmatch("[0-9]{1,4}", length) or int(length) > 8192
+                        or self.headers.get("Transfer-Encoding") or len(self.headers.get_all("Content-Length")) != 1):
+                    raise Api(413, "Check decision size")
+                inbox.decide(json.loads(self.rfile.read(int(length)), object_pairs_hook=join_requests.unique))
+                return self.send(200, {"ok": True})
+            except (ValueError, RecursionError):
+                raise Api(400, "Check decision or reload the inbox")
+            except (OSError, join_requests.sqlite3.Error):
+                raise Api(503, "Requests unavailable")
+
         def reader_reports(self, path):
             queue = getattr(store, 'reports', None)
             if queue is None:
@@ -2049,6 +2074,8 @@ def make_handler(store, port, public_host):
             try:
                 self.guard()
                 u = urlparse(self.path)
+                if u.path == "/api/join/inbox":
+                    return self.join_inbox()
                 if u.path in REPORT_ROUTES:
                     return self.reader_reports(u.path)
                 m = re.fullmatch(r"/i/([A-Za-z0-9_-]{10,80})", u.path)
@@ -2083,6 +2110,7 @@ def make_handler(store, port, public_host):
                                                                                                                   "blind": any(store.is_blind(l) for l in store.roots if store.can_open(usr, l)),
                                                                                                                   "projects": {l: p for l, p in store.projects.items() if l in store.roots and store.can_open(usr, l)},
                                                                                                                   "publish": [l for l in store.publish_roots if l in store.roots and store.can_open(usr, l)] if usr["role"] == "author" and not usr.get("guest") else [],
+                                                                                                                  "join_requests": auth.is_real_author(usr) and join_requests.enabled(),
                                                                                                                   "reader_reports": store.report_author(usr), "promote": usr["role"] == "author", "question": usr.get("question"), "proposals": store.copy_info(usr)})
                 if u.path == "/api/collab/auth":
                     label, root, p = store.resolve(q.get("id"), usr)
@@ -2185,6 +2213,8 @@ def make_handler(store, port, public_host):
                     return self.send(201, {"ok": True})
                 if "Authorization" in self.headers:
                     raise Api(403, "Agent credentials are draft-only")
+                if path == "/api/join/inbox":
+                    return self.join_inbox()
                 if path in REPORT_ROUTES:
                     return self.reader_reports(path)
                 if path == "/api/collab/write":
