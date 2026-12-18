@@ -797,7 +797,16 @@ function renderPanel() {
 const AFFECT_WORDS = { 'main result': 'The main result', abstract: 'The abstract or "In short"', 'table or figure': 'A table or a figure', method: 'The method', wording: 'Only the wording' };
 const AFFECT_KEYS = Object.keys(AFFECT_WORDS);
 const isCopy = () => !!(S.copy && S.copy.label);
-const proposable = () => !!(S.me && S.me.proposals && S.id && !S.reviewer && (isCopy() || rootOf(S.id) === S.me.proposals.of));
+const proposable = () => !!(S.me && S.me.proposals && S.id && (isCopy() || rootOf(S.id) === S.me.proposals.of));
+const isPaper = () => !!(S.me && S.me.proposals && S.me.proposals.kind === 'paper');
+const WHERE = () => (isPaper() ? 'the paper' : 'the practice text');
+/** An invited reviewer is held to comments and suggestions on the paper itself, but in her own copy she writes like an author: nothing becomes the paper until the author accepts. */
+function syncRole() {
+  const rev = !!S.me && S.me.role === 'reviewer' && !isCopy();
+  if (rev === S.reviewer) return;
+  S.reviewer = rev; document.body.classList.toggle('reviewer', rev);
+  if (!rev) { S.suggesting = false; rich.setSuggesting(false); $('#pane-rich').classList.remove('suggesting'); }
+}
 function updateProposeUi() {
   const b = $('#btn-propose'), bar = $('#copybar');
   b.hidden = !proposable();
@@ -808,7 +817,7 @@ function updateProposeUi() {
   if (!isCopy()) { bar.className = ''; bar.replaceChildren(); return; }
   bar.replaceChildren(el('div', { class: 'cptext' }, el('b', {}, 'This is your copy. '), 'Change anything. The paper itself does not change until the author accepts.', el('span', { id: 'cpstate', class: 'cpstate' })),
     el('div', { class: 'cpbtns' }, el('button', { class: 'btn small primary', id: 'cp-send', onclick: () => openSendForm() }, 'Send for review…'),
-      el('button', { class: 'btn small', id: 'cp-back', onclick: () => openFile(`${S.copy.of}/${S.id.split('/').slice(1).join('/')}`) }, 'Back to the practice text'),
+      el('button', { class: 'btn small', id: 'cp-back', onclick: () => openFile(`${S.copy.of}/${S.id.split('/').slice(1).join('/')}`) }, 'Back to ' + WHERE()),
       el('button', { class: 'btn small ghost', id: 'cp-throw', onclick: throwCopy }, 'Throw my copy away')));
   bar.className = 'on'; refreshCopyState();
 }
@@ -831,7 +840,7 @@ async function startCopy() {
   } catch (e) { toast(e.message, 'err'); }
 }
 async function throwCopy() {
-  if (!confirm('Delete your copy? Changes you already sent stay in the practice room.')) return;
+  if (!confirm('Delete your copy? Changes you already sent stay with ' + WHERE() + '.')) return;
   try { const r = await api('api/copy', { action: 'discard', label: S.copy.label }); cancelSaves(); S.id = null; S.copy = null; S.me = await api('api/me'); await loadFiles(); await openFile(r.start); toast('Your copy is deleted.', 'ok'); }
   catch (e) { toast(e.message, 'err'); }
 }
@@ -876,12 +885,12 @@ async function openSendForm() {
   const done = rest.length ? el('p', { class: 'hint' }, rest.map((x) => `Change ${x.n}: ${WAITING[x.state]}`).join(' · ')) : null;
   const go = el('button', { class: 'btn primary', id: 'fr-send', type: 'submit' }, 'Send for others to review');
   const form = el('form', { class: 'modal send', role: 'dialog', 'aria-label': 'Send for review', novalidate: true },
-    el('h3', {}, 'Send for review'), el('p', {}, 'Other guests can read and decide on what you send under your made-up name. They decide paragraph by paragraph. You can keep working and send again.'),
+    el('h3', {}, 'Send for review'), el('p', {}, isPaper() ? 'The author reads what you send and decides paragraph by paragraph. Everyone invited to this paper can see it. You can keep working and send again.' : 'Other guests can read and decide on what you send under your made-up name. They decide paragraph by paragraph. You can keep working and send again.'),
     el('h4', {}, 'What did you change?'), list, done || '', el('label', { for: 'fr-summary' }, 'In one line'), summary,
     el('label', { class: 'chk' }, wording, ' Only wording: no new claim'), claimsWrap,
     el('h4', {}, 'What does it affect?'), el('div', { class: 'chks' }, ...affects),
     el('h4', {}, 'Who wrote it?'), el('label', { class: 'chk' }, ai, ' An AI wrote or rewrote part of this'), aiRow,
-    el('p', { class: 'hint' }, `They read it under your made-up name, ${S.me.name}. Please do not write names of people or accounts.`),
+    el('p', { class: 'hint' }, isPaper() ? `They read it under your name, ${S.me.name}. Please do not write private details or accounts.` : `They read it under your made-up name, ${S.me.name}. Please do not write names of people or accounts.`),
     err, el('div', { class: 'row end' }, el('button', { type: 'button', class: 'btn ghost', onclick: closeModal }, 'Cancel'), go));
   form.dataset.sticky = '1';
   form.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
@@ -904,7 +913,7 @@ async function openSendForm() {
     try {
       const r = await api('api/copy', { action: 'send', copy: S.copy.label, fingerprint: c.fingerprint, summary: summary.value, wording_only: wording.checked, claims, affects: [...form.querySelectorAll('.fr-aff:checked')].map((i) => i.value), ai: ai.checked, ai_model: ai.checked ? aiModel.value : '' });
       closeModal();
-      toast('Sent. Other guests can now read it and decide.' + (r.both_wordings ? ` ${r.both_wordings} paragraph${r.both_wordings > 1 ? 's were' : ' was'} also changed in the text since your copy was made; they see both wordings.` : '') + (r.unmapped ? ` ${r.unmapped} claim link${r.unmapped > 1 ? 's point' : ' points'} to a paragraph that needs no decision.` : '') + (r.unplaced ? ` ${r.unplaced} could not be placed in the text and is listed on its own.` : ''), 'ok', { label: 'Try reviewing your change', fn: tryReviewing });
+      toast((isPaper() ? 'Sent. The author will read it and decide; everyone invited to this paper can see it.' : 'Sent. Other guests can now read it and decide.') + (r.both_wordings ? ` ${r.both_wordings} paragraph${r.both_wordings > 1 ? 's were' : ' was'} also changed in the text since your copy was made; they see both wordings.` : '') + (r.unmapped ? ` ${r.unmapped} claim link${r.unmapped > 1 ? 's point' : ' points'} to a paragraph that needs no decision.` : '') + (r.unplaced ? ` ${r.unplaced} could not be placed in the text and is listed on its own.` : ''), 'ok', { label: isPaper() ? 'See it on the paper' : 'Try reviewing your change', fn: tryReviewing });
       refreshCopyState();
     } catch (e2) {
       go.disabled = false; err.textContent = e2.message;
@@ -914,7 +923,7 @@ async function openSendForm() {
   });
   showModal(form); summary.focus();
 }
-/** After sending: the shared practice text, with the list of proposed changes open, as the person who decides would see it. */
+/** After sending: the shared text, with the list of proposed changes open, as the person who decides would see it. */
 async function tryReviewing() {
   if (!S.copy) return;
   const target = `${S.copy.of}/${S.id.split('/').slice(1).join('/')}`;
@@ -1241,7 +1250,7 @@ async function openFile(id, opts = {}) {
     S.id = id; refreshAsk();   // after S.id is set: refreshAsk reads it (J1: the button was missing on the first document)
     if (rootOf(id) !== S.root && S.roots.includes(rootOf(id))) setRoot(rootOf(id)); if (f.me_name) { S.me.name = f.me_name; setName(); } S.version = f.version; S.saved = f.text; S.baseText = f.text; S.since = f.since; S.sinceDismissed = false; S.highlight = []; S.sinceIdx = undefined; S.draft = null;
     S.threads = Object.fromEntries((f.threads || []).map((t) => [t.id, t])); S.threadSig = JSON.stringify(f.threads || []);
-    S.copy = f.copy || null; updateProposeUi();
+    S.copy = f.copy || null; syncRole(); updateProposeUi();
     updateDiscussBtn(); updatePublishBtn();
     const parts = id.split('/');
     const ent = S.files.find((x) => x.id === id);
@@ -1252,17 +1261,19 @@ async function openFile(id, opts = {}) {
     enterView(S.view, f.text);
     S.dirty = false; status(status.last);
     // first visit (no view chosen yet): an author lands in Source when live typing works for this document (typing together only works there); otherwise Rich text
-    if (S.landAuto && !S.reviewer && !S.me.guest && S.view === 'rich' && await startLive(id)) { S.landAuto = false; enterView('source'); status('Live: changes are shared as you type and saved without a button'); }
-    else if (S.view === 'source' && await startLive(id)) { enterView(S.view); status('Live: changes are shared as you type and saved without a button'); }
+    if (S.landAuto && !S.reviewer && S.me.role !== 'reviewer' && !S.me.guest && S.view === 'rich' && await startLive(id)) { S.landAuto = false; enterView('source'); status('Live: changes are shared as you type and saved without a button'); }
+    else if (S.view === 'source' && S.me.role !== 'reviewer' && await startLive(id)) { enterView(S.view); status('Live: changes are shared as you type and saved without a button'); }
     if (f.uncommitted && !S.reviewer) { if (PHONE()) banner('Earlier edits are saved along with yours.'); else toast('This file already had earlier edits that were not saved to its history. They will be included in your next save.', 'warn'); }
     renderFiles(); renderRevbar();
     welcome();
     const h = location.hash.match(/p=(\d+)/);   // read the paragraph before the address is rewritten
     const qm = location.hash.match(/[&]q=([^&]*)/);
+    const rz = /[&]raise=(question|error|claim|idea|comment)(?:&|$)/.exec(location.hash), go0 = /[&]go=(propose|edit)(?:&|$)/.exec(location.hash);   // from the reading page: "Report an error" at a paragraph, "Edit", "Propose a change"
     const norm = (t) => t.replace(/[^\p{L}\p{N}]+/gu, ' ').trim().toLowerCase();
     const q = qm ? norm(decodeURIComponent(qm[1])).split(' ').slice(0, 10).join(' ') : '';
     if (history.replaceState) history.replaceState(null, '', '#' + encodeURIComponent(id));
     pollOnce();
+    if (go0 && S.me.proposals && S.me.proposals.kind === 'paper' && !isCopy() && rootOf(id) === S.me.proposals.of) { if (S.me.proposals.copy) { openFile(`${S.me.proposals.copy}/${id.split('/').slice(1).join('/')}`); return; } startCopy(); return; }   // an invited reviewer's Edit and Propose a change: her own copy
     if (h || q) {
       let tries = 0;
       const go = () => {
@@ -1273,8 +1284,12 @@ async function openFile(id, opts = {}) {
         let b = null;
         for (const t of tries2) { b = kids.find((k) => norm(k.textContent).includes(t)); if (b) break; }
         if (!b && h) b = kids[+h[1]];
-        if (b) { b.scrollIntoView({ block: 'center' }); b.classList.add('pulse'); setTimeout(() => b.classList.remove('pulse'), 1600); }
+        if (b) {
+          b.scrollIntoView({ block: 'center' }); b.classList.add('pulse'); setTimeout(() => b.classList.remove('pulse'), 1600);
+          if (rz && S.view === 'rich') { try { rich.editor.chain().focus().setTextSelection(rich.editor.view.posAtDOM(b, 0) + 1).run(); } catch { /* the cursor stays where it was */ } startComment(rz[1]); }
+        }
         else if (++tries < 10) setTimeout(go, 200);
+        else if (rz) toast('That paragraph could not be found in this text. Select the words and use Raise.', 'warn');
       };
       setTimeout(go, 200);
     }

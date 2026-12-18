@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""The workspace's side of the build (contract C1 and C3 of docs/system/01-subsystems.md). AI draft, not reviewed by a person.
+
+Run by tools/build_hooks/zzzzzzzzzzzzz-paper-workspace.sh after the papers hook and the versions hook:  paper_workspace.py DIST
+
+  1. /api/papers/<slug>/activity.json for every paper of /api/papers.json: counts and links ONLY. No names, no thread text, no quotes,
+     no queue numbers. The BUILD writes it (not the editor): it is made from what is already public, so it can never carry what the
+     editor keeps private (comments, questions and errors that were raised but not published, change requests waiting for the author).
+     Private counts come from the authorised /edit/api/ only (C3).
+       questions   the research questions the paper answers (open = the paper says it has not tested it yet)
+       changes     change requests ACCEPTED on the paper: commits of the manuscript with a Change-request trailer (open = 0 here)
+       versions    paper/<slug>/vN tags, from /api/papers/<slug>/versions.json when the versions hook made it
+       errors, results, discussion   0 until something is published for the paper
+       life        brought 1 (the paper), evidence 0, doubted = open questions, carried = accepted change requests
+     propose_url and report_url exist only for papers on the editor's allow-list (editor/config.json "proposals"); the WLF study is
+     refused by proposals.forbidden() whatever the config says. Everything else gets null.
+  2. shell/paper-bar.js and paper-bar.css are copied to /en/_app/ and linked from every built page that holds <div id="paper-bar">.
+"""
+import json, re, subprocess, sys
+from pathlib import Path
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "editor"))
+import proposals  # noqa: E402  (stdlib only)
+
+EDIT = "/edit/"
+
+
+def allowed_papers():
+    """{slug: (root label, document)} of the papers where people may write from the reading page"""
+    cfg = json.loads((ROOT / "editor/config.json").read_text())
+    p = cfg.get("proposals") or {}
+    if not isinstance(p, dict):
+        return {}
+    roots = {r["label"]: r for r in cfg.get("roots", [])}
+    out = {}
+    for label in p.get("allow") or []:
+        meta = (p.get("papers") or {}).get(label) or {}
+        r = roots.get(label) or {}
+        if not meta.get("slug") or proposals.forbidden(label, r.get("path"), meta.get("slug"), meta.get("doc")) or label in cfg.get("private_roots", []) or label in cfg.get("blind_roots", []):
+            continue
+        out[meta["slug"]] = (label, meta["doc"])
+    return out
+
+
+def git_lines(*args):
+    r = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True)
+    return [x for x in r.stdout.splitlines() if x.strip()] if r.returncode == 0 else []
+
+
+def accepted_changes(rec):
+    if "source" not in rec:
+        return 0
+    src = "site/projects/" + rec["url"].rstrip("/").split("/")[-1] + "/" + rec["source"]
+    return len(set(git_lines("log", "--extended-regexp", "--grep=^Change-request: ", "--format=%H", "--", src)))
+
+
+def activity(slug, rec, dist, allow):
+    ver = {}
+    vf = dist / "api/papers" / slug / "versions.json"
+    if vf.is_file():
+        ver = json.loads(vf.read_text())
+    latest = ver.get("latest") or {}
+    versions = ver.get("versions") or []
+    qs = [item for q in (json.loads((dist / "api/papers.json").read_text())["questions"]).values() for s, item in q["papers"] if s == slug]
+    nq, oq = len(qs), len([i for i in qs if i.get("open")])
+    nc = 0 if proposals.forbidden(slug) else accepted_changes(rec)   # nothing of the WLF study's history is read here
+    url = rec.get("url") or f"/en/papers/{slug}/"
+    pid = None
+    if slug in allow:
+        label, doc = allow[slug]
+        pid = EDIT + "#" + quote(f"{label}/{doc}", safe="")
+    counts = {"errors": (0, 0), "questions": (oq, nq), "changes": (0, nc), "results": (0, 0), "discussion": (0, 0), "versions": (0, len(versions))}
+    return {
+        "schema_version": 1, "slug": slug,
+        "version": {"number": latest.get("number"), "day": latest.get("day") or rec.get("date"), "tag": latest.get("tag"), "pdf_url": latest.get("pdf_url")},
+        "counts": {k: {"open": o, "total": t} for k, (o, t) in counts.items()},
+        "life": {"brought": 1 if "source" in rec else 0, "evidence": 0, "doubted": oq, "carried": nc},
+        "tab_urls": {"read": url, "errors": None, "questions": url + "#research-questions" if nq else None,
+                     "changes": None, "results": None, "discussion": None, "versions": latest and f"/en/papers/{slug}/versions/" or None},
+        "propose_url": pid + "&go=propose" if pid else None,
+        "report_url": pid + "&raise=error" if pid else None,
+    }
+
+
+def inject(dist):
+    """link the script and the style into every built page with the bar's slot (once)"""
+    n = 0
+    for f in list((dist / "en").rglob("index.html")) + list((dist / "fa").rglob("index.html")):
+        t = f.read_text(encoding="utf-8", errors="replace")
+        if 'id="paper-bar"' not in t or "paper-bar.js" in t:
+            continue
+        add = '<link rel="stylesheet" href="/en/_app/paper-bar.css"><script defer src="/en/_app/paper-bar.js"></script>'
+        t = t.replace("</head>", add + "</head>", 1) if "</head>" in t else t + add
+        f.write_text(t, encoding="utf-8"); n += 1
+    return n
+
+
+def main(dist):
+    dist = Path(dist)
+    api = json.loads((dist / "api/papers.json").read_text())
+    allow = allowed_papers()
+    for slug, rec in api["papers"].items():
+        a = activity(slug, rec, dist, allow)
+        out = dist / "api/papers" / slug
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "activity.json").write_text(json.dumps(a, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    for n in ("paper-bar.js", "paper-bar.css"):
+        (dist / "en/_app" / n).write_bytes((ROOT / "shell" / n).read_bytes())
+    print(f"paper workspace: activity.json for {len(api['papers'])} papers, bar linked in {inject(dist)} pages, writing from the reading page for {sorted(allow)}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

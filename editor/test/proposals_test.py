@@ -472,5 +472,91 @@ tree = sh("git", "-C", str(W / "rev" / "threads"), "ls-tree", "-r", "--name-only
 check("1 reset removes the submitted words from the practice store, current and historical", not (W / "rev" / "practice-threads").exists() and "Sandbox" not in allh + tree and "Copy by" not in allh + tree, allh[:300])
 check("1 nothing of the practice room was ever in the persistent thread repository", "try-me" not in allh and ".yml" not in allh)
 check("8 after the reset the running store forgot every copy, cached root and pending save", not [l for l in st.copies] and not [l for l in st.roots if l.startswith("Copy by")] and not [k for k in st.pending if k[0].startswith("Copy by")])
+
+# ======================================================================================================================
+# WORKSPACE-2A: the allow-list, the open paper for invited people, and the WLF deny that no config can override
+# ======================================================================================================================
+def refused(fn):
+    try: fn(); return None
+    except proposals.Refused as e: return e
+G2 = ["git", "-c", "user.name=M", "-c", "user.email=m@m", "-c", "commit.gpgsign=false"]
+main = W / "osos-main"; pdir = main / "site" / "projects" / "open-paper"; pdir.mkdir(parents=True)
+PAPER = "# Open paper\n\n## 1. Why\n\nFirst paragraph: science is open.\n\nSecond paragraph: reviews take long.\n\nThird paragraph: nothing to change.\n"
+(pdir / "open-paper.md").write_text(PAPER); (pdir / "paper.yml").write_text("title: x\n"); (main / "unrelated.txt").write_text("1\n")
+sh("git", "init", "-q", "-b", "main", str(main)); sh(*G2, "-C", str(main), "add", "-A"); sh(*G2, "-C", str(main), "commit", "-qm", "Paper")
+(main / "unrelated.txt").write_text("2 dirty, another builder's file\n")
+wlf = W / "wlf-propaganda" / "paper"; wlf.mkdir(parents=True); (wlf / "wlf-paper-1.md").write_text("# WLF\n\nA paragraph.\n"); sh("git", "init", "-q", str(W / "wlf-propaganda"))
+cfg2 = {"roots": [{"label": "Sandbox", "path": str(room)}, {"label": "Open science paper", "path": str(pdir)}, {"label": "WLF paper", "path": str(wlf)},
+                  {"label": "Study files", "path": str(wlf)}, {"label": "Plain name", "path": str(pdir)}],
+        "private_roots": ["WLF paper"], "review_dir": str(W / "rev3"), "sandbox": {"root": "Sandbox"},
+        "proposals": {"dir": str(W / "copies3"), "allow": ["Sandbox", "Open science paper", "WLF paper", "Study files", "Plain name"],
+                      "papers": {"Open science paper": {"slug": "open-paper", "doc": "open-paper.md"}, "WLF paper": {"slug": "open-paper", "doc": "open-paper.md"},
+                                 "Study files": {"slug": "study", "doc": "wlf-paper-1.md"}, "Plain name": {"slug": "wlf-propaganda", "doc": "open-paper.md"}}}}
+st2 = server.Store(cfg2)
+print("--- WORKSPACE-2A")
+check("2A the allow-list holds the practice room and the open paper, and nothing else", sorted(st2.proposals["spaces"]) == ["Open science paper", "Sandbox"], sorted(st2.proposals["spaces"]))
+check("2A WLF is denied even when the config names it (label, private root, folder, file name, slug)", set(st2.proposals["denied"]) == {"WLF paper", "Study files", "Plain name"}, st2.proposals["denied"])
+check("2A the deny is code: forbidden() sees the label, any part of a path, the file name", all(proposals.forbidden(x) for x in ("WLF paper", "/x/osos-projects/wlf-propaganda/paper", "wlf-paper-5.md", "wlf-propaganda", "My Wlf notes")) and not proposals.forbidden("Open science paper", "open-science-civic-tech", "x/site/projects/open-science-civic-tech"))
+no_wlf = {"roots": [{"label": "WLF paper", "path": str(wlf)}], "private_roots": [], "review_dir": str(W / "rev4"), "sandbox": None, "proposals": {"dir": str(W / "c4"), "allow": ["WLF paper"], "papers": {"WLF paper": {"slug": "x", "doc": "wlf-paper-1.md"}}}}
+check("2A a config that allows only WLF gives no proposals at all", server.Store(no_wlf).proposals is None)
+e = refused(lambda: proposals.create(W / "rev3", st2.proposals, wlf, "WLF paper", "uw", "Pen"))
+check("2A even called directly, create() refuses a WLF label or path", e is not None)
+e = refused(lambda: proposals.create(W / "rev3", st2.proposals, wlf, "Fine label", "uw", "Pen"))
+check("2A ...and a WLF folder under a harmless label", e is not None)
+e = refused(lambda: proposals.mirror_sync({"label": "Open science paper", "main": wlf, "slug": "ok", "docs": ["wlf-paper-1.md"], "path": W / "m"}))
+check("2A the mirror refuses WLF names too", e is not None)
+check("2A the reviewer of the WLF paper cannot propose there", st2.space_for({"id": "uw", "role": "reviewer", "name": "R", "roots": ["WLF paper"], "color": "#0"}) is None and
+      raises(lambda: st2.copy_start({"id": "uw", "role": "reviewer", "name": "R", "roots": ["WLF paper"], "color": "#0"}), 404) is not None and
+      "WLF paper" not in st2.proposals["spaces"] and not any(proposals.forbidden(l, sp["main"], sp["path"]) for l, sp in st2.proposals["spaces"].items()))
+
+OWNER = {"id": "uo", "role": "author", "name": "Ola Owner", "roots": ["*"], "color": "#111"}
+REV = {"id": "ur", "role": "reviewer", "name": "Dana Reviewer", "roots": ["Open science paper"], "color": "#222", "guest": False}
+GUEST = {"id": "ug", "role": "reviewer", "name": "Guest Quiet Heron", "roots": ["Open science paper"], "color": "#333", "guest": True}
+STRANGER = {"id": "us", "role": "reviewer", "name": "Sam Other", "roots": ["Sandbox"], "color": "#444", "guest": False}
+check("2A a guest can never open the open paper, even with the root in her invitation", not st2.can_open(GUEST, "Open science paper") and st2.space_for(GUEST) is None and raises(lambda: st2.read("Open science paper/open-paper.md", user=GUEST), 403))
+check("2A a person invited to something else has no copy of it", st2.space_for(STRANGER) is None and raises(lambda: st2.copy_start(STRANGER), 404) is not None)
+check("2A the owner edits the paper itself: no copy for her", st2.space_for(OWNER) is None and raises(lambda: st2.copy_start(OWNER), 404) is not None)
+ci = st2.copy_info(REV)
+check("2A an invited reviewer is offered the paper's copy (me.proposals)", ci and ci["of"] == "Open science paper" and ci["kind"] == "paper" and ci["slug"] == "open-paper" and ci["copy"] is None, ci)
+branches0 = sh("git", "-C", str(main), "branch", "--list")
+r2 = st2.copy_start(REV); lr = r2["copy"]
+check("2A her copy starts at the paper's document, in a repository of its own", r2["created"] and r2["start"].endswith("/open-paper.md") and (W / "copies3" / "_mirror" / "open-paper" / ".git").exists(), r2)
+check("2A the main repository got no branch and no working folder", sh("git", "-C", str(main), "branch", "--list") == branches0 and "copies3" not in sh("git", "-C", str(main), "worktree", "list"))
+check("2A the copy is hers alone", st2.can_open(REV, lr) and not st2.can_open(OWNER, lr) is False and not st2.can_open(STRANGER, lr))
+frv = r2["start"]; fm = "Open science paper/open-paper.md"
+vv = st2.read(frv, user=REV)["version"]
+p0 = st2.roots[lr] / "open-paper.md"
+check("2A in her copy a reviewer writes freely (not as a suggestion)", bool(st2.save(frv, p0.read_text().replace("science is open", "science is open to everybody").replace("reviews take long", "reviews take months"), vv, None, REV)))
+e = raises(lambda: st2.save(fm, (pdir / "open-paper.md").read_text().replace("science is open", "science is closed"), st2.read(fm, user=REV)["version"], None, REV), 403)
+check("2A on the paper itself a reviewer still cannot change the text", e is not None)
+cs = st2.copy_status(REV, lr)
+check("2A the copy shows two changed paragraphs in paper words", [c["n"] for c in cs["changes"]] == [1, 2], cs["changes"])
+ks = cs["outstanding"]
+form = {"copy": lr, "fingerprint": cs["fingerprint"], "summary": "Say who may read, and how long reviews take", "claims": [
+    {"statement": "Open science is open to everybody.", "evidence": "source", "source": "UNESCO 2021", "source_url": "https://example.org/u", "paragraphs": [ks[0]]},
+    {"statement": "Reviews take months.", "evidence": "needs", "settle": "a count", "paragraphs": [ks[1]]}], "affects": ["wording"], "ai": False}
+sent = st2.send_change(REV, form)
+raw = (pdir / "open-paper.md").read_text()
+check("2A sending writes marks into the paper's text and one change thread", sent["paragraphs"] == 2 and raw.count("{~~") == 2 and any(t["kind"] == "change" for t in st2.thread_list(fm)), raw)
+sg2 = sorted([t for t in st2.thread_list(fm) if t.get("change") == sent["id"]], key=lambda t: t["para"])
+check("2A the invited reviewer sees the change request on the paper (Q3)", any(t["kind"] == "change" for t in st2.thread_list(fm)) and len(sg2) == 2)
+e = raises(lambda: st2.change_decide(fm, REV, {"status": "accepted", "tids": [sg2[0]["id"]]}), 403)
+check("2A a reviewer cannot accept", e is not None)
+last_before = sh("git", "-C", str(main), "rev-parse", "HEAD").strip()
+st2.change_decide(fm, OWNER, {"status": "accepted", "tids": [sg2[0]["id"]]})
+raw2 = (pdir / "open-paper.md").read_text()
+check("2A the owner accepts one paragraph: its words are in the paper, the other is still waiting", "science is open to everybody." in raw2 and raw2.count("{~~") == 1 and "reviews take long" in raw2)
+body = sh("git", "-C", str(main), "log", "-1", "--format=%B")
+check("2A it is a commit on main with Suggested-by, Change-request and Made-by", sh("git", "-C", str(main), "rev-parse", "HEAD").strip() != last_before and "Suggested-by: Dana Reviewer" in body and ("Change-request: " + sent["id"]) in body and "Made-by: person" in body and "Change: accept" in body, body)
+check("2A only the paper's file was committed (another builder's dirty file was not)", sh("git", "-C", str(main), "show", "--name-only", "--format=", "HEAD").split() == ["site/projects/open-paper/open-paper.md"] and "dirty" in (main / "unrelated.txt").read_text(), sh("git", "-C", str(main), "show", "--name-only", "--format=", "HEAD"))
+sys.path.insert(0, str(OSOS / "tools")); import strip_critic
+check("2A what the site builds from the file has no marks, and the waiting paragraph keeps its old words", "{~~" not in strip_critic.strip(raw2) and "{>>" not in strip_critic.strip(raw2) and "reviews take long" in strip_critic.strip(raw2))
+st2.change_decide(fm, OWNER, {"status": "rejected", "tids": [sg2[1]["id"]], "reason": "Needs a count first."})
+cs2 = st2.copy_status(REV, lr)
+check("2A she sees what became of each paragraph and why", [p["state"] for p in cs2["request"]["paragraphs"]] == ["accepted", "declined"] and cs2["request"]["paragraphs"][1]["reason"] == "Needs a count first.", cs2.get("request"))
+check("2A the practice room's daily reset leaves her copy and its folder alone", sandbox.reset(str(room), str(W / "rev3"), "Sandbox") is not None and lr in proposals.load(W / "rev3") and Path(st2.copies[lr]["dir"]).is_dir())
+check("2A after the reset she can still read what became of her request", st2.copy_status(REV, lr)["request"] is not None)
+print("\n--- end WORKSPACE-2A")
+
 print("\nFAILED: %d" % bad if bad else "\nall passed")
 sys.exit(1 if bad else 0)

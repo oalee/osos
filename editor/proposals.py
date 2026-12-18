@@ -1,8 +1,11 @@
 """Propose a change (design 2026-12-17, tickets W1 to W4). Stdlib only; used by server.py. AI draft, not reviewed by a person.
 
-SAMPLE ONLY in this slice: it works on the practice room (the sandbox root of editor/config.json) and on nothing else. The switch is
-    "proposals": true          (or {"dir": "/path/for/copies"})   in editor/config.json, and it needs "sandbox" to be set.
-There is no way to name another root: a real paper never gets "Propose a change" from this code.
+WHERE IT WORKS (workspace slice 2): only on the places named in an explicit allow-list in editor/config.json:
+    "proposals": {"dir": "/path/for/copies", "allow": ["Sandbox", "Open science paper"],
+                  "papers": {"Open science paper": {"slug": "open-science-civic-tech", "doc": "open-science-civic-tech-paper.md"}}}
+The practice room ("Sandbox", guests) and open papers (invited people only, never guests). Anything that looks like the WLF study is DENIED
+here in code (see FORBIDDEN and `forbidden`): a config cannot allow it. A copy of an open paper is made from a small repository of its own
+(the paper's clean text, `mirror_sync`), so the main repository gets no branches and no working folders.
 
 W1  Your copy: a Git branch `copy/<pen-name>/<id>` of the practice room's repository, checked out as its own working folder (git worktree)
     under `dir`. The editor opens that folder as one more root ("Copy by <pen name>"), visible to its owner only. One copy per person.
@@ -47,12 +50,49 @@ class Refused(Exception):
         super().__init__(msg); self.msg, self.code = msg, code
 
 
+# The WLF study can never be proposed on, whatever the config says (author's rule, 2026-12-18). Matched on the label, on every part of the
+# path and on the document name, case-insensitively. This list is code on purpose: there is no config key for it.
+FORBIDDEN = re.compile(r"wlf", re.I)
+FORBIDDEN_DIRS = ("/osos-projects/wlf-propaganda",)
+
+
+def forbidden(*things):
+    """True when any of the given labels, paths or file names belongs to the WLF study."""
+    for t in things:
+        s = str(t or "")
+        if FORBIDDEN.search(s) or any(d in s.replace("\\", "/") for d in FORBIDDEN_DIRS):
+            return True
+    return False
+
+
 def cfg_of(cfg, sandbox_cfg, review_dir):
+    """The places where "Propose a change" works: {"root": the practice room's label (kept for the old callers), "dir", "max", "spaces": {label: space}, "denied": [labels]}.
+    A space: {"label", "kind": "sandbox"|"paper", "path": where copies start from, "main": the real folder, "docs": [files], "doc": the first, "slug"}. None when there is none."""
     p = cfg.get("proposals")
-    if not p or not sandbox_cfg:
+    if not p:
         return None
-    d = p.get("dir") if isinstance(p, dict) else None
-    return {"root": sandbox_cfg["root"], "dir": Path(d or Path(review_dir).parent / "osos-copies"), "max": int(p.get("max", 100)) if isinstance(p, dict) else 100}
+    pd = p if isinstance(p, dict) else {}
+    roots = {r["label"]: r for r in cfg.get("roots", [])}
+    private = set(cfg.get("private_roots", [])) | set(cfg.get("blind_roots", []))
+    cdir = Path(pd.get("dir") or Path(review_dir).parent / "osos-copies")
+    allow = list(pd.get("allow") or ([sandbox_cfg["root"]] if sandbox_cfg else []))
+    spaces, denied = {}, []
+    for label in allow:
+        r = roots.get(label)
+        meta = (pd.get("papers") or {}).get(label) or {}
+        if not r or label in private or forbidden(label, r.get("path"), meta.get("slug"), meta.get("doc"), r.get("bib")):
+            denied.append(label); continue
+        if sandbox_cfg and label == sandbox_cfg["root"]:
+            spaces[label] = {"label": label, "kind": "sandbox", "path": Path(r["path"]), "main": Path(r["path"]), "docs": None, "doc": None, "slug": None}
+        elif meta.get("slug") and meta.get("doc"):
+            if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", meta["slug"]) or not re.fullmatch(r"[\w.\-]+\.md", meta["doc"]):
+                denied.append(label); continue
+            spaces[label] = {"label": label, "kind": "paper", "path": cdir / "_mirror" / meta["slug"], "main": Path(r["path"]), "docs": [meta["doc"]], "doc": meta["doc"], "slug": meta["slug"]}
+        else:
+            denied.append(label)
+    if not spaces:
+        return None
+    return {"root": sandbox_cfg["root"] if sandbox_cfg and sandbox_cfg["root"] in spaces else None, "dir": cdir, "max": int(pd.get("max", 100)), "spaces": spaces, "denied": denied}
 
 
 def _git(cwd, *a, check=True, env=None):
@@ -83,23 +123,49 @@ def _save(rd, d):
     f = _file(rd); tmp = f.with_suffix(".tmp"); tmp.write_text(json.dumps(d, indent=1)); os.replace(tmp, f)
 
 
-def mine(reg, uid):
+def kind_of(c):
+    return c.get("kind") or "sandbox"
+
+
+def mine(reg, uid, root=None):
     for label, c in reg.items():
-        if c["uid"] == uid:
+        if c["uid"] == uid and (root is None or c.get("root") == root):
             return label, c
     return None, None
 
 
-def create(rd, pc, root_path, root_label, uid, pen):
-    """W1. Returns (label, record, created). One open copy per person."""
+def mirror_sync(sp):
+    """The open paper's clean text (review marks taken out) as a repository of its own. Copies start from it, so nothing is added to the main repository.
+    Returns the commit the copies of this moment start from."""
+    if forbidden(sp["label"], sp["main"], sp["slug"], *sp["docs"]):
+        raise Refused("Not available for this paper", 404)
+    md = Path(sp["path"]); md.mkdir(parents=True, exist_ok=True)
+    if not (md / ".git").exists():
+        _git(md, "init", "-q", "-b", "main")
+    for doc in sp["docs"]:
+        src = Path(sp["main"]) / doc
+        if not src.is_file():
+            raise Refused("The paper is not there", 404)
+        (md / doc).write_text(review.strip(src.read_text("utf-8")), "utf-8")
+    where = _git(sp["main"], "rev-parse", "--short", "HEAD", check=False).stdout.strip() or "the editor"
+    _git(md, "add", "-A")
+    if _git(md, "diff", "--cached", "--quiet", check=False).returncode or _git(md, "rev-parse", "--verify", "-q", "HEAD", check=False).returncode:
+        _git(md, "commit", "-q", "-m", "The paper's text as of " + where, env={"GIT_AUTHOR_NAME": "OSOS editor", "GIT_AUTHOR_EMAIL": "editor@osos.local", "GIT_COMMITTER_NAME": "OSOS editor", "GIT_COMMITTER_EMAIL": "editor@osos.local"})
+    return _git(md, "rev-parse", "HEAD").stdout.strip()
+
+
+def create(rd, pc, root_path, root_label, uid, pen, space=None):
+    """W1. Returns (label, record, created). One open copy per person and place. `space` is the entry of pc["spaces"]; `root_path` is where the copy starts from."""
+    if forbidden(root_label, root_path) or (space and forbidden(space["label"], space["main"], space.get("slug"), *(space.get("docs") or []))):
+        raise Refused("Not available for this paper", 404)
     with locked(rd):
         reg = load(rd)
-        label, c = mine(reg, uid)
+        label, c = mine(reg, uid, root_label)
         if c and Path(c["dir"]).is_dir():
             return label, c, False
         if c:
             reg.pop(label)
-        if len(reg) >= pc["max"]:
+        if len([1 for x in reg.values() if x.get("root") == root_label]) >= (20 if (space or {}).get("kind") == "paper" else pc["max"]):
             raise Refused("There are too many copies open for now. Try again later.", 503)
         cid = secrets.token_hex(3)
         label = "Copy by " + pen
@@ -117,7 +183,8 @@ def create(rd, pc, root_path, root_label, uid, pen):
                 p.write_text(s, "utf-8")
         _git(wdir, "add", "-A")
         _git(wdir, "commit", "-q", "--allow-empty", "-m", "Your copy starts here\n\nChange: copy\nMade-by: person", env=ident)
-        c = {"id": cid, "uid": uid, "pen": pen, "root": root_label, "root_path": str(root_path), "dir": str(wdir), "branch": branch, "base": base,
+        c = {"id": cid, "uid": uid, "pen": pen, "root": root_label, "kind": (space or {}).get("kind") or "sandbox", "doc": (space or {}).get("doc"), "slug": (space or {}).get("slug"),
+             "root_path": str(root_path), "dir": str(wdir), "branch": branch, "base": base,
              "start": _git(wdir, "rev-parse", "HEAD").stdout.strip(), "created": review.now(), "change": None}
         reg[label] = c
         _save(rd, reg)
@@ -159,14 +226,28 @@ def discard_uids(rd, uids):
     """Returns the number of copies removed; the ones that could not be removed stay registered (swept again by sweep())."""
     with locked(rd):
         reg = load(rd)
-        return sum(1 for l, c in list(reg.items()) if c["uid"] in uids and discard(rd, l))
+        return sum(1 for l, c in list(reg.items()) if kind_of(c) == "sandbox" and c["uid"] in uids and discard(rd, l))
 
 
 def sweep(rd, live_uids):
     """Copies whose owner is gone (expired, revoked): the retry of a cleanup that failed earlier."""
     with locked(rd):
         reg = load(rd)
-        return sum(1 for l, c in list(reg.items()) if c["uid"] not in live_uids and discard(rd, l))
+        return sum(1 for l, c in list(reg.items()) if kind_of(c) == "sandbox" and c["uid"] not in live_uids and discard(rd, l))   # copies of an open paper are not the room's to sweep
+
+
+def practice_clear(rd):
+    """Empty the disposable store of the practice room and of its copies; the threads of a copy of an open paper stay. Returns the folders that could not be removed."""
+    keep = {l for l, c in load(rd).items() if kind_of(c) != "sandbox"}
+    st = practice_threads(rd); bad = []
+    if st.is_dir():
+        for d in st.iterdir():
+            if d.name not in keep:
+                shutil.rmtree(d, ignore_errors=True)
+                if d.exists(): bad.append(d.name)
+        if not keep and not any(st.iterdir()):
+            shutil.rmtree(st, ignore_errors=True)
+    return bad
 
 
 def wipe(rd):
@@ -174,15 +255,14 @@ def wipe(rd):
     with locked(rd):
         reg = load(rd); bad = []
         for label, c in reg.items():
-            if not discard(rd, label):
+            if kind_of(c) == "sandbox" and not discard(rd, label):   # the daily reset of the practice room leaves copies of open papers alone
                 bad.append(label)
-        shutil.rmtree(practice_threads(rd), ignore_errors=True)
-        if practice_threads(rd).exists():
-            bad.append("practice-threads")
+        bad += practice_clear(rd)
         if bad:
             raise Refused("Cleanup incomplete: " + ", ".join(bad), 500)
-        _save(rd, {})
-        return len(reg)
+        n = len([1 for c in reg.values() if kind_of(c) == "sandbox"])
+        _save(rd, {l: c for l, c in load(rd).items() if kind_of(c) != "sandbox"})
+        return n
 
 
 def update_entry(rd, label, **kw):

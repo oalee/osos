@@ -19,6 +19,10 @@
     {
       "label": "Sandbox",
       "path": "/home/al/claude/osos-sandbox"
+    },
+    {
+      "label": "Open science paper",
+      "path": "/home/al/claude/osos/site/projects/open-science-civic-tech"
     }
   ],
   "private_roots": [
@@ -39,7 +43,13 @@
   "requests": {
     "WLF paper": "WLF data requests"
   },
-  "proposals": {"dir": "/home/al/claude/osos-copies"},
+  "proposals": {
+    "dir": "/home/al/claude/osos-copies",
+    "allow": ["Sandbox", "Open science paper"],
+    "papers": {
+      "Open science paper": {"slug": "open-science-civic-tech", "doc": "open-science-civic-tech-paper.md"}
+    }
+  },
   "sandbox": {
     "root": "Sandbox",
     "max_guests": 50,

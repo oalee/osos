@@ -193,7 +193,7 @@ class Store:
         self.copies = {}
         self.sandbox = sandbox.cfg_of(cfg)
         self.threads = review.Threads(self.review_dir, cfg.get("private_roots", []), cfg.get("projects", {}),
-                                      disposable=lambda l: bool(self.sandbox and (l == self.sandbox["root"] or l in self.copies)))   # the practice room keeps its threads in a disposable store
+                                      disposable=lambda l: bool((self.sandbox and l == self.sandbox["root"]) or l in self.copies))   # the practice room keeps its threads in a disposable store
         self.publish_roots = set(cfg.get("publish_roots", []))   # G5: papers whose author may publish a named version to the public repository
         self.osos_root = Path(cfg.get("osos_root") or HERE.parent)
         self.pending = {}    # (fid, uid) -> {first,last,name,comments,replies,suggestions}
@@ -223,7 +223,10 @@ class Store:
                 sys.exit("sandbox root must be a root that is neither private nor blind")
             if not (self.roots[sl] / sandbox.START).exists():
                 sandbox.seed(self.roots[sl])
-        self.proposals = proposals.cfg_of(cfg, self.sandbox, self.review_dir)   # W1 to W4: "Propose a change", practice room only (proposals.py)
+        self.proposals = proposals.cfg_of(cfg, self.sandbox, self.review_dir)   # W1 to W4: "Propose a change", on the allow-list only (proposals.py; never the WLF study)
+        for l in (self.proposals or {}).get("denied", []):
+            sys.stderr.write(f"proposals: {l!r} is not allowed (private, blind, WLF, or not set up) and is left out\n")
+        self.paper_labels = {l for l, sp in (self.proposals or {}).get("spaces", {}).items() if sp["kind"] == "paper"}
         if self.proposals:
             self.copies = proposals.load(self.review_dir)
             for label, c in self.copies.items():
@@ -541,6 +544,8 @@ class Store:
         return label, root, p
 
     def can_open(self, user, label):
+        if label in self.paper_labels and (user.get("guest") or user.get("sandbox")):
+            return False   # an open paper's own text is for invited people, never for a guest
         if "*" in user["roots"] or label in user["roots"]:
             return True
         c = self.copies.get(label)   # a copy is opened by the person it belongs to, and by nobody else
@@ -700,7 +705,7 @@ class Store:
                     raise Api(409, "Your change overlaps with a change someone else just made.", current=self.read(fid), conflicts=conflicts,
                               both=self.union(base_text, text, cur_t))
                 text, merged = out, True
-            if user["role"] == "reviewer":
+            if user["role"] == "reviewer" and label not in self.copies:   # in her own copy a reviewer writes freely: nothing becomes the paper until the author accepts
                 self.check_reviewer(user, cur_t, text, label, fid)
             data = text.encode("utf-8")
             if data == cur:
@@ -1418,9 +1423,26 @@ class Store:
         return {"threads": self.thread_list(fid, p.read_text("utf-8"))}
 
     # ---- W1 to W4: propose a change (the practice room only; proposals.py) ----------------------------------------------------------
+    def space_for(self, user):
+        """The place where this person may propose a change, or None: a practice guest has the practice room; an invited reviewer has the open papers she can open.
+        Never a guest on a paper, never the owner (who edits the paper itself), never anything of the WLF study (proposals.forbidden)."""
+        if not self.proposals:
+            return None
+        sp = self.proposals["spaces"]
+        if user.get("sandbox"):
+            return sp.get(self.proposals["root"])
+        if user.get("guest") or user.get("id") == "local" or user.get("role") != "reviewer":
+            return None
+        for l, s in sp.items():
+            if s["kind"] == "paper" and not proposals.forbidden(l, s["main"], s["slug"], *s["docs"]) and self.can_open(user, l):
+                return s
+        return None
+
     def need_proposals(self, user):
-        if not self.proposals or not user.get("sandbox"):
+        sp = self.space_for(user)
+        if not sp:
             raise Api(404, "Proposing a change is not set up here")
+        return sp
 
     def privacy_ready(self):
         """The check for handles and private words can only be trusted when its word list is there."""
@@ -1433,32 +1455,36 @@ class Store:
         self.need_proposals(user)
         self.reconcile()
         reg = proposals.load(self.review_dir)
-        l, c = proposals.mine(reg, user["id"])
+        l, c = proposals.mine(reg, user["id"], self.space_for(user)["label"])
         if not c or (label and label != l) or not Path(c["dir"]).is_dir():
             raise Api(404, "You have no copy")
         return l, c
 
     def copy_info(self, user):
         """what /api/me tells: whether this person may propose a change, and her copy (named by its folder label, which holds only her own made-up name)"""
-        if not self.proposals or not user.get("sandbox"):
+        sp = self.space_for(user)
+        if not sp:
             return None
-        l, c = proposals.mine(proposals.load(self.review_dir), user["id"])
+        l, c = proposals.mine(proposals.load(self.review_dir), user["id"], sp["label"])
         if c and not Path(c["dir"]).is_dir():
             l, c = None, None
-        return {"of": self.proposals["root"], "copy": l, "sent": bool(c and c.get("change"))}
+        return {"of": sp["label"], "kind": sp["kind"], "slug": sp["slug"], "doc": sp["doc"], "copy": l, "sent": bool(c and c.get("change"))}
 
     def copy_start(self, user, doc=None):
-        self.need_proposals(user)
+        sp = self.need_proposals(user)
         self.reconcile()
-        root = self.proposals["root"]
-        self.flush(label=root)   # the practice text as it is now is in Git before the copy starts (only this room: nobody else's work is touched)
-        pen = pseudonym.get(root, user["id"])
-        try:
-            label, c, created = proposals.create(self.review_dir, self.proposals, self.roots[root], root, user["id"], pen)
-        except proposals.Refused as e:
-            raise Api(e.code, e.msg)
+        root = sp["label"]
+        with SAVE_LOCK:
+            self.flush(label=root)   # the text as it is now is in Git before the copy starts (only this root: nobody else's work is touched)
+            pen = pseudonym.get(root, user["id"])
+            try:
+                start = proposals.mirror_sync(sp) if sp["kind"] == "paper" else None   # an open paper: the copy starts from its clean text, in a repository of its own
+                label, c, created = proposals.create(self.review_dir, self.proposals, sp["path"] if sp["kind"] == "paper" else self.roots[root], root, user["id"], pen, space=sp)
+            except proposals.Refused as e:
+                raise Api(e.code, e.msg)
         self.copies[label] = c; self.roots[label] = Path(c["dir"]).resolve(); self.top_cache.pop(label, None)
-        doc = doc if doc and re.fullmatch(r"[\w.\- ]+\.md", doc) and not doc.startswith(".") and (self.roots[label] / doc).is_file() else sandbox.START
+        dflt = c.get("doc") or sandbox.START
+        doc = doc if doc and re.fullmatch(r"[\w.\- ]+\.md", doc) and not doc.startswith(".") and (self.roots[label] / doc).is_file() else dflt
         return {"copy": label, "start": f"{label}/{doc}", "created": created}
 
     def copy_discard(self, user, label):
@@ -1469,7 +1495,7 @@ class Store:
         self.copies.pop(l, None); self.roots.pop(l, None); self.top_cache.pop(l, None)
         with self.lock:
             for k in [k for k in self.pending if k[0].partition("/")[0] == l]: self.pending.pop(k, None)
-        return {"ok": True, "start": f"{self.proposals['root']}/{sandbox.START}"}
+        return {"ok": True, "start": f"{c['root']}/{c.get('doc') or sandbox.START}"}
 
     def _copy_units(self, c, head=None):
         """the changed paragraphs of a copy (its working folder, or the pinned head) against its base, in paper words: (units, per-file data)"""
@@ -1492,7 +1518,7 @@ class Store:
         """{key: (suggestion id, thread)} of the latest suggestion of each changed paragraph of this copy's request, and the request"""
         if not c.get("change"):
             return {}, None
-        th = self.threads.load(c["root"] + "/" + sandbox.START)
+        th = self.threads.load(c["root"] + "/" + (c.get("doc") or sandbox.START))
         t = th.get(c["change"])
         out = {}
         for sid in (t or {}).get("suggestions", []):
@@ -1515,7 +1541,7 @@ class Store:
         res = {"changes": changes, "fingerprint": proposals.fingerprint(c["base"], [u["key"] for u in us]), "sent": bool(c.get("change")), "affects": list(proposals.AFFECTS),
                "outstanding": [x["key"] for x in changes if x["state"] in ("new", "declined")]}
         if t:
-            th = self.threads.load(c["root"] + "/" + sandbox.START)
+            th = self.threads.load(c["root"] + "/" + (c.get("doc") or sandbox.START))
             sg = {s: th[s] for s in t.get("suggestions", []) if s in th}
             res["request"] = {"summary": t["summary"], "sent": t.get("sent", 1),
                               "claims": [{"statement": x["statement"], "evidence": x["evidence"], "state": x.get("state", "open")} for x in t["claims"]],
@@ -1529,7 +1555,7 @@ class Store:
         W3: each changed paragraph (as of that head) becomes a suggestion in the practice text under this request's id. Sending again adds a submission:
         the earlier ones, their paragraphs, claims and decisions stay as they were."""
         label, c = self.my_copy(user, d.get("copy"))
-        root = self.proposals["root"]
+        root = c["root"]
         wdir = Path(c["dir"])
         if not self.privacy_ready():
             raise Api(503, "Privacy check unavailable. Please try again later.")
@@ -1539,7 +1565,7 @@ class Store:
             if not us:
                 raise Api(400, "Nothing is different in your copy yet.")
             if len(files) != 1:
-                raise Api(400, "A change request holds the changes of one document in the practice room.")
+                raise Api(400, "A change request holds the changes of one document.")
             keys = [u["key"] for u in us]
             if d.get("fingerprint") != proposals.fingerprint(c["base"], keys):
                 raise Api(409, "Your copy changed. Check which paragraphs each claim belongs to.", changed=True)

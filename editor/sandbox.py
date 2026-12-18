@@ -125,10 +125,8 @@ def reset(root_path, review_dir, label):
     if root_path.exists():
         shutil.rmtree(root_path)
     seed(root_path)
-    for d in (Path(review_dir) / "threads" / label, proposals.practice_threads(review_dir)):   # (the first is where older versions kept them)
-        shutil.rmtree(d, ignore_errors=True)
-        if d.exists():
-            errors.append(f"could not remove {d.name}")
+    shutil.rmtree(Path(review_dir) / "threads" / label, ignore_errors=True)   # (where older versions kept them)
+    errors += [f"could not remove {n}" for n in proposals.practice_clear(review_dir)]
     if errors:
         raise RuntimeError("sandbox reset incomplete: " + "; ".join(errors))
     return n

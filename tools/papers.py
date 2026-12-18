@@ -10,6 +10,8 @@ import sys
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
+from strip_critic import strip as strip_marks   # the editor's comments and pending suggestions never reach a built page (workspace slice 2)
 CSS = '<link rel="stylesheet" href="/en/_app/papers.css">'
 START, END = '<!-- research:start -->', '<!-- research:end -->'
 DRAFT = 'AI draft, not reviewed by a person'
@@ -148,7 +150,7 @@ def manuscript(text):
 
 def revision_list(source):
     filename = source.relative_to(ROOT).as_posix()
-    log = subprocess.check_output(['git', 'log', '--format=%H %as', '--', filename],
+    log = subprocess.check_output(['git', 'log', '--extended-regexp', '--invert-grep', '--grep=^Change: (request|comment|suggest|marks|raise|discuss|withdraw|copy)', '--format=%H %as', '--', filename],
                                   cwd=ROOT, text=True)
     rows = []
     for line in log.splitlines():
@@ -362,7 +364,7 @@ def build(dist):
         fa_related = related_html.replace('Research questions','پرسش‌های پژوهش (به انگلیسی)').replace(
             '<ul>', '<ul lang="en" dir="ltr">')
         if 'source' in p:
-            article = manuscript(source.read_text())
+            article = manuscript(strip_marks(source.read_text()))
             for item in p['questions']:
                 if f'id="s-{item["section"]}"' not in article:
                     raise ValueError(f'Missing section for {item["slug"]}')
@@ -373,7 +375,7 @@ def build(dist):
                  f'<section id="revisions"><h2>Revision history</h2>{revision_list(source)}</section>')
             page(dist, fa_url, fa_title, fa_prefix+f'<h1>{esc(fa_title)}</h1>'+fa_hub+fa_related)
             for name in (p['source'], p['code']):
-                shutil.copyfile(directory/name, path(dist, url).parent/name)
+                (path(dist, url).parent/name).write_text(strip_marks((directory/name).read_text()), encoding='utf-8') if name.endswith('.md') else shutil.copyfile(directory/name, path(dist, url).parent/name)
             intro += f'<div class="rp-links"><strong>{link(url,"Read the academic paper")}</strong> · {link(p["git"],"Git source")} · {link(url+"#revisions","Revisions")}<p>{esc(p["summary"])}</p></div>'
             entry = doors['projects'][slug]
             for door in entry['doors']:
