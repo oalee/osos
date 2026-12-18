@@ -1,4 +1,5 @@
 """Private, opt-in SQLite editor accounts. Never fall back to stale JSON on error."""
+import identity
 import copy
 import json
 import os
@@ -23,24 +24,33 @@ def insert(db, u):
     db.execute("INSERT INTO grants VALUES(?,?,?)", (u["id"], u["token_hash"], json.dumps(u)))
 
 
-def migrate(source, target):
+def initialize(db):
+    db.execute("CREATE TABLE grants(uid TEXT PRIMARY KEY, invite TEXT UNIQUE NOT NULL, profile TEXT NOT NULL)")
+    db.execute("""CREATE TABLE sessions(digest TEXT PRIMARY KEY,
+               uid TEXT REFERENCES grants ON DELETE CASCADE, expires REAL NOT NULL)""")
+    db.execute("""CREATE TABLE agents(id TEXT PRIMARY KEY, digest TEXT UNIQUE NOT NULL,
+               project TEXT, model TEXT, expires REAL, remaining INTEGER, revoked INTEGER DEFAULT 0)""")
+    db.execute("CREATE TABLE drafts(agent TEXT REFERENCES agents, created REAL, draft TEXT)")
+
+
+def migrate(source, target, *, platform_accounts=False):
     """Import a stopped store's snapshot once. Sessions deliberately need renewal."""
     data = json.loads(Path(source).read_text())
     used = {s["uid"] for s in data["sessions"].values()}
     os.close(os.open(target, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600))
     try:
         with connect(target, write=True) as db:
-            db.execute("CREATE TABLE grants(uid TEXT PRIMARY KEY, invite TEXT UNIQUE NOT NULL, profile TEXT NOT NULL)")
-            db.execute("""CREATE TABLE sessions(digest TEXT PRIMARY KEY,
-                       uid TEXT REFERENCES grants ON DELETE CASCADE, expires REAL NOT NULL)""")
-            db.execute("""CREATE TABLE agents(id TEXT PRIMARY KEY, digest TEXT UNIQUE NOT NULL,
-                       project TEXT, model TEXT, expires REAL, remaining INTEGER, revoked INTEGER DEFAULT 0)""")
-            db.execute("CREATE TABLE drafts(agent TEXT REFERENCES agents, created REAL, draft TEXT)")
+            initialize(db)
             for uid, u in data["users"].items():
                 if uid != u["id"] or u["role"] not in ("author", "reviewer"):
                     raise ValueError("Invalid grant")
-                u["spent"] = bool(u.get("last_seen") or uid in used or u.get("spent"))
+                # JSON links are reusable until explicitly spent or revoked. An upgrade
+                # directly to platform accounts gives those links one final setup use.
+                if not platform_accounts:
+                    u["spent"] = bool(u.get("last_seen") or uid in used or u.get("spent"))
                 insert(db, u)
+            if platform_accounts:
+                identity.upgrade(db)
     except Exception:
         Path(target).unlink()
         raise
@@ -65,7 +75,17 @@ def edit():
         for uid, u in data["users"].items():
             if uid not in before["users"]:
                 insert(db, u)
+                if platform(db) and not u.get("sandbox"):
+                    identity.enroll(db, u)
             elif u != before["users"][uid]:
+                if platform(db) and u.get("revoked"):
+                    db.execute("UPDATE accounts SET disabled=1 WHERE id=?", (uid,))
+                    db.execute("DELETE FROM invites WHERE uid=?", (uid,))
+                if platform(db) and not u.get("sandbox") and u["token_hash"] != before["users"][uid]["token_hash"]:
+                    if db.execute("SELECT 1 FROM credentials WHERE uid=?", (uid,)).fetchone():
+                        raise ValueError("Use account recovery")
+                    db.execute("DELETE FROM invites WHERE uid=?", (uid,))
+                    db.execute("INSERT INTO invites VALUES(?,?,?)", (u["token_hash"], uid, u.get("expires")))
                 db.execute("UPDATE grants SET invite=?, profile=? WHERE uid=?", (u["token_hash"], json.dumps(u), uid))
 
 
@@ -76,6 +96,8 @@ def redeem(invite, digest, lifetime):
         if not row:
             return None, "invalid"
         u = json.loads(row[0])
+        if platform(db) and not u.get("sandbox"):
+            return None, "invalid"
         now = time.time()
         expiry = min(now + lifetime, u.get("expires") or float("inf"))
         if u["revoked"]:
@@ -95,7 +117,10 @@ def session(digest):
     with connect() as db:
         row = db.execute("""SELECT profile FROM sessions JOIN grants USING(uid)
                             WHERE digest=? AND expires>?""", (digest, time.time())).fetchone()
-        return json.loads(row[0]) if row else None
+        u = json.loads(row[0]) if row else None
+        if u and platform(db) and not u.get("sandbox"):
+            return identity.person(db, u["id"])
+        return u
 
 
 def draft(digest, project, text):
@@ -118,3 +143,14 @@ if __name__ == "__main__":
     parser.add_argument("target")
     args = parser.parse_args()
     migrate(args.source, args.target)
+
+
+def platform(db):
+    return bool(db.execute("SELECT 1 FROM sqlite_master WHERE name='accounts'").fetchone())
+
+
+def enabled():
+    if not DB:
+        return False
+    with connect() as db:
+        return platform(db)

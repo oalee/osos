@@ -1251,7 +1251,7 @@ function welcome(force) {
     go.textContent = 'Confirm pen name and start reading';
     box.replaceChildren(el('h3', {}, 'Your pen name is ', el('bdi', {}, S.me.name)),
       el('p', {}, 'Only this pen name appears publicly in credits and History, and your real name never appears unless you choose it as your pen name.'),
-      el('p', {}, 'For a different name, contact the author before writing.'),
+      S.me.account ? el('a', { href: '/account/' }, 'Edit your profile') : el('p', {}, 'For a different name, contact the author before writing.'),
       askText() ? el('p', { dir: 'auto' }, askText()) : null,
       el('div', { class: 'row end' }, go), writingGuide());
     box.hidden = false;
@@ -1345,6 +1345,12 @@ async function openFile(id, opts = {}) {
   }
   try {
     const f = await api('api/file?id=' + encodeURIComponent(id));
+    if (f.me_role) {
+      S.me.role = f.me_role;
+      S.reviewer = f.me_role !== 'author';
+      $('#btn-version').hidden = S.reviewer;
+      $('#btn-guest').hidden = S.reviewer || !!S.me.guest;
+    }
     renderCtx.fileId = id;
     S.checks = []; api('api/checks?id=' + encodeURIComponent(id)).then((c) => { S.checks = c.checks || []; queueMargin(); }).catch(() => {});
     try { const b = await api('api/bib?id=' + encodeURIComponent(id)); renderCtx.bib = b.entries; renderCtx.bibFiles = b.files; } catch { renderCtx.bib = {}; renderCtx.bibFiles = []; }
@@ -1632,6 +1638,7 @@ function openMore() {
   const n = S.openCount || 0, dark = document.documentElement.dataset.theme === 'dark';
   const rows = [row('Comments' + (n ? ` (${n})` : ''), () => $('#btn-sheet').click(), { sub: 'Read and answer', disabled: !S.id })];
   const paper = commentPaper(S);
+  if (S.me.account) rows.push(row(S.me.test_account ? 'Test account · Settings' : 'Account settings', () => { location.href = '/account/'; }));
   if (paper) rows.push(row('Paragraph comments', () => openComments(paper, S.me.role === 'author', api, el)));
   if (S.resolvedLabel && !/\(0\)$/.test(S.resolvedLabel)) rows.push(row(S.resolvedLabel, () => { S.panel = true; renderPanel(); }, { disabled: !S.id }));
   rows.push(row('Discussion' + (S.discussN ? ` (${S.discussN})` : ''), () => $('#btn-discuss').click(), { sub: 'Write to everyone in this document', disabled: !S.id }),

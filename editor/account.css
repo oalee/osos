@@ -1,0 +1,15 @@
+:root { color-scheme:light dark; font:1rem/1.6 system-ui,sans-serif; }
+body { margin:2rem auto; max-width:32rem; padding:0 1rem; overflow-wrap:anywhere; }
+header { display:flex; gap:1rem; }
+h1 { line-height:1.2; margin-block:1.5rem; }
+form,label { display:grid; gap:.5rem; }
+form { gap:1rem; margin-block:1.25rem; }
+input,button,textarea { box-sizing:border-box; font:inherit; border:1px solid; border-radius:.5rem; padding:.6rem; width:100%; min-height:44px; }
+textarea { min-height:6rem; }
+label:has([type=radio]) { display:flex; align-items:center; }
+input[type=radio] { width:1.25rem; }
+button { background:#135d58; color:white; font-weight:bold; cursor:pointer; }
+a,summary { display:inline-flex; align-items:center; min-height:44px; }
+:focus-visible { outline:3px solid currentColor; outline-offset:3px; }
+[role=alert] { padding:.75rem; border-inline-start:.3rem solid #c64a21; }
+pre { user-select:all; font-size:1rem; }

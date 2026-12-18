@@ -54,7 +54,7 @@ def reviewers():
 
 def links(path):
     # A hash cannot recover an old link. Rotate in place to preserve ownership.
-    users = [u for u in reviewers() if not u["revoked"] and not auth.expired(u)]
+    users = [u for u in reviewers() if not u.get("account") and not u["revoked"] and not auth.expired(u)]
     if not users:
         raise SystemExit("No active test reviewers.")
     if path.resolve().is_relative_to(invite.ROOT):
@@ -143,7 +143,9 @@ def cleanup(cfg, apply=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("create").add_argument("n", type=int)
+    new = sub.add_parser("create")
+    new.add_argument("n", type=int)
+    new.add_argument("--out", type=Path, help="Create platform accounts with passwords in a new private file")
     for command in ("links", "reset"):
         sub.add_parser(command).add_argument("--out", type=Path, required=True)
     clean = sub.add_parser("cleanup")
@@ -151,6 +153,11 @@ def main():
     clean.add_argument("--apply", action="store_true")
     args = parser.parse_args()
     if args.cmd == "create":
+        if args.out:
+            import account_fixtures
+            return account_fixtures.create(args.n, args.out)
+        if auth.accounts.enabled():
+            parser.error("Use --out on a platform database")
         create(args.n)
     elif args.cmd == "cleanup":
         cleanup(json.loads(args.config.read_text()), args.apply)

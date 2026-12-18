@@ -20,7 +20,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import accounts, auth, review, pseudonym, sandbox, outside, proposals, comments
+import account_ui, accounts, auth, identity, review, pseudonym, sandbox, outside, proposals, comments
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 try:
     import privacy_scan
@@ -202,7 +202,7 @@ HOOK_RE = r"\{>>[cs][a-z0-9]{4,8}<<\}"
 
 
 def require_decider(user):
-    if user.get("role") != "author" or (accounts.DB and (
+    if user.get("ai") or user.get("role") != "author" or (accounts.DB and (
             not isinstance(user, auth.PersonSession) or os.environ.get("OSOS_MADE_BY") != "person")):
         raise Api(403, "A signed-in human author is required")
 
@@ -580,6 +580,8 @@ class Store:
         p = (root / rel).resolve()
         if root not in p.parents or any(part.startswith(".") for part in Path(rel).parts):
             raise Api(404, "Unknown file")
+        if user and user.get("account") and proposals.forbidden(p):
+            raise Api(403, "Unavailable project")
         if not p.is_file():
             raise Api(404, "File not found")
         for paper in self.review_papers:
@@ -587,7 +589,19 @@ class Store:
                 raise Api(403, "Open this document through its paper workspace.")
         return label, root, p
 
+    def scoped_user(self, user, label):
+        if not user.get("account"):
+            return user
+        copy = self.copies.get(label)
+        project = copy["root"] if copy and copy["uid"] == user["id"] else label
+        return identity.scope(user, project)
+
     def can_open(self, user, label):
+        if user.get("account"):
+            if proposals.forbidden(label, self.roots.get(label), self.projects.get(label)):
+                return False
+            if self.scoped_user(user.copy(), label)["role"] == "reader":
+                return False
         if label in self.paper_labels and (user.get("guest") or user.get("sandbox")):
             return False   # an open paper's own text is for invited people, never for a guest
         if "*" in user["roots"] or label in user["roots"]:
@@ -598,7 +612,7 @@ class Store:
     def hidden_for(self, user, label, rel):
         """J3: files a reviewer is not invited to read, by config: "reviewer_files" {root label: [globs]} lists the ONLY files she may open,
         "reviewer_hide" {root label: [globs]} lists the ones she may not. Globs match the path inside the root. Refused on the server (403), not only left out of the list."""
-        if user.get("role") != "reviewer":
+        if self.scoped_user(user.copy(), label).get("role") != "reviewer":
             return False
         import fnmatch
         allow = (self.cfg.get("reviewer_files") or {}).get(label)
@@ -643,6 +657,8 @@ class Store:
                 pos = lambda r: next((i for i, g in enumerate(allow) if fnmatch.fnmatch(r, g)), len(allow))
                 rels = sorted(rels, key=lambda r: (pos(r), r))
             for rel in rels:
+                if user.get("account") and proposals.forbidden(root / rel):
+                    continue
                 if (root / rel).is_file() and not any(x.startswith(".") for x in Path(rel).parts) and not self.hidden_for(user, label, rel):
                     out.append({"id": f"{label}/{rel}", "root": label, "path": rel, "title": self.file_title(root / rel)})
         return out
@@ -1542,7 +1558,7 @@ class Store:
         if user.get("guest") or user.get("id") == "local" or user.get("role") != "reviewer":
             return None
         for l, s in sp.items():
-            if s["kind"] == "paper" and not proposals.forbidden(l, s["main"], s["slug"], *s["docs"]) and self.can_open(user, l):
+            if s["kind"] == "paper" and not proposals.forbidden(l, s["main"], s["slug"], *s["docs"]) and self.can_open(user, l) and self.scoped_user(user.copy(), l)["role"] == "reviewer":
                 return s
         return None
 
@@ -1584,7 +1600,7 @@ class Store:
         root = sp["label"]
         with SAVE_LOCK:
             self.flush(label=root)   # the text as it is now is in Git before the copy starts (only this root: nobody else's work is touched)
-            pen = self.nm(user, root) if sp["kind"] == "paper" else pseudonym.get(root, user["id"])
+            pen = self.nm(user, root) if sp["kind"] == "paper" or user.get("account") else pseudonym.get(root, user["id"])
             try:
                 start = proposals.mirror_sync(sp) if sp["kind"] == "paper" else None   # an open paper: the copy starts from its clean text, in a repository of its own
                 label, c, created = proposals.create(self.review_dir, self.proposals, sp["path"] if sp["kind"] == "paper" else self.roots[root], root, user["id"], pen, space=sp)
@@ -2080,6 +2096,8 @@ def make_handler(store, port, public_host):
             return auth.user_for_cookie(self.session_cookie())
 
         def session_cookie(self):
+            if accounts.DB and (session := account_ui.cookie(self, account_ui.SESSION)):
+                return session
             cookie = SimpleCookie(self.headers.get("Cookie", "")).get("osos_ed")
             return cookie.value if cookie else None
 
@@ -2184,6 +2202,12 @@ def make_handler(store, port, public_host):
             if params or len(links) != 1 or not re.fullmatch(r"[A-Za-z0-9_-]{10,80}", links[0]):
                 return self.notice(invite_error("invalid"), 410)
             token = links[0]
+            if accounts.enabled():
+                with accounts.connect() as db:
+                    invite = db.execute("SELECT digest FROM invites WHERE digest=? AND (expires IS NULL OR expires>?)",
+                                        (auth.h(token), time.time())).fetchone()
+                if invite and secrets.compare_digest(invite[0], auth.h(token)):
+                    return account_ui.begin(self, token)
             usr, cookie, error = auth.open_invite(token, self.session_cookie())
             if error:
                 return self.notice(invite_error(error), 410)
@@ -2198,6 +2222,12 @@ def make_handler(store, port, public_host):
             try:
                 self.guard()
                 u = urlparse(self.path)
+                if u.path == "/account/style.css":
+                    return self.send(200, (HERE / "account.css").read_bytes(), "text/css; charset=utf-8")
+                if u.path.startswith("/account/"):
+                    return account_ui.page(self, u)
+                if u.path == "/api/me" and not self.prefix() and accounts.enabled():
+                    return account_ui.me(self)
                 if u.path == "/api/join/inbox":
                     return self.join_inbox()
                 if u.path in REPORT_ROUTES:
@@ -2221,13 +2251,18 @@ def make_handler(store, port, public_host):
                         return self.send(401, {"error": "Not signed in"})
                     # A real page for strangers, with status 200 (the site's link check treats any other status on a linked address as
                     # broken). It is not a lie: the address does answer with a page; the editor itself and every /api/ call stay 401.
+                    if accounts.enabled():
+                        return account_ui.redirect(self, "/account/login/")
                     page = REFUSED.replace("<!--TRY-->", TRY_FORM % self.prefix() if store.sandbox else "")
                     return self.send(200, page.encode(), "text/html; charset=utf-8")
                 q = {k: v[0] for k, v in parse_qs(u.query).items()}
+                if usr.get("account") and q.get("id"):
+                    store.scoped_user(usr, q["id"].partition("/")[0])
                 if u.path == "/api/comments":
                     return self.send(200, comments.request(store, usr, q, False, Api))
                 if u.path == "/api/me":
-                    return self.send(200, {k: usr.get(k) for k in ("id", "role", "color", "roots", "start")} | {"test_account": auth.test_account(usr), "handle": store.handle(usr["id"]), "guest": bool(usr.get("guest")), "name": store.nm_any(usr), "local": bool(usr.get("local")),
+                    return self.send(200, {"account": usr.get("account"), "test_account": auth.test_account(usr)} |
+                                     {k: usr.get(k) for k in ("id", "role", "color", "roots", "start")} | {"handle": store.handle(usr["id"]), "guest": bool(usr.get("guest")), "name": store.nm_any(usr), "local": bool(usr.get("local")),
                                                                                                                   "blind": any(store.is_blind(l) for l in store.roots if store.can_open(usr, l)),
                                                                                                                   "pending_reviews": store.pending_reviews(usr),
                                                                                                                   "projects": {l: p for l, p in store.projects.items() if l in store.roots and store.can_open(usr, l)},
@@ -2244,6 +2279,8 @@ def make_handler(store, port, public_host):
                     return self.send(200, {"files": store.list(usr), "roots": [r for r in store.roots if store.can_open(usr, r)]})
                 if u.path == "/api/file":
                     j = store.read(q.get("id"), q.get("rev"), usr)
+                    if usr.get("account"):
+                        j["me_role"] = usr["role"]
                     if not q.get("rev"):
                         j["since"] = store.since(usr, q.get("id"))
                         j["threads"] = store.thread_list(q.get("id"), j["text"])
@@ -2293,10 +2330,10 @@ def make_handler(store, port, public_host):
             except Api as e:
                 self.send(e.code, {"error": e.msg, **e.extra})
             except Exception as e:  # keep the service alive
-                if self.path.startswith("/i/") or self.path.startswith("/?"):
+                if self.path.startswith(("/i/", "/?", "/account/")):
                     sys.stderr.write(f"Editor entry failed: {type(e).__name__}\n")
                 else:
-                    sys.stderr.write(f"error in {self.command} {urlparse(self.path).path}: {type(e).__name__}: {e}\n")   # the details stay in the log; the browser gets a constant message
+                    sys.stderr.write(f"Editor request failed: {type(e).__name__}\n")
                 self.send(500, {"error": PUBLIC_500})
 
         def try_guest(self):
@@ -2326,6 +2363,8 @@ def make_handler(store, port, public_host):
             try:
                 self.guard()
                 path = urlparse(self.path).path
+                if path.startswith("/account/"):
+                    return account_ui.page(self, urlparse(self.path))
                 if accounts.DB and path == "/api/agent/draft":
                     key = self.headers.get("Authorization", "")
                     n = int(self.headers.get("Content-Length", "0"))
@@ -2372,12 +2411,20 @@ def make_handler(store, port, public_host):
                     raise Api(403, "Missing header")
                 if path == "/api/logout":
                     auth.sign_out(self.session_cookie())
+                    if usr.get("account"):
+                        return self.send(200, {"ok": True}, headers=[account_ui.set_cookie(account_ui.SESSION, "", 0)])
                     return self.send(200, {"ok": True}, headers=[
                         ("Set-Cookie", f"osos_ed=; Path={self.prefix()}/; Max-Age=0; HttpOnly; SameSite=Lax")])
                 n = int(self.headers.get("Content-Length", "0"))
                 if n > MAX_BYTES * 2:
                     raise Api(413, "Too large")
                 d = json.loads(self.rfile.read(n) or b"{}")
+                if usr.get("account") and path != "/api/copy":
+                    label = d.get("root") if path == "/api/guest" else (d.get("id") or "").partition("/")[0]
+                    if label:
+                        store.scoped_user(usr, label)
+                        if not store.can_open(usr, label):
+                            raise Api(403, "Unavailable project")
                 if path == "/api/guest":
                     if usr["role"] != "author" or usr.get("guest"):
                         raise Api(403, "Only the author can invite guests")
@@ -2388,7 +2435,7 @@ def make_handler(store, port, public_host):
                     if root not in store.roots or not store.can_open(usr, root):
                         raise Api(400, "Open a document first: a guest is invited to the project of the open document")
                     uid, token = auth.create_guest(role, roots=[root], start=d.get("start"))
-                    return self.send(200, {"id": uid, "pseudonym": pseudonym.get(root, uid), "role": role, "root": root, "token": token})
+                    return self.send(200, {"id": uid, "pseudonym": "Invited contributor" if usr.get("account") else pseudonym.get(root, uid), "role": role, "root": root, "token": token})
                 if path != "/api/presence" and not limits.ok(("w", usr["id"]), 60):
                     raise Api(429, "Too many changes in a minute. Wait a few seconds.")
                 if path == "/api/comments":
@@ -2430,7 +2477,7 @@ def make_handler(store, port, public_host):
             except Api as e:
                 self.send(e.code, {"error": e.msg, **e.extra})
             except Exception as e:
-                sys.stderr.write(f"error in {self.command} {urlparse(self.path).path}: {type(e).__name__}: {e}\n")   # the details stay in the log; the browser gets a constant message
+                sys.stderr.write(f"Editor request failed: {type(e).__name__}\n")
                 self.send(500, {"error": PUBLIC_500})
 
     return H
@@ -2473,6 +2520,8 @@ def main():
     ap.add_argument("--port", type=int)
     ap.add_argument("--config", default=str(HERE / "config.json"))
     a = ap.parse_args()
+    if not accounts.DB and not os.getenv("OSOS_EDITOR_USERS"):
+        ap.error("Set OSOS_EDITOR_DB. JSON requires an explicit test fixture.")
     cfg = load_config(a.config)
     port = a.port or cfg["port"]
     store = Store(cfg)
