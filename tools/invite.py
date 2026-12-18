@@ -46,10 +46,20 @@ def main():
     b = sub.add_parser("bundle"); b.add_argument("--roots", default="WLF paper"); b.add_argument("--start")
     b.add_argument("--question", default="Which claim in the paper do you trust least, and why?"); b.add_argument("--note", default="")
     v = sub.add_parser("reveal"); v.add_argument("project"); v.add_argument("--force", action="store_true", help="publish even though the word-list scan found hits")
+    sub.add_parser("renew").add_argument("id")
     sub.add_parser("list")
     r = sub.add_parser("revoke"); r.add_argument("id")
     a = ap.parse_args()
-    if a.cmd == "create":
+    if a.cmd == "renew":
+        try:
+            token = auth.renew(a.id)
+        except ValueError as e:
+            sys.exit(str(e))
+        fd = os.open(OUT, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+        with os.fdopen(fd, "a") as f:
+            f.write(f"{a.id}  renewed\n{BASE}/i/{token}\n\n")
+        print(f"renewed {a.id}")
+    elif a.cmd == "create":
         roots = [x.strip() for x in a.roots.split(",")] if a.roots else None
         if a.role == "reviewer" and not roots:
             sys.exit("a reviewer needs --roots")

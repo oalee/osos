@@ -73,14 +73,11 @@ def live_guests():
 
 def cleanup(rd=None):
     """Remove expired (or revoked) sandbox guests, their sessions and their pseudonyms. Returns how many."""
-    with auth.locked():
-        d = auth.load()
+    with auth.edit() as d:
         gone = [k for k, u in d["users"].items() if u.get("sandbox") and (u["revoked"] or auth.expired(u))]
         for k in gone:
             del d["users"][k]
         d["sessions"] = {k: v for k, v in d["sessions"].items() if v["uid"] in d["users"]}
-        if gone:
-            auth.save(d)
     if rd:
         try:
             import proposals
@@ -105,8 +102,8 @@ def create(sc, rd=None):
         raise ValueError("full")
     uid, token = auth.create_guest("author", roots=[sc["root"]], start=f"{sc['root']}/{START}", expires=time.time() + sc["hours"] * 3600, sandbox=True)
     name = "Guest " + pseudonym.get(sc["root"], uid)
-    with auth.locked():
-        d = auth.load(); d["users"][uid]["name"] = name; auth.save(d)
+    with auth.edit() as d:
+        d["users"][uid]["name"] = name
     return uid, token, name
 
 

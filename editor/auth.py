@@ -1,6 +1,6 @@
 """Invite links, sessions and roles for the OSOS editor (stdlib only). Used by server.py and tools/invite.py.
 
-State lives in editor/users.local.json (git-ignored, mode 600): users with a HASHED invite token, and sessions with
+Without OSOS_EDITOR_DB, state lives in editor/users.local.json (git-ignored, mode 600): users with a HASHED invite token, and sessions with
 HASHED cookie values. A token or cookie value is never stored in clear and never logged.
 Roles: author (everything), reviewer (comments, replies, resolve, suggestions only; limited to the roots listed for her).
 """
@@ -8,6 +8,7 @@ import fcntl, hashlib, json, os, secrets, time
 from contextlib import contextmanager
 from pathlib import Path
 import pseudonym
+import accounts
 
 HERE = Path(__file__).resolve().parent
 USERS = Path(os.environ.get("OSOS_EDITOR_USERS", HERE / "users.local.json"))
@@ -33,19 +34,63 @@ def locked():
 
 
 def load():
+    if accounts.DB:
+        with accounts.connect() as db:
+            return accounts.snapshot(db)
     try:
         return json.loads(USERS.read_text())
     except FileNotFoundError:
         return {"users": {}, "sessions": {}}
 
 
-def save(d):
+def _save_json(d):
     tmp = USERS.with_suffix(".tmp")
     fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(fd, "w") as f:
         json.dump(d, f, indent=1)
     os.replace(tmp, USERS)
     os.chmod(USERS, 0o600)
+
+
+@contextmanager
+def edit():
+    if accounts.DB:
+        with accounts.edit() as data:
+            yield data
+    else:
+        with locked():
+            data = load()
+            yield data
+            if data != load():
+                _save_json(data)
+
+
+def renew(uid):
+    """Operator issues a replacement single-use invitation for the same pen."""
+    if not accounts.DB:
+        raise ValueError("Renewal requires SQLite")
+    with edit() as data:
+        u = data["users"].get(uid)
+        if not u or u["revoked"] or expired(u) or u.get("bundle"):
+            raise ValueError("Cannot renew this invitation")
+        token = secrets.token_urlsafe(32)
+        u.update(token_hash=h(token), spent=False)
+        data["sessions"] = {k: v for k, v in data["sessions"].items() if v["uid"] != uid}
+        return token
+
+
+def issue_agent(project, model, expires, budget):
+    if not accounts.DB or not project or project == "*" or not model or expires <= time.time() or not isinstance(budget, int) or budget < 1:
+        raise ValueError("Expected SQLite and a scoped, expiring draft grant")
+    aid, key = "a" + secrets.token_hex(16), "agent." + secrets.token_urlsafe(32)
+    with accounts.connect(write=True) as db:
+        db.execute("INSERT INTO agents VALUES(?,?,?,?,?,?,0)", (aid, h(key), project, model, expires, budget))
+    return aid, key
+
+
+def revoke_agent(aid):
+    with accounts.connect(write=True) as db:
+        return bool(db.execute("UPDATE agents SET revoked=1 WHERE id=?", (aid,)).rowcount)
 
 
 def create_guest(role="reviewer", roots=None, start=None, real=None, token=None, bundle=False, expires=None, sandbox=False, question=None):
@@ -82,13 +127,11 @@ def create(name, role, roots=None, start=None, guest=False, token=None, bundle=F
     if not name or role not in ROLES:
         raise ValueError("name and a role (author or reviewer) are required")
     token = token or secrets.token_urlsafe(16)  # 128 random bits (a bundle link, R4, brings its own: the same token opens the ideas workspace)
-    with locked():
-        d = load()
-        uid = "u" + secrets.token_hex(3)
+    with edit() as d:
+        uid = "u" + secrets.token_hex(16 if accounts.DB else 3)
         d["users"][uid] = {"id": uid, "name": name, "role": role, "guest": guest, "bundle": bundle, "roots": roots or (["*"] if role == "author" else []),
                            "color": COLORS[len(d["users"]) % len(COLORS)], "start": start, "token_hash": h(token), "revoked": False, "expires": expires, "sandbox": sandbox, "question": " ".join(str(question or "").split())[:200] or None,
                            "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "last_seen": None}
-        save(d)
     return uid, token
 
 
@@ -97,13 +140,11 @@ def expired(u):
 
 
 def revoke(uid):
-    with locked():
-        d = load()
+    with edit() as d:
         if uid not in d["users"]:
             return False
         d["users"][uid]["revoked"] = True
         d["sessions"] = {k: v for k, v in d["sessions"].items() if v["uid"] != uid}
-        save(d)
     return True
 
 
@@ -113,9 +154,12 @@ def listing():
 
 def redeem(token):
     """Invite token -> (user, session cookie value) or (None/revoked user, None)."""
-    with locked():
-        d = load()
-        th = h(token or "")
+    th = h(token or "")
+    if accounts.DB:
+        cookie = secrets.token_urlsafe(32)
+        user = accounts.redeem(th, h(cookie), SESSION_DAYS * 86400)
+        return (user, cookie) if user else (None, None)
+    with edit() as d:
         for u in d["users"].values():
             if secrets.compare_digest(u["token_hash"], th):
                 if u["revoked"] or expired(u):
@@ -125,7 +169,6 @@ def redeem(token):
                 u["last_seen"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
                 now = time.time()
                 d["sessions"] = {k: v for k, v in d["sessions"].items() if v["exp"] > now}
-                save(d)
                 return u, cookie
     return None, None
 
@@ -133,9 +176,16 @@ def redeem(token):
 _cache = {"mtime": 0, "data": None}
 
 
+class PersonSession(dict):
+    """Only constructed after a successful session lookup."""
+
+
 def user_for_cookie(cookie):
     if not cookie:
         return None
+    if accounts.DB:
+        u = accounts.session(h(cookie))
+        return None if not u or u["revoked"] or expired(u) else PersonSession(u)
     try:
         m = USERS.stat().st_mtime_ns
     except FileNotFoundError:

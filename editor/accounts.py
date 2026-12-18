@@ -1,0 +1,116 @@
+"""Private, opt-in SQLite editor accounts. Never fall back to stale JSON on error."""
+import copy
+import json
+import os
+import sqlite3
+import time
+from contextlib import closing, contextmanager
+from pathlib import Path
+
+DB = os.environ.get("OSOS_EDITOR_DB")
+
+
+@contextmanager
+def connect(path=None, write=False):
+    uri = Path(path or DB).resolve().as_uri() + "?mode=rw"
+    with closing(sqlite3.connect(uri, uri=True)) as db, db:
+        db.execute("PRAGMA foreign_keys=ON")
+        db.execute("BEGIN IMMEDIATE" if write else "BEGIN")
+        yield db
+
+
+def insert(db, u):
+    db.execute("INSERT INTO grants VALUES(?,?,?)", (u["id"], u["token_hash"], json.dumps(u)))
+
+
+def migrate(source, target):
+    """Import a stopped store's snapshot once. Sessions deliberately need renewal."""
+    data = json.loads(Path(source).read_text())
+    used = {s["uid"] for s in data["sessions"].values()}
+    os.close(os.open(target, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600))
+    try:
+        with connect(target, write=True) as db:
+            db.execute("CREATE TABLE grants(uid TEXT PRIMARY KEY, invite TEXT UNIQUE NOT NULL, profile TEXT NOT NULL)")
+            db.execute("""CREATE TABLE sessions(digest TEXT PRIMARY KEY,
+                       uid TEXT REFERENCES grants ON DELETE CASCADE, expires REAL NOT NULL)""")
+            db.execute("""CREATE TABLE agents(id TEXT PRIMARY KEY, digest TEXT UNIQUE NOT NULL,
+                       project TEXT, model TEXT, expires REAL, remaining INTEGER, revoked INTEGER DEFAULT 0)""")
+            db.execute("CREATE TABLE drafts(agent TEXT REFERENCES agents, created REAL, draft TEXT)")
+            for uid, u in data["users"].items():
+                if uid != u["id"] or u["role"] not in ("author", "reviewer"):
+                    raise ValueError("Invalid grant")
+                u["spent"] = bool(u.get("last_seen") or uid in used or u.get("spent"))
+                insert(db, u)
+    except Exception:
+        Path(target).unlink()
+        raise
+
+
+def snapshot(db):
+    return {"users": {k: json.loads(v) for k, v in db.execute("SELECT uid,profile FROM grants")},
+            "sessions": {k: {"uid": uid, "exp": exp} for k, uid, exp in db.execute("SELECT * FROM sessions")}}
+
+
+@contextmanager
+def edit():
+    """Adapt the legacy admin and sandbox mutations to one writer transaction."""
+    with connect(write=True) as db:
+        before = snapshot(db)
+        data = copy.deepcopy(before)
+        yield data
+        for key in before["sessions"].keys() - data["sessions"].keys():
+            db.execute("DELETE FROM sessions WHERE digest=?", (key,))
+        for uid in before["users"].keys() - data["users"].keys():
+            db.execute("DELETE FROM grants WHERE uid=?", (uid,))
+        for uid, u in data["users"].items():
+            if uid not in before["users"]:
+                insert(db, u)
+            elif u != before["users"][uid]:
+                db.execute("UPDATE grants SET invite=?, profile=? WHERE uid=?", (u["token_hash"], json.dumps(u), uid))
+
+
+def redeem(invite, digest, lifetime):
+    """Serialize spent check and cookie creation across editor processes."""
+    with connect(write=True) as db:
+        row = db.execute("SELECT profile FROM grants WHERE invite=?", (invite,)).fetchone()
+        if not row:
+            return None
+        u = json.loads(row[0])
+        now = time.time()
+        expiry = min(now + lifetime, u.get("expires") or float("inf"))
+        if u["revoked"] or u.get("spent") or expiry <= now:
+            return None
+        u.update(spent=True, last_seen=time.strftime("%Y-%m-%dT%H:%M:%S%z"))
+        db.execute("UPDATE grants SET profile=? WHERE invite=?", (json.dumps(u), invite))
+        db.execute("DELETE FROM sessions WHERE expires<=?", (now,))
+        db.execute("INSERT INTO sessions VALUES(?,?,?)", (digest, u["id"], expiry))
+        return u
+
+
+def session(digest):
+    with connect() as db:
+        row = db.execute("""SELECT profile FROM sessions JOIN grants USING(uid)
+                            WHERE digest=? AND expires>?""", (digest, time.time())).fetchone()
+        return json.loads(row[0]) if row else None
+
+
+def draft(digest, project, text):
+    """A write-only inbox. Neither document access nor a human session."""
+    with connect(write=True) as db:
+        now = time.time()
+        row = db.execute("""UPDATE agents SET remaining=remaining-1 WHERE digest=? AND project=?
+                            AND expires>? AND NOT revoked AND remaining>0 RETURNING id""",
+                         (digest, project, now)).fetchone()
+        if not row:
+            return False
+        db.execute("INSERT INTO drafts VALUES(?,?,?)", (row[0], now, text))
+        return True
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description=migrate.__doc__)
+    parser.add_argument("source")
+    parser.add_argument("target")
+    args = parser.parse_args()
+    migrate(args.source, args.target)
