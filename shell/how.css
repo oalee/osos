@@ -10,6 +10,8 @@
 /* the page */
 .hw{max-width:800px;margin:0 auto;padding:18px 16px 48px;box-sizing:border-box;font-size:17px;line-height:1.6}
 html[dir=rtl] .hw{line-height:1.85}
+.hw#tasks:lang(fa){font-family:Vazirmatn,Tahoma,system-ui,sans-serif}
+.hw#tasks:lang(fa) .hw-cards strong{line-height:1.7}
 .hw p{margin:0 0 12px;max-width:40em}
 .hw h2{font-size:clamp(23px,5.6vw,30px);line-height:1.2;font-weight:750;margin:0 0 10px;text-wrap:balance}
 .hw h3{font-size:19px;line-height:1.3;font-weight:700;margin:26px 0 10px}

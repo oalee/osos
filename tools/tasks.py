@@ -17,9 +17,9 @@ SUGGESTIONS = {
     'Hosting': 'Check exported history for accidental disclosure|سابقهٔ خروجی را برای افشای ناخواسته بررسی کنید|M|Git, Python',
     'Accounts': 'Test that guests cannot see private previews|بررسی کنید که مهمان پیش‌نمایش خصوصی را نمی‌بیند|M|HTTP, Python',
     'Editor': 'Check credit after a crash during a shared edit|ثبت سهم افراد را پس از توقف ویرایشگر بیازمایید|M|Git, Python',
-    'Records': 'Compare public records with approved fields|سابقهٔ عمومی را با فیلدهای تأییدشده بسنجید|M|JSON, Python',
+    'Records': 'Compare public records with approved fields|اطلاعات عمومی را با فهرست مجاز مقایسه کنید|M|JSON, Python',
     'Build': 'Check that a PDF matches its release|نسخهٔ پی‌دی‌اف را با نسخهٔ منتشرشده بسنجید|M|PDF, Git',
-    'Search': 'Try the same search with both forms of Persian yeh|جست‌وجو را با ی فارسی و ي عربی بیازمایید|S|JavaScript, Unicode',
+    'Search': 'Try the same search with both forms of Persian yeh|جست‌وجو را با «ی» فارسی و شکل عربی آن بیازمایید|S|JavaScript, Unicode',
     'Platform': 'Test a patch without access to private files|وصله را بدون دسترسی به پرونده‌های خصوصی بیازمایید|M|Linux, Git',
     'Inventory': 'Simulate restoring a backup with a missing thread|بازیابی نسخه‌ای با یک گفت‌وگوی گمشده را شبیه‌سازی کنید|M|Python, SQLite',
     'Audit': 'Test that preview writes stay in temporary storage|محدود بودن تغییرات پیش‌نمایش به فضای موقت را بیازمایید|S|Python, Linux',
@@ -33,6 +33,13 @@ SUGGESTIONS = {
     'Level-tab': 'Test how readers find lessons without level tabs|یافتن درس‌ها بدون زبانه‌های سطح را بیازمایید|S|HTML, UX',
     'Explanations': 'Check narration against captions in one explainer|گفتار یک ویدیو را با زیرنویس آن بسنجید|S|WebVTT',
     'The sidebar': 'Test whether readers can find a project from navigation|یافتن پروژه از منو را بیازمایید|S|HTML, UX',
+}
+FA_SKILLS = {
+    'Python': 'پایتون', 'Git': 'گیت', 'HTTP': 'اچ‌تی‌تی‌پی', 'JSON': 'جی‌سون',
+    'PDF': 'پی‌دی‌اف', 'JavaScript': 'جاوااسکریپت', 'Unicode': 'یونیکد',
+    'Linux': 'لینوکس', 'SQLite': 'اس‌کیوالایت', 'DNS': 'سامانهٔ نام دامنه',
+    'Markdown': 'مارک‌داون', 'HTML': 'اچ‌تی‌ام‌ال', 'UX': 'تجربهٔ کاربری',
+    'WebVTT': 'زیرنویس وب‌وی‌تی‌تی',
 }
 UNSAFE = re.compile(r'[/\\@<>:`]|\b[A-Z][A-Z0-9]*(?:-[A-Z]+)*-\d+\b|\b(?:localhost|WLF)\b', re.I)
 
@@ -101,30 +108,36 @@ def build(dist, root=ROOT):
     ]
     for lang in ('en', 'fa'):
         fa = lang == 'fa'
-        title = 'کارهایی که می‌توانید انجام دهید' if fa else 'Tasks to pick up'
+        title = 'فرصت‌های مشارکت' if fa else 'Tasks to pick up'
         intro = ('برای توسعهٔ سامانه از دادهٔ ساختگی و محیط محلی استفاده کنید. هنوز راه عمومی برای ارسال کد نداریم. اندازهٔ تقریبی کار از کوچک تا بزرگ است. سند فنی به انگلیسی است.'
                  if fa else 'Use local fixtures to contribute code. Public submissions are still closed. Each link gives context for a first check. Sizes estimate that check, not the whole project.')
         sizes = ('کوچک', 'متوسط', 'بزرگ') if fa else ('Small', 'Medium', 'Large')
         back = 'راهنمای مشارکت' if fa else 'How to contribute'
         label = 'پیش‌نویس هوش مصنوعی، بازبینی انسانی نشده' if fa else 'AI draft, not reviewed by a person.'
-        body = [f'<a href="/{lang}/contribute/">{back}</a><h1>{title}</h1><p>{intro}</p>']
+        body = [f'<nav class="hw-nav"><a href="/{lang}/contribute/">{back}</a></nav>'
+                f'<h1 class="ol-h1">{title}</h1><p class="ol-lead">{intro}</p>']
         for english, persian, tasks in groups:
             if not tasks:
                 continue
-            body.append(f'<h2>{persian if fa else english}</h2><ul>')
+            body.append(f'<section class="hw-sec"><h2>{persian if fa else english}</h2><ul class="hw-cards">')
             for en, translated, size, skills, link in tasks:
                 url = link if link.startswith('/') else f'/{lang}/{link}'
-                body.append(f'<li><a href="{escape(url)}"><bdi>{escape(translated if fa else en)}</bdi></a>'
-                            f' · {sizes["SML".index(size)]} · <bdi>{escape(skills)}</bdi></li>')
-            body.append('</ul>')
+                if fa:
+                    skills = '، '.join(FA_SKILLS.get(k, k) for k in map(str.strip, skills.split(',')))
+                body.append(f'<li><a href="{escape(url)}"><strong><bdi>{escape(translated if fa else en)}</bdi></strong>'
+                            f' <span>{sizes["SML".index(size)]} · <bdi>{escape(skills)}</bdi></span></a></li>')
+            body.append('</ul></section>')
         out = dist / lang / 'contribute/tasks'
         out.mkdir(parents=True, exist_ok=True)
         (out / 'index.html').write_text(f"""<!doctype html>
 <html lang="{lang}" dir="{'rtl' if fa else 'ltr'}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} · OSOS</title>
 <link rel="stylesheet" href="/assets/vazirmatn.css">
-<style>body{{font:1.1rem/1.7 Vazirmatn,system-ui,sans-serif}}main{{max-width:45rem;margin:auto;padding:2rem 1rem}}li{{margin-block:1rem}}h1,h2{{line-height:1.3}}</style>
-</head><body><main>{''.join(body)}<p>{label}</p></main></body></html>""")
+<link rel="stylesheet" href="/en/_app/shell.css">
+<link rel="stylesheet" href="/en/_app/how.css">
+</head><body>
+<link rel="stylesheet" href="/assets/osos-topbar.css"><script src="/assets/osos-topbar.js" defer></script>
+<main class="hw" id="tasks">{''.join(body)}<p class="ol-ai hw-ai">{label}</p></main></body></html>""")
 
 
 if __name__ == '__main__':
