@@ -237,7 +237,7 @@ function openCount() { return Object.values(S.threads).filter((t) => t.status ==
 function messageEls(t, skipFirstLabel) {
   const list = el('div', { class: 'msgs' });
   t.messages.forEach((m, i) => list.append(el('div', { class: 'msg' },
-    el('div', { class: 'who' }, avatar(m.who, m.uid), el('b', {}, m.who), roleTag(m.role), el('span', { class: 'when' }, fmtShort(m.t)),
+    el('div', { class: 'who' }, avatar(m.who, m.uid), m.test_account ? el('strong', {}, 'TEST') : null, el('b', {}, m.who), roleTag(m.role), el('span', { class: 'when' }, fmtShort(m.t)),
       i > 0 && S.me && m.uid === S.me.handle ? el('button', { class: 'x', title: 'Delete your reply', onclick: (e) => { e.stopPropagation(); act({ action: 'delete_message', tid: t.id, index: i }); } }, '×') : null),
     el('div', { class: 'text', dir: 'auto' }, m.text))));
   return list;
@@ -1649,14 +1649,15 @@ function openMore() {
   if (S.me.join_requests) rows.push(row('Join requests', joinInbox));
   if (S.me.reader_reports) rows.push(row('Reader reports', readerInbox));
   if (!$('#btn-guest').hidden) rows.push(row('Invite a guest', () => $('#btn-guest').click(), { sub: 'A link for one more person' }));
-  if (!S.me.local) rows.push(row('Sign out', async () => {
+  if (!S.me.local) rows.push(row('Sign out', signOut));
+  async function signOut() {
     try {
       if (S.live) { if (!await liveFlush()) throw new Error("Still offline. Save before signing out."); }
       else if (!await autosave()) return;
       await api('api/logout', {});
       location.replace(location.pathname);
     } catch (e) { toast(e.message, 'err'); }
-  }));
+  }
   rows.push(row(dark ? 'Light colours' : 'Dark colours', () => $('#btn-theme').click()));
   showModal(el('div', { class: 'modal more', role: 'dialog', 'aria-label': 'More' }, ...rows, el('button', { class: 'more-row close', onclick: closeModal }, 'Close')));
 }
@@ -1696,7 +1697,7 @@ function paintDiscussion() {
   box.replaceChildren();
   if (!th_ || !th_.messages.length) box.append(el('div', { class: 'none' }, sec ? 'Nobody has written about this part yet.' : 'Nobody has written about this document yet.'));
   (th_ ? th_.messages : []).forEach((m, i) => box.append(el('div', { class: 'msg dmsg' + (m.flagged ? ' flagged' : '') },
-    el('div', { class: 'who' }, avatar(m.who, m.uid), el('b', {}, m.who), roleTag(m.role), el('span', { class: 'when' }, fmtShort(m.t))),
+    el('div', { class: 'who' }, avatar(m.who, m.uid), m.test_account ? el('strong', {}, 'TEST') : null, el('b', {}, m.who), roleTag(m.role), el('span', { class: 'when' }, fmtShort(m.t))),
     el('div', { class: 'text', dir: 'auto' }, m.text),
     m.question ? el('div', { class: 'notice' }, 'This became a question in the margin.')
       : S.reviewer ? '' : el('button', { class: 'btn small to-question', onclick: async () => { const r = await act({ action: 'to_question', tid: th_.id, index: i }); if (r) { toast('Now a question in the margin.', 'ok'); paintDiscussion(); } } }, 'Turn into a question'))));
@@ -1920,8 +1921,8 @@ async function start() {
   if (S.me.join_requests) $('#btn-guest').before(el('button', { class: 'btn', onclick: joinInbox }, 'Join requests'));
   if (S.me.reader_reports) $('#btn-guest').before(el('button', { id: 'btn-reports', class: 'btn', onclick: readerInbox }, 'Reader reports'));
   $('#btn-guest').hidden = S.reviewer || !!S.me.guest;
+  if (!S.me.local) $('#btn-more').style.display = 'inline-block';
   $('#btn-more').replaceChildren('More', el('span', { class: 'badge', hidden: true }));
-  // (the More button is shown by the style sheet on a phone only)
   document.querySelectorAll('#view-switch button').forEach((b) => b.classList.toggle('on', b.dataset.view === S.view));
   await loadFiles();
   if (S.reviewer && S.files.length <= 1) document.body.classList.add('nofiles');

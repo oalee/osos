@@ -1316,8 +1316,8 @@ class Store:
         present = review.mark_ids(text) if text is not None else {}
         out = []
         label = fid.partition("/")[0]
-        authors = self.author_uids()
         users = auth.load()["users"] if th else {}
+        authors = {uid for uid, u in users.items() if auth.is_real_author(u)}
         for t in th.values():
             t = dict(t)
             if t.get("status") == "withdrawn":   # J4: only the stub is shown to anyone; the words are gone
@@ -1327,7 +1327,7 @@ class Store:
             t["author_role"] = "author" if t.get("uid") in authors else None
             if t.get("closed_by"):
                 t["closed_by"] = self.alias(label, t["closed_by"])
-            t["messages"] = [dict(m, who=self.alias(label, m.get("who")), role="author" if m.get("uid") in authors else None, uid=self.handle(m.get("uid"))) for m in t.get("messages") or []]
+            t["messages"] = [dict(m, test_account=auth.test_account(users.get(m.get("uid"))), who=self.alias(label, m.get("who")), role="author" if m.get("uid") in authors else None, uid=self.handle(m.get("uid"))) for m in t.get("messages") or []]
             t["uid"] = self.handle(t.get("uid"))
             if t["kind"] == "change":   # the way to the copy stays on the server
                 for k in ("copy", "branch", "base", "head"): t.pop(k, None)

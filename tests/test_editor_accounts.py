@@ -62,6 +62,13 @@ class Accounts(unittest.TestCase):
             response.begin()
             return response.status, json.loads(response.read())
 
+    def test_logout(self):
+        session = auth.redeem(self.link)[1]
+        assert auth.user_for_cookie(session)
+        self.assertEqual(self.request("/api/logout", session, body={})[0], 200)
+        self.assertIsNone(auth.user_for_cookie(session))
+        self.assertEqual(self.request("/api/logout", session, body={})[0], 401)
+
     def test_import(self):
         self.assertEqual(self.db.stat().st_mode & 0o777, 0o600)
         with self.assertRaises(FileExistsError):

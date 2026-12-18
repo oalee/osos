@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Local operator commands for fictional open-science reviewers."""
 import argparse
+from contextlib import closing
 import json
 import os
+import re
 from pathlib import Path
 import secrets
 import sqlite3
@@ -71,8 +73,8 @@ def cleanup(cfg, apply=False):
     base = rd / "threads"
     directory = base / FID
     pending = []
-    for path in directory.glob("*.yml"):
-        t = yaml.safe_load(path.read_text())["extra"]["thread"]
+    threads = review.Threads(rd, initialize=False)
+    for t in threads.load(FID).values():
         if t.get("uid") in ids and t["status"] == "open":
             print(t["kind"], t["id"])
             pending.append(t["id"])
@@ -93,8 +95,17 @@ def cleanup(cfg, apply=False):
         for key in pending:
             proposals.refresh(records, key)
         new = proposals.unmark(old, [k for k in pending if records[k]["kind"] == "suggestion"])
-        for key in pending:
-            new = new.replace("{>>" + key + "<<}", "")
+
+        def remove_comments(match):
+            ids = review.ID_MARK.findall(match[0])
+            if not any(key in pending for key in ids):
+                return match[0]
+            if match[5] is not None:
+                keep = "".join("{>>" + key + "<<}" for key in ids if key not in pending)
+                return "{==" + match[5] + "==}" + keep if keep else match[5]
+            return "" if match[7] in pending else match[0]
+
+        new = review.RE.sub(remove_comments, new)
         if marks.clean(old) != marks.clean(new):
             raise RuntimeError("Review manually. Cleanup would change the paper.")
         if new != old:
@@ -109,7 +120,8 @@ def cleanup(cfg, apply=False):
                 comments.save(base, path, row, "Test cleanup")
     db = rd / "reader-reports/reports.sqlite"
     if db.exists():
-        with sqlite3.connect(db.resolve().as_uri() + ("?mode=rw" if apply else "?mode=ro"), uri=True) as conn:
+        uri = db.resolve().as_uri() + ("?mode=rw" if apply else "?mode=ro")
+        with closing(sqlite3.connect(uri, uri=True)) as conn, conn:
             for i, body in conn.execute("SELECT rowid,body FROM reports WHERE state='waiting'").fetchall():
                 if json.loads(body).get("test_account"):
                     print("report", i)
@@ -118,6 +130,12 @@ def cleanup(cfg, apply=False):
     for label, copy in proposals.load(rd).items():
         if copy.get("root") == LABEL and copy["uid"] in ids:
             print("copy", label)
+            copies = Path(cfg["proposals"].get("dir") or rd.parent / "osos-copies").resolve()
+            if (not re.fullmatch(r"[a-f0-9]{6}", copy["id"]) or "/" in label
+                    or Path(copy["dir"]).resolve() != copies / copy["id"]
+                    or Path(copy["root_path"]).resolve() != copies / "_mirror" / SLUG
+                    or not copy["branch"].startswith("copy/")):
+                raise SystemExit("Unexpected copy location. Inspect the registry.")
             if apply and not proposals.discard(rd, label):
                 raise SystemExit("Could not discard copy")
 
