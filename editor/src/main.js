@@ -1914,9 +1914,13 @@ async function fromReading(params) {
     return;
   }
   commands.setTextSelection(view.posAtDOM(block, 0));
-  block.classList.add('reading-target');
-  requestAnimationFrame(() => block.scrollIntoView({ block: 'center' }));
-  setTimeout(() => block.classList.remove('reading-target'), 6000);
+  // The live text may be re-drawn right after opening (the shared document arrives), which drops a class set once: keep it on for 6 seconds.
+  const pm = () => document.querySelector('#rich .ProseMirror');
+  const mark = () => { const root = pm(); const b = root && matchParagraph(root.children, anchor, params.get('quote') || ''); if (b && !b.classList.contains('reading-target')) b.classList.add('reading-target'); return b; };
+  const live = mark() || block;
+  requestAnimationFrame(() => live.scrollIntoView({ block: 'center' }));
+  const keep = setInterval(mark, 200);
+  setTimeout(() => { clearInterval(keep); document.querySelectorAll('#rich .reading-target').forEach((b) => b.classList.remove('reading-target')); }, 6000);
 }
 
 async function start() {

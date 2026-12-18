@@ -198,6 +198,10 @@ def compare(old_text, new_text):
     """Send only reader-visible block kinds and text to the shared renderer."""
     blocks = [[[kind, text] for kind, _, text in elements(papers.strip_marks(doc))]
               for doc in (old_text, new_text)]
+    return compare_blocks(blocks)
+
+
+def compare_blocks(blocks):
     node = os.environ.get('NODE') or shutil.which('node')
     if node:
         cmd = [node, 'tools/prose_diff.mjs']

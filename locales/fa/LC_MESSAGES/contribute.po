@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-18 18:52+0000\n"
+"POT-Creation-Date: 2026-12-18 21:01+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -292,6 +292,7 @@ msgstr ""
 "بگذارید و تغییر دهید."
 
 # AI draft: Codex, not reviewed by a person
+#. type: Bullet: '- '
 #: contribute.md
 msgid "**Code** is available under the MIT licence."
 msgstr "**کد** با پروانهٔ MIT منتشر می‌شود."
@@ -320,9 +321,11 @@ msgstr ""
 "گزینه‌های دیگر در دست بررسی است."
 
 # AI draft: Codex, not reviewed by a person
+#. type: Bullet: '- '
 #: contribute.md
 msgid "**Reading papers requires no GitHub account or Git knowledge.**"
-msgstr "**برای خواندن مقاله‌ها به حساب گیت‌هاب یا آشنایی با گیت نیاز ندارید.**"
+msgstr ""
+"**برای خواندن مقاله‌ها به حساب گیت‌هاب یا آشنایی با گیت نیاز ندارید.**"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '

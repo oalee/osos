@@ -5,10 +5,13 @@ import { diffArrays } from 'diff';
 const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const tokens = s => s.match(/[\p{L}\p{M}\p{N}\u200c\u200d]+|\s+|./gu) || [];
 
-function words(before, after) {
+function words(before, after, structured = false) {
   // Tokenize here so Persian words and their joining characters stay together.
   const parts = diffArrays(tokens(before), tokens(after), { maxEditLength: 1500 }) ||
     [{ removed: true, value: [before] }, { added: true, value: [after] }];
+  if (structured) return parts.map(part => [
+    part.added ? 'ins' : part.removed ? 'del' : '', part.value.join('')
+  ]);
   return parts.map(part => {
     const text = escape(part.value.join('')).replaceAll('\n', '¶<br>');
     if (!part.added && !part.removed) return text;
@@ -44,7 +47,7 @@ function similarity(a, b) {
   return 2 * overlap / (a.length + b.length || 1);
 }
 
-function align(old, next, paired) {
+function align(old, next, paired, withRanges) {
   const left = old.map((_, i) => span(old, i, 1));
   const right = next.map((_, i) => span(next, i, 1));
   const used = new Set(), taken = new Set(), matches = [];
@@ -101,6 +104,19 @@ function align(old, next, paired) {
   candidates.sort((x, y) => y.score - x.score || distance(x) - distance(y));
   for (const { a, b } of candidates) if (free(a, used) && free(b, taken)) pair(a, b);
 
+  // A full rewrite has no shared words. For history only, keep its
+  // lineage when the unchanged neighbours pin down one source position.
+  if (withRanges && left.length === right.length) {
+    const fixed = new Set(matches.filter(m => m.a.start === m.b.start &&
+      m.a.size === 1 && m.b.size === 1 && m.a.text === m.b.text).map(m => m.a.start));
+    for (let i = 0; i < left.length; i++) {
+      if (!used.has(i) && !taken.has(i) && left[i].type === right[i].type &&
+          (i === 0 || fixed.has(i - 1)) && (i === left.length - 1 || fixed.has(i + 1))) {
+        pair(left[i], right[i]);
+      }
+    }
+  }
+
   // The longest in-order subsequence stays put even when insertions shift it.
   matches.sort((x, y) => x.b.start - y.b.start);
   const tails = [];
@@ -134,13 +150,17 @@ function align(old, next, paired) {
   return rows;
 }
 
-export function proseRows(before, after) {
+export function proseRows(before, after, withRanges = false) {
   const old = blocks(before), next = blocks(after);
   // One supplied pair can be a complete rewrite.
   const paired = old.length === 1 && next.length === 1;
-  return align(old, next, paired).map(({ a, b, stable }) => {
+  return align(old, next, paired, withRanges).map(({ a, b, stable }) => {
     const kind = !a ? 'added' : !b ? 'removed' : a.size > 1 ? 'merged' :
       b.size > 1 ? 'split' : !stable ? 'moved' : a.text === b.text ? 'same' : 'changed';
+    if (withRanges) return [
+      kind, a && [a.start, a.size], b && [b.start, b.size],
+      kind === 'same' ? [] : words(a?.text || '', b?.text || '', true)
+    ];
     const section = b ? next[b.start].section : old[a.start].section;
     const movement = a && b && !stable ? ` from block ${a.start + 1} to ${b.start + 1}` : '';
     const label = kind === 'same' ? 'Unchanged' : kind[0].toUpperCase() + kind.slice(1) +
