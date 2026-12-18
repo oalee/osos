@@ -1,75 +1,152 @@
-// The same discussion opens from a reviewer's copy and from the saved paper.
-export function commentPaper(state) {
-  const id = state.copy?.label && state.id?.startsWith(state.copy.label + '/')
+// A copy's discussion always belongs to the saved paper, never to the copy.
+export function sharedPaper(state) {
+  return state.copy?.label && state.id?.startsWith(state.copy.label + '/')
     ? state.me.proposals?.of + state.id.slice(state.copy.label.length) : state.id;
+}
+
+export function commentPaper(state) {
+  const id = sharedPaper(state);
   return state.me.comment_papers?.includes(id) ? id : null;
 }
 
-export function openComments(id, author, api, el) {
-  const panel = el('dialog', { 'aria-label': 'Paragraph comments' });
-  panel.style.cssText = 'margin:0 0 0 auto;width:min(100%,28rem);height:100dvh;max-height:100dvh;max-width:100%;box-sizing:border-box;border:0;padding:1.2rem;overflow-wrap:anywhere';
+const clean = s => s.replace(/\s+/g, ' ').trim();
+
+export function selection(view, editor, source) {
+  if (view === 'rich') {
+    const { $from, $to, from, to } = editor.state.selection;
+    if (!$from.sameParent($to) || !$from.parent.isTextblock) return null;
+    return { paragraph: clean($from.parent.textContent), quote: clean(editor.state.doc.textBetween(from, to, ' ')) };
+  }
+  const { from, to } = source.selection(), text = source.get();
+  const start = text.lastIndexOf('\n\n', from);
+  const end = text.indexOf('\n\n', from);
+  if (end >= 0 && end < to) return null;
+  return { paragraph: clean(text.slice(start < 0 ? 0 : start + 2, end < 0 ? undefined : end)),
+    quote: clean(text.slice(from, to)) };
+}
+
+export function target(rows, cursor) {
+  if (!cursor?.paragraph) return null;
+  const matches = rows.filter(p => [p.text, p.plain].includes(cursor.paragraph));
+  if (matches.length === 1) return matches[0];
+  if (!cursor.quote) return null;
+  const quoted = rows.filter(p => (p.plain || p.text).includes(cursor.quote));
+  return quoted.length === 1 ? quoted[0] : null;
+}
+
+export function filtered(threads, kind, filter) {
+  return threads.filter(t => t.kind === kind && (filter === 'mine' ? t.mine :
+    filter === 'lost' ? !t.anchor : filter === 'resolved' ? t.state !== 'open' : t.state === 'open'));
+}
+
+export function openComments(id, author, api, el, options) {
+  const { words: w, cursor, list, paper, dirty, go, language } = options;
+  const heading = list ? w.lists : w.discussion;
+  const panel = el('dialog', { class: 'paper-panel', 'aria-label': heading,
+    lang: language, dir: language === 'fa' ? 'rtl' : 'ltr' });
   const button = (label, onclick) => el('button', { class: 'btn', onclick }, label);
-  const close = button('Close', () => panel.close());
-  const notice = el('p', { role: 'alert' });
-  const body = el('div');
-  panel.append(close, el('h2', {}, 'Paragraph comments'), notice, body);
+  const field = label => el('textarea', { 'aria-label': label, placeholder: label, rows: 3, dir: 'auto', maxlength: 2000 });
+  const notice = el('p', { role: 'alert' }), body = el('div');
+  panel.append(button(w.close, () => panel.close()), el('h2', {}, heading), notice, body);
   panel.onclose = () => panel.remove();
   document.body.append(panel);
   panel.showModal();
+  const unsaved = dirty();
+  let tab = 'error', filter = 'filterOpen', current, quote = cursor?.quote || '';
 
-  async function load(data) {
-    if (body.inert) return;
+  async function load(data, inline = false) {
+    if (body.inert || (data && (unsaved || dirty()) && !confirm(w.confirm))) return;
     body.inert = true;
-    notice.textContent = 'Loading…';
+    notice.textContent = w.loading;
     try {
-      const result = await api('api/comments' + (data ? '' : '?id=' + encodeURIComponent(id)), data && { id, ...data });
+      if (data) {
+        if (inline) await api('api/thread', { id, action: data.action, tid: data.thread, text: data.text });
+        else await api('api/comments', { id, ...data });
+        quote = '';
+      }
+      const result = list ? await api('api/paper-work?list=1&paper=' + encodeURIComponent(paper))
+        : await api('api/comments?discussion=1&id=' + encodeURIComponent(id));
+      if (list && options.paragraphs) {
+        const saved = await api('api/comments?id=' + encodeURIComponent(id));
+        result.threads.push(...saved.threads);
+      }
       notice.textContent = '';
       render(result);
-    } catch (e) {
-      notice.textContent = e.message;
-      notice.append(' ', button('Reload saved discussion', () => load()));
+    } catch {
+      notice.textContent = w.failed;
+      notice.append(' ', button(w.retry, () => load()));
     } finally { body.inert = false; }
   }
 
-  function field(label) {
-    const input = el('textarea', { 'aria-label': label, placeholder: label, rows: 3, dir: 'auto', maxlength: 4000 });
-    input.style.width = '100%';
-    return input;
-  }
-
-  function render({ paragraphs, threads }) {
-    body.replaceChildren(el('p', {}, 'Shared with invited readers of the saved paper. Refresh by reopening this panel.'));
-    const select = el('select', { 'aria-label': 'Paragraph' });
-    select.style.maxWidth = '100%';
-    paragraphs.forEach((p, i) => select.append(el('option', { value: p.id }, (i + 1) + '. ' + p.text.slice(0, 68))));
-    const quote = field('Quote from the paragraph');
-    const kind = el('select', { 'aria-label': 'Comment type' },
-      ...['question', 'error', 'claim', 'idea'].map(k => el('option', {}, k)));
-    const message = field('Start a thread');
-    select.onchange = () => { quote.value = paragraphs[select.selectedIndex].text; };
-    if (paragraphs.length) {
-      select.onchange();
-      body.append(select, el('p', {}, 'Keep the whole paragraph or shorten the quote.'), quote, kind, message,
-        button('Comment', () => load({ action: 'create', paragraph: select.value, quote: quote.value.trim(), kind: kind.value, text: message.value })));
+  function render(result) {
+    let { paragraphs, threads } = result;
+    body.replaceChildren();
+    if (list) {
+      function group(keys, active, select) {
+        const group = el('div', { class: 'paper-filters' });
+        for (const k of keys) {
+          const b = button(w[k], () => { select(k); render(result); });
+          b.setAttribute('aria-pressed', String(k === active));
+          group.append(b);
+        }
+        body.append(group);
+      }
+      group(['error', 'question', 'claim', 'idea', 'change'], tab, k => { tab = k; });
+      group(['filterOpen', 'resolved', 'mine', 'lost'], filter, k => { filter = k; });
+      threads = filtered(threads, tab, filter);
+      if (!threads.length) body.append(el('p', {}, w.none));
+    } else {
+      body.append(el('p', {}, w.shared));
+      if (!current && options.selected) {
+        const match = threads.find(t => t.id === options.selected);
+        current = match?.anchor && paragraphs.find(p => p.anchor === match.anchor)?.id;
+      }
+      const row = current ? paragraphs.find(p => p.id === current) : target(paragraphs, cursor);
+      const select = el('select', { 'aria-label': w.paragraph, dir: 'ltr' },
+        el('option', { value: '' }, w.choose),
+        ...paragraphs.map((p, i) => el('option', { value: p.id }, (i + 1) + '. ' + p.text.slice(0, 68))));
+      select.value = row?.id || '';
+      select.onchange = () => { current = select.value; quote = ''; render(result); };
+      body.append(select);
+      if (row) {
+        current = row.id;
+        const kind = el('select', { 'aria-label': w.type },
+          ...['comment', 'question', 'error', 'claim', 'idea'].map(k => el('option', { value: k }, w[k])));
+        const message = field(w.start);
+        body.append(el('blockquote', { lang: 'en', dir: 'ltr' }, quote || row.text), kind, message,
+          button(w.post, () => load({ action: 'create', paragraph: row.id, quote: quote || row.text,
+            kind: kind.value, text: message.value })));
+        threads = threads.filter(t => t.anchor === row.anchor);
+      } else {
+        notice.textContent = w.choose;
+        threads = threads.filter(t => !t.anchor);
+      }
     }
     for (const t of threads) {
       const i = paragraphs.findIndex(p => p.anchor === t.anchor);
-      const place = i < 0 ? 'Lost anchor' : 'Paragraph ' + (i + 1) + (t.match === 'fuzzy' ? ' · approximate match' : '');
-      const card = el('article', {}, el('hr'), el('h3', {}, place + ' · ' + t.state),
-        el('blockquote', { dir: 'auto' }, t.quote), el('strong', {}, t.kind));
-      if (i >= 0) card.append(el('details', {}, el('summary', {}, 'Current paragraph'), el('p', { dir: 'auto' }, paragraphs[i].text)));
-      for (const post of [t, ...t.replies]) {
+      const place = i < 0 ? w.lost : w.paragraph + ' ' + (i + 1) + (t.match === 'fuzzy' ? ' · ' + w.approx : '');
+      const open = t.state === 'open';
+      const state = open ? w.filterOpen : t.state === 'accepted' ? w.accepted : t.state === 'rejected' ? w.declined : w.resolved;
+      const card = el('details', { open: options.selected === t.id },
+        el('summary', {}, el('strong', { dir: 'auto' }, (open ? '○ ' : '● ') + t.text),
+          el('small', {}, w[t.kind] + ' · ' + state + ' · ', el('bdi', {}, t.author),
+            ' · ', el('bdi', {}, t.time.slice(0, 10)), ' · ', w.reply + ' ' + t.replies.length)));
+      if (i < 0) card.append(el('p', {}, place));
+      else card.append(button(place, () => { panel.close(); go(paragraphs[i]); }));
+      card.append(el('blockquote', { dir: 'auto' }, t.quote));
+      for (const post of t.replies) {
         card.append(el('p', {}, el('bdi', {}, post.author), ' · ', post.time), el('p', { dir: 'auto' }, post.text));
       }
-      const open = t.state === 'open';
       if (open) {
-        const reply = field('Your reply');
-        card.append(reply, button('Reply', () => load({ action: 'reply', thread: t.id, text: reply.value })));
+        const reply = field(w.reply);
+        card.append(reply, button(w.reply, () => load({ action: 'reply', thread: t.id, text: reply.value }, t.inline)));
       }
-      if (author) card.append(button(open ? 'Resolve' : 'Reopen',
+      if (author && !t.inline) card.append(button(open ? w.resolve : w.reopen,
         () => load({ action: open ? 'resolve' : 'reopen', thread: t.id })));
-      body.append(card);
+      body.append(el('article', {}, card));
+      if (options.selected === t.id) card.scrollIntoView({ block: "start" });
     }
   }
   load();
+  return panel;
 }
