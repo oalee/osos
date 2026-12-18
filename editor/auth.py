@@ -93,10 +93,10 @@ def revoke_agent(aid):
         return bool(db.execute("UPDATE agents SET revoked=1 WHERE id=?", (aid,)).rowcount)
 
 
-def create_guest(role="reviewer", roots=None, start=None, real=None, token=None, bundle=False, expires=None, sandbox=False, question=None):
+def create_guest(role="reviewer", roots=None, start=None, real=None, token=None, bundle=False, expires=None, sandbox=False, question=None, note=None):
     """A guest: no real name needed. Her pseudonym is made per project by pseudonym.py when she first appears there.
     expires (epoch seconds): the guest and her sessions stop working then (sandbox guests, see sandbox.py)."""
-    return create(real or "Guest", role, roots=roots or [], start=start, guest=True, token=token, bundle=bundle, expires=expires, sandbox=sandbox, question=question)
+    return create(real or "Guest", role, roots=roots or [], start=start, guest=True, token=token, bundle=bundle, expires=expires, sandbox=sandbox, question=question, note=note)
 
 
 def is_real_author(u):
@@ -121,7 +121,7 @@ def pseudonym_peek(u, project):
     return pseudonym.peek(project, u["id"])
 
 
-def create(name, role, roots=None, start=None, guest=False, token=None, bundle=False, expires=None, sandbox=False, question=None):
+def create(name, role, roots=None, start=None, guest=False, token=None, bundle=False, expires=None, sandbox=False, question=None, note=None):
     """New invite. Returns (user id, token). The token is shown once by the caller and is not recoverable."""
     name = " ".join((name or "").replace("<", "").replace(">", "").split())[:60]
     if not name or role not in ROLES:
@@ -132,6 +132,8 @@ def create(name, role, roots=None, start=None, guest=False, token=None, bundle=F
         d["users"][uid] = {"id": uid, "name": name, "role": role, "guest": guest, "bundle": bundle, "roots": roots or (["*"] if role == "author" else []),
                            "color": COLORS[len(d["users"]) % len(COLORS)], "start": start, "token_hash": h(token), "revoked": False, "expires": expires, "sandbox": sandbox, "question": " ".join(str(question or "").split())[:200] or None,
                            "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "last_seen": None}
+        if guest and note is not None:
+            d["users"][uid]["note"] = note
     return uid, token
 
 
