@@ -27,11 +27,12 @@
   }
   /* Words of the bar on the Farsi pages. AI draft (claude-sonnet-5-5), not reviewed by a native speaker. */
   var FAW = { search: 'جستجوی ایده‌ها و پروژه‌ها', theme: 'تغییر میان روشن و تاریک', themeBtn: 'پوسته', home: 'اوسوس، صفحهٔ اصلی', doors: 'بخش‌های اوسوس', parts: 'همهٔ بخش‌ها', partsLabel: 'همهٔ بخش‌های اوسوس', light: 'روشن', dark: 'تاریک', searchBtn: 'جستجو', source: 'متن در گیت', versions: 'نسخه‌ها', more: 'بیشتر' };
-  /* The foot of every page: the parts of the site grouped under the five doors of the bar (docs/SYSTEM-REDESIGN-2026-12-17.md slice 2).
+  /* The foot of every page: the parts of the site grouped under the six doors of the bar (docs/SYSTEM-REDESIGN-2026-12-17.md slice 2).
      [heading, its address, [[label, address, Farsi label], ...]] */
   var GROUPS = [
     ['Learn', '/en/learn/', 'یادگیری', [['Basics', '/en/what-is-science/', 'مبانی'], ['Wiki', '/en/wiki/', 'ویکی'], ['Videos', '/en/video/', 'ویدیوها'], ['Knowledge', '/explore/#/knowledge', 'دانش'], ['People of science', '/en/people/', 'دانشمندان']]],
     ['Research', '/en/projects/', 'پژوهش', [['Projects', '/en/projects/', 'پروژه‌ها'], ['Cases and videos', '/en/case/', 'پرونده‌ها و ویدیوها']]],
+    ['Papers', '/en/papers/', 'مقاله‌ها', [['All papers', '/en/papers/', 'همهٔ مقاله‌ها']]],
     ['Ideas', '/explore/#/ideas', 'ایده‌ها', [['All ideas', '/explore/#/ideas', 'همهٔ ایده‌ها']]],
     ['Problems', '/en/problems/', 'مسئله‌ها', [['Problems and questions', '/en/problems/', 'مسئله‌ها و پرسش‌ها']]],
     ['About', '/en/about/', 'درباره', [['Vision', '/en/vision/', 'چشم‌انداز'], ['How OSOS works', '/en/how-it-works/', 'اوسوس چگونه کار می‌کند'], ['Roadmap', '/en/roadmap/', 'نقشهٔ راه'], ['Decisions', '/en/decisions/', 'تصمیم‌ها'], ['Costs', '/en/finances/', 'هزینه‌ها'], ['Who made what', '/en/provenance/', 'چه کسی چه ساخته'], ['Versions', '/versions/', 'نسخه‌ها'], ['Take part', '/en/contribute/', 'مشارکت'], ['Write and review', '/edit/', 'نوشتن و بازبینی'], ['Code and history', '/git/osos/osos', 'کد و تاریخچه'], ['Dashboard', '/en/dashboard/', 'داشبورد'], ['For programs', '/llms.txt', 'برای برنامه‌ها']]]
@@ -169,7 +170,7 @@
   /* the foot of every page: the other parts of the site and the Explorer's Status page */
   var foot = el('footer', { 'class': 'ob-foot', 'aria-label': W('parts', 'All parts') });
   foot.appendChild(el('p', { 'class': 'ob-footh', text: W('parts', 'All parts') }));
-  var FAPAGES = /^\/en\/(learn|what-is-science|wiki|people|projects|problems|dashboard|vision|how-it-works|roadmap|decisions|finances|provenance|contribute|about)\//;
+  var FAPAGES = /^\/en\/(learn|what-is-science|wiki|people|projects|papers|problems|dashboard|vision|how-it-works|roadmap|decisions|finances|provenance|contribute|about)\//;
   function fhref(h) { return ROOT === '/fa' && FAPAGES.test(h) ? '/fa/' + h.slice(4) : h; }   /* Farsi pages link to the Farsi mirror where the page has one */
   var fgrid = el('div', { 'class': 'ob-footgrid' });
   GROUPS.forEach(function (g) {

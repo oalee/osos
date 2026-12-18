@@ -410,7 +410,7 @@ person_line:
     site: "sent through this site"
   ai: "Written down by an AI, not checked by a person"
 
-# The one header and bottom bar of every page (docs/SYSTEM-REDESIGN-2026-12-17.md slice 2): five doors, Learn, Research, Ideas, Problems, About. Drawn by
+# The one header and bottom bar of every page (docs/SYSTEM-REDESIGN-2026-12-17.md slice 2): six doors, Learn, Research, Papers, Ideas, Problems, About. Drawn by
 # shell/topbar.js from the list tools/inject_topbar.py puts in each page. `target` is a site path (the Farsi pages swap /en/ for /fa/ where the page has a mirror);
 # `match` lists the address prefixes (path, then #hash) where the door is the current one (the longest match wins). Labels never change with the page.
 # The names are the places' nouns (author's open question 1 answered by default). People of science are met from Learn and from names, not by a door of
@@ -418,7 +418,8 @@ person_line:
 # Farsi words are an AI draft, not checked by a native speaker.
 doors:
   - {id: learn, label: Learn, label_fa: "یادگیری", target: "/en/learn/", match: ["/en/learn/", "/en/what-is-science/", "/en/what-is-open-science/", "/en/what-is-open-source/", "/en/open-source-open-science/", "/en/video/", "/en/wiki/", "/en/wiki-", "/explore/#/knowledge", "/explore/#/v/knowledge", "/explore/#/r/topic/", "/explore/#/r/research/", "/en/people/", "/explore/#/people"]}
-  - {id: research, label: Research, label_fa: "پژوهش", target: "/en/projects/", match: ["/en/projects/", "/en/case/", "/en/papers/", "/en/questions/"]}
+  - {id: research, label: Research, label_fa: "پژوهش", target: "/en/projects/", match: ["/en/projects/", "/en/case/", "/en/questions/"]}
+  - {id: papers, label: Papers, label_fa: "مقاله‌ها", target: "/en/papers/", match: ["/en/papers/", "/en/wlf-paper/", "/en/osos-paper/"]}
   - {id: ideas, label: Ideas, label_fa: "ایده‌ها", target: "/explore/#/ideas", match: ["/explore/#/ideas", "/explore/#/views"]}
   - {id: problems, label: Problems, label_fa: "مسئله‌ها", target: "/en/problems/", match: ["/en/problems/"]}
   - {id: about, label: About, label_fa: "درباره", target: "/en/about/", match: ["/en/about/", "/en/governance/", "/en/vision/", "/en/how-it-works/", "/en/roadmap/", "/en/decisions/", "/en/finances/", "/en/provenance/", "/en/contribute/", "/en/dashboard/", "/versions/", "/edit/", "/git/", "/explore/#/osos", "/explore/#/status", "/explore/#/me"]}
