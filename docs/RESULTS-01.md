@@ -28,8 +28,22 @@ Run `python3 tests/check_results.py` for isolated tests, `python3 tools/records.
 
 ## Reader reports
 
-`say/reader_reports.json` defaults to off. No route is installed. Keep it off pending a separate release decision. A future server adapter must use a private directory outside Git and all served directories, a stable server secret of at least 32 bytes, a trusted visitor token and the privacy scanner with a loaded word list. Restart after config changes. Never log the body or visitor token.
+INFRA-08 adds an editor adapter for the private RESULTS-01 queue. The sole deployment switch is `reader_reports` in `editor/config.json`. It defaults to false. The earlier standalone configuration is retired. No build reads the queue. Claims and their separate promotion process are unchanged.
 
-The server checks the anchor against the published version before calling `Queue.submit`. Store the C2 selection and context privately. An ambiguous match goes to “Lost its place”. The store allows five submissions per minute per visitor and one open report per paragraph, including across version changes. Links, handles and private words are refused. Only a keyed digest of the visitor token is stored. Return the opaque receipt privately.
+When enabled, the bar on the open science paper uses `/edit/api/reader-reports`. GET returns reviewed errors for the Errors tab. POST needs no session and returns a private receipt. Reports identify a paragraph of the current published English manuscript and its version. The Persian page links to the same manuscript with a Persian form. Sources are plain citations without links. The privacy scanner must be available for intake and acceptance. WLF is excluded.
 
-Only a local human moderator may use `waiting()` and `decide()`. Decline keeps the report private. Approval rechecks the fields and returns input for a private error thread. The adapter must keep the receipt with the thread for recovery and close the report when resolved. Before enabling, add authenticated moderation, thread delivery and retry, a retention policy and a privacy notice. Any later public check follows the separate author review in `tools/raise.py`. No build reads this database.
+The editor stores SQLite under `review_dir/reader-reports` outside Git and served directories. It creates the reviews table alongside the original reports table. The server stores a keyed digest of the proxy-supplied visitor address. Keep the proxy boundary and stable secret private. Never log submissions or receipts. The body limit is 16 KiB, with up to 1,500 characters each for problem and source and 48 for the pen name. Intake stops at five submissions per visitor or 60 globally per minute and at 500 waiting. Duplicate open reports by the same visitor for one paragraph and language are refused.
+
+Only a signed-in author with access to that paper can open Reader reports in the editor (More on phones). The inbox uses `/edit/api/reader-reports/inbox`. Accept requires a new public summary and confirmation. Check the wording and any pen name for identifying details before accepting. Only the summary, paragraph anchor, version and optional pen name appear on the public tab. Decline requires a private reason. Spam stays private. The static activity file remains unchanged. Turning the switch off hides the tab updates and closes all three routes without deleting data.
+
+### Decisions for the author
+
+Keep reporting off pending approval of moderation staffing, the privacy wording below, retention and deletion including backup expiry, and a second reviewer for appeals. The `/appeal` suffix returns 501 while reporting is enabled and collects nothing. No notifications are sent. Before opening, verify the trusted proxy, private storage permissions, scanner and current build on staging. Include the editor bundle and paper assets in the normal release and reload the editor configuration through the approved deployment process.
+
+### Privacy wording (AI draft, not reviewed by a person)
+
+No email or account is needed, and your report stays private for human review. Only a reviewed summary and any public pen name you choose can appear here.
+
+نیازی به ایمیل یا حساب کاربری نیست و گزارش شما برای بررسی انسانی محرمانه می‌ماند. فقط خلاصهٔ بررسی‌شده و نام مستعاری که برای انتشار انتخاب می‌کنید ممکن است اینجا نمایش داده شود.
+
+Run `python3 -B tests/test_reader_reports.py` for offline HTTP and storage checks.

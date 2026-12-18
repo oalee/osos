@@ -1455,6 +1455,39 @@ $('#btn-history').addEventListener('click', openHistory);
 
 
 // ---- phone: the "More" sheet, the one-line tip, the file name that opens Files ---------------------------------------
+async function readerInbox() {
+  const path = 'api/reader-reports/inbox';
+  try {
+    const reports = await api(path);
+    const box = el('div', { class: 'modal', role: 'dialog', 'aria-label': 'Reader reports' },
+      el('button', { class: 'btn', onclick: closeModal }, 'Close'),
+      el('h3', {}, 'Open science paper · Reader reports (' + reports.length + ')'));
+    for (const [receipt, r] of reports) {
+      const field = el('textarea', { maxlength: 1000, rows: 4, dir: 'auto', 'aria-label': 'Summary or reason' });
+      const decide = async action => {
+        const text = action === 'spam' ? '' : field.value.trim();
+        if (action !== 'spam' && !text) return toast('Write a summary or a reason first.', 'err');
+        if (action === 'accept' && !confirm('Publish this summary on Errors' + (r.pen ? ' with the pen name ' + r.pen : '') + '?\n\n' + text)) return;
+        try {
+          await api(path, { receipt, action, text });
+          card.remove();
+          box.querySelector('h3').textContent = 'Reader reports (' + box.querySelectorAll('section').length + ')';
+        } catch (e) { toast(e.message, 'err'); }
+      };
+      const card = el('section', { class: 'reader-card' },
+        el('a', { href: '/en/papers/open-science-civic-tech/#' + r.anchor, target: '_blank', rel: 'noopener' },
+          'Current paragraph (reported on version ' + r.version + ')'),
+        el('p', { dir: 'auto' }, r.problem), r.evidence && el('p', { dir: 'auto' }, r.evidence),
+        el('p', {}, r.pen ? 'Public pen name · ' + r.pen : 'Anonymous'),
+        el('label', {}, 'Write a public summary without personal details, or a private reason for declining.', field),
+        el('div', { class: 'row wrap' }, ...[['accept', 'Accept and publish'], ['decline', 'Decline'], ['spam', 'Spam']]
+          .map(([action, label]) => el('button', { class: 'btn', onclick: () => decide(action) }, label))));
+      box.append(card);
+    }
+    showModal(box);
+  } catch (e) { toast(e.message, 'err'); }
+}
+
 function openMore() {
   const row = (label, fn, { sub, disabled } = {}) => el('button', { class: 'more-row', disabled: disabled || null, onclick: () => { closeModal(); setTimeout(fn, 0); } }, el('span', {}, label), sub ? el('span', { class: 'sub' }, sub) : null);
   const n = S.openCount || 0, dark = document.documentElement.dataset.theme === 'dark';
@@ -1467,6 +1500,7 @@ function openMore() {
   if (!$('#btn-propose').hidden) rows.push(row($('#btn-propose').textContent, () => $('#btn-propose').click(), { sub: isCopy() ? 'Tell the author what you changed' : 'Your own copy of this text' }));
   if (!$('#btn-changes').hidden) rows.push(row($('#btn-changes').textContent, () => $('#btn-changes').click(), { sub: 'What others propose' }));
   if (!$('#btn-ask').hidden) rows.push(row('Ask the data', () => $('#btn-ask').click(), { sub: 'Ask the author to run a table' }));
+  if (S.me.reader_reports) rows.push(row('Reader reports', readerInbox));
   if (!$('#btn-guest').hidden) rows.push(row('Invite a guest', () => $('#btn-guest').click(), { sub: 'A link for one more person' }));
   rows.push(row(dark ? 'Light colours' : 'Dark colours', () => $('#btn-theme').click()));
   showModal(el('div', { class: 'modal more', role: 'dialog', 'aria-label': 'More' }, ...rows, el('button', { class: 'more-row close', onclick: closeModal }, 'Close')));
@@ -1667,6 +1701,7 @@ async function start() {
     $('#revbar').before(el('div', { id: 'sandbox-note', role: 'note' }, 'Practice space: what you write here, comments and Raise included, is deleted within a day and never published.'));
   }
   if (S.reviewer) { $('#btn-version').hidden = true; }
+  if (S.me.reader_reports) $('#btn-guest').before(el('button', { id: 'btn-reports', class: 'btn', onclick: readerInbox }, 'Reader reports'));
   $('#btn-guest').hidden = S.reviewer || !!S.me.guest;
   $('#btn-more').replaceChildren('More', el('span', { class: 'badge', hidden: true }));
   // (the More button is shown by the style sheet on a phone only)

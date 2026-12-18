@@ -248,7 +248,7 @@ span.raw-i code.raw-i { font: .85em ui-monospace, Menlo, Consolas, monospace; ba
 #tip { display: none; }
 @media (max-width: 699px) {
   #top { flex-wrap: nowrap; gap: 8px; padding: 5px 10px; min-height: 46px; }
-  #btn-files, #btn-sheet, #btn-guest, #btn-propose, #btn-changes, #btn-version, #btn-history, #btn-discuss, #btn-publish, #btn-theme, #top .grow, #title-path, .who-am-i { display: none; }
+  #btn-files, #btn-sheet, #btn-reports, #btn-guest, #btn-propose, #btn-changes, #btn-version, #btn-history, #btn-discuss, #btn-publish, #btn-theme, #top .grow, #title-path, .who-am-i { display: none; }
   #title { flex: 1 1 0; min-width: 0; order: 1; cursor: pointer; }
   #title-name { font-size: 14px; line-height: 1.25; overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .reviewer #title { cursor: default; }
@@ -489,3 +489,5 @@ label.about { display: flex; align-items: center; gap: 6px; } label.about select
 .chlabel { font-size: 12px; font-weight: 600; margin: 4px 0; color: var(--muted); } .aitag { font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; white-space: nowrap; }
 .evchip { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; border: 1px solid var(--line); } .card .chclaims { padding-left: 1em; margin: 4px 0; font-size: 13px; } .linknote { margin: 4px 0; } .modal.send .airow { margin: 4px 0 6px; }
 @media (max-width: 699px) { .modal.send, .modal.changes { width: 100vw; max-height: 94vh; border-radius: 12px; padding: 14px 14px; } }
+.reader-card { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: 1rem; overflow-wrap: anywhere; }
+.reader-card textarea { width: 100%; }
