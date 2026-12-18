@@ -131,15 +131,19 @@ class Queue:
             db.execute('INSERT INTO reviews VALUES(?,?,?)',
                        (receipt, text if action == 'accept' else None, text if action == 'decline' else None))
 
-    def public(self):
+    def public(self, include_resolved=False):
         self.check()
         with closing(sqlite3.connect(self.path)) as db:
-            rows = db.execute("""SELECT body, summary FROM reports JOIN reviews ON reports.id=reviews.receipt
-                                 WHERE state='approved' AND summary IS NOT NULL ORDER BY created DESC""")
+            rows = db.execute("""SELECT body, summary, state FROM reports JOIN reviews ON reports.id=reviews.receipt
+                                 WHERE state IN ('approved','closed') AND summary IS NOT NULL ORDER BY created DESC""")
             result = []
-            for raw, summary in rows:
+            for raw, summary, state in rows:
+                if state == 'closed' and not include_resolved:
+                    continue
                 body = json.loads(raw)
                 item = dict(anchor=body['anchor'], version=body['version'], summary=summary)
+                if state == 'closed':
+                    item['state'] = 'resolved'
                 if body.get('pen'):
                     item['pen'] = body['pen']
                 result.append(item)

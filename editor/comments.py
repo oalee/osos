@@ -6,6 +6,7 @@ import json
 import re
 import secrets
 
+import features
 import proposals
 import review
 
@@ -120,12 +121,14 @@ def change(store, user, fid, folder, rows, threads, data, error):
             raise error(409, "The paragraph changed. Refresh and check your quote.")
         quote = data.get("quote", row["text"])
         kind = data.get("kind", "question")
-        if not isinstance(quote, str) or not quote.strip() or quote not in row["text"]:
+        if (not isinstance(quote, str) or not quote.strip() or
+                (quote not in row["text"] and quote not in store.plain(row["text"]))):
             raise error(400, "Quote words from this paragraph.")
-        if kind not in ("question", "error", "claim", "idea"):
+        if kind not in ("comment", "question", "error", "claim", "idea"):
             raise error(400, "Unknown comment type")
         thread = dict(stamp, id=secrets.token_hex(12), paragraph=row["id"], quote=quote,
                       kind=kind, replies=[], state="open")
+        thread["uid"] = user["id"]
         threads.append(thread)
     else:
         thread = next((t for t in threads if t["id"] == data.get("thread")), None)
@@ -158,6 +161,10 @@ def request(store, user, data, write, error):
             break
     else:
         raise error(404, "Unknown paper")
+    if hasattr(store, "scoped_user"):
+        user = store.scoped_user(user, label)
+    if not eligible(store, user, label):
+        raise error(403, "Invitation required")
     _, root, source = store.resolve(fid, user)
     if proposals.forbidden(label, root, source, sp["slug"], *sp["docs"], store.projects.get(label)):
         raise error(403, "Paper unavailable")
@@ -171,21 +178,40 @@ def request(store, user, data, write, error):
         if write:
             change(store, user, fid, folder, rows, threads, data, error)
     for thread in threads:
+        thread["mine"] = thread.get("uid") == user["id"]
+        for post in (thread, *thread["replies"], thread.get("decision", {})):
+            post.pop("uid", None)
         thread["anchor"], thread["match"] = locate(thread, rows)
+        if not thread["anchor"]:
+            plain = [dict(p, text=store.plain(p["text"])) for p in rows]
+            thread["anchor"], thread["match"] = locate(thread, plain)
     if counts:
         return {"counts": Counter(t["anchor"] for t in threads if t["anchor"] and t["state"] == "open")}
+    if data.get("discussion"):
+        import paper_work
+        text = store.document(fid, source)
+        threads.extend(t for t in paper_work.inline(store, user, fid, text, rows) if t["kind"] != "change")
+        for p in rows:
+            p["plain"] = store.plain(p["text"])
     return dict(paragraphs=rows, threads=sorted(threads, key=lambda t: t["time"]))
 
 
 def invited(user):
-    return (not user.get("guest") and not user.get("sandbox") and user.get("id") != "local"
-            and user.get("role") in ("author", "reviewer"))
+    person = features.identity(user)
+    return (bool(person.id) and person.id != "local" and not person.ai and not user.get("revoked")
+            and not user.get("guest") and not user.get("sandbox"))
+
+
+def eligible(store, user, label):
+    role = features.identity(user).role(label)
+    return role in ("author", "maintainer", "reviewer") or (
+        role in ("co_writer", "co-writer") and features.enabled(store.cfg, "co_writers"))
 
 
 def available(store, user):
     if not store.paragraph_comments or not store.proposals or not invited(user):
         return []
     return [label + "/" + sp["doc"] for label, sp in store.proposals["spaces"].items()
-            if sp["kind"] == "paper" and store.can_open(user, label)
+            if sp["kind"] == "paper" and eligible(store, user, label) and store.can_open(user, label)
             and not store.hidden_for(user, label, sp["doc"])
             and not proposals.forbidden(label, sp["main"], sp["slug"], *sp["docs"], store.projects.get(label))]
