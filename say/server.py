@@ -4,6 +4,8 @@
     python3 say/server.py [--port 8140] [--pending /home/al/claude/osos-say/pending.jsonl]
 
 POST /say   one message from a reader: {project, part, kind, text, name?, website?}. No account, no cookies, no tracking.
+POST /say   {kind:"join", pen, track, area, text, contact?, website?} goes only to the separate private owner inbox.
+GET  /say?join  availability and UTC ISO week counts only. Preview stays closed.
 GET  /say   {"ok": true}: the box asks this first; if it gets no answer it shows "Writing to the author opens soon".
 GET  /say?invite=TOKEN   {"ok": true, "invite": {pseudonym, field, question}} for a valid personal invite (docs/PLAN-2026-12-11-CHIP-IN.md);
                          {"ok": true} alone when the token is not valid. Sets the invite's first-opened time (local file only).
@@ -38,7 +40,12 @@ import argparse, collections, fcntl, hashlib, json, os, re, sys, threading, time
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-PENDING = "/home/al/claude/osos-say/pending.jsonl"
+if __package__:
+    from . import join_requests
+else:
+    import join_requests
+
+PENDING = join_requests.DEFAULT_PENDING
 INVITES = None            # private invites file (tools/chipin.py); default: invites.json next to the queue
 REPLY_KINDS = {"wrong", "missing", "agree"}
 OPEN_KINDS = {"comment", "idea", "feature", "topic", "offer", "challenge", "edit", "problem", "solution", "reason", "metoo", "answer", "report", "proposal"}
@@ -405,6 +412,8 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path.split("?")[0].rstrip("/") == "/say":
             q = self.path.partition("?")[2]
+            if q == "join":
+                return self.join()
             m = re.search(r"(?:^|&)invite=([A-Za-z0-9_-]{16,80})(?:&|$)", q)
             inv = find_invite(m.group(1), touch=True) if m and not limited("g" + self.addr(), 60) else None
             if inv:
@@ -419,6 +428,27 @@ class H(BaseHTTPRequestHandler):
             return self.send(200, {"ok": True, "open": open_on(), "kinds": sorted(open_kinds()), "review_days": review_days(), "paused_until": paused_until()})
         self.send(404, {"error": "not found"})
 
+    def join(self, data=None):
+        if SITE != "live" or not join_requests.enabled():
+            return self.send(503, {"enabled": False, "error": "Ask to join is not open yet."})
+        try:
+            if data is None:
+                if limited("join-status:" + self.addr(), 60):
+                    return self.send(429, {"error": "Please try later."})
+                return self.send(200, {"enabled": True, "weeks": join_requests.Inbox(PENDING).public()})
+            if self.headers.get("Transfer-Encoding") or len(self.headers.get_all("Content-Length", [])) != 1:
+                return self.send(400, {"error": "Check request length."})
+            if self.headers.get_content_type() != "application/json":
+                return self.send(415, {"error": "Send JSON."})
+            values, track = join_requests.validate(data)
+            if not values["website"] and not join_requests.Inbox(PENDING).submit(values, track):
+                return self.send(429, {"error": "Please try later."})
+            return self.send(200, {"ok": True})
+        except ValueError:
+            return self.send(400, {"error": "Check the join request fields."})
+        except (OSError, join_requests.sqlite3.Error):
+            return self.send(503, {"error": "Requests unavailable."})
+
     def do_POST(self):
         if self.path.split("?")[0].rstrip("/") != "/say":
             return self.send(404, {"error": "not found"})
@@ -429,15 +459,17 @@ class H(BaseHTTPRequestHandler):
         if n < 0 or n > MAX_EDIT_BODY:
             return self.send(413, {"error": "That message is too long."})
         try:
-            d = json.loads(self.rfile.read(n) or b"{}")
+            d = json.loads(self.rfile.read(n) or b"{}", object_pairs_hook=join_requests.unique)
             if not isinstance(d, dict):
                 raise ValueError
-        except ValueError:
+        except (ValueError, RecursionError):
             return self.send(400, {"error": "That could not be read."})
         if n > MAX_BODY and clean(d.get("kind", ""), 20) not in ("edit", "proposal"):
             return self.send(413, {"error": "That message is too long."})
         if limited(self.addr()):
             return self.send(429, {"error": "Too many messages in a minute. Please wait a little and send again."})
+        if d.get("kind") == "join":
+            return self.join(d)
         now = datetime.now()
         if clean(d.get("website", ""), 200):           # honeypot: looks like success, stores nothing
             return self.send(200, {"ok": True, "time": now.strftime("%H:%M")})
