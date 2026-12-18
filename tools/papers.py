@@ -222,6 +222,10 @@ def hub(dist, slug, p, lang, videos, allowed, article=""):
                        for key, en, label in sections)
     pdf = tr('PDF', 'پی‌دی‌اف (به انگلیسی)')
     feed = f'data-slug="{esc(slug)}"' if slug != 'wlf-propaganda' else ''
+    follow = '' if not feed else f'''<details class="rp-more"><summary>{tr('Follow','دنبال کردن')}</summary>
+<p>{tr('Add a feed link to your feed reader to get updates without an account or email.', 'پیوند خوراک را به خوراک‌خوان خود اضافه کنید تا بدون حساب کاربری یا ایمیل از تازه‌ها باخبر شوید.')}</p>
+<a type="application/atom+xml" href="/{lang}/feeds/{esc(slug)}.atom">{tr('This paper','این مقاله')} (Atom)</a> ·
+<a type="application/atom+xml" href="/{lang}/feeds/site.atom">{tr('All OSOS news','اخبار اوسوس')} (Atom)</a></details>'''
     add(text_url, text_label, 'expert')
     for artifact in p.get('artifacts', []):
         kind, key = artifact['kind'], artifact['id']
@@ -296,6 +300,7 @@ def hub(dist, slug, p, lang, videos, allowed, article=""):
 <span data-pdf="{pdf}">{pdf}{tr(': coming later','، در دست تهیه')}</span></div>
 <a hreflang="{other}" lang="{other}" href="{esc(twin)}">{tr('فارسی','English')}</a> · {link(text_url, text_label)}{draft}
 <!-- citation -->
+{follow}
 <p class="rp-links" id="paper-summary"><strong>{tr('In short','خلاصه')}</strong><br>{esc(p[tr('summary','summary_fa')])}</p>
 {notice}
 <details class="rp-more"><summary>{tr('More ways to explore this paper','راه‌های دیگر برای آشنایی با مقاله')}</summary>
