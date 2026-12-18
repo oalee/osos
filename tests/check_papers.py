@@ -32,9 +32,13 @@ class Page(HTMLParser):
             self.links.add(values['href'])
 
 
-for url in ('/en/questions/', '/en/projects/', '/en/papers/'):
+for url in ('/en/projects/', '/en/papers/'):
     assert {'/en/questions/', '/en/projects/'} <= Page(url).links, url
-assert '/en/questions/what-is-osos/' in Page('/en/questions/').links
+question_links = Page('/en/questions/').links
+if '/en/questions/browse/tab/closed/' in question_links:
+    assert {'/en/problems/','/en/ideas/'} <= question_links
+    question_links |= Page('/en/questions/browse/tab/closed/').links
+assert '/en/questions/what-is-osos/' in question_links
 assert len(questions['civic-technology']['papers']) >= 2
 for slug, paper in papers.items():
     url = paper['url']
@@ -96,7 +100,7 @@ for slug, paper in papers.items():
         assert 'p-1-1' in view.ids and '/en/wiki-open-science/' in view.links
     for item in paper['questions']:
         question = questions[item['slug']]['url']
-        assert question in Page('/en/questions/').links and question in view.links
+        assert question in question_links and question in view.links
         answer = Page(question)
         target = url + (f'#s-{item["section"]}' if 'section' in item else '')
         assert target in answer.links and paper['project'] in answer.links

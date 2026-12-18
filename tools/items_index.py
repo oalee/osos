@@ -1,6 +1,6 @@
 """Public item projection. Run after the graph, problems and papers hooks."""
-from collections import defaultdict
-from datetime import date
+from collections import Counter, defaultdict
+from datetime import date, timedelta
 from functools import lru_cache
 from html import escape as esc
 import json
@@ -9,15 +9,19 @@ import re
 import subprocess
 import sys
 
+from urllib.parse import urlencode
+
 import yaml
+import problems
 import translate
 
 ROOT = Path(__file__).resolve().parents[1]
 PO = ROOT / 'locales/fa/LC_MESSAGES'
-LISTS = {'ideas': ('idea', 'decision', 'proposal'), 'questions': ('question',), 'problems': ('problem',)}
-FACETS = dict(kind='kind', status='status', project='projects', topic='topics',
-              language='languages', reviewed='review')
-SORTS = ('recent', 'newest', 'linked', 'help')
+LISTS = {'problems':'problem', 'questions':'question', 'ideas':'idea'}
+FACETS = dict(area='area', status='status', needs='needs', project='project', topic='topic',
+              lang='languages', checked='review', origin='origin')
+SORTS = ('active','new','old','linked')
+TABS = ('open','help','new','active','closed')
 SIZE = 50
 READER_QUESTIONS = ROOT/'site/reader-questions.yml'
 
@@ -101,17 +105,85 @@ def proposal_questions(path):
     """Structured proposals own their questions. Older proposals only have a Markdown list."""
     if path.suffix == '.yml':
         for q in read(path).get('questions', []):
-            yield q['text'], path
+            yield q['id'], q['text'], path
         return
     explanation = path.with_name(path.stem+'-explanation.md')
     if (ROOT/explanation).exists():
         section = (ROOT/explanation).read_text().partition('## Research questions\n')[2].split('\n## ')[0]
-        for question in re.findall(r'^- (?:\*\*.*?\*\* )?(.+)',section,re.M):
-            yield plain(question), explanation
+        for i,question in enumerate(re.findall(r'^- (?:\*\*.*?\*\* )?(.+)',section,re.M),1):
+            yield str(i), plain(question), explanation
 
 
 def slugify(title):
     return re.sub('[^a-z0-9]+','-',plain(title).lower()).strip('-')[:112].rstrip('-')
+
+
+CONFIG = read('site/items.yml')
+AREAS = {a['id']:a for a in read('site/map/areas.yml')['areas']}
+
+
+def public_id(key):
+    # Source namespaces keep otherwise identical local keys distinct.
+    value = re.sub(r'^(?:osos|problem)/', '', key).replace('/', '-').lower()
+    if not re.fullmatch('[a-z0-9][a-z0-9-]*', value):
+        raise ValueError('Unsafe item id')
+    return value
+
+
+def needs(record, kind, marks=None, required_fa=False):
+    """Only explicit gaps and published station marks are evidence."""
+    marks = marks or {}
+    answers = [a for a in record.get('answers') or [] if isinstance(a,dict)]
+    facts = [f for f in record.get('facts') or [] if isinstance(f,dict)]
+    if isinstance(record.get('answer'),dict):
+        answers.append(record['answer'])
+    result = []
+    if (marks.get('known') == 'part' or
+            any(k in f and not f[k] for f in facts+answers for k in ('source','sources'))):
+        result.append('sources')
+    if kind == 'problem':
+        if record.get('stage') == 'reactions' and marks.get('views') == 'empty':
+            result.append('view')
+        if record.get('stage') in ('synthesis','answer') and record.get('proposals') == []:
+            result.append('proposal')
+    if kind == 'question' and record.get('status') == 'open':
+        result.append('proposal')
+    if (any(k in record and not record[k] for k in ('fa','title_fa','summary_fa'))
+            or required_fa and not (record.get('title_fa') or record.get('fa'))):
+        result.append('fa')
+    if record.get('owner') == 'not set yet':
+        result.append('owner')
+    if record.get('human_reviewed') is False or any(a.get('status') in ('draft','ai-draft') for a in answers):
+        result.append('check')
+    return result
+
+
+def state(status):
+    if status in ('aside','dropped','rejected','set-aside','duplicate'):
+        return 'aside'
+    if status in ('done','answered','resolved','closed','accepted','checked','decided','complete'):
+        return 'done'
+    if status in ('active','in-progress','building','planned','draft','drafted','reactions','synthesis','answer'):
+        return 'active'
+    return 'open'
+
+
+def duplicates(rows, detail):
+    by_id = {r['id']:r for r in rows}
+    for r in rows:
+        other = detail[r['url']].get('same_as')
+        if not other:
+            continue
+        target = by_id.get(other)
+        if not target or target is r or target['kind'] != r['kind'] or detail[target['url']].get('same_as'):
+            raise ValueError('Duplicate must identify an original item of the same kind')
+        r.update(state='aside',status='duplicate',needs=[])
+        target['counts']['metoo'] += r['counts']['metoo']
+        for left,right in ((r,target),(target,r)):
+            links = detail[left['url']]['links']
+            if right not in links:
+                links.append(right)
+            left['counts']['linked'] = len(links)
 
 
 def collect(dist):
@@ -129,30 +201,71 @@ def collect(dist):
         if rel == 'answers' and nodes.get(a, {}).get('kind') == 'decision':
             answers[b].add(a)
     rows, detail = {}, {}
+    aliases = read('site/item-redirects.yml')
+    ds = [read(f) for f in sorted((ROOT/'site/problems').glob('*.yml'))]
+    problem_areas = {p['id']:p.get('area') for p in ds}
 
     def add(key, kind, obj, url, path, status, summary, title_fa='', summary_fa='',
-            project=(), topics=(), count=0, reviewed=False, credits=(), legacy=()):
+            project=(), topics=(), count=0, reviewed=False, credits=(), record=None):
+        uid = public_id(key)
+        if not url:
+            url = f'/en/{kind}s/{uid}/'
+        if key in rows:
+            raise ValueError('Repeated item key')
+        raw = record if record is not None else obj
         related = edges[key]
-        names = {nodes[k]['title'] for k in related if k in nodes and nodes[k]['kind'] == 'person'
+        author = obj.get('by') if isinstance(obj.get('by'),str) else None
+        names = {nodes[k]['title'] for k in related | {author} if k in nodes and nodes[k]['kind'] == 'person'
                  and not re.search(r'[/@\\]|\b[A-Z]-\d+',nodes[k]['title'])}
         names.update(credits)
-        labels = {nodes[k]['title'] for k in related if k.startswith('topic/') and k in nodes}
-        labels.update(nodes.get('topic/'+t, {}).get('title', t.replace('-', ' ')) for t in topics)
-        pr = sorted({projects[p]['title'] for p in set(project) | related if p in projects})
+        topic_ids = {k[6:] for k in related if k.startswith('topic/') and k in nodes} | set(topics)
+        project_ids = sorted((set(project) | related) & projects.keys())
+        pr = [projects[p]['title'] for p in project_ids]
         title_fa = plain(title_fa or obj.get('title_fa') or '')
         translated = catalog('items')
         summary_fa = summary_fa or obj.get('summary_fa') or translated.get(short(summary))
-        available = bool(title_fa) or ("/entry/" in url and bool(translated.get(plain(obj["title"]))))
+        # A research summary can be translated even when the full answer is English.
+        available = bool(title_fa) or (not key.startswith('research/') and bool(translated.get(plain(obj['title']))))
         title_fa = title_fa or translated.get(plain(obj['title']))
         if not re.fullmatch(r'/en/(?:[a-z0-9][a-z0-9-]*/)+',url):
             raise ValueError('Unsafe item route')
-        rows[key] = dict(kind=kind, title=plain(obj['title']), title_fa=persian(title_fa or "") or None,
+        original = plain(obj['title'])
+        titles = CONFIG['titles'].get(uid, [original])
+        title_fa = persian((titles[1] if len(titles)>1 else title_fa) or '')
+        if kind in LISTS.values() and max(len(titles[0]),len(title_fa)) > 90:
+            raise ValueError(f'Provide a reader title of at most 90 characters for {uid}')
+        nearby = Counter(nodes.get('topic/'+t,{}).get('area') for t in sorted(topic_ids))
+        nearby.pop(None,None)
+        local_area = nearby.most_common(1)[0][0] if nearby else None
+        area = obj.get('area') or problem_areas.get(obj.get('parent')) or local_area or next(
+            (nodes.get(p,{}).get('area') for p in project_ids if nodes.get(p,{}).get('area')), 'platform')
+        marks = {}
+        if kind == 'problem' and 'stage' in raw and 'id' in raw and key.startswith('problem/'):
+            marks = {k:v[0] for k,v in problems.marks(raw,ds).items()}
+        gaps = needs(raw, kind, marks, required_fa=key.startswith(('qa/','problem/')))
+        ai = obj.get('made_by') or next((a['made_by'] for a in obj.get('answers',[]) if isinstance(a,dict) and 'made_by' in a), '')
+        writer = re.fullmatch(r'AI: ([a-z0-9.-]+)', ai)
+        who = writer[1] if writer and writer[1] != 'unknown' else ''
+        rows[key] = dict(id=uid, kind=kind, title=titles[0], title_fa=title_fa or None,
+                         area=area, state=state(status), needs=gaps, pinned=uid in CONFIG['pinned'],
+                         project=project_ids, topic=sorted(topic_ids), people=sorted(slugify(n) for n in names),
+                         writer=who, origin=('paper' if key.startswith(('research/','reader/paper/')) else 'general') if kind=='question' else '',
                          summary=short(summary), summary_fa=persian(short(summary_fa or '')) or None,
-                         status=status, projects=pr, topics=sorted(labels), url=url,
+                         status=status, projects=pr, topics=[nodes.get('topic/'+t,{}).get('title', t.replace('-', ' ')) for t in sorted(topic_ids)], url=url,
                          review='reviewed' if reviewed else 'draft', languages=['en','fa'] if available else ['en'],
-                         counts=dict(answers=count, facts=len(obj.get('facts') or []),
+                         counts=dict(replies=0, metoo=0, answers=count, facts=len(obj.get('facts') or []),
                                      positions=len(obj.get('statements') or []), contributors=len(names)))
-        detail[key] = dict(path=path, people=sorted(names), legacy=legacy, body=plain(summary))
+        # No author emails, internal file names or commit subjects in the projection.
+        detail[key] = dict(path=path, people=sorted(names), body=plain(summary),
+                           original=original, original_fa=translated.get(original), marks=marks,
+                           record=raw, same_as=raw.get('same_as'), redirect=aliases.get(uid))
+        if marks:
+            detail[key]['steps'] = {lang:problems.marks(raw,ds,lang=lang) for lang in ('en','fa')}
+            rows[key]['counts']['metoo'] = sum(m['kind']=='metoo' for m in problems.messages(uid,False))
+            if marks['known'] != 'empty' and rows[key]['state']=='open':
+                rows[key]['state'] = 'active'
+            if raw.get('answer'):
+                rows[key]['state'] = 'done'
 
     titles = catalog('decisions')
     tried = catalog('explorations')
@@ -162,9 +275,8 @@ def collect(dist):
         kind = n['kind']
         if key.startswith('open/') and kind in ('idea','question','problem'):
             title = n.get('title') or short(n['sentence'])
-            url = f'/en/{kind}s/entry/{slugify(title)}/'
-            add(key,kind,dict(n,title=title),url,'site/map/contributions.yml',
-                n.get('stage','proposed'),n['sentence'],legacy=())
+            add(key,kind,dict(n,title=title),None,'site/map/contributions.yml',
+                n.get('stage','proposed'),n['sentence'])
         elif kind == 'proposal':
             slug = key.split('/')[1]
             path = Path(n['file'])
@@ -176,12 +288,11 @@ def collect(dist):
                 path = structured
             add(key,kind,n,f'/en/{slug}/',str(path),n['status'],n['sentence'],fa,
                 reviewed=record.get('reviewed_by_person') is True,project=record.get('related_projects',[]))
-            for question, file in proposal_questions(path):
-                qkey = key+'/'+question
+            for qid, question, file in proposal_questions(path):
+                qkey = key+'/'+qid
                 edges[key].add(qkey)
                 edges[qkey].update({key} | {k for k in edges[key] if k in projects or k.startswith('topic/')})
-                url = '/en/questions/entry/'+slugify(question)+'/'
-                add(qkey,'question',{'title':question},url,str(file),'open',n['title'],
+                add(qkey,'question',{'title':question,'area':n.get('area')},None,str(file),'open',n['title'],
                     summary_fa=fa)
         elif key in records:
             r = records[key]
@@ -191,29 +302,23 @@ def collect(dist):
             explore = kind == 'exploration'
             fa = titles.get(r['title'])
             if explore:
-                kind = 'idea'
                 fa = next((v.split('·')[-1].strip() for t,v in tried.items()
                            if t.startswith(r['id']+' ·')), None)
-            slug = slugify(n['title'])
-            section = 'ideas' if kind == 'decision' else kind+'s'
-            legacy = [f'/en/records/{key}/', '/en/record/'+key.lower().replace('/', '-')+'/']
-            if kind == 'question' and answers[key]:
-                legacy.append('/en/questions/'+key.lower().replace('/', '-')+'/')
-            add(key, kind, n, f'/en/{section}/entry/{slug}/', n.get('file') or 'site/decisions.md',
+            add(key, kind, n, None, n.get('file') or 'site/decisions.md',
                 r.get('status') or r['outcome'], n.get('sentence') or r['title'], fa,
-                project=[scope], count=len(answers[key]), legacy=legacy,
+                project=[scope], count=len(answers[key]), record=r,
                 reviewed=r.get('human_reviewed') is True or r.get('reviewed_by_person') is True)
             if scope == 'osos' and r['id'] in bank['ideas']:
                 detail[key]['files'] = [detail[key]['path'],'site/map/ideas.yml']
             detail[key]['why'] = [plain(x) for x in n.get('why', []) if not re.search(r'[/@]|\b[A-Z]-\d', x)]
-    for file in sorted((ROOT/'site/problems').glob('*.yml')):
-        p = read(file)
+    for p in ds:
+        file = ROOT/'site/problems'/(p['id']+'.yml')
         key = 'problem/'+p['id']
         for target in ['proposal/'+x['slug'] for x in p.get('proposals', [])] + ['problem/'+p.get('parent','')]:
             edges[key].add(target)
             edges[target].add(key)
         add(key, 'problem', p, '/en/problems/'+file.stem+'/', str(file.relative_to(ROOT)),
-            p['stage'], p['summary'], project=[p.get('case')], topics=p.get('knowledge', []),
+            p['stage'], p['summary'], project=[p.get('case')], topics=[problems.topic_id(x) for x in p.get('knowledge', [])],
             reviewed=p.get('human_reviewed') is True,
             credits=['The author'] if p.get('raised_by','').startswith('The author') else [])
     for link in read('site/map/idea-problem-links.yml')['links']:
@@ -241,7 +346,7 @@ def collect(dist):
         if case.get('question'):
             question = case['question']
             key = 'case/'+project
-            add(key,'question',dict(title=question),'/en/questions/entry/'+slugify(question)+'/',
+            add(key,'question',dict(case,title=question),None,
                 str(file.relative_to(ROOT)),'answered',case['parts'][0]['text'],project=[project],
                 topics=projects[project]['topics'],count=1,reviewed=case.get('human_reviewed') is True)
             detail[key]['case'] = project
@@ -252,7 +357,8 @@ def collect(dist):
                  else 'site/map/papers.yml' for p in ids]
         actual = [a['answer'] for p,a in pairs if not a.get('open')]
         key = 'research/'+slug
-        add(key, 'question', q, q['url'], files[0], 'open' if len(actual)<len(ids) else 'answered',
+        status = 'open' if any(a.get('open') is True for _,a in pairs) else 'answered'
+        add(key, 'question', dict(q,status=status), q['url'], files[0], status,
             (actual or [pairs[0][1]['answer']])[0], project=ids, count=len(actual),
             topics={t for p in ids for t in projects[p]['topics']})
         detail[key]['files'] = files
@@ -264,17 +370,17 @@ def collect(dist):
         def reader_entry(entry, project, source, research=None):
             title, answer = entry['en'][:2]
             fa_title, fa_answer = entry['fa'][:2]
-            slug = slugify(title)
-            key = 'reader/'+slug
+            key = ('reader/paper/'+project+'/'+research.split('/')[1] if research else
+                   'reader/faq/'+entry.get('id',entry.get('source',str(i))))
             if research:
                 edges[key].add(research)
                 edges[research].add(key)
-            add(key, 'question', dict(title=title), '/en/questions/entry/'+slug+'/',
+            add(key, 'question', dict(title=title), None,
                 'site/reader-questions.yml', 'answered', answer, fa_title, fa_answer,
                 project=[project], topics=projects[project]['topics'], count=1)
             detail[key].update(body_fa=persian(plain(fa_answer)), source=source)
 
-        for entry in public['faq']:
+        for i,entry in enumerate(public['faq'],1):
             reader_entry(entry, 'osos', 'faq/')
         for research, question in papers['questions'].items():
             for project, _ in question['papers']:
@@ -288,11 +394,14 @@ def collect(dist):
         days = history[key] or [day for p in d.get('files',[d['path']]) for day in history[p]]
         d['links'] = sorted((rows[k] for k in edges[key] if k in rows and k != key),
                             key=lambda x:(x['kind'], x['title']))
+        d['days'] = sorted(set(days), reverse=True)
         row['counts']['linked'] = len(d['links'])
         row.update(created=min(days, default=None), updated=max(days, default=None))
-    if len({r['url'] for r in rows.values()}) != len(rows):
+    if any(len({r[k] for r in rows.values()}) != len(rows) for k in ('url','id')):
         raise ValueError('Duplicate public item route')
-    return list(rows.values()), {r['url']:detail[k] for k,r in rows.items()}
+    data = {r['url']:detail[k] for k,r in rows.items()}
+    duplicates(rows.values(),data)
+    return list(rows.values()), data
 
 
 def write(dist, url, text):
@@ -308,10 +417,12 @@ def dump(value):
 
 
 LABELS = {'faq':'FAQ', 'recent':'Recently active', 'linked':'Most linked', 'help':'Needs help',
-          'draft':'AI draft', 'reviewed':'Reviewed by a person', 'en':'English', 'fa':'Persian'}
+          'draft':'AI draft', 'reviewed':'Checked by a person', 'en':'English', 'fa':'Persian'}
 
 
 def label(lang, value):
+    if value in AREAS:
+        return local(AREAS[value],'title',lang)
     word = LABELS.get(value, value.replace('-', ' ').capitalize() if value.islower() else value)
     return catalog('items').get(word, word) if lang == 'fa' else word
 
@@ -345,186 +456,490 @@ def display_day(day, lang):
     return f'{year}/{month:02}/{day+1:02}'.translate(str.maketrans('0123456789','۰۱۲۳۴۵۶۷۸۹'))
 
 
-def order(rows, sort):
-    if sort == 'linked':
-        return sorted(rows, key=lambda r:-r['counts']['linked'])
-    if sort == 'help':
-        return sorted(rows, key=lambda r:(r['review']=='reviewed', r['counts']['answers']>0,
-                                          r['counts']['contributors']))
-    field = 'created' if sort == 'newest' else 'updated'
-    return sorted(rows, key=lambda r:r[field] or '', reverse=True)
-
-
-def values(row, facet):
-    value = row[FACETS[facet]]
-    return value if isinstance(value, list) else [value]
-
-
-def document(lang, title, body):
+def document(lang, title, body, mirror=None):
     direction = 'rtl' if lang == 'fa' else 'ltr'
+    alternate = f'<link rel="alternate" hreflang="{mirror[1:3]}" href="{esc(mirror)}">' if mirror else ''
     return f'''<!doctype html><html lang="{lang}" dir="{direction}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)} · OSOS</title><link rel="stylesheet" href="/en/_app/items.css">
+{alternate}<title>{esc(title)} · OSOS</title><link rel="stylesheet" href="/en/_app/items.css">
 <script defer src="/en/_app/items.js"></script></head><body>
 <main id="main" class="items">{body}</main></body></html>'''
 
 
-def render_row(r, lang):
-    def tr(word):
-        return esc(label(lang, word))
-    chips = ''.join(f'<span class="item-{k}">{tr(r[k])}</span>' for k in ('kind','status','review'))
-    counts = ' · '.join(f'{tr("Links" if k=="linked" else k)} {number(n,lang)}' for k,n in r['counts'].items())
-    projects = ' · '.join(map(tr, r['projects']))
-    only = tr('Only in English') if lang == 'fa' and 'fa' not in r['languages'] else ''
-    def direction(field):
-        return ' lang="en" dir="ltr"' if lang == 'fa' and not r[field+'_fa'] else ''
-    return (f'<li class="item-row"><h2{direction("title")}>{anchor(href(r,lang),local(r,"title",lang))}</h2>'
-            f'<p class="item-summary"{direction("summary")}>{esc(local(r,"summary",lang))}</p>'
-            f'<div class="item-meta">{chips}<span class="item-project">{projects}</span>'
-            f'<span class="item-counts">{counts}</span> <time datetime="{r["updated"] or ""}">'
-            f'{tr("Updated")} {display_day(r["updated"],lang)}</time><span>{only}</span></div></li>')
+NEEDS = dict(sources='Sources', view='A view', proposal='A proposal', check='A check by a person',
+             fa='A Farsi text', owner='An owner')
+SORT_WORDS = dict(active='Recently active', new='Newest', old='Oldest', linked='Most linked')
+STATES = dict(open='Open',active='Being worked on',done='Done',aside='Set aside')
+EMPTY = dict(open='Nothing open yet.',closed='Nothing closed yet.',
+             help='Nothing is waiting for help right now. Every open item has what it needs for its next step.',
+             new='Nothing new in the last 14 days. See what is active, or all.',
+             active='Nothing active in the last 14 days.')
+LEADS = dict(problems='What is wrong or unknown, and what answers it.',
+             questions='Questions from papers and readers, with the answers so far.',
+             ideas='What people propose and what is being built.')
+DRAFT = 'Every row is an AI draft unless it says “Checked by a person”.'
+LABELS.update(lang='Language', origin='From', paper='A paper', duplicate='Set aside',
+              ai='AI', **{'in-progress':'Being built'})
 
 
-def lists(dist, rows, lang, name):
+def standing(r, lang):
+    if r['state']=='aside':
+        return label(lang,'Set aside')
+    if r['kind']=='problem':
+        step = {'raised':2 if r['counts']['facts'] else 1,'reactions':3,'synthesis':4,'answer':5}.get(r['status'],1)
+        name = list(problems.words(lang)['stations'].values())[step-1]['name']
+        return label(lang,'Step {a} of 5').format(a=number(step,lang))+' · '+name
+    if r['kind']=='question':
+        return label(lang,{'open':'Open','active':'Draft answer','done':'Answered'}[r['state']])
+    if r['kind']=='idea':
+        return label(lang,'Planned' if r['status']=='planned' else
+                     {'open':'Proposed','active':'Being built','done':'Done'}[r['state']])
+    return label(lang,r['status'])
+
+
+def mark(r, lang):
+    state = r['state']
+    return f'<span class="item-mark {state}" role="img" aria-label="{esc(label(lang,STATES[state]))}"></span>'
+
+
+def byline(r, lang):
+    return r['writer']+' ('+label(lang,'AI')+')' if r['writer'] else ''
+
+
+def render_row(r, lang, pinned=False, area=False):
     def tr(word):
-        return esc(label(lang, word))
+        return esc(label(lang,word))
+    fa = lang=='fa'
+    title = esc(local(r,'title',lang))
+    if fa and 'fa' not in r['languages']:
+        title += ' '+tr('(in English)' if r['title_fa'] else '(not translated yet)')
+    meta = [esc(standing(r,lang))]
+    if r['origin']:
+        meta.append(tr(r['origin']))
+    if r['state'] in ('open','active') and r['needs']:
+        needs = ('، ' if fa else ', ').join(tr(NEEDS[k]).lower() for k in r['needs'][:2])
+        meta.append(f'<strong>{tr("Needs")} {needs}</strong>')
+    meta.append(tr(r['projects'][0] if area and r['projects'] else r['area']))
+    if r['updated']:
+        meta.append(f'{tr("Changed")} <time datetime="{r["updated"]}">{display_day(r["updated"],lang)}</time>')
+    if byline(r,lang):
+        meta.append(tr('By')+' <bdi>'+esc(byline(r,lang))+'</bdi>')
+    if r['review']=='reviewed':
+        meta.append(tr('reviewed'))
+    counts = r['counts']
+    first = (number(counts['metoo'],lang)+' '+tr('Me too').lower() if counts['metoo'] else
+             number(counts['replies'],lang)+' '+tr('Replies').lower())
+    second = number(counts['linked'],lang)+' '+tr('Links').lower()
+    pin = '<small>'+tr('Pinned by the steward')+'</small>' if pinned else ''
+    return (f'<li class="item-row">{mark(r,lang)}<div>{pin}<h2><a href="{href(r,lang)}" dir="auto">{title}</a></h2>'
+            f'<p class="item-summary" dir="auto">{esc(local(r,"summary",lang))}</p>'
+            f'<div class="item-meta"><span class="mobile">{first} · </span>{" · ".join(meta)}</div></div>'
+            f'<div class="item-counts">{first} · {second}</div></li>')
+
+
+def tabs_for(r, cutoff, today):
+    opened = r['state'] in ('open','active')
+    yield 'open' if opened else 'closed'
+    if opened and r['needs']:
+        yield 'help'
+    if cutoff <= (r['created'] or '') <= today:
+        yield 'new'
+    if opened and cutoff <= (r['updated'] or '') <= today:
+        yield 'active'
+
+
+def order(rows, sort, tab='open', pin=False):
+    if sort=='linked':
+        rows = sorted(rows,key=lambda r:-r['counts']['linked'])
+    if sort in ('new','old'):
+        rows = sorted(rows,key=lambda r:r['created'] or ('9999' if sort=='old' else ''),reverse=sort=='new')
+    if tab=='help':
+        rows = sorted(rows,key=lambda r:r['needs']==['check'])
+    if pin:
+        rows = sorted(rows,key=lambda r:not r['pinned'])
+    return rows
+
+
+def pages_nav(n, total, page, lang):
+    if total<=1:
+        return ''
+    links = []
+    if n>1:
+        links.append(anchor(page(n-1),label(lang,'Previous')))
+    last = 0
+    for i in sorted({1,n-1,n,n+1,total}):
+        if not 1<=i<=total:
+            continue
+        if i>last+1:
+            links.append('…')
+        links.append(anchor(page(i),number(i,lang)).replace('<a ', '<a aria-current="page" ' if n==i else '<a '))
+        last = i
+    if n<total:
+        links.append(anchor(page(n+1),label(lang,'Next')))
+    return '<nav class="item-pages">'+' '.join(links)+'</nav>'
+
+
+def options(rows,lang):
+    choices = {k:{} for k in FACETS}
+    for r in rows:
+        for key,field in FACETS.items():
+            value = r[field]
+            for i,v in enumerate(value if isinstance(value,list) else [value]):
+                if not v or v in choices[key]:
+                    continue
+                if not re.fullmatch('[a-z0-9][a-z0-9_-]*',v):
+                    raise ValueError(f'Unsafe filter key: {key}')
+                text = ('Unchecked' if key=='checked' and v=='draft' else
+                        r[key+'s'][i] if key in ('project','topic') else
+                        NEEDS[v] if key=='needs' else v)
+                choices[key][v] = label(lang,text)
+    return {k:v for k,v in choices.items() if v}
+
+
+def lists(dist, rows, lang, name, totals, preview=False):
     base = f'/{lang}/{name}/'
-    title = label(lang,name)
-    nav = [*LISTS,'projects','papers','faq','ask','idea-map']
-    header = '<nav class="item-nav">'+' · '.join(anchor(f'/{lang}/{k}/', label(lang,k)) for k in nav)+'</nav>'
-    header += f'<h1>{esc(title)}</h1><p>{tr("AI drafts have not been reviewed by a person.")}</p>'
-    if name == 'problems':
-        header += '<p id="area-platform">'+anchor('/explore/#/osos/open-problems',label(lang,'Platform'))+'</p>'
-    markup = {r['url']:render_row(r,lang) for r in rows}
     directory = base+'browse/'
-    browse = anchor(directory,label(lang,'Browse by'))
-    reset = anchor(base,label(lang,'Reset'))
+    def tr(s):
+        return label(lang,s)
+    title = tr(name)
+    large = len(rows)>12
+    today = date.today()
+    cutoff = str(today-timedelta(days=CONFIG['recent_days']-1))
+    choices = options(rows,lang)
+    sort = {k:tr(v) for k,v in SORT_WORDS.items()}
+    tab_words = {k:tr(k) for k in TABS}
+    tab_urls = {k:base if k=='open' else directory+'tab/'+k+'/' for k in TABS}
+    switch = ''.join(anchor(f'/{lang}/{k}/',tr(k)+' '+number(totals[k],lang)).replace(
+        '<a ','<a aria-current="page" ' if k==name else '<a ') for k in LISTS)
+    header = (f'<nav class="item-nav">{switch}</nav><div class="item-title"><h1>{title}</h1>'
+              f'<a class="item-map" href="{base}?map=1">{tr("Map of this selection")}</a></div>'
+              f'<p>{tr(LEADS[name])}</p><p class="draft">{tr(DRAFT)}</p>')
+    footer = ''
+    words = problems.words(lang)['list']
+    if name=='problems':
+        footer = '<p id="area-platform">'+anchor(words['platform_url'],words['platform_go'])+'</p>'
+        old_preview = dist/(base+'raise/').strip('/')/'index.html'
+        if not preview and old_preview.is_file() and 'id="raise-title"' in old_preview.read_text():
+            write(dist,base+'raise/',document(lang,title,anchor(base,title)))
+        if preview:
+            header += anchor(base+'raise/',tr('Raise a problem'))
+            form = (f'<h1>{tr("Raise a problem")}</h1><p>{tr("Preview only. Nothing is sent.")}</p>'
+                    f'<label>{tr("Title")} <input id="raise-title" maxlength="90"></label>'
+                    f'<section hidden id="matches"><h2>{tr("Is it one of these?")}</h2><ol class="item-list"></ol></section>'
+                    f'<form onsubmit="return false"><label>{tr("Describe the problem")} <textarea></textarea></label></form>')
+            write(dist,base+'raise/',document(lang,title,form))
+    closed = {'ideas':tr('Adding an idea is not open yet.'),'questions':tr('Asking a question is not open yet.'),
+              'problems':words['raise_closed']}[name]
+    if not preview or name!='problems':
+        footer += '<p>'+closed+' '+anchor(f'/{lang}/decisions/#opening-writing',words['raise_why'])+'</p>'
+    ui = ['Filter','More filters','Show results','Sort','Search','Clear filters','See all','Copied',
+          'Nothing matches these filters.','{n} matches in {tab}','{a} to {b} of {n}','Previous','Next',
+          'Changed','Needs','Replies','Me too','Links','By','AI','Pinned by the steward','reviewed','(in English)',
+          '(not translated yet)','{a} of {n} shown','List','Map of this selection','Explorer','Try browsing without search.']
+    phrases = {k:tr(k) for k in [*ui,*FACETS]}
+    cfg = dict(words=phrases,tabs=tab_words,empty={k:tr(v) for k,v in EMPTY.items()},sort=sort,
+               choices=choices,states={k:tr(v) for k,v in STATES.items()},cutoff=cutoff,today=str(today))
+    cfg['standing'] = {r['status']+'/'+r['state']+'/'+str(int(bool(r['counts']['facts']))):standing(r,lang) for r in rows}
+    cfg['counts'] = {}
+    tools = ''
+    if large:
+        search = tr('Search these '+name)
+        tools = (f'<div hidden class="item-filter"><input name="q" type="search" placeholder="{search}" aria-label="{search}">'
+                 f'<button class="mobile" id="filter">{tr("Filter")}</button><div id="options"></div></div>'
+                 f'<dialog aria-label="{tr("Filter")}"><button id="apply"></button></dialog>'
+                 f'<div id="chips"></div><a class="browse" href="{directory}">{tr("Browse by")}</a>')
+    by_tab = {k:[] for k in TABS}
+    buckets = defaultdict(list)
+    for r in rows:
+        for t in tabs_for(r,cutoff,str(today)):
+            by_tab[t].append(r)
+        for k,field in FACETS.items():
+            value = r[field]
+            for v in value if isinstance(value,list) else [value]:
+                if v:
+                    buckets[k,v].append(r)
+    cfg['total'] = len(by_tab['open'])
+    for k,field in FACETS.items():
+        c = defaultdict(int)
+        for r in by_tab['open']:
+            for v in r[field] if isinstance(r[field],list) else [r[field]]:
+                c[v] += 1
+        cfg['counts'][k] = c
+    write(dist,base+'labels.json',dump(cfg))
+    markup = {r['id']:render_row(r,lang) for r in rows}
+    counts = {k:len(v) for k,v in by_tab.items()}
 
-    def pages(group, url, caption, controls=''):
+    def pages(group,url,tab='open',params=None,caption='',tab_counts=None,links=None):
+        current_counts = tab_counts or counts
+        links = links or tab_urls
         total = len(group)
-        def page(number):
-            return url if number == 1 else url+f'page/{number}/'
+        current = params or ({} if tab=='open' else {'tab':tab})
+        tabs = ''.join(f'<a data-tab="{k}" href="{links[k]}"'+(' aria-current="page"' if k==tab else '')+
+                       f'>{tab_words[k]} <span>{number(current_counts[k],lang)}</span></a>' for k in TABS)
+        top = header+f'<nav class="item-tabs">{tabs}</nav>'+tools
+        if caption:
+            top += '<p class="selection">'+esc(caption)+' '+anchor(base,tr('Clear filters'))+'</p>'
+        def page(i):
+            return url if i==1 else url+f'page/{i}/'
         for start in range(0,max(total,1),SIZE):
             n = start//SIZE+1
-            prev = anchor(page(n-1),label(lang,'Previous')) if n>1 else ''
-            nxt = anchor(page(n+1),label(lang,'Next')) if start+SIZE<total else ''
-            chunk = ''.join(markup[r['url']] for r in group[start:start+SIZE])
-            top = controls if n==1 and controls else f'<p>{esc(caption)} {reset} · {browse}</p>'
-            body = (header+top+f'<p class="item-total" role="status">{tr("Results")} {number(total,lang)} · {tr("Page")} {number(n,lang)}</p>'
-                    f'<ol class="item-list" start="{start+1}">{chunk}</ol><nav class="item-pages">{prev} {nxt}</nav>')
-            write(dist,page(n),document(lang,title,body))
+            query = urlencode(dict(current,**({'page':n} if n>1 else {})))
+            chunk = ''.join(render_row(r,lang,True) if r['pinned'] and not current else
+                            render_row(r,lang,area=True) if 'area' in current and r['projects'] else markup[r['id']]
+                            for r in group[start:start+SIZE])
+            shown = tr('{a} to {b} of {n}').format(a=number(start+1,lang),b=number(min(start+SIZE,total),lang),
+                                                    n=number(total,lang)) if total else tr(EMPTY[tab])
+            copy = f'<button hidden class="copy">{tr("Copy link to this view")}</button>' if large else ''
+            body = (f'<div data-base="{base}" data-query="{esc(query)}">'+top+
+                    f'<div class="item-total"><span role="status">{shown}</span>{copy}</div>'
+                    f'<ol class="item-list" start="{start+1}">{chunk}</ol><div id="paging">'+
+                    pages_nav(n,(total+SIZE-1)//SIZE,page,lang)+'</div>'+footer+'</div>')
+            mirror = page(n).replace(base,'/'+('en' if lang=='fa' else 'fa')+'/'+name+'/')
+            write(dist,page(n),document(lang,title,body,mirror))
 
-    choices = ''
-    selects = ''
-    for key in [*FACETS,'sort']:
-        buckets = defaultdict(list)
-        if key == 'sort':
-            for value in SORTS:
-                buckets[value] = order(rows,value)
-        else:
-            for r in rows:
-                for value in values(r,key):
-                    buckets[value].append(r)
-        heading = label(lang,key.capitalize())
-        choices += f'<h2>{esc(heading)}</h2>'
-        options = '' if key=='sort' else f'<option value="">{tr("All")} ({number(len(rows),lang)})</option>'
-        seen = set()
-        for value in (SORTS if key=='sort' else sorted(buckets)):
-            group = buckets[value]
-            slug = slugify(value) or 'other'
-            if slug in seen:
-                suffix = 2
-                while f'{slug}-{suffix}' in seen:
-                    suffix += 1
-                slug += f'-{suffix}'
-            seen.add(slug)
-            url = directory+key+'/'+slug+'/'
-            caption = label(lang,value)
-            text = caption + ('' if key=='sort' else f' ({number(len(group),lang)})')
-            choices += anchor(url,text)+' '
-            options += f'<option value="{esc(value)}">{esc(text)}</option>'
-            pages(group,url,heading+' · '+caption)
-        selects += f'<label>{esc(heading)}<select name="{key}">{options}</select></label>'
-    write(dist,directory,document(lang,title,header+reset+choices))
-    words = {k:label(lang,k) for k in ['Results','Page','Previous','Next','Updated','Only in English','All',
-                                       'answers','facts','positions','contributors','linked']}
-    words['linked'] = label(lang,'Links')
-    controls = (f'<form hidden class="item-filter" action="{base}"><label>{tr("Search")}'
-                f'<input type="search" name="q"></label>{selects}<button>{tr("Search")}</button> {reset}</form>'
-                f'{browse}<script type="application/json" id="item-labels">{dump(words)}</script>')
-    pages(rows,base,'',controls)
+    for t,group in by_tab.items():
+        pages(order(group,'active',t,t=='open'),tab_urls[t],t)
+    browse = ''
+    for key in ('open','closed'):
+        pages_count = (counts[key]+SIZE-1)//SIZE
+        browse += '<h2>'+tab_words[key]+'</h2>'+anchor(tab_urls[key],tab_words[key])
+        browse += ' '.join(anchor(tab_urls[key]+f'page/{i}/',number(i,lang)) for i in range(2,pages_count+1))
+    for key,opts in {**choices,'sort':sort}.items():
+        browse += f'<h2>{esc(tr(key))}</h2>'
+        for value,text in opts.items():
+            url = directory+key+'/'+value+'/'
+            subset = rows if key=='sort' else buckets[key,value]
+            tab_counts = Counter(t for r in subset for t in tabs_for(r,cutoff,str(today)))
+            group = (order(by_tab['open'],value) if key=='sort' else
+                     [r for r in subset if r['state'] in ('open','active')])
+            browse += anchor(url,text+' ('+number(len(group),lang)+')')+' '
+            selected = {key:value}
+            links = dict(tab_urls,open=url)
+            if tab_counts['closed']:
+                links['closed'] = url+'closed/'
+                closed = [r for r in subset if r['state'] in ('done','aside')]
+                if key=='sort':
+                    closed = order(closed,value)
+                pages(closed,links['closed'],'closed',dict(selected,tab='closed'),
+                      tr(key)+' · '+text,tab_counts,links)
+            pages(group,url,params=selected,caption=tr(key)+' · '+text,tab_counts=tab_counts,links=links)
+    write(dist,directory,document(lang,title,header+anchor(base,title)+browse))
+DISCUSSION = ('Discussion is not open yet. When it opens, a person reads every message before '
+              'it is shown, and every thread ends with an outcome.')
+GROUPS = dict(problem='Related problems',idea='Related ideas',question='Related questions',
+              decision='Decisions',exploration='Explorations',proposal='Proposals')
+
+
+def item_page(dist,r,d,lang,source):
+    def tr(word):
+        return esc(label(lang,word))
+    def section(title, content, count=None, opened=False):
+        suffix = ' ('+number(count,lang)+')' if count is not None else ''
+        return ('<details class="part"'+(' open' if opened else '')+'><summary>'+tr(title)+suffix+
+                '</summary>'+content+'</details>')
+    kind = r['kind']
+    name = kind+'s' if kind in LISTS.values() else 'ideas'
+    title = local(r,'title',lang)
+    base = f'/{lang}/{name}/'
+    url = r['url'].replace('/en/',f'/{lang}/')
+    contribute = f'/{lang}/contribute/'
+    back = '<nav class="item-back">'+anchor(base+'?area='+r['area'],label(lang,name)+' › '+label(lang,r['area']))+'</nav>'
+    people = [tr(x) for x in d['people']]
+    credits = [tr('Raised by')+' '+p for p in people]
+    ai = byline(r,lang)
+    if ai:
+        credits.append(tr('Written by')+' '+esc(ai))
+    stamp = tr(r['review'])+(' · '+credits[0] if credits else '')+' · '+tr('Changed')+' '+display_day(r['updated'],lang)
+    head = (back+'<header>'+mark(r,lang)+' '+tr(kind)+' · '+esc(standing(r,lang))+
+            f'<h1 dir="auto">{esc(title)}</h1><p dir="auto">{esc(local(r,"summary",lang))}</p><p>{stamp}</p></header>')
+    needs = ''
+    gaps = r['needs'] if r['state'] in ('open','active') else []
+    for gap in gaps:
+        mode = 'Not open yet' if gap in ('owner','view') else 'By invitation'
+        needs += '<li>'+anchor(contribute,label(lang,NEEDS[gap]))+' · '+tr(mode)+'</li>'
+    if needs:
+        needs = f'<details id="needs" open><summary>{tr("Needs")}</summary><ul>{needs}</ul></details>'
+    help_available = set(gaps)-{'owner','view'}
+    actions = ('<div class="actions">'+anchor('#needs',label(lang,'Help with this '+kind)) if help_available
+               else '<div class="actions">'+anchor(contribute,label(lang,'How to take part')))
+    actions += ' '+anchor(f'/{lang}/feeds/site.atom',label(lang,'Follow site'))
+    actions += f' <button class="copy" hidden>{tr("Copy link")}</button></div>'
+    overview = ''
+    if r['counts']['metoo']:
+        overview += '<p>'+tr('Me too')+' · '+number(r['counts']['metoo'],lang)+'</p>'
+    if d.get('same_as'):
+        original = next(o for o in d['links'] if o['id']==d['same_as'])
+        overview += tr('Same as')+' '+anchor(href(original,lang),local(original,'title',lang))
+    if d['original']!=r['title']:
+        overview += '<p>'+esc(d['original_fa'] if lang=='fa' and d['original_fa'] else d['original'])+'</p>'
+    if d.get('steps'):
+        words = problems.words(lang)
+        overview += '<ol class="steps">'
+        for key,(status,count) in d['steps'][lang].items():
+            text = words['stations'][key]['name']+' · '+words['mark'][status]
+            if count:
+                text += ' · '+(number(count,lang).replace(',', '،') if lang=='fa' else count)
+            for gap,step in [('sources','known'),('view','views'),('proposal','proposals')]:
+                if gap in gaps and key==step:
+                    text += ' · '+tr('Needs')+' '+tr(NEEDS[gap]).lower()
+            opener = anchor('#'+key,label(lang,'Open')) if source else ''
+            overview += '<li>'+esc(text)+' '+opener+'</li>'
+        overview += '</ol>'
+    else:
+        text = d['body'] if lang=='en' else d.get('body_fa',local(r,'summary',lang))
+        if text and (not source or kind!='question'):
+            overview += '<p>'+esc(text)+'</p>'
+        for why in d.get('why',[]):
+            if why and (lang=='en' or why in catalog('items')):
+                overview += '<p>'+tr(why)+'</p>'
+    if d.get('case'):
+        overview += anchor(f'/{lang}/projects/{d["case"]}/',label(lang,'Project'))
+    if d.get('source'):
+        overview += anchor(f'/{lang}/'+d['source'],label(lang,'FAQ' if d['source']=='faq/' else 'Questions'))
+    if not overview:
+        overview = esc(standing(r,lang))
+    linked = ''
+    groups = defaultdict(list)
+    for o in d['links']:
+        groups[o['kind']].append('<li>'+tr(o['kind'])+' · '+anchor(href(o,lang),local(o,'title',lang))+
+                                 ' · '+esc(standing(o,lang))+'</li>')
+    full = ''
+    for key,group in groups.items():
+        heading = '<h3>'+tr(GROUPS[key])+'</h3>'
+        linked += heading+'<ul>'+''.join(group[:3])+'</ul>'
+        full += heading+'<ul>'+''.join(group)+'</ul>'
+    n = len(d['links'])
+    if any(len(group)>3 for group in groups.values()):
+        address = url+'linked/'
+        write(dist,address,document(lang,title,anchor(url,title)+'<h1>'+tr('Linked')+'</h1>'+full))
+        linked += anchor(address,label(lang,'See all {n} linked items as a list').format(n=number(n,lang)))
+    history = []
+    for day in d['days']:
+        history.append('<li>'+display_day(day,lang)+' · '+tr('Recorded' if day==r['created'] else 'Updated')+'</li>')
+    changes = '<ol>'+''.join(history[:3])+'</ol>' if history else tr('Not recorded')
+    if len(history)>3:
+        changes += '<details><summary>'+tr('All changes')+'</summary><ol start="4">'+''.join(history[3:])+'</ol></details>'
+    owner = d['record'].get('owner')
+    role = ('Maintainer' if isinstance(owner,dict) and owner.get('named')
+            and 'maintainer' in owner.get('role','') else 'Not recorded')
+    side = '<dl>'
+    for key,value in [('Status',esc(standing(r,lang))),('Owner',tr(role)),('Area',tr(r['area'])),
+                      ('Topics',' · '.join(map(tr,r['topics']))),('Languages',' · '.join(map(tr,r['languages']))),
+                      ('Cite as',anchor(url,title))]:
+        if value:
+            side += f'<dt>{tr(key)}</dt><dd>{value}</dd>'
+    side += '</dl>'
+    # Keep the existing long reading, its anchors, styles and scripts in place.
+    context = (section('Discussion','<p>'+tr(DISCUSSION)+'</p>',0,True)+
+               section('Linked',linked or tr('No linked items'),n)+
+               section('People','<p>'+' · '.join(credits)+'</p>' if credits else tr('No public credits'),len(credits))+
+               section('History',changes,len(history)))
+    start = ('<div class="items item-detail">'+head+actions+'<div class="columns"><section><h2>'+tr('Overview')+
+             '</h2>'+overview+'</section><aside>'+needs+section('Details',side,opened=True)+'</aside></div></div>')
+    end = '<div class="items item-parts">'+context+'</div>'
+    if source:
+        # Keep the existing question controls and station anchors. The new head owns the title.
+        source = re.sub(r'<h1(\b[^>]*)>(.*?)</h1>',r'<h2\1>\2</h2>',source,count=1,flags=re.S)
+        def block(content):
+            return '<!--items-->'+content+'<!--/items-->'
+        extra = '<link rel="stylesheet" href="/en/_app/items.css"><script defer src="/en/_app/items.js"></script>'
+        html = re.sub(r'<main\b[^>]*>',lambda m:m[0]+block(extra+start),source,count=1)
+        return html.replace('</main>',block(end)+'</main>',1)
+    other = 'en' if lang=='fa' else 'fa'
+    return document(lang,title,start+end,href(r,other) if other in r['languages'] else None)
 
 
 def details(dist, rows, detail):
     for r in rows:
         d = detail[r['url']]
-        name = next(k for k,v in LISTS.items() if r['kind'] in v)
-        for lang in ('en','fa'):
-            def tr(word):
-                return esc(label(lang, word))
-            title = local(r,'title',lang)
-            back = f'<nav class="item-back">{anchor(f"/{lang}/{name}/",label(lang,name))}</nav>'
-            people = ' · '.join(map(tr,d['people'])) or tr('No public credits')
-            block = f'<aside class="item-context"><h2>{tr("Who worked on this")}</h2><p>{people}</p>'
-            block += f'<h2>{tr("Linked items")}</h2>'
-            if not d['links']:
-                block += f'<p>{tr("No linked items")}</p>'
-            for kind in sorted({x['kind'] for x in d['links']}):
-                block += f'<h3>{tr(kind)}</h3><ul>'
-                for other in d['links']:
-                    if other['kind']==kind:
-                        block += '<li>'+anchor(href(other,lang),local(other,'title',lang))+'</li>'
-                block += '</ul>'
-            history = '/git/osos/osos/commits/branch/main/'
-            files = list(dict.fromkeys(d.get('files',[d['path']])))
-            for i, path in enumerate(files,1):
-                suffix = ' '+number(i,lang) if len(files)>1 else ''
-                block += (' · ' if i>1 else '')+anchor(history+path, label(lang,'History')+suffix)
-            block += ' · '+anchor(f'/{lang}/feeds/site.atom', label(lang,'Follow site'))+'</aside>'
-            for orig in [r['url'], *d['legacy']]:
-                url = orig.replace('/en/',f'/{lang}/')
-                path = dist/url.strip('/')/'index.html'
-                if '/entry/' in orig:
-                    if lang not in r['languages']:
-                        continue
-                    body = f'<h1>{esc(title)}</h1><p>{tr(r["status"])} · {tr(r["review"])}</p>'
-                    text = d['body'] if lang=='en' else d.get('body_fa',local(r,'summary',lang))
-                    body += f'<p>{esc(text)}</p>'
-                    if d.get('source'):
-                        body += anchor(f'/{lang}/'+d['source'],tr('FAQ') if d['source']=='faq/' else tr('Questions'))
-                    if d.get('case'):
-                        body += anchor(f'/{lang}/projects/{d["case"]}/',tr('Project'))
-                    if lang == 'en':
-                        body += ''.join('<p>'+esc(x)+'</p>' for x in d.get('why',[]) if x)
-                    write(dist,url,document(lang,title,back+body+block))
-                elif path.is_file():
-                    html = re.sub(r'<!--items-->.*?<!--/items-->', '', path.read_text(), flags=re.S)
-                    html = re.sub(r'<main\b[^>]*>',lambda m:m[0]+'<!--items-->'+back+'<!--/items-->',html,count=1)
-                    extra = '<script defer src="/en/_app/items.js"></script>'
-                    html = html.replace('</main>','<!--items-->'+block+extra+'<!--/items--></main>',1)
-                    path.write_text(html)
+        for lang in r['languages']:
+            url = href(r,lang)
+            path = dist/url.strip('/')/'index.html'
+            source = ''
+            if path.exists():
+                source = re.sub(r'<!--items-->.*?<!--/items-->', '',path.read_text(),flags=re.S)
+                if 'class="item-detail"' in source or 'class="items item-detail"' in source:
+                    source = ''
+            if r['kind']!='proposal':
+                write(dist,url,item_page(dist,r,d,lang,source))
+            if d.get('redirect'):
+                folder = 'ideas' if r['kind'] in ('decision','exploration') else r['kind']+'s'
+                old = f'/{lang}/{folder}/entry/{d["redirect"]}/'
+                redirect = document(lang,local(r,'title',lang),anchor(url,local(r,'title',lang)))
+                write(dist,old,redirect.replace('<head>',f'<head><meta http-equiv="refresh" content="0;url={url}">'))
 
 
-def build(dist, rows=None):
+def doors(dist):
+    graph = json.loads((dist/'api/graph-views.json').read_text())
+    for lang in ('en','fa'):
+        base = f'/{lang}/'
+        links = ' · '.join(anchor(base+k+'/',label(lang,k)) for k in LISTS)
+        path = dist/lang/'idea-map/index.html'
+        if path.exists() and 'class="item-door"' not in path.read_text():
+            archive = base+'idea-map/archive/'
+            html = path.read_text()
+            write(dist,archive,html)
+            door = ('<p class="item-door">'+links+' · '+anchor(archive,label(lang,'Everything on one page'))+'</p>')
+            # The reader wraps its Markdown in an article. Keep its header and the Explorer link.
+            if '<article id="reading"' in html:
+                short = re.sub(r'(<article id="reading"[^>]*>).*?</article>',
+                               lambda m:m[1]+anchor('/explore/#/map',label(lang,'Explorer'))+door+'</article>',
+                               html,count=1,flags=re.S)
+                short = re.sub(r'<details class="toc"[^>]*>.*?</details>', '', short, flags=re.S)
+            else:
+                short = re.sub(r'<h2\b.*?(?=</main>)',lambda m:door,html,count=1,flags=re.S)
+            if short==html:
+                short = html.replace('</main>',door+'</main>',1)
+            path.write_text(short)
+        for node in graph['nodes']:
+            kind = node['kind']
+            if kind not in ('topic','project','person'):
+                continue
+            value = node['id'].split('/')[-1]
+            routes = []
+            if kind=='person':
+                routes.append('people/'+('maintainer' if node.get('author') else value))
+                value = slugify(node['title'])
+            elif kind=='topic':
+                routes.append('wiki-'+value)
+            else:
+                routes.extend(['projects/'+value,'papers/'+value])
+            for route in routes:
+                path = dist/lang/route/'index.html'
+                if not path.is_file():
+                    continue
+                html = path.read_text()
+                if 'class="item-door"' in html:
+                    continue
+                nav = ' · '.join(anchor(base+k+'/?'+urlencode({kind:value}),label(lang,k)) for k in LISTS)
+                path.write_text(html.replace('</main>',f'<nav class="item-door">{nav}</nav></main>',1))
+
+
+def build(dist, rows=None, preview=False):
     if rows is None:
         rows, detail = collect(dist)
         details(dist,rows,detail)
-    rows = order(rows,'recent')
+        doors(dist)
+    rows = sorted(rows,key=lambda r:r['updated'] or '',reverse=True)
     write(dist,'/api/items.json',dump(rows))
-    for name,kinds in LISTS.items():
-        subset = [r for r in rows if r['kind'] in kinds]
-        for kind in kinds:
-            write(dist,'/api/items/'+kind+'.json',dump([r for r in subset if r['kind']==kind]))
-        for lang in ('en','fa'):
-            lists(dist,subset,lang,name)
-    for lang in ('en','fa'):
-        path = dist/lang/'idea-map/index.html'
-        if path.exists() and 'class="item-door"' not in path.read_text():
-            door = '<p class="item-door">'+anchor(f'/{lang}/ideas/',label(lang,'Ideas'))+'</p>'
-            path.write_text(re.sub(r'<main\b[^>]*>',lambda m:m[0]+door,path.read_text(),count=1))
+    limits = read('tools/perf_budgets.yml')
+    totals = {name:sum(r['kind']==kind for r in rows) for name,kind in LISTS.items()}
+    for kind in sorted(set(LISTS.values()) | {r['kind'] for r in rows}):
+        subset = [r for r in rows if r['kind']==kind]
+        compact = dump([{k:v for k,v in r.items() if k not in ('summary','summary_fa','projects','topics')}
+                        for r in subset])
+        write(dist,'/api/items/'+kind+'.json',compact)
+        write(dist,'/api/items/'+kind+'-summaries.json',dump({r['id']:[r['summary'],r['summary_fa']] for r in subset}))
+        if len(subset)>limits['item_index_rows'] or len(compact.encode())>limits['item_index_bytes']:
+            print(f'items warning: {kind} {len(subset)} rows, {len(compact.encode())} bytes exceeds static query budget',file=sys.stderr)
+        if kind in LISTS.values():
+            if sum(bool(r['pinned']) for r in subset)>2:
+                raise ValueError('At most two pinned items per kind')
+            for lang in ('en','fa'):
+                lists(dist,subset,lang,kind+'s',totals,preview)
     for asset in ('items.js','items.css'):
         write(dist,'/en/_app/'+asset,(ROOT/'shell'/asset).read_text())
 
 
 if __name__ == '__main__':
-    build(Path(sys.argv[1]))
+    build(Path(sys.argv[1]),preview='--preview-raise' in sys.argv[2:])

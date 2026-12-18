@@ -25,7 +25,7 @@ links:
   conduct: "/{lang}/code-of-conduct/"
   decision_open: "/{lang}/decisions/#opening-writing"
   faq: "/{lang}/faq/"
-  questions: "/{lang}/questions/"
+  questions: "/{lang}/questions/?tab=help"
   learn: "/{lang}/learn/"
   en_page: "/en/contribute/#paper"
   fa_page: "/fa/contribute/#plain"

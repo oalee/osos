@@ -1,80 +1,82 @@
-# Public item index
+# Public item lists
 
 AI draft, not reviewed by a person.
 
-Run `python3 -B tools/items_index.py DIST` on a clean, unpublished build after
-`ideas.py`, the reader, both problems passes and `papers.py`. The final hook
-runs before top bar injection. It reads `api/graph-views.json` and
-`api/papers.json` from that build. Use a checkout pinned to the intended
-revision with full Git history. The normal release pipeline makes the result
-available under `site/_build/html`. Never point this command at a live symlink.
+Run `python3 -B tools/items_index.py DIST` on clean scratch output after
+the graph, reader, problems, papers and reader question hooks. The build
+hook runs before top bar injection. It reads public sources, Git history,
+`api/graph-views.json` and `api/papers.json`. It uses no editor data.
+The bilingual pages use `shell/items.css`, `shell/items.js` and
+`locales/fa/LC_MESSAGES/items.po`.
 
-## Public JSON
+## Contract
 
 `/api/items.json` is a UTF-8 array sorted by descending update date.
-`/api/items/{kind}.json` contains the same rows for one singular kind.
-Missing dates sort last. Use the root-relative English URL as the row key.
+`/api/items/{kind}.json` has the same order within one kind. To avoid
+downloading summaries on entry, the per-kind file omits both summaries and
+the project and topic display titles. The browser fetches it and
+`{kind}-summaries.json` (public key to English and Persian summary pair)
+when it needs to compute a selection. The per-list `labels.json` supplies
+the localized vocabulary, choices, build dates and counts.
 
-| Field | Type and meaning |
+| Field | Meaning |
 | --- | --- |
-| kind | `idea` (includes explorations), `decision`, `proposal`, `problem` or `question` |
-| title, summary | English text and single-line abstract of at most 165 characters |
-| title_fa, summary_fa | Persian text or null. A translated abstract can link to English-only material. |
-| status | Source status, stage or exploration outcome. Paper questions with an open part stay open. |
-| projects, topics | Arrays of distinct public titles. An empty array means no known association. |
-| created, updated | ISO calendar dates or null. First and last Git committer days for the source, with section comparisons for decisions and explorations and line changes for idea wording. Questions within one paper or proposal share file dates. Multiple answering papers contribute the earliest and latest days. |
-| counts | Integer fields `answers`, `linked`, `facts`, `positions`, `contributors`. Counts cover recorded answers including answering decisions and non-open paper answers, distinct adjacent indexed items in either direction, problem facts, statements and distinct public credits. |
-| languages | Available detail languages, `en` and optionally `fa`. Some source material has only a translated summary. |
-| review | `draft` means AI draft without evidence of human review. `reviewed` requires explicit person review or checked or accepted Q&A answers with named checkers. Acceptance of an idea alone does not certify the text. |
-| url | Canonical index destination. Replace the first `/en/` with `/fa/` for a Persian twin when available. |
+| id, url | Stable public key and root-relative English destination. No raw ledger keys in display text. |
+| kind | idea, problem or question for lists. Proposals, decisions and explorations remain available to linked records. |
+| title, title_fa | Full reader title, up to 90 characters in either language for the three lists. Longer originals with reader titles in site/items.yml appear in the overview. |
+| summary, summary_fa | English abstract and optional Persian abstract. An abstract can be translated even if the answer is available only in English. |
+| status, state | Source stage or status, and open, active, done or aside for the state mark. |
+| pinned, needs | Boolean set by the steward in site/items.yml, and an ordered array of evidence-based needs. Only unfiltered Open pins rows. |
+| area, project, topic | Area key, project keys and topic keys. Prefer the stated area, parent, most frequent known topic area, project area, then platform. |
+| projects, topics | Public display titles for project and topic keys in the full index. |
+| writer, people | Stated AI writer if known, public pen name slugs for filtering. No Git identities. |
+| languages, origin | Available detail languages. Questions distinguish paper from general. |
+| review | reviewed requires a person review or checked or accepted answers with named checkers. The default draft label alone does not establish a need. |
+| created, updated | Earliest and latest Git committer days, ISO or null. Shared ledgers compare sections and idea wording. Questions within a proposal or paper share source dates. History groups by day. |
+| counts | answers, facts, positions, contributors, linked, replies and metoo. Only two appear on a row. A duplicate with same_as points to the original public key and contributes its approved me-too count there. |
 
-The graph builder combines the decisions and exploration ledgers with map
-records, idea wording, proposal pages and approved contributions. Technical
-issues and hidden records stay out. Only confirmed idea-to-problem mappings
-add links. The index also reads problem YAML, standalone Q&A, proposal
-research questions (structured YAML or the Markdown research section),
-public case questions and the papers hook's merged questions. FAQ lists
-refer to existing questions. The decision-derived Q&A stays one row with
-its legacy pages intact. Public credits include record keepers. No editor
-data, Git identities, private messages or collaboration changes are needed.
+An empty source field or a partially complete known step gives `sources`.
+The reactions stage and an empty views mark give `view`. An explicit empty
+proposal list from synthesis onward or an open question gives `proposal`.
+A stated empty Persian field or a missing required translation gives `fa`.
+The literal owner value “not set yet” gives `owner`. Explicitly unreviewed
+text or a draft answer gives `check`. Check-only items sort last in Help.
 
-## Routes and styling
+## Addresses
 
-Both languages have `ideas/` (ideas, decisions and proposals), `problems/`
-and `questions/`. Existing detail pages keep their bodies. Records without
-a plain address receive a summary under the list's `entry/<title-slug>/`.
-Changing a title can change that address. Duplicate addresses stop the build.
-The map stays available with a link to Ideas. History opens the public forge.
-Follow uses the site Atom feed, which covers site activity broadly.
+The existing problem, Q&A and research routes keep their bodies and anchors.
+Other pages use the public key, such as `/en/ideas/i-017/`.
+`site/item-redirects.yml` freezes the former ITEMS-01 title slugs.
+Keep FAQ source keys and proposal question ids stable. The old Markdown
+proposal without ids uses question positions, so append there and preserve
+the numbering. English-only answers are marked on Persian lists.
 
-Static navigation offers 50 rows per page, `page/2/` onward and `browse/`
-for individual facet and sort pages. JavaScript enables combinations and
-text search, e.g. `/en/ideas/?q=science&kind=idea&status=proposed&sort=linked`.
-Other parameters are `project`, `topic`, `language`, `reviewed` (draft or
-reviewed) and `page`. Counts ignore the current facet's own selection.
-Search folds Arabic and Persian letter variants and spacing. Sort values
-are `recent` (updated), `newest` (created), `linked` (descending link count)
-and `help` (unreviewed first, then unanswered, then fewer contributors).
-The detail breadcrumb restores the local list address from `from`.
+The kind switch links Problems, Questions and Ideas. Open is the default.
+For example, `/fa/problems/?tab=help&area=science&needs=sources&sort=new&page=4`.
+Other tabs are new, active and closed. The time window lives in site/items.yml.
+Filters use q, area, project, topic, status, needs, lang, checked, origin
+and person. Repeat a facet to match any value within it. Different facets
+must all match. Sort values are active, new, old and linked. The area tree
+at map=1 shows the visible page and selection size, with a link to Explorer.
+The item breadcrumb restores a local list URL and row from the from parameter.
+Without scripts, browse/ holds the tabs, single values, sorts and numbered
+pages of 50. The old long map text is at idea-map/archive/.
 
-Fable can style `.items`, `.item-filter`, `.item-total`, `.item-list`,
-`.item-row`, `.item-summary`, `.item-meta`, `.item-kind`, `.item-status`,
-`.item-review`, `.item-project`, `.item-counts`, `.item-pages`,
-`.item-back` and `.item-context`. Keep static and enhanced rows consistent.
-Persian UI and abstracts use `locales/fa/LC_MESSAGES/items.po` and the
-existing translation parser alongside source translations.
+## Offline checks
 
-## Offline verification
+Run `python3 -B tests/test_items_index.py` with NODE pointing to Node for
+the client checks. It builds 10,000 normalized fixture rows per kind in both
+languages. The first-visit gzip measurement includes HTML, labels, CSS and
+JavaScript before the shared shell. Per-kind limits in tools/perf_budgets.yml
+warn about the need for a future query service. No service starts.
 
-Run `python3 -B tests/test_items_index.py` with optional `NODE` pointing
-to Node for the client simulation. `python3 -B tests/items_fixture.py`
-prints 5,000 synthetic rows. The timed test covers JSON, bilingual lists,
-all static facet and sort pages and pagination from normalized rows. Its
-budgets are 15 seconds, 100 KB raw and 15 KB gzip for the first English
-list before shared shell injection. Browser layout and full site build
-time require separate integration checks.
+Run `python3 -B tests/pw_items.py` with Playwright and cached Chromium for
+route-intercepted mobile and desktop checks, including a fourfold CPU slowdown.
+The integrated landing journey is in tests/pw_journeys.py.
 
-When the reader Q&A hook is present, the index also reads its curated
-`site/reader-questions.yml`. It includes the additional FAQ answers and
-only the public paper entries selected by the papers hook. Plain-language
-questions and their corresponding research questions link to one another.
+## Decisions for the author
+
+Public raising and discussion remain closed. Only the explicit scratch
+build flag `--preview-raise` adds a local duplicate search and a form with
+no submission. Follow links to the existing site feed. Browser following,
+per-item feeds, a query service and site-wide search changes are separate tasks.

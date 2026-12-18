@@ -1,0 +1,13 @@
+# AI draft, not reviewed by a person. Reader titles for longer source questions.
+recent_days: 14
+pinned: [personal-learning-at-scale]
+titles:
+  i-067: ["A workspace for each paper, with questions, ideas, results and experiments"]
+  proposal-wlf-research-methodology-1: ["How do sampling and clustering choices change each group’s share?"]
+  proposal-wlf-research-methodology-3: ["How did each group use persuasion in tweets before and after September 2022?"]
+  proposal-wlf-research-methodology-4: ["When do bursts of a slogan start, and which group starts them?"]
+  proposal-wlf-research-methodology-5: ["Can a model identify persuasion in Persian tweets as reliably as people?", "مدل در تشخیص روش‌های اقناع در توییت‌های فارسی چقدر با انسان اختلاف دارد؟"]
+  proposal-digital-democracy-iran-rq1: ["What helped or harmed people in online debates under authoritarian rule?", "در گفت‌وگوی آنلاین زیر حکومت استبدادی چه چیزی سودمند یا زیان‌بار بوده است؟"]
+  proposal-digital-democracy-iran-rq2: ["What safeguards protect participants and their families in online debates?", "چگونه از شرکت‌کنندگان و خانواده‌هایشان محافظت کنیم و چه داده‌هایی نگیریم؟"]
+  proposal-digital-democracy-iran-rq3: ["Will diaspora groups participate, find agreement and detect manipulation?", "آیا ایرانیان خارج از کشور شرکت می‌کنند و توافق یا دست‌کاری را می‌بینند؟"]
+  proposal-digital-democracy-iran-rq4: ["Which lessons from debate in democracies apply under authoritarian rule?", "کدام تجربه‌های گفت‌وگوی جمعی در دموکراسی‌ها در شرایط استبدادی کاربرد دارند؟"]

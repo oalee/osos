@@ -420,7 +420,7 @@ doors:
   - {id: learn, label: Learn, label_fa: "یادگیری", target: "/en/learn/", match: ["/en/learn/", "/en/what-is-science/", "/en/what-is-open-science/", "/en/what-is-open-source/", "/en/open-source-open-science/", "/en/video/", "/en/wiki/", "/en/wiki-", "/explore/#/knowledge", "/explore/#/v/knowledge", "/explore/#/r/topic/", "/explore/#/r/research/", "/en/people/", "/explore/#/people"]}
   - {id: research, label: Research, label_fa: "پژوهش", target: "/en/projects/", match: ["/en/projects/", "/en/case/", "/en/questions/"]}
   - {id: papers, label: Papers, label_fa: "مقاله‌ها", target: "/en/papers/", match: ["/en/papers/", "/en/wlf-paper/", "/en/osos-paper/"]}
-  - {id: ideas, label: Ideas, label_fa: "ایده‌ها", target: "/explore/#/ideas", match: ["/explore/#/ideas", "/explore/#/views"]}
+  - {id: ideas, label: Ideas, label_fa: "ایده‌ها", target: "/en/ideas/", match: ["/en/ideas/", "/explore/#/ideas", "/explore/#/views"]}
   - {id: problems, label: Problems, label_fa: "مسئله‌ها", target: "/en/problems/", match: ["/en/problems/"]}
   - {id: about, label: About, label_fa: "درباره", target: "/en/about/", match: ["/en/about/", "/en/governance/", "/en/vision/", "/en/how-it-works/", "/en/roadmap/", "/en/decisions/", "/en/finances/", "/en/provenance/", "/en/contribute/", "/en/dashboard/", "/versions/", "/edit/", "/git/", "/explore/#/osos", "/explore/#/status", "/explore/#/me"]}
 # not shown in the bar until a reader can send something (SYSTEM-REDESIGN 3.4); tools/inject_topbar.py reads `add` only when `show_add: true`
