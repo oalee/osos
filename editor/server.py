@@ -29,7 +29,7 @@ except Exception:   # the word list is optional for the editor; publishing refus
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-import marks
+import marks, features, inbox
 from say import reader_reports, join_requests
 
 REPORT_ROUTES = {"/api/reader-reports/appeal", "/api/reader-reports", "/api/reader-reports/inbox"}
@@ -201,8 +201,11 @@ def show_message(body):
 HOOK_RE = r"\{>>[cs][a-z0-9]{4,8}<<\}"
 
 
-def require_decider(user):
-    if user.get("role") != "author" or (accounts.DB and (
+def require_decider(user, fid=None):
+    person = features.identity(user)
+    if fid and "roles" in user and person.role(fid.partition("/")[0]) != "author":
+        raise Api(403, "Only the author of this paper can decide")
+    if person.ai or user.get("role") != "author" or (accounts.DB and (
             not isinstance(user, auth.PersonSession) or os.environ.get("OSOS_MADE_BY") != "person")):
         raise Api(403, "A signed-in human author is required")
 
@@ -251,13 +254,13 @@ class Store:
                 sys.exit("sandbox root must be a root that is neither private nor blind")
             if not (self.roots[sl] / sandbox.START).exists():
                 sandbox.seed(self.roots[sl])
-        self.paragraph_comments = cfg.get("paragraph_comments") is True
+        self.paragraph_comments = features.enabled(cfg, "paragraph_comments")
         self.proposals = proposals.cfg_of(cfg, self.sandbox, self.review_dir)   # W1 to W4: "Propose a change", on the allow-list only (proposals.py; never the WLF study)
         self.reports = None
-        if cfg.get("reader_reports") is True and self.proposals:
+        if features.enabled(cfg, "reader_reports") and self.proposals:
             for label, space in self.proposals["spaces"].items():
                 if (space["slug"] == reader_reports.PAPER and label not in self.private | self.blind
-                        and not proposals.forbidden(label, space["main"], space["slug"], *space["docs"])):
+                        and not proposals.forbidden(label, self.projects.get(label), space["main"], space["slug"], *space["docs"])):
                     self.report_label = label
                     key = hashlib.sha256(b"reader-reports:" + self.secret.encode()).digest()
                     self.reports = reader_reports.Queue(self.review_dir / "reader-reports", key,
@@ -580,6 +583,8 @@ class Store:
         p = (root / rel).resolve()
         if root not in p.parents or any(part.startswith(".") for part in Path(rel).parts):
             raise Api(404, "Unknown file")
+        if proposals.forbidden(label, p, self.projects.get(label)):
+            raise Api(403, "Paper unavailable")
         if not p.is_file():
             raise Api(404, "File not found")
         for paper in self.review_papers:
@@ -588,12 +593,16 @@ class Store:
         return label, root, p
 
     def can_open(self, user, label):
+        if proposals.forbidden(label, self.roots.get(label), self.projects.get(label)):
+            return False
         if label in self.paper_labels and (user.get("guest") or user.get("sandbox")):
             return False   # an open paper's own text is for invited people, never for a guest
+        if label in self.copies:
+            c = self.copies[label]
+            return c["uid"] == user["id"] and self.can_open(user, c["root"])
         if "*" in user["roots"] or label in user["roots"]:
             return True
-        c = self.copies.get(label)   # a copy is opened by the person it belongs to, and by nobody else
-        return bool(c and c["uid"] == user["id"])
+        return False
 
     def hidden_for(self, user, label, rel):
         """J3: files a reviewer is not invited to read, by config: "reviewer_files" {root label: [globs]} lists the ONLY files she may open,
@@ -643,6 +652,8 @@ class Store:
                 pos = lambda r: next((i for i, g in enumerate(allow) if fnmatch.fnmatch(r, g)), len(allow))
                 rels = sorted(rels, key=lambda r: (pos(r), r))
             for rel in rels:
+                if proposals.forbidden(rel):
+                    continue
                 if (root / rel).is_file() and not any(x.startswith(".") for x in Path(rel).parts) and not self.hidden_for(user, label, rel):
                     out.append({"id": f"{label}/{rel}", "root": label, "path": rel, "title": self.file_title(root / rel)})
         return out
@@ -710,7 +721,12 @@ class Store:
         counts = {}
         for label, paper in self.review_papers.items():
             if self.can_open(user, label) and not self.hidden_for(user, label, paper["doc"]):
-                threads = self.threads.load(label + "/" + paper["doc"])
+                if proposals.forbidden(self.projects.get(label), self.roots[label] / paper["doc"]):
+                    continue
+                try:
+                    threads = self.threads.load(label + "/" + paper["doc"])
+                except Exception:
+                    continue  # omit an unavailable count, For you reports the failure
                 counts[paper["slug"]] = sum(t.get("status") == "open" and
                     t.get("kind") in ("comment", "suggestion") for t in threads.values())
         return counts
@@ -1267,7 +1283,7 @@ class Store:
         if user["role"] != "author":
             raise Api(403, "Only the author can publish what a reviewer raised")
         if accounts.DB:
-            require_decider(user)
+            require_decider(user, fid)
         if label not in self.projects:
             raise Api(404, "This project has no public store set up")
         import tempfile as _t
@@ -1338,8 +1354,10 @@ class Store:
         return out
 
     def thread_action(self, fid, user, d):
-        if d.get("action") == "decide":
-            require_decider(user)
+        if features.identity(user).ai:
+            raise Api(403, "Agent credentials are draft-only")
+        if d.get("action") in ("decide", "resolve", "undo_decide"):
+            require_decider(user, fid)
         label, root, p = self.resolve(fid, user)
         act = d.get("action")
         tid = d.get("tid") or ""
@@ -1349,7 +1367,7 @@ class Store:
         me = {"uid": user["id"], "who": self.nm(user, fid), "t": review.now()}
         counters = {"comments": 0, "replies": 0, "suggestions": 0}
         change_of = ["comment"]   # for the commit trailer; "decide" becomes accept or decline below
-        cr = {"names": [], "ids": []}   # W4: who proposed what was just accepted, and in which change request
+        changed = []
         cr = {"names": [], "ids": []}   # W4: who proposed what was just accepted, and in which change request
 
         def fn(th):
@@ -1384,6 +1402,7 @@ class Store:
                                    "section": sec, "quote": "", "before": "", "after": "", "messages": []}
                 t["messages"].append({**me, "text": text, **({"flagged": True} if warn else {})})
                 change_of[0] = "discuss"; counters["replies"] = 1
+                changed.append(t)
                 d["tid"] = did
                 return
             if act == "to_question":   # G7: the author turns one message of a discussion into a question of the margin
@@ -1417,6 +1436,8 @@ class Store:
             t = th.get(tid)
             if not t:
                 raise Api(404, "No such thread")
+            if act in ("reply", "resolve", "decide"):
+                changed.append(t)
             if act == "reply":
                 if not text:
                     raise Api(400, "Empty reply")
@@ -1447,7 +1468,7 @@ class Store:
                     raise Api(409, "This was already decided.")
                 t["status"] = st; t["closed_by"] = self.nm(user, fid); t["closed"] = me["t"]
                 change_of[0] = "accept" if st == "accepted" else "decline"
-                if st == "rejected" and text:
+                if text:
                     t["reason"] = text[:300]
                 if t.get("change"):
                     proposals.refresh(th, t["change"]); cr["names"], cr["ids"] = self.credit(th, [tid])
@@ -1482,6 +1503,7 @@ class Store:
             if change_of[0] != "comment" or tid: e["change"], e["thread"] = change_of[0], tid or None
             if cr["ids"]: e["suggested_by"], e["change_request"] = cr["names"], cr["ids"]
         commit = self.flush(fid, user["id"])
+        inbox.record(self, fid, changed)
         return {"threads": self.thread_list(fid, self.document(fid, p)), "commit": commit}
 
     def credit(self, th, tids):
@@ -1499,9 +1521,11 @@ class Store:
         return [f"Suggested-by: {n}" for n in cr["names"]] + [f"Change-request: {c}" for c in cr["ids"]]
 
     def decide_many(self, fid, user, items):
-        require_decider(user)
+        require_decider(user, fid)
         cr = {"names": [], "ids": []}
         label, root, p = self.resolve(fid, user)
+
+        changed = []
 
         def fn(th):
             for tid, st, why in items:
@@ -1510,7 +1534,8 @@ class Store:
                     raise Api(409, "A proposed change is decided in the Changes list, so that exactly the submitted wording is used.")
                 if t and t["kind"] == "suggestion" and st in ("accepted", "rejected") and t["status"] == "open":
                     t["status"] = st; t["closed_by"] = self.nm(user, fid); t["closed"] = review.now()
-                    if st == "rejected" and why:
+                    changed.append(t)
+                    if why:
                         t["reason"] = str(why).strip()[:300]
             for c in {th[i[0]].get("change") for i in items if i[0] in th}:
                 if c: proposals.refresh(th, c)
@@ -1522,12 +1547,16 @@ class Store:
             e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": self.nm(user, fid), "comments": 0, "replies": 0, "suggestions": 0})
             e["decided"] = e.get("decided", 0) + len(items); e["last"] = time.time(); e["change"] = chg; e["thread"] = ",".join(i[0] for i in items) or None
             if cr["ids"]: e["suggested_by"], e["change_request"] = cr["names"], cr["ids"]
+        inbox.record(self, fid, changed)
         return {"threads": self.thread_list(fid, self.document(fid, p))}
 
     # ---- W1 to W4: propose a change (the practice room only; proposals.py) ----------------------------------------------------------
     def report_author(self, user):
-        return bool(self.reports and user and user.get("role") == "author" and not user.get("guest")
-                    and not user.get("sandbox") and self.can_open(user, self.report_label))
+        return bool(self.reports and user and not features.identity(user).ai
+                    and features.identity(user).role(self.report_label) == "author"
+                    and not user.get("guest") and not user.get("sandbox")
+                    and self.can_open(user, self.report_label)
+                    and not proposals.forbidden(self.projects.get(self.report_label), self.roots[self.report_label]))
 
     def space_for(self, user):
         """The place where this person may propose a change, or None: a practice guest has the practice room; an invited reviewer has the open papers she can open.
@@ -1777,7 +1806,7 @@ class Store:
     def change_decide(self, fid, user, d):
         """Accept or decline paragraphs of a change request. Under the save lock: the open suggestions must be open and their marks in the text must be exactly the
         submitted ones; then the text, the decisions and the credit are written together and committed as one change; if anything fails, all of it is put back."""
-        require_decider(user)
+        require_decider(user, fid)
         status = d.get("status")
         tids = list(dict.fromkeys(str(x) for x in d.get("tids") or []))
         reason = " ".join(str(d.get("reason") or "").split())[:300]
@@ -1824,14 +1853,17 @@ class Store:
             chg = "accept" if status == "accepted" else "decline"
             now = review.now()
 
+            decided = []
+
             def fn(th2):
                 for tid in tids:
                     t = th2.get(tid)
                     if not t or t["status"] != "open":
                         raise Api(409, "This was already decided. Reload to see the latest.", stale=True)
                     t["status"] = status; t["closed_by"] = name; t["closed"] = now
-                    if status == "rejected": t["reason"] = reason
-                    else: t["landed"] = " ".join((t.get("new_plain") or "").split())
+                    decided.append(t)
+                    if reason: t["reason"] = reason
+                    if status == "accepted": t["landed"] = " ".join((t.get("new_plain") or "").split())
                 for c in {th2[i].get("change") for i in tids}:
                     if c: proposals.refresh(th2, c)
 
@@ -1863,6 +1895,7 @@ class Store:
                 with self.lock:
                     self.pending.pop((fid, user["id"]), None)
                 raise
+            inbox.record(self, fid, decided)
             token = secrets.token_urlsafe(9)
             self.undo[token] = {"fid": fid, "uid": user["id"], "version": hashlib.sha1(new.encode()).hexdigest(), "before": cur, "snap": snap, "status": status}
             while len(self.undo) > 50: self.undo.pop(next(iter(self.undo)))
@@ -1870,7 +1903,7 @@ class Store:
 
     def change_undo(self, fid, user, token):
         """Undo of a decision right after it: only while the text is exactly as the decision left it."""
-        require_decider(user)
+        require_decider(user, fid)
         u = self.undo.get(token)
         if user["role"] != "author" or not u or u["fid"] != fid or u["uid"] != user["id"]:
             raise Api(409, "This can no longer be undone.", stale=True)
@@ -2070,6 +2103,19 @@ def make_handler(store, port, public_host):
             if host not in allowed_local and host != public_host:
                 raise Api(403, "Bad host")
 
+        def collaboration_target(self, path, data):
+            if not isinstance(data, dict):
+                raise Api(400, "Invalid request")
+            for key in ("id", "root", "label", "copy", "paper", "slug", "doc", "start", "project"):
+                target = data.get(key)
+                if isinstance(target, str):
+                    label = target.partition("/")[0]
+                    if proposals.forbidden(target, getattr(store, "projects", {}).get(label),
+                                           getattr(store, "roots", {}).get(label)):
+                        raise Api(403, "Paper unavailable")
+            if path in ("/api/inbox", "/api/inbox/read") and not features.enabled(store.cfg, "inbox"):
+                raise Api(404, "Not found")
+
         def user(self):
             if "Authorization" in self.headers:
                 raise Api(403, "Agent credentials are draft-only")
@@ -2086,15 +2132,15 @@ def make_handler(store, port, public_host):
 
         def join_inbox(self):
             user = self.user()
-            if not user or not auth.is_real_author(user):
-                raise Api(403, "Author only")
-            require_decider(user)
             if not join_requests.enabled():
                 raise Api(404, "Requests closed")
+            if not inbox.can_join(user):
+                raise Api(403, "Author only")
+            require_decider(user)
             try:
-                inbox = join_requests.Inbox(join_requests.DEFAULT_PENDING)
+                requests = join_requests.Inbox(join_requests.DEFAULT_PENDING)
                 if self.command == "GET":
-                    return self.send(200, inbox.listing())
+                    return self.send(200, requests.listing())
                 if (self.headers.get("X-OSOS-Editor") != "1" or self.headers.get_content_type() != "application/json"
                         or urlparse(self.headers.get("Origin", "")).netloc != self.headers.get("Host")):
                     raise Api(403, "Same site only")
@@ -2102,7 +2148,7 @@ def make_handler(store, port, public_host):
                 if (not re.fullmatch("[0-9]{1,4}", length) or int(length) > 8192
                         or self.headers.get("Transfer-Encoding") or len(self.headers.get_all("Content-Length")) != 1):
                     raise Api(413, "Check decision size")
-                inbox.decide(json.loads(self.rfile.read(int(length)), object_pairs_hook=join_requests.unique))
+                requests.decide(json.loads(self.rfile.read(int(length)), object_pairs_hook=join_requests.unique))
                 return self.send(200, {"ok": True})
             except (ValueError, RecursionError):
                 raise Api(400, "Check decision or reload the inbox")
@@ -2167,6 +2213,8 @@ def make_handler(store, port, public_host):
                 if (data["version"] != activity["version"]["number"] or not activity.get("propose_url")
                         or data["anchor"] not in re.findall(r'<p id="(p-[a-z0-9-]+)">', page)):
                     raise ValueError()
+                if features.enabled(store.cfg, "inbox") and features.identity(self.user()).test:
+                    data["test_account"] = True
                 receipt = queue.submit(self.client(), **data)
                 return self.send(201, {"receipt": receipt})
             except reader_reports.Full:
@@ -2196,6 +2244,8 @@ def make_handler(store, port, public_host):
             try:
                 self.guard()
                 u = urlparse(self.path)
+                if u.path.startswith("/api/"):
+                    self.collaboration_target(u.path, {k: v[0] for k, v in parse_qs(u.query).items()})
                 if u.path == "/api/join/inbox":
                     return self.join_inbox()
                 if u.path in REPORT_ROUTES:
@@ -2224,16 +2274,37 @@ def make_handler(store, port, public_host):
                 q = {k: v[0] for k, v in parse_qs(u.query).items()}
                 if u.path == "/api/comments":
                     return self.send(200, comments.request(store, usr, q, False, Api))
+                if u.path == "/api/inbox":
+                    if not inbox.available(store, usr):
+                        raise Api(404, "Not found")
+                    if not q:
+                        return self.send(200, inbox.project(store, usr))
+                    if q == {"count": "1"}:
+                        view = inbox.project(store, usr, count_only=True)
+                        return self.send(200, {} if view["errors"] else {"waiting": len(view["waiting"])})
+                    if set(q) == {"id", "proposal"} and dict(inbox.allowed(store, usr)).get(q["id"]) == "author":
+                        store.resolve(q["id"], usr)
+                        with store.lock, review._LOCK:
+                            threads = store.threads.load(q["id"])
+                            change = threads.get(q["proposal"])
+                            if (change and change["kind"] == "change" and change["status"] == "open"
+                                    and change.get("uid") != usr["id"]):
+                                return self.send(200, store.request_status(threads, change))
+                    raise Api(404, "Not found")
                 if u.path == "/api/me":
                     return self.send(200, {k: usr.get(k) for k in ("id", "role", "color", "roots", "start")} | {"handle": store.handle(usr["id"]), "guest": bool(usr.get("guest")), "name": store.nm_any(usr), "local": bool(usr.get("local")),
                                                                                                                   "blind": any(store.is_blind(l) for l in store.roots if store.can_open(usr, l)),
                                                                                                                   "pending_reviews": store.pending_reviews(usr),
+                                                                                                                  "features": features.switches(store.cfg),
+                                                                                                                  "inbox_available": inbox.available(store, usr),
                                                                                                                   "projects": {l: p for l, p in store.projects.items() if l in store.roots and store.can_open(usr, l)},
                                                                                                                   "publish": [l for l in store.publish_roots if l in store.roots and store.can_open(usr, l)] if usr["role"] == "author" and not usr.get("guest") else [],
-                                                                                                                  "join_requests": auth.is_real_author(usr) and join_requests.enabled(),
+                                                                                                                  "join_requests": inbox.can_join(usr) and join_requests.enabled(),
                                                                                                                   "comment_papers": comments.available(store, usr),
                                                                                                                   "reader_reports": store.report_author(usr), "promote": usr["role"] == "author", "question": usr.get("question"), "proposals": store.copy_info(usr)})
                 if u.path == "/api/collab/auth":
+                    if features.identity(usr).ai:
+                        raise Api(403, "Agent credentials are draft-only")
                     label, root, p = store.resolve(q.get("id"), usr)
                     if usr["role"] != "author" or proposals.forbidden(label, root, p, store.projects.get(label)):
                         raise Api(403, "Live typing is for authors")
@@ -2324,6 +2395,8 @@ def make_handler(store, port, public_host):
             try:
                 self.guard()
                 path = urlparse(self.path).path
+                if path.startswith("/api/"):
+                    self.collaboration_target(path, {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()})
                 if accounts.DB and path == "/api/agent/draft":
                     key = self.headers.get("Authorization", "")
                     n = int(self.headers.get("Content-Length", "0"))
@@ -2372,6 +2445,9 @@ def make_handler(store, port, public_host):
                 if n > MAX_BYTES * 2:
                     raise Api(413, "Too large")
                 d = json.loads(self.rfile.read(n) or b"{}")
+                self.collaboration_target(path, d)
+                if features.identity(usr).ai:
+                    raise Api(403, "Agent credentials are draft-only")
                 if path == "/api/guest":
                     if usr["role"] != "author" or usr.get("guest"):
                         raise Api(403, "Only the author can invite guests")
@@ -2385,6 +2461,20 @@ def make_handler(store, port, public_host):
                     return self.send(200, {"id": uid, "pseudonym": pseudonym.get(root, uid), "role": role, "root": root, "token": token})
                 if path != "/api/presence" and not limits.ok(("w", usr["id"]), 60):
                     raise Api(429, "Too many changes in a minute. Wait a few seconds.")
+                if path == "/api/inbox/read":
+                    if not inbox.available(store, usr):
+                        raise Api(404, "Not found")
+                    if (not origin or self.headers.get_content_type() != "application/json"
+                            or not isinstance(d, dict) or set(d) != {"event"}
+                            or not isinstance(d["event"], str) or not re.fullmatch("[0-9a-f]{64}", d["event"])):
+                        raise Api(400, "Check the event")
+                    result = inbox.project(store, usr, d["event"])
+                    for row in result["yours"]:
+                        if row.get("event") == d["event"]:
+                            return self.send(200, row)
+                    if result["errors"]:
+                        raise Api(503, "Retry")
+                    raise Api(404, "Not found")
                 if path == "/api/comments":
                     return self.send(200, comments.request(store, usr, d, True, Api))
                 if path == "/api/presence":
