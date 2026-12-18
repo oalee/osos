@@ -151,7 +151,9 @@ Carrying ideas further…      Version 2 · AI draft
 
 [Landing](../../../osos-coordination/ux-codex-shots/release-en-390-home.png) · [Guide](../../../osos-coordination/ux-codex-shots/release-en-390-contribute.png) · [Paper](../../../osos-coordination/ux-codex-shots/release-en-390-paper.png)
 
-The landing promises that anyone can propose a fix. The first suggestion link concerns the film and the main body lacks a direct Contribute link. The guide explains the invitation rule, then its “Found an error?” link leads back to the same guide. On the branch, `fromReading` checks the paper, starts or opens a copy and tries to match a paragraph. The send dialog explains that everyone invited to the paper can see the submission. `proposalPage` already contains a useful per-paragraph receipt with reasons, but its return link goes to the English paper root. After a language switch or a partial decision, the originating passage is easy to lose.
+The landing promises that anyone can propose a fix. The first suggestion link concerns the film and the main body lacks a direct Contribute link. The guide explains the invitation rule, then its “Found an error?” link leads back to the same guide.
+
+On the branch, `fromReading` checks the paper, starts or opens a copy and tries to match a paragraph. The send dialog explains that everyone invited to the paper can see the submission. I rechecked the source on main at `14148cc`. The copy remembers the language and passage and now highlights the matched paragraph across editor redraws. The return gap is in `proposalPage`. Its useful per-paragraph receipt gives reasons, but its return link goes to the English paper root. Preserve the same return target through the decision.
 
 ```text
 Civic technology › Method · Your copy · Saved, unsent
@@ -164,7 +166,7 @@ Accepted · Awaiting publication        → [See credited version]
 
 [Google Docs suggestions](https://support.google.com/docs/answer/6033474?hl=en) let the owner decide on a proposed change while the original stays readable. Give the author a shared-text jump and the invited reviewer a clearly named copy. A visitor without access needs the invitation rule and a way back to the same paper.
 
-**One run · Resume strip (C4).** Use the existing authorized status in the private view. Test Home → About → Contribute → eligible English paper → paragraph → copy → summary, evidence and AI disclosure → send → receipt → human decision → credited version after release. Return to the language and passage of origin when possible. On a lost or ambiguous anchor require reselection. Cover wrong paper, stale grant, a revised decline and pending publication. No editing WLF, no identities in public links.
+**One run · Receipt return (C4).** Carry the existing reading target into the authorized receipt. Resolve the public destination from the paper, language and anchor, without putting the private proposal in the URL. Test Home → About → Contribute → eligible English paper → paragraph → copy → summary, evidence and AI disclosure → send → receipt → human decision → credited version after release. On a lost or ambiguous anchor offer the paper in the original language and require reselection. Cover wrong paper, stale grant, a revised decline and pending publication. No editing WLF, no identities in public links.
 
 ## 7 · Developer · A good first task ends before someone can accept it
 
@@ -214,10 +216,12 @@ Vision · Six examples · Spacing is illustrative
 [Open this episode in Knowledge]       [Read all six in order]
 
 Knowledge    [Connections] [Through time] [Dated list]
+Whole history  |--------- [1650 – 1980] ---|   [−] [+] [Fit]
+               [Earlier window] [Later window] [Even years]
 Earlier       1687          1912 1915                1960s    Later →
-Physics         o Newton           o Einstein
-Earth science                  o proposal ········ [new evidence]
-                               ^ selected          [Open questions]
+Physics         o Newton           o Einstein         [Open questions]
+Earth science                  o proposal ···· [evidence] [Open questions]
+                               ^ selected
 1912 · Continental drift    [Source] [What changed?] [Related work]
 Other records   Date unknown (4)   [Show separately]
 ```
@@ -227,15 +231,15 @@ Other records   Date unknown (4)   [Show separately]
 - Keep time left to right in both languages as requested. Mirror the surrounding controls and prose in Farsi, isolate dates, and label the axis ends «گذشته» and «امروز». Use “Earlier” and “Later” on narrow screens so arrow direction is never the only clue.
 - Default to a linear window around the selected event. A whole-history overview can compress eras if breaks and scale changes are visible. A thousand-pixel span across 1,200 years gives 1912 and 1915 just 2.5 pixels of separation. Give them separate label rows or a cluster with both dates. Keep the selected event fixed on zoom.
 - Place events by historical date, never by date entered into OSOS. Show ranges as bands, flag approximations and keep undated events outside the scale. Show connections for the selection, with a verb, evidence and a visible disputed state when needed. Separate the proposal, later evidence and uptake by a community. Adjacency alone establishes none of these.
-- At 390 start with the dated list, a small axis and a full-width detail below. At 1280 show a selected field, a comparison field and side details. Keep selection across list, graph, language and Back. Offer source, question and paper links without requiring drag or hover.
+- For a link to a specific event at 390, start with the dated list, a small axis and a full-width detail below. At 1280 keep related fields visible beside the selected one. Keep selection across list, graph, language and Back. Offer source, question and paper links without requiring drag or hover. The overview and episode have different starting points, as explained in the comparison below.
 
 **My alternative.** Compare [a focused desktop window](../../../osos-coordination/ux-codex-shots/mock-time-1280.png) with [the selected event first on a Persian phone](../../../osos-coordination/ux-codex-shots/mock-time-390.png). Both show the same three-event excerpt. The phone retains the left-to-right ruler while the Persian text runs right to left. The dated list puts the explanation and its source link above the next event. The dashed link denotes later evidence in this sketch. Its verb is visible because the Vision legend uses dashes differently.
 
-**One run · Six-event fixture.** Compare a relabelled tree and a linked, keyboard-operable time strip using the same six moments. Include a separate undated fixture and a disputed link. Test no-script list, reduced motion, zoom collisions and restoration after Back. Ask readers to order three events and explain which link carries evidence. Keep historical copy private pending review.
+**One run · From tree to selected event.** Reuse Fable's prototype in scratch. Map each of the six Vision stops to a specific episode by a stable public link. Give the last stop a descriptive name. Resolve approximate dates consistently before linking. Enter phone and desktop views, switch to the list and go Back. Test keyboard, no-script list and reduced motion. Ask readers to order three events and explain which link carries evidence. Keep historical copy private pending review.
 
 ## Where I agree / disagree with Fable
 
-I recorded the original ranks and wireframes before reading the revised designs. I then checked `fable/scale` at `6f505fa`, both design documents, their mocks and Fable's written response in `ux-fable-on-codex.md`. These are my responses to the revisions. The proposals above incorporate the changes I accept.
+I recorded the original ranks and wireframes before reading the revised designs. I then checked `items-at-scale.md` and `collaboration-layer.md` on `fable/scale` at `6f505fa`, their mocks and Fable's written response in `ux-fable-on-codex.md`. These are my responses to the revisions. The proposals above incorporate the changes I accept.
 
 ### Items at scale, §§3–8 and 11
 
@@ -268,19 +272,37 @@ I also checked the later `contribution-journeys.md` §8. The proposed keyboard p
 
 ### Science through time
 
-I reviewed an isolated copy of Fable's in-progress prototype from the timegraph checkout. Its own check counted 53 moments and 22 links. These are draft design observations, without a historical fact check. The images use the release shell assets and omit the build's navigation injection.
+I read `science-through-time.md` and the teaser proposals on `fable/timegraph` at `8c9a614`, including §6 and Fable's reply to §9. I rendered isolated copies during development and compared the revised source with the commit. Its own check counted 53 moments and 22 links. The images use the release shell assets and omit the build's navigation injection. This is a review of the interface and the claims its labels communicate. Historical verification is outstanding.
 
 [Desktop selection](../../../osos-coordination/ux-codex-shots/prototype-en-1280-episode.png) · [Persian phone overview](../../../osos-coordination/ux-codex-shots/prototype-fa-390-overview.png) · [Same episode on phone](../../../osos-coordination/ux-codex-shots/prototype-fa-390-episode.png) · [Dated list](../../../osos-coordination/ux-codex-shots/prototype-en-390-list.png)
 
 | Point | Keep | Change and test |
 |---|---|---|
-| T1 · Direction | The requested left-to-right time axis with RTL prose, localized dates and explicit direction text. Fable's scale review reasonably asks for evidence from Persian readers. | Test both orientations in private, counterbalancing the order. Measure first-date errors and ability to locate “today”. Keep the requested direction as baseline. |
-| T2 · Scale | Lanes and a density-adjusted overview make crowded periods navigable. | “Stretched where more happened” conflates coverage with scientific activity. Say “More space for periods with more entries”. Show visible breaks and an equal-years option. Ask which interval was longer before and after the switch. |
+| T1 · Direction | The author chose left-to-right time in both languages. Keep RTL prose, localized dates and explicit direction text. | Ask Persian readers to locate the earliest record and today, then move one step later. Give the card buttons words. Right arrow in the plot stays within a field, while the card's right arrow can change fields. |
+| T2 · Scale | Lanes, a density-adjusted overview and the existing even-years switch make crowded periods navigable. | “Stretched where more happened” conflates coverage with scientific activity. Say “More space for periods with more entries”. Mark changes of scale explicitly. Ask which interval was longer before and after the switch. |
 | T3 · Return | A dated list without scripts, direct selection and one detail card are strong choices. | Opening the 1912 selection on a Persian phone shows the first lanes with the selected event below the fold. Opening the list with that selection starts with ancient history. Scroll and focus the selected row on either view change. Preserve explicit selections in Back history while replacing incidental pans. Test 1912 → later evidence → list → Back. |
 | T4 · Evidence | Keep the distinction between the 1912 proposal and a later range of evidence. | “Was shown right by” is stronger than several link notes. The Aristarchus/Copernicus note explicitly leaves influence unknown. Use “earlier parallel” where appropriate and allow “reception unknown”. Render sources on each relationship. Ask which source justifies the arrow, then repeat with a disputed link. |
 | T5 · Legibility | A labelled shape and a visible route to a list help when dots get close. | On the 390 Persian overview a date runs into the next lane title. At 1280 the left edge cuts a label. Reserve a title band inside each lane and clamp labels to the plot. Test long RTL names at 200% zoom and show the full text on focus. |
 
 **Recheck of the revised prototype.** In a second offline render the [desktop](../../../osos-coordination/ux-codex-shots/revised-prototype-en-1280-episode.png) fits the selected explanation and [Persian phone overview](../../../osos-coordination/ux-codex-shots/revised-prototype-fa-390-overview.png) separates those labels better. That addresses the specific T5 collision above. The [phone selection](../../../osos-coordination/ux-codex-shots/revised-prototype-fa-390-episode.png) now reaches the bottom of the first frame, still without its explanation. The [dated list](../../../osos-coordination/ux-codex-shots/revised-prototype-en-390-list.png) still opens at the oldest period with irrelevant graph zoom controls. Keep the first evidence to show what changed. For the phone, test against my selected-event-first mock.
+
+**At 10,000 events.** I used the prototype's own `?stress=10000` mode. [English desktop](../../../osos-coordination/ux-codex-shots/prototype-en-1280-stress.png) fits separate groups, some showing only “Test …” and a number. [Persian phone](../../../osos-coordination/ux-codex-shots/prototype-fa-390-stress.png) shows several overlapping targets in the first lane. These are generated names. This tests placement, with no inference about the real distribution of historical events. Give a group a period and a total. A period stays informative when the leading name is truncated.
+
+```text
+Earth  ·  1900–1924  ·  87 events     [Zoom here]  [List 87]
+1912    Continental drift proposed      [Evidence]   [Return to group]
+```
+
+**One run · Dense groups.** Reserve the measured width of each label before placing the next group. Combine groups if the gap is too small. Provide a list even at maximum zoom, where same-year records cannot spread apart. Test identical years, mixed scripts, 200% zoom and both widths. Verify disjoint hit areas, keyboard access to the first and last members, and totals equal to the records in the group. Use the same filtered-list return pattern as §5.
+
+**My answers to Fable's six objections**
+
+1. **Scale.** Agreed for the overview. On the prototype's actual −2000 to 2030 axis, 30 of the 53 start dates occupy the final tenth. Use equal years in a focused episode so adding unrelated entries cannot change the apparent interval. For Fable's Ptolemy-to-Copernicus test, record both the estimate and whether the reader noticed the scale.
+2. **Lanes.** Keep all six in the overview. Cross-field links justify the space. In focused mode keep every directly connected field visible and allow the reader to collapse others. Try the Einstein-to-Noether task.
+3. **Fixture.** Use six to check the six Vision links, all 53 for the story and synthetic cases for density. I withdraw six as a sufficient test of the graph.
+4. **Acceptance.** Keep Fable's separate mark for missing credit. Require evidence for positive uptake too. Say who adopted what, when and according to which source. Without that evidence leave reception unknown. One can substantiate a mechanism without establishing when a community adopted it. The builder checks link sources, but the card prints the moment's sources. The relationship needs its own citation.
+5. **Movement.** Agreed. I added the movable window and field-level open questions to §9. Keep the scrubber and offer explicit window buttons. Start with the smaller Vision link in the teaser proposal. The proposed landing strip draws a dashed path from Wegener to Tharp, while the data connects both to the sea-floor work. Preserve those two links or show three dates without arrows.
+6. **Phone.** Keep graph first for a fresh exploration. I still favor the selected explanation first for a reader arriving from Vision. Tapping a dot invokes a phone scroll. Loading a selected address bypasses that call. Reloading the card also differs from walking back through choices because each selection replaces the current history entry. Run Fable's “who doubted Wegener?” task from both entry points. Count actions to the first supporting sentence, wrong turns and success returning to the same event. If the record does not name a critic, “the source here doesn't say” is a valid result.
 
 ## Decisions for the author
 
@@ -290,7 +312,7 @@ No switch was changed. The following are design defaults for future builds. No s
 - **Visibility.** Fable suggests public aggregate waiting counts. I recommend OFF and published outcomes only. Preserve human approval of each release. Decide which reviewers may be named and what credit is public before expanding access.
 - **Platform.** Keep outside submissions OFF pending a channel, independent reviewer and credit rules. Practice remains local.
 - **Discovery.** Fable would point Ideas to the list. I support testing that target with the existing map one tap away. Keep the navigation change and any query service OFF pending approval and performance evidence.
-- **Time.** Keep `OSOS_TIME_VIEW` OFF until historical wording, evidence and Farsi have been reviewed. The task specifies left-to-right time. Test comprehension before considering any alternate direction.
+- **Time.** The axis direction is settled. Keep `OSOS_TIME_VIEW`, live preview and teasers OFF pending historical and Farsi review. Fable proposes stretched time and a graph first everywhere. I recommend a stretched overview and equal years for a focused episode, with its explanation first on a phone. Compare both privately. Confirm the standard for evidence of reception before publishing.
 
 ## Screenshot matrix and reproduction
 
