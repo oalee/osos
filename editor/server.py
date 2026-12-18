@@ -586,7 +586,7 @@ class Store:
         p = (root / rel).resolve()
         if root not in p.parents or any(part.startswith(".") for part in Path(rel).parts):
             raise Api(404, "Unknown file")
-        if proposals.forbidden(label, p, self.projects.get(label)):
+        if self.isolated(user) and proposals.forbidden(label, p, self.projects.get(label)):
             raise Api(403, "Paper unavailable")
         if not p.is_file():
             raise Api(404, "File not found")
@@ -602,19 +602,24 @@ class Store:
         project = copy["root"] if copy and copy["uid"] == user["id"] else label
         return identity.scope(user, project)
 
+    def isolated(self, user):
+        """WLF isolation applies to platform grants and whenever any collaboration switch is on; with everything off the old invite sessions behave as before."""
+        return bool(user and (user.get("account") or "roles" in user)) or any(features.enabled(self.cfg, n) for n in features.NAMES)
+
     def can_open(self, user, label):
-        if proposals.forbidden(label, self.roots.get(label), self.projects.get(label)):
+        if self.isolated(user) and proposals.forbidden(label, self.roots.get(label), self.projects.get(label)):
             return False
         if user.get("account") and self.scoped_user(user.copy(), label)["role"] == "reader":
             return False
         if label in self.paper_labels and (user.get("guest") or user.get("sandbox")):
             return False   # an open paper's own text is for invited people, never for a guest
-        if label in self.copies:
+        if label in self.copies and user.get("account"):
             c = self.copies[label]
             return c["uid"] == user["id"] and self.can_open(user, c["root"])
         if "*" in user["roots"] or label in user["roots"]:
             return True
-        return False
+        c = self.copies.get(label)   # a copy is opened by the person it belongs to, and by nobody else
+        return bool(c and c["uid"] == user["id"])
 
     def hidden_for(self, user, label, rel):
         """J3: files a reviewer is not invited to read, by config: "reviewer_files" {root label: [globs]} lists the ONLY files she may open,
@@ -664,7 +669,7 @@ class Store:
                 pos = lambda r: next((i for i, g in enumerate(allow) if fnmatch.fnmatch(r, g)), len(allow))
                 rels = sorted(rels, key=lambda r: (pos(r), r))
             for rel in rels:
-                if proposals.forbidden(rel):
+                if self.isolated(user) and proposals.forbidden(rel):
                     continue
                 if (root / rel).is_file() and not any(x.startswith(".") for x in Path(rel).parts) and not self.hidden_for(user, label, rel):
                     out.append({"id": f"{label}/{rel}", "root": label, "path": rel, "title": self.file_title(root / rel)})
@@ -733,7 +738,7 @@ class Store:
         counts = {}
         for label, paper in self.review_papers.items():
             if self.can_open(user, label) and not self.hidden_for(user, label, paper["doc"]):
-                if proposals.forbidden(self.projects.get(label), self.roots[label] / paper["doc"]):
+                if self.isolated(user) and proposals.forbidden(self.projects.get(label), self.roots[label] / paper["doc"]):
                     continue
                 try:
                     threads = self.threads.load(label + "/" + paper["doc"])
@@ -2158,8 +2163,8 @@ def make_handler(store, port, public_host):
                 target = data.get(key)
                 if isinstance(target, str):
                     label = target.partition("/")[0]
-                    if proposals.forbidden(target, getattr(store, "projects", {}).get(label),
-                                           getattr(store, "roots", {}).get(label)):
+                    if store.isolated(auth.user_for_cookie(self.session_cookie())) and proposals.forbidden(
+                            target, getattr(store, "projects", {}).get(label), getattr(store, "roots", {}).get(label)):
                         raise Api(403, "Paper unavailable")
             if path in ("/api/inbox", "/api/inbox/read") and not features.enabled(store.cfg, "inbox"):
                 raise Api(404, "Not found")
@@ -2380,7 +2385,6 @@ def make_handler(store, port, public_host):
                     return self.send(200, {"account": usr.get("account"), "test_account": auth.test_account(usr)} |
                                      {k: usr.get(k) for k in ("id", "role", "color", "roots", "start")} | {"handle": store.handle(usr["id"]), "guest": bool(usr.get("guest")), "name": store.nm_any(usr), "local": bool(usr.get("local")),
                                                                                                                   "blind": any(store.is_blind(l) for l in store.roots if store.can_open(usr, l)),
-                                                                                                                  "features": store.cfg.get("features", {}),
                                                                                                                   "pending_reviews": store.pending_reviews(usr),
                                                                                                                   "features": features.switches(store.cfg),
                                                                                                                   "inbox_available": inbox.available(store, usr),
@@ -2394,7 +2398,7 @@ def make_handler(store, port, public_host):
                     if features.identity(usr).ai:
                         raise Api(403, "Agent credentials are draft-only")
                     label, root, p = store.resolve(q.get("id"), usr)
-                    if usr["role"] != "author" or proposals.forbidden(label, root, p, store.projects.get(label)):
+                    if usr["role"] != "author" or (store.isolated(usr) and proposals.forbidden(label, root, p, store.projects.get(label))):
                         raise Api(403, "Live typing is for authors")
                     return self.send(200, {"uid": usr["id"], "name": store.nm(usr, q.get("id")), "color": usr["color"], "role": usr["role"], "port": store.collab_port})
                 if u.path == "/api/files":
@@ -2455,7 +2459,7 @@ def make_handler(store, port, public_host):
                 if self.path.startswith(("/i/", "/?", "/account/")):
                     sys.stderr.write(f"Editor entry failed: {type(e).__name__}\n")
                 else:
-                    sys.stderr.write(f"Editor request failed: {type(e).__name__}\n")
+                    sys.stderr.write(f"error in {self.command} {urlparse(self.path).path}: {type(e).__name__}: {e}\n")   # the details stay in the log; the browser gets a constant message
                 self.send(500, {"error": PUBLIC_500})
 
         def try_guest(self):
@@ -2618,7 +2622,7 @@ def make_handler(store, port, public_host):
             except Api as e:
                 self.send(e.code, {"error": e.msg, **e.extra})
             except Exception as e:
-                sys.stderr.write(f"Editor request failed: {type(e).__name__}\n")
+                sys.stderr.write(f"error in {self.command} {urlparse(self.path).path}: {type(e).__name__}: {e}\n")   # the details stay in the log; the browser gets a constant message
                 self.send(500, {"error": PUBLIC_500})
 
     return H
