@@ -4,6 +4,7 @@
 The old governance text now lives at /en/governance/ (site/governance.md). AI draft, not reviewed by a person."""
 import html, os, shutil, sys
 import yaml
+import field
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = lambda s: html.escape(str(s), quote=True)
@@ -28,6 +29,8 @@ PAGE = """<!DOCTYPE html>
 <p class="vz-kicker">%(kicker)s</p>
 <h1>%(h1)s</h1>
 <p class="vz-lead">%(lead)s</p>
+<section class="ab-group"><h2>%(runs)s</h2><p>%(maintainer)s</p>
+<a href="/%(lang)s/governance/">%(rules)s</a></section>
 %(groups)s
 <p class="ab-note ai-line">%(note)s</p>
 </main>
@@ -50,6 +53,8 @@ def build(dist):
             continue
         t = cfg[lang]; fa = lang == "fa"
         out = PAGE % dict(lang=lang, dir="rtl" if fa else "ltr", olang="en" if fa else "fa", title=E(t["title"]), desc=E(t["lead"]), kicker=E(t["kicker"]), h1=E(t["h1"]),
+                          runs=E(t["runs"]), rules=E(t["rules"]),
+                          maintainer=E(t["maintainer"]).format(name="<bdi>" + E(field.profile_name()) + "</bdi>"),
                           lead=E(t["lead"]), groups="".join(group(g) for g in t["groups"]), note=E(t["more_note"]),
                           font='<link rel="stylesheet" href="/assets/vazirmatn.css">\n' if fa else "")
         d = os.path.join(dist, lang, "about"); os.makedirs(d, exist_ok=True)
