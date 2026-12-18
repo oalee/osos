@@ -96,10 +96,21 @@ if [ "$DRY" = "--dry-run" ]; then
   echo "[dry-run] would push to forge and rebuild site"; exit 0
 fi
 
+# INFRA-09 resume only after the same privacy gate. Never commit over a reviewed candidate.
+if [ "${OSOS_RELEASE_GATE:-0}" = 1 ] && [ -n "${OSOS_RELEASE_ID:-}" ]; then
+  git diff --cached --quiet || { echo "Reviewed release requires a clean index." >&2; exit 1; }
+  exec python3 -B tools/release.py publish "$OSOS_RELEASE_ID"
+fi
+
 if git diff --cached --quiet; then echo "Nothing to commit."; else
   git commit -q -m "$MSG
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+fi
+
+# Stop before credentials or pushes. Approval is a separate human operation.
+if [ "${OSOS_RELEASE_GATE:-0}" = 1 ]; then
+  exec python3 -B tools/release.py prepare
 fi
 
 PW=$(grep '^Password: ' test-accounts.txt | tail -1 | cut -d' ' -f2)
