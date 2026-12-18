@@ -610,11 +610,13 @@ class Store:
         return out
 
     @staticmethod
-    def parse_log(s):
+    def parse_log(s, *, credit=False):
         out = []
         for line in s.strip().splitlines():
-            h, an, ad, sub, ch, tr = (line.split("\x1f") + ["", "", "", "", "", ""])[:6]
+            h, an, ad, sub, ch, tr, proposer = (line.split("\x1f") + [""] * 7)[:7]
             out.append({"hash": h, "short": h[:7], "author": an, "date": ad, "subject": sub, "change": ch.strip(), "thread": tr.strip().split(",")[0].strip()})
+            if credit and ch.strip() == "accept" and proposer.strip():
+                out[-1]["proposer"] = proposer.strip()
         return out
 
     def last_commit(self, label, p, anywhere=False):
@@ -935,8 +937,8 @@ class Store:
         label, root, p = self.resolve(fid, user)
         v = self.vcs(label, p)
         rng = [f"{self.copies[label]['start']}..HEAD"] if label in self.copies else []   # W1: the History of a copy holds only her own saves
-        r = git(v[0], *v[1], "log", "-n", "300", "--follow", *rng, "--format=%H%x1f%an%x1f%aI%x1f%s%x1f%(trailers:key=Change,valueonly,separator=)%x1f%(trailers:key=Thread,valueonly,separator=%x2c)", "--", v[2], check=False)
-        cs = self.parse_log(r.stdout)
+        r = git(v[0], *v[1], "log", "-n", "300", "--follow", *rng, "--format=%H%x1f%an%x1f%aI%x1f%s%x1f%(trailers:key=Change,valueonly,separator=)%x1f%(trailers:key=Thread,valueonly,separator=%x2c)%x1f%(trailers:key=Suggested-by,valueonly,separator=%x2c)", "--", v[2], check=False)
+        cs = self.parse_log(r.stdout, credit=not self.is_blind(label))
         # a named version saved when nothing had changed is an empty commit: it is in no file's log, but carries "File: <path>"
         seen = {c["hash"] for c in cs}
         r2 = git(v[0], *v[1], "log", "-n", "300", *rng, "--fixed-strings", "--grep", "File: " + v[2], "--format=%H%x1f%an%x1f%aI%x1f%s%x1f%(trailers:key=Change,valueonly,separator=)%x1f%(trailers:key=Thread,valueonly,separator=%x2c)%x1e", check=False)
@@ -965,16 +967,16 @@ class Store:
             raise Api(400, "Bad revision")
         v = self.vcs(label, p)
         self.own_revision(label, v, rev)
-        r = git(v[0], *v[1], "show", "--no-color", "--format=%H%x1f%an%x1f%aI%x1f%B%x1e", "-U2", "--follow", rev, "--", v[2])
+        r = git(v[0], *v[1], "show", "-s", "--format=%H%x1f%an%x1f%aI%x1f%B%x1e", "--follow", rev, "--", v[2])
         if not r.stdout.strip():   # an empty commit (a named version saved with nothing changed) touches no file: git prints nothing for it with a path
             r = git(v[0], *v[1], "show", "-s", "--no-color", "--format=%H%x1f%an%x1f%aI%x1f%B%x1e", rev, check=False)
-        head, _, patch = r.stdout.partition("\x1e")
+        head, _, _ = r.stdout.partition("\x1e")
         h, an, ad, body = (head.strip().split("\x1f") + ["", "", "", ""])[:4]
-        i = patch.find("@@")
+        changes, patch = self.history_diff(v, rev)
         ids = [x for m in re.findall(r"^Thread: (.*)$", body, re.M) for x in m.split(",") if x.strip()]
         th = self.threads.load(fid) if ids else {}
         links = [{"id": x, "type": (th[x].get("type") or ("suggestion" if th[x]["kind"] == "suggestion" else "comment")), "state": self.thread_state(th[x])} for x in ids if x in th and th[x].get("kind") != "discussion"]
-        return {"hash": h, "change": (re.findall(r"^Change: (\w+)", body, re.M) or [""])[0], "changes": self.plain_changes(v, rev), "author": self.hide_author(label, an), "date": ad, "message": self.hide_names(label, show_message(body)), "patch": patch[i:] if i >= 0 else "", "threads": links,
+        return {"hash": h, "change": (re.findall(r"^Change: (\w+)", body, re.M) or [""])[0], "changes": changes, "author": self.hide_author(label, an), "date": ad, "message": self.hide_names(label, show_message(body)), "patch": patch, "threads": links,
                 "suggested_by": "a reviewer" if "Suggested-by:" in body else None}
 
     @staticmethod
@@ -988,11 +990,11 @@ class Store:
         t = re.sub(r"\{#[^}]*\}", "", t)
         return " ".join(t.split())
 
-    def plain_changes(self, v, rev):
+    def history_diff(self, v, rev):
         """The paragraphs a save changed, before and after, as plain words (marks and Markdown signs removed)."""
         def text(r):
             x = git(v[0], *v[1], "show", f"{r}:{v[2]}", check=False)
-            return x.stdout if x.returncode == 0 else ""
+            return self.without_metadata(x.stdout) if x.returncode == 0 else ""
         new, old = text(rev), text(rev + "^")
         split = lambda t: [x for x in (self.plain(p) for p in re.split(r"\n\s*\n", t)) if x]
         a, b = split(old), split(new)
@@ -1002,7 +1004,12 @@ class Store:
             bs, as_ = a[i1:i2], b[j1:j2]
             for k in range(max(len(bs), len(as_))):
                 out.append({"before": bs[k] if k < len(bs) else "", "after": as_[k] if k < len(as_) else ""})
-        return out[:40]
+        patch = difflib.unified_diff(old.splitlines(True), new.splitlines(True), n=2)
+        return out[:40], "".join(list(patch)[2:])
+
+    @staticmethod
+    def without_metadata(text):
+        return re.sub(r"\A\ufeff?---[ \t]*\r?\n.*?^(?:---|\.\.\.)[ \t]*(?:\r?\n|\Z)", "", text, count=1, flags=re.S | re.M)
 
     # ---- the word list and handle check, before anything becomes public (G5, discussions) --------------------------
     @staticmethod
@@ -1107,7 +1114,7 @@ class Store:
     def blame_lines(text):
         """The lines a reader of the paper sees, for authorship: no front matter, no comment or suggestion marks (a suggestion not accepted counts as
         not there), no MyST label lines and no directive fences. A save that changes none of these lines is not a text change."""
-        t = re.sub(r"\A---\n.*?\n---\n", "", text, count=1, flags=re.S)
+        t = Store.without_metadata(text)
         t = review.strip(t)
         return [l for l in t.split("\n") if not re.match(r"^\s*\([\w:.\-]+\)=\s*$", l) and not re.match(r"^\s*:{3,}(\{[^}]*\}.*)?\s*$", l)
                 and not re.match(r"^\s*:[\w-]+:(\s.*)?$", l)]
@@ -1485,7 +1492,7 @@ class Store:
         root = sp["label"]
         with SAVE_LOCK:
             self.flush(label=root)   # the text as it is now is in Git before the copy starts (only this root: nobody else's work is touched)
-            pen = pseudonym.get(root, user["id"])
+            pen = self.nm(user, root) if sp["kind"] == "paper" else pseudonym.get(root, user["id"])
             try:
                 start = proposals.mirror_sync(sp) if sp["kind"] == "paper" else None   # an open paper: the copy starts from its clean text, in a repository of its own
                 label, c, created = proposals.create(self.review_dir, self.proposals, sp["path"] if sp["kind"] == "paper" else self.roots[root], root, user["id"], pen, space=sp)
@@ -1546,7 +1553,7 @@ class Store:
         for u in us:
             s = sent.get(u["key"])
             state = "new" if not s else {"open": "waiting", "accepted": "accepted", "rejected": "declined"}.get(s[1]["status"], "new")
-            changes.append({**{k: u[k] for k in ("n", "key", "kind", "before", "after", "links_before", "links_after")}, "state": state})
+            changes.append({**{k: u[k] for k in ("n", "key", "kind", "before", "after", "links_before", "links_after")}, "state": state, "reason": s[1].get("reason", "") if s else ""})
         res = {"changes": changes, "fingerprint": proposals.fingerprint(c["base"], [u["key"] for u in us]), "sent": bool(c.get("change")), "affects": list(proposals.AFFECTS),
                "outstanding": [x["key"] for x in changes if x["state"] in ("new", "declined")]}
         if t:
@@ -1592,9 +1599,9 @@ class Store:
             try:
                 form = proposals.check_form(d, outstanding, self.privacy_warn)
             except proposals.Refused as e:
-                raise Api(e.code, e.msg)
+                raise Api(e.code, e.msg, source_index=e.source_index)
             cid = c.get("change") or "x" + secrets.token_hex(3)
-            pen = c["pen"]
+            pen = self.nm(user, root) if c.get("kind") == "paper" else c["pen"]
             ai_line = ("AI-help: yes" + (f" ({form['ai_model']})" if form["ai_model"] else "")) if form["ai"] else None
             msg = f"Sent for review: {form['summary']}\n\n" + "\n".join(trailers("copy", "request") + [f"Change-request: {cid}"] + ([ai_line] if ai_line else []))
             ident = {"GIT_AUTHOR_NAME": pen, "GIT_AUTHOR_EMAIL": f"{slugify(pen)}@editor.osos.local", **COMMITTER}

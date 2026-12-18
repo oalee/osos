@@ -12,3 +12,6 @@
 .pb-report:hover,.pb-report:focus-visible{opacity:1}
 @media (hover:hover) and (pointer:fine){#reading p .pb-report{opacity:0}#reading p:hover .pb-report,#reading p:focus-within .pb-report,#reading p .pb-report:focus-visible{opacity:.85}}
 @media print{.pb-actions,.pb-report{display:none}}
+@media screen and (max-width:699px), screen and (pointer:coarse){
+  #reading .pb-report,.pb-note a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;box-sizing:border-box;opacity:1}
+}

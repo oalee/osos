@@ -217,16 +217,32 @@ check("scope: a copy's folder is a worktree of the practice room only", all(Path
 # ---- errors: a constant message, the details only in the log
 import threading, urllib.request, urllib.error, io, contextlib
 from http.server import ThreadingHTTPServer
-srv = ThreadingHTTPServer(("127.0.0.1", 0), server.make_handler(st, 0, "x.example")); port = srv.server_address[1]
+try:
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), server.make_handler(st, 0, "x.example"))
+except PermissionError:  # Offline sandbox without loopback sockets. Exercise the same HTTP handler in memory.
+    srv = None
+port = srv.server_address[1] if srv else 8230
 H = server.make_handler(st, port, "x.example")
-srv.RequestHandlerClass = H
-threading.Thread(target=srv.serve_forever, daemon=True).start()
+if srv:
+    srv.RequestHandlerClass = H
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
 MARK = "/home/secret-marker-xyzzy/private"
 def boom(*a, **k): raise RuntimeError("storage failed at " + MARK)
 _save0, _list0 = st.save, st.list
 st.list = boom; st.save = boom
 log = io.StringIO()
 def call(method, path, body=None):
+    if not srv:
+        payload = json.dumps(body).encode() if body else b""
+        raw = (f"{method} {path} HTTP/1.0\r\nHost: 127.0.0.1:{port}\r\nX-OSOS-Editor: 1\r\n"
+               f"Content-Type: application/json\r\nContent-Length: {len(payload)}\r\n\r\n").encode() + payload
+        response = io.BytesIO()
+        class Request:
+            def makefile(self, *args): return io.BytesIO(raw)
+            def sendall(self, data): response.write(data)
+        H(Request(), ("127.0.0.1", 1), None)
+        head, data = response.getvalue().split(b"\r\n\r\n", 1)
+        return int(head.split()[1]), data.decode()
     req = urllib.request.Request(f"http://127.0.0.1:{port}{path}", data=json.dumps(body).encode() if body is not None else None, method=method, headers={"X-OSOS-Editor": "1", "Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req) as r: return r.status, r.read().decode()
@@ -236,7 +252,7 @@ with contextlib.redirect_stderr(log):
 check("errors: GET returns 500 with a constant message and no marker or type", g[0] == 500 and "xyzzy" not in g[1] and "RuntimeError" not in g[1] and json.loads(g[1])["error"] == server.PUBLIC_500, g)
 check("errors: POST returns 500 with a constant message and no marker or type", p[0] == 500 and "xyzzy" not in p[1] and "RuntimeError" not in p[1] and json.loads(p[1])["error"] == server.PUBLIC_500, p)
 check("errors: the details went to the private log", log.getvalue().count("xyzzy") >= 2)
-srv.shutdown()
+if srv: srv.shutdown()
 
 
 # =====================================================================================================================================
@@ -520,6 +536,7 @@ ci = st2.copy_info(REV)
 check("2A an invited reviewer is offered the paper's copy (me.proposals)", ci and ci["of"] == "Open science paper" and ci["kind"] == "paper" and ci["slug"] == "open-paper" and ci["copy"] is None, ci)
 branches0 = sh("git", "-C", str(main), "branch", "--list")
 r2 = st2.copy_start(REV); lr = r2["copy"]
+check("2A the copy uses the same pen name as the paper", lr == "Copy by " + st2.nm(REV, "Open science paper"))
 check("2A her copy starts at the paper's document, in a repository of its own", r2["created"] and r2["start"].endswith("/open-paper.md") and (W / "copies3" / "_mirror" / "open-paper" / ".git").exists(), r2)
 check("2A the main repository got no branch and no working folder", sh("git", "-C", str(main), "branch", "--list") == branches0 and "copies3" not in sh("git", "-C", str(main), "worktree", "list"))
 check("2A the copy is hers alone", st2.can_open(REV, lr) and not st2.can_open(OWNER, lr) is False and not st2.can_open(STRANGER, lr))
@@ -544,6 +561,9 @@ e = raises(lambda: st2.change_decide(fm, REV, {"status": "accepted", "tids": [sg
 check("2A a reviewer cannot accept", e is not None)
 last_before = sh("git", "-C", str(main), "rev-parse", "HEAD").strip()
 st2.change_decide(fm, OWNER, {"status": "accepted", "tids": [sg2[0]["id"]]})
+accepted_entry = st2.history(fm, REV)["commits"][0]
+check("2A History credits both people", accepted_entry.get("proposer") == REV["name"] and accepted_entry["author"] == OWNER["name"], accepted_entry)
+check("2A Who wrote this credits the same proposer", any(x["author"] == REV["name"] and "everybody" in x["plain"] for x in st2.blame(fm, REV)["paragraphs"]))
 raw2 = (pdir / "open-paper.md").read_text()
 check("2A the owner accepts one paragraph: its words are in the paper, the other is still waiting", "science is open to everybody." in raw2 and raw2.count("{~~") == 1 and "reviews take long" in raw2)
 body = sh("git", "-C", str(main), "log", "-1", "--format=%B")
@@ -553,6 +573,7 @@ sys.path.insert(0, str(OSOS / "tools")); import strip_critic
 check("2A what the site builds from the file has no marks, and the waiting paragraph keeps its old words", "{~~" not in strip_critic.strip(raw2) and "{>>" not in strip_critic.strip(raw2) and "reviews take long" in strip_critic.strip(raw2))
 st2.change_decide(fm, OWNER, {"status": "rejected", "tids": [sg2[1]["id"]], "reason": "Needs a count first."})
 cs2 = st2.copy_status(REV, lr)
+check("2A resend only lists the declined paragraph with reason", cs2["outstanding"] == [ks[1]] and cs2["changes"][1]["reason"] == "Needs a count first.")
 check("2A she sees what became of each paragraph and why", [p["state"] for p in cs2["request"]["paragraphs"]] == ["accepted", "declined"] and cs2["request"]["paragraphs"][1]["reason"] == "Needs a count first.", cs2.get("request"))
 check("2A the practice room's daily reset leaves her copy and its folder alone", sandbox.reset(str(room), str(W / "rev3"), "Sandbox") is not None and lr in proposals.load(W / "rev3") and Path(st2.copies[lr]["dir"]).is_dir())
 check("2A after the reset she can still read what became of her request", st2.copy_status(REV, lr)["request"] is not None)
