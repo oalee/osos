@@ -1,13 +1,9 @@
 /* The one OSOS top bar: logo, All parts, search, Projects, Problems, Map, theme. Loaded by the shell, the reader pages, the Explorer,
    the history pages and the 404 page, so the whole site has one header. Plain JS, no dependencies.
-   Search: the shell's own items and paper chapters first (with the matched words marked), then every page of the site
-   (Pagefind excerpt with the word marked). Enter opens the first result. Where an item exists in the shell, the hit opens there.
-   /api/doors.json (tools/doors.py) adds projects, cases, problems and the paper's paragraph numbers ("5.86" opens that paragraph), names
-   the project and door of a hit, and on a page of a project searches "In <Project>" first with one tap to "All of OSOS". */
+   Search uses the public index for this language, loaded on demand. */
 (function () {
   'use strict';
   if (document.getElementById('osos-bar')) return;
-  var APP = '/en/_app/';
   var ROOT = document.documentElement.lang === 'fa' ? '/fa' : '/en';   /* the Farsi pages (H5) link to their own mirror */
   function el(tag, attrs, kids) {
     var e = document.createElement(tag);
@@ -26,7 +22,7 @@
     };
   }
   /* Words of the bar on the Farsi pages. AI draft (claude-sonnet-5-5), not reviewed by a native speaker. */
-  var FAW = { search: 'جستجوی ایده‌ها و پروژه‌ها', theme: 'تغییر میان روشن و تاریک', themeBtn: 'پوسته', home: 'اوسوس، صفحهٔ اصلی', doors: 'بخش‌های اوسوس', parts: 'همهٔ بخش‌ها', partsLabel: 'همهٔ بخش‌های اوسوس', light: 'روشن', dark: 'تاریک', searchBtn: 'جستجو', source: 'متن در گیت', versions: 'نسخه‌ها', more: 'بیشتر' };
+  var FAW = { search: 'جستجو در اوسوس', theme: 'تغییر میان روشن و تاریک', themeBtn: 'پوسته', home: 'اوسوس، صفحهٔ اصلی', doors: 'بخش‌های اوسوس', parts: 'همهٔ بخش‌ها', partsLabel: 'همهٔ بخش‌های اوسوس', light: 'روشن', dark: 'تاریک', searchBtn: 'جستجو', source: 'متن در گیت', versions: 'نسخه‌ها', more: 'بیشتر' };
   /* The foot of every page: the parts of the site grouped under the six doors of the bar (docs/SYSTEM-REDESIGN-2026-12-17.md slice 2).
      [heading, its address, [[label, address, Farsi label], ...]] */
   var GROUPS = [
@@ -40,8 +36,8 @@
   function W(k, d) { return ROOT === '/fa' ? FAW[k] : d; }
 
   /* ---------- the bar ---------- */
-  var input = el('input', { type: 'search', placeholder: W('search', 'Search ideas and projects'), 'aria-label': W('search', 'Search ideas and projects'), autocomplete: 'off', id: 'ob-q' });
-  var results = el('ul', { 'class': 'ob-results', id: 'ob-results', hidden: 'hidden' });
+  var input = el('input', { type: 'search', maxlength: '120', 'aria-controls': 'ob-results', placeholder: W('search', 'Search OSOS'), 'aria-label': W('search', 'Search OSOS'), autocomplete: 'off', id: 'ob-q' });
+  var results = el('ul', { 'class': 'ob-results', id: 'ob-results', 'aria-live': 'polite', hidden: 'hidden' });
   var themeWord = el('span', { 'class': 'ob-tx', text: W('themeBtn', 'Theme') });
   var themeBtn = el('button', { 'class': 'ob-btn ob-themebtn', type: 'button', 'aria-label': W('theme', 'Switch between light and dark'), id: 'ob-theme' }, [el('span', { 'class': 'ob-ic', 'aria-hidden': 'true', text: '\u25D0' }), themeWord]);
   /* phone: search is an icon that opens the box (one 52 px row, docs/PLAN-2026-12-11-LANDING-V2.md) */
@@ -223,165 +219,115 @@
     if (/^\/en\/history\//.test(location.pathname)) { mo.observe(document.body, { childList: true }); setTimeout(function () { mo.disconnect(); }, 5000); }
   });
 
-  /* ---------- shell hooks: inside the shell, a hit or the logo does not reload the page ---------- */
-  function openItem(id) {
-    if (window.ososShell) { window.ososShell.open(id); return; }
-    location.href = ROOT + '/#/' + (id === 'osos' ? '' : 'osos/' + id);
-  }
   brand.addEventListener('click', function (e) { if (window.ososShell && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); window.ososShell.open('osos'); } });
 
   /* ---------- search ---------- */
-  var pf = null, pfLoading = null, data = null, dataLoading = null, seq = 0, byPath = {}, sorry = false;
-  function loadPf() {
-    return pfLoading || (pfLoading = import('/pagefind/pagefind.js').then(function (m) { return m.options({ baseUrl: '/' }).then(function () { return m.init(); }).then(function () { pf = m; }); }).catch(function () { pfLoading = null; sorry = true; }));
+  function normalize(value) {
+    return value.normalize('NFKC').toLowerCase().replace(/ي|ى/g, 'ی').replace(/ك/g, 'ک')
+      .replace(/[٠-٩۰-۹]/g, function (d) { return String(d.charCodeAt(0) & 15); })
+      .replace(/[\u0640\u064b-\u065f\u0670\u200c\u200d]/g, '')
+      .replace(/آ/g, 'ا')
+      .trim().replace(/\s+/g, ' ');
   }
-  function loadData() {
-    return dataLoading || (dataLoading = fetch(APP + 'content.json').then(function (r) { return r.json(); }).then(function (d) {
-      data = d; var all = d.items.concat(d.extras || []);
-      all.forEach(function (o) {
-        if (!o.site_url) return;
-        var p = o.site_url.replace(/^https?:\/\/[^/]+/, '');
-        if (/^\/en\/[^#?]+\/$/.test(p) && o.kind !== 'explainer' && !byPath[p]) byPath[p] = o.id;
-      });
-      byPath['/en/osos-overview/'] = 'osos';
-    }).catch(function () { dataLoading = null; }));
+  function prepare(row) {
+    var title = normalize(row.title);
+    var words = normalize(row.title + ' ' + row.text + ' ' + (row.aliases || ''));
+    return {row: row, title: title, words: words, joined: words.replace(/\s/g, '')};
   }
-  var doors = null, doorsLoading = null, scopeOff = false;
-  try { scopeOff = sessionStorage.getItem('osos.scope') === 'all'; } catch (e) {}
-  function loadDoors() { return doorsLoading || (doorsLoading = fetch('/api/doors.json').then(function (r) { return r.json(); }).then(function (d) { doors = d; }).catch(function () { doorsLoading = null; })); }
-  function normPath(p) { p = p.replace(/index\.html$/, ''); return p.slice(-1) === '/' ? p : p + '/'; }
-  function scopeSlug() { return doors && doors.index[normPath(location.pathname)] || null; }
-  function doorName(path) { if (!doors) return ''; var s = doors.index[path]; if (!s || !doors.projects[s]) return ''; var d = doors.door_of[path] || 'read', lab = ''; doors.doors.forEach(function (x) { if (x.id === d) lab = x.label; }); return doors.projects[s].title + ' · ' + lab; }
-  input.addEventListener('focus', function () { loadPf(); loadData(); loadDoors(); });
+  function matches(index, query) {
+    var q = normalize(query);
+    if (!q) return [];
+    var terms = q.split(' '), compact = q.replace(/\s/g, ''), hits = [];
+    index.forEach(function (item) {
+      var title = item.title.replace(/\s/g, '');
+      var score = title === compact ? 4 : title.includes(compact) ? 3 :
+        item.joined.includes(compact) ? 2 : 0;
+      if (!score && !terms.every(function (t) { return item.title.includes(t) || item.words.includes(t); })) return;
+      hits.push({row: item.row, score: score});
+    });
+    return hits.sort(function (a, b) { return b.score - a.score; }).slice(0, 12);
+  }
 
-  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function terms(q) { return q.toLowerCase().split(/\s+/).filter(function (t) { return t.length > 1 || /\d/.test(t) || q.trim().length === 1; }); }
-  function markText(text, ts) {   /* escape, then wrap the matched words */
-    if (!ts.length) return esc(text);
-    var re = new RegExp('(' + ts.map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')', 'gi');
-    return esc(text).replace(re, '<mark>$1</mark>');
+  var fa = ROOT === '/fa', loading, seq = 0, pending = Promise.resolve();
+  function loadIndex() {
+    if (!loading) loading = fetch(ROOT + '/search.json').then(function (response) {
+      if (!response.ok) throw Error('Search unavailable');
+      return response.json();
+    }).then(function (rows) { return rows.map(prepare); }).catch(function () {
+      loading = null;
+      return null;
+    });
+    return loading;
   }
-  function snippet(text, ts) {    /* about 150 characters around the first matched word, cut at word borders */
-    text = text.replace(/\s+/g, ' ').replace(/[#*_`>|]/g, '').trim();
-    var low = text.toLowerCase(), at = -1, i;
-    for (i = 0; i < ts.length; i++) { var k = low.indexOf(ts[i]); if (k >= 0 && (at < 0 || k < at)) at = k; }
-    if (at < 0) return null;
-    var a = Math.max(0, at - 60), b = Math.min(text.length, at + 100);
-    if (a > 0) { var s = text.indexOf(' ', a); a = s >= 0 && s < at ? s + 1 : a; }
-    if (b < text.length) { var e = text.lastIndexOf(' ', b); b = e > at ? e : b; }
-    return (a > 0 ? '… ' : '') + text.slice(a, b) + (b < text.length ? ' …' : '');
-  }
-  function row(href, titleHtml, snipHtml, onclick, kind) {
-    var a = el('a', { href: href });
-    var t = el('span', { 'class': 'ob-t' }); t.innerHTML = titleHtml;
-    if (kind) t.appendChild(el('span', { 'class': 'ob-w', text: kind }));
-    a.appendChild(t);
-    if (snipHtml) { var s = el('span', { 'class': 'ob-s' }); s.innerHTML = snipHtml; a.appendChild(s); }
-    if (onclick) a.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); onclick(); });
-    return el('li', {}, [a]);
-  }
-  function close() { results.hidden = true; }
-  function markFirst() {
-    Array.prototype.forEach.call(results.querySelectorAll('.ob-first'), function (x) { x.classList.remove('ob-first'); });
-    var a = results.querySelector('a'); if (a) a.classList.add('ob-first');
-  }
-  var KIND = { project: 'project', proposal: 'proposal', idea: 'idea', problem: 'problem', explainer: 'explainer', paper: 'paper', finances: 'costs', 'case': 'case' };
-  var lastDone = Promise.resolve();
-
-  input.addEventListener('input', function () {
-    var q = input.value.trim(), my = ++seq, ts = terms(q);
+  function close() {
+    seq++;
+    results.hidden = true;
     results.textContent = '';
-    if (!q) { close(); lastDone = Promise.resolve(); return; }
-    results.hidden = false;
-    var shownIds = {};
-    var work = Promise.all([loadData(), loadDoors()]).then(function () {
-      if (my !== seq || !data) return;
-      var scope = doors && !scopeOff ? scopeSlug() : null, sp = scope && doors.projects[scope];
-      if (sp) {       /* "In <Project>" first, one tap to all of OSOS */
-        var tog = el('button', { type: 'button', 'class': 'ob-all', text: 'All of OSOS' });
-        tog.onclick = function () { scopeOff = true; try { sessionStorage.setItem('osos.scope', 'all'); } catch (e) {} input.dispatchEvent(new Event('input')); input.focus(); };
-        results.appendChild(el('li', { 'class': 'ob-head ob-scope' }, ['In ' + sp.title + ' first. ', tog]));
+  }
+  function dismiss() {
+    close();
+    if (bar.classList.contains('ob-searching')) {
+      bar.classList.remove('ob-searching');
+      searchBtn.setAttribute('aria-expanded', 'false');
+      searchBtn.focus();
+    } else { input.focus(); close(); }
+  }
+  function search() {
+    close();
+    var q = input.value.trim(), request = seq;
+    if (!q) return;
+    pending = loadIndex().then(function (index) {
+      if (request !== seq) return;
+      var hits = index ? matches(index, q) : [];
+      results.hidden = false;
+      results.scrollTop = 0;
+      if (!hits.length) {
+        var msg = index ? (fa ? 'نتیجه‌ای پیدا نشد' : 'No results found') :
+          (fa ? 'جستجو در دسترس نیست' : 'Search unavailable');
+        results.appendChild(el('li', {'class': 'ob-head', text: msg}));
       }
-      if (doors) {    /* a paragraph number, then projects, cases and problems from doors.json */
-        var pm = /^([A\d])\.(\d{1,3})$/.exec(q);
-        if (pm) Object.keys(doors.paragraphs || {}).forEach(function (sl) {
-          if ((doors.paragraphs[sl] || []).indexOf(q) < 0) return;
-          var cu = '/en/case/' + sl + '/#' + q;
-          results.appendChild(row(cu, markText('Paragraph ' + q, [q]), 'In the paper of ' + doors.projects[sl].title + '. Opens the paragraph in the case.', null, doors.projects[sl].title + ' · Read'));
-        });
-        var dh = [], STOP = /^(about|the|and|for|how|what|who|why|are|can|with|from|this|that|not|is|in|of|to|on|a|i)$/;
-        var ks = ts.filter(function (w) { return !STOP.test(w); });
-        if (ks.length) doors.search.forEach(function (e) {
-          var t = (e.t || '').toLowerCase(), x = (e.x || '').toLowerCase(), nt = 0, nx = 0;
-          ks.forEach(function (w) { if (t.indexOf(w) >= 0) nt++; else if (x.indexOf(w) >= 0) nx++; });
-          var need = ks.length === 1 ? 1 : Math.ceil(ks.length / 2);
-          if (nt + nx < need) return;
-          dh.push({ e: e, score: nt * 3 + nx * 2 + (scope && e.p === scope ? 5 : 0) + (e.k === 'problem' ? 1 : 0) });
-        });
-        dh.sort(function (a, b) { return b.score - a.score; });
-        dh.slice(0, 4).forEach(function (h) {
-          var e = h.e, pn = doors.projects[e.p] ? doors.projects[e.p].title : '', door = e.k === 'project' || e.k === 'person' ? '' : ' · ' + (e.k === 'case' ? 'Case' : 'Problems');
-          results.appendChild(row(e.u, markText(e.t, ts), markText(e.x || '', ts), null, (e.k === 'person' ? 'Person of science' : e.k + (e.k === 'project' ? '' : ' · ' + pn + door))));
-        });
-      }
-      var all = data.items.concat(data.extras || []), hits = [];
-      all.forEach(function (o) {
-        var title = o.title.toLowerCase(), body = [o.sentence || '', o.paragraph || '', o.doc || ''].concat((o.sections || []).map(function (s) { return s.text; })).join(' ');
-        var inTitle = ts.every(function (t) { return title.indexOf(t) >= 0; }), inBody = ts.some(function (t) { return body.toLowerCase().indexOf(t) >= 0; });
-        if (!inTitle && !inBody) return;
-        var mine = scope && (o.projects || []).some(function (pp) { return pp.id === scope && pp.distance === 0; });
-        hits.push({ o: o, score: (title.indexOf(q.toLowerCase()) >= 0 ? 4 : 0) + (inTitle ? 2 : 0) + (o.kind === 'paper' ? 0 : 1) + (mine ? 5 : 0) });
-      });
-      hits.sort(function (a, b) { return b.score - a.score; });
-      hits.slice(0, 4).forEach(function (h) {
-        var o = h.o, body = [o.sentence || '', o.paragraph || ''].concat((o.sections || []).map(function (s) { return s.text; })).concat([o.doc || '']).join(' ');
-        var sn = snippet(body, ts) || (o.sentence || '').slice(0, 140);
-        shownIds[o.id] = 1;
-        results.appendChild(row(ROOT + '/#/' + (o.id === 'osos' ? '' : 'osos/' + o.id), markText(o.title, ts), markText(sn, ts), function () { close(); input.value = ''; openItem(o.id); }, KIND[o.kind] || ''));
-      });
-      markFirst();
-    });
-    var head = el('li', { 'class': 'ob-head', text: 'Elsewhere on the site' });
-    var more = work.then(function () { if (my === seq) results.appendChild(head); return loadPf(); }).then(function () {
-      if (my !== seq) return;
-      if (!pf) { head.textContent = 'Search of the whole site is not available now.'; return; }
-      return pf.search(q).then(function (r) { return Promise.all(r.results.slice(0, 40).map(function (x) { return x.data(); })); }).then(function (rs) {
-        if (my !== seq) return;
-        var seen = {}, n = 0;
-        rs.forEach(function (d) {
-          if (n >= 6 || !/^\/en\//.test(d.url) || d.url === '/en/' || /^\/en\/(print|history\/data)/.test(d.url)) return;
-          var path = d.url.replace(/[#?].*$/, ''), id = byPath[path];
-          if (id && shownIds[id]) return;
-          if (seen[path]) return; seen[path] = 1; n++;
-          var title = (d.meta && d.meta.title) || d.url;
-          var ex = d.excerpt || '';
-          var href = id ? ROOT + '/#/' + (id === 'osos' ? '' : 'osos/' + id) : d.url;
-          if (/<mark>/.test(ex) === false) { var s2 = snippet(d.content || '', ts); ex = s2 ? markText(s2, ts) : ex; }
-          var dn = doorName(path);
-          results.appendChild(row(href, markText(title, ts), ex, id ? function () { close(); input.value = ''; openItem(id); } : null, dn || (id ? 'opens in the reader' : '')));
-        });
-        if (!n) head.textContent = 'Nothing else found for this word.';
-        if (!results.querySelector('a')) head.textContent = 'Nothing found for “' + q + '”. Try a shorter word.';
-        markFirst();
+      hits.forEach(function (hit, i) {
+        var row = hit.row;
+        var title = el('span', {'class': 'ob-t'}, [el('bdi', {text: row.title})]);
+        if (row.label) title.appendChild(el('span', {'class': 'ob-w', text: row.label}));
+        var link = el('a', {href: row.url, 'class': i ? '' : 'ob-first'}, [
+          title, el('span', {'class': 'ob-s', dir: 'auto', text: row.text.slice(0, 135)})
+        ]);
+        results.appendChild(el('li', {}, [link]));
       });
     });
-    lastDone = more;
-  });
+  }
+  input.addEventListener('focus', function () { loadIndex(); if (results.hidden) search(); });
+  input.addEventListener('input', search);
   input.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { close(); return; }
-    if (e.key === 'ArrowDown') { var a = results.querySelector('a'); if (a) { e.preventDefault(); a.focus(); } return; }
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      var go = function () { var a = results.querySelector('a'); if (a) a.click(); };
-      if (results.querySelector('a')) go(); else lastDone.then(go);
-    }
+    if (e.isComposing) return;
+    if (e.key === 'Escape') { e.preventDefault(); dismiss(); return; }
+    if (e.key !== 'Enter' && e.key !== 'ArrowDown') return;
+    e.preventDefault();
+    if (results.hidden) search();
+    var request = seq;
+    pending.then(function () {
+      var first = results.querySelector('a');
+      if (request === seq && first) {
+        if (e.key === 'Enter') first.click(); else first.focus();
+      }
+    });
   });
   results.addEventListener('keydown', function (e) {
-    var cur = document.activeElement;
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      var all = Array.prototype.slice.call(results.querySelectorAll('a')), i = all.indexOf(cur), n = all[i + (e.key === 'ArrowDown' ? 1 : -1)];
-      e.preventDefault(); if (n) n.focus(); else if (e.key === 'ArrowUp') input.focus();
-    } else if (e.key === 'Escape') { close(); input.focus(); }
+    if (e.key === 'Escape') { e.preventDefault(); dismiss(); return; }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    var links = Array.from(results.querySelectorAll('a')), i = links.indexOf(document.activeElement);
+    var next = links[i + (e.key === 'ArrowDown' ? 1 : -1)];
+    e.preventDefault();
+    if (next) next.focus(); else if (e.key === 'ArrowUp') input.focus();
   });
-  document.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('.ob-search')) close(); });
+  function outside(e) {
+    if (!input.parentNode.contains(e.target) && !searchBtn.contains(e.target)) {
+      close();
+      bar.classList.remove('ob-searching');
+      searchBtn.setAttribute('aria-expanded', 'false');
+    }
+  }
+  document.addEventListener('focusin', outside);
+  document.addEventListener('click', outside);
 })();

@@ -174,6 +174,7 @@ for f in paper.css paper.js; do if [ -f "$ROOT/shell/$f" ]; then cp "$ROOT/shell
 export ROOT DIST
 HOOK_FAILS=""
 for h in "$ROOT"/tools/build_hooks/*.sh; do [ -f "$h" ] || continue; echo "build hook: $h"; sh "$h" || { echo "BUILD HOOK FAILED: $h" >&2; HOOK_FAILS="$HOOK_FAILS $h"; }; done
+python3 "$ROOT/tools/site_search.py" "$DIST"
 python3 "$ROOT/tools/inject_topbar.py" "$DIST"
 
 # 6. version bar and the /versions/ page in staging (so the preview looks like live); the snapshot itself is taken by
