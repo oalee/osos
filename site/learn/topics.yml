@@ -1,0 +1,73 @@
+# Codex (GPT-6) AI draft, not reviewed by a person. Farsi needs native review.
+words:
+  en:
+    topic: What do you want to learn?
+    level: How much do you know about this?
+    new: New to the subject
+    background: Some background
+    expert: Expert
+    plain: Plain summary
+    wiki: Wiki article
+    lesson: Lesson
+    video: Video
+    intro: Background video
+    paper: Paper
+    later: coming later
+    steps: Suggested order
+    all: All lessons
+    local: This browser remembers your topic and level. No account or tracking.
+    draft: AI draft, not reviewed by a person. Codex (GPT-6).
+    text: Full text in English
+    videos: All videos
+  fa:
+    topic: چه می‌خواهید یاد بگیرید؟
+    level: چقدر با این موضوع آشنا هستید؟
+    new: تازه شروع می‌کنم
+    background: کمی آشنا هستم
+    expert: متخصص هستم
+    plain: خلاصه به زبان ساده
+    wiki: مقالهٔ ویکی
+    lesson: درس
+    video: ویدیو
+    intro: ویدیوی مقدماتی
+    paper: مقالهٔ پژوهشی
+    later: در دست تهیه
+    steps: ترتیب پیشنهادی
+    all: همهٔ درس‌ها
+    local: موضوع و سطح شما فقط در همین مرورگر می‌ماند. نیازی به حساب کاربری نیست و فعالیت شما ردیابی نمی‌شود.
+    draft: پیش‌نویس هوش مصنوعی (Codex GPT-6) است و هنوز کسی آن را بازبینی نکرده است.
+    text: متن کامل به انگلیسی
+    videos: همهٔ ویدیوها
+orders:
+  new: [plain, video, lesson, wiki, paper]
+  background: [wiki, lesson, paper, video, plain]
+  expert: [paper, wiki, lesson, plain, video]
+# Keys are existing courses. Omit an unavailable format.
+topics:
+  what-open-science-is:
+    plain: what-is-open-science
+    video: osos-pilot-layman
+    intro: true
+    lesson: wiki-peer-review
+    wiki: wiki-open-science
+    paper: papers/open-science-civic-tech
+    paper_title: {en: Open science as civic technology, fa: علم باز به‌عنوان فناوری مدنی}
+  how-science-works:
+    plain: what-is-science
+    video: osos-pilot-layman
+    lesson: open-source-open-science
+    wiki: wiki-science
+  how-propaganda-works:
+    plain: wlf-explainer
+    video: propaganda-origins
+    lesson: wiki-persuasion
+    wiki: wiki-propaganda
+    paper: wlf-paper
+    paper_title: {en: A study of propaganda on Persian Twitter, fa: پژوهشی دربارهٔ پروپاگاندا در توییتر فارسی}
+  propaganda-study-wlf:
+    plain: wlf-explainer
+    video: wlf-propaganda
+    lesson: wlf-method
+    wiki: wiki-computational-propaganda
+    paper: wlf-paper
+    paper_title: {en: A study of propaganda on Persian Twitter, fa: پژوهشی دربارهٔ پروپاگاندا در توییتر فارسی}
