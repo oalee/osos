@@ -53,3 +53,22 @@ const content = JSON.stringify(document.body);
 assert.match(content, /Lost anchor/);
 assert.match(content, /Reply/);
 assert.doesNotMatch(content, /Resolve/);
+
+// More is hidden above 699px. Both roles need a toolbar entry on desktop.
+const main = read('editor/src/main.js');
+const toolbar = main.slice(main.indexOf('function buildToolbar()'), main.indexOf('function setSuggesting('));
+for (const allowed of [false, true]) {
+  const tb = el();
+  let opened;
+  const S = { id, reviewer: true, me: allowed ? me : {} };
+  runInNewContext(toolbar + '\nbuildToolbar()', { S, commentPaper, el, $: () => tb,
+    isPaper: () => false, startComment() {}, btn: (label, title, onclick) => ({label, onclick}),
+    openComments: (...args) => { opened = args; }, api });
+  const button = tb.children.find(x => x.label === 'Paragraph comments');
+  assert.equal(!!button, allowed);
+  if (button) {
+    button.onclick();
+    assert.equal(opened[0], id);
+    assert.equal(opened[1], false);
+  }
+}

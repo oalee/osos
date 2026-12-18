@@ -1133,6 +1133,9 @@ function btn(label, title, fn, cls = '') { return el('button', { class: 'tb ' + 
 function buildToolbar() {
   const tb = $('#toolbar'); tb.replaceChildren();
   if (!S.id) return;
+  const paper = commentPaper(S);
+  if (paper) tb.append(btn('Paragraph comments', 'Discuss the saved paper',
+    () => openComments(paper, S.me.role === 'author', api, el)));
   const raiseBtn = btn(isPaper() && proposable() ? 'Ask or report ▾' : 'Raise \u25be', 'Ask a question, report an error, say that something needs evidence, or propose an idea', (e) => raiseMenu(e.currentTarget), 'accent raise');
   const commentBtn = btn('Comment', 'Select some text, then click here (Ctrl+Alt+M). No selection: comments on this paragraph.', startComment, 'accent');
   if (S.reviewer && isPaper() && proposable()) {
