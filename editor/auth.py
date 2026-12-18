@@ -156,23 +156,36 @@ def listing():
 
 def redeem(token):
     """Invite token -> (user, session cookie value) or (None/revoked user, None)."""
+    user, cookie, _ = open_invite(token)
+    return user, cookie
+
+
+def open_invite(token, current_cookie=None):
+    """Return user, new cookie (None when resuming), and a public failure reason."""
     th = h(token or "")
+    current = user_for_cookie(current_cookie)
+    if current and secrets.compare_digest(current["token_hash"], th):
+        return current, None, None
     if accounts.DB:
         cookie = secrets.token_urlsafe(32)
-        user = accounts.redeem(th, h(cookie), SESSION_DAYS * 86400)
-        return (user, cookie) if user else (None, None)
+        user, error = accounts.redeem(th, h(cookie), SESSION_DAYS * 86400)
+        return user, cookie if user else None, error
     with edit() as d:
         for u in d["users"].values():
             if secrets.compare_digest(u["token_hash"], th):
-                if u["revoked"] or expired(u):
-                    return u, None
+                if u["revoked"]:
+                    return u, None, "revoked"
+                if expired(u):
+                    return u, None, "expired"
+                if u.get("spent"):
+                    return None, None, "used"
                 cookie = secrets.token_urlsafe(32)
                 d["sessions"][h(cookie)] = {"uid": u["id"], "exp": min(time.time() + SESSION_DAYS * 86400, u.get("expires") or 1e18)}
                 u["last_seen"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
                 now = time.time()
                 d["sessions"] = {k: v for k, v in d["sessions"].items() if v["exp"] > now}
-                return u, cookie
-    return None, None
+                return u, cookie, None
+    return None, None, "invalid"
 
 
 _cache = {"mtime": 0, "data": None}

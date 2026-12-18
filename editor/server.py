@@ -119,7 +119,24 @@ def git(cwd, *args, check=True, input=None, env=None):
 
 NOTICE = ("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
           "<meta name=robots content=noindex><title>Private</title><body style=\"font:18px/1.5 system-ui;max-width:30em;margin:18vh auto;padding:0 1.2em;color:#222\">"
-          "<p>%s</p>")
+          "%s")
+INVITE_ERRORS = {
+    "invalid": ("This invitation link is not valid.", "این پیوند دعوت معتبر نیست."),
+    "used": ("This link was already used in another browser. Try the browser where you signed in.",
+             "این پیوند قبلاً در مرورگر دیگری استفاده شده است. آن را در همان مرورگری باز کنید که با آن وارد شدید."),
+    "expired": ("This invitation link has expired.", "مهلت این پیوند دعوت به پایان رسیده است."),
+    "revoked": ("This invitation was revoked. The link no longer works.", "این دعوت لغو شده است."),
+}
+
+
+def invite_error(reason):
+    en, fa = INVITE_ERRORS[reason]
+    return (f'<p lang="en"><strong>{en}</strong> Ask the person who invited you for a new link. '
+            '<a href="/en/contribute/">How to take part</a></p>'
+            f'<p lang="fa" dir="rtl"><strong>{fa}</strong> از کسی که شما را دعوت کرده است پیوند تازه‌ای بخواهید. '
+            '<a href="/fa/contribute/">چگونه مشارکت کنیم</a></p>')
+
+
 REFUSED = r"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>The OSOS writing space (invite only)</title>
 <style>
@@ -137,7 +154,7 @@ p{margin:.7em 0}.mu{color:var(--mu)}
 .links a:hover,.links a:focus-visible{border-color:var(--ac)}
 a{color:var(--ac)}.note{border-left:3px solid var(--ln);padding-left:1em;margin-top:1.6em}
 </style></head><body>
-<div class="bar"><a href="/">OSOS</a><span aria-hidden="true">&rsaquo;</span><span>Propaganda on Twitter around Woman Life Freedom</span></div>
+<div class="bar"><a href="/">OSOS</a><span aria-hidden="true">&rsaquo;</span><span>Writing space</span></div>
 <main>
 <h1>This is the writing space for invited reviewers</h1>
 <p>The editor is where people write, comment and suggest changes together, and see each other type. Every change is kept in the history.</p>
@@ -149,7 +166,7 @@ a{color:var(--ac)}.note{border-left:3px solid var(--ln);padding-left:1em;margin-
 </div>
 <!--TRY-->
 <p class="note"><b>Have a personal link?</b> Open it once in this browser; you stay signed in, and this address then opens the editor.</p>
-<p class="note"><b>How to ask for access.</b> A message box on the project page opens soon; until then, ask the person who told you about the paper.</p>
+<p class="note"><b>How to ask for access.</b> See <a href="/en/contribute/">How to take part</a>.</p>
 </main>
 <script>
 (function(){try{
@@ -2058,9 +2075,11 @@ def make_handler(store, port, public_host):
                 raise Api(403, "Agent credentials are draft-only")
             if not accounts.DB and not self.remote():
                 return {**auth.local_user(), "local": True}
-            c = SimpleCookie(self.headers.get("Cookie", ""))
-            m = c.get("osos_ed")
-            return auth.user_for_cookie(m.value if m else None)
+            return auth.user_for_cookie(self.session_cookie())
+
+        def session_cookie(self):
+            cookie = SimpleCookie(self.headers.get("Cookie", "")).get("osos_ed")
+            return cookie.value if cookie else None
 
         def notice(self, text, code=401):
             self.send(code, (NOTICE % text).encode(), "text/html; charset=utf-8")
@@ -2155,6 +2174,24 @@ def make_handler(store, port, public_host):
             except (ValueError, RecursionError):
                 raise Api(400, "Check fields, paragraph and version. Leave out links and private details.")
 
+        def invitation(self, links, params):
+            if "Authorization" in self.headers:
+                raise Api(403, "Use a personal invitation")
+            if not limits.ok(("invite", self.client()), 10):
+                return self.notice("Too many tries. Wait a minute.", 429)
+            if params or len(links) != 1 or not re.fullmatch(r"[A-Za-z0-9_-]{10,80}", links[0]):
+                return self.notice(invite_error("invalid"), 410)
+            token = links[0]
+            usr, cookie, error = auth.open_invite(token, self.session_cookie())
+            if error:
+                return self.notice(invite_error(error), 410)
+            pre = self.prefix()
+            if not cookie:
+                return self.send(302, b"", "text/plain", [("Location", pre + "/")])
+            secure = "; Secure" if accounts.DB or (self.headers.get("X-Forwarded-Proto") == "https" or pre) else ""
+            ck = f"osos_ed={cookie}; Path={pre or ''}/; HttpOnly; SameSite=Lax; Max-Age={auth.SESSION_DAYS*86400}{secure}"
+            return self.send(302, b"", "text/plain", [("Set-Cookie", ck), ("Location", (pre or "") + "/" + ("#osos-i=" + token if usr.get("bundle") else ""))])
+
         def do_GET(self):
             try:
                 self.guard()
@@ -2163,19 +2200,14 @@ def make_handler(store, port, public_host):
                     return self.join_inbox()
                 if u.path in REPORT_ROUTES:
                     return self.reader_reports(u.path)
-                m = re.fullmatch(r"/i/([A-Za-z0-9_-]{10,80})", u.path)
-                if m:
-                    if "Authorization" in self.headers:
-                        raise Api(403, "Use a personal invitation")
-                    if not limits.ok(("invite", self.client()), 10):
-                        return self.notice("Too many tries. Wait a minute.", 429)
-                    usr, cookie = auth.redeem(m.group(1))
-                    if not usr or not cookie:
-                        return self.notice("This link no longer works. Ask the author for a new one.", 410)
-                    pre = self.prefix()
-                    secure = "; Secure" if accounts.DB or (self.headers.get("X-Forwarded-Proto") == "https" or pre) else ""
-                    ck = f"osos_ed={cookie}; Path={pre or ''}/; HttpOnly; SameSite=Lax; Max-Age={auth.SESSION_DAYS*86400}{secure}"
-                    return self.send(302, b"", "text/plain", [("Set-Cookie", ck), ("Location", (pre or "") + "/" + ("#osos-i=" + m.group(1) if usr.get("bundle") else ""))])
+                invite_path = u.path == "/i" or u.path.startswith("/i/")
+                if invite_path or u.path == "/":
+                    links = parse_qs(u.query, keep_blank_values=True).get("i", [])
+                    if invite_path:
+                        links.append(u.path.removeprefix("/i/"))
+                    if links:
+                        return self.invitation(links, u.params)
+
                 if u.path in ("/api/collab/load", "/api/collab/disk"):
                     self.internal(); q = {k: v[0] for k, v in parse_qs(u.query).items()}
                     return self.send(200, store.collab_load(q.get("id")) if u.path.endswith("load") else store.collab_disk(q.get("id"), q.get("v")))
@@ -2259,7 +2291,10 @@ def make_handler(store, port, public_host):
             except Api as e:
                 self.send(e.code, {"error": e.msg, **e.extra})
             except Exception as e:  # keep the service alive
-                sys.stderr.write(f"error in {self.command} {urlparse(self.path).path}: {type(e).__name__}: {e}\n")   # the details stay in the log; the browser gets a constant message
+                if self.path.startswith("/i/") or self.path.startswith("/?"):
+                    sys.stderr.write(f"Editor entry failed: {type(e).__name__}\n")
+                else:
+                    sys.stderr.write(f"error in {self.command} {urlparse(self.path).path}: {type(e).__name__}: {e}\n")   # the details stay in the log; the browser gets a constant message
                 self.send(500, {"error": PUBLIC_500})
 
         def try_guest(self):
