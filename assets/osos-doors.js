@@ -79,9 +79,10 @@
     }
     var p = DOORS.projects[slug], cur = doorOf(DOORS, slug), curDoor = null;
     document.body.classList.add('os-has-strip');
-    var row = el('div', { 'class': 'os-row' }, [el('a', { 'class': 'os-name', href: fa(p.home), text: p.title })]);
+    var title = (FA && document.getElementById('paper-bar') && p.title_fa) || p.title;
+    var row = el('div', { 'class': 'os-row' }, [el('a', { 'class': 'os-name', href: fa(p.home), text: title })]);
     var sheet = el('ul', { 'class': 'os-sheet', id: 'os-sheet' });
-    sheet.appendChild(el('li', {}, [el('a', { href: fa(p.home), text: (FA ? 'صفحه پروژه: ' : 'Project home: ') + p.title })]));
+    sheet.appendChild(el('li', {}, [el('a', { href: fa(p.home), text: (FA ? 'صفحه پروژه: ' : 'Project home: ') + title })]));
     p.doors.forEach(function (d) {
       var on = d.state === 'ok';
       if (d.id === cur) curDoor = d;
@@ -92,10 +93,10 @@
       if (on && d.id === cur) b.setAttribute('aria-current', 'page');
       sheet.appendChild(el('li', {}, [b]));
     });
-    var label = el('button', { type: 'button', 'class': 'os-sheetbtn', 'aria-expanded': 'false', 'aria-controls': 'os-sheet' }, [el('span', {}, [el('b', { text: p.title }), ' · ' + (curDoor ? dl(curDoor) : (FA ? 'درها' : 'doors'))]), el('span', { 'aria-hidden': 'true', text: '▾' })]);
+    var label = el('button', { type: 'button', 'class': 'os-sheetbtn', 'aria-expanded': 'false', 'aria-controls': 'os-sheet' }, [el('span', {}, [el('b', { text: title }), ' · ' + (curDoor ? dl(curDoor) : (FA ? 'درها' : 'doors'))]), el('span', { 'aria-hidden': 'true', text: '▾' })]);
     label.onclick = function () { var o = strip.classList.toggle('os-open'); label.setAttribute('aria-expanded', o ? 'true' : 'false'); };
     strip.appendChild(row); strip.appendChild(label); strip.appendChild(sheet);
-    var pl = document.querySelector('main .crumb') ? '' : placeText(slug, cur, p.title);   /* a page that prints its own trail shows no second one */
+    var pl = document.querySelector('main .crumb') ? '' : placeText(slug, cur, title);   /* a page that prints its own trail shows no second one */
     if (pl) strip.appendChild(el('p', { 'class': 'os-place', text: '› ' + pl }));
   }
   function start() {

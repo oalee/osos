@@ -206,12 +206,12 @@ def hub(dist, slug, p, lang, videos, allowed):
     available, native = set(), set()
 
     def add(url, name, levels, english=False):
-        if fa and english:
-            name += ' (به انگلیسی)'
         rank = ('new' not in levels, fa and english)
         rows.append((rank, f'<li data-levels="{esc(levels)}">{link(url, name)}</li>'))
 
     text_url = p['url']+'#reading' if fa else '#reading'
+    read_url = '#paper-summary' if fa and 'source' in p else '#reading'
+    read_label = tr('Read', 'خلاصهٔ فارسی' if 'source' in p else 'خواندن متن فارسی')
     text_label = tr('Academic text', 'متن مقاله (به انگلیسی)')
     sections = [('errors', 'Errors', 'خطاها'), ('questions', 'Questions', 'پرسش‌ها'),
                 ('changes', 'Changes', 'تغییرها'), ('results', 'Results', 'نتیجه‌ها'),
@@ -277,18 +277,18 @@ def hub(dist, slug, p, lang, videos, allowed):
     draft = ''
     if fa or 'source' not in p or not draft_in_status(p):
         draft = f'<br><small>{esc(label_for(p, fa))}</small>'
-    notice = 'برخی صفحه‌ها فقط بخشی از متن را به فارسی دارند.' if fa else ''
+    notice = 'برخی پیوندها به مطالب انگلیسی می‌رسند و بعضی صفحه‌ها فقط تا حدی ترجمه شده‌اند.' if fa else ''
     return f'''<div id="paper-bar" data-paper="{esc(slug)}"></div>
 <section class="rp-hub" lang="{lang}" dir="{tr('ltr','rtl')}">
 <nav class="rp-work" {feed} aria-label="{tr('Paper','مقاله')}">
-<a data-tab="read" aria-current="page" href="{esc(text_url)}">{tr('Read','خواندن (به انگلیسی)')}</a>
+<a data-tab="read" aria-current="page" href="{read_url}">{read_label}</a>
 {activity}
 <a data-tab="versions" href="#paper-versions">{tr('Versions','نسخه‌ها')}</a>
 </nav>
 <div id="paper-versions">
 <span data-pdf="{pdf}">{pdf}{tr(': coming later','، در دست تهیه')}</span></div>
 <a hreflang="{other}" lang="{other}" href="{esc(twin)}">{tr('فارسی','English')}</a> · {link(text_url, text_label)}{draft}
-<p class="rp-links"><strong>{tr('In short','خلاصه')}</strong><br>{esc(p[tr('summary','summary_fa')])}</p>
+<p class="rp-links" id="paper-summary"><strong>{tr('In short','خلاصه')}</strong><br>{esc(p[tr('summary','summary_fa')])}</p>
 {notice}
 <details class="rp-more"><summary>{tr('More ways to explore this paper','راه‌های دیگر برای آشنایی با مقاله')}</summary>
 <label hidden>{tr('Show first for','اولویت نمایش برای')}
@@ -352,6 +352,14 @@ def build(dist):
             p['git'] = f'{base}/src/branch/main/{folder}'
         fa_url = url.replace('/en/', '/fa/')
         fa_title = p['title_fa']
+        doors['projects'][slug]['title_fa'] = fa_title
+        summary_link = ''
+        for artifact in p.get('artifacts', []):
+            if artifact['kind'] == 'plain' and 'fa' in artifact['languages']:
+                summary_url = f"/fa/{artifact['id']}/"
+                if path(dist, summary_url).is_file():
+                    summary_link = link(summary_url, 'خلاصهٔ ساده به فارسی')
+                    break
         study = [('Project', project), ('Paper', url), ('Questions', url+'#research-questions'),
                  ('Data and code' if slug == 'wlf-propaganda' else 'Code', p['code_url'])]
         if p.get('history'):
@@ -366,11 +374,11 @@ def build(dist):
                      f'<p>{link(project,"Project")} · {link(url+"#research-questions","Related questions")}</p>'
                      f'<ul class="rp-pending">{"".join(pending[(slug, "en")])}</ul></section>')
         fa_cards.append(f'<section class="rp-row"><p class="rp-meta">{esc(label_for(p, True))}</p>'
-                        f'<h2>{link(fa_url,fa_title)}</h2><p>{esc(p["summary_fa"])}</p>'
+                        f'<h2>{link(fa_url,fa_title)}</h2><p>{esc(p["summary_fa"])}</p>{summary_link}'
                         f'<ul class="rp-pending">{"".join(pending[(slug, "fa")])}</ul></section>')
         related_html = (f'<details class="rp-links" id="research-questions"><summary>Research questions</summary>'
                         f'<ul>{qlinks}</ul></details>')
-        fa_related = related_html.replace('Research questions','پرسش‌های پژوهش (به انگلیسی)').replace(
+        fa_related = related_html.replace('Research questions','پرسش‌های پژوهش').replace(
             '<ul>', '<ul lang="en" dir="ltr">')
         if 'source' in p:
             article = manuscript(strip_marks(source.read_text()), displayed_draft=label_for(p, False))
