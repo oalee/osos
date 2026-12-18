@@ -1148,7 +1148,7 @@ def _take_message(mid):
     """remove message mid from the queue; return it"""
     with _SayLock():
         rows = read_messages()
-        hit = [m for m in rows if m.get("id") == mid]
+        hit = [m for m in rows if m.get("id") == mid and not m.get("private")]
         if not hit:
             raise BadRequest("that message is no longer in the queue")
         atomic_write(say_path(), "".join(json.dumps(m, ensure_ascii=False) + "\n" for m in rows if m.get("id") != mid))
@@ -1173,7 +1173,7 @@ def _record_titles():
 
 def read_messages_view():
     """the queue as the Messages view shows it: a reply carries its record's title (the invite id stays private to the server)"""
-    ms = read_messages()
+    ms = [m for m in read_messages() if not m.get("private")]
     if any(m.get("project") == "reply" for m in ms):
         titles = _record_titles()
         for m in ms:
@@ -1363,7 +1363,7 @@ def message_approve(d):
     mid = str(d.get("id", ""))
     text = clean_text(d.get("text", None), "text") if d.get("text") else None
     with _SayLock():
-        hit = [m for m in read_messages() if m.get("id") == mid]
+        hit = [m for m in read_messages() if m.get("id") == mid and not m.get("private")]
     if not hit:
         raise BadRequest("that message is no longer in the queue")
     m = hit[0]

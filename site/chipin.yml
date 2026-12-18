@@ -18,3 +18,9 @@ ask_to_join: {preview: false, live: false}
 wlf_text: false
 # Receipt holders can delete a still-waiting note after a second POST.
 receipt_withdraw: false
+# Private, receipt-only notes. Also requires receipt_withdraw, features.reader_reports
+# and an explicitly configured public reading tree and privacy scanner.
+note_kinds: {preview: [], live: []}
+# Optional, reviewed aggregate only. No queue paths or private rows in a build.
+# Keys: total, waiting, median (last 20 answers in days), done, ads, names (last 30 days).
+contribution_counts: null

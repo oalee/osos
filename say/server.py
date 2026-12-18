@@ -42,9 +42,10 @@ from urllib.parse import parse_qsl, urlsplit
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 if __package__:
-    from . import join_requests, receipts, status_page
+    from . import join_requests, receipts, status_page, note_form, notes
 else:
-    import join_requests, receipts, status_page
+    sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    import join_requests, receipts, status_page, note_form, notes
 
 PENDING = join_requests.DEFAULT_PENDING
 INVITES = None            # private invites file (tools/chipin.py); default: invites.json next to the queue
@@ -107,7 +108,8 @@ def open_kinds():
     """the kinds of writing that are open on this site: the list under open_writing in site/chipin.yml for --site, read at each request
     (no restart). Written `{preview: [comment, idea], live: []}`; the older `true` means every kind, `false` or a missing line none."""
     try:
-        txt = open(CHIPIN or os.path.join(ROOT, "site", "chipin.yml"), encoding="utf-8").read()
+        with open(CHIPIN or os.path.join(ROOT, "site", "chipin.yml"), encoding="utf-8") as stream:
+            txt = stream.read()
     except OSError:
         return set()
     m = re.search(r"^open_writing:\s*\{([^}]*)\}", txt, re.M)
@@ -253,7 +255,8 @@ def waiting_of(pen_hash, returned=False):
 
 def chipin_value(key):
     try:
-        txt = open(CHIPIN or os.path.join(ROOT, "site", "chipin.yml"), encoding="utf-8").read()
+        with open(CHIPIN or os.path.join(ROOT, "site", "chipin.yml"), encoding="utf-8") as stream:
+            txt = stream.read()
     except OSError:
         return ""
     m = re.search(r"^%s:[ \t]*[\"']?([^\"'\n#]*)" % re.escape(key), txt, re.M)
@@ -270,8 +273,10 @@ def paused_until():
 
 
 def answer_days():
-    v = chipin_value("answer_days")
-    return int(v) if v.isdigit() else 0
+    try:
+        return notes.promise(notes.settings(CHIPIN))
+    except (AttributeError, KeyError, ValueError, TypeError, OSError):
+        return 0
 
 
 def take_back_open(mid, pen_hash):
@@ -413,7 +418,7 @@ class H(BaseHTTPRequestHandler):
         return xf.split(",")[-1].strip() if xf else self.client_address[0]
 
     def receipt_post(self, n):
-        if limited("lookup:" + self.addr(), 60):
+        if self.path != '/say?note' and limited("lookup:" + self.addr(), 60):
             return self.send(429, {"error": "Please try later."})
         if (self.headers.get_content_type() != 'application/x-www-form-urlencoded'
                 or self.headers.get("Transfer-Encoding") or len(self.headers.get_all("Content-Length", [])) != 1
@@ -422,10 +427,13 @@ class H(BaseHTTPRequestHandler):
         lang = 'en'
         try:
             origin = self.headers.get('Origin')
-            if origin and urlsplit(origin).netloc != self.headers.get('Host'):
+            if (self.path == '/say?note' and not origin and not self.headers.get('Sec-Fetch-Site')
+                    or origin and urlsplit(origin).netloc != self.headers.get('Host')):
                 return self.send(403, {"error": "Same site only."})
             data = join_requests.unique(parse_qsl(self.rfile.read(n).decode(), keep_blank_values=True,
                                                    strict_parsing=True, max_num_fields=12))
+            if self.path == '/say?note':
+                return note_form.respond(self, PENDING, CHIPIN, SITE, limited, data)
             lang = 'fa' if data.pop('lang', '') == 'fa' else 'en'
             if self.path == '/say?join-form':
                 if SITE != 'live' or not join_requests.enabled():
@@ -450,6 +458,8 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path.split("?")[0].rstrip("/") == "/say":
             q = self.path.partition("?")[2]
+            if q.partition('&')[0] in ('note', 'note='):
+                return note_form.respond(self, PENDING, CHIPIN, SITE, limited)
             if q in ('join-form', 'join-form&lang=en', 'join-form&lang=fa'):
                 if SITE != 'live' or not join_requests.enabled():
                     return self.send(403, {"enabled": False})
@@ -504,7 +514,7 @@ class H(BaseHTTPRequestHandler):
         if n < 0 or n > MAX_EDIT_BODY:
             return self.send(413, {"error": "That message is too long."})
         try:
-            if self.path in ('/say?status', '/say?join-form', '/contribute/status/'):
+            if self.path in ('/say?note', '/say?status', '/say?join-form', '/contribute/status/'):
                 return self.receipt_post(n)
             d = json.loads(self.rfile.read(n) or b"{}", object_pairs_hook=join_requests.unique)
             if not isinstance(d, dict):
@@ -525,6 +535,8 @@ class H(BaseHTTPRequestHandler):
         if clean(d.get("website", ""), 200):           # honeypot: looks like success, stores nothing
             return self.send(200, {"ok": True, "time": now.strftime("%H:%M")})
         project, part, kind = (clean(d.get(k, ""), 60) for k in ("project", "part", "kind"))
+        if project == "note":  # reserved for the plain, switch-gated receipt route
+            return self.send(403, {"enabled": False})
         if project == "reply":
             return self.reply(d, clean(d.get("part", ""), 60), kind, now)
         if project == "open":

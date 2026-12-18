@@ -31,6 +31,126 @@ links:
   fa_page: "/fa/contribute/#plain"
 
 en:
+  door:
+    h1: What would you like to do?
+    lead: Pick one. Most of these take a few minutes. You never have to give your real name.
+    status_link: Sent something already? See what happened
+    small: 'Smallest step: {what}, about {minutes} minutes'
+    chip:
+      open: Open
+      invite: By invitation
+      'off': Off for now
+    off_line: 'This is designed and not switched on. Today you can: {today}'
+    meter:
+      h: How fast we answer
+      line: '{waiting} waiting · usual answer in {days} days · {done} answered in the last 30 days'
+      none: Nothing has been sent yet. You could be the first.
+      unavailable: No queue counts available yet.
+      declines: Not accepted in the last 30 days
+      ads: advertisements
+      names: naming a person
+    safe_link: Is this safe for me?
+    grow: How taking part grows
+    close: Close
+    need: What you need
+    needs:
+      reader: No account needed
+      invite: An invitation and a pen name
+      account: A pen name account
+      role: An offer after accepted work
+    today: Read the text and keep the link and passage.
+    when: Opens after safety review and approval.
+    back: All ways to take part
+    save: Today, read and keep the link · 1 minute
+    tiles:
+      fix:
+        title: Fix or flag something I read
+        example: A typo, an error, a missing source
+        step: say which sentence was unclear · 30 seconds
+        rows:
+          wording: A typo or clumsy sentence
+          error: An error
+          source: A missing or wrong source
+          fault: A page that does not work
+      questions:
+        title: Ask or answer a question
+        example: About a plain summary or a lesson
+        step: one question · 2 minutes
+        rows:
+          ask: Ask a question
+          unclear: Say an answer was unclear
+          answer: Write an answer
+      bring:
+        title: Bring a problem or an idea
+        example: For science, or for OSOS itself
+        step: an idea in one sentence · 2 minutes
+        rows:
+          problem: A problem
+          idea: An idea
+          discussion: Join a discussion
+          project: Start a paper or a project
+      review:
+        title: Check or review
+        example: One claim, one result, or a whole paper
+        step: check one claim against its source · 5 minutes
+        rows:
+          check: Check one claim against its source
+          reproduce: Reproduce a result
+          review: Review a whole paper
+      skills:
+        title: Make something with a skill
+        example: Writing, translation, code, design, data
+        step: run it and note the first step that failed · 15 minutes
+        rows:
+          write: Write with others
+          translate: Translate
+          code: Code
+          design: Design and usability
+          data: Data and analysis
+      support:
+        title: Support or help run it
+        example: Resources, moderating, looking after a part
+        step: an offer in one sentence · 2 minutes
+        rows:
+          support: Money or resources
+          moderate: Help moderate
+          maintain: Look after a part
+          ai: Work with an AI assistant
+  forms:
+    note:
+      h:
+        error: Report an error
+        wording: Suggest better wording
+        source: Add or correct a source
+        unclear: This was not clear
+        fault: Report a page that does not work
+      what: What is wrong?
+      kinds:
+      - A typo or a clumsy sentence
+      - An error in the content
+      - No source, or the wrong source
+      text_hint: One or two sentences. Please do not name other people.
+      source_l: Source (if you have one)
+      source_hint: A link, a DOI, or the reference in words.
+      credit_l: If this is accepted, credit it to
+      credit_opts:
+      - A reader (no name)
+      - My pen name
+      send: Send privately
+      promise: No account, no cookies. A person reads it within {days} days.
+      dupe: '{n} people already reported this. Add yours only if it says something new.'
+      one: One person already reported this. Add yours only if it says something new.
+      metoo: I saw this too
+      back: Back to the text
+      pick: Choose a text or paste its site link
+      choose: Pick the paragraph
+      go: Continue
+      text: Your note
+      ai: An AI helped write this
+      model: Model name if you used AI
+      invalid: Check the link and fields. Write 2 to 2000 characters. Include the model name if AI helped.
+      privacy: This form stores no network address and saves nothing on this device unless you ask it to.
+      closed: Sending notes is off for now. Read the text and keep the link and passage.
   safety: "Is this safe for me? Nobody asks who you are. A pen name hides your name. It does not hide how you write or when, and it does not hide from your internet provider that you visited this site. If being linked to this text could put you or your family in danger, do not write it here today. Do not write details only you would know. What is published stays in the public history for good, even if it is later taken off the page. Your browser may keep this page's address in its own history; use a private window if you need to. Choose a pen name you have not used anywhere else."
   empty_tab: "none yet"
   entry: {label: "Contribute", paper_bar: "Improve this paper", system: "Improve the platform", landing: "Contribute: improve a paper or the platform"}
@@ -43,7 +163,8 @@ en:
   ai_note: "AI draft, not reviewed by a person."
   today:
     h: "What works today"
-    "off": "Today you can read everything and check it. Sending something through the site is not built yet, so the steps below that need it are marked “not open yet”, and invitations come from the author directly. One person runs OSOS, and nobody else has contributed so far."
+    notes: "The actions above show which private notes you can send today."
+    "off": "Today you can read everything and check it. Public submission through the site is closed, so the steps below that need it are marked “not open yet”, and invitations come from the author directly. One person runs OSOS, and nobody else has contributed so far."
     "on": "Today you can read everything, and you can ask to join with the short form below. A person reads every request within {days} days."
   tracks:
     h: "What do you want to improve?"
@@ -309,6 +430,127 @@ en:
     name_once: "Your work here is credited as {name}. You can change this name before you send your first change."
 
 fa:
+  door:
+    h1: می‌خواهید چه کاری بکنید؟
+    lead: یکی را انتخاب کنید. بیشترشان چند دقیقه وقت می‌گیرند. هیچ‌وقت لازم نیست نام واقعی‌تان را بگویید.
+    status_link: پیش‌تر چیزی فرستاده‌اید؟ ببینید چه شد
+    small: 'کوچک‌ترین قدم: {what}، حدود {minutes} دقیقه'
+    chip:
+      open: باز
+      invite: با دعوت
+      'off': فعلاً بسته
+    off_line: 'این بخش طراحی شده ولی هنوز روشن نیست. امروز می‌توانید: {today}'
+    meter:
+      h: چقدر زود پاسخ می‌دهیم
+      line: '{waiting} مورد در انتظار · پاسخ معمولاً در {days} روز · {done} پاسخ در ۳۰ روز گذشته'
+      none: هنوز چیزی فرستاده نشده. شما می‌توانید نخستین نفر باشید.
+      unavailable: آمار صف هنوز در دسترس نیست.
+      declines: موارد پذیرفته‌نشده در ۳۰ روز گذشته
+      ads: تبلیغات
+      names: نام بردن از کسی
+    safe_link: آیا این برای من امن است؟
+    grow: مشارکت چگونه گسترش می‌یابد؟
+    close: بستن
+    need: آنچه نیاز دارید
+    needs:
+      reader: بدون حساب
+      invite: دعوت و نام مستعار
+      account: حساب با نام مستعار
+      role: پیشنهاد پس از پذیرش کار شما
+    today: متن را بخوانید و پیوند و جمله را نگه دارید.
+    when: پس از بررسی ایمنی و تأیید باز می‌شود.
+    back: همهٔ راه‌های مشارکت
+    save: امروز متن را بخوانید و پیوندش را نگه دارید · ۱ دقیقه
+    tiles:
+      fix:
+        title: چیزی که خواندم نادرست یا نامفهوم است
+        example: یک غلط نوشتاری، یک خطا، منبعی که نیست
+        step: بگویید کدام جمله روشن نبود · ۳۰ ثانیه
+        rows:
+          wording: یک جملهٔ نادرست یا نامفهوم در متن فارسی
+          unclear: ترجمه‌ای که روشن نیست
+          error: خطایی در یک مقاله (به انگلیسی)
+          source: منبع اشتباه است یا وجود ندارد
+          fault: صفحه‌ای که کار نمی‌کند
+      questions:
+        title: بپرسم یا پاسخ بدهم
+        example: دربارهٔ یک خلاصهٔ ساده یا یک درس
+        step: یک پرسش · ۲ دقیقه
+        rows:
+          ask: پرسشی بپرسید
+          unclear: بگویید کدام پاسخ روشن نبود
+          answer: پاسخ بنویسید
+      bring:
+        title: مسئله یا ایده‌ای دارم
+        example: برای علم یا برای خودِ اوسوس
+        step: ایده در یک جمله · ۲ دقیقه
+        rows:
+          problem: یک مسئله
+          idea: یک ایده
+          discussion: در گفت‌وگو شرکت کنید
+          project: مقاله یا پروژه‌ای آغاز کنید
+      review:
+        title: بررسی و داوری
+        example: یک ادعا، یک نتیجه یا یک مقالهٔ کامل
+        step: سنجیدن یک ادعا با منبعش · ۵ دقیقه
+        rows:
+          check: یک ادعا را با منبعش بسنجید
+          reproduce: یک نتیجه را بازتولید کنید
+          review: داوری یک مقالهٔ کامل (به انگلیسی)
+      skills:
+        title: با مهارتم کمک کنم
+        example: نوشتن، ترجمه، برنامه‌نویسی، طراحی، داده
+        step: بهتر کردن یک جملهٔ ترجمه · ۲ دقیقه
+        rows:
+          write: با دیگران بنویسید
+          translate: ترجمه کنید
+          code: برنامه‌نویسی
+          design: طراحی و کاربردپذیری
+          data: داده و تحلیل
+      support:
+        title: پشتیبانی و نگهداری
+        example: منابع، نظارت، نگهداری یک بخش
+        step: یک پیشنهاد در یک جمله · ۲ دقیقه
+        rows:
+          support: پول یا منابع
+          moderate: کمک به نظارت
+          maintain: نگهداری یک بخش
+          ai: کار با دستیار هوش مصنوعی
+  forms:
+    note:
+      h:
+        error: گزارش یک خطا
+        wording: پیشنهاد جملهٔ بهتر
+        source: افزودن یا اصلاح منبع
+        unclear: این روشن نبود
+        fault: گزارش صفحه‌ای که کار نمی‌کند
+      what: چه چیزی نادرست است؟
+      kinds:
+      - غلط نوشتاری یا جملهٔ نامفهوم
+      - خطا در محتوا
+      - منبع ندارد یا منبعش نادرست است
+      text_hint: یک یا دو جمله کافی است. لطفاً نام کسی را ننویسید.
+      source_l: منبع (اگر دارید)
+      source_hint: یک پیوند، یک DOI یا نشانی منبع به زبان خودتان.
+      credit_l: اگر پذیرفته شد، به چه نامی ثبت شود؟
+      credit_opts:
+      - یک خواننده (بدون نام)
+      - نام مستعار من
+      send: فرستادن خصوصی
+      promise: بدون حساب، بدون کوکی. یک انسان تا {days} روز دیگر آن را می‌خواند.
+      dupe: '{n} نفر پیش از شما همین را گزارش کرده‌اند. فقط اگر نکتهٔ تازه‌ای دارید بفرستید.'
+      one: یک نفر پیش از شما همین را گزارش کرده است. فقط اگر نکتهٔ تازه‌ای دارید بفرستید.
+      metoo: من هم همین را دیدم
+      back: بازگشت به متن
+      pick: متنی را انتخاب کنید یا پیوند آن را در این سایت وارد کنید
+      choose: بند مورد نظر را انتخاب کنید
+      go: ادامه
+      text: یادداشت شما
+      ai: هوش مصنوعی در نوشتن این متن کمک کرد
+      model: اگر از هوش مصنوعی کمک گرفتید، نام مدل
+      invalid: پیوند و فیلدها را بررسی کنید. ۲ تا ۲۰۰۰ نویسه بنویسید. اگر هوش مصنوعی کمک کرده نام مدل را بنویسید.
+      privacy: این فرم نشانی اینترنتی شما را ذخیره نمی‌کند و چیزی روی دستگاه شما نگه نمی‌دارد مگر اینکه خودتان بخواهید.
+      closed: فرستادن یادداشت فعلاً بسته است. متن را بخوانید و پیوند و جمله را نگه دارید.
   safety: "آیا این برای من امن است؟ کسی از شما نمی‌پرسد که هستید. نام مستعار نام شما را پنهان می‌کند، اما شیوهٔ نوشتن و زمان نوشتن شما را پنهان نمی‌کند، و از شرکت اینترنتی شما هم پنهان نمی‌کند که به این سایت سر زده‌اید. اگر پیوند خوردن این نوشته به شما می‌تواند خودتان یا خانواده‌تان را به خطر بیندازد، امروز آن را اینجا ننویسید. جزئیاتی ننویسید که فقط شما می‌دانید. آنچه منتشر شود برای همیشه در تاریخچهٔ عمومی می‌ماند، حتی اگر بعداً از صفحه برداشته شود. مرورگر شما ممکن است نشانی این صفحه را در تاریخچهٔ خودش نگه دارد؛ اگر لازم است، از پنجرهٔ خصوصی استفاده کنید. نام مستعاری انتخاب کنید که جای دیگری از آن استفاده نکرده‌اید."
   empty_tab: "هنوز موردی نیست"
   entry: {label: "مشارکت", paper_bar: "دربارهٔ این مقاله بپرسید یا متن ساده‌اش را بهتر کنید", system: "اوسوس را بهتر کنید", landing: "مشارکت: بپرسید، ساده توضیح بدهید یا خودِ اوسوس را بهتر کنید"}
@@ -319,7 +561,8 @@ fa:
   ai_note: "پیش‌نویس هوش مصنوعی؛ هنوز هیچ انسانی آن را بازبینی نکرده است."
   today:
     h: "امروز چه چیزی کار می‌کند"
-    "off": "امروز می‌توانید همه‌چیز را بخوانید و درستی‌اش را بسنجید. فرستادن پیام از راه سایت هنوز ساخته نشده است؛ برای همین کنار گام‌هایی که به آن نیاز دارند نوشته‌ایم «هنوز باز نیست» و فعلاً بنیان‌گذار خودش افراد را دعوت می‌کند. اوسوس را یک نفر اداره می‌کند و تا امروز کس دیگری در آن مشارکت نکرده است."
+    notes: "گزینه‌های بالا نشان می‌دهند امروز چه یادداشت‌های خصوصی می‌توانید بفرستید."
+    "off": "امروز می‌توانید همه‌چیز را بخوانید و درستی‌اش را بسنجید. فرستادن پیام از راه سایت فعلاً بسته است؛ برای همین کنار گام‌هایی که به آن نیاز دارند نوشته‌ایم «هنوز باز نیست» و فعلاً بنیان‌گذار خودش افراد را دعوت می‌کند. اوسوس را یک نفر اداره می‌کند و تا امروز کس دیگری در آن مشارکت نکرده است."
     "on": "امروز می‌توانید همه‌چیز را بخوانید و با فرم کوتاه پایین همین صفحه درخواست همکاری بدهید. هر درخواست را یک انسان تا {days} روز می‌خواند."
   tracks:
     h: "چه چیزی را می‌خواهید بهتر کنید؟"
