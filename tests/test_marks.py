@@ -106,6 +106,17 @@ class Marks(unittest.TestCase):
             self.store.collab_load(FID)
         self.assertEqual(self.path.read_text(), "External edit\n")
 
+    def test_writer_suggestions_stay_private(self):
+        """WRITER-02 suggesting mode sends marks through the live relay with per-point owners: they go to the private store, never the paper on main."""
+        current = self.store.collab_load(FID)
+        text = "Alpha{++ new++}{>>sabcd<<} and {~~beta~>gamma~~}{>>sefgh<<}.\n"
+        with patch.object(server.auth, "load", return_value={"users": {"owner": OWNER}}):
+            self.store.collab_write(FID, text, current["version"], CLEAN, ["owner"], {"sabcd": "owner", "sefgh": "owner"})
+            self.store.flush()
+        self.gate(CLEAN)
+        self.assertEqual(self.store.collab_load(FID)["text"], text)
+        self.assertEqual(sorted(t["id"] for t in self.store.threads.load(FID).values() if t.get("kind") == "suggestion"), ["sabcd", "sefgh"])
+
     def test_migration(self):
         self.store.thread_action(FID, READER, dict(action="new", tid="c12345", text="Check"))
         self.store.note_threads(FID, CLEAN, MARKED, READER)
