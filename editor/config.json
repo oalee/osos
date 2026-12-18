@@ -1,4 +1,5 @@
 {
+  "features": {"issue_lists": false, "paragraph_comments": false, "co_writers": false},
   "reader_reports": false,
   "port": 8130,
   "roots": [

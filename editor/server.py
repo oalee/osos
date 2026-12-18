@@ -20,6 +20,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import features
 import accounts, auth, review, pseudonym, sandbox, outside, proposals, comments
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 try:
@@ -251,7 +252,7 @@ class Store:
                 sys.exit("sandbox root must be a root that is neither private nor blind")
             if not (self.roots[sl] / sandbox.START).exists():
                 sandbox.seed(self.roots[sl])
-        self.paragraph_comments = cfg.get("paragraph_comments") is True
+        self.paragraph_comments = features.enabled(cfg, "paragraph_comments") if "features" in cfg else cfg.get("paragraph_comments") is True
         self.proposals = proposals.cfg_of(cfg, self.sandbox, self.review_dir)   # W1 to W4: "Propose a change", on the allow-list only (proposals.py; never the WLF study)
         self.reports = None
         if cfg.get("reader_reports") is True and self.proposals:
@@ -2227,6 +2228,7 @@ def make_handler(store, port, public_host):
                 if u.path == "/api/me":
                     return self.send(200, {k: usr.get(k) for k in ("id", "role", "color", "roots", "start")} | {"handle": store.handle(usr["id"]), "guest": bool(usr.get("guest")), "name": store.nm_any(usr), "local": bool(usr.get("local")),
                                                                                                                   "blind": any(store.is_blind(l) for l in store.roots if store.can_open(usr, l)),
+                                                                                                                  "features": store.cfg.get("features", {}),
                                                                                                                   "pending_reviews": store.pending_reviews(usr),
                                                                                                                   "projects": {l: p for l, p in store.projects.items() if l in store.roots and store.can_open(usr, l)},
                                                                                                                   "publish": [l for l in store.publish_roots if l in store.roots and store.can_open(usr, l)] if usr["role"] == "author" and not usr.get("guest") else [],
