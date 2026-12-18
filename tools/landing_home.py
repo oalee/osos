@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""The home page, /en/ and /fa/: the landing draft the author approved on 2026-12-17, with "Vision:" linked to the vision page.
+"""The home page, /en/ and /fa/: one story, each thing said once (the author, 2026-12-18: "the landing page is not good, we are
+repeating different things, and the style and everything is bad"). It replaced the page approved on 2026-12-17.
 
 Usage (called by tools/landing.py, which owns the video rule):
-  landing_home.build(ROOT, DIST, CFG, block, graph) -> list of the pages written
+  landing_home.build(ROOT, DIST, CFG, block, G) -> list of the pages written
 
-All words come from site/landing.yml (`home`), except the vision: the head and the parts of the vision sentence are read from the
-objective record (the goal in api/graph-views.json), so it is one sentence everywhere. The word "Vision" links to the vision page; the
-head of the sentence is the headline; the parts follow as one line each, linked to where they happen. The video is the one of the
-landing's own rule. Design: docs/SYSTEM-REDESIGN-2026-12-17.md. The old landing is history in site/landing-2026-12-16.yml.
-AI draft, approved by the author on 2026-12-17, not otherwise reviewed by a person."""
+Four blocks, in `page()`: the hero (the head of the vision sentence, one sentence of what OSOS is, the video); what open science means
+(the author's four parts, each with what exists here today and one link); how an idea lives here (the four steps, once, on one real
+idea); where this stands today, with the links to the open record. The words are in site/landing.yml (`home`), except three things
+that have their own single source: the vision sentence (the objective record, the goal in api/graph-views.json), the definition of
+open science (`open` in site/how-it-works.yml) and the names of the four steps (`design.diagram.steps` in the same file).
+One column, one heading style, one accent colour, one link style: shell/landing-home.css.
+AI draft, not reviewed by a person."""
 import html, json, os, re, shutil, sys
 import yaml
 
@@ -18,25 +21,18 @@ FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 
 
 def vision(G, t, lang):
-    """(label html, headline, parts html): the vision sentence of the objective record, never typed here. In Farsi the translation of
-    site/landing.yml is used while it is still the translation of that sentence; otherwise the sentence, marked English."""
+    """(label html, headline): the word "Vision", linked to the vision page, and the head of the vision sentence of the objective
+    record, never typed here. In Farsi the translation of site/landing.yml is used while it is still the translation of that sentence;
+    otherwise the sentence, marked English. The parts of the sentence are on the vision page, not here."""
     g = next((n for n in (G or {}).get("nodes", []) if n["kind"] == "goal" and n.get("sentence")), None)
-    word = '<a href="/%s/vision/">%s</a>:' % (lang, E(t["vision_word"]))
+    word = '<a href="/%s/vision/">%s</a>' % (lang, E(t["vision_word"]))
     if not g:
-        return word, E(t["h1"]), ""
+        return word, E(t["h1"])
     tr = t.get("vision") or {}
     own = lang == "en" or (tr.get("of") == g["sentence"] and tr.get("text"))
     text = g["sentence"] if lang == "en" else (tr["text"] if own else g["sentence"])
-    mark = "" if own else ' lang="en" dir="ltr"'
-    head, _, rest = text.partition(":")
-    parts = [re.sub(r"^(and|\u0648)\s+", "", x.strip().rstrip(".")) for x in re.split(r"[;\u061b]", rest) if x.strip()]
-    h1 = '<span%s>%s</span>' % (mark, E(head.strip())) if mark else E(head.strip())
-    if len(parts) < 2:
-        return word, h1, ""
-    L = t.get("_vision_links") or []
-    fix = lambda u: u.replace("/en/", "/fa/", 1) if lang == "fa" and u.startswith("/en/") else u
-    item = lambda i, x: '<li><a href="%s">%s</a></li>' % (E(fix(L[i])), E(x)) if len(L) == len(parts) else "<li>%s</li>" % E(x)
-    return word, h1, '<ul class="ld-parts"%s>%s</ul>' % (mark, "".join(item(i, x) for i, x in enumerate(parts)))
+    head = text.partition(":")[0].strip()
+    return word, (E(head) if own else '<span lang="en" dir="ltr">%s</span>' % E(head))
 
 
 def vision_story(story):
@@ -51,60 +47,43 @@ def vision_story(story):
         % (steps, links))
 
 
-def open_block(lang):
-    """What open science means, in the author's words: the same text as the "open" part of /<lang>/how-it-works/
-    (site/how-it-works.yml), so the definition is kept in one place. It replaced the three-step story on 2026-12-18 at the author's request."""
-    o = yaml.safe_load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site", "how-it-works.yml"), encoding="utf-8"))[lang]["open"]
-    pts = "".join('<li><strong>%s</strong> %s</li>' % (E(p["name"]), E(p["text"])) for p in o["points"])
-    more = {"en": "How OSOS works", "fa": "اوسوس چطور کار می‌کند"}[lang]
-    return ('<section class="ld-open" aria-labelledby="h-open"><h2 id="h-open" class="ld-h">%s</h2><p>%s</p><ul>%s</ul>'
-            '<p>%s</p><p>%s</p><p class="ld-open-links"><a href="/%s/how-it-works/#open">%s</a> · <a href="%s">%s</a></p></section>'
-            % (E(o["h"]), E(o["intro"]), pts, E(o["tools"]), E(o["some"]), lang, more, E(o["credit_link"]["href"]), E(o["credit_link"]["text"])))
-
-
-def how_block(how, rtl):
-    """How it works, in short, after the four actions: a few sentences, the small diagram (drawn by tools/how_page.py from the words of
-    site/how-it-works.yml, the same as on the page /<lang>/how-it-works/) and two links."""
-    import how_page
-    words = how_page.config()["fa" if rtl else "en"]["design"]["diagram"]
-    links = "".join('<a href="%s">%s</a>' % (E(l["href"]), E(l["text"])) for l in how["links"])
-    return ('<section class="hw-how" aria-labelledby="h-how"><h2 id="h-how">%s</h2><p>%s</p><figure class="hw-fig">%s</figure>'
-            '<p class="hw-links">%s</p></section>' % (E(how["h"]), E(how["text"]), how_page.diagram(words, rtl, small=True), links))
+def how_words(lang):
+    """the words that live in site/how-it-works.yml: the definition of open science and the names of the four steps"""
+    h = yaml.safe_load(open(os.path.join(ROOT, "site", "how-it-works.yml"), encoding="utf-8"))[lang]
+    return h["open"], h["design"]["diagram"]["steps"]
 
 
 def page(cfg, lang, vid, stem, G):
-    t = cfg[lang]; t["_vision_links"] = cfg["en"].get("vision_links"); fa = t["dir"] == "rtl"
-    num = lambda n: str(n).translate(FA_DIGITS) if fa else str(n)
-    arrow = "&lsaquo;" if fa else "&rsaquo;"
-    do = "".join(
-        '<li class="ld-k-%s"><a href="%s"><span class="ld-num" aria-hidden="true">%s</span><strong>%s</strong>'
-        '<span class="ld-text">%s</span><span class="ld-now"><b>%s</b> %s</span><span class="ld-go">%s <span aria-hidden="true">%s</span></span></a></li>' % (
-            E(d["key"]), E(d["link"]["href"]), num(n), E(d["verb"]), E(d["text"]), E(t["today_label"]), E(d["today"]), E(d["link"]["text"]), arrow)
-        for n, d in enumerate(t["do"], 1))
-    L = t["life"]
-    steps = "".join('<li><b>%s</b><span class="ld-what">%s</span><span class="ld-note">%s</span></li>' % (E(s["did"]), E(s["text"]), E(s["note"])) for s in L["steps"])
-    llinks = "".join('<a href="%s">%s</a>' % (E(l["href"]), E(l["text"])) for l in L["links"])
-    more = "".join('<li><a href="%s">%s</a></li>' % (E(l["href"]), E(l["text"])) for l in t["more"]["links"])
-    vlabel, h1, parts = vision(G, t, lang)
+    t = cfg[lang]; fa = t["dir"] == "rtl"
+    arrow = '<span aria-hidden="true">%s</span>' % ("&lsaquo;" if fa else "&rsaquo;")
+    go = lambda l: '<p class="ld-go"><a href="%s">%s %s</a></p>' % (E(l["href"]), E(l["text"]), arrow)
+    o, names = how_words(lang)
+    O, I, C = t["open"], t["idea"], t["close"]
+    assert len(O["parts"]) == len(o["points"]) and len(I["steps"]) == len(names), "site/landing.yml and site/how-it-works.yml: parts or steps do not match"
+    parts = "".join(
+        '<li><h3>%s</h3><p>%s</p><p><b>%s</b> %s</p>%s</li>' % (E(p["name"]), E(p["text"]), E(O["today_label"]), E(x["today"]), go(x["link"]))
+        for p, x in zip(o["points"], O["parts"]))
+    steps = "".join(
+        '<li><h3>%s <span>%s</span></h3><p><b>%s</b> %s</p></li>' % (E(n["name"]), E(n["sub"]), E(x["when"]), E(x["text"]))
+        for n, x in zip(names, I["steps"]))
+    links = "".join('<li><a href="%s">%s</a></li>' % (E(l["href"]), E(l["text"])) for l in C["links"])
+    vlabel, h1 = vision(G, t, lang)
     script = '<p class="ld-script"><a href="/%s/video/%s/">%s</a></p>' % (lang, E(re.sub(r"(?:-v[0-9]+)?-%s$" % lang, "", stem)), E(t["script_link"])) if stem and t.get("script_link") else ""
     body = (
-        '<section class="ld-hero ld-hasvideo"><div class="ld-htext"><p class="ld-kicker">%s</p>'
-          '<p class="ld-vlabel">%s</p><h1>%s</h1>%s<p class="ld-lead">%s</p></div>%s</section>' % (
-              E(t["kicker"]), vlabel, h1, parts, E(t["lead"]),
-              '<div class="ld-video" id="video"><!-- landing-video %s -->%s<!-- /landing-video -->%s</div>' % (lang, vid, script))
-        + open_block(lang)
-        + '<section class="ld-do" aria-labelledby="h-do"><h2 id="h-do" class="ld-h">%s</h2><ol>%s</ol></section>' % (E(t["do_h"]), do)
-        + how_block(t["how"], fa)
-        + '<section class="ld-life" aria-labelledby="h-life"><div class="ld-lhead"><h2 id="h-life">%s</h2><p>%s</p></div>'
-          '<ol class="ld-chain">%s</ol>%s<p class="ld-llinks">%s</p></section>' % (E(L["h"]), E(L["sub"]), steps,
-          ('<p class="ld-source"><a href="%s">%s</a></p>' % (E(L["source"]["href"]), E(L["source"]["text"]))) if L.get("source") else "", llinks)
-        + '<section class="ld-today" aria-labelledby="h-today"><h2 id="h-today">%s</h2><p>%s</p></section>' % (E(t["today"]["h"]), E(t["today"]["text"]))
-        + '<section class="ld-quiet" aria-labelledby="h-more"><h2 id="h-more">%s</h2><ul>%s</ul></section>' % (E(t["more"]["h"]), more))
+        '<section class="ld-hero"><div class="ld-htext"><p class="ld-kicker">%s</p><h1>%s</h1><p class="ld-lead">%s</p></div>'
+          '<div class="ld-video" id="video"><!-- landing-video %s -->%s<!-- /landing-video -->%s</div></section>' % (vlabel, h1, E(t["lead"]), lang, vid, script)
+        + '<section class="ld-sec" aria-labelledby="h-open"><h2 id="h-open">%s</h2><p>%s</p><ol class="ld-parts">%s</ol>'
+          '<p class="ld-meta"><a href="%s">%s</a></p></section>' % (E(o["h"]), E(o["intro"]), parts, E(o["credit_link"]["href"]), E(o["credit_link"]["text"]))
+        + '<section class="ld-sec" aria-labelledby="h-idea"><h2 id="h-idea">%s</h2><p>%s</p><ol class="ld-steps">%s</ol>'
+          '<p class="ld-meta"><a href="%s">%s</a></p><p>%s</p>%s</section>' % (
+              E(I["h"]), E(I["text"]), steps, E(I["source"]["href"]), E(I["source"]["text"]), E(I["record"]), go(I["link"]))
+        + '<section class="ld-sec ld-close" aria-labelledby="h-close"><h2 id="h-close">%s</h2><p>%s</p><p id="l-open">%s</p>'
+          '<ul aria-labelledby="l-open">%s</ul></section>' % (E(C["h"]), E(C["text"]), E(C["open_label"]), links))
     pv = cfg["provenance"]
     return PAGE % dict(
         lang=lang, dir=t["dir"], title=E(t["title"]), desc=E(t["description"]), body=body, foot=E(t["foot_note"]),
         others="".join('<link rel="alternate" hreflang="%s" href="/%s/">' % (l, l) for l in cfg["_langs"]),   # the language switch of the top bar
-        prov=E("AI draft (%s, %s), approved by the author on 2026-12-17, not otherwise reviewed by a person.%s" % (pv["model"], pv["date"], " " + pv[lang] + "." if pv.get(lang) else "")),
+        prov=E("AI draft (%s, %s), not reviewed by a person.%s" % (pv["model"], pv["date"], " " + pv[lang] + "." if pv.get(lang) else "")),
         font='<link rel="stylesheet" href="/assets/vazirmatn.css">\n' if fa else "")
 
 
@@ -116,18 +95,16 @@ PAGE = """<!DOCTYPE html>
 <title>%(title)s</title>
 <meta name="description" content="%(desc)s">
 <!-- The home page. GENERATED by tools/landing_home.py from site/landing.yml: change the words there, not here.
-     %(prov)s The vision story and illustration are unreviewed Codex AI drafts. -->
+     %(prov)s -->
 %(font)s<link rel="stylesheet" href="/en/_app/shell.css">
 <link rel="stylesheet" href="/en/_app/ladder.css">
 <link rel="stylesheet" href="/en/_app/landing-home.css">
-<link rel="stylesheet" href="/en/_app/landing-vision.css">
-<link rel="stylesheet" href="/en/_app/how.css">
 %(others)s
 <script>(function(){try{var v=localStorage.getItem('osos.theme');if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v);}catch(e){}})();</script>
 </head>
 <body>
 <link rel="stylesheet" href="/assets/osos-topbar.css"><script src="/assets/osos-topbar.js"></script>
-<main class="ld" id="hero" data-landing="4">
+<main class="ld" id="hero" data-landing="5">
 %(body)s
 </main>
 <footer class="bar ld-bar"><span class="note">%(foot)s</span></footer>

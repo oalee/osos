@@ -24,25 +24,26 @@ video:
     minutes: "{n} دقیقه"
     persian_digits: true
 # ---------------------------------------------------------------------------------------------------------------------------------
-# The home page (/en/, /fa/), written by tools/landing_home.py. Approved by the author on 2026-12-17: the page that was the landing
-# draft, with "Vision:" linked to the vision page. All its words are here, except the vision: the head and the parts of the vision
-# sentence are read from the objective record (site/map/graph.yml, goals), so it is one sentence everywhere. `h1` below is only the
-# fallback if the record cannot be read. In Farsi, `vision` is the translation of that sentence; it is used only while `of` is still
-# the record's sentence. `vision_links` gives each part of the sentence, in order, the place where it happens.
-# The older landing (Landing V3) is history in site/landing-2026-12-16.yml.
-# `life` (the author, 2026-12-17: the Iran question was not a good example; Wegener's idea is): facts read on 2026-12-17 from NASA Earth
-# Observatory, Alfred Wegener (2001), and Wikipedia, Alfred Wegener: lecture 6 January 1912, book 1915, "withering criticism" from most
-# experts (Wikipedia, verbatim), "not accepted by mainstream geology until the 1960s" when "discoveries such as palaeomagnetism provided
-# strong support" (Wikipedia lead, verbatim).
-# Provenance: AI DRAFT (claude-fable-5-2, 2026-12-17), approved by the author on 2026-12-17, not otherwise reviewed by a person. The `fa`
-# block is an AI draft translation, not checked by a native speaker.
+# The home page (/en/, /fa/), written by tools/landing_home.py. Redesigned on 2026-12-18 (the author: "the landing page is not good, we
+# are repeating different things, and the style and everything is bad"): four blocks, each thing said once. Its words are here, except
+# three things with their own single source: the vision sentence (the objective record, site/map/graph.yml, goals; `h1` below is only the
+# fallback, and in Farsi `vision` is the translation, used only while `of` is still the record's sentence), the definition of open
+# science (`open` in site/how-it-works.yml) and the names of the four steps (`design.diagram.steps`, same file).
+# `vision_story` (Codex, LANDING-VISION-01) is kept but not shown. The page of 2026-12-17 (four cards, How it works, the Wegener
+# timeline) is history in Git; the older Landing V3 is in site/landing-2026-12-16.yml.
+# `idea.steps`, facts read on 2026-12-18: lecture in Frankfurt, 6 January 1912; book 1915; the jigsaw fit, fossils and rock on both
+# sides of the Atlantic (NASA Earth Observatory, Alfred Wegener, 2001; Wikipedia, Alfred Wegener); "the lack of a credible driving force
+# was the main objection" (NASA); "not accepted by mainstream geology until the 1960s, when numerous discoveries such as
+# palaeomagnetism provided strong support" (Wikipedia lead); Wegener died in 1930.
+# Provenance: AI DRAFT (claude-fable-5-2, 2026-12-18), not reviewed by a person. The `fa` block is an AI draft translation, not checked
+# by a native speaker.
 # ---------------------------------------------------------------------------------------------------------------------------------
 home_provenance:
-  made_by: 'AI: claude-fable-5-2, from the author''s direction of 2026-12-17'
+  made_by: 'AI: claude-fable-5-2, from the author''s direction of 2026-12-18'
   model: claude-fable-5-2
-  date: '2026-12-17'
+  date: '2026-12-18'
   human_reviewed: false
-  fa: AI draft translation (claude-fable-5-2, 2026-12-17), not checked by a native speaker
+  fa: AI draft translation (claude-fable-5-2, 2026-12-18), not checked by a native speaker
 
 # The plain names of the five schools of open science (Fecher and Friesike, 2014), read by tools/vision_page.py for the vision page.
 schools:
@@ -77,8 +78,8 @@ home:
       science this way.'
     kicker: OSOS · Open Source Open Science
     h1: Science that everyone can learn, check and carry further
-    lead: 'OSOS is an open place to do science. The work is open, not only the result: every idea is kept with its evidence, its open questions
-      and its history, so an idea can outlive the person who brought it.'
+    lead: 'OSOS (Open Source Open Science) is a place to do science the way open-source software is made: in the open, where anyone
+      can see the work, find a mistake and propose a fix.'
     # LANDING-VISION-01, 2026-12-17. Codex AI draft, not reviewed by a person.
     vision_story:
       alt: A locked notebook opens to drawings of ferns under a magnifying glass. Two people compare a drawing with a living fern.
@@ -103,103 +104,65 @@ home:
         - {text: Ideas, href: /explore/#/ideas}
         - {text: Problems, href: /en/problems/}
         - {text: Code on Git, href: /git/osos}
-    do_h: What you can do here
-    today_label: 'Today:'
-    do:
-    - key: learn
-      verb: Learn
-      text: Start from a question or a subject, in plain words, and go as deep as you want.
-      today: a first course on how science works, and first videos.
-      link:
-        text: Start learning
-        href: /en/learn/
-    - key: check
-      verb: Check
-      text: 'See what a claim rests on: the study, its data, who wrote it and every earlier version.'
-      today: one study can be followed from its question to its data.
-      link:
-        text: Follow one real study
-        href: /en/case/wlf-propaganda/
-    - key: carry
-      verb: Carry further
-      text: Every idea is written down with who brought it and what is still open, so someone else can pick it up.
-      today: the ideas of the first researcher. Writing is by invitation.
-      link:
-        text: See the ideas
-        href: /explore/#/ideas
-    - key: together
-      verb: Work together
-      text: Say what is wrong in the world, see what is known about it, and weigh what could be done.
-      today: the first problems are written up, each with its facts and sources.
-      link:
-        text: See the problems
-        href: /en/problems/
-    # `how` (the author, 2026-12-17: "the landing page needs to explain how the system works: the current design, and the nature of
-    # recursive design"): a short block after the four cards. The diagram's words are read from site/how-it-works.yml (`diagram`).
-    how:
-      h: How it works
-      text: 'Every idea and every problem on OSOS shows the same four steps. Each step is kept in Git, the tool open-source software
-        uses to remember every change: who made it, when and why. People decide what is accepted, and what an AI writes is labelled.'
-      links:
-      - text: How OSOS works
-        href: /en/how-it-works/
-      - text: Read the design
-        href: /git/osos/osos/src/branch/main/docs/system/00-overview.md
-    life:
-      h: One idea, followed through time
-      sub: An idea can outlive the person who brought it. This is what OSOS keeps for every idea, shown on a real one from history.
+    # LANDING-REDESIGN-02 (the author, 2026-12-18: "the landing page is not good, we are repeating different things, and the style and
+    # everything is bad"): one story, each thing said once. `open`: per part of the author's definition (names and sentences are read
+    # from `open.points` in site/how-it-works.yml, in that order) what exists here today and one link. `idea`: the four steps (names
+    # read from `design.diagram.steps` in site/how-it-works.yml, in that order) on one real idea. `close`: today, and the open record.
+    # The four cards (`do`), the block `how`, the timeline `life` and the list `more` of 2026-12-17 are history in Git.
+    open:
+      today_label: 'Here today:'
+      parts:
+      - today: the first papers are free to read, as drafts.
+        link: {text: Read the papers, href: /en/papers/}
+      - today: a first course on how science works, in plain words, and the first videos.
+        link: {text: Start learning, href: /en/learn/}
+      - today: the first problems are written up, each with its facts and sources. Writing is by invitation for now.
+        link: {text: See the problems, href: /en/problems/}
+      - today: one study can be followed from its question to its data.
+        link: {text: Follow one real study, href: /en/case/wlf-propaganda/}
+    idea:
+      h: How an idea lives here
+      text: 'Every idea and every problem on OSOS shows the same four steps, so an idea can outlive the person who brought it. Here
+        they are on a real idea from history: that the continents move.'
       steps:
-      - did: '1912: Wegener brings the idea'
-        text: In a lecture in Frankfurt, Alfred Wegener proposes that the continents move.
-        note: His book follows in 1915.
-      - did: 'For decades: most experts doubt it'
-        text: '“Withering criticism was the response of most experts.” Nobody could say what would move a continent.'
-        note: The doubt had reasons, and they are part of the story.
-      - did: '1960s: others carry it on'
-        text: New discoveries, such as the magnetism kept in old rocks, give it strong support.
-        note: The people who carried it on started from his idea, not from zero.
-      - did: 'Since then: accepted'
-        text: Mainstream geology accepts it in the 1960s, decades after Wegener died. Plate tectonics grows from it.
-        note: The record keeps both why it was doubted and why it was accepted.
-      source: {text: "Sources: NASA Earth Observatory, Alfred Wegener (2001); Wikipedia, Alfred Wegener (read 2026-12-17)", href: "https://science.nasa.gov/earth/earth-observatory/alfred-wegener"}
-      links:
-      - text: See how OSOS keeps its own ideas this way
-        href: /explore/#/ideas
-      - text: The tree of science on the vision page
-        href: /en/vision/
-    today:
+      - when: '1912'
+        text: In a lecture in Frankfurt, Alfred Wegener proposes that the continents once were joined and have drifted apart.
+      - when: '1915'
+        text: 'His book shows what the idea rests on: the continents fit like a jigsaw puzzle, and the same fossils and rocks lie
+          on both sides of the Atlantic.'
+      - when: For decades
+        text: Most geologists do not accept it. Nobody, Wegener included, can name a force strong enough to move a continent.
+      - when: 1960s
+        text: New discoveries, such as the magnetism kept in old rocks, give it strong support. Geology accepts it, decades after
+          Wegener died.
+      source: {text: "Sources: NASA Earth Observatory, Alfred Wegener (2001); Wikipedia, Alfred Wegener (read 2026-12-18)", href: "https://science.nasa.gov/earth/earth-observatory/alfred-wegener"}
+      record: 'OSOS keeps each step in Git, the tool open-source software uses to remember every change: who made it, when and why.
+        People decide what is accepted, and what an AI writes is labelled. The design of OSOS itself goes through the same steps.'
+      link: {text: How OSOS works, href: /en/how-it-works/}
+    close:
       h: Where this stands today
-      text: 'OSOS started in December 2026 and it is small: one researcher, a first paper being written, the first problems written up. Reading
-        is open to everyone; writing is by invitation for now. Most of the text was drafted by AI and says so until a person has reviewed it.'
-    more:
-      h: Everything is in the open
+      text: 'OSOS started in December 2026 and it is small: one researcher, a first paper being written, the first problems written up.
+        Reading is open to everyone; most of the text was drafted by AI and says so until a person has reviewed it.'
+      open_label: 'Everything is in the open:'
       links:
-      - text: The projects
-        href: /en/projects/
-      - text: What it has cost
-        href: /en/finances/
-      - text: Who made what, people and AI
-        href: /en/provenance/
-      - text: Every decision
-        href: /en/decisions/
-      - text: The code and every change
-        href: /git/osos/osos
+      - {text: the projects, href: /en/projects/}
+      - {text: what it has cost, href: /en/finances/}
+      - {text: 'who made what, people and AI', href: /en/provenance/}
+      - {text: every decision, href: /en/decisions/}
+      - {text: the design, href: /git/osos/osos/src/branch/main/docs/system/00-overview.md}
+      - {text: the code and every change, href: /git/osos/osos}
     vision_label: 'Vision:'
     vision_word: Vision
     script_link: 'The text this video is made from: read it, see how it is made, suggest a change'
     foot_note: AI draft, not reviewed by a person.
-    vision_links:
-    - /en/learn/
-    - /explore/#/ideas
-    - /en/problems/
   fa:
     dir: rtl
     title: 'OSOS: علم باز، متن‌باز'
     description: 'علم باز یعنی خودِ کار هم باز باشد، نه فقط نتیجه: هر کسی بتواند آن را ببیند، بسنجد و چیزی به آن اضافه کند.'
     kicker: OSOS · علم باز، متن‌باز
     h1: علمی که هر کسی بتواند یاد بگیرد، بسنجد و ادامه بدهد
-    lead: 'OSOS جایی باز برای علم‌ورزی است. این‌جا خودِ کار باز است، نه فقط نتیجه: هر ایده با شواهدش، پرسش‌های بازش و سرگذشتش نگه داشته می‌شود،
-      تا ایده بیشتر از کسی که آن را آورده عمر کند.'
+    lead: 'OSOS (علم باز، متن‌باز) جایی است برای علم‌ورزی به همان شیوه‌ای که نرم‌افزار متن‌باز ساخته می‌شود: جلوی چشم همه، طوری که
+      هر کسی بتواند کار را ببیند، اشتباهی پیدا کند و اصلاحی پیشنهاد بدهد.'
     # LANDING-VISION-01, 2026-12-17. Codex AI draft translation, not checked by a native speaker.
     vision_story:
       alt: دفتر قفل‌شده‌ای باز می‌شود. زیر ذره‌بین طرح‌هایی از سرخس دیده می‌شود. دو نفر یکی از طرح‌ها را با سرخسی زنده مقایسه می‌کنند.
@@ -223,86 +186,50 @@ home:
         - {text: ایده‌ها, href: /explore/#/ideas}
         - {text: مشکلات, href: /fa/problems/}
         - {text: کد در گیت, href: /git/osos}
-    do_h: این‌جا چه کار می‌توانید بکنید
-    today_label: 'امروز:'
-    do:
-    - key: learn
-      verb: یاد گرفتن
-      text: از یک پرسش یا یک موضوع شروع کنید، به زبان ساده، و تا هر عمقی که می‌خواهید پیش بروید.
-      today: اولین درس دربارهٔ این‌که علم چطور کار می‌کند، و اولین ویدیوها.
-      link:
-        text: یادگیری را شروع کنید
-        href: /fa/learn/
-    - key: check
-      verb: سنجیدن
-      text: 'ببینید هر ادعا به چه چیزی تکیه دارد: پژوهش، داده‌هایش، نویسنده‌اش و همهٔ نسخه‌های قبلی‌اش.'
-      today: یک پژوهش را می‌شود از پرسشش تا داده‌هایش دنبال کرد.
-      link:
-        text: یک پژوهشِ واقعی را دنبال کنید
-        href: /fa/case/wlf-propaganda/
-    - key: carry
-      verb: ادامه دادن
-      text: هر ایده همراه با کسی که آن را آورده و آنچه هنوز باز مانده نوشته می‌شود، تا کس دیگری بتواند آن را ادامه بدهد.
-      today: ایده‌های اولین پژوهشگر (به انگلیسی). نوشتن فعلاً با دعوت است.
-      link:
-        text: ایده‌ها را ببینید
-        href: /explore/?lang=fa#/ideas
-    - key: together
-      verb: کار با هم
-      text: بگویید چه چیزی در دنیا ایراد دارد، ببینید درباره‌اش چه می‌دانیم، و راه‌های ممکن را بسنجید.
-      today: اولین مسئله‌ها نوشته شده‌اند، هر کدام با واقعیت‌ها و منبع‌هایش.
-      link:
-        text: مسئله‌ها را ببینید
-        href: /fa/problems/
-    how:
-      h: چطور کار می‌کند
-      text: 'هر ایده و هر مسئله در OSOS همان چهار گام را نشان می‌دهد. هر گام در گیت نگه داشته می‌شود، ابزاری که نرم‌افزار متن‌باز با آن
-        هر تغییر را به یاد می‌سپارد: چه کسی، کِی و چرا. آدم‌ها تصمیم می‌گیرند چه چیزی پذیرفته شود، و نوشتهٔ هوش مصنوعی برچسب دارد.'
-      links:
-      - text: OSOS چگونه کار می‌کند
-        href: /fa/how-it-works/
-      - text: طراحی را بخوانید (به انگلیسی)
-        href: /git/osos/osos/src/branch/main/docs/system/00-overview.md
-    life:
-      h: یک ایده، در طولِ زمان
-      sub: یک ایده می‌تواند بیشتر از کسی که آن را آورده عمر کند. OSOS این را برای هر ایده نگه می‌دارد؛ این‌جا روی یک نمونهٔ واقعی از تاریخ.
+    # LANDING-REDESIGN-02, 2026-12-18. AI draft translation, not checked by a native speaker.
+    open:
+      today_label: 'امروز این‌جا:'
+      parts:
+      - today: اولین مقاله‌ها را می‌شود رایگان خواند؛ هنوز پیش‌نویس‌اند.
+        link: {text: مقاله‌ها را بخوانید, href: /fa/papers/}
+      - today: اولین درس دربارهٔ این‌که علم چطور کار می‌کند، به زبان ساده، و اولین ویدیوها.
+        link: {text: یادگیری را شروع کنید, href: /fa/learn/}
+      - today: اولین مسئله‌ها نوشته شده‌اند، هر کدام با واقعیت‌ها و منبع‌هایش. نوشتن فعلاً با دعوت است.
+        link: {text: مسئله‌ها را ببینید, href: /fa/problems/}
+      - today: یک پژوهش را می‌شود از پرسشش تا داده‌هایش دنبال کرد.
+        link: {text: یک پژوهشِ واقعی را دنبال کنید, href: /fa/case/wlf-propaganda/}
+    idea:
+      h: یک ایده این‌جا چطور زندگی می‌کند
+      text: 'هر ایده و هر مسئله در OSOS همین چهار گام را نشان می‌دهد، تا ایده بیشتر از کسی که آن را آورده عمر کند. این‌جا همین گام‌ها روی
+        یک ایدهٔ واقعی از تاریخ: این‌که قاره‌ها حرکت می‌کنند.'
       steps:
-      - did: '۱۹۱۲: وگنر ایده را می‌آورد'
-        text: آلفرد وگنر در سخنرانی‌ای در فرانکفورت می‌گوید قاره‌ها حرکت می‌کنند.
-        note: کتابش در ۱۹۱۵ منتشر می‌شود.
-      - did: 'چند دهه: بیشترِ کارشناسان تردید می‌کنند'
-        text: پاسخِ بیشترِ کارشناسان نقدِ تند بود. هیچ‌کس نمی‌توانست بگوید چه چیزی یک قاره را جابه‌جا می‌کند.
-        note: تردید دلیل داشت، و آن دلیل‌ها هم بخشی از داستان‌اند.
-      - did: 'دههٔ ۱۹۶۰: دیگران ادامه‌اش می‌دهند'
-        text: کشف‌های تازه، مثلِ مغناطیسی که در سنگ‌های کهن مانده، از آن پشتیبانیِ محکمی می‌کنند.
-        note: کسانی که ادامه‌اش دادند از ایدهٔ او شروع کردند، نه از صفر.
-      - did: 'از آن زمان: پذیرفته شده'
-        text: زمین‌شناسیِ رایج آن را در دههٔ ۱۹۶۰ می‌پذیرد، دهه‌ها پس از مرگِ وگنر. زمین‌ساختِ صفحه‌ای از آن می‌روید.
-        note: "هر دو ثبت می‌ماند: چرا در آن تردید شد، و چرا پذیرفته شد."
-      source: {text: "منبع‌ها: رصدخانهٔ زمینِ ناسا، آلفرد وگنر (۲۰۰۱)؛ ویکی‌پدیا، آلفرد وگنر (خوانده‌شده در ۲۰۲۶-۱۲-۱۷)", href: "https://science.nasa.gov/earth/earth-observatory/alfred-wegener"}
-      links:
-      - text: ببینید OSOS ایده‌های خودش را چطور نگه می‌دارد
-        href: /explore/#/ideas
-      - text: درختِ علم در صفحهٔ چشم‌انداز
-        href: /fa/vision/
-    today:
+      - when: '۱۹۱۲'
+        text: آلفرد وگنر در سخنرانی‌ای در فرانکفورت می‌گوید قاره‌ها زمانی به هم چسبیده بوده‌اند و از هم دور شده‌اند.
+      - when: '۱۹۱۵'
+        text: 'کتابش نشان می‌دهد ایده به چه تکیه دارد: قاره‌ها مثل تکه‌های پازل کنار هم جا می‌افتند، و در دو سوی اقیانوس اطلس همان
+          سنگواره‌ها و همان سنگ‌ها پیدا می‌شود.'
+      - when: چند دهه
+        text: بیشترِ زمین‌شناسان آن را نمی‌پذیرند. هیچ‌کس، حتی خودِ وگنر، نمی‌تواند بگوید چه نیرویی می‌تواند یک قاره را جابه‌جا کند.
+      - when: دههٔ ۱۹۶۰
+        text: کشف‌های تازه، مثلِ مغناطیسی که در سنگ‌های کهن مانده، از آن پشتیبانیِ محکمی می‌کنند. زمین‌شناسی آن را می‌پذیرد، دهه‌ها پس
+          از مرگِ وگنر.
+      source: {text: "منبع‌ها (به انگلیسی): رصدخانهٔ زمینِ ناسا، آلفرد وگنر (۲۰۰۱)؛ ویکی‌پدیا، آلفرد وگنر (خوانده‌شده در ۲۰۲۶-۱۲-۱۸)", href: "https://science.nasa.gov/earth/earth-observatory/alfred-wegener"}
+      record: 'OSOS هر گام را در گیت نگه می‌دارد، ابزاری که نرم‌افزار متن‌باز با آن هر تغییر را به یاد می‌سپارد: چه کسی، کِی و چرا.
+        آدم‌ها تصمیم می‌گیرند چه چیزی پذیرفته شود، و نوشتهٔ هوش مصنوعی برچسب دارد. طراحیِ خودِ OSOS هم از همین گام‌ها می‌گذرد.'
+      link: {text: OSOS چگونه کار می‌کند, href: /fa/how-it-works/}
+    close:
       h: امروز کجا هستیم
-      text: 'OSOS در دسامبر ۲۰۲۶ شروع شده و هنوز کوچک است: یک پژوهشگر، اولین مقاله که در حال نوشته شدن است، و اولین مسئله‌ها که نوشته شده‌اند.
-        خواندن برای همه آزاد است؛ نوشتن فعلاً با دعوت است. بیشترِ متن‌ها را هوش مصنوعی پیش‌نویس کرده است، و تا وقتی کسی آن‌ها را بازبینی نکرده،
-        همین روی آن‌ها نوشته شده است.'
-    more:
-      h: همه‌چیز جلوی چشم همه است
+      text: 'OSOS در دسامبر ۲۰۲۶ شروع شده و هنوز کوچک است: یک پژوهشگر، اولین مقاله که در حال نوشته شدن است، و اولین مسئله‌ها که نوشته
+        شده‌اند. خواندن برای همه آزاد است؛ بیشترِ متن‌ها را هوش مصنوعی پیش‌نویس کرده است، و تا وقتی کسی آن‌ها را بازبینی نکرده، همین
+        روی آن‌ها نوشته شده است.'
+      open_label: 'همه‌چیز جلوی چشم همه است:'
       links:
-      - text: پروژه‌ها
-        href: /fa/projects/
-      - text: هزینه‌ها تا امروز
-        href: /fa/finances/
-      - text: چه کسی چه چیزی را ساخته، آدم‌ها و هوش مصنوعی
-        href: /fa/provenance/
-      - text: همهٔ تصمیم‌ها
-        href: /fa/decisions/
-      - text: کد و همهٔ تغییرها (به انگلیسی)
-        href: /git/osos/osos
+      - {text: پروژه‌ها, href: /fa/projects/}
+      - {text: هزینه‌ها تا امروز, href: /fa/finances/}
+      - {text: 'چه کسی چه چیزی را ساخته، آدم‌ها و هوش مصنوعی', href: /fa/provenance/}
+      - {text: همهٔ تصمیم‌ها, href: /fa/decisions/}
+      - {text: طراحی (به انگلیسی), href: /git/osos/osos/src/branch/main/docs/system/00-overview.md}
+      - {text: کد و همهٔ تغییرها (به انگلیسی), href: /git/osos/osos}
     vision_label: 'چشم‌انداز:'
     vision_word: چشم‌انداز
     script_link: 'متنی که این ویدیو از آن ساخته شده: آن را بخوانید، ببینید چطور ساخته می‌شود، تغییری پیشنهاد کنید'

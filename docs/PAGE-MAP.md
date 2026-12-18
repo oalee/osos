@@ -55,21 +55,31 @@ footer line unless the author asks.
 
 ## 2. The landing page
 
-What it holds today, top to bottom (`page()` in `tools/landing_home.py`; replaced the Landing V3 on 2026-12-17, the author approved the
-landing draft "but also have Vision: linked to the vision page"). This is the whole list:
+What it holds today, top to bottom (`page()` in `tools/landing_home.py`). Redesigned on 2026-12-18; the author: "the landing page is
+not good, we are repeating different things, and the style and everything is bad". One story, each thing said once. This is the
+whole list:
 
-1. The kicker "OSOS · Open Source Open Science", then the label "Vision:" (the word links to `/en/vision/`, `/fa/vision/`) and the
-   headline `h1`: the head of the vision sentence, read from the objective record (site/map/graph.yml, goals). Under it the parts of
-   the sentence, one link each (`vision_links`). Then `lead`: what OSOS is in two sentences.
-2. `video`: the "What is OSOS" video, with `script_link`.
-3. `do`: what you can do here, four things (learn, check, carry further, work together), each with what exists today and one link.
-4. `how`: how it works, in short (added 2026-12-17; the author: "the landing page needs to explain how the system works: the current
-   design, and the nature of recursive design"): two or three sentences, the small diagram of the four steps on the record (drawn by
-   `tools/how_page.py` from the words of `site/how-it-works.yml`) and two links, to the page How OSOS works and to the design in Git.
-   The explanation itself lives on `/en/how-it-works/`, not here.
-5. `life`: one question followed through its life (a real example, with its sources named in the yaml header).
-6. `today`: where this stands today. `more`: the quiet links, everything in the open.
+1. Hero: the small label "Vision" (links to `/en/vision/`, `/fa/vision/`), the headline `h1` (the head of the vision sentence, read
+   from the objective record, site/map/graph.yml, goals), `lead` (what OSOS is, one sentence) and the "What is OSOS" video with
+   `script_link`. The parts of the vision sentence are on the vision page, not here.
+2. What open science means here: the author's four parts. The heading, the opening line, the name and the sentence of each part and
+   the link to the author's words are read from `open` in `site/how-it-works.yml` (the single source); `open.parts` in
+   `site/landing.yml` adds, per part, what exists here today and one link.
+3. `idea`: how an idea lives here. The four steps, once (names from `design.diagram.steps` in `site/how-it-works.yml`), each shown
+   on one real idea from history, with the source line; then what the record is (Git, people decide, AI is labelled, the design goes
+   through the same steps) and one link to How OSOS works. The explanation itself lives on `/en/how-it-works/`.
+4. `close`: where this stands today (two sentences), and the links to the open record.
 
+Each thing has one block: what you can do here is in block 2 and nowhere else; the steps of an idea are in block 3 and nowhere else;
+what exists today is a line per part in block 2 and the two sentences of block 4. Before adding a sentence, check that no block
+says it already.
+
+Look (`shell/landing-home.css`): one column (every block on the same two edges), one heading style, one accent colour (`--ol-accent`
+of `shell/look.css`), one link style, body text at the shell's size, no pictures (the author rejected the generated illustration on
+2026-12-18).
+
+The page of 2026-12-17 (vision parts as links, four cards, "How it works" with a diagram, the Wegener timeline, the "today" box and
+the quiet links) is history in Git. Codex's `vision_story` words stay in `site/landing.yml`, not shown.
 The older landing (picture of the five schools, three doors) is history in `site/landing-2026-12-16.yml`.
 
 Rules:
