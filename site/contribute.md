@@ -10,6 +10,10 @@ options:
 
 **How to take part today.** You can [read the papers](/papers) and [follow progress](/dashboard) without an account. Found a mistake? Save the page link and the passage. To report it in the shared editor, ask the author directly for an invitation to that paper if you are in contact. There is no public request or reporting form yet.
 
+## Contribute code
+
+Pick a task from [Tasks to pick up](/contribute/tasks/) or explore the [system design](/how-it-works#parts). Use the [README](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/README.md) to run OSOS locally. [CONTRIBUTING](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/CONTRIBUTING.md) explains review, credit and privacy. You can prepare a patch now. There is no public channel to send it yet.
+
 ## Ways to contribute
 
 Writing and reporting errors are by invitation only. We are testing these tools. The list below describes plans for wider participation without a GitHub account.
@@ -80,13 +84,13 @@ It also follows common authorship criteria: a substantial contribution, approval
 ## Licences
 
 - **Content** (papers, explainers, figures, data we create) is licensed CC BY 4.0. You may share and adapt it with credit.
-- **Code** is released under an OSI-approved open-source licence. The licence is to be chosen.
+- **Code** is available under the MIT licence.
 
 ## Accounts and privacy
 
 - **Reading needs no account.**
 - **Reviewers and co-authors will sign in with email (planned).** Other options are under consideration.
-- **You never need a GitHub account.** You never need to see Git.
+- **Reading papers requires no GitHub account or Git knowledge.**
 - **Pseudonyms are allowed.** You do not need to give your real name.
 
 ## How decisions on suggestions are made

@@ -8,6 +8,7 @@ export const hooks = { rec: null };
 
 // internal URL from the MyST JSON ("/wlf-method", "/decisions#i-005") to the language-prefixed public URL
 function internal(url, lang) {
+  if (url === "/contribute/tasks/" || url === "/contribute/tasks") return `/${lang}/contribute/tasks/`;
   const m = /^\/([^/#?]*)([#?].*)?$/.exec(url);
   if (!m) return url;
   if (m[1] === 'decisions' && m[2]?.startsWith('#') && hooks.rec) { const r = hooks.rec(m[2].slice(1), lang); if (r) return r; }
