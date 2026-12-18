@@ -112,8 +112,12 @@ def main(dist):
     dist = Path(dist)
     api = json.loads((dist / "api/papers.json").read_text())
     allow = allowed_papers()
+    lists = json.loads((ROOT / "editor/config.json").read_text()).get("features", {}).get("issue_lists") is True
     for slug, rec in api["papers"].items():
         a = activity(slug, rec, dist, allow)
+        if lists and slug in allow:
+            import paper_lists
+            paper_lists.build(ROOT, dist, slug, rec, a)
         out = dist / "api/papers" / slug
         out.mkdir(parents=True, exist_ok=True)
         (out / "activity.json").write_text(json.dumps(a, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

@@ -6,6 +6,7 @@
     "paragraph_comments": false,
     "mentions": false,
     "issue_lists": false,
+    "public_waiting_count": false,
     "review_requests": false,
     "reader_reports": false,
     "public_discussion": false,

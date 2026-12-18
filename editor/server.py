@@ -20,6 +20,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import features
+import paper_work
 import accounts, auth, review, pseudonym, sandbox, outside, proposals, comments
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 try:
@@ -1448,7 +1450,7 @@ class Store:
             elif act == "resolve":
                 if t["kind"] != "comment":
                     raise Api(400, "Suggestions are accepted or rejected")
-                if user["role"] == "reviewer":
+                if user["role"] != "author" or features.identity(user).ai:
                     raise Api(403, "Only the author can resolve a comment")
                 t["status"] = "resolved"; t["closed_by"] = self.nm(user, fid); t["closed"] = me["t"]
             elif act == "reopen":
@@ -1668,10 +1670,11 @@ class Store:
                 out[s["key"]] = (sid, s)
         return out, t
 
-    def copy_status(self, user, label):
+    def copy_status(self, user, label, *, flush=True):
         """for the form and the banner of a copy: the changed paragraphs (paper words, with a stable key) and, once sent, what became of each and of each claim"""
         l, c = self.my_copy(user, label)
-        self.flush(label=l)
+        if flush:
+            self.flush(label=l)
         us, files = self._copy_units(c)
         sent, t = self._sent_by_key(c)
         changes = []
@@ -2177,7 +2180,7 @@ def make_handler(store, port, public_host):
                     return self.send(200, queue.waiting())
                 if not limits.ok(("public-errors", self.client()), 30):
                     raise Api(429, "Slow down")
-                return self.send(200, {"errors": queue.public()})
+                return self.send(200, {"errors": queue.public(include_resolved=features.enabled(store.cfg, "issue_lists"))})
             if (self.headers.get("X-OSOS-Editor") != "1" or self.headers.get_content_type() != "application/json"
                     or urlparse(self.headers.get("Origin", "")).netloc != self.headers.get("Host")):
                 raise Api(403, "Same site only")
@@ -2256,6 +2259,14 @@ def make_handler(store, port, public_host):
                     return self.join_inbox()
                 if u.path in REPORT_ROUTES:
                     return self.reader_reports(u.path)
+                if u.path in ("/api/paper-work", "/api/paper-waiting"):
+                    if not features.enabled(store.cfg, "issue_lists"):
+                        raise Api(404, "Not found")
+                    if u.path == "/api/paper-waiting":
+                        if not limits.ok(("public-waiting", self.client()), 30):
+                            raise Api(429, "Slow down")
+                        slug = parse_qs(u.query).get("paper", [None])[0]
+                        return self.send(200, paper_work.waiting(store, slug, Api))
                 invite_path = u.path == "/i" or u.path.startswith("/i/")
                 if invite_path or u.path == "/":
                     links = parse_qs(u.query, keep_blank_values=True).get("i", [])
@@ -2284,6 +2295,8 @@ def make_handler(store, port, public_host):
                     page = REFUSED.replace("<!--TRY-->", TRY_FORM % self.prefix() if store.sandbox else "")
                     return self.send(200, page.encode(), "text/html; charset=utf-8")
                 q = {k: v[0] for k, v in parse_qs(u.query).items()}
+                if u.path == "/api/paper-work":
+                    return self.send(200, paper_work.request(store, usr, q, Api))
                 if u.path == "/api/comments":
                     return self.send(200, comments.request(store, usr, q, False, Api))
                 if u.path == "/api/inbox":
@@ -2306,12 +2319,14 @@ def make_handler(store, port, public_host):
                 if u.path == "/api/me":
                     return self.send(200, {k: usr.get(k) for k in ("id", "role", "color", "roots", "start")} | {"test_account": auth.test_account(usr), "handle": store.handle(usr["id"]), "guest": bool(usr.get("guest")), "name": store.nm_any(usr), "local": bool(usr.get("local")),
                                                                                                                   "blind": any(store.is_blind(l) for l in store.roots if store.can_open(usr, l)),
+                                                                                                                  "features": store.cfg.get("features", {}),
                                                                                                                   "pending_reviews": store.pending_reviews(usr),
                                                                                                                   "features": features.switches(store.cfg),
                                                                                                                   "inbox_available": inbox.available(store, usr),
                                                                                                                   "projects": {l: p for l, p in store.projects.items() if l in store.roots and store.can_open(usr, l)},
                                                                                                                   "publish": [l for l in store.publish_roots if l in store.roots and store.can_open(usr, l)] if usr["role"] == "author" and not usr.get("guest") else [],
                                                                                                                   "join_requests": inbox.can_join(usr) and join_requests.enabled(),
+                                                                                                                  "paper_work": paper_work.available(store, usr),
                                                                                                                   "comment_papers": comments.available(store, usr),
                                                                                                                   "reader_reports": store.report_author(usr), "promote": usr["role"] == "author", "question": usr.get("question"), "proposals": store.copy_info(usr)})
                 if u.path == "/api/collab/auth":

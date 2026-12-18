@@ -4,7 +4,7 @@ from dataclasses import dataclass
 import auth
 
 NAMES = ("co_writers", "inbox", "inbox_invited", "paragraph_comments", "mentions",
-         "issue_lists", "review_requests", "reader_reports", "public_discussion",
+         "issue_lists", "public_waiting_count", "review_requests", "reader_reports", "public_discussion",
          "public_live", "own_paper_from_this", "outside_delivery")
 
 

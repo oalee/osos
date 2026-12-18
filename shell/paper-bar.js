@@ -8,10 +8,10 @@
   var slug = bar.getAttribute('data-paper'), fa = (document.documentElement.lang || 'en') === 'fa';
   var W = fa ? { edit: 'ویرایش', propose: 'پیشنهاد تغییر', report: 'گزارش خطا', note: 'نوشتن فعلاً فقط با دعوت ممکن است.', label: 'نوشتن روی این مقاله', reportTitle: 'گزارش خطا در این بند' }
     : { edit: 'Edit', propose: 'Propose a change', report: 'Report an error', note: 'Writing is by invitation for now.', label: 'Write on this paper', reportTitle: 'Report an error in this paragraph' };
-  if (fa) return; // Persian contributions go to the plain-text track.
+  if (fa && !document.getElementById("paper-lists")) return;
   var get = function (u, cred) { var c = window.AbortController ? new AbortController() : null; if (c) setTimeout(function () { c.abort(); }, 4000); return fetch(u, cred ? { credentials: 'same-origin', headers: { Accept: 'application/json' }, signal: c && c.signal } : { signal: c && c.signal }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
   const endpoint = '/edit/api/reader-reports';
-  function reporting(activity, errors, testAccount) {
+  function reporting(activity, errors, lists = false, buttons = true) {
     const persian = fa || new URLSearchParams(location.search).get('report') === 'fa';
     const tr = (en, ir) => persian ? ir : en;
     const node = (tag, text) => {
@@ -21,28 +21,34 @@
     };
     const tab = document.querySelector('[data-tab="errors"]');
     const paper = '/en/papers/' + slug + '/' + (persian ? '?report=fa' : '');
-    if (tab && errors.length) {
+    if (!lists && tab && errors.length) {
       tab.dataset.reviewed = 'yes';
       tab.removeAttribute('aria-disabled');
       tab.href = '#paper-errors';
       tab.textContent = (fa ? 'خطاها' : 'Errors') + ' (' + errors.length + ')';
     }
-    const panel = node('details');
+    const panel = lists ? document.getElementById('paper-errors') : node('details');
     panel.id = 'paper-errors';
     panel.dir = persian ? 'rtl' : 'ltr';
     panel.lang = persian ? 'fa' : 'en';
-    panel.append(node('summary', tr('Reviewed errors', 'خطاهای بررسی‌شده')));
-    if (!errors.length) panel.append(node('p', tr('No errors have been published yet.', 'هنوز خطایی منتشر نشده است.')));
+    if (!lists) panel.append(node('summary', tr('Reviewed errors', 'خطاهای بررسی‌شده')));
+    if (!lists && !errors.length) panel.append(node('p', tr('No errors have been published yet.', 'هنوز خطایی منتشر نشده است.')));
+    if (lists && errors.length) panel.querySelector('p')?.remove();
     for (const error of errors) {
-      const row = node('p', error.summary);
+      const row = node(lists ? 'li' : 'p', error.summary);
+      if (lists) {
+        const closed = error.state === 'resolved';
+        row.prepend(closed ? '● ' : '○ ');
+        row.append(node('small', closed ? tr('Resolved', 'بسته‌شده') : tr('Open', 'باز')));
+      }
       row.dir = 'auto';
       if (error.pen) row.append(' · ', node('bdi', error.pen));
       const link = node('a', tr('Paragraph · reported on version ', 'بند مقاله · گزارش برای نسخهٔ ') + error.version);
       link.href = paper + '#' + error.anchor;
       row.append(' ', link);
-      panel.append(row);
+      (lists ? panel.querySelector('ul') : panel).append(row);
     }
-    if (tab && errors.length) tab.addEventListener('click', () => { panel.open = true; });
+    if (!lists && tab && errors.length) tab.addEventListener('click', () => { panel.open = true; });
     if (location.hash === '#paper-errors') panel.open = true;
     const guide = node('p', tr('To report an error, use the button beside a paragraph.', 'برای گزارش خطا، دکمهٔ کنار بند مورد نظر را بزنید.'));
     if (fa) {
@@ -52,7 +58,9 @@
     }
     guide.dir = panel.dir;
     guide.lang = panel.lang;
-    bar.append(guide, panel);
+    if (!lists) bar.append(guide, panel);
+    else if (!buttons) return;
+    else if (fa) { panel.append(guide); return; }
 
     function report(anchor) {
       const dialog = node('dialog');
@@ -124,6 +132,61 @@
     });
   }
   const copy = /*WRITER_WORDS*/null;
+  async function paperWork(a, me, feed, box) {
+    const lang = fa ? 'fa' : 'en', w = copy[lang];
+    const query = '?paper=' + encodeURIComponent(slug);
+    const jump = (extra = {}) => '/edit/#' + new URLSearchParams({ paper: slug, lang, ...extra });
+    const link = (parent, label, href) => {
+      const item = document.createElement('a');
+      item.textContent = label;
+      item.href = href;
+      parent.append(item);
+      return item;
+    };
+    for (const tab of document.querySelectorAll('[data-tab][data-reviewed]')) {
+      const panel = document.getElementById('paper-' + tab.dataset.tab);
+      if (!panel) continue;
+      tab.addEventListener('click', () => { panel.open = true; });
+      if (location.hash === '#' + panel.id) panel.open = true;
+    }
+    const waiting = document.getElementById('paper-waiting');
+    if (waiting) get('/edit/api/paper-waiting' + query).then(data => {
+      if (Number.isSafeInteger(data.waiting) && data.waiting >= 0)
+        waiting.textContent = ' · ' + w.waiting + ' ' + data.waiting.toLocaleString(lang);
+    }).catch(() => {}); // Never show zero for an unavailable count.
+    const work = me?.features?.issue_lists === true
+      ? await get('/edit/api/paper-work' + query, true).catch(() => null) : null;
+    const invited = work?.mode === 'shared' || work?.mode === 'copy';
+    if (feed) reporting(a, feed.errors, true, !invited);
+    if (invited) {
+      link(box, work.mode === 'shared' ? W.edit : W.propose, jump()).className = 'pb-btn pb-edit';
+      if (me.inbox_available) link(box, fa ? 'برای شما' : 'For you', '/edit/inbox/?lang=' + lang);
+      const count = me.pending_reviews?.[slug];
+      if (count > 0) link(box, w.change + ' (' + count + ')', jump({ resume: 'changes' }));
+      const r = work.resume;
+      if (r) {
+        const strip = document.createElement('div');
+        strip.className = 'pb-resume';
+        strip.textContent = r.saved ? w.saved : r.open ? w.waiting :
+          w.outcome.replace('{a}', r.accepted).replace('{d}', r.declined);
+        strip.append(' · ');
+        if (r.saved) link(strip, r.saved === 1 ? w.sendOne : w.sendEdits.replace('{n}', r.saved), jump({ resume: 'send' }));
+        else if (r.open) link(strip, w.backHere, jump({ resume: 'paragraph' }));
+        else {
+          link(strip, w.reason, jump({ resume: 'reason' }));
+          strip.append(' · ');
+          link(strip, w.version, a.tab_urls?.versions || '/en/papers/' + slug + '/#revisions');
+        }
+        box.append(strip);
+      }
+    } else if (!feed) box.append(W.note);
+    if (fa || (feed && !invited)) return;
+    for (const p of document.querySelectorAll('#reading p[id^="p-"]')) {
+      const action = link(p, !invited ? w.takePart : work.mode === 'shared' ? w.editHere : w.proposeHere,
+        invited ? jump({ anchor: p.id }) : '/en/contribute/');
+      action.className = 'pb-jump';
+    }
+  }
   function suggestions(allowed) {
     if (!copy || bar.dataset.suggestions || /wlf/i.test(slug)) return;
     bar.dataset.suggestions = 'done';
@@ -154,9 +217,10 @@
     const reports = slug === 'open-science-civic-tech' && Number.isInteger(a.version?.number)
       ? get(endpoint).catch(() => null) : null;
     return Promise.all([get('/edit/api/me', true).catch(() => null), reports]).then(function ([me, feed]) {
+      if (a.propose_url === '/edit/#paper=' + slug) return paperWork(a, me, feed, box);
       suggestions(me?.proposals?.kind === 'paper' && me.proposals.slug === slug);
       if (feed) {
-        reporting(a, feed.errors, me?.test_account);
+        reporting(a, feed.errors);
         W.note = fa ? 'ویرایش مقاله به دعوت نیاز دارد، اما گزارش خطا برای همه آزاد است.' :
           'Editing requires an invitation. Anyone can report an error.';
       }

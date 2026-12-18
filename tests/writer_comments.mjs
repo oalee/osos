@@ -46,11 +46,11 @@ for (const signed of [false, true]) {
 
 globalThis.document = { body: el() };
 const api = async () => ({ paragraphs: [], threads: [{ match: 'lost', quote: 'Old', state: 'open',
-  kind: 'idea', text: '<script>', author: 'Pen', replies: [] }] });
-openComments(id, false, api, el);
+  kind: 'idea', time: '2026-01-01', text: '<script>', author: 'Pen', replies: [] }] });
+openComments(id, false, api, el, {dirty: () => false, words: JSON.parse(read('editor/writer.yml')).en});
 await tick();
 const content = JSON.stringify(document.body);
-assert.match(content, /Lost anchor/);
+assert.match(content, /Lost its place/);
 assert.match(content, /Reply/);
 assert.doesNotMatch(content, /Resolve/);
 

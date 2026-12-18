@@ -22,7 +22,7 @@ function similarity(a, b) {
   return 2 * hits / (a.length + b.length - 2);
 }
 
-export function matchParagraph(blocks, anchor, quote) {
+export function matchParagraph(blocks, anchor, quote, strict = false) {
   const target = words(quote);
   if (!target.length || !/^p-[a-z0-9-]+-[1-9]\d*$/.test(anchor)) return null;
   let heading = 'intro', n = 0;
@@ -35,7 +35,7 @@ export function matchParagraph(blocks, anchor, quote) {
     if (block.tagName !== 'P') continue;
     const direct = anchor === `p-${heading}-${++n}`;
     const score = similarity(target, words(block.textContent));
-    if (direct && score === 1) return block;
+    if (!strict && direct && score === 1) return block;
     if (score > 0) matches.push({ block, score, direct });
   }
   matches.sort((a, b) => b.score - a.score);
