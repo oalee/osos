@@ -1,0 +1,1095 @@
+# Science through time: moments of science in order of time, for the time view of the knowledge graph.
+# AI draft (claude-fable-5-2, 2026-12-18), NOT reviewed by a person. Farsi: AI draft, not checked by a native speaker.
+# Design: docs/design/science-through-time.md. Builder: tools/time_view.py (page /<lang>/science-through-time/, not linked from the navigation).
+# Knowledge about the world (subject: world). Written by others from sources, not by the people named.
+#
+# Rules of this file:
+#   - Every fact in `what`, `why`, `status_note`, `later` and every link was read on 2026-12-18 in one of the entries of `src`
+#     (keys of the `sources` map): the page was fetched that day, or a web search of that day returned the fact from that page.
+#     Nothing is from memory. What the sources read did not give is left out, and `not_confirmed` at the end of the file lists it.
+#   - A moment is one contribution: who, when, where, what, and one line on why it mattered. An idea is not owned:
+#     "who" is the person, the people or the written record the sources name.
+#   - `year`: integer, negative = BCE. It places the moment on the axis. `about: true`: the source gives no exact year, or says
+#     "about". `when` (optional, en and fa) replaces the printed year when a single year would say too much ("1800s", "early 1000s").
+#     `to` (optional): the last year of a moment that is a span of years; the view draws it as a band.
+#     A moment without a known year gets `year: null` and is listed under "Date not known", outside the scale (none yet).
+#   - `short` (en, fa): the name printed beside the dot. `who` is the full name on the card.
+#   - `lane`: one of `lanes`. `kind`: person | people | record (a written record whose authors are not known by name).
+#   - `person`: an id of site/people-of-science.yml when that person has a page (/en/people/<id>/), else null.
+#   - `status`: how the idea was met.
+#       accepted    taken up in its time (the default)
+#       doubted     proposed, not accepted then; later shown right
+#       replaced    held for a long time, later replaced by a better account
+#       overlooked  right, but ignored or not credited in its time
+#     `status_note` says how, in one line. `later`: {year, en, fa} = the year the sources give for the later acceptance or
+#     recognition; the view draws a dashed tail from the moment to that year.
+#   - `weight`: 1 = named even in the widest view, 2 = named when there is room, 3 = named only when zoomed in.
+#   - `links`: from an earlier moment to a later one. `kind` says what the later one did:
+#       built_on        the later work used or continued the earlier one
+#       challenged      the later work disputed or corrected the earlier one
+#       accepted_later  the earlier idea was not accepted in its time; the later work is where it was shown right
+#     `disputed: true`: historians do not agree that the link exists; the note says so. `src` as for moments.
+#   - `today`: where a lane meets OSOS today: open problems, papers and questions a visitor could carry further. Links only.
+#     `short` is the line in the picture, `text` the full line in the dated list.
+made_by: "AI: claude-fable-5-2"
+read_on: 2026-12-18
+reviewed: false
+fa_checked: false
+subject: world
+kind: moment
+
+# Every word of the page, in both languages. The code has none.
+words:
+  en:
+    title: "Science through time"
+    kicker: "Knowledge · a first sketch"
+    h1: "Science through time"
+    lead: "From the first written records to today, left to right. Each dot is something a person or a group added. The lines show who built on whom, who disagreed, and which ideas had to wait."
+    draft: "AI draft (claude-fable-5-2), not reviewed by a person. Every moment links to the sources it was written from, read on 18 December 2026. A prototype: it is not linked from the menu."
+    view_label: "Science through time, as a picture"
+    tab_time: "Through time"
+    tab_list: "Dated list"
+    earlier: "Earliest records"
+    today: "Today"
+    today_h: "Today: the open questions"
+    today_sub: "Where you could carry on"
+    today_none: "Nothing recorded here yet"
+    kind_problem: "Open problem"
+    kind_paper: "Papers"
+    kind_question: "Questions"
+    kind_page: "Take part"
+    zoom_in: "Zoom in"
+    zoom_out: "Zoom out"
+    fit: "Whole time"
+    scale_dense: "Scale: stretched where more happened"
+    scale_even: "Scale: even years"
+    scale_note: "The scale is stretched where more happened: a century near today is drawn wider than a thousand years at the start. Inside one period the years are even."
+    scrub: "Move through time"
+    scrub_text: "{a} to {b}"
+    hint: "Choose a dot to read it. Arrow keys move between moments; plus and minus zoom."
+    pick: "Choose a moment on the picture, or read them all in the dated list."
+    prev: "Earlier moment"
+    next: "Later moment"
+    close: "Close"
+    cluster: "{n} moments, {a} to {b}. Zoom in to see them."
+    where: "Where"
+    what: "What"
+    why: "Why it mattered"
+    met: "How it was met"
+    later: "Later"
+    sources: "Sources"
+    profile: "More about this person"
+    links_from: "It came from"
+    links_to: "It led to"
+    disputed: "historians do not agree on this link"
+    about: "about {y}"
+    bce: "{n} BCE"
+    status_accepted: "Taken up in its time"
+    status_doubted: "Proposed, not accepted at the time"
+    status_replaced: "Held for a long time, later replaced"
+    status_overlooked: "Right, but overlooked or not credited"
+    link_built_on: "built on"
+    link_challenged: "challenged"
+    link_accepted_later: "accepted later"
+    verb_built_on: "{b} built on {a}"
+    verb_challenged: "{b} challenged {a}"
+    verb_accepted_later: "{a} was shown right by {b}"
+    legend: "How to read it"
+    list_h: "The same moments as a dated list"
+    list_sub: "Everything on the picture, in order of time. Nothing is only in the picture."
+    unknown_h: "Date not known"
+    stress: "Test view with {n} made-up dots, to see how the picture behaves when it is full. They are not real moments."
+    eras: ["Before 500 BCE", "500 BCE to 500", "500 to 1500", "1500 to 1800", "1800 to 1900", "1900 to today"]
+    foot: "A sketch, not the history of science: 53 moments chosen by an AI, to be corrected and extended by people."
+  fa:
+    title: "علم در گذرِ زمان"
+    kicker: "دانش · طرحِ اولیه"
+    h1: "علم در گذرِ زمان"
+    lead: "از نخستین نوشته‌های به‌جامانده تا امروز؛ در تصویر، زمان از چپ به راست پیش می‌رود. هر نقطه چیزی است که یک نفر یا یک گروه افزوده است. خط‌ها نشان می‌دهند چه کسی بر کارِ چه کسی بنا کرد، چه کسی مخالفت کرد، و کدام ایده‌ها ناچار شدند صبر کنند."
+    draft: "پیش‌نویسِ هوش مصنوعی (claude-fable-5-2)، بازبینی‌نشده به دستِ انسان؛ ترجمهٔ فارسی را هم هنوز فارسی‌زبانی بازبینی نکرده است. هر لحظه به منابعی که از روی آن‌ها نوشته شده پیوند دارد (خوانده‌شده در ۱۸ دسامبر ۲۰۲۶). این یک نمونهٔ آزمایشی است و در فهرستِ سایت نیست."
+    view_label: "علم در گذرِ زمان، به شکلِ تصویر"
+    tab_time: "در گذرِ زمان"
+    tab_list: "فهرستِ تاریخ‌دار"
+    earlier: "کهن‌ترین نوشته‌ها"
+    today: "امروز"
+    today_h: "امروز: پرسش‌های باز"
+    today_sub: "جایی که شما می‌توانید ادامه بدهید"
+    today_none: "هنوز چیزی این‌جا ثبت نشده است"
+    kind_problem: "مسئلهٔ باز"
+    kind_paper: "مقاله‌ها"
+    kind_question: "پرسش‌ها"
+    kind_page: "مشارکت"
+    zoom_in: "بزرگ‌نمایی"
+    zoom_out: "کوچک‌نمایی"
+    fit: "همهٔ زمان"
+    scale_dense: "مقیاس: کشیده‌تر در جاهای پُررویداد"
+    scale_even: "مقیاس: سال‌های برابر"
+    scale_note: "مقیاس در جاهایی که رویدادِ بیشتری هست کشیده‌تر است: یک قرنِ نزدیک به امروز پهن‌تر از هزار سالِ آغاز کشیده شده است. درونِ هر دوره سال‌ها برابرند."
+    scrub: "حرکت در زمان"
+    scrub_text: "از {a} تا {b}"
+    hint: "برای خواندن، یک نقطه را انتخاب کنید. کلیدهای جهت میانِ لحظه‌ها حرکت می‌کنند؛ کلیدهای + و − بزرگ‌نمایی را تغییر می‌دهند."
+    pick: "یک لحظه را روی تصویر انتخاب کنید، یا همه را در فهرستِ تاریخ‌دار بخوانید."
+    prev: "لحظهٔ پیشین"
+    next: "لحظهٔ بعدی"
+    close: "بستن"
+    cluster: "{n} لحظه، از {a} تا {b}. برای دیدن‌شان بزرگ‌نمایی کنید."
+    where: "کجا"
+    what: "چه"
+    why: "چرا مهم بود"
+    met: "چگونه با آن برخورد شد"
+    later: "بعدتر"
+    sources: "منابع"
+    profile: "بیشتر دربارهٔ این شخص"
+    links_from: "از این‌جا آمد"
+    links_to: "به این‌جا رسید"
+    disputed: "مورخان دربارهٔ این پیوند هم‌نظر نیستند"
+    about: "حدود {y}"
+    bce: "{n} پیش از میلاد"
+    status_accepted: "در زمانِ خودش پذیرفته شد"
+    status_doubted: "مطرح شد، ولی در آن زمان پذیرفته نشد"
+    status_replaced: "مدت‌ها پذیرفته بود، بعدتر جایگزین شد"
+    status_overlooked: "درست بود، ولی نادیده ماند یا به نامش ثبت نشد"
+    link_built_on: "بنا شد بر"
+    link_challenged: "به چالش کشید"
+    link_accepted_later: "بعدتر پذیرفته شد"
+    verb_built_on: "{b} بر کارِ {a} بنا کرد"
+    verb_challenged: "{b} کارِ {a} را به چالش کشید"
+    verb_accepted_later: "درستیِ نظرِ {a} را {b} نشان داد"
+    legend: "راهنمای خواندن"
+    list_h: "همین لحظه‌ها به شکلِ فهرستِ تاریخ‌دار"
+    list_sub: "هر چه در تصویر هست، به ترتیبِ زمان. هیچ چیز فقط در تصویر نیست."
+    unknown_h: "تاریخ نامعلوم"
+    stress: "نمای آزمایشی با {n} نقطهٔ ساختگی، برای دیدنِ رفتارِ تصویر وقتی پُر است. این‌ها لحظه‌های واقعی نیستند."
+    eras: ["پیش از ۵۰۰ پیش از میلاد", "۵۰۰ پیش از میلاد تا ۵۰۰ میلادی", "۵۰۰ تا ۱۵۰۰", "۱۵۰۰ تا ۱۸۰۰", "۱۸۰۰ تا ۱۹۰۰", "۱۹۰۰ تا امروز"]
+    foot: "این یک طرح است، نه تاریخِ علم: ۵۳ لحظه به انتخابِ هوش مصنوعی، تا آدم‌ها آن را اصلاح و کامل کنند."
+
+# The years where the scale changes its stretch (the periods of the axis), and where the dated list starts a new heading (`eras`).
+scale: [-2000, -1000, -500, 1, 500, 800, 1000, 1200, 1400, 1500, 1600, 1700, 1800, 1850, 1900, 1925, 1950, 1975, 2000, 2030]
+eras: [-500, 500, 1500, 1800, 1900]
+
+lanes:
+  - {id: math, field: mathematics, en: "Mathematics and computing", fa: "ریاضیات و رایانش"}
+  - {id: sky, field: physics, en: "Sky and physics", fa: "آسمان و فیزیک"}
+  - {id: matter, field: chemistry, en: "Matter", fa: "ماده"}
+  - {id: earth, field: earth-space, en: "Earth", fa: "زمین"}
+  - {id: life, field: health, en: "Life and medicine", fa: "زندگی و پزشکی"}
+  - {id: sharing, field: science, en: "How science is shared and checked", fa: "علم چگونه منتشر و سنجیده می‌شود"}
+
+sources:
+  mt-babylon: {label: "MacTutor, Babylonian mathematics", url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Babylonian_mathematics/"}
+  mt-babylon-pyth: {label: "MacTutor, Pythagoras's theorem in Babylonian mathematics", url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Babylonian_Pythagoras/"}
+  mt-egypt: {label: "MacTutor, Mathematics in Egyptian papyri", url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Egyptian_papyri/"}
+  bm-rhind: {label: "British Museum, Rhind Mathematical Papyrus (as returned by a web search)", url: "https://www.britishmuseum.org/explore/highlights/highlight_objects/aes/r/rhind_mathematical_papyrus.aspx"}
+  nlm-smith: {label: "US National Library of Medicine, An ancient medical treasure at your fingertips", url: "https://www.nlm.nih.gov/pubs/techbull/ma10/ma10_hmd_reprint_papyrus.html"}
+  livius-diaries: {label: "Livius, Astronomical Diaries", url: "https://www.livius.org/articles/concept/astronomical-diaries/"}
+  mt-euclid: {label: "MacTutor, Euclid", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Euclid/"}
+  mt-aristarchus: {label: "MacTutor, Aristarchus", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Aristarchus/"}
+  mt-eratosthenes: {label: "MacTutor, Eratosthenes", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Eratosthenes/"}
+  mt-ptolemy: {label: "MacTutor, Ptolemy", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Ptolemy/"}
+  mt-zhangheng: {label: "MacTutor, Zhang Heng", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Zhang_Heng/"}
+  mt-aryabhata: {label: "MacTutor, Aryabhata", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Aryabhata_I/"}
+  mt-brahmagupta: {label: "MacTutor, Brahmagupta", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Brahmagupta/"}
+  mt-khwarizmi: {label: "MacTutor, al-Khwarizmi", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/"}
+  sep-razi: {label: "Stanford Encyclopedia of Philosophy, Abu Bakr al-Razi", url: "https://plato.stanford.edu/entries/abu-bakr-al-razi/"}
+  mt-haytham: {label: "MacTutor, Ibn al-Haytham", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Haytham/"}
+  sabra-haytham: {label: "A. I. Sabra, Ibn al-Haytham, Harvard Magazine 2003", url: "https://www.harvardmagazine.com/2003/09/ibn-al-haytham-html"}
+  mt-biruni: {label: "MacTutor, al-Biruni", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Biruni/"}
+  mt-avicenna: {label: "MacTutor, Avicenna (Ibn Sina)", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Avicenna/"}
+  sep-ibnsina: {label: "Stanford Encyclopedia of Philosophy, Ibn Sina", url: "https://plato.stanford.edu/entries/ibn-sina/"}
+  mt-shenkua: {label: "MacTutor, Shen Kua", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Shen_Kua/"}
+  aaas-shenkuo: {label: "AAAS, Shen Kuo: first Renaissance man?", url: "https://www.aaas.org/shen-kuo-first-renaissance-man"}
+  mt-khayyam: {label: "MacTutor, Omar Khayyam", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Khayyam/"}
+  pmc-nafis: {label: "Ibn Nafis, a forgotten genius in the discovery of pulmonary blood circulation, Heart Views 2008 (PMC2964710)", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2964710/"}
+  mt-tusi: {label: "MacTutor, Nasir al-Din al-Tusi", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Tusi_Nasir/"}
+  mt-copernicus: {label: "MacTutor, Copernicus", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Copernicus/"}
+  mt-kepler: {label: "MacTutor, Kepler", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Kepler/"}
+  mt-galileo: {label: "MacTutor, Galileo", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Galileo/"}
+  sep-galileo: {label: "Stanford Encyclopedia of Philosophy, Galileo Galilei", url: "https://plato.stanford.edu/entries/galileo/"}
+  stanford-harvey: {label: "Stanford University, History 13 readings, William Harvey (1578-1657)", url: "https://web.stanford.edu/class/history13/Readings/harvey.html"}
+  caius-harvey: {label: "Gonville and Caius College, Cambridge, De Motu Cordis (1628)", url: "https://www.cai.cam.ac.uk/discover/library/online-exhibitions/out-cradle-print/de-motu-cordis-1628"}
+  rs-philtrans: {label: "The Royal Society, History of Philosophical Transactions", url: "https://royalsociety.org/journals/publishing-activities/publishing350/history-philosophical-transactions/"}
+  mt-newton: {label: "MacTutor, Newton", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Newton/"}
+  mt-chatelet: {label: "MacTutor, Emilie du Chatelet", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Chatelet/"}
+  shi-lavoisier: {label: "Science History Institute, Antoine-Laurent Lavoisier", url: "https://www.sciencehistory.org/education/scientific-biographies/antoine-laurent-lavoisier/"}
+  mt-lovelace: {label: "MacTutor, Ada Lovelace", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Lovelace/"}
+  shi-semmelweis: {label: "Science History Institute, Ignaz Semmelweis", url: "https://www.sciencehistory.org/education/scientific-biographies/ignaz-semmelweis/"}
+  nhm-darwin: {label: "Natural History Museum, London, Charles Darwin", url: "https://www.nhm.ac.uk/discover/charles-darwin-most-famous-biologist.html"}
+  pmc-mendel: {label: "Mendel's work and its rediscovery (PMC5068835)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5068835"}
+  natgeo-mendel: {label: "National Geographic, How Gregor Mendel's pea plant experiments created modern genetics", url: "https://nationalgeographic.com/science/article/gregor-mendel-genetics"}
+  mt-maxwell: {label: "MacTutor, Maxwell", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Maxwell/"}
+  sn-mendeleev: {label: "Science News, How the periodic table went from a sketch to an enduring masterpiece", url: "https://www.sciencenews.org/article/periodic-table-history-chemical-elements-150-anniversary"}
+  springer-mendeleev: {label: "Mendeleev's predictions: success and failure, ChemTexts 2019", url: "https://link.springer.com/article/10.1007/s40828-019-0092-5"}
+  aps-mm: {label: "APS News, November 1887: Michelson and Morley report their failure to detect the luminiferous ether", url: "https://www.aps.org/apsnews/2007/11/november-1887-michelson-uminiferous-ether"}
+  nobel-curie: {label: "The Nobel Prize, Marie and Pierre Curie and the discovery of polonium and radium", url: "https://www.nobelprize.org/prizes/themes/marie-and-pierre-curie-and-the-discovery-of-polonium-and-radium"}
+  nobel-curie-women: {label: "The Nobel Prize, Women who changed science: Marie Curie", url: "https://www.nobelprize.org/womenwhochangedscience/stories/marie-curie"}
+  aps-wegener: {label: "APS News, Alfred Wegener's theory of continental drift", url: "https://www.aps.org/apsnews/2019/01/alfred-wegener-theory-continental-drift"}
+  ucmp-wegener: {label: "University of California Museum of Paleontology, Alfred Wegener (1880-1930)", url: "https://ucmp.berkeley.edu/history/wegener.html"}
+  mt-einstein: {label: "MacTutor, Einstein", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Einstein/"}
+  mt-gr: {label: "MacTutor, General relativity", url: "https://mathshistory.st-andrews.ac.uk/HistTopics/General_relativity/"}
+  mt-noether: {label: "MacTutor, Emmy Noether", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Noether_Emmy/"}
+  mt-chandrasekhar: {label: "MacTutor, Chandrasekhar", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Chandrasekhar/"}
+  mt-turing: {label: "MacTutor, Turing", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Turing/"}
+  aps-meitner: {label: "APS News, December 1938: discovery of nuclear fission", url: "https://www.aps.org/apsnews/2007/12/december-1938-discovery-nuclear-fission"}
+  nobel-hahn: {label: "The Nobel Prize in Chemistry 1944, Otto Hahn, facts", url: "https://www.nobelprize.org/prizes/chemistry/1944/hahn/facts/"}
+  nobel-mcclintock: {label: "The Nobel Prize, Women who changed science: Barbara McClintock", url: "https://www.nobelprize.org/stories/women-who-changed-science/barbara-mcclintock/"}
+  nobel-mcclintock-press: {label: "The Nobel Prize in Physiology or Medicine 1983, press release", url: "https://www.nobelprize.org/prizes/medicine/1983/press-release/"}
+  kcl-franklin-dna: {label: "King's College London, The structure of DNA: how Dr Rosalind Franklin contributed to the story of life", url: "https://www.kcl.ac.uk/the-structure-of-dna-how-dr-rosalind-franklin-contributed-to-the-story-of-life-2"}
+  aip-tharp: {label: "American Institute of Physics, Marie Tharp's discovery of the mid-ocean ridge rift valley in 1952", url: "https://www.aip.org/library/marie-tharps-discovery-of-the-mid-ocean-ridge-rift-valley-in-1952"}
+  nist-wu: {label: "NIST, Reversal of the parity conservation law in nuclear physics", url: "https://nvlpubs.nist.gov/nistpubs/sp958-lide/html/111-115.html"}
+  aps-wu: {label: "APS News, The fall of parity conservation, 1956", url: "https://www.aps.org/apsnews/2001/12/fall-parity-conservation-1956"}
+  amnh-hess: {label: "American Museum of Natural History, Harry Hess: one of the discoverers of seafloor spreading", url: "https://www.amnh.org/learn-teach/curriculum-collections/earth-inside-and-out/harry-hess-one-of-the-discoverers-of-seafloor-spreading"}
+  pbs-vine: {label: "PBS, A Science Odyssey: magnetic bands provide evidence of sea-floor spreading, 1963", url: "https://www.pbs.org/wgbh/aso/databank/entries/do63ma.html"}
+  columbia-tectonics: {label: "Columbia University, From continental drift to plate tectonics", url: "https://www.columbia.edu/~vjd1/devel_pl_tect.htm"}
+  pmc-tu: {label: "The discovery of artemisinin and the Nobel Prize in Physiology or Medicine (PMC4966551)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4966551"}
+  nobel-tu-women: {label: "The Nobel Prize, Women who changed science: Tu Youyou", url: "https://www.nobelprize.org/stories/women-who-changed-science/tu-youyou/"}
+  nobel-hpylori: {label: "The Nobel Prize in Physiology or Medicine 2005, press release", url: "https://www.nobelprize.org/prizes/medicine/2005/press-release/"}
+  arxiv-about: {label: "arXiv, About arXiv", url: "https://info.arxiv.org/about/index.html"}
+  cern-licensing-web: {label: "CERN, Licensing the Web", url: "https://home.cern/science/computing/the-birth-of-the-web/licensing-web/"}
+  stanford-mirzakhani: {label: "Stanford News, Stanford's Maryam Mirzakhani wins Fields Medal, 2014", url: "https://news.stanford.edu/stories/2014/08/stanfords-maryam-mirzakhani-wins-fields-medal"}
+  pt-mirzakhani: {label: "Physics Today, Maryam Mirzakhani", url: "https://physicstoday.aip.org/news/maryam-mirzakhani"}
+  osc-2015: {label: "Open Science Collaboration 2015, Estimating the reproducibility of psychological science, Science 349(6251)", url: "https://doi.org/10.1126/science.aac4716"}
+
+moments:
+  # ---- the first written records --------------------------------------------------------------------------------------
+  - id: babylon-tablets
+    short: {en: "Babylonian tablets", fa: "لوح‌های بابلی"}
+    to: -1650
+    lane: math
+    year: -1800
+    about: true
+    when: {en: "about 1800 to 1650 BCE", fa: "حدود ۱۸۰۰ تا ۱۶۵۰ پیش از میلاد"}
+    who: {en: "Babylonian scribes", fa: "کاتبان بابلی"}
+    kind: record
+    person: null
+    place: {en: "Mesopotamia (today Iraq)", fa: "میان‌رودان (عراق امروز)"}
+    what: {en: "On clay tablets they wrote numbers in a place-value system with base 60 and solved quadratic problems. One tablet, Plimpton 322, lists whole-number triples for right triangles.", fa: "روی لوح‌های گِلی عددها را در دستگاهِ ارزشِ مکانی با پایهٔ ۶۰ نوشتند و مسئله‌های درجهٔ دو را حل کردند. یک لوح، پلیمپتون ۳۲۲، فهرستی از سه‌تایی‌های عددِ صحیح برای مثلثِ قائم‌الزاویه است."}
+    why: {en: "Written mathematics from almost four thousand years ago. They knew the rule we call Pythagoras's theorem.", fa: "ریاضیاتِ نوشته‌شده از نزدیک به چهار هزار سال پیش. قاعده‌ای را که ما قضیهٔ فیثاغورس می‌نامیم می‌شناختند."}
+    status: accepted
+    weight: 1
+    src: [mt-babylon, mt-babylon-pyth]
+  - id: edwin-smith
+    short: {en: "Edwin Smith papyrus", fa: "پاپیروسِ ادوین اسمیت"}
+    lane: life
+    year: -1600
+    about: true
+    when: {en: "about 1600 BCE", fa: "حدود ۱۶۰۰ پیش از میلاد"}
+    who: {en: "An Egyptian scribe (the Edwin Smith papyrus)", fa: "یک کاتبِ مصری (پاپیروسِ ادوین اسمیت)"}
+    kind: record
+    person: null
+    place: {en: "Egypt", fa: "مصر"}
+    what: {en: "A papyrus with 48 cases of wounds and injuries. Each case gives the injury, the diagnosis, the outlook and the treatment.", fa: "پاپیروسی با ۴۸ موردِ زخم و آسیب. هر مورد آسیب، تشخیص، پیش‌بینی و درمان را می‌گوید."}
+    why: {en: "The oldest known surgical text. It mostly explains injuries by what can be seen, not by the supernatural.", fa: "کهن‌ترین متنِ جراحیِ شناخته‌شده. آسیب‌ها را بیشتر با آنچه دیده می‌شود توضیح می‌دهد، نه با نیروهای فراطبیعی."}
+    status: accepted
+    weight: 2
+    src: [nlm-smith]
+  - id: rhind
+    short: {en: "Rhind papyrus", fa: "پاپیروسِ رایند"}
+    lane: math
+    year: -1550
+    about: true
+    when: {en: "about 1550 BCE", fa: "حدود ۱۵۵۰ پیش از میلاد"}
+    who: {en: "Ahmose (Ahmes), scribe", fa: "اَحمُس، کاتب"}
+    kind: person
+    person: null
+    place: {en: "Thebes, Egypt", fa: "تِب، مصر"}
+    what: {en: "He copied an older text, now lost, onto the Rhind papyrus: 84 problems with fractions, multiplication by doubling, areas and simple equations.", fa: "متنی کهن‌تر را که اکنون گم شده روی پاپیروسِ رایند رونویسی کرد: ۸۴ مسئله دربارهٔ کسرها، ضرب با دو برابر کردن، مساحت و معادله‌های ساده."}
+    why: {en: "It shows how Egyptians calculated, and that knowledge was already being copied and handed on.", fa: "نشان می‌دهد مصریان چگونه حساب می‌کردند، و این‌که دانش همان زمان هم رونویسی و دست‌به‌دست می‌شد."}
+    status: accepted
+    weight: 2
+    src: [bm-rhind, mt-egypt]
+  - id: diaries
+    short: {en: "Babylonian sky diaries", fa: "دفترهای رصدِ بابلی"}
+    to: -61
+    lane: sky
+    year: -652
+    about: false
+    when: {en: "652 to 61 BCE", fa: "۶۵۲ تا ۶۱ پیش از میلاد"}
+    who: {en: "Babylonian sky watchers", fa: "رصدگرانِ بابلی"}
+    kind: record
+    person: null
+    place: {en: "Babylon (today Iraq)", fa: "بابل (عراق امروز)"}
+    what: {en: "Night after night they wrote down what they saw in the sky on clay tablets. The oldest diary that survives is from 652 BCE, the last from 61 BCE.", fa: "شب به شب آنچه را در آسمان می‌دیدند روی لوح‌های گِلی می‌نوشتند. کهن‌ترین دفترِ باقی‌مانده از ۶۵۲ پیش از میلاد است و آخرین از ۶۱ پیش از میلاد."}
+    why: {en: "About six hundred years of observations kept by many hands: data that outlived the people who gathered it.", fa: "حدود ششصد سال رصد به دستِ آدم‌های بسیار: داده‌ای که از گردآورندگانش بیشتر عمر کرد."}
+    status: accepted
+    weight: 1
+    src: [livius-diaries]
+  # ---- antiquity ----------------------------------------------------------------------------------------------------
+  - id: euclid
+    short: {en: "Euclid", fa: "اقلیدس"}
+    lane: math
+    year: -300
+    about: true
+    when: {en: "about 300 BCE", fa: "حدود ۳۰۰ پیش از میلاد"}
+    who: {en: "Euclid", fa: "اقلیدس"}
+    kind: person
+    person: null
+    place: {en: "Alexandria, Egypt", fa: "اسکندریه، مصر"}
+    what: {en: "He wrote the Elements: geometry and number theory in 13 books, each result proved from the ones before.", fa: "«اصول» را نوشت: هندسه و نظریهٔ اعداد در ۱۳ کتاب، که هر نتیجه از نتیجه‌های پیشین ثابت می‌شود."}
+    why: {en: "It was the centre of mathematics teaching for 2,000 years. Probably none of the results was first proved by him: the order and the exposition are his.", fa: "دو هزار سال در مرکزِ آموزشِ ریاضیات بود. احتمالاً هیچ‌یک از نتیجه‌ها را نخستین بار او ثابت نکرد: ترتیب و شیوهٔ بیان از اوست."}
+    status: accepted
+    weight: 1
+    src: [mt-euclid]
+  - id: aristarchus
+    short: {en: "Aristarchus", fa: "آریستارخوس"}
+    lane: sky
+    year: -270
+    about: true
+    when: {en: "3rd century BCE", fa: "قرنِ سومِ پیش از میلاد"}
+    who: {en: "Aristarchus of Samos", fa: "آریستارخوسِ ساموسی"}
+    kind: person
+    person: null
+    place: {en: "Samos and Alexandria", fa: "ساموس و اسکندریه"}
+    what: {en: "He proposed that the Earth goes around the Sun. His own text is lost: we know it from Archimedes.", fa: "گفت که زمین به دورِ خورشید می‌گردد. نوشتهٔ خودش گم شده است: از راهِ ارشمیدس از آن خبر داریم."}
+    why: {en: "The first known sun-centred universe, about 1,800 years before Copernicus.", fa: "نخستین جهانِ خورشیدمرکزِ شناخته‌شده، حدود ۱۸۰۰ سال پیش از کوپرنیک."}
+    status: doubted
+    status_note: {en: "The Greeks did not accept it.", fa: "یونانیان آن را نپذیرفتند."}
+    weight: 1
+    src: [mt-aristarchus]
+  - id: eratosthenes
+    short: {en: "Eratosthenes", fa: "اراتوستن"}
+    lane: earth
+    year: -240
+    about: true
+    when: {en: "about 240 BCE", fa: "حدود ۲۴۰ پیش از میلاد"}
+    who: {en: "Eratosthenes", fa: "اراتوستن"}
+    kind: person
+    person: null
+    place: {en: "Alexandria, Egypt (born in Cyrene, today Libya)", fa: "اسکندریه، مصر (زادهٔ کورنه، لیبیِ امروز)"}
+    what: {en: "He compared the midsummer noon shadow at Syene and at Alexandria and worked out the size of the Earth: 250,000 stadia around.", fa: "سایهٔ ظهرِ اولِ تابستان را در سوئنه و اسکندریه مقایسه کرد و اندازهٔ زمین را به دست آورد: ۲۵۰٬۰۰۰ استادیا."}
+    why: {en: "The Earth measured with a shadow and geometry. How good the value is depends on the length of his stadium, which is debated.", fa: "اندازه‌گیریِ زمین با یک سایه و هندسه. دقتِ عدد به طولِ استادیای او بستگی دارد که محلِ بحث است."}
+    status: accepted
+    weight: 2
+    src: [mt-eratosthenes]
+  - id: zhang-heng
+    short: {en: "Zhang Heng", fa: "ژانگ هِنگ"}
+    lane: earth
+    year: 132
+    about: false
+    who: {en: "Zhang Heng", fa: "ژانگ هِنگ"}
+    kind: person
+    person: zhang-heng
+    place: {en: "Luoyang, China", fa: "لویانگ، چین"}
+    what: {en: "He built an instrument that showed an earthquake had happened, and in which direction: a ball fell from a dragon's mouth into a frog's mouth.", fa: "دستگاهی ساخت که نشان می‌داد زمین‌لرزه‌ای رخ داده و در کدام جهت: گویی از دهانِ اژدها به دهانِ قورباغه می‌افتاد."}
+    why: {en: "In 138 it registered an earthquake that nobody in the capital felt. News of it arrived days later.", fa: "در سالِ ۱۳۸ زمین‌لرزه‌ای را ثبت کرد که در پایتخت هیچ‌کس حس نکرد. خبرش چند روز بعد رسید."}
+    status: accepted
+    weight: 2
+    src: [mt-zhangheng]
+  - id: ptolemy
+    short: {en: "Ptolemy", fa: "بطلمیوس"}
+    lane: sky
+    year: 150
+    about: true
+    when: {en: "about 150", fa: "حدود ۱۵۰ میلادی"}
+    who: {en: "Ptolemy", fa: "بطلمیوس"}
+    kind: person
+    person: null
+    place: {en: "Alexandria, Egypt", fa: "اسکندریه، مصر"}
+    what: {en: "In the Almagest, thirteen books, he gave the mathematics of the motions of the Sun, Moon and planets around a fixed Earth.", fa: "در «مجسطی»، سیزده کتاب، ریاضیاتِ حرکتِ خورشید و ماه و سیاره‌ها را به دورِ زمینِ ثابت نوشت."}
+    why: {en: "The Earth-centred model prevailed for 1,400 years. It predicted well and was wrong: both belong in the record.", fa: "مدلِ زمین‌مرکز ۱۴۰۰ سال حاکم بود. خوب پیش‌بینی می‌کرد و نادرست بود: هر دو باید ثبت بماند."}
+    status: replaced
+    status_note: {en: "Not superseded until a century after Copernicus's book of 1543.", fa: "تا یک قرن پس از کتابِ کوپرنیک (۱۵۴۳) کنار گذاشته نشد."}
+    weight: 1
+    src: [mt-ptolemy]
+  - id: aryabhata
+    short: {en: "Aryabhata", fa: "آریابهاتا"}
+    lane: sky
+    year: 499
+    about: false
+    who: {en: "Aryabhata", fa: "آریابهاتا"}
+    kind: person
+    person: aryabhata
+    place: {en: "Kusumapura (today Patna), India", fa: "کوسوماپورا (پَتنای امروز)، هند"}
+    what: {en: "In the Aryabhatiya, finished at twenty-three, he gave pi as 3.1416 and said the sky seems to turn because the Earth turns on its axis.", fa: "در «آریابهاتیا» که در بیست‌وسه‌سالگی تمام کرد، عددِ پی را ۳٫۱۴۱۶ داد و گفت آسمان به این دلیل می‌چرخد که زمین به دورِ محورش می‌گردد."}
+    why: {en: "A turning Earth, written down in India in 499. The source calls it a quite remarkable view.", fa: "زمینِ چرخان، نوشته‌شده در هند در سالِ ۴۹۹. منبع آن را دیدگاهی به‌راستی چشمگیر می‌نامد."}
+    status: doubted
+    status_note: {en: "Later commentators could not follow him and changed the text to remove the turning Earth.", fa: "شارحانِ بعدی نتوانستند با او همراه شوند و متن را تغییر دادند تا زمینِ چرخان حذف شود."}
+    weight: 2
+    src: [mt-aryabhata]
+  - id: brahmagupta
+    short: {en: "Brahmagupta", fa: "براهماگوپتا"}
+    lane: math
+    year: 628
+    about: false
+    who: {en: "Brahmagupta", fa: "براهماگوپتا"}
+    kind: person
+    person: brahmagupta
+    place: {en: "Bhillamala (today Bhinmal), India", fa: "بهیلامالا (بهینمالِ امروز)، هند"}
+    what: {en: "He wrote rules for calculating with zero and with negative numbers, as fortunes and debts: a debt minus zero is a debt.", fa: "قاعده‌هایی برای حساب با صفر و عددهای منفی نوشت، به زبانِ دارایی و بدهی: بدهی منهای صفر بدهی است."}
+    why: {en: "Zero became a number you can calculate with. His rule for zero divided by zero was wrong, and the attempt still opened the way.", fa: "صفر عددی شد که می‌شود با آن حساب کرد. قاعده‌اش برای صفر تقسیم بر صفر نادرست بود، ولی همین تلاش راه را باز کرد."}
+    status: accepted
+    weight: 2
+    src: [mt-brahmagupta]
+  # ---- 800 to 1300 ----------------------------------------------------------------------------------------------------
+  - id: khwarizmi
+    short: {en: "al-Khwarizmi", fa: "خوارزمی"}
+    lane: math
+    year: 825
+    about: true
+    when: {en: "early 800s", fa: "اوایلِ قرنِ نهمِ میلادی"}
+    who: {en: "al-Khwarizmi", fa: "خوارزمی"}
+    kind: person
+    person: al-khwarizmi
+    place: {en: "House of Wisdom, Baghdad", fa: "بیت‌الحکمه، بغداد"}
+    what: {en: "Under Caliph al-Mamun he wrote the book whose title gave us the word algebra, and a book on the Indian numerals, zero included.", fa: "در روزگارِ مأمون کتابی نوشت که واژهٔ «جبر» از عنوانِ آن آمده است، و کتابی دربارهٔ رقم‌های هندی، با صفر."}
+    why: {en: "A way to solve a whole kind of problem step by step. The word algorithm comes from his name.", fa: "راهی برای حلِ یک دسته مسئلهٔ کامل، قدم به قدم. واژهٔ «الگوریتم» از نامِ او آمده است."}
+    status: accepted
+    weight: 1
+    src: [mt-khwarizmi]
+  - id: razi
+    short: {en: "al-Razi", fa: "رازی"}
+    lane: life
+    year: 900
+    about: true
+    when: {en: "about 900", fa: "حدود ۹۰۰ میلادی"}
+    who: {en: "Abu Bakr al-Razi (Rhazes)", fa: "محمد بن زکریای رازی"}
+    kind: person
+    person: al-razi
+    place: {en: "Rayy (near today's Tehran) and Baghdad", fa: "ری و بغداد"}
+    what: {en: "He ran hospitals, by his biographers' reports, wrote a celebrated text on how smallpox differs from measles, and criticised weak points in Galen.", fa: "به گفتهٔ زندگی‌نامه‌نویسان بیمارستان اداره می‌کرد، رساله‌ای مشهور دربارهٔ فرقِ آبله و سرخک نوشت و بر نقطه‌های ضعفِ جالینوس خرده گرفت."}
+    why: {en: "He held Galen to be the greatest medical authority and still felt free to doubt him.", fa: "جالینوس را بزرگ‌ترین مرجعِ پزشکی می‌دانست و باز خود را در شک کردن به او آزاد می‌دید."}
+    status: accepted
+    weight: 2
+    src: [sep-razi]
+  - id: haytham
+    short: {en: "Ibn al-Haytham", fa: "ابن هیثم"}
+    lane: sky
+    year: 1020
+    about: true
+    when: {en: "early 1000s", fa: "اوایلِ قرنِ یازدهمِ میلادی"}
+    who: {en: "Ibn al-Haytham (Alhazen)", fa: "ابن هیثم"}
+    kind: person
+    person: ibn-al-haytham
+    place: {en: "Cairo, Egypt", fa: "قاهره، مصر"}
+    what: {en: "In his Optics, seven volumes of experiments and geometric proofs, he showed that we see because light comes from an object into the eye.", fa: "در «المناظر»، هفت جلد آزمایش و برهانِ هندسی، نشان داد که ما می‌بینیم چون نور از جسم به چشم می‌آید."}
+    why: {en: "The first correct explanation of vision, resting on experiment. He told readers to make themselves an enemy of all that they read.", fa: "نخستین توضیحِ درستِ دیدن، بر پایهٔ آزمایش. به خواننده می‌گفت خود را دشمنِ هر آنچه می‌خواند کند."}
+    status: accepted
+    weight: 1
+    src: [mt-haytham, sabra-haytham]
+  - id: biruni
+    short: {en: "al-Biruni", fa: "بیرونی"}
+    lane: earth
+    year: 1025
+    about: true
+    when: {en: "early 1000s", fa: "اوایلِ قرنِ یازدهمِ میلادی"}
+    who: {en: "al-Biruni", fa: "ابوریحان بیرونی"}
+    kind: person
+    person: al-biruni
+    place: {en: "Ghazna (today Ghazni, Afghanistan) and India", fa: "غزنه (غزنیِ امروز، افغانستان) و هند"}
+    what: {en: "He measured the Earth with triangulation and found a radius of 6,339.6 km, and wrote a book on India from what he studied there.", fa: "زمین را با مثلث‌بندی اندازه گرفت و شعاعِ ۶٬۳۳۹٫۶ کیلومتر را به دست آورد، و از آنچه در هند آموخت کتابی دربارهٔ هند نوشت."}
+    why: {en: "Careful measurement, and the science of another culture written down from its own sources.", fa: "اندازه‌گیریِ دقیق، و نوشتنِ دانشِ فرهنگی دیگر از روی منابعِ خودِ آن فرهنگ."}
+    status: accepted
+    weight: 1
+    src: [mt-biruni]
+  - id: ibn-sina
+    short: {en: "Ibn Sina", fa: "ابن سینا"}
+    lane: life
+    year: 1025
+    about: true
+    when: {en: "1020s", fa: "دههٔ ۱۰۲۰ میلادی"}
+    who: {en: "Ibn Sina (Avicenna)", fa: "ابن سینا"}
+    kind: person
+    person: ibn-sina
+    place: {en: "Hamadan and Isfahan, Persia (today Iran)", fa: "همدان و اصفهان"}
+    what: {en: "He began the Canon of Medicine in Hamadan and completed his major works in Isfahan, after 1022.", fa: "«قانون در طب» را در همدان آغاز کرد و آثارِ بزرگش را پس از ۱۰۲۲ در اصفهان به پایان رساند."}
+    why: {en: "Its Latin translation was the basis of medical teaching in European universities until the 17th century.", fa: "ترجمهٔ لاتینیِ آن تا قرنِ هفدهم پایهٔ آموزشِ پزشکی در دانشگاه‌های اروپا بود."}
+    status: accepted
+    weight: 1
+    src: [mt-avicenna, sep-ibnsina]
+  - id: khayyam
+    short: {en: "Khayyam", fa: "خیام"}
+    lane: math
+    year: 1070
+    about: true
+    when: {en: "after 1070", fa: "پس از ۱۰۷۰ میلادی"}
+    who: {en: "Omar Khayyam", fa: "عمر خیام"}
+    kind: person
+    person: null
+    place: {en: "Samarkand, then Isfahan (born in Nishapur)", fa: "سمرقند، سپس اصفهان (زادهٔ نیشابور)"}
+    what: {en: "His algebra classified all cubic equations and solved them with geometry, by crossing conic sections.", fa: "در رسالهٔ جبرش همهٔ معادله‌های درجهٔ سه را دسته‌بندی کرد و با هندسه، از برخوردِ مقاطعِ مخروطی، حل کرد."}
+    why: {en: "Algebra went past the equations al-Khwarizmi had solved. In 1079 he also took part in a calendar reform at Isfahan.", fa: "جبر از معادله‌هایی که خوارزمی حل کرده بود فراتر رفت. در ۱۰۷۹ در اصفهان در اصلاحِ تقویم هم سهم داشت."}
+    status: accepted
+    weight: 2
+    src: [mt-khayyam]
+  - id: shen-kuo
+    short: {en: "Shen Kuo", fa: "شِن کوئو"}
+    lane: earth
+    year: 1088
+    about: true
+    when: {en: "about 1088", fa: "حدود ۱۰۸۸ میلادی"}
+    who: {en: "Shen Kuo", fa: "شِن کوئو"}
+    kind: person
+    person: shen-kuo
+    place: {en: "Dream Brook, China", fa: "چین"}
+    what: {en: "In the Dream Pool Essays he wrote that the compass needle does not point to true north, and that shells in a cliff far inland mean the place was once a seashore.", fa: "در «جستارهای برکهٔ رؤیا» نوشت که عقربهٔ قطب‌نما شمالِ واقعی را نشان نمی‌دهد، و صدف‌های درونِ صخره‌ای دور از دریا یعنی آن‌جا روزگاری ساحل بوده است."}
+    why: {en: "From fossil plants he concluded that climate changes, and from silt that land is built and worn over time.", fa: "از گیاهانِ سنگ‌شده نتیجه گرفت که اقلیم تغییر می‌کند، و از رسوب این‌که خشکی در گذرِ زمان ساخته و فرسوده می‌شود."}
+    status: accepted
+    weight: 2
+    src: [mt-shenkua, aaas-shenkuo]
+  - id: nafis
+    short: {en: "Ibn al-Nafis", fa: "ابن نفیس"}
+    lane: life
+    year: 1242
+    about: true
+    when: {en: "about 1242", fa: "حدود ۱۲۴۲ میلادی"}
+    who: {en: "Ibn al-Nafis", fa: "ابن نفیس"}
+    kind: person
+    person: null
+    place: null
+    what: {en: "Commenting on the anatomy of Ibn Sina's Canon, at twenty-nine, he wrote that blood goes from the right side of the heart to the left through the lungs, not through the wall between them.", fa: "در بیست‌ونه‌سالگی، در شرحِ بخشِ تشریحِ «قانونِ» ابن سینا، نوشت که خون از سمتِ راستِ قلب از راهِ ریه‌ها به سمتِ چپ می‌رود، نه از دیوارهٔ میانِ آن دو."}
+    why: {en: "The first known description of the circulation through the lungs, against Galen.", fa: "نخستین توصیفِ شناخته‌شدهٔ گردشِ خون در ریه‌ها، برخلافِ نظرِ جالینوس."}
+    status: overlooked
+    status_note: {en: "A manuscript of the commentary was found in a Berlin library in 1924.", fa: "نسخه‌ای خطی از این شرح در سالِ ۱۹۲۴ در کتابخانه‌ای در برلین پیدا شد."}
+    later: {year: 1924, en: "Manuscript found, 1924", fa: "پیدا شدنِ نسخهٔ خطی، ۱۹۲۴"}
+    weight: 2
+    src: [pmc-nafis]
+  - id: tusi
+    short: {en: "al-Tusi", fa: "طوسی"}
+    lane: sky
+    year: 1259
+    about: false
+    who: {en: "Nasir al-Din al-Tusi", fa: "خواجه نصیرالدین طوسی"}
+    kind: person
+    person: null
+    place: {en: "Maragheh, Persia (today Iran)", fa: "مراغه"}
+    what: {en: "He proposed an observatory to Hulegu; building began in 1259. With the Tusi couple, two circles that make a straight-line motion, he set out to remove the parts of Ptolemy's system that broke its own rule of uniform circles.", fa: "ساختِ رصدخانه‌ای را به هولاکو پیشنهاد کرد که از ۱۲۵۹ آغاز شد. با «جفتِ طوسی»، دو دایره که حرکتی راست‌خط می‌سازند، خواست بخش‌هایی از دستگاهِ بطلمیوس را که با قاعدهٔ خودِ آن (دایره‌های یکنواخت) نمی‌خواند کنار بگذارد."}
+    why: {en: "He made trigonometry a subject of its own, not just a tool of astronomy.", fa: "مثلثات را دانشی مستقل کرد، نه فقط ابزارِ نجوم."}
+    status: accepted
+    weight: 1
+    src: [mt-tusi]
+  # ---- 1500 to 1800 ---------------------------------------------------------------------------------------------------
+  - id: copernicus
+    short: {en: "Copernicus", fa: "کوپرنیک"}
+    lane: sky
+    year: 1543
+    about: false
+    who: {en: "Nicolaus Copernicus", fa: "نیکلاس کوپرنیک"}
+    kind: person
+    person: null
+    place: {en: "Frombork, Poland (printed in Nuremberg)", fa: "فرومبورک، لهستان (چاپِ نورنبرگ)"}
+    what: {en: "His life's work, On the Revolutions, put a motionless Sun near the centre and gave the Earth several motions.", fa: "اثرِ عمرش، «دربارهٔ گردشِ افلاک»، خورشیدِ بی‌حرکت را نزدیکِ مرکز گذاشت و به زمین چند حرکت داد."}
+    why: {en: "The Sun-centred idea came back, this time with full mathematics. He still needed epicycles, because he kept circles.", fa: "ایدهٔ خورشیدمرکزی بازگشت، این بار با ریاضیاتِ کامل. چون دایره را نگه داشت هنوز به فلکِ تدویر نیاز داشت."}
+    status: accepted
+    status_note: {en: "An unsigned preface, added by another hand, said it was only a way to calculate.", fa: "دیباچه‌ای بی‌امضا، افزودهٔ کسی دیگر، می‌گفت این فقط روشی برای محاسبه است."}
+    weight: 1
+    src: [mt-copernicus]
+  - id: kepler
+    short: {en: "Kepler", fa: "کپلر"}
+    lane: sky
+    year: 1609
+    about: false
+    who: {en: "Johannes Kepler", fa: "یوهانس کپلر"}
+    kind: person
+    person: null
+    place: {en: "Prague", fa: "پراگ"}
+    what: {en: "Working through Tycho Brahe's many observations of Mars, he found that it moves on an ellipse with the Sun at one focus.", fa: "با کار روی رصدهای بسیارِ تیکو براهه از مریخ دریافت که مریخ روی بیضی‌ای حرکت می‌کند که خورشید در یک کانونِ آن است."}
+    why: {en: "The circles that even Copernicus had kept gave way to what the data said.", fa: "دایره‌هایی که حتی کوپرنیک نگه داشته بود جای خود را به آنچه داده‌ها می‌گفتند دادند."}
+    status: accepted
+    weight: 2
+    src: [mt-kepler]
+  - id: galileo
+    short: {en: "Galileo", fa: "گالیله"}
+    lane: sky
+    year: 1610
+    about: false
+    who: {en: "Galileo Galilei", fa: "گالیلئو گالیله"}
+    kind: person
+    person: galileo
+    place: {en: "Padua (printed in Venice)", fa: "پادووا (چاپِ ونیز)"}
+    what: {en: "With a telescope he found four moons going around Jupiter and published them in the Starry Messenger.", fa: "با تلسکوپ چهار قمر را دید که به دورِ مشتری می‌گردند و آن را در «پیام‌آورِ ستارگان» منتشر کرد."}
+    why: {en: "What he saw supported Copernicus. In 1633 he was convicted for teaching and defending that doctrine, and lived under house arrest.", fa: "آنچه دید نظرِ کوپرنیک را تأیید می‌کرد. در ۱۶۳۳ به سببِ آموزش و دفاع از آن محکوم شد و در حبسِ خانگی زیست."}
+    status: doubted
+    status_note: {en: "Convicted of 'vehement suspicion of heresy' in June 1633.", fa: "در ژوئنِ ۱۶۳۳ به «ظنِ شدید به بدعت» محکوم شد."}
+    weight: 1
+    src: [mt-galileo, sep-galileo]
+  - id: harvey
+    short: {en: "Harvey", fa: "هاروی"}
+    lane: life
+    year: 1628
+    about: false
+    who: {en: "William Harvey", fa: "ویلیام هاروی"}
+    kind: person
+    person: null
+    place: {en: "England (printed in Frankfurt)", fa: "انگلستان (چاپِ فرانکفورت)"}
+    what: {en: "In De Motu Cordis he showed that the heart pumps the blood around the body in a closed circuit.", fa: "در کتابِ «دربارهٔ حرکتِ قلب» نشان داد که قلب خون را در مداری بسته در بدن می‌گرداند."}
+    why: {en: "He had taught it for nine years before he printed it. The missing piece, the capillaries, was seen by Malpighi in 1660, after Harvey's death.", fa: "نُه سال پیش از چاپ آن را درس داده بود. حلقهٔ گم‌شده، مویرگ‌ها، را مالپیگی در ۱۶۶۰ پس از مرگِ هاروی دید."}
+    status: accepted
+    weight: 2
+    src: [stanford-harvey, caius-harvey]
+  - id: philtrans
+    short: {en: "The first journal", fa: "نخستین نشریه"}
+    lane: sharing
+    year: 1665
+    about: false
+    who: {en: "Henry Oldenburg", fa: "هنری اولدنبرگ"}
+    kind: person
+    person: henry-oldenburg
+    place: {en: "London", fa: "لندن"}
+    what: {en: "The first Secretary of the Royal Society started Philosophical Transactions in March 1665, at his own expense.", fa: "نخستین دبیرِ انجمنِ سلطنتی در مارسِ ۱۶۶۵ نشریهٔ «فیلوسوفیکال ترنزکشنز» را با هزینهٔ خودش آغاز کرد."}
+    why: {en: "The Royal Society calls it the world's first and longest-running scientific journal: results printed so that others can read and check them.", fa: "انجمنِ سلطنتی آن را نخستین و دیرپاترین نشریهٔ علمیِ جهان می‌نامد: نتیجه‌ها چاپ می‌شوند تا دیگران بخوانند و بسنجند."}
+    status: accepted
+    weight: 1
+    src: [rs-philtrans]
+  - id: newton
+    short: {en: "Newton", fa: "نیوتن"}
+    lane: sky
+    year: 1687
+    about: false
+    who: {en: "Isaac Newton", fa: "آیزاک نیوتن"}
+    kind: person
+    person: newton
+    place: {en: "England", fa: "انگلستان"}
+    what: {en: "The Principia: all matter attracts all other matter. One law for falling bodies, the Moon, the planets and the tides.", fa: "«اصولِ ریاضیِ فلسفهٔ طبیعی»: هر ماده‌ای هر مادهٔ دیگر را می‌کشد. یک قانون برای جسمِ افتان، ماه، سیاره‌ها و جزر و مد."}
+    why: {en: "It explained a wide range of things that had seemed unrelated, and gave Kepler's laws a physical reason.", fa: "پدیده‌های بسیاری را که بی‌ربط به نظر می‌رسیدند توضیح داد و به قانون‌های کپلر دلیلِ فیزیکی داد."}
+    status: accepted
+    weight: 1
+    src: [mt-newton]
+  - id: chatelet
+    short: {en: "du Chatelet", fa: "دو شاتله"}
+    lane: sky
+    year: 1759
+    about: false
+    who: {en: "Emilie du Chatelet", fa: "امیلی دو شاتله"}
+    kind: person
+    person: null
+    place: {en: "Paris and Luneville, France", fa: "پاریس و لونه‌ویل، فرانسه"}
+    what: {en: "She began translating Newton's Principia into French in 1745. She died in 1749; the complete work appeared in 1759.", fa: "ترجمهٔ «اصولِ» نیوتن به فرانسوی را در ۱۷۴۵ آغاز کرد. در ۱۷۴۹ درگذشت؛ اثرِ کامل در ۱۷۵۹ منتشر شد."}
+    why: {en: "For many years it was the only French translation: an idea crosses a language border because one person carries it.", fa: "سال‌های بسیار تنها ترجمهٔ فرانسوی بود: ایده از مرزِ زبان می‌گذرد چون یک نفر آن را می‌برد."}
+    status: accepted
+    weight: 2
+    src: [mt-chatelet]
+  - id: lavoisier
+    short: {en: "Lavoisier", fa: "لاووازیه"}
+    lane: matter
+    year: 1789
+    about: false
+    who: {en: "Antoine and Marie-Anne Lavoisier", fa: "آنتوان و ماری-آن لاووازیه"}
+    kind: people
+    person: null
+    place: {en: "Paris", fa: "پاریس"}
+    what: {en: "He repeated Priestley's experiment, read it differently and named the gas oxygen. His textbook of the new chemistry came out in 1789. Marie-Anne was his collaborator and illustrator.", fa: "آزمایشِ پریستلی را تکرار کرد، آن را جورِ دیگری تفسیر کرد و گاز را اکسیژن نامید. کتابِ درسیِ شیمیِ نو در ۱۷۸۹ منتشر شد. ماری-آن همکار و تصویرگرِ او بود."}
+    why: {en: "It overturned the phlogiston explanation of burning, which could not say why metals get heavier when burned.", fa: "توضیحِ فلوژیستونیِ سوختن را برانداخت، که نمی‌توانست بگوید چرا فلز پس از سوختن سنگین‌تر می‌شود."}
+    status: accepted
+    weight: 1
+    src: [shi-lavoisier]
+  # ---- 1800 to 1900 ---------------------------------------------------------------------------------------------------
+  - id: lovelace
+    short: {en: "Lovelace", fa: "لاولیس"}
+    lane: math
+    year: 1843
+    about: false
+    who: {en: "Ada Lovelace", fa: "ایدا لاولیس"}
+    kind: person
+    person: ada-lovelace
+    place: {en: "London", fa: "لندن"}
+    what: {en: "Her Notes on Babbage's Analytical Engine described how it could be programmed, and said it might act on other things besides number, such as music.", fa: "«یادداشت‌های» او دربارهٔ ماشینِ تحلیلیِ ببیج شرح می‌داد که چگونه می‌شود آن را برنامه‌ریزی کرد، و می‌گفت این ماشین شاید روی چیزهایی جز عدد، مثلِ موسیقی، هم کار کند."}
+    why: {en: "Many consider it the first computer program. She also caught a serious error in Babbage's own working.", fa: "بسیاری آن را نخستین برنامهٔ رایانه می‌دانند. او خطایی جدی را هم در محاسبهٔ خودِ ببیج پیدا کرد."}
+    status: accepted
+    weight: 2
+    src: [mt-lovelace]
+  - id: semmelweis
+    short: {en: "Semmelweis", fa: "زملوایس"}
+    lane: life
+    year: 1847
+    about: false
+    who: {en: "Ignaz Semmelweis", fa: "ایگناتس زملوایس"}
+    kind: person
+    person: semmelweis
+    place: {en: "Vienna", fa: "وین"}
+    what: {en: "He made doctors and students disinfect their hands with chlorinated lime before examining women in labour. In 1848 deaths in his ward fell from 18.27% to 1.27%.", fa: "پزشکان و دانشجویان را واداشت پیش از معاینهٔ زنانِ در حالِ زایمان دست‌هایشان را با آبِ آهکِ کلردار ضدعفونی کنند. در ۱۸۴۸ مرگ‌ومیر در بخشِ او از ۱۸٫۲۷ به ۱٫۲۷ درصد رسید."}
+    why: {en: "He had the numbers, and it was not enough. Why a right idea was refused is part of the record.", fa: "عدد و رقم داشت، و کافی نبود. این‌که چرا ایده‌ای درست پذیرفته نشد خودش بخشی از سابقه است."}
+    status: doubted
+    status_note: {en: "Colleagues refused to believe they were causing the deaths. He died in an asylum in 1865; his findings were accepted only after his death.", fa: "همکارانش باور نمی‌کردند که خودشان سببِ مرگ‌ها هستند. در ۱۸۶۵ در آسایشگاهی درگذشت؛ یافته‌هایش فقط پس از مرگش پذیرفته شد."}
+    weight: 1
+    src: [shi-semmelweis]
+  - id: darwin
+    short: {en: "Darwin, Wallace", fa: "داروین، والاس"}
+    lane: life
+    year: 1859
+    about: false
+    who: {en: "Charles Darwin, with Alfred Russel Wallace", fa: "چارلز داروین، همراه با آلفرد راسل والاس"}
+    kind: people
+    person: null
+    place: {en: "England", fa: "انگلستان"}
+    what: {en: "On the Origin of Species: living things descend from common ancestors and change by natural selection. Wallace had reached similar ideas, and their theory was presented together at the Linnean Society in London.", fa: "«خاستگاهِ گونه‌ها»: جانداران از نیاکانِ مشترک می‌آیند و با انتخابِ طبیعی تغییر می‌کنند. والاس به ایده‌های مشابهی رسیده بود و نظریهٔ آن دو با هم در انجمنِ لینه در لندن عرضه شد."}
+    why: {en: "It transformed how we understand the natural world.", fa: "فهمِ ما از جهانِ طبیعت را دگرگون کرد."}
+    status: accepted
+    status_note: {en: "It provoked outrage from some members of the Church of England.", fa: "خشمِ برخی از اعضای کلیسای انگلستان را برانگیخت."}
+    weight: 1
+    src: [nhm-darwin]
+  - id: maxwell
+    short: {en: "Maxwell", fa: "ماکسول"}
+    lane: sky
+    year: 1862
+    about: true
+    when: {en: "about 1862", fa: "حدود ۱۸۶۲"}
+    who: {en: "James Clerk Maxwell", fa: "جیمز کلارک ماکسول"}
+    kind: person
+    person: null
+    place: {en: "London", fa: "لندن"}
+    what: {en: "Putting Faraday's ideas of electricity and magnetism into mathematics, he calculated that an electromagnetic disturbance travels at about the speed of light, and proposed that light is one.", fa: "ایده‌های فارادی دربارهٔ الکتریسیته و مغناطیس را به زبانِ ریاضی درآورد، حساب کرد که آشفتگیِ الکترومغناطیسی تقریباً با سرعتِ نور پیش می‌رود، و گفت نور خودش از همین جنس است."}
+    why: {en: "Electricity, magnetism and light became one subject. His full equations appeared in 1873.", fa: "الکتریسیته، مغناطیس و نور یک موضوع شدند. معادله‌های کاملش در ۱۸۷۳ منتشر شد."}
+    status: accepted
+    weight: 2
+    src: [mt-maxwell]
+  - id: mendel
+    short: {en: "Mendel", fa: "مندل"}
+    lane: life
+    year: 1866
+    about: false
+    who: {en: "Gregor Mendel", fa: "گرگور مندل"}
+    kind: person
+    person: null
+    place: {en: "Brno (today Czech Republic)", fa: "برنو (جمهوریِ چکِ امروز)"}
+    what: {en: "After years of crossing pea plants he published the rules by which traits are inherited, in the journal of the Brno natural history society.", fa: "پس از سال‌ها آمیزشِ بوته‌های نخود، قاعده‌های به ارث رسیدنِ صفت‌ها را در نشریهٔ انجمنِ تاریخِ طبیعیِ برنو منتشر کرد."}
+    why: {en: "The paper had little impact for more than thirty years. In 1900 de Vries, Correns and Tschermak published results that brought it back.", fa: "مقاله بیش از سی سال اثرِ چندانی نداشت. در ۱۹۰۰ دِ وریس، کورنس و چرماک نتیجه‌هایی منتشر کردند که آن را بازگرداند."}
+    status: overlooked
+    status_note: {en: "Read as a paper on hybrids, not on inheritance. How independent the 1900 'rediscovery' was is disputed.", fa: "آن را مقاله‌ای دربارهٔ دورگه‌ها خواندند، نه دربارهٔ وراثت. این‌که «بازکشفِ» ۱۹۰۰ چقدر مستقل بود محلِ بحث است."}
+    later: {year: 1900, en: "Rediscovered, 1900", fa: "بازکشف، ۱۹۰۰"}
+    weight: 1
+    src: [pmc-mendel, natgeo-mendel]
+  - id: mendeleev
+    short: {en: "Mendeleev", fa: "مندلیف"}
+    lane: matter
+    year: 1869
+    about: false
+    who: {en: "Dmitri Mendeleev", fa: "دیمیتری مندلیف"}
+    kind: person
+    person: null
+    place: {en: "Russia", fa: "روسیه"}
+    what: {en: "His periodic table left gaps and predicted the elements that would fill them. Gallium (1875), scandium (1879) and germanium (1886) were then found.", fa: "در جدولِ تناوبی‌اش جاهای خالی گذاشت و عنصرهایی را که آن‌ها را پر می‌کنند پیش‌بینی کرد. سپس گالیم (۱۸۷۵)، اسکاندیم (۱۸۷۹) و ژرمانیم (۱۸۸۶) پیدا شدند."}
+    why: {en: "A theory that risks a prediction. Not all of his later predictions held, and that is recorded too.", fa: "نظریه‌ای که خطرِ پیش‌بینی را می‌پذیرد. همهٔ پیش‌بینی‌های بعدی‌اش درست درنیامد، و این هم ثبت شده است."}
+    status: accepted
+    weight: 1
+    src: [sn-mendeleev, springer-mendeleev]
+  - id: michelson-morley
+    short: {en: "Michelson, Morley", fa: "مایکلسون، مورلی"}
+    lane: sky
+    year: 1887
+    about: false
+    who: {en: "Albert Michelson and Edward Morley", fa: "آلبرت مایکلسون و ادوارد مورلی"}
+    kind: people
+    person: null
+    place: {en: "Cleveland, United States", fa: "کلیولند، ایالات متحده"}
+    what: {en: "They tried to measure the Earth's motion through the ether, the medium light was thought to need, and found no difference in the speed of light. They reported the null result in November 1887.", fa: "خواستند حرکتِ زمین را در «اِتِر» اندازه بگیرند، محیطی که گمان می‌رفت نور به آن نیاز دارد، و هیچ تفاوتی در سرعتِ نور نیافتند. این نتیجهٔ منفی را در نوامبرِ ۱۸۸۷ گزارش کردند."}
+    why: {en: "Both thought the experiment a failure and went on believing in the ether. A published 'nothing found' became one of the most useful results in physics.", fa: "هر دو آزمایش را شکست می‌دانستند و به اِتِر باور داشتند. یک «چیزی پیدا نشد» که منتشر شد، از سودمندترین نتیجه‌های فیزیک شد."}
+    status: replaced
+    status_note: {en: "The ether itself is the idea that was replaced: in 1905 Einstein's special relativity did without it.", fa: "ایده‌ای که کنار رفت خودِ اِتِر است: در ۱۹۰۵ نسبیتِ خاصِ اینشتین بدونِ آن کار کرد."}
+    weight: 2
+    src: [aps-mm]
+  - id: curie
+    short: {en: "Marie Curie", fa: "ماری کوری"}
+    lane: matter
+    year: 1898
+    about: false
+    who: {en: "Marie Curie, with Pierre Curie", fa: "ماری کوری، همراه با پیر کوری"}
+    kind: people
+    person: marie-curie
+    place: {en: "Born in Warsaw", fa: "زادهٔ ورشو"}
+    what: {en: "They discovered polonium, named after her country and added to the periodic table in 1898, and then the still more radioactive radium.", fa: "پولونیم را کشف کردند که به نامِ کشورِ او نام گرفت و در ۱۸۹۸ به جدولِ تناوبی افزوده شد، و سپس رادیم را که از آن هم پرتوزاتر است."}
+    why: {en: "In 1903 she was the first woman to receive a Nobel Prize; at first only her husband and Becquerel had been proposed. She is the only person with Nobel Prizes in two sciences.", fa: "در ۱۹۰۳ نخستین زنی بود که جایزهٔ نوبل گرفت؛ در آغاز فقط همسرش و بکرل پیشنهاد شده بودند. او تنها کسی است که در دو رشتهٔ علمی نوبل گرفته است."}
+    status: accepted
+    weight: 1
+    src: [nobel-curie, nobel-curie-women]
+  # ---- 1900 to today --------------------------------------------------------------------------------------------------
+  - id: wegener
+    short: {en: "Wegener", fa: "وگنر"}
+    lane: earth
+    year: 1912
+    about: false
+    who: {en: "Alfred Wegener", fa: "آلفرد وگنر"}
+    kind: person
+    person: null
+    place: {en: "Frankfurt, Germany", fa: "فرانکفورت، آلمان"}
+    what: {en: "On 6 January 1912 he proposed that the continents move. In his book of 1915 he said they had once formed a single mass, Pangaea.", fa: "در ۶ ژانویهٔ ۱۹۱۲ گفت که قاره‌ها حرکت می‌کنند. در کتابِ ۱۹۱۵ نوشت که آن‌ها روزگاری یک تودهٔ یکپارچه بودند: پانگه‌آ."}
+    why: {en: "He had the evidence that they moved and no convincing mechanism for how. He died on the Greenland ice in 1930.", fa: "برای این‌که حرکت کرده‌اند شاهد داشت، ولی سازوکارِ قانع‌کننده‌ای برای چگونگی‌اش نداشت. در ۱۹۳۰ روی یخِ گرینلند درگذشت."}
+    status: doubted
+    status_note: {en: "Met with scepticism: critics said the forces he named were far too weak to move continents.", fa: "با تردید روبه‌رو شد: منتقدان می‌گفتند نیروهایی که او نام می‌برد برای جابه‌جا کردنِ قاره بسیار ضعیف است."}
+    weight: 1
+    src: [aps-wegener, ucmp-wegener]
+  - id: einstein
+    short: {en: "Einstein", fa: "اینشتین"}
+    lane: sky
+    year: 1915
+    about: false
+    who: {en: "Albert Einstein", fa: "آلبرت اینشتین"}
+    kind: person
+    person: einstein
+    place: {en: "Berlin", fa: "برلین"}
+    what: {en: "On 25 November 1915 he submitted the field equations of general relativity. They accounted exactly for the drift in Mercury's orbit that Newton's gravity left unexplained.", fa: "در ۲۵ نوامبرِ ۱۹۱۵ معادله‌های میدانِ نسبیتِ عام را ارائه کرد. این معادله‌ها جابه‌جاییِ مدارِ عطارد را که گرانشِ نیوتن بی‌توضیح گذاشته بود دقیقاً توضیح دادند."}
+    why: {en: "In 1919 two British expeditions measured the bending of starlight he had predicted. Hilbert had submitted the same final equations five days before him.", fa: "در ۱۹۱۹ دو گروهِ بریتانیایی خم شدنِ نورِ ستاره را که او پیش‌بینی کرده بود اندازه گرفتند. هیلبرت همان معادله‌های نهایی را پنج روز پیش از او ارائه کرده بود."}
+    status: accepted
+    weight: 1
+    src: [mt-einstein, mt-gr]
+  - id: noether
+    short: {en: "Noether", fa: "نوتر"}
+    to: 1918
+    lane: math
+    year: 1915
+    about: false
+    when: {en: "1915 to 1918", fa: "۱۹۱۵ تا ۱۹۱۸"}
+    who: {en: "Emmy Noether", fa: "امی نوتر"}
+    kind: person
+    person: null
+    place: {en: "Göttingen, Germany", fa: "گوتینگن، آلمان"}
+    what: {en: "Invited by Hilbert and Klein to help with questions from Einstein's general relativity, she showed that symmetries in physics and conservation laws are linked.", fa: "هیلبرت و کلاین او را دعوت کردند تا در پرسش‌های برخاسته از نسبیتِ عامِ اینشتین کمک کند، و او نشان داد که تقارن‌ها در فیزیک و قانون‌های پایستگی به هم پیوسته‌اند."}
+    why: {en: "As a woman she was not allowed to qualify as a lecturer until 1919; Hilbert advertised her courses under his own name. In 1933 she was dismissed because she was Jewish.", fa: "چون زن بود تا ۱۹۱۹ اجازهٔ احرازِ صلاحیتِ تدریس نداشت؛ هیلبرت درس‌های او را به نامِ خودش اعلام می‌کرد. در ۱۹۳۳ چون یهودی بود برکنار شد."}
+    status: accepted
+    weight: 1
+    src: [mt-noether]
+  - id: chandrasekhar
+    short: {en: "Chandrasekhar", fa: "چاندراسخار"}
+    lane: sky
+    year: 1930
+    about: false
+    who: {en: "Subrahmanyan Chandrasekhar", fa: "سوبرامانیان چاندراسخار"}
+    kind: person
+    person: null
+    place: {en: "Born in Lahore; died in Chicago", fa: "زادهٔ لاهور؛ درگذشته در شیکاگو"}
+    what: {en: "In 1930 he showed that a star heavier than about 1.4 times the Sun cannot end quietly: it must collapse into something extremely dense.", fa: "در ۱۹۳۰ نشان داد ستاره‌ای که از حدودِ ۱٫۴ برابرِ خورشید سنگین‌تر باشد آرام به پایان نمی‌رسد: باید به چیزی بی‌اندازه چگال فروبریزد."}
+    why: {en: "Eddington called it almost a reduction to absurdity. The Nobel Prize came in 1983.", fa: "ادینگتون آن را تقریباً «برهانِ خلف» خواند. جایزهٔ نوبل در ۱۹۸۳ رسید."}
+    status: doubted
+    status_note: {en: "Eddington argued that 'there is no such thing as relativistic degeneracy'.", fa: "ادینگتون می‌گفت «چیزی به نامِ تبهگنیِ نسبیتی وجود ندارد»."}
+    later: {year: 1983, en: "Nobel Prize, 1983", fa: "جایزهٔ نوبل، ۱۹۸۳"}
+    weight: 2
+    src: [mt-chandrasekhar]
+  - id: turing
+    short: {en: "Turing", fa: "تورینگ"}
+    lane: math
+    year: 1936
+    about: false
+    who: {en: "Alan Turing", fa: "آلن تورینگ"}
+    kind: person
+    person: null
+    place: {en: "King's College, Cambridge", fa: "کینگز کالج، کمبریج"}
+    what: {en: "In 'On Computable Numbers' he described an abstract machine that follows a table of rules, and a universal one that can do the work of any other.", fa: "در مقالهٔ «دربارهٔ اعدادِ محاسبه‌پذیر» ماشینی انتزاعی را وصف کرد که از جدولی از قاعده‌ها پیروی می‌کند، و ماشینی همگانی که کارِ هر ماشینِ دیگر را انجام می‌دهد."}
+    why: {en: "The theoretical foundation of computer science.", fa: "پایهٔ نظریِ علمِ رایانه."}
+    status: accepted
+    weight: 1
+    src: [mt-turing]
+  - id: meitner
+    short: {en: "Meitner", fa: "مایتنر"}
+    lane: matter
+    year: 1939
+    about: false
+    who: {en: "Lise Meitner and Otto Frisch", fa: "لیزه مایتنر و اتو فریش"}
+    kind: people
+    person: null
+    place: {en: "Born in Vienna; worked in Berlin from 1907", fa: "زادهٔ وین؛ از ۱۹۰۷ در برلین"}
+    what: {en: "They explained nuclear fission with the liquid-drop model of the nucleus, and gave it its name. Their paper appeared in Nature on 11 February 1939.", fa: "شکافتِ هسته‌ای را با مدلِ «قطرهٔ مایعِ» هسته توضیح دادند و نامش را هم آن‌ها گذاشتند. مقالهٔ آن‌ها در ۱۱ فوریهٔ ۱۹۳۹ در «نیچر» منتشر شد."}
+    why: {en: "The 1944 Nobel Prize in Chemistry for fission went to Otto Hahn alone.", fa: "جایزهٔ نوبلِ شیمیِ ۱۹۴۴ برای شکافت فقط به اتو هان داده شد."}
+    status: overlooked
+    status_note: {en: "Hahn's own report of January 1939 did not list her as a co-author.", fa: "گزارشِ خودِ هان در ژانویهٔ ۱۹۳۹ نامِ او را در میانِ نویسندگان نیاورد."}
+    weight: 1
+    src: [aps-meitner, nobel-hahn]
+  - id: mcclintock
+    short: {en: "McClintock", fa: "مک‌کلینتاک"}
+    to: 1951
+    lane: life
+    year: 1950
+    about: false
+    when: {en: "1950 to 1951", fa: "۱۹۵۰ تا ۱۹۵۱"}
+    who: {en: "Barbara McClintock", fa: "باربارا مک‌کلینتاک"}
+    kind: person
+    person: null
+    place: null
+    what: {en: "Studying maize, she found that some genetic elements move from place to place on the chromosomes.", fa: "با مطالعهٔ ذرت دریافت که برخی عنصرهای ژنتیکی روی کروموزوم‌ها از جایی به جای دیگر می‌روند."}
+    why: {en: "Other scientists essentially ignored the work for more than a decade. The Nobel Prize, unshared, came more than 30 years later.", fa: "دانشمندانِ دیگر بیش از یک دهه عملاً این کار را نادیده گرفتند. جایزهٔ نوبل، بدونِ شریک، بیش از ۳۰ سال بعد رسید."}
+    status: overlooked
+    status_note: {en: "How widespread mobile elements are took decades to be recognised.", fa: "دهه‌ها طول کشید تا روشن شود عنصرهای متحرک چقدر گسترده‌اند."}
+    later: {year: 1983, en: "Nobel Prize, 1983", fa: "جایزهٔ نوبل، ۱۹۸۳"}
+    weight: 2
+    src: [nobel-mcclintock, nobel-mcclintock-press]
+  - id: franklin
+    short: {en: "Franklin", fa: "فرانکلین"}
+    lane: life
+    year: 1952
+    about: false
+    who: {en: "Rosalind Franklin and Raymond Gosling", fa: "روزالیند فرانکلین و ریموند گاسلینگ"}
+    kind: people
+    person: rosalind-franklin
+    place: {en: "King's College London", fa: "کینگز کالج لندن"}
+    what: {en: "In May 1952 they took the X-ray image of DNA known as Photo 51.", fa: "در مهِ ۱۹۵۲ تصویرِ پرتوِ ایکس از دی‌ان‌ای را گرفتند که به «عکسِ ۵۱» معروف است."}
+    why: {en: "Watson saw the image early in 1953; it gave him and Crick vital information for the DNA model they built in March. Franklin died of cancer in 1958.", fa: "واتسون اوایلِ ۱۹۵۳ این تصویر را دید؛ برای مدلِ دی‌ان‌ای که او و کریک در مارس ساختند اطلاعاتِ حیاتی داشت. فرانکلین در ۱۹۵۸ از سرطان درگذشت."}
+    status: overlooked
+    weight: 1
+    src: [kcl-franklin-dna]
+  - id: tharp
+    short: {en: "Tharp", fa: "تارپ"}
+    lane: earth
+    year: 1952
+    about: false
+    who: {en: "Marie Tharp", fa: "ماری تارپ"}
+    kind: person
+    person: null
+    place: {en: "Lamont Geological Observatory, United States", fa: "رصدخانهٔ زمین‌شناسیِ لامونت، ایالات متحده"}
+    what: {en: "Drawing profiles of the Atlantic sea floor, she saw a cleft along the crest of the Mid-Atlantic Ridge and thought it was a rift valley.", fa: "هنگامِ کشیدنِ نیم‌رخ‌های کفِ اقیانوسِ اطلس شکافی را در امتدادِ تارکِ رشته‌کوهِ میانیِ اطلس دید و آن را درهٔ کافتی دانست."}
+    why: {en: "Her colleague Heezen first called it 'girl talk'. He accepted it when the valley matched the map of earthquake centres.", fa: "همکارش هیزن ابتدا آن را «حرفِ دخترانه» خواند. وقتی دره با نقشهٔ کانونِ زمین‌لرزه‌ها جور درآمد آن را پذیرفت."}
+    status: doubted
+    status_note: {en: "Dismissed at first by her own colleague, then confirmed by the earthquake data.", fa: "ابتدا همکارِ خودش آن را رد کرد، سپس داده‌های زمین‌لرزه تأییدش کرد."}
+    weight: 1
+    src: [aip-tharp]
+  - id: wu
+    short: {en: "Wu", fa: "وو"}
+    lane: sky
+    year: 1956
+    about: false
+    who: {en: "Chien-Shiung Wu", fa: "چین-شیونگ وو"}
+    kind: person
+    person: null
+    place: {en: "National Bureau of Standards, United States (born in Liuhe, China)", fa: "ادارهٔ ملیِ استانداردها، ایالات متحده (زادهٔ لیوهه، چین)"}
+    what: {en: "Lee and Yang asked her, an expert on beta decay, to test their idea. Her experiment with cobalt-60 showed in December 1956 that nature tells left from right in the weak interaction.", fa: "لی و یانگ از او که متخصصِ واپاشیِ بتا بود خواستند ایده‌شان را بیازماید. آزمایشِ او با کبالت-۶۰ در دسامبرِ ۱۹۵۶ نشان داد که طبیعت در برهم‌کنشِ ضعیف چپ را از راست بازمی‌شناسد."}
+    why: {en: "Lee and Yang received the 1957 Nobel Prize in Physics. Wu did not.", fa: "لی و یانگ جایزهٔ نوبلِ فیزیکِ ۱۹۵۷ را گرفتند. وو نگرفت."}
+    status: overlooked
+    weight: 2
+    src: [nist-wu, aps-wu]
+  - id: seafloor
+    short: {en: "Sea-floor spreading", fa: "گسترشِ کفِ دریا"}
+    to: 1966
+    lane: earth
+    year: 1962
+    about: false
+    when: {en: "1962 to 1966", fa: "۱۹۶۲ تا ۱۹۶۶"}
+    who: {en: "Harry Hess; Fred Vine and Drummond Matthews", fa: "هری هِس؛ فرد واین و دراموند متیوز"}
+    kind: people
+    person: null
+    place: null
+    what: {en: "Hess published the idea that the sea floor spreads apart at the ocean ridges (1962). Vine and Matthews found bands of opposite magnetism on both sides of the ridges (1963).", fa: "هِس این ایده را منتشر کرد که کفِ دریا در رشته‌کوه‌های اقیانوسی از هم باز می‌شود (۱۹۶۲). واین و متیوز در دو سوی این رشته‌کوه‌ها نوارهایی با مغناطیسِ وارونه یافتند (۱۹۶۳)."}
+    why: {en: "By the late 1960s sea-floor spreading was widely accepted: the mechanism Wegener had lacked.", fa: "تا اواخرِ دههٔ ۱۹۶۰ گسترشِ کفِ دریا به‌طورِ گسترده پذیرفته شد: همان سازوکاری که وگنر نداشت."}
+    status: accepted
+    weight: 1
+    src: [amnh-hess, pbs-vine, columbia-tectonics]
+  - id: tu
+    short: {en: "Tu Youyou", fa: "تو یویو"}
+    lane: life
+    year: 1972
+    about: false
+    who: {en: "Tu Youyou", fa: "تو یویو"}
+    kind: person
+    person: tu-youyou
+    place: {en: "China", fa: "چین"}
+    what: {en: "Looking for a malaria drug, she went back to a recipe of Ge Hong, from about the fourth century, that soaks the qinghao plant in cold water instead of boiling it. In March 1972 she presented her results; the pure substance, artemisinin, followed.", fa: "در جست‌وجوی داروی مالاریا به دستورِ گه هونگ از حدودِ قرنِ چهارمِ میلادی بازگشت، که گیاهِ چینگ‌هائو را به جای جوشاندن در آبِ سرد می‌خیساند. در مارسِ ۱۹۷۲ نتیجه‌هایش را عرضه کرد؛ سپس مادهٔ خالص، آرتمیزینین، به دست آمد."}
+    why: {en: "An old text, read again with a new question. Nobel Prize 2015, without a doctorate or training abroad.", fa: "متنی کهن که با پرسشی تازه دوباره خوانده شد. جایزهٔ نوبلِ ۲۰۱۵، بدونِ دکترا یا تحصیل در خارج."}
+    status: accepted
+    weight: 1
+    src: [pmc-tu, nobel-tu-women]
+  - id: hpylori
+    short: {en: "Marshall, Warren", fa: "مارشال، وارن"}
+    lane: life
+    year: 1982
+    about: false
+    who: {en: "Barry Marshall and Robin Warren", fa: "بری مارشال و رابین وارن"}
+    kind: people
+    person: null
+    place: {en: "Perth, Australia", fa: "پرت، استرالیا"}
+    what: {en: "They found that stomach ulcers are caused by an infection with a bacterium, Helicobacter pylori.", fa: "دریافتند که زخمِ معده از عفونت با باکتری‌ای به نامِ هلیکوباکتر پیلوری پدید می‌آید."}
+    why: {en: "In 1982 stress and lifestyle were held to be the main causes. Today an ulcer is cured with a short course of antibiotics.", fa: "در ۱۹۸۲ استرس و سبکِ زندگی علتِ اصلی شمرده می‌شد. امروز زخمِ معده با یک دورهٔ کوتاهِ آنتی‌بیوتیک درمان می‌شود."}
+    status: doubted
+    status_note: {en: "The Nobel committee: they 'challenged prevailing dogmas'.", fa: "به گفتهٔ کمیتهٔ نوبل، آن‌ها «جزم‌های رایج را به چالش کشیدند»."}
+    later: {year: 2005, en: "Nobel Prize, 2005", fa: "جایزهٔ نوبل، ۲۰۰۵"}
+    weight: 2
+    src: [nobel-hpylori]
+  - id: arxiv
+    short: {en: "arXiv", fa: "آرکایو"}
+    lane: sharing
+    year: 1991
+    about: false
+    who: {en: "Paul Ginsparg", fa: "پل گینسپارگ"}
+    kind: person
+    person: paul-ginsparg
+    place: {en: "Hosted for decades at Cornell University", fa: "دهه‌ها میزبانش دانشگاهِ کرنل بود"}
+    what: {en: "He founded arXiv, where researchers post their papers for anyone to read. The papers are not peer-reviewed by arXiv.", fa: "آرکایو را بنیاد گذاشت، جایی که پژوهشگران مقاله‌هایشان را می‌گذارند تا هر کسی بخواند. آرکایو خودش مقاله‌ها را داوری نمی‌کند."}
+    why: {en: "More than three million articles, free to read, before any journal has decided on them.", fa: "بیش از سه میلیون مقاله، رایگان برای خواندن، پیش از آن‌که نشریه‌ای درباره‌شان تصمیم گرفته باشد."}
+    status: accepted
+    weight: 1
+    src: [arxiv-about]
+  - id: web
+    short: {en: "The Web, given away", fa: "وب، برای همه"}
+    lane: sharing
+    year: 1993
+    about: false
+    who: {en: "CERN and Tim Berners-Lee", fa: "سِرن و تیم برنرز-لی"}
+    kind: people
+    person: tim-berners-lee
+    place: {en: "CERN, Geneva", fa: "سِرن، ژنو"}
+    what: {en: "On 30 April 1993 CERN put the core software of the World Wide Web into the public domain: 'CERN relinquishes all intellectual property rights to this code.'", fa: "در ۳۰ آوریلِ ۱۹۹۳ سِرن نرم‌افزارِ اصلیِ وبِ جهان‌گستر را در مالکیتِ عمومی گذاشت: «سِرن از همهٔ حقوقِ مالکیتِ فکریِ این کد چشم می‌پوشد.»"}
+    why: {en: "A tool made in a physics laboratory was given to everyone. This page is one of its results.", fa: "ابزاری که در یک آزمایشگاهِ فیزیک ساخته شد به همه داده شد. همین صفحه یکی از نتیجه‌های آن است."}
+    status: accepted
+    weight: 1
+    src: [cern-licensing-web]
+  - id: mirzakhani
+    short: {en: "Mirzakhani", fa: "میرزاخانی"}
+    lane: math
+    year: 2014
+    about: false
+    who: {en: "Maryam Mirzakhani", fa: "مریم میرزاخانی"}
+    kind: person
+    person: null
+    place: {en: "Stanford, United States (born in Tehran)", fa: "استنفورد، ایالات متحده (زادهٔ تهران)"}
+    what: {en: "She received the Fields Medal for her work on the dynamics and geometry of Riemann surfaces and their moduli spaces.", fa: "برای کارش دربارهٔ دینامیک و هندسهٔ رویه‌های ریمانی و فضاهای پیمانه‌ایِ آن‌ها مدالِ فیلدز گرفت."}
+    why: {en: "The first woman and the first Iranian to receive it since the medal began in 1936. She died of cancer in 2017, aged 40.", fa: "نخستین زن و نخستین ایرانی که از آغازِ این مدال در ۱۹۳۶ آن را گرفت. در ۲۰۱۷ در ۴۰ سالگی از سرطان درگذشت."}
+    status: accepted
+    weight: 1
+    src: [stanford-mirzakhani, pt-mirzakhani]
+  - id: osc
+    short: {en: "100 studies repeated", fa: "تکرارِ ۱۰۰ پژوهش"}
+    lane: sharing
+    year: 2015
+    about: false
+    who: {en: "The Open Science Collaboration", fa: "همکاریِ علمِ باز (Open Science Collaboration)"}
+    kind: people
+    person: null
+    place: null
+    what: {en: "A large group repeated 100 published psychology studies. 97% of the originals had a statistically significant result; 36% of the repeats did.", fa: "گروهی بزرگ ۱۰۰ پژوهشِ منتشرشدهٔ روان‌شناسی را تکرار کرد. ۹۷ درصدِ پژوهش‌های اصلی نتیجهٔ معنادارِ آماری داشتند؛ از تکرارها ۳۶ درصد."}
+    why: {en: "Science checked itself in the open and published what it found. The question it left is still open.", fa: "علم خودش را آشکارا سنجید و آنچه را یافت منتشر کرد. پرسشی که به جا گذاشت هنوز باز است."}
+    status: accepted
+    weight: 1
+    src: [osc-2015]
+
+links:
+  - {from: brahmagupta, to: khwarizmi, kind: built_on, src: [mt-khwarizmi], note: {en: "Al-Khwarizmi described the Indian place-value numerals, zero included. The source read does not name Brahmagupta's book as his source.", fa: "خوارزمی رقم‌های هندی با ارزشِ مکانی و صفر را شرح داد. منبعِ خوانده‌شده کتابِ براهماگوپتا را منبعِ او نمی‌نامد."}}
+  - {from: khwarizmi, to: khayyam, kind: built_on, src: [mt-khayyam, mt-khwarizmi], note: {en: "From the first book on algebra to a full classification of cubic equations.", fa: "از نخستین کتابِ جبر تا دسته‌بندیِ کاملِ معادله‌های درجهٔ سه."}}
+  - {from: aristarchus, to: copernicus, kind: accepted_later, src: [mt-aristarchus], note: {en: "MacTutor calls Aristarchus 'a little-known but often cited precursor of Copernicus'. The pages read do not say whether Copernicus used him.", fa: "مک‌توتر آریستارخوس را «پیشگامِ کمترشناخته ولی پُراستنادِ کوپرنیک» می‌نامد. صفحه‌های خوانده‌شده نمی‌گویند کوپرنیک از او بهره گرفت یا نه."}}
+  - {from: ptolemy, to: haytham, kind: challenged, src: [mt-haytham, sabra-haytham], note: {en: "In 'Doubts concerning Ptolemy' he is critical of Ptolemy's ideas, and his Optics replaced the theory of rays leaving the eye.", fa: "در «الشکوک علی بطلمیوس» از ایده‌های بطلمیوس انتقاد می‌کند، و «المناظر» جای نظریهٔ پرتوهایی را که از چشم بیرون می‌آیند گرفت."}}
+  - {from: ptolemy, to: tusi, kind: challenged, src: [mt-tusi], note: {en: "Al-Tusi set out to remove what broke the rule of uniform circular motion.", fa: "طوسی خواست آنچه را با قاعدهٔ حرکتِ دایره‌ایِ یکنواخت نمی‌خواند کنار بگذارد."}}
+  - {from: ptolemy, to: copernicus, kind: challenged, src: [mt-ptolemy, mt-copernicus], note: {en: "The Sun, not the Earth, near the centre.", fa: "خورشید، نه زمین، نزدیکِ مرکز."}}
+  - {from: tusi, to: copernicus, kind: built_on, disputed: true, src: [mt-tusi], note: {en: "Disputed: many historians say Copernicus used the Tusi couple; others hold he took the result from Proclus.", fa: "محلِ اختلاف: بسیاری از مورخان می‌گویند کوپرنیک از جفتِ طوسی بهره گرفت؛ برخی دیگر می‌گویند آن را از پروکلوس گرفت."}}
+  - {from: haytham, to: kepler, kind: built_on, src: [sabra-haytham], note: {en: "The Latin Optics, printed in Basel in 1572, drew the attention of Kepler, Descartes and Huygens.", fa: "ترجمهٔ لاتینیِ «المناظر»، چاپِ بازل در ۱۵۷۲، توجهِ کپلر، دکارت و هویگنس را جلب کرد."}}
+  - {from: copernicus, to: kepler, kind: built_on, src: [mt-kepler], note: {en: "Kepler accepted almost at once that the Copernican system was physically true.", fa: "کپلر تقریباً بی‌درنگ پذیرفت که دستگاهِ کوپرنیک واقعیتِ فیزیکی دارد."}}
+  - {from: copernicus, to: galileo, kind: built_on, src: [sep-galileo], note: {en: "Galileo's telescope discoveries supported the Copernican hypothesis.", fa: "کشف‌های گالیله با تلسکوپ فرضیهٔ کوپرنیک را تأیید کرد."}}
+  - {from: kepler, to: newton, kind: built_on, src: [mt-newton], note: {en: "Newton deduced the inverse-square law with the help of Kepler's third law.", fa: "نیوتن قانونِ عکسِ مجذور را به کمکِ قانونِ سومِ کپلر به دست آورد."}}
+  - {from: newton, to: chatelet, kind: built_on, src: [mt-chatelet], note: {en: "She translated the Principia into French.", fa: "او «اصول» را به فرانسوی ترجمه کرد."}}
+  - {from: newton, to: einstein, kind: challenged, src: [mt-gr], note: {en: "General relativity explained the drift of Mercury's orbit, which Newton's highly successful theory could not.", fa: "نسبیتِ عام جابه‌جاییِ مدارِ عطارد را توضیح داد که نظریهٔ بسیار موفقِ نیوتن از آن برنمی‌آمد."}}
+  - {from: maxwell, to: einstein, kind: built_on, src: [mt-einstein], note: {en: "Einstein took the speed of light to be the same in all frames, 'as required by Maxwell's theory'.", fa: "اینشتین سرعتِ نور را در همهٔ چارچوب‌ها یکسان گرفت، «چنان‌که نظریهٔ ماکسول ایجاب می‌کند»."}}
+  - {from: michelson-morley, to: einstein, kind: built_on, disputed: true, src: [aps-mm], note: {en: "Special relativity (1905) explained their null result. It is uncertain whether the experiment influenced Einstein.", fa: "نسبیتِ خاص (۱۹۰۵) نتیجهٔ منفیِ آن‌ها را توضیح داد. روشن نیست که این آزمایش بر اینشتین اثر گذاشته باشد."}}
+  - {from: einstein, to: noether, kind: built_on, src: [mt-noether], note: {en: "Her theorem came from work on questions raised by general relativity.", fa: "قضیهٔ او از کار روی پرسش‌های برخاسته از نسبیتِ عام بیرون آمد."}}
+  - {from: biruni, to: ibn-sina, kind: challenged, src: [mt-biruni], note: {en: "Al-Biruni put questions to Ibn Sina 'in a rather confrontational fashion' about heat and light; eighteen letters of answer are recorded.", fa: "بیرونی «به شیوه‌ای نسبتاً ستیزه‌جویانه» دربارهٔ گرما و نور از ابن سینا پرسید؛ هجده نامهٔ پاسخ ثبت شده است."}}
+  - {from: ibn-sina, to: nafis, kind: challenged, src: [pmc-nafis], note: {en: "In a commentary on the anatomy of the Canon he corrected the received account of the heart.", fa: "در شرحی بر بخشِ تشریحِ «قانون» روایتِ پذیرفته‌شده دربارهٔ قلب را اصلاح کرد."}}
+  - {from: nafis, to: harvey, kind: accepted_later, disputed: true, src: [pmc-nafis, stanford-harvey], note: {en: "Harvey showed the whole circulation in 1628. Whether Ibn al-Nafis's text was known in Europe is not settled.", fa: "هاروی در ۱۶۲۸ کلِ گردشِ خون را نشان داد. این‌که متنِ ابن نفیس در اروپا شناخته بود یا نه روشن نیست."}}
+  - {from: mendeleev, to: curie, kind: built_on, src: [nobel-curie], note: {en: "Polonium took its place in the periodic table in 1898.", fa: "پولونیم در ۱۸۹۸ جای خود را در جدولِ تناوبی گرفت."}}
+  - {from: tharp, to: seafloor, kind: built_on, src: [aip-tharp, amnh-hess], note: {en: "The rift along the ocean ridges is where, in Hess's account, the sea floor spreads apart.", fa: "کافتِ امتدادِ رشته‌کوه‌های اقیانوسی همان جایی است که در روایتِ هِس کفِ دریا از هم باز می‌شود."}}
+  - {from: wegener, to: seafloor, kind: accepted_later, src: [aps-wegener, amnh-hess, columbia-tectonics], note: {en: "Fifty years later, sea-floor spreading supplied the mechanism for moving continents.", fa: "پنجاه سال بعد، گسترشِ کفِ دریا سازوکارِ حرکتِ قاره‌ها را به دست داد."}}
+
+# Where each lane meets OSOS today. Links only; the records live on their own pages (docs/PAGE-MAP.md, rule 3).
+today:
+  - {lane: sharing, kind: problem, href: {en: "/en/problems/results-that-do-not-replicate/", fa: "/fa/problems/results-that-do-not-replicate/"}, short: {en: "Results that do not replicate", fa: "نتیجه‌هایی که تکرار نمی‌شوند"}, text: {en: "Published results that do not hold when the study is done again", fa: "نتیجه‌های منتشرشده‌ای که با تکرارِ پژوهش برقرار نمی‌مانند"}}
+  - {lane: sharing, kind: problem, href: {en: "/en/problems/results-that-are-never-published/", fa: "/fa/problems/results-that-are-never-published/"}, short: {en: "Results never published", fa: "نتیجه‌هایی که منتشر نمی‌شوند"}, text: {en: "Studies that find nothing are rarely published", fa: "پژوهش‌هایی که چیزی پیدا نمی‌کنند کمتر منتشر می‌شوند"}}
+  - {lane: sharing, kind: problem, href: {en: "/en/problems/research-behind-paywalls/", fa: "/fa/problems/research-behind-paywalls/"}, short: {en: "Research behind paywalls", fa: "پژوهش پشتِ دیوارِ پول"}, text: {en: "Research is locked away from many of the people who need it", fa: "پژوهش از دسترسِ بسیاری از کسانی که به آن نیاز دارند دور است"}}
+  - {lane: sharing, kind: paper, href: {en: "/en/papers/", fa: "/fa/papers/"}, short: {en: "Papers written in the open", fa: "مقاله‌هایی که آشکارا نوشته می‌شوند"}, text: {en: "Papers written and reviewed in the open on OSOS", fa: "مقاله‌هایی که در اوسوس آشکارا نوشته و داوری می‌شوند"}}
+  - {lane: math, kind: problem, href: {en: "/en/problems/personal-learning-at-scale/", fa: "/fa/problems/personal-learning-at-scale/"}, short: {en: "A personal teacher for everyone", fa: "یک معلمِ شخصی برای هر کس"}, text: {en: "A personal teacher for everyone, in every language and culture", fa: "یک معلمِ شخصی برای هر کس، به هر زبان و فرهنگ"}}
+  - {lane: life, kind: question, href: {en: "/en/questions/", fa: "/en/questions/"}, short: {en: "Open research questions", fa: "پرسش‌های بازِ پژوهش"}, text: {en: "Open research questions", fa: "پرسش‌های بازِ پژوهش"}}
+  - {lane: sky, kind: page, href: {en: "/en/problems/", fa: "/fa/problems/"}, short: {en: "Bring your own problem or doubt", fa: "مسئله یا تردیدِ خودتان را بیاورید"}, text: {en: "Bring a problem or a doubt of your own", fa: "مسئله یا تردیدِ خودتان را بیاورید"}}
+
+# What the sources read on 2026-12-18 did NOT confirm, so it is not in the file. A person should check these.
+not_confirmed:
+  - "Ibn Sina, Canon of Medicine 'finished in 1025' (the vision page says 1025): MacTutor and the Stanford Encyclopedia give no year, only 'begun in Hamadan, completed in Isfahan' after 1022."
+  - "Al-Khwarizmi's algebra 'about 820' (the vision page): MacTutor gives no year, only that he worked under Caliph al-Mamun."
+  - "Ibn al-Haytham's Optics: no year in the two sources read."
+  - "Al-Biruni measuring the Earth at Nandana from a mountain: not in the MacTutor page read; only the value and 'triangulation'."
+  - "Shen Kuo: 1088 and the compass passage rest on the AAAS article; the original Chinese passage was not read."
+  - "Ibn al-Nafis 'about 1242': derived from 'at the age of twenty-nine' and a birth year of 1213 in the source."
+  - "Whether Copernicus knew of Aristarchus or used al-Tusi: the sources read call both open questions; the links say so."
+  - "Darwin and Wallace at the Linnean Society: the year (1858) is not on the page read, so it is not stated."
+  - "Marie Tharp's maps of 1957 and 1977: years not confirmed; only the 1952 rift valley is used."
+  - "Rosalind Franklin: that Watson was shown Photo 51 without her knowledge is not on the page read, so it is not stated."
+  - "Places left empty (null) were not on the pages read: Ibn al-Nafis, McClintock, Hess and Vine and Matthews, the Open Science Collaboration."
+  - "Britannica, the USGS 'This Dynamic Earth' pages and several nobelprize.org pages refused automated reading; the facts they would give were taken from the other sources listed or left out."
