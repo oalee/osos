@@ -42,7 +42,7 @@ class Accounts(unittest.TestCase):
         (self.root / "a.md").write_text("Example")
         store = object.__new__(server.Store)
         store.roots = dict.fromkeys(["Paper", "Other", "WLF"], self.root)
-        store.projects, store.copies = {}, {}
+        store.projects, store.copies, store.review_papers = {}, {}, {}
         store.paper_labels, store.blind = set(), set()
         store.collab_port = 0
         self.handler = server.make_handler(store, 0, "test.invalid")

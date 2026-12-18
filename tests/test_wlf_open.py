@@ -117,6 +117,8 @@ echo 'Privacy gate: all 0.'
         mark = "{~~before~>SyntheticAccount~~}{>>s123456<<}"
         src = self.write(DOC, mark)
         store.resolve.return_value = ("Paper", self.repo, src)
+        store.review_papers = {}
+        store.document.side_effect = lambda fid, path: path.read_text()
         store.threads.load.return_value = {"s123456": {"kind": "suggestion", "change": "x",
                                                       "status": "open", "mark": p.mark_of(mark, "s123456")}}
         with patch.object(server, "require_decider"), self.assertRaises(server.Api) as exc:
