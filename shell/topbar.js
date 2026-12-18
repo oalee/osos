@@ -43,6 +43,7 @@
   /* phone: search is an icon that opens the box (one 52 px row, docs/PLAN-2026-12-11-LANDING-V2.md) */
   var searchBtn = el('button', { 'class': 'ob-btn ob-searchbtn', type: 'button', id: 'ob-searchbtn', 'aria-label': W('searchBtn', 'Search'), 'aria-expanded': 'false', 'aria-controls': 'ob-q' });
   searchBtn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
+  searchBtn.appendChild(el('span', { 'class': 'ob-action', text: W('searchBtn', 'Search') }));
   /* the other language, by its own name: only where the page names its mirror (link rel=alternate hreflang) */
   var OTHER = ROOT === '/fa' ? 'en' : 'fa', langBtn = null;
   (function () {
@@ -87,7 +88,7 @@
      opened. Without JavaScript it is a plain link to the Versions page. The words come from the data (site/versions-words.yml). */
   var versionsLabel = /^\/(en|fa)\/(papers|osos-paper|wlf-paper)\//.test(location.pathname)
     ? (ROOT === '/fa' ? 'نسخه‌های سایت' : 'Site versions') : W('versions', 'Versions');
-  var versBtn = el('a', { 'class': 'ob-btn ob-vers', id: 'ob-vers', href: (ROOT === '/fa' ? '/fa' : '') + '/versions/', 'aria-expanded': 'false', 'aria-controls': 'ob-versheet' },
+  var versBtn = el('a', { 'class': 'ob-btn ob-vers', id: 'ob-vers', 'aria-label': versionsLabel, href: (ROOT === '/fa' ? '/fa' : '') + '/versions/', 'aria-expanded': 'false', 'aria-controls': 'ob-versheet' },
     [el('span', { 'class': 'ob-ic', 'aria-hidden': 'true', text: '\u29D6' }), el('span', { 'class': 'ob-tx', text: versionsLabel })]);
   var versSheet = el('div', { id: 'ob-versheet', 'class': 'ob-versheet', role: 'region', 'aria-label': versionsLabel, hidden: 'hidden' });
   var versData = null;
@@ -180,6 +181,7 @@
   document.addEventListener('click', function (e) { if (!versSheet.hidden && !versSheet.contains(e.target) && !versBtn.contains(e.target)) closeVers(); });
   /* between 761 and 1279 px Versions and the theme sit in a "more" menu; elsewhere the box is transparent (display: contents) */
   var moreBtn = el('button', { 'class': 'ob-btn ob-morebtn', type: 'button', id: 'ob-more', 'aria-label': W('more', 'More'), 'aria-expanded': 'false', 'aria-controls': 'ob-extra' }, [el('span', { 'aria-hidden': 'true', text: '\u22EF' })]);
+  moreBtn.appendChild(el('span', { 'class': 'ob-action', text: W('more', 'More') }));
   var extra = el('div', { 'class': 'ob-extra', id: 'ob-extra' }, [versBtn, themeBtn]);
   moreBtn.onclick = function () { var o = !extra.classList.contains('ob-open'); extra.classList.toggle('ob-open', o); moreBtn.setAttribute('aria-expanded', o ? 'true' : 'false'); };
   document.addEventListener('click', function (e) { if (extra.classList.contains('ob-open') && !extra.contains(e.target) && !moreBtn.contains(e.target)) { extra.classList.remove('ob-open'); moreBtn.setAttribute('aria-expanded', 'false'); } });
@@ -207,23 +209,91 @@
     bar.classList.toggle('ob-searching', open); searchBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open) input.focus(); else close();
   };
-  function put() { document.body.insertBefore(bar, document.body.firstChild); mark(); }
-  function putEnd() { document.body.appendChild(foot); document.body.appendChild(dock); }   /* after the page has been read: the foot is the last thing on it */
+  var skip = el('a', { id: 'ob-skip', href: '#main', text: ROOT === '/fa' ? 'پرش به محتوا' : 'Skip to content' });
+  function put() {
+    document.body.prepend(skip, bar);
+    mark();
+  }
+  function putEnd() {
+    var main = document.querySelector('main, [role="main"]');
+    if (main) {
+      if (!main.id) main.id = 'main';
+      skip.hash = main.id;
+      main.tabIndex = -1;
+      // Preserve the Explorer's hash route.
+      skip.onclick = function (event) {
+        event.preventDefault();
+        main.focus({ preventScroll: true });
+        main.scrollIntoView({ block: 'start' });
+      };
+      // The standalone reader supplies its own fallback before the shared bar loads.
+      var fallback = document.querySelector('a.skip[href="#main"]');
+      if (fallback) fallback.hidden = true;
+    }
+    document.body.append(foot, dock);
+    function measure() {
+      root.style.setProperty('--ob-top', bar.offsetHeight + 'px');
+      root.style.setProperty('--ob-bottom', (getComputedStyle(dock).position === 'fixed' ? dock.offsetHeight : 0) + 'px');
+    }
+    measure();
+    var observer = new ResizeObserver(measure);
+    observer.observe(bar);
+    observer.observe(dock);
+    window.addEventListener('resize', measure);
+    focusFragment();
+  }
+
+  function focusFragment() {
+    if (!location.hash) return;
+    var id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+    var target = document.getElementById(id);
+    if (!target || !target.focus) return;
+    if (target.tabIndex < 0) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'start' });
+  }
+  window.addEventListener('hashchange', focusFragment);
+  // Following the same fragment twice does not fire hashchange.
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a[href]');
+    if (link && link.hash && link.href === location.href && !e.defaultPrevented &&
+        !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) requestAnimationFrame(focusFragment);
+  });
+  document.addEventListener('focusin', function (e) {
+    var item = e.target;
+    if (bar.contains(item) || dock.contains(item) || item === skip) return;
+    requestAnimationFrame(function () {
+      if (document.activeElement !== item) return;
+      var rect = item.getBoundingClientRect();
+      var top = bar.getBoundingClientRect().bottom + 5;
+      var bottom = innerHeight - parseFloat(getComputedStyle(root).scrollPaddingBottom) - 5;
+      if (rect.top < top || rect.top >= bottom || (rect.bottom > bottom && rect.height <= bottom - top)) {
+        item.scrollIntoView({ block: rect.height > bottom - top ? 'start' : 'center', inline: 'nearest' });
+      }
+    });
+  });
   if (document.body) put(); else document.addEventListener('DOMContentLoaded', put);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', putEnd); else putEnd();
 
   /* ---------- theme ---------- */
-  function effective() { var t = root.getAttribute('data-theme'); return t === 'dark' || t === 'light' ? t : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
-  function label() { themeWord.textContent = effective() === 'dark' ? W('light', 'Light') : W('dark', 'Dark'); }
-  function setTheme(t) {
-    root.setAttribute('data-theme', t); label();
-    try { localStorage.setItem('osos.theme', t); localStorage.setItem('osos-theme', t); } catch (e) {}
-    try { window.dispatchEvent(new Event('osos-theme')); } catch (e) {}
+  var systemDark = matchMedia('(prefers-color-scheme: dark)');
+  var saved = null;
+  try { saved = localStorage.getItem('osos.theme'); } catch (e) {}
+  function applyTheme() {
+    var theme = saved === 'light' || saved === 'dark' ? saved : (systemDark.matches ? 'dark' : 'light');
+    root.setAttribute('data-theme', theme);
+    themeWord.textContent = theme === 'dark' ? W('light', 'Light') : W('dark', 'Dark');
+    themeBtn.setAttribute('aria-label', themeWord.textContent);
   }
-  var saved = null; try { saved = localStorage.getItem('osos.theme'); } catch (e) {}
-  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
-  label();
-  themeBtn.onclick = function () { setTheme(effective() === 'dark' ? 'light' : 'dark'); };
+  applyTheme();
+  systemDark.addEventListener('change', applyTheme);
+  themeBtn.onclick = function () {
+    saved = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme();
+    try { localStorage.setItem('osos.theme', saved); localStorage.setItem('osos-theme', saved); } catch (e) {}
+    window.dispatchEvent(new Event('osos-theme'));
+  };
 
   /* the old section row (Start here, Explore, Progress, Records, Take part) is gone: the bar replaces it; its links are in the foot */
   document.addEventListener('DOMContentLoaded', function () {

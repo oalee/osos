@@ -1,3 +1,11 @@
+// Buttons already support Space. Give the same shortcut to in-page paper tabs.
+document.addEventListener('keydown', event => {
+  if (event.key === ' ' && event.target.matches('.rp-work a[href]') && event.target.hash) {
+    event.preventDefault()
+    if (!event.repeat) event.target.click()
+  }
+})
+
 // Keep the DOM, keyboard order and visible recommendations in sync.
 for (const hub of document.querySelectorAll('.rp-hub')) {
   const chooser = hub.querySelector('select')
@@ -52,6 +60,7 @@ function emptyButton(nav, tab, key, fa, invited) {
   const panel = document.createElement('div')
   panel.className = 'rp-empty'
   panel.id = 'paper-' + key
+  panel.tabIndex = -1
   panel.hidden = true
   const link = document.createElement('a')
   link.href = fa ? '/fa/contribute/' : '/en/contribute/'
@@ -74,6 +83,10 @@ function emptyButton(nav, tab, key, fa, invited) {
     }
     panel.hidden = !open
     button.setAttribute('aria-expanded', String(open))
+    if (open) {
+      panel.focus({preventScroll: true})
+      panel.scrollIntoView({block: 'start'})
+    }
   }
   nav.after(panel)
   tab.replaceWith(button)

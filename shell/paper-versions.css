@@ -5,7 +5,7 @@
 .pv-item p{margin:.3rem 0;font:1.02rem/1.65 Georgia,serif}
 .pv-kind{font:700 .78rem/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .pv-added{border-color:#1d7a4f}.pv-removed{border-color:#b3402a}.pv-changed{border-color:#b98a1c}
-.pv-same{font:.9rem system-ui,sans-serif;color:#667;margin:.8rem 0}
+.pv-same{font:.9rem system-ui,sans-serif;color:var(--ob-muted);margin:.8rem 0}
 .rp ins{background:#1d7a4f26;text-decoration:underline;text-underline-offset:.15em}
 .rp del{background:#b3402a1f;text-decoration:line-through}
 .rp-work button{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;font:inherit;color:inherit;background:none;border:0;padding:0;min-block-size:44px;cursor:pointer}

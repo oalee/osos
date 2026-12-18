@@ -194,7 +194,7 @@ def draft_in_status(p):
     return label_for(p, False).rstrip('.') == p['status'].rstrip('.')
 
 
-def hub(dist, slug, p, lang, videos, allowed):
+def hub(dist, slug, p, lang, videos, allowed, article=""):
     fa = lang == 'fa'
 
     def tr(en, persian):
@@ -259,6 +259,10 @@ def hub(dist, slug, p, lang, videos, allowed):
         add(p['code_url'], tr('Code', 'کد'), 'expert', True)
     if p.get('history'):
         add(p['history'], tr('Revision history', 'تاریخچهٔ تغییرها'), 'expert', True)
+
+    if not fa and 'plain' not in native and 'id="s-lay-summary"' in article:
+        add('#s-lay-summary', 'Plain summary', 'new')
+        native.add('plain')
 
     later = []
     # Only the plain summary, the wiki-style description and the video are written in Farsi.
@@ -371,7 +375,10 @@ def build(dist):
         intro = nav(study, project, 'Study')
         prefix = tabs(None)
         fa_prefix = link('/fa/papers/', 'مقاله‌ها')
-        en_hub = hub(dist, slug, p, 'en', videos, allowed)
+        article = ''
+        if 'source' in p:
+            article = manuscript(strip_marks(source.read_text()), displayed_draft=label_for(p, False))
+        en_hub = hub(dist, slug, p, 'en', videos, allowed, article)
         fa_hub = hub(dist, slug, p, 'fa', videos, allowed)
         cards.append(f'<section class="rp-row">{info}' + ('' if draft_in_status(p) else f'<p class="rp-meta">{esc(label_for(p, False))}</p>') +
                      f'<h2>{link(url,title)}</h2><p>{esc(p["summary"])}</p>'
@@ -385,7 +392,6 @@ def build(dist):
         fa_related = related_html.replace('Research questions','پرسش‌های پژوهش').replace(
             '<ul>', '<ul lang="en" dir="ltr">')
         if 'source' in p:
-            article = manuscript(strip_marks(source.read_text()), displayed_draft=label_for(p, False))
             for item in p['questions']:
                 if f'id="s-{item["section"]}"' not in article:
                     raise ValueError(f'Missing section for {item["slug"]}')

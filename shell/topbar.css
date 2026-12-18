@@ -147,3 +147,29 @@ body:has(#ob-versheet:not([hidden])) .ob-dock{display:none}
 .ob-footdet>summary::-webkit-details-marker{display:none}
 .ob-footdet>summary::after{content:"+";font-weight:400}
 .ob-footdet[open]>summary::after{content:"−"}
+
+/* Account for wrapping, zoom and safe-area insets measured by topbar.js. */
+html:root{scroll-padding-block:var(--ob-top,56px) var(--ob-bottom,0px)}
+@media (max-height:500px){
+  .ob-dock{position:static}
+  .ob-foot{padding-bottom:18px}
+}
+#ob-skip{position:fixed;inset-block-start:8px;inset-inline-start:8px;z-index:1100;padding:.6em 1em;color:var(--ob-accent);background:var(--ob-panel);font:600 1rem/1.5 system-ui,sans-serif}
+#ob-skip:not(:focus){transform:translateY(-150%)}
+:root :focus-visible{scroll-margin-block:5px;outline:3px solid var(--ob-accent)!important;outline-offset:2px!important}
+:root :is(.ob-dock,.ob-doors) a:focus-visible,:root :is(main,[role=main]):focus-visible{outline-offset:-3px!important}
+@media (forced-colors:active){
+  :root :focus-visible{outline-color:Highlight!important}
+}
+@media print{#ob-skip{display:none}}
+
+#osos-bar .ob-action{display:none}
+@media (min-width:600px){
+  #osos-bar .ob-action{display:inline}
+  #osos-bar :is(.ob-searchbtn,.ob-morebtn){padding-inline:8px;gap:4px}
+}
+@media (min-width:600px) and (max-width:760px){
+  #osos-bar :is(.ob-themebtn,.ob-vers) .ob-tx{position:static;width:auto;height:auto;clip:auto}
+  #osos-bar :is(.ob-themebtn,.ob-vers){padding-inline:10px}
+  #osos-bar :is(.ob-themebtn,.ob-vers) .ob-ic{display:none}
+}
