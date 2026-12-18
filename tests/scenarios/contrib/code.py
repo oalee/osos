@@ -1,0 +1,13 @@
+"""Choose a sized task, find setup instructions and try to send a small patch."""
+from .public import ROOT, area
+
+
+def run(ctx):
+    w, _ = area(ctx, 'code')
+    w.require('a[href$="README.md"]')
+    w.require('a[href$="CONTRIBUTING.md"]')
+    assert 'outside submission channel · OFF' in (ROOT/'CONTRIBUTING.md').read_text()
+    w.follow('/en/contribute/tasks/')
+    w.require('.hw-cards li a strong bdi')
+    w.require('.hw-cards li a span bdi')
+    w.missing('main form, main a[href*="pulls"]', 'PATCH · no outside submission channel')

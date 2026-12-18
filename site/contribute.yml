@@ -153,7 +153,7 @@ en:
         - "Decide: the founder accepts, declines or asks for changes, and answers every objection in writing."
         - "Record: the decision, its reason and the change are linked in the public record. A declined proposal is kept, not erased."
       more: "The full rule for code is in CONTRIBUTING"
-    tasks_none: "No tasks are listed right now. You can still report a fault or propose your own change."
+    tasks_none: "No tasks are listed right now. Keep a local note of the problem and your proposed change."
   credit:
     h: "How your work is credited"
     items:
@@ -310,7 +310,7 @@ fa:
         who: "بنیان‌گذار پیشنهاد می‌کند و دلیلش ثبت می‌شود. می‌توانید نپذیرید."
         time: "زمان مشخصی ندارد."
         proposed: "این گام فعلاً یک قاعدهٔ پیشنهادی است. بنیان‌گذار هنوز درباره‌اش تصمیم نگرفته است."
-    none: "هنوز پرسشی ثبت نشده است. نخستین پرسش را شما بپرسید."
+    none: "هنوز پرسشی ثبت نشده است. پرسش خود را برای بعد نگه دارید."
     safe: "دربارهٔ پژوهش‌هایی که به آدم‌های واقعی مربوط است، در پرسش و پاسخ از هیچ حساب، شناسه یا توییتی نام نبرید."
   platform:
     h: "بهتر کردن اوسوس"
@@ -367,7 +367,7 @@ fa:
         - "تصمیم: بنیان‌گذار می‌پذیرد، رد می‌کند یا اصلاح می‌خواهد و به هر مخالفت کتبی پاسخ می‌دهد."
         - "ثبت: تصمیم، دلیلش و خودِ تغییر در سابقهٔ عمومی به هم پیوند می‌خورند. پیشنهادِ ردشده پاک نمی‌شود؛ نگه داشته می‌شود."
       more: "قاعدهٔ کامل برای کد در CONTRIBUTING آمده است"
-    tasks_none: "الان کاری در فهرست نیست. باز هم می‌توانید ایرادی را گزارش کنید یا تغییر خودتان را پیشنهاد بدهید."
+    tasks_none: "الان کاری در فهرست نیست. ایراد و تغییر پیشنهادی خود را برای بعد یادداشت کنید."
   credit:
     h: "سهم شما چطور ثبت می‌شود"
     items:

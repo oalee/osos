@@ -121,7 +121,7 @@
   }
   const copy = /*WRITER_WORDS*/null;
   function suggestions(allowed) {
-    if (!copy || bar.dataset.suggestions) return;
+    if (!copy || bar.dataset.suggestions || /wlf/i.test(slug)) return;
     bar.dataset.suggestions = 'done';
     const lang = fa ? 'fa' : 'en', words = copy[lang];
     document.querySelectorAll('#reading p[id^="p-"]').forEach(p => {
@@ -137,7 +137,7 @@
       const action = document.createElement('a');
       action.textContent = allowed ? words.suggest : words.suggest + ' · ' + words.join;
       action.href = allowed ? '/edit/#' + new URLSearchParams({ suggest: slug, anchor: p.id, quote, lang })
-        : '/' + lang + '/contribute/';
+        : bar.querySelector('.rp-contribute')?.getAttribute('href') || '/' + lang + '/contribute/';
       group.append(toggle, action);
       p.append(group);
     });

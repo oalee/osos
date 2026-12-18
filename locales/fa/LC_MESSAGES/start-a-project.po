@@ -33,21 +33,12 @@ msgstr ""
 "**هر کس می‌تواند برای اوسوس ایده‌ای پیشنهاد دهد. لازم نیست دانشمند باشید: "
 "اگر بتوانید به هشت پرسش ساده پاسخ دهید، می‌توانید طرح پیشنهادی بنویسید.**\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
+# AI draft: Codex, 2026-12-18, not reviewed by a person.
 #. type: Plain text
 #: start-a-project.md
 #, no-wrap
-msgid ""
-"**Sending is not open yet.** There are no accounts and no form yet "
-"([Q-013](decisions.md#q-013)). For now, ideas reach the author directly, and"
-" the author records them here with credit to you. An easy guided form is "
-"planned ([I-013](decisions.md#i-013)).\n"
-msgstr ""
-"**فرستادن هنوز باز نیست.** هنوز حساب کاربری و فرمی وجود ندارد "
-"([Q-013](decisions.md#q-013)). فعلاً ایده‌ها مستقیم به نویسنده می‌رسند و او "
-"آن‌ها را اینجا با ذکر نام شما ثبت می‌کند. یک فرم راهنمای آسان برنامه‌ریزی "
-"شده است ([I-013](decisions.md#i-013)).\n"
+msgid "**Online submission is closed.** Save your answers locally. If you already know the author, you can share your idea directly and agree how to credit it.\n"
+msgstr "**ارسال اینترنتی فعلاً بسته است.** پاسخ‌هایتان را نزد خود نگه دارید. اگر نویسنده را می‌شناسید، می‌توانید ایده را مستقیم با او در میان بگذارید و دربارهٔ شیوهٔ ذکر نامتان توافق کنید.\n"
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -68,43 +59,23 @@ msgstr ""
 "**به پرسش‌های زیر پاسخ می‌دهید.** پاسخ‌های کوتاه و صادقانه کافی است. "
 "«نمی‌دانم» پاسخ خوبی است."
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
+# AI draft: Codex, 2026-12-18, not reviewed by a person.
 #. type: Bullet: '2. '
 #: start-a-project.md
-msgid ""
-"**It becomes an idea.** Your answers are published as a record on the "
-"[Ideas, questions and decisions](decisions.md) page, with your name or a "
-"pseudonym."
-msgstr ""
-"**به یک ایده تبدیل می‌شود.** پاسخ‌های شما با نام یا نام مستعارتان به‌صورت یک"
-" سابقه در صفحه‌ی [ایده‌ها، پرسش‌ها و تصمیم‌ها](decisions.md) منتشر می‌شود."
+msgid "**The author reviews the idea.** If you agree to publication, the author can add it to [Ideas, questions and decisions](decisions.md) with the credit you chose."
+msgstr "**نویسنده ایده را بررسی می‌کند.** اگر با انتشار موافق باشید، نویسنده می‌تواند ایده را با نامی که برگزیده‌اید به [ایده‌ها، پرسش‌ها و تصمیم‌ها](decisions.md) بیفزاید."
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
+# AI draft: Codex, 2026-12-18, not reviewed by a person.
 #. type: Bullet: '3. '
 #: start-a-project.md
-msgid ""
-"**People improve it.** Others can add sources, arguments for and against, "
-"and questions. Later, a discussion where people find common ground is "
-"planned for every idea ([I-012](decisions.md#i-012))."
-msgstr ""
-"**مردم آن را بهتر می‌کنند.** دیگران می‌توانند منبع، استدلال له و علیه، و "
-"پرسش اضافه کنند. بعدتر برای هر ایده گفت‌وگویی برنامه‌ریزی شده است که در آن "
-"مردم زمینه‌ی مشترک پیدا می‌کنند ([I-012](decisions.md#i-012))."
+msgid "**Gather feedback.** Ask others for sources, objections and questions. Public discussion on the site is planned."
+msgstr "**بازخورد بگیرید.** از دیگران منبع، نقد و پرسش بخواهید. گفت‌وگوی عمومی در سایت هنوز در برنامه است."
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
+# AI draft: Codex, 2026-12-18, not reviewed by a person.
 #. type: Bullet: '4. '
 #: start-a-project.md
-msgid ""
-"**It can grow into a proposal, then a project.** A proposal adds measurable "
-"deliverables, a cost estimate and risks. A project gets its own Git "
-"repository and page ([D-017](decisions.md#d-017))."
-msgstr ""
-"**می‌تواند به طرح پیشنهادی و سپس پروژه تبدیل شود.** طرح پیشنهادی خروجی‌های "
-"قابل‌سنجش، برآورد هزینه و خطرها را اضافه می‌کند. پروژه مخزن گیت و صفحه‌ی "
-"خودش را می‌گیرد ([D-017](decisions.md#d-017))."
+msgid "**Develop a proposal.** Describe the deliverables, costs and risks. The author decides separately whether to start a project."
+msgstr "**طرح پیشنهادی بنویسید.** خروجی‌ها، هزینه‌ها و خطرها را توضیح دهید. نویسنده دربارهٔ آغاز پروژه جداگانه تصمیم می‌گیرد."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -119,20 +90,12 @@ msgstr ""
 "[نقشه](https://ososcience.duckdns.org/explore/) به مسئله‌ها، پرسش‌ها و "
 "پروژه‌های مرتبط وصل است."
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
+# AI draft: Codex, 2026-12-18, not reviewed by a person.
 #. type: Plain text
 #: start-a-project.md
 #, no-wrap
-msgid ""
-"**Open and versioned.** Every proposal is published under CC-BY 4.0: anyone "
-"may read and reuse it with credit. It is kept in Git, so every change is "
-"visible and can be undone. Costs are public ([D-018](decisions.md#d-018)).\n"
-msgstr ""
-"**باز و نسخه‌دار.** هر طرح پیشنهادی با پروانه‌ی CC-BY 4.0 منتشر می‌شود: هر "
-"کس می‌تواند با ذکر نام آن را بخواند و دوباره به کار ببرد. در گیت نگه داشته "
-"می‌شود، پس هر تغییر دیدنی و قابل‌بازگشت است. هزینه‌ها عمومی‌اند "
-"([D-018](decisions.md#d-018)).\n"
+msgid "**After publication.** Anyone may reuse the proposal under CC-BY 4.0 with credit. Git keeps earlier versions. Costs are public.\n"
+msgstr "**پس از انتشار.** هر کس می‌تواند با ذکر نام و طبق مجوز CC-BY 4.0 از طرح استفاده کند. نسخه‌های قبلی در گیت می‌مانند. هزینه‌ها عمومی‌اند.\n"
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -347,19 +310,12 @@ msgid ""
 msgstr ""
 "| مالک یک پروژه کیست؟ | نویسندگان آن. نویسنده‌ی اصلی نگه‌دارنده است. |\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
+# AI draft: Codex, 2026-12-18, not reviewed by a person.
 #. type: Plain text
 #: start-a-project.md
 #, no-wrap
-msgid ""
-"| Who decides whether an idea becomes a project? | For now the author, in "
-"the open, with the reason recorded. How OSOS will be governed democratically"
-" is open ([Q-012](decisions.md#q-012)). |\n"
-msgstr ""
-"| چه کسی تصمیم می‌گیرد ایده‌ای به پروژه تبدیل شود؟ | فعلاً نویسنده، آشکارا و"
-" با ثبت دلیل. چگونگی اداره‌ی دموکراتیک اوسوس باز است "
-"([Q-012](decisions.md#q-012)). |\n"
+msgid "| Who decides whether an idea becomes a project? | For now the author records the decision and the reason. See [governance](governance.md). |\n"
+msgstr "| چه کسی تصمیم می‌گیرد ایده‌ای به پروژه تبدیل شود؟ | فعلاً نویسنده تصمیم و دلیل آن را ثبت می‌کند. [شیوهٔ اداره](governance.md) را ببینید. |\n"
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -381,19 +337,11 @@ msgstr ""
 msgid "Credit"
 msgstr "اعتبار"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
+# AI draft: Codex, 2026-12-18, not reviewed by a person.
 #. type: Plain text
 #: start-a-project.md
-msgid ""
-"Every contribution is credited with the name or pseudonym you choose. "
-"Resolving a problem counts for more than finding it. The authorship rule is "
-"still a draft ([Q-004](decisions.md#q-004)); see [how to "
-"contribute](contribute.md)."
-msgstr ""
-"هر مشارکتی با نام یا نام مستعاری که خودتان برمی‌گزینید ثبت می‌شود. حل یک "
-"مشکل بیش از پیدا کردن آن ارزش دارد. قاعده‌ی نویسندگی هنوز پیش‌نویس است "
-"([Q-004](decisions.md#q-004)). [چگونه مشارکت کنیم](contribute.md) را ببینید."
+msgid "Agree on a name or pseudonym before publication. Resolving a problem counts for more than finding it. The authorship rule is still a draft. See [how to contribute](contribute.md)."
+msgstr "پیش از انتشار دربارهٔ نام یا نام مستعار توافق کنید. حل یک مشکل بیش از پیدا کردن آن ارزش دارد. قاعدهٔ نویسندگی هنوز پیش‌نویس است. [چگونه مشارکت کنیم](contribute.md) را ببینید."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -409,7 +357,7 @@ msgstr "**بعدی:** [ایده‌ها، پرسش‌ها و تصمیم‌ها](d
 #: start-a-project.md
 #, no-wrap
 msgid ""
-"*Made with AI (model claude-opus-5-5) from from [prompt "
+"*Made with AI (model claude-opus-5-5) from [prompt "
 "35](https://ososcience.duckdns.org/provenance-files/prompts/35-opus-write-"
 "real-project-proposals.md) · not yet reviewed by a person · "
 "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/start-"

@@ -251,7 +251,7 @@ en:
       - {name: "With an invitation", text: "You can report an error or a question in the shared editor, and propose a change to a text. A person decides, with a reason, and both are kept."}
       - {name: "What happens to it", text: "An accepted change becomes a new version in Git. A change that is not accepted is set aside with the reason, not erased."}
     honest: "This is the weakest part of OSOS today. The design says anyone may question it, and so far only invited people can. One person maintains it, and nobody from outside has tested the design."
-    honest_link: {text: "The decision on when writing opens", href: "/en/decisions/#d-038"}
+    honest_link: {text: "The decision on when writing opens", href: "/en/decisions/#opening-writing"}
 
   together:
     h: "Make it better together"
@@ -495,7 +495,7 @@ fa:   # AI draft translation, not checked by a native speaker
       - {name: "با دعوت", text: "می‌توانید در ویرایشگر مشترک خطا یا پرسشی را گزارش کنید و برای یک متن تغییری پیشنهاد بدهید. یک آدم تصمیم می‌گیرد و دلیلش را می‌نویسد، و هر دو نگه داشته می‌شوند."}
       - {name: "بعد چه می‌شود", text: "تغییرِ پذیرفته‌شده نسخهٔ تازه‌ای در گیت می‌شود. تغییری که پذیرفته نشود با دلیلش کنار گذاشته می‌شود، پاک نمی‌شود."}
     honest: "این ضعیف‌ترین بخش OSOS در امروز است. طراحی می‌گوید هر کسی می‌تواند آن را زیر سؤال ببرد، ولی تا امروز فقط دعوت‌شده‌ها می‌توانند. یک نفر آن را نگه می‌دارد و هیچ‌کس از بیرون این طراحی را نیازموده است."
-    honest_link: {text: "تصمیم دربارهٔ این‌که نوشتن کِی باز می‌شود (به انگلیسی)", href: "/fa/decisions/#d-038"}
+    honest_link: {text: "تصمیم دربارهٔ این‌که نوشتن کِی باز می‌شود (به انگلیسی)", href: "/fa/decisions/#opening-writing"}
 
   together:
     h: "با هم بهترش کنیم"

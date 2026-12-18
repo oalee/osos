@@ -12,18 +12,18 @@ options:
 **Anyone can propose an idea for OSOS. You do not need to be a scientist: if you can answer eight plain questions, you can write a proposal.**
 
 :::{note}
-**Sending is not open yet.** There are no accounts and no form yet ([Q-013](decisions.md#q-013)). For now, ideas reach the author directly, and the author records them here with credit to you. An easy guided form is planned ([I-013](decisions.md#i-013)).
+**Online submission is closed.** Save your answers locally. If you already know the author, you can share your idea directly and agree how to credit it.
 :::
 
 ## How it works
 
 1. **You answer the questions below.** Short, honest answers are enough. "I don't know" is a fine answer.
-2. **It becomes an idea.** Your answers are published as a record on the [Ideas, questions and decisions](decisions.md) page, with your name or a pseudonym.
-3. **People improve it.** Others can add sources, arguments for and against, and questions. Later, a discussion where people find common ground is planned for every idea ([I-012](decisions.md#i-012)).
-4. **It can grow into a proposal, then a project.** A proposal adds measurable deliverables, a cost estimate and risks. A project gets its own Git repository and page ([D-017](decisions.md#d-017)).
+2. **The author reviews the idea.** If you agree to publication, the author can add it to [Ideas, questions and decisions](decisions.md) with the credit you chose.
+3. **Gather feedback.** Ask others for sources, objections and questions. Public discussion on the site is planned.
+4. **Develop a proposal.** Describe the deliverables, costs and risks. The author decides separately whether to start a project.
 5. **It appears on the map.** Every idea, proposal and project is connected to related problems, questions and projects in the [map](https://ososcience.duckdns.org/explore/).
 
-**Open and versioned.** Every proposal is published under CC-BY 4.0: anyone may read and reuse it with credit. It is kept in Git, so every change is visible and can be undone. Costs are public ([D-018](decisions.md#d-018)).
+**After publication.** Anyone may reuse the proposal under CC-BY 4.0 with credit. Git keeps earlier versions. Costs are public.
 
 ## The template
 
@@ -54,16 +54,16 @@ You can also say how your idea connects to other ideas or projects, but you do n
 | Question | Now |
 | --- | --- |
 | Who owns a project? | Its authors. The lead author is the maintainer. |
-| Who decides whether an idea becomes a project? | For now the author, in the open, with the reason recorded. How OSOS will be governed democratically is open ([Q-012](decisions.md#q-012)). |
+| Who decides whether an idea becomes a project? | For now the author records the decision and the reason. See [governance](governance.md). |
 | Who moderates? | The author, under the [code of conduct](code-of-conduct.md). |
 
 ## Credit
 
-Every contribution is credited with the name or pseudonym you choose. Resolving a problem counts for more than finding it. The authorship rule is still a draft ([Q-004](decisions.md#q-004)); see [how to contribute](contribute.md).
+Agree on a name or pseudonym before publication. Resolving a problem counts for more than finding it. The authorship rule is still a draft. See [how to contribute](contribute.md).
 
 **Next:** [Ideas, questions and decisions](decisions.md)
 
 <!-- provenance-footer -->
 ---
 
-*Made with AI (model claude-opus-5-5) from from [prompt 35](https://ososcience.duckdns.org/provenance-files/prompts/35-opus-write-real-project-proposals.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/start-a-project.md) · [AI provenance](provenance.md)*
+*Made with AI (model claude-opus-5-5) from [prompt 35](https://ososcience.duckdns.org/provenance-files/prompts/35-opus-write-real-project-proposals.md) · not yet reviewed by a person · [history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/start-a-project.md) · [AI provenance](provenance.md)*

@@ -34,13 +34,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 const source = fs.readFileSync(process.argv[2], 'utf8');
-async function link(slug, grant) {
+async function link(slug, grant, guide) {
   function node() {
     return {dataset:{}, children:[], setAttribute(){}, append(...xs){ this.children.push(...xs); },
       appendChild(x){this.append(x);}, getAttribute(k){return k === 'data-paper' ? slug : null;}};
   }
   const p = Object.assign(node(), {id:'p-method-1', textContent:'The first & second.'});
   const bar = node();
+  bar.querySelector = s => guide && s === '.rp-contribute' ? {getAttribute:()=>guide} : null;
   const document = {getElementById:()=>bar, documentElement:{lang:'en'}, createElement:node,
     createTextNode:x=>x, querySelectorAll:()=>[p]};
   const me = {role:'reviewer', roots:['*'], proposals:grant};
@@ -48,7 +49,7 @@ async function link(slug, grant) {
     {propose_url:'/edit/#Paper&go=propose'} : me});
   vm.runInNewContext(source, {document, window:{}, fetch, URLSearchParams});
   await new Promise(resolve=>setImmediate(resolve));
-  return p.children[0].children[1].href;
+  return p.children[0]?.children[1].href;
 }
 const grant = {kind:'paper', slug:'study'};
 const href = await link('study', grant);
@@ -56,7 +57,9 @@ assert.ok(href.startsWith('/edit/#suggest=study&anchor=p-method-1'));
 assert.equal(new URLSearchParams(href.split('#')[1]).get('quote'), 'The first & second.');
 assert.equal(await link('other', grant), '/en/contribute/');
 assert.equal(await link('study', null), '/en/contribute/');
-assert.equal(await link('wlf', {...grant, slug:'wlf'}), '/en/contribute/');
+const civic = '/en/contribute/?paper=open-science-civic-tech#paper';
+assert.equal(await link('open-science-civic-tech', null, civic), civic);
+assert.equal(await link('wlf-propaganda', {...grant, slug:'wlf-propaganda'}, civic), undefined);
 """)
 
     @unittest.skipUnless(NODE, "Node required for browser module")
