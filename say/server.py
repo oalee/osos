@@ -183,7 +183,8 @@ def prune(pending=None, today=None):
     try:
         for path, dated in ((outcomes_path(pending), lambda m: m.get("date")), (pending, lambda m: m.get("returned_on"))):
             try:
-                rows = [l for l in open(path, encoding="utf-8") if l.strip()]
+                with open(path, encoding="utf-8") as source:
+                    rows = [line for line in source if line.strip()]
             except OSError:
                 continue
             keep = []

@@ -207,9 +207,8 @@ fi
 # 8. site servers: make sure the live one runs (it is NOT restarted or changed here) and start the local staging preview
 if [ -n "$OSOS_STAGING" ]; then echo "Built into $FINAL (OSOS_STAGING set: no containers started)"; exit 0; fi
 sg docker -c "docker start osos-site" >/dev/null 2>&1 || "$ROOT/deploy/run-site.sh"
-# osos-site-preview: (re)created when missing or when it was made before the scratch message box existed (no SAY_PREVIEW=1 in its environment)
-if sg docker -c "docker inspect -f '{{.Config.Env}}' osos-site-preview" 2>/dev/null | grep -q "SAY_PREVIEW=1"; then sg docker -c "docker start osos-site-preview" >/dev/null 2>&1 || true
-else PREVIEW=1 "$ROOT/deploy/run-site.sh" >/dev/null; fi
-"$ROOT/deploy/run-preview-say.sh" >/dev/null || echo "preview message box not started (non-fatal)"   # scratch /say for the preview only
+# Never reuse a legacy preview connected to live editor state.
+if [ "${OSOS_ISOLATED_PREVIEW:-}" = 1 ]; then PREVIEW=1 "$ROOT/deploy/run-site.sh" >/dev/null; fi
 sg docker -c "docker start osos-mcp" >/dev/null 2>&1 || true   # MCP server (deploy/run-mcp.sh); reads the live folder
-echo "Staging built: preview at http://127.0.0.1:8094  (the live site is unchanged; only ./publish.sh goes live)"
+echo "Staging built. The live site is unchanged."
+if [ "${OSOS_ISOLATED_PREVIEW:-}" = 1 ]; then echo "Preview at http://127.0.0.1:8094"; fi
