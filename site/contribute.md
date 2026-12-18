@@ -8,11 +8,11 @@ options:
 
 # How to contribute
 
-You can help OSOS at any size, from asking a question to co-writing a paper. Every contribution is credited. This page explains the ways to help, how credit works, and when a contributor becomes a co-author.
+**How to take part today.** You can [read the papers](/papers) and [follow progress](/dashboard) without an account. Found a mistake? Save the page link and the passage. To report it in the shared editor, ask the author directly for an invitation to that paper if you are in contact. There is no public request or reporting form yet.
 
 ## Ways to contribute
 
-We are currently testing writing and review tools. When contribution opens, you will be able to review, suggest fixes, translate and propose projects without a GitHub account. The ways to help below describe the planned process; none of them is open yet.
+Writing and reporting errors are by invitation only. We are testing these tools. The list below describes plans for wider participation without a GitHub account.
 
 These are listed from smallest to largest. Each step is optional. Start wherever you like.
 

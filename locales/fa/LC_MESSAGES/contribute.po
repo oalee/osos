@@ -21,18 +21,11 @@ msgstr ""
 msgid "How to contribute"
 msgstr "چگونه مشارکت کنیم"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: Codex, not reviewed by a person
 #. type: Plain text
 #: contribute.md
-msgid ""
-"You can help OSOS at any size, from asking a question to co-writing a paper."
-" Every contribution is credited. This page explains the ways to help, how "
-"credit works, and when a contributor becomes a co-author."
-msgstr ""
-"می‌توانید در هر اندازه‌ای به اوسوس کمک کنید، از پرسیدن یک سؤال تا "
-"هم‌نویسندگی یک مقاله. هر مشارکتی به نام صاحبش ثبت می‌شود. این صفحه راه‌های "
-"کمک، شیوه‌ی اعتباردهی و زمانی را که مشارکت‌کننده هم‌نویسنده می‌شود توضیح "
-"می‌دهد."
+msgid "**How to take part today.** You can [read the papers](/papers) and [follow progress](/dashboard) without an account. Found a mistake? Save the page link and the passage. To report it in the shared editor, ask the author directly for an invitation to that paper if you are in contact. There is no public request or reporting form yet."
+msgstr "**امروز چگونه می‌توانید مشارکت کنید؟** بدون حساب کاربری [مقاله‌ها را بخوانید](/papers) و [پیشرفت کار را دنبال کنید](/dashboard). خطایی پیدا کردید؟ پیوند صفحه و عبارت مورد نظر را نگه دارید. اگر با نویسنده در تماسید، از او بخواهید شما را به ویرایشگر مشترک همان مقاله دعوت کند تا بتوانید خطا را گزارش دهید. هنوز فرم عمومی برای درخواست دعوت یا گزارش خطا نداریم."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
@@ -41,19 +34,11 @@ msgstr ""
 msgid "Ways to contribute"
 msgstr "راه‌های مشارکت"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: Codex, not reviewed by a person
 #. type: Plain text
 #: contribute.md
-msgid ""
-"We are currently testing writing and review tools. When contribution opens, "
-"you will be able to review, suggest fixes, translate and propose projects "
-"without a GitHub account. The ways to help below describe the planned "
-"process; none of them is open yet."
-msgstr ""
-"اکنون ابزارهای نوشتن و بازبینی را آزمایش می‌کنیم. وقتی مشارکت باز شود، "
-"می‌توانید بدون حساب گیت‌هاب بازبینی کنید، اصلاح پیشنهاد دهید، ترجمه کنید و "
-"پروژه پیشنهاد دهید. راه‌های کمک زیر روند برنامه‌ریزی‌شده را شرح می‌دهند؛ "
-"هیچ‌کدام هنوز باز نیست."
+msgid "Writing and reporting errors are by invitation only. We are testing these tools. The list below describes plans for wider participation without a GitHub account."
+msgstr "فعلاً فقط دعوت‌شده‌ها می‌توانند بنویسند یا خطا گزارش کنند. داریم این ابزارها را آزمایش می‌کنیم. فهرست زیر برنامهٔ ما برای مشارکت گسترده‌تر بدون نیاز به حساب گیت‌هاب است."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -441,11 +426,11 @@ msgstr ""
 "**بازبین‌ها و هم‌نویسندگان با ایمیل وارد خواهند شد (برنامه‌ریزی‌شده).** "
 "گزینه‌های دیگر در دست بررسی است."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+# AI draft: Codex, not reviewed by a person
 #. type: Bullet: '- '
 #: contribute.md
 msgid "**You never need a GitHub account.** You never need to see Git."
-msgstr "**هرگز به حساب گیت‌هاب نیاز ندارید.** هرگز لازم نیست Git ببینید."
+msgstr "**هرگز به حساب گیت‌هاب نیاز ندارید.** لازم نیست با گیت کار کنید."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
