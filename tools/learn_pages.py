@@ -5,7 +5,7 @@
     python3 tools/learn_pages.py DIST            write DIST/en/learn/, DIST/fa/learn/ and one ladder page per path, copy shell/learn.js and learn.css
                                                  to DIST/assets/, and add the path strip, the questions and the outside-video card to the step pages
 
-Every word the pages say is in site/learn/paths.yml (`words`, en and fa); the steps name pages and videos that exist. Titles come from the built
+Copy comes from site/learn/paths.yml and topics.yml (`words`, en and fa); the steps name pages and videos that exist. Titles come from the built
 pages, reading time from the source text. Nothing the reader does is sent anywhere: ticks and answers are in localStorage (shell/learn.js).
 """
 import html, json, math, os, re, shutil, sys
@@ -213,6 +213,12 @@ def check(d=None, checks=None, dist=None):
                 for k in ("url", "by", "minutes", "lang", "captions", "covers", "licence"):
                     if not o.get(k):
                         errs.append("path %s: outside video of %s lacks %s" % (p["id"], key_of(s), k))
+    guide_data = load(os.path.join(LDIR, "topics.yml"))
+    if set(guide_data["topics"]) != seen:
+        errs.append("topics.yml must cover exactly the courses in paths.yml")
+    for level, order in guide_data["orders"].items():
+        if sorted(order) != ["lesson", "paper", "plain", "video", "wiki"]:
+            errs.append("incomplete learning order for " + level)
     check_parts(errs)
     check_courses(d, checks, errs)
     errs.extend(history_timeline.check())   # H1: site/learn/history-of-science.yml
@@ -462,7 +468,7 @@ def video_row(lg, W, ctx):
         for s in p["steps"]:
             if s["kind"] == "watch" and s.get("video") and s["video"] not in seen:
                 seen.add(s["video"])
-                meta = " · ".join(([s["length"]] if s.get("length") else []) + [F(lg, W["video_in"], course=p["title"])])
+                meta = " · ".join(([W["english"]] if s["english"] else []) + ([s["length"]] if s.get("length") else []) + [F(lg, W["video_in"], course=p["title"])])
                 li.append('<li><a class="lcard lvid" href="%s?path=%s"><strong><span class="lplay" aria-hidden="true">&#9654;</span> %s</strong><span class="lmeta">%s</span></a></li>'
                           % (e(s["url"]), e(p["id"]), e(s["title"]), e(meta)))
     return seen, ('<section class="lvideos"><h2>%s (%s)</h2><p class="lmeta">%s</p><ul class="lcards">%s</ul></section>'
@@ -502,6 +508,143 @@ def problems_row(lg, W, ctx, topics, title_key="prob_h", small=False):
     return '<section class="lprobs"><h2>%s</h2><p class="lmeta">%s</p><ul class="lcards">%s</ul></section>' % (e(W[title_key]), e(W["prob_note"]), li)
 
 
+def wiki_topics(lg, ctx):
+    """Use the reader's existing editions. A course can supply richer links."""
+    topics = ctx["guide"]["topics"]
+    names = {p["id"]: p["title"] for p in ctx["paths"]}
+    mapped = {t["wiki"]: key for key, t in topics.items() if t.get("wiki")}
+    wiki = {}
+    for filename in sorted(os.listdir(os.path.join(ROOT, "site", "wiki"))):
+        sub, ext = os.path.splitext(filename)
+        if ext != ".md" or not sub.startswith("wiki-") or not SLUG.fullmatch(sub):
+            continue
+        title = page_title(ctx["dist"], lg, sub)
+        if not title:
+            continue
+        wiki[sub] = mapped.get(sub, sub)
+        with open(os.path.join(ctx["dist"], lg, sub, "index.html"), encoding="utf-8") as f:
+            html = f.read()
+        if sub in mapped:
+            if 'data-diff="standard"' in html:
+                topics[mapped[sub]]["wiki_suffix"] = "?reading=standard#reading"
+            continue
+        topic = {"wiki": sub}
+        plain = re.search(r'<h2 id="([^"]+)">به زبان ساده</h2>', html)
+        if plain or 'data-diff="plain"' in html:
+            topic.update(plain=sub, plain_suffix="#" + plain[1] if plain else "?reading=plain&length=short#reading")
+        if 'data-diff="standard"' in html:
+            topic["wiki_suffix"] = "?reading=standard#reading"
+        for course in ctx["paths"]:
+            if any(s["key"] == sub for s in course["steps"]):
+                topic["lesson"] = "learn/" + course["id"]
+                topic["lesson_title"] = course["title"]
+                break
+        names[sub] = title
+        topics[sub] = topic
+    ctx.update(wiki=wiki, names=names)
+
+
+def related(lg, ctx):
+    """Return paths on reading and video pages, including direct visits from Wiki."""
+    config = ctx["guide"]
+    w = config["words"][lg]
+    links = {"wiki": {"/%s/learn/" % lg: w["steps"]}}
+    for course in ctx["paths"]:
+        key = course["id"]
+        topic = config["topics"][key]
+        pages = {topic[k] for k in ("plain", "wiki", "lesson") if k in topic}
+        pages.update(s["url"].split("/", 2)[2].rstrip("/") for s in course["steps"] if s["kind"] == "read")
+        if topic.get("video"):
+            pages.add("video/" + topic["video"])
+        for sub in pages:
+            group = links.setdefault(sub, {})
+            group["/%s/learn/%s/" % (lg, key)] = course["title"]
+            if topic.get("paper"):
+                paper = w["paper"] + " · " + topic["paper_title"][lg]
+                group["/%s/%s/" % (lg, topic["paper"])] = paper + (" (" + w["text"] + ")" if lg == "fa" else "")
+    for sub in ctx["wiki"]:
+        links.setdefault(sub, {})
+    for sub, group in links.items():
+        path = os.path.join(ctx["dist"], lg, sub, "index.html")
+        if not os.path.isfile(path):
+            continue
+        with open(path, encoding="utf-8") as f:
+            before = f.read()
+        anchors = " · ".join('<a href="%s">%s</a>' % (e(url), e(title)) for url, title in group.items())
+        block = '<!--learn-links--><nav class="ol-today" aria-label="%s">%s</nav><!--/learn-links-->' % (e(w["steps"]), anchors)
+        if sub in ctx["wiki"]:
+            content = guide(lg, ctx, ctx["wiki"][sub])
+            if ctx["wiki"][sub] != sub:
+                key = ctx["wiki"][sub]
+                anchors = '<a href="/%s/learn/%s/">%s</a>' % (lg, key, e(ctx["names"][key]))
+            block = ('<!--learn-links--><link rel="stylesheet" href="/assets/osos-learn.css">'
+                     '<details class="lg-more"><summary>%s</summary>%s%s</details><!--/learn-links-->'
+                     % (e(w["steps"]), anchors, content))
+        clean = re.sub(r"<!--learn-links-->.*?<!--/learn-links-->", "", before, flags=re.S)
+        after = re.sub(r"<main\b[^>]*>", lambda m: m.group() + block, clean, count=1)
+        if before != after:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(after)
+
+
+def guide(lg, ctx, current=None):
+    config = ctx["guide"]
+    w = config["words"][lg]
+    topics = config["topics"]
+    ids = [current] if current else list(topics)
+    options, panels = [], []
+    for key in ids:
+        name = ctx["names"][key]
+        options.append('<option value="%s">%s</option>' % (key, e(name)))
+        topic = topics[key]
+        steps, missing = [], []
+        for kind in config["orders"]["new"]:
+            sub = topic.get(kind)
+            label = w["intro" if kind == "video" and topic.get("intro") else kind]
+            lang = lg
+            title = None
+            note = ""
+            if kind == "video" and sub:
+                row = ctx["films"].get((lg, sub)) or ctx["films"].get(("en", sub))
+                if row:
+                    title, lang, sub = row["title"], row["lang"], "video/" + sub
+            elif kind == "paper" and sub:
+                # The Papers hook runs after Learn.
+                title = topic["paper_title"][lg]
+                if lg == "fa":
+                    note = w["text"]
+            elif kind == "lesson" and topic.get("lesson_title"):
+                title = topic["lesson_title"]
+            elif sub:
+                title = page_title(ctx["dist"], lg, sub)
+                if not title:
+                    lang = "en"
+                    title = page_title(ctx["dist"], lang, sub)
+            if not title:
+                missing.append("<li>%s · %s</li>" % (e(label), e(w["later"])))
+                continue
+            url = "/%s/%s/" % (lang, sub) + topic.get(kind + "_suffix", "")
+            if lang != lg:
+                note = "English"
+            steps.append('<li data-kind="%s"><a href="%s">%s · <bdi lang="%s">%s</bdi></a>%s</li>' %
+                         (kind, e(url), e(label), lang, e(title), " (" + e(note) + ")" if note else ""))
+        extra = key.startswith("wiki-")
+        target = key if extra else "learn/" + key
+        heading = '' if current else '<h3><a href="/%s/%s/">%s</a></h3>' % (lg, target, e(name))
+        panels.append('<div data-topic="%s"%s>%s<ol aria-label="%s">%s</ol>%s</div>' %
+                      (key, " hidden" if extra and not current else "", heading, e(w["steps"]), "".join(steps),
+                       '<ul class="lg-missing">%s</ul>' % "".join(missing) if missing else ""))
+    def select(name, label, items):
+        return '<label>%s<select id="lg-%s">%s</select></label>' % (e(label), name, "".join(items))
+    choose = "" if current else select("topic", w["topic"], options)
+    levels = select("level", w["level"], ['<option value="%s">%s</option>' % (k, e(w[k])) for k in config["orders"]])
+    prompts = "".join('<p data-prompt="%s"%s>%s</p>' % (k, "" if k == "new" else " hidden", e(w["prompts"][k]))
+                      for k in config["orders"])
+    return ('<section class="lg-guide ol-today" data-orders="%s"><div class="lg-choices" hidden>%s%s</div>'
+            '<h2>%s</h2><div aria-live="polite">%s</div><p class="lmeta">%s %s</p></section>' %
+            (e(json.dumps(config["orders"])), choose, levels, e(w["steps"]), prompts + "".join(panels), e(w["local"]), e(w["draft"]))) + '<script src="/assets/osos-learn-guide.js" defer></script>'
+
+
 def home(lg, W, ctx):
     paths, fields, levels, st_all, calc = ctx["paths"], ctx["fields"], ctx["levels"], ctx["stats_all"], ctx["calc"]
     fa_keys = ctx["fa_keys"]
@@ -524,6 +667,7 @@ def home(lg, W, ctx):
     _, videos_h = video_row(lg, W, ctx)
     return """<h1>%s</h1>
 <p class="lead lidea">%s</p>
+%s
 <form class="lfind" role="search" onsubmit="return false"><label for="lq">%s</label><input id="lq" type="search" placeholder="%s" autocomplete="off"></form>
 <ul class="lhits" id="lhits" hidden aria-live="polite"></ul>
 <div id="lbody">
@@ -539,8 +683,8 @@ def home(lg, W, ctx):
 <p class="lmore"><a href="/%s/wiki/">%s &rarr;</a></p>
 </div>
 <p class="lhonest">%s</p>""" % (
-        e(W["title"]), e(first_sentence(ctx["edu"]["idea"][lg])), e(W["find_label"]), e(W["find_ph"]), e(W["start_here"]), "".join(course_card(lg, W, p, fa_keys) for p in start),
-        e(W["by_subject"]), sub, e(F(lg, W["not_yet"], n=len(off))), chips, e(W["by_level"]), "".join(lv), videos_h, problems_row(lg, W, ctx, topics_of([s for p in paths for s in p["steps"]])), e(W["about_edu"]), about, lg, e(W["all_topics"]), e(W["honest"]))
+        e(W["title"]), e(first_sentence(ctx["edu"]["idea"][lg])), guide(lg, ctx), e(ctx["guide"]["words"][lg]["search"]), e(W["find_ph"]), e(W["paths"]), "".join(course_card(lg, W, p, fa_keys) for p in start),
+        e(W["by_subject"]), sub, e(F(lg, W["not_yet"], n=len(off))), chips, e(W["by_level"]), "".join(lv), videos_h + '<p><a href="/%s/video/">%s</a></p>' % (lg, e(ctx["guide"]["words"][lg]["videos"])), problems_row(lg, W, ctx, topics_of([s for p in paths for s in p["steps"]])), e(W["about_edu"]), about, lg, e(W["all_topics"]), e(W["honest"]))
 
 
 def level_page(lg, W, ctx, x):
@@ -623,9 +767,10 @@ def ladder(lg, p, W, ctx):
     return """%s
 <h1>%s</h1>
 <p class="lead">%s</p>%s
+%s<h2>%s</h2>
 <ol class="ladder">%s</ol>%s
 <div class="lblock lcols">%s</div>
-<p class="lhonest">%s</p>""" % (crumb(lg, W, '<a href="/%s/learn/subject/%s/">%s</a>' % (lg, f["id"], e(f["title"][lg])), e(p["title"])), e(p["title"]), e(p["about"]), meta, "".join(li), problems_row(lg, W, ctx, topics_of(p["steps"])),
+<p class="lhonest">%s</p>""" % (crumb(lg, W, '<a href="/%s/learn/subject/%s/">%s</a>' % (lg, f["id"], e(f["title"][lg])), e(p["title"])), e(p["title"]), e(p["about"]), meta, guide(lg, ctx, p["id"]), e(ctx["guide"]["words"][lg]["all"]), "".join(li), problems_row(lg, W, ctx, topics_of(p["steps"])),
                                 block(lg, W, "", objs, st, None, with_idea=False, more_links=False), e(W["honest"]))
 
 
@@ -663,9 +808,13 @@ def build(dist):
     res = resolve(d, checks, dist)
     edu, levels, fdata = parts()
     fields, broad = fdata["fields"], fdata["broad"]
-    for f in ("learn.js", "learn.css"):
+    for f in ("learn.js", "learn.css", "learn-guide.js"):
         shutil.copy(os.path.join(ROOT, "shell", f), os.path.join(dist, "assets", "osos-" + f))
     fa_keys = {s["key"] for p in res["fa"] for s in p["steps"] if not s["english"]}
+    config = load(os.path.join(LDIR, "topics.yml"))
+    film_file = os.path.join(dist, "api", "videos.json")
+    rows = load(film_file).get("videos", []) if os.path.isfile(film_file) else []
+    films = {(r["lang"], r["id"]): r for r in rows if r["shown"] and r["state"] == "current"}
     total, pages = 0, 0
     for lg in ("en", "fa"):
         W = d["words"][lg]
@@ -687,6 +836,8 @@ def build(dist):
         extra = [F(lg, W["fields_with"], a=started_f, b=len(fields)), F(lg, W["levels_with"], a=started_l, b=len(levels))]
         ctx = {"paths": paths, "fields": fields, "levels": levels, "edu": edu, "checks": checks, "fa_keys": fa_keys, "stats_all": st_all, "calc": calc,
                "platform_extra": extra, "broad": broad, "dist": dist, "problems": load_problems()}
+        ctx.update(guide=dict(config, topics={k: dict(v) for k, v in config["topics"].items()}), films=films)
+        wiki_topics(lg, ctx)
         flat = [{"title": s["title"], "url": s["url"], "path": p["id"], "pathTitle": p["title"], "n": i, "english": s["english"]} for p in paths for i, s in enumerate(p["steps"], 1)]
         parts_idx = ([{"title": f["title"][lg], "info": f["idea"][lg], "url": "/%s/learn/subject/%s/" % (lg, f["id"]), "kind": "subject"} for f in fields]
                      + [{"title": p["title"], "info": p["about"], "url": "/%s/learn/%s/" % (lg, p["id"]), "kind": "course"} for p in paths]
@@ -708,6 +859,7 @@ def build(dist):
         for f in fields:
             put("subject/" + f["id"], "learn/subject/%s/" % f["id"], f["title"][lg] + " · " + W["title"], f["idea"][lg], subject_page(lg, W, ctx, f), "part")
             pages += 1
+        related(lg, ctx)
         total += inject(dist, lg, None, paths, W, None)
     print("learn_pages: %d courses, %d level and subject pages, step pages prepared %d" % (len(d["paths"]), pages, total))
     print("learn_pages: history timeline on %d page(s)" % history_timeline.inject(dist))
