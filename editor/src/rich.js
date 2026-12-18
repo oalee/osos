@@ -1,5 +1,6 @@
 // Rich text view: Tiptap (ProseMirror) with Markdown parse/serialise, CriticMarkup as marks, MyST blocks as atoms.
 import { Editor, Mark, Node, Extension, mergeAttributes } from '@tiptap/core';
+import { suggestionMode, liveMarkdown } from './suggest.js';
 import StarterKit from '@tiptap/starter-kit';
 import Link from '@tiptap/extension-link';
 import Image from '@tiptap/extension-image';
@@ -19,7 +20,7 @@ import { renderRaw, sanitize, setLabels } from './render.js';
 const decode = (s) => { try { return decodeURIComponent(s || ''); } catch { return s || ''; } };
 
 const SuggestAdd = Mark.create({
-  name: 'suggestAdd', inclusive: true, priority: 1100,
+  name: 'suggestAdd', inclusive: false, priority: 1100,
   parseHTML: () => [{ tag: 'ins[data-c]' }],
   renderHTML: ({ HTMLAttributes }) => ['ins', mergeAttributes(HTMLAttributes, { class: 'sg-add' }), 0],
   addStorage: () => ({ markdown: { serialize: { open: '{++', close: '++}', mixable: true, expelEnclosingWhitespace: false } } }),
@@ -71,92 +72,6 @@ const RawBlock = Node.create({
   addStorage: () => ({ markdown: { serialize: (state, node) => { state.write(`⟦b:${node.attrs.id}⟧`); state.closeBlock(node); } } }),
 });
 
-// ---- Suggesting mode: typing and deleting become {++ ++} / {-- --} -------------------------------------
-function markDeleted(tr, from, to, schema) {
-  const ins = schema.marks.suggestAdd, del = schema.marks.suggestDel;
-  const mark = [], remove = [];
-  tr.doc.nodesBetween(from, to, (node, pos) => {
-    if (!node.isInline) return;
-    const s = Math.max(pos, from), e = Math.min(pos + node.nodeSize, to);
-    if (node.marks.some((m) => m.type === ins)) remove.push([s, e]);
-    else if (!node.marks.some((m) => m.type === del)) mark.push([s, e]);
-  });
-  mark.forEach(([s, e]) => tr.addMark(s, e, del.create()));
-  remove.reverse().forEach(([s, e]) => tr.delete(s, e));
-  return tr;
-}
-function suggestInsert(view, text) {
-  const { schema } = view.state;
-  const { from, to } = view.state.selection;
-  const tr = view.state.tr;
-  let at = from;
-  if (from !== to) { markDeleted(tr, from, to, schema); at = to; }
-  tr.insert(at, schema.text(text, [schema.marks.suggestAdd.create()]));
-  tr.setSelection(TextSelection.create(tr.doc, at + text.length));
-  view.dispatch(tr.scrollIntoView());
-  return true;
-}
-function suggestDelete(view, back) {
-  const { state } = view; const { schema } = state; const sel = state.selection;
-  const tr = state.tr;
-  if (!sel.empty) {
-    markDeleted(tr, sel.from, sel.to, schema);
-    tr.setSelection(TextSelection.create(tr.doc, Math.min(sel.from, tr.doc.content.size)));
-    view.dispatch(tr); return true;
-  }
-  let pos = sel.from;
-  const ok = (p) => p >= 0 && p <= state.doc.content.size;
-  const isDel = (a, b) => state.doc.rangeHasMark(a, b, schema.marks.suggestDel);
-  for (let guard = 0; guard < 5000; guard++) {
-    const a = back ? pos - 1 : pos, b = back ? pos : pos + 1;
-    if (!ok(a) || !ok(b)) return false;
-    const $a = state.doc.resolve(a), $b = state.doc.resolve(b);
-    if (!$a.parent.isTextblock || $a.parent !== $b.parent) return false; // joining blocks is not tracked
-    if (isDel(a, b)) { pos = back ? a : b; continue; }
-    const before = tr.doc.content.size;
-    markDeleted(tr, a, b, schema);
-    const removed = before - tr.doc.content.size; // an own suggestion is really removed
-    const np = back ? a : (removed ? a : b);
-    tr.setSelection(TextSelection.create(tr.doc, Math.max(0, Math.min(np, tr.doc.content.size))));
-    view.dispatch(tr); return true;
-  }
-  return false;
-}
-function suggestPlugin(getMode, reviewer) {
-  return new Plugin({
-    props: {
-      // a reviewer can only suggest word changes: no paragraph splits, no formatting, no drops
-      handleDrop: () => reviewer(),
-      handleKeyDown(view, ev) {
-        if (reviewer() && (ev.key === 'Enter' || ((ev.ctrlKey || ev.metaKey) && ['b', 'i', 'u', 'k', 'e', 'j'].includes(ev.key.toLowerCase())))) return true;
-        if (!getMode() || ev.ctrlKey || ev.metaKey || ev.altKey || ev.isComposing) return false;
-        if (ev.key === 'Backspace') return suggestDelete(view, true);
-        if (ev.key === 'Delete') return suggestDelete(view, false);
-        return false;
-      },
-      handleDOMEvents: {
-        beforeinput(view, ev) {
-          if (reviewer() && (ev.inputType === 'insertParagraph' || ev.inputType === 'insertLineBreak' || ev.inputType.startsWith('format'))) { ev.preventDefault(); return true; }
-          if (!getMode() || ev.isComposing) return false;
-          let done = false;
-          if ((ev.inputType === 'insertText' || ev.inputType === 'insertReplacementText') && ev.data) done = suggestInsert(view, ev.data);
-          else if (ev.inputType === 'insertParagraph' || ev.inputType === 'insertLineBreak') return false;
-          else if (ev.inputType === 'deleteContentBackward') done = suggestDelete(view, true);
-          else if (ev.inputType === 'deleteContentForward') done = suggestDelete(view, false);
-          else if (ev.inputType === 'deleteByCut') done = suggestDelete(view, true);
-          if (done) ev.preventDefault();
-          return done;
-        },
-      },
-      handlePaste(view, ev) {
-        if (!getMode()) return false;
-        const text = ev.clipboardData && ev.clipboardData.getData('text/plain');
-        return text ? suggestInsert(view, text) : false;
-      },
-    },
-  });
-}
-
 // a MyST label line such as `(sec:snap)=` is a target for links, not text for a reader: keep it in the file, do not show it
 const LABEL_LINE = /^\([A-Za-z0-9_:.\-]+\)=$/;
 // Review outcomes are view decorations only. Never serialize them into the manuscript.
@@ -194,8 +109,9 @@ function labelPlugin() {
   } } });
 }
 
-export function createRich(el, { onChange, onSelect, reviewer = () => false }) {
+export function createRich(el, { onChange, onSelect, mine = () => false, warn = () => {}, reviewer = () => false }) {
   let suggesting = false;
+  const mode = suggestionMode(() => suggesting || reviewer(), collectItems, mine, warn);
   const editor = new Editor({
     element: el,
     extensions: [
@@ -204,12 +120,13 @@ export function createRich(el, { onChange, onSelect, reviewer = () => false }) {
       Image, Table.configure({ resizable: false }), TableRow, TableHeader, TableCell,
       SuggestAdd, SuggestDel, CommentMark, CommentPoint, RawInline, RawBlock,
       Markdown.configure({ html: true, tightLists: true, bulletListMarker: '-', linkify: false, breaks: false, transformPastedText: false }),
-      Extension.create({ name: 'suggestMode', priority: 1000, addProseMirrorPlugins: () => [suggestPlugin(() => suggesting, reviewer), labelPlugin(), outcomePlugin()] }),
+      Extension.create({ name: 'suggestMode', priority: 1000, addProseMirrorPlugins: () => [mode.plugin, labelPlugin(), outcomePlugin()] }),
     ],
     editorProps: { attributes: { class: 'rich-doc', spellcheck: 'true' } },
     onUpdate: () => onChange && onChange(),
     onSelectionUpdate: () => onSelect && onSelect(),
   });
+  mode.bind(editor.view);
   let model = null; // {front, raws, prefix, blocks, N}
   // tiptap-markdown's own state class trims emphasis marks at offsets of the OUTPUT before the inline text is appended: after a block prefix
   // (`> `, `- `) it eats the first character of a bold start, and of a comment mark's `{`. The base class of prosemirror-markdown already moves
@@ -237,7 +154,7 @@ export function createRich(el, { onChange, onSelect, reviewer = () => false }) {
     const { front, body } = splitFront(text);
     setLabels(text);
     const p = protect(body);
-    editor.commands.setContent(p.html, false);
+    editor.chain().setMeta('addToHistory', false).setContent(p.html, false).run();
     const sb = splitBlocks(p.pre, p.html);
     const N = blockStrings();
     model = { front, raws: p.raws, prefix: sb.prefix, blocks: sb.blocks, N, original: text, ok: sb.blocks.length === N.length };
@@ -257,12 +174,13 @@ export function createRich(el, { onChange, onSelect, reviewer = () => false }) {
     model.original = out;
     return out;
   }
+  const bind = liveMarkdown(editor, load, commit, () => onSelect?.());
   return {
-    editor, load, commit, get model() { return model; },
+    editor, load, commit, bind, get model() { return model; },
     get ok() { return model && model.ok; },
     setSuggesting(v) { suggesting = v; },
     isSuggesting: () => suggesting,
-    destroy: () => editor.destroy(),
+    destroy() { bind(null); editor.destroy(); },
   };
 }
 
@@ -378,7 +296,7 @@ export function resolveSuggestion(editor, item, action) {
   });
   tr.removeMark(item.from, item.to, keepMark);
   del.reverse().forEach(([s, e]) => tr.delete(s, e));
-  editor.view.dispatch(tr);
+  editor.view.dispatch(tr.setMeta('tracked', true));
 }
 
 export function setCommentText(editor, item, text) {

@@ -816,7 +816,7 @@ class Store:
         k = self.known.get(fid)
         return {"changed": True, "version": ver}
 
-    def collab_write(self, fid, text, base_version, base_text, uids):
+    def collab_write(self, fid, text, base_version, base_text, uids, owners=None):
         """The shared text goes to the file. If the file changed meanwhile (a reviewer's save, an agent, a pull) the two are merged."""
         label, root, p = self.resolve(fid)
         if len(text.encode()) > MAX_BYTES:
@@ -849,16 +849,16 @@ class Store:
                 e["last"] = time.time()
                 self.record_edit(fid, cur_t, text, e)
                 if data != cur:
-                    self.note_threads(fid, cur_t, text, u)
+                    self.note_threads(fid, cur_t, text, u, owners)
             self.known[fid] = {"version": ver, "by": ", ".join(names) or by, "at": review.now(), "external": False}
         return {"version": ver, "text": text, "merged": merged, "conflict": conflict, "by": by, "external": merged and not by}
 
-    def note_threads(self, fid, old, new, user):
+    def note_threads(self, fid, old, new, user, owners=None):
         """Suggestion marks with an id get a thread record (who, when); marks that vanished without a decision are withdrawn."""
         sg = suggestions_in(new)
         oldids = review.mark_ids(old)
         newids = review.mark_ids(new)
-        created = [i for i in sg if i not in oldids]
+        created = [i for i in sg if i not in oldids and (not owners or owners.get(i, user["id"]) == user["id"])]
         gone = [i for i in oldids if i not in newids and i[0] == "s"]
         if not created and not gone:
             return
@@ -2307,7 +2307,7 @@ def make_handler(store, port, public_host):
                 if path == "/api/collab/write":
                     self.internal()
                     d = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length", "0")), MAX_BYTES * 2)) or b"{}")
-                    return self.send(200, store.collab_write(d.get("id"), d.get("text", ""), d.get("base_version"), d.get("base_text"), d.get("uids") or []))
+                    return self.send(200, store.collab_write(d.get("id"), d.get("text", ""), d.get("base_version"), d.get("base_text"), d.get("uids") or [], d.get("owners")))
                 if path == "/try":
                     return self.try_guest()
                 usr = self.user()
