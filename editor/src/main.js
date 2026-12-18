@@ -1254,7 +1254,7 @@ function welcome(force) {
   if (paper) {
     go.textContent = 'Confirm pen name and start reading';
     box.replaceChildren(el('h3', {}, 'Your pen name is ', el('bdi', {}, S.me.name)),
-      el('p', {}, 'Only this pen name appears publicly in credits and History, and your real name never appears unless you choose it as your pen name.'),
+      el('p', {}, S.me.account ? 'Public credit uses your pen name and profile address. Your writing and timing may also identify you.' : 'Only this pen name appears publicly in credits and History, and your real name never appears unless you choose it as your pen name.'),
       S.me.account ? el('a', { href: '/account/' }, 'Edit your profile') : el('p', {}, 'For a different name, contact the author before writing.'),
       askText() ? el('p', { dir: 'auto' }, askText()) : null,
       el('div', { class: 'row end' }, go), writingGuide());
@@ -1265,7 +1265,7 @@ function welcome(force) {
     askText() ? el('div', { class: 'wq', dir: 'auto' }, el('div', { class: 'hint' }, 'The author asks you'), el('b', {}, askText())) : null,
     ent ? el('p', {}, 'Start with ', el('b', {}, ent.title || 'the paper'), '.') : null,
     el('p', {}, PHONE() ? 'Select a sentence, then tap Comment at the bottom. To propose new wording, type over the words: it is recorded as a suggestion.' : 'Select a sentence, then press Comment. To propose new wording, just type over the words: it is recorded as a suggestion, and the author accepts or declines it.'),
-    el('p', { class: 'hint' }, `Please do not write your own name, a city or a university. What you write is seen by the author and the invited reviewers, and is not public. Others in the document can see which section you are reading. Press your name at the top to read this again.`),
+    el('p', { class: 'hint' }, 'Leave out your real name, city and university. Other participants can see which section you are reading. Accepted work may become public.'),
     el('div', { class: 'row end' }, go)].filter(Boolean));
   box.hidden = false;
 }

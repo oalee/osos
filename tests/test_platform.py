@@ -116,6 +116,7 @@ class Platform(unittest.TestCase):
         self.assertIsNone(auth.redeem(self.code)[1])
         _, _, result = self.client.send("/api/me")
         me = json.loads(result)
+        self.assertTrue(me.pop("can_edit"))
         self.assertFalse(me.pop("can_decide"))
         self.assertIsNone(me.pop("waiting"))
         self.assertTrue(me.pop("logout_csrf"))
@@ -142,6 +143,7 @@ class Platform(unittest.TestCase):
     def test_csrf_and_language(self):
         _, headers, page = self.client.send("/account/signup/?lang=fa")
         self.assertIn('lang="fa" dir="rtl"', page)
+        self.assertEqual(headers["Referrer-Policy"], "same-origin")
         self.assertIn("frame-ancestors 'none'", headers["Content-Security-Policy"])
         csrf = re.search('name="csrf" value="([^"]+)"', page)[1]
         data = dict(PERSON, csrf=csrf)
@@ -339,11 +341,71 @@ class Platform(unittest.TestCase):
             keys = {row[0] for row in db.execute("SELECT key FROM attempts")}
             self.assertNotIn(identity.digest("ip:client-a"), keys)
 
+    def test_no_privilege_from_signup_or_profile(self):
+        with patch.object(identity, "SIGNUP", "open"):
+            self.assertEqual(self.client.post("signup", **PERSON, role="author", test="1", ai="1")[0], 200)
+        person = auth.user_for_cookie(self.client.session)
+        self.assertEqual(person["roles"], {})
+        self.assertFalse(person["test"])
+        self.assertFalse(self.store.can_open(person, "Paper"))
+        self.assertFalse(json.loads(self.client.send("/api/me")[2])["can_edit"])
+        self.assertEqual(self.client.post("profile", name=PERSON["name"], projects="osos", email="fake@invalid")[0], 303)
+        with accounts.connect() as db:
+            self.assertEqual(identity.public_projects(db, person["id"]), [])
+            self.assertIsNone(db.execute("SELECT email FROM accounts").fetchone()[0])
+        b = Browser(self.handler)
+        status, headers, _ = b.post("login", **PERSON, next="//other.invalid/")
+        self.assertEqual((status, headers["Location"]), (303, "/account/"))
+        data = json.loads(b.send("/api/me")[2])
+        self.assertEqual(b.send("/account/logout/", {"csrf": data["logout_csrf"], "next": "/fa/people/"})[1]["Location"],
+                         "/fa/people/")
+        self.assertFalse(b.session)
+
+    def test_public_project_and_failure_rollback(self):
+        _, code = auth.create("Private", "reviewer", ["Open science paper", "WLF"])
+        self.assertEqual(self.client.send("/i/"+code)[1]["Referrer-Policy"], "no-referrer")
+        page = self.client.send("/account/signup/")[2]
+        self.assertIn("Open science and civic technology", page)
+        self.assertNotIn("WLF", page)
+        self.assertNotIn(code, page)
+        self.assertEqual(self.client.post("signup", **dict(PERSON, password="tiny"))[0], 400)
+        self.assertEqual(self.client.post("signup", **PERSON)[0], 200)
+        uid = auth.user_for_cookie(self.client.session)["id"]
+        with accounts.connect() as db:
+            self.assertEqual(identity.public_projects(db, uid), ["open-science-civic-tech"])
+        before = self.db.read_bytes()
+        self.assertIn("Dry run", self.cli("migrate"))
+        self.assertEqual(before, self.db.read_bytes())
+        self.assertTrue(auth.user_for_cookie(self.client.session))
+
     def test_keep_pen(self):
         self.signup()
         self.assertEqual(self.client.post("delete", current=PASSWORD, credit="keep")[0], 303)
         with accounts.connect() as db:
             self.assertEqual(db.execute("SELECT display_name FROM accounts").fetchone()[0], PERSON["name"])
+
+    def test_export_retry(self):
+        self.signup()
+        self.assertEqual(self.client.post("profile", name=PERSON["name"], unlisted="yes",
+                                          about="First line\r\nNext line")[0], 303)
+        repo = self.tmp / "profiles"
+        repo.mkdir()
+        subprocess.check_call(["git", "init", "-q", repo])
+        other = repo / "unrelated"
+        other.write_text("pending edit")
+        command = [sys.executable, "-B", ROOT/"tools/accounts.py", "export", "--db", self.db, "--repo", repo]
+        self.assertNotEqual(subprocess.run(command, cwd=self.tmp, capture_output=True).returncode, 0)
+        self.assertEqual(other.read_text(), "pending edit")
+        self.assertFalse(json.loads(self.client.send("/api/me")[2])["profile_ready"])
+        other.rename(self.tmp / "saved")
+        (repo / "site/people").mkdir(parents=True)
+        self.cli("export", "--repo", repo)
+        self.assertTrue(json.loads(self.client.send("/api/me")[2])["profile_ready"])
+        profile = (repo / "site/people/paper-reader.yml").read_text()
+        self.assertIn("listed: false", profile)
+        self.assertIn("First line Next line", profile)
+        self.cli("export", "--repo", repo)
+        self.assertEqual(subprocess.check_output(["git", "-C", repo, "rev-list", "--count", "HEAD"]), b"1\n")
 
 
 if __name__ == "__main__":

@@ -52,20 +52,22 @@ def me(request, store):
         try:
             import inbox
             if inbox.available(store, user):
-                result = inbox.project(store, user)
+                result = inbox.project(store, user, count_only=True)
                 if not result["errors"]:
                     waiting = len(result["waiting"])
         except (ImportError, OSError, ValueError, sqlite3.Error):
             pass
+    available = [label for label in store.roots if store.can_open(user, label)]
     can_decide = (os.environ.get("OSOS_MADE_BY") == "person" and any(
-        store.can_open(user, label) and store.scoped_user(user.copy(), label)["role"] == "author"
-        for label in store.roots))
-    nonce = cookie(request, CSRF) or ids.secret()
+        store.scoped_user(user.copy(), label)["role"] == "author" for label in available))
+    nonce = cookie(request, CSRF)
+    if not re.fullmatch(r"[a-zA-Z0-9_-]{43}", nonce):
+        nonce = ids.secret()
     headers = [set_cookie(CSRF, nonce, 3600)]
     with accounts.connect() as db:
         ready = not db.execute("SELECT dirty FROM accounts WHERE id=?", (user["id"],)).fetchone()[0]
     return request.send(200, dict(signed_in=True, handle=user["account"], display_name=user["name"],
-                                  test_account=user["test"], waiting=waiting, can_decide=can_decide,
+                                  test_account=user["test"], waiting=waiting, can_decide=can_decide, can_edit=bool(available),
                                   profile_ready=ready, logout_csrf=csrf(nonce, session, "logout")), headers=headers)
 
 
@@ -111,7 +113,9 @@ def page(request, route):
     codes = []
     if request.command == "POST":
         size = request.headers.get("Content-Length", "")
-        if (not action or not size.isdecimal() or len(size) > 5 or not 0 < int(size) <= 16384
+        if (request.headers.get("Transfer-Encoding") or len(request.headers.get_all("Content-Length", [])) != 1
+                or len(request.headers.get_all("Origin", [])) != 1
+                or not action or not size.isdecimal() or len(size) > 5 or not 0 < int(size) <= 16384
                 or request.headers.get_content_type() != "application/x-www-form-urlencoded"
                 or request.headers.get("Origin") != "https://" + request.headers["Host"]
                 or not nonce):
@@ -144,8 +148,14 @@ def page(request, route):
                 if action == "profile":
                     error = t("Check the pen name and remove links, addresses or private details.",
                               "نام قلمی را بررسی و پیوندها، نشانی‌ها و اطلاعات خصوصی را حذف کنید.")
-                if action == "signup" and len(form.get("password", "")) < ids.MIN_PASSWORD:
-                    error = t("The password is too short.", "رمز کوتاه است.")
+                if not 2 <= len(form.get("name", "").strip()) <= 40:
+                    error = t("Use 2–40 characters for your pen name.", "نام قلمی باید ۲ تا ۴۰ نویسه باشد.")
+                elif action == "signup":
+                    if not ids.valid_handle(ids.account_names.login_key(form.get("handle", ""))):
+                        error = t("Check the profile address. Start with a letter and end with a letter or number.",
+                                  "نشانی نمایه را بررسی کنید. با حرف شروع کنید و با حرف یا عدد تمام کنید.")
+                    elif len(form.get("password", "")) < ids.MIN_PASSWORD:
+                        error = t("The password is too short.", "رمز کوتاه است.")
         else:
             session, codes = result
             ttl = (ids.REMEMBER_TTL if persistent else None) if session else 0
@@ -252,8 +262,8 @@ def page(request, route):
     else:
         title = settings
         with accounts.connect() as db:
-            name, about, about_fa, email, dirty = db.execute(
-                "SELECT display_name,about,about_fa,email,dirty FROM accounts WHERE id=?", (user["id"],)).fetchone()
+            name, about, about_fa, email, dirty, listed = db.execute(
+                "SELECT display_name,about,about_fa,email,dirty,listed FROM accounts WHERE id=?", (user["id"],)).fetchone()
             sessions = db.execute("SELECT count(*) FROM sessions WHERE uid=? AND expires>unixepoch()", (user["id"],)).fetchone()[0]
         body = '<p><bdi>' + esc(user["account"]) + '</bdi></p>'
         if user["test"]:
@@ -270,7 +280,9 @@ def page(request, route):
         for key, label, value, direction in (("about", t("About (English)", "درباره (انگلیسی)"), about, "ltr"),
                                              ("about_fa", t("About (Persian)", "درباره (فارسی)"), about_fa, "rtl")):
             fields += f'<label>{label}<textarea name="{key}" dir="{direction}" maxlength="600">{esc(value)}</textarea></label>'
-        fields += '</fieldset>'
+        fields += '<label><input type="checkbox" name="unlisted" value="yes"' + ('' if listed else ' checked') + '>' + t(
+            "Hide me from the people list. My profile and credits stay public.",
+            "مرا در فهرست افراد نشان نده. نمایه و نامم در مشارکت‌ها عمومی می‌ماند.") + '</label></fieldset>'
         private = '<fieldset class="private"><legend>' + t("Private", "خصوصی") + '</legend><p>' + t(
             "Signed-in sessions (including this one)", "نشست‌های فعال (شامل این نشست)") + f' · {sessions}</p>'
         if ids.EMAIL:

@@ -34,7 +34,8 @@ SCHEMA = """
 CREATE TABLE accounts(id TEXT PRIMARY KEY REFERENCES grants(uid), handle TEXT UNIQUE,
  display_name TEXT, created REAL NOT NULL, test INTEGER DEFAULT 0, ai INTEGER DEFAULT 0,
  disabled INTEGER DEFAULT 0, email TEXT, about TEXT DEFAULT '', about_fa TEXT DEFAULT '',
- pending INTEGER DEFAULT 0, login_name TEXT UNIQUE, dirty INTEGER DEFAULT 0, deleted INTEGER DEFAULT 0);
+ pending INTEGER DEFAULT 0, login_name TEXT UNIQUE, dirty INTEGER DEFAULT 0, deleted INTEGER DEFAULT 0,
+ listed INTEGER DEFAULT 1);
 CREATE TABLE credentials(uid TEXT PRIMARY KEY REFERENCES accounts, password TEXT NOT NULL);
 CREATE TABLE recovery(digest TEXT PRIMARY KEY, uid TEXT REFERENCES accounts);
 CREATE TABLE roles(uid TEXT REFERENCES accounts, project TEXT, role TEXT CHECK(role IN
@@ -83,21 +84,27 @@ def upgrade(db):
     for sql in SCHEMA.split(";"):
         db.execute(sql)
     db.execute("DELETE FROM sessions")
-    for profile, in db.execute("SELECT profile FROM grants"):
+    for uid, profile in db.execute("SELECT uid,profile FROM grants"):
         u = json.loads(profile)
+        if uid != u["id"]:
+            raise ValueError("Invalid grant identity")
         if not u.get("sandbox"):
             enroll(db, u)
 
 
 def enroll(db, u):
     uid = u["id"]
+    flags = u.get("flags") or {}
     fixture = (u.get("role") == "reviewer" and u.get("roots") == ["Open science paper"]
                and u.get("name") in {"Linden Dunmore", "Mira Halloway"})
+    disabled = bool(u["revoked"] or flags.get("disabled"))
+    test = bool(fixture or flags.get("test") or u.get("test") or u.get("test_account"))
+    ai = bool(flags.get("ai") or u.get("ai"))
     db.execute("INSERT INTO accounts(id,created,disabled,test,ai) VALUES(?,?,?,?,?)",
-               (uid, time.time(), bool(u["revoked"]), bool(fixture or u.get("test") or u.get("test_account")), bool(u.get("ai"))))
+               (uid, time.time(), disabled, test, ai))
     db.executemany("INSERT INTO roles VALUES(?,?,?)",
                    [(uid, p, u["role"]) for p in set(u["roots"])])
-    if not u.get("spent") and not u.get("revoked"):
+    if not u.get("spent") and not disabled and not ai:
         db.execute("INSERT INTO invites VALUES(?,?,?)", (u["token_hash"], uid, u.get("expires")))
 
 
@@ -141,9 +148,18 @@ def scope(user, project):
 
 
 def public(value, size):
-    if len(value) > size or re.search(r'[<>@/\\\x00-\x1f\x7f-\x9f\u2028-\u202e\u2066-\u2069]|\b[A-Z]+-\d+\b|\bu[0-9a-f]{6,}\b', value):
+    if len(value) > size or re.search(r'[<>@/\\\x00-\x1f\x7f-\x9f\u2028-\u202e\u2066-\u2069]|\b[A-Z]+-\d+\b|\bu[0-9a-f]{6,}\b|\b[0-9a-f]{7,40}\b', value, re.I):
         raise Refused
     return value.strip()
+
+
+def biography(value):
+    return public(" ".join(value.splitlines()), 600)
+
+
+def valid_handle(handle):
+    return (HANDLE.fullmatch(handle) and not handle.endswith("-")
+            and not re.fullmatch(r"u[0-9a-f]{6,}|[a-z]+-[0-9]+|[0-9a-f]{7,}", handle))
 
 
 def public_projects(db, uid):
@@ -178,9 +194,8 @@ def reset(db, uid, password):
 
 
 def provision(db, uid, handle, display_name, password, test=False):
-    name = public(display_name, 60)
-    if (not name or not HANDLE.fullmatch(handle) or handle.endswith("-")
-            or re.fullmatch(r"u[0-9a-f]{6,}|[a-z]-[0-9]+", handle)):
+    name = public(display_name, 40)
+    if not name or not valid_handle(handle):
         raise Refused
     if not account_names.reserve(db, uid, name) or not account_names.reserve(db, uid, handle):
         raise Refused
@@ -293,9 +308,9 @@ def change(db, action, f, cookie, handle):
             if email and (len(email) > 254 or not re.fullmatch(r"[^\s@]+@[^\s@]+", email)):
                 raise Refused
             db.execute("""UPDATE accounts SET display_name=?,login_name=?,about=?,about_fa=?,
-                       email=coalesce(?,email),dirty=1 WHERE id=?""",
-                       (name, account_names.login_key(name), public(f.get("about",""),600),
-                        public(f.get("about_fa",""),600), email, uid))
+                       email=coalesce(?,email),listed=?,dirty=1 WHERE id=?""",
+                       (name, account_names.login_key(name), biography(f.get("about","")),
+                        biography(f.get("about_fa","")), email, int(f.get("unlisted") != "yes"), uid))
             profile = json.loads(db.execute("SELECT profile FROM grants WHERE uid=?", (uid,)).fetchone()[0])
             profile["name"] = name
             db.execute("UPDATE grants SET profile=? WHERE uid=?", (json.dumps(profile), uid))

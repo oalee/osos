@@ -184,7 +184,7 @@ COMMITTER = {"GIT_COMMITTER_NAME": "OSOS editor", "GIT_COMMITTER_EMAIL": "editor
 TYPES = ("comment", "question", "error", "claim", "idea")   # G3: what a comment thread is; old threads have no type and read as comment
 CHANGES = ("edit", "suggest", "accept", "decline", "comment", "raise", "restore", "version", "publish", "discuss", "marks", "withdraw", "copy", "request")
 HANDLE = re.compile(r"(?<![\w.])@[\w.]{2,}|(?:twitter|x)\.com/|t\.co/|https?://\S*(?:twitter|x)\.com", re.I)   # a handle or a link to a social account
-TRAILER_RE = re.compile(r"^(File|Doc|Change|Thread|Suggested-by|Change-request|Contributor|AI-help|Made-by|Record|Outside-file|Published): .*$", re.M)
+TRAILER_RE = re.compile(r"^(File|Doc|Change|Thread|Suggested-by|Change-request|Account-credit|Test-account|AI-help|Made-by|Record|Outside-file|Published): .*$", re.M)
 
 
 def trailers(doc, change, thread=None, made_by="person"):
@@ -310,7 +310,7 @@ class Store:
             return text
         for u in auth.load()["users"].values():
             p = auth.pseudonym_peek(u, label)
-            old = pseudonym.peek(label, u["id"])
+            old = None if u.get("account") else pseudonym.peek(label, u["id"])
             if old and p and old != p:   # the author's earlier random name of this project: now the one pen name
                 text = re.sub(r"(?<![\w])" + re.escape(old) + r"(?![\w])", p, text)
             if p and u.get("name") and u["name"] not in (p, "Guest"):
@@ -336,7 +336,7 @@ class Store:
         if not name or not self.is_blind(label):
             return name
         for k, u in auth.load()["users"].items():
-            if auth.is_real_author(u):
+            if auth.is_real_author(u) and not u.get("account"):
                 p, old = auth.pseudonym_peek(u, label), pseudonym.peek(label, k)
                 if old and p and name == old:
                     return p
@@ -902,6 +902,8 @@ class Store:
                 if i not in th:
                     th[i] = {"id": i, "kind": "suggestion", "status": "open", "uid": user["id"], "author": self.nm(user, fid), "created": review.now(),
                              "quote": sg[i]["old"] or sg[i]["new"], "old": sg[i]["old"], "new": sg[i]["new"], "before": sg[i]["before"], "after": sg[i]["after"], "messages": []}
+                    if user.get("account"):
+                        th[i]["account_credit"] = True
                     e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": self.nm(user, fid), "comments": 0, "replies": 0, "suggestions": 0})
                     e["suggestions"] += 1
             for i in gone:
@@ -994,15 +996,22 @@ class Store:
         extra += self.credit_lines({"names": main.get("suggested_by") or [], "ids": main.get("change_request") or []})   # W4: the person whose paragraph this is
         # Credit through the public handle so future releases can honour pen
         # changes and deletion choices. Never project a private reviewer ID.
-        if (accounts.enabled() and label not in self.private and label not in self.blind
+        platform = accounts.enabled()
+        if (platform and label not in self.private and label not in self.blind
                 and label not in self.copies and not proposals.forbidden(label, p)
                 and change in ("accept", "comment")):
             contributors = main.get("accepted_uids", []) if change == "accept" else [main_k[1]]
             with accounts.connect() as db:
                 for uid in sorted(set(filter(None, contributors))):
-                    row = db.execute("SELECT handle FROM accounts WHERE id=? AND handle IS NOT NULL", (uid,)).fetchone()
+                    row = db.execute("SELECT handle,test FROM accounts WHERE id=? AND handle IS NOT NULL", (uid,)).fetchone()
                     if row:
-                        extra.append("Contributor: " + row[0])
+                        extra.append("Account-credit: " + row[0])
+                        if row[1]:
+                            extra.append("Test-account: TEST")
+        if platform:
+            with accounts.connect() as db:
+                if db.execute("SELECT 1 FROM accounts WHERE id=? AND test", (main_k[1],)).fetchone():
+                    msg = "TEST · " + msg
         if main.get("ai"): extra.append("AI-help: yes" + (f" ({main['ai']})" if isinstance(main["ai"], str) else ""))   # text an AI wrote, kept apart from who decided
         extra += [f"Co-authored-by: {n} <{slugify(n)}@editor.osos.local>" for n in sorted(set(others))]
         msg += "\n\n" + "\n".join(extra)
@@ -1361,6 +1370,7 @@ class Store:
                 t["submissions"] = [{k: v for k, v in s.items() if k != "head"} for s in t.get("submissions") or []]
             t["type"] = t.get("type") or ("suggestion" if t["kind"] == "suggestion" else "comment")
             t.pop("mark", None)   # the exact submitted mark stays on the server
+            t.pop("account_credit", None)
             t["anchored"] = t["id"] in present
             t["state"] = self.thread_state(t)
             out.append(t)
@@ -1378,8 +1388,7 @@ class Store:
         me = {"uid": user["id"], "who": self.nm(user, fid), "t": review.now()}
         counters = {"comments": 0, "replies": 0, "suggestions": 0}
         change_of = ["comment"]   # for the commit trailer; "decide" becomes accept or decline below
-        cr = {"names": [], "ids": []}   # W4: who proposed what was just accepted, and in which change request
-        cr = {"names": [], "ids": []}   # W4: who proposed what was just accepted, and in which change request
+        cr = {"names": [], "ids": [], "accepted": []}
 
         def fn(th):
             if act == "new":
@@ -1476,6 +1485,8 @@ class Store:
                     raise Api(409, "This was already decided.")
                 t["status"] = st; t["closed_by"] = self.nm(user, fid); t["closed"] = me["t"]
                 change_of[0] = "accept" if st == "accepted" else "decline"
+                if st == "accepted" and t.get("account_credit"):
+                    cr["accepted"].append(t["uid"])
                 if st == "rejected" and text:
                     t["reason"] = text[:300]
                 if t.get("change"):
@@ -1509,6 +1520,7 @@ class Store:
             for k, n in counters.items(): e[k] += n
             e["last"] = time.time()
             if change_of[0] != "comment" or tid: e["change"], e["thread"] = change_of[0], tid or None
+            if cr["accepted"]: e["accepted_uids"] = cr["accepted"]
             if cr["ids"]: e["suggested_by"], e["change_request"] = cr["names"], cr["ids"]
         commit = self.flush(fid, user["id"])
         return {"threads": self.thread_list(fid, self.document(fid, p)), "commit": commit}
@@ -1529,7 +1541,7 @@ class Store:
 
     def decide_many(self, fid, user, items):
         require_decider(user)
-        cr = {"names": [], "ids": []}
+        cr = {"names": [], "ids": [], "accepted": []}
         label, root, p = self.resolve(fid, user)
 
         def fn(th):
@@ -1539,6 +1551,8 @@ class Store:
                     raise Api(409, "A proposed change is decided in the Changes list, so that exactly the submitted wording is used.")
                 if t and t["kind"] == "suggestion" and st in ("accepted", "rejected") and t["status"] == "open":
                     t["status"] = st; t["closed_by"] = self.nm(user, fid); t["closed"] = review.now()
+                    if st == "accepted" and t.get("account_credit"):
+                        cr["accepted"].append(t["uid"])
                     if st == "rejected" and why:
                         t["reason"] = str(why).strip()[:300]
             for c in {th[i[0]].get("change") for i in items if i[0] in th}:
@@ -1550,6 +1564,7 @@ class Store:
         with self.lock:
             e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": self.nm(user, fid), "comments": 0, "replies": 0, "suggestions": 0})
             e["decided"] = e.get("decided", 0) + len(items); e["last"] = time.time(); e["change"] = chg; e["thread"] = ",".join(i[0] for i in items) or None
+            if cr["accepted"]: e.setdefault("accepted_uids", []).extend(cr["accepted"])
             if cr["ids"]: e["suggested_by"], e["change_request"] = cr["names"], cr["ids"]
         return {"threads": self.thread_list(fid, self.document(fid, p))}
 
@@ -1777,6 +1792,8 @@ class Store:
                                             "old": it["old"], "new": "", "before": "", "after": "", "messages": []}
                     if not t:
                         continue
+                    if user.get("account"):
+                        t["account_credit"] = True
                     t.update({"change": cid, "para": it["n"], "key": it["key"], "old_plain": it["old"], "new_plain": it["new"], "proposer": name, "conflict": bool(it["conflict"]),
                               "solo": bool(it["solo"]), "unplaced": bool(it["unplaced"]), "beside": bool(it.get("beside")), "mark": it["mark"], "ai": form["ai"], "ai_model": form["ai_model"],
                               "links_before": it["links_before"], "links_after": it["links_after"], "sent_n": ((prev or {}).get("sent") or 0) + 1})
@@ -1874,7 +1891,9 @@ class Store:
                     self.save(fid, new, hashlib.sha1(cur.encode()).hexdigest(), None, user, force=True)
                 with self.lock:
                     e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": name, "comments": 0, "replies": 0, "suggestions": 0})
-                    e["accepted_uids"] = [s.get("uid") for s in acc]
+                    # Pre-migration work keeps its original credit. Never join
+                    # old blind names to a newly claimed public handle by UID.
+                    e["accepted_uids"] = [s["uid"] for s in acc if s.get("account_credit")]
                     e.update({"decided": len(tids), "last": time.time(), "change": chg, "thread": ",".join(tids), "suggested_by": cr["names"], "change_request": cr["ids"], "ai": ai})
                 commit = self.flush(fid, user["id"])
                 changed = marks.clean(new) != marks.clean(cur) if label in self.review_papers else new != cur
@@ -2072,7 +2091,8 @@ def make_handler(store, port, public_host):
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("X-Robots-Tag", "noindex, nofollow")
-            self.send_header("Referrer-Policy", "no-referrer")
+            # no-referrer would also suppress the Origin of a form POST.
+            self.send_header("Referrer-Policy", "same-origin" if self.path.startswith("/account/") else "no-referrer")
             for k, v in headers:
                 self.send_header(k, v)
             self.end_headers()

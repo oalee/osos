@@ -1,6 +1,7 @@
 """Offline platform account administration. Use a stopped, private snapshot."""
 import argparse
-import json
+from contextlib import closing
+import tempfile
 import os
 from pathlib import Path
 import sqlite3
@@ -24,9 +25,9 @@ def export(db, repo):
                                         "-c", "commit.gpgsign=false", *args], text=True, env=env)
     if Path(git("rev-parse", "--show-toplevel").strip()) != repo or git("status", "--porcelain"):
         raise ValueError("Use a clean dedicated checkout")
-    for uid, handle, name, about, fa, test, deleted in db.execute(
-            "SELECT id,handle,display_name,about,about_fa,test,deleted FROM accounts WHERE dirty AND NOT pending"):
-        if not ids.HANDLE.fullmatch(handle) or not ids.public(name, 60):
+    for uid, handle, name, about, fa, test, deleted, listed in db.execute(
+            "SELECT id,handle,display_name,about,about_fa,test,deleted,listed FROM accounts WHERE dirty AND NOT pending"):
+        if not ids.valid_handle(handle) or not ids.public(name, 60):
             raise ValueError("Invalid public account")
         path = repo/"site/people"/(handle+".yml")
         if path.is_symlink() or (path.exists() and path.stat().st_nlink != 1) or path.resolve().parent != repo.resolve()/"site/people":
@@ -34,7 +35,8 @@ def export(db, repo):
         if path.exists() and not yaml.safe_load(path.read_text()).get("platform_account"):
             raise ValueError("Reserved profile")
         data = dict(id=handle, platform_account=True, display_name=name, pseudonym=True, former=bool(deleted),
-                    about=about, about_fa=fa, projects=ids.public_projects(db, uid), test=bool(test),
+                    about=ids.biography(about), about_fa=ids.biography(fa), listed=bool(listed),
+                    projects=ids.public_projects(db, uid), test=bool(test),
                     role="Test account" if test else "Contributor",
                     show=dict(commits=True, pages=False, records=False, hours=False, finances=False))
         if deleted and name == ids.FORMER:
@@ -47,6 +49,27 @@ def export(db, repo):
             git("-c","user.name=OSOS Platform","-c","user.email=platform@invalid",
                 "commit","-q","-m",f"Profile credited to {name}\n\nAI draft, not reviewed by a person.", "--", str(path))
         db.execute("UPDATE accounts SET dirty=0 WHERE handle=?", (handle,))
+
+
+def preview(source, target):
+    """Run the actual mapper against an isolated copy, including schema validation."""
+    with tempfile.TemporaryDirectory() as work:
+        clone = Path(work) / "preview.db"
+        if source:
+            accounts.migrate(source, clone, platform_accounts=True)
+        else:
+            with closing(sqlite3.connect(clone)) as db:
+                if target.exists():
+                    with closing(sqlite3.connect(target.resolve().as_uri()+"?mode=ro", uri=True)) as old:
+                        old.backup(db)
+                else:
+                    accounts.initialize(db)
+            with accounts.connect(clone, True) as db:
+                ids.upgrade(db)
+        with accounts.connect(clone) as db:
+            total = db.execute("SELECT count(*) FROM accounts").fetchone()[0]
+            usable = db.execute("SELECT count(*) FROM invites WHERE expires IS NULL OR expires>?", (time.time(),)).fetchone()[0]
+    print(f"Dry run, {total} accounts, {usable} setup codes. Initial upgrade expires sessions. Spent links require renewal.")
 
 
 def main():
@@ -65,15 +88,7 @@ def main():
         parser.error("--db or OSOS_EDITOR_DB required")
     if a.command == "migrate":
         if not a.apply:
-            if a.source:
-                count = len(json.loads(a.source.read_text())["users"])
-            elif a.db.exists():
-                with sqlite3.connect(a.db.resolve().as_uri()+"?mode=ro", uri=True) as db:
-                    count = db.execute("SELECT count(*) FROM grants").fetchone()[0]
-            else:
-                count = 0
-            print(f"Dry run, {count} grants. Upgrade expires sessions. Spent links require renewal.")
-            return
+            return preview(a.source, a.db)
         if a.source:
             accounts.migrate(a.source, a.db, platform_accounts=True)
         elif not a.db.exists():
@@ -88,6 +103,8 @@ def main():
             parser.error("--out required")
         return account_fixtures.create(2, a.out, a.db)
     with accounts.connect(a.db, True) as db:
+        if not accounts.platform(db):
+            parser.error("Migrate the snapshot first")
         if a.command == "export":
             if not a.repo:
                 parser.error("--repo required")

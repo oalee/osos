@@ -1,6 +1,6 @@
 """Invite links, sessions and roles for the OSOS editor (stdlib only). Used by server.py and tools/invite.py.
 
-Without OSOS_EDITOR_DB, state lives in editor/users.local.json (git-ignored, mode 600): users with a HASHED invite token, and sessions with
+Without OSOS_EDITOR_DB only explicit JSON test fixtures are supported. Users have a hashed invitation and sessions with
 HASHED cookie values. A token or cookie value is never stored in clear and never logged.
 Roles: author (everything), reviewer (comments, replies, resolve, suggestions only; limited to the roots listed for her).
 """
@@ -128,7 +128,9 @@ def create_guest(role="reviewer", roots=None, start=None, real=None, token=None,
 
 
 def is_real_author(u):
-    return (not u.get("account") or u.get("roles", {}).get("*") in ("maintainer", "author")) and u.get("role") == "author" and not u.get("guest") and not u.get("sandbox")
+    if u.get("account") and u.get("roles", {}).get("*") not in ("maintainer", "author"):
+        return False
+    return u.get("role") == "author" and not u.get("guest") and not u.get("sandbox")
 
 
 def pseudonym_of(u, project):
