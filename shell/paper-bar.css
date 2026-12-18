@@ -7,10 +7,10 @@
 [data-theme=dark] .pb-btn.pb-edit{background:#94dfca;border-color:#94dfca;color:#122326}
 .pb-note{margin:0;color:#5d6f72}
 [data-theme=dark] .pb-note{color:#a9bcbc}
-.pb-report{font:500 .78rem/1 system-ui,sans-serif;margin-inline-start:.4em;padding:.15em .55em;border:1px solid currentColor;border-radius:999px;text-decoration:none;color:#5d6f72;opacity:.75;white-space:nowrap}
+.pb-report{font:500 .78rem/1 system-ui,sans-serif;margin-inline-start:.4em;padding:.15em .55em;border:1px solid currentColor;border-radius:999px;text-decoration:none;color:#5d6f72;opacity:1;white-space:nowrap}
 [data-theme=dark] .pb-report{color:#a9bcbc}
 .pb-report:hover,.pb-report:focus-visible{opacity:1}
-@media (hover:hover) and (pointer:fine){#reading p .pb-report{opacity:0}#reading p:hover .pb-report,#reading p:focus-within .pb-report,#reading p .pb-report:focus-visible{opacity:.85}}
+@media (hover:hover) and (pointer:fine){#reading p .pb-report{opacity:0}#reading p:hover .pb-report,#reading p:focus-within .pb-report,#reading p .pb-report:focus-visible{opacity:1}}
 @media print{.pb-actions,.pb-report{display:none}}
 @media screen and (max-width:699px), screen and (pointer:coarse){
   #reading .pb-report,.pb-note a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;box-sizing:border-box;opacity:1}

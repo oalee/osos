@@ -1,5 +1,5 @@
 .rp-page{margin:0;background:#fbfaf5;color:#182f36;font:1.08rem/1.65 system-ui,sans-serif}
-html[data-theme=dark] .rp-page{background:#122326;color:#f2efe6}
+html[data-theme=dark] .rp-page{color-scheme:dark;background:#122326;color:#f2efe6}
 .rp{max-width:48rem;margin:auto;padding:2rem clamp(1rem,4vw,3rem) 6rem;overflow-wrap:anywhere}
 .rp h1,.rp h2,.rp h3{line-height:1.18;text-wrap:balance;margin:1.6em 0 .6em}
 .rp h1{font:600 clamp(2.2rem,6vw,3.8rem)/1.07 Georgia,serif;letter-spacing:-.03em;margin:.4em 0}
@@ -34,7 +34,7 @@ html[data-theme=dark] .rp-page{background:#122326;color:#f2efe6}
 .rp-hub:lang(fa){line-height:1.9}
 .rp-links:lang(fa) li{margin-inline:1.1em 0}
 @media print{.rp-hub{display:none}}
-.rp-hub li.rp-later{padding-block:.62rem;color:#5d6f72;font-style:italic;opacity:.85}
+.rp-hub li.rp-later{padding-block:.62rem;color:#5d6f72;font-style:italic}
 .rp-hub li.rp-later span::before{content:"\25CB\00a0";font-style:normal}
 [data-theme=dark] .rp-hub li.rp-later{color:#a9bcbc}
 .rp-table{overflow-x:auto;max-inline-size:100%;margin:1.2rem 0}
@@ -43,7 +43,7 @@ html[data-theme=dark] .rp-page{background:#122326;color:#f2efe6}
 .rp pre{overflow-x:auto;max-inline-size:100%;font-size:.88rem;padding:.8rem;background:#649b9417}
 .rp code{font-size:.92em}
 .rp-pending{list-style:none;padding:0;margin-block:.5rem;display:flex;flex-wrap:wrap;gap:.2rem 1.2rem}
-.rp-pending li.rp-later{padding-block:.2rem;color:#5d6f72;font-style:italic;opacity:.85;font-size:.92rem}
+.rp-pending li.rp-later{padding-block:.2rem;color:#5d6f72;font-style:italic;font-size:.92rem}
 .rp-pending li.rp-later span::before{content:"\25CB\00a0";font-style:normal}
 [data-theme=dark] .rp-pending li.rp-later{color:#a9bcbc}
 
