@@ -11,7 +11,7 @@
   if (fa && !document.getElementById("paper-lists")) return;
   var get = function (u, cred) { var c = window.AbortController ? new AbortController() : null; if (c) setTimeout(function () { c.abort(); }, 4000); return fetch(u, cred ? { credentials: 'same-origin', headers: { Accept: 'application/json' }, signal: c && c.signal } : { signal: c && c.signal }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
   const endpoint = '/edit/api/reader-reports';
-  function reporting(activity, errors, lists = false, buttons = true) {
+  function reporting(activity, errors, lists = false, buttons = true, testAccount = false) {
     const persian = fa || new URLSearchParams(location.search).get('report') === 'fa';
     const tr = (en, ir) => persian ? ir : en;
     const node = (tag, text) => {
@@ -157,7 +157,7 @@
     const work = me?.features?.issue_lists === true
       ? await get('/edit/api/paper-work' + query, true).catch(() => null) : null;
     const invited = work?.mode === 'shared' || work?.mode === 'copy';
-    if (feed) reporting(a, feed.errors, true, !invited);
+    if (feed) reporting(a, feed.errors, true, !invited, me?.test_account);
     if (invited) {
       link(box, work.mode === 'shared' ? W.edit : W.propose, jump()).className = 'pb-btn pb-edit';
       if (me.inbox_available) link(box, fa ? 'برای شما' : 'For you', '/edit/inbox/?lang=' + lang);
@@ -220,7 +220,7 @@
       if (a.propose_url === '/edit/#paper=' + slug) return paperWork(a, me, feed, box);
       suggestions(me?.proposals?.kind === 'paper' && me.proposals.slug === slug);
       if (feed) {
-        reporting(a, feed.errors);
+        reporting(a, feed.errors, false, true, me?.test_account);
         W.note = fa ? 'ویرایش مقاله به دعوت نیاز دارد، اما گزارش خطا برای همه آزاد است.' :
           'Editing requires an invitation. Anyone can report an error.';
       }
