@@ -10,7 +10,7 @@ The academic text and the PDF are English only. The version list and citation co
 """
 from html import escape as esc, unescape
 from pathlib import Path
-import difflib
+import shlex
 import hashlib
 import json
 import os
@@ -194,67 +194,27 @@ def privacy_scan(text, words_file=None):
 
 # ---------- comparing two versions ----------
 
-def words_diff(old, new):
-    a, b = old.split(), new.split()
-    sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
-    out = []
-    for op, i1, i2, j1, j2 in sm.get_opcodes():
-        if op == 'equal':
-            out.append(esc(' '.join(a[i1:i2])))
-            continue
-        if i2 > i1:
-            out.append('<del>' + esc(' '.join(a[i1:i2])) + '</del>')
-        if j2 > j1:
-            out.append('<ins>' + esc(' '.join(b[j1:j2])) + '</ins>')
-    return ' '.join(out)
-
-
-def ratio(a, b):
-    sm = difflib.SequenceMatcher(None, a.split(), b.split(), autojunk=False)
-    return sm.quick_ratio() and sm.ratio()
-
-
 def compare(old_text, new_text):
-    """Paragraph by paragraph: list of ('same'|'added'|'removed'|'changed', section, html or text)."""
-    old, new = elements(old_text), elements(new_text)
-    sm = difflib.SequenceMatcher(None, [t for _, _, t in old], [t for _, _, t in new], autojunk=False)
-    rows, section = [], ''
-
-    def sec(el):
-        nonlocal section
-        if el[0] == 'h2':
-            section = el[2]
-
-    for op, i1, i2, j1, j2 in sm.get_opcodes():
-        if op == 'equal':
-            for el in new[j1:j2]:
-                sec(el)
-                rows.append(('same', section, el[2]))
-            continue
-        i = i1
-        for j in range(j1, j2):
-            el = new[j]
-            sec(el)
-            match = None
-            for k in range(i, i2):
-                if old[k][0] == el[0] and ratio(old[k][2], el[2]) >= 0.5:
-                    match = k
-                    break
-            if match is None:
-                rows.append(('added', section, esc(el[2])))
-            else:
-                for k in range(i, match):
-                    rows.append(('removed', section, esc(old[k][2])))
-                rows.append(('changed', section, words_diff(old[match][2], el[2])))
-                i = match + 1
-        for k in range(i, i2):
-            rows.append(('removed', section, esc(old[k][2])))
-    return rows
+    """Send only reader-visible block kinds and text to the shared renderer."""
+    blocks = [[[kind, text] for kind, _, text in elements(papers.strip_marks(doc))]
+              for doc in (old_text, new_text)]
+    node = os.environ.get('NODE') or shutil.which('node')
+    if node:
+        cmd = [node, 'tools/prose_diff.mjs']
+    else:
+        # Same local image as build-sites.sh. No pulls or network access.
+        cmd = ['sg', 'docker', '-c', shlex.join([
+            'docker', 'run', '--rm', '-i', '--pull=never', '--network=none',
+            '--user', '1000:1000', '-v', f'{ROOT}:/site:ro', '-w', '/site',
+            'node:22-slim', 'node', 'tools/prose_diff.mjs'])]
+    result = subprocess.run(cmd, input=json.dumps(blocks), cwd=ROOT, text=True,
+                            stdout=subprocess.PIPE, check=True)
+    return json.loads(result.stdout)
 
 
 # ---------- pages ----------
 
-NICE = {'added': 'Added', 'removed': 'Removed', 'changed': 'Changed'}
+KINDS = ('changed', 'added', 'removed', 'moved', 'split', 'merged')
 
 
 def day_words(day):
@@ -264,7 +224,7 @@ def day_words(day):
 
 
 def compare_page(slug, title, old, new, rows):
-    counts = {k: sum(1 for r in rows if r[0] == k) for k in NICE}
+    counts = {k: sum(1 for r in rows if r[0] == k) for k in KINDS}
     same = sum(1 for r in rows if r[0] == 'same')
     out, run = [], 0
     last_section = None
@@ -283,10 +243,9 @@ def compare_page(slug, title, old, new, rows):
         if section != last_section:
             out.append(f'<h2 class="pv-sec">{esc(section) if section else "Before the first section"}</h2>')
             last_section = section
-        out.append(f'<div class="pv-item pv-{kind}"><span class="pv-kind">{NICE[kind]}</span><p>{body}</p></div>')
+        out.append(body)
     flush()
-    summary = (f'{counts["changed"]} changed, {counts["added"]} added, {counts["removed"]} removed, '
-               f'{same} unchanged.')
+    summary = ', '.join(f'{counts[k]} {k}' for k in KINDS) + f', {same} unchanged.'
     base = f'/en/papers/{slug}/'
     return (papers.tabs('/en/papers/') +
             f'<p class="rp-meta"><a href="{base}versions/">All versions</a> · <a href="{base}">The paper</a></p>'
@@ -364,7 +323,8 @@ def with_css(file):
 
 
 def build(dist, scan=True):
-    shutil.copyfile(ROOT / 'shell/paper-versions.css', dist / 'en/_app/paper-versions.css')
+    css = (ROOT / 'shell/paper-versions.css').read_text() + (ROOT / 'editor/src/prose-diff.css').read_text()
+    (dist / 'en/_app/paper-versions.css').write_text(css)
     made = 0
     for yml in sorted((ROOT / 'site/projects').glob('*/paper.yml')):
         slug = yml.parent.name
