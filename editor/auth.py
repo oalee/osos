@@ -93,6 +93,12 @@ def revoke_agent(aid):
         return bool(db.execute("UPDATE agents SET revoked=1 WHERE id=?", (aid,)).rowcount)
 
 
+def clean_question(question):
+    """The author's one question to an invited reviewer; empty and placeholder words ('null', 'none') mean no question."""
+    text = " ".join(str(question or "").split())[:200]
+    return None if text.lower() in ("", "null", "none", "undefined", "nan") else text
+
+
 def create_guest(role="reviewer", roots=None, start=None, real=None, token=None, bundle=False, expires=None, sandbox=False, question=None, note=None):
     """A guest: no real name needed. Her pseudonym is made per project by pseudonym.py when she first appears there.
     expires (epoch seconds): the guest and her sessions stop working then (sandbox guests, see sandbox.py)."""
@@ -130,7 +136,7 @@ def create(name, role, roots=None, start=None, guest=False, token=None, bundle=F
     with edit() as d:
         uid = "u" + secrets.token_hex(16 if accounts.DB else 3)
         d["users"][uid] = {"id": uid, "name": name, "role": role, "guest": guest, "bundle": bundle, "roots": roots or (["*"] if role == "author" else []),
-                           "color": COLORS[len(d["users"]) % len(COLORS)], "start": start, "token_hash": h(token), "revoked": False, "expires": expires, "sandbox": sandbox, "question": " ".join(str(question or "").split())[:200] or None,
+                           "color": COLORS[len(d["users"]) % len(COLORS)], "start": start, "token_hash": h(token), "revoked": False, "expires": expires, "sandbox": sandbox, "question": clean_question(question),
                            "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "last_seen": None}
         if guest and note is not None:
             d["users"][uid]["note"] = note
