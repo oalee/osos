@@ -1,0 +1,12 @@
+# User unit template only. NOT INSTALLED. Requires an explicit operator opt-in.
+[Unit]
+Description=Read-only OSOS health report
+ConditionPathExists=%h/.config/osos-health.enabled
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/claude/osos
+EnvironmentFile=%h/.config/osos-health.env
+ExecStart=/usr/bin/python3 -B tools/health.py --host ${OSOS_HEALTH_HOST} --services ${OSOS_HEALTH_SERVICES} --backup ${OSOS_HEALTH_BACKUP} --disk . --json
+TimeoutStartSec=90
+NoNewPrivileges=yes
