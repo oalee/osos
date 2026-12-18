@@ -109,3 +109,5 @@ body:has(>main.items){margin:0;background:#fbfaf7}
   .items .part summary{font-weight:600}
   .item-row:has(small){padding-block:5px}
 }
+[data-theme=dark] body:has(>main.items){background:#14171a}
+[data-theme=dark] .items{--ink:#e8eaed;--blue:#8cc4ee;--muted:#aab2bb;--line:#3a4048;--tint:#1f2f3b}
