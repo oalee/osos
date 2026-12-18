@@ -1899,9 +1899,12 @@ async function fromReading(params) {
     return;
   }
   commands.setTextSelection(view.posAtDOM(block, 0));
-  block.classList.add('reading-target');
+  // The live text may be re-drawn right after opening (the shared document arrives), which drops a class set once: keep it on for 6 seconds.
+  const mark = () => { const b = matchParagraph(rich.editor.view.dom.children, anchor, params.get('quote') || ''); if (b && !b.classList.contains('reading-target')) b.classList.add('reading-target'); return b; };
+  mark();
   requestAnimationFrame(() => block.scrollIntoView({ block: 'center' }));
-  setTimeout(() => block.classList.remove('reading-target'), 6000);
+  const keep = setInterval(mark, 200);
+  setTimeout(() => { clearInterval(keep); rich.editor.view.dom.querySelectorAll('.reading-target').forEach((b) => b.classList.remove('reading-target')); }, 6000);
 }
 
 async function start() {
