@@ -177,7 +177,7 @@
       link(W.edit, a.propose_url.replace(/&go=[a-z]+/, '') + (me.role === 'author' ? '' : '&go=edit'), 'pb-edit');
       if (me.inbox_available) {
         get('/edit/api/inbox?count=1', true).catch(() => ({})).then(({ waiting }) => {
-          link('For you' + (waiting ? ' (' + waiting + ')' : ''), '/edit/?inbox=1', 'pb-inbox');
+          link('For you' + (waiting ? ' (' + waiting + ')' : ''), '/edit/inbox/', 'pb-inbox');
         });
       }
       var count = me.pending_reviews?.[slug];

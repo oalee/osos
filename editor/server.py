@@ -2262,6 +2262,12 @@ def make_handler(store, port, public_host):
                     self.internal(); q = {k: v[0] for k, v in parse_qs(u.query).items()}
                     return self.send(200, store.collab_load(q.get("id")) if u.path.endswith("load") else store.collab_disk(q.get("id"), q.get("v")))
                 usr = self.user()
+                if u.path == "/inbox/":
+                    if not inbox.available(store, usr):
+                        raise Api(404, "Not found")
+                    # Keep relative asset and API URLs at the editor root, with or without /edit.
+                    lang = "&lang=fa" if parse_qs(u.query).get("lang") == ["fa"] else ""
+                    return self.send(302, b"", "text/plain", [("Location", "../?inbox=1" + lang)])
                 if not usr:
                     if not limits.ok(("ip", self.client()), 30):
                         return self.send(429, {"error": "Too many requests, slow down"})

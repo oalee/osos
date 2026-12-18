@@ -74,6 +74,8 @@ class Inbox(unittest.TestCase):
         header, payload = h.wfile.getvalue().split(b"\r\n\r\n", 1)
         self.assertIn(b"Cache-Control: no-store", header)
         self.assertEqual(int(header.split()[1]), code, payload[:200])
+        if code == 302:
+            return header
         return json.loads(payload)
 
     def seed(self, rows, fid=FID):
@@ -97,12 +99,16 @@ class Inbox(unittest.TestCase):
             self.call(path, code=404)
             self.call(path, body={}, code=404)
         self.call(API + "/read", body={}, code=404)
+        self.call("/inbox/", code=404)
         self.assertFalse((self.store.review_dir / "outcomes.sqlite").exists())
         self.cfg["features"]["inbox"] = "true"
         self.call(code=404)
         self.cfg["features"]["inbox"] = True
         self.call(user=READER, code=404)
         self.assertTrue(self.call("/api/me")["inbox_available"])
+        self.assertIn(b"Location: ../?inbox=1&lang=fa", self.call("/inbox/?lang=fa", code=302))
+        self.call("/inbox/", user=None, code=404)
+        self.call("/inbox/", user=READER, code=404)
         self.call(user=None, code=401)
         for key in ("local", "sandbox", "guest", "revoked"):
             self.call(user=dict(OWNER, **{key: True}), code=404)
