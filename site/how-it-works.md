@@ -12,7 +12,7 @@ options:
 
 # How OSOS works
 
-OSOS is a place to do science in the open. This page says what we mean by open, how the site is built for it today, and how the design itself can be changed.
+OSOS is a place to do science in the open. This page is its system design for readers: what we mean by open, how the site is built today, each part of the system, and how the design itself can be changed.
 
 ## What open science means here
 
@@ -38,11 +38,11 @@ One difference in names: the author calls “everyone can understand it” the d
 
 ## How OSOS is built to do it today
 
-There are five places to go. Four of them hold the science. Everything in them goes through the same four steps, and every step is kept.
+There are six places to go. Five of them hold the science. Everything in them goes through the same four steps, and every step is kept.
 
-You go to one of five places: Learn (a page is about a topic), Research (a study), Ideas (an idea), Problems (a problem) and About (OSOS itself).
+You go to one of six places: Learn (a page is about a topic), Research (a study), Papers (a paper), Ideas (an idea), Problems (a problem) and About (OSOS itself).
 
-In the four places that hold the science, a page shows the same life in four steps. Brought: who brought it, and when. Evidence: what it rests on. Doubted: the errors and questions people raised. Carried on: what someone made of it next, such as a new version.
+In the five places that hold the science, a page is meant to show the same life in four steps. Brought: who brought it, and when. Evidence: what it rests on. Doubted: the errors and questions people raised. Carried on: what someone made of it next, such as a new version.
 
 A step with nothing in it is shown as empty. An empty step is an invitation.
 
@@ -60,15 +60,75 @@ By invitation today: Writing and reviewing a paper in the shared editor. Bringin
 
 Planned, not built: Anyone can report an error, ask a question or propose a change, with no invitation. This opens in steps, once a written checklist is met. Your own copy of a paper, and a change request that says what the change claims. This is designed; a first practice version is being built. The four steps on topic pages and on papers. Copies of the record kept by others, so it outlasts the people who run OSOS. Nobody answers for this yet.
 
-Git repositories: The record itself. Every accepted change is saved with a name or a pen name, a date, a sentence that says what changed, and whether a person or an AI made it.
+## The system, part by part
 
-The records: Ideas, problems, questions and decisions are small files in Git with links between them. One set of rules checks them.
+The picture above is what a reader meets. Underneath, the design has two layers: seven kinds of infrastructure, and one technical layer they stand on.
 
-The editor: Where invited people write and review a paper. Ordinary saves and review comments stay private; a version the author names is published.
+Read this as a plan with some parts running. So far, no person other than the author has used any of it for real work.
 
-The build: A program that turns the files into these pages, in English and Farsi. Pages go live only when the maintainer publishes, after a privacy check.
+### Seven kinds of infrastructure
 
-The Git host: A website that shows every file and its history to anyone, with no account.
+The seven kinds are the author's. The design reads them as one ground, four steps a person takes, and two things beside every step. The author has not decided on that reading yet.
+
+Software (Works today). The open-source way of working, applied to science. Read the history of a text, cite a fixed version, propose a change. Runs on today: The record in Git, a Git host anyone can read, a build in English and Farsi, stored versions, an editor that saves to Git. Still missing: A backup off the machine. A public server of its own. Permanent identifiers. Your own copy of a paper is still being built.
+
+Educational (Works today). Understand a topic from where you are, in your language, and see what is still open. Runs on today: The first courses, wiki pages, pages on people of science and the first videos, in English and Farsi. All are AI drafts. Still missing: No teacher has read a lesson. No native speaker has checked the Farsi. Nobody has checked that anyone learned.
+
+Forum (By invitation). Ask, doubt or report an error at the exact place it concerns, and get an answer. Runs on today: Comments and typed threads in the editor, for invited people. A message service runs, but it is closed to the public. Still missing: A way for a stranger to write. A first message from a second person. It will not be a general forum: each thread ends with an outcome.
+
+Collaborative problem-solving (By invitation). A problem becomes a proposal, then work, then a result a person checked. For a paper: a change request that states its claims. Runs on today: Problem pages, proposals, projects, one finished study, and the editor with accept or decline per paragraph. Still missing: The chain has never carried one item with a second person. So far the author has played every role.
+
+Democratic (In part). Decisions are made in the open, with reasons, and you can see what became of them. Runs on today: A public record of decisions with reasons, public costs, and the rule that an AI cannot accept a change. Still missing: Every decision was made by one person. No vote, no deliberation, and no rule yet for who decides once others take part.
+
+AI (Works today). AI drafts, translates and narrates. Each text says which model made it and whether a person has checked it. Runs on today: Labels on AI text, saved prompts, public AI costs, and a read-only door through which AI assistants can read the record. Still missing: A way for a person to mark a page as checked, with a name and a date. An AI never decides.
+
+Social: people and following (In part). A name or a pen name beside what a person brought, doubted and carried on. Follow a person, a paper or a problem. Runs on today: One public person page, and pen names in the editor. Still missing: Following, feeds and notifications. A social network of our own is not planned.
+
+### The technical layer
+
+What the seven kinds run on. The names are those of the design document. The targets are proposals: the author has not approved them, and most are not built.
+
+Edge and accounts (In part). The front door. It serves every page with no login, and it signs invited people in. Runs on today: One web server on one machine, run by one person. The editor keeps invitations and sessions. Sign-up is closed. Still missing: A rented server of its own. A separate preview site with fake accounts. Single-use invitations and recovery codes, with no e-mail needed.
+
+Repositories (Works today). Every file with its full history, open for anyone to read. Runs on today: A public Git host, with registration closed. Private drafts are kept apart from it. Still missing: A clean path from a private draft to public history, with pen-name credit. Protected version tags.
+
+Workspace and threads (By invitation). Where invited people write a paper together, comment on a paragraph and propose a change. Runs on today: The shared editor with live editing, private review threads, and a practice room that is reset every day. Still missing: Tests for crashes, conflicts and withdrawn access on a real paper. A place for comments whose paragraph is gone.
+
+Decision protocol (By invitation). When a person accepts or declines a change, the decision is about exactly the text they saw. Runs on today: Accept or decline per paragraph in the editor, with a reason that is kept. Still missing: A journal that survives a crash. A proof that two people deciding at the same moment cannot overwrite each other.
+
+Records and API (Works today). Ideas, problems, questions and decisions as small linked files. Programs can read them too. Runs on today: Files in Git, checked by one set of rules, and read-only data files for programs. Still missing: A live API: it is built and kept private until its output is checked. One reviewed path from a private comment to a public fact.
+
+Reports and notifications (Not built). Report an error or abuse, and hear what became of it. Runs on today: A message service that runs, with no public form. Still missing: A private queue where a person reads each report. An appeal to a second person. An inbox on the site.
+
+AI and people (In part). You can always tell what an AI wrote, and only a person can approve. Runs on today: The label “AI draft, not reviewed by a person”, and a rule in the records that refuses an AI that accepts. Still missing: A separate identity for each AI agent, which can be withdrawn. A proof that the approver is a person, tied to the exact change.
+
+Build and release (Works today). The pages you read are built from the files in Git. They go live only when a person publishes. Runs on today: A build in English and Farsi with a privacy check, stored releases, and a way back to the release before. Still missing: An isolated builder. An approval tied to the exact files released. Today Git and the site are published in two separate steps.
+
+Reading, versions and discovery (In part). Read a paper as a page or as a PDF, cite a fixed version, compare versions, search. Runs on today: Versions of the first paper, a PDF per version, and tabs on each paper. Still missing: Search over lessons, questions and papers in both languages. Farsi checked by native readers.
+
+Backup and recovery (In part). Your work is not lost when a disk fails, and the record outlasts the people who run OSOS. Runs on today: A backup on the same machine, and a public copy of the code on GitHub. Still missing: An encrypted copy somewhere else. A restore that was tested. Monitoring. A named keeper of the keys.
+
+### What the design puts first
+
+A backup off the machine, and one tested restore. Until then “an idea outlives its bringer” is not a promise OSOS can keep.
+
+One change request and one error report on the open paper, with one invited person, from start to end.
+
+“Checked by a person”, done once: one page read by the author and marked as checked.
+
+Then accounts, roles and a review queue. Most of the kinds above wait for them.
+
+### The full design documents
+
+The overview: The world today, the idea of the platform, the places, the record
+
+The parts of the site: Every part: what it owns, what is built, what is missing
+
+The technical layer: Infrastructure for shared work: today, the target, the gaps, the steps
+
+The seven kinds: The infrastructure by kind, and where the designer pushes back
+
+The four design documents are AI drafts, in English. Neither the author nor anyone else has approved them yet. They are written for the people who build OSOS, so they are less plain than this page.
 
 ## The design is open too
 
@@ -76,15 +136,13 @@ OSOS is one of its own projects. What it asks of a paper, it asks of itself: its
 
 ### Where to read it
 
-The design, in one page: The overview: who OSOS is for, the places, the record, the principles
-
-The design, part by part: Every part: what it owns, what is built, what is missing
+The design, part by part: On this page, in plain words, with links to the four design documents
 
 The decisions: What was asked, decided and tried, with reasons
 
 The code: Every file and every change, in Git
 
-The two design documents are AI drafts. Neither the author nor anyone else has approved them yet. They are written for the people who build OSOS, so they are less plain than this page.
+The design documents are AI drafts. Neither the author nor anyone else has approved them yet.
 
 ### How to raise an issue or propose a change today
 
