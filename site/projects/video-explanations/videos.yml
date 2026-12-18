@@ -61,7 +61,7 @@ pipelines:
         sources_en: [video/common/tts.py, video/common/pronounce.json]
         sources_fa: [video/common/tts_fa.py, video/fa-voice.yml, video/common/pronounce-fa.json]
       - id: pictures
-        tool: {en: "Diagrams drawn by code, one per scene", fa: "نمودارهایی که با کد کشیده می‌شوند، هر صحنه یکی"}
+        tool: {en: "Diagrams drawn by code, one per scene", fa: "نمودار‌هایی که با کد کشیده می‌شوند، هر صحنه یکی"}
         settings:
           - {en: "Drawn from the Visual idea lines", fa: "از روی خط‌های «ایدهٔ تصویر» کشیده شده"}
           - {en: "A changed sentence moves the parts of the picture to their new moment. A new picture needs a change in the code.", fa: "جملهٔ تازه زمان اجزای تصویر را جابه‌جا می‌کند. تصویر تازه به تغییر کد نیاز دارد."}
@@ -82,7 +82,7 @@ pipelines:
         sources_en: [video/common/align_qa.py, "video/out/{stem}.check.json"]
         sources_fa: [video/common/check_fa.py, video/common/align_fa.py, "video/out/{stem}.check.json"]
       - id: published
-        tool: {en: "A list of the videos the site may show", fa: "فهرست ویدیوهایی که سایت اجازهٔ نمایش دارد"}
+        tool: {en: "A list of the videos the site may show", fa: "فهرست ویدیو‌هایی که سایت اجازهٔ نمایش دارد"}
         settings:
           - {en: "A video is listed only after its check passed", fa: "ویدیو فقط پس از قبولی در سنجش به فهرست می‌آید"}
         sources: [video/publish.txt]
@@ -483,12 +483,12 @@ words:
     foot_link: "The data file in Git"
     minutes: "{m}:{s} min"
   fa:
-    videos: "ویدیوها"
+    videos: "ویدیو‌ها"
     learn: "مسیر یادگیری را انتخاب کنید"
     script_only: "فقط متن"
     index_lead: "ویدیو را ببینید، متن آن را بخوانید و با شیوهٔ ساخت آن آشنا شوید."
     index_draft: "پیش‌نویس هوش مصنوعی (Codex GPT-6) است و هنوز کسی آن را بازبینی نکرده است."
-    all_videos: "همهٔ ویدیوها"
+    all_videos: "همهٔ ویدیو‌ها"
     project: "پروژه"
     level: "سطح"
     language: "زبان"
@@ -571,7 +571,7 @@ words:
     sg_mine: "آنچه فرستاده‌اید"
     sg_fail: "فرستاده نشد. لطفاً دوباره تلاش کنید."
     sg_same: "لطفاً چند کلمه را عوض کنید."
-    connected_h: "پیوندها"
+    connected_h: "پیوند‌ها"
     explains_h: "این ویدیو چه چیزی را توضیح می‌دهد"
     parts_h: "بخش‌هایی از علم باز که در آن آمده"
     records_h: "ایده‌ها و تصمیم‌های پشت آن"
@@ -582,13 +582,13 @@ words:
     more_lead: "یادداشت‌هایی که همراه متن نوشته شده‌اند."
     more_about: "دربارهٔ این متن"
     more_pipeline: "یادداشت‌هایی دربارهٔ صدا و تصویر"
-    more_changes: "همهٔ تغییرهای این متن"
+    more_changes: "همهٔ تغییر‌های این متن"
     more_changes_all: "تاریخچهٔ کامل در گیت"
     more_questions: "پرسش‌های باز دربارهٔ واژه‌ها"
     more_wrong: "کلمه‌هایی که در سنجش اشتباه شنیده شدند"
     wrong_script: "در متن"
     wrong_heard: "شنیده‌شده"
-    other_h: "ویدیوهای دیگر"
+    other_h: "ویدیو‌های دیگر"
     foot: "این صفحه از متن، نتیجهٔ سنجش و یک فایل داده ساخته می‌شود."
     foot_link: "فایل داده در گیت"
     minutes: "{m}:{s} دقیقه"

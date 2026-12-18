@@ -47,7 +47,7 @@ words:
     local: موضوع و سطح شما فقط در همین مرورگر می‌ماند. نیازی به حساب کاربری نیست و فعالیت شما ردیابی نمی‌شود.
     draft: پیش‌نویس هوش مصنوعی (Codex GPT-6) است و هنوز کسی آن را بازبینی نکرده است.
     text: متن کامل به انگلیسی
-    videos: همهٔ ویدیوها
+    videos: همهٔ ویدیو‌ها
 orders:
   new: [plain, video, lesson, wiki, paper]
   background: [wiki, lesson, paper, video, plain]

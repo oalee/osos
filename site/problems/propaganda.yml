@@ -18,7 +18,7 @@ case: wlf-propaganda
 area: computational-propaganda
 # layman and knowledge: added 2026-12-16 by claude-fable-5-2 (AI draft) after the author asked that each problem be explained plainly, for laymen too, and be connected to Knowledge.
 layman: "Democracy rests on a simple idea: people look at the world, make up their own minds, and then decide together. Propaganda is the bug in that idea. It is the craft of getting people to believe or want something without their noticing that someone planned it. During the Woman Life Freedom protests in Iran, groups used the movement's own hashtag to push their own messages, so a reader who followed the hashtag could not tell who was speaking. Dictatorships use these tools to control their people, and so do others who want power or money. It works on all of us, because every mind takes shortcuts and makes the same kinds of errors. The protection is to learn those errors in our own thinking and to practise asking: who says this, how do they know, and what do they want from me?"
-layman_fa: "دموکراسی بر یک ایدهٔ ساده بنا شده است: مردم به جهان نگاه می‌کنند، خودشان نظرشان را می‌سازند، و سپس با هم تصمیم می‌گیرند. تبلیغات باگِ این ایده است. تبلیغات فنِ آن است که مردم را به باور یا خواستنِ چیزی برسانند، بی‌آنکه بفهمند کسی آن را برنامه‌ریزی کرده است. در اعتراض‌های زن زندگی آزادی در ایران، گروه‌هایی از هشتگ خودِ جنبش برای پیش بردن پیام‌های خودشان استفاده کردند؛ پس خواننده‌ای که هشتگ را دنبال می‌کرد نمی‌توانست بگوید چه کسی حرف می‌زند. دیکتاتوری‌ها این ابزارها را برای کنترل مردم‌شان به کار می‌برند، و دیگرانی که قدرت یا پول می‌خواهند هم همین‌طور. این روی همهٔ ما کار می‌کند، چون هر ذهنی میان‌بر می‌زند و همان نوع خطاها را می‌کند. راه محافظت این است که این خطاها را در فکر خودمان بشناسیم و تمرین کنیم بپرسیم: چه کسی این را می‌گوید، از کجا می‌داند، و از من چه می‌خواهد؟"
+layman_fa: "دموکراسی بر یک ایدهٔ ساده بنا شده است: مردم به جهان نگاه می‌کنند، خودشان نظرشان را می‌سازند، و سپس با هم تصمیم می‌گیرند. تبلیغات باگِ این ایده است. تبلیغات فنِ آن است که مردم را به باور یا خواستنِ چیزی برسانند، بی‌آنکه بفهمند کسی آن را برنامه‌ریزی کرده است. در اعتراض‌های زن زندگی آزادی در ایران، گروه‌هایی از هشتگ خودِ جنبش برای پیش بردن پیام‌های خودشان استفاده کردند؛ پس خواننده‌ای که هشتگ را دنبال می‌کرد نمی‌توانست بگوید چه کسی حرف می‌زند. دیکتاتوری‌ها این ابزار‌ها را برای کنترل مردم‌شان به کار می‌برند، و دیگرانی که قدرت یا پول می‌خواهند هم همین‌طور. این روی همهٔ ما کار می‌کند، چون هر ذهنی میان‌بر می‌زند و همان نوع خطا‌ها را می‌کند. راه محافظت این است که این خطا‌ها را در فکر خودمان بشناسیم و تمرین کنیم بپرسیم: چه کسی این را می‌گوید، از کجا می‌داند، و از من چه می‌خواهد؟"
 knowledge: [propaganda, manipulation, edward-bernays, persuasion, disinformation, computational-propaganda, cognitive-biases, logical-fallacies, critical-thinking, media-literacy, prebunking, democracy, authoritarianism, digital-authoritarianism]
 order: 1                          # the list shows problems by order, then title; never by a count (D-036)
 links:                            # more doors shown with the case study
@@ -34,10 +34,10 @@ title_fa: "تبلیغات: یک باگ در دموکراسی"
 plain_fa: >-
   در نرم‌افزار، باگ چیزی است که خراب کار می‌کند. تبلیغات یک باگ در دموکراسی است: دموکراسی انتظار دارد مردم خودشان دیدگاهشان را بسازند،
   اما تبلیغات، شست‌وشوی مغزی و دست‌کاری آنچه مردم فکر می‌کنند را هدایت می‌کنند و در بسیاری از موارد بزرگ‌ترین و بهترین‌اداره‌شده‌ترین تبلیغات
-  برنده می‌شود. دیکتاتوری‌ها و دولت‌های فاشیستی از آن برای کنترل مردم‌شان استفاده می‌کنند. کار می‌کند چون تفکر انسان خطا دارد: میان‌برهای ذهنی،
+  برنده می‌شود. دیکتاتوری‌ها و دولت‌های فاشیستی از آن برای کنترل مردم‌شان استفاده می‌کنند. کار می‌کند چون تفکر انسان خطا دارد: میان‌بر‌های ذهنی،
   سوگیری‌های شناختی و مغالطه‌ها. تفکر انتقادی در برابر آن‌ها محافظ است، اما تمرین می‌خواهد، بیشتر مردم آن را ندیده‌اند و کسانی که می‌خواهند مردم را
   کنترل کنند دلیلی برای آموزش آن ندارند. مطالعهٔ موردی جنبش زن زندگی آزادی و تبلیغات پیرامون آن است: تا بفهمیم چگونه کار کرد، به مردم کمک کنیم آن را
-  ببینند و خطاهای تفکر خودشان را بشناسند، و در نتیجه تبلیغات رژیم یا هر بازیگر بد دیگر دیگر کارگر نیفتد.
+  ببینند و خطا‌های تفکر خودشان را بشناسند، و در نتیجه تبلیغات رژیم یا هر بازیگر بد دیگر دیگر کارگر نیفتد.
 raised_by_fa: "نویسنده، ۲۰۲۶-۱۲-۱۶"
 summary_fa: "تبلیغات یک باگ در دموکراسی است: دموکراسی انتظار دارد مردم خودشان دیدگاهشان را بسازند، اما دست‌کاری آن را هدایت می‌کند و بزرگ‌ترین و بهترین‌اداره‌شده‌ترین تبلیغات اغلب برنده می‌شود. این کار می‌کند چون تفکر انسان خطا دارد و کم‌تر کسی یاد گرفته در برابر آن از خود محافظت کند. جنبش زن زندگی آزادی را بررسی می‌کنیم تا ببینیم چگونه کار کرد و بتوانیم آن را بی‌اثر کنیم."
 facts:
@@ -45,14 +45,14 @@ facts:
     text_fa: "تبلیغات بسیار قدیمی‌تر از این واژه است: کتیبهٔ داریوش یکم در بیستون می‌گوید جدا از متن کنده‌شده، نسخه‌ای به خط آریایی بر لوح گلی و پوست نوشته شد و «سپس این کتیبه را به همه جای ایالت‌ها فرستادم»."
     source: {label: "Behistun inscription, column iv, lines 87-92 (King and Thompson 1907 translation, as given on Livius.org)", url: "https://www.livius.org/sources/content/behistun-persian-text/behistun-t-42"}
     detail: "The carved text is in three languages, Old Persian, Elamite and Babylonian, according to the Wikipedia article on the inscription. We read Darius's words as an early case of one source sending one story to many places. The passage says he sent it; it does not say what readers believed."
-    detail_fa: "متن کنده‌شده به سه زبان است: پارسی باستان، ایلامی و بابلی (به گفتهٔ مقالهٔ ویکی‌پدیا دربارهٔ کتیبه). ما سخن داریوش را نمونهٔ کهنی می‌دانیم از فرستادن یک روایت به جاهای بسیار. متن می‌گوید فرستاد؛ نمی‌گوید خوانندگان چه باور کردند."
+    detail_fa: "متن کنده‌شده به سه زبان است: پارسی باستان، ایلامی و بابلی (به گفتهٔ مقالهٔ ویکی‌پدیا دربارهٔ کتیبه). ما سخن داریوش را نمونهٔ کهنی می‌دانیم از فرستادن یک روایت به جا‌های بسیار. متن می‌گوید فرستاد؛ نمی‌گوید خوانندگان چه باور کردند."
   - text: "In his book Propaganda (1928), Edward Bernays wrote that 'those who manipulate this unseen mechanism of society constitute an invisible government which is the true ruling power of our country.'"
     text_fa: "ادوارد برنیز در کتاب «تبلیغات» (۱۹۲۸) نوشت: «کسانی که این سازوکار نادیدنی جامعه را دست‌کاری می‌کنند، دولتی نامرئی را می‌سازند که حاکم واقعی کشور ماست.»"
     source: {label: "Bernays, Propaganda (1928), chapter I, Project Gutenberg ebook 78634", url: "https://www.gutenberg.org/ebooks/78634"}
     detail: "In chapter II he adds that 'clearly it is the intelligent minorities which need to make use of propaganda continuously and systematically.' This is Bernays's own claim about what he and others do. It is not a measurement of how well it works."
     detail_fa: "در فصل دوم می‌افزاید: «روشن است که اقلیت‌های هوشمندند که باید پیوسته و منظم از تبلیغات استفاده کنند.» این ادعای خود برنیز دربارهٔ کار خود و دیگران است، نه اندازه‌گیری میزان اثر آن."
   - text: "During the Woman Life Freedom protests, groups used the movement's hashtag to push their own ideologies, and activity spiked after events."
-    text_fa: "در اعتراض‌های زن زندگی آزادی، گروه‌هایی از هشتگ جنبش برای پیش بردن ایدئولوژی خودشان استفاده کردند و پس از رویدادها فعالیت‌ها اوج گرفت."
+    text_fa: "در اعتراض‌های زن زندگی آزادی، گروه‌هایی از هشتگ جنبش برای پیش بردن ایدئولوژی خودشان استفاده کردند و پس از رویداد‌ها فعالیت‌ها اوج گرفت."
     source: {label: "the case study", url: "/en/case/wlf-propaganda/"}
 proposals:
   - slug: wlf-research-methodology
@@ -111,7 +111,7 @@ statements:
         source: {label: "Bail et al. 2019, PNAS", url: "https://doi.org/10.1073/pnas.1906420116"}
     depends:
       - text: "On what is measured and for how long. One study looked at changes over one month."
-        text_fa: "به اینکه چه چیزی و تا چه مدت اندازه گرفته شود. یک پژوهش تغییرها را در یک ماه دید."
+        text_fa: "به اینکه چه چیزی و تا چه مدت اندازه گرفته شود. یک پژوهش تغییر‌ها را در یک ماه دید."
         source: {label: "Bail et al. 2019, PNAS", url: "https://doi.org/10.1073/pnas.1906420116"}
   - id: s3
     text: "Critical thinking can be taught, so teaching it protects people."
@@ -131,11 +131,11 @@ statements:
         source: {label: "Abrami et al. 2015, Review of Educational Research", url: "https://doi.org/10.3102/0034654314551063"}
   - id: s4
     text: "Short videos that name manipulation techniques help people spot them."
-    text_fa: "ویدیوهای کوتاهی که شگردهای دست‌کاری را نام می‌برند به مردم کمک می‌کنند آن‌ها را تشخیص دهند."
+    text_fa: "ویدیو‌های کوتاهی که شگرد‌های دست‌کاری را نام می‌برند به مردم کمک می‌کنند آن‌ها را تشخیص دهند."
     source: {label: "Roozenbeek et al. 2022, Science Advances", url: "https://doi.org/10.1126/sciadv.abo6254"}
     for:
       - text: "In six randomised studies (6,464 people) and a field study on YouTube (22,632 people), five short videos improved recognition of manipulation techniques, confidence in spotting them, the ability to tell trustworthy from untrustworthy content, and the quality of sharing decisions."
-        text_fa: "در شش مطالعهٔ تصادفی (۶٬۴۶۴ نفر) و یک مطالعهٔ میدانی در یوتیوب (۲۲٬۶۳۲ نفر)، پنج ویدیوی کوتاه تشخیص شگردهای دست‌کاری، اعتماد به تشخیص آن‌ها، توان تمایز محتوای قابل اعتماد از نااعتماد و کیفیت تصمیم‌های اشتراک‌گذاری را بهتر کرد."
+        text_fa: "در شش مطالعهٔ تصادفی (۶٬۴۶۴ نفر) و یک مطالعهٔ میدانی در یوتیوب (۲۲٬۶۳۲ نفر)، پنج ویدیوی کوتاه تشخیص شگرد‌های دست‌کاری، اعتماد به تشخیص آن‌ها، توان تمایز محتوای قابل اعتماد از نااعتماد و کیفیت تصمیم‌های اشتراک‌گذاری را بهتر کرد."
         source: {label: "Roozenbeek et al. 2022, Science Advances", url: "https://doi.org/10.1126/sciadv.abo6254"}
     against:
       - text: "The abstract covers five named techniques, and measures recognition and sharing choices. It does not say how long the effect lasts or whether what people believe changes."
@@ -155,7 +155,7 @@ statements:
         source: {label: "Vosoughi, Roy and Aral 2018, Science", url: "https://doi.org/10.1126/science.aap9559"}
     against:
       - text: "It covers stories that fact-checkers had checked, on Twitter, 2006 to 2017. A coordinated campaign is a different thing. The first Woman Life Freedom study found three small groups that stood out, and who ran them is not known."
-        text_fa: "این پژوهش داستان‌هایی را می‌بیند که راستی‌آزماها بررسی کرده بودند، در توییتر، ۲۰۰۶ تا ۲۰۱۷. کارزار هماهنگ چیز دیگری است. نخستین مطالعهٔ زن زندگی آزادی سه گروه کوچک برجسته یافت و معلوم نیست چه کسی آن‌ها را اداره می‌کرد."
+        text_fa: "این پژوهش داستان‌هایی را می‌بیند که راستی‌آزما‌ها بررسی کرده بودند، در توییتر، ۲۰۰۶ تا ۲۰۱۷. کارزار هماهنگ چیز دیگری است. نخستین مطالعهٔ زن زندگی آزادی سه گروه کوچک برجسته یافت و معلوم نیست چه کسی آن‌ها را اداره می‌کرد."
         source: {label: "the study, chapter 5", url: "/en/case/wlf-propaganda/"}
     depends:
       - text: "On the platform, the years and what counts as a bot."
@@ -163,7 +163,7 @@ statements:
         source: {label: "Vosoughi, Roy and Aral 2018, Science", url: "https://doi.org/10.1126/science.aap9559"}
   - id: s6
     text: "Studying one real case, Woman Life Freedom, helps people see propaganda elsewhere."
-    text_fa: "مطالعهٔ یک نمونهٔ واقعی، زن زندگی آزادی، به مردم کمک می‌کند تبلیغات را جاهای دیگر هم ببینند."
+    text_fa: "مطالعهٔ یک نمونهٔ واقعی، زن زندگی آزادی، به مردم کمک می‌کند تبلیغات را جا‌های دیگر هم ببینند."
     source: {label: "the case study", url: "/en/case/wlf-propaganda/"}
     for:
       - text: "The first study found three small groups that stood out on Persian Twitter while most users were in no group. That is a concrete pattern a reader can look for."

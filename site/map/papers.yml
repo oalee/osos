@@ -1,7 +1,7 @@
 # Existing reader editions. New projects can instead provide site/projects/<slug>/paper.yml.
 wlf-propaganda:
   title_fa: تبلیغات در جنبش زن، زندگی، آزادی
-  summary_fa: این پژوهش الگوهای انتشار پیام‌های گروه‌های سیاسی در توییتر فارسی را بررسی می‌کند. این الگوها به‌تنهایی رابطهٔ علت و معلولی را نشان نمی‌دهند.
+  summary_fa: این پژوهش الگو‌های انتشار پیام‌های گروه‌های سیاسی در توییتر فارسی را بررسی می‌کند. این الگو‌ها به‌تنهایی رابطهٔ علت و معلولی را نشان نمی‌دهند.
   artifacts:
     - {kind: video, id: wlf-propaganda, languages: [en], levels: [new]}
     - {kind: plain, id: wlf-explainer, languages: [en, fa], levels: [new]}

@@ -8,12 +8,12 @@ questions:
       - {en: "Papers that cannot be changed", fa: "مقاله‌هایی که تغییرناپذیرند"}
       - {en: "Faster peer review by a single expert", fa: "داوری سریع‌تر توسط یک متخصص"}
     answer: 0
-    reason: {en: "Open science asks research to be visible, understandable and shared; open source gives the tools: public text, public history, open licences.", fa: "علم باز می‌خواهد پژوهش دیدنی، فهمیدنی و اشتراکی باشد؛ متن‌باز ابزارش را می‌دهد: متن عمومی، تاریخچهٔ عمومی و مجوزهای باز."}
+    reason: {en: "Open science asks research to be visible, understandable and shared; open source gives the tools: public text, public history, open licences.", fa: "علم باز می‌خواهد پژوهش دیدنی، فهمیدنی و اشتراکی باشد؛ متن‌باز ابزارش را می‌دهد: متن عمومی، تاریخچهٔ عمومی و مجوز‌های باز."}
   - anchor: open-itself
     q: {en: "How can you check a page of OSOS that was made with AI?", fa: "چطور می‌توانید صفحه‌ای از اوسوس را که با هوش مصنوعی ساخته شده بررسی کنید؟"}
     options:
       - {en: "You cannot, you must trust it", fa: "نمی‌توانید، باید اعتماد کنید"}
-      - {en: "The page names the model and links the exact instructions; its history is public in Git", fa: "صفحه نام مدل را می‌گوید و دستورهای دقیق را پیوند می‌دهد؛ تاریخچه‌اش در گیت عمومی است"}
+      - {en: "The page names the model and links the exact instructions; its history is public in Git", fa: "صفحه نام مدل را می‌گوید و دستور‌های دقیق را پیوند می‌دهد؛ تاریخچه‌اش در گیت عمومی است"}
       - {en: "Only the author can see how it was made", fa: "فقط نویسنده می‌بیند چگونه ساخته شده"}
     answer: 1
     reason: {en: "Nobody has to trust OSOS blindly. An error is corrected in the open and the correction is recorded.", fa: "کسی لازم نیست کورکورانه به اوسوس اعتماد کند. خطا آشکارا اصلاح می‌شود و اصلاح ثبت می‌شود."}

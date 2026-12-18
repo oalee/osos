@@ -38,7 +38,7 @@ versions:
     state: rejected
     title: {en: The landing page in five blocks, fa: صفحهٔ آغازین در پنج بلوک}
     what: {en: "A home page of five blocks: the vision, why, how, the ideas as a hub picture, and how to join.", fa: "یک صفحهٔ آغازین با پنج بلوک: چشم‌انداز، چرایی، چگونگی، ایده‌ها به‌شکل تصویر مرکزی و راه پیوستن."}
-    changed: {en: "The four lists leave the page; the vision and the areas are read from the records when it is built.", fa: "چهار فهرست از صفحه حذف می‌شوند؛ چشم‌انداز و حوزه‌ها هنگام ساخت از رکوردها خوانده می‌شوند."}
+    changed: {en: "The four lists leave the page; the vision and the areas are read from the records when it is built.", fa: "چهار فهرست از صفحه حذف می‌شوند؛ چشم‌انداز و حوزه‌ها هنگام ساخت از رکورد‌ها خوانده می‌شوند."}
     date: 2026-12-12
     by: {kind: ai, name: claude-sonnet-5-5}
     decided: {by: the author, date: 2026-12-12, reason: {en: "The previous version was better.", fa: "نسخهٔ قبلی بهتر بود."}}
