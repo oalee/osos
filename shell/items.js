@@ -1,134 +1,416 @@
 (() => {
-  const back = document.querySelector('.item-back a')
-  const state = new URLSearchParams(location.search)
+  'use strict'
+  const fields = ['area','status','needs','project','topic','lang','checked','origin']
+  const norm = s => s.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\s\u200c]+/g,' ').trim()
+  const dateOrder = (a,b) => a < b ? -1 : a > b ? 1 : 0
+  const sorts = {
+    linked:(a,b)=>b.counts.linked-a.counts.linked,
+    new:(a,b)=>dateOrder(b.created||'',a.created||''),
+    old:(a,b)=>dateOrder(a.created||'9999',b.created||'9999')
+  }
+  function prepare(rows, summaries, cfg) {
+    for (const r of rows) {
+      const [en,fa] = summaries[r.id]
+      r.summary = en
+      r.summary_fa = fa
+      r.text = norm([r.title,r.title_fa,en,fa].join(' '))
+      r.facets = {area:[r.area],status:[r.status],needs:r.needs,project:r.project,topic:r.topic,
+                  lang:r.languages,checked:[r.review],origin:[r.origin]}
+      const open = r.state==='open' || r.state==='active'
+      r.tabs = [open?'open':'closed']
+      if (open && r.needs.length) r.tabs.push('help')
+      if (r.created>=cfg.cutoff && r.created<=cfg.today) r.tabs.push('new')
+      if (open && r.updated>=cfg.cutoff && r.updated<=cfg.today) r.tabs.push('active')
+      r.onlyCheck = r.needs.length===1 && r.needs[0]==='check'
+    }
+    return rows
+  }
+  function select(rows,p) {
+    const q = norm(p.get('q')||'')
+    const tab = p.get('tab')||'open'
+    const person = p.get('person')
+    const sort = p.get('sort')
+    const counts = {open:0,help:0,new:0,active:0,closed:0}
+    const facets = Object.fromEntries(fields.map(k=>[k,new Map()]))
+    const selected = fields.filter(k=>p.has(k)).map(k=>[k,new Set(p.getAll(k))])
+    const pin = !q && !person && !selected.length && tab==='open' && !sort
+    const matches = []
+    for (const r of rows) {
+      if ((q && !r.text.includes(q)) || (person && !r.people.includes(person))) continue
+      let missed = ''
+      for (const [k,set] of selected) {
+        if (!r.facets[k].some(v=>set.has(v))) {
+          if (missed) { missed='many'; break }
+          missed=k
+        }
+      }
+      if (!missed) for (const k of r.tabs) counts[k]++
+      if (missed==='many' || !r.tabs.includes(tab)) continue
+      if (!missed) matches.push(r)
+      for (const k of missed?[missed]:fields) {
+        const c = facets[k]
+        for (const v of r.facets[k]) c.set(v,(c.get(v)||0)+1)
+      }
+    }
+    if (Object.hasOwn(sorts,sort)) matches.sort(sorts[sort])
+    if (tab==='help') matches.sort((a,b)=>a.onlyCheck-b.onlyCheck)
+    if (pin) matches.sort((a,b)=>b.pinned-a.pinned)
+    return {matches,facets,counts,pin}
+  }
+  function nearest(rows,title) {
+    const q = norm(title)
+    if (!q) return []
+    const words = q.split(' ')
+    const score = r => Math.max(...[r.title,r.title_fa||''].map(t=>{
+      t=norm(t)
+      return t===q ? Infinity : (t.includes(q)?words.length:0)+words.filter(w=>t.includes(w)).length
+    }))
+    return rows.map(r=>[score(r),r]).filter(([s])=>s).sort(([a],[b])=>b-a).slice(0,5).map(([,r])=>r)
+  }
+  if (typeof module!=='undefined') { module.exports={select,prepare,nearest}; return }
+
+  const $ = sel=>document.querySelector(sel)
+  const fa = document.documentElement.lang==='fa'
+  const num = n=>fa ? String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]) : String(n)
+  const local = (r,k)=>fa && r[k+'_fa'] || r[k]
+  const href = r=>fa && r.languages.includes('fa') ? r.url.replace(/^\/en\//,'/fa/') : r.url
+  const json = url=>fetch(url).then(res=>{ if (!res.ok) throw Error(res.status); return res.json() })
+  function el(tag,cls='',text='') {
+    const node=document.createElement(tag)
+    node.className=cls
+    node.textContent=text
+    return node
+  }
+  function link(url,text) {
+    const a=el('a','',text)
+    a.href=url
+    return a
+  }
+  const copy=$('.copy')
+  if (copy && navigator.clipboard) {
+    copy.hidden=false
+    copy.onclick=async ()=>{
+      const url=$('.item-back') ? location.origin+location.pathname : location.href
+      try {
+        await navigator.clipboard.writeText(url)
+        copy.textContent=fa?'کپی شد':'Copied'
+      } catch { window.prompt(copy.textContent,url) }
+    }
+  }
+  const back=$('.item-back a')
   if (back) {
-    const from = state.get('from')
-    if (from && /^\/(en|fa)\/(ideas|questions|problems)\/(?:[a-z0-9-]+\/)*(?:\?[^#]*)?$/.test(from)) {
-      back.href = from
+    const wide=matchMedia('(min-width:761px)')
+    const fold=()=>{
+      for (const part of document.querySelectorAll('.items .part')) {
+        part.open=wide.matches || part===document.querySelector('.item-parts .part')
+      }
+    }
+    wide.addEventListener('change',fold)
+    fold()
+    const from=new URLSearchParams(location.search).get('from')
+    if (from && /^\/(en|fa)\/(ideas|questions|problems)\/(?:[a-z0-9-]+\/)*(?:\?[^#]*)?(?:#row-\d+)?$/.test(from)) back.href=from
+    return
+  }
+  const raise=$('#raise-title')
+  if (raise) {
+    let source
+    raise.oninput=async ()=>{
+      source ||= json('/api/items/problem.json')
+      const matches=nearest(await source,raise.value)
+      $('#matches').hidden=!matches.length
+      $('#matches ol').replaceChildren(...matches.map(r=>{
+        const li=el('li')
+        li.append(link(href(r),local(r,'title')))
+        return li
+      }))
     }
     return
   }
-  const list = document.querySelector('.item-list')
-  if (!list) return
-  function retain() {
-    for (const link of list.querySelectorAll('a')) {
-      const url = new URL(link.href)
-      url.searchParams.set('from', location.pathname + location.search)
-      link.href = url
-    }
+  const root=$('[data-base]')
+  if (!root) return
+  const base=root.dataset.base
+  const list=$('.item-list')
+  const form=$('.item-filter')
+  const options=$('#options')
+  const sheet=$('.items dialog')
+  const kind=base.split('/')[2].slice(0,-1)
+  const relative=new Intl.RelativeTimeFormat(fa?'fa':'en',{numeric:'auto'})
+  const day=Math.floor(Date.now()/86400000)
+  function decorate() {
+    list.querySelectorAll('time').forEach(t=>{
+      t.textContent=relative.format(Math.floor(Date.parse(t.dateTime)/86400000)-day,'day')
+    })
+    list.querySelectorAll('.item-row').forEach((li,i)=>{
+      li.id='row-'+i
+      const a=li.querySelector('a')
+      const url=new URL(a.href)
+      url.searchParams.set('from',location.pathname+location.search+'#'+li.id)
+      a.href=url
+    })
+    const target=document.getElementById(location.hash.slice(1)||history.state?.itemRow||'')
+    if (target) target.scrollIntoView({block:'center'})
   }
-  retain()
-  const form = document.querySelector('.item-filter')
-  if (!form) return
-  const fields = {kind:'kind', status:'status', project:'projects', topic:'topics', language:'languages', reviewed:'review'}
-  const selects = [...form.querySelectorAll('select')]
-  const labels = JSON.parse(document.getElementById('item-labels').textContent)
-  const names = new Map()
-  for (const el of selects) {
-    for (const op of el.options) {
-      names.set(el.name + '/' + op.value, op.text.replace(/ \([0-9۰-۹]+\)$/, ''))
-    }
+  list.addEventListener('click',event=>{
+    const row=event.target.closest('.item-row')
+    if (row && event.target.closest('a')) history.replaceState({...history.state,itemRow:row.id},'')
+  })
+  let p, rows, cfg, loading
+  const tr=k=>cfg.words[k]
+  const params=()=>new URLSearchParams(location.search||(location.pathname===base?'':root.dataset.query))
+  const address=q=>base+(q.size?'?'+q:'')
+  function changed(key,value) {
+    const q=new URLSearchParams(p)
+    q.delete('page')
+    if (!value || key==='tab' && value==='open' || key==='sort' && value==='active') q.delete(key)
+    else q.set(key,value)
+    return q
   }
-  const fa = document.documentElement.lang === 'fa'
-  const number = n => fa ? n.toLocaleString("fa-IR",{useGrouping:false}) : String(n)
-  const tr = (key, value) => names.get(key + '/' + value) || value
-  const norm = s => s.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\s\u200c]+/g,' ')
-  const calendar = new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'UTC'})
-  const values = (row,k) => [].concat(row[fields[k]])
-  const local = (r,k) => fa && r[k+'_fa'] || r[k]
-  function node(tag, cls, text) {
-    const el = document.createElement(tag)
-    el.className = cls
-    if (text) el.textContent = text
-    return el
-  }
-  function entry(r) {
-    const item = node('li','item-row')
-    const h = node('h2','')
-    const a = node('a','',local(r,'title'))
-    const translated = fa && r.languages.includes('fa')
-    a.href = translated ? r.url.replace(/^\/en\//,'/fa/') : r.url
-    const summary = node('p','item-summary',local(r,'summary'))
-    if (fa && !r.title_fa) { a.lang = 'en'; a.dir = 'ltr' }
-    if (fa && !r.summary_fa) { summary.lang = 'en'; summary.dir = 'ltr' }
+  function drawRow(r,pin) {
+    const row=el('li','item-row')
+    const mark=el('span','item-mark '+r.state)
+    mark.setAttribute('role','img')
+    mark.setAttribute('aria-label',cfg.states[r.state])
+    const body=el('div')
+    if (pin && r.pinned) body.append(el('small','',tr('Pinned by the steward')))
+    const h=el('h2')
+    const suffix=fa && !r.languages.includes('fa')?' '+tr(r.title_fa?'(in English)':'(not translated yet)'):''
+    const a=link(href(r),local(r,'title')+suffix)
+    a.dir='auto'
     h.append(a)
-    const meta = node('div','item-meta')
-    for (const k of ['kind','status','review']) {
-      meta.append(node('span','item-'+k,tr(k==='review'?'reviewed':k,r[k])))
+    const summary=el('p','item-summary',local(r,'summary'))
+    summary.dir='auto'
+    const meta=el('div','item-meta')
+    const first=r.counts.metoo ? num(r.counts.metoo)+' '+tr('Me too').toLowerCase()
+      : num(r.counts.replies)+' '+tr('Replies').toLowerCase()
+    meta.append(el('span','mobile',first+' · '),cfg.standing[r.status+'/'+r.state+'/'+Number(!!r.counts.facts)])
+    const labels=cfg.choices
+    if (r.origin) meta.append(' · '+labels.origin[r.origin])
+    if (r.tabs.includes('help')) {
+      const needs=r.needs.slice(0,2).map(k=>labels.needs[k].toLowerCase()).join(fa?'، ':', ')
+      meta.append(' · ',el('strong','',tr('Needs')+' '+needs))
     }
-    const counts = Object.entries(r.counts).map(([k,n])=>labels[k]+' '+number(n))
-    const time = node('time','',labels.Updated+' '+(r.updated ? fa ? calendar.format(new Date(r.updated)) : r.updated : '—'))
-    time.dateTime = r.updated || ''
-    meta.append(node('span','item-project',r.projects.map(p=>tr('project',p)).join(' · ')),
-      node('span','item-counts',counts.join(' · ')),time,node('span','',fa && !translated ? labels['Only in English'] : ''))
-    item.append(h,summary,meta)
-    return item
+    meta.append(' · '+(p.has('area') && r.project.length ? labels.project[r.project[0]] : labels.area[r.area]))
+    if (r.updated) {
+      const time=el('time')
+      time.dateTime=r.updated
+      meta.append(' · '+tr('Changed')+' ',time)
+    }
+    if (r.writer) meta.append(' · '+tr('By')+' ',el('bdi','',r.writer+' ('+tr('AI')+')'))
+    if (r.review==='reviewed') meta.append(' · '+tr('reviewed'))
+    body.append(h,summary,meta)
+    row.append(mark,body,el('div','item-counts',first+' · '+num(r.counts.linked)+' '+tr('Links').toLowerCase()))
+    return row
   }
-  const root = location.pathname
-  const sorts = {
-    newest:(a,b)=>(b.created||'').localeCompare(a.created||''),
-    linked:(a,b)=>b.counts.linked-a.counts.linked,
-    help:(a,b)=>(a.review==='reviewed')-(b.review==='reviewed') ||
-      (a.counts.answers>0)-(b.counts.answers>0) || a.counts.contributors-b.counts.contributors
+  function controls() {
+    if (!form) return
+    const more=el('details','more')
+    more.append(el('summary','',tr('More filters')))
+    const advanced=el('div','menu')
+    more.append(advanced)
+    for (const [key,choices] of Object.entries(cfg.choices)) {
+      const group=el('details')
+      const menu=el('div','menu')
+      group.append(el('summary','',tr(key)),menu)
+      if (Object.keys(choices).length>8) {
+        const input=el('input')
+        input.type='search'
+        input.placeholder=tr(key)
+        input.setAttribute('aria-label',tr(key))
+        input.oninput=()=>{
+          for (const label of menu.querySelectorAll('label')) label.hidden=!norm(label.textContent).includes(norm(input.value))
+        }
+        menu.append(input)
+      }
+      for (const [value,name] of Object.entries(choices)) {
+        const input=el('input')
+        input.type='checkbox'
+        input.name=key
+        input.value=value
+        const label=el('label')
+        label.append(input,name,el('span'))
+        menu.append(label)
+      }
+      ;(['area','status','needs','origin'].includes(key)?options:advanced).append(group)
+    }
+    options.append(more)
+    const sort=el('select')
+    sort.setAttribute('aria-label',tr('Sort'))
+    sort.name='sort'
+    for (const [v,text] of Object.entries(cfg.sort)) sort.add(new Option(tr('Sort')+' · '+text,v))
+    options.append(sort)
+    options.onchange=({target:t})=>{
+      const q=changed(t.name,t.value)
+      if (t.type==='checkbox') {
+        q.delete(t.name)
+        for (const input of options.querySelectorAll(':checked')) {
+          if (input.name===t.name) q.append(t.name,input.value)
+        }
+      }
+      if (sheet.open) {
+        p=q
+        updateCounts(select(rows,q))
+      } else navigate(q)
+    }
+    $('#filter').onclick=()=>{
+      sheet.prepend(options)
+      sheet.showModal()
+    }
+    $('#apply').onclick=()=>{ sheet.close(); navigate(p) }
+    sheet.onclose=()=>form.append(options)
+    sheet.oncancel=()=>{ p=params(); render() }
+    document.addEventListener('click',e=>{
+      if (!sheet.open) for (const d of options.querySelectorAll('details[open]')) if (!d.contains(e.target)) d.open=false
+    })
+    form.hidden=false
+    $('.browse').hidden=true
   }
-  let rows
-  function url(page) {
-    const params = new URLSearchParams()
-    for (const [k,v] of new FormData(form)) if (v && !(k==='sort' && v==='recent')) params.set(k,v)
-    if (page>1) params.set('page',page)
-    return root+(params.size?'?'+params:'')
+  function updateCounts({matches,facets}) {
+    if (!form) return
+    for (const input of options.querySelectorAll('input[type=checkbox]')) {
+      input.checked=p.getAll(input.name).includes(input.value)
+      input.parentNode.lastChild.textContent=' ('+num(facets[input.name].get(input.value)||0)+')'
+    }
+    $('#apply').textContent=tr('Show results')+' ('+num(matches.length)+')'
+    options.querySelector('select').value=p.get('sort')||'active'
   }
-  function render(page) {
-    const q = norm(form.elements.q.value.trim())
-    const counts = Object.fromEntries(Object.keys(fields).map(k=>[k,new Map()]))
-    const selected = Object.keys(fields).filter(k=>form.elements[k].value)
-    const matches = []
-    for (const {r,text} of rows) {
-      if (!text.includes(q)) continue
-      const failed = selected.filter(k=>!values(r,k).includes(form.elements[k].value))
-      if (!failed.length) matches.push(r)
-      for (const k of failed.length===0 ? Object.keys(fields) : failed.length===1 ? failed : []) {
-        const c = counts[k]
-        for (const v of ['',...values(r,k)]) c.set(v,(c.get(v)||0)+1)
+  function chips() {
+    if (!form) return
+    const box=$('#chips')
+    box.replaceChildren()
+    for (const [k,v] of p) {
+      if (!fields.includes(k) && !['q','person'].includes(k)) continue
+      const btn=el('button','',(cfg.choices[k]?.[v]||v)+' ×')
+      btn.onclick=()=>{
+        const q=new URLSearchParams(p)
+        q.delete(k,v)
+        q.delete('page')
+        navigate(q)
+      }
+      box.append(btn)
+    }
+    if (box.childElementCount) box.append(link(address(changedTab()),tr('Clear filters')))
+  }
+  function changedTab() {
+    return new URLSearchParams(p.has('tab')?{tab:p.get('tab')}:{})
+  }
+  function render() {
+    const result=select(rows,p)
+    const {matches,counts,pin}=result
+    const tab=p.get('tab')||'open'
+    updateCounts(result)
+    chips()
+    if (form) $('[name=q]').value=p.get('q')||''
+    $('.selection')?.remove()
+    for (const a of root.querySelectorAll('[data-tab]')) {
+      const key=a.dataset.tab
+      a.href=address(changed('tab',key))
+      if (key===tab) a.setAttribute('aria-current','page')
+      else a.removeAttribute('aria-current')
+      a.querySelector('span').textContent=num(counts[key])
+    }
+    const total=matches.length
+    const pages=Math.ceil(total/50)
+    const page=Math.max(1,Math.min(pages,Math.floor(+p.get('page'))||1))
+    const start=(page-1)*50
+    const status=$('.item-total span')
+    status.textContent=tr('{a} to {b} of {n}').replace('{a}',num(start+1)).replace('{b}',num(Math.min(start+50,total))).replace('{n}',num(total))
+    if (!total) {
+      const filtered=fields.some(k=>p.has(k))||p.has('q')||p.has('person')
+      status.textContent=filtered?tr('Nothing matches these filters.'):cfg.empty[tab]
+      for (const key of ['open','closed']) if (counts[key]) {
+        status.append(' ',link(address(changed('tab',key)),tr('{n} matches in {tab}').replace('{n}',num(counts[key])).replace('{tab}',cfg.tabs[key])))
+      }
+      if (filtered) status.append(' ',link(address(changedTab()),tr('Clear filters')))
+      status.append(' ',link(base,tr('See all')))
+    }
+    const slice=matches.slice(start,start+50)
+    list.start=start+1
+    list.replaceChildren(...slice.map(r=>drawRow(r,pin)))
+    const map=p.has('map')
+    $('.item-map').href=address(changed('map',map?'':'1'))
+    $('.item-map').textContent=tr(map?'List':'Map of this selection')
+    list.classList.toggle('map',map)
+    if (map && total) {
+      status.textContent=tr('{a} of {n} shown').replace('{a}',num(slice.length)).replace('{n}',num(total))
+      status.append(' ',link('/explore/#/map',tr('Explorer')))
+      // Draw the same page as a tree. Branches are areas, leaves retain item links.
+      const branches=new Map()
+      for (const [i,r] of slice.entries()) {
+        if (!branches.has(r.area)) branches.set(r.area,[])
+        branches.get(r.area).push(list.children[i])
+      }
+      list.replaceChildren()
+      for (const [area,leaves] of branches) {
+        const branch=el('li','branch')
+        const children=el('ol')
+        children.append(...leaves)
+        branch.append(el('h3','',cfg.choices.area[area]+' · '+num(leaves.length)),children)
+        list.append(branch)
       }
     }
-    for (const el of selects) if (counts[el.name]) {
-      for (const op of el.options) op.text = tr(el.name,op.value)+' ('+number(counts[el.name].get(op.value)||0)+')'
-    }
-    const cmp = sorts[form.elements.sort.value]
-    if (cmp) matches.sort(cmp)
-    const pages = Math.ceil(matches.length/50)
-    page = Math.max(1,Math.min(pages,Math.floor(page)||1))
-    list.start = (page-1)*50+1
-    list.replaceChildren(...matches.slice(list.start-1,page*50).map(entry))
-    document.querySelector('.item-total').textContent = labels.Results+' '+number(matches.length)+' · '+labels.Page+' '+number(page)
-    const nav = document.querySelector('.item-pages')
+    const nav=$('#paging')
     nav.replaceChildren()
-    for (const n of [page-1,page+1]) if (n>=1 && n<=pages) {
-      const a = node('a','',n<page?labels.Previous:labels.Next)
-      a.href = url(n)
-      nav.append(a)
+    if (pages>1) {
+      const pager=el('nav','item-pages')
+      const add=(n,text)=>{
+        const a=link(address(changed('page',n===1?'':n)),text)
+        if (n===page) a.setAttribute('aria-current','page')
+        pager.append(a)
+      }
+      if (page>1) add(page-1,tr('Previous'))
+      let last=0
+      for (const n of new Set([1,page-1,page,page+1,pages])) if (n>0 && n<=pages) {
+        if (n>last+1) pager.append('…')
+        add(n,num(n))
+        last=n
+      }
+      if (page<pages) add(page+1,tr('Next'))
+      nav.append(pager)
     }
-    retain()
+    decorate()
   }
-  const endpoint = root.endsWith('/ideas/') ? '/api/items.json'
-    : '/api/items/'+(root.endsWith('/questions/')?'question':'problem')+'.json'
-  fetch(endpoint).then(res=>res.json()).then(data=>{
-    rows = data.filter(r=>root.endsWith('/ideas/') ? ['idea','proposal','decision'].includes(r.kind)
-      : root.endsWith('/'+r.kind+'s/')).map(r=>({r,text:norm([r.title,r.title_fa,r.summary,r.summary_fa,
-        ...r.projects,...r.topics,...r.projects.map(p=>tr('project',p)),...r.topics.map(t=>tr('topic',t))].join(' '))}))
-    for (const el of form.elements) if (el.name && state.has(el.name)) {
-      el.value = state.get(el.name)
-      if (el.selectedIndex===-1) el.selectedIndex=0
+  async function load() {
+    const endpoint='/api/items/'+kind
+    const [data,summaries]=await Promise.all([json(endpoint+'.json'),json(endpoint+'-summaries.json')])
+    rows=prepare(data,summaries,cfg)
+  }
+  function navigate(query,replace=false) {
+    p=query
+    history[replace?'replaceState':'pushState'](null,'',address(p))
+    refresh()
+  }
+  function refresh() {
+    loading ||= load()
+    loading.then(render).catch(()=>{
+      $('.item-total span').replaceChildren(link(base+'browse/',tr('Try browsing without search.')))
+    })
+  }
+  p=params()
+  decorate()
+  json(base+'labels.json').then(data=>{
+    cfg=data
+    controls()
+    if (form) {
+      $('[name=q]').oninput=e=>navigate(changed('q',e.target.value),p.has('q'))
+      updateCounts({matches:{length:cfg.total},facets:Object.fromEntries(fields.map(k=>[k,new Map(Object.entries(cfg.counts[k]||{}))]))})
     }
-    function update(event) {
-      event.preventDefault()
-      history.replaceState(null,'',url(1))
-      render(1)
-    }
-    form.addEventListener('submit',update)
-    form.addEventListener('input',update)
-    render(state.get('page'))
-    form.hidden = false
-  }).catch(()=>{ form.hidden=true })
+    root.addEventListener('click',e=>{
+      const a=e.target.closest('a')
+      if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
+      if (a.dataset.tab) {
+        e.preventDefault()
+        navigate(changed('tab',a.dataset.tab))
+      } else if (a.closest('.item-pages')) {
+        e.preventDefault()
+        navigate(a.pathname===base?new URLSearchParams(a.search):changed('page',a.pathname.match(/\/page\/(\d+)/)?.[1]))
+        $('.item-tabs').scrollIntoView()
+      } else if (a.matches('.item-map')) {
+        e.preventDefault()
+        navigate(changed('map',p.has('map')?'':'1'))
+      }
+    })
+    window.addEventListener('popstate',()=>{ p=params(); refresh() })
+    if (location.search || root.dataset.query) refresh()
+    root.dataset.ready='true'
+  })
 })()

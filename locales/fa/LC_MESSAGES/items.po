@@ -1437,7 +1437,7 @@ msgstr "بیشترین پیوند"
 
 # AI draft: Codex, not reviewed by a person
 msgid "Needs help"
-msgstr "نیازمند کمک"
+msgstr "کمک می‌خواهد"
 
 # AI draft: Codex, not reviewed by a person
 msgid "AI draft"
@@ -1485,7 +1485,7 @@ msgstr "در حال انجام"
 
 # AI draft: Codex, not reviewed by a person
 msgid "Answered"
-msgstr "پاسخ‌داده‌شده"
+msgstr "پاسخ داده‌شده"
 
 # AI draft: Codex, not reviewed by a person
 msgid "Drafted"
@@ -1501,7 +1501,7 @@ msgstr "کنارگذاشته‌شده"
 
 # AI draft: Codex, not reviewed by a person
 msgid "Changed"
-msgstr "تغییریافته"
+msgstr "تغییر"
 
 # AI draft: Codex, not reviewed by a person
 msgid "Answers"
@@ -1509,7 +1509,7 @@ msgstr "پاسخ‌ها"
 
 # AI draft: Codex, not reviewed by a person
 msgid "Links"
-msgstr "پیوندها"
+msgstr "پیوند"
 
 # AI draft: Codex, not reviewed by a person
 msgid "Facts"
@@ -1525,7 +1525,7 @@ msgstr "مشارکت‌کنندگان"
 
 # AI draft: Codex, not reviewed by a person
 msgid "Updated"
-msgstr "به‌روزرسانی"
+msgstr "به‌روز شد"
 
 # AI draft: Codex, not reviewed by a person
 msgid "Previous"
@@ -1561,7 +1561,7 @@ msgstr "موارد مرتبط"
 
 # AI draft: Codex, not reviewed by a person
 msgid "No linked items"
-msgstr "مورد مرتبطی نیست"
+msgstr "مورد پیوندی ندارد"
 
 # AI draft: Codex, not reviewed by a person
 msgid "Follow site"
@@ -1662,3 +1662,403 @@ msgstr "در تایوان مشارکت آنلاین مردم گاهی به تغ�
 # AI draft: Codex, not reviewed by a person
 msgid "Taiwan's digital democracy (case study)"
 msgstr "دموکراسی دیجیتال در تایوان"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Every row is an AI draft unless it says “Checked by a person”."
+msgstr "هر ردیف پیش‌نویس هوش مصنوعی است، مگر آنکه نوشته باشد «بررسی‌شده به دست انسان»."
+
+# AI draft: Codex, not reviewed by a person
+msgid "What is wrong or unknown, and what answers it."
+msgstr "آنچه نادرست یا ناشناخته است و پاسخی که می‌توان به آن داد."
+
+# AI draft: Codex, not reviewed by a person
+msgid "Questions from papers and readers, with the answers so far."
+msgstr "پرسش‌های مقاله‌ها و خوانندگان همراه با پاسخ‌های کنونی."
+
+# AI draft: Codex, not reviewed by a person
+msgid "What people propose and what is being built."
+msgstr "پیشنهاد‌های افراد و آنچه در حال ساخت است."
+
+# AI draft: Codex, not reviewed by a person
+msgid "New"
+msgstr "تازه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Active"
+msgstr "فعال"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Closed"
+msgstr "بسته‌شده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "General"
+msgstr "عمومی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A paper"
+msgstr "یک مقاله"
+
+# AI draft: Codex, not reviewed by a person
+msgid "From"
+msgstr "از"
+
+# AI draft: Codex, not reviewed by a person
+msgid "(in English)"
+msgstr "(به انگلیسی)"
+
+# AI draft: Codex, not reviewed by a person
+msgid "(not translated yet)"
+msgstr "(هنوز ترجمه نشده)"
+
+# AI draft: Codex, not reviewed by a person
+msgid "By invitation"
+msgstr "با دعوت"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Not open yet"
+msgstr "هنوز باز نیست"
+
+# AI draft: Codex, not reviewed by a person
+msgid "List"
+msgstr "فهرست"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Map of this selection"
+msgstr "نقشهٔ همین انتخاب"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Explorer"
+msgstr "کاوشگر"
+
+# AI draft: Codex, not reviewed by a person
+msgid "{a} of {n} shown"
+msgstr "{a} از {n} نمایش داده شده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Area"
+msgstr "حوزه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Needs"
+msgstr "نیاز دارد به"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Checked"
+msgstr "بررسی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "More filters"
+msgstr "فیلتر‌های بیشتر"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Filter"
+msgstr "فیلتر"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Clear filters"
+msgstr "پاک کردن فیلتر‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Show results"
+msgstr "نمایش نتیجه‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Oldest"
+msgstr "قدیمی‌ترین"
+
+# AI draft: Codex, not reviewed by a person
+msgid "{a} to {b} of {n}"
+msgstr "{a} تا {b} از {n}"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Copy link to this view"
+msgstr "کپی پیوند این نما"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Being worked on"
+msgstr "در دست کار"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Draft answer"
+msgstr "پاسخ پیش‌نویس"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Done"
+msgstr "انجام‌شده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Set aside"
+msgstr "کنار گذاشته‌شده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Being built"
+msgstr "در حال ساخت"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Step {a} of 5"
+msgstr "گام {a} از ۵"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A view"
+msgstr "دیدگاه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A proposal"
+msgstr "پیشنهاد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A check by a person"
+msgstr "بررسی انسانی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "A Farsi text"
+msgstr "متن فارسی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "An owner"
+msgstr "مسئول"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Sources"
+msgstr "منبع"
+
+# AI draft: Codex, not reviewed by a person
+msgid "By"
+msgstr "از"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Replies"
+msgstr "پاسخ"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Checked by a person"
+msgstr "بررسی‌شده به دست انسان"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Pinned by the steward"
+msgstr "سنجاق‌شده به دست مسئول سایت"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Nothing matches these filters."
+msgstr "چیزی با این فیلتر‌ها پیدا نشد."
+
+# AI draft: Codex, not reviewed by a person
+msgid "Nothing is waiting for help right now. Every open item has what it needs for its next step."
+msgstr "اکنون چیزی منتظر کمک نیست. هر مورد باز آنچه برای گام بعدی‌اش لازم است دارد."
+
+# AI draft: Codex, not reviewed by a person
+msgid "Nothing new in the last 14 days. See what is active, or all."
+msgstr "در ۱۴ روز گذشته چیز تازه‌ای نبوده است. موارد فعال یا همه را ببینید."
+
+# AI draft: Codex, not reviewed by a person
+msgid "Nothing active in the last 14 days."
+msgstr "در ۱۴ روز گذشته فعالیتی نبوده است."
+
+# AI draft: Codex, not reviewed by a person
+msgid "Nothing closed yet."
+msgstr "هنوز چیزی بسته نشده است."
+
+# AI draft: Codex, not reviewed by a person
+msgid "Nothing open yet."
+msgstr "هنوز چیزی باز نیست."
+
+# AI draft: Codex, not reviewed by a person
+msgid "See all"
+msgstr "دیدن همه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "{n} matches in {tab}"
+msgstr "{n} مورد در «{tab}»"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Is it one of these?"
+msgstr "آیا یکی از این‌هاست؟"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Raise a problem"
+msgstr "طرح مسئله"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Title"
+msgstr "عنوان"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Describe the problem"
+msgstr "مسئله را شرح دهید"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Preview only. Nothing is sent."
+msgstr "فقط پیش‌نمایش است. چیزی فرستاده نمی‌شود."
+
+# AI draft: Codex, not reviewed by a person
+msgid "Same as"
+msgstr "همان"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Help with this problem"
+msgstr "کمک به این مسئله"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Help with this question"
+msgstr "کمک به این پرسش"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Help with this idea"
+msgstr "کمک به این ایده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "How to take part"
+msgstr "چگونه شرکت کنیم"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Copy link"
+msgstr "کپی پیوند"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Copied"
+msgstr "کپی شد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Overview"
+msgstr "نگاه کلی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Discussion"
+msgstr "گفت‌وگو"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Linked"
+msgstr "پیوند‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "People"
+msgstr "افراد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Details"
+msgstr "جزئیات"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Discussion is not open yet. When it opens, a person reads every message before it is shown, and every thread ends with an outcome."
+msgstr "گفت‌وگو هنوز باز نیست. وقتی باز شود، هر پیام پیش از نمایش به دست یک انسان خوانده می‌شود و هر رشته با یک نتیجه بسته می‌شود."
+
+# AI draft: Codex, not reviewed by a person
+msgid "See all {n} linked items as a list"
+msgstr "دیدن هر {n} پیوند در فهرست"
+
+# AI draft: Codex, not reviewed by a person
+msgid "All changes"
+msgstr "همهٔ تغییر‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Owner"
+msgstr "مسئول"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Topics"
+msgstr "موضوع‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Languages"
+msgstr "زبان‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Cite as"
+msgstr "ارجاع"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Raised by"
+msgstr "طرح از"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Written by"
+msgstr "نوشتهٔ"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Recorded"
+msgstr "ثبت شد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "AI"
+msgstr "هوش مصنوعی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Not recorded"
+msgstr "ثبت نشده است"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Related questions"
+msgstr "پرسش‌های مرتبط"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Related ideas"
+msgstr "ایده‌های مرتبط"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Related problems"
+msgstr "مسئله‌های مرتبط"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Proposals"
+msgstr "پیشنهاد‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Decisions"
+msgstr "تصمیم‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Explorations"
+msgstr "بررسی‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Exploration"
+msgstr "بررسی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Maintainer"
+msgstr "نگهدارنده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Everything on one page"
+msgstr "همه در یک صفحه"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Search these problems"
+msgstr "جست‌وجو در مسئله‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Search these ideas"
+msgstr "جست‌وجو در ایده‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Search these questions"
+msgstr "جست‌وجو در پرسش‌ها"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Try browsing without search."
+msgstr "فهرست را بدون جست‌وجو ببینید."
+
+# AI draft: Codex, not reviewed by a person
+msgid "Asking a question is not open yet."
+msgstr "پرسیدن هنوز باز نیست."
+
+# AI draft: Codex, not reviewed by a person
+msgid "Adding an idea is not open yet."
+msgstr "افزودن ایده هنوز باز نیست."
+
+# AI draft: Codex, not reviewed by a person
+msgid "Unchecked"
+msgstr "بررسی‌نشده"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Me too"
+msgstr "من هم"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Raised by this person"
+msgstr "طرح‌شده به دست این فرد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Worked on by this person"
+msgstr "با همکاری این فرد"

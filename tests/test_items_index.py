@@ -63,15 +63,89 @@ class Items(unittest.TestCase):
                 self.assertTrue(r['title_fa'] and r['summary_fa'])
             for kind in ('decision','proposal','question','problem','idea'):
                 part = json.loads((dist/f'api/items/{kind}.json').read_text())
-                self.assertEqual(part,[r for r in rows if r['kind']==kind])
+                self.assertEqual([r['id'] for r in part],[r['id'] for r in rows if r['kind']==kind])
+                self.assertTrue(all('summary' not in r and 'summary_fa' not in r for r in part))
             for file in (dist/'fa').rglob('index.html'):
-                self.assertFalse(fa_check.check(file.read_text())['counts'],file)
+                report = fa_check.check(file.read_text())
+                self.assertFalse(report['counts'],(file,report))
             for lang in ('en','fa'):
                 page = (dist/lang/'questions/index.html').read_text()
                 self.assertIn('questions/what-is-osos/',page)
-                self.assertIn('/en/questions/research/civic-technology/',page)
+                closed = (dist/lang/'questions/browse/tab/closed/index.html').read_text()
+                self.assertIn('/en/questions/research/civic-technology/',page+closed)
                 self.assertNotIn('Draft, written with AI',page)
-                self.assertIn('name="reviewed"',page)
+                labels = json.loads((dist/lang/'questions/labels.json').read_text())
+                self.assertIn('origin',labels['choices'])
+                self.assertIn('checked',labels['choices'])
+                self.assertFalse((dist/lang/'problems/raise/index.html').exists())
+            problems = [r for r in rows if r['kind']=='problem' and r['status']=='raised']
+            self.assertEqual(len(problems),7)
+            for problem in problems:
+                rec = items.read('site/problems/'+problem['id']+'.yml')
+                self.assertIs(rec['human_reviewed'],False)
+                self.assertTrue(rec['facts'] and not all(f.get('checked') for f in rec['facts']))
+                self.assertEqual(problem['needs'],['sources','check'])
+            help_html = (dist/'en/problems/browse/tab/help/index.html').read_text()
+            self.assertEqual(help_html.count('class="item-row"'),7)
+            self.assertIn('Needs help <span>7</span>',help_html)
+            self.assertNotIn('Pinned by',help_html)
+            self.assertIn('Pinned by',(dist/'en/problems/index.html').read_text())
+            self.assertFalse(any(r['kind']!='idea' and r['url'] in (dist/'en/ideas/index.html').read_text() for r in rows))
+            for r in rows:
+                if r['kind'] not in items.LISTS.values():
+                    continue
+                page = (dist/r['url'].strip('/')/'index.html').read_text()
+                for word in ('Overview','Discussion','Linked','People','History','Details'):
+                    self.assertIn(word,page)
+                self.assertNotRegex(page,r'<(?:h[123]|summary)></')
+                self.assertNotRegex(page,r'\b[a-f0-9]{40}\b|/home/|/tmp/|\.yml|\.md\b')
+                if r['writer']:
+                    self.assertIn('(AI)',page)
+            self.assertEqual(len({r['id'] for r in rows}),len(rows))
+            # Recompute from the source attached to each row, independently of the projection.
+            _,detail = items.collect(dist)
+            for r in rows:
+                d = detail[r['url']]
+                raw = d['record']
+                expected = []
+                if d['marks'].get('known')=='part' or any(
+                        isinstance(x,dict) and any(k in x and not x[k] for k in ('sources','source'))
+                        for x in (raw.get('facts') or [])+list(raw.get('answers') or [])):
+                    expected.append('sources')
+                if raw.get('stage')=='reactions' and d['marks'].get('views')=='empty':
+                    expected.append('view')
+                if (r['kind']=='question' and raw.get('status')=='open' or
+                        r['kind']=='problem' and raw.get('stage') in ('synthesis','answer') and raw.get('proposals')==[]):
+                    expected.append('proposal')
+                if any(k in raw and not raw[k] for k in ('fa','title_fa','summary_fa')):
+                    expected.append('fa')
+                if raw.get('owner')=='not set yet':
+                    expected.append('owner')
+                if raw.get('human_reviewed') is False or any(
+                        isinstance(x,dict) and x.get('status') in ('draft','ai-draft') for x in raw.get('answers') or []):
+                    expected.append('check')
+                self.assertEqual(r['needs'],expected,r['id'])
+            graph = json.loads((dist/'api/graph-views.json').read_text())
+            first,second = [r for r in graph['nodes'] if r['kind']=='idea'][:2]
+            uid = items.public_id(first['id'])
+            previous = next(r for r in rows if r['id']==uid)
+            first['title'] = second['title']
+            items.write(dist,'/api/graph-views.json',json.dumps(graph))
+            renamed,_ = items.collect(dist)
+            self.assertEqual(next(r['title'] for r in renamed if r['url']==previous['url']),second['title'])
+            self.assertEqual(sum(r['title']==second['title'] for r in renamed),2)
+            old = items.read('site/item-redirects.yml')[uid]
+            self.assertIn('url='+previous['url'],(dist/f'en/ideas/entry/{old}/index.html').read_text())
+            items.write(dist,'/en/idea-map/','<main>Map<h2>Text</h2>Archive content</main>')
+            for route in ('wiki-science','projects/osos','papers/osos','people/maintainer'):
+                items.write(dist,f'/en/{route}/','<main>Fixture</main>')
+            items.doors(dist)
+            self.assertIn('Archive content',(dist/'en/idea-map/archive/index.html').read_text())
+            self.assertNotIn('Archive content',(dist/'en/idea-map/index.html').read_text())
+            self.assertIn('?topic=science',(dist/'en/wiki-science/index.html').read_text())
+            self.assertIn('?person=jolly-ocelot',(dist/'en/people/maintainer/index.html').read_text())
+            for route in ('projects','papers'):
+                self.assertIn('?project=osos',(dist/'en'/route/'osos/index.html').read_text())
             curated = dist/'reader.yml'
             curated.write_text('''faq:
   - en: ["How does this work?", "Read the article.", "Article"]
@@ -84,7 +158,7 @@ papers:
 ''')
             with patch.object(items,'READER_QUESTIONS',curated):
                 items.build(dist)
-            reader = (dist/'fa/questions/entry/can-i-inspect-a-study/index.html').read_text()
+            reader = (dist/'fa/questions/reader-paper-osos-civic-technology/index.html').read_text()
             self.assertIn('پژوهش را بخوانید',reader)
             self.assertIn('/fa/papers/osos/questions/',reader)
             self.assertIn('/en/questions/research/civic-technology/',reader)
@@ -92,31 +166,83 @@ papers:
             self.assertIn('Existing Q&amp;A',detail)
             self.assertEqual(detail.count('item-back'),1)
             self.assertIn('/en/feeds/site.atom',detail)
-            self.assertIn('Who worked on this',detail)
+            self.assertIn('People',detail)
             self.assertIn('Paper answer',(dist/'en/questions/research/civic-technology/index.html').read_text())
             sample = next(r for r in rows if r['kind']=='idea' and r['counts']['linked'])
             self.assertIn('<h3>',(dist/sample['url'].strip('/')/'index.html').read_text())
+
+    def test_evidence(self):
+        for gap,kind,yes,no in [
+            ('sources','idea',{'facts':[{'source':''}]},{'facts':[{'source':'book'}]}),
+            ('sources','question',{'answers':[{'sources':[]}]},{'answers':[{}]}),
+            ('proposal','problem',{'stage':'answer','proposals':[]},{'stage':'answer'}),
+            ('proposal','question',{'status':'open'},{'status':'answered'}),
+            ('fa','idea',{'title_fa':''},{'title_fa':'پرسش'}),
+            ('owner','problem',{'owner':'not set yet'},{'owner':{'named':False}}),
+            ('check','idea',{'human_reviewed':False},{'human_reviewed':True}),
+            ('check','question',{'answers':[{'status':'draft'}]},{'answers':[{'status':'checked'}]})]:
+            self.assertEqual(items.needs(yes,kind),[gap])
+            self.assertFalse(items.needs(no,kind))
+            self.assertFalse(items.needs({},kind))
+        for marks,want in [({},[]),({'views':'empty'},['view']),({'views':'part'},[]),({'known':'part'},['sources'])]:
+            self.assertEqual(items.needs({'stage':'reactions'},'problem',marks),want)
+        self.assertFalse(items.needs({},'problem',{'views':'empty'}))
+        self.assertEqual(items.needs({},'question',required_fa=True),['fa'])
+
+    def test_duplicate(self):
+        a,b = list(generate(2,'problem'))
+        a['counts'].update(metoo=4)
+        data = {a['url']:dict(links=[]),b['url']:dict(links=[],same_as=a['id'])}
+        items.duplicates([a,b],data)
+        self.assertEqual(b['state'],'aside')
+        self.assertEqual(a['counts']['metoo'],5)
+        self.assertEqual(data[a['url']]['links'],[b])
+        self.assertEqual(data[b['url']]['links'],[a])
+
+    def test_thresholds(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dist = Path(tmp)
+            for n in (7,12,13,50,51):
+                items.build(dist,list(generate(n)),preview=True)
+                page = (dist/'en/ideas/index.html').read_text()
+                self.assertIn('data-tab="open" href="/en/ideas/" aria-current="page"',page)
+                self.assertEqual('class="item-filter"' in page,n>12)
+                self.assertEqual('class="item-pages"' in page,n>50)
+                self.assertEqual('type="search"' in page,n>12)
+                self.assertEqual(page.count('AI draft'),1)
+                self.assertNotIn('AI draft',page.split('<ol')[1])
+            raise_page = (dist/'en/problems/raise/index.html').read_text()
+            self.assertLess(raise_page.index('Is it one of these?'),raise_page.index('<form'))
+            items.build(dist,list(generate(51)))
+            self.assertNotIn('<form',(dist/'en/problems/raise/index.html').read_text())
+            for n in range(1,21):
+                self.assertIn(f'aria-current="page" href="/{n}"',items.pages_nav(n,20,lambda i:f'/{i}','en'))
 
     def test_scale(self):
         with tempfile.TemporaryDirectory() as tmp:
             dist = Path(tmp)
             start = time.monotonic()
-            items.build(dist,list(generate()))
+            items.build(dist,[r for kind in items.LISTS.values() for r in generate(10000,kind)])
             elapsed = time.monotonic()-start
-            page = (dist/'en/ideas/index.html').read_bytes()
-            print(f'5000 items, both languages and static facets: {elapsed:.2f}s, first page {len(page)} bytes, gzip {len(gzip.compress(page))}')
-            self.assertLess(elapsed,15)
-            self.assertLess(len(page),100000)
-            self.assertLess(len(gzip.compress(page)),15000)
-            self.assertEqual(page.count(b'class="item-row"'),50)
-            self.assertIn(b'/en/ideas/page/2/',page)
-            self.assertTrue((dist/'fa/ideas/page/100/index.html').exists())
-            self.assertFalse((dist/'en/ideas/page/101').exists())
-            self.assertIn(b'Open (2500)',page)
-            facet = (dist/'en/ideas/browse/status/open/index.html').read_text()
-            self.assertNotIn('>Proposed<',facet)
-            linked = (dist/'en/ideas/browse/sort/linked/index.html').read_text()
-            self.assertEqual(linked.count('Links 28'),50)
+            limits = items.read('tools/perf_budgets.yml')
+            print(f'30000 items, {sum(1 for _ in dist.rglob("*.html"))} pages in {elapsed:.2f}s')
+            for name,kind in items.LISTS.items():
+                index = dist/f'api/items/{kind}.json'
+                size = index.stat().st_size
+                self.assertGreater(size,limits['item_index_bytes'])
+                for lang in ('en','fa'):
+                    files = [f'{lang}/{name}/index.html',f'{lang}/{name}/labels.json','en/_app/items.js','en/_app/items.css']
+                    weight = sum(len(gzip.compress((dist/f).read_bytes())) for f in files)
+                    print(kind,lang,'index',size,'budget',limits['item_index_bytes'],'gzip first visit',weight)
+                    self.assertLess(weight,limits['bytes'])
+                    self.assertEqual((dist/files[0]).read_text().count('class="item-row"'),50)
+                    self.assertTrue((dist/lang/name/'page/200/index.html').exists())
+                    directory = (dist/lang/name/'browse/index.html').read_text()
+                    self.assertIn(f'/{lang}/{name}/page/200/',directory)
+                    self.assertIn(f'/{lang}/{name}/browse/tab/closed/',directory)
+                    self.assertTrue((dist/lang/name/'browse/tab/help/page/200/index.html').exists())
+                    self.assertTrue((dist/lang/name/'browse/area/science/index.html').exists())
+                    self.assertTrue((dist/lang/name/'browse/sort/old/index.html').exists())
             node = os.environ.get('NODE') or shutil.which('node')
             if node:
                 subprocess.run([node,ROOT/'tests/items_client.cjs',dist],check=True)

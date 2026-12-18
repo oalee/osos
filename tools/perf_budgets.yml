@@ -5,3 +5,6 @@ blocking: 0
 missing_dimensions: 0
 oversized: 0
 font_display_missing: 0
+# Per-kind warning thresholds for the optional read-only query service.
+item_index_bytes: 300000
+item_index_rows: 2000
