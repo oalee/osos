@@ -1,0 +1,134 @@
+<!doctype html>
+<!-- Mock for docs/design/items-at-scale.md, section 6. AI draft (claude-fable-5-2), not reviewed by a person. Not a page of the site.
+     The problem is real (site/problems/results-that-do-not-replicate.yml); the people, replies, dates and counts are invented.
+     ?lang=en|fa  &discussion=on|off (off is the state at launch: the switch is off) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock: the item page</title>
+<style>
+:root{--bg:#fbfaf7;--panel:#fff;--text:#1d1f23;--muted:#585d65;--line:#d9d5cb;--accent:#1f5f8b;--accent-bg:#e6f0f7;--warn:#7a4b00;--warn-bg:#fbf1dc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Vazirmatn","Noto Sans Arabic",sans-serif;overflow-x:hidden}
+a{color:var(--accent)}button{font:inherit;color:inherit;cursor:pointer}
+.top{display:flex;gap:6px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--line);font-size:16px}
+.top b{font-size:20px;margin-inline-end:14px}.top a{color:var(--text);text-decoration:none;padding:9px 12px;border-radius:8px}.top a.on{background:var(--accent-bg);color:var(--accent)}
+.top .sp{flex:1}.mk{font-size:12px;color:var(--warn);background:var(--warn-bg);border-radius:6px;padding:3px 8px}
+main{max-width:1120px;margin:0 auto;padding:0 16px 60px}
+.crumb{font-size:14.5px;margin:14px 0 6px;color:var(--muted)}
+.kindl{font-size:14.5px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.st{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--accent);background:linear-gradient(to right,var(--accent) 50%,transparent 50%);display:inline-block}
+.pill{border:1px solid var(--accent);color:var(--accent);background:var(--accent-bg);border-radius:999px;padding:1px 10px;font-weight:600;font-size:14px}
+h1{font-size:clamp(25px,4.2vw,34px);line-height:1.18;margin:6px 0 6px;max-width:26em}
+.sum{font-size:18.5px;margin:0 0 8px;max-width:64ch}
+.by{color:var(--muted);font-size:14.5px;margin:0 0 4px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.btn{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:30px;margin-top:8px}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.tabs a{padding:10px 13px;min-height:44px;text-decoration:none;color:var(--text);border-bottom:3px solid transparent;margin-bottom:-1px;display:flex;gap:6px;align-items:center}
+.tabs a[aria-current]{border-color:var(--accent);color:var(--accent);font-weight:600}
+.n{color:var(--muted);font-weight:400;font-size:13.5px}
+section{padding:6px 0 8px}
+h2{font-size:21px;margin:18px 0 6px}
+.steps{list-style:none;margin:10px 0;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);align-items:center}
+.steps li:last-child{border:0}
+.dot{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--accent)}.dot.full{background:var(--accent)}.dot.part{background:linear-gradient(to right,var(--accent) 50%,transparent 50%)}
+.steps small{color:var(--muted);display:block;font-size:13.5px}
+.need{color:var(--warn);background:var(--warn-bg);border-radius:5px;padding:1px 7px;font-size:13.5px;white-space:nowrap}
+.msg{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 14px;margin:8px 0}
+.msg .who{font-size:14px;color:var(--muted);margin-bottom:2px}.msg .who b{color:var(--text)}
+.msg.out{border-color:var(--accent);background:var(--accent-bg)}
+.msg p{margin:0}
+.closed{border:1px dashed var(--line);border-radius:10px;padding:14px 16px;color:var(--muted);background:var(--panel)}
+.lk{list-style:none;margin:0 0 6px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.lk li{padding:9px 14px;border-bottom:1px solid var(--line);display:flex;gap:10px;justify-content:space-between;align-items:baseline}.lk li:last-child{border:0}
+.lk small{color:var(--muted);white-space:nowrap;font-size:13.5px}
+h3{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 4px;font-weight:600}
+[dir=rtl] h3{letter-spacing:0;font-size:15px}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{padding:7px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;font-size:15.5px}.hist time{color:var(--muted);min-width:92px;font-size:14px;padding-top:1px}
+aside{font-size:15.5px}
+aside dl{margin:0;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:4px 14px}
+aside dt{font-size:13px;color:var(--muted);margin-top:10px}aside dd{margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid var(--line)}aside dd:last-child{border:0;margin-bottom:4px}
+.more{font-size:14.5px}
+details.acc{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:8px 0;padding:0 14px}
+details.acc summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:600;cursor:pointer}
+.phone{display:none}
+@media (max-width:860px){
+  body{font-size:16px}.top a:not(.on){display:none}
+  main{padding:0 12px 60px}
+  .cols{display:block}.tabs,.desk{display:none}.phone{display:block}
+  aside{margin-top:0}
+}
+</style>
+</head>
+<body>
+<div class="top" id="top"></div>
+<main id="app"></main>
+<script>
+const P=new URLSearchParams(location.search),fa=P.get('lang')==='fa',lang=fa?'fa':'en',disc=P.get('discussion')!=='off';
+document.documentElement.lang=lang;document.documentElement.dir=fa?'rtl':'ltr';
+const n=x=>fa?Number(x).toLocaleString('fa-IR'):x;
+const W=fa?{
+ door:'مسئله‌ها',mock:'نمونهٔ طراحی',crumb:'مسئله‌ها › علم باز',kind:'مسئله',state:'در دست کار',step:'گام ۲ از ۵: آنچه می‌دانیم',
+ title:'نتیجه‌های منتشرشده‌ای که با تکرار پژوهش پابرجا نمی‌مانند',
+ sum:'وقتی پژوهش‌های منتشرشده تکرار می‌شوند، بسیاری همان نتیجه را نمی‌دهند. خوانندگان، پزشکان و پژوهشگران دیگر به‌آسانی نمی‌توانند بگویند کدام نتیجه پابرجا می‌ماند.',
+ by:'پیش‌نویس هوش مصنوعی (claude)؛ هنوز کسی آن را بررسی نکرده است. · مطرح‌شده از سوی نویسنده · آخرین تغییر ۲ روز پیش',
+ follow:'دنبال کردن',help:'کمک به این مسئله',share:'کپی پیوند',
+ tabs:['نگاه کلی','گفت‌وگو','پیوندها','افراد','تاریخچه'],
+ path:'مسیر این مسئله',steps:[['مسئله','کامل','',''],['آنچه می‌دانیم','شروع شده، کامل نیست · ۳ واقعیت','نیاز به منبع',''],['دیدگاه‌ها','۱ موضع · هنوز کسی پاسخ نداده','نیاز به دیدگاه',''],['پیشنهادها','هنوز چیزی برای خواندن نیست','',''],['نتیجه‌ها','هنوز چیزی برای خواندن نیست','','']],
+ open:'باز کردن',discH:'گفت‌وگو',discOff:'گفت‌وگو هنوز باز نیست. وقتی باز شود، هر پیام پیش از نمایش به دست یک انسان خوانده می‌شود و هر رشته با یک نتیجه بسته می‌شود.',
+ msgs:[['Sima K.','۵ روز پیش','یک مرور تازه‌تر در پزشکی هم هست که همین الگو را نشان می‌دهد. منبعش را افزودم.'],['Rowan A.','۳ روز پیش','عدد ۳۶٪ فقط برای روان‌شناسی است؛ بهتر است در متن گفته شود.']],
+ outcome:['نتیجه · نویسنده (انسان)','۲ روز پیش','پذیرفته شد: جمله اصلاح شد و منبع به «آنچه می‌دانیم» افزوده شد.'],
+ thread:'۲ پاسخ پیش از این نتیجه',newthread:'آغاز یک رشتهٔ تازه',linkH:'پیوندها',groups:[['پاسخ می‌دهند به این مسئله',[['ایده','بازبینی به شیوهٔ متن‌باز برای ادعاهای علمی','پیشنهادشده'],['ایده','ثبت پژوهش پیش از اجرا','پیشنهادشده']]],['پرسش‌های وابسته',[['پرسش','آیا پیشنهادهای بازبینی به یافتن ادعاهای بی‌پشتوانه کمک می‌کند؟','پاسخ پیش‌نویس']]],['بخشی از',[['پروژه','مقالهٔ علم باز به‌مثابه فناوری مدنی','فعال']]]],
+ all:'دیدن هر ۱۶ پیوند در فهرست',peopleH:'افراد',people:[['نویسنده','مطرح کرد، تصمیم می‌گیرد'],['claude (هوش مصنوعی)','متن را نوشت'],['Sima K.','یک منبع افزود'],['Rowan A.','یک اصلاح پیشنهاد کرد']],
+ histH:'تاریخچه',hist:[['۲ روز پیش','نویسنده یک اصلاح را پذیرفت (پیشنهاد Rowan A.)'],['۵ روز پیش','Sima K. یک منبع افزود'],['۲۸ روز پیش','claude (هوش مصنوعی) نخستین متن را نوشت']],histAll:'همهٔ ۹ تغییر، با مقایسه',
+ side:[['وضعیت','در دست کار · گام ۲ از ۵'],['نیاز دارد به','منبع · دیدگاه · بررسی انسانی'],['مسئول','هنوز تعیین نشده'],['حوزه','علم باز'],['موضوع‌ها','تکرارپذیری · داوری همتا · سوگیری انتشار'],['زبان‌ها','English · فارسی'],['ارجاع','osos/problem/results-that-do-not-replicate']],
+ details:'جزئیات'
+}:{
+ door:'Problems',mock:'Mock',crumb:'Problems › Open science',kind:'Problem',state:'Being worked on',step:'Step 2 of 5: What is known',
+ title:'Published results that do not hold when the study is done again',
+ sum:'When published studies are done again, many do not give the same result. Readers, doctors and other researchers cannot easily tell which results will hold.',
+ by:'AI draft (claude), not reviewed by a person. · Raised by the author · last changed 2 days ago',
+ follow:'Follow',help:'Help with this problem',share:'Copy link',
+ tabs:['Overview','Discussion','Linked','People','History'],
+ path:'The path of this problem',steps:[['Problem','complete','',''],['What is known','started, not complete · 3 facts','Needs sources',''],['Views','1 position · nobody has answered yet','Needs a view',''],['Proposals','nothing to read yet','',''],['Results','nothing to read yet','','']],
+ open:'Open',discH:'Discussion',discOff:'Discussion is not open yet. When it opens, a person reads every message before it is shown, and every thread ends with an outcome.',
+ msgs:[['Sima K.','5 days ago','There is a newer review in medicine that shows the same pattern. I added its source.'],['Rowan A.','3 days ago','The 36% is for psychology only; the text should say so.']],
+ outcome:['Outcome · the author (a person)','2 days ago','Adopted: the sentence was corrected and the source added to "What is known".'],
+ thread:'2 replies before this outcome',newthread:'Start a new thread',linkH:'Linked',groups:[['Answer this problem',[['Idea','Open source review for scientific claims','Proposed'],['Idea','Register a study before it is run','Proposed']]],['Related questions',[['Question','Do revision proposals help people catch unsupported claims?','Draft answer']]],['Part of',[['Project','Open science as civic technology (paper)','Active']]]],
+ all:'See all 16 linked items as a list',peopleH:'People',people:[['The author','raised it, decides'],['claude (AI)','wrote the text'],['Sima K.','added a source'],['Rowan A.','proposed a correction']],
+ histH:'History',hist:[['2 days ago','The author accepted a correction (proposed by Rowan A.)'],['5 days ago','Sima K. added a source'],['28 days ago','claude (AI) wrote the first text']],histAll:'All 9 changes, with compare',
+ side:[['Status','Being worked on · step 2 of 5'],['Needs','sources · a view · a check by a person'],['Owner','not set yet'],['Area','Open science'],['Topics','Replication · Peer review · Publication bias'],['Languages','English · فارسی'],['Cite as','osos/problem/results-that-do-not-replicate']],
+ details:'Details'
+};
+document.getElementById('top').innerHTML=`<b>OSOS</b><a class="on" href="items-list.html?lang=${lang}&n=10000">${W.door}</a><span class="sp"></span><span class="mk">${W.mock}</span>`;
+const steps=`<ol class="steps">${W.steps.map((s,i)=>`<li><span class="dot ${i===0?'full':i<3&&i>0&&i<2?'part':''}"></span><span><b>${s[0]}</b><small>${s[1]}</small></span><span>${s[2]?`<span class="need">${s[2]}</span>`:''} <a href="#">${W.open}</a></span></li>`).join('')}</ol>`;
+const discussion=disc?`<div class="msg out"><div class="who"><b>${W.outcome[0]}</b> · ${W.outcome[1]}</div><p>${W.outcome[2]}</p></div><details class="acc" open><summary>${W.thread}</summary>`+W.msgs.map(m=>`<div class="msg"><div class="who"><b>${m[0]}</b> · ${m[1]}</div><p>${m[2]}</p></div>`).join('')+`<br></details><button class="btn">${W.newthread}</button>`:`<p class="closed">${W.discOff}</p>`;
+const linked=W.groups.map(g=>`<h3>${g[0]} <span class="n">${n(g[1].length)}</span></h3><ul class="lk">${g[1].map(r=>`<li><span><span class="n">${r[0]}</span> <a href="#">${r[1]}</a></span><small>${r[2]}</small></li>`).join('')}</ul>`).join('')+`<a class="more" href="items-list.html?lang=${lang}&n=16">${W.all}</a>`;
+const people=`<ul class="lk">${W.people.map(p=>`<li><a href="#">${p[0]}</a><small>${p[1]}</small></li>`).join('')}</ul>`;
+const hist=`<ol class="hist">${W.hist.map(h=>`<li><time>${h[0]}</time><span>${h[1]}</span></li>`).join('')}</ol><a class="more" href="#">${W.histAll}</a>`;
+const side=`<dl>${W.side.map(s=>`<dt>${s[0]}</dt><dd>${s[1]}</dd>`).join('')}</dl>`;
+const cnt=[null,disc?3:0,16,4,9];
+document.getElementById('app').innerHTML=`
+<p class="crumb"><a href="items-list.html?lang=${lang}&n=10000">${W.crumb}</a></p>
+<div class="kindl"><span class="st"></span><span>${W.kind}</span><span class="pill">${W.state}</span><span>${W.step}</span></div>
+<h1>${W.title}</h1><p class="sum">${W.sum}</p><p class="by">${W.by}</p>
+<div class="acts"><button class="btn pri">${W.help}</button><button class="btn">☆ ${W.follow}</button><button class="btn desk">${W.share}</button></div>
+<div class="cols"><div>
+ <nav class="tabs">${W.tabs.map((t,i)=>`<a href="#s${i}" ${i===0?'aria-current="true"':''}>${t}${cnt[i]!=null?` <span class="n">${n(cnt[i])}</span>`:''}</a>`).join('')}</nav>
+ <section id="s0"><h2>${W.path}</h2>${steps}</section>
+ <div class="phone"><details class="acc"><summary>${W.details}<span class="n">▾</span></summary>${side}<br></details>
+  ${[[W.discH,discussion],[W.linkH,linked],[W.peopleH,people],[W.histH,hist]].map((s,i)=>`<details class="acc" ${i===0?'open':''}><summary>${s[0]} <span class="n">${n(cnt[i+1])}</span></summary>${s[1]}<br></details>`).join('')}</div>
+ <div class="desk"><section id="s1"><h2>${W.discH} <span class="n">${n(cnt[1])}</span></h2>${discussion}</section>
+ <section id="s2"><h2>${W.linkH} <span class="n">${n(16)}</span></h2>${linked}</section>
+ <section id="s3"><h2>${W.peopleH} <span class="n">${n(4)}</span></h2>${people}</section>
+ <section id="s4"><h2>${W.histH} <span class="n">${n(9)}</span></h2>${hist}</section></div>
+</div><aside class="desk">${side}</aside></div>`;
+</script>
+</body>
+</html>
