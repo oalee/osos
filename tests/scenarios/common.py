@@ -39,7 +39,7 @@ class Session:
         p.wait_for_selector(RICH + " p")
         if role == "reviewer":
             p.click("#welcome button")
-            expect(p.locator("#btn-name")).to_contain_text("Test account")
+            expect(p.locator("#btn-name")).to_contain_text("حساب آزمایشی" if options.get("fa") else "Test account")
         return p
 
     def capture(self):
@@ -129,24 +129,31 @@ def propose(ctx, outcome="accept", phone=False, fa=False):
     if outcome == "split":
         b.click("#btn-propose")
     else:
-        b.goto(ctx.reading)
+        b.goto(ctx.reading.replace("/en/", "/fa/") if fa else ctx.reading)
         link = b.locator("#p-abstract-1 .pb-suggest a")
         expect(link).to_have_attribute("href", re.compile(r"^/edit/#suggest="))
         if fa:
-            href = link.get_attribute("href").replace("lang=en", "lang=fa")
-            b.goto(ctx.origin + href)
-        else:
-            link.click()
+            expect(link).to_have_attribute("href", re.compile(r"&lang=fa$"))
+        link.click()
         expect(b.locator("#rich .reading-target")).to_contain_text("Water flows")
     b.wait_for_selector("#cp-send")
-    if fa and not re.search("[آ-ی]", b.locator("#cp-send").inner_text()):
-        ctx.gaps.append("Editor controls are still English for Persian readers")
+    if fa:
+        expect(b.locator("html")).to_have_attribute("lang", "fa")
+        expect(b.locator("html")).to_have_attribute("dir", "rtl")
+        expect(b.locator(RICH)).to_have_css("direction", "ltr")
+        expect(b.locator("#cp-send")).to_have_text("ارسال برای بازبینی…")
+        expect(b.locator("#reading-back")).to_have_text("بازگشت به مطالعه")
+        expect(b.locator("#btn-more")).to_have_text("بیشتر")
+        expect(b.locator("#mode-switch [data-mode=suggest]")).to_have_text("پیشنهاد")
     position(b, "Water flows")
     b.keyboard.type("Firstly, ")
     if outcome == "split":
         position(b, "Several observers")
         b.keyboard.type("Secondly, ")
     b.click("#cp-send")
+    if fa:
+        expect(b.locator("#fr-send")).to_have_text("ارسال برای بازبینی دیگران")
+        expect(b.locator(".cl-ev option:checked")).to_have_text("منبع یا پیوند")
     b.fill("#fr-summary", "Clarify the sequence")
     for field in b.locator(".cl-stmt").all():
         field.fill("The water flows first")
@@ -158,6 +165,10 @@ def propose(ctx, outcome="accept", phone=False, fa=False):
     status = popup.value
     ctx.pages.append(status)
     expect(status.locator(".proposal-diff ins").first).to_contain_text("Firstly")
+    if fa:
+        expect(status.locator("html")).to_have_attribute("dir", "rtl")
+        expect(status.locator("#proposal-status h1")).to_have_text("وضعیت پیشنهاد")
+        expect(status.locator(".versions")).to_contain_text("متن پیشنهادی")
     assert "Firstly" not in ctx.f.render()
     ctx.main_clean()
     a.reload()
@@ -189,39 +200,35 @@ def propose(ctx, outcome="accept", phone=False, fa=False):
     expect(b.locator("#reading")).to_contain_text("Firstly")
     expect(b.locator("#reading")).not_to_contain_text("Secondly")
     assert "Suggested-by: " + REVIEWER in ctx.f.git("log", "main", "--format=%B", "--grep=^Change: accept$")
-    if outcome == "accept":
-        profiles = profile(ctx.f)
-        def activity(person):
-            return {k: v for k, v in person.items() if k not in ("id", "display_name", "about")}
-        if activity(profiles[REVIEWER]) == activity(profiles["Linden Dunmore"]):
-            ctx.gaps.append("People profiles count project commits but omit individual suggestion credit")
+    profiles = profile(ctx.f)
+    assert profiles[REVIEWER]["contributions"]["accepted"] == 1
+    assert profiles["Linden Dunmore"]["contributions"]["accepted"] == 0
 
 
 def thread(ctx, phone=False):
     a, b = ctx.sign("Ola Owner"), ctx.sign(phone=phone)
 
     def discussion(page):
-        if page.viewport_size["width"] < 700:
-            page.click("#btn-more")
-            page.locator(".more-row").filter(has_text="Paragraph comments").click()
-        else:
-            page.locator("#toolbar").get_by_text("Paragraph comments", exact=True).click()
-        return page.get_by_role("dialog", name="Paragraph comments")
+        page.locator("#toolbar .paper-comment").click()
+        return page.get_by_role("dialog", name="Discussion")
 
     position(b, "Water flows")
     b.keyboard.press("Control+Shift+ArrowRight")
     selection = b.evaluate("getSelection().toString().trim()")
     assert selection == "Water"
     panel = discussion(b)
-    panel.get_by_label("Quote from the paragraph").fill(selection)
+    expect(panel.locator("blockquote")).to_have_text(selection)
     panel.get_by_label("Start a thread").fill("Which water?")
-    panel.get_by_text("Comment", exact=True).click()
+    panel.get_by_role("button", name="Send comment").click()
     expect(panel.locator("article")).to_contain_text("Which water?")
     panel.get_by_text("Close", exact=True).click()
+
+    position(a, "Water flows")
     panel = discussion(a)
     expect(panel.locator("article")).to_contain_text("TEST")
-    panel.get_by_label("Your reply").fill("From the spring.")
-    panel.get_by_text("Reply", exact=True).click()
+    panel.locator("article summary").click()
+    panel.get_by_label("Reply").fill("From the spring.")
+    panel.get_by_role("button", name="Reply", exact=True).click()
     expect(panel.locator("article")).to_contain_text("From the spring.")
     panel.get_by_text("Close", exact=True).click()
     position(a, "Water flows")
@@ -231,15 +238,15 @@ def thread(ctx, phone=False):
         if "Spring Water" in ctx.f.path.read_text():
             break
         time.sleep(.1)
+    assert "Spring Water" in ctx.f.path.read_text()
+    b.reload()
+    expect(b.locator(RICH)).to_contain_text("Spring Water")
+    position(b, "Spring Water")
     panel = discussion(b)
+    expect(panel.get_by_label("Paragraph").locator("option:checked")).to_contain_text("Spring Water")
     card = panel.locator("article")
+    card.locator("summary").click()
     expect(card).to_contain_text("From the spring.")
     expect(card.locator("blockquote")).to_have_text(selection)
-    card.locator("summary").click()
-    expect(card.locator("details")).to_contain_text("Spring Water")
-    resolve = card.get_by_text("Resolve", exact=True)
-    if not resolve.count():
-        ctx.gaps.append("Only authors can resolve paragraph comments")
-        return
-    resolve.click()
-    expect(card).to_contain_text("resolved")
+    card.get_by_role("button", name="Resolve", exact=True).click()
+    expect(card.locator("summary")).to_contain_text("Resolved")

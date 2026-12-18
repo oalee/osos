@@ -186,8 +186,9 @@ def serve(f, callback):
 
         class Site(server.make_handler(f.store, port, "fixture.invalid")):
             def do_GET(self):
-                if self.path == f"/en/papers/{f.slug}/":
-                    return self.send(200, f.render().encode(), "text/html")
+                if self.path in (f"/en/papers/{f.slug}/", f"/fa/papers/{f.slug}/"):
+                    lang = self.path.split("/")[1]
+                    return self.send(200, (f'<html lang="{lang}">' + f.render() + '</html>').encode(), "text/html")
                 if self.path == "/bar.js":
                     return self.send(200, bar.encode(), "application/javascript")
                 if self.path == f"/api/papers/{f.slug}/activity.json":
@@ -261,8 +262,8 @@ def drive(pw, f, origin):
         page.keyboard.type(text)
 
     def discussion(page):
-        page.locator("#toolbar").get_by_text("Paragraph comments", exact=True).click()
-        return page.get_by_role("dialog", name="Paragraph comments")
+        page.locator("#toolbar .paper-comment").click()
+        return page.get_by_role("dialog", name="Discussion")
 
     rev = sign("Dana Reviewer", "reviewer")
     rev.goto(reading)
@@ -290,18 +291,28 @@ def drive(pw, f, origin):
     insert(rev, "Several observers", "Secondly, ")
     expect(rev.locator("#rich .sg-add").first).to_contain_text("Firstly")
     shot(rev, "03-copy")
+    rev.evaluate("window.__osos.flushSave()")
+    rev.locator(rich + " > p").filter(has_text="narrow channel").first.click()
+    rev.keyboard.press("End")
+    for _ in range(len(" into the river.")):
+        rev.keyboard.press("ArrowLeft")
+    for _ in range(len("narrow channel")):
+        rev.keyboard.press("Shift+ArrowLeft")
     panel = discussion(rev)
-    panel.get_by_label("Quote from the paragraph").fill("narrow channel")
+    expect(panel.locator("blockquote")).to_have_text("narrow channel")
     panel.get_by_label("Start a thread").fill("Check this description.")
-    panel.get_by_role("button", name="Comment", exact=True).click()
+    panel.get_by_role("button", name="Send comment", exact=True).click()
     expect(panel.locator("article")).to_contain_text("Check this description.")
     panel.get_by_text("Close", exact=True).click()
+    owner.locator(rich + " > p").filter(has_text="narrow channel").first.click()
     panel = discussion(owner)
-    panel.get_by_label("Your reply").fill("Checked.")
+    panel.locator("article summary").click()
+    panel.get_by_label("Reply").fill("Checked.")
     panel.get_by_text("Reply", exact=True).click()
     expect(panel.locator("article")).to_contain_text("Checked.")
+    panel.locator("article summary").click()
     panel.get_by_text("Resolve", exact=True).click()
-    expect(panel.locator("article")).to_contain_text("resolved")
+    expect(panel.locator("article")).to_contain_text("Resolved")
     shot(owner, "04-thread")
     panel.get_by_text("Close", exact=True).click()
     rev.click("#cp-send")

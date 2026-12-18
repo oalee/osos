@@ -12,9 +12,9 @@ python3 -B tests/scenarios/manual.py --out "$private/links"
 Leave this terminal open. Open the **links** file in the private folder with a text editor. It contains four personal links for this run. Keep it private. Each link signs in a browser. Nothing gets published. You will see a short English paper about a river in a temporary copy of the open-science workspace.
 
 1. Open Mira’s link in one browser and Linden’s in another browser or a private window. Two private windows may share a login. Check the names and **Test account** badges. Confirm each pen name.
-2. In Mira’s window select a few words. Open **Paragraph comments**, choose the paragraph, shorten the quote to those words and ask a question. In Linden’s window open that panel and reply. Close and reopen it in Mira’s window to see the answer.
+2. In Mira’s window select a few words. Choose **Comment**, check the quotation and send a question. In Linden’s window select the same paragraph, choose **Comment**, expand the thread and reply. Reopen it in Mira’s window to see the answer and choose **Resolve**. An author may resolve any paragraph thread and reopen a closed one.
 3. Choose **More → Sign out** in Linden’s window, then open Ola’s link there. Ola is the scratch author. Mira can choose **Propose a change**, edit two paragraphs in her copy, then **Send for review**. Include a reason and a reference for each claim.
-4. Ola opens **Changes** and checks the **TEST** label and highlighted words. Accept one paragraph and decline the other with a reason. Open the proposal status link in Mira’s copy to check both decisions. Ola can resolve the earlier discussion.
+4. Ola opens **Changes** and checks the **TEST** label and highlighted words. Accept one paragraph and decline the other with a reason. Open the proposal status link in Mira’s copy to check both decisions. Ola can reopen the earlier discussion.
 5. For simultaneous typing use Ola and Ari, the two scratch authors. Reviewers work through suggestions. Choose rich text and wait for **Live** in each window. Type different words in the same paragraph. Look for both names, position markers and both edits. Reload after saving to check again.
 
 Close the windows and press Enter in the terminal. The temporary paper, review history and sessions disappear. Discard the private file. The links expire with this run.
@@ -24,6 +24,10 @@ Close the windows and press Enter in the terminal. The temporary paper, review h
 Run the offline checks first. These work without a browser or a network connection.
 
 ```sh
+python3 -B tests/test_people_credit.py
+python3 -B tests/test_writer_comments.py
+python3 -B tests/test_editor_i18n.py
+python3 -B tests/test_collab_p0b.py
 python3 -B tests/test_testusers.py
 python3 -B tests/test_editor_accounts.py
 python3 -B tests/pw_collab_journey.py --offline
@@ -38,7 +42,11 @@ python3 -B tests/scenarios/run.py
 python3 -B tests/scenarios/run.py --case two-users-live-edit
 ```
 
-A **fail** needs investigation. The runner exits unsuccessfully even if just one case fails. **xfail** names a missing feature after checking the steps that work. Known gaps are reviewer resolution of paragraph comments, Persian editor controls and individual suggestion credit in the data behind people pages. The phone runs check suggestions and discussion separately. A failure before Chromium starts leaves an empty screenshot folder. Keep screenshots private.
+A **fail** needs investigation. The runner exits unsuccessfully even if just one case fails. **xfail** names a missing feature after checking the steps that work. The core scenarios require opener resolution, Persian editor controls and exact individual suggestion credit. The contribution matrix uses expected failures for its own outstanding cases. The phone runs check suggestions and discussion separately. A failure before Chromium starts leaves an empty screenshot folder. Keep screenshots private.
+
+For profile credit the build reads only public project history and records. An accepted change credits the public account in `Account-credit` or, for older invites, the unique listed project pen in `Suggested-by`. A fix credited to a commenter can use `Commented-by` or `Reported-by` on a manuscript change (`Change: edit`, `fix`, `correct` or `accept`). Repeated trailers in one commit count once per kind and pen. Closing a private thread alone does not establish that it caused an edit. Do not copy private text or identities into Git.
+
+The editor reads the language from the reading link or proposal URL, falling back to the browser language. Check that the controls and messages are in Persian while the sample paper still reads left to right. To run the offline browser fixture, point `FIREFOX` and `ESBUILD` at local executables and `NODE_PATH` at the cached editor modules before running `test_collab_p0b.py`.
 
 For the optional public reading check only, use `python3 -B tests/scenarios/run.py --live-readonly` outside the offline container. It loads the public English paper without JavaScript or sign-in. It skips every editing case.
 
