@@ -50,3 +50,8 @@
   .pcontrib>li{display:grid;grid-template-columns:150px 1fr;gap:0 18px}
   .pcontrib .pyear{grid-row:1}
 }
+
+.people .account-badge{display:inline-block;margin-inline:.6em;padding:.1em .5em;border:1px solid currentColor;border-radius:.4em;font-size:.9em}
+.people .profile-work{display:grid;grid-template-columns:1fr auto;max-width:26rem;gap:.5em}
+.people .profile-work dd{font-weight:bold;font-variant-numeric:tabular-nums}
+.people :is(h1,.lead,.pm){overflow-wrap:anywhere}

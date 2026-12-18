@@ -286,7 +286,8 @@ class Graph:
                 name = author_name or name
             if not name:
                 continue
-            pid = "person/" + slug(name)
+            # Platform handles are stable, even for homonyms and non-Latin pen names.
+            pid = "person/" + (y["id"] if y.get("platform_account") else slug(name))
             self.alias["person/" + y["id"]] = pid
             if y.get("author"):
                 author_id = pid

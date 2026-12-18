@@ -64,28 +64,54 @@ def page(lg, title, desc, tail, body):
 """ % (lg, "rtl" if lg == "fa" else "ltr", e(title), e(desc), SITE_URL, lg, tail, alt(tail), body)
 
 
-def member_fa(i):
-    f = os.path.join(ROOT, "site", "people", i + ".yml")
-    if not os.path.exists(f):
-        return None
-    import yaml
-    return (yaml.safe_load(open(f, encoding="utf-8")) or {}).get("about_fa")
-
-
 def members(dist):
-    f = os.path.join(dist, "api", "people.json")
-    out = []
-    if not os.path.exists(f):
-        return out
-    gv = {}
-    g = os.path.join(dist, "api", "graph-views.json")
-    if os.path.exists(g):
-        for n in json.load(open(g, encoding="utf-8")).get("nodes", []):
-            if n.get("kind") == "person" and n.get("file"):
-                gv[os.path.splitext(os.path.basename(n["file"]))[0]] = n["id"].split("/", 1)[1]
-    for p in json.load(open(f, encoding="utf-8")).get("people", []):
-        out.append({"name": p["display_name"], "role": p.get("role"), "about": p.get("about"), "about_fa": member_fa(p["id"]), "to": "/explore/#/people/" + gv.get(p["id"], p["id"])})
-    return out
+    path = os.path.join(dist, "api", "people.json")
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as src:
+        return json.load(src)["people"]
+
+
+def badge(lg, person):
+    if person.get("test"):
+        return '<strong class="account-badge">' + ("حساب آزمایشی" if lg == "fa" else "Test account") + '</strong>'
+    return ""
+
+
+def member_profile(lg, W, person):
+    def t(en, fa):
+        return fa if lg == "fa" else en
+
+    name = person["display_name"]
+    if person.get("former") and name == "a former contributor":
+        name = t(name, "مشارکت‌کنندهٔ پیشین")
+    about = person.get("about_" + lg) or person.get("about") or person.get("about_fa") or ""
+    body = (f'<p class="crumb"><a href="/{lg}/people/#members">{e(W["members_h"])}</a></p>'
+            f'<h1><bdi>{e(name)}</bdi></h1>' + badge(lg, person))
+    if not person.get("former"):
+        body += '<p><bdi dir="ltr">' + e(person["id"]) + '</bdi></p>'
+    if about:
+        language = "fa" if about == person.get("about_fa") else "en"
+        body += f'<p class="lead" dir="auto" lang="{language}">{e(about)}</p>'
+    projects = person.get("projects") or []
+    if projects:
+        body += '<section class="psec"><h2>' + t("Projects", "پروژه‌ها") + '</h2><ul class="plinks">'
+        for project in projects:
+            slug = project["slug"]
+            if re.fullmatch(r"[a-z0-9-]+", slug):
+                body += f'<li><a href="/{lg}/projects/{slug}/"><bdi>{e(project["title"])}</bdi></a></li>'
+        body += '</ul></section>'
+    counts = person.get("contributions") or {}
+    body += '<section class="psec"><h2>' + t("Public contributions", "مشارکت‌های عمومی") + '</h2>'
+    if person.get("test"):
+        body += '<strong lang="en" dir="ltr">TEST</strong>'
+    body += '<dl class="profile-work">'
+    for key, label in (("accepted", t("Accepted changes", "تغییرهای پذیرفته‌شده")),
+                       ("comments", t("Comments", "نظرها")), ("records", t("Records", "سندها"))):
+        body += f'<dt>{label}</dt><dd>{num(lg, counts.get(key, 0))}</dd>'
+    body += '</dl><p>' + t("Only work credited here in the public record is counted.",
+                           "فقط کارهایی شمرده می‌شوند که در سابقهٔ عمومی به این نام ثبت شده‌اند.") + '</p></section>'
+    return page(lg, name, about, "people/%s/" % person["id"], "<!-- OSOS member profile -->" + body)
 
 
 def flat(d):
@@ -133,15 +159,23 @@ def index(lg, d, mem):
             items.append('<li class="pperiod" id="%s"><h3>%s</h3></li>' % (pid(b), e(W["period_from"].replace("{y}", ptxt(lg, W, b)))))
         items.append(row(lg, W, p, c, d.get("latin") or []))
         prev = c["year"]
-    ml = []
+    ml, test_members = [], []
     for m in mem:
+        if m.get("former"):
+            continue
         about = ""
         if lg == "fa" and m.get("about_fa"):
             about = '<span class="pmabout">%s</span>' % e(m["about_fa"])
         elif m.get("about"):
             about = '<span class="pmabout" lang="en" dir="ltr">%s</span>' % e(m["about"]) if lg == "fa" else '<span class="pmabout">%s</span>' % e(m["about"])
-        nm = '<bdi dir="ltr">%s</bdi>' % e(m["name"]) if lg == "fa" else e(m["name"])
-        ml.append('<li class="pm"><a href="%s">%s</a>%s</li>' % (e(m["to"]), nm, about))
+        nm = '<bdi>%s</bdi>' % e(m["display_name"])
+        target = test_members if m.get("test") else ml
+        target.append('<li class="pm"><a href="/%s/people/%s/">%s</a>%s%s</li>' %
+                  (lg, e(m["id"]), nm, badge(lg, m), about))
+    if test_members:
+        label = "نمایش حساب‌های آزمایشی" if lg == "fa" else "Show test accounts"
+        ml.append(f'<li><details><summary>{label} ({num(lg, len(test_members))})</summary><ul>' +
+                  "".join(test_members) + '</ul></details></li>')
     body = ('<h1>%s</h1><p class="lead">%s</p>'
             '<section class="psec" id="members" aria-labelledby="h-mem"><h2 id="h-mem">%s</h2><p class="lead">%s</p><ul class="pmembers">%s</ul></section>'
             '<section class="psec" id="science" aria-labelledby="h-sci"><h2 id="h-sci">%s</h2><p class="lead">%s</p>'
@@ -342,6 +376,24 @@ def build(dist):
         os.makedirs(base, exist_ok=True)
         open(os.path.join(base, "index.html"), "w", encoding="utf-8").write(index(lg, d, mem))
         n += 1
+        # Shell-only rebuilds reuse the output directory. Retire only pages
+        # marked by this generator, leaving the science timeline intact.
+        active = {m["id"] for m in mem}
+        for entry in os.scandir(base):
+            old = os.path.join(entry.path, "index.html")
+            if (entry.name not in active and entry.is_dir(follow_symlinks=False)
+                    and os.path.isfile(old) and not os.path.islink(old)):
+                with open(old, encoding="utf-8") as previous:
+                    if "<!-- OSOS member profile -->" in previous.read():
+                        os.unlink(old)
+        for member in mem:
+            handle = member["id"]
+            if not re.fullmatch(r"[a-z][a-z0-9-]*", handle) or handle in order:
+                raise ValueError("Invalid or reserved member handle")
+            os.makedirs(os.path.join(base, handle), exist_ok=True)
+            with open(os.path.join(base, handle, "index.html"), "w", encoding="utf-8") as dest:
+                dest.write(member_profile(lg, d["words"][lg], member))
+            n += 1
         for p in d["people"]:
             os.makedirs(os.path.join(base, p["id"]), exist_ok=True)
             open(os.path.join(base, p["id"], "index.html"), "w", encoding="utf-8").write(profile(lg, d, dist, p, order, probs))

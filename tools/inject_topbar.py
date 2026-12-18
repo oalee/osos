@@ -76,6 +76,10 @@ def put(p, tag):
         if not m:
             return False
         s = s[:m.end()] + tag + s[m.end():]
+    if nav_s and 'id="account-noscript"' not in s:
+        sign_in = ('<noscript id="account-noscript"><a href="/account/?lang=fa">ورود</a></noscript>'
+                   if tag == TAG_FA else '<noscript id="account-noscript"><a href="/account/">Sign in</a></noscript>')
+        s = re.sub(r"(<body[^>]*>)", lambda m: m[1]+sign_in, s, count=1)
     if s == original:
         return False
     open(p, "w", encoding="utf-8", errors="surrogateescape").write(s)
@@ -87,20 +91,7 @@ TAG_EN, TAG_FA = EN_NAV + TAG, FA_NAV + TAG
 PEOPLE = author_id()
 AUTHOR = next((pid for pid, a in PEOPLE.values() if a), "")
 
-# /en/people/<id>/ and /fa/people/<id>/ are a redirect page to the one profile in the Explorer (T4): only one page shows a person
-REDIRECT = """<!DOCTYPE html>
-<html lang="%(lang)s" dir="%(dir)s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>%(title)s</title>
-<link rel="canonical" href="%(to)s"><meta http-equiv="refresh" content="0; url=%(to)s">
-<script>location.replace(%(js)s + location.search)</script></head>
-<body><main><p><a href="%(to)s">%(title)s</a></p></main></body></html>
-"""
-for lang, words in (("en", "Go to the profile"), ("fa", "\u0631\u0641\u062a\u0646 \u0628\u0647 \u0635\u0641\u062d\u0647\u0654 \u0646\u0645\u0627\u06cc\u0647")):
-    for fid, (pid, _a) in PEOPLE.items():
-        d = os.path.join(DIST, lang, "people", fid)
-        if os.path.isdir(d):
-            to = "/explore/#/people/" + pid
-            open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(REDIRECT % {"lang": lang, "dir": "rtl" if lang == "fa" else "ltr", "title": words, "to": to, "js": json.dumps(to)})
+# Member pages are rendered by people_pages.py. Preserve their no-script HTML.
 # the home pages carry one link to the author's profile (the template link @author)
 for lang in ("en", "fa"):
     hp = os.path.join(DIST, lang, "index.html")
@@ -110,7 +101,7 @@ for lang in ("en", "fa"):
             open(hp, "w", encoding="utf-8", errors="surrogateescape").write(t.replace("#/people/@author", "#/people/" + AUTHOR))
 
 # English (and the shared pages)
-files = pages("en") + [os.path.join(DIST, "explore", "index.html"), os.path.join(DIST, "404.html")]
+files = [p for p in pages("") if os.path.relpath(p, DIST).split(os.sep)[0] not in ("fa", "assets", "api")]
 n = 0
 for p in files:
     if os.path.exists(p) and put(p, TAG_EN):
