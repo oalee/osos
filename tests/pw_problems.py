@@ -22,7 +22,9 @@ with sync_playwright() as p:
     for lang in LANGS:
       PAGES = ["/%s/problems/" % lang]
       _c = b.new_context(); _p = _c.new_page(); _p.goto(BASE + PAGES[0])
-      PAGES += sorted(set(_p.evaluate("[...document.querySelectorAll('main a[href^=\\'/%s/problems/\\']')].map(a=>a.getAttribute('href'))" % lang)) - set(PAGES))
+      PAGES += _p.locator(".item-row h2 a").evaluate_all(
+          "links => links.map(a=>a.pathname).filter(path=>!path.includes('/entry/'))")
+      if len(PAGES) < 3: fault(lang + " problem detail links missing")
       _c.close()
       for w, h in ((375, 800), (1366, 900)):
         c = b.new_context(viewport={"width": w, "height": h}); pg = c.new_page()
@@ -34,7 +36,7 @@ with sync_playwright() as p:
             r = pg.goto(BASE + u, wait_until="networkidle")
             if r.status != 200: fault(tag + " status %d" % r.status); continue
             if pg.evaluate("document.documentElement.scrollWidth") > w: fault(tag + " sideways scroll")
-            if pg.evaluate("document.documentElement.dir") != ("rtl" if lang == "fa" else ""): fault(tag + " wrong dir")
+            if pg.evaluate("document.documentElement.dir") != ("rtl" if lang == "fa" else "ltr"): fault(tag + " wrong dir")
             txt = pg.inner_text("body").lower()
             if "opens soon" in txt: fault(tag + " says 'opens soon'")
             if lang == "en" and (" views" in txt.replace("your views", "") and "positions" not in txt): fault(tag + " counts 'views'")
@@ -43,16 +45,17 @@ with sync_playwright() as p:
                 if leak in txt: fault(tag + " leaked note: " + leak)
             if u != PAGES[0] and pg.locator(".outs, .cbar").count() and not pg.locator(".cb-fund").count(): fault(tag + " cost bar without funded part")
             if u == PAGES[0]:
-                heads = pg.evaluate("[...document.querySelectorAll('.pl-area')].map(a=>a.id)")
-                if not heads or len(set(heads)) != len(heads): fault(tag + " areas missing or repeated: %r" % heads)
-                if "area-platform" not in heads or not pg.locator('#area-platform a[href="/explore/#/osos/open-problems"]').count(): fault(tag + " platform group card missing")
-                if pg.locator(".pl-area .pl-card").count() < 2: fault(tag + " problems not under their area")
-                if pg.evaluate("[...document.querySelectorAll('.pl-area')].some(a=>!a.querySelector('.pl-card'))"): fault(tag + " an empty area is drawn")
-                if lang == "fa" and "پلتفرم" not in pg.inner_text("#area-platform"): fault(tag + " area title not in Farsi")
-                if pg.locator("#pl-propaganda").count() and not pg.locator("#pl-propaganda").locator("xpath=ancestor::section[1]").locator(".pl-in a[href$='truth-about-iran-online/']").count(): fault(tag + " child not nested in parent")
-                marks = pg.evaluate("[...document.querySelectorAll('.pl-lead .pmk')].map(l=>l.dataset.s)")
-                if len(set(marks)) < 2: fault(tag + " list marks carry no information: %r" % marks)
-            btns = pg.evaluate("[...document.querySelectorAll('main button')].filter(b=>!b.closest('#posbox')).map(b=>b.textContent.trim())")
+                if not pg.locator('#area-platform a[href="/explore/#/osos/open-problems"]').count(): fault(tag + " platform link missing")
+                if not pg.locator('.item-filter').is_visible(): fault(tag + " filters hidden")
+                if pg.locator('.item-row .item-review').count() != pg.locator('.item-row').count(): fault(tag + " missing review state")
+                pg.select_option('.item-filter [name=status]', 'raised')
+                if 'status=raised' not in pg.url: fault(tag + " status filter missing from address")
+                pg.reload(wait_until='networkidle')
+                if pg.locator('.item-filter [name=status]').input_value() != 'raised': fault(tag + " lost filter")
+                pg.locator('.item-row h2 a').first.click()
+                pg.locator('.item-back a').click()
+                if 'status=raised' not in pg.url: fault(tag + " breadcrumb lost filter")
+            btns = pg.evaluate("[...document.querySelectorAll('main button')].filter(b=>!b.closest('#posbox,.item-filter')).map(b=>b.textContent.trim())")
             if btns: fault(tag + " dead controls: %r" % btns)
             if u != PAGES[0]:
                 for s in IDS:
