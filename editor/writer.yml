@@ -1,0 +1,23 @@
+{
+  "en": {
+    "suggest": "Suggest an edit",
+    "menu": "Paragraph actions",
+    "join": "Writing is by invitation. How to take part",
+    "back": "Back to reading",
+    "missing": "We couldn’t identify this paragraph in your copy. Find the passage before editing.",
+    "unavailable": "This proposal is unavailable for this account.",
+    "status": "Proposal status",
+    "paragraph": "Paragraph",
+    "original": "Original",
+    "suggested": "Suggested",
+    "open": "Waiting",
+    "accepted": "Accepted",
+    "declined": "Declined",
+    "empty": "No text"
+  },
+  "fa": {
+    "suggest": "پیشنهاد ویرایش",
+    "menu": "گزینه‌های بند",
+    "join": "نوشتن با دعوت ممکن است. چطور مشارکت کنیم"
+  }
+}

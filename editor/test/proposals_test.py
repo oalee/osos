@@ -543,7 +543,7 @@ check("2A the copy is hers alone", st2.can_open(REV, lr) and not st2.can_open(OW
 frv = r2["start"]; fm = "Open science paper/open-paper.md"
 vv = st2.read(frv, user=REV)["version"]
 p0 = st2.roots[lr] / "open-paper.md"
-check("2A in her copy a reviewer writes freely (not as a suggestion)", bool(st2.save(frv, p0.read_text().replace("science is open", "science is open to everybody").replace("reviews take long", "reviews take months"), vv, None, REV)))
+check("2A in her copy a reviewer combines direct edits with Suggesting", bool(st2.save(frv, p0.read_text().replace("science is open", "science is open{++ to everybody++}").replace("reviews take long", "reviews take {~~long~>months~~}"), vv, None, REV)))
 e = raises(lambda: st2.save(fm, (pdir / "open-paper.md").read_text().replace("science is open", "science is closed"), st2.read(fm, user=REV)["version"], None, REV), 403)
 check("2A on the paper itself a reviewer still cannot change the text", e is not None)
 cs = st2.copy_status(REV, lr)
@@ -553,6 +553,11 @@ form = {"copy": lr, "fingerprint": cs["fingerprint"], "summary": "Say who may re
     {"statement": "Open science is open to everybody.", "evidence": "source", "source": "UNESCO 2021", "source_url": "https://example.org/u", "paragraphs": [ks[0]]},
     {"statement": "Reviews take months.", "evidence": "needs", "settle": "a count", "paragraphs": [ks[1]]}], "affects": ["wording"], "ai": False}
 sent = st2.send_change(REV, form)
+request = st2.copy_status(REV, lr)["request"]
+first, second = request["paragraphs"]
+check("WRITER-01 status shows proposed words from pinned copy", request["id"] == sent["id"] and
+      "everybody" not in first["before"] and "open to everybody" in first["after"] and
+      "take long" in second["before"] and "take months" in second["after"] and second["state"] == "open")
 raw = st2.read(fm, user=REV)["text"]
 check("2A main stays clean while waiting", (pdir / "open-paper.md").read_text() == PAPER)
 check("2A sending writes marks into the paper's text and one change thread", sent["paragraphs"] == 2 and raw.count("{~~") == 2 and any(t["kind"] == "change" for t in st2.thread_list(fm)), raw)
@@ -578,6 +583,10 @@ check("2A resend only lists the declined paragraph with reason", cs2["outstandin
 check("2A she sees what became of each paragraph and why", [p["state"] for p in cs2["request"]["paragraphs"]] == ["accepted", "declined"] and cs2["request"]["paragraphs"][1]["reason"] == "Needs a count first.", cs2.get("request"))
 check("2A the practice room's daily reset leaves her copy and its folder alone", sandbox.reset(str(room), str(W / "rev3"), "Sandbox") is not None and lr in proposals.load(W / "rev3") and Path(st2.copies[lr]["dir"]).is_dir())
 check("2A after the reset she can still read what became of her request", st2.copy_status(REV, lr)["request"] is not None)
+check("WRITER-01 status rejects another invited reviewer", raises(lambda: st2.proposal_status(dict(REV, id="other"), sent["id"]), 404))
+check("WRITER-01 status requires a current grant", raises(lambda: st2.proposal_status(STRANGER, sent["id"]), 404))
+st2.copy_discard(REV, lr)
+check("WRITER-01 status survives discard", st2.proposal_status(REV, sent["id"]) == cs2["request"])
 print("\n--- end WORKSPACE-2A")
 
 print("\nFAILED: %d" % bad if bad else "\nall passed")

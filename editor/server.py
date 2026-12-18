@@ -1592,11 +1592,14 @@ class Store:
         names = sorted(set(proposals.md_changed(wdir, c["base"], "HEAD")) | {f for f in proposals._git(wdir, "ls-files", "-m", "*.md").stdout.splitlines()})
         for rel in names:
             base_clean = review.strip(proposals.show(wdir, c["base"], rel))
+            # A paper copy starts clean. Preview and submit the proposed side of its
+            # CriticMarkup, never applying those marks to the paper itself.
+            proposed = c.get("kind") == "paper"
             if head:
-                head_clean = review.strip(proposals.show(wdir, head, rel))
+                head_clean = review.strip(proposals.show(wdir, head, rel), accept=proposed)
             else:
                 p = wdir / rel
-                head_clean = review.strip(p.read_text("utf-8")) if p.is_file() else ""
+                head_clean = review.strip(p.read_text("utf-8"), accept=proposed) if p.is_file() else ""
             us = proposals.units(base_clean, head_clean, self.plain, rel)
             for u in us: u["file"] = rel; u["n"] += n0
             files.append((rel, base_clean, head_clean, n0)); out += us; n0 += len(us)
@@ -1630,13 +1633,34 @@ class Store:
                "outstanding": [x["key"] for x in changes if x["state"] in ("new", "declined")]}
         if t:
             th = self.threads.load(c["root"] + "/" + (c.get("doc") or sandbox.START))
-            sg = {s: th[s] for s in t.get("suggestions", []) if s in th}
-            res["request"] = {"summary": t["summary"], "sent": t.get("sent", 1),
-                              "claims": [{"statement": x["statement"], "evidence": x["evidence"], "state": x.get("state", "open")} for x in t["claims"]],
-                              "paragraphs": [{"n": x.get("para"), "key": x.get("key"), "before": x.get("old_plain", ""), "after": x.get("new_plain", ""),
-                                              "state": {"accepted": "accepted", "rejected": "declined"}.get(x["status"], "open"), "reason": x.get("reason", "")}
-                                             for x in sg.values() if x["status"] != "withdrawn"]}
+            res["request"] = self.request_status(th, t)
         return res
+
+    @staticmethod
+    def request_status(threads, change):
+        """The submitted words and decisions, independent of later edits to the copy."""
+        states = {"accepted": "accepted", "rejected": "declined"}
+        paragraphs = []
+        for sid in change.get("suggestions", []):
+            row = threads.get(sid)
+            if not row or row["status"] == "withdrawn":
+                continue
+            paragraphs.append({"n": row.get("para"), "key": row.get("key"),
+                               "before": row.get("old_plain", ""), "after": row.get("new_plain", ""),
+                               "state": states.get(row["status"], "open"), "reason": row.get("reason", "")})
+        return {"id": change["id"], "summary": change["summary"], "sent": change.get("sent", 1),
+                "claims": [{"statement": x["statement"], "evidence": x["evidence"], "state": x.get("state", "open")}
+                           for x in change["claims"]], "paragraphs": paragraphs}
+
+    def proposal_status(self, user, cid):
+        """A sender may revisit a proposal after discarding the working copy."""
+        space = self.need_proposals(user)
+        if space["kind"] == "paper":
+            threads = self.threads.load(space["label"] + "/" + space["doc"])
+            change = threads.get(cid)
+            if change and change.get("kind") == "change" and change.get("uid") == user["id"]:
+                return self.request_status(threads, change)
+        raise Api(404, "Not found")
 
     def send_change(self, user, d):
         """W2: the form. One thread of type `change` in the thread files of the practice document, pinning the base and the head commit of the copy;
@@ -2187,6 +2211,8 @@ def make_handler(store, port, public_host):
                         j["threads"] = store.thread_list(q.get("id"), j["text"])
                         store.known.setdefault(q.get("id"), {"version": j["version"], "by": None, "at": review.now(), "external": False})
                     return self.send(200, j)
+                if u.path == "/api/proposal":
+                    return self.send(200, store.proposal_status(usr, q.get("id")))
                 if u.path == "/api/copy":
                     return self.send(200, store.copy_status(usr, q.get("label")))
                 if u.path == "/api/poll":

@@ -118,7 +118,11 @@ def main(dist):
         out.mkdir(parents=True, exist_ok=True)
         (out / "activity.json").write_text(json.dumps(a, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     for n in ("paper-bar.js", "paper-bar.css"):
-        (dist / "en/_app" / n).write_bytes((ROOT / "shell" / n).read_bytes())
+        data = (ROOT / "shell" / n).read_bytes()
+        if n == "paper-bar.js":
+            words = json.loads((ROOT / "editor/writer.yml").read_text())
+            data = data.replace(b"/*WRITER_WORDS*/null", json.dumps(words).encode())
+        (dist / "en/_app" / n).write_bytes(data)
     print(f"paper workspace: activity.json for {len(api['papers'])} papers, bar linked in {inject(dist)} pages, writing from the reading page for {sorted(allow)}")
 
 

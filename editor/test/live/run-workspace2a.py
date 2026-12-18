@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """WORKSPACE-2A in the browser, on a SCRATCH editor and a scratch copy of the open-science paper; never the live editor, users file or repository.
 
-    python3 editor/test/live/run-workspace2a.py [--shots DIR]
+    python3 editor/test/live/run-workspace2a.py [--shots DIR] [--writer01]
 
 Starts a private editor on 8230 (own users file, own review folder, own scratch Git repository holding a copy of the open-science paper), a small proxy on 8240
 that plays the website (the built reading page, its activity.json, and /edit/ forwarded to the editor), one owner and one invited reviewer (not a guest), and runs
@@ -62,7 +62,8 @@ try:
     time.sleep(3)
     uo, to = auth.create("Ola Owner", "author", ["*"]); ur, tr = auth.create("Dana Reviewer", "reviewer", [LABEL]); ids += [uo, ur]
     env["URL0"], env["URL1"] = f"http://127.0.0.1:8230/i/{to}", f"http://127.0.0.1:8230/i/{tr}"
-    rc = subprocess.run(f"sg docker -c \"docker run --rm --network host -e URL0 -e URL1 -v {HERE}:/t:ro -v {shots}:/shots -w /tmp osos-pw python3 /t/workspace2a-ui.py\"", shell=True, env=env).returncode
+    journey = "writer01-ui.py" if "--writer01" in args else "workspace2a-ui.py"
+    rc = subprocess.run(f"sg docker -c \"docker run --rm --network host -e URL0 -e URL1 -v {HERE}:/t:ro -v {shots}:/shots -w /tmp osos-pw python3 /t/{journey}\"", shell=True, env=env).returncode
     log = sh("git", "-C", str(main), "log", "-3", "--format=%an|%s%n%b---")
     print("scratch main log:\n" + log)
     accepted = sh("git", "-C", str(main), "log", "-1", "--grep=^Change: accept$", "--format=%H").strip()
