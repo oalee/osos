@@ -210,7 +210,9 @@ def hub(dist, slug, p, lang, videos, allowed):
     sections = [('errors', 'Errors', 'خطاها'), ('questions', 'Questions', 'پرسش‌ها'),
                 ('changes', 'Changes', 'تغییرها'), ('results', 'Results', 'نتیجه‌ها'),
                 ('discussion', 'Discussion', 'گفت‌وگو')]
-    activity = ''.join(f'<a data-tab="{key}" aria-disabled="true">{tr(en, label)}</a>'
+    activity = ''.join(f'<a data-tab="results" href="/{lang}/papers/{esc(slug)}/results/">{tr(en, label)}</a>'
+                       if key == 'results' and slug != 'wlf-propaganda' else
+                       f'<a data-tab="{key}" aria-disabled="true">{tr(en, label)}</a>'
                        for key, en, label in sections)
     pdf = tr('PDF', 'پی‌دی‌اف (به انگلیسی)')
     feed = f'data-slug="{esc(slug)}"' if slug != 'wlf-propaganda' else ''
