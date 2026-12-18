@@ -91,7 +91,9 @@ async function showActivity(nav) {
     const key = tab.dataset.tab
     if (tab.dataset.reviewed) continue
     const total = data.counts?.[key]?.total
-    const url = data.tab_urls?.[key]
+    // The static Questions link also works on read-only hubs without an activity feed.
+    if (key === 'questions' && !total) continue
+    const url = key === 'questions' ? null : data.tab_urls?.[key]
     if (key !== 'read' && key !== 'versions' && (total !== 0 || key === 'results') && localLink(url)) {
       tab.href = fa && key === 'results' ? url.replace(/^\/en\//, '/fa/') : url
       tab.removeAttribute('aria-disabled')

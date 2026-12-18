@@ -216,8 +216,8 @@ def hub(dist, slug, p, lang, videos, allowed):
     sections = [('errors', 'Errors', 'خطاها'), ('questions', 'Questions', 'پرسش‌ها'),
                 ('changes', 'Changes', 'تغییرها'), ('results', 'Results', 'نتیجه‌ها'),
                 ('discussion', 'Discussion', 'گفت‌وگو')]
-    activity = ''.join(f'<a data-tab="results" href="/{lang}/papers/{esc(slug)}/results/">{tr(en, label)}</a>'
-                       if key == 'results' and slug != 'wlf-propaganda' else
+    activity = ''.join(f'<a data-tab="{key}" href="/{lang}/papers/{esc(slug)}/{key}/">{tr(en, label)}</a>'
+                       if key == 'questions' or (key == 'results' and slug != 'wlf-propaganda') else
                        f'<a data-tab="{key}" aria-disabled="true">{tr(en, label)}</a>'
                        for key, en, label in sections)
     pdf = tr('PDF', 'پی‌دی‌اف (به انگلیسی)')
@@ -292,7 +292,7 @@ def hub(dist, slug, p, lang, videos, allowed):
 <span data-pdf="{pdf}">{pdf}{tr(': coming later','، در دست تهیه')}</span></div>
 <a hreflang="{other}" lang="{other}" href="{esc(twin)}">{tr('فارسی','English')}</a> · {link(text_url, text_label)}{draft}
 <!-- citation -->
-<p class="rp-links" id="paper-summary"><strong>{tr('In short','خلاصه')}</strong><br>{esc(p[tr('summary','summary_fa')])}</p>
+<div id="paper-summary"><p class="rp-links" id="p-summary-1"><strong>{tr('In short','خلاصه')}</strong><br>{esc(p[tr('summary','summary_fa')])}</p></div>
 {notice}
 <details class="rp-more"><summary>{tr('More ways to explore this paper','راه‌های دیگر برای آشنایی با مقاله')}</summary>
 <label hidden>{tr('Show first for','اولویت نمایش برای')}
