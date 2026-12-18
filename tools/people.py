@@ -28,24 +28,54 @@ def pages(slug):
     return sum(1 for r, _, fs in os.walk(d) for f in fs if f.endswith(".md")) if os.path.isdir(d) else 0
 
 
-def contributions(records):
-    """Aggregate only explicit public credits. No matching on display names."""
+def credit_trailers(paths):
+    """Read the final Git trailer block, allowing the project's draft suffix."""
+    if not os.path.exists(os.path.join(ROOT, ".git")):
+        return
+    history = subprocess.check_output(
+        ["git", "-C", ROOT, "log", "--no-merges", "-z", "--format=%B", "--grep=^Change: ",
+         "--", *paths, ":(exclude,icase)site/projects/*wlf*"], text=True, errors="replace")
+    for message in history.split("\0"):
+        body = message.rstrip().removesuffix("AI draft, not reviewed by a person.").rstrip()
+        _, sep, block = body.rpartition("\n\n")
+        if not sep:
+            continue
+        lines = block.splitlines()
+        if not all(": " in line for line in lines):
+            continue
+        changes = [line[8:] for line in lines if line.startswith("Change: ")]
+        if len(changes) == 1:
+            yield changes[0], {tuple(line.split(": ", 1)) for line in lines}
+
+
+def pen_credits(slug):
+    """Legacy invitations have no account address. Scope exact public pens to this project."""
     counts = defaultdict(Counter)
-    if os.path.exists(os.path.join(ROOT, ".git")):
-        history = subprocess.check_output(["git", "-C", ROOT, "log", "-z", "--format=%B",
-                                           "--grep=^Account-credit: ", "--", "site/projects",
-                                           ":(exclude,icase)site/projects/*wlf*"], text=True, errors="replace")
-        for message in history.split("\0"):
-            # A draft disclaimer following the trailers hides them from Git's
-            # trailers formatter. Only consider the last attribution block.
-            body = message.rstrip().removesuffix("AI draft, not reviewed by a person.").rstrip()
-            lines = body.rpartition("\n\n")[2].splitlines()
-            changes = [line for line in lines if line.startswith("Change: ")]
-            if changes in (["Change: accept"], ["Change: comment"]):
-                key = "accepted" if changes[0] == "Change: accept" else "comments"
-                for line in set(lines):
-                    if line.startswith("Account-credit: "):
-                        counts[line.removeprefix("Account-credit: ").strip()][key] += 1
+    if "wlf" in slug.lower():
+        return counts
+    for change, trailers in credit_trailers([":(literal)site/projects/" + slug]):
+        # A stable credit takes precedence even for a deleted or renamed account.
+        if any(key == "Account-credit" for key, _ in trailers):
+            continue
+        if change == "accept":
+            for key, pen in trailers:
+                if key == "Suggested-by":
+                    counts[pen]["accepted"] += 1
+        if change in {"accept", "edit", "fix", "correct"}:
+            for pen in {v for k, v in trailers if k in {"Commented-by", "Reported-by"}}:
+                counts[pen]["comments"] += 1
+    return counts
+
+
+def contributions(records):
+    """Platform accounts are linked only by explicit public credit, never by pen name."""
+    counts = defaultdict(Counter)
+    for change, trailers in credit_trailers(["site/projects"]):
+        if change in {"accept", "comment"}:
+            kind = "accepted" if change == "accept" else "comments"
+            for key, handle in trailers:
+                if key == "Account-credit":
+                    counts[handle.strip()][kind] += 1
     for record in records:
         if "wlf" in (record.get("scope") or "").lower():
             continue
@@ -62,11 +92,14 @@ def main(argv):
     rj = json.load(open(os.path.join(api, "records.json"))) if os.path.exists(os.path.join(api, "records.json")) else {"records": []}
     fp = {p["slug"]: p for p in fj["projects"]}
     credits = contributions(rj["records"])
-    people = []
+    people, legacy, profiles = [], {}, {}
     d = os.path.join(ROOT, "site", "people")
     for f in sorted(os.listdir(d)):
         if not f.endswith(".yml"): continue
-        y = yaml.safe_load(open(os.path.join(d, f), encoding="utf-8")) or {}
+        with open(os.path.join(d, f), encoding="utf-8") as source:
+            profiles[f] = yaml.safe_load(source) or {}
+    pens = Counter(y.get("display_name") for y in profiles.values())
+    for f, y in profiles.items():
         sh = y.get("show") or {}
         on = lambda k: sh.get(k, True)
         if not y.get("display_name"): sys.exit("people: %s needs display_name" % f)
@@ -91,12 +124,21 @@ def main(argv):
         out["test"] = bool(y.get("test") or "test account" in (y.get("role") or "").lower())
         out["former"] = bool(y.get("former"))
         out["listed"] = bool(y.get("listed", True))
-        out["contributions"] = {k: credits[out["id"]][k] for k in ("accepted", "comments", "records")}
+        counts = credits[out["id"]].copy()
+        pen = y["display_name"]
+        if (not y.get("platform_account") and not out["former"] and pens[pen] == 1
+                and on("commits") and on("projects")):
+            for slug in set(y.get("projects") or []):
+                if slug not in legacy:
+                    legacy[slug] = pen_credits(slug)
+                counts.update(legacy[slug][pen])
+        out["contributions"] = {k: counts[k] for k in ("accepted", "comments", "records")}
         people.append(out)
     data = {"generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "note": "Public profiles generated from the record. Only display_name is published; people choose what is shown.", "people": people}
     os.makedirs(api, exist_ok=True)
-    json.dump(data, open(os.path.join(api, "people.json"), "w"), indent=1, ensure_ascii=False)
+    with open(os.path.join(api, "people.json"), "w", encoding="utf-8") as output:
+        json.dump(data, output, indent=1, ensure_ascii=False)
     print("people: wrote %s/people.json (%d people)" % (api, len(people)))
 
 
