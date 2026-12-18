@@ -148,14 +148,14 @@ def manuscript(text):
 
 def revision_list(source):
     filename = source.relative_to(ROOT).as_posix()
-    log = subprocess.check_output(['git', 'log', '--format=%H %as %s', '--', filename],
+    log = subprocess.check_output(['git', 'log', '--format=%H %as', '--', filename],
                                   cwd=ROOT, text=True)
     rows = []
     for line in log.splitlines():
-        commit, date, summary = line.split(' ', 2)
+        commit, date = line.split()
         url = f'/git/osos/osos/src/commit/{commit}/{filename}'
-        rows.append(f'<li>{date} · {link(url, summary)} · {link("/git/osos/osos/commit/"+commit, "Compare changes")}</li>')
-    return '<ol>' + ''.join(rows) + '</ol>' if rows else '<p>Draft awaiting its first commit.</p>'
+        rows.append(f'<li>{date} · {link(url, "Read this version")} · {link("/git/osos/osos/commit/"+commit, "Compare changes")}</li>')
+    return '<ol>' + ''.join(rows) + '</ol>' if rows else '<p>No earlier versions yet.</p>'
 
 
 FORMATS = {
@@ -174,12 +174,12 @@ FA_DRAFT = 'پیش‌نویس هوش مصنوعی، هنوز انسانی آن �
 pending = {}
 
 
-def later_item(name, level, fa):
+def later_item(name, level, fa, slug=None):
     """One greyed, non-link item. The PDF is English only, so on Farsi pages it says so instead of 'coming later'."""
     note = 'در دست تهیه' if fa else 'coming later'
-    if fa and name.startswith('پی‌دی‌اف'):
-        return f'<li class="rp-later" data-levels="{level}"><span>{esc(name)}</span></li>'
-    return f'<li class="rp-later" data-levels="{level}"><span>{esc(name)}: {note}</span></li>'
+    attrs = f' data-slug="{esc(slug)}" data-pdf="{esc(name)}"' if slug else ''
+    label = name if fa and name.startswith('پی‌دی‌اف') else f'{name}: {note}'
+    return f'<li class="rp-later" data-levels="{level}"{attrs}><span>{esc(label)}</span></li>'
 
 
 def label_for(p, fa):
@@ -203,9 +203,15 @@ def hub(dist, slug, p, lang, videos, allowed):
         rank = ('new' not in levels, fa and english)
         rows.append((rank, f'<li data-levels="{esc(levels)}">{link(url, name)}</li>'))
 
-    local_text = not (fa and 'source' in p)
-    text_url = '#reading' if local_text else p['url']+'#reading'
-    text_label = tr('Academic text', 'متن مقاله' if local_text else 'متن مقاله (به انگلیسی)')
+    text_url = p['url']+'#reading' if fa else '#reading'
+    text_label = tr('Academic text', 'متن مقاله (به انگلیسی)')
+    sections = [('errors', 'Errors', 'خطاها'), ('questions', 'Questions', 'پرسش‌ها'),
+                ('changes', 'Changes', 'تغییرها'), ('results', 'Results', 'نتیجه‌ها'),
+                ('discussion', 'Discussion', 'گفت‌وگو')]
+    activity = ''.join(f'<a data-tab="{key}" aria-disabled="true">{tr(en, label)}</a>'
+                       for key, en, label in sections)
+    pdf = tr('PDF', 'پی‌دی‌اف (به انگلیسی)')
+    feed = f'data-slug="{esc(slug)}"' if slug != 'wlf-propaganda' else ''
     add(text_url, text_label, 'expert')
     for artifact in p.get('artifacts', []):
         kind, key = artifact['kind'], artifact['id']
@@ -242,9 +248,9 @@ def hub(dist, slug, p, lang, videos, allowed):
     if 'data' not in available and slug != 'wlf-propaganda':
         add(p['code_url'], tr('Code', 'کد'), 'expert', True)
     if p.get('history'):
-        add(p['history'], tr('Git history', 'تاریخچهٔ گیت'), 'expert', True)
+        add(p['history'], tr('Revision history', 'تاریخچهٔ تغییرها'), 'expert', True)
 
-    later = [(tr('PDF', 'پی‌دی‌اف (به انگلیسی)'), 'expert')]
+    later = []
     # Only the plain summary, the wiki-style description and the video are written in Farsi.
     slots = [(('plain', 'case'), tr('Plain summary', 'خلاصهٔ ساده'), 'new', native),
              (('topic',), tr('Wiki-style description', 'توضیح ویکی‌گونه'), 'background', native),
@@ -255,22 +261,31 @@ def hub(dist, slug, p, lang, videos, allowed):
             later.append((name, level))
     for name, level in later:
         rows.append(((level != 'new', True), later_item(name, level, fa)))
-    pending[(slug, lang)] = [later_item(n, l, fa) for n, l in later]
-    note = tr('Git links and raw data are omitted here for privacy.',
-              'برای حفظ حریم خصوصی پیوند گیت و داده‌های خام اینجا نمایش داده نمی‌شوند.') if slug == 'wlf-propaganda' else ''
+    pdf_item = later_item(pdf, 'expert', fa, slug if 'source' in p else None)
+    pending[(slug, lang)] = [pdf_item] + [later_item(n, l, fa) for n, l in later]
+    note = tr('Some links and raw data are omitted for privacy.',
+              'برای حفظ حریم خصوصی برخی پیوندها و داده‌های خام نمایش داده نمی‌شوند.') if slug == 'wlf-propaganda' else ''
     rows.sort(key=lambda item: item[0])
     notice = 'برخی صفحه‌ها فقط بخشی از متن را به فارسی دارند.' if fa else ''
     return f'''<div id="paper-bar" data-paper="{esc(slug)}"></div>
 <section class="rp-hub" lang="{lang}" dir="{tr('ltr','rtl')}">
+<nav class="rp-work" {feed} aria-label="{tr('Paper','مقاله')}">
+<a data-tab="read" aria-current="page" href="{esc(text_url)}">{tr('Read','خواندن (به انگلیسی)')}</a>
+{activity}
+<a data-tab="versions" href="#paper-versions">{tr('Versions','نسخه‌ها')}</a>
+</nav>
+<div id="paper-versions">
+<span data-pdf="{pdf}">{pdf}{tr(': coming later','، در دست تهیه')}</span></div>
 <a hreflang="{other}" lang="{other}" href="{esc(twin)}">{tr('فارسی','English')}</a> · {link(text_url, text_label)}<br><small>{esc(tr(p.get('draft', DRAFT), p.get('draft_fa', FA_DRAFT)))}</small>
 <p class="rp-links"><strong>{tr('In short','خلاصه')}</strong><br>{esc(p[tr('summary','summary_fa')])}</p>
 {notice}
+<details class="rp-more"><summary>{tr('More ways to explore this paper','راه‌های دیگر برای آشنایی با مقاله')}</summary>
 <label hidden>{tr('Show first for','اولویت نمایش برای')}
 <select><option value="new">{tr('New to the subject','تازه‌کار')}</option>
 <option value="background">{tr('Some background','آشنا با موضوع')}</option>
 <option value="expert">{tr('Expert','متخصص')}</option></select></label>
 <ul>{''.join(row for _, row in rows)}</ul>
-<p class="rp-meta">{note}</p></section>
+<p class="rp-meta">{note}</p></details></section>
 <script defer src="/en/_app/papers.js"></script>'''
 
 
@@ -351,7 +366,7 @@ def build(dist):
             for item in p['questions']:
                 if f'id="s-{item["section"]}"' not in article:
                     raise ValueError(f'Missing section for {item["slug"]}')
-            assets = (link(url+p['source'], 'Manuscript')+' · '+link(p['git'],'Git source')+
+            assets = (link(url+p['source'], 'Manuscript')+' · '+link(p['git'],'Source files')+
                       ' · '+link('#revisions','Revisions'))
             page(dist, url, title, prefix+f'<article>{info}<h1>{esc(title)}</h1>'+
                  en_hub+related_html+f'<div id="reading"><p class="rp-actions">{assets}</p>{article}</div></article>'
@@ -377,10 +392,10 @@ def build(dist):
 
     page(dist, '/en/papers/', 'Papers', tabs('/en/papers/')+
          link('/fa/papers/', 'فارسی')+'<h1>Papers</h1>'
-         '<p>Read the academic text, trace its evidence or explore the project behind it.</p>'+''.join(cards))
+         '<script defer src="/en/_app/papers.js"></script><p>Read the academic text, trace its evidence or explore the project behind it.</p>'+''.join(cards))
     page(dist, '/fa/papers/', 'مقاله‌ها', nav([('پروژه‌ها','/fa/projects/'), ('مقاله‌ها','/fa/papers/'),
          ('پرسش‌ها','/fa/questions/'), ('English','/en/papers/')], '/fa/papers/', 'پژوهش')+
-         '<h1>مقاله‌ها</h1>'+''.join(fa_cards))
+         '<script defer src="/en/_app/papers.js"></script><h1>مقاله‌ها</h1>'+''.join(fa_cards))
     listing = []
     for q in questions.values():
         url, title = q['url'], q['title']

@@ -46,3 +46,15 @@ html[data-theme=dark] .rp-page{background:#122326;color:#f2efe6}
 .rp-pending li.rp-later{padding-block:.2rem;color:#5d6f72;font-style:italic;opacity:.85;font-size:.92rem}
 .rp-pending li.rp-later span::before{content:"\25CB\00a0";font-style:normal}
 [data-theme=dark] .rp-pending li.rp-later{color:#a9bcbc}
+
+.rp-work{display:flex;flex-wrap:wrap;gap:.15rem 1rem;border-block-end:1px solid var(--ob-line);font:600 .94rem/1.5 system-ui,sans-serif}
+.rp-work a{display:inline-flex;align-items:center;gap:.35em;min-block-size:44px;text-decoration:none}
+.rp-work a[href]:is(:hover,[aria-current]){color:var(--ol-accent);box-shadow:inset 0 -3px currentColor}
+.rp-work a[aria-disabled]{color:var(--ob-muted);cursor:default}
+.rp-work a:has(small){flex-direction:column;justify-content:center;gap:0}
+.rp-work small{font-weight:400}
+.rp-work bdi{padding-inline:.4em;background:var(--ol-accent-bg);color:var(--ol-accent);border-radius:1em}
+.rp-more summary{color:var(--ol-accent);font-weight:600}
+#paper-versions{display:flex;flex-wrap:wrap;gap:.4rem 1rem;padding-block:.5rem;font-size:.94rem;color:var(--ob-muted)}
+#paper-versions:target{background:var(--ol-accent-bg)}
+#paper-versions,#reading{scroll-margin-block-start:5rem}

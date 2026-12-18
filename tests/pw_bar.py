@@ -1,18 +1,15 @@
-"""Browser check of the top bar of the five places (docs/SYSTEM-REDESIGN-2026-12-17.md, slice 2; was eight platforms, B6). Needs the preview up (./build-sites.sh --only shell).
+"""Check all six doors, active routes, target sizes and label fit in both languages.
 Run: sg docker -c "docker run --rm --network host --user 1000:1000 -e HOME=/tmp -v $PWD/tests:/t -v $PWD/dev/shots/2026-12-16/platforms:/out osos-pw python3 /t/pw_bar.py"
-At 375, 1024 and 1366, in English and Farsi: the bar is one row (52 px on the phone, under 70 elsewhere), the page does not scroll sideways, eight platform
-links exist (desktop row and phone strip), every target is 44 px or more, the platform row does not need to scroll at 1024 and 1366 in English, the phone
-strip is at most two screens wide and the fifth platform is partly visible at its start (English), the right platform is aria-current on one sample address each, and every target that the
-preview serves answers 200 (/git/ and /edit/ are proxied only on the live site). Shots go to /out. Exits 1 on any fault."""
+"""
 import os, sys
 from playwright.sync_api import sync_playwright
 BASE = os.environ.get("BASE", "http://127.0.0.1:8094")
 OUT = os.environ.get("OUT", "/out")
-IDS = ["learn", "research", "ideas", "problems", "about"]
+IDS = ["learn", "research", "papers", "ideas", "problems", "about"]
 N = len(IDS)
 SAMPLES = {"learn": "/en/what-is-science/", "ideas": "/explore/#/ideas", "problems": "/en/problems/", "research": "/en/projects/", "about": "/en/about/"}
 FA_SAMPLES = {"learn": "/fa/what-is-science/", "research": "/fa/projects/", "about": "/fa/about/"}
-# more addresses of the Research door: the papers, a paper, the questions (Farsi pages count as the English address)
+# Check both indexes and detail routes.
 EXTRA = {"en": ["/en/papers/", "/en/papers/open-science-civic-tech/", "/en/questions/", "/en/questions/research/open-science/"],
          "fa": ["/fa/papers/", "/fa/papers/open-science-civic-tech/", "/fa/questions/"]}
 NOT_ON_PREVIEW = {"/git/", "/edit/"}
@@ -29,7 +26,7 @@ with sync_playwright() as p:
         for w, h in ((375, 700), (1024, 600), (1366, 600)):
             phone = w < 761
             c = b.new_context(viewport={"width": w, "height": h}); pg = c.new_page()
-            for k, u in list((SAMPLES if lang == "en" else FA_SAMPLES).items()) + [("research", x) for x in EXTRA[lang]]:
+            for k, u in list((SAMPLES if lang == "en" else FA_SAMPLES).items()) + [("papers" if "/papers/" in x else "research", x) for x in EXTRA[lang]]:
                 tag = "%s %s@%d" % (lang, u, w)
                 r = pg.goto(BASE + u, wait_until="networkidle")
                 if r is None: pg.reload(wait_until="networkidle")    # only the #route changed
@@ -48,6 +45,8 @@ with sync_playwright() as p:
                 for i in range(N):
                     box = links.nth(i).bounding_box()
                     if not box or box["height"] < 43.5 or box["width"] < (56 if phone else 44) - .5: fault(tag + " target %d too small %r" % (i, box))
+                    if phone and links.nth(i).evaluate("a=>a.querySelector('.ob-dw').getBoundingClientRect().width > a.clientWidth + .5"):
+                        fault(tag + " label exceeds target %d" % i)
                 row = pg.locator(".ob-dockrow" if phone else ".ob-doors")
                 sw, cw = row.evaluate("e=>[e.scrollWidth,e.clientWidth]")
                 if sw > cw + 2: fault(tag + " the row of places scrolls (%d > %d)" % (sw, cw))
