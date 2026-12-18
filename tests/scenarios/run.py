@@ -19,13 +19,21 @@ CASES = ("two-users-live-edit", "suggest-and-accept", "suggest-and-decline-with-
 PUBLIC = "https://ososcience.duckdns.org/en/papers/open-science-civic-tech/"
 
 
+def cases():
+    if not (HERE / "contrib/__init__.py").is_file():
+        return CASES
+    from contrib import CASES as extra
+    return CASES + tuple("contrib." + name.removeprefix("contrib.") for name in extra)
+
+
 def readonly(shots):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
         page = pw.chromium.launch().new_page(java_script_enabled=False, service_workers="block")
-        page.route("**/*", lambda r: r.continue_() if r.request.method == "GET"
-                   and r.request.url == PUBLIC else r.abort())
-        assert page.goto(PUBLIC).ok
+        page.route("**/*", lambda r: r.abort())
+        response = page.request.get(PUBLIC, max_redirects=0)
+        assert response.ok
+        page.set_content(response.text())
         page.wait_for_selector("#reading p[id]")
         page.screenshot(path=shots / "reading.png")
 
@@ -62,7 +70,8 @@ def scratch(name, shots):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live-readonly", action="store_true")
-    parser.add_argument("--case", choices=CASES)
+    available = CASES if "--live-readonly" in sys.argv else cases()
+    parser.add_argument("--case", choices=available)
     parser.add_argument("--worker", type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.worker:
@@ -82,7 +91,7 @@ def main():
     root = Path(tempfile.mkdtemp(prefix="scenario-shots-", dir=os.environ.get("SCENARIO_SHOTS")))
     failed = False
     print(f"{'scenario':34} result  time     screenshot dir", flush=True)
-    for name in (["public-reading"] if args.live_readonly else [args.case] if args.case else CASES):
+    for name in (["public-reading"] if args.live_readonly else [args.case] if args.case else available):
         directory = root / name
         directory.mkdir()
         start = time.monotonic()
