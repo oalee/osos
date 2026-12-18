@@ -57,6 +57,26 @@
   if (stress) { var warn = el('p', 'tv-stress', W.stress.replace('{n}', dg(stress))); root.insertBefore(warn, root.firstChild); }
 
   /* ---- layout: where every dot, name and group sits at this zoom ---- */
+  /* Measure the actual typefaces once per layout, including the smaller year.
+     A canvas avoids adding thousands of measuring elements in the stress view. */
+  var ctx = document.createElement('canvas').getContext('2d');
+  function labelWidth(cls) {
+    var probe = el(cls === 'tv-c' ? 'button' : 'span', cls);
+    probe.innerHTML = '<b></b><i></i>';
+    canvas.appendChild(probe);
+    function font(e) {
+      var style = getComputedStyle(e);
+      return style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily;
+    }
+    var nameFont = font(probe.firstChild), countFont = font(probe.lastChild);
+    probe.remove();
+    return function (name, count) {
+      ctx.font = nameFont;
+      var width = ctx.measureText(name).width;
+      ctx.font = countFont;
+      return Math.ceil(width + ctx.measureText(count).width) + (cls === 'tv-c' ? 28 : 10);
+    };
+  }
   function layout() {
     scale();
     var vw = scroller.clientWidth, ph = phone(), todayW = ph ? 196 : 250, padL = 14;
@@ -67,11 +87,12 @@
     geo = {vw: vw, padL: padL, timeW: timeW, todayW: todayW, W: padL + timeW + todayW, H: top, tops: tops, hs: hs, head: head, rowH: rowH, chipH: chipH, axisH: axisH, perLane: perLane, ph: ph};
     var X = function (y) { return padL + frac(y) * timeW; };
     geo.X = X;
-    var cw = fa ? 6.4 : 6.9, S = 19, BIN = 100;
+    var momentWidth = labelWidth('tv-lb'), clusterWidth = labelWidth('tv-c');
+    var S = 19, BIN = 100, end = padL + timeW;
     items = []; pos = {};
     lanes.forEach(function (l, li) {
       var ns = nodes.filter(function (n) { return n.li === li; }).map(function (n) { return {n: n, x: X(n.y)}; }).sort(function (a, b) { return a.x - b.x || a.n.i - b.n.i; });
-      var rows = [tops[li] + head + 11, tops[li] + head + rowH + 11], out = [], g = [];
+      var rows = [tops[li] + head + rowH - 12, tops[li] + head + rowH + 12], out = [], g = [];
       function group(m, cx) {
         var best = m.reduce(function (p, o) { return o.n.k < p.n.k ? o : p; }, m[0]);
         out.push({type: 'c', x: cx, members: m.map(function (o) { return o.n; }), best: best.n, y: tops[li] + head + rowH - 2, li: li});
@@ -94,18 +115,20 @@
       out.forEach(function (it, ix) {
         it.li = li; it.ord = ix;
         if (it.type !== 'c') return;
-        it.w = Math.min(BIN - 6, (it.best.n.length + 4) * cw + 22);
+        it.count = '+' + dg(it.members.length - 1);
+        it.w = clusterWidth(it.best.n, it.count);
+        it.x = Math.max(it.w / 2 + 2, Math.min(it.x, end - it.w / 2 - 2));
         boxes[0].push([it.x - it.w / 2 - 4, it.x + it.w / 2 + 4, it]); boxes[1].push([it.x - it.w / 2 - 4, it.x + it.w / 2 + 4, it]);
         it.members.forEach(function (m) { pos[m.id] = it; });
       });
       /* the most important moments choose first: a row where the dot is free and the name fits; the others take what is left, without a name if need be */
       out.filter(function (it) { return it.type === 'n'; }).sort(function (a, b) { return a.n.k - b.n.k || a.x - b.x; }).forEach(function (it) {
-        var w = (it.n.n.length + 1) * cw + yr(it.n.y).length * (cw - 0.9) + 8, tries = [it.x - w / 2, it.x - 9, it.x - w + 9], pref = it.ord % 2, got = null, dotRow = null;
+        var w = momentWidth(it.n.n, yr(it.n.y)), tries = [it.x - w / 2, it.x - 9, it.x - w + 9], pref = it.ord % 2, got = null, dotRow = null;
         for (var rr = 0; rr < 2 && !got; rr++) {
           var r = rr ? 1 - pref : pref;
           if (!free(r, it.x - S / 2, it.x + S / 2, it)) continue;
           if (dotRow == null) dotRow = r;
-          for (var t = 0; t < tries.length && !got; t++) { var a = Math.max(2, tries[t]), b = a + w; if (b < padL + timeW + 8 && free(r, a, b, it)) got = [r, a]; }
+          for (var t = 0; t < tries.length && !got; t++) { var a = Math.max(2, Math.min(tries[t], end - w - 2)), b = a + w; if (b <= end && free(r, a, b, it)) got = [r, a]; }
         }
         it.row = got ? got[0] : (dotRow == null ? pref : dotRow); it.y = rows[it.row]; it.lb = got ? got[1] : null; it.lw = w;
         boxes[it.row].push([it.x - S / 2, it.x + S / 2, it]); if (got) boxes[it.row].push([got[1] - 3, got[1] + w + 3, it]);
@@ -188,7 +211,11 @@
         bt.innerHTML = mark(it.n.s);
         var lb = el('span', 'tv-lb' + (it.lb == null ? ' hid' : '')); lb.dir = fa ? 'rtl' : 'ltr';
         lb.appendChild(el('b', null, it.n.n)); lb.appendChild(el('i', null, yr(it.n.y)));
-        if (it.lb != null) { lb.style.left = (it.lb - it.x + 14) + 'px'; lb.style.width = it.lw + 'px'; }
+        if (it.lb != null) {
+          if (!it.row) lb.classList.add('above');
+          lb.style.left = (it.lb - it.x + 14) + 'px';
+          lb.style.width = it.lw + 'px';
+        }
         bt.appendChild(lb);
       } else {
         var lo = it.members[0].y, hi = it.members[it.members.length - 1].y;
@@ -196,7 +223,7 @@
         bt.style.width = it.w + 'px';
         bt.setAttribute('aria-label', W.cluster.replace('{n}', dg(it.members.length)).replace('{a}', yr(lo)).replace('{b}', yr(hi)));
         bt.title = bt.getAttribute('aria-label');
-        bt.appendChild(el('b', null, it.best.n)); bt.appendChild(el('i', null, '+' + dg(it.members.length - 1)));
+        bt.appendChild(el('b', null, it.best.n)); bt.appendChild(el('i', null, it.count));
       }
       bt._it = it; frag.appendChild(bt);
     });
@@ -358,5 +385,6 @@
   window.addEventListener('hashchange', function () { var h = fromHash(); if (h.at && h.at !== sel) choose(h.at); });
   var rt = null, lastW = window.innerWidth;
   window.addEventListener('resize', function () { if (window.innerWidth === lastW) return; lastW = window.innerWidth; clearTimeout(rt); rt = setTimeout(function () { if (view !== 'time') return; var c = centre(); layout(); recentre(c); }, 120); });
+  if (document.fonts) document.fonts.ready.then(function () { if (view === 'time') layout(); });
   void list;
 })();
