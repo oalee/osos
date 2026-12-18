@@ -223,6 +223,8 @@ def hub(dist, slug, p, lang, videos, allowed, article=""):
     improve = '/fa/contribute/#plain' if fa else f'/en/contribute/?paper={esc(slug)}#paper'
     activity = ''.join(f'<a data-tab="results" href="/{lang}/papers/{esc(slug)}/results/">{tr(en, label)}</a>'
                        if key == 'results' and slug != 'wlf-propaganda' else
+                       f'<a data-tab="{key}" href="/{lang}/papers/{esc(slug)}/{key}/">{tr(en, label)}</a>'
+                       if key == 'questions' else
                        f'<a data-tab="{key}" href="{improve}">{tr(en, label)} <small>{esc(entry["empty_tab"])}</small></a>'
                        if key in ('errors', 'changes') else
                        f'<a data-tab="{key}" aria-disabled="true">{tr(en, label)}</a>'
@@ -308,7 +310,7 @@ def hub(dist, slug, p, lang, videos, allowed, article=""):
 <a hreflang="{other}" lang="{other}" href="{esc(twin)}">{tr('فارسی','English')}</a> · {link(text_url, text_label)}{draft}
 <!-- citation -->
 {follow}
-<p class="rp-links" id="paper-summary"><strong>{tr('In short','خلاصه')}</strong><br>{esc(p[tr('summary','summary_fa')])}</p>
+<div id="paper-summary"><p class="rp-links" id="p-summary-1"><strong>{tr('In short','خلاصه')}</strong><br>{esc(p[tr('summary','summary_fa')])}</p></div>
 {notice}
 <details class="rp-more"><summary>{tr('More ways to explore this paper','راه‌های دیگر برای آشنایی با مقاله')}</summary>
 <label hidden>{tr('Show first for','اولویت نمایش برای')}

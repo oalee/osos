@@ -26,10 +26,11 @@ const att = (e) => (fa && !e.fa ? { lang: 'en', dir: 'ltr' } : {});
         <p class="lead">{(fa && e.fa?.short) || e.short}</p>
         <p><QaBits q={e} lang={lang} /></p>
         <p><a class="btn" href={`/${lang}/questions/${e.question_id.replace('qa/', '')}/`}>{Q.readFull}</a></p>
-        <p class="more"><b>{Q.draftedFrom}</b> {e.source_pages.map((s, i) => <>{i > 0 ? ' · ' : ''}<a href={s.url} lang="en" dir="ltr">{s.title}</a></>)}</p>
+        <p class="more"><b>{Q.draftedFrom}</b> {e.source_pages.map((s, i) => <>{i > 0 ? ' · ' : ''}<a href={s.url}>{fa ? `منبع ${i + 1} (انگلیسی)` : `Source ${i + 1}`}</a></>)}</p>
         <p class="more"><b>{Q.whyListed}</b> {Q.picked} {Q.by} <bdi>{e.picked_by}</bdi>. <b>{Q.approvedBy}</b> {e.approved_by ? `${e.approved_by} ${Q.on} ${e.approved_on}` : Q.nobody}.</p>
       </article>)}
     </div>
-    <p class="more" data-pagefind-ignore>{Q.lastChange}: {f.last_change ? f.last_change.slice(0, 10) : Q.notCommitted} · <a href={f.history_url}>{Q.faqHistory}</a> · <a href={L('questions')}>{Q.allQuestions}</a> · <a href={L('ask')}>{Q.askNotOpen}</a></p>
+    <div id="reader-questions"></div>
+    <p class="more" data-pagefind-ignore>{Q.lastChange}: {f.last_change ? f.last_change.slice(0, 10) : Q.notCommitted} · <a href={f.history_url}>{Q.faqHistory}</a> · <a href={L('questions')}>{Q.allQuestions}</a></p>
   </main>
 </Base>
