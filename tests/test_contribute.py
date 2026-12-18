@@ -44,7 +44,7 @@ class Contributor(unittest.TestCase):
                 t = self.cfg[lang]
                 doc = parse(dist / lang / 'contribute/index.html')
                 self.assertEqual(doc.html['dir'], 'rtl' if lang == 'fa' else 'ltr')
-                self.assertEqual([h.text for h in doc.select('h1')], [t['h1']])
+                self.assertEqual([h.text for h in doc.select('h1')], [t['door']['h1']])
                 self.assertIn(t['form']['off_h'], doc.main.text)
                 self.assertEqual(len(doc.select('#ask li')), 4)
                 self.assertFalse(doc.select('form, input, [disabled]'))
@@ -141,7 +141,7 @@ class Contributor(unittest.TestCase):
                 if link.fragment:
                     self.assertTrue(parse(target).find(id=link.fragment), source['href'])
             label = 'راه‌های مشارکت' if lang == 'fa' else 'Ways to contribute'
-            links = question.select(f'article p[lang="{lang}"] a[href="/{lang}/contribute/"]')
+            links = question.select(f'article p[lang="{lang}"] a[href^="/{lang}/contribute/?do=source"]')
             self.assertTrue(links)
             self.assertEqual({a.text for a in links}, {label})
             for source, label, fragment in [('index.html', 'landing', ''), ('how-it-works/index.html', 'system', '#platform')]:
@@ -151,7 +151,10 @@ class Contributor(unittest.TestCase):
                 doc = parse(DIST / url.strip('/') / 'index.html')
                 target = '/fa/contribute/#plain' if lang == 'fa' else f'/en/contribute/?paper={slug}#paper'
                 for selector in ('#paper-bar a', '[data-tab=changes]', '[data-tab=errors]'):
-                    self.assertEqual(doc.select_one(selector)['href'], target)
+                    expected = target
+                    if selector == '[data-tab=errors]' and slug == 'open-science-civic-tech':
+                        expected = guide.door.context('en', 'error', paper['url'])
+                    self.assertEqual(doc.select_one(selector)['href'], expected)
                 self.assertEqual(doc.select_one('#paper-bar a').text, entry['paper_bar'])
             for sub in ('', 'rules/', 'tasks/'):
                 url = f'/{lang}/contribute/{sub}'

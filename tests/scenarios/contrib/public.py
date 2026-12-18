@@ -114,7 +114,10 @@ class Walk:
         selector = f'main a[href="{href}"]'
         self.require(selector)
         if self.browser:
-            self.browser.locator(selector).first.click()
+            link = self.browser.locator(selector).first
+            if not link.is_visible() and self.has('#growth:not([open]) ' + selector.removeprefix('main ')):
+                self.browser.locator('#growth > summary').click()
+            link.click()
             self.browser.wait_for_url(self.ctx.origin + (self.path if href.startswith('#') else '') + href)
         parts = urlsplit(href)
         if parts.path:

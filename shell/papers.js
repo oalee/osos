@@ -59,7 +59,8 @@ function emptyButton(nav, tab, key, fa, invited) {
   panel.tabIndex = -1
   panel.hidden = true
   const link = document.createElement('a')
-  link.href = fa ? '/fa/contribute/' : '/en/contribute/'
+  link.href = (fa ? '/fa/contribute/' : '/en/contribute/') + '?' +
+    new URLSearchParams({do: key, on: location.pathname})
   link.textContent = fa ? 'چگونه مشارکت کنیم' : 'How to take part'
   panel.append(emptyActivity[key][fa ? 1 : 0])
   if (invited) panel.append(fa

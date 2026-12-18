@@ -19,6 +19,7 @@ const fullHtml = (fullA || '').split(/\n\s*\n/).map((p) => '<p>' + esc(p).replac
 const about = (q.asks_about || []).map((id) => byId.get(id)).filter(Boolean);
 const answeredBy = q.answered_by ? byId.get(q.answered_by) : null;
 const L = (p) => (p ? `/${lang}/${p}/` : `/${lang}/`);
+const note = (kind) => L('contribute') + '?' + new URLSearchParams({do:kind, on:L('questions/' + q.slug)});
 const decisionHref = answeredBy ? recHref(answeredBy.id, lang) : null;
 const statusKey = (Q.status[q.status] || q.status);
 const wrap = fa ? (useFa ? { lang: 'fa', dir: 'rtl' } : { lang: 'en', dir: 'ltr', style: 'text-align:left' }) : {};
@@ -48,6 +49,7 @@ const EN = { lang: 'en', dir: 'ltr' };            // source titles, quotes and i
     <section class="shortans" aria-labelledby="short-h">
       <h2 id="short-h">{Q.shortAnswer}</h2>
       <p class="lead">{shortA}</p>
+      <a data-pagefind-ignore href={note('unclear')}>{fa ? 'این روشن نبود' : 'This was not clear'}</a>
       {q.answer_status === 'ai-draft' && <p class="draftnote" data-pagefind-ignore><b>{Q.draftBold}</b>{Q.draftRest}</p>}
     </section>
 
@@ -75,7 +77,7 @@ const EN = { lang: 'en', dir: 'ltr' };            // source titles, quotes and i
           {c.counter_claims.map((x) => { const fx = F?.counter_claims?.[x.id]; const rep = fx ? fx.reply : x.reply; return <p class={'con cc-' + x.status}><b>{x.id} ({x.status}).</b> {fx?.statement || x.statement}{x.source_url && <> <a href={x.source_url} rel="noopener" {...(useFa ? EN : {})}>{x.source_title || Q.sourceWord}</a></>}{rep && <><br /><span class="more">{Q.reply}: {rep}</span></>}</p>; })}
         </div> : <p class="more">{Q.noCounter}</p>}
         <p data-pagefind-ignore lang={lang} dir={fa ? 'rtl' : 'ltr'}>
-          {T.challengeClosed} <a href={L('contribute')}>{T.report}</a>
+          {T.challengeClosed} <a href={note('source')}>{T.report}</a>
         </p>
       </article>)}
     </section>
