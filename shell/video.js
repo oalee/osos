@@ -82,7 +82,7 @@
       .catch(function () { state = { open: false }; })
       .then(function () { var w = waiting; waiting = []; w.forEach(function (f) { f(state); }); });
   }
-  function pen() { try { return localStorage.getItem(PEN) || ''; } catch (e) { return ''; } }
+  function pen() { try { return localStorage.getItem(PEN + '.consent') === '1' ? localStorage.getItem(PEN) || '' : ''; } catch (e) { return ''; } }
 
   /* ---- suggest a change to one scene's text */
   var uid = 0;
@@ -98,6 +98,7 @@
       var box = el('div', { 'class': 'vp-diff vp-empty', id: id + 'd', 'aria-live': 'polite', text: W.sg_none });
       var why = el('input', { type: 'text', id: id + 'w', maxlength: '200', autocomplete: 'off', dir: 'auto' });
       var hp = el('input', { type: 'text', name: 'website', tabindex: '-1', autocomplete: 'off' });
+      var remember = el('input', { type: 'checkbox' });
       var send = el('button', { type: 'button', 'class': 'vp-btn vp-primary', text: W.sg_send, disabled: '' });
       var close = el('button', { type: 'button', 'class': 'vp-linkbtn', text: W.sg_cancel });
       var msg = el('p', { 'class': 'vp-fmsg', role: 'status' });
@@ -107,6 +108,7 @@
         el('label', { 'for': id + 'd', text: W.sg_diff }), box,
         el('label', { 'for': id + 'w', text: W.sg_why }), why,
         el('div', { 'class': 'vp-hp', 'aria-hidden': 'true' }, [hp]),
+        el('label', {}, [remember, D.lang === 'fa' ? ' مرا روی این دستگاه به خاطر بسپار' : ' Remember me on this device']),
         el('div', { 'class': 'vp-formrow' }, [send, close, msg]), note]);
       a.parentNode.insertAdjacentElement('afterend', form);
       a.setAttribute('aria-expanded', 'true');
@@ -127,9 +129,12 @@
           .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return [r.status, j]; }); })
           .then(function (x) {
             if (x[0] === 200 && x[1].ok) {
-              try { if (x[1].pen) localStorage.setItem(PEN, x[1].pen); } catch (e) { /* no storage: the name lasts for this message only */ }
+              try { if (remember.checked && x[1].pen) {
+                localStorage.setItem(PEN + '.consent', '1');
+                localStorage.setItem(PEN, x[1].pen);
+              } } catch (e) { /* no storage: the name lasts for this message only */ }
               var keep = el('div', { 'class': 'vp-diff' }); drawDiff(keep, oldT, newT);
-              var done = el('div', { 'class': 'vp-sent', role: 'status', tabindex: '-1' }, [el('span', { text: W.sg_sent.replace('{name}', x[1].pseudonym || '') + ' ' }), el('a', { href: D.mine, text: W.sg_mine })]);
+              var done = el('div', { 'class': 'vp-sent', role: 'status', tabindex: '-1' }, [el('span', { text: W.sg_sent.replace('{name}', x[1].pseudonym || '') + ' ' }), el('bdi', { dir: 'ltr', text: x[1].receipt || '' }), ' ', el('a', { href: '/' + D.lang + '/contribute/status/', text: W.sg_mine })]);
               form.replaceWith(done); done.insertAdjacentElement('afterend', keep); form = null;
               a.setAttribute('aria-expanded', 'false'); a.setAttribute('aria-disabled', 'true'); a.style.display = 'none'; done.focus();
             } else { send.disabled = false; msg.textContent = x[1].error || W.sg_fail; }
