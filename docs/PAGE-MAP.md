@@ -25,7 +25,7 @@ author one question: "which page?".
 |---|---|---|---|---|
 | **Landing** `/en/`, `/fa/` | Say what OSOS is in 30 seconds | See section 2: a fixed list of blocks | `site/landing.yml` (`home`; its `video` and `schools` are read by `tools/landing.py` and `tools/vision_page.py`), `tools/landing_home.py`, `shell/landing-home.css` (the Landing V3 files are kept only as the stale fallback shell) | Any single problem, idea, project, video series, decision, news, status, counts, lists of parts |
 | **Vision** `/en/vision/`, `/fa/vision/` | The world OSOS wants, in a minute: the points of the vision, each as an end state | Per point: the world today, the world we want, one quiet "how we get there" line, one honest line of what exists today; how to take part. The vision sentence itself is the objective record, shared with the landing | `site/vision.yml` (the vision sentence is typed there since 2026-12-17; the older wording is history in `site/vision-2026-12-16.yml`), `tools/vision_page.py`, `shell/vision.css`, `shell/vision-draft.css` (`site/vision.md` and its PO file are written by `vision_page.py --text`) | Implementation ideas as headings (they are Ideas). AI process rules, record ids, status lists. A point the vision sentence does not have |
-| **How OSOS works** `/en/how-it-works/`, `/fa/how-it-works/` | Explain how the system works and that its design is open too | What open science means in the author's definition; the current design in one diagram (the places, the life of an idea, Git and the record underneath, people decide and AI is labelled) with its text equivalent; what works, what is by invitation, what is planned; where to read the design, the decisions and the code, and how to raise an issue or propose a change today; "make it better together". Plain first, deeper on request | `site/how-it-works.yml`, `tools/how_page.py` (also draws the landing's small diagram), hook `tools/build_hooks/how-page.sh`, `shell/how.css` (`site/how-it-works.md` and its PO file are the text copy, written by `how_page.py --text`) | The design documents themselves (they stay in `docs/system/`, linked). Internal ids. The vision (Vision page) and the governance rules (`/en/governance/`). A state typed as built when it is not: check `docs/system/01-subsystems.md`. The older content of this address (principles, levels grid, planned workflow, MCP set-up) is history in Git since 2026-12-17 |
+| **How OSOS works** `/en/how-it-works/`, `/fa/how-it-works/` | Explain how the system works and that its design is open too | What open science means in the author's definition; the current design in one diagram (the six places, the life of an idea, Git and the record underneath, people decide and AI is labelled) with its text equivalent; what works, what is by invitation, what is planned; **the system, part by part** (since 2026-12-18 this page is the system design page for readers: the seven kinds of infrastructure and the technical layer, per part what it does for a person, what it runs on today, what is missing, in plain words from `docs/system/02-infrastructure.md` and `03-infrastructure-kinds.md`, with links to the four design documents); where to read the design, the decisions and the code, and how to raise an issue or propose a change today; "make it better together". Plain first, deeper on request | `site/how-it-works.yml`, `tools/how_page.py` (the landing's diagram reads its place and step names from the same file), hook `tools/build_hooks/how-page.sh`, `shell/how.css` (`site/how-it-works.md` and its PO file are the text copy, written by `how_page.py --text`) | The design documents themselves (they stay in `docs/system/`, linked). Internal ids. The vision (Vision page) and the governance rules (`/en/governance/`). A state typed as built when it is not: check `docs/system/01-subsystems.md`. The older content of this address (principles, levels grid, planned workflow, MCP set-up) is history in Git since 2026-12-17 |
 | **Problems** `/en/problems/`, `/en/problems/<id>/` | What is wrong or unknown in the world or the research, and what answers it | One file per problem: plain words, facts with sources, owner, stage, proposals, the case it belongs to. Every problem belongs to a project. The platform's own open problems and questions are listed as one group that links to the platform project (design, not built) | `site/problems/<id>.yml`, `site/messages/problems/`, `tools/problems.py`, `shell/problem.js/css` | Bugs of the site or code (dev workbench). The platform's problems mixed in with the world's. Ideas for features. The story of a study (case page) |
 | **Projects** `/en/projects/` | Find a project | One row per project and proposal, from the records | `site/map/graph.yml` (projects), `site/map/projects-view.yml`, `tools/project_pages.py index`, `shell/projects.js` | Text about one project. Hand-written rows. Problems or ideas as rows |
 | **Papers** `/en/papers/`, `/fa/papers/`, `/{en,fa}/papers/<slug>/` | Academic view of research projects, with links to the questions each paper addresses | Link existing manuscripts in `site/map/papers.yml` or add a project’s `paper.yml` and manuscript. Questions live under `/en/questions/` alongside existing Q&A. | `tools/papers.py`, `shell/papers.css`, `site/projects/<slug>/paper.yml` | Duplicated manuscripts, replacement project homes, or claims that an open question is resolved |
@@ -48,7 +48,7 @@ The rows for Knowledge, Ideas, Problems and the platform project state the line 
 (`docs/DESIGN-2026-12-16-KNOWLEDGE-IDEAS.md`). It holds for where new content goes from now on. The field `subject` and the
 filters that make the pages follow it are designed, not built: until then the pages still show the old mix.
 
-The top bar (`shell/topbar.js`) names nothing itself: its five doors (Learn, Research, Ideas, Problems, About) come from
+The top bar (`shell/topbar.js`) names nothing itself: its six doors (Learn, Research, Papers, Ideas, Problems, About) come from
 `doors:` in `site/map/views.yml` (slice 2 of `docs/SYSTEM-REDESIGN-2026-12-17.md`; the Add button is out of the bar, `show_add`),
 its footer from the `GROUPS` list in the same file, grouped under the same five headings. A new page does not get a door or a
 footer line unless the author asks.
@@ -66,16 +66,21 @@ whole list:
    the link to the author's words are read from `open` in `site/how-it-works.yml` (the single source); `open.parts` in
    `site/landing.yml` adds, per part, what exists here today and one link.
 3. `idea`: how an idea lives here. The four steps, once (names from `design.diagram.steps` in `site/how-it-works.yml`), each shown
-   on one real idea from history, with the source line; then what the record is (Git, people decide, AI is labelled, the design goes
-   through the same steps) and one link to How OSOS works. The explanation itself lives on `/en/how-it-works/`.
-4. `close`: where this stands today (two sentences), and the links to the open record.
+   on one real idea from history, with the source line.
+4. `system`: how OSOS works, in one look (added 2026-12-18; the author: "where is the system design page and where is the system
+   explanation in the landing page (high level)?"). A diagram in HTML and CSS, about 55 words: the six places (names and links from
+   `design.diagram.places` in `site/how-it-works.yml`), the four step names, the record in Git (who, when, why; people decide, AI is
+   labelled), the dashed loop (the design of OSOS goes through the same steps), and two links: How OSOS works, and the system design
+   (`/en/how-it-works/#parts`). The explanation itself lives on `/en/how-it-works/`.
+5. `close`: where this stands today (two sentences), and the links to the open record.
 
 Each thing has one block: what you can do here is in block 2 and nowhere else; the steps of an idea are in block 3 and nowhere else;
-what exists today is a line per part in block 2 and the two sentences of block 4. Before adding a sentence, check that no block
+the system as a whole is block 4 and nowhere else;
+what exists today is a line per part in block 2 and the two sentences of block 5. Before adding a sentence, check that no block
 says it already.
 
 Look (`shell/landing-home.css`): one column (every block on the same two edges), one heading style, one accent colour (`--ol-accent`
-of `shell/look.css`), one link style, body text at the shell's size, no pictures (the author rejected the generated illustration on
+of `shell/look.css`), one link style, body text at the shell's size, no pictures (the diagram of block 4 is boxes and text; the author rejected the generated illustration on
 2026-12-18).
 
 The page of 2026-12-17 (vision parts as links, four cards, "How it works" with a diagram, the Wegener timeline, the "today" box and

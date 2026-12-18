@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-17 21:52+0000\n"
+"POT-Creation-Date: 2026-12-18 18:32+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -18,20 +18,20 @@ msgstr ""
 #: how-it-works.md
 #, no-wrap
 msgid "How OSOS works"
-msgstr "اوسوس چگونه کار می‌کند"
+msgstr "OSOS چگونه کار می‌کند"
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"OSOS is a place to do science in the open. This page says what we mean by "
-"open, how the site is built for it today, and how the design itself can be "
-"changed."
+"OSOS is a place to do science in the open. This page is its system design "
+"for readers: what we mean by open, how the site is built today, each part of"
+" the system, and how the design itself can be changed."
 msgstr ""
-"اوسوس جایی برای علم‌ورزی در برابر چشم همه است. این صفحه می‌گوید منظور ما از "
-"«باز» چیست، سایت امروز چطور برای آن ساخته شده، و خودِ طراحی چطور می‌تواند "
-"تغییر کند."
+"OSOS جایی برای علم‌ورزی در برابر چشم همه است. این صفحه طراحیِ سامانه را برای"
+" خواننده‌ها توضیح می‌دهد: منظور ما از «باز» چیست، سایت امروز چطور ساخته شده،"
+" هر بخشِ سامانه چه می‌کند، و خودِ طراحی چطور می‌تواند تغییر کند."
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
@@ -49,7 +49,7 @@ msgid ""
 "Open science is science that is open. The person who started OSOS describes "
 "it in four parts:"
 msgstr ""
-"علم باز علمی است که باز باشد. کسی که اوسوس را شروع کرده آن را در چهار بخش "
+"علم باز علمی است که باز باشد. کسی که OSOS را شروع کرده آن را در چهار بخش "
 "توصیف می‌کند:"
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
@@ -110,7 +110,7 @@ msgid ""
 "In practice OSOS can do only some of this today. The rest is the vision we "
 "work towards together."
 msgstr ""
-"در عمل اوسوس امروز فقط بخشی از این را می‌تواند انجام بدهد. بقیه چشم‌اندازی "
+"در عمل OSOS امروز فقط بخشی از این را می‌تواند انجام بدهد. بقیه چشم‌اندازی "
 "است که با هم به سمتش کار می‌کنیم."
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
@@ -157,44 +157,46 @@ msgstr ""
 #: how-it-works.md
 #, no-wrap
 msgid "How OSOS is built to do it today"
-msgstr "اوسوس امروز چطور برای این ساخته شده"
+msgstr "OSOS امروز چطور برای این ساخته شده"
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"There are five places to go. Four of them hold the science. Everything in "
+"There are six places to go. Five of them hold the science. Everything in "
 "them goes through the same four steps, and every step is kept."
 msgstr ""
-"پنج جا برای رفتن هست. چهار تای آن‌ها علم را نگه می‌دارند. هر چیزی در آن‌ها "
-"از همان چهار گام می‌گذرد و هر گام نگه داشته می‌شود."
+"شش جا برای رفتن هست. پنج تای آن‌ها علم را نگه می‌دارند. هر چیزی در آن‌ها از "
+"همان چهار گام می‌گذرد و هر گام نگه داشته می‌شود."
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"You go to one of five places: Learn (a page is about a topic), Research (a "
-"study), Ideas (an idea), Problems (a problem) and About (OSOS itself)."
+"You go to one of six places: Learn (a page is about a topic), Research (a "
+"study), Papers (a paper), Ideas (an idea), Problems (a problem) and About "
+"(OSOS itself)."
 msgstr ""
-"به یکی از پنج جا می‌روید: یادگیری (هر صفحه دربارهٔ یک موضوع است)، پژوهش (یک "
-"پژوهش)، ایده‌ها (یک ایده)، مسئله‌ها (یک مسئله) و درباره (خودِ اوسوس)."
+"به یکی از شش جا می‌روید: یادگیری (هر صفحه دربارهٔ یک موضوع است)، پژوهش (یک "
+"پژوهش)، مقاله‌ها (یک مقاله)، ایده‌ها (یک ایده)، مسئله‌ها (یک مسئله) و درباره"
+" (خودِ OSOS)."
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"In the four places that hold the science, a page shows the same life in four"
-" steps. Brought: who brought it, and when. Evidence: what it rests on. "
-"Doubted: the errors and questions people raised. Carried on: what someone "
-"made of it next, such as a new version."
+"In the five places that hold the science, a page is meant to show the same "
+"life in four steps. Brought: who brought it, and when. Evidence: what it "
+"rests on. Doubted: the errors and questions people raised. Carried on: what "
+"someone made of it next, such as a new version."
 msgstr ""
-"در چهار جایی که علم را نگه می‌دارند، هر صفحه همان زندگی را در چهار گام نشان "
-"می‌دهد. مطرح‌شده: چه کسی آن را آورده و کِی. شواهد: به چه چیزی تکیه دارد. "
-"مورد تردید: خطاها و پرسش‌هایی که دیگران مطرح کرده‌اند. ادامه‌یافته: کسی "
-"بعداً از آن چه ساخته، مثلاً نسخه‌ای تازه."
+"در پنج جایی که علم را نگه می‌دارند، قرار است هر صفحه همان زندگی را در چهار "
+"گام نشان بدهد. مطرح‌شده: چه کسی آن را آورده و کِی. شواهد: به چه چیزی تکیه "
+"دارد. مورد تردید: خطاها و پرسش‌هایی که دیگران مطرح کرده‌اند. ادامه‌یافته: "
+"کسی بعداً از آن چه ساخته، مثلاً نسخه‌ای تازه."
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
@@ -236,7 +238,7 @@ msgid ""
 "The dashed line: the design of OSOS is kept in the same record and goes "
 "through the same four steps."
 msgstr ""
-"خط‌چین: طراحیِ اوسوس در همین سابقه نگه داشته می‌شود و از همین چهار گام "
+"خط‌چین: طراحیِ OSOS در همین سابقه نگه داشته می‌شود و از همین چهار گام "
 "می‌گذرد."
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
@@ -293,68 +295,498 @@ msgstr ""
 "فهرست نوشته‌شده از شرط‌ها برآورده شود. نسخهٔ خودتان از یک مقاله، و درخواست "
 "تغییری که بگوید آن تغییر چه ادعایی دارد. این طراحی شده است؛ اولین نسخهٔ "
 "تمرینی در حال ساخت است. چهار گام در صفحهٔ موضوع‌ها و مقاله‌ها. نسخه‌هایی از "
-"سابقه که دیگران نگه می‌دارند، تا سابقه بیشتر از گردانندگان اوسوس عمر کند. "
+"سابقه که دیگران نگه می‌دارند، تا سابقه بیشتر از گردانندگان OSOS عمر کند. "
 "هنوز کسی مسئول این کار نیست."
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
-#. type: Plain text
+#. type: Title ##
 #: how-it-works.md
-msgid ""
-"Git repositories: The record itself. Every accepted change is saved with a "
-"name or a pen name, a date, a sentence that says what changed, and whether a"
-" person or an AI made it."
-msgstr ""
-"مخزن‌های گیت: خودِ سابقه. هر تغییرِ پذیرفته‌شده با یک نام یا نام مستعار، یک "
-"تاریخ، جمله‌ای که می‌گوید چه چیزی عوض شده، و این‌که آدم آن را ساخته یا هوش "
-"مصنوعی، ذخیره می‌شود."
+#, no-wrap
+msgid "The system, part by part"
+msgstr "سامانه، بخش به بخش"
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"The records: Ideas, problems, questions and decisions are small files in Git"
-" with links between them. One set of rules checks them."
+"The picture above is what a reader meets. Underneath, the design has two "
+"layers: seven kinds of infrastructure, and one technical layer they stand "
+"on."
 msgstr ""
-"رکوردها: ایده‌ها، مسئله‌ها، پرسش‌ها و تصمیم‌ها فایل‌های کوچکی در گیت‌اند که "
-"به هم پیوند دارند. یک مجموعه قاعده آن‌ها را بررسی می‌کند."
+"تصویرِ بالا همان چیزی است که خواننده می‌بیند. زیرِ آن، طراحی دو لایه دارد: "
+"هفت نوع زیرساخت، و یک لایهٔ فنی که این هفت نوع روی آن سوارند."
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"The editor: Where invited people write and review a paper. Ordinary saves "
-"and review comments stay private; a version the author names is published."
+"Read this as a plan with some parts running. So far, no person other than "
+"the author has used any of it for real work."
 msgstr ""
-"ویرایشگر: جایی که دعوت‌شده‌ها مقاله می‌نویسند و داوری می‌کنند. ذخیره‌های "
-"معمولی و نظرهای داوری خصوصی می‌مانند؛ نسخه‌ای که نویسنده نام‌گذاری کند منتشر"
-" می‌شود."
+"این را یک برنامه بدانید که بخشی از آن راه افتاده است. تا امروز هیچ‌کس جز "
+"نویسنده با هیچ بخشی از آن کارِ واقعی نکرده است."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Title ###
+#: how-it-works.md
+#, no-wrap
+msgid "Seven kinds of infrastructure"
+msgstr "هفت نوع زیرساخت"
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"The build: A program that turns the files into these pages, in English and "
-"Farsi. Pages go live only when the maintainer publishes, after a privacy "
-"check."
+"The seven kinds are the author's. The design reads them as one ground, four "
+"steps a person takes, and two things beside every step. The author has not "
+"decided on that reading yet."
 msgstr ""
-"ساخت: برنامه‌ای که فایل‌ها را به این صفحه‌ها تبدیل می‌کند، به انگلیسی و "
-"فارسی. صفحه‌ها فقط وقتی روی سایت می‌روند که نگه‌دارنده منتشر کند، بعد از "
-"بررسی حریم خصوصی."
+"این هفت نوع را نویسنده نام برده است. طراحی آن‌ها را این‌طور می‌خواند: یک "
+"زمینه، چهار گامی که آدم برمی‌دارد، و دو چیز که کنارِ هر گام هستند. نویسنده "
+"هنوز دربارهٔ این خوانش تصمیم نگرفته است."
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"The Git host: A website that shows every file and its history to anyone, "
-"with no account."
+"Software (Works today). The open-source way of working, applied to science. "
+"Read the history of a text, cite a fixed version, propose a change. Runs on "
+"today: The record in Git, a Git host anyone can read, a build in English and"
+" Farsi, stored versions, an editor that saves to Git. Still missing: A "
+"backup off the machine. A public server of its own. Permanent identifiers. "
+"Your own copy of a paper is still being built."
 msgstr ""
-"میزبان گیت: وب‌سایتی که هر فایل و سرگذشتش را به هر کسی نشان می‌دهد، بدون "
-"حساب کاربری."
+"نرم‌افزار (امروز کار می‌کند). شیوهٔ کارِ متن‌باز، برای علم. سرگذشتِ هر متن "
+"را بخوانید، به یک نسخهٔ ثابت ارجاع بدهید، تغییری پیشنهاد کنید. امروز با چه "
+"کار می‌کند: سابقه در گیت، و میزبانِ گیتی که همه می‌توانند بخوانند. ساختِ "
+"سایت به انگلیسی و فارسی، نسخه‌های نگه‌داشته‌شده، و ویرایشگری که در گیت ذخیره"
+" می‌کند. هنوز چه کم دارد: پشتیبانی بیرون از این دستگاه. سرورِ عمومیِ مستقل. "
+"شناسهٔ دائمی. «نسخهٔ خودتان از یک مقاله» هنوز در حالِ ساخت است."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"Educational (Works today). Understand a topic from where you are, in your "
+"language, and see what is still open. Runs on today: The first courses, wiki"
+" pages, pages on people of science and the first videos, in English and "
+"Farsi. All are AI drafts. Still missing: No teacher has read a lesson. No "
+"native speaker has checked the Farsi. Nobody has checked that anyone "
+"learned."
+msgstr ""
+"آموزشی (امروز کار می‌کند). یک موضوع را از همان‌جا که هستید و به زبانِ خودتان"
+" بفهمید، و ببینید چه چیزی هنوز بی‌پاسخ است. امروز با چه کار می‌کند: اولین "
+"دوره‌ها، صفحه‌های ویکی، صفحه‌هایی دربارهٔ اهلِ علم و اولین ویدیوها، به "
+"انگلیسی و فارسی. همه پیش‌نویسِ هوش مصنوعی‌اند. هنوز چه کم دارد: هیچ معلمی "
+"درسی را نخوانده است. هیچ فارسی‌زبانی فارسیِ آن را بازبینی نکرده است. کسی "
+"نسنجیده که آیا کسی چیزی یاد گرفته است."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"Forum (By invitation). Ask, doubt or report an error at the exact place it "
+"concerns, and get an answer. Runs on today: Comments and typed threads in "
+"the editor, for invited people. A message service runs, but it is closed to "
+"the public. Still missing: A way for a stranger to write. A first message "
+"from a second person. It will not be a general forum: each thread ends with "
+"an outcome."
+msgstr ""
+"تالار گفت‌وگو (با دعوت). درست همان‌جا که به موضوع مربوط است بپرسید، تردید "
+"کنید یا خطایی را گزارش بدهید، و پاسخ بگیرید. امروز با چه کار می‌کند: نظرها و"
+" رشته‌های گفت‌وگو در ویرایشگر، برای دعوت‌شده‌ها. یک سرویسِ پیام هم روشن است،"
+" ولی به روی عموم بسته است. هنوز چه کم دارد: راهی که یک غریبه بتواند چیزی "
+"بنویسد. اولین پیام از نفرِ دوم. قرار نیست تالارِ عمومی باشد: هر رشته به یک "
+"نتیجه ختم می‌شود."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"Collaborative problem-solving (By invitation). A problem becomes a proposal,"
+" then work, then a result a person checked. For a paper: a change request "
+"that states its claims. Runs on today: Problem pages, proposals, projects, "
+"one finished study, and the editor with accept or decline per paragraph. "
+"Still missing: The chain has never carried one item with a second person. So"
+" far the author has played every role."
+msgstr ""
+"حلِ مسئله با هم (با دعوت). مسئله به پیشنهاد تبدیل می‌شود، بعد به کار، بعد به"
+" نتیجه‌ای که یک آدم آن را سنجیده است. برای مقاله: درخواستِ تغییری که ادعایش "
+"را می‌گوید. امروز با چه کار می‌کند: صفحه‌های مسئله، پیشنهادها، پروژه‌ها، یک "
+"پژوهشِ تمام‌شده، و ویرایشگری که در آن هر بند را می‌شود پذیرفت یا رد کرد. "
+"هنوز چه کم دارد: این زنجیره هنوز حتی یک مورد را با نفرِ دوم تا آخر نبرده "
+"است. تا امروز همهٔ نقش‌ها را خودِ نویسنده بازی کرده است."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"Democratic (In part). Decisions are made in the open, with reasons, and you "
+"can see what became of them. Runs on today: A public record of decisions "
+"with reasons, public costs, and the rule that an AI cannot accept a change. "
+"Still missing: Every decision was made by one person. No vote, no "
+"deliberation, and no rule yet for who decides once others take part."
+msgstr ""
+"دموکراتیک (تا حدی). تصمیم‌ها جلوی چشمِ همه و با دلیل گرفته می‌شوند، و "
+"می‌توانید ببینید بعد چه شد. امروز با چه کار می‌کند: سابقهٔ عمومیِ تصمیم‌ها "
+"با دلیل‌هایشان، هزینه‌های عمومی، و این قاعده که هوش مصنوعی نمی‌تواند تغییری "
+"را بپذیرد. هنوز چه کم دارد: همهٔ تصمیم‌ها را یک نفر گرفته است. نه رأی‌گیری "
+"هست و نه گفت‌وگوی جمعی. هنوز قاعده‌ای نیست که وقتی دیگران آمدند چه کسی تصمیم"
+" بگیرد."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"AI (Works today). AI drafts, translates and narrates. Each text says which "
+"model made it and whether a person has checked it. Runs on today: Labels on "
+"AI text, saved prompts, public AI costs, and a read-only door through which "
+"AI assistants can read the record. Still missing: A way for a person to mark"
+" a page as checked, with a name and a date. An AI never decides."
+msgstr ""
+"هوش مصنوعی (امروز کار می‌کند). هوش مصنوعی پیش‌نویس می‌نویسد، ترجمه می‌کند و "
+"متن را می‌خواند. هر متن می‌گوید کدام مدل آن را ساخته و آیا آدمی آن را "
+"بازبینی کرده است. امروز با چه کار می‌کند: برچسب روی متن‌های هوش مصنوعی، "
+"دستورهای ذخیره‌شده و هزینهٔ عمومیِ هوش مصنوعی. دری فقط‌خواندنی که دستیارهای "
+"هوش مصنوعی از آن سابقه را می‌خوانند. هنوز چه کم دارد: راهی که یک آدم بتواند "
+"با نام و تاریخ روی صفحه‌ای بنویسد «بازبینی شد». هوش مصنوعی هیچ‌وقت تصمیم "
+"نمی‌گیرد."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"Social: people and following (In part). A name or a pen name beside what a "
+"person brought, doubted and carried on. Follow a person, a paper or a "
+"problem. Runs on today: One public person page, and pen names in the editor."
+" Still missing: Following, feeds and notifications. A social network of our "
+"own is not planned."
+msgstr ""
+"اجتماعی: آدم‌ها و دنبال کردن (تا حدی). نام یا نامِ مستعارِ هر کس کنارِ چیزی "
+"که آورده، در آن تردید کرده یا ادامه‌اش داده است. یک آدم، یک مقاله یا یک "
+"مسئله را دنبال کنید. امروز با چه کار می‌کند: یک صفحهٔ عمومی برای یک نفر، و "
+"نام‌های مستعار در ویرایشگر. هنوز چه کم دارد: دنبال کردن، خوراکِ تازه‌ها و "
+"خبر دادن. ساختنِ شبکهٔ اجتماعیِ خودمان در برنامه نیست."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Title ###
+#: how-it-works.md
+#, no-wrap
+msgid "The technical layer"
+msgstr "لایهٔ فنی"
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"What the seven kinds run on. The names are those of the design document. The"
+" targets are proposals: the author has not approved them, and most are not "
+"built."
+msgstr ""
+"آن هفت نوع روی این لایه کار می‌کنند. نام‌ها همان نام‌های سندِ طراحی‌اند. "
+"هدف‌ها پیشنهادند: نویسنده هنوز آن‌ها را تأیید نکرده و بیشترشان ساخته نشده "
+"است."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"Edge and accounts (In part). The front door. It serves every page with no "
+"login, and it signs invited people in. Runs on today: One web server on one "
+"machine, run by one person. The editor keeps invitations and sessions. Sign-"
+"up is closed. Still missing: A rented server of its own. A separate preview "
+"site with fake accounts. Single-use invitations and recovery codes, with no "
+"e-mail needed."
+msgstr ""
+"درگاه و حساب‌ها (تا حدی). درِ ورودی. همهٔ صفحه‌ها را بدون ورود نشان می‌دهد و"
+" دعوت‌شده‌ها را وارد می‌کند. امروز با چه کار می‌کند: یک وب‌سرور روی یک "
+"دستگاه که یک نفر آن را می‌گرداند. دعوت‌ها و نشست‌ها را ویرایشگر نگه می‌دارد."
+" ثبت‌نام بسته است. هنوز چه کم دارد: سروری اجاره‌ای و مستقل. سایتِ پیش‌نمایشِ"
+" جدا با حساب‌های ساختگی. دعوت‌نامهٔ یک‌بارمصرف و کدِ بازیابی، بدون نیاز به "
+"ایمیل."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"Repositories (Works today). Every file with its full history, open for "
+"anyone to read. Runs on today: A public Git host, with registration closed. "
+"Private drafts are kept apart from it. Still missing: A clean path from a "
+"private draft to public history, with pen-name credit. Protected version "
+"tags."
+msgstr ""
+"مخزن‌ها (امروز کار می‌کند). هر فایل با همهٔ سرگذشتش، که هر کسی می‌تواند "
+"بخواند. امروز با چه کار می‌کند: یک میزبانِ عمومیِ گیت که ثبت‌نام در آن بسته "
+"است. پیش‌نویس‌های خصوصی جدا از آن نگه داشته می‌شوند. هنوز چه کم دارد: راهی "
+"پاکیزه از پیش‌نویسِ خصوصی به سرگذشتِ عمومی، با ذکرِ نامِ مستعار. برچسب‌های "
+"نسخه که کسی نتواند عوضشان کند."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"Workspace and threads (By invitation). Where invited people write a paper "
+"together, comment on a paragraph and propose a change. Runs on today: The "
+"shared editor with live editing, private review threads, and a practice room"
+" that is reset every day. Still missing: Tests for crashes, conflicts and "
+"withdrawn access on a real paper. A place for comments whose paragraph is "
+"gone."
+msgstr ""
+"فضای کار و رشته‌های گفت‌وگو (با دعوت). جایی که دعوت‌شده‌ها با هم مقاله "
+"می‌نویسند، روی یک بند نظر می‌دهند و تغییری پیشنهاد می‌کنند. امروز با چه کار "
+"می‌کند: ویرایشگرِ مشترک با ویرایشِ هم‌زمان، رشته‌های خصوصیِ داوری، و اتاقِ "
+"تمرینی که هر روز از نو می‌شود. هنوز چه کم دارد: آزمونِ خرابی، تداخل و "
+"پس‌گرفتنِ دسترسی روی یک مقالهٔ واقعی. جایی برای نظرهایی که بندشان دیگر وجود "
+"ندارد."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"Decision protocol (By invitation). When a person accepts or declines a "
+"change, the decision is about exactly the text they saw. Runs on today: "
+"Accept or decline per paragraph in the editor, with a reason that is kept. "
+"Still missing: A journal that survives a crash. A proof that two people "
+"deciding at the same moment cannot overwrite each other."
+msgstr ""
+"روالِ تصمیم (با دعوت). وقتی کسی تغییری را می‌پذیرد یا رد می‌کند، تصمیم درست "
+"دربارهٔ همان متنی است که دیده است. امروز با چه کار می‌کند: پذیرفتن یا رد "
+"کردنِ هر بند در ویرایشگر، با دلیلی که نگه داشته می‌شود. هنوز چه کم دارد: "
+"دفتری که از خرابیِ سیستم جان به در ببرد. اثباتِ این‌که دو نفر با تصمیمِ "
+"هم‌زمان نمی‌توانند کارِ هم را پاک کنند."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"Records and API (Works today). Ideas, problems, questions and decisions as "
+"small linked files. Programs can read them too. Runs on today: Files in Git,"
+" checked by one set of rules, and read-only data files for programs. Still "
+"missing: A live API: it is built and kept private until its output is "
+"checked. One reviewed path from a private comment to a public fact."
+msgstr ""
+"رکوردها و API (امروز کار می‌کند). ایده‌ها، مسئله‌ها، پرسش‌ها و تصمیم‌ها "
+"فایل‌های کوچکی‌اند که به هم پیوند دارند. برنامه‌ها هم می‌توانند آن‌ها را "
+"بخوانند. امروز با چه کار می‌کند: فایل‌هایی در گیت که یک مجموعه قاعده آن‌ها "
+"را بررسی می‌کند، و فایل‌های دادهٔ فقط‌خواندنی برای برنامه‌ها. هنوز چه کم "
+"دارد: API زنده: ساخته شده، ولی تا خروجی‌اش بررسی نشود خصوصی می‌ماند. یک راهِ"
+" بازبینی‌شده از نظرِ خصوصی تا واقعیتِ عمومی."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"Reports and notifications (Not built). Report an error or abuse, and hear "
+"what became of it. Runs on today: A message service that runs, with no "
+"public form. Still missing: A private queue where a person reads each "
+"report. An appeal to a second person. An inbox on the site."
+msgstr ""
+"گزارش‌ها و خبر دادن (ساخته نشده). خطا یا سوءاستفاده‌ای را گزارش کنید و باخبر"
+" شوید که چه بر سرش آمد. امروز با چه کار می‌کند: یک سرویسِ پیام که روشن است، "
+"ولی فرمِ عمومی ندارد. هنوز چه کم دارد: صفی خصوصی که یک آدم هر گزارش را در آن"
+" بخواند. امکانِ اعتراض نزدِ نفرِ دوم. صندوقِ پیام در خودِ سایت."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"AI and people (In part). You can always tell what an AI wrote, and only a "
+"person can approve. Runs on today: The label “AI draft, not reviewed by a "
+"person”, and a rule in the records that refuses an AI that accepts. Still "
+"missing: A separate identity for each AI agent, which can be withdrawn. A "
+"proof that the approver is a person, tied to the exact change."
+msgstr ""
+"هوش مصنوعی و آدم‌ها (تا حدی). همیشه می‌توانید بفهمید چه چیزی را هوش مصنوعی "
+"نوشته است، و فقط آدم می‌تواند تأیید کند. امروز با چه کار می‌کند: برچسبِ "
+"«پیش‌نویسِ هوش مصنوعی، هنوز کسی آن را بازبینی نکرده»، و قاعده‌ای در رکوردها "
+"که پذیرفتن از سوی هوش مصنوعی را رد می‌کند. هنوز چه کم دارد: هویتِ جدا و "
+"قابلِ پس‌گرفتن برای هر عاملِ هوش مصنوعی. اثباتِ این‌که تأییدکننده آدم است، و"
+" تأییدش به همان تغییر گره خورده است."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"Build and release (Works today). The pages you read are built from the files"
+" in Git. They go live only when a person publishes. Runs on today: A build "
+"in English and Farsi with a privacy check, stored releases, and a way back "
+"to the release before. Still missing: An isolated builder. An approval tied "
+"to the exact files released. Today Git and the site are published in two "
+"separate steps."
+msgstr ""
+"ساخت و انتشار (امروز کار می‌کند). صفحه‌هایی که می‌خوانید از فایل‌های گیت "
+"ساخته می‌شوند. فقط وقتی روی سایت می‌روند که یک آدم منتشرشان کند. امروز با چه"
+" کار می‌کند: ساختِ سایت به انگلیسی و فارسی با بررسیِ حریم خصوصی، انتشارهای "
+"نگه‌داشته‌شده، و راهِ برگشت به انتشارِ قبلی. هنوز چه کم دارد: سازنده‌ای جدا "
+"از بقیهٔ سیستم. تأییدی که به همان فایل‌های منتشرشده گره خورده باشد. امروز "
+"گیت و سایت در دو گامِ جدا منتشر می‌شوند."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"Reading, versions and discovery (In part). Read a paper as a page or as a "
+"PDF, cite a fixed version, compare versions, search. Runs on today: Versions"
+" of the first paper, a PDF per version, and tabs on each paper. Still "
+"missing: Search over lessons, questions and papers in both languages. Farsi "
+"checked by native readers."
+msgstr ""
+"خواندن، نسخه‌ها و پیدا کردن (تا حدی). مقاله را به شکلِ صفحه یا PDF بخوانید، "
+"به یک نسخهٔ ثابت ارجاع بدهید، نسخه‌ها را مقایسه کنید، جست‌وجو کنید. امروز با"
+" چه کار می‌کند: نسخه‌های اولین مقاله، یک PDF برای هر نسخه، و زبانه‌هایی روی "
+"هر مقاله. هنوز چه کم دارد: جست‌وجو در درس‌ها، پرسش‌ها و مقاله‌ها به هر دو "
+"زبان. فارسی‌ای که فارسی‌زبان‌ها آن را بازبینی کرده باشند."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"Backup and recovery (In part). Your work is not lost when a disk fails, and "
+"the record outlasts the people who run OSOS. Runs on today: A backup on the "
+"same machine, and a public copy of the code on GitHub. Still missing: An "
+"encrypted copy somewhere else. A restore that was tested. Monitoring. A "
+"named keeper of the keys."
+msgstr ""
+"پشتیبان‌گیری و بازیابی (تا حدی). اگر دیسکی خراب شود کارتان از دست نمی‌رود، و"
+" سابقه بیشتر از گردانندگانِ OSOS عمر می‌کند. امروز با چه کار می‌کند: یک "
+"نسخهٔ پشتیبان روی همان دستگاه، و یک نسخهٔ عمومی از کد در گیت‌هاب. هنوز چه کم"
+" دارد: نسخه‌ای رمزگذاری‌شده در جایی دیگر. بازیابی‌ای که آزموده شده باشد. "
+"پایش. کسی با نامِ مشخص که کلیدها را نگه دارد."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Title ###
+#: how-it-works.md
+#, no-wrap
+msgid "What the design puts first"
+msgstr "طراحی چه چیزی را اول می‌گذارد"
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"A backup off the machine, and one tested restore. Until then “an idea "
+"outlives its bringer” is not a promise OSOS can keep."
+msgstr ""
+"پشتیبانی بیرون از این دستگاه، و یک بازیابیِ آزموده. تا آن وقت «ایده بیشتر از"
+" آورنده‌اش عمر می‌کند» قولی نیست که OSOS بتواند به آن عمل کند."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"One change request and one error report on the open paper, with one invited "
+"person, from start to end."
+msgstr ""
+"یک درخواستِ تغییر و یک گزارشِ خطا روی مقالهٔ باز، با یک دعوت‌شده، از اول تا "
+"آخر."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"“Checked by a person”, done once: one page read by the author and marked as "
+"checked."
+msgstr ""
+"«بازبینی‌شده به دستِ آدم»، برای یک بار: نویسنده یک صفحه را بخواند و روی آن "
+"ثبت شود که بازبینی شده است."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"Then accounts, roles and a review queue. Most of the kinds above wait for "
+"them."
+msgstr ""
+"بعد حساب‌ها، نقش‌ها و صفِ بازبینی. بیشترِ نوع‌های بالا منتظرِ همین‌ها هستند."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Title ###
+#: how-it-works.md
+#, no-wrap
+msgid "The full design documents"
+msgstr "سندهای کاملِ طراحی"
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"The overview: The world today, the idea of the platform, the places, the "
+"record"
+msgstr "نمای کلی (به انگلیسی): دنیای امروز، ایدهٔ این سامانه، جاها، سابقه"
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"The parts of the site: Every part: what it owns, what is built, what is "
+"missing"
+msgstr ""
+"بخش‌های سایت (به انگلیسی): هر بخش: چه چیزی دارد، چه ساخته شده، چه کم است"
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"The technical layer: Infrastructure for shared work: today, the target, the "
+"gaps, the steps"
+msgstr ""
+"لایهٔ فنی (به انگلیسی): زیرساختِ کارِ مشترک: امروز، هدف، کمبودها، گام‌ها"
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"The seven kinds: The infrastructure by kind, and where the designer pushes "
+"back"
+msgstr ""
+"هفت نوع (به انگلیسی): زیرساخت، نوع به نوع، و جاهایی که طراح مخالفت می‌کند"
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"The four design documents are AI drafts, in English. Neither the author nor "
+"anyone else has approved them yet. They are written for the people who build"
+" OSOS, so they are less plain than this page."
+msgstr ""
+"این چهار سندِ طراحی پیش‌نویسِ هوش مصنوعی و به انگلیسی‌اند. نه نویسنده و نه "
+"کسِ دیگری هنوز آن‌ها را تأیید نکرده است. برای سازندگانِ OSOS نوشته شده‌اند و"
+" به سادگیِ این صفحه نیستند."
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
@@ -374,7 +806,7 @@ msgid ""
 "they are open to the same doubt and the same changes. A better design should"
 " be able to replace this one, with the reason on record."
 msgstr ""
-"اوسوس یکی از پروژه‌های خودش است. هر چه از یک مقاله می‌خواهد، از خودش هم "
+"OSOS یکی از پروژه‌های خودش است. هر چه از یک مقاله می‌خواهد، از خودش هم "
 "می‌خواهد: طراحی، کد و تصمیم‌هایش در همین سابقه نگه داشته می‌شوند و در برابر "
 "همان تردید و همان تغییرها بازند. طراحیِ بهتر باید بتواند جای این یکی را "
 "بگیرد، و دلیلش ثبت شود."
@@ -392,22 +824,10 @@ msgstr "کجا می‌شود آن را خواند"
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"The design, in one page: The overview: who OSOS is for, the places, the "
-"record, the principles"
+"The design, part by part: On this page, in plain words, with links to the "
+"four design documents"
 msgstr ""
-"طراحی، در یک صفحه (به انگلیسی): نمای کلی: اوسوس برای کیست، جاها، سابقه، "
-"اصل‌ها"
-
-# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
-# date=2026-12-17
-#. type: Plain text
-#: how-it-works.md
-msgid ""
-"The design, part by part: Every part: what it owns, what is built, what is "
-"missing"
-msgstr ""
-"طراحی، بخش به بخش (به انگلیسی): هر بخش: چه چیزی دارد، چه ساخته شده، چه کم "
-"است"
+"طراحی، بخش به بخش: در همین صفحه، به زبان ساده، با پیوند به چهار سندِ طراحی"
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
@@ -428,13 +848,11 @@ msgstr "کد (به انگلیسی): هر فایل و هر تغییر، در گی
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"The two design documents are AI drafts. Neither the author nor anyone else "
-"has approved them yet. They are written for the people who build OSOS, so "
-"they are less plain than this page."
+"The design documents are AI drafts. Neither the author nor anyone else has "
+"approved them yet."
 msgstr ""
-"دو سندِ طراحی پیش‌نویس هوش مصنوعی‌اند. نه نویسنده و نه کس دیگری هنوز آن‌ها "
-"را تأیید نکرده است. برای سازندگان اوسوس نوشته شده‌اند و به سادگیِ این صفحه "
-"نیستند."
+"سندهای طراحی پیش‌نویس هوش مصنوعی‌اند. نه نویسنده و نه کس دیگری هنوز آن‌ها را"
+" تأیید نکرده است."
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
@@ -490,9 +908,9 @@ msgid ""
 "it, and so far only invited people can. One person maintains it, and nobody "
 "from outside has tested the design."
 msgstr ""
-"این ضعیف‌ترین بخش اوسوس در امروز است. طراحی می‌گوید هر کسی می‌تواند آن را "
-"زیر سؤال ببرد، ولی تا امروز فقط دعوت‌شده‌ها می‌توانند. یک نفر آن را نگه "
-"می‌دارد و هیچ‌کس از بیرون این طراحی را نیازموده است."
+"این ضعیف‌ترین بخش OSOS در امروز است. طراحی می‌گوید هر کسی می‌تواند آن را زیر"
+" سؤال ببرد، ولی تا امروز فقط دعوت‌شده‌ها می‌توانند. یک نفر آن را نگه می‌دارد"
+" و هیچ‌کس از بیرون این طراحی را نیازموده است."
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
@@ -513,7 +931,7 @@ msgid ""
 "platform, the problems it has not solved, the decisions made so far."
 msgstr ""
 "هیچ‌کس نمی‌تواند علم باز را تنها بسازد، و این اولین تلاش است. اگر چیزی "
-"این‌جا غلط، مبهم یا ناقص است، خودش یک یافته است و اوسوس قرار است آن را نگه "
+"این‌جا غلط، مبهم یا ناقص است، خودش یک یافته است و OSOS قرار است آن را نگه "
 "دارد و به آن عمل کند. با خواندن شروع کنید: ایده‌های پشت این سامانه، "
 "مسئله‌هایی که هنوز حل نکرده، و تصمیم‌هایی که تا امروز گرفته شده است."
 

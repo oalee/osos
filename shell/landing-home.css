@@ -21,7 +21,7 @@
 .ld-script{font-size:15px;line-height:1.45;margin-top:8px!important}
 .ld-script a{display:inline-block;padding:6px 0}
 
-/* 2-4. every block: a line, the heading, text of one measure */
+/* 2-5. every block: a line, the heading, text of one measure */
 .ld-sec{border-top:1px solid var(--line);margin-top:34px;padding-top:28px}
 .ld-sec h2{font-size:clamp(24px,5.6vw,30px);line-height:1.2;font-weight:750;letter-spacing:-.005em;text-wrap:balance;margin:0 0 10px}
 .ld-sec h3{font-size:19px;line-height:1.3;font-weight:750;margin:0 0 4px}
@@ -51,7 +51,30 @@ html[dir=rtl] .ld-sec p,html[dir=rtl] .ld-lead{line-height:1.85}
 .ld-steps h3 span{font-size:16px;font-weight:400;margin-inline-start:6px}
 .ld-steps h3 span::before{content:"\00b7";margin-inline-end:8px}
 
-/* 4. where this stands today, and the open record */
+/* 4. the system in one look: the places, the four steps, the record; the dashed line on the far side is the loop (the design of OSOS
+   goes from the record through the same steps). Boxes and text only, so it reads in order and mirrors by itself in Farsi. */
+.ld-map{position:relative;margin-top:18px;padding-inline-end:28px;max-width:780px}
+.ld-map::after{content:"";position:absolute;inset-inline-end:0;top:28px;bottom:28px;width:28px;box-sizing:border-box;border:2px dashed var(--k);border-inline-start:0;border-start-end-radius:12px;border-end-end-radius:12px}
+.ld-map::before{content:"";position:absolute;inset-inline-end:19px;top:22px;border-block:7px solid transparent;border-inline-end:10px solid var(--k);z-index:1}
+.ld-map-box{position:relative;z-index:1;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px}
+.ld-map-l{font-size:15px;font-weight:750;margin-bottom:8px!important}
+.ld-map-places{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ld-map-places a{display:flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-weight:650;text-align:center}
+.ld-map-places a.ld-k-about{border:2px dashed var(--k)}
+.ld-map-flow{font-size:15px;padding:7px 14px}
+.ld-map-steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ld-map-steps li{display:flex;align-items:center;gap:8px;font-weight:750}
+.ld-map-steps li::before{content:"";order:2;width:14px;border-top:2px solid var(--k)}
+.ld-map-steps li::after{content:"";order:3;margin-inline-start:-14px;border-block:5px solid transparent;border-inline-start:8px solid var(--k)}
+.ld-map-steps li:last-child::before,.ld-map-steps li:last-child::after{content:none}
+.ld-map-rec{background:var(--accent-bg,var(--panel));border-color:var(--k)}
+.ld-map-rec p+p{margin-top:4px}
+.ld-map-loop{display:flex;align-items:baseline;gap:10px;margin-top:14px!important}
+.ld-map-dash{flex:none;width:26px;border-top:2px dashed var(--k);transform:translateY(-4px)}
+.ld-gos{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:4px}
+.ld-gos .ld-go{margin-top:0!important}
+
+/* 5. where this stands today, and the open record */
 .ld-close{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px 18px 18px;margin-top:38px}
 .ld-close #l-open{font-weight:650;margin-top:16px}
 .ld-close ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 24px}
@@ -61,6 +84,12 @@ html[dir=rtl] .ld-sec p,html[dir=rtl] .ld-lead{line-height:1.85}
 @media (min-width:700px){
   .ld-parts{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px}
   .ld-close{padding:28px 28px 20px}
+  .ld-map-places{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .ld-map-box{padding:14px 16px}
+  .ld-map-steps{gap:12px}
+  .ld-map-steps li{gap:12px}
+  .ld-map-steps li::before{width:26px}
+  .ld-map-steps li::after{margin-inline-start:-18px}
 }
 @media (min-width:960px){
   .ld{padding:26px 24px 60px}

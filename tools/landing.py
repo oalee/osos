@@ -24,8 +24,39 @@ def published():
     return [l.strip() for l in open(p, encoding="utf-8") if l.strip() and not l.lstrip().startswith("#")] if os.path.exists(p) else []
 
 
+def mp4_seconds(path):
+    """Length of an MP4 file, read from the file itself (the `mvhd` box inside `moov`: duration / timescale). None if it cannot be read."""
+    import struct
+    try:
+        with open(path, "rb") as f:
+            end = os.path.getsize(path); pos = 0
+            while pos + 8 <= end:                                   # top-level boxes, until `moov`
+                f.seek(pos); size, kind = struct.unpack(">I4s", f.read(8)); head = 8
+                if size == 1:
+                    size = struct.unpack(">Q", f.read(8))[0]; head = 16
+                elif size == 0:
+                    size = end - pos
+                if size < head:
+                    return None
+                if kind == b"moov":
+                    box = f.read(min(size - head, 1 << 20)); i = box.find(b"mvhd")
+                    if i < 0:
+                        return None
+                    v = box[i + 4]
+                    scale, dur = struct.unpack(">IQ", box[i + 24:i + 36]) if v == 1 else struct.unpack(">II", box[i + 16:i + 24])
+                    return dur / scale if scale else None
+                pos += size
+    except Exception:
+        return None
+    return None
+
+
 def seconds(stem):
-    """Length of a video = the end of the last caption (the captions are made with the sound)."""
+    """Length of a video: read from the video file itself (2026-12-18: the label must say what the film really runs); only when the
+    file cannot be read, the end of the last caption."""
+    sec = mp4_seconds(os.path.join(VID, stem + ".mp4"))
+    if sec:
+        return sec
     try:
         ends = re.findall(r"--> (\d+):(\d+):(\d+)\.\d+", open(os.path.join(VID, stem + ".vtt"), encoding="utf-8").read())
         h, m, s = map(int, ends[-1]); return h * 3600 + m * 60 + s
