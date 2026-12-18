@@ -93,7 +93,7 @@ class Paper(unittest.TestCase):
         self.flags.update(issue_lists=True, co_writers=True)
         self.store.proposals["spaces"]["Paper"]["slug"] = "wlf-propaganda"
         for route in (WORK, WAIT):
-            self.call(route.replace("study", "wlf-propaganda"), OWNER, code=404)
+            self.call(route.replace("study", "wlf-propaganda"), OWNER, code=403)
         self.call(PANEL, OWNER, code=403)
 
     def test_resume_and_projection(self):
@@ -156,7 +156,9 @@ class Paper(unittest.TestCase):
         self.call("/api/comments", OWNER, dict(id=FID, action="reply", thread=t["id"], text="Owner reply"))
         self.call("/api/thread", REVIEWER, dict(id=FID, action="reply", tid="c12345", text="Reviewer reply"))
         self.call("/api/thread", REVIEWER, dict(id=FID, action="resolve", tid="c12345"), 403)
-        self.call("/api/comments", REVIEWER, dict(id=FID, action="resolve", thread=t["id"]), 403)
+        decision = dict(id=FID, action="resolve", thread=t["id"])
+        self.call("/api/comments", dict(REVIEWER, id="other"), decision, 403)
+        self.call("/api/comments", REVIEWER, decision)
         self.call("/api/comments", dict(OWNER, flags=dict(ai=True)), data, 403)
         self.call("/api/comments", REVIEWER, dict(data, quote="Private copy only"), 400)
         self.call("/api/comments", OWNER, dict(data, kind="error", text="Whole paragraph", quote=p["text"]))

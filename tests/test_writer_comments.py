@@ -120,6 +120,10 @@ class HTTP(unittest.TestCase):
         self.assertEqual(self.call(counts=True), {"counts": {"p-intro-2": 1}})
         self.call(dict(action="reply", thread=t["id"], text="More detail"))
         decision = dict(action="resolve", thread=t["id"])
+        self.assertNotIn("uid", t)
+        self.assertTrue(t["mine"])
+        self.user["id"] = "same-pen-different-account"
+        self.assertFalse(self.call()["threads"][0]["mine"])
         self.call(decision, 403)
         self.user.update(role="author", name="Paper Author")
         self.call(decision)
@@ -133,6 +137,26 @@ class HTTP(unittest.TestCase):
         self.assertEqual(len(files), 1)
         self.assertEqual(subprocess.check_output(["git", "-C", base, "rev-list", "--count", "HEAD"]).strip(), b"4")
         self.assertEqual(json.loads(files[0].read_text())["paragraph"], t["paragraph"])
+
+    def test_opener_can_resolve_only_their_own_open_thread(self):
+        t = self.call(self.new)["threads"][0]
+        decision = dict(action="resolve", thread=t["id"])
+        self.user.update(id="other")
+        self.call(dict(action="reply", thread=t["id"], text="I have an answer"))
+        self.call(dict(decision, uid="other", mine=True), 403)
+        self.user.update(id="test", name="New pen")
+        closed = self.call(decision)["threads"][0]
+        self.assertEqual(closed["state"], "resolved")
+        self.assertEqual(closed["decision"]["author"], "New pen")
+        self.call(decision, 409)
+        self.call(dict(decision, action="reopen"), 403)
+        self.assertEqual(self.call(counts=True), {"counts": {}})
+        path = next(self.store.threads.base.rglob("*.json"))
+        legacy = json.loads(path.read_text())
+        legacy.pop("uid")
+        legacy["state"] = "open"
+        path.write_text(json.dumps(legacy))
+        self.call(decision, 403)
 
 
 if __name__ == "__main__":
