@@ -1,0 +1,7 @@
+# Cold mobile visit. Gzip response bodies, excluding headers and lazy content.
+bytes: 200000
+requests: 12
+blocking: 0
+missing_dimensions: 0
+oversized: 0
+font_display_missing: 0
