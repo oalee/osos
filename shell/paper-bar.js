@@ -8,7 +8,7 @@
   var slug = bar.getAttribute('data-paper'), fa = (document.documentElement.lang || 'en') === 'fa';
   var W = fa ? { edit: 'ویرایش', propose: 'پیشنهاد تغییر', report: 'گزارش خطا', note: 'نوشتن فعلاً فقط با دعوت ممکن است.', how: 'چطور مشارکت کنیم', label: 'نوشتن روی این مقاله', reportTitle: 'گزارش خطا در این بند' }
     : { edit: 'Edit', propose: 'Propose a change', report: 'Report an error', note: 'Writing is by invitation for now.', how: 'How to take part', label: 'Write on this paper', reportTitle: 'Report an error in this paragraph' };
-  var get = function (u, cred) { return fetch(u, cred ? { credentials: 'same-origin', headers: { Accept: 'application/json' } } : {}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
+  var get = function (u, cred) { var c = window.AbortController ? new AbortController() : null; if (c) setTimeout(function () { c.abort(); }, 4000); return fetch(u, cred ? { credentials: 'same-origin', headers: { Accept: 'application/json' }, signal: c && c.signal } : { signal: c && c.signal }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
   get('/api/papers/' + encodeURIComponent(slug) + '/activity.json').then(function (a) {
     if (!a || !a.propose_url) return;   // a paper where nobody writes from here (the WLF study is one): nothing is added
     bar.setAttribute('data-bar', 'done');
