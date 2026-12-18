@@ -21,3 +21,13 @@
 .pb-dialog textarea{min-height:6rem}
 .pb-dialog button,button.pb-report{min-height:44px;background:transparent;color:inherit;border:1px solid;border-radius:.5rem;padding:.5rem;cursor:pointer}
 #paper-errors{overflow-wrap:anywhere;margin-block:1rem}
+.pb-suggest{font:500 .82rem/1.5 system-ui,sans-serif;margin-inline-start:.6em}
+.pb-suggest button{display:none}
+.pb-suggest a{opacity:0}
+#reading p:hover .pb-suggest a,#reading p:focus-within .pb-suggest a{opacity:1}
+@media (hover:none),(any-pointer:coarse){
+  .pb-suggest button{display:inline-block;min-width:44px;min-height:44px;background:transparent;color:inherit;border:0;font:inherit}
+  .pb-suggest a{display:none;opacity:1;padding:.8em}
+  .pb-suggest button[aria-expanded=true]+a{display:inline-block}
+}
+@media print{.pb-suggest{display:none}}

@@ -503,3 +503,9 @@ label.about { display: flex; align-items: center; gap: 6px; } label.about select
 }
 .reader-card { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: 1rem; overflow-wrap: anywhere; }
 .reader-card textarea { width: 100%; }
+.rich-doc .reading-target { outline: 2px solid var(--accent); outline-offset: 4px; background: var(--accent-soft); }
+#proposal-status { width: min(68rem, 92%); margin: 0 auto; overflow-wrap: anywhere; }
+#proposal-status section { border-top: 1px solid var(--line); margin-block: 1.5rem; }
+#proposal-status .versions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+#proposal-status .versions > div { background: var(--accent-soft); padding: 1rem; border-radius: .5rem; }
+#proposal-status a, .proposal-link { color: var(--accent); }

@@ -118,14 +118,38 @@
       p.append(' ', button);
     });
   }
+  const copy = /*WRITER_WORDS*/null;
+  function suggestions(allowed) {
+    if (!copy || bar.dataset.suggestions) return;
+    bar.dataset.suggestions = 'done';
+    const lang = fa ? 'fa' : 'en', words = copy[lang];
+    document.querySelectorAll('#reading p[id^="p-"]').forEach(p => {
+      const quote = p.textContent.trim();
+      const group = document.createElement('span');
+      group.className = 'pb-suggest';
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.textContent = '⋯';
+      toggle.setAttribute('aria-label', words.menu);
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.onclick = () => toggle.setAttribute('aria-expanded', toggle.getAttribute('aria-expanded') !== 'true');
+      const action = document.createElement('a');
+      action.textContent = allowed ? words.suggest : words.suggest + ' · ' + words.join;
+      action.href = allowed ? '/edit/#' + new URLSearchParams({ suggest: slug, anchor: p.id, quote, lang })
+        : '/' + lang + '/contribute/';
+      group.append(toggle, action);
+      p.append(group);
+    });
+  }
   get('/api/papers/' + encodeURIComponent(slug) + '/activity.json').then(function (a) {
-    if (!a || !a.propose_url) return;   // a paper where nobody writes from here (the WLF study is one): nothing is added
+    if (!a || !a.propose_url || /wlf/i.test(slug)) return suggestions(false);
     bar.setAttribute('data-bar', 'done');
     var box = document.createElement('div'); box.className = 'pb-actions'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', W.label);
     bar.appendChild(box);
     const reports = slug === 'open-science-civic-tech' && Number.isInteger(a.version?.number)
       ? get(endpoint).catch(() => null) : null;
     return Promise.all([get('/edit/api/me', true).catch(() => null), reports]).then(function ([me, feed]) {
+      suggestions(me?.proposals?.kind === 'paper' && me.proposals.slug === slug);
       if (feed) {
         reporting(a, feed.errors);
         W.note = fa ? 'ویرایش مقاله به دعوت نیاز دارد، اما گزارش خطا برای همه آزاد است.' :
@@ -147,7 +171,9 @@
       var base = (a.report_url || '').replace(/&raise=[a-z]+/, '');
       if (!base) return;
       document.querySelectorAll('#reading p[id^="p-"]').forEach(function (p) {
-        var words = (p.textContent || '').replace(/\s+/g, ' ').trim().split(' ').slice(0, 12).join(' ');
+        var prose = p.cloneNode(true);
+        prose.querySelector('.pb-suggest')?.remove();
+        var words = prose.textContent.replace(/\s+/g, ' ').trim().split(' ').slice(0, 12).join(' ');
         if (words.length < 12) return;
         var r = document.createElement('a'); r.className = 'pb-report'; r.textContent = W.report; r.title = W.reportTitle;
         r.href = base + '&q=' + encodeURIComponent(words) + '&raise=error';
@@ -155,5 +181,5 @@
         p.appendChild(document.createTextNode(' ')); p.appendChild(r);
       });
     });
-  }).catch(function () { /* reading works without it */ });
+  }).catch(function () { suggestions(false); });
 })();

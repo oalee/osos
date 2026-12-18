@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "OSOS writing editor: Source + Rich text views on Markdown files, CriticMarkup comments and suggestions, every save a Git commit",
   "scripts": {
-    "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=static/app.js --loader:.css=css --loader:.woff2=file --loader:.woff=file --loader:.ttf=file --asset-names=fonts/[name] --public-path=./ --log-level=warning"
+    "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=static/app.js --loader:.yml=json --loader:.css=css --loader:.woff2=file --loader:.woff=file --loader:.ttf=file --asset-names=fonts/[name] --public-path=./ --log-level=warning"
   },
   "dependencies": {
     "@codemirror/commands": "^6.7.1",
