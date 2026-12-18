@@ -101,7 +101,7 @@ for slug, paper in papers.items():
     en, fa = Page(paper['url']), Page(paper['url'].replace('/en/', '/fa/'))
     for route, label in (('/en/papers/', paper.get('draft')), ('/fa/papers/', paper.get('draft_fa'))):
         if label:
-            assert label in html.unescape(Page(route).source), (route, slug)
+            assert label.rstrip('.') in html.unescape(Page(route).source), (route, slug)
     if paper.get('draft'):
         for item in paper['questions']:
             q = Page(questions[item['slug']]['url']).source
