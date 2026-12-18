@@ -15,7 +15,7 @@ Translations are gettext PO files stored in Git, one per page and language, in `
 
 ## Farsi (fa)
 
-Whole language: 4587 sentences translated (4482 of them AI drafts not yet reviewed by a person, 105 reviewed), 251 fuzzy, 2166 untranslated.
+Whole language: 4635 sentences translated (4530 of them AI drafts not yet reviewed by a person, 105 reviewed), 244 fuzzy, 2154 untranslated.
 
 | Page | Translated / fuzzy / untranslated | AI draft | Reviewed |
 | --- | --- | --- | --- |
@@ -32,7 +32,7 @@ Whole language: 4587 sentences translated (4482 of them AI drafts not yet review
 | [projects/osos/osos-data.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-data.po) | 20 / 0 / 0 | 20 | 0 |
 | [projects/osos/osos-process-log.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/osos/osos-process-log.po) | 13 / 4 / 0 | 13 | 0 |
 | [projects/wlf-propaganda/wlf-overview.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-overview.po) | 12 / 0 / 1 | 12 | 0 |
-| [projects/wlf-propaganda/wlf-explainer.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-explainer.po) | 25 / 7 / 12 | 25 | 0 |
+| [projects/wlf-propaganda/wlf-explainer.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-explainer.po) | 44 / 0 / 0 | 44 | 0 |
 | [projects/wlf-propaganda/wlf-paper.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-paper.po) | 18 / 0 / 0 | 18 | 0 |
 | [projects/wlf-propaganda/wlf-paper-1-introduction.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-paper-1-introduction.po) | 33 / 0 / 0 | 33 | 0 |
 | [projects/wlf-propaganda/wlf-paper-7-discussion.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/projects/wlf-propaganda/wlf-paper-7-discussion.po) | 15 / 0 / 0 | 15 | 0 |
@@ -182,7 +182,7 @@ Whole language: 4587 sentences translated (4482 of them AI drafts not yet review
 | [contribute.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/contribute.po) | 61 / 0 / 0 | 61 | 0 |
 | [code-of-conduct.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/code-of-conduct.po) | 39 / 0 / 0 | 39 | 0 |
 | [governance.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/governance.po) | 28 / 0 / 0 | 28 | 0 |
-| [how-it-works.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/how-it-works.po) | 45 / 0 / 1 | 45 | 0 |
+| [how-it-works.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/how-it-works.po) | 74 / 0 / 1 | 74 | 0 |
 
 Not translated yet (shown in English, with a notice): 28 pages, 1569 sentences. Pages: `projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md`, `projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md`, `projects/wlf-propaganda/wlf-paper-4-dataset.md`, `projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md`, `projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md`, `projects/wlf-propaganda/wlf-paper-8-appendices.md`, `projects/dev-dashboard/dev-dashboard.md`, `projects/explaining-propaganda/research/video-series-facts.md`, `projects/taiwan-digital-democracy/taiwan-digital-democracy.md`, `projects/taiwan-vtaiwan/taiwan-vtaiwan.md`, `projects/taiwan-polis/taiwan-polis.md`, `projects/taiwan-join/taiwan-join.md`, `projects/taiwan-g0v/taiwan-g0v.md`, `projects/taiwan-mask-map/taiwan-mask-map.md`, `projects/taiwan-1922-sms/taiwan-1922-sms.md`, `projects/taiwan-cofacts/taiwan-cofacts.md`, `projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md`, `projects/taiwan-lessons-for-osos/taiwan-lessons-for-osos.md`, `projects/localization-farsi/localization-farsi.md`, `projects/video-explanations-farsi/video-explanations-farsi.md`, `projects/levels-of-depth/levels-of-depth.md`, `projects/human-knowledge-tree/human-knowledge-tree.md`, `projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md`, `projects/osos-ideas/osos-ideas.md`, `projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md`, `idea-map.md`, `translations.md`, `provenance.md`.
 

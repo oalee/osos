@@ -22,25 +22,25 @@ total:
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 897.14
-  ai_covered_eur: 826.48
+  ai_covered_usd: 899.28
+  ai_covered_eur: 828.45
   money_spent_eur_excl_server: 649.85
-  tokens: 2129799324
-  requests: 15944
+  tokens: 2136430411
+  requests: 16042
   server_eur: null
 reconciliation:
   ai_usage_yml:
-    requests: 15944
-    tokens: 2129799325
-    cost_usd: 897.14
+    requests: 16042
+    tokens: 2136430412
+    cost_usd: 899.28
     api_usd: 0
-    covered_usd: 897.14
+    covered_usd: 899.28
   tasks_yml:
-    requests: 15944
-    tokens: 2129799324
-    cost_usd: 897.14
+    requests: 16042
+    tokens: 2136430411
+    cost_usd: 899.28
     api_usd: 0.0
-    covered_usd: 897.14
+    covered_usd: 899.28
   match: true
   note: ai-usage.yml is written by `tokens`; a difference means the transcripts grew between the two runs. Run `tokens` then `tasks` together.
   author_minutes_total: 946.8
@@ -208,6 +208,7 @@ reconciliation:
   - 'Haiku: versions bar, Explorer K4, Farsi H5'
   - History and Education fixes
   - Home, top bar, supervisor feedback
+  - Integrate eight Codex bundles
   - Integrate papers hub and new paper
   - Integrate six Codex bundles
   - Integrate three Codex bundles
@@ -277,7 +278,9 @@ reconciliation:
   - 'T6: Fable screenshot review'
   - Taiwan digital democracy research
   - 'User test: Farsi phone reader'
+  - 'User test: developer contributor'
   - 'User test: invited collaborator'
+  - 'User test: low-vision keyboard user'
   - 'User test: researcher on laptop'
   - Verify Bernays quotes on AHA page
   - Verify Fecher & Friesike five schools
@@ -296,13 +299,13 @@ projects:
 - tickets: 76
   author_minutes: 869.7
   author_eur: 468.41
-  tokens_total: 2006409591
-  requests: 15183.0
+  tokens_total: 2013040678
+  requests: 15281.0
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 858.25
-  ai_covered_eur: 790.65
+  ai_covered_usd: 860.39
+  ai_covered_eur: 792.62
   server_eur: null
   total_eur_excl_server: 608.41
   paid_by:
@@ -417,19 +420,19 @@ tasks:
   author_minutes: 507.1
   author_eur: 273.08
   tokens:
-    input: 4416
+    input: 4456
     cache_write_5m: 0
-    cache_write_1h: 3622581
-    cache_read: 308013946
-    output: 962445
-  tokens_total: 312603388
-  requests: 1742.0
+    cache_write_1h: 3641001
+    cache_read: 309889507
+    output: 972667
+  tokens_total: 314507631
+  requests: 1757.0
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 109.85
-  ai_covered_eur: 101.1976
+  ai_covered_usd: 110.5771
+  ai_covered_eur: 101.8674
   list_usd_direct: 0.0
-  list_usd_coordinator_estimate: 109.85
+  list_usd_coordinator_estimate: 110.5771
   server_eur: null
   agents: 0
   models:
@@ -2870,21 +2873,21 @@ tasks:
   author_minutes: 0.0
   author_eur: 0.0
   tokens:
-    input: 20488
-    cache_write_5m: 35352759
+    input: 20656
+    cache_write_5m: 35554926
     cache_write_1h: 0
-    cache_read: 1102011938
-    output: 10172166
-  tokens_total: 1147557351
-  requests: 9891
+    cache_read: 1106490214
+    output: 10218399
+  tokens_total: 1152284195
+  requests: 9974
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 567.8158
-  ai_covered_eur: 523.0915
-  list_usd_direct: 567.8158
+  ai_covered_usd: 569.2317
+  ai_covered_eur: 524.3959
+  list_usd_direct: 569.2317
   list_usd_coordinator_estimate: 0.0
   server_eur: null
-  agents: 245
+  agents: 248
   models:
   - claude-fable-5-2
   - claude-haiku-5-5
