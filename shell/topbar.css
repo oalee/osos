@@ -173,3 +173,14 @@ html:root{scroll-padding-block:var(--ob-top,56px) var(--ob-bottom,0px)}
   #osos-bar :is(.ob-themebtn,.ob-vers){padding-inline:10px}
   #osos-bar :is(.ob-themebtn,.ob-vers) .ob-ic{display:none}
 }
+#osos-bar > .ob-contribute,.ob-about a,.ob-about button{display:inline-flex;align-items:center;min-height:44px;color:var(--ob-accent);padding-inline:6px}
+.ob-about{background:var(--ob-bg);color:var(--ob-text);border:1px solid var(--ob-line);border-radius:14px;min-inline-size:75vw;max-inline-size:95vw}
+.ob-about::backdrop{background:#0006}
+.ob-about a{display:flex;padding-inline-end:52px}
+.ob-about button{position:absolute;inset-inline-end:8px;inset-block-start:12px;justify-content:center;min-width:44px;background:transparent;border:none;font-size:24px}
+@media(max-width:760px){#osos-bar > .ob-contribute{display:none}}
+@media(min-width:761px) and (max-width:950px){
+  #osos-bar .ob-door{padding-inline:4px;font-size:14px}
+  #osos-bar{gap:3px;padding-inline:5px}
+  #osos-bar > .ob-contribute{font-size:14px}
+}

@@ -8,7 +8,7 @@ from urllib.parse import quote
 from bs4 import BeautifulSoup
 
 BUDGET = 1024 * 1024  # uncompressed bytes per language
-PAGES = set("""about about-osos ask code-of-conduct contribute contribute/tasks decisions faq finances goal
+PAGES = set("""about about-osos ask code-of-conduct contribute contribute/rules contribute/tasks decisions faq finances goal
 governance how-it-works idea-map projects provenance qa roadmap start-a-project
 translations tree vision what-is-science what-is-open-source what-is-open-science
 open-source-open-science osos-overview osos-method osos-explainer""".split())

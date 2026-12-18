@@ -205,7 +205,8 @@ def page(cfg, lang):
     points = "".join('<li><strong>%s</strong><span>%s</span></li>' % (E(p["name"]), E(p["text"])) for p in o["points"])
     state = "".join('<section class="hw-st hw-st-%s"><h4>%s</h4><ul>%s</ul></section>' % (
         E(s["key"]), E(s["h"]), "".join("<li>%s</li>" % E(i) for i in s["items"])) for s in d["state"]["groups"])
-    dl = lambda items: "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (E(i["name"]), E(i["text"])) for i in items)
+    dl = lambda items: "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (E(i["name"]), E(i["text"]) +
+        (' <a href="%s">%s</a>' % (E(i["href"]), E(i["link"])) if "link" in i else "")) for i in items)
     read = "".join('<li><a href="%s"><strong>%s</strong><span>%s</span></a></li>' % (E(x["href"]), E(x["text"]), E(x["sub"])) for x in r["read"])
     body = (
         '<p class="ol-kicker">%s</p><h1 class="ol-h1">%s</h1><p class="ol-lead">%s</p>' % (E(t["kicker"]), E(t["h1"]), E(t["lead"]))

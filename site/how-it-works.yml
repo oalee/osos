@@ -247,7 +247,7 @@ en:
     read_note: "The design documents are AI drafts. Neither the author nor anyone else has approved them yet."
     change_h: "How to raise an issue or propose a change today"
     change:
-      - {name: "Anyone", text: "You can read all of it and check it against what the site does. You cannot yet send anything through the site: there is no public form for issues, and accounts on the Git host are not open."}
+      - {name: "Anyone", href: "/en/contribute/#platform", link: "Improve the platform", text: "You can read all of it and check it against what the site does. You cannot yet send anything through the site: there is no public form for issues, and accounts on the Git host are not open."}
       - {name: "With an invitation", text: "You can report an error or a question in the shared editor, and propose a change to a text. A person decides, with a reason, and both are kept."}
       - {name: "What happens to it", text: "An accepted change becomes a new version in Git. A change that is not accepted is set aside with the reason, not erased."}
     honest: "This is the weakest part of OSOS today. The design says anyone may question it, and so far only invited people can. One person maintains it, and nobody from outside has tested the design."
@@ -491,7 +491,7 @@ fa:   # AI draft translation, not checked by a native speaker
     read_note: "سندهای طراحی پیش‌نویس هوش مصنوعی‌اند. نه نویسنده و نه کس دیگری هنوز آن‌ها را تأیید نکرده است."
     change_h: "امروز چطور می‌شود ایرادی مطرح کرد یا تغییری پیشنهاد داد"
     change:
-      - {name: "هر کسی", text: "می‌توانید همه‌اش را بخوانید و با کاری که سایت واقعاً می‌کند مقایسه کنید. هنوز نمی‌توانید از راه سایت چیزی بفرستید: فرم عمومی برای ایرادها وجود ندارد و ساخت حساب در میزبان گیت باز نیست."}
+      - {name: "هر کسی", href: "/fa/contribute/#platform", link: "اوسوس را بهتر کنید", text: "می‌توانید همه‌اش را بخوانید و با کاری که سایت واقعاً می‌کند مقایسه کنید. هنوز نمی‌توانید از راه سایت چیزی بفرستید: فرم عمومی برای ایرادها وجود ندارد و ساخت حساب در میزبان گیت باز نیست."}
       - {name: "با دعوت", text: "می‌توانید در ویرایشگر مشترک خطا یا پرسشی را گزارش کنید و برای یک متن تغییری پیشنهاد بدهید. یک آدم تصمیم می‌گیرد و دلیلش را می‌نویسد، و هر دو نگه داشته می‌شوند."}
       - {name: "بعد چه می‌شود", text: "تغییرِ پذیرفته‌شده نسخهٔ تازه‌ای در گیت می‌شود. تغییری که پذیرفته نشود با دلیلش کنار گذاشته می‌شود، پاک نمی‌شود."}
     honest: "این ضعیف‌ترین بخش OSOS در امروز است. طراحی می‌گوید هر کسی می‌تواند آن را زیر سؤال ببرد، ولی تا امروز فقط دعوت‌شده‌ها می‌توانند. یک نفر آن را نگه می‌دارد و هیچ‌کس از بیرون این طراحی را نیازموده است."

@@ -127,12 +127,11 @@
   }
 
   /* ---------- the paragraph number is a menu: Copy link · Comment · History (docs/CONNECTIONS.md H4) ---------- */
-  var SITE = location.origin, doorsP = null, itemsP = null, blocksP = null, menu = null, menuBtn = null;
+  var SITE = location.origin, doorsP = null, itemsP = null, menu = null, menuBtn = null;
   var CASE = (/^\/en\/case\/([\w-]+)\//.exec(location.pathname) || [])[1] || 'wlf-propaganda';
   function getJSON(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
   function doorsOf() { return doorsP || (doorsP = getJSON('/api/doors.json').then(function (d) { return d && d.projects[CASE] ? d.projects[CASE] : null; })); }
   function itemsOf() { return itemsP || (itemsP = getJSON('/en/_app/content.json').then(function (d) { var m = {}; if (d) (d.extras || []).concat(d.case_docs || [], d.items || []).forEach(function (o) { m[o.id] = o; }); return m; })); }
-  function blocksOf() { return blocksP || (blocksP = getJSON('/en/_app/paper-blocks.json').then(function (j) { return j || {}; })); }
   function doorOk(P, id) { if (!P) return true; var r = false; P.doors.forEach(function (d) { if (d.id === id) r = d.state === 'ok'; }); return r; }
   function closeMenu() { if (menu) { menu.remove(); menu = null; } if (menuBtn) { menuBtn.setAttribute('aria-expanded', 'false'); menuBtn = null; } }
   function copyText(t) {
@@ -161,12 +160,6 @@
       if (open && !box.firstChild && window.OSOSsay) {
         box.appendChild(el('p', { 'class': 'pn-note', text: 'Comments open soon; for now the author reads every message by hand.' }));
         box.appendChild(window.OSOSsay.form({ project: CASE, part: 'paper', para: true, paraValue: pn }));
-        Promise.all([doorsOf(), itemsOf(), blocksOf()]).then(function (a) {
-          var f = a[1][id] && a[1][id].file ? a[1][id].file.split('/').pop() : '';
-          if (!f || !doorOk(a[0], 'write')) return;
-          var q = p.textContent.replace(/\s+/g, ' ').trim().split(' ').slice(0, 10).join(' ');
-          box.appendChild(el('p', { 'class': 'pn-note' }, [el('a', { href: SITE + '/edit/#' + encodeURIComponent('WLF paper/' + f) + (a[2][pn] != null ? '&p=' + a[2][pn] : '') + '&q=' + encodeURIComponent(q), target: '_blank', rel: 'noopener', text: 'Suggest a change (invited reviewers)' }), document.createTextNode(' needs a personal invite link.')]));
-        });
       }
     };
     Promise.all([doorsOf(), itemsOf()]).then(function (a) {

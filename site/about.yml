@@ -22,7 +22,7 @@ en:
         - {text: "Roadmap", sub: "What is done and what is next", href: "/en/roadmap/"}
         - {text: "Status of the data", sub: "What the records hold today", href: "/explore/#/status"}
         - {text: "Decisions", sub: "What was asked, decided and tried", href: "/en/decisions/"}
-        - {text: "Take part", sub: "How to help, report an error or ask a question", href: "/en/contribute/"}
+        - {text: "Contribute", sub: "How to help, report an error or ask a question", href: "/en/contribute/"}
     - h: "Trust"
       items:
         - {text: "Costs", sub: "What this has cost so far", href: "/en/finances/"}

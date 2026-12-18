@@ -21,6 +21,9 @@ def read(path):
     return yaml.safe_load(path.read_text(encoding='utf-8'))
 
 
+CONTRIBUTE = read(ROOT / "site/contribute.yml")
+
+
 def link(url, label, active=False):
     current = ' aria-current="page"' if active else ''
     return f'<a href="{esc(url)}"{current}>{esc(label)}</a>'
@@ -216,8 +219,12 @@ def hub(dist, slug, p, lang, videos, allowed, article=""):
     sections = [('errors', 'Errors', 'خطاها'), ('questions', 'Questions', 'پرسش‌ها'),
                 ('changes', 'Changes', 'تغییرها'), ('results', 'Results', 'نتیجه‌ها'),
                 ('discussion', 'Discussion', 'گفت‌وگو')]
+    entry = CONTRIBUTE[lang]
+    improve = '/fa/contribute/#plain' if fa else f'/en/contribute/?paper={esc(slug)}#paper'
     activity = ''.join(f'<a data-tab="results" href="/{lang}/papers/{esc(slug)}/results/">{tr(en, label)}</a>'
                        if key == 'results' and slug != 'wlf-propaganda' else
+                       f'<a data-tab="{key}" href="{improve}">{tr(en, label)} <small>{esc(entry["empty_tab"])}</small></a>'
+                       if key in ('errors', 'changes') else
                        f'<a data-tab="{key}" aria-disabled="true">{tr(en, label)}</a>'
                        for key, en, label in sections)
     pdf = tr('PDF', 'پی‌دی‌اف (به انگلیسی)')
@@ -288,7 +295,7 @@ def hub(dist, slug, p, lang, videos, allowed, article=""):
     if fa or 'source' not in p or not draft_in_status(p):
         draft = f'<br><small>{esc(label_for(p, fa))}</small>'
     notice = 'برخی پیوندها به مطالب انگلیسی می‌رسند و بعضی صفحه‌ها فقط تا حدی ترجمه شده‌اند.' if fa else ''
-    return f'''<div id="paper-bar" data-paper="{esc(slug)}"></div>
+    return f'''<div id="paper-bar" data-paper="{esc(slug)}"><a class="rp-contribute" href="{improve}">{esc(entry['entry']['paper_bar'])}</a></div>
 <section class="rp-hub" lang="{lang}" dir="{tr('ltr','rtl')}">
 <link rel="stylesheet" href="/en/_app/paper-versions.css">
 <nav class="rp-work" {feed} aria-label="{tr('Paper','مقاله')}">

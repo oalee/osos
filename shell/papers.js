@@ -42,10 +42,6 @@ function localLink(url) {
 }
 
 const emptyActivity = {
-  errors: ['No errors have been reported publicly yet. Reports will describe the mistake and how it was addressed.',
-    'هنوز خطایی به‌صورت عمومی گزارش نشده است. شرح خطا و نحوهٔ رسیدگی به آن اینجا می‌آید.'],
-  changes: ['No changes have been proposed publicly yet. Suggestions and the author’s responses will appear here.',
-    'هنوز تغییری به‌صورت عمومی پیشنهاد نشده است. پیشنهادها و پاسخ نویسنده اینجا می‌آید.'],
   results: ['No results have been posted yet. Findings from studies that test this paper’s claims will appear here.',
     'هنوز نتیجه‌ای منتشر نشده است. یافته‌های پژوهش‌هایی که ادعاهای مقاله را می‌آزمایند اینجا می‌آید.'],
   discussion: ['No public discussion yet. Readers’ comments and replies will appear here.',
@@ -108,6 +104,11 @@ async function showActivity(nav) {
     if (key !== 'read' && key !== 'versions' && (total !== 0 || key === 'results') && localLink(url)) {
       tab.href = fa && key === 'results' ? url.replace(/^\/en\//, '/fa/') : url
       tab.removeAttribute('aria-disabled')
+    }
+    if (key === 'errors' || key === 'changes') {
+      const counter = tab.querySelector('small')
+      if (total > 0 && counter) counter.textContent = total.toLocaleString(fa ? 'fa' : 'en')
+      continue
     }
     if (!Number.isSafeInteger(total) || total < 0) continue
     const showNumber = total > 0 || (key === 'results' && localLink(url))

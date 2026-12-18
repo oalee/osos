@@ -54,7 +54,7 @@ const faRow = (r) => {
     {scopes.map((s) => <section class="ixgrp" id={`project-${s}`} data-scope-sec={s}>
       <h2>{scopeTitle(s)}</h2>
       <ul class="ixlist">
-        {recordList.filter((r) => r.scope === s).map((r0) => { const r = { ...r0, ...faRow(r0) }; return <li class="ixrow" data-aud={r.audience} data-kind={r.letter} data-status={r.status} data-scope={r.scope} data-q={norm(`${r.id} ${r.display_id} ${r0.title} ${r0.summary} ${r.title} ${r.summary}`)}>
+        {recordList.filter((r) => r.scope === s).map((r0) => { const r = { ...r0, ...faRow(r0) }; return <li id={r.id === 'osos/D-038' ? 'opening-writing' : undefined} class="ixrow" data-aud={r.audience} data-kind={r.letter} data-status={r.status} data-scope={r.scope} data-q={norm(`${r.id} ${r.display_id} ${r0.title} ${r0.summary} ${r.title} ${r.summary}`)}>
           <a href={recHref(r.id, lang)}><span class="rid" dir="ltr">{r.id.split('/')[1]}</span> <b lang={r.tfa ? 'fa' : undefined} dir={r.tfa ? 'rtl' : undefined}>{r.title}</b></a>
           <span class="ixm"><span class={`rbadge ${/^(accepted|answered|done|decided)/.test(r.status) ? 'ok' : /^(open|proposed|drafted)/.test(r.status) ? 'open' : 'other'}`}>{r.status}</span> <span class="more"><time datetime={r.date}>{r.date}</time></span>{r.audience === 'technical' && <span class="abadge technical">{R.aud.technical}</span>}</span>
           <span class="ixs more" lang={r.sfa ? 'fa' : undefined} dir={r.sfa ? 'rtl' : undefined} style={r.sfa ? 'display:block;text-align:right' : ''}>{r.summary}</span>

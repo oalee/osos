@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import yaml
 
 root = Path(__file__).resolve().parents[1]
 locale = root / 'locales/fa/LC_MESSAGES'
@@ -28,10 +29,12 @@ for entry, source, translated in rows:
     assert source.endswith('\n') == translated.endswith('\n')
 assert any('دو گام' in text for _, _, text in rows)
 assert any('علت' in text and 'هم‌زمانی' in text for _, _, text in rows)
-_, source, intro = list(entries('contribute.po'))[1]
-assert source in (root / 'site/contribute.md').read_text()
-assert re.findall(r'\]\((.*?)\)', source) == re.findall(r'\]\((.*?)\)', intro)
-assert all(x in intro for x in ('/papers', '/dashboard', 'دعوت', 'گزارش خطا'))
+rules = list(entries('contribute.po'))
+assert rules[0][1] in (root / 'site/contribute.md').read_text()
+assert any('MIT' in en and 'MIT' in fa for _, en, fa in rules)
+guide = yaml.safe_load((root / 'site/contribute.yml').read_text())
+assert 'دعوت' in guide['fa']['form']['off']
+assert {r['href'] for r in guide['fa']['plain']['where']} >= {'questions', 'learn', 'faq'}
 print('Farsi draft coverage, links, method and contribution guidance passed.')
 
 if len(sys.argv) > 1:

@@ -6,27 +6,7 @@ options:
     human_reviewed: false
 ---
 
-# How to contribute
-
-**How to take part today.** You can [read the papers](/papers) and [follow progress](/dashboard) without an account. Found a mistake? Save the page link and the passage. To report it in the shared editor, ask the author directly for an invitation to that paper if you are in contact. There is no public request or reporting form yet.
-
-## Contribute code
-
-Pick a task from [Tasks to pick up](/contribute/tasks/) or explore the [system design](/how-it-works#parts). Use the [README](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/README.md) to run OSOS locally. [CONTRIBUTING](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/CONTRIBUTING.md) explains review, credit and privacy. You can prepare a patch now. There is no public channel to send it yet.
-
-## Ways to contribute
-
-Writing and reporting errors are by invitation only. We are testing these tools. The list below describes plans for wider participation without a GitHub account.
-
-These are listed from smallest to largest. Each step is optional. Start wherever you like.
-
-1. **Read and ask a question.** Reading needs no account. Planned: a way to ask questions on explainers. Good questions show where an explainer is weak. Authors answer in public.
-2. **Flag an error.** Tell us about a mistake, a broken link or a claim that seems wrong. Say what you saw and where.
-3. **Comment.** Write on any passage of a paper. Tag your comment as a problem, a question or a suggestion.
-4. **Suggest an edit or fix.** Propose new wording or a correction as a suggested edit. A fix is credited more than a report.
-5. **Review.** Read a paper in your field and report problems. Reviewers are invited by email.
-6. **Co-author.** Write and edit alongside the authors. See the authorship rule below.
-7. **Run code on data (code-to-data).** Some data is private. You can send code that runs on it. Only checked, aggregated results come back.
+# Contribution rules
 
 ## How credit works
 

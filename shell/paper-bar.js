@@ -6,8 +6,9 @@
   var bar = document.getElementById('paper-bar');
   if (!bar || bar.getAttribute('data-bar') === 'done') return;
   var slug = bar.getAttribute('data-paper'), fa = (document.documentElement.lang || 'en') === 'fa';
-  var W = fa ? { edit: 'ویرایش', propose: 'پیشنهاد تغییر', report: 'گزارش خطا', note: 'نوشتن فعلاً فقط با دعوت ممکن است.', how: 'چطور مشارکت کنیم', label: 'نوشتن روی این مقاله', reportTitle: 'گزارش خطا در این بند' }
-    : { edit: 'Edit', propose: 'Propose a change', report: 'Report an error', note: 'Writing is by invitation for now.', how: 'How to take part', label: 'Write on this paper', reportTitle: 'Report an error in this paragraph' };
+  var W = fa ? { edit: 'ویرایش', propose: 'پیشنهاد تغییر', report: 'گزارش خطا', note: 'نوشتن فعلاً فقط با دعوت ممکن است.', label: 'نوشتن روی این مقاله', reportTitle: 'گزارش خطا در این بند' }
+    : { edit: 'Edit', propose: 'Propose a change', report: 'Report an error', note: 'Writing is by invitation for now.', label: 'Write on this paper', reportTitle: 'Report an error in this paragraph' };
+  if (fa) return; // Persian contributions go to the plain-text track.
   var get = function (u, cred) { var c = window.AbortController ? new AbortController() : null; if (c) setTimeout(function () { c.abort(); }, 4000); return fetch(u, cred ? { credentials: 'same-origin', headers: { Accept: 'application/json' }, signal: c && c.signal } : { signal: c && c.signal }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
   const endpoint = '/edit/api/reader-reports';
   function reporting(activity, errors) {
@@ -20,7 +21,7 @@
     };
     const tab = document.querySelector('[data-tab="errors"]');
     const paper = '/en/papers/' + slug + '/' + (persian ? '?report=fa' : '');
-    if (tab) {
+    if (tab && errors.length) {
       tab.dataset.reviewed = 'yes';
       tab.removeAttribute('aria-disabled');
       tab.href = '#paper-errors';
@@ -41,7 +42,7 @@
       row.append(' ', link);
       panel.append(row);
     }
-    if (tab) tab.addEventListener('click', () => { panel.open = true; });
+    if (tab && errors.length) tab.addEventListener('click', () => { panel.open = true; });
     if (location.hash === '#paper-errors') panel.open = true;
     const guide = node('p', tr('To report an error, use the button beside a paragraph.', 'برای گزارش خطا، دکمهٔ کنار بند مورد نظر را بزنید.'));
     if (fa) {
@@ -159,8 +160,7 @@
       var invited = !!(me && me.role && !me.guest && me.roots && (me.roots.indexOf('*') >= 0 || me.roots.indexOf(label) >= 0));
       if (!invited) {
         var n = document.createElement('p'); n.className = 'pb-note';
-        n.appendChild(document.createTextNode(W.note + ' '));
-        var l = document.createElement('a'); l.href = '/' + (fa ? 'fa' : 'en') + '/contribute/'; l.textContent = W.how; n.appendChild(l);
+        n.textContent = W.note;
         box.appendChild(n); return;
       }
       if (me.comment_papers?.length) {

@@ -161,6 +161,7 @@ home:
       - {text: what it has cost, href: /en/finances/}
       - {text: 'who made what, people and AI', href: /en/provenance/}
       - {text: every decision, href: /en/decisions/}
+      - {text: "Contribute: improve a paper or the platform", href: /en/contribute/}
       - {text: the design, href: /git/osos/osos/src/branch/main/docs/system/00-overview.md}
       - {text: the code and every change, href: /git/osos/osos}
     vision_label: 'Vision:'
@@ -250,6 +251,7 @@ home:
       - {text: هزینه‌ها تا امروز, href: /fa/finances/}
       - {text: 'چه کسی چه چیزی را ساخته، آدم‌ها و هوش مصنوعی', href: /fa/provenance/}
       - {text: همهٔ تصمیم‌ها, href: /fa/decisions/}
+      - {text: "مشارکت: بپرسید، ساده توضیح بدهید یا خودِ اوسوس را بهتر کنید", href: /fa/contribute/}
       - {text: طراحی (به انگلیسی), href: /git/osos/osos/src/branch/main/docs/system/00-overview.md}
       - {text: کد و همهٔ تغییرها (به انگلیسی), href: /git/osos/osos}
     vision_label: 'چشم‌انداز:'

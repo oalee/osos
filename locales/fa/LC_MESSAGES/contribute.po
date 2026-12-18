@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-18 19:17+0000\n"
+"POT-Creation-Date: 2026-12-18 18:52+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -18,155 +18,8 @@ msgstr ""
 #. type: Title #
 #: contribute.md
 #, no-wrap
-msgid "How to contribute"
-msgstr "چگونه مشارکت کنیم"
-
-# AI draft: Codex, not reviewed by a person
-#. type: Plain text
-#: contribute.md
-#, no-wrap
-msgid ""
-"**How to take part today.** You can [read the papers](/papers) and [follow "
-"progress](/dashboard) without an account. Found a mistake? Save the page "
-"link and the passage. To report it in the shared editor, ask the author "
-"directly for an invitation to that paper if you are in contact. There is no "
-"public request or reporting form yet.\n"
-msgstr ""
-"**امروز چگونه می‌توانید مشارکت کنید؟** بدون حساب کاربری [مقاله‌ها را "
-"بخوانید](/papers) و [پیشرفت کار را دنبال کنید](/dashboard). خطایی پیدا "
-"کردید؟ پیوند صفحه و عبارت مورد نظر را نگه دارید. اگر با نویسنده در تماسید، "
-"از او بخواهید شما را به ویرایشگر مشترک همان مقاله دعوت کند تا بتوانید خطا را"
-" گزارش دهید. هنوز فرم عمومی برای درخواست دعوت یا گزارش خطا نداریم.\n"
-
-# AI draft: Codex, not reviewed by a person
-#. type: Title ##
-#: contribute.md
-#, no-wrap
-msgid "Contribute code"
-msgstr "مشارکت در توسعهٔ نرم‌افزار"
-
-# AI draft: Codex, not reviewed by a person
-#. type: Plain text
-#: contribute.md
-msgid ""
-"Pick a task from [Tasks to pick up](/contribute/tasks/) or explore the "
-"[system design](/how-it-works#parts). Use the "
-"[README](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/README.md)"
-" to run OSOS locally. "
-"[CONTRIBUTING](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/CONTRIBUTING.md)"
-" explains review, credit and privacy. You can prepare a patch now. There is "
-"no public channel to send it yet."
-msgstr ""
-"از [فهرست کارها](/contribute/tasks/) کاری انتخاب کنید یا [طراحی "
-"سامانه](/how-it-works#parts) را ببینید. برای اجرای محلی، [راهنمای "
-"راه‌اندازی](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/README.md)"
-" را بخوانید. [راهنمای "
-"مشارکت](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/CONTRIBUTING.md)"
-" دربارهٔ بازبینی، ثبت سهم افراد و حریم خصوصی است. هر دو راهنما به "
-"انگلیسی‌اند. می‌توانید تغییرات را آماده کنید، اما هنوز راه عمومی برای "
-"ارسالشان نداریم."
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Title ##
-#: contribute.md
-#, no-wrap
-msgid "Ways to contribute"
-msgstr "راه‌های مشارکت"
-
-# AI draft: Codex, not reviewed by a person
-#. type: Plain text
-#: contribute.md
-msgid ""
-"Writing and reporting errors are by invitation only. We are testing these "
-"tools. The list below describes plans for wider participation without a "
-"GitHub account."
-msgstr ""
-"فعلاً فقط دعوت‌شده‌ها می‌توانند بنویسند یا خطا گزارش کنند. داریم این ابزارها"
-" را آزمایش می‌کنیم. فهرست زیر برنامهٔ ما برای مشارکت گسترده‌تر بدون نیاز به "
-"حساب گیت‌هاب است."
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Plain text
-#: contribute.md
-msgid ""
-"These are listed from smallest to largest. Each step is optional. Start "
-"wherever you like."
-msgstr ""
-"این‌ها از کوچک‌ترین تا بزرگ‌ترین فهرست شده‌اند. هر گام اختیاری است. از هر جا"
-" که دوست دارید شروع کنید."
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Bullet: '1. '
-#: contribute.md
-msgid ""
-"**Read and ask a question.** Reading needs no account. Planned: a way to ask"
-" questions on explainers. Good questions show where an explainer is weak. "
-"Authors answer in public."
-msgstr ""
-"**بخوانید و سؤال بپرسید.** خواندن حساب کاربری نمی‌خواهد. برنامه این است که "
-"راهی برای پرسیدن سؤال درباره‌ی توضیح‌های ساده باشد. سؤال‌های خوب نشان "
-"می‌دهند توضیح کجا ضعیف است. نویسندگان علنی پاسخ می‌دهند."
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Bullet: '2. '
-#: contribute.md
-msgid ""
-"**Flag an error.** Tell us about a mistake, a broken link or a claim that "
-"seems wrong. Say what you saw and where."
-msgstr ""
-"**خطایی را گزارش کنید.** اشتباه، پیوند خراب یا ادعایی را که نادرست به نظر "
-"می‌رسد به ما بگویید. بنویسید چه دیدید و کجا."
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Bullet: '3. '
-#: contribute.md
-msgid ""
-"**Comment.** Write on any passage of a paper. Tag your comment as a problem,"
-" a question or a suggestion."
-msgstr ""
-"**نظر بنویسید.** روی هر بخش از یک مقاله بنویسید. نظرتان را به‌عنوان مشکل، "
-"پرسش یا پیشنهاد برچسب بزنید."
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Bullet: '4. '
-#: contribute.md
-msgid ""
-"**Suggest an edit or fix.** Propose new wording or a correction as a "
-"suggested edit. A fix is credited more than a report."
-msgstr ""
-"**ویرایش یا اصلاح پیشنهاد کنید.** عبارت تازه یا اصلاحی را به‌صورت ویرایش "
-"پیشنهادی بدهید. اعتبار اصلاح بیش از گزارش است."
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Bullet: '5. '
-#: contribute.md
-msgid ""
-"**Review.** Read a paper in your field and report problems. Reviewers are "
-"invited by email."
-msgstr ""
-"**بازبینی کنید.** مقاله‌ای را در رشته‌ی خودتان بخوانید و مشکل‌ها را گزارش "
-"کنید. بازبین‌ها با ایمیل دعوت می‌شوند."
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Bullet: '6. '
-#: contribute.md
-msgid ""
-"**Co-author.** Write and edit alongside the authors. See the authorship rule"
-" below."
-msgstr ""
-"**هم‌نویسنده شوید.** کنار نویسندگان بنویسید و ویرایش کنید. قاعده‌ی نویسندگی "
-"را در زیر ببینید."
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. type: Bullet: '7. '
-#: contribute.md
-msgid ""
-"**Run code on data (code-to-data).** Some data is private. You can send code"
-" that runs on it. Only checked, aggregated results come back."
-msgstr ""
-"**کد را روی داده اجرا کنید (code-to-data).** بعضی داده‌ها خصوصی‌اند. "
-"می‌توانید کدی بفرستید که روی آن‌ها اجرا شود. فقط نتیجه‌های بررسی‌شده و "
-"تجمیع‌شده برمی‌گردند."
+msgid "Contribution rules"
+msgstr "قواعد مشارکت"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
@@ -439,7 +292,6 @@ msgstr ""
 "بگذارید و تغییر دهید."
 
 # AI draft: Codex, not reviewed by a person
-#. type: Bullet: '- '
 #: contribute.md
 msgid "**Code** is available under the MIT licence."
 msgstr "**کد** با پروانهٔ MIT منتشر می‌شود."
@@ -468,11 +320,9 @@ msgstr ""
 "گزینه‌های دیگر در دست بررسی است."
 
 # AI draft: Codex, not reviewed by a person
-#. type: Bullet: '- '
 #: contribute.md
 msgid "**Reading papers requires no GitHub account or Git knowledge.**"
-msgstr ""
-"**برای خواندن مقاله‌ها به حساب گیت‌هاب یا آشنایی با گیت نیاز ندارید.**"
+msgstr "**برای خواندن مقاله‌ها به حساب گیت‌هاب یا آشنایی با گیت نیاز ندارید.**"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '

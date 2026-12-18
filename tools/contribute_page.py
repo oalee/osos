@@ -1,0 +1,145 @@
+"""Static contributor tracks. The private join workflow is deliberately dormant."""
+from html import escape
+from pathlib import Path
+import re
+import shutil
+import sys
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read(name):
+    return yaml.safe_load((ROOT / 'site' / name).read_text())
+
+
+def paper_cards(entries, t, steps, fmt):
+    projects = {p['slug']: p for p in read('map/graph.yml')['projects']}
+    legacy = read('map/papers.yml')
+    cards = []
+    opened = False
+    for item in entries:
+        slug = item['slug']
+        paper = legacy.get(slug) or read(f'projects/{slug}/paper.yml')
+        title = paper.get('title') or projects[slug]['title']
+        url = paper.get('url', f'/en/papers/{slug}/')
+        if slug == 'wlf-propaganda':
+            w = t['wlf']
+            method = next(a['id'] for a in paper['artifacts'] if a['kind'] == 'method')
+            body = f"""<p>{fmt(w['off'])}</p>
+                <a href="{escape(url)}">{fmt(w['read'])}</a>
+                <a href="/en/{escape(method)}/">{fmt(w['method'])}</a>"""
+        elif item['track'] == 'open':
+            opened = True
+            body = f"""<strong>{fmt(t['paper']['open_now'])}</strong>
+                <a href="{escape(url)}">{fmt(t['paper']['read'])}</a>{steps('paper')}"""
+        else:
+            raise ValueError('Unknown contribution track')
+        cards.append(f"""<article data-paper="{escape(slug)}"><h3>{fmt(title)}</h3>
+            <p>{fmt(paper['status'])}</p>{body}</article>""")
+    return ('' if opened else f"<p>{fmt(t['paper']['none'])}</p>") + ''.join(cards)
+
+
+def page(cfg, lang, days, has_questions, has_tasks):
+    fa = lang == 'fa'
+    other, direction, first, cross = ('en', 'rtl', 'plain', 'paper') if fa else ('fa', 'ltr', 'paper', 'plain')
+    t = cfg[lang]
+    links = {k: escape(v.format(lang=lang)) for k, v in cfg['links'].items()}
+    number = str(days).translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')) if fa else str(days)
+
+    def fmt(value):
+        text = escape(value.replace('{days}', number))
+        return re.sub(r'\b(README|CONTRIBUTING|MIT|CC BY 4\.0|CRediT)\b', r'<bdi dir="ltr">\1</bdi>', text)
+
+    def listing(items, tag='ul'):
+        return f'<{tag}>' + ''.join(f'<li>{fmt(x)}</li>' for x in items) + f'</{tag}>'
+
+    def resources(rows):
+        return '<ul class="resources">' + ''.join(
+            f"""<li class="{r['href']}"><a href="{links[r['href']]}">{fmt(r['text'])}
+            <small>{fmt(r['sub'])}</small></a></li>""" for r in rows) + '</ul>'
+
+    def steps(key):
+        cards = []
+        states = ('off', 'off', 'invite', 'proposed')
+        for step, state in zip(t[key]['steps'], states, strict=True):
+            facts = ''.join(f'<div><dt>{fmt(t[k])}</dt><dd>{fmt(step[k])}</dd></div>'
+                            for k in ('after', 'who', 'time'))
+            note = f'<p class="note">{fmt(step[state])}</p>' if state in step else ''
+            cards.append(f"""<li><details open data-state="{state}">
+                <summary><h3>{fmt(step['name'])} <span>{fmt(t['state'][state])}</span></h3></summary>
+                <p><strong>{fmt(step['need'])}</strong> {fmt(step['text'])}</p>
+                <dl>{facts}</dl>{note}</details></li>""")
+        return f"""<h3>{fmt(t['steps_h'])}</h3><ol class="steps">{''.join(cards)}</ol>"""
+
+    track = t[first]
+    if fa:
+        primary = f"""<h3>{fmt(track['where_h'])}</h3>{resources(track['where'])}
+            {'' if has_questions else fmt(track['none'])}{steps(first)}<p>{fmt(track['safe'])}</p>"""
+    else:
+        primary = paper_cards(cfg['papers'], t, steps, fmt)
+    platform, credit, leave, form = (t[k] for k in ('platform', 'credit', 'leave', 'form'))
+    rule = platform['decide']
+    areas = ''.join(f"""<li><strong>{fmt(a['name'])}</strong> {fmt(a['text'])}</li>"""
+                    for a in platform['areas'])
+    tracks = ''.join(f"""<a href="#{key}"><strong>{fmt(card['name'])}</strong>
+        <span>{fmt(card['text'])}</span>{fmt(card['go'])}</a>"""
+        for key in (first, 'platform') for card in [t['tracks'][key]])
+    nav = ''.join(f'<a href="#{key}">{fmt(label)}</a>' for key, label in (
+        ('today', t['today']['h']), ('tracks', t['tracks']['h']),
+        (first, t['tracks'][first]['name']),
+        ('platform', t['tracks']['platform']['name']), ('credit', credit['h']),
+        ('leave', leave['h']), ('ask', form['h'])))
+    errors = ''.join(f'<span data-error="{k}">{fmt(v)}</span>' for k, v in form['errors'].items())
+    return f"""<!doctype html>
+<html lang="{lang}" dir="{direction}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{fmt(t['title'])}</title><link rel="alternate" hreflang="{other}" href="/{other}/contribute/">
+<link rel="stylesheet" href="/assets/vazirmatn.css">
+<link rel="stylesheet" href="/en/_app/shell.css">
+<link rel="stylesheet" href="/en/_app/contribute.css">
+<script defer src="/en/_app/contribute.js"></script></head><body>
+<link rel="stylesheet" href="/assets/osos-topbar.css"><script src="/assets/osos-topbar.js"></script>
+<main class="contribute"><header><strong>{fmt(t['kicker'])}</strong><h1>{fmt(t['h1'])}</h1>
+<p>{fmt(t['lead'])}</p><small data-ai-draft>{fmt(t['ai_note'])}</small></header>
+<div class="guide-index"><nav>{nav}</nav></div>
+<section id="today"><h2>{fmt(t['today']['h'])}</h2><p>{fmt(t['today']['off'])}</p></section>
+<section id="tracks"><h2>{fmt(t['tracks']['h'])}</h2><div>{tracks}</div>
+<p>{fmt(t[cross+'_note'])} <a href="{links[other+'_page']}" lang="{other}" dir="{'rtl' if not fa else 'ltr'}">{fmt(t[cross+'_link'])}</a></p></section>
+<section id="{first}"><h2>{fmt(track['h'])}</h2><p>{fmt(track['intro'])}</p>{primary}</section>
+<section id="platform"><h2>{fmt(platform['h'])}</h2><p>{fmt(platform['intro'])}</p>
+<h3>{fmt(platform['areas_h'])}</h3><ul class="areas">{areas}</ul>
+<h3>{fmt(platform['dev_h'])}</h3>{resources(platform['dev'])}
+{'' if has_tasks else fmt(platform['tasks_none'])}<p>{fmt(platform['licence'])}</p>{steps('platform')}
+<aside><strong>{fmt(rule['proposed'])}</strong><h3>{fmt(rule['h'])}</h3>
+{listing(rule['steps'], 'ol')}<a href="{links['contributing']}">{fmt(rule['more'])}</a></aside></section>
+<section id="credit"><h2>{fmt(credit['h'])}</h2>{listing(credit['items'])}<p>{fmt(credit['none'])}</p></section>
+<section id="leave"><h2>{fmt(leave['h'])}</h2>{listing(leave['items'])}
+<a href="{links['rules']}">{fmt(credit['rules_link'])}</a></section>
+<section id="ask"><h2>{fmt(form['h'])}</h2><div data-join>
+<h3>{fmt(form['off_h'])}</h3><p>{fmt(form['off'])} {fmt(form['guest'])}</p>
+<h3>{fmt(form['off_today_h'])}</h3>{listing(form['off_today'])}
+<a href="{links['decision_open']}">{fmt(form['off_why'])}</a></div>
+<template id="join-errors">{errors}</template><div role="status"></div>
+<a href="{links['conduct']}">{fmt(t['rules_note'])}</a></section></main></body></html>"""
+
+
+def build(dist):
+    cfg = read('contribute.yml')
+    days = read('chipin.yml').get('join_days', 7)
+    assets = dist / 'en/_app'
+    assets.mkdir(parents=True, exist_ok=True)
+    for name in ('contribute.css', 'contribute.js'):
+        shutil.copy(ROOT / 'shell' / name, assets)
+    for lang in ('en', 'fa'):
+        out = dist / lang / 'contribute'
+        out.mkdir(parents=True, exist_ok=True)
+        tasks = out / 'tasks/index.html'
+        html = page(cfg, lang, days, any((dist / lang / 'questions').glob('*/index.html')),
+                    tasks.exists() and '<li>' in tasks.read_text())
+        (out / 'index.html').write_text(html)
+
+
+if __name__ == '__main__':
+    build(Path(sys.argv[1]))

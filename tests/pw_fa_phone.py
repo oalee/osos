@@ -47,12 +47,13 @@ with sync_playwright() as pw:
         assert label.is_visible()
         label.tap()
         assert label.get_attribute('aria-expanded') == 'true'
-        for target in ('papers', 'dashboard'):
-            assert page.locator(f'article a[href="/{lang}/{target}/"]').count()
+        targets = ('questions', 'learn', 'faq') if lang == 'fa' else ('papers/open-science-civic-tech', 'wlf-paper')
+        for target in targets:
+            assert page.locator(f'main a[href="/{lang}/{target}/"]').count()
         for path in ('contribute/', '', 'how-it-works/'):
             visit(path)
             terms = page.locator('button.osos-term')
-            assert terms.count() == 2, (lang, path, terms.all_text_contents())
+            assert terms.count() == (1 if path == 'contribute/' else 2), (lang, path, terms.all_text_contents())
             for term in terms.all():
                 term.evaluate("e => {for (let p=e.parentElement; p; p=p.parentElement) if (p.tagName==='DETAILS') p.open=true}")
                 term.tap()
