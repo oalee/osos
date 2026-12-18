@@ -46,9 +46,9 @@ def vision_story(story):
         for step in story["steps"])
     links = "".join('<a href="%s">%s</a>' % (E(link["href"]), E(link["text"])) for link in story["links"])
     return (
-        '<div class="ld-story"><img src="/en/_app/img/landing-vision/notebook.webp" '
-        'width="1260" height="420" alt="%s"><ol>%s</ol><p>%s</p></div>'
-        % (E(story["alt"]), steps, links))
+        # The illustration was removed at the author's request (2026-12-18); the words stand alone.
+        '<div class="ld-story"><ol>%s</ol><p>%s</p></div>'
+        % (steps, links))
 
 
 def how_block(how, rtl):
