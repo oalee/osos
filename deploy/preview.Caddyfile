@@ -1,0 +1,27 @@
+{
+	auto_https off
+	admin off
+}
+http://:8094 {
+	bind 127.0.0.1
+	header -Server
+	@private path /edit /edit/* /mcp /mcp/*
+	handle @private {
+		respond 403
+	}
+	@say path /say /say/
+	handle @say {
+		reverse_proxy unix//scratch/preview.sock {
+			header_up -Cookie
+			header_up -Authorization
+		}
+	}
+	handle_path /variants/* {
+		root * /staging/variants
+		file_server
+	}
+	handle {
+		root * /staging/html
+		file_server
+	}
+}
