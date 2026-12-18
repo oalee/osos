@@ -58,7 +58,7 @@ def migrate(source, target, *, platform_accounts=False):
 
 def snapshot(db):
     return {"users": {k: json.loads(v) for k, v in db.execute("SELECT uid,profile FROM grants")},
-            "sessions": {k: {"uid": uid, "exp": exp} for k, uid, exp in db.execute("SELECT * FROM sessions")}}
+            "sessions": {k: {"uid": uid, "exp": exp} for k, uid, exp in db.execute("SELECT digest,uid,expires FROM sessions")}}
 
 
 @contextmanager
@@ -109,7 +109,7 @@ def redeem(invite, digest, lifetime):
         u.update(spent=True, last_seen=time.strftime("%Y-%m-%dT%H:%M:%S%z"))
         db.execute("UPDATE grants SET profile=? WHERE invite=?", (json.dumps(u), invite))
         db.execute("DELETE FROM sessions WHERE expires<=?", (now,))
-        db.execute("INSERT INTO sessions VALUES(?,?,?)", (digest, u["id"], expiry))
+        db.execute("INSERT INTO sessions(digest,uid,expires) VALUES(?,?,?)", (digest, u["id"], expiry))
         return u, None
 
 
@@ -119,6 +119,8 @@ def session(digest):
                             WHERE digest=? AND expires>?""", (digest, time.time())).fetchone()
         u = json.loads(row[0]) if row else None
         if u and platform(db) and not u.get("sandbox"):
+            if db.execute("SELECT pending FROM accounts WHERE id=?", (u["id"],)).fetchone()[0]:
+                return None
             return identity.person(db, u["id"])
         return u
 

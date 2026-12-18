@@ -18,6 +18,7 @@ from urllib.parse import urlencode
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "editor"))
+import account_names
 import account_ui
 import accounts
 import auth
@@ -51,12 +52,19 @@ class Browser:
                     self.jar[key] = value.value
             return r.status, r.headers, r.read().decode()
 
-    def post(self, action, **data):
+    def post(self, action, confirm=True, **data):
         url = f"/account/{action}/"
         _, _, page = self.send(url if action != "profile" else "/account/")
         form = page.split('action="' + url + '"')[1].split("</form>")[0]
         token = re.search('name="csrf" value="([^"]+)"', form)[1]
-        return self.send(url, dict(data, csrf=token))
+        reply = self.send(url, dict(data, csrf=token))
+        if confirm and 'action="/account/confirm/"' in reply[2]:
+            self.confirm(reply[2])
+        return reply
+
+    def confirm(self, page):
+        token = re.search('name="csrf" value="([^"]+)"', page)[1]
+        assert self.send("/account/confirm/", dict(csrf=token, saved="yes"))[0] == 303
 
     @property
     def session(self):
@@ -91,7 +99,7 @@ class Platform(unittest.TestCase):
         self.uid, self.code = auth.create("Private", role, ["Paper"])
         status, headers, body = self.client.post("signup", invite=self.code, **PERSON)
         self.assertEqual(status, 200)
-        for flag in ("Secure", "HttpOnly", "SameSite=Lax", "Path=/", "Max-Age="):
+        for flag in ("Secure", "HttpOnly", "SameSite=Lax", "Path=/"):
             self.assertIn(flag, headers["Set-Cookie"])
         self.assertEqual(headers["Cache-Control"], "no-store")
         self.codes = re.search(r'<pre dir="ltr">([^<]+)</pre>', body)[1].split()
@@ -107,8 +115,12 @@ class Platform(unittest.TestCase):
         self.assertEqual(Browser(self.handler).post("signup", invite=self.code, **PERSON)[0], 400)
         self.assertIsNone(auth.redeem(self.code)[1])
         _, _, result = self.client.send("/api/me")
-        self.assertEqual(json.loads(result), dict(signed_in=True, display_name=PERSON["name"],
-                                                 handle=PERSON["handle"], test_account=False))
+        me = json.loads(result)
+        self.assertFalse(me.pop("can_decide"))
+        self.assertIsNone(me.pop("waiting"))
+        self.assertTrue(me.pop("logout_csrf"))
+        self.assertEqual(me, dict(signed_in=True, display_name=PERSON["name"],
+                                  handle=PERSON["handle"], test_account=False, profile_ready=False))
         self.assertNotIn(self.uid, result)
         _, _, private = self.client.send("/api/me", prefix="/edit")
         self.assertEqual(json.loads(private)["name"], PERSON["name"])
@@ -253,7 +265,9 @@ class Platform(unittest.TestCase):
             self.assertEqual(b.post("login", handle=handle, password=password)[0], 303)
             self.assertTrue(auth.test_account(auth.user_for_cookie(b.session)))
             self.assertIn("Test account", b.send("/account/")[2])
-            self.assertTrue(json.loads(b.send("/api/me")[2])["display_name"].startswith("TEST "))
+            info = json.loads(b.send("/api/me")[2])
+            self.assertTrue(info["test_account"])
+            self.assertFalse(info["display_name"].startswith("TEST "))
 
     def test_profile_and_delete(self):
         self.signup()
@@ -279,12 +293,51 @@ class Platform(unittest.TestCase):
         self.assertEqual(self.client.post("delete", current=PASSWORD, credit="former")[0], 303)
         self.assertEqual(Browser(self.handler).post("login", **PERSON)[0], 400)
         self.cli("export", "--repo", repo)
-        self.assertIn("a former contributor", path.read_text())
-        self.assertNotIn("New Pen", path.read_text())
+        self.assertFalse(path.exists())
+        self.assertNotIn("projects: [osos]", text)
         with accounts.connect() as db:
             for table in ("sessions", "credentials", "invites", "roles", "recovery"):
                 self.assertFalse(db.execute(f"SELECT * FROM {table}").fetchall())
             self.assertEqual(db.execute("SELECT email,disabled FROM accounts").fetchone(), (None, 1))
+
+    def test_pending_confirm_and_persistent_login(self):
+        uid, link = auth.create("Private", "author", ["Paper"])
+        status, headers, body = self.client.post("signup", invite=link, confirm=False, **PERSON)
+        self.assertEqual(status, 200)
+        self.assertNotIn("Max-Age", headers["Set-Cookie"])
+        self.assertEqual(self.client.send("/api/collab/auth?id=Paper/example.md")[0], 401)
+        token = re.search('name="csrf" value="([^"]+)"', body)[1]
+        self.assertEqual(self.client.send("/account/confirm/", dict(csrf=token))[0], 400)
+        b = Browser(self.handler)
+        _, _, page = b.post("login", confirm=False, **PERSON)
+        self.assertIn('name="saved"', page)
+        self.assertFalse(auth.user_for_cookie(b.session))
+        self.assertEqual(b.send("/api/me")[2], '{"signed_in": false}')
+        b.confirm(page)
+        self.assertTrue(auth.user_for_cookie(b.session))
+        self.assertFalse(auth.user_for_cookie(self.client.session))
+        status, headers, _ = Browser(self.handler).post("login", handle="Paper Reader",
+                                                        password=PASSWORD, remember="yes")
+        self.assertIn("Max-Age=", headers["Set-Cookie"])
+        self.assertEqual(status, 303)
+
+    def test_name_confusables_and_lockout_scope(self):
+        self.signup()
+        self.assertEqual(account_names.skeleton("كريم"), account_names.skeleton("کریم"))
+        self.assertEqual(account_names.skeleton("Ρаper Reаder"), account_names.skeleton("Paper Reader"))
+        for bad in ("аdmin", "ＯＳＯＳ", "Claude", "OSOS maintainer", "ارسطو", "a former contributor"):
+            self.assertEqual(self.client.post("profile", name=bad)[0], 400)
+        _, link = auth.create("Guest", "reviewer", [])
+        for name in ("PAPER READER", "Pаper Reader", "paper-reader"):
+            self.assertEqual(Browser(self.handler).post("signup", name=name, handle="unique-address",
+                                                        password=PASSWORD, invite=link)[0], 400)
+        with accounts.connect(write=True) as db:
+            for _ in range(identity.MAX_TRIES):
+                self.assertIsNone(identity.submit(db, "login", dict(PERSON, password="wrong"), "", "client-a"))
+            self.assertIsNone(identity.submit(db, "login", PERSON, "", "client-a"))
+            self.assertTrue(identity.submit(db, "login", PERSON, "", "client-b"))
+            keys = {row[0] for row in db.execute("SELECT key FROM attempts")}
+            self.assertNotIn(identity.digest("ip:client-a"), keys)
 
     def test_keep_pen(self):
         self.signup()

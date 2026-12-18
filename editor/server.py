@@ -184,7 +184,7 @@ COMMITTER = {"GIT_COMMITTER_NAME": "OSOS editor", "GIT_COMMITTER_EMAIL": "editor
 TYPES = ("comment", "question", "error", "claim", "idea")   # G3: what a comment thread is; old threads have no type and read as comment
 CHANGES = ("edit", "suggest", "accept", "decline", "comment", "raise", "restore", "version", "publish", "discuss", "marks", "withdraw", "copy", "request")
 HANDLE = re.compile(r"(?<![\w.])@[\w.]{2,}|(?:twitter|x)\.com/|t\.co/|https?://\S*(?:twitter|x)\.com", re.I)   # a handle or a link to a social account
-TRAILER_RE = re.compile(r"^(File|Doc|Change|Thread|Suggested-by|Change-request|AI-help|Made-by|Record|Outside-file|Published): .*$", re.M)
+TRAILER_RE = re.compile(r"^(File|Doc|Change|Thread|Suggested-by|Change-request|Contributor|AI-help|Made-by|Record|Outside-file|Published): .*$", re.M)
 
 
 def trailers(doc, change, thread=None, made_by="person"):
@@ -992,6 +992,17 @@ class Store:
             extra = []
         extra += trailers(v[2], change, None if label in self.review_papers else main.get("thread"))
         extra += self.credit_lines({"names": main.get("suggested_by") or [], "ids": main.get("change_request") or []})   # W4: the person whose paragraph this is
+        # Credit through the public handle so future releases can honour pen
+        # changes and deletion choices. Never project a private reviewer ID.
+        if (accounts.enabled() and label not in self.private and label not in self.blind
+                and label not in self.copies and not proposals.forbidden(label, p)
+                and change in ("accept", "comment")):
+            contributors = main.get("accepted_uids", []) if change == "accept" else [main_k[1]]
+            with accounts.connect() as db:
+                for uid in sorted(set(filter(None, contributors))):
+                    row = db.execute("SELECT handle FROM accounts WHERE id=? AND handle IS NOT NULL", (uid,)).fetchone()
+                    if row:
+                        extra.append("Contributor: " + row[0])
         if main.get("ai"): extra.append("AI-help: yes" + (f" ({main['ai']})" if isinstance(main["ai"], str) else ""))   # text an AI wrote, kept apart from who decided
         extra += [f"Co-authored-by: {n} <{slugify(n)}@editor.osos.local>" for n in sorted(set(others))]
         msg += "\n\n" + "\n".join(extra)
@@ -1863,6 +1874,7 @@ class Store:
                     self.save(fid, new, hashlib.sha1(cur.encode()).hexdigest(), None, user, force=True)
                 with self.lock:
                     e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": name, "comments": 0, "replies": 0, "suggestions": 0})
+                    e["accepted_uids"] = [s.get("uid") for s in acc]
                     e.update({"decided": len(tids), "last": time.time(), "change": chg, "thread": ",".join(tids), "suggested_by": cr["names"], "change_request": cr["ids"], "ai": ai})
                 commit = self.flush(fid, user["id"])
                 changed = marks.clean(new) != marks.clean(cur) if label in self.review_papers else new != cur
@@ -2227,7 +2239,7 @@ def make_handler(store, port, public_host):
                 if u.path.startswith("/account/"):
                     return account_ui.page(self, u)
                 if u.path == "/api/me" and not self.prefix() and accounts.enabled():
-                    return account_ui.me(self)
+                    return account_ui.me(self, store)
                 if u.path == "/api/join/inbox":
                     return self.join_inbox()
                 if u.path in REPORT_ROUTES:
@@ -2252,7 +2264,7 @@ def make_handler(store, port, public_host):
                     # A real page for strangers, with status 200 (the site's link check treats any other status on a linked address as
                     # broken). It is not a lie: the address does answer with a page; the editor itself and every /api/ call stay 401.
                     if accounts.enabled():
-                        return account_ui.redirect(self, "/account/login/")
+                        return account_ui.redirect(self, "/account/login/?next=/edit/")
                     page = REFUSED.replace("<!--TRY-->", TRY_FORM % self.prefix() if store.sandbox else "")
                     return self.send(200, page.encode(), "text/html; charset=utf-8")
                 q = {k: v[0] for k, v in parse_qs(u.query).items()}

@@ -1,4 +1,5 @@
 """Platform identities. Call mutations inside accounts.connect(write=True)."""
+import account_names
 import hashlib
 import hmac
 import json
@@ -17,6 +18,10 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 TTL = int(os.getenv("OSOS_SESSION_HOURS", "168")) * 3600
+REMEMBER_TTL = int(os.getenv("OSOS_REMEMBER_DAYS", "30")) * 86400
+ATTEMPT_KEY = secrets.token_bytes(32)
+FORMER = "a former contributor"
+PUBLIC_PROJECTS = json.loads(os.getenv("OSOS_PUBLIC_PROJECTS", '{"Open science paper":"open-science-civic-tech","Site":"osos"}'))
 SIGNUP = os.getenv("OSOS_SIGNUP", "invite")
 MAX_TRIES = int(os.getenv("OSOS_ACCOUNT_TRIES", "5"))
 WINDOW = int(os.getenv("OSOS_ACCOUNT_WINDOW", "900"))
@@ -29,13 +34,15 @@ SCHEMA = """
 CREATE TABLE accounts(id TEXT PRIMARY KEY REFERENCES grants(uid), handle TEXT UNIQUE,
  display_name TEXT, created REAL NOT NULL, test INTEGER DEFAULT 0, ai INTEGER DEFAULT 0,
  disabled INTEGER DEFAULT 0, email TEXT, about TEXT DEFAULT '', about_fa TEXT DEFAULT '',
- projects TEXT DEFAULT '[]', dirty INTEGER DEFAULT 0, deleted INTEGER DEFAULT 0);
+ pending INTEGER DEFAULT 0, login_name TEXT UNIQUE, dirty INTEGER DEFAULT 0, deleted INTEGER DEFAULT 0);
 CREATE TABLE credentials(uid TEXT PRIMARY KEY REFERENCES accounts, password TEXT NOT NULL);
 CREATE TABLE recovery(digest TEXT PRIMARY KEY, uid TEXT REFERENCES accounts);
 CREATE TABLE roles(uid TEXT REFERENCES accounts, project TEXT, role TEXT CHECK(role IN
  ('reader','reviewer','author','maintainer')), PRIMARY KEY(uid,project));
 CREATE TABLE invites(digest TEXT PRIMARY KEY, uid TEXT REFERENCES accounts, expires REAL);
-CREATE TABLE attempts(key TEXT PRIMARY KEY, count INTEGER, until REAL)
+CREATE TABLE reservations(skeleton TEXT PRIMARY KEY, uid TEXT REFERENCES accounts);
+ALTER TABLE sessions ADD COLUMN persistent INTEGER DEFAULT 0;
+CREATE TABLE attempts(key TEXT PRIMARY KEY, count INTEGER, until REAL, blocked REAL)
 """
 
 
@@ -119,7 +126,7 @@ def person(db, uid):
     roles = dict(db.execute("SELECT project,role FROM roles WHERE uid=?", (uid,)))
     # For unscoped calls never infer site authority from a paper role.
     role = "author" if roles and set(roles.values()) <= {"maintainer", "author"} else "reviewer"
-    u.update(account=handle, name=("TEST " if test else "") + name, test=bool(test),
+    u.update(account=handle, name=name, test=bool(test),
              test_account=bool(test), role=role, roots=list(roles), roles=roles)
     return u
 
@@ -139,14 +146,34 @@ def public(value, size):
     return value.strip()
 
 
+def public_projects(db, uid):
+    projects = set()
+    for label, role in db.execute("SELECT project,role FROM roles WHERE uid=?", (uid,)):
+        slug = PUBLIC_PROJECTS.get(label)
+        if (role != "reader" and slug and "wlf" not in (label+slug).lower()
+                and re.fullmatch(r"[a-z][a-z0-9-]*", slug) and (ROOT/"site/projects"/slug).is_dir()):
+            projects.add(slug)
+    return sorted(projects)
+
+
+def normalize_code(value):
+    return "".join(value.upper().split()).replace("-", "")
+
+
+def recovery_code():
+    # 28 symbols, each selected independently from 32, grouped for transcription.
+    alphabet = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"
+    return "-".join("".join(secrets.choice(alphabet) for _ in range(4)) for _ in range(7))
+
+
 def reset(db, uid, password):
     if not MIN_PASSWORD <= len(password) <= 256:
         raise Refused
     db.execute("INSERT OR REPLACE INTO credentials VALUES(?,?)", (uid, encode(password)))
     for table in ("sessions", "recovery", "invites"):
         db.execute(f"DELETE FROM {table} WHERE uid=?", (uid,))
-    codes = [secrets.token_urlsafe(16) for _ in range(8)]
-    db.executemany("INSERT INTO recovery VALUES(?,?)", [(digest(c), uid) for c in codes])
+    codes = [recovery_code() for _ in range(8)]
+    db.executemany("INSERT INTO recovery VALUES(?,?)", [(digest(normalize_code(c)), uid) for c in codes])
     return codes
 
 
@@ -155,14 +182,11 @@ def provision(db, uid, handle, display_name, password, test=False):
     if (not name or not HANDLE.fullmatch(handle) or handle.endswith("-")
             or re.fullmatch(r"u[0-9a-f]{6,}|[a-z]-[0-9]+", handle)):
         raise Refused
-    if db.execute("SELECT 1 FROM accounts WHERE handle=?", (handle,)).fetchone():
+    if not account_names.reserve(db, uid, name) or not account_names.reserve(db, uid, handle):
         raise Refused
-    if ((ROOT / "site/people" / (handle+".yml")).exists() or
-                     re.search(r"(?m)^\s*-?\s*id:\s*['\"]?"+handle+r"""['"]?\s*$""",
-                               (ROOT/"site/people-of-science.yml").read_text())):
-        raise Refused
-    if not db.execute("""UPDATE accounts SET handle=?, display_name=?, test=max(test,?),dirty=1
-                       WHERE id=? AND handle IS NULL""", (handle, name, int(test), uid)).rowcount:
+    if not db.execute("""UPDATE accounts SET handle=?, display_name=?, login_name=?, test=max(test,?),dirty=1
+                       WHERE id=? AND handle IS NULL""",
+                      (handle, name, account_names.login_key(name), int(test), uid)).rowcount:
         raise Refused
     u = person(db, uid)
     if not u or u["account"] != handle:
@@ -173,25 +197,41 @@ def provision(db, uid, handle, display_name, password, test=False):
     return reset(db, uid, password)
 
 
-def throttle(db, key, limit):
+def throttle(db, key, limit, backoff=False):
+    """Fixed client ceiling, escalating retry delay only within a client/name pair."""
     now = time.time()
     db.execute("DELETE FROM attempts WHERE until<=?", (now,))
-    return db.execute("""INSERT INTO attempts VALUES(?,1,?) ON CONFLICT(key)
-                      DO UPDATE SET count=count+1 RETURNING count""", (digest(key), now+WINDOW)).fetchone()[0] <= limit
+    count, blocked = db.execute("""INSERT INTO attempts VALUES(?,1,?,0) ON CONFLICT(key)
+                                  DO UPDATE SET count=count+1 RETURNING count,blocked""",
+                                (key, now+WINDOW)).fetchone()
+    if not backoff:
+        return count <= limit
+    if blocked > now:
+        return False
+    if count >= limit:
+        delay = min(WINDOW, 30 * 2**min(6, count-limit))
+        db.execute("UPDATE attempts SET blocked=? WHERE key=?", (now+delay, key))
+    return True
 
 
 def submit(db, action, form, cookie, ip):
     """Commit counters even on failure. Roll back every other failed mutation."""
-    handle = form.get("handle", "").strip().lower()
-    if action not in ("logout", "everywhere") and not throttle(db, "ip:"+ip, 60):
+    handle = account_names.login_key(form.get("handle", ""))
+    client = hmac.digest(ATTEMPT_KEY, ip.encode(), "sha256").hex()
+    if action not in ("logout", "everywhere") and not throttle(db, client, 60):
         return None
-    if action in ("login", "recover") and not throttle(db, action+":"+handle, MAX_TRIES):
-        return None
-    if action in ("password", "delete") and not throttle(db, "current:"+cookie, MAX_TRIES):
+    key = None
+    if action in ("login", "recover"):
+        key = digest(client + ":" + action + ":" + handle)
+    if action in ("password", "delete"):
+        key = digest("current:" + cookie)
+    if key and not throttle(db, key, MAX_TRIES, backoff=True):
         return None
     db.execute("SAVEPOINT change")
     try:
         result = change(db, action, form, cookie, handle)
+        if key:
+            db.execute("DELETE FROM attempts WHERE key=?", (key,))
     except Refused:
         db.execute("ROLLBACK TO change")
         result = None
@@ -202,8 +242,9 @@ def submit(db, action, form, cookie, ip):
 def change(db, action, f, cookie, handle):
     codes = []
     password = f.get("password", "")
+    persistent = action == "login" and f.get("remember") == "yes"
     if action == "signup":
-        code = f.get("invite", "")
+        code = f.get("invite", "").strip()
         row = db.execute("SELECT uid FROM invites WHERE digest=? AND (expires IS NULL OR expires>?)",
                          (digest(code), time.time())).fetchone()
         if not row and (code or SIGNUP != "open"):
@@ -212,66 +253,71 @@ def change(db, action, f, cookie, handle):
         codes = provision(db, uid, handle, f.get("name", ""), password)
         db.execute("DELETE FROM invites WHERE digest=?", (digest(code),))
     elif action in ("login", "recover"):
-        row = db.execute("SELECT uid,password FROM credentials JOIN accounts ON uid=id WHERE handle=?", (handle,)).fetchone()
-        uid, stored = row or ("", "")
+        row = db.execute("""SELECT uid,password,pending FROM credentials JOIN accounts ON uid=id
+                           WHERE handle=? OR login_name=?""", (handle, handle)).fetchone()
+        uid, stored, pending = row or ("", "", False)
         if action == "login":
             if not stored:
                 encode(password)  # pay the same KDF cost even for a missing handle
                 raise Refused
             valid = matches(password, stored)
         else:
-            hashed = digest(f.get("code", ""))
+            hashed = digest(normalize_code(f.get("code", "")))
             found = db.execute("SELECT digest FROM recovery WHERE uid=? AND digest=?", (uid, hashed)).fetchone()
             valid = hmac.compare_digest(hashed, found[0] if found else "0"*64) and bool(found)
         if not valid or not person(db, uid):
             raise Refused
-        if action == "recover":
+        # A browser closed before acknowledgement can get fresh codes, never the originals.
+        if action == "recover" or pending:
             codes = reset(db, uid, password)
-            db.execute("DELETE FROM attempts WHERE key=?", (digest("login:"+handle),))
-        db.execute("DELETE FROM attempts WHERE key=?", (digest(action+":"+handle),))
     else:
-        row = db.execute("SELECT uid,password FROM sessions JOIN credentials USING(uid) WHERE digest=? AND expires>?",
+        row = db.execute("""SELECT uid,password,persistent,pending FROM sessions JOIN credentials USING(uid)
+                           JOIN accounts ON id=uid WHERE digest=? AND expires>?""",
                          (digest(cookie), time.time())).fetchone()
         if not row or not (u := person(db, row[0])):
             raise Refused
-        uid, stored = row
+        uid, stored, persistent, pending = row
         if action in ("logout", "everywhere"):
             db.execute("DELETE FROM sessions WHERE uid=?" if action == "everywhere" else
                        "DELETE FROM sessions WHERE digest=?", (uid if action == "everywhere" else digest(cookie),))
             return "", []
-        if action == "profile":
-            name = public(f.get("name", ""), 60)
-            projects = f.get("projects", "").split()
-            if not name or any(not re.fullmatch("[a-z][a-z0-9-]*", p) or not (ROOT/"site/projects"/p).is_dir() for p in projects):
+        if pending:
+            if action != "confirm" or f.get("saved") != "yes":
+                raise Refused
+            db.execute("UPDATE accounts SET pending=0 WHERE id=?", (uid,))
+        elif action == "profile":
+            name = public(f.get("name", ""), 40)
+            if not account_names.reserve(db, uid, name):
                 raise Refused
             email = f.get("email") if EMAIL else None
             if email and (len(email) > 254 or not re.fullmatch(r"[^\s@]+@[^\s@]+", email)):
                 raise Refused
-            db.execute("""UPDATE accounts SET display_name=?,about=?,about_fa=?,projects=?,
+            db.execute("""UPDATE accounts SET display_name=?,login_name=?,about=?,about_fa=?,
                        email=coalesce(?,email),dirty=1 WHERE id=?""",
-                       (name, public(f.get("about",""),600), public(f.get("about_fa",""),600),
-                        json.dumps(projects), email, uid))
+                       (name, account_names.login_key(name), public(f.get("about",""),600),
+                        public(f.get("about_fa",""),600), email, uid))
             profile = json.loads(db.execute("SELECT profile FROM grants WHERE uid=?", (uid,)).fetchone()[0])
-            profile["name"] = person(db, uid)["name"]
+            profile["name"] = name
             db.execute("UPDATE grants SET profile=? WHERE uid=?", (json.dumps(profile), uid))
         elif action in ("delete", "password") and matches(f.get("current", ""), stored):
             if action == "delete":
                 if f.get("credit") not in ("keep", "former"):
                     raise Refused
-                name = db.execute("SELECT display_name FROM accounts WHERE id=?", (uid,)).fetchone()[0]
-                if f["credit"] == "former":
-                    name = "a former contributor"
+                name = u["name"] if f["credit"] == "keep" else FORMER
                 for table in ("credentials", "sessions", "roles", "recovery", "invites"):
                     db.execute(f"DELETE FROM {table} WHERE uid=?", (uid,))
                 db.execute("""UPDATE accounts SET disabled=1,deleted=1,dirty=1,email=NULL,
-                    display_name=?,about='',about_fa='',projects='[]' WHERE id=?""", (name, uid))
-                db.execute("UPDATE grants SET profile=? WHERE uid=?", (json.dumps(dict(
-                    id=uid, name=name, revoked=True, role="reader", roots=[], token_hash=digest(secret()))), uid))
+                    display_name=?,login_name=NULL,about='',about_fa='' WHERE id=?""", (name, uid))
+                stub = dict(id=uid, name=name, revoked=True, role="reader", roots=[], token_hash=digest(secret()))
+                db.execute("UPDATE grants SET profile=? WHERE uid=?", (json.dumps(stub), uid))
                 return "", []
             codes = reset(db, uid, password)
         else:
             raise Refused
+    if codes:
+        db.execute("UPDATE accounts SET pending=1 WHERE id=?", (uid,))
     db.execute("DELETE FROM sessions WHERE digest=? OR expires<=?", (digest(cookie), time.time()))
     token = secret()
-    db.execute("INSERT INTO sessions VALUES(?,?,?)", (digest(token), uid, time.time()+TTL))
+    ttl = REMEMBER_TTL if persistent else TTL
+    db.execute("INSERT INTO sessions VALUES(?,?,?,?)", (digest(token), uid, time.time()+ttl, persistent))
     return token, codes

@@ -1227,7 +1227,11 @@ document.querySelectorAll('#view-switch button').forEach((b) => b.addEventListen
 // ---- files ------------------------------------------------------------------------------------------------
 const SITE = location.pathname.startsWith('/edit/') ? location.origin : '';   // the site's own address, when the editor runs behind it
 async function siteJson(p) { if (!SITE) return null; try { const r = await fetch(SITE + p); return r.ok ? await r.json() : null; } catch { return null; } }
-function setName() { const n = $('#btn-name'); n.replaceChildren(el('i', { style: `background:${S.me.color || '#888'}` }), S.me.test_account ? 'Test account · ' + S.me.name : S.me.name || ''); }
+function setName() {
+  const n = $('#btn-name');
+  if (S.me.account) n.title = 'Open your account menu';
+  n.replaceChildren(el('i', { style: `background:${S.me.color || '#888'}` }), S.me.test_account ? 'Test account · ' + S.me.name : S.me.name || '');
+}
 /** J6: the first thing an invited reviewer sees, on every width: who she is here, the author's question, where to start, how to comment. The name chip shows it again. */
 function writingGuide() {
   return el('details', { class: 'writing-guide' }, el('summary', {}, 'How to contribute · راهنمای همکاری'),
@@ -1261,12 +1265,16 @@ function welcome(force) {
     askText() ? el('div', { class: 'wq', dir: 'auto' }, el('div', { class: 'hint' }, 'The author asks you'), el('b', {}, askText())) : null,
     ent ? el('p', {}, 'Start with ', el('b', {}, ent.title || 'the paper'), '.') : null,
     el('p', {}, PHONE() ? 'Select a sentence, then tap Comment at the bottom. To propose new wording, type over the words: it is recorded as a suggestion.' : 'Select a sentence, then press Comment. To propose new wording, just type over the words: it is recorded as a suggestion, and the author accepts or declines it.'),
-    el('p', { class: 'hint' }, `You appear under a made-up name. Please do not write your own name, a city or a university. What you write is seen by the author and the invited reviewers, and is not public. Others in the document can see which section you are reading. Press your name at the top to read this again.`),
+    el('p', { class: 'hint' }, `Please do not write your own name, a city or a university. What you write is seen by the author and the invited reviewers, and is not public. Others in the document can see which section you are reading. Press your name at the top to read this again.`),
     el('div', { class: 'row end' }, go)].filter(Boolean));
   box.hidden = false;
 }
-$('#btn-name').addEventListener('click', () => welcome(true));
-$('#btn-name').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); welcome(true); } });
+function openIdentity() {
+  if (S.me?.account) openMore();
+  else welcome(true);
+}
+$('#btn-name').addEventListener('click', openIdentity);
+$('#btn-name').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openIdentity(); } });
 const rootOf = (id) => id.split('/')[0];
 /** The project of a root: its title and home from the site's api/doors.json, when the root is tied to one (config "projects"). */
 function projectOf(root) {

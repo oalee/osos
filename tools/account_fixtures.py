@@ -35,6 +35,5 @@ def create(n, out, db_path=None):
             password = identity.secret()
             uid = identity.grant(db, "reviewer", ["Open science paper"])
             identity.provision(db, uid, handle, name, password, test=True)
-            db.execute("UPDATE accounts SET projects=? WHERE id=?", ('["open-science-civic-tech"]', uid))
             users[handle] = password
         write_private(out, json.dumps(users))
