@@ -20,7 +20,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import accounts, auth, review, pseudonym, sandbox, outside, proposals
+import accounts, auth, review, pseudonym, sandbox, outside, proposals, comments
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 try:
     import privacy_scan
@@ -234,6 +234,7 @@ class Store:
                 sys.exit("sandbox root must be a root that is neither private nor blind")
             if not (self.roots[sl] / sandbox.START).exists():
                 sandbox.seed(self.roots[sl])
+        self.paragraph_comments = cfg.get("paragraph_comments") is True
         self.proposals = proposals.cfg_of(cfg, self.sandbox, self.review_dir)   # W1 to W4: "Propose a change", on the allow-list only (proposals.py; never the WLF study)
         self.reports = None
         if cfg.get("reader_reports") is True and self.proposals:
@@ -2189,6 +2190,8 @@ def make_handler(store, port, public_host):
                     page = REFUSED.replace("<!--TRY-->", TRY_FORM % self.prefix() if store.sandbox else "")
                     return self.send(200, page.encode(), "text/html; charset=utf-8")
                 q = {k: v[0] for k, v in parse_qs(u.query).items()}
+                if u.path == "/api/comments":
+                    return self.send(200, comments.request(store, usr, q, False, Api))
                 if u.path == "/api/me":
                     return self.send(200, {k: usr.get(k) for k in ("id", "role", "color", "roots", "start")} | {"handle": store.handle(usr["id"]), "guest": bool(usr.get("guest")), "name": store.nm_any(usr), "local": bool(usr.get("local")),
                                                                                                                   "blind": any(store.is_blind(l) for l in store.roots if store.can_open(usr, l)),
@@ -2196,6 +2199,7 @@ def make_handler(store, port, public_host):
                                                                                                                   "projects": {l: p for l, p in store.projects.items() if l in store.roots and store.can_open(usr, l)},
                                                                                                                   "publish": [l for l in store.publish_roots if l in store.roots and store.can_open(usr, l)] if usr["role"] == "author" and not usr.get("guest") else [],
                                                                                                                   "join_requests": auth.is_real_author(usr) and join_requests.enabled(),
+                                                                                                                  "comment_papers": comments.available(store, usr),
                                                                                                                   "reader_reports": store.report_author(usr), "promote": usr["role"] == "author", "question": usr.get("question"), "proposals": store.copy_info(usr)})
                 if u.path == "/api/collab/auth":
                     label, root, p = store.resolve(q.get("id"), usr)
@@ -2346,6 +2350,8 @@ def make_handler(store, port, public_host):
                     return self.send(200, {"id": uid, "pseudonym": pseudonym.get(root, uid), "role": role, "root": root, "token": token})
                 if path != "/api/presence" and not limits.ok(("w", usr["id"]), 60):
                     raise Api(429, "Too many changes in a minute. Wait a few seconds.")
+                if path == "/api/comments":
+                    return self.send(200, comments.request(store, usr, d, True, Api))
                 if path == "/api/presence":
                     store.report(usr, d.get("id"), d.get("para"), d.get("section"))
                     out = store.poll(usr, d.get("id"))

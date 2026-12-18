@@ -1,6 +1,7 @@
 import writerWords from '../writer.yml';
 import { matchParagraph } from './anchor.mjs';
 import './style.css';
+import { commentPaper, openComments } from './comments.js';
 import { createRich, collectItems, resolveSuggestion, removeComment, removeThread, ensureSuggestionIds, findQuote, commentTarget, markComment, textAround } from './rich.js';
 import { createSource, renderPreview } from './source.js';
 import { findCritic, resolveItem, markupFor, splitComment, parseComment, COMMENT_SEP, cleanComment, ensureIds, newId, addCommentMark, ID_RE, removeThreadMark } from './critic.js';
@@ -1612,6 +1613,8 @@ function openMore() {
   const row = (label, fn, { sub, disabled } = {}) => el('button', { class: 'more-row', disabled: disabled || null, onclick: () => { closeModal(); setTimeout(fn, 0); } }, el('span', {}, label), sub ? el('span', { class: 'sub' }, sub) : null);
   const n = S.openCount || 0, dark = document.documentElement.dataset.theme === 'dark';
   const rows = [row('Comments' + (n ? ` (${n})` : ''), () => $('#btn-sheet').click(), { sub: 'Read and answer', disabled: !S.id })];
+  const paper = commentPaper(S);
+  if (paper) rows.push(row('Paragraph comments', () => openComments(paper, S.me.role === 'author', api, el)));
   if (S.resolvedLabel && !/\(0\)$/.test(S.resolvedLabel)) rows.push(row(S.resolvedLabel, () => { S.panel = true; renderPanel(); }, { disabled: !S.id }));
   rows.push(row('Discussion' + (S.discussN ? ` (${S.discussN})` : ''), () => $('#btn-discuss').click(), { sub: 'Write to everyone in this document', disabled: !S.id }),
     row('History', () => $('#btn-history').click(), { sub: 'Earlier versions of this file', disabled: $('#btn-history').disabled }));

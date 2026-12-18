@@ -163,6 +163,16 @@
         var l = document.createElement('a'); l.href = '/' + (fa ? 'fa' : 'en') + '/contribute/'; l.textContent = W.how; n.appendChild(l);
         box.appendChild(n); return;
       }
+      if (me.comment_papers?.length) {
+        get('/edit/api/comments?paper=' + encodeURIComponent(slug), true).then(({ counts }) => {
+          document.querySelectorAll('#reading p[id^="p-"]').forEach(p => {
+            const count = counts[p.id] || 0;
+            const badge = document.createElement('span');
+            badge.textContent = fa ? ' · گفت‌وگوهای باز ' + count : ' · ' + count + (count === 1 ? ' open thread' : ' open threads');
+            p.appendChild(badge);
+          });
+        }).catch(() => { /* Keep the paper readable without a session. */ });
+      }
       var link = function (text, href, cls) { var x = document.createElement('a'); x.className = 'pb-btn ' + cls; x.href = href; x.textContent = text; box.appendChild(x); };
       link(W.edit, a.propose_url.replace(/&go=[a-z]+/, '') + (me.role === 'author' ? '' : '&go=edit'), 'pb-edit');
       var count = me.pending_reviews?.[slug];
