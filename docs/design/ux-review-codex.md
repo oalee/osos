@@ -2,129 +2,193 @@
 
 18 December 2026 · Codex · AI draft, not reviewed by a person.
 
-**Build the author's private list first.** A wider invitation makes the cost of a lost reply worse. In parallel, fix the five missing routes for Persian readers. Measure success by asking someone to return tomorrow and locate the same question, proposal or decision without help.
+**Give the author one private list of decisions before inviting more people.** A proposal can have four edits, two rounds and ten replies. It should still take one row. The quickest public repair is smaller. Link the Persian Questions and Papers indexes to the research already reachable from individual papers.
+
+**Return test.** Ask each person to leave, then come back the next day without a copied link or coaching. Can they find the same object and explain what changed, who can act and what is public? Count wrong turns, abandoned attempts and mistaken claims of acceptance. These five walkthroughs are design hypotheses. They have yet to be tested with participants.
+
+| Walkthrough | First place to check | What success looks like tomorrow |
+|---|---|---|
+| Curious Farsi reader, phone | جستجو → علم باز → مقاله‌ها → پرسش‌های پژوهشی | Finds the same question, knows which part is English and returns to the Persian summary. |
+| English researcher | Problems → question → paper → evidence → Explorer | Can recover the selected row and explain how many items the graph omits. |
+| Invited collaborator | Home → Contribute → paragraph → copy → receipt | Finds the reason for a declined edit and the release containing the accepted one. |
+| Developer | Home → code → task → local check | Knows whether anyone received a patch, who decides and how to verify the fix. |
+| Author with 1,000 contributors | Private workspace → For you → pending proposal | Finds the oldest decision, resumes after an interruption and distinguishes approval from release. |
 
 ## Evidence and limits
 
-Independent walkthrough, not participant research. I examined the released HTML under both languages (release 20261218-201420), search data, Explorer and editor source at fc6d1d6, editor/README.md, contributor-path and system documents 02 and 03. No sign-in or editor requests. The release and branch differ. In particular, tasks and the reader-to-writer handoff are follow-up work. Reuse them. All large counts in wireframes are synthetic. Rank reflects consequence, frequency and how hard recovery is.
+I ranked by harm at the requested scale, frequency and difficulty of recovery. The numbers in the proposed interfaces are fictional. Priority for implementation also depends on readiness. Prove the existing invitation journey with fixtures first. Build the private list and fix the public discovery gaps next. The review session in §2 is high consequence at 100 proposals and can follow the list.
 
-Screenshot links resolve beside the coordination copy. The first three English indexes and tree are existing Playwright captures from the live origin at 1280 × 900 (tree cropped to figure). Other shots are prior integration evidence at 375 × 800 or 1366 × 900, including one full scroll. Sandbox DNS and browser startup failed and Docker approval failed. No fresh HTTP or exact 390px verification. Do not infer a 390px layout failure from 375px. For a repeat capture use ux-codex-shots/x.py in the specified Playwright container. The editor findings rely on source only.
+- **Live evidence available.** Earlier Playwright captures from [the public site](https://ososcience.duckdns.org/en/) show [Problems](../../../osos-coordination/ux-codex-shots/en_problems.png), [Questions](../../../osos-coordination/ux-codex-shots/en_questions.png), [the text map](../../../osos-coordination/ux-codex-shots/en_idea-map.png) at 1280 × 900 and [the Vision figure](../../../osos-coordination/ux-codex-shots/tree.png) cropped from that viewport. I checked the capture scripts. My Docker, HTTPS and local Chromium attempts were blocked. No fresh live HTTP or mobile Playwright pass.
+- **New screenshots.** I rendered the HTML, CSS and public JSON from the release selected by the live symlink, `20261218-201420`, in headless Firefox at 390 × 844 and 1280 × 900. The matrix below covers both languages. These are isolated file copies with local resource substitution, media and network disabled, and immediate Explorer effects to capture the loaded state. The tree frames select the sixth stop and bring the figure into view. They establish layout and content only. Timing, touch, browser history and production routing remain unverified.
+- **Private work.** I read the editor source and README at `fc6d1d6`, the contributor path, CONTRIBUTING and system documents 02 and 03. No editor request, sign-in or live data. The branch contains work beyond the release. Author screens below are static mockups with invented data. Every build task is a proposal for a separate offline run. No product behavior changes here.
 
-## 1 · Author · There is no single answer to “who is waiting on me?”
+## 1 · Author · Who is waiting on me?
 
-[Paper entry](ux-codex-shots/paper-en-1366.png). The public paper has Changes and Discussion. In editor/src/main.js, openChanges is about the current text, joinInbox and readerInbox have separate permission-dependent buttons. Neither a public dashboard nor a count of unread events tells an author which decisions still block someone. With 1,000 contributors even finding the paper becomes part of triage.
+[Public paper at 1280](../../../osos-coordination/ux-codex-shots/release-en-1280-paper.png) · [Proposed private queue](../../../osos-coordination/ux-codex-shots/mock-author-1280.png)
+
+The public tabs are about one paper. The separate open-writing review tool is another stop. Its list operation marks displayed entries seen, so it cannot establish that someone actually reviewed them. In `editor/src/main.js`, `openChanges` concerns the current text. The author also gets separate conditional entries for `joinInbox` and `readerInbox`. Finding a request requires knowing where to look. A count of unread replies cannot tell me which people still need a decision.
 
 ```text
-My decisions    [All my papers v]    Oldest first
-Paper proposals 100    Questions 8    Platform reviews 3
-  9 days   Civic technology · Method   Check evidence   [Review]
-  8 days   Civic technology · Abstract Wording only    [Review]
-Restricted queues     [Reader reports] [Join requests]
-Last refreshed 14:02   Platform reviews unavailable   [Retry]
+For you  /  Waiting for you       All five papers · Oldest first
+[All] [Proposals 100] [Questions 8] [Join requests 2] [Reports !]
+9 days   Proposal    Civic technology · Method     4 edits  [Review]
+8 days   Join        Learning in two languages              [Review]
+Reader reports could not load                               [Retry]
+[Yours · waiting on others]  [Following]  [Release checklist]
 ```
 
-[GitHub review filters](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/filtering-and-searching-issues-and-pull-requests) distinguish requested review from general activity. Use “owes a decision” as the default. Group child suggestions under one request. Show waiting-on-contributor separately. Keep safety text, identities and even unauthorized totals out. Disabled sources disappear, failed ones never read zero.
+[GitHub review filters](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/filtering-and-searching-issues-and-pull-requests#filtering-pull-requests-by-review-status) separate requested reviews from work already reviewed. Start on all outstanding obligations. One row per request, oldest eligible first. A reply is actionable only if it needs an answer. Reports and joins belong here as permission-checked rows with sensitive text behind the existing detail check. Disabled sources disappear. Failed sources never read zero. Include platform work only when there is an authorized source.
 
-**One run · Private queue prototype.** Build a read-only view over synthetic source adapters and existing review destinations. Include a separate release checklist link for authorized owners. No new grants or replicated inbox data. Test 100 proposals across five papers, duplicate events, revoked access, inaccessible reports and an unavailable source. Refresh after return. Pass if the oldest eligible request is reachable in two actions without opening a paper first.
+**One run · Private queue prototype (C5a).** Use the same private `/inbox/` and contribution index as CJ-01 in Fable's contribution journeys §8. Call it “For you”. Exercise each source over synthetic data and point rows at existing destinations. Use a side-effect-free read of the open-writing queue. No new rights or copied inbox. Recheck access on open and refresh on return. With 100 proposals across five papers, duplicate notifications, a revoked grant and one failed source, reach the oldest eligible proposal in two actions without picking a paper first. Compare authorized and unauthorized totals. Opening a row must not clear the obligation.
 
-## 2 · Author · The hundredth proposal is buried in the first ninety-nine
+## 2 · Author · How do I review 100 proposals without losing one?
 
-[Changes entry point](ux-codex-shots/paper-en-1366.png). changeThreads sorts newest first. paintChanges renders each full card, scanning threads again per change. It already handles before/after, AI, evidence, unplaced text and conflicts. “Accept all” can cover only a subset. After interruption I need the next unresolved decision and the exact scope of my click.
+[Current entry point](../../../osos-coordination/ux-codex-shots/release-en-390-paper.png) · [Desktop mock](../../../osos-coordination/ux-codex-shots/mock-author-1280.png) · [Phone mock](../../../osos-coordination/ux-codex-shots/mock-author-390.png)
+
+`changeThreads` sorts newest first. `paintChanges` builds a full card for every request and scans the threads again for each one. The existing comparisons, evidence, AI disclosure and conflict explanations are worth keeping. “Accept all” can cover only a subset, with exceptions explained below it. A contributor can also call a change “wording” even when a number changes.
 
 ```text
-Review 7 of 100    6 complete   [Skip for now] [Return to list]
-Method · 2 wording edits · 1 overlap · 1 claim needs evidence
-Current  |  Proposed          [Open source] [Show context]
-[Accept 2 wording edits]    [Decline with reason…]
-Still open  1 overlap       [Review overlap]
+Proposal 7 of 100 · 6 complete · 94 waiting    [Skip] [Back to list]
+Method · Round 2 · 2 wording edits · 1 overlap · 1 claim
+Current  |  Proposed                   [Read in context]
+[Accept this edit] [Decline with reason…]     [Next difference]
+Still open after this decision · 3 edits       [Check the source]
 ```
 
-[GitHub file review](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/reviewing-proposed-changes-in-a-pull-request) lets reviewers mark files viewed. Keep viewed, skipped and decided distinct. On phone stack current above proposed, keep the heading and decision scope visible.
+[GitHub's file review](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/reviewing-proposed-changes-in-a-pull-request) records which files were viewed. Distinguish viewed, skipped, partially decided and complete. On phone stack current above proposed. Start with one visible edit per decision. Keep conflicts, lost anchors and unresolved claims visible. No cross-request approval, automatic publication or batch inferred from a self-description.
 
-**One run · Review one request at a time.** Index suggestions by parent once, render one diff, keep a stable ordered session and resume position in memory. Reuse existing decision calls. Never accept across requests. Freeze actions on revision change until refreshed. Test skip, partial acceptance, unresolved claim, conflict, concurrent decision and keyboard focus at the end. A new arrival must not move item 7. After ten decisions and two skips, 90 remain if all ten were fully resolved.
+**One run · Review one request (C12b).** Group child edits by parent once. Render one diff and retain a stable session order while new work arrives. Reuse existing decision calls. Freeze on revision drift until refreshed. Test a number and a negation disguised as wording, a partial decline, two simultaneous decisions and keyboard focus at the end. After ten complete decisions and two skips, 90 of the original 100 remain. On a fresh session rebuild from outstanding work, including skips. A new request should never silently replace the seventh on screen.
 
-## 3 · Farsi reader on a phone · Changing language removes the research trail
+**Try an interruption.** Seed 100 requests from five papers with permissions for one author. Filter past-due work first if a response deadline exists. Review duplicate reports together for context, keeping separate decisions and credit. Fully decide ten requests, skip two, partially decide the next, then close the browser. The next morning a resubmission must show what changed from the last round. A second reviewer closing an older request removes one obligation. A new one adds one. The total returns to 90 and the partial decision remains visible. Reassigning work never grants authority by itself.
 
-[English Questions](ux-codex-shots/en_questions.png) · [Persian Papers](ux-codex-shots/fa-papers.png). In released main content, /en/questions/ has five research links, /fa/questions/ has zero. Both retain ordinary Q&A. All three English paper rows link to related questions, none of the Persian rows do. A reader starting with علم باز can reach a summary yet miss the research question behind it.
+## 3 · Farsi reader · The language switch hides the research trail
+
+[English Questions](../../../osos-coordination/ux-codex-shots/release-en-1280-questions.png) · [Persian Questions](../../../osos-coordination/ux-codex-shots/release-fa-390-questions.png) · [Persian Papers](../../../osos-coordination/ux-codex-shots/release-fa-390-papers.png) · [Inside the paper](../../../osos-coordination/ux-codex-shots/release-fa-1280-paper.png)
+
+I followed «علم باز» from the reading side. Both Questions indexes preserve nine general Q&A links. The English index also links five research questions and the Persian index links none. Search has the same five-to-zero gap. All three English Papers rows have a related-questions link and none of the Persian rows do. Yet all three Persian paper details already have a research section. The civic paper alone links four questions in English. A missing shortcut can look like missing research.
 
 ```text
-پرسش‌ها
-[پرسش‌های عمومی]  [پرسش‌های پژوهشی (۵)]
-علم باز چیست؟
-[خلاصهٔ فارسی]  [متن پژوهشی به انگلیسی]
+پرسش‌ها                           [فیلتر]
+از مقاله‌ها (۵)                    عمومی (۹)
+علم باز چیست؟                      از مقاله
+[پرسش پژوهشی به انگلیسی]   [خلاصهٔ فارسی مقاله]
 [بازگشت به مقاله‌ها]
 ```
 
-[Stack Overflow search](https://stackoverflow.com/help/searching) separates questions and answers by type. Distinguish public explanations from research questions even when their titles coincide. Say where the language changes before the tap. Offer a Persian summary only where it exists.
+[Stack Overflow search](https://stackoverflow.com/help/searching) distinguishes questions from answers by type. Use a “From” filter inside the existing controls and label each row by origin. The desktop page already stacks several navigation strips. Avoid another row of tabs. A reader must know before tapping if the answer is English. The Persian wording here needs native review.
 
-**One run · Repair reciprocal links.** Generate both lists from the same public paper relationships. Retain every existing Q&A URL. Add a labeled English destination for missing research translations, isolate English spans and preserve the return link. Check all five links and each paper at 390 and 1280, RTL focus order and no-script navigation. Keep academic editing English-only. WLF remains read-only.
+**One run · Restore reciprocal links.** Reuse the public paper relationships in the new ITEMS-01 lists. Link each Persian row to its existing research section, expose the five English destinations with language labels in Questions and its public search projection, and retain every general Q&A URL. Verify the return to the same summary without script, RTL focus order and correct language spans at both widths. Academic editing stays English-only. WLF stays read-only.
 
 ## 4 · Researcher · Search silently loses the thirteenth result
 
-[Persian results](ux-codex-shots/search-375.png). The matches function in shell/topbar.js normalizes Persian forms and ranks titles well, then slices to 12. Count case-insensitive title substrings in the released search arrays and “science” alone finds 38 of 358 English rows, “علم” 19 of 318 Persian rows. These are lower bounds on matches, not unique studies. Rewording a query to force an unseen paper into the menu is guesswork.
+[English desktop](../../../osos-coordination/ux-codex-shots/release-en-1280-search.png) · [Persian phone](../../../osos-coordination/ux-codex-shots/release-fa-390-search.png)
+
+The released top bar normalizes Persian letters and ranks exact titles first. Then `matches` ends at 12. I replayed the released functions on the bundled indexes and removed just the final slice in a scratch comparison. These are matching rows, including full text and aliases.
+
+| Query | Indexed | Matches | Shown | First omitted |
+|---|---:|---:|---:|---|
+| science | 358 | 165 | 12 | What is science? The vision of OSOS |
+| علم باز | 318 | 47 | 12 | مقاله‌ها · the Papers index |
 
 ```text
-science                         [See all results]
-[All] [Papers] [Questions] [People]    [Language v]
-1–25 of 83    Relevance v             [Next 25]
-Paper · English · AI draft   Carrying ideas further…
-…open science as civic technology…    [Related questions]
+science                     [See all 165 results]
+[All] [Papers] [Questions] [People]    [Filters · 1]
+1–50 of 165    Relevance v             [Next 50]
+Paper · English · AI draft    Carrying ideas further…
 ```
 
-[Stack Overflow's field search](https://stackoverflow.com/help/searching) lets a reader narrow by title or tag. Expose common choices as controls. Keep the header fast and place “See all” before suggestions. At 390 show two lines and a filter button with active count. Distinguish unavailable, empty and filtered-out results.
+[Stack Overflow's field search](https://stackoverflow.com/help/searching) lets readers narrow by title or tag. Expose that choice as controls. Put “See all” **above** suggestions. In the 390 Persian frame the fifth suggestion is already cut off by the menu. A link after twelve requires discovering the inner scroll. Keep unavailable, empty and filtered-out states distinct.
 
-**One run · Results continuation.** Split ranking from truncation, reuse language normalization, page the same public results with stable tie-breaking. Keep filters and page on Back without logging private queries. Fixture 10,000 rows, identical titles, Arabic/Persian letter variants, half-spaces, a match at 13 and an empty index. Assert no duplicate or skipped rows and bounded rendered list. Measure payload and first input delay separately before choosing a new search service.
+**One run · Results continuation (L11).** Separate ranking from truncation, keep the same language normalization and order, and page results with a stable tie-break. Restore filters, query and focus on Back without logging private queries. Fixture 10,000 rows, identical titles, Arabic and Persian variants, half-spaces, result 13 and an empty index. Assert no duplicate or skipped rows and a bounded rendered list. Measure payload and first input delay before considering a service.
 
-## 5 · Researcher · A map, a catalogue and a problem page answer different questions
+## 5 · Researcher · Three ways to browse lose the selection
 
-[Problems](ux-codex-shots/en_problems.png) · [Text map](ux-codex-shots/en_idea-map.png). Problems spends most of its first screen explaining two entries and their stages. The text alternative already contains 1,857 main links in English and 1,856 in Farsi, with English group headings in Farsi. Explorer /explore/#/ideas has area groups and a local graph limit (Workspace.tsx, default 60). Explorer loads graph, records, projects and status together (810,411 bytes of uncompressed JSON in this release, explorer/src/data.ts). Capping the visible nodes does not cap that transfer. A local graph cannot tell me how many other education problems need evidence. The paper index's three summaries work today but will push later papers far down.
+### Problems · What needs work?
+
+[Desktop](../../../osos-coordination/ux-codex-shots/release-en-1280-problems.png) · [Farsi phone](../../../osos-coordination/ux-codex-shots/release-fa-390-problems.png). At 1280 I can compare the first two problems. At 390 the first card fills most of the view and the stage labels become five circles. Identifying a gap requires opening the problem or remembering the symbols.
 
 ```text
-Problems   [Education ×] [Needs evidence ×]   43 matches
-[List] [Map of selection]             [Sort by title v]
-A personal teacher…   Evidence needed    2 questions
-  [Open problem]  [Show stages]          [Related papers]
-1–25 of 43        [Next]       Map shows 12 neighbours
+Problems   [Education ×] [Needs sources ×]   143 matches
+[List] [Map of selection]             [Recently active v]
+A personal teacher…    Step 2 of 5 · What is known
+Needs sources · 2 questions           [Open problem]
+1–50 of 143                           [Next 50]
 ```
 
-[GitHub issue lists](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/filtering-and-searching-issues-and-pull-requests) combine filters and reproducible result URLs. Give each existing door its own default. Papers prioritize review state and version, Questions the distinction in §3, Problems the next missing step. Preserve the full text route for archival use.
+[GitHub issue lists](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/filtering-and-searching-issues-and-pull-requests#sharing-filters) preserve a filtered view in its URL. Keep the step and the requested help in words, with the five stages on the detail page.
 
-**One run · Pilot on Problems with ITEMS-01.** Add a compact expansion and a selected neighbourhood link to the existing list work. Preserve selected row, filters, language and scroll on return. Label total versus visible neighbours. Generate static next/previous links. Test ten and 10,000 records, missing stage data, no JS and an empty filter. Do not infer “needs evidence” from a missing field.
+**One run · Problems list.** Adapt the ITEMS-01 row and single-filter static pages. Retain the selected row, filters, language and scroll on return. Test 10 and 10,000 records, absent stage data, no script and an empty filter. Use explicit requests for evidence. A blank field proves nothing about what help is needed.
 
-## 6 · Invited collaborator · “Saved” and “sent” need different destinations
+### Explorer · Is the visible graph the whole set?
 
-[Paper](ux-codex-shots/paper-en-1366.png) · [Contribution rules](ux-codex-shots/contribute-en-1366.png). The landing body links Papers and About but has no direct contribution link. On the branch, fromReading checks the grant, opens a copy and tries to match a paragraph. The button then changes among Propose, Go to my copy and Send for review. proposalPage is a useful receipt. The risk is returning through the article tomorrow and missing either a saved draft or one rejected paragraph. The author's role also needs its own destination (COLLABAUDIT).
+[Text alternative](../../../osos-coordination/ux-codex-shots/release-fa-390-idea-map.png) · [Explorer desktop](../../../osos-coordination/ux-codex-shots/release-en-1280-explore.png) · [Explorer phone](../../../osos-coordination/ux-codex-shots/release-fa-390-explore.png). The text route has 1,857 main links in English and 1,856 in Farsi. It warns of missing translation but the main Farsi launch link drops the language parameter. Its introduction exposes internal record codes. In Explorer the Farsi categories surround English idea titles and an English “Outline” tab. Only the five area nodes have Farsi titles in the release graph.
 
 ```text
-Civic technology › Method     Your private copy · saved, unsent
-“Participation…”   [View original]   [Review and send 2 edits]
-After send   Waiting for review        [Return to paragraph]
-After review 1 accepted · 1 declined   [Read reason] [See version]
+Education · 143 matches            [Return to result 53]
+Showing 12 nearby items            [Show all as text]
+Selected idea · English            [Source] [Related questions]
 ```
 
-[Google Docs suggestions](https://support.google.com/docs/answer/6033474?hl=en) keep the proposed wording and decision close together. Keep the public paragraph link clean. Show private status only after authorization.
+[Wikipedia categories](https://en.wikipedia.org/wiki/Help:Category) group related pages through browsable links. Give each selection a bounded plain list alongside the graph. The Ideas workspace loads `graph-views.json` through `Views.tsx` and `common.tsx` (665 nodes, 2,505 edges, 667,385 uncompressed bytes). The four-file loader serves Status. The local limit of 60 in `Workspace.tsx` applies when adding second-hop nodes. It limits neither first neighbours nor download size.
 
-**One run · Resume the handoff.** Link landing → Contribute → eligible English paper → paragraph → copy → summary and AI disclosure → send → receipt → human decision → credited version when released. Add a resume strip to the authenticated view using existing status data. Send authors to shared wording. For missing anchors offer passage search and require reselection. Test stale grant, wrong paper, lost anchor, partial decline with reason and pending publication. No editing WLF, no identities in public links.
+**One run · One reversible map jump.** Carry one public filter and selected public slug from Problems into Explorer and back. Preserve `?lang=fa` before the hash. Label the language of untranslated nodes, replace raw codes with descriptive links and retain the full text archive. Test a hub with 100 direct neighbours, overlapping second hops and no JS. Count distinct visible items and offer the full list even if graph loading fails.
+
+### Papers · Which version can I cite?
+
+[English phone](../../../osos-coordination/ux-codex-shots/release-en-390-papers.png) · [Persian desktop](../../../osos-coordination/ux-codex-shots/release-fa-1280-papers.png). A long summary pushes the next paper below the phone fold. The civic reader exposes v2 after opening it. At scale I need to compare publication state and language before choosing.
+
+```text
+Papers  [Topic] [Language] [Reviewed]    1–50
+Carrying ideas further…      Version 2 · AI draft
+[Summary] [Cite v2] [4 research questions] [Versions]
+```
+
+[arXiv's recent submissions](https://arxiv.org/list/cs.HC/recent) pair titles and authors with direct format links and numbered ranges. Keep the summary within reach and put real version and question links beside the title. Separate version from human review.
+
+**One run · Paper rows.** Render the two indexes from the existing public paper and version data. Link only formats that exist. Use an expandable summary, preserve reader and citation URLs and keep WLF collaboration absent. Check 1,000 synthetic papers, a long bilingual title, a paper without a tagged version and an unavailable PDF.
+
+## 6 · Invited collaborator · Saving, sending and acceptance need different destinations
+
+[Landing](../../../osos-coordination/ux-codex-shots/release-en-390-home.png) · [Guide](../../../osos-coordination/ux-codex-shots/release-en-390-contribute.png) · [Paper](../../../osos-coordination/ux-codex-shots/release-en-390-paper.png)
+
+The landing promises that anyone can propose a fix. The first suggestion link concerns the film and the main body lacks a direct Contribute link. The guide explains the invitation rule, then its “Found an error?” link leads back to the same guide. On the branch, `fromReading` checks the paper, starts or opens a copy and tries to match a paragraph. The send dialog explains that everyone invited to the paper can see the submission. `proposalPage` already contains a useful per-paragraph receipt with reasons, but its return link goes to the English paper root. After a language switch or a partial decision, the originating passage is easy to lose.
+
+```text
+Civic technology › Method · Your copy · Saved, unsent
+“Participation…”     [View original]  [Review 2 edits]
+Visible after sending to everyone invited to this paper
+Sent · Waiting for review              [Return to paragraph]
+1 accepted · 1 declined                [Reason] [Revise]
+Accepted · Awaiting publication        → [See credited version]
+```
+
+[Google Docs suggestions](https://support.google.com/docs/answer/6033474?hl=en) let the owner decide on a proposed change while the original stays readable. Give the author a shared-text jump and the invited reviewer a clearly named copy. A visitor without access needs the invitation rule and a way back to the same paper.
+
+**One run · Resume strip (C4).** Use the existing authorized status in the private view. Test Home → About → Contribute → eligible English paper → paragraph → copy → summary, evidence and AI disclosure → send → receipt → human decision → credited version after release. Return to the language and passage of origin when possible. On a lost or ambiguous anchor require reselection. Cover wrong paper, stale grant, a revised decline and pending publication. No editing WLF, no identities in public links.
 
 ## 7 · Developer · A good first task ends before someone can accept it
 
-[Task list](ux-codex-shots/tasks-en-375.png) · [Farsi contribution page](ux-codex-shots/contribute-fa-375.png). The released landing links straight to code. Follow-up tasks correctly say intake is closed and estimates are for checks. CONTRIBUTING.md still leaves the handoff undecided. A person can invest an afternoon before learning nobody can receive the patch.
+[Home](../../../osos-coordination/ux-codex-shots/release-en-1280-home.png) · [Released guide](../../../osos-coordination/ux-codex-shots/release-fa-390-contribute.png) · [Later tasks preview, 375](../../../osos-coordination/ux-codex-shots/tasks-en-375.png)
+
+Home links to code. The release guide describes plans and has no path to a task list. The branch adds tasks and correctly says intake is closed and estimates are for checks. CONTRIBUTING leaves the outside handoff and credit policy undecided. A developer can prepare a patch. There is no public path to an accepted patch today.
 
 ```text
 Contribute → Platform → Try a task locally
-Check a missing backup alert   Python · small check
-Submission closed · practice only      [Open fixture]
-Expected failure › change › green test › [Save patch locally]
-When open   Received › Changes requested › Accepted › Released
+Submission closed · Practice only
+Check a missing backup alert   Python · small first check
+Expected failure → edit → green test → [Save patch locally]
+Example only · Received → Revision requested → Accepted → Released
 ```
 
-[GitHub good first issues](https://docs.github.com/en/get-started/exploring-projects-on-github/finding-ways-to-contribute-to-open-source-on-github) make starter work findable. Here, separate time to verify the issue from time to solve it. Show the boundary before task selection.
+[GitHub good first issues](https://docs.github.com/en/get-started/exploring-projects-on-github/finding-ways-to-contribute-to-open-source-on-github) make starter work findable. Mark one small task with a reproducible failure and put the submission limit before task selection. Keep the time for the check distinct from the effort for the fix.
 
-**One run · One worked task.** Reuse the tasks generator. Show one synthetic failure, expected output, offline rerun, patch checklist and a sample decision with credit. Check both languages and a clean scratch checkout. With intake OFF there is no upload or sign-up. With a fixture-only channel rehearse receipt, independent human review, changes requested, resubmission, maintainer acceptance and a later release link. An outside contribution cannot currently be accepted through this public path.
+**One run · One worked task.** Reuse the tasks generator. Show a synthetic failure, expected output, offline rerun, patch checklist and sample decision. Verify both languages in a clean scratch checkout. Rehearse a receipt, independent review, requested revision, resubmission, maintainer acceptance with reason, consented credit and later release link in fixtures only. With intake OFF there is no upload, sign-up or promise of a response.
 
 ## 8 · Reader and author · Finding a collaborator competes with finding a historical figure
 
-[People, earlier full scroll](ux-codex-shots/fa-375-people.png). The released /en/people/ already separates “Who works on OSOS” and “People of science” by headings, but puts 216 links in one main region. Even the test profile sits among current workers. A thousand profiles will make scrolling between those headings costly.
+[People on a phone](../../../osos-coordination/ux-codex-shots/release-fa-390-people.png) · [Desktop](../../../osos-coordination/ux-codex-shots/release-en-1280-people.png)
+
+The headings already distinguish people who work on OSOS from people of science, but the main region contains 216 links per language. The first linked worker is a clearly marked test account. On a phone the scientists are below the fold even with two worker profiles. At 1,000 people a name alone also fails when two collaborators use the same pen name.
 
 ```text
 People     [Contributors] [People in science]
@@ -133,48 +197,121 @@ Sam   ·  Civic technology    Translation   [See credited work]
 Sam   ·  Education           Review        [See credited work]
 ```
 
-[GitHub user search](https://docs.github.com/en/search-github/searching-on-github/searching-users) scopes matches to account fields. Use only published names and credited work here. A pen name is sufficient. Never suggest that two names belong to the same person.
+[GitHub user search](https://docs.github.com/en/search-github/searching-on-github/searching-users) scopes matches to account fields. Here use published names and credited work only. Keep the historical list chronological and sort contributors by public name within the chosen language. Distinguish public namesakes by work, without correlating aliases.
 
-**One run · Public directory.** Build two paged views with named anchors for old links. Normalize queries as in §4. Separate synthetic accounts. Test 1,000 profiles including homonyms, mixed scripts, an unlisted person and a blind reviewer. Verify that even totals and suggestion data exclude private records. No activity leaderboard.
+**One run · Public directory.** Build two paged views with named anchors for old links. Normalize queries as in §4. Separate synthetic accounts. Test 1,000 profiles including homonyms, mixed scripts, an unlisted person and a blind reviewer. Verify that even totals and suggestions exclude private records. Do not rank people by recent activity.
 
 ## 9 · Vision and Explorer · A branch can be mistaken for a historical claim
 
-![Six moments in the vision tree](ux-codex-shots/tree.png)
+[Original six stops](../../../osos-coordination/ux-codex-shots/tree.png) · [Selected stop in Farsi](../../../osos-coordination/ux-codex-shots/release-fa-390-tree.png) · [Desktop context](../../../osos-coordination/ux-codex-shots/release-en-1280-tree.png) · [Knowledge today](../../../osos-coordination/ux-codex-shots/release-fa-390-knowledge.png)
 
-The six selectable moments in figure.vz-tree make a good introduction. The vertical fork puts Newton and Wegener on sibling branches. The top reads “Today” yet the upper-right stop says only “Accepted”. The dotted segment is keyed to pending acceptance. Ask what was accepted and by whom before revealing the caption. At graph scale, geometry alone could imply influence, consensus or a precise elapsed interval.
+The six buttons in `figure.vz-tree` and the complete list without JavaScript are worth preserving. The vertical fork puts Newton and Wegener on sibling branches. The top says “Today” and the upper-right stop just says “Accepted”. In both phone frames the date sits between that dot and Wegener, leaving little dashed line to match to the legend. The selected text describes later evidence while the legend still says “not accepted yet”. Even the markup visits 1915 before 1912. A reader trying to answer “What changed?” must reconcile the story, legend and geometry.
 
 ```text
-Knowledge   [Connections] [Through time] [Dated list]
-Earlier       1687       1912 1915                1960s   Later →
-Physics         o Newton        o Einstein
-Earth science              o proposal  ·········· [new evidence]
-                           ^ selected           [Open questions]
-1912 · Continental drift   [Source] [What changed?] [Related work]
+Vision · Six examples · Spacing is illustrative
+1912   Continental drift proposed      [What was disputed?]
+1960s  Later evidence                  [What changed?]
+[Open this episode in Knowledge]       [Read all six in order]
+
+Knowledge    [Connections] [Through time] [Dated list]
+Earlier       1687          1912 1915                1960s    Later →
+Physics         o Newton           o Einstein
+Earth science                  o proposal ········ [new evidence]
+                               ^ selected          [Open questions]
+1912 · Continental drift    [Source] [What changed?] [Related work]
 Other records   Date unknown (4)   [Show separately]
 ```
 
-[Wikipedia's scientific timeline](https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries) groups dated developments by period. Keep a chronological list as a peer to the graph. Retain the small vertical tree on Vision with a “Sketch, spacing is illustrative” caption and a deep link from the selected event. In Explorer use a linear left-to-right time axis even in Persian. Use RTL controls and text around it, isolate dates, label both ends «گذشته» and «امروز». The diagram above shows ordering only. On a real linear scale 1912 and 1915 need separate label rows.
+[Wikipedia's science timeline](https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries) groups dated developments by period. Keep a chronological list as a peer to the graph. The drawing above shows order only. I would keep the small tree on Vision, name events by what happened, and offer an explicit jump to that episode. The graph should support these reading tasks.
 
-**One run · Six-event fixture only.** Reuse the selected event across graph and list. Show event dates separately from OSOS edit dates, ranges as bands, approximate dates as approximate, undated entries outside the scale. Label each sourced relationship with a verb. Draw no inferred causal edge. Split a proposal from later evidence and name the specific claim supported. Hold historical wording for review. Default to the selected field plus one adjacent field. At low zoom cluster by period with counts. At 390 start with the dated list and a small axis, Previous/Next and a full-width detail below. Avoid drag-only controls. Test keyboard, reduced motion, RTL, zoom collisions, selection after Back and plain links without script. Ask readers to order three events and explain which connection has evidence.
+- Keep time left to right in both languages as requested. Mirror the surrounding controls and prose in Farsi, isolate dates, and label the axis ends «گذشته» and «امروز». Use “Earlier” and “Later” on narrow screens so arrow direction is never the only clue.
+- Default to a linear window around the selected event. A whole-history overview can compress eras if breaks and scale changes are visible. A thousand-pixel span across 1,200 years gives 1912 and 1915 just 2.5 pixels of separation. Give them separate label rows or a cluster with both dates. Keep the selected event fixed on zoom.
+- Place events by historical date, never by date entered into OSOS. Show ranges as bands, flag approximations and keep undated events outside the scale. Show connections for the selection, with a verb, evidence and a visible disputed state when needed. Separate the proposal, later evidence and uptake by a community. Adjacency alone establishes none of these.
+- At 390 start with the dated list, a small axis and a full-width detail below. At 1280 show a selected field, a comparison field and side details. Keep selection across list, graph, language and Back. Offer source, question and paper links without requiring drag or hover.
 
-## Decisions for the author
+**My alternative.** Compare [a focused desktop window](../../../osos-coordination/ux-codex-shots/mock-time-1280.png) with [the selected event first on a Persian phone](../../../osos-coordination/ux-codex-shots/mock-time-390.png). Both show the same three-event excerpt. The phone retains the left-to-right ruler while the Persian text runs right to left. The dated list puts the explanation and its source link above the next event. The dashed link denotes later evidence in this sketch. Its verb is visible because the Vision legend uses dashes differently.
 
-- Keep external platform intake OFF until a channel, independent reviewer and credit rules are chosen. Use the fixture in §7 first.
-- Keep wider grants, delegation, public sign-up and external notifications OFF. Decide who can see and decide each queue and handle appeals before adding reviewers. No paid infrastructure proposed.
-- Keep any new historical assertions and time view OFF pending source review and a decision on what counts as acceptance. Pilot the six events privately. WLF remains outside collaborative editing.
+**One run · Six-event fixture.** Compare a relabelled tree and a linked, keyboard-operable time strip using the same six moments. Include a separate undated fixture and a disputed link. Test no-script list, reduced motion, zoom collisions and restoration after Back. Ask readers to order three events and explain which link carries evidence. Keep historical copy private pending review.
 
 ## Where I agree / disagree with Fable
 
-I wrote the ranking independently. This first comparison concerns the working items-list.html and item-page.html prototypes in Fable's scale checkout and the existing contributor-path design. These are design comments for Fable to accept or reject with a reason. No implementation approval is implied.
+I recorded the original ranks and wireframes before reading the revised designs. I then checked `fable/scale` at `6f505fa`, both design documents, their mocks and Fable's written response in `ux-fable-on-codex.md`. These are my responses to the revisions. The proposals above incorporate the changes I accept.
 
-| Point | Keep | Change and test that settles it |
+### Items at scale, §§3–8 and 11
+
+| Original issue | My reading of the revision | Test that settles it |
 |---|---|---|
-| A · Entry | Counted tabs, removable filters and compact rows. The 375px Persian mock gives help needed a visible label. | The prototype changes from All to Needs help at 13 items. A reader can lose an item overnight when an unrelated one arrives. Make the ordinary door stable and deep-link from Contribute to Needs help. Try finding yesterday's answered question in lists of 12 and 13. |
-| B · Scope | Distinct active, new and closed views. | The mock's All predicate excludes closed items. Even “see all” after an empty search can hide the intended result. Include closed or rename to Open and offer Search all states. Test a unique closed title in both languages. |
-| C · Return | List state belongs in the address. | In the mock the breadcrumb resets to 10,000 items. The pager omits the current number at page 4 of 20 and therefore loses aria-current. Keep the current number and restore the row via both Back and the breadcrumb. Try a filtered Persian page 4, item 3, then return. |
-| D · Item | One path, discussion with outcome and grouped links tell a useful story. | A reader needs the outcome before the transcript. Put the latest decision and reason above a collapsed thread. Test whether a newcomer can explain why a 100-reply thread ended before opening it. |
-| E · Contribution | Separate paper and platform tracks, use the paragraph as the entry point, preserve the Persian plain-language track. | Show what can actually be sent before asking for effort. Ask a signed-out developer and an invited reviewer what each can send today. A prepared patch and a delivered proposal should elicit different answers. |
+| A · Entry moved at 13 items | Agree. Open stays the default and Contribute links to Needs help. | Add an unrelated thirteenth record. Yesterday's open item stays reachable. |
+| B · All excluded closed | Agree with renaming it Open and searching every state. At 12 or fewer the search control disappears. Keep the Closed tab reachable even then. | Find a unique closed title in both languages at 12 and 13 rows. |
+| C · Return and pagination | The new pager includes page 4 and its neighbours. The spec restores the row. The committed mock still links to the item with just the language and its breadcrumb resets to 10,000 rows. | In L3 restore Persian page 4, item 3 via Back and via breadcrumb. Repeat next day from a saved view. |
+| D · Outcome first | Agree. Folding the discussion to the decision and reason saves reading 100 replies. | Explain the outcome before expanding a thread. |
+| E · Contributor eligibility | Agree. Keep the role and availability beside each action, including practice tasks. | Ask a visitor and an invited reviewer what each can send today. |
 
-## Reproducing the evidence
+I accept Fable's objections to my stage expander, 25 rows and title sort for problems. A written step and two relevant counts let readers scan without 50 extra targets. Use the existing 50-row paging, recent activity and an explicit need. Keep the question origin as a filter. Use one short review label on mixed results and deep-linked items where a list-wide note may be off screen. Do not discard provenance.
 
-Run `python3 -B tests/test_ux_review.py SHOTS HTML` with the coordination shots directory and the static HTML root of release 20261218-201420. Without arguments only the document structure is checked. The optional snapshot checks reproduce counts, not user behavior. For the phone retest use a 390 × 844 viewport, switch from Persian Questions to a paper and back, and verify that mixed-script titles, result counts and the return target survive. At 1280 × 900 repeat by keyboard. Record any dead end and the first action taken to recover.
+Three changes still matter. First, put L11's continuation above suggestions (§4). Second, L1 needs a permanent **public** slug independent of the internal record key. Reserve it on creation and preserve aliases across renames. Two same-title items and one rename must keep distinct public links with no internal codes. Third, keep the query service OFF while testing static alternatives. L6 should measure the actual bilingual payload, including summaries if search promises them. The proposed compact index omits summaries. A unique word only in a summary must be findable.
+
+### Collaboration layer, §§3, 6 and 8
+
+I confirm the sequence Fable requested. Prove the fixture browser journey, verify switches, build the private waiting list, preserve outcomes, then fix paragraph jumps before granting anyone new powers. I support one Comment action with the selected quote or paragraph as context, fixed thread types, no free labels and a visible audience before sending. Test replying from the shared document and a copy. Do not let a unified display silently widen who can read a comment.
+
+| Fable's challenge or design | Recommendation and reason | Check |
+|---|---|---|
+| Separate restricted queues | Accepted. My first design separated them to protect sensitive text. Keep permission checks at the source and put eligible rows in the same list. | Mix one obligation of each kind. No hidden row or count after revocation. |
+| Batch by wording | Accepted. The proposer supplies that label. A changed number or even one added “never” can reverse the claim. Start with one visible edit. | Both changes declared as wording must require inspection. |
+| Review session timing | Agree with C12b after the queue. The rank reflects the requested 100-proposal scenario. | Try again with ten pending on a single paper before scaling to 100. |
+| C6 public waiting count | Disagree. A count of one changing to zero can expose a private act on a quiet paper. Infrastructure 02 reserves private counts for authorized responses. | Public HTML, JSON and search remain identical after a private submission. Only the authorized bar changes. |
+| “Accept 3 and publish” in §3.5 | Disagree. It conflicts with C13's accepted-but-unreleased state. The editor's own publish message distinguishes a Git change from a site release. | Accept an edit, withhold release and check that the reader remains unchanged. |
+| Next-day return | Accepted as the common acceptance test for C5a, C5b, L3 and L8. | Reopen after an intervening edit. A follow event can be read while the decision still waits. |
+
+I also checked the later `contribution-journeys.md` §8. The proposed keyboard pass and grouping of duplicates are useful. Let shortcuts move and select rows. A single key should never finalize a decision while a reviewer is typing a reason or reading a source. The proposed batch acceptance of translations and wording would reopen the meaning-change risk in §2. Keep it OFF.
+
+### Science through time
+
+I reviewed an isolated copy of Fable's in-progress prototype from the timegraph checkout. Its own check counted 53 moments and 22 links. These are draft design observations, without a historical fact check. The images use the release shell assets and omit the build's navigation injection.
+
+[Desktop selection](../../../osos-coordination/ux-codex-shots/prototype-en-1280-episode.png) · [Persian phone overview](../../../osos-coordination/ux-codex-shots/prototype-fa-390-overview.png) · [Same episode on phone](../../../osos-coordination/ux-codex-shots/prototype-fa-390-episode.png) · [Dated list](../../../osos-coordination/ux-codex-shots/prototype-en-390-list.png)
+
+| Point | Keep | Change and test |
+|---|---|---|
+| T1 · Direction | The requested left-to-right time axis with RTL prose, localized dates and explicit direction text. Fable's scale review reasonably asks for evidence from Persian readers. | Test both orientations in private, counterbalancing the order. Measure first-date errors and ability to locate “today”. Keep the requested direction as baseline. |
+| T2 · Scale | Lanes and a density-adjusted overview make crowded periods navigable. | “Stretched where more happened” conflates coverage with scientific activity. Say “More space for periods with more entries”. Show visible breaks and an equal-years option. Ask which interval was longer before and after the switch. |
+| T3 · Return | A dated list without scripts, direct selection and one detail card are strong choices. | Opening the 1912 selection on a Persian phone shows the first lanes with the selected event below the fold. Opening the list with that selection starts with ancient history. Scroll and focus the selected row on either view change. Preserve explicit selections in Back history while replacing incidental pans. Test 1912 → later evidence → list → Back. |
+| T4 · Evidence | Keep the distinction between the 1912 proposal and a later range of evidence. | “Was shown right by” is stronger than several link notes. The Aristarchus/Copernicus note explicitly leaves influence unknown. Use “earlier parallel” where appropriate and allow “reception unknown”. Render sources on each relationship. Ask which source justifies the arrow, then repeat with a disputed link. |
+| T5 · Legibility | A labelled shape and a visible route to a list help when dots get close. | On the 390 Persian overview a date runs into the next lane title. At 1280 the left edge cuts a label. Reserve a title band inside each lane and clamp labels to the plot. Test long RTL names at 200% zoom and show the full text on focus. |
+
+**Recheck of the revised prototype.** In a second offline render the [desktop](../../../osos-coordination/ux-codex-shots/revised-prototype-en-1280-episode.png) fits the selected explanation and [Persian phone overview](../../../osos-coordination/ux-codex-shots/revised-prototype-fa-390-overview.png) separates those labels better. That addresses the specific T5 collision above. The [phone selection](../../../osos-coordination/ux-codex-shots/revised-prototype-fa-390-episode.png) now reaches the bottom of the first frame, still without its explanation. The [dated list](../../../osos-coordination/ux-codex-shots/revised-prototype-en-390-list.png) still opens at the oldest period with irrelevant graph zoom controls. Keep the first evidence to show what changed. For the phone, test against my selected-event-first mock.
+
+## Decisions for the author
+
+No switch was changed. The following are design defaults for future builds. No spend is required for this review.
+
+- **Private work.** Fable suggests enabling “For you” for the author first after testing and allowing paper owners to grant co-writing rights. Keep inbox rollout, batch decisions, co-writing, delegation, sign-up, intake and external notifications OFF until explicitly approved. Pilot the queue with fixtures first. WLF stays excluded from every collaborative route.
+- **Visibility.** Fable suggests public aggregate waiting counts. I recommend OFF and published outcomes only. Preserve human approval of each release. Decide which reviewers may be named and what credit is public before expanding access.
+- **Platform.** Keep outside submissions OFF pending a channel, independent reviewer and credit rules. Practice remains local.
+- **Discovery.** Fable would point Ideas to the list. I support testing that target with the existing map one tap away. Keep the navigation change and any query service OFF pending approval and performance evidence.
+- **Time.** Keep `OSOS_TIME_VIEW` OFF until historical wording, evidence and Farsi have been reviewed. The task specifies left-to-right time. Test comprehension before considering any alternate direction.
+
+## Screenshot matrix and reproduction
+
+Release files only. Each cell opens one viewport. “Tree” is the selected sixth event. The separate author mocks and time prototype above are design artifacts.
+
+| Page | EN 390 | FA 390 | EN 1280 | FA 1280 |
+|---|---|---|---|---|
+| Home | [EN 390](../../../osos-coordination/ux-codex-shots/release-en-390-home.png) | [FA 390](../../../osos-coordination/ux-codex-shots/release-fa-390-home.png) | [EN 1280](../../../osos-coordination/ux-codex-shots/release-en-1280-home.png) | [FA 1280](../../../osos-coordination/ux-codex-shots/release-fa-1280-home.png) |
+| Contribute | [EN 390](../../../osos-coordination/ux-codex-shots/release-en-390-contribute.png) | [FA 390](../../../osos-coordination/ux-codex-shots/release-fa-390-contribute.png) | [EN 1280](../../../osos-coordination/ux-codex-shots/release-en-1280-contribute.png) | [FA 1280](../../../osos-coordination/ux-codex-shots/release-fa-1280-contribute.png) |
+| Problems | [EN 390](../../../osos-coordination/ux-codex-shots/release-en-390-problems.png) | [FA 390](../../../osos-coordination/ux-codex-shots/release-fa-390-problems.png) | [EN 1280](../../../osos-coordination/ux-codex-shots/release-en-1280-problems.png) | [FA 1280](../../../osos-coordination/ux-codex-shots/release-fa-1280-problems.png) |
+| Questions | [EN 390](../../../osos-coordination/ux-codex-shots/release-en-390-questions.png) | [FA 390](../../../osos-coordination/ux-codex-shots/release-fa-390-questions.png) | [EN 1280](../../../osos-coordination/ux-codex-shots/release-en-1280-questions.png) | [FA 1280](../../../osos-coordination/ux-codex-shots/release-fa-1280-questions.png) |
+| Search | [EN 390](../../../osos-coordination/ux-codex-shots/release-en-390-search.png) | [FA 390](../../../osos-coordination/ux-codex-shots/release-fa-390-search.png) | [EN 1280](../../../osos-coordination/ux-codex-shots/release-en-1280-search.png) | [FA 1280](../../../osos-coordination/ux-codex-shots/release-fa-1280-search.png) |
+| Papers | [EN 390](../../../osos-coordination/ux-codex-shots/release-en-390-papers.png) | [FA 390](../../../osos-coordination/ux-codex-shots/release-fa-390-papers.png) | [EN 1280](../../../osos-coordination/ux-codex-shots/release-en-1280-papers.png) | [FA 1280](../../../osos-coordination/ux-codex-shots/release-fa-1280-papers.png) |
+| Civic paper | [EN 390](../../../osos-coordination/ux-codex-shots/release-en-390-paper.png) | [FA 390](../../../osos-coordination/ux-codex-shots/release-fa-390-paper.png) | [EN 1280](../../../osos-coordination/ux-codex-shots/release-en-1280-paper.png) | [FA 1280](../../../osos-coordination/ux-codex-shots/release-fa-1280-paper.png) |
+| People | [EN 390](../../../osos-coordination/ux-codex-shots/release-en-390-people.png) | [FA 390](../../../osos-coordination/ux-codex-shots/release-fa-390-people.png) | [EN 1280](../../../osos-coordination/ux-codex-shots/release-en-1280-people.png) | [FA 1280](../../../osos-coordination/ux-codex-shots/release-fa-1280-people.png) |
+| Text map | [EN 390](../../../osos-coordination/ux-codex-shots/release-en-390-idea-map.png) | [FA 390](../../../osos-coordination/ux-codex-shots/release-fa-390-idea-map.png) | [EN 1280](../../../osos-coordination/ux-codex-shots/release-en-1280-idea-map.png) | [FA 1280](../../../osos-coordination/ux-codex-shots/release-fa-1280-idea-map.png) |
+| Explorer · Ideas | [EN 390](../../../osos-coordination/ux-codex-shots/release-en-390-explore.png) | [FA 390](../../../osos-coordination/ux-codex-shots/release-fa-390-explore.png) | [EN 1280](../../../osos-coordination/ux-codex-shots/release-en-1280-explore.png) | [FA 1280](../../../osos-coordination/ux-codex-shots/release-fa-1280-explore.png) |
+| Explorer · Knowledge | [EN 390](../../../osos-coordination/ux-codex-shots/release-en-390-knowledge.png) | [FA 390](../../../osos-coordination/ux-codex-shots/release-fa-390-knowledge.png) | [EN 1280](../../../osos-coordination/ux-codex-shots/release-en-1280-knowledge.png) | [FA 1280](../../../osos-coordination/ux-codex-shots/release-fa-1280-knowledge.png) |
+| Vision | [EN 390](../../../osos-coordination/ux-codex-shots/release-en-390-vision.png) | [FA 390](../../../osos-coordination/ux-codex-shots/release-fa-390-vision.png) | [EN 1280](../../../osos-coordination/ux-codex-shots/release-en-1280-vision.png) | [FA 1280](../../../osos-coordination/ux-codex-shots/release-fa-1280-vision.png) |
+| Tree | [EN 390](../../../osos-coordination/ux-codex-shots/release-en-390-tree.png) | [FA 390](../../../osos-coordination/ux-codex-shots/release-fa-390-tree.png) | [EN 1280](../../../osos-coordination/ux-codex-shots/release-en-1280-tree.png) | [FA 1280](../../../osos-coordination/ux-codex-shots/release-fa-1280-tree.png) |
+
+Run `python3 -B tests/test_ux_review.py` from the checkout. Add the coordination shots directory and the HTML root of release `20261218-201420` as positional arguments for the full check. The release checks use Beautiful Soup and recompute link counts, search ranks and graph facts from public files only. The screenshot links assume the sibling coordination folder beside the checkout. The branch carries the review and tests only. Run `python3 -B offline.py HTML` from the shots directory with the same release and an available Firefox binary to repeat the offline captures. The separate `x.py` is the GET-only Playwright retest for a host that can reach the public site.
+
+For live verification, use a fresh signed-out context per size and language. Open search from Questions, follow a paper and return to the same entry. Check the first five results with the phone keyboard open, scroll to the end and repeat with Tab at 1280. Compare text map → Explorer language and Vision → selected episode. Do not follow an editor link. Record any dead end and the first action taken to recover.
