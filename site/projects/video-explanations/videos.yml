@@ -372,6 +372,9 @@ videos:
 words:
   en:
     videos: "Videos"
+    learn: "Choose a learning path"
+    script_only: "Script only"
+    index_draft: "AI draft, not reviewed by a person. Codex (GPT-6)."
     all_videos: "All videos"
     index_lead: "Every video is made from a text on the platform. Open a video to watch it, read its text, see how it was made, and suggest a change to its words."
     project: "Project"
@@ -481,6 +484,10 @@ words:
     minutes: "{m}:{s} min"
   fa:
     videos: "ویدیوها"
+    learn: "مسیر یادگیری را انتخاب کنید"
+    script_only: "فقط متن"
+    index_lead: "ویدیو را ببینید، متن آن را بخوانید و با شیوهٔ ساخت آن آشنا شوید."
+    index_draft: "پیش‌نویس هوش مصنوعی (Codex GPT-6) است و هنوز کسی آن را بازبینی نکرده است."
     all_videos: "همهٔ ویدیوها"
     project: "پروژه"
     level: "سطح"

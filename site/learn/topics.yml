@@ -1,6 +1,7 @@
 # Codex (GPT-6) AI draft, not reviewed by a person. Farsi needs native review.
 words:
   en:
+    search: Search all lessons and subjects
     topic: What do you want to learn?
     level: How much do you know about this?
     new: New to the subject
@@ -14,12 +15,17 @@ words:
     paper: Paper
     later: coming later
     steps: Suggested order
+    prompts:
+      new: Can you explain the main idea in your own words?
+      background: What example supports the idea? Where might it fail?
+      expert: Which claim would you test first, and what evidence would change your mind?
     all: All lessons
     local: This browser remembers your topic and level. No account or tracking.
     draft: AI draft, not reviewed by a person. Codex (GPT-6).
     text: Full text in English
     videos: All videos
   fa:
+    search: جست‌وجو در همهٔ درس‌ها و موضوع‌ها
     topic: چه می‌خواهید یاد بگیرید؟
     level: چقدر با این موضوع آشنا هستید؟
     new: تازه شروع می‌کنم
@@ -33,6 +39,10 @@ words:
     paper: مقالهٔ پژوهشی
     later: در دست تهیه
     steps: ترتیب پیشنهادی
+    prompts:
+      new: می‌توانید ایدهٔ اصلی را با زبان خودتان توضیح دهید؟
+      background: چه مثالی این ایده را تأیید می‌کند؟ کجا ممکن است درست نباشد؟
+      expert: اول کدام ادعا را می‌آزمایید و چه شواهدی نظرتان را تغییر می‌دهد؟
     all: همهٔ درس‌ها
     local: موضوع و سطح شما فقط در همین مرورگر می‌ماند. نیازی به حساب کاربری نیست و فعالیت شما ردیابی نمی‌شود.
     draft: پیش‌نویس هوش مصنوعی (Codex GPT-6) است و هنوز کسی آن را بازبینی نکرده است.
@@ -59,7 +69,7 @@ topics:
     wiki: wiki-science
   how-propaganda-works:
     plain: wlf-explainer
-    video: propaganda-origins
+    video: wlf-propaganda
     lesson: wiki-persuasion
     wiki: wiki-propaganda
     paper: wlf-paper
