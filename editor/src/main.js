@@ -1234,6 +1234,7 @@ function writingGuide() {
     el('p', {}, 'Select words and use Ask or report to flag an error or share an idea without editing. Use Discussion to talk about the paper or a section. Typing on the paper suggests wording for approval. Propose a change opens your copy, where Editing changes your draft and Suggesting tracks suggestions.'),
     el('p', { lang: 'fa', dir: 'rtl' }, 'متن را انتخاب کنید و از «Ask or report» خطا را گزارش کنید یا ایده‌ای مطرح کنید. «Discussion» برای گفت‌وگو دربارهٔ مقاله یا یک بخش آن است. تایپ در مقاله پیشنهاد تغییر است. «Propose a change» نسخهٔ شما را باز می‌کند. در آن، «Editing» پیش‌نویس شما را تغییر می‌دهد و «Suggesting» پیشنهادها را ثبت می‌کند.'));
 }
+const askText = () => { const q = S.me && typeof S.me.question === 'string' ? S.me.question.trim() : ''; return /^(null|none|undefined|nan)?$/i.test(q) ? '' : q; };
 function welcome(force) {
   if (!S.reviewer || S.sandbox || !S.me) { $('#welcome').hidden = true; return; }
   const paper = isPaper() && proposable();
@@ -1251,13 +1252,13 @@ function welcome(force) {
     box.replaceChildren(el('h3', {}, 'Your pen name is ', el('bdi', {}, S.me.name)),
       el('p', {}, 'Only this pen name appears publicly in credits and History, and your real name never appears unless you choose it as your pen name.'),
       el('p', {}, 'For a different name, contact the author before writing.'),
-      S.me.question ? el('p', { dir: 'auto' }, S.me.question) : null,
+      askText() ? el('p', { dir: 'auto' }, askText()) : null,
       el('div', { class: 'row end' }, go), writingGuide());
     box.hidden = false;
     return;
   }
   box.replaceChildren(...[el('h3', {}, `You are ${S.me.name} here`),
-    S.me.question ? el('div', { class: 'wq', dir: 'auto' }, el('div', { class: 'hint' }, 'The author asks you'), el('b', {}, S.me.question)) : null,
+    askText() ? el('div', { class: 'wq', dir: 'auto' }, el('div', { class: 'hint' }, 'The author asks you'), el('b', {}, askText())) : null,
     ent ? el('p', {}, 'Start with ', el('b', {}, ent.title || 'the paper'), '.') : null,
     el('p', {}, PHONE() ? 'Select a sentence, then tap Comment at the bottom. To propose new wording, type over the words: it is recorded as a suggestion.' : 'Select a sentence, then press Comment. To propose new wording, just type over the words: it is recorded as a suggestion, and the author accepts or declines it.'),
     el('p', { class: 'hint' }, `You appear under a made-up name. Please do not write your own name, a city or a university. What you write is seen by the author and the invited reviewers, and is not public. Others in the document can see which section you are reading. Press your name at the top to read this again.`),
