@@ -1,6 +1,9 @@
 # Editor accounts rehearsal
 
-SQLite is off by default. With no `OSOS_EDITOR_DB`, existing JSON logins still work.
+This earlier invitation rehearsal uses an explicit JSON test fixture before
+SQLite migration. For shared site and editor accounts follow
+[the platform migration](accounts.md) instead. The editor requires
+`OSOS_EDITOR_DB` outside fixture tests.
 Run `python3 -B tests/test_editor_accounts.py` offline. Include Node 22 or newer
 on PATH for the socket monitor test. It uses a duplex stream and the Python
 authorization handler, without starting services.
