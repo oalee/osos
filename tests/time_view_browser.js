@@ -11,7 +11,11 @@ async function reviewTimeMap(stress = false) {
   const zoom = () => 100 / parseFloat(slider.style.width);
   const left = () => parseFloat(slider.style.left) / 100;
   const whole = () => $('.tv-tool.wide').click();
-  const chip = id => $('.tv-chip[data-subject="' + id + '"]').click();
+  const pick = id => {
+    const field = $('.tv-subject');
+    field.value = id;
+    field.dispatchEvent(new Event('change'));
+  };
   const wheel = (modifiers = {}) => stage.dispatchEvent(new WheelEvent('wheel', {
     cancelable:true, bubbles:true, clientX:rect(plot).left + plot.clientWidth / 2,
     deltaY:-120, ...modifiers
@@ -89,16 +93,13 @@ async function reviewTimeMap(stress = false) {
   assert(zoom() > 1 && document.activeElement.matches('.tv-n') &&
     !old.includes(document.activeElement.dataset.id), 'T2 tap reveals a name');
   whole();
-  chip('math');
-  if (innerWidth >= 1300) assert(all('.tv-n').length > 5, 'T2 use single lane space');
-  chip('');
-  assert(all('.tv-chip').every(e => e.scrollWidth <= e.clientWidth+1 &&
-    getComputedStyle(e).whiteSpace === 'nowrap'), 'T7 chip text fits');
-  if (innerWidth <= 400) {
-    const row = $('.tv-subjects'), css = getComputedStyle(row);
-    assert(row.scrollWidth > row.clientWidth && css.overflowX === 'auto' &&
-      (css.maskImage || css.webkitMaskImage).includes('gradient'), 'T7 scroll and fade');
-  }
+  pick('math');
+  assert(all('.tv-n').length > 0 && all('.tv-n').length <= 5, 'T2 one subject at overview scale');
+  assert(all('.tv-n').every(e => data.nodes.find(n => n.id === e.dataset.id).lane === 'math'), 'T7 filter');
+  pick('');
+  assert($('.tv-subject').options.length === data.lanes.length+1 && rect($('.tv-subject')).height >= 44,
+    'T7 all subjects in one picker');
+  assert(rect($('.tv-tools')).right <= innerWidth && rect($('.tv-tools')).left >= 0, 'T7 controls fit');
 
   for (let i=0; i<14; i++) wheel({ctrlKey:true});
   await frame();
@@ -107,7 +108,7 @@ async function reviewTimeMap(stress = false) {
   const limit = gaps[Math.floor(gaps.length/2)];
   const numbers = $('.tv-range').textContent.replace(/[۰-۹]/g, c => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).match(/\d+/g);
   assert($('.tv-n') && numbers.length === 2 && +numbers[1]-numbers[0] >= limit-1 &&
-    $('.tv-tools button:nth-child(4)').disabled, 'T4 minimum span and visible record');
+    $('.tv-tools button:nth-of-type(4)').disabled, 'T4 minimum span and visible record');
   whole();
   location.hash = 'scale=even&z=100&x=0.36';
   await wait(80);

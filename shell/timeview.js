@@ -15,7 +15,9 @@
   const stage = $('.tv-stage'), plot = $('.tv-plot'), axis = $('.tv-axis');
   const canvas = $('.tv-canvas'), edges = $('.tv-edges'), card = $('.tv-card');
   const ruler = $('.tv-scrub'), slider = $('.tv-win'), linear = $('.tv-linear');
-  const tabs = $('.tv-tabs'), subjects = $('.tv-subjects');
+  const tabs = $('.tv-tabs'), picker = $('.tv-subject');
+  const route = root.dataset.design !== 'lanes' && window.timeRoute;
+  const routes = $('.tv-routes'), place = $('.tv-place'), pin = $('.tv-pin');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   function element(tag, cls, text) {
     const e = document.createElement(tag);
@@ -66,13 +68,15 @@
   }
   for (const l of links) {
     if (!byId.has(l.f) || !byId.has(l.t)) continue;
-    byId.get(l.f).links.push(l);
-    byId.get(l.t).links.push(l);
+    const a = byId.get(l.f), b = byId.get(l.t);
+    a.links.push(l);
+    b.links.push(l);
+    if (a.lane !== b.lane) a.transfer = b.transfer = true;
   }
 
   // Keep the expensive ordering out of the gesture loop. At a tie, prefer
   // moments with documented links. Keep the first record at the left edge.
-  const rank = n => n === nodes[0] ? 0 : n.k;
+  const rank = n => n === nodes[0] || n === nodes.at(-1) ? 0 : n.k;
   for (const lane of lanes) {
     lane.ranked = lane.nodes.slice().sort((a,b) => rank(a) - rank(b) || b.links.length - a.links.length);
   }
@@ -107,7 +111,12 @@
   const marks = $('.tv-marks'), empty = $('.tv-empty');
   let hits = [], animation, singleTap;
   let subject, selected, focused, z, left, listMode, shown, width, drawFrame, saveTimer;
-  const relationships = () => new Set(selected?.links.map(l => byId.get(l.f === selected.id ? l.t : l.f)));
+  const sequence = () => subject ? fields.get(subject).nodes : nodes;
+  const current = () => selected || focused;
+  const relationships = () => {
+    const n = current();
+    return new Set(n?.links.map(l => byId.get(l.f === n.id ? l.t : l.f)));
+  };
   const right = () => left + 1 / z;
   const x = f => PAD + (f - left) * z * width;
   const visible = n => n && n.f >= left - 1e-8 && n.f <= right() + 1e-8;
@@ -141,28 +150,30 @@
     stage.classList.toggle('single', single);
     shown = single ? [fields.get(subject)] : lanes;
     width = Math.max(1, plot.clientWidth - 2 * PAD);
-    const row = single ? 224 : phone ? 68 : 60;
+    const row = single ? 204 : route ? (phone ? 56 : 62) : (phone ? 60 : 56);
     const names = $('.tv-lanes');
     names.replaceChildren();
     let top = HEADER;
     for (const l of shown) {
       const peers = [...relationships()].filter(n => n.lane === l.id);
-      const group = peers.length + Number(selected?.lane === l.id);
+      const group = peers.length + Number(current()?.lane === l.id);
       l.tracks = clamp(group - 1, 0, 4);
       const h = Math.max(row, (single ? 60 : row) + Math.ceil(l.tracks / 2) * 100);
-      l.y = top + (h + (phone && !single ? 18 : 0)) / 2;
-      if (!single) {
+      l.y = top + (h + (phone && !single && !route ? 16 : 0)) / 2;
+      if (!single && (!phone || !route)) {
         const name = element('span', 'tv-lname', l.short);
         name.dir = dir;
         name.style.top = (phone ? top : l.y - 10) + 'px';
         names.append(name);
       }
-      const line = element('span', 'tv-guide');
-      line.style.top = l.y + 'px';
-      names.append(line);
+      if (!route) {
+        const line = element('span', 'tv-guide');
+        line.style.top = l.y + 'px';
+        names.append(line);
+      }
       top += h;
     }
-    stage.style.height = (top + 6) + 'px';
+    stage.style.height = (top + (route ? 20 : 6)) + 'px';
     const font = getComputedStyle(stage).fontFamily;
     fonts = {name: '650 ' + (single ? 17 : 14) + 'px ' + font, date: '400 13px ' + font,
              tick: '500 13px ' + font};
@@ -220,34 +231,47 @@
 
   // Place whole hit rectangles, not just text. Try the other side of a dot
   // before skipping it. Only the focused lane needs a second track for links.
-  function layout(lane, related) {
+  function layout(lane, related, placed) {
     const boxes = [];
-    const pins = new Set([focused, selected, ...related]);
-    const limit = subject ? Infinity : Math.ceil(Math.max(1, width / 570) * z);
+    const detail = Math.floor(Math.log2(z));
+    const compact = width < 600;
+    const pins = new Set([current(), ...related]);
+    // While reading a connection, leave unrelated records as marks.
+    const budget = subject ? (compact ? 3 : 5) + detail * 2 : 1 + detail;
+    const limit = selected && related.size ? 0 : budget;
+    const showDate = !!subject || z >= 2;
     for (const n of [...pins, ...lane.ranked]) {
       if (!visible(n) || n.lane !== lane.id) continue;
       if (pins.has(n)) {
         if (boxes.some(r => r.n === n)) continue;
       } else {
         if (boxes.length >= limit) break;
-        if (!subject && rank(n) > 1 && z < (n.k === 2 ? 1.2 : 2.4) && boxes.length) break;
+        if (!subject && boxes.length && rank(n) > 1 + detail) break;
       }
       const cx = x(n.f);
-      const nameWidth = Math.max(textWidth(n.n, fonts.name), subject ? 46 : 28);
-      const full = Math.max(nameWidth, textWidth(n.w, fonts.date));
+      const padding = pins.has(n) ? 12 : route ? 6 : 0;
+      const nameWidth = Math.max(textWidth(n.n, fonts.name) + padding, subject || route ? 46 : 28);
+      const full = Math.max(nameWidth, textWidth(n.w, fonts.date) + padding);
+      const cy = route ? lane.route.at(n.f) : lane.y;
       function fit(a, b, y, side, date = true) {
         if (a < 0 || b > width + PAD * 2 || b - a < 44) return false;
-        if (boxes.some(r => Math.abs(r.y - y) < 48 && a < r.b + 10 && b > r.a - 10)) return false;
+        if (y < HEADER + 18) return false;
+        const overlaps = r => Math.abs(r.y - y) < 46 && a < r.b + 10 && b > r.a - 10;
+        if (boxes.some(overlaps) || placed.some(overlaps)) return false;
         const stem = side === 'stem';
         if (stem && boxes.some(r => Math.abs(r.cx - cx) < 44)) return false;
-        boxes.push({n, cx, a, b, y, side, date, dotY: stem ? lane.y : y});
+        boxes.push({n, cx, a, b, y, side, date, dotY: stem ? cy : y});
         return true;
       }
       function place(w, date) {
+        // Keep the first label above the trunk where the branches meet.
+        if (root.dataset.design === 'tree' && n === nodes[0] && !subject) {
+          return fit(4, 4 + w, lane.y, 'stem', date);
+        }
         if (subject && !lane.tracks) {
           const a = clamp(cx - w / 2, 4, width + PAD * 2 - w - 4);
           const offset = boxes.length % 2 ? 61 : -61;
-          return fit(a, a + w, lane.y + offset, 'stem', date) || fit(a, a + w, lane.y - offset, 'stem', date);
+          return fit(a, a + w, cy + offset, 'stem', date) || fit(a, a + w, cy - offset, 'stem', date);
         }
         const offsets = [0];
         if (related.has(n)) {
@@ -255,11 +279,12 @@
         }
         const put = (y, before) => before ? fit(cx - w - 20, cx + 12, y, 'before', date)
                                           : fit(cx - 12, cx + w + 20, y, 'after', date);
-        return offsets.some(d => put(lane.y + d, cx > width * .75) || put(lane.y + d, cx <= width * .75));
+        return offsets.some(d => put(cy + d, cx > width * .75) || put(cy + d, cx <= width * .75));
       }
       // A long date qualification belongs intact on the card. Do not truncate
       // it to a precise-looking year or lose the keyboard destination.
-      if (place(full, true) || !(pins.has(n) || !boxes.length)) continue;
+      if (showDate ? place(full, true) : place(nameWidth, false)) continue;
+      if (!(pins.has(n) || !boxes.length)) continue;
       if (full > nameWidth && place(nameWidth, false)) continue;
       // A centered dot on a phone can leave too little room on either
       // side even for the short name. Fit two intact lines in the target.
@@ -268,7 +293,7 @@
         const wrapped = Math.min(...words.slice(1).map((_,i) => Math.max(
           textWidth(words.slice(0, i+1).join(' '), fonts.name),
           textWidth(words.slice(i+1).join(' '), fonts.name))));
-        if (place(Math.max(44, wrapped), false)) boxes.at(-1).wrap = true;
+        if (place(Math.max(44, wrapped + padding), false)) boxes.at(-1).wrap = true;
       }
     }
     return boxes;
@@ -281,6 +306,10 @@
     btn.setAttribute('aria-label', [n.n, n.w, fields.get(n.lane).name, n.st].filter(Boolean).join(', '));
     btn.setAttribute('aria-pressed', String(n === selected));
     btn.classList.toggle('rel', related.has(n));
+    btn.classList.toggle('current', n === current());
+    if (n === current()) btn.setAttribute('aria-current', 'true');
+    btn.classList.toggle('transfer', !!n.transfer);
+    if (route) btn.style.setProperty('--ink', fields.get(n.lane).route.ink);
     btn.style.left = a + 'px';
     btn.style.width = (b - a) + 'px';
     btn.style.top = (y - 22) + 'px';
@@ -295,6 +324,19 @@
     btn.append(dot, label);
     return btn;
   }
+  function guides() {
+    if (!route) return;
+    routes.replaceChildren();
+    const center = (shown[0].y + shown.at(-1).y) / 2;
+    for (const lane of shown) {
+      lane.route = route(root.dataset.design, lane, lanes.indexOf(lane), center, !!subject, x);
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      line.setAttribute('d', lane.route.path);
+      line.setAttribute('stroke', lane.route.ink);
+      routes.append(line);
+    }
+  }
+
   function connections(boxes) {
     edges.replaceChildren();
     function path(d, cls) {
@@ -303,12 +345,12 @@
       p.setAttribute('class', cls);
       edges.append(p);
     }
-    if (subject && !shown[0].tracks) {
-      for (const b of boxes) path('M' + b.cx + ' ' + b.dotY + 'V' + b.y, 'tv-stem');
+    for (const b of boxes) {
+      if (b.side === 'stem') path('M' + b.cx + ' ' + b.dotY + 'V' + b.y, 'tv-stem');
     }
-    if (!selected) return;
+    if (!current()) return;
     const positions = new Map(boxes.map(b => [b.n.id, b]));
-    for (const l of selected.links) {
+    for (const l of current().links) {
       const a = positions.get(l.f), b = positions.get(l.t);
       if (!a || !b) continue;
       const y1 = a.dotY, y2 = b.dotY;
@@ -325,11 +367,12 @@
     marks.height = parseFloat(stage.style.height);
     const ctx = marks.getContext('2d');
     ctx.fillStyle = getComputedStyle(marks).color;
+    const station = root.dataset.design === 'metro' && getComputedStyle(root).getPropertyValue('--panel');
     const named = new Set(boxes.map(b => b.n));
     hits = [];
     for (const lane of shown) {
       const moments = lane.nodes.filter(visible);
-      const alpha = selected ? .18 : .46;
+      const alpha = selected ? .24 : .44;
       if (moments.length > 30) {
         const bins = new Uint16Array(Math.ceil(marks.width / 4));
         for (const n of moments) bins[Math.floor(x(n.f) / 4)]++;
@@ -343,19 +386,27 @@
         });
         continue;
       }
-      ctx.globalAlpha = alpha;
+      ctx.globalAlpha = route ? 1 : alpha;
+      if (route) ctx.fillStyle = lane.route.ink;
       const row = boxes.filter(b => b.n.lane === lane.id);
       for (const n of moments) {
         if (named.has(n)) continue;
         const cx = x(n.f);
         // Keep a mark clear of opaque nameplates and of coincident dates.
-        const cy = [0, 24, -23, 12, -12].map(d => lane.y + d).find(y =>
+        const cy = route ? lane.route.at(n.f) : [0, 21, -20, 12, -12].map(d => lane.y + d).find(y =>
           !row.some(b => (Math.abs(y - b.y) < 22 && cx > b.a - 4 && cx < b.b + 4) ||
             (Math.abs(y - b.dotY) < 23 && Math.abs(cx - b.cx) < 23)) &&
-          !hits.some(h => Math.abs(h.x - cx) < 7 && Math.abs(h.y - y) < 7)) ?? lane.y + 24;
+          !hits.some(h => Math.abs(h.x - cx) < 7 && Math.abs(h.y - y) < 7)) ?? lane.y + 21;
         ctx.beginPath();
-        ctx.arc(cx, cy, 3, 0, Math.PI * 2);
+        ctx.arc(cx, cy, route ? 4 : 2.5, 0, Math.PI * 2);
         ctx.fill();
+        if (station) {
+          ctx.fillStyle = station;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = lane.route.ink;
+        }
         hits.push({n, x:cx, y:cy});
       }
     }
@@ -370,9 +421,7 @@
       if (!n) continue;
       const label = n.n + (fa ? '، ' : ', ') + n.w;
       const jump = button(empty, 'tv-jump', label, earlier ? '← ' + label : label + ' →', () => {
-        focused = n;
-        windowAt(n.f - .5 / z, z);
-        focusNode(n);
+        preview(n, z);
       });
       jump.classList.toggle('later', !earlier);
     }
@@ -383,7 +432,15 @@
     const active = document.activeElement;
     const keep = canvas.contains(active) ? active.dataset.id : null;
     const related = relationships();
-    const boxes = shown.flatMap(l => layout(l, related)).sort((a,b) => a.cx - b.cx);
+    guides();
+    const boxes = [];
+    // Reserve room for the active label before the other branches converge.
+    const relatedLanes = new Set([...related].map(n => n.lane));
+    const priority = l => l.id === current()?.lane ? 0 : relatedLanes.has(l.id) ? 1 : 2;
+    for (const lane of shown.slice().sort((a,b) => priority(a) - priority(b))) {
+      boxes.push(...layout(lane, related, boxes));
+    }
+    boxes.sort((a,b) => a.cx - b.cx);
     ticks();
     background(boxes);
     connections(boxes);
@@ -401,8 +458,14 @@
     slider.style.left = (100 * left) + '%';
     slider.style.width = (100 / z) + '%';
     out.disabled = z === 1;
-    earlier.disabled = left <= 0;
-    later.disabled = right() >= .999999;
+    earlier.disabled = z > 1 && left <= 0;
+    later.disabled = z > 1 && right() >= .999999;
+    const n = current();
+    const here = visible(n) ? n.f : left + .5 / z;
+    pin.style.left = (100 * here) + '%';
+    place.hidden = !n;
+    if (n) place.textContent = n.w + ' · ' + n.n;
+    level.textContent = digits(+z.toFixed(z < 10 ? 1 : 0)) + '×';
     zoomIn.disabled = atLimit();
   }
   function overview() {
@@ -417,13 +480,6 @@
     bins.forEach((v, i) => {
       if (v) ctx.fillRect(i * 4, 29, 2, -Math.min(26, 10 + 5 * Math.log2(v)));
     });
-    if (selected) {
-      const marks = relationships();
-      marks.add(selected);
-      for (const n of marks) {
-        ctx.fillRect(Math.round(n.f * (c.width - 6)), 0, 6, 6);
-      }
-    }
   }
 
   // Save the window in map coordinates, independent of screen or card width.
@@ -446,6 +502,7 @@
     }
     const language = $('#ob-lang');
     if (language) language.hash = hash;
+    for (const link of document.querySelectorAll('.ob-designs a[data-design]')) link.hash = hash;
   }
   const spanYears = (a, b) => project(b, stops, years) - project(a, stops, years);
   const atLimit = () => spanYears(left, right()) <= minYears + 1e-5;
@@ -475,13 +532,18 @@
       const near = seq.reduce((a,b) => Math.abs(b.f - center) < Math.abs(a.f - center) ? b : a);
       setWindow(near.f - .5 / z, z);
     }
-    if (!visible(focused)) focused = null;
+    const lost = current() && !visible(current());
+    if (lost) {
+      selected = focused = null;
+      fill();
+      geometry();
+    }
     if (continuous) {
-      if (!drawFrame) drawFrame = requestAnimationFrame(() => { drawFrame = null; draw(); });
+      if (!lost && !drawFrame) drawFrame = requestAnimationFrame(() => { drawFrame = null; draw(); });
       clearTimeout(saveTimer);
       saveTimer = setTimeout(save, 120);
     } else {
-      draw();
+      if (!lost) draw();
       save();
     }
   }
@@ -492,7 +554,8 @@
       // Keep a selected moment in place. In sparse fields, avoid zooming
       // straight into an empty window when the user presses the + button.
       const center = left + .5 / z;
-      anchor = visible(selected) ? (selected.f - left) * z : .5;
+      const n = current();
+      anchor = visible(n) ? (n.f - left) * z : .5;
       if (anchor === .5 && factor > 1) {
         const nearest = [...canvas.children].map(b => byId.get(b.dataset.id)).reduce((a,b) =>
           !a || Math.abs(b.f - center) < Math.abs(a.f - center) ? b : a, null);
@@ -501,14 +564,22 @@
     }
     windowAt(left + anchor / z - anchor / next, next, continuous, factor > 1);
   }
-  function pan(fraction) { windowAt(left + fraction / z, z); }
+  function pan(fraction) {
+    if (z === 1) windowAt(fraction < 0 ? 0 : .5, 2);
+    else windowAt(left + fraction / z, z);
+  }
   const action = (label, text, click) => button($('.tv-tools'), 'tv-tool', label, text, click);
   const earlier = action(W.earlier_view, '←', () => pan(-.5));
   const later = action(W.later_view, '→', () => pan(.5));
+  if (W.earlier_btn) earlier.append(element('span', '', W.earlier_btn));
+  if (W.later_btn) later.prepend(element('span', '', W.later_btn));
   const out = action(W.zoom_out, '−', () => zoomBy(.5));
+  const level = element('span', 'tv-level');
+  $('.tv-tools').append(level);
   const zoomIn = action(W.zoom_in, '+', () => zoomBy(2));
   action(W.fit, W.fit, () => {
-    focused = selected = null;
+    selected = null;
+    focused = opening();
     z = 1;
     left = 0;
     update();
@@ -525,7 +596,7 @@
   function frameSelection() {
     const group = [selected, ...relationships()].filter(n =>
       visible(n) && (!subject || n.lane === subject)).sort((a,b) => a.f - b.f);
-    if (!group.some((n,i) => i && x(n.f) - x(group[i-1].f) <
+    if (!group.some((n,i) => i && n.lane === group[i-1].lane && x(n.f) - x(group[i-1].f) <
         Math.max(textWidth(n.n, fonts.name), textWidth(group[i-1].n, fonts.name)) + 32)) return;
     const a = group[0].f, b = group.at(-1).f;
     const span = Math.max((b - a) * 1.24, .001);
@@ -574,7 +645,7 @@
     card.hidden = !selected;
     card.replaceChildren();
     if (!selected) return;
-    const seq = subject ? fields.get(subject).nodes : nodes;
+    const seq = sequence();
     const index = seq.indexOf(selected);
     const bar = element('div', 'tv-cbar');
     bar.dir = 'ltr';
@@ -592,6 +663,8 @@
       const byline = element('p', 'tv-where', [old.textContent, selected.place].filter(Boolean).join(' · '));
       body.querySelector('.tv-where')?.remove();
       old.replaceWith(heading, byline);
+      const related = body.querySelector('.tv-rel');
+      if (related) byline.after(related);
     } else {
       body.append(heading, element('p', '', selected.w));
     }
@@ -609,30 +682,44 @@
     stopMotion();
     root.hidden = listMode;
     for (const t of tabs.children) t.setAttribute('aria-pressed', String((t.dataset.view === 'list') === listMode));
-    for (const b of subjects.children) b.setAttribute('aria-pressed', String(subject === b.dataset.subject));
+    picker.value = subject;
     fill();
     geometry();
-    const chip = subjects.querySelector('[aria-pressed=true]');
-    if (chip && !listMode) {
-      const area = subjects.getBoundingClientRect(), box = chip.getBoundingClientRect();
-      if (box.left < area.left || box.right > area.right) chip.scrollIntoView({block:'nearest', inline:'nearest'});
-    }
     save();
   }
-  for (const lane of [{id: '', name: W.all, short: W.all}, ...lanes]) {
-    const b = button(subjects, 'tv-chip', lane.name, lane.short, () => {
-      subject = lane.id;
-      selected = focused = null;
-      if (subject && !lane.nodes.some(visible)) { z = 1; left = 0; }
-      update();
-    });
-    b.dataset.subject = lane.id;
+  // Start with a documented cross-field example, leaving the full card closed.
+  function opening() {
+    if (stress || subject) return null;
+    return nodes.find(n => n.transfer);
   }
+  picker.addEventListener('change', () => {
+    subject = picker.value;
+    selected = null;
+    focused = null;
+    if (subject && !sequence().some(visible)) setWindow(0, 1);
+    if (z === 1) focused = opening();
+    update();
+  });
+  function preview(n, zoom) {
+    if (!n) return;
+    selected = null;
+    focused = n;
+    if (zoom) setWindow(n.f - .5 / zoom, zoom);
+    else reveal(n);
+    update();
+    focusNode(n);
+  }
+  function jumpTo(end) {
+    preview(end ? sequence().at(-1) : sequence()[0]);
+  }
+  $('.tv-first').addEventListener('click', () => jumpTo(false));
+  $('.tv-last').addEventListener('click', () => jumpTo(true));
+  place.addEventListener('click', () => choose(current()));
   linear.addEventListener('change', () => {
     const center = dateAt(left + .5 / z);
     scale();
     setWindow(fraction(center) - .5 / z, z);
-    if (selected) reveal(selected);
+    if (current()) reveal(current());
     update();
   });
   tabs.addEventListener('click', e => {
@@ -677,6 +764,13 @@
     if (!stage.hasPointerCapture(e.pointerId)) stage.setPointerCapture(e.pointerId);
     dragged = true;
     stage.classList.add('dragging');
+    // At full extent there is no spare space to pan into. Pull one
+    // boundary inward, up to half the range, then drag normally.
+    if (!start.span && start.z === 1) {
+      const shift = clamp((start.mid - mid) / width, -.5, .5);
+      windowAt(Math.max(0, shift), 1 / (1 - Math.abs(shift)), true);
+      return;
+    }
     const next = start.span ? Math.max(1, start.z * span / start.span) : start.z;
     windowAt(start.anchor - (mid - start.origin) / (width * next), next, true, next > start.z);
   });
@@ -720,9 +814,7 @@
       const distance = h => Math.hypot(h.x - px, h.y - py);
       const hit = hits.filter(h => distance(h) <= 12).sort((a,b) => distance(a) - distance(b))[0];
       if (hit) {
-        focused = hit.n;
-        windowAt(focused.f - .25 / z, z * 2);
-        focusNode(focused);
+        preview(hit.n, z * 2);
       } else {
         const i = stops.findIndex((s,i) => i && s >= f - 1e-8);
         if (i > 0) windowAt(stops[i-1], 1 / (stops[i] - stops[i-1]));
@@ -758,6 +850,11 @@
     if (e.button !== 0) return;
     ruler.setPointerCapture(e.pointerId);
     const f = rulerX(e);
+    if (z === 1) {
+      grab = .25;
+      windowAt(f - grab, 2, true);
+      return;
+    }
     grab = e.target === slider ? f - left : .5 / z;
     windowAt(f - grab, z, true);
   });
@@ -776,28 +873,35 @@
     const next = shown[shown.indexOf(lane) + delta];
     return next?.nodes.reduce((a,b) => !a || Math.abs(b.f - n.f) < Math.abs(a.f - n.f) ? b : a, null);
   }
-  root.addEventListener('keydown', e => {
-    if (e.ctrlKey || e.metaKey || e.altKey || listMode) return;
+  function navigate(e) {
+    if (e.ctrlKey || e.metaKey || e.altKey || listMode || e.target.closest('select, input, summary')) return;
     const key = e.key;
     const n = byId.get(e.target.closest('.tv-n')?.dataset.id);
     if (key === 'Escape' && selected) choose(null);
+    else if (key === 'Enter' && e.target === stage && current()) choose(current());
     else if (['+', '=', '-', '−'].includes(key)) {
       if (n) focused = n;
       zoomBy(key === '+' || key === '=' ? 2 : .5, n ? (n.f - left) * z : undefined);
     } else if (key.startsWith('Arrow') && n) {
-      const to = arrow(n, key);
-      if (to) {
-        focused = to;
-        reveal(to);
-        draw();
-        save();
-        focusNode(to);
-      }
-    } else if (key === 'ArrowRight' || key === 'ArrowLeft') pan(key === 'ArrowRight' ? .25 : -.25);
-    else if (e.target === slider && (key === 'PageDown' || key === 'PageUp')) pan(key === 'PageDown' ? 1 : -1);
-    else if (key === 'Home' || key === 'End') windowAt(key === 'End' ? 1 : 0, z);
-    else return;
+      preview(arrow(n, key));
+    } else if (key === 'ArrowRight' || key === 'ArrowLeft') {
+      const forward = key === 'ArrowRight';
+      if (card.contains(e.target) && selected) {
+        const seq = sequence();
+        const to = seq[seq.indexOf(selected) + (forward ? 1 : -1)];
+        if (to) choose(to);
+      } else pan(forward ? .25 : -.25);
+    } else if (e.target === slider && (key === 'PageDown' || key === 'PageUp')) pan(key === 'PageDown' ? 1 : -1);
+    else if (key === 'Home' || key === 'End') {
+      if (e.target === slider) windowAt(key === 'End' ? 1 : 0, z);
+      else jumpTo(key === 'End');
+    } else return;
     e.preventDefault();
+  }
+  root.addEventListener('keydown', navigate);
+  document.addEventListener('keydown', e => {
+    if (e.target === document.body && !e.defaultPrevented && window.scrollY < root.offsetTop + root.offsetHeight &&
+        ['ArrowLeft', 'ArrowRight', '+', '=', '-', '−'].includes(e.key)) navigate(e);
   });
 
   function restore() {
@@ -805,7 +909,7 @@
     subject = fields.has(h.get('subject')) ? h.get('subject') : '';
     selected = byId.get(h.get('at'));
     if (selected && subject && subject !== selected.lane) subject = selected.lane;
-    focused = null;
+    focused = !selected && !h.has('z') ? opening() : null;
     linear.checked = h.get('scale') === 'even';
     listMode = h.get('v') === 'list';
     scale();

@@ -66,13 +66,18 @@ class Trials(unittest.TestCase):
                     self.assertEqual(doc.select_one('#tv-data').string, original.select_one('#tv-data').string)
                     self.assertNotIn(str(ROOT), self.files[url])
                     self.assertNotIn('/say?note', self.files[url])
-                    self.assertIn(doc.select_one('script[defer]')['src'], self.files)
+                    scripts = [s['src'] for s in doc.select('script[defer]')]
+                    self.assertEqual(scripts[-1], '/en/_app/timeview.js')
+                    self.assertTrue(all(path in self.files for path in scripts))
+                    self.assertEqual(len(doc.select('.tv-subject option')), 7)
+                    self.assertTrue(doc.select_one('.tv-scrub .tv-win[role=slider]'))
+                    self.assertTrue(doc.select_one('.tv-first') and doc.select_one('.tv-last'))
                     for link in doc.select('link[hreflang]'):
                         self.assertEqual(link['href'], '/' + link['hreflang'] + url[3:])
                     if url == base or url == urls[1]:
                         self.assertEqual(doc.select_one('#tv'), original.select_one('#tv'))
                     else:
-                        self.assertIn('/en/_app/time-explorer.js', self.files[url])
+                        self.assertEqual(scripts[0], '/en/_app/time-explorer.js')
                         self.assertEqual(len(doc.select('.tx-today a')), 3)
                     for s in doc.select('script'):
                         s.decompose()
@@ -168,8 +173,9 @@ def browser():
                 plain.wait_for_url(base+'design/'+name+'/')
                 assert plain.locator('#list').is_visible()
             plain.close()
-            for width in (390, 1366):
-                page = browser.new_page(viewport={'width': width, 'height': 1040 if width == 390 else 960})
+            for width in (375, 1366):
+                page = browser.new_page(viewport={'width': width, 'height': 812 if width == 375 else 900},
+                                        has_touch=width == 375, reduced_motion='reduce')
                 page.route('**/*', local)
                 for name in NAMES:
                     page.goto(base+'design/'+name+'/')

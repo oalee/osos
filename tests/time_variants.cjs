@@ -1,100 +1,114 @@
-// Test every selected record, both layouts and the real control handlers offline.
+// Exercise all three clients with the same records, keys and pointer events.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const vm = require('node:vm');
-const {network, layout} = require('../shell/time-explorer.js');
-const source = fs.readFileSync(__dirname + '/../shell/time-explorer.js', 'utf8');
-const json = fs.readFileSync(0,'utf8');
-const graph = network(JSON.parse(json));
+const {fixture, boxes} = require('./time_view.cjs');
+const data = JSON.parse(fs.readFileSync(0,'utf8'));
+const byId = new Map(data.nodes.map(n => [n.id,n]));
 
-function geometry(metro, width) {
-  const view = (node, z) => layout(graph, metro, node, null, z, width, text => text.length * 9);
-  for (const n of graph.nodes) {
-    for (const zoom of [1,2,4,8,16]) {
-      const {labels, height, paths} = view(n, zoom);
-      assert.ok(labels.some(b => b.n === n), 'missing selection ' + n.id);
-      for (const [i,b] of labels.entries()) {
-        assert.ok(b.a >= 0 && b.w >= 44 && b.a + b.w <= width);
-        assert.ok(b.y >= 24 && b.y + 44 <= height);
-        for (const c of labels.slice(i+1)) {
-          assert.ok(Math.abs(c.y - b.y) >= 44 || b.a >= c.a + c.w || c.a >= b.a + b.w,
-            b.n.id + ' overlaps ' + c.n.id);
-        }
+for (const design of ['lanes', 'tree', 'metro']) {
+  for (const width of [296,351,650,1034,1202]) {
+    const load = hash => fixture(data,width,hash,0,design);
+    const f = load('');
+    const {$, buttons, key, select, pointer, flush, slider, location} = f;
+    const tools = $('.tv-tools').children.filter(e => e.tag === 'button');
+    const click = i => tools[i].fire('click');
+    const current = () => buttons().filter(b => b.attributes['aria-current'] === 'true');
+    const paths = () => $('.tv-routes').children;
+    const connections = () => $('.tv-edges').children.filter(p => p.attributes.class.startsWith('tv-e '));
+    const pos = () => parseFloat(slider.style.left);
+    const span = () => parseFloat(slider.style.width);
+    function check() {
+      boxes(f,width);
+      const n = current()[0]?.dataset.id;
+      const links = data.links.filter(l => l.f === n || l.t === n);
+      assert.ok(current().length <= 1);
+      const related = buttons().filter(b => b.classes.has('rel'));
+      for (const b of related) assert.ok(links.some(l => [l.f,l.t].includes(b.dataset.id)));
+      assert.equal(connections().length,related.length);
+      for (const p of connections()) assert.ok(links.some(l => p.attributes.class.includes('tv-e-'+l.k)));
+      for (const p of [...paths(), ...connections()]) assert.doesNotMatch(p.attributes.d,/NaN|undefined|Infinity/);
+    }
+    check();
+    assert.equal(buttons().length,6);
+    assert.equal(connections().length,1);
+    assert.equal(buttons()[0].dataset.id,data.nodes[0].id);
+    assert.equal(buttons().at(-1).dataset.id,data.nodes.at(-1).id);
+    if (design !== 'lanes') {
+      assert.equal(new Set(paths().map(p => p.attributes.stroke)).size,data.lanes.length);
+      for (const p of paths()) assert.match(p.attributes.d,design === 'tree' ? /C/ : /H.*l/);
+    }
+    key('Enter');
+    assert.equal(span(),100,'same date in two subjects should stay in context');
+    assert.equal(buttons().length,2);
+    assert.ok(!$('.tv-card').hidden);
+    key('Escape');
+    pointer('down',160); pointer('move',130); pointer('up',130); flush();
+    assert.ok(pos()>0 && span()<100, 'drag from the overview');
+    click(4);
+    // Both directions work immediately, before the reader has zoomed.
+    click(0); assert.equal(pos(),0); assert.equal(span(),50);
+    click(4); key('ArrowRight'); assert.equal(pos(),50); assert.equal(span(),50);
+    click(4); click(3); assert.equal(span(),50);
+    const before = pos();
+    key('ArrowRight'); assert.ok(pos()>before);
+    key('ArrowLeft'); assert.equal(pos(),before);
+    key('+'); assert.equal(span(),25);
+    click(2); assert.equal(span(),50);
+    key('-'); assert.equal(span(),100);
+    pointer('down',100); pointer('down',200,2); pointer('move',270,2);
+    pointer('up',270,2); pointer('up',100); flush();
+    assert.ok(span()<60);
+    const start = pos();
+    pointer('down',160); pointer('move',130); pointer('up',130); flush();
+    assert.ok(pos()>start);
+    check();
+    click(4);
+    pointer('down',width*.75,3,$('.tv-scrub')); pointer('up',width*.75,3,$('.tv-scrub')); flush();
+    assert.equal(span(),50);
+    assert.equal(pos(),50);
+    click(4);
+    for (const lane of data.lanes) {
+      select(lane.id);
+      const line = data.nodes.filter(n => n.lane === lane.id);
+      assert.ok(buttons().length && buttons().every(b => byId.get(b.dataset.id).lane === lane.id));
+      assert.equal(paths().length,design === 'lanes' ? 0 : 1);
+      check();
+      $('.tv-last').fire('click');
+      assert.equal(current()[0].dataset.id,line.at(-1).id);
+      check();
+      key('Home');
+      assert.equal(current()[0].dataset.id,line[0].id);
+      key('End');
+      assert.equal(current()[0].dataset.id,line.at(-1).id);
+      $('.tv-place').fire('click');
+      assert.equal($('#tv-selected').textContent,line.at(-1).n);
+      key('Escape');
+      assert.equal($('.tv-card').hidden,true);
+      $('.tv-first').fire('click');
+      assert.equal(current()[0].dataset.id,line[0].id);
+      click(3);
+      assert.equal(current()[0].dataset.id,line[0].id,'zoom retains the earliest record');
+      click(4);
+    }
+    select('');
+    for (const n of data.nodes) {
+      location.hash = '#at='+n.id;
+      f.window.fire('hashchange');
+      check();
+      assert.equal(current()[0]?.dataset.id,n.id,design+' '+width+' '+n.id);
+      assert.ok(!$('.tv-card').hidden && $('.tv-place').textContent.includes(n.w));
+      for (let i=0; i<4; i++) {
+        key('+');
+        check();
+        assert.equal(current()[0]?.dataset.id,n.id,design+' '+width+' zoom '+n.id);
       }
-      assert.equal(paths.filter(p => p.cls === 'tx-route').length, graph.lanes.length);
-      assert.ok(paths.every(p => !/NaN|undefined|Infinity/.test(p.path)));
     }
+    location.hash = '#subject=earth&at=wegener';
+    f.window.fire('hashchange');
+    check();
+    assert.equal(connections().length,1);
+    const restored = load(location.hash);
+    assert.equal(restored.$('.tv-subject').value,'earth');
+    assert.ok(Math.abs(parseFloat(restored.slider.style.width) - span()) < .0001);
   }
-  const first = graph.nodes[0];
-  const wide = view(first, 1).paths;
-  if (metro) {
-    const transfers = graph.edges.filter(edge => edge.a.field !== edge.b.field);
-    assert.ok(transfers.length);
-    assert.equal(wide.filter(p => p.cls === 'tx-transfer').length, transfers.length);
-    assert.equal(new Set(wide.filter(p => p.cls === 'tx-route').map(p => p.ink)).size, graph.lanes.length);
-  } else {
-    const branches = paths => paths.filter(p => p.cls.includes('tx-branch')).length;
-    assert.ok(branches(wide) > 0);
-    assert.ok(branches(view(first, 2).paths) > branches(wide));
-    assert.equal(branches(view(first, 2).paths), graph.edges.length);
-  }
-}
-
-function controls(metro) {
-  class Element {
-    constructor() {
-      this.children = [];
-      this.style = {};
-      this.dataset = {};
-      this.events = {};
-      this.clientWidth = 370;
-      this.classList = {contains: k => metro && k === 'tx-metro'};
-    }
-    appendChild(n) { this.children.push(n); }
-    prepend(n) { this.children.unshift(n); }
-    replaceChildren(...nodes) { this.children = nodes; }
-    setAttribute(k,v) { this[k] = v; }
-    getContext() { return {measureText: t => ({width:t.length*9})}; }
-    contains() { return false; }
-    closest() { return null; }
-    addEventListener(k,f) { this.events[k] = f; }
-    querySelector(s) { return get(s); }
-  }
-  const elements = new Map();
-  function get(s) {
-    if (!elements.has(s)) elements.set(s, new Element());
-    return elements.get(s);
-  }
-  const document = new Element();
-  document.createElement = document.createElementNS = () => new Element();
-  document.getElementById = get;
-  get('#tv-data').textContent = json;
-  vm.runInNewContext(source,{document,window:new Element(),location:{hash:''},URLSearchParams,
-    getComputedStyle: () => ({fontFamily:'sans'})});
-  const slider = get('.tx-base input'), stops = get('.tx-stops'), plot = get('.tx-plot');
-  const key = key => document.events.keydown({target:plot,key,preventDefault(){}});
-  const click = k => get('[data-act="' + k + '"]').onclick();
-  const i = slider.value;
-  key('ArrowRight'); assert.equal(slider.value, i+1);
-  click('prev'); assert.equal(slider.value, i);
-  key('ArrowLeft'); assert.equal(slider.value, i-1);
-  click('next'); assert.equal(slider.value, i);
-  const tick = () => stops.children.filter(c => c.className === 'tx-year').map(c => c.textContent);
-  const overview = tick();
-  click('in'); assert.equal(plot.dataset.zoom, '2');
-  assert.notDeepEqual(tick(), overview);
-  key('+'); assert.equal(plot.dataset.zoom, '4');
-  click('out'); key('-'); assert.deepEqual(tick(), overview);
-  get('.tx-fields').children[1].onclick();
-  assert.equal(slider.max, graph.lanes[0].nodes.length - 1);
-  slider.value = 0; slider.oninput(); click('next');
-  assert.ok(slider['aria-valuetext'].includes(graph.lanes[0].nodes[1].n));
-  plot.events.pointerdown({button:0,clientX:240});
-  plot.events.pointerup({clientX:196});
-  assert.equal(slider.value, 2);
-}
-
-for (const metro of [false,true]) {
-  for (const w of [296,372,650,1202]) geometry(metro,w);
-  controls(metro);
 }

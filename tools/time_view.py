@@ -28,13 +28,14 @@ E = lambda s: html.escape(str(s), quote=True)
 # Short controls for the map. The list and the cards retain the full field names.
 MAP_TEXT = {
     "en": dict(
-        subject="Subject", all="All", math="Math & computing", sky="Sky & physics",
+        subject="Subject", all="All subjects", earlier_btn="Earlier", later_btn="Later",
+        first="Earliest", last="Latest", fit="All time", map_tab="Map", list_tab="List", math="Math & computing", sky="Sky & physics",
         matter="Matter", earth="Earth", life="Life & medicine", sharing="Sharing & review",
-        instruction="Zoom in to see more, then drag. Select a moment to explore its connections.",
-        dragging="Drag to move through time. Select a moment to explore its connections.",
+        instruction="Zoom for more names. Pick one to see links.",
+        dragging="Drag to move. Pinch or use + and − to zoom.",
         wheel="Ctrl + scroll to zoom",
-        keys="Use the arrow keys to move, + and − to zoom, and Tab to reach each visible moment. Enter opens it and Escape closes it.",
-        spacing="Busy periods take up more space.", linear="Space years evenly",
+        keys="Use ← and → to move through time and + and − to zoom. Home and End jump to the earliest and latest records. Tab to a name, then use arrows to explore nearby moments. Enter opens the details. Escape closes them.",
+        spacing="Busy periods take more space. The shaded window on the strip shows the dates in view. The marker shows your place.", linear="Space years evenly",
         test="Test", earlier_view="Move earlier", later_view="Move later"),
     "fa": dict(
         subject="موضوع", all="همه", math="ریاضیات و رایانش", sky="آسمان و فیزیک",
@@ -169,7 +170,7 @@ def moment(lang, W, d, m, by, lanes, ppl):
         E(W["sources"]), src, prof)
 
 
-def page(d, lang, *, suffix="", explorer=None):
+def page(d, lang, *, suffix="", design="lanes", guide=""):
     W = d["words"][lang]
     rtl = lang == "fa"
     lanes = {l["id"]: l for l in d["lanes"]}
@@ -202,24 +203,33 @@ def page(d, lang, *, suffix="", explorer=None):
 <header class="tv-hero">
   <h1>{E(W["h1"])}</h1>
   <div class="tv-tabs" hidden>
-    <button class="tv-tab" data-view="time" aria-pressed="true">{E(W["tab_time"])}</button>
-    <button class="tv-tab" data-view="list" aria-pressed="false">{E(W["tab_list"])}</button>
+    <button class="tv-tab" data-view="time" aria-pressed="true">{E(ui.get("map_tab", W["tab_time"]))}</button>
+    <button class="tv-tab" data-view="list" aria-pressed="false">{E(ui.get("list_tab", W["tab_list"]))}</button>
   </div>
 </header>
 """
-    view = explorer or f"""<section class="tv-view" id="tv" hidden aria-label="{E(W["view_label"])}">
+    options = "".join(f'<option value="{E(l["id"])}">{E(l["short"])}</option>' for l in data["lanes"])
+    frontier = ""
+    if design != "lanes":
+        for kind in ("problem", "paper"):
+            url = next(t["href"][lang] for t in d["today"] if t["kind"] == kind)
+            frontier += f'<a href="{E(url)}">{E(W["kind_" + kind])}</a>'
+    view = f"""<section class="tv-view" id="tv" hidden data-design="{E(design)}" aria-label="{E(W["view_label"])}">
   <p class="tv-hint" id="tv-help">{E(ui["instruction"])}</p>
-  <div class="tv-subjects" role="group" aria-label="{E(ui["subject"])}"></div>
   <div class="tv-main">
     <div class="tv-left">
       <div class="tv-top">
-        <bdi class="tv-range" aria-live="polite"></bdi>
+        <label class="tv-field">{E(ui["subject"])}
+          <select class="tv-subject"><option value="">{E(ui["all"])}</option>{options}</select>
+        </label>
+        <bdi class="tv-range" dir="{("rtl" if rtl else "ltr")}" aria-live="polite"></bdi>
         <div class="tv-tools" dir="ltr"></div>
       </div>
       <div class="tv-stage" dir="ltr" role="group" tabindex="0" aria-label="{E(W["view_label"])}" aria-describedby="tv-help tv-keys">
         <div class="tv-lanes" aria-hidden="true"></div>
         <div class="tv-plot">
           <div class="tv-axis" aria-hidden="true"></div>
+          <svg class="tv-routes" aria-hidden="true"></svg>
           <canvas class="tv-marks" aria-hidden="true"></canvas>
           <svg class="tv-edges" aria-hidden="true"></svg>
           <div class="tv-canvas"></div>
@@ -229,19 +239,28 @@ def page(d, lang, *, suffix="", explorer=None):
       </div>
       <div class="tv-scrub" dir="ltr">
         <canvas aria-hidden="true"></canvas>
+        <div class="tv-pin" aria-hidden="true"></div>
         <div class="tv-win" role="slider" tabindex="0" aria-label="{E(W["scrub"])}" aria-valuemin="0" aria-valuemax="100"></div>
       </div>
-      <div class="tv-ends" dir="ltr"><bdi>{E(W["earlier"])}</bdi><a href="#tv-today-h"><bdi>{E(W["today"])}</bdi></a></div>
+      <div class="tv-ends" dir="ltr">
+        <button class="tv-first"><bdi>{E(ui.get("first", W["earlier"]))}</bdi></button>
+        <button class="tv-place" dir="{("rtl" if rtl else "ltr")}" hidden></button>
+        <button class="tv-last"><bdi>{E(ui.get("last", W["next"]))}</bdi></button>
+      </div>
     </div>
     <aside class="tv-card" aria-labelledby="tv-selected" hidden></aside>
   </div>
-  <details class="tv-legend">
-    <summary>{E(W["legend"])}</summary>
-    <p id="tv-keys">{E(ui["keys"])}</p>
-    <ul>{legend}</ul>
-    <p>{E(ui["spacing"])}</p>
-    <label><input type="checkbox" class="tv-linear"> {E(ui["linear"])}</label>
-  </details>
+  <div class="tv-below">
+    <details class="tv-legend">
+      <summary>{E(W["legend"])}</summary>
+      {f'<p>{E(guide)}</p>' if guide else ''}
+      <p id="tv-keys">{E(ui["keys"])}</p>
+      <ul>{legend}</ul>
+      <p>{E(ui["spacing"])}</p>
+      <label><input type="checkbox" class="tv-linear"> {E(ui["linear"])}</label>
+    </details>
+    <div class="tx-today"><a href="#tv-today-h">{E(W["today"])}</a>{frontier}</div>
+  </div>
 </section>
 """
     body = hero + view + f"""<p class="tv-draft">{E(W["draft"])}</p>
@@ -255,8 +274,8 @@ def page(d, lang, *, suffix="", explorer=None):
 <p class="tv-foot">{E(W["foot"])}</p>"""
     return PAGE % dict(lang=lang, dir="rtl" if rtl else "ltr", title=E(W["title"]), desc=E(W["lead"]), body=body,
                        font='<link rel="stylesheet" href="/assets/vazirmatn.css">\n' if rtl else "",
-                       client="time-explorer" if explorer else "timeview",
-                       extra_css='<link rel="stylesheet" href="/en/_app/time-explorer.css">' if explorer else "",
+                       routes='<script src="/en/_app/time-explorer.js" defer></script>' if design != "lanes" else "",
+                       extra_css='<link rel="stylesheet" href="/en/_app/time-explorer.css">' if design != "lanes" else "",
                        others="".join(f'<link rel="alternate" hreflang="{l}" href="/{l}/{SLUG}/{suffix}">' for l in LANGS),
                        data=json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
 
@@ -281,7 +300,7 @@ PAGE = """<!DOCTYPE html>
 %(body)s
 </main>
 <script type="application/json" id="tv-data">%(data)s</script>
-<script src="/en/_app/%(client)s.js" defer></script>
+%(routes)s<script src="/en/_app/timeview.js" defer></script>
 </body>
 </html>
 """
@@ -300,7 +319,7 @@ def build(dist):
     for lang in LANGS:
         if not os.path.isdir(os.path.join(dist, lang)):
             continue
-        for url, document in time_variants.pages(d, lang, SLUG, MAP_TEXT[lang], page):
+        for url, document in time_variants.pages(d, lang, SLUG, page):
             out = os.path.join(dist, url.strip("/"))
             os.makedirs(out, exist_ok=True)
             with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as target:

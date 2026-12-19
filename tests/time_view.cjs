@@ -4,9 +4,10 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const source = fs.readFileSync(__dirname + '/../shell/timeview.js', 'utf8');
-const input = JSON.parse(fs.readFileSync(0, 'utf8'));
+const routes = fs.readFileSync(__dirname + '/../shell/time-explorer.js', 'utf8');
+const input = require.main === module ? JSON.parse(fs.readFileSync(0, 'utf8')) : {};
 
-function fixture(data, width, hash = '', stress = 0) {
+function fixture(data, width, hash = '', stress = 0, design = 'lanes') {
   const selector = new Map(), frames = new Map(), timers = new Map();
   let count = 0;
   class Element {
@@ -14,7 +15,7 @@ function fixture(data, width, hash = '', stress = 0) {
       this.tag = tag;
       this.children = [];
       this.attributes = {};
-      this.style = {};
+      this.style = {setProperty(k,v){ this[k] = v; }};
       this.dataset = {};
       this.events = {};
       this.capture = new Set();
@@ -59,9 +60,10 @@ function fixture(data, width, hash = '', stress = 0) {
     }
   }
   for (const name of ['#tv','#tv-data','.tv-stage','.tv-plot','.tv-axis','.tv-lanes','.tv-canvas',
-    '.tv-edges','.tv-card','.tv-scrub','.tv-win','.tv-linear','.tv-tabs','.tv-subjects',
+    '.tv-edges','.tv-card','.tv-scrub','.tv-win','.tv-linear','.tv-tabs','.tv-subject','.tv-routes','.tv-pin','.tv-first','.tv-last','.tv-place',
     '.tv-range','.tv-marks','.tv-wheel','#tv-help','.tv-tools','.tv-empty']) selector.set(name,new Element('div'));
   const $ = sel => selector.get(sel);
+  $('#tv').dataset.design = design;
   $('#tv-data').textContent = JSON.stringify(data);
   const tabs = $('.tv-tabs');
   for (const view of ['time','list']) {
@@ -70,7 +72,7 @@ function fixture(data, width, hash = '', stress = 0) {
     tabs.append(b);
   }
   const document = {
-    querySelector:$, getElementById: id => $('#' + id),
+    addEventListener(){}, querySelectorAll:() => [], querySelector:$, getElementById: id => $('#' + id),
     createElement: tag => new Element(tag), createElementNS: (_,tag) => new Element(tag),
     createDocumentFragment: () => new Element('fragment'), fonts: {ready:{then(){}}},
   };
@@ -79,10 +81,11 @@ function fixture(data, width, hash = '', stress = 0) {
   const history = {replaceState(a,b,url){ location.hash = new URL(url,'https://fixture.invalid').hash; }};
   const context = {
     window, history, document, location, URLSearchParams, matchMedia: () => ({matches:true}),
-    getComputedStyle: () => ({fontFamily:'sans'}),
+    getComputedStyle: () => ({fontFamily:'sans',getPropertyValue: () => '#fff'}),
     requestAnimationFrame: fn => { frames.set(++count,fn); return count; },
     setTimeout: fn => { timers.set(++count,fn); return count; }, clearTimeout: id => timers.delete(id),
   };
+  if (design !== 'lanes') vm.runInNewContext(routes,context);
   vm.runInNewContext(source,context);
   function flush() {
     for (const queue of [frames,timers]) {
@@ -93,7 +96,10 @@ function fixture(data, width, hash = '', stress = 0) {
   const stage = $('.tv-stage'), canvas = $('.tv-canvas'), slider = $('.tv-win');
   const buttons = () => canvas.children;
   const key = (key,target=stage) => $('#tv').fire('keydown',{key,target});
-  const select = id => $('.tv-subjects').children.find(e => e.dataset.subject === id).fire('click');
+  const select = id => {
+    $('.tv-subject').value = id;
+    $('.tv-subject').fire('change');
+  };
   const tap = target => canvas.fire('click',{target,detail:1});
   const pointer = (type,x,id=1,el=stage) => el.fire('pointer'+type,{clientX:x,clientY:100,pointerId:id});
   return {$, location, window, document, stage, canvas, slider, buttons, key, select, tap, pointer, flush};
@@ -121,9 +127,12 @@ function boxes(f,width) {
 function exercise(data,width) {
   const f = fixture(data,width);
   const {$, buttons, key, location, document, stage, slider, pointer, flush, select} = f;
-  assert.equal($('.tv-subjects').children.length, 7);
-  assert.equal($('.tv-edges').children.length,0);
-  assert.ok(buttons().length >= 5 && buttons().length <= 18);
+  assert.equal($('.tv-subject').value, '');
+  assert.equal($('.tv-edges').children.length,1);
+  assert.equal(buttons().filter(b => b.attributes['aria-current']).length,1);
+  assert.equal(buttons().filter(b => b.classes.has('rel')).length,1);
+  assert.equal(buttons().length, 6);
+  assert.equal(buttons().at(-1).dataset.id, data.nodes.at(-1).id);
   assert.equal(buttons()[0].dataset.id, data.nodes[0].id);
   assert.equal($('.tv-marks').dots.length + buttons().length, data.nodes.length);
   assert.equal($('#tv-help').textContent, data.words.instruction);
@@ -237,7 +246,8 @@ function exercise(data,width) {
   console.log(data.lang,width,'4000 moments, 100 simulated frames',Math.round(elapsed)+'ms, peak buttons',largest);
   assert.ok(largest < 100 && elapsed < 1600);
 }
-if (!input.shot) {
+module.exports = {fixture, boxes};
+if (require.main === module && !input.shot) {
   for (const width of [296,351,366,650,1034,1200])
     exercise(input.data,width);
 }

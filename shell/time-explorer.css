@@ -1,59 +1,10 @@
-/* Tree and Metro. Chronology always increases towards the right. */
-.tx-fields,.tx-controls,.tx-base,.tx-today{display:flex;align-items:center;gap:6px}
-.tx-fields{flex-wrap:wrap;margin:12px 0}
-.tx-fields button,.tx-controls button{font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:24px;background:var(--panel);white-space:nowrap}
-.tx-fields button i{display:inline-block;width:14px;height:7px;vertical-align:middle;border-radius:4px;margin-inline-end:7px}
-.tx-fields button[aria-pressed=true]{background:var(--accent-bg);border-color:var(--accent);color:var(--accent);font-weight:bold}
-.tx-fields button:hover,.tx-controls button:enabled:hover{border-color:var(--accent);background:var(--accent-bg)}
-.tx-frame{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 16px 3px}
-.tx-controls{justify-content:center;flex-wrap:wrap;padding-bottom:8px}
-.tx-controls button{font-size:21px;padding:2px 6px;border-radius:9px}
-.tx-controls button:last-child{font-size:14px;padding:6px 12px}
-.tx-controls button:nth-child(2){margin-right:10px}
-.tx-controls button:disabled{opacity:.42;cursor:default}
-.tx-controls output{color:var(--muted);font-size:14px;font-weight:bold;text-align:center;min-width:32px}
-.tx-plot{position:relative;touch-action:pan-y;user-select:none;cursor:grab}
-.tx-plot svg,.tx-stops{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden}
-.tx-plot path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.tx-year{position:absolute;top:0;font-size:13px;line-height:20px;white-space:nowrap;color:var(--muted);text-align:center}
-.tx-route{stroke-width:6}
-.tx-tree .tx-route{stroke-width:4;opacity:.5}
-.tx-tip{stroke-width:3}
-.tx-branch{stroke-width:2}
-.tx-challenged{stroke-dasharray:6 4}
-.tx-disputed{stroke-dasharray:1 5}
-.tx-hot{stroke-width:3.5}
-.tx-transfer{stroke:var(--text);stroke-width:11}
-.tx-inside{stroke:var(--panel);stroke-width:6}
-.tx-ring{fill:var(--panel);stroke:var(--text);stroke-width:2.5}
-.tx-dot{stroke:var(--panel);stroke-width:2}
-.tx-hollow{fill:var(--panel);stroke-width:3}
-.tx-minor{fill:var(--panel);stroke:none}
-.tx-front{stroke:var(--muted);stroke-width:1;stroke-dasharray:1 5;opacity:.65}
-.tx-leader{stroke-width:1}
-.tx-plot .tx-muted{opacity:.16}
-.tx-stops button{position:absolute;height:44px;background:transparent;padding:0;border:0;border-radius:9px;font-size:14px;font-weight:bold;line-height:1.35}
-.tx-stops button span{display:inline-block;max-width:100%;padding:3px 6px;border-radius:7px;white-space:nowrap;background:var(--panel)}
-.tx-stops button:is(:hover,:focus-visible) span{color:var(--accent);background:var(--accent-bg)}
-.tx-stops button[aria-pressed=true] span{background:var(--text);color:var(--panel)}
-.tx-base{gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:5px}
-.tx-base input{flex:1;min-width:80px;height:44px;margin:0;accent-color:var(--accent);cursor:pointer}
-.tx-today{flex-wrap:wrap;justify-content:end;gap:14px;margin-left:auto}
-.tx-today a{font-size:14px;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:3px}
-.tx-today a:first-child{font-weight:bold}
-.tx-read{max-width:800px;margin:14px 0;padding:12px 18px;background:var(--panel);border:1px solid var(--line);border-inline-start-width:5px;border-radius:10px}
-.tx-read h3{margin:3px 0 6px;font-size:20px}
-.tx-read a{display:inline-block;min-height:44px;padding-block:10px}
-.tx-read .tv-rel{margin-bottom:0}
-.tx-read .tv-rel .tv-line{margin-top:15px}
-@media(max-width:760px){
-  .tx-fields{flex-wrap:nowrap;overflow-x:auto;margin:8px -12px;padding:2px 12px;scroll-padding:12px}
-  .tx-fields button{flex:none}
-  .tx-frame{margin-inline:-12px;border-inline:none;border-radius:0;padding:8px 9px 0}
-  .tx-base{gap:0 10px}
-  .tx-today{gap:10px}
-  .tx-controls{gap:4px}
-  .tx-controls button:nth-child(2){margin-right:2px}
-  .tx-controls button:last-child{padding-inline:7px}
-  .tx-read{padding:10px 12px}
-}
+/* The rest of the map, including the scale and gestures, is shared with Lanes. */
+.tv-routes path{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.65}
+[data-design=metro] .tv-routes path{stroke-width:5;opacity:.86}
+[data-design=metro] .tv-dot{background:var(--panel);border:3px solid var(--ink);width:15px;height:15px}
+[data-design=metro] .transfer .tv-dot:after{content:"";position:absolute;inset:-7px;border:2px solid var(--text);border-radius:50%}
+.tv-n .tv-lb{padding-inline:3px}
+.tv-n .tv-lb:not(.wrapped){box-shadow:0 0 0 3px var(--panel)}
+.tv-n .tv-dot{background:var(--ink)}
+.tv-n.current .tv-dot{background:var(--accent);border-color:var(--panel)}
+.tv-stem{stroke:var(--muted)}

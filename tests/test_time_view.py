@@ -99,8 +99,9 @@ def browser_suite(files):
                     page.reload()
                     page.evaluate("document.fonts.ready")
                 nodes = page.locator(".tv-n")
-                assert 5 <= nodes.count() <= 18
-                assert not page.locator(".tv-edges .tv-e").count()
+                assert nodes.count() == 6
+                assert page.locator(".tv-edges .tv-e").count() == 1
+                assert page.locator(".tv-n[aria-current=true]").count() == 1
                 assert not page.evaluate(CHECK)
                 if Path("/shots").is_dir():
                     page.screenshot(path=f"/shots/{lang}-{width}.png")
@@ -114,7 +115,7 @@ def browser_suite(files):
                 assert not page.evaluate(CHECK)
                 page.keyboard.press("Escape")
                 assert page.locator(".tv-n:focus").count()
-                page.locator('[data-subject="earth"]').click()
+                page.locator('.tv-subject').select_option('earth')
                 assert page.locator(".tv-stage.single").count()
                 assert not page.evaluate(CHECK)
                 page.locator(".tv-stage").focus()
