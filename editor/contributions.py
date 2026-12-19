@@ -38,10 +38,10 @@ def upgrade(db):
     db.execute("CREATE INDEX IF NOT EXISTS intake_queue ON intake(state,project,kind)")
 
 
-def spaces(store):
+def spaces(store, *, released=True):
     """Allow only explicitly open canonical manuscripts, even for privileged users."""
     for label, sp in (store.proposals or {}).get("spaces", {}).items():
-        if (sp["kind"] != "paper" or not sp.get("released_version")
+        if (sp["kind"] != "paper" or (released and not sp.get("released_version"))
                 or sp.get("wlf_text") or label in store.blind | store.private
                 or sp["docs"] != [sp["doc"]] or sp["main"].resolve() != store.roots.get(label)
                 or (sp["main"] / sp["doc"]).is_symlink()

@@ -13,7 +13,14 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "editor"))
 import accounts
 import identity as ids
-import account_fixtures
+
+
+def issue_invitation(db, role, projects):
+    """Call inside the caller's write transaction. Only the digest persists."""
+    uid = ids.grant(db, role, projects) if projects else None
+    code = ids.secret()
+    db.execute("INSERT INTO invites VALUES(?,?,?)", (ids.digest(code), uid, time.time()+86400))
+    return uid, code
 
 
 def export(db, repo):
@@ -78,6 +85,7 @@ def preview(source, target):
 
 
 def main():
+    import account_fixtures
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["migrate","create-author","invite","testusers","export"])
     parser.add_argument("--db", default=accounts.DB, type=Path)
@@ -122,11 +130,8 @@ def main():
                        or origin.path.strip("/") or origin.query or origin.fragment):
             parser.error("Use an HTTPS origin")
 
-        uid = ids.grant(db, "author", a.project or ["*"]) if author else None
-        if not author and a.project:
-            uid = ids.grant(db, a.role, a.project)
-        code = ids.secret()
-        db.execute("INSERT INTO invites VALUES(?,?,?)", (ids.digest(code), uid, time.time()+86400))
+        _, code = issue_invitation(db, "author" if author else a.role,
+                                   (a.project or ["*"]) if author else a.project)
         account_fixtures.write_private(a.out, a.origin.rstrip("/")+"/edit/i/"+code if author else code)
 
 

@@ -4,6 +4,7 @@
   "features": {
     "farsi_texts": false,
     "git_guide": false,
+    "owner_invites": false,
     "co_writers": false,
     "inbox": false,
     "inbox_decisions": false,

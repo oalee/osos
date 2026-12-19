@@ -651,8 +651,13 @@ class Store:
             return False
         if label in user.get("blocked_papers", ()):
             return False
-        if user.get("account") and self.scoped_user(user.copy(), label)["role"] == "reader":
-            return False
+        if user.get("account"):
+            role = self.scoped_user(user.copy(), label)["role"]
+            if role == "reader":
+                return False
+            if role == "co_writer" and (not features.enabled(self.cfg, "co_writers")
+                                        or label not in dict(contributions.spaces(self, released=False))):
+                return False
         if label in self.paper_labels and (user.get("guest") or user.get("sandbox")):
             return False   # an open paper's own text is for invited people, never for a guest
         if label in self.copies and user.get("account"):
@@ -671,7 +676,11 @@ class Store:
         "reviewer_hide" {root label: [globs]} lists the ones she may not. Globs match the path inside the root. Refused on the server (403), not only left out of the list."""
         if self.plain_root(label):
             return rel != fa_room.DOC or not fa_room.canonical(self.roots[label])
-        if self.scoped_user(user.copy(), label).get("role") != "reviewer":
+        role = self.scoped_user(user.copy(), label).get("role")
+        if role == "co_writer" and user.get("account"):
+            space = dict(contributions.spaces(self, released=False)).get(label)
+            return not space or rel != space["doc"]
+        if role != "reviewer":
             return False
         import fnmatch
         allow = (self.cfg.get("reviewer_files") or {}).get(label)

@@ -33,7 +33,9 @@ EMAIL = os.getenv("OSOS_NOTIFICATION_EMAIL") == "1"
 if os.getenv("OSOS_PASSKEYS") == "1":
     raise RuntimeError("TODO verify WebAuthn registration, origin, RP ID, challenge and user verification")
 HANDLE = re.compile("[a-z][a-z0-9-]{2,31}")
-SCHEMA = """
+ROLES_SQL = """CREATE TABLE roles(uid TEXT REFERENCES accounts, project TEXT, role TEXT CHECK(role IN
+ ('reader','reviewer','co_writer','author','maintainer')), PRIMARY KEY(uid,project))"""
+SCHEMA = f"""
 CREATE TABLE accounts(id TEXT PRIMARY KEY REFERENCES grants(uid), handle TEXT UNIQUE,
  display_name TEXT, created REAL NOT NULL, test INTEGER DEFAULT 0, ai INTEGER DEFAULT 0,
  disabled INTEGER DEFAULT 0, email TEXT, about TEXT DEFAULT '', about_fa TEXT DEFAULT '',
@@ -41,8 +43,7 @@ CREATE TABLE accounts(id TEXT PRIMARY KEY REFERENCES grants(uid), handle TEXT UN
  listed INTEGER DEFAULT 1);
 CREATE TABLE credentials(uid TEXT PRIMARY KEY REFERENCES accounts, password TEXT NOT NULL);
 CREATE TABLE recovery(digest TEXT PRIMARY KEY, uid TEXT REFERENCES accounts);
-CREATE TABLE roles(uid TEXT REFERENCES accounts, project TEXT, role TEXT CHECK(role IN
- ('reader','reviewer','author','maintainer')), PRIMARY KEY(uid,project));
+{ROLES_SQL};
 CREATE TABLE invites(digest TEXT PRIMARY KEY, uid TEXT REFERENCES accounts, expires REAL);
 CREATE TABLE reservations(skeleton TEXT PRIMARY KEY, uid TEXT REFERENCES accounts);
 ALTER TABLE sessions ADD COLUMN persistent INTEGER DEFAULT 0;
@@ -132,7 +133,17 @@ def upgrade(db):
         number INTEGER PRIMARY KEY AUTOINCREMENT, uid TEXT NOT NULL REFERENCES accounts,
         receipt_hash TEXT NOT NULL, round INTEGER NOT NULL)""")
     db.execute("CREATE INDEX IF NOT EXISTS patch_owner ON patch_pages(uid,number)")
+    db.execute("""CREATE TABLE IF NOT EXISTS paper_invitations(
+        request TEXT PRIMARY KEY, issuer TEXT REFERENCES accounts, uid TEXT UNIQUE REFERENCES accounts,
+        project TEXT NOT NULL, role TEXT NOT NULL, created REAL NOT NULL, revoked REAL)""")
     if db.execute("SELECT 1 FROM sqlite_master WHERE name='accounts'").fetchone():
+        # Widen the original CHECK only on an explicit stopped-store upgrade.
+        sql = db.execute("SELECT sql FROM sqlite_master WHERE name='roles'").fetchone()[0]
+        if "'co_writer'" not in sql:
+            db.execute("ALTER TABLE roles RENAME TO previous_roles")
+            db.execute(ROLES_SQL)
+            db.execute("INSERT INTO roles SELECT uid,project,role FROM previous_roles")
+            db.execute("DROP TABLE previous_roles")
         return
     for sql in SCHEMA.split(";"):
         db.execute(sql)
@@ -187,7 +198,7 @@ def person(db, uid):
     blocked = [r[0] for r in db.execute("SELECT project FROM paper_blocks WHERE uid=?", (uid,))]
     # For unscoped calls never infer site authority from a paper role.
     role = "author" if roles and set(roles.values()) <= {"maintainer", "author"} else (
-        "reviewer" if "reviewer" in roles.values() else "reader")
+        "reviewer" if "reviewer" in roles.values() else "co_writer" if "co_writer" in roles.values() else "reader")
     u.update(account=handle, name=name, test=bool(test), blocked_papers=blocked,
              test_account=bool(test), role=role, roots=list(roles), roles=roles)
     return u

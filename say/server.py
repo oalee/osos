@@ -42,10 +42,10 @@ from urllib.parse import parse_qsl, urlsplit
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 if __package__:
-    from . import join_requests, receipts, status_page, note_form, notes
+    from . import join_requests, receipts, status_page, note_form, notes, discussion
 else:
     sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    import join_requests, receipts, status_page, note_form, notes
+    import join_requests, receipts, status_page, note_form, notes, discussion
 
 PENDING = join_requests.DEFAULT_PENDING
 INVITES = None            # private invites file (tools/chipin.py); default: invites.json next to the queue
@@ -457,9 +457,46 @@ class H(BaseHTTPRequestHandler):
         except (ValueError, KeyError, OSError, join_requests.sqlite3.Error):
             return status_page.send(self, status_page.page(lang, answer_days(), {'state': 'unavailable'}), 400)
 
+    def discussion(self, n=None):
+        if not discussion.enabled(CHIPIN, SITE):
+            return self.send(403, {"enabled": False})
+        if limited("discussion:" + self.addr(), 60) or n is not None and limited(self.addr()):
+            return self.send(429, {"ok": False})
+        try:
+            if n is None:
+                query = self.path.partition("&")[2]
+                args = join_requests.unique(parse_qsl(query, strict_parsing=True, max_num_fields=2))
+                item = discussion.target(args["item"])
+                if args["lang"] not in ("en", "fa"):
+                    raise ValueError()
+                with discussion.queue(PENDING) as db:
+                    html = discussion.render(db, item, args["lang"])
+                return self.send(200, {"html": html})
+            if (n > MAX_BODY or self.headers.get("Transfer-Encoding")
+                    or len(self.headers.get_all("Content-Length", [])) != 1
+                    or self.headers.get_content_type() != "application/json"
+                    or self.headers.get("Sec-Fetch-Site", "same-origin") != "same-origin"
+                    or self.headers.get("X-OSOS-Discussion") != "1"):
+                return self.send(403, {"ok": False})
+            data = json.loads(self.rfile.read(n), object_pairs_hook=join_requests.unique)
+            if not isinstance(data, dict):
+                raise ValueError()
+            item = discussion.target(data.pop("item"))
+            if paused_until():
+                return self.send(503, {"ok": False})
+            with discussion.queue(PENDING, write=True) as db:
+                discussion.submit(db, item, data)
+            return self.send(202, {"ok": True})
+        except (ValueError, KeyError, RecursionError):
+            return self.send(400, {"ok": False})
+        except (OverflowError, OSError, join_requests.sqlite3.Error):
+            return self.send(503, {"ok": False})
+
     def do_GET(self):
         if self.path.split("?")[0].rstrip("/") == "/say":
             q = self.path.partition("?")[2]
+            if q.partition("&")[0] == "discussion":
+                return self.discussion()
             if q.partition('&')[0] in ('note', 'note='):
                 return note_form.respond(self, PENDING, CHIPIN, SITE, limited)
             if q in ('join-form', 'join-form&lang=en', 'join-form&lang=fa'):
@@ -516,6 +553,8 @@ class H(BaseHTTPRequestHandler):
         if n < 0 or n > MAX_EDIT_BODY:
             return self.send(413, {"error": "That message is too long."})
         try:
+            if self.path == '/say?discussion':
+                return self.discussion(n)
             if self.path in ('/say?note', '/say?status', '/say?join-form', '/contribute/status/'):
                 return self.receipt_post(n)
             d = json.loads(self.rfile.read(n) or b"{}", object_pairs_hook=join_requests.unique)
@@ -537,7 +576,7 @@ class H(BaseHTTPRequestHandler):
         if clean(d.get("website", ""), 200):           # honeypot: looks like success, stores nothing
             return self.send(200, {"ok": True, "time": now.strftime("%H:%M")})
         project, part, kind = (clean(d.get(k, ""), 60) for k in ("project", "part", "kind"))
-        if project == "note":  # reserved for the plain, switch-gated receipt route
+        if project in ("note", "discussion"):  # reserved for the plain, switch-gated receipt route
             return self.send(403, {"enabled": False})
         if project == "reply":
             return self.reply(d, clean(d.get("part", ""), 60), kind, now)
