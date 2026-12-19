@@ -366,8 +366,21 @@ def scheduled(db):
     return list(db.execute("SELECT * FROM scheduled ORDER BY rowid DESC"))
 
 
+def reserved_keys(pending):
+    return {k for job in pending for k in json.loads(job["members"])}
+
+
+def proposal_scheduled(store, fid, change, parts):
+    """Match the exact editor entry used by collect, including the reviewed wording."""
+    if not enabled(store):
+        return False
+    key = digest(["editor", [fid, change["id"]], (change, parts)])
+    with journal(store) as db:
+        return key in reserved_keys(scheduled(db))
+
+
 def groups(entries, pending):
-    reserved = {k for job in pending for k in json.loads(job["members"])}
+    reserved = reserved_keys(pending)
     result = defaultdict(list)
     for key, entry in entries.items():
         if key not in reserved:
@@ -430,6 +443,11 @@ def present(store, user, group=None):
         if db and db.execute("SELECT 1 FROM sqlite_master WHERE name='delivered'").fetchone():
             last = db.execute("SELECT max(day) FROM delivered WHERE actor=?", (user["id"],)).fetchone()[0]
     current = groups(entries, pending)
+    if pending and view.get("review_order"):
+        booked = {(link["fid"], link["tid"]) for key in reserved_keys(pending)
+                  if key in entries and entries[key]["source"] == "editor"
+                  and (link := entries[key]["link"])}
+        view["review_order"] = [row for row in view["review_order"] if (row["fid"], row["tid"]) not in booked]
     if group:
         keys = current.get(group)
         if not keys:

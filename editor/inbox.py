@@ -408,6 +408,8 @@ def project(store, user, opening=None, *, count_only=False, sources=None):
             extra["following"] = following.events(store, user)
         except (OSError, ValueError, TypeError, KeyError, sqlite3.Error):
             errors.add("following")
+    if any(role == "author" and review_session.eligible(store, fid) for fid, role in documents.items()):
+        extra["review_available"] = True
     if order:
         extra["review_order"] = sorted(order, key=lambda x: (x["at"], x["fid"], x["tid"]))
     return dict(**extra, waiting=sorted(waiting.values(), key=lambda r: r["at"]),
