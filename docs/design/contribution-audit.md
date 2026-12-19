@@ -15,7 +15,7 @@ Rank reflects the cost of following a misleading instruction, then how often a n
 | 1 · P0 | Join as a reader, save codes, choose Make or open my copy. Settings enumerated readable papers even when copying was closed. | **Fixed.** Use the same allowed copies as the editor. Explain reviewer access before joining and offer Contribute from settings. Retain invited and explicitly enabled access. | 13–17, after-signup, after-account |
 | 2 · P0 | With numbered proposals enabled, open proposal 1 from the editor. Its URL is also the first public history comparison. The server can show a different change, or a 404. Copy settings and comparisons also miss the editor mount. | **Fixed.** Use the existing editor mount for proposal and copy links, the Copies breadcrumb and redirects after a decision. Keep Original paper and public history on their static routes. | 12, 21–28, 29–35 |
 | 3 · P0 | Pick Check or review. Check one claim led to a list. Reproduce a result led to “No results recorded yet.” Both were marked Open. | **Fixed.** Respect enabled note kinds. Require a matching public statement and recipe for reproduction. Keep the read-only destinations and show the invitation requirement for full reviews. | 03-review, 09, 69-claim-list, after-review |
-| 4 · P0 | In the new-account fixture, submit a copy and admit it. The status changes from held to waiting. There is no numbered private page for this submission. | **Open.** Show the existing private status from the contributor’s account after admission. Explain who acts next. Test a return and a second round for that same reader before offering them. | 73–75, compare 21–27 |
+| 4 · P0 | In the new-account fixture, submit a copy and admit it. The status changes from held to waiting. There is no numbered private page for this submission. | **Fixed in JOURNEY-FIX.** The contributor can follow the same proposal from first look through revision and a decision. See items 3, 5 and 7 below. | 73–75, compare 21–27 |
 | 5 · P1 | At 375 px the direct desktop link disappears. The in-page link was in the final group of links. From Contribute the paper guide was inside How taking part grows. | **Fixed.** Move the English link to the introduction. Link directly to the paper section. Joining from Contribute or Papers now returns to that page after confirmation. The specific copy flow still carries its paragraph. | 01-home, 01-link, 02, 08, after-home, after-door |
 | 6 · P1 | Read a paragraph and try reporting an error, fixing wording or adding a source. The first availability cue came after the click. | **Fixed.** Show the closed state at the paragraph. With mixed availability, label just the closed actions. Keep the passage in each destination. | 07, after-passage, 40–41 |
 | 7 · P1 | Finish a review. When zero actions are waiting, the account menu can lose For you, including access to the contributor’s own outcomes. | **Fixed.** Keep the link for an available inbox at zero, reserve the badge for positive counts and omit the link when unavailable. | 22-inbox, 27-inbox, after-inbox |
@@ -73,6 +73,33 @@ These are the journeys in [Contribution journeys](contribution-journeys.md) §4�
 | FP-12 · Return and credit | P1. For you separates work waiting for me from my submissions. A decision can sit in the latter at zero. The public credit check used an approved review snapshot. It showed “Reviewed by Silver Ash” on version 2. A receipt claim and name removal used a separate ledger. | Fixed the zero-count link. Show the release or review destination once published. 11, 22-inbox, 27-inbox, 47, 65–68 |
 | FP-13/14 · Language and full browser | P0 verification gap. The plain-text language journey is paused. The member first look and invited rounds ran in separate fixtures. | Before enabling the loop, follow one new account through moderation, return, a second round, decision and update in a modern browser at both widths. Verify a second reader cannot see the private copy. |
 
+## JOURNEY-FIX · 20 December 2026
+
+The original observations above describe the audit build. The follow-up started from main `c7a32cf0` and merged CONTRIB-AUDIT `66d23054` first. The table records the result in offline fixtures. All optional switches remain off in the checked-in configuration.
+
+| # | Journey | Status and regression coverage |
+|---|---|---|
+| 1 | Copy and proposal links and redirects | **Fixed by CONTRIB-AUDIT.** The forwarded prefix survives copy creation and proposal decisions. Numbered links use the editor mount. Covered by the audit route tests. |
+| 2 | Who can moderate | **Fixed.** A signed-in, non-AI author or maintainer with the current grant and session can act without a server-wide person setting. Invalid decisions show an HTML page. The first-look test also exercises AI refusal. |
+| 3 | Ask, revise and resend | **Fixed.** The copy banner and private inbox show the reason. The member test returns green, sends red as round 2 of proposal 1 and verifies the accepted text. |
+| 4 | Another member comments | **Fixed behind `proposal_comments`.** Discussion is available to signed-in members only on an approved public revision. The first contribution waits for moderation. The discussion test checks private messages, a second account, anonymous access and withdrawal of public visibility. |
+| 5 | Contributor inbox and decided page | **Fixed.** Members see their own contributions. Admitted senders can read the numbered outcome without access to the manuscript editor. The partial decision test checks both pages and the reason. |
+| 6 | First-look preview and reasons | **Fixed.** The preview uses word differences and omits empty claim lists. Admission accepts an empty reason. Declining or asking for changes needs an explanation. The first-look and return tests cover the controls and server rules. |
+| 7 | Missing and repeated first looks | **Fixed.** Both inboxes link to pending public saves. The member test verifies a resend goes to review without another intake hold. Public visibility still needs separate approval of each snapshot. |
+| 8 | Ask for changes in For you | **Fixed.** R opens the reason field for an eligible proposal. Confirmation queues the request. The keyboard test and scheduled delivery test cover both steps. |
+| 9 | Review detail and outcome time | **Fixed.** Only changed words are marked. The footer gives the next on-site delivery date and UTC time. The fixture checks the transition from evening to 06:00 UTC the next day. |
+| 10 | Phone controls and counts | **Fixed in source.** Changes stays visible at 375 px and the toolbar can wrap. The CSS check and simulated review bar cover one open suggestion alongside returned and withdrawn ones. A modern phone browser remains to be checked. |
+| 11 | Return after sign-up | **Fixed by CONTRIB-AUDIT for Papers and Contribute.** Extended to other allowed language paths. The audit tests follow recovery-code confirmation and omit unrelated query parameters. Explicit paragraph links keep their target. |
+| 12 | Paper entry when copies open | **Fixed.** A signed-in member with permission sees Make your copy even if the static page predates the switch. The paper-bar test starts with an empty slot. |
+| 13 | Reused pen name | **Fixed.** After the sign-up checks, a reserved name gets specific feedback and a suggested alternative. The test joins successfully with that suggestion. |
+| 14 | Account labels and owner actions | **Fixed.** Account actions occupy separate lines. Copy links use paper names. Owners do not get a copy prompt for their own paper. The account test checks the labels and both menus. |
+
+**Routing.** No Caddyfile change is needed. The existing `handle_path /edit/*` rule strips the prefix and forwards it to the editor. Keep the static history URL described above. A second rule for bare numbered changes would intercept the public version comparison.
+
+**Checks.** Run `python3 -B tests/test_journey_fix.py` and `python3 -B tests/test_contribution_audit.py` with Node available for their interface tests. The connected fixture uses separate account sessions, the HTTP handlers, an in-memory decision journal and a simulated clock. The test changes no live data. The editor build was checked in memory.
+
+The Docker runner now mounts Beautiful Soup and its dependencies read-only and archives the delivery fixtures and reference data. The project scenario checks that the template remains readable while submission is closed. All 19 delivery checks passed outside Docker, using in-memory storage for the join test. The 26 signed-out paths were checked separately with in-memory page output. The scratch directory was unavailable, so the Docker and full browser runs remain unverified.
+
 ## Evidence and limits
 
 - Reviewed the requested READY dependencies together at `25142c5f`. I used the repository switches, open registration and a disposable SQLite database. I exercised enabled features separately using the repository’s test fixtures. No production service, account, invitation, queue or manuscript was used. WLF stayed outside collaborative editing.
@@ -83,6 +110,8 @@ These are the journeys in [Contribution journeys](contribution-journeys.md) §4�
 - Run `python3 -B tests/test_contribution_audit.py` for the focused regressions. Use `python3 -B tests/test_site_routes.py` on a host with a writable scratch directory and loopback sockets. The route-only subset and isolated editor startup ran here. The full account, copy, proposal, return, update, review and credit scenarios are in the existing offline suites listed in the handoff.
 
 ## Decisions for the author
+
+- Decide whether to pilot member discussion on approved public proposals and who will moderate it. Keep `proposal_comments`, `public_copies` and `proposal_pages` off until approved. The comment audience is signed-in members. Private reviewer messages stay separate.
 
 - Which paper, if any, should accept private reader copies and comments first, and who will handle first looks and appeals? Leave the collaboration switches off until a new member can follow the same submission to a decision.
 - Which receipt channels can be served and staffed, including during pauses? Confirm an answer window and a working private status route before accepting notes, sources, reviews or reproduction reports.
