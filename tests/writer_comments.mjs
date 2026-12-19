@@ -17,6 +17,7 @@ class Element {
   append(...items) { this.children.push(...items); }
   appendChild(item) { this.append(item); }
   replaceChildren(...items) { this.children = items; }
+  querySelector() { return null; }
   setAttribute() {}
   getAttribute(k) { return k === 'data-paper' ? 'sample' : ''; }
   showModal() {}
@@ -46,21 +47,29 @@ for (const signed of [false, true]) {
 
 for (const signed of [false, true]) {
   const bar = el();
+  const links = ['', 'p-intro-1'].map(anchor => {
+    const next = '/edit/?do=copy&paper=sample&lang=en' + (anchor ? '#' + anchor : '');
+    return el('a', { dataset: { copy: anchor }, href: '/account/?' + new URLSearchParams({ next }),
+      textContent: anchor ? 'Change this paragraph in your copy' : 'Make your copy' });
+  });
+  const original = links.map(link => link.href);
+  bar.append(links[0]);
+  bar.querySelector = selector => selector === '[data-copy]' ? links[0] : null;
   const document = { documentElement: {}, getElementById: () => bar, createElement: el,
-    querySelectorAll: () => [] };
+    querySelectorAll: selector => selector === 'a[data-copy]' ? links : [] };
   const fetch = async path => {
     const data = path.includes('activity') ? { propose_url: '/edit/#paper=sample' }
       : path === '/edit/api/me?paper=sample'
-        ? (signed ? { proposals: { slug: 'sample', copy_only: true, kind: 'paper' } } : null)
+        ? (signed ? { account: 'reader', features: { open_copies: true },
+          proposals: { slug: 'sample', copy_only: true, kind: 'paper', copy: 'Private label' } } : null)
         : { signup: 'open', may_copy: true };
     return { ok: !!data, json: () => data };
   };
   runInNewContext(reader, { document, fetch, window: {}, URLSearchParams });
   await tick();
-  const link = bar.children[0].children[0];
-  assert.equal(link.textContent, 'Make your copy');
-  const next = signed ? link.href : new URL(link.href, 'https://test.invalid').searchParams.get('next');
-  assert.equal(next, '/edit/#fork=sample&lang=en');
+  assert.equal(links[0].textContent, signed ? 'Go to my copy' : 'Make your copy');
+  assert.deepEqual(links.map(link => link.href), signed
+    ? ['/edit/#fork=sample&lang=en&anchor=', '/edit/#fork=sample&lang=en&anchor=p-intro-1'] : original);
 }
 
 globalThis.document = { body: el() };

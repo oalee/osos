@@ -18,7 +18,8 @@ Run by tools/build_hooks/zzzzzzzzzzzzz-paper-workspace.sh after the papers hook 
 """
 import json, re, subprocess, sys
 from pathlib import Path
-from urllib.parse import quote
+from html import escape
+from urllib.parse import quote, urlencode
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "editor"))
@@ -27,9 +28,11 @@ import proposals  # noqa: E402  (stdlib only)
 EDIT = "/edit/"
 
 
-def allowed_papers():
+def allowed_papers(*, copies=False):
     """{slug: (root label, document)} of the papers where people may write from the reading page"""
     cfg = json.loads((ROOT / "editor/config.json").read_text())
+    if copies and cfg.get("features", {}).get("open_copies") is not True:
+        return {}
     p = cfg.get("proposals") or {}
     if not isinstance(p, dict):
         return {}
@@ -38,6 +41,13 @@ def allowed_papers():
     for label in p.get("allow") or []:
         meta = (p.get("papers") or {}).get(label) or {}
         r = roots.get(label) or {}
+        if copies:
+            version = meta.get("released_version")
+            if (not r or type(version) is not int or version <= 0 or meta.get("wlf_text")
+                    or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", meta.get("slug") or "")
+                    or not re.fullmatch(r"[\w.\-]+\.md", meta.get("doc") or "")
+                    or proposals.forbidden(r.get("bib"), cfg.get("projects", {}).get(label))):
+                continue
         if not meta.get("slug") or proposals.forbidden(label, r.get("path"), meta.get("slug"), meta.get("doc")) or label in cfg.get("private_roots", []) or label in cfg.get("blind_roots", []):
             continue
         out[meta["slug"]] = (label, meta["doc"])
@@ -95,13 +105,40 @@ def activity(slug, rec, dist, allow):
     }
 
 
+def copy_links(html, slug, lang):
+    """Keep links outside the quoted paragraph. Only public slugs and anchors travel."""
+    fa = lang == "fa"
+
+    def button(anchor=""):
+        target = f"/edit/?do=copy&paper={slug}&lang={lang}" + ("#" + anchor if anchor else "")
+        href = "/account/?" + urlencode(dict(lang=lang, next=target))
+        if anchor:
+            words = "این بند را در نسخهٔ خودتان تغییر دهید" if fa else "Change this paragraph in your copy"
+            style = "pb-jump"
+        else:
+            words = "نسخهٔ خودتان را بسازید" if fa else "Make your copy"
+            style = "pb-btn pb-propose"
+        return f'<a class="{style}" data-copy="{anchor}" href="{escape(href)}">{words}</a>'
+
+    marker = f'<div id="paper-bar" data-paper="{slug}">'
+    if (marker not in html or 'data-copy=""' in html or proposals.forbidden(slug)
+            or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug)):
+        return html
+    html = html.replace(marker, marker + button() + " ", 1)
+    return re.sub(r'(<p id="(p-[a-z0-9-]+-[1-9][0-9]*)">.*?</p>)(<div class="rp-note"[^>]*>)?',
+                  lambda m: m[1] + (m[3] or "") + button(m[2]) + (" · " if m[3] else ""), html, flags=re.S)
+
+
 def inject(dist):
     """link the script and the style into every built page with the bar's slot (once)"""
     n = 0
+    copies = allowed_papers(copies=True)
     for f in list((dist / "en").rglob("index.html")) + list((dist / "fa").rglob("index.html")):
         t = f.read_text(encoding="utf-8", errors="replace")
         if 'id="paper-bar"' not in t or "paper-bar.js" in t:
             continue
+        if f.parent.name in copies:
+            t = copy_links(t, f.parent.name, f.relative_to(dist).parts[0])
         add = '<link rel="stylesheet" href="/en/_app/paper-bar.css"><script defer src="/en/_app/paper-bar.js"></script>'
         t = t.replace("</head>", add + "</head>", 1) if "</head>" in t else t + add
         f.write_text(t, encoding="utf-8"); n += 1
@@ -112,9 +149,12 @@ def main(dist):
     dist = Path(dist)
     api = json.loads((dist / "api/papers.json").read_text())
     allow = allowed_papers()
+    copies = allowed_papers(copies=True)
     lists = json.loads((ROOT / "editor/config.json").read_text()).get("features", {}).get("issue_lists") is True
     for slug, rec in api["papers"].items():
         a = activity(slug, rec, dist, allow)
+        if slug in copies:
+            a.update(propose_url=EDIT + "#paper=" + slug, report_url=None)
         if lists and slug in allow:
             import paper_lists
             paper_lists.build(ROOT, dist, slug, rec, a)

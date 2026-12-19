@@ -266,7 +266,7 @@ export function Add({ g, kind, params }: { g: G; kind: string; params: URLSearch
           <Remember value={remember} change={setRemember} />
           <p class="muted small">{s?.name ? "You write as " + s.name + ". " : "You get a made-up name. No account needed. "}A person reads it before it shows{s?.answer_days ? ", usually within " + s.answer_days + " days" : ""}. It is public once approved.</p>
           {err && <p class="err" role="alert">{err}</p>}
-          <p class="acts"><button type="submit" class="btn" disabled={busy || !ok}>{ok ? "Send for review" : "Writing opens soon"}</button><a class="ghost" href={f.on ? href("/r/" + f.on) : "#/people"}>Cancel</a></p>
+          <p class="acts"><button type="submit" class="btn" disabled={busy || !ok}>{ok ? "Send" : "Writing opens soon"}</button><a class="ghost" href={f.on ? href("/r/" + f.on) : "#/people"}>Cancel</a></p>
         </form>
       )}
     </div>

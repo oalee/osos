@@ -13,13 +13,15 @@ from urllib.parse import parse_qs, urlencode, urlparse
 import accounts
 import auth
 import contributions
+import features
 import identity as ids
 
 SESSION = "__Host-osos_session"
 CSRF = "__Host-osos_form"
 SETUP = "__Host-osos_setup"
 ACTIONS = {"confirm", "login", "signup", "recover", "profile", "password", "delete", "logout", "everywhere",
-           "report", "inbox"}
+           "report", "inbox", "copy"}
+COPY = re.compile(r"/edit/\?do=copy&paper=([a-z0-9-]+)&lang=(en|fa)(?:#(p-[a-z0-9-]+-[1-9][0-9]*))?")
 
 
 def cookie(request, key):
@@ -51,12 +53,14 @@ def me(request, store):
         return request.send(403, {})
     session = cookie(request, SESSION)
     user = auth.user_for_cookie(session)
+    paper = parse_qs(urlparse(request.path).query).get("paper")
+    flags = {"features": {"open_copies": features.enabled(store.cfg, "open_copies")}} if paper else {}
     if not user or not user.get("account"):
-        info = {"signed_in": False}
+        info = dict(signed_in=False, **flags)
         if ids.signup_mode(store.cfg) == "open":
             info["signup"] = "open"
-            paper = parse_qs(urlparse(request.path).query).get("paper")
-            if paper and any(paper == [sp["slug"]] for _, sp in contributions.spaces(store)):
+            if (features.enabled(store.cfg, "open_copies") and paper
+                    and any(paper == [sp["slug"]] for _, sp in contributions.spaces(store))):
                 info["may_copy"] = True
         return request.send(200, info)
     waiting = None
@@ -84,7 +88,7 @@ def me(request, store):
     return request.send(200, dict(signed_in=True, handle=user["account"], display_name=user["name"],
                                   platform_proposals=features.enabled(store.cfg, "platform_proposals"),
                                   test_account=user["test"], waiting=waiting, can_decide=can_decide, can_edit=bool(available),
-                                  profile_ready=ready, logout_csrf=csrf(nonce, session, "logout"), **extra), headers=headers)
+                                  profile_ready=ready, logout_csrf=csrf(nonce, session, "logout"), **flags, **extra), headers=headers)
 
 
 def invitation_info(setup, t):
@@ -102,12 +106,32 @@ def invitation_info(setup, t):
 
 
 def destination(value, fallback, store=None):
-    match = re.fullmatch(r"/edit/#fork=([a-z0-9-]+)&lang=(en|fa)", value)
-    if store and match and any(sp["slug"] == match[1] for _, sp in contributions.spaces(store)):
+    match = COPY.fullmatch(value) or re.fullmatch(r"/edit/#fork=([a-z0-9-]+)&lang=(en|fa)", value)
+    if (store and match and features.enabled(store.cfg, "open_copies")
+            and any(sp["slug"] == match[1] for _, sp in contributions.spaces(store))):
         return value
     if re.fullmatch(r"/(?:en|fa|edit)/(?:[a-zA-Z0-9._-]+/)*", value) and ".." not in value:
         return value
     return fallback
+
+
+def profile_address(name):
+    key = ids.account_names.login_key(name)
+    address = re.sub("[^a-z0-9]+", "-", key)[:32].strip("-")
+    return address if ids.valid_handle(address) else "reader-x" + secrets.token_hex(4)
+
+
+def copy_reader(shell, rows, fa):
+    """The fragment scrolls to the actual private copy even without the editor JS."""
+    title = "نسخهٔ خصوصی شما" if fa else "Your private copy"
+    hint = "برای ویرایش، جاوااسکریپت را روشن کنید." if fa else "Turn on JavaScript to edit."
+    text = "".join(f'<p id="{esc(row["anchor"])}">{esc(row["text"])}</p>' for row in rows)
+    reader = ('<noscript><style>body > :not(noscript){display:none!important}'
+              'main{max-width:42rem;margin:auto;padding:1rem;overflow-wrap:anywhere}'
+              'p:target{background:var(--warn-bg);outline:2px solid var(--accent)}</style>'
+              f'<main><header lang="{"fa" if fa else "en"}" dir="auto"><h1>{title}</h1>{hint}</header>'
+              f'{text}</main></noscript>')
+    return shell.replace(b"<body>", b"<body>" + reader.encode(), 1)
 
 
 def page(request, route, store, api_error):
@@ -115,16 +139,47 @@ def page(request, route, store, api_error):
         return request.send(404, {})
     action = route.path.removeprefix("/account/").rstrip("/")
     mode = ids.signup_mode(store.cfg)
+    if action == "join" and mode == "open":
+        action = "signup"
     if action and action not in ACTIONS:
         return request.send(404, {})
     fa = parse_qs(route.query).get("lang") == ["fa"]
     lang = "fa" if fa else "en"
     suffix = "?lang=fa" if fa else ""
-    target = destination(parse_qs(route.query).get("next", [""])[0], "", store)
+    targets = parse_qs(route.query).get("next", [])
+    target = destination(targets[0], "", store) if len(targets) == 1 else ""
+    if not action and not target and len(targets) == 1 and COPY.fullmatch(targets[0]):
+        return request.send(404, {})
     def t(en, persian):
         return persian if fa else en
 
     session = cookie(request, SESSION)
+    if request.command == "GET" and not action and COPY.fullmatch(target):
+        actor = auth.user_for_cookie(session)
+        if actor:
+            info = store.copy_info(actor, COPY.fullmatch(target)[1]) if contributions.member(actor) else None
+            if not info:
+                return request.send(404, {})
+            if info["copy"]:
+                return redirect(request, target)
+            action = "copy"
+        else:
+            action = "signup" if mode == "open" else "login"
+    if action == "copy" and not features.enabled(store.cfg, "open_copies"):
+        return request.send(404, {})
+
+    def open_copy(session, headers):
+        # Only a CSRF-checked POST can create a copy. GET and refresh are read-only.
+        intent = COPY.fullmatch(target)
+        actor = auth.user_for_cookie(session)
+        if not intent or not contributions.member(actor):
+            return request.send(404, {}, headers=headers)
+        try:
+            store.copy_start(actor, paper=intent[1], resume=True)
+        except api_error as exc:
+            return request.send(exc.code, {"error": t("Copy unavailable", "نسخه در دسترس نیست")}, headers=headers)
+        return redirect(request, target, headers)
+
     nonce = cookie(request, CSRF)
     setup = cookie(request, SETUP)
     headers = [("Content-Security-Policy", "default-src 'none'; style-src 'self'; form-action 'self'; "
@@ -151,6 +206,8 @@ def page(request, route, store, api_error):
                 form.pop("csrf", "").encode(), csrf(nonce, session, action).encode()):
             return request.send(403, {})
         target = destination(form.get("next", ""), "", store)
+        if action == "copy":
+            return open_copy(session, headers)
         if action in ("report", "inbox"):
             actor = auth.user_for_cookie(session)
             if not contributions.member(actor):
@@ -163,13 +220,13 @@ def page(request, route, store, api_error):
             if not ok:
                 return request.send(429, {})
             return redirect(request, "/account/report/?sent=1" + ("&lang=fa" if fa else ""))
-        if action == "signup" and mode == "open" and form.get("suggest") == "yes":
-            # No availability query and no password or setup code echoed back.
-            suggested_name = form.get("name", "").strip()[:40]
-            key = ids.account_names.login_key(suggested_name)
-            suggested_handle = re.sub("[^a-z0-9]+", "-", key)[:32].strip("-")
-            if not ids.valid_handle(suggested_handle):
-                suggested_handle = "reader-" + secrets.token_hex(4)
+        if action == "signup" and mode == "open":
+            name = form.get("name", "").strip()[:40]
+            if form.get("suggest") == "yes":
+                suggested_name = name or ("خواننده " if fa else "Reader ") + secrets.token_hex(3)
+                suggested_handle = profile_address(suggested_name)
+            elif not form.get("handle", "").strip():
+                form["handle"] = profile_address(name)
     if request.command == "POST" and not suggested_handle:
         if action == "signup" and setup and not form.get("invite"):
             form["invite"] = setup
@@ -207,6 +264,8 @@ def page(request, route, store, api_error):
             if not codes:
                 headers.append(set_cookie(CSRF, "", 0))
                 default = "/account/" + suffix if session else f"/{lang}/"
+                if action in ("login", "confirm") and COPY.fullmatch(target):
+                    return open_copy(session, headers)
                 return redirect(request, target or default, headers)
             nonce = ""
     if not re.fullmatch(r"[a-zA-Z0-9_-]{43}", nonce):
@@ -215,6 +274,8 @@ def page(request, route, store, api_error):
     user = auth.user_for_cookie(session)
     if not codes and not user and action not in ("signup", "recover", "login"):
         return redirect(request, "/account/login/" + suffix, headers)
+    if user and action in ("login", "signup") and COPY.fullmatch(target) and not codes and not error:
+        action = "copy"
     if user and action == "login" and not codes and not error:
         return redirect(request, "/account/" + suffix, headers)
 
@@ -246,15 +307,21 @@ def page(request, route, store, api_error):
     settings = t("Your account", "حساب شما")
     label = t("Profile address", "نشانی نمایه") if action == "signup" else t("Pen name or profile address", "نام قلمی یا نشانی نمایه")
     handle = field("handle", label, value=suggested_handle,
+                   optional=action == "signup" and mode == "open",
                    attrs='dir="auto" autocomplete="username" autocapitalize="none" maxlength="40"')
     pen = t("Pen name", "نام قلمی")
     current = field("current", t("Current password", "رمز کنونی"), "password", attrs='autocomplete="current-password"')
     new = field("password", t("New password", "رمز تازه") + t(" (minimum %d characters)", " (حداقل %d نویسه)") % ids.MIN_PASSWORD,
                 "password", attrs=f'autocomplete="new-password" minlength="{ids.MIN_PASSWORD}" maxlength="256"')
-    if codes:
+    if action == "copy":
+        title = t("Your private copy", "نسخهٔ خصوصی شما")
+        body = form_html("copy", "", t("Continue to your copy", "رفتن به نسخهٔ شما"))
+    elif codes:
         title = t("Save your recovery codes", "کدهای بازیابی را نگه دارید")
         body = '<p>' + t("Shown only once. Save these somewhere private. Using one replaces the whole set.",
                          "فقط یک بار نمایش داده می‌شوند. در جای امنی نگه دارید. استفاده از یک کد همهٔ آن‌ها را جایگزین می‌کند.") + '</p>'
+        if action == "signup":
+            body += '<p>' + label + ' <bdi>' + esc(form["handle"]) + '</bdi></p>'
         body += '<pre dir="ltr">' + "\n".join(codes) + '</pre>'
         if action == "signup" and not target:
             with accounts.connect() as db:
@@ -285,9 +352,12 @@ def page(request, route, store, api_error):
                           + '</summary>' + invitation + '</details>')
         check = ""
         if mode == "open":
-            invitation = '<p>' + t(
-                "Joining is free. Make your own copy of an open paper and send a change for review. Your first contribution stays private until the author accepts it.",
-                "عضویت رایگان است. از مقالهٔ باز نسخهٔ خودتان را بسازید و تغییر را برای بررسی بفرستید. نخستین مشارکت تا پذیرش نویسنده خصوصی می‌ماند.") + '</p>' + invitation
+            intro = t("Joining is free.", "عضویت رایگان است.")
+            if features.enabled(store.cfg, "open_copies"):
+                intro += " " + t(
+                    "You can make one private copy per open paper. The author sees your proposal first.",
+                    "از هر مقالهٔ باز می‌توانید یک نسخهٔ خصوصی بسازید. نخست نویسنده پیشنهاد شما را می‌بیند.")
+            invitation = '<p>' + intro + '</p>' + invitation
             invitation += '<aside>' + t(
                 "For your first seven days you can send up to %d proposals, comments or replies in total per 24 hours. Next, save eight recovery codes.",
                 "در هفت روز نخست، در هر ۲۴ ساعت در مجموع تا %d پیشنهاد، نظر یا پاسخ می‌توانید بفرستید. در گام بعد هشت کد بازیابی را نگه دارید.") % contributions.NEW_DAILY + '</aside>'
@@ -301,10 +371,13 @@ def page(request, route, store, api_error):
                     "اگر شناسایی برایتان خطرناک است، نامی انتخاب کنید که جای دیگری به کار نمی‌برید. کار و نسخه‌های قبلی نمایه عمومی می‌مانند. زمان و سبک نوشتن می‌تواند شما را شناسایی کند.")
         suggest = ""
         if mode == "open":
+            handle = ('<details' + (' open' if suggested_handle or error else '') + '><summary>' +
+                      t("Change the address generated from my pen name", "تغییر نشانی ساخته‌شده از نام قلمی") +
+                      '</summary>' + handle + '</details>')
             suggest = ('<button name="suggest" value="yes" type="submit" formnovalidate>' +
-                       t("Suggest an address from my pen name", "پیشنهاد نشانی از روی نام قلمی") +
-                       '</button><small>' + t("Choose this before entering your password. You can edit the suggestion.",
-                                              "پیش از وارد کردن رمز این را انتخاب کنید. پیشنهاد را می‌توانید تغییر دهید.") + '</small>')
+                       t("Suggest a name or preview my address", "پیشنهاد نام یا پیش‌نمایش نشانی") +
+                       '</button><small>' + t("Previewing clears the password field.",
+                                              "پیش‌نمایش، کادر رمز را خالی می‌کند.") + '</small>')
         body = form_html(action, invitation + f"<p>{info}</p><aside>{warning}</aside>" +
                          field("name", pen, value=suggested_name, attrs='minlength="2" maxlength="40" dir="auto"') +
                          handle + new + check, signup, suggest)
@@ -399,13 +472,19 @@ def page(request, route, store, api_error):
         body += link("password", change) + " · " + link("delete", delete)
         body += form_html("logout", "", logout) + form_html("everywhere", "", everywhere)
 
+    if COPY.fullmatch(target) and (codes or action == "signup"):
+        body = '<p>' + t("1. Join · 2. Save recovery codes · 3. Your private copy",
+                         "۱. عضویت · ۲. ذخیرهٔ کدهای بازیابی · ۳. نسخهٔ خصوصی شما") + '</p>' + body
     message = f'<p role="alert">{error}</p>' if error else ""
+    switch = "?lang=" + t("fa", "en")
+    if target:
+        switch += "&amp;" + urlencode({"next": target})
     navigation = "".join(f'<a href="/{lang}/{path}/">{label}</a>' for path, label in [
         ("learn", t("Learn", "یادگیری")), ("papers", t("Papers", "مقاله‌ها")), ("people", t("People", "افراد"))])
     markup = f"""<!doctype html><html lang="{lang}" dir="{t('ltr','rtl')}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · OSOS</title><link rel="stylesheet" href="/account/style.css"></head>
-<body><header><a href="/{lang}/">OSOS</a>{navigation}<a href="?lang={t('fa','en')}">{t('فارسی','English')}</a></header>
+<body><header><a href="/{lang}/">OSOS</a>{navigation}<a href="{switch}">{t('فارسی','English')}</a></header>
 <main><h1>{title}</h1>{message}{body}</main></body></html>"""
     request.send(400 if error else 200, markup.encode(), "text/html; charset=utf-8", headers)
 

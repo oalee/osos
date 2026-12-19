@@ -80,7 +80,7 @@ def build(root, dist, slug, rec, activity):
                     href = base + f"changes/{n}/" if n else f"/en/papers/{slug}/#revisions"
                     rows.append(row(tr("Accepted change", "تغییر پذیرفته‌شده") + " · " + day, href, detail, True))
                 link = f"/{lang}/contribute/?paper={slug}#paper"
-                label = tr("Propose a change · by invitation", "پیشنهاد تغییر · با دعوت")
+                label = tr("Make your copy · by invitation", "نسخهٔ خودتان را بسازید · با دعوت")
             else:
                 link = escape(context("en", "error", f"/en/papers/{slug}/"))
                 label = tr("Report an error", "گزارش خطا (به انگلیسی)")

@@ -63,7 +63,7 @@ export function OpenRow({ n, kindLabel, open, mode: sort }: { n: { id: string; c
           <p class="muted small">{name ? "You write as " + name + "." : "You get a made-up name. No account needed."} It shows here, in public, after a person has reviewed it.</p>
           <Remember value={remember} change={setRemember} />
         {err && <p class="err" role="alert">{err}</p>}
-          <p class="acts"><button type="submit" class="btn" disabled={busy}>Send for review</button><button type="button" class="ghost" onClick={() => setMode("")}>Cancel</button></p>
+          <p class="acts"><button type="submit" class="btn" disabled={busy}>Send</button><button type="button" class="ghost" onClick={() => setMode("")}>Cancel</button></p>
         </form>
       )}
     </section>

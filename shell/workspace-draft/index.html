@@ -4,7 +4,7 @@
 <title>Paper workspace (draft mock) · OSOS</title>
 <link rel="stylesheet" href="workspace-draft.css">
 </head><body>
-<!-- A clickable MOCK of the paper home and the "Send for review" form (docs/DESIGN-2026-12-17-PAPER-WORKSPACE.md).
+<!-- A clickable MOCK of the paper home and the "Propose these changes" form (docs/DESIGN-2026-12-17-PAPER-WORKSPACE.md).
      Invented paper, invented names, invented numbers. Nothing is saved or sent. Not linked from any page; noindex.
      AI draft (claude-fable-5-2), not reviewed by a person. -->
 <main id="main" class="wsd" data-as="reader" data-view="home">
@@ -33,7 +33,7 @@
 
   <div class="wsd-actions">
     <button type="button" class="wsd-btn" data-for="reviewer author guest" data-go="editor">Edit</button>
-    <button type="button" class="wsd-btn wsd-primary" data-go="copy">Propose a change</button>
+    <button type="button" class="wsd-btn wsd-primary" data-go="copy">Make your copy</button>
     <button type="button" class="wsd-btn" data-report="">Report an error</button>
     <a class="wsd-btn wsd-quiet" href="#" data-noop="The PDF is built from the same source as this page, once for each version.">Download PDF <small>version 3</small></a>
   </div>
@@ -172,15 +172,15 @@
   <p class="wsd-crumb"><a href="#" data-go="home">← Back to the paper</a></p>
   <h2>The editor</h2>
   <p class="wsd-lead">"Edit" opens the writing space that exists today: the text with a margin for comments, suggestions, questions and reported errors, a history, and "Who wrote this". It is not redrawn in this mock.</p>
-  <p class="wsd-note" data-for="reviewer">As a reviewer you comment and suggest in the author's text. To rewrite freely, use "Propose a change": you get your own copy.</p>
+  <p class="wsd-note" data-for="reviewer">As a reviewer you comment and suggest in the author's text. To rewrite freely, use "Make your copy": you get your own copy.</p>
   <p class="wsd-note" data-for="author">As the author you edit the main text directly.</p>
   <p class="wsd-note" data-for="guest">In the practice room you edit a sample paper. Nothing leaves it.</p>
 </section>
 
-<!-- Propose a change, step 1: your copy -->
+<!-- Make your copy, step 1: your copy -->
 <section class="wsd-panel" data-panel="copy" hidden>
   <p class="wsd-crumb"><a href="#" data-go="home">← Back to the paper</a></p>
-  <ol class="wsd-steps"><li aria-current="step">1 Change your copy</li><li>2 Send for review</li><li>3 The author decides</li></ol>
+  <ol class="wsd-steps"><li aria-current="step">1 Change your copy</li><li>2 Propose these changes</li><li>3 The author decides</li></ol>
   <div class="wsd-gate" data-for="reader">
     <h2>Writing is by invitation for now</h2>
     <p>You can read everything and report an error. To propose a change you need an invite from the author. You can try how it works in the practice room, on a sample paper.</p>
@@ -196,15 +196,15 @@
       <p class="wsd-ed" contenteditable="true" data-p="4.1" data-orig="Lit streets are also busier. This count cannot tell light from noise." dir="auto">Lit streets are also busier. This count cannot tell light from noise.</p>
     </div>
     <p class="wsd-hint">In the real editor this is the whole paper, with the same tools as "Edit".</p>
-    <p class="wsd-row"><button type="button" class="wsd-btn wsd-primary" id="wsd-tosend">Send for review…</button> <button type="button" class="wsd-btn wsd-quiet" data-noop="Your copy is deleted. The paper is untouched.">Throw my copy away</button> <span id="wsd-changed" class="wsd-hint" role="status"></span></p>
+    <p class="wsd-row"><button type="button" class="wsd-btn wsd-primary" id="wsd-tosend">Propose these changes</button> <button type="button" class="wsd-btn wsd-quiet" data-noop="Your copy is deleted. The paper is untouched.">Throw my copy away</button> <span id="wsd-changed" class="wsd-hint" role="status"></span></p>
   </div>
 </section>
 
-<!-- Propose a change, step 2: the form -->
+<!-- Make your copy, step 2: the form -->
 <section class="wsd-panel" data-panel="send" hidden>
   <p class="wsd-crumb"><a href="#" data-go="copy">← Back to my copy</a></p>
-  <ol class="wsd-steps"><li>1 Change your copy</li><li aria-current="step">2 Send for review</li><li>3 The author decides</li></ol>
-  <h2>Send for review</h2>
+  <ol class="wsd-steps"><li>1 Change your copy</li><li aria-current="step">2 Propose these changes</li><li>3 The author decides</li></ol>
+  <h2>Propose these changes</h2>
   <form id="wsd-form" novalidate>
     <fieldset><legend>1. What did you change?</legend>
       <ul class="wsd-chg" id="wsd-chg"></ul>
@@ -242,7 +242,7 @@
 
 <!-- step 3 -->
 <section class="wsd-panel" data-panel="sent" hidden>
-  <ol class="wsd-steps"><li>1 Change your copy</li><li>2 Send for review</li><li aria-current="step">3 The author decides</li></ol>
+  <ol class="wsd-steps"><li>1 Change your copy</li><li>2 Propose these changes</li><li aria-current="step">3 The author decides</li></ol>
   <h2 tabindex="-1" id="wsd-sent-h">Sent to the author</h2>
   <p class="wsd-lead">Amber Lynx sees your changes paragraph by paragraph, with your claims, and can accept all, accept part, or decline with a reason. You can keep working in your copy and send again.</p>
   <p class="wsd-row"><button type="button" class="wsd-btn wsd-primary" id="wsd-see">See it under Changes</button> <a href="#" class="wsd-btn wsd-quiet" data-go="home">Back to the paper</a></p>

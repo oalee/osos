@@ -263,7 +263,7 @@ class Store:
             if not (self.roots[sl] / sandbox.START).exists():
                 sandbox.seed(self.roots[sl])
         self.paragraph_comments = features.enabled(cfg, "paragraph_comments")
-        self.proposals = proposals.cfg_of(cfg, self.sandbox, self.review_dir)   # W1 to W4: "Propose a change", on the allow-list only (proposals.py; never the WLF study)
+        self.proposals = proposals.cfg_of(cfg, self.sandbox, self.review_dir)   # W1 to W4: "Make your copy", on the allow-list only (proposals.py; never the WLF study)
         self.reports = None
         if features.enabled(cfg, "reader_reports") and self.proposals:
             for label, space in self.proposals["spaces"].items():
@@ -626,7 +626,7 @@ class Store:
         if label in self.copies and user.get("account"):
             c = self.copies[label]
             if c.get("kind") == "paper":
-                sp = dict(contributions.papers(self, user)).get(c["root"])
+                sp = dict(contributions.copy_spaces(self, user)).get(c["root"])
                 return bool(c["uid"] == user["id"] and sp and c["doc"] == sp["doc"] and c["slug"] == sp["slug"])
             return c["uid"] == user["id"] and self.can_open(user, c["root"])
         if "*" in user["roots"] or label in user["roots"]:
@@ -1639,7 +1639,7 @@ class Store:
         if user.get("sandbox"):
             return sp.get(self.proposals["root"])
         if user.get("account"):
-            choices = list(contributions.papers(self, user))
+            choices = list(contributions.copy_spaces(self, user))
             if paper is not None:
                 return next((s for _, s in choices if s["slug"] == paper), None)
             for label, s in choices:
@@ -1656,7 +1656,7 @@ class Store:
     def need_proposals(self, user, paper=None):
         sp = self.space_for(user, paper)
         if not sp:
-            raise Api(404, "Proposing a change is not set up here")
+            raise Api(404, "Not found")
         return sp
 
     def privacy_ready(self):
@@ -1691,7 +1691,7 @@ class Store:
             info["copy_only"] = not self.can_open(user, sp["label"])
         return info
 
-    def copy_start(self, user, doc=None, paper=None):
+    def copy_start(self, user, doc=None, paper=None, *, resume=False):
         sp = self.need_proposals(user, paper)
         if user.get("account") and doc is not None and doc != sp["doc"]:
             raise Api(404, "Unknown manuscript")
@@ -1700,6 +1700,14 @@ class Store:
         with SAVE_LOCK:
             released = contributions.member(user) and sp["kind"] == "paper"
             if released:
+                # Don't refresh the mirror to reopen an existing private branch.
+                existing, record = proposals.mine(self.copies, user["id"], root)
+                if record:
+                    if not self.can_open(user, existing):
+                        raise Api(404, "Not found")
+                    if not resume:
+                        raise Api(409, contributions.COPY_LIMIT)
+                    return {"copy": existing, "start": existing + "/" + sp["doc"], "created": False}
                 # The working mirror may have unreleased ancestors.
                 sp = dict(sp, path=sp["path"].parent / "released" / sp["slug"], base_version=sp["released_version"])
             else:
@@ -1711,7 +1719,11 @@ class Store:
                 label, c, created = proposals.create(self.review_dir, self.proposals, sp["path"] if sp["kind"] == "paper" else self.roots[root], root, user["id"], pen, space=sp)
             except proposals.Refused as e:
                 raise Api(e.code, e.msg)
-        self.copies[label] = c; self.roots[label] = Path(c["dir"]).resolve(); self.top_cache.pop(label, None)
+            if released and not created and not resume:
+                raise Api(409, contributions.COPY_LIMIT)
+            self.copies[label] = c
+            self.roots[label] = Path(c["dir"]).resolve()
+            self.top_cache.pop(label, None)
         dflt = c.get("doc") or sandbox.START
         doc = doc if doc and re.fullmatch(r"[\w.\- ]+\.md", doc) and not doc.startswith(".") and (self.roots[label] / doc).is_file() else dflt
         return {"copy": label, "start": f"{label}/{doc}", "created": created}
@@ -1939,7 +1951,7 @@ class Store:
                 label, state, reason, raw = row
                 if state == "removed":
                     raise Api(404, "Not found")
-                space = dict(contributions.papers(self, user)).get(label)
+                space = dict(contributions.copy_spaces(self, user)).get(label)
                 data = json.loads(raw)
                 if not space or (space["slug"], space["doc"]) != (data["slug"], data["doc"]):
                     raise Api(404, "Not found")
@@ -2719,6 +2731,10 @@ def make_handler(store, port, public_host):
                     self.internal(); q = {k: v[0] for k, v in parse_qs(u.query).items()}
                     return self.send(200, store.collab_load(q.get("id")) if u.path.endswith("load") else store.collab_disk(q.get("id"), q.get("v")))
                 usr = self.user()
+                copy_landing = u.path in ("/", "/index.html") and parse_qs(u.query).get("do") == ["copy"]
+                if copy_landing:
+                    if not features.enabled(store.cfg, "open_copies") or not contributions.member(usr):
+                        raise Api(404, "Not found")
                 if u.path == "/inbox/":
                     if not inbox.available(store, usr):
                         raise Api(404, "Not found")
@@ -2842,7 +2858,16 @@ def make_handler(store, port, public_host):
                 ctype = mimetypes.guess_type(f.name)[0] or "application/octet-stream"
                 if ctype.startswith("text/") or ctype.endswith("javascript"):
                     ctype += "; charset=utf-8"
-                return self.send(200, f.read_bytes(), ctype)
+                content = f.read_bytes()
+                if copy_landing:
+                    info = store.copy_info(usr, q.get("paper", ""))
+                    if not info or not info["copy"]:
+                        raise Api(404, "Not found")
+                    fid = info["copy"] + "/" + info["doc"]
+                    _, _, path = store.resolve(fid, usr)
+                    rows = comments.paragraphs(store.document(fid, path))
+                    content = account_ui.copy_reader(content, rows, q.get("lang") == "fa")
+                return self.send(200, content, ctype)
             except Api as e:
                 self.send(e.code, {"error": e.msg, **e.extra})
             except Exception as e:  # keep the service alive

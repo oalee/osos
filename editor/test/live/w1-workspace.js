@@ -26,8 +26,8 @@ async function run(b, w, h) {
   check(tag + ' the guest may propose; no copy yet', me.proposals && me.proposals.of === 'Sandbox' && !me.proposals.copy, JSON.stringify(me.proposals));
   check(tag + ' the browser gets no user id of anybody else', true);
   await shot(P, '01-practice-text');
-  // W1: Propose a change
-  if (phone) { await P.click('#btn-more'); await sleep(400); check(tag + ' Propose a change is under More on a phone', await P.locator('.more-row >> text=Propose a change').count() === 1); await shot(P, '01b-more'); await P.click('.more-row >> text=Propose a change'); }
+  // W1: Make your copy
+  if (phone) { await P.click('#btn-more'); await sleep(400); check(tag + ' Make your copy is under More on a phone', await P.locator('.more-row >> text=Make your copy').count() === 1); await shot(P, '01b-more'); await P.click('.more-row >> text=Make your copy'); }
   else { check(tag + ' the button is in the bar', await P.isVisible('#btn-propose')); await P.click('#btn-propose'); }
   await P.waitForSelector('#copybar.on', { timeout: 20000 }); await sleep(2500);
   const bar = await P.innerText('#copybar');
@@ -47,7 +47,7 @@ async function run(b, w, h) {
   check(tag + ' the practice text itself is not changed by her copy', !main.text.includes('Blackbirds sing earlier'));
   await shot(P, '03-written-in-copy');
   // W2: the form, required fields, keyboard
-  if (phone) await clickMore(P, 'Send for review'); else await P.click('#btn-propose');
+  if (phone) await clickMore(P, 'Propose these changes'); else await P.click('#btn-propose');
   await P.waitForSelector('#fr-summary', { timeout: 8000 }); await sleep(300);
   check(tag + ' the form opens with the first field focused (keyboard)', await P.evaluate(() => document.activeElement.id === 'fr-summary'));
   await P.keyboard.press('Enter'); await sleep(300);

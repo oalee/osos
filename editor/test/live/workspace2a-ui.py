@@ -35,7 +35,7 @@ with sync_playwright() as pw:
     me = R.evaluate("fetch('api/me').then(r=>r.json())")
     check("the reviewer is offered the paper's copy, and is not a guest", me["role"] == "reviewer" and not me["guest"] and me["proposals"] and me["proposals"]["kind"] == "paper" and not me["proposals"]["copy"], me)
     P = page(rc); P.goto(PAGE); P.wait_for_selector("#paper-bar .pb-btn", timeout=10000); time.sleep(1)
-    check("the reviewer sees Edit and Propose a change", P.locator(".pb-edit").count() == 1 and P.locator(".pb-propose").count() == 1 and "invitation" not in P.inner_text("#paper-bar"))
+    check("the reviewer sees Edit and Make your copy", P.locator(".pb-edit").count() == 1 and P.locator(".pb-propose").count() == 1 and "invitation" not in P.inner_text("#paper-bar"))
     n_rep = P.locator("#reading p[id^='p-'] .pb-report").count(); check("every paragraph has its Report an error", n_rep >= 10, n_rep)
     check("the buttons use plain words (no Git words)", not re.search(r"\b(branch|commit|merge|pull request|fork|issue)\b", P.inner_text("#paper-bar") + " ".join(P.locator(".pb-report").all_inner_texts()), re.I))
     check("no sideways scroll at 1366", hscroll(P) <= 0, hscroll(P))
@@ -55,12 +55,12 @@ with sync_playwright() as pw:
     th = P.evaluate("fetch('api/file?id=' + encodeURIComponent('Open science paper/open-science-civic-tech-paper.md')).then(r=>r.json()).then(f=>f.threads.filter(t=>t.type==='error').map(t=>({q:t.quote,m:t.messages[0].text})))")
     check("the error is raised on the clicked paragraph", len(th) == 1 and first_words.split()[0] in th[0]["q"] and "not in the cited source" in th[0]["m"], (th, first_words))
     check("the paper's text itself was not changed by raising it", "{~~" not in P.evaluate("fetch('api/file?id=' + encodeURIComponent('Open science paper/open-science-civic-tech-paper.md')).then(r=>r.json()).then(f=>f.text)"))
-    # Propose a change from the reading page
+    # Make your copy from the reading page
     P.goto(PAGE); P.wait_for_selector(".pb-propose", timeout=10000); P.locator(".pb-propose").click()
     try: P.wait_for_selector("#copybar.on", timeout=15000)
     except Exception: print("DEBUG url", P.url, "| toast:", P.evaluate("document.querySelector('#toast')?.innerText"), "| me.proposals:", P.evaluate("window.__osos.S.me.proposals"), "| id", P.evaluate("window.__osos.S.id")); raise
     time.sleep(3)
-    check("Propose a change opens her own copy, with the banner", "This is your copy" in P.inner_text("#copybar") and "The paper itself does not change until the author accepts" in P.inner_text("#copybar").replace("\n", " "), P.inner_text("#copybar"))
+    check("Make your copy opens her own copy, with the banner", "This is your copy" in P.inner_text("#copybar") and "The paper itself does not change until the author accepts" in P.inner_text("#copybar").replace("\n", " "), P.inner_text("#copybar"))
     check("her copy's buttons say the paper, not the practice text", "Back to the paper" in P.inner_text("#copybar") and "practice" not in P.inner_text("#copybar").lower())
     P.screenshot(path=SH + "/06-copy-1366.png")
     paras = P.locator("#rich .ProseMirror > p")

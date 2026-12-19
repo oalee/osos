@@ -354,7 +354,7 @@ propose_form:
   step: "Question {n} of {total}"
   next: "Next"
   back: "Back"
-  send: "Send for review"
+  send: "Submit this proposal"
   sent: "Sent for review. A person reads it first; it is public as a Draft once approved."
 
 # The words of the "Source code" button: the Explorer note, the project page and the video page read these (tools/ideas.py, tools/project_pages.py, tools/video_pages.py).
