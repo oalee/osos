@@ -11,6 +11,7 @@ import features
 import identity
 import marks
 import proposals
+import proposal_checks
 import review
 
 
@@ -263,6 +264,10 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
 <small>{t("In software terms", "در زبان نرم‌افزار")} · <bdi dir="ltr">pull request #{number}</bdi></small>"""
     if change.get("ai"):
         page += "<p>" + t("An AI helped write this", "هوش مصنوعی در نوشتن این متن کمک کرد") + "</p>"
+    results = {}
+    if role in ("sender", "author") and features.enabled(store.cfg, "proposal_checks"):
+        results = proposal_checks.submitted(store, fid, change, rows)
+        words["checks"] += " " + num(sum(results.values())) + "/" + num(len(results))
     page += "<nav>"
     for key in tabs:
         active = ' aria-current="page"' if key == tab else ""
@@ -313,6 +318,13 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
             events.extend((m["t"], m["who"], m["text"]) for m in thread.get("messages", []))
         for at, who, text in sorted(events):
             page += f'<article><time>{num(at[:10])}</time> <bdi>{escape(who)}</bdi><p dir="auto">{escape(text)}</p></article>'
+    elif results:
+        page += "<ul>"
+        version = store.review_papers[fid.partition("/")[0]].get("released_version")
+        for line in proposal_checks.lines(results, lang, version):
+            mark = t("Pass", "تأیید") if line["passed"] else t("Check", "نیاز به بررسی")
+            page += f'<li data-check="{line["check"]}"><b>{mark}</b> · {escape(line["text"])}</li>'
+        page += "</ul>"
     else:
         page += "<p>" + t("No check results are available.", "نتیجهٔ بررسی‌ها در دسترس نیست.") + "</p>"
     if role == "author" and state == "open":

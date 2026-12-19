@@ -13,6 +13,7 @@ from urllib.parse import parse_qs, urlencode, urlparse
 import accounts
 import auth
 import contributions
+import proposal_checks
 import identity as ids
 
 SESSION = "__Host-osos_session"
@@ -335,7 +336,7 @@ def page(request, route, store, api_error):
         title = t("For you · Contributor inbox", "برای شما · صندوق مشارکت‌ها")
         with accounts.connect() as db:
             queue = contributions.waiting(db, scopes)
-        body = moderation(queue, scopes, t, field, form_html)
+        body = moderation(queue, scopes, t, field, form_html, store, lang)
     elif action == "password":
         title, body = change, form_html(action, current + new, change)
     elif action == "delete":
@@ -408,7 +409,7 @@ def page(request, route, store, api_error):
     request.send(400 if error else 200, markup.encode(), "text/html; charset=utf-8", headers)
 
 
-def moderation(queue, scopes, t, field, form_html):
+def moderation(queue, scopes, t, field, form_html, store, lang):
     """Only private, escaped previews. A moderator approves admission, never a merge."""
     def hidden(key, value):
         return f'<input type="hidden" name="{key}" value="{esc(value)}">'
@@ -443,6 +444,9 @@ def moderation(queue, scopes, t, field, form_html):
         body += ('<article><h2><bdi>' + esc(handle) + '</bdi> · ' + scope_name(project) +
                  ' · ' + esc(kind) + (' · TEST' if test else '') + '</h2><strong>' + title +
                  '</strong><pre dir="auto">' + esc(preview) + '</pre>')
+        if kind == "proposal":
+            for line in proposal_checks.intake(store, project, item, lang):
+                body += "<p>" + ("✓ " if line["passed"] else "⚠ ") + esc(line["text"]) + "</p>"
         ops = ["decline", "block", "remove"]
         if kind != "report":
             ops.insert(0, "accept")

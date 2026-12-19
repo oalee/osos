@@ -195,6 +195,8 @@ def collect(store, user):
         typ = raw.get("type") or raw.get("kind") or kind
         detail = pick(raw, "author", "summary", "section", "quote", "text", "extra", "ai", "test_account")
         detail["paper"] = row["paper"]
+        if row.get("state") == "mention":
+            detail["title"] = row["actor"] + " mentioned you"
         if row.get("number"):
             detail["title"] = row["summary"]
         actions = []

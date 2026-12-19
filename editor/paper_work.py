@@ -3,6 +3,7 @@ import re
 
 import comments
 import features
+import mentions
 import proposals
 import review
 
@@ -90,7 +91,7 @@ def request(store, user, query, error):
             text = store.document(fid, source)
             rows = comments.paragraphs(text)
             threads = inline(store, scoped, fid, text, rows)
-            result = dict(paragraphs=rows, threads=threads)
+            result = dict(paragraphs=rows, threads=threads, **mentions.picker(store, scoped, fid))
             if any(features.enabled(store.cfg, key) for key in ("assignments", "proposal_links")):
                 import paper_tasks
                 result.update(paper_tasks.listing(store, scoped, fid, threads, error))

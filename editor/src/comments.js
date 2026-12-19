@@ -39,6 +39,27 @@ export function filtered(threads, kind, filter) {
     filter === 'lost' ? !t.anchor : filter === 'resolved' ? t.state !== 'open' : t.state === 'open'));
 }
 
+export function mentionPicker(el, field, people, language) {
+  if (!people?.length) return null;
+  const fa = language === 'fa';
+  const label = fa ? 'نام بردن از یک نفر' : 'Mention someone';
+  const select = el('select', { 'aria-label': label, class: 'mention-picker' },
+    el('option', { value: '' }, '@ ' + label),
+    ...people.map(({ name, draft }) => el('option', {
+      value: '@' + (draft ? 'draft' : '') + '[' + name + ']', dir: 'auto'
+    }, draft ? name + (fa ? ' · درخواست پیش‌نویس' : ' · Request a draft') : name)));
+  select.addEventListener('click', e => e.stopPropagation());
+  select.addEventListener('change', () => {
+    if (!select.value) return;
+    const space = /\S$/.test(field.value.slice(0, field.selectionStart)) ? ' ' : '';
+    field.setRangeText(space + select.value + ' ', field.selectionStart, field.selectionEnd, 'end');
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+    select.value = '';
+    field.focus();
+  });
+  return select;
+}
+
 export function openComments(id, author, api, el, options) {
   const { words: w, cursor, list, paper, dirty, go, language } = options;
   const heading = list ? w.lists : w.discussion;
@@ -140,6 +161,8 @@ export function openComments(id, author, api, el, options) {
       }
       if (open) {
         const reply = field(w.reply);
+        const picker = !t.member && mentionPicker(el, reply, result.mentions, language);
+        if (picker) card.append(picker);
         card.append(reply, button(w.reply, () => load({ action: 'reply', thread: t.id, text: reply.value }, t.inline)));
       }
       if (!t.inline && (author || (!t.member && open && t.mine))) card.append(button(open ? w.resolve : w.reopen,

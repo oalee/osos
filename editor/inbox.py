@@ -8,6 +8,7 @@ import sqlite3
 
 import auth
 import features
+import mentions
 import proposals
 import review
 from say import join_requests, notes
@@ -59,11 +60,11 @@ def paragraph(t):
     return dict(id=t["id"], kind="paragraph", uid=t.get("uid"), author=t["author"],
                 test_account=t.get("test_account"), created=t["time"], status=t["state"],
                 messages=[dict(uid=m.get("uid"), who=m["author"], t=m["time"],
-                               test_account=m.get("test_account")) for m in t["replies"]],
+                               test_account=m.get("test_account"), delivery=m.get("delivery", {})) for m in t["replies"]],
                 closed_by=t.get("decision", {}).get("author"), closed=t.get("decision", {}).get("time"))
 
 
-def events(fid, t):
+def events(fid, t, *, addressing=False):
     """Only addressing and decision metadata. Neither marks nor reply/copy text."""
     owner = t.get("uid")
     if t["status"] == "withdrawn":
@@ -76,7 +77,12 @@ def events(fid, t):
     for i, msg in enumerate(t.get("messages") or []):
         writer = msg.get("uid")
         if writer:
-            for uid in participants - {writer}:
+            delivery = msg.get("delivery", {}) if addressing else {}
+            mentioned = set(delivery.get("people", ())) - {writer}
+            for uid in mentioned:
+                yield uid, dict(base, state="mention", actor=msg["who"], at=stamp(msg["t"]),
+                                message=delivery["event"])
+            for uid in participants - {writer} - mentioned:
                 yield uid, dict(base, state="reply", actor=msg["who"], at=stamp(msg["t"]), position=i)
             participants.add(writer)
 
@@ -102,7 +108,8 @@ def record(store, fid, threads):
             fid, store.projects.get(label), paper["slug"], store.roots[label] / doc):
         return
     try:
-        rows = [e for thread in threads for e in events(fid, thread)]
+        addressing = mentions.enabled(store, fid)
+        rows = [e for thread in threads for e in events(fid, thread, addressing=addressing)]
         persist(store, rows)
     except (OSError, sqlite3.Error, KeyError, ValueError, TypeError):
         # The source write already succeeded. Do not retry the user's operation.
@@ -158,11 +165,35 @@ def project(store, user, opening=None, *, count_only=False, sources=None):
         except (OSError, KeyError, ValueError, sqlite3.Error):
             errors.add("people")
 
+    pending_mentions = {}
+    addressing = {fid for fid in documents if mentions.enabled(store, fid) and mentions.allowed(store, fid, user)}
+
     def add(fid, t, threads):
         kind, tid = t["kind"], t["id"]
         owner = t.get("uid")
-        if numbered and kind == "suggestion" and threads.get(t.get("change"), {}).get("number"):
-            # A single outcome per proposal, even when each paragraph is decided separately.
+        grouped = numbered and kind == "suggestion" and threads.get(t.get("change"), {}).get("number")
+        latest = None
+        if not count_only and not (numbered and kind == "change" and t.get("number")):
+            for recipient, details in events(fid, t, addressing=fid in addressing):
+                if recipient == uid and (not grouped or details["state"] == "mention"):
+                    latest = event_key(uid, details)
+                    current[latest] = details
+        # A question waits until the recipient replies or the thread closes.
+        # Keep a single row even when this is also a reply or owner task.
+        if fid in addressing and t["status"] == "open":
+            for msg in reversed(t.get("messages") or []):
+                if msg.get("uid") == uid:
+                    break
+                delivery = msg.get("delivery", {})
+                if uid in delivery.get("people", ()):
+                    row = dict(kind=kind, fid=fid, tid=tid, state="mention", at=stamp(msg["t"]),
+                               change=t.get("change"), actor=msg["who"], test=msg.get("uid") in tests)
+                    waiting[fid, tid] = row
+                    pending_mentions[delivery["event"]] = row
+                    if sources is not None and documents[fid] == "author":
+                        sources[fid, tid] = (t, [])
+                    return
+        if grouped:
             return
         if numbered and kind == "change" and t.get("number"):
             state, accepted, count = proposals.outcome(threads, t)
@@ -203,12 +234,6 @@ def project(store, user, opening=None, *, count_only=False, sources=None):
             accepted = states.count("accepted")
             if 0 < accepted < len(states):
                 progress[fid, tid] = f"{accepted}/{len(states)}"
-        latest = None
-        if not count_only:
-            for recipient, details in events(fid, t):
-                if recipient == uid:
-                    latest = event_key(uid, details)
-                    current[latest] = details
         if t["status"] != "open" or t.get("change"):
             return
         row = dict(kind=kind, fid=fid, tid=tid, at=stamp(t["created"]), actor=t.get("author"),
@@ -315,7 +340,11 @@ def project(store, user, opening=None, *, count_only=False, sources=None):
     try:
         for outcome in outcomes(store, uid, current, opening):
             outcome.update(proposal_details.get(outcome["event"], {}))
-            yours.append(outcome)
+            pending = pending_mentions.get(outcome.pop("message", None))
+            if pending is not None:
+                pending.update(outcome)
+            else:
+                yours.append(outcome)
     except (OSError, sqlite3.Error, ValueError):
         errors.add("outcomes")
     for row in [*yours, *waiting.values()]:

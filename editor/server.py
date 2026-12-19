@@ -23,6 +23,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import features
 import contributions
 import copy_update
+import proposal_checks
+import mentions
 import paper_work, paper_tasks, paragraph_restore
 import account_ui, accounts, auth, identity, review, pseudonym, sandbox, outside, proposals, comments
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
@@ -1400,11 +1402,13 @@ class Store:
             if t.get("closed_by"):
                 t["closed_by"] = self.alias(label, t["closed_by"])
             t["messages"] = [dict(m, test_account=auth.test_account(users.get(m.get("uid"))), who=self.alias(label, m.get("who")), role="author" if m.get("uid") in authors else None, uid=self.handle(m.get("uid"))) for m in t.get("messages") or []]
+            for message in t["messages"]:
+                message.pop("delivery", None)
             t["uid"] = self.handle(t.get("uid"))
             if t["kind"] == "change":   # the way to the copy stays on the server
                 if t.get("number") and features.enabled(self.cfg, "proposal_pages") and label in self.review_papers:
                     t["slug"] = self.review_papers[label]["slug"]
-                for k in ("copy", "branch", "base", "head"): t.pop(k, None)
+                for k in ("copy", "branch", "base", "head", "check_input"): t.pop(k, None)
                 t["submissions"] = [{k: v for k, v in s.items() if k != "head"} for s in t.get("submissions") or []]
             t["type"] = t.get("type") or ("suggestion" if t["kind"] == "suggestion" else "comment")
             t.pop("mark", None)   # the exact submitted mark stays on the server
@@ -1505,7 +1509,10 @@ class Store:
             if act == "reply":
                 if not text:
                     raise Api(400, "Empty reply")
-                t["messages"].append({**me, "text": text}); counters["replies"] = 1
+                if t["status"] == "open" and t["kind"] in ("comment", "suggestion"):
+                    me.update(mentions.address(self, user, fid, text))
+                t["messages"].append({**me, "text": text})
+                counters["replies"] = 1
             elif act == "resolve":
                 if t["kind"] != "comment":
                     raise Api(400, "Suggestions are accepted or rejected")
@@ -1929,7 +1936,7 @@ class Store:
                 "claims": [{"statement": x["statement"], "evidence": x["evidence"], "state": x.get("state", "open")}
                            for x in change["claims"]], "paragraphs": paragraphs}
 
-    def proposal_status(self, user, cid):
+    def proposal_status(self, user, cid, lang="en"):
         """A sender may revisit a proposal after discarding the working copy."""
         if contributions.member(user):
             with accounts.connect() as db:
@@ -1943,21 +1950,29 @@ class Store:
                 data = json.loads(raw)
                 if not space or (space["slug"], space["doc"]) != (data["slug"], data["doc"]):
                     raise Api(404, "Not found")
+                checks = proposal_checks.intake(self, label, data, lang)
+                extra = {"checks": checks} if checks else {}
                 if state != "accepted":
                     rows = [dict(p, state="open" if state == "held" else "declined", reason=reason or "")
                             for p in data["paragraphs"]]
                     return dict(id=cid, summary=data["form"]["summary"], paragraphs=rows,
-                                claims=data["form"]["claims"], sent=1, held=state=="held")
+                                claims=data["form"]["claims"], sent=1, held=state=="held", **extra)
                 threads = self.threads.load(label + "/" + space["doc"])
                 if threads.get(cid, {}).get("uid") == user["id"]:
-                    return self.request_status(threads, threads[cid])
+                    return self.request_status(threads, threads[cid]) | extra
                 raise Api(404, "Not found")
         space = self.need_proposals(user)
         if space["kind"] == "paper":
             threads = self.threads.load(space["label"] + "/" + space["doc"])
             change = threads.get(cid)
             if change and change.get("kind") == "change" and change.get("uid") == user["id"]:
-                return self.request_status(threads, change)
+                result = self.request_status(threads, change)
+                if (features.enabled(self.cfg, "proposal_checks") and space["label"] in self.review_papers
+                        and change.get("status") != "withdrawn"):
+                    fid = space["label"] + "/" + space["doc"]
+                    checks = proposal_checks.submitted(self, fid, change, proposals.parts(threads, change))
+                    result["checks"] = proposal_checks.lines(checks, lang, space.get("released_version"))
+                return result
         raise Api(404, "Not found")
 
     def send_change(self, user, d):
@@ -1966,7 +1981,11 @@ class Store:
         the earlier ones, their paragraphs, claims and decisions stay as they were."""
         with SAVE_LOCK:
             label, c = self.my_copy(user, d.get("copy"))
-            if not self.privacy_ready():
+            preflight = d.get("action") == "check"
+            checking = c.get("kind") == "paper" and features.enabled(self.cfg, "proposal_checks")
+            if preflight and not checking:
+                raise Api(404, "Not found")
+            if not preflight and not self.privacy_ready():
                 raise Api(503, "Privacy check unavailable. Please try again later.")
             root = c["root"]
             wdir = Path(c["dir"])
@@ -1982,6 +2001,14 @@ class Store:
             rel = files[0][0]
             fid = f"{root}/{rel}"
             moderated = contributions.member(user) and c.get("kind") == "paper"
+            if checking:
+                paper = self.review_papers.get(root)
+                if (not paper or c["uid"] != user["id"] or features.identity(user).ai
+                        or auth.expired(user) or user.get("revoked") or user.get("disabled")
+                        or root in self.private | self.blind or paper.get("wlf_text")
+                        or (paper["doc"], paper["slug"]) != (rel, c["slug"])
+                        or proposals.forbidden(fid, c["slug"], self.projects.get(root), self.roots[root] / rel)):
+                    raise Api(403, "Unavailable")
             if moderated:
                 if rel != c["doc"]:
                     raise Api(403, "Unknown manuscript")
@@ -2018,6 +2045,15 @@ class Store:
             outstanding = [u["key"] for u in us if u["key"] not in kept and u["key"] not in done]
             if not outstanding:
                 raise Api(400, "No new changes to send.")
+            if checking:
+                try:
+                    results = proposal_checks.evaluate(self, fid, files[0][2], d, c.get("base_version"))
+                except (TypeError, AttributeError, ValueError):
+                    raise Api(400, "Check the form.") from None
+                if preflight:
+                    return {"checks": proposal_checks.lines(results, d.get("lang"), paper.get("released_version"))}
+                if not results["privacy"]:
+                    raise Api(422, "Remove private details before sending.")
             try:
                 form = proposals.check_form(d, outstanding, self.privacy_warn)
             except proposals.Refused as e:
@@ -2046,13 +2082,14 @@ class Store:
             head = git(wdir, "rev-parse", "HEAD").stdout.strip()   # pinned: everything below is made from this commit, never from the working folder
             preview = files
             us2, files = self._copy_units(c, head)
-            if [u["key"] for u in us2] != keys or (moderated and preview != files):
+            if [u["key"] for u in us2] != keys or ((moderated or checking) and preview != files):
                 raise Api(409, "Your copy changed. Check which paragraphs each claim belongs to.", changed=True)
             rel, base_clean, head_clean, n0 = files[0]
             if moderated:
                 if self.privacy_warn(head_clean):
                     raise Api(422, "Remove private details before sending.")
                 payload = dict(form=form, slug=c["slug"], doc=rel, base=c["base"], head=head,
+                               base_version=c.get("base_version"),
                                branch=c["branch"], copy=label, before=base_clean, after=head_clean,
                                paragraphs=[{k: u[k] for k in ("key","n","before","after")} for u in us2])
                 with accounts.connect(write=True) as db:
@@ -2089,6 +2126,7 @@ class Store:
             for ticket in tickets.intersection(rows):
                 proposals.refresh(rows, ticket)
                 if all(rows[s]["status"] == "withdrawn" for s in rows[ticket]["suggestions"]):
+                    rows[ticket].pop("check_input", None)
                     rows[ticket].update(status="withdrawn", summary="", claims=[], submissions=[], messages=[])
 
         if updated != current:
@@ -2109,7 +2147,9 @@ class Store:
         if not sp or (sp["slug"], sp["doc"]) != (payload["slug"], payload["doc"]):
             raise Api(409, "Paper unavailable")
         fid = root + "/" + sp["doc"]
-        if not self.privacy_ready() or self.privacy_warn(payload["after"]):
+        checks = proposal_checks.intake(self, root, payload, "en")
+        if (not self.privacy_ready() or self.privacy_warn(payload["after"])
+                or any(not line["passed"] for line in checks if line["check"] == "privacy")):
             raise Api(422, "Privacy review unavailable")
         existing = self.threads.load(fid).get(ticket)
         if existing and existing.get("uid") == contributor["id"] and existing.get("head") == payload["head"]:
@@ -2173,6 +2213,8 @@ class Store:
                        "ai": bool((prev or {}).get("ai")) or form["ai"], "made_by": "person", "copy": label, "branch": c["branch"], "base": c["base"], "head": head, "docs": [rel],
                        "suggestions": keep_ids + [it["id"] for it in items], "submissions": list((prev or {}).get("submissions") or []) + [sub],
                        "sent": ((prev or {}).get("sent") or 0) + 1, "sent_at": now}
+            if features.enabled(self.cfg, "proposal_checks") and fid.partition("/")[0] in self.review_papers:
+                th[cid]["check_input"] = dict(head=head, text=head_clean, form=form, base_version=c.get("base_version"))
             if form.get("fixes"):
                 th[cid]["fixes"] = form["fixes"]
             if numbered:
@@ -2801,10 +2843,11 @@ def make_handler(store, port, public_host):
                     if not q.get("rev"):
                         j["since"] = store.since(usr, q.get("id"))
                         j["threads"] = store.thread_list(q.get("id"), j["text"])
+                        j.update(mentions.picker(store, usr, q["id"]))
                         store.known.setdefault(q.get("id"), {"version": j["version"], "by": None, "at": review.now(), "external": False})
                     return self.send(200, j)
                 if u.path == "/api/proposal":
-                    return self.send(200, store.proposal_status(usr, q.get("id")))
+                    return self.send(200, store.proposal_status(usr, q.get("id"), q.get("lang")))
                 if u.path == "/api/copy":
                     return self.send(200, store.copy_status(usr, q.get("label")))
                 if u.path == "/api/poll":
@@ -2994,7 +3037,7 @@ def make_handler(store, port, public_host):
                             or not isinstance(d["event"], str) or not re.fullmatch("[0-9a-f]{64}", d["event"])):
                         raise Api(400, "Check the event")
                     result = inbox.project(store, usr, d["event"])
-                    for row in result["yours"]:
+                    for row in result["yours"] + result["waiting"]:
                         if row.get("event") == d["event"]:
                             return self.send(200, row)
                     if result["errors"]:
@@ -3019,7 +3062,7 @@ def make_handler(store, port, public_host):
                     act = d.get("action")
                     if act == "start": return self.send(200, store.copy_start(usr, d.get("doc"), d.get("paper")))
                     if act == "discard": return self.send(200, store.copy_discard(usr, d.get("label")))
-                    if act == "send": return self.send(200, store.send_change(usr, d))
+                    if act in ("check", "send"): return self.send(200, store.send_change(usr, d))
                     raise Api(400, "Unknown action")
                 if path == "/api/thread":
                     return self.send(200, store.thread_action(d.get("id"), usr, d))

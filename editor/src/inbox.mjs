@@ -13,6 +13,7 @@ const words = {
   draft: ['Saved, not sent', 'ذخیره شده، فرستاده نشده'], unread: ['New', 'تازه'],
   change: ['Proposed change', 'تغییر پیشنهادی'], suggestion: ['Suggestion', 'پیشنهاد'],
   paragraph: ['Paragraph comment', 'نظر روی بند'], comment: ['Comment', 'نظر'],
+  mention: ['Mentioned you', 'از شما نام برد'],
   discussion: ['Discussion', 'گفت‌وگو'], reply: ['Reply', 'پاسخ'], join: ['Join requests', 'درخواست‌های عضویت'],
   note: ['Private note', 'یادداشت خصوصی'], ai: ['An AI helped write this', 'هوش مصنوعی در نوشتن این متن کمک کرد'],
   report: ['Reader report', 'گزارش خواننده'], reports: ['Reader reports', 'گزارش‌های خوانندگان'],
@@ -252,7 +253,7 @@ export function forYou({ api, el, navigate, name, fa, count }) {
         await api('api/inbox?' + new URLSearchParams({ id: row.fid, proposal: row.tid }));
       if (row.event) {
         for (const item of [...data.waiting, ...data.yours]) if (item.event === row.event) item.read = true;
-        if (row.number || row.state === 'reply') return go(row);
+        if (row.number || row.state === 'reply' || row.state === 'mention') return go(row);
       }
       const back = button(w('back'), () => { render(); body.querySelector('button')?.focus(); });
       body.replaceChildren(back, el('h3', {}, w(row.kind)), line(row.paper));

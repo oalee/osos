@@ -1,5 +1,6 @@
 {
   "signup": "invite",
+  "mention_agents": {},
   "features": {
     "co_writers": false,
     "inbox": false,
@@ -16,6 +17,7 @@
     "review_requests": false,
     "reader_reports": false,
     "public_discussion": false,
+    "proposal_checks": false,
     "proposal_pages": false,
     "proposal_rounds": false,
     "proposal_inbox": false,
