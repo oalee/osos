@@ -6,7 +6,7 @@ const me = { role: owner ? 'author' : 'reviewer', id:'fixture', handle:'sample',
   roots:['Paper'], projects:{}, publish:[], features:{issue_lists:true,paragraph_comments:true},
   comment_papers:[shared], paper_work:{[shared]:'study'},
   proposals:owner ? null : {kind:'paper',copy:'Copy',slug:'study',of:'Paper',doc:'sample.md'} };
-const row = { id:'one', author:'Green Lake', text:'Question on the paragraph', kind:'question',
+const row = { mine:true, id:'one', author:'Green Lake', text:'Question on the paragraph', kind:'question',
   quote:'The other paragraph is here.', anchor:'p-intro-2',state:'open',time:'2026-01-01',replies:[] };
 const calls = [], posts = [];
 window.fetch = async (url, options) => {
@@ -27,6 +27,12 @@ window.fetch = async (url, options) => {
 
 async function checkComment() {
   for (let i=0; i<120; i++) await Promise.resolve();
+  const fa = new URLSearchParams(location.hash.slice(1)).get('lang') === 'fa';
+  const root = document.documentElement, paper = document.querySelector('#rich .ProseMirror');
+  if (root.lang !== (fa ? 'fa' : 'en') || root.dir !== (fa ? 'rtl' : 'ltr') ||
+      getComputedStyle(paper).direction !== 'ltr' || !paper.textContent.includes('Alpha and beta.') ||
+      document.querySelector('#btn-more').textContent !== (fa ? 'بیشتر' : 'More')) return;
+  if (!owner && !document.querySelector('#cp-send').textContent.startsWith(fa ? 'ارسال' : 'Send')) return;
   const buttons = document.querySelectorAll('.paper-comment');
   if (buttons.length !== 1 || !calls.includes('api/file?id='+encodeURIComponent(current))) return;
   buttons[0].click();

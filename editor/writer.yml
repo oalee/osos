@@ -54,7 +54,8 @@
     "none": "Nothing here yet.",
     "approx": "Approximate match",
     "type": "Comment type",
-    "failed": "Could not load or send. Check your access and the saved paragraph."
+    "failed": "Could not load or send. Check your access and the saved paragraph.",
+    "test": "TEST"
   },
   "fa": {
     "suggest": "پیشنهاد ویرایش",
@@ -103,6 +104,15 @@
     "declined": "ردشده",
     "approx": "تطبیق تقریبی",
     "type": "نوع نظر",
-    "failed": "بارگیری یا ارسال انجام نشد. دسترسی و بند ذخیره‌شده را بررسی کنید."
+    "failed": "بارگیری یا ارسال انجام نشد. دسترسی و بند ذخیره‌شده را بررسی کنید.",
+    "back": "بازگشت به مطالعه",
+    "missing": "این بند در نسخهٔ شما پیدا نشد. پیش از ویرایش، بخش مورد نظر را پیدا کنید.",
+    "unavailable": "این پیشنهاد برای حساب شما در دسترس نیست.",
+    "status": "وضعیت پیشنهاد",
+    "original": "متن اصلی",
+    "suggested": "متن پیشنهادی",
+    "open": "در انتظار",
+    "empty": "بدون متن",
+    "test": "آزمایشی"
   }
 }

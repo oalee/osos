@@ -129,19 +129,19 @@ export function openComments(id, author, api, el, options) {
       const state = open ? w.filterOpen : t.state === 'accepted' ? w.accepted : t.state === 'rejected' ? w.declined : w.resolved;
       const card = el('details', { open: options.selected === t.id },
         el('summary', {}, el('strong', { dir: 'auto' }, (open ? '○ ' : '● ') + t.text),
-          el('small', {}, w[t.kind] + ' · ' + state + ' · ', el('bdi', {}, t.test_account ? 'TEST · ' + t.author : t.author),
+          el('small', {}, w[t.kind] + ' · ' + state + ' · ', el('bdi', {}, t.test_account ? w.test + ' · ' + t.author : t.author),
             ' · ', el('bdi', {}, t.time.slice(0, 10)), ' · ', w.reply + ' ' + t.replies.length)));
       if (i < 0) card.append(el('p', {}, place));
       else card.append(button(place, () => { panel.close(); go(paragraphs[i]); }));
       card.append(el('blockquote', { dir: 'auto' }, t.quote));
       for (const post of t.replies) {
-        card.append(el('p', {}, el('bdi', {}, post.test_account ? 'TEST · ' + post.author : post.author), ' · ', post.time), el('p', { dir: 'auto' }, post.text));
+        card.append(el('p', {}, el('bdi', {}, post.test_account ? w.test + ' · ' + post.author : post.author), ' · ', post.time), el('p', { dir: 'auto' }, post.text));
       }
       if (open) {
         const reply = field(w.reply);
         card.append(reply, button(w.reply, () => load({ action: 'reply', thread: t.id, text: reply.value }, t.inline)));
       }
-      if (author && !t.inline) card.append(button(open ? w.resolve : w.reopen,
+      if (!t.inline && (author || (open && t.mine))) card.append(button(open ? w.resolve : w.reopen,
         () => load({ action: open ? 'resolve' : 'reopen', thread: t.id })));
       body.append(el('article', {}, card));
       if (options.selected === t.id) card.scrollIntoView({ block: "start" });

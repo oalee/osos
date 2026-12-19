@@ -186,8 +186,9 @@ def serve(f, callback):
 
         class Site(server.make_handler(f.store, port, "fixture.invalid")):
             def do_GET(self):
-                if self.path == f"/en/papers/{f.slug}/":
-                    return self.send(200, f.render().encode(), "text/html")
+                if self.path in (f"/en/papers/{f.slug}/", f"/fa/papers/{f.slug}/"):
+                    lang = self.path.split("/")[1]
+                    return self.send(200, (f'<html lang="{lang}">' + f.render() + '</html>').encode(), "text/html")
                 if self.path == "/bar.js":
                     return self.send(200, bar.encode(), "application/javascript")
                 if self.path == f"/api/papers/{f.slug}/activity.json":

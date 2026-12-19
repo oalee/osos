@@ -1,3 +1,4 @@
+import { ui } from './i18n.js';
 // Shared rendering for the Source preview and the Rich view's read-only boxes:
 // KaTeX math, {cite} references from the bibliography, MyST admonitions and figures.
 import MarkdownIt from 'markdown-it';
@@ -29,7 +30,7 @@ const names = (a) => (a.length <= 1 ? a[0] || '' : a.length === 2 ? `${a[0]} & $
 function citeOne(key, textual) {
   const e = ctx.bib[key];
   ctx.cited.add(key);
-  if (!e) return { label: key, title: ctx.bibFiles.length ? `"${key}" is not in the bibliography (${ctx.bibFiles.join(', ')})` : 'No bibliography file was found for this document', missing: true };
+  if (!e) return { label: key, title: ctx.bibFiles.length ? ui`"${key}" is not in the bibliography (${ctx.bibFiles.join(', ')})` : ui('No bibliography file was found for this document'), missing: true };
   const who = names(e.authors) || key;
   return { label: textual ? `${who} (${e.year || 'n.d.'})` : `${who} ${e.year || 'n.d.'}`, title: refText(e), key };
 }
@@ -81,9 +82,9 @@ function xref(target, title, kind) {
   const l = ctx.labels[target];
   if (l) {
     const fmt = title && title.includes('%s') ? title.replace('%s', l.plain) : title && /\{number\}/.test(title) ? title.replace('{number}', l.plain) : null;
-    return chip(kind, fmt || (kind === 'ref' && title ? title : l.text), `${target}  (cross-reference, kept as written; edit it in Source view)`);
+    return chip(kind, fmt || (kind === 'ref' && title ? title : l.text), ui`${target}  (cross-reference, kept as written; edit it in Source view)`);
   }
-  return chip(kind + ' unresolved', title && !/%s|\{number\}/.test(title) ? title : target, `${target}  (cross-reference to another file or an unknown label; kept as written)`);
+  return chip(kind + ' unresolved', title && !/%s|\{number\}/.test(title) ? title : target, ui`${target}  (cross-reference to another file or an unknown label; kept as written)`);
 }
 function role(name, content) {
   const m = content.match(/^([\s\S]*?)\s*<([^<>]+)>$/);
@@ -95,9 +96,9 @@ function role(name, content) {
     case 'sub': return `<sub>${esc(content)}</sub>`;
     case 'sup': return `<sup>${esc(content)}</sup>`;
     case 'abbr': { const a = content.match(/^([\s\S]*?)\s*\(([^()]+)\)$/); return a ? `<abbr title="${esc(a[2])}">${esc(a[1])}</abbr>` : esc(content); }
-    case 'term': return chip('term', title || target, `Glossary term "${target}"`);
-    case 'download': return chip('term', title || target, `Download ${target}`);
-    default: return chip('term', title || target, `{${name}} role, kept as written; edit it in Source view`);
+    case 'term': return chip('term', title || target, ui`Glossary term "${target}"`);
+    case 'download': return chip('term', title || target, ui`Download ${target}`);
+    default: return chip('term', title || target, ui`{${name}} role, kept as written; edit it in Source view`);
   }
 }
 
@@ -127,7 +128,7 @@ function renderDirective(d) {
     const alt = d.opts.alt || (d.body ? d.body.replace(/[*_`]/g, '').slice(0, 120) : '');
     const w = d.opts.width ? ` style="width:${esc(d.opts.width)}"` : '';
     const cap = d.name === 'figure' && d.body ? `<figcaption>${renderMd(d.body)}</figcaption>` : '';
-    return `<figure class="fig"><img src="${esc(assetUrl(d.arg))}" alt="${esc(alt)}"${w} onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'fig-missing',textContent:'Image not found: ${esc(d.arg)}'}))">${cap}</figure>`;
+    return `<figure class="fig"><img src="${esc(assetUrl(d.arg))}" alt="${esc(alt)}"${w} onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'fig-missing',textContent:'${ui('Image not found')}: ${esc(d.arg)}'}))">${cap}</figure>`;
   }
   if (d.name === 'table') {
     const lab = d.opts.label && ctx.labels[d.opts.label];
@@ -135,7 +136,7 @@ function renderDirective(d) {
   }
   if (d.name === 'math') return `<div class="math-block">${math(d.body, true)}</div>`;
   if (d.name === 'code-block' || d.name === 'code' || d.name === 'sourcecode') return `<pre class="code"><code>${esc(d.body)}</code></pre>`;
-  return `<div class="raw-b"><div class="raw-label">${esc(d.name)} (shown as written)</div><pre>${esc(d.body)}</pre></div>`;
+  return `<div class="raw-b"><div class="raw-label">${esc(d.name)}${ui(' (shown as written)')}</div><pre>${esc(d.body)}</pre></div>`;
 }
 
 /** HTML for one protected piece (block or inline) from docmodel.protect. */
@@ -147,7 +148,7 @@ export function renderRaw(kind, text) {
     if ((m = text.match(/^\[\]\((?:<([^>]*)>|([^)\s]*))\)$/))) { const t = m[1] ?? m[2]; return t[0] === '#' ? xref(t.slice(1), '', 'ref') : chip('ref', t.replace(/^https?:\/\//, ''), t); }
     if ((m = text.match(/^\$([\s\S]+)\$$/))) return math(m[1], false);
     if ((m = text.match(/^\\\(([\s\S]+)\\\)$/))) return math(m[1], false);
-    if (/^\[\^/.test(text)) return `<sup class="fnref" title="Footnote ${esc(text.slice(2, -1))}">${esc(text.slice(2, -1))}</sup>`;
+    if (/^\[\^/.test(text)) return `<sup class="fnref" title="${ui('Footnote')} ${esc(text.slice(2, -1))}">${esc(text.slice(2, -1))}</sup>`;
     return `<code class="raw-i">${esc(text)}</code>`;
   }
   const t = text.trim();
@@ -156,7 +157,7 @@ export function renderRaw(kind, text) {
     const no = m[2] && ctx.labels[m[2]] && !/\\tag\b/.test(m[1]) ? `<span class="eqno">(${esc(ctx.labels[m[2]].plain)})</span>` : '';
     return `<div class="math-block">${math(m[1].trim(), true)}${no}</div>`;
   }
-  if (t.startsWith('<!--')) return `<div class="html-comment" title="HTML comment, kept as written"></div>`;
+  if (t.startsWith('<!--')) return `<div class="html-comment" title="${ui('HTML comment, kept as written')}"></div>`;
   const d = parseDirective(t);
   if (d) return renderDirective(d);
   const f = t.match(/^(`{3,}|~{3,})\s*([\w+-]*)\n([\s\S]*?)\n?\1\s*$/);

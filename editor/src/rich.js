@@ -1,3 +1,4 @@
+import { ui } from './i18n.js';
 // Rich text view: Tiptap (ProseMirror) with Markdown parse/serialise, CriticMarkup as marks, MyST blocks as atoms.
 import { Editor, Mark, Node, Extension, mergeAttributes } from '@tiptap/core';
 import { suggestionMode, liveMarkdown } from './suggest.js';
@@ -50,14 +51,14 @@ const CommentPoint = Node.create({
   name: 'commentPoint', group: 'inline', inline: true, atom: true, selectable: true,
   addAttributes: () => ({ text: { default: '' } }),
   parseHTML: () => [{ tag: 'span[data-c="point"]', getAttrs: (el) => ({ text: decode(el.getAttribute('data-text')) }) }],
-  renderHTML: ({ node }) => ['span', { class: ID_RE.test(node.attrs.text) && node.attrs.text[0] === 's' ? 'cm-point sid' : 'cm-point', 'data-text': node.attrs.text, title: 'Comment' }],
+  renderHTML: ({ node }) => ['span', { class: ID_RE.test(node.attrs.text) && node.attrs.text[0] === 's' ? 'cm-point sid' : 'cm-point', 'data-text': node.attrs.text, title: ui('Comment') }],
   addStorage: () => ({ markdown: { serialize: (state, node) => state.write('{>>' + node.attrs.text + '<<}') } }),
 });
 const RawInline = Node.create({
   name: 'rawInline', group: 'inline', inline: true, atom: true,
   addAttributes: () => ({ id: { default: '0' }, text: { default: '' } }),
   parseHTML: () => [{ tag: 'span[data-rawi]', getAttrs: (el) => ({ id: el.getAttribute('data-rawi'), text: decode(el.getAttribute('data-text')) }) }],
-  renderHTML: ({ node }) => { const e = document.createElement('span'); e.className = 'raw-i'; e.title = node.attrs.text + '  (kept as written; edit it in Source view)'; e.innerHTML = sanitize(renderRaw('i', node.attrs.text)); return e; },
+  renderHTML: ({ node }) => { const e = document.createElement('span'); e.className = 'raw-i'; e.title = node.attrs.text + ui('  (kept as written; edit it in Source view)'); e.innerHTML = sanitize(renderRaw('i', node.attrs.text)); return e; },
   addStorage: () => ({ markdown: { serialize: (state, node) => state.write(`⟦i:${node.attrs.id}⟧`) } }),
 });
 const RawBlock = Node.create({
@@ -65,7 +66,7 @@ const RawBlock = Node.create({
   addAttributes: () => ({ id: { default: '0' }, text: { default: '' } }),
   parseHTML: () => [{ tag: 'div[data-rawb]', getAttrs: (el) => ({ id: el.getAttribute('data-rawb'), text: decode(el.getAttribute('data-text')) }) }],
   renderHTML: ({ node }) => {
-    const e = document.createElement('div'); e.className = 'raw-b rendered'; e.title = 'Kept exactly as written. Edit it in Source view.';
+    const e = document.createElement('div'); e.className = 'raw-b rendered'; e.title = ui('Kept exactly as written. Edit it in Source view.');
     e.innerHTML = sanitize(renderRaw('b', node.attrs.text));
     return e;
   },

@@ -241,11 +241,11 @@
           });
         }).catch(() => { /* Keep the paper readable without a session. */ });
       }
-      var link = function (text, href, cls) { var x = document.createElement('a'); x.className = 'pb-btn ' + cls; x.href = href; x.textContent = text; box.appendChild(x); };
+      var link = function (text, href, cls) { var x = document.createElement('a'); x.className = 'pb-btn ' + cls; x.href = href + (href.includes('#') ? '&lang=' : '?lang=') + (fa ? 'fa' : 'en'); x.textContent = text; box.appendChild(x); };
       link(W.edit, a.propose_url.replace(/&go=[a-z]+/, '') + (me.role === 'author' ? '' : '&go=edit'), 'pb-edit');
       if (me.inbox_available) {
         get('/edit/api/inbox?count=1', true).catch(() => ({})).then(({ waiting }) => {
-          link('For you' + (waiting ? ' (' + waiting + ')' : ''), '/edit/inbox/', 'pb-inbox');
+          link((fa ? 'برای شما' : 'For you') + (waiting ? ' (' + waiting + ')' : ''), '/edit/inbox/', 'pb-inbox');
         });
       }
       var count = me.pending_reviews?.[slug];
@@ -261,7 +261,7 @@
         var words = prose.textContent.replace(/\s+/g, ' ').trim().split(' ').slice(0, 12).join(' ');
         if (words.length < 12) return;
         var r = document.createElement('a'); r.className = 'pb-report'; r.textContent = W.report; r.title = W.reportTitle;
-        r.href = base + '&q=' + encodeURIComponent(words) + '&raise=error';
+        r.href = base + '&q=' + encodeURIComponent(words) + '&raise=error&lang=' + (fa ? 'fa' : 'en');
         r.setAttribute('aria-label', W.reportTitle + ': ' + words.split(' ').slice(0, 5).join(' '));
         p.appendChild(document.createTextNode(' ')); p.appendChild(r);
       });

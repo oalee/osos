@@ -142,8 +142,12 @@ def change(store, user, fid, folder, rows, threads, data, error):
         if action == "reply" and thread["state"] == "open":
             thread["replies"].append(stamp)
         elif action in ("resolve", "reopen"):
-            if features.identity(user).role(fid.partition("/")[0]) != "author":
-                raise error(403, "Only the author can change the review state")
+            author = features.identity(user).role(fid.partition("/")[0]) == "author"
+            # Older threads without a stored opener remain author-only.
+            if not author and (action != "resolve" or thread.get("uid") != user["id"]):
+                raise error(403, "You cannot change this thread's review state.")
+            if thread["state"] != ("open" if action == "resolve" else "resolved"):
+                raise error(409, "Check the thread and try again.")
             thread.update(state="resolved" if action == "resolve" else "open", decision=stamp)
         else:
             raise error(409, "Check the thread and try again.")
