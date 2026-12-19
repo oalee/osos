@@ -1,0 +1,11 @@
+[Unit]
+Description=Proposed periodic OSOS draft handoff
+
+[Timer]
+OnStartupSec=10min
+OnUnitInactiveSec=30min
+Persistent=false
+Unit=osos-coordinator.service
+
+[Install]
+WantedBy=timers.target
