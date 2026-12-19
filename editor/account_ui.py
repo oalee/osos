@@ -432,7 +432,9 @@ def page(request, route, store, api_error):
             form["invite"] = setup
         errors = []
         leaving = auth.user_for_cookie(session) if action == "delete" else None
-        with accounts.connect(write=True) as db:
+        with accounts.account_write(action) as db:
+            if db is None:
+                return request.send(503, {})
             try:
                 result = ids.submit(db, action, form, session, request.client(), mode=mode, nonce=nonce, errors=errors)
             except ids.NameTaken:

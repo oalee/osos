@@ -5,6 +5,8 @@ import json
 import os
 import sqlite3
 import time
+import threading
+from collections import deque
 from contextlib import closing, contextmanager
 from pathlib import Path
 
@@ -18,6 +20,38 @@ def connect(path=None, write=False):
         db.execute("PRAGMA foreign_keys=ON")
         db.execute("BEGIN IMMEDIATE" if write else "BEGIN")
         yield db
+
+
+# Login verifies a password inside BEGIN IMMEDIATE. Queue before SQLite so
+# a stream of new requests cannot repeatedly jump ahead of older waiters.
+_logins = deque()
+_turn = threading.Condition()
+
+
+@contextmanager
+def account_write(action):
+    if action != "login" or os.getenv("OSOS_LOGIN_QUEUE") != "1":
+        with connect(write=True) as db:
+            yield db
+        return
+    ticket = object()
+    with _turn:
+        if len(_logins) >= 16:
+            ticket = None
+        else:
+            _logins.append(ticket)
+    if ticket is None:
+        yield None
+        return
+    try:
+        with _turn:
+            _turn.wait_for(lambda: _logins[0] is ticket)
+        with connect(write=True) as db:
+            yield db
+    finally:
+        with _turn:
+            _logins.remove(ticket)
+            _turn.notify_all()
 
 
 def insert(db, u):
