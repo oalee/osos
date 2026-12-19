@@ -29,6 +29,70 @@ def contrast(pg, sel, tag):
     if r < 4.5: fault("%s contrast of %s is %.2f" % (tag, sel, r))
 
 
+def check_lists(pg, width, theme, tag):
+    door = '.ob-dockdoor' if width == 375 else '.ob-door'
+    for kind in ('ideas', 'problems', 'questions', 'people'):
+        pg.goto(f'{BASE}/en/{kind}/', wait_until='networkidle')
+        pg.wait_for_selector(door + '[data-door=people]')
+        if not pg.evaluate("""([width,theme]) => {
+            const css = selector => getComputedStyle(document.querySelector(selector))
+            const root = document.documentElement
+            const probe = document.createElement('span')
+            root.append(probe)
+            const color = key => {
+                probe.style.color = 'var(--' + key + ')'
+                return getComputedStyle(probe).color
+            }
+            const ok = root.dataset.theme === theme && root.scrollWidth <= width &&
+                css('body').backgroundColor === color('ob-bg') &&
+                css('main').color === color('ob-text') &&
+                css('.item-list').backgroundColor === color('ob-panel') &&
+                css('h1').fontSize === (width === 375 ? '28px' : '44px')
+            probe.remove()
+            return ok
+        }""", [width, theme]):
+            fault(f'{tag} {kind} shell theme or width')
+        people = pg.locator(door + '[data-door=people]')
+        if people.get_attribute('href') != '/en/people/':
+            fault(f'{tag} {kind} wrong People destination')
+        if kind == 'people':
+            if people.get_attribute('aria-current') != 'page':
+                fault(tag + ' People not current')
+            continue
+        if not pg.locator('.item-feeds a').evaluate_all("""links => links.length === 2 &&
+            links.every(a => getComputedStyle(a).backgroundColor === 'rgba(0, 0, 0, 0)' &&
+                getComputedStyle(a).textDecorationLine.includes('underline') && a.offsetHeight >= 44)"""):
+            fault(f'{tag} {kind} primary or missing feed link')
+        contrast(pg, '.item-feeds a', tag + ' ' + kind)
+        if kind == 'ideas':
+            people.click()
+            if pg.url != BASE + '/en/people/':
+                fault(tag + ' People click from Ideas')
+
+
+def check_timeline(pg, tag):
+    rows = pg.locator('.prow')
+    expected = rows.all_text_contents()
+    visible = pg.locator('.prow:visible')
+    shown = []
+    for _ in range((len(expected) + 19) // 20):
+        if not 0 < visible.count() <= 20:
+            fault(tag + ' science page size')
+            return
+        shown.extend(visible.all_text_contents())
+        more = pg.locator('#science .item-pages button').last
+        if more.is_disabled():
+            break
+        more.click()
+    if shown != expected:
+        fault(tag + ' science paging lost or repeated rows')
+    search = pg.locator('.psearch input')
+    search.fill('Galileo')
+    if not visible.count() or any('galileo' not in text.lower() for text in visible.all_text_contents()):
+        fault(tag + ' science search')
+    search.clear()
+
+
 with sync_playwright() as p:
     b = p.chromium.launch()
     ids = None
@@ -40,6 +104,8 @@ with sync_playwright() as p:
                 tag = "%s@%d/%s" % (lang, w, theme); print("..", tag)
                 c = b.new_context(viewport={"width": w, "height": h}); c.add_init_script("try{localStorage.setItem('osos.theme','%s')}catch(e){}" % theme)
                 pg = c.new_page(); pg.set_default_timeout(8000)
+                if lang == 'en':
+                    check_lists(pg, w, theme, tag)
                 imgs = []
                 r = pg.goto("%s/%s/people/" % (BASE, lang), wait_until="networkidle")
                 if r.status != 200: fault(tag + " /people/ status %d" % r.status); continue
@@ -67,6 +133,8 @@ with sync_playwright() as p:
                 if pg.locator("#names .pnlist a").count() != len(science): fault(tag + " incomplete names index")
                 hgt = pg.evaluate("document.documentElement.scrollHeight")
                 if w == 375 and hgt > 9000: fault(tag + " the page is %dpx high, over 9000" % hgt)
+                if lang == 'en':
+                    check_timeline(pg, tag)
                 if re.search(r"(^|\D)0(\D|$)", " ".join(pg.evaluate("[...document.querySelectorAll('.pchip,.pperiod h3')].map(e=>e.textContent)")).replace("۰", "0")): fault(tag + " a period named year 0")
                 chips.nth(5).click(); pg.wait_for_timeout(200)
                 tgt = pg.evaluate("(()=>{const t=document.querySelector(location.hash);return t?Math.round(t.getBoundingClientRect().top):null})()")
