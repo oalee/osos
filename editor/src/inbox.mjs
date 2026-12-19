@@ -53,7 +53,8 @@ export function forYou({ api, el, navigate, name, fa, count, review }) {
     } catch {
       data = { waiting: [], yours: [], errors: ['title'] };
     }
-    const n = data.errors.length ? null : (data.total ?? data.waiting.length);
+    const reports = Object.values(data.paper_reports || {}).reduce((a, b) => a + b, 0);
+    const n = data.errors.length ? null : (data.total ?? data.waiting.length) + reports;
     count(n);
     trigger.textContent = w('title') + (n ? ' (' + n + ')' : '');
     if (show || (first && (n || data.undo?.length || data.errors.length || data.yours.some(x => x.read === false)))) {
@@ -80,6 +81,10 @@ export function forYou({ api, el, navigate, name, fa, count, review }) {
       line(data.total + ' waiting · ' + data.late + ' past the ' + data.days + '-day promise' +
         (rows.length ? ' · oldest ' + rows[0].day : '')),
       el('div', { class: 'fy-columns' }, lanes, list, pane), footer);
+    for (const [key, title] of [['reviews', 'Reviews'], ['results', 'Results']]) {
+      const n = data.paper_reports?.[key];
+      if (n) area.prepend(el('a', { href: '/account/#' + key }, title + ' · ' + n));
+    }
     body.append(area);
     const refresh = () => load(true);
     function problem(host) {

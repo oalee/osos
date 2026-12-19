@@ -29,4 +29,5 @@ public_discussion: {preview: false, live: false}
 
 # Extended note forms and receipt follow-ups also require editor features.journeys.
 journeys: false
+paper_reports: false
 doi_lookup: false

@@ -7,6 +7,7 @@ import sys
 import yaml
 
 import papers
+import report_pages
 import study
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -124,6 +125,8 @@ def render(data, paper, fa):
                 if item.get('source_url'):
                     evidence = f'<a href="{escape(item["source_url"])}">{evidence or escape(item["source_url"])}</a>'
                 out.append(f'<p>{label} <bdi>{evidence}</bdi></p>')
+            if not fa:
+                out.append(report_pages.result(data["slug"], item["statement"]))
             out.append('</li>')
         out.append('</ol>')
     if data.get('doubts'):
