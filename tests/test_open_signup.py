@@ -431,17 +431,23 @@ class OpenSignup(SignupFixture):
             self.assertEqual(self.text[fid], base)
             self.assertFalse(self.threads)
             self.assertTrue(s.proposal_status(u,ticket)["held"])
+            self.assertIn("Waiting for a moderator", self.b.send("/account/")[2])
             self.assertEqual(s.copy_status(u,copy)["changes"][0]["state"], "waiting")
             self.assertIn("<ins>Corrected</ins>", admin.send("/account/inbox/")[2])
             self.assertNotIn("/fixtures", admin.send("/account/inbox/")[2])
             self.decide(admin, "accept", scope="Second", ticket=ticket)
             self.assertEqual(marks.clean(self.text[fid]), base)
             self.assertEqual(s.proposal_status(u,ticket)["paragraphs"][0]["state"], "open")
+            account = self.b.send("/account/")[2]
+            self.assertIn("Waiting for the author to review the wording.", account)
+            self.assertIn(f'/edit/?proposal={ticket}&amp;lang=en&amp;paper=second', account)
+            self.assertNotIn(ticket, admin.send("/account/")[2])
             self.assertFalse(s.can_open(u,"Second"))
             self.assertEqual(self.threads[fid][ticket]["uid"], u["id"])
             self.decide(admin, "remove", scope="Second")
             self.assertEqual(self.text[fid], base)
             self.assertEqual(self.threads[fid][ticket]["status"], "withdrawn")
+            self.assertNotIn(ticket, self.b.send("/account/")[2])
             with self.assertRaises(server.Api):
                 s.proposal_status(u,ticket)
 

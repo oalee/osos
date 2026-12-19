@@ -197,6 +197,48 @@ def destination(value, fallback, store=None):
     return fallback
 
 
+def submission_panel(store, user, lang, t, api_error):
+    """Moderated copies have a private ticket even without a numbered page."""
+    if not contributions.member(user):
+        return ""
+    with accounts.connect() as db:
+        rows = db.execute("""SELECT ticket,project FROM intake
+            WHERE uid=? AND kind='proposal' AND state!='removed'
+            ORDER BY created DESC,rowid DESC LIMIT 20""", (user["id"],)).fetchall()
+    if not rows:
+        return ""
+    spaces = dict(contributions.copy_spaces(store, user))
+    items = []
+    labels = {"accepted": t("Accepted"), "partial": t("Accepted in part"),
+              "declined": t("Declined"), "open": t("Waiting")}
+    for ticket, project in rows:
+        if project not in spaces:
+            continue
+        try:
+            result = store.proposal_status(user, ticket, lang, include_checks=False)
+        except api_error as error:
+            if error.code == 404:
+                continue
+            raise
+        parts = result["paragraphs"]
+        if result.get("status") == "withdrawn":
+            continue
+        if result.get("held"):
+            state = t("Waiting for a moderator’s first look.")
+        elif result.get("status") == "returned":
+            state = t("Returned for changes") + ' · <bdi>' + esc(result["return_reason"]) + '</bdi>'
+        elif any(p["state"] == "open" for p in parts):
+            state = t("Waiting for the author to review the wording.")
+        else:
+            state = ' · '.join(labels[key] for key in labels if any(p["state"] == key for p in parts))
+        query = urlencode(dict(proposal=ticket, lang=lang, paper=spaces[project]["slug"]))
+        items.append(f'<li><a href="/edit/?{esc(query)}"><bdi>{esc(result["summary"])}</bdi></a>'
+                     f'<p>{state}</p></li>')
+    if not items:
+        return ""
+    return '<section id="submissions"><h2>' + t("Recent private proposals") + '</h2><ul>' + ''.join(items) + '</ul></section>'
+
+
 def profile_address(name):
     key = ids.account_names.login_key(name)
     address = re.sub("[^a-z0-9]+", "-", key)[:32].strip("-")
@@ -693,6 +735,7 @@ def page(request, route, store, api_error):
             body += link("invitations", t("Paper invitations", "دعوت به همکاری در مقاله")) + " · "
         if for_you.enabled(store, user):
             body += link("following", t("For you")) + " · "
+        body += submission_panel(store, user, lang, t, api_error)
         body += assistant_drafts.panel(store, user, t, form_html)
         if report_panel.enabled(store):
             body += report_panel.panel(store, user, form_html)

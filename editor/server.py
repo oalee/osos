@@ -2108,7 +2108,7 @@ class Store:
                 "claims": [{"statement": x["statement"], "evidence": x["evidence"], "state": x.get("state", "open")}
                            for x in change["claims"]], "paragraphs": paragraphs}
 
-    def proposal_status(self, user, cid, lang="en", paper=None):
+    def proposal_status(self, user, cid, lang="en", paper=None, *, include_checks=True):
         """A sender may revisit a proposal after discarding the working copy."""
         if contributions.member(user):
             with accounts.connect() as db:
@@ -2123,7 +2123,7 @@ class Store:
                 data = json.loads(raw)
                 if not space or (space["slug"], space["doc"]) != (data["slug"], data["doc"]):
                     raise Api(404, "Not found")
-                checks = proposal_checks.intake(self, label, data, lang)
+                checks = proposal_checks.intake(self, label, data, lang) if include_checks else []
                 extra = {"checks": checks} if checks else {}
                 if state != "accepted":
                     rows = [dict(p, state="open" if state == "held" else "declined", reason=reason or "")
@@ -2136,6 +2136,10 @@ class Store:
                     if change.get("number") and features.enabled(self.cfg, "proposal_pages"):
                         extra.update(number=change["number"], slug=space["slug"], title=change.get("title"),
                                      status=change["status"], outcome=proposals.outcome(threads, change)[0])
+                    if change.get("kind") == "change":
+                        extra["status"] = change["status"]
+                        if change["status"] == "returned":
+                            extra["return_reason"] = change["submissions"][-1]["returned"]["reason"]
                     return self.request_status(threads, change) | extra
                 raise Api(404, "Not found")
         space = self.need_proposals(user, paper)
