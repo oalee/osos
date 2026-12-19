@@ -7,7 +7,7 @@
   if (!bar || bar.getAttribute('data-bar') === 'done') return;
   var slug = bar.getAttribute('data-paper'), fa = (document.documentElement.lang || 'en') === 'fa';
   var W = fa ? { edit: 'ویرایش', propose: 'نسخهٔ خودتان را بسازید', report: 'گزارش خطا', note: 'نوشتن فعلاً فقط با دعوت ممکن است.', label: 'نوشتن روی این مقاله', reportTitle: 'گزارش خطا در این بند' }
-    : { edit: 'Edit', propose: 'Make your copy', report: 'Report an error', note: 'Writing is by invitation for now.', label: 'Write on this paper', reportTitle: 'Report an error in this paragraph' };
+    : { edit: 'Edit', propose: 'Make your copy', report: 'Report an error', note: 'Sign-up is free. Co-writing or proposing changes from a private copy requires an invitation.', label: 'Write on this paper', reportTitle: 'Report an error in this paragraph' };
   if (fa && !document.getElementById("paper-lists")) return;
   var get = function (u, cred) { var c = window.AbortController ? new AbortController() : null; if (c) setTimeout(function () { c.abort(); }, 4000); return fetch(u, cred ? { credentials: 'same-origin', headers: { Accept: 'application/json' }, signal: c && c.signal } : { signal: c && c.signal }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
   const endpoint = '/edit/api/reader-reports';

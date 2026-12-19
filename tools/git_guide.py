@@ -39,7 +39,7 @@ def page(lang):
              'Accepting a change and publishing a new version are separate decisions.')
     note = ('این راهنما واژه‌ها را توضیح می‌دهد. دسترسی به هر کار به دعوت و باز بودن آن بخش بستگی دارد. '
             'مقاله‌ها انگلیسی‌اند. به فارسی می‌توانید روی پرسش‌ها، پاسخ‌ها و خلاصه‌های ساده کار کنید.' if fa else
-            'This guide explains the labels. Availability depends on your invitation and which features are open. '
+            'This guide explains the labels. Sign-up is free. Co-writing a paper or proposing changes from a private copy requires an invitation. '
             'Papers are in English. Farsi contributions cover questions, answers, FAQs and plain summaries.')
     return f"""<!doctype html>
 <html lang="{lang}" dir="{'rtl' if fa else 'ltr'}"><head><meta charset="utf-8">

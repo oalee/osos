@@ -77,15 +77,15 @@ en:
         - key: people
           name: People
           href: /en/people/
-          text: "Anyone can [sign up](/account/signup/) for a free account and profile."
+          text: "Anyone can [sign up](/account/signup/) for a free account and profile with a pen name. No email needed."
         - key: projects
           name: Projects and papers
           href: /en/projects/
-          text: Each project uses a Git repository. Co-write [papers](/en/papers/) live in the online editor with comments and suggestions.
+          text: Each project uses a Git repository. Invited authors co-write [papers](/en/papers/) live in the online editor with comments and suggestions.
         - key: proposals
           name: Proposals
           href: /en/contribute/#paper
-          text: Edit a private copy (fork) and propose changes (pull request).
+          text: With an invitation, you can edit a private copy (fork) and propose changes (pull request).
         - key: checks
           name: Checks
           href: /en/contribute/review/
@@ -106,18 +106,19 @@ en:
           h: "Works today, for everyone"
           items:
             - "Reading everything, with no account: the lessons, one study from its question to its data, the ideas, the problems."
+            - "Anyone can sign up for a free account with a pen name. No email is needed. In your first week, you can send up to 5 proposals, comments or replies per day in total."
             - "The four steps on every idea page and problem page. Most steps are still empty."
             - "The history of every file, and the decisions, the costs and who made what."
             - "A label on text that an AI wrote and no person has reviewed. Today that is most of the text."
         - key: invite
           h: "By invitation today"
           items:
-            - "Writing and reviewing a paper in the shared editor. On an open paper you can work on a private copy and send proposed changes."
-            - "Bringing an idea, raising a problem, reporting an error."
+            - "Co-writing and reviewing a paper in the shared editor."
+            - "Working on a private copy of a paper and proposing changes from it. Signing up alone does not give you this access."
         - key: plan
           h: "Planned for everyone"
           items:
-            - "Anyone can report an error, ask a question or propose a change, with no invitation. This opens in steps, once a written checklist is met."
+            - "A public form for raising issues about the platform."
             - "Anyone with an account will be able to make a private copy of an open paper and send a proposal for review."
             - "The four steps on topic pages and on papers."
             - "Copies of the record kept by others, so it outlasts the people who run OSOS. Nobody answers for this yet."
@@ -148,13 +149,13 @@ en:
             missing: "No teacher has read a lesson. No native speaker has checked the Farsi. Nobody has checked that anyone learned."
           - name: "Forum"
             role: "step 2: raise"
-            state: invite
+            state: part
             for: "Ask, doubt or report an error at the exact place it concerns, and get an answer."
-            today: "Comments and typed threads in the editor, for invited people. A message service runs, but it is closed to the public."
-            missing: "A way for a stranger to write. A first message from a second person. It will not be a general forum: each thread ends with an outcome."
+            today: "With a free account you can comment and reply where discussion is open. Private review threads are for invited reviewers."
+            missing: "A first message from a second person. It will not be a general forum: each thread ends with an outcome."
           - name: "Collaborative problem-solving"
             role: "step 3: propose and work"
-            state: invite
+            state: part
             for: "A problem becomes a proposal, then work, then a result a person checked. For a paper: a change request that states its claims."
             today: "Problem pages, proposals, projects, one finished study, and the editor with accept or decline per paragraph."
             missing: "The chain has never carried one item with a second person. So far the author has played every role."
@@ -184,7 +185,7 @@ en:
           - name: "Edge and accounts"
             state: part
             for: "Read without signing in. Use the same account on the site and in the editor."
-            today: "Free accounts with pen names and recovery codes. Writing access depends on the project."
+            today: "Anyone can sign up for a free account with a pen name. No email is needed. Keep your recovery code. Co-writing requires a project invitation."
             missing: "A rented server of its own. A separate preview site with test accounts."
           - name: "Repositories"
             state: now
@@ -256,11 +257,11 @@ en:
     read_note: "The design documents are AI drafts. Neither the author nor anyone else has approved them yet."
     change_h: "How to raise an issue or propose a change today"
     change:
-      - {name: "Anyone", href: "/en/contribute/#platform", link: "Improve the platform", text: "You can read all of it and check it against what the site does. You cannot yet send anything through the site: there is no public form for issues, and accounts on the Git host are not open."}
+      - {name: "Anyone", href: "/en/contribute/#platform", link: "Improve the platform", text: "You can read all of it and check it against what the site does. Sign up for free to send proposals, comments or replies where available. There is no general issue form, and registration on the separate Git host is closed."}
       - {name: "With an invitation", text: "You can report an error or a question in the shared editor, and propose a change to a text. A person decides, with a reason, and both are kept."}
       - {name: "What happens to it", text: "An accepted change becomes a new version in Git. A change that is not accepted is set aside with the reason, not erased."}
-    honest: "This is the weakest part of OSOS today. The design says anyone may question it, and so far only invited people can. One person maintains it, and nobody from outside has tested the design."
-    honest_link: {text: "The decision on when writing opens", href: "/en/decisions/#opening-writing"}
+    honest: "You can question the design with a free account where discussion is open. One person maintains it, and nobody from outside has tested the design."
+    honest_link: {text: "Proposed safeguards for public submissions", href: "/en/decisions/#opening-writing"}
 
   together:
     h: "Make it better together"

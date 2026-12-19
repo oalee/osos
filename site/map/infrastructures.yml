@@ -101,5 +101,5 @@ infrastructures:
       - {tool: "Public costs", path: tools/finances.py, where: "/en/finances/"}
       - {tool: "Problems with me too", path: tools/problems.py, where: "/en/problems/"}
     status: idea
-    status_note: "Decisions are public, and all are made by one person. No vote, no deliberation, no accounts. How OSOS is governed is an open question (Q-012)."
+    status_note: "Decisions are public, and all are made by one person. Free OSOS accounts do not yet include voting or deliberation. How OSOS is governed is an open question (Q-012)."
     research: [democratic-participation-platforms]

@@ -14,7 +14,7 @@ The author also needs to decide whether to adopt the review and credit rules bel
 
 ## Who decides
 
-[Governance](site/governance.md) gives the founder the platform decision under a sunset clause. While sign-up is closed only the author adds [decision entries](site/decisions.md). AI may assist. People decide. Follow the [code of conduct](site/code-of-conduct.md).
+[Governance](site/governance.md) gives the founder the platform decision under a sunset clause. Sign-up is open. Only the author adds [decision entries](site/decisions.md). AI may assist. People decide. Follow the [code of conduct](site/code-of-conduct.md).
 
 **Proposed rule, not yet decided by the author**
 

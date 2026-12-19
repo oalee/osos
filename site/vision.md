@@ -16,7 +16,7 @@ Science that everyone can learn, check and carry further. An idea should outlive
 
 ## Where this stands today
 
-OSOS started in December 2026 and it is small: one researcher, a first paper being written, a first problem written up. Reading is open to everyone; writing is by invitation for now. Most of the text was drafted by AI and says so until a person has reviewed it.
+OSOS started in December 2026 and it is small: one researcher, a first paper being written, a first problem written up. Reading needs no account. Anyone can sign up for a free account with a pen name. No email is needed. Co-writing a paper still requires an invitation. Most of the text was drafted by AI and says so until a person has reviewed it.
 
 ## The world we want
 
@@ -51,7 +51,7 @@ Someone writes down an idea with its evidence and its open questions. Someone el
 
 One branch of the tree, up close: one idea, four people or groups, fifty years: 1912, Wegener brings the idea: The continents move. 1912 to the 1950s, Most geologists doubt it: Nobody can say what would move a continent. 1960s, Other researchers carry it on: They measure the sea floor and find it spreading. Since then, Geology accepts it: The record keeps both: why it was doubted and why it was accepted.
 
-On OSOS today: the ideas of the first researcher are written down this way. Writing is by invitation for now.
+On OSOS today: you can sign up to contribute. In your first week, you can send up to 5 proposals, comments or replies per day in total.
 
 How we get there: every idea is written down with the person who recorded it first, its evidence and its open questions. Whoever doubts it or carries it on is added to the same record, and nothing is deleted.
 
@@ -93,11 +93,11 @@ Start with what you have.
 
 One minute: Watch the short video about the idea.
 
-A question, a doubt or an idea: See how ideas are written down and who brought them. Writing is by invitation for now.
+A question, a doubt or an idea: See how ideas are written down and who brought them. With a free account you can comment where discussion is open.
 
 A problem you see in the world: Read how the first problem is being worked on.
 
-Knowledge of a field, or code: Review a paper, write one with others, or improve the open-source platform.
+Knowledge of a field, or code: Improve the open-source platform or join a paper by invitation to write or review.
 
 <!-- provenance-footer -->
 ---

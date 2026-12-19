@@ -31,7 +31,7 @@ en:
         - {text: "Who is here", sub: "The people on the platform", href: "/en/people/"}
     - h: "Tools"
       items:
-        - {text: "Write and review", sub: "The shared editor for papers (invite only for now)", href: "/edit/"}
+        - {text: "Write and review", sub: "Co-write a paper by invitation. Anyone can sign up for a free account.", href: "/edit/"}
         - {text: "Code and history", sub: "Every file and every change, in Git", href: "/git/osos"}
         - {text: "For programs", sub: "Text index and MCP for AI tools", href: "/llms.txt"}
 fa:

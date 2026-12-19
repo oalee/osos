@@ -66,7 +66,7 @@ Version 4 · English · AI draft awaiting human review. The graph uses invented 
 
 ## Scene 9: Where we are today
 
-- **Narration:** We're at the beginning. You can already read for free and explore earlier versions.  Writing is by invitation for now. Most pages are drafts written with artificial intelligence, awaiting human review.  You can start with this very video. Open the script below.  Which idea would you question, explain differently, or carry further?
+- **Narration:** We're at the beginning. You can already read for free and explore earlier versions.  You can sign up for free with a pen name and no email. Co-writing a paper takes an invitation. Most pages are drafts written with artificial intelligence, awaiting human review.  You can start with this very video. Open the script below.  Which idea would you question, explain differently, or carry further?
 - **On-screen:** Open the script
 - **Visual idea:** The question returns to the viewer.
 - **Source:** site/vision.md

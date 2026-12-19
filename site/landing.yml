@@ -116,7 +116,7 @@ home:
         link: {text: Read the papers, href: /en/papers/}
       - today: a first course on how science works, in plain words, and the first videos.
         link: {text: Start learning, href: /en/learn/}
-      - today: the first problems are written up, each with its facts and sources. Writing is by invitation for now.
+      - today: the first problems are written up, each with its facts and sources. Anyone can sign up for a free account with a pen name. No email is needed.
         link: {text: See the problems, href: /en/problems/}
       - today: one study can be followed from its question to its data.
         link: {text: Follow one real study, href: /en/case/wlf-propaganda/}

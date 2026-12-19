@@ -74,4 +74,4 @@ used_in_design:
     - "A decider reports in public; decisions are not made in private (rust-leadership-council, apache-way)."
   rejected:
     - "Electing a council now: there is nobody to elect or to vote (python-council-election)."
-    - "Seats by merit counted in contributions (apache-way): with pen names and no accounts, a count of contributions can be manufactured."
+    - "Seats by merit counted in contributions (apache-way): with free accounts under pen names, a count of contributions can be manufactured."

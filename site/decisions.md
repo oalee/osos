@@ -11,7 +11,7 @@ options:
 
 This page is the public record of what OSOS has asked, decided and tried. A record has a kind: **Q** question, **P** problem, **I** idea, **D** decision. IDs belong to a project, so `osos/D-001` is decision 1 of project `osos`, and they never change. Every record also has an audience: **general** (ideas, questions, principles), **feature** (something a reader sees or does on the platform) or **technical** (how it is built: libraries, hosting, build tools). Technical records are hidden by default on the map. Every decision shows its claim, the options considered, the reasons, how it was decided and by whom, its consequences, its dated status history and its links. Where the record does not say, the entry says "Not recorded". The format is defined in the [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 4.
 
-While sign-up is closed, only the author can add entries. Which editor will keep this record is still open ([Q-002](#q-002)). This page is written by hand for now.
+Only the author can add entries. Which editor will keep this record is still open ([Q-002](#q-002)). This page is written by hand for now.
 
 While we are testing, nothing on this site has been verified by a person unless it says so.
 
@@ -193,13 +193,13 @@ Questions, problems, ideas and decisions about the platform that are not technic
 (q-013)=
 ### Q-013 · Question · open (2026-12-09)
 
-**How can anyone be heard or propose an idea while sign-up is closed?**
+**How can anyone be heard or propose an idea on OSOS?**
 
-`osos/Q-013` · audience: general · People cannot sign up yet, so there is no public way to take part.
+`osos/Q-013` · audience: general · Anyone can sign up for a free account with a pen name. No email is needed.
 
 - **Raised by:** The author, in the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)). The question is also listed in the [design document](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/DESIGN.md), section 14.
-- **Why it matters:** The Public school of open science asks for citizens taking part. While sign-up is closed, only the author can add records (see the introduction).
-- **Current answer:** Interim answer: it is not open yet. Ideas reach the author directly, and the author records them here with credit to the person. A real answer needs accounts and a way to take part: Not recorded.
+- **Why it matters:** The Public school of open science asks for citizens taking part. Only the author can add records (see the introduction).
+- **Current answer:** In your first week, you can send up to 5 proposals, comments or replies per day in total. The author still records new ideas here with credit.
 - **Status history:**
   - 2026-12-09 raised
   - 2026-12-09 interim answer: not open yet; ideas go to the author, who records them with credit
@@ -376,7 +376,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 - **Idea:** Bring deliberative democracy into the vision. The author: "also in vision to include deliberative democracy like pol.is" ([author's instructions](/provenance/direction.md) (2026-12-09T12:41:43)).
 - **Problem addressed:** Public taking part in science and in the platform. The author gave no further reason in the record.
-- **Depends on:** People who can take part (sign-up is closed, [Q-013](#q-013)).
+- **Depends on:** People who can take part (sign-up is open, [Q-013](#q-013)).
 - **Status history:**
   - 2023-03-23 first proposed in the author's public 2023 repository os-digital-democracy-iran (the original 2023 repository on GitHub): the paper presents Pol.is as a place where people deliberate and reach consensus, and proposes using it (project [Digital democracy for Iran: open science research (2023)](projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md); date from its Git history)
   - 2026-12-09T12:41:43 proposed by the author
@@ -561,8 +561,8 @@ Questions, problems, ideas and decisions about the platform that are not technic
 `osos/I-013` · audience: feature · A simple form of plain questions turns anyone's idea into a proper, open proposal.
 
 - **Idea:** A guided form, in plain language, that walks anyone through writing an idea or a proposal: what problem they see, why it matters, what they want to do, what would show it worked, what it costs, what backs it up, what could go wrong and what is open. The result is an open (CC-BY) proposal, versioned in Git, that becomes a record and connects to the map. The author: "Also a platform is to create ideas/proposals, even for normal people, so easy UI, no experts. So it should have details like citations, backings, arguments, questions, a proposal like legit, like a research proposal or grant proposals, which are open source." (the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md)))
-- **Problem addressed:** Proposing something today needs knowledge of research proposals and of Git; there is no public way in at all ([Q-013](#q-013)).
-- **Depends on:** A way to submit while sign-up is closed ([Q-013](#q-013)). A first version of the questions exists as a template on [Propose an idea or a project](start-a-project.md); the form itself is not built.
+- **Problem addressed:** Submitting a new project still requires a separate process ([Q-013](#q-013)).
+- **Depends on:** A way to submit a project online ([Q-013](#q-013)). A first version of the questions exists as a template on [Propose an idea or a project](start-a-project.md); the form itself is not built.
 - **Status history:**
   - 2026-12-09 proposed by the author (the author's instructions of 2026-12-09 (evening; the verbatim text is not yet in the [instructions log](/provenance/direction.md))); template written on [start a project](start-a-project.md)
 - **Links:**
@@ -971,7 +971,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 - **Idea:** The author: "how can I now share this to another person, so they can give me also ideas, comments, suggestions? like on creation of ideas itself, the discussions I am having, other people can also chip in the discussion, bring ideas, identify problems; good criticism and correction is the base … But also, humanly possible to navigate (not 100000x clutter), so easy to chip in and get into the platform" (The author, 2026-12-11; typos corrected. Recorded on 2026-12-11 from the author's instructions.)
 - **Problem addressed:** The ideas were developed by one person talking to an AI; nobody else could see them or correct them.
-- **Depends on:** A safe way to write without open sign-up ([Q-013](#q-013)).
+- **Depends on:** A safe way to write without an account ([Q-013](#q-013)).
 - **Status history:**
   - 2026-12-11 proposed by the author
   - 2026-12-11 recorded as an idea; state judged from the repository: explored, partly built
@@ -1472,7 +1472,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Reasons:**
   - **D-003/C1** Requiring a GitHub account would keep reviewers out. Evidence: The author: "i dont want others to need github account" ([author's instructions](/provenance/direction.md) (2026-12-09T12:34:28)). Counter-claims: Logging in with GitHub was floated ("or perhaps just logging with github? idk"). Addressed: email or ORCID sign-in was planned instead; why is Not recorded.
 - **How it was decided:** The author decided on 2026-12-09T12:34:28. The email and ORCID wording comes from the [process log](projects/osos/osos-process-log.md).
-- **Consequences:** A self-hosted Git forge ([Forgejo](https://forgejo.org), [prompt 08](/provenance/prompts/08-git-repo-and-forgejo-for-transparency.md)) gives sign-in without GitHub. ORCID needs an API client ID once the editor is hosted ([Q-006](#q-006)). Sign-up is closed for now ([Q-013](#q-013)).
+- **Consequences:** A self-hosted Git forge ([Forgejo](https://forgejo.org), [prompt 08](/provenance/prompts/08-git-repo-and-forgejo-for-transparency.md)) gives sign-in without GitHub. ORCID needs an API client ID once the editor is hosted ([Q-006](#q-006)). Git host registration is separate from open OSOS sign-up ([Q-013](#q-013)).
 - **Status history:**
   - 2026-12-09T12:34:28 decided
 - **Links:**
@@ -1851,7 +1851,7 @@ Questions, problems, ideas and decisions about the platform that are not technic
   - Static SVG (the previous map). Against: rejected by the author: "just a screenshot".
   - Cytoscape.js. For: good for small graphs. Against: slower at large scale.
   - Sigma.js with graphology (chosen). For: WebGL, scales to large graphs.
-  - A server-side app with a database. Against: not needed while there are no accounts.
+  - A server-side app with a database. Against: considered unnecessary before accounts opened.
 - **Reasons:**
   - **D-023/C1** A static page cannot give search, filters, drag, zoom or click-to-open. Evidence: the author: "the idea maps need to be interactive, not just a screenshot" (the author's instructions of 2026-12-09, evening). Counter-claims: none recorded.
   - **D-023/C2** The projects dashboard needs its own web service. Evidence: the author: "the project dashboard doesn't make sense in the UI we have now; it needs another web service". Counter-claims: none recorded.
@@ -2618,7 +2618,7 @@ Records about how the OSOS platform is built: editors, hosting, build tools and 
   - **D-009/C1** The project can go on the web at the author's own domain. Evidence: The author: "we can also bring the project with duckdns to web with ssl" ([author's instructions](/provenance/direction.md) (2026-12-09T16:39:10)). Counter-claims: none recorded.
   - **D-009/C2** Editors and the dashboard stay private while testing. Evidence: Not recorded. Counter-claims: none recorded.
 - **How it was decided:** The author asked for the web address; the AI coordinator set the scope ("Coordinator update" in [prompt 20-followup-1: Public hosting URLs and learn/ in build](/provenance/prompts/20-followup-1.md)).
-- **Consequences:** Public pages must not link to private tools ([P-002](#p-002)). Accounts are closed ([Q-013](#q-013)).
+- **Consequences:** Public pages must not link to private tools ([P-002](#p-002)). OSOS accounts are free and do not grant access to private tools ([Q-013](#q-013)).
 - **Status history:**
   - 2026-12-09T16:39:10 asked by the author
   - 2026-12-09 accepted

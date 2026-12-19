@@ -18,10 +18,10 @@
   var root = document.getElementById('chip'); if (!root) return;
   var who = document.getElementById('whoami'), startq = document.getElementById('startq'), box = document.getElementById('replybox');
   function closed(msg) { if (box) { box.textContent = ''; box.appendChild(el('p', { 'class': 'muted', text: msg })); } }
-  if (!tok) { closed('Replies are open by invitation.'); return; }
+  if (!tok) { closed('Replies through this guest link require an invitation.'); return; }
   fetch('/say?invite=' + encodeURIComponent(tok), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
     var inv = j && j.invite;
-    if (!inv) { try { sessionStorage.removeItem(KEY); } catch (e) {} closed('Replies are open by invitation.'); return; }
+    if (!inv) { try { sessionStorage.removeItem(KEY); } catch (e) {} closed('Replies through this guest link require an invitation.'); return; }
     if (who) { who.hidden = false; who.textContent = ''; who.appendChild(document.createTextNode('You are here as ')); who.appendChild(el('b', { text: inv.pseudonym })); who.appendChild(document.createTextNode('. Your real name is not stored.')); }
     var q = inv.question || {};
     if (startq && q.text && !root.getAttribute('data-record')) {

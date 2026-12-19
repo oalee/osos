@@ -36,7 +36,7 @@ consultation:
 
 ## The problem and the requirements it answers
 
-- **Open science asks that citizens take part** (requirement: citizens take part). Today nobody but the author can add an idea, a criticism or a proposal: the message box is closed on the live site and there are no accounts (open question: how can anyone be heard while sign-up is closed?).
+- **Open science asks that citizens take part** (requirement: citizens take part). Anyone can sign up for a free account with a pen name. No email is needed. The author still adds ideas to the public record.
 - **Open science asks that research is done together** (requirement: research is done together). Each tool knows a person differently: the Git host by an account, the editor by an invite link, the reply box by another link. Nothing shows one person's work in one place.
 - **Open science asks that everyone can understand** (requirement: everyone can access and understand research). The author's ideas sit in a decisions log of more than 1,500 lines and in a map of 318 items. The author: the pages are "not good to see my ideas".
 
@@ -50,7 +50,7 @@ In the author's words, 2026-12-11 (close to verbatim): "I and everyone need a pr
 2. **Everyone is a user of one platform, seen from a different side.** Three personas first, each with a first screen and a success measure, described as data: a layman (the author's mother, in Farsi), a contributor (a digital-democracy expert) and an academic (the supervisor). A social scientist later.
 3. **One step, then a person.** A step for a persona starts only after a real person has used the step before it. A rehearsal by an agent that has not read the plan comes before each real person.
 4. **The public record stays moderated.** A new idea, a proposal or a public reply appears only after the author approves it. People are shown under a random name; no real name, e-mail or phone is stored.
-5. **Safety before accounts.** No account is made for another person before the Git host is on a supported release, backed up off the machine and covered by a one-page threat model the author has signed.
+5. **Safety before Git host accounts.** No account is made for another person before the Git host is on a supported release, backed up off the machine and covered by a one-page threat model the author has signed.
 
 ## What will be made
 

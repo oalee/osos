@@ -230,7 +230,7 @@ en:
   today:
     h: "What works today"
     notes: "The actions above show which private notes you can send today."
-    "off": "Today you can read everything and check it. Public submission through the site is closed, so the steps below that need it are marked “not open yet”, and invitations come from the author directly. One person runs OSOS, and nobody else has contributed so far."
+    "off": "Today you can read everything and check it. Anyone can sign up for a free account with a pen name. No email is needed. In your first week, you can send up to 5 proposals, comments or replies per day in total. Co-writing and proposing changes from a private copy still require an invitation. One person runs OSOS, and nobody else has contributed so far."
     "on": "Today you can read everything, and you can ask to join with the short form below. A person reads every request within {days} days."
   tracks:
     h: "What do you want to improve?"
@@ -413,7 +413,7 @@ en:
     items:
       - "You can stop at any time. You do not have to say why."
       - "If you have a receipt, check its status. If “Take it back” is offered, confirm there to delete the waiting note."
-      - "To withdraw other work, ask for a second look or have your pen name removed from current pages, contact the person who invited you privately. There is no public request form or fixed response time."
+      - "To withdraw other work, ask for a second look or have your pen name removed from current pages, contact the maintainer privately. There is no public request form or fixed response time."
       - "One honest limit: versions already published and the Git history keep the pen name as it was written. This is why we ask for a pen name and not your real name."
   form:
     h: "Ask to join"
@@ -435,16 +435,16 @@ en:
     reach_hint: "An e-mail address or any other handle. Leave it empty and use your code to read the answer here."
     send: "Send privately"
     privacy: "No account or cookies needed. Keep your receipt private."
-    off_h: "Asking to join is not built yet"
-    "off": "This is how joining will work, but the form is not built yet. Until it is, the person who runs OSOS invites people directly. No date is promised."
-    guest: "There is one guest account for testing. There is no sign-up."
+    off_h: "Requesting an invitation through this form is not available yet"
+    "off": "You can sign up without this form. To co-write a paper, ask the author for an invitation."
+    guest: "Anyone can sign up for a free account with a pen name. No email is needed."
     off_today_h: "What you can do today"
     off_today:
       - "Read the papers and check them against their sources."
       - "Keep the link and the passage of anything you find wrong."
       - "Developers: copy the code, run it, pick a task and prepare your change on your own computer."
       - "If you know the person who runs OSOS, ask them directly for an invitation."
-    off_why: "Why writing is not open yet"
+    off_why: "Why some kinds of writing still require an invitation"
     checking: "Checking whether the form is open…"
     sent_h: "Sent. Your code is {code}"
     sent: "Write this code down. It is the only way to see the answer if you gave no way to reach you. A person reads your note within {days} days."
@@ -474,7 +474,7 @@ en:
     report: "Report an error"
     suggest: "Suggest an edit"
     back: "Back to reading"
-    invite_only: "Suggesting is by invitation for now."
+    invite_only: "Suggesting edits in the paper editor requires an invitation."
     invite_link: "How to ask to join"
     tracking: "You are suggesting. Your changes are marked and nothing in the paper changes until the author accepts."
     panel_h: "Propose these changes"

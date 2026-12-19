@@ -65,10 +65,10 @@ function emptyButton(nav, tab, key, fa, invited) {
   panel.append(emptyActivity[key][fa ? 1 : 0])
   if (invited) panel.append(fa
     ? ' مشارکت در نوشتن فعلاً با دعوت است. از کسی که مقاله را به شما معرفی کرده دعوت‌نامه بخواهید. '
-    : ' Writing is by invitation for now. Ask the person who shared the paper with you for an invitation. ')
+    : ' Anyone can sign up for free. Co-writing a paper or proposing changes from a private copy requires an invitation. ')
   else panel.append(fa
     ? ' ویرایش گروهی این مقاله فعال نیست. برای مشارکت در دیگر کارهای اوسوس دعوت‌نامه لازم است. '
-    : ' This paper is closed to collaborative editing. Other OSOS work is open by invitation. ')
+    : ' This paper is closed to collaborative editing. You can sign up for free to contribute elsewhere on OSOS. ')
   panel.append(link)
   button.setAttribute('aria-controls', panel.id)
   button.setAttribute('aria-expanded', 'false')

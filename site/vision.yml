@@ -57,7 +57,7 @@ en:
   jump_label: "The four parts of the vision"
   today:
     h: "Where this stands today"
-    text: "OSOS started in December 2026 and it is small: one researcher, a first paper being written, a first problem written up. Reading is open to everyone; writing is by invitation for now. Most of the text was drafted by AI and says so until a person has reviewed it."
+    text: "OSOS started in December 2026 and it is small: one researcher, a first paper being written, a first problem written up. Reading needs no account. Anyone can sign up for a free account with a pen name. No email is needed. Co-writing a paper still requires an invitation. Most of the text was drafted by AI and says so until a person has reviewed it."
   points_h: "The world we want"
   more: "How we get there"
   was: "The world today:"
@@ -108,7 +108,7 @@ en:
           - {when: "Since then", who: "Geology", did: "accepts it", text: "The record keeps both: why it was doubted and why it was accepted."}
       was: "An idea often ends with the person who had it. Why something was rejected is rarely written down, so the same work is done again."
       how: "every idea is written down with the person who recorded it first, its evidence and its open questions. Whoever doubts it or carries it on is added to the same record, and nothing is deleted."
-      now: "the ideas of the first researcher are written down this way. Writing is by invitation for now."
+      now: "you can sign up to contribute. In your first week, you can send up to 5 proposals, comments or replies per day in total."
       link: {text: "See the ideas", href: "/explore/#/ideas"}
     - key: problems
       short: "Work together"
@@ -140,9 +140,9 @@ en:
     have: "You have"
     items:
       - {have: "One minute", text: "Watch the short video about the idea.", href: "/en/#video"}
-      - {have: "A question, a doubt or an idea", text: "See how ideas are written down and who brought them. Writing is by invitation for now.", href: "/explore/#/ideas"}
+      - {have: "A question, a doubt or an idea", text: "See how ideas are written down and who brought them. With a free account you can comment where discussion is open.", href: "/explore/#/ideas"}
       - {have: "A problem you see in the world", text: "Read how the first problem is being worked on.", href: "/en/problems/"}
-      - {have: "Knowledge of a field, or code", text: "Review a paper, write one with others, or improve the open-source platform.", href: "/en/projects/"}
+      - {have: "Knowledge of a field, or code", text: "Improve the open-source platform or join a paper by invitation to write or review.", href: "/en/projects/"}
   more_links:
     h: "For those who want more"
     links:

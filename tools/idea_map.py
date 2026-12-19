@@ -1053,7 +1053,7 @@ def page_md(nodes, links):
          "    prompt: " + PROMPT + "\n    human_reviewed: false\n---\n\n# Idea map\n\n",
          "**The idea map is interactive now. [Open it in OSOS Explorer](%s#/map): drag, zoom, search, and click any question, problem, idea, decision, proposal, project, topic or cited work.**\n\n" % EXPLORE,
          "This page is the plain list of the same items and links. It works without scripts. The static pictures were retired because they were only a screenshot ([osos/P-007](decisions.md#p-007), [osos/D-023](decisions.md#d-023)).\n\n",
-         "Sign-up is closed for now, so you cannot add an idea yourself. Ideas reach the author directly, and the author records them here with credit ([osos/Q-013](decisions.md#q-013)).\n\n",
+         "Anyone can [sign up](/account/signup/) for free with a pen name and no email. The author still [records new ideas with credit](decisions.md#q-013).\n\n",
          "## The items as text\n\n"]
     o.append("Technical records (how the platform is built) are left out of this list; they are on [Ideas & decisions](decisions.md#project-osos-engineering).\n\n")
     for kind in ("project", "proposal", "bug", "claim", "case-study", "question", "problem", "idea", "decision", "exploration",

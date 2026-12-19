@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Personal invite links for the OSOS editor (https://ososcience.duckdns.org/edit/). No sign-up: the link signs a browser in.
+"""Personal invite links for the OSOS editor (https://ososcience.duckdns.org/edit/). The invitation link signs a browser in without requiring separate sign-up.
 
   tools/invite.py create --name "Name as shown on commits" --role author|reviewer [--roots "WLF paper"]
   tools/invite.py list

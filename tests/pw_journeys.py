@@ -227,7 +227,7 @@ def researcher(browser, base):
     follow(p, base, PAPER, 'Carrying ideas further')
     see(p, '#reading', 'no person has reviewed it', 'what would falsify the view',
         'Appendix A', 'No field trial is reported')
-    see(p, '#paper-bar', 'Writing is by invitation')
+    see(p, '#paper-bar', 'Co-writing or proposing changes from a private copy requires an invitation')
     expect(p.locator('.pb-btn,.pb-report')).to_have_count(0)
     press(p, '.rp-work button[data-tab=errors]', 'Errors')
     see(p, '#paper-errors', 'No errors have been reported publicly yet', 'invitation')

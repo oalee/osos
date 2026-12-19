@@ -78,7 +78,7 @@ records:
   - {id: Q-010, scope: osos, kind: question, audience: general, status: open, title: "Name"}
   - {id: Q-011, scope: osos, kind: question, audience: general, status: open, title: "How is content verified before it counts as reviewed?"}
   - {id: Q-012, scope: osos, kind: question, audience: general, status: open, title: "How is OSOS governed democratically?"}
-  - {id: Q-013, scope: osos, kind: question, audience: general, status: open, title: "How can anyone be heard or propose an idea while sign-up is closed?"}
+  - {id: Q-013, scope: osos, kind: question, audience: general, status: open, title: "How can anyone be heard or propose an idea on OSOS?"}
   - {id: Q-014, scope: osos, kind: question, audience: general, status: open, title: "How are outside video pipelines and hand-made videos evaluated and credited?"}
   - {id: Q-015, scope: osos, kind: question, audience: general, status: open, title: "Is the shared-cost rule fair?"}
   - {id: Q-016, scope: osos, kind: question, audience: general, status: open, title: "Which text-to-speech gives acceptable Farsi narration?"}

@@ -44,11 +44,11 @@ Anyone can join for free. Co-writing a paper is by invitation for now.
 
 Open questions. Search ideas and problems by topic.
 
-People. Anyone can sign up for a free account and profile.
+People. Anyone can sign up for a free account and profile with a pen name. No email needed.
 
-Projects and papers. Each project uses a Git repository. Co-write papers live in the online editor with comments and suggestions.
+Projects and papers. Each project uses a Git repository. Invited authors co-write papers live in the online editor with comments and suggestions.
 
-Proposals. Edit a private copy (fork) and propose changes (pull request).
+Proposals. With an invitation, you can edit a private copy (fork) and propose changes (pull request).
 
 Checks. Reviews cover sources, error reports and reproduction reports.
 
@@ -60,11 +60,11 @@ Results raise new questions.
 
 ### What works, and what does not yet
 
-Works today, for everyone: Reading everything, with no account: the lessons, one study from its question to its data, the ideas, the problems. The four steps on every idea page and problem page. Most steps are still empty. The history of every file, and the decisions, the costs and who made what. A label on text that an AI wrote and no person has reviewed. Today that is most of the text.
+Works today, for everyone: Reading everything, with no account: the lessons, one study from its question to its data, the ideas, the problems. Anyone can sign up for a free account with a pen name. No email is needed. In your first week, you can send up to 5 proposals, comments or replies per day in total. The four steps on every idea page and problem page. Most steps are still empty. The history of every file, and the decisions, the costs and who made what. A label on text that an AI wrote and no person has reviewed. Today that is most of the text.
 
-By invitation today: Writing and reviewing a paper in the shared editor. On an open paper you can work on a private copy and send proposed changes. Bringing an idea, raising a problem, reporting an error.
+By invitation today: Co-writing and reviewing a paper in the shared editor. Working on a private copy of a paper and proposing changes from it. Signing up alone does not give you this access.
 
-Planned for everyone: Anyone can report an error, ask a question or propose a change, with no invitation. This opens in steps, once a written checklist is met. Anyone with an account will be able to make a private copy of an open paper and send a proposal for review. The four steps on topic pages and on papers. Copies of the record kept by others, so it outlasts the people who run OSOS. Nobody answers for this yet.
+Planned for everyone: A public form for raising issues about the platform. Anyone with an account will be able to make a private copy of an open paper and send a proposal for review. The four steps on topic pages and on papers. Copies of the record kept by others, so it outlasts the people who run OSOS. Nobody answers for this yet.
 
 ## The system, part by part
 
@@ -80,9 +80,9 @@ Software (Works today). The open-source way of working, applied to science. Read
 
 Educational (Works today). Understand a topic from where you are, in your language, and see what is still open. Runs on today: The first courses, wiki pages, pages on people of science and the first videos, in English and Farsi. All are AI drafts. Still missing: No teacher has read a lesson. No native speaker has checked the Farsi. Nobody has checked that anyone learned.
 
-Forum (By invitation). Ask, doubt or report an error at the exact place it concerns, and get an answer. Runs on today: Comments and typed threads in the editor, for invited people. A message service runs, but it is closed to the public. Still missing: A way for a stranger to write. A first message from a second person. It will not be a general forum: each thread ends with an outcome.
+Forum (In part). Ask, doubt or report an error at the exact place it concerns, and get an answer. Runs on today: With a free account you can comment and reply where discussion is open. Private review threads are for invited reviewers. Still missing: A first message from a second person. It will not be a general forum: each thread ends with an outcome.
 
-Collaborative problem-solving (By invitation). A problem becomes a proposal, then work, then a result a person checked. For a paper: a change request that states its claims. Runs on today: Problem pages, proposals, projects, one finished study, and the editor with accept or decline per paragraph. Still missing: The chain has never carried one item with a second person. So far the author has played every role.
+Collaborative problem-solving (In part). A problem becomes a proposal, then work, then a result a person checked. For a paper: a change request that states its claims. Runs on today: Problem pages, proposals, projects, one finished study, and the editor with accept or decline per paragraph. Still missing: The chain has never carried one item with a second person. So far the author has played every role.
 
 Democratic (In part). Decisions are made in the open, with reasons, and you can see what became of them. Runs on today: A public record of decisions with reasons, public costs, and the rule that an AI cannot accept a change. Still missing: Every decision was made by one person. No vote, no deliberation, and no rule yet for who decides once others take part.
 
@@ -94,7 +94,7 @@ Social: people and following (In part). A name or a pen name beside what a perso
 
 What the seven kinds run on. The names are those of the design document. The targets are proposals: the author has not approved them, and most are not built.
 
-Edge and accounts (In part). Read without signing in. Use the same account on the site and in the editor. Runs on today: Free accounts with pen names and recovery codes. Writing access depends on the project. Still missing: A rented server of its own. A separate preview site with test accounts.
+Edge and accounts (In part). Read without signing in. Use the same account on the site and in the editor. Runs on today: Anyone can sign up for a free account with a pen name. No email is needed. Keep your recovery code. Co-writing requires a project invitation. Still missing: A rented server of its own. A separate preview site with test accounts.
 
 Repositories (Works today). Every file with its full history, open for anyone to read. Runs on today: A public Git host, with registration closed. Private drafts are kept apart from it. Still missing: A clean path from a private draft to public history, with pen-name credit. Protected version tags.
 
@@ -152,13 +152,13 @@ The design documents are AI drafts. Neither the author nor anyone else has appro
 
 ### How to raise an issue or propose a change today
 
-Anyone: You can read all of it and check it against what the site does. You cannot yet send anything through the site: there is no public form for issues, and accounts on the Git host are not open.
+Anyone: You can read all of it and check it against what the site does. Sign up for free to send proposals, comments or replies where available. There is no general issue form, and registration on the separate Git host is closed.
 
 With an invitation: You can report an error or a question in the shared editor, and propose a change to a text. A person decides, with a reason, and both are kept.
 
 What happens to it: An accepted change becomes a new version in Git. A change that is not accepted is set aside with the reason, not erased.
 
-This is the weakest part of OSOS today. The design says anyone may question it, and so far only invited people can. One person maintains it, and nobody from outside has tested the design.
+You can question the design with a free account where discussion is open. One person maintains it, and nobody from outside has tested the design.
 
 ## Make it better together
 

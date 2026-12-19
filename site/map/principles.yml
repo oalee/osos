@@ -111,7 +111,7 @@ principles:
     sentence: "Contributors can use a pseudonym, and a privacy gate blocks every publish that contains identifying data."
     decisions: []
     implementations:
-      - {ref: D-038, name: "Nothing is public before a person has read it", why: "Writing opens on the live site only when a written checklist is met, and nothing a reader writes is public before a person has read it."}
+      - {ref: D-038, name: "Nothing is public before a person has read it", why: "The proposed checklist calls for a person to review reader submissions before publication."}
       - {ref: D-029, name: "People are never ranked", why: "People are reached through the work and the People screen never ranks them, so taking part does not expose anyone to a contest."}
   - id: verification
     ring: more

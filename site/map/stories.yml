@@ -464,7 +464,7 @@ flows:
     note: "docs/PROJECTS-FLOW.md. The plan and the tool have diverged: the plan says one repository per project, the tool writes a folder in the main repository."
     steps:
       - {does: "Looks for where to start", sees: "A page that explains the template and says sending is not open yet", works: "no", breaks: "No \"Open a project\" button.", features: [F-016, F-017]}
-      - {does: "Says what she wants", sees: "Eight questions to copy and send to the author by other means", works: "no", breaks: "No form (F-018) and no account (F-015, F-019).", features: [F-016, F-018, F-019]}
+      - {does: "Says what she wants", sees: "Eight questions to copy and send to the author by other means", works: "no", breaks: "No project form (F-018). A free OSOS account does not grant Git host access (F-019).", features: [F-016, F-018, F-019]}
       - {does: "The request becomes a record", sees: "Nothing; the author or an agent runs a command in a terminal", works: part, features: [F-017]}
       - {does: "The project exists", sees: "A folder with nine placeholder parts, registered in the map", works: part, features: [F-020]}
       - {does: "The project is visible", sees: "A page on the preview after a build; live only after a publish", works: part, features: [F-009, F-034]}

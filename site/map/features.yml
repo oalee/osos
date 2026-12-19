@@ -30,7 +30,7 @@ roles:   # docs/FEATURES.md section 2. One person may hold several. Today the au
   - {id: visitor, title: "Visitor", who: "Anyone with the link, on a phone", needs: "Nothing", exists: "Yes, read only", personas: [layman]}
   - {id: learner, title: "Learner", who: "A visitor who goes deeper on a topic", needs: "Nothing", exists: "Partly", personas: [layman]}
   - {id: expert, title: "Expert or reviewer", who: "A known person, invited by the author, shown under a pseudonym", needs: "A personal link", exists: "Editor: yes. Chip in: preview only", personas: [contributor, academic]}
-  - {id: proposer, title: "Contributor or proposer", who: "Someone with a problem, idea or proposal", needs: "Planned: nothing, or an account", exists: "No way in", personas: [contributor]}
+  - {id: proposer, title: "Contributor or proposer", who: "Someone with a problem, idea or proposal", needs: "A free pen-name account", exists: "Proposals, comments and replies where enabled", personas: [contributor]}
   - {id: funder, title: "Funder", who: "Pays or gives time for a proposal; public", needs: "Not designed", exists: "Only the author, by hand", personas: []}
   - {id: deliverer, title: "Deliverer", who: "A person or an AI agent, always named as such", needs: "Agents: repository access", exists: "Agents only", personas: []}
   - {id: maintainer, title: "Author or maintainer", who: "Owns a project; approves, answers, publishes", needs: "The local machine", exists: "Yes", personas: []}
@@ -228,9 +228,9 @@ features:
     was: F15
     title: "Accounts and open sign-up"
     group: take-part
-    status: idea
-    note: "Open question Q-013. One account across the tools is a planned deliverable; open sign-up is not decided."
-    where: []
+    status: built
+    note: "Anyone can sign up for a free account with a pen name. No email is needed. In your first week, you can send up to 5 proposals, comments or replies per day in total."
+    where: [{url: /account/signup/, live_only: true}]
     infrastructures: [democratic, social, software]
     roles: [proposer, funder]
     personas: [contributor]
@@ -255,7 +255,7 @@ features:
     title: "Start a project"
     group: propose
     status: partial
-    note: "The template page plus a command line that only agents and the author's terminal can run. No button, no form, no account."
+    note: "The template page plus a command line that only agents and the author's terminal can run. There is no online project submission form."
     where: [{url: "/en/start-a-project/"}, {file: tools/new_project.py}]
     infrastructures: [collaborative-problem-solving, software]
     roles: [proposer]
@@ -281,7 +281,7 @@ features:
     title: "Self-service: Use this template on the code host"
     group: propose
     status: planned
-    note: "docs/PROJECTS-FLOW.md, way 2; needs open sign-up (F-015)."
+    note: "docs/PROJECTS-FLOW.md, way 2; requires separate Git host access."
     where: [{file: docs/PROJECTS-FLOW.md}]
     infrastructures: [software, collaborative-problem-solving]
     roles: [proposer]

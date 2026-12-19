@@ -22,7 +22,7 @@ OSOS is an early MVP, built in the open. The basics of the public record and thi
 
 - Ideas from earlier plans reviewed and reframed as one open-science platform.
 - Tools for the editor and the public site researched; a design document written.
-- Writing and review tools set up for testing, not yet open to the public.
+- Free sign-up with a pen name and no email. Co-writing and reviewing a paper still require an invitation.
 - This public site, with the ideals first, a projects list, and a Farsi version.
 - A public, read-only record of every change in Git, readable without an account.
 - Every AI-made page shows its model and the exact prompt behind it.

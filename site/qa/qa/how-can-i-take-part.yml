@@ -16,13 +16,13 @@ answers:
     prompt: "provenance/prompts/49-q-a-and-faq-first-slice.md"
     checked_by: null
     checked_on: null
-    short: "Reading needs no account. Writing and reporting errors require an invitation. Save your idea locally unless you already know the author."
+    short: "Reading needs no account. Anyone can sign up for a free account with a pen name. No email is needed."
     full: |
       Reading needs no account [C1].
 
-      The ways to help that OSOS plans are asking questions, flagging errors, commenting, suggesting fixes, reviewing and co-authoring. Writing and reporting errors currently require an invitation [C2].
+      Anyone can sign up for a free account with a pen name. No email is needed. In your first week, you can send up to 5 proposals, comments or replies per day in total. You still need an invitation to co-write a paper or propose changes from a private copy [C2].
 
-      If you already know the author, share your idea directly and agree how to credit it [C3]. The page "Asking is not open yet" explains how asking will work.
+      If you already know the author, share your idea directly and agree how to credit it [C3].
     claims:
       - id: C1
         statement: "Reading OSOS needs no account."
@@ -30,12 +30,12 @@ answers:
         source_title: "OSOS contribution rules, accounts and privacy"
         quote: "Reading needs no account."
       - id: C2
-        statement: "Writing and reporting errors are by invitation only."
-        source_url: "https://ososcience.duckdns.org/en/contribute/"
-        source_title: "How to contribute, OSOS page"
-        quote: "You can comment, report errors, and change the text in your own copy."
+        statement: "Anyone can sign up for a free account with a pen name. No email is needed."
+        source_url: "https://ososcience.duckdns.org/en/contribute/rules/#accounts-and-privacy"
+        source_title: "OSOS contribution rules, accounts and privacy"
+        quote: "Anyone can sign up for a free account with a pen name. No email is needed. In your first week, you can send up to 5 proposals, comments or replies per day in total."
       - id: C3
-        statement: "Online proposals are closed. People who know the author can agree on credit directly."
+        statement: "The project template has no online submission form. People who know the author can agree on credit directly."
         source_url: "https://ososcience.duckdns.org/en/start-a-project/"
         source_title: "OSOS guide to proposing an idea or a project"
         quote: "If you already know the author, you can share your idea directly and agree how to credit it."
