@@ -237,7 +237,7 @@ textarea{display:block;width:100%;margin-block:.75em}button{background:#175c60;c
 """
 
 
-def heading(lang, slug, change, state, accepted, count, tabs, tab, *, code=False):
+def heading(lang, slug, change, state, accepted, count, tabs, tab, *, code=False, results=None):
     fa = lang == "fa"
     def t(en, persian):
         return persian if fa else en
@@ -283,9 +283,7 @@ def heading(lang, slug, change, state, accepted, count, tabs, tab, *, code=False
 <small>{t("In software terms", "در زبان نرم‌افزار")} · <bdi dir="ltr">pull request #{number}</bdi></small>"""
     if change.get("ai"):
         page += "<p>" + t("An AI helped write this", "هوش مصنوعی در نوشتن این متن کمک کرد") + "</p>"
-    results = {}
-    if role in ("sender", "author") and features.enabled(store.cfg, "proposal_checks"):
-        results = proposal_checks.submitted(store, fid, change, rows)
+    if results:
         words["checks"] += " " + num(sum(results.values())) + "/" + num(len(results))
     page += "<nav>"
     for key in tabs:
@@ -303,7 +301,10 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
     rows = proposals.parts(threads, change)
     rounds = features.enabled(store.cfg, "proposal_rounds")
     tabs = TABS if rounds and not public else ("changes", "checks")
-    page, tab, t, num, words = heading(lang, slug, change, state, accepted, count, tabs, tab)
+    results = {}
+    if role in ("sender", "author") and features.enabled(store.cfg, "proposal_checks"):
+        results = proposal_checks.submitted(store, fid, change, rows)
+    page, tab, t, num, words = heading(lang, slug, change, state, accepted, count, tabs, tab, results=results)
     if state == "withdrawn":
         return page
     status = words[state]
