@@ -20,7 +20,7 @@ SESSION = "__Host-osos_session"
 CSRF = "__Host-osos_form"
 SETUP = "__Host-osos_setup"
 ACTIONS = {"confirm", "login", "signup", "recover", "profile", "password", "delete", "logout", "everywhere",
-           "report", "inbox", "copy"}
+           "report", "inbox", "copy", "patch-code"}
 COPY = re.compile(r"/edit/\?do=copy&paper=([a-z0-9-]+)&lang=(en|fa)(?:#(p-[a-z0-9-]+-[1-9][0-9]*))?")
 
 
@@ -212,6 +212,21 @@ def page(request, route, store, api_error):
         target = destination(form.get("next", ""), "", store)
         if action == "copy":
             return open_copy(session, headers)
+        if action == "patch-code":
+            import platform_proposals as patches
+            if not patches.enabled(store.cfg):
+                return request.send(404, {})
+            code = patches.issue(session)
+            if not code:
+                return request.send(403, {})
+            heading = t("One code for one proposal round", "یک کد برای یک دور پیشنهاد")
+            hint = t("Enter this in tools/propose.py within ten minutes. Keep it private.",
+                     "تا ده دقیقه این کد را در tools/propose.py وارد کنید. آن را محرمانه نگه دارید.")
+            page_html = (f'<!doctype html><html lang="{lang}" dir="{t("ltr","rtl")}"><meta charset="utf-8">'
+                         '<meta name="viewport" content="width=device-width, initial-scale=1">'
+                         f'<title>{heading}</title><link rel="stylesheet" href="/account/style.css">'
+                         f'<main><h1>{heading}</h1><p>{hint}</p><code dir="ltr">{code}</code></main></html>')
+            return request.send(200, page_html.encode(), "text/html; charset=utf-8", headers)
         if action in ("report", "inbox"):
             actor = auth.user_for_cookie(session)
             if not contributions.member(actor):
@@ -437,6 +452,16 @@ def page(request, route, store, api_error):
                 "SELECT display_name,about,about_fa,email,dirty,listed FROM accounts WHERE id=?", (user["id"],)).fetchone()
             sessions = db.execute("SELECT count(*) FROM sessions WHERE uid=? AND expires>unixepoch()", (user["id"],)).fetchone()[0]
         body = '<p><bdi>' + esc(user["account"]) + '</bdi></p>'
+        import platform_proposals as patches
+        if patches.enabled(store.cfg) and patches.eligible(user):
+            body += link("propose", t("Propose a platform change", "پیشنهاد تغییر در سکو"))
+            body += form_html("patch-code", '<p dir="ltr">' + esc(patches.author(user)) +
+                              ' · 00:00 UTC</p>', t("Get a one-time code for tools/propose.py",
+                                                    "دریافت کد یک‌بارمصرف برای tools/propose.py"))
+            with accounts.connect() as db:
+                for number, in db.execute("SELECT number FROM patch_pages WHERE uid=? ORDER BY number DESC LIMIT 20",
+                                          (user["id"],)):
+                    body += f'<p><a href="{patches.url(lang, number)}">' + t("Code proposal", "پیشنهاد کد") + f' {number}</a></p>'
         if contributions.moderators(store, user):
             body += link("inbox", t("For you · Contributor inbox", "برای شما · صندوق مشارکت‌ها")) + " · "
         body += link("report", t("Report an account", "گزارش یک حساب"))

@@ -233,7 +233,10 @@ def collect(store, user):
                 actions = ["return", "decline"]
                 if item["project"] == "note":
                     actions.insert(0, "accept")
-                add(item["project"], item["id"], kind, item["time"][:10], target, item, detail, actions, item)
+                link = None
+                if kind == "code" and item.get("number"):
+                    link = dict(kind="code", number=item["number"])
+                add(item["project"], item["id"], kind, item["time"][:10], target, item, detail, actions, item, link)
         except (OSError, ValueError, KeyError):
             view["errors"].append("queue")
     return view, entries

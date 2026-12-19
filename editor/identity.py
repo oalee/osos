@@ -125,6 +125,13 @@ def matches(password, stored):
 def upgrade(db):
     import contributions
     contributions.upgrade(db)
+    db.execute("""CREATE TABLE IF NOT EXISTS patch_codes(
+        digest TEXT PRIMARY KEY, session TEXT UNIQUE REFERENCES sessions(digest) ON DELETE CASCADE,
+        expires REAL NOT NULL)""")
+    db.execute("""CREATE TABLE IF NOT EXISTS patch_pages(
+        number INTEGER PRIMARY KEY AUTOINCREMENT, uid TEXT NOT NULL REFERENCES accounts,
+        receipt_hash TEXT NOT NULL, round INTEGER NOT NULL)""")
+    db.execute("CREATE INDEX IF NOT EXISTS patch_owner ON patch_pages(uid,number)")
     if db.execute("SELECT 1 FROM sqlite_master WHERE name='accounts'").fetchone():
         return
     for sql in SCHEMA.split(";"):

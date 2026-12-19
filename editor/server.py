@@ -2044,6 +2044,7 @@ class Store:
                 title = title or proposals.one_line(first["after"] or first["before"], 140) or form["summary"]
                 if self.privacy_warn(title):
                     raise Api(422, "Remove private details from the title.")
+                form["title"] = title
             # Member intake pins the already flushed save. Failed attempts must
             # not append empty commits or unreviewed metadata to copy history.
             if not moderated:
@@ -2139,6 +2140,9 @@ class Store:
         _, _, p = self.resolve(fid, user)
         old_open = [i for i, s in prev_sugg.items() if s["status"] == "open" and i not in kept.values()]
         current = self.document(fid, p)
+        pages = fid.partition("/")[0] in self.review_papers and features.enabled(self.cfg, "proposal_pages")
+        numbered = pages or (prev or {}).get("number")
+        title = form.get("title", form["summary"])
         cur_t = proposals.unmark(current, set(old_open))   # an earlier open paragraph that was changed again is taken back and replaced
         new_text, items = proposals.plan(base_clean, head_clean, cur_t, self.plain, rel=rel, skip=set(kept) | done)
         if not items and not kept:
@@ -2150,6 +2154,7 @@ class Store:
         id_of = {it["key"]: it["id"] for it in items}
         now = review.now()
         name = self.nm(user, fid)
+
         def fn(th):
             for it in items:
                 t = th.get(it["id"])
@@ -2702,7 +2707,7 @@ def make_handler(store, port, public_host):
                     return proposal_page.handle(self, store, match, self.user(), Api, require_decider)
                 if u.path == "/account/style.css":
                     return self.send(200, (HERE / "account.css").read_bytes(), "text/css; charset=utf-8")
-                if u.path == "/account/propose/":
+                if u.path.startswith("/account/propose/"):
                     import platform_proposals
                     return platform_proposals.page(self, u, store.cfg)
                 if u.path.startswith("/account/"):
@@ -2912,13 +2917,13 @@ def make_handler(store, port, public_host):
                     if not limits.ok(("copies", self.client()), 60):
                         raise Api(429, "Slow down")
                     return public_copies.handle(self, store, match, self.user(), Api, require_decider)
+                if path == "/account/propose/":
+                    import platform_proposals
+                    return platform_proposals.page(self, urlparse(self.path), store.cfg)
                 if match := proposal_page.ROUTE.fullmatch(path):
                     if not limits.ok(("proposal", self.client()), 60):
                         raise Api(429, "Slow down")
                     return proposal_page.handle(self, store, match, self.user(), Api, require_decider)
-                if path == "/account/propose/":
-                    import platform_proposals
-                    return platform_proposals.page(self, urlparse(self.path), store.cfg)
                 if path.startswith("/account/"):
                     return account_ui.page(self, urlparse(self.path), store, Api)
                 if path.startswith("/api/"):
