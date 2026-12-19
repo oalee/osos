@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-18 18:32+0000\n"
+"POT-Creation-Date: 2026-12-19 18:39+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -163,8 +163,12 @@ msgstr "OSOS امروز چطور برای این ساخته شده"
 # date=2026-12-18
 #. type: Plain text
 #: how-it-works.md
-msgid "Imagine an edit to our page on paywalls. Writing is by invitation. Only people decide."
-msgstr "فرض کنیم صفحهٔ مقاله‌های پولی را ویرایش می‌کنیم. نوشتن فعلاً با دعوت است. فقط آدم‌ها تصمیم می‌گیرند."
+msgid ""
+"Imagine an edit to our page on paywalls. Writing is by invitation. Only "
+"people decide."
+msgstr ""
+"فرض کنیم صفحهٔ مقاله‌های پولی را ویرایش می‌کنیم. نوشتن فعلاً با دعوت است. "
+"فقط آدم‌ها تصمیم می‌گیرند."
 
 # AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-18
@@ -177,43 +181,63 @@ msgstr "خواننده می‌پرسد. چه سهمی از پژوهش‌ها ر�
 # date=2026-12-18
 #. type: Plain text
 #: how-it-works.md
-msgid "Contributors write. Their public draft cites a 2018 study. AI agent’s draft. 28% was free."
-msgstr "همکاران می‌نویسند. در پیش‌نویس عمومی به پژوهشی در سال ۲۰۱۸ استناد می‌کنند. پیش‌نویس هوش مصنوعی. ۲۸٪ رایگان بود."
+msgid ""
+"Contributors write. Their public draft cites a 2018 study. AI agent’s draft."
+" 28% was free."
+msgstr ""
+"همکاران می‌نویسند. در پیش‌نویس عمومی به پژوهشی در سال ۲۰۱۸ استناد می‌کنند. "
+"پیش‌نویس هوش مصنوعی. ۲۸٪ رایگان بود."
 
 # AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-18
 #. type: Plain text
 #: how-it-works.md
-msgid "A reviewer checks. “Exactly 28%? The study says ‘at least’. Let’s add that.”"
-msgstr "بازبین منبع را می‌خواند. دقیقاً ۲۸٪؟ در پژوهش آمده «دست‌کم». این واژه را اضافه کنیم."
+msgid ""
+"A reviewer checks. “Exactly 28%? The study says ‘at least’. Let’s add that.”"
+msgstr ""
+"بازبین منبع را می‌خواند. دقیقاً ۲۸٪؟ در پژوهش آمده «دست‌کم». این واژه را "
+"اضافه کنیم."
 
 # AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-18
 #. type: Plain text
 #: how-it-works.md
-msgid "The author decides. Public reply — “Accepted. The study gives a lower limit.”"
-msgstr "نویسنده تصمیم می‌گیرد. پاسخ علنی او — «می‌پذیرم، چون این رقم حد پایین برآورد است.»"
+msgid ""
+"The author decides. Public reply — “Accepted. The study gives a lower "
+"limit.”"
+msgstr ""
+"نویسنده تصمیم می‌گیرد. پاسخ علنی او — «می‌پذیرم، چون این رقم حد پایین برآورد"
+" است.»"
 
 # AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-18
 #. type: Plain text
 #: how-it-works.md
-msgid "The open record. Git keeps each edit. See who added “at least”, when and why."
-msgstr "سابقهٔ عمومی. گیت هر ویرایش را ثبت می‌کند. چه کسی، چه وقت و چرا «دست‌کم» را افزود؟"
+msgid ""
+"The open record. Git keeps each edit. See who added “at least”, when and "
+"why."
+msgstr ""
+"سابقهٔ عمومی. گیت هر ویرایش را ثبت می‌کند. چه کسی، چه وقت و چرا «دست‌کم» را "
+"افزود؟"
 
 # AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-18
 #. type: Plain text
 #: how-it-works.md
-msgid "OSOS updates the page. At least 28% was free. What share is free today?"
+msgid ""
+"OSOS updates the page. At least 28% was free. What share is free today?"
 msgstr "صفحه به‌روز می‌شود. دست‌کم ۲۸٪ رایگان بود. امروز چه سهمی رایگان است؟"
 
 # AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-18
 #. type: Plain text
 #: how-it-works.md
-msgid "We publish pages, papers and results this way. Maintainers build OSOS this way too."
-msgstr "صفحه‌ها، مقاله‌ها و نتایج را این‌طور منتشر می‌کنیم. گردانندگان OSOS هم سایت را همین‌طور می‌سازند."
+msgid ""
+"We publish pages, papers and results this way. Maintainers build OSOS this "
+"way too."
+msgstr ""
+"صفحه‌ها، مقاله‌ها و نتایج را این‌طور منتشر می‌کنیم. گردانندگان OSOS هم سایت "
+"را همین‌طور می‌سازند."
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
