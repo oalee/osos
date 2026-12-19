@@ -107,6 +107,12 @@ en:
     grow: How taking part grows
     close: Close
     need: What you need
+    assigned: If you have an invitation, sign in with the assigned account to find your answer editor.
+    account: Open my account
+    moderation: Moderators review other people’s submissions by invitation. Anyone with an account can send a private report to the moderators.
+    report: Report an account privately
+    invitation: An account gives you a pen name. The paper’s author sends a separate invitation to review a paper or co-write a named section. The OSOS maintainer can offer a role after reviewing your work.
+    drafts: Find my invited section drafts
     needs:
       reader: No account needed
       invite: An invitation and a pen name
@@ -196,6 +202,7 @@ en:
         quote: Exact quote from the source
         location: Page or section
         relation: How does the source relate to the claim?
+        handoff: "Choose Contradicts to send the sentence and evidence to the author as an error report."
         options: [Supports, Contradicts, Adds detail]
         lookup: Check DOI with Crossref
         confirm: Is this the work?
@@ -209,6 +216,8 @@ en:
       one: One person already reported this. Add yours only if it says something new.
       metoo: I saw this too
       back: Back to the text
+      example: Example of a copied passage link
+      add_source: Add a source
       pick: Choose a text or paste its site link
       choose: Pick the paragraph
       go: Continue
@@ -261,7 +270,7 @@ en:
         after: "You get a code. Use “Check a receipt” to see the answer without e-mail."
         who: "The author of the paper, alone, for now."
         time: "Target when open: {days} days. There is no guaranteed deadline."
-        "off": "This step is not built yet. For now invitations come from the author directly: if you know the author, ask."
+        "off": "Requests are closed. The author can still invite you to review a paper or draft a section."
       - name: "3. Invited contributor"
         need: "Your invitation link. No password, no Git."
         text: "The link opens the paper in the shared editor under your pen name. You can comment, report errors, and change the text in your own copy. The paper itself does not change until the author accepts."
@@ -319,7 +328,7 @@ en:
         after: "Use the code under “Check a receipt” to see the answer."
         who: "The founder, alone, for now."
         time: "Target when open: {days} days. There is no guaranteed deadline."
-        "off": "This step is not built yet, and accounts on the Git host are closed. For now invitations come from the founder directly: if you know the founder, ask."
+        "off": "Requests and Git host accounts are closed. The founder sends invitations for specific platform tasks."
       - name: "3. Invited contributor"
         need: "An invitation."
         text: "For code: an account on the Git host under your pen name, your own copy of the code, and a change request. For words (Farsi, documentation): the same shared editor the papers use. For design and accessibility: your findings become tasks."
@@ -365,6 +374,11 @@ en:
     remember_hint: "Leave this off on a shared device, or if someone may look through your phone."
     next_h: "What happens next"
     undo: "Take it back"
+    effects:
+      withdraw: "While this is waiting, you can delete the submission. Earlier copies stay unchanged."
+      appeal: "You can ask once for a different person to review this decision. The first decision stays on the record."
+      remove-name: "Ask to remove your pen name from current pages. Older copies and public history may still show it."
+    deletion: "Deleting your account ends sign-in. It does not withdraw submissions or erase published work."
     more: "While you are here: {n} more open questions on this paragraph"
   status:
     h: "What you sent"

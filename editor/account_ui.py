@@ -22,6 +22,7 @@ import proposals
 import plain_texts
 import identity as ids
 import owner_invites
+import writing
 
 SESSION = "__Host-osos_session"
 CSRF = "__Host-osos_form"
@@ -187,6 +188,8 @@ def invitation_info(setup, t):
 def destination(value, fallback, store=None):
     if (value == "/edit/?lang=fa&paper=farsi-texts" and store
             and plain_texts.LABEL in getattr(store, "review_papers", {})):
+        return value
+    if value in ("/account/report/", "/account/report/?lang=fa"):
         return value
     match = COPY.fullmatch(value) or re.fullmatch(r"/edit/#fork=([a-z0-9-]+)&lang=(en|fa)", value)
     if (store and match and features.enabled(store.cfg, "open_copies")
@@ -388,9 +391,11 @@ def page(request, route, store, api_error):
             return redirect(request, "/account/" + suffix + ("#results" if form["op"] == "result" else "#reviews"))
         if action == "contributions":
             try:
-                journey_account.handle(store, auth.user_for_cookie(session), form)
+                answer = journey_account.handle(store, auth.user_for_cookie(session), form, lang)
             except (ValueError, KeyError, PermissionError, OSError, sqlite3.Error):
                 return request.send(400, {})
+            if answer:
+                return redirect(request, "/account/?" + urlencode({"lang": lang, "question": answer}) + "#answers")
             return redirect(request, "/account/" + suffix)
         if action in ("report", "inbox"):
             actor = auth.user_for_cookie(session)
@@ -490,6 +495,9 @@ def page(request, route, store, api_error):
         headers.append(set_cookie(CSRF, nonce, 3600))
     user = auth.user_for_cookie(session)
     if not codes and not user and action not in ("signup", "recover", "login"):
+        if action == "report":
+            query = urlencode({"lang": lang, "next": "/account/report/" + suffix})
+            return redirect(request, "/account/login/?" + query, headers)
         return redirect(request, "/account/login/" + suffix, headers)
     if user and action in ("login", "signup") and COPY.fullmatch(target) and not codes and not error:
         action = "copy"
@@ -735,12 +743,19 @@ def page(request, route, store, api_error):
             body += link("invitations", t("Paper invitations", "دعوت به همکاری در مقاله")) + " · "
         if for_you.enabled(store, user):
             body += link("following", t("For you")) + " · "
+        for room in writing.available(store, user):
+            if room["role"] == "co_writer":
+                section = room["id"].rsplit("/", 1)[-1]
+                body += (f'<p><a href="/edit/?write&amp;lang={lang}#section={section}">' +
+                         t("Open private section draft") + ' · <bdi>' + esc(room["paper"]) +
+                         '</bdi> · <bdi>' + esc(room["title"]) + '</bdi></a></p>')
         body += submission_panel(store, user, lang, t, api_error)
         body += assistant_drafts.panel(store, user, t, form_html)
         if report_panel.enabled(store):
             body += report_panel.panel(store, user, form_html)
         if journey_account.available(store, user):
-            body += journey_account.panel(store, user, t, lang, form_html)
+            question = parse_qs(route.query).get("question", [""])[0]
+            body += journey_account.panel(store, user, t, lang, form_html, question)
         if contributions.moderators(store, user):
             body += "<p>" + link("inbox", t("For you · Contributor inbox", "برای شما · صندوق مشارکت‌ها")) + "</p>"
         else:

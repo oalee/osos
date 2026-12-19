@@ -14,6 +14,8 @@ const en = {
   onThisPage: 'On this page', references: 'References', footnotes: 'Notes', langSwitch: 'فارسی', langSwitchLabel: 'Read this page in Farsi',
   testing: 'AI draft, not reviewed by a person.',
   challengeClosed: 'Challenges are closed. Save the claim and its source.',
+  decisionDiscussion: { title: 'Discussion · read only', empty: 'No reasons from readers have been published for this decision.',
+    for: 'For', against: 'Against', depends: 'It depends' },
   discussNone: 'Discussion is not open yet. Save the page link and your notes.',
   noConn: 'No connections recorded yet.', noTl: 'No dated events for this item yet. A timeline appears here when works, versions or milestones are linked to it.',
   noArgs: 'No arguments recorded yet.', supporting: 'Supporting', contradicting: 'Contradicting',

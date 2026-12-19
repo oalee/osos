@@ -112,6 +112,7 @@ def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False
         router += '<p><a href="/edit/?lang=fa&amp;paper=farsi-texts">این پاسخ را بهتر کنید</a> · متن‌های سادهٔ فارسی، با دعوت</p>'
     if guide:
         router += f'<p><a href="/{lang}/contribute/git/">{git_guide.TITLE[lang]}</a></p>'
+    invitation = '<p>' + fmt(t['door']['invitation']) + '</p>' if 'invitation' in t['door'] else ''
     content = f"""<details id="growth"><summary>{t['door']['grow']}</summary>
 <div class="guide-index"><nav>{nav}</nav></div>
 <section id="today"><h2>{fmt(t['today']['h'])}</h2><p>{fmt(t['today']['notes' if kinds else 'on' if join else 'off'])}</p>
@@ -131,7 +132,7 @@ def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False
 <section id="credit"><h2>{fmt(credit['h'])}</h2>{listing(credit['items'])}<p>{fmt(credit['none'])}</p></section>
 <section id="leave"><h2>{fmt(leave['h'])}</h2>{listing(leave['items'])}
 <a href="{links['rules']}">{fmt(credit['rules_link'])}</a></section>
-<section id="ask"><h2>{fmt(form['h'])}</h2><div data-join>
+<section id="ask"><h2>{fmt(form['h'])}</h2>{invitation}<div data-join>
 <h3>{fmt(form['off_h'])}</h3><p>{fmt(form['off'])} {fmt(form['guest'])}</p>
 <h3>{fmt(form['off_today_h'])}</h3>{listing(form['off_today'])}
 <a href="{links['decision_open']}">{fmt(form['off_why'])}</a></div>

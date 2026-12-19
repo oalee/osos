@@ -35,11 +35,18 @@ def request_label(lang, action):
     return labels[action][lang == "fa"]
 
 
+def action_hint(lang, action):
+    receipt = words()[lang]["receipt"]
+    if action not in receipt.get("effects", {}):
+        return ""
+    return f'<p>{receipt["effects"][action]}</p><small>{receipt["deletion"]}</small>'
+
+
 def request_fields(lang, action):
     label = (("Which name? Published versions and public history may keep it.",
               "کدام نام؟ نسخه‌های منتشرشده و تاریخچه ممکن است آن را نگه دارند.") if action == "remove-name"
              else ("Why? One sentence.", "چرا؟ یک جمله."))[lang == "fa"]
-    return (f'<input type="hidden" name="action" value="{action}"><label>{label}'
+    return (action_hint(lang, action) + f'<input type="hidden" name="action" value="{action}"><label>{label}'
             '<input name="text" required maxlength="300"></label>')
 
 
@@ -74,6 +81,7 @@ def result(row, lang, days, code, confirm):
         late = (date.today() - date.fromisoformat(row['sent'])).days > days
         body += '<p>' + s['late' if late else 'wait'].format(days=num(days, lang)) + '</p>'
         if row.get('withdraw'):
+            body += action_hint(lang, "withdraw")
             body += f'''<form method="post" action="/say?status" autocomplete="off">
 <input type="hidden" name="lang" value="{lang}"><input type="hidden" name="code" value="{escape(code)}">'''
             if confirm:

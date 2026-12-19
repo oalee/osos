@@ -58,7 +58,7 @@ def route(lang, action, kinds, skills, writer):
     need = ('invite' if action == 'review' else 'role' if action in ('moderate','maintain') else 'account'
             if action in ('discussion','project','problem','idea','ai','write','translate') else 'reader')
     fallback = dict(ask='questions/', unclear='questions/', problem='problems/', idea='ideas/',
-                    discussion='ideas/browse/tab/help/', project='start-a-project/' if lang == 'en' else 'projects/',
+                    discussion='decisions/#opening-writing', project='start-a-project/' if lang == 'en' else 'projects/',
                     translate='learn/',
                     code='contribute/tasks/', design='contribute/tasks/', data='contribute/tasks/',
                     fault='contribute/tasks/design/' if 'design' in skills else 'contribute/tasks/',
@@ -84,6 +84,15 @@ def rows(lang, d, tile, kinds, skills, writer, pauses):
             link = f'{title}{detail}<div>{d["when"]} {d["off_line"].format(today=today)}</div>'
         else:
             link = f'<a href="{escape(url)}">{title}{detail}</a>'
+        if key == 'moderate' and 'moderation' in d:
+            link += (f'<p>{escape(d["moderation"])}</p>'
+                     f'<a href="/account/report/">{escape(d["report"])}</a>')
+        if key == 'answer' and 'assigned' in d:
+            link += f'<p>{escape(d["assigned"])} <a href="/account/#answers">{escape(d["account"])}</a></p>'
+        if key == 'write' and 'drafts' in d:
+            link += f'<a href="/account/">{escape(d["drafts"])}</a>'
+        if key == 'maintain' and 'invitation' in d:
+            link += f'<p>{escape(d["invitation"])}</p>'
         result.append(f'<li data-action="{key}" data-state="{state}">{link}</li>')
     return '<ul class="choices">' + ''.join(result) + '</ul>'
 

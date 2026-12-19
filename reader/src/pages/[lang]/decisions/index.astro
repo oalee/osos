@@ -1,8 +1,9 @@
 ---
 // /decisions/ is the index of records (docs/UX.md M2): short intro, search and filters, one compact row per record linking its own page.
 // Works without scripts (every record is listed with a link). Old anchors (#d-012) are sent to the record page by a small script.
+import { reasonsFor } from '../../../lib/decision-reasons.mjs';
 import Base from '../../../layouts/Base.astro';
-import { recordList, recHref, byId, LANGS, pageTitle, recBlocksFa } from '../../../lib/data.mjs';
+import { publicComments, recordList, recHref, byId, LANGS, pageTitle, recBlocksFa } from '../../../lib/data.mjs';
 import { textOf } from '../../../lib/mdast.mjs';
 import { ui } from '../../../lib/ui.mjs';
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang }, props: { lang } })); }
@@ -17,6 +18,8 @@ const kinds = ['Q', 'P', 'I', 'D'];
 const statuses = [...new Set(recordList.map((r) => r.status))].sort();
 const anchorMap = Object.fromEntries(recordList.map((r) => [r.anchor, recHref(r.id, lang)]));
 const nTech = recordList.filter((r) => r.audience === 'technical').length;
+const discussion = T.decisionDiscussion;
+const openingReasons = reasonsFor(publicComments, 'osos/D-038');
 const title = pageTitle('decisions', lang);
 // Farsi record title and one-line summary come from the Farsi decisions tree (site/decisions.md + locales/fa PO); English stays where untranslated.
 const hasFa = (t) => /[\u0600-\u06FF]/.test(t || '');
@@ -58,6 +61,12 @@ const faRow = (r) => {
           <a href={recHref(r.id, lang)}><span class="rid" dir="ltr">{r.id.split('/')[1]}</span> <b lang={r.tfa ? 'fa' : undefined} dir={r.tfa ? 'rtl' : undefined}>{r.title}</b></a>
           <span class="ixm"><span class={`rbadge ${/^(accepted|answered|done|decided)/.test(r.status) ? 'ok' : /^(open|proposed|drafted)/.test(r.status) ? 'open' : 'other'}`}>{r.status}</span> <span class="more"><time datetime={r.date}>{r.date}</time></span>{r.audience === 'technical' && <span class="abadge technical">{R.aud.technical}</span>}</span>
           <span class="ixs more" lang={r.sfa ? 'fa' : undefined} dir={r.sfa ? 'rtl' : undefined} style={r.sfa ? 'display:block;text-align:right' : ''}>{r.summary}</span>
+          {!fa && r.id === 'osos/D-038' && <section lang="en" dir="ltr">
+            <h3>{discussion.title}</h3>
+            {openingReasons.map(({side, text}) =>
+              <p><strong>{discussion[side]}</strong> · <bdi>{text}</bdi></p>)}
+            {!openingReasons.length && <p>{discussion.empty}</p>}
+          </section>}
         </li>; })}
       </ul>
     </section>)}

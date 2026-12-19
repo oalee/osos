@@ -28,6 +28,10 @@ const qaJson = readJson('api/qa.json', { questions: [] });
 const faqJson = readJson('api/faq.json', { faqs: [] });
 // K9 fix 4: the problem page (site/problems/<id>.yml, tools/problems.py) that lists a proposal, the strip of a page (api/doors.json), the repo of a proposal (projects/repos.yml)
 const ROOTDIR = path.resolve(process.cwd(), '..');   // the repository (the reader runs in reader/)
+// Only approved public contributions. Never read the pending queue.
+const contributions = path.join(ROOTDIR, 'site/map/contributions.yml');
+export const publicComments = fs.existsSync(contributions)
+  ? yaml.load(fs.readFileSync(contributions, 'utf8'))?.comments || [] : [];
 const doorsIndex = readJson('api/doors.json', { index: {} }).index || {};
 export const hasStrip = (p) => !!doorsIndex[p];
 const problemPages = new Map();

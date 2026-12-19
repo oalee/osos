@@ -463,6 +463,8 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
         button = (t("Ask for changes", "درخواست تغییر") if returning
                   else t("Take this proposal back", "پس‌گرفتن این پیشنهاد"))
         page += f'<form method="post"><input type="hidden" name="revision" value="{stamp(store, user, fid, change, rows)}">'
+        if not returning:
+            page += '<p>' + t("Take it back before the first paragraph decision. Your copy and published versions stay unchanged. Deleting your account does not withdraw this proposal.") + '</p>'
         if returning:
             page += f'<label>{t("What needs to change?", "چه چیزی باید تغییر کند؟")}<textarea dir="auto" name="reason" required maxlength="300"></textarea></label>'
         page += f'<button name="action" value="{action}">{button}</button></form>'

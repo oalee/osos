@@ -45,15 +45,21 @@ def hidden(**fields):
     return ''.join(f'<input type="hidden" name="{key}" value="{escape(value)}">' for key, value in fields.items())
 
 
-def picker(lang, kind, n):
+def picker(lang, kind, n, kinds):
     first = ''
     if lang == 'en':
         params = urlencode(dict(lang=lang, do=kind, on=notes.PAPER))
         first = f'<p><a href="/say?note&amp;{escape(params)}">{escape(Reading(notes.PAPER).parts[""])}</a></p>'
+    hint = alternate = ""
+    if kind == "error" and "example" in n:
+        hint = f'<p>{n["example"]} · <bdi dir="ltr">{notes.PAPER}#p-2-1</bdi></p>'
+        if "source" in kinds:
+            alternate = f'<button name="do" value="source">{n["add_source"]}</button>'
     return view.document(lang, n['h'][kind], f'''{first}
 <form method="get" action="/say" autocomplete="off">
-{hidden(note='', lang=lang, do=kind)}
-<label>{n["pick"]}<input required name="on" dir="ltr"></label><button>{n["go"]}</button></form>
+{hidden(note='', lang=lang)}
+<label>{n["pick"]}<input required name="on" dir="ltr"></label>{hint}
+<button name="do" value="{escape(kind)}">{n["go"]}</button> {alternate}</form>
 <p><a href="/{lang}/questions/">{view.words()[lang]["door"]["tiles"]["questions"]["title"]}</a></p>''')
 
 
@@ -100,9 +106,13 @@ def form(lang, kind, place, quote, count, days, kinds, extended=False, lookup=Fa
         if preview:
             before += f'<p role="status">{labels["confirm"]} <bdi>{escape(confirmation)}</bdi></p>'
         source = ""
+        handoff = f'<p>{labels["handoff"]}</p>' if "handoff" in labels else ""
         after = (f'<label>{labels["location"]}<input dir="auto" name="location" value="{value("location")}" maxlength="160" required></label>'
-                 f'<label>{labels["relation"]}<select name="relation">{options}</select></label>'
+                 f'<label>{labels["relation"]}<select name="relation">{options}</select></label>{handoff}'
                  f'<label>{labels["sentence"]}<input name="sentence" dir="auto" value="{value("sentence")}" maxlength="1000"></label>')
+    if kind == "error" and "source" in kinds and "add_source" in n:
+        params = urlencode(dict(lang=lang, do="source", on=place))
+        source += f'<a href="/say?note&amp;{escape(params)}">{n["add_source"]}</a>'
     safety = t['safety'].replace(t['door']['safe_link'], '', 1)
     return view.document(lang, title, f'''
 <style>fieldset{{min-width:0;margin:1rem 0;border:1px solid #aec5c0}}
@@ -162,7 +172,7 @@ def respond(handler, pending, config, site, limited, data=None):
         if kind == "check" and not post and not value:
             return view.send(handler, evidence.choices())
         if not value and not post and kind != "reproduce":
-            return view.send(handler, picker(lang, kind, n))
+            return view.send(handler, picker(lang, kind, n, kinds))
         place = notes.target(value, lang, handler.headers['Host'])
         if kind == "reproduce":
             if __package__:
@@ -215,6 +225,8 @@ def respond(handler, pending, config, site, limited, data=None):
                 kind, values = evidence.validate(kind, data, quote)
             else:
                 values = notes.validate(data)
+            if kind in notes.meter.pauses(settings):
+                return error(403, "closed")
             code = notes.submit(pending, lang, kind, place, values)
             row = dict(state='sent', sent=datetime.now(timezone.utc).date().isoformat(), withdraw=True, kind=kind)
             return view.send(handler, view.page(lang, days, row, code=code, issued=True), 201)
