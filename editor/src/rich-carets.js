@@ -11,6 +11,7 @@ export function positions(doc, model) {
     doc.forEach((block, offset, i) => {
       const { body, trail } = model.blocks[i];
       const raw = expand(body, model.raws);
+      if (block.isTextblock && !block.content.size) runs.push([offset + 1, start + raw.length, 0]);
       let at = 0;
       block.descendants((node, pos) => {
         if (!node.isLeaf || at < 0) return;
@@ -106,4 +107,14 @@ export function carets(editor, model, ytext, awareness, redraw) {
     editor.off('update', schedule);
     if (awareness.getLocalState()?.cursor) awareness.setLocalStateField('cursor', null);
   } };
+}
+
+// The overlay sits outside contenteditable. Both rectangles are viewport-relative.
+export function drawCarets(peers, view, layer, wrap, el) {
+  for (const { pos, name, color } of peers) {
+    const rect = view.coordsAtPos(pos);
+    layer.append(el('div', { class: 'rich-caret', 'aria-hidden': 'true',
+      style: `left:${rect.left - wrap.left}px;top:${rect.top - wrap.top}px;height:${rect.bottom - rect.top}px;background:${color}` },
+      el('span', { class: 'flag', dir: 'auto', style: `background:${color}` }, name)));
+  }
 }

@@ -37,7 +37,7 @@ except Exception:   # the word list is optional for the editor; publishing refus
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-import marks, inbox, decisions, proposal_page, release_status, review_session, following
+import marks, inbox, decisions, proposal_page, release_status, review_session, following, sentence_review
 import stewards
 import writing
 from say import reader_reports, join_requests, receipts
@@ -779,7 +779,7 @@ class Store:
             threads = self.threads.load(fid)
             for tid in sorted(removed):
                 t = threads.get(tid, {})
-                if t.get("kind") == "suggestion" and t.get("status") == "accepted":
+                if t.get("kind") == "suggestion" and t.get("status") in ("accepted", "partial"):
                     entry["change"] = "accept"
                     names = entry.setdefault("suggested_by", [])
                     if t["author"] not in names:
@@ -1378,17 +1378,24 @@ class Store:
             subj = self.hide_names(label, m.get("summary", ""))
             author = self.hide_author(label, m.get("author", ""))
             proposer = None; ai_paragraph = False
+            sentence_credit = None
             if c in credit:   # W4: the paragraph that an accepted suggestion of a change request brought in names the proposer, not the person who pressed Accept
                 th = th_all if th_all is not None else self.threads.load(fid)
                 th_all = th
                 pl = " ".join(self.plain(" ".join(t for _, t in b)).split())
                 ids = {tid for key in credit[c] for tid in th.get(key, {}).get("suggestions", [key])}
                 cands = [th[i] for i in ids if i in th and th[i].get("change") and th[i].get("status") == "accepted" and th[i].get("landed") and th[i]["landed"] == pl]
-                if cands and len({t["author"] for t in cands}) == 1:   # exactly this paragraph as accepted; two proposers of the same words: nobody is named
+                partials = [th[i] for i in ids if i in th and th[i].get("status") == "partial"
+                            and th[i].get("applied") == pl and th[i].get("landed")]
+                if len(partials) == 1 and not cands and not self.is_blind(label):
+                    part = partials[0]
+                    sentence_credit = dict(author=part.get("original_author") or part["author"], text=part["landed"])
+                    ai_paragraph = bool(part.get("ai"))
+                if not partials and cands and len({t["author"] for t in cands}) == 1:   # exactly this paragraph as accepted; two proposers of the same words: nobody is named
                     proposer = cands[0].get("original_author") or cands[0]["author"]; ai_paragraph = any(t.get("ai") for t in cands)
             if proposer and not self.is_blind(label):
                 author = proposer
-            out.append({"proposed": bool(proposer), "ai": ai_paragraph, "n": n, "text": txt[:110], "plain": self.plain(" ".join(t for _, t in b)), "heading": bool(re.match(r"\s*#{1,6}\s", b[0][1])), "author": author,
+            out.append({**({"sentence_credit": sentence_credit} if sentence_credit else {}), "proposed": bool(proposer), "ai": ai_paragraph, "n": n, "text": txt[:110], "plain": self.plain(" ".join(t for _, t in b)), "heading": bool(re.match(r"\s*#{1,6}\s", b[0][1])), "author": author,
                         "role": "author" if author in pens else None, "date": datetime.datetime.fromtimestamp(m.get("time", 0), datetime.timezone.utc).date().isoformat(),
                         "hash": c, "short": c[:7], "how": subj})
         out = [o for o in out if o["plain"]]
@@ -1430,7 +1437,7 @@ class Store:
         """What the person who started a thread sees (R6): open | answered | closed for a comment; open | accepted | declined for a suggestion.
         A comment is answered when the last message is from somebody else."""
         if t["kind"] == "suggestion":
-            return {"accepted": "accepted", "rejected": "declined"}.get(t["status"], "open")
+            return {"accepted": "accepted", "rejected": "declined", "partial": "partial"}.get(t["status"], "open")
         if t["kind"] == "change":
             return "closed" if t["status"] == "decided" else "open"
         if t["status"] == "resolved":
@@ -1449,10 +1456,17 @@ class Store:
         present = review.mark_ids(text) if text is not None else {}
         out = []
         label = fid.partition("/")[0]
+        preview = text is not None and sentence_review.eligible(self, fid)
+        revisions = {}
         users = auth.load()["users"] if th else {}
         authors = {uid for uid, u in users.items() if auth.is_real_author(u)}
         for t in th.values():
             t = dict(t)
+            if preview and t.get("change") in th and (choices := sentence_review.choices(t)):
+                parent = th[t["change"]]
+                if parent["id"] not in revisions:
+                    revisions[parent["id"]] = review_session.revision(fid, text, parent, proposals.parts(th, parent))
+                t.update(choices=choices, sentence_revision=revisions[parent["id"]])
             if t.get("status") == "withdrawn":   # J4: only the stub is shown to anyone; the words are gone
                 t["messages"] = []
             t["author"] = self.alias(label, t.get("author"))
@@ -1957,7 +1971,7 @@ class Store:
         changes = []
         for u in us:
             s = sent.get(u["key"])
-            state = "new" if not s else {"open": "waiting", "accepted": "accepted", "rejected": "declined"}.get(s[1]["status"], "new")
+            state = "new" if not s else {"open": "waiting", "accepted": "accepted", "rejected": "declined", "partial": "partial"}.get(s[1]["status"], "new")
             changes.append({**{k: u[k] for k in ("n", "key", "kind", "before", "after", "links_before", "links_after")}, "state": state, "reason": s[1].get("reason", "") if s else ""})
         res = {"changes": changes, "fingerprint": proposals.fingerprint(c["base"], [u["key"] for u in us]), "sent": bool(c.get("change")), "affects": list(proposals.AFFECTS),
                "outstanding": [x["key"] for x in changes if x["state"] in ("new", "declined")]}
@@ -2004,13 +2018,14 @@ class Store:
     @staticmethod
     def request_status(threads, change):
         """The submitted words and decisions, independent of later edits to the copy."""
-        states = {"accepted": "accepted", "rejected": "declined"}
+        states = {"accepted": "accepted", "rejected": "declined", "partial": "partial"}
         paragraphs = []
         for sid in change.get("suggestions", []):
             row = threads.get(sid)
             if not row or row["status"] == "withdrawn":
                 continue
             paragraphs.append({"n": row.get("para"), "key": row.get("key"),
+                               **({"sentences": row["sentences"]} if row.get("sentences") else {}),
                                "before": row.get("old_plain", ""), "after": row.get("new_plain", ""),
                                "state": states.get(row["status"], "open"), "reason": row.get("reason", "")})
         return {"id": change["id"], "summary": change["summary"], "sent": change.get("sent", 1),
@@ -2122,7 +2137,7 @@ class Store:
                 fixes = d["fixes"]
             prev_sugg = {i: th0[i] for i in (prev or {}).get("suggestions", []) if i in th0}
             kept = {s["key"]: i for i, s in prev_sugg.items() if s["status"] == "open" and s.get("key") in keys}   # still waiting, unchanged: stays as it is
-            done = {s["key"] for s in prev_sugg.values() if s["status"] == "accepted" and s.get("key")}
+            done = {s["key"] for s in prev_sugg.values() if s["status"] in ("accepted", "partial") and s.get("key")}
             outstanding = [u["key"] for u in us if u["key"] not in kept and u["key"] not in done]
             if not outstanding:
                 raise Api(400, "No new changes to send.")
@@ -2327,7 +2342,16 @@ class Store:
         status = d.get("status")
         tids = list(dict.fromkeys(str(x) for x in d.get("tids") or []))
         reason = " ".join(str(d.get("reason") or "").split())[:300]
-        if status not in ("accepted", "rejected") or not tids:
+        partial = status == "partial"
+        accepting = status in ("accepted", "partial")
+        if partial:
+            if not sentence_review.eligible(self, fid):
+                raise Api(404, "Not found")
+            if len(tids) != 1 or not isinstance(d.get("reason"), str) or not reason:
+                raise Api(400, "Decide one paragraph and give a reason for declining.")
+        elif "sentences" in d or "sentence_revision" in d:
+            raise Api(400, "Bad decision")
+        if status not in ("accepted", "rejected", "partial") or not tids:
             raise Api(400, "Bad decision")
         if status == "rejected" and not reason:
             raise Api(400, "Why are you declining this change?")
@@ -2347,8 +2371,8 @@ class Store:
                         or th.get(tids[0], {}).get("change") != change["id"]
                         or d["review_revision"] != review_session.revision(fid, cur, change, proposals.parts(th, change))):
                     raise Api(409, "Refresh to review the current text.", stale=True)
-            if (features.enabled(self.cfg, "review_session")
-                    and len({th.get(t, {}).get("change") for t in tids}) > 1):
+            if (len({th.get(t, {}).get("change") for t in tids}) > 1
+                    and features.enabled(self.cfg, "review_session")):
                 raise Api(409, "Review one proposal at a time.")
             for tid in tids:
                 t = th.get(tid)
@@ -2366,18 +2390,28 @@ class Store:
                         raise Api(409, "Decide a paragraph restore on its own.")
                     paper_tasks.require(self, user, fid, "paragraph_restore", Api)
                 elif t.get("mark") is None:
-                    if status == "accepted":
+                    if accepting:
                         raise Api(409, "Lost its place. Choose where this belongs.", stale=True)
                 elif proposals.mark_of(cur, tid) != t["mark"]:
                     raise Api(409, "This paragraph changed. Review the latest wording before deciding.", stale=True)
             snap = {t: dict(th[t]) for t in tids}
-            new = proposals.apply(cur, {t: status == "accepted" for t in tids if th[t].get("mark") is not None})
+            replacements, mixed = {}, {}
+            if partial:
+                tid = tids[0]
+                parent = th.get(th[tid]["change"])
+                if (not parent or parent.get("kind") != "change" or parent["status"] != "open"
+                        or parent["uid"] == user["id"] or tid not in parent["suggestions"]
+                        or d.get("sentence_revision") != review_session.revision(fid, cur, parent, proposals.parts(th, parent))):
+                    raise Api(409, "Refresh to review the current text.", stale=True)
+                replacements[tid], mixed = sentence_review.decide(cur, th[tid], d.get("sentences"), Api)
+            new = proposals.apply(cur, {t: accepting for t in tids if th[t].get("mark") is not None},
+                                  replacements=replacements)
             restoring = bool(th[tids[0]].get("restore"))
-            if status == "accepted" and restoring:
+            if accepting and restoring:
                 new = paragraph_restore.apply(self, cur, th[tids[0]], Api)
             cr = {"names": [], "ids": []}
             acc = []
-            if status == "accepted":
+            if accepting:
                 space = (self.proposals or {}).get("spaces", {}).get(label)
                 try:
                     proposals.pre_accept(space, root, fid.partition("/")[2], new)
@@ -2389,12 +2423,12 @@ class Store:
                     if s["change"] not in cr["ids"]: cr["ids"].append(s["change"])
                 acc = [th[t] for t in tids]
             ai = next((s.get("ai_model") or True for s in acc if s.get("ai")), False)
-            chg = "accept" if status == "accepted" else "decline"
+            chg = "accept" if accepting else "decline"
             now = review.now()
 
             decided = []
             snapshot = {}
-            if status == "accepted" and release_status.paper(self, fid):
+            if accepting and release_status.paper(self, fid):
                 snapshot = release_status.snapshot(cur, new)
 
             def fn(th2):
@@ -2402,6 +2436,11 @@ class Store:
                     t = th2.get(tid)
                     if not t or t["status"] != "open":
                         raise Api(409, "This was already decided. Reload to see the latest.", stale=True)
+                    if partial:
+                        current = th2.get(t.get("change"))
+                        if current != parent or proposals.parts(th2, current) != proposals.parts(th, parent):
+                            raise Api(409, "Refresh to review the current text.", stale=True)
+                        t.update(mixed)
                     t["status"] = status; t["closed_by"] = name; t["closed"] = now
                     decided.append(t)
                     t.update(snapshot)
@@ -2417,7 +2456,7 @@ class Store:
             self.threads.update(fid, fn, name, f"{name}: {len(tids)} suggestion decisions in {fid}", trailers(fid.partition("/")[2], chg, ",".join(tids)) + self.credit_lines(cr))
             try:
                 if new != cur:
-                    self.save(fid, new, hashlib.sha1(cur.encode()).hexdigest(), None, user, force=not restoring)
+                    self.save(fid, new, hashlib.sha1(cur.encode()).hexdigest(), None, user, force=not (restoring or partial))
                 with self.lock:
                     e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": name, "comments": 0, "replies": 0, "suggestions": 0})
                     # Pre-migration work keeps its original credit. Never join
@@ -2431,8 +2470,8 @@ class Store:
             except Exception:
                 try:
                     actual = self.document(fid, p)
-                    if actual != cur and (not restoring or actual == new):
-                        self.save(fid, cur, hashlib.sha1(actual.encode()).hexdigest(), None, user, force=not restoring)
+                    if actual != cur and (not (restoring or partial) or actual == new):
+                        self.save(fid, cur, hashlib.sha1(actual.encode()).hexdigest(), None, user, force=not (restoring or partial))
                 except Exception as e2:
                     sys.stderr.write(f"decision: the text could not be put back: {e2}\n")
                 try:
@@ -2558,6 +2597,12 @@ class Store:
                 continue
             hit = None
             if t["kind"] == "suggestion" and t.get("closed") and t["closed"] > last:
+                if t["status"] == "partial":
+                    for decision in t["sentences"]:
+                        mine[decision["state"]] += 1
+                    reasons.append(t["reason"])
+                    mids.append(t["id"])
+                    continue
                 hit = "accepted" if t["status"] == "accepted" else "declined" if t["status"] == "rejected" else None
                 if hit == "declined" and t.get("reason"): reasons.append(t["reason"])
             elif t["kind"] == "comment" and any(m["t"] > last and m["uid"] != user["id"] for m in t["messages"][1:]):

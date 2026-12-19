@@ -4,7 +4,7 @@ import { Schema } from '@tiptap/pm/model';
 import { EditorState, TextSelection } from '@tiptap/pm/state';
 import * as Y from 'yjs';
 import { Awareness, applyAwarenessUpdate, encodeAwarenessUpdate, removeAwarenessStates } from 'y-protocols/awareness';
-import { positions, carets } from '../editor/src/rich-carets.js';
+import { positions, carets, drawCarets } from '../editor/src/rich-carets.js';
 import { liveMarkdown } from '../editor/src/suggest.js';
 import { splitBlocks, splitFront } from '../editor/src/docmodel.js';
 
@@ -61,6 +61,13 @@ async function run() {
     assert.deepEqual(viewer.c.peers().map(p=>p.pos),[before[0]+4,before[1]+9]);
     for (const peer of [x,y]) Y.applyUpdate(peer.d,Y.encodeStateAsUpdate(viewer.d));
     assert.deepEqual([x,y].map(p=>p.editor.state.selection.head),[before[0]+4,before[1]+9]);
+    const painted = [];
+    drawCarets(viewer.c.peers(), {coordsAtPos: pos => ({left:pos+50, top:30, bottom:47})},
+      {append: node => painted.push(node)}, {left:50, top:12},
+      (tag, attrs, child) => ({tag, attrs, child}));
+    assert.deepEqual(painted.map(node=>node.child.child), ['Elm','Oak']);
+    assert.ok(painted[0].attrs.style.startsWith('left:14px;top:18px;height:17px;'));
+    assert.ok(painted[1].attrs.style.startsWith('left:45px;'));
     const n = viewer.redraws();
     removeAwarenessStates(viewer.a,[x.d.clientID],'socket');
     assert.deepEqual(viewer.c.peers().map(p=>p.name),['Oak']);
