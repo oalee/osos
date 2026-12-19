@@ -170,24 +170,29 @@ class Reader:
         place = facets.get('topic',{}).get(topic,('',0))[0]
         nav = ui.heading(lang,name,self.totals,area,place)
         form = ui.finder(lang,name,keep.get('q',[''])[0],hidden({k:v for k,v in keep.items() if k!='q'}))
-        top = nav+form+f'<section class="saved" hidden><h2>{tr("On this device")}</h2></section>'
-        if not keep or area and (place or not start and set(keep)<={'area','tab'}):
-            top += self.guide(lang,name,area,topic)
+        guide = shortcuts = ''
+        home = not keep and not start
+        if home:
+            shortcuts = ui.topic_links(lang,name,self.catalog.top_topics(kind,lang,ui.TOPICS))
+        if home or area and (place or not start and set(keep)<={'area','tab'}):
+            guide = self.guide(lang,name,area,topic)
         elif place:
             siblings = [(t,n,base+'?'+urlencode(dict(topic=v))) for v,(t,n) in facets['topic'].items()]
-            top += ui.guide(lang,name,sorted(siblings,key=lambda x:(-x[1],ui.natural(x[0]))),
-                            [],compact=True,topics=True)
+            guide = ui.guide(lang,name,sorted(siblings,key=lambda x:(-x[1],ui.natural(x[0]))),
+                             [],compact=True,topics=True)
         tabs = ''
         for t,n in counts.items():
             if not items.show_tab(t,counts):
                 continue
             current = ' aria-current="page"' if tab==t else ''
             tabs += f'<a href="{esc(url(tab=t))}"{current}>{tr(t)} <span>{items.number(n,lang)}</span></a>'
-        top += f'<p class="ol-ai">{tr(items.DRAFT)}</p><nav class="item-tabs">{tabs}</nav>'
+        top = f'<nav class="item-tabs">{tabs}</nav>'
         total = counts[tab]
         shown = tr('{a} to {b} of {n}').format(a=items.number(start+1,lang),
             b=items.number(start+len(data['rows']),lang),n=items.number(total,lang)) if total else tr('Nothing matches these filters.')
         position = shown
+        if not start and data['rows']:
+            shown += ui.order_note(lang,keep.get('sort',[''])[0],data['rows'][0])
         q = keep.get('q',[''])[0]
         if q:
             hits = self.catalog.matches(kind,q,lang)
@@ -255,14 +260,18 @@ class Reader:
         else:
             rows = ''.join(parts.get('',[]))
         pager = ''
+        previous = next_url = ''
         if data['previous']:
-            pager += items.anchor(url(),tr('First page'))+' '+items.anchor(url(cursor=data['previous']),tr('Previous'))
+            previous = url(cursor=data['previous'])
+            pager += items.anchor(url(),tr('First page'))+' '+items.anchor(previous,tr('Previous'))
         if data['cursor']:
-            pager += items.anchor(url(cursor=data['cursor']),tr('Next'))
+            next_url = url(cursor=data['cursor'])
+            pager += items.anchor(next_url,tr('Next'))
         layout = 'item-list map' if grouped else 'item-list'
-        body = (top+f'<div class="item-total"><span role="status">{shown}</span>'
-                f'<button hidden class="copy">{tr("Copy link to this view")}</button></div><ol class="{layout}" start="{start+1}">'
-                f'{rows}</ol><nav class="item-pages">{position if start else ""} {pager}</nav>')
+        bottom = f'<nav class="item-pages">{position if start else ""} {pager}</nav>' if pager else ''
+        results = (top+ui.result_bar(lang,shown,previous,next_url)+f'<p class="ol-ai draft">{tr(items.DRAFT)}</p>'
+                   f'<ol class="{layout}" start="{start+1}">{rows}</ol>{bottom}')
+        body = nav+form+ui.layout(lang,results,guide,shortcuts,bool(area or place))
         mirror = base.replace('/'+lang+'/', '/fa/' if lang=='en' else '/en/')
         return document(lang,items.label(lang,name),body,mirror)
 

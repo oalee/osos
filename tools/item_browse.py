@@ -6,6 +6,8 @@ import re
 
 import items_index as items
 
+TOPICS = 4
+
 
 def natural(text):
     return [int(s) if s.isdecimal() else s.casefold() for s in re.split(r'(\d+)',text)]
@@ -40,8 +42,9 @@ def filters(lang,choices,base,map_url,params=None,counts=None,hidden='',chips=''
     submit = f'<button type="submit">{tr("Show results")}</button>' if service else ''
     return (f'<form {attr} class="item-filter" action="{base}">{hidden}'
             f'<button type="button" class="mobile" id="filter">{tr("Filter")}</button>'
-            f'<div id="options">{"".join(groups)}<select aria-label="{tr("Sort")}" name="sort">{options}</select>{submit}</div>'
-            f'<a class="item-map" href="{esc(map_url)}">{tr("List" if grouped else "Map of this selection")}</a>'
+            f'<div id="options"><select aria-label="{tr("Sort")}" name="sort">{options}</select>{"".join(groups)}{submit}</div>'
+            f'<a class="item-map" href="{esc(map_url)}" aria-label="{tr("List" if grouped else "Map of this selection")}">'
+            f'{tr("List" if grouped else "Map")}</a>'
             f'<dialog aria-label="{tr("Filter")}"><button id="apply" type="button">{tr("Show results")}</button></dialog></form>'
             f'<div id="chips">{chips}</div>')
 
@@ -64,13 +67,59 @@ def heading(lang,name,totals,area='',topic=''):
         place = f'<nav class="crumbs">{trail}</nav>'
     title = esc(topic) if topic else tr(area or name)
     lead = '' if place else f'<p class="ol-lead">{tr(items.LEADS[name])}</p>'
-    return (f'<nav class="item-nav" aria-label="{tr("Browse")}">{"".join(links)}</nav>'
-            f'<header class="place">{place}<h1 class="ol-h1">{title}</h1>{lead}</header>')
+    return (f'<div class="item-heading"><nav class="item-nav" aria-label="{tr("Browse")}">{"".join(links)}</nav>'
+            f'<header class="place">{place}<h1 class="ol-h1">{title}</h1>{lead}</header></div>')
+
+
+def topic_links(lang,name,topics):
+    """Direct static paths work in both readers, even for closed-only topics."""
+    links = []
+    for key,text,total,opened in topics:
+        url = f'/{lang}/{name}/browse/topic/{key}/'+('' if opened else 'closed/')
+        links.append(f'<a href="{esc(url)}"><bdi>{esc(text)}</bdi><span>{items.number(total,lang)}</span></a>')
+    if not links:
+        return ''
+    title = words(lang)('Topics')
+    return (f'<nav class="quick-topics" aria-label="{title}"><strong class="ol-kicker">{title}</strong>'
+            +''.join(links)+'</nav>')
+
+
+def layout(lang,results,guide,topics='',area=False):
+    """Keep the directory beside the results. Only enhanced phones fold it."""
+    tr = words(lang)
+    side = ''
+    if guide:
+        caption = tr('Topics' if area else 'Browse by area')
+        side = (f'<details class="item-explore" open><summary>{caption}</summary>{guide}</details>')
+    saved = f'<details class="saved" hidden><summary>{tr("On this device")}</summary></details>'
+    return (topics+f'<div class="item-layout"><aside>{side}{saved}</aside>'
+            f'<div class="item-results">{results}</div></div>')
+
+
+def result_bar(lang,shown,previous='',next_url='',copy=True):
+    tr = words(lang)
+    links = ''
+    if previous:
+        links += items.anchor(previous,items.label(lang,'Previous'))
+    if next_url:
+        links += items.anchor(next_url,items.label(lang,'Next'))
+    button = f'<button hidden class="copy">{tr("Copy link")}</button>' if copy else ''
+    return (f'<div class="item-total"><span role="status" tabindex="-1">{shown}</span>'
+            f'<div class="item-jump">{links}</div>{button}</div>')
+
+
+def order_note(lang,sort,first):
+    # First in the entire selection, never just first on a later page.
+    if first and sort=='discussed' and not first['counts']['replies']:
+        return ' '+words(lang)(items.NO_REPLIES)
+    if first and sort=='help' and items.help_rank(first)==2:
+        return ' '+words(lang)(items.NO_NEEDS)
+    return ''
 
 
 def finder(lang,name,query=None,hidden=''):
     tr = words(lang)
-    label = tr('Search these '+name)
+    label = tr('Search '+name)
     # A static host cannot process a GET form. Reveal on successful enhancement only.
     server = query is not None
     return (f'<form class="finder" action="/{lang}/{name}/" role="search" aria-label="{label}"'
@@ -109,7 +158,7 @@ def guide(lang,name,entries,picks,area='',curated=None,save_url='',more='',compa
                 f'{tr("Save area")}</button>')
     links = [f'<a href="{esc(url)}"><bdi>{esc(text)}</bdi><span>{items.number(count,lang)}</span></a>'
              for text,count,url in entries if count]
-    if len(links)>5 and not compact:
+    if len(links)>5:
         links[4:] = ['<details><summary>'+tr('More topics')+'</summary>'+''.join(links[4:])+'</details>']
     links = ''.join(links)+more
     cards,seen = [],set()

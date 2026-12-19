@@ -26,14 +26,17 @@ CREATE TABLE item(pos INTEGER PRIMARY KEY, url TEXT UNIQUE, body TEXT);
 CREATE TABLE alias(url TEXT PRIMARY KEY, target TEXT);
 CREATE VIRTUAL TABLE words USING fts5(family, title, summary, content='', prefix='2 3');
 CREATE TABLE facet(kind TEXT, field TEXT, value TEXT, en TEXT, fa TEXT,
-                   bits BLOB, PRIMARY KEY(kind,field,value)) WITHOUT ROWID;
+                   total INTEGER, bits BLOB, PRIMARY KEY(kind,field,value)) WITHOUT ROWID;
+CREATE INDEX top_topics ON facet(kind,total DESC,value) WHERE field='topic';
 CREATE VIRTUAL TABLE names USING fts5(family,field,value UNINDEXED,en,fa);
 CREATE TABLE directory(kind TEXT, area TEXT, topic TEXT, total INTEGER, opened INTEGER,
                        PRIMARY KEY(kind,area,topic)) WITHOUT ROWID;
-CREATE TABLE ordering(pos INTEGER PRIMARY KEY, newest INTEGER, oldest INTEGER, linked INTEGER);
+CREATE TABLE ordering(pos INTEGER PRIMARY KEY, newest INTEGER, oldest INTEGER, linked INTEGER,
+                      discussed INTEGER, help_rank INTEGER);
 CREATE TABLE snapshot(version TEXT);
 """
-SORTS = {'new':'newest', 'old':'oldest', 'linked':'linked'}
+SORTS = {'new':'newest', 'old':'oldest', 'linked':'linked',
+         'discussed':'discussed', 'help':'help_rank'}
 NONZERO = re.compile(b'[^\0]')
 
 
@@ -86,8 +89,9 @@ def compile_index(db, rows, today=None):
         db.execute('INSERT INTO item VALUES(?,?,?)',(pos,r['url'],body))
         labels = []
         created = int((r['created'] or '0000-00-00').replace('-',''))
-        db.execute('INSERT INTO ordering VALUES(?,?,?,?)',
-                   (pos,-created,created or 99999999,-r['counts']['linked']))
+        db.execute('INSERT INTO ordering VALUES(?,?,?,?,?,?)',
+                   (pos,-created,created or 99999999,-r['counts']['linked'],
+                    -r['counts']['replies'],items.help_rank(r)))
         for tab in items.tabs_for(r,cutoff,str(today)):
             postings[kind,'tab',tab].append(pos)
         if r['counts']['linked']:
@@ -123,7 +127,8 @@ def compile_index(db, rows, today=None):
         packed = (b's'+positions.tobytes() if len(positions)<32 else b'd'+zlib.compress(bitmap(positions),1))
         if pair[1] in ('person','topic','area','project'):
             db.execute('INSERT INTO names VALUES(?,?,?,?,?)',(*pair,*map(fold,choices[pair])))
-        db.execute('INSERT INTO facet VALUES(?,?,?,?,?,?)',(*pair,*choices.get(pair,('','')),packed))
+        db.execute('INSERT INTO facet VALUES(?,?,?,?,?,?,?)',
+                   (*pair,*choices.get(pair,('','')),len(positions),packed))
     db.executemany('INSERT INTO directory VALUES(?,?,?,?,?)',((*key,*counts) for key,counts in directory.items()))
     for column in SORTS.values():
         db.execute(f'CREATE INDEX order_{column} ON ordering({column},pos)')
@@ -204,6 +209,13 @@ class Catalog:
             f"WHERE {where} ORDER BY d.total DESC,f.{label} COLLATE human,d.topic LIMIT ?",
             (*args,limit+1)))
         return rows[:limit],len(rows)>limit
+
+    def top_topics(self,kind,lang,limit):
+        opened = self.mask(kind,'tab','open')
+        for value,en,fa,total in self.db.execute(
+                "SELECT value,en,fa,total FROM facet WHERE kind=? AND field='topic' "
+                "ORDER BY total DESC,value LIMIT ?",(kind,limit)):
+            yield value,fa if lang=='fa' else en,total,bool(opened & self.mask(kind,'topic',value))
 
     def lookup(self,kind,field,lang,term,limit=20):
         q = fold(term)
@@ -339,7 +351,7 @@ class Catalog:
                                for v,label in values.items()}
         pin = tab=='open' and not (filters or one('q') or 'sort' in params)
         front = self.mask(kind,'priority','pinned') if pin else 0
-        if tab=='help':
+        if tab=='help' and sort=='active':
             front = ~self.mask(kind,'priority','check')
         groups = [selected & front,selected & ~front]
         view = (kind,tab,sort,pin,one('q'),sorted((k,params[k]) for k in filters))

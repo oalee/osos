@@ -14,8 +14,11 @@
     .replace(/[٠-٩۰-۹]/g,d=>String(d.charCodeAt(0)&15))
     .replace(/[\u0640\u064b-\u065f\u0670\u200c\u200d]/g,'').replace(/آ/g,'ا').trim().replace(/\s+/g,' ')
   const dateOrder = (a,b) => a < b ? -1 : a > b ? 1 : 0
+  const helpRank = r => r.tabs.includes('help') ? Number(r.onlyCheck) : 2
   const sorts = {
     linked:(a,b)=>b.counts.linked-a.counts.linked,
+    discussed:(a,b)=>b.counts.replies-a.counts.replies,
+    help:(a,b)=>helpRank(a)-helpRank(b),
     new:(a,b)=>dateOrder(b.created||'',a.created||''),
     old:(a,b)=>dateOrder(a.created||'9999',b.created||'9999')
   }
@@ -76,7 +79,7 @@
     }
     if (cfg.scoped && sort==='name') matches.sort((a,b)=>a.nameOrder-b.nameOrder)
     else if ((!cfg.scoped || Object.hasOwn(cfg.sort,sort)) && Object.hasOwn(sorts,sort)) matches.sort(sorts[sort])
-    if (tab==='help') matches.sort((a,b)=>a.onlyCheck-b.onlyCheck)
+    if (tab==='help' && (!sort || sort==='active')) matches.sort(sorts.help)
     if (pin) matches.sort((a,b)=>b.pinned-a.pinned)
     return {matches,facets,counts,pin}
   }
@@ -253,7 +256,7 @@
     const q=new URLSearchParams(p)
     q.delete('page')
     q.delete('cursor')
-    if (!value || key==='tab' && value===(cfg.defaultTab||'open') || key==='sort' && value==='active') q.delete(key)
+    if (!value || key==='tab' && value===(cfg.defaultTab||'open') || scoped && key==='sort' && value==='active') q.delete(key)
     else q.set(key,value)
     return q
   }
@@ -294,18 +297,26 @@
     h.append(a)
     const summary=el('p','item-summary',local(r,'summary'))
     summary.dir='auto'
+    if (fa && r.summary && !r.summary_fa) {
+      const english=el('bdi','',r.summary)
+      english.lang='en'
+      summary.replaceChildren(tr('(in English)')+' ',english)
+    }
     const meta=el('div','item-meta')
     const labels=cfg.choices
+    if (r.counts.replies) meta.append(tr('Replies')+' '+num(r.counts.replies)+' · ')
     if (r.tabs.includes('help')) {
-      const needs=r.needs.slice(0,2).map(k=>labels.needs[k].toLowerCase()).join(fa?'، ':', ')
-      meta.append(el('strong','',tr('Needs')+' '+needs),' · ')
+      const [first,second]=r.needs
+      const need=el('strong','',first==='check' && !fa ? tr('needsReview') : tr('Needs')+' '+labels.needs[first].toLowerCase())
+      if (second) need.append(el('span','extra-need',(fa?'، ':', ')+labels.needs[second].toLowerCase()))
+      meta.append(need,' · ')
     }
-    meta.append(labels.area[r.area])
+    meta.append(el('span','row-area',labels.area[r.area]))
     if (r.updated) {
       const time=el('time')
       time.dateTime=r.updated
       time.textContent=relative.format(Math.floor(Date.parse(r.updated)/86400000)-day,'day')
-      meta.append(' · '+tr('Changed')+' ',time)
+      meta.append(' · ',el('span','changed',tr('Changed')+' '),time)
     }
     body.append(h,summary,meta)
     row.append(mark,body)
@@ -516,13 +527,15 @@
       const guide=$('.guide')
       if (guide) guide.hidden=p.toString()!==root.dataset.query
     } else {
-      const guide=$('.guide')
+      const guide=$('.item-explore')
       const original=new URLSearchParams(root.dataset.query)
       const area=p.getAll('area').length===1?p.get('area'):''
       const topic=p.getAll('topic').length===1?p.get('topic'):''
       const sameArea=area && original.get('area')===area
       const sameTopic=!area && topic && original.get('topic')===topic
       if (guide) guide.hidden=area?!sameArea:!sameTopic && p.size>0
+      const topics=$('.quick-topics')
+      if (topics) topics.hidden=p.size>0
       if (guide && sameArea && guide.querySelector('.start')) guide.querySelector('.start').hidden=!!topic || p.has('q')
       $('.context-topics')?.remove()
       if (topic && !sameArea && !sameTopic) {
@@ -533,7 +546,7 @@
         const siblings=el('nav','context-topics subgroups')
         siblings.append(tr('topic'))
         const path=base+'browse/'+(area?'area/'+area+'/':'')+'topic/'
-        for (const [v,n] of [...counts].sort((a,b)=>b[1]-a[1])) {
+        for (const [v,n] of [...counts].sort((a,b)=>b[1]-a[1]).slice(0,4)) {
           siblings.append(link(path+v+'/',cfg.choices.topic[v]+' ('+num(n)+')'))
         }
         finder.after(siblings)
@@ -580,6 +593,10 @@
     const start=(page-1)*50
     const status=$('.item-total span')
     status.textContent=tr('{a} to {b} of {n}').replace('{a}',num(start+1)).replace('{b}',num(Math.min(start+50,total))).replace('{n}',num(total))
+    if (!scoped && total && !start) {
+      if (p.get('sort')==='discussed' && !matches[0].counts.replies) status.append(' '+tr('noReplies'))
+      if (p.get('sort')==='help' && helpRank(matches[0])===2) status.append(' '+tr('noNeeds'))
+    }
     if (!total) {
       const filtered=(scoped?Object.keys(cfg.choices):fields).some(k=>p.has(k))||p.has('q')||p.has('person')
       status.textContent=filtered?tr('Nothing matches these filters.'):cfg.empty[tab]
@@ -603,7 +620,8 @@
     const map=p.has('map')
     if (!$('.item-map')) return
     $('.item-map').href=address(changed('map',map?'':'1'))
-    $('.item-map').textContent=tr(map?'List':'Map of this selection')
+    $('.item-map').textContent=tr(map?'List':'Map')
+    $('.item-map').setAttribute('aria-label',tr(map?'List':'Map of this selection'))
     list.classList.toggle('map',map)
     if (map && total) {
       status.textContent=tr('{a} of {n} shown').replace('{a}',num(slice.length)).replace('{n}',num(total))
@@ -626,6 +644,8 @@
   }
   function drawPager(pages,page) {
     const nav=$('#paging')
+    const jump=$('.item-jump')
+    jump?.replaceChildren()
     nav.replaceChildren()
     if (pages>1) {
       const pager=el('nav','item-pages')
@@ -634,14 +654,20 @@
         if (n===page) a.setAttribute('aria-current','page')
         pager.append(a)
       }
-      if (page>1) add(page-1,tr('Previous'))
+      if (page>1) {
+        add(page-1,tr('Previous'))
+        jump?.append(pager.lastChild.cloneNode(true))
+      }
       let last=0
       for (const n of new Set([1,page-1,page,page+1,pages])) if (n>0 && n<=pages) {
         if (n>last+1) pager.append('…')
         add(n,num(n))
         last=n
       }
-      if (page<pages) add(page+1,tr('Next'))
+      if (page<pages) {
+        add(page+1,tr('Next'))
+        jump?.append(pager.lastChild.cloneNode(true))
+      }
       nav.append(pager)
     }
   }
@@ -744,7 +770,7 @@
       if (a.dataset.tab) {
         e.preventDefault()
         navigate(changed('tab',a.dataset.tab))
-      } else if (a.closest('.item-pages')) {
+      } else if (a.closest('.item-pages,.item-jump')) {
         e.preventDefault()
         navigate(a.pathname===base?new URLSearchParams(a.search):changed('page',a.pathname.match(/\/page\/(\d+)/)?.[1]))
         $('.item-tabs').scrollIntoView()

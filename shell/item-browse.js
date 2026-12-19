@@ -49,28 +49,12 @@
     window.addEventListener('pageshow',display)
   }
   if (!form) return
-  // Keep the five areas one tap away while leaving the first title on a phone.
-  const directory=document.querySelector('.guide .directory')
-  if (directory && !directory.closest('.compact') && !save && !directory.querySelector('summary')) {
-    const group=directory.parentElement
-    const heading=group.querySelector('h2')
-    const disclosure=document.createElement('details')
-    const caption=document.createElement('summary')
-    caption.textContent=heading.textContent
-    disclosure.className='area-disclosure'
-    disclosure.append(caption)
+  // The directory stays open without scripts. On a phone the counted topics
+  // are always visible, with the full directory one tap away.
+  const explore=document.querySelector('.item-explore')
+  if (explore) {
     const phone=matchMedia('(max-width:760px)')
-    const layout=()=>{
-      if (phone.matches) {
-        heading.hidden=true
-        group.append(disclosure)
-        disclosure.append(directory)
-      } else {
-        heading.hidden=false
-        group.append(directory)
-        disclosure.remove()
-      }
-    }
+    const layout=()=>{ explore.open=!phone.matches }
     phone.addEventListener('change',layout)
     layout()
   }
