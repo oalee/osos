@@ -4,6 +4,7 @@ import json
 
 import features
 import proposals
+import sentence_review
 
 
 def eligible(store, fid):
@@ -35,6 +36,8 @@ def detail(store, fid, path, threads, change):
     for row, part in zip(result["paragraphs"], parts):
         row.update({k: part[k] for k in ("id", "conflict", "beside", "unplaced", "theirs", "mine",
                                          "links_before", "links_after") if k in part})
+        if sentence_review.eligible(store, fid) and (choices := sentence_review.choices(part)):
+            row["choices"] = choices
     for row, claim in zip(result["claims"], change["claims"]):
         row.update({k: claim[k] for k in ("source", "source_url", "settle", "unmapped") if claim.get(k)})
     return result

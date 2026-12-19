@@ -78,7 +78,7 @@ def resume(store, user, fid):
         if not latest:
             return None
         request = store.request_status(threads, latest)
-    rows = request["paragraphs"]
+    rows = [s for row in request["paragraphs"] for s in row.get("sentences", [row])]
     return {key: sum(r["state"] == key for r in rows) for key in ("accepted", "declined", "open")}
 
 
@@ -118,7 +118,9 @@ def inline(store, user, fid, text, rows):
         quote = t.get("old_plain") or t.get("quote") or t.get("new_plain") or t.get("new", "")
         anchor = marks.get(t["id"])
         if not anchor and (t["status"] != "open" or t.get("original_author")):
-            if t["status"] == "accepted":
+            if t["status"] == "partial":
+                quote = t["applied"]
+            elif t["status"] == "accepted":
                 quote = t.get("new_plain") or t.get("new", "")
             hits = [p for p in rows if quote and quote in store.plain(p["text"])]
             if len(hits) == 1:

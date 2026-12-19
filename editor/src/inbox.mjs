@@ -254,7 +254,7 @@ export function forYou({ api, el, navigate, name, fa, count, review }) {
       const entry = row.kind === 'note' ? el('article', {}, title) : button(title, () => open(row, entry));
       entry.className = 'for-you-row';
       const titleOfWork = fa && row.paper === 'Farsi plain texts' ? 'متن‌های سادهٔ فارسی' : row.paper;
-      const meta = [row.actor, titleOfWork, when, row.count && w('count') + ' ' + row.count].filter(Boolean);
+      const meta = [row.actor, titleOfWork, when, row.count && w('count') + ' ' + (row.paragraph_count ?? row.count)].filter(Boolean);
       entry.append(el('small', {}, ...meta.map(x => el('bdi', {}, x))));
       if (row.ai_model) entry.append(el('span', {}, w('ai') + ' · ', el('bdi', {}, row.ai_model)));
       if (row.summary) entry.append(el('span', { dir: 'auto' }, row.summary));

@@ -76,7 +76,7 @@ def events(fid, t, *, addressing=False):
     if t["status"] == "withdrawn":
         return
     base = dict(fid=fid, tid=t["id"], kind=t["kind"], change=t.get("change"), para=t.get("para"))
-    if owner and t["status"] in ("accepted", "rejected", "resolved"):
+    if owner and t["status"] in ("accepted", "rejected", "partial", "resolved"):
         yield owner, dict(base, state=t["status"], actor=t.get("closed_by"), at=stamp(t["closed"]),
                           reason=t.get("reason", ""))
     participants = {owner} if owner else set()
@@ -223,6 +223,8 @@ def project(store, user, opening=None, *, count_only=False, sources=None):
                        summary=t["title"], actor=t["author"], at=stamp(t["sent_at"]),
                        test=bool(t.get("test_account") or owner in tests), count=count)
             parts = proposals.parts(threads, t)
+            if len(parts) != count:
+                row["paragraph_count"] = len(parts)
             if owner == uid and not count_only:
                 row["state"] = "sent" if state == "open" else state
                 if state == "returned":
@@ -230,7 +232,7 @@ def project(store, user, opening=None, *, count_only=False, sources=None):
                     row.update(actor=request["by"], at=stamp(request["at"]), reason=request["reason"])
                 if state in ("accepted", "declined", "partial"):
                     last = max(parts, key=lambda p: p["closed"])
-                    reasons = dict.fromkeys(p["reason"] for p in parts if p["status"] == "rejected" and p.get("reason"))
+                    reasons = dict.fromkeys(p["reason"] for p in parts if p["status"] in ("rejected", "partial") and p.get("reason"))
                     row.update(at=stamp(last["closed"]), actor=last["closed_by"], accepted=accepted,
                                reason=" · ".join(reasons))
                 if state in ("sent", "held"):

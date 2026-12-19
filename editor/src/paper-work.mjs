@@ -17,7 +17,7 @@ export function resumeState(status, w) {
   if (!rows.length) return null;
   const pending = rows.find(x => x.state === 'open');
   if (pending) return { text: w.waiting, label: w.backHere, action: 'paragraph', row: pending };
-  const n = state => rows.filter(x => x.state === state).length;
+  const n = state => rows.flatMap(r => r.sentences || [r]).filter(x => x.state === state).length;
   return { text: w.outcome.replace('{a}', n('accepted')).replace('{d}', n('declined')), label: w.reason, action: 'reason' };
 }
 
