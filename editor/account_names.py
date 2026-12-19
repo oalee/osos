@@ -10,6 +10,9 @@ import unicodedata as ud
 ROOT = Path(__file__).resolve().parents[1]
 RESERVED = ("OSOS", "maintainer", "OSOS maintainer", "OSOS Platform", "admin", "administrator",
             "author", "owner", "AI", "AI agent", "Test account", "a former contributor", "a reviewer",
+            "moderator", "support", "security", "system", "staff", "official", "OSOS support",
+            "OSOS team", "OSOS admin", "OSOS security", "OSOS moderator", "OSOS editor", "root",
+            "پشتیبانی", "تیم اوسوس", "مدیر اوسوس", "نگه‌دارنده", "ناظر",
             "Claude", "Fable", "Codex", "ChatGPT", "OpenAI", "Gemini", "GPT", "GPT-6", "Anthropic",
             "مدیر", "نویسنده", "مشارکت‌کنندهٔ پیشین", "اوسوس", "عامل هوش مصنوعی", "حساب آزمایشی")
 
