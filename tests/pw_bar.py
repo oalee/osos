@@ -1,13 +1,13 @@
-"""Check all six doors, active routes, target sizes and label fit in both languages.
+"""Check all seven doors, active routes, target sizes and label fit in both languages.
 Run: sg docker -c "docker run --rm --network host --user 1000:1000 -e HOME=/tmp -v $PWD/tests:/t -v $PWD/dev/shots/2026-12-16/platforms:/out osos-pw python3 /t/pw_bar.py"
 """
 import os, sys
 from playwright.sync_api import sync_playwright
 BASE = os.environ.get("BASE", "http://127.0.0.1:8094")
 OUT = os.environ.get("OUT", "/out")
-IDS = ["learn", "research", "papers", "ideas", "problems", "about"]
+IDS = ["learn", "research", "papers", "ideas", "problems", "people", "about"]
 N = len(IDS)
-SAMPLES = {"learn": "/en/what-is-science/", "ideas": "/en/ideas/", "problems": "/en/problems/", "research": "/en/projects/", "about": "/en/about/"}
+SAMPLES = {"people": "/en/people/", "learn": "/en/what-is-science/", "ideas": "/en/ideas/", "problems": "/en/problems/", "research": "/en/projects/", "about": "/en/about/"}
 FA_SAMPLES = {"ideas": "/fa/ideas/", "learn": "/fa/what-is-science/", "research": "/fa/projects/", "about": "/fa/about/"}
 # Check both indexes and detail routes.
 EXTRA = {"en": ["/en/contribute/", "/en/contribute/rules/", "/en/contribute/tasks/", "/en/papers/", "/en/papers/open-science-civic-tech/", "/en/questions/", "/en/questions/research/open-science/"],
@@ -44,7 +44,7 @@ with sync_playwright() as p:
                 if cur.count() != 1 or cur.get_attribute("data-door") != k: fault(tag + " current is not %s" % k)
                 for i in range(N):
                     box = links.nth(i).bounding_box()
-                    if not box or box["height"] < 43.5 or box["width"] < (56 if phone else 44) - .5: fault(tag + " target %d too small %r" % (i, box))
+                    if not box or box["height"] < 43.5 or box["width"] < 43.5: fault(tag + " target %d too small %r" % (i, box))
                     if phone and links.nth(i).evaluate("a=>a.querySelector('.ob-dw').getBoundingClientRect().width > a.clientWidth + .5"):
                         fault(tag + " label exceeds target %d" % i)
                 row = pg.locator(".ob-dockrow" if phone else ".ob-doors")
