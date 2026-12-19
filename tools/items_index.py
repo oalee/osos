@@ -225,6 +225,10 @@ def collect(dist):
         if rel == 'answers' and nodes.get(a, {}).get('kind') == 'decision':
             answers[b].add(a)
     rows, detail = {}, {}
+    public = ROOT / "site/map/contributions.yml"
+    approved = (read(public) or {}) if public.is_file() else {}
+    raised = {**approved.get("merged", {}), **{"open/" + str(row["id"]): row
+              for row in approved.get("records", [])}}
     aliases = read('site/item-redirects.yml')
     ds = [read(f) for f in sorted((ROOT/'site/problems').glob('*.yml'))]
     problem_areas = {p['id']:p.get('area') for p in ds}
@@ -242,6 +246,7 @@ def collect(dist):
         names = {nodes[k]['title'] for k in related | {author} if k in nodes and nodes[k]['kind'] == 'person'
                  and not re.search(r'[/@\\]|\b[A-Z]-\d+',nodes[k]['title'])}
         names.update(credits)
+        names.update(n for n in raised.get(key, {}).get("raised_by", []) if status_page.public_text(n))
         topic_ids = {k[6:] for k in related if k.startswith('topic/') and k in nodes} | set(topics)
         project_ids = sorted((set(project) | related) & projects.keys())
         pr = [projects[p]['title'] for p in project_ids]

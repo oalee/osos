@@ -8,9 +8,9 @@ import re
 from urllib.parse import parse_qsl, urlencode
 
 if __package__:
-    from . import join_requests, notes, status_page as view
+    from . import evidence, join_requests, journeys, notes, status_page as view
 else:
-    import join_requests, notes, status_page as view
+    import evidence, join_requests, journeys, notes, status_page as view
 
 
 class Reading(HTMLParser):
@@ -57,23 +57,44 @@ def picker(lang, kind, n):
 <p><a href="/{lang}/questions/">{view.words()[lang]["door"]["tiles"]["questions"]["title"]}</a></p>''')
 
 
-def form(lang, kind, place, quote, count, days, kinds):
+def form(lang, kind, place, quote, count, days, kinds, extended=False, lookup=False):
     t = view.words()[lang]
     n = t['forms']['note']
     fields = hidden(lang=lang, on=place)
     duplicate = ''
-    if count:
+    if count and (not extended or kind in ("error","unclear","fault")):
         duplicate = f'''<form method="post" action="/say?note" autocomplete="off">
 {fields}{hidden(do=kind)}<p>{n["one"] if count == 1 else n["dupe"].format(n=view.num(count, lang))}</p>
 <button name="metoo" value="yes">{n["metoo"]}</button></form>'''
     choices = hidden(do=kind)
-    if kind in notes.KINDS[:3]:
+    if kind in notes.KINDS[:3] and not extended:
         radios = ''.join(f'<label><input type="radio" name="do" value="{key}"'
                          f'{" checked" if key == kind else ""}> {word}</label>'
                          for key, word in zip(notes.KINDS, n['kinds']) if key in kinds)
         choices = f'<fieldset><legend>{n["what"]}</legend>{radios}</fieldset>'
+    before = after = script = ""
+    title = n["h"].get(kind, "پرسش شما")
+    label = n["text"] + " · " + n["text_hint"]
+    source = f'<label>{n["source_l"]}<input name="source" dir="auto" maxlength="1000"></label>'
+    if not extended:
+        source = f'<label>{n["source_l"]} · {n["source_hint"]}<input name="source" dir="auto" maxlength="1000"></label>'
+    if extended and kind == "ask":
+        before = evidence.matches() + '<style>#matches a:not([hidden]){display:block}</style>'
+        script = '<script defer src="/assets/question-match.js"></script>'
+        label, source = "پرسش شما", ""
+    if extended and kind == "wording":
+        before = '<label>Original words · عبارت اصلی<input name="old" required maxlength="500"></label>'
+        label = "Replacement · عبارت جایگزین"
+    if extended and kind == "source":
+        label = "Exact quote · نقل قول دقیق"
+        source = source.replace("name=", "required name=")
+        after = ('<label>Page or section · صفحه یا بخش<input name="location" required></label>'
+            '<select name="relation"><option value="supports">Supports · تأیید</option>'
+            '<option value="contradicts">Contradicts · رد</option><option value="detail">Adds detail · جزئیات</option></select>')
+        if lookup:
+            after += '<button name="lookup" value="yes" formnovalidate>Check DOI</button>'
     safety = t['safety'].replace(t['door']['safe_link'], '', 1)
-    return view.document(lang, n['h'][kind], f'''
+    return view.document(lang, title, f'''
 <style>fieldset{{min-width:0;margin:1rem 0;border:1px solid #aec5c0}}
 textarea,button,input:not([type]){{display:block;width:100%}}
 input[type=radio]{{min-height:auto}}label,summary{{min-height:44px;cursor:pointer}}
@@ -83,15 +104,15 @@ blockquote{{padding:1rem;background:#edf3ee;border-inline-start:4px solid #18645
 <p>{n["promise"].format(days=view.num(days, lang))}</p>{duplicate}
 <form method="post" action="/say?note" autocomplete="off" spellcheck="false">
 {fields}{choices}<input hidden name="website">
-<label>{n["text"]} · {n["text_hint"]}<textarea name="text" dir="auto" rows="5" required minlength="2" maxlength="2000"></textarea></label>
-<label>{n["source_l"]} · {n["source_hint"]}<input name="source" dir="auto" maxlength="1000"></label>
+{before}<label>{label}<textarea name="text" dir="auto" rows="5" required minlength="2" maxlength="2000"></textarea></label>
+{source}{after}
 <fieldset><legend>{n["credit_l"]}</legend>
 <label><input name="credit" type="radio" value="reader" checked> {n["credit_opts"][0]}</label>
 <label><input name="credit" type="radio" value="pen"> {n["credit_opts"][1]}</label>
 <label>{t["form"]["pen_l"]}<input name="pen" dir="auto" maxlength="48"></label></fieldset>
 <label><input name="ai" type="checkbox" value="yes"> {n["ai"]}</label>
 <label>{n["model"]}<input name="model" dir="auto" maxlength="80"></label>
-<button>{n["send"]}</button></form>''')
+<button>{n["send"]}</button></form>''', script=script)
 
 
 def respond(handler, pending, config, site, limited, data=None):
@@ -123,9 +144,29 @@ def respond(handler, pending, config, site, limited, data=None):
         n = view.words()[lang]['forms']['note']
         if not post and data:
             raise ValueError()
+        extended = settings.get("journeys") is True
+        if kind == "ask":
+            if lang != "fa":
+                raise ValueError
+            value = value or "/fa/questions/"
+        if kind == "check" and not post and not value:
+            return view.send(handler, evidence.choices())
         if not value and not post:
             return view.send(handler, picker(lang, kind, n))
         place = notes.target(value, lang, handler.headers['Host'])
+        if kind == "check":
+            claim = dict(evidence.claims())[place]
+            if not post:
+                return view.send(handler, evidence.check_page(place, claim))
+            kind, values = evidence.validate(kind, data, claim["statement"])
+            if kind == "check":
+                code = journeys.check(pending, place, values)
+                with journeys.ledger(pending) as db:
+                    result = journeys.check_result(db, journeys.receipts.digest(code))
+                return view.send(handler, view.page(lang, notes.promise(settings), result, code=code, issued=True), 201)
+            values.update(quote=claim["quote"], source_url=claim["source_url"])
+            code = notes.submit(pending, lang, kind, place, values)
+            return view.send(handler, view.page(lang, notes.promise(settings), code=code, issued=True), 201)
         path, _, anchor = place.partition('#')
         try:
             parts = Reading(path).parts
@@ -147,15 +188,22 @@ def respond(handler, pending, config, site, limited, data=None):
             raise ValueError()
         days = notes.promise(settings)
         if post:
-            code = notes.submit(pending, lang, kind, place, notes.validate(data))
+            if kind == "source" and extended and settings.get("doi_lookup") is True and data.get("lookup") == "yes":
+                title = evidence.doi_title(data["source"].strip())
+                return view.send(handler, view.document(lang, "Is this the work?", "<p>" + escape(title) + "</p>"))
+            if extended:
+                kind, values = evidence.validate(kind, data, quote)
+            else:
+                values = notes.validate(data)
+            code = notes.submit(pending, lang, kind, place, values)
             row = dict(state='sent', sent=datetime.now(timezone.utc).date().isoformat(), withdraw=True, kind=kind)
             return view.send(handler, view.page(lang, days, row, code=code, issued=True), 201)
         with notes.locked(pending) as rows:
             count = len(notes.matches(rows, kind, place))
-        return view.send(handler, form(lang, kind, place, quote[:1000], count, days, kinds))
+        return view.send(handler, form(lang, kind, place, quote[:1000], count, days, kinds, extended, settings.get("doi_lookup") is True))
     except notes.Private:
         return error(400, 'private_words')
     except OverflowError:
         return error(503, 'full')
-    except (ValueError, KeyError, TypeError, OSError):
+    except (ValueError, KeyError, TypeError, OSError, IndexError):
         return error(400, 'invalid')

@@ -19,6 +19,8 @@ import auth
 import features
 import inbox
 import proposals
+import stewards
+from say import journeys
 from say import join_requests, reader_reports, status_page
 from say import server as say
 from tools import open_queue
@@ -45,9 +47,9 @@ def enabled(store):
 
 
 def author(store, user):
-    return (enabled(store) and inbox.available(store, user) and user.get("role") == "author"
-            and not auth.expired(user) and not user.get("disabled")
-            and "author" in (user.get("roles") or {"*": user["role"]}).values())
+    return (enabled(store) and inbox.available(store, user) and not auth.expired(user)
+            and not user.get("disabled") and (bool(stewards.grant(store, user)) or
+            user.get("role") == "author" and "author" in (user.get("roles") or {"*": user["role"]}).values()))
 
 
 def global_author(user):
@@ -84,6 +86,8 @@ def small_change(item):
         n += max(j-i, b-a)
         if any(not re.fullmatch("[a-z]+", word) or word in {
                 "not", "no", "never", "neither", "nor", "without", "none", "cannot", "nothing",
+                "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+                "hundred", "thousand", "million", "billion", "minus", "except", "denied", "false",
                 "january", "february", "march", "april", "may", "june", "july", "august",
                 "september", "october", "november", "december"} for word in old[i:j] + new[a:b]):
             return False
@@ -132,11 +136,11 @@ def queue(write=False):
         yield rows, save
 
 
-def queue_rows():
+def queue_rows(extended=False):
     with queue() as (rows, _):
         for item in rows:
             note = item.get("project") == "note" and item.get("private") is True
-            if (not (note and item["kind"] in NOTES or item.get("project") == "open")
+            if (not (note and (item["kind"] in NOTES or extended and item["kind"] in {"question","check","typo","translation","answer"}) or item.get("project") == "open")
                     or item.get("returned") or item.get("status", "sent") not in ("sent", "seen", "review")
                     or proposals.forbidden(item.get("part"), item.get("target"), item.get("slug"))):
                 continue
@@ -147,20 +151,77 @@ def pick(item, *fields):
     return {k: item[k] for k in fields if item.get(k)}
 
 
-def collect(store, user):
+def review_rows(store):
+    if not stewards.active(store):
+        yield from queue_rows()
+        return
+    with journeys.ledger(join_requests.DEFAULT_PENDING) as db:
+        owners = {r["key"]: r for r in db.execute("SELECT * FROM claims")}
+        rows = [*queue_rows(True), *journeys.followups(db)]
+        for r in db.execute("SELECT original FROM decisions WHERE reopened=1"):
+            rows.append(dict(json.loads(r[0]), reopened=True))
+        for item in rows:
+            if owner := owners.get(item.get("receipt_hash")):
+                item.update(owner=owner["uid"], credit=owner["name"])
+            yield item
+
+
+def collect(store, user, db=None):
     """Reuse the authorized P0A projection. Keep raw records on this side of the API."""
     sources = {}
-    view = inbox.project(store, user, sources=sources)
+    extended = stewards.active(store)
+    admin = global_author(user)
+    delegated = stewards.grant(store, user) and not admin
+    view = (dict(waiting=[], yours=[], errors=[]) if delegated else inbox.project(store, user, sources=sources))
     entries = {}
+    paper_authors = {paper["slug"] for label, paper in getattr(store, "review_papers", {}).items()
+                     if user.get("roles", {}).get(label) == "author"
+                     and label not in user.get("blocked_papers", ())
+                     and not proposals.forbidden(label, paper["slug"])}
 
     def add(source, key, kind, day, target, item, detail, actions, raw, link=None):
         key = digest([source, key, raw])
         track = lane(kind, item)
-        if not target or track == "Safety" or kind in INDIVIDUAL or source == "editor":
+        scope = None
+        claim = False
+        if extended and source in ("note", "open", "request"):
+            if proposals.forbidden(item.get("part"), item.get("target"), item.get("slug")):
+                return
+            if kind == "appeal" and user["id"] == item["first"]:
+                return
+            papers = {tag[6:] for tag in stewards.scopes(store, item) if tag.startswith("paper:")}
+            if track in ("Private","Safety") and not admin:
+                return
+            if delegated or not admin and not papers.intersection(paper_authors):
+                scope = stewards.scope(store, user, item, track)
+                if not scope or item.get("reopened") or stewards.own(user, item):
+                    return
+            if kind == "answer" and track != "Safety":
+                track = "Changes"
+            if kind in ("question", "source", "answer", "appeal", "reason", "check"):
+                target = [target, item.get("text")] if kind == "question" else None
+            if kind in ("wording", "edit", "typo", "translation"):
+                target = [target, item.get("old"), item.get("new")]
+            claim = (item.get("claims") or item.get("claim_change") or kind == "answer" or
+                     papers and kind not in ("question", "unclear", "appeal") and not small_change(item))
+            if claim and papers and not scope and not papers.intersection(paper_authors):
+                # If named authors are configured for this paper, only they can decide.
+                assigned = store.cfg.get("journey_authors", {})
+                if any(slug in assigned and user["id"] not in assigned[slug] for slug in papers):
+                    return
+            if kind == "appeal":
+                detail["original"] = item.get("original_text", "")
+            if stewards.own(user, item) and kind != "remove-name":
+                actions = []
+        if extended and source in ("note", "open") and not actions:
+            target = None
+        if (not target or track == "Safety" or kind in INDIVIDUAL or source == "editor"
+                or extended and source in ("note", "open") and kind in ("solution", "patch", "answer")):
             target = key
         group = digest([source, kind, target, bool(detail.get("test_account"))])
         entries[key] = dict(group=group, lane=track, kind=kind, day=day, detail=detail,
-                            source=source, actions=actions, raw=raw, link=link)
+                            source=source, actions=actions, raw=raw, link=link, scope=scope, claim=bool(claim),
+                            split=extended and source in ("note", "open"))
 
     scope = invitation_scope(store, user)
     platform_invites = features.enabled(store.cfg, "inbox_invites") and global_author(user) and accounts.enabled()
@@ -218,9 +279,9 @@ def collect(store, user):
                 detail.setdefault("conversation", []).append(pick(msg, "who", "author", "text"))
         link = pick(row, "fid", "tid", "kind", "change", "number", "slug")
         add("editor", [fid, tid], typ, day, None, raw, detail, actions, (thread, parts), link)
-    if global_author(user):
+    if admin or delegated or (extended and paper_authors):
         try:
-            for item in queue_rows():
+            for item in review_rows(store):
                 kind = item["kind"]
                 if kind == "code" and (not features.enabled(store.cfg, "platform_proposals")
                                        or item.get("submitted_by") == user["id"] or features.identity(user).ai):
@@ -235,12 +296,30 @@ def collect(store, user):
                 actions = ["return", "decline"]
                 if item["project"] == "note":
                     actions.insert(0, "accept")
+                if extended:
+                    detail.update(pick(item, "credit", "question", "location", "relation", "verdict", "sentence", "reopened"))
+                    if kind == "check" and item.get("verdict") != "yes":
+                        actions = ["return", "decline"]
+                    if kind == "question":
+                        actions = ["answer", "already", "return", "decline"]
+                    elif kind == "report":
+                        actions = ["removed", "kept"]
+                    elif kind in ("problem", "idea"):
+                        actions = ["publish", "merge", "return", "decline"]
+                    elif kind in ("reason", "metoo"):
+                        actions = ["publish", "decline"]
+                    elif kind == "edit":
+                        actions.insert(0, "accept")
+                    elif kind in ("remove-name", "appeal"):
+                        actions = ["remove" if kind == "remove-name" else "opinion"]
                 link = None
                 if kind == "code" and item.get("number"):
                     link = dict(kind="code", number=item["number"])
                 add(item["project"], item["id"], kind, item["time"][:10], target, item, detail, actions, item, link)
         except (OSError, ValueError, KeyError):
             view["errors"].append("queue")
+    if extended and db is not None:
+        stewards.decorate(store, user, entries, db, admin)
     return view, entries
 
 
@@ -262,6 +341,8 @@ def journal(store, *, write=False):
                 members TEXT, action TEXT, reason TEXT, note TEXT)""")
             db.execute("""CREATE TABLE IF NOT EXISTS delivered(
                 operation TEXT PRIMARY KEY, actor TEXT, day TEXT, action TEXT, members TEXT)""")
+            if stewards.active(store):
+                stewards.schema(db)
             db.execute("BEGIN IMMEDIATE")
         yield db
 
@@ -278,12 +359,22 @@ def groups(entries, pending):
     for key, entry in entries.items():
         if key not in reserved:
             result[entry["group"]].append(key)
-    return {digest(sorted(keys)): keys for keys in result.values()}
+    return {digest(sorted(chunk)): chunk for keys in result.values()
+            for chunk in ([keys[i:i+50] for i in range(0,len(keys),50)]
+                          if entries[keys[0]].get("split") else [keys])}
 
 
 def present(store, user, group=None):
-    view, entries = collect(store, user)
-    with journal(store) as db:
+    if not author(store, user):
+        raise PermissionError
+    extended = stewards.active(store)
+    with journal(store, write=extended) as db:
+        view, entries = collect(store, user, db)
+        if extended:
+            view.update(journeys=True, admin=global_author(user), reasons=sorted(say.REPORT_CODES))
+            if global_author(user):
+                with journeys.ledger(join_requests.DEFAULT_PENDING) as book:
+                    view["digest"] = stewards.digest_rows(book, now().date().isoformat())
         pending = scheduled(db)
         last = None
         if db and db.execute("SELECT 1 FROM sqlite_master WHERE name='delivered'").fetchone():
@@ -297,7 +388,7 @@ def present(store, user, group=None):
         return dict(opened=sign(store, "review:" + user["id"], group), source=entry["source"],
                     items=[entries[k]["detail"] for k in keys], link=entry["link"],
                     actions=entry["actions"] if os.getenv("OSOS_MADE_BY") == "person" else [],
-                    reasons=sorted(say.REPORT_CODES))
+                    reasons=sorted(say.REPORT_CODES), recommend=any(entries[k].get("recommend") for k in keys))
     at = now()
     days = say.answer_days()
     cutoff = (at.date() - timedelta(days=days)).isoformat()
@@ -310,12 +401,13 @@ def present(store, user, group=None):
                       if summary.get(k)), "")
         target = next((summary[k] for k in ("anchor", "target", "part", "paper", "area") if summary.get(k)), "")
         track = "Needs reading" if any(x["lane"] == "Needs reading" for x in items) else first["lane"]
-        rows.append(dict(group=key, kind=first["kind"], title=title[:110], target=target,
+        batch = set.intersection(*(set(stewards.batch_actions(x)) for x in items)) if extended else set()
+        rows.append(dict(group=key, batch=sorted(batch), kind=first["kind"], title=title[:110], target=target,
                          lane=track, day=first["day"], size=len(items),
                          late=sum(x["day"] < cutoff for x in items),
                          test=any(x["detail"].get("test_account") for x in items),
                          ai=sum(bool(x["detail"].get("ai_model") or x["detail"].get("ai")) for x in items)))
-    rows.sort(key=lambda r: (r["day"], r["group"]))
+    rows.sort(key=lambda r: (r["kind"] != "remove-name", r["day"], r["group"]))
     batch = next_batch(at)
     undo = []
     for job in pending:
@@ -336,7 +428,8 @@ def present(store, user, group=None):
 
 
 def submit(store, user, data, session):
-    if not author(store, user) or os.getenv("OSOS_MADE_BY") != "person":
+    if (not author(store, user) or os.getenv("OSOS_MADE_BY") != "person"
+            or accounts.DB and not isinstance(user, auth.PersonSession)):
         raise PermissionError
     with journal(store, write=True) as db:
         if set(data) == {"undo"} and isinstance(data["undo"], str):
@@ -345,33 +438,78 @@ def submit(store, user, data, session):
                               (data["undo"], user["id"], *next_batch(now()))).rowcount:
                 raise LookupError
             return
-        if set(data) != {"group", "opened", "action", "reason", "note"} or not all(
-                type(x) is str for x in data.values()):
+        extended = stewards.active(store)
+        if extended and global_author(user) and ("reopen" in data or "ask" in data):
+            with journeys.ledger(join_requests.DEFAULT_PENDING) as book:
+                return stewards.command(book, user, data, now().date().isoformat())
+        if "batch" in data and extended:
+            if set(data) != {"batch", "action", "reason", "note"} or not isinstance(data["batch"], list):
+                raise ValueError
+            reviews = data["batch"]
+        else:
+            if set(data) != {"group", "opened", "action", "reason", "note"}:
+                raise ValueError
+            reviews = [data]
+        _, entries = collect(store, user, db)
+        current = groups(entries, scheduled(db))
+        keys = []
+        for review in reviews:
+            if not isinstance(review, dict) or not all(isinstance(review.get(k), str) for k in ("group", "opened")):
+                raise ValueError
+            group = review["group"]
+            if not hmac.compare_digest(sign(store, "review:" + user["id"], group), review["opened"]):
+                raise PermissionError
+            if group not in current:
+                raise LookupError
+            keys.extend(current[group])
+        if not keys or len(set(keys)) != len(keys):
             raise ValueError
-        group = data["group"]
-        if not hmac.compare_digest(sign(store, "review:" + user["id"], group), data["opened"]):
-            raise PermissionError
-        _, entries = collect(store, user)
-        keys = groups(entries, scheduled(db)).get(group)
-        if not keys:
-            raise LookupError
-        entry = entries[keys[0]]
+        items = [entries[k] for k in keys]
+        entry = items[0]
         action, reason = data["action"], data["reason"]
         note = join_requests.field(data["note"], 300, True)
-        if action not in entry["actions"] or (note and not status_page.public_text(note)):
+        if action == "assign" and extended and global_author(user):
+            if any(not stewards.may_batch(x) for x in items) or not re.fullmatch(r"[a-z0-9:-]{2,80}", note):
+                raise ValueError
+            db.executemany("INSERT OR REPLACE INTO assignments VALUES(?,?)", [(k, note) for k in keys])
+            return
+        if any(action not in x["actions"] for x in items):
+            raise ValueError
+        if extended and ("batch" in data or len(keys) > 1 and entry["source"] in ("note","open")):
+            if any(action not in stewards.batch_actions(x) for x in items) or (
+                    action in ("return", "decline") and len(keys) > 50):
+                raise ValueError
+        if action == "answer" and len({x["raw"].get("lang") for x in items}) != 1:
+            raise ValueError
+        if action == "answer":
+            from say import notes
+            notes.scan(dict(text=note, source="", credit="", ai_model="", target=""))
+        if action in ("remove", "already") or (reason == "already-said" and extended):
+            journeys.pages(note)
+        elif action == "merge":
+            if not re.fullmatch(r"(?:open|problem)/[a-z0-9-]+", note) or proposals.forbidden(note):
+                raise ValueError
+        elif note and not status_page.public_text(note):
             raise ValueError
         if action == "decline" and entry["source"] in ("note", "open"):
             if reason not in say.REPORT_CODES:
                 raise ValueError
-        elif reason or (not note and (action in ("return", "decline") or entry["source"] == "report"
+        elif reason or (not note and (action in ("return", "decline", "answer", "opinion") or entry["source"] == "report"
                                      or entry["kind"] == "code")):
             raise ValueError
         if entry["source"] == "report" and action == "accept":
             if not store.privacy_ready():
                 raise PermissionError
             store.reports.validate({"problem": note})
+        if any(x.get("recommend") for x in items):
+            db.executemany("INSERT OR REPLACE INTO recommendations VALUES(?,?,?,?,?,?)",
+                [(user["id"], k, user["name"], action, reason, note) for k in keys])
+            return
+        operation = secrets.token_hex(16)
+        if extended:
+            db.execute("INSERT INTO extended VALUES(?)", (operation,))
         db.execute("INSERT INTO scheduled VALUES(?,?,?,?,?,?,?,?,?)",
-                   (secrets.token_hex(16), user["id"], auth.h(session) if accounts.DB else "",
+                   (operation, user["id"], auth.h(session) if accounts.DB else "",
                     *next_batch(now()), json.dumps(keys), action, reason, note))
 
 
@@ -414,6 +552,9 @@ def apply(store, user, items, job, error):
             comments.request(store, user, dict(id=fid, action="resolve", thread=tid), True, error)
         else:
             store.thread_action(fid, user, dict(tid=tid, action="resolve"))
+    elif stewards.active(store):
+        import journey_review
+        journey_review.apply(store, user, items, job, queue)
     else:
         selected = [x["raw"] for x in items]
         ids = {x["id"] for x in selected}
@@ -440,11 +581,15 @@ def deliver(store, error):
             else:
                 user = auth.load()["users"].get(job["actor"])
             try:
-                if not author(store, user) or user["id"] != job["actor"]:
+                if not user or not author(store, user) or user["id"] != job["actor"]:
                     raise PermissionError
-                _, entries = collect(store, user)
+                if db.execute("SELECT 1 FROM sqlite_master WHERE name='extended'").fetchone():
+                    marked = db.execute("SELECT 1 FROM extended WHERE operation=?", (operation,)).fetchone()
+                    if bool(marked) != stewards.active(store):
+                        raise PermissionError
+                _, entries = collect(store, user, db)
                 items = [entries[k] for k in json.loads(job["members"])]
-                if any(job["action"] not in x["actions"] for x in items):
+                if any(job["action"] not in x["actions"] or x.get("recommend") for x in items):
                     raise PermissionError
                 apply(store, user, items, job, error)
             except (LookupError, ValueError, PermissionError, error):

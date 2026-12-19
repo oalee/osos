@@ -24,3 +24,7 @@ note_kinds: {preview: [], live: []}
 # Optional, reviewed aggregate only. No queue paths or private rows in a build.
 # Keys: total, waiting, median (last 20 answers in days), done, ads, names (last 30 days).
 contribution_counts: null
+
+# Extended note forms and receipt follow-ups also require editor features.journeys.
+journeys: false
+doi_lookup: false

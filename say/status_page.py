@@ -29,6 +29,20 @@ def public_text(value):
     return escape(value.strip())
 
 
+def request_label(lang, action):
+    labels = {"appeal": ("Ask for a second look", "درخواست بازبینی دوباره"),
+              "remove-name": ("Remove my name", "نامم را بردارید")}
+    return labels[action][lang == "fa"]
+
+
+def request_fields(lang, action):
+    label = (("Which name? Published versions and public history may keep it.",
+              "کدام نام؟ نسخه‌های منتشرشده و تاریخچه ممکن است آن را نگه دارند.") if action == "remove-name"
+             else ("Why? One sentence.", "چرا؟ یک جمله."))[lang == "fa"]
+    return (f'<input type="hidden" name="action" value="{action}"><label>{label}'
+            '<input name="text" required maxlength="300"></label>')
+
+
 def result(row, lang, days, code, confirm):
     t = words()[lang]
     s = t['status']
@@ -78,7 +92,22 @@ def result(row, lang, days, code, confirm):
     if state in ('accepted', 'part', 'answered') and kind != 'join':
         credit = public_text(row.get('credit')) or s['reader']
         body += '<p>' + s['credited'].format(name=f'<bdi>{credit}</bdi>') + '</p>'
-    return body + '</article>'
+    if action := row.get("request"):
+        body += (f'<form method="post" action="/say?status" autocomplete="off">'
+                 f'<input type="hidden" name="lang" value="{lang}"><input type="hidden" name="code" value="{escape(code)}">'
+                 + request_fields(lang, action) + f'<button>{request_label(lang, action)}</button></form>')
+    if action := row.get("followup"):
+        body += '<h3>' + request_label(lang, action) + '</h3>'
+        if not row.get("finished"):
+            body += s["states"]["sent"]
+        elif action == "appeal":
+            body += '<blockquote dir="auto">' + public_text(row["result"]) + '</blockquote>'
+        else:
+            body += ("Name removed " if lang == "en" else "نام برداشته شد ") + escape(row["finished"])
+            for href in row["result"].split():
+                if re.fullmatch(r"/(?:en|fa)/[a-z0-9/#-]+", href):
+                    body += f'<p><a href="{href}">{href}</a></p>'
+    return body + "</article>"
 
 
 def page(lang, days, row=None, *, report=False, reports=False, code='', confirm=False, issued=False):
@@ -88,6 +117,8 @@ def page(lang, days, row=None, *, report=False, reports=False, code='', confirm=
     alternate = f'<button formaction="/edit/api/reader-reports/status">{s["report"]}</button>' if reports and not report else ''
     body = result(row, lang, days, code, confirm) if row else ''
     receipt = f'<h2>{r["h"]}</h2><p>{r["code_l"]} <strong dir="ltr">{escape(code)}</strong></p><p>{r["keep"]}</p><p>{s["wait"].format(days=num(days, lang))}</p>' if issued else ''
+    if issued and row and row.get("state") == "answered":
+        receipt = receipt.replace(f'<p>{s["wait"].format(days=num(days, lang))}</p>', '')
     content = f'''{receipt}
 <form id="lookup" method="post" action="{action}" autocomplete="off">
 <input type="hidden" name="lang" value="{lang}">
