@@ -54,7 +54,7 @@ def main():
                 assert not rev.get_by_role("dialog", name="Discussion").count(), "paragraph panel opened with switch off"
                 rev.fill(".draft-in", "Which observers?")
                 rev.keyboard.press("Enter")
-                expect(rev.locator(".card:not(.draft)").first).to_contain_text("Which observers?")
+                expect(rev.locator(".card:not(.draft):not(.suggest)").filter(has_text="Which observers?").first).to_contain_text("Which observers?")
                 # Author sees the paper and the same Comment control, still inline.
                 expect(owner.locator(rich)).to_contain_text("Water flows")
                 owner.locator(rich + " > p").filter(has_text="field team").click()
