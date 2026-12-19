@@ -80,9 +80,10 @@ def browser_suite(files):
 
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
+        review = "(" + Path(__file__).with_name("time_view_browser.js").read_text() + ")"
         for lang in ("en", "fa"):
             url = f"https://fixture.invalid/{lang}/science-through-time/"
-            for width in (320, 375, 768, 1024, 1366, 1920):
+            for width in (320, 375, 390, 768, 1024, 1366, 1920):
                 phone = width <= 768
                 page = browser.new_page(viewport={"width": width, "height": 812 if phone else 900},
                                         has_touch=phone, reduced_motion="reduce",
@@ -92,6 +93,11 @@ def browser_suite(files):
                 page.on("pageerror", lambda exc: failures.append(str(exc)))
                 page.goto(url)
                 page.evaluate("document.fonts.ready")
+                if width in (390, 1366):
+                    page.evaluate(review, False)
+                    page.goto(url)
+                    page.reload()
+                    page.evaluate("document.fonts.ready")
                 nodes = page.locator(".tv-n")
                 assert 5 <= nodes.count() <= 18
                 assert not page.locator(".tv-edges .tv-e").count()
@@ -131,11 +137,22 @@ def browser_suite(files):
                     nodes.first.tap()
                     assert page.locator(".tv-card").is_visible()
                     page.locator(".tv-cbar .x").tap()
+                page.locator(".tv-tool.wide").click()
                 stage = page.locator(".tv-stage")
                 stage.scroll_into_view_if_needed()
                 rect = stage.bounding_box()
                 x, y = rect["x"] + rect["width"] * .6, rect["y"] + 15
                 slider = page.locator(".tv-win")
+                if phone:
+                    page.touchscreen.tap(x, y)
+                    page.touchscreen.tap(x, y)
+                else:
+                    page.mouse.dblclick(x, y)
+                page.wait_for_function("document.querySelector('.tv-win').style.width === '50%'")
+                page.locator(".tv-tool.wide").click()
+                stage.scroll_into_view_if_needed()
+                rect = stage.bounding_box()
+                x, y = rect["x"] + rect["width"] * .6, rect["y"] + 15
                 if phone:
                     cdp = page.context.new_cdp_session(page)
 
@@ -154,6 +171,7 @@ def browser_suite(files):
                     touch("touchEnd", [])
                 else:
                     page.mouse.move(x, y)
+                    stage.focus()
                     page.mouse.wheel(0, -180)
                     page.wait_for_function("parseFloat(document.querySelector('.tv-win').style.width) < 90")
                     before = slider.evaluate("e => e.style.left")
@@ -164,6 +182,10 @@ def browser_suite(files):
                 assert not page.evaluate(CHECK)
                 page.goto(url + "?stress=4000")
                 page.wait_for_selector(".tv-stress")
+                if width in (390, 1366):
+                    page.evaluate(review, True)
+                    page.locator(".tv-tool.wide").click()
+                page.locator(".tv-stage").focus()
                 assert not page.evaluate(CHECK)
                 ms, peak = page.evaluate("""async () => {
                     let peak = 0
@@ -201,7 +223,8 @@ def docker_check():
         add("/assets/" + name, "text/css" if name.endswith(".css") else "font/woff2",
             (ROOT / "assets" / name).read_bytes())
     args = ["docker", "run", "--rm", "-i", "--network=none", "--pull=never",
-            "-v", f"{Path(__file__).resolve()}:/test.py:ro"]
+            "-v", f"{Path(__file__).resolve()}:/test.py:ro",
+            "-v", f"{ROOT / 'tests/time_view_browser.js'}:/time_view_browser.js:ro"]
     if os.environ.get("TIME_SHOTS"):
         args += ["-v", os.environ["TIME_SHOTS"] + ":/shots"]
     subprocess.run(args + ["osos-pw", "python3", "-B", "/test.py", "--inside"],

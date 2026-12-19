@@ -46,8 +46,10 @@ function fixture(data, width, hash = '', stress = 0) {
     fire(type, extra = {}) { this.events[type]({target:this, button:0, preventDefault(){}, ...extra}); }
     getContext() {
       this.bars = [];
-      const bars = this.bars;
+      this.dots = [];
+      const bars = this.bars, dots = this.dots;
       return {
+        beginPath() {}, arc(x,y) { dots.push([x,y]); }, fill() {},
         fillRect(...args) { bars.push(args); },
         measureText(t) {
           const key = this.font.split('px')[0] + ':' + t;
@@ -58,7 +60,7 @@ function fixture(data, width, hash = '', stress = 0) {
   }
   for (const name of ['#tv','#tv-data','.tv-stage','.tv-plot','.tv-axis','.tv-lanes','.tv-canvas',
     '.tv-edges','.tv-card','.tv-scrub','.tv-win','.tv-linear','.tv-tabs','.tv-subjects',
-    '.tv-range','.tv-tools','.tv-empty']) selector.set(name,new Element('div'));
+    '.tv-range','.tv-marks','.tv-wheel','#tv-help','.tv-tools','.tv-empty']) selector.set(name,new Element('div'));
   const $ = sel => selector.get(sel);
   $('#tv-data').textContent = JSON.stringify(data);
   const tabs = $('.tv-tabs');
@@ -123,6 +125,13 @@ function exercise(data,width) {
   assert.equal($('.tv-edges').children.length,0);
   assert.ok(buttons().length >= 5 && buttons().length <= 18);
   assert.equal(buttons()[0].dataset.id, data.nodes[0].id);
+  assert.equal($('.tv-marks').dots.length + buttons().length, data.nodes.length);
+  assert.equal($('#tv-help').textContent, data.words.instruction);
+  stage.fire('wheel',{clientX:80,deltaY:-90,deltaX:0});
+  assert.equal($('.tv-wheel').hidden, false);
+  flush();
+  assert.equal(slider.style.width, '100%');
+  assert.equal($('.tv-wheel').hidden, true);
   boxes(f,width);
   buttons()[0].focus();
   key('ArrowRight', document.activeElement);
@@ -136,6 +145,7 @@ function exercise(data,width) {
     select(l.id);
     boxes(f,width);
     assert.ok(buttons().length);
+    assert.equal($('.tv-marks').dots.length + buttons().length, data.nodes.filter(n => n.lane === l.id).length);
     assert.ok(buttons().every(b => data.nodes.find(n => n.id===b.dataset.id).lane === l.id));
   }
   select('earth');
@@ -148,6 +158,7 @@ function exercise(data,width) {
   assert.deepEqual(restored.buttons().map(b=>b.dataset.id),buttons().map(b=>b.dataset.id));
   select('');
   $('.tv-tools').children.at(-1).fire('click');
+  stage.fire('focusin');
   const at = .3;
   stage.fire('wheel',{clientX:16+at*(width-32),deltaY:-90,deltaX:0});
   flush();
@@ -203,6 +214,7 @@ function exercise(data,width) {
   boxes(earth,width);
   assert.ok(earth.buttons().some(b => b.classes.has('rel')));
   const stress = fixture(data,width,'',4000);
+  stress.stage.fire('focusin');
   stress.key('+');
   const startPos = stress.slider.style.left;
   stress.pointer('down',150);

@@ -30,9 +30,27 @@ The full offline review pages are `base-en.html` and `base-fa.html`. The
 in place of site navigation. The client and historical text are embedded.
 Site links outside the timeline need a built site.
 
+## Fable review follow-up · TIME-UX-03
+
+On 19 December I merged TIME-UX-02 and TIME-DATA-02. The combined fixture has
+65 dated moments and 23 links. The opening still has six lanes and a short
+list of names. The dated list retains the full accounts, sources and links
+without JavaScript.
+
+| Finding | Change |
+| --- | --- |
+| T1 · First gesture | The lead explains zooming first and changes to dragging once the map can move. A double click or double tap on the map doubles the scale around the pointer. A single click on an era or empty lane fits that era. |
+| T2 · Missing moments | A canvas shows the remaining moments as faint dots. Tap one to zoom and bring its name into focus. Above 30 visible records in one lane, a band shows counts in four-pixel columns. The subject view fits as many names as its hit targets allow. |
+| T3 · Page scrolling | Clicking or focusing the map enables plain wheel zoom until the pointer leaves. A first unclaimed wheel shows a hint for two seconds. Ctrl or Command with the wheel and two-finger pinch work immediately. |
+| T4 · Gaps | The median positive gap between consecutive dates sets the minimum span, 20 years here. The 4,000-point fixture supports a finer scale. Zoom keeps a record in view. Panning through a gap leaves the guides and offers jumps to the nearest earlier and later records in the chosen subject. A long centered name can wrap onto two lines. |
+| T5 · Plot width | The desktop card opens below the map at full width. The phone keeps its bottom sheet. Opening a card leaves the available axis width unchanged. |
+| T6 · Card identity | The clicked label is the heading. The full name and place appear just below it. |
+| T7 · Subjects | Phone chips retain their width and scroll sideways. The fade follows the reading direction. |
+| T8 · Related moments | If the visible group is crowded, frame it once with 12% of its span on each side. Respect reduced motion and explicit saved windows. Keep the chosen point on its guide, move related points to spare rows and route the links clear of the names. |
+
 ## Interaction
 
-- Drag horizontally or use the arrow buttons. Wheel zoom holds the date under
+- Zoom first, then drag horizontally or use the arrow buttons. Wheel zoom holds the date under
   the pointer. Two fingers can move and zoom around their midpoint. Vertical
   swipes remain available for scrolling the page. Whole time clears selection
   and restores the span, keeping the subject. Drag or tap the overview to move
@@ -47,7 +65,7 @@ Site links outside the timeline need a built site.
   that cannot fit on either side waits. The complete dated list, sources,
   disputed qualifications, later recognition and today's links remain available
   with scripting off. No historical text or weights were edited here.
-- One dot means one moment. Status is written on the card. Only the selected
+- One dot means one moment. A band shows many moments. Status is written on the card. Only the selected
   moment's sourced links can appear on the map. A line needs two visible
   endpoints. The card gives every relationship as a sentence with a link,
   including those outside the window or field. Following one can change fields.
@@ -80,8 +98,31 @@ Set `TIME_SHOTS` to an absolute output directory for captures. This checks
 browser boxes, native Tab and Enter, touch, mouse, restored state, dark mode
 and frame timing. Simulated timings exclude browser layout and paint.
 
+### TIME-UX-03 checks
+
+The offline browser suite also runs `tests/time_view_browser.js` on English and
+Farsi fixtures at 390 and 1366 pixels. It checks T1–T8, including canvas pixels,
+the wheel timeout, gap navigation, chip overflow, card geometry, the selected
+dot and sampled SVG paths. The Playwright driver also sends native double
+clicks and double taps.
+
+The sandbox denied Chromium process communication and Docker access. Headless
+Firefox 9036 started but could not create a profile in the designated scratch
+directory. I ran the browser assertions in an in-memory Qt WebKit 602.1 page
+with transpiled JavaScript, legacy DOM and CSS compatibility shims, system
+fonts and synthetic events. This also exposed inaccurate text measurements
+in older browsers, which now use a hidden text span when variable weights
+are unsupported. The additional layout checks covered 320, 375, 390, 768,
+1024, 1366 and 1920 pixels. Native touch, the complete site shell and modern
+browser paint timings still need Fable’s browser pass.
+
 ## Decisions for the author
 
 The existing build switch `OSOS_TIME_VIEW` stays off. Decide whether to
 enable the prototype after Fable's interaction review, browser checks, source
 review and Persian language review. No new service or paid dependency is needed.
+
+A later coordination note proposed an always-visible tree ending in current
+questions. That would change the selected-links-only rule in this review.
+Decide whether to explore it as a separate view. This pass retains the six
+lanes, arrow navigation between moments and the existing Today link.
