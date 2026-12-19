@@ -1,0 +1,115 @@
+# Opening paper contributions
+
+**First opening — anyone can make an account, copy the released Open science paper and propose a change.** A fork is a private working copy. A pull request asks a person to review a specific change. The author has decided who may participate. The remaining work is to prove that the review queue, privacy boundaries and recovery procedures work together.
+
+This is a plan for English, based on main at c7a32cf0. States below describe checked-in settings only. All 40 flags under `features` are off. Signup is already open in the file. Batch 11 is included. FOLLOW-01 adds one pending flag. No deployment assumptions. WLF stays excluded from collaborative editing at every step, even with all flags enabled.
+
+## Recommended opening order
+
+1. **Copy + propose with first-look moderation.** Keep open signup and enable only `open_copies` after the rehearsal below. Start with the one released paper. Leave public copies, shared typing, comments and numbered pages off. Check one complete decision and the contributor's view of it before expanding.
+2. **Help reviewers handle the queue.** Trial the private author inbox, then one-at-a-time review. Add proposal checks separately. Pilot numbered pages with invited reviewers before adding rounds, inbox entries and release status. Check that the ordinary account path still works.
+3. **Coordinate invited work.** Try issue lists, then assignments and links. Add invited inbox access before mentions or review requests. Pilot paragraph comments separately because members can participate. Require individual grants for any shared editing or delegated decisions.
+4. **Take one kind of reader note.** Staff private decisions first. Start with error reports on one paper, then test receipt withdrawal and add one note kind at a time. Add journeys before structured reviews. Keep discussion and general writing closed.
+5. **Expand visibility separately.** Try private follows, then assess aggregate counts. Pilot one consenting public snapshot only after a takedown drill. Review independent papers separately. Never infer consent from sending a proposal.
+6. **Consider additional channels individually.** Reassess moderation capacity before discussion, platform patches, automation or external delivery. Reserved and paused features stay closed. No step requires opening every row.
+
+### Rehearsal and stop conditions
+
+Use synthetic accounts and a restored fixture. Check account schema upgrades, session revocation, signup limits and recovery. Confirm the effective signup mode and the paper allowlist. Follow the signed-out copy link through registration, save, send and return. A second account must be unable to read the copy. Deny guests, agents, blocked members, private and blind papers and WLF. Check public output for private text, internal identifiers and filesystem paths.
+
+In `editor/contributions.py` and `editor/server.py`, member intake allows **one copy and one held proposal per paper**. Across papers, proposals, comments and replies share a rolling 24-hour limit of **5 in the first seven days, then 50**. Declined and removed submissions count. Held intake stops at **500**. A submission payload over 1,000,000 bytes is refused. Race two sends, fill the queue and verify the contributor can still recover their work.
+
+The first contribution stays held until the account has an accepted or resolved contribution. Waiting a week or receiving a decline does not clear that hold. **Every member proposal goes through first look**, even after earlier approval. Use the contributor queue with a current human paper-author grant and a recorded reason. Rehearse decline, block, removal and admission. Admission brings the proposal into private review. A person still decides the wording, and publication is a separate action. Verify a stale proposal cannot overwrite newer text. The contributor queue works independently of the optional editor inbox.
+
+Before each expansion, name the reviewer and backup, set a response target and test a restore. Stop on unauthorized access, lost saves, missed review targets or a full queue. Close the newest intake, preserve copies and outstanding tickets, reconcile them with their owners and retest before reopening. Rehearse access to existing copies during closure because copy access also checks the flag. Keep public reading available.
+
+## Editor inventory
+
+The first column uses exact keys from `editor/config.json` and `editor/features.py`. Registered flags require literal true. The final column gives proposed checks or work before wider use.
+
+| Switch | State | Who gets what | Existing protection | Before opening or expanding |
+|---|---|---|---|---|
+| `signup` | open | Anyone can register a personal account | Single-use arithmetic challenge, invite mode via OSOS_SIGNUP, default attempt window 15 minutes with ceilings of 8 per client and 60 overall | Verify effective mode, client accounting, recovery and abuse handling |
+| `open_copies` | off | Human members can fork eligible papers and send proposals without an invitation | Released canonical paper checks, reviewer fallback when closed, limits and holds above | Pass the first rehearsal including withdrawal and queue closure |
+| `proposals.wlf_text` | off, hard denied | Nobody gets WLF collaboration | Resolver always returns false and paper filters exclude WLF | Keep exclusion tests even if configuration changes |
+| `join` | off | Visitors can request paper or platform involvement | Separate say/join.json, private owner queue, 120/hour and 500 waiting, no automatic grant | Decide if extra requests are needed and set contact retention |
+| `git_guide` | off | Readers get the built Git contribution guide | Static instructions confer no repository rights | Check commands against a disposable project and label closed submission routes |
+| `farsi_texts` | off, paused | Invited participants get a separate plain-text room | Room scope alone gives no manuscript access | Await explicit resumption and language review |
+| `owner_invites` | off | Human paper owners can issue scoped invitations | Fresh session and role checks, revocation, separate co-writer gate | Drill expiry, mistaken recipient and revocation |
+| `co_writers` | off | Granted co-writers type in the shared manuscript | Paper-specific role and separate decision rights | Test simultaneous saves, disconnect, revocation and restoration |
+| `part_maintainers` | off | Named reviewers can accept eligible paragraphs in assigned sections | Human session, section grants and eligibility recheck | Test moved or duplicate headings and agree escalation rules |
+| `rich_carets` | off | People already editing together see remote cursors in rich text | Uses existing live session awareness | Check displayed names, stale presence and disconnects |
+| `public_live` | off, reserved | Would allow public live typing outside practice | No implementation grants this access | Keep closed pending a separate access and recovery design |
+| `inbox` | off | Authorized authors and stewards see private work in one place | Rechecks access when listing and opening | Compare lists and counts after grant removal and source failures |
+| `inbox_invited` | off | Invited reviewers see permitted work in the inbox | Requires inbox and existing document access | Test two reviewers with different papers and hidden files |
+| `inbox_decisions` | off | Authorized people act on private queue items | Requires inbox and source-specific authority | Rehearse stale decisions, reasons and second opinions |
+| `inbox_invites` | off | Global author handles invitations from the decision inbox | Decision gates and global role check | Verify redemption once, revocation and audit trail |
+| `paragraph_comments` | off | Members and invited readers discuss eligible passages | Member first-contribution hold, shared limits and paper blocks | Test lost anchors, abusive replies after admission and removal |
+| `mentions` | off | Authorized participants address a reply to a paper colleague | Inbox, scoped directory and recipient checks | Test ambiguous names, revoked access and notification abuse |
+| `issue_lists` | off | Paper participants see open work, readers can see resolved public errors | Paper grants and filtered public error projection | Inspect closed errors and private list separation |
+| `assignments` | off | Paper teams allocate work from their lists | Scoped task and participant checks | Test reassignment when a person leaves |
+| `proposal_links` | off | Participants connect proposals to issues they address | Issue list gate and paper scope | Verify stale links and partial acceptance leave unresolved work visible |
+| `paragraph_restore` | off | Paper participants can propose restoring an earlier paragraph | Issue list access, pinned revision, unique match and privacy checks | Rehearse concurrent edits, moved paragraphs and undo |
+| `public_waiting_count` | off | Readers see a paper's open change count | Issue lists, count only, publication filter for numbered changes | Assess whether small counts reveal private activity |
+| `review_requests` | off | Authors ask eligible colleagues for advice on a proposal | Inbox and proposal pages, scoped recipients, round-specific advice | Test revocation and expiry across rounds |
+| `review_session` | off | Authorized reviewers work through one proposal at a time | Inbox, eligible paper and revision checks | Race decisions and check outstanding claims survive |
+| `sentence_review` | off | Decision makers accept selected sentences | Eligible changes only, server validates selection | Compare resulting text and credit for mixed outcomes |
+| `proposal_checks` | off | Senders and reviewers get checks on proposed changes | Server-side checks on eligible submissions and decisions | Test stale bases, failed checks and clear recovery instructions |
+| `proposal_pages` | off | Invited workflow gets numbered proposal pages | Access checks, held changes excluded from public view, public access also needs public copies | Verify mounted links and separation from member intake and public history |
+| `proposal_rounds` | off | Authorized participants return and revise numbered proposals | Page role and proposal state checks | Test resends against stale rounds and preserve prior reasons |
+| `proposal_inbox` | off | Inbox users see numbered proposal activity | Requires proposal pages and inbox access | Check deduplication and removed permissions |
+| `release_status` | off | Proposal readers see whether accepted words reached a release | Compares snapshots against released material | Verify partial acceptance, later edits and rollback |
+| `copy_updates` | off | Copy owners can bring in newer original text | Copy access, conflict and revision checks | Rehearse conflicting edits and preserve outstanding proposals |
+| `public_copies` | off | Owners offer a save for public reading and comparison | Explicit consent, separate author first look, scan and snapshot isolation | Test withdrawal, reporting, cache removal and private later edits |
+| `own_paper_from_this` | off | Eligible contributors start an independent paper | Accepted change and licence checks | Agree attribution, stewardship, storage and removal rules |
+| `follow_inbox` | off | Eligible inbox users follow released papers and items | Private subscriptions and explicit release catalogue | Configure approved release input and test disappearing records |
+| `following` | pending, off | FOLLOW-01 gives members a private feed for people, papers, projects, ideas and problems | Personal session, filtered release and permitted discussion | Reconcile account menu, deletion and export with ACC-AUDIT, test unfollow |
+| `reader_reports` | off | Readers submit private paragraph errors, also gates notes below | Paper queue checks anchors and privacy, 5 per visitor and 60 total per minute, 500 waiting | Verify scanner, public tree, moderation, receipt and redacted outcomes |
+| `journeys` | off | Readers gain extended forms and receipt follow-ups | Matching site setting for extended notes, receipt ownership | Test removal, appeal and second reviewer routing |
+| `paper_reports` | off | Eligible reviewers submit structured reviews and readers can report reproduction | Account panel needs journeys and inbox, separate reproduction gate below, reviewed export | Check credit choices, version binding and aggregate-only results |
+| `public_discussion` | off, preview only | Readers discuss eligible ideas, problems and questions | Matching site flag, preview-only check and approval before display | Requires a live implementation, moderation coverage and takedown drill |
+| `assistant_drafts` | off | Assistants deposit private drafts for a person to inspect and send | Deposit-only access, five received and five sent per day, 20 pending, seven-day lifetime, journeys, reports and decision inbox required | Test ownership, expiry, AI labels and personal confirmation |
+| `platform_proposals` | off | Members submit OSOS code changes for private review | Decision inbox, receipt controls, code queue and bounded rounds | Isolate evaluation, appoint independent reviewers and test rejection |
+| `forge_bridge` | off | Batch 11 mirrors approved paper activity to Forgejo readers | One-way release input and injected transport | Review destination, rights, redaction and retry behavior |
+| `forge_push` | off | Batch 11 lets authenticated contributors submit patches by Git | Virtual refs in disposable storage feed private review | Validate adapter isolation, limits and cleanup before exposing transport |
+| `outside_delivery` | off | Opted-in inbox users could get external alerts | Batch 11 adapter rechecks unread status, access and consent, deduplicates generic alerts | No transport supplied. Decide provider, costs, unsubscribe and retention first |
+
+Other configuration bounds scope. `proposals.allow` lists Sandbox, Open science paper and Farsi plain texts. Only Open science paper has a released paper mapping (version 2). Practice is capped at 50 guests, 24 hours and six admissions per minute. Private and blind roots, reviewer file filters, project mappings and publish roots remain separate restrictions. `mention_agents` is empty and `assistant_kinds` allows nothing. Review each agent and allowed kind separately before populating either.
+
+## Reader notes and other say intake
+
+In `say/notes.py`, both `note_kinds` lists in `site/chipin.yml` are empty. Each ordinary kind needs explicit listing for the site, reader reports, receipt withdrawal (off), a positive answer period (seven days configured) and no active pause. No reopening dates are set. Validate the public reading tree and privacy scanner before opening. Notes go to a private queue capped at 500 rows with hashed receipts. Basic text is capped at 2,000 characters. A receipt can authorize withdrawal of waiting work. Test that a stranger cannot read or withdraw it.
+
+| Kind | State | Who can send what | Existing protection | Before opening |
+|---|---|---|---|---|
+| `error` | off | Reader flags an error | Public target validation and private review | Staff correction triage and test duplicate reports |
+| `wording` | off | Reader suggests replacement words | Private suggestion, extended form checks original passage | Test changes to the quoted text |
+| `source` | off | Reader supplies evidence | Private review, extended source and relationship fields | Assign a checker for contradictory evidence |
+| `unclear` | off | Reader identifies confusing text | Private queue with duplicate support | Assign someone to explain or revise it |
+| `fault` | off | Visitor reports a site fault | Restricted target and privacy scan | Provide safe instructions for sensitive reports |
+| `preference` | off | Visitor explains a design preference | Private feedback with receipt | State how feedback informs the decision |
+| `ask` | off | Reader asks a question | Requires both journeys settings | Assign an answerer and protect existing Q&A |
+| `check` | off | Reader checks a claim against a source | Both journeys settings and structured claim form | Verify claim references and contested findings |
+| `reproduce` | off | Reader reports a reproduction result | Both journeys and both paper report settings, constrained results | Rehearse version mismatch and reject identifying data |
+| `code` | off, separate | Member submits a platform patch | Separate platform gate outside note_kinds, one branch and up to ten rounds | Test isolation, receipt rotation and rollback |
+
+The site-side journeys and paper report flags are off. Optional DOI lookup and the contribution meter are off, with no aggregate file selected. Keep lookup offline pending a privacy review. Check small counts before enabling aggregates. The site ask-to-join display settings are off and separate from the join service. Invited replies are closed on live. The read-only ideas view is on.
+
+### Separate open writing list
+
+`say/server.py` also recognizes the following `open_writing` kinds. All are listed for preview and **none for live**. These allow visitors to submit under a pen without an account. They wait for moderation. Limits include five messages per address per minute, 30 per pen per day, slow mode at 120 per hour and a 500-message queue. Test abuse handling, pen-based withdrawal and appeals before admitting any kind. Keep reporting available during pauses if this channel opens.
+
+| Kinds | Live | Reader action | Protection | Before opening |
+|---|---|---|---|---|
+| `comment`, `challenge`, `reason`, `answer` | off | Discuss, dispute, give reasons or answer | Private queue and field limits | Staff replies and disputes |
+| `idea`, `feature`, `topic`, `problem`, `solution` | off | Suggest records or work | Title checks and moderation | Assign triage and check duplicates |
+| `offer`, `metoo` | off | Offer help or support a report | Pen and queue limits | Protect contact details and guard against inflated counts |
+| `edit`, `proposal` | off | Suggest a record edit or proposal | Bounded submissions and review | Check stale records and explain the separate paper workflow |
+| `report` | off | Flag a contribution | Separate report handling exempt from ordinary pauses | Name a safety reviewer and rehearse removal |
+
+## Decisions for the author
+
+- Name the first paper moderator, backup and appeal reviewer. Set response and queue closure targets, and agree how long rejected material is kept.
+- Decide separately who may grant access, share typing or accept a section. Keep those permissions closed until assigned.
+- Approve public credit, snapshot removal and licence terms before public copies or independent papers.
+- Defer external delivery, paid hosting or storage, external lookup and forge connections until their operators, privacy terms and costs are approved.
