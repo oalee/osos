@@ -165,6 +165,7 @@
     return
   }
   let p, rows, cfg, loading
+  const scoped=!!$('[data-base]')?.hasAttribute('data-scoped')
   const tr=k=>cfg.words[k]
   const relative=new Intl.RelativeTimeFormat(fa?'fa':'en',{numeric:'auto'})
   const day=Math.floor(Date.now()/86400000)
@@ -193,7 +194,6 @@
   const root=$('[data-base]')
   if (!root) return
   const base=root.dataset.base
-  const scoped=root.hasAttribute('data-scoped')
   const list=$('.item-list')
   const form=$('.item-filter')
   const finder=$('.items .finder')

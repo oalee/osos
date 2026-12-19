@@ -6,7 +6,7 @@ def run(ctx):
     w, _ = area(ctx, 'code')
     w.require('a[href$="README.md"]')
     w.require('a[href$="CONTRIBUTING.md"]')
-    assert 'outside submission channel · OFF' in (ROOT/'CONTRIBUTING.md').read_text()
+    assert 'Private code submissions are **OFF**' in (ROOT/'CONTRIBUTING.md').read_text()
     w.follow('/en/contribute/tasks/')
     w.require('.hw-cards li a strong bdi')
     w.require('.hw-cards li a span bdi')

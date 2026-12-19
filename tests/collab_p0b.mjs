@@ -47,7 +47,7 @@ async function bar(mode, resume, lang='en') {
   const document = { documentElement:{lang}, createElement:el, getElementById:k=>k==='paper-bar'?box:null,
     querySelectorAll:k=>k.startsWith('#reading')?[para]:[] };
   const fetch = async url => ({ok:true, json:async()=>url.includes('activity')?{propose_url:'/edit/#paper=study'}:
-    url.endsWith('me')?me:{mode,resume}});
+    /\/me(\?|$)/.test(url)?me:{mode,resume}});
   runInNewContext(script,{document,fetch,window:{},URLSearchParams});
   await tick();
   assert.equal(para.all('a').length,1);

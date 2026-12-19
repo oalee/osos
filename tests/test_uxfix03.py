@@ -44,6 +44,12 @@ class Fixture(PurePosixPath):
     def read_text(self, **kwargs):
         return self.files[self]
 
+    def write_bytes(self, data):
+        self.files[self] = data.decode('utf8')
+
+    def replace(self, target):
+        self.files[target] = self.files.pop(self)
+
     def is_file(self):
         return self in self.files
 

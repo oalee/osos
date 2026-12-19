@@ -127,7 +127,7 @@ class Platform(unittest.TestCase):
         self.assertIsNone(me.pop("waiting"))
         self.assertTrue(me.pop("logout_csrf"))
         self.assertEqual(me, dict(signed_in=True, display_name=PERSON["name"],
-                                  handle=PERSON["handle"], test_account=False, profile_ready=False))
+                                  handle=PERSON["handle"], test_account=False, profile_ready=False, platform_proposals=False))
         self.assertNotIn(self.uid, result)
         _, _, private = self.client.send("/api/me", prefix="/edit")
         self.assertEqual(json.loads(private)["name"], PERSON["name"])

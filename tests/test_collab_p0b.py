@@ -44,7 +44,7 @@ class Paper(unittest.TestCase):
         self.cfg = dict(features=self.flags, review_dir=str(home / "review"),
                         roots=[dict(label="Paper", path=str(self.path.parent))],
                         proposals=dict(dir=str(home / "copies"), allow=["Paper"],
-                                       papers=dict(Paper=dict(slug="study", doc="sample.md"))))
+                                       papers=dict(Paper=dict(slug="study", doc="sample.md", released_version=1))))
         self.reload()
 
     def git(self, *args):
