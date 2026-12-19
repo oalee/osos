@@ -47,10 +47,17 @@ def enabled(store):
     return store is not None and all(features.enabled(store.cfg, key) for key in ("inbox", "inbox_decisions"))
 
 
+def human_session(user):
+    if features.identity(user).ai or os.getenv("OSOS_MADE_BY", "person") != "person":
+        return False
+    return isinstance(user, auth.PersonSession) if accounts.DB else os.getenv("OSOS_MADE_BY") == "person"
+
+
 def author(store, user):
     return (enabled(store) and inbox.available(store, user) and not auth.expired(user)
             and not user.get("disabled") and (bool(stewards.grant(store, user)) or
-            user.get("role") == "author" and "author" in (user.get("roles") or {"*": user["role"]}).values()))
+            user.get("role") == "author" and any(role in ("author", "maintainer")
+                for role in (user.get("roles") or {"*": user["role"]}).values())))
 
 
 def global_author(user):
@@ -272,6 +279,10 @@ def collect(store, user, db=None):
                 detail.update(paragraphs=status["paragraphs"], claims=status["claims"])
                 if any(p["status"] == "open" for p in parts):
                     actions = ["accept", "decline"]
+                    if (thread.get("number") and thread["status"] == "open"
+                            and all(p["status"] == "open" for p in parts)
+                            and all(features.enabled(store.cfg, k) for k in ("proposal_pages", "proposal_rounds"))):
+                        actions.append("return")
             elif kind in ("comment", "paragraph"):
                 actions = ["resolve"]
             elif kind == "suggestion":
@@ -426,7 +437,7 @@ def present(store, user, group=None):
         entry = entries[keys[0]]
         return dict(opened=sign(store, "review:" + user["id"], group), source=entry["source"],
                     items=[entries[k]["detail"] for k in keys], link=entry["link"],
-                    actions=entry["actions"] if os.getenv("OSOS_MADE_BY") == "person" else [],
+                    actions=entry["actions"] if human_session(user) else [],
                     reasons=sorted(say.REPORT_CODES), recommend=any(entries[k].get("recommend") for k in keys))
     at = now()
     controls = meter_controls(user)
@@ -468,13 +479,12 @@ def present(store, user, group=None):
     if extended and features.enabled(store.cfg, "paper_reports"):
         import report_panel
         view["paper_reports"] = report_panel.waiting(store, user)
-    return dict(view, waiting=rows, last=last, lanes=LANES, days=days, next=SLOTS[batch[1]], undo=undo,
+    return dict(view, waiting=rows, last=last, lanes=LANES, days=days, next=SLOTS[batch[1]], next_day=batch[0], undo=undo,
                 total=sum(r["size"] for r in rows), late=sum(r["late"] for r in rows))
 
 
 def submit(store, user, data, session):
-    if (not author(store, user) or os.getenv("OSOS_MADE_BY") != "person"
-            or accounts.DB and not isinstance(user, auth.PersonSession)):
+    if not author(store, user) or not human_session(user):
         raise PermissionError
     if "pause" in data or "meter" in data:
         return update_meter(user, data)
@@ -591,6 +601,15 @@ def apply(store, user, items, job, error):
         thread, parts = raw
         fid, tid = entry["link"]["fid"], thread["id"]
         if thread["kind"] == "change":
+            if action == "return":
+                import proposal_page
+                fid, threads, change, role = proposal_page.access(
+                    store, user, store.review_papers[fid.partition("/")[0]]["slug"], thread["number"], error)
+                if change["id"] != tid or role != "author":
+                    raise PermissionError
+                revision = proposal_page.stamp(store, user, fid, change, parts)
+                return proposal_page.act(store, user, fid, threads, change, role,
+                                         dict(action=action, reason=note, revision=revision), error, store.require_decider)
             shown = {p["id"]: p.get("new_plain", "") for p in parts if p["status"] == "open"}
             store.change_decide(fid, user, dict(tids=list(shown), shown=shown, reason=note,
                                                 status="accepted" if action == "accept" else "rejected"))
@@ -613,7 +632,7 @@ def apply(store, user, items, job, error):
 
 def deliver(store, error):
     """Editor ticker and startup catch-up. Re-read grants and exact source rows under lock."""
-    if not enabled(store) or os.getenv("OSOS_MADE_BY") != "person":
+    if not enabled(store) or os.getenv("OSOS_MADE_BY", "person" if accounts.DB else None) != "person":
         return
     with journal(store) as db:
         due = [j["operation"] for j in scheduled(db) if (j["day"], j["slot"]) < next_batch(now())]
@@ -628,7 +647,7 @@ def deliver(store, error):
             else:
                 user = auth.load()["users"].get(job["actor"])
             try:
-                if not user or not author(store, user) or user["id"] != job["actor"]:
+                if not user or not human_session(user) or not author(store, user) or user["id"] != job["actor"]:
                     raise PermissionError
                 if db.execute("SELECT 1 FROM sqlite_master WHERE name='extended'").fetchone():
                     marked = db.execute("SELECT 1 FROM extended WHERE operation=?", (operation,)).fetchone()

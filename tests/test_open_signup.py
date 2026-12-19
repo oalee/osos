@@ -307,7 +307,7 @@ class OpenSignup(SignupFixture):
         self.assertIn("Check &lt;b&gt;this&lt;/b&gt;", inbox)
         self.assertNotIn("Second", inbox)
         self.assertNotIn(user["id"], inbox)
-        self.assertEqual(self.b.send("/account/inbox/")[0], 403)
+        self.assertIn("Your contributions", self.b.send("/account/inbox/")[2])
         for _ in range(intake.NEW_DAILY-2):
             self.assertTrue(self.comment()["held"])
         self.comment(status=429)
@@ -432,7 +432,7 @@ class OpenSignup(SignupFixture):
             self.assertFalse(self.threads)
             self.assertTrue(s.proposal_status(u,ticket)["held"])
             self.assertEqual(s.copy_status(u,copy)["changes"][0]["state"], "waiting")
-            self.assertIn("Corrected words.", admin.send("/account/inbox/")[2])
+            self.assertIn("<ins>Corrected</ins>", admin.send("/account/inbox/")[2])
             self.assertNotIn("/fixtures", admin.send("/account/inbox/")[2])
             self.decide(admin, "accept", scope="Second", ticket=ticket)
             self.assertEqual(marks.clean(self.text[fid]), base)

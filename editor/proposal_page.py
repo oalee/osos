@@ -6,6 +6,8 @@ import json
 import re
 from urllib.parse import parse_qs
 
+import accounts
+import contributions
 import advice
 import auth
 import copy_publication
@@ -78,7 +80,9 @@ def access(store, user, slug, number, error):
               and not any(user.get(k) for k in ("local", "sandbox", "guest", "revoked", "disabled"))
               and person.role(label) in ("author", "reviewer")
               and store.can_open(user, label) and not store.hidden_for(user, label, doc))
-    if not member and (paper.get("kind") == "plain" or not features.enabled(store.cfg, "public_copies")):
+    account = (isinstance(user, auth.PersonSession) and not auth.expired(user)
+               and label in dict(contributions.papers(store, user)))
+    if not member and (paper.get("kind") == "plain" or not (account or features.enabled(store.cfg, "public_copies"))):
         raise missing
     with review._LOCK:
         threads = store.threads.load(fid)
@@ -86,13 +90,42 @@ def access(store, user, slug, number, error):
     if len(found) != 1:
         raise missing
     change = found[0]
-    own = member and change["uid"] == person.id
+    own = (member or account) and change["uid"] == person.id
+    if own and not member:
+        # A copy-only member may read just their own admitted change.
+        with accounts.connect() as db:
+            if db.execute("""SELECT 1 FROM intake WHERE ticket=? AND project=? AND uid=?
+                          AND kind='proposal' AND state='accepted'""", (change["id"], label, person.id)).fetchone():
+                return fid, threads, change, "contributor"
     if change["status"] == "held" and not own:
         raise missing
     if not member and not published(store, paper, change, threads):
         raise missing
     role = ("sender" if own else person.role(label)) if member else "public"
     return fid, threads, change, role
+
+
+def discussion_open(store, user, fid, threads, change):
+    label = fid.partition("/")[0]
+    return (features.enabled(store.cfg, "proposal_comments") and isinstance(user, auth.PersonSession)
+            and change["status"] != "withdrawn" and not auth.expired(user)
+            and label in dict(contributions.papers(store, user))
+            and published(store, store.review_papers[label], change, threads))
+
+
+def comment(store, user, fid, threads, change, data, error):
+    if not discussion_open(store, user, fid, threads, change):
+        raise error(404, "Discussion unavailable")
+    expected = stamp(store, user, fid, change, proposals.parts(threads, change))
+    if not hmac.compare_digest(expected.encode(), data.get("revision", "").encode()):
+        raise error(409, "Reload the proposal.")
+    text = data.get("text", "").strip()
+    if not 1 <= len(text) <= 2000 or not store.privacy_ready() or store.privacy_warn(text):
+        raise error(400, "Check your comment and remove private details.")
+    payload = dict(author=user["name"], text=text, time=review.now(), change=change["id"],
+                   number=change["number"], head=change["head"])
+    with accounts.connect(write=True) as db:
+        contributions.admit(db, user, fid.partition("/")[0], "proposal-comment", payload, error)
 
 
 def stamp(store, user, fid, change, parts):
@@ -103,6 +136,10 @@ def stamp(store, user, fid, change, parts):
 
 
 def act(store, user, fid, threads, change, role, data, error, require_decider):
+    if data.get("action") == "comment":
+        return comment(store, user, fid, threads, change, data, error)
+    if role == "contributor":
+        raise error(403, "Unavailable")
     if role != "public" and data.get("action") in ("ask", "right", "needs"):
         expected = stamp(store, user, fid, change, proposals.parts(threads, change))
         if not hmac.compare_digest(expected.encode(), data.get("revision", "").encode()):
@@ -209,7 +246,8 @@ def handle(handler, store, match, user, error, require_decider):
         if post:
             act(store, user, fid, threads, change, role, data, error, require_decider)
     if post:
-        return handler.send(303, b"", "text/plain", [("Location", editor_url(handler, match[0]))])
+        suffix = "?tab=discussion" if data.get("action") == "comment" else ""
+        return handler.send(303, b"", "text/plain", [("Location", editor_url(handler, match[0]) + suffix)])
     tab = parse_qs(handler.path.partition("?")[2]).get("tab", ["changes"])[0]
     if tab not in TABS:
         raise error(404, "Not found")
@@ -319,7 +357,11 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
     public = role == "public"
     rows = proposals.parts(threads, change)
     rounds = features.enabled(store.cfg, "proposal_rounds")
-    tabs = TABS if rounds and not public else ("changes", "checks")
+    discussion = discussion_open(store, user, fid, threads, change)
+    private = role not in ("public", "contributor")
+    tabs = tuple(key for key in TABS if key in ("changes", "checks")
+                 or key == "discussion" and (discussion or rounds and private)
+                 or key == "rounds" and rounds and not public)
     results = {}
     if role in ("sender", "author") and features.enabled(store.cfg, "proposal_checks"):
         results = proposal_checks.submitted(store, fid, change, rows)
@@ -381,9 +423,23 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
             page += "".join(card(*change_row) for change_row in changes) or t("No wording changed.", "واژه‌ها تغییر نکردند.")
             page += "</details>"
     elif tab == "discussion":
-        events.extend((at, "", what) for at, what in steps)
-        for thread in [change, *rows]:
-            events.extend((m["t"], m["who"], m["text"]) for m in thread.get("messages", []))
+        if private:
+            events.extend((at, "", what) for at, what in steps)
+            for thread in [change, *rows]:
+                events.extend((m["t"], m["who"], m["text"]) for m in thread.get("messages", []))
+        if discussion:
+            with accounts.connect() as db:
+                posts = db.execute("""SELECT state,payload FROM intake WHERE project=? AND kind='proposal-comment'
+                    AND (state='accepted' OR (state='held' AND uid=?))
+                    AND json_extract(payload,'$.change')=? AND json_extract(payload,'$.head')=?""",
+                    (fid.partition("/")[0], user["id"], change["id"], change["head"])).fetchall()
+            for visibility, raw in posts:
+                post = json.loads(raw)
+                who = post["author"] + (" · " + t("Held for a first look") if visibility == "held" else "")
+                events.append((post["time"], who, post["text"]))
+            page += (f'<form method="post"><input type="hidden" name="revision" value="{stamp(store, user, fid, change, rows)}">'
+                     f'<label>{t("Comment for signed-in members")}<textarea dir="auto" name="text" required maxlength="2000"></textarea></label>'
+                     f'<button name="action" value="comment">{t("Send comment")}</button></form>')
         for at, who, text in sorted(events):
             page += f'<article><time>{num(at[:10])}</time> <bdi>{escape(who)}</bdi><p dir="auto">{escape(text)}</p></article>'
     elif results:
@@ -397,7 +453,7 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
         page += "<p>" + t("No check results are available.", "نتیجهٔ بررسی‌ها در دسترس نیست.") + "</p>"
     if role == "author" and state == "open":
         page += f'<a href="/edit/?lang={lang}#review={slug}">{t("Review in editor", "بررسی در ویرایشگر")}</a>'
-    if role == "sender" and state == "returned":
+    if role in ("sender", "contributor") and state == "returned":
         page += f'<a href="/edit/?lang={lang}#copy={slug}">{t("Go to my copy", "رفتن به نسخه‌ام")}</a>'
     if (rounds and ((role == "author" and state == "open") or
                     (role == "sender" and state in ("held", "open", "returned")))
@@ -414,7 +470,7 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
     for at, what in steps:
         page += f'<li>{what} <time>{num(at[:10])}</time></li>'
     page += "</ol>"
-    if not public and advice.enabled(store, fid):
+    if private and advice.enabled(store, fid):
         page += advice.panel(store, user, fid, change, role, stamp(store, user, fid, change, rows), t)
     page += "<h2>" + t("Who decides", "چه کسی تصمیم می‌گیرد") + "</h2><p>"
     page += t("The paper’s author decides. Only a separate release makes a change public.",

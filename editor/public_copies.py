@@ -74,7 +74,7 @@ class Page:
             raise pub.Refused(*pub.MISSING)
 
     def t(self, en, fa=None):
-        return fa if self.lang == "fa" and fa is not None else en
+        return fa if self.lang == "fa" and fa else en
 
     def byline(self, edition):
         return (self.t("Test account") + " · " if edition.get("test_account") else "") + escape(edition["pen"])
@@ -144,7 +144,7 @@ class Page:
         html = "<h1>" + t("Copies", "نسخه‌ها") + "</h1><p>" + t(
             "These are separate, unreviewed texts. Only public copies appear here.",
             "این متن‌ها جدا و داوری‌نشده‌اند. فقط نسخه‌های عمومی اینجا می‌آیند.") + "</p>"
-        if self.member:
+        if self.member and not self.moderator:
             html += link("make/", t("Your copy", "نسخهٔ شما"))
             if self.independent:
                 html += " · " + link("own/", t("Start your own paper from this", "مقالهٔ خودتان را از این آغاز کنید"))
@@ -179,7 +179,7 @@ class Page:
                              "مقاله‌ای جداگانه است. نویسندگان اصلی آن را بررسی یا تأیید نکرده‌اند.") +
                 " · " + escape(c["license"]) + "</p>")
 
-    def reader(self):
+    def reader(self, handler):
         t = self.t
         c = next((c for _, c in pub.visible(self.store, self.sp, self.own)
                   if c["edition"]["handle"] == self.handle), None)
@@ -191,6 +191,12 @@ class Page:
             f"A copy by {name}. Not the paper. Not reviewed.", f"نسخهٔ {name} است. مقالهٔ اصلی نیست. داوری نشده است.") + '</h1>'
         html += link(f"/account/report/?handle={self.handle}&lang={self.lang}", t(
             "Report a problem with this copy", "گزارش مشکل این نسخه"))
+        if e.get("proposal") and features.enabled(self.store.cfg, "proposal_pages"):
+            threads = self.store.threads.load(self.sp["label"] + "/" + self.sp["doc"])
+            change = threads.get(e["proposal"])
+            if change and change.get("number") and proposal_page.published(self.store, self.sp, change, threads):
+                path = self.root + f'changes/{change["number"]}/'
+                html += " · " + link(proposal_page.editor_url(handler, path), t("Proposal"))
         if self.compare:
             return html + self.compare_text(c, e["head"], e["version"])
         html += " · " + link("compare/", t("Compare with the original", "مقایسه با متن اصلی"))
@@ -338,7 +344,7 @@ def handle(handler, store, match, user, error, decide):
             elif post:
                 raise pub.Refused(*pub.MISSING)
             else:
-                body = page.reader() if page.mode else page.listing()
+                body = page.reader(handler) if page.mode else page.listing()
     except pub.Refused as exc:
         raise error(exc.status, exc.fa if lang == "fa" else exc.en)
     except proposals.Refused as exc:

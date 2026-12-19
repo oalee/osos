@@ -236,7 +236,7 @@
       .then(function (r) { return r.ok && r.json(); })
       .then(function (me) {
         if (me && me.signed_in === false && me.signup === 'open') {
-          const back = /^\/(en|fa)\/(contribute|papers)\//.test(location.pathname)
+          const back = /^\/(en|fa)\/(?:[a-zA-Z0-9._-]+\/)*$/.test(location.pathname)
             ? (accountLang ? '&' : '?') + 'next=' + encodeURIComponent(location.pathname) : '';
           account.appendChild(el('a', { 'class': 'ob-btn', href: '/account/signup/' + accountLang + back,
             text: accountWord('Join OSOS', 'پیوستن به اوسوس') }));

@@ -35,6 +35,7 @@
     "proposal_checks": false,
     "proposal_pages": false,
     "proposal_rounds": false,
+    "proposal_comments": false,
     "proposal_inbox": false,
     "public_copies": false,
     "public_live": false,

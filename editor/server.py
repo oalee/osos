@@ -220,12 +220,12 @@ def require_decider(user, fid=None):
         raise Api(403, "Only the author of this paper can decide")
     if os.getenv("OSOS_MADE_BY", "person") != "person":
         raise Api(403, "Human decision required")
-    if person.ai or user.get("role") != "author" or (accounts.DB and (
-            not isinstance(user, auth.PersonSession) or os.environ.get("OSOS_MADE_BY") != "person")):
+    if person.ai or user.get("role") != "author" or (accounts.DB and not isinstance(user, auth.PersonSession)):
         raise Api(403, "A signed-in human author is required")
 
 
 class Store:
+    require_decider = staticmethod(require_decider)
     IMG = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"}
 
     def __init__(self, cfg):
@@ -2076,7 +2076,7 @@ class Store:
                                       status=t["status"])
         if contributions.member(user) and c.get("kind") == "paper":
             with accounts.connect() as db:
-                row = db.execute("""SELECT ticket FROM intake WHERE uid=? AND project=? AND kind='proposal'
+                row = db.execute("""SELECT coalesce(parent,ticket) FROM intake WHERE uid=? AND project=? AND kind='proposal'
                     AND state!='removed' AND json_extract(payload,'$.branch')=? ORDER BY rowid DESC LIMIT 1""",
                     (user["id"], c["root"], c["branch"])).fetchone()
             if row:
@@ -2087,13 +2087,14 @@ class Store:
                         item = states[ch["key"]]
                         ch.update(state="waiting" if item["state"] == "open" else item["state"], reason=item["reason"])
                 res.update(request=request, sent=True,
-                           outstanding=[x["key"] for x in changes if x["state"] in ("new","declined")])
+                           outstanding=[x["key"] for x in changes if x["state"] in ("new","declined","returned")])
         return res
 
     @staticmethod
     def request_status(threads, change):
         """The submitted words and decisions, independent of later edits to the copy."""
-        states = {"accepted": "accepted", "rejected": "declined", "partial": "partial"}
+        states = {"accepted": "accepted", "rejected": "declined", "partial": "partial", "returned": "returned"}
+        request = change["submissions"][-1]["returned"] if change.get("status") == "returned" else {}
         paragraphs = []
         for sid in change.get("suggestions", []):
             row = threads.get(sid)
@@ -2102,8 +2103,8 @@ class Store:
             paragraphs.append({"n": row.get("para"), "key": row.get("key"),
                                **({"sentences": row["sentences"]} if row.get("sentences") else {}),
                                "before": row.get("old_plain", ""), "after": row.get("new_plain", ""),
-                               "state": states.get(row["status"], "open"), "reason": row.get("reason", "")})
-        return {"id": change["id"], "summary": change["summary"], "sent": change.get("sent", 1),
+                               "state": states.get(row["status"], "open"), "reason": request.get("reason", row.get("reason", ""))})
+        return {"id": change["id"], "summary": change["summary"], "reason": request.get("reason", ""), "sent": change.get("sent", 1),
                 "claims": [{"statement": x["statement"], "evidence": x["evidence"], "state": x.get("state", "open")}
                            for x in change["claims"]], "paragraphs": paragraphs}
 
@@ -2111,10 +2112,11 @@ class Store:
         """A sender may revisit a proposal after discarding the working copy."""
         if contributions.member(user):
             with accounts.connect() as db:
-                row = db.execute("""SELECT project,state,reason,payload FROM intake WHERE ticket=?
-                    AND uid=? AND kind='proposal'""", (cid, user["id"])).fetchone()
+                row = db.execute("""SELECT project,state,reason,payload,coalesce(parent,ticket) FROM intake
+                    WHERE (ticket=? OR parent=?) AND uid=? AND kind='proposal' ORDER BY rowid DESC LIMIT 1""",
+                    (cid, cid, user["id"])).fetchone()
             if row:
-                label, state, reason, raw = row
+                label, state, reason, raw, cid = row
                 if state == "removed":
                     raise Api(404, "Not found")
                 space = dict(contributions.copy_spaces(self, user)).get(label)
@@ -2130,7 +2132,11 @@ class Store:
                                 claims=data["form"]["claims"], sent=1, held=state=="held", **extra)
                 threads = self.threads.load(label + "/" + space["doc"])
                 if threads.get(cid, {}).get("uid") == user["id"]:
-                    return self.request_status(threads, threads[cid]) | extra
+                    change = threads[cid]
+                    if change.get("number") and features.enabled(self.cfg, "proposal_pages"):
+                        extra.update(number=change["number"], slug=space["slug"], title=change.get("title"),
+                                     status=change["status"], outcome=proposals.outcome(threads, change)[0])
+                    return self.request_status(threads, change) | extra
                 raise Api(404, "Not found")
         space = self.need_proposals(user, paper)
         if space["kind"] in ("paper", "plain"):
@@ -2183,12 +2189,24 @@ class Store:
             if moderated:
                 if rel != c["doc"]:
                     raise Api(403, "Unknown manuscript")
-                th0, prev = {}, None
+                p = self.roots[root] / rel
+                # Intake owns the link for account copies. Never accept a thread id from the client.
+                with accounts.connect() as db:
+                    admitted = db.execute("""SELECT ticket FROM intake WHERE uid=? AND project=?
+                        AND kind='proposal' AND state='accepted' AND parent IS NULL
+                        AND json_extract(payload,'$.branch')=? ORDER BY rowid DESC LIMIT 1""",
+                        (user["id"], root, c["branch"])).fetchone()
+                th0 = self.threads.load(fid) if admitted else {}
+                prev = th0.get(admitted[0]) if admitted else None
+                if prev and (prev.get("uid") != user["id"] or prev.get("branch") != c["branch"]):
+                    raise Api(409, "Check your copy and try again.")
+                if prev and (not prev.get("number") or prev["status"] in ("withdrawn", "decided")):
+                    prev = None
             else:
                 _, _, p = self.resolve(fid, user)
                 th0 = self.threads.load(fid)
                 prev = th0.get(c.get("change") or "")
-            pages = not moderated and root in self.review_papers and features.enabled(self.cfg, "proposal_pages")
+            pages = root in self.review_papers and features.enabled(self.cfg, "proposal_pages")
             if pages:
                 paper = self.review_papers[root]
                 if (features.identity(user).ai or rel != paper["doc"] or c["slug"] != paper["slug"]
@@ -2274,8 +2292,12 @@ class Store:
                                branch=c["branch"], copy=label, before=base_clean, after=head_clean,
                                paragraphs=[{k: u[k] for k in ("key","n","before","after")} for u in us2])
                 with accounts.connect(write=True) as db:
-                    ticket, _ = contributions.admit(db, user, root, "proposal", payload, Api)
-                return dict(ok=True, id=ticket, held=True, paragraphs=len(us2), sent=1)
+                    ticket, held = contributions.admit(db, user, root, "proposal", payload, Api,
+                                                       parent=prev["id"] if prev else None)
+                    if held:
+                        return dict(ok=True, id=ticket, held=True, paragraphs=len(us2), sent=1)
+                    result = self.admit_proposal(user, root, ticket, payload, prev, prev_sugg, kept, done)
+                    return dict(result, held=False)
             result = self._share_proposal(user, fid, label, c, form, cid, head, files[0],
                                           prev, prev_sugg, kept, done, fixes, title if numbered else None)
             if proposals.update_entry(self.review_dir, label, change=cid, head=head) is None:
@@ -2322,7 +2344,7 @@ class Store:
             if self.undo[key]["fid"] == fid:
                 self.undo.pop(key)
 
-    def admit_proposal(self, contributor, root, ticket, payload):
+    def admit_proposal(self, contributor, root, ticket, payload, prev=None, previous=None, kept=None, done=None):
         """Moderator allows one immutable submission into ordinary paragraph review."""
         sp = dict(contributions.papers(self, contributor)).get(root)
         if not sp or (sp["slug"], sp["doc"]) != (payload["slug"], payload["doc"]):
@@ -2339,9 +2361,11 @@ class Store:
         # No grant, session or client-supplied role is created.
         writer = dict(contributor, role="reviewer", roles={root: "reviewer"}, roots=[root])
         snapshot = (sp["doc"], payload["before"], payload["after"], 0)
-        self._share_proposal(writer, fid, payload["copy"], payload, payload["form"], ticket,
-                             payload["head"], snapshot, None, {}, {}, set(), title=payload.get("title"))
+        result = self._share_proposal(writer, fid, payload["copy"], payload, payload["form"],
+                                      prev["id"] if prev else ticket, payload["head"], snapshot,
+                                      prev, previous or {}, kept or {}, done or set(), title=payload.get("title"))
         self.flush(fid)
+        return result
 
     def _share_proposal(self, user, fid, label, c, form, cid, head, snapshot, prev, prev_sugg, kept, done, fixes=None, title=None):
         rel, base_clean, head_clean, n0 = snapshot
@@ -2758,6 +2782,10 @@ def make_handler(store, port, public_host):
 
         def send(self, code, body, ctype="application/json; charset=utf-8", headers=()):
             if not isinstance(body, bytes):
+                path = urlparse(self.path).path
+                if code >= 400 and (path == "/account/inbox/" or proposal_page.ROUTE.fullmatch(path)
+                                    or public_copies.ROUTE.fullmatch(path)):
+                    return account_ui.problem(self, code, body.get("error"), headers)
                 body = json.dumps(body).encode()
             self.send_response(code)
             self.send_header("Content-Type", ctype)
@@ -3175,6 +3203,8 @@ def make_handler(store, port, public_host):
                     raise Api(404, "Not found")
                 if u.path == "/api/me":
                     return self.send(200, {"account": usr.get("account"), "test_account": auth.test_account(usr),
+                                           "paper_owner": any(sp["slug"] == q.get("paper") and features.identity(usr).role(label) == "author"
+                                                              for label, sp in contributions.papers(store, usr)),
                                            "contributor_inbox": bool(contributions.moderators(store, usr))} |
                                      {k: usr.get(k) for k in ("id", "role", "color", "roots", "start")} | {"handle": store.handle(usr["id"]), "guest": bool(usr.get("guest")), "name": store.nm_any(usr), "local": bool(usr.get("local")),
                                                                                                                   "blind": any(store.is_blind(l) for l in store.roots if store.can_open(usr, l)),

@@ -1,6 +1,7 @@
 """Small server-rendered account pages. No third-party assets, storage or scripts."""
 import hmac
-import difflib
+import proposal_page
+import copy_publication
 import json
 from html import escape as esc
 import os
@@ -17,6 +18,7 @@ import features
 import following
 import for_you
 import proposal_checks
+import proposals
 import plain_texts
 import identity as ids
 import owner_invites
@@ -85,6 +87,27 @@ def marked(name, test, ai, t):
     return "<bdi>" + esc(name) + "</bdi>" + (" · " + kind if kind else "")
 
 
+def translator(fa):
+    def t(en, persian=None):
+        return persian if fa and persian is not None else en
+    return t
+
+
+def problem(request, status, message, headers):
+    route = urlparse(request.path)
+    fa = route.path.startswith("/fa/") or parse_qs(route.query).get("lang") == ["fa"]
+    lang, direction = ("fa", "rtl") if fa else ("en", "ltr")
+    t = translator(fa)
+    path = route.path if route.path.startswith("/account/") else proposal_page.editor_url(request, route.path)
+    title = esc(t(message or "This page is unavailable."))
+    html = (f'<!doctype html><html lang="{lang}" dir="{direction}"><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            f'<title>{title}</title><link rel="stylesheet" href="/account/style.css">'
+            f'<main><h1>{title}</h1><a href="{esc(path)}">{t("Try again")}</a> · '
+            f'<a href="/account/">{t("Your account")}</a></main></html>')
+    return request.send(status, html.encode(), "text/html; charset=utf-8", headers)
+
+
 def me(request, store):
     import features
     if "Authorization" in request.headers:
@@ -108,7 +131,8 @@ def me(request, store):
     summary = inbox_summary(store, user)
     waiting = summary.get("waiting")
     available = [label for label in store.roots if store.can_open(user, label)]
-    can_decide = (os.environ.get("OSOS_MADE_BY") == "person" and any(
+    can_decide = (isinstance(user, auth.PersonSession) and contributions.member(user)
+                  and os.environ.get("OSOS_MADE_BY", "person") == "person" and any(
         store.scoped_user(user.copy(), label)["role"] == "author" for label in available))
     nonce = cookie(request, CSRF)
     if not re.fullmatch(r"[a-zA-Z0-9_-]{43}", nonce):
@@ -126,6 +150,8 @@ def me(request, store):
             extra["dashboard"] = True
     if any(owner_invites.papers(store, user)):
         extra["invitations"] = True
+    if scopes:
+        extra["moderation"] += sum(n for _, n in copy_publication.first_looks(store, user, scopes))
     if following.enabled(store, user):
         extra["follow_inbox"] = True
     return request.send(200, dict(signed_in=True, handle=user["account"], display_name=user["name"],
@@ -219,8 +245,7 @@ def page(request, route, store, api_error):
     target = destination(targets[0], "", store) if len(targets) == 1 else ""
     if not action and not target and len(targets) == 1 and COPY.fullmatch(targets[0]):
         return request.send(404, {})
-    def t(en, persian=None):
-        return persian if fa and persian is not None else en
+    t = translator(fa)
 
     session = cookie(request, SESSION)
     if request.command == "GET" and not action and COPY.fullmatch(target):
@@ -360,7 +385,12 @@ def page(request, route, store, api_error):
         errors = []
         leaving = auth.user_for_cookie(session) if action == "delete" else None
         with accounts.connect(write=True) as db:
-            result = ids.submit(db, action, form, session, request.client(), mode=mode, nonce=nonce, errors=errors)
+            try:
+                result = ids.submit(db, action, form, session, request.client(), mode=mode, nonce=nonce, errors=errors)
+            except ids.NameTaken:
+                result = None
+                suggested_name = t("Reader") + " " + secrets.token_hex(3)
+                suggested_handle = profile_address(suggested_name)
             if result and result[0]:
                 persistent = db.execute("SELECT persistent FROM sessions WHERE digest=?",
                                         (ids.digest(result[0]),)).fetchone()[0]
@@ -392,6 +422,8 @@ def page(request, route, store, api_error):
                     if not ids.valid_handle(ids.account_names.login_key(form.get("handle", ""))):
                         error = t("Check the profile address. Start with a letter and end with a letter or number.",
                                   "نشانی نمایه را بررسی کنید. با حرف شروع کنید و با حرف یا عدد تمام کنید.")
+                    elif suggested_name:
+                        error = t("That pen name is taken. Try ") + esc(suggested_name) + "."
                     elif len(form.get("password", "")) < ids.MIN_PASSWORD:
                         error = t("The password is too short.", "رمز کوتاه است.")
         else:
@@ -591,12 +623,18 @@ def page(request, route, store, api_error):
         body += link("", settings)
     elif action == "inbox":
         scopes = contributions.moderators(store, user)
-        if not scopes:
-            return request.send(403, {})
         title = t("For you · Contributor inbox", "برای شما · صندوق مشارکت‌ها")
         with accounts.connect() as db:
             queue = contributions.waiting(db, scopes)
-        body = moderation(queue, scopes, t, field, form_html, store, lang)
+        if scopes:
+            body = ""
+            for space, count in copy_publication.first_looks(store, user, scopes):
+                url = f'/edit/{lang}/papers/{space["slug"]}/copies/look/'
+                body += f'<p><a href="{url}">{t("Public copies awaiting a first look")} · {esc(space["label"])} ({count})</a></p>'
+            body += moderation(queue, scopes, t, field, form_html, store, lang, bool(body))
+        else:
+            title = t("Your contributions")
+            body = personal_inbox(store, user, t, lang) + link("", settings)
     elif action == "password":
         title, body = change, form_html(action, current + new, change)
     elif action == "delete":
@@ -661,15 +699,17 @@ def page(request, route, store, api_error):
         if journey_account.available(store, user):
             body += journey_account.panel(store, user, t, lang, form_html)
         if contributions.moderators(store, user):
-            body += link("inbox", t("For you · Contributor inbox", "برای شما · صندوق مشارکت‌ها")) + " · "
-        body += link("report", t("Report an account", "گزارش یک حساب"))
+            body += "<p>" + link("inbox", t("For you · Contributor inbox", "برای شما · صندوق مشارکت‌ها")) + "</p>"
+        else:
+            body += "<p>" + link("inbox", t("Your contributions")) + "</p>"
+        body += "<p>" + link("report", t("Report an account", "گزارش یک حساب")) + "</p>"
         if (plain_texts.LABEL in getattr(store, "review_papers", {})
                 and store.can_open(user, plain_texts.LABEL)):
             body += '<p><a lang="fa" dir="rtl" href="/edit/?lang=fa&amp;paper=farsi-texts">متن‌های سادهٔ فارسی</a></p>'
         for _, space in contributions.copy_spaces(store, user):
             slug = esc(space["slug"])
             body += (f'<p><a href="/edit/#fork={slug}&amp;lang={lang}">' +
-                     t("Make or open my copy", "ساختن یا باز کردن نسخهٔ من") + f' · <bdi>{slug}</bdi></a></p>')
+                     t("Make or open my copy", "ساختن یا باز کردن نسخهٔ من") + f' · <bdi>{esc(space["label"])}</bdi></a></p>')
         if user["test"]:
             body += '<strong>' + t("Test account", "حساب آزمایشی") + '</strong>'
         with accounts.connect() as db:
@@ -751,7 +791,44 @@ def page(request, route, store, api_error):
     request.send(400 if error else 200, markup.encode(), "text/html; charset=utf-8", headers)
 
 
-def moderation(queue, scopes, t, field, form_html, store, lang):
+def personal_inbox(store, user, t, lang):
+    spaces = dict(contributions.papers(store, user))
+    copies = dict(contributions.copy_spaces(store, user))
+    papers = {}
+    with accounts.connect() as db:
+        rows = db.execute("""SELECT ticket,project,state,kind,reason,json_extract(payload,'$.form.summary') FROM intake
+            WHERE uid=? AND kind!='report' AND state!='removed' AND parent IS NULL
+            ORDER BY rowid DESC LIMIT 50""", (user["id"],)).fetchall()
+    body = ""
+    for ticket, project, state, kind, reason, summary in rows:
+        if project not in spaces:
+            continue
+        title = esc(spaces[project]["label"])
+        if kind == "proposal":
+            if project not in copies:
+                continue
+            sp = copies[project]
+            title = esc(summary or sp["label"])
+            if state == "accepted":
+                if project not in papers:
+                    papers[project] = store.threads.load(project + "/" + sp["doc"])
+                threads = papers[project]
+                change = threads.get(ticket)
+                if not change or change["uid"] != user["id"]:
+                    continue
+                title = esc(change.get("summary") or sp["label"])
+                state = proposals.outcome(threads, change)[0]
+                reason = (change["submissions"][-1]["returned"]["reason"] if state == "returned" else "")
+                if change.get("number") and features.enabled(store.cfg, "proposal_pages"):
+                    url = f'/edit/{lang}/papers/{sp["slug"]}/changes/{change["number"]}/'
+                    title = f'<a href="{url}">{title}</a>'
+        label = {"held": t("Held for a first look"), "returned": t("Changes requested"),
+                 "open": t("Waiting for review"), "partial": t("Accepted in part")}.get(state, t(state.capitalize()))
+        body += f'<article><h2>{title}</h2><p>{label}</p><p dir="auto">{esc(reason or "")}</p></article>'
+    return body or "<p>" + t("No contributions yet.") + "</p>"
+
+
+def moderation(queue, scopes, t, field, form_html, store, lang, has_copies=False):
     """Only private, escaped previews. A moderator approves admission, never a merge."""
     def hidden(key, value):
         return f'<input type="hidden" name="{key}" value="{esc(value)}">'
@@ -762,7 +839,8 @@ def moderation(queue, scopes, t, field, form_html, store, lang):
                      remove=t("Remove all from this account", "حذف همهٔ مشارکت‌های این حساب"))
         return "".join('<label><input type="radio" name="operation" value="' + op +
                        '" required>' + names[op] + '</label>' for op in ops) + field(
-                           "reason", t("Reason", "دلیل"), attrs='maxlength="300" dir="auto"')
+                           "reason", t("Reason", "دلیل") + (t(" (optional for acceptance)") if "accept" in ops else ""),
+                           attrs='maxlength="300" dir="auto"', optional="accept" in ops)
 
     def scope_name(scope):
         return t("Whole site", "کل سایت") if scope == "*" else esc(scope)
@@ -775,11 +853,11 @@ def moderation(queue, scopes, t, field, form_html, store, lang):
         preview = item.get("text", "")
         if kind == "proposal":
             form = item["form"]
-            preview = form["summary"] + "\n" + json.dumps(form["claims"], ensure_ascii=False)
+            preview = "\n".join([form["summary"], *(c["statement"] for c in form["claims"])])
             if form["ai"]:
                 preview += "\nAI · " + form["ai_model"]
-            preview += "\n" + "".join(difflib.unified_diff(
-                item["before"].splitlines(True), item["after"].splitlines(True)))
+        elif kind == "proposal-comment":
+            preview = t("Proposal") + " " + str(item["number"]) + "\n" + preview
         elif item.get("quote"):
             preview = item["quote"] + "\n\n" + preview
         title = t(contributions.FIRST, "مشارکت‌کنندهٔ تازه، نخستین مشارکت") if first else ""
@@ -787,6 +865,8 @@ def moderation(queue, scopes, t, field, form_html, store, lang):
                  ' · ' + esc(kind) + (' · ' + t('Test account') if test else '') + '</h2><strong>' + title +
                  '</strong><pre dir="auto">' + esc(preview) + '</pre>')
         if kind == "proposal":
+            for part in item["paragraphs"]:
+                body += proposal_page.diff(part["before"], part["after"])
             for line in proposal_checks.intake(store, project, item, lang):
                 body += "<p>" + ("✓ " if line["passed"] else "⚠ ") + esc(line["text"]) + "</p>"
         ops = ["decline", "block", "remove"]
@@ -794,7 +874,7 @@ def moderation(queue, scopes, t, field, form_html, store, lang):
             ops.insert(0, "accept")
         body += form_html("inbox", hidden("ticket", ticket) + hidden("project", project)
                           + hidden("handle", handle) + controls(ops), confirm) + '</article>'
-    if not queue:
+    if not queue and not has_copies:
         body += '<p>' + t("Nothing waiting.", "موردی در انتظار نیست.") + '</p>'
     options = "".join(f'<option value="{esc(s)}">{scope_name(s)}</option>' for s in sorted(scopes))
     return body + form_html("inbox", field("handle", t("Profile address", "نشانی نمایه")) +

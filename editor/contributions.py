@@ -72,7 +72,8 @@ def papers(store, user):
 def copy_spaces(store, user):
     """Opening copies does not change comment access, grants or moderation."""
     for label, sp in papers(store, user):
-        if features.enabled(store.cfg, "open_copies") or features.identity(user).role(label) == "reviewer":
+        role = features.identity(user).role(label)
+        if role == "reviewer" or (role != "author" and features.enabled(store.cfg, "open_copies")):
             yield label, sp
 
 
@@ -154,7 +155,7 @@ def admit(db, user, label, kind, payload, error, *, parent=None):
         raise error(429, f"Limit reached. You can send {limit} proposals, comments or replies in 24 hours.")
     # No bypass by racing a second message, waiting seven days or having a first one declined.
     first = not approved
-    held = first or kind == "proposal"
+    held = first
     if held and db.execute("SELECT count(*) FROM intake WHERE state='held'").fetchone()[0] >= QUEUE:
         raise error(503, "Review inbox full. Try again later.")
     if kind == "proposal" and db.execute("""SELECT 1 FROM intake WHERE uid=? AND project=?
@@ -191,9 +192,9 @@ def decision(store, user, form, error, session):
     scope = form.get("project")
     op = form.get("operation")
     reason = form.get("reason", "").strip()
-    if (scope not in moderators(store, user) or os.getenv("OSOS_MADE_BY") != "person"
-            or not 1 <= len(reason) <= 300 or op not in ("accept", "decline", "block", "remove")):
-        raise error(403, "Human moderator and reason required")
+    if (scope not in moderators(store, user) or os.getenv("OSOS_MADE_BY", "person") != "person"
+            or len(reason) > 300 or (not reason and op != "accept") or op not in ("accept", "decline", "block", "remove")):
+        raise error(403, "Check your moderator access and give a reason unless accepting.")
     with store.lock, accounts.connect(write=True) as db:
         fresh = identity.person(db, user["id"])
         if (not fresh or scope not in moderators(store, auth.PersonSession(fresh))
@@ -245,11 +246,22 @@ def decision(store, user, form, error, session):
         if op == "accept":
             contributor = identity.person(db, uid)
             if (kind == "report" or not contributor or scope not in dict(papers(store, contributor))
-                    or (kind != "proposal" and not store.paragraph_comments)):
+                    or (kind in ("comment", "reply") and not store.paragraph_comments)):
                 raise error(403, "Unavailable")
             if parent and not db.execute("""SELECT 1 FROM intake WHERE ticket=? AND project=?
                                        AND state='accepted'""", (parent, scope)).fetchone():
                 raise error(409, "Discussion unavailable")
+            if kind == "proposal-comment":
+                import proposal_page
+                item = json.loads(payload)
+                sp = store.review_papers[scope]
+                fid = scope + "/" + sp["doc"]
+                threads = store.threads.load(fid)
+                change = threads.get(item["change"])
+                if (not features.enabled(store.cfg, "proposal_pages") or not change
+                        or change.get("head") != item["head"] or not proposal_page.discussion_open(
+                            store, auth.PersonSession(contributor), fid, threads, change)):
+                    raise error(409, "Discussion unavailable")
             if kind == "proposal":
                 store.admit_proposal(contributor, scope, form["ticket"], json.loads(payload))
             db.execute("UPDATE self_registered SET admitted=1,removed=0 WHERE uid=?", (uid,))
@@ -289,7 +301,7 @@ def comments(store, user, label, rows, data, write, error):
             _, held = admit(db, user, label, "comment" if not parent else "reply",
                             payload, error, parent=parent)
         elif write:
-            if action not in ("resolve", "reopen") or label not in moderators(store, user) or os.getenv("OSOS_MADE_BY") != "person":
+            if action not in ("resolve", "reopen") or label not in moderators(store, user) or os.getenv("OSOS_MADE_BY", "person") != "person":
                 raise error(403, "Author required")
             old, new = ("accepted", "resolved") if action == "resolve" else ("resolved", "accepted")
             if not db.execute("""UPDATE intake SET state=? WHERE ticket=? AND project=? AND kind='comment'

@@ -795,10 +795,14 @@ function renderRevbar() {
   bar.className = 'on';
   const left = el('div', { class: 'since' });
   const sn = S.since;
+  const all = Object.values(S.threads);
+  const eligible = t => t.kind === 'suggestion' && t.status === 'open' && !(t.change && t.solo);
+  const sugg = all.filter(eligible).length;
   if (sn && !sn.none && sn.counts && !S.sinceDismissed && (sn.ids.length || (sn.mine_ids || []).length || sn.data)) {
     const c = sn.counts, parts = [], mn = sn.mine || {}, mt = (mn.answered || 0) + (mn.accepted || 0) + (mn.declined || 0);
     if (c.comments) parts.push(ui`left ${c.comments} comment${c.comments > 1 ? 's' : ''}`);
-    if (c.suggestions) parts.push(ui`${c.suggestions} suggestion${c.suggestions > 1 ? 's' : ''}`);
+    const pending = sn.ids.filter(id => th(id) && eligible(th(id))).length;
+    if (pending) parts.push(ui`${pending} suggestion${pending > 1 ? 's' : ''}`);
     const who = sn.who.join(ui(' and '));
     let line = ui`Since ${sn.since ? fmtShort(sn.since) : ui('your last visit')}: ${who} ${parts.length ? parts.join(ui(' and ')) : ''}`;
     const dn = sn.data ? ui`${sn.data} data question${sn.data > 1 ? 's' : ''} answered` : '';
@@ -809,8 +813,6 @@ function renderRevbar() {
     left.append(el('span', {}, line + (sn.reasons && sn.reasons.length ? ui('. Reason: ') + sn.reasons.join('; ') : '') + ' · '), el('button', { class: 'linkish', onclick: () => (sn.ids.length || (sn.mine_ids || []).length ? showSince() : $('#btn-ask').click()) }, S.highlight.length ? ui('Next') : ui('Show')), ' ', el('button', { class: 'linkish', title: ui('Hide this line'), onclick: () => { S.sinceDismissed = true; S.highlight = []; renderRevbar(); renderMargin(); } }, '×'));
   }
   bar.append(left, el('span', { class: 'grow' }));
-  const all = Object.values(S.threads);
-  const sugg = all.filter((t) => t.kind === 'suggestion' && t.status === 'open' && !(t.change && t.solo)).length;   // the ones that need their own decision are not part of "all"
   if (!S.reviewer && S.me.features?.review_session && new Set(all.filter(t => t.change && t.status === 'open').map(t => t.change)).size > 1)
     bar.append(el('button', { class: 'btn small', onclick: openChanges }, ui('Proposed changes')));
   else if (!S.reviewer && sugg > 0) bar.append(el('button', { class: 'btn small primary', onclick: () => decideAll('accepted') }, ui`Accept all (${sugg})`), el('button', { class: 'btn small', onclick: () => decideAll('rejected') }, ui('Reject all')));
@@ -922,11 +924,12 @@ async function refreshCopyState() {
       return;
     }
     const rows = c.changes.filter(x => x.state !== 'new').map(x => ({
-      ...x, label: ({ partial: ui('Accepted in part'), accepted: ui('Accepted'), waiting: ui('Waiting'), declined: ui('Declined') })[x.state] + (x.reason ? ' · ' + x.reason : ''),
+      ...x, label: ({ returned: ui('Changes requested'), partial: ui('Accepted in part'), accepted: ui('Accepted'), waiting: ui('Waiting'), declined: ui('Declined') })[x.state] + (x.reason ? ' · ' + x.reason : ''),
     }));
     const outcomes = rows.flatMap(x => c.request.paragraphs.find(p => p.key === x.key)?.sentences || [x]);
     const n = state => outcomes.filter(x => x.state === state).length;
-    const counts = c.request.held ? ui('Held for a first look') : ui`${n('accepted')} accepted, ${n('declined')} declined, ${n('waiting')} waiting`;
+    const counts = c.request.status === 'returned' ? ui('Changes requested') + ' · ' + c.request.reason :
+      c.request.held ? ui('Held for a first look') : ui`${n('accepted')} accepted, ${n('declined')} declined, ${n('waiting')} waiting`;
     const details = el('details', { class: 'outcomes' }, el('summary', {}, counts),
       ...rows.map(x => el('p', { dir: 'auto' }, el('b', {}, x.label), ' · ', x.after || ui('Removed: ') + x.before)));
     const previous = box.querySelector('details');
@@ -986,7 +989,7 @@ async function throwCopy() {
   catch (e) { toast(e.message, 'err'); }
 }
 $('#btn-propose').addEventListener('click', () => { if (isCopy()) openSendForm(); else if (S.me.proposals.copy) openFile(`${S.me.proposals.copy}/${S.id.split('/').slice(1).join('/')}`); else startCopy(); });
-const WAITING = { partial: ui('Accepted in part'), new: '', waiting: ui('Waiting for review'), accepted: ui('Already accepted'), declined: ui('Declined earlier') };
+const WAITING = { returned: ui('Changes requested'), partial: ui('Accepted in part'), new: '', waiting: ui('Waiting for review'), accepted: ui('Already accepted'), declined: ui('Declined earlier') };
 async function openSendForm() {
   if (!(await flushSave())) return toast(ui('Your last changes are not saved yet. Try again in a moment.'), 'warn');
   let c; try { c = await api('api/copy?label=' + encodeURIComponent(S.copy.label)); } catch (e) { return toast(e.message, 'err'); }
@@ -1036,7 +1039,7 @@ async function openSendForm() {
   const checked = isPlain() ? el('input', { type: 'checkbox', required: true }) : null;
   const form = el('form', { class: 'modal send', role: 'dialog', 'aria-label': heading, novalidate: true },
     el('h3', {}, heading), el('p', {}, isPlain() ? ui('Invited readers can see your proposal. The maintainer decides paragraph by paragraph.') : memberProposal
-      ? ui('The author sees this proposal first. If admitted, invited reviewers can see it. Only a separate decision changes the paper.')
+      ? ui('The author checks your first contribution. After admission, invited reviewers can see your proposals. Only a separate decision changes the paper.')
       : isPaper() ? ui('The author reads what you send and decides paragraph by paragraph. Everyone invited to this paper can see it. You can keep working and send again.') : ui('Other guests can read and decide on what you send under your made-up name. They decide paragraph by paragraph. You can keep working and send again.')),
     title ? el('label', { for: 'fr-title' }, lang === 'fa' ? 'عنوان' : 'Title') : null, title,
     el('h4', {}, ui('What did you change?')), list, done || '', el('label', { for: 'fr-summary' }, ui('In one line')), summary,
@@ -2083,7 +2086,7 @@ async function proposalPage(id) {
     comparison.innerHTML = renderProseDiff(row.before, row.after, ui, lang);
     const version = (label, text) => el('div', {}, el('strong', {}, label), el('p', { dir: 'auto' }, text || words.empty));
     page.append(el('section', { 'data-state': row.state },
-      el('h3', {}, words.paragraph + ' ' + row.n + ' · ' + (row.state === 'partial' ? ui('Accepted in part') : words[row.state])),
+      el('h3', {}, words.paragraph + ' ' + row.n + ' · ' + (row.state === 'returned' ? ui('Changes requested') : row.state === 'partial' ? ui('Accepted in part') : words[row.state])),
       sentenceResults(el, ui, row.sentences),
       row.reason ? el('p', { dir: 'auto' }, row.reason) : null,
       comparison, el('div', { class: 'versions' }, version(words.original, row.before), version(words.suggested, row.after))));
@@ -2310,7 +2313,7 @@ async function start() {
   }
   if (S.me.inbox_available) {
     const params = new URLSearchParams(location.search);
-    const inbox = forYou({ api, el, navigate: fromInbox, name: myByline(),
+    const inbox = forYou({ api, el, wordParts, navigate: fromInbox, name: myByline(),
       review: (order, host, back) => reviewSession({ order, host, back, api, el, wordMarks, ui }),
       fa: lang === 'fa',
       count: n => {

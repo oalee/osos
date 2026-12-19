@@ -315,9 +315,17 @@ def claim_page(db, uid, handle):
     return page
 
 
+class NameTaken(Refused):
+    pass
+
+
 def provision(db, uid, handle, display_name, password, test=False):
     name = public(display_name, 40)
-    if not name or not account_names.reserve(db, uid, name):
+    if not name:
+        raise Refused("name")
+    if not account_names.reserve(db, uid, name):
+        if db.execute("SELECT 1 FROM reservations WHERE skeleton=?", (account_names.skeleton(name),)).fetchone():
+            raise NameTaken("name")
         raise Refused("name")
     if not valid_handle(handle) or not account_names.reserve(db, uid, handle, handle=True):
         raise Refused("handle")
@@ -393,6 +401,9 @@ def submit(db, action, form, cookie, ip, *, mode=None, nonce="", errors=None):
             db.execute("DELETE FROM attempts WHERE key=?", (subject,))
     except Refused as exc:
         db.execute("ROLLBACK TO change")
+        if isinstance(exc, NameTaken) and action == "signup" and mode == "open":
+            db.execute("RELEASE change")
+            raise
         if errors is not None and action in ("profile", "signup"):
             errors.append(str(exc))
         result = None

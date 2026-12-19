@@ -159,8 +159,9 @@
       if (Number.isSafeInteger(data.waiting) && data.waiting >= 0)
         waiting.textContent = ' · ' + w.waiting + ' ' + data.waiting.toLocaleString(lang);
     }).catch(() => {}); // Never show zero for an unavailable count.
-    const work = me?.features?.issue_lists === true
-      ? await get('/edit/api/paper-work' + query, true).catch(() => null) : null;
+    const work = (me?.features?.issue_lists === true
+      ? await get('/edit/api/paper-work' + query, true).catch(() => null) : null)
+      || (me?.paper_owner ? {mode:'shared'} : null);
     const invited = work?.mode === 'shared' || work?.mode === 'copy';
     if (feed) reporting(a, feed.errors, true, !invited, me?.test_account);
     if (invited) {
@@ -229,7 +230,7 @@
       const account = !me ? await get('/api/me' + query, true).catch(() => null) : null;
       const switches = me?.features || account?.features;
       const copies = '/edit/' + (fa ? 'fa' : 'en') + '/papers/' + slug + '/copies/';
-      if (switches?.public_copies && (!me || me.proposals?.slug === slug)) {
+      if (switches?.public_copies && (!me || me.paper_owner || me.proposals?.slug === slug)) {
         const tab = document.createElement('a');
         tab.className = 'pb-btn';
         tab.href = copies;
@@ -243,9 +244,23 @@
         own.textContent = fa ? 'مقالهٔ خودتان را از این آغاز کنید' : 'Start your own paper from this';
         bar.append(own);
       }
-      const entry = bar.querySelector('[data-copy]');
+      let entry = bar.querySelector('[data-copy]');
+      if (me?.paper_owner || (me?.account && me.proposals?.slug === slug))
+        bar.dataset.memberAccess = 'yes';
+      if (me?.paper_owner) {
+        document.querySelectorAll('a[data-copy]').forEach(link => link.remove());
+        return paperWork(a, me, feed, box);
+      }
+      // A static build can predate the runtime switch. Only the server grants a copy.
+      if (!entry && me?.account && me.features?.open_copies && me.proposals?.slug === slug) {
+        entry = document.createElement('a');
+        entry.dataset.copy = '';
+        entry.textContent = W.propose;
+        bar.prepend(entry);
+      }
       if (entry && (!me || (me.account && me.features?.open_copies))) {
         if (me?.proposals?.slug === slug) {
+          entry.className = 'pb-btn pb-propose';
           if (me.proposals.copy) entry.textContent = fa ? 'رفتن به نسخهٔ من' : 'Go to my copy';
           for (const link of document.querySelectorAll('a[data-copy]')) {
             link.href = '/edit/#' + new URLSearchParams({

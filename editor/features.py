@@ -8,7 +8,7 @@ NAMES = ("part_maintainers", "assistant_drafts", "owner_invites", "paper_reports
          "public_waiting_count", "review_requests", "reader_reports", "public_discussion",
          "review_session", "release_status", "follow_inbox", "following",
          "rich_carets", "sentence_review",
-         "proposal_checks", "proposal_pages", "proposal_rounds", "proposal_inbox", "public_copies",
+         "proposal_checks", "proposal_pages", "proposal_rounds", "proposal_comments", "proposal_inbox", "public_copies",
          "public_live", "copy_updates", "open_copies", "own_paper_from_this", "platform_proposals",
          "forge_push", "outside_delivery")
 

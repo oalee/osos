@@ -8,6 +8,8 @@ import sqlite3
 
 import advice
 import auth
+import contributions
+import copy_publication
 import features
 import following
 import identity
@@ -398,6 +400,9 @@ def project(store, user, opening=None, *, count_only=False, sources=None):
             if (row["fid"], row.get("change")) in progress:
                 row["partial"] = progress[row["fid"], row["change"]]
     extra = {}
+    if features.enabled(store.cfg, "public_copies") and (scopes := contributions.moderators(store, user)):
+        extra["first_looks"] = [dict(slug=sp["slug"], count=n) for sp, n in
+                                copy_publication.first_looks(store, user, scopes)]
     if following.enabled(store, user):
         try:
             extra["following"] = following.events(store, user)

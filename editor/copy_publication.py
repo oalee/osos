@@ -140,6 +140,16 @@ def visible(store, sp, own, state="public"):
                 yield key, dict(c, edition=dict(e, test_account=person.get("test", False)))
 
 
+def first_looks(store, user, scopes):
+    if features.enabled(store.cfg, "public_copies"):
+        for label, sp in contributions.spaces(store):
+            if label in scopes:
+                count = sum(c["uid"] != user["id"] for own in (False, True)
+                            for _, c in visible(store, sp, own, "held"))
+                if count:
+                    yield sp, count
+
+
 def proposal(store, sp, c, head):
     # A member's submission only enters the paper's threads after admission.
     if c["kind"] != "paper":

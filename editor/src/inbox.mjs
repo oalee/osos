@@ -1,6 +1,10 @@
 // Only the inbox is bilingual. Submitted text keeps its original language.
 const words = {
-  testAccount: ['Test account'], aiOnly: ['AI-assisted only'], allGroups: ['All groups'],
+  testAccount: ['Test account'],
+  copyLooks: ['Public copies awaiting a first look'],
+  askChanges: ['Ask for changes'], shortcut: ['R opens Ask for changes'],
+  delivery: ['Scheduled decisions appear on site on'],
+  aiOnly: ['AI-assisted only'], allGroups: ['All groups'],
   title: ['For you', 'برای شما'], waiting: ['Waiting for you', 'منتظر شما'], yours: ['Yours', 'کارهای شما'],
   sequential: ['Read proposals one at a time'], following: ['Following'], item: ['Item updated'],
   paper: ['Paper updated'],
@@ -32,7 +36,7 @@ const words = {
   before: ['Before', 'پیش از تغییر'], after: ['After', 'پس از تغییر'],
 };
 
-export function forYou({ api, el, navigate, name, fa, count, review }) {
+export function forYou({ api, el, wordParts, navigate, name, fa, count, review }) {
   const w = key => words[key][fa ? 1 : 0] ?? words[key][0];
   const button = (text, onclick) => el('button', { type: 'button', class: 'btn', onclick }, text);
   const line = text => el('p', { dir: 'auto' }, text);
@@ -45,8 +49,9 @@ export function forYou({ api, el, navigate, name, fa, count, review }) {
   panel.append(el('header', {}, el('h2', {}, w('title')), el('bdi', {}, name),
     button(w('refresh'), () => load(true)), button(w('close'), () => panel.close())), tabs, body);
   const waitingCount = () => (data.total ?? data.waiting.length) +
-    Object.values(data.paper_reports || {}).reduce((a, b) => a + b, 0);
+    Object.values(data.paper_reports || {}).reduce((a, b) => a + b, 0) + firstLooks();
   let page = 'waiting', sentOnly = false, data;
+  const firstLooks = () => (data.first_looks || []).reduce((n, item) => n + item.count, 0);
   function failed(key, retry) {
     return el('p', { role: 'alert' }, w(key) + ' ' + w('failed') + ' ', button(w('retry'), retry));
   }
@@ -78,7 +83,7 @@ export function forYou({ api, el, navigate, name, fa, count, review }) {
     const lanes = el('div', { class: 'fy-lanes', role: 'group', 'aria-label': 'Lanes' });
     const list = el('div', { class: 'fy-list' });
     const pane = el('section', { class: 'fy-detail', tabindex: '-1', 'aria-label': 'Review' });
-    const footer = el('footer', {}, 'Outcomes go out with the next batch at ' + data.next + ' UTC.');
+    const footer = el('footer', {}, w('delivery') + ' ' + data.next_day + ' ' + data.next + ' UTC.');
     const area = el('div', { class: 'fy-work', lang: 'en', dir: 'ltr' },
       line((data.errors.length ? 'Count unavailable' : waitingCount() + ' waiting') + ' · ' + data.late + ' past the ' + data.days + '-day promise' +
         (rows.length ? ' · oldest ' + rows[0].day : '')),
@@ -149,19 +154,21 @@ export function forYou({ api, el, navigate, name, fa, count, review }) {
         }
         area.append(digest);
       }
-      area.onkeydown = event => {
-        if (event.ctrlKey || event.altKey || event.metaKey || event.target.matches('input, textarea, select')) return;
-        const buttons = Array.from(list.querySelectorAll('.for-you-row'));
-        const key = event.key;
-        if (['j','k'].includes(key) && buttons.length) {
-          const i = buttons.indexOf(selection);
-          buttons[Math.max(0, Math.min(buttons.length - 1, i + (key === 'j' ? 1 : -1)))].click();
-          selection.scrollIntoView({block:'nearest'});
-        } else if (key === 'x' && current?.batch.length) toggle(current);
-        else if (key === 'u' && data.undo.length) send(footer, {undo:data.undo[0].operation});
-        else actionButtons[({a:'accept', r:'return', d:'decline', m:'assign'})[key]]?.click();
-      };
+    } else {
+      footer.append(line(w('shortcut')));
     }
+    area.onkeydown = event => {
+      if (event.ctrlKey || event.altKey || event.metaKey || event.target.matches('input, textarea, select')) return;
+      const buttons = Array.from(list.querySelectorAll('.for-you-row'));
+      const key = event.key;
+      if (['j','k'].includes(key) && buttons.length) {
+        const i = buttons.indexOf(selection);
+        buttons[Math.max(0, Math.min(buttons.length - 1, i + (key === 'j' ? 1 : -1)))].click();
+        selection.scrollIntoView({block:'nearest'});
+      } else if (key === 'x' && current?.batch?.length) toggle(current);
+      else if (key === 'u' && data.undo.length) send(footer, {undo:data.undo[0].operation});
+      else actionButtons[({a:'accept', r:'return', d:'decline', m:'assign'})[key]]?.click();
+    };
     function toggle(row) {
       if (chosen.has(row.group)) chosen.delete(row.group);
       else chosen.set(row.group, row);
@@ -226,12 +233,26 @@ export function forYou({ api, el, navigate, name, fa, count, review }) {
       }
       list.scrollTop = 0;
     }
+    function fields(block, item) {
+      const pair = wordParts && [['before','after'], ['old_plain','new_plain'], ['old','new']]
+        .find(keys => keys.every(k => typeof item[k] === 'string'));
+      if (pair) {
+        const parts = wordParts(item[pair[0]], item[pair[1]]);
+        block.append(el('p', {dir:'auto'}, ...parts.map(p =>
+          p.removed || p.added ? el(p.removed ? 'del' : 'ins', {}, p.value) : p.value)));
+      }
+      for (const [k,v] of Object.entries(item)) {
+        if (k === 'key' || v == null || v === '' || pair?.includes(k)) continue;
+        if (pair?.[0] === 'old_plain' && ['old','new'].includes(k)) continue;
+        block.append(field(k, v));
+      }
+    }
     function field(key, value) {
       if (Array.isArray(value)) {
         const parts = document.createDocumentFragment();
         for (const part of value) {
           const block = el('div', { class: 'fy-part' });
-          for (const [k,v] of Object.entries(part)) if (k !== 'key' && v != null && v !== '') block.append(field(k, v));
+          fields(block, part);
           parts.append(block);
         }
         return parts;
@@ -266,7 +287,7 @@ export function forYou({ api, el, navigate, name, fa, count, review }) {
       pane.replaceChildren(el('h3', {}, row.kind + ' ×' + row.size));
       for (const [i, item] of detail.items.entries()) {
         if (row.size > 1) pane.append(el('h4', {}, (i + 1) + ' of ' + row.size));
-        for (const [key, value] of Object.entries(item)) pane.append(field(key, value));
+        fields(pane, item);
       }
       if (detail.link?.number) pane.append(button(w('proposal') + ' ' + detail.link.number, () => go(detail.link)));
       if (detail.link && detail.link.kind !== 'code') pane.append(button('Open in editor', () => go({ ...detail.link, number: null })));
@@ -277,7 +298,7 @@ export function forYou({ api, el, navigate, name, fa, count, review }) {
       const labels = { merge:'Merge', publish:'Publish', removed:'Removed', kept:'Kept', assign:'Assign',
         remove:'Confirm name removal', opinion:'Give second opinion', answer:'Answer', already:'Already answered',
         accept: detail.source === 'report' ? 'Accept, fix later' : 'Accept',
-        decline: 'Not accepted', return: 'Return', invite: 'Invite', resolve: 'Resolve' };
+        decline: 'Not accepted', return: detail.source === 'editor' ? w('askChanges') : 'Return', invite: 'Invite', resolve: 'Resolve' };
       for (const action of detail.actions) {
         actionButtons[action] = button(labels[action] + '…', () => {
           form.replaceChildren();
@@ -316,6 +337,7 @@ export function forYou({ api, el, navigate, name, fa, count, review }) {
           form.append(confirm, button('Cancel', () => form.replaceChildren()));
           (coded ? reason : action === 'resolve' ? confirm : note).focus();
         });
+        if (action === 'return') actionButtons[action].setAttribute('aria-keyshortcuts', 'R');
         controls.append(actionButtons[action]);
       }
       pane.scrollTop = 0;
@@ -335,6 +357,12 @@ export function forYou({ api, el, navigate, name, fa, count, review }) {
       tabs.append(tab);
     }
     body.replaceChildren(...data.errors.map(k => failed(k, () => load(true))));
+    if (page === 'waiting') {
+      for (const item of data.first_looks || []) {
+        const path = '/edit/' + (fa ? 'fa' : 'en') + '/papers/' + item.slug + '/copies/look/';
+        body.append(el('p', {}, el('a', {href:path}, w('copyLooks') + ' (' + item.count + ')')));
+      }
+    }
     if (page === 'waiting' && data.review_order?.length && review) {
       const start = button(w('sequential'), () => {
         const host = el('section', {lang:'en', dir:'ltr', class:'fy-review'});
@@ -357,7 +385,7 @@ export function forYou({ api, el, navigate, name, fa, count, review }) {
       body.append(el('label', {}, check, ' ', w('sentOnly')));
       if (sentOnly) rows = rows.filter(r => r.state === 'sent');
     }
-    if (!rows.length && !data.errors.length) body.append(line(w(page === 'waiting' ? 'empty' : 'none')));
+    if (!rows.length && !data.errors.length && !(page === 'waiting' && firstLooks())) body.append(line(w(page === 'waiting' ? 'empty' : 'none')));
     for (const row of rows) {
       if (page === 'following') {
         const entry = button(w(row.kind) + ' · ' + (fa && row.title_fa || row.title), async () => {

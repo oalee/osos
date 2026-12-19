@@ -1,10 +1,11 @@
 /* The paper bar (builder A). Scoped to .pb-; the reading page's own styles are not touched. */
+body:has(#paper-bar[data-member-access]) .rp-invitation{display:none}
 .pb-actions{display:flex;flex-wrap:wrap;gap:.5rem .75rem;align-items:center;margin:.2rem 0 1rem;font:500 .95rem/1.5 system-ui,sans-serif}
 .pb-btn{display:inline-block;padding:.5rem 1rem;min-height:44px;box-sizing:border-box;border:1px solid currentColor;border-radius:999px;text-decoration:none;color:inherit;font-weight:650}
-.pb-btn.pb-edit{background:#00695e;border-color:#00695e;color:#fff}
+:is(.pb-btn.pb-edit,.pb-btn.pb-propose){background:#00695e;border-color:#00695e;color:#fff}
 .pb-btn:hover{box-shadow:inset 0 -3px currentColor}
 .pb-btn:focus-visible,.pb-report:focus-visible,.pb-note a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-[data-theme=dark] .pb-btn.pb-edit{background:#94dfca;border-color:#94dfca;color:#122326}
+[data-theme=dark] :is(.pb-btn.pb-edit,.pb-btn.pb-propose){background:#94dfca;border-color:#94dfca;color:#122326}
 .pb-note{margin:0;color:#5d6f72}
 [data-theme=dark] .pb-note{color:#a9bcbc}
 .pb-report{font:500 .78rem/1 system-ui,sans-serif;margin-inline-start:.4em;padding:.15em .55em;border:1px solid currentColor;border-radius:999px;text-decoration:none;color:#5d6f72;opacity:1;white-space:nowrap}

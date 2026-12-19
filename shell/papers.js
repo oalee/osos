@@ -63,13 +63,15 @@ function emptyButton(nav, tab, key, fa, invited) {
     new URLSearchParams({do: key, on: location.pathname})
   link.textContent = fa ? 'چگونه مشارکت کنیم' : 'How to take part'
   panel.append(emptyActivity[key][fa ? 1 : 0])
-  if (invited) panel.append(fa
+  const access = document.createElement('span')
+  access.className = 'rp-invitation'
+  if (invited) access.append(fa
     ? ' مشارکت در نوشتن فعلاً با دعوت است. از کسی که مقاله را به شما معرفی کرده دعوت‌نامه بخواهید. '
     : ' Anyone can sign up for free. Co-writing a paper or proposing changes from a private copy requires an invitation. ')
-  else panel.append(fa
+  else access.append(fa
     ? ' ویرایش گروهی این مقاله فعال نیست. برای مشارکت در دیگر کارهای اوسوس دعوت‌نامه لازم است. '
     : ' This paper is closed to collaborative editing. You can sign up for free to contribute elsewhere on OSOS. ')
-  panel.append(link)
+  panel.append(access, link)
   button.setAttribute('aria-controls', panel.id)
   button.setAttribute('aria-expanded', 'false')
   button.onclick = () => {
