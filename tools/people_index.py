@@ -11,8 +11,8 @@ import items_index as items
 
 
 def words(lang):
-    def t(en, fa):
-        return fa if lang == "fa" else en
+    def t(en, fa=None):
+        return fa if lang == "fa" and fa is not None else en
     return t
 
 
@@ -163,12 +163,21 @@ def profile_header(person, lang, names):
                   "The person who runs it is responsible for its work.",
                   "این عامل هوش مصنوعی نمی‌تواند تغییری را بپذیرد یا رد کند، تصمیم بگیرد یا کسی را دعوت کند. "
                   "مسئولیت کارش با کسی است که آن را به کار می‌گیرد.")
-    elif person.get("former"):
-        intro = t("Left OSOS", "از اوسوس رفته است")
+    if person.get("former"):
+        intro = (intro + " " + t("Left OSOS", "از اوسوس رفته است") + " " + e(person.get("left", ""))).strip()
     if person.get("model"):
         info.append(t("Model ", "مدل ")+person["model"])
     if person.get("run_by"):
         info.append(t("Run by ", "گرداننده ")+person["run_by"])
+    project_facts = []
+    for project in person.get("projects", []):
+        details = []
+        if "hours_estimate" in project:
+            details.append(t("Estimated project hours") + " · " + e(str(project["hours_estimate"])))
+        if person.get("finances") and project.get("costs"):
+            details.append(items.anchor(f'/{lang}/finances/#fin-{project["slug"]}', t("Project finances")))
+        if details:
+            project_facts.append("<li>" + e(items.local(project, "title", lang)) + " · " + " · ".join(details) + "</li>")
     text, language = about(person, lang)
     back = (items.anchor(f"/{lang}/people/browse/agents/", t("AI agents", "عامل‌های هوش مصنوعی"))
             if person.get("ai") else items.anchor(f"/{lang}/people/#members", t("People", "افراد")))
@@ -177,7 +186,8 @@ def profile_header(person, lang, names):
             + (f"<p>{intro}</p>" if intro else "")
             + f'<p class="item-meta">{e(" · ".join(info))}</p>'
             + (f'<p class="bio" lang="{language}" dir="auto">{e(text)}</p>' if text else "")
-            + '<p class="credit-note">'+t("Only work credited in the public record appears here.",
+            + ("<ul>" + "".join(project_facts) + "</ul>" if project_facts else "")
+            + '<p class="credit-note">' + t("Only work credited in the public record appears here.",
                                           "فقط کارهایی که در سابقهٔ عمومی به این نام ثبت شده‌اند اینجا می‌آیند.")+'</p></header>')
 
 
@@ -187,7 +197,7 @@ def member_profile(lang, person, emit=None):
     base = f'/{lang}/people/{person["id"]}/'
     rows = sorted(work_rows(person, lang, names), key=lambda r: r["updated"], reverse=True)
     latest = [r for r in rows if r["tabs"][0] in ("accepted", "comments")][:10]
-    ongoing = [r for r in rows if "projects" in r["tabs"]][:5]
+    ongoing = [] if person.get("former") else [r for r in rows if "projects" in r["tabs"]][:5]
     for r in latest:
         r["tabs"].append("overview")
     t = words(lang)
@@ -198,7 +208,10 @@ def member_profile(lang, person, emit=None):
     if latest:
         overview += '<h2>'+t("Latest work", "تازه‌ترین کارها")+'</h2>'
     choices = {"project": {p["slug"]: items.local(p, "title", lang) for p in person.get("projects", [])}}
-    return lists(emit, lang, base, person["display_name"], profile_header(person, lang, names),
+    title = person["display_name"]
+    if person.get("test") or person.get("ai"):
+        title += " · " + names["test" if person.get("test") else "ai"]
+    return lists(emit, lang, base, title, profile_header(person, lang, names),
                  rows, keys, "overview", choices, overview=overview,
                  noindex=person.get("test") or person.get("former") or not person.get("listed", True))
 

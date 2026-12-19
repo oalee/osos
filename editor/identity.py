@@ -22,6 +22,7 @@ TTL = int(os.getenv("OSOS_SESSION_HOURS", "168")) * 3600
 REMEMBER_TTL = int(os.getenv("OSOS_REMEMBER_DAYS", "30")) * 86400
 ATTEMPT_KEY = secrets.token_bytes(32)
 FORMER = "a former contributor"
+RENAME_INTERVAL = 90 * 86400
 PUBLIC_PROJECTS = json.loads(os.getenv("OSOS_PUBLIC_PROJECTS", '{"Open science paper":"open-science-civic-tech","Site":"osos"}'))
 SIGNUP = os.getenv("OSOS_SIGNUP", "invite")
 SIGNUP_CLIENT = 8
@@ -126,6 +127,9 @@ def matches(password, stored):
 def upgrade(db):
     import contributions
     contributions.upgrade(db)
+    db.execute("""CREATE TABLE IF NOT EXISTS account_settings(
+        uid TEXT PRIMARY KEY REFERENCES accounts, renamed REAL, left_month TEXT, cleanup_pending INTEGER DEFAULT 0,
+        preferences TEXT NOT NULL DEFAULT '{}')""")
     db.execute("""CREATE TABLE IF NOT EXISTS patch_codes(
         digest TEXT PRIMARY KEY, session TEXT UNIQUE REFERENCES sessions(digest) ON DELETE CASCADE,
         expires REAL NOT NULL)""")
@@ -204,6 +208,11 @@ def active(u):
     return not u["revoked"] and (not u.get("expires") or u["expires"] > time.time())
 
 
+def settings(db, uid):
+    row = db.execute("SELECT renamed,left_month,preferences FROM account_settings WHERE uid=?", (uid,)).fetchone()
+    return (row[0], row[1], json.loads(row[2])) if row else (None, None, {})
+
+
 def person(db, uid):
     row = db.execute("""SELECT profile,handle,display_name,test,ai FROM accounts JOIN grants ON uid=id
                         WHERE id=? AND NOT disabled AND handle IS NOT NULL""", (uid,)).fetchone()
@@ -222,6 +231,8 @@ def person(db, uid):
         "reviewer" if "reviewer" in roles.values() else "co_writer" if "co_writer" in roles.values() else "reader")
     u.update(account=handle, name=name, test=bool(test), blocked_papers=blocked,
              test_account=bool(test), role=role, roots=list(roles), roles=roles)
+    prefs = settings(db, uid)[2]
+    u["quiet"] = [k for k in ("mention", "reply") if prefs.get("quiet_" + k)]
     return u
 
 
@@ -303,10 +314,10 @@ def claim_page(db, uid, handle):
 
 def provision(db, uid, handle, display_name, password, test=False):
     name = public(display_name, 40)
-    if not name or not valid_handle(handle):
-        raise Refused
-    if not account_names.reserve(db, uid, name) or not account_names.reserve(db, uid, handle, handle=True):
-        raise Refused
+    if not name or not account_names.reserve(db, uid, name):
+        raise Refused("name")
+    if not valid_handle(handle) or not account_names.reserve(db, uid, handle, handle=True):
+        raise Refused("handle")
     if account_names.owns(db, uid, handle):
         claim_page(db, uid, handle)
     if not db.execute("""UPDATE accounts SET handle=?, display_name=?, login_name=?, test=max(test,?),dirty=1
@@ -339,7 +350,7 @@ def throttle(db, key, limit, backoff=False):
     return True
 
 
-def submit(db, action, form, cookie, ip, *, mode=None, nonce=""):
+def submit(db, action, form, cookie, ip, *, mode=None, nonce="", errors=None):
     """Commit counters even on failure. Roll back every other failed mutation."""
     handle = account_names.login_key(form.get("handle", ""))
     client = client_key(ip)
@@ -364,8 +375,10 @@ def submit(db, action, form, cookie, ip, *, mode=None, nonce=""):
         result = change(db, action, form, cookie, handle, mode)
         if key:
             db.execute("DELETE FROM attempts WHERE key=?", (key,))
-    except Refused:
+    except Refused as exc:
         db.execute("ROLLBACK TO change")
+        if errors is not None and action in ("profile", "signup"):
+            errors.append(str(exc))
         result = None
     db.execute("RELEASE change")
     return result
@@ -422,29 +435,45 @@ def change(db, action, f, cookie, handle, mode):
             db.execute("UPDATE accounts SET pending=0 WHERE id=?", (uid,))
         elif action == "profile":
             name = public(f.get("name", ""), 40)
-            if not account_names.reserve(db, uid, name):
-                raise Refused
+            renamed, _, prefs = settings(db, uid)
+            if name != u["name"]:
+                now = time.time()
+                if renamed is not None and now < renamed + RENAME_INTERVAL:
+                    raise Refused("cooldown")
+                if not account_names.reserve(db, uid, name):
+                    raise Refused("name")
+                renamed = now
+            if f.get("settings") == "yes":
+                prefs = {key: f.get(key) == "yes" for key in (
+                    "en", "fa", "hide_comments", "hide_active", "hours", "finances",
+                    "quiet_mention", "quiet_reply")}
+            db.execute("""INSERT INTO account_settings(uid,renamed,preferences) VALUES(?,?,?)
+                          ON CONFLICT(uid) DO UPDATE SET renamed=excluded.renamed,
+                          preferences=excluded.preferences""", (uid, renamed, json.dumps(prefs)))
             email = f.get("email") if EMAIL else None
             if email and (len(email) > 254 or not re.fullmatch(r"[^\s@]+@[^\s@]+", email)):
                 raise Refused
             db.execute("""UPDATE accounts SET display_name=?,login_name=?,about=?,about_fa=?,
-                       email=coalesce(?,email),listed=?,dirty=1 WHERE id=?""",
+                       email=CASE WHEN ? THEN nullif(?,'') ELSE email END,listed=?,dirty=1 WHERE id=?""",
                        (name, account_names.login_key(name), biography(f.get("about","")),
-                        biography(f.get("about_fa","")), email, int(f.get("unlisted") != "yes"), uid))
+                        biography(f.get("about_fa","")), EMAIL and "email" in f, email, int(f.get("unlisted") != "yes"), uid))
             profile = json.loads(db.execute("SELECT profile FROM grants WHERE uid=?", (uid,)).fetchone()[0])
             profile["name"] = name
             db.execute("UPDATE grants SET profile=? WHERE uid=?", (json.dumps(profile), uid))
         elif action in ("delete", "password") and matches(f.get("current", ""), stored):
             if action == "delete":
-                if f.get("credit") not in ("keep", "former"):
+                if f.get("credit") not in ("keep", "former") or f.get("name") != u["name"]:
                     raise Refused
                 name = u["name"] if f["credit"] == "keep" else FORMER
                 for table in ("credentials", "sessions", "roles", "recovery", "invites"):
                     db.execute(f"DELETE FROM {table} WHERE uid=?", (uid,))
                 db.execute("""UPDATE accounts SET disabled=1,deleted=1,dirty=1,email=NULL,
-                    display_name=?,login_name=NULL,about='',about_fa='' WHERE id=?""", (name, uid))
-                stub = dict(id=uid, name=name, revoked=True, role="reader", roots=[], token_hash=digest(secret()))
-                db.execute("UPDATE grants SET profile=? WHERE uid=?", (json.dumps(stub), uid))
+                    display_name=?,login_name=NULL,about='',about_fa='',listed=0 WHERE id=?""", (name, uid))
+                db.execute("INSERT OR REPLACE INTO account_settings(uid,left_month,cleanup_pending) VALUES(?,?,1)",
+                           (uid, time.strftime("%Y-%m", time.gmtime())))
+                stub = dict(id=uid, name=name, revoked=True, role="reader", roots=[], token_hash=digest(secret()),
+                            test=u["test"], test_account=u["test"])
+                db.execute("UPDATE grants SET invite=?,profile=? WHERE uid=?", (stub["token_hash"], json.dumps(stub), uid))
                 return "", []
             codes = reset(db, uid, password)
         else:

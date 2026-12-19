@@ -71,7 +71,7 @@
     "approx": "Approximate match",
     "type": "Comment type",
     "failed": "Could not load or send. Check your access and the saved paragraph.",
-    "test": "TEST",
+    "test": "Test account",
     "updateCopy": "Update my copy",
     "behind": "Paragraphs changed in the paper · {n}. Changed in both places · {b}.",
     "undoUpdate": "Undo the update",

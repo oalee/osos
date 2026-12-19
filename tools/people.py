@@ -207,6 +207,8 @@ def main(argv):
                    former=bool(y.get("former")), listed=bool(y.get("listed", True)),
                    contributions={k: counts[k] for k in ("accepted", "comments", "records")},
                    work=[w for w in work if w["kind"] != "records"])
+        if out["former"] and re.fullmatch(r"\d{4}-\d{2}", str(y.get("left", ""))):
+            out["left"] = y["left"]
         if out["ai"] or out["test"]:
             for key in ("model", "run_by"):
                 if y.get(key):

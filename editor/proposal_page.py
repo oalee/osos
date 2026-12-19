@@ -291,7 +291,7 @@ def heading(lang, slug, change, state, accepted, count, tabs, tab, *, code=False
     if tab not in tabs:
         tab = "changes"
     page += f"""<h1 dir="auto">{escape(change["title"])}</h1>
-<p><bdi>{escape(change["author"])}</bdi> · {unit} {num(count if paragraph_count is None else paragraph_count)}
+<p>{t("Test account") + " · " if change.get("test_account") else ""}<bdi>{escape(change["author"])}</bdi> · {unit} {num(count if paragraph_count is None else paragraph_count)}
  · <time>{num(change['sent_at'][:10])}</time></p>
 <small>{t("In software terms", "در زبان نرم‌افزار")} · <bdi dir="ltr">pull request #{number}</bdi></small>"""
     if change.get("ai"):

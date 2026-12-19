@@ -137,7 +137,7 @@ def visible(store, sp, own, state="public"):
             person = eligible(db, c["uid"], sp["label"])
             if (person and person["account"] == e["handle"] and identity.valid_handle(e["handle"])
                     and person["name"] == e["pen"] and e["version"] <= sp["released_version"]):
-                yield key, c
+                yield key, dict(c, edition=dict(e, test_account=person.get("test", False)))
 
 
 def proposal(store, sp, c, head):

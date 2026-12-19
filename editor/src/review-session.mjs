@@ -74,7 +74,7 @@ export function reviewSession({ order, host, api, el, wordMarks, back, ui }) {
     function show(i) {
       heading('Change ' + (index + 1) + ' of ' + rows.length + ' · ' + progress());
       navigation(row);
-      host.append(line(row.fid.split('/')[0] + ' · ' + item.author + ' · Round ' + item.sent +
+      host.append(line(row.fid.split('/')[0] + ' · ' + (item.test_account ? ui('Test account') + ' · ' : '') + item.author + ' · Round ' + item.sent +
         (item.ai ? ' · Written with AI' : '')), line(item.summary));
       if (item.number) host.append(el('a', {target:'_blank', rel:'noopener',
         href:'/edit/en/papers/' + item.slug + '/changes/' + item.number + '/'}, 'Read the proposal and advice'));

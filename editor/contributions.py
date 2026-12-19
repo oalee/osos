@@ -254,10 +254,14 @@ def comments(store, user, label, rows, data, write, error):
                               AND state=?""", (new, data.get("thread"), label, old)).rowcount:
                 raise error(409, "Refresh the discussion")
         threads = {}
-        for ticket, uid, state, payload, parent in db.execute("""SELECT ticket,uid,state,payload,parent
-                FROM intake WHERE project=? AND state IN ('accepted','resolved') AND kind IN ('comment','reply')
-                ORDER BY rowid""", (label,)):
+        for ticket, uid, state, payload, parent, name, test in db.execute("""
+                SELECT ticket,uid,state,payload,parent,display_name,test
+                FROM intake JOIN accounts ON uid=id
+                WHERE project=? AND state IN ('accepted','resolved') AND kind IN ('comment','reply')
+                ORDER BY intake.rowid""", (label,)):
             post = json.loads(payload)
+            # Moderation retains the submission. Readers see the current credit.
+            post.update(author=name, test_account=bool(test))
             if parent:
                 if parent in threads:
                     threads[parent]["replies"].append(post)

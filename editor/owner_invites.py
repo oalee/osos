@@ -103,8 +103,8 @@ def screen(store, user, t, form, link):
                 hint = t("Section for co-writers only. Use the same name to share a draft.")
                 fields += f'<label>{hint}<input name="section" dir="auto" maxlength="100"></label>'
             body += form("invitations", fields, t("Make invitation link", "ساختن پیوند دعوت"))
-            for key, role, name, expires, revoked, created, section in db.execute("""
-                    SELECT p.request,role,display_name,expires,revoked,p.created,r.title
+            for key, role, name, expires, revoked, created, section, test, ai in db.execute("""
+                    SELECT p.request,role,display_name,expires,revoked,p.created,r.title,a.test,a.ai
                     FROM paper_invitations p JOIN accounts a ON p.uid=a.id
                     LEFT JOIN writing_grants g ON g.request=p.request
                     LEFT JOIN writing_rooms r ON r.room=g.room
@@ -112,7 +112,7 @@ def screen(store, user, t, form, link):
                 if revoked:
                     state = t("Revoked", "لغو شده")
                 elif name:
-                    state = escape(name)
+                    state = escape(name) + (" · " + t("AI agent") if ai else " · " + t("Test account") if test else "")
                 elif expires and expires > time.time():
                     state = t("Waiting", "در انتظار")
                 else:

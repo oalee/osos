@@ -1,6 +1,6 @@
 // Only the inbox is bilingual. Submitted text keeps its original language.
 const words = {
-  aiOnly: ['AI-assisted only'], allGroups: ['All groups'],
+  testAccount: ['Test account'], aiOnly: ['AI-assisted only'], allGroups: ['All groups'],
   title: ['For you', 'برای شما'], waiting: ['Waiting for you', 'منتظر شما'], yours: ['Yours', 'کارهای شما'],
   sequential: ['Read proposals one at a time'], following: ['Following'], item: ['Item updated'],
   paper: ['Paper updated'],
@@ -44,6 +44,8 @@ export function forYou({ api, el, navigate, name, fa, count, review }) {
   const tabs = el('nav');
   panel.append(el('header', {}, el('h2', {}, w('title')), el('bdi', {}, name),
     button(w('refresh'), () => load(true)), button(w('close'), () => panel.close())), tabs, body);
+  const waitingCount = () => (data.total ?? data.waiting.length) +
+    Object.values(data.paper_reports || {}).reduce((a, b) => a + b, 0);
   let page = 'waiting', sentOnly = false, data;
   function failed(key, retry) {
     return el('p', { role: 'alert' }, w(key) + ' ' + w('failed') + ' ', button(w('retry'), retry));
@@ -54,8 +56,7 @@ export function forYou({ api, el, navigate, name, fa, count, review }) {
     } catch {
       data = { waiting: [], yours: [], errors: ['title'] };
     }
-    const reports = Object.values(data.paper_reports || {}).reduce((a, b) => a + b, 0);
-    const n = data.errors.length ? null : (data.total ?? data.waiting.length) + reports;
+    const n = data.errors.length ? null : waitingCount();
     count(n);
     trigger.textContent = w('title') + (n ? ' (' + n + ')' : '');
     if (show || (first && (n || data.undo?.length || data.errors.length || data.yours.some(x => x.read === false)))) {
@@ -79,7 +80,7 @@ export function forYou({ api, el, navigate, name, fa, count, review }) {
     const pane = el('section', { class: 'fy-detail', tabindex: '-1', 'aria-label': 'Review' });
     const footer = el('footer', {}, 'Outcomes go out with the next batch at ' + data.next + ' UTC.');
     const area = el('div', { class: 'fy-work', lang: 'en', dir: 'ltr' },
-      line(data.total + ' waiting · ' + data.late + ' past the ' + data.days + '-day promise' +
+      line((data.errors.length ? 'Count unavailable' : waitingCount() + ' waiting') + ' · ' + data.late + ' past the ' + data.days + '-day promise' +
         (rows.length ? ' · oldest ' + rows[0].day : '')),
       el('div', { class: 'fy-columns' }, lanes, list, pane), footer);
     for (const [key, title] of [['reviews', 'Reviews'], ['results', 'Results']]) {
@@ -209,10 +210,10 @@ export function forYou({ api, el, navigate, name, fa, count, review }) {
         list.children[0].append(filter);
       }
       pane.replaceChildren(line(shown.length ? 'Open a group to review it.' : 'Nothing waiting here.'));
-      if (!data.total && !data.errors.length) pane.replaceChildren(line('Nothing is waiting.' +
+      if (!waitingCount() && !data.errors.length) pane.replaceChildren(line('Nothing is waiting.' +
         (data.last ? ' Last answer ' + data.last + '.' : '')));
       for (const row of shown) {
-        const b = button([row.test && (fa ? 'آزمایشی' : 'TEST'), row.kind, '×' + row.size, row.ai && 'AI-assisted ' + row.ai]
+        const b = button([row.test && (fa ? 'آزمایشی' : w('testAccount')), row.kind, '×' + row.size, row.ai && 'AI-assisted ' + row.ai]
           .filter(Boolean).join(' · '), () => reviewGroup(row, b));
         b.className = 'for-you-row';
         b.append(el('span', { dir: 'auto' }, row.title),
@@ -328,7 +329,7 @@ export function forYou({ api, el, navigate, name, fa, count, review }) {
     if (data.following) keys.push('following');
     if (!keys.includes(page)) page = 'waiting';
     for (const key of keys) {
-      const tab = button(w(key) + (data.errors.length ? '' : ' (' + (key === 'waiting' ? (data.total ?? data[key].length) : data[key].length) + ')'),
+      const tab = button(w(key) + (data.errors.length ? '' : ' (' + (key === 'waiting' ? waitingCount() : data[key].length) + ')'),
         () => { page = key; render(); });
       tab.setAttribute('aria-pressed', page === key);
       tabs.append(tab);
@@ -372,7 +373,7 @@ export function forYou({ api, el, navigate, name, fa, count, review }) {
       }
       const age = Math.max(0, Math.floor((Date.now() / 1000 - row.at) / 86400));
       const when = age ? new Intl.RelativeTimeFormat(fa ? 'fa' : 'en').format(-age, 'day') : w('today');
-      const title = [row.test && (fa ? 'آزمایشی' : 'TEST'), row.read === false && w('unread'), row.number ? w('proposal') + ' ' + row.number.toLocaleString(fa ? 'fa' : 'en', { useGrouping: false }) : w(row.kind),
+      const title = [row.test && (fa ? 'آزمایشی' : w('testAccount')), row.read === false && w('unread'), row.number ? w('proposal') + ' ' + row.number.toLocaleString(fa ? 'fa' : 'en', { useGrouping: false }) : w(row.kind),
         row.number && row.state === 'sent' ? w('pending') : row.state && w(row.state), row.para && w('para') + ' ' + row.para].filter(Boolean).join(' · ');
       const entry = row.kind === 'note' ? el('article', {}, title) : button(title, () => open(row, entry));
       entry.className = 'for-you-row';
@@ -413,7 +414,7 @@ export function forYou({ api, el, navigate, name, fa, count, review }) {
       const back = button(w('back'), () => { render(); body.querySelector('button')?.focus(); });
       body.replaceChildren(back, el('h3', {}, w(row.kind)), line(row.paper));
       if (row.event) {
-        body.append(line([row.actor, w(row.state), row.para && w('para') + ' ' + row.para].filter(Boolean).join(' · ')));
+        body.append(line([row.test && w('testAccount'), row.actor, w(row.state), row.para && w('para') + ' ' + row.para].filter(Boolean).join(' · ')));
         if (detail.reason) body.append(line(detail.reason));
         if (detail.partial) body.append(line(w('partial') + ' · ' + detail.partial));
       } else {

@@ -319,6 +319,11 @@ class Store:
             return auth.pseudonym_of(user, label)
         return user.get("name") or "Author"
 
+    def byline(self, user, fid):
+        person = features.identity(user)
+        mark = "AI agent" if person.ai else "Test account" if person.test else ""
+        return (mark + " · " if mark else "") + self.nm(user, fid)
+
     def nm_any(self, user):
         """Name for places without a document (header): pseudonym if any root she can open is blind."""
         if user.get("id") != "local":
@@ -1473,11 +1478,11 @@ class Store:
             if t.get("status") == "withdrawn":   # J4: only the stub is shown to anyone; the words are gone
                 t["messages"] = []
             t["author"] = self.alias(label, t.get("author"))
-            t["test_account"] = auth.test_account(users.get(t.get("uid")))
+            t["test_account"] = bool(t.get("test_account") or features.identity(users.get(t.get("uid"))).test)
             t["author_role"] = "author" if t.get("uid") in authors else None
             if t.get("closed_by"):
                 t["closed_by"] = self.alias(label, t["closed_by"])
-            t["messages"] = [dict(m, test_account=auth.test_account(users.get(m.get("uid"))), who=self.alias(label, m.get("who")), role="author" if m.get("uid") in authors else None, uid=self.handle(m.get("uid"))) for m in t.get("messages") or []]
+            t["messages"] = [dict(m, test_account=bool(m.get("test_account") or features.identity(users.get(m.get("uid"))).test), who=self.alias(label, m.get("who")), role="author" if m.get("uid") in authors else None, uid=self.handle(m.get("uid"))) for m in t.get("messages") or []]
             for message in t["messages"]:
                 message.pop("delivery", None)
             t["uid"] = self.handle(t.get("uid"))
@@ -2325,6 +2330,8 @@ class Store:
                        "ai": bool((prev or {}).get("ai")) or form["ai"], "made_by": "person", "copy": label, "branch": c["branch"], "base": c["base"], "head": head, "docs": [rel],
                        "suggestions": keep_ids + [it["id"] for it in items], "submissions": list((prev or {}).get("submissions") or []) + [sub],
                        "sent": ((prev or {}).get("sent") or 0) + 1, "sent_at": now}
+            if features.identity(user).test:
+                th[cid]["test_account"] = True
             if features.enabled(self.cfg, "proposal_checks") and fid.partition("/")[0] in self.review_papers:
                 th[cid]["check_input"] = dict(head=head, text=head_clean, form=form, base_version=c.get("base_version"))
             if form.get("fixes"):
@@ -2546,7 +2553,7 @@ class Store:
             self.seen_t[k] = time.time()
             self.mark_seen(user, fid)   # while a document is open, what happens in it is seen (the "since" line starts from the last visit)
         with self.lock:
-            self.presence[user["id"]] = {"id": user["id"], "name": self.nm(user, fid), "color": user["color"], "file": fid, "para": para,
+            self.presence[user["id"]] = {"id": user["id"], "name": self.byline(user, fid), "color": user["color"], "file": fid, "para": para,
                                          "section": (section or "")[:120], "t": time.time()}
 
     def online(self, user):
@@ -3012,13 +3019,13 @@ def make_handler(store, port, public_host):
                         except LookupError:
                             raise Api(409, "Refresh and review the current group")
                         if "count" in q:
-                            view = {} if view["errors"] else {"waiting": view["total"]}
+                            view = {} if view["errors"] else {"waiting": inbox.waiting_count(view)}
                         return self.send(200, view)
                     if not q:
                         return self.send(200, inbox.project(store, usr))
                     if q == {"count": "1"}:
-                        view = inbox.project(store, usr, count_only=True)
-                        return self.send(200, {} if view["errors"] else {"waiting": len(view["waiting"])})
+                        view = inbox.project(store, usr)
+                        return self.send(200, {} if view["errors"] else {"waiting": inbox.waiting_count(view)})
                     if set(q) == {"id", "review"} and review_session.eligible(store, q["id"]):
                         fid = q["id"]
                         if dict(inbox.allowed(store, usr)).get(fid) != "author":
@@ -3064,13 +3071,13 @@ def make_handler(store, port, public_host):
                         room = next((r for r in writing.available(store, usr) if r["id"] == q["id"]), None)
                         if not room:
                             raise Api(403, "Unavailable draft")
-                        return self.send(200, dict(uid=usr["id"], name=store.nm(usr, q["id"]),
+                        return self.send(200, dict(uid=usr["id"], name=store.byline(usr, q["id"]),
                                                    role=room["role"], color=usr["color"], port=store.collab_port,
                                                    room=room["id"]))
                     label, root, p = store.resolve(q.get("id"), usr)
                     if usr["role"] != "author" or (store.isolated(usr) and proposals.forbidden(label, root, p, store.projects.get(label))):
                         raise Api(403, "Live typing is for authors")
-                    return self.send(200, {"uid": usr["id"], "name": store.nm(usr, q.get("id")), "color": usr["color"], "role": usr["role"], "port": store.collab_port})
+                    return self.send(200, {"uid": usr["id"], "name": store.byline(usr, q.get("id")), "color": usr["color"], "role": usr["role"], "port": store.collab_port})
                 if u.path == "/api/files":
                     return self.send(200, {"files": store.list(usr), "roots": [r for r in store.roots if store.can_open(usr, r)]})
                 if u.path == "/api/file":

@@ -179,6 +179,14 @@ class Mentions(Fixture):
         self.flags["mentions"] = False
         self.assertNotIn("mention", [e["state"] for e in self.view(self.target)])
 
+    def test_quiet_notifications(self):
+        self.reply("@[Blue Elm]")
+        self.reply("An answer", "c00001")
+        quiet = dict(self.target, quiet=["mention", "reply"])
+        self.assertEqual(json.loads(self.call(quiet, "/api/inbox?count=1"))["waiting"], 0)
+        self.assertCountEqual([row["state"] for row in self.view(quiet)], ["mention", "reply"])
+        self.assertEqual(json.loads(self.call(self.target, "/api/inbox?count=1"))["waiting"], 2)
+
     def test_waiting_until_answered(self):
         self.reply("@[Blue Elm]")
         view = json.loads(self.call(self.target, "/api/inbox"))

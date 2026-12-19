@@ -18,6 +18,10 @@ Everything is read from files; no record, kind, view or person is named here:
   site/map/contributions.yml  approved comments and ideas from readers (tools/open_queue.py)
 The file holds no e-mail, time of day or real name.
 """
+try:
+    import credit_labels
+except ImportError:
+    from tools import credit_labels
 import datetime, glob, json, os, re, sys
 import yaml
 
@@ -291,7 +295,7 @@ class Graph:
             self.alias["person/" + y["id"]] = pid
             if y.get("author"):
                 author_id = pid
-            self.add(pid, "person", name, (y.get("about") or "") if sh.get("about", True) else "", author=bool(y.get("author")), vision=y.get("vision"), role=y.get("role"), about_fa=(y.get("about_fa") or "") if sh.get("about", True) else "", file="site/people/%s.yml" % y["id"],
+            self.add(pid, "person", credit_labels.byline(y, name), (y.get("about") or "") if sh.get("about", True) else "", author=bool(y.get("author")), vision=y.get("vision"), role=y.get("role"), about_fa=(y.get("about_fa") or "") if sh.get("about", True) else "", file="site/people/%s.yml" % y["id"],
                      lead=[k for k in (y.get("lead") or []) if k in m.recs][:8], _projects=(y.get("projects") or []) if sh.get("projects", True) else [])
 
         # topics

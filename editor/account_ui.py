@@ -6,9 +6,10 @@ from html import escape as esc
 from http.cookies import SimpleCookie
 import os
 import sqlite3
+import time
 import secrets
 import re
-from urllib.parse import parse_qs, urlencode, urlparse
+from urllib.parse import parse_qs, quote, urlencode, urlparse
 
 import accounts
 import auth
@@ -24,7 +25,7 @@ import owner_invites
 SESSION = "__Host-osos_session"
 CSRF = "__Host-osos_form"
 SETUP = "__Host-osos_setup"
-ACTIONS = {"confirm", "login", "signup", "recover", "profile", "password", "delete", "logout", "everywhere",
+ACTIONS = {"for-you", "data", "confirm", "login", "signup", "recover", "profile", "password", "delete", "logout", "everywhere",
            "report", "inbox", "copy", "patch-code", "invitations", "contributions", "reports", "assistant", "following"}
 COPY = re.compile(r"/edit/\?do=copy&paper=([a-z0-9-]+)&lang=(en|fa)(?:#(p-[a-z0-9-]+-[1-9][0-9]*))?")
 
@@ -52,6 +53,33 @@ def csrf(key, session, action):
     return hmac.digest(key.encode(), (action + "|" + session).encode(), "sha256").hex()
 
 
+def inbox_summary(store, user):
+    """Match the writer's Waiting tab, including grouped decisions and reports."""
+    import decisions, inbox
+    if not inbox.available(store, user):
+        return {}
+    dashboard = decisions.author(store, user)
+    result = dict(dashboard=dashboard, waiting=None, groups={})
+    try:
+        view = decisions.present(store, user) if dashboard else inbox.project(store, user)
+        if not view["errors"]:
+            groups = result["groups"]
+            for row in view["waiting"]:
+                key = row["kind"]
+                groups[key] = groups.get(key, 0) + row.get("size", 1)
+            for key, n in view.get("paper_reports", {}).items():
+                groups[key] = groups.get(key, 0) + n
+            result["waiting"] = inbox.waiting_count(view)
+    except (OSError, ValueError, KeyError, TypeError, sqlite3.Error):
+        pass
+    return result
+
+
+def marked(name, test, ai, t):
+    kind = t("AI agent") if ai else t("Test account") if test else ""
+    return "<bdi>" + esc(name) + "</bdi>" + (" · " + kind if kind else "")
+
+
 def me(request, store):
     import features
     if "Authorization" in request.headers:
@@ -72,17 +100,8 @@ def me(request, store):
                     and any(paper == [sp["slug"]] for _, sp in contributions.spaces(store))):
                 info["may_copy"] = True
         return request.send(200, info)
-    waiting = None
-    if store.cfg.get("features", {}).get("inbox"):
-        try:
-            import decisions, inbox
-            if inbox.available(store, user):
-                result = (decisions.present(store, user) if decisions.author(store, user)
-                          else inbox.project(store, user, count_only=True))
-                if not result["errors"]:
-                    waiting = result.get("total", len(result["waiting"]))
-        except (ImportError, OSError, ValueError, sqlite3.Error):
-            pass
+    summary = inbox_summary(store, user)
+    waiting = summary.get("waiting")
     available = [label for label in store.roots if store.can_open(user, label)]
     can_decide = (os.environ.get("OSOS_MADE_BY") == "person" and any(
         store.scoped_user(user.copy(), label)["role"] == "author" for label in available))
@@ -96,6 +115,12 @@ def me(request, store):
         extra = {"moderation": contributions.waiting(db, scopes, count=True)} if scopes else {}
     if for_you.enabled(store, user):
         extra["following"] = True
+    if summary:
+        extra["for_you"] = True
+        if summary["dashboard"]:
+            extra["dashboard"] = True
+    if any(owner_invites.papers(store, user)):
+        extra["invitations"] = True
     if following.enabled(store, user):
         extra["follow_inbox"] = True
     return request.send(200, dict(signed_in=True, handle=user["account"], display_name=user["name"],
@@ -109,12 +134,22 @@ def invitation_info(setup, t):
     with accounts.connect() as db:
         rows = db.execute("""SELECT project,role FROM invites JOIN roles USING(uid)
                            WHERE digest=?""", (ids.digest(setup),)).fetchall()
+        invitation = db.execute("""SELECT issuer.display_name,issuer.test,issuer.ai,i.expires
+                      FROM invites i LEFT JOIN paper_invitations p ON p.uid=i.uid
+                      LEFT JOIN accounts issuer ON issuer.id=p.issuer WHERE i.digest=?""",
+                      (ids.digest(setup),)).fetchone()
     roles = {"author": t("Owner", "مسئول متن"), "maintainer": t("Maintainer", "نگه‌دارنده"),
              "co_writer": t("Co-writer", "هم‌نویس"), "reviewer": t("Reviewer", "بازبین"), "reader": t("Reader", "خواننده")}
     titles = {"open-science-civic-tech": t("Open science and civic technology", "علم باز و فناوری مدنی"),
               "osos": "OSOS"}
     lines = [roles[role] + " · " + titles.get(ids.PUBLIC_PROJECTS.get(label), "OSOS") for label, role in rows]
-    return "<p>" + t("Single-use invitation", "دعوت یک‌بارمصرف") + "</p>" + "".join(
+    detail = ""
+    if invitation:
+        if invitation[0]:
+            detail += '<p>' + t("Invited by") + " · " + marked(*invitation[:3], t) + '</p>'
+        if invitation[3]:
+            detail += '<p>' + t("Expires") + " · " + time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(invitation[3])) + '</p>'
+    return detail + "<p>" + t("Single-use invitation", "دعوت یک‌بارمصرف") + "</p>" + "".join(
         "<p>" + esc(line) + "</p>" for line in lines)
 
 
@@ -151,12 +186,14 @@ def copy_reader(shell, rows, fa):
 
 
 def page(request, route, store, api_error):
-    import assistant_drafts, journey_account, report_panel
+    import account_data, assistant_drafts, journey_account, report_panel
     if not accounts.enabled() or "Authorization" in request.headers:
         return request.send(404, {})
     action = route.path.removeprefix("/account/").rstrip("/")
     if action == "following" and not features.enabled(store.cfg, "following"):
         return request.send(404, {})
+    if action in ("data", "for-you") and request.command != "GET":
+        return request.send(405, {})
     if action == "invitations" and not features.enabled(store.cfg, "owner_invites"):
         return request.send(404, {})
     mode = ids.signup_mode(store.cfg)
@@ -226,7 +263,7 @@ def page(request, route, store, api_error):
             return request.send(403, {})
         try:
             values = parse_qs(request.rfile.read(int(size)).decode(), keep_blank_values=True,
-                              strict_parsing=True, errors="strict", max_num_fields=60 if action == "reports" else 12)
+                              strict_parsing=True, errors="strict", max_num_fields=60 if action == "reports" else 24 if action == "profile" else 12)
         except ValueError:
             return request.send(400, {})
         form = {k: v[0] for k, v in values.items() if len(v) == 1}
@@ -312,8 +349,10 @@ def page(request, route, store, api_error):
     elif request.command == "POST" and not suggested_handle:
         if action == "signup" and setup and not form.get("invite"):
             form["invite"] = setup
+        errors = []
+        leaving = auth.user_for_cookie(session) if action == "delete" else None
         with accounts.connect(write=True) as db:
-            result = ids.submit(db, action, form, session, request.client(), mode=mode, nonce=nonce)
+            result = ids.submit(db, action, form, session, request.client(), mode=mode, nonce=nonce, errors=errors)
             if result and result[0]:
                 persistent = db.execute("SELECT persistent FROM sessions WHERE digest=?",
                                         (ids.digest(result[0]),)).fetchone()[0]
@@ -322,6 +361,8 @@ def page(request, route, store, api_error):
                 return request.send(400, {})
             error = t("That didn’t work. Check your details. After repeated attempts, wait and try again.",
                       "انجام نشد. اطلاعات را بررسی کنید. پس از چند تلاش کمی صبر کنید و دوباره امتحان کنید.")
+            if action == "delete":
+                error = t("Check your pen name, current password and credit choice.")
             if action in ("signup", "profile"):
                 error = t("Check the invitation and field rules. Try a different pen name or profile address.",
                           "دعوت و ضوابط را بررسی کنید. نام قلمی یا نشانی نمایهٔ دیگری را امتحان کنید.")
@@ -333,6 +374,12 @@ def page(request, route, store, api_error):
                               "نام قلمی را بررسی و پیوندها، نشانی‌ها و اطلاعات خصوصی را حذف کنید.")
                 if not 2 <= len(form.get("name", "").strip()) <= 40:
                     error = t("Use 2–40 characters for your pen name.", "نام قلمی باید ۲ تا ۴۰ نویسه باشد.")
+                elif errors == ["cooldown"]:
+                    error = t("You can change your pen name once every 90 days. Keep your current name to save other changes.")
+                elif errors == ["name"]:
+                    error = t("Choose a different pen name. That spelling or a similar one is unavailable.")
+                elif errors == ["handle"]:
+                    error = t("Choose another profile address. That address is unavailable or invalid.")
                 elif action == "signup":
                     if not ids.valid_handle(ids.account_names.login_key(form.get("handle", ""))):
                         error = t("Check the profile address. Start with a letter and end with a letter or number.",
@@ -341,6 +388,12 @@ def page(request, route, store, api_error):
                         error = t("The password is too short.", "رمز کوتاه است.")
         else:
             session, codes = result
+            if leaving:
+                try:
+                    account_data.cleanup(store, leaving["id"])
+                except (OSError, ValueError, sqlite3.Error, api_error):
+                    return request.send(503, {"error": t("Sign-in was deleted. Private data cleanup needs attention.")},
+                                        headers=[set_cookie(SESSION, "", 0)])
             ttl = (ids.REMEMBER_TTL if persistent else None) if session else 0
             headers += [set_cookie(SESSION, session, ttl), set_cookie(SETUP, "", 0)]
             if not codes:
@@ -395,7 +448,32 @@ def page(request, route, store, api_error):
     current = field("current", t("Current password", "رمز کنونی"), "password", attrs='autocomplete="current-password"')
     new = field("password", t("New password", "رمز تازه") + t(" (minimum %d characters)", " (حداقل %d نویسه)") % ids.MIN_PASSWORD,
                 "password", attrs=f'autocomplete="new-password" minlength="{ids.MIN_PASSWORD}" maxlength="256"')
-    if action == "copy":
+    download = link("data", t("Download my data"))
+    if action in ("data", "for-you") and not user.get("account"):
+        return request.send(403, {})
+    if action == "data":
+        return request.send(200, account_data.download(store, user, lang),
+                            "application/json; charset=utf-8",
+                            headers + [("Content-Disposition", 'attachment; filename="account.json"')])
+    if action == "for-you":
+        summary = inbox_summary(store, user)
+        if not summary:
+            return request.send(404, {})
+        title = t("For you")
+        total = summary["waiting"]
+        caption = t("Waiting for your decision") if summary["dashboard"] else t("Waiting for you")
+        body = '<p>' + t("Only you can see this page.") + '</p>'
+        if total is None:
+            body += '<p role="alert">' + t("Waiting count unavailable. Open the inbox to retry.") + '</p>'
+        else:
+            body += f'<h2>{caption} · {total}</h2><ul>'
+            for kind, count in sorted(summary["groups"].items()):
+                if count:
+                    body += f'<li>{esc(t(kind.replace("_", " ").capitalize()))} · {count}</li>'
+            body += '</ul>'
+        label = t("Open the dashboard") if summary["dashboard"] else t("Open my inbox")
+        body += f'<a href="/edit/inbox/{suffix}">{label}</a> · ' + link("", settings)
+    elif action == "copy":
         title = t("Your private copy", "نسخهٔ خصوصی شما")
         body = form_html("copy", "", t("Continue to your copy", "رفتن به نسخهٔ شما"))
     elif action == "following":
@@ -416,6 +494,8 @@ def page(request, route, store, api_error):
         if action == "signup":
             body += '<p>' + label + ' <bdi>' + esc(form["handle"]) + '</bdi></p>'
         body += '<pre dir="ltr">' + "\n".join(codes) + '</pre>'
+        body += ('<a download="codes.txt" href="data:text/plain;charset=utf-8,' +
+                 quote("\n".join(codes) + "\n") + '">' + t("Download codes") + '</a>')
         if action == "signup" and not target:
             with accounts.connect() as db:
                 if db.execute("""SELECT 1 FROM sessions JOIN roles USING(uid)
@@ -430,8 +510,9 @@ def page(request, route, store, api_error):
         body = form_html(action, handle + field("password", t("Password", "رمز"), "password",
                                                 attrs='autocomplete="current-password"') +
                          '<label><input type="checkbox" name="remember" value="yes">' +
-                         t("Keep me signed in. Leave unchecked on shared devices.",
+                         t("Keep me signed in for 30 days. Leave unchecked on shared devices.",
                            "مرا وارد نگه دار. در دستگاه مشترک این گزینه را انتخاب نکنید.") + '</label>', login)
+        body += '<p>' + t("Otherwise, sign-in lasts until you close the browser or seven days, whichever comes first.") + '</p>'
         body += link("recover", recover) + " · " + link("signup", signup)
     elif action == "signup":
         title = signup
@@ -483,6 +564,7 @@ def page(request, route, store, api_error):
         title = t("Reset password", "بازیابی رمز")
         body = '<p>' + t("Using one code signs you out everywhere and replaces all eight codes. Without a code, you can start a separate account.",
                          "با یک کد از همهٔ دستگاه‌ها خارج می‌شوید و هر هشت کد عوض می‌شوند. بدون کد می‌توانید حساب جداگانه‌ای بسازید.") + '</p>'
+        body += '<p>' + t("Nobody can reset your account without a code. Existing credit stays under the old pen name.") + '</p>'
         body += form_html(action, handle + field("code", t("Recovery code", "کد بازیابی"), attrs='autocomplete="off" dir="ltr"') + new, title)
         body += link("login", login)
     elif action == "report":
@@ -511,13 +593,23 @@ def page(request, route, store, api_error):
         title, body = change, form_html(action, current + new, change)
     elif action == "delete":
         title = delete
-        warning = t("This permanently deletes access, recovery codes, email and profile text. Contributions stay. Earlier Git history and copies can still show your name.",
-                    "دسترسی، کدها، ایمیل و متن نمایه برای همیشه حذف می‌شوند. مشارکت‌ها باقی می‌مانند. نامتان ممکن است در تاریخچهٔ گیت و نسخه‌های پیشین باقی بماند.")
-        body = form_html(action, f"<p>{warning}</p>" + current +
-                         '<label><input type="radio" name="credit" value="keep" required>' +
-                         t("Keep my pen name on contributions", "نام مستعارم روی مشارکت‌ها بماند") +
-                         '</label><label><input type="radio" name="credit" value="former" required>' +
-                         t("Use “a former contributor”", "با عنوان «مشارکت‌کنندهٔ پیشین»") + '</label>', delete)
+        body = ('<p class="final-warning">' + t("Deletion is immediate and cannot be undone.") + '</p>'
+                '<div class="consequences"><section><h2>' + t("Deleted") + '</h2><p>' +
+                t("Sign-in, recovery codes, email, settings, follows, unsent private paper copies and profile text.") +
+                '</p></section><section><h2>' + t("Stays") + '</h2><p>' +
+                t("Published work stays. Older copies may show your name and profile text.") +
+                '</p></section></div>' + download + " · " + link("", t("Cancel")))
+        if fa:
+            body += '<p>' + t("Older copies may still show your name.",
+                               "دسترسی، کدها، ایمیل و متن نمایه برای همیشه حذف می‌شوند. مشارکت‌ها باقی می‌مانند. نامتان ممکن است در تاریخچهٔ گیت و نسخه‌های پیشین باقی بماند.") + '</p>'
+        body += form_html(action, '<fieldset><legend>' + t("Credit for your work") + '</legend>' +
+                          '<label><input type="radio" name="credit" value="keep" checked required>' +
+                          t("Keep my pen name", "نام مستعارم روی مشارکت‌ها بماند") +
+                          '</label><label><input type="radio" name="credit" value="former" required>' +
+                          t("Remove my profile and credit “a former contributor”", "با عنوان «مشارکت‌کنندهٔ پیشین»") + '</label></fieldset>' +
+                          field("name", '<span>' + t("Type your pen name") + " · " +
+                                marked(user["name"], user["test"], False, t) + '</span>',
+                                attrs='dir="auto" autocomplete="off"') + current, delete)
     elif action in ("logout", "everywhere"):
         title = logout if action == "logout" else everywhere
         body = form_html(action, "", title)
@@ -526,10 +618,21 @@ def page(request, route, store, api_error):
         with accounts.connect() as db:
             name, about, about_fa, email, dirty, listed = db.execute(
                 "SELECT display_name,about,about_fa,email,dirty,listed FROM accounts WHERE id=?", (user["id"],)).fetchone()
+            renamed, _, prefs = ids.settings(db, user["id"])
+            invited = account_data.issuer(db, user["id"])
             sessions = db.execute("SELECT count(*) FROM sessions WHERE uid=? AND expires>unixepoch()", (user["id"],)).fetchone()[0]
         body = '<p><bdi>' + esc(user["account"]) + '</bdi></p>'
         if not fa:
             body += '<p><a href="/en/contribute/">' + t("Find ways to contribute") + '</a></p>'
+        body = '<p>' + t("Profile address") + ' · ' + marked(user["account"], user["test"], False, t) + '</p>'
+        body += ('<nav class="sections"><a href="#profile">' + t("Profile") +
+                 '</a><a href="#private">' + t("Private settings") +
+                 '</a><a href="#devices">' + t("Sign-in") +
+                 '</a><a href="#data">' + t("Your data") + '</a></nav>')
+        import inbox
+        has_inbox = inbox.available(store, user)
+        if has_inbox:
+            body += link("for-you", t("For you")) + " · "
         import platform_proposals as patches
         if patches.enabled(store.cfg) and patches.eligible(user):
             body += link("propose", t("Propose a platform change", "پیشنهاد تغییر در سکو"))
@@ -572,25 +675,55 @@ def page(request, route, store, api_error):
                               "تغییرات پس از انتقال نمایه و انتشار سایت دیده می‌شوند.") + '</p>'
         else:
             body += f'<a href="/{lang}/people/{user["account"]}/">' + t("Public profile", "نمایهٔ عمومی") + '</a>'
-        fields = '<fieldset><legend>' + t("Public", "عمومی") + '</legend><p>' + t(
+        fields = '<fieldset id="profile"><legend>' + t("Public", "عمومی") + '</legend><p>' + t(
             "Anyone can read these fields. Older versions stay in public Git history, even after deletion. Leave out identifying details.",
             "این بخش برای همه خواندنی است. نسخه‌های قبلی حتی پس از حذف در تاریخچهٔ عمومی گیت باقی می‌مانند. از نوشتن اطلاعات شناسایی خودداری کنید.") + '</p>'
-        fields += field("name", pen, value=name, attrs='dir="auto" minlength="2" maxlength="40"')
+        locked = renamed is not None and time.time() < renamed + ids.RENAME_INTERVAL
+        attrs = 'dir="auto" minlength="2" maxlength="40"' + (' readonly' if locked else '')
+        fields += field("name", pen + (" · " + t("Test account") if user["test"] else ""), value=name, attrs=attrs)
+        if locked:
+            until = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(renamed + ids.RENAME_INTERVAL + 60))
+            fields += '<small>' + t("You can rename again after") + f' <bdi>{until}</bdi></small>'
+        else:
+            fields += '<small>' + t("One change every 90 days. Your profile address stays the same.") + '</small>'
         for key, label, value, direction in (("about", t("About (English)", "درباره (انگلیسی)"), about, "ltr"),
                                              ("about_fa", t("About (Persian)", "درباره (فارسی)"), about_fa, "rtl")):
             fields += f'<label>{label}<textarea name="{key}" dir="{direction}" maxlength="600">{esc(value)}</textarea></label>'
+        def option(key, text):
+            check = ' checked' if prefs.get(key) else ''
+            return f'<label><input type="checkbox" name="{key}" value="yes"{check}>{text}</label>'
+
+        fields += '<input type="hidden" name="settings" value="yes"><h2>' + t("Languages you work in") + '</h2>'
+        fields += option("en", t("English")) + option("fa", t("Farsi"))
+        fields += '<h2>' + t("Profile visibility") + '</h2><p>' + t("Accepted changes, papers and projects always appear.") + '</p>'
+        fields += '<small>' + t("Saved changes appear after the next site release.") + '</small>'
+        fields += option("hide_comments", t("Hide my list of comments"))
+        fields += option("hide_active", t("Hide my monthly activity indicator"))
+        fields += option("hours", t("Show project hours")) + option("finances", t("Show project finances"))
         fields += '<label><input type="checkbox" name="unlisted" value="yes"' + ('' if listed else ' checked') + '>' + t(
             "Hide me from the people list. My profile and credits stay public.",
             "مرا در فهرست افراد نشان نده. نمایه و نامم در مشارکت‌ها عمومی می‌ماند.") + '</label></fieldset>'
-        private = '<fieldset class="private"><legend>' + t("Private", "خصوصی") + '</legend><p>' + t(
+        private = '<fieldset class="private" id="private"><legend>' + t("Private", "خصوصی") + '</legend><p>' + t(
             "Signed-in sessions (including this one)", "نشست‌های فعال (شامل این نشست)") + f' · {sessions}</p>'
+        if invited:
+            private += '<p>' + t("Invited by") + " · " + marked(*invited, t) + '</p>'
+        private += '<h2>' + t("Notifications") + '</h2>'
+        if has_inbox and "reviewer" in user.get("roles", {}).values():
+            private += '<p>' + t("For you keeps decisions in Waiting. You can move reviewer notifications to Yours.") + '</p>'
+            private += option("quiet_mention", t("Move mentions to Yours")) + option("quiet_reply", t("Move replies to Yours"))
+        elif has_inbox:
+            private += '<p>' + t("For you lists work that needs you without email.") + '</p>'
+        if not ids.EMAIL:
+            private += '<p>' + t("Email notifications are off.") + '</p>'
         if ids.EMAIL:
             private += field("email", t("Private notification email (optional)", "ایمیل خصوصی اعلان‌ها (اختیاری)"),
                             "email", email or "", optional=True)
         private += '</fieldset>'
         body += form_html("profile", fields + private, t("Save profile", "ذخیرهٔ نمایه"))
-        body += link("password", change) + " · " + link("delete", delete)
+        body += '<h2 id="devices">' + t("Sign-in and devices") + '</h2><p>' + t("We count signed-in browsers without storing device details.") + '</p>'
+        body += link("password", change)
         body += form_html("logout", "", logout) + form_html("everywhere", "", everywhere)
+        body += '<h2 id="data">' + t("Your data") + '</h2>' + download + " · " + link("delete", delete)
 
     if COPY.fullmatch(target) and (codes or action == "signup"):
         body = '<p>' + t("1. Join · 2. Save recovery codes · 3. Your private copy",
@@ -643,7 +776,7 @@ def moderation(queue, scopes, t, field, form_html, store, lang):
             preview = item["quote"] + "\n\n" + preview
         title = t(contributions.FIRST, "مشارکت‌کنندهٔ تازه، نخستین مشارکت") if first else ""
         body += ('<article><h2><bdi>' + esc(handle) + '</bdi> · ' + scope_name(project) +
-                 ' · ' + esc(kind) + (' · TEST' if test else '') + '</h2><strong>' + title +
+                 ' · ' + esc(kind) + (' · ' + t('Test account') if test else '') + '</h2><strong>' + title +
                  '</strong><pre dir="auto">' + esc(preview) + '</pre>')
         if kind == "proposal":
             for line in proposal_checks.intake(store, project, item, lang):

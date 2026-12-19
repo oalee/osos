@@ -99,7 +99,10 @@ def picker(store, user, fid):
     if not enabled(store, fid):
         return {}
     options = directory(store, user, fid)
-    return {"mentions": [dict(name=name, draft=draft) for name, _, draft in sorted(options.values())]}
+    tests = {u["id"] for u in people({uid for _, uid, draft in options.values() if not draft})
+             if u and features.identity(u).test}
+    return {"mentions": [dict(name=name, draft=draft, **({"test_account": True} if uid in tests else {}))
+                         for name, uid, draft in sorted(options.values())]}
 
 
 def address(store, user, fid, text):

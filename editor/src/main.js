@@ -101,7 +101,7 @@ async function startLive(id) {
   if (S.reviewer) return false;
   let info;
   try { info = await api('api/collab/auth?id=' + encodeURIComponent(id)); } catch { return false; }
-  const user = S.me.features?.rich_carets ? { name: info.name, color: info.color } : { name: S.me.name, color: S.me.color };
+  const user = S.me.features?.rich_carets ? { name: info.name, color: info.color } : { name: myByline(), color: S.me.color };
   const ok = await new Promise((resolve) => {
     const L = createLive({ id, url: wsUrl(id, info.port), user,
       onDoc: (l) => l.ydoc.on('update', (u, origin) => { if (origin !== l && S.live === l) { S.liveTouch = Date.now(); status(ui('Saving…')); } }),
@@ -254,7 +254,7 @@ function openCount() { return Object.values(S.threads).filter((t) => t.status ==
 function messageEls(t, skipFirstLabel) {
   const list = el('div', { class: 'msgs' });
   t.messages.forEach((m, i) => list.append(el('div', { class: 'msg' },
-    el('div', { class: 'who' }, avatar(m.who, m.uid), m.test_account ? el('strong', {}, ui('TEST')) : null, el('b', {}, m.who), roleTag(m.role), el('span', { class: 'when' }, fmtShort(m.t)),
+    el('div', { class: 'who' }, avatar(m.who, m.uid), m.test_account ? el('strong', {}, (lang === 'fa' ? ui('TEST') : ui('Test account'))) : null, el('b', {}, m.who), roleTag(m.role), el('span', { class: 'when' }, fmtShort(m.t)),
       i > 0 && S.me && m.uid === S.me.handle ? el('button', { class: 'x', title: ui('Delete your reply'), onclick: (e) => { e.stopPropagation(); act({ action: 'delete_message', tid: t.id, index: i }); } }, '×') : null),
     el('div', { class: 'text', dir: 'auto' }, m.text))));
   return list;
@@ -266,7 +266,7 @@ function replyBox(t, onSend) {
   ta.addEventListener('input', () => { S.drafts[t.id] = ta.value; ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; });
   ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); const v = ta.value.trim(); if (v) { delete S.drafts[t.id]; onSend(v); } } if (e.key === 'Escape') ta.blur(); });
   ta.addEventListener('click', (e) => e.stopPropagation());
-  const picker = mentionPicker(el, ta, S.mentions, lang);
+  const picker = mentionPicker(el, ta, S.mentions, lang, ui);
   return picker ? el('div', {}, picker, ta) : ta;
 }
 const STATE_LABEL = { open: ui('Open'), answered: ui('Answered'), closed: ui('Closed'), settled: ui('Settled'), partial: ui('Accepted in part'), accepted: ui('Accepted'), declined: ui('Declined') };
@@ -330,7 +330,7 @@ function threadCard(t, it, { active, onFocus }) {
     if (del && add) body.append(el('del', {}, short(del)), ' ', el('span', { class: 'arrow' }, ui('becomes')), ' ', el('ins', {}, short(add)));
     else if (add) body.append(el('span', { class: 'arrow' }, ui('add ')), el('ins', {}, short(add)));
     else body.append(el('span', { class: 'arrow' }, ui('delete ')), el('del', {}, short(del)));
-    card.append(typeTag(t), el('div', { class: 'who' }, avatar(t.author, t.uid), t.test_account ? el('strong', {}, ui('TEST')) : null, el('b', {}, t.author), roleTag(t.author_role), el('span', { class: 'when' }, ui('suggests · ') + fmtShort(t.created)), stateChip(t)), body);
+    card.append(typeTag(t), el('div', { class: 'who' }, avatar(t.author, t.uid), t.test_account ? el('strong', {}, (lang === 'fa' ? ui('TEST') : ui('Test account'))) : null, el('b', {}, t.author), roleTag(t.author_role), el('span', { class: 'when' }, ui('suggests · ') + fmtShort(t.created)), stateChip(t)), body);
     if (t.change) card.append(el('div', { class: 'chlabel' }, changeLabel(t), ' ', aiTag(t) || ''), claimLines(t) || '', linkNote(t) || '', t.solo ? el('p', { class: 'hint' }, t.unplaced ? ui('Lost its place. Choose where this belongs.') : ui('The text changed here since this copy was made. Decide this one on its own.')) : '');
     if (t.messages.length) card.append(messageEls(t));
     const row = el('div', { class: 'row' });
@@ -367,7 +367,7 @@ function draftCard() {
   for (const x of [ta, ex].filter(Boolean)) x.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); go(); } if (e.key === 'Escape') cancelDraft(); });
   const card = el('div', { class: 'card comment draft active type-' + ty },
     el('div', { class: 'thead' }, typeTag({ type: ty })),
-    el('div', { class: 'who' }, avatar(S.me.name, S.me.handle), el('b', {}, S.me.name), el('span', { class: 'when' }, ty === 'claim' ? ui('new item') : ui('new ') + word)),
+    el('div', { class: 'who' }, avatar(S.me.name, S.me.handle), el('b', {}, myByline()), el('span', { class: 'when' }, ty === 'claim' ? ui('new item') : ui('new ') + word)),
     el('div', { class: 'quote', dir: 'auto' }, '“' + short(d.quote, 90) + '”'), ta, ex,
     ty === 'comment' ? '' : el('div', { class: 'notice' }, ty === 'error' && isPaper() && proposable() ? ui('The author and invited reviewers will see this report. It stays open until resolved or withdrawn.') : S.sandbox ? ui('Practice only: deleted within a day. Not public.') : S.reviewer ? ui('Seen by the author and the invited reviewers. Not public.') : ui('Kept in the project\'s record. Not public.')),
     el('div', { class: 'row' }, el('button', { class: 'btn small primary', onclick: go }, ui('Send')), el('button', { class: 'btn small ghost', onclick: cancelDraft }, ui('Cancel'))));
@@ -668,7 +668,7 @@ function sourceEntries() {
     if (it.id) { const e = threadEntry(it, top, { onFocus: focus }); if (e) out.push(e); continue; }
     if (it.type === 'hl' || it.type === 'cmt') {
       out.push({ top, card: legacyCard(it.comments.join(COMMENT_SEP), { onFocus: focus,
-        onReply: (r) => apply(text.slice(0, it.end) + `{>>${cleanComment(S.me.name + ': ' + r)}<<}` + text.slice(it.end)),
+        onReply: (r) => apply(text.slice(0, it.end) + `{>>${cleanComment(myByline() + ': ' + r)}<<}` + text.slice(it.end)),
         onResolve: () => apply(resolveItem(text, it.index, 'accept')) }) });
     } else {
       const add = it.type === 'add' ? it.text : it.type === 'sub' ? it.new : '', del = it.type === 'del' ? it.text : it.type === 'sub' ? it.old : '';
@@ -1044,7 +1044,7 @@ async function openSendForm() {
     checked ? el('label', { class: 'chk' }, checked, ui('This answer claims no more than the paper itself.')) : null,
     el('h4', {}, ui('What does it affect?')), el('div', { class: 'chks' }, ...affects),
     el('h4', {}, ui('Who wrote it?')), el('label', { class: 'chk' }, ai, ui(' An AI wrote or rewrote part of this')), aiRow,
-    el('p', { class: 'hint' }, isPaper() ? ui`They read it under your name, ${S.me.name}. Please do not write private details or accounts.` : ui`They read it under your made-up name, ${S.me.name}. Please do not write names of people or accounts.`),
+    el('p', { class: 'hint' }, isPaper() ? ui`They read it under your name, ${myByline()}. Please do not write private details or accounts.` : ui`They read it under your made-up name, ${myByline()}. Please do not write names of people or accounts.`),
     err, el('div', { class: 'row end' }, el('button', { type: 'button', class: 'btn ghost', onclick: closeModal }, ui('Cancel')), go));
   const checkFirst = isPaper() && S.me.features?.proposal_checks;
   const sendLabel = go.textContent;
@@ -1171,7 +1171,7 @@ function paintChanges() {
     const open = sg.filter((t) => t.status === 'open'), allable = open.filter((t) => !t.solo), solo = open.filter((t) => t.solo);
     const mine = S.me && c.author === S.me.name;
     const card = el('section', { class: 'chcard', 'data-change': c.id },
-      el('div', { class: 'chhead' }, avatar(c.author, c.uid), c.test_account ? el('strong', {}, ui('TEST')) : null, el('b', {}, c.author + (mine ? ui(' (you)') : '')), el('span', { class: 'when' }, ui(' proposes a change') + (c.sent > 1 ? ui` (sent ${c.sent} times)` : '') + ' · ' + fmtShort(c.created)), c.ai ? el('span', { class: 'aitag', title: ui('The proposer says an AI wrote or rewrote part of this') }, ui('Written with AI')) : null),
+      el('div', { class: 'chhead' }, avatar(c.author, c.uid), c.test_account ? el('strong', {}, (lang === 'fa' ? ui('TEST') : ui('Test account'))) : null, el('b', {}, c.author + (mine ? ui(' (you)') : '')), el('span', { class: 'when' }, ui(' proposes a change') + (c.sent > 1 ? ui` (sent ${c.sent} times)` : '') + ' · ' + fmtShort(c.created)), c.ai ? el('span', { class: 'aitag', title: ui('The proposer says an AI wrote or rewrote part of this') }, ui('Written with AI')) : null),
       c.number && c.slug ? el('a', { href: statusUrl(c), target: '_blank', rel: 'noopener' },
         (lang === 'fa' ? 'پیشنهاد ' : 'Proposal ') + c.number + (c.title ? ' · ' + c.title : '')) : null,
       el('p', { class: 'chsum', dir: 'auto' }, c.summary),
@@ -1391,10 +1391,13 @@ document.querySelectorAll('#view-switch button').forEach((b) => b.addEventListen
 // ---- files ------------------------------------------------------------------------------------------------
 const SITE = location.pathname.startsWith('/edit/') ? location.origin : '';   // the site's own address, when the editor runs behind it
 async function siteJson(p) { if (!SITE) return null; try { const r = await fetch(SITE + p); return r.ok ? await r.json() : null; } catch { return null; } }
+function myByline() {
+  return (S.me.test_account ? ui('Test account · ') : '') + (S.me.name || '');
+}
 function setName() {
   const n = $('#btn-name');
   if (S.me.account) n.title = ui('Open your account menu');
-  n.replaceChildren(el('i', { style: `background:${S.me.color || '#888'}` }), S.me.test_account ? ui('Test account · ') + S.me.name : S.me.name || '');
+  n.replaceChildren(el('i', { style: `background:${S.me.color || '#888'}` }), myByline());
 }
 /** J6: the first thing an invited reviewer sees, on every width: who she is here, the author's question, where to start, how to comment. The name chip shows it again. */
 function writingGuide() {
@@ -1417,7 +1420,7 @@ function welcome(force) {
   const go = el('button', { class: 'btn primary', onclick: close }, ui('Start reading'));
   if (paper) {
     go.textContent = ui('Confirm pen name and start reading');
-    box.replaceChildren(el('h3', {}, ui('Your pen name is '), el('bdi', {}, S.me.name)),
+    box.replaceChildren(el('h3', {}, ui('Your pen name is '), el('bdi', {}, myByline())),
       el('p', {}, S.me.account ? ui('Public credit uses your pen name and profile address. Your writing and timing may also identify you.') : ui('Only this pen name appears publicly in credits and History, and your real name never appears unless you choose it as your pen name.')),
       S.me.account ? el('a', { href: '/account/' }, ui('Edit your profile')) : el('p', {}, ui('For a different name, contact the author before writing.')),
       askText() ? el('p', { dir: 'auto' }, askText()) : null,
@@ -1425,7 +1428,7 @@ function welcome(force) {
     box.hidden = false;
     return;
   }
-  box.replaceChildren(...[el('h3', {}, ui`You are ${S.me.name} here`),
+  box.replaceChildren(...[el('h3', {}, ui`You are ${myByline()} here`),
     askText() ? el('div', { class: 'wq', dir: 'auto' }, el('div', { class: 'hint' }, ui('The author asks you')), el('b', {}, askText())) : null,
     ent ? el('p', {}, ui('Start with '), el('b', {}, ent.title || ui('the paper')), '.') : null,
     el('p', {}, PHONE() ? ui('Select a sentence, then tap Comment at the bottom. To propose new wording, type over the words: it is recorded as a suggestion.') : ui('Select a sentence, then press Comment. To propose new wording, just type over the words: it is recorded as a suggestion, and the author accepts or declines it.')),
@@ -1813,7 +1816,7 @@ async function readerInbox(selected) {
         el('a', { href: '/' + lang + '/papers/open-science-civic-tech/#' + r.anchor, target: '_blank', rel: 'noopener' },
           ui('Current paragraph (reported on version ') + r.version + ')'),
         el('p', { dir: 'auto' }, r.problem), r.evidence && el('p', { dir: 'auto' }, r.evidence),
-        el('p', {}, (r.test_account ? ui('TEST · ') : '') + (r.pen ? ui('Public pen name · ') + r.pen : ui('Anonymous'))),
+        el('p', {}, (r.test_account ? ui('Test account · ') : '') + (r.pen ? ui('Public pen name · ') + r.pen : ui('Anonymous'))),
         el('label', {}, ui('Write a public summary without personal details, or a private reason for declining.'), field),
         el('div', { class: 'row wrap' }, ...[['accept', ui('Accept and publish')], ['decline', ui('Decline')], ['spam', ui('Spam')]]
           .map(([action, label]) => el('button', { class: 'btn', onclick: () => decide(action) }, label))));
@@ -1827,13 +1830,17 @@ function openMore() {
   const row = (label, fn, { sub, disabled } = {}) => el('button', { class: 'more-row', disabled: disabled || null, onclick: () => { closeModal(); setTimeout(fn, 0); } }, el('span', {}, label), sub ? el('span', { class: 'sub' }, sub) : null);
   const n = S.openCount || 0, dark = document.documentElement.dataset.theme === 'dark';
   const rows = [row(ui('Comments') + (n ? ` (${n})` : ''), () => $('#btn-sheet').click(), { sub: ui('Read and answer'), disabled: !S.id })];
+  if (S.me.account && S.me.inbox_available) rows.push(row(ui('For you') + (S.waiting ? ' ' + S.waiting : ''), () => $('#for-you-open').click()));
+  if (S.accountMenu?.profile_ready) rows.push(row(ui('Your profile'), () => { location.href = '/' + lang + '/people/' + S.me.account + '/'; }));
+  if (S.accountMenu?.dashboard) rows.push(row(ui('Dashboard · decisions') + (S.waiting ? ' ' + S.waiting : ''), () => $('#for-you-open').click()));
+  if (S.accountMenu?.invitations) rows.push(row(ui('Invites'), () => { location.href = '/account/invitations/?lang=' + lang; }));
   if (S.me.account) rows.push(row(S.me.test_account ? ui('Test account · Settings') : ui('Account settings'), () => { location.href = '/account/'; }));
   if (S.resolvedLabel && !/\(0\)$/.test(S.resolvedLabel)) rows.push(row(S.resolvedLabel, () => { S.panel = true; renderPanel(); }, { disabled: !S.id }));
   rows.push(row(ui('Discussion') + (S.discussN ? ` (${S.discussN})` : ''), () => $('#btn-discuss').click(), { sub: ui('Write to everyone in this document'), disabled: !S.id }),
     row(ui('History'), () => $('#btn-history').click(), { sub: ui('Earlier versions of this file'), disabled: $('#btn-history').disabled }));
-  if (isPaper() && proposable()) rows.push(row(ui('Pen name · ') + S.me.name, () => {
+  if (isPaper() && proposable()) rows.push(row(ui('Pen name · ') + myByline(), () => {
     const guide = writingGuide(); guide.open = true;
-    showModal(el('div', { class: 'modal', role: 'dialog' }, el('h3', {}, S.me.name), guide,
+    showModal(el('div', { class: 'modal', role: 'dialog' }, el('h3', {}, myByline()), guide,
       el('button', { class: 'btn', onclick: closeModal }, ui('Close'))));
   }, { sub: ui('How to contribute · راهنمای همکاری') }));
   if (!S.reviewer) rows.push(row(ui('Save version'), () => $('#btn-version').click(), { sub: ui('Give this moment a name'), disabled: !S.id }));
@@ -1854,7 +1861,13 @@ function openMore() {
     } catch (e) { toast(e.message, 'err'); }
   }
   rows.push(row(dark ? ui('Light colours') : ui('Dark colours'), () => $('#btn-theme').click()));
-  showModal(el('div', { class: 'modal more', role: 'dialog', 'aria-label': ui('More') }, ...rows, el('button', { class: 'more-row close', onclick: closeModal }, ui('Close'))));
+  showModal(el('div', { class: 'modal more', onkeydown: e => {
+    if (!['ArrowDown', 'ArrowUp'].includes(e.key)) return;
+    e.preventDefault();
+    const buttons = Array.from(e.currentTarget.querySelectorAll('button:not(:disabled)'));
+    const i = buttons.indexOf(document.activeElement);
+    buttons[(Math.max(0, i) + (e.key === 'ArrowUp' ? -1 : 1) + buttons.length) % buttons.length].focus();
+  }, role: 'dialog', 'aria-label': ui('More') }, ...rows, el('button', { class: 'more-row close', onclick: closeModal }, ui('Close'))));
 }
 $('#btn-more').addEventListener('click', openMore);
 $('#title').addEventListener('click', () => { if (PHONE() && !(S.reviewer && S.files.length <= 1)) document.body.classList.toggle('nofiles'); });
@@ -1863,7 +1876,7 @@ function renderTip() {
   const t = $('#tip'); let gone = false; try { gone = localStorage.getItem('osos-editor-tip') === '1'; } catch {}
   if (PHONE() && S.id && S.me?.role === 'reviewer' && isPaper() && proposable()) {
     t.hidden = !!S.draft;
-    t.replaceChildren(el('span', {}, ui('You are '), el('bdi', {}, S.me.name),
+    t.replaceChildren(el('span', {}, ui('You are '), el('bdi', {}, myByline()),
       isCopy() ? ui(' · Edit your copy and send it for review.') : ui(' · Tap a paragraph to comment or report an error.')));
     return;
   }
@@ -1892,7 +1905,7 @@ function paintDiscussion() {
   box.replaceChildren();
   if (!th_ || !th_.messages.length) box.append(el('div', { class: 'none' }, sec ? ui('Nobody has written about this part yet.') : ui('Nobody has written about this document yet.')));
   (th_ ? th_.messages : []).forEach((m, i) => box.append(el('div', { class: 'msg dmsg' + (m.flagged ? ' flagged' : '') },
-    el('div', { class: 'who' }, avatar(m.who, m.uid), m.test_account ? el('strong', {}, ui('TEST')) : null, el('b', {}, m.who), roleTag(m.role), el('span', { class: 'when' }, fmtShort(m.t))),
+    el('div', { class: 'who' }, avatar(m.who, m.uid), m.test_account ? el('strong', {}, (lang === 'fa' ? ui('TEST') : ui('Test account'))) : null, el('b', {}, m.who), roleTag(m.role), el('span', { class: 'when' }, fmtShort(m.t))),
     el('div', { class: 'text', dir: 'auto' }, m.text),
     m.question ? el('div', { class: 'notice' }, ui('This became a question in the margin.'))
       : S.reviewer ? '' : el('button', { class: 'btn small to-question', onclick: async () => { const r = await act({ action: 'to_question', tid: th_.id, index: i }); if (r) { toast(ui('Now a question in the margin.'), 'ok'); paintDiscussion(); } } }, ui('Turn into a question')))));
@@ -2086,7 +2099,7 @@ const tasks = paperTasks({ el, api, words, toast,
 });
 function paperPanel({ list = false, id = sharedPaper(S), selected, item } = {}) {
   openComments(id, S.me.role === 'author', api, el, {
-    list, selected, language: lang, words, paper: workSlug(), paragraphs: !!commentPaper(S),
+    list, selected, language: lang, words, translate: ui, paper: workSlug(), paragraphs: !!commentPaper(S),
     decorate: tasks.decorate, tab: item?.kind, filter: item && item.state !== 'open' ? 'resolved' : 'filterOpen',
     cursor: list || selected ? null : selection(S.view, rich.editor, source),
     dirty: () => !selected && !!(S.dirty || S.saving || S.live && S.live.ytext.toString() !== S.saved),
@@ -2227,6 +2240,11 @@ async function fromInbox(row) {
 
 async function start() {
   try { S.me = await loadIdentity(); } catch (e) { document.body.textContent = ui('This is the private writing space. You need an invite link.'); return; }
+  if (S.me.account && SITE) {
+    siteJson('/api/me').then(me => {
+      if (me?.signed_in && me.handle === S.me.account) S.accountMenu = me;
+    });
+  }
   if (S.me.account && S.me.features?.co_writers) {
     const { rooms } = await api('api/collab/rooms');
     if (new URLSearchParams(location.search).has('write') || S.me.role === 'co_writer') {
@@ -2292,7 +2310,7 @@ async function start() {
   }
   if (S.me.inbox_available) {
     const params = new URLSearchParams(location.search);
-    const inbox = forYou({ api, el, navigate: fromInbox, name: S.me.name,
+    const inbox = forYou({ api, el, navigate: fromInbox, name: myByline(),
       review: (order, host, back) => reviewSession({ order, host, back, api, el, wordMarks, ui }),
       fa: lang === 'fa',
       count: n => {

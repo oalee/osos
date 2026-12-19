@@ -4,6 +4,10 @@ Nothing is written; no file is changed. Every record keeps (file, line) of where
 A record here is a dict shaped like the schema; the links of a record are kept in Store.links and joined at validation time.
 Where a file does not say something the schema asks for (date, lang, provenance, title), the field is left out, never invented.
 """
+try:
+    import credit_labels
+except ImportError:
+    from tools import credit_labels
 import datetime, functools, glob, os, re
 
 import yaml
@@ -454,7 +458,7 @@ class Loader:
             rel = os.path.relpath(path, self.root)
             x = yamlines.load_file(path) or {}
             lead = [l for l in lst(x.get("lead"))]
-            self.add("person/" + str(x.get("id")), "person", x, rel, title=x.get("display_name"),
+            self.add("person/" + str(x.get("id")), "person", x, rel, title=credit_labels.byline(x),
                      extra={"role": x.get("role"), "about": x.get("about"), "pseudonym": x.get("pseudonym"), "projects": ["project/%s" % p for p in lst(x.get("projects"))],
                             "lead": lead, "vision": "goal/%s" % x["vision"] if x.get("vision") else None})
         pl = "site/map/places.yml"

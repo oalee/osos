@@ -47,6 +47,7 @@ def export(db, repo):
         if curated and (existing.get("id") != handle or not ids.account_names.owns(db, uid, handle)):
             raise ValueError("Reserved profile")
         roles = ids.public_roles(db, uid)
+        _, left, prefs = ids.settings(db, uid)
         data = dict(id=handle, platform_account=True, display_name=name, pseudonym=True, former=bool(deleted),
                     about=ids.biography(about), about_fa=ids.biography(fa), listed=bool(listed),
                     projects=sorted(roles), roles=roles, test=bool(test), ai=bool(ai),
@@ -57,6 +58,13 @@ def export(db, repo):
             # Keep editorial visibility settings and the static reservation.
             data.pop("platform_account")
             data.update({k: existing[k] for k in ("show", "role", "pseudonym") if k in existing})
+        if left:
+            data["left"] = left
+            data["show"].update(active=False, hours=False, finances=False)
+        if prefs:
+            data["languages"] = [lang for lang in ("en", "fa") if prefs.get(lang)]
+            data["show"].update(active=not prefs.get("hide_active"), comments=not prefs.get("hide_comments"),
+                                hours=prefs.get("hours", False), finances=prefs.get("finances", False))
         if removed or (deleted and name == ids.FORMER):
             if path.exists():
                 git("rm", "-q", "--", str(path))

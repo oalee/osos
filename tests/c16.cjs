@@ -33,11 +33,20 @@ for (const screen in en) {
     assert.match(value, localized);
 }
 
-// Every literal label used at runtime must also exist outside the mock.
+// The author's translation pause covers these release and account additions.
+// Check the real fallback for each until a translation is supplied. Continue
+// requiring the entire existing dictionary and all fourteen translated screens.
+const paused = new Set(['Accepted changes', 'Released in version ', 'Accepted, not yet released',
+  'Proposal ', 'Nothing here yet.', 'Could not load accepted changes.', 'Write together',
+  'Test account', 'Your profile', 'Dashboard · decisions', 'Invites']);
+const runtime = fs.readFileSync('editor/src/i18n.js', 'utf8')
+  .replace("import fa from './fa.json';", '').replaceAll('export ', '');
+const lookup = vm.runInNewContext(runtime + '\nui', {fa:dictionary, URLSearchParams, location:{search:'?lang=fa'}});
 for (const file of ['main.js', 'prose-diff.mjs', 'i18n.js']) {
   const code = fs.readFileSync('editor/src/' + file, 'utf8');
   for (const [, literal] of code.matchAll(/\bui\(('[^'\\]*(?:\\.[^'\\]*)*'|"[^"\\]*(?:\\.[^"\\]*)*")\)/g)) {
     const key = vm.runInNewContext(literal);
-    assert.match(dictionary[key] || '', localized, file + ' ' + key);
+    if (paused.has(key) && !Object.hasOwn(dictionary, key)) assert.equal(lookup(key), key);
+    else assert.match(dictionary[key] || '', localized, file + ' ' + key);
   }
 }

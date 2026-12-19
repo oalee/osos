@@ -10,6 +10,7 @@ import advice
 import auth
 import features
 import following
+import identity
 import mentions
 import proposals
 import review
@@ -26,6 +27,10 @@ def available(store, user):
     if user.get("account") and following.enabled(store, user):
         return True
     person = features.identity(user)
+    if (user.get("account") and not person.ai and not person.roles
+            and identity.signup_mode(store.cfg) == "open" and person.id and person.id != "local"):
+        # A new reader can open the private inbox. allowed() still yields no papers.
+        return True
     return bool(person.id and person.id != "local" and not person.ai and (stewards.grant(store, user) or any(
         person.role(label) == "author" or
         (person.role(label) == "reviewer" and features.enabled(store.cfg, "inbox_invited"))
@@ -71,7 +76,7 @@ def paragraph(t):
                 closed_by=t.get("decision", {}).get("author"), closed=t.get("decision", {}).get("time"))
 
 
-def events(fid, t, *, addressing=False):
+def events(fid, t, *, addressing=False, tests=()):
     """Only addressing and decision metadata. Neither marks nor reply/copy text."""
     owner = t.get("uid")
     if t["status"] == "withdrawn":
@@ -86,16 +91,26 @@ def events(fid, t, *, addressing=False):
         if writer:
             delivery = msg.get("delivery", {}) if addressing else {}
             mentioned = set(delivery.get("people", ())) - {writer}
+            mark = {"test": True} if msg.get("test_account") or writer in tests else {}
             for uid in mentioned:
                 yield uid, dict(base, state="mention", actor=msg["who"], at=stamp(msg["t"]),
-                                message=delivery["event"])
+                                message=delivery["event"], **mark)
             for uid in participants - {writer} - mentioned:
-                yield uid, dict(base, state="reply", actor=msg["who"], at=stamp(msg["t"]), position=i)
+                yield uid, dict(base, state="reply", actor=msg["who"], at=stamp(msg["t"]), position=i, **mark)
             participants.add(writer)
 
 
 def event_key(uid, data):
+    # The display mark can change without turning an opened event into a new one.
+    if "test" in data:
+        data = {k: v for k, v in data.items() if k != "test"}
     return hashlib.sha256(json.dumps([uid, data], sort_keys=True).encode()).hexdigest()
+
+
+def waiting_count(view):
+    if view["errors"]:
+        return None
+    return view.get("total", len(view["waiting"])) + sum(view.get("paper_reports", {}).values())
 
 
 def database(store):
@@ -152,10 +167,10 @@ def outcomes(store, uid, current, opening):
                 return list(rows.values())
             if opening in current:
                 db.execute("UPDATE outcomes SET opened=1 WHERE recipient=? AND event=?", (uid, opening))
-            for key, details, opened in db.execute(
-                    "SELECT event, details, opened FROM outcomes WHERE recipient=?", (uid,)):
+            for key, opened in db.execute(
+                    "SELECT event, opened FROM outcomes WHERE recipient=?", (uid,)):
                 if key in current:
-                    rows[key] = dict(json.loads(details), event=key, read=bool(opened))
+                    rows[key]["read"] = bool(opened)
     return list(rows.values())
 
 
@@ -194,7 +209,7 @@ def project(store, user, opening=None, *, count_only=False, sources=None):
         grouped = numbered and kind == "suggestion" and threads.get(t.get("change"), {}).get("number")
         latest = None
         if not count_only and not (numbered and kind == "change" and t.get("number")):
-            for recipient, details in events(fid, t, addressing=fid in addressing):
+            for recipient, details in events(fid, t, addressing=fid in addressing, tests=tests):
                 if recipient == uid and (not grouped or details["state"] == "mention"):
                     latest = event_key(uid, details)
                     current[latest] = details
@@ -269,7 +284,7 @@ def project(store, user, opening=None, *, count_only=False, sources=None):
                  (owner == uid or any(m.get("uid") == uid for m in messages[:-1])))
         if reply:
             row.update(actor=last["who"], at=stamp(last["t"]),
-                       test=bool(row["test"] or last.get("test_account") or last["uid"] in tests))
+                       test=bool(last.get("test_account") or last["uid"] in tests))
         if owner == uid and kind in ("change", "suggestion"):
             yours.append(dict(row, state="sent"))
         if documents[fid] == "author" and owner != uid:
@@ -357,6 +372,14 @@ def project(store, user, opening=None, *, count_only=False, sources=None):
         except Exception:
             errors.add("join")
 
+    # Optional notifications still appear under Yours. Never hide an owner task.
+    for key, row in list(waiting.items()):
+        if (row.get("state") in user.get("quiet", ()) and
+                documents.get(row.get("fid")) == "reviewer"):
+            waiting.pop(key)
+            # Reply events already appear in outcomes. Mentions merge into this row.
+            if row.get("event") not in current:
+                yours.append(row)
     if count_only:
         return dict(waiting=waiting, errors=errors)
     try:

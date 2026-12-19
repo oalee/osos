@@ -266,14 +266,21 @@
         menu.firstChild.firstChild.replaceWith(el('span', { 'aria-hidden': 'true', 'class': 'ob-initial', text: Array.from(name)[0] }));
         var caption = el('bdi', { 'class': 'ob-account-name', text: name });
         menu.firstChild.appendChild(caption);
-        if (Number.isInteger(me.waiting) || me.follow_inbox) {
-          if (me.waiting > 0) menu.firstChild.appendChild(el('span', { text: String(me.waiting) }));
-          links.firstChild.after(el('a', { href: '/edit/inbox/' + accountLang,
-            text: (me.following ? accountWord('Editor inbox') : accountWord('For you', 'برای شما')) + (me.waiting > 0 ? ' · ' + me.waiting : '') }));
+        var summary = menu.firstChild;
+        var waiting = Number.isInteger(me.waiting) ? (me.waiting ? ' · ' + me.waiting : '') :
+          ' · ' + accountWord('Count unavailable');
+        if (me.for_you || me.follow_inbox || Number.isInteger(me.waiting)) {
+          if (me.waiting > 0) summary.appendChild(el('span', { text: String(me.waiting) }));
+          links.firstChild.after(el('a', { href: '/account/for-you/' + accountLang,
+            text: (me.following ? accountWord('Editor inbox') : accountWord('For you', 'برای شما')) + waiting }));
+          if (me.dashboard) logout.before(el('a', { href: '/edit/inbox/' + accountLang,
+            text: accountWord('Dashboard · decisions') + waiting }));
         }
         if (me.following) {
           links.firstChild.after(el('a', {href:'/account/following/', text:accountWord('For you')}));
         }
+        if (me.invitations) logout.before(el('a', { href: '/account/invitations/' + accountLang,
+          text: accountWord('Invites') }));
         const followPage = /^\/(en|fa)\/(?:(?:people|papers|projects|ideas|problems)\/[a-z0-9-]+|[a-z0-9-]+-paper)\/$/.test(location.pathname);
         if (me.following ? followPage : me.follow_inbox) {
           const endpoint = me.following ? '/edit/api/following' : '/edit/api/follow';
@@ -305,6 +312,12 @@
         }
         if (me.test_account) menu.className = 'ob-test';
         if (me.test_account) menu.lastChild.prepend(el('strong', { text: accountWord('Test account', 'حساب آزمایشی') }));
+        if (me.test_account) caption.textContent = accountWord('Test account') + ' · ' + name;
+        summary.setAttribute('aria-label', caption.textContent + (me.for_you ? waiting : ''));
+        summary.setAttribute('aria-expanded', 'false');
+        menu.addEventListener('toggle', function () {
+          summary.setAttribute('aria-expanded', String(menu.open));
+        });
         account.replaceChildren(menu);
       }).catch(function () { /* Reading also works offline. */ });
   }
@@ -314,6 +327,14 @@
     if (!account.contains(e.target) && account.firstChild.open) account.firstChild.open = false;
   });
   account.addEventListener('keydown', function (e) {
+    if (['ArrowDown', 'ArrowUp'].includes(e.key) && account.querySelector('summary')) {
+      e.preventDefault();
+      account.firstChild.open = true;
+      var options = Array.from(account.querySelectorAll('.ob-account-links a, .ob-account-links button:not(:disabled)'));
+      var index = options.indexOf(document.activeElement);
+      if (e.key === 'ArrowUp' && index < 0) index = 0;
+      options[(index + (e.key === 'ArrowUp' ? -1 : 1) + options.length) % options.length].focus();
+    }
     if (e.key === 'Escape' && account.firstChild.open) {
       account.firstChild.open = false;
       account.querySelector('summary').focus();

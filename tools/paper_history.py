@@ -1,4 +1,8 @@
 """Public manuscript history. Never export Git objects, review records or raw patches."""
+try:
+    import credit_labels
+except ImportError:
+    from tools import credit_labels
 from html import escape
 import json
 import os
@@ -44,14 +48,15 @@ def profiles(root):
         profile = papers.read(file)
         name = profile.get('display_name')
         if name and profile.get('show', {}).get('commits', True) and not PRIVATE.search(name):
+            marked = credit_labels.byline(profile, plain=True)
+            names['account:' + file.stem] = marked
             if profile.get('platform_account'):
                 # Use the stable, public address only. An old alias or a matching
                 # byline is not consent to connect those identities.
-                names['account:' + file.stem] = ('TEST ' if profile.get('test') else '') + name
                 continue
             for key in (profile.get('id'), file.stem, name):
                 if key:
-                    names[key.casefold()] = name
+                    names[key.casefold()] = marked
     return names
 
 
@@ -198,6 +203,7 @@ def describe(event, fa):
     people = [name.replace('a former contributor', 'مشارکت‌کنندهٔ پیشین')
               if fa and name in ('a former contributor', 'TEST a former contributor') else name
               for name in event['people']]
+    people = [credit_labels.human_readable(name) for name in people]
     if event['ai']:
         people.append('هوش مصنوعی' if fa else 'AI')
     labels = ['، '.join(people) if fa else ', '.join(people)]

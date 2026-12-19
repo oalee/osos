@@ -73,8 +73,11 @@ class Page:
                 or (self.mode == "look" and (not self.moderator or self.compare))):
             raise pub.Refused(*pub.MISSING)
 
-    def t(self, en, fa):
-        return fa if self.lang == "fa" else en
+    def t(self, en, fa=None):
+        return fa if self.lang == "fa" and fa is not None else en
+
+    def byline(self, edition):
+        return (self.t("Test account") + " · " if edition.get("test_account") else "") + escape(edition["pen"])
 
     def text(self, c, head):
         return pub.words(self.store, pub.read(c, head))
@@ -155,7 +158,7 @@ class Page:
             e = c["edition"]
             url = ("paper/" if own else "copy/") + e["handle"] + "/"
             n, gap = e["count"], self.current - e["version"]
-            html += '<article><h2 dir="auto">' + escape(e["pen"]) + "</h2>"
+            html += '<article><h2 dir="auto">' + self.byline(e) + "</h2>"
             if own:
                 html += escape(c["title"]) + " · " + escape(c["based"])
             else:
@@ -183,7 +186,7 @@ class Page:
         if not c:
             raise pub.Refused(*pub.MISSING)
         e = c["edition"]
-        name = escape(e["pen"])
+        name = self.byline(e)
         html = self.credit(c) if self.own else '<h1 class="notice">' + t(
             f"A copy by {name}. Not the paper. Not reviewed.", f"نسخهٔ {name} است. مقالهٔ اصلی نیست. داوری نشده است.") + '</h1>'
         html += link(f"/account/report/?handle={self.handle}&lang={self.lang}", t(
@@ -212,7 +215,7 @@ class Page:
                     else:
                         raise pub.Refused(*pub.MISSING)
                     return
-                html += "<article><h2>" + escape(e["pen"]) + "</h2>"
+                html += "<article><h2>" + self.byline(e) + "</h2>"
                 if e.get("proposal_title"):
                     html += "<p>" + escape(e["proposal_title"]) + "</p>"
                 if own:

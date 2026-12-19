@@ -15,6 +15,10 @@ name from api/people.json found in such a project's entry.
 The check fails when: a project lacks one of the seven doors; a grey door has no reason; an open door to /en/... is not in
 the build; a page of a project (project pages, proposals, case, problems, records, questions) is not in the index.
 Stdlib + PyYAML. Reads site/, projects/repos.yml, DIST/api/*.json and the Git history of each project (counts and dates only)."""
+try:
+    import credit_labels
+except ImportError:
+    from tools import credit_labels
 import datetime, glob, json, os, re, subprocess, sys
 import yaml
 
@@ -215,7 +219,7 @@ def build(dist):
         for pe in ppl:
             for pp in pe.get("projects", []):
                 if pp.get("slug") == slug:
-                    who.append({"id": pe["id"], "name": None if blind else pe.get("display_name"), "role": pe.get("role")})
+                    who.append({"id": pe["id"], "name": None if blind else credit_labels.byline(pe), "role": pe.get("role")})
         rel = [dict(project=r["project"], label=r.get("label"), direction=r.get("direction")) for r in (pj.get(slug, {}).get("related") or [])]
         out[slug] = dict(title=title, status=p.get("status"), goal=p.get("goal"), blind=blind,
                          home="/en/projects/%s/" % slug, doors=doors, who=who, related=rel,

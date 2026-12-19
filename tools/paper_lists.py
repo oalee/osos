@@ -1,4 +1,8 @@
 """Reader lists from the public build only. No private editor inputs."""
+try:
+    import credit_labels
+except ImportError:
+    from tools import credit_labels
 from html import escape
 import json
 import re
@@ -25,7 +29,7 @@ def accepted(root, dist, slug, rec):
         profile = yaml.safe_load(file.read_text())
         name = profile.get("display_name")
         if name and profile.get("show", {}).get("commits", True):
-            names[name.casefold()] = name
+            names[name.casefold()] = credit_labels.byline(profile)
     path = f"site/projects/{slug}/{rec['source']}"
     log = subprocess.check_output(["git", "log", "--format=%as%x00%(trailers:only)%x00",
                                    "HEAD", "--", path], cwd=root, text=True).split("\0")
@@ -72,7 +76,7 @@ def build(root, dist, slug, rec, activity):
                 label = tr("Questions and answers", "پرسش و پاسخ")
             elif key == "changes":
                 for n, day, names, ai in changes:
-                    credit = ", ".join(name for name in names if re.fullmatch(r"[^/@\\<>\d:]{1,80}", name))
+                    credit = ", ".join(credit_labels.human_readable(name) for name in names if re.fullmatch(r"[^/@\\<>\d:]{1,80}", name))
                     who = credit or tr("a reviewer", "یک بازبین")
                     detail = tr(f"Proposed by {who} · accepted by the author", f"پیشنهاد {who} · پذیرفته به دست نویسنده")
                     if ai:

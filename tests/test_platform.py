@@ -298,7 +298,7 @@ class Platform(unittest.TestCase):
         self.assertNotIn(self.uid, text)
         log = subprocess.check_output(["git", "-C", repo, "log", "-1", "--format=%an %B"], text=True)
         self.assertTrue(log.startswith("OSOS Platform Profile credited to New Pen"))
-        self.assertEqual(self.client.post("delete", current=PASSWORD, credit="former")[0], 303)
+        self.assertEqual(self.client.post("delete", current=PASSWORD, name="New Pen", credit="former")[0], 303)
         self.assertEqual(Browser(self.handler).post("login", **PERSON)[0], 400)
         self.cli("export", "--repo", repo)
         self.assertFalse(path.exists())
@@ -386,7 +386,7 @@ class Platform(unittest.TestCase):
 
     def test_keep_pen(self):
         self.signup()
-        self.assertEqual(self.client.post("delete", current=PASSWORD, credit="keep")[0], 303)
+        self.assertEqual(self.client.post("delete", current=PASSWORD, name=PERSON["name"], credit="keep")[0], 303)
         with accounts.connect() as db:
             self.assertEqual(db.execute("SELECT display_name FROM accounts").fetchone()[0], PERSON["name"])
 

@@ -30,7 +30,7 @@
 
   function revision(event, index, edit, trail) {
     const section = element('section')
-    const people = [...event.people]
+    const people = event.people.map(name => name.replace(/^TEST /, 'Test account · '))
     if (event.ai) people.push(tr('AI', 'هوش مصنوعی'))
     if (!people.length) people.push(tr('Contributor', 'مشارکت‌کننده'))
     const labels = event.proposals.map(n => proposal + ' ' + n)

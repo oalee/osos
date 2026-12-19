@@ -31,7 +31,7 @@ def detail(store, fid, path, threads, change):
         return {"done": change["status"] == "decided"}
     result = store.request_status(threads, change)
     result["revision"] = revision(fid, store.document(fid, path), change, parts)
-    result.update(author=change["author"], ai=bool(change.get("ai")), number=change.get("number"),
+    result.update(author=change["author"], test_account=bool(change.get("test_account")), ai=bool(change.get("ai")), number=change.get("number"),
                   slug=store.review_papers[fid.partition("/")[0]]["slug"])
     for row, part in zip(result["paragraphs"], parts):
         row.update({k: part[k] for k in ("id", "conflict", "beside", "unplaced", "theirs", "mine",

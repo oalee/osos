@@ -217,3 +217,5 @@ html:root{scroll-padding-block:var(--ob-top,56px) var(--ob-bottom,0px)}
 #osos-bar .ob-account-links input[type=hidden]{display:none}
 @media(max-width:1279px){#osos-bar .ob-account-name{display:none}}
 @media(max-width:760px){#osos-bar .ob-account-links{inset-inline:0;max-width:none}}
+#osos-bar .ob-account-links{max-height:80vh;overflow-y:auto}
+#osos-bar .ob-test .ob-account-name{max-width:18ch}

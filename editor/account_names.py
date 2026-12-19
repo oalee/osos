@@ -4,7 +4,6 @@ from ctypes.util import find_library
 from functools import lru_cache
 import hashlib
 from pathlib import Path
-import re
 import unicodedata as ud
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -69,6 +68,9 @@ def reserved():
                 if key in profiles or path.is_symlink() or p.get("id") != handle:
                     blocked.add(key)
                 profiles[key] = (handle, name)
+    for path in (ROOT/"site/people/agents").glob("*.yml"):
+        agent = yaml.safe_load(path.read_text())
+        blocked.update((skeleton(path.stem), skeleton(agent["display_name"])))
     return blocked, profiles
 
 
@@ -82,7 +84,8 @@ def owns(db, uid, handle):
 def reserve(db, uid, name, *, handle=False):
     """Retired names stay reserved, without retaining their plaintext."""
     if (not 2 <= len(name) <= 40 or not any(ch.isalpha() for ch in name)
-            or re.search(r"[^\w .’'\-\u200c\u064b-\u065f]", name)):
+            or any(not (ch.isalnum() or ch in " .’'-_\u200c" or ud.category(ch) in ("Mn", "Mc"))
+                   for ch in name)):
         return False
     key = skeleton(name)
     blocked, profiles = reserved()

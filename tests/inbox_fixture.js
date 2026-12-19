@@ -32,7 +32,7 @@ const el = (tag, attrs = {}, ...kids) => {
   const fit = () => check(innerWidth === 375 && panel.scrollWidth <= panel.clientWidth &&
     document.documentElement.scrollWidth <= innerWidth && panel.getBoundingClientRect().right <= innerWidth);
   check(panel.dir === (fa ? 'rtl' : 'ltr'));
-  check(panel.textContent.includes(fa ? 'تلاش دوباره' : 'Retry') && panel.textContent.includes('TEST'));
+  check(panel.textContent.includes(fa ? 'تلاش دوباره' : 'Retry') && (fa || panel.textContent.includes('Test account')));
   check(panel.querySelector('article.for-you-row').textContent.includes('Model 2.5'));
   check(!panel.querySelector('nav').textContent.includes('(0)'));
   fit();
