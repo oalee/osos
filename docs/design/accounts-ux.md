@@ -6,7 +6,8 @@ OPEN-SIGNUP · Codex (GPT-6) · AI draft, not reviewed by a person.
 
 The author chose free accounts, private copies and proposals. This update
 supersedes the invitation-only default **for the planned release** in sections
-2, 3 and 13. The repository still ships in invitation mode. See
+2, 3 and 13. The repository config now sets `signup` to `open`.
+`OSOS_SIGNUP=invite` still limits joining to invitations. See
 [accounts and moderation](../system/accounts.md) for the controls.
 
 * With **Make your copy** enabled, the reader chooses a paper or paragraph
@@ -350,7 +351,61 @@ person's text and carries the existing per-text mark; that is not what "AI agent
 - The three hand-written profiles keep their addresses. The two test people become test accounts with the same
   names; the author's profile is claimed by the author's account.
 
-## 11. Build tasks, each sized for one Codex run
+## 11. Account audit · 20 December 2026
+
+ACC-AUDIT · Codex (GPT-6) · AI draft, not reviewed by a person.
+
+The first status describes main at `87037073` with open sign-up. The second
+uses the acceptance checks below, in English, with optional features enabled
+only in fixtures. No release or live account was inspected. The rest of the
+design records the original proposals and the earlier review.
+
+| Task | On main | After this audit | Evidence and limits |
+|---|---|---|---|
+| A1 · Account control | Partly | Built and tested | Site and writer menus use account and grant information. The menu fixture checks Join, return path, owner links, test label, arrow keys, Escape, zero and unavailable counts. The static sign-in link works without scripts. The writer requires scripts. |
+| A2 · Join and codes | Partly | Built and tested | Open and invited joins work without scripts. Public field errors identify the name or address. Paper invites show the issuer when recorded. Eight codes are downloadable and confirmation is required. Kept the existing seven groups of four characters per code. |
+| A3 · Sign-in and recovery | Built and tested | Built and tested | The same failure page covers missing and known names. Tested session and 30-day cookies, local return paths, recovery, code replacement and both sign-out scopes. WebKit validated the forms and the offline handler processed their values. |
+| A4 · Rename | Partly | Built and tested | The first rename starts a 90-day clock. A profile edit leaves it alone. Tests cover one second before expiry, the exact boundary, a stable address, old-name reservations, look-alikes and reserved names. Agent names and addresses are reserved too. |
+| A5 · Settings and deletion | Partly | Built and tested | Public and private frames separate visibility and notification choices. The private download includes public list addresses. Tests check both credit choices, current password and pen name, loss of access, cleanup and retry. A kept profile shows the departure month. Removing credit drops the page on export and uses generic credit in history and accepted member discussion. |
+| A6 · Profile | Built and tested | Built and tested | 5,000 public comments fill 100 pages of 50. Blind and excluded work adds no rows. The profile uses public project facts for optional hours and finance links. |
+| A7 · People | Built and tested | Built and tested | The directory fixture counts 1,000 listed people. The additional unlisted person is absent from every generated page. Agents are separate and hidden test accounts do not increase the count. |
+| A8 · Identity marks | Partly | Built and tested | Scanned every HTML page in the synthetic directory and marked profiles, including titles. Checked proposal and discussion credits, and updated history, lists, invitations, mentions, presence, copies and review views. Marks come from account or agent metadata. Arbitrary names in prose and historical snapshots without identity metadata cannot be classified reliably. |
+| A9 · For you | Partly | Built and tested | The private `/account/for-you/` summary links to the existing writer inbox. The owner sees a breakdown and dashboard link. The bar, count API and Waiting tab count individual decisions inside groups plus reports. Tests cover 5, 0, an unavailable source, a reader with no grants and disabled access. |
+
+Run `python3 -B tests/test_acc_audit.py` with Node available on PATH or via
+`NODE`. Related offline checks include `test_open_signup.py`, `test_claim_name.py`,
+`test_fp05c8.py`, `test_people_fix.py` and `test_c16.py`. During the translation
+pause, the writer test checks English fallback for a named set of untranslated
+labels and retains the existing translated screen checks.
+
+**Visual review.** Screens at 375 and 1366 pixels showed the original deletion
+page asked for a password before explaining credit. The first revision split
+what stays from what is deleted and added a download. On the phone, the final
+warning and Cancel were still too far down. The second revision moved both
+above the form and shortened the default credit option. Settings gained section
+links. The comparisons used in-memory Qt WebKit renders with layout shims.
+No screenshots were retained. Modern browser and device checks remain for
+integration.
+
+**Integration.** Before rollout, preview `tools/accounts.py migrate` on a
+stopped copy of the account database. The reviewed migration with `--apply`
+adds `account_settings`. Rebuild the writer, shell and public profile and
+history pages together. Public credits change on export and release. Earlier
+Git versions and other people's copies can retain the old name. Access is
+revoked first. If separate private cleanup fails, the response is 503 and
+`cleanup_pending` remains set for an operator to retry with
+`account_data.cleanup(store, uid)`. Sent proposals and published editions
+are preserved.
+
+### Decisions for the author
+
+* Choose when to enable the inbox, owner decisions and invitations. Their
+  switches remain off. The contributor moderation queue remains separate.
+* Email and external delivery remain off. No paid service is required.
+* Confirm any change to the existing public profile history policy before
+  moving biographical text out of Git. The current warning stays visible.
+
+### Original build tasks
 
 | # | Task | Done when |
 |---|---|---|
