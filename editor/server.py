@@ -22,6 +22,7 @@ from urllib.parse import urlparse, parse_qs
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import features
 import contributions
+import copy_update
 import paper_work, paper_tasks, paragraph_restore
 import account_ui, accounts, auth, identity, review, pseudonym, sandbox, outside, proposals, comments
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
@@ -1725,6 +1726,106 @@ class Store:
             for k in [k for k in self.pending if k[0].partition("/")[0] == l]: self.pending.pop(k, None)
         return {"ok": True, "start": f"{c['root']}/{c.get('doc') or sandbox.START}"}
 
+    def update_space(self, user, c):
+        sp = self.proposals["spaces"].get(c["root"])
+        if (not features.enabled(self.cfg, "copy_updates") or features.identity(user).ai
+                or not sp or not sp.get("released_version") or sp.get("wlf_text")
+                or sp["kind"] != "paper" or c.get("kind") != "paper"
+                or sp["doc"] != c["doc"] or sp["slug"] != c["slug"]
+                or proposals.forbidden(c["root"], c["doc"], c["slug"], c["dir"], c["root_path"],
+                                       sp["main"], self.projects.get(c["root"]))):
+            return None
+        # A member's release mirror and the invited workspace have separate histories.
+        mirror = Path(c["root_path"])
+        if mirror not in (sp["path"], sp["path"].parent / "released" / sp["slug"]):
+            return None
+        return dict(sp, path=mirror)
+
+    def copy_update(self, user, data):
+        label = data.get("label")
+        if not features.enabled(self.cfg, "copy_updates") or not isinstance(label, str) or not label:
+            raise Api(404, "Not found")
+        if features.identity(user).ai:
+            raise Api(403, "Human decision required")
+        with SAVE_LOCK, proposals.locked(self.review_dir):
+            _, c = self.my_copy(user, label)
+            sp = self.update_space(user, c)
+            if not sp:
+                raise Api(404, "Not found")
+            fid = label + "/" + c["doc"]
+            _, root, path = self.resolve(fid, user)
+            if root != Path(c["dir"]).resolve() or path != root / c["doc"]:
+                raise Api(404, "Not found")
+            self.flush(fid)
+            try:
+                return self._update_copy(user, data, sp, c, fid, self.document(fid, path))
+            except proposals.Refused as exc:
+                raise Api(exc.code, "The released manuscript or copy is unavailable.") from None
+            except copy_update.Unmatched:
+                raise Api(409, "A paragraph could not be matched.", unmatched=True)
+            except ValueError:
+                raise Api(400, "Check the paragraph choices.", invalid=True)
+
+    def _update_copy(self, user, data, sp, c, fid, mine):
+        action, label = data.get("action"), data["label"]
+        stale = Api(409, "The paper or copy changed. Check again.", stale=True)
+        if action == "undo":
+            undo = c.get("update_undo")
+            if (not undo or undo["save"] != data.get("save") or
+                    undo["save"] != copy_update.saved_revision(c, mine)):
+                raise stale
+            new = copy_update.read_revision(c, undo["before"])
+            copy_update.check(new)
+            changes = dict(base=undo["base"], base_version=undo["version"], update_undo=None)
+        elif action in ("preview", "finish"):
+            version = sp["released_version"]
+            base = copy_update.read_revision(c, c["base"])
+            paper = proposals.released_text(sp)
+            if (c.get("base_version") or 0) >= version or (not c.get("base_version") and base == paper):
+                raise stale
+            key = copy_update.fingerprint(c, version, mine, paper)
+            if action == "finish" and key != data.get("fingerprint"):
+                raise stale
+            plan = copy_update.Plan(base, mine, paper)
+            if action == "preview":
+                return dict(plan.report, fingerprint=key, version=version)
+            new = plan.finish(data.get("choices"), self.merge3)
+            before = copy_update.saved_revision(c, mine)
+            latest = proposals.mirror_sync(sp, released=True)
+            if copy_update.read_revision(c, latest) != paper:
+                raise stale
+            changes = dict(base=latest, base_version=version,
+                           update_undo=dict(before=before, base=c["base"], version=c.get("base_version")))
+        else:
+            raise Api(400, "Unknown action")
+
+        # Save through the ordinary private writer. Undo appends a save and restores
+        # the previous comparison base, leaving every submitted head intact.
+        previous = hashlib.sha1(mine.encode()).hexdigest()
+        saved = self.save(fid, new, previous, None, user)
+        try:
+            # Even "Keep mine" on the only change advances the comparison
+            # base. Give that update its own save and a distinct undo target.
+            if saved.get("unchanged"):
+                self.pending[fid, user["id"]] = dict(first=time.time(), last=time.time(),
+                    name=self.nm(user, fid), comments=0, replies=0, suggestions=0)
+            commit = self.flush(fid, named="Undo copy update" if action == "undo" else "Update my copy")
+            if not commit:
+                raise Api(503, "Could not save the copy.")
+            head = copy_update.saved_revision(c, new)
+            if changes["update_undo"]:
+                changes["update_undo"]["save"] = head
+            record = proposals.update_entry(self.review_dir, label, **changes)
+            if not record:
+                raise stale
+            self.copies[label] = record
+        except Exception:
+            self.save(fid, mine, saved["version"], None, user)
+            self.flush(fid)
+            raise
+        return dict(text=new, version=saved["version"], threads=self.thread_list(fid, new),
+                    equal=action == "finish" and new == paper)
+
     def _copy_units(self, c, head=None):
         """the changed paragraphs of a copy (its working folder, or the pinned head) against its base, in paper words: (units, per-file data)"""
         wdir = Path(c["dir"])
@@ -1772,6 +1873,24 @@ class Store:
             changes.append({**{k: u[k] for k in ("n", "key", "kind", "before", "after", "links_before", "links_after")}, "state": state, "reason": s[1].get("reason", "") if s else ""})
         res = {"changes": changes, "fingerprint": proposals.fingerprint(c["base"], [u["key"] for u in us]), "sent": bool(c.get("change")), "affects": list(proposals.AFFECTS),
                "outstanding": [x["key"] for x in changes if x["state"] in ("new", "declined")]}
+        if sp := self.update_space(user, c):
+            try:
+                fid = l + "/" + c["doc"]
+                _, _, path = self.resolve(fid, user)
+                mine = self.document(fid, path)
+                undo = c.get("update_undo")
+                if undo and undo["save"] == copy_update.saved_revision(c, mine):
+                    res["undoUpdate"] = undo["save"]
+                if (c.get("base_version") or 0) < sp["released_version"]:
+                    base = copy_update.read_revision(c, c["base"])
+                    paper = proposals.released_text(sp)
+                    if base != paper or c.get("base_version"):
+                        report = copy_update.Plan(base, mine, paper).report
+                        res["update"] = dict(changed=len(report["paper"]) + len(report["both"]), both=len(report["both"]))
+            except copy_update.Unmatched:
+                res["update"] = dict(unmatched=True)
+            except (proposals.Refused, ValueError):
+                pass  # The existing status and send form remain available.
         if t:
             th = self.threads.load(c["root"] + "/" + (c.get("doc") or sandbox.START))
             res["request"] = self.request_status(th, t)
@@ -2896,6 +3015,8 @@ def make_handler(store, port, public_host):
                     return self.send(200, store.ask(d.get("id"), usr, d))
                 if path == "/api/askread":
                     return self.send(200, store.ask_read(d.get("id"), usr, d.get("rid")))
+                if path == "/api/copyupdate":
+                    return self.send(200, store.copy_update(usr, d))
                 if path == "/api/copy":
                     act = d.get("action")
                     if act == "start": return self.send(200, store.copy_start(usr, d.get("doc"), d.get("paper")))

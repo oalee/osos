@@ -21,6 +21,7 @@
     "proposal_inbox": false,
     "public_copies": false,
     "public_live": false,
+    "copy_updates": false,
     "own_paper_from_this": false,
     "platform_proposals": false,
     "outside_delivery": false
