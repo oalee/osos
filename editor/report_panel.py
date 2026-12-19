@@ -1,6 +1,7 @@
 """Private, individual decisions. Recheck the live paper grant on every POST."""
 from html import escape as esc
 import json
+import os
 
 import auth
 import contributions
@@ -14,7 +15,8 @@ def enabled(store):
 
 
 def grants(store, user):
-    if (not enabled(store) or not isinstance(user, auth.PersonSession)
+    if (not enabled(store) or os.getenv("OSOS_MADE_BY", "person") != "person"
+            or not isinstance(user, auth.PersonSession)
             or not contributions.member(user) or features.identity(user).test):
         return {}
     allowed = dict(inbox.allowed(store, user))

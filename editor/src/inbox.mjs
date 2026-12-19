@@ -1,5 +1,6 @@
 // Only the inbox is bilingual. Submitted text keeps its original language.
 const words = {
+  aiOnly: ['AI-assisted only'], allGroups: ['All groups'],
   title: ['For you', 'برای شما'], waiting: ['Waiting for you', 'منتظر شما'], yours: ['Yours', 'کارهای شما'],
   empty: ['Nothing is waiting for you.', 'چیزی منتظر شما نیست.'],
   none: ['Nothing here yet.', 'هنوز چیزی اینجا نیست.'],
@@ -29,7 +30,7 @@ const words = {
 };
 
 export function forYou({ api, el, navigate, name, fa, count }) {
-  const w = key => words[key][fa ? 1 : 0];
+  const w = key => words[key][fa ? 1 : 0] ?? words[key][0];
   const button = (text, onclick) => el('button', { type: 'button', class: 'btn', onclick }, text);
   const line = text => el('p', { dir: 'auto' }, text);
   const panel = el('dialog', { class: 'for-you', 'aria-label': w('title'), dir: fa ? 'rtl' : 'ltr', lang: fa ? 'fa' : 'en' });
@@ -108,6 +109,7 @@ export function forYou({ api, el, navigate, name, fa, count }) {
       lanes.append(b);
     }
     let selection, current, actionButtons = {};
+    let aiOnly = false;
     const chosen = new Map();
     const batchButton = button('Review selected', reviewSelection);
     if (data.journeys) {
@@ -172,10 +174,19 @@ export function forYou({ api, el, navigate, name, fa, count }) {
       current = selection = null;
       actionButtons = {};
       for (const b of lanes.children) b.setAttribute('aria-pressed', b.dataset.lane === lane);
-      const shown = rows.filter(r => fits(r, lane));
+      const shown = rows.filter(r => fits(r, lane) && (!aiOnly || r.ai));
       if (largest) shown.sort((a, b) => b.size - a.size);
       const sort = button(largest ? 'Largest group first' : 'Oldest first', () => { largest = !largest; draw(); });
       list.replaceChildren(el('div', { class: 'fy-sort' }, shown.length + ' groups', sort));
+      if (rows.some(row => row.ai)) {
+        const filter = button(w(aiOnly ? 'allGroups' : 'aiOnly'), () => {
+          aiOnly = !aiOnly;
+          chosen.clear();
+          batchButton.textContent = 'Review selected';
+          draw();
+        });
+        list.children[0].append(filter);
+      }
       pane.replaceChildren(line(shown.length ? 'Open a group to review it.' : 'Nothing waiting here.'));
       if (!data.total && !data.errors.length) pane.replaceChildren(line('Nothing is waiting.' +
         (data.last ? ' Last answer ' + data.last + '.' : '')));

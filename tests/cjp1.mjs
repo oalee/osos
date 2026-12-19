@@ -17,7 +17,7 @@ function el(tag, attrs, ...children) {
 }
 globalThis.document = {body:el('body')};
 const queue = {journeys:true, admin:true, yours:[], errors:[], undo:[], lanes:['Quick'], reasons:['advertisement'],
-  waiting:['one','two'].map(group => ({group, kind:'wording', size:1, title:group, lane:'Quick', batch:['accept']}))};
+  waiting:['one','two'].map(group => ({group, ai:group === 'one' ? 1 : 0, kind:'wording', size:1, title:group, lane:'Quick', batch:['accept']}))};
 let posted;
 const api = async (path, body) => {
   if (body) posted = body;
@@ -28,6 +28,11 @@ await forYou({api, el, count:()=>{}, fa:false}).load(true);
 const work = document.body.querySelector('dialog').querySelector('section').children[0];
 const key = k => work.onkeydown({key:k,target:{matches:()=>false}});
 const find = text => work.querySelectorAll('button').find(b => (b.textContent || b.children[0]).startsWith(text));
+await find('AI-assisted only').click();
+assert.equal(work.querySelectorAll('.for-you-row').length,1);
+assert.ok(work.querySelector('.for-you-row').children[0].includes('AI-assisted 1'));
+await find('All groups').click();
+assert.equal(work.querySelectorAll('.for-you-row').length,2);
 for (const k of 'jxjx') { key(k); await Promise.resolve(); }
 await find('Review selected (2)').click();
 assert.equal(work.querySelectorAll('del').length,2);

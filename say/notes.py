@@ -145,7 +145,7 @@ def submit(path, lang, kind, place, values):
     return append_private(path, lang, kind, place, values)
 
 
-def append_private(path, lang, kind, place, values, *, pages=None):
+def append_private(path, lang, kind, place, values, *, pages=None, receipt_hash=None):
     """Write a private note after its form-specific validation and privacy check."""
     with locked(path, True) as rows:
         previous = matches(rows, kind, place)
@@ -178,10 +178,10 @@ def append_private(path, lang, kind, place, values, *, pages=None):
             raise ValueError()
         row = dict(project='note', private=True, id='n-' + secrets.token_hex(12),
                    group=previous[0]['group'] if previous else secrets.token_hex(12),
-                   receipt_hash=receipts.digest(code), lang=lang, kind=kind, part=place, target=place,
+                   receipt_hash=receipt_hash or receipts.digest(code), lang=lang, kind=kind, part=place, target=place,
                    time=datetime.now(timezone.utc).date().isoformat(), **values)
         persist(path, rows, row, prior)
-        return code
+        return None if receipt_hash else code
 
 
 def persist(path, rows, row, prior):

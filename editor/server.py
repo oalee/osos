@@ -2804,6 +2804,8 @@ def make_handler(store, port, public_host):
         def do_GET(self):
             try:
                 self.guard()
+                if "Authorization" in self.headers:
+                    raise Api(403, "Agent credentials are draft-only")
                 u = urlparse(self.path)
                 if match := public_copies.ROUTE.fullmatch(u.path):
                     if not limits.ok(("copies", self.client()), 60):
@@ -3023,6 +3025,14 @@ def make_handler(store, port, public_host):
             try:
                 self.guard()
                 path = urlparse(self.path).path
+                if "Authorization" in self.headers:
+                    if self.path != "/api/agent/draft" or not accounts.DB:
+                        raise Api(403, "Agent credentials are draft-only")
+                    if self.headers["Authorization"].startswith("Bearer assistant."):
+                        import assistant_drafts
+                        if not limits.ok(("assistant", self.client()), 60):
+                            raise Api(429, "Slow down")
+                        return assistant_drafts.receive(self, store)
                 if match := public_copies.ROUTE.fullmatch(path):
                     if not limits.ok(("copies", self.client()), 60):
                         raise Api(429, "Slow down")

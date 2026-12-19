@@ -22,7 +22,7 @@ SESSION = "__Host-osos_session"
 CSRF = "__Host-osos_form"
 SETUP = "__Host-osos_setup"
 ACTIONS = {"confirm", "login", "signup", "recover", "profile", "password", "delete", "logout", "everywhere",
-           "report", "inbox", "copy", "patch-code", "contributions", "reports"}
+           "report", "inbox", "copy", "patch-code", "contributions", "reports", "assistant"}
 COPY = re.compile(r"/edit/\?do=copy&paper=([a-z0-9-]+)&lang=(en|fa)(?:#(p-[a-z0-9-]+-[1-9][0-9]*))?")
 
 
@@ -144,13 +144,15 @@ def copy_reader(shell, rows, fa):
 
 
 def page(request, route, store, api_error):
-    import journey_account, report_panel
+    import assistant_drafts, journey_account, report_panel
     if not accounts.enabled() or "Authorization" in request.headers:
         return request.send(404, {})
     action = route.path.removeprefix("/account/").rstrip("/")
     mode = ids.signup_mode(store.cfg)
     if action == "join" and mode == "open":
         action = "signup"
+    if action == "assistant" and (request.command != "POST" or not assistant_drafts.enabled(store)):
+        return request.send(404, {})
     if action == "reports" and (request.command != "POST" or not report_panel.enabled(store)):
         return request.send(404, {})
     if action == "contributions" and (request.command != "POST" or not journey_account.stewards.active(store)):
@@ -164,8 +166,8 @@ def page(request, route, store, api_error):
     target = destination(targets[0], "", store) if len(targets) == 1 else ""
     if not action and not target and len(targets) == 1 and COPY.fullmatch(targets[0]):
         return request.send(404, {})
-    def t(en, persian):
-        return persian if fa else en
+    def t(en, persian=None):
+        return persian if fa and persian is not None else en
 
     session = cookie(request, SESSION)
     if request.command == "GET" and not action and COPY.fullmatch(target):
@@ -205,7 +207,7 @@ def page(request, route, store, api_error):
         size = request.headers.get("Content-Length", "")
         if (request.headers.get("Transfer-Encoding") or len(request.headers.get_all("Content-Length", [])) != 1
                 or len(request.headers.get_all("Origin", [])) != 1
-                or not action or not size.isdecimal() or len(size) > 5 or not 0 < int(size) <= 16384
+                or not action or not size.isdecimal() or len(size) > 5 or not 0 < int(size) <= (49152 if action == "assistant" else 16384)
                 or request.headers.get_content_type() != "application/x-www-form-urlencoded"
                 or request.headers.get("Origin") != "https://" + request.headers["Host"]
                 or not nonce):
@@ -237,6 +239,18 @@ def page(request, route, store, api_error):
                          f'<title>{heading}</title><link rel="stylesheet" href="/account/style.css">'
                          f'<main><h1>{heading}</h1><p>{hint}</p><code dir="ltr">{code}</code></main></html>')
             return request.send(200, page_html.encode(), "text/html; charset=utf-8", headers)
+        if action == "assistant":
+            form.pop("next", None)
+            try:
+                result = assistant_drafts.handle(store, session, form)
+            except OverflowError:
+                return request.send(429, {"error": t("Draft limit reached.")})
+            except (ValueError, KeyError, PermissionError, OSError, sqlite3.Error):
+                return request.send(400, {"error": t("Check your draft and reopen it from your account.")})
+            if result is None:
+                return redirect(request, "/account/" + suffix + "#assistants")
+            html = assistant_drafts.response(result, t, csrf(nonce, session, action), suffix, lang)
+            return request.send(200, html, "text/html; charset=utf-8", headers)
         if action == "reports":
             form.setdefault("op", "save")
             try:
@@ -485,6 +499,7 @@ def page(request, route, store, api_error):
                 for number, in db.execute("SELECT number FROM patch_pages WHERE uid=? ORDER BY number DESC LIMIT 20",
                                           (user["id"],)):
                     body += f'<p><a href="{patches.url(lang, number)}">' + t("Code proposal", "پیشنهاد کد") + f' {number}</a></p>'
+        body += assistant_drafts.panel(store, user, t, form_html)
         if report_panel.enabled(store):
             body += report_panel.panel(store, user, form_html)
         if journey_account.available(store, user):

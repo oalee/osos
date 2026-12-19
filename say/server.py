@@ -530,6 +530,8 @@ class H(BaseHTTPRequestHandler):
             return self.send(503, {"error": "Requests unavailable."})
 
     def do_POST(self):
+        if "Authorization" in self.headers:
+            return self.send(403, {"error": "Draft credentials cannot send."})
         if self.path.split("?")[0].rstrip("/") != "/say" and self.path != "/contribute/status/":
             return self.send(404, {"error": "not found"})
         try:
@@ -560,6 +562,11 @@ class H(BaseHTTPRequestHandler):
         if clean(d.get("website", ""), 200):           # honeypot: looks like success, stores nothing
             return self.send(200, {"ok": True, "time": now.strftime("%H:%M")})
         project, part, kind = (clean(d.get(k, ""), 60) for k in ("project", "part", "kind"))
+        if kind in ("reason", "answer", "metoo") and (
+                os.getenv("OSOS_MADE_BY", "person") != "person" or d.get("ai") or d.get("ai_model")
+                or d.get("role") in ("ai", "agent") or d.get("made_by") in ("ai", "agent")
+                or isinstance(d.get("flags"), dict) and d["flags"].get("ai")):
+            return self.send(403, {"error": "A person must send this."})
         if project == "problems" and kind in ("newproblem", "metoo") and chipin_value("journeys") == "true":
             return self.send(409, {"project":"open", "kind":"problem" if kind == "newproblem" else "metoo",
                                    "url":"/say"})
