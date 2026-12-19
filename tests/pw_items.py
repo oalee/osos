@@ -2,12 +2,14 @@
 
 Run python3 -B tests/pw_items.py. Requests stay in the fixture route handler.
 """
+import json
 from pathlib import Path
 import tempfile
 from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright, expect
 from test_items_index import items, generate, ROOT
+from item_service import navigation
 
 
 def fixture(dist):
@@ -18,7 +20,9 @@ def fixture(dist):
             group[-1].update(state='done',title='A unique closed title',title_fa='یک پاسخ یکتا')
         rows.extend(group)
     items.build(dist,rows,preview=True)
-    for path,files in {'/assets/osos-topbar.css':['topbar.css','look.css'],'/en/_app/shell.css':['shell.css']}.items():
+    for path,files in {'/assets/osos-topbar.css':['topbar.css','look.css'],
+                       '/assets/osos-topbar.js':['topbar.js','reader-help.js'],
+                       '/en/_app/shell.css':['shell.css']}.items():
         items.write(dist,path,'\n'.join((ROOT/'shell'/f).read_text() for f in files))
     for lang in ('en','fa'):
         for r in rows:
@@ -29,7 +33,8 @@ def fixture(dist):
 
 def run(browser,dist,lang,width):
     ctx = browser.new_context(viewport=dict(width=width,height=812),is_mobile=width==375,
-                              has_touch=width==375,service_workers='block')
+                              has_touch=width==375,service_workers='block',color_scheme='light')
+    ctx.add_init_script('window.OSOS_NAV='+json.dumps(navigation(lang)))
     ctx.set_default_timeout(5000)
     p = ctx.new_page()
     errors = []
@@ -37,6 +42,8 @@ def run(browser,dist,lang,width):
     def route(req):
         url = urlsplit(req.request.url)
         assert req.request.method=='GET' and url.netloc=='items.invalid'
+        if url.path=='/api/me':
+            return req.fulfill(json={'signed_in':False,'signup':'open'})
         path = dist/url.path.lstrip('/')
         if path.is_dir():
             path /= 'index.html'
@@ -60,9 +67,32 @@ def run(browser,dist,lang,width):
         draft = 'پیش‌نویس هوش مصنوعی' if lang=='fa' else 'AI draft'
         assert p.inner_text('main').count(draft)==1 and draft not in p.inner_text('.item-list')
         expect(p.locator('.finder')).to_be_visible()
+        expect(p.locator('#options select[name=sort]')).to_be_in_viewport()
+        if lang=='en':
+            expect(p.locator('.quick-topics a:visible')).to_have_count(2 if width==375 else 4)
+            expect(p.locator('.item-row h2').first).to_be_in_viewport(ratio=1)
+            if name=='ideas':
+                expect(p.locator('.item-jump a')).to_be_in_viewport()
+            colors = []
+            for theme in ('light','dark'):
+                expect(p.locator('html')).to_have_attribute('data-theme',theme)
+                palette = p.evaluate("""() => {
+                    const css=s=>getComputedStyle(document.querySelector(s))
+                    return ['body','#osos-bar','.item-list','.finder input','.finder button']
+                      .map(s=>css(s).backgroundColor).concat(css('.quick-topics a').color)
+                }""")
+                assert palette[0]==palette[1] and palette[2]==palette[3] and palette[4]==palette[5],palette
+                colors.append(palette)
+                p.click('#ob-theme')
+            assert all(a!=b for a,b in zip(*colors))
         assert p.evaluate("getComputedStyle(document.querySelector('h1')).fontSize") == ('28px' if width==375 else '44px')
         if name=='problems':
             expect(p.locator('.item-pages')).to_have_count(0)
+            if lang=='en':
+                p.select_option('#options select','discussed')
+                expect(p.locator('[role=status]')).to_contain_text('No public replies')
+                p.select_option('#options select','help')
+                expect(p.locator('.item-row').last).to_contain_text('Needs review')
             q = p.locator('.finder input')
             q.fill('يادگيري' if lang=='fa' else 'Learning')
             expect(p.locator('#item-hints')).to_be_visible()
@@ -73,7 +103,7 @@ def run(browser,dist,lang,width):
             continue
         if width==375:
             p.click('#filter')
-            p.click('dialog details:first-child > summary')
+            p.click('dialog #options > details:first-of-type > summary')
             p.check('dialog [name=area][value=science]')
             p.click('#apply')
             expect(p.locator('#chips button')).to_have_count(1)

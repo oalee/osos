@@ -45,7 +45,7 @@ def benchmark(db,size,rounds):
     assert n==size
     areas = list(items.AREAS)
     cursor = {}
-    timings = {k:[] for k in ('browse','search','facets')}
+    timings = {k:[] for k in ('browse','search','facets','discussed','help')}
     html_times = {k:[] for k in timings}
     for i in range(rounds):
         kind = ('idea','question','problem')[i%3]
@@ -58,6 +58,8 @@ def benchmark(db,size,rounds):
             search = 'يادگيري' if lang=='fa' else 'learning'
             c.search.cache_clear()
         for case,params in [('browse',{'cursor':[cursor.get(kind,'')]}),
+                            ('discussed',{'sort':['discussed']}),
+                            ('help',{'sort':['help']}),
                             ('search',{'q':[search]}),
                             ('facets',{'area':[areas[i%5]],'tab':['help'],
                                        'needs':[['sources','check','view'][i%3]],'project':[f'school-{i%43}']})]:
@@ -72,6 +74,8 @@ def benchmark(db,size,rounds):
             assert page.count('class="item-row"')==len(result['rows'])
             if case=='browse':
                 cursor[kind] = result['cursor']
+            if case in ('discussed','help'):
+                assert result['rows']==items.order(result['rows'],case)
             if size>=1_000_000:
                 assert result['rows'],(case,i)
             assert len(result['rows'])<=items.SIZE
