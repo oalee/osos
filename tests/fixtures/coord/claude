@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+[ "$1" = -p ] && [ "$3" = stream-json ] || exit 3
+prompt=$(cat)
+echo 'fake Claude' >&2
+case "$prompt" in
+  'Task WARN.'*) echo '{"type":"rate_limit_event","rate_limit_info":{"status":"allowed_warning"}}'; exit 1;;
+  'Task BAD.'*) echo 'Usage limit!'; exit 1;;
+  'Task OK.'*) echo '{"type":"result","is_error":false,"result":"ACCEPTANCE_PASSED"}'; exit 0;;
+  'Task STDERR.'*) echo '{"type":"rate_limit_event","rate_limit_info":{"status":"rejected"}}' >&2; exit 1;;
+esac
+echo '{"type":"rate_limit_event","rate_limit_info":{"status":"rejected","errorCode":"credits_required"}}'
+echo '{"type":"result","is_error":true}'
+exit 1

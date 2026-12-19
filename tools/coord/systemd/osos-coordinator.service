@@ -1,0 +1,10 @@
+[Unit]
+Description=OSOS local draft queue (proposal, disabled by default)
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/claude/osos
+Environment=PATH=%h/.local/bin:/usr/bin:/bin
+Environment=OSOS_COORD_RUN=0
+UMask=0077
+ExecStart=%h/claude/osos/tools/coord/coordinator.sh -j 4

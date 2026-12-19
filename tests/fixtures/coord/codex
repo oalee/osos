@@ -1,0 +1,14 @@
+#!/bin/bash
+set -eu
+[ "$1 $2 $3 $4 $5" = "exec -m gpt-6.3-astra -c model_reasoning_effort=xhigh" ]
+[ "$6 $7 $8 $9" = "--skip-git-repo-check -s workspace-write -C" ]
+[ "${11}" = --add-dir ] && [ "${13}" = --add-dir ] && [ "${!#}" = - ] || exit 3
+prompt=$(cat)
+echo 'fake Codex' >&2
+case "$prompt" in *'COMMON FIXTURE'*'Acceptance check'*) ;; *) exit 4;; esac
+case "$prompt" in
+  'Task BOTH.'*) echo 'ERROR: usage_limit_reached' >&2; exit 1;;
+  'Task FAIL.'*) exit 1;;
+  'Task PARTIAL.'*) echo 'Tests failed'; exit 0;;
+esac
+echo 'ACCEPTANCE_PASSED'
