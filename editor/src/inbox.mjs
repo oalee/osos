@@ -102,9 +102,70 @@ export function forYou({ api, el, navigate, name, fa, count }) {
       b.dataset.lane = key;
       lanes.append(b);
     }
-    let selection;
+    let selection, current, actionButtons = {};
+    const chosen = new Map();
+    const batchButton = button('Review selected', reviewSelection);
+    if (data.journeys) {
+      footer.append(batchButton, line('j/k move · x select · a accept · r return · d decline · m assign · u undo'));
+      if (data.digest?.length) {
+        const digest = el('details', {}, el('summary', {}, 'Daily decisions and follow-ups'));
+        for (const item of data.digest) {
+          const row = line([item.day, item.scope, item.kind, item.action].filter(Boolean).join(' · '));
+          if (item.reopen) row.append(button('Reopen', () => send(row, {reopen:item.ticket})));
+          if (item.claimed) {
+            const text = el('input', {maxlength:'300', placeholder:'Follow-up request'});
+            row.append(text, button('Ask contributor', () => send(row, {ask:item.ticket, text:text.value})));
+          }
+          digest.append(row);
+        }
+        area.append(digest);
+      }
+      area.onkeydown = event => {
+        if (event.ctrlKey || event.altKey || event.metaKey || event.target.matches('input, textarea, select')) return;
+        const buttons = Array.from(list.querySelectorAll('.for-you-row'));
+        const key = event.key;
+        if (['j','k'].includes(key) && buttons.length) {
+          const i = buttons.indexOf(selection);
+          buttons[Math.max(0, Math.min(buttons.length - 1, i + (key === 'j' ? 1 : -1)))].click();
+          selection.scrollIntoView({block:'nearest'});
+        } else if (key === 'x' && current?.batch.length) toggle(current);
+        else if (key === 'u' && data.undo.length) send(footer, {undo:data.undo[0].operation});
+        else actionButtons[({a:'accept', r:'return', d:'decline', m:'assign'})[key]]?.click();
+      };
+    }
+    function toggle(row) {
+      if (chosen.has(row.group)) chosen.delete(row.group);
+      else chosen.set(row.group, row);
+      batchButton.textContent = 'Review selected (' + chosen.size + ')';
+      const tick = list.querySelector('[data-group="' + row.group + '"]');
+      if (tick) tick.checked = chosen.has(row.group);
+    }
+    async function reviewSelection() {
+      const selected = [...chosen.values()];
+      if (!selected.length) return;
+      current = selection = null;
+      const batch = [];
+      const items = [];
+      let actions = selected[0].batch;
+      let recommend = false;
+      pane.replaceChildren(line('Loading…'));
+      try {
+        for (const row of selected) {
+          const detail = await api('api/inbox?group=' + row.group);
+          batch.push({group:row.group, opened:detail.opened});
+          items.push(...detail.items);
+          recommend ||= detail.recommend;
+          actions = actions.filter(x => row.batch.includes(x) && detail.actions.includes(x));
+        }
+      } catch { problem(pane); return; }
+      if (selection || version !== generation) return;
+      if (items.length > 50) actions = actions.filter(x => !['decline','return'].includes(x));
+      show({kind:'Selected',size:items.length}, {items, actions, recommend, batch, source:'note',
+        reasons:data.reasons});
+    }
     function draw() {
-      selection = null;
+      current = selection = null;
+      actionButtons = {};
       for (const b of lanes.children) b.setAttribute('aria-pressed', b.dataset.lane === lane);
       const shown = rows.filter(r => fits(r, lane));
       if (largest) shown.sort((a, b) => b.size - a.size);
@@ -119,6 +180,10 @@ export function forYou({ api, el, navigate, name, fa, count }) {
         b.className = 'for-you-row';
         b.append(el('span', { dir: 'auto' }, row.title),
           el('small', {}, el('bdi', {}, row.target), row.day, row.late ? 'Past promise' : ''));
+        if (data.journeys && row.batch.length) {
+          const tick = el('input', {type:'checkbox', 'data-group':row.group, checked:chosen.has(row.group), onchange:() => toggle(row)});
+          list.append(el('label', {}, tick, ' Select ' + row.kind));
+        }
         list.append(b);
       }
       list.scrollTop = 0;
@@ -144,12 +209,19 @@ export function forYou({ api, el, navigate, name, fa, count }) {
     async function reviewGroup(row, entry) {
       selection?.setAttribute('aria-pressed', false);
       selection = entry;
+      current = row;
+      actionButtons = {};
       entry.setAttribute('aria-pressed', true);
       pane.replaceChildren(line('Loading…'));
       let detail;
       try { detail = await api('api/inbox?group=' + row.group); }
       catch { if (entry === selection) { pane.replaceChildren(); problem(pane); } return; }
       if (version !== generation || entry !== selection || !pane.isConnected) return;
+      if (data.admin && row.batch?.length) detail.actions.push('assign');
+      show(row, detail);
+    }
+    function show(row, detail) {
+      actionButtons = {};
       pane.replaceChildren(el('h3', {}, row.kind + ' ×' + row.size));
       for (const [i, item] of detail.items.entries()) {
         if (row.size > 1) pane.append(el('h4', {}, (i + 1) + ' of ' + row.size));
@@ -160,36 +232,50 @@ export function forYou({ api, el, navigate, name, fa, count }) {
       const controls = el('div', { class: 'fy-controls' });
       const form = el('div');
       pane.append(controls, form);
-      const labels = { accept: detail.source === 'report' ? 'Accept, fix later' : 'Accept',
+      if (detail.recommend) pane.append(line('Recommendation only. An author must decide.'));
+      const labels = { merge:'Merge', publish:'Publish', removed:'Removed', kept:'Kept', assign:'Assign',
+        remove:'Confirm name removal', opinion:'Give second opinion', answer:'Answer', already:'Already answered',
+        accept: detail.source === 'report' ? 'Accept, fix later' : 'Accept',
         decline: 'Not accepted', return: 'Return', invite: 'Invite', resolve: 'Resolve' };
       for (const action of detail.actions) {
-        controls.append(button(labels[action] + '…', () => {
+        actionButtons[action] = button(labels[action] + '…', () => {
           form.replaceChildren();
+          const suggested = detail.items[0]?.recommended?.find(r => r.action === action);
           const coded = action === 'decline' && ['open', 'note'].includes(detail.source);
           const required = !coded && (['decline', 'return'].includes(action) || detail.source === 'report' || row.kind === 'code');
           const reason = el('select', {}, el('option', { value: '' }, 'Choose a reason'),
             ...detail.reasons.map(x => el('option', {value:x}, x.replaceAll('-', ' '))));
           if (coded) form.append(el('label', {}, 'Reason (required)', reason));
           const note = el('textarea', { maxlength: '300', rows: '3', dir: 'auto' });
-          const label = action === 'decline' && !coded ? 'Reason (required)' :
+          const label = ({merge:'Surviving problem or idea', remove:'Changed page links, separated by spaces',
+            opinion:'Second opinion', answer:'Answer for every asker', already:'Link to the answer',
+            assign:'Account handle or scope'})[action] || (action === 'decline' && !coded ? 'Reason (required)' :
             action === 'accept' && row.kind === 'code' ? 'Reason (required)' :
             action === 'accept' && detail.source === 'report' ? 'Public summary (required). Use your own words.' :
-            action === 'return' ? 'What to change (required)' : 'A sentence for the sender (optional)';
+            action === 'return' ? 'What to change (required)' : 'A sentence for the sender (optional)');
           if (action !== 'resolve') form.append(el('label', {}, label, note));
-          const confirm = button('Confirm · ' + labels[action] + ' ×' + row.size, () =>
-            send(pane, { group: row.group, opened: detail.opened, action, reason: reason.value, note: note.value }));
+          const confirm = button((detail.recommend ? 'Recommend · ' : 'Confirm · ') + labels[action] + ' ×' + row.size, () =>
+            send(pane, { ...(detail.batch ? {batch: detail.batch} : {group:row.group, opened:detail.opened}), action, reason: reason.value, note: note.value }));
           const preview = line('');
           if (action === 'decline') form.append(preview);
           const validate = () => {
-            confirm.disabled = (coded && !reason.value) || (required && !note.value.trim());
-            preview.textContent = ['Not accepted', reason.value.replaceAll('-', ' '), note.value.trim()]
+            const needsText = required || data.journeys && (reason.value === 'already-said' ||
+              ['answer','already','merge','assign','remove','opinion'].includes(action));
+            confirm.disabled = (coded && !reason.value) || (needsText && !note.value.trim());
+            preview.textContent = data.journeys && reason.value === 'already-said' && !note.value.trim() ?
+              'Include the page link in your reply.' : ['Not accepted', reason.value.replaceAll('-', ' '), note.value.trim()]
               .filter(Boolean).join(' · ');
           };
+          if (suggested && !detail.batch && row.size === 1) {
+            reason.value = suggested.reason;
+            note.value = suggested.note;
+          }
           reason.onchange = note.oninput = validate;
           validate();
           form.append(confirm, button('Cancel', () => form.replaceChildren()));
           (coded ? reason : action === 'resolve' ? confirm : note).focus();
-        }));
+        });
+        controls.append(actionButtons[action]);
       }
       pane.scrollTop = 0;
       pane.focus();

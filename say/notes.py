@@ -41,7 +41,10 @@ def enabled(settings, site='live'):
         if (config.get('features', config).get('reader_reports') is True and promise(settings) > 0
                 and settings.get('receipt_withdraw') is True and isinstance(kinds, list)
                 and (not pause or date.fromisoformat(str(pause)) <= date.today())):
-            return set(KINDS).intersection(kinds)
+            allowed = set(KINDS)
+            if settings.get("journeys") is True and config.get("features", {}).get("journeys") is True:
+                allowed.update(("ask", "check"))
+            return allowed.intersection(kinds)
     except (AttributeError, OSError, TypeError, KeyError, ValueError):
         pass
     return set()
@@ -100,7 +103,9 @@ def scan(values):
     words = privacy_scan.words()
     if not words:
         raise PermissionError()
-    for key in ('text', 'source', 'credit', 'ai_model','target'):
+    for key in ("text", "source", "credit", "ai_model", "target", "location", "old"):
+        if key not in values:
+            continue
         value = privacy_scan.norm(unquote(values[key]))
         if (any(word in value for word in words) or re.search(
                 r'[@<>]|(?:twitter|x|instagram|facebook)\.com/|t\.(?:me|co)/|(?:\d{1,3}\.){3}\d{1,3}', value)
