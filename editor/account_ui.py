@@ -1,20 +1,25 @@
 """Small server-rendered account pages. No third-party assets, storage or scripts."""
 import hmac
+import difflib
+import json
 from html import escape as esc
 from http.cookies import SimpleCookie
 import os
 import sqlite3
+import secrets
 import re
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, urlencode, urlparse
 
 import accounts
 import auth
+import contributions
 import identity as ids
 
 SESSION = "__Host-osos_session"
 CSRF = "__Host-osos_form"
 SETUP = "__Host-osos_setup"
-ACTIONS = {"confirm", "login", "signup", "recover", "profile", "password", "delete", "logout", "everywhere"}
+ACTIONS = {"confirm", "login", "signup", "recover", "profile", "password", "delete", "logout", "everywhere",
+           "report", "inbox"}
 
 
 def cookie(request, key):
@@ -47,7 +52,13 @@ def me(request, store):
     session = cookie(request, SESSION)
     user = auth.user_for_cookie(session)
     if not user or not user.get("account"):
-        return request.send(200, {"signed_in": False})
+        info = {"signed_in": False}
+        if ids.signup_mode(store.cfg) == "open":
+            info["signup"] = "open"
+            paper = parse_qs(urlparse(request.path).query).get("paper")
+            if paper and any(paper == [sp["slug"]] for _, sp in contributions.spaces(store)):
+                info["may_copy"] = True
+        return request.send(200, info)
     waiting = None
     if store.cfg.get("features", {}).get("inbox"):
         try:
@@ -68,10 +79,12 @@ def me(request, store):
     headers = [set_cookie(CSRF, nonce, 3600)]
     with accounts.connect() as db:
         ready = not db.execute("SELECT dirty FROM accounts WHERE id=?", (user["id"],)).fetchone()[0]
+        scopes = contributions.moderators(store, user)
+        extra = {"moderation": contributions.waiting(db, scopes, count=True)} if scopes else {}
     return request.send(200, dict(signed_in=True, handle=user["account"], display_name=user["name"],
                                   platform_proposals=features.enabled(store.cfg, "platform_proposals"),
                                   test_account=user["test"], waiting=waiting, can_decide=can_decide, can_edit=bool(available),
-                                  profile_ready=ready, logout_csrf=csrf(nonce, session, "logout")), headers=headers)
+                                  profile_ready=ready, logout_csrf=csrf(nonce, session, "logout"), **extra), headers=headers)
 
 
 def invitation_info(setup, t):
@@ -88,22 +101,26 @@ def invitation_info(setup, t):
         "<p>" + esc(line) + "</p>" for line in lines)
 
 
-def destination(value, fallback):
+def destination(value, fallback, store=None):
+    match = re.fullmatch(r"/edit/#fork=([a-z0-9-]+)&lang=(en|fa)", value)
+    if store and match and any(sp["slug"] == match[1] for _, sp in contributions.spaces(store)):
+        return value
     if re.fullmatch(r"/(?:en|fa|edit)/(?:[a-zA-Z0-9._-]+/)*", value) and ".." not in value:
         return value
     return fallback
 
 
-def page(request, route):
+def page(request, route, store, api_error):
     if not accounts.enabled() or "Authorization" in request.headers:
         return request.send(404, {})
     action = route.path.removeprefix("/account/").rstrip("/")
+    mode = ids.signup_mode(store.cfg)
     if action and action not in ACTIONS:
         return request.send(404, {})
     fa = parse_qs(route.query).get("lang") == ["fa"]
     lang = "fa" if fa else "en"
     suffix = "?lang=fa" if fa else ""
-    target = destination(parse_qs(route.query).get("next", [""])[0], "")
+    target = destination(parse_qs(route.query).get("next", [""])[0], "", store)
     def t(en, persian):
         return persian if fa else en
 
@@ -114,6 +131,7 @@ def page(request, route):
                 "base-uri 'none'; frame-ancestors 'none'")]
     error = ""
     codes = []
+    suggested_name = suggested_handle = ""
     if request.command == "POST":
         size = request.headers.get("Content-Length", "")
         if (request.headers.get("Transfer-Encoding") or len(request.headers.get_all("Content-Length", [])) != 1
@@ -132,11 +150,31 @@ def page(request, route):
         if len(values) != len(form) or not hmac.compare_digest(
                 form.pop("csrf", "").encode(), csrf(nonce, session, action).encode()):
             return request.send(403, {})
-        target = destination(form.get("next", ""), "")
+        target = destination(form.get("next", ""), "", store)
+        if action in ("report", "inbox"):
+            actor = auth.user_for_cookie(session)
+            if not contributions.member(actor):
+                return request.send(403, {})
+            if action == "inbox":
+                contributions.decision(store, actor, form, api_error, session)
+                return redirect(request, "/account/inbox/" + suffix)
+            with accounts.connect(write=True) as db:
+                ok = contributions.report(db, actor, form.get("handle", ""), form.get("reason", ""))
+            if not ok:
+                return request.send(429, {})
+            return redirect(request, "/account/report/?sent=1" + ("&lang=fa" if fa else ""))
+        if action == "signup" and mode == "open" and form.get("suggest") == "yes":
+            # No availability query and no password or setup code echoed back.
+            suggested_name = form.get("name", "").strip()[:40]
+            key = ids.account_names.login_key(suggested_name)
+            suggested_handle = re.sub("[^a-z0-9]+", "-", key)[:32].strip("-")
+            if not ids.valid_handle(suggested_handle):
+                suggested_handle = "reader-" + secrets.token_hex(4)
+    if request.command == "POST" and not suggested_handle:
         if action == "signup" and setup and not form.get("invite"):
             form["invite"] = setup
         with accounts.connect(write=True) as db:
-            result = ids.submit(db, action, form, session, request.client())
+            result = ids.submit(db, action, form, session, request.client(), mode=mode, nonce=nonce)
             if result and result[0]:
                 persistent = db.execute("SELECT persistent FROM sessions WHERE digest=?",
                                         (ids.digest(result[0]),)).fetchone()[0]
@@ -148,6 +186,9 @@ def page(request, route):
             if action in ("signup", "profile"):
                 error = t("Check the invitation and field rules. Try a different pen name or profile address.",
                           "دعوت و ضوابط را بررسی کنید. نام قلمی یا نشانی نمایهٔ دیگری را امتحان کنید.")
+                if mode == "open":
+                    error = t("Check the answer and your details. Try another pen name or address. After repeated attempts, wait and try again.",
+                              "پاسخ و اطلاعات را بررسی کنید. نام قلمی یا نشانی دیگری را امتحان کنید. پس از چند تلاش کمی صبر کنید.")
                 if action == "profile":
                     error = t("Check the pen name and remove links, addresses or private details.",
                               "نام قلمی را بررسی و پیوندها، نشانی‌ها و اطلاعات خصوصی را حذف کنید.")
@@ -178,19 +219,22 @@ def page(request, route):
         return redirect(request, "/account/" + suffix, headers)
 
     def link(path, label):
-        return f'<a href="/account/{path}/{suffix}">{label}</a>'
+        query = suffix
+        if target and path in ("signup", "login", "recover"):
+            query += ("&amp;" if query else "?") + urlencode({"next": target})
+        return f'<a href="/account/{path + "/" if path else ""}{query}">{label}</a>'
 
     def field(name, label, kind="text", value="", attrs="", optional=False):
         required = "" if optional else " required"
         return (f'<label>{label}<input type="{kind}" name="{name}" value="{esc(value)}" '
                 f'{attrs}{required}></label>')
 
-    def form_html(path, content, button):
+    def form_html(path, content, button, extra=""):
         if target:
             content += f'<input type="hidden" name="next" value="{esc(target)}">'
         return (f'<form method="post" action="/account/{path}/{suffix}">'
                 f'<input type="hidden" name="csrf" value="{csrf(nonce, session, path)}">'
-                f'{content}<button type="submit">{button}</button></form>')
+                f'{content}<button type="submit">{button}</button>{extra}</form>')
 
     login = t("Sign in", "ورود")
     signup = t("Join OSOS", "پیوستن به اوسوس")
@@ -201,7 +245,8 @@ def page(request, route):
     change = t("Change password", "تغییر رمز")
     settings = t("Your account", "حساب شما")
     label = t("Profile address", "نشانی نمایه") if action == "signup" else t("Pen name or profile address", "نام قلمی یا نشانی نمایه")
-    handle = field("handle", label, attrs='dir="auto" autocomplete="username" autocapitalize="none" maxlength="40"')
+    handle = field("handle", label, value=suggested_handle,
+                   attrs='dir="auto" autocomplete="username" autocapitalize="none" maxlength="40"')
     pen = t("Pen name", "نام قلمی")
     current = field("current", t("Current password", "رمز کنونی"), "password", attrs='autocomplete="current-password"')
     new = field("password", t("New password", "رمز تازه") + t(" (minimum %d characters)", " (حداقل %d نویسه)") % ids.MIN_PASSWORD,
@@ -211,7 +256,7 @@ def page(request, route):
         body = '<p>' + t("Shown only once. Save these somewhere private. Using one replaces the whole set.",
                          "فقط یک بار نمایش داده می‌شوند. در جای امنی نگه دارید. استفاده از یک کد همهٔ آن‌ها را جایگزین می‌کند.") + '</p>'
         body += '<pre dir="ltr">' + "\n".join(codes) + '</pre>'
-        if action == "signup":
+        if action == "signup" and not target:
             with accounts.connect() as db:
                 if db.execute("""SELECT 1 FROM sessions JOIN roles USING(uid)
                                  WHERE digest=? AND role!='reader'""", (ids.digest(session),)).fetchone():
@@ -231,23 +276,68 @@ def page(request, route):
     elif action == "signup":
         title = signup
         invitation = field("invite", t("Invitation code", "کد دعوت"), attrs='autocomplete="off" dir="ltr"',
-                           optional=ids.SIGNUP == "open" or bool(setup))
+                           optional=mode == "open" or bool(setup))
         if setup:
             invitation = invitation_info(setup, t) + (
                 '<details><summary>' + t("Use a different code", "استفاده از کد دیگر") + '</summary>' + invitation + '</details>')
+        elif mode == "open":
+            invitation = ('<details><summary>' + t("I have an invitation", "دعوت‌نامه دارم")
+                          + '</summary>' + invitation + '</details>')
+        check = ""
+        if mode == "open":
+            invitation = '<p>' + t(
+                "Joining is free. Make your own copy of an open paper and send a change for review. Your first contribution stays private until the author accepts it.",
+                "عضویت رایگان است. از مقالهٔ باز نسخهٔ خودتان را بسازید و تغییر را برای بررسی بفرستید. نخستین مشارکت تا پذیرش نویسنده خصوصی می‌ماند.") + '</p>' + invitation
+            invitation += '<aside>' + t(
+                "For your first seven days you can send up to %d proposals, comments or replies in total per 24 hours. Next, save eight recovery codes.",
+                "در هفت روز نخست، در هر ۲۴ ساعت در مجموع تا %d پیشنهاد، نظر یا پاسخ می‌توانید بفرستید. در گام بعد هشت کد بازیابی را نگه دارید.") % contributions.NEW_DAILY + '</aside>'
+            a, b, ticket = ids.challenge(nonce)
+            check = (f'<input type="hidden" name="challenge" value="{ticket}">' +
+                     field("answer", t("What is", "حاصل جمع") + f' <bdi dir="ltr">{a} + {b}</bdi> ' + t("?", "چند است؟"),
+                           attrs='inputmode="numeric" maxlength="2" autocomplete="off"'))
         info = t("Choose a pen name of 2–40 characters. Your public profile address is permanent. Use 3–32 lowercase English letters, numbers or hyphens, beginning with a letter. No email needed.",
                  "نام قلمی با ۲ تا ۴۰ نویسه انتخاب کنید. نشانی عمومی نمایه ثابت است. با حرف کوچک انگلیسی شروع کنید و از ۳ تا ۳۲ حرف کوچک انگلیسی، عدد یا خط تیره استفاده کنید. نیازی به ایمیل نیست.")
         warning = t("If identification could put you at risk, choose a name you use nowhere else. Your work and older profile versions stay public. Timing and writing style can identify you.",
                     "اگر شناسایی برایتان خطرناک است، نامی انتخاب کنید که جای دیگری به کار نمی‌برید. کار و نسخه‌های قبلی نمایه عمومی می‌مانند. زمان و سبک نوشتن می‌تواند شما را شناسایی کند.")
+        suggest = ""
+        if mode == "open":
+            suggest = ('<button name="suggest" value="yes" type="submit" formnovalidate>' +
+                       t("Suggest an address from my pen name", "پیشنهاد نشانی از روی نام قلمی") +
+                       '</button><small>' + t("Choose this before entering your password. You can edit the suggestion.",
+                                              "پیش از وارد کردن رمز این را انتخاب کنید. پیشنهاد را می‌توانید تغییر دهید.") + '</small>')
         body = form_html(action, invitation + f"<p>{info}</p><aside>{warning}</aside>" +
-                         field("name", pen, attrs='minlength="2" maxlength="40" dir="auto"') + handle + new, signup)
-        body += link("login", login) + f' · <a href="/{lang}/contribute/">' + t("Ask to join", "درخواست پیوستن") + '</a>'
+                         field("name", pen, value=suggested_name, attrs='minlength="2" maxlength="40" dir="auto"') +
+                         handle + new + check, signup, suggest)
+        body += link("login", login)
+        if mode == "invite":
+            body += f' · <a href="/{lang}/contribute/">' + t("Ask to join", "درخواست پیوستن") + '</a>'
     elif action == "recover":
         title = t("Reset password", "بازیابی رمز")
-        body = '<p>' + t("Using one code signs you out everywhere and replaces all eight codes. Without a code, ask for a new invitation to start another account.",
-                         "با یک کد از همهٔ دستگاه‌ها خارج می‌شوید و هر هشت کد عوض می‌شوند. بدون کد، برای حساب تازه درخواست دعوت کنید.") + '</p>'
+        body = '<p>' + t("Using one code signs you out everywhere and replaces all eight codes. Without a code, you can start a separate account.",
+                         "با یک کد از همهٔ دستگاه‌ها خارج می‌شوید و هر هشت کد عوض می‌شوند. بدون کد می‌توانید حساب جداگانه‌ای بسازید.") + '</p>'
         body += form_html(action, handle + field("code", t("Recovery code", "کد بازیابی"), attrs='autocomplete="off" dir="ltr"') + new, title)
         body += link("login", login)
+    elif action == "report":
+        title = t("Report an account", "گزارش یک حساب")
+        body = '<p>' + t("Only site moderators receive this report. Leave out personal details.",
+                         "فقط مدیران سایت این گزارش را می‌بینند. اطلاعات شخصی را ننویسید.") + '</p>'
+        if parse_qs(route.query).get("sent") == ["1"]:
+            body += '<p role="status">' + t("Thank you. We cannot confirm account details.",
+                                             "سپاس. نمی‌توانیم اطلاعات حساب را تأیید کنیم.") + '</p>'
+        body += form_html(action, field("handle", t("Profile address", "نشانی نمایه"),
+                                       attrs='maxlength="32" dir="ltr"') +
+                          '<label>' + t("What happened?", "چه اتفاقی افتاد؟") +
+                          '<textarea dir="auto" name="reason" maxlength="1000" required></textarea></label>',
+                          t("Send privately", "ارسال خصوصی"))
+        body += link("", settings)
+    elif action == "inbox":
+        scopes = contributions.moderators(store, user)
+        if not scopes:
+            return request.send(403, {})
+        title = t("For you · Contributor inbox", "برای شما · صندوق مشارکت‌ها")
+        with accounts.connect() as db:
+            queue = contributions.waiting(db, scopes)
+        body = moderation(queue, scopes, t, field, form_html)
     elif action == "password":
         title, body = change, form_html(action, current + new, change)
     elif action == "delete":
@@ -269,9 +359,22 @@ def page(request, route):
                 "SELECT display_name,about,about_fa,email,dirty,listed FROM accounts WHERE id=?", (user["id"],)).fetchone()
             sessions = db.execute("SELECT count(*) FROM sessions WHERE uid=? AND expires>unixepoch()", (user["id"],)).fetchone()[0]
         body = '<p><bdi>' + esc(user["account"]) + '</bdi></p>'
+        if contributions.moderators(store, user):
+            body += link("inbox", t("For you · Contributor inbox", "برای شما · صندوق مشارکت‌ها")) + " · "
+        body += link("report", t("Report an account", "گزارش یک حساب"))
+        for _, space in contributions.papers(store, user):
+            slug = esc(space["slug"])
+            body += (f'<p><a href="/edit/#fork={slug}&amp;lang={lang}">' +
+                     t("Make or open my copy", "ساختن یا باز کردن نسخهٔ من") + f' · <bdi>{slug}</bdi></a></p>')
         if user["test"]:
             body += '<strong>' + t("Test account", "حساب آزمایشی") + '</strong>'
-        if dirty:
+        with accounts.connect() as db:
+            held_profile = db.execute("SELECT 1 FROM self_registered WHERE uid=? AND NOT admitted",
+                                      (user["id"],)).fetchone()
+        if held_profile:
+            body += '<p>' + t("Your profile stays private until a moderator accepts a contribution.",
+                              "نمایهٔ شما تا پذیرش یک مشارکت توسط ناظر خصوصی می‌ماند.") + '</p>'
+        elif dirty:
             body += '<p>' + t("Changes are waiting for the next profile export and site release.",
                               "تغییرات پس از انتقال نمایه و انتشار سایت دیده می‌شوند.") + '</p>'
         else:
@@ -305,3 +408,51 @@ def page(request, route):
 <body><header><a href="/{lang}/">OSOS</a>{navigation}<a href="?lang={t('fa','en')}">{t('فارسی','English')}</a></header>
 <main><h1>{title}</h1>{message}{body}</main></body></html>"""
     request.send(400 if error else 200, markup.encode(), "text/html; charset=utf-8", headers)
+
+
+def moderation(queue, scopes, t, field, form_html):
+    """Only private, escaped previews. A moderator approves admission, never a merge."""
+    def hidden(key, value):
+        return f'<input type="hidden" name="{key}" value="{esc(value)}">'
+
+    def controls(ops):
+        names = dict(accept=t("Accept for review", "پذیرش برای بررسی"),
+                     decline=t("Dismiss", "کنار گذاشتن"), block=t("Block account", "مسدود کردن حساب"),
+                     remove=t("Remove all from this account", "حذف همهٔ مشارکت‌های این حساب"))
+        return "".join('<label><input type="radio" name="operation" value="' + op +
+                       '" required>' + names[op] + '</label>' for op in ops) + field(
+                           "reason", t("Reason", "دلیل"), attrs='maxlength="300" dir="auto"')
+
+    def scope_name(scope):
+        return t("Whole site", "کل سایت") if scope == "*" else esc(scope)
+
+    body = '<p>' + t("Accepted comments appear in member discussion. Changes go to paragraph review. Removing work cannot erase published history.",
+                     "نظرهای پذیرفته‌شده در گفت‌وگوی اعضا دیده می‌شوند. تغییرها برای بررسی بندها می‌روند. حذف مشارکت‌ها تاریخچهٔ منتشرشده را پاک نمی‌کند.") + '</p>'
+    confirm = t("Confirm decision", "تأیید تصمیم")
+    for ticket, handle, project, kind, first, raw, test in queue:
+        item = json.loads(raw)
+        preview = item.get("text", "")
+        if kind == "proposal":
+            form = item["form"]
+            preview = form["summary"] + "\n" + json.dumps(form["claims"], ensure_ascii=False)
+            if form["ai"]:
+                preview += "\nAI · " + form["ai_model"]
+            preview += "\n" + "".join(difflib.unified_diff(
+                item["before"].splitlines(True), item["after"].splitlines(True)))
+        elif item.get("quote"):
+            preview = item["quote"] + "\n\n" + preview
+        title = t(contributions.FIRST, "مشارکت‌کنندهٔ تازه، نخستین مشارکت") if first else ""
+        body += ('<article><h2><bdi>' + esc(handle) + '</bdi> · ' + scope_name(project) +
+                 ' · ' + esc(kind) + (' · TEST' if test else '') + '</h2><strong>' + title +
+                 '</strong><pre dir="auto">' + esc(preview) + '</pre>')
+        ops = ["decline", "block", "remove"]
+        if kind != "report":
+            ops.insert(0, "accept")
+        body += form_html("inbox", hidden("ticket", ticket) + hidden("project", project)
+                          + hidden("handle", handle) + controls(ops), confirm) + '</article>'
+    if not queue:
+        body += '<p>' + t("Nothing waiting.", "موردی در انتظار نیست.") + '</p>'
+    options = "".join(f'<option value="{esc(s)}">{scope_name(s)}</option>' for s in sorted(scopes))
+    return body + form_html("inbox", field("handle", t("Profile address", "نشانی نمایه")) +
+                            '<label>' + t("Scope", "دامنه") + '<select name="project">' + options +
+                            '</select></label>' + controls(["block", "remove"]), confirm)

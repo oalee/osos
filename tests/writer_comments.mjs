@@ -35,13 +35,32 @@ for (const signed of [false, true]) {
   const fetch = async path => {
     calls.push(path);
     const data = path.includes('activity') ? { propose_url: '/edit/#Paper/sample.md' }
-      : path.endsWith('me') ? (signed ? me : null) : { counts: { [p.id]: 2 } };
+      : path === '/edit/api/me?paper=sample' ? (signed ? me : null) : { counts: { [p.id]: 2 } };
     return { ok: !!data, json: () => data };
   };
-  runInNewContext(reader, { document, fetch, window: {} });
+  runInNewContext(reader, { document, fetch, window: {}, URLSearchParams });
   await tick();
   assert.equal(calls.includes('/edit/api/comments?paper=sample'), signed);
   assert.equal(p.children.some(x => x.textContent?.includes('2 open threads')), signed);
+}
+
+for (const signed of [false, true]) {
+  const bar = el();
+  const document = { documentElement: {}, getElementById: () => bar, createElement: el,
+    querySelectorAll: () => [] };
+  const fetch = async path => {
+    const data = path.includes('activity') ? { propose_url: '/edit/#paper=sample' }
+      : path === '/edit/api/me?paper=sample'
+        ? (signed ? { proposals: { slug: 'sample', copy_only: true, kind: 'paper' } } : null)
+        : { signup: 'open', may_copy: true };
+    return { ok: !!data, json: () => data };
+  };
+  runInNewContext(reader, { document, fetch, window: {}, URLSearchParams });
+  await tick();
+  const link = bar.children[0].children[0];
+  assert.equal(link.textContent, 'Make your copy');
+  const next = signed ? link.href : new URL(link.href, 'https://test.invalid').searchParams.get('next');
+  assert.equal(next, '/edit/#fork=sample&lang=en');
 }
 
 globalThis.document = { body: el() };
@@ -65,7 +84,7 @@ for (const reviewer of [false, true]) for (const allowed of [false, true]) {
   const S = { id, reviewer, view: 'source', me: allowed ? me : {} };
   const source = { get: () => 'Water flows.', selection: () => ({ from: 0, to: 5 }) };
   let panels = 0;
-  runInNewContext(toolbar + start + '\nbuildToolbar()', { S, commentPaper, words, el, ui: text => text,
+  runInNewContext(toolbar + start + '\nbuildToolbar()', { S, commentPaper, words, el, ui: s => s,
     isPaper: () => false, btn: (label, title, onclick) => ({label, onclick}),
     paperPanel: () => panels++, source, newId: () => 'c12345', WIDE: () => true,
     renderMargin() {}, $: selector => selector === '#toolbar' ? tb : {classList: {remove() {}}} });
