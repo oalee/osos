@@ -21,13 +21,17 @@
       r.summary = en
       r.summary_fa = fa
       r.names = norm([r.title,r.title_fa,...(r.aliases||[]).flat()].join(' '))
-      r.text = r.names+' '+norm([en,fa].join(' '))
+      const labels=Object.entries(cfg.names||{}).flatMap(([key,names])=>{
+        const values=key==='person'?r.people:key==='area'?[r.area]:r[key]
+        return values.flatMap(v=>names[v]||[])
+      })
+      r.text = r.names+' '+norm([en,fa,...labels].join(' '))
       r.facets = {area:[r.area],status:[r.status],needs:r.needs,project:r.project,topic:r.topic,
                   lang:r.languages,checked:[r.review],origin:[r.origin]}
       const open = r.state==='open' || r.state==='active'
       r.tabs = [open?'open':'closed']
       if (open && r.needs.length) r.tabs.push('help')
-      if (r.created>=cfg.cutoff && r.created<=cfg.today) r.tabs.push('new')
+      if (open && r.created>=cfg.cutoff && r.created<=cfg.today) r.tabs.push('new')
       if (open && r.updated>=cfg.cutoff && r.updated<=cfg.today) r.tabs.push('active')
       r.onlyCheck = r.needs.length===1 && r.needs[0]==='check'
     }
@@ -77,6 +81,28 @@
     }))
     return rows.map(r=>[score(r),r]).filter(([s])=>s).sort(([a],[b])=>b-a).slice(0,5).map(([,r])=>r)
   }
+  function closestLabel(names,text) {
+    // One edit (including the first letter) should still offer a way in.
+    const q=norm(text)
+    let best,score=Infinity
+    for (const labels of Object.values(names)) for (const pair of Object.values(labels)) {
+      for (const title of pair) {
+        const word=norm(title)
+        if (Math.abs(q.length-word.length)>=score) continue
+        let prev=Array.from({length:q.length+1},(_,i)=>i)
+        for (const c of word) {
+          const next=[prev[0]+1]
+          for (let i=0;i<q.length;i++) next.push(Math.min(next[i]+1,prev[i+1]+1,prev[i]+Number(q[i]!==c)))
+          prev=next
+        }
+        if (prev[q.length]<score) {
+          score=prev[q.length]
+          best=title
+        }
+      }
+    }
+    return best
+  }
   function markFollowing(rows,saved) {
     for (const r of rows) {
       r.tabs=r.tabs.filter(t=>t!=='following')
@@ -84,11 +110,11 @@
       r.unread=saved.has(r.url) && saved.get(r.url)!==r.version
     }
   }
-  if (typeof module!=='undefined') { module.exports={select,prepare,nearest,markFollowing}; return }
+  if (typeof module!=='undefined') { module.exports={select,prepare,nearest,markFollowing,closestLabel}; return }
 
   const $ = sel=>document.querySelector(sel)
   const fa = document.documentElement.lang==='fa'
-  const num = n=>fa ? String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]) : String(n)
+  const num = new Intl.NumberFormat(fa?'fa':'en').format
   const local = (r,k)=>fa && r[k+'_fa'] || r[k]
   const href = r=>fa && r.languages.includes('fa') ? r.url.replace(/^\/en\//,'/fa/') : r.url
   const json = url=>fetch(url).then(res=>{ if (!res.ok) throw Error(res.status); return res.json() })
@@ -179,9 +205,10 @@
     }
     return
   }
-  const root=$('[data-base]')
+  const reader=$('form[data-reader]')
+  const root=$('[data-base]') || reader
   if (!root) return
-  const base=root.dataset.base
+  const base=reader?reader.action:root.dataset.base
   const list=$('.item-list')
   const form=$('.item-filter')
   const finder=$('.items .finder')
@@ -212,6 +239,7 @@
   function changed(key,value) {
     const q=new URLSearchParams(p)
     q.delete('page')
+    q.delete('cursor')
     if (!value || key==='tab' && value==='open' || key==='sort' && value==='active') q.delete(key)
     else q.set(key,value)
     return q
@@ -232,65 +260,107 @@
     const summary=el('p','item-summary',local(r,'summary'))
     summary.dir='auto'
     const meta=el('div','item-meta')
-    const first=r.counts.metoo ? num(r.counts.metoo)+' '+tr('Me too').toLowerCase()
-      : num(r.counts.replies)+' '+tr('Replies').toLowerCase()
-    meta.append(el('span','mobile',first+' · '),cfg.standing[r.status+'/'+r.state+'/'+Number(!!r.counts.facts)])
     const labels=cfg.choices
-    if (r.origin) meta.append(' · '+labels.origin[r.origin])
     if (r.tabs.includes('help')) {
       const needs=r.needs.slice(0,2).map(k=>labels.needs[k].toLowerCase()).join(fa?'، ':', ')
-      meta.append(' · ',el('strong','',tr('Needs')+' '+needs))
+      meta.append(el('strong','',tr('Needs')+' '+needs),' · ')
     }
-    meta.append(' · '+(p.has('area') && r.project.length ? labels.project[r.project[0]] : labels.area[r.area]))
+    meta.append(labels.area[r.area])
     if (r.updated) {
       const time=el('time')
       time.dateTime=r.updated
       time.textContent=relative.format(Math.floor(Date.parse(r.updated)/86400000)-day,'day')
       meta.append(' · '+tr('Changed')+' ',time)
     }
-    if (r.writer) meta.append(' · '+tr('By')+' ',el('bdi','',r.writer+' ('+tr('AI')+')'))
-    if (r.review==='reviewed') meta.append(' · '+tr('reviewed'))
     body.append(h,summary,meta)
-    row.append(mark,body,el('div','item-counts',first+' · '+num(r.counts.linked)+' '+tr('Links').toLowerCase()))
+    row.append(mark,body)
     return row
+  }
+  function bindFilters() {
+    form.classList.add('enhanced')
+    for (const search of options.querySelectorAll('[data-find]')) {
+      const menu=search.parentNode
+      let timer,revision=0
+      const labels=menu.querySelectorAll('label')
+      // Keep every choice in the ordinary form for no-script readers.
+      // Enhanced menus start with a small sample plus the current selection.
+      if (['topic','project'].includes(search.dataset.find) && labels.length>8) {
+        const sample=()=>{
+          labels.forEach((label,i)=>{ label.hidden=i>=8 && !label.querySelector('input').checked })
+        }
+        sample()
+        search.addEventListener('focus',()=>{ if (!search.value) sample() })
+      }
+      search.oninput=()=>{
+        const q=norm(search.value)
+        for (const label of menu.querySelectorAll('label')) {
+          label.hidden=!norm(label.querySelector('bdi').textContent).includes(q)
+        }
+        const current=++revision
+        clearTimeout(timer)
+        if (!reader || !q || !['topic','project'].includes(search.dataset.find)) return
+        timer=setTimeout(async ()=>{
+          const params=new URLSearchParams(p)
+          params.delete('cursor')
+          params.set('lookup',search.dataset.find)
+          params.set('term',search.value)
+          try {
+            const found=await json(address(params))
+            if (current!==revision) return
+            for (const [v,[title,n]] of Object.entries(found)) {
+              if ([...menu.querySelectorAll('input[type=checkbox]')].some(i=>i.value===v)) continue
+              const input=el('input')
+              input.type='checkbox'
+              input.name=search.dataset.find
+              input.value=v
+              const label=el('label')
+              label.append(input,el('bdi','',title),el('span','',' ('+num(n)+')'))
+              menu.append(label)
+            }
+          } catch { /* Keep the local options. */ }
+        },180)
+      }
+    }
+    sheet.onclose=()=>form.insertBefore(options,$('.item-map'))
+    document.addEventListener('click',e=>{
+      if (!sheet.open) for (const d of options.querySelectorAll('details[open]')) if (!d.contains(e.target)) d.open=false
+    })
+  }
+  function categories(q) {
+    const results=[]
+    for (const [key,labels] of Object.entries(cfg.names)) {
+      const hit=Object.entries(labels).find(([,texts])=>texts.some(t=>match(norm(t),q)))
+      if (!hit) continue
+      const value=hit[0]
+      const title=key==='person'?cfg.people[value]:cfg.choices[key][value]
+      const category=tr(key==='person'?'People':key)
+      const params=new URLSearchParams({[key]:value})
+      const {counts}=select(rows,params)
+      if (!counts.open) params.set('tab','closed')
+      const route=key==='person'?address(params):base+'browse/'+key+'/'+value+'/'+(counts.open?'':'closed/')
+      results.push({title,category,url:route,count:counts.open+counts.closed})
+    }
+    return results
+  }
+  function searchLinks(status,total) {
+    const text=p.get('q')||''
+    const q=norm(text)
+    if (!q) return
+    const hits=categories(q)
+    for (const {title,category,url,count} of hits) {
+      status.append(' ',link(url,category+' · '+title+' ('+num(count)+' '+cfg.kind.toLowerCase()+')'))
+    }
+    if (!total) {
+      if (!hits.length) {
+        const suggestion=closestLabel(cfg.names,text) || nearest(rows,text)[0]?.title
+        if (suggestion) status.append(' ',link(address(new URLSearchParams({q:suggestion})),suggestion))
+      }
+      status.append(' ',link('/'+(fa?'fa':'en')+'/search/#q='+encodeURIComponent(text),tr('Search the site')))
+    }
   }
   function controls() {
     if (!form) return
-    const more=el('details','more')
-    more.append(el('summary','',tr('More filters')))
-    const advanced=el('div','menu')
-    more.append(advanced)
-    for (const [key,choices] of Object.entries(cfg.choices)) {
-      const group=el('details')
-      const menu=el('div','menu')
-      group.append(el('summary','',tr(key)),menu)
-      if (Object.keys(choices).length>8) {
-        const input=el('input')
-        input.type='search'
-        input.placeholder=tr(key)
-        input.setAttribute('aria-label',tr(key))
-        input.oninput=()=>{
-          for (const label of menu.querySelectorAll('label')) label.hidden=!norm(label.textContent).includes(norm(input.value))
-        }
-        menu.append(input)
-      }
-      for (const [value,name] of Object.entries(choices)) {
-        const input=el('input')
-        input.type='checkbox'
-        input.name=key
-        input.value=value
-        const label=el('label')
-        label.append(input,name,el('span'))
-        menu.append(label)
-      }
-      ;(['area','status','needs','origin'].includes(key)?options:advanced).append(group)
-    }
-    options.append(more)
-    const sort=el('select')
-    sort.setAttribute('aria-label',tr('Sort'))
-    sort.name='sort'
-    for (const [v,text] of Object.entries(cfg.sort)) sort.add(new Option(tr('Sort')+' · '+text,v))
-    options.append(sort)
+    bindFilters()
     options.onchange=async ({target:t})=>{
       if (!t.name) return
       if (!rows) {
@@ -315,11 +385,8 @@
       sheet.showModal()
     }
     $('#apply').onclick=()=>{ sheet.close(); navigate(p) }
-    sheet.onclose=()=>form.insertBefore(options,$('.item-map'))
     sheet.oncancel=()=>{ p=params(); if (rows) render() }
-    document.addEventListener('click',e=>{
-      if (!sheet.open) for (const d of options.querySelectorAll('details[open]')) if (!d.contains(e.target)) d.open=false
-    })
+    form.onsubmit=e=>e.preventDefault()
     form.hidden=false
     $('.item-map').hidden=false
     finder.hidden=false
@@ -327,15 +394,7 @@
       await (loading ||= load())
       const q=norm(text)
       if (!q) return []
-      const results=[]
-      for (const [key,choices] of [['area',cfg.choices.area],['topic',cfg.choices.topic],['person',cfg.people]]) {
-        const found=Object.entries(choices||{}).find(([,label])=>match(norm(label),q))
-        if (found) {
-          const [value,title]=found
-          const url=key==='person'?address(new URLSearchParams({person:value})):base+'browse/'+key+'/'+value+'/'
-          results.push({url,title,category:key==='person'?(fa?'افراد':'People'):tr(key)})
-        }
-      }
+      const results=categories(q)
       const titles=rows.filter(r=>match(r.names,q))
       const exact=r=>[r.title,r.title_fa].some(t=>t&&norm(t)===q)
       for (const r of titles.sort((a,b)=>exact(b)-exact(a)).slice(0,5)) {
@@ -347,7 +406,7 @@
     finder.onsubmit=e=>{
       e.preventDefault()
       navigate(changed('q',finder.elements.q.value))
-      $('#matches-list').focus()
+      $('.item-total span').focus()
     }
     $('.browse').hidden=true
   }
@@ -382,7 +441,38 @@
   }
   function render() {
     const guide=$('.guide')
-    if (guide) guide.hidden=p.toString()!==root.dataset.query
+    const original=new URLSearchParams(root.dataset.query)
+    const area=p.getAll('area').length===1?p.get('area'):''
+    const topic=p.getAll('topic').length===1?p.get('topic'):''
+    const sameArea=area && original.get('area')===area
+    const sameTopic=!area && topic && original.get('topic')===topic
+    if (guide) guide.hidden=area?!sameArea:!sameTopic && p.size>0
+    if (guide && sameArea && guide.querySelector('.start')) guide.querySelector('.start').hidden=!!topic || p.has('q')
+    $('.context-topics')?.remove()
+    if (topic && !sameArea && !sameTopic) {
+      const counts=new Map()
+      for (const r of rows) if (!area || r.area===area) {
+        for (const v of r.topic) counts.set(v,(counts.get(v)||0)+1)
+      }
+      const siblings=el('nav','context-topics subgroups')
+      siblings.append(tr('topic'))
+      const path=base+'browse/'+(area?'area/'+area+'/':'')+'topic/'
+      for (const [v,n] of [...counts].sort((a,b)=>b[1]-a[1])) {
+        siblings.append(link(path+v+'/',cfg.choices.topic[v]+' ('+num(n)+')'))
+      }
+      finder.after(siblings)
+    }
+    const header=$('.place')
+    const name=cfg.choices.topic?.[topic] || cfg.choices.area?.[area]
+    header.querySelector('.crumbs')?.remove()
+    header.querySelector('h1').textContent=name||cfg.kind
+    if (header.querySelector('.ol-lead')) header.querySelector('.ol-lead').hidden=!!name
+    if (name) {
+      const trail=el('nav','crumbs')
+      trail.append(link(base,cfg.kind),' › ')
+      if (topic && cfg.choices.area?.[area]) trail.append(link(base+'browse/area/'+area+'/',cfg.choices.area[area]),' › ')
+      header.prepend(trail)
+    }
     markFollowing(rows,following())
     const result=select(rows,p)
     const {matches,counts,pin}=result
@@ -399,6 +489,7 @@
     $('.selection')?.remove()
     for (const a of root.querySelectorAll('[data-tab]')) {
       const key=a.dataset.tab
+      a.hidden=!counts[key] || (['active','new','help'].includes(key) && counts[key]===counts.open)
       a.href=address(changed('tab',key))
       if (key===tab) a.setAttribute('aria-current','page')
       else a.removeAttribute('aria-current')
@@ -419,6 +510,7 @@
       if (filtered) status.append(' ',link(address(changedTab()),tr('Clear filters')))
       status.append(' ',link(base,tr('See all')))
     }
+    searchLinks(status,total)
     const slice=matches.slice(start,start+50)
     list.start=start+1
     list.replaceChildren(...slice.map(r=>drawRow(r,pin)))
@@ -482,6 +574,41 @@
       $('.item-total span').replaceChildren(link(base+'browse/',tr('Try browsing without search.')))
     })
   }
+  if (reader) {
+    p=new URLSearchParams(location.search)
+    // Browse paths also carry filters. The form holds the canonical selection.
+    const paramsFromForm=()=>{
+      const q=new URLSearchParams(new FormData(form))
+      if (q.get('sort')==='active' && !p.has('sort')) q.delete('sort')
+      return q
+    }
+    p=paramsFromForm()
+    bindFilters()
+    decorate()
+    let revision=0
+    const apply=$('#apply')
+    const show=apply.textContent
+    apply.textContent=show+' ('+num(+reader.dataset.reader)+')'
+    $('#filter').onclick=()=>{
+      sheet.prepend(options)
+      sheet.showModal()
+    }
+    options.onchange=async e=>{
+      if (!e.target.name) return
+      const q=paramsFromForm()
+      if (!sheet.open) { location.assign(address(q)); return }
+      const current=++revision
+      q.set('count','1')
+      apply.textContent=show
+      try {
+        const count=await json(address(q))
+        if (revision===current) apply.textContent+=' ('+num(count)+')'
+      } catch { /* Applying the GET form still works. */ }
+    }
+    sheet.oncancel=()=>{ revision++; form.reset(); apply.textContent=show+' ('+num(+reader.dataset.reader)+')' }
+    apply.onclick=()=>location.assign(address(paramsFromForm()))
+    return
+  }
   p=params()
   decorate()
   json(base+'labels.json').then(data=>{
@@ -507,7 +634,6 @@
     window.addEventListener('storage',sync)
     controls()
     if (finder) {
-      finder.elements.q.oninput=e=>navigate(changed('q',e.target.value),p.has('q'))
       updateCounts({matches:{length:cfg.total},facets:Object.fromEntries(fields.map(k=>[k,new Map(Object.entries(cfg.counts[k]||{}))]))})
     }
     root.addEventListener('click',e=>{
