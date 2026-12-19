@@ -1,7 +1,7 @@
 (() => {
   'use strict'
   const fields = ['area','status','needs','project','topic','lang','checked','origin']
-  const norm = s => s.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\s\u200c]+/g,' ').trim()
+  const norm = s => s.normalize('NFKC').toLowerCase().replace(/[يى]/g,'ی').replace(/[آ]/g,'ا').replace(/[٠-٩۰-۹]/g,d=>d.charCodeAt(0)&15).replace(/ك/g,'ک').replace(/[\s\u200c]+/g,' ').trim()
   const dateOrder = (a,b) => a < b ? -1 : a > b ? 1 : 0
   const sorts = {
     linked:(a,b)=>b.counts.linked-a.counts.linked,
@@ -30,7 +30,7 @@
     const tab = p.get('tab')||'open'
     const person = p.get('person')
     const sort = p.get('sort')
-    const counts = {open:0,help:0,new:0,active:0,closed:0}
+    const counts = {open:0,help:0,new:0,active:0,closed:0,following:0}
     const facets = Object.fromEntries(fields.map(k=>[k,new Map()]))
     const selected = fields.filter(k=>p.has(k)).map(k=>[k,new Set(p.getAll(k))])
     const pin = !q && !person && !selected.length && tab==='open' && !sort
@@ -61,13 +61,22 @@
     const q = norm(title)
     if (!q) return []
     const words = q.split(' ')
+    const joined=q.replaceAll(' ','')
     const score = r => Math.max(...[r.title,r.title_fa||''].map(t=>{
       t=norm(t)
-      return t===q ? Infinity : (t.includes(q)?words.length:0)+words.filter(w=>t.includes(w)).length
+      const compact=t.replaceAll(' ','')
+      return compact===joined ? Infinity : (compact.includes(joined)?words.length:0)+words.filter(w=>t.includes(w)).length
     }))
     return rows.map(r=>[score(r),r]).filter(([s])=>s).sort(([a],[b])=>b-a).slice(0,5).map(([,r])=>r)
   }
-  if (typeof module!=='undefined') { module.exports={select,prepare,nearest}; return }
+  function markFollowing(rows,saved) {
+    for (const r of rows) {
+      r.tabs=r.tabs.filter(t=>t!=='following')
+      if (saved.has(r.url)) r.tabs.push('following')
+      r.unread=saved.has(r.url) && saved.get(r.url)!==r.version
+    }
+  }
+  if (typeof module!=='undefined') { module.exports={select,prepare,nearest,markFollowing}; return }
 
   const $ = sel=>document.querySelector(sel)
   const fa = document.documentElement.lang==='fa'
@@ -97,6 +106,31 @@
       } catch { window.prompt(copy.textContent,url) }
     }
   }
+  const prefix='osos.follow.'
+  function following() {
+    try {
+      return new Map(Object.keys(localStorage).filter(k=>k.startsWith(prefix))
+        .map(k=>[k.slice(prefix.length),localStorage.getItem(k)]))
+    } catch { return new Map() }
+  }
+  const follow=$('[data-follow]')
+  if (follow) {
+    const key=prefix+follow.dataset.follow
+    const update=on=>{
+      try {
+        if (on) localStorage.setItem(key,follow.dataset.version)
+        else if (localStorage.getItem(key)!==null) localStorage.removeItem(key)
+        follow.textContent=on ? (fa?'توقف دنبال کردن':'Stop following') : (fa?'در همین مرورگر':'In this browser')
+        follow.setAttribute('aria-pressed',String(on))
+        follow.onclick=()=>update(!on)
+      } catch {
+        follow.disabled=true
+        follow.textContent=fa?'ذخیره‌سازی در دسترس نیست':'Browser storage unavailable'
+      }
+    }
+    follow.hidden=false
+    update(following().has(follow.dataset.follow))
+  }
   const back=$('.item-back a')
   if (back) {
     const wide=matchMedia('(min-width:761px)')
@@ -111,18 +145,29 @@
     if (from && /^\/(en|fa)\/(ideas|questions|problems)\/(?:[a-z0-9-]+\/)*(?:\?[^#]*)?(?:#row-\d+)?$/.test(from)) back.href=from
     return
   }
+  let p, rows, cfg, loading
+  const tr=k=>cfg.words[k]
+  const relative=new Intl.RelativeTimeFormat(fa?'fa':'en',{numeric:'auto'})
+  const day=Math.floor(Date.now()/86400000)
   const raise=$('#raise-title')
   if (raise) {
-    let source
+    const kind=raise.dataset.kind
+    p=new URLSearchParams()
     raise.oninput=async ()=>{
-      source ||= json('/api/items/problem.json')
-      const matches=nearest(await source,raise.value)
-      $('#matches').hidden=!matches.length
-      $('#matches ol').replaceChildren(...matches.map(r=>{
-        const li=el('li')
-        li.append(link(href(r),local(r,'title')))
-        return li
-      }))
+      const endpoint='/api/items/'+kind
+      loading ||= Promise.all([json(endpoint+'.json'),json(endpoint+'-summaries.json'),
+        json((fa?'/fa/':'/en/')+kind+'s/labels.json')]).then(([data,summaries,labels])=>{
+          cfg=labels
+          return prepare(data,summaries,cfg)
+        })
+      try {
+        const matches=nearest(await loading,raise.value)
+        $('#matches').hidden=!matches.length
+        $('#matches ol').replaceChildren(...matches.map(r=>drawRow(r,false)))
+      } catch {
+        loading=null
+        $('#matches').hidden=true
+      }
     }
     return
   }
@@ -134,8 +179,6 @@
   const options=$('#options')
   const sheet=$('.items dialog')
   const kind=base.split('/')[2].slice(0,-1)
-  const relative=new Intl.RelativeTimeFormat(fa?'fa':'en',{numeric:'auto'})
-  const day=Math.floor(Date.now()/86400000)
   function decorate() {
     list.querySelectorAll('time').forEach(t=>{
       t.textContent=relative.format(Math.floor(Date.parse(t.dateTime)/86400000)-day,'day')
@@ -144,7 +187,8 @@
       li.id='row-'+i
       const a=li.querySelector('a')
       const url=new URL(a.href)
-      url.searchParams.set('from',location.pathname+location.search+'#'+li.id)
+      // Do not disclose a local subscription in an item request.
+      if (p.get('tab')!=='following') url.searchParams.set('from',location.pathname+location.search+'#'+li.id)
       a.href=url
     })
     const target=document.getElementById(location.hash.slice(1)||history.state?.itemRow||'')
@@ -154,8 +198,6 @@
     const row=event.target.closest('.item-row')
     if (row && event.target.closest('a')) history.replaceState({...history.state,itemRow:row.id},'')
   })
-  let p, rows, cfg, loading
-  const tr=k=>cfg.words[k]
   const params=()=>new URLSearchParams(location.search||(location.pathname===base?'':root.dataset.query))
   const address=q=>base+(q.size?'?'+q:'')
   function changed(key,value) {
@@ -171,6 +213,7 @@
     mark.setAttribute('role','img')
     mark.setAttribute('aria-label',cfg.states[r.state])
     const body=el('div')
+    if (r.unread) body.append(el('small','',fa?'از آخرین بازدید تغییر کرده':'Changed since your last visit'))
     if (pin && r.pinned) body.append(el('small','',tr('Pinned by the steward')))
     const h=el('h2')
     const suffix=fa && !r.languages.includes('fa')?' '+tr(r.title_fa?'(in English)':'(not translated yet)'):''
@@ -193,6 +236,7 @@
     if (r.updated) {
       const time=el('time')
       time.dateTime=r.updated
+      time.textContent=relative.format(Math.floor(Date.parse(r.updated)/86400000)-day,'day')
       meta.append(' · '+tr('Changed')+' ',time)
     }
     if (r.writer) meta.append(' · '+tr('By')+' ',el('bdi','',r.writer+' ('+tr('AI')+')'))
@@ -294,9 +338,16 @@
     return new URLSearchParams(p.has('tab')?{tab:p.get('tab')}:{})
   }
   function render() {
+    markFollowing(rows,following())
     const result=select(rows,p)
     const {matches,counts,pin}=result
     const tab=p.get('tab')||'open'
+    const feed=$('.tab-feed')
+    feed.hidden=tab==='following' || !Object.hasOwn(cfg.tabs,tab)
+    if (!feed.hidden) {
+      feed.href=(fa?'/fa/':'/en/')+'feeds/items/'+kind+'s/'+tab+'.atom'
+      feed.textContent=(fa?'با خوراک':'By feed')+' · '+cfg.tabs[tab]
+    }
     updateCounts(result)
     chips()
     if (form) $('[name=q]').value=p.get('q')||''
@@ -389,6 +440,25 @@
   decorate()
   json(base+'labels.json').then(data=>{
     cfg=data
+    cfg.tabs.following=fa?'دنبال‌شده‌ها':'Following'
+    cfg.empty.following=fa?'هنوز چیزی را دنبال نمی‌کنید.':'You are not following anything here yet.'
+    function sync() {
+      const keys=[...following().keys()].filter(url=>url.startsWith('/en/'+kind+'s/'))
+      let tab=$('[data-tab=following]')
+      if (keys.length || p.get('tab')==='following') {
+        if (!tab) {
+          tab=link(address(changed('tab','following')),cfg.tabs.following+' ')
+          tab.dataset.tab='following'
+          tab.append(el('span'))
+          $('.item-tabs').append(tab)
+        }
+        tab.lastChild.textContent=num(keys.length)
+      } else tab?.remove()
+      if (rows || p.get('tab')==='following') refresh()
+    }
+    sync()
+    window.addEventListener('pageshow',e=>{ if (e.persisted) sync() })
+    window.addEventListener('storage',sync)
     controls()
     if (form) {
       $('[name=q]').oninput=e=>navigate(changed('q',e.target.value),p.has('q'))
@@ -409,7 +479,7 @@
         navigate(changed('map',p.has('map')?'':'1'))
       }
     })
-    window.addEventListener('popstate',()=>{ p=params(); refresh() })
+    window.addEventListener('popstate',()=>{ p=params(); sync(); refresh() })
     if (location.search || root.dataset.query) refresh()
     root.dataset.ready='true'
   })

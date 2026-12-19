@@ -12,6 +12,7 @@ import sys
 from urllib.parse import urlencode
 
 import yaml
+import item_feeds
 import problems
 import translate
 
@@ -618,19 +619,21 @@ def lists(dist, rows, lang, name, totals, preview=False):
     words = problems.words(lang)['list']
     if name=='problems':
         footer = '<p id="area-platform">'+anchor(words['platform_url'],words['platform_go'])+'</p>'
-        old_preview = dist/(base+'raise/').strip('/')/'index.html'
-        if not preview and old_preview.is_file() and 'id="raise-title"' in old_preview.read_text():
-            write(dist,base+'raise/',document(lang,title,anchor(base,title)))
-        if preview:
-            header += anchor(base+'raise/',tr('Raise a problem'))
-            form = (f'<h1>{tr("Raise a problem")}</h1><p>{tr("Preview only. Nothing is sent.")}</p>'
-                    f'<label>{tr("Title")} <input id="raise-title" maxlength="90"></label>'
-                    f'<section hidden id="matches"><h2>{tr("Is it one of these?")}</h2><ol class="item-list"></ol></section>'
-                    f'<form onsubmit="return false"><label>{tr("Describe the problem")} <textarea></textarea></label></form>')
-            write(dist,base+'raise/',document(lang,title,form))
+    old_preview = dist/(base+'raise/').strip('/')/'index.html'
+    if not preview and old_preview.is_file() and 'id="raise-title"' in old_preview.read_text():
+        write(dist,base+'raise/',document(lang,title,anchor(base,title)))
+    if preview:
+        action = tr(dict(problems='Raise a problem', questions='Ask a question', ideas='Suggest an idea')[name])
+        header += anchor(base+'raise/',action)
+        form = (f'<h1>{action}</h1><p>{tr("Preview only. Nothing is sent.")}</p>'
+                f'<label>{tr("Title")} <input id="raise-title" data-kind="{LISTS[name]}" maxlength="90" autocomplete="off"></label>'
+                f'<section hidden id="matches" aria-live="polite"><h2>{tr("Is it one of these?")}</h2><ol class="item-list"></ol></section>'
+                f'<p>{anchor(directory,tr("Browse by"))}</p>'
+                f'<form onsubmit="return false"><label>{tr("Description")} <textarea></textarea></label></form>')
+        write(dist,base+'raise/',document(lang,title,form))
     closed = {'ideas':tr('Adding an idea is not open yet.'),'questions':tr('Asking a question is not open yet.'),
               'problems':words['raise_closed']}[name]
-    if not preview or name!='problems':
+    if not preview:
         footer += '<p>'+closed+' '+anchor(f'/{lang}/decisions/#opening-writing',words['raise_why'])+'</p>'
     ui = ['Filter','More filters','Show results','Sort','Search','Clear filters','See all','Copied',
           'Nothing matches these filters.','{n} matches in {tab}','{a} to {b} of {n}','Previous','Next',
@@ -658,6 +661,9 @@ def lists(dist, rows, lang, name, totals, preview=False):
             for v in value if isinstance(value,list) else [value]:
                 if v:
                     buckets[k,v].append(r)
+    headings = {k:title+' · '+v for k,v in tab_words.items()}
+    item_feeds.write_views(dist,lang,name,dict(all=rows,**by_tab),dict(all=title,**headings),
+                           lambda r:local(r,'title',lang),lambda r:href(r,lang))
     cfg['total'] = len(by_tab['open'])
     for k,field in FACETS.items():
         c = defaultdict(int)
@@ -677,6 +683,9 @@ def lists(dist, rows, lang, name, totals, preview=False):
         tabs = ''.join(f'<a data-tab="{k}" href="{links[k]}"'+(' aria-current="page"' if k==tab else '')+
                        f'>{tab_words[k]} <span>{number(current_counts[k],lang)}</span></a>' for k in TABS)
         top = header+f'<nav class="item-tabs">{tabs}</nav>'+tools
+        feeds = f'/{lang}/feeds/items/{name}/'
+        top += (f'<div class="actions" data-search-ignore>{anchor(feeds+"all.atom",tr("By feed")+" · "+title)}'
+                f'<a class="tab-feed" href="{feeds}{tab}.atom">{tr("By feed")} · {tab_words[tab]}</a></div>')
         if caption:
             top += '<p class="selection">'+esc(caption)+' '+anchor(base,tr('Clear filters'))+'</p>'
         def page(i):
@@ -762,7 +771,13 @@ def item_page(dist,r,d,lang,source):
     help_available = set(gaps)-{'owner','view'}
     actions = ('<div class="actions">'+anchor('#needs',label(lang,'Help with this '+kind)) if help_available
                else '<div class="actions">'+anchor(contribute,label(lang,'How to take part')))
-    actions += ' '+anchor(f'/{lang}/feeds/site.atom',label(lang,'Follow site'))
+    if kind in LISTS.values():
+        feed = anchor(f'/{lang}/feeds/{item_feeds.item_name(r)}.atom',tr('By feed')) if item_feeds.eligible(r) else ''
+        actions += (f'<details data-search-ignore><summary>{tr("Follow")}</summary>'
+                    f'<button hidden data-follow="{r["url"]}" data-version="{item_feeds.revision(r)}"></button> '
+                    +feed+' '+anchor(f'/{lang}/feeds/site.atom',tr('Follow site'))+'</details>')
+    else:
+        actions += ' '+anchor(f'/{lang}/feeds/site.atom',label(lang,'Follow site'))
     actions += f' <button class="copy" hidden>{tr("Copy link")}</button></div>'
     overview = ''
     if r['counts']['metoo']:
@@ -926,7 +941,8 @@ def build(dist, rows=None, preview=False):
     totals = {name:sum(r['kind']==kind for r in rows) for name,kind in LISTS.items()}
     for kind in sorted(set(LISTS.values()) | {r['kind'] for r in rows}):
         subset = [r for r in rows if r['kind']==kind]
-        compact = dump([{k:v for k,v in r.items() if k not in ('summary','summary_fa','projects','topics')}
+        compact = dump([dict({k:v for k,v in r.items() if k not in ('summary','summary_fa','projects','topics')},
+                             version=item_feeds.revision(r))
                         for r in subset])
         write(dist,'/api/items/'+kind+'.json',compact)
         write(dist,'/api/items/'+kind+'-summaries.json',dump({r['id']:[r['summary'],r['summary_fa']] for r in subset}))
