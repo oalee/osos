@@ -6,7 +6,9 @@ Pick a [task](https://ososcience.duckdns.org/en/contribute/tasks/), read the [de
 
 ## Decisions for the author
 
-**[Placeholder for the outside submission channel · OFF]** Choose whether to open forge registration by invitation, accept issues and pull requests on a public mirror, or offer an email-less message box. No route is enabled here. Keep your patch locally until a channel is announced.
+Private code submissions are **OFF**. The [worked task and submission guide](https://ososcience.duckdns.org/en/contribute/tasks/send/) shows how to save a text patch locally with `git format-patch main --stdout > change.patch`. Do not send it to a public mirror.
+
+Before opening intake, the author needs to approve independent review, a private queue and an isolated environment for testing changes. The `platform_proposals` switch in `editor/config.json` requires OSOS accounts, the inbox and inbox decisions, receipt withdrawal and an active review period. Rebuild the task pages after changing it. The form sends a text patch of at most 200 KB to the private Code queue. The original mail headers are discarded. Check the diff for identifying information before sending. Save the receipt to see the decision. If asked, submit a corrected patch under the same title and keep the new receipt. A reviewer must never run the patch with access to production. Acceptance does not apply or release code.
 
 The author also needs to decide whether to adopt the review and credit rules below.
 

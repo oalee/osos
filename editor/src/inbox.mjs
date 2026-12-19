@@ -159,12 +159,13 @@ export function forYou({ api, el, navigate, name, fa, count }) {
         controls.append(button(labels[action] + '…', () => {
           form.replaceChildren();
           const coded = action === 'decline' && ['open', 'note'].includes(detail.source);
-          const required = !coded && (['decline', 'return'].includes(action) || detail.source === 'report');
+          const required = !coded && (['decline', 'return'].includes(action) || detail.source === 'report' || row.kind === 'code');
           const reason = el('select', {}, el('option', { value: '' }, 'Choose a reason'),
             ...detail.reasons.map(x => el('option', {value:x}, x.replaceAll('-', ' '))));
           if (coded) form.append(el('label', {}, 'Reason (required)', reason));
           const note = el('textarea', { maxlength: '300', rows: '3', dir: 'auto' });
           const label = action === 'decline' && !coded ? 'Reason (required)' :
+            action === 'accept' && row.kind === 'code' ? 'Reason (required)' :
             action === 'accept' && detail.source === 'report' ? 'Public summary (required). Use your own words.' :
             action === 'return' ? 'What to change (required)' : 'A sentence for the sender (optional)';
           if (action !== 'resolve') form.append(el('label', {}, label, note));
