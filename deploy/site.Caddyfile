@@ -41,6 +41,19 @@ http://:{$SITE_PORT:8091} {
 		}
 	}
 
+	# accounts: the editor serves sign-in, sign-up and settings at its own root. The prefix is NOT stripped here and /account and
+	# /api/me are the only paths forwarded (no static /api/*.json file has these names). The session cookies use Path=/ so the same
+	# sign-in works on /edit/, /account/ and the topbar's /api/me. /inbox/ is the editor's inbox, which lives under /edit/.
+	@accounts path /account /account/* /api/me
+	handle @accounts {
+		request_body {
+			max_size 64KB
+		}
+		reverse_proxy 127.0.0.1:8130
+	}
+	redir /inbox /edit/inbox/
+	redir /inbox/ /edit/inbox/
+
 	# message box of the PREVIEW only: deploy/run-site.sh PREVIEW=1 sets SAY_PREVIEW=1 and forwards /say to a scratch service
 	# (say/server.py with its own empty queue, deploy/run-preview-say.sh). Without SAY_PREVIEW (the live site) this matches nothing:
 	# /say stays closed there.

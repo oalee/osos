@@ -520,7 +520,7 @@ def page(request, route, store, api_error):
     navigation = "".join(f'<a href="/{lang}/{path}/">{label}</a>' for path, label in [
         ("learn", t("Learn", "یادگیری")), ("papers", t("Papers", "مقاله‌ها")), ("people", t("People", "افراد"))])
     markup = f"""<!doctype html><html lang="{lang}" dir="{t('ltr','rtl')}"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="referrer" content="same-origin"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · OSOS</title><link rel="stylesheet" href="/account/style.css"></head>
 <body><header><a href="/{lang}/">OSOS</a>{navigation}<a href="{switch}">{t('فارسی','English')}</a></header>
 <main><h1>{title}</h1>{message}{body}</main></body></html>"""
