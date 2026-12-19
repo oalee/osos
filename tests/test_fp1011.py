@@ -101,7 +101,7 @@ subprocess.run([sys.executable, "-IB", "-c", {probe!r}], check=True)'''
             self.assertNotIn('OSOS_EDITOR_DB', run.call_args.kwargs['env'])
 
 
-class Account(unittest.TestCase):
+class AccountFixture(unittest.TestCase):
     def setUp(self):
         self.db = sqlite3.connect(':memory:')
         self.addCleanup(self.db.close)
@@ -163,6 +163,8 @@ class Account(unittest.TestCase):
         self.enterContext(patch.object(notes, 'locked', return_value=nullcontext(self.rows)))
         self.enterContext(patch.object(notes, 'persist', persist))
 
+
+class Account(AccountFixture):
     def test_human_code_lane_and_decision(self):
         self.fixture_queue()
         payload = dict(code=self.code(), title='Alert', why='Check', credit='yes', branch='f'*64, patch=MAIL)
