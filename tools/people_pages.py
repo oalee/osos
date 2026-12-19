@@ -114,21 +114,34 @@ def timeline(lg, d):
     rows = flat(d)
     starts = sorted({period_of(c["year"]) for _, c in rows})
     chips = "".join('<li><a class="pchip" href="#%s">%s</a></li>' % (pid(b), e(ptxt(lg, W, b))) for b in starts)
-    items, prev, seen = [], None, set()
+    parts, prev, seen = [], None, set()
     for p, c in rows:
         if prev is not None and c["year"] - prev >= GAP_MIN:
-            items.append('<li class="pgap" aria-hidden="false">%s</li>' % e(W["gap"].replace("{n}", num(lg, gap_years(prev, c["year"])))))
+            parts.append('<li class="pgap" aria-hidden="false">%s</li>' % e(W["gap"].replace("{n}", num(lg, gap_years(prev, c["year"])))))
         b = period_of(c["year"])
         if b not in seen:
             seen.add(b)
-            items.append('<li class="pperiod" id="%s"><h3>%s</h3></li>' % (pid(b), e(W["period_from"].replace("{y}", ptxt(lg, W, b)))))
-        items.append(row(lg, W, p, c, d.get("latin") or []))
+            parts.append('<li class="pperiod" id="%s"><h3>%s</h3></li>' % (pid(b), e(W["period_from"].replace("{y}", ptxt(lg, W, b)))))
+        parts.append(row(lg, W, p, c, d.get("latin") or []))
         prev = c["year"]
-    return ('<h1>%s</h1><p class="lead">%s</p>'
+
+    def tr(key):
+        return e(items.label(lg, key))
+
+    controls = (f'<div class="psearch" hidden><label>{tr("Search")} · {e(W["title"])}'
+                '<input type="search" dir="auto"></label></div>')
+    reset = f'<li hidden><a class="pall" href="#science">{e(people_index.labels(lg)["all"])}</a></li>'
+    status = (f'<p class="prange" tabindex="-1" role="status" data-range="{tr("{a} to {b} of {n}")}" '
+              f'data-empty="{tr("Nothing matches these filters.")}"></p>')
+    pager = (f'<nav class="item-pages" hidden><button type="button">{tr("Previous")}</button>'
+             f'<button type="button">{tr("Next")}</button></nav>')
+    return ('<h1 class="ol-h1">%s</h1><p class="lead ol-lead">%s</p>'
             '%s<nav aria-label="%s"><p class="pjump">%s</p><ul class="pchips">%s</ul></nav>'
-            '<ol class="plist" aria-label="%s">%s</ol><p class="lhonest">%s</p>'
-            % (e(W["title"]), e(W["lead"]), names_index(lg, W, d), e(W["pick_year"]), e(W["jump"]), chips,
-               e(W["contributions"]), "".join(items),
+            '%s<ol class="plist" aria-label="%s">%s</ol>%s<p class="lhonest">%s</p>'
+            '<script defer src="/assets/osos-people.js"></script>'
+            % (e(W["title"]), e(W["lead"]), names_index(lg, W, d)+controls, e(W["pick_year"]), e(W["jump"]), reset+chips, status,
+               e(W["contributions"]), "".join(parts),
+               pager,
                re.sub(r"(claude-[a-z0-9-]+)", r"<bdi>\1</bdi>", e(W["draft"]))))
 
 
@@ -166,7 +179,7 @@ def problems():
     import yaml, glob
     out = []
     for f in sorted(glob.glob(os.path.join(ROOT, "site", "problems", "*.yml"))):
-        q = yaml.safe_load(open(f, encoding="utf-8")) or {}
+        q = yaml.safe_load(Path(f).read_text(encoding="utf-8")) or {}
         if q.get("id") and q.get("knowledge") and q.get("title"):
             out.append(q)
     return out
@@ -308,8 +321,9 @@ def build(dist):
         sys.exit(1)
     d = pos.load()
     os.makedirs(os.path.join(dist, "assets"), exist_ok=True)
-    shutil.copy(os.path.join(ROOT, "shell", "people.css"), os.path.join(dist, "assets", "osos-people.css"))
-    for asset in ("items.css", "items.js"):
+    for ext in ("css", "js"):
+        shutil.copy(Path(ROOT)/"shell"/f"people.{ext}", Path(dist)/"assets"/f"osos-people.{ext}")
+    for asset in ("items.css", "items.js", "item-browse.js"):
         items.write(Path(dist), "/en/_app/"+asset, (Path(ROOT)/"shell"/asset).read_text())
     mem = members(dist)
     order = [p["id"] for p in sorted(d["people"], key=lambda q: (q["year"], q["id"]))]

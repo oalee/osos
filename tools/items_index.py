@@ -759,7 +759,7 @@ def lists(dist, rows, lang, name, totals, preview=False):
         top = (page_header+finder+saved+guide+f'<div id="matches-list"><p class="ol-ai draft">{tr(DRAFT)}</p>'
                f'<nav class="item-tabs">{tabs}</nav>'+tools+'</div>')
         feeds = f'/{lang}/feeds/items/{name}/'
-        subscriptions = (f'<div class="actions" data-search-ignore>{anchor(feeds+"all.atom",tr("By feed")+" · "+title)}'
+        subscriptions = (f'<div class="item-feeds" data-search-ignore>{anchor(feeds+"all.atom",tr("By feed")+" · "+title)}'
                 f'<a class="tab-feed" href="{feeds}{tab}.atom">{tr("By feed")} · {tab_words[tab]}</a></div>')
         if caption:
             top += '<p class="selection">'+esc(caption)+' '+anchor(base,tr('Clear filters'))+'</p>'
