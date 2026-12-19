@@ -4,7 +4,7 @@ from dataclasses import dataclass
 import auth
 
 NAMES = ("part_maintainers", "assistant_drafts", "owner_invites", "paper_reports", "journeys", "git_guide", "farsi_texts", "co_writers", "inbox", "inbox_decisions", "inbox_invites", "inbox_invited", "paragraph_comments", "mentions",
-         "issue_lists", "assignments", "proposal_links", "paragraph_restore",
+         "issue_lists", "forge_bridge", "assignments", "proposal_links", "paragraph_restore",
          "public_waiting_count", "review_requests", "reader_reports", "public_discussion",
          "review_session", "release_status", "follow_inbox",
          "rich_carets", "sentence_review",

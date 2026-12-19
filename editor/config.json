@@ -18,6 +18,7 @@
     "paragraph_comments": false,
     "mentions": false,
     "issue_lists": false,
+    "forge_bridge": false,
     "assignments": false,
     "proposal_links": false,
     "paragraph_restore": false,
