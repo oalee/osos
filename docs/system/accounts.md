@@ -1,10 +1,11 @@
 # OSOS accounts and collaboration
 
-ACCOUNTS-01 · 18 December 2026 · Codex (GPT-6) · AI draft, not reviewed by a person.
+ACCOUNTS-01 and OPEN-SIGNUP · 19 December 2026 · Codex (GPT-6) · AI draft, not reviewed by a person.
 
 One person signs in to the site and editor with the same account. A public
-pen name cannot prove someone's identity. Only a separate project
-grant authorizes collaboration. The initial setting is invitation only. No
+pen name cannot prove someone's identity. The author chose free accounts,
+private copies and proposals on open papers. Registration remains set to
+`invite` until the coordinator switches it at release. No
 service, proxy, release job or mail provider is changed by this patch.
 
 ## Trust boundaries and stored data
@@ -13,6 +14,7 @@ service, proxy, release job or mail provider is changed by this patch.
 | --- | --- |
 | Private SQLite store selected by `OSOS_EDITOR_DB` | `accounts` uses the existing grant key, creation time, permanent public address, editable pen name, language-specific bios, directory preference, optional private email, test/AI/disabled flags and setup/export state. `grants` keeps compatible editor metadata. `roles` holds a role per root. Agents and draft submissions stay separate. |
 | Same private database | `credentials` stores a salted password verifier. `invites`, `recovery` and `sessions` use SHA-256 digests of random secrets. Sessions carry expiry and persistence. `attempts` holds short-lived counters. `reservations` keeps hashed name skeletons, including retired names. Low-entropy name hashes can be guessed. |
+| Member review in that database | `self_registered` gates profile export. `intake` stores comments, replies, pinned proposals and private account reports, their authors, decisions and reasons. `paper_blocks` and `moderation_log` hold scope and action history. Treat the full database and its backups as private review material. |
 | Browser | Secure, HttpOnly, SameSite=Lax, host-only cookies at path / for session, form nonce and temporary setup. No account data in local storage. Eight recovery codes appear together once. Anyone holding a code and the login name can reset the password. |
 | Private editor and review stores | Original grant keys, submitted text, review and decision records, timestamps and historic credits. These may outlive login access. The public builder never queries them. |
 | Reviewed Git checkout and subsequent releases | Only the public projection in `site/people/<handle>.yml`, explicit public credits and derived public project names. The YAML id is the public address. Never include a grant key, contact address, credentials, private paths, raw review threads or activity logs. |
@@ -61,7 +63,11 @@ previews and uploads. A stolen setup link can be used before its intended
 recipient. A stolen session works until rotated, expired or revoked. Browser
 history and restored tabs may outlive a session.
 
-* A reader has public access only. A reviewer can work within granted roots.
+* Every confirmed person can read, make a private copy and propose on each
+  open paper. Paragraph discussion requires `features.paragraph_comments`.
+  The server derives these capabilities from the open manuscripts on each
+  request. It never writes a wildcard or reviewer grant for a new reader.
+  A reviewer can also work within explicitly granted roots.
   Author and maintainer use the editor's author permissions in their project.
   A scoped author cannot administer the site-wide join queue. Wildcard
   grants are privileged. WLF stays excluded even for wildcard holders.
@@ -77,6 +83,91 @@ history and restored tabs may outlive a session.
   leaves the URL, public JSON, Git and credited work accessible.
 
 ## Login, abuse and recovery
+
+The English and Persian form at `/account/signup/` works without scripts.
+In open mode it asks for the sum of two small numbers. Persian and Arabic
+decimal digits work. The server signs the question with an in-memory key
+bound to the browser's form nonce. A correct answer expires in ten minutes
+or the attempt window, whichever is shorter. It is spent even on a failed
+name claim. A supplied invitation must still be valid. A script-free address
+suggestion neither reserves a name nor checks availability.
+
+Both modes allow eight signup attempts per client and sixty overall per
+900-second window by default. Checks precede password hashing and reservation.
+Bad answers count. A client over its limit stops spending the shared budget.
+The forwarded client must come from the trusted final hop. IPv6 uses a /64
+and mapped IPv4 shares the IPv4 bucket. The global bucket survives restarts.
+Registration failures never identify a particular account. The same applies
+to reports for unknown handles. A successful registration necessarily reveals
+that a name could be claimed.
+
+### Open paper boundary and moderation
+
+An open paper has an entry in `proposals.allow` and `proposals.papers` with
+a single manuscript and a positive `released_version`. The open science paper
+is pinned to version 2. At release, check the tag against the public version
+and advance this number with the release. A missing tag fails closed. Member
+copies use a separate mirror of the tagged text. Private, blind, sandbox and
+WLF manuscripts remain outside this path, including WLF aliases and the
+isolated text experiment. A member can reopen one private copy per paper.
+Only the owner can read and save that copy. Shared files, private reviewer
+threads, live typing, decisions and invitations require separate authority.
+
+The copy route accepts the public paper slug. A member without a project
+grant can see released paragraphs and admitted member discussion only.
+New member comments and replies, and proposals from pinned copies, spend
+one budget across all papers. The first seven days allow five submissions
+in any rolling 24 hours, then fifty. Age starts at enrollment, independent of
+when the invitation was issued. Declined and removed submissions still count.
+The inbox stops taking held work at 500 entries. A submission is limited to
+one million bytes of serialized content including both proposal snapshots.
+
+Before any approval, every submission is held privately. Neither a second
+submission nor a week of inactivity bypasses the hold. A moderator sees
+“new contributor, first contribution” in `/account/inbox/`. Accepting a
+comment shares that item with members where comments are enabled. Later
+member comments can appear directly. A proposal always takes a first look,
+one pending admission per person per paper. Admission sends the pinned
+version into the existing private suggestion workflow. Merging still requires
+a separate paragraph decision. Held material never supplies public counts,
+shared marks or private reviewer threads. The sender can check the proposal
+status even after discarding a copy. Self-registered profiles wait for
+admission before the offline export can include them.
+
+Use the contributor inbox from account settings or the editor. An author
+or maintainer can block someone who contributed on their paper and remove
+all their member submissions there. Site-wide authority is required for a global
+block, which disables login and clears sessions and setup links. Site-wide
+removal also queues profile removal at the next export. These are separate
+actions. Removal clears intake text and withdraws outstanding proposal marks.
+It preserves merged words, historic credit, private working copies, safety
+reports and audit history. Old Git history and previous releases can persist.
+The operator must handle a safety withdrawal of already published material.
+No self-moderation or automatic action against privileged grants. Decisions
+require an active human session, a current grant, a reason and
+`OSOS_MADE_BY=person`.
+
+Signed-in people can report a profile address privately at `/account/report/`.
+Reports go to site moderators, with three attempts per account and forty
+overall per attempt window. Reports stay separate from paper decisions.
+
+### Threat model update
+
+* A script can solve arithmetic. It adds friction without contacting another
+  service or proving personhood. Shared networks can exhaust one budget,
+  distributed registrations can fill the global bucket and aged accounts
+  can coordinate abuse. Monitor saturation, storage, moderation capacity and
+  false positives. Returning to `invite` stops code-free enrollment while
+  existing accounts remain active.
+* Never trust a pen, AI disclosure or submitted markup. Reserved staff names
+  and confusable checks reduce impersonation. Editors escape inbox text.
+  Isolate preview and review code from the release origin. Test revocation,
+  copied links and stale grants with multiple browsers before cutover.
+* A full queue or private copy pool can deny service. Existing Git copies
+  have a twenty-copy ceiling per paper. Monitor disk and stale drafts.
+  A crash across SQLite and private Git can leave partially written marks.
+  Compare the ticket, pinned revision and private threads before retrying or
+  restoring. Restore the stores together and reapply blocks and withdrawals.
 
 Passwords default to 15–256 characters with no trimming. Use Argon2id through
 argon2-cffi if available. The [OWASP scrypt fallback](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
@@ -152,9 +243,11 @@ can retain earlier names and text. This is not retroactive erasure.
 
 ## Offline rehearsal and configuration
 
-This supersedes the JSON default described in the earlier editor rehearsal.
-JSON works only with an explicit test fixture. A missing configured database
-fails closed. Use a disposable private directory and scratch checkout for
+With no `OSOS_EDITOR_DB`, the existing invitation store remains available
+and account routes stay off, even if `signup` is set to `open`.
+`OSOS_EDITOR_STRICT=1` requires a database or an explicit JSON fixture.
+A missing configured database fails closed. Use a disposable private
+directory and scratch checkout for
 these examples. The default migration tests the actual mapper on a temporary
 copy. For an existing SQLite snapshot omit `--source`. With no source and a
 new destination the applied migration creates an empty store.
@@ -177,12 +270,14 @@ or revoked invitation cannot become a fresh login. Renew eligible unclaimed
 spent grants only after checking ownership. Review bundled links separately
 because their other authority is outside this account system. New invitations
 and author setup expire after 24 hours. An invitation with no project only
-creates an account. Author setup defaults to wildcard unless scoped with
-`--project`. No author or project role is automatically granted on registration.
+creates an account with the same open-paper rights. Author setup defaults to
+wildcard unless scoped with `--project`. No privileged role is automatic.
+Repeat the platform migration on a stopped snapshot before upgrading an
+existing platform database. The additive intake migration preserves sessions.
 
 | Configuration | Default |
 | --- | --- |
-| `OSOS_SIGNUP` | `invite`. Only `open` permits code-free accounts. |
+| `signup` in editor configuration | `invite`. Only `open` permits code-free accounts. An explicit `OSOS_SIGNUP` overrides the file. Other values fail startup. |
 | `OSOS_PASSWORD_MIN`, `OSOS_SESSION_HOURS`, `OSOS_REMEMBER_DAYS` | 15, 168, 30 |
 | `OSOS_ACCOUNT_TRIES`, `OSOS_ACCOUNT_WINDOW` | 5 attempts, 900 seconds |
 | `OSOS_PUBLIC_PROJECTS` | JSON mapping of the civic paper and site root labels to public slugs |
@@ -197,7 +292,9 @@ after writes. Check the proxy split, cache policy, real browser cookies,
 Persian keyboard and screen-reader flow, multiple sessions, privacy gate,
 profile links, stale generated files and WLF denial in isolated staging.
 
-Run `python3 -B tests/test_platform.py` and
+Run `python3 -B tests/test_open_signup.py` for in-memory HTTP and SQLite
+checks with the Git and privacy boundaries simulated. Run
+`python3 -B tests/test_platform.py` and
 `python3 -B tests/test_account_pages.py` for disposable database, HTTP handler
 and public build tests. Include `tests/test_editor_accounts.py`,
 `tests/test_testusers.py`, `tests/test_paper_history.py` and
@@ -212,8 +309,11 @@ not establish live TLS, proxy behavior or production readiness.
 * Confirm permanent public Git history for both biographies. This follows the
   requested public-field export. Fable recommends keeping biographies in the
   database to make withdrawal easier. Keep real exports off pending review.
-* Keep public signup, notifications, paid delivery, historical alias linking
-  and assisted recovery off. Separate invitations allow separate pens.
+* The open-signup decision is made. Keep the release switch at `invite` until
+  the coordinator verifies the release pin and moderator coverage. Confirm
+  retention and appeal handling for reports, the pilot limits and Persian copy.
+  Keep paragraph comments, notifications, paid delivery, public copies,
+  historical alias linking and assisted recovery off pending review.
 * Keep passkeys off pending review of a maintained WebAuthn verifier,
   relying-party origin, challenge lifetime, user verification and enrollment
   and removal with reauthentication. No verifier was installed.

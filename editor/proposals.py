@@ -187,6 +187,9 @@ def cfg_of(cfg, sandbox_cfg, review_dir):
             if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", meta["slug"]) or not re.fullmatch(r"[\w.\-]+\.md", meta["doc"]):
                 denied.append(label); continue
             spaces[label] = {"label": label, "kind": "paper", "path": cdir / "_mirror" / meta["slug"], "main": Path(r["path"]), "docs": [meta["doc"]], "doc": meta["doc"], "slug": meta["slug"]}
+            version = meta.get("released_version")
+            if type(version) is int and version > 0:
+                spaces[label]["released_version"] = version
         else:
             denied.append(label)
     if not spaces:
@@ -233,7 +236,21 @@ def mine(reg, uid, root=None):
     return None, None
 
 
-def mirror_sync(sp):
+def released_text(sp):
+    """Only the operator's release pin. HEAD and uncommitted changes may be private."""
+    doc = sp["doc"]
+    version = sp.get("released_version")
+    if (type(version) is not int or version <= 0 or sp.get("wlf_text")
+            or forbidden(sp["label"], sp["slug"], sp["main"], sp["main"] / doc)):
+        raise Refused("Released manuscript unavailable", 404)
+    ref = f"refs/tags/paper/{sp['slug']}/v{version}:./{doc}"
+    result = _git(sp["main"], "show", ref, check=False)
+    if result.returncode or not result.stdout.strip():
+        raise Refused("Released manuscript unavailable", 503)
+    return review.strip(result.stdout)
+
+
+def mirror_sync(sp, *, released=False):
     """The open paper's clean text (review marks taken out) as a repository of its own. Copies start from it, so nothing is added to the main repository.
     Returns the commit the copies of this moment start from."""
     isolated = sp.get("wlf_text") is True
@@ -259,8 +276,10 @@ def mirror_sync(sp):
         src = Path(sp["main"]) / doc
         if not src.is_file():
             raise Refused("The paper is not there", 404)
-        (md / doc).write_text(review.strip(src.read_text("utf-8")), "utf-8")
-    where = _git(sp["main"], "rev-parse", "--short", "HEAD", check=False).stdout.strip() or "the editor"
+        text = released_text(sp) if released else review.strip(src.read_text("utf-8"))
+        (md / doc).write_text(text, "utf-8")
+    where = ("version " + str(sp["released_version"]) if released else
+             _git(sp["main"], "rev-parse", "--short", "HEAD", check=False).stdout.strip() or "the editor")
     _git(md, "add", "-A")
     if _git(md, "diff", "--cached", "--quiet", check=False).returncode or _git(md, "rev-parse", "--verify", "-q", "HEAD", check=False).returncode:
         _git(md, "commit", "-q", "-m", "The paper's text as of " + where, env={"GIT_AUTHOR_NAME": "OSOS editor", "GIT_AUTHOR_EMAIL": "editor@osos.local", "GIT_COMMITTER_NAME": "OSOS editor", "GIT_COMMITTER_EMAIL": "editor@osos.local"})
@@ -307,6 +326,8 @@ def create(rd, pc, root_path, root_label, uid, pen, space=None):
         c = {"id": cid, "uid": uid, "pen": pen, "root": root_label, "kind": (space or {}).get("kind") or "sandbox", "doc": (space or {}).get("doc"), "slug": (space or {}).get("slug"),
              "root_path": str(root_path), "dir": str(wdir), "branch": branch, "base": base,
              "start": _git(wdir, "rev-parse", "HEAD").stdout.strip(), "created": review.now(), "change": None}
+        if (space or {}).get("base_version"):
+            c["base_version"] = space["base_version"]
         reg[label] = c
         _save(rd, reg)
         return label, c, True
@@ -741,3 +762,55 @@ def land(text, items):
     if blocks(result)[0] != parts or result == text:
         raise Refused("Paragraph boundaries changed. Review again.", 409)
     return result
+
+
+def numbered(th, change, previous, title):
+    """Called under Threads.update, one canonical document per paper.
+    The number belongs to the thread, including a withdrawal stub, never to a copy.
+    Keep the ordered references, including unchanged paragraphs, for each round.
+    """
+    change["number"] = (previous or {}).get("number") or 1 + max(
+        (x.get("number", 0) for x in th.values() if x["kind"] == "change"), default=0)
+    change["title"] = title
+    change["submissions"][-1]["parts"] = [i for i in change["suggestions"]
+                                         if th[i]["status"] != "withdrawn"]
+
+
+def parts(th, change):
+    return [th[i] for i in change.get("suggestions", []) if i in th and th[i]["status"] != "withdrawn"]
+
+
+def outcome(th, change):
+    rows = parts(th, change)
+    total = len(rows)
+    accepted = sum(r["status"] == "accepted" for r in rows)
+    state = change["status"]
+    if state == "decided":
+        state = "declined" if not accepted else "accepted" if accepted == total else "partial"
+    return state, accepted, total
+
+
+def rounds(th, change):
+    """Diff adjacent submissions by stable key, then pair edits of the same original.
+    If an edit is dropped entirely, the new side is the original wording.
+    """
+    def wording(row, proposed):
+        words = row["new_plain" if proposed else "old_plain"]
+        links = row.get("links_after" if proposed else "links_before", [])
+        return "\n".join([words, *links])
+
+    previous = {}
+    for sub in change["submissions"]:
+        current = {th[i]["key"]: th[i] for i in sub.get("parts", sub["suggestions"]) if i in th}
+        dropped = [row for key, row in previous.items() if key not in current]
+        changes = []
+        for key, row in current.items():
+            if key in previous:
+                continue
+            old = next((p for p in dropped if p["old_plain"] == row["old_plain"]), None)
+            if old:
+                dropped.remove(old)
+            changes.append((row["para"], wording(old, True) if old else wording(row, False), wording(row, True)))
+        changes.extend((r["para"], wording(r, True), wording(r, False)) for r in dropped)
+        yield sub, changes
+        previous = current
