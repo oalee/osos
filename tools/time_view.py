@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Science through time: the time view of the knowledge graph, as a prototype page. AI draft, not reviewed by a person.
-Design: docs/design/science-through-time.md. Data: site/map/history.yml (every word of the page is in its `words`, en and fa).
+Design: docs/design/science-through-time-ux2.md. Historical text and data: site/map/history.yml.
 
 Usage:
   time_view.py DIST      write DIST/<lang>/science-through-time/index.html for en and fa, and copy shell/timeview.css and
@@ -25,13 +25,26 @@ LINK_KINDS = ("built_on", "challenged", "accepted_later")
 FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 E = lambda s: html.escape(str(s), quote=True)
 
-# the mark of each status: one ink, four shapes (never colour alone). Used by the picture, the legend and the list.
-MARKS = {
-    "accepted": '<circle cx="9" cy="9" r="6.2" class="tv-mf"/>',
-    "doubted": '<circle cx="9" cy="9" r="6" class="tv-ms" stroke-dasharray="3.1 2.2"/>',
-    "replaced": '<circle cx="9" cy="9" r="6" class="tv-ms"/><path d="M4.8 13.2 13.2 4.8" class="tv-ms"/>',
-    "overlooked": '<circle cx="9" cy="9" r="6" class="tv-ms"/><path d="M9 3a6 6 0 0 0 0 12z" class="tv-mf"/>',
+# Short controls for the map. The list and the cards retain the full field names.
+MAP_TEXT = {
+    "en": dict(
+        subject="Subject", all="All", math="Math & computing", sky="Sky & physics",
+        matter="Matter", earth="Earth", life="Life & medicine", sharing="Sharing & review",
+        instruction="Drag to move through time. Zoom in to see more. Select a moment to explore its connections.",
+        keys="Use the arrow keys to move, + and − to zoom, and Tab to reach each visible moment. Enter opens it and Escape closes it.",
+        empty="No moments here. Move along the ruler or choose Whole time.",
+        spacing="Busy periods take up more space.", linear="Space years evenly",
+        test="Test", earlier_view="Move earlier", later_view="Move later"),
+    "fa": dict(
+        subject="موضوع", all="همه", math="ریاضیات و رایانش", sky="آسمان و فیزیک",
+        matter="ماده", earth="زمین", life="زندگی و پزشکی", sharing="انتشار و ارزیابی",
+        instruction="زمان از چپ به راست پیش می‌رود. برای حرکت، صفحه را بکشید. برای دیدنِ لحظه‌های بیشتر بزرگ‌نمایی کنید. با انتخاب هر لحظه پیوندهایش را ببینید.",
+        keys="با کلیدهای جهت حرکت کنید، با + و − اندازه را تغییر دهید و با Tab میان لحظه‌های نمایان بروید. با Enter باز کنید و با Escape ببندید.",
+        empty="در این بازه لحظه‌ای نیست. روی خط زمان حرکت کنید یا «همهٔ زمان» را بزنید.",
+        spacing="دوره‌های پُررویداد فضای بیشتری دارند.", linear="فاصلهٔ سال‌ها برابر باشد",
+        test="آزمایش", earlier_view="حرکت به گذشته", later_view="حرکت به آینده"),
 }
+
 LINES = {
     "built_on": '<path d="M2 7H38" class="tv-e tv-e-built_on"/>',
     "challenged": '<path d="M2 7H38" class="tv-e tv-e-challenged"/><path d="M17 4l6 6M23 4l-6 6" class="tv-ex"/>',
@@ -40,11 +53,8 @@ LINES = {
 
 
 def load():
-    return yaml.safe_load(open(DATA, encoding="utf-8")) or {}
-
-
-def mark(status):
-    return '<svg class="tv-mark" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true">%s</svg>' % MARKS[status]
+    with open(DATA, encoding="utf-8") as source:
+        return yaml.safe_load(source) or {}
 
 
 def dg(lang, s):
@@ -120,7 +130,8 @@ def check(d):
 
 def people_ids():
     try:
-        p = yaml.safe_load(open(os.path.join(ROOT, "site", "people-of-science.yml"), encoding="utf-8"))
+        with open(os.path.join(ROOT, "site", "people-of-science.yml"), encoding="utf-8") as source:
+            p = yaml.safe_load(source)
         return {x["id"] for x in p["people"]}
     except OSError:
         return set()
@@ -144,16 +155,16 @@ def rel_items(lang, W, d, m, by):
 
 def moment(lang, W, d, m, by, lanes, ppl):
     src = " · ".join('<a href="%s" rel="noopener">%s</a>' % (E(d["sources"][s]["url"]), E(d["sources"][s]["label"])) for s in m["src"])
-    met = '<p class="tv-met"><b>%s%s.</b> %s</p>' % (mark(m["status"]), E(W["status_" + m["status"]]), E((m.get("status_note") or {}).get(lang, "")))
+    met = '<p class="tv-met"><b>%s.</b> %s</p>' % (E(W["status_" + m["status"]]), E((m.get("status_note") or {}).get(lang, "")))
     later = '<p class="tv-later"><b>%s:</b> %s</p>' % (E(W["later"]), E(m["later"][lang])) if m.get("later") else ""
     rel = rel_items(lang, W, d, m, by)
     prof = ' · <a href="/%s/people/%s/">%s</a>' % (lang, E(m["person"]), E(W["profile"])) if m.get("person") in ppl else ""
     place = '<p class="tv-where"><b>%s:</b> %s</p>' % (E(W["where"]), E(m["place"][lang])) if m.get("place") else ""
     return ('<li id="m-%s" class="tv-m tv-s-%s" data-id="%s"><p class="tv-mk"><span class="tv-when"><bdi>%s</bdi></span><span class="tv-lane">%s</span></p>'
-            '<h3>%s</h3>%s<p class="tv-what">%s</p><p class="tv-why"><b>%s:</b> %s</p>%s%s%s<p class="tv-src" lang="en" dir="ltr"><b>%s:</b> %s%s</p></li>') % (
+            '<h3>%s</h3>%s<p class="tv-what">%s</p><p class="tv-why"><b>%s:</b> %s</p>%s%s%s<p class="tv-src"><b>%s:</b> <bdi lang="en" dir="ltr">%s</bdi>%s</p></li>') % (
         E(m["id"]), m["status"], E(m["id"]), E(when(lang, W, m)), E(lanes[m["lane"]][lang]), E(m["who"][lang]), place, E(m["what"][lang]),
         E(W["why"]), E(m["why"][lang]), met, later, '<ul class="tv-rel">%s</ul>' % "".join(rel) if rel else "",
-        E(W["sources"]) if lang == "en" else "Sources", src, prof)
+        E(W["sources"]), src, prof)
 
 
 def page(d, lang):
@@ -174,34 +185,68 @@ def page(d, lang):
     if undated:
         lst += '<section class="tv-era"><h3 class="tv-eh">%s</h3><ol>%s</ol></section>' % (E(W["unknown_h"]), "".join(moment(lang, W, d, m, by, lanes, ppl) for m in undated))
     today = "".join('<li><span class="tv-tk">%s · %s</span> <a href="%s">%s</a></li>' % (E(lanes[t["lane"]][lang]), E(W["kind_" + t["kind"]]), E(t["href"][lang]), E(t["text"][lang])) for t in d["today"])
-    legend = ("".join('<li>%s<span>%s</span></li>' % (mark(s), E(W["status_" + s])) for s in STATUSES)
-              + "".join('<li><svg class="tv-line" viewBox="0 0 40 14" width="40" height="14" aria-hidden="true">%s</svg><span>%s</span></li>' % (LINES[k], E(W["link_" + k])) for k in LINK_KINDS))
+    ui = MAP_TEXT[lang]
+    legend = "".join('<li><svg class="tv-line" viewBox="0 0 40 14" width="40" height="14" aria-hidden="true">%s</svg>%s</li>' %
+                     (LINES[k], E(W["link_" + k])) for k in LINK_KINDS)
+    words = {k: W[k] for k in ("eras", "earlier", "today", "zoom_in", "zoom_out", "fit", "scrub",
+                               "scrub_text", "prev", "next", "close", "bce", "stress", "view_label")}
     data = dict(
-        lang=lang, words={k: W[k] for k in ("earlier", "today", "today_h", "today_sub", "today_none", "zoom_in", "zoom_out", "fit", "scale_dense", "scale_even",
-                                            "scrub", "scrub_text", "pick", "prev", "next", "close", "cluster", "bce", "stress", "view_label",
-                                            "link_built_on", "link_challenged", "link_accepted_later", "disputed", "later",
-                                            "kind_problem", "kind_paper", "kind_question", "kind_page")},
-        marks=MARKS, scale=d["scale"],
-        lanes=[dict(id=l["id"], name=l[lang]) for l in d["lanes"]],
-        nodes=[dict(id=m["id"], lane=m["lane"], y=m["year"], to=m.get("to"), n=m["short"][lang], w=when(lang, W, m), s=m["status"], k=m.get("weight", 2),
-                    lt=(m.get("later") or {}).get("year"), ltt=(m.get("later") or {}).get(lang),
-                    st=W["status_" + m["status"]]) for m in ms],
-        links=[dict(f=l["from"], t=l["to"], k=l["kind"], d=bool(l.get("disputed"))) for l in d["links"]],
-        today=[dict(lane=t["lane"], kind=t["kind"], href=t["href"][lang], text=t["short"][lang], full=t["text"][lang]) for t in d["today"]])
-    body = (
-        '<header class="tv-hero"><p class="ol-kicker">%s</p><h1>%s</h1><p class="ol-lead">%s</p></header>' % (E(W["kicker"]), E(W["h1"]), E(W["lead"]))
-        + '<div class="tv-top"><div class="tv-tabs" hidden><button type="button" class="tv-tab" data-view="time" aria-pressed="true">%s</button><button type="button" class="tv-tab" data-view="list" aria-pressed="false">%s</button></div><div class="tv-tools"></div></div>' % (E(W["tab_time"]), E(W["tab_list"]))
-        + '<section class="tv-view" id="tv" hidden aria-label="%s">'
-          '<div class="tv-main"><div class="tv-left"><div class="tv-stage" dir="ltr"><div class="tv-scroll" tabindex="-1"><div class="tv-canvas"></div></div><div class="tv-lanes" aria-hidden="true"></div></div>'
-          '<div class="tv-scrub" dir="ltr"></div><p class="tv-hint">%s</p><p class="tv-note">%s</p>'
-          '<details class="tv-legend" open><summary>%s</summary><ul>%s</ul></details></div>'
-          '<aside class="tv-card" aria-live="polite"><p class="tv-pick">%s</p></aside></div></section>' % (
-              E(W["view_label"]), E(W["hint"]), E(W["scale_note"]), E(W["legend"]), legend, E(W["pick"]))
-        + '<p class="tv-draft">%s</p>' % E(W["draft"])
-        + '<section class="tv-list" id="list" aria-labelledby="tv-list-h"><h2 id="tv-list-h">%s</h2><p class="tv-sub">%s</p>%s'
-          '<section class="tv-era tv-todaylist" aria-labelledby="tv-today-h"><h3 class="tv-eh" id="tv-today-h">%s</h3><p class="tv-sub">%s</p><ul>%s</ul></section></section>' % (
-              E(W["list_h"]), E(W["list_sub"]), lst, E(W["today_h"]), E(W["today_sub"]), today)
-        + '<p class="tv-foot">%s</p>' % E(W["foot"]))
+        lang=lang, words={**words, **ui}, eras=d["eras"], end=int(str(d["read_on"])[:4]),
+        lanes=[dict(id=l["id"], name=l[lang], short=ui.get(l["id"], l[lang])) for l in d["lanes"]],
+        nodes=[dict(id=m["id"], lane=m["lane"], y=m["year"], n=m["short"][lang],
+                    w=when(lang, W, m), k=m.get("weight", 2), st=W["status_" + m["status"]]) for m in ms],
+        links=[dict(f=l["from"], t=l["to"], k=l["kind"], d=bool(l.get("disputed"))) for l in d["links"]])
+    body = f"""
+<header class="tv-hero">
+  <h1>{E(W["h1"])}</h1>
+  <div class="tv-tabs" hidden>
+    <button class="tv-tab" data-view="time" aria-pressed="true">{E(W["tab_time"])}</button>
+    <button class="tv-tab" data-view="list" aria-pressed="false">{E(W["tab_list"])}</button>
+  </div>
+</header>
+<section class="tv-view" id="tv" hidden aria-label="{E(W["view_label"])}">
+  <p class="tv-hint" id="tv-help">{E(ui["instruction"])}</p>
+  <div class="tv-subjects" role="group" aria-label="{E(ui["subject"])}"></div>
+  <div class="tv-main">
+    <div class="tv-left">
+      <div class="tv-top">
+        <bdi class="tv-range" aria-live="polite"></bdi>
+        <div class="tv-tools" dir="ltr"></div>
+      </div>
+      <div class="tv-stage" dir="ltr" role="group" tabindex="0" aria-label="{E(W["view_label"])}" aria-describedby="tv-help tv-keys">
+        <div class="tv-lanes" aria-hidden="true"></div>
+        <div class="tv-plot">
+          <div class="tv-axis" aria-hidden="true"></div>
+          <svg class="tv-edges" aria-hidden="true"></svg>
+          <div class="tv-canvas"></div>
+          <p class="tv-empty" dir="{('rtl' if rtl else 'ltr')}" hidden>{E(ui["empty"])}</p>
+        </div>
+      </div>
+      <div class="tv-scrub" dir="ltr">
+        <canvas aria-hidden="true"></canvas>
+        <div class="tv-win" role="slider" tabindex="0" aria-label="{E(W["scrub"])}" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
+      <div class="tv-ends" dir="ltr"><bdi>{E(W["earlier"])}</bdi><a href="#tv-today-h"><bdi>{E(W["today"])}</bdi></a></div>
+    </div>
+    <aside class="tv-card" aria-labelledby="tv-selected" hidden></aside>
+  </div>
+  <details class="tv-legend">
+    <summary>{E(W["legend"])}</summary>
+    <p id="tv-keys">{E(ui["keys"])}</p>
+    <ul>{legend}</ul>
+    <p>{E(ui["spacing"])}</p>
+    <label><input type="checkbox" class="tv-linear"> {E(ui["linear"])}</label>
+  </details>
+</section>
+<p class="tv-draft">{E(W["draft"])}</p>
+<section class="tv-list" id="list" aria-labelledby="tv-list-h">
+  <h2 id="tv-list-h">{E(W["list_h"])}</h2><p class="tv-sub">{E(W["list_sub"])}</p>{lst}
+  <section class="tv-era tv-todaylist" aria-labelledby="tv-today-h">
+    <h3 class="tv-eh" id="tv-today-h">{E(W["today_h"])}</h3>
+    <p class="tv-sub">{E(W["today_sub"])}</p><ul>{today}</ul>
+  </section>
+</section>
+<p class="tv-foot">{E(W["foot"])}</p>"""
     return PAGE % dict(lang=lang, dir="rtl" if rtl else "ltr", title=E(W["title"]), desc=E(W["lead"]), body=body,
                        font='<link rel="stylesheet" href="/assets/vazirmatn.css">\n' if rtl else "",
                        others="".join('<link rel="alternate" hreflang="%s" href="/%s/%s/">' % (l, l, SLUG) for l in LANGS),
@@ -216,8 +261,7 @@ PAGE = """<!DOCTYPE html>
 <meta name="robots" content="noindex">
 <title>%(title)s · OSOS</title>
 <meta name="description" content="%(desc)s">
-<!-- Science through time, a prototype of the time view of the knowledge graph. GENERATED by tools/time_view.py from site/map/history.yml:
-     change the words and the moments there, not here. AI draft (claude-fable-5-2, 2026-12-18), not reviewed by a person. -->
+<!-- Science through time. AI draft, not reviewed by a person. -->
 %(font)s<link rel="stylesheet" href="/en/_app/shell.css">
 <link rel="stylesheet" href="/en/_app/timeview.css">
 %(others)s
@@ -246,7 +290,8 @@ def build(dist):
             continue
         out = os.path.join(dist, lang, SLUG)
         os.makedirs(out, exist_ok=True)
-        open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page(d, lang))
+        with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as target:
+            target.write(page(d, lang))
         made.append("/%s/%s/" % (lang, SLUG))
     os.makedirs(os.path.join(dist, "en", "_app"), exist_ok=True)
     for f in ("timeview.css", "timeview.js"):

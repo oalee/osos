@@ -1,390 +1,640 @@
-/* Science through time (tools/time_view.py, design docs/design/science-through-time.md): the moments of site/map/history.yml drawn
-   left to right on a time axis, one lane per field, with the links between them. Time runs left to right in every language; only
-   the text follows the language. Without this script the page is the dated list. No library. AI draft, not reviewed by a person. */
-(function () {
+/* Science through time. AI draft, not reviewed by a person.
+   One left-to-right coordinate system, independent of the language of the text. */
+(() => {
   'use strict';
-  var root = document.getElementById('tv'), src = document.getElementById('tv-data');
-  if (!root || !src) return;
-  var D = JSON.parse(src.textContent), W = D.words, fa = D.lang === 'fa';
-  var NS = 'http://www.w3.org/2000/svg';
-  var qs = new URLSearchParams(location.search), stress = Math.min(+qs.get('stress') || 0, 20000);
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function dg(s) { s = String(s); return fa ? s.replace(/\d/g, function (c) { return '۰۱۲۳۴۵۶۷۸۹'[c]; }) : s; }
-  function yr(y) { y = Math.round(y); return y < 0 ? W.bce.replace('{n}', dg(-y)) : dg(y); }
-  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function sv(tag, at) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); return e; }
-  function mark(s) { return '<svg class="tv-mark" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true">' + D.marks[s] + '</svg>'; }
-
-  var nodes = D.nodes, links = D.links, lanes = D.lanes, laneIx = {};
-  lanes.forEach(function (l, i) { laneIx[l.id] = i; });
-  if (stress) {   /* made-up dots, to see the picture when it is full: never real moments, and the picture says so */
-    var seed = 7, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-    nodes = []; links = [];
-    for (var i = 0; i < stress; i++) {
-      var u = rnd(), y = Math.round(2026 - Math.pow(3900, u * u) + 1), r = rnd();
-      nodes.push({id: 't' + i, lane: lanes[Math.floor(rnd() * lanes.length)].id, y: y, n: 'Test ' + (i + 1), w: yr(y), s: ['accepted', 'accepted', 'accepted', 'doubted', 'overlooked', 'replaced'][Math.floor(rnd() * 6)], k: r < 0.03 ? 1 : r < 0.15 ? 2 : 3, st: ''});
-    }
-    nodes.sort(function (a, b) { return a.y - b.y; });
-    for (i = 0; i < stress / 3; i++) { var a = Math.floor(rnd() * (stress - 40)), b = a + 1 + Math.floor(rnd() * 39); if (nodes[a].y < nodes[b].y) links.push({f: nodes[a].id, t: nodes[b].id, k: ['built_on', 'built_on', 'challenged', 'accepted_later'][Math.floor(rnd() * 4)]}); }
+  const $ = selector => document.querySelector(selector);
+  const root = $('#tv');
+  if (!root || !$('#tv-data')) return;
+  const data = JSON.parse($('#tv-data').textContent);
+  const {words: W, lanes} = data;
+  const fa = data.lang === 'fa';
+  const dir = fa ? 'rtl' : 'ltr';
+  const digits = s => fa ? String(s).replace(/\d/g, c => '۰۱۲۳۴۵۶۷۸۹'[c]) : String(s);
+  const year = y => y < 0 ? W.bce.replace('{n}', digits(-y)) : digits(y || 1);
+  const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+  const stage = $('.tv-stage'), plot = $('.tv-plot'), axis = $('.tv-axis');
+  const canvas = $('.tv-canvas'), edges = $('.tv-edges'), card = $('.tv-card');
+  const ruler = $('.tv-scrub'), slider = $('.tv-win'), linear = $('.tv-linear');
+  const tabs = $('.tv-tabs'), subjects = $('.tv-subjects');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  function element(tag, cls, text) {
+    const e = document.createElement(tag);
+    e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
   }
-  var byId = {}; nodes.forEach(function (n, i) { byId[n.id] = n; n.i = i; n.li = laneIx[n.lane]; });
-  links = links.filter(function (l) { return byId[l.f] && byId[l.t]; });
+  function button(parent, cls, label, text, action) {
+    const b = element('button', cls, text);
+    b.type = 'button';
+    b.title = label;
+    b.setAttribute('aria-label', label);
+    b.addEventListener('click', action);
+    parent.append(b);
+    return b;
+  }
 
-  /* ---- the scale: even years inside a period; a period is drawn wider when more happened in it ---- */
-  var B = D.scale, Y0 = B[0], Y1 = B[B.length - 1], even = false, F = [];
+  // Keep the synthetic fixture separate from the dated list and from real links.
+  const stress = clamp(Math.floor(+new URLSearchParams(location.search).get('stress')) || 0, 0, 20000);
+  let {nodes, links} = data;
+  if (stress) {
+    let seed = 7;
+    const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    nodes = [];
+    links = [];
+    for (let i = 0; i < stress; i++) {
+      const u = random(), y = Math.round(2027 - 3900 ** (u * u)), r = random();
+      const lane = lanes[Math.floor(random() * lanes.length)].id;
+      random(); // status sample in the original fixture
+      nodes.push({id: 't' + i, lane, y, n: W.test + ' ' + digits(i + 1), w: year(y),
+                  k: r < .03 ? 1 : r < .15 ? 2 : 3});
+    }
+    nodes.sort((a, b) => a.y - b.y);
+    for (let i = 0; i < stress / 3 && stress > 40; i++) {
+      const a = Math.floor(random() * (stress - 40)), b = a + 1 + Math.floor(random() * 39);
+      if (nodes[a].y < nodes[b].y) links.push({f: nodes[a].id, t: nodes[b].id,
+        k: ['built_on', 'built_on', 'challenged', 'accepted_later'][Math.floor(random() * 4)]});
+    }
+    root.prepend(element('p', 'tv-stress', W.stress.replace('{n}', digits(stress))));
+  }
+  if (!nodes.length) return;
+  const byId = new Map(nodes.map(n => [n.id, n]));
+  const fields = new Map(lanes.map(l => [l.id, l]));
+  for (const l of lanes) l.nodes = [];
+  for (const n of nodes) {
+    fields.get(n.lane).nodes.push(n);
+    n.links = [];
+  }
+  for (const l of links) {
+    if (!byId.has(l.f) || !byId.has(l.t)) continue;
+    byId.get(l.f).links.push(l);
+    byId.get(l.t).links.push(l);
+  }
+
+  // Keep the expensive ordering out of the gesture loop. At a tie, prefer
+  // moments with documented links. Keep the first record at the left edge.
+  const rank = n => n === nodes[0] ? 0 : n.k;
+  for (const lane of lanes) {
+    lane.ranked = lane.nodes.slice().sort((a,b) => rank(a) - rank(b) || b.links.length - a.links.length);
+  }
+
+  // Give each labelled era some breathing room. Within it years are linear.
+  // Subject changes never move the dates. The same transform drives the ruler.
+  const years = [nodes[0].y, ...data.eras.filter(y => y > nodes[0].y), Math.max(data.end, nodes.at(-1).y, nodes[0].y + 1)];
+  let stops;
+  function project(v, from, to) {
+    let i = 1;
+    while (i < from.length - 1 && v > from[i]) i++;
+    const t = (v - from[i - 1]) / (from[i] - from[i - 1]);
+    return to[i - 1] + t * (to[i] - to[i - 1]);
+  }
+  const fraction = y => project(y, years, stops);
+  const dateAt = f => Math.round(project(f, stops, years));
   function scale() {
-    var n = B.length - 1, cnt = [], tot = 0, sh = [], i;
-    for (i = 0; i < n; i++) cnt.push(0.6);
-    nodes.forEach(function (m) { for (var j = 0; j < n; j++) if (m.y >= B[j] && (m.y < B[j + 1] || j === n - 1)) { cnt[j]++; break; } });
-    cnt.forEach(function (c) { tot += c; });
-    for (i = 0; i < n; i++) { var lin = (B[i + 1] - B[i]) / (Y1 - Y0); sh.push(even ? lin : 0.3 * lin + 0.7 * cnt[i] / tot); }
-    F = [0]; for (i = 0; i < n; i++) F.push(F[i] + sh[i]);
+    stops = years.map((y, i) => {
+      const distance = (y - years[0]) / (years.at(-1) - years[0]);
+      const density = nodes.filter(n => n.y < y).length / nodes.length;
+      return linear.checked ? distance : .25 * distance + .25 * i / (years.length - 1) + .5 * density;
+    });
+    stops[stops.length - 1] = 1;
+    for (const n of nodes) n.f = fraction(n.y);
   }
-  function frac(y) { y = Math.max(Y0, Math.min(Y1, y)); for (var i = 0; i < B.length - 1; i++) if (y <= B[i + 1]) return F[i] + (F[i + 1] - F[i]) * (y - B[i]) / (B[i + 1] - B[i]); return 1; }
-  function yearAt(f) { f = Math.max(0, Math.min(1, f)); for (var i = 0; i < F.length - 1; i++) if (f <= F[i + 1]) return B[i] + (B[i + 1] - B[i]) * (f - F[i]) / ((F[i + 1] - F[i]) || 1); return Y1; }
 
-  /* ---- the parts of the view ---- */
-  var scroller = root.querySelector('.tv-scroll'), canvas = root.querySelector('.tv-canvas'), laneBox = root.querySelector('.tv-lanes');
-  var scrub = root.querySelector('.tv-scrub'), card = root.querySelector('.tv-card'), tools = document.querySelector('.tv-tools');
-  var ZOOMS = [1, 1.6, 2.5, 4, 6, 9, 14, 22, 34, 52, 80], zi = 0, sel = null, items = [], pos = {}, geo = {}, drawn = null;
-  function phone() { return window.innerWidth < 760; }
-
-  function tool(label, text, fn) { var b = el('button', 'tv-tool', text); b.type = 'button'; b.setAttribute('aria-label', label); b.title = label; b.addEventListener('click', fn); tools.appendChild(b); return b; }
-  var bOut = tool(W.zoom_out, '−', function () { zoom(zi - 1); }), bIn = tool(W.zoom_in, '+', function () { zoom(zi + 1); });
-  var bFit = tool(W.fit, W.fit, function () { zoom(0); });
-  var bScale = tool(W.scale_dense, W.scale_dense, function () { even = !even; bScale.textContent = even ? W.scale_even : W.scale_dense; bScale.setAttribute('aria-label', bScale.textContent); var c = centre(); layout(); recentre(c); });
-  bFit.classList.add('wide'); bScale.classList.add('wide');
-  if (stress) { var warn = el('p', 'tv-stress', W.stress.replace('{n}', dg(stress))); root.insertBefore(warn, root.firstChild); }
-
-  /* ---- layout: where every dot, name and group sits at this zoom ---- */
-  /* Measure the actual typefaces once per layout, including the smaller year.
-     A canvas avoids adding thousands of measuring elements in the stress view. */
-  var ctx = document.createElement('canvas').getContext('2d');
-  function labelWidth(cls) {
-    var probe = el(cls === 'tv-c' ? 'button' : 'span', cls);
-    probe.innerHTML = '<b></b><i></i>';
-    canvas.appendChild(probe);
-    function font(e) {
-      var style = getComputedStyle(e);
-      return style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily;
+  const MAX = 128, PAD = 16, HEADER = 36;
+  let subject, selected, focused, z, left, listMode, shown, width, drawFrame, saveTimer;
+  const relationships = () => new Set(selected?.links.map(l => byId.get(l.f === selected.id ? l.t : l.f)));
+  const right = () => left + 1 / z;
+  const x = f => PAD + (f - left) * z * width;
+  const visible = n => n && n.f >= left - 1e-8 && n.f <= right() + 1e-8;
+  const measure = document.createElement('canvas').getContext('2d');
+  const widths = new Map();
+  function textWidth(text, font) {
+    const key = font + text;
+    if (!widths.has(key)) {
+      measure.font = font;
+      widths.set(key, Math.ceil(measure.measureText(text).width) + 6);
     }
-    var nameFont = font(probe.firstChild), countFont = font(probe.lastChild);
-    probe.remove();
-    return function (name, count) {
-      ctx.font = nameFont;
-      var width = ctx.measureText(name).width;
-      ctx.font = countFont;
-      return Math.ceil(width + ctx.measureText(count).width) + (cls === 'tv-c' ? 28 : 10);
-    };
+    return widths.get(key);
   }
-  function layout() {
-    scale();
-    var vw = scroller.clientWidth, ph = phone(), todayW = ph ? 196 : 250, padL = 14;
-    var timeW = Math.max(vw - todayW - padL, 320) * ZOOMS[zi], head = ph ? 15 : 17, rowH = ph ? 33 : 37, chipH = ph ? 21 : 23, axisH = 30;
-    var perLane = lanes.map(function (l) { return D.today.filter(function (t) { return t.lane === l.id; }); });
-    var top = axisH, tops = [], hs = [];
-    lanes.forEach(function (l, i) { var h = Math.max(head + 2 * rowH + 4, head + Math.max(1, perLane[i].length) * chipH + 8); tops.push(top); hs.push(h); top += h; });
-    geo = {vw: vw, padL: padL, timeW: timeW, todayW: todayW, W: padL + timeW + todayW, H: top, tops: tops, hs: hs, head: head, rowH: rowH, chipH: chipH, axisH: axisH, perLane: perLane, ph: ph};
-    var X = function (y) { return padL + frac(y) * timeW; };
-    geo.X = X;
-    var momentWidth = labelWidth('tv-lb'), clusterWidth = labelWidth('tv-c');
-    var S = 19, BIN = 100, end = padL + timeW;
-    items = []; pos = {};
-    lanes.forEach(function (l, li) {
-      var ns = nodes.filter(function (n) { return n.li === li; }).map(function (n) { return {n: n, x: X(n.y)}; }).sort(function (a, b) { return a.x - b.x || a.n.i - b.n.i; });
-      var rows = [tops[li] + head + rowH - 12, tops[li] + head + rowH + 12], out = [], g = [];
-      function group(m, cx) {
-        var best = m.reduce(function (p, o) { return o.n.k < p.n.k ? o : p; }, m[0]);
-        out.push({type: 'c', x: cx, members: m.map(function (o) { return o.n; }), best: best.n, y: tops[li] + head + rowH - 2, li: li});
+  let fonts;
+  function geometry() {
+    if (listMode) return;
+    const phone = stage.clientWidth < 680;
+    const single = !!subject;
+    stage.classList.toggle('compact', phone);
+    stage.classList.toggle('single', single);
+    shown = single ? [fields.get(subject)] : lanes;
+    width = Math.max(1, plot.clientWidth - 2 * PAD);
+    const row = single ? 224 : phone ? 68 : 60;
+    const names = $('.tv-lanes');
+    names.replaceChildren();
+    let top = HEADER;
+    for (const l of shown) {
+      l.expanded = !single && selected?.lane === l.id && selected.links.length > 0;
+      const h = row + (l.expanded ? 50 : 0);
+      l.y = top + (h + (phone && !single ? 18 : 0)) / 2;
+      if (!single) {
+        const name = element('span', 'tv-lname', l.short);
+        name.dir = dir;
+        name.style.top = (phone ? top : l.y - 10) + 'px';
+        names.append(name);
       }
-      function flush() {   /* a run of dots too close to tell apart: one or two stay dots; three or more become groups, one per 100px of the run */
-        if (!g.length) return;
-        if (g.length < 3) g.forEach(function (o) { out.push({type: 'n', n: o.n, x: o.x}); });
-        else if (g[g.length - 1].x - g[0].x < BIN) group(g, Math.max(BIN / 2 - 6, (g[0].x + g[g.length - 1].x) / 2));
-        else {
-          var bins = {}, keys = [];
-          g.forEach(function (o) { var k = Math.floor(o.x / BIN); if (!bins[k]) { bins[k] = []; keys.push(k); } bins[k].push(o); });
-          keys.forEach(function (k) { group(bins[k], k * BIN + BIN / 2); });
-        }
-        g = [];
-      }
-      ns.forEach(function (o) { if (g.length && o.x - g[g.length - 1].x > S * 0.55) flush(); g.push(o); });
-      flush();
-      var boxes = [[], []];
-      function free(r, a, b, me) { for (var q = 0; q < boxes[r].length; q++) { var bx = boxes[r][q]; if (bx[2] !== me && a < bx[1] && b > bx[0]) return false; } return true; }
-      out.forEach(function (it, ix) {
-        it.li = li; it.ord = ix;
-        if (it.type !== 'c') return;
-        it.count = '+' + dg(it.members.length - 1);
-        it.w = clusterWidth(it.best.n, it.count);
-        it.x = Math.max(it.w / 2 + 2, Math.min(it.x, end - it.w / 2 - 2));
-        boxes[0].push([it.x - it.w / 2 - 4, it.x + it.w / 2 + 4, it]); boxes[1].push([it.x - it.w / 2 - 4, it.x + it.w / 2 + 4, it]);
-        it.members.forEach(function (m) { pos[m.id] = it; });
-      });
-      /* the most important moments choose first: a row where the dot is free and the name fits; the others take what is left, without a name if need be */
-      out.filter(function (it) { return it.type === 'n'; }).sort(function (a, b) { return a.n.k - b.n.k || a.x - b.x; }).forEach(function (it) {
-        var w = momentWidth(it.n.n, yr(it.n.y)), tries = [it.x - w / 2, it.x - 9, it.x - w + 9], pref = it.ord % 2, got = null, dotRow = null;
-        for (var rr = 0; rr < 2 && !got; rr++) {
-          var r = rr ? 1 - pref : pref;
-          if (!free(r, it.x - S / 2, it.x + S / 2, it)) continue;
-          if (dotRow == null) dotRow = r;
-          for (var t = 0; t < tries.length && !got; t++) { var a = Math.max(2, Math.min(tries[t], end - w - 2)), b = a + w; if (b <= end && free(r, a, b, it)) got = [r, a]; }
-        }
-        it.row = got ? got[0] : (dotRow == null ? pref : dotRow); it.y = rows[it.row]; it.lb = got ? got[1] : null; it.lw = w;
-        boxes[it.row].push([it.x - S / 2, it.x + S / 2, it]); if (got) boxes[it.row].push([got[1] - 3, got[1] + w + 3, it]);
-        pos[it.n.id] = it;
-      });
-      items = items.concat(out);
-    });
-    items.forEach(function (it, i) { it.ix = i; });
-    canvas.style.width = geo.W + 'px'; canvas.style.height = geo.H + 'px';
-    laneBox.innerHTML = '';
-    lanes.forEach(function (l, i) { var s = el('span', 'tv-lname', l.name); s.style.top = (tops[i] + 1) + 'px'; s.dir = fa ? 'rtl' : 'ltr'; laneBox.appendChild(s); });
-    drawn = null; render(); drawScrub();
-    bOut.disabled = zi === 0; bIn.disabled = zi >= maxZoom();
+      const line = element('span', 'tv-guide');
+      line.style.top = l.y + 'px';
+      names.append(line);
+      top += h;
+    }
+    stage.style.height = (top + 6) + 'px';
+    const font = getComputedStyle(stage).fontFamily;
+    fonts = {name: '650 ' + (single ? 17 : 14) + 'px ' + font, date: '400 13px ' + font,
+             tick: '500 13px ' + font};
+    overview();
+    draw();
   }
-  function maxZoom() { return stress ? ZOOMS.length - 1 : 7; }
 
-  /* ---- drawing. Up to 700 things everything is drawn once; above that only what is near the window (a full graph stays light) ---- */
-  function render() {
-    var cull = items.length > 700, sl = scroller.scrollLeft, a = cull ? sl - geo.vw : -1e9, b = cull ? sl + 2 * geo.vw : 1e9;
-    if (drawn && (!cull || (sl - geo.vw * 0.5 >= drawn[0] && sl + geo.vw * 1.5 <= drawn[1]))) return;
-    drawn = [a, b];
-    var keep = document.activeElement && canvas.contains(document.activeElement) ? document.activeElement.getAttribute('data-key') : null;
-    canvas.innerHTML = '';
-    var g = sv('svg', {width: geo.W, height: geo.H, 'aria-hidden': 'true', class: 'tv-svg'});
-    g.innerHTML = '<defs><marker id="tv-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1l6 3-6 3" class="tv-arrh"/></marker>' +
-      '<marker id="tv-arrw" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1l6 3-6 3" class="tv-arrh w"/></marker></defs>';
-    var X = geo.X, i, endX = geo.padL + geo.timeW;
-    lanes.forEach(function (l, li) {   /* the lanes: a band, a faint line through it, dotted into today */
-      g.appendChild(sv('rect', {x: 0, y: geo.tops[li], width: geo.W, height: geo.hs[li], class: 'tv-band' + (li % 2 ? ' odd' : '')}));
-      var my = geo.tops[li] + geo.head + geo.rowH;
-      g.appendChild(sv('path', {d: 'M' + (endX - 30) + ' ' + my + 'H' + (endX + 6), class: 'tv-spine dot'}));
-    });
-    var lastLab = -1e9;
-    for (i = 0; i < B.length; i++) {   /* the periods of the axis: a tick at every change of stretch, a year where there is room */
-      var x = X(B[i]);
-      if (x < a - 200 || x > b + 200) continue;
-      g.appendChild(sv('path', {d: 'M' + x + ' ' + (geo.axisH - 6) + 'V' + geo.H, class: 'tv-tick'}));
-      if (x - lastLab > (fa ? 96 : 62) && i < B.length - 1) { var t = sv('text', fa ? {x: x + 4, y: 19, class: 'tv-year', direction: 'rtl', 'text-anchor': 'end'} : {x: x + 4, y: 19, class: 'tv-year'}); t.textContent = yr(B[i]); g.appendChild(t); lastLab = x; }
+  function ticks() {
+    const end = width + PAD * 2;
+    let last = 0;
+    const frag = document.createDocumentFragment();
+    function label(cx, text, lo, hi) {
+      const w = textWidth(text, fonts.tick);
+      if (w > hi - lo) return;
+      const a = clamp(cx - w / 2, lo, hi - w);
+      if (a < last) return;
+      const tick = element('span', 'tv-year', text);
+      tick.dir = dir;
+      tick.style.left = a + 'px';
+      tick.style.width = w + 'px';
+      frag.append(tick);
+      last = a + w + 10;
     }
-    var STEPS = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500], gapPx = fa ? 104 : 74;
-    for (i = 0; i < B.length - 1; i++) {   /* zoomed in: years inside a period, at an even step */
-      var xa = X(B[i]), xb = X(B[i + 1]), span = B[i + 1] - B[i], st = 0;
-      if (xb < a || xa > b || xb - xa < 2 * gapPx) continue;
-      for (var q = 0; q < STEPS.length && !st; q++) if (STEPS[q] < span && (xb - xa) * STEPS[q] / span >= gapPx) st = STEPS[q];
-      if (!st) continue;
-      for (var yy = Math.ceil((B[i] + 1) / st) * st; yy < B[i + 1]; yy += st) {
-        var xm = X(yy); if (xm - xa < gapPx || xb - xm < gapPx * 0.8 || xm < a || xm > b) continue;
-        g.appendChild(sv('path', {d: 'M' + xm + ' ' + (geo.axisH - 4) + 'v5', class: 'tv-tick minor'}));
-        var tm = sv('text', fa ? {x: xm, y: 19, class: 'tv-year minor', direction: 'rtl', 'text-anchor': 'middle'} : {x: xm, y: 19, class: 'tv-year minor', 'text-anchor': 'middle'}); tm.textContent = yr(yy); g.appendChild(tm);
-      }
+    function rule(px) {
+      const mark = element('span', 'tv-rule');
+      mark.style.left = px + 'px';
+      frag.append(mark);
     }
-    g.appendChild(sv('rect', {x: endX, y: 0, width: geo.todayW, height: geo.H, class: 'tv-todaybg'}));
-    var edges = sv('g', {class: 'tv-edges'}); g.appendChild(edges);
-    items.forEach(function (it) {   /* spans of years and the dashed tails to a later acceptance */
-      if (it.type !== 'n' || it.x < a - 400 || it.x > b) return;
-      if (it.n.to != null) g.appendChild(sv('rect', {x: it.x, y: it.y - 4, width: Math.max(6, X(it.n.to) - it.x), height: 8, rx: 4, class: 'tv-span'}));
-      if (it.n.lt) { var lx = X(it.n.lt); var p = sv('path', {d: 'M' + (it.x + 9) + ' ' + it.y + 'H' + (lx - 5), class: 'tv-tail', 'data-of': it.n.id}); g.appendChild(p); var c = sv('circle', {cx: lx, cy: it.y, r: 4, class: 'tv-tailend', 'data-of': it.n.id}); var ti = sv('title', {}); ti.textContent = it.n.ltt || ''; c.appendChild(ti); g.appendChild(c); }
-    });
-    links.forEach(function (l) {   /* the links: drawn only between two dots that are both shown as themselves */
-      var p = pos[l.f], q = pos[l.t];
-      if (!p || !q || p.type !== 'n' || q.type !== 'n' || q.x < a || p.x > b) return;
-      var x1 = p.x + 8, x2 = q.x - 9, dx = Math.max(26, (x2 - x1) * 0.45), d;
-      if (x2 - x1 < 24) d = 'M' + p.x + ' ' + (p.y + (q.y > p.y ? 8 : -8)) + 'L' + q.x + ' ' + (q.y + (q.y > p.y ? -9 : 9));
-      else d = 'M' + x1 + ' ' + p.y + 'C' + (x1 + dx) + ' ' + p.y + ' ' + (x2 - dx) + ' ' + q.y + ' ' + x2 + ' ' + q.y;
-      var e = sv('path', {d: d, class: 'tv-e tv-e-' + l.k + (l.d ? ' dis' : ''), 'data-f': l.f, 'data-t': l.t, 'marker-end': 'url(#tv-arr' + (l.k === 'challenged' ? 'w' : '') + ')'});
-      edges.appendChild(e);
-      if (l.k === 'challenged' && x2 - x1 >= 24) { var mx = (x1 + x2) / 2, my = (p.y + q.y) / 2; edges.appendChild(sv('path', {d: 'M' + (mx - 3.5) + ' ' + (my - 3.5) + 'l7 7M' + (mx + 3.5) + ' ' + (my - 3.5) + 'l-7 7', class: 'tv-ex', 'data-f': l.f, 'data-t': l.t})); }
-    });
-    canvas.appendChild(g);
-    var e1 = el('span', 'tv-end tv-end-a', W.earlier); e1.style.left = (geo.padL + 2) + 'px'; canvas.appendChild(e1);
-    var frag = document.createDocumentFragment();
-    items.forEach(function (it) {
-      if (it.x < a || it.x > b) return;
-      var bt = el('button', it.type === 'n' ? 'tv-n tv-s-' + it.n.s : 'tv-c'); bt.type = 'button'; bt.tabIndex = -1;
-      bt.style.left = it.x + 'px'; bt.style.top = it.y + 'px';
-      if (it.type === 'n') {
-        bt.setAttribute('data-id', it.n.id); bt.setAttribute('data-key', it.n.id);
-        bt.setAttribute('aria-label', it.n.n + ', ' + it.n.w + ', ' + lanes[it.li].name + (it.n.st ? '. ' + it.n.st : ''));
-        bt.setAttribute('aria-pressed', sel === it.n.id ? 'true' : 'false');
-        bt.innerHTML = mark(it.n.s);
-        var lb = el('span', 'tv-lb' + (it.lb == null ? ' hid' : '')); lb.dir = fa ? 'rtl' : 'ltr';
-        lb.appendChild(el('b', null, it.n.n)); lb.appendChild(el('i', null, yr(it.n.y)));
-        if (it.lb != null) {
-          if (!it.row) lb.classList.add('above');
-          lb.style.left = (it.lb - it.x + 14) + 'px';
-          lb.style.width = it.lw + 'px';
-        }
-        bt.appendChild(lb);
+    const showEras = !linear.checked && z < 1.65 && width >= (fa ? 970 : 800);
+    for (let i = 0; i < stops.length - 1; i++) {
+      const a = x(stops[i]), b = x(stops[i + 1]);
+      if (b < PAD || a > end - PAD) continue;
+      if (showEras) {
+        const lo = Math.max(4, a + 4), hi = Math.min(end - 4, b - 4);
+        label((lo + hi) / 2, W.eras[i], lo, hi);
+        if (a > PAD && a < end - PAD) rule(a);
       } else {
-        var lo = it.members[0].y, hi = it.members[it.members.length - 1].y;
-        bt.setAttribute('data-key', 'c' + it.ix); bt.dir = fa ? 'rtl' : 'ltr';
-        bt.style.width = it.w + 'px';
-        bt.setAttribute('aria-label', W.cluster.replace('{n}', dg(it.members.length)).replace('{a}', yr(lo)).replace('{b}', yr(hi)));
-        bt.title = bt.getAttribute('aria-label');
-        bt.appendChild(el('b', null, it.best.n)); bt.appendChild(el('i', null, it.count));
+        const perYear = (b - a) / (years[i + 1] - years[i]);
+        const step = [1,2,5,10,20,25,50,100,200,500,1000,2000].find(s => s * perYear >= 80) || 5000;
+        const start = Math.ceil(Math.max(years[i], dateAt(left)) / step) * step;
+        const dates = z < 1.65 ? [years[i]] : [];
+        if (z >= 1.65) for (let y = start; y < years[i + 1]; y += step) dates.push(y);
+        for (const y of dates) {
+          const px = x(fraction(y));
+          if (px < PAD || px > end - PAD || !y) continue;
+          const previous = last;
+          label(px, year(y), 4, end - 4);
+          if (last !== previous) rule(px);
+        }
       }
-      bt._it = it; frag.appendChild(bt);
-    });
-    canvas.appendChild(frag);
-    /* today: where each lane meets the open problems, papers and questions of OSOS */
-    var th = el('p', 'tv-todayh'); th.style.left = (endX + 10) + 'px'; th.style.width = (geo.todayW - 16) + 'px'; th.dir = fa ? 'rtl' : 'ltr';
-    th.appendChild(el('b', null, W.today_h)); canvas.appendChild(th);
-    lanes.forEach(function (l, li) {
-      var ul = el('ul', 'tv-today'); ul.dir = fa ? 'rtl' : 'ltr'; ul.style.left = (endX + 10) + 'px'; ul.style.top = (geo.tops[li] + geo.head) + 'px'; ul.style.width = (geo.todayW - 18) + 'px';
-      if (!geo.perLane[li].length) ul.appendChild(el('li', 'none', W.today_none));
-      geo.perLane[li].forEach(function (t) { var li2 = el('li'), a2 = el('a', null, t.text); a2.href = t.href; a2.title = W['kind_' + t.kind] + ': ' + t.full; li2.style.height = geo.chipH + 'px'; li2.appendChild(a2); ul.appendChild(li2); });
-      canvas.appendChild(ul);
-    });
-    paint();
-    if (keep) { var k = canvas.querySelector('[data-key="' + keep + '"]'); if (k) k.focus({preventScroll: true}); }
-    roving();
-  }
-  function roving() {
-    var cur = canvas.querySelector('button[tabindex="0"]'); if (cur) return;
-    var first = (sel && canvas.querySelector('.tv-n[data-id="' + sel + '"]')) || canvas.querySelector('.tv-n, .tv-c'); if (first) first.tabIndex = 0;
-  }
-  function paint() {   /* the chosen moment: its dot, its links and the dots they reach stand out, the rest steps back */
-    var rel = {};
-    links.forEach(function (l) { if (l.f === sel) rel[l.t] = 1; if (l.t === sel) rel[l.f] = 1; });
-    canvas.classList.toggle('has-sel', !!sel);
-    Array.prototype.forEach.call(canvas.querySelectorAll('.tv-n'), function (b) { var id = b.getAttribute('data-id'); b.setAttribute('aria-pressed', id === sel ? 'true' : 'false'); b.classList.toggle('rel', !!rel[id]); });
-    Array.prototype.forEach.call(canvas.querySelectorAll('[data-f]'), function (p) { p.classList.toggle('on', p.getAttribute('data-f') === sel || p.getAttribute('data-t') === sel); });
-    Array.prototype.forEach.call(canvas.querySelectorAll('[data-of]'), function (p) { p.classList.toggle('on', p.getAttribute('data-of') === sel); });
+    }
+    if (!last) label(end / 2, W.scrub_text.replace('{a}', year(dateAt(left))).replace('{b}', year(dateAt(right()))), 4, end - 4);
+    axis.replaceChildren(frag);
   }
 
-  /* ---- the scrubber: the whole of time in one strip, with the window you are looking through ---- */
-  var win, strip;
-  function drawScrub() {
-    scrub.innerHTML = '';
-    strip = sv('svg', {viewBox: '0 0 1000 ' + (lanes.length * 6 + 16), preserveAspectRatio: 'none', class: 'tv-strip', 'aria-hidden': 'true'});
-    var step = Math.max(1, Math.floor(nodes.length / 1500));
-    nodes.forEach(function (n, i) { if (i % step) return; strip.appendChild(sv('rect', {x: geo.X(n.y) / geo.W * 1000 - 1.5, y: 4 + n.li * 6, width: 3, height: 4, class: 'tv-sd'})); });
-    strip.appendChild(sv('rect', {x: (geo.padL + geo.timeW) / geo.W * 1000, y: 0, width: geo.todayW / geo.W * 1000, height: lanes.length * 6 + 16, class: 'tv-todaybg'}));
-    scrub.appendChild(strip);
-    var last = -1;
-    [B[0], -500, 500, 1500, 1800, 1900].forEach(function (y) { var p = geo.X(y) / geo.W * 100; if (p - last < (geo.ph ? 17 : 8)) return; last = p; var s = el('span', 'tv-sy', yr(y)); s.dir = fa ? 'rtl' : 'ltr'; s.style.left = p + '%'; scrub.appendChild(s); });
-    var t = el('span', 'tv-sy tv-syt', W.today); t.style.left = ((geo.padL + geo.timeW) / geo.W * 100) + '%'; scrub.appendChild(t);
-    win = el('div', 'tv-win'); win.tabIndex = 0; win.setAttribute('role', 'slider'); win.setAttribute('aria-label', W.scrub); win.setAttribute('aria-valuemin', '0'); win.setAttribute('aria-valuemax', '100');
-    scrub.appendChild(win); syncWin();
-    win.addEventListener('keydown', function (e) {
-      var st = geo.vw * 0.25, k = e.key;
-      if (k === 'ArrowRight' || k === 'ArrowUp') scroller.scrollLeft += st; else if (k === 'ArrowLeft' || k === 'ArrowDown') scroller.scrollLeft -= st;
-      else if (k === 'PageDown') scroller.scrollLeft += geo.vw; else if (k === 'PageUp') scroller.scrollLeft -= geo.vw;
-      else if (k === 'Home') scroller.scrollLeft = 0; else if (k === 'End') scroller.scrollLeft = geo.W; else if (k === '+' || k === '=') zoom(zi + 1); else if (k === '-') zoom(zi - 1); else return;
-      e.preventDefault();
+  // Place whole hit rectangles, not just text. Try the other side of a dot
+  // before skipping it. Only the focused lane needs a second track for links.
+  function layout(lane, related) {
+    const boxes = [];
+    const pins = new Set([focused, selected, ...related]);
+    const limit = Math.ceil((subject ? 2 : 1) * Math.max(1, width / 570) * z);
+    for (const n of [...pins, ...lane.ranked]) {
+      if (!visible(n) || n.lane !== lane.id) continue;
+      if (pins.has(n)) {
+        if (boxes.some(r => r.n === n)) continue;
+      } else {
+        if (boxes.length >= limit) break;
+        if (rank(n) > 1 && z < (n.k === 2 ? 1.2 : 2.4) && boxes.length) break;
+      }
+      const cx = x(n.f);
+      const nameWidth = Math.max(textWidth(n.n, fonts.name), subject ? 46 : 28);
+      const full = Math.max(nameWidth, textWidth(n.w, fonts.date));
+      function fit(a, b, y, side, date = true) {
+        if (a < 0 || b > width + PAD * 2 || b - a < 44) return false;
+        if (boxes.some(r => Math.abs(r.y - y) < 48 && a < r.b + 10 && b > r.a - 10)) return false;
+        // Nearby linked dots on one subject can share an x coordinate. Set
+        // their two targets on opposite sides of the same horizontal guide.
+        const dotY = subject ? lane.y : y;
+        const near = subject && boxes.find(r => Math.abs(r.cx - cx) < 44);
+        if (near) {
+          if (!pins.has(n) || near.y === y || near.dotY !== lane.y) return false;
+          near.dotY = lane.y + Math.sign(near.y - lane.y) * 23;
+        }
+        boxes.push({n, cx, a, b, y, side, date, dotY: near ? lane.y + Math.sign(y - lane.y) * 23 : dotY});
+        return true;
+      }
+      function place(w, date) {
+        if (subject) {
+          const a = clamp(cx - w / 2, 4, width + PAD * 2 - w - 4);
+          const offset = boxes.length % 2 ? 61 : -61;
+          return fit(a, a + w, lane.y + offset, 'stem', date) || fit(a, a + w, lane.y - offset, 'stem', date);
+        }
+        const offsets = lane.expanded ? [-25, 25] : [0];
+        const put = (y, before) => before ? fit(cx - w - 20, cx + 12, y, 'before', date)
+                                          : fit(cx - 12, cx + w + 20, y, 'after', date);
+        return offsets.some(d => put(lane.y + d, cx > width * .75) || put(lane.y + d, cx <= width * .75));
+      }
+      // A long date qualification belongs intact on the card. Do not truncate
+      // it to a precise-looking year or lose the keyboard destination.
+      if (!place(full, true) && full > nameWidth && (pins.has(n) || !boxes.length)) place(nameWidth, false);
+    }
+    return boxes;
+  }
+
+  function moment({n, a, b, y, cx, side, date, dotY}, related) {
+    const btn = element('button', 'tv-n ' + side);
+    btn.type = 'button';
+    btn.dataset.id = n.id;
+    btn.setAttribute('aria-label', [n.n, n.w, fields.get(n.lane).name, n.st].filter(Boolean).join(', '));
+    btn.setAttribute('aria-pressed', String(n === selected));
+    btn.classList.toggle('rel', related.has(n));
+    btn.style.left = a + 'px';
+    btn.style.width = (b - a) + 'px';
+    btn.style.top = (y - 22) + 'px';
+    const dot = element('span', 'tv-dot');
+    dot.style.left = (cx - a) + 'px';
+    if (side === 'stem') dot.style.top = (22 + dotY - y) + 'px';
+    const label = element('span', 'tv-lb');
+    label.dir = dir;
+    label.append(element('b', '', n.n));
+    if (date) label.append(element('span', '', n.w));
+    btn.append(dot, label);
+    return btn;
+  }
+  function connections(boxes) {
+    edges.replaceChildren();
+    function path(d, cls) {
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', d);
+      p.setAttribute('class', cls);
+      edges.append(p);
+    }
+    if (subject) {
+      for (const b of boxes) path('M' + b.cx + ' ' + b.dotY + 'V' + b.y, 'tv-stem');
+    }
+    if (!selected) return;
+    const positions = new Map(boxes.map(b => [b.n.id, b]));
+    for (const l of selected.links) {
+      const a = positions.get(l.f), b = positions.get(l.t);
+      if (!a || !b) continue;
+      const y1 = a.dotY, y2 = b.dotY;
+      const mid = (a.cx + b.cx) / 2;
+      const d = y1 === y2 ? 'Q' + mid + ' ' + (y1 - 42) :
+                'C' + mid + ' ' + y1 + ' ' + mid + ' ' + y2;
+      path('M' + a.cx + ' ' + y1 + d + ' ' + b.cx + ' ' + y2, 'tv-e tv-e-' + l.k + (l.d ? ' dis' : ''));
+    }
+  }
+
+  function draw() {
+    if (listMode) return;
+    const active = document.activeElement;
+    const keep = canvas.contains(active) ? active.dataset.id : null;
+    const related = relationships();
+    const boxes = shown.flatMap(l => layout(l, related)).sort((a,b) => a.cx - b.cx);
+    ticks();
+    connections(boxes);
+    canvas.classList.toggle('has-sel', !!selected);
+    canvas.replaceChildren(...boxes.map(b => moment(b, related)));
+    $('.tv-empty').hidden = !!boxes.length;
+    if (keep) focusNode(byId.get(keep));
+    const range = W.scrub_text.replace('{a}', year(dateAt(left))).replace('{b}', right() >= .999999 ? W.today : year(dateAt(right())));
+    $('.tv-range').textContent = range;
+    slider.setAttribute('aria-valuetext', range);
+    slider.setAttribute('aria-valuenow', String(Math.round(100 * left / (1 - 1 / z || 1))));
+    slider.style.left = (100 * left) + '%';
+    slider.style.width = (100 / z) + '%';
+    out.disabled = z === 1;
+    earlier.disabled = left <= 0;
+    later.disabled = right() >= .999999;
+    zoomIn.disabled = z === MAX;
+  }
+  function overview() {
+    const c = ruler.querySelector('canvas'), ctx = c.getContext('2d');
+    c.width = ruler.clientWidth;
+    c.height = 32;
+    const bins = new Uint16Array(Math.ceil(c.width / 4));
+    for (const lane of shown) {
+      for (const n of lane.nodes) bins[Math.floor(n.f * (bins.length - 1))]++;
+    }
+    ctx.fillStyle = getComputedStyle(ruler).color;
+    bins.forEach((v, i) => {
+      if (v) ctx.fillRect(i * 4, 29, 2, -Math.min(26, 10 + 5 * Math.log2(v)));
     });
-  }
-  function syncWin() {
-    if (!win) return;
-    var sl = scroller.scrollLeft, max = Math.max(1, geo.W - geo.vw);
-    win.style.left = (sl / geo.W * 100) + '%'; win.style.width = Math.min(100, geo.vw / geo.W * 100) + '%';
-    var a = yearAt((sl - geo.padL) / geo.timeW), bx = (sl + geo.vw - geo.padL) / geo.timeW, b = bx >= 1 ? W.today : yr(yearAt(bx));
-    win.setAttribute('aria-valuenow', String(Math.round(sl / max * 100)));
-    win.setAttribute('aria-valuetext', W.scrub_text.replace('{a}', yr(a)).replace('{b}', b));
-  }
-  var drag = null;
-  scrub.addEventListener('pointerdown', function (e) {
-    var r = scrub.getBoundingClientRect(), f = (e.clientX - r.left) / r.width, wl = scroller.scrollLeft / geo.W, ww = geo.vw / geo.W;
-    if (f < wl || f > wl + ww) { scroller.scrollLeft = f * geo.W - geo.vw / 2; wl = scroller.scrollLeft / geo.W; }
-    drag = f - wl; scrub.setPointerCapture(e.pointerId); e.preventDefault();
-  });
-  scrub.addEventListener('pointermove', function (e) { if (drag == null) return; var r = scrub.getBoundingClientRect(); scroller.scrollLeft = ((e.clientX - r.left) / r.width - drag) * geo.W; });
-  ['pointerup', 'pointercancel'].forEach(function (t) { scrub.addEventListener(t, function () { drag = null; }); });
-  var tick = false;
-  scroller.addEventListener('scroll', function () { if (tick) return; tick = true; requestAnimationFrame(function () { tick = false; syncWin(); render(); }); });
-  scroller.addEventListener('wheel', function (e) { if (!e.ctrlKey) return; e.preventDefault(); zoom(zi + (e.deltaY < 0 ? 1 : -1)); }, {passive: false});
-
-  function centre() { return (scroller.scrollLeft + geo.vw / 2 - geo.padL) / geo.timeW; }
-  function recentre(c) { scroller.scrollLeft = geo.padL + c * geo.timeW - geo.vw / 2; syncWin(); render(); }
-  function zoom(i, at) {
-    i = Math.max(0, Math.min(maxZoom(), i)); if (i === zi && at == null) return;
-    var c = at != null ? at : (sel && pos[sel] ? (pos[sel].x - geo.padL) / geo.timeW : centre());
-    zi = i; layout(); recentre(c); state();
-  }
-  function show(it) { var m = 70; if (it.x < scroller.scrollLeft + m) scroller.scrollLeft = it.x - m; else if (it.x > scroller.scrollLeft + geo.vw - m) scroller.scrollLeft = it.x - geo.vw + m; render(); }
-  function focusItem(it) {
-    show(it); var b = canvas.querySelector('[data-key="' + (it.type === 'n' ? it.n.id : 'c' + it.ix) + '"]'); if (!b) return;
-    Array.prototype.forEach.call(canvas.querySelectorAll('button[tabindex="0"]'), function (x) { x.tabIndex = -1; }); b.tabIndex = 0; b.focus({preventScroll: true});
+    if (selected) {
+      const marks = relationships();
+      marks.add(selected);
+      for (const n of marks) {
+        ctx.fillRect(Math.round(n.f * (c.width - 6)), 0, 6, 6);
+      }
+    }
   }
 
-  /* ---- choosing a moment: its card is the same text as in the dated list ---- */
-  function choose(id, focus) {
-    if (!byId[id]) return;
-    sel = id; var it = pos[id];
-    if (it && it.type === 'c') { var z = zi; while (pos[id].type === 'c' && z < maxZoom()) { z++; zi = z; layout(); } it = pos[id]; recentre((it.x - geo.padL) / geo.timeW); }
-    if (it) show(it);
-    paint(); fill(); state();
-    if (focus && it && it.type === 'n') focusItem(it);
+  // Save the window in map coordinates, independent of screen or card width.
+  function save() {
+    clearTimeout(saveTimer);
+    const params = new URLSearchParams();
+    if (subject) params.set('subject', subject);
+    if (z !== 1) {
+      params.set('z', +z.toFixed(5));
+      params.set('x', +left.toFixed(8));
+    }
+    if (selected) params.set('at', selected.id);
+    if (linear.checked) params.set('scale', 'even');
+    if (listMode) params.set('v', 'list');
+    const hash = params.size ? '#' + params : '';
+    if (location.hash !== hash) {
+      // A static file preview or a restricted iframe may deny history access.
+      try { history.replaceState(null, '', location.pathname + location.search + hash); }
+      catch (error) { if (error.name !== 'SecurityError') throw error; }
+    }
+    const language = $('#ob-lang');
+    if (language) language.hash = hash;
+  }
+  function windowAt(start, zoom, continuous = false) {
+    z = clamp(zoom, 1, MAX);
+    left = clamp(start, 0, 1 - 1 / z);
+    if (!visible(focused)) focused = null;
+    if (continuous) {
+      if (!drawFrame) drawFrame = requestAnimationFrame(() => { drawFrame = null; draw(); });
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(save, 120);
+    } else {
+      draw();
+      save();
+    }
+  }
+  function zoomBy(factor, anchor, continuous = false) {
+    const next = clamp(z * factor, 1, MAX);
+    if (anchor == null) {
+      // Keep a selected moment in place. In sparse fields, avoid zooming
+      // straight into an empty window when the user presses the + button.
+      const center = left + .5 / z;
+      anchor = visible(selected) ? (selected.f - left) * z : .5;
+      if (anchor === .5 && factor > 1) {
+        const nearest = [...canvas.children].map(b => byId.get(b.dataset.id)).reduce((a,b) =>
+          !a || Math.abs(b.f - center) < Math.abs(a.f - center) ? b : a, null);
+        if (nearest && Math.abs(nearest.f - center) > .5 / next) anchor = (nearest.f - left) * z;
+      }
+    }
+    windowAt(left + anchor / z - anchor / next, next, continuous);
+  }
+  function pan(fraction) { windowAt(left + fraction / z, z); }
+  const action = (label, text, click) => button($('.tv-tools'), 'tv-tool', label, text, click);
+  const earlier = action(W.earlier_view, '←', () => pan(-.5));
+  const later = action(W.later_view, '→', () => pan(.5));
+  const out = action(W.zoom_out, '−', () => zoomBy(.5));
+  const zoomIn = action(W.zoom_in, '+', () => zoomBy(2));
+  action(W.fit, W.fit, () => {
+    focused = selected = null;
+    z = 1;
+    left = 0;
+    update();
+  }).classList.add('wide');
+
+  function focusNode(n) {
+    const btn = Array.from(canvas.children).find(b => b.dataset.id === n?.id);
+    (btn || stage).focus({preventScroll: true});
+  }
+  function reveal(n) {
+    if (!visible(n)) left = clamp(n.f - .5 / z, 0, 1 - 1 / z);
+  }
+  function choose(n) {
+    if (n && subject && n.lane !== subject) subject = n.lane;
+    focused = n || selected;
+    selected = n;
+    if (focused) reveal(focused);
+    update();
+    if (n) $('#tv-selected').focus({preventScroll: true});
+    else focusNode(focused);
+    if (n) keepInSight();
+  }
+  function keepInSight() {
+    if (getComputedStyle(card).position === 'fixed') {
+      const btn = canvas.querySelector('[aria-pressed=true]');
+      if (!btn) return;
+      const rect = btn.getBoundingClientRect();
+      const bottom = card.getBoundingClientRect().top - 12;
+      if (rect.bottom > bottom || rect.top < 70) {
+        window.scrollBy({top: rect.top - Math.max(70, (bottom + 26) / 2),
+                         behavior: reduce.matches ? 'instant' : 'smooth'});
+      }
+    }
   }
   function fill() {
-    card.innerHTML = '';
-    var li = document.getElementById('m-' + sel), n = byId[sel];
-    if (!sel || !n) { card.appendChild(el('p', 'tv-pick', W.pick)); card.classList.remove('open'); return; }
-    var bar = el('div', 'tv-cbar'), mk = function (txt, lab, fn, dis) { var b = el('button', 'tv-tool', txt); b.type = 'button'; b.setAttribute('aria-label', lab); b.title = lab; b.disabled = !!dis; b.addEventListener('click', fn); bar.appendChild(b); return b; };
-    mk('←', W.prev, function () { choose(nodes[n.i - 1].id); }, n.i === 0);
-    mk('→', W.next, function () { choose(nodes[n.i + 1].id); }, n.i === nodes.length - 1);
-    mk('×', W.close, function () { sel = null; paint(); fill(); state(); }).classList.add('x');
-    card.appendChild(bar);
-    var body = el('div', 'tv-cbody');
-    if (li) { body.innerHTML = li.innerHTML; var h = body.querySelector('h3'); if (h) { var h2 = el('h2'); h2.innerHTML = h.innerHTML; h.parentNode.replaceChild(h2, h); } }
-    else { body.appendChild(el('h2', null, n.n)); body.appendChild(el('p', null, n.w)); }
-    card.appendChild(body); card.classList.add('open');
+    card.hidden = !selected;
+    card.replaceChildren();
+    if (!selected) return;
+    const seq = subject ? fields.get(subject).nodes : nodes;
+    const index = seq.indexOf(selected);
+    const bar = element('div', 'tv-cbar');
+    bar.dir = 'ltr';
+    button(bar, 'tv-tool', W.prev, '←', () => choose(seq[index - 1])).disabled = !index;
+    button(bar, 'tv-tool', W.next, '→', () => choose(seq[index + 1])).disabled = index === seq.length - 1;
+    button(bar, 'tv-tool x', W.close, '×', () => choose(null));
+    const body = element('div', 'tv-cbody');
+    const li = document.getElementById('m-' + selected.id);
+    const heading = element('h2', '', selected.n);
+    heading.id = 'tv-selected';
+    heading.tabIndex = -1;
+    if (li) {
+      body.innerHTML = li.innerHTML;
+      const old = body.querySelector('h3');
+      heading.textContent = old.textContent;
+      old.replaceWith(heading);
+    } else {
+      body.append(heading, element('p', '', selected.w));
+    }
+    card.append(bar, body);
+    card.scrollTop = 0;
   }
-  function state() {
-    var h = [];
-    if (sel) h.push('at=' + sel); if (zi) h.push('z=' + zi); if (view === 'list') h.push('v=list');
-    try { history.replaceState(null, '', location.pathname + location.search + (h.length ? '#' + h.join('&') : '')); } catch (e) {}
-  }
-  canvas.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('.tv-n, .tv-c'); if (!b) return;
-    if (b._it.type === 'c') { zoom(zi + 1, (b._it.x - geo.padL) / geo.timeW); return; }
-    choose(b.getAttribute('data-id')); b.tabIndex = 0;
-    if (geo.ph && card.scrollIntoView) card.scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'});   /* on a phone the card sits under the picture: bring it into sight */
+  card.addEventListener('click', e => {
+    const link = e.target.closest('a[data-go]');
+    if (link && byId.has(link.dataset.go)) {
+      e.preventDefault();
+      choose(byId.get(link.dataset.go));
+    }
   });
-  card.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[data-go]'); if (!a) return; e.preventDefault(); choose(a.getAttribute('data-go'), true); });
-  canvas.addEventListener('keydown', function (e) {
-    var b = e.target.closest && e.target.closest('.tv-n, .tv-c'); if (!b) return;
-    var it = b._it, k = e.key, to = null, same;
-    if (k === 'ArrowRight' || k === 'ArrowLeft') {   /* right is later, left is earlier, in every language: the keys follow the picture */
-      same = items.filter(function (o) { return o.li === it.li; }); to = same[same.indexOf(it) + (k === 'ArrowRight' ? 1 : -1)];
-    } else if (k === 'ArrowDown' || k === 'ArrowUp') {
-      var li = it.li + (k === 'ArrowDown' ? 1 : -1);
-      items.forEach(function (o) { if (o.li === li && (!to || Math.abs(o.x - it.x) < Math.abs(to.x - it.x))) to = o; });
-    } else if (k === 'Home') to = items.reduce(function (p, o) { return o.x < p.x ? o : p; }, it);
-    else if (k === 'End') to = items.reduce(function (p, o) { return o.x > p.x ? o : p; }, it);
-    else if (k === '+' || k === '=') { zoom(zi + 1); e.preventDefault(); return; }
-    else if (k === '-') { zoom(zi - 1); e.preventDefault(); return; }
-    else if (k === 'Escape') { sel = null; paint(); fill(); state(); return; }
-    else return;
-    e.preventDefault(); if (to) focusItem(to);
+  function update() {
+    root.hidden = listMode;
+    for (const t of tabs.children) t.setAttribute('aria-pressed', String((t.dataset.view === 'list') === listMode));
+    for (const b of subjects.children) b.setAttribute('aria-pressed', String(subject === b.dataset.subject));
+    fill();
+    geometry();
+    const chip = subjects.querySelector('[aria-pressed=true]');
+    if (chip && !listMode) {
+      const area = subjects.getBoundingClientRect(), box = chip.getBoundingClientRect();
+      if (box.left < area.left || box.right > area.right) chip.scrollIntoView({block:'nearest', inline:'nearest'});
+    }
+    save();
+  }
+  for (const lane of [{id: '', name: W.all, short: W.all}, ...lanes]) {
+    const b = button(subjects, 'tv-chip', lane.name, lane.short, () => {
+      subject = lane.id;
+      selected = focused = null;
+      if (subject && !lane.nodes.some(visible)) { z = 1; left = 0; }
+      update();
+    });
+    b.dataset.subject = lane.id;
+  }
+  linear.addEventListener('change', () => {
+    const center = dateAt(left + .5 / z);
+    scale();
+    left = clamp(fraction(center) - .5 / z, 0, 1 - 1 / z);
+    if (selected) reveal(selected);
+    update();
+  });
+  tabs.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    listMode = b.dataset.view === 'list';
+    update();
   });
 
-  /* ---- picture or dated list: two peers. The list is always on the page; the switch only hides the picture ---- */
-  var view = 'time', tabs = document.querySelector('.tv-tabs'), list = document.getElementById('list');
-  function setView(v) {
-    view = v; root.hidden = v === 'list'; tools.hidden = v === 'list';
-    Array.prototype.forEach.call(tabs.querySelectorAll('.tv-tab'), function (t) { t.setAttribute('aria-pressed', t.getAttribute('data-view') === v ? 'true' : 'false'); });
-    if (v === 'time') layout();
-    state();
+  // One finger or mouse drags. A second pointer changes the anchor to
+  // the midpoint. Rebase when a pointer leaves to avoid a pan jump.
+  const pointers = new Map();
+  let start, dragged = false;
+  function sample() {
+    const [a, b = a] = pointers.values();
+    return {mid: (a.x + b.x) / 2, span: Math.hypot(a.x - b.x, a.y - b.y)};
+  }
+  function rebase() {
+    const {mid, span} = sample();
+    const origin = plot.getBoundingClientRect().left + PAD;
+    start = {mid, span, origin, z, anchor: left + (mid - origin) / (width * z)};
+  }
+  stage.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || pointers.size >= 2) return;
+    pointers.set(e.pointerId, {x: e.clientX, y: e.clientY});
+    dragged = pointers.size > 1;
+    // Keep a stationary tap on the button. Transfer both captures to the
+    // stable stage before a pinch redraw can replace the original buttons.
+    if (dragged) {
+      for (const id of pointers.keys()) stage.setPointerCapture(id);
+    } else {
+      (e.target.closest('button') || stage).setPointerCapture(e.pointerId);
+    }
+    rebase();
+  });
+  stage.addEventListener('pointermove', e => {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, {x: e.clientX, y: e.clientY});
+    const {mid, span} = sample();
+    if (!dragged && Math.abs(mid - start.mid) < 4) return;
+    if (!stage.hasPointerCapture(e.pointerId)) stage.setPointerCapture(e.pointerId);
+    dragged = true;
+    stage.classList.add('dragging');
+    const next = clamp(start.span ? start.z * span / start.span : start.z, 1, MAX);
+    windowAt(start.anchor - (mid - start.origin) / (width * next), next, true);
+  });
+  function release(e) {
+    if (!pointers.delete(e.pointerId)) return;
+    if (pointers.size) rebase();
+    else {
+      stage.classList.remove('dragging');
+      if (dragged) save();
+    }
+  }
+  stage.addEventListener('pointerup', release);
+  stage.addEventListener('pointercancel', release);
+  canvas.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b && (!dragged || !e.detail)) choose(byId.get(b.dataset.id));
+  });
+  stage.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+      if (z === 1) return;
+      windowAt(left + e.deltaX / (width * z), z, true);
+    } else {
+      if (!e.deltaY || (!e.ctrlKey && (e.deltaY > 0 ? z === 1 : z === MAX))) return;
+      const anchor = clamp((e.clientX - plot.getBoundingClientRect().left - PAD) / width, 0, 1);
+      const delta = e.deltaY * (e.deltaMode ? 22 : 1);
+      zoomBy(Math.exp(clamp(-delta * (e.ctrlKey ? .01 : .004), -.7, .7)), anchor, true);
+    }
+    e.preventDefault();
+  }, {passive: false});
+
+  let grab;
+  const rulerX = e => (e.clientX - ruler.getBoundingClientRect().left) / ruler.clientWidth;
+  ruler.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    ruler.setPointerCapture(e.pointerId);
+    const f = rulerX(e);
+    grab = e.target === slider ? f - left : .5 / z;
+    windowAt(f - grab, z, true);
+  });
+  ruler.addEventListener('pointermove', e => {
+    if (ruler.hasPointerCapture(e.pointerId)) windowAt(rulerX(e) - grab, z, true);
+  });
+  ruler.addEventListener('pointerup', save);
+
+  function arrow(n, key) {
+    const forward = key === 'ArrowRight' || key === 'ArrowDown';
+    const delta = forward ? 1 : -1;
+    const lane = fields.get(n.lane);
+    if (key === 'ArrowRight' || key === 'ArrowLeft') {
+      return lane.nodes[lane.nodes.indexOf(n) + delta];
+    }
+    const next = shown[shown.indexOf(lane) + delta];
+    return next?.nodes.reduce((a,b) => !a || Math.abs(b.f - n.f) < Math.abs(a.f - n.f) ? b : a, null);
+  }
+  root.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || listMode) return;
+    const key = e.key;
+    const n = byId.get(e.target.closest('.tv-n')?.dataset.id);
+    if (key === 'Escape' && selected) choose(null);
+    else if (['+', '=', '-', '−'].includes(key)) {
+      if (n) focused = n;
+      zoomBy(key === '+' || key === '=' ? 2 : .5, n ? (n.f - left) * z : undefined);
+    } else if (key.startsWith('Arrow') && n) {
+      const to = arrow(n, key);
+      if (to) {
+        focused = to;
+        reveal(to);
+        draw();
+        save();
+        focusNode(to);
+      }
+    } else if (key === 'ArrowRight' || key === 'ArrowLeft') pan(key === 'ArrowRight' ? .25 : -.25);
+    else if (e.target === slider && (key === 'PageDown' || key === 'PageUp')) pan(key === 'PageDown' ? 1 : -1);
+    else if (key === 'Home' || key === 'End') windowAt(key === 'End' ? 1 : 0, z);
+    else return;
+    e.preventDefault();
+  });
+
+  function restore() {
+    const h = new URLSearchParams(location.hash.slice(1));
+    subject = fields.has(h.get('subject')) ? h.get('subject') : '';
+    selected = byId.get(h.get('at'));
+    if (selected && subject && subject !== selected.lane) subject = selected.lane;
+    focused = null;
+    linear.checked = h.get('scale') === 'even';
+    listMode = h.get('v') === 'list';
+    scale();
+    z = clamp(+h.get('z') || 1, 1, MAX);
+    left = clamp(+h.get('x') || 0, 0, 1 - 1 / z);
+    if (selected && !h.has('x')) reveal(selected);
+    const anchor = /^#(m-[\w-]+|tv-today-h|list)$/.exec(location.hash);
+    if (anchor) {
+      root.hidden = false;
+      geometry();
+    } else {
+      update();
+      if (selected && !listMode) keepInSight();
+    }
   }
   tabs.hidden = false;
-  tabs.addEventListener('click', function (e) { var t = e.target.closest('.tv-tab'); if (t) setView(t.getAttribute('data-view')); });
-
-  function fromHash() {
-    var h = {}; location.hash.replace(/^#/, '').split('&').forEach(function (p) { var kv = p.split('='); h[kv[0]] = kv[1]; });
-    return h;
-  }
-  var h0 = fromHash();
-  root.hidden = false; document.documentElement.classList.add('tv-js');
-  zi = h0.z ? Math.max(0, Math.min(maxZoom(), +h0.z || 0)) : (phone() ? 3 : (stress ? 0 : 0));
-  layout();
-  if (h0.v === 'list') setView('list');
-  if (h0.at && byId[h0.at]) choose(h0.at); else fill();
-  window.addEventListener('hashchange', function () { var h = fromHash(); if (h.at && h.at !== sel) choose(h.at); });
-  var rt = null, lastW = window.innerWidth;
-  window.addEventListener('resize', function () { if (window.innerWidth === lastW) return; lastW = window.innerWidth; clearTimeout(rt); rt = setTimeout(function () { if (view !== 'time') return; var c = centre(); layout(); recentre(c); }, 120); });
-  if (document.fonts) document.fonts.ready.then(function () { if (view === 'time') layout(); });
-  void list;
+  restore();
+  window.addEventListener('hashchange', () => {
+    if (!location.hash || location.hash.includes('=')) restore();
+  });
+  window.addEventListener('resize', geometry);
+  document.fonts.ready.then(() => { widths.clear(); geometry(); });
 })();

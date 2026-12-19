@@ -1,0 +1,231 @@
+// Exercise the actual timeline script without sockets, a profile, or a browser.
+// The browser suite separately checks real fonts, Tab order and CSS hit boxes.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const source = fs.readFileSync(__dirname + '/../shell/timeview.js', 'utf8');
+const input = JSON.parse(fs.readFileSync(0, 'utf8'));
+
+function fixture(data, width, hash = '', stress = 0) {
+  const selector = new Map(), frames = new Map(), timers = new Map();
+  let count = 0;
+  class Element {
+    constructor(tag) {
+      this.tag = tag;
+      this.children = [];
+      this.attributes = {};
+      this.style = {};
+      this.dataset = {};
+      this.events = {};
+      this.capture = new Set();
+      this.classes = new Set();
+      this.classList = {
+        toggle: (k,v) => v ? this.classes.add(k) : this.classes.delete(k),
+        add: k => this.classes.add(k),
+        remove: k => this.classes.delete(k),
+      };
+      this.clientWidth = width;
+    }
+    set id(v) { selector.set('#' + v, this); }
+    setAttribute(k,v) { this.attributes[k] = v; }
+    append(...elements) { this.children.push(...elements); }
+    prepend(node) { this.children.unshift(node); }
+    replaceChildren(...elements) { this.children = elements; }
+    contains(node) { return this.children.includes(node); }
+    closest(sel) { return sel === '.' + this.className?.split(' ')[0] || this.tag === sel ? this : null; }
+    querySelector(sel) {
+      if (sel === 'canvas') return this.surface ??= new Element('canvas');
+      if (sel === 'h3') return {textContent: 'Heading', replaceWith: h => this.append(h)};
+      return this.children.find(e => e.className === sel.slice(1));
+    }
+    focus() { document.activeElement = this; }
+    setPointerCapture(id) { this.capture.add(id); }
+    hasPointerCapture(id) { return this.capture.has(id); }
+    getBoundingClientRect() { return {left:0}; }
+    addEventListener(type, fn) { this.events[type] = fn; }
+    fire(type, extra = {}) { this.events[type]({target:this, button:0, preventDefault(){}, ...extra}); }
+    getContext() {
+      this.bars = [];
+      const bars = this.bars;
+      return {
+        fillRect(...args) { bars.push(args); },
+        measureText(t) {
+          const key = this.font.split('px')[0] + ':' + t;
+          return {width:input.metrics?.[key] ?? t.length * 8};
+        },
+      };
+    }
+  }
+  for (const name of ['#tv','#tv-data','.tv-stage','.tv-plot','.tv-axis','.tv-lanes','.tv-canvas',
+    '.tv-edges','.tv-card','.tv-scrub','.tv-win','.tv-linear','.tv-tabs','.tv-subjects',
+    '.tv-range','.tv-tools','.tv-empty']) selector.set(name,new Element('div'));
+  const $ = sel => selector.get(sel);
+  $('#tv-data').textContent = JSON.stringify(data);
+  const tabs = $('.tv-tabs');
+  for (const view of ['time','list']) {
+    const b = new Element('button');
+    b.dataset.view = view;
+    tabs.append(b);
+  }
+  const document = {
+    querySelector:$, getElementById: id => $('#' + id),
+    createElement: tag => new Element(tag), createElementNS: (_,tag) => new Element(tag),
+    createDocumentFragment: () => new Element('fragment'), fonts: {ready:{then(){}}},
+  };
+  const location = {hash, search:stress ? '?stress=' + stress : '', pathname:'/'};
+  const window = new Element('window');
+  const history = {replaceState(a,b,url){ location.hash = new URL(url,'https://fixture.invalid').hash; }};
+  const context = {
+    window, history, document, location, URLSearchParams, matchMedia: () => ({matches:true}),
+    getComputedStyle: () => ({fontFamily:'sans'}),
+    requestAnimationFrame: fn => { frames.set(++count,fn); return count; },
+    setTimeout: fn => { timers.set(++count,fn); return count; }, clearTimeout: id => timers.delete(id),
+  };
+  vm.runInNewContext(source,context);
+  function flush() {
+    for (const queue of [frames,timers]) {
+      for (const fn of queue.values()) fn();
+      queue.clear();
+    }
+  }
+  const stage = $('.tv-stage'), canvas = $('.tv-canvas'), slider = $('.tv-win');
+  const buttons = () => canvas.children;
+  const key = (key,target=stage) => $('#tv').fire('keydown',{key,target});
+  const select = id => $('.tv-subjects').children.find(e => e.dataset.subject === id).fire('click');
+  const tap = target => canvas.fire('click',{target,detail:1});
+  const pointer = (type,x,id=1,el=stage) => el.fire('pointer'+type,{clientX:x,clientY:100,pointerId:id});
+  return {$, location, window, document, stage, canvas, slider, buttons, key, select, tap, pointer, flush};
+}
+
+function boxes(f,width) {
+  const rects = f.buttons().map(b => {
+    const x = parseFloat(b.style.left), y = parseFloat(b.style.top), w = parseFloat(b.style.width);
+    assert.ok(x >= 0 && x + w <= width + .01, 'clipped ' + b.dataset.id);
+    assert.ok(w >= 44 && y >= 32, 'small hit area ' + b.dataset.id);
+    return [x,y,x+w,y+44,b.dataset.id];
+  });
+  for (const [i,[x,y,r,b,n]] of rects.entries()) {
+    for (const [a,t,c,d,m] of rects.slice(i+1))
+      assert.ok(x>=c || a>=r || y>=d || t>=b, n+' overlaps '+m);
+  }
+  const axis = f.$('.tv-axis').children[0].children.filter(e => e.className === 'tv-year');
+  let edge = 0;
+  for (const tick of axis) {
+    const x = parseFloat(tick.style.left);
+    assert.ok(x >= edge && (edge = x + parseFloat(tick.style.width)) <= width + .01,'axis collision');
+  }
+  assert.ok(axis.length);
+}
+function exercise(data,width) {
+  const f = fixture(data,width);
+  const {$, buttons, key, location, document, stage, slider, pointer, flush, select} = f;
+  assert.equal($('.tv-subjects').children.length, 7);
+  assert.equal($('.tv-edges').children.length,0);
+  assert.ok(buttons().length >= 5 && buttons().length <= 18);
+  assert.equal(buttons()[0].dataset.id, data.nodes[0].id);
+  boxes(f,width);
+  buttons()[0].focus();
+  key('ArrowRight', document.activeElement);
+  assert.equal(document.activeElement.dataset.id,data.nodes.filter(n => n.lane === data.nodes[0].lane)[1].id);
+  f.tap(document.activeElement);
+  assert.equal($('.tv-card').hidden,false);
+  key('Escape');
+  assert.equal($('.tv-card').hidden,true);
+  assert.ok(document.activeElement.dataset.id);
+  for (const l of data.lanes) {
+    select(l.id);
+    boxes(f,width);
+    assert.ok(buttons().length);
+    assert.ok(buttons().every(b => data.nodes.find(n => n.id===b.dataset.id).lane === l.id));
+  }
+  select('earth');
+  key('+');
+  key('ArrowRight',slider);
+  assert.equal(slider.style.left,'37.5%');
+  const restored = fixture(data,width,location.hash);
+  assert.equal(restored.location.hash, location.hash);
+  assert.equal(restored.slider.style.left,slider.style.left);
+  assert.deepEqual(restored.buttons().map(b=>b.dataset.id),buttons().map(b=>b.dataset.id));
+  select('');
+  $('.tv-tools').children.at(-1).fire('click');
+  const at = .3;
+  stage.fire('wheel',{clientX:16+at*(width-32),deltaY:-90,deltaX:0});
+  flush();
+  const pos = () => parseFloat(slider.style.left)/100, span = () => parseFloat(slider.style.width)/100;
+  assert.ok(span()<1 && Math.abs(pos()+at*span()-at)<.00001);
+  const before = pos();
+  pointer('down',180); pointer('move',145); pointer('up',145); flush();
+  assert.ok(pos()>before);
+  pointer('down',110);pointer('down',190,2);pointer('move',245,2);pointer('up',245,2);pointer('up',110);flush();
+  assert.ok(span()<.6);
+  const r = $('.tv-scrub');
+  pointer('down',width*.3,3,r);pointer('move',width*.7,3,r);pointer('up',width*.7,3,r);flush();
+  assert.ok(Math.abs(pos()+span()/2-.7)<.00001);
+  for (let i=0;i<6;i++) {
+    key('+');
+    key('Home',slider);
+    for(let j=0;j<12;j++) { boxes(f,width); key('ArrowRight',slider); }
+  }
+  key('End',slider);
+  assert.ok(Math.abs(pos()+span()-1)<.00001);
+  const chosen = fixture(data,width,'#at=wegener');
+  boxes(chosen,width);
+  assert.ok(chosen.$('.tv-edges').children.some(e=>e.attributes.class.includes('tv-e-accepted_later')));
+  assert.ok(chosen.buttons().some(e=>e.classes.has('rel')));
+  assert.ok(!chosen.$('.tv-card').hidden);
+  assert.ok(fixture(data,width,'#v=list').$('#tv').hidden);
+  assert.equal(fixture(data,width,'#subject=unknown&z=NaN&at=unknown').location.hash, '');
+  for (const n of data.nodes) {
+    location.hash = '#at='+n.id;
+    f.window.fire('hashchange');
+    boxes(f,width);
+    assert.ok(buttons().some(b => b.dataset.id === n.id && b.attributes['aria-pressed'] === 'true'), n.id);
+    const connections = data.links.filter(l => l.f === n.id || l.t === n.id);
+    for (const el of $('.tv-edges').children)
+      assert.ok(connections.some(c => el.attributes.class.includes('tv-e-'+c.k)));
+    for (const b of buttons().filter(b => b.classes.has('rel')))
+      assert.ok(connections.some(l => l.f === b.dataset.id || l.t === b.dataset.id));
+  }
+  select('matter');
+  for (let i=0; i<5; i++) {
+    key('+');
+    assert.ok(buttons().length, 'empty button zoom');
+  }
+  $('.tv-tools').children.at(-1).fire('click');
+  const firstView = buttons().map(b=>b.dataset.id);
+  select('');
+  const landmarks = new Set(buttons().map(b=>b.dataset.id));
+  assert.ok(landmarks.size >= firstView.length);
+  key('+');
+  key('End');
+  assert.ok(buttons().some(b => !landmarks.has(b.dataset.id)), 'zoom must reveal new moments');
+  const earth = fixture(data,width,'#subject=earth&at=wegener');
+  boxes(earth,width);
+  assert.ok(earth.buttons().some(b => b.classes.has('rel')));
+  const stress = fixture(data,width,'',4000);
+  stress.key('+');
+  const startPos = stress.slider.style.left;
+  stress.pointer('down',150);
+  for (let dx=0;dx<100;dx+=5) {
+    stress.pointer('move',150-dx);
+    stress.flush();
+    boxes(stress,width);
+  }
+  stress.pointer('up',50);
+  assert.notEqual(stress.slider.style.left,startPos);
+  let largest=0;
+  const start = performance.now();
+  for(let i=0;i<100;i++) {
+    stress.stage.fire('wheel',{clientX:width*.65,deltaX:0,deltaY:i%40<20 ? -38 : 38});
+    stress.flush();
+    boxes(stress,width);
+    largest=Math.max(largest,stress.buttons().length);
+  }
+  const elapsed = performance.now() - start;
+  console.log(data.lang,width,'4000 moments, 100 simulated frames',Math.round(elapsed)+'ms, peak buttons',largest);
+  assert.ok(largest < 100 && elapsed < 1600);
+}
+if (!input.shot) {
+  for (const width of [296,351,366,650,1034,1200])
+    exercise(input.data,width);
+}
