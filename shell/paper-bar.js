@@ -1,4 +1,4 @@
-// The paper bar (workspace slice 2, builder A): "Edit" and "Propose a change" beside the reading page, and "Report an error" on each paragraph.
+// The paper bar (workspace slice 2, builder A): "Edit" and "Make your copy" beside the reading page, and "Report an error" on each paragraph.
 // It adds to <div id="paper-bar" data-paper="<slug>"> and to the paragraphs <p id="p-<section>-<n>"> of the reading page; it restyles nothing of the page.
 // Who may write is decided by the editor (/edit/api/me, with the visitor's own sign-in); this file only shows the way in.
 // Plain words, English and Farsi. Reading works without this script and without the activity file.
@@ -6,8 +6,8 @@
   var bar = document.getElementById('paper-bar');
   if (!bar || bar.getAttribute('data-bar') === 'done') return;
   var slug = bar.getAttribute('data-paper'), fa = (document.documentElement.lang || 'en') === 'fa';
-  var W = fa ? { edit: 'ویرایش', propose: 'پیشنهاد تغییر', report: 'گزارش خطا', note: 'نوشتن فعلاً فقط با دعوت ممکن است.', label: 'نوشتن روی این مقاله', reportTitle: 'گزارش خطا در این بند' }
-    : { edit: 'Edit', propose: 'Propose a change', report: 'Report an error', note: 'Writing is by invitation for now.', label: 'Write on this paper', reportTitle: 'Report an error in this paragraph' };
+  var W = fa ? { edit: 'ویرایش', propose: 'نسخهٔ خودتان را بسازید', report: 'گزارش خطا', note: 'نوشتن فعلاً فقط با دعوت ممکن است.', label: 'نوشتن روی این مقاله', reportTitle: 'گزارش خطا در این بند' }
+    : { edit: 'Edit', propose: 'Make your copy', report: 'Report an error', note: 'Writing is by invitation for now.', label: 'Write on this paper', reportTitle: 'Report an error in this paragraph' };
   if (fa && !document.getElementById("paper-lists")) return;
   var get = function (u, cred) { var c = window.AbortController ? new AbortController() : null; if (c) setTimeout(function () { c.abort(); }, 4000); return fetch(u, cred ? { credentials: 'same-origin', headers: { Accept: 'application/json' }, signal: c && c.signal } : { signal: c && c.signal }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
   const endpoint = '/edit/api/reader-reports';
@@ -164,7 +164,7 @@
     const invited = work?.mode === 'shared' || work?.mode === 'copy';
     if (feed) reporting(a, feed.errors, true, !invited, me?.test_account);
     if (invited) {
-      link(box, work.mode === 'shared' ? W.edit : W.propose, jump()).className = 'pb-btn pb-edit';
+      if (work.mode === 'shared' || !bar.querySelector('[data-copy]')) link(box, work.mode === 'shared' ? W.edit : W.propose, jump()).className = 'pb-btn pb-edit';
       if (me.inbox_available) link(box, fa ? 'برای شما' : 'For you', '/edit/inbox/?lang=' + lang);
       const count = me.pending_reviews?.[slug];
       if (count > 0) link(box, w.change + ' (' + count + ')', jump({ resume: 'changes' }));
@@ -185,7 +185,7 @@
         box.append(strip);
       }
     } else if (!feed) box.append(W.note);
-    if (fa || (feed && !invited)) return;
+    if (fa || (feed && !invited) || (work?.mode === 'copy' && bar.querySelector('[data-copy]'))) return;
     for (const p of document.querySelectorAll('#reading p[id^="p-"]')) {
       const action = link(p, !invited ? w.takePart : work.mode === 'shared' ? w.editHere : w.proposeHere,
         invited ? jump({ anchor: p.id }) : '/en/contribute/');
@@ -226,29 +226,22 @@
       ? get(endpoint).catch(() => null) : null;
     const query = '?paper=' + encodeURIComponent(slug);
     return Promise.all([get('/edit/api/me' + query, true).catch(() => null), reports]).then(async function ([me, feed]) {
-      if (!me) {
-        const account = await get('/api/me' + query, true).catch(() => null);
-        if (account?.signup === 'open' && account.may_copy) {
-          const lang = fa ? 'fa' : 'en';
-          const next = '/edit/#' + new URLSearchParams({ fork: slug, lang });
-          const join = document.createElement('a');
-          join.className = 'pb-btn pb-propose';
-          join.href = '/account/signup/?' + new URLSearchParams({ lang, next });
-          join.textContent = fa ? 'نسخهٔ خودتان را بسازید' : 'Make your copy';
-          box.append(join);
-          if (feed) reporting(a, feed.errors, !!document.getElementById('paper-lists'));
-          return;
+      const entry = bar.querySelector('[data-copy]');
+      if (entry && (!me || (me.account && me.features?.open_copies))) {
+        if (me?.proposals?.slug === slug) {
+          if (me.proposals.copy) entry.textContent = fa ? 'رفتن به نسخهٔ من' : 'Go to my copy';
+          for (const link of document.querySelectorAll('a[data-copy]')) {
+            link.href = '/edit/#' + new URLSearchParams({
+              fork: slug, lang: fa ? 'fa' : 'en', anchor: link.dataset.copy
+            });
+          }
+          if (!me.proposals.copy_only && me.features.issue_lists)
+            return paperWork(a, me, feed, box);
+          suggestions(true);
+        } else if (me) {
+          document.querySelectorAll('a[data-copy]').forEach(link => link.remove());
         }
-      }
-      if (me?.proposals?.copy_only && me.proposals.slug === slug) {
-        const fork = document.createElement('a');
-        fork.className = 'pb-btn pb-propose';
-        fork.href = '/edit/#' + new URLSearchParams({ fork: slug, lang: fa ? 'fa' : 'en' });
-        fork.textContent = me.proposals.copy ? (fa ? 'نسخهٔ من' : 'My copy')
-          : (fa ? 'نسخهٔ خودتان را بسازید' : 'Make your copy');
-        box.append(fork);
-        suggestions(true);
-        if (feed) reporting(a, feed.errors, !!document.getElementById('paper-lists'), false, me.test_account);
+        if (feed) reporting(a, feed.errors, !!document.getElementById('paper-lists'), true, me?.test_account);
         return;
       }
       if (a.propose_url === '/edit/#paper=' + slug) return paperWork(a, me, feed, box);

@@ -1,4 +1,4 @@
-"""Propose a change (design 2026-12-17, tickets W1 to W4). Stdlib only; used by server.py. AI draft, not reviewed by a person.
+"""Make your copy (design 2026-12-17, tickets W1 to W4). Stdlib only; used by server.py. AI draft, not reviewed by a person.
 
 WHERE IT WORKS (workspace slice 2): only on the places named in an explicit allow-list in editor/config.json:
     "proposals": {"dir": "/path/for/copies", "allow": ["Sandbox", "Open science paper"],
@@ -9,8 +9,8 @@ Only proposals.wlf_text=true permits isolated, checked manuscript proposals. A c
 
 W1  Your copy: a Git branch `copy/<pen-name>/<id>` of the practice room's repository, checked out as its own working folder (git worktree)
     under `dir`. The editor opens that folder as one more root ("Copy by <pen name>"), visible to its owner only. One copy per person.
-W2  Send for review: one thread of type `change` (kind `change`) in the thread files of the sample document; it pins `base` (the commit the
-    copy started from) and `head` (the commit that "Send for review" made on the copy, trailer `Change: request`).
+W2  Propose these changes: one thread of type `change` (kind `change`) in the thread files of the sample document; it pins `base` (the commit the
+    copy started from) and `head` (the commit that "Propose these changes" made on the copy, trailer `Change: request`).
 W3  Each changed paragraph becomes a suggestion mark `{~~old~>new~~}{>>sXXXXXX<<}` in the practice text, made from the PINNED head, never
     from the working folder. A paragraph that both sides changed shows both wordings.
 W4  `Suggested-by:` and `Change-request:` on the accept commit (server.py), and blame names the proposer.
@@ -152,7 +152,7 @@ def pre_accept(space, root, doc, text):
 
 
 def cfg_of(cfg, sandbox_cfg, review_dir):
-    """The places where "Propose a change" works: {"root": the practice room's label (kept for the old callers), "dir", "max", "spaces": {label: space}, "denied": [labels]}.
+    """The places where "Make your copy" works: {"root": the practice room's label (kept for the old callers), "dir", "max", "spaces": {label: space}, "denied": [labels]}.
     A space: {"label", "kind": "sandbox"|"paper", "path": where copies start from, "main": the real folder, "docs": [files], "doc": the first, "slug"}. None when there is none."""
     p = cfg.get("proposals")
     if not p:
@@ -631,7 +631,7 @@ def valid_link(url):
 
 
 def check_form(d, keys, warn):
-    """Validate the "Send for review" form. `keys` are the stable names of the changed paragraphs in order; `warn(text)` is the privacy check (handles, word list).
+    """Validate the "Propose these changes" form. `keys` are the stable names of the changed paragraphs in order; `warn(text)` is the privacy check (handles, word list).
     Returns the clean fields or raises Refused. Required: what changed (one line), and per claim its sentence, its evidence or the honest "needs evidence", and
     at least one changed paragraph it belongs to (named by key, never by position)."""
     summary = one_line(d.get("summary"), 300)

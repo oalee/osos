@@ -411,7 +411,7 @@ en:
     invite_only: "Suggesting is by invitation for now."
     invite_link: "How to ask to join"
     tracking: "You are suggesting. Your changes are marked and nothing in the paper changes until the author accepts."
-    panel_h: "Send for review"
+    panel_h: "Propose these changes"
     changed: "{n} paragraphs changed"
     claim_l: "What does this change claim?"
     claim_none: "No new claim (wording only)"
@@ -419,7 +419,7 @@ en:
     source_l: "Source"
     source_hint: "A link, a reference in words, or a source from this paper's list."
     source_missing: "A change that makes a claim needs a source."
-    send: "Send for review"
+    send: "Propose these changes"
     sent: "Sent. The author decides within {days} days. Follow it here:"
     states: {waiting: "Waiting", review: "In review", accepted: "Accepted", declined: "Declined", back: "Sent back to you"}
     declined: "Declined: {reason}"

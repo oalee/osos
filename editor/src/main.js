@@ -843,7 +843,7 @@ const paperParams = new URLSearchParams(location.hash.slice(1));
 const selectedPaper = paperParams.get('fork') || paperParams.get('paper') || paperParams.get('suggest') || new URLSearchParams(location.search).get('paper');
 const loadIdentity = () => api(selectedPaper ? 'api/me?paper=' + encodeURIComponent(selectedPaper) : 'api/me');
 const isPaper = () => !!(S.me && S.me.proposals && S.me.proposals.kind === 'paper');
-const proposeLabel = () => isPaper() && S.me.account ? ui('Propose these changes') : ui('Send for review…');
+const proposeLabel = () => ui('Propose these changes');
 const WHERE = () => (isPaper() ? ui('the paper') : ui('the practice text'));
 /** An invited reviewer is held to comments and suggestions on the paper itself, but in her own copy she writes like an author: nothing becomes the paper until the author accepts. */
 function syncRole() {
@@ -855,13 +855,13 @@ function syncRole() {
 function updateProposeUi() {
   const b = $('#btn-propose'), bar = $('#copybar');
   b.hidden = !proposable();
-  b.textContent = isCopy() ? proposeLabel() : S.me && S.me.proposals && S.me.proposals.copy ? ui('Go to my copy') : ui('Propose a change');
+  b.textContent = isCopy() ? proposeLabel() : S.me && S.me.proposals && S.me.proposals.copy ? ui('Go to my copy') : ui('Make your copy');
   b.title = isCopy() ? ui('Tell the author what you changed and why') : ui('Get your own copy of this text. The paper itself does not change until the author accepts.');
   const ch = Object.values(S.threads).filter((t) => t.kind === 'change'), nopen = ch.filter((t) => t.status === 'open').length;
   const bc = $('#btn-changes'); bc.hidden = isCopy() || !ch.length; bc.textContent = ui('Changes') + (nopen ? ` (${nopen})` : '');
   if (!isCopy()) { bar.className = ''; bar.replaceChildren(); return; }
   bar.replaceChildren(el('div', { class: 'cptext' }, el('b', {}, ui('This is your copy. ')), PHONE() && isPaper() ? ui('Only accepted edits reach the paper.') : ui('Change anything. The paper itself does not change until the author accepts.'), el('span', { id: 'cpstate', class: 'cpstate' })),
-    el('div', { class: 'cpbtns' }, el('button', { class: 'btn small primary', id: 'cp-send', onclick: () => openSendForm() }, PHONE() && !S.me.account ? ui('Send…') : proposeLabel()),
+    el('div', { class: 'cpbtns' }, el('button', { class: 'btn small primary', id: 'cp-send', onclick: () => openSendForm() }, proposeLabel()),
       S.reading?.id === S.id ? el('a', { class: 'btn small', id: 'reading-back', href: S.reading.href,
         onclick: async e => {
           e.preventDefault();
@@ -963,8 +963,8 @@ async function openSendForm() {
   const rest = c.changes.filter((x) => x.state === 'waiting');
   const done = rest.length ? el('p', { class: 'hint' }, rest.map((x) => ui`Change ${x.n}: ${WAITING[x.state]}`).join(' · ')) : null;
   const memberProposal = isPaper() && S.me.account;
-  const title = memberProposal ? proposeLabel() : ui('Send for review');
-  const go = el('button', { class: 'btn primary', id: 'fr-send', type: 'submit' }, memberProposal ? title : ui('Send for others to review'));
+  const title = proposeLabel();
+  const go = el('button', { class: 'btn primary', id: 'fr-send', type: 'submit' }, title);
   const form = el('form', { class: 'modal send', role: 'dialog', 'aria-label': title, novalidate: true },
     el('h3', {}, title), el('p', {}, memberProposal
       ? ui('The author sees this proposal first. If admitted, invited reviewers can see it. Only a separate decision changes the paper.')
@@ -1255,8 +1255,8 @@ function setName() {
 /** J6: the first thing an invited reviewer sees, on every width: who she is here, the author's question, where to start, how to comment. The name chip shows it again. */
 function writingGuide() {
   return el('details', { class: 'writing-guide' }, el('summary', {}, ui('How to contribute · راهنمای همکاری')),
-    el('p', {}, ui('Select words and use Ask or report to flag an error or share an idea without editing. Use Discussion to talk about the paper or a section. Typing on the paper suggests wording for approval. Propose a change opens your copy, where Editing changes your draft and Suggesting tracks suggestions.')),
-    lang === 'fa' ? null : el('p', { lang: 'fa', dir: 'rtl' }, 'متن را انتخاب کنید و از «Ask or report» خطا را گزارش کنید یا ایده‌ای مطرح کنید. «Discussion» برای گفت‌وگو دربارهٔ مقاله یا یک بخش آن است. تایپ در مقاله پیشنهاد تغییر است. «Propose a change» نسخهٔ شما را باز می‌کند. در آن، «Editing» پیش‌نویس شما را تغییر می‌دهد و «Suggesting» پیشنهادها را ثبت می‌کند.'));
+    el('p', {}, ui('Select words and use Ask or report to flag an error or share an idea without editing. Use Discussion to talk about the paper or a section. Typing on the paper suggests wording for approval. Make your copy opens your copy, where Editing changes your draft and Suggesting tracks suggestions.')),
+    lang === 'fa' ? null : el('p', { lang: 'fa', dir: 'rtl' }, 'متن را انتخاب کنید و از «Ask or report» خطا را گزارش کنید یا ایده‌ای مطرح کنید. «Discussion» برای گفت‌وگو دربارهٔ مقاله یا یک بخش آن است. تایپ در مقاله پیشنهاد تغییر است. «Make your copy» نسخهٔ شما را باز می‌کند. در آن، «Editing» پیش‌نویس شما را تغییر می‌دهد و «Suggesting» پیشنهادها را ثبت می‌کند.'));
 }
 const askText = () => { const q = S.me && typeof S.me.question === 'string' ? S.me.question.trim() : ''; return /^(null|none|undefined|nan)?$/i.test(q) ? '' : q; };
 function welcome(force) {
@@ -1405,13 +1405,16 @@ async function openFile(id, opts = {}) {
     if (/[&]raise=/.test(location.hash)) $('#welcome').hidden = true;
     const h = location.hash.match(/p=(\d+)/);   // read the paragraph before the address is rewritten
     const qm = location.hash.match(/[&]q=([^&]*)/);
-    const rz = /[&]raise=(question|error|claim|idea|comment)(?:&|$)/.exec(location.hash), go0 = /[&]go=(propose|edit)(?:&|$)/.exec(location.hash);   // from the reading page: "Report an error" at a paragraph, "Edit", "Propose a change"
+    const rz = /[&]raise=(question|error|claim|idea|comment)(?:&|$)/.exec(location.hash), go0 = /[&]go=(propose|edit)(?:&|$)/.exec(location.hash);   // from the reading page: "Report an error" at a paragraph, "Edit", "Make your copy"
     const norm = (t) => t.replace(/[^\p{L}\p{N}]+/gu, ' ').trim().toLowerCase();
     const q = qm ? norm(decodeURIComponent(qm[1])).split(' ').slice(0, 10).join(' ') : '';
-    if (history.replaceState) history.replaceState(null, '', workSlug()
+    if (history.replaceState && isCopy() && isPaper() && S.me.account && S.me.features?.open_copies) {
+      const fragment = S.reading?.id === id ? new URL(S.reading.href, location.href).hash : '';
+      history.replaceState(null, '', '?do=copy&paper=' + encodeURIComponent(S.me.proposals.slug) + '&lang=' + lang + fragment);
+    } else if (history.replaceState) history.replaceState(null, '', workSlug()
       ? '#' + new URLSearchParams({ paper: workSlug(), lang }) : '#' + encodeURIComponent(id) + '&lang=' + lang);
     pollOnce();
-    if (go0 && S.me.proposals && S.me.proposals.kind === 'paper' && !isCopy() && rootOf(id) === S.me.proposals.of) { if (S.me.proposals.copy) { openFile(`${S.me.proposals.copy}/${id.split('/').slice(1).join('/')}`); return; } startCopy(); return; }   // an invited reviewer's Edit and Propose a change: her own copy
+    if (go0 && S.me.proposals && S.me.proposals.kind === 'paper' && !isCopy() && rootOf(id) === S.me.proposals.of) { if (S.me.proposals.copy) { openFile(`${S.me.proposals.copy}/${id.split('/').slice(1).join('/')}`); return; } startCopy(); return; }   // an invited reviewer's Edit and Make your copy: her own copy
     if (h || q) {
       let tries = 0;
       const go = () => {
@@ -2079,6 +2082,32 @@ async function start() {
   loadParas();
   if (S.me.contributor_inbox) $('#btn-name').before(el('a', { class: 'btn', href: '/account/inbox/?lang=' + lang },
     ui('Contributor inbox')));
+  const landing = new URLSearchParams(location.search).get('do') === 'copy';
+  if (paperParams.has('fork') || landing) {
+    if (!isPaper() || selectedPaper !== S.me.proposals.slug) return toast(words.unavailable, 'warn');
+    const grant = S.me.proposals;
+    const anchor = landing ? location.hash.slice(1) : paperParams.get('anchor');
+    try {
+      if (!grant.copy) {
+        if (landing) return toast(words.unavailable, 'warn');
+        await api('api/copy', { action: 'start', paper: grant.slug, doc: grant.doc });
+        S.me = await loadIdentity();
+        await loadFiles();
+      }
+      const id = S.me.proposals.copy + '/' + grant.doc;
+      const href = '/' + lang + '/papers/' + grant.slug + '/' + (anchor ? '#' + encodeURIComponent(anchor) : '');
+      S.reading = { id, href };
+      S.view = 'rich'; S.landAuto = false;
+      await openFile(id);
+      if (S.id !== id || !isCopy()) return toast(words.unavailable, 'warn');
+      $('#welcome').hidden = true;
+      if (anchor) {
+        const quote = await publishedParagraph(grant.slug, anchor);
+        if (S.id === id) return visitParagraph(anchor, quote);
+      }
+    } catch (error) { toast(error.message || words.unavailable, 'warn'); }
+    return;
+  }
   if (S.me.inbox_available) {
     const params = new URLSearchParams(location.search);
     const inbox = forYou({ api, el, navigate: fromInbox, name: S.me.name,
@@ -2092,15 +2121,6 @@ async function start() {
       document.body.classList.remove('nofiles');
       return;
     }
-  }
-  if (paperParams.has('fork')) {
-    if (!isPaper() || paperParams.get('fork') !== S.me.proposals.slug) return toast(words.unavailable, 'warn');
-    const grant = S.me.proposals;
-    if (grant.copy) return openFile(grant.copy + '/' + grant.doc);
-    const created = await api('api/copy', { action: 'start', paper: grant.slug, doc: grant.doc });
-    S.me = await loadIdentity();
-    await loadFiles();
-    return openFile(created.start);
   }
   if (location.hash.startsWith('#paper=')) return jump(new URLSearchParams(location.hash.slice(1)));
   if (location.hash.startsWith('#suggest=')) return fromReading(new URLSearchParams(location.hash.slice(1)));

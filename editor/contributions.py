@@ -13,6 +13,7 @@ import review
 
 DAY = 86400
 NEW_DAILY = 5
+COPY_LIMIT = "You can have one copy per paper. Open your copy or delete it to start again."
 DAILY = 50
 QUEUE = 500
 FIRST = "new contributor, first contribution"
@@ -59,6 +60,13 @@ def papers(store, user):
         for label, sp in spaces(store):
             if label not in user.get("blocked_papers", ()):
                 yield label, sp
+
+
+def copy_spaces(store, user):
+    """Opening copies does not change comment access, grants or moderation."""
+    for label, sp in papers(store, user):
+        if features.enabled(store.cfg, "open_copies") or features.identity(user).role(label) == "reviewer":
+            yield label, sp
 
 
 def moderators(store, user):
