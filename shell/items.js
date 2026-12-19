@@ -2,6 +2,10 @@
   'use strict'
   const fields = ['area','status','needs','project','topic','lang','checked','origin']
   const norm = s => s.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\s\u200c]+/g,' ').trim()
+  // The same folding as the site search, including both sets of Persian digits.
+  const peopleNorm = s => s.normalize('NFKC').toLowerCase().replace(/ي|ى/g,'ی').replace(/ك/g,'ک')
+    .replace(/[٠-٩۰-۹]/g,d=>String(d.charCodeAt(0)&15))
+    .replace(/[\u0640\u064b-\u065f\u0670\u200c\u200d]/g,'').replace(/آ/g,'ا').trim().replace(/\s+/g,' ')
   const dateOrder = (a,b) => a < b ? -1 : a > b ? 1 : 0
   const sorts = {
     linked:(a,b)=>b.counts.linked-a.counts.linked,
@@ -9,6 +13,10 @@
     old:(a,b)=>dateOrder(a.created||'9999',b.created||'9999')
   }
   function prepare(rows, summaries, cfg) {
+    if (cfg.scoped) {
+      for (const r of rows) r.text=peopleNorm(r.search || r.title)
+      return rows
+    }
     for (const r of rows) {
       const [en,fa] = summaries[r.id]
       r.summary = en
@@ -25,14 +33,16 @@
     }
     return rows
   }
-  function select(rows,p) {
-    const q = norm(p.get('q')||'')
-    const tab = p.get('tab')||'open'
-    const person = p.get('person')
+  function select(rows,p,cfg={}) {
+    const keys=cfg.scoped?Object.keys(cfg.choices):fields
+    const q = (cfg.scoped?peopleNorm:norm)(p.get('q')||'')
+    const tab = p.get('tab')||cfg.defaultTab||'open'
+    const person = !cfg.scoped && p.get('person')
     const sort = p.get('sort')
-    const counts = {open:0,help:0,new:0,active:0,closed:0}
-    const facets = Object.fromEntries(fields.map(k=>[k,new Map()]))
-    const selected = fields.filter(k=>p.has(k)).map(k=>[k,new Set(p.getAll(k))])
+    const counts = cfg.scoped ? Object.fromEntries(Object.keys(cfg.tabs).map(k=>[k,0]))
+      : {open:0,help:0,new:0,active:0,closed:0}
+    const facets = Object.fromEntries(keys.map(k=>[k,new Map()]))
+    const selected = keys.filter(k=>p.has(k)).map(k=>[k,new Set(p.getAll(k))])
     const pin = !q && !person && !selected.length && tab==='open' && !sort
     const matches = []
     for (const r of rows) {
@@ -47,12 +57,13 @@
       if (!missed) for (const k of r.tabs) counts[k]++
       if (missed==='many' || !r.tabs.includes(tab)) continue
       if (!missed) matches.push(r)
-      for (const k of missed?[missed]:fields) {
+      for (const k of missed?[missed]:keys) {
         const c = facets[k]
         for (const v of r.facets[k]) c.set(v,(c.get(v)||0)+1)
       }
     }
-    if (Object.hasOwn(sorts,sort)) matches.sort(sorts[sort])
+    if (cfg.scoped && sort==='name') matches.sort((a,b)=>a.nameOrder-b.nameOrder)
+    else if ((!cfg.scoped || Object.hasOwn(cfg.sort,sort)) && Object.hasOwn(sorts,sort)) matches.sort(sorts[sort])
     if (tab==='help') matches.sort((a,b)=>a.onlyCheck-b.onlyCheck)
     if (pin) matches.sort((a,b)=>b.pinned-a.pinned)
     return {matches,facets,counts,pin}
@@ -129,6 +140,7 @@
   const root=$('[data-base]')
   if (!root) return
   const base=root.dataset.base
+  const scoped=root.hasAttribute('data-scoped')
   const list=$('.item-list')
   const form=$('.item-filter')
   const options=$('#options')
@@ -137,6 +149,7 @@
   const relative=new Intl.RelativeTimeFormat(fa?'fa':'en',{numeric:'auto'})
   const day=Math.floor(Date.now()/86400000)
   function decorate() {
+    if (scoped) return
     list.querySelectorAll('time').forEach(t=>{
       t.textContent=relative.format(Math.floor(Date.parse(t.dateTime)/86400000)-day,'day')
     })
@@ -161,12 +174,34 @@
   function changed(key,value) {
     const q=new URLSearchParams(p)
     q.delete('page')
-    if (!value || key==='tab' && value==='open' || key==='sort' && value==='active') q.delete(key)
+    if (!value || key==='tab' && value===(cfg.defaultTab||'open') || key==='sort' && value==='active') q.delete(key)
     else q.set(key,value)
     return q
   }
   function drawRow(r,pin) {
     const row=el('li','item-row')
+    if (scoped) {
+      const avatar=el('span','initial '+r.icon,r.initial)
+      avatar.setAttribute('aria-hidden','true')
+      const body=el('div')
+      const h=el('h2')
+      const a=link(r.url,'')
+      a.append(el('bdi','',r.title))
+      if (r.badge) a.append(' ',el('span','account-badge',r.badge))
+      h.append(a)
+      body.append(h)
+      if (r.summary) {
+        const summary=el('p','item-summary pmabout',r.summary)
+        summary.dir='auto'
+        summary.lang=r.language
+        body.append(summary)
+      }
+      const meta=el('div','item-meta',r.meta)
+      if (r.count) meta.append(el('span','mobile',' · '+r.count))
+      body.append(meta)
+      row.append(avatar,body,el('div','item-counts',r.count||''))
+      return row
+    }
     const mark=el('span','item-mark '+r.state)
     mark.setAttribute('role','img')
     mark.setAttribute('aria-label',cfg.states[r.state])
@@ -230,9 +265,9 @@
         label.append(input,name,el('span'))
         menu.append(label)
       }
-      ;(['area','status','needs','origin'].includes(key)?options:advanced).append(group)
+      ;(scoped || ['area','status','needs','origin'].includes(key)?options:advanced).append(group)
     }
-    options.append(more)
+    if (advanced.childElementCount) options.append(more)
     const sort=el('select')
     sort.setAttribute('aria-label',tr('Sort'))
     sort.name='sort'
@@ -248,7 +283,7 @@
       }
       if (sheet.open) {
         p=q
-        updateCounts(select(rows,q))
+        updateCounts(select(rows,q,cfg))
       } else navigate(q)
     }
     $('#filter').onclick=()=>{
@@ -278,7 +313,7 @@
     const box=$('#chips')
     box.replaceChildren()
     for (const [k,v] of p) {
-      if (!fields.includes(k) && !['q','person'].includes(k)) continue
+      if (scoped ? !Object.hasOwn(cfg.choices,k) && k!=='q' : !fields.includes(k) && !['q','person'].includes(k)) continue
       const btn=el('button','',(cfg.choices[k]?.[v]||v)+' ×')
       btn.onclick=()=>{
         const q=new URLSearchParams(p)
@@ -294,9 +329,9 @@
     return new URLSearchParams(p.has('tab')?{tab:p.get('tab')}:{})
   }
   function render() {
-    const result=select(rows,p)
+    const result=select(rows,p,cfg)
     const {matches,counts,pin}=result
-    const tab=p.get('tab')||'open'
+    const tab=p.get('tab')||cfg.defaultTab||'open'
     updateCounts(result)
     chips()
     if (form) $('[name=q]').value=p.get('q')||''
@@ -306,7 +341,8 @@
       a.href=address(changed('tab',key))
       if (key===tab) a.setAttribute('aria-current','page')
       else a.removeAttribute('aria-current')
-      a.querySelector('span').textContent=num(counts[key])
+      const count=a.querySelector('span')
+      if (count) count.textContent=num(counts[key])
     }
     const total=matches.length
     const pages=Math.ceil(total/50)
@@ -315,17 +351,24 @@
     const status=$('.item-total span')
     status.textContent=tr('{a} to {b} of {n}').replace('{a}',num(start+1)).replace('{b}',num(Math.min(start+50,total))).replace('{n}',num(total))
     if (!total) {
-      const filtered=fields.some(k=>p.has(k))||p.has('q')||p.has('person')
+      const filtered=(scoped?Object.keys(cfg.choices):fields).some(k=>p.has(k))||p.has('q')||p.has('person')
       status.textContent=filtered?tr('Nothing matches these filters.'):cfg.empty[tab]
-      for (const key of ['open','closed']) if (counts[key]) {
+      for (const key of (scoped?Object.keys(cfg.tabs):['open','closed'])) if (counts[key]) {
         status.append(' ',link(address(changed('tab',key)),tr('{n} matches in {tab}').replace('{n}',num(counts[key])).replace('{tab}',cfg.tabs[key])))
       }
       if (filtered) status.append(' ',link(address(changedTab()),tr('Clear filters')))
-      status.append(' ',link(base,tr('See all')))
+      if (!scoped) status.append(' ',link(base,tr('See all')))
     }
     const slice=matches.slice(start,start+50)
     list.start=start+1
     list.replaceChildren(...slice.map(r=>drawRow(r,pin)))
+    if (scoped) {
+      for (const part of root.querySelectorAll('[data-overview]')) part.hidden=tab!=='overview'
+    } else drawMap(slice,status,total)
+    drawPager(pages,page)
+    decorate()
+  }
+  function drawMap(slice,status,total) {
     const map=p.has('map')
     $('.item-map').href=address(changed('map',map?'':'1'))
     $('.item-map').textContent=tr(map?'List':'Map of this selection')
@@ -348,6 +391,8 @@
         list.append(branch)
       }
     }
+  }
+  function drawPager(pages,page) {
     const nav=$('#paging')
     nav.replaceChildren()
     if (pages>1) {
@@ -367,9 +412,12 @@
       if (page<pages) add(page+1,tr('Next'))
       nav.append(pager)
     }
-    decorate()
   }
   async function load() {
+    if (scoped) {
+      rows=prepare(await json(base+'rows.json'),null,cfg)
+      return
+    }
     const endpoint='/api/items/'+kind
     const [data,summaries]=await Promise.all([json(endpoint+'.json'),json(endpoint+'-summaries.json')])
     rows=prepare(data,summaries,cfg)
@@ -382,21 +430,28 @@
   function refresh() {
     loading ||= load()
     loading.then(render).catch(()=>{
-      $('.item-total span').replaceChildren(link(base+'browse/',tr('Try browsing without search.')))
+      $('.item-total span').replaceChildren(link(cfg.browse||base+'browse/',tr('Try browsing without search.')))
     })
   }
   p=params()
   decorate()
   json(base+'labels.json').then(data=>{
     cfg=data
+    if (scoped) {
+      const current=p.get('tab')||cfg.defaultTab
+      cfg.counts=cfg.facets[current]||{}
+      cfg.total=cfg.totals[current]||0
+    }
     controls()
     if (form) {
       $('[name=q]').oninput=e=>navigate(changed('q',e.target.value),p.has('q'))
-      updateCounts({matches:{length:cfg.total},facets:Object.fromEntries(fields.map(k=>[k,new Map(Object.entries(cfg.counts[k]||{}))]))})
+      updateCounts({matches:{length:cfg.total},facets:Object.fromEntries(Object.keys(cfg.choices).map(k=>[k,new Map(Object.entries(cfg.counts[k]||{}))]))})
     }
     root.addEventListener('click',e=>{
       const a=e.target.closest('a')
       if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
+      // A plain visit to a scoped tab or page needs only its static slice.
+      if (scoped && !location.search && !a.search && !rows) return
       if (a.dataset.tab) {
         e.preventDefault()
         navigate(changed('tab',a.dataset.tab))
@@ -410,7 +465,7 @@
       }
     })
     window.addEventListener('popstate',()=>{ p=params(); refresh() })
-    if (location.search || root.dataset.query) refresh()
+    if (location.search || (root.dataset.query && (!scoped || [...p.keys()].some(k=>!['tab','page'].includes(k))))) refresh()
     root.dataset.ready='true'
   })
 })()
