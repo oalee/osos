@@ -65,7 +65,7 @@ for (const reviewer of [false, true]) for (const allowed of [false, true]) {
   const S = { id, reviewer, view: 'source', me: allowed ? me : {} };
   const source = { get: () => 'Water flows.', selection: () => ({ from: 0, to: 5 }) };
   let panels = 0;
-  runInNewContext(toolbar + start + '\nbuildToolbar()', { S, commentPaper, words, el,
+  runInNewContext(toolbar + start + '\nbuildToolbar()', { S, commentPaper, words, el, ui: text => text,
     isPaper: () => false, btn: (label, title, onclick) => ({label, onclick}),
     paperPanel: () => panels++, source, newId: () => 'c12345', WIDE: () => true,
     renderMargin() {}, $: selector => selector === '#toolbar' ? tb : {classList: {remove() {}}} });
