@@ -236,7 +236,9 @@
       .then(function (r) { return r.ok && r.json(); })
       .then(function (me) {
         if (me && me.signed_in === false && me.signup === 'open') {
-          account.appendChild(el('a', { 'class': 'ob-btn', href: '/account/signup/' + accountLang,
+          const back = /^\/(en|fa)\/(contribute|papers)\//.test(location.pathname)
+            ? (accountLang ? '&' : '?') + 'next=' + encodeURIComponent(location.pathname) : '';
+          account.appendChild(el('a', { 'class': 'ob-btn', href: '/account/signup/' + accountLang + back,
             text: accountWord('Join OSOS', 'پیوستن به اوسوس') }));
         }
         if (!me || !me.signed_in || !/^[a-z][a-z0-9-]+$/.test(me.handle)) return;
@@ -264,12 +266,12 @@
         menu.firstChild.firstChild.replaceWith(el('span', { 'aria-hidden': 'true', 'class': 'ob-initial', text: Array.from(name)[0] }));
         var caption = el('bdi', { 'class': 'ob-account-name', text: name });
         menu.firstChild.appendChild(caption);
-        if (me.waiting !== null && me.waiting > 0) {
-          menu.firstChild.appendChild(el('span', { text: String(me.waiting) }));
-          links.firstChild.after(el('a', { href: '/edit/inbox/', text: accountWord('For you', 'برای شما') + ' · ' + me.waiting }));
+        if (Number.isInteger(me.waiting) || me.follow_inbox) {
+          if (me.waiting > 0) menu.firstChild.appendChild(el('span', { text: String(me.waiting) }));
+          links.firstChild.after(el('a', { href: '/edit/inbox/' + accountLang,
+            text: accountWord('For you', 'برای شما') + (me.waiting > 0 ? ' · ' + me.waiting : '') }));
         }
         if (me.follow_inbox) {
-          if (!me.waiting) logout.before(el('a', {href:'/edit/inbox/' + accountLang, text:accountWord('For you', 'برای شما')}));
           const url = location.pathname;
           const control = el('button', { type:'button', 'class':'ob-btn' });
           function display(result) {

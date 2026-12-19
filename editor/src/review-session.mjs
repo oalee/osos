@@ -77,7 +77,7 @@ export function reviewSession({ order, host, api, el, wordMarks, back, ui }) {
       host.append(line(row.fid.split('/')[0] + ' · ' + item.author + ' · Round ' + item.sent +
         (item.ai ? ' · Written with AI' : '')), line(item.summary));
       if (item.number) host.append(el('a', {target:'_blank', rel:'noopener',
-        href:'/en/papers/' + item.slug + '/changes/' + item.number + '/'}, 'Read the proposal and advice'));
+        href:'/edit/en/papers/' + item.slug + '/changes/' + item.number + '/'}, 'Read the proposal and advice'));
       for (const claim of item.claims) {
         host.append(line([claim.state === 'open' ? 'Unresolved claim' : claim.state, claim.statement,
           claim.evidence === 'needs' ? 'Evidence needed' : claim.source, claim.source_url, claim.settle]

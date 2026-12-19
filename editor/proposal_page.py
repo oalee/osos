@@ -170,6 +170,11 @@ def act(store, user, fid, threads, change, role, data, error, require_decider):
         raise
 
 
+def editor_url(handler, path):
+    """Keep dynamic pages under the editor mount, separate from static paper history."""
+    return ("/edit" if handler.prefix() == "/edit" else "") + path
+
+
 def handle(handler, store, match, user, error, require_decider):
     lang, slug, number = match.groups()
     if slug is None:
@@ -198,7 +203,7 @@ def handle(handler, store, match, user, error, require_decider):
         if post:
             act(store, user, fid, threads, change, role, data, error, require_decider)
     if post:
-        return handler.send(303, b"", "text/plain", [("Location", match[0])])
+        return handler.send(303, b"", "text/plain", [("Location", editor_url(handler, match[0]))])
     tab = parse_qs(handler.path.partition("?")[2]).get("tab", ["changes"])[0]
     if tab not in TABS:
         raise error(404, "Not found")

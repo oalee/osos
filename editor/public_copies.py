@@ -337,11 +337,11 @@ def handle(handler, store, match, user, error, decide):
     except (proposals.Refused, marks.Conflict, OSError):
         raise error(409, "Check the released version and try again." if lang == "en" else "نگارش منتشرشده را بررسی کنید.")
     if post:
-        return handler.send(303, b"", "text/plain", [("Location", match[0])])
+        return handler.send(303, b"", "text/plain", [("Location", proposal_page.editor_url(handler, match[0]))])
     t = page.t
     nav = link(page.root, t("Original paper", "مقالهٔ اصلی"))
     if page.public:
-        nav += link(page.url, t("Copies", "نسخه‌ها"))
+        nav += link(proposal_page.editor_url(handler, page.url), t("Copies", "نسخه‌ها"))
     direction = "rtl" if lang == "fa" else "ltr"
     html = (f'<!doctype html><html lang="{lang}" dir="{direction}"><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">'
