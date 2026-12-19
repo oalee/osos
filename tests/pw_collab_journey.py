@@ -188,7 +188,7 @@ def serve(f, callback):
             def do_GET(self):
                 if self.path in (f"/en/papers/{f.slug}/", f"/fa/papers/{f.slug}/"):
                     lang = self.path.split("/")[1]
-                    return self.send(200, (f'<html lang="{lang}">' + f.render() + '</html>').encode(), "text/html")
+                    return self.send(200, (f'<html lang="{lang}">' + ('<div id="paper-lists" hidden></div>' if lang == "fa" else "") + f.render() + '</html>').encode(), "text/html")
                 if self.path == "/bar.js":
                     return self.send(200, bar.encode(), "application/javascript")
                 if self.path == f"/api/papers/{f.slug}/activity.json":
