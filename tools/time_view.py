@@ -3,8 +3,8 @@
 Design: docs/design/science-through-time-ux2.md. Historical text and data: site/map/history.yml.
 
 Usage:
-  time_view.py DIST      write DIST/<lang>/science-through-time/index.html for en and fa, and copy shell/timeview.css and
-                         shell/timeview.js to DIST/en/_app/. The page is NOT linked from the navigation and asks search
+  time_view.py DIST      write DIST/<lang>/science-through-time/ and its design trials for en and fa, and copy the
+                         clients to DIST/en/_app/. The page is NOT linked from the navigation and asks search
                          engines not to index it. The build hook tools/build_hooks/zzzzzzzzzzzzzz-time-view.sh calls this
                          only when OSOS_TIME_VIEW=1 (off until a person has reviewed the sources).
   time_view.py --check   validate the data file (ids, lanes, links from earlier to later, a source for every moment and link,
@@ -169,7 +169,7 @@ def moment(lang, W, d, m, by, lanes, ppl):
         E(W["sources"]), src, prof)
 
 
-def page(d, lang):
+def page(d, lang, *, suffix="", explorer=None):
     W = d["words"][lang]
     rtl = lang == "fa"
     lanes = {l["id"]: l for l in d["lanes"]}
@@ -198,7 +198,7 @@ def page(d, lang):
         nodes=[dict(id=m["id"], lane=m["lane"], y=m["year"], n=m["short"][lang],
                     place=(m.get("place") or {}).get(lang), w=when(lang, W, m), k=m.get("weight", 2), st=W["status_" + m["status"]]) for m in ms],
         links=[dict(f=l["from"], t=l["to"], k=l["kind"], d=bool(l.get("disputed"))) for l in d["links"]])
-    body = f"""
+    hero = f"""
 <header class="tv-hero">
   <h1>{E(W["h1"])}</h1>
   <div class="tv-tabs" hidden>
@@ -206,7 +206,8 @@ def page(d, lang):
     <button class="tv-tab" data-view="list" aria-pressed="false">{E(W["tab_list"])}</button>
   </div>
 </header>
-<section class="tv-view" id="tv" hidden aria-label="{E(W["view_label"])}">
+"""
+    view = explorer or f"""<section class="tv-view" id="tv" hidden aria-label="{E(W["view_label"])}">
   <p class="tv-hint" id="tv-help">{E(ui["instruction"])}</p>
   <div class="tv-subjects" role="group" aria-label="{E(ui["subject"])}"></div>
   <div class="tv-main">
@@ -242,7 +243,8 @@ def page(d, lang):
     <label><input type="checkbox" class="tv-linear"> {E(ui["linear"])}</label>
   </details>
 </section>
-<p class="tv-draft">{E(W["draft"])}</p>
+"""
+    body = hero + view + f"""<p class="tv-draft">{E(W["draft"])}</p>
 <section class="tv-list" id="list" aria-labelledby="tv-list-h">
   <h2 id="tv-list-h">{E(W["list_h"])}</h2><p class="tv-sub">{E(W["list_sub"])}</p>{lst}
   <section class="tv-era tv-todaylist" aria-labelledby="tv-today-h">
@@ -253,7 +255,9 @@ def page(d, lang):
 <p class="tv-foot">{E(W["foot"])}</p>"""
     return PAGE % dict(lang=lang, dir="rtl" if rtl else "ltr", title=E(W["title"]), desc=E(W["lead"]), body=body,
                        font='<link rel="stylesheet" href="/assets/vazirmatn.css">\n' if rtl else "",
-                       others="".join('<link rel="alternate" hreflang="%s" href="/%s/%s/">' % (l, l, SLUG) for l in LANGS),
+                       client="time-explorer" if explorer else "timeview",
+                       extra_css='<link rel="stylesheet" href="/en/_app/time-explorer.css">' if explorer else "",
+                       others="".join(f'<link rel="alternate" hreflang="{l}" href="/{l}/{SLUG}/{suffix}">' for l in LANGS),
                        data=json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
 
 
@@ -268,7 +272,7 @@ PAGE = """<!DOCTYPE html>
 <!-- Science through time. AI draft, not reviewed by a person. -->
 %(font)s<link rel="stylesheet" href="/en/_app/shell.css">
 <link rel="stylesheet" href="/en/_app/timeview.css">
-%(others)s
+%(extra_css)s%(others)s
 <script>(function(){try{var v=localStorage.getItem('osos.theme');if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v);}catch(e){}})();</script>
 </head>
 <body>
@@ -277,13 +281,17 @@ PAGE = """<!DOCTYPE html>
 %(body)s
 </main>
 <script type="application/json" id="tv-data">%(data)s</script>
-<script src="/en/_app/timeview.js" defer></script>
+<script src="/en/_app/%(client)s.js" defer></script>
 </body>
 </html>
 """
 
 
 def build(dist):
+    if __package__:
+        from . import time_variants
+    else:
+        import time_variants
     d = load()
     errs = check(d)
     if errs:
@@ -292,13 +300,14 @@ def build(dist):
     for lang in LANGS:
         if not os.path.isdir(os.path.join(dist, lang)):
             continue
-        out = os.path.join(dist, lang, SLUG)
-        os.makedirs(out, exist_ok=True)
-        with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as target:
-            target.write(page(d, lang))
-        made.append("/%s/%s/" % (lang, SLUG))
+        for url, document in time_variants.pages(d, lang, SLUG, MAP_TEXT[lang], page):
+            out = os.path.join(dist, url.strip("/"))
+            os.makedirs(out, exist_ok=True)
+            with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as target:
+                target.write(document)
+            made.append(url)
     os.makedirs(os.path.join(dist, "en", "_app"), exist_ok=True)
-    for f in ("timeview.css", "timeview.js"):
+    for f in ("timeview.css", "timeview.js", "time-explorer.css", "time-explorer.js"):
         shutil.copy(os.path.join(ROOT, "shell", f), os.path.join(dist, "en", "_app", f))
     return made
 
