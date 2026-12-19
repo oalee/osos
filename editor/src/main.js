@@ -6,6 +6,7 @@ import { matchParagraph } from './anchor.mjs';
 import { updateNotice, updateDialog } from './copy-update.mjs';
 import './style.css';
 import './inbox.css';
+import { reviewSession } from './review-session.mjs';
 import { forYou } from './inbox.mjs';
 import { paperTasks } from './paper-tasks.mjs';
 import { destination, resumeState, publishedParagraph, focusParagraph } from './paper-work.mjs';
@@ -520,6 +521,7 @@ async function decideAll(status_, only, reason) {
   const chg = items.filter((x) => isChangeSug(th(x.id)) && (only || !th(x.id).solo)).map((x) => x.id);   // "all" never takes the ones that need their own decision
   const plainIds = items.filter((x) => !isChangeSug(th(x.id))).map((x) => x.id);
   const lost = only ? only.filter((i) => isChangeSug(th(i)) && !chg.includes(i)) : [];   // proposed changes that have no mark in the text (they cannot be accepted)
+  if (S.me.features?.review_session && new Set([...chg, ...lost].map(id => th(id).change)).size > 1) return openChanges();
   if (chg.length + lost.length && status_ === 'rejected' && !reason) return askReason(ui('Why are you declining?'), (why) => decideAll(status_, only, why));
   if (plainIds.length) await decidePlain(status_, plainIds, reason);
   const todo = [...chg, ...lost];
@@ -802,7 +804,9 @@ function renderRevbar() {
   bar.append(left, el('span', { class: 'grow' }));
   const all = Object.values(S.threads);
   const sugg = all.filter((t) => t.kind === 'suggestion' && t.status === 'open' && !(t.change && t.solo)).length;   // the ones that need their own decision are not part of "all"
-  if (!S.reviewer && sugg > 0) bar.append(el('button', { class: 'btn small primary', onclick: () => decideAll('accepted') }, ui`Accept all (${sugg})`), el('button', { class: 'btn small', onclick: () => decideAll('rejected') }, ui('Reject all')));
+  if (!S.reviewer && S.me.features?.review_session && new Set(all.filter(t => t.change && t.status === 'open').map(t => t.change)).size > 1)
+    bar.append(el('button', { class: 'btn small', onclick: openChanges }, ui('Proposed changes')));
+  else if (!S.reviewer && sugg > 0) bar.append(el('button', { class: 'btn small primary', onclick: () => decideAll('accepted') }, ui`Accept all (${sugg})`), el('button', { class: 'btn small', onclick: () => decideAll('rejected') }, ui('Reject all')));
   const resolved = all.filter((t) => t.status === 'resolved' || (t.kind === 'suggestion' && (t.status === 'accepted' || t.status === 'rejected'))), lost = all.filter((t) => t.status === 'open' && !t.anchored && t.kind === 'comment');
   if (resolved.length || S.panel) bar.append(el('button', { class: 'btn small', id: 'btn-resolved', onclick: () => { S.panel = !S.panel; renderPanel(); } }, ui`Decided (${resolved.length})`));   // K10: not shown at zero
   if (PHONE() && !left.childNodes.length && !(!S.reviewer && sugg > 0) && !(resolved.length || S.panel)) bar.className = '';   // nothing to show: the Resolved list is under More
@@ -1133,6 +1137,26 @@ function changeThreads() { return Object.values(S.threads).filter((t) => t.kind 
 function paintChanges() {
   const box = $('#changes-box'); if (!box) return;
   const list = changeThreads(); box.replaceChildren();
+  if (S.me.features?.release_status && S.files.some(f => f.id === S.id && f.release_status)) {
+    const ledger = el('details', {}, el('summary', {}, ui('Accepted changes')));
+    box.append(ledger);
+    ledger.addEventListener('toggle', async () => {
+      if (!ledger.open) return;
+      const body = el('div');
+      ledger.replaceChildren(ledger.firstChild, body);
+      try {
+        const result = await api('api/release-status?id=' + encodeURIComponent(S.id));
+        for (const item of result.accepted) {
+          const state = item.version ? ui('Released in version ') + item.version :
+            ui('Accepted, not yet released');
+          body.append(el('p', {}, [item.number && ui('Proposal ') + item.number,
+            ui('Paragraph ') + item.paragraph, state].filter(Boolean).join(' · ')),
+            el('blockquote', {dir:'auto'}, item.text));
+        }
+        if (!result.accepted.length) body.append(ui('Nothing here yet.'));
+      } catch { body.append(ui('Could not load accepted changes.')); }
+    });
+  }
   if (!list.length) box.append(el('p', {}, ui('Nobody has proposed a change to this text yet.')));
   list.forEach((c) => {
     const sg = Object.values(S.threads).filter((t) => t.kind === 'suggestion' && t.change === c.id && t.status !== 'withdrawn').sort((a, b) => (a.para || 0) - (b.para || 0));
@@ -2246,6 +2270,7 @@ async function start() {
   if (S.me.inbox_available) {
     const params = new URLSearchParams(location.search);
     const inbox = forYou({ api, el, navigate: fromInbox, name: S.me.name,
+      review: (order, host, back) => reviewSession({ order, host, back, api, el, wordMarks }),
       fa: lang === 'fa',
       count: n => {
         S.waiting = n ? '(' + n + ') ' : '';
