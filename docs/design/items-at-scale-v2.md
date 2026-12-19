@@ -16,6 +16,29 @@ guess which part of the collection they should read. At 50 rows per page a
 million records could mean 20,000 pages. A larger page selector cannot choose
 a subject for the reader.
 
+## ITEMS-05 · Before and after
+
+In the 19 December live release, Ideas and Questions put the directory and
+example cards above the results. At 375 px the first question fell below
+the screen. Problems had a shorter introduction, but all three hid sorting
+inside Filter on phones. Older WebKit also failed to parse the shared theme
+switch because of a glossary expression in the same script.
+
+Search now leads into counted topics and compact rows. The first revision
+moved areas and examples alongside the list on desktop and into a disclosure
+on phones. A scrolling strip cut off topic names. The second revision fits
+two wrapping links on phones and four on desktop. Phone rows show the first
+need, area and date. Sort, result range and any next page are above the rows.
+“Most discussed” counts public replies, with a note when there are none.
+“Needs help” puts requests first. Its separate tab limits the list to requests.
+
+Reviewed the released HTML and public projection offline. In-memory WebKit
+captures with compatibility shims showed the first title on all three pages
+at 375 and 1366 px, light and dark. Public HTTP, Chromium and device testing
+remain unverified. In the million-item memory fixture, 36 samples per sort
+gave rendered p95 times of 51 ms for discussion and 11 ms for help. Rebuild
+the optional reader index before a rehearsal. Deployment stays off.
+
 ## Two directions and two revisions
 
 The review folder is `ux-codex-shots/items-03` in coordination. The two
@@ -150,6 +173,7 @@ required on a checkout with the project Python dependencies and SQLite FTS5.
 
 ```sh
 python3 -B tests/test_items04.py
+python3 -B tests/test_items05.py
 python3 -B tests/test_search01.py
 python3 -B tests/test_item_browse.py
 python3 -B tests/test_items_index.py

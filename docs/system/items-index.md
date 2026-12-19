@@ -42,7 +42,8 @@ The reactions stage and an empty views mark give `view`. An explicit empty
 proposal list from synthesis onward or an open question gives `proposal`.
 A stated empty Persian field or a missing required translation gives `fa`.
 The literal owner value “not set yet” gives `owner`. Explicitly unreviewed
-text or a draft answer gives `check`. Check-only items sort last in Help.
+text or a draft answer gives `check`. Check-only items sort last in the
+default Help view.
 
 ## Addresses
 
@@ -60,7 +61,10 @@ Empty tabs and open subsets equal to Open stay accessible by URL only.
 Closed shows completed and set-aside items.
 Filters use q, area, project, topic, status, needs, lang, checked, origin
 and person. Repeat a facet to match any value within it. Different facets
-must all match. Sort values are active, new, old and linked. The area tree
+must all match. Sort values are active, discussed, help, new, old and linked.
+Discussed uses descending public reply count. Help puts open requests first,
+then items needing only review, then everything else. Ties keep release order.
+The area tree
 at map=1 shows the visible page and selection size, with a link to Explorer.
 The item breadcrumb restores a local list URL and row from the from parameter.
 Without scripts, browse/ holds areas with topic and state intersections,
