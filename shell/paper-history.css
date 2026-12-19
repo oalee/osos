@@ -10,5 +10,6 @@ dialog.ph-diff{color:inherit;background:#fbfaf5;width:min(42rem,85vw);max-height
 .ph-diff,.ph-list{overflow-wrap:anywhere}
 .ph-diff ins{background:#27b47632;text-decoration:underline}
 .ph-diff del{background:#e7655930;text-decoration:line-through}
+.ph-diff summary{cursor:pointer;padding-block:.75rem;text-decoration:underline}
 .ph-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media print{.ph-open{display:none}}

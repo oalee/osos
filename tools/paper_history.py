@@ -1,6 +1,7 @@
 """Public manuscript history. Never export Git objects, review records or raw patches."""
 from html import escape
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -54,11 +55,15 @@ def profiles(root):
     return names
 
 
-def metadata(author, day, message, names, proposals, secrets, ai_source):
+def metadata(author, day, message, names, proposals, secrets, ai_source, trail=False):
     def values(key):
         return re.findall(r'^(?:OSOS-)?(?:' + key + r'):[ \t]*(.+)$', message, re.I | re.M)
 
-    change = next(iter(values('Change')), '').strip().lower()
+    changes = [value.strip().lower() for value in values('Change')]
+    change = next(iter(changes), '')
+    if trail and any(value not in {'accept', 'accepted', 'edit', 'version', 'restore', 'publish'}
+                     for value in changes):
+        return
     if change in {'request', 'comment', 'suggest', 'marks', 'raise', 'discuss', 'withdraw',
                   'copy', 'reject', 'decline'}:
         return
@@ -102,6 +107,9 @@ def metadata(author, day, message, names, proposals, secrets, ai_source):
 
 def history(root, source, draft=None, parse=snapshot):
     filename = source.relative_to(root).as_posix()
+    if 'wlf-propaganda' in source.parts:
+        return
+    trail = os.environ.get('OSOS_PARAGRAPH_TRAIL') == '1'
 
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=root, text=True)
@@ -109,7 +117,10 @@ def history(root, source, draft=None, parse=snapshot):
     if subprocess.run(['git', 'cat-file', '-e', 'HEAD:' + filename], cwd=root,
                       stderr=subprocess.DEVNULL).returncode:
         return
-    log = git('log', '--topo-order', '--no-patch', '--format=%H%x00%as%x00%an%x00%B%x00',
+    # Follow the public integration line, never the individual saves on
+    # the other side of a merge into it.
+    ancestry = ['--first-parent'] if trail else []
+    log = git('log', *ancestry, '--topo-order', '--no-patch', '--format=%H%x00%as%x00%an%x00%B%x00',
               '-L', '1,:' + filename)
     fields = log.split('\0')[:-1]
     commits = [fields[i:i+4] for i in range(0, len(fields), 4)]
@@ -121,20 +132,23 @@ def history(root, source, draft=None, parse=snapshot):
     # Each current block inherits references to earlier edits. Splits share
     # references and merges take their union, without duplicating diff text.
     previous, paths, events, proposals = [], [], [], {}
+    stopped = set()
     for sha, day, author, message in reversed(commits):
         raw = git('show', sha.strip() + ':' + filename)
         current = parse(raw, draft, secrets)
         if [b[2] for b in current] == [b[2] for b in previous]:
             continue
         ai_source = re.search(r'^\s*made_by: *["\x27]?AI\b', raw.partition('\n---\n')[0], re.M)
-        event = metadata(author, day, message, names, proposals, secrets, ai_source)
+        event = metadata(author, day, message, names, proposals, secrets, ai_source, trail)
         if not event:
             continue
         pair = [[block[2] for block in blocks] for blocks in (previous, current)]
-        rows = compare_blocks(pair + [True])
+        rows = compare_blocks(pair + ['trail' if trail else True])
         updated = [[] for _ in current]
+        cut = set()
         changes = []
-        for kind, old, new, parts in rows:
+        for kind, old, new, parts, *flags in rows:
+            ambiguous = trail and flags[0]
             lineage = set()
             if old:
                 for path in paths[old[0]:sum(old)]:
@@ -144,16 +158,36 @@ def history(root, source, draft=None, parse=snapshot):
                 changes.append([kind, parts])
             if new:
                 for i in range(new[0], sum(new)):
-                    updated[i] = sorted(lineage, reverse=True)
+                    # The boundary diff itself can quote the wrong predecessor.
+                    # Keep it in the document diff only. Later clear edits
+                    # inherit the stop notice along with their own credit.
+                    if ambiguous or (old and old[0] in stopped):
+                        cut.add(i)
+                    if not ambiguous:
+                        updated[i] = sorted(lineage, reverse=True)
         if changes:
             events.append(dict(event, edits=changes))
-        previous, paths = current, updated
+        previous, paths, stopped = current, updated, cut
     # Never attach a stale paragraph's credit to an uncommitted preview.
     rendered = parse(source.read_text(), draft, secrets)
     if not events or [b[2] for b in rendered] != [b[2] for b in previous]:
         return
-    by_line = {block[0]: path for block, path in zip(rendered, paths)}
-    return dict(events=events, paragraphs={anchor: by_line[lines] for lines, anchor, _ in rendered if anchor})
+    paragraphs = {}
+    stops = set()
+    for i, (_, anchor, _) in enumerate(rendered):
+        if not anchor:
+            continue
+        if trail and anchor in paragraphs:
+            stops.add(anchor)
+            paragraphs[anchor] = []
+            continue
+        paragraphs[anchor] = paths[i]
+        if i in stopped:
+            stops.add(anchor)
+    data = dict(events=events, paragraphs=paragraphs)
+    if trail:
+        data['stopped'] = sorted(stops)
+    return data
 
 
 STYLE = '<link rel="stylesheet" href="/en/_app/paper-history.css">'
@@ -190,6 +224,8 @@ def diff_html(edits, fa):
 
 
 def build(root, dist, source, paper, url, parse=snapshot):
+    if 'wlf-propaganda' in url.split('/') or paper.get('blind'):
+        return ''
     data = history(root, source, papers.label_for(paper, False), parse)
     if not data:
         return ''
