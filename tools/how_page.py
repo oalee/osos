@@ -5,8 +5,8 @@ Usage:
   how_page.py DIST      write DIST/<lang>/how-it-works/index.html for every language of site/how-it-works.yml whose folder exists in
                         DIST (over the MyST page of the base build) and copy shell/how.css to DIST/en/_app/
                         (build hook tools/build_hooks/how-page.sh)
-  how_page.py --text    write the text copy site/how-it-works.md (search, the MyST tree, text readers) and its Farsi PO file
-                        locales/fa/LC_MESSAGES/how-it-works.po from the same words
+  how_page.py --text    write site/how-it-works.md for search and text readers. Only regenerate a language's
+                        catalogue when it uses the same diagram as the source.
 
 The page, plain first and deeper on request: what open science means, in the author's definition; how OSOS is built to do it today, as
 one diagram with its text equivalent and an honest list of what works, what is by invitation and what is only planned; the system part
@@ -16,10 +16,10 @@ open too (where to read the design, the decisions and the code, and how to raise
 together. All words come from site/how-it-works.yml.
 
 The diagram is one ordered list shared with the landing. The connectors
-are drawn in shell/how-cycle.css. `gloss()` marks the first use of "open source" and "Git" for the
+are drawn in shell/how-system.css. `gloss()` marks the first use of "open source" and "Git" for the
 shared glossary of the shell.
 AI draft (claude-fable-5-2, diagram by GPT-6), not reviewed by a person."""
-import html, json, os, shutil, sys
+import html, json, os, re, shutil, sys
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -35,6 +35,50 @@ def config():
 
 # ---- the diagram -------------------------------------------------------------------------------------------------------------
 
+CAPTION_LINK = re.compile(r"\[([^\[\]]+)\]\((/(?!/)[\w/#-]*)\)")
+
+
+def diagram_css(design):
+    return "how-system.css" if "flow" in design else "how-cycle.css"
+
+
+def diagram(t, lang):
+    """One reading order. Only the optional layout comparison needs script."""
+    design = t["design"]
+    if "flow" not in design:
+        return cycle(design["cycle"], t["dir"] == "rtl")
+    flow = design["flow"]
+    items = []
+    for part in flow["parts"]:
+        caption = CAPTION_LINK.sub(r'<a href="\2">\1</a>', E(part["text"]))
+        items.append(
+            f'<li class="hs-{E(part["key"])}">'
+            f'<a class="hs-name" href="{E(part["href"])}">{E(part["name"])}</a>'
+            f'<span class="hs-caption">{caption}</span></li>')
+    return (
+        f'<div class="hs" lang="{E(lang)}" dir="{E(t["dir"])}">'
+        '<script>if(new URLSearchParams(location.search).get("how")==="b")'
+        'document.currentScript.parentElement.dataset.how="b"</script>'
+        f'<p class="hs-intro">{E(flow["intro"])}</p>'
+        f'<p class="hs-access">{E(flow["access"])}</p>'
+        f'<ol role="list">{"".join(items)}</ol>'
+        f'<p class="hs-feedback"><span>{E(flow["feedback"])}</span></p>'
+        '</div>')
+
+
+def diagram_words(design):
+    if "flow" not in design:
+        yield from cycle_words(design["cycle"])
+        return
+    flow = design["flow"]
+    yield flow["intro"]
+    yield flow["access"]
+    for part in flow["parts"]:
+        yield part["name"] + ". " + CAPTION_LINK.sub(r"\1", part["text"])
+    yield flow["feedback"] + "."
+
+
+# Keep the previous diagram for locales awaiting translation.
 FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 
 # The first four marks pair a person with the object of their work. Their text
@@ -110,10 +154,9 @@ GLOSS = {"en": (("open-source", r"\bopen[- ]source\b"), ("git", r"\bGit\b")), "f
 def gloss(body, lang):
     """Wrap the first use of "open source" and of "Git" in the text of `body` (html) in <span class="gl" data-term="...">, the hook of the
     shared glossary of the shell. Only running text: not inside a tag, an SVG, a link, a heading, a summary or the page's own menu."""
-    import re
     todo = dict(GLOSS.get(lang, ())); out = []; skip = 0
     for part in re.split(r"(<[^>]+>)", body):
-        m = re.match(r"<(/?)(svg|a|h1|h2|h3|h4|summary|nav)\b", part)
+        m = re.match(r"<(/?)(svg|a|h1|h2|h3|h4|summary|nav|script)\b", part)
         if m:
             skip += -1 if m.group(1) else 1
         elif todo and not skip and not part.startswith("<"):
@@ -166,7 +209,7 @@ def page(cfg, lang):
               E(o["deeper"]["summary"]), "".join("<p>%s</p>" % E(x) for x in o["deeper"]["text"]), links(o["deeper"]["links"], "hw-links"))
         + '<section class="hw-sec" id="design" aria-labelledby="h-design"><h2 id="h-design">%s</h2>%s'
           '<h3>%s</h3><div class="hw-state">%s</div></section>' % (
-              E(d["h"]), cycle(d["cycle"], rtl), E(d["state"]["h"]), state)
+              E(d["h"]), diagram(t, lang), E(d["state"]["h"]), state)
         + system(t["system"])
         + '<section class="hw-sec" id="recursive" aria-labelledby="h-rec"><h2 id="h-rec">%s</h2><p>%s</p>'
           '<h3>%s</h3><ul class="hw-cards">%s</ul><p class="hw-quiet">%s</p>'
@@ -178,6 +221,7 @@ def page(cfg, lang):
               E(g["h"]), E(g["text"]), links(g["links"], "hw-links"))
         + '<p class="ol-ai hw-ai">%s</p>' % E(t["ai"]))
     return PAGE % dict(lang=lang, dir=t["dir"], title=E(t["title"]), desc=E(t["description"]), body=gloss(body, lang),
+                       diagram_css=diagram_css(d),
                        others="".join('<link rel="alternate" hreflang="%s" href="/%s/how-it-works/">' % (l, l) for l in cfg["_langs"] if l != lang),
                        font='<link rel="stylesheet" href="/assets/vazirmatn.css">\n' if rtl else "")
 
@@ -193,7 +237,7 @@ PAGE = """<!DOCTYPE html>
 <!-- How OSOS works. GENERATED by tools/how_page.py from site/how-it-works.yml: change the words there. AI draft (claude-fable-5-2, diagram by GPT-6), not reviewed by a person. -->
 %(font)s<link rel="stylesheet" href="/en/_app/shell.css">
 <link rel="stylesheet" href="/en/_app/how.css">
-<link rel="stylesheet" href="/en/_app/how-cycle.css">
+<link rel="stylesheet" href="/en/_app/%(diagram_css)s">
 <script>(function(){try{var v=localStorage.getItem('osos.theme');if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v);}catch(e){}})();</script>
 </head>
 <body>
@@ -209,7 +253,7 @@ PAGE = """<!DOCTYPE html>
 def build(dist):
     cfg = config(); made = []
     os.makedirs(os.path.join(dist, "en", "_app"), exist_ok=True)
-    for css in ("how.css", "how-cycle.css"):
+    for css in ("how.css", "how-cycle.css", "how-system.css"):
         shutil.copy(os.path.join(ROOT, "shell", css), os.path.join(dist, "en", "_app"))
     for lang in cfg["_langs"]:
         if not os.path.isdir(os.path.join(dist, lang)):
@@ -224,12 +268,12 @@ def build(dist):
 # ---- the text copy -----------------------------------------------------------------------------------------------------------
 
 def blocks(t):
-    """the page as plain text blocks, the same number and order in every language: (kind, text); kind is '#', '##', '###' or 'p'"""
+    """Plain text blocks. Only locales using the same diagram can be paired for export."""
     o, d, r, g, y = t["open"], t["design"], t["recursive"], t["together"], t["system"]
     out = [("#", t["title"]), ("p", t["lead"]), ("##", o["h"]), ("p", o["intro"])]
     out += [("p", "%s: %s" % (p["name"], p["text"])) for p in o["points"]]
     out += [("p", o["tools"]), ("p", o["some"]), ("p", o["credit"])] + [("p", x) for x in o["deeper"]["text"]]
-    out += [("##", d["h"])] + [("p", x) for x in cycle_words(d["cycle"])] + [("###", d["state"]["h"])]
+    out += [("##", d["h"])] + [("p", x) for x in diagram_words(d)] + [("###", d["state"]["h"])]
     for s in d["state"]["groups"]:
         out += [("p", "%s: %s" % (s["h"], " ".join(s["items"])))]
     out += [("##", y["h"]), ("p", y["intro"]), ("p", y["honest"])]
@@ -248,7 +292,7 @@ def blocks(t):
 
 def text():
     cfg = config(); pv = cfg["provenance"]; en = blocks(cfg["en"])
-    diagram = set(cycle_words(cfg["en"]["design"]["cycle"]))
+    diagram = set(diagram_words(cfg["en"]["design"]))
     n = os.path.basename(pv["prompt"]).split("-")[0]
     md = ['---\ntitle: %s\noptions:\n  provenance:\n    made_by: "%s"\n    prompt: %s\n    human_reviewed: false\n---\n' % (cfg["en"]["title"], pv["made_by"], pv["prompt"]),
           "<!-- GENERATED by `python3 tools/how_page.py --text` from site/how-it-works.yml: change the words there. This is the text copy of the page;\n"
@@ -260,13 +304,13 @@ def text():
     open(os.path.join(ROOT, "site/how-it-works.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
     q = lambda s: json.dumps(s, ensure_ascii=False)
     for lang in cfg["_langs"]:
-        if lang == "en":
+        if lang == "en" or "flow" not in cfg[lang]["design"]:
             continue
         po = ['# OSOS public site: %s translation.\n# Source: the English MyST page of the same path.\n# Written from site/how-it-works.yml by tools/how_page.py --text.\nmsgid ""\nmsgstr ""\n'
               '"Project-Id-Version: osos-site\\n"\n"POT-Creation-Date: %s 00:00+0000\\n"\n"Last-Translator: see the comment on each entry\\n"\n"Language-Team: %s\\n"\n"Language: %s\\n"\n'
               '"MIME-Version: 1.0\\n"\n"Content-Type: text/plain; charset=UTF-8\\n"\n"Content-Transfer-Encoding: 8bit\\n"\n"Plural-Forms: nplurals=1; plural=0;\\n"\n' % (lang, pv["date"], lang, lang)]
         seen = set()
-        for (k, a), (_, b) in zip(en, blocks(cfg[lang])):
+        for (k, a), (_, b) in zip(en, blocks(cfg[lang]), strict=True):
             if a in seen:
                 continue
             seen.add(a)
@@ -275,7 +319,8 @@ def text():
             po.append("# AI draft: model=%s, prompt=site/how-it-works.yml (%s block),\n# date=%s\n#. type: %s\n#: how-it-works.md\n%smsgid %s\nmsgstr %s\n" % (
                 pv[prefix+"model"], lang, pv[prefix+"date"], kind, "" if k == "p" else "#, no-wrap\n", q(a), q(b)))
         open(os.path.join(ROOT, "locales", lang, "LC_MESSAGES", "how-it-works.po"), "w", encoding="utf-8").write("\n".join(po))
-    print("wrote site/how-it-works.md and the PO file of", ", ".join(l for l in cfg["_langs"] if l != "en"))
+        print("wrote the PO file of", lang)
+    print("wrote site/how-it-works.md")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,71 @@
+/* One reading order for both layouts. The rail returns results to the inputs. */
+.hs{--ink:var(--ol-accent,var(--accent));--rail:20px;--gap:22px}
+.hs .hs-intro,.hs .hs-access{max-width:none;margin:0;text-wrap:pretty}
+.hs .hs-access{font-size:15px;color:var(--muted);margin-top:4px}
+.hs ol{list-style:none;padding:0;position:relative;margin:16px 0 0;margin-inline-start:var(--rail);
+  display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap)}
+.hs li{position:relative;min-width:0;padding:0 12px 10px;background:var(--panel);
+  border:1px solid var(--line);border-radius:8px;font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+.hs .hs-projects,.hs .hs-releases{background:var(--ol-accent-bg,var(--accent-bg));border-color:var(--ink)}
+.hs-name{display:inline-flex;align-items:center;min-height:44px;font-size:18px;font-weight:700;line-height:1.3;padding:6px 0}
+.hs-caption{display:block;text-wrap:balance}
+.hs a{color:var(--ink);text-underline-offset:3px}
+.hs a:hover,.hs a:focus-visible{text-decoration-thickness:2px}
+.hs :is(a,button):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.hs :is(a,button){scroll-margin-block:90px}
+.hs[dir=rtl] li{line-height:1.8}
+.hs[data-how=b] li{border-radius:4px;border-block-start:3px solid var(--ink)}
+
+/* Down by default. Keep the end of the arrow short of the next border. */
+.hs li::before,.hs li:not(:last-child)::after,.hs ol::before,.hs ol::after,.hs-feedback::before{
+  content:"";position:absolute;box-sizing:border-box;pointer-events:none;color:var(--ink)}
+.hs li::before{inset-inline-start:calc(var(--port,50%) - 1px);top:100%;height:calc(var(--gap) - 6px);border-inline-start:2px solid}
+.hs li::after{inset-inline-start:calc(var(--port,50%) - 6px);top:calc(100% + var(--gap) - 10px);
+  border:6px solid transparent;border-top:9px solid;border-bottom:0}
+.hs li:last-child::before{height:26px}
+@media(max-width:779px){
+  .hs[data-how=b] li:not(:last-child){--port:23px}
+}
+
+/* Two strokes meet below the list. Only the short one reaches the top. */
+.hs ol::before{inset-inline-start:calc(0px - var(--rail));width:var(--rail);top:21px;bottom:-26px;
+  border:2px solid;border-inline-end:0;border-start-start-radius:10px;border-end-start-radius:10px}
+.hs ol::after{top:16px;inset-inline-start:-10px;border:6px solid transparent;border-inline-start:9px solid;border-inline-end:0}
+.hs .hs-feedback{position:relative;max-width:none;text-align:center;margin:0 0 8px;margin-inline-start:var(--rail);
+  padding-top:12px;font-size:16px;line-height:26px;font-weight:700;color:var(--ink)}
+.hs-feedback::before{inset-inline-start:0;top:24px;width:50%;border-top:2px solid}
+.hs-feedback span{position:relative;display:inline-block;background:var(--bg);padding-inline:10px}
+
+@media(min-width:780px){
+  .hs{--rail:26px;--gap:28px}
+  .hs li{padding:2px 14px 12px}
+  .hs ol{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-areas:
+    "inputs inputs inputs people people people"
+    "projects projects projects projects projects projects"
+    "proposals proposals checks checks decisions decisions"
+    "releases releases releases releases releases releases"}
+  .hs[data-how=b] ol{grid-template-areas:
+    "inputs inputs people people projects projects"
+    "decisions decisions checks checks proposals proposals"
+    "releases releases releases releases releases releases"}
+  .hs-inputs{grid-area:inputs}
+  .hs-people{grid-area:people}
+  .hs-projects{grid-area:projects}
+  .hs-proposals{grid-area:proposals}
+  .hs-checks{grid-area:checks}
+  .hs-decisions{grid-area:decisions}
+  .hs-releases{grid-area:releases}
+  /* Align the project's exit with the centre of Proposals. */
+  .hs:not([data-how=b]) .hs-projects::before{inset-inline-start:calc((100% - var(--gap) * 2) / 6 - 1px)}
+  .hs:not([data-how=b]) .hs-projects::after{inset-inline-start:calc((100% - var(--gap) * 2) / 6 - 6px)}
+
+  .hs .hs-proposals::before,.hs .hs-checks::before,.hs[data-how=b] li:nth-child(-n+2)::before{
+    inset-inline-start:100%;top:calc(50% - 1px);height:0;width:calc(var(--gap) - 6px);border:0;border-top:2px solid}
+  .hs .hs-proposals::after,.hs .hs-checks::after,.hs[data-how=b] li:nth-child(-n+2)::after{
+    inset-inline-start:calc(100% + var(--gap) - 10px);top:calc(50% - 6px);
+    border:6px solid transparent;border-inline-start:9px solid;border-inline-end:0}
+  .hs[data-how=b] .hs-proposals::before,.hs[data-how=b] .hs-checks::before{
+    inset-inline-start:auto;inset-inline-end:100%}
+  .hs[data-how=b] .hs-proposals::after,.hs[data-how=b] .hs-checks::after{
+    inset-inline-start:auto;inset-inline-end:calc(100% + var(--gap) - 10px);border-inline-start:0;border-inline-end:9px solid}
+}

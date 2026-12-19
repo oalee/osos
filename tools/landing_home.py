@@ -7,10 +7,10 @@ Usage (called by tools/landing.py, which owns the video rule):
 
 Five blocks, in `page()`: the hero (the head of the vision sentence, one sentence of what OSOS is, the video); what open science means
 (the author's four parts, each with what exists here today and one link); how an idea lives here (the four steps, once, on one real
-idea); how OSOS works (a reader follows one possible edit from a question to a published page); where this stands
+idea); how the parts of OSOS work together; where this stands
 today, with the links to the open record. The words are in site/landing.yml (`home`), except things that have their own single
 source: the vision sentence (the objective record, the goal in api/graph-views.json), the definition of open science (`open` in
-site/how-it-works.yml), and the idea steps and example edit (`design` in the same file).
+site/how-it-works.yml), and the idea steps and system diagram (`design` in the same file).
 One column, one heading style, one accent colour, one link style: shell/landing-home.css.
 AI draft, not reviewed by a person."""
 import html, os, re, shutil, sys
@@ -48,11 +48,11 @@ def vision_story(story):
         % (steps, links))
 
 
-def system(S, cycle, fa, go):
+def system(S, how, lang, go):
     return (
         '<section class="ld-sec" aria-labelledby="h-sys"><h2 id="h-sys">%s</h2>%s'
         '<div class="ld-gos">%s</div></section>' % (
-            E(S["h"]), how_page.cycle(cycle, fa), "".join(go(link) for link in S["links"])))
+            E(S["h"]), how_page.diagram(how, lang), "".join(go(link) for link in S["links"])))
 
 
 def page(cfg, lang, vid, stem, G):
@@ -79,12 +79,13 @@ def page(cfg, lang, vid, stem, G):
           '<p class="ld-meta"><a href="%s">%s</a></p></section>' % (E(o["h"]), E(o["intro"]), parts, E(o["credit_link"]["href"]), E(o["credit_link"]["text"]))
         + '<section class="ld-sec" aria-labelledby="h-idea"><h2 id="h-idea">%s</h2><p>%s</p><ol class="ld-steps">%s</ol>'
           '<p class="ld-meta"><a href="%s">%s</a></p></section>' % (E(I["h"]), E(I["text"]), steps, E(I["source"]["href"]), E(I["source"]["text"]))
-        + how_page.gloss(system(S, how["design"]["cycle"], fa, go), lang)   # first use of "Git" in this block: the hook of the shared glossary
+        + how_page.gloss(system(S, how, lang, go), lang)
         + '<section class="ld-sec ld-close" aria-labelledby="h-close"><h2 id="h-close">%s</h2><p>%s</p><p id="l-open">%s</p>'
           '<ul aria-labelledby="l-open">%s</ul></section>' % (E(C["h"]), E(C["text"]), E(C["open_label"]), links))
     pv = cfg["provenance"]
     return PAGE % dict(
         lang=lang, dir=t["dir"], title=E(t["title"]), desc=E(t["description"]), body=body, foot=E(t["foot_note"]),
+        diagram_css=how_page.diagram_css(how["design"]),
         others="".join('<link rel="alternate" hreflang="%s" href="/%s/">' % (l, l) for l in cfg["_langs"]),   # the language switch of the top bar
         prov=E("AI draft (%s, %s), not reviewed by a person.%s" % (pv["model"], pv["date"], " " + pv[lang] + "." if pv.get(lang) else "")),
         font='<link rel="stylesheet" href="/assets/vazirmatn.css">\n' if fa else "")
@@ -102,7 +103,7 @@ PAGE = """<!DOCTYPE html>
 %(font)s<link rel="stylesheet" href="/en/_app/shell.css">
 <link rel="stylesheet" href="/en/_app/ladder.css">
 <link rel="stylesheet" href="/en/_app/landing-home.css">
-<link rel="stylesheet" href="/en/_app/how-cycle.css">
+<link rel="stylesheet" href="/en/_app/%(diagram_css)s">
 %(others)s
 <script>(function(){try{var v=localStorage.getItem('osos.theme');if(v==='light'||v==='dark')document.documentElement.setAttribute('data-theme',v);}catch(e){}})();</script>
 </head>
@@ -135,7 +136,7 @@ def build(root, dist, cfg, block, G):
     app = os.path.join(dist, "en/_app")
     images = os.path.join(app, "img", "landing-vision")
     os.makedirs(images, exist_ok=True)
-    for css in ("landing-home.css", "how-cycle.css", "landing-vision.css", "how.css"):
+    for css in ("landing-home.css", "how-cycle.css", "how-system.css", "landing-vision.css", "how.css"):
         shutil.copy(os.path.join(root, "shell", css), app)
     shutil.copy(os.path.join(root, "shell", "img", "landing-vision", "notebook.webp"), images)
     return made

@@ -1,4 +1,4 @@
-/* How OSOS works. The shared example edit uses how-cycle.css. */
+/* How OSOS works. The diagram shares its stylesheet with the landing. */
 .hw{--hw-learn:#2c5aa0;--hw-research:#1f7551;--hw-papers:#a03a5e;--hw-ideas:#8a5d00;--hw-problems:#6f48a8;--hw-about:#585d65;--hw-soft:#f1efe8}
 [data-theme=dark] .hw{--hw-learn:#7fb0ea;--hw-research:#5fc79a;--hw-papers:#ee8fb0;--hw-ideas:#e0b04a;--hw-problems:#b99cf0;--hw-about:#a5aab1;--hw-soft:#1f2429}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hw{--hw-learn:#7fb0ea;--hw-research:#5fc79a;--hw-papers:#ee8fb0;--hw-ideas:#e0b04a;--hw-problems:#b99cf0;--hw-about:#a5aab1;--hw-soft:#1f2429}}
