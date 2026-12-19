@@ -556,3 +556,8 @@ dialog.copy-update { color: var(--ink); width: min(760px, 94vw); overflow-wrap: 
 .copy-update .btn { white-space: normal; }
 
 .mention-picker { max-width: 100%; min-height: 2.75rem; font: inherit; margin-block: .35rem; }
+
+.rich-caret { position: absolute; width: 2px; pointer-events: none; }
+.rich-caret .flag { position: absolute; inset-block-end: 100%; inset-inline-start: 0;
+  max-inline-size: 10em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font: 600 11px/1.35 system-ui, sans-serif; color: white; padding-inline: .4em; border-radius: 3px; }

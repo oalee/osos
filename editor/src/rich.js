@@ -1,3 +1,4 @@
+import { carets, positions } from './rich-carets.js';
 import { ui } from './i18n.js';
 // Rich text view: Tiptap (ProseMirror) with Markdown parse/serialise, CriticMarkup as marks, MyST blocks as atoms.
 import { Editor, Mark, Node, Extension, mergeAttributes } from '@tiptap/core';
@@ -193,9 +194,16 @@ export function createRich(el, { onChange, onSelect, mine = () => false, warn = 
     model.original = out;
     return out;
   }
-  const bind = liveMarkdown(editor, load, commit, () => onSelect?.());
+  const sync = liveMarkdown(editor, load, commit, () => onSelect?.());
+  let cursors;
+  function bind(ytext, awareness, redraw) {
+    cursors?.destroy();
+    cursors = null;
+    sync(ytext, awareness ? () => positions(editor.state.doc, model) : null);
+    if (awareness) cursors = carets(editor, () => model, ytext, awareness, redraw);
+  }
   return {
-    editor, load, commit, bind, get model() { return model; },
+    editor, load, commit, bind, peers: () => cursors?.peers(), get model() { return model; },
     get ok() { return model && model.ok; },
     setSuggesting(v) { suggesting = v; },
     isSuggesting: () => suggesting,
