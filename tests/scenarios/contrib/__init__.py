@@ -7,3 +7,9 @@ CASES = (
     "reproduce", "organize", "moderate", "money", "resources", "ai-draft", "owner",
     "withdraw", "unclear", "me-too", "verified", "assisted-access", "mediated",
 )
+
+GAPS = {
+    'answer-fa': 'ANSWER', 'translate-ui': 'LANG', 'translate-qa': 'ANSWER',
+    'translate-summary': 'SUMMARY', 'data': 'DATA', 'organize': 'ROLE',
+    'money': 'MONEY', 'resources': 'RESOURCE', 'mediated': 'PROXY',
+}

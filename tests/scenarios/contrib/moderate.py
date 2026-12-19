@@ -7,4 +7,4 @@ def run(ctx):
     w = Walk(ctx)
     w.follow('#ask')
     w.require('a[href="/en/code-of-conduct/"]')
-    w.missing('#ask form, main a[href*="safety"]', 'SAFETY · report off and independent review unavailable')
+    w.gated('#ask form, main a[href*="safety"]', 'moderate')

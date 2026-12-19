@@ -60,6 +60,11 @@ def scratch(name, shots):
                 case.run(ctx)
             finally:
                 ctx.capture()
+            from contrib import GAPS
+            expected = GAPS.get(name.removeprefix('contrib.'))
+            actual = [gap.split(' · ')[0] for gap in ctx.gaps]
+            if actual != ([expected] if expected else []):
+                raise AssertionError('Unexpected scenario gap or unreviewed pass')
             if ctx.gaps:
                 print(", ".join(ctx.gaps))
                 raise SystemExit(42)

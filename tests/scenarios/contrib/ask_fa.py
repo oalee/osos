@@ -9,4 +9,4 @@ def run(ctx):
     w.require('article.faqitem small')
     w.require('section a[href="/fa/questions/"]')
     assert QA['ask_enabled'] is False
-    w.missing('form[data-question]', 'QA · question intake is off')
+    w.gated('form[data-question]', 'ask-fa')

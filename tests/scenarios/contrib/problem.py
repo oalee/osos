@@ -7,4 +7,4 @@ def run(ctx):
     w = Walk(ctx, 'fa', 'problems')
     w.require('.pl-card a[href^="/fa/problems/"]')
     w.require('.pl-closed a[href="/fa/decisions/#opening-writing"]')
-    w.missing('main form, [href*="newproblem"]', 'PROBLEM · public intake off and approval missing')
+    w.gated('main form, [href*="newproblem"]', 'problem')

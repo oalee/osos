@@ -6,4 +6,4 @@ def run(ctx):
     w = Walk(ctx, 'fa')
     w.follow('/fa/faq/')
     w.require('article.faqitem p')
-    w.missing('article button, article a[href*="unclear"]', 'QA · no one-tap unclear mark')
+    w.gated('article button, article a[href*="unclear"]', 'unclear')

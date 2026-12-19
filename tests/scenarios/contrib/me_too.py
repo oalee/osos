@@ -7,4 +7,4 @@ def run(ctx):
     w = Walk(ctx, route='problems')
     w.follow('/en/problems/results-that-do-not-replicate/')
     w.require('[data-slot=metoo]')
-    w.missing('main [data-kind=metoo], main a[href*="metoo"]', 'PROBLEM · me too is off')
+    w.gated('main [data-kind=metoo], main a[href*="metoo"]', 'me-too')

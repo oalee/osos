@@ -8,4 +8,4 @@ def run(ctx):
     w.require('[data-tab=errors][href*="do=error"]')
     w.follow('/en/contribute/?do=error&on=%2Fen%2Fpapers%2F' + CIVIC + '%2F')
     w.require('#sheet-fix [data-action=source][data-state=off] a')
-    w.missing('#sheet-fix form, #sheet-fix [href^="/say"]', 'REPORT · signed-out reports are off')
+    w.gated('#sheet-fix form, #sheet-fix [href^="/say"]', 'report')

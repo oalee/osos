@@ -6,4 +6,4 @@ def run(ctx):
     w = Walk(ctx, route='papers/' + CIVIC)
     w.follow('/en/papers/' + CIVIC + '/results/')
     w.require('ol li bdi')
-    w.missing('form, main a[href*="reproduce"]', 'REPRO · no rerun instructions and outcome form')
+    w.gated('form, main a[href*="reproduce"]', 'reproduce')

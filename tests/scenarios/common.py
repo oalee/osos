@@ -242,8 +242,6 @@ def thread(ctx, phone=False):
     expect(card).to_contain_text("From the spring.")
     expect(card.locator("blockquote")).to_have_text(selection)
     resolve = card.get_by_text("Resolve", exact=True)
-    if not resolve.count():
-        ctx.gaps.append("Only authors can resolve paragraph comments")
-        return
-    resolve.click()
+    expect(resolve).to_be_visible()
+    journey.discussion_action(b, panel, "Resolve")
     expect(card).to_contain_text("Resolved")

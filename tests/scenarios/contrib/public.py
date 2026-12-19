@@ -130,6 +130,11 @@ class Walk:
         if parts.fragment:
             self.require('#' + parts.fragment)
 
+    def gated(self, selector, name):
+        from .delivery import verify
+        assert not self.has(selector), f'Review public availability of {name}'
+        verify(name)
+
     def missing(self, selector, gap):
         # Unexpected availability must trigger review of the test and the public switch.
         assert not self.has(selector), f'Recheck {gap} and exercise delivery before removing xfail'

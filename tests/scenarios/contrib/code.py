@@ -10,4 +10,4 @@ def run(ctx):
     w.follow('/en/contribute/tasks/')
     w.require('.hw-cards li a strong bdi')
     w.require('.hw-cards li a span bdi')
-    w.missing('main form, main a[href*="pulls"]', 'PATCH · no outside submission channel')
+    w.gated('main form, main a[href*="pulls"]', 'code')

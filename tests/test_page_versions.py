@@ -1,5 +1,6 @@
 """Page versions and the public dashboard view (docs/DESIGN-2026-12-12-VERSIONS.md V1 to V5). Run: python3 -m unittest tests.test_page_versions"""
 import os, re, sys, tempfile, unittest
+from unittest.mock import patch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -149,13 +150,25 @@ class Compare(unittest.TestCase):
         self.assertIn("'+'", C.JS); self.assertTrue("\u2212" in C.JS or "\\u2212" in C.JS); self.assertIn("aria-hidden", C.JS)
 
     def test_any_stored_version_or_experiment_has_a_compare_link_on_the_versions_page(self):
-        pgs = VP.model(self.W)
-        landing = next(p for p in pgs if p["key"] == "landing")
-        rows = [VP.item_html(i, self.W, "en") for i in landing["items"] if i["urls"]]
-        exp = next(r for r in rows if "five-blocks" in r)
-        self.assertIn("/versions/compare/?page=landing&amp;a=live&amp;b=five-blocks", exp)
-        self.assertNotIn("compare/?page=landing&amp;a=live&amp;b=live", "".join(rows))
-        self.assertIn("/fa/versions/compare/", VP.item_html(landing["items"][2], self.W, "fa") if landing["items"][2]["urls"] else "/fa/versions/compare/")
+        # The registry is tracked, the archive is local to each build.
+        archive = set()
+        with patch.object(L, "STORE", "/fixture/pages"), patch.object(os.path, "isdir", archive.__contains__):
+            def landing():
+                page = next(p for p in VP.model(self.W) if p["key"] == "landing")
+                return {i["id"]: i for i in page["items"]}
+
+            missing = landing()["five-blocks"]
+            self.assertIsNone(missing["urls"])
+            self.assertNotIn("/versions/compare/", VP.item_html(missing, self.W, "en"))
+            archive.add(os.path.join(L.STORE, "landing", "five-blocks"))
+            items = landing()
+            for lang in L.LANGS:
+                with self.subTest(lang=lang):
+                    exp = VP.item_html(items["five-blocks"], self.W, lang)
+                    prefix = "/fa" if lang == "fa" else ""
+                    self.assertIn(f'href="{prefix}/versions/compare/?page=landing&amp;a=live&amp;b=five-blocks"', exp)
+                    live = next(i for i in items.values() if i["state"] == "live")
+                    self.assertNotIn("/versions/compare/", VP.item_html(live, self.W, lang))
 
     def test_dashboard_waiting_item_with_a_page_version_links_to_compare(self):
         it = {"id": "O-950", "title": "T", "goal": "G", "status": "exploring", "version": "landing/five-blocks", "options": []}

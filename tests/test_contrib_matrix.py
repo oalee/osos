@@ -14,17 +14,10 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'tests/scenarios'), str(ROOT / 'tools'), str(ROOT)]
-from contrib import CASES
+from contrib import CASES, GAPS, delivery
 from say import join_requests, reader_reports, server as say
 import open_queue
 
-PUBLIC = dict(zip(
-    'join report claim-check ask-fa answer-fa problem idea decision peer-review project '
-    'translate-ui translate-qa translate-summary code design data reproduce organize moderate '
-    'money resources withdraw unclear me-too verified mediated'.split(),
-    'JOIN REPORT CHECK QA ANSWER PROBLEM IDEA REASON PEER PROJECT '
-    'LANG ANSWER SUMMARY PATCH UX DATA REPRO ROLE SAFETY '
-    'MONEY RESOURCE RETURN QA PROBLEM CHECK PROXY'.split(), strict=True))
 PRIVATE = {'wording', 'citation', 'passage', 'co-write', 'ai-draft', 'owner', 'assisted-access'}
 
 
@@ -41,15 +34,27 @@ class Matrix(unittest.TestCase):
 
     def test_scenarios(self):
         self.assertEqual(len(CASES), 33)
-        self.assertEqual(set(CASES), set(PUBLIC) | PRIVATE)
+        self.assertEqual(len(delivery.CHECKS), 19)
+        self.assertTrue(set(GAPS).isdisjoint(delivery.CHECKS))
+        features = json.loads((ROOT / 'editor/config.json').read_text())['features']
+        for key in ('inbox', 'inbox_decisions', 'journeys', 'assistant_drafts', 'paper_reports', 'reader_reports'):
+            self.assertIs(features[key], False, key)
+        self.assertEqual(set(CASES), set(GAPS) | set(delivery.CHECKS) | PRIVATE)
         for name in CASES:
             with self.subTest(case=name):
                 case = import_module('contrib.' + name.replace('-', '_'))
                 self.assertTrue(callable(case.run))
-                if name in PUBLIC:
+                if name in PRIVATE:
+                    if name in delivery.CHECKS:
+                        delivery.verify(name)
+                else:
                     ctx = SimpleNamespace(gaps=[])
-                    case.run(ctx)
-                    self.assertEqual([gap.split(' · ')[0] for gap in ctx.gaps], [PUBLIC[name]])
+                    with patch.object(delivery, 'verify', wraps=delivery.verify) as check:
+                        case.run(ctx)
+                        if name in delivery.CHECKS:
+                            check.assert_called_once_with(name)
+                    expected = [GAPS[name]] if name in GAPS else []
+                    self.assertEqual([gap.split(' · ')[0] for gap in ctx.gaps], expected)
 
     def test_closed_open_writing_does_not_queue(self):
         with tempfile.TemporaryDirectory() as work:
@@ -146,7 +151,7 @@ class Matrix(unittest.TestCase):
             for expected in ('AI-help: yes (Example Model)', 'Suggested-by: Dana Reviewer', 'Made-by: person'):
                 self.assertIn(expected, message)
             optional = proposals.check_form(dict(summary='Draft', wording_only=True, ai=True), [], lambda _: False)
-            self.assertEqual(optional['ai_model'], '', 'Reassess AGENT when the model becomes mandatory')
+            self.assertEqual(optional['ai_model'], '', 'Human disclosure allows an unspecified model')
 
 
 if __name__ == '__main__':

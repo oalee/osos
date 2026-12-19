@@ -9,4 +9,4 @@ def run(ctx):
     w.require('#ask [data-join] li')
     assert config('say/join.json')['enabled'] is False
     assert not any(FLAGS['ask_to_join'].values())
-    w.missing('#ask form', 'JOIN · request and private reply are off')
+    w.gated('#ask form', 'join')

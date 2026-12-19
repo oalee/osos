@@ -7,4 +7,4 @@ def run(ctx):
     assert FLAGS['ideas_live'] and not FLAGS['live']
     w = Walk(ctx, route='problems')
     w.require('.pl-card a[href^="/en/problems/"]')
-    w.missing('main form, main a[href*="do=idea"]', 'IDEA · browsing is open but idea submission is off')
+    w.gated('main form, main a[href*="do=idea"]', 'idea')

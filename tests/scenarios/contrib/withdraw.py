@@ -6,4 +6,4 @@ def run(ctx):
     w = Walk(ctx, 'fa')
     w.follow('#leave')
     w.require('a[href="/fa/contribute/rules/"]')
-    w.missing('#leave form, main a[href*="withdraw"], main a[href*="appeal"]', 'RETURN · no lookup, withdrawal or appeal control')
+    w.gated('#leave form, main a[href*="withdraw"], main a[href*="appeal"]', 'withdraw')

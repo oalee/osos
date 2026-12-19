@@ -8,4 +8,4 @@ def run(ctx):
     w.follow('#platform')
     w.require('#platform aside ol li')
     w.require('#platform aside a[href$="CONTRIBUTING.md"]')
-    w.missing('aside form, aside a[href*="discuss"]', 'REASON · public objection and reply loop is off')
+    w.gated('aside form, aside a[href*="discuss"]', 'decision')
