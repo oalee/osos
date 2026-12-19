@@ -1,0 +1,455 @@
+<!doctype html>
+<!-- Mock for docs/design/fork-and-pr.md. AI draft (claude-fable-5-2), not reviewed by a person. Not a page of the site.
+     Every person, number, proposal and date here is invented. Nothing is sent anywhere; the forms do nothing.
+     Parameters: ?s=<screen>&lang=en|fa
+     screens: paper, join, make, copy, propose, proposal, review, update, copies, compare, own, code, code-proposal, foryou
+     In Farsi the object is the paper's plain summary: papers themselves are written in English only. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock: your copy and proposals</title>
+<style>
+:root{--bg:#fbfaf7;--panel:#fff;--text:#1d1f23;--muted:#585d65;--line:#d9d5cb;--accent:#1f5f8b;--accent-bg:#e6f0f7;--warn:#7a4b00;--warn-bg:#fbf1dc;--bad:#8c1d18;--bad-bg:#fbe9e7;--ok:#1d5e3a;--ok-bg:#e4f3ea;--grey-bg:#eeece6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Vazirmatn","Noto Sans Arabic",sans-serif;overflow-x:hidden}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+h1{font-size:clamp(24px,4.2vw,31px);line-height:1.22;margin:10px 0 6px}
+h2{font-size:20px;margin:26px 0 8px}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 10px}
+.muted{color:var(--muted)} .small{font-size:14.5px}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;direction:ltr;unicode-bidi:isolate}
+/* top bar */
+.top{display:flex;gap:6px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--line);font-size:16px;background:var(--bg)}
+.top b.logo{font-size:20px;margin-inline-end:14px;letter-spacing:.02em}
+.top a.d{color:var(--text);text-decoration:none;padding:9px 12px;border-radius:8px}
+.top a.d.on{background:var(--accent-bg);color:var(--accent)}
+.top .sp{flex:1}
+.top .lang{color:var(--muted);text-decoration:none;padding:9px 8px;font-size:15px}
+.top .wt{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.signin{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);text-decoration:none;white-space:nowrap}
+.me{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 10px 0 6px;border:1px solid var(--line);border-radius:999px;background:var(--panel);max-width:230px;flex:none}
+[dir=rtl] .me{padding:0 6px 0 10px}
+.me .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{background:var(--accent);color:#fff;border-radius:999px;font-size:12.5px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.av{width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:15px;flex:none}
+.av.sm{width:26px;height:26px;font-size:13px}
+main{max-width:1060px;margin:0 auto;padding:0 16px 40px}
+main.narrow{max-width:560px}
+main.mid{max-width:760px}
+.crumb{font-size:14.5px;color:var(--muted);margin:14px 0 0}
+.crumb a{color:var(--muted)}
+/* generic */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card+.card{margin-top:12px}
+label.f{display:block;font-weight:600;margin:14px 0 4px}
+.hint{color:var(--muted);font-size:14.5px;margin:2px 0 6px}
+input[type=text],input[type=password],textarea,select{width:100%;min-height:46px;padding:9px 12px;border:1px solid #8b8f96;border-radius:8px;background:var(--panel)}
+textarea{min-height:76px;display:block}
+.btn{min-height:46px;padding:0 18px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;line-height:1.2}
+.btn.sec{background:var(--panel);color:var(--accent)}
+.btn.q{background:var(--panel);color:var(--text);border-color:var(--line);font-weight:400}
+.btn.bad{background:var(--panel);color:var(--bad);border-color:var(--bad)}
+.btn.sm{min-height:40px;padding:0 13px;font-size:15.5px}
+.btn.wide{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:14.5px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+.pill.wait{background:var(--accent-bg);color:var(--accent)}
+.pill.ret{background:var(--warn-bg);color:var(--warn)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.no{background:var(--bad-bg);color:var(--bad)}
+.pill.grey{background:var(--grey-bg);color:var(--muted)}
+.pill.line{background:var(--panel);border-color:var(--line);color:var(--muted);font-weight:400}
+.sw{font-size:13.5px;color:var(--muted);margin:4px 0 0}
+.sw .k{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:var(--grey-bg);border-radius:5px;padding:1px 6px;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.note{border:1px solid var(--line);border-inline-start:4px solid var(--accent);background:var(--panel);border-radius:8px;padding:10px 14px;margin:12px 0}
+.note.warn{border-inline-start-color:#b97a00;background:var(--warn-bg)}
+.note.ok{border-inline-start-color:var(--ok);background:var(--ok-bg)}
+.note.grey{border-inline-start-color:#8b8f96;background:var(--grey-bg)}
+.note p:last-child{margin:0}
+/* paper page */
+.kicker{font-size:14.5px;color:var(--muted);margin-top:16px}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:14px 0 0;overflow-x:auto;scrollbar-width:none}
+.tabs a{padding:10px 12px;text-decoration:none;color:var(--text);white-space:nowrap;border-bottom:3px solid transparent;font-size:16px}
+.tabs a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:600}
+.tabs a .c{color:var(--muted);font-weight:400;font-size:14px}
+.tabs a.new{background:var(--accent-bg);border-radius:8px 8px 0 0}
+.prose{max-width:690px}
+.prose p{font-size:18px;line-height:1.62;margin:0 0 16px}
+.prose.en{direction:ltr;text-align:left}
+.para{position:relative;padding:8px 12px;border-radius:8px;margin:0 -12px 6px}
+.para.hl{background:var(--accent-bg)}
+.para.chg{box-shadow:inset 4px 0 0 #b97a00;background:#fffaf0}
+[dir=rtl] .para.chg{box-shadow:inset -4px 0 0 #b97a00}
+.para p{margin:0}
+.para .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:13px;border-radius:6px;padding:2px 8px;background:var(--warn-bg);color:var(--warn);white-space:nowrap}
+/* diff */
+del{background:#fbdcd8;color:#7a1712;text-decoration:line-through;text-decoration-thickness:1.5px;border-radius:3px;padding:0 2px}
+ins{background:#d3efdc;color:#124a2b;text-decoration:none;border-radius:3px;padding:0 2px;font-weight:600}
+.dp{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:12px 0;overflow:hidden}
+.dp>header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:9px 14px;background:var(--grey-bg);font-size:14.5px;border-bottom:1px solid var(--line)}
+.dp>header b{font-size:15.5px}
+.dp .body{padding:12px 14px;font-size:17px;line-height:1.6}
+.dp .why{padding:9px 14px;border-top:1px dashed var(--line);font-size:15px;color:var(--muted)}
+.dp .dec{padding:10px 14px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dp .res{padding:9px 14px;border-top:1px solid var(--line);font-size:15px}
+.dp .res.ok{background:var(--ok-bg);color:var(--ok)} .dp .res.no{background:var(--bad-bg);color:var(--bad)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.two>div{padding:12px 14px;font-size:16.5px;line-height:1.58}
+.two>div+div{border-inline-start:1px solid var(--line)}
+.two h4{margin:0 0 6px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+[dir=rtl] .two h4{letter-spacing:0;font-size:14px}
+pre.code{margin:0;padding:10px 14px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;overflow-x:auto;white-space:pre}
+pre.code .a{background:#d3efdc;display:block} pre.code .r{background:#fbdcd8;display:block} pre.code .h{color:var(--muted);display:block}
+pre.cmd{margin:6px 0;padding:10px 12px;background:#23262b;color:#eef0f2;border-radius:8px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;overflow-x:auto;white-space:pre}
+/* proposal layout */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.cols>*{min-width:0}
+.side .card{padding:14px;font-size:15.5px}
+.side h3{font-size:13.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 6px}
+[dir=rtl] .side h3{letter-spacing:0;font-size:14px}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{position:relative;padding:0 0 10px;padding-inline-start:24px;font-size:15px}
+.steps li::before{content:"";position:absolute;inset-inline-start:4px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--ok)}
+.steps li.now::before{background:var(--accent);box-shadow:0 0 0 4px var(--accent-bg)}
+.steps li.todo::before{background:var(--panel);border:2px solid #a9adb3}
+.steps li.todo{color:var(--muted)}
+.steps li::after{content:"";position:absolute;inset-inline-start:8.5px;top:19px;bottom:-5px;width:1px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{padding:3px 0;padding-inline-start:26px;position:relative;font-size:15px}
+.checks li::before{content:"✓";position:absolute;inset-inline-start:0;top:3px;width:19px;height:19px;border-radius:50%;background:var(--ok-bg);color:var(--ok);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.checks li.f::before{content:"!";background:var(--bad-bg);color:var(--bad)}
+.msg{display:flex;gap:10px;margin:12px 0}
+.msg .b{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:9px 13px}
+.msg .b .h{font-size:14.5px;color:var(--muted);margin-bottom:2px}
+.msg.ev{color:var(--muted);font-size:14.5px;padding-inline-start:36px;margin:8px 0}
+.bar{position:sticky;bottom:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:16px;box-shadow:0 -4px 18px rgba(0,0,0,.06)}
+/* lists */
+.li{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
+.li .m{flex:1;min-width:0}
+.li .t{font-weight:600}
+.li .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sub{display:flex;gap:2px;margin:12px 0 0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.sub a{padding:9px 12px;text-decoration:none;color:var(--text);white-space:nowrap;border-bottom:3px solid transparent}
+.sub a.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:600}
+/* choice */
+.opt{display:flex;gap:12px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--panel);margin:8px 0;align-items:flex-start}
+.opt.on{border:2px solid var(--accent);padding:11px 13px;background:var(--accent-bg)}
+.opt .rd{width:20px;height:20px;border-radius:50%;border:2px solid #7d8188;flex:none;margin-top:3px;background:var(--panel)}
+.opt.on .rd{border-color:var(--accent);box-shadow:inset 0 0 0 4px var(--panel);background:var(--accent)}
+.opt b{display:block}
+.way{display:flex;gap:10px;align-items:center;font-size:14.5px;color:var(--muted);margin:14px 0 4px;flex-wrap:wrap}
+.way span{display:inline-flex;align-items:center;gap:6px}
+.way i{font-style:normal;width:22px;height:22px;border-radius:50%;border:1.5px solid #a9adb3;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px}
+.way .on{color:var(--text);font-weight:600}.way .on i{background:var(--accent);border-color:var(--accent);color:#fff}
+.strip{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.rail .card{font-size:15.5px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px;margin:0}
+.kv dt{color:var(--muted)} .kv dd{margin:0}
+ul.plain{margin:6px 0 0;padding-inline-start:20px} ul.plain li{margin:3px 0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){
+  body{font-size:16.5px}
+  .top{padding:6px 10px}.top a.d{display:none}.top b.logo{margin-inline-end:4px}
+  .me .nm{display:none}.me{padding:0 6px!important}
+  main{padding:0 14px 30px}
+  .cols{grid-template-columns:1fr;gap:6px}
+  .two{grid-template-columns:1fr}.two>div+div{border-inline-start:0;border-top:1px solid var(--line)}
+  .g2{grid-template-columns:1fr}
+  .prose p{font-size:17px}
+  .bar .btn{flex:1 1 100%}
+  .li{flex-wrap:wrap}.li .r{width:100%;padding-inline-start:44px}
+  .strip{padding:10px}
+  .pill{white-space:normal;border-radius:14px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const P=new URLSearchParams(location.search), L=P.get('lang')==='fa'?'fa':'en', S=P.get('s')||'paper';
+document.documentElement.lang=L; document.documentElement.dir=L==='fa'?'rtl':'ltr';
+const t=(en,fa)=>L==='fa'?fa:en;
+const d=s=>L==='fa'?String(s).replace(/\d/g,c=>'۰۱۲۳۴۵۶۷۸۹'[c]):String(s);
+const me={name:t('Saba Rood','سرو آزاد'),ini:t('S','س'),col:'#7a4b8b',addr:t('saba-rood','sarv-azad')};
+const own={name:t('OSOS maintainer','نگه‌دار OSOS'),ini:t('O','ن'),col:'#1f5f8b'};
+const mira={name:t('Mira Kestrel','مینا کوهسار'),ini:t('M','م'),col:'#2f7d5b'};
+const tavi={name:t('Tavi Brook','تارا رود'),ini:t('T','ت'),col:'#a3562b'};
+const av=(p,cls='')=>`<span class="av ${cls}" style="background:${p.col}" aria-hidden="true">${p.ini}</span>`;
+const doors=()=>[['Learn','یادگیری'],['Research','پژوهش'],['Papers','مقاله‌ها'],['Ideas','ایده‌ها'],['Problems','مسئله‌ها'],['About','درباره']];
+const PT=t('Carrying ideas further','پیش‌بردن ایده‌ها');
+const OBJ=t('paper','خلاصهٔ ساده');           // the thing being copied
+const OBJF=t('Carrying ideas further: open science as civic technology','پیش‌بردن ایده‌ها: علم باز به‌مثابه فناوری مدنی (خلاصهٔ ساده)');
+const sw=(...k)=>`<p class="sw">${t('In software terms:','به زبان نرم‌افزار:')} ${k.map(x=>`<span class="k">${x}</span>`).join(' ')}</p>`;
+function bar(state,o={}){
+  const p=o.who||me;
+  const ds=doors().map((x,i)=>`<a class="d${i===(o.on??2)?' on':''}" href="#">${t(...x)}</a>`).join('');
+  const acct=state==='out'?`<a class="signin" href="#">${t('Sign in','ورود')}</a>`:`<span class="me">${av(p)}<span class="nm">${p.name}</span>${o.wait===0?'':`<span class="dot">${d(o.wait??2)}</span>`}</span>`;
+  return `<div class="top"><b class="logo">OSOS</b>${ds}<span class="sp"></span><a class="lang" href="#">${t('فارسی','English')}</a>${acct}</div>`;
+}
+const wbar=(saved)=>`<div class="top"><b class="logo">OSOS</b><span class="muted">· ${t('Writer','نویسنده')}</span><span class="wt">&nbsp; ${PT}</span><span class="sp"></span><span class="muted small" style="white-space:nowrap">${saved}</span>&nbsp;<span class="me">${av(me)}<span class="nm">${me.name}</span><span class="dot">${d(2)}</span></span></div>`;
+const tabs=(on)=>{const T=[['Read','خواندن'],['Errors','خطاها',1],['Questions','پرسش‌ها',4],['Changes','تغییرها',14],['Copies','نسخه‌ها',4],['Results','نتیجه‌ها'],['Discussion','گفت‌وگو'],['Versions','نگارش‌ها']];
+  return `<nav class="tabs">${T.map((x,i)=>`<a href="#" class="${i===on?'on':''}">${t(x[0],x[1])}${x[2]?` <span class="c">${d(x[2])}</span>`:''}</a>`).join('')}</nav>`;};
+const head=(on)=>`<p class="kicker">${t('Conceptual paper with a design case · version 3 · CC BY 4.0','مقالهٔ مفهومی با یک نمونهٔ طراحی · نگارش ۳ · CC BY 4.0')}</p><h1>${OBJF}</h1>${tabs(on)}`;
+// text of the object: English paper, or the Farsi plain summary
+const TX={
+ a:t('Open science is usually described as a set of practices: open data, open methods, open access. This paper treats it as a civic process, in which people bring claims, raise doubts and receive reasoned answers.',
+     'علم باز را معمولاً مجموعه‌ای از روش‌ها می‌دانند: دادهٔ باز، روش باز، دسترسی باز. این متن آن را فرایندی مدنی می‌بیند که در آن مردم ادعا می‌آورند، تردید می‌کنند و پاسخ مستدل می‌گیرند.'),
+ b0:t('Large replication projects found that only 36% of published results could be repeated.',
+      'طرح‌های بزرگ تکرارپذیری نشان دادند که تنها ۳۶٪ از نتیجه‌های منتشرشده تکرار شدند.'),
+ bd:t('<del>Large replication projects found that only 36% of published results could be repeated.</del> <ins>One large replication project in psychology found that 36% of 100 published results could be repeated (Open Science Collaboration, 2015). The figure is for psychology only.</ins>',
+      '<del>طرح‌های بزرگ تکرارپذیری نشان دادند که تنها ۳۶٪ از نتیجه‌های منتشرشده تکرار شدند.</del> <ins>یک طرح بزرگ تکرارپذیری در روان‌شناسی نشان داد که ۳۶٪ از ۱۰۰ نتیجهٔ منتشرشده تکرار شدند (همکاری علم باز، ۲۰۱۵). این عدد فقط دربارهٔ روان‌شناسی است.</ins>'),
+ b1:t('One large replication project in psychology found that 36% of 100 published results could be repeated (Open Science Collaboration, 2015). The figure is for psychology only.',
+      'یک طرح بزرگ تکرارپذیری در روان‌شناسی نشان داد که ۳۶٪ از ۱۰۰ نتیجهٔ منتشرشده تکرار شدند (همکاری علم باز، ۲۰۱۵). این عدد فقط دربارهٔ روان‌شناسی است.'),
+ cd:t('A reader who finds a mistake has <del>no way</del> <ins>no public way</ins> to say so where other readers will see it.',
+      'خواننده‌ای که خطایی پیدا می‌کند <del>هیچ راهی</del> <ins>هیچ راه عمومی‌ای</ins> ندارد که آن را جایی بگوید که خوانندگان دیگر ببینند.'),
+ c1:t('A reader who finds a mistake has no public way to say so where other readers will see it.','خواننده‌ای که خطایی پیدا می‌کند هیچ راه عمومی‌ای ندارد که آن را جایی بگوید که خوانندگان دیگر ببینند.'),
+ dd:t('<ins>This is why every paragraph here can be copied, changed and proposed back by anyone.</ins>','<ins>برای همین است که هر بندِ اینجا را هر کسی می‌تواند کپی کند، تغییر دهد و پیشنهاد بدهد.</ins>'),
+ e_paper:t('Peer review happens once, before publication, and its record is usually closed. After publication a claim can stay unchallenged for years.','داوری یک بار و پیش از انتشار انجام می‌شود و پروندهٔ آن معمولاً بسته است. پس از انتشار، یک ادعا می‌تواند سال‌ها بی‌چالش بماند.'),
+ e_mine:t('Peer review happens once, before publication, and its record is closed. After publication nobody checks a claim again.','داوری یک بار و پیش از انتشار انجام می‌شود و پروندهٔ آن بسته است. پس از انتشار دیگر کسی ادعا را بررسی نمی‌کند.'),
+};
+const title12=t('Say where the 36% figure comes from','بگوییم عدد ۳۶٪ از کجا آمده است');
+const sec=(a,b)=>t(`Section ${a}, paragraph ${b}`,`بخش ${d(a)}، بند ${d(b)}`);
+const pe=L==='fa'?'':' en';   // direction of the object text
+
+const SC={};
+// 1 ─ the paper, signed out
+SC.paper=()=>`${bar('out')}<main>${head(0)}
+<div class="row" style="margin:14px 0 4px"><a class="btn" href="#">${t('Make your copy','نسخهٔ خودتان را بسازید')}</a><a class="btn q" href="#">${t('Report an error','گزارش خطا')}</a><a class="btn q" href="#">${t('Ask a question','پرسیدن')}</a><span class="sp"></span><a class="small" href="#">${t('4 public copies · 14 accepted changes','۴ نسخهٔ عمومی · ۱۴ تغییر پذیرفته‌شده')}</a></div>
+<p class="small muted" style="max-width:690px">${t('Anyone can copy this paper, change the copy and propose the changes back. A person reads every proposal and answers with a reason. Free, with a pen name, no e-mail.','هر کسی می‌تواند از این متن نسخه بسازد، نسخه را تغییر دهد و تغییرها را پیشنهاد بدهد. هر پیشنهاد را یک انسان می‌خواند و با دلیل پاسخ می‌دهد. رایگان، با نام قلمی، بدون ایمیل.')}</p>
+${sw('fork','pull request')}
+<div class="prose${pe}" style="margin-top:18px"><div class="para"><p>${TX.a}</p></div>
+<div class="para hl"><p>${TX.b0}</p><div class="acts"><a class="btn sm sec" href="#">${t('Change this paragraph in your copy','این بند را در نسخهٔ خودتان تغییر دهید')}</a><a class="btn sm q" href="#">${t('Report an error','گزارش خطا')}</a><span class="pill line">${t('1 open error here','۱ خطای باز در این بند')}</span></div></div>
+<div class="para"><p>${TX.e_paper}</p></div></div>
+<h2>${t('On a paper that is closed to copies','روی مقاله‌ای که نسخه‌سازی از آن بسته است')}</h2>
+<div class="note grey"><p>${t('<b>The text of this paper is not open to copies or proposals.</b> You can read it, ask a question or report an error.','<b>از متن این مقاله نمی‌توان نسخه ساخت یا برایش پیشنهاد داد.</b> می‌توانید آن را بخوانید، بپرسید یا خطا گزارش کنید.')}</p></div>
+</main>`;
+
+// 2 ─ join in the flow
+SC.join=()=>`${bar('out')}<main class="narrow">
+<div class="way"><span class="on"><i>${d(1)}</i>${t('Pen name','نام قلمی')}</span><span>→</span><span><i>${d(2)}</i>${t('Save your codes','ذخیرهٔ کدها')}</span><span>→</span><span><i>${d(3)}</i>${t('Your copy, open at the paragraph','نسخهٔ شما، باز روی همان بند')}</span></div>
+<h1>${t('To make your copy, choose a pen name','برای ساختن نسخه، یک نام قلمی انتخاب کنید')}</h1>
+<p>${t('It is free and takes one form. No e-mail, no phone number, no real name.','رایگان است و یک فرم دارد. بدون ایمیل، بدون شمارهٔ تلفن، بدون نام واقعی.')}</p>
+<div class="note"><p>${t(`You were about to copy <b>“${PT}”</b> at section 2, paragraph 2. We bring you back there.`,`می‌خواستید از <b>«${PT}»</b> در بخش ۲، بند ۲ نسخه بسازید. شما را به همان‌جا برمی‌گردانیم.`)}</p></div>
+<div class="card">
+<label class="f">${t('Pen name','نام قلمی')}</label><p class="hint">${t('The name your work appears under. Not your real name, and not a name you use anywhere else.','نامی که کارتان با آن دیده می‌شود. نه نام واقعی‌تان و نه نامی که جای دیگری به کار می‌برید.')}</p>
+<div class="row"><input type="text" value="${me.name}" style="flex:1;min-width:0;width:auto"><a class="btn q" href="#">${t('Suggest one','یکی پیشنهاد بده')}</a></div>
+<p class="hint" style="color:var(--ok)">${t('Free.','آزاد است.')} <span class="muted">${t('Your profile address will be','نشانی نمایهٔ شما:')} <code>/people/${me.addr}/</code> · <a href="#">${t('change','تغییر')}</a></span></p>
+<label class="f">${t('Password','گذرواژه')}</label><p class="hint">${t('At least 15 characters. A few words in a row work well.','دست‌کم ۱۵ نویسه. چند واژه پشت سر هم خوب است.')}</p>
+<div class="row"><input type="password" value="correct horse battery" style="flex:1;min-width:0;width:auto"><a class="btn q" href="#">${t('Show','نمایش')}</a></div>
+<label class="f">${t('One question, to keep robots out','یک پرسش، برای دورماندن ربات‌ها')}</label><p class="hint">${t('Answered on this page. Nothing is sent to another company.','همین‌جا پاسخ داده می‌شود. چیزی برای شرکت دیگری فرستاده نمی‌شود.')}</p>
+<p style="margin:0 0 6px">${t('Which of these is a fruit: stone, apple, river?','کدام‌یک میوه است: سنگ، سیب، رود؟')}</p><input type="text" value="${t('apple','سیب')}">
+<p style="margin-top:16px"><a class="btn wide" href="#">${t('Make my account and my copy','حساب و نسخه‌ام را بساز')}</a></p>
+<p class="small muted" style="margin:0">${t('Next you save 8 recovery codes: they are the only way back in if you forget the password.','در گام بعد ۸ کد بازیابی را ذخیره می‌کنید: اگر گذرواژه را فراموش کنید، تنها راه بازگشت همین‌هاست.')}</p></div>
+<div class="note grey"><p><b>${t('New accounts start with limits.','حساب‌های تازه با محدودیت آغاز می‌شوند.')}</b> ${t('One copy and one open proposal at a time. A person looks at your first proposal before others can see it. The limits end when one of your proposals is accepted.','هم‌زمان یک نسخه و یک پیشنهادِ باز. نخستین پیشنهاد شما را پیش از دیده‌شدن برای دیگران، یک انسان نگاه می‌کند. با پذیرفته‌شدن یکی از پیشنهادهایتان محدودیت‌ها برداشته می‌شود.')}</p></div>
+<p class="small">${t('Already have an account? <a href="#">Sign in</a>, and we bring you back here.','حساب دارید؟ <a href="#">وارد شوید</a>؛ به همین‌جا برمی‌گردید.')}</p>
+</main>`;
+
+// 3 ─ make your copy
+SC.make=()=>`${bar('in',{wait:0})}<main class="narrow"><p class="crumb"><a href="#">${PT}</a></p>
+<h1>${t('Make your copy','نسخهٔ خودتان را بسازید')}</h1>
+<p>${t(`Your copy is the whole ${OBJ} as it is today (version 3), for you to change. The ${OBJ} itself does not change until its owner accepts a proposal from you.`,`نسخهٔ شما همهٔ ${OBJ} است، همان‌گونه که امروز هست (نگارش ۳)، تا آن را تغییر دهید. خودِ متن تا وقتی مسئول آن پیشنهادی از شما را نپذیرد تغییر نمی‌کند.`)}</p>
+${sw('fork')}
+<h2>${t('Who can see your copy?','چه کسی نسخهٔ شما را ببیند؟')}</h2>
+<div class="opt on"><span class="rd"></span><div><b>${t('Only you','فقط شما')}</b><span class="small muted">${t('Nobody sees it until you propose changes. Then the people who work on this paper see what you sent.','تا وقتی تغییری پیشنهاد نکنید کسی آن را نمی‌بیند. پس از آن، کسانی که روی این متن کار می‌کنند آنچه فرستاده‌اید را می‌بینند.')}</span></div></div>
+<div class="opt"><span class="rd"></span><div><b>${t('Everyone','همه')}</b><span class="small muted">${t('Listed under “Copies” of this paper with your pen name. Anyone can read it and compare it with the original. It is marked “not the paper, not reviewed”.','زیر «نسخه‌ها»ی این متن با نام قلمی شما فهرست می‌شود. هر کسی می‌تواند آن را بخواند و با متن اصلی مقایسه کند. با برچسب «متن اصلی نیست، بازبینی نشده» نشان داده می‌شود.')}</span>
+<span class="small" style="display:block;margin-top:6px;color:var(--warn)">${t('Your account is new: a public copy is shown to others after a person has looked at it once.','حساب شما تازه است: نسخهٔ عمومی پس از یک بار نگاهِ یک انسان به دیگران نشان داده می‌شود.')}</span></div></div>
+<p class="small muted">${t('You can change this later. What was public may already have been read or copied.','بعداً می‌توانید این را تغییر دهید. آنچه عمومی بوده شاید پیش‌تر خوانده یا کپی شده باشد.')}</p>
+<div class="row" style="margin-top:14px"><a class="btn" href="#">${t('Make my copy and open it','نسخه‌ام را بساز و باز کن')}</a><a class="btn q" href="#">${t('Cancel','انصراف')}</a></div>
+<div class="note grey" style="margin-top:22px"><p>${t('<b>Want a paper of your own instead?</b> “Start your own paper from this” makes a separate paper that you own and that does not come back. <a href="#">How the two differ</a>','<b>به‌جای آن، مقاله‌ای از خودتان می‌خواهید؟</b> «مقالهٔ خودتان را از این آغاز کنید» مقاله‌ای جدا می‌سازد که مسئولش شمایید و به متن اصلی برنمی‌گردد. <a href="#">فرق این دو</a>')}</p></div>
+</main>`;
+
+// 4 ─ the copy, in the writer
+SC.copy=()=>`${wbar(t('Saved','ذخیره شد'))}
+<div class="strip"><span class="pill grey">${t('Your copy · only you','نسخهٔ شما · فقط شما')}</span><span>${t('<b>2 paragraphs changed</b>, not sent','<b>۲ بند تغییر کرده</b>، فرستاده نشده')}</span><span class="sp"></span><a class="btn sm q" href="#">${t('Compare with the original','مقایسه با متن اصلی')}</a><a class="btn sm" href="#">${t('Propose these changes','این تغییرها را پیشنهاد کنید')}</a></div>
+<main><div class="note warn"><div class="row"><div style="flex:1;min-width:220px"><b>${t('The paper has changed since you made this copy.','متن اصلی پس از ساختن این نسخه تغییر کرده است.')}</b> ${t('Version 3 changed 4 paragraphs. One of them is a paragraph you also changed.','نگارش ۳ چهار بند را تغییر داده است. یکی از آن‌ها بندی است که شما هم تغییر داده‌اید.')}</div><a class="btn sm sec" href="#">${t('Update my copy','نسخه‌ام را به‌روز کن')}</a></div></div>
+<div class="cols" style="margin-top:6px"><div class="prose${pe}">
+<div class="para"><p>${TX.a}</p></div>
+<div class="para chg"><p>${TX.b1}</p><div class="acts"><span class="chip">${t('changed by you','تغییرِ شما')}</span><a class="small" href="#">${t('See what changed','ببینید چه تغییر کرد')}</a></div></div>
+<div class="para chg"><p>${TX.c1}</p><div class="acts"><span class="chip">${t('changed by you','تغییرِ شما')}</span><a class="small" href="#">${t('See what changed','ببینید چه تغییر کرد')}</a></div></div>
+<div class="para"><p>${TX.e_paper}</p></div></div>
+<aside class="rail"><div class="card"><h3>${t('Your changes','تغییرهای شما')}</h3>
+<p class="small" style="margin:6px 0 2px"><a href="#">${sec(2,2)}</a><br><span class="muted">${t('reworded, source added','بازنویسی، افزودن منبع')}</span></p>
+<p class="small" style="margin:8px 0 2px"><a href="#">${sec(2,3)}</a><br><span class="muted">${t('2 words','۲ واژه')}</span></p>
+<p style="margin:12px 0 0"><a class="btn wide" href="#">${t('Propose these changes','این تغییرها را پیشنهاد کنید')}</a></p></div>
+<div class="card"><h3>${t('This copy','این نسخه')}</h3><dl class="kv"><dt>${t('Made from','ساخته از')}</dt><dd>${t('version 2','نگارش ۲')}</dd><dt>${t('The paper is at','متن اصلی')}</dt><dd>${t('version 3','نگارش ۳')}</dd><dt>${t('Seen by','دیده می‌شود برای')}</dt><dd>${t('only you','فقط شما')} · <a href="#">${t('change','تغییر')}</a></dd></dl>${sw(me.addr+'/open-science-civic-tech')}</div></aside></div>
+</main>`;
+
+// 5 ─ propose
+SC.propose=()=>`${wbar(t('Saved','ذخیره شد'))}<main class="mid"><p class="crumb"><a href="#">${t('Your copy','نسخهٔ شما')}</a></p>
+<h1>${t('Propose these changes','این تغییرها را پیشنهاد کنید')}</h1>
+<p>${t(`You are sending <b>2 changed paragraphs</b> to the owner of “${PT}”. A person reads them and decides paragraph by paragraph, with a reason.`,`شما <b>۲ بندِ تغییرکرده</b> را برای مسئول «${PT}» می‌فرستید. یک انسان آن‌ها را می‌خواند و بند به بند، با دلیل، تصمیم می‌گیرد.`)}</p>
+${sw('pull request')}
+<div class="card"><label class="f" style="margin-top:0">${t('Title','عنوان')}</label><p class="hint">${t('What this does, in one line.','در یک سطر: این پیشنهاد چه می‌کند.')}</p><input type="text" value="${title12}">
+<label class="f">${t('What does it fix?','چه چیزی را درست می‌کند؟')} <span class="muted" style="font-weight:400">${t('(optional)','(اختیاری)')}</span></label>
+<p class="hint">${t('Open errors and questions on the paragraphs you changed:','خطاها و پرسش‌های باز روی بندهایی که تغییر داده‌اید:')}</p>
+<div class="opt on"><span class="rd" style="border-radius:5px"></span><div><b>${t('Error: “The 36% is for psychology only”','خطا: «۳۶٪ فقط دربارهٔ روان‌شناسی است»')}</b><span class="small muted">${t(`reported by ${mira.name} · ${sec(2,2)}`,`گزارش ${mira.name} · ${sec(2,2)}`)}</span></div></div>
+<p class="small"><a href="#">${t('Link another error or question','پیوند به خطا یا پرسشی دیگر')}</a></p>
+<label class="f">${t('Why should these changes be accepted?','چرا باید این تغییرها پذیرفته شوند؟')}</label>
+<div class="dp" style="margin:8px 0"><header><b>${sec(2,2)}</b></header><div class="body${pe?' prose en':''}" style="font-size:16px">${TX.bd}</div><div style="padding:0 14px 12px"><textarea>${t('The 36% comes from one project and one field. The source is now named and the sentence no longer speaks for all of science.','۳۶٪ از یک طرح و یک رشته می‌آید. اکنون منبع نام برده شده و جمله دیگر دربارهٔ همهٔ علم سخن نمی‌گوید.')}</textarea>
+<p class="hint" style="margin:8px 0 2px">${t('What supports the new sentence?','پشتوانهٔ جملهٔ تازه چیست؟')}</p><input type="text" value="https://doi.org/10.1126/science.aac4716"></div></div>
+<div class="dp" style="margin:8px 0"><header><b>${sec(2,3)}</b></header><div class="body" style="font-size:16px">${TX.cd}</div><div style="padding:0 14px 12px"><textarea style="min-height:50px">${t('Journals do take letters, so “no way” is too strong.','مجله‌ها نامه می‌پذیرند، پس «هیچ راهی» زیاده‌روی است.')}</textarea></div></div>
+<label class="f"><span style="display:inline-flex;gap:8px;align-items:center;font-weight:400"><span style="width:20px;height:20px;border:2px solid #7d8188;border-radius:5px;display:inline-block;flex:none"></span>${t('An AI helped write this (say which)','هوش مصنوعی در نوشتن این کمک کرده است (بگویید کدام)')}</span></label></div>
+<div class="card"><h3>${t('Checks before sending','بررسی‌ها پیش از فرستادن')}</h3><ul class="checks"><li>${t('Nothing private found','چیز خصوصی‌ای پیدا نشد')}</li><li>${t('Every citation resolves','همهٔ ارجاع‌ها پیدا می‌شوند')}</li><li>${t('Each new claim has a source','هر ادعای تازه منبع دارد')}</li><li class="f">${t('Your copy is one version behind the paper. You can send anyway; one paragraph will show both wordings to the owner. <a href="#">Update my copy first</a>','نسخهٔ شما یک نگارش از متن اصلی عقب است. می‌توانید همین حالا بفرستید؛ یک بند هر دو نگارش را به مسئول متن نشان می‌دهد. <a href="#">اول نسخه‌ام را به‌روز کن</a>')}</li></ul></div>
+<div class="note grey"><p>${t('<b>This is your first proposal.</b> A person looks at first proposals from new accounts before anyone else sees them. You will see “Held for a first look” until then.','<b>این نخستین پیشنهاد شماست.</b> نخستین پیشنهادِ حساب‌های تازه را پیش از دیگران یک انسان نگاه می‌کند. تا آن زمان «در انتظار نگاه نخست» را می‌بینید.')}</p></div>
+<div class="row"><a class="btn" href="#">${t('Send the proposal','پیشنهاد را بفرست')}</a><a class="btn q" href="#">${t('Back to my copy','بازگشت به نسخه‌ام')}</a><span class="small muted">${t('You can take it back until someone has answered.','تا وقتی کسی پاسخ نداده می‌توانید آن را پس بگیرید.')}</span></div>
+</main>`;
+
+// 6/7 ─ the proposal page; role = contributor | owner
+const dpara=(o)=>`<div class="dp"><header><b>${o.where}</b><span class="sp"></span>${o.pill||''}</header><div class="body">${o.diff}</div>${o.why?`<div class="why"><b>${me.name}:</b> ${o.why}</div>`:''}${o.res||''}${o.dec||''}</div>`;
+function proposal(role){
+  const ownr=role==='owner';
+  const st=ownr?`<span class="pill wait">${t('Waiting for you','منتظر شما')}</span>`:`<span class="pill ok">${t('Accepted in part: 2 of 3','بخشی پذیرفته شد: ۲ از ۳')}</span>`;
+  const dec=(n)=>`<div class="dec"><a class="btn sm" href="#">${t('Accept','پذیرفتن')}</a><a class="btn sm q" href="#">${t('Decline with a reason','نپذیرفتن با دلیل')}</a><a class="btn sm q" href="#">${t('Comment','نظر')}</a></div>`;
+  const ok=`<div class="res ok">${t(`Accepted by ${own.name} · in the paper since version 4 · credit: ${me.name}`,`پذیرفتهٔ ${own.name} · از نگارش ۴ در متن است · به نام ${me.name}`)}</div>`;
+  const no=`<div class="res no">${t(`Not accepted. ${own.name}: “True, but this sentence belongs in the method section, not here.”`,`پذیرفته نشد. ${own.name}: «درست است، اما جای این جمله بخش روش است، نه اینجا.»`)} <a href="#">${t('Revise and send again','بازنویسی و فرستادن دوباره')}</a></div>`;
+  const paras=dpara({where:sec(2,2),diff:TX.bd,why:t('The 36% comes from one project and one field. Source added.','۳۶٪ از یک طرح و یک رشته می‌آید. منبع افزوده شد.'),res:ownr?'':ok,dec:ownr?dec():''})
+   +dpara({where:sec(2,3),diff:TX.cd,why:t('Journals do take letters, so “no way” is too strong.','مجله‌ها نامه می‌پذیرند، پس «هیچ راهی» زیاده‌روی است.'),res:ownr?'':ok,dec:ownr?dec():''})
+   +dpara({where:t('Section 2, new paragraph after 3','بخش ۲، بند تازه پس از بند ۳'),diff:TX.dd,why:t('Says why the page works this way.','می‌گوید چرا این صفحه این‌گونه کار می‌کند.'),res:ownr?'':no,dec:ownr?dec():''});
+  const steps=ownr?[['',t('Sent 16 Dec','فرستاده شد، ۲۵ آذر')],['',t('First look passed 16 Dec','نگاه نخست، ۲۵ آذر')],['',t('Changes asked 17 Dec','درخواست تغییر، ۲۶ آذر')],['now',t('Sent again 18 Dec (round 2)','دوباره فرستاده شد، ۲۷ آذر (دور ۲)')],['todo',t('Decision','تصمیم')],['todo',t('In a released version','در نگارش منتشرشده')]]
+   :[['',t('Sent 16 Dec','فرستاده شد، ۲۵ آذر')],['',t('Changes asked 17 Dec','درخواست تغییر، ۲۶ آذر')],['',t('Sent again 18 Dec (round 2)','دوباره فرستاده شد، ۲۷ آذر (دور ۲)')],['',t('Decided 19 Dec: 2 accepted, 1 not','تصمیم، ۲۸ آذر: ۲ پذیرفته، ۱ نه')],['now',t('In the paper since version 4','از نگارش ۴ در متن')]];
+  return `${bar('in',{who:ownr?own:me,wait:ownr?7:2})}<main><p class="crumb"><a href="#">${t('Papers','مقاله‌ها')}</a> › <a href="#">${PT}</a> › <a href="#">${t('Changes','تغییرها')}</a></p>
+<div class="row" style="margin-top:8px"><span class="muted">${t('Proposal 12','پیشنهاد ۱۲')}</span>${st}</div>
+<h1 style="margin-top:4px">${title12}</h1>
+<p class="row" style="gap:8px">${av(me,'sm')}<span>${t(`<a href="#">${me.name}</a> proposes changes to 3 paragraphs · round 2 · sent 18 Dec`,`<a href="#">${me.name}</a> برای ۳ بند تغییر پیشنهاد می‌کند · دور ۲ · ۲۷ آذر`)}</span></p>
+${sw('pull request #12','from '+me.addr+'/open-science-civic-tech','base v3')}
+<nav class="sub"><a class="on" href="#">${t('What changed','چه تغییر کرد')} ${d(3)}</a><a href="#">${t('Discussion','گفت‌وگو')} ${d(4)}</a><a href="#">${t('Checks','بررسی‌ها')} ${t('4 of 4','۴ از ۴')}</a><a href="#">${t('Rounds','دورها')} ${d(2)}</a></nav>
+<div class="cols" style="margin-top:14px"><div>
+${ownr?`<div class="note"><p>${t(`<b>You decide.</b> An AI cannot accept. Nothing reaches the public paper until you release a version.`,`<b>تصمیم با شماست.</b> هوش مصنوعی نمی‌تواند بپذیرد. تا وقتی نگارشی منتشر نکنید چیزی به متن عمومی نمی‌رسد.`)}</p></div>`:`<div class="note ok"><p>${t('<b>2 of your 3 paragraphs are in the paper</b>, under your name. One was not accepted; the reason is beside it. <a href="#">Update my copy</a> to start from the new version.','<b>۲ بند از ۳ بندِ شما در متن است</b>، به نام شما. یکی پذیرفته نشد؛ دلیلش کنار آن آمده است. برای شروع از نگارش تازه، <a href="#">نسخه‌ام را به‌روز کن</a>.')}</p></div>`}
+${paras}
+<h2>${t('Discussion','گفت‌وگو')}</h2>
+<div class="msg">${av(own)}<div class="b"><div class="h">${own.name} · ${t('17 Dec · asked for changes','۲۶ آذر · درخواست تغییر')}</div>${t('Please name the source in the sentence itself, not only in the note.','لطفاً منبع را در خودِ جمله نام ببرید، نه فقط در یادداشت.')}</div></div>
+<div class="msg ev">${t(`${me.name} sent round 2 · 18 Dec · 1 paragraph changed since round 1`,`${me.name} دور ۲ را فرستاد · ۲۷ آذر · ۱ بند نسبت به دور ۱ تغییر کرده`)}</div>
+<div class="msg">${av(mira)}<div class="b"><div class="h">${mira.name} · ${t('18 Dec · looked at it: “Looks right”','۲۷ آذر · نگاه کرد: «درست به نظر می‌رسد»')}</div>${t('This fixes what I reported. The figure now says which field it is for.','این همان چیزی را که گزارش کرده بودم درست می‌کند. اکنون عدد می‌گوید دربارهٔ کدام رشته است.')}</div></div>
+<div class="card" style="margin-top:12px"><textarea placeholder="${t('Write a reply','پاسخی بنویسید')}"></textarea><div class="row" style="margin-top:8px"><a class="btn sm sec" href="#">${t('Reply','پاسخ')}</a></div></div>
+${ownr?`<div class="bar"><div class="row"><a class="btn" href="#">${t('Accept all 3 paragraphs','پذیرفتن هر ۳ بند')}</a><a class="btn sec" href="#">${t('Ask for changes','درخواست تغییر')}</a><a class="btn bad" href="#">${t('Decline all with a reason','نپذیرفتن همه با دلیل')}</a><span class="sp"></span><span class="small muted">${t('Proposal 1 of 4 waiting · <a href="#">Skip for now</a>','پیشنهاد ۱ از ۴ · <a href="#">فعلاً بگذر</a>')}</span></div></div>`:`<div class="row" style="margin-top:14px"><a class="btn sec" href="#">${t('Update my copy','نسخه‌ام را به‌روز کن')}</a><a class="btn q" href="#">${t('Revise the declined paragraph','بازنویسی بندِ پذیرفته‌نشده')}</a></div>`}
+</div><aside class="side">
+<div class="card"><h3>${t('Where it stands','وضعیت')}</h3><ol class="steps">${steps.map(x=>`<li class="${x[0]}">${x[1]}</li>`).join('')}</ol></div>
+<div class="card"><h3>${t('Fixes','درست می‌کند')}</h3><a href="#">${t('Error: “The 36% is for psychology only”','خطا: «۳۶٪ فقط دربارهٔ روان‌شناسی است»')}</a><div class="small muted">${t(`reported by ${mira.name}`,`گزارش ${mira.name}`)} · ${ownr?t('open','باز'):t('closed by the owner','بستهٔ مسئول متن')}</div></div>
+<div class="card"><h3>${t('Checks','بررسی‌ها')}</h3><ul class="checks"><li>${t('Nothing private found','چیز خصوصی‌ای پیدا نشد')}</li><li>${t('Every citation resolves','همهٔ ارجاع‌ها پیدا می‌شوند')}</li><li>${t('Each new claim has a source','هر ادعای تازه منبع دارد')}</li><li>${t('Up to date with version 3','هم‌گام با نگارش ۳')}</li></ul></div>
+<div class="card"><h3>${t('Who decides','چه کسی تصمیم می‌گیرد')}</h3>${t(`${own.name}, the owner of this paper. A person. An AI cannot accept.`,`${own.name}، مسئول این متن. یک انسان. هوش مصنوعی نمی‌تواند بپذیرد.`)}<div class="small muted" style="margin-top:6px">${t(`Looked at by: ${mira.name}`,`نگاه‌کرده: ${mira.name}`)}${ownr?` · <a href="#">${t('Ask someone to look','درخواست نگاه از کسی')}</a>`:''}</div></div>
+<div class="card"><h3>${t('The copy','نسخه')}</h3><a href="#">${t(`${me.name}’s copy`,`نسخهٔ ${me.name}`)}</a> · ${t('public','عمومی')}<div class="small"><a href="#">${t('Compare with the original','مقایسه با متن اصلی')}</a></div>${ownr?'':`<div class="small" style="margin-top:6px"><a href="#" style="color:var(--muted)">${t('Take this proposal back','پس‌گرفتن این پیشنهاد')}</a></div>`}</div>
+</aside></div></main>`;
+}
+SC.proposal=()=>proposal('contributor');
+SC.review=()=>proposal('owner');
+
+// 8 ─ update my copy
+SC.update=()=>`${wbar(t('Saved','ذخیره شد'))}<main class="mid"><p class="crumb"><a href="#">${t('Your copy','نسخهٔ شما')}</a></p>
+<h1>${t('Update my copy','به‌روزرسانی نسخهٔ من')}</h1>
+<p>${t('The paper went from version 2 to version 3. This brings those changes into your copy and keeps yours.','متن اصلی از نگارش ۲ به نگارش ۳ رسیده است. این کار آن تغییرها را به نسخهٔ شما می‌آورد و تغییرهای شما را نگه می‌دارد.')}</p>
+${sw('sync fork','merge upstream')}
+<div class="g2"><div class="note ok" style="margin:6px 0"><p><b>${t('3 paragraphs updated','۳ بند به‌روز شد')}</b><br><span class="small">${t('You had not touched them. <a href="#">See them</a>','به آن‌ها دست نزده بودید. <a href="#">دیدنشان</a>')}</span></p></div>
+<div class="note ok" style="margin:6px 0"><p><b>${t('2 of your changes kept','۲ تغییرِ شما ماند')}</b><br><span class="small">${t('The paper did not change those paragraphs.','متن اصلی آن بندها را تغییر نداده است.')}</span></p></div></div>
+<div class="note warn"><p><b>${t('1 paragraph was changed in both places.','۱ بند در هر دو جا تغییر کرده است.')}</b> ${t('Choose what your copy keeps.','انتخاب کنید نسخهٔ شما کدام را نگه دارد.')}</p></div>
+<div class="dp"><header><b>${sec(3,1)}</b><span class="sp"></span><span class="pill ret">${t('Changed in both places','در هر دو جا تغییر کرده')}</span></header>
+<div class="two"><div><h4>${t('The paper now (version 3)','متن اصلی اکنون (نگارش ۳)')}</h4>${TX.e_paper}</div><div><h4>${t('Yours','نسخهٔ شما')}</h4>${TX.e_mine}</div></div>
+<div class="dec"><a class="btn sm sec" href="#">${t('Keep mine','مالِ خودم بماند')}</a><a class="btn sm sec" href="#">${t('Take the paper’s','مالِ متن اصلی را بگیر')}</a><a class="btn sm q" href="#">${t('Write one from both','از هر دو یکی بنویس')}</a><span class="small muted">${t('<a href="#">Show the words that differ</a>','<a href="#">واژه‌های متفاوت را نشان بده</a>')}</span></div></div>
+<p class="small muted">${t('Nothing in the paper changes here: this only changes your copy. If you keep yours, it stays one of your changes and you can propose it.','اینجا چیزی در متن اصلی تغییر نمی‌کند: فقط نسخهٔ شما تغییر می‌کند. اگر مالِ خودتان بماند، یکی از تغییرهای شماست و می‌توانید پیشنهادش کنید.')}</p>
+<div class="row"><a class="btn" href="#" style="opacity:.5">${t('Finish the update (1 choice left)','پایان به‌روزرسانی (۱ انتخاب مانده)')}</a><a class="btn q" href="#">${t('Undo the update','لغو به‌روزرسانی')}</a></div>
+</main>`;
+
+// 9 ─ copies of a paper
+const crow=(p,kind,l2,pills,acts)=>`<div class="li">${av(p)}<div class="m"><div class="t"><a href="#">${p.name}</a> <span class="muted" style="font-weight:400">· ${kind}</span></div><div class="small muted">${l2}</div><div class="r" style="margin-top:6px">${pills}</div></div><div class="r">${acts}</div></div>`;
+SC.copies=()=>{const RC=`<a class="btn sm q" href="#">${t('Read','خواندن')}</a><a class="btn sm sec" href="#">${t('Compare with the original','مقایسه با متن اصلی')}</a>`;
+return `${bar('in',{wait:2})}<main>${head(4)}
+<div class="row" style="margin:16px 0 6px"><div style="flex:1;min-width:240px"><b>${t('4 public copies','۴ نسخهٔ عمومی')}</b> <span class="muted">· ${t('1 paper based on this one','۱ مقاله بر پایهٔ این متن')}</span></div><a class="btn sm" href="#">${t('Go to my copy','رفتن به نسخهٔ من')}</a><a class="btn sm sec" href="#">${t('Start your own paper from this','مقالهٔ خودتان را از این آغاز کنید')}</a></div>
+<p class="small muted" style="max-width:720px">${t('A copy is one person’s version of this paper, made to propose changes. It is not the paper and nobody has reviewed it. Private copies are not listed.','نسخه، نگارشِ یک نفر از این متن است که برای پیشنهاد تغییر ساخته شده. متن اصلی نیست و کسی آن را بازبینی نکرده است. نسخه‌های خصوصی فهرست نمی‌شوند.')}</p>${sw('forks')}
+<nav class="sub"><a class="on" href="#">${t('Recently changed','تازه‌ترین تغییر')}</a><a href="#">${t('With an open proposal','با پیشنهادِ باز')}</a><a href="#">${t('Papers based on this','مقاله‌های بر پایهٔ این')}</a></nav>
+${crow(me,t('your copy','نسخهٔ شما'),t('differs in 1 paragraph · up to date with version 4 · changed 19 Dec','تفاوت در ۱ بند · هم‌گام با نگارش ۴ · تغییر ۲۸ آذر'),`<span class="pill ok">${t('Proposal 12 · accepted in part','پیشنهاد ۱۲ · بخشی پذیرفته شد')}</span>`,`<a class="btn sm q" href="#">${t('Open','بازکردن')}</a><a class="btn sm sec" href="#">${t('Compare with the original','مقایسه با متن اصلی')}</a>`)}
+${crow(tavi,t('copy','نسخه'),t('differs in 6 paragraphs · 1 version behind · changed 17 Dec','تفاوت در ۶ بند · ۱ نگارش عقب · تغییر ۲۶ آذر'),`<span class="pill wait">${t('Proposal 13 · waiting for the owner','پیشنهاد ۱۳ · منتظر مسئول متن')}</span>`,RC)}
+${crow(mira,t('copy','نسخه'),t('differs in 2 paragraphs · up to date · changed 12 Dec','تفاوت در ۲ بند · هم‌گام · تغییر ۲۱ آذر'),`<span class="pill line">${t('nothing proposed yet','هنوز پیشنهادی ندارد')}</span>`,RC)}
+<h2>${t('Papers based on this one','مقاله‌های بر پایهٔ این متن')}</h2>
+${crow({name:t('Noor Alder','نور بلوط'),ini:t('N','ن'),col:'#5b5fa8'},t('own paper','مقالهٔ مستقل'),t('“Open review for school science fairs” · based on version 2 · its own owner and history','«داوری باز برای جشنواره‌های علمی مدرسه» · بر پایهٔ نگارش ۲ · با مسئول و تاریخچهٔ خودش'),`<span class="pill grey">${t('separate paper · not reviewed by this paper’s owner','مقاله‌ای جدا · بازبینی‌نشده از سوی مسئول این متن')}</span>`,`<a class="btn sm q" href="#">${t('Read','خواندن')}</a><a class="btn sm sec" href="#">${t('Compare with the original','مقایسه با متن اصلی')}</a>`)}
+</main>`;};
+
+// 10 ─ compare
+SC.compare=()=>`${bar('in',{wait:2})}<main><p class="crumb"><a href="#">${PT}</a> › <a href="#">${t('Copies','نسخه‌ها')}</a></p>
+<h1>${t(`${tavi.name}’s copy, compared with the paper`,`نسخهٔ ${tavi.name} در مقایسه با متن اصلی`)}</h1>
+<div class="row"><span class="pill grey">${t('A copy. Not the paper. Not reviewed.','یک نسخه. متن اصلی نیست. بازبینی نشده.')}</span><span class="pill wait">${t('Proposal 13 · waiting','پیشنهاد ۱۳ · در انتظار')}</span></div>
+${sw('compare','v4...'+t('tavi-brook','tara-rood')+':copy')}
+<div class="card" style="margin-top:12px"><div class="row"><div><b>${t('6 paragraphs differ','۶ بند متفاوت است')}</b> <span class="muted">· ${t('4 changed · 1 added · 1 removed · of 58','۴ تغییرکرده · ۱ افزوده · ۱ حذف‌شده · از ۵۸')}</span></div><span class="sp"></span><span class="small muted">${t('Compared with','مقایسه با')}</span><select style="width:auto;min-height:40px"><option>${t('the paper now (version 4)','متن اصلی اکنون (نگارش ۴)')}</option></select></div>
+<p class="small" style="margin:8px 0 0;color:var(--warn)">${t('This copy was made from version 3. Two differences below come from the paper changing afterwards, not from the copy.','این نسخه از نگارش ۳ ساخته شده است. دو تفاوتِ زیر از تغییرِ بعدیِ متن اصلی می‌آید، نه از این نسخه.')}</p></div>
+<nav class="sub"><a class="on" href="#">${t('Only what differs','فقط تفاوت‌ها')}</a><a href="#">${t('Whole text','همهٔ متن')}</a><a href="#">${t('Side by side','کنار هم')}</a></nav>
+${dpara({where:sec(2,3),diff:TX.cd,pill:`<span class="pill line">${t('changed in the copy','تغییر در نسخه')}</span>`})}
+<div class="dp"><header><b>${sec(3,1)}</b><span class="sp"></span><span class="pill line">${t('the paper changed after the copy was made','متن اصلی پس از ساخت نسخه تغییر کرد')}</span></header><div class="two"><div><h4>${t('The paper (version 4)','متن اصلی (نگارش ۴)')}</h4>${TX.e_paper}</div><div><h4>${t('The copy','نسخه')}</h4>${TX.e_mine}</div></div></div>
+${dpara({where:t('Section 2, new paragraph after 3','بخش ۲، بند تازه پس از بند ۳'),diff:TX.dd,pill:`<span class="pill line">${t('added in the copy','افزوده در نسخه')}</span>`})}
+<p class="small muted">${t('3 more differences · <a href="#">Show all</a> · <a href="#">Report a problem with this copy</a>','۳ تفاوت دیگر · <a href="#">نمایش همه</a> · <a href="#">گزارش مشکل در این نسخه</a>')}</p>
+</main>`;
+
+// 11 ─ own paper
+SC.own=()=>`${bar('in',{wait:2})}<main class="mid"><p class="crumb"><a href="#">${PT}</a> › <a href="#">${t('Copies','نسخه‌ها')}</a></p>
+<h1>${t('Start your own paper from this','مقالهٔ خودتان را از این آغاز کنید')}</h1>
+<p>${t('This makes a <b>separate paper that you own</b>. It starts with the text of version 4 and goes its own way. It does not come back into this paper.','این کار <b>مقاله‌ای جدا می‌سازد که مسئولش شمایید</b>. با متن نگارش ۴ آغاز می‌شود و راه خودش را می‌رود. به این متن برنمی‌گردد.')}</p>
+${sw('fork','new repository')}
+<div class="g2"><div class="card" style="margin:0"><h3>${t('To fix or improve this paper','برای درست‌کردن یا بهترکردن همین متن')}</h3><p class="small muted">${t('Your changes go back to the owner, who decides. Your name goes on what is accepted.','تغییرهای شما به مسئول متن برمی‌گردد و او تصمیم می‌گیرد. نام شما روی آنچه پذیرفته شود می‌آید.')}</p><a class="btn sm sec" href="#">${t('Make your copy instead','به‌جایش نسخه بسازید')}</a></div>
+<div class="card" style="margin:0;border:2px solid var(--accent)"><h3>${t('To write a different paper','برای نوشتن مقاله‌ای دیگر')}</h3><p class="small muted">${t('You decide everything in it. Readers always see what it was based on. You answer for what it says.','همه‌چیزِ آن را شما تصمیم می‌گیرید. خواننده همیشه می‌بیند بر پایهٔ چه بوده است. پاسخ‌گوی گفته‌هایش شمایید.')}</p><span class="pill wait">${t('This page','همین صفحه')}</span></div></div>
+<div class="card" style="margin-top:14px"><label class="f" style="margin-top:0">${t('Title of your paper','عنوان مقالهٔ شما')}</label><p class="hint">${t('It must differ from the original’s title.','باید با عنوان متن اصلی فرق داشته باشد.')}</p><input type="text" value="${t('Open review for neighbourhood science clubs','داوری باز برای باشگاه‌های علمی محله')}">
+<label class="f">${t('What will be different?','چه چیزی متفاوت خواهد بود؟')}</label><textarea>${t('The same idea, tested with three after-school clubs instead of a website.','همان ایده، اما آزموده با سه باشگاه پس از مدرسه به‌جای یک وب‌سایت.')}</textarea>
+<div class="g2" style="margin-top:14px"><div><b>${t('Comes with it','همراهش می‌آید')}</b><ul class="plain small"><li>${t('The text and figures of version 4','متن و شکل‌های نگارش ۴')}</li><li>${t('The reference list','فهرست منابع')}</li><li>${t('The licence, CC BY 4.0','پروانهٔ CC BY 4.0')}</li><li>${t('A line that stays for good: “Based on … version 4”','سطری که همیشه می‌ماند: «بر پایهٔ … نگارش ۴»')}</li></ul></div>
+<div><b>${t('Does not come with it','همراهش نمی‌آید')}</b><ul class="plain small"><li>${t('The original’s authors as your authors','نویسندگان متن اصلی به‌عنوان نویسندهٔ شما')}</li><li>${t('Its reviews, checks and “reviewed” marks','بازبینی‌ها، بررسی‌ها و نشان‌های «بازبینی‌شده»')}</li><li>${t('Its discussions, people and invitations','گفت‌وگوها، افراد و دعوت‌ها')}</li><li>${t('Unpublished history','تاریخچهٔ منتشرنشده')}</li></ul></div></div></div>
+<div class="row" style="margin-top:14px"><a class="btn" href="#">${t('Start my paper','مقاله‌ام را آغاز کن')}</a><span class="small muted">${t('It starts private. Publishing it is a separate step.','خصوصی آغاز می‌شود. انتشار گامی جداست.')}</span></div>
+<h2>${t('How your paper will open','سرآغاز مقالهٔ شما')}</h2>
+<div class="card"><p class="kicker" style="margin:0">${t('Draft · not reviewed · CC BY 4.0','پیش‌نویس · بازبینی‌نشده · CC BY 4.0')}</p><h3 style="font-size:22px;margin:4px 0">${t('Open review for neighbourhood science clubs','داوری باز برای باشگاه‌های علمی محله')}</h3><p class="small" style="margin:0">${me.name}</p>
+<div class="note grey" style="margin-bottom:0"><p class="small">${t(`<b>Based on</b> <a href="#">“${PT}”, version 4</a>, by ${own.name}. A separate paper: the original’s authors have not reviewed or approved it. <a href="#">Compare with the original</a>`,`<b>بر پایهٔ</b> <a href="#">«${PT}»، نگارش ۴</a>، نوشتهٔ ${own.name}. مقاله‌ای جدا: نویسندگان متن اصلی آن را بازبینی یا تأیید نکرده‌اند. <a href="#">مقایسه با متن اصلی</a>`)}</p></div></div>
+</main>`;
+
+// 12 ─ a change to the platform
+SC.code=()=>`${bar('in',{wait:2,on:5})}<main class="mid"><p class="crumb"><a href="#">${t('Take part','مشارکت')}</a> › <a href="#">${t('Improve the platform','بهترکردن سکو')}</a></p>
+<h1>${t('Propose a change to the platform','پیشنهاد تغییر در سکو')}</h1>
+<p>${t('Code and design of OSOS itself. You work in your own copy of the code with Git, then send the change here. A person reviews it; the same page shows what happened.','کد و طراحیِ خودِ OSOS. با Git در نسخهٔ خودتان از کد کار می‌کنید و سپس تغییر را اینجا می‌فرستید. یک انسان آن را بازبینی می‌کند و همین صفحه نتیجه را نشان می‌دهد.')}</p>
+${sw('clone','branch','patch → pull request')}
+<div class="card"><h3>${d(1)}. ${t('Get the code','کد را بگیرید')}</h3><pre class="cmd">git clone https://ososcience.duckdns.org/git/osos/osos.git
+cd osos &amp;&amp; git switch -c fix-backup-alert</pre><p class="small muted" style="margin:0">${t('Reading and cloning need no account.','خواندن و کلون‌کردن حساب نمی‌خواهد.')} <a href="#">${t('Run it on your computer','اجرا روی رایانهٔ خودتان')}</a> · <a href="#">${t('Pick a task','یک کار بردارید')}</a></p></div>
+<div class="card"><h3>${d(2)}. ${t('Send your change','تغییرتان را بفرستید')}</h3>
+<div class="opt on"><span class="rd"></span><div style="min-width:0;flex:1"><b>${t('From the command line','از خط فرمان')}</b><pre class="cmd">python3 tools/propose.py --title "Alert when a backup is missing"</pre><span class="small muted">${t('Sends the commits on your branch that are not in <code>main</code>. It asks for a one-time code from your account page; the code is not saved.','کامیت‌های شاخهٔ شما را که در <code>main</code> نیستند می‌فرستد. یک کد یک‌بارمصرف از صفحهٔ حساب شما می‌خواهد؛ کد ذخیره نمی‌شود.')}</span></div></div>
+<div class="opt"><span class="rd"></span><div style="min-width:0;flex:1"><b>${t('Upload a patch file','بارگذاری فایل پچ')}</b><pre class="cmd">git format-patch main --stdout &gt; change.patch</pre><div class="row"><a class="btn sm q" href="#">${t('Choose the file','انتخاب فایل')}</a><span class="small muted">${t('Text only, up to 200 KB. A sketch for a design change can be added as an image.','فقط متن، تا ۲۰۰ کیلوبایت. برای تغییر طراحی می‌توان طرحی را به‌صورت تصویر افزود.')}</span></div></div></div></div>
+<div class="card"><h3>${t('Before it is stored: your name in the commits','پیش از ذخیره: نام شما در کامیت‌ها')}</h3>
+<dl class="kv" style="margin:6px 0"><dt>${t('Found in your patch','در پچ شما')}</dt><dd><code>J. •••••• &lt;j•••@•••••.com&gt; · +0330</code></dd><dt>${t('Stored as','ذخیره می‌شود')}</dt><dd><code>${t('Saba Rood','Sarv Azad')} &lt;${me.addr}@users.osos.invalid&gt; · UTC</code></dd></dl>
+<p class="small muted" style="margin:0">${t('We replace the author name, the e-mail address, the clock time and the time zone in every commit, and refuse a patch that still names a person in its text. The original file is not kept.','نام نویسنده، نشانی ایمیل، ساعت و منطقهٔ زمانی را در همهٔ کامیت‌ها جایگزین می‌کنیم و پچی را که در متنش هنوز نام کسی هست نمی‌پذیریم. فایل اصلی نگه داشته نمی‌شود.')}</p></div>
+<div class="card"><label class="f" style="margin-top:0">${t('Title','عنوان')}</label><input type="text" value="${t('Alert when a backup is missing','هشدار هنگام نبودِ نسخهٔ پشتیبان')}" dir="auto">
+<label class="f">${t('What does it fix?','چه چیزی را درست می‌کند؟')}</label><div class="opt on"><span class="rd" style="border-radius:5px"></span><div><b>${t('Task: check a missing backup alert','کار: بررسی هشدار نبودِ پشتیبان')}</b><span class="small muted">Python · ${t('small','کوچک')}</span></div></div>
+<label class="f">${t('Why, and how did you test it?','چرا، و چگونه آن را آزمودید؟')}</label><textarea>${t('The nightly check passed when the backup folder was empty. Added the failing case and the fix. tests/test_backup.py passes offline.','بررسی شبانه وقتی پوشهٔ پشتیبان خالی بود هم قبول می‌شد. حالت ناموفق و اصلاح را افزودم. tests/test_backup.py بدون اینترنت قبول می‌شود.')}</textarea></div>
+<div class="row"><a class="btn" href="#">${t('Send the proposal','پیشنهاد را بفرست')}</a><span class="small muted">${t('It gets the same proposal page, status words and place in “For you” as a change to a paper.','همان صفحهٔ پیشنهاد، همان واژه‌های وضعیت و همان جا در «برای شما» را دارد که تغییرِ یک مقاله دارد.')}</span></div>
+</main>`;
+
+SC['code-proposal']=()=>`${bar('in',{wait:2,on:5})}<main><p class="crumb"><a href="#">${t('Platform','سکو')}</a> › <a href="#">${t('Changes','تغییرها')}</a></p>
+<div class="row" style="margin-top:8px"><span class="muted">${t('Proposal 31 · code','پیشنهاد ۳۱ · کد')}</span><span class="pill ret">${t('Returned to you: changes asked','به شما برگردانده شد: درخواست تغییر')}</span></div>
+<h1 style="margin-top:4px">${t('Alert when a backup is missing','هشدار هنگام نبودِ نسخهٔ پشتیبان')}</h1>
+<p class="row" style="gap:8px">${av(me,'sm')}<span>${t(`<a href="#">${me.name}</a> proposes 2 commits · 2 files · sent 18 Dec`,`<a href="#">${me.name}</a> ۲ کامیت پیشنهاد می‌کند · ۲ فایل · ۲۷ آذر`)}</span></p>
+${sw('pull request #31','2 commits','base main@28b6e61')}
+<nav class="sub"><a class="on" href="#">${t('What changed','چه تغییر کرد')} ${d(2)}</a><a href="#">${t('Discussion','گفت‌وگو')} ${d(2)}</a><a href="#">${t('Checks','بررسی‌ها')} ${t('4 of 5','۴ از ۵')}</a><a href="#">${t('Rounds','دورها')} ${d(1)}</a></nav>
+<div class="cols" style="margin-top:14px"><div>
+<div class="note warn"><p>${t(`<b>${tavi.name} asked for one change.</b> Fix it on your branch and run <code>tools/propose.py</code> again: it becomes round 2 of this proposal.`,`<b>${tavi.name} یک تغییر خواسته است.</b> آن را در شاخهٔ خودتان درست کنید و دوباره <code>tools/propose.py</code> را اجرا کنید: دور ۲ همین پیشنهاد می‌شود.`)}</p></div>
+<div class="dp"><header><code>tools/backup_check.py</code><span class="sp"></span><span class="pill line">+4 −1</span></header><pre class="code"><span class="h">@@ def check(folder):</span>     files = sorted(folder.glob("*.tar.zst"))
+<span class="r">-    newest = files[-1]</span><span class="a">+    if not files:</span><span class="a">+        return Alert("no backup found", level="bad")</span><span class="a">+    newest = files[-1]</span>     age = now() - newest.stat().st_mtime</pre>
+<div class="why">${av(tavi,'sm')} <b>${tavi.name}:</b> ${t('Please use the existing word “missing” so the dashboard groups it with the other alert.','لطفاً همان واژهٔ موجود «missing» را به کار ببرید تا پیشخوان آن را با هشدار دیگر یک‌جا نشان دهد.')}</div></div>
+<div class="dp"><header><code>tests/test_backup.py</code><span class="sp"></span><span class="pill line">+9 −0</span></header><pre class="code"><span class="a">+def test_empty_folder_alerts(tmp_path):</span><span class="a">+    assert check(tmp_path).level == "bad"</span></pre></div>
+<div class="row" style="margin-top:14px"><a class="btn sec" href="#">${t('How to send round 2','چگونه دور ۲ را بفرستم')}</a><a class="btn q" href="#">${t('Download as a patch','دریافت به‌صورت پچ')}</a></div>
+</div><aside class="side">
+<div class="card"><h3>${t('Where it stands','وضعیت')}</h3><ol class="steps"><li>${t('Sent 18 Dec','فرستاده شد، ۲۷ آذر')}</li><li class="now">${t('Changes asked 19 Dec','درخواست تغییر، ۲۸ آذر')}</li><li class="todo">${t('Decision','تصمیم')}</li><li class="todo">${t('Live in a release','در یک انتشار، روی سایت')}</li></ol></div>
+<div class="card"><h3>${t('Checks','بررسی‌ها')}</h3><ul class="checks"><li>${t('Applies to the current code','روی کد کنونی می‌نشیند')}</li><li>${t('Tests pass: 412 of 412','آزمون‌ها: ۴۱۲ از ۴۱۲')}</li><li>${t('Nothing private found','چیز خصوصی‌ای پیدا نشد')}</li><li>${t('Commits carry the pen name only','کامیت‌ها فقط نام قلمی دارند')}</li><li class="f">${t('Farsi words for the new message are missing','واژه‌های فارسیِ پیام تازه نیست')}</li></ul><p class="small muted" style="margin:6px 0 0">${t('Checks run in a closed box with no network. They never decide.','بررسی‌ها در جعبه‌ای بسته و بدون شبکه اجرا می‌شوند. هرگز تصمیم نمی‌گیرند.')}</p></div>
+<div class="card"><h3>${t('Fixes','درست می‌کند')}</h3><a href="#">${t('Task: check a missing backup alert','کار: بررسی هشدار نبودِ پشتیبان')}</a></div>
+<div class="card"><h3>${t('Who decides','چه کسی تصمیم می‌گیرد')}</h3>${t(`${tavi.name}, maintainer of the code. A person. A release is the owner’s decision.`,`${tavi.name}، نگه‌دار کد. یک انسان. انتشار، تصمیم مسئول سکو است.`)}</div>
+</aside></div></main>`;
+
+// 14 ─ For you
+const frow=(pill,title,l2,act)=>`<div class="li"><div class="m"><div class="r">${pill}<span class="small muted">${l2}</span></div><div class="t" style="margin-top:4px">${title}</div></div><div class="r">${act}</div></div>`;
+SC.foryou=()=>`${bar('in',{wait:2})}<main class="mid"><h1>${t('For you','برای شما')}</h1><p class="small muted">${t('Only you can see this page.','این صفحه را فقط شما می‌بینید.')}</p>
+<nav class="sub"><a href="#">${t('Waiting for you','منتظر شما')} ${d(2)}</a><a class="on" href="#">${t('Yours','کارهای شما')} ${d(4)}</a><a href="#">${t('Following','دنبال‌شده‌ها')}</a><a href="#">${t('Done','انجام‌شده')}</a></nav>
+${frow(`<span class="pill ok">${t('Accepted in part','بخشی پذیرفته شد')}</span>`,t(`Proposal 12: ${title12}`,`پیشنهاد ۱۲: ${title12}`),t(`${PT} · today`,`${PT} · امروز`),`<a class="btn sm sec" href="#">${t('See the decision','دیدن تصمیم')}</a>`)}
+<div class="small" style="padding:0 0 12px;border-bottom:1px solid var(--line)">${t(`2 of 3 paragraphs are in the paper under your name. One was not accepted: “True, but this sentence belongs in the method section, not here.”`,`۲ بند از ۳ بند به نام شما در متن است. یکی پذیرفته نشد: «درست است، اما جای این جمله بخش روش است، نه اینجا.»`)}</div>
+${frow(`<span class="pill line">${t('Your copy','نسخهٔ شما')}</span>`,t('The paper moved to version 4. Your copy is one version behind.','متن اصلی به نگارش ۴ رسید. نسخهٔ شما یک نگارش عقب است.'),t(`${PT} · today`,`${PT} · امروز`),`<a class="btn sm sec" href="#">${t('Update my copy','نسخه‌ام را به‌روز کن')}</a>`)}
+${frow(`<span class="pill ret">${t('Returned to you','به شما برگردانده شد')}</span>`,t('Proposal 31 (code): Alert when a backup is missing','پیشنهاد ۳۱ (کد): هشدار هنگام نبودِ نسخهٔ پشتیبان'),t('Platform · today','سکو · امروز'),`<a class="btn sm sec" href="#">${t('Read what to change','ببینید چه باید تغییر کند')}</a>`)}
+${frow(`<span class="pill grey">${t('Held for a first look','در انتظار نگاه نخست')}</span>`,t('Your public copy of “What is a preprint?”','نسخهٔ عمومی شما از «پیش‌چاپ چیست؟»'),t('Plain texts · 2 days ago · a person looks at first public copies; usually within 7 days','متن‌های ساده · ۲ روز پیش · نخستین نسخه‌های عمومی را یک انسان نگاه می‌کند؛ معمولاً تا ۷ روز'),`<a class="btn sm q" href="#">${t('Open my copy','بازکردن نسخه‌ام')}</a>`)}
+</main>`;
+
+document.getElementById('app').innerHTML=(SC[S]||SC.paper)();
+</script>
+</body>
+</html>
