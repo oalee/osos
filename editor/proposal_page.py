@@ -6,6 +6,7 @@ import json
 import re
 from urllib.parse import parse_qs
 
+import advice
 import auth
 import features
 import identity
@@ -13,6 +14,7 @@ import marks
 import proposals
 import proposal_checks
 import review
+import release_status
 
 
 ROUTE = re.compile(r"/(en|fa)/papers/([a-z0-9][a-z0-9-]*)/changes/([1-9][0-9]{0,9})/")
@@ -83,12 +85,18 @@ def access(store, user, slug, number, error):
 
 def stamp(store, user, fid, change, parts):
     # Bind the form to this person and the exact submission and decision state.
-    data = [user["id"], fid, change["id"], change["status"], change.get("head"),
+    data = [user["id"], fid, change["id"], change["status"], change.get("head"), change.get("sent"),
             [(p["id"], p["status"]) for p in parts]]
     return hmac.digest(store.secret.encode(), json.dumps(data).encode(), "sha256").hex()
 
 
 def act(store, user, fid, threads, change, role, data, error, require_decider):
+    if role != "public" and data.get("action") in ("ask", "right", "needs"):
+        expected = stamp(store, user, fid, change, proposals.parts(threads, change))
+        if not hmac.compare_digest(expected.encode(), data.get("revision", "").encode()):
+            raise error(409, "Reload the proposal.")
+        store.scoped_user(user, fid.partition("/")[0])
+        return advice.act(store, user, fid, change, role, data, error, require_decider)
     if not features.enabled(store.cfg, "proposal_rounds") or role == "public":
         raise error(404, "Not found")
     rows = proposals.parts(threads, change)
@@ -220,8 +228,8 @@ textarea{display:block;width:100%;margin-block:.75em}button{background:#175c60;c
 
 def render(store, user, lang, slug, fid, threads, change, role, tab):
     fa = lang == "fa"
-    def t(en, persian):
-        return persian if fa else en
+    def t(en, persian=None):
+        return persian if fa and persian else en
 
     def num(value):
         return str(value).translate(str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")) if fa else str(value)
@@ -285,7 +293,14 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
             events.append((request["at"], request["by"], request["reason"]))
     if state in ("declined", "accepted", "partial"):
         steps.append((max(r["closed"] for r in rows), status))
-    if type(change.get("released_version")) is int and accepted:
+    if not public and (sp := release_status.paper(store, fid)):
+        for item in release_status.listing(sp, threads):
+            if item["number"] != number:
+                continue
+            result = (t("Released in version ") + num(item["version"])
+                      if item["version"] else t("Accepted, not yet released"))
+            steps.append(("", t("Paragraph", "بند") + " " + num(item["paragraph"]) + " · " + result))
+    elif not features.enabled(store.cfg, "release_status") and type(change.get("released_version")) is int and accepted:
         steps.append(("", t("In the paper since version ", "از نگارش ") + num(change["released_version"])))
 
     def card(n, old, new, result=""):
@@ -345,7 +360,10 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
     page += f'</div><aside><h2>{t("Where it stands", "وضعیت")}</h2><ol>'
     for at, what in steps:
         page += f'<li>{what} <time>{num(at[:10])}</time></li>'
-    page += "</ol><h2>" + t("Who decides", "چه کسی تصمیم می‌گیرد") + "</h2><p>"
+    page += "</ol>"
+    if not public and advice.enabled(store, fid):
+        page += advice.panel(store, user, fid, change, role, stamp(store, user, fid, change, rows), t)
+    page += "<h2>" + t("Who decides", "چه کسی تصمیم می‌گیرد") + "</h2><p>"
     page += t("The paper’s author decides. Only a separate release makes a change public.",
               "نویسندهٔ مقاله تصمیم می‌گیرد. تغییر تنها پس از انتشار نگارش تازه عمومی می‌شود.")
     return page + "</p></aside></section></main></html>"

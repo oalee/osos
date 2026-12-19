@@ -35,7 +35,7 @@ except Exception:   # the word list is optional for the editor; publishing refus
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-import marks, inbox, decisions, proposal_page
+import marks, inbox, decisions, proposal_page, release_status, review_session, following
 from say import reader_reports, join_requests, receipts
 
 REPORT_FORMS = {"/api/reader-reports/form", "/api/reader-reports/status"}
@@ -688,6 +688,8 @@ class Store:
                     continue
                 if (root / rel).is_file() and not any(x.startswith(".") for x in Path(rel).parts) and not self.hidden_for(user, label, rel):
                     out.append({"id": f"{label}/{rel}", "root": label, "path": rel, "title": self.file_title(root / rel)})
+                    if release_status.paper(self, label + "/" + rel):
+                        out[-1]["release_status"] = True
                     if features.enabled(self.cfg, "proposal_pages") and label in self.review_papers and rel == self.review_papers[label]["doc"]:
                         out[-1]["proposal_slug"] = self.review_papers[label]["slug"]
         return out
@@ -1414,6 +1416,8 @@ class Store:
             t.pop("mark", None)   # the exact submitted mark stays on the server
             t.pop("account_credit", None)
             t.pop("restore", None)
+            for private in ("requests", "accepted_file", "before_file", "changed_blocks"):
+                t.pop(private, None)
             if "fixes" in t and not (features.enabled(self.cfg, "proposal_links") and features.enabled(self.cfg, "issue_lists")):
                 t.pop("fixes", None)
             t["anchored"] = t["id"] in present
@@ -2247,6 +2251,18 @@ class Store:
             self.flush(fid)   # what others typed so far is committed as their own work first
             cur = self.document(fid, p)
             th = self.threads.load(fid)
+            if "review_revision" in d:
+                if not review_session.eligible(self, fid) or dict(inbox.allowed(self, user)).get(fid) != "author":
+                    raise Api(404, "Not found")
+                change = th.get(str(d.get("proposal")))
+                if (len(tids) != 1 or not change or change["kind"] != "change" or change["status"] != "open"
+                        or change["uid"] == user["id"] or tids[0] not in change["suggestions"]
+                        or th.get(tids[0], {}).get("change") != change["id"]
+                        or d["review_revision"] != review_session.revision(fid, cur, change, proposals.parts(th, change))):
+                    raise Api(409, "Refresh to review the current text.", stale=True)
+            if (features.enabled(self.cfg, "review_session")
+                    and len({th.get(t, {}).get("change") for t in tids}) > 1):
+                raise Api(409, "Review one proposal at a time.")
             for tid in tids:
                 t = th.get(tid)
                 if not t or t.get("kind") != "suggestion" or not t.get("change"):
@@ -2290,6 +2306,9 @@ class Store:
             now = review.now()
 
             decided = []
+            snapshot = {}
+            if status == "accepted" and release_status.paper(self, fid):
+                snapshot = release_status.snapshot(cur, new)
 
             def fn(th2):
                 for tid in tids:
@@ -2298,6 +2317,7 @@ class Store:
                         raise Api(409, "This was already decided. Reload to see the latest.", stale=True)
                     t["status"] = status; t["closed_by"] = name; t["closed"] = now
                     decided.append(t)
+                    t.update(snapshot)
                     if reason: t["reason"] = reason
                     if status == "accepted": t["landed"] = " ".join((t.get("new_plain") or "").split())
                 for c in {th2[i].get("change") for i in tids}:
@@ -2788,6 +2808,22 @@ def make_handler(store, port, public_host):
                     return self.send(200, paper_work.request(store, usr, q, Api))
                 if u.path == "/api/comments":
                     return self.send(200, comments.request(store, usr, q, False, Api))
+                if u.path == "/api/follow":
+                    return self.send(200, following.request(store, usr, q, False, Api))
+                if u.path == "/api/release-status":
+                    fid = q.get("id", "")
+                    paper = release_status.paper(store, fid)
+                    person = features.identity(usr)
+                    if (not paper or not person.id or person.ai or person.id == "local"
+                            or person.role(paper["label"]) not in ("author", "reviewer")
+                            or any(usr.get(k) for k in ("revoked", "guest", "disabled", "sandbox", "local"))
+                            or auth.expired(usr) or not store.can_open(usr, paper["label"])
+                            or store.hidden_for(usr, paper["label"], paper["doc"])):
+                        raise Api(404, "Not found")
+                    store.resolve(fid, usr)
+                    with store.lock, review._LOCK:
+                        threads = store.threads.load(fid)
+                    return self.send(200, {"accepted": release_status.listing(paper, threads)})
                 if u.path == "/api/inbox":
                     if not inbox.available(store, usr):
                         raise Api(404, "Not found")
@@ -2804,6 +2840,19 @@ def make_handler(store, port, public_host):
                     if q == {"count": "1"}:
                         view = inbox.project(store, usr, count_only=True)
                         return self.send(200, {} if view["errors"] else {"waiting": len(view["waiting"])})
+                    if set(q) == {"id", "review"} and review_session.eligible(store, q["id"]):
+                        fid = q["id"]
+                        if dict(inbox.allowed(store, usr)).get(fid) != "author":
+                            raise Api(404, "Not found")
+                        require_decider(usr, fid)
+                        _, _, path = store.resolve(fid, usr)
+                        with store.lock, review._LOCK:
+                            threads = store.threads.load(fid)
+                            change = threads.get(q["review"])
+                            if (not change or change["kind"] != "change" or change.get("uid") == usr["id"]
+                                    or change["status"] not in ("open", "decided", "withdrawn", "returned")):
+                                raise Api(404, "Not found")
+                            return self.send(200, review_session.detail(store, fid, path, threads, change))
                     if set(q) == {"id", "proposal"} and dict(inbox.allowed(store, usr)).get(q["id"]) == "author":
                         store.resolve(q["id"], usr)
                         with store.lock, review._LOCK:
@@ -3009,6 +3058,11 @@ def make_handler(store, port, public_host):
                     return self.send(200, {"id": uid, "pseudonym": "Invited contributor" if usr.get("account") else pseudonym.get(root, uid), "role": role, "root": root, "token": token})
                 if path != "/api/presence" and not limits.ok(("w", usr["id"]), 60):
                     raise Api(429, "Too many changes in a minute. Wait a few seconds.")
+                if path == "/api/follow":
+                    if (origin != "https://" + self.headers.get("Host", "")
+                            or self.headers.get_content_type() != "application/json"):
+                        raise Api(403, "Bad origin or content type")
+                    return self.send(200, following.request(store, usr, d, True, Api))
                 if path == "/api/inbox/decide":
                     if not decisions.enabled(store):
                         raise Api(404, "Not found")
@@ -3071,7 +3125,8 @@ def make_handler(store, port, public_host):
                 if path == "/api/promote":
                     return self.send(200, store.promote(d.get("id"), usr, d.get("tid") or "", d.get("title"), d.get("addresses"), bool(d.get("write"))))
                 if path == "/api/changedecide":
-                    return self.send(200, store.change_decide(d.get("id"), usr, d))
+                    result = store.change_decide(d.get("id"), usr, d)
+                    return self.send(200, {"ok": True} if "review_revision" in d else result)
                 if path == "/api/changeundo":
                     return self.send(200, store.change_undo(d.get("id"), usr, d.get("token")))
                 if path == "/api/decide":

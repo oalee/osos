@@ -21,8 +21,8 @@ def key(name):
     return unicodedata.normalize("NFKC", " ".join(name.split())).casefold()
 
 
-def enabled(store, fid):
-    if not all(features.enabled(store.cfg, flag) for flag in ("mentions", "inbox")):
+def enabled(store, fid, flag="mentions"):
+    if not all(features.enabled(store.cfg, flag) for flag in (flag, "inbox")):
         return False
     label, _, doc = fid.partition("/")
     paper = store.review_papers.get(label)
@@ -72,8 +72,8 @@ def agents(store, label):
                 yield name, uid
 
 
-def directory(store, user, fid):
-    if not enabled(store, fid) or not allowed(store, fid, user):
+def directory(store, user, fid, *, flag="mentions"):
+    if not enabled(store, fid, flag) or not allowed(store, fid, user):
         return {}
     # Only names already shown on this paper, bound to the same person.
     # No enumeration of accounts, unused invitations or previous pen names.
@@ -85,7 +85,7 @@ def directory(store, user, fid):
         visible.update((m.get("uid"), m.get("who")) for m in t.get("messages", []))
     by_name = defaultdict(list)
     for u in people({uid for uid, _ in visible if uid}):
-        if u and allowed(store, fid, u):
+        if u and allowed(store, fid, u) and (flag == "mentions" or features.identity(u).role(fid.partition("/")[0]) == "reviewer"):
             name = store.nm(u, fid)
             if (u["id"], name) in visible:
                 by_name[key(name)].append((name, u["id"], False))

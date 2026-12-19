@@ -6,18 +6,24 @@ import json
 from pathlib import Path
 import sqlite3
 
+import advice
 import auth
 import features
+import following
 import mentions
 import proposals
 import review
+import review_session
 from say import join_requests, notes
 
 
 def available(store, user):
     if (not features.enabled(store.cfg, "inbox") or not user or user.get("guest")
-            or user.get("sandbox") or user.get("local") or user.get("revoked")):
+            or user.get("sandbox") or user.get("local") or user.get("revoked")
+            or user.get("disabled") or auth.expired(user)):
         return False
+    if user.get("account") and following.enabled(store, user):
+        return True
     person = features.identity(user)
     return bool(person.id and person.id != "local" and not person.ai and any(
         person.role(label) == "author" or
@@ -141,6 +147,8 @@ def outcomes(store, uid, current, opening):
     path = store.review_dir / "outcomes.sqlite"
     if path.exists():
         with closing(database(store)) as db, db:
+            if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='outcomes'").fetchone():
+                return list(rows.values())
             if opening in current:
                 db.execute("UPDATE outcomes SET opened=1 WHERE recipient=? AND event=?", (uid, opening))
             for key, details, opened in db.execute(
@@ -157,6 +165,7 @@ def project(store, user, opening=None, *, count_only=False, sources=None):
     documents = dict(allowed(store, user))
     numbered = features.enabled(store.cfg, "proposal_inbox") and features.enabled(store.cfg, "proposal_pages")
     proposal_details = {}
+    order = []
     progress = {}
     tests = set()
     if documents:
@@ -171,6 +180,16 @@ def project(store, user, opening=None, *, count_only=False, sources=None):
     def add(fid, t, threads):
         kind, tid = t["kind"], t["id"]
         owner = t.get("uid")
+        if (kind == "change" and t.get("number") and advice.enabled(store, fid)
+                and documents[fid] == "reviewer" and mentions.allowed(store, fid, user)
+                and (ask := advice.pending(t, uid)) and not ask["ai"]):
+            waiting[fid, tid] = dict(kind="change", fid=fid, tid=tid, state="asked",
+                                     actor=ask["by"], at=stamp(ask["at"]), summary=t["title"],
+                                     number=t["number"], slug=store.review_papers[fid.partition("/")[0]]["slug"])
+            return
+        if (not count_only and kind == "change" and documents[fid] == "author" and owner != uid
+                and review_session.eligible(store, fid) and review_session.outstanding(t)):
+            order.append(dict(fid=fid, tid=tid, at=stamp(t.get("sent_at") or t["created"])))
         grouped = numbered and kind == "suggestion" and threads.get(t.get("change"), {}).get("number")
         latest = None
         if not count_only and not (numbered and kind == "change" and t.get("number")):
@@ -352,7 +371,15 @@ def project(store, user, opening=None, *, count_only=False, sources=None):
             row["paper"] = row["fid"].partition("/")[0]
             if (row["fid"], row.get("change")) in progress:
                 row["partial"] = progress[row["fid"], row["change"]]
-    return dict(waiting=sorted(waiting.values(), key=lambda r: r["at"]),
+    extra = {}
+    if following.enabled(store, user):
+        try:
+            extra["following"] = following.events(store, user)
+        except (OSError, ValueError, TypeError, KeyError, sqlite3.Error):
+            errors.add("following")
+    if order:
+        extra["review_order"] = sorted(order, key=lambda x: (x["at"], x["fid"], x["tid"]))
+    return dict(**extra, waiting=sorted(waiting.values(), key=lambda r: r["at"]),
                 yours=sorted(yours, key=lambda r: -r["at"]), errors=sorted(errors))
 
 

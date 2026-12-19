@@ -13,6 +13,7 @@ from urllib.parse import parse_qs, urlencode, urlparse
 import accounts
 import auth
 import contributions
+import following
 import proposal_checks
 import identity as ids
 
@@ -81,6 +82,8 @@ def me(request, store):
         ready = not db.execute("SELECT dirty FROM accounts WHERE id=?", (user["id"],)).fetchone()[0]
         scopes = contributions.moderators(store, user)
         extra = {"moderation": contributions.waiting(db, scopes, count=True)} if scopes else {}
+    if following.enabled(store, user):
+        extra["follow_inbox"] = True
     return request.send(200, dict(signed_in=True, handle=user["account"], display_name=user["name"],
                                   test_account=user["test"], waiting=waiting, can_decide=can_decide, can_edit=bool(available),
                                   profile_ready=ready, logout_csrf=csrf(nonce, session, "logout"), **extra), headers=headers)
