@@ -136,7 +136,7 @@ home:
         text: New discoveries, such as the magnetism kept in old rocks, give it strong support. Geology accepts it, decades after
           Wegener died.
       source: {text: "Sources: NASA Earth Observatory, Alfred Wegener (2001); Wikipedia, Alfred Wegener (read 2026-12-18)", href: "https://science.nasa.gov/earth/earth-observatory/alfred-wegener"}
-    # The example and its links come from design.cycle in site/how-it-works.yml.
+    # The diagram and its links come from design.flow in site/how-it-works.yml.
     system:
       h: How OSOS works
       links:

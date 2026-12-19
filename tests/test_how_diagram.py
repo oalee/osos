@@ -1,13 +1,9 @@
-"""Offline regression tests. Run python3 -B tests/test_how_diagram.py."""
-import ast
+"""Offline system diagram regressions. Run python3 -B tests/test_how_diagram.py."""
 import gzip
 from pathlib import Path
-import subprocess
 import sys
-import tempfile
 import unittest
 from unittest.mock import patch
-from urllib.parse import urlsplit
 
 from bs4 import BeautifulSoup
 import yaml
@@ -15,109 +11,123 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import contribute_page
-import fa_check
 import how_page
-import problems
-
-PROBLEM = 'research-behind-paywalls'
-SOURCE = f'site/problems/{PROBLEM}.yml'
+import landing_home
 
 
-def parse(path):
-    return BeautifulSoup(path.read_text(encoding='utf-8'), 'html.parser')
+def parse(html):
+    return BeautifulSoup(html, 'html.parser')
 
 
-class Cycle(unittest.TestCase):
+def render(lang):
+    cfg = yaml.safe_load((ROOT / 'site/landing.yml').read_text())
+    home = dict(cfg['home'], provenance=cfg['home_provenance'], _langs=['en', 'fa'])
+    return (parse(landing_home.page(home, lang, '<video></video>', None, None)),
+            parse(how_page.page(how_page.config(), lang)))
+
+
+class SystemDiagram(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        tmp = tempfile.TemporaryDirectory()
-        cls.addClassCleanup(tmp.cleanup)
-        cls.dist = Path(tmp.name) / 'html'
-        for lang in ('en', 'fa'):
-            (cls.dist / lang).mkdir(parents=True)
-        for script in ('landing.py', 'how_page.py'):
-            subprocess.run([sys.executable, '-B', ROOT / 'tools' / script, cls.dist], check=True)
-        cls.home = {l: parse(cls.dist / l / 'index.html') for l in ('en', 'fa')}
-        cls.how = {l: parse(cls.dist / l / 'how-it-works/index.html') for l in cls.home}
+        cls.home, cls.how = render('en')
+        cls.section = cls.home.select_one('section[aria-labelledby=h-sys]')
+        cls.flow = cls.section.select_one('.hs')
+        cls.parts = cls.flow.select('ol[role=list] > li')
+        cls.css = (ROOT / 'shell/how-system.css').read_bytes()
 
-    def test_one_sequence_and_both_guides(self):
-        for lang, page in self.home.items():
-            fa = lang == 'fa'
-            section = page.select_one('section[aria-labelledby=h-sys]')
-            cycle = section.select_one('.hc')
-            self.assertEqual(cycle, self.how[lang].select_one('#design .hc'))
-            self.assertEqual(len(page.select('.ld-steps > li')), 4)
-            self.assertTrue(page.select_one('#video'))
-            self.assertEqual([a['href'] for a in section.select('.ld-gos a')],
-                             [f'/{lang}/how-it-works/{suffix}' for suffix in ('', '#parts')])
-            self.assertEqual(len(cycle.select('ol[role=list] > li > a[href]')), 6)
-            self.assertEqual([mark.text for mark in cycle.select('.hc-mark')],
-                             list('۱۲۳۴۵۶' if fa else '123456'))
-            self.assertFalse(cycle.select('[tabindex], [hidden], script, img, a button, a .gl'))
-            self.assertTrue(cycle.select_one('.gl[data-term=git]'))
-            for svg in cycle.select('svg'):
-                self.assertEqual(svg['focusable'], 'false')
-                self.assertTrue(svg.get('aria-hidden') == 'true' or svg.find_parent(attrs={'aria-hidden': 'true'}))
-            for doc in (page, self.how[lang]):
-                self.assertEqual(doc.html['dir'], 'rtl' if fa else 'ltr')
-                self.assertEqual(len(doc.select('link[href="/en/_app/how-cycle.css"]')), 1)
-                self.assertFalse(doc.select('.ld-map, .hw-fig'))
-            self.assertNotRegex(cycle.text, r'/home/|/tmp/|file:|\b[A-Z]+-\d+\b')
-            if fa:
-                self.assertFalse(fa_check.check(f'<html lang="fa" dir="rtl">{cycle}</html>')['counts'])
-                self.assertNotRegex(cycle.text, '[0-9]')
-                self.assertIn('هوش مصنوعی', cycle.select_one('.hc-label').text)
-            else:
-                self.assertIn('AI', cycle.select_one('.hc-label').text)
-                self.assertEqual([a.find(string=True, recursive=False).strip() for a in section.select('.ld-gos a')],
-                                 ['How OSOS works', 'The system design'])
+    def test_one_list_on_both_pages(self):
+        self.assertEqual(self.flow, self.how.select_one('#design .hs'))
+        for page in (self.home, self.how):
+            self.assertEqual(len(page.select('.hs')), 1)
+            self.assertEqual(len(page.select('link[href="/en/_app/how-system.css"]')), 1)
+            self.assertFalse(page.select('.hc, [href$="/how-cycle.css"]'))
+        self.assertTrue(self.home.select_one('#video video'))
+        self.assertEqual(len(self.home.select('.ld-steps > li')), 4)
+        self.assertEqual([a['href'] for a in self.section.select('.ld-gos a')],
+                         ['/en/how-it-works/', '/en/how-it-works/#parts'])
+        self.assertTrue(self.how.select_one('#parts'))
+        self.assertTrue(self.how.select_one('#recursive a[href="/en/decisions/#opening-writing"]'))
 
-    @patch.object(problems, 'messages', return_value=[])
-    def test_follow_the_edit(self, _messages):
-        data = yaml.safe_load((ROOT / SOURCE).read_text())
-        contribute_page.build(self.dist)
-        for lang, home in self.home.items():
-            fact = 'دست‌کم ۲۸٪' if lang == 'fa' else 'at least 28%'
-            problem = BeautifulSoup(problems.page(data, {}, {}, lang=lang), 'html.parser')
-            self.assertIn(fact, problem.select_one('#known').text)
-            self.assertTrue(problem.select_one('#known .unk'))
-            cycle = home.select_one('.hc')
-            draft, revision = cycle.select('.hc-text strong')
-            self.assertNotIn(fact, draft.text.lower())
-            self.assertIn(fact, revision.text.lower())
-            self.assertTrue(cycle.select_one('li:last-child .hc-next').text.endswith(('?', '؟')))
-            expected = [f'/{lang}/problems/{PROBLEM}/', f'/{lang}/contribute/#platform',
-                        f'/{lang}/problems/{PROBLEM}/#known', f'/{lang}/decisions/',
-                        '/git/osos/osos/commits/branch/main/' + SOURCE,
-                        f'/{lang}/problems/{PROBLEM}/#known', f'/{lang}/how-it-works/#recursive']
-            self.assertEqual([a['href'] for a in cycle.select('a')], expected)
-            pages = {f'/{lang}/contribute/': parse(self.dist / lang / 'contribute/index.html'),
-                     f'/{lang}/how-it-works/': self.how[lang], f'/{lang}/problems/{PROBLEM}/': problem}
-            for a in home.select('section[aria-labelledby=h-sys] a'):
-                url = urlsplit(a['href'])
-                if url.fragment:
-                    self.assertTrue(pages[url.path].find(id=url.fragment), a['href'])
-        self.assertTrue((ROOT / 'reader/src/pages/[lang]/decisions/index.astro').is_file())
+    def test_every_part_and_destination_in_reading_order(self):
+        targets = [
+            ('inputs', '/en/questions/', '/en/ideas/', '/en/problems/'),
+            ('people', '/en/people/', '/account/signup/'),
+            ('projects', '/en/projects/', '/en/papers/'),
+            ('proposals', '/en/contribute/#paper'),
+            ('checks', '/en/contribute/review/'),
+            ('decisions', '/en/decisions/'),
+            ('releases', '/versions/', '/en/papers/open-science-civic-tech/changes/', '/git/osos'),
+        ]
+        for item, (key, *urls) in zip(self.parts, targets, strict=True):
+            with self.subTest(key=key):
+                self.assertEqual(item['class'], ['hs-' + key])
+                self.assertEqual(item.select_one('a.hs-name')['href'], urls[0])
+                self.assertEqual([a['href'] for a in item.select('a[href]')], urls)
+                self.assertTrue(item.select_one('.hs-caption').get_text(strip=True))
+                self.assertTrue(all(a.get_text(strip=True) for a in item.select('a')))
+        cfg = contribute_page.read('contribute.yml')
+        guide = parse(contribute_page.page(cfg, 'en', 7, True, True))
+        self.assertTrue(guide.select_one('#paper [data-paper=open-science-civic-tech]'))
+        checks = parse(contribute_page.page(cfg, 'en', 7, True, True, selected='review'))
+        self.assertTrue(checks.select_one('[data-action=reproduce]'))
+        self.assertTrue(checks.select_one('[data-action=review]'))
 
-    def test_search_text_and_translation(self):
+    def test_flow_and_limits_are_in_the_text(self):
+        self.assertIn('AI can draft. Only people decide.', self.flow.select_one('.hs-intro').text)
+        self.assertIn('by invitation', self.flow.select_one('.hs-access').text)
+        for part, terms in zip(self.parts, (
+            ('ideas', 'problems', 'questions', 'topic'),
+            ('account', 'profile', 'sign up', 'free'),
+            ('git repository', 'online editor', 'co-write', 'live', 'comments', 'suggestions'),
+            ('private copy', 'fork', 'propose changes', 'pull request'),
+            ('reviews', 'sources', 'error reports', 'reproduction reports'),
+            ('maintainers', 'accept all or part', 'ask for changes', 'credit', 'accepted words'),
+            ('site and paper versions', 'paragraph', 'public releases', 'history', 'git mirrors', 'developers'),
+        ), strict=True):
+            for term in terms:
+                self.assertIn(term, part.get_text(' ', strip=True).lower())
+        self.assertIn('new questions', self.flow.select_one('.hs-feedback').text)
+        self.assertNotRegex(str(self.flow), r'paywalls|28%|/edit/|wlf|/home/|/tmp/|file:|\b[A-Z]+-\d+\b')
+
+    def test_static_reading_keyboard_and_budget(self):
+        self.assertEqual((self.flow['lang'], self.flow['dir']), ('en', 'ltr'))
+        self.assertFalse(self.flow.select('[tabindex], [hidden], [aria-hidden], img, svg, [onclick], a .gl, a button'))
+        self.assertEqual(len(self.flow.select('.gl[data-term=git]')), 1)
+        self.assertNotIn('data-how', self.flow.attrs)
+        self.assertEqual(len(self.flow.select('script')), 1)
+        self.assertIn('get("how")==="b"', self.flow.script.string)
+        self.assertIn(b':focus-visible', self.css)
+        self.assertNotRegex(self.css, rb'url\(|animation|transition|#[a-fA-F0-9]{3,6}\b')
+        self.assertLess(len(gzip.compress(self.css)) + len(gzip.compress(str(self.flow).encode())), 4096)
+
+    def test_search_text_and_paused_language(self):
         cfg = how_page.config()
         md = (ROOT / 'site/how-it-works.md').read_text()
-        po = (ROOT / 'locales/fa/LC_MESSAGES/how-it-works.po').read_text()
-        translations = {}
-        for entry in po.split('\n\n'):
-            if '\nmsgid ' in entry and 'fuzzy' not in entry:
-                a, b = entry.split('\nmsgid ', 1)[1].split('\nmsgstr ')
-                translations[ast.literal_eval('(' + a + ')')] = ast.literal_eval('(' + b + ')')
-        for en, fa in zip(*(how_page.cycle_words(cfg[l]['design']['cycle']) for l in self.home), strict=True):
-            self.assertIn(en, md)
-            self.assertEqual(translations[en], fa)
+        self.assertNotIn('Imagine an edit', md)
+        for line in how_page.diagram_words(cfg['en']['design']):
+            self.assertIn(line, md)
+            self.assertNotIn('](', line)
+        # A partial translation must never pair unrelated paragraphs by position.
+        home, how = render('fa')
+        self.assertEqual(home.select_one('.hc'), how.select_one('#design .hc'))
+        for page in (home, how):
+            self.assertTrue(page.select_one('html[dir=rtl] .hc'))
+            self.assertTrue(page.select_one('link[href="/en/_app/how-cycle.css"]'))
+            self.assertFalse(page.select('.hs'))
+        with (patch.object(how_page, 'config', return_value=cfg),
+              patch.object(how_page, 'open') as output, patch('builtins.print')):
+            how_page.text()
+        output.assert_called_once_with(str(ROOT / 'site/how-it-works.md'), 'w', encoding='utf-8')
+        output.return_value.write.assert_called_once_with(md)
 
-    def test_small_static_component(self):
-        css = (self.dist / 'en/_app/how-cycle.css').read_bytes()
-        self.assertIn(b':focus-visible', css)
-        self.assertNotIn(b'url(', css)
-        for page in self.home.values():
-            self.assertLess(len(gzip.compress(css)) + len(gzip.compress(str(page.select_one('.hc')).encode())), 4096)
+    def test_caption_markup_is_restricted_and_direction_is_local(self):
+        t = how_page.config()['en']
+        t['dir'] = 'rtl'
+        t['design']['flow']['parts'][0]['text'] = '<b>test</b> [x](//example.org) [y](javascript:bad) [z](/safe/)'
+        flow = parse(how_page.diagram(t, 'xx'))
+        self.assertTrue(flow.select_one('.hs[dir=rtl][lang=xx]'))
+        self.assertFalse(flow.select('b'))
+        self.assertEqual([a['href'] for a in flow.select('.hs-inputs .hs-caption a')], ['/safe/'])
 
 
 if __name__ == '__main__':
