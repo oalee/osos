@@ -114,6 +114,7 @@ echo 'Privacy gate: all 0.'
             import server
         store = Mock()
         store.proposals = self.config()
+        store.cfg = {}
         mark = "{~~before~>SyntheticAccount~~}{>>s123456<<}"
         src = self.write(DOC, mark)
         store.resolve.return_value = ("Paper", self.repo, src)
