@@ -356,9 +356,9 @@
       if (!sheet.open) for (const d of options.querySelectorAll('details[open]')) if (!d.contains(e.target)) d.open=false
     })
     form.hidden=false
-    $('.item-map').hidden=false
-    finder.hidden=false
-    finder.suggest=async text=>{
+    if ($('.item-map')) $('.item-map').hidden=false
+    if (finder) finder.hidden=false
+    if (finder) finder.suggest=async text=>{
       await (loading ||= load())
       const q=norm(text)
       if (!q) return []
@@ -379,12 +379,12 @@
       }
       return results
     }
-    finder.onsubmit=e=>{
+    if (finder) finder.onsubmit=e=>{
       e.preventDefault()
       navigate(changed('q',finder.elements.q.value))
       $('#matches-list').focus()
     }
-    $('.browse').hidden=true
+    if (finder && $('.browse')) $('.browse').hidden=true
   }
   function updateCounts({matches,facets}) {
     if (!form) return
