@@ -554,3 +554,5 @@ dialog.copy-update { color: var(--ink); width: min(760px, 94vw); overflow-wrap: 
 .copy-update .update-actions { border: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .copy-update [role=status] { margin-inline-end: auto; }
 .copy-update .btn { white-space: normal; }
+
+.mention-picker { max-width: 100%; min-height: 2.75rem; font: inherit; margin-block: .35rem; }

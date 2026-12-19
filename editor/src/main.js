@@ -9,7 +9,7 @@ import './inbox.css';
 import { forYou } from './inbox.mjs';
 import { paperTasks } from './paper-tasks.mjs';
 import { destination, resumeState, publishedParagraph, focusParagraph } from './paper-work.mjs';
-import { commentPaper, sharedPaper, selection, openComments } from './comments.js';
+import { mentionPicker, commentPaper, sharedPaper, selection, openComments } from './comments.js';
 import { createRich, collectItems, resolveSuggestion, removeComment, removeThread, ensureSuggestionIds, findQuote, commentTarget, markComment, textAround } from './rich.js';
 import { createSource, renderPreview } from './source.js';
 import { findCritic, resolveItem, markupFor, splitComment, parseComment, COMMENT_SEP, cleanComment, ensureIds, newId, addCommentMark, ID_RE, removeThreadMark } from './critic.js';
@@ -259,7 +259,8 @@ function replyBox(t, onSend) {
   ta.addEventListener('input', () => { S.drafts[t.id] = ta.value; ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; });
   ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); const v = ta.value.trim(); if (v) { delete S.drafts[t.id]; onSend(v); } } if (e.key === 'Escape') ta.blur(); });
   ta.addEventListener('click', (e) => e.stopPropagation());
-  return ta;
+  const picker = mentionPicker(el, ta, S.mentions, lang);
+  return picker ? el('div', {}, picker, ta) : ta;
 }
 const STATE_LABEL = { open: ui('Open'), answered: ui('Answered'), closed: ui('Closed'), settled: ui('Settled'), accepted: ui('Accepted'), declined: ui('Declined') };
 const CLOSE_LABEL = { comment: ui('Resolve'), question: ui('Close'), error: ui('Mark settled'), claim: ui('Mark settled'), idea: ui('Close') };
@@ -1016,6 +1017,7 @@ async function openSendForm() {
   const done = rest.length ? el('p', { class: 'hint' }, rest.map((x) => ui`Change ${x.n}: ${WAITING[x.state]}`).join(' · ')) : null;
   const memberProposal = isPaper() && S.me.account;
   const heading = proposeLabel();
+  const dialogTitle = heading;
   const go = el('button', { class: 'btn primary', id: 'fr-send', type: 'submit' }, heading);
   const form = el('form', { class: 'modal send', role: 'dialog', 'aria-label': heading, novalidate: true },
     el('h3', {}, heading), el('p', {}, memberProposal
@@ -1028,6 +1030,21 @@ async function openSendForm() {
     el('h4', {}, ui('Who wrote it?')), el('label', { class: 'chk' }, ai, ui(' An AI wrote or rewrote part of this')), aiRow,
     el('p', { class: 'hint' }, isPaper() ? ui`They read it under your name, ${S.me.name}. Please do not write private details or accounts.` : ui`They read it under your made-up name, ${S.me.name}. Please do not write names of people or accounts.`),
     err, el('div', { class: 'row end' }, el('button', { type: 'button', class: 'btn ghost', onclick: closeModal }, ui('Cancel')), go));
+  const checkFirst = isPaper() && S.me.features?.proposal_checks;
+  const sendLabel = go.textContent;
+  const checkLabel = lang === 'fa' ? 'بررسی پیش از ارسال' : 'Check before sending';
+  const checks = el('ul', { role: 'status', tabindex: -1 });
+  let reviewed, generation = 0;
+  if (checkFirst) {
+    err.before(checks);
+    go.textContent = checkLabel;
+    form.addEventListener('input', () => {
+      generation++;
+      reviewed = null;
+      checks.replaceChildren();
+      go.textContent = checkLabel;
+    });
+  }
   let fixes;
   if (workSlug() && S.me.features?.proposal_links) {
     try {
@@ -1059,7 +1076,23 @@ async function openSendForm() {
     if (none >= 0) return fail(ui('Choose at least one paragraph for this claim.'), rows[none].querySelector('.cl-paras input'));
     go.disabled = true;
     try {
-      const r = await api('api/copy', { action: 'send', fixes: fixes?.value || undefined, copy: S.copy.label, title: title?.value, fingerprint: c.fingerprint, summary: summary.value, wording_only: wording.checked, claims, affects: [...form.querySelectorAll('.fr-aff:checked')].map((i) => i.value), ai: ai.checked, ai_model: ai.checked ? aiModel.value : '' });
+      const payload = { lang, fixes: fixes?.value || undefined, copy: S.copy.label, fingerprint: c.fingerprint, title: title?.value, summary: summary.value, wording_only: wording.checked, claims, affects: [...form.querySelectorAll('.fr-aff:checked')].map((i) => i.value), ai: ai.checked, ai_model: ai.checked ? aiModel.value : '' };
+      const signature = JSON.stringify(payload);
+      if (checkFirst && reviewed !== signature) {
+        const before = generation;
+        const response = await api('api/copy', { ...payload, action: 'check' });
+        go.disabled = false;
+        if (generation !== before) return;
+        checks.replaceChildren(...response.checks.map(line =>
+          el('li', {}, (line.passed ? '✓ ' : '⚠ ') + line.text)));
+        if (response.checks.find(line => line.check === 'privacy')?.passed) {
+          reviewed = signature;
+          go.textContent = sendLabel;
+        }
+        checks.focus();
+        return;
+      }
+      const r = await api('api/copy', { ...payload, action: 'send' });
       closeModal();
       toast((r.held ? (lang === 'fa' ? 'در صندوق خصوصی نویسنده است.' : 'Sent to the author’s private inbox.') : isPaper() ? ui('Sent. The author will read it and decide; everyone invited to this paper can see it.') : ui('Sent. Other guests can now read it and decide.')) + (r.both_wordings ? ui` ${r.both_wordings} paragraph${r.both_wordings > 1 ? 's were' : ' was'} also changed in the text since your copy was made; they see both wordings.` : '') + (r.unmapped ? ui` ${r.unmapped} claim link${r.unmapped > 1 ? 's point' : ' points'} to a paragraph that needs no decision.` : '') + (r.unplaced ? ui` ${r.unplaced} could not be placed in the text and is listed on its own.` : ''), 'ok', { label: isPaper() ? words.status : ui('Try reviewing your change'), fn: isPaper() ? () => window.open(statusUrl(r), '_blank', 'noopener') : tryReviewing });
       refreshCopyState();
@@ -1451,6 +1484,7 @@ async function openFile(id, opts = {}) {
     if (PHONE()) document.body.classList.add('nofiles');
     S.id = id; refreshAsk();   // after S.id is set: refreshAsk reads it (J1: the button was missing on the first document)
     if (rootOf(id) !== S.root && S.roots.includes(rootOf(id))) setRoot(rootOf(id)); if (f.me_name) { S.me.name = f.me_name; setName(); } S.version = f.version; S.saved = f.text; S.baseText = f.text; S.since = f.since; S.sinceDismissed = false; S.highlight = []; S.sinceIdx = undefined; S.draft = null;
+    S.mentions = f.mentions;
     S.threads = Object.fromEntries((f.threads || []).map((t) => [t.id, t])); S.threadSig = JSON.stringify(f.threads || []);
     S.copyStatus = null; S.copy = f.copy || null; syncRole(); updateProposeUi();
     updateDiscussBtn(); updatePublishBtn(); showPaperTools();
@@ -1970,10 +2004,12 @@ async function proposalPage(id) {
   document.body.append(page);
   const grant = S.me.proposals;
   if (!isPaper()) return page.append(words.unavailable);
-  const request = await api('api/proposal?id=' + encodeURIComponent(id)).catch(() => null);
+  const request = await api('api/proposal?id=' + encodeURIComponent(id) + '&lang=' + lang).catch(() => null);
   if (!request || request.id !== id) return page.append(words.unavailable);
   page.append(el('a', { href: '/' + lang + '/papers/' + encodeURIComponent(grant.slug) + '/' }, words.back),
     el('h2', { dir: 'auto' }, request.summary));
+  if (request.checks) page.append(el('ul', {}, ...request.checks.map(line =>
+    el('li', {}, (line.passed ? '✓ ' : '⚠ ') + line.text))));
   if (request.held) page.append(el('strong', {}, ui('Held for a first look')));
   for (const row of request.paragraphs) {
     const comparison = el('div', { class: 'proposal-diff' });

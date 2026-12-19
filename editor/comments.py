@@ -9,6 +9,7 @@ import secrets
 import auth
 import contributions
 import features
+import mentions
 import proposals
 import review
 
@@ -118,7 +119,14 @@ def change(store, user, fid, folder, rows, threads, data, error):
         stamp["uid"] = user["id"]
     if action in ("create", "reply"):
         body = data.get("text")
-        if not isinstance(body, str) or not 1 <= len(body.strip()) <= 4000 or store.privacy_warn(body):
+        if not isinstance(body, str) or not 1 <= len(body.strip()) <= 4000:
+            raise error(400, "Check the message length and remove private words or handles.")
+        # Check the words even inside an address. The response cannot depend
+        # on whether an address resolves to an active participant.
+        scan = body
+        if action == "reply" and mentions.enabled(store, fid):
+            scan = mentions.ADDRESS.sub(lambda match: match[0][1:], body)
+        if store.privacy_warn(scan):
             raise error(400, "Check the message length and remove private words or handles.")
         stamp["text"] = body.strip()
     if action == "create":
@@ -141,6 +149,7 @@ def change(store, user, fid, folder, rows, threads, data, error):
         if not thread:
             raise error(404, "Unknown thread")
         if action == "reply" and thread["state"] == "open":
+            stamp.update(mentions.address(store, user, fid, stamp["text"]))
             thread["replies"].append(stamp)
         elif action in ("resolve", "reopen"):
             author = features.identity(user).role(fid.partition("/")[0]) == "author"
@@ -218,6 +227,7 @@ def request(store, user, data, write, error):
         thread.setdefault("mine", thread.get("uid") == user["id"])
         for post in (thread, *thread["replies"], thread.get("decision", {})):
             post.pop("uid", None)
+            post.pop("delivery", None)
         thread["anchor"], thread["match"] = locate(thread, rows)
         if not thread["anchor"]:
             plain = [dict(p, text=store.plain(p["text"])) for p in rows]
@@ -232,6 +242,8 @@ def request(store, user, data, write, error):
         for p in rows:
             p["plain"] = store.plain(p["text"])
     result = dict(paragraphs=rows, threads=sorted(threads, key=lambda t: t["time"]))
+    if shared:
+        result.update(mentions.picker(store, user, fid))
     if held:
         result["held"] = True
     return result
