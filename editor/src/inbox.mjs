@@ -9,6 +9,7 @@ const words = {
   change: ['Proposed change', 'تغییر پیشنهادی'], suggestion: ['Suggestion', 'پیشنهاد'],
   paragraph: ['Paragraph comment', 'نظر روی بند'], comment: ['Comment', 'نظر'],
   discussion: ['Discussion', 'گفت‌وگو'], reply: ['Reply', 'پاسخ'], join: ['Join requests', 'درخواست‌های عضویت'],
+  note: ['Private note', 'یادداشت خصوصی'], ai: ['An AI helped write this', 'هوش مصنوعی در نوشتن این متن کمک کرد'],
   report: ['Reader report', 'گزارش خواننده'], reports: ['Reader reports', 'گزارش‌های خوانندگان'],
   reviews: ['Changes and comments', 'تغییرها و نظرها'], paragraphs: ['Paragraph comments', 'نظرهای روی بندها'],
   outcomes: ['Decisions and replies', 'تصمیم‌ها و پاسخ‌ها'], copies: ['Your copies', 'رونوشت‌های شما'],
@@ -74,10 +75,11 @@ export function forYou({ api, el, navigate, name, fa, count }) {
       const when = age ? new Intl.RelativeTimeFormat(fa ? 'fa' : 'en').format(-age, 'day') : w('today');
       const title = [row.test && 'TEST', row.read === false && w('unread'), w(row.kind),
         row.state && w(row.state), row.para && w('para') + ' ' + row.para].filter(Boolean).join(' · ');
-      const entry = button(title, () => open(row, entry));
+      const entry = row.kind === 'note' ? el('article', {}, title) : button(title, () => open(row, entry));
       entry.className = 'for-you-row';
       const meta = [row.actor, row.paper, when, row.count && w('count') + ' ' + row.count].filter(Boolean);
       entry.append(el('small', {}, ...meta.map(x => el('bdi', {}, x))));
+      if (row.ai_model) entry.append(el('span', {}, w('ai') + ' · ', el('bdi', {}, row.ai_model)));
       if (row.summary) entry.append(el('span', { dir: 'auto' }, row.summary));
       body.append(entry);
     }

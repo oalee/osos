@@ -55,10 +55,10 @@ const grant = {kind:'paper', slug:'study'};
 const href = await link('study', grant);
 assert.ok(href.startsWith('/edit/#suggest=study&anchor=p-method-1'));
 assert.equal(new URLSearchParams(href.split('#')[1]).get('quote'), 'The first & second.');
-assert.equal(await link('other', grant), '/en/contribute/');
-assert.equal(await link('study', null), '/en/contribute/');
+assert.equal(await link('other', grant), '/en/contribute/?do=wording&on=%2Fen%2Fpapers%2Fother%2F%23p-method-1');
+assert.equal(await link('study', null), '/en/contribute/?do=wording&on=%2Fen%2Fpapers%2Fstudy%2F%23p-method-1');
 const civic = '/en/contribute/?paper=open-science-civic-tech#paper';
-assert.equal(await link('open-science-civic-tech', null, civic), civic);
+assert.equal(await link('open-science-civic-tech', null, civic), '/en/contribute/?do=wording&on=%2Fen%2Fpapers%2Fopen-science-civic-tech%2F%23p-method-1');
 assert.equal(await link('wlf-propaganda', {...grant, slug:'wlf-propaganda'}, civic), undefined);
 """)
 

@@ -5,6 +5,7 @@ import re
 import subprocess
 
 import yaml
+from contribution_door import context
 
 
 def accepted(root, dist, slug, rec):
@@ -81,8 +82,8 @@ def build(root, dist, slug, rec, activity):
                 link = f"/{lang}/contribute/?paper={slug}#paper"
                 label = tr("Propose a change · by invitation", "پیشنهاد تغییر · با دعوت")
             else:
-                link = f"/{lang}/contribute/"
-                label = tr("How to take part", "چطور مشارکت کنیم")
+                link = escape(context("en", "error", f"/en/papers/{slug}/"))
+                label = tr("Report an error", "گزارش خطا (به انگلیسی)")
             note = ""
             if key == "changes":
                 note = f'<p>{tr("Accepted", "پذیرفته‌شده")} {len(rows)} <span id="paper-waiting"></span></p>'

@@ -55,6 +55,14 @@ with sync_playwright() as p:
                     target = f'/{lang}/contribute/'
                     assert pg.locator('#osos-bar > .ob-contribute').is_visible() == (not phone)
                     assert pg.locator('#osos-bar > .ob-contribute').get_attribute('href') == target
+                    for tile in pg.locator('[data-tile]').all():
+                        tile.press('Enter')
+                        assert pg.locator('dialog[open] button:focus').count() == 1
+                        pg.keyboard.press('Tab')
+                        assert pg.locator('dialog[open] a:focus').count() == 1
+                        pg.keyboard.press('Escape')
+                        assert tile.evaluate('e => e === document.activeElement')
+                    pg.locator('#growth > summary').press('Enter')
                     assert pg.locator('.steps details[open]').count() == (2 if phone else 8)
                     if phone:
                         pg.locator('.ob-dockdoor[data-door="about"]').click()
@@ -63,14 +71,15 @@ with sync_playwright() as p:
                         pg.keyboard.press('Escape')
                         pg.locator('.steps summary').first.press('Enter')
                         assert pg.locator('.steps details').first.evaluate('e => e.open')
-                    assert pg.locator('main a, main summary').evaluate_all('els => els.every(e => e.offsetHeight >= 44)')
+                    assert pg.locator('main a:visible, main summary:visible').evaluate_all('els => els.every(e => e.offsetHeight >= 44)')
                 if k == "research": pg.screenshot(path="%s/bar-%s-%d.png" % (OUT, lang, w))
                 if u.endswith('/papers/open-science-civic-tech/') and w == 1366:
                     target = '/en/contribute/?paper=open-science-civic-tech#paper' if lang == 'en' else '/fa/contribute/#plain'
                     assert pg.locator('#paper-bar .rp-contribute').get_attribute('href') == target
                     for key in ('errors', 'changes'):
                         tab = pg.locator(f'a[data-tab="{key}"]')
-                        assert tab.get_attribute('href') == target
+                        assert tab.get_attribute('href') == (target if key == 'changes' else
+                            '/en/contribute/?do=error&on=%2Fen%2Fpapers%2Fopen-science-civic-tech%2F')
                         assert tab.locator('small').inner_text() == ('none yet' if lang == 'en' else 'هنوز موردی نیست')
                     assert pg.locator('a[data-tab="results"]').get_attribute('href') == f'/{lang}/papers/open-science-civic-tech/results/'
                     for key in ('discussion',):
@@ -79,7 +88,8 @@ with sync_playwright() as p:
                         tab.click()
                         panel = pg.locator('.rp-empty:visible')
                         assert panel.count() == 1 and panel.get_attribute('id') == 'paper-' + key
-                        assert panel.locator('a').get_attribute('href') == f'/{lang}/contribute/'
+                        assert panel.locator('a').get_attribute('href') == (
+                            f'/{lang}/contribute/?do=discussion&on=%2F{lang}%2Fpapers%2Fopen-science-civic-tech%2F')
                     pg.locator('.pv-cite summary').click()
                     pg.evaluate("()=>{Object.defineProperty(navigator,'clipboard',{value:{writeText:t=>window.copied=t}})}")
                     for button in pg.locator('.pv-cite button').all():

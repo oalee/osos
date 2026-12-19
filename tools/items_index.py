@@ -14,6 +14,7 @@ from urllib.parse import urlencode
 import yaml
 import problems
 import translate
+from contribution_door import context as contribution_link, live_kinds, status_page
 
 ROOT = Path(__file__).resolve().parents[1]
 PO = ROOT / 'locales/fa/LC_MESSAGES'
@@ -762,7 +763,9 @@ def item_page(dist,r,d,lang,source):
     title = local(r,'title',lang)
     base = f'/{lang}/{name}/'
     url = r['url'].replace('/en/',f'/{lang}/')
-    contribute = f'/{lang}/contribute/'
+    contribute = contribution_link(lang, 'unclear' if kind == 'question' else 'error', url)
+    intents = dict(sources='source', view='discussion', proposal='project',
+                   check='check', fa='translate', owner='maintain')
     back = '<nav class="item-back">'+anchor(base+'?area='+r['area'],label(lang,name)+' › '+label(lang,r['area']))+'</nav>'
     people = [tr(x) for x in d['people']]
     credits = [tr('Raised by')+' '+p for p in people]
@@ -775,13 +778,18 @@ def item_page(dist,r,d,lang,source):
     needs = ''
     gaps = r['needs'] if r['state'] in ('open','active') else []
     for gap in gaps:
-        mode = 'Not open yet' if gap in ('owner','view') else 'By invitation'
-        needs += '<li>'+anchor(contribute,label(lang,NEEDS[gap]))+' · '+tr(mode)+'</li>'
+        mode = 'Not open yet' if gap in ('owner','view','proposal') else 'By invitation'
+        if gap == 'sources':
+            mode = 'Open' if 'source' in live_kinds() else 'Not open yet'
+        needs += '<li>'+anchor(contribution_link(lang, intents[gap], url),label(lang,NEEDS[gap]))+' · '+tr(mode)+'</li>'
     if needs:
         needs = f'<details id="needs" open><summary>{tr("Needs")}</summary><ul>{needs}</ul></details>'
     help_available = set(gaps)-{'owner','view'}
     actions = ('<div class="actions">'+anchor('#needs',label(lang,'Help with this '+kind)) if help_available
                else '<div class="actions">'+anchor(contribute,label(lang,'How to take part')))
+    if help_available:
+        action = 'unclear' if kind == 'question' else 'error'
+        actions += ' ' + anchor(contribute, status_page.words()[lang]['forms']['note']['h'][action])
     actions += ' '+anchor(f'/{lang}/feeds/site.atom',label(lang,'Follow site'))
     actions += f' <button class="copy" hidden>{tr("Copy link")}</button></div>'
     overview = ''
@@ -861,6 +869,11 @@ def item_page(dist,r,d,lang,source):
              '</h2>'+overview+'</section><aside>'+needs+section('Details',side,opened=True)+'</aside></div></div>')
     end = '<div class="items item-parts">'+context+'</div>'
     if source:
+        # Astro emits canonical door links. Plain forms need the server URL
+        # on enabled builds because a static page cannot read its query.
+        if kind == 'question':
+            for key in live_kinds():
+                source = source.replace(esc(contribution_link(lang,key,url,())), esc(contribution_link(lang,key,url)))
         # Keep the existing question controls and station anchors. The new head owns the title.
         source = re.sub(r'<h1(\b[^>]*)>(.*?)</h1>',r'<h2\1>\2</h2>',source,count=1,flags=re.S)
         def block(content):

@@ -11,6 +11,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
+from contribution_door import context, notes
 from strip_critic import strip as strip_marks   # the editor's comments and pending suggestions never reach a built page (workspace slice 2)
 CSS = '<link rel="stylesheet" href="/en/_app/papers.css">'
 START, END = '<!-- research:start -->', '<!-- research:end -->'
@@ -97,6 +98,19 @@ def inline(text):
         return '[' + nums + m.group(2) + ']'
     text = re.sub(r'\[(\d+(?:, ?\d+)*)([^\]\[]*)\]', cite, text)
     return re.sub('\x00(\\d+)\x00', lambda m: keep[int(m.group(1))], text)
+
+
+def paragraph_actions(article, url):
+    if url != notes.PAPER:
+        return article
+    words = CONTRIBUTE['en']['forms']['note']['h']
+
+    def actions(match):
+        place = url + '#' + match[1]
+        links = ' · '.join(link(context('en', key, place), words[key])
+                           for key in ('error', 'wording', 'source'))
+        return match[0] + f'<div class="rp-note" data-pagefind-ignore>{links}</div>'
+    return re.sub(r'<p id="(p-[a-z0-9-]+)">.*?</p>', actions, article, flags=re.S)
 
 
 def slug_anchor(title):
@@ -230,11 +244,12 @@ def hub(dist, slug, p, lang, videos, allowed, article="", changes=False):
                 ('discussion', 'Discussion', 'گفت‌وگو')]
     entry = CONTRIBUTE[lang]
     improve = '/fa/contribute/#plain' if fa else f'/en/contribute/?paper={esc(slug)}#paper'
+    report = esc(context('en', 'error', p['url'])) if slug == 'open-science-civic-tech' else improve
     activity = ''.join(f'<a data-tab="results" href="/{lang}/papers/{esc(slug)}/results/">{tr(en, label)}</a>'
                        if key == 'results' and slug != 'wlf-propaganda' else
                        f'<a data-tab="{key}" href="/{lang}/papers/{esc(slug)}/{key}/">{tr(en, label)}</a>'
                        if key == 'questions' else
-                       f'<a data-tab="{key}" href="{improve}">{tr(en, label)} <small>{esc(entry["empty_tab"])}</small></a>'
+                       f'<a data-tab="{key}" href="{report if key == 'errors' else improve}">{tr(en, label)} <small>{esc(entry["empty_tab"])}</small></a>'
                        if key in ('errors', 'changes') else
                        f'<a data-tab="{key}" aria-disabled="true">{tr(en, label)}</a>'
                        for key, en, label in sections)
@@ -430,6 +445,7 @@ def build(dist):
             for item in p['questions']:
                 if f'id="s-{item["section"]}"' not in article:
                     raise ValueError(f'Missing section for {item["slug"]}')
+            article = paragraph_actions(article, url)
             assets = (link(url+p['source'], 'Manuscript')+' · '+link(p['git'],'Source files')+
                       ' · '+link('#revisions','Revisions'))
             page(dist, url, title, prefix+history_assets+f'<article>{info}<h1>{esc(title)}</h1>'+

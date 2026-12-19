@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 sys.path.insert(0, str(ROOT))
-from say import status_page
+from say import notes, status_page
+from tools import contribution_door as door
 
 
 def read(name):
@@ -45,7 +46,7 @@ def paper_cards(entries, t, steps, fmt):
     return ('' if opened else f"<p>{fmt(t['paper']['none'])}</p>") + ''.join(cards)
 
 
-def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False):
+def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False, kinds=(), skills=(), writer=False, counts=None, selected=None):
     fa = lang == 'fa'
     other, direction, first, cross = ('en', 'rtl', 'plain', 'paper') if fa else ('fa', 'ltr', 'paper', 'plain')
     t = cfg[lang]
@@ -66,7 +67,8 @@ def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False
 
     def steps(key):
         cards = []
-        states = ('off', 'off', 'invite', 'proposed')
+        states = ('open' if key == 'paper' and 'error' in kinds else 'off',
+                  'open' if join else 'off', 'invite', 'proposed')
         for step, state in zip(t[key]['steps'], states, strict=True):
             facts = ''.join(f'<div><dt>{fmt(t[k])}</dt><dd>{fmt(step[k])}</dd></div>'
                             for k in ('after', 'who', 'time'))
@@ -100,22 +102,13 @@ def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False
     plain = ''
     if join:
         plain += f'<a href="/say?join-form&amp;lang={lang}">{fmt(form["h"])}</a>'
-    if reports and not fa:
+    if reports and not fa and not kinds:
         plain += '<a href="/edit/api/reader-reports/form">Report an error on the open science paper</a>'
     errors = ''.join(f'<span data-error="{k}">{fmt(v)}</span>' for k, v in form['errors'].items())
-    return f"""<!doctype html>
-<html lang="{lang}" dir="{direction}"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{fmt(t['title'])}</title><link rel="alternate" hreflang="{other}" href="/{other}/contribute/">
-<link rel="stylesheet" href="/assets/vazirmatn.css">
-<link rel="stylesheet" href="/en/_app/shell.css">
-<link rel="stylesheet" href="/en/_app/contribute.css">
-<script defer src="/en/_app/contribute.js"></script></head><body>
-<link rel="stylesheet" href="/assets/osos-topbar.css"><script src="/assets/osos-topbar.js"></script>
-<main class="contribute"><header><strong>{fmt(t['kicker'])}</strong><h1>{fmt(t['h1'])}</h1>
-<p>{fmt(t['lead'])}</p><small data-ai-draft>{fmt(t['ai_note'])}</small></header>
+    router = door.render(t, lang, days, kinds, skills, writer, counts, selected)
+    content = f"""<details id="growth"><summary>{t['door']['grow']}</summary>
 <div class="guide-index"><nav>{nav}</nav></div>
-<section id="today"><h2>{fmt(t['today']['h'])}</h2><p>{fmt(t['today']['off'])}</p>
+<section id="today"><h2>{fmt(t['today']['h'])}</h2><p>{fmt(t['today']['notes' if kinds else 'on' if join else 'off'])}</p>
 <a href="/{lang}/contribute/status/">{fmt(t['status']['check'])}</a> {plain}</section>
 <section id="tracks"><h2>{fmt(t['tracks']['h'])}</h2><div>{tracks}</div>
 <p>{fmt(t[cross+'_note'])} <a href="{links[other+'_page']}" lang="{other}" dir="{'rtl' if not fa else 'ltr'}">{fmt(t[cross+'_link'])}</a></p></section>
@@ -126,6 +119,9 @@ def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False
 {'' if has_tasks else fmt(platform['tasks_none'])}<p>{fmt(platform['licence'])}</p>{steps('platform')}
 <aside><strong>{fmt(rule['proposed'])}</strong><h3>{fmt(rule['h'])}</h3>
 {listing(rule['steps'], 'ol')}<a href="{links['contributing']}">{fmt(rule['more'])}</a></aside></section>
+</details>
+<details id="safety"{' open' if fa else ''}><summary>{t['door']['safe_link']}</summary>
+<p>{fmt(t['safety'])}</p></details>
 <section id="credit"><h2>{fmt(credit['h'])}</h2>{listing(credit['items'])}<p>{fmt(credit['none'])}</p></section>
 <section id="leave"><h2>{fmt(leave['h'])}</h2>{listing(leave['items'])}
 <a href="{links['rules']}">{fmt(credit['rules_link'])}</a></section>
@@ -134,14 +130,35 @@ def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False
 <h3>{fmt(form['off_today_h'])}</h3>{listing(form['off_today'])}
 <a href="{links['decision_open']}">{fmt(form['off_why'])}</a></div>
 <template id="join-errors">{errors}</template><div role="status"></div>
-<a href="{links['conduct']}">{fmt(t['rules_note'])}</a></section></main></body></html>"""
+<a href="{links['conduct']}">{fmt(t['rules_note'])}</a></section>"""
+    return f"""<!doctype html>
+<html lang="{lang}" dir="{direction}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{fmt(t['title'])}</title><link rel="alternate" hreflang="{other}" href="/{other}/contribute/">
+<link rel="stylesheet" href="/assets/vazirmatn.css">
+<link rel="stylesheet" href="/en/_app/shell.css">
+<link rel="stylesheet" href="/en/_app/contribute.css">
+<script defer src="/en/_app/contribute.js"></script></head><body>
+<link rel="stylesheet" href="/assets/osos-topbar.css"><script src="/assets/osos-topbar.js"></script>
+<main class="contribute">{router}{'' if selected else content}
+<small data-ai-draft>{fmt(t['ai_note'])}</small></main></body></html>"""
 
 
-def build(dist):
+def build(dist, *, counts=None):
     cfg = read('contribute.yml')
     settings = read('chipin.yml')
-    days = settings['answer_days']
-    reports = yaml.safe_load((ROOT / 'editor/config.json').read_text()).get('reader_reports') is True
+    if counts is None:
+        counts = settings.get('contribution_counts')
+    days = notes.promise(settings)
+    editor = yaml.safe_load((ROOT / 'editor/config.json').read_text())
+    reports = editor.get('features', editor).get('reader_reports') is True
+    proposals = editor.get('proposals', {})
+    blocked = set(editor.get('private_roots', [])) | set(editor.get('blind_roots', []))
+    writer = any(label not in blocked and proposals.get('papers', {}).get(label, {}).get('slug') == 'open-science-civic-tech'
+                 for label in proposals.get('allow', []))
+    kinds = notes.enabled(settings)
+    if counts:
+        days = max(days, counts['median'])
     join = settings['ask_to_join']['live'] is True and yaml.safe_load((ROOT / 'say/join.json').read_text()).get('enabled') is True
     assets = dist / 'en/_app'
     assets.mkdir(parents=True, exist_ok=True)
@@ -158,9 +175,14 @@ def build(dist):
         out = dist / lang / 'contribute'
         out.mkdir(parents=True, exist_ok=True)
         tasks = out / 'tasks/index.html'
-        html = page(cfg, lang, days, any((dist / lang / 'questions').glob('*/index.html')),
-                    tasks.exists() and '<li>' in tasks.read_text(), join=join, reports=reports)
-        (out / 'index.html').write_text(html)
+        skills = {k for k in ('code','design','data','translate') if (out/'tasks'/k/'index.html').is_file()}
+        for key in (None, *cfg[lang]['door']['tiles']):
+            html = page(cfg, lang, days, any((dist / lang / 'questions').glob('*/index.html')),
+                        tasks.exists() and '<li>' in tasks.read_text(), join=join, reports=reports,
+                        kinds=kinds, skills=skills, writer=writer, counts=counts, selected=key)
+            folder = out / (key or '')
+            folder.mkdir(exist_ok=True)
+            (folder / 'index.html').write_text(html)
 
 
 if __name__ == '__main__':

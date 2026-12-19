@@ -1,5 +1,62 @@
 (() => {
   const page = document.querySelector('.contribute');
+  const params = new URLSearchParams(location.search);
+  const growth = page.querySelector('#growth');
+  function reveal() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target && growth.contains(target)) {
+      growth.open = true;
+      target.scrollIntoView();
+    }
+  }
+  if (growth) {
+    reveal();
+    window.addEventListener('hashchange', reveal);
+    let target = params.get('on') || '';
+    if (target.startsWith(location.origin + '/')) target = target.slice(location.origin.length);
+    const place = /^\/(en|fa)\/(?:[a-z0-9][a-z0-9-]*\/)*(?:#p-[a-z0-9-]+)?$/.test(target) &&
+      !/wlf/i.test(target) ? target + (target.includes('#') ? '' : /^#p-[a-z0-9-]+$/.test(location.hash) ? location.hash : '') : '';
+    if (place) {
+      const context = page.querySelector('#context');
+      context.hidden = false;
+      context.querySelector('a').href = place;
+    }
+    const action = params.get('do');
+    let selected;
+    for (const row of page.querySelectorAll('[data-action]')) {
+      const link = row.querySelector('a');
+      if (place && link.pathname === '/say' && place.startsWith('/' + new URL(link.href).searchParams.get('lang') + '/')) {
+        const url = new URL(link.href);
+        url.searchParams.set('on', place);
+        link.href = url.href;
+      }
+      if (place && row.dataset.state === 'off') link.href = place;
+      if (!selected && row.dataset.action === action) selected = row;
+    }
+    for (const tile of page.querySelectorAll('[data-tile]')) {
+      const dialog = document.getElementById('sheet-' + tile.dataset.tile);
+      if (!dialog.showModal) continue;
+      tile.setAttribute('aria-haspopup', 'dialog');
+      dialog.querySelector('button').onclick = () => dialog.close();
+      dialog.onclose = () => tile.focus();
+      tile.onclick = event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+        event.preventDefault();
+        dialog.showModal();
+      };
+    }
+    if (selected) {
+      const link = selected.querySelector('a');
+      if (link.pathname === '/say') location.replace(link.href);
+      else {
+        const dialog = selected.closest('dialog');
+        if (dialog.showModal) {
+          dialog.showModal();
+          link.focus();
+        }
+      }
+    }
+  }
   const mobile = matchMedia('(max-width:760px)');
   function layout() {
     for (const list of page.querySelectorAll('.steps')) {
@@ -12,6 +69,7 @@
   const slug = new URLSearchParams(location.search).get('paper');
   const paper = Array.from(page.querySelectorAll('article[data-paper]')).find(p => p.dataset.paper === slug);
   if (paper) {
+    if (growth) growth.open = true;
     paper.classList.add('selected');
     if (paper.querySelector('.steps')) page.querySelector('[data-join]').dataset.paper = slug;
     if (!location.hash || location.hash === '#paper') {
@@ -20,6 +78,7 @@
   }
   // JOIN-01 can mount renderJoin here once its tracks and moderation are approved.
   const join = page.querySelector('[data-join]');
+  if (!join) return;
   join.addEventListener('join-error', ({detail}) => {
     if (!detail) return;
     const errors = page.querySelector('#join-errors').content;

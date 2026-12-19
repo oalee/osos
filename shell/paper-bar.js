@@ -50,6 +50,11 @@
     }
     if (!lists && tab && errors.length) tab.addEventListener('click', () => { panel.open = true; });
     if (location.hash === '#paper-errors') panel.open = true;
+    // The static paragraph links work without scripts and own the receipt flow.
+    if (document.querySelector('.rp-note')) {
+      if (!lists) bar.append(panel);
+      return;
+    }
     const guide = node('p', tr('To report an error, use the button beside a paragraph.', 'برای گزارش خطا، دکمهٔ کنار بند مورد نظر را بزنید.'));
     if (fa) {
       const go = node('a', 'متن انگلیسی با فرم فارسی');
@@ -202,9 +207,12 @@
       toggle.setAttribute('aria-expanded', 'false');
       toggle.onclick = () => toggle.setAttribute('aria-expanded', toggle.getAttribute('aria-expanded') !== 'true');
       const action = document.createElement('a');
-      action.textContent = allowed ? words.suggest : words.suggest + ' · ' + words.join;
+      const wording = p.nextElementSibling?.querySelector('.rp-note a[href*="do=wording"]');
+      action.textContent = allowed ? words.suggest : wording?.textContent || words.suggest + ' · ' + words.join;
       action.href = allowed ? '/edit/#' + new URLSearchParams({ suggest: slug, anchor: p.id, quote, lang })
-        : bar.querySelector('.rp-contribute')?.getAttribute('href') || '/' + lang + '/contribute/';
+        : wording?.href || '/' + lang + '/contribute/?' + new URLSearchParams({
+          do: 'wording', on: '/' + lang + '/papers/' + slug + '/#' + p.id
+        });
       group.append(toggle, action);
       p.append(group);
     });

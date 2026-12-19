@@ -18,7 +18,7 @@ const el = (tag, attrs = {}, ...kids) => {
     calls.push(path);
     if (path === 'api/inbox/read') return {reason:'More evidence needed'};
     if (path === 'api/inbox') return {
-      waiting: Array(100).fill(proposal),
+      waiting: [...Array(100).fill(proposal), {kind:'note', ai_model:'Model 2.5', at:1700000000}],
       yours: [{kind:'suggestion', state:'rejected', event:'first', read:false, at:1700000000, paper:'One'}],
       errors:['reports']
     };
@@ -33,6 +33,7 @@ const el = (tag, attrs = {}, ...kids) => {
     document.documentElement.scrollWidth <= innerWidth && panel.getBoundingClientRect().right <= innerWidth);
   check(panel.dir === (fa ? 'rtl' : 'ltr'));
   check(panel.textContent.includes(fa ? 'تلاش دوباره' : 'Retry') && panel.textContent.includes('TEST'));
+  check(panel.querySelector('article.for-you-row').textContent.includes('Model 2.5'));
   check(!panel.querySelector('nav').textContent.includes('(0)'));
   fit();
   panel.querySelector('.for-you-row').click();
