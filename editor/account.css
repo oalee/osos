@@ -28,3 +28,33 @@ a,summary { display:inline-flex; align-items:center; min-height:44px; color:var(
 :focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
 [role=alert],aside { padding:.65rem; border-inline-start:.3rem solid #c64a21; }
 pre { user-select:all; font-size:clamp(.7rem,3.8vw,1rem); line-height:2; white-space:pre-wrap; }
+
+main.feed-page { max-width:45rem; }
+.following > p:first-child { margin:.25rem 0 .75rem; }
+.following nav, .following li { display:flex; align-items:center; }
+.following nav { flex-wrap:wrap; border-bottom:1px solid var(--line); }
+.following nav > * { margin-inline-end:1rem; }
+.following nav a { text-decoration:none; border-bottom:3px solid transparent; }
+.following nav a:hover, .following [aria-current] { color:inherit; border-bottom-color:var(--ink); }
+.following [aria-current] { font-weight:700; }
+.following ul { list-style:none; padding:0; margin:0; }
+.following li { justify-content:space-between; padding:.75rem 0 .45rem; border-bottom:1px solid var(--line); }
+.following li:not(.update) div { min-width:0; margin-inline-end:1rem; }
+.following li span, .following time { display:block; font-size:.875rem; }
+.following time, .following form { flex:none; }
+.following li a { font-weight:700; text-decoration:none; }
+.following li a:hover { text-decoration:underline; }
+.following form { display:block; margin:0; padding:0; border:none; }
+.following [value=unfollow] { color:var(--ink); background:var(--paper); border:1px solid; }
+.following .update { display:block; }
+.following .update div { display:flex; align-items:baseline; justify-content:space-between; }
+.following time { margin-inline-start:.75rem; font-variant-numeric:tabular-nums; }
+.following button { min-width:6.5rem; }
+.following button:hover { text-decoration:underline; }
+.following nav > :last-child { margin-inline-end:0; }
+@media (max-width:32rem) {
+  .following nav > * { margin-inline-end:.8rem; }
+  .following .update span { min-width:0; }
+  .following time { font-size:.8rem; }
+  .following button { min-width:5.75rem; font-size:.9rem; }
+}

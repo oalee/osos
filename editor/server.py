@@ -37,6 +37,7 @@ except Exception:   # the word list is optional for the editor; publishing refus
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
+import for_you
 import marks, inbox, decisions, proposal_page, release_status, review_session, following, sentence_review
 import stewards
 import writing
@@ -2984,6 +2985,8 @@ def make_handler(store, port, public_host):
                     return self.send(200, paper_work.request(store, usr, q, Api))
                 if u.path == "/api/comments":
                     return self.send(200, comments.request(store, usr, q, False, Api))
+                if u.path == "/api/following":
+                    return self.send(200, for_you.request(store, usr, q, False, Api))
                 if u.path == "/api/follow":
                     return self.send(200, following.request(store, usr, q, False, Api))
                 if u.path == "/api/release-status":
@@ -3245,6 +3248,8 @@ def make_handler(store, port, public_host):
                 if n > MAX_BYTES * 2:
                     raise Api(413, "Too large")
                 d = json.loads(self.rfile.read(n) or b"{}")
+                if path == "/api/following" and (not isinstance(d, dict) or set(d) != {"action", "url"}):
+                    raise Api(400, "Invalid request")
                 if usr.get("account") and path not in ("/api/copy", "/api/comments"):
                     label = d.get("root") if path == "/api/guest" else (d.get("id") or "").partition("/")[0]
                     if label:
@@ -3271,11 +3276,12 @@ def make_handler(store, port, public_host):
                     return self.send(200, {"id": uid, "pseudonym": "Invited contributor" if usr.get("account") else pseudonym.get(root, uid), "role": role, "root": root, "token": token})
                 if path != "/api/presence" and not limits.ok(("w", usr["id"]), 60):
                     raise Api(429, "Too many changes in a minute. Wait a few seconds.")
-                if path == "/api/follow":
+                if path in ("/api/follow", "/api/following"):
                     if (origin != "https://" + self.headers.get("Host", "")
                             or self.headers.get_content_type() != "application/json"):
                         raise Api(403, "Bad origin or content type")
-                    return self.send(200, following.request(store, usr, d, True, Api))
+                    module = for_you if path == "/api/following" else following
+                    return self.send(200, module.request(store, usr, d, True, Api))
                 if path == "/api/inbox/decide":
                     if not decisions.enabled(store):
                         raise Api(404, "Not found")

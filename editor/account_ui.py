@@ -15,6 +15,7 @@ import auth
 import contributions
 import features
 import following
+import for_you
 import proposal_checks
 import plain_texts
 import identity as ids
@@ -24,7 +25,7 @@ SESSION = "__Host-osos_session"
 CSRF = "__Host-osos_form"
 SETUP = "__Host-osos_setup"
 ACTIONS = {"confirm", "login", "signup", "recover", "profile", "password", "delete", "logout", "everywhere",
-           "report", "inbox", "copy", "patch-code", "invitations", "contributions", "reports", "assistant"}
+           "report", "inbox", "copy", "patch-code", "invitations", "contributions", "reports", "assistant", "following"}
 COPY = re.compile(r"/edit/\?do=copy&paper=([a-z0-9-]+)&lang=(en|fa)(?:#(p-[a-z0-9-]+-[1-9][0-9]*))?")
 
 
@@ -93,6 +94,8 @@ def me(request, store):
         ready = not db.execute("SELECT dirty FROM accounts WHERE id=?", (user["id"],)).fetchone()[0]
         scopes = contributions.moderators(store, user)
         extra = {"moderation": contributions.waiting(db, scopes, count=True)} if scopes else {}
+    if for_you.enabled(store, user):
+        extra["following"] = True
     if following.enabled(store, user):
         extra["follow_inbox"] = True
     return request.send(200, dict(signed_in=True, handle=user["account"], display_name=user["name"],
@@ -152,6 +155,8 @@ def page(request, route, store, api_error):
     if not accounts.enabled() or "Authorization" in request.headers:
         return request.send(404, {})
     action = route.path.removeprefix("/account/").rstrip("/")
+    if action == "following" and not features.enabled(store.cfg, "following"):
+        return request.send(404, {})
     if action == "invitations" and not features.enabled(store.cfg, "owner_invites"):
         return request.send(404, {})
     mode = ids.signup_mode(store.cfg)
@@ -231,6 +236,10 @@ def page(request, route, store, api_error):
         target = destination(form.get("next", ""), "", store)
         if action == "copy":
             return open_copy(session, headers)
+        if action == "following":
+            view, page = for_you.location(route.query, api_error)
+            for_you.request(store, auth.user_for_cookie(session), form, True, api_error)
+            return redirect(request, for_you.address(view, page), headers)
         if action == "patch-code":
             import platform_proposals as patches
             if not patches.enabled(store.cfg):
@@ -389,6 +398,12 @@ def page(request, route, store, api_error):
     if action == "copy":
         title = t("Your private copy", "نسخهٔ خصوصی شما")
         body = form_html("copy", "", t("Continue to your copy", "رفتن به نسخهٔ شما"))
+    elif action == "following":
+        if not for_you.enabled(store, user):
+            return request.send(404, {})
+        title = t("For you")
+        body = for_you.screen(store, user, route.query, t, csrf(nonce, session, action), api_error)
+        body += link("", settings)
     elif action == "invitations":
         if not any(owner_invites.papers(store, user)):
             return request.send(403, {})
@@ -527,6 +542,8 @@ def page(request, route, store, api_error):
                     body += f'<p><a href="{patches.url(lang, number)}">' + t("Code proposal", "پیشنهاد کد") + f' {number}</a></p>'
         if any(owner_invites.papers(store, user)):
             body += link("invitations", t("Paper invitations", "دعوت به همکاری در مقاله")) + " · "
+        if for_you.enabled(store, user):
+            body += link("following", t("For you")) + " · "
         body += assistant_drafts.panel(store, user, t, form_html)
         if report_panel.enabled(store):
             body += report_panel.panel(store, user, form_html)
@@ -584,11 +601,12 @@ def page(request, route, store, api_error):
         switch += "&amp;" + urlencode({"next": target})
     navigation = "".join(f'<a href="/{lang}/{path}/">{label}</a>' for path, label in [
         ("learn", t("Learn", "یادگیری")), ("papers", t("Papers", "مقاله‌ها")), ("people", t("People", "افراد"))])
+    main_attrs = ' class="feed-page"' if action == "following" else ""
     markup = f"""<!doctype html><html lang="{lang}" dir="{t('ltr','rtl')}"><head>
 <meta charset="utf-8"><meta name="referrer" content="same-origin"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · OSOS</title><link rel="stylesheet" href="/account/style.css"></head>
 <body><header><a href="/{lang}/">OSOS</a>{navigation}<a href="{switch}">{t('فارسی','English')}</a></header>
-<main><h1>{title}</h1>{message}{body}</main></body></html>"""
+<main{main_attrs}><h1>{title}</h1>{message}{body}</main></body></html>"""
     request.send(400 if error else 200, markup.encode(), "text/html; charset=utf-8", headers)
 
 

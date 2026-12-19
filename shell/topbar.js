@@ -269,20 +269,25 @@
         if (Number.isInteger(me.waiting) || me.follow_inbox) {
           if (me.waiting > 0) menu.firstChild.appendChild(el('span', { text: String(me.waiting) }));
           links.firstChild.after(el('a', { href: '/edit/inbox/' + accountLang,
-            text: accountWord('For you', 'برای شما') + (me.waiting > 0 ? ' · ' + me.waiting : '') }));
+            text: (me.following ? accountWord('Editor inbox') : accountWord('For you', 'برای شما')) + (me.waiting > 0 ? ' · ' + me.waiting : '') }));
         }
-        if (me.follow_inbox) {
+        if (me.following) {
+          links.firstChild.after(el('a', {href:'/account/following/', text:accountWord('For you')}));
+        }
+        const followPage = /^\/(en|fa)\/(?:(?:people|papers|projects|ideas|problems)\/[a-z0-9-]+|[a-z0-9-]+-paper)\/$/.test(location.pathname);
+        if (me.following ? followPage : me.follow_inbox) {
+          const endpoint = me.following ? '/edit/api/following' : '/edit/api/follow';
           const url = location.pathname;
           const control = el('button', { type:'button', 'class':'ob-btn' });
           function display(result) {
             control.disabled = false;
             control.setAttribute('aria-pressed', String(result.following));
             control.textContent = result.following ? accountWord('Unfollow') :
-              accountWord('Follow in my inbox');
+              (me.following ? accountWord('Follow') : accountWord('Follow in my inbox'));
             control.onclick = async function () {
               control.disabled = true;
               try {
-                const response = await fetch('/edit/api/follow', {method:'POST', credentials:'same-origin', redirect:'error',
+                const response = await fetch(endpoint, {method:'POST', credentials:'same-origin', redirect:'error',
                   headers:{'X-OSOS-Editor':'1','Content-Type':'application/json'},
                   body:JSON.stringify({url, action:result.following ? 'unfollow' : 'follow'})});
                 if (!response.ok) throw Error();
@@ -293,7 +298,7 @@
               }
             };
           }
-          fetch('/edit/api/follow?url=' + encodeURIComponent(url), {cache:'no-store', credentials:'same-origin', redirect:'error'})
+          fetch(endpoint + '?url=' + encodeURIComponent(url), {cache:'no-store', credentials:'same-origin', redirect:'error'})
             .then(r => r.ok && r.json()).then(result => {
               if (result && typeof result.following === 'boolean') { display(result); logout.before(control); }
             }).catch(function () {});

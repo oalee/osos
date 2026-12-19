@@ -29,6 +29,7 @@
     "review_session": false,
     "release_status": false,
     "follow_inbox": false,
+    "following": false,
     "reader_reports": false,
     "public_discussion": false,
     "proposal_checks": false,
