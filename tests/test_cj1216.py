@@ -22,7 +22,7 @@ class Evidence(unittest.TestCase):
         self.addCleanup(self.inbox.doCleanups)
         self.inbox.setUp()
         self.settings = dict(answer_days=7, journeys=True, receipt_withdraw=True,
-                             note_kinds=dict(live=["check", "source"]))
+                             receipt_lookup=True, note_kinds=dict(live=["check", "source"]))
         self.enterContext(patch.dict(os.environ, OSOS_NOTE_PUBLIC="/fixture"))
         self.enterContext(patch.object(notes, "settings", return_value=self.settings))
         self.enterContext(patch.object(notes, "EDITOR", SimpleNamespace(

@@ -106,7 +106,7 @@ class Trials(unittest.TestCase):
     def test_preference_note(self):
         flags = Mock()
         flags.read_text.return_value = '{"features":{"reader_reports":true}}'
-        config = {'receipt_withdraw': True, 'answer_days': 7, 'note_kinds': {'live': ['preference']}}
+        config = {'receipt_lookup': True, 'receipt_withdraw': True, 'answer_days': 7, 'note_kinds': {'live': ['preference']}}
         self.enterContext(patch.object(notes, 'EDITOR', flags))
         self.enterContext(patch.object(notes, 'settings', return_value=config))
         self.enterContext(patch.multiple(server, SITE='live', PENDING='fixture'))

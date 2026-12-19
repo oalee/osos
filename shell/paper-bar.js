@@ -118,7 +118,7 @@
           form.remove();
           status.replaceChildren(tr('Sent for review. Keep this private receipt. Appeals are not open yet. ',
             'برای بررسی ارسال شد. این رسید محرمانه را نگه دارید. هنوز امکان اعتراض وجود ندارد. '), node('bdi', result.receipt));
-          const check = node('a', tr('Check a receipt', 'پیگیری با کد رسید'));
+          const check = node('a', tr('Check a receipt on this site · Paper report', 'پیگیری با کد رسید'));
           check.href = '/' + panel.lang + '/contribute/status/';
           status.append(' ', check);
         } catch {

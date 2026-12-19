@@ -164,8 +164,10 @@ def build(dist, *, counts=None):
     writer = any(label not in blocked and proposals.get('papers', {}).get(label, {}).get('slug') == 'open-science-civic-tech'
                  for label in proposals.get('allow', []))
     kinds = notes.enabled(settings)
+    lookup = settings.get('receipt_lookup') is True
+    report_lookup = reports
     reports = reports and 'error' not in pauses
-    join = settings['ask_to_join']['live'] is True and yaml.safe_load((ROOT / 'say/join.json').read_text()).get('enabled') is True
+    join = lookup and settings['ask_to_join']['live'] is True and yaml.safe_load((ROOT / 'say/join.json').read_text()).get('enabled') is True
     assets = dist / 'en/_app'
     assets.mkdir(parents=True, exist_ok=True)
     for name in ('contribute.css', 'contribute.js'):
@@ -176,7 +178,7 @@ def build(dist, *, counts=None):
     for lang in ('en', 'fa'):
         status = dist / lang / 'contribute/status'
         status.mkdir(parents=True, exist_ok=True)
-        (status / 'index.html').write_text(status_page.page(lang, days, reports=reports))
+        (status / 'index.html').write_text(status_page.entry(lang, days, lookup=lookup, reports=report_lookup))
         if lang == 'en':
             shutil.copytree(status, dist / 'contribute/status', dirs_exist_ok=True)
         out = dist / lang / 'contribute'

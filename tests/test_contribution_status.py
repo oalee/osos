@@ -51,13 +51,16 @@ class Status(unittest.TestCase):
         self.root = Path(tmp.name)
         self.pending = self.root / 'pending.jsonl'
         self.config = self.root / 'chipin.yml'
-        self.config.write_text('answer_days: 11\nopen_writing: {preview: [comment]}\nreceipt_withdraw: true\n')
+        self.config.write_text('answer_days: 11\nreceipt_lookup: true\nopen_writing: {preview: [comment]}\nreceipt_withdraw: true\n')
         self.enterContext(patch.multiple(server, PENDING=str(self.pending), SITE='preview',
                                          CHIPIN=str(self.config), HITS=defaultdict(deque), PEN_DAY={}, HOUR=deque()))
         self.enterContext(patch.object(join_requests, 'CONFIG', self.root / 'join.json'))
 
     def test_build_post_without_scripts(self):
-        guide.build(self.root)
+        read = guide.read
+        with patch.object(guide, "read", side_effect=lambda name: (
+                dict(read(name), receipt_lookup=True) if name == "chipin.yml" else read(name))):
+            guide.build(self.root)
         subprocess.run([sys.executable, '-B', 'tools/inject_topbar.py', self.root], cwd=ROOT, check=True, capture_output=True)
         for lang in LANGS:
             file = self.root / lang / 'contribute/status/index.html'

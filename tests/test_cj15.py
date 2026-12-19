@@ -28,7 +28,7 @@ class Meter(unittest.TestCase):
     def setUp(self):
         self.enterContext(patch.object(meter, "today", return_value=DAY))
         self.config = dict(contribution_meter=True, kind_pauses={"idea": UNTIL, "wording": UNTIL},
-                           note_kinds={"live": ["wording", "error"]}, receipt_withdraw=True, answer_days=7)
+                           receipt_lookup=True, note_kinds={"live": ["wording", "error"]}, receipt_withdraw=True, answer_days=7)
 
     def test_calendar_window_and_last_twenty(self):
         rows = [dict(project="note", private=True, text=PRIVATE), dict(project="open", status="seen"),
@@ -78,7 +78,7 @@ class Meter(unittest.TestCase):
         with (patch.object(notes, "settings", return_value=self.config),
               patch.object(server, "limited", return_value=False),
               patch.object(server, "store") as store,
-              patch("builtins.open", mock_open(read_data="open_writing: {live: [idea, report, problem]}\n"))):
+              patch("builtins.open", mock_open(read_data="receipt_lookup: true\nopen_writing: {live: [idea, report, problem]}\n"))):
             self.assertEqual(server.open_kinds(), {"report", "problem"})
             status, body = request("/say", json.dumps(dict(project="open",kind="idea",part="new")).encode())
             self.assertEqual(status,503)

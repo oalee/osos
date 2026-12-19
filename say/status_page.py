@@ -110,15 +110,30 @@ def result(row, lang, days, code, confirm):
     return body + "</article>"
 
 
+def entry(lang, days, *, lookup, reports):
+    """Build only same-origin forms for services actually mounted on this site."""
+    if not lookup and not reports:
+        t = words()[lang]
+        message = t["receipt"].get("unavailable", t["status"]["unavailable"])
+        return document(lang, t["status"]["h"], f'<p role="status">{escape(message)}</p>',
+                        script='<script defer src="/assets/receipt.js"></script>')
+    return page(lang, days, report=not lookup, reports=reports)
+
+
 def page(lang, days, row=None, *, report=False, reports=False, code='', confirm=False, issued=False, different=False):
     t = words()[lang]
     s, r = t['status'], t['receipt']
     action = '/edit/api/reader-reports/status' if report else '/say?status'
-    alternate = f'<button formaction="/edit/api/reader-reports/status">{s["report"]}</button>' if reports and not report else ''
+    report_label = r.get("report", s["report"])
+    button = report_label if report else r.get("regular", s["show"])
+    alternate = f'<button formaction="/edit/api/reader-reports/status">{report_label}</button>' if reports and not report else ''
     body = result(row, lang, days, code, confirm) if row else ''
     receipt = f'<h2>{r["h"]}</h2><p>{r["code_l"]} <strong dir="ltr">{escape(code)}</strong></p><p>{r["keep"]}</p><p>{s["wait"].format(days=num(days, lang))}</p>' if issued else ''
     if issued and row and row.get("state") == "answered":
         receipt = receipt.replace(f'<p>{s["wait"].format(days=num(days, lang))}</p>', '')
+    if issued and "where" in r:
+        receipt += (f'<p>{r["where"]} <a href="/{lang}/contribute/status/">{s["check"]}</a>'
+                    f' · {button}</p>')
     if different:
         receipt = '<p role="status">' + t["paper_reports"]["thanks"] + '</p>' + receipt
     content = f'''{receipt}
@@ -126,7 +141,7 @@ def page(lang, days, row=None, *, report=False, reports=False, code='', confirm=
 <input type="hidden" name="lang" value="{lang}">
 <label for="code">{s["code_l"]}</label><div class="line">
 <input required id="code" name="code" dir="ltr" spellcheck="false" autocomplete="off" maxlength="32" value="{escape(code) if issued else ''}" placeholder="XXXX-XXXX-XXXX">
-<button>{s["show"]}</button>{alternate}</div>
+<button>{button}</button>{alternate}</div>
 <div hidden id="device"><label><input id="remember" type="checkbox"> {r["remember"]}</label><small>{r["remember_hint"]}</small></div>
 </form>{body}
 '''

@@ -356,6 +356,10 @@ en:
   receipt:
     h: "Sent. Only a person at OSOS can read it."
     code_l: "Your code"
+    where: "Use this code only on the site that issued it. A preview code works only on that preview."
+    regular: "Notes and requests"
+    report: "Paper report"
+    unavailable: "Receipt lookup is unavailable here. Return to the site that issued your code, including the same preview if you used one."
     keep: "This code is the only way to see the answer. We cannot recover it. Write it down."
     remember: "Remember it on this device"
     remember_hint: "Leave this off on a shared device, or if someone may look through your phone."

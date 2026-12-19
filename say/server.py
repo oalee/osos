@@ -112,6 +112,8 @@ def open_kinds(*, include_paused=False):
             txt = stream.read()
     except OSError:
         return set()
+    if SITE == "live" and chipin_value("receipt_lookup") != "true":
+        return set()
     m = re.search(r"^open_writing:\s*\{([^}]*)\}", txt, re.M)
     v = re.search(r"\b%s:\s*(true|false|\[[^\]]*\])" % re.escape(SITE), m.group(1)) if m else None
     if not v:
@@ -432,7 +434,7 @@ class H(BaseHTTPRequestHandler):
                 return note_form.respond(self, PENDING, CHIPIN, SITE, limited, data)
             lang = 'fa' if data.pop('lang', '') == 'fa' else 'en'
             if self.path == '/say?join-form':
-                if SITE != 'live' or not join_requests.enabled():
+                if SITE != 'live' or chipin_value('receipt_lookup') != 'true' or not join_requests.enabled():
                     return self.send(403, {"enabled": False})
                 if limited(self.addr()):
                     return self.send(429, {"error": "Please try later."})
@@ -515,7 +517,7 @@ class H(BaseHTTPRequestHandler):
             if q.partition('&')[0] in ('note', 'note='):
                 return note_form.respond(self, PENDING, CHIPIN, SITE, limited)
             if q in ('join-form', 'join-form&lang=en', 'join-form&lang=fa'):
-                if SITE != 'live' or not join_requests.enabled():
+                if SITE != 'live' or chipin_value('receipt_lookup') != 'true' or not join_requests.enabled():
                     return self.send(403, {"enabled": False})
                 return status_page.send(self, status_page.intake('fa' if q.endswith('=fa') else 'en', answer_days()))
             if q == "join":

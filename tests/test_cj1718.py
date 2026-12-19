@@ -289,7 +289,7 @@ class Defaults(unittest.TestCase):
             self.assertEqual(report_pages.reviews(SLUG, 2), "")
             self.assertEqual(report_pages.result(SLUG, RECIPE["statement"]), "")
         settings = dict(answer_days=7, journeys=True, paper_reports=True,
-                        receipt_withdraw=True, note_kinds={"live":["reproduce"]})
+                        receipt_withdraw=True, receipt_lookup=True, note_kinds={"live":["reproduce"]})
         flags = dict(reader_reports=True, journeys=True, paper_reports=True)
         for key in ("reader_reports", "journeys", "paper_reports", None):
             with patch.object(Path, "read_text", return_value=json.dumps(

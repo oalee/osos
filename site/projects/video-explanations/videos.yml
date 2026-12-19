@@ -458,7 +458,7 @@ words:
     sg_open: "A person reads it within {days} days. It is private until then. No account."
     sg_closed: "Sending is closed on this site for now. It works on the preview. You can still see your change here, and the text is in Git."
     sg_sent: "Sent as {name}. A person will read it. Putting a suggestion into the text is still done by hand in Git; a new video follows."
-    sg_mine: "See what you sent"
+    sg_mine: "Check this code on the site that issued it · Notes and requests"
     sg_fail: "It was not sent. Please try again."
     sg_same: "Please change some words."
     connected_h: "Connected"

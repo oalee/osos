@@ -14,7 +14,7 @@ export function Remember({ value, change }: { value: boolean; change: (v: boolea
 }
 
 export function Receipt({ code }: { code: string }) {
-  return code ? <p>Write down your private code <bdi>{code}</bdi>. <a href="/contribute/status/">Check a receipt</a></p> : null;
+  return code ? <p>Write down your private code <bdi>{code}</bdi>. <a href="/contribute/status/">Check a receipt on this site · Notes and requests</a></p> : null;
 }
 
 interface Mine { id: string; part: string; kind: string; title: string; text: string }
@@ -41,6 +41,7 @@ export function YourTurn({ g, n }: { g: G; n: N }) {
   const [s] = useStatus();
   const inv = useInvite();
   const [more, setMore] = useState(false), [msg, setMsg] = useState("");
+  const [receipt, setReceipt] = useState("");
   const opener = useRef<HTMLButtonElement>(null);
   const turn = g.turn;
   const set = turn ? (turn.by_kind[n.kind] ?? turn.by_kind[turn.default]) : null;
@@ -55,7 +56,7 @@ export function YourTurn({ g, n }: { g: G; n: N }) {
   );
   const bar = ready(set.bar), rest = ready(set.more);
   const act = (x: Act) => {
-    if (x.action === "metoo") { post({ project: "open", pen: pen(), part: n.id, kind: "metoo" }).then(({ ok, j }) => { if (ok) usePen(j.pen); setMsg(ok ? "Sent. A person reads it before it shows. " + (j.receipt || "") : j.error || "That could not be sent."); setMore(false); }); }
+    if (x.action === "metoo") { post({ project: "open", pen: pen(), part: n.id, kind: "metoo" }).then(({ ok, j }) => { if (ok) usePen(j.pen); setReceipt(ok ? j.receipt : ""); setMsg(ok ? "Sent. A person reads it before it shows." : j.error || "That could not be sent."); setMore(false); }); }
   };
   const btn = (x: Act, cls: string) => x.action ? <button type="button" class={"btn " + cls} onClick={() => act(x)}>{x.label}</button> : <a class={"btn " + cls} href={href(x.to!, { on: n.id })}>{x.label}</a>;
   return (
@@ -67,6 +68,7 @@ export function YourTurn({ g, n }: { g: G; n: N }) {
           {rest.length > 0 && <button type="button" class="btn alt more" ref={opener} aria-haspopup="dialog" aria-expanded={more} aria-label="More ways to take part" onClick={() => setMore(true)}>⋯</button>}
           <ul class="ytside" aria-label="More ways to take part">{rest.map((x) => <li>{x.action ? <button type="button" class="lk" onClick={() => act(x)}>{x.label}</button> : <a href={href(x.to!, { on: n.id })}>{x.label}</a>}</li>)}</ul>
           {msg && <p class="small" role="status">{msg}</p>}
+          <Receipt code={receipt} />
           <p class="muted small ytnote">A person reads everything before it shows{s.answer_days ? ", usually within " + s.answer_days + " days" : ""}.</p>
           {more && (
             <div class="sheet" role="dialog" aria-modal="true" aria-label="What do you want to do?">

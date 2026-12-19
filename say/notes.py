@@ -38,6 +38,8 @@ def platform_enabled(config, settings):
 def enabled(settings, site='live'):
     try:
         config = json.loads(EDITOR.read_text(), object_pairs_hook=join_requests.unique)
+        if site == 'live' and settings.get('receipt_lookup') is not True:
+            return set()
         kinds = settings['note_kinds'][site]
         pause = settings.get('paused_until')
         if (config.get('features', config).get('reader_reports') is True and promise(settings) > 0
