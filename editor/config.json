@@ -1,4 +1,5 @@
 {
+  "signup": "invite",
   "features": {
     "co_writers": false,
     "inbox": false,
@@ -65,7 +66,7 @@
     "dir": "/home/al/claude/osos-copies",
     "allow": ["Sandbox", "Open science paper"],
     "papers": {
-      "Open science paper": {"slug": "open-science-civic-tech", "doc": "open-science-civic-tech-paper.md"}
+      "Open science paper": {"slug": "open-science-civic-tech", "doc": "open-science-civic-tech-paper.md", "released_version": 2}
     }
   },
   "sandbox": {
