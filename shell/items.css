@@ -111,3 +111,9 @@ body:has(>main.items){margin:0;background:#fbfaf7}
 }
 [data-theme=dark] body:has(>main.items){background:#14171a}
 [data-theme=dark] .items{--ink:#e8eaed;--blue:#8cc4ee;--muted:#aab2bb;--line:#3a4048;--tint:#1f2f3b}
+[data-item-discussion] { overflow-wrap:anywhere; }
+[data-item-discussion] article { border-block-start:1px solid currentColor; margin-block:1.5rem; }
+[data-item-discussion] p { white-space:pre-wrap; }
+[data-item-discussion] form, [data-item-discussion] label { display:grid; gap:.5rem; margin-block:1rem; }
+[data-item-discussion] :is(input,textarea,button) { box-sizing:border-box; font:inherit; min-width:0; width:100%; min-height:44px; padding:.5rem; }
+[data-item-discussion] textarea { min-height:6rem; }

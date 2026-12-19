@@ -15,6 +15,7 @@ import yaml
 import problems
 import translate
 from contribution_door import context as contribution_link, live_kinds, status_page
+from say import discussion
 
 ROOT = Path(__file__).resolve().parents[1]
 PO = ROOT / 'locales/fa/LC_MESSAGES'
@@ -261,6 +262,8 @@ def collect(dist):
         detail[key] = dict(path=path, people=sorted(names), body=plain(summary),
                            original=original, original_fa=translated.get(original), marks=marks,
                            record=raw, same_as=raw.get('same_as'), redirect=aliases.get(uid))
+        if any('wlf' in str(value).lower() for value in (key, path, *project, *related)):
+            detail[key]['discussion_excluded'] = True
         if marks:
             detail[key]['steps'] = {lang:problems.marks(raw,ds,lang=lang) for lang in ('en','fa')}
             messages = problems.messages(uid,False)
@@ -751,7 +754,14 @@ GROUPS = dict(goal='Vision',problem='Related problems',idea='Related ideas',ques
               decision='Decisions',exploration='Explorations',proposal='Proposals')
 
 
-def item_page(dist,r,d,lang,source):
+def discussion_part(r, closed, preview):
+    if preview and discussion.eligible(r):
+        return (f'<div {discussion.marker(r["url"])}>{closed}</div>'
+                '<script defer src="/en/_app/discussion.js"></script>', None)
+    return closed, r['counts']['replies']
+
+
+def item_page(dist,r,d,lang,source,discuss=False):
     def tr(word):
         return esc(label(lang,word))
     def section(title, content, count=None, opened=False):
@@ -861,7 +871,8 @@ def item_page(dist,r,d,lang,source):
             side += f'<dt>{tr(key)}</dt><dd>{value}</dd>'
     side += '</dl>'
     # Keep the existing long reading, its anchors, styles and scripts in place.
-    context = (section('Discussion','<p>'+tr(DISCUSSION)+'</p>',r['counts']['replies'],True)+
+    messages, count = discussion_part(r, '<p>'+tr(DISCUSSION)+'</p>', discuss and not d.get('discussion_excluded'))
+    context = (section('Discussion',messages,count,True)+
                section('Linked',linked or tr('No linked items'),n)+
                section('People','<p>'+' · '.join(credits)+'</p>' if credits else tr('No public credits'),len(credits))+
                section('History',changes,len(history)))
@@ -885,7 +896,9 @@ def item_page(dist,r,d,lang,source):
     return document(lang,title,start+end,href(r,other) if other in r['languages'] else None)
 
 
-def details(dist, rows, detail):
+def details(dist, rows, detail, discuss=False):
+    if discuss:
+        write(dist, '/en/_app/discussion.js', (ROOT/'shell/discussion.js').read_text())
     for r in rows:
         d = detail[r['url']]
         for lang in r['languages']:
@@ -897,7 +910,7 @@ def details(dist, rows, detail):
                 if 'class="item-detail"' in source or 'class="items item-detail"' in source:
                     source = ''
             if r['kind']!='proposal':
-                write(dist,url,item_page(dist,r,d,lang,source))
+                write(dist,url,item_page(dist,r,d,lang,source,discuss))
             if d.get('redirect'):
                 folder = 'ideas' if r['kind'] in ('decision','exploration') else r['kind']+'s'
                 old = f'/{lang}/{folder}/entry/{d["redirect"]}/'
@@ -954,7 +967,7 @@ def doors(dist):
 def build(dist, rows=None, preview=False):
     if rows is None:
         rows, detail = collect(dist)
-        details(dist,rows,detail)
+        details(dist,rows,detail,discussion.enabled())
         doors(dist)
     rows = sorted(rows,key=lambda r:r['updated'] or '',reverse=True)
     write(dist,'/api/items.json',dump(rows))
