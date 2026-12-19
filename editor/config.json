@@ -41,6 +41,7 @@
     "open_copies": false,
     "own_paper_from_this": false,
     "platform_proposals": false,
+    "forge_push": false,
     "outside_delivery": false
   },
   "port": 8130,

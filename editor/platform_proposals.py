@@ -98,6 +98,23 @@ def url(lang, number):
     return f'/account/propose/{number}/?lang={lang}'
 
 
+def limit_submission(user):
+    with accounts.connect(write=True) as db:
+        if not identity.throttle(db, 'code:' + user['id'], 10):
+            raise OverflowError()
+
+
+def submit(values, branch, lang):
+    """All code transports share the private page, history and decision queue."""
+    values['tests'] = patch_box.check(values['changes'])
+    values.update(branch=branch, date=patch_mail.STAMP)
+    with accounts.connect(write=True) as db:
+        receipt = notes.append_private(join_requests.DEFAULT_PENDING, lang, 'code',
+                                       f'/{lang}/contribute/tasks/', values, pages=db)
+    return dict(url=url(lang, values['number']), round=values['round'], receipt=receipt,
+                author=values['author'], tests=values['tests'])
+
+
 def issue(session):
     user = auth.user_for_cookie(session)
     if not eligible(user):
@@ -235,26 +252,19 @@ def page(request, route, cfg):
                 values = confirm(data, user, nonce, session)
             elif not hmac.compare_digest(data['csrf'], account_ui.csrf(nonce, session, 'code')):
                 raise PermissionError()
-        with accounts.connect(write=True) as db:
-            if not identity.throttle(db, 'code:' + user['id'], 10):
-                return request.send(429, {})
+        limit_submission(user)
         if 'preview' not in data:
             values, found = prepare(data, user)
-        values['tests'] = patch_box.check(values['changes'])
         if not cli and 'preview' not in data:
+            values['tests'] = patch_box.check(values['changes'])
             html = preview(values, found, lang, nonce, session, user)
             return request.send(200, html.encode(), 'text/html; charset=utf-8', headers)
-        values.update(branch=data['branch'] if cli else 'upload', date=patch_mail.STAMP)
-        with accounts.connect(write=True) as db:
-            receipt = notes.append_private(join_requests.DEFAULT_PENDING, lang, 'code',
-                                           f'/{lang}/contribute/tasks/', values, pages=db)
-        number = values['number']
+        result = submit(values, data['branch'] if cli else 'upload', lang)
         if cli:
-            return request.send(201, dict(url=url(lang, number), round=values['round'], receipt=receipt,
-                                          author=values['author'], tests=values['tests']))
-        html = status_page.page(lang, notes.promise(notes.settings(None)), code=receipt, issued=True)
+            return request.send(201, result)
+        html = status_page.page(lang, notes.promise(notes.settings(None)), code=result['receipt'], issued=True)
         label = 'مشاهدهٔ پیشنهاد' if lang == 'fa' else 'View proposal'
-        html = html.replace('</main>', f'<p><a href="{url(lang, number)}">{label}</a></p></main>')
+        html = html.replace('</main>', f'<p><a href="{result["url"]}">{label}</a></p></main>')
         return request.send(201, html.encode(), 'text/html; charset=utf-8', headers)
     except PermissionError:
         return request.send(403, {})

@@ -62,6 +62,11 @@ def validate(block):
         raise ValueError()
 
 
+def validate_diff(body):
+    for block in re.split(r'\n(?=diff --git )', body):
+        validate(block)
+
+
 def parse(text, description=""):
     if not isinstance(text, str) or len(text.encode()) > LIMIT:
         raise ValueError()
@@ -89,8 +94,7 @@ def parse(text, description=""):
         if len(name) >= 4 and privacy_scan.norm(name) in privacy_scan.norm(body + '\n' + description):
             raise ValueError()
         found.append(f'{name[:1]}••• <{address[:1]}•••@•••> · {zone[0]}')
-        for block in re.split(r'\n(?=diff --git )', body):
-            validate(block)
+        validate_diff(body)
         changes.append(body + '\n')
     return changes, found
 
@@ -106,12 +110,17 @@ def author(user):
     return f'{name} <{user["account"]}@users.osos.invalid>'
 
 
-def prepare(data, user):
+def description(data):
     title = join_requests.field(data['title'], 120)
     why = join_requests.field(data['why'].replace('\r\n', '\n'), 2000, True)
-    changes, found = parse(data['patch'], title + '\n' + why)
     if not title or not why or data.get('credit') != 'yes':
         raise ValueError()
+    return title, why
+
+
+def prepare(data, user):
+    title, why = description(data)
+    changes, found = parse(data['patch'], title + '\n' + why)
     return values(user, title, why, changes), found
 
 
