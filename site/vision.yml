@@ -75,7 +75,9 @@ en:
         top: "Today: the open questions"
         legend: "Dashed line: proposed, but not accepted yet"
         nodes:
+          # Tree date (both languages), Oxford, World history of mathematics https://www.maths.ox.ac.uk/system/files/attachments/World%20history%20of%20maths.pdf#page=6
           - {key: khwarizmi, name: "al-Khwarizmi", when: "about 820", field: "Mathematics", text: "He wrote the book that gave algebra its name: a way to solve a whole kind of problem step by step."}
+          # Tree date (both languages), Fyza Parviz Jazra, Stanford Library’s Canon of Medicine https://mla.stanford.edu/sites/default/files/2023-04/mla_tangents_2022_final_0.pdf#page=14
           - {key: ibnsina, name: "Ibn Sina", when: "1025", field: "Medicine", text: "He finished the Canon of Medicine. Doctors in Asia and Europe learned from it for centuries."}
           - {key: newton, name: "Newton", when: "1687", field: "Physics", text: "One law of gravity for the falling apple and for the moon."}
           - {key: einstein, name: "Einstein", when: "1915", field: "Physics", text: "He showed that gravity is the bending of space and time. Newton's law was not thrown away: it stayed as a very good approximation."}
