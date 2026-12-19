@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-19 18:39+0000\n"
+"POT-Creation-Date: 2026-12-19 22:33+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -151,93 +151,70 @@ msgstr ""
 "فهم‌پذیر کردن علم به مکتب عمومی تعلق دارد. حرف نویسنده همان‌طور که گفته شده "
 "نگه داشته شده است."
 
-# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
-# date=2026-12-17
 #. type: Title ##
 #: how-it-works.md
 #, no-wrap
-msgid "How OSOS is built to do it today"
-msgstr "OSOS امروز چطور برای این ساخته شده"
+msgid "How the parts connect"
+msgstr ""
 
-# AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
-# date=2026-12-18
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"Imagine an edit to our page on paywalls. Writing is by invitation. Only "
+"People turn questions into papers anyone can check. AI can draft. Only "
 "people decide."
 msgstr ""
-"فرض کنیم صفحهٔ مقاله‌های پولی را ویرایش می‌کنیم. نوشتن فعلاً با دعوت است. "
-"فقط آدم‌ها تصمیم می‌گیرند."
 
-# AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
-# date=2026-12-18
 #. type: Plain text
 #: how-it-works.md
-msgid "A reader asks. How much research is free to read?"
-msgstr "خواننده می‌پرسد. چه سهمی از پژوهش‌ها را می‌توانم رایگان بخوانم؟"
-
-# AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
-# date=2026-12-18
-#. type: Plain text
-#: how-it-works.md
-msgid ""
-"Contributors write. Their public draft cites a 2018 study. AI agent’s draft."
-" 28% was free."
+msgid "Anyone can join for free. Co-writing a paper is by invitation for now."
 msgstr ""
-"همکاران می‌نویسند. در پیش‌نویس عمومی به پژوهشی در سال ۲۰۱۸ استناد می‌کنند. "
-"پیش‌نویس هوش مصنوعی. ۲۸٪ رایگان بود."
 
-# AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
-# date=2026-12-18
 #. type: Plain text
 #: how-it-works.md
-msgid ""
-"A reviewer checks. “Exactly 28%? The study says ‘at least’. Let’s add that.”"
+msgid "Open questions. Search ideas and problems by topic."
 msgstr ""
-"بازبین منبع را می‌خواند. دقیقاً ۲۸٪؟ در پژوهش آمده «دست‌کم». این واژه را "
-"اضافه کنیم."
 
-# AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
-# date=2026-12-18
 #. type: Plain text
 #: how-it-works.md
-msgid ""
-"The author decides. Public reply — “Accepted. The study gives a lower "
-"limit.”"
+msgid "People. Anyone can sign up for a free account and profile."
 msgstr ""
-"نویسنده تصمیم می‌گیرد. پاسخ علنی او — «می‌پذیرم، چون این رقم حد پایین برآورد"
-" است.»"
 
-# AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
-# date=2026-12-18
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"The open record. Git keeps each edit. See who added “at least”, when and "
-"why."
+"Projects and papers. Each project uses a Git repository. Co-write papers "
+"live in the online editor with comments and suggestions."
 msgstr ""
-"سابقهٔ عمومی. گیت هر ویرایش را ثبت می‌کند. چه کسی، چه وقت و چرا «دست‌کم» را "
-"افزود؟"
 
-# AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
-# date=2026-12-18
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"OSOS updates the page. At least 28% was free. What share is free today?"
-msgstr "صفحه به‌روز می‌شود. دست‌کم ۲۸٪ رایگان بود. امروز چه سهمی رایگان است؟"
-
-# AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
-# date=2026-12-18
-#. type: Plain text
-#: how-it-works.md
-msgid ""
-"We publish pages, papers and results this way. Maintainers build OSOS this "
-"way too."
+"Proposals. Edit a private copy (fork) and propose changes (pull request)."
 msgstr ""
-"صفحه‌ها، مقاله‌ها و نتایج را این‌طور منتشر می‌کنیم. گردانندگان OSOS هم سایت "
-"را همین‌طور می‌سازند."
+
+#. type: Plain text
+#: how-it-works.md
+msgid "Checks. Reviews cover sources, error reports and reproduction reports."
+msgstr ""
+
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"Decisions. Maintainers accept all or part, or ask for changes. You get "
+"credit for accepted words."
+msgstr ""
+
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"Public releases. Compare site and paper versions. Trace each paragraph’s "
+"history. Developers can use Git mirrors."
+msgstr ""
+
+#. type: Plain text
+#: how-it-works.md
+msgid "Results raise new questions."
+msgstr ""
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
@@ -269,8 +246,13 @@ msgstr ""
 # date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
+#, fuzzy
+#| msgid ""
+#| "By invitation today: Writing and reviewing a paper in the shared editor. "
+#| "Bringing an idea, raising a problem, reporting an error."
 msgid ""
-"By invitation today: Writing and reviewing a paper in the shared editor. "
+"By invitation today: Writing and reviewing a paper in the shared editor. On "
+"an open paper you can work on a private copy and send proposed changes. "
 "Bringing an idea, raising a problem, reporting an error."
 msgstr ""
 "امروز با دعوت: نوشتن و داوری مقاله در ویرایشگر مشترک. آوردن ایده، طرح مسئله،"
@@ -280,13 +262,21 @@ msgstr ""
 # date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
+#, fuzzy
+#| msgid ""
+#| "Planned, not built: Anyone can report an error, ask a question or propose a "
+#| "change, with no invitation. This opens in steps, once a written checklist is"
+#| " met. Your own copy of a paper, and a change request that says what the "
+#| "change claims. This is designed; a first practice version is being built. "
+#| "The four steps on topic pages and on papers. Copies of the record kept by "
+#| "others, so it outlasts the people who run OSOS. Nobody answers for this yet."
 msgid ""
-"Planned, not built: Anyone can report an error, ask a question or propose a "
-"change, with no invitation. This opens in steps, once a written checklist is"
-" met. Your own copy of a paper, and a change request that says what the "
-"change claims. This is designed; a first practice version is being built. "
-"The four steps on topic pages and on papers. Copies of the record kept by "
-"others, so it outlasts the people who run OSOS. Nobody answers for this yet."
+"Planned for everyone: Anyone can report an error, ask a question or propose "
+"a change, with no invitation. This opens in steps, once a written checklist "
+"is met. Anyone with an account will be able to make a private copy of an "
+"open paper and send a proposal for review. The four steps on topic pages and"
+" on papers. Copies of the record kept by others, so it outlasts the people "
+"who run OSOS. Nobody answers for this yet."
 msgstr ""
 "برنامه‌ریزی‌شده، هنوز ساخته نشده: هر کسی بتواند بدون دعوت خطا گزارش کند، "
 "پرسش بپرسد یا تغییری پیشنهاد بدهد. این کار گام‌به‌گام باز می‌شود، وقتی یک "
@@ -352,13 +342,21 @@ msgstr ""
 # date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
+#, fuzzy
+#| msgid ""
+#| "Software (Works today). The open-source way of working, applied to science. "
+#| "Read the history of a text, cite a fixed version, propose a change. Runs on "
+#| "today: The record in Git, a Git host anyone can read, a build in English and"
+#| " Farsi, stored versions, an editor that saves to Git. Still missing: A "
+#| "backup off the machine. A public server of its own. Permanent identifiers. "
+#| "Your own copy of a paper is still being built."
 msgid ""
 "Software (Works today). The open-source way of working, applied to science. "
 "Read the history of a text, cite a fixed version, propose a change. Runs on "
 "today: The record in Git, a Git host anyone can read, a build in English and"
 " Farsi, stored versions, an editor that saves to Git. Still missing: A "
 "backup off the machine. A public server of its own. Permanent identifiers. "
-"Your own copy of a paper is still being built."
+"Access to paper copies for everyone."
 msgstr ""
 "نرم‌افزار (امروز کار می‌کند). شیوهٔ کارِ متن‌باز، برای علم. سرگذشتِ هر متن "
 "را بخوانید، به یک نسخهٔ ثابت ارجاع بدهید، تغییری پیشنهاد کنید. امروز با چه "
@@ -465,12 +463,19 @@ msgstr ""
 # date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
+#, fuzzy
+#| msgid ""
+#| "Social: people and following (In part). A name or a pen name beside what a "
+#| "person brought, doubted and carried on. Follow a person, a paper or a "
+#| "problem. Runs on today: One public person page, and pen names in the editor."
+#| " Still missing: Following, feeds and notifications. A social network of our "
+#| "own is not planned."
 msgid ""
 "Social: people and following (In part). A name or a pen name beside what a "
 "person brought, doubted and carried on. Follow a person, a paper or a "
-"problem. Runs on today: One public person page, and pen names in the editor."
-" Still missing: Following, feeds and notifications. A social network of our "
-"own is not planned."
+"problem. Runs on today: Public profiles, pen names and a directory of "
+"people. Still missing: A personal feed of updates and notifications about "
+"the work you follow."
 msgstr ""
 "اجتماعی: آدم‌ها و دنبال کردن (تا حدی). نام یا نامِ مستعارِ هر کس کنارِ چیزی "
 "که آورده، در آن تردید کرده یا ادامه‌اش داده است. یک آدم، یک مقاله یا یک "
@@ -499,24 +504,14 @@ msgstr ""
 "هدف‌ها پیشنهادند: نویسنده هنوز آن‌ها را تأیید نکرده و بیشترشان ساخته نشده "
 "است."
 
-# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
-# date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"Edge and accounts (In part). The front door. It serves every page with no "
-"login, and it signs invited people in. Runs on today: One web server on one "
-"machine, run by one person. The editor keeps invitations and sessions. Sign-"
-"up is closed. Still missing: A rented server of its own. A separate preview "
-"site with fake accounts. Single-use invitations and recovery codes, with no "
-"e-mail needed."
+"Edge and accounts (In part). Read without signing in. Use the same account "
+"on the site and in the editor. Runs on today: Free accounts with pen names "
+"and recovery codes. Writing access depends on the project. Still missing: A "
+"rented server of its own. A separate preview site with test accounts."
 msgstr ""
-"درگاه و حساب‌ها (تا حدی). درِ ورودی. همهٔ صفحه‌ها را بدون ورود نشان می‌دهد و"
-" دعوت‌شده‌ها را وارد می‌کند. امروز با چه کار می‌کند: یک وب‌سرور روی یک "
-"دستگاه که یک نفر آن را می‌گرداند. دعوت‌ها و نشست‌ها را ویرایشگر نگه می‌دارد."
-" ثبت‌نام بسته است. هنوز چه کم دارد: سروری اجاره‌ای و مستقل. سایتِ پیش‌نمایشِ"
-" جدا با حساب‌های ساختگی. دعوت‌نامهٔ یک‌بارمصرف و کدِ بازیابی، بدون نیاز به "
-"ایمیل."
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
@@ -720,9 +715,11 @@ msgstr ""
 # date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
-msgid ""
-"Then accounts, roles and a review queue. Most of the kinds above wait for "
-"them."
+#, fuzzy
+#| msgid ""
+#| "Then accounts, roles and a review queue. Most of the kinds above wait for "
+#| "them."
+msgid "Then test access roles and the review queue with more contributors."
 msgstr ""
 "بعد حساب‌ها، نقش‌ها و صفِ بازبینی. بیشترِ نوع‌های بالا منتظرِ همین‌ها هستند."
 
@@ -943,3 +940,90 @@ msgid ""
 "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/how-"
 "it-works.yml) · [AI provenance](provenance.md)*\n"
 msgstr ""
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#, no-wrap
+#~ msgid "How OSOS is built to do it today"
+#~ msgstr "OSOS امروز چطور برای این ساخته شده"
+
+# AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-18
+#~ msgid ""
+#~ "Imagine an edit to our page on paywalls. Writing is by invitation. Only "
+#~ "people decide."
+#~ msgstr ""
+#~ "فرض کنیم صفحهٔ مقاله‌های پولی را ویرایش می‌کنیم. نوشتن فعلاً با دعوت است. "
+#~ "فقط آدم‌ها تصمیم می‌گیرند."
+
+# AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-18
+#~ msgid "A reader asks. How much research is free to read?"
+#~ msgstr "خواننده می‌پرسد. چه سهمی از پژوهش‌ها را می‌توانم رایگان بخوانم؟"
+
+# AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-18
+#~ msgid ""
+#~ "Contributors write. Their public draft cites a 2018 study. AI agent’s draft."
+#~ " 28% was free."
+#~ msgstr ""
+#~ "همکاران می‌نویسند. در پیش‌نویس عمومی به پژوهشی در سال ۲۰۱۸ استناد می‌کنند. "
+#~ "پیش‌نویس هوش مصنوعی. ۲۸٪ رایگان بود."
+
+# AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-18
+#~ msgid ""
+#~ "A reviewer checks. “Exactly 28%? The study says ‘at least’. Let’s add that.”"
+#~ msgstr ""
+#~ "بازبین منبع را می‌خواند. دقیقاً ۲۸٪؟ در پژوهش آمده «دست‌کم». این واژه را "
+#~ "اضافه کنیم."
+
+# AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-18
+#~ msgid ""
+#~ "The author decides. Public reply — “Accepted. The study gives a lower "
+#~ "limit.”"
+#~ msgstr ""
+#~ "نویسنده تصمیم می‌گیرد. پاسخ علنی او — «می‌پذیرم، چون این رقم حد پایین برآورد"
+#~ " است.»"
+
+# AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-18
+#~ msgid ""
+#~ "The open record. Git keeps each edit. See who added “at least”, when and "
+#~ "why."
+#~ msgstr ""
+#~ "سابقهٔ عمومی. گیت هر ویرایش را ثبت می‌کند. چه کسی، چه وقت و چرا «دست‌کم» را "
+#~ "افزود؟"
+
+# AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-18
+#~ msgid ""
+#~ "OSOS updates the page. At least 28% was free. What share is free today?"
+#~ msgstr "صفحه به‌روز می‌شود. دست‌کم ۲۸٪ رایگان بود. امروز چه سهمی رایگان است؟"
+
+# AI draft: model=GPT-6, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-18
+#~ msgid ""
+#~ "We publish pages, papers and results this way. Maintainers build OSOS this "
+#~ "way too."
+#~ msgstr ""
+#~ "صفحه‌ها، مقاله‌ها و نتایج را این‌طور منتشر می‌کنیم. گردانندگان OSOS هم سایت "
+#~ "را همین‌طور می‌سازند."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#~ msgid ""
+#~ "Edge and accounts (In part). The front door. It serves every page with no "
+#~ "login, and it signs invited people in. Runs on today: One web server on one "
+#~ "machine, run by one person. The editor keeps invitations and sessions. Sign-"
+#~ "up is closed. Still missing: A rented server of its own. A separate preview "
+#~ "site with fake accounts. Single-use invitations and recovery codes, with no "
+#~ "e-mail needed."
+#~ msgstr ""
+#~ "درگاه و حساب‌ها (تا حدی). درِ ورودی. همهٔ صفحه‌ها را بدون ورود نشان می‌دهد و"
+#~ " دعوت‌شده‌ها را وارد می‌کند. امروز با چه کار می‌کند: یک وب‌سرور روی یک "
+#~ "دستگاه که یک نفر آن را می‌گرداند. دعوت‌ها و نشست‌ها را ویرایشگر نگه می‌دارد."
+#~ " ثبت‌نام بسته است. هنوز چه کم دارد: سروری اجاره‌ای و مستقل. سایتِ پیش‌نمایشِ"
+#~ " جدا با حساب‌های ساختگی. دعوت‌نامهٔ یک‌بارمصرف و کدِ بازیابی، بدون نیاز به "
+#~ "ایمیل."
