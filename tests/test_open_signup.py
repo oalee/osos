@@ -46,7 +46,7 @@ class Startup(unittest.TestCase):
             store.assert_called_once()
 
 
-class OpenSignup(unittest.TestCase):
+class SignupFixture(unittest.TestCase):
     def setUp(self):
         self.db = sqlite3.connect(":memory:")
         self.addCleanup(self.db.close)
@@ -68,7 +68,7 @@ class OpenSignup(unittest.TestCase):
         s.cfg = dict(signup="open", roots=[dict(label=k, path=str(v)) for k, v in s.roots.items()],
                      proposals=dict(allow=labels, papers={k: dict(slug=k.lower(), doc="paper.md", released_version=2)
                                                          for k in labels if k != "Other"}),
-                     private_roots=["Private"], blind_roots=["Blind"], features={})
+                     private_roots=["Private"], blind_roots=["Blind"], features={"open_copies": True})
         s.review_dir = Path("/fixtures/review")
         s.proposals = proposals.cfg_of(s.cfg, None, s.review_dir)
         s.blind, s.private = {"Blind"}, {"Private"}
@@ -143,6 +143,8 @@ class OpenSignup(unittest.TestCase):
         response = moderator.post("inbox", **data)
         self.assertEqual(response[0], status, response[2])
 
+
+class OpenSignup(SignupFixture):
     def test_default_invite_and_upgrade(self):
         self.assertEqual(json.loads((ROOT/"editor/config.json").read_text())["signup"], "invite")
         with self.assertRaises(ValueError):
@@ -164,7 +166,7 @@ class OpenSignup(unittest.TestCase):
         self.assertTrue(door("first")["may_copy"])
         self.assertNotIn("may_copy", door("wlf"))
         with patch.dict(self.store.cfg, signup="invite"):
-            self.assertEqual(door("first"), {"signed_in": False})
+            self.assertEqual(door("first"), {"signed_in": False, "features": {"open_copies": True}})
         user = self.join()
         admin = self.author()
         self.comment()

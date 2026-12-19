@@ -271,7 +271,7 @@ def report(p, base, phone):
     press(p, '#welcome button', 'Confirm')
     expect(p.locator('#welcome')).to_be_hidden()
     visit(p, base, PAPER)
-    for selector, label in [('.pb-edit', 'Edit'), ('.pb-propose', 'Propose a change')]:
+    for selector, label in [('.pb-edit', 'Edit'), ('.pb-propose', 'Make your copy')]:
         target(p, see(p, selector, label), label)
     link = p.locator('#reading .pb-report').nth(5 if phone else 3)
     para = link.locator('..')
@@ -298,7 +298,7 @@ def report(p, base, phone):
     if not phone:
         see(p, '.card.type-error:visible', message)
     visit(p, base, PAPER)
-    press(p, '.pb-propose', 'Propose a change')
+    press(p, '.pb-propose', 'Make your copy')
     see(p, '#copybar.on', 'This is your copy',
         'Only accepted edits reach the paper' if phone else 'until the author accepts')
     see(p, RICH, 'Carrying ideas further')
@@ -336,7 +336,7 @@ def collaborator(browser, fixture):
     append_text(p, 0, first)
     append_text(p, 1, second)
     see(p, '#cpstate', '2 paragraphs changed')
-    press(p, '#cp-send', 'Send for review')
+    press(p, '#cp-send', 'Propose these changes')
     see(p, '.modal.send', 'The author reads', first, second)
     summary = 'Clarify the definition and fees'
     claim = 'Open access includes free availability.'
@@ -394,7 +394,7 @@ def collaborator(browser, fixture):
     for selector, value in [('#fr-summary', 'Source for fees'), ('#cl-stmt-1', 'Fees vary.'),
                             ('#cl-src-1', 'https://doaj.org/')]:
         target(mobile, mobile.locator(selector), selector).fill(value)
-    target(mobile, see(mobile, '#fr-send', 'Send'), 'Send for review')
+    target(mobile, see(mobile, '#fr-send', 'Send'), 'Propose these changes')
     mobile.context.close()
 
 

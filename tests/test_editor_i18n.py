@@ -57,7 +57,7 @@ assert.equal(language({hash:'#paper=study&lang=en'}, 'fa-IR'), 'en');
 assert.equal(language({search:'?proposal=one&lang=fa'}, 'en'), 'fa');
 assert.equal(language({}, 'fa-IR'), 'fa');
 assert.equal(language({}, 'fr'), 'en');
-assert.equal(ui('Send for review…'), 'ارسال برای بازبینی…');
+assert.equal(ui('Propose these changes'), 'این تغییرها را پیشنهاد کنید');
 assert.equal(ui`Change ${1} · ${'Send {0}'}`, 'تغییر 1 · Send {0}');
 assert.match(errorText('The paragraph changed. Refresh and check your quote.', 409), /بند/);
 assert.match(errorText('Unexpected server detail', 500), /درخواست/);
