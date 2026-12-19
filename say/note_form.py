@@ -159,6 +159,8 @@ def respond(handler, pending, config, site, limited, data=None):
             if not post:
                 return view.send(handler, evidence.check_page(place, claim))
             kind, values = evidence.validate(kind, data, claim["statement"])
+            if kind in notes.meter.pauses(settings):
+                return error(403, 'closed')
             if kind == "check":
                 code = journeys.check(pending, place, values)
                 with journeys.ledger(pending) as db:

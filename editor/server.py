@@ -2719,6 +2719,10 @@ def make_handler(store, port, public_host):
             queue = getattr(store, 'reports', None)
             if queue is None:
                 raise Api(404, "Reports closed")
+            if path.endswith("/form") or (path == "/api/reader-reports" and self.command == "POST"):
+                from say import notes
+                if "error" in notes.meter.pauses(notes.settings(None)):
+                    raise Api(503, "Reports paused")
             if path in REPORT_FORMS:
                 from say import report_form
                 if not limits.ok(("reports", False, self.client()), 20):

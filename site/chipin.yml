@@ -24,6 +24,9 @@ note_kinds: {preview: [], live: []}
 # Optional, reviewed aggregate only. No queue paths or private rows in a build.
 # Keys: total, waiting, median (last 20 answers in days), done, ads, names (last 30 days).
 contribution_counts: null
+# Enable reviewed per-kind reopening dates and the optional aggregate file.
+contribution_meter: false
+kind_pauses: {}
 
 # Extended note forms and receipt follow-ups also require editor features.journeys.
 journeys: false
