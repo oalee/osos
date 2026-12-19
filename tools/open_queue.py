@@ -107,7 +107,8 @@ def decide(pending, rows, selected, action, reason, note, day, write):
             m.update(returned=note, returned_on=day)
         say.add_outcome(pending, m.get("pen", ""), m["id"], m["kind"], m["part"], state,
                         code=reason, note=note, receipt_hash=m.get("receipt_hash"),
-                        day=day, sent=m["time"][:10])
+                        day=day, sent=m["time"][:10],
+                        credit=m.get("credit", "") if action == "accept" and m["kind"] == "code" else "")
     ids = {m["id"] for m in selected}
     write(rows if action == "return" else [r for r in rows if r.get("id") not in ids])
 

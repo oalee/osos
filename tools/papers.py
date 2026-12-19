@@ -346,6 +346,35 @@ def hub(dist, slug, p, lang, videos, allowed, article="", changes=False):
 <script defer src="/en/_app/papers.js"></script>'''
 
 
+def paper_card(slug, paper, lang, summary_link=''):
+    fa = lang == 'fa'
+    url = paper['url'].replace('/en/', f'/{lang}/')
+    title = paper['title_fa' if fa else 'title']
+    summary = paper['summary_fa' if fa else 'summary']
+    count = len(paper['questions'])
+    if fa:
+        number = str(count).translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹'))
+        related = f'{number} پرسش پژوهشی (به انگلیسی)'
+        status = esc(label_for(paper, True))
+        version = 'هنوز نسخهٔ ثابتی برای ارجاع ندارد'
+    else:
+        related = f'{count} research question' + ('s' if count != 1 else '')
+        status = esc(paper['type']) + ' · ' + esc(paper['status'])
+        if not draft_in_status(paper):
+            status += ' · ' + esc(label_for(paper, False))
+        version = 'No fixed version to cite yet'
+    actions = [link(url + '#research-questions', related)] if count else []
+    if not fa:
+        actions.append(link(paper['project'], 'Project'))
+    # The later versions hook fills this slot only after producing the tagged pages.
+    return (f'<section class="rp-row"><h2>{link(url, title)}</h2>'
+            f'<p class="rp-meta">{status}</p>'
+            f'<p class="rp-version" data-version-for="{esc(slug)}">{version}</p>'
+            f'<div class="rp-note">{"".join(actions)}</div>'
+            f'<details><summary>{"خلاصه" if fa else "Summary"}</summary><p>{esc(summary)}</p>'
+            f'{summary_link}<ul class="rp-pending">{"".join(pending[slug, lang])}</ul></details></section>')
+
+
 def build(dist):
     videos = {v['id']: v for v in read(ROOT/'site/projects/video-explanations/videos.yml')['videos']}
     allowed = set((ROOT/'video/publish.txt').read_text().splitlines())
@@ -430,16 +459,11 @@ def build(dist):
                 history_assets = paper_history.build(ROOT, dist, source, p, url, paper_history.myst_snapshot)
         en_hub = hub(dist, slug, p, 'en', videos, allowed, article, bool(history_assets))
         fa_hub = hub(dist, slug, p, 'fa', videos, allowed, changes=bool(history_assets))
-        cards.append(f'<section class="rp-row">{info}' + ('' if draft_in_status(p) else f'<p class="rp-meta">{esc(label_for(p, False))}</p>') +
-                     f'<h2>{link(url,title)}</h2><p>{esc(p["summary"])}</p>'
-                     f'<p>{link(project,"Project")} · {link(url+"#research-questions","Related questions")}</p>'
-                     f'<ul class="rp-pending">{"".join(pending[(slug, "en")])}</ul></section>')
-        fa_cards.append(f'<section class="rp-row"><p class="rp-meta">{esc(label_for(p, True))}</p>'
-                        f'<h2>{link(fa_url,fa_title)}</h2><p>{esc(p["summary_fa"])}</p>{summary_link}'
-                        f'<ul class="rp-pending">{"".join(pending[(slug, "fa")])}</ul></section>')
+        cards.append(paper_card(slug, p, 'en'))
+        fa_cards.append(paper_card(slug, p, 'fa', summary_link))
         related_html = (f'<details class="rp-links" id="research-questions"><summary>Research questions</summary>'
                         f'<ul>{qlinks}</ul></details>')
-        fa_related = related_html.replace('Research questions','پرسش‌های پژوهش').replace(
+        fa_related = related_html.replace('Research questions','پرسش‌های پژوهش (به انگلیسی)').replace(
             '<ul>', '<ul lang="en" dir="ltr">')
         if 'source' in p:
             for item in p['questions']:
@@ -488,9 +512,12 @@ def build(dist):
             p = records[slug]
             target = p['url'] + (f'#s-{item["section"]}' if 'section' in item else '')
             label = 'Open question' if item.get('open') else p['type']
+            summary_url = p['url'].replace('/en/', '/fa/') + '#paper-summary'
             answers.append(f'<section class="rp-row"><p class="rp-meta">{esc(label)}</p>'
                            f'<h2>{link(target,p["title"])}</h2><p>{esc(item["answer"])}</p>'
-                           f'<p>{link(target,"Read the paper")} · {link(p["project"],"View project")}</p></section>')
+                           f'<p>{link(target,"Read the paper")} · {link(p["project"],"View project")}</p>'
+                           f'<a lang="fa" dir="rtl" hreflang="fa" href="{esc(summary_url)}">'
+                           f'خلاصهٔ فارسی مقالهٔ «{esc(p["title_fa"])}»</a></section>')
             doors['search'].append(dict(k='research-question', t=title, x=p['title'], u=url, p=slug, d='read'))
         labels = list(dict.fromkeys(label_for(records[s_], False) for s_, _ in q['papers']))
         page(dist, url, title, tabs('/en/questions/')+

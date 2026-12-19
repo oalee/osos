@@ -34,13 +34,16 @@ class Browser:
         self.handler = handler
         self.jar = {}
 
-    def send(self, path, form=None, origin="https://test.invalid", prefix=""):
-        body = urlencode(form or {}).encode()
+    def send(self, path, form=None, origin="https://test.invalid", prefix="", *, editor=False):
+        body = (json.dumps(form or {}) if editor else urlencode(form or {})).encode()
         method = "POST" if form is not None else "GET"
         head = [f"{method} {path} HTTP/1.0", "Host: test.invalid", "Origin: " + origin,
                 "Cookie: " + "; ".join(k+"="+v for k, v in self.jar.items()),
-                "X-Forwarded-Prefix: " + prefix, "Content-Type: application/x-www-form-urlencoded",
+                "X-Forwarded-Prefix: " + prefix,
+                "Content-Type: application/json" if editor else "Content-Type: application/x-www-form-urlencoded",
                 f"Content-Length: {len(body)}"]
+        if editor:
+            head.append("X-OSOS-Editor: 1")
         req = io.BytesIO(("\r\n".join(head)+"\r\n\r\n").encode() + body)
         buf = io.BytesIO()
         self.handler(SimpleNamespace(makefile=lambda *_: req, sendall=buf.write), ("127.0.0.1", 1), None)
@@ -57,6 +60,9 @@ class Browser:
         _, _, page = self.send(url if action != "profile" else "/account/")
         form = page.split('action="' + url + '"')[1].split("</form>")[0]
         token = re.search('name="csrf" value="([^"]+)"', form)[1]
+        if action == "signup" and 'name="challenge"' in form:
+            data.setdefault("challenge", re.search('name="challenge" value="([^"]+)"', form)[1])
+            data.setdefault("answer", sum(map(int, re.search(r'>([0-9]+) \+ ([0-9]+)<', form).groups())))
         reply = self.send(url, dict(data, csrf=token))
         if confirm and 'action="/account/confirm/"' in reply[2]:
             self.confirm(reply[2])

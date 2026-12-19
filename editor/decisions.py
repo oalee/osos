@@ -25,7 +25,7 @@ from tools import open_queue
 
 LANES = ("Safety", "Past promise", "Quick", "Needs reading", "Questions",
          "New items", "Changes", "Reviews", "Code", "Private")
-NOTES = {"error", "wording", "source", "unclear", "fault"}
+NOTES = {"error", "wording", "source", "unclear", "fault", "code"}
 PRIVATE = {"join", "support", "remove-name", "offer"}
 INDIVIDUAL = PRIVATE | {"code", "proposal", "change", "suggestion", "review", "reproduction"}
 SLOTS = ("06:00", "18:00")
@@ -166,6 +166,8 @@ def collect(store, user):
     platform_invites = features.enabled(store.cfg, "inbox_invites") and global_author(user) and accounts.enabled()
     for row in view.pop("waiting"):
         kind = row["kind"]
+        if kind == "note":
+            continue  # Authorized private rows are read once below, under the queue lock.
         day = datetime.fromtimestamp(row["at"], timezone.utc).date().isoformat()
         if kind in ("join", "report"):
             receipt = row["receipt"]
@@ -195,6 +197,8 @@ def collect(store, user):
         typ = raw.get("type") or raw.get("kind") or kind
         detail = pick(raw, "author", "summary", "section", "quote", "text", "extra", "ai", "test_account")
         detail["paper"] = row["paper"]
+        if row.get("number"):
+            detail["title"] = row["summary"]
         actions = []
         if row.get("test"):
             detail["test_account"] = True
@@ -210,12 +214,15 @@ def collect(store, user):
                 detail.update(pick(raw, "old", "new", "old_plain", "new_plain"))
             for msg in raw.get("messages", raw.get("replies", [])):
                 detail.setdefault("conversation", []).append(pick(msg, "who", "author", "text"))
-        link = pick(row, "fid", "tid", "kind", "change")
+        link = pick(row, "fid", "tid", "kind", "change", "number", "slug")
         add("editor", [fid, tid], typ, day, None, raw, detail, actions, (thread, parts), link)
     if global_author(user):
         try:
             for item in queue_rows():
                 kind = item["kind"]
+                if kind == "code" and (not features.enabled(store.cfg, "platform_proposals")
+                                       or item.get("submitted_by") == user["id"] or features.identity(user).ai):
+                    continue
                 target = [item.get(k) for k in ("project", "part", "target", "sub", "anchor", "lang",
                                                 "version", "base", "field")]
                 if not item.get("part") or item["part"] == "new":
@@ -351,7 +358,8 @@ def submit(store, user, data, session):
         if action == "decline" and entry["source"] in ("note", "open"):
             if reason not in say.REPORT_CODES:
                 raise ValueError
-        elif reason or (not note and (action in ("return", "decline") or entry["source"] == "report")):
+        elif reason or (not note and (action in ("return", "decline") or entry["source"] == "report"
+                                     or entry["kind"] == "code")):
             raise ValueError
         if entry["source"] == "report" and action == "accept":
             if not store.privacy_ready():
