@@ -51,7 +51,8 @@ html[dir=rtl] .ld-sec p,html[dir=rtl] .ld-lead{line-height:1.85}
 .ld-steps h3 span{font-size:16px;font-weight:400;margin-inline-start:6px}
 .ld-steps h3 span::before{content:"\00b7";margin-inline-end:8px}
 
-/* 4. the example edit uses how-cycle.css, shared with the How page */
+/* 4. The diagram shares its stylesheet with the How page. */
+.ld #h-sys{scroll-margin-block-start:90px}
 .ld-gos{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:4px}
 .ld-gos .ld-go{margin-top:0!important}
 
