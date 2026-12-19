@@ -66,10 +66,11 @@ class Audit(unittest.TestCase):
         page = owner.send("/account/inbox/")[2]
         self.assertIn("Show in member discussion", page)
         self.assertIn('href="/edit/inbox/">Review admitted proposals', page)
-        status, _, page = f.b.send("/account/inbox/")
-        self.assertEqual(status, 200)  # a member sees only their own contributions
-        self.assertIn("Your contributions", page)
-        self.assertNotIn("Show in member discussion", page)
+        status, _, personal = f.b.send("/account/inbox/")
+        self.assertEqual(status, 200)
+        self.assertIn("Your contributions", personal)
+        self.assertNotIn("Show in member discussion", personal)
+        self.assertNotIn("Review admitted proposals", personal)
 
     def test_queue_labels(self):
         f = self.fixture(members.SignupFixture)
