@@ -90,6 +90,36 @@ def feed(root, name, key):
     return []
 
 
+def research_questions(root):
+    """Use public translated previews, keeping the actual English answer URL."""
+    source = root / 'api/items.json'
+    if not public_file(root, source):
+        return
+    seen = set()
+    for item in json.loads(source.read_text(encoding='utf8')):
+        url = item.get('url', '')
+        if (item.get('kind') != 'question' or item.get('origin') != 'paper'
+                or not re.fullmatch(r'/en/questions/research/[a-z0-9-]+/', url)
+                or BLOCKED.search(url) or url in seen or 'fa' in item.get('languages', [])
+                or item.get('private') or item.get('draft') or item.get('public') is False
+                or item.get('visibility', 'public') != 'public'
+                or item.get('status') in ('private', 'draft', 'withdrawn')):
+            continue
+        path = root / url.strip('/') / 'index.html'
+        if not public_file(root, path) or not (row := page(path, url, 'fa')):
+            continue
+        title = item.get('title_fa') or row['title']
+        summary = item.get('summary_fa') or ''
+        if UNSAFE.search(title + ' ' + summary):
+            continue
+        seen.add(url)
+        row['aliases'] = row['title']
+        row['title'] = title
+        row['text'] = clean(summary + ' ' + row['text'])[:1800]
+        row['label'] = ('پرسش پژوهشی به انگلیسی · ' + row['label']).rstrip(' ·')
+        yield row
+
+
 def records(root, lang):
     aliases = {}
     for person in feed(root, 'people-of-science', 'people'):
@@ -119,6 +149,9 @@ def records(root, lang):
             yield row
             if design:
                 yield design
+
+    if lang == 'fa':
+        yield from research_questions(root)
 
     # Explorer has one public English record per idea. Only use its public card.
     if public_file(root, root / 'api/items.json') or not public_file(root, root / 'explore/index.html'):

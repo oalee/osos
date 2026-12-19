@@ -41,6 +41,7 @@ def csrf(key, session, action):
 
 
 def me(request, store):
+    import features
     if "Authorization" in request.headers:
         return request.send(403, {})
     session = cookie(request, SESSION)
@@ -68,6 +69,7 @@ def me(request, store):
     with accounts.connect() as db:
         ready = not db.execute("SELECT dirty FROM accounts WHERE id=?", (user["id"],)).fetchone()[0]
     return request.send(200, dict(signed_in=True, handle=user["account"], display_name=user["name"],
+                                  platform_proposals=features.enabled(store.cfg, "platform_proposals"),
                                   test_account=user["test"], waiting=waiting, can_decide=can_decide, can_edit=bool(available),
                                   profile_ready=ready, logout_csrf=csrf(nonce, session, "logout")), headers=headers)
 

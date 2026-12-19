@@ -2342,6 +2342,9 @@ def make_handler(store, port, public_host):
                 u = urlparse(self.path)
                 if u.path == "/account/style.css":
                     return self.send(200, (HERE / "account.css").read_bytes(), "text/css; charset=utf-8")
+                if u.path == "/account/propose/":
+                    import platform_proposals
+                    return platform_proposals.page(self, u, store.cfg)
                 if u.path.startswith("/account/"):
                     return account_ui.page(self, u)
                 if u.path == "/api/me" and not self.prefix() and accounts.enabled():
@@ -2529,6 +2532,9 @@ def make_handler(store, port, public_host):
             try:
                 self.guard()
                 path = urlparse(self.path).path
+                if path == "/account/propose/":
+                    import platform_proposals
+                    return platform_proposals.page(self, urlparse(self.path), store.cfg)
                 if path.startswith("/account/"):
                     return account_ui.page(self, urlparse(self.path))
                 if path.startswith("/api/"):

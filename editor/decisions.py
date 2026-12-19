@@ -25,7 +25,7 @@ from tools import open_queue
 
 LANES = ("Safety", "Past promise", "Quick", "Needs reading", "Questions",
          "New items", "Changes", "Reviews", "Code", "Private")
-NOTES = {"error", "wording", "source", "unclear", "fault"}
+NOTES = {"error", "wording", "source", "unclear", "fault", "code"}
 PRIVATE = {"join", "support", "remove-name", "offer"}
 INDIVIDUAL = PRIVATE | {"code", "proposal", "change", "suggestion", "review", "reproduction"}
 SLOTS = ("06:00", "18:00")
@@ -166,6 +166,8 @@ def collect(store, user):
     platform_invites = features.enabled(store.cfg, "inbox_invites") and global_author(user) and accounts.enabled()
     for row in view.pop("waiting"):
         kind = row["kind"]
+        if kind == "note":
+            continue  # Authorized private rows are read once below, under the queue lock.
         day = datetime.fromtimestamp(row["at"], timezone.utc).date().isoformat()
         if kind in ("join", "report"):
             receipt = row["receipt"]
@@ -216,6 +218,9 @@ def collect(store, user):
         try:
             for item in queue_rows():
                 kind = item["kind"]
+                if kind == "code" and (not features.enabled(store.cfg, "platform_proposals")
+                                       or item.get("submitted_by") == user["id"] or features.identity(user).ai):
+                    continue
                 target = [item.get(k) for k in ("project", "part", "target", "sub", "anchor", "lang",
                                                 "version", "base", "field")]
                 if not item.get("part") or item["part"] == "new":
@@ -351,7 +356,8 @@ def submit(store, user, data, session):
         if action == "decline" and entry["source"] in ("note", "open"):
             if reason not in say.REPORT_CODES:
                 raise ValueError
-        elif reason or (not note and (action in ("return", "decline") or entry["source"] == "report")):
+        elif reason or (not note and (action in ("return", "decline") or entry["source"] == "report"
+                                     or entry["kind"] == "code")):
             raise ValueError
         if entry["source"] == "report" and action == "accept":
             if not store.privacy_ready():

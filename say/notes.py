@@ -22,6 +22,16 @@ KINDS = ('wording', 'error', 'source', 'unclear', 'fault')
 PAPER = '/en/papers/open-science-civic-tech/'
 
 
+def platform_enabled(config, settings):
+    try:
+        pause = settings.get('paused_until')
+        return (all(config['features'].get(k) is True for k in ('platform_proposals','inbox','inbox_decisions'))
+                and settings.get('receipt_withdraw') is True and promise(settings) > 0
+                and (not pause or date.fromisoformat(str(pause)) <= date.today()))
+    except (AttributeError, TypeError, KeyError, ValueError):
+        return False
+
+
 def enabled(settings, site='live'):
     try:
         config = json.loads(EDITOR.read_text(), object_pairs_hook=join_requests.unique)
@@ -124,10 +134,20 @@ def matches(rows, kind, place):
 
 def submit(path, lang, kind, place, values):
     scan(dict(values, target=place))
+    return append_private(path, lang, kind, place, values)
+
+
+def append_private(path, lang, kind, place, values):
+    """Write a private note after its form-specific validation and privacy check."""
     with locked(path, True) as rows:
         if len(rows) >= 500:
             raise OverflowError()
         previous = matches(rows, kind, place)
+        if kind == 'code':
+            if any(r.get('kind') == 'code' and not r.get('returned')
+                   and r.get('submitted_by') == values['submitted_by'] for r in rows):
+                raise OverflowError()
+            previous = []  # Each code proposal is reviewed individually.
         if values['metoo'] and not previous:
             raise ValueError()
         code = receipts.issue()

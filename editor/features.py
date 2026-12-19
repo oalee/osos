@@ -5,7 +5,7 @@ import auth
 
 NAMES = ("co_writers", "inbox", "inbox_decisions", "inbox_invites", "inbox_invited", "paragraph_comments", "mentions",
          "issue_lists", "public_waiting_count", "review_requests", "reader_reports", "public_discussion",
-         "public_live", "own_paper_from_this", "outside_delivery")
+         "public_live", "own_paper_from_this", "platform_proposals", "outside_delivery")
 
 
 def enabled(config, name):

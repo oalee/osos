@@ -5,8 +5,11 @@ import re
 import sys
 
 import yaml
+from code_contributions import guide
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from say import notes
 INFRA = 'docs/system/02-infrastructure.md'
 FORGE = '/git/osos/osos/src/branch/main/'
 
@@ -99,6 +102,12 @@ def findings(root):
 
 
 def build(dist, root=ROOT):
+    settings = root / 'editor/config.json'
+    intake = settings.is_file() and notes.platform_enabled(
+        yaml.safe_load(settings.read_text()), notes.settings(root / 'site/chipin.yml'))
+    for lang in ('en', 'fa'):
+        title, body = guide(lang, intake)
+        write_page(dist, lang, 'send', title, body)
     rows = list(infrastructure((root / INFRA).read_text()))
     groups = [
         ('Infrastructure gaps', 'کاستی‌های زیرساخت', [t for k, t in rows if k == '3.']),
@@ -117,20 +126,27 @@ def build(dist, root=ROOT):
                      categories[skill].intersection(map(str.strip, row[3].split(',')))])
                     for en, fa, tasks in groups]
         if not skill or any(rows for _, _, rows in filtered):
-            render(dist, skill, filtered)
+            render(dist, skill, filtered, intake)
 
 
-def render(dist, skill, groups):
+def render(dist, skill, groups, intake=False):
     for lang in ('en', 'fa'):
         fa = lang == 'fa'
         title = 'فرصت‌های مشارکت' if fa else 'Tasks to pick up'
-        intro = ('برای توسعهٔ سامانه از دادهٔ ساختگی و محیط محلی استفاده کنید. هنوز راه عمومی برای ارسال کد نداریم. اندازهٔ تقریبی کار از کوچک تا بزرگ است. سند فنی به انگلیسی است.'
+        intro = ('برای توسعهٔ سامانه از دادهٔ ساختگی و محیط محلی استفاده کنید. هنوز راه عمومی برای ارسال کد نداریم. اندازهٔ کار فقط برای نخستین آزمون است. سند فنی به انگلیسی است.'
                  if fa else 'Use local fixtures to contribute code. Public submissions are still closed. Each link gives context for a first check. Sizes estimate that check, not the whole project.')
         sizes = ('کوچک', 'متوسط', 'بزرگ') if fa else ('Small', 'Medium', 'Large')
         back = 'راهنمای مشارکت' if fa else 'How to contribute'
-        label = 'پیش‌نویس هوش مصنوعی، بازبینی انسانی نشده' if fa else 'AI draft, not reviewed by a person.'
+        guide = f'/{lang}/contribute/tasks/send/'
+        practice = 'تمرین هشدار پشتیبان' if fa else 'Try the backup alert example'
+        handoff = 'ذخیرهٔ وصله روی رایانهٔ خودتان' if fa else 'Save a patch locally'
+        if intake:
+            handoff = 'فرستادن وصله برای بازبینی' if fa else 'Send a patch for review'
+            intro = ('برای فرستادن وصله حساب اوسوس لازم است. اندازهٔ کار برای نخستین آزمون است.' if fa else
+                     'Send a private patch with your OSOS account. Sizes estimate the first check.')
         body = [f'<nav class="hw-nav"><a href="/{lang}/contribute/">{back}</a></nav>'
-                f'<h1 class="ol-h1">{title}</h1><p class="ol-lead">{intro}</p>']
+                f'<h1 class="ol-h1">{title}</h1><p class="ol-lead">{intro}</p>'
+                f'<p><a href="{guide}">{practice}</a> · <a href="{guide}#send">{handoff}</a></p>']
         for english, persian, tasks in groups:
             if not tasks:
                 continue
@@ -142,9 +158,16 @@ def render(dist, skill, groups):
                 body.append(f'<li><a href="{escape(url)}"><strong><bdi>{escape(translated if fa else en)}</bdi></strong>'
                             f' <span>{sizes["SML".index(size)]} · <bdi>{escape(skills)}</bdi></span></a></li>')
             body.append('</ul></section>')
-        out = dist / lang / 'contribute/tasks' / skill
-        out.mkdir(parents=True, exist_ok=True)
-        (out / 'index.html').write_text(f"""<!doctype html>
+        body.append(f'<p><a href="{guide}#send">{handoff}</a></p>')
+        write_page(dist, lang, skill, title, ''.join(body))
+
+
+def write_page(dist, lang, skill, title, body):
+    fa = lang == 'fa'
+    label = 'پیش‌نویس هوش مصنوعی، بازبینی انسانی نشده' if fa else 'AI draft, not reviewed by a person.'
+    out = dist / lang / 'contribute/tasks' / skill
+    out.mkdir(parents=True, exist_ok=True)
+    (out / 'index.html').write_text(f"""<!doctype html>
 <html lang="{lang}" dir="{'rtl' if fa else 'ltr'}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} · OSOS</title>
 <link rel="stylesheet" href="/assets/vazirmatn.css">
@@ -152,7 +175,7 @@ def render(dist, skill, groups):
 <link rel="stylesheet" href="/en/_app/how.css">
 </head><body>
 <link rel="stylesheet" href="/assets/osos-topbar.css"><script src="/assets/osos-topbar.js" defer></script>
-<main class="hw" id="tasks">{''.join(body)}<p class="ol-ai hw-ai">{label}</p></main></body></html>""")
+<main class="hw" id="tasks">{body}<p class="ol-ai hw-ai">{label}</p></main></body></html>""")
 
 
 if __name__ == '__main__':
