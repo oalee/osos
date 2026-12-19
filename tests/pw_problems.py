@@ -46,14 +46,14 @@ with sync_playwright() as p:
             if u != PAGES[0] and pg.locator(".outs, .cbar").count() and not pg.locator(".cb-fund").count(): fault(tag + " cost bar without funded part")
             if u == PAGES[0]:
                 if not pg.locator('#area-platform a[href="/explore/#/osos/open-problems"]').count(): fault(tag + " platform link missing")
-                if pg.locator('.item-filter,.item-pages').count(): fault(tag + " small list controls")
+                if pg.locator('.item-pages').count() or not pg.locator('.finder').is_visible(): fault(tag + " small list search or pager")
                 if pg.locator('.item-row .item-review').count(): fault(tag + " repeated draft")
                 pg.locator('[data-tab=help]').click()
                 pg.wait_for_selector('[data-tab=help][aria-current]')
                 pg.locator('.item-row h2 a').first.click()
                 pg.locator('.item-back a').click()
                 pg.wait_for_selector('[data-tab=help][aria-current]')
-            btns = pg.evaluate("[...document.querySelectorAll('main button')].filter(b=>!b.closest('#posbox,.item-filter,.actions')).map(b=>b.textContent.trim())")
+            btns = pg.evaluate("[...document.querySelectorAll('main button')].filter(b=>!b.closest('#posbox,.item-filter,.finder,.actions,dialog,#chips,.item-total')).map(b=>b.textContent.trim())")
             if btns: fault(tag + " dead controls: %r" % btns)
             if u != PAGES[0]:
                 for s in IDS:

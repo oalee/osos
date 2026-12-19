@@ -18,6 +18,8 @@ def fixture(dist):
             group[-1].update(state='done',title='A unique closed title',title_fa='یک پاسخ یکتا')
         rows.extend(group)
     items.build(dist,rows,preview=True)
+    for path,files in {'/assets/osos-topbar.css':['topbar.css','look.css'],'/en/_app/shell.css':['shell.css']}.items():
+        items.write(dist,path,'\n'.join((ROOT/'shell'/f).read_text() for f in files))
     for lang in ('en','fa'):
         for r in rows:
             if r['kind']=='idea':
@@ -57,8 +59,17 @@ def run(browser,dist,lang,width):
           .filter(a=>a.offsetWidth).every(a=>a.offsetHeight>=44 && a.offsetWidth>=44)""")
         draft = 'پیش‌نویس هوش مصنوعی' if lang=='fa' else 'AI draft'
         assert p.inner_text('main').count(draft)==1 and draft not in p.inner_text('.item-list')
+        expect(p.locator('.finder')).to_be_visible()
+        assert p.evaluate("getComputedStyle(document.querySelector('h1')).fontSize") == ('28px' if width==375 else '44px')
         if name=='problems':
-            expect(p.locator('.item-filter,.item-pages,[name=q]')).to_have_count(0)
+            expect(p.locator('.item-pages')).to_have_count(0)
+            q = p.locator('.finder input')
+            q.fill('يادگيري' if lang=='fa' else 'Learning')
+            expect(p.locator('#item-hints')).to_be_visible()
+            q.press('ArrowDown')
+            expect(q).to_have_attribute('aria-activedescendant','hint-0')
+            q.press('Escape')
+            expect(p.locator('#item-hints')).to_be_hidden()
             continue
         if width==375:
             p.click('#filter')

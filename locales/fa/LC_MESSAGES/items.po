@@ -2089,3 +2089,55 @@ msgstr "پیشنهاد ایده"
 
 msgid "Description"
 msgstr "توضیح"
+
+# AI draft, not reviewed by a person.
+msgid "Browse"
+msgstr "مرور"
+
+# AI draft, not reviewed by a person.
+msgid "Suggestions"
+msgstr "پیشنهادها"
+
+# AI draft, not reviewed by a person.
+msgid "Browse by area"
+msgstr "مرور بر پایهٔ حوزه"
+
+# AI draft, not reviewed by a person.
+msgid "Where to start"
+msgstr "از کجا شروع کنیم؟"
+
+# AI draft, not reviewed by a person.
+msgid "Collections"
+msgstr "مجموعه‌ها"
+
+# AI draft, not reviewed by a person.
+msgid "More topics"
+msgstr "موضوع‌های بیشتر"
+
+# AI draft, not reviewed by a person.
+msgid "Save area"
+msgstr "ذخیرهٔ حوزه"
+
+# AI draft, not reviewed by a person.
+msgid "More in this area"
+msgstr "در همین حوزه"
+
+# AI draft, not reviewed by a person.
+msgid "Also asked as"
+msgstr "به بیان دیگر"
+
+# AI draft, not reviewed by a person.
+msgid "All areas"
+msgstr "همهٔ حوزه‌ها"
+
+# AI draft, not reviewed by a person.
+msgid "First page"
+msgstr "صفحهٔ اول"
+
+# AI draft, not reviewed by a person.
+msgid "This view has changed. Start again."
+msgstr "این فهرست تغییر کرده است. از نو شروع کنید."
+
+# AI draft, not reviewed by a person.
+msgid "On this device"
+msgstr "در این دستگاه"

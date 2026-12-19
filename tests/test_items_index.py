@@ -66,6 +66,12 @@ class Items(unittest.TestCase):
                 part = json.loads((dist/f'api/items/{kind}.json').read_text())
                 self.assertEqual([r['id'] for r in part],[r['id'] for r in rows if r['kind']==kind])
                 self.assertTrue(all('summary' not in r and 'summary_fa' not in r for r in part))
+            # Check every generated list, browse, redirect, reader and item route in both languages.
+            for file in dist.rglob('index.html'):
+                html = file.read_text()
+                for asset in ('/en/_app/shell.css','/assets/osos-topbar.css','/en/_app/items.css','osos.theme'):
+                    self.assertIn(asset,html,str(file))
+                self.assertEqual(html.count('/en/_app/items.css'),1,str(file))
             for file in (dist/'fa').rglob('index.html'):
                 report = fa_check.check(file.read_text())
                 self.assertFalse(report['counts'],(file,report))
@@ -227,7 +233,8 @@ papers:
         items.duplicates([a,b],data)
         self.assertEqual(b['state'],'aside')
         self.assertEqual(a['counts']['metoo'],5)
-        self.assertEqual(data[a['url']]['links'],[b])
+        self.assertEqual(data[a['url']]['links'],[])
+        self.assertEqual(a['alias_urls'],[b['url']])
         self.assertEqual(data[b['url']]['links'],[a])
 
     def test_thresholds(self):
@@ -237,9 +244,9 @@ papers:
                 items.build(dist,list(generate(n)),preview=True)
                 page = (dist/'en/ideas/index.html').read_text()
                 self.assertIn('data-tab="open" href="/en/ideas/" aria-current="page"',page)
-                self.assertEqual('class="item-filter"' in page,n>12)
+                self.assertIn('class="item-filter"',page)
                 self.assertEqual('class="item-pages"' in page,n>50)
-                self.assertEqual('type="search"' in page,n>12)
+                self.assertIn('type="search"',page)
                 self.assertEqual(page.count('AI draft'),1)
                 self.assertNotIn('AI draft',page.split('<ol')[1])
             raise_page = (dist/'en/problems/raise/index.html').read_text()
@@ -262,7 +269,7 @@ papers:
                 size = index.stat().st_size
                 self.assertGreater(size,limits['item_index_bytes'])
                 for lang in ('en','fa'):
-                    files = [f'{lang}/{name}/index.html',f'{lang}/{name}/labels.json','en/_app/items.js','en/_app/items.css']
+                    files = [f'{lang}/{name}/index.html',f'{lang}/{name}/labels.json','en/_app/items.js','en/_app/items.css','en/_app/item-browse.js']
                     weight = sum(len(gzip.compress((dist/f).read_bytes())) for f in files)
                     print(kind,lang,'index',size,'budget',limits['item_index_bytes'],'gzip first visit',weight)
                     self.assertLess(weight,limits['bytes'])

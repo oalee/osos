@@ -1,7 +1,14 @@
 (() => {
   'use strict'
   const fields = ['area','status','needs','project','topic','lang','checked','origin']
-  const norm = s => s.normalize('NFKC').toLowerCase().replace(/[يى]/g,'ی').replace(/[آ]/g,'ا').replace(/[٠-٩۰-۹]/g,d=>d.charCodeAt(0)&15).replace(/ك/g,'ک').replace(/[\s\u200c]+/g,' ').trim()
+  const norm = s => s.normalize('NFKC').toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک')
+    .replace(/[۰-۹٠-٩]/g,d=>String(d.charCodeAt(0)&15)).replace(/[ـ\u064b-\u065f\u0670]/g,'')
+    .replace(/[^\p{L}\p{N}]+/gu,' ').trim()
+  function match(text,q) {
+    const words=q.split(' ')
+    const last=words.pop()
+    return (' '+text).includes(' '+last) && words.every(w=>(' '+text+' ').includes(' '+w+' '))
+  }
   const dateOrder = (a,b) => a < b ? -1 : a > b ? 1 : 0
   const sorts = {
     linked:(a,b)=>b.counts.linked-a.counts.linked,
@@ -13,7 +20,8 @@
       const [en,fa] = summaries[r.id]
       r.summary = en
       r.summary_fa = fa
-      r.text = norm([r.title,r.title_fa,en,fa].join(' '))
+      r.names = norm([r.title,r.title_fa,...(r.aliases||[]).flat()].join(' '))
+      r.text = r.names+' '+norm([en,fa].join(' '))
       r.facets = {area:[r.area],status:[r.status],needs:r.needs,project:r.project,topic:r.topic,
                   lang:r.languages,checked:[r.review],origin:[r.origin]}
       const open = r.state==='open' || r.state==='active'
@@ -36,7 +44,7 @@
     const pin = !q && !person && !selected.length && tab==='open' && !sort
     const matches = []
     for (const r of rows) {
-      if ((q && !r.text.includes(q)) || (person && !r.people.includes(person))) continue
+      if ((q && !match(r.text,q)) || (person && !r.people.includes(person))) continue
       let missed = ''
       for (const [k,set] of selected) {
         if (!r.facets[k].some(v=>set.has(v))) {
@@ -176,6 +184,7 @@
   const base=root.dataset.base
   const list=$('.item-list')
   const form=$('.item-filter')
+  const finder=$('.items .finder')
   const options=$('#options')
   const sheet=$('.items dialog')
   const kind=base.split('/')[2].slice(0,-1)
@@ -282,7 +291,12 @@
     sort.name='sort'
     for (const [v,text] of Object.entries(cfg.sort)) sort.add(new Option(tr('Sort')+' · '+text,v))
     options.append(sort)
-    options.onchange=({target:t})=>{
+    options.onchange=async ({target:t})=>{
+      if (!t.name) return
+      if (!rows) {
+        try { await (loading ||= load()) }
+        catch { $('.browse').hidden=false; return }
+      }
       const q=changed(t.name,t.value)
       if (t.type==='checkbox') {
         q.delete(t.name)
@@ -296,16 +310,45 @@
       } else navigate(q)
     }
     $('#filter').onclick=()=>{
+      if (!rows) (loading ||= load()).catch(()=>{ $('.browse').hidden=false })
       sheet.prepend(options)
       sheet.showModal()
     }
     $('#apply').onclick=()=>{ sheet.close(); navigate(p) }
-    sheet.onclose=()=>form.append(options)
-    sheet.oncancel=()=>{ p=params(); render() }
+    sheet.onclose=()=>form.insertBefore(options,$('.item-map'))
+    sheet.oncancel=()=>{ p=params(); if (rows) render() }
     document.addEventListener('click',e=>{
       if (!sheet.open) for (const d of options.querySelectorAll('details[open]')) if (!d.contains(e.target)) d.open=false
     })
     form.hidden=false
+    $('.item-map').hidden=false
+    finder.hidden=false
+    finder.suggest=async text=>{
+      await (loading ||= load())
+      const q=norm(text)
+      if (!q) return []
+      const results=[]
+      for (const [key,choices] of [['area',cfg.choices.area],['topic',cfg.choices.topic],['person',cfg.people]]) {
+        const found=Object.entries(choices||{}).find(([,label])=>match(norm(label),q))
+        if (found) {
+          const [value,title]=found
+          const url=key==='person'?address(new URLSearchParams({person:value})):base+'browse/'+key+'/'+value+'/'
+          results.push({url,title,category:key==='person'?(fa?'افراد':'People'):tr(key)})
+        }
+      }
+      const titles=rows.filter(r=>match(r.names,q))
+      const exact=r=>[r.title,r.title_fa].some(t=>t&&norm(t)===q)
+      for (const r of titles.sort((a,b)=>exact(b)-exact(a)).slice(0,5)) {
+        const suffix=fa&&!r.languages.includes('fa')?' '+tr('(in English)'):''
+        results.push({url:href(r),title:local(r,'title')+suffix,category:cfg.choices.area[r.area]})
+      }
+      return results
+    }
+    finder.onsubmit=e=>{
+      e.preventDefault()
+      navigate(changed('q',finder.elements.q.value))
+      $('#matches-list').focus()
+    }
     $('.browse').hidden=true
   }
   function updateCounts({matches,facets}) {
@@ -323,7 +366,7 @@
     box.replaceChildren()
     for (const [k,v] of p) {
       if (!fields.includes(k) && !['q','person'].includes(k)) continue
-      const btn=el('button','',(cfg.choices[k]?.[v]||v)+' ×')
+      const btn=el('button','',(cfg.choices[k]?.[v]||(k==='person'?cfg.people[v]:null)||v)+' ×')
       btn.onclick=()=>{
         const q=new URLSearchParams(p)
         q.delete(k,v)
@@ -339,6 +382,8 @@
   }
   function render() {
     markFollowing(rows,following())
+    const guide=$('.guide')
+    if (guide) guide.hidden=p.toString()!==root.dataset.query
     const result=select(rows,p)
     const {matches,counts,pin}=result
     const tab=p.get('tab')||'open'
@@ -350,7 +395,7 @@
     }
     updateCounts(result)
     chips()
-    if (form) $('[name=q]').value=p.get('q')||''
+    if (finder && finder.elements.q.value!==(p.get('q')||'')) finder.elements.q.value=p.get('q')||''
     $('.selection')?.remove()
     for (const a of root.querySelectorAll('[data-tab]')) {
       const key=a.dataset.tab
@@ -378,6 +423,7 @@
     list.start=start+1
     list.replaceChildren(...slice.map(r=>drawRow(r,pin)))
     const map=p.has('map')
+    if (!$('.item-map')) return
     $('.item-map').href=address(changed('map',map?'':'1'))
     $('.item-map').textContent=tr(map?'List':'Map of this selection')
     list.classList.toggle('map',map)
@@ -460,8 +506,8 @@
     window.addEventListener('pageshow',e=>{ if (e.persisted) sync() })
     window.addEventListener('storage',sync)
     controls()
-    if (form) {
-      $('[name=q]').oninput=e=>navigate(changed('q',e.target.value),p.has('q'))
+    if (finder) {
+      finder.elements.q.oninput=e=>navigate(changed('q',e.target.value),p.has('q'))
       updateCounts({matches:{length:cfg.total},facets:Object.fromEntries(fields.map(k=>[k,new Map(Object.entries(cfg.counts[k]||{}))]))})
     }
     root.addEventListener('click',e=>{
