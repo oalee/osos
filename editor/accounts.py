@@ -127,13 +127,16 @@ def redeem(invite, digest, lifetime):
 
 def session(digest):
     with connect() as db:
-        row = db.execute("""SELECT profile FROM sessions JOIN grants USING(uid)
+        row = db.execute("""SELECT profile,uid FROM sessions JOIN grants USING(uid)
                             WHERE digest=? AND expires>?""", (digest, time.time())).fetchone()
         u = json.loads(row[0]) if row else None
+        if u and u.get("id") != row[1]:
+            return None
         if u and platform(db) and not u.get("sandbox"):
-            if db.execute("SELECT pending FROM accounts WHERE id=?", (u["id"],)).fetchone()[0]:
+            account = db.execute("SELECT pending FROM accounts WHERE id=?", (row[1],)).fetchone()
+            if not account or account[0]:
                 return None
-            return identity.person(db, u["id"])
+            return identity.person(db, row[1])
         return u
 
 

@@ -174,7 +174,7 @@ class Accounts(SignupFixture):
         self.leave("former")
         with patch.object(Path, "exists", return_value=True), patch.object(Path, "is_symlink", return_value=False), \
                 patch.object(Path, "resolve", lambda p: p), patch.object(Path, "stat") as stat, \
-                patch.object(Path, "read_text", return_value="platform_account: true"), \
+                patch.object(Path, "read_text", return_value="platform_account: true\nid: paper-reader"), \
                 patch.object(admin.subprocess, "check_output", side_effect=[str(ROOT), "", "", ""]) as git:
             stat.return_value.st_nlink = 1
             admin.export(self.db, ROOT)

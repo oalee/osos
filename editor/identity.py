@@ -27,6 +27,9 @@ PUBLIC_PROJECTS = json.loads(os.getenv("OSOS_PUBLIC_PROJECTS", '{"Open science p
 SIGNUP = os.getenv("OSOS_SIGNUP", "invite")
 SIGNUP_CLIENT = 8
 SIGNUP_GLOBAL = 60
+SUBJECT_TRIES = 30
+LOGIN_TRIES = 240
+SESSION_LIMIT = 12
 MAX_TRIES = int(os.getenv("OSOS_ACCOUNT_TRIES", "5"))
 WINDOW = int(os.getenv("OSOS_ACCOUNT_WINDOW", "900"))
 MIN_PASSWORD = int(os.getenv("OSOS_PASSWORD_MIN", "15"))
@@ -215,14 +218,14 @@ def settings(db, uid):
 
 def person(db, uid):
     row = db.execute("""SELECT profile,handle,display_name,test,ai FROM accounts JOIN grants ON uid=id
-                        WHERE id=? AND NOT disabled AND handle IS NOT NULL""", (uid,)).fetchone()
+                        WHERE id=? AND NOT disabled AND NOT deleted AND handle IS NOT NULL""", (uid,)).fetchone()
     if not row:
         return
     profile, handle, name, test, ai = row
     u = json.loads(profile)
     # Check the stored profile before replacing its role with the scoped grant.
     import features
-    if not active(u) or ai or features.identity(u).ai:
+    if u.get('id') != uid or not active(u) or ai or features.identity(u).ai:
         return
     roles = dict(db.execute("SELECT project,role FROM roles WHERE uid=?", (uid,)))
     blocked = [r[0] for r in db.execute("SELECT project FROM paper_blocks WHERE uid=?", (uid,))]
@@ -246,7 +249,7 @@ def scope(user, project):
 
 
 def public(value, size):
-    if len(value) > size or re.search(r'[<>@/\\\x00-\x1f\x7f-\x9f\u2028-\u202e\u2066-\u2069]|\b[A-Z]+-\d+\b|\bu[0-9a-f]{6,}\b|\b[0-9a-f]{7,40}\b', value, re.I):
+    if len(value) > size or re.search(r'[<>@/\\\x00-\x1f\x7f-\x9f\u2028-\u202e\u2066-\u2069]|\b[A-Z]+-\d+\b|\b[ucsx][0-9a-f]{6,}\b|\b[0-9a-f]{7,40}\b', value, re.I):
         raise Refused
     return value.strip()
 
@@ -257,7 +260,7 @@ def biography(value):
 
 def valid_handle(handle):
     return (HANDLE.fullmatch(handle) and not handle.endswith("-")
-            and not re.fullmatch(r"u[0-9a-f]{6,}|[a-z]+-[0-9]+|[0-9a-f]{7,}", handle))
+            and not re.fullmatch(r"[ucsx][0-9a-f]{6,}|[a-z]+-[0-9]+|[0-9a-f]{7,}", handle))
 
 
 def public_projects(db, uid):
@@ -333,13 +336,13 @@ def provision(db, uid, handle, display_name, password, test=False):
     return reset(db, uid, password)
 
 
-def throttle(db, key, limit, backoff=False):
+def throttle(db, key, limit, backoff=False, *, cost=1, period=None):
     """Fixed client ceiling, escalating retry delay only within a client/name pair."""
     now = time.time()
     db.execute("DELETE FROM attempts WHERE until<=?", (now,))
-    count, blocked = db.execute("""INSERT INTO attempts VALUES(?,1,?,0) ON CONFLICT(key)
-                                  DO UPDATE SET count=count+1 RETURNING count,blocked""",
-                                (key, now+WINDOW)).fetchone()
+    count, blocked = db.execute("""INSERT INTO attempts VALUES(?,?,?,0) ON CONFLICT(key)
+                                  DO UPDATE SET count=count+excluded.count RETURNING count,blocked""",
+                                (key, cost, now+(period or WINDOW))).fetchone()
     if not backoff:
         return count <= limit
     if blocked > now:
@@ -365,7 +368,18 @@ def submit(db, action, form, cookie, ip, *, mode=None, nonce="", errors=None):
         return None
     key = None
     if action in ("login", "recover"):
-        key = digest(client + ":" + action + ":" + handle)
+        if (len(handle) > 160 or len(form.get("password", "")) > 256
+                or len(form.get("code", "")) > 128
+                or not throttle(db, action + ":all", LOGIN_TRIES)):
+            return None
+        # The profile address and pen name spend one account budget even
+        # across clients. Keep recovery independent from password failures.
+        row = db.execute("SELECT id FROM accounts WHERE handle=? OR login_name=?", (handle, handle)).fetchone()
+        target = "id:" + row[0] if row else "unknown:" + handle
+        subject = hmac.digest(ATTEMPT_KEY, (action + ":" + target).encode(), "sha256").hex()
+        if not throttle(db, subject, SUBJECT_TRIES):
+            return None
+        key = digest(client + ":" + subject)
     if action in ("password", "delete"):
         key = digest("current:" + cookie)
     if key and not throttle(db, key, MAX_TRIES, backoff=True):
@@ -375,6 +389,8 @@ def submit(db, action, form, cookie, ip, *, mode=None, nonce="", errors=None):
         result = change(db, action, form, cookie, handle, mode)
         if key:
             db.execute("DELETE FROM attempts WHERE key=?", (key,))
+        if action in ("login", "recover"):
+            db.execute("DELETE FROM attempts WHERE key=?", (subject,))
     except Refused as exc:
         db.execute("ROLLBACK TO change")
         if errors is not None and action in ("profile", "signup"):
@@ -483,5 +499,8 @@ def change(db, action, f, cookie, handle, mode):
     db.execute("DELETE FROM sessions WHERE digest=? OR expires<=?", (digest(cookie), time.time()))
     token = secret()
     ttl = REMEMBER_TTL if persistent else TTL
+    db.execute("""DELETE FROM sessions WHERE uid=? AND rowid NOT IN
+                  (SELECT rowid FROM sessions WHERE uid=? ORDER BY rowid DESC LIMIT ?)""",
+               (uid, uid, SESSION_LIMIT - 1))
     db.execute("INSERT INTO sessions VALUES(?,?,?,?)", (digest(token), uid, time.time()+ttl, persistent))
     return token, codes

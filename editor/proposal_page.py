@@ -194,7 +194,13 @@ def handle(handler, store, match, user, error, require_decider):
             size = int(handler.headers["Content-Length"])
             if not 0 < size <= 8192:
                 raise error(413, "Check the form.")
-            fields = parse_qs(handler.rfile.read(size).decode(), max_num_fields=3)
+            raw = handler.rfile.read(size)
+            if len(raw) != size:
+                raise ValueError
+            fields = parse_qs(raw.decode(), max_num_fields=3,
+                              keep_blank_values=True, strict_parsing=True, errors="strict")
+            if any(len(v) != 1 for v in fields.values()):
+                raise ValueError
         except ValueError:
             raise error(400, "Check the form.")
         data = {k: v[0] for k, v in fields.items()}

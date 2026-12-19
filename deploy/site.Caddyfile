@@ -8,6 +8,7 @@
 	admin off
 	servers {
 		trusted_proxies static 127.0.0.1/32 ::1/128
+		trusted_proxies_strict
 	}
 }
 http://:{$SITE_PORT:8091} {
@@ -22,14 +23,14 @@ http://:{$SITE_PORT:8091} {
 	@always path /versions /versions/* /fa/versions /fa/versions/* /en/dashboard /en/dashboard/* /fa/dashboard /fa/dashboard/* /osos-version-bar.js /osos-versions.json
 
 	# collaborative writing editor (editor/server.py, 127.0.0.1:8130; systemd --user unit osos-editor). Only people with a personal
-	# invite link get in (the server shows a one-line notice to everyone else). caddy:2-alpine has no rate_limit module, so the
-	# limits (60 writes a minute per person, 10 invite tries and 30 anonymous requests a minute per address) are enforced in
-	# editor/server.py. The prefix is stripped here and handed on in X-Forwarded-Prefix.
+	# invite or an account grant can open a document. The application enforces per-person and per-address limits.
+	# Send one address selected by the trusted loopback edge to each application. Strip /edit and set its prefix here.
 	redir /edit /edit/
 	# live typing: websocket service (editor/collab, 127.0.0.1:8131); it asks the editor service whether the cookie may type here
 	handle_path /edit/collab/* {
 		reverse_proxy 127.0.0.1:8131 {
 			header_up X-Forwarded-Prefix /edit
+			header_up X-Forwarded-For {client_ip}
 		}
 	}
 	handle_path /edit/* {
@@ -38,6 +39,7 @@ http://:{$SITE_PORT:8091} {
 		}
 		reverse_proxy 127.0.0.1:8130 {
 			header_up X-Forwarded-Prefix /edit
+			header_up X-Forwarded-For {client_ip}
 		}
 	}
 
@@ -49,7 +51,10 @@ http://:{$SITE_PORT:8091} {
 		request_body {
 			max_size 64KB
 		}
-		reverse_proxy 127.0.0.1:8130
+		reverse_proxy 127.0.0.1:8130 {
+			header_up X-Forwarded-For {client_ip}
+			header_up -X-Forwarded-Prefix
+		}
 	}
 	redir /inbox /edit/inbox/
 	redir /inbox/ /edit/inbox/
@@ -59,7 +64,13 @@ http://:{$SITE_PORT:8091} {
 	# /say stays closed there.
 	@say expression `"{$SAY_PREVIEW:0}" == "1" && path('/say', '/say/')`
 	handle @say {
-		reverse_proxy 127.0.0.1:{$SAY_PORT:8141}
+		request_body {
+			max_size 24KiB
+		}
+		reverse_proxy 127.0.0.1:{$SAY_PORT:8141} {
+			header_up X-Forwarded-For {client_ip}
+			header_up -Cookie
+		}
 	}
 
 	# read-only MCP server (osos-mcp, 127.0.0.1:8093); it applies its own rate limit per client address

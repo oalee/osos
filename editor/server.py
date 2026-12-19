@@ -15,7 +15,6 @@ PRIVACY (A-017, default private): comment threads live in review_dir (outside ev
 their files carry unaccepted suggestions. See docs/COLLAB-UX.md section 5 and editor/README notes in this file's config.
 """
 import argparse, difflib, datetime, hashlib, json, os, re, secrets, signal, subprocess, sys, tempfile, threading, time, mimetypes, collections
-from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
@@ -42,7 +41,7 @@ import marks, inbox, decisions, proposal_page, release_status, review_session, f
 import stewards
 import writing
 import part_maintainers
-from say import reader_reports, join_requests, receipts
+from say import reader_reports, join_requests, receipts, request_guard
 
 REPORT_FORMS = {"/api/reader-reports/form", "/api/reader-reports/status"}
 REPORT_ROUTES = REPORT_FORMS | {"/api/reader-reports/appeal", "/api/reader-reports", "/api/reader-reports/inbox"}
@@ -127,7 +126,7 @@ def git(cwd, *args, check=True, input=None, env=None):
     r = subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, text=True, input=input,
                        env={**os.environ, "GIT_TERMINAL_PROMPT": "0", **(env or {})})
     if check and r.returncode != 0:
-        raise Api(500, (r.stderr or r.stdout).strip() or "git failed")
+        raise Api(500, PUBLIC_500)
     return r
 
 
@@ -230,6 +229,9 @@ class Store:
     IMG = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"}
 
     def __init__(self, cfg):
+        # The offline WLF prose experiment is never an editor capability.
+        if isinstance(cfg.get("proposals"), dict):
+            cfg = dict(cfg, proposals=dict(cfg["proposals"], wlf_text=False))
         self.roots = {r["label"]: Path(r["path"]).resolve() for r in cfg["roots"]}
         self.extra_bib = {r["label"]: [Path(b) for b in r.get("bib", [])] for r in cfg["roots"]}
         self.private = set(cfg.get("private_roots", []))
@@ -394,7 +396,7 @@ class Store:
         if not d.exists():
             r = subprocess.run(["git", "clone", "-q", "--bare", str(top), str(d)], capture_output=True, text=True)
             if r.returncode:
-                raise Api(500, "Could not create the private history: " + r.stderr.strip()[:200])
+                raise Api(500, "Could not create the private history.")
             subprocess.run(["git", "--git-dir", str(d), "remote", "remove", "origin"], capture_output=True)
             subprocess.run(["git", "--git-dir", str(d), "--work-tree", str(top), "read-tree", "HEAD"], capture_output=True)
         self.shadow_dirs[label] = d
@@ -592,23 +594,30 @@ class Store:
     def asset(self, fid, rel):
         label, root, p = self.resolve(fid)
         rel = (rel or "").split("#")[0].split("?")[0]
+        if not rel or "\\" in rel or "\0" in rel or proposals.forbidden(rel):
+            raise Api(404, "No such image")
         for base in (p.parent, root):
-            f = (base / rel.lstrip("/")).resolve()
-            if root in f.parents and f.suffix.lower() in self.IMG and f.is_file() and not any(x.startswith(".") for x in f.relative_to(root).parts):
+            candidate = base / rel.lstrip("/")
+            f = candidate.resolve()
+            if (root in f.parents and f.suffix.lower() in self.IMG and f.is_file()
+                    and f == candidate and not any(x.startswith(".") for x in f.relative_to(root).parts)):
                 return f
         raise Api(404, "No such image")
 
     def resolve(self, fid, user=None):
-        label, _, rel = (fid or "").partition("/")
+        if not isinstance(fid, str):
+            raise Api(400, "Invalid document")
+        label, _, rel = fid.partition("/")
         root = self.roots.get(label)
         if self.plain_root(label) and (not root or rel != fa_room.DOC or not fa_room.canonical(root)):
             raise Api(404, "Unknown file")
-        if not root or not rel or not rel.endswith(".md"):
+        if (not root or not rel or not rel.endswith(".md") or "\\" in rel or "\0" in rel
+                or any(not part or part.startswith(".") for part in rel.split("/"))):
             raise Api(404, "Unknown file")
         if user is not None and (not self.can_open(user, label) or self.hidden_for(user, label, rel)):
             raise Api(403, "This document is not part of your invitation")
         p = (root / rel).resolve()
-        if root not in p.parents or any(part.startswith(".") for part in Path(rel).parts):
+        if root not in p.parents or p != root / rel:
             raise Api(404, "Unknown file")
         if self.isolated(user) and proposals.forbidden(label, p, self.projects.get(label)):
             raise Api(403, "Paper unavailable")
@@ -637,6 +646,9 @@ class Store:
         return label == fa_room.LABEL or self.copies.get(label, {}).get("root") == fa_room.LABEL
 
     def can_open(self, user, label):
+        copy = self.copies.get(label)
+        if copy and (copy["uid"] != user.get("id") or copy.get("root") in user.get("blocked_papers", ())):
+            return False
         if self.plain_root(label):
             space = self.review_papers.get(fa_room.LABEL)
             person = features.identity(user)
@@ -673,7 +685,8 @@ class Store:
             c = self.copies[label]
             if c.get("kind") == "paper":
                 sp = dict(contributions.copy_spaces(self, user)).get(c["root"])
-                return bool(c["uid"] == user["id"] and sp and c["doc"] == sp["doc"] and c["slug"] == sp["slug"])
+                return bool(sp and proposals.paper_location(self.proposals, sp, c, released=True)
+                            and self.roots.get(label) == Path(c["dir"]))
             return c["uid"] == user["id"] and self.can_open(user, c["root"])
         if "*" in user["roots"] or label in user["roots"]:
             return True
@@ -683,6 +696,9 @@ class Store:
     def hidden_for(self, user, label, rel):
         """J3: files a reviewer is not invited to read, by config: "reviewer_files" {root label: [globs]} lists the ONLY files she may open,
         "reviewer_hide" {root label: [globs]} lists the ones she may not. Globs match the path inside the root. Refused on the server (403), not only left out of the list."""
+        copy = self.copies.get(label)
+        if copy and copy.get("kind") == "paper":
+            return rel != copy.get("doc")
         if self.plain_root(label):
             return rel != fa_room.DOC or not fa_room.canonical(self.roots[label])
         role = self.scoped_user(user.copy(), label).get("role")
@@ -735,7 +751,8 @@ class Store:
             for rel in rels:
                 if self.isolated(user) and proposals.forbidden(rel):
                     continue
-                if (root / rel).is_file() and not any(x.startswith(".") for x in Path(rel).parts) and not self.hidden_for(user, label, rel):
+                if ((root / rel).is_file() and (root / rel).resolve() == root / rel and not Path(rel).is_absolute()
+                        and not any(x.startswith(".") for x in Path(rel).parts) and not self.hidden_for(user, label, rel)):
                     out.append({"id": f"{label}/{rel}", "root": label, "path": rel, "title": self.file_title(root / rel)})
                     if fa_room.LABEL in self.review_papers:
                         root_label = self.copies.get(label, {}).get("root", label)
@@ -888,10 +905,22 @@ class Store:
 
     def save(self, fid, text, base_version, base_text, user, message=None, force=False, named=False, *, accepted_part=False):
         label, root, p = self.resolve(fid, user)
+        if proposals.forbidden(label, root, p, self.projects.get(label)):
+            raise Api(403, "Paper unavailable")
+        if not isinstance(text, str) or base_text is not None and not isinstance(base_text, str):
+            raise Api(400, "Invalid text")
         if features.identity(user).role(label) == "co_writer":
             raise Api(403, "Use your section draft")
         if len(text.encode()) > MAX_BYTES:
             raise Api(413, "File too large")
+        member_copy = user.get("account") and self.copies.get(label, {}).get("kind") == "paper"
+        if member_copy:
+            try:
+                contributions.check_size(text)
+                if base_text is not None:
+                    contributions.check_size(base_text)
+            except proposals.Refused as exc:
+                raise Api(exc.code, exc.msg) from None
         if named and user["role"] != "author":
             raise Api(403, "Only the author can name a version")
         merged = False
@@ -917,6 +946,13 @@ class Store:
                     e["last"] = time.time()
                     return {"unchanged": True, "version": cur_v, "text": text if merged else None, "commit": self.flush(fid, user["id"], named=message)}
                 return {"unchanged": True, "version": cur_v, "text": text if merged else None}
+            if len(data) > MAX_BYTES:
+                raise Api(413, "File too large")
+            if member_copy:
+                try:
+                    contributions.copy_budget(user, root, text)
+                except proposals.Refused as exc:
+                    raise Api(exc.code, exc.msg) from None
             self.write_document(fid, p, cur_t, text)
             ver = hashlib.sha1(data).hexdigest()
             self.known[fid] = {"version": ver, "by": self.nm(user, fid), "at": review.now(), "external": False}
@@ -955,6 +991,8 @@ class Store:
         if writing.is_room(fid):
             return writing.draft(self, fid, Api, text=text, base=base_version)
         label, root, p = self.resolve(fid)
+        if label in self.copies or proposals.forbidden(label, root, p, self.projects.get(label)):
+            raise Api(403, "Unavailable draft")
         users = auth.load()["users"]
         with SAVE_LOCK:
             cur = self.document(fid, p).encode(); cur_v = hashlib.sha1(cur).hexdigest(); cur_t = cur.decode("utf-8")
@@ -970,6 +1008,8 @@ class Store:
                 merged = out != text
                 text = out
             data = text.encode("utf-8")
+            if len(data) > MAX_BYTES:
+                raise Api(413, "File too large")
             if data != cur:
                 self.write_document(fid, p, cur_t, text)
             ver = hashlib.sha1(data).hexdigest()
@@ -1239,7 +1279,7 @@ class Store:
     @staticmethod
     def handle_hit(text):
         """a handle or a link to a social account; citation groups [@key; @key2] of the paper's references are not handles"""
-        return bool(HANDLE.search(re.sub(r"\[[^\[\]]*@[^\[\]]*\]", "", text)))
+        return bool(request_guard.PRIVATE_DETAIL.search(text) or HANDLE.search(re.sub(r"\[[^\[\]]*@[^\[\]]*\]", "", text)))
 
     def scan_paragraphs(self, text):
         """-> (problems, paragraphs): problems are sentences with no word printed; paragraphs are the (1-based) numbers of blocks with a hit"""
@@ -1348,7 +1388,8 @@ class Store:
         changes no line (see blame_lines) and so credits nobody."""
         label, root, p = self.resolve(fid, user)
         v = self.vcs(label, p)
-        r = git(v[0], *v[1], "log", "--first-parent", "--follow", "--reverse", "-n", "400", "--format=%H%x1f%an%x1f%at%x1f%s%x1f%(trailers:key=Thread,key=Change-request,valueonly,separator=%x2c)%x1f%(trailers:key=Suggested-by,valueonly,separator=%x2c)", rev, "--", v[2], check=False)
+        limit = "40" if label in self.copies else "400"
+        r = git(v[0], *v[1], "log", "--first-parent", "--follow", "--reverse", "-n", limit, "--format=%H%x1f%an%x1f%at%x1f%s%x1f%(trailers:key=Thread,key=Change-request,valueonly,separator=%x2c)%x1f%(trailers:key=Suggested-by,valueonly,separator=%x2c)", rev, "--", v[2], check=False)
         commits = [(x.split("\x1f") + ["", ""])[:6] for x in r.stdout.splitlines() if x.strip()]
         if r.returncode != 0 or not commits:
             return {"paragraphs": [], "note": "Nothing is saved for this file yet."}
@@ -1364,7 +1405,7 @@ class Store:
                 attr = [h] * len(cur); meta[h] = {"author": an, "time": int(at), "summary": sub}
             elif cur != prev:
                 new = []
-                for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, prev, cur, autojunk=False).get_opcodes():
+                for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, prev, cur, autojunk=label in self.copies).get_opcodes():
                     new += attr[i1:i2] if op == "equal" else [h] * (j2 - j1)
                 attr = new; meta[h] = {"author": an, "time": int(at), "summary": sub}
             prev = cur
@@ -1427,13 +1468,20 @@ class Store:
             if write: cmd += ["--write"]
             r = subprocess.run(cmd, capture_output=True, text=True, env={**os.environ, "OSOS_MADE_BY": "person"}, timeout=120)
         out = (r.stdout or "").strip()
-        err = (r.stderr or "").replace("raise.py: ", "").strip()
         if r.returncode != 0:
-            return {"ok": False, "error": err or out or "It did not work.", "threads": self.thread_list(fid, self.document(fid, p))}
+            return {"ok": False, "error": "Could not promote the discussion.", "threads": self.thread_list(fid, self.document(fid, p))}
         return {"ok": True, "text": out, "written": bool(write), "threads": self.thread_list(fid, self.document(fid, p))}
 
     def merge(self, fid, base, mine, user=None):
         label, root, p = self.resolve(fid, user)
+        if not isinstance(base, str) or not isinstance(mine, str):
+            raise Api(400, "Invalid text")
+        if user and user.get("account") and label in self.copies:
+            try:
+                contributions.check_size(base)
+                contributions.check_size(mine)
+            except proposals.Refused as exc:
+                raise Api(exc.code, exc.msg) from None
         current = self.document(fid, p)
         out, c = self.merge3(base, mine, current)
         return {"merged": out, "conflicts": c, "version": hashlib.sha1(current.encode()).hexdigest()}
@@ -1773,7 +1821,7 @@ class Store:
         l, c = proposals.mine(reg, user["id"], space["label"])
         if not c or (label and label != l) or not Path(c["dir"]).is_dir():
             raise Api(404, "You have no copy")
-        if (user.get("account") or c.get("kind") == "plain") and not self.can_open(user, l):
+        if (c != self.copies.get(l) or not self.can_open(user, l)):
             raise Api(403, "Unavailable copy")
         return l, c
 
@@ -1783,7 +1831,7 @@ class Store:
         if not sp:
             return None
         l, c = proposals.mine(proposals.load(self.review_dir), user["id"], sp["label"])
-        if c and not Path(c["dir"]).is_dir():
+        if c and (not self.can_open(user, l) or not Path(c["dir"]).is_dir()):
             l, c = None, None
         info = {"of": sp["label"], "kind": sp["kind"], "slug": sp["slug"], "doc": sp["doc"], "copy": l, "sent": bool(c and c.get("change"))}
         if user.get("account"):
@@ -1813,11 +1861,19 @@ class Store:
                 self.flush(label=root)
             pen = self.nm(user, root) if sp["kind"] in ("paper", "plain") or user.get("account") else pseudonym.get(root, user["id"])
             try:
+                if released:
+                    volume = Path(self.proposals["dir"])
+                    while not volume.exists() and volume != volume.parent:
+                        volume = volume.parent
+                    contributions.copy_budget(user, volume)
                 if sp["kind"] in ("paper", "plain"):
                     proposals.mirror_sync(sp, released=released)
                 label, c, created = proposals.create(self.review_dir, self.proposals, sp["path"] if sp["kind"] in ("paper", "plain") else self.roots[root], root, user["id"], pen, space=sp)
             except proposals.Refused as e:
                 raise Api(e.code, e.msg)
+            if released and (c.get("uid") != user["id"] or not proposals.paper_location(
+                    self.proposals, self.proposals["spaces"][root], c, released=True)):
+                raise Api(404, "Copy unavailable")
             if released and not created and not resume:
                 raise Api(409, contributions.COPY_LIMIT)
             self.copies[label] = c
@@ -1828,13 +1884,17 @@ class Store:
         return {"copy": label, "start": f"{label}/{doc}", "created": created}
 
     def copy_discard(self, user, label):
-        l, c = self.my_copy(user, label)
-        self.flush(label=l)
-        if not proposals.discard(self.review_dir, l):
-            raise Api(500, "Your copy could not be deleted completely. Try again in a moment.")
-        self.copies.pop(l, None); self.roots.pop(l, None); self.top_cache.pop(l, None)
-        with self.lock:
-            for k in [k for k in self.pending if k[0].partition("/")[0] == l]: self.pending.pop(k, None)
+        with SAVE_LOCK:
+            l, c = self.my_copy(user, label)
+            self.flush(label=l)
+            if not proposals.discard(self.review_dir, l, expected=c):
+                raise Api(500, "Your copy could not be deleted completely. Try again in a moment.")
+            self.copies.pop(l, None)
+            self.roots.pop(l, None)
+            self.top_cache.pop(l, None)
+            with self.lock:
+                for k in [k for k in self.pending if k[0].partition("/")[0] == l]:
+                    self.pending.pop(k, None)
         return {"ok": True, "start": f"{c['root']}/{c.get('doc') or sandbox.START}"}
 
     def update_space(self, user, c):
@@ -1943,6 +2003,10 @@ class Store:
         files, out, n0 = [], [], 0
         names = sorted(set(proposals.md_changed(wdir, c["base"], "HEAD")) | {f for f in proposals._git(wdir, "ls-files", "-m", "*.md").stdout.splitlines()})
         for rel in names:
+            if (not proposals.canonical(wdir / rel) or wdir not in (wdir / rel).parents
+                    or any(part.startswith(".") for part in Path(rel).parts)
+                    or (c.get("kind") == "paper" and rel != c.get("doc"))):
+                raise Api(404, "Unknown file")
             if c.get("kind") == "plain" and (rel != fa_room.DOC or not fa_room.canonical(wdir)):
                 raise Api(404, "Unknown file")
             base_clean = review.strip(proposals.show(wdir, c["base"], rel))
@@ -2662,16 +2726,23 @@ class Limits:
     def __init__(self):
         self.hits = collections.defaultdict(collections.deque)
         self.lock = threading.Lock()
+        self.expiry = {}
 
     def ok(self, key, n, per=60):
-        now = time.time()
+        now = time.monotonic()
         with self.lock:
+            if key not in self.hits and len(self.hits) >= 8192:
+                for stale in [k for k, end in self.expiry.items() if end <= now]:
+                    del self.expiry[stale], self.hits[stale]
+                if len(self.hits) >= 8192:
+                    return False
             q = self.hits[key]
             while q and now - q[0] > per:
                 q.popleft()
             if len(q) >= n:
                 return False
             q.append(now)
+            self.expiry[key] = now + per
             return True
 
 
@@ -2697,14 +2768,26 @@ def make_handler(store, port, public_host):
             # no-referrer would also suppress the Origin of a form POST.
             form = (self.path.startswith("/account/") or proposal_page.ROUTE.fullmatch(urlparse(self.path).path)
                     or public_copies.ROUTE.fullmatch(urlparse(self.path).path))
-            self.send_header("Referrer-Policy", "same-origin" if form else "no-referrer")
+            page = urlparse(self.path)
+            shell = page.path in ("/", "/index.html") and "i" not in parse_qs(page.query)
+            self.send_header("Referrer-Policy", "same-origin" if form or shell else "no-referrer")
+            if ctype.startswith("text/html") and not any(k.lower() == "content-security-policy" for k, _ in headers):
+                # Hash of the static index's early theme selection. Never hash submitted HTML.
+                self.send_header("Content-Security-Policy",
+                    "default-src 'none'; script-src 'self' 'sha256-+ddv2cbnM2vNd1zMgOIdDuLtANWg3dVg3mLAENlmejQ='; "
+                    "style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; "
+                    "connect-src 'self' wss://" + public_host + "; frame-ancestors 'none'; "
+                    "base-uri 'none'; form-action 'self'; object-src 'none'")
+            if ctype.startswith("image/svg+xml"):
+                self.send_header("Content-Security-Policy", "sandbox; default-src 'none'; style-src 'unsafe-inline'")
             for k, v in headers:
                 self.send_header(k, v)
             self.end_headers()
             self.wfile.write(body)
 
         def proxied(self):
-            return bool(self.headers.get("X-Forwarded-For") or self.headers.get("X-Forwarded-Host")) or self.headers.get("Host", "") not in allowed_local
+            return (self.client_address[0] not in request_guard.PROXIES or self.headers.get("Host") not in allowed_local
+                    or any(name in self.headers for name in ("X-Forwarded-For", "X-Forwarded-Host", "X-Forwarded-Proto")))
 
         def internal(self):
             """Calls from the live-typing service on this computer: shared secret, and never through the public proxy."""
@@ -2712,24 +2795,53 @@ def make_handler(store, port, public_host):
                 raise Api(403, "Not allowed")
 
         def remote(self):
-            return os.environ.get("OSOS_EDITOR_FORCE_REMOTE") == "1" or bool(self.headers.get("X-Forwarded-For") or self.headers.get("X-Forwarded-Host")) or self.headers.get("Host", "") not in allowed_local
+            return os.environ.get("OSOS_EDITOR_FORCE_REMOTE") == "1" or self.proxied()
 
         def client(self):
-            # Both proxies run on this host, so walk the chain from the right past loopback hops:
-            # the first other address is the visitor (one limit per visitor, not one for everybody).
-            hops = [h.strip() for h in (self.headers.get("X-Forwarded-For") or "").split(",") if h.strip()]
-            for h in reversed(hops):
-                if h not in ("127.0.0.1", "::1", "localhost"):
-                    return h
-            return hops[0] if hops else self.client_address[0]
+            return request_guard.client(self)
 
         def prefix(self):
-            return (self.headers.get("X-Forwarded-Prefix") or "").rstrip("/")
+            return "/edit" if self.headers.get("X-Forwarded-Prefix") == "/edit" else ""
 
         def guard(self):
             host = self.headers.get("Host", "")
-            if host not in allowed_local and host != public_host:
+            if (len(self.headers.get_all("Host", [])) != 1
+                    or host not in allowed_local and host != public_host):
                 raise Api(403, "Bad host")
+            if self.headers.get_all("X-Forwarded-Prefix", [""]) not in ([""], ["/edit"]):
+                raise Api(403, "Bad prefix")
+            if self.command != "POST":
+                return
+            if not request_guard.framed(self.headers, MAX_BYTES * 2):
+                raise Api(413, "Check request size")
+            path = urlparse(self.path).path
+            if path in ("/api/collab/write", "/api/agent/draft"):
+                return  # authenticated by a separate internal secret or draft bearer
+            if (path == "/account/propose/" and self.headers.get_content_type() == "application/json"
+                    and "Cookie" not in self.headers and "Origin" not in self.headers):
+                return  # one-use CLI code, no browser session
+            if not request_guard.same_origin(self.headers, local=host in allowed_local and not self.proxied()):
+                if public_copies.ROUTE.fullmatch(path):
+                    raise Api(404, "Not found")
+                raise Api(403, "Bad origin")
+
+        def json_body(self, maximum):
+            n = int(self.headers["Content-Length"])
+            if n > maximum:
+                raise Api(413, "Too large")
+            if self.headers.get_content_type() != "application/json":
+                raise Api(400, "Expected JSON")
+            try:
+                raw = self.rfile.read(n)
+                if len(raw) != n:
+                    raise ValueError
+                data = json.loads(raw.decode(), object_pairs_hook=join_requests.unique)
+                json.dumps(data, ensure_ascii=False).encode()
+                if not isinstance(data, dict):
+                    raise ValueError
+                return data
+            except (ValueError, RecursionError):
+                raise Api(400, "Invalid request") from None
 
         def collaboration_target(self, path, data):
             if not isinstance(data, dict):
@@ -2740,7 +2852,8 @@ def make_handler(store, port, public_host):
                 target = data.get(key)
                 if isinstance(target, str):
                     label = target.partition("/")[0]
-                    if store.isolated(auth.user_for_cookie(self.session_cookie())) and proposals.forbidden(
+                    if (self.command == "POST" or path == "/api/collab/auth"
+                            or store.isolated(auth.user_for_cookie(self.session_cookie()))) and proposals.forbidden(
                             target, getattr(store, "projects", {}).get(label), getattr(store, "roots", {}).get(label)):
                         raise Api(403, "Paper unavailable")
             if path in paper_tasks.ROUTES and not (features.enabled(store.cfg, "issue_lists")
@@ -2759,8 +2872,13 @@ def make_handler(store, port, public_host):
         def session_cookie(self):
             if accounts.DB and (session := account_ui.cookie(self, account_ui.SESSION)):
                 return session
-            cookie = SimpleCookie(self.headers.get("Cookie", "")).get("osos_ed")
-            return cookie.value if cookie else None
+            cookie = account_ui.cookie(self, "osos_ed")
+            if cookie and accounts.enabled():
+                # Legacy cookie names remain valid only for practice guests.
+                user = auth.user_for_cookie(cookie)
+                if not user or not user.get("sandbox"):
+                    return None
+            return cookie or None
 
         def notice(self, text, code=401):
             self.send(code, (NOTICE % text).encode(), "text/html; charset=utf-8")
@@ -2918,15 +3036,22 @@ def make_handler(store, port, public_host):
                 if "Authorization" in self.headers:
                     raise Api(403, "Agent credentials are draft-only")
                 u = urlparse(self.path)
+                if (u.path in ("/api/blame", "/api/copy", "/api/diff", "/api/history")
+                        and not limits.ok(("history", self.client()), 30)):
+                    raise Api(429, "Slow down")
                 if match := public_copies.ROUTE.fullmatch(u.path):
                     if not limits.ok(("copies", self.client()), 60):
                         raise Api(429, "Slow down")
                     return public_copies.handle(self, store, match, self.user(), Api, require_decider)
                 if match := proposal_page.ROUTE.fullmatch(u.path):
+                    if not limits.ok(("proposal", self.client()), 60):
+                        raise Api(429, "Slow down")
                     return proposal_page.handle(self, store, match, self.user(), Api, require_decider)
                 if u.path == "/account/style.css":
                     return self.send(200, (HERE / "account.css").read_bytes(), "text/css; charset=utf-8")
                 if u.path.startswith("/account/propose/"):
+                    if not limits.ok(("patches", self.client()), 30):
+                        raise Api(429, "Slow down")
                     import platform_proposals
                     return platform_proposals.page(self, u, store.cfg)
                 if u.path.startswith("/account/"):
@@ -3075,7 +3200,7 @@ def make_handler(store, port, public_host):
                                                    role=room["role"], color=usr["color"], port=store.collab_port,
                                                    room=room["id"]))
                     label, root, p = store.resolve(q.get("id"), usr)
-                    if usr["role"] != "author" or (store.isolated(usr) and proposals.forbidden(label, root, p, store.projects.get(label))):
+                    if usr["role"] != "author" or label in store.copies or proposals.forbidden(label, root, p, store.projects.get(label)):
                         raise Api(403, "Live typing is for authors")
                     return self.send(200, {"uid": usr["id"], "name": store.byline(usr, q.get("id")), "color": usr["color"], "role": usr["role"], "port": store.collab_port})
                 if u.path == "/api/files":
@@ -3143,10 +3268,7 @@ def make_handler(store, port, public_host):
             except Api as e:
                 self.send(e.code, {"error": e.msg, **e.extra})
             except Exception as e:  # keep the service alive
-                if self.path.startswith(("/i/", "/?", "/account/")):
-                    sys.stderr.write(f"Editor entry failed: {type(e).__name__}\n")
-                else:
-                    sys.stderr.write(f"error in {self.command} {urlparse(self.path).path}: {type(e).__name__}: {e}\n")   # the details stay in the log; the browser gets a constant message
+                sys.stderr.write(f"Editor GET failed: {type(e).__name__}\n")
                 self.send(500, {"error": PUBLIC_500})
 
         def try_guest(self):
@@ -3155,9 +3277,6 @@ def make_handler(store, port, public_host):
             sc = store.sandbox
             if not sc:
                 raise Api(404, "Unknown call")
-            origin = self.headers.get("Origin")
-            if origin and origin != "null" and urlparse(origin).netloc != self.headers.get("Host", ""):
-                raise Api(403, "Bad origin")
             if int(self.headers.get("Content-Length", "0")) > 2000:
                 raise Api(413, "Too large")
             if not limits.ok(("try",), sc["per_minute"]):
@@ -3188,6 +3307,8 @@ def make_handler(store, port, public_host):
                     if not limits.ok(("copies", self.client()), 60):
                         raise Api(429, "Slow down")
                     return public_copies.handle(self, store, match, self.user(), Api, require_decider)
+                if path.startswith("/account/") and not limits.ok(("account", self.client()), 90):
+                    raise Api(429, "Slow down")
                 if path == "/account/propose/":
                     import platform_proposals
                     return platform_proposals.page(self, urlparse(self.path), store.cfg)
@@ -3230,20 +3351,18 @@ def make_handler(store, port, public_host):
                 if not usr:
                     raise Api(401, "Not signed in")
                 origin = self.headers.get("Origin")
-                if origin and urlparse(origin).netloc != self.headers.get("Host", ""):
-                    raise Api(403, "Bad origin")
-                if accounts.DB and not origin and path == "/api/leave":
-                    raise Api(403, "Missing origin")
                 if path == "/api/leave":
+                    if not limits.ok(("leave", usr["id"]), 30):
+                        raise Api(429, "Slow down")
                     # sendBeacon cannot add headers: the cookie plus the origin check above stand in for them
-                    n = int(self.headers.get("Content-Length", "0"))
-                    d = json.loads(self.rfile.read(min(n, 10000)) or b"{}")
+                    d = self.json_body(10000)
                     if d.get("id"):
+                        store.resolve(d["id"], usr)
                         store.flush(d["id"], usr["id"])
                         store.mark_seen(usr, d["id"])
                     store.presence.pop(usr["id"], None)
                     return self.send(200, {"ok": True})
-                if self.headers.get("X-OSOS-Editor") != "1":
+                if self.headers.get_all("X-OSOS-Editor") != ["1"]:
                     raise Api(403, "Missing header")
                 if path == "/api/logout":
                     auth.sign_out(self.session_cookie())
@@ -3252,9 +3371,10 @@ def make_handler(store, port, public_host):
                     return self.send(200, {"ok": True}, headers=[
                         ("Set-Cookie", f"osos_ed=; Path={self.prefix()}/; Max-Age=0; HttpOnly; SameSite=Lax")])
                 n = int(self.headers.get("Content-Length", "0"))
-                if n > MAX_BYTES * 2:
-                    raise Api(413, "Too large")
-                d = json.loads(self.rfile.read(n) or b"{}")
+                size = MAX_BYTES * 2 if path in ("/api/save", "/api/merge", "/api/copyupdate") else 256_000
+                d = self.json_body(size)
+                if any(key in d and not isinstance(d[key], str) for key in ("id", "label", "root", "copy", "paper", "doc")):
+                    raise Api(400, "Invalid request")
                 if path == "/api/following" and (not isinstance(d, dict) or set(d) != {"action", "url"}):
                     raise Api(400, "Invalid request")
                 if usr.get("account") and path not in ("/api/copy", "/api/comments"):
@@ -3281,7 +3401,8 @@ def make_handler(store, port, public_host):
                         raise Api(400, "Open a document first: a guest is invited to the project of the open document")
                     uid, token = auth.create_guest(role, roots=[root], start=d.get("start"))
                     return self.send(200, {"id": uid, "pseudonym": "Invited contributor" if usr.get("account") else pseudonym.get(root, uid), "role": role, "root": root, "token": token})
-                if path != "/api/presence" and not limits.ok(("w", usr["id"]), 60):
+                if not (limits.ok(("presence", usr["id"]), 120) if path == "/api/presence"
+                        else limits.ok(("w", usr["id"]), 60)):
                     raise Api(429, "Too many changes in a minute. Wait a few seconds.")
                 if path in ("/api/follow", "/api/following"):
                     if (origin != "https://" + self.headers.get("Host", "")
@@ -3362,6 +3483,7 @@ def make_handler(store, port, public_host):
                 if path == "/api/decide":
                     return self.send(200, store.decide_many(d.get("id"), usr, [(x["tid"], x["status"], x.get("reason")) for x in d.get("items", [])]))
                 if path == "/api/seen":
+                    store.resolve(d.get("id"), usr)
                     store.mark_seen(usr, d.get("id")); return self.send(200, {"ok": True})
                 if path == "/api/merge":
                     return self.send(200, store.merge(d.get("id"), d.get("base", ""), d.get("mine", ""), usr))
@@ -3369,7 +3491,7 @@ def make_handler(store, port, public_host):
             except Api as e:
                 self.send(e.code, {"error": e.msg, **e.extra})
             except Exception as e:
-                sys.stderr.write(f"error in {self.command} {urlparse(self.path).path}: {type(e).__name__}: {e}\n")   # the details stay in the log; the browser gets a constant message
+                sys.stderr.write(f"Editor POST failed: {type(e).__name__}\n")
                 self.send(500, {"error": PUBLIC_500})
 
     return H

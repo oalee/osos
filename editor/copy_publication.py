@@ -88,7 +88,7 @@ def records(store, sp, own=False):
     data = projects(store) if own else proposals.load(store.review_dir)
     return {key: c for key, c in data.items() if c.get("root") == sp["label"]
             and c.get("slug") == sp["slug"] and c.get("kind") == ("independent" if own else "paper")
-            and c.get("doc") == ("paper.md" if own else sp["doc"]) and not c.get("wlf_text")}
+            and not c.get("wlf_text") and proposals.paper_location(store.proposals, sp, c, released=True)}
 
 
 def mine(store, sp, user, own):
@@ -275,8 +275,9 @@ def create_project(store, sp, user, version, title, intent):
     based, licence, files = initial_files(store, sp, version, title, intent)
     key = secrets.token_hex(16)
     path = Path(store.proposals["dir"]) / "_papers" / key
-    if proposals.forbidden(path):
+    if proposals.forbidden(path) or not proposals.canonical(path):
         raise Refused(*MISSING)
+    contributions.copy_budget(user, store.review_dir)
     path.mkdir(mode=0o700, parents=True)
     try:
         proposals._git(path, "init", "-q", "-b", "main")
@@ -301,5 +302,6 @@ def save_body(c, user, text, saved):
         raise Refused(*STALE)
     path = Path(c["dir"])
     if read(c, saved) != text:
+        contributions.copy_budget(user, path, text)
         marks.atomic(path / "paper.md", text.encode())
         commit(path, user["name"], "Revise manuscript")

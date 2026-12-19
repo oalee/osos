@@ -71,7 +71,7 @@ class HTTP(unittest.TestCase):
         method = "POST" if data else "GET"
         query = "" if data else "?paper=sample" if counts else "?id=Paper%2Fsample.md"
         h = "X-OSOS-Editor: 1\r\n" if header else ""
-        raw = (f"{method} /api/comments{query} HTTP/1.0\r\nHost: test.invalid\r\n{h}"
+        raw = (f"{method} /api/comments{query} HTTP/1.0\r\nHost: test.invalid\r\nOrigin: https://test.invalid\r\nContent-Type: application/json\r\n{h}"
                f"Content-Length: {len(payload)}\r\n\r\n").encode() + payload
 
         class Request:

@@ -174,6 +174,8 @@ def request(store, user, data, write, error):
         raise error(403, "Invitation required")
     if not isinstance(data, dict):
         raise error(400, "Expected a comment")
+    if write and any(key in data for key in ("uid", "author", "test_account", "ai", "ai_model", "made_by", "reviewed")):
+        raise error(400, "Comment identity comes from your account.")
     counts = not write and "paper" in data
     for label, sp in store.proposals["spaces"].items():
         if sp["kind"] not in ("paper", "plain"):

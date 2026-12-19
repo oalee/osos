@@ -15,7 +15,7 @@ def request(path, body=None, *, content_type='application/json', address='203.0.
            f'X-Forwarded-For: {address}\r\n\r\n').encode()
     h = handler.__new__(handler)
     h.rfile, h.wfile = BytesIO(raw + body), BytesIO()
-    h.client_address = ('fixture', 0)
+    h.client_address = ('127.0.0.1', 0)
     h.handle_one_request()
     headers, response = h.wfile.getvalue().split(b'\r\n\r\n', 1)
     assert b'Set-Cookie' not in headers and b'Cache-Control: no-store' in headers

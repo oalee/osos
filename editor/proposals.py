@@ -192,7 +192,7 @@ def cfg_of(cfg, sandbox_cfg, review_dir):
         elif practice:
             spaces[label] = {"label": label, "kind": "sandbox", "path": Path(r["path"]), "main": Path(r["path"]), "docs": None, "doc": None, "slug": None}
         elif meta.get("slug") and meta.get("doc"):
-            if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", meta["slug"]) or not re.fullmatch(r"[\w.\-]+\.md", meta["doc"]):
+            if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", meta["slug"]) or not manuscript(meta["doc"]):
                 denied.append(label); continue
             spaces[label] = {"label": label, "kind": "paper", "path": cdir / "_mirror" / meta["slug"], "main": Path(r["path"]), "docs": [meta["doc"]], "doc": meta["doc"], "slug": meta["slug"]}
             version = meta.get("released_version")
@@ -209,7 +209,7 @@ def _git(cwd, *a, check=True, env=None):
     r = subprocess.run(["git", "-C", str(cwd), "-c", "commit.gpgsign=false", *a], capture_output=True, text=True,
                        env={**os.environ, "GIT_TERMINAL_PROMPT": "0", **(env or {})})
     if check and r.returncode:
-        raise Refused((r.stderr or r.stdout).strip()[:200] or "git failed", 500)
+        raise Refused("Repository unavailable.", 503)
     return r
 
 
@@ -224,13 +224,19 @@ def _file(rd):
 
 def load(rd):
     try:
-        return json.loads(_file(rd).read_text())
-    except Exception:
+        records = json.loads(_file(rd).read_text())
+    except FileNotFoundError:
         return {}
+    if not isinstance(records, dict) or any(
+            not label or label in (".", "..") or "/" in label or "\\" in label or not isinstance(c, dict)
+            for label, c in records.items()):
+        raise Refused("Copy registry unavailable.", 503)
+    return records
 
 
 def _save(rd, d):
-    f = _file(rd); tmp = f.with_suffix(".tmp"); tmp.write_text(json.dumps(d, indent=1)); os.replace(tmp, f)
+    import marks
+    marks.atomic(_file(rd), json.dumps(d, indent=1).encode())
 
 
 def kind_of(c):
@@ -244,11 +250,49 @@ def mine(reg, uid, root=None):
     return None, None
 
 
+def manuscript(name):
+    return isinstance(name, str) and bool(re.fullmatch(r"[\w-][\w.\-]*\.md", name))
+
+
+def canonical(path):
+    try:
+        return path.is_absolute() and path.resolve() == path
+    except (OSError, RuntimeError, ValueError):
+        return False
+
+
+def paper_location(pc, space, record, *, released=False):
+    """Match the server-issued worktree and mirror before trusting stored paths."""
+    if not space or not pc.get("dir") or not manuscript(space.get("doc")):
+        return False
+    if record.get("kind") == "independent":
+        key = record.get("branch", "")
+        if not re.fullmatch("[a-f0-9]{32}", key):
+            return False
+        path = Path(pc["dir"]) / "_papers" / key
+        doc = "paper.md"
+    else:
+        key = record.get("id", "")
+        if not re.fullmatch("[a-f0-9]{6}", key):
+            return False
+        path = Path(pc["dir"]) / key
+        doc = space["doc"]
+        mirror = space["path"]
+        if released:
+            mirror = mirror.parent / "released" / space["slug"]
+        if record.get("root_path") != str(mirror) or not canonical(mirror):
+            return False
+    return (not space.get("wlf_text") and record.get("root") == space["label"]
+            and record.get("slug") == space["slug"] and record.get("doc") == doc
+            and record.get("dir") == str(path) and canonical(path / doc)
+            and not forbidden(path, doc, space["label"], space["slug"], record.get("root_path")))
+
+
 def released_text(sp):
     """Only the operator's release pin. HEAD and uncommitted changes may be private."""
     doc = sp["doc"]
     version = sp.get("released_version")
-    if (type(version) is not int or version <= 0 or sp.get("wlf_text")
+    if (not manuscript(doc) or type(version) is not int or version <= 0 or sp.get("wlf_text")
             or forbidden(sp["label"], sp["slug"], sp["main"], sp["main"] / doc)):
         raise Refused("Released manuscript unavailable", 404)
     ref = f"refs/tags/paper/{sp['slug']}/v{version}:./{doc}"
@@ -283,18 +327,24 @@ def mirror_sync(sp, *, released=False):
     elif forbidden(sp["label"], sp["main"], sp["slug"], *sp["docs"],
                    *(Path(sp["main"]) / d for d in sp["docs"])):
         raise Refused("Not available for this paper", 404)
-    md = Path(sp["path"]); md.mkdir(parents=True, exist_ok=True)
+    md = Path(sp["path"])
+    if not canonical(md) or forbidden(md):
+        raise Refused("Unavailable mirror", 404)
+    md.mkdir(mode=0o700, parents=True, exist_ok=True)
     if not (md / ".git").exists():
         _git(md, "init", "-q", "-b", "main")
     for doc in ([] if isolated else sp["docs"]):
         src = Path(sp["main"]) / doc
-        if not src.is_file():
+        if (not manuscript(doc) or not canonical(src) or not src.is_file()
+                or not canonical(md / doc)):
             raise Refused("The paper is not there", 404)
         text = released_text(sp) if released else review.strip(src.read_text("utf-8"))
         (md / doc).write_text(text, "utf-8")
     where = ("version " + str(sp["released_version"]) if released else
              _git(sp["main"], "rev-parse", "--short", "HEAD", check=False).stdout.strip() or "the editor")
-    _git(md, "add", "-A")
+    if set(_git(md, "ls-files", "-z").stdout.split("\0")) - {"", *sp["docs"]}:
+        raise Refused("Unavailable mirror", 404)
+    _git(md, "add", "--", *sp["docs"])
     if _git(md, "diff", "--cached", "--quiet", check=False).returncode or _git(md, "rev-parse", "--verify", "-q", "HEAD", check=False).returncode:
         _git(md, "commit", "-q", "-m", "The paper's text as of " + where, env={"GIT_AUTHOR_NAME": "OSOS editor", "GIT_AUTHOR_EMAIL": "editor@osos.local", "GIT_COMMITTER_NAME": "OSOS editor", "GIT_COMMITTER_EMAIL": "editor@osos.local"})
     return _git(md, "rev-parse", "HEAD").stdout.strip()
@@ -316,6 +366,9 @@ def create(rd, pc, root_path, root_label, uid, pen, space=None):
         reg = load(rd)
         label, c = mine(reg, uid, root_label)
         if c and Path(c["dir"]).is_dir():
+            if (Path(c["root_path"]) != Path(root_path) or not canonical(Path(c["dir"]))
+                    or Path(c["dir"]) != Path(pc["dir"]) / c["id"]):
+                raise Refused("Unavailable copy", 404)
             return label, c, False
         if c:
             reg.pop(label)
@@ -325,14 +378,26 @@ def create(rd, pc, root_path, root_label, uid, pen, space=None):
         label = "Copy by " + pen.replace("/", "∕")
         if label in reg:
             label += " " + cid
+        if label in reg or label in pc.get("spaces", {}) or forbidden(label):
+            raise Refused("Copy unavailable.", 409)
         branch = f"copy/{slug(pen)}/{cid}"
         wdir = Path(pc["dir"]) / cid
-        Path(pc["dir"]).mkdir(parents=True, exist_ok=True)
+        if not canonical(wdir) or wdir.exists() or forbidden(wdir):
+            raise Refused("Copy unavailable.", 503)
+        Path(pc["dir"]).mkdir(mode=0o700, parents=True, exist_ok=True)
         base = _git(root_path, "rev-parse", "HEAD").stdout.strip()
         _git(root_path, "worktree", "add", "-q", "-b", branch, str(wdir), base)
         ident = {"GIT_AUTHOR_NAME": pen, "GIT_AUTHOR_EMAIL": f"{slug(pen)}@editor.osos.local", "GIT_COMMITTER_NAME": "OSOS editor", "GIT_COMMITTER_EMAIL": "editor@osos.local"}
-        for f in _git(wdir, "ls-files", "*.md").stdout.splitlines():   # the copy starts without other people's comments and suggestions
-            p = wdir / f; t = p.read_text("utf-8"); s = review.strip(t)
+        for f in _git(wdir, "ls-files", "-z", "--", "*.md").stdout.rstrip("\0").split("\0"):
+            if not f:
+                continue
+            p = wdir / f
+            if (not p.is_relative_to(wdir) or not canonical(p)
+                    or not (space or {}).get("wlf_text") and forbidden(p)
+                    or space and space["kind"] == "paper" and f != space["doc"]):
+                raise Refused("Unavailable manuscript", 404)
+            t = p.read_text("utf-8")
+            s = review.strip(t)
             if s != t:
                 p.write_text(s, "utf-8")
         _git(wdir, "add", "-A")
@@ -352,20 +417,28 @@ def practice_threads(rd):
     return Path(rd) / "practice-threads"
 
 
-def discard(rd, label):
+def discard(rd, label, *, expected=None):
     """"Throw my copy away": the working folder, the branch and its threads. The main text and other copies are not touched.
     Returns True when everything is gone. When something could not be removed the entry stays in the registry, so the next cleanup tries again."""
     with locked(rd):
         reg = load(rd); c = reg.get(label)
         if not c:
             return True
+        key = c.get("id", "")
+        path = Path(c["dir"])
+        if (expected is not None and c != expected or not re.fullmatch("[a-f0-9]{6}", key)
+                or path.name != key or not canonical(path) or not canonical(Path(c["root_path"]))
+                or forbidden(path, c["root_path"])
+                or not re.fullmatch(r"copy/[a-z0-9-]+/" + key, c["branch"])):
+            return False
         ok = True
-        r = _git(c["root_path"], "worktree", "remove", "--force", c["dir"], check=False)
-        shutil.rmtree(c["dir"], ignore_errors=True)
+        # Only Git may remove a registered worktree. Never recursively
+        # delete an arbitrary directory if Git does not recognise it.
+        _git(c["root_path"], "worktree", "remove", "--force", c["dir"], check=False)
+        if path.exists():
+            return False
         _git(c["root_path"], "worktree", "prune", check=False)
         b = _git(c["root_path"], "branch", "-D", c["branch"], check=False)
-        if Path(c["dir"]).exists():
-            ok = False
         if b.returncode and _git(c["root_path"], "rev-parse", "--verify", "-q", "refs/heads/" + c["branch"], check=False).returncode == 0:
             ok = False
         for d in (practice_threads(rd) / label, Path(rd) / "threads" / label):
@@ -641,7 +714,7 @@ def valid_link(url):
     try:
         parts = urlsplit(url)
         return bool(parts.scheme in ("http", "https") and parts.hostname and parts.port != 0
-                    and not re.search(r"[\s\\]", url))
+                    and parts.username is None and not re.search(r"""[\s\\<>"'\x00-\x1f\x7f]""", url))
     except ValueError:
         return False
 
@@ -653,9 +726,17 @@ def check_form(d, keys, warn):
     summary = one_line(d.get("summary"), 300)
     if not summary:
         raise Refused("Say in one line what you changed.")
-    wording = bool(d.get("wording_only"))
+    wording = d.get("wording_only", False)
+    if type(wording) is not bool:
+        raise Refused("Check the proposal fields.")
     claims = []
-    for index, c in enumerate(d.get("claims") or []):
+    items = d.get("claims") or []
+    if not isinstance(items, list) or len(items) > 100 or not isinstance(d.get("affects", []), list):
+        raise Refused("Check the proposal fields.")
+    key_set = set(keys)
+    for index, c in enumerate(items):
+        if not isinstance(c, dict):
+            raise Refused("Check the proposal fields.")
         st = one_line(c.get("statement"), 300)
         if not st:
             raise Refused("Each claim needs a sentence. Remove the empty claim or write it.")
@@ -677,16 +758,23 @@ def check_form(d, keys, warn):
         sel = [str(x) for x in sel] if isinstance(sel, list) else []
         if not sel:
             raise Refused("Choose at least one paragraph for this claim.")
-        if any(x not in keys for x in sel):
+        selected = set(sel)
+        if not selected <= key_set:
             raise Refused("Your copy changed. Check which paragraphs each claim belongs to.", 409)
         claims.append({"statement": st, "evidence": ev, "source": src if ev != "needs" else "", "source_url": url if ev == "source" else "", "settle": settle if ev == "needs" else "",
-                       "paragraphs": [k for k in keys if k in sel]})
+                       "paragraphs": [k for k in keys if k in selected]})
     if wording and claims:
         raise Refused('You ticked "Only wording": remove the claims, or untick it.')
     if not wording and not claims:
         raise Refused('Add a claim, or tick "Only wording: no new claim".')
     affects = [a for a in (d.get("affects") or []) if a in AFFECTS]
-    ai = bool(d.get("ai")); model = one_line(d.get("ai_model"), 80) if ai else ""
+    ai = d.get("ai", False)
+    model = d.get("ai_model", "")
+    if (type(ai) is not bool or not isinstance(model, str) or len(model) > 80
+            or (model and not ai) or any(k in d for k in (
+                "uid", "author", "test_account", "made_by", "reviewed", "checked_by"))):
+        raise Refused("Check the AI disclosure.")
+    model = one_line(model, 80)
     for t in [summary, model] + [x for c in claims for x in (c["statement"], c["settle"])]:
         if t and warn(t):
             raise Refused("This looks like it holds a handle, a link to an account, or a word from the private list. Take it out and send again.", 422)

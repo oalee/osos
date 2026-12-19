@@ -5,6 +5,7 @@ import json
 import accounts
 import assistant_drafts
 import following
+import for_you
 import identity
 import inbox
 import proposals
@@ -24,6 +25,7 @@ def download(store, user, lang):
                                       FROM accounts WHERE id=? AND NOT disabled""", (uid,)).fetchone()))
         renamed, _, prefs = identity.settings(db, uid)
         data.update(preferences=prefs, renamed=renamed)
+        data["followed_pages"] = sorted(for_you.subscriptions(db, uid))
         source = issuer(db, uid)
         if source:
             data["invited_by"] = dict(zip(("name", "test_account", "ai_agent"), source))

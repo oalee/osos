@@ -67,7 +67,9 @@ class Copies(unittest.TestCase):
         self.sp = self.store.proposals["spaces"]["First"]
         self.sp["released_version"] = 4
         self.c = dict(uid=self.uid, kind="paper", root="First", slug="first", doc="paper.md",
-                      dir="/fixtures/copy", branch="copy/private", base_version=2, base="start")
+                      id="abc123", dir="/fixtures/osos-copies/abc123",
+                      root_path="/fixtures/osos-copies/_mirror/released/first",
+                      branch="copy/private", base_version=2, base="start")
         self.store.copies["Copy by Brook"] = self.c
         self.drafts = {"saved": COPY, "later": "Private newer edit."}
         self.head = "saved"

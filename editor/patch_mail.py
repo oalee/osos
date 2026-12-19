@@ -32,8 +32,10 @@ def validate(block):
     if not match:
         raise ValueError()
     path = match[1]
-    if (any(part.startswith('.') or not part for part in path.split('/'))
-            or re.search(r'(?i)wlf|invites|privacy-words', path)):
+    parts = path.split('/')
+    if (len(path) > 512 or len(parts) > 32
+            or any(part.startswith('.') or not part or len(part) > 255 for part in parts)
+            or re.search(r'(?i)wlf|invites|privacy-words|\.local(?:\.|$)', path)):
         raise ValueError()
     line = next(lines, '')
     if re.fullmatch(r'(?:new|deleted) file mode 100(?:644|755)', line):
@@ -63,6 +65,8 @@ def validate(block):
 
 
 def validate_diff(body):
+    if len(body.encode()) > LIMIT or body.count('\ndiff --git ') >= 128:
+        raise ValueError()
     for block in re.split(r'\n(?=diff --git )', body):
         validate(block)
 
@@ -125,7 +129,13 @@ def prepare(data, user):
 
 
 def values(user, title, why, changes):
+    if not isinstance(changes, list) or not 1 <= len(changes) <= 32:
+        raise ValueError()
     diff = ''.join(changes)
+    if len(diff.encode()) > LIMIT or diff.count('diff --git ') > 128:
+        raise ValueError()
+    for change in changes:
+        validate_diff(change.rstrip('\n'))
     safe('\n'.join((title, why, diff, user['name'], user['account'])))
     return dict(title=title, text=why, new=diff, credit=user['name'], pseudonym=user['name'],
                 author=author(user), source='', ai_model='', metoo=False, submitted_by=user['id'],

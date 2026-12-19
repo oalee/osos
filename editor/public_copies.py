@@ -311,7 +311,11 @@ def post_data(handler):
     try:
         n = int(headers["Content-Length"])
         if 0 < n <= 2000000:
-            data = parse_qs(handler.rfile.read(n).decode(), max_num_fields=6)
+            raw = handler.rfile.read(n)
+            if len(raw) != n:
+                raise ValueError
+            data = parse_qs(raw.decode(), max_num_fields=6, keep_blank_values=True,
+                            strict_parsing=True, errors="strict")
             if data and all(len(v) == 1 for v in data.values()):
                 return {k: v[0] for k, v in data.items()}
     except ValueError:
@@ -337,7 +341,11 @@ def handle(handler, store, match, user, error, decide):
                 body = page.reader() if page.mode else page.listing()
     except pub.Refused as exc:
         raise error(exc.status, exc.fa if lang == "fa" else exc.en)
-    except (proposals.Refused, marks.Conflict, OSError):
+    except proposals.Refused as exc:
+        if exc.code in (413, 429, 503):
+            raise error(exc.code, exc.msg) from None
+        raise error(409, "Check the released version and try again.") from None
+    except (marks.Conflict, OSError):
         raise error(409, "Check the released version and try again." if lang == "en" else "نگارش منتشرشده را بررسی کنید.")
     if post:
         return handler.send(303, b"", "text/plain", [("Location", proposal_page.editor_url(handler, match[0]))])

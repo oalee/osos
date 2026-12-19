@@ -38,14 +38,14 @@ mode); 500 characters for a reason, 4000 each for the old and new text of an edi
 """
 import argparse, collections, fcntl, hashlib, json, os, re, sys, threading, time
 from datetime import datetime
-from urllib.parse import parse_qsl, urlsplit
+from urllib.parse import parse_qsl
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 if __package__:
-    from . import join_requests, receipts, status_page, note_form, notes, discussion, journeys
+    from . import join_requests, receipts, status_page, note_form, notes, discussion, journeys, request_guard
 else:
     sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    import join_requests, receipts, status_page, note_form, notes, discussion, journeys
+    import join_requests, receipts, status_page, note_form, notes, discussion, journeys, request_guard
 
 PENDING = join_requests.DEFAULT_PENDING
 INVITES = None            # private invites file (tools/chipin.py); default: invites.json next to the queue
@@ -377,34 +377,29 @@ def clean(s, limit):
 def limited(addr, cap=None):
     now = time.monotonic()
     with LOCK:
+        if addr not in HITS and len(HITS) >= 5000:
+            for k in [k for k, v in HITS.items() if not v or now - v[-1] > 60]:
+                HITS.pop(k, None)
+            if len(HITS) >= 5000:
+                return True
         q = HITS[addr]
         while q and now - q[0] > 60:
             q.popleft()
         if len(q) >= (cap or PER_MINUTE):
             return True
         q.append(now)
-        if len(HITS) > 5000:                      # forget quiet addresses
-            for k in [k for k, v in HITS.items() if not v or now - v[-1] > 60]:
-                HITS.pop(k, None)
     return False
 
 
 def store(msg):
-    lock = open(PENDING + ".lock", "a")
-    fcntl.flock(lock, fcntl.LOCK_EX)
     try:
-        try:
-            n = sum(1 for _ in open(PENDING, "rb"))
-        except FileNotFoundError:
-            n = 0
-        if n >= MAX_QUEUE:
-            return False
-        fd = os.open(PENDING, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
-        with os.fdopen(fd, "a", encoding="utf-8") as f:
-            f.write(json.dumps(msg, ensure_ascii=False) + "\n")
+        with notes.locked(PENDING, True) as rows:
+            if len(rows) >= MAX_QUEUE:
+                return False
+            notes.persist(PENDING, rows, msg, None)
         return True
-    finally:
-        fcntl.flock(lock, fcntl.LOCK_UN); lock.close()
+    except (OSError, OverflowError, ValueError):
+        return False
 
 
 class H(BaseHTTPRequestHandler):
@@ -420,9 +415,7 @@ class H(BaseHTTPRequestHandler):
         self.wfile.write(b)
 
     def addr(self):
-        # behind the site's proxy the real address is the last entry the proxy appended; kept in memory only
-        xf = self.headers.get("X-Forwarded-For")
-        return xf.split(",")[-1].strip() if xf else self.client_address[0]
+        return request_guard.client(self)
 
     def receipt_post(self, n):
         if self.path != '/say?note' and limited("lookup:" + self.addr(), 60):
@@ -433,10 +426,6 @@ class H(BaseHTTPRequestHandler):
             return self.send(403, {"error": "Same site only."})
         lang = 'en'
         try:
-            origin = self.headers.get('Origin')
-            if (self.path == '/say?note' and not origin and not self.headers.get('Sec-Fetch-Site')
-                    or origin and urlsplit(origin).netloc != self.headers.get('Host')):
-                return self.send(403, {"error": "Same site only."})
             data = join_requests.unique(parse_qsl(self.rfile.read(n).decode(), keep_blank_values=True,
                                                    strict_parsing=True, max_num_fields=16))
             if self.path == '/say?note':
@@ -456,7 +445,7 @@ class H(BaseHTTPRequestHandler):
             extended = chipin_value("journeys") == "true"
             text = data.pop("text", "")
             if action in ("appeal", "remove-name") and extended:
-                if not origin or limited(self.addr()):
+                if limited(self.addr()):
                     return self.send(403, {})
             elif action not in ("show", "confirm", "withdraw"):
                 raise ValueError()
@@ -574,20 +563,24 @@ class H(BaseHTTPRequestHandler):
             return self.send(403, {"error": "Draft credentials cannot send."})
         if self.path.split("?")[0].rstrip("/") != "/say" and self.path != "/contribute/status/":
             return self.send(404, {"error": "not found"})
-        try:
-            n = int(self.headers.get("Content-Length") or 0)
-        except ValueError:
-            n = -1
-        if n < 0 or n > MAX_EDIT_BODY:
+        if not request_guard.framed(self.headers, MAX_EDIT_BODY):
             return self.send(413, {"error": "That message is too long."})
+        host = self.headers.get("Host", "")
+        local = bool(re.fullmatch(r"(?:localhost|127[.]0[.]0[.]1)(?::[0-9]+)?", host))
+        if not request_guard.same_origin(self.headers, local=local):
+            return self.send(403, {"error": "Same site only."})
+        n = int(self.headers["Content-Length"])
         try:
             if self.path == '/say?discussion':
                 return self.discussion(n)
             if self.path in ('/say?note', '/say?status', '/say?join-form', '/contribute/status/'):
                 return self.receipt_post(n)
+            if self.headers.get_content_type() != "application/json":
+                return self.send(415, {"ok": False})
             d = json.loads(self.rfile.read(n) or b"{}", object_pairs_hook=join_requests.unique)
-            if not isinstance(d, dict):
+            if not isinstance(d, dict) or ("deliverables" in d and not isinstance(d["deliverables"], list)):
                 raise ValueError
+            json.dumps(d, ensure_ascii=False).encode("utf-8")
         except (ValueError, RecursionError):
             return self.send(400, {"error": "That could not be read."})
         if set(d) == {'mine'} and isinstance(d['mine'], str) and PEN.fullmatch(d['mine']):
@@ -604,6 +597,8 @@ class H(BaseHTTPRequestHandler):
         if clean(d.get("website", ""), 200):           # honeypot: looks like success, stores nothing
             return self.send(200, {"ok": True, "time": now.strftime("%H:%M")})
         project, part, kind = (clean(d.get(k, ""), 60) for k in ("project", "part", "kind"))
+        if any("wlf" in clean(v, 400).lower() for v in (project, part, d.get("target", ""))):
+            return self.send(404, {"error": "Not found."})
         if kind in ("reason", "answer", "metoo") and (
                 os.getenv("OSOS_MADE_BY", "person") != "person" or d.get("ai") or d.get("ai_model")
                 or d.get("role") in ("ai", "agent") or d.get("made_by") in ("ai", "agent")

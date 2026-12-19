@@ -10,18 +10,34 @@ const md = new MarkdownIt({ html: true, linkify: true });
 export const ctx = { fileId: null, bib: {}, bibFiles: [], cited: new Set(), labels: {} };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const BAD_TAGS = ['script', 'iframe', 'object', 'embed', 'style', 'link', 'meta', 'base', 'form'];
+// Parse untrusted Markdown output in an inert template. Keep only the vocabulary
+// needed by the two editors. Formulae and figures are rendered separately below.
+const MARKUP = new Set(('p h1 h2 h3 h4 h5 h6 ul ol li pre code blockquote hr br strong em b i s sub sup ' +
+  'a img abbr table thead tbody tfoot tr th td div span ins del mark kbd').split(' '));
+function keepAttribute(tag, name, value) {
+  if (name === 'href') return tag === 'a' && /^(?:https?:\/\/|#)[^\s\\\x00-\x1f]+$/i.test(value);
+  if (name === 'src') return tag === 'img' && /^api\/asset\?id=[^&\s#]*&p=[^&\s#]+$/.test(value);
+  if (name === 'class') return tag === 'code' && /^language-[\w+-]+$/.test(value);
+  if (name === 'style') return /^text-align:\s*(left|right|center);?$/.test(value);
+  return /^(?:dir|lang|title|alt|start|colspan|rowspan|data-(?:raw[bi]|text|c|ci|tid))$/.test(name);
+}
 export function sanitize(html) {
-  const doc = new DOMParser().parseFromString(`<div>${html}</div>`, 'text/html');
-  doc.querySelectorAll(BAD_TAGS.join(',')).forEach((n) => n.remove());
-  doc.querySelectorAll('*').forEach((n) => [...n.attributes].forEach((a) => {
-    if (/^on/i.test(a.name) || (/^(href|src|xlink:href)$/i.test(a.name) && /^\s*javascript:/i.test(a.value))) n.removeAttribute(a.name);
-  }));
-  return doc.body.firstChild.innerHTML;
+  const template = document.createElement('template');
+  template.innerHTML = html;
+  for (const node of template.content.querySelectorAll('*')) {
+    if (node.namespaceURI !== 'http://www.w3.org/1999/xhtml' || !MARKUP.has(node.localName)) {
+      node.remove();
+      continue;
+    }
+    for (const attr of [...node.attributes]) {
+      if (!keepAttribute(node.localName, attr.name, attr.value)) node.removeAttribute(attr.name);
+    }
+  }
+  return template.innerHTML;
 }
 
 export function math(tex, display) {
-  try { return katex.renderToString(tex, { displayMode: display, throwOnError: false, output: 'htmlAndMathml' }); }
+  try { return katex.renderToString(tex, { displayMode: display, throwOnError: false, trust: false, maxSize: 20, maxExpand: 500, output: 'htmlAndMathml' }); }
   catch { return `<code>${esc(tex)}</code>`; }
 }
 
@@ -104,7 +120,7 @@ function role(name, content) {
 
 // ---- raw pieces ---------------------------------------------------------------------------------------------
 const ADM = new Set(['note', 'warning', 'tip', 'important', 'caution', 'danger', 'attention', 'hint', 'error', 'seealso', 'admonition']);
-const assetUrl = (src) => (/^(https?:|data:)/.test(src) ? src : `api/asset?id=${encodeURIComponent(ctx.fileId || '')}&p=${encodeURIComponent(src)}`);
+const assetUrl = (src) => `api/asset?id=${encodeURIComponent(ctx.fileId || '')}&p=${encodeURIComponent(src)}`;
 
 function parseDirective(text) {
   const lines = text.split('\n');
@@ -126,9 +142,9 @@ function renderDirective(d) {
   }
   if (d.name === 'figure' || d.name === 'image') {
     const alt = d.opts.alt || (d.body ? d.body.replace(/[*_`]/g, '').slice(0, 120) : '');
-    const w = d.opts.width ? ` style="width:${esc(d.opts.width)}"` : '';
+    const w = /^\d{1,4}(?:px|em|%)$/.test(d.opts.width) ? ` style="width:${esc(d.opts.width)}"` : '';
     const cap = d.name === 'figure' && d.body ? `<figcaption>${renderMd(d.body)}</figcaption>` : '';
-    return `<figure class="fig"><img src="${esc(assetUrl(d.arg))}" alt="${esc(alt)}"${w} onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'fig-missing',textContent:'${ui('Image not found')}: ${esc(d.arg)}'}))">${cap}</figure>`;
+    return `<figure class="fig"><img src="${esc(assetUrl(d.arg))}" alt="${esc(alt)}"${w}>${cap}</figure>`;
   }
   if (d.name === 'table') {
     const lab = d.opts.label && ctx.labels[d.opts.label];
@@ -170,14 +186,12 @@ export function renderMd(src) {
   const p = protect(src);
   const root = document.createElement('div');
   root.innerHTML = sanitize(md.render(p.html));
-  root.querySelectorAll('div[data-rawb]').forEach((n) => {
-    const r = p.raws[+n.getAttribute('data-rawb')];
-    n.outerHTML = sanitize(renderRaw('b', r.text));
-  });
-  root.querySelectorAll('span[data-rawi]').forEach((n) => {
-    const r = p.raws[+n.getAttribute('data-rawi')];
-    n.outerHTML = sanitize(renderRaw('i', r.text));
-  });
+  for (const n of root.querySelectorAll('div[data-rawb], span[data-rawi]')) {
+    const kind = n.localName === 'div' ? 'b' : 'i';
+    const raw = p.raws[Number(n.getAttribute('data-raw' + kind))];
+    if (raw?.kind === kind) n.outerHTML = renderRaw(kind, raw.text);
+    else n.remove();
+  }
   return root.innerHTML;
 }
 

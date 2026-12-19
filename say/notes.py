@@ -13,10 +13,11 @@ from urllib.parse import unquote, urlsplit
 import yaml
 
 if __package__:
-    from . import join_requests, receipts, meter
+    from . import join_requests, receipts, meter, request_guard
 else:
-    import join_requests, receipts, meter
+    import join_requests, receipts, meter, request_guard
 
+QUEUE_BYTES = 32 << 20
 ROOT = Path(__file__).resolve().parents[1]
 EDITOR = ROOT / 'editor/config.json'
 KINDS = ('wording', 'error', 'source', 'unclear', 'fault', 'preference')
@@ -66,7 +67,7 @@ def promise(config):
 
 def target(value, lang, host):
     """Only public reader routes. Never fetch a submitted URL."""
-    if value.startswith('//') or re.search(r'[\\\s]', value):
+    if value.startswith('//') or re.search(r'[\\\s\x00-\x1f\x7f]', value):
         raise ValueError()
     url = urlsplit(value)
     if (url.scheme and url.scheme != 'https' or url.netloc and url.netloc != host
@@ -109,7 +110,8 @@ def scan(values):
         if key not in values:
             continue
         value = privacy_scan.norm(unquote(values[key]))
-        if (any(word in value for word in words) or re.search(
+        if (request_guard.PRIVATE_DETAIL.search(unquote(values[key]))
+                or any(word in value for word in words) or re.search(
                 r'[@<>]|(?:twitter|x|instagram|facebook)\.com/|t\.(?:me|co)/|(?:\d{1,3}\.){3}\d{1,3}', value)
                 or key != 'source' and re.search(r'://|www\.|//|\b[\w-]+\.[^\W\d_]{2,}\b', value)
                 or key == 'source' and '://' in value and not re.fullmatch(r'https?://[^\s]+', value)):
@@ -120,7 +122,7 @@ def checked(path):
     p = Path(path).absolute()
     in_git = any((parent / '.git').is_file() or (parent / '.git/HEAD').exists() for parent in p.parents)
     if (p.resolve() != p or in_git
-            or p.is_symlink() or p.exists() and (p.stat().st_nlink != 1 or p.stat().st_mode & 0o077)):
+            or p.is_symlink() or p.exists() and (not p.is_file() or p.stat().st_nlink != 1 or p.stat().st_mode & 0o077)):
         raise PermissionError()
     return p
 
@@ -131,6 +133,8 @@ def locked(path, write=False):
     with os.fdopen(os.open(str(p)+'.lock', os.O_CREAT | os.O_WRONLY | os.O_NOFOLLOW, 0o600), 'a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX if write else fcntl.LOCK_SH)
         checked(p)
+        if p.exists() and p.stat().st_size > QUEUE_BYTES:
+            raise PermissionError()
         yield [json.loads(line) for line in p.read_text().splitlines() if line.strip()] if p.exists() else []
 
 
@@ -185,6 +189,14 @@ def append_private(path, lang, kind, place, values, *, pages=None, receipt_hash=
 
 
 def persist(path, rows, row, prior):
+    # Bound the encoded queue, including the history of replacement rounds.
+    line = json.dumps(row) + '\n'
+    if prior:
+        size = sum(len(json.dumps(item)) + 1 for item in rows if item is not prior)
+    else:
+        size = Path(path).stat().st_size if Path(path).exists() else 0
+    if size + len(line) > QUEUE_BYTES:
+        raise OverflowError()
     if prior:
         # A stale decision cannot match a new round's id or digest.
         rows[rows.index(prior)] = row
@@ -199,4 +211,4 @@ def persist(path, rows, row, prior):
         return
     fd = os.open(path, os.O_APPEND | os.O_CREAT | os.O_WRONLY | os.O_NOFOLLOW, 0o600)
     with os.fdopen(fd, 'a') as stream:
-        stream.write(json.dumps(row) + '\n')
+        stream.write(line)

@@ -259,7 +259,8 @@ class Accounts(unittest.TestCase):
         s = self.store
         fid = "First/paper.md"
         c = dict(uid=server.auth.user_for_cookie(self.b.session)["id"], kind="paper", root="First",
-                 slug="first", doc="paper.md", dir="/fixture/copy", base="base", base_version=2,
+                 slug="first", doc="paper.md", id="abc123", dir="/fixtures/osos-copies/abc123",
+                 root_path="/fixtures/osos-copies/_mirror/released/first", base="base", base_version=2,
                  branch="copy/example", change=None)
         s.copies["Mine"] = c
         s.roots["Mine"] = Path(c["dir"])

@@ -3,7 +3,6 @@ import hmac
 import difflib
 import json
 from html import escape as esc
-from http.cookies import SimpleCookie
 import os
 import sqlite3
 import time
@@ -31,8 +30,14 @@ COPY = re.compile(r"/edit/\?do=copy&paper=([a-z0-9-]+)&lang=(en|fa)(?:#(p-[a-z0-
 
 
 def cookie(request, key):
-    value = SimpleCookie(request.headers.get("Cookie", "")).get(key)
-    return value.value if value else ""
+    # Do not silently choose one of two session values (including separate
+    # Cookie fields). Other applications on the site use unrelated cookies.
+    values = [value for line in request.headers.get_all("Cookie", [])
+              for part in line.split(";")
+              for name, _, value in [part.strip().partition("=")] if name.strip() == key]
+    if len(values) != 1 or not re.fullmatch(r"[a-zA-Z0-9_-]{1,128}", values[0]):
+        return ""
+    return values[0]
 
 
 def set_cookie(key, value, ttl):
@@ -259,10 +264,13 @@ def page(request, route, store, api_error):
                 or not action or not size.isdecimal() or len(size) > 5 or not 0 < int(size) <= (49152 if action == "assistant" else 16384)
                 or request.headers.get_content_type() != "application/x-www-form-urlencoded"
                 or request.headers.get("Origin") != "https://" + request.headers["Host"]
-                or not nonce):
+                or not re.fullmatch(r"[a-zA-Z0-9_-]{43}", nonce)):
             return request.send(403, {})
         try:
-            values = parse_qs(request.rfile.read(int(size)).decode(), keep_blank_values=True,
+            raw = request.rfile.read(int(size))
+            if len(raw) != int(size):
+                raise ValueError
+            values = parse_qs(raw.decode(), keep_blank_values=True,
                               strict_parsing=True, errors="strict", max_num_fields=60 if action == "reports" else 24 if action == "profile" else 12)
         except ValueError:
             return request.send(400, {})

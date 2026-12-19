@@ -23,7 +23,8 @@ class Routes(unittest.TestCase):
         self.assertTrue(m, "no @accounts route")
         self.assertEqual(set(m[1].split()), {"/account", "/account/*", "/api/me"})
         self.assertIn("reverse_proxy 127.0.0.1:8130", m[2])
-        self.assertNotIn("X-Forwarded-Prefix", m[2])
+        self.assertIn("header_up -X-Forwarded-Prefix", m[2])
+        self.assertNotIn("header_up X-Forwarded-Prefix", m[2])
         self.assertNotIn("strip", m[2])
 
     def test_does_not_shadow_static_api_files(self):

@@ -100,8 +100,10 @@ def url(lang, number):
 
 def limit_submission(user):
     with accounts.connect(write=True) as db:
-        if not identity.throttle(db, 'code:' + user['id'], 10):
-            raise OverflowError()
+        allowed = (identity.throttle(db, 'code:' + user['id'], 10)
+                   and identity.throttle(db, 'code:all', 60))
+    if not allowed:
+        raise OverflowError()
 
 
 def submit(values, branch, lang):
@@ -246,7 +248,7 @@ def page(request, route, cfg):
             return request.send(200, html.encode(), 'text/html; charset=utf-8', headers)
         if not cli:
             data = upload(request)
-            if not nonce:
+            if not re.fullmatch(r'[a-zA-Z0-9_-]{43}', nonce):
                 raise PermissionError()
             if 'preview' in data:
                 values = confirm(data, user, nonce, session)

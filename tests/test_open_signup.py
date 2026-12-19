@@ -58,6 +58,7 @@ class SignupFixture(unittest.TestCase):
         os.environ.pop("OSOS_SIGNUP", None)
         self.enterContext(patch.object(accounts, "DB", ":memory:"))
         self.enterContext(patch.object(accounts, "connect", self.connect))
+        self.enterContext(patch.object(intake.shutil, "disk_usage", return_value=SimpleNamespace(free=4 << 30)))
         self.enterContext(patch.object(identity, "SIGNUP", "invite"))
         self.enterContext(patch.object(identity, "EMAIL", False))
         # Repository I/O ends at the fixture boundary. Real session, grants,
@@ -407,7 +408,9 @@ class OpenSignup(SignupFixture):
         fid = "Second/paper.md"
         base, draft = self.text[fid], "Corrected words."
         c = dict(uid=u["id"], kind="paper", root="Second", doc="paper.md", slug="second",
-                 dir="/fixtures/copy", branch="copy/example", base="base", change=None)
+                 id="abc123", dir="/fixtures/osos-copies/abc123",
+                 root_path="/fixtures/osos-copies/_mirror/released/second",
+                 branch="copy/example", base="base", change=None)
         units = proposals.units(base, draft, s.plain, c["doc"])
         copy = "Copy by Paper Reader"
         with (patch.object(proposals, "mirror_sync"), patch.object(proposals, "create", return_value=(copy,c,True)),

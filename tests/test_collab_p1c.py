@@ -203,7 +203,7 @@ class Discussion(unittest.TestCase):
         method = "POST" if data else "GET"
         query = "" if data else "&item=" + self.item + "&lang=" + lang
         head = [f"{method} /say?discussion{query} HTTP/1.0", "Host: test.invalid",
-                "X-OSOS-Discussion: 1", "Content-Type: application/json", f"Content-Length: {len(body)}"]
+                "Origin: https://test.invalid", "X-OSOS-Discussion: 1", "Content-Type: application/json", f"Content-Length: {len(body)}"]
         req = io.BytesIO(("\r\n".join(head)+"\r\n\r\n").encode() + body)
         buf = io.BytesIO()
         say.H(SimpleNamespace(makefile=lambda *_: req, sendall=buf.write), ("127.0.0.1", 1), None)

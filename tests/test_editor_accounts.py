@@ -50,7 +50,7 @@ class Accounts(unittest.TestCase):
     def request(self, path, cookie="", bearer="", body=None):
         data = b"" if body is None else json.dumps(body).encode()
         method = "GET" if body is None else "POST"
-        headers = [f"{method} {path} HTTP/1.0", "Host: localhost:0", "X-OSOS-Editor: 1",
+        headers = [f"{method} {path} HTTP/1.0", "Host: localhost:0", "Origin: http://localhost:0", "Content-Type: application/json", "X-OSOS-Editor: 1",
                    f"Content-Length: {len(data)}", f"Cookie: osos_ed={cookie}"]
         if bearer:
             headers.append("Authorization: Bearer " + bearer)

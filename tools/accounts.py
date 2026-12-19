@@ -15,10 +15,15 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "editor"))
 import accounts
 import identity as ids
+import proposals
 
 
 def issue_invitation(db, role, projects):
     """Call inside the caller's write transaction. Only the digest persists."""
+    if (role not in ("reader", "reviewer", "co_writer", "author", "maintainer")
+            or any(not p or p.strip() != p or proposals.forbidden(p)
+                   or (p == "*" and role != "author") for p in projects or ())):
+        raise ids.Refused
     uid = ids.grant(db, role, projects) if projects else None
     code = ids.secret()
     db.execute("INSERT INTO invites VALUES(?,?,?)", (ids.digest(code), uid, time.time()+86400))
@@ -36,13 +41,16 @@ def export(db, repo):
     for uid, handle, name, about, fa, test, deleted, listed, created, ai, removed in db.execute(
             """SELECT id,handle,display_name,about,about_fa,test,deleted,listed,created,ai,removed
                FROM accounts LEFT JOIN self_registered ON uid=id
-               WHERE dirty AND NOT pending AND (uid IS NULL OR admitted OR removed)"""):
+               WHERE dirty AND NOT pending AND (uid IS NULL OR admitted OR removed)
+                 AND (NOT disabled OR removed OR deleted)"""):
         if not ids.valid_handle(handle) or not ids.public(name, 60):
             raise ValueError("Invalid public account")
         path = repo/"site/people"/(handle+".yml")
         if path.is_symlink() or (path.exists() and path.stat().st_nlink != 1) or path.resolve().parent != repo.resolve()/"site/people":
             raise ValueError("Unsafe profile destination")
         existing = yaml.safe_load(path.read_text()) if path.exists() else {}
+        if path.exists() and (not isinstance(existing, dict) or existing.get("id") != handle):
+            raise ValueError("Invalid profile destination")
         curated = path.exists() and not existing.get("platform_account")
         if curated and (existing.get("id") != handle or not ids.account_names.owns(db, uid, handle)):
             raise ValueError("Reserved profile")
@@ -120,6 +128,7 @@ def rename(db, account, handle, owners=None):
         raise ids.Refused
     db.execute("""UPDATE accounts SET handle=?,display_name=?,login_name=?,dirty=1 WHERE id=?""",
                (handle, name, ids.account_names.login_key(name), uid))
+    db.execute("DELETE FROM sessions WHERE uid=?", (uid,))
     grant.update(account=handle, name=name)
     db.execute("UPDATE grants SET profile=? WHERE uid=?", (json.dumps(grant), uid))
 

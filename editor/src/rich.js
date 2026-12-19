@@ -59,7 +59,7 @@ const RawInline = Node.create({
   name: 'rawInline', group: 'inline', inline: true, atom: true,
   addAttributes: () => ({ id: { default: '0' }, text: { default: '' } }),
   parseHTML: () => [{ tag: 'span[data-rawi]', getAttrs: (el) => ({ id: el.getAttribute('data-rawi'), text: decode(el.getAttribute('data-text')) }) }],
-  renderHTML: ({ node }) => { const e = document.createElement('span'); e.className = 'raw-i'; e.title = node.attrs.text + ui('  (kept as written; edit it in Source view)'); e.innerHTML = sanitize(renderRaw('i', node.attrs.text)); return e; },
+  renderHTML: ({ node }) => { const e = document.createElement('span'); e.className = 'raw-i'; e.title = node.attrs.text + ui('  (kept as written; edit it in Source view)'); e.innerHTML = renderRaw('i', node.attrs.text); return e; },
   addStorage: () => ({ markdown: { serialize: (state, node) => state.write(`⟦i:${node.attrs.id}⟧`) } }),
 });
 const RawBlock = Node.create({
@@ -68,7 +68,7 @@ const RawBlock = Node.create({
   parseHTML: () => [{ tag: 'div[data-rawb]', getAttrs: (el) => ({ id: el.getAttribute('data-rawb'), text: decode(el.getAttribute('data-text')) }) }],
   renderHTML: ({ node }) => {
     const e = document.createElement('div'); e.className = 'raw-b rendered'; e.title = ui('Kept exactly as written. Edit it in Source view.');
-    e.innerHTML = sanitize(renderRaw('b', node.attrs.text));
+    e.innerHTML = renderRaw('b', node.attrs.text);
     return e;
   },
   addStorage: () => ({ markdown: { serialize: (state, node) => { state.write(`⟦b:${node.attrs.id}⟧`); state.closeBlock(node); } } }),
@@ -142,10 +142,14 @@ export function createRich(el, { onChange, onSelect, mine = () => false, warn = 
       Markdown.configure({ html: true, tightLists: true, bulletListMarker: '-', linkify: false, breaks: false, transformPastedText: false }),
       Extension.create({ name: 'suggestMode', priority: 1000, addProseMirrorPlugins: () => [mode.plugin, labelPlugin(), outcomePlugin(), targetPlugin()] }),
     ],
-    editorProps: { attributes: { class: 'rich-doc', spellcheck: 'true' } },
+    editorProps: { transformPastedHTML: sanitize, attributes: { class: 'rich-doc', spellcheck: 'true' } },
     onUpdate: () => onChange && onChange(),
     onSelectionUpdate: () => onSelect && onSelect(),
   });
+  // Apply the preview policy before tiptap-markdown creates any live DOM.
+  const md = editor.storage.markdown.parser.md;
+  const render = md.render.bind(md);
+  md.render = (...args) => sanitize(render(...args));
   mode.bind(editor.view);
   let model = null; // {front, raws, prefix, blocks, N}
   // tiptap-markdown's own state class trims emphasis marks at offsets of the OUTPUT before the inline text is appended: after a block prefix

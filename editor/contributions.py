@@ -2,6 +2,7 @@
 import json
 import os
 import secrets
+import shutil
 import time
 
 import accounts
@@ -43,6 +44,7 @@ def spaces(store, *, released=True):
     for label, sp in (store.proposals or {}).get("spaces", {}).items():
         if (sp["kind"] != "paper" or (released and not sp.get("released_version"))
                 or sp.get("wlf_text") or label in store.blind | store.private
+                or not proposals.manuscript(sp["doc"])
                 or sp["docs"] != [sp["doc"]] or sp["main"].resolve() != store.roots.get(label)
                 or (sp["main"] / sp["doc"]).is_symlink()
                 or proposals.forbidden(label, sp["main"], sp["main"] / sp["doc"],
@@ -72,6 +74,46 @@ def copy_spaces(store, user):
     for label, sp in papers(store, user):
         if features.enabled(store.cfg, "open_copies") or features.identity(user).role(label) == "reviewer":
             yield label, sp
+
+
+SAVE_BYTES = 512_000
+DAILY_BYTES = 128 << 20
+SITE_BYTES = 1 << 30
+MIN_FREE = 1 << 30
+
+
+def check_size(text):
+    if (len(text.encode()) > SAVE_BYTES or text.count("\n") > 10000
+            or sum(1 for _ in proposals.SEP.finditer(text)) >= 2000):
+        raise proposals.Refused("Please shorten the manuscript.", 413)
+
+
+def copy_budget(user, directory, text=None):
+    """Reserve before creating a worktree or saving a changed member draft.
+    The existing attempts ledger persists across restarts and discards.
+    """
+    if not member(user):
+        raise proposals.Refused("Account unavailable.", 403)
+    if text is not None:
+        check_size(text)
+    try:
+        if shutil.disk_usage(directory).free < MIN_FREE:
+            raise proposals.Refused("Storage is full. Keep a local draft.", 503)
+    except OSError:
+        raise proposals.Refused("Storage unavailable.", 503) from None
+    with accounts.connect(write=True) as db:
+        uid = user["id"]
+        if not identity.person(db, uid):
+            raise proposals.Refused("Account unavailable.", 403)
+        if text is None:
+            allowed = (identity.throttle(db, "start:" + uid, 12, period=DAY)
+                       and identity.throttle(db, "start:all", 250, period=DAY))
+        else:
+            cost = len(text.encode()) + 4096
+            allowed = (identity.throttle(db, "save:" + uid, DAILY_BYTES, cost=cost, period=DAY)
+                       and identity.throttle(db, "save:all", SITE_BYTES, cost=cost, period=DAY))
+    if not allowed:
+        raise proposals.Refused("Daily copy limit reached. Keep a local draft.", 429)
 
 
 def moderators(store, user):
