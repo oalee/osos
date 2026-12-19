@@ -20,7 +20,7 @@ class Navigation(unittest.TestCase):
     def test_paper_routes(self):
         with open(os.path.join(ROOT, "site/map/views.yml"), encoding="utf-8") as source:
             nav = yaml.safe_load(source)["doors"]
-        self.assertEqual([d["id"] for d in nav], ["learn", "research", "papers", "ideas", "problems", "about"])
+        self.assertEqual([d["id"] for d in nav], ["learn", "research", "papers", "ideas", "problems", "people", "about"])
         self.assertEqual((nav[2]["label"], nav[2]["label_fa"], nav[2]["target"]), ("Papers", "مقاله‌ها", "/en/papers/"))
         for path in ("papers/", "papers/example/versions/", "wlf-paper/", "osos-paper/", "projects/", "questions/"):
             matches = [d["id"] for d in nav if ("/en/" + path).startswith(tuple(d["match"]))]

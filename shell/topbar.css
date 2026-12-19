@@ -64,7 +64,7 @@ body>header.top{display:none!important}
 body:has(#osos-bar .ob-lang) .pagebar .langsw{display:none}
 @media print{#osos-bar,.osos-sub,.osos-note{display:none!important}}
 
-/* the bottom bar of the phone: six targets, 44 px or more high, fixed (UX 2) */
+/* the bottom bar of the phone: seven targets, 44 px or more high, fixed (UX 2) */
 .ob-dock{display:none}
 .ob-foot{margin:2rem 0 0;padding:14px 16px 18px;border-top:1px solid var(--ob-line);background:var(--ob-bg);color:var(--ob-muted);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .ob-foot .ob-footh{margin:0 0 4px;font-weight:600;color:var(--ob-text)}
@@ -81,11 +81,11 @@ body:has(.ob-foot) footer.bar .sitenav{display:none}
   .ob-foot{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
   .ob-dock{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:1000;height:calc(60px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:var(--ob-bg);border-top:1px solid var(--ob-line);font:14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
   .ob-dock a{min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 8px;color:var(--ob-text);text-decoration:none;font-weight:550}
-  .ob-dockrow{flex:1 1 auto;min-width:0;display:grid;grid-template-columns:repeat(6,minmax(56px,1fr));overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;}
+  .ob-dockrow{flex:1 1 auto;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;}
   .ob-dockrow::-webkit-scrollbar{display:none}
-  .ob-dockrow a{min-width:0;padding:0;white-space:nowrap}
-  /* Reserve extra space for Research and Problems without shortening the labels. */
-  .ob-dockrow:not(:lang(fa)){grid-template-columns:56fr 74fr 59fr 56fr 74fr 56fr;font-size:clamp(11px,3.46vw,14px)}
+  .ob-dockrow a{flex:1 0 auto;min-width:44px;padding:0;white-space:nowrap}
+  /* Give longer labels their natural width and share spare space. */
+  .ob-dockrow:not(:lang(fa)){font-size:clamp(11px,3.1vw,14px)}
   .ob-dock a[aria-current]{color:var(--ob-accent);font-weight:700;box-shadow:inset 0 3px 0 var(--ob-accent)}
   .ob-dock .ob-dockadd{flex:0 0 56px;padding:0;font-size:30px;font-weight:400;color:var(--ob-accent)}
   .ob-dock a:focus-visible{outline:3px solid var(--ob-accent);outline-offset:-3px}
@@ -194,7 +194,7 @@ html:root{scroll-padding-block:var(--ob-top,56px) var(--ob-bottom,0px)}
 .ob-about a{display:flex;padding-inline-end:52px}
 .ob-about button{position:absolute;inset-inline-end:8px;inset-block-start:12px;justify-content:center;min-width:44px;background:transparent;border:none;font-size:24px}
 @media(max-width:760px){#osos-bar > .ob-contribute{display:none}}
-@media(min-width:761px) and (max-width:950px){
+@media(min-width:761px) and (max-width:1100px){
   #osos-bar .ob-door{padding-inline:4px;font-size:14px}
   #osos-bar{gap:3px;padding-inline:5px}
   #osos-bar > .ob-contribute{font-size:14px}
