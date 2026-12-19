@@ -26,6 +26,9 @@ note_kinds: {preview: [], live: []}
 contribution_counts: null
 # Also requires features.public_discussion and the matching public preview tree.
 public_discussion: {preview: false, live: false}
+# Enable reviewed per-kind reopening dates and the optional aggregate file.
+contribution_meter: false
+kind_pauses: {}
 
 # Extended note forms and receipt follow-ups also require editor features.journeys.
 journeys: false

@@ -18,9 +18,10 @@ import accounts
 import auth
 import features
 import inbox
+import marks
 import proposals
 import stewards
-from say import journeys
+from say import journeys, meter, notes
 from say import join_requests, reader_reports, status_page
 from say import server as say
 from tools import open_queue
@@ -365,6 +366,43 @@ def groups(entries, pending):
                           if entries[keys[0]].get("split") else [keys])}
 
 
+def meter_controls(user):
+    if (global_author(user) and isinstance(user, auth.PersonSession)
+            and os.environ.get("OSOS_CONTRIBUTION_METER")
+            and os.environ.get("OSOS_MADE_BY") == "person"):
+        config = notes.settings(say.CHIPIN)
+        if config.get("contribution_meter") is True:
+            active = meter.pauses(config)
+            return {kind: active.get(kind, "") for kind in meter.KINDS}
+
+
+def update_meter(user, data):
+    if not meter_controls(user):
+        raise PermissionError
+    with notes.locked(join_requests.DEFAULT_PENDING, write=True) as rows:
+        controls = meter_controls(user)
+        if not controls:
+            raise PermissionError
+        if data != {"meter": "refresh"}:
+            if set(data) != {"pause", "until"} or data["pause"] not in controls:
+                raise ValueError
+            kind, until = data["pause"], data["until"]
+            if until != "":
+                if not isinstance(until, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", until):
+                    raise ValueError
+                if datetime.fromisoformat(until).date() <= meter.today():
+                    raise ValueError
+            controls[kind] = until
+        dates = {kind: day for kind, day in controls.items() if day}
+        ledger = notes.checked(say.outcomes_path(join_requests.DEFAULT_PENDING))
+        lines = ledger.read_text().splitlines() if ledger.exists() else []
+        counts = meter.measure(rows, (json.loads(line) for line in lines if line.strip()), now().date())
+        target = notes.checked(os.environ["OSOS_CONTRIBUTION_METER"])
+        if target.name != "contribution-meter.json":
+            raise ValueError
+        marks.atomic(target, json.dumps(dict(counts=counts, pauses=dates)).encode())
+
+
 def present(store, user, group=None):
     if not author(store, user):
         raise PermissionError
@@ -391,6 +429,9 @@ def present(store, user, group=None):
                     actions=entry["actions"] if os.getenv("OSOS_MADE_BY") == "person" else [],
                     reasons=sorted(say.REPORT_CODES), recommend=any(entries[k].get("recommend") for k in keys))
     at = now()
+    controls = meter_controls(user)
+    if controls:
+        view["pauses"] = controls
     days = say.answer_days()
     cutoff = (at.date() - timedelta(days=days)).isoformat()
     rows = []
@@ -435,6 +476,8 @@ def submit(store, user, data, session):
     if (not author(store, user) or os.getenv("OSOS_MADE_BY") != "person"
             or accounts.DB and not isinstance(user, auth.PersonSession)):
         raise PermissionError
+    if "pause" in data or "meter" in data:
+        return update_meter(user, data)
     with journal(store, write=True) as db:
         if set(data) == {"undo"} and isinstance(data["undo"], str):
             if not db.execute("""DELETE FROM scheduled WHERE operation=? AND actor=?

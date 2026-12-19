@@ -2,13 +2,11 @@
 from contextlib import closing
 from datetime import datetime, timezone
 import json
-from pathlib import Path
 import re
 import sqlite3
 from urllib.parse import parse_qsl, urlsplit
 
-import yaml
-from . import join_requests, reader_reports, receipts, status_page
+from . import notes, join_requests, reader_reports, receipts, status_page
 
 
 def status(queue, code):
@@ -32,7 +30,7 @@ def status(queue, code):
 
 def respond(handler, store, path, test_account):
     queue = store.reports
-    days = yaml.safe_load((Path(__file__).resolve().parents[1] / 'site/chipin.yml').read_text())['answer_days']
+    days = notes.promise(notes.settings(None))
     lang = 'en'
     try:
         if handler.command == 'POST':

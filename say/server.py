@@ -104,7 +104,7 @@ def count_accepted(ph, now):
         HOUR.append(time.monotonic())
 
 
-def open_kinds():
+def open_kinds(*, include_paused=False):
     """the kinds of writing that are open on this site: the list under open_writing in site/chipin.yml for --site, read at each request
     (no restart). Written `{preview: [comment, idea], live: []}`; the older `true` means every kind, `false` or a missing line none."""
     try:
@@ -116,11 +116,14 @@ def open_kinds():
     v = re.search(r"\b%s:\s*(true|false|\[[^\]]*\])" % re.escape(SITE), m.group(1)) if m else None
     if not v:
         return set()
-    if v.group(1) == "true":
-        return set(OPEN_KINDS)
-    if v.group(1) == "false":
-        return set()
-    return {k.strip().strip("'\"") for k in v.group(1)[1:-1].split(",")} & OPEN_KINDS
+    kinds = (set(OPEN_KINDS) if v.group(1) == "true" else
+             {k.strip().strip("'\"") for k in v.group(1)[1:-1].split(",")} & OPEN_KINDS)
+    if include_paused:
+        return kinds
+    try:
+        return kinds.difference(notes.meter.pauses(notes.settings(CHIPIN)))
+    except (AttributeError, KeyError, ValueError, TypeError, OSError):
+        return kinds.intersection({"report"})
 
 
 def open_on():
@@ -673,7 +676,7 @@ class H(BaseHTTPRequestHandler):
         self.send(200, {"ok": True, "time": now.strftime("%H:%M"), "id": msg["id"], "pseudonym": msg["pseudonym"]})
 
     def open(self, d, part, kind, now):
-        kinds = open_kinds()
+        kinds = open_kinds(include_paused=True)
         if not kinds:
             return self.send(403, {"error": "Writing is not open yet."})
         pen = clean(d.get("pen", ""), 80)
@@ -687,8 +690,14 @@ class H(BaseHTTPRequestHandler):
             return self.send(400, {"error": "That could not be read."})
         if kind not in kinds:
             return self.send(403, {"error": "This kind of writing is not open yet."})
-        if paused_until():
-            return self.send(503, {"error": "Writing is paused until %s. Please keep your draft." % paused_until(), "paused_until": paused_until()})
+        if kind != "report":
+            try:
+                until = max(paused_until(), notes.meter.pauses(notes.settings(CHIPIN)).get(kind, ""))
+            except (AttributeError, KeyError, ValueError, TypeError, OSError):
+                return self.send(503, {"error": "Please keep your draft."})
+            if until:
+                return self.send(503, {"error": "Writing is paused until %s. Please keep your draft." % until,
+                                       "paused_until": until})
         text, title, link = clean(d.get("text", ""), MAX_TEXT), clean(d.get("title", ""), 140), clean(d.get("link", ""), 20)
         name = pen_name(pen)
         extra = {}

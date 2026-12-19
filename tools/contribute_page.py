@@ -46,7 +46,9 @@ def paper_cards(entries, t, steps, fmt):
     return ('' if opened else f"<p>{fmt(t['paper']['none'])}</p>") + ''.join(cards)
 
 
-def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False, kinds=(), skills=(), writer=False, counts=None, selected=None, room=False, guide=False):
+def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False, kinds=(), skills=(), writer=False, counts=None, selected=None, room=False, guide=False, pauses=None):
+    if counts is not None:
+        days = max(7, days, notes.meter.numbers(counts)["median"])
     fa = lang == 'fa'
     other, direction, first, cross = ('en', 'rtl', 'plain', 'paper') if fa else ('fa', 'ltr', 'paper', 'plain')
     t = cfg[lang]
@@ -105,7 +107,7 @@ def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False
     if reports and not fa and not kinds:
         plain += '<a href="/edit/api/reader-reports/form">Report an error on the open science paper</a>'
     errors = ''.join(f'<span data-error="{k}">{fmt(v)}</span>' for k, v in form['errors'].items())
-    router = door.render(t, lang, days, kinds, skills, writer, counts, selected)
+    router = door.render(t, lang, days, kinds, skills, writer, counts, selected, pauses)
     if fa and room:
         router += '<p><a href="/edit/?lang=fa&amp;paper=farsi-texts">این پاسخ را بهتر کنید</a> · متن‌های سادهٔ فارسی، با دعوت</p>'
     if guide:
@@ -150,10 +152,11 @@ def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False
 
 def build(dist, *, counts=None):
     cfg = read('contribute.yml')
-    settings = read('chipin.yml')
+    settings = notes.meter.snapshot(read('chipin.yml'))
+    pauses = notes.meter.pauses(settings)
     if counts is None:
         counts = settings.get('contribution_counts')
-    days = notes.promise(settings)
+    days = notes.promise(dict(settings, contribution_counts=counts))
     editor = yaml.safe_load((ROOT / 'editor/config.json').read_text())
     reports = editor.get('features', editor).get('reader_reports') is True
     proposals = editor.get('proposals', {})
@@ -161,8 +164,7 @@ def build(dist, *, counts=None):
     writer = any(label not in blocked and proposals.get('papers', {}).get(label, {}).get('slug') == 'open-science-civic-tech'
                  for label in proposals.get('allow', []))
     kinds = notes.enabled(settings)
-    if counts:
-        days = max(days, counts['median'])
+    reports = reports and 'error' not in pauses
     join = settings['ask_to_join']['live'] is True and yaml.safe_load((ROOT / 'say/join.json').read_text()).get('enabled') is True
     assets = dist / 'en/_app'
     assets.mkdir(parents=True, exist_ok=True)
@@ -191,7 +193,7 @@ def build(dist, *, counts=None):
         for key in (None, *cfg[lang]['door']['tiles']):
             html = page(cfg, lang, days, any((dist / lang / 'questions').glob('*/index.html')),
                         tasks.exists() and '<li>' in tasks.read_text(), join=join, reports=reports,
-                        kinds=kinds, skills=skills, writer=writer, counts=counts, selected=key, room=room, guide=guide)
+                        kinds=kinds, skills=skills, writer=writer, counts=counts, selected=key, room=room, guide=guide, pauses=pauses)
             folder = out / (key or '')
             folder.mkdir(exist_ok=True)
             (folder / 'index.html').write_text(html)

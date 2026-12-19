@@ -5,6 +5,7 @@ function el(tag, attrs, ...children) {
   return {tag, value:'', ...attrs, children, dataset:{}, isConnected:true,
     replaceChildren(...kids) { this.children = kids; },
     setAttribute(k,v) { this[k] = v; },
+    prepend(...kids) { this.children.unshift(...kids); },
     append(...kids) { this.children.push(...kids); },
     showModal() { this.open = true; }, scrollIntoView() {}, focus() {},
     click() { return this.onclick(); },
@@ -55,3 +56,15 @@ assert.equal(links.filter(l=>!l.hidden).length,3);
 input.value='what is OSOS?';
 update();
 assert.equal(links[0].hidden,false);
+
+queue.pauses = {idea:'2026-12-26', error:''};
+await forYou({api, el, count:()=>{}, fa:false}).load(true);
+const controls = document.body.querySelector('details');
+const kind = controls.querySelector('select');
+const day = controls.querySelector('input');
+kind.value = 'idea';
+kind.onchange();
+assert.equal(day.value, '2026-12-26');
+day.value = '2026-12-30';
+await controls.querySelector('button').click();
+assert.deepEqual(posted, {pause:'idea', until:'2026-12-30'});
