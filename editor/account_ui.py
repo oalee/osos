@@ -166,8 +166,8 @@ def page(request, route, store, api_error):
     target = destination(targets[0], "", store) if len(targets) == 1 else ""
     if not action and not target and len(targets) == 1 and COPY.fullmatch(targets[0]):
         return request.send(404, {})
-    def t(en, persian):
-        return persian if fa else en
+    def t(en, persian=None):
+        return persian if fa and persian is not None else en
 
     session = cookie(request, SESSION)
     if request.command == "GET" and not action and COPY.fullmatch(target):

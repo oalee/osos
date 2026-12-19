@@ -11,6 +11,7 @@ import auth
 import contributions
 import features
 import identity
+import writing
 
 
 def papers(store, user):
@@ -31,13 +32,16 @@ def change(db, store, session, form):
     if not user:
         raise PermissionError()
     label = form.get("project")
-    if label not in dict(papers(store, auth.PersonSession(user))):
+    space = dict(papers(store, auth.PersonSession(user))).get(label)
+    if not space:
         raise PermissionError()
     if set(form) == {"project", "revoke"}:
         revoke(db, label, form["revoke"])
         return
     role, request = form.get("role"), form.get("request", "")
-    if (set(form) != {"project", "role", "request"} or role not in ("reviewer", "co_writer")
+    section = form.get("section", "").strip()
+    if (set(form) - {"section"} != {"project", "role", "request"} or role not in ("reviewer", "co_writer")
+            or bool(section) != (role == "co_writer")
             or role == "co_writer" and not features.enabled(store.cfg, "co_writers")
             or not re.fullmatch("[a-f0-9]{32}", request)
             or db.execute("SELECT 1 FROM paper_invitations WHERE request=?", (request,)).fetchone()):
@@ -51,6 +55,8 @@ def change(db, store, session, form):
     uid, code = issue_invitation(db, role, [label])
     db.execute("INSERT INTO paper_invitations VALUES(?,?,?,?,?,?,NULL)",
                (request, user["id"], uid, label, role, time.time()))
+    if role == "co_writer":
+        writing.invite(db, label, space, section, request)
     return "https://" + host + "/edit/i/" + code
 
 
@@ -93,11 +99,16 @@ def screen(store, user, t, form, link):
                     continue
                 checked = " checked" if role == "reviewer" else ""
                 fields += f'<label><input type="radio" name="role" value="{role}"{checked}>{name}</label>'
+            if features.enabled(store.cfg, "co_writers"):
+                hint = t("Section for co-writers only. Use the same name to share a draft.")
+                fields += f'<label>{hint}<input name="section" dir="auto" maxlength="100"></label>'
             body += form("invitations", fields, t("Make invitation link", "ساختن پیوند دعوت"))
-            for key, role, name, expires, revoked, created in db.execute("""
-                    SELECT request,role,display_name,expires,revoked,p.created
+            for key, role, name, expires, revoked, created, section in db.execute("""
+                    SELECT p.request,role,display_name,expires,revoked,p.created,r.title
                     FROM paper_invitations p JOIN accounts a ON p.uid=a.id
-                    LEFT JOIN invites i ON i.uid=p.uid WHERE project=? ORDER BY p.created DESC""", (label,)):
+                    LEFT JOIN writing_grants g ON g.request=p.request
+                    LEFT JOIN writing_rooms r ON r.room=g.room
+                    LEFT JOIN invites i ON i.uid=p.uid WHERE p.project=? ORDER BY p.created DESC""", (label,)):
                 if revoked:
                     state = t("Revoked", "لغو شده")
                 elif name:
@@ -107,7 +118,8 @@ def screen(store, user, t, form, link):
                 else:
                     state = t("Expired", "منقضی شده")
                 when = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(created))
-                text = f'<p>{roles[role]} · <bdi>{state}</bdi> · <bdi>{when}</bdi></p>'
+                scope_name = f' · <bdi>{escape(section)}</bdi>' if section else ""
+                text = f'<p>{roles[role]}{scope_name} · <bdi>{state}</bdi> · <bdi>{when}</bdi></p>'
                 if revoked or not (name or expires and expires > time.time()):
                     body += text
                 else:

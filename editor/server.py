@@ -39,6 +39,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import marks, inbox, decisions, proposal_page
 import stewards
+import writing
 from say import reader_reports, join_requests, receipts
 
 REPORT_FORMS = {"/api/reader-reports/form", "/api/reader-reports/status"}
@@ -679,8 +680,7 @@ class Store:
             return rel != fa_room.DOC or not fa_room.canonical(self.roots[label])
         role = self.scoped_user(user.copy(), label).get("role")
         if role == "co_writer" and user.get("account"):
-            space = dict(contributions.spaces(self, released=False)).get(label)
-            return not space or rel != space["doc"]
+            return True  # Named rooms have their own route. No access to manuscript files.
         if role != "reviewer":
             return False
         import fnmatch
@@ -879,6 +879,8 @@ class Store:
 
     def save(self, fid, text, base_version, base_text, user, message=None, force=False, named=False):
         label, root, p = self.resolve(fid, user)
+        if features.identity(user).role(label) == "co_writer":
+            raise Api(403, "Use your section draft")
         if len(text.encode()) > MAX_BYTES:
             raise Api(413, "File too large")
         if named and user["role"] != "author":
@@ -920,11 +922,15 @@ class Store:
 
     # ---- live typing: the websocket service (editor/collab) keeps the shared text and calls these over localhost ----------
     def collab_load(self, fid):
+        if writing.is_room(fid):
+            return writing.draft(self, fid, Api)
         label, root, p = self.resolve(fid)
         data = self.document(fid, p).encode()
         return {"text": data.decode("utf-8"), "version": hashlib.sha1(data).hexdigest()}
 
     def collab_disk(self, fid, v):
+        if writing.is_room(fid):
+            return {"changed": self.collab_load(fid)["version"] != v}
         label, root, p = self.resolve(fid)
         data = self.document(fid, p).encode()
         ver = hashlib.sha1(data).hexdigest()
@@ -935,9 +941,11 @@ class Store:
 
     def collab_write(self, fid, text, base_version, base_text, uids, owners=None):
         """The shared text goes to the file. If the file changed meanwhile (a reviewer's save, an agent, a pull) the two are merged."""
-        label, root, p = self.resolve(fid)
         if len(text.encode()) > MAX_BYTES:
             raise Api(413, "File too large")
+        if writing.is_room(fid):
+            return writing.draft(self, fid, Api, text=text, base=base_version)
+        label, root, p = self.resolve(fid)
         users = auth.load()["users"]
         with SAVE_LOCK:
             cur = self.document(fid, p).encode(); cur_v = hashlib.sha1(cur).hexdigest(); cur_t = cur.decode("utf-8")
@@ -2921,9 +2929,18 @@ def make_handler(store, port, public_host):
                                                                                                                   "paper_work": paper_work.available(store, usr),
                                                                                                                   "comment_papers": comments.available(store, usr),
                                                                                                                   "reader_reports": not decisions.enabled(store) and store.report_author(usr), "promote": usr["role"] == "author", "question": usr.get("question"), "proposals": store.copy_info(usr, q.get("paper"))})
+                if u.path == "/api/collab/rooms":
+                    return self.send(200, {"rooms": writing.available(store, usr)})
                 if u.path == "/api/collab/auth":
                     if features.identity(usr).ai:
                         raise Api(403, "Agent credentials are draft-only")
+                    if writing.is_room(q.get("id")):
+                        room = next((r for r in writing.available(store, usr) if r["id"] == q["id"]), None)
+                        if not room:
+                            raise Api(403, "Unavailable draft")
+                        return self.send(200, dict(uid=usr["id"], name=store.nm(usr, q["id"]),
+                                                   role=room["role"], color=usr["color"], port=store.collab_port,
+                                                   room=room["id"]))
                     label, root, p = store.resolve(q.get("id"), usr)
                     if usr["role"] != "author" or (store.isolated(usr) and proposals.forbidden(label, root, p, store.projects.get(label))):
                         raise Api(403, "Live typing is for authors")
@@ -3106,6 +3123,10 @@ def make_handler(store, port, public_host):
                 self.collaboration_target(path, d)
                 if features.identity(usr).ai:
                     raise Api(403, "Agent credentials are draft-only")
+                if usr["role"] == "co_writer" and path in (
+                        "/api/save", "/api/guest", "/api/decide", "/api/changedecide", "/api/changeundo",
+                        "/api/publish", "/api/promote", "/api/inbox/decide", "/api/paragraph-restore"):
+                    raise Api(403, "A co-writer may only edit the section draft")
                 if path == "/api/guest":
                     if usr["role"] != "author" or usr.get("guest"):
                         raise Api(403, "Only the author can invite guests")
