@@ -79,6 +79,8 @@ def put(p, tag):
     if nav_s and 'id="account-noscript"' not in s:
         sign_in = ('<noscript id="account-noscript"><a href="/account/?lang=fa">ورود</a></noscript>'
                    if tag == TAG_FA else '<noscript id="account-noscript"><a href="/account/">Sign in</a></noscript>')
+        sign_in += ('<noscript><a href="/fa/search/">جست‌وجو</a></noscript>' if tag == TAG_FA
+                    else '<noscript><a href="/en/search/">Search</a></noscript>')
         s = re.sub(r"(<body[^>]*>)", lambda m: m[1]+sign_in, s, count=1)
     if s == original:
         return False

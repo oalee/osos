@@ -120,7 +120,7 @@ def write(dist, lang, name, titles, target, events, since):
     ET.SubElement(feed, 'updated').text = max([since]+[e[1] for e in events])
     ET.SubElement(ET.SubElement(feed, 'author'), 'name').text = 'OSOS'
     ET.SubElement(feed, 'link', rel='self', href=url, type='application/atom+xml')
-    ET.SubElement(feed, 'link', rel='alternate', href=ORIGIN+f'/{lang}/'+target)
+    ET.SubElement(feed, 'link', rel='alternate', href=ORIGIN+(target if target.startswith('/') else f'/{lang}/'+target))
     seen = set()
     for key, when, labels, dest in sorted(events, key=lambda e: (e[1], e[0]), reverse=True):
         if key in seen:

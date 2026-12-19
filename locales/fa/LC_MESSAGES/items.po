@@ -2126,3 +2126,17 @@ msgstr "این فهرست تغییر کرده است. از نو شروع کنی�
 # AI draft, not reviewed by a person.
 msgid "On this device"
 msgstr "در این دستگاه"
+msgid "Follow"
+msgstr "دنبال کردن"
+
+msgid "By feed"
+msgstr "با خوراک"
+
+msgid "Ask a question"
+msgstr "پرسیدن سؤال"
+
+msgid "Suggest an idea"
+msgstr "پیشنهاد ایده"
+
+msgid "Description"
+msgstr "توضیح"

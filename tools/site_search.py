@@ -1,4 +1,6 @@
 """Build bounded search projections from final public HTML and public feeds only."""
+from collections import defaultdict
+from html import escape
 import json
 from pathlib import Path
 import re
@@ -6,6 +8,8 @@ import sys
 from urllib.parse import quote
 
 from bs4 import BeautifulSoup
+
+import items_index as items
 
 BUDGET = 1024 * 1024  # uncompressed bytes per language
 PAGES = set("""about about-osos ask code-of-conduct contribute contribute/rules contribute/tasks decisions faq finances goal
@@ -100,6 +104,8 @@ def records(root, lang):
         aliases[person['url'].get(lang)] = ' '.join(n for n in names if not UNSAFE.search(n))
     for path in sorted((root / lang).rglob('index.html')):
         route = path.parent.relative_to(root / lang).as_posix()
+        if re.fullmatch(r'(ideas|questions|problems)/(browse|raise)', route):
+            continue
         if route not in PAGES and not ROUTE.fullmatch(route):
             continue
         if BLOCKED.search(route) or not public_file(root, path):
@@ -115,7 +121,7 @@ def records(root, lang):
                 yield design
 
     # Explorer has one public English record per idea. Only use its public card.
-    if not public_file(root, root / 'explore/index.html'):
+    if public_file(root, root / 'api/items.json') or not public_file(root, root / 'explore/index.html'):
         return
     for node in feed(root, 'graph-views', 'nodes'):
         if (node.get('kind') != 'idea' or node.get('stage') not in ('proposed', 'underway', 'built')
@@ -131,17 +137,88 @@ def records(root, lang):
                           else 'AI draft, not reviewed by a person'))
 
 
+KINDS = {
+    'ideas': ('Ideas', 'ایده‌ها'), 'questions': ('Questions', 'پرسش‌ها'),
+    'problems': ('Problems', 'مسئله‌ها'), 'papers': ('Papers', 'مقاله‌ها'),
+    'people': ('People', 'افراد'), 'projects': ('Projects', 'پروژه‌ها'),
+    'learn': ('Learn', 'یادگیری'), 'video': ('Videos', 'ویدیوها'),
+    'case': ('Cases', 'مطالعه‌های موردی'), 'pages': ('Pages', 'صفحه‌ها')
+}
+
+
+def results_page(root, lang, rows, projection):
+    fa = lang == 'fa'
+    title = 'نتایج جست‌وجو' if fa else 'Search results'
+    hint = 'از جست‌وجوی مرورگر استفاده کنید.' if fa else 'Use Find in your browser to search these titles.'
+    groups = defaultdict(list)
+    for row in rows:
+        url = row['url']
+        route = url.split('/')[2]
+        kind = 'learn' if route.startswith('wiki') else route if route in KINDS else 'pages'
+        if url.startswith('/explore/'):
+            kind = 'ideas'
+        label = KINDS[kind][fa]
+        if url in projection:
+            markup = items.render_row(projection[url],lang)
+            markup = markup.replace('<h2>',f'<small>{label}</small><h2>',1)
+            if row['label']:
+                markup = markup.replace('</h2>', '</h2><div class="item-meta">'+escape(row['label'])+'</div>',1)
+        else:
+            markup = (f'<li class="item-row"><span></span><div><small>{label}</small>'
+                      f'<h2><a dir="auto" href="{escape(url)}">{escape(row["title"])}</a></h2>'
+                      f'<p class="item-summary" dir="auto">{escape(row["text"][:150])}</p>'
+                      f'<div class="item-meta">{escape(row["label"])}</div></div></li>')
+        groups[kind].append(markup)
+    body = (f'<h1>{title}</h1><input hidden type="search" id="all-query" maxlength="120" '
+            f'aria-label="{items.label(lang,"Search")}" autocomplete="off" dir="auto">'
+            '<nav class="item-tabs"></nav><p role="status" id="search-total"></p>'
+            f'<noscript>{hint}</noscript><div id="all-results">')
+    for kind, group in groups.items():
+        body += (f'<section data-kind="{kind}"><h2>{KINDS[kind][fa]}</h2>'
+                 f'<ol class="item-list">{"".join(group)}</ol></section>')
+    body += '</div><nav class="item-pages"></nav><script defer src="/en/_app/results.js"></script>'
+    mirror = '/en/search/' if fa else '/fa/search/'
+    write_asset(root, f'{lang}/search/index.html', items.document(lang,title,body,mirror))
+
+
+def write_asset(root, name, text):
+    path = root/name
+    if path.resolve() != path:
+        raise ValueError('Refusing to write through a symlink')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding='utf8')
+
+
 def build(root, budget=BUDGET):
     root = root.resolve()
+    source = root / 'api/items.json'
+    public = json.loads(source.read_text()) if public_file(root, source) else []
+    write_asset(root,'en/_app/results.js',(items.ROOT/'shell/results.js').read_text())
     for lang in ('en', 'fa'):
         output = root / lang / 'search.json'
         if output.resolve() != output:
             raise ValueError('Refusing to write through a symlink')
+        projection = {items.href(r,lang):r for r in public
+                      if r['kind'] in items.LISTS.values() and not r.get('private') and not r.get('draft')
+                      and r.get('visibility','public') == 'public' and r.get('status') not in ('private','draft','withdrawn')
+                      and not UNSAFE.search(items.local(r,'title',lang)+' '+items.local(r,'summary',lang))}
         rows = list(records(root, lang))
+        # Keep the original URL when an English-only question has a translated title.
+        if lang == 'fa':
+            for url,r in projection.items():
+                if not url.startswith('/en/') or BLOCKED.search(url) or not ROUTE.fullmatch(url[4:-1]):
+                    continue
+                path = root/url.strip('/')/'index.html'
+                if public_file(root,path) and (row := page(path,url,'en')):
+                    row.update(title=items.local(r,'title',lang), aliases=row['title'],
+                               text=(items.local(r,'summary',lang)+' '+row['text'])[:1800],
+                               label='به انگلیسی'+(' · پیش‌نویس هوش مصنوعی، بازبینی انسانی نشده' if row['label'] else ''))
+                    rows.append(row)
         data = json.dumps(rows, ensure_ascii=False, separators=(',', ':')).encode()
         if not rows or len(data) > budget:
             raise ValueError(f'{lang} search index empty or exceeds budget ({len(data)} bytes)')
         output.write_bytes(data)
+        results_page(root, lang, rows, projection)
         print(f'{lang} search: {len(rows)} results, {len(data)} bytes')
 
 
