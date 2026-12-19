@@ -52,10 +52,17 @@ def route(lang, action, kinds, skills, writer):
     return 'off', need, prefix + '/' + fallback.get(action, 'papers/' if lang == 'en' else 'questions/')
 
 
-def rows(lang, d, tile, kinds, skills, writer):
+def rows(lang, d, tile, kinds, skills, writer, pauses):
     result = []
     for key, label in tile['rows'].items():
         state, need, url = route(lang, key, kinds, skills, writer)
+        if key in pauses:
+            day = pauses[key]
+            when = escape(d.get("paused", status_page.words()["en"]["door"]["paused"]).format(day=day))
+            language = '' if "paused" in d else ' lang="en" dir="ltr"'
+            result.append(f'''<li data-action="{key}" data-state="paused"><strong>{escape(label)}</strong>
+<span{language}>{when}</span><small><a href="/{lang}/">{d["today"]}</a></small></li>''')
+            continue
         title = f'<strong>{escape(label)}</strong><span>{d["chip"][state]}</span>'
         detail = f'<small>{d["need"]} · {d["needs"][need]}</small>'
         if state == 'off':
@@ -70,11 +77,8 @@ def rows(lang, d, tile, kinds, skills, writer):
 def meter(lang, words, days, counts):
     text = words['unavailable']
     if counts is not None:
-        # Only allow aggregate integers across the build boundary.
-        values = {k: counts[k] for k in ('waiting','median','done','ads','names','total')}
-        if not all(type(v) is int and v >= 0 for v in values.values()):
-            raise ValueError('Expected counts only')
-        values['days'] = max(days, values['median'])
+        values = notes.meter.numbers(counts)
+        values['days'] = max(7, days, values['median'])
         v = {k:status_page.num(n,lang) for k,n in values.items()}
         text = words['line'].format(**v) if values['total'] else words['none']
         if values['ads'] or values['names']:
@@ -82,20 +86,21 @@ def meter(lang, words, days, counts):
     return f'<section class="meter"><h2>{words["h"]}</h2><p>{text}</p></section>'
 
 
-def render(t, lang, days, kinds, skills, writer, counts, selected):
+def render(t, lang, days, kinds, skills, writer, counts, selected, pauses=None):
+    pauses = pauses or {}
     d = t['door']
     base = f'/{lang}/contribute/'
     if selected:
         tile = d['tiles'][selected]
         return f'''<a href="{base}">{d["back"]}</a><h1>{tile["title"]}</h1>
-{rows(lang,d,tile,kinds,skills,writer)}'''
+{rows(lang,d,tile,kinds,skills,writer,pauses)}'''
     tiles, sheets = [], []
     for key, tile in d['tiles'].items():
-        body = rows(lang,d,tile,kinds,skills,writer)
+        body = rows(lang,d,tile,kinds,skills,writer,pauses)
         title = tile['title']
         first = dict(fix='wording', questions='ask', bring='idea', review='check',
                      skills='translate' if lang == 'fa' else 'code', support='support')[key]
-        step = tile['step'] if route(lang,first,kinds,skills,writer)[0] == 'open' else d['save']
+        step = tile['step'] if first not in pauses and route(lang,first,kinds,skills,writer)[0] == 'open' else d['save']
         tiles.append(f'''<li><a href="{base}{key}/" data-tile="{key}">
 <strong>{title}</strong><span>{tile["example"]}</span><small>{step}</small></a></li>''')
         sheets.append(f'''<dialog id="sheet-{key}" aria-labelledby="heading-{key}">

@@ -9,6 +9,7 @@
     "journeys": false,
     "assistant_drafts": false,
     "paper_reports": false,
+    "part_maintainers": false,
     "co_writers": false,
     "inbox": false,
     "inbox_decisions": false,

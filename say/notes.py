@@ -13,9 +13,9 @@ from urllib.parse import unquote, urlsplit
 import yaml
 
 if __package__:
-    from . import join_requests, receipts
+    from . import join_requests, receipts, meter
 else:
-    import join_requests, receipts
+    import join_requests, receipts, meter
 
 ROOT = Path(__file__).resolve().parents[1]
 EDITOR = ROOT / 'editor/config.json'
@@ -28,6 +28,7 @@ def platform_enabled(config, settings):
         pause = settings.get('paused_until')
         return (all(config['features'].get(k) is True for k in ('platform_proposals','inbox','inbox_decisions'))
                 and settings.get('receipt_withdraw') is True and promise(settings) > 0
+                and 'code' not in meter.pauses(settings)
                 and (not pause or date.fromisoformat(str(pause)) <= date.today()))
     except (AttributeError, TypeError, KeyError, ValueError):
         return False
@@ -46,7 +47,7 @@ def enabled(settings, site='live'):
                 allowed.update(("ask", "check"))
                 if settings.get("paper_reports") is True and config["features"].get("paper_reports") is True:
                     allowed.add("reproduce")
-            return allowed.intersection(kinds)
+            return allowed.intersection(kinds).difference(meter.pauses(settings))
     except (AttributeError, OSError, TypeError, KeyError, ValueError):
         pass
     return set()
@@ -54,14 +55,13 @@ def enabled(settings, site='live'):
 
 def settings(path):
     try:
-        return yaml.safe_load(Path(path or ROOT / 'site/chipin.yml').read_text())
+        return meter.snapshot(yaml.safe_load(Path(path or ROOT / 'site/chipin.yml').read_text()))
     except yaml.YAMLError as exc:
         raise ValueError('Invalid settings') from exc
 
 
 def promise(config):
-    counts = config.get('contribution_counts') or {}
-    return max(int(config.get('answer_days',0)), int(counts.get('median', 0)))
+    return meter.promise(config)
 
 
 def target(value, lang, host):

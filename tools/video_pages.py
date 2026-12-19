@@ -16,6 +16,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from check_translations_sync import state as translation_state
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from say import meter
+
 E = lambda s: html.escape(str(s), quote=True)
 FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 ICONS = {   # 24 px line drawings of the six steps
@@ -128,7 +131,7 @@ class Site:
         except (OSError, yaml.YAMLError):
             self.fa_voice = {}
         with open(os.path.join(ROOT, "site/chipin.yml"), encoding="utf-8") as settings:
-            self.answer_days = yaml.safe_load(settings)["answer_days"]
+            self.answer_days = meter.promise(meter.snapshot(yaml.safe_load(settings)))
 
     # ---- words
     def w(self, lang, key, **kw):

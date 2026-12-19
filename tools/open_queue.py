@@ -243,7 +243,7 @@ def review_pending(pending, args, reason, ledger):
             else:
                 journey_drafts.stage([m], action, destination, day, {}, actor)
                 say.add_outcome(pending, m.get("pen",""), m["id"], m["kind"], m["part"],
-                    "answered" if m["kind"] == "report" else "published", note=action, day=day,
+                    "answered" if m["kind"] == "report" else "published", note=action, day=day, sent=m["time"][:10],
                     receipt_hash=m.get("receipt_hash"), credit=journey_drafts.credit(m))
                 write([r for r in rows if r is not m])
             return
@@ -260,7 +260,7 @@ def review_pending(pending, args, reason, ledger):
         if args[0] == "approve":
             if m["kind"] not in APPROVABLE:
                 sys.exit("approving a %s is not built yet (ticket W3)" % m["kind"])
-            say.add_outcome(pending, m.get("pen", ""), m["id"], m["kind"], m["part"], "published", ref=m["id"], receipt_hash=m.get("receipt_hash"), credit=m.get("pseudonym"))
+            say.add_outcome(pending, m.get("pen", ""), m["id"], m["kind"], m["part"], "published", ref=m["id"], sent=m["time"][:10], receipt_hash=m.get("receipt_hash"), credit=m.get("pseudonym"))
             if m["kind"] == "proposal":
                 return approve_proposal(m, rows, write)
             if m["kind"] == "answer":

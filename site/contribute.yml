@@ -93,6 +93,7 @@ en:
       invite: By invitation
       'off': Off for now
     off_line: 'This is designed and not switched on. Today you can: {today}'
+    paused: "Paused until {day}"
     meter:
       h: How fast we answer
       line: '{waiting} waiting · usual answer in {days} days · {done} answered in the last 30 days'

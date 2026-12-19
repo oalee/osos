@@ -102,6 +102,24 @@ export function forYou({ api, el, navigate, name, fa, count, review }) {
         problem(host);
       }
     }
+    if (data.pauses) {
+      const kind = el('select', { 'aria-label': 'Kind of contribution' },
+        ...Object.keys(data.pauses).map(key => el('option', { value: key }, key)));
+      const until = el('input', { type: 'date', 'aria-label': 'First day open again' });
+      const choose = () => { until.value = data.pauses[kind.value]; };
+      kind.onchange = choose;
+      choose();
+      const controls = el('details', {}, el('summary', {}, 'Pause kinds'),
+        kind, el('label', {}, ' Paused until ', until),
+        button('Pause', () => {
+          if (until.value) return send(controls, { pause: kind.value, until: until.value });
+          else until.focus();
+        }),
+        button('Resume', () => send(controls, { pause: kind.value, until: '' })),
+        button('Refresh counts', () => send(controls, { meter: 'refresh' })),
+        line('Forms change immediately. The public page updates at the next build.'));
+      area.prepend(controls);
+    }
     for (const job of data.undo) {
       footer.append(el('div', {}, el('bdi', {}, job.label), ' · ' + job.action + ' ×' + job.size + ' · ' + job.day + ' ',
         button('Undo', () => send(footer, { undo: job.operation }))));
