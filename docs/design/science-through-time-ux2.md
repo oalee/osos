@@ -1,13 +1,13 @@
-# Science through time, second interaction design
+# Science through time, interaction design
 
-19 December 2026 · Codex (GPT-6) · AI draft, not reviewed by a person.
+19–20 December 2026 · Codex (GPT-6) · AI draft, not reviewed by a person.
 
 The author wants an easy way to move through history and choose a field. In the
 [first prototype](science-through-time.md), the empty card and today's links
 leave only about half the desktop width for history. A reader also has to
 interpret marks, lines and groups before choosing the first moment.
 
-## Directions and iterations
+## First directions and iterations · TIME-UX-02
 
 The review folder is `ux-codex-shots/time-ux-02/` in the coordination workspace.
 These PNGs are rendered layout studies. The first pair uses the same nine
@@ -48,7 +48,7 @@ without JavaScript.
 | T7 · Subjects | Phone chips retain their width and scroll sideways. The fade follows the reading direction. |
 | T8 · Related moments | If the visible group is crowded, frame it once with 12% of its span on each side. Respect reduced motion and explicit saved windows. Keep the chosen point on its guide, move related points to spare rows and route the links clear of the names. |
 
-## Interaction
+## Earlier interaction · TIME-UX-03
 
 - Zoom first, then drag horizontally or use the arrow buttons. Wheel zoom holds the date under
   the pointer. Two fingers can move and zoom around their midpoint. Vertical
@@ -80,7 +80,7 @@ without JavaScript.
   `scale=even` preserve the alternate view and spacing. Motion updates the
   current address without adding a Back entry for every frame.
 
-## Verification
+## Earlier verification · TIME-UX-03
 
 Run `python3 -B tools/time_view.py --check` and
 `python3 -B tests/test_time_view.py` with Node on PATH or set `NODE`.
@@ -116,13 +116,107 @@ are unsupported. The additional layout checks covered 320, 375, 390, 768,
 1024, 1366 and 1920 pixels. Native touch, the complete site shell and modern
 browser paint timings still need Fable’s browser pass.
 
+## Current interaction · TIME-UX-04
+
+Start at [/en/science-through-time/](/en/science-through-time/) for Lanes.
+**Try another design** and **Versions** still offer Tree, Lanes and Metro.
+The same controller handles all three maps. The design links carry the
+subject, window, spacing and open record so you can compare the same example.
+The dated list still contains every account, source and link without JavaScript.
+
+### A short walk through the map
+
+1. At **All time**, find the Babylonian tablets on the left and the 2015
+   replication study on the right. These are the bounds of this collection.
+   **Today** leads to work and questions that are still open. The data still
+   has 65 dated moments and 23 documented connections.
+2. The opening example highlights al-Biruni and his connection to Ibn Sina.
+   Choose the name or the date below the strip to read the account. The card
+   puts links and qualifications just after the name and place. Follow a
+   linked name to move to its account. The subject changes if needed.
+3. Pick **Earth** from the subject menu. Use **Latest** to find sea-floor
+   spreading. Press Enter to open it and follow its connection to Wegener.
+   **Earliest** and **Latest** work within the selected subject. **All time**
+   resets the window and closes the card while keeping the subject.
+4. Use **+** and **−** to change the scale. The date range above the plot,
+   ticks and outlined window on the full timeline move together. The vertical
+   marker follows the active moment, or the middle of the window when there
+   is no active moment. Tap or drag the strip to jump in time. Busy eras have
+   extra room by default. **How to read it** offers even year spacing.
+
+### What changes with scale and focus
+
+- Each overview starts with six names. Each doubling makes room for one
+  more label per subject, subject to space for a 44 px target. Dates appear
+  on the map from 2× and in single-subject views. The full date wording
+  stays on the card. A single subject starts with up to three names on a
+  narrow plot and five on a wider one.
+- Tree curves and Metro lines group moments by subject. Double rings on
+  Metro identify named moments with cross-subject links. Only the active
+  moment's documented relationships get connecting lines. When reading
+  a linked moment, other names give way to dots. Links outside the window
+  or subject remain available in the card.
+- The example in focus and its neighbors get space first. Crowded points on
+  the same subject can trigger one framing zoom. Two moments at the same
+  date on separate rows already have room. Opening that pair leaves the
+  scale alone.
+- Left and Right on the page or plot move through time. At full extent
+  the first arrow opens the earlier or later half. The buttons pan half a
+  window and keys pan a quarter once zoomed. A horizontal drag at full
+  extent pulls in one boundary. Subsequent drags pan. Pinch around the
+  midpoint of two fingers, or double tap to zoom. Vertical swipes scroll.
+- Tab visits labels in date order. Left and Right on a name step through
+  its subject. Up and Down visit the nearest date in an adjacent subject.
+  Home and End find the first and last records. On the overview slider
+  they move the window to its limits. Enter opens the focused moment.
+  In the card, arrows visit the preceding or following account. Escape
+  closes the card and returns focus. The native subject menu keeps its
+  own keyboard behavior.
+
+### Screenshot review
+
+I captured the English fixtures at 375 and 1366 px for all three designs
+before editing and after each of two iterations. The requested sibling
+scratch directory was read-only and its creation was denied. I used
+in-memory Qt WebKit screenshots and kept no images on disk. The older
+engine needed transpiled JavaScript, system fonts and shims for CSS,
+history, DOM methods and the header's ResizeObserver. The initial captures
+omitted the header. The second revision included the offline header.
+
+| Pass | What the screenshots showed | Change or check |
+| --- | --- | --- |
+| Baseline | At 1366 px Lanes showed 12 names, Tree 23 and Metro 33. Several subjects were offscreen on the phone. The Lanes strip was below the first screen. | Use one subject menu, a shared date range and zoom controls. Give the first and latest records priority and budget one name per subject. |
+| First revision | The wide map was quieter. At 375 px the first Tree label obscured the trunk. Converging branches and Metro steps could squeeze out Ibn Sina, hiding the only highlighted link. The toolbar wrapped. | Lift the first Tree label above its dot, spread the branches earlier, and reduce the Metro step. Shorten the phone tabs and keep the range beside the picker. |
+| Second revision | Both widths showed the first and last records, six names and the example link. At 375 px the full strip fit on an 812 px screen. Opening a pair with the same date could still jump to 225×. | Restrict automatic framing to crowded names in the same subject. Test that opening the example keeps the full span. Check single subjects, zoomed windows and crowded selections separately. |
+
+### Offline verification
+
+With Node on PATH or the NODE environment variable set, run
+
+```sh
+python3 -B tools/time_view.py --check
+python3 -B tests/test_time_data.py
+python3 -B tests/test_time_view.py
+python3 -B tests/test_time_variants.py
+```
+
+All eight tests and the data check passed. The Node fixtures exercise all
+65 selections in each design at five widths and five scales, simulated
+touch, keyboard, subject changes, restoration, and the 4,000-point Lanes
+stress test. English WebKit checks passed for the three trials and the
+Lanes T1–T8 interactions at both review widths. Additional box checks
+covered all selections at 320, 375, 768 and 1366 px.
+
+Native device gestures, Chromium paint timing and a fully integrated site
+build remain unverified. The opt-in Playwright drivers are
+`python3 -B tests/test_time_variants.py --browser` and
+`python3 -B tests/test_time_view.py --browser`. The latter uses the
+existing offline Docker image. Set TIME_SHOTS to a writable review
+directory to save screenshots. No new translations were added.
+
 ## Decisions for the author
 
-The existing build switch `OSOS_TIME_VIEW` stays off. Decide whether to
-enable the prototype after Fable's interaction review, browser checks, source
-review and Persian language review. No new service or paid dependency is needed.
-
-A later coordination note proposed an always-visible tree ending in current
-questions. That would change the selected-links-only rule in this review.
-Decide whether to explore it as a separate view. This pass retains the six
-lanes, arrow navigation between moments and the existing Today link.
+The existing build gate `OSOS_TIME_VIEW` remains off by default. Keep
+Lanes as the default trial pending review of the three designs. The
+author can decide whether to promote another design after reviewing the
+interaction and historical sources. No paid dependency or new service.
