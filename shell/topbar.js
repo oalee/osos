@@ -189,7 +189,7 @@
   var bar = el('header', { id: 'osos-bar', role: 'banner' }, [brand, doorNav, searchBtn,
     el('div', { 'class': 'ob-search', role: 'search' }, [input, results])].concat(addTop ? [addTop] : [], langBtn ? [langBtn] : [], [moreBtn, extra, versSheet]));
   var accountLang = ROOT === '/fa' ? '?lang=fa' : '';
-  function accountWord(en, fa) { return ROOT === '/fa' ? fa : en; }
+  function accountWord(en, fa) { return ROOT === '/fa' && fa ? fa : en; }
   var signIn = el('a', { 'class': 'ob-btn ob-signin', href: '/account/login/' + accountLang + (accountLang ? '&' : '?') + 'next=' + encodeURIComponent(location.pathname),
     text: accountWord('Sign in', 'ورود') });
   var account = el('div', { 'class': 'ob-account' }, [signIn]);
@@ -231,6 +231,34 @@
         if (me.waiting !== null && me.waiting > 0) {
           menu.firstChild.appendChild(el('span', { text: String(me.waiting) }));
           links.firstChild.after(el('a', { href: '/edit/inbox/', text: accountWord('For you', 'برای شما') + ' · ' + me.waiting }));
+        }
+        if (me.follow_inbox) {
+          if (!me.waiting) logout.before(el('a', {href:'/edit/inbox/' + accountLang, text:accountWord('For you', 'برای شما')}));
+          const url = location.pathname;
+          const control = el('button', { type:'button', 'class':'ob-btn' });
+          function display(result) {
+            control.disabled = false;
+            control.setAttribute('aria-pressed', String(result.following));
+            control.textContent = result.following ? accountWord('Unfollow') :
+              accountWord('Follow in my inbox');
+            control.onclick = async function () {
+              control.disabled = true;
+              try {
+                const response = await fetch('/edit/api/follow', {method:'POST', credentials:'same-origin', redirect:'error',
+                  headers:{'X-OSOS-Editor':'1','Content-Type':'application/json'},
+                  body:JSON.stringify({url, action:result.following ? 'unfollow' : 'follow'})});
+                if (!response.ok) throw Error();
+                display(await response.json());
+              } catch {
+                control.disabled = false;
+                control.textContent = accountWord('Try again');
+              }
+            };
+          }
+          fetch('/edit/api/follow?url=' + encodeURIComponent(url), {cache:'no-store', credentials:'same-origin', redirect:'error'})
+            .then(r => r.ok && r.json()).then(result => {
+              if (result && typeof result.following === 'boolean') { display(result); logout.before(control); }
+            }).catch(function () {});
         }
         if (me.test_account) menu.className = 'ob-test';
         if (me.test_account) menu.lastChild.prepend(el('strong', { text: accountWord('Test account', 'حساب آزمایشی') }));

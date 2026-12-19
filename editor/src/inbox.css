@@ -52,3 +52,9 @@
   .fy-list { max-height: 30dvh; }
   .fy-detail { border: 0; max-height: none; padding: 0; }
 }
+.fy-review { overflow-wrap: anywhere; }
+.fy-review button, .fy-start { margin: .25rem .4rem .3rem 0; }
+.fy-review textarea { display: block; width: 100%; max-width: 32rem; font: inherit; }
+.fy-review .pside { margin-block: .6rem; padding: .6rem; border-inline-start: 3px solid var(--muted); }
+.fy-review .rm { text-decoration: line-through; }
+.fy-review .ad { font-weight: bold; text-decoration: underline; }
