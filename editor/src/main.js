@@ -897,9 +897,10 @@ async function refreshCopyState() {
     const details = el('details', { class: 'outcomes' }, el('summary', {}, counts),
       ...rows.map(x => el('p', { dir: 'auto' }, el('b', {}, x.label), ' · ', x.after || ui('Removed: ') + x.before)));
     const previous = box.querySelector('details');
-    if (previous?.textContent !== details.textContent) {
+    if (previous?.textContent !== details.textContent ||
+        box.querySelector('.proposal-link')?.getAttribute('href') !== statusUrl(c.request)) {
       details.open = !!previous?.open;
-      box.replaceChildren(el('a', { class: 'proposal-link', href: statusUrl(c.request.id), target: '_blank', rel: 'noopener' }, words.status), details);
+      box.replaceChildren(el('a', { class: 'proposal-link', href: statusUrl(c.request), target: '_blank', rel: 'noopener' }, words.status), details);
     }
     if (S.view === 'rich' && !S.dirty) rich.editor.view.dispatch(rich.editor.state.tr.setMeta('copyOutcomes', rows));
   } catch { /* the line is a help */ }
@@ -926,6 +927,9 @@ async function openSendForm() {
   if (!c.changes.length) return toast(ui('Nothing is different in your copy yet. Change a paragraph first.'), 'warn');
   const out = c.changes.filter((x) => c.outstanding.includes(x.key));
   if (!out.length) return toast(ui('No new changes to send. Check the decisions in your copy.'), 'warn');
+  const title = isPaper() && S.me.features?.proposal_pages ? el('input', { type: 'text', id: 'fr-title',
+    maxlength: 140, dir: 'auto', value: (['open', 'returned'].includes(c.request?.status) && c.request.title) ||
+      (out[0].after || out[0].before).replace(/\s+/g, ' ').trim().slice(0, 140) }) : null;
   const summary = el('input', { type: 'text', id: 'fr-summary', required: true, maxlength: 300, dir: 'auto', placeholder: ui('For example: Brighter lamps, earlier song') });
   const wording = el('input', { type: 'checkbox', id: 'fr-wording', class: 'fr-aff', value: 'wording' });
   const claimsBox = el('div', { class: 'claims' });
@@ -961,6 +965,7 @@ async function openSendForm() {
   const go = el('button', { class: 'btn primary', id: 'fr-send', type: 'submit' }, ui('Send for others to review'));
   const form = el('form', { class: 'modal send', role: 'dialog', 'aria-label': ui('Send for review'), novalidate: true },
     el('h3', {}, ui('Send for review')), el('p', {}, isPaper() ? ui('The author reads what you send and decides paragraph by paragraph. Everyone invited to this paper can see it. You can keep working and send again.') : ui('Other guests can read and decide on what you send under your made-up name. They decide paragraph by paragraph. You can keep working and send again.')),
+    title ? el('label', { for: 'fr-title' }, lang === 'fa' ? 'عنوان' : 'Title') : null, title,
     el('h4', {}, ui('What did you change?')), list, done || '', el('label', { for: 'fr-summary' }, ui('In one line')), summary,
     el('label', { class: 'chk' }, wording, ui(' Only wording: no new claim')), claimsWrap,
     el('h4', {}, ui('What does it affect?')), el('div', { class: 'chks' }, ...affects),
@@ -990,9 +995,9 @@ async function openSendForm() {
     if (none >= 0) return fail(ui('Choose at least one paragraph for this claim.'), rows[none].querySelector('.cl-paras input'));
     go.disabled = true;
     try {
-      const r = await api('api/copy', { action: 'send', copy: S.copy.label, fingerprint: c.fingerprint, summary: summary.value, wording_only: wording.checked, claims, affects: [...form.querySelectorAll('.fr-aff:checked')].map((i) => i.value), ai: ai.checked, ai_model: ai.checked ? aiModel.value : '' });
+      const r = await api('api/copy', { action: 'send', copy: S.copy.label, fingerprint: c.fingerprint, title: title?.value, summary: summary.value, wording_only: wording.checked, claims, affects: [...form.querySelectorAll('.fr-aff:checked')].map((i) => i.value), ai: ai.checked, ai_model: ai.checked ? aiModel.value : '' });
       closeModal();
-      toast((isPaper() ? ui('Sent. The author will read it and decide; everyone invited to this paper can see it.') : ui('Sent. Other guests can now read it and decide.')) + (r.both_wordings ? ui` ${r.both_wordings} paragraph${r.both_wordings > 1 ? 's were' : ' was'} also changed in the text since your copy was made; they see both wordings.` : '') + (r.unmapped ? ui` ${r.unmapped} claim link${r.unmapped > 1 ? 's point' : ' points'} to a paragraph that needs no decision.` : '') + (r.unplaced ? ui` ${r.unplaced} could not be placed in the text and is listed on its own.` : ''), 'ok', { label: isPaper() ? words.status : ui('Try reviewing your change'), fn: isPaper() ? () => window.open(statusUrl(r.id), '_blank', 'noopener') : tryReviewing });
+      toast((isPaper() ? ui('Sent. The author will read it and decide; everyone invited to this paper can see it.') : ui('Sent. Other guests can now read it and decide.')) + (r.both_wordings ? ui` ${r.both_wordings} paragraph${r.both_wordings > 1 ? 's were' : ' was'} also changed in the text since your copy was made; they see both wordings.` : '') + (r.unmapped ? ui` ${r.unmapped} claim link${r.unmapped > 1 ? 's point' : ' points'} to a paragraph that needs no decision.` : '') + (r.unplaced ? ui` ${r.unplaced} could not be placed in the text and is listed on its own.` : ''), 'ok', { label: isPaper() ? words.status : ui('Try reviewing your change'), fn: isPaper() ? () => window.open(statusUrl(r), '_blank', 'noopener') : tryReviewing });
       refreshCopyState();
     } catch (e2) {
       go.disabled = false;
@@ -1031,6 +1036,8 @@ function paintChanges() {
     const mine = S.me && c.author === S.me.name;
     const card = el('section', { class: 'chcard', 'data-change': c.id },
       el('div', { class: 'chhead' }, avatar(c.author, c.uid), c.test_account ? el('strong', {}, ui('TEST')) : null, el('b', {}, c.author + (mine ? ui(' (you)') : '')), el('span', { class: 'when' }, ui(' proposes a change') + (c.sent > 1 ? ui` (sent ${c.sent} times)` : '') + ' · ' + fmtShort(c.created)), c.ai ? el('span', { class: 'aitag', title: ui('The proposer says an AI wrote or rewrote part of this') }, ui('Written with AI')) : null),
+      c.number && c.slug ? el('a', { href: statusUrl(c), target: '_blank', rel: 'noopener' },
+        (lang === 'fa' ? 'پیشنهاد ' : 'Proposal ') + c.number + (c.title ? ' · ' + c.title : '')) : null,
       el('p', { class: 'chsum', dir: 'auto' }, c.summary),
       c.claims.length ? el('ul', { class: 'chclaims' }, ...c.claims.map((x) => el('li', { class: 'chclaim st-' + (x.state || 'open').replace(' ', '-') }, el('span', { dir: 'auto' }, x.statement + ' '),
         x.evidence === 'needs' ? el('span', { class: 'evchip needs' }, ui('Evidence needed') + (x.settle ? ' · ' + x.settle : '')) : el('span', { class: 'evchip has' }, ui('Has evidence')), ' ',
@@ -1054,7 +1061,7 @@ function paintChanges() {
         t.old_plain && t.new_plain ? el('div', {}, el('div', { class: 'pside before' }, el('span', { class: 'plabel' }, ui('Before')), wordMarks(t.old_plain, t.new_plain, 'rm', 'removed')), el('div', { class: 'pside after' }, el('span', { class: 'plabel' }, ui('After')), wordMarks(t.old_plain, t.new_plain, 'ad', 'added'))) :
         el('div', { class: 'pside ' + (t.new_plain ? 'after' : 'before') }, el('span', { class: 'plabel' }, t.new_plain ? ui('Added') : ui('Removed')), el('p', { class: 'ptext', dir: 'auto' }, el('span', { class: t.new_plain ? 'ad' : 'rm' }, t.new_plain || t.old_plain))),
         linkNote(t) || '', claimLines(t) || '',
-        st ? el('div', { class: 'chstate' }, st) : S.reviewer ? null : el('div', { class: 'row' }, ...buttons));
+        st ? el('div', { class: 'chstate' }, st) : S.reviewer || t.status !== 'open' ? null : el('div', { class: 'row' }, ...buttons));
       card.append(row);
     });
     if (allable.length > 1 && !S.reviewer) card.append(el('div', { class: 'row' }, el('button', { class: 'btn primary ch-all', onclick: () => decideChange(allable.map((t) => t.id), 'accepted') }, ui`Accept all (${allable.length})`)));
@@ -1880,7 +1887,9 @@ $('#btn-guest').addEventListener('click', () => {
 });
 
 const words = writerWords[lang];
-const statusUrl = id => '?proposal=' + encodeURIComponent(id) + '&lang=' + lang;
+const statusUrl = request => request.number && request.slug
+  ? '/' + lang + '/papers/' + request.slug + '/changes/' + request.number + '/'
+  : '?proposal=' + encodeURIComponent(request.id) + '&lang=' + lang;
 
 async function proposalPage(id) {
   const page = el('main', { id: 'proposal-status' }, el('h1', {}, words.status));
@@ -1942,7 +1951,7 @@ function showResume(status) {
   const run = () => {
     if (state.action === 'send') return openSendForm();
     if (state.action === 'paragraph') return visitParagraph('p-intro-1', (isCopy() ? state.row.after : state.row.before) || state.row.before || state.row.after);
-    window.open(statusUrl(status.request.id), '_blank', 'noopener');
+    window.open(statusUrl(status.request), '_blank', 'noopener');
   };
   const strip = el('div', { class: 'resume' }, state.text, ' · ', el('button', { class: 'btn', onclick: run }, state.label));
   if (state.action === 'reason') strip.append(' · ', el('a', { href: '/' + lang + '/papers/' + slug + '/#revisions', target: '_blank', rel: 'noopener' }, words.version));
@@ -2028,6 +2037,7 @@ async function fromReading(params) {
 }
 
 async function fromInbox(row) {
+  if (row.number && row.slug) return location.assign(statusUrl(row));
   if (row.kind === 'join') return joinInbox(row.receipt);
   if (row.kind === 'report') return readerInbox(row.receipt);
   if (row.copy) return openFile(row.copy);
@@ -2080,6 +2090,16 @@ async function start() {
     if (await inbox.load(params.has('inbox'), !location.hash)) {
       document.body.classList.remove('nofiles');
       return;
+    }
+  }
+  if (S.me.features?.proposal_pages) {
+    const slug = location.hash.split('=')[1];
+    const grant = S.me.proposals;
+    if (location.hash.startsWith('#copy=') && grant?.slug === slug && grant.copy)
+      return openFile(grant.copy + '/' + grant.doc);
+    if (location.hash.startsWith('#review=')) {
+      const file = S.files.find(f => f.proposal_slug === slug);
+      if (file && await openFile(file.id) !== false) return openChanges();
     }
   }
   if (location.hash.startsWith('#paper=')) return jump(new URLSearchParams(location.hash.slice(1)));

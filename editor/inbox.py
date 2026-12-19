@@ -148,6 +148,8 @@ def project(store, user, opening=None, *, count_only=False, sources=None):
     uid = user["id"]
     waiting, yours, current, errors = {}, [], {}, set()
     documents = dict(allowed(store, user))
+    numbered = features.enabled(store.cfg, "proposal_inbox") and features.enabled(store.cfg, "proposal_pages")
+    proposal_details = {}
     progress = {}
     tests = set()
     if documents:
@@ -159,6 +161,42 @@ def project(store, user, opening=None, *, count_only=False, sources=None):
     def add(fid, t, threads):
         kind, tid = t["kind"], t["id"]
         owner = t.get("uid")
+        if numbered and kind == "suggestion" and threads.get(t.get("change"), {}).get("number"):
+            # A single outcome per proposal, even when each paragraph is decided separately.
+            return
+        if numbered and kind == "change" and t.get("number"):
+            state, accepted, count = proposals.outcome(threads, t)
+            if state == "withdrawn":
+                return
+            slug = store.review_papers[fid.partition("/")[0]]["slug"]
+            row = dict(kind="change", fid=fid, tid=tid, number=t["number"], slug=slug,
+                       summary=t["title"], actor=t["author"], at=stamp(t["sent_at"]),
+                       test=bool(t.get("test_account") or owner in tests), count=count)
+            parts = proposals.parts(threads, t)
+            if owner == uid and not count_only:
+                row["state"] = "sent" if state == "open" else state
+                if state == "returned":
+                    request = t["submissions"][-1]["returned"]
+                    row.update(actor=request["by"], at=stamp(request["at"]), reason=request["reason"])
+                if state in ("accepted", "declined", "partial"):
+                    last = max(parts, key=lambda p: p["closed"])
+                    reasons = dict.fromkeys(p["reason"] for p in parts if p["status"] == "rejected" and p.get("reason"))
+                    row.update(at=stamp(last["closed"]), actor=last["closed_by"], accepted=accepted,
+                               reason=" · ".join(reasons))
+                if state in ("sent", "held"):
+                    yours.append(row)
+                else:
+                    # Persist the event address only. Read the title and reason fresh.
+                    event = {k: row[k] for k in ("kind", "fid", "tid", "state", "at")}
+                    event["round"] = t["sent"]
+                    key = event_key(uid, event)
+                    current[key] = event
+                    proposal_details[key] = row
+            elif owner != uid and documents[fid] == "author" and state == "open":
+                waiting[fid, tid] = row
+                if sources is not None:
+                    sources[fid, tid] = (t, parts)
+            return
         if kind == "change" and owner == uid:
             states = [threads[key]["status"] for key in t["suggestions"] if key in threads
                       and threads[key]["status"] != "withdrawn"]
@@ -225,7 +263,17 @@ def project(store, user, opening=None, *, count_only=False, sources=None):
                 if c["uid"] != uid or c.get("kind") != "paper":
                     continue
                 fid = c["root"] + "/" + c["doc"]
-                if fid in documents and not c.get("change") and Path(c["dir"]).is_dir():
+                if fid not in documents or not Path(c["dir"]).is_dir():
+                    continue
+                if numbered:
+                    paper = store.review_papers[c["root"]]
+                    base = c.get("base_version")
+                    version = paper.get("released_version")
+                    if type(base) is int and type(version) is int and 0 < base < version:
+                        yours.append(dict(fid=fid, kind="copy", state="behind", at=stamp(c["created"]),
+                                          version=version, behind=version-base, copy=label + "/" + c["doc"]))
+                        continue
+                if not c.get("change"):
                     yours.append(dict(fid=fid, kind="change", state="draft", at=stamp(c["created"]),
                                       copy=label + "/" + c["doc"]))
         except Exception:
@@ -265,7 +313,9 @@ def project(store, user, opening=None, *, count_only=False, sources=None):
     if count_only:
         return dict(waiting=waiting, errors=errors)
     try:
-        yours.extend(outcomes(store, uid, current, opening))
+        for outcome in outcomes(store, uid, current, opening):
+            outcome.update(proposal_details.get(outcome["event"], {}))
+            yours.append(outcome)
     except (OSError, sqlite3.Error, ValueError):
         errors.add("outcomes")
     for row in [*yours, *waiting.values()]:
