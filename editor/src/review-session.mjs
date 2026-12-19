@@ -1,5 +1,7 @@
+import { sentenceReview } from './sentence-review.mjs';
+
 // A run owns only the original addresses and progress. Fetch the words afresh.
-export function reviewSession({ order, host, api, el, wordMarks, back }) {
+export function reviewSession({ order, host, api, el, wordMarks, back, ui }) {
   const rows = order.map(({fid, tid}) => ({fid, tid, state: 'new'}));
   const button = (text, onclick) => el('button', { type: 'button', class: 'btn', onclick }, text);
   const line = text => el('p', {dir:'auto'}, text);
@@ -97,21 +99,24 @@ export function reviewSession({ order, host, api, el, wordMarks, back }) {
           line('Proposed links · ' + (edit.links_after?.join(' ') || 'None')));
       }
       const reason = el('textarea', {maxlength:300, dir:'auto', 'aria-label':'Reason for declining'});
-      async function decide(status) {
+      async function decide(status, sentences, reasonText) {
         if (!active()) return;
-        const note = reason.value.trim();
+        const note = reasonText || reason.value.trim();
         if (status === 'rejected' && !note) { reason.focus(); return; }
         stopChecking();
         host.replaceChildren(line('Saving…'));
         try {
           await api('api/changedecide', {id:row.fid, proposal:row.tid, review_revision:item.revision,
-            status, tids:[edit.id], shown:{[edit.id]:edit.after}, reason:status === 'rejected' ? note : undefined});
+            status, tids:[edit.id], shown:{[edit.id]:edit.after}, reason:status === 'accepted' ? undefined : note,
+            ...(sentences ? {sentences, sentence_revision:item.revision} : {})});
           if (active()) return read();
         } catch (e) {
           if (active()) freeze(e.status === 409 ? 'The text or decision changed. Refresh before deciding.' :
             'Could not confirm the decision. Refresh before deciding.');
         }
       }
+      if (edit.choices) host.append(sentenceReview(el, ui, edit.choices,
+        (indices, why) => decide('partial', indices, why)));
       if (!edit.unplaced) host.append(button(edit.beside ? 'Keep both · 1 edit' : 'Accept 1 edit', () => decide('accepted')));
       host.append(el('label', {}, 'Reason for declining', reason), button('Decline 1 edit', () => decide('rejected')));
       if (edits.length > 1) host.append(button('Next difference', () => show((i + 1) % edits.length)));

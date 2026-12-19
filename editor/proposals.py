@@ -587,7 +587,7 @@ def _gap_before(text, pos):
     return pos == 0 or re.search(r"\n[ \t]*\n\s*\Z", text[:pos]) is not None
 
 
-def apply(text, decisions):
+def apply(text, decisions, *, replacements=None):
     """The decision renderer for the marks of a change request: {id: True (accept) / False (decline)}. A paragraph that goes away takes its separator with it,
     so accepting or declining every mark gives back exactly the text without a gap or a doubled blank line."""
     out, pos = [], 0
@@ -598,7 +598,9 @@ def apply(text, decisions):
         if not nxt or nxt.group(1) not in decisions:
             continue
         acc = decisions[nxt.group(1)]
-        if m.group(1) is not None: rep = m.group(1) if acc else ""
+        if replacements and nxt.group(1) in replacements:
+            rep = replacements[nxt.group(1)]
+        elif m.group(1) is not None: rep = m.group(1) if acc else ""
         elif m.group(2) is not None: rep = "" if acc else m.group(2)
         else: rep = m.group(4) if acc else m.group(3)
         out.append(text[pos:m.start()]); pos = nxt.end()
@@ -796,8 +798,9 @@ def parts(th, change):
 
 def outcome(th, change):
     rows = parts(th, change)
-    total = len(rows)
-    accepted = sum(r["status"] == "accepted" for r in rows)
+    states = [s["state"] for row in rows for s in row.get("sentences", [{"state": row["status"]}])]
+    total = len(states)
+    accepted = states.count("accepted")
     state = change["status"]
     if state == "decided":
         state = "declined" if not accepted else "accepted" if accepted == total else "partial"

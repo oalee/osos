@@ -52,7 +52,7 @@ def released(sp):
 
 def listing(sp, threads):
     accepted = [r for r in threads.values() if r["kind"] == "suggestion"
-                and r["status"] == "accepted" and r.get("change")]
+                and r["status"] in ("accepted", "partial") and r.get("change")]
     target = released(sp) if accepted else None
     # Multiple decisions can land in one release. Walk only uninterrupted
     # chains of exact clean-file snapshots ending at the approved artifact.

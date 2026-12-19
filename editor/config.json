@@ -22,6 +22,8 @@
     "paragraph_restore": false,
     "public_waiting_count": false,
     "review_requests": false,
+    "rich_carets": false,
+    "sentence_review": false,
     "review_session": false,
     "release_status": false,
     "follow_inbox": false,

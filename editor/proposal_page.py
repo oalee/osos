@@ -113,7 +113,7 @@ def act(store, user, fid, threads, change, role, data, error, require_decider):
         raise error(404, "Not found")
     rows = proposals.parts(threads, change)
     if change["status"] not in ("open", "returned", "held") or any(
-            row["status"] in ("accepted", "rejected") for row in rows):
+            row["status"] in ("accepted", "rejected", "partial") for row in rows):
         raise error(409, "A decision has already been made.")
     action = data.get("action")
     store.scoped_user(user, fid.partition("/")[0])
@@ -245,7 +245,7 @@ textarea{display:block;width:100%;margin-block:.75em}button{background:#175c60;c
 """
 
 
-def heading(lang, slug, change, state, accepted, count, tabs, tab, *, code=False, results=None):
+def heading(lang, slug, change, state, accepted, count, tabs, tab, *, code=False, results=None, paragraph_count=None):
     fa = lang == "fa"
     def t(en, persian=None):
         return persian if fa and persian else en
@@ -286,7 +286,7 @@ def heading(lang, slug, change, state, accepted, count, tabs, tab, *, code=False
     if tab not in tabs:
         tab = "changes"
     page += f"""<h1 dir="auto">{escape(change["title"])}</h1>
-<p><bdi>{escape(change["author"])}</bdi> · {unit} {num(count)}
+<p><bdi>{escape(change["author"])}</bdi> · {unit} {num(count if paragraph_count is None else paragraph_count)}
  · <time>{num(change['sent_at'][:10])}</time></p>
 <small>{t("In software terms", "در زبان نرم‌افزار")} · <bdi dir="ltr">pull request #{number}</bdi></small>"""
     if change.get("ai"):
@@ -312,7 +312,7 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
     results = {}
     if role in ("sender", "author") and features.enabled(store.cfg, "proposal_checks"):
         results = proposal_checks.submitted(store, fid, change, rows)
-    page, tab, t, num, words = heading(lang, slug, change, state, accepted, count, tabs, tab, results=results)
+    page, tab, t, num, words = heading(lang, slug, change, state, accepted, count, tabs, tab, results=results, paragraph_count=len(rows))
     if state == "withdrawn":
         return page
     status = words[state]
@@ -350,7 +350,13 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
             page += '<p dir="auto">' + escape(change["summary"]) + '</p>'
         for row in rows:
             result = ""
-            if row["status"] in ("accepted", "rejected"):
+            if row["status"] == "partial":
+                result = words["partial"]
+                if not public:
+                    for part in row["sentences"]:
+                        result += '<div>' + words[part["state"]] + diff(part["before"], part["after"]) + '</div>'
+                    result += '<p dir="auto">' + escape(row["reason"]) + '</p>'
+            elif row["status"] in ("accepted", "rejected"):
                 result = words["accepted" if row["status"] == "accepted" else "declined"]
                 if not public:
                     result += ' · ' + escape(row["closed_by"]) + '<p dir="auto">' + escape(row.get("reason", "")) + "</p>"
@@ -384,7 +390,7 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
         page += f'<a href="/edit/?lang={lang}#copy={slug}">{t("Go to my copy", "رفتن به نسخه‌ام")}</a>'
     if (rounds and ((role == "author" and state == "open") or
                     (role == "sender" and state in ("held", "open", "returned")))
-            and not any(r["status"] in ("accepted", "rejected") for r in rows)):
+            and not any(r["status"] in ("accepted", "rejected", "partial") for r in rows)):
         returning = role == "author"
         action = "return" if returning else "withdraw"
         button = (t("Ask for changes", "درخواست تغییر") if returning
