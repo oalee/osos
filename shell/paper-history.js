@@ -1,13 +1,19 @@
 (() => {
   const url = document.currentScript.dataset.history
   const fa = document.documentElement.lang === 'fa'
-  const tr = (en, persian) => fa ? persian : en
+  const tr = (en, persian) => fa && persian ? persian : en
   const history = tr('History', 'تاریخچه')
   const proposal = tr('Accepted proposal', 'پیشنهاد پذیرفته‌شدهٔ')
   const kinds = {added: 'افزوده', changed: 'ویرایش', removed: 'حذف', split: 'تقسیم', merged: 'ادغام', moved: 'جابه‌جایی'}
   function element(tag, text = '') {
     const node = document.createElement(tag)
     node.textContent = text
+    return node
+  }
+  function trailLabel(tag, en, persian) {
+    const node = element(tag, tr(en, persian))
+    node.lang = fa && persian ? 'fa' : 'en'
+    node.dir = 'auto'
     return node
   }
   const dialog = element('dialog')
@@ -22,7 +28,7 @@
   dialog.append(close, title, body)
   document.body.append(dialog)
 
-  function revision(event, index, edit) {
+  function revision(event, index, edit, trail) {
     const section = element('section')
     const people = [...event.people]
     if (event.ai) people.push(tr('AI', 'هوش مصنوعی'))
@@ -46,7 +52,16 @@
       } else diff.append(text)
     }
     section.append(element('h3', [event.day, ...people, ...labels].join(' · ')), summary,
-      element('strong', fa ? kinds[kind] : kind[0].toUpperCase() + kind.slice(1)), diff, link)
+      element('strong', fa ? kinds[kind] : kind[0].toUpperCase() + kind.slice(1)))
+    if (trail && kind !== 'added' && parts.some(([tag]) => tag)) {
+      const wording = element('p', parts.filter(([tag]) => tag !== 'del').map(([, text]) => text).join(''))
+      wording.lang = 'en'
+      wording.dir = 'ltr'
+      const compare = element('details')
+      compare.append(trailLabel('summary', 'Compare with the previous wording'), diff)
+      section.append(wording, compare)
+    } else section.append(diff)
+    section.append(link)
     return section
   }
 
@@ -70,9 +85,15 @@
           return response.json()
         })
         const data = await pending
-        const rows = data.paragraphs[paragraph.dataset.historyKey || paragraph.id]
-        if (!rows?.length) throw Error()
-        body.replaceChildren(...rows.map(([i, j]) => revision(data.events[i], i, j)))
+        const key = paragraph.dataset.historyKey || paragraph.id
+        const rows = data.paragraphs[key]
+        const stopped = data.stopped?.includes(key)
+        if (!rows?.length && !stopped) throw Error()
+        const entries = rows.map(([i, j]) => revision(data.events[i], i, j, Array.isArray(data.stopped)))
+        if (stopped) {
+          entries.push(trailLabel('p', 'The trail stops here because more than one match is possible.'))
+        }
+        body.replaceChildren(...entries)
       } catch {
         pending = null
         body.textContent = tr('History unavailable. Close and try again.', 'تاریخچه در دسترس نیست. ببندید و دوباره تلاش کنید.')

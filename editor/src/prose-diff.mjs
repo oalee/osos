@@ -57,6 +57,10 @@ function similarity(a, b) {
 function align(old, next, paired, withRanges) {
   const left = old.map((_, i) => span(old, i, 1));
   const right = next.map((_, i) => span(next, i, 1));
+  // The paper-wide diff can pair by order or distance for display. A
+  // paragraph trail must not use those tie breakers to assign credit.
+  const trail = withRanges === 'trail';
+  const uncertain = new Set();
   const used = new Set(), taken = new Set(), matches = [];
   const free = (s, set) => {
     for (let i = 0; i < s.size; i++) if (set.has(s.start + i)) return false;
@@ -74,6 +78,20 @@ function align(old, next, paired, withRanges) {
     const key = a.type + ':' + a.text;
     if (!index.has(key)) index.set(key, []);
     index.get(key).push(a);
+  }
+  if (trail) {
+    const seen = new Map();
+    for (const b of right) {
+      const key = b.type + ':' + b.text;
+      const options = index.get(key);
+      if (!options) continue;
+      if (options.length > 1 || seen.has(key)) {
+        for (const a of options) uncertain.add(a);
+        if (seen.has(key)) uncertain.add(seen.get(key));
+        uncertain.add(b);
+      }
+      seen.set(key, b);
+    }
   }
   for (const b of right) {
     const a = index.get(b.type + ':' + b.text)?.shift();
@@ -109,7 +127,23 @@ function align(old, next, paired, withRanges) {
   consider(right, left, used, true);
   const distance = c => Math.abs(c.a.start - c.b.start);
   candidates.sort((x, y) => y.score - x.score || distance(x) - distance(y));
-  for (const { a, b } of candidates) if (free(a, used) && free(b, taken)) pair(a, b);
+  const best = new Map();
+  if (trail) {
+    // Require a unique best match in both directions. A tied runner-up
+    // for a different block must not disqualify a stronger match here.
+    for (const candidate of candidates) {
+      for (const side of [candidate.a, candidate.b]) {
+        const first = best.get(side);
+        if (!first) best.set(side, candidate);
+        else if (first.score === candidate.score) uncertain.add(side);
+      }
+    }
+  }
+  for (const c of candidates) {
+    if (!free(c.a, used) || !free(c.b, taken)) continue;
+    if (trail && (best.get(c.a) !== c || best.get(c.b) !== c)) uncertain.add(c.b);
+    pair(c.a, c.b);
+  }
 
   // A full rewrite has no shared words. For history only, keep its
   // lineage when the unchanged neighbours pin down one source position.
@@ -154,6 +188,14 @@ function align(old, next, paired, withRanges) {
     } else if (!taken.has(b.start)) rows.push({ b });
   }
   removed(left.length);
+  if (trail) {
+    for (const row of rows) {
+      const { a, b } = row;
+      // An unmatched addition can also be the other side of a tie.
+      row.stop = a?.size > 1 || b?.size > 1 || uncertain.has(a) || uncertain.has(b) ||
+        (!a && uncertain.has(best.get(b)?.a));
+    }
+  }
   return rows;
 }
 
@@ -161,12 +203,13 @@ export function proseRows(before, after, withRanges = false, ui = identity, lang
   const old = blocks(before), next = blocks(after);
   // One supplied pair can be a complete rewrite.
   const paired = old.length === 1 && next.length === 1;
-  return align(old, next, paired, withRanges).map(({ a, b, stable }) => {
+  return align(old, next, paired, withRanges).map(({ a, b, stable, stop }) => {
     const kind = !a ? 'added' : !b ? 'removed' : a.size > 1 ? 'merged' :
       b.size > 1 ? 'split' : !stable ? 'moved' : a.text === b.text ? 'same' : 'changed';
     if (withRanges) return [
       kind, a && [a.start, a.size], b && [b.start, b.size],
-      kind === 'same' ? [] : words(a?.text || '', b?.text || '', true)
+      kind === 'same' ? [] : words(a?.text || '', b?.text || '', true),
+      ...(withRanges === 'trail' ? [stop] : [])
     ];
     const section = b ? next[b.start].section : old[a.start].section;
     const movement = a && b && !stable ? ui` from block ${a.start + 1} to ${b.start + 1}` : '';
