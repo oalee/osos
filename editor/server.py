@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import features
 import contributions
 import copy_update
+import public_copies
 import paper_work
 import account_ui, accounts, auth, identity, review, pseudonym, sandbox, outside, proposals, comments
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
@@ -2449,7 +2450,8 @@ def make_handler(store, port, public_host):
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("X-Robots-Tag", "noindex, nofollow")
             # no-referrer would also suppress the Origin of a form POST.
-            form = self.path.startswith("/account/") or proposal_page.ROUTE.fullmatch(urlparse(self.path).path)
+            form = (self.path.startswith("/account/") or proposal_page.ROUTE.fullmatch(urlparse(self.path).path)
+                    or public_copies.ROUTE.fullmatch(urlparse(self.path).path))
             self.send_header("Referrer-Policy", "same-origin" if form else "no-referrer")
             for k, v in headers:
                 self.send_header(k, v)
@@ -2656,6 +2658,10 @@ def make_handler(store, port, public_host):
             try:
                 self.guard()
                 u = urlparse(self.path)
+                if match := public_copies.ROUTE.fullmatch(u.path):
+                    if not limits.ok(("copies", self.client()), 60):
+                        raise Api(429, "Slow down")
+                    return public_copies.handle(self, store, match, self.user(), Api, require_decider)
                 if match := proposal_page.ROUTE.fullmatch(u.path):
                     return proposal_page.handle(self, store, match, self.user(), Api, require_decider)
                 if u.path == "/account/style.css":
@@ -2848,6 +2854,10 @@ def make_handler(store, port, public_host):
             try:
                 self.guard()
                 path = urlparse(self.path).path
+                if match := public_copies.ROUTE.fullmatch(path):
+                    if not limits.ok(("copies", self.client()), 60):
+                        raise Api(429, "Slow down")
+                    return public_copies.handle(self, store, match, self.user(), Api, require_decider)
                 if match := proposal_page.ROUTE.fullmatch(path):
                     if not limits.ok(("proposal", self.client()), 60):
                         raise Api(429, "Slow down")

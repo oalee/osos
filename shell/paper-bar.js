@@ -226,8 +226,24 @@
       ? get(endpoint).catch(() => null) : null;
     const query = '?paper=' + encodeURIComponent(slug);
     return Promise.all([get('/edit/api/me' + query, true).catch(() => null), reports]).then(async function ([me, feed]) {
+      const account = !me ? await get('/api/me' + query, true).catch(() => null) : null;
+      const switches = me?.features || account?.features;
+      const copies = '/' + (fa ? 'fa' : 'en') + '/papers/' + slug + '/copies/';
+      if (switches?.public_copies && (!me || me.proposals?.slug === slug)) {
+        const tab = document.createElement('a');
+        tab.className = 'pb-btn';
+        tab.href = copies;
+        tab.textContent = fa ? 'نسخه‌ها' : 'Copies';
+        bar.append(tab);
+      }
+      if (switches?.own_paper_from_this && me?.account && me.proposals?.slug === slug) {
+        const own = document.createElement('a');
+        own.className = 'pb-btn';
+        own.href = copies + 'own/';
+        own.textContent = fa ? 'مقالهٔ خودتان را از این آغاز کنید' : 'Start your own paper from this';
+        bar.append(own);
+      }
       if (!me) {
-        const account = await get('/api/me' + query, true).catch(() => null);
         if (account?.signup === 'open' && account.may_copy) {
           const lang = fa ? 'fa' : 'en';
           const next = '/edit/#' + new URLSearchParams({ fork: slug, lang });
@@ -243,7 +259,7 @@
       if (me?.proposals?.copy_only && me.proposals.slug === slug) {
         const fork = document.createElement('a');
         fork.className = 'pb-btn pb-propose';
-        fork.href = '/edit/#' + new URLSearchParams({ fork: slug, lang: fa ? 'fa' : 'en' });
+        fork.href = switches?.public_copies && !me.proposals.copy ? copies + 'make/' : '/edit/#' + new URLSearchParams({ fork: slug, lang: fa ? 'fa' : 'en' });
         fork.textContent = me.proposals.copy ? (fa ? 'نسخهٔ من' : 'My copy')
           : (fa ? 'نسخهٔ خودتان را بسازید' : 'Make your copy');
         box.append(fork);
