@@ -412,7 +412,7 @@
       if (!score && !terms.every(function (t) { return item.title.includes(t) || item.words.includes(t); })) return;
       hits.push({row: item.row, score: score});
     });
-    return hits.sort(function (a, b) { return b.score - a.score; }).slice(0, 12);
+    return hits.sort(function (a, b) { return b.score - a.score; });
   }
 
   var fa = ROOT === '/fa', loading, seq = 0, pending = Promise.resolve();
@@ -425,6 +425,9 @@
       return null;
     });
     return loading;
+  }
+  if (document.getElementById('all-results')) {
+    window.ososResults = {loadIndex: loadIndex, matches: matches};
   }
   function close() {
     seq++;
@@ -453,7 +456,7 @@
           (fa ? 'جستجو در دسترس نیست' : 'Search unavailable');
         results.appendChild(el('li', {'class': 'ob-head', text: msg}));
       }
-      hits.forEach(function (hit, i) {
+      hits.slice(0, 12).forEach(function (hit, i) {
         var row = hit.row;
         var title = el('span', {'class': 'ob-t'}, [el('bdi', {text: row.title})]);
         if (row.label) title.appendChild(el('span', {'class': 'ob-w', text: row.label}));
@@ -462,6 +465,10 @@
         ]);
         results.appendChild(el('li', {}, [link]));
       });
+      if (hits.length) results.appendChild(el('li', {}, [el('a', {
+        href: ROOT + '/search/#q=' + encodeURIComponent(q),
+        text: fa ? 'دیدن همهٔ نتایج' : 'See all results'
+      })]));
     });
   }
   input.addEventListener('focus', function () { loadIndex(); if (results.hidden) search(); });
