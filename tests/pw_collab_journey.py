@@ -318,7 +318,9 @@ def drive(pw, f, origin):
     rev.keyboard.press("Home")
     for _ in "Firstly, ":
         rev.keyboard.press("ArrowRight")
-    for _ in "Water":
+    for _ in range(8):  # a suggestion boundary can absorb one key press
+        if rev.evaluate("getSelection().toString()") == "Water":
+            break
         rev.keyboard.press("Shift+ArrowRight")
     panel = discussion(rev)
     expect(panel.locator("blockquote")).to_have_text("Water")
