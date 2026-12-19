@@ -224,7 +224,33 @@
     bar.appendChild(box);
     const reports = slug === 'open-science-civic-tech' && Number.isInteger(a.version?.number)
       ? get(endpoint).catch(() => null) : null;
-    return Promise.all([get('/edit/api/me', true).catch(() => null), reports]).then(function ([me, feed]) {
+    const query = '?paper=' + encodeURIComponent(slug);
+    return Promise.all([get('/edit/api/me' + query, true).catch(() => null), reports]).then(async function ([me, feed]) {
+      if (!me) {
+        const account = await get('/api/me' + query, true).catch(() => null);
+        if (account?.signup === 'open' && account.may_copy) {
+          const lang = fa ? 'fa' : 'en';
+          const next = '/edit/#' + new URLSearchParams({ fork: slug, lang });
+          const join = document.createElement('a');
+          join.className = 'pb-btn pb-propose';
+          join.href = '/account/signup/?' + new URLSearchParams({ lang, next });
+          join.textContent = fa ? 'نسخهٔ خودتان را بسازید' : 'Make your copy';
+          box.append(join);
+          if (feed) reporting(a, feed.errors, !!document.getElementById('paper-lists'));
+          return;
+        }
+      }
+      if (me?.proposals?.copy_only && me.proposals.slug === slug) {
+        const fork = document.createElement('a');
+        fork.className = 'pb-btn pb-propose';
+        fork.href = '/edit/#' + new URLSearchParams({ fork: slug, lang: fa ? 'fa' : 'en' });
+        fork.textContent = me.proposals.copy ? (fa ? 'نسخهٔ من' : 'My copy')
+          : (fa ? 'نسخهٔ خودتان را بسازید' : 'Make your copy');
+        box.append(fork);
+        suggestions(true);
+        if (feed) reporting(a, feed.errors, !!document.getElementById('paper-lists'), false, me.test_account);
+        return;
+      }
       if (a.propose_url === '/edit/#paper=' + slug) return paperWork(a, me, feed, box);
       suggestions(me?.proposals?.kind === 'paper' && me.proposals.slug === slug);
       if (feed) {

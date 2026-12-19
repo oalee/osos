@@ -199,6 +199,10 @@
     fetch('/api/me', { cache: 'no-store', credentials: 'same-origin', redirect: 'error' })
       .then(function (r) { return r.ok && r.json(); })
       .then(function (me) {
+        if (me && me.signed_in === false && me.signup === 'open') {
+          account.appendChild(el('a', { 'class': 'ob-btn', href: '/account/signup/' + accountLang,
+            text: accountWord('Join OSOS', 'پیوستن به اوسوس') }));
+        }
         if (!me || !me.signed_in || !/^[a-z][a-z0-9-]+$/.test(me.handle)) return;
         var name = me.display_name;
         var logout = el('form', { method: 'post', action: '/account/logout/' + accountLang }, [
@@ -216,6 +220,8 @@
           ])
         ]);
         var links = menu.lastChild;
+        if (Number.isInteger(me.moderation)) logout.before(el('a', { href: '/account/inbox/' + accountLang,
+          text: accountWord('Contributor inbox', 'صندوق مشارکت‌ها') + ' · ' + me.moderation }));
         if (me.can_edit) logout.before(el('a', { href: '/edit/', text: accountWord('Open editor', 'ویرایشگر') }));
         if (me.profile_ready) links.firstChild.after(el('a', { href: ROOT + '/people/' + me.handle + '/',
           text: accountWord('Your profile', 'نمایهٔ شما') }));
