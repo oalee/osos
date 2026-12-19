@@ -62,6 +62,73 @@ class Accounts(unittest.TestCase):
             response.begin()
             return response.status, json.loads(response.read())
 
+    def test_existing_invites_without_platform_accounts(self):
+        self.enterContext(patch.dict(os.environ, OSOS_EDITOR_FORCE_REMOTE="1", OSOS_PRIVACY_LISTS=os.devnull))
+        for backend in ("sqlite", "json"):
+            with self.subTest(backend=backend):
+                accounts.DB = str(self.db) if backend == "sqlite" else None
+                self.assertFalse(accounts.enabled())
+                reviewer = auth.redeem(auth.renew(self.rev))[1] if accounts.DB else self.cookie
+                author = auth.redeem(self.link)[1]
+                _, restricted_link = auth.create("Separate reader", "reviewer", ["WLF"])
+                restricted_reader = auth.redeem(restricted_link)[1]
+                # Redeem before opening the editor. Reuse these cookies for every request.
+                home = self.root / backend
+                paper, restricted = home / "paper", home / "restricted"
+                paper.mkdir(parents=True)
+                subprocess.run(["git", "init", "-q", "-b", "main", str(paper)], check=True)
+                restricted.mkdir()
+                original = "Water flows.\n\nFish swim.\n"
+                (paper / "a.md").write_text(original)
+                (restricted / "a.md").write_text("Separate manuscript.")
+                cfg = dict(features={}, review_dir=str(home / "review"), osos_root=str(home),
+                           roots=[dict(label="Paper", path=str(paper)), dict(label="WLF", path=str(restricted))],
+                           proposals=dict(allow=["Paper", "WLF"], dir=str(home / "copies"),
+                                          papers=dict(Paper=dict(doc="a.md", slug="river"),
+                                                      WLF=dict(doc="a.md", slug="wlf"))))
+                store = server.Store(cfg)
+                self.handler = server.make_handler(store, 0, "test.invalid")
+                self.assertEqual(set(store.review_papers), {"Paper"})
+                self.assertEqual(set(store.proposals["spaces"]), {"Paper"})
+
+                def api(cookie, path, body=None, status=200):
+                    code, response = self.request("/api/" + path, cookie, body=body)
+                    self.assertEqual(code, status, (path, response.get("error")))
+                    return response
+
+                # A separate legacy reading grant still works, without gaining collaboration.
+                self.assertEqual(api(restricted_reader, "file?id=WLF/a.md")["text"], "Separate manuscript.")
+                api(restricted_reader, "collab/auth?id=WLF/a.md", status=403)
+                api(restricted_reader, "comments?id=WLF/a.md", status=404)
+                self.assertFalse(api(restricted_reader, "me")["proposals"])
+                fid = "Paper/a.md"
+                for role, cookie, word, suffix in (("reviewer", reviewer, "Water", "11111"),
+                                                    ("author", author, "Fish", "22222")):
+                    me = api(cookie, "me")
+                    self.assertEqual(me["role"], role)
+                    self.assertFalse(any(me["features"].values()))
+                    self.assertFalse(me["comment_papers"] or me["paper_work"] or me["inbox_available"])
+                    api(cookie, "comments?id=" + fid, status=404)
+                    api(cookie, "file?id=WLF/a.md", status=403)
+                    api(cookie, "collab/auth?id=WLF/a.md", status=403)
+                    doc = api(cookie, "file?id=" + fid)
+                    if role == "reviewer":
+                        self.assertEqual(doc["text"], original)
+                        api(cookie, "save", dict(id=fid, text="Direct edit", base_version=doc["version"]), 403)
+                    marked = "{++More ++}{>>s%s<<}{==%s==}{>>c%s<<}" % (suffix, word, suffix)
+                    api(cookie, "save", dict(id=fid, text=doc["text"].replace(word, marked),
+                                             base_version=doc["version"]))
+                    api(cookie, "thread", dict(id=fid, action="new", tid="c" + suffix,
+                                               quote=word, text="Check this word."))
+                    other = author if role == "reviewer" else reviewer
+                    threads = {t["id"]: t for t in api(other, "file?id=" + fid)["threads"]}
+                    for prefix, kind in (("s", "suggestion"), ("c", "comment")):
+                        thread = threads[prefix + suffix]
+                        self.assertEqual((thread["kind"], thread["status"], thread["anchored"]), (kind, "open", True))
+                    self.assertEqual(threads["c" + suffix]["quote"], word)
+                self.assertEqual((paper / "a.md").read_text(), original)
+                self.assertFalse(accounts.enabled())
+
     def test_logout(self):
         session = auth.redeem(self.link)[1]
         assert auth.user_for_cookie(session)

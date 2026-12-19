@@ -6,7 +6,7 @@ import './style.css';
 import './inbox.css';
 import { forYou } from './inbox.mjs';
 import { destination, resumeState, publishedParagraph, focusParagraph } from './paper-work.mjs';
-import { commentPaper, sharedPaper, selection, openComments as showComments } from './comments.js';
+import { commentPaper, sharedPaper, selection, openComments } from './comments.js';
 import { createRich, collectItems, resolveSuggestion, removeComment, removeThread, ensureSuggestionIds, findQuote, commentTarget, markComment, textAround } from './rich.js';
 import { createSource, renderPreview } from './source.js';
 import { findCritic, resolveItem, markupFor, splitComment, parseComment, COMMENT_SEP, cleanComment, ensureIds, newId, addCommentMark, ID_RE, removeThreadMark } from './critic.js';
@@ -378,7 +378,7 @@ function startComment(type) {
   $('#welcome').hidden = true;
   if (typeof type !== 'string') type = 'comment';   // used as a click handler too
   if (!S.id) return;
-  if (type === 'comment' && commentPaper(S)) return paperPanel(false);
+  if (type === 'comment' && commentPaper(S)) return paperPanel();
   let target, around;
   if (S.view === 'rich') {
     const r = commentTarget(rich.editor);
@@ -1139,10 +1139,8 @@ function buildToolbar() {
   const tb = $('#toolbar'); tb.replaceChildren();
   if (!S.id) return;
   const paper = commentPaper(S);
-  if (paper) tb.append(btn('Paragraph comments', 'Discuss the saved paper',
-    () => openComments(paper, S.me.role === 'author', api, el)));
   const raiseBtn = btn(isPaper() && proposable() ? 'Ask or report ▾' : 'Raise \u25be', 'Ask a question, report an error, say that something needs evidence, or propose an idea', (e) => raiseMenu(e.currentTarget), 'accent raise');
-  const commentBtn = btn(commentPaper(S) ? words.comment : 'Comment', 'Select some text, then click here (Ctrl+Alt+M). No selection: comments on this paragraph.', startComment, commentPaper(S) ? 'accent paper-comment' : 'accent');
+  const commentBtn = btn(paper ? words.comment : 'Comment', 'Select some text, then click here (Ctrl+Alt+M). No selection: comments on this paragraph.', startComment, paper ? 'accent paper-comment' : 'accent');
   if (S.reviewer && isPaper() && proposable()) {
     tb.append(btn('Report an error', 'Report an error in this paragraph', () => startComment('error'), 'accent phone-report'));
   }
@@ -1654,8 +1652,6 @@ function openMore() {
   const n = S.openCount || 0, dark = document.documentElement.dataset.theme === 'dark';
   const rows = [row('Comments' + (n ? ` (${n})` : ''), () => $('#btn-sheet').click(), { sub: 'Read and answer', disabled: !S.id })];
   if (S.me.account) rows.push(row(S.me.test_account ? 'Test account · Settings' : 'Account settings', () => { location.href = '/account/'; }));
-  const paper = commentPaper(S);
-  if (paper) rows.push(row('Paragraph comments', () => openComments(paper, S.me.role === 'author', api, el)));
   if (S.resolvedLabel && !/\(0\)$/.test(S.resolvedLabel)) rows.push(row(S.resolvedLabel, () => { S.panel = true; renderPanel(); }, { disabled: !S.id }));
   rows.push(row('Discussion' + (S.discussN ? ` (${S.discussN})` : ''), () => $('#btn-discuss').click(), { sub: 'Write to everyone in this document', disabled: !S.id }),
     row('History', () => $('#btn-history').click(), { sub: 'Earlier versions of this file', disabled: $('#btn-history').disabled }));
@@ -1904,18 +1900,15 @@ const words = writerWords[language];
 const paperTools = el('div', { id: 'paper-tools', lang: language, dir: language === 'fa' ? 'rtl' : 'ltr' });
 $('#copybar').after(paperTools);
 const workSlug = () => S.me?.paper_work?.[sharedPaper(S)];
-function openComments(id, author, api, el, selected) {
-  return showComments(id, author, api, el, { selected, language, words, dirty: () => false,
-    cursor: selected ? null : selection(S.view, rich.editor, source),
-    go: async p => { await openFile(id); if (S.id === id) visitParagraph(p.anchor, p.plain || p.text); } });
-}
-function paperPanel(list) {
-  const id = sharedPaper(S);
-  showComments(id, S.me.role === 'author', api, el, {
-    list, language, words, paper: workSlug(), paragraphs: !!commentPaper(S),
-    cursor: list ? null : selection(S.view, rich.editor, source),
-    dirty: () => !!(S.dirty || S.saving || S.live && S.live.ytext.toString() !== S.saved),
-    go: p => visitParagraph(p.anchor, p.plain || p.text)
+function paperPanel({ list = false, id = sharedPaper(S), selected } = {}) {
+  openComments(id, S.me.role === 'author', api, el, {
+    list, selected, language, words, paper: workSlug(), paragraphs: !!commentPaper(S),
+    cursor: list || selected ? null : selection(S.view, rich.editor, source),
+    dirty: () => !selected && !!(S.dirty || S.saving || S.live && S.live.ytext.toString() !== S.saved),
+    go: async p => {
+      if (selected) await openFile(id);
+      if (sharedPaper(S) === id) visitParagraph(p.anchor, p.plain || p.text);
+    }
   });
 }
 async function visitParagraph(anchor, quote) {
@@ -1925,7 +1918,7 @@ async function visitParagraph(anchor, quote) {
 function showPaperTools() {
   paperTools.replaceChildren();
   if (!workSlug()) return;
-  paperTools.append(el('button', { class: 'btn', onclick: () => paperPanel(true) }, words.lists));
+  paperTools.append(el('button', { class: 'btn', onclick: () => paperPanel({ list: true }) }, words.lists));
   if (!isCopy() && isPaper()) {
     const mine = changeThreads().filter(c => c.uid === S.me.handle)[0];
     if (mine) api('api/proposal?id=' + encodeURIComponent(mine.id)).then(request => {
@@ -2031,7 +2024,7 @@ async function fromInbox(row) {
   if (row.kind === 'join') return joinInbox(row.receipt);
   if (row.kind === 'report') return readerInbox(row.receipt);
   if (row.copy) return openFile(row.copy);
-  if (row.kind === 'paragraph') return openComments(row.fid, S.me.role === 'author', api, el, row.tid);
+  if (row.kind === 'paragraph') return paperPanel({ id: row.fid, selected: row.tid });
   if (await openFile(row.fid) === false || S.id !== row.fid) return;
   if (row.kind === 'change' || row.change) {
     openChanges();

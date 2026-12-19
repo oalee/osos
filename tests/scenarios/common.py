@@ -200,29 +200,23 @@ def propose(ctx, outcome="accept", phone=False, fa=False):
 def thread(ctx, phone=False):
     a, b = ctx.sign("Ola Owner"), ctx.sign(phone=phone)
 
-    def discussion(page):
-        if page.viewport_size["width"] < 700:
-            page.click("#btn-more")
-            page.locator(".more-row").filter(has_text="Paragraph comments").click()
-        else:
-            page.locator("#toolbar").get_by_text("Paragraph comments", exact=True).click()
-        return page.get_by_role("dialog", name="Discussion")
-
     position(b, "Water flows")
     b.keyboard.press("Control+Shift+ArrowRight")
     selection = b.evaluate("getSelection().toString().trim()")
     assert selection == "Water"
-    panel = discussion(b)
+    panel = journey.discussion(b)
     expect(panel.locator("blockquote")).to_have_text(selection)
     panel.get_by_label("Start a thread").fill("Which water?")
     panel.get_by_role("button", name="Send comment", exact=True).click()
     expect(panel.locator("article")).to_contain_text("Which water?")
     panel.get_by_text("Close", exact=True).click()
-    panel = discussion(a)
+    position(a, "Water flows")
+    panel = journey.discussion(a)
+    expect(panel.locator("blockquote").first).to_have_text("Water flows through the narrow channel into the river.")
     panel.locator("summary").first.click()
     expect(panel.locator("article")).to_contain_text("TEST")
     panel.get_by_label("Reply", exact=True).fill("From the spring.")
-    panel.get_by_text("Reply", exact=True).click()
+    journey.discussion_action(a, panel, "Reply")
     expect(panel.locator("article")).to_contain_text("From the spring.")
     panel.get_by_text("Close", exact=True).click()
     position(a, "Water flows")
@@ -232,7 +226,9 @@ def thread(ctx, phone=False):
         if "Spring Water" in ctx.f.path.read_text():
             break
         time.sleep(.1)
-    panel = discussion(b)
+    expect(b.locator(RICH)).to_contain_text("Spring Water", timeout=12000)
+    position(b, "Spring Water")
+    panel = journey.discussion(b)
     card = panel.locator("article")
     card.locator("summary").first.click()
     expect(card).to_contain_text("From the spring.")
