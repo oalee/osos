@@ -38,6 +38,7 @@ except Exception:   # the word list is optional for the editor; publishing refus
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import marks, inbox, decisions, proposal_page, release_status, review_session, following
+import stewards
 from say import reader_reports, join_requests, receipts
 
 REPORT_FORMS = {"/api/reader-reports/form", "/api/reader-reports/status"}
@@ -3175,8 +3176,12 @@ def make_handler(store, port, public_host):
                 if path == "/api/inbox/decide":
                     if not decisions.enabled(store):
                         raise Api(404, "Not found")
-                    require_decider(usr)
-                    if (not origin or self.headers.get_content_type() != "application/json" or not 0 < n <= 8192
+                    if not stewards.grant(store, usr):
+                        require_decider(usr)
+                    elif accounts.DB and not isinstance(usr, auth.PersonSession):
+                        raise Api(403, "Human session required")
+                    limit = 65536 if stewards.active(store) else 8192
+                    if (not origin or self.headers.get_content_type() != "application/json" or not 0 < n <= limit
                             or self.headers.get("Transfer-Encoding") or len(self.headers.get_all("Content-Length")) != 1):
                         raise Api(400, "Check the decision")
                     try:

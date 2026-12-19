@@ -24,7 +24,7 @@ SESSION = "__Host-osos_session"
 CSRF = "__Host-osos_form"
 SETUP = "__Host-osos_setup"
 ACTIONS = {"confirm", "login", "signup", "recover", "profile", "password", "delete", "logout", "everywhere",
-           "report", "inbox", "copy", "patch-code", "invitations"}
+           "report", "inbox", "copy", "patch-code", "invitations", "contributions"}
 COPY = re.compile(r"/edit/\?do=copy&paper=([a-z0-9-]+)&lang=(en|fa)(?:#(p-[a-z0-9-]+-[1-9][0-9]*))?")
 
 
@@ -148,6 +148,7 @@ def copy_reader(shell, rows, fa):
 
 
 def page(request, route, store, api_error):
+    import journey_account
     if not accounts.enabled() or "Authorization" in request.headers:
         return request.send(404, {})
     action = route.path.removeprefix("/account/").rstrip("/")
@@ -156,6 +157,8 @@ def page(request, route, store, api_error):
     mode = ids.signup_mode(store.cfg)
     if action == "join" and mode == "open":
         action = "signup"
+    if action == "contributions" and (request.command != "POST" or not journey_account.stewards.active(store)):
+        return request.send(404, {})
     if action and action not in ACTIONS:
         return request.send(404, {})
     fa = parse_qs(route.query).get("lang") == ["fa"]
@@ -239,6 +242,12 @@ def page(request, route, store, api_error):
                          f'<title>{heading}</title><link rel="stylesheet" href="/account/style.css">'
                          f'<main><h1>{heading}</h1><p>{hint}</p><code dir="ltr">{code}</code></main></html>')
             return request.send(200, page_html.encode(), "text/html; charset=utf-8", headers)
+        if action == "contributions":
+            try:
+                journey_account.handle(store, auth.user_for_cookie(session), form)
+            except (ValueError, KeyError, PermissionError, OSError, sqlite3.Error):
+                return request.send(400, {})
+            return redirect(request, "/account/" + suffix)
         if action in ("report", "inbox"):
             actor = auth.user_for_cookie(session)
             if not contributions.member(actor):
@@ -491,6 +500,8 @@ def page(request, route, store, api_error):
                     body += f'<p><a href="{patches.url(lang, number)}">' + t("Code proposal", "پیشنهاد کد") + f' {number}</a></p>'
         if any(owner_invites.papers(store, user)):
             body += link("invitations", t("Paper invitations", "دعوت به همکاری در مقاله")) + " · "
+        if journey_account.available(store, user):
+            body += journey_account.panel(store, user, t, lang, form_html)
         if contributions.moderators(store, user):
             body += link("inbox", t("For you · Contributor inbox", "برای شما · صندوق مشارکت‌ها")) + " · "
         body += link("report", t("Report an account", "گزارش یک حساب"))
