@@ -2,21 +2,70 @@
 from collections import Counter
 from html import escape as esc
 
+import re
+
 import items_index as items
+
+
+def natural(text):
+    return [int(s) if s.isdecimal() else s.casefold() for s in re.split(r'(\d+)',text)]
+
+
+def filters(lang,choices,base,map_url,params=None,counts=None,hidden='',chips='',grouped=False,total=0):
+    """One form for static enhancement and ordinary GET navigation."""
+    tr = words(lang)
+    service = params is not None
+    params = params or {}
+    groups,extra = [],[]
+    for key,labels in choices.items():
+        menu = ''
+        if key in ('topic','project') or len(labels)>8:
+            prompt = tr('Find a topic' if key=='topic' else 'Find a project' if key=='project' else key)
+            menu += f'<input type="search" data-find="{key}" placeholder="{prompt}" aria-label="{prompt}">'
+        for v,text in sorted(labels.items(),key=lambda x:natural(x[1])):
+            checked = ' checked' if v in params.get(key,[]) else ''
+            n = ' ('+items.number(counts[key][v],lang)+')' if counts else ''
+            menu += (f'<label><input type="checkbox" name="{key}" value="{esc(v)}"{checked}>'
+                     f'<bdi>{esc(text)}</bdi><span>{n}</span></label>')
+        parent = groups if key in ('area','status','needs','origin') else extra
+        parent.append(f'<details><summary>{tr(key)}</summary><div class="menu">{menu}</div></details>')
+    if extra:
+        groups.append(f'<details class="more"><summary>{tr("More filters")}</summary>'
+                      f'<div class="menu">{"".join(extra)}</div></details>')
+    options = ''
+    for key,label in items.SORT_WORDS.items():
+        selected = ' selected' if params.get('sort')==[key] else ''
+        options += f'<option value="{key}"{selected}>{tr("Sort")} · {tr(label)}</option>'
+    attr = f'data-reader="{total}"' if service else 'hidden'
+    submit = f'<button type="submit">{tr("Show results")}</button>' if service else ''
+    return (f'<form {attr} class="item-filter" action="{base}">{hidden}'
+            f'<button type="button" class="mobile" id="filter">{tr("Filter")}</button>'
+            f'<div id="options">{"".join(groups)}<select aria-label="{tr("Sort")}" name="sort">{options}</select>{submit}</div>'
+            f'<a class="item-map" href="{esc(map_url)}">{tr("List" if grouped else "Map of this selection")}</a>'
+            f'<dialog aria-label="{tr("Filter")}"><button id="apply" type="button">{tr("Show results")}</button></dialog></form>'
+            f'<div id="chips">{chips}</div>')
 
 
 def words(lang):
     return lambda word: esc(items.label(lang,word))
 
 
-def heading(lang,name,totals):
+def heading(lang,name,totals,area='',topic=''):
     tr = words(lang)
     links = []
     for key in items.LISTS:
         here = ' aria-current="page"' if key==name else ''
         links.append(f'<a href="/{lang}/{key}/"{here}>{tr(key)} <span>{items.number(totals[key],lang)}</span></a>')
+    place = ''
+    if area or topic:
+        trail = items.anchor(f'/{lang}/{name}/',items.label(lang,name))+' › '
+        if area and topic:
+            trail += items.anchor(f'/{lang}/{name}/browse/area/{area}/',items.label(lang,area))+' › '
+        place = f'<nav class="crumbs">{trail}</nav>'
+    title = esc(topic) if topic else tr(area or name)
+    lead = '' if place else f'<p class="ol-lead">{tr(items.LEADS[name])}</p>'
     return (f'<nav class="item-nav" aria-label="{tr("Browse")}">{"".join(links)}</nav>'
-            f'<h1 class="ol-h1">{tr(name)}</h1><p class="ol-lead">{tr(items.LEADS[name])}</p>')
+            f'<header class="place">{place}<h1 class="ol-h1">{title}</h1>{lead}</header>')
 
 
 def finder(lang,name,query=None,hidden=''):
@@ -40,43 +89,43 @@ def title_link(row,lang):
     return f'<a dir="auto" href="{esc(items.href(row,lang))}">{esc(text)}</a>'
 
 
-def highlights(rows):
+def highlights(rows,area):
     opened = [r for r in rows if r['state'] in ('open','active')]
-    return [('Pinned by the steward',[r for r in opened if r['pinned']]),
-            ('Needs help',items.order([r for r in opened if r['needs']],'active','help')[:3]),
-            ('Recently active',[r for r in opened if r['updated']][:3]),
-            ('Most linked',items.order([r for r in opened if r['counts']['linked']],'linked')[:3])]
+    first = {r['url'] for r in items.order(opened,'active',pin=not area)[:3]}
+    other = [r for r in opened if r['url'] not in first]
+    return [('Pinned by the steward',[r for r in other if r['pinned']]),
+            ('Needs help',items.order([r for r in other if r['needs']],'active','help')[:3]),
+            ('Recently active',[r for r in other if r['updated']][:3]),
+            ('Most linked',items.order([r for r in other if r['counts']['linked']],'linked')[:3])]
 
 
-def guide(lang,name,entries,picks,area='',curated=None,save_url='',more=''):
-    """Entries are (display title, count, destination) within one parent."""
+def guide(lang,name,entries,picks,area='',curated=None,save_url='',more='',compact=False,search='',topics=False):
+    """Entries are display title, count and destination within one parent."""
     tr = words(lang)
-    base = f'/{lang}/{name}/'
-    heading_text = tr('Browse by area')
+    heading_text = tr('Topics' if area or topics else 'Browse by area')
     save = ''
-    if area:
-        heading_text = items.anchor(base,items.label(lang,name))+' / '+tr(area)
-        if save_url:
-            save = (f'<button hidden data-save-area="{esc(save_url)}" data-label="{tr(area)}">'
-                    f'{tr("Save area")}</button>')
+    if area and save_url:
+        save = (f'<button hidden data-save-area="{esc(save_url)}" data-label="{tr(area)}">'
+                f'{tr("Save area")}</button>')
     links = [f'<a href="{esc(url)}"><bdi>{esc(text)}</bdi><span>{items.number(count,lang)}</span></a>'
              for text,count,url in entries if count]
-    if len(links)>5:
+    if len(links)>5 and not compact:
         links[4:] = ['<details><summary>'+tr('More topics')+'</summary>'+''.join(links[4:])+'</details>']
     links = ''.join(links)+more
-    if area and links:
-        links = f'<h3 class="ol-kicker">{tr("Topics")}</h3>'+links
     cards,seen = [],set()
-    for caption,group in picks:
-        row = next((r for r in group if r['url'] not in seen),None)
-        if row:
-            seen.add(row['url'])
-            reason = tr(caption)
-            if caption=='Needs help':
-                reason += ' · '+tr(items.NEEDS[row['needs'][0]])
-            cards.append(f'<div><h3 class="ol-kicker">{reason}</h3>{title_link(row,lang)}</div>')
-        if len(cards)==3:
-            break
+    for caption,group,*all_link in picks:
+        if all_link and group:
+            opened = '' if cards else ' open'
+            cards.append(f'<details{opened}><summary>{tr(caption)}</summary>'
+                         +''.join(title_link(r,lang) for r in group)+all_link[0]+'</details>')
+        elif not all_link and len(cards)<3:
+            row = next((r for r in group if r['url'] not in seen),None)
+            if row:
+                seen.add(row['url'])
+                reason = tr(caption)
+                if caption=='Needs help':
+                    reason += ' · '+tr(items.NEEDS[row['needs'][0]])
+                cards.append(f'<div><h3 class="ol-kicker">{reason}</h3>{title_link(row,lang)}</div>')
     if not links and not cards and not area:
         return ''
     where = (f'<section class="start"><h2>{tr("Where to start")}</h2>{"".join(cards)}</section>' if cards else '')
@@ -86,7 +135,8 @@ def guide(lang,name,entries,picks,area='',curated=None,save_url='',more=''):
         for title,group in curated:
             sets += f'<details><summary>{esc(title)}</summary>'+''.join(title_link(r,lang) for r in group)+'</details>'
         sets += '</section>'
-    return (f'<div class="guide"><section><h2>{heading_text}</h2>{save}<div class="directory">{links}</div>'
+    style = ' compact' if compact else ''
+    return (f'<div class="guide{style}"><section><h2>{heading_text}</h2>{save}{search}<div class="directory">{links}</div>'
             f'</section>{where}{sets}</div>')
 
 
@@ -102,23 +152,26 @@ def collections(lang,name,lookup):
     return result
 
 
-def static_guide(lang,name,rows,choices,area=''):
-    prefix = f'/{lang}/{name}/browse/area/'
+def static_guide(lang,name,rows,choices,area='',topic=''):
+    prefix = f'/{lang}/{name}/browse/'
     if area:
-        prefix += area+'/topic/'
-    key = 'topic' if area else 'area'
+        prefix += 'area/'+area+'/'
+    key = 'topic' if area or topic else 'area'
+    prefix += key+'/'
     buckets = Counter()
     opened = set()
     for r in rows:
-        values = r['topic'] if area else [r['area']]
+        values = r['topic'] if key=='topic' else [r['area']]
         buckets.update(values)
         if r['state'] in ('open','active'):
             opened.update(values)
     entries = [(choices[key][v],n,prefix+v+('/' if v in opened else '/closed/'))
-               for v,n in buckets.most_common()]
-    by_url = {} if area else {r['url']:r for r in rows}
-    return guide(lang,name,entries,highlights(rows),area,
-                 None if area else collections(lang,name,by_url.get),prefix.removesuffix('topic/'))
+               for v,n in sorted(buckets.items(),key=lambda x:(-x[1],natural(choices[key][x[0]])))]
+    by_url = {} if area or topic else {r['url']:r for r in rows}
+    compact = len(rows)<25 or bool(topic)
+    return guide(lang,name,entries,[] if compact else highlights(rows,area),area,
+                 None if area or topic else collections(lang,name,by_url.get),
+                 prefix.removesuffix('topic/'),compact=compact,topics=bool(topic))
 
 
 def sideways(lang,r,related,area_url):

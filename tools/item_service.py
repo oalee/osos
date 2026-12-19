@@ -4,6 +4,7 @@ from functools import lru_cache
 from html import escape as esc
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
+from difflib import get_close_matches
 from pathlib import Path
 import re
 import sqlite3
@@ -11,7 +12,7 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 
 import item_browse as ui
 import items_index as items
-from item_query import Catalog, FIELDS, open_index, compile_index
+from item_query import fold, Catalog, FIELDS, open_index, compile_index
 
 ASSETS = {'/en/_app/'+name:name for name in ('items.css','items.js','shell.css','item-browse.js')}
 ASSETS.update({'/assets/osos-topbar.css':'topbar.css','/assets/osos-topbar.js':'topbar.js'})
@@ -52,9 +53,11 @@ def parameters(tail,query):
                 raise ValueError('Unknown path')
     params.update(parse_qs(query,max_num_fields=40))
     for k,values in params.items():
-        if k not in (*FIELDS,'q','suggest','tab','sort','page','cursor','map','topics','after'):
+        if k not in (*FIELDS,'q','suggest','tab','sort','page','cursor','map','topics','after','term','lookup','count','priority'):
             raise ValueError('Unknown filter')
-        if k not in ('q','suggest') and any(not re.fullmatch('[a-z0-9._-]{1,140}',v) for v in values):
+        if k=='term' and len(values[0])>120:
+            raise ValueError('Long term')
+        if k not in ('q','suggest','term') and any(not re.fullmatch('[a-z0-9._-]{1,140}',v) for v in values):
             raise ValueError('Invalid filter')
     return params
 
@@ -63,25 +66,12 @@ def hidden(params):
     return ''.join(f'<input type="hidden" name="{k}" value="{esc(v)}">' for k,vs in params.items() for v in vs)
 
 
-def controls(lang,base,params,facets):
+def topic_form(lang,base,area,term=''):
     tr = ui.words(lang)
-    keep = {k:v for k,v in params.items() if k not in (*facets,'sort')}
-    groups = []
-    for key,choices in facets.items():
-        checks = ''
-        for value,(title,count) in choices.items():
-            selected = ' checked' if value in params.get(key,[]) else ''
-            checks += (f'<label><input type="checkbox" name="{key}" value="{esc(value)}"{selected}>'
-                       f'<bdi>{esc(title)}</bdi> ({items.number(count,lang)})</label>')
-        groups.append(f'<details><summary>{tr(key)}</summary>{checks}</details>')
-    options = ''
-    for key,title in items.SORT_WORDS.items():
-        selected = ' selected' if params.get('sort')==[key] else ''
-        options += f'<option value="{key}"{selected}>{tr(title)}</option>'
-    return (f'<details class="query-tools"><summary>{tr("Filter")} · {tr("Sort")}</summary>'
-            f'<form class="query-facets" action="{base}">{hidden(keep)}{"".join(groups)}'
-            f'<label>{tr("Sort")}<select name="sort">{options}</select></label>'
-            f'<button class="apply-query">{tr("Show results")}</button></form></details>')
+    prompt = tr('Find a topic')
+    return (f'<form class="topic-search" action="{base}">{hidden(dict(area=[area],topics=["1"]))}'
+            f'<input type="search" dir="auto" name="term" maxlength="120" value="{esc(term)}" '
+            f'placeholder="{prompt}" aria-label="{prompt}"><button>{tr("Search")}</button></form>')
 
 
 class Reader:
@@ -92,27 +82,29 @@ class Reader:
         self.get = lru_cache(128)(self._get)
         self.guide = lru_cache(32)(self._guide)
 
-    def topics(self,lang,name,area,after='',limit=40):
+    def topics(self,lang,name,area,after='',limit=40,term=''):
         kind = items.LISTS[name]
         base = f'/{lang}/{name}/'
-        rows,extra = self.catalog.directory(kind,area,lang,after,limit)
+        rows,extra = self.catalog.directory(kind,area,lang,after,limit,term)
         entries = [(label,n,base+'?'+urlencode(dict(area=area,topic=v))+('' if opened else '&tab=closed'))
                    for v,label,n,opened in rows]
-        next_url = base+'?'+urlencode(dict(area=area,topics=1,after=rows[-1][0])) if extra else ''
+        next_url = base+'?'+urlencode(dict(area=area,topics=1,after=rows[-1][0],term=term)) if extra else ''
         return entries,next_url
 
-    def _guide(self,lang,name,area):
+    def _guide(self,lang,name,area,topic=''):
         kind = items.LISTS[name]
         base = f'/{lang}/{name}/'
         c = self.catalog
         scope = (c.mask(kind,'tab','open') | c.mask(kind,'tab','closed'))
         if area:
             scope &= c.mask(kind,'area',area)
-        entries,more = [],''
+        compact = scope.bit_count()<25 or bool(topic)
+        entries,more,search = [],'',''
         if area:
             entries,next_url = self.topics(lang,name,area,limit=8)
             if next_url:
-                more = items.anchor(next_url,items.label(lang,'Next'))
+                search = topic_form(lang,base,area)
+                more = items.anchor(base+'?area='+area+'&topics=1',items.label(lang,'All topics'))
         else:
             for value,label in c.labels(kind,'area',lang).items():
                 mask = scope & c.mask(kind,'area',value)
@@ -123,25 +115,45 @@ class Reader:
                     entries.append((label,mask.bit_count(),target))
             entries.sort(key=lambda x:-x[1])
         opened = scope & c.mask(kind,'tab','open')
-        def top(mask,sort='active'):
-            return [c.data(i) for i in c.ordered(mask,sort,0,3)]
-        picks = [('Pinned by the steward',top(opened & c.mask(kind,'priority','pinned'))),
-                 ('Needs help',top(opened & c.mask(kind,'tab','help'))),
-                 ('Recently active',[r for r in top(opened) if r['updated']]),
-                 ('Most linked',[r for r in top(opened,'linked') if r['counts']['linked']])]
+        picks = []
+        if not compact:
+            pinned = opened & c.mask(kind,'priority','pinned')
+            first = 0
+            for mask in ([opened] if area else [pinned,opened & ~pinned]):
+                for i in c.ordered(mask,'active',0,3-first.bit_count()):
+                    first |= 1<<i
+                if first.bit_count()==3:
+                    break
+            for caption,key,value,params in [
+                    ('Pinned by the steward','priority','pinned',dict(priority='pinned')),
+                    ('Needs help','tab','help',dict(tab='help')),
+                    ('Recently active','tab','active',dict(tab='active')),
+                    ('Most linked','priority','linked',dict(priority='linked',sort='linked'))]:
+                mask = opened & c.mask(kind,key,value)
+                rows = [c.data(i) for i in c.ordered(mask & ~first,params.get('sort','active'),0,5)]
+                if area:
+                    params['area'] = area
+                phrase = 'See all {n} that need help' if key=='tab' and value=='help' else 'See all {n}'
+                text = items.label(lang,phrase).format(n=items.number(mask.bit_count(),lang))
+                picks.append((caption,rows,items.anchor(base+'?'+urlencode(params),text)))
         return ui.guide(lang,name,entries,picks,area,None if area else ui.collections(lang,name,c.by_url),
-                        base+'browse/area/'+area+'/',more)
+                        base+'browse/area/'+area+'/',more,compact,search)
 
     def page(self,lang,name,params):
         kind = items.LISTS[name]
         base = f'/{lang}/{name}/'
         tr = ui.words(lang)
-        area = params.get('area',[''])[0]
+        area = params['area'][0] if len(params.get('area',[]))==1 else ''
+        topic = params['topic'][0] if len(params.get('topic',[]))==1 else ''
         if 'topics' in params:
             if area not in self.catalog.labels(kind,'area',lang):
                 raise ValueError('Missing area')
-            entries,next_url = self.topics(lang,name,area,params.get('after',[''])[0])
+            term = params.get('term',[''])[0]
+            entries,next_url = self.topics(lang,name,area,params.get('after',[''])[0],term=term)
             body = items.anchor(base+'?area='+area,tr(area))+f'<h1 class="ol-h1">{tr("Topics")}</h1>'
+            body += topic_form(lang,base,area,term)
+            if not entries:
+                body += tr('Nothing matches these filters.')
             body += '<div class="directory">'+''.join(items.anchor(url,f'{label} ({items.number(n,lang)})')
                                                        for label,n,url in entries)+'</div>'
             if next_url:
@@ -152,26 +164,46 @@ class Reader:
         keep = {k:v for k,v in params.items() if k not in ('page','cursor')}
         def url(**changes):
             return base+'?'+urlencode(dict(keep,**changes),doseq=True)
-        nav = ui.heading(lang,name,self.totals)
+        facets = data['facets']
+        if area not in facets.get('area',{}):
+            area = ''
+        place = facets.get('topic',{}).get(topic,('',0))[0]
+        nav = ui.heading(lang,name,self.totals,area,place)
         form = ui.finder(lang,name,keep.get('q',[''])[0],hidden({k:v for k,v in keep.items() if k!='q'}))
         top = nav+form+f'<section class="saved" hidden><h2>{tr("On this device")}</h2></section>'
-        if not start and (not keep or (set(keep)<={'area','tab'} and len(keep.get('area',[]))==1
-                                      and area in data['facets'].get('area',{}) and (tab=='open' or not counts['open']))):
-            top += self.guide(lang,name,area)
+        if not keep or area and (place or not start and set(keep)<={'area','tab'}):
+            top += self.guide(lang,name,area,topic)
+        elif place:
+            siblings = [(t,n,base+'?'+urlencode(dict(topic=v))) for v,(t,n) in facets['topic'].items()]
+            top += ui.guide(lang,name,sorted(siblings,key=lambda x:(-x[1],ui.natural(x[0]))),
+                            [],compact=True,topics=True)
         tabs = ''
         for t,n in counts.items():
+            if not items.show_tab(t,counts):
+                continue
             current = ' aria-current="page"' if tab==t else ''
             tabs += f'<a href="{esc(url(tab=t))}"{current}>{tr(t)} <span>{items.number(n,lang)}</span></a>'
         top += f'<p class="ol-ai">{tr(items.DRAFT)}</p><nav class="item-tabs">{tabs}</nav>'
-        if keep:
-            summary = [data['facets'][k][v][0] for k,vs in keep.items() if k in data['facets']
-                       for v in vs if v in data['facets'][k]]
-            top += '<div class="selection">'+esc(' · '.join(summary))+' '+items.anchor(base,tr('Clear filters'))+'</div>'
-        top += controls(lang,base,keep,data['facets'])
         total = counts[tab]
         shown = tr('{a} to {b} of {n}').format(a=items.number(start+1,lang),
             b=items.number(start+len(data['rows']),lang),n=items.number(total,lang)) if total else tr('Nothing matches these filters.')
+        position = shown
+        q = keep.get('q',[''])[0]
+        if q:
+            hits = self.catalog.matches(kind,q,lang)
+            for hit in hits:
+                text = f'{hit["category"]} · {hit["title"]} ({items.number(hit["count"],lang)} {items.label(lang,name).lower()})'
+                shown += ' '+items.anchor(hit['url'],text)
+            if not total:
+                if not hits:
+                    labels = {fold(t):t for k in ('area','topic','project','person') for language in ('en','fa')
+                              for t in self.catalog.labels(kind,k,language).values()}
+                    for word in get_close_matches(fold(q),labels,n=1,cutoff=0):
+                        shown += ' '+items.anchor(base+'?'+urlencode(dict(q=labels[word])),labels[word])
+                shown += ' '+items.anchor(f'/{lang}/search/#'+urlencode(dict(q=q)),items.label(lang,'Search the site'))
         if not total:
+            if tab=='help' and set(keep)=={'tab'}:
+                shown = tr(items.EMPTY[tab])
             for t in ('open','closed'):
                 if counts[t]:
                     shown += ' '+items.anchor(url(tab=t),tr('{n} matches in {tab}').format(n=items.number(counts[t],lang),tab=tr(t)))
@@ -181,11 +213,42 @@ class Reader:
             toggle.pop('map')
         else:
             toggle['map'] = ['1']
-        top += items.anchor(base+'?'+urlencode(toggle,doseq=True),tr('List' if grouped else 'Map of this selection'))
+        chips = ''
+        for k,values in keep.items():
+            if k not in (*FIELDS,'q','priority'):
+                continue
+            for v in values:
+                title = facets.get(k,{}).get(v,('',0))[0]
+                if k=='q':
+                    title = v
+                if k=='person':
+                    title = self.catalog.labels(kind,k,lang).get(v,v.replace('-',' ').title())
+                if k=='priority':
+                    title = items.label(lang,'Most linked' if v=='linked' else 'Pinned by the steward')
+                if title:
+                    chips += items.anchor(url(**{k:[x for x in values if x!=v]}),title+' ×')
+        if chips:
+            chips += items.anchor(base,items.label(lang,'Clear filters'))
+        choices = {k:{v:t for v,(t,n) in pairs.items()} for k,pairs in facets.items()}
+        amounts = {k:{v:n for v,(t,n) in pairs.items()} for k,pairs in facets.items()}
+        extras = hidden({k:v for k,v in keep.items() if k not in (*facets,'sort')})
+        top += ui.filters(lang,choices,base,base+'?'+urlencode(toggle,doseq=True),keep,amounts,extras,chips,grouped,total)
+        if total>items.SIZE:
+            top += '<p class="narrow">'+items.number(total,lang)+' '+tr(name).lower()+'. '+tr('Narrow by topic, need or search.')+'</p>'
+        if topic and total>500:
+            for key in ('needs','project','status','checked','origin'):
+                if key in keep:
+                    continue
+                groups = [(v,t,n) for v,(t,n) in facets.get(key,{}).items() if 0<n<total]
+                if groups:
+                    top += '<nav class="subgroups">'+tr(key)+' '+''.join(
+                        items.anchor(url(**{key:v}),t+' ('+items.number(n,lang)+')')
+                        for v,t,n in sorted(groups,key=lambda g:-g[2])[:8])+'</nav>'
+                    break
         parts = {}
         for r in data['rows']:
             parts.setdefault(r['area'] if grouped else '',[]).append(
-                items.render_row(r,lang,data['pin'] and r['pinned'],bool(area)))
+                items.render_row(r,lang,data['pin'] and r['pinned']))
         if grouped:
             rows = ''.join(f'<li class="branch"><h3>{tr(key)}</h3><ol>{"".join(group)}</ol></li>'
                            for key,group in parts.items())
@@ -197,8 +260,9 @@ class Reader:
         if data['cursor']:
             pager += items.anchor(url(cursor=data['cursor']),tr('Next'))
         layout = 'item-list map' if grouped else 'item-list'
-        body = (top+f'<div class="item-total" role="status">{shown}</div><ol class="{layout}" start="{start+1}">'
-                f'{rows}</ol><nav class="item-pages">{pager}</nav>')
+        body = (top+f'<div class="item-total"><span role="status">{shown}</span>'
+                f'<button hidden class="copy">{tr("Copy link to this view")}</button></div><ol class="{layout}" start="{start+1}">'
+                f'{rows}</ol><nav class="item-pages">{position if start else ""} {pager}</nav>')
         mirror = base.replace('/'+lang+'/', '/fa/' if lang=='en' else '/en/')
         return document(lang,items.label(lang,name),body,mirror)
 
@@ -244,6 +308,11 @@ class Reader:
             return 200,'text/html',self.detail(lang,name,row)
         try:
             params = parameters(tail,parsed.query)
+            if 'lookup' in params or 'count' in params:
+                data = self.catalog.query(items.LISTS[name],params,lang)
+                result = (data['facets'].get(params['lookup'][0],{}) if 'lookup' in params
+                          else data['counts'][data['tab']])
+                return 200,'application/json',items.dump(result)
             if 'suggest' in params:
                 options = self.catalog.suggestions(items.LISTS[name],params['suggest'][0],lang)
                 return 200,'application/json',items.dump(options)

@@ -1,6 +1,6 @@
 # Finding ideas, problems and questions at a million records
 
-ITEMS-03 · 19 December 2026 · Codex. AI draft, not reviewed by a person.
+ITEMS-03 and ITEMS-04 · 19 December 2026 · Codex. AI draft, not reviewed by a person.
 
 ## A first visit
 
@@ -57,30 +57,57 @@ Learn. Logical spacing, isolated mixed-direction titles, localized numbers and
 a mirrored layout apply throughout. Compare the system theme and an explicit
 light or dark override in the browser before release.
 
-## What appears and why
+## Changes after Fable’s browser review
 
-Area totals include open and closed records, once per item. A topic total is
-within that area. An item can belong to multiple topics, so totals across
-topics need not add up. The static directory puts the largest groups first.
-The service pages large topic vocabularies in stable key order, eight on
-the area and forty at a time in the continuation. Its facet menus expose
-up to 80 values plus selected values. Prefix suggestions can reach entries
-outside the menu.
+The 19 December review covered the static reader and a million-row fixture.
+The following changes address I1–I6. The review screenshots predate these
+changes. A new browser pass is still needed.
 
-Where to start draws from the existing steward pin, a stated need, recent
-changes and the public link count. It avoids repeating a title. These are
-examples, with the full controls below them. The 14-day Active tab still
-means an open record changed in that window. Edits are recorded by day.
-No public follower dataset exists. The page makes no claim about popularity,
-votes or the number of readers. For this release the fixture has 72 ideas,
-8 problems and 54 questions. Respectively 0, 7 and 30 have an open need.
+* **I1. Search.** Typing opens suggestions and leaves the current rows in
+  place. Enter follows the highlighted suggestion or runs the query. Both
+  readers search titles, summaries, alternate titles, area, project, topic
+  and public pen names in either language. Matching categories appear with
+  counts before the rows. For example, “registered reports” finds the
+  longer topic name even when the idea title uses simpler words. Empty
+  results offer a nearby label and carry the query into site search in a
+  URL fragment. The suggestion index contains public data only.
+* **I2. Short lists.** Below 25 records in the directory, area links become
+  a single strip and Where to start disappears. From 25 on, the preview
+  skips the first three rows in their displayed order. The main list
+  keeps its order, including steward pins. Subscriptions follow the list.
+* **I3. Location.** The area or topic is the headline. A linked trail leads
+  back through its parents. Topic pages retain siblings. A topic that
+  repeats its own area name is omitted from the item projection, leaving
+  the source graph intact. The platform uses the existing area label.
+* **I4. States and rows.** New and Active both require an open item and
+  use the last 14 days. Empty tabs and open subsets identical to Open
+  are hidden. Their direct links still work, including the explanation
+  for an empty Needs help view. The title and summary have one line of
+  facts on phones. Need, area and date take precedence. Status, attribution
+  and discussion details remain on the item.
+* **I5. Large lists.** Area totals count open and closed items once each.
+  An item can belong to several topics. Within an area, topics run from
+  largest to smallest with natural numeric ordering for ties. Search the
+  full directory above eight topics. Longer directories page by 40. The
+  reader shows up to five examples in each group and a counted route to
+  the complete group. Lists over 50 suggest how to narrow the results.
+  Above 500 matches on a topic, links to smaller groups use needs first,
+  then projects or another distinguishing filter. Position appears beside
+  cursor navigation on later pages. Counts use localized thousands separators.
+* **I6. Filters.** Both modes use the same form, menus, removable selections,
+  sort control and phone dialog. The dialog previews a result count before
+  applying changes. Project and topic inputs start with a short selection.
+  The service looks up matches beyond the initial 80 choices and returns
+  at most 20 additional matches per query. Without scripts the reader
+  accepts ordinary GET forms and the static directory keeps real links.
 
 A reader can save areas and items on the current device whether signed in or
 signed out. The local list contains at most forty pairs of public destinations
 and reader titles. It can be seen by another user of that browser profile.
 There is no account lookup for this feature, no upload and no cross-device
-sync. Keep SEARCH-01's existing browser follows and per-item feeds during
-integration. Bookmarks here are explicit shortcuts. Maintainers can provide
+sync. SEARCH-01 browser follows and per-item feeds share the canonical
+item when an author declares a duplicate. Bookmarks here are explicit
+shortcuts. Maintainers can provide
 named English and Farsi reading lists in `site/items.yml`. Only enabled
 collections with valid public destinations in that kind are displayed.
 
@@ -99,7 +126,8 @@ The optional reader takes an approved update-ordered public projection.
 A small build can use `api/items.json`. At scale stream one normalized
 public record per line in a `.jsonl` file from the release projection,
 bypassing static list generation. The compiler indexes titles, alternate
-wordings and summaries with FTS5. Normalization folds Persian and Arabic
+wordings, public labels and summaries with FTS5. Normalization folds
+Persian and Arabic
 letter forms, digits, diacritics and spacing. Complete words are combined
 with AND, with a prefix for the last word. Title, area, topic and public name
 suggestions are bounded. The site-wide search stays separate.
@@ -121,6 +149,8 @@ Use a fresh scratch directory and a fixture projection. No installation is
 required on a checkout with the project Python dependencies and SQLite FTS5.
 
 ```sh
+python3 -B tests/test_items04.py
+python3 -B tests/test_search01.py
 python3 -B tests/test_item_browse.py
 python3 -B tests/test_items_index.py
 python3 -B tests/benchmark_items.py
@@ -138,18 +168,19 @@ keyboard, back navigation and computed headline size.
 
 ### Measurements
 
-On 19 December the in-memory compiler took 89.8 s for 1,000,000 items.
+On 19 December the ITEMS-04 in-memory compiler took 108.3 s for 1,000,000 items.
 Each row reports 36 sequential samples in milliseconds.
 
 | Operation | Query p95 | Query with HTML p95 |
 | --- | ---: | ---: |
-| Browse via cursors | 28.2 | 68.1 |
-| English and Farsi search | 197.4 | 199.1 |
-| Area, need, project and Help | 9.5 | 10.7 |
+| Browse via cursors | 34.2 | 69.3 |
+| English and Farsi search | 217.7 | 224.0 |
+| Area, need, project and Help | 14.5 | 13.4 |
 
-The static comparison built 24,784 HTML files in 8.94 s in a memory-backed
-test harness. The list, labels and item assets together took 15,894 to
-16,763 gzip bytes on first visit, excluding shared shell assets.
+The static regression builds 24,784 HTML files in a memory-backed test
+harness with 10,000 rows per kind. That run took 58.39 s including
+the new feeds. First visits took 20,661 to 21,531 gzip bytes for the list,
+labels and item assets, excluding shared shell assets.
 
 The tests use a single local process, warm SQLite pages, repeated and
 selective phrases, and no response cache for the HTML measurement. The
@@ -169,7 +200,8 @@ budget. Do not generate static pages for the million-row test.
   bilingual readers and their browse paths to the service. Retain the
   released assets and long readings on their current URLs.
 * The example collection is disabled. Choose a maintainer and selections
-  before enabling a collection. Have a fluent reader check the Persian copy.
+  before enabling a collection. New translations remain paused. Review
+  the remaining English labels when the author resumes translation work.
 * Keep following local. Cross-device account storage and public follower
   counts would require consent, visibility and moderation decisions. There
   is no background collection of readership data. Opening contributions,

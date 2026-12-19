@@ -85,6 +85,13 @@ class Items(unittest.TestCase):
                 self.assertIn('origin',labels['choices'])
                 self.assertIn('checked',labels['choices'])
                 self.assertFalse((dist/lang/'problems/raise/index.html').exists())
+            ideas = [r for r in rows if r['kind']=='idea']
+            self.assertTrue(any('jolly-ocelot' in r['people'] for r in ideas))
+            self.assertTrue(any('Peer review' in r['topics'] for r in ideas))
+            self.assertTrue(any('Registered Reports' in t for r in ideas for t in r['topics']))
+            for r in ideas:
+                self.assertNotIn(items.label('en',r['area']).removeprefix('The ').casefold(),
+                                 [t.casefold() for t in r['topics']])
             problems = [r for r in rows if r['kind']=='problem' and r['status']=='raised']
             self.assertEqual(len(problems),7)
             for problem in problems:
@@ -135,10 +142,11 @@ class Items(unittest.TestCase):
                     help_page = (root/'browse/tab/help/index.html').read_text()
                     self.assertEqual(help_page.count('class="item-row"'),total)
                     pages = page + ''.join(p.read_text() for p in root.glob('page/*/index.html'))
-                    counts = dict(re.findall(r'<h2><a href="([^"]+)".*?class="item-counts">([^<]+)',pages))
+                    self.assertNotIn('class="item-counts"',pages)
+                    self.assertNotIn('0 replies',pages)
                     for r in subset:
-                        linked = items.number(r['counts']['linked'],lang)+' '+items.label(lang,'Links').lower()
-                        self.assertTrue(counts[items.href(r,lang)].endswith(' · '+linked),r['id'])
+                        self.assertIn('href="'+items.href(r,lang)+'"',pages)
+                        self.assertEqual(r['counts']['linked'],len(detail[r['url']]['links']))
             for r in rows:
                 d = detail[r['url']]
                 raw = d['record']

@@ -48,7 +48,6 @@ class Discovery(unittest.TestCase):
             def doc(url):
                 return BeautifulSoup((self.root/lang/url/'index.html').read_text(),'html.parser')
             directory = doc('search')
-            # Duplicates are redirect stubs now, so only the canonical item is listed.
             self.assertEqual(len(directory.select('.item-row .item-mark')),3)
             self.assertTrue(directory.noscript)
             for name,kind in items.LISTS.items():
@@ -58,19 +57,17 @@ class Discovery(unittest.TestCase):
                 form = doc(name+'/raise')
                 self.assertEqual(form.select_one('#raise-title')['data-kind'],kind)
                 self.assertTrue(form.select_one('#matches + p + form'))
-                for row,other in [(a,b),(b,a)]:
-                    page = doc(row['url'][4:])
-                    if row['state']=='aside':
-                        self.assertTrue(page.find('a',href=items.href(other,lang)))
-                    else:
-                        self.assertIn(items.local(other,'title',lang),page.get_text())
-                    if row['state']=='aside':
-                        self.assertTrue(page.select_one('meta[http-equiv=refresh]'))
-                        continue
-                    button = page.select_one('[data-follow]')
-                    self.assertEqual(button['data-version'],item_feeds.revision(row))
-                    self.assertTrue(button.has_attr('hidden'))
-                    self.assertTrue(page.find('a',href=f'/{lang}/feeds/{item_feeds.item_name(row)}.atom'))
+                # ITEMS-03 collapses declared duplicates into a single follow and feed.
+                page = doc(a['url'][4:])
+                alias = doc(b['url'][4:])
+                self.assertEqual(alias.select_one('link[rel=canonical]')['href'],items.href(a,lang))
+                self.assertTrue(alias.find('a',href=items.href(a,lang)))
+                self.assertFalse(alias.select_one('[data-follow]'))
+                self.assertIn(items.local(b,'title',lang),page.get_text())
+                button = page.select_one('[data-follow]')
+                self.assertEqual(button['data-version'],item_feeds.revision(a))
+                self.assertTrue(button.has_attr('hidden'))
+                self.assertTrue(page.find('a',href=f'/{lang}/feeds/{item_feeds.item_name(a)}.atom'))
                 for tab,n in dict(all=1,open=1,closed=0,help=1).items():
                     atom = ET.parse(self.root/lang/'feeds/items'/name/(tab+'.atom'))
                     self.assertEqual(len(atom.findall('{*}entry')),n)

@@ -39,7 +39,8 @@ def persian(value):
 
 
 def number(value, lang):
-    return persian(str(value)) if lang == 'fa' else str(value)
+    text = f'{value:,}' if isinstance(value,int) else str(value)
+    return persian(text.replace(',', '٬')) if lang == 'fa' else text
 
 
 @lru_cache(None)
@@ -263,6 +264,10 @@ def collect(dist):
         local_area = nearby.most_common(1)[0][0] if nearby else None
         area = obj.get('area') or problem_areas.get(obj.get('parent')) or local_area or next(
             (nodes.get(p,{}).get('area') for p in project_ids if nodes.get(p,{}).get('area')), 'platform')
+        # Keep the graph intact. A topic that only repeats its parent adds no branch.
+        area_title = AREAS[area]['title'].casefold().removeprefix('the ')
+        topic_ids = {t for t in topic_ids if nodes.get('topic/'+t,{}).get(
+            'title',t.replace('-',' ')).casefold().removeprefix('the ') != area_title}
         marks = {}
         if kind == 'problem' and 'stage' in raw and 'id' in raw and key.startswith('problem/'):
             marks = {k:v[0] for k,v in problems.marks(raw,ds).items()}
@@ -556,35 +561,24 @@ def byline(r, lang):
     return r['writer']+' ('+label(lang,'AI')+')' if r['writer'] else ''
 
 
-def render_row(r, lang, pinned=False, area=False):
+def render_row(r, lang, pinned=False):
     def tr(word):
         return esc(label(lang,word))
     fa = lang=='fa'
     title = esc(local(r,'title',lang))
     if fa and 'fa' not in r['languages']:
         title += ' '+tr('(in English)' if r['title_fa'] else '(not translated yet)')
-    meta = [esc(standing(r,lang))]
-    if r['origin']:
-        meta.append(tr(r['origin']))
+    meta = []
     if r['state'] in ('open','active') and r['needs']:
         needs = ('، ' if fa else ', ').join(tr(NEEDS[k]).lower() for k in r['needs'][:2])
         meta.append(f'<strong>{tr("Needs")} {needs}</strong>')
-    meta.append(tr(r['projects'][0] if area and r['projects'] else r['area']))
+    meta.append(tr(r['area']))
     if r['updated']:
         meta.append(f'{tr("Changed")} <time datetime="{r["updated"]}">{display_day(r["updated"],lang)}</time>')
-    if byline(r,lang):
-        meta.append(tr('By')+' <bdi>'+esc(byline(r,lang))+'</bdi>')
-    if r['review']=='reviewed':
-        meta.append(tr('reviewed'))
-    counts = r['counts']
-    first = (number(counts['metoo'],lang)+' '+tr('Me too').lower() if counts['metoo'] else
-             number(counts['replies'],lang)+' '+tr('Replies').lower())
-    second = number(counts['linked'],lang)+' '+tr('Links').lower()
     pin = '<small>'+tr('Pinned by the steward')+'</small>' if pinned else ''
     return (f'<li class="item-row">{mark(r,lang)}<div>{pin}<h2><a href="{href(r,lang)}" dir="auto">{title}</a></h2>'
             f'<p class="item-summary" dir="auto">{esc(local(r,"summary",lang))}</p>'
-            f'<div class="item-meta"><span class="mobile">{first} · </span>{" · ".join(meta)}</div></div>'
-            f'<div class="item-counts">{first} · {second}</div></li>')
+            f'<div class="item-meta">{" · ".join(meta)}</div></div></li>')
 
 
 def tabs_for(r, cutoff, today):
@@ -592,10 +586,14 @@ def tabs_for(r, cutoff, today):
     yield 'open' if opened else 'closed'
     if opened and r['needs']:
         yield 'help'
-    if cutoff <= (r['created'] or '') <= today:
+    if opened and cutoff <= (r['created'] or '') <= today:
         yield 'new'
     if opened and cutoff <= (r['updated'] or '') <= today:
         yield 'active'
+
+
+def show_tab(key,counts):
+    return counts[key] and (key not in ('active','new','help') or counts[key]!=counts['open'])
 
 
 def order(rows, sort, tab='open', pin=False):
@@ -671,7 +669,6 @@ def lists(dist, rows, lang, name, totals, preview=False):
     intro = browse_ui.static_guide(lang,name,rows,choices)
     finder = browse_ui.finder(lang,name) if has_rows else ''
     saved = f'<section class="saved" hidden><h2>{tr("On this device")}</h2></section>'
-    map_link = f'<a hidden class="item-map" href="{base}?map=1">{tr("Map of this selection")}</a>'
     footer = ''
     words = problems.words(lang)['list']
     if name=='problems':
@@ -692,21 +689,18 @@ def lists(dist, rows, lang, name, totals, preview=False):
               'problems':words['raise_closed']}[name]
     if not preview:
         footer += '<p>'+closed+' '+anchor(f'/{lang}/decisions/#opening-writing',words['raise_why'])+'</p>'
-    ui = ['Filter','More filters','Show results','Sort','Search','Clear filters','See all','Copied',
+    ui = ['Search the site','People','Filter','More filters','Show results','Sort','Search','Clear filters','See all','Copied',
           'Nothing matches these filters.','{n} matches in {tab}','{a} to {b} of {n}','Previous','Next',
           'Changed','Needs','Replies','Me too','Links','By','AI','Pinned by the steward','reviewed','(in English)',
           '(not translated yet)','{a} of {n} shown','List','Map of this selection','Explorer','Try browsing without search.']
     phrases = {k:tr(k) for k in [*ui,*FACETS]}
     cfg = dict(words=phrases,tabs=tab_words,empty={k:tr(v) for k,v in EMPTY.items()},sort=sort,
                choices=choices,states={k:tr(v) for k,v in STATES.items()},cutoff=cutoff,today=str(today))
-    cfg['standing'] = {r['status']+'/'+r['state']+'/'+str(int(bool(r['counts']['facts']))):standing(r,lang) for r in rows}
     cfg['counts'] = {}
     tools = ''
     if has_rows:
-        tools = (f'<div hidden class="item-filter">'
-                 f'<button class="mobile" id="filter">{tr("Filter")}</button><div id="options"></div>{map_link}</div>'
-                 f'<dialog aria-label="{tr("Filter")}"><button id="apply"></button></dialog>'
-                 f'<div id="chips"></div><a class="browse" href="{directory}">{tr("Browse by")}</a>')
+        tools = browse_ui.filters(lang,choices,base,base+'?map=1')
+        tools += f'<a class="browse" href="{directory}">{tr("Browse by")}</a>'
     by_tab = {k:[] for k in TABS}
     buckets = defaultdict(list)
     for r in rows:
@@ -717,10 +711,15 @@ def lists(dist, rows, lang, name, totals, preview=False):
             for v in value if isinstance(value,list) else [value]:
                 if v:
                     buckets[k,v].append(r)
+    cfg['people'] = {v:label(lang,v.replace('-',' ').title()) for r in rows for v in r['people'] if v}
+    # Keep both languages searchable, irrespective of the selected interface.
+    cfg['names'] = {key:{v:[label('en',text),label('fa',text)] for v,text in labels.items()}
+                    for key,labels in options(rows,'en').items() if key in ('area','topic','project')}
+    cfg['names']['person'] = {v:[v.replace('-',' ').title(),text] for v,text in cfg['people'].items()}
+    cfg['kind'] = title
     headings = {k:title+' · '+v for k,v in tab_words.items()}
     item_feeds.write_views(dist,lang,name,dict(all=rows,**by_tab),dict(all=title,**headings),
                            lambda r:local(r,'title',lang),lambda r:href(r,lang))
-    cfg['people'] = {v:label(lang,v.replace('-',' ').title()) for r in rows for v in r['people'] if v}
     cfg['total'] = len(by_tab['open'])
     for k,field in FACETS.items():
         c = defaultdict(int)
@@ -738,14 +737,21 @@ def lists(dist, rows, lang, name, totals, preview=False):
         total = len(group)
         current = params or ({} if tab=='open' else {'tab':tab})
         tabs = ''.join(f'<a data-tab="{k}" href="{links[k]}"'+(' aria-current="page"' if k==tab else '')+
-                       f'>{tab_words[k]} <span>{number(current_counts[k],lang)}</span></a>' for k in TABS)
+                       ('' if show_tab(k,current_counts) else ' hidden')+f'>{tab_words[k]} <span>{number(current_counts[k],lang)}</span></a>' for k in TABS)
         guide = intro if not current else ''
-        if 'area' in current and set(current)<={'area','tab'} and (tab=='open' or not current_counts['open']):
-            guide = browse_ui.static_guide(lang,name,buckets['area',current['area']],choices,current['area'])
-        top = (header+finder+saved+guide+f'<div id="matches-list" tabindex="-1"><p class="ol-ai draft">{tr(DRAFT)}</p>'
+        area,topic = current.get('area',''),current.get('topic','')
+        place = choices.get('topic',{}).get(topic,'')
+        page_header = header
+        if area or place:
+            page_header = browse_ui.heading(lang,name,totals,area,place)
+            caption = ''
+        if area or topic:
+            scope = buckets['area',area] if area else rows
+            guide = browse_ui.static_guide(lang,name,scope,choices,area,topic)
+        top = (page_header+finder+saved+guide+f'<div id="matches-list"><p class="ol-ai draft">{tr(DRAFT)}</p>'
                f'<nav class="item-tabs">{tabs}</nav>'+tools+'</div>')
         feeds = f'/{lang}/feeds/items/{name}/'
-        top += (f'<div class="actions" data-search-ignore>{anchor(feeds+"all.atom",tr("By feed")+" · "+title)}'
+        subscriptions = (f'<div class="actions" data-search-ignore>{anchor(feeds+"all.atom",tr("By feed")+" · "+title)}'
                 f'<a class="tab-feed" href="{feeds}{tab}.atom">{tr("By feed")} · {tab_words[tab]}</a></div>')
         if caption:
             top += '<p class="selection">'+esc(caption)+' '+anchor(base,tr('Clear filters'))+'</p>'
@@ -755,15 +761,15 @@ def lists(dist, rows, lang, name, totals, preview=False):
             n = start//SIZE+1
             query = urlencode(dict(current,**({'page':n} if n>1 else {})))
             chunk = ''.join(render_row(r,lang,True) if r['pinned'] and not current else
-                            render_row(r,lang,area=True) if 'area' in current and r['projects'] else markup[r['id']]
+                            markup[r['id']]
                             for r in group[start:start+SIZE])
             shown = tr('{a} to {b} of {n}').format(a=number(start+1,lang),b=number(min(start+SIZE,total),lang),
                                                     n=number(total,lang)) if total else tr(EMPTY[tab])
             copy = f'<button hidden class="copy">{tr("Copy link to this view")}</button>' if has_rows else ''
-            body = (f'<div data-base="{base}" data-query="{esc(query)}">'+(top if n==1 or not guide else top.replace(guide,''))+
-                    f'<div class="item-total"><span role="status">{shown}</span>{copy}</div>'
+            body = (f'<div data-base="{base}" data-query="{esc(query)}">'+(top if n==1 or not guide or topic else top.replace(guide,''))+
+                    f'<div class="item-total"><span role="status" tabindex="-1">{shown}</span>{copy}</div>'
                     f'<ol class="item-list" start="{start+1}">{chunk}</ol><div id="paging">'+
-                    pages_nav(n,(total+SIZE-1)//SIZE,page,lang)+'</div>'+footer+'</div>')
+                    pages_nav(n,(total+SIZE-1)//SIZE,page,lang)+'</div>'+subscriptions+footer+'</div>')
             mirror = page(n).replace(base,'/'+('en' if lang=='fa' else 'fa')+'/'+name+'/')
             write(dist,page(n),document(lang,title,body,mirror))
 

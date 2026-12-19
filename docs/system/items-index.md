@@ -34,7 +34,7 @@ the localized vocabulary, choices, build dates and counts.
 | languages, origin | Available detail languages. Questions distinguish paper from general. |
 | review | reviewed requires a person review or checked or accepted answers with named checkers. The default draft label alone does not establish a need. |
 | created, updated | Earliest and latest Git committer days, ISO or null. Shared ledgers compare sections and idea wording. Questions within a proposal or paper share source dates. History groups by day. |
-| counts | answers, facts, positions, contributors, linked, replies and metoo. Only two appear on a row. An explicit same_as contributes approved me-too and reply counts to its original. |
+| counts | answers, facts, positions, contributors, linked, replies and metoo. Details and feeds use the counts. List rows show need, area and change date. An explicit same_as contributes approved me-too and reply counts to its original. |
 | aliases, alias_urls | Optional alternate title pairs and former public routes. Only the canonical item is listed. |
 
 An empty source field or a partially complete known step gives `sources`.
@@ -55,7 +55,9 @@ the numbering. English-only answers are marked on Persian lists.
 
 The kind switch links Problems, Questions and Ideas. Open is the default.
 For example, `/fa/problems/?tab=help&area=science&needs=sources&sort=new&page=4`.
-Other tabs are new, active and closed. The time window lives in site/items.yml.
+New and Active count open items within the window in site/items.yml.
+Empty tabs and open subsets equal to Open stay accessible by URL only.
+Closed shows completed and set-aside items.
 Filters use q, area, project, topic, status, needs, lang, checked, origin
 and person. Repeat a facet to match any value within it. Different facets
 must all match. Sort values are active, new, old and linked. The area tree
@@ -86,6 +88,6 @@ The integrated landing journey is in tests/pw_journeys.py.
 
 Public raising and discussion remain closed. Only the explicit scratch
 build flag `--preview-raise` adds a local duplicate search and a form with
-no submission. Follow links to the existing site feed. Browser bookmarks work locally. The query service and curated collections
-remain off pending review. Per-item feeds and site-wide search changes are
-separate tasks.
+no submission. Browser bookmarks and follows work locally. SEARCH-01 adds
+Atom feeds for eligible items and public list views. The query service and
+curated collections remain off pending review.

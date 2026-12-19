@@ -44,7 +44,7 @@ class Browse(unittest.TestCase):
         cls.static = {}
         def put(dist,url,text):
             cls.static[url] = text
-        with patch.object(items,'write',put):
+        with patch.object(items,'write',put), patch.object(items.item_feeds,'write_views'):
             items.build(Path('fixture'),cls.rows,preview=True)
 
     @classmethod
@@ -146,7 +146,7 @@ class Browse(unittest.TestCase):
         details[b['url']]['same_as'] = a['id']
         items.duplicates([a,b,c],details)
         pages = {}
-        with patch.object(items,'write',lambda d,u,h:pages.update({u:h})):
+        with patch.object(items,'write',lambda d,u,h:pages.update({u:h})), patch.object(items.item_feeds,'write_views'):
             items.details(Path('fixture'),[a,b,c],details)
             items.build(Path('fixture'),[a,b,c])
         self.assertIn('Also asked as',pages[a['url']])
