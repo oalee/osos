@@ -89,7 +89,7 @@ def result(row, lang, days, code, confirm):
         link = outcome.get(key, '')
         if isinstance(link, str) and re.fullmatch(r'/(?:en|fa)/(?:papers|questions|ideas|problems|projects|video)/[a-z0-9/-]+(?:#[a-z0-9-]+)?', link):
             body += f'<p><a href="{link}">{text}</a></p>'
-    if state in ('accepted', 'part', 'answered') and kind != 'join':
+    if state in ('accepted', 'part', 'answered') and kind != 'join' and (kind != 'reproduce' or row.get('credit')):
         credit = public_text(row.get('credit')) or s['reader']
         body += '<p>' + s['credited'].format(name=f'<bdi>{credit}</bdi>') + '</p>'
     if action := row.get("request"):
@@ -110,7 +110,7 @@ def result(row, lang, days, code, confirm):
     return body + "</article>"
 
 
-def page(lang, days, row=None, *, report=False, reports=False, code='', confirm=False, issued=False):
+def page(lang, days, row=None, *, report=False, reports=False, code='', confirm=False, issued=False, different=False):
     t = words()[lang]
     s, r = t['status'], t['receipt']
     action = '/edit/api/reader-reports/status' if report else '/say?status'
@@ -119,6 +119,8 @@ def page(lang, days, row=None, *, report=False, reports=False, code='', confirm=
     receipt = f'<h2>{r["h"]}</h2><p>{r["code_l"]} <strong dir="ltr">{escape(code)}</strong></p><p>{r["keep"]}</p><p>{s["wait"].format(days=num(days, lang))}</p>' if issued else ''
     if issued and row and row.get("state") == "answered":
         receipt = receipt.replace(f'<p>{s["wait"].format(days=num(days, lang))}</p>', '')
+    if different:
+        receipt = '<p role="status">' + t["paper_reports"]["thanks"] + '</p>' + receipt
     content = f'''{receipt}
 <form id="lookup" method="post" action="{action}" autocomplete="off">
 <input type="hidden" name="lang" value="{lang}">

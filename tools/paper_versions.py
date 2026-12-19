@@ -25,6 +25,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import papers  # noqa: E402  (Codex's reading-page renderer; imported, not edited)
 
+import report_pages
+
 SLUG = re.compile(r'[a-z0-9]+(-[a-z0-9]+)*')
 CACHE = ROOT / 'site/_build/paper-pdfs'
 RENDERER = ROOT / 'tools/paper_pdf_render.py'
@@ -319,7 +321,7 @@ def versions_page(slug, title, versions, label, fa=False):
         pdf = f'<a href="{esc(v["pdf_url"])}">PDF</a> · ' if v.get('pdf_url') else ''
         rows.append(f'<li class="pv-row" id="v{n}"><strong>{version}</strong> · <bdi>{day}</bdi>'
                     f'<br>{pdf}{change}<p lang="en" dir="ltr">{esc(cite_line(slug, v))}</p>'
-                    f'{citation(slug, v, fa)}</li>')
+                    f'{citation(slug, v, fa)}{"" if fa else report_pages.reviews(slug, n)}</li>')
     note = f'<p class="rp-meta">{esc(label)}</p>' if label else ''
     if fa:
         intro = (f'<a href="/fa/papers/{slug}/">بازگشت به مقاله</a><h1>نسخه‌های <bdi>{esc(title)}</bdi></h1>{note}'

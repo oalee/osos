@@ -465,6 +465,14 @@ class H(BaseHTTPRequestHandler):
             if extended and row.get("state") == "unknown" and receipts.digest(code):
                 with journeys.ledger(PENDING) as db:
                     row = journeys.check_result(db, receipts.digest(code)) or row
+                    if row["state"] == "unknown" and chipin_value("paper_reports") == "true":
+                        if __package__:
+                            from . import paper_reports
+                        else:
+                            import paper_reports
+                        paper_reports.schema(db)
+                        undo = action == "withdraw" and chipin_value("receipt_withdraw") == "true"
+                        row = paper_reports.status(db, receipts.digest(code), undo) or row
             if extended and row.get("state") in ("accepted", "answered", "declined"):
                 with journeys.ledger(PENDING) as db:
                     row = journeys.extend(db, receipts.digest(code), row, action, text)

@@ -423,6 +423,9 @@ def present(store, user, group=None):
             label = f'{entry["kind"]} · {title[:65]}'
         undo.append(dict(operation=job["operation"], action=job["action"], label=label,
                          size=len(members), day=job["day"]))
+    if extended and features.enabled(store.cfg, "paper_reports"):
+        import report_panel
+        view["paper_reports"] = report_panel.waiting(store, user)
     return dict(view, waiting=rows, last=last, lanes=LANES, days=days, next=SLOTS[batch[1]], undo=undo,
                 total=sum(r["size"] for r in rows), late=sum(r["late"] for r in rows))
 
