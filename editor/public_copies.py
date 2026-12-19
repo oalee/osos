@@ -1,0 +1,353 @@
+"""Script-free copy reader, comparison, first look and independent paper forms."""
+from collections import Counter
+import difflib
+from html import escape
+import re
+from urllib.parse import parse_qs
+
+import auth
+import contributions
+import copy_publication as pub
+import features
+import marks
+import proposal_page
+import proposals
+
+ROUTE = re.compile(r"/(en|fa)/papers/([a-z0-9][a-z0-9-]*)/copies/"
+                   r"(?:(?:(make|own|look)/|(copy|paper)/([a-z][a-z0-9-]{2,31})/)(compare/)?)?")
+
+
+def aligned(base, side):
+    """Match both texts to the same original paragraph numbers and insertion gaps."""
+    out = {}
+    for _, i, stop, j, end in difflib.SequenceMatcher(None, base, side, autojunk=False).get_opcodes():
+        for offset, text in enumerate(side[j:end]):
+            key = (i + offset, 0) if i + offset < stop else (stop, offset - (stop - i) + 1)
+            out[key] = text
+    return out
+
+
+def differences(base, current, copy):
+    left, right = aligned(base, current), aligned(base, copy)
+    original = {(n, 0): text for n, text in enumerate(base)}
+    keys = sorted(original.keys() | left.keys() | right.keys(), key=lambda p: (p[0], not p[1], p[1]))
+    for key in keys:
+        b, l, r = (side.get(key, "") for side in (original, left, right))
+        if not (l or r):
+            continue
+        kind = "same" if l == r else "added" if not l else "removed" if not r else "changed"
+        origin = "paper" if r == b else "copy" if l == b else "both"
+        yield kind, origin, l, r
+
+
+def link(url, label):
+    return f'<a href="{escape(url)}">{escape(label)}</a>'
+
+
+def form(action, button, fields=""):
+    return f'<form method="post">{fields}<button name="action" value="{action}">{button}</button></form>'
+
+
+def integer(value):
+    if not re.fullmatch("[1-9][0-9]{0,7}", value):
+        raise pub.Refused(*pub.MISSING)
+    return int(value)
+
+
+class Page:
+    def __init__(self, store, user, match, query):
+        self.store, self.user = store, user
+        self.lang, self.slug, manage, reader, self.handle, self.compare = match.groups()
+        self.mode = manage or reader
+        self.q = query
+        self.root = f"/{self.lang}/papers/{self.slug}/"
+        self.url = self.root + "copies/"
+        self.sp = pub.space(store, self.slug)
+        self.current = self.sp["released_version"]
+        self.public = features.enabled(store.cfg, "public_copies")
+        self.independent = features.enabled(store.cfg, "own_paper_from_this")
+        self.moderator = self.sp["label"] in contributions.moderators(store, user)
+        self.member = self.sp["label"] in dict(contributions.papers(store, user))
+        self.own = self.mode in ("own", "paper")
+        if ((self.own and not self.independent) or (self.mode != "own" and not self.public)
+                or (self.mode == "look" and (not self.moderator or self.compare))):
+            raise pub.Refused(*pub.MISSING)
+
+    def t(self, en, fa):
+        return fa if self.lang == "fa" else en
+
+    def text(self, c, head):
+        return pub.words(self.store, pub.read(c, head))
+
+    def compare_text(self, c, head, version):
+        t = self.t
+        base = pub.words(self.store, pub.source(self.sp, version))
+        selected = self.q.get("against", "current")
+        current = base if selected == "base" or self.current == version else pub.words(
+            self.store, pub.source(self.sp, self.current))
+        view = self.q.get("view", "diff")
+        if view not in ("diff", "whole", "side") or selected not in ("current", "base"):
+            raise pub.Refused(*pub.MISSING)
+        rows = list(differences(base, current, self.text(c, head)))
+        counts = Counter(row[0] for row in rows)
+        n, a, r = counts["changed"], counts["added"], counts["removed"]
+        html = "<h2>" + t(f"{n} changed, {a} added, {r} removed · {len(current)} paragraphs in the original",
+                          f"{n} تغییر، {a} افزوده، {r} حذف از {len(current)} بند متن اصلی") + "</h2>"
+        if version != self.current:
+            gap = self.current - version
+            html += '<p class="notice">' + t(
+                f"The paper changed after the copy was made. {gap} versions behind.",
+                f"پس از ساخت نسخه، مقاله تغییر کرده است. {gap} نگارش عقب‌تر است.") + "</p>"
+        html += "<nav>" + link(f"?view={view}&against=current", t(f"Current version {self.current}", f"نگارش کنونی {self.current}"))
+        html += link(f"?view={view}&against=base", t(f"Starting version {version}", f"نگارش آغازین {version}")) + "</nav>"
+        html += "<nav>" + "".join(link(f"?view={key}&against={selected}", label) for key, label in [
+            ("diff", t("Only what differs", "فقط تفاوت‌ها")), ("whole", t("Whole text", "همهٔ متن")),
+            ("side", t("Side by side", "کنار هم"))]) + "</nav>"
+        origins = {"paper": t("The paper changed", "مقاله تغییر کرد"), "copy": t("The copy changed", "نسخه تغییر کرد"),
+                   "both": t("Both changed", "هر دو تغییر کردند")}
+        for i, (kind, origin, left, right) in enumerate(rows, 1):
+            if view != "whole" and kind == "same":
+                continue
+            label = origins[origin] if kind != "same" else t("Same wording", "متن یکسان")
+            html += f"<article><h2>{i} · {label}</h2>"
+            if view == "side":
+                html += '<div class="pair">' + "".join(
+                    f'<div><b>{title}</b><p dir="auto">{escape(value)}</p></div>'
+                    for title, value in [(t("Original", "اصل"), left), (t("Copy", "نسخه"), right)]) + "</div>"
+            else:
+                html += proposal_page.diff(left, right)
+            html += "</article>"
+        return html
+
+    def listing(self):
+        t = self.t
+        tab = self.q.get("view", "recent")
+        tabs = {"recent": t("Recently changed", "تغییرهای اخیر"), "open": t("With an open proposal", "با پیشنهاد باز")}
+        if self.independent:
+            tabs["papers"] = t("Papers based on this", "مقاله‌های بر پایهٔ این متن")
+        if tab not in tabs:
+            raise pub.Refused(*pub.MISSING)
+        own = tab == "papers"
+        page = integer(self.q.get("page", "1"))
+        threads = self.store.threads.load(self.sp["label"] + "/" + self.sp["doc"])
+        states = {(v["uid"], v.get("branch"), v.get("head")): v["status"]
+                  for v in threads.values() if v.get("kind") == "change" and v["status"] != "held"}
+        rows = []
+        for _, c in pub.visible(self.store, self.sp, own):
+            state = states.get((c["uid"], c["branch"], c["public_head"]))
+            if tab != "open" or state == "open":
+                rows.append((c, state))
+        rows.sort(key=lambda pair: pair[0]["edition"]["date"], reverse=True)
+        html = "<h1>" + t("Copies", "نسخه‌ها") + "</h1><p>" + t(
+            "These are separate, unreviewed texts. Only public copies appear here.",
+            "این متن‌ها جدا و داوری‌نشده‌اند. فقط نسخه‌های عمومی اینجا می‌آیند.") + "</p>"
+        if self.member:
+            html += link("make/", t("Your copy", "نسخهٔ شما"))
+            if self.independent:
+                html += " · " + link("own/", t("Start your own paper from this", "مقالهٔ خودتان را از این آغاز کنید"))
+        if self.moderator:
+            html += " · " + link("look/", t("First looks", "نگاه نخست"))
+        html += "<nav>" + "".join(link("?view=" + k, v) for k, v in tabs.items()) + "</nav>"
+        html += f"<p>{len(rows)} · {tabs[tab]}</p>"
+        labels = {"open": t("Open proposal", "پیشنهاد باز"), "decided": t("Decided", "تصمیم گرفته شد"),
+                  "withdrawn": t("Withdrawn", "پس گرفته شد"), "returned": t("Returned", "بازگردانده شد")}
+        for c, state in rows[50*(page-1):50*page]:
+            e = c["edition"]
+            url = ("paper/" if own else "copy/") + e["handle"] + "/"
+            n, gap = e["count"], self.current - e["version"]
+            html += '<article><h2 dir="auto">' + escape(e["pen"]) + "</h2>"
+            if own:
+                html += escape(c["title"]) + " · " + escape(c["based"])
+            else:
+                html += t(f"Differs in {n} paragraphs from its starting version · {gap} versions behind",
+                          f"تفاوت در {n} بند با نگارش آغازین · {gap} نگارش عقب‌تر")
+                html += " · " + labels.get(state, t("No proposal", "بدون پیشنهاد"))
+            html += f' · <time>{escape(e["date"][:10])}</time><br>' + link(url, t("Read", "خواندن"))
+            html += " · " + link(url + "compare/", t("Compare with the original", "مقایسه با متن اصلی")) + "</article>"
+        if page > 1:
+            html += link(f"?view={tab}&page={page-1}", t("Previous", "قبلی"))
+        if len(rows) > page*50:
+            html += link(f"?view={tab}&page={page+1}", t("Next", "بعدی"))
+        return html
+
+    def credit(self, c):
+        return ('<h1 dir="auto">' + escape(c["title"]) + '</h1><p dir="auto">' + escape(c["based"]) +
+                " " + self.t("A separate paper. The original authors have not reviewed or approved it.",
+                             "مقاله‌ای جداگانه است. نویسندگان اصلی آن را بررسی یا تأیید نکرده‌اند.") +
+                " · " + escape(c["license"]) + "</p>")
+
+    def reader(self):
+        t = self.t
+        c = next((c for _, c in pub.visible(self.store, self.sp, self.own)
+                  if c["edition"]["handle"] == self.handle), None)
+        if not c:
+            raise pub.Refused(*pub.MISSING)
+        e = c["edition"]
+        name = escape(e["pen"])
+        html = self.credit(c) if self.own else '<h1 class="notice">' + t(
+            f"A copy by {name}. Not the paper. Not reviewed.", f"نسخهٔ {name} است. مقالهٔ اصلی نیست. داوری نشده است.") + '</h1>'
+        html += link(f"/account/report/?handle={self.handle}&lang={self.lang}", t(
+            "Report a problem with this copy", "گزارش مشکل این نسخه"))
+        if self.compare:
+            return html + self.compare_text(c, e["head"], e["version"])
+        html += " · " + link("compare/", t("Compare with the original", "مقایسه با متن اصلی"))
+        return html + "".join('<p class="diff" dir="auto">' + escape(p) + "</p>" for p in self.text(c, e["head"]))
+
+    def look(self, data, decide):
+        t = self.t
+        html = "<h1>" + t("Held for a first look", "در انتظار نگاه نخست") + "</h1>"
+        for own in (False, True):
+            for key, c in pub.visible(self.store, self.sp, own, "held"):
+                e = c["edition"]
+                if self.user["id"] == c["uid"]:
+                    continue
+                if data:
+                    if data.get("stamp") != e["stamp"]:
+                        continue
+                    decide(self.store.scoped_user(auth.PersonSession(self.user), self.sp["label"]), self.sp["label"])
+                    if data.get("action") == "pass":
+                        pub.visibility(self.store, self.sp, key, c, "public", self.user)
+                    elif data.get("action") == "decline":
+                        pub.visibility(self.store, self.sp, key, c, "private", self.user, decline=True)
+                    else:
+                        raise pub.Refused(*pub.MISSING)
+                    return
+                html += "<article><h2>" + escape(e["pen"]) + "</h2>"
+                if e.get("proposal_title"):
+                    html += "<p>" + escape(e["proposal_title"]) + "</p>"
+                if own:
+                    html += self.credit(c)
+                html += "".join('<p dir="auto">' + escape(p) + "</p>" for p in self.text(c, e["head"]))
+                html += form("pass", t("Pass for public reading", "اجازهٔ نمایش عمومی"),
+                             f'<input type="hidden" name="stamp" value="{e["stamp"]}">'
+                             '<button name="action" value="decline">' + t("Keep private", "خصوصی بماند") + "</button>") + "</article>"
+        if data:
+            raise pub.Refused(*pub.STALE)
+        return html
+
+    def manage(self, data):
+        t = self.t
+        key, c = pub.mine(self.store, self.sp, self.user, self.own)
+        if self.compare:
+            if not c or data:
+                raise pub.Refused(*pub.MISSING)
+            if not self.own:
+                self.store.flush(label=key)
+            heading = self.credit(c) if self.own else "<h1>" + t("Your copy", "نسخهٔ شما") + "</h1>"
+            return heading + self.compare_text(c, pub.revision(c), c.get("base_version"))
+        if data:
+            action = data.get("action")
+            if action == "create" and self.own and not c:
+                pub.create_project(self.store, self.sp, self.user, integer(data.get("version", "")),
+                                   data.get("title"), data.get("intent"))
+                return
+            if action == "save" and self.own and c:
+                pub.save_body(c, self.user, data.get("body", ""), data.get("saved"))
+                return
+            if not self.public or action != "visibility" or data.get("audience") not in ("private", "held"):
+                raise pub.Refused(*pub.MISSING)
+            if not self.own and not c:
+                self.store.copy_start(self.user, paper=self.slug)
+                key, c = pub.mine(self.store, self.sp, self.user, False)
+            if not c:
+                raise pub.Refused(*pub.MISSING)
+            pub.visibility(self.store, self.sp, key, c, data["audience"], self.user)
+            return
+
+        if not c and self.own:
+            html = "<h1>" + t("Start your own paper from this", "مقالهٔ خودتان را از این آغاز کنید") + "</h1>"
+            if self.public:
+                html += link("../make/", t("To improve this paper, make a copy", "برای بهبود همین مقاله نسخه بسازید"))
+            html += "<p>" + t(
+                "A separate paper starts private. It keeps the text, figures, references, licence and permanent source credit. Authors, invitations, discussions, reviews, checks and private history stay behind.",
+                "مقالهٔ جداگانه خصوصی آغاز می‌شود. متن، شکل‌ها، منابع، مجوز و ارجاع دائمی می‌ماند. نویسندگان، دعوت‌ها، گفت‌وگو، داوری، بررسی‌ها و تاریخچهٔ خصوصی منتقل نمی‌شوند.") + "</p>"
+            return html + form("create", t("Start my paper", "آغاز مقاله"), (
+                '<label>' + t("Released version", "نگارش منتشرشده") +
+                f'<input required type="number" min="1" max="{self.current}" value="{self.current}" name="version"></label>'
+                '<label>' + t("A different title", "عنوانی متفاوت") + '<input required name="title" maxlength="160"></label>'
+                '<label>' + t("In one sentence, what will differ?", "در یک جمله چه چیزی تفاوت خواهد داشت؟") +
+                '<input required name="intent" maxlength="350"></label>'))
+
+        html = self.credit(c) if self.own else "<h1>" + t("Your copy", "نسخهٔ شما") + "</h1>"
+        if c:
+            if not self.own:
+                html += link(f"/edit/#fork={self.slug}&lang={self.lang}", t("Edit your copy", "ویرایش نسخه")) + " · "
+            html += link("compare/", t("Compare with the original", "مقایسه با متن اصلی"))
+            if self.own:
+                head = pub.revision(c)
+                html += form("save", t("Save privately", "ذخیرهٔ خصوصی"),
+                             f'<input type="hidden" name="saved" value="{escape(head)}">'
+                             '<label>' + t("Manuscript", "متن مقاله") + '<textarea name="body" rows="18" required dir="auto">'
+                             + escape(pub.read(c, head)) + "</textarea></label>")
+        if self.public:
+            state = (c or {}).get("visibility", "private")
+            html += "<p><strong>" + {"private": t("Only you", "فقط شما"), "held": t("Held for a first look", "در انتظار نگاه نخست"),
+                                      "public": t("Public save", "ذخیرهٔ عمومی")}[state] + "</strong></p>"
+            if state == "public":
+                html += link("../" + ("paper" if self.own else "copy") + "/" + c["edition"]["handle"] + "/",
+                             t("Read the public save", "خواندن ذخیرهٔ عمومی"))
+            html += form("visibility", t("Save choice", "ذخیرهٔ انتخاب") if c else t("Make your copy", "ساخت نسخه"),
+                         '<fieldset><legend>' + t("Who can see it?", "چه کسی آن را می‌بیند؟") +
+                         '</legend><label><input type="radio" name="audience" value="private" checked> ' +
+                         t("Only you", "فقط شما") + '</label><label><input type="radio" name="audience" value="held"> ' +
+                         t("Everyone after the paper’s author takes a first look. This save will be listed, readable and comparable, marked as separate. Later edits stay private. A public save may already have been read.",
+                           "همه پس از نگاه نخست نویسندهٔ مقاله. این ذخیره جداگانه فهرست می‌شود و قابل خواندن و مقایسه است. ویرایش‌های بعدی خصوصی می‌ماند. شاید ذخیرهٔ عمومی پیش‌تر خوانده شده باشد.") +
+                         "</label></fieldset>")
+        if not self.own and self.independent:
+            html += link("../own/", t("Start your own paper from this", "مقالهٔ خودتان را از این آغاز کنید"))
+        return html
+
+
+def post_data(handler):
+    headers = handler.headers
+    if headers.get("Origin") != "https://" + headers.get("Host", ""):
+        raise pub.Refused(*pub.MISSING)
+    if (headers.get_content_type() != "application/x-www-form-urlencoded" or headers.get("Transfer-Encoding")
+            or len(headers.get_all("Content-Length", [])) != 1):
+        raise pub.Refused(*pub.MISSING)
+    try:
+        n = int(headers["Content-Length"])
+        if 0 < n <= 2000000:
+            data = parse_qs(handler.rfile.read(n).decode(), max_num_fields=6)
+            if data and all(len(v) == 1 for v in data.values()):
+                return {k: v[0] for k, v in data.items()}
+    except ValueError:
+        pass
+    raise pub.Refused(*pub.MISSING)
+
+
+def handle(handler, store, match, user, error, decide):
+    post = handler.command == "POST"
+    lang = match[1]
+    try:
+        data = post_data(handler) if post else None
+        query = {k: v[0] for k, v in parse_qs(handler.path.partition("?")[2]).items()}
+        with store.lock:
+            page = Page(store, user, match, query)
+            if page.mode == "look":
+                body = page.look(data, decide)
+            elif page.mode in ("make", "own"):
+                body = page.manage(data)
+            elif post:
+                raise pub.Refused(*pub.MISSING)
+            else:
+                body = page.reader() if page.mode else page.listing()
+    except pub.Refused as exc:
+        raise error(exc.status, exc.fa if lang == "fa" else exc.en)
+    except (proposals.Refused, marks.Conflict, OSError):
+        raise error(409, "Check the released version and try again." if lang == "en" else "نگارش منتشرشده را بررسی کنید.")
+    if post:
+        return handler.send(303, b"", "text/plain", [("Location", match[0])])
+    t = page.t
+    nav = link(page.root, t("Original paper", "مقالهٔ اصلی"))
+    if page.public:
+        nav += link(page.url, t("Copies", "نسخه‌ها"))
+    direction = "rtl" if lang == "fa" else "ltr"
+    html = (f'<!doctype html><html lang="{lang}" dir="{direction}"><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">'
+            '<title>' + t("Copies", "نسخه‌ها") + '</title><style>' + proposal_page.STYLE +
+            'label{display:block;padding:.6em}input{font:inherit;max-width:100%}.notice{border-inline-start:.35em solid #995116;'
+            'padding:1em;background:#fff2d6}.pair{display:grid;grid-template-columns:1fr 1fr;gap:1em}'
+            'main{max-width:52rem;margin:auto}</style><main><nav>' + nav + '</nav>' + body + '</main></html>')
+    return handler.send(200, html.encode(), "text/html; charset=utf-8", [
+        ("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'")])

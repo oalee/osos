@@ -872,6 +872,14 @@ function updateProposeUi() {
         } }, words.back) : null,
       el('button', { class: 'btn small', id: 'cp-back', onclick: () => S.me.proposals?.copy_only ? location.assign('/' + lang + '/papers/' + S.me.proposals.slug + '/') : openFile(`${S.copy.of}/${S.id.split('/').slice(1).join('/')}`) }, PHONE() ? ui('Back') : ui('Back to ') + WHERE()),
       el('button', { class: 'btn small ghost', id: 'cp-throw', onclick: throwCopy }, PHONE() ? ui('Delete copy') : ui('Throw my copy away'))));
+  if (isPaper() && S.me.account && S.me.features?.public_copies) {
+    const url = '/' + lang + '/papers/' + S.me.proposals.slug + '/copies/make/';
+    for (const [path, title] of [['', lang === 'fa' ? 'چه کسی می‌بیند؟' : 'Who can see it?'],
+      ['compare/', lang === 'fa' ? 'مقایسه با متن اصلی' : 'Compare with the original']]) {
+      bar.querySelector('.cpbtns').append(el('a', { class: 'btn small', href: url + path,
+        onclick: async e => { e.preventDefault(); if (await flushSave()) location.assign(url + path); } }, title));
+    }
+  }
   bar.className = 'on'; refreshCopyState();
 }
 function refreshOpenCopy() {
@@ -2158,6 +2166,8 @@ async function start() {
     try {
       if (!grant.copy) {
         if (landing) return toast(words.unavailable, 'warn');
+        if (S.me.features?.public_copies && S.me.account)
+          return location.assign('/' + lang + '/papers/' + grant.slug + '/copies/make/');
         await api('api/copy', { action: 'start', paper: grant.slug, doc: grant.doc });
         S.me = await loadIdentity();
         await loadFiles();

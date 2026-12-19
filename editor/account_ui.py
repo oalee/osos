@@ -54,9 +54,13 @@ def me(request, store):
     session = cookie(request, SESSION)
     user = auth.user_for_cookie(session)
     paper = parse_qs(urlparse(request.path).query).get("paper")
-    flags = {"features": {"open_copies": features.enabled(store.cfg, "open_copies")}} if paper else {}
+    flags = {"open_copies": features.enabled(store.cfg, "open_copies")} if paper else {}
+    if (paper and any(features.enabled(store.cfg, key) for key in ("public_copies", "own_paper_from_this"))
+            and any(paper == [sp["slug"]] for _, sp in contributions.spaces(store))):
+        flags.update({key: features.enabled(store.cfg, key) for key in ("public_copies", "own_paper_from_this")})
+    switches = {"features": flags} if flags else {}
     if not user or not user.get("account"):
-        info = dict(signed_in=False, **flags)
+        info = dict(signed_in=False, **switches)
         if ids.signup_mode(store.cfg) == "open":
             info["signup"] = "open"
             if (features.enabled(store.cfg, "open_copies") and paper
@@ -88,7 +92,7 @@ def me(request, store):
     return request.send(200, dict(signed_in=True, handle=user["account"], display_name=user["name"],
                                   platform_proposals=features.enabled(store.cfg, "platform_proposals"),
                                   test_account=user["test"], waiting=waiting, can_decide=can_decide, can_edit=bool(available),
-                                  profile_ready=ready, logout_csrf=csrf(nonce, session, "logout"), **flags, **extra), headers=headers)
+                                  profile_ready=ready, logout_csrf=csrf(nonce, session, "logout"), **switches, **extra), headers=headers)
 
 
 def invitation_info(setup, t):
@@ -397,8 +401,9 @@ def page(request, route, store, api_error):
         if parse_qs(route.query).get("sent") == ["1"]:
             body += '<p role="status">' + t("Thank you. We cannot confirm account details.",
                                              "سپاس. نمی‌توانیم اطلاعات حساب را تأیید کنیم.") + '</p>'
+        target_handle = parse_qs(route.query).get("handle", [""])[0]
         body += form_html(action, field("handle", t("Profile address", "نشانی نمایه"),
-                                       attrs='maxlength="32" dir="ltr"') +
+                                       value=target_handle if ids.valid_handle(target_handle) else "", attrs='maxlength="32" dir="ltr"') +
                           '<label>' + t("What happened?", "چه اتفاقی افتاد؟") +
                           '<textarea dir="auto" name="reason" maxlength="1000" required></textarea></label>',
                           t("Send privately", "ارسال خصوصی"))

@@ -24,6 +24,7 @@ import features
 import contributions
 import copy_update
 import paper_work, paper_tasks, paragraph_restore
+import public_copies
 import account_ui, accounts, auth, identity, review, pseudonym, sandbox, outside, proposals, comments
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 try:
@@ -1993,25 +1994,24 @@ class Store:
                 raise Api(409, "Your copy changed. Check which paragraphs each claim belongs to.", changed=True)
             rel = files[0][0]
             fid = f"{root}/{rel}"
-            pages = False
             moderated = contributions.member(user) and c.get("kind") == "paper"
             if moderated:
                 if rel != c["doc"]:
                     raise Api(403, "Unknown manuscript")
                 th0, prev = {}, None
             else:
-                _l, _r, p = self.resolve(fid, user)
+                _, _, p = self.resolve(fid, user)
                 th0 = self.threads.load(fid)
                 prev = th0.get(c.get("change") or "")
-                pages = root in self.review_papers and features.enabled(self.cfg, "proposal_pages")
-                if pages:
-                    paper = self.review_papers[root]
-                    if (features.identity(user).ai or rel != paper["doc"] or c["slug"] != paper["slug"]
-                            or proposals.forbidden(fid, c["slug"], self.projects.get(root), p)):
-                        raise Api(403, "Unavailable")
-                    if any(x["kind"] == "change" and x.get("uid") == user["id"] and
-                           x["status"] in ("held", "open", "returned") and x != prev for x in th0.values()):
-                        raise Api(409, "You already have a proposal waiting on this paper.")
+            pages = root in self.review_papers and features.enabled(self.cfg, "proposal_pages")
+            if pages and not moderated:
+                paper = self.review_papers[root]
+                if (features.identity(user).ai or rel != paper["doc"] or c["slug"] != paper["slug"]
+                        or proposals.forbidden(fid, c["slug"], self.projects.get(root), p)):
+                    raise Api(403, "Unavailable")
+                if any(x["kind"] == "change" and x.get("uid") == user["id"] and
+                       x["status"] in ("held", "open", "returned") and x != prev for x in th0.values()):
+                    raise Api(409, "You already have a proposal waiting on this paper.")
             if prev and prev.get("number"):
                 if prev["status"] == "held":
                     raise Api(409, "Held for a first look")
@@ -2033,21 +2033,20 @@ class Store:
                 form = proposals.check_form(d, outstanding, self.privacy_warn)
             except proposals.Refused as e:
                 raise Api(e.code, e.msg, source_index=e.source_index)
-            numbered = title = None
+            if prev and prev.get("number") and prev["status"] in ("withdrawn", "decided"):
+                prev = None
+                prev_sugg = {}
+            cid = prev["id"] if prev else "x" + secrets.token_hex(3)
+            numbered = pages or (prev or {}).get("number")
+            if numbered:
+                first = next(u for u in us if u["key"] in outstanding)
+                title = proposals.one_line(d.get("title") or "", 140) or (prev or {}).get("title")
+                title = title or proposals.one_line(first["after"] or first["before"], 140) or form["summary"]
+                if self.privacy_warn(title):
+                    raise Api(422, "Remove private details from the title.")
             # Member intake pins the already flushed save. Failed attempts must
             # not append empty commits or unreviewed metadata to copy history.
             if not moderated:
-                if prev and prev.get("number") and prev["status"] in ("withdrawn", "decided"):
-                    prev = None
-                    prev_sugg = {}
-                cid = prev["id"] if prev else "x" + secrets.token_hex(3)
-                numbered = pages or (prev or {}).get("number")
-                if numbered:
-                    first = next(u for u in us if u["key"] in outstanding)
-                    title = proposals.one_line(d.get("title") or "", 140) or (prev or {}).get("title")
-                    title = title or proposals.one_line(first["after"] or first["before"], 140) or form["summary"]
-                    if self.privacy_warn(title):
-                        raise Api(422, "Remove private details from the title.")
                 pen = self.nm(user, root) if c.get("kind") == "paper" else c["pen"]
                 ai_line = ("AI-help: yes" + (f" ({form['ai_model']})" if form["ai_model"] else "")) if form["ai"] else None
                 msg = f"Sent for review: {form['summary']}\n\n" + "\n".join(trailers("copy", "request") + [f"Change-request: {cid}"] + ([ai_line] if ai_line else []))
@@ -2063,15 +2062,14 @@ class Store:
             if moderated:
                 if self.privacy_warn(head_clean):
                     raise Api(422, "Remove private details before sending.")
-                payload = dict(form=form, slug=c["slug"], doc=rel, base=c["base"], head=head,
+                payload = dict(title=title if numbered else None, form=form, slug=c["slug"], doc=rel, base=c["base"], head=head,
                                branch=c["branch"], copy=label, before=base_clean, after=head_clean,
                                paragraphs=[{k: u[k] for k in ("key","n","before","after")} for u in us2])
                 with accounts.connect(write=True) as db:
                     ticket, _ = contributions.admit(db, user, root, "proposal", payload, Api)
                 return dict(ok=True, id=ticket, held=True, paragraphs=len(us2), sent=1)
             result = self._share_proposal(user, fid, label, c, form, cid, head, files[0],
-                                          prev, prev_sugg, kept, done, fixes,
-                                          pages=pages, numbered=numbered, title=title)
+                                          prev, prev_sugg, kept, done, fixes, title if numbered else None)
             if proposals.update_entry(self.review_dir, label, change=cid, head=head) is None:
                 raise Api(404, "You have no copy")
             self.copies[label] = proposals.load(self.review_dir)[label]
@@ -2131,10 +2129,11 @@ class Store:
         writer = dict(contributor, role="reviewer", roles={root: "reviewer"}, roots=[root])
         snapshot = (sp["doc"], payload["before"], payload["after"], 0)
         self._share_proposal(writer, fid, payload["copy"], payload, payload["form"], ticket,
-                             payload["head"], snapshot, None, {}, {}, set())
+                             payload["head"], snapshot, None, {}, {}, set(), title=payload.get("title"))
         self.flush(fid)
 
-    def _share_proposal(self, user, fid, label, c, form, cid, head, snapshot, prev, prev_sugg, kept, done, fixes=None, pages=False, numbered=None, title=None):
+    def _share_proposal(self, user, fid, label, c, form, cid, head, snapshot, prev, prev_sugg, kept, done, fixes=None, title=None):
+        numbered = pages = bool(title)
         rel, base_clean, head_clean, n0 = snapshot
         ai_line = ("AI-help: yes" + (f" ({form['ai_model']})" if form["ai_model"] else "")) if form["ai"] else None
         _, _, p = self.resolve(fid, user)
@@ -2484,7 +2483,8 @@ def make_handler(store, port, public_host):
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("X-Robots-Tag", "noindex, nofollow")
             # no-referrer would also suppress the Origin of a form POST.
-            form = self.path.startswith("/account/") or proposal_page.ROUTE.fullmatch(urlparse(self.path).path)
+            form = (self.path.startswith("/account/") or proposal_page.ROUTE.fullmatch(urlparse(self.path).path)
+                    or public_copies.ROUTE.fullmatch(urlparse(self.path).path))
             self.send_header("Referrer-Policy", "same-origin" if form else "no-referrer")
             for k, v in headers:
                 self.send_header(k, v)
@@ -2694,6 +2694,10 @@ def make_handler(store, port, public_host):
             try:
                 self.guard()
                 u = urlparse(self.path)
+                if match := public_copies.ROUTE.fullmatch(u.path):
+                    if not limits.ok(("copies", self.client()), 60):
+                        raise Api(429, "Slow down")
+                    return public_copies.handle(self, store, match, self.user(), Api, require_decider)
                 if match := proposal_page.ROUTE.fullmatch(u.path):
                     return proposal_page.handle(self, store, match, self.user(), Api, require_decider)
                 if u.path == "/account/style.css":
@@ -2904,6 +2908,10 @@ def make_handler(store, port, public_host):
             try:
                 self.guard()
                 path = urlparse(self.path).path
+                if match := public_copies.ROUTE.fullmatch(path):
+                    if not limits.ok(("copies", self.client()), 60):
+                        raise Api(429, "Slow down")
+                    return public_copies.handle(self, store, match, self.user(), Api, require_decider)
                 if match := proposal_page.ROUTE.fullmatch(path):
                     if not limits.ok(("proposal", self.client()), 60):
                         raise Api(429, "Slow down")

@@ -7,6 +7,7 @@ import re
 from urllib.parse import parse_qs
 
 import auth
+import copy_publication
 import features
 import identity
 import marks
@@ -25,8 +26,18 @@ def published(store, paper, change, threads):
     if not features.enabled(store.cfg, "public_copies") or change["status"] == "held":
         return False
     copy = proposals.load(store.review_dir).get(change.get("copy"), {})
+    if copy.get("edition"):
+        # The admitted member ticket lives in intake, separate from the
+        # working copy's private change pointer. Require the exact branch too.
+        edition = copy["edition"]
+        if (edition.get("proposal") != change["id"] or edition.get("proposal_title") != change.get("title")
+                or copy.get("branch") != change.get("branch") or not any(
+                key == change["copy"] for key, _ in copy_publication.visible(store, paper, False))):
+            return False
+    elif copy.get("change") != change["id"]:
+        return False
     if not (copy.get("visibility") == "public" and copy.get("uid") == change["uid"]
-            and copy.get("root") == paper["label"] and copy.get("change") == change["id"]
+            and copy.get("root") == paper["label"]
             and copy.get("public_head") and copy["public_head"] == change.get("head")):
         return False
     if change["status"] == "withdrawn":
