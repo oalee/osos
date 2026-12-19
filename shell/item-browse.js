@@ -51,7 +51,7 @@
   if (!form) return
   // Keep the five areas one tap away while leaving the first title on a phone.
   const directory=document.querySelector('.guide .directory')
-  if (directory && !save && !directory.querySelector('summary')) {
+  if (directory && !directory.closest('.compact') && !save && !directory.querySelector('summary')) {
     const group=directory.parentElement
     const heading=group.querySelector('h2')
     const disclosure=document.createElement('details')

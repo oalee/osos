@@ -16,8 +16,9 @@ import unicodedata
 import zlib
 
 import items_index as items
+from item_browse import natural
 
-FOLD = str.maketrans('يكى۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩', 'یکی01234567890123456789', 'ـ')
+FOLD = str.maketrans('آيكى۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩', 'ایکی01234567890123456789', 'ـ')
 FIELDS = {**items.FACETS, 'person': 'people'}
 # Title-only suggestions and full search share the same index.
 SCHEMA = """
@@ -41,11 +42,11 @@ def fold(value):
     return ' '.join(re.findall(r'[^\W_]+', re.sub('[\u064b-\u065f\u0670]', '', text)))
 
 
-def terms(row):
+def terms(row,labels):
     titles = [row['title'], row.get('title_fa')]
     for alias in row.get('aliases', ()):
         titles.extend(alias)
-    return fold(' '.join(filter(None,titles))), fold(row['summary']+' '+(row.get('summary_fa') or ''))
+    return fold(' '.join(filter(None,titles))), fold(row['summary']+' '+(row.get('summary_fa') or ''))+' '+' '.join(labels)
 
 
 def bitmap(positions):
@@ -64,6 +65,7 @@ def compile_index(db, rows, today=None):
     cutoff = str(today-timedelta(days=items.CONFIG['recent_days']-1))
     db.execute('PRAGMA temp_store=MEMORY')
     db.executescript(SCHEMA)
+    searchable = {}
     choices, postings = {}, defaultdict(lambda:array('I'))
     directory = defaultdict(lambda:[0,0])
     checksum = zlib.crc32(str(today).encode())
@@ -82,12 +84,14 @@ def compile_index(db, rows, today=None):
         body = items.dump(r)
         checksum = zlib.crc32(body.encode(),checksum)
         db.execute('INSERT INTO item VALUES(?,?,?)',(pos,r['url'],body))
-        db.execute('INSERT INTO words(rowid,family,title,summary) VALUES(?,?,?,?)',(pos,kind,*terms(r)))
+        labels = []
         created = int((r['created'] or '0000-00-00').replace('-',''))
         db.execute('INSERT INTO ordering VALUES(?,?,?,?)',
                    (pos,-created,created or 99999999,-r['counts']['linked']))
         for tab in items.tabs_for(r,cutoff,str(today)):
             postings[kind,'tab',tab].append(pos)
+        if r['counts']['linked']:
+            postings[kind,'priority','linked'].append(pos)
         if r['pinned']:
             postings[kind,'priority','pinned'].append(pos)
         if r['needs']==['check']:
@@ -108,7 +112,12 @@ def compile_index(db, rows, today=None):
                         choices[pair] = (name,items.label('fa',name))
                     else:
                         choices[pair] = tuple(items.options([r],lang)[key][v] for lang in ('en','fa'))
+                    if key in ('area','topic','project','person'):
+                        searchable[pair] = fold(' '.join(choices[pair]))
+                if pair in searchable:
+                    labels.append(searchable[pair])
                 postings[pair].append(pos)
+        db.execute('INSERT INTO words(rowid,family,title,summary) VALUES(?,?,?,?)',(pos,kind,*terms(r,labels)))
     for pair,positions in postings.items():
         # A rare pen name should cost a few bytes even at the end of a release.
         packed = (b's'+positions.tobytes() if len(positions)<32 else b'd'+zlib.compress(bitmap(positions),1))
@@ -149,6 +158,10 @@ def positions(bits, after, limit, reverse=False):
 class Catalog:
     def __init__(self, db):
         self.db = db
+        def compare(a,b):
+            a,b = natural(a),natural(b)
+            return (a>b)-(a<b)
+        db.create_collation('human',compare)
         db.execute('PRAGMA query_only=ON')
         self.version = db.execute('SELECT version FROM snapshot').fetchone()[0]
         self.mask = lru_cache(256)(self._mask)
@@ -169,13 +182,51 @@ class Catalog:
         return {v:fa if lang=='fa' else en for v,en,fa in self.db.execute(
                 'SELECT value,en,fa FROM facet WHERE kind=? AND field=? LIMIT 81',(kind,key))}
 
-    def directory(self,kind,area,lang,after='',limit=40):
+    def directory(self,kind,area,lang,after='',limit=40,term=''):
+        label = 'fa' if lang=='fa' else 'en'
+        args = [kind,area]
+        where = "d.kind=? AND d.area=?"
+        if after:
+            row = self.db.execute(
+                f"SELECT d.total,f.{label} FROM directory d JOIN facet f ON f.kind=d.kind "
+                "AND f.field='topic' AND f.value=d.topic WHERE d.kind=? AND d.area=? AND d.topic=?",
+                (*args,after)).fetchone()
+            if not row:
+                raise ValueError('Unknown topic')
+            where += f" AND (-d.total,f.{label} COLLATE human,d.topic)>(?,?,?)"
+            args.extend([-row[0],row[1],after])
+        if fold(term):
+            where += " AND d.topic IN (SELECT value FROM names WHERE names MATCH ?)"
+            args.append(f'family:"{kind}" AND field:"topic" AND {{en fa}}:"{fold(term)}"*')
         rows = list(self.db.execute(
-            "SELECT d.topic,f.en,f.fa,d.total,d.opened FROM directory d JOIN facet f "
+            f"SELECT d.topic,f.{label},d.total,d.opened FROM directory d JOIN facet f "
             "ON f.kind=d.kind AND f.field='topic' AND f.value=d.topic "
-            "WHERE d.kind=? AND d.area=? AND d.topic>? ORDER BY d.topic LIMIT ?",
-            (kind,area,after,limit+1)))
-        return [(v,fa if lang=='fa' else en,n,opened) for v,en,fa,n,opened in rows[:limit]], len(rows)>limit
+            f"WHERE {where} ORDER BY d.total DESC,f.{label} COLLATE human,d.topic LIMIT ?",
+            (*args,limit+1)))
+        return rows[:limit],len(rows)>limit
+
+    def lookup(self,kind,field,lang,term,limit=20):
+        q = fold(term)
+        if field not in ('topic','project','area','person') or not q:
+            return {}
+        expr = f'family:"{kind}" AND field:"{field}" AND {{en fa}}:"{q}"*'
+        label = 'fa' if lang=='fa' else 'en'
+        return dict(self.db.execute(
+            f"SELECT value,{label} FROM facet WHERE kind=? AND field=? AND value IN "
+            f"(SELECT value FROM names WHERE names MATCH ?) ORDER BY {label} COLLATE human LIMIT ?",
+            (kind,field,expr,limit)))
+
+    def matches(self,kind,q,lang):
+        results = []
+        for field in ('area','topic','person','project'):
+            for value,title in self.lookup(kind,field,lang,q,1).items():
+                mask = self.mask(kind,field,value)
+                url = f'/{lang}/{kind}s/?{field}={value}'
+                if not mask & self.mask(kind,'tab','open'):
+                    url += '&tab=closed'
+                results.append(dict(title=title,url=url,count=mask.bit_count(),
+                                    category=items.label(lang,'People' if field=='person' else field)))
+        return results
 
     def _search(self,kind,q):
         if not q:
@@ -198,16 +249,7 @@ class Catalog:
         if len(q)<2 or len(q)>120:
             return []
         base = f'/{lang}/{kind}s/'
-        results = []
-        for field in ('area','topic','person','project'):
-            expr = f'family:"{kind}" AND field:"{field}" AND {{en fa}}:"{q}"*'
-            hit = self.db.execute('SELECT value FROM names WHERE names MATCH ? LIMIT 1',(expr,)).fetchone()
-            if hit:
-                v = hit[0]
-                en,fa = self.db.execute('SELECT en,fa FROM facet WHERE kind=? AND field=? AND value=?',
-                                        (kind,field,v)).fetchone()
-                results.append(dict(title=fa if lang=='fa' else en,url=base+'?'+field+'='+v,
-                                    category=items.label(lang,'People' if field=='person' else field)))
+        results = self.matches(kind,q,lang)
         # Bound prefix completion independently of how many items contain the word.
         expr = f'family:"{kind}" AND title:('+' AND '.join('"'+s+'"' for s in q.split())+'*)'
         titles = [self.data(i) for i, in self.db.execute('SELECT rowid FROM words WHERE words MATCH ? LIMIT 12',(expr,))]
@@ -257,6 +299,10 @@ class Catalog:
         if one('q').strip():
             base &= self.search(kind,fold(one('q')))
         filters = {}
+        if one('priority'):
+            if one('priority') not in ('pinned','linked'):
+                raise ValueError('Unknown priority')
+            filters['priority'] = self.mask(kind,'priority',one('priority'))
         for key in FIELDS:
             if key in params:
                 values = 0
@@ -275,7 +321,12 @@ class Catalog:
         selected = matches & tabs[tab]
         facets = {}
         for key in items.FACETS:
-            values = dict(list(self.labels(kind,key,lang).items())[:80])
+            if one('lookup'):
+                if key!=one('lookup'):
+                    continue
+                values = self.lookup(kind,key,lang,one('term'))
+            else:
+                values = dict(list(self.labels(kind,key,lang).items())[:80])
             for v in params.get(key,[]):
                 if v not in values:
                     record = self.db.execute('SELECT en,fa FROM facet WHERE kind=? AND field=? AND value=?',

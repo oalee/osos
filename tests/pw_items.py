@@ -79,6 +79,7 @@ def run(browser,dist,lang,width):
             expect(p.locator('#chips button')).to_have_count(1)
             p.click('#chips button')
         p.fill('[name=q]','يك پاسخ يكتا' if lang=='fa' else 'unique closed')
+        p.locator('[name=q]').press('Enter')
         p.locator('.item-total a[href*="tab=closed"]').click()
         expect(p.locator('.item-row')).to_have_count(1)
     url = base+'ideas/?area=science&needs=sources&sort=new&page=4'
