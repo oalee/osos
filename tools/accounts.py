@@ -25,8 +25,10 @@ def export(db, repo):
                                         "-c", "commit.gpgsign=false", *args], text=True, env=env)
     if Path(git("rev-parse", "--show-toplevel").strip()) != repo or git("status", "--porcelain"):
         raise ValueError("Use a clean dedicated checkout")
-    for uid, handle, name, about, fa, test, deleted, listed in db.execute(
-            "SELECT id,handle,display_name,about,about_fa,test,deleted,listed FROM accounts WHERE dirty AND NOT pending"):
+    for uid, handle, name, about, fa, test, deleted, listed, removed in db.execute(
+            """SELECT id,handle,display_name,about,about_fa,test,deleted,listed,removed
+               FROM accounts LEFT JOIN self_registered ON uid=id
+               WHERE dirty AND NOT pending AND (uid IS NULL OR admitted OR removed)"""):
         if not ids.valid_handle(handle) or not ids.public(name, 60):
             raise ValueError("Invalid public account")
         path = repo/"site/people"/(handle+".yml")
@@ -39,7 +41,7 @@ def export(db, repo):
                     projects=ids.public_projects(db, uid), test=bool(test),
                     role="Test account" if test else "Contributor",
                     show=dict(commits=True, pages=False, records=False, hours=False, finances=False))
-        if deleted and name == ids.FORMER:
+        if removed or (deleted and name == ids.FORMER):
             if path.exists():
                 git("rm", "-q", "--", str(path))
         else:
@@ -48,7 +50,8 @@ def export(db, repo):
         if git("diff", "--cached", "--name-only"):
             git("-c","user.name=OSOS Platform","-c","user.email=platform@invalid",
                 "commit","-q","-m",f"Profile credited to {name}\n\nAI draft, not reviewed by a person.", "--", str(path))
-        db.execute("UPDATE accounts SET dirty=0 WHERE handle=?", (handle,))
+        if not removed:
+            db.execute("UPDATE accounts SET dirty=0 WHERE handle=?", (handle,))
 
 
 def preview(source, target):
