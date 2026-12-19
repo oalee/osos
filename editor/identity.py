@@ -92,6 +92,17 @@ def upgrade(db):
             enroll(db, u)
 
 
+def bind_profile(db, uid, handle):
+    """Only trusted grants or the offline operator supply this association."""
+    if not valid_handle(handle):
+        raise Refused
+    db.execute("""CREATE TABLE IF NOT EXISTS profile_owners(
+               handle TEXT PRIMARY KEY, uid TEXT UNIQUE NOT NULL REFERENCES accounts(id))""")
+    db.execute("INSERT OR IGNORE INTO profile_owners VALUES(?,?)", (handle, uid))
+    if not account_names.owns(db, uid, handle):
+        raise Refused
+
+
 def enroll(db, u):
     uid = u["id"]
     flags = u.get("flags") or {}
@@ -102,6 +113,8 @@ def enroll(db, u):
     ai = bool(flags.get("ai") or u.get("ai"))
     db.execute("INSERT INTO accounts(id,created,disabled,test,ai) VALUES(?,?,?,?,?)",
                (uid, time.time(), disabled, test, ai))
+    if u.get("profile_id"):
+        bind_profile(db, uid, u["profile_id"])
     db.executemany("INSERT INTO roles VALUES(?,?,?)",
                    [(uid, p, u["role"]) for p in set(u["roots"])])
     if not u.get("spent") and not disabled and not ai:
@@ -193,12 +206,30 @@ def reset(db, uid, password):
     return codes
 
 
+def claim_page(db, uid, handle):
+    import yaml
+    if not valid_handle(handle):
+        raise Refused
+    path = account_names.ROOT / "site/people" / (handle + ".yml")
+    if not account_names.owns(db, uid, handle) or path.is_symlink() or not path.is_file():
+        raise Refused
+    page = yaml.safe_load(path.read_text())
+    if page.get("id") != handle or page.get("platform_account"):
+        raise Refused
+    db.execute("""UPDATE accounts SET about=coalesce(nullif(about,''),?),
+                  about_fa=coalesce(nullif(about_fa,''),?) WHERE id=?""",
+               (biography(page.get("about", "")), biography(page.get("about_fa", "")), uid))
+    return page
+
+
 def provision(db, uid, handle, display_name, password, test=False):
     name = public(display_name, 40)
     if not name or not valid_handle(handle):
         raise Refused
-    if not account_names.reserve(db, uid, name) or not account_names.reserve(db, uid, handle):
+    if not account_names.reserve(db, uid, name) or not account_names.reserve(db, uid, handle, handle=True):
         raise Refused
+    if account_names.owns(db, uid, handle):
+        claim_page(db, uid, handle)
     if not db.execute("""UPDATE accounts SET handle=?, display_name=?, login_name=?, test=max(test,?),dirty=1
                        WHERE id=? AND handle IS NULL""",
                       (handle, name, account_names.login_key(name), int(test), uid)).rowcount:

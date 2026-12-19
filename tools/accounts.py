@@ -1,5 +1,7 @@
 """Offline platform account administration. Use a stopped, private snapshot."""
 import argparse
+import json
+import yaml
 from contextlib import closing
 import tempfile
 import os
@@ -18,7 +20,6 @@ import account_fixtures
 
 def export(db, repo):
     """Dedicated profile checkout only. Never publish or push."""
-    import yaml
     def git(*args):
         env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
         return subprocess.check_output(["git", "-C", repo, "-c", "core.hooksPath=/dev/null",
@@ -32,13 +33,19 @@ def export(db, repo):
         path = repo/"site/people"/(handle+".yml")
         if path.is_symlink() or (path.exists() and path.stat().st_nlink != 1) or path.resolve().parent != repo.resolve()/"site/people":
             raise ValueError("Unsafe profile destination")
-        if path.exists() and not yaml.safe_load(path.read_text()).get("platform_account"):
+        existing = yaml.safe_load(path.read_text()) if path.exists() else {}
+        curated = path.exists() and not existing.get("platform_account")
+        if curated and (existing.get("id") != handle or not ids.account_names.owns(db, uid, handle)):
             raise ValueError("Reserved profile")
         data = dict(id=handle, platform_account=True, display_name=name, pseudonym=True, former=bool(deleted),
                     about=ids.biography(about), about_fa=ids.biography(fa), listed=bool(listed),
                     projects=ids.public_projects(db, uid), test=bool(test),
                     role="Test account" if test else "Contributor",
                     show=dict(commits=True, pages=False, records=False, hours=False, finances=False))
+        if curated:
+            # Keep editorial visibility settings and the static reservation.
+            data.pop("platform_account")
+            data.update({k: existing[k] for k in ("show", "role", "pseudonym") if k in existing})
         if deleted and name == ids.FORMER:
             if path.exists():
                 git("rm", "-q", "--", str(path))
@@ -72,9 +79,37 @@ def preview(source, target):
     print(f"Dry run, {total} accounts, {usable} setup codes. Initial upgrade expires sessions. Spent links require renewal.")
 
 
+def rename(db, account, handle, owners=None):
+    row = db.execute("""SELECT id,profile FROM accounts JOIN grants ON uid=id
+                        WHERE handle=? AND NOT deleted AND NOT pending""", (account,)).fetchone()
+    if not row or not ids.valid_handle(handle):
+        raise ids.Refused
+    uid, raw = row
+    grant = json.loads(raw)
+    if grant["id"] != uid or not ids.person(db, uid):
+        raise ids.Refused
+    if owners:
+        # A reviewed private index from before signup, never a current pen name.
+        if json.loads(owners.read_text()).get(handle) != uid:
+            raise ids.Refused
+        ids.bind_profile(db, uid, handle)
+    page = ids.claim_page(db, uid, handle)
+    name = ids.public(page["display_name"], 40)
+    if not (ids.account_names.reserve(db, uid, handle, handle=True)
+            and ids.account_names.reserve(db, uid, name)):
+        raise ids.Refused
+    db.execute("""UPDATE accounts SET handle=?,display_name=?,login_name=?,dirty=1 WHERE id=?""",
+               (handle, name, ids.account_names.login_key(name), uid))
+    grant.update(account=handle, name=name)
+    db.execute("UPDATE grants SET profile=? WHERE uid=?", (json.dumps(grant), uid))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["migrate","create-author","invite","testusers","export"])
+    parser.add_argument("command", choices=["migrate","create-author","invite","testusers","export","rename"])
+    parser.add_argument("--account", help="Current handle on the stopped store")
+    parser.add_argument("--to-profile", help="Existing public profile id")
+    parser.add_argument("--owners", type=Path, help="Private JSON mapping profile ids to verified migration grant keys")
     parser.add_argument("--db", default=accounts.DB, type=Path)
     parser.add_argument("--source", type=Path, help="legacy JSON snapshot for new database")
     parser.add_argument("--apply", action="store_true")
@@ -86,6 +121,22 @@ def main():
     a = parser.parse_args()
     if not a.db:
         parser.error("--db or OSOS_EDITOR_DB required")
+    if a.command == "rename":
+        if not a.account or not a.to_profile:
+            parser.error("--account and --to-profile required")
+        try:
+            if a.apply:
+                with accounts.connect(a.db, True) as db:
+                    rename(db, a.account, a.to_profile, a.owners)
+            else:
+                with closing(sqlite3.connect(":memory:")) as db:
+                    with closing(sqlite3.connect(a.db.resolve().as_uri()+"?mode=ro", uri=True)) as source:
+                        source.backup(db)
+                    rename(db, a.account, a.to_profile, a.owners)
+        except (ValueError, sqlite3.IntegrityError):
+            parser.error("Profile claim refused. Check ownership, account state and name reservations.")
+        print("Applied" if a.apply else "Dry run", a.account, "->", a.to_profile)
+        return
     if a.command == "migrate":
         if not a.apply:
             return preview(a.source, a.db)
