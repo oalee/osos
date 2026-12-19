@@ -37,7 +37,8 @@ except Exception:   # the word list is optional for the editor; publishing refus
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-import marks, inbox, decisions, proposal_page, release_status, review_session, following, sentence_review
+import sentence_review
+import marks, inbox, decisions, proposal_page, release_status, review_session, following
 from say import reader_reports, join_requests, receipts
 
 REPORT_FORMS = {"/api/reader-reports/form", "/api/reader-reports/status"}
