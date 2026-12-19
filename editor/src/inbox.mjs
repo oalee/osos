@@ -6,6 +6,7 @@ const words = {
   delivery: ['Scheduled decisions appear on site on'],
   aiOnly: ['AI-assisted only'], allGroups: ['All groups'],
   title: ['For you', 'برای شما'], waiting: ['Waiting for you', 'منتظر شما'], yours: ['Yours', 'کارهای شما'],
+  caughtUp: ['Nothing waiting for review'], checkLater: ['New proposals will appear here. You can close the inbox.'],
   sequential: ['Read proposals one at a time'], following: ['Following'], item: ['Item updated'],
   paper: ['Paper updated'],
   answerReviews: ['Answer review points'], assessResults: ['Assess reproduction reports'],
@@ -373,16 +374,21 @@ export function forYou({ api, el, wordParts, navigate, name, fa, count, review }
       }
     }
     if (page === 'waiting' && data.review_order?.length && review) {
-      const start = button(w('sequential'), () => {
+      const start = button(w('sequential') + ' (' + data.review_order.length + ')', () => {
         const host = el('section', {lang:'en', dir:'ltr', class:'fy-review'});
         body.replaceChildren(host);
         return review(data.review_order, host, async () => {
           await load(true);
-          body.querySelector('.fy-start, button')?.focus();
+          (body.querySelector('.fy-start, button') || tabs.querySelector('button'))?.focus();
         });
       });
-      start.className += ' fy-start';
+      start.className = 'btn primary fy-start';
       body.append(start);
+    }
+    if (page === 'waiting' && data.review_available && !data.review_order?.length &&
+        !waitingCount() && !data.errors.length && !data.undo?.length && !data.digest?.length && !data.pauses) {
+      body.append(el('div', {class:'rq-empty'}, el('h3', {}, w('caughtUp')), line(w('checkLater'))));
+      return;
     }
     if (page === 'waiting' && data.lanes) {
       panel.scrollTop = 0;
@@ -394,7 +400,7 @@ export function forYou({ api, el, wordParts, navigate, name, fa, count, review }
       body.append(el('label', {}, check, ' ', w('sentOnly')));
       if (sentOnly) rows = rows.filter(r => r.state === 'sent');
     }
-    if (!rows.length && !data.errors.length && !(page === 'waiting' && firstLooks())) body.append(line(w(page === 'waiting' ? 'empty' : 'none')));
+    if (!rows.length && !data.errors.length && !(page === 'waiting' && (firstLooks() || data.review_order?.length))) body.append(line(w(page === 'waiting' ? 'empty' : 'none')));
     for (const row of rows) {
       if (page === 'following') {
         const entry = button(w(row.kind) + ' · ' + (fa && row.title_fa || row.title), async () => {

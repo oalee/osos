@@ -1,52 +1,58 @@
-import { sentenceReview } from './sentence-review.mjs';
-
-// A run owns only the original addresses and progress. Fetch the words afresh.
-export function reviewSession({ order, host, api, el, wordMarks, back, ui }) {
+// Keep the original queue order, but always fetch the words and grants afresh.
+export function reviewSession({ order, host, api, el, wordParts, back, ui }) {
   const rows = order.map(({fid, tid}) => ({fid, tid, state: 'new'}));
-  const button = (text, onclick) => el('button', { type: 'button', class: 'btn', onclick }, text);
   const line = text => el('p', {dir:'auto'}, text);
+  const button = (text, onclick, key, primary = false) => el('button', {
+    type:'button', class:primary ? 'btn primary' : 'btn', onclick, 'aria-keyshortcuts':key
+  }, text, key ? el('kbd', {'aria-hidden':'true'}, key) : null);
   let index = 0, generation = 0, watch;
   function stopChecking() {
     watch?.abort();
     watch = null;
+    host.onkeydown = null;
   }
-  const heading = text => {
+  function heading(text) {
     const title = el('h3', {tabindex:'-1'}, text);
     host.replaceChildren(title);
     title.focus();
-  };
+    host.closest?.('dialog')?.scrollTo(0, 0);
+  }
   function progress() {
     const count = state => rows.filter(r => r.state === state).length;
-    return count('done') + ' done · ' + count('skipped') + ' skipped · ' +
-      (rows.length - count('done') - count('closed')) + ' remaining';
+    const done = count('done'), skipped = count('skipped');
+    const left = rows.length - done - count('closed');
+    return ui`${done} done · ${skipped} skipped · ${left} remaining`;
   }
+  const exit = () => { stopChecking(); ++generation; return back(); };
   function next() {
     stopChecking();
     ++index;
     if (index < rows.length) return read();
-    heading('End of this list · ' + progress());
-    host.append(button('Back to the list', () => { stopChecking(); return back(); }));
-  }
-  function navigation(row) {
-    host.append(button('Skip for now', () => { row.state = 'skipped'; return next(); }),
-      button('Back to the list', () => { stopChecking(); return back(); }));
+    heading(ui('End of this list') + ' · ' + progress());
+    host.append(line(rows.some(row => row.state === 'skipped')
+      ? ui('Skipped proposals are still in your inbox.')
+      : ui('You’ve reached the end of these proposals.')),
+      button(ui('Back to the list'), exit));
   }
   async function read() {
     const row = rows[index], ticket = ++generation;
     const url = 'api/inbox?' + new URLSearchParams({id:row.fid, review:row.tid});
-    const active = () => host.isConnected && ticket === generation;
+    const dialog = host.closest?.('dialog');
+    const active = () => host.isConnected && ticket === generation && (!dialog || dialog.open);
+    const skip = () => { row.state = 'skipped'; return next(); };
+    const stale = ui('The text or decision changed. Refresh before deciding.');
     function freeze(message) {
       stopChecking();
       ++generation;
       heading(message);
-      host.append(button('Refresh this change', read));
-      navigation(row);
+      host.append(button(ui('Refresh this change'), read), button(ui('Skip for now'), skip),
+        button(ui('Back to the list'), exit));
     }
-    host.replaceChildren(line('Loading…'));
+    host.replaceChildren(line(ui('Loading…')));
     let item;
     try { item = await api(url); }
     catch {
-      if (active()) freeze('This proposal could not be opened.');
+      if (active()) freeze(ui('This proposal could not be opened.'));
       return;
     }
     if (!active()) return;
@@ -55,73 +61,192 @@ export function reviewSession({ order, host, api, el, wordMarks, back, ui }) {
       return next();
     }
     row.state = 'viewed';
-    // Recheck on tab return. The server independently checks every write
-    // under the save lock, including edits made while this tab has focus.
+    // The server also checks the exact revision under the save lock.
     watch = new AbortController();
     const {signal} = watch;
     globalThis.addEventListener?.('focus', async () => {
       if (!active()) return stopChecking();
       try {
         const latest = await api(url);
-        if (!signal.aborted && active() && latest.revision !== item.revision)
-          freeze('The text or decision changed. Refresh before deciding.');
+        if (!signal.aborted && active() && latest.revision !== item.revision) freeze(stale);
       } catch {
-        if (!signal.aborted && active()) freeze('This proposal could not be opened.');
+        if (!signal.aborted && active()) freeze(ui('This proposal could not be opened.'));
       }
     }, {signal});
-    host.closest?.('dialog')?.addEventListener('close', stopChecking, {signal});
+    dialog?.addEventListener('close', stopChecking, {signal});
     const edits = item.paragraphs.filter(p => p.state === 'open');
+    let saving = false;
+    async function decide(edit, status, reason, sentences) {
+      if (saving || !active() || signal.aborted) return;
+      saving = true;
+      stopChecking();
+      host.replaceChildren(line(ui('Saving…')));
+      try {
+        await api('api/changedecide', {id:row.fid, proposal:row.tid, review_revision:item.revision,
+          status, reason, ...(status === 'returned' ? {} : {tids:[edit.id], shown:{[edit.id]:edit.after}}),
+          ...(sentences ? {sentences, sentence_revision:item.revision} : {})});
+        if (!active()) return;
+        if (status === 'returned') { row.state = 'done'; return next(); }
+        return read();
+      } catch (e) {
+        if (active()) freeze(e.status === 409 ? stale : e.status === 422 ?
+          ui('Check the reason for private details before trying again.') :
+          ui('Could not confirm the decision. Refresh before deciding.'));
+      }
+    }
+
     function show(i) {
-      heading('Change ' + (index + 1) + ' of ' + rows.length + ' · ' + progress());
-      navigation(row);
-      host.append(line(row.fid.split('/')[0] + ' · ' + (item.test_account ? ui('Test account') + ' · ' : '') + item.author + ' · Round ' + item.sent +
-        (item.ai ? ' · Written with AI' : '')), line(item.summary));
+      heading(ui`Change ${index + 1} of ${rows.length}` + ' · ' + progress());
+      const history = item.previous == null ? ui('History unavailable') :
+        item.previous === 0 ? ui('First proposal on this paper') :
+        item.previous === 1 ? ui('1 earlier proposal on this paper') :
+        ui`${item.previous} earlier proposals on this paper`;
+      const target = item.target;
+      const meta = el('div', {class:'rq-meta'},
+        el('span', {}, el('bdi', {}, row.fid.split('/')[0]), ' · ', ui`Round ${item.sent}`),
+        el('span', {class:target?.late ? 'rq-late' : ''}, target ?
+          (target.late ? ui('Past target') : ui('Reply by')) + ' ' + target.due + ' · ' + ui`${target.days} days`
+          : ui('No response target set')));
+      host.append(meta, el('h4', {dir:'auto'}, item.summary),
+        el('p', {}, el('bdi', {}, item.author), ' · ', history,
+          item.test_account ? ' · ' + ui('Test account') : null, item.ai ? ' · ' + ui('Written with AI') : null));
       if (item.number) host.append(el('a', {target:'_blank', rel:'noopener',
-        href:'/edit/en/papers/' + item.slug + '/changes/' + item.number + '/'}, 'Read the proposal and advice'));
+        href:'/edit/en/papers/' + item.slug + '/changes/' + item.number + '/'}, ui('Read the proposal and advice')));
       for (const claim of item.claims) {
-        host.append(line([claim.state === 'open' ? 'Unresolved claim' : claim.state, claim.statement,
-          claim.evidence === 'needs' ? 'Evidence needed' : claim.source, claim.source_url, claim.settle]
+        host.append(line([claim.state === 'open' ? ui('Unresolved claim') : ui(claim.state), claim.statement,
+          claim.evidence === 'needs' ? ui('Evidence needed') : claim.source, claim.source_url, claim.settle]
           .filter(Boolean).join(' · ')));
       }
-      if (!edits.length) {
-        host.append(line('No open edits. Check the unresolved claims before moving on.'));
+      const edit = edits[i];
+      const nav = el('div', {class:'rq-nav'}, button(ui('Back to the list'), exit),
+        button(ui('Skip for now'), skip, 'S'));
+      const actions = el('div', {class:'rq-actions'});
+      const keys = {s:skip};
+      host.onkeydown = event => {
+        if (event.defaultPrevented || event.isComposing || event.repeat || event.ctrlKey || event.metaKey ||
+            event.altKey || event.shiftKey || event.target.isContentEditable ||
+            event.target.matches('textarea, input, select')) return;
+        const run = event.key.length === 1 && keys[event.key.toLowerCase()];
+        if (run) { event.preventDefault(); run(); }
+      };
+      if (!edit) {
+        host.append(line(ui('No open edits. Check the unresolved claims before moving on.')), nav);
         return;
       }
-      const edit = edits[i];
-      host.append(el('h4', {}, 'Paragraph ' + edit.n + ' · ' + edits.length + ' open out of ' + item.paragraphs.length));
-      if (edit.conflict || edit.unplaced) host.append(line(edit.unplaced ? 'Lost its place.' :
-        edit.beside ? 'Conflict. Accepting adds a paragraph beside the current one.' : 'Conflict. Compare both wordings.'));
+      const step = el('div', {class:'rq-step'}, el('strong', {},
+        edit.n ? ui`Paragraph ${edit.n}` : ui('Proposed edit'), ' · ', ui`${edits.length} of ${item.paragraphs.length} open`));
+      if (edits.length > 1) {
+        keys.n = () => show((i + 1) % edits.length);
+        step.append(button(ui('Next edit'), keys.n, 'N'));
+      }
+      host.append(step);
+      if (edit.conflict || edit.unplaced) host.append(line(edit.unplaced ? ui('Lost its place.') :
+        edit.beside ? ui('Conflict. Accepting adds a paragraph beside the current one.') : ui('Conflict. Compare both wordings.')));
       const before = edit.theirs ?? edit.before, after = edit.mine ?? edit.after;
-      host.append(el('div', {class:'pside before'}, 'Current', wordMarks(before, after, 'rm', 'removed')),
-        el('div', {class:'pside after'}, 'Proposed', wordMarks(before, after, 'ad', 'added')));
+      const parts = wordParts(before || '', after || '');
+      const side = (title, text, cls, type) => el('div', {class:'pside'},
+        el('span', {class:'plabel'}, title), text ? el('p', {class:'ptext', dir:'auto'},
+          ...parts.map(p => p[type] ? el(p.removed ? 'del' : 'ins', {class:cls}, p.value)
+            : p.added || p.removed ? null : p.value)) : line(ui('No text')));
+      host.append(el('div', {class:'rq-diff'}, side(ui('Current'), before, 'rm', 'removed'),
+        side(ui('Proposed'), after, 'ad', 'added')));
       if (edit.links_before?.length || edit.links_after?.length) {
-        host.append(line('Current links · ' + (edit.links_before?.join(' ') || 'None')),
-          line('Proposed links · ' + (edit.links_after?.join(' ') || 'None')));
+        host.append(line(ui('Current links') + ' · ' + (edit.links_before?.join(' ') || ui('None'))),
+          line(ui('Proposed links') + ' · ' + (edit.links_after?.join(' ') || ui('None'))));
       }
-      const reason = el('textarea', {maxlength:300, dir:'auto', 'aria-label':'Reason for declining'});
-      async function decide(status, sentences, reasonText) {
-        if (!active()) return;
-        const note = reasonText || reason.value.trim();
-        if (status === 'rejected' && !note) { reason.focus(); return; }
-        stopChecking();
-        host.replaceChildren(line('Saving…'));
-        try {
-          await api('api/changedecide', {id:row.fid, proposal:row.tid, review_revision:item.revision,
-            status, tids:[edit.id], shown:{[edit.id]:edit.after}, reason:status === 'accepted' ? undefined : note,
-            ...(sentences ? {sentences, sentence_revision:item.revision} : {})});
-          if (active()) return read();
-        } catch (e) {
-          if (active()) freeze(e.status === 409 ? 'The text or decision changed. Refresh before deciding.' :
-            'Could not confirm the decision. Refresh before deciding.');
-        }
+
+      function offer(key, label, status) {
+        const open = () => {
+          const cancel = () => { show(i); host.querySelector?.('[aria-keyshortcuts="' + key + '"]')?.focus(); };
+          const form = decisionForm({el, ui, button, edit, status, cancel, decide});
+          actions.replaceChildren(form);
+          step.querySelector?.('button')?.setAttribute('disabled', '');
+          nav.hidden = true;
+          host.onkeydown = event => {
+            if (event.isComposing || event.repeat || event.defaultPrevented) return;
+            if (event.key === 'Escape') { event.preventDefault(); cancel(); }
+            if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+              event.preventDefault();
+              form.requestSubmit();
+            }
+          };
+          form.querySelector('input, textarea, button').focus();
+          form.scrollIntoView({block:'nearest'});
+        };
+        keys[key.toLowerCase()] = open;
+        actions.append(button(label, open, key, status === 'accepted'));
       }
-      if (edit.choices) host.append(sentenceReview(el, ui, edit.choices,
-        (indices, why) => decide('partial', indices, why)));
-      if (!edit.unplaced) host.append(button(edit.beside ? 'Keep both · 1 edit' : 'Accept 1 edit', () => decide('accepted')));
-      host.append(el('label', {}, 'Reason for declining', reason), button('Decline 1 edit', () => decide('rejected')));
-      if (edits.length > 1) host.append(button('Next difference', () => show((i + 1) % edits.length)));
+      if (!edit.unplaced) offer('A', edit.beside ? ui('Keep both') : ui('Accept'), 'accepted');
+      if (!edit.unplaced && edit.choices?.length) offer('P', ui('Accept part'), 'partial');
+      if (item.can_return) offer('R', ui('Ask for changes'), 'returned');
+      offer('D', ui('Decline'), 'rejected');
+      host.append(actions, nav);
     }
     show(0);
   }
   return read();
+}
+
+function decisionForm({el, ui, button, edit, status, cancel, decide}) {
+  const partial = status === 'partial', ask = status === 'returned', accept = status === 'accepted';
+  const label = partial ? ui('Accept checked changes and decline the rest') : ask ? ui('Send request') :
+    accept ? (edit.beside ? ui('Keep both paragraphs') : ui('Accept 1 edit')) : ui('Decline 1 edit');
+  const message = el('p', {role:'alert'});
+  const form = el('form', {class:'rq-form'}, el('strong', {},
+    partial ? ui('Check the changes to accept. The others will be declined.') :
+    ask ? ui('Return the whole proposal for a new round. No edits will be applied.') :
+    ui('This decision takes effect immediately and applies only to this edit.')));
+  const checks = partial ? edit.choices.map(({before, after}) => {
+    const input = el('input', {type:'checkbox'});
+    form.append(el('label', {class:'rq-choice'}, input, el('span', {},
+      before ? el('del', {dir:'auto'}, before) : null, ' ', after ? el('ins', {dir:'auto'}, after) : null)));
+    return input;
+  }) : [];
+  const reason = el('textarea', {dir:'auto', maxlength:300, rows:3});
+  if (!accept) {
+    const templates = ask ? [
+      [ui('Source'), ui('Please add a source that supports this claim.')],
+      [ui('Clarity'), ui('Please explain this term for a reader new to the topic.')],
+      [ui('Scope'), ui('Please send the unrelated change as a separate proposal.')]
+    ] : [
+      [ui('Evidence'), ui('The cited evidence does not support this wording.')],
+      [ui('Clarity'), ui('The current wording makes the distinction clearer.')],
+      [ui('Scope'), ui('This goes beyond the scope of this section.')]
+    ];
+    const select = el('select', {'aria-label':ui('Reason templates')},
+      el('option', {value:''}, ui('Insert a reason…')),
+      ...templates.map(([name, text]) => el('option', {value:text}, name)));
+    select.onchange = () => {
+      const text = select.value;
+      select.value = '';
+      if (!text) return;
+      const value = [reason.value.trim(), text].filter(Boolean).join(' ');
+      if (value.length > 300) message.textContent = ui('Shorten the reason to insert this text.');
+      else { reason.value = value; message.textContent = ''; }
+      reason.focus();
+    };
+    form.append(select, el('label', {}, ask ? ui('What should the contributor change?') :
+      partial ? ui('Reason for declining the other changes') : ui('Reason for declining'), reason),
+      el('small', {}, ui('The contributor can read this. Leave out private details.')));
+  }
+  const submit = el('button', {type:'submit', class:'btn primary', 'aria-keyshortcuts':'Control+Enter Meta+Enter'}, label);
+  form.append(message, el('div', {class:'rq-buttons'}, submit, button(ui('Cancel'), cancel)),
+    el('small', {class:'rq-hint'}, ui('Ctrl or ⌘ + Enter to confirm · Esc to cancel')));
+  form.onsubmit = event => {
+    event.preventDefault();
+    const indices = checks.flatMap((c, i) => c.checked ? [i] : []);
+    if (partial && (!indices.length || indices.length === checks.length)) {
+      message.textContent = ui('Choose some changes to accept and some to decline.');
+      checks[0].focus();
+      return;
+    }
+    if (!accept && !/[\p{L}\p{N}]/u.test(reason.value)) {
+      message.textContent = ui('Give a short reason.');
+      reason.focus();
+      return;
+    }
+    submit.disabled = true;
+    return decide(edit, status, accept ? undefined : reason.value.trim(), partial ? indices : undefined);
+  };
+  return form;
 }
