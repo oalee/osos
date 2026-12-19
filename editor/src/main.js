@@ -500,13 +500,14 @@ async function decideChange(ids, status_, reason, selection) {
   if (!(await flushSave())) { toast(ui('Your last changes are not saved yet. Try again in a moment.'), 'warn'); return false; }
   const shown = Object.fromEntries(ids.map((i) => [i, (th(i) || {}).new_plain || '']));
   let r;
-  try { r = await api('api/changedecide', { id: S.id, status: status_, tids: ids, reason: reason || undefined, shown, ...selection }); }
+  try { r = await api('api/changedecide', { id: S.id, version: S.version, status: status_, tids: ids, reason: reason || undefined, shown, ...selection }); }
   catch (e) {
     toast(e.message, 'err');
     if (e.status === 409) { try { const f = await api('api/file?id=' + encodeURIComponent(S.id)); setThreads(f.threads || []); if (!S.live) adopt(f.text, f.version); } catch { /* keep what is shown */ } }
     return false;
   }
   setThreads(r.threads); if (!S.live) adopt(r.text, r.version);
+  if (!r.undo) { toast(ui('Accepted'), 'ok'); return true; }
   toast(selection ? ui('Accepted in part') : ui`${ids.length} change${ids.length === 1 ? '' : 's'} ${status_ === 'accepted' ? ui('accepted') : ui('declined')}.`, 'ok', { label: ui('Undo'), fn: async () => {
     try { const u = await api('api/changeundo', { id: S.id, token: r.undo }); setThreads(u.threads); if (!S.live) adopt(u.text, u.version); toast(ui('Undone.'), 'ok'); } catch (e) { toast(e.message, 'err'); }
   } });
@@ -1198,7 +1199,9 @@ function paintChanges() {
         linkNote(t) || '', claimLines(t) || '', sentenceResults(el, ui, t.sentences),
         !S.reviewer && t.choices ? sentenceReview(el, ui, t.choices, (sentences, reason) =>
           decideChange([t.id], 'partial', reason, {sentences, sentence_revision:t.sentence_revision})) : null,
-        st ? el('div', { class: 'chstate' }, st) : S.reviewer || t.status !== 'open' ? null : el('div', { class: 'row' }, ...buttons));
+        st ? el('div', { class: 'chstate' }, st) : t.status !== 'open' ? null :
+          S.reviewer ? (t.can_accept_part ? buttons.find(b => b.classList.contains('ch-accept')) : null) :
+          el('div', { class: 'row' }, ...buttons));
       card.append(row);
     });
     if (allable.length > 1 && !S.reviewer) card.append(el('div', { class: 'row' }, el('button', { class: 'btn primary ch-all', onclick: () => decideChange(allable.map((t) => t.id), 'accepted') }, ui`Accept all (${allable.length})`)));
