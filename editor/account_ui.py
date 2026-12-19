@@ -13,6 +13,7 @@ from urllib.parse import parse_qs, urlencode, urlparse
 import accounts
 import auth
 import contributions
+import plain_texts
 import identity as ids
 
 SESSION = "__Host-osos_session"
@@ -100,6 +101,9 @@ def invitation_info(setup, t):
 
 
 def destination(value, fallback, store=None):
+    if (value == "/edit/?lang=fa&paper=farsi-texts" and store
+            and plain_texts.LABEL in getattr(store, "review_papers", {})):
+        return value
     match = re.fullmatch(r"/edit/#fork=([a-z0-9-]+)&lang=(en|fa)", value)
     if store and match and any(sp["slug"] == match[1] for _, sp in contributions.spaces(store)):
         return value
@@ -360,6 +364,9 @@ def page(request, route, store, api_error):
         if contributions.moderators(store, user):
             body += link("inbox", t("For you · Contributor inbox", "برای شما · صندوق مشارکت‌ها")) + " · "
         body += link("report", t("Report an account", "گزارش یک حساب"))
+        if (plain_texts.LABEL in getattr(store, "review_papers", {})
+                and store.can_open(user, plain_texts.LABEL)):
+            body += '<p><a lang="fa" dir="rtl" href="/edit/?lang=fa&amp;paper=farsi-texts">متن‌های سادهٔ فارسی</a></p>'
         for _, space in contributions.papers(store, user):
             slug = esc(space["slug"])
             body += (f'<p><a href="/edit/#fork={slug}&amp;lang={lang}">' +

@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import features
 import contributions
 import copy_update
+import plain_texts as fa_room
 import paper_work
 import account_ui, accounts, auth, identity, review, pseudonym, sandbox, outside, proposals, comments
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
@@ -278,7 +279,11 @@ class Store:
         for l in (self.proposals or {}).get("denied", []):
             sys.stderr.write(f"proposals: {l!r} is not allowed (private, blind, WLF, or not set up) and is left out\n")
         self.review_papers = marks.papers(cfg, self.review_dir)
-        self.paper_labels = {l for l, sp in (self.proposals or {}).get("spaces", {}).items() if sp["kind"] == "paper"}
+        self.paper_labels = {label for label, sp in (self.proposals or {}).get("spaces", {}).items()
+                             if sp["kind"] in ("paper", "plain")}
+        self.roots.pop(fa_room.LABEL, None)
+        if fa_room.LABEL in self.review_papers:
+            self.roots[fa_room.LABEL] = self.review_papers[fa_room.LABEL]["main"]
         if self.proposals:
             self.copies = proposals.load(self.review_dir)
             for label, c in self.copies.items():
@@ -584,6 +589,8 @@ class Store:
     def resolve(self, fid, user=None):
         label, _, rel = (fid or "").partition("/")
         root = self.roots.get(label)
+        if self.plain_root(label) and (not root or rel != fa_room.DOC or not fa_room.canonical(root)):
+            raise Api(404, "Unknown file")
         if not root or not rel or not rel.endswith(".md"):
             raise Api(404, "Unknown file")
         if user is not None and (not self.can_open(user, label) or self.hidden_for(user, label, rel)):
@@ -614,7 +621,29 @@ class Store:
         """WLF isolation applies to platform grants and whenever any collaboration switch is on; with everything off the old invite sessions behave as before."""
         return bool(user and (user.get("account") or "roles" in user)) or any(features.enabled(getattr(self, "cfg", None) or {}, n) for n in features.NAMES)
 
+    def plain_root(self, label):
+        return label == fa_room.LABEL or self.copies.get(label, {}).get("root") == fa_room.LABEL
+
     def can_open(self, user, label):
+        if self.plain_root(label):
+            space = self.review_papers.get(fa_room.LABEL)
+            person = features.identity(user)
+            if (not space or not features.enabled(self.cfg, "farsi_texts")
+                    or not comments.invited(user) or user.get("disabled")
+                    or person.role(fa_room.LABEL) not in ("author", "reviewer")
+                    or fa_room.LABEL in user.get("blocked_papers", ())
+                    or self.roots.get(fa_room.LABEL) != space["main"]
+                    or not fa_room.canonical(space["main"])):
+                return False
+            if label == fa_room.LABEL:
+                return True
+            copy = self.copies[label]
+            return (copy["uid"] == person.id and copy.get("kind") == "plain"
+                    and copy.get("doc") == fa_room.DOC and copy.get("slug") == fa_room.SLUG
+                    and re.fullmatch("[0-9a-f]{6}", copy.get("id", ""))
+                    and Path(copy["root_path"]) == space["path"]
+                    and self.roots.get(label) == Path(copy["dir"]) == self.proposals["dir"] / copy["id"]
+                    and fa_room.canonical(self.roots[label]))
         if self.isolated(user) and proposals.forbidden(label, self.roots.get(label), self.projects.get(label)):
             return False
         if label in user.get("blocked_papers", ()):
@@ -637,6 +666,8 @@ class Store:
     def hidden_for(self, user, label, rel):
         """J3: files a reviewer is not invited to read, by config: "reviewer_files" {root label: [globs]} lists the ONLY files she may open,
         "reviewer_hide" {root label: [globs]} lists the ones she may not. Globs match the path inside the root. Refused on the server (403), not only left out of the list."""
+        if self.plain_root(label):
+            return rel != fa_room.DOC or not fa_room.canonical(self.roots[label])
         if self.scoped_user(user.copy(), label).get("role") != "reviewer":
             return False
         import fnmatch
@@ -686,6 +717,13 @@ class Store:
                     continue
                 if (root / rel).is_file() and not any(x.startswith(".") for x in Path(rel).parts) and not self.hidden_for(user, label, rel):
                     out.append({"id": f"{label}/{rel}", "root": label, "path": rel, "title": self.file_title(root / rel)})
+                    if fa_room.LABEL in self.review_papers:
+                        root_label = self.copies.get(label, {}).get("root", label)
+                        space = self.review_papers.get(root_label)
+                        if space and rel == space["doc"]:
+                            out[-1]["copy_space"] = space["slug"]
+                            if space["kind"] == "plain":
+                                out[-1]["language"] = "fa"
                     if features.enabled(self.cfg, "proposal_pages") and label in self.review_papers and rel == self.review_papers[label]["doc"]:
                         out[-1]["proposal_slug"] = self.review_papers[label]["slug"]
         return out
@@ -1633,6 +1671,12 @@ class Store:
         if not self.proposals:
             return None
         sp = self.proposals["spaces"]
+        if fa_room.LABEL in sp and paper in (None, fa_room.SLUG):
+            if (self.can_open(user, fa_room.LABEL)
+                    and features.identity(user).role(fa_room.LABEL) == "reviewer"):
+                return sp[fa_room.LABEL]
+        if paper == fa_room.SLUG:
+            return None
         if user.get("sandbox"):
             return sp.get(self.proposals["root"])
         if user.get("account"):
@@ -1646,7 +1690,7 @@ class Store:
         if user.get("guest") or user.get("id") == "local" or user.get("role") != "reviewer":
             return None
         for l, s in sp.items():
-            if s["kind"] == "paper" and not proposals.forbidden(l, s["main"], s["slug"], *s["docs"]) and self.can_open(user, l) and self.scoped_user(user.copy(), l)["role"] == "reviewer":
+            if s["kind"] == "paper" and paper in (None, s["slug"]) and not proposals.forbidden(l, s["main"], s["slug"], *s["docs"]) and self.can_open(user, l) and self.scoped_user(user.copy(), l)["role"] == "reviewer":
                 return s
         return None
 
@@ -1666,12 +1710,12 @@ class Store:
     def my_copy(self, user, label=None):
         self.reconcile()
         reg = proposals.load(self.review_dir)
-        paper = reg.get(label, {}).get("slug") if user.get("account") else None
+        paper = reg.get(label, {}).get("slug")
         space = self.need_proposals(user, paper)
         l, c = proposals.mine(reg, user["id"], space["label"])
         if not c or (label and label != l) or not Path(c["dir"]).is_dir():
             raise Api(404, "You have no copy")
-        if user.get("account") and not self.can_open(user, l):
+        if (user.get("account") or c.get("kind") == "plain") and not self.can_open(user, l):
             raise Api(403, "Unavailable copy")
         return l, c
 
@@ -1690,7 +1734,7 @@ class Store:
 
     def copy_start(self, user, doc=None, paper=None):
         sp = self.need_proposals(user, paper)
-        if user.get("account") and doc is not None and doc != sp["doc"]:
+        if (user.get("account") or sp["kind"] == "plain") and doc is not None and doc != sp["doc"]:
             raise Api(404, "Unknown manuscript")
         self.reconcile()
         root = sp["label"]
@@ -1701,11 +1745,11 @@ class Store:
                 sp = dict(sp, path=sp["path"].parent / "released" / sp["slug"], base_version=sp["released_version"])
             else:
                 self.flush(label=root)
-            pen = self.nm(user, root) if sp["kind"] == "paper" or user.get("account") else pseudonym.get(root, user["id"])
+            pen = self.nm(user, root) if sp["kind"] in ("paper", "plain") or user.get("account") else pseudonym.get(root, user["id"])
             try:
-                if sp["kind"] == "paper":
+                if sp["kind"] in ("paper", "plain"):
                     proposals.mirror_sync(sp, released=released)
-                label, c, created = proposals.create(self.review_dir, self.proposals, sp["path"] if sp["kind"] == "paper" else self.roots[root], root, user["id"], pen, space=sp)
+                label, c, created = proposals.create(self.review_dir, self.proposals, sp["path"] if sp["kind"] in ("paper", "plain") else self.roots[root], root, user["id"], pen, space=sp)
             except proposals.Refused as e:
                 raise Api(e.code, e.msg)
         self.copies[label] = c; self.roots[label] = Path(c["dir"]).resolve(); self.top_cache.pop(label, None)
@@ -1727,7 +1771,7 @@ class Store:
         sp = self.proposals["spaces"].get(c["root"])
         if (not features.enabled(self.cfg, "copy_updates") or features.identity(user).ai
                 or not sp or not sp.get("released_version") or sp.get("wlf_text")
-                or sp["kind"] != "paper" or c.get("kind") != "paper"
+                or sp["kind"] not in ("paper", "plain") or c.get("kind") != sp["kind"]
                 or sp["doc"] != c["doc"] or sp["slug"] != c["slug"]
                 or proposals.forbidden(c["root"], c["doc"], c["slug"], c["dir"], c["root_path"],
                                        sp["main"], self.projects.get(c["root"]))):
@@ -1829,10 +1873,12 @@ class Store:
         files, out, n0 = [], [], 0
         names = sorted(set(proposals.md_changed(wdir, c["base"], "HEAD")) | {f for f in proposals._git(wdir, "ls-files", "-m", "*.md").stdout.splitlines()})
         for rel in names:
+            if c.get("kind") == "plain" and (rel != fa_room.DOC or not fa_room.canonical(wdir)):
+                raise Api(404, "Unknown file")
             base_clean = review.strip(proposals.show(wdir, c["base"], rel))
             # A paper copy starts clean. Preview and submit the proposed side of its
             # CriticMarkup, never applying those marks to the paper itself.
-            proposed = c.get("kind") == "paper"
+            proposed = c.get("kind") in ("paper", "plain")
             if head:
                 head_clean = review.strip(proposals.show(wdir, head, rel), accept=proposed)
             else:
@@ -1926,7 +1972,7 @@ class Store:
                 "claims": [{"statement": x["statement"], "evidence": x["evidence"], "state": x.get("state", "open")}
                            for x in change["claims"]], "paragraphs": paragraphs}
 
-    def proposal_status(self, user, cid):
+    def proposal_status(self, user, cid, paper=None):
         """A sender may revisit a proposal after discarding the working copy."""
         if contributions.member(user):
             with accounts.connect() as db:
@@ -1949,8 +1995,8 @@ class Store:
                 if threads.get(cid, {}).get("uid") == user["id"]:
                     return self.request_status(threads, threads[cid])
                 raise Api(404, "Not found")
-        space = self.need_proposals(user)
-        if space["kind"] == "paper":
+        space = self.need_proposals(user, paper)
+        if space["kind"] in ("paper", "plain"):
             threads = self.threads.load(space["label"] + "/" + space["doc"])
             change = threads.get(cid)
             if change and change.get("kind") == "change" and change.get("uid") == user["id"]:
@@ -2009,6 +2055,14 @@ class Store:
                 raise Api(400, "No new changes to send.")
             try:
                 form = proposals.check_form(d, outstanding, self.privacy_warn)
+                if c.get("kind") == "plain":
+                    if self.privacy_warn(files[0][2]):
+                        raise Api(422, "Remove private details before sending.")
+                    if d.get("checked_source") is not True:
+                        raise Api(400, "Check the answer against the original.")
+                    needs_source = not form["wording_only"] or any(u["kind"] == "add" for u in us)
+                    if needs_source and not any(item["evidence"] == "source" for item in form["claims"]):
+                        raise Api(400, "Include at least one source.")
             except proposals.Refused as e:
                 raise Api(e.code, e.msg, source_index=e.source_index)
             if not moderated:
@@ -2023,7 +2077,7 @@ class Store:
                     title = title or proposals.one_line(first["after"] or first["before"], 140) or form["summary"]
                     if self.privacy_warn(title):
                         raise Api(422, "Remove private details from the title.")
-                pen = self.nm(user, root) if c.get("kind") == "paper" else c["pen"]
+                pen = self.nm(user, root) if c.get("kind") in ("paper", "plain") else c["pen"]
                 ai_line = ("AI-help: yes" + (f" ({form['ai_model']})" if form["ai_model"] else "")) if form["ai"] else None
                 msg = f"Sent for review: {form['summary']}\n\n" + "\n".join(trailers("copy", "request") + [f"Change-request: {cid}"] + ([ai_line] if ai_line else []))
                 ident = {"GIT_AUTHOR_NAME": pen, "GIT_AUTHOR_EMAIL": f"{slugify(pen)}@editor.osos.local", **COMMITTER}
@@ -2705,6 +2759,9 @@ def make_handler(store, port, public_host):
                     # A real page for strangers, with status 200 (the site's link check treats any other status on a linked address as
                     # broken). It is not a lie: the address does answer with a page; the editor itself and every /api/ call stay 401.
                     if accounts.enabled():
+                        if (fa_room.LABEL in store.review_papers
+                                and parse_qs(u.query).get("paper") == [fa_room.SLUG]):
+                            return account_ui.redirect(self, "/account/login/?lang=fa&next=%2Fedit%2F%3Flang%3Dfa%26paper%3Dfarsi-texts")
                         return account_ui.redirect(self, "/account/login/?next=/edit/")
                     page = REFUSED.replace("<!--TRY-->", TRY_FORM % self.prefix() if store.sandbox else "")
                     return self.send(200, page.encode(), "text/html; charset=utf-8")
@@ -2773,7 +2830,7 @@ def make_handler(store, port, public_host):
                         store.known.setdefault(q.get("id"), {"version": j["version"], "by": None, "at": review.now(), "external": False})
                     return self.send(200, j)
                 if u.path == "/api/proposal":
-                    return self.send(200, store.proposal_status(usr, q.get("id")))
+                    return self.send(200, store.proposal_status(usr, q.get("id"), q.get("paper")))
                 if u.path == "/api/copy":
                     return self.send(200, store.copy_status(usr, q.get("label")))
                 if u.path == "/api/poll":

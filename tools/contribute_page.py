@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 sys.path.insert(0, str(ROOT))
 from say import notes, status_page
-from tools import contribution_door as door
+from tools import contribution_door as door, git_guide
 
 
 def read(name):
@@ -46,7 +46,7 @@ def paper_cards(entries, t, steps, fmt):
     return ('' if opened else f"<p>{fmt(t['paper']['none'])}</p>") + ''.join(cards)
 
 
-def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False, kinds=(), skills=(), writer=False, counts=None, selected=None):
+def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False, kinds=(), skills=(), writer=False, counts=None, selected=None, room=False, guide=False):
     fa = lang == 'fa'
     other, direction, first, cross = ('en', 'rtl', 'plain', 'paper') if fa else ('fa', 'ltr', 'paper', 'plain')
     t = cfg[lang]
@@ -106,6 +106,10 @@ def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False
         plain += '<a href="/edit/api/reader-reports/form">Report an error on the open science paper</a>'
     errors = ''.join(f'<span data-error="{k}">{fmt(v)}</span>' for k, v in form['errors'].items())
     router = door.render(t, lang, days, kinds, skills, writer, counts, selected)
+    if fa and room:
+        router += '<p><a href="/edit/?lang=fa&amp;paper=farsi-texts">این پاسخ را بهتر کنید</a> · متن‌های سادهٔ فارسی، با دعوت</p>'
+    if guide:
+        router += f'<p><a href="/{lang}/contribute/git/">{git_guide.TITLE[lang]}</a></p>'
     content = f"""<details id="growth"><summary>{t['door']['grow']}</summary>
 <div class="guide-index"><nav>{nav}</nav></div>
 <section id="today"><h2>{fmt(t['today']['h'])}</h2><p>{fmt(t['today']['notes' if kinds else 'on' if join else 'off'])}</p>
@@ -174,12 +178,19 @@ def build(dist, *, counts=None):
             shutil.copytree(status, dist / 'contribute/status', dirs_exist_ok=True)
         out = dist / lang / 'contribute'
         out.mkdir(parents=True, exist_ok=True)
+        guide = editor.get('features', {}).get('git_guide') is True
+        room = (editor.get('features', {}).get('farsi_texts') is True
+                and 'Farsi plain texts' in proposals.get('allow', [])
+                and 'Farsi plain texts' not in blocked)
+        if guide:
+            (out / 'git').mkdir(exist_ok=True)
+            (out / 'git/index.html').write_text(git_guide.page(lang))
         tasks = out / 'tasks/index.html'
         skills = {k for k in ('code','design','data','translate') if (out/'tasks'/k/'index.html').is_file()}
         for key in (None, *cfg[lang]['door']['tiles']):
             html = page(cfg, lang, days, any((dist / lang / 'questions').glob('*/index.html')),
                         tasks.exists() and '<li>' in tasks.read_text(), join=join, reports=reports,
-                        kinds=kinds, skills=skills, writer=writer, counts=counts, selected=key)
+                        kinds=kinds, skills=skills, writer=writer, counts=counts, selected=key, room=room, guide=guide)
             folder = out / (key or '')
             folder.mkdir(exist_ok=True)
             (folder / 'index.html').write_text(html)

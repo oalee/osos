@@ -1,4 +1,4 @@
-// Only the inbox is bilingual. The saved paper and submitted wording stay in English.
+// Only the inbox is bilingual. Submitted text keeps its original language.
 const words = {
   title: ['For you', 'برای شما'], waiting: ['Waiting for you', 'منتظر شما'], yours: ['Yours', 'کارهای شما'],
   empty: ['Nothing is waiting for you.', 'چیزی منتظر شما نیست.'],
@@ -9,7 +9,7 @@ const words = {
   firstLook: ['A moderator looks first.', 'یک ناظر نخست آن را می‌بیند.'],
   readChanges: ['Read what to change', 'ببینید چه باید تغییر کند'], decision: ['See the decision', 'دیدن تصمیم'],
   proposal: ['Proposal', 'پیشنهاد'], copy: ['Your copy', 'نسخهٔ شما'], behind: ['Your copy is behind', 'نسخهٔ شما عقب است'],
-  update: ['Update my copy', 'نسخه‌ام را به‌روز کن'], pending: ['Sent, waiting', 'فرستاده شد، در انتظار'],
+  update: ['Update my copy', 'نسخه‌ام را به‌روز کن'], pending: ['Sent, waiting', 'فرستاده شد؛ در انتظار'],
   draft: ['Saved, not sent', 'ذخیره شده، فرستاده نشده'], unread: ['New', 'تازه'],
   change: ['Proposed change', 'تغییر پیشنهادی'], suggestion: ['Suggestion', 'پیشنهاد'],
   paragraph: ['Paragraph comment', 'نظر روی بند'], comment: ['Comment', 'نظر'],
@@ -17,11 +17,11 @@ const words = {
   note: ['Private note', 'یادداشت خصوصی'], ai: ['An AI helped write this', 'هوش مصنوعی در نوشتن این متن کمک کرد'],
   report: ['Reader report', 'گزارش خواننده'], reports: ['Reader reports', 'گزارش‌های خوانندگان'],
   reviews: ['Changes and comments', 'تغییرها و نظرها'], paragraphs: ['Paragraph comments', 'نظرهای روی بندها'],
-  outcomes: ['Decisions and replies', 'تصمیم‌ها و پاسخ‌ها'], copies: ['Your copies', 'رونوشت‌های شما'],
+  outcomes: ['Decisions and replies', 'تصمیم‌ها و پاسخ‌ها'], copies: ['Your copies', 'نسخه‌های شما'],
   queue: ['Notes', 'یادداشت‌ها'], people: ['People', 'افراد'], failed: ['could not be loaded.', 'بارگذاری نشد.'],
   accepted: ['Accepted', 'پذیرفته شد'], rejected: ['Not accepted', 'پذیرفته نشد'],
   declined: ['Not accepted', 'پذیرفته نشد'], resolved: ['Resolved', 'بسته شد'], open: ['Open', 'باز'],
-  partial: ['Accepted in part', 'بخشی پذیرفته شد'], para: ['Paragraph', 'بند'],
+  partial: ['Accepted in part', 'بخشی از آن پذیرفته شد'], para: ['Paragraph', 'بند'],
   count: ['Paragraphs', 'بندها'], review: ['Review in editor', 'بررسی در ویرایشگر'],
   back: ['Back to the list', 'بازگشت به فهرست'], today: ['Today', 'امروز'],
   before: ['Before', 'پیش از تغییر'], after: ['After', 'پس از تغییر'],
@@ -113,7 +113,7 @@ export function forYou({ api, el, navigate, name, fa, count }) {
       if (!data.total && !data.errors.length) pane.replaceChildren(line('Nothing is waiting.' +
         (data.last ? ' Last answer ' + data.last + '.' : '')));
       for (const row of shown) {
-        const b = button([row.test && 'TEST', row.kind, '×' + row.size, row.ai && 'AI-assisted ' + row.ai]
+        const b = button([row.test && (fa ? 'آزمایشی' : 'TEST'), row.kind, '×' + row.size, row.ai && 'AI-assisted ' + row.ai]
           .filter(Boolean).join(' · '), () => reviewGroup(row, b));
         b.className = 'for-you-row';
         b.append(el('span', { dir: 'auto' }, row.title),
@@ -217,11 +217,12 @@ export function forYou({ api, el, navigate, name, fa, count }) {
     for (const row of rows) {
       const age = Math.max(0, Math.floor((Date.now() / 1000 - row.at) / 86400));
       const when = age ? new Intl.RelativeTimeFormat(fa ? 'fa' : 'en').format(-age, 'day') : w('today');
-      const title = [row.test && 'TEST', row.read === false && w('unread'), row.number ? w('proposal') + ' ' + row.number : w(row.kind),
+      const title = [row.test && (fa ? 'آزمایشی' : 'TEST'), row.read === false && w('unread'), row.number ? w('proposal') + ' ' + row.number.toLocaleString(fa ? 'fa' : 'en', { useGrouping: false }) : w(row.kind),
         row.number && row.state === 'sent' ? w('pending') : row.state && w(row.state), row.para && w('para') + ' ' + row.para].filter(Boolean).join(' · ');
       const entry = row.kind === 'note' ? el('article', {}, title) : button(title, () => open(row, entry));
       entry.className = 'for-you-row';
-      const meta = [row.actor, row.paper, when, row.count && w('count') + ' ' + row.count].filter(Boolean);
+      const titleOfWork = fa && row.paper === 'Farsi plain texts' ? 'متن‌های سادهٔ فارسی' : row.paper;
+      const meta = [row.actor, titleOfWork, when, row.count && w('count') + ' ' + row.count].filter(Boolean);
       entry.append(el('small', {}, ...meta.map(x => el('bdi', {}, x))));
       if (row.ai_model) entry.append(el('span', {}, w('ai') + ' · ', el('bdi', {}, row.ai_model)));
       if (row.summary) entry.append(el('span', { dir: 'auto' }, row.summary));

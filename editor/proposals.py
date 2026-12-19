@@ -22,6 +22,7 @@ from urllib.parse import unquote
 from pathlib import Path
 
 import review
+import plain_texts as plain
 
 LOCK = threading.RLock()
 _depth = threading.local()
@@ -153,7 +154,7 @@ def pre_accept(space, root, doc, text):
 
 def cfg_of(cfg, sandbox_cfg, review_dir):
     """The places where "Propose a change" works: {"root": the practice room's label (kept for the old callers), "dir", "max", "spaces": {label: space}, "denied": [labels]}.
-    A space: {"label", "kind": "sandbox"|"paper", "path": where copies start from, "main": the real folder, "docs": [files], "doc": the first, "slug"}. None when there is none."""
+    A space: {"label", "kind": "sandbox"|"paper"|"plain", "path": where copies start from, "main": the real folder, "docs": [files], "doc": the first, "slug"}. None when there is none."""
     p = cfg.get("proposals")
     if not p:
         return None
@@ -166,7 +167,14 @@ def cfg_of(cfg, sandbox_cfg, review_dir):
     for label in allow:
         r = roots.get(label)
         meta = (pd.get("papers") or {}).get(label) or {}
-        if not r or label in private:
+        if label == plain.LABEL:
+            space = plain.room(cfg, review_dir, cdir)
+            if space and label not in private and not forbidden(space["main"], cdir):
+                spaces[label] = space
+            elif cfg.get("features", {}).get("farsi_texts") is True:
+                denied.append(label)
+            continue
+        if not r or label in private or meta.get("slug") == plain.SLUG:
             denied.append(label); continue
         main, doc = Path(r["path"]), meta.get("doc")
         practice = sandbox_cfg and label == sandbox_cfg["root"]
@@ -253,6 +261,12 @@ def released_text(sp):
 def mirror_sync(sp, *, released=False):
     """The open paper's clean text (review marks taken out) as a repository of its own. Copies start from it, so nothing is added to the main repository.
     Returns the commit the copies of this moment start from."""
+    if sp.get("kind") == "plain":
+        mirror = sp["path"]
+        if (sp["docs"] != [plain.DOC] or sp["doc"] != plain.DOC or sp["slug"] != plain.SLUG
+                or not plain.canonical(sp["main"]) or mirror.resolve() != mirror
+                or (mirror / plain.DOC).is_symlink()):
+            raise Refused("Unavailable", 404)
     isolated = sp.get("wlf_text") is True
     if isolated:
         if sp["docs"] != [sp["doc"]]:
