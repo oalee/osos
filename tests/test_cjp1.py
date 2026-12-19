@@ -374,7 +374,7 @@ import accounts, identity
 db = sqlite3.connect(":memory:")
 accounts.initialize(db)
 identity.upgrade(db)
-cfg = json.dumps(dict(roots=[], review_dir="/fixture/review", public_host="fixture.invalid", collab_start=False))
+cfg = json.dumps(dict(signup="open", roots=[], review_dir="/fixture/review", public_host="fixture.invalid", collab_start=False))
 assert accounts.DB == "/fixture/accounts.db"
 with (patch.object(accounts, "connect", return_value=nullcontext(db)),
       patch.object(Path, "exists", return_value=True),
@@ -384,7 +384,7 @@ with (patch.object(accounts, "connect", return_value=nullcontext(db)),
     runpy.run_path("server.py", run_name="__main__")
     http.return_value.serve_forever.assert_called_once()
     handler = http.call_args.args[1]
-    for path, expected in [("/account/login/", b"/account/style.css"), ("/api/me", b"signed_in"),
+    for path, expected in [("/account/join/", b'name="challenge"'), ("/account/login/", b"/account/style.css"), ("/api/me", b"signed_in"),
                            ("/account/style.css", b"body")]:
         req = handler.__new__(handler)
         req.rfile = BytesIO(("GET "+path+" HTTP/1.0\\r\\nHost: fixture.invalid\\r\\n\\r\\n").encode())

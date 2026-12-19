@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 import auth
 
-NAMES = ("owner_invites", "paper_reports", "journeys", "git_guide", "farsi_texts", "co_writers", "inbox", "inbox_decisions", "inbox_invites", "inbox_invited", "paragraph_comments", "mentions",
+NAMES = ("assistant_drafts", "owner_invites", "paper_reports", "journeys", "git_guide", "farsi_texts", "co_writers", "inbox", "inbox_decisions", "inbox_invites", "inbox_invited", "paragraph_comments", "mentions",
          "issue_lists", "assignments", "proposal_links", "paragraph_restore",
          "public_waiting_count", "review_requests", "reader_reports", "public_discussion",
          "review_session", "release_status", "follow_inbox",
@@ -52,6 +52,7 @@ def identity(user):
     elif (user.get("role") == "reviewer" and user.get("roots") == ["Open science paper"]
           and not user.get("guest") and not user.get("bundle")):
         test = test or user.get("name") in {"Linden Dunmore", "Mira Halloway"}
-    ai = flags.get("ai") or user.get("ai") or user.get("role") in ("ai", "agent")
+    ai = (flags.get("ai") or user.get("ai") or user.get("role") in ("ai", "agent")
+          or user.get("made_by") in ("ai", "agent"))
     return Identity(user.get("id"), user.get("display_name") or user.get("name"),
                     roles, bool(test), bool(ai))

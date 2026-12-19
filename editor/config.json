@@ -1,11 +1,13 @@
 {
   "signup": "open",
   "mention_agents": {},
+  "assistant_kinds": [],
   "features": {
     "farsi_texts": false,
     "git_guide": false,
     "owner_invites": false,
     "journeys": false,
+    "assistant_drafts": false,
     "paper_reports": false,
     "co_writers": false,
     "inbox": false,
