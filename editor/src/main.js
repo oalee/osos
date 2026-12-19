@@ -6,6 +6,7 @@ import { matchParagraph } from './anchor.mjs';
 import './style.css';
 import './inbox.css';
 import { forYou } from './inbox.mjs';
+import { paperTasks } from './paper-tasks.mjs';
 import { destination, resumeState, publishedParagraph, focusParagraph } from './paper-work.mjs';
 import { commentPaper, sharedPaper, selection, openComments } from './comments.js';
 import { createRich, collectItems, resolveSuggestion, removeComment, removeThread, ensureSuggestionIds, findQuote, commentTarget, markComment, textAround } from './rich.js';
@@ -967,6 +968,14 @@ async function openSendForm() {
     el('h4', {}, ui('Who wrote it?')), el('label', { class: 'chk' }, ai, ui(' An AI wrote or rewrote part of this')), aiRow,
     el('p', { class: 'hint' }, isPaper() ? ui`They read it under your name, ${S.me.name}. Please do not write private details or accounts.` : ui`They read it under your made-up name, ${S.me.name}. Please do not write names of people or accounts.`),
     err, el('div', { class: 'row end' }, el('button', { type: 'button', class: 'btn ghost', onclick: closeModal }, ui('Cancel')), go));
+  let fixes;
+  if (workSlug() && S.me.features?.proposal_links) {
+    try {
+      const field = await tasks.sendPicker(workSlug(), c.request?.id);
+      fixes = field.querySelector('select');
+      summary.after(field);
+    } catch (e) { err.textContent = e.message; }
+  }
   form.dataset.sticky = '1';
   form.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
   const fail = (msg, target) => { err.textContent = msg; err.focus(); if (target) setTimeout(() => target.focus(), 0); return false; };
@@ -990,7 +999,7 @@ async function openSendForm() {
     if (none >= 0) return fail(ui('Choose at least one paragraph for this claim.'), rows[none].querySelector('.cl-paras input'));
     go.disabled = true;
     try {
-      const r = await api('api/copy', { action: 'send', copy: S.copy.label, fingerprint: c.fingerprint, summary: summary.value, wording_only: wording.checked, claims, affects: [...form.querySelectorAll('.fr-aff:checked')].map((i) => i.value), ai: ai.checked, ai_model: ai.checked ? aiModel.value : '' });
+      const r = await api('api/copy', { action: 'send', fixes: fixes?.value || undefined, copy: S.copy.label, fingerprint: c.fingerprint, summary: summary.value, wording_only: wording.checked, claims, affects: [...form.querySelectorAll('.fr-aff:checked')].map((i) => i.value), ai: ai.checked, ai_model: ai.checked ? aiModel.value : '' });
       closeModal();
       toast((isPaper() ? ui('Sent. The author will read it and decide; everyone invited to this paper can see it.') : ui('Sent. Other guests can now read it and decide.')) + (r.both_wordings ? ui` ${r.both_wordings} paragraph${r.both_wordings > 1 ? 's were' : ' was'} also changed in the text since your copy was made; they see both wordings.` : '') + (r.unmapped ? ui` ${r.unmapped} claim link${r.unmapped > 1 ? 's point' : ' points'} to a paragraph that needs no decision.` : '') + (r.unplaced ? ui` ${r.unplaced} could not be placed in the text and is listed on its own.` : ''), 'ok', { label: isPaper() ? words.status : ui('Try reviewing your change'), fn: isPaper() ? () => window.open(statusUrl(r.id), '_blank', 'noopener') : tryReviewing });
       refreshCopyState();
@@ -1036,7 +1045,7 @@ function paintChanges() {
         x.evidence === 'needs' ? el('span', { class: 'evchip needs' }, ui('Evidence needed') + (x.settle ? ' · ' + x.settle : '')) : el('span', { class: 'evchip has' }, ui('Has evidence')), ' ',
         x.evidence !== 'needs' && (x.source || x.source_url) ? el('span', { class: 'src', dir: 'auto' }, x.source_url || x.source) : null, ' ',
         x.state && x.state !== 'open' ? el('span', { class: 'evchip ' + (x.state === 'accepted' ? 'ok' : 'no') }, x.state === 'accepted' ? ui('Accepted') : ui('Not accepted')) : null,
-        x.unmapped ? el('span', { class: 'hint' }, ui(' Not tied to a paragraph that needs a decision.')) : null))) : el('p', { class: 'hint' }, ui('Only wording: no new claim.')),
+        x.unmapped ? el('span', { class: 'hint' }, ui(' Not tied to a paragraph that needs a decision.')) : null))) : c.wording_only === false ? null : el('p', { class: 'hint' }, ui('Only wording: no new claim.')),
       c.affects.length ? el('p', { class: 'hint' }, ui('Affects: ') + c.affects.map((a) => AFFECT_WORDS[a] || a).join(', ')) : null);
     sg.forEach((t) => {
       const st = t.status === 'accepted' ? ui('Accepted') : t.status === 'rejected' ? ui('Declined') + (t.reason ? ': ' + t.reason : '') : '';
@@ -1061,6 +1070,9 @@ function paintChanges() {
     if (solo.length && !S.reviewer) card.append(el('p', { class: 'hint' }, ui`${solo.length} change${solo.length > 1 ? 's need' : ' needs'} a decision of ${solo.length > 1 ? 'their own' : 'its own'}: it is not part of "Accept all".`));
     box.append(card);
   });
+  if (workSlug() && !isCopy() && S.me.features?.proposal_links) {
+    tasks.reviewLinks(box, list, S.id, workSlug(), !S.reviewer, S.me.handle);
+  }
 }
 function openChanges() {
   S.changesOpen = true;
@@ -1545,6 +1557,8 @@ async function openHistory() {
         detail.replaceChildren(
           el('div', { class: 'dhead' }, named ? el('div', { class: 'kind' }, ui('Version')) : null, el('h3', {}, saveWord(h.commits.find(x => x.hash === c.hash) || c)), el('div', { class: 'meta' }, `${penName(d.author)}${d.role === 'author' ? ui(' (author)') : ''}  ·  ${fmtDate(d.date)}` + (d.suggested_by && !c.proposer ? ui('  ·  suggested by ') + d.suggested_by : ''))),
           plainChanges(d),
+          workSlug() && !isCopy() && S.me.features?.paragraph_restore
+            ? tasks.restore(S.id, c.hash, plainChanges, () => S.dirty || S.saving || S.live && S.live.ytext.toString() !== S.saved) : null,
           el('div', { class: 'row' }, ...(d.threads || []).map((x) => el('button', { class: 'btn open-thread', onclick: () => { closeHistory(); setTimeout(() => focusThread(x.id), 150); } }, ui`Open the thread (${(TYPES[x.type] || TYPES.comment).word.toLowerCase()}, ${(STATE_LABEL[x.state] || x.state).toLowerCase()})`)),
             S.reviewer ? null : el('button', { class: 'btn', title: ui('Put this older version back as the current text. It becomes a new version; nothing is lost.'), onclick: () => restore(c) }, ui('Restore this version'))),
           el('details', { class: 'gitfold' }, el('summary', {}, ui('Details for Git users')), el('div', { class: 'meta' }, ui('Commit ') + (d.hash || c.hash)), d.patch ? renderPatch(d.patch) : el('div', { class: 'dnone' }, ui('No text changes in this save.'))));
@@ -1907,9 +1921,14 @@ async function proposalPage(id) {
 const paperTools = el('div', { id: 'paper-tools', lang, dir: lang === 'fa' ? 'rtl' : 'ltr' });
 $('#copybar').after(paperTools);
 const workSlug = () => S.me?.paper_work?.[sharedPaper(S)];
-function paperPanel({ list = false, id = sharedPaper(S), selected } = {}) {
+const tasks = paperTasks({ el, api, words, toast,
+  openChange: (fid, tid) => fromInbox({ kind: 'change', fid, tid }),
+  openItem: item => { S.changesOpen = false; closeModal(); paperPanel({ list: true, item, selected: item.id }); }
+});
+function paperPanel({ list = false, id = sharedPaper(S), selected, item } = {}) {
   openComments(id, S.me.role === 'author', api, el, {
     list, selected, language: lang, words, paper: workSlug(), paragraphs: !!commentPaper(S),
+    decorate: tasks.decorate, tab: item?.kind, filter: item && item.state !== 'open' ? 'resolved' : 'filterOpen',
     cursor: list || selected ? null : selection(S.view, rich.editor, source),
     dirty: () => !selected && !!(S.dirty || S.saving || S.live && S.live.ytext.toString() !== S.saved),
     go: async p => {
