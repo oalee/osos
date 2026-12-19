@@ -51,8 +51,12 @@ def waiting(store, slug, error):
         raise error(404, "Not found")
     for _, sp, fid in papers(store):
         if slug == sp["slug"]:
+            from proposal_page import published
+            threads = store.threads.load(fid)
             return {"waiting": sum(t.get("kind") == "change" and t.get("status") == "open"
-                                   for t in store.threads.load(fid).values())}
+                                   and (not t.get("number") or (features.enabled(store.cfg, "proposal_pages")
+                                        and published(store, sp, t, threads)))
+                                   for t in threads.values())}
     raise error(404, "Not found")
 
 
