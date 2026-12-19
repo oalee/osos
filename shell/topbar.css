@@ -21,6 +21,9 @@
 #osos-bar mark{background:#ffe38a;color:#1d1f23;border-radius:2px;padding:0 1px}
 #osos-bar .ob-head{padding:6px 10px;font-size:13px;color:var(--ob-muted);border-top:1px solid var(--ob-line)}
 #osos-bar .ob-head:first-child{border-top:0}
+#osos-bar .ob-pager{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;padding-inline:8px;font-size:14px}
+#osos-bar .ob-pager span{margin-inline-end:auto}
+#osos-bar .ob-pager button{min-height:44px;background:transparent;color:var(--ob-accent);border:0;font:inherit;text-decoration:underline;cursor:pointer}
 #osos-bar .ob-all{border:0;background:none;color:var(--ob-accent);text-decoration:underline;font:inherit;padding:4px 2px;min-height:44px;cursor:pointer}
 .osos-sub{display:flex;gap:4px 14px;flex-wrap:wrap;padding:6px 16px;border-bottom:1px solid var(--ob-line);background:var(--ob-bg);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .osos-sub a{color:var(--ob-accent);text-decoration:none;padding:6px 2px;min-height:44px}

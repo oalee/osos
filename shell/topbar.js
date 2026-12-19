@@ -412,7 +412,8 @@
       if (!score && !terms.every(function (t) { return item.title.includes(t) || item.words.includes(t); })) return;
       hits.push({row: item.row, score: score});
     });
-    return hits.sort(function (a, b) { return b.score - a.score; }).slice(0, 12);
+    // Stable sort preserves public index order within each score.
+    return hits.sort(function (a, b) { return b.score - a.score; });
   }
 
   var fa = ROOT === '/fa', loading, seq = 0, pending = Promise.resolve();
@@ -439,6 +440,38 @@
       searchBtn.focus();
     } else { input.focus(); close(); }
   }
+  function suggestions(hits, start) {
+    var size = 12, end = Math.min(start + size, hits.length);
+    results.textContent = '';
+    if (hits.length > size) {
+      function number(n) { return n.toLocaleString(fa ? 'fa' : 'en'); }
+      var range = number(start + 1) + '–' + number(end) + (fa ? ' از ' : ' of ') + number(hits.length);
+      var pager = el('li', {'class': 'ob-pager'}, [el('span', {role: 'status', text: range})]);
+      function move(label, offset) {
+        var button = el('button', {type: 'button', text: label});
+        button.onclick = function (event) {
+          // Replacing the list detaches the clicked button before the outside click handler.
+          event.stopPropagation();
+          suggestions(hits, offset);
+          results.querySelector('.ob-first').focus({preventScroll: true});
+        };
+        pager.appendChild(button);
+      }
+      if (start) move(fa ? 'قبلی' : 'Previous', start - size);
+      if (end < hits.length) move(fa ? 'بعدی' : 'Next', end);
+      results.appendChild(pager);
+    }
+    hits.slice(start, end).forEach(function (hit, i) {
+      var row = hit.row;
+      var title = el('span', {'class': 'ob-t'}, [el('bdi', {text: row.title})]);
+      if (row.label) title.appendChild(el('span', {'class': 'ob-w', text: row.label}));
+      var link = el('a', {href: row.url, 'class': i ? '' : 'ob-first'}, [
+        title, el('span', {'class': 'ob-s', dir: 'auto', text: row.text.slice(0, 135)})
+      ]);
+      results.appendChild(el('li', {}, [link]));
+    });
+    results.scrollTop = 0;
+  }
   function search() {
     close();
     var q = input.value.trim(), request = seq;
@@ -452,16 +485,7 @@
         var msg = index ? (fa ? 'نتیجه‌ای پیدا نشد' : 'No results found') :
           (fa ? 'جستجو در دسترس نیست' : 'Search unavailable');
         results.appendChild(el('li', {'class': 'ob-head', text: msg}));
-      }
-      hits.forEach(function (hit, i) {
-        var row = hit.row;
-        var title = el('span', {'class': 'ob-t'}, [el('bdi', {text: row.title})]);
-        if (row.label) title.appendChild(el('span', {'class': 'ob-w', text: row.label}));
-        var link = el('a', {href: row.url, 'class': i ? '' : 'ob-first'}, [
-          title, el('span', {'class': 'ob-s', dir: 'auto', text: row.text.slice(0, 135)})
-        ]);
-        results.appendChild(el('li', {}, [link]));
-      });
+      } else suggestions(hits, 0);
     });
   }
   input.addEventListener('focus', function () { loadIndex(); if (results.hidden) search(); });
@@ -474,7 +498,7 @@
     if (results.hidden) search();
     var request = seq;
     pending.then(function () {
-      var first = results.querySelector('a');
+      var first = results.querySelector('.ob-first');
       if (request === seq && first) {
         if (e.key === 'Enter') first.click(); else first.focus();
       }
@@ -483,7 +507,7 @@
   results.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { e.preventDefault(); dismiss(); return; }
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-    var links = Array.from(results.querySelectorAll('a')), i = links.indexOf(document.activeElement);
+    var links = Array.from(results.querySelectorAll('a,button')), i = links.indexOf(document.activeElement);
     var next = links[i + (e.key === 'ArrowDown' ? 1 : -1)];
     e.preventDefault();
     if (next) next.focus(); else if (e.key === 'ArrowUp') input.focus();
