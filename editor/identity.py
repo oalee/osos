@@ -163,13 +163,18 @@ def valid_handle(handle):
 
 
 def public_projects(db, uid):
-    projects = set()
+    return sorted(public_roles(db, uid))
+
+
+def public_roles(db, uid):
+    """Only mapped grants can supply profile roles, never request fields."""
+    projects = {}
     for label, role in db.execute("SELECT project,role FROM roles WHERE uid=?", (uid,)):
         slug = PUBLIC_PROJECTS.get(label)
         if (role != "reader" and slug and "wlf" not in (label+slug).lower()
                 and re.fullmatch(r"[a-z][a-z0-9-]*", slug) and (ROOT/"site/projects"/slug).is_dir()):
-            projects.add(slug)
-    return sorted(projects)
+            projects[slug] = role
+    return projects
 
 
 def normalize_code(value):
