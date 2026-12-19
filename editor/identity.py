@@ -2,6 +2,7 @@
 import account_names
 import hashlib
 import hmac
+import ipaddress
 import json
 import os
 from pathlib import Path
@@ -23,6 +24,8 @@ ATTEMPT_KEY = secrets.token_bytes(32)
 FORMER = "a former contributor"
 PUBLIC_PROJECTS = json.loads(os.getenv("OSOS_PUBLIC_PROJECTS", '{"Open science paper":"open-science-civic-tech","Site":"osos"}'))
 SIGNUP = os.getenv("OSOS_SIGNUP", "invite")
+SIGNUP_CLIENT = 8
+SIGNUP_GLOBAL = 60
 MAX_TRIES = int(os.getenv("OSOS_ACCOUNT_TRIES", "5"))
 WINDOW = int(os.getenv("OSOS_ACCOUNT_WINDOW", "900"))
 MIN_PASSWORD = int(os.getenv("OSOS_PASSWORD_MIN", "15"))
@@ -49,6 +52,47 @@ CREATE TABLE attempts(key TEXT PRIMARY KEY, count INTEGER, until REAL, blocked R
 
 class Refused(ValueError):
     pass
+
+
+def signup_mode(cfg):
+    mode = os.getenv("OSOS_SIGNUP", cfg.get("signup", SIGNUP))
+    if mode not in ("open", "invite"):
+        raise ValueError("Invalid signup configuration")
+    return mode
+
+
+def challenge(nonce):
+    """Local, single-use arithmetic question. No state allocated by GET."""
+    a, b = 2 + secrets.randbelow(8), 2 + secrets.randbelow(8)
+    ticket = f"{int(time.time())}.{secrets.token_hex(12)}"
+    proof = hmac.digest(ATTEMPT_KEY, f"{nonce}:{ticket}:{a+b}".encode(), "sha256").hex()
+    return a, b, ticket + "." + proof
+
+
+def solved(db, nonce, form):
+    value = form.get("challenge", "")
+    if not nonce or not re.fullmatch(r"[0-9]{1,12}\.[a-f0-9]{24}\.[a-f0-9]{64}", value):
+        return False
+    ticket, proof = value.rsplit(".", 1)
+    if not 0 <= time.time() - int(ticket.split(".")[0]) < min(600, WINDOW):
+        return False
+    answer = form.get("answer", "").strip()
+    if not re.fullmatch(r"\d{1,2}", answer):
+        return False
+    expected = hmac.digest(ATTEMPT_KEY, f"{nonce}:{ticket}:{int(answer)}".encode(), "sha256").hex()
+    return (hmac.compare_digest(proof, expected)
+            and throttle(db, "used:" + digest(value), 1))
+
+
+def client_key(ip):
+    try:
+        addr = ipaddress.ip_address(ip)
+        if addr.version == 6:
+            addr = addr.ipv4_mapped or ipaddress.ip_network((addr, 64), strict=False).network_address
+        ip = str(addr)
+    except ValueError:
+        pass
+    return hmac.digest(ATTEMPT_KEY, ip.encode(), "sha256").hex()
 
 
 def digest(s):
@@ -79,6 +123,8 @@ def matches(password, stored):
 
 
 def upgrade(db):
+    import contributions
+    contributions.upgrade(db)
     if db.execute("SELECT 1 FROM sqlite_master WHERE name='accounts'").fetchone():
         return
     for sql in SCHEMA.split(";"):
@@ -131,9 +177,11 @@ def person(db, uid):
     if not active(u) or ai:
         return
     roles = dict(db.execute("SELECT project,role FROM roles WHERE uid=?", (uid,)))
+    blocked = [r[0] for r in db.execute("SELECT project FROM paper_blocks WHERE uid=?", (uid,))]
     # For unscoped calls never infer site authority from a paper role.
-    role = "author" if roles and set(roles.values()) <= {"maintainer", "author"} else "reviewer"
-    u.update(account=handle, name=name, test=bool(test),
+    role = "author" if roles and set(roles.values()) <= {"maintainer", "author"} else (
+        "reviewer" if "reviewer" in roles.values() else "reader")
+    u.update(account=handle, name=name, test=bool(test), blocked_papers=blocked,
              test_account=bool(test), role=role, roots=list(roles), roles=roles)
     return u
 
@@ -229,10 +277,17 @@ def throttle(db, key, limit, backoff=False):
     return True
 
 
-def submit(db, action, form, cookie, ip):
+def submit(db, action, form, cookie, ip, *, mode=None, nonce=""):
     """Commit counters even on failure. Roll back every other failed mutation."""
     handle = account_names.login_key(form.get("handle", ""))
-    client = hmac.digest(ATTEMPT_KEY, ip.encode(), "sha256").hex()
+    client = client_key(ip)
+    mode = SIGNUP if mode is None else mode
+    if action == "signup":
+        if (mode not in ("open", "invite")
+                or not throttle(db, "signup:" + client, SIGNUP_CLIENT)
+                or not throttle(db, "signup:all", SIGNUP_GLOBAL)
+                or (mode == "open" and not solved(db, nonce, form))):
+            return None
     if action not in ("logout", "everywhere") and not throttle(db, client, 60):
         return None
     key = None
@@ -244,7 +299,7 @@ def submit(db, action, form, cookie, ip):
         return None
     db.execute("SAVEPOINT change")
     try:
-        result = change(db, action, form, cookie, handle)
+        result = change(db, action, form, cookie, handle, mode)
         if key:
             db.execute("DELETE FROM attempts WHERE key=?", (key,))
     except Refused:
@@ -254,7 +309,7 @@ def submit(db, action, form, cookie, ip):
     return result
 
 
-def change(db, action, f, cookie, handle):
+def change(db, action, f, cookie, handle, mode):
     codes = []
     password = f.get("password", "")
     persistent = action == "login" and f.get("remember") == "yes"
@@ -262,10 +317,13 @@ def change(db, action, f, cookie, handle):
         code = f.get("invite", "").strip()
         row = db.execute("SELECT uid FROM invites WHERE digest=? AND (expires IS NULL OR expires>?)",
                          (digest(code), time.time())).fetchone()
-        if not row and (code or SIGNUP != "open"):
+        if not row and (code or mode != "open"):
             raise Refused
         uid = row[0] if row and row[0] else grant(db)
         codes = provision(db, uid, handle, f.get("name", ""), password)
+        db.execute("UPDATE accounts SET created=? WHERE id=?", (time.time(), uid))
+        if not row:
+            db.execute("INSERT INTO self_registered(uid) VALUES(?)", (uid,))
         db.execute("DELETE FROM invites WHERE digest=?", (digest(code),))
     elif action in ("login", "recover"):
         row = db.execute("""SELECT uid,password,pending FROM credentials JOIN accounts ON uid=id

@@ -1,5 +1,40 @@
 # Accounts: profiles, sign-in and what a signed-in person sees
 
+## Open sign-up update · 19 December 2026
+
+OPEN-SIGNUP · Codex (GPT-6) · AI draft, not reviewed by a person.
+
+The author chose free accounts, private copies and proposals. This update
+supersedes the invitation-only default **for the planned release** in sections
+2, 3 and 13. The repository still ships in invitation mode. See
+[accounts and moderation](../system/accounts.md) for the controls.
+
+* **Join OSOS** appears beside Sign in when registration is open. An open
+  paper can lead directly to joining and then to **Make your copy** on that
+  paper. Signing in instead preserves the same destination. No outside URL
+  or typed quotation travels in the return field.
+* Keep the permanent address visible. The optional **Suggest an address
+  from my pen name** action works without scripts. It fills an editable
+  address and never checks whether a name is taken. For pens without a
+  usable ASCII spelling, offer a neutral address. Choosing a suggestion
+  clears password fields. An invitation can still add a project grant.
+* Show the first-week budget and the eight-code step before joining. The
+  small addition question accepts English, Persian and Arabic digits.
+  Recovery confirmation stays mandatory. A pen name is no proof of identity.
+* The member copy is private. **Propose these changes** sends a pinned
+  snapshot to the author. **Held for a first look** means the proposal has
+  yet to enter paragraph review. Acceptance for review changes no paper.
+  Member discussion appears only on papers with comments enabled.
+* Settings link to **Report an account**. The private **Contributor inbox**
+  shows a human author or maintainer the scope, account, first contribution
+  label, text or change and decision controls. Blocking stops access in that
+  scope. Removal withdraws member work in that scope. Published history can
+  survive. These controls and the join flow work without scripts. The
+  existing writing editor still requires scripts.
+
+Fable’s fork and proposal design covers subsequent screens including paragraph
+return, rounds and numbered proposal pages. Those are separate from sign-up.
+
 By claude-fable-5-2 (AI), designer, 2026-12-18. **AI draft, not reviewed by a person.** Nothing here is built by this
 document. For the author's words: "the platform itself should have profiles and login; that is how you can then
 collaborate." Made together with Codex under the design protocol of 2026-12-18: Codex builds the backend (task

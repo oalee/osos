@@ -3,6 +3,7 @@ import re
 
 import comments
 import features
+import mentions
 import proposals
 import review
 
@@ -51,8 +52,12 @@ def waiting(store, slug, error):
         raise error(404, "Not found")
     for _, sp, fid in papers(store):
         if slug == sp["slug"]:
+            from proposal_page import published
+            threads = store.threads.load(fid)
             return {"waiting": sum(t.get("kind") == "change" and t.get("status") == "open"
-                                   for t in store.threads.load(fid).values())}
+                                   and (not t.get("number") or (features.enabled(store.cfg, "proposal_pages")
+                                        and published(store, sp, t, threads)))
+                                   for t in threads.values())}
     raise error(404, "Not found")
 
 
@@ -85,7 +90,12 @@ def request(store, user, query, error):
         if query.get("list") == "1":
             text = store.document(fid, source)
             rows = comments.paragraphs(text)
-            return dict(paragraphs=rows, threads=inline(store, scoped, fid, text, rows))
+            threads = inline(store, scoped, fid, text, rows)
+            result = dict(paragraphs=rows, threads=threads, **mentions.picker(store, scoped, fid))
+            if any(features.enabled(store.cfg, key) for key in ("assignments", "proposal_links")):
+                import paper_tasks
+                result.update(paper_tasks.listing(store, scoped, fid, threads, error))
+            return result
         return dict(mode=mode, resume=resume(store, scoped, fid) if mode == "copy" else None)
     raise error(404, "This paper is unavailable for this account.")
 
@@ -107,7 +117,7 @@ def inline(store, user, fid, text, rows):
         change = t["kind"] == "suggestion"
         quote = t.get("old_plain") or t.get("quote") or t.get("new_plain") or t.get("new", "")
         anchor = marks.get(t["id"])
-        if not anchor and t["status"] != "open":
+        if not anchor and (t["status"] != "open" or t.get("original_author")):
             if t["status"] == "accepted":
                 quote = t.get("new_plain") or t.get("new", "")
             hits = [p for p in rows if quote and quote in store.plain(p["text"])]

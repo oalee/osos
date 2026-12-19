@@ -195,6 +195,10 @@ def collect(store, user):
         typ = raw.get("type") or raw.get("kind") or kind
         detail = pick(raw, "author", "summary", "section", "quote", "text", "extra", "ai", "test_account")
         detail["paper"] = row["paper"]
+        if row.get("state") == "mention":
+            detail["title"] = row["actor"] + " mentioned you"
+        if row.get("number"):
+            detail["title"] = row["summary"]
         actions = []
         if row.get("test"):
             detail["test_account"] = True
@@ -210,7 +214,7 @@ def collect(store, user):
                 detail.update(pick(raw, "old", "new", "old_plain", "new_plain"))
             for msg in raw.get("messages", raw.get("replies", [])):
                 detail.setdefault("conversation", []).append(pick(msg, "who", "author", "text"))
-        link = pick(row, "fid", "tid", "kind", "change")
+        link = pick(row, "fid", "tid", "kind", "change", "number", "slug")
         add("editor", [fid, tid], typ, day, None, raw, detail, actions, (thread, parts), link)
     if global_author(user):
         try:

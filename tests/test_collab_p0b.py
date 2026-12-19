@@ -182,6 +182,9 @@ class Client(unittest.TestCase):
     @unittest.skipUnless(os.getenv("FIREFOX") and os.getenv("ESBUILD"),
                          "Set FIREFOX and ESBUILD to offline executables, NODE_PATH to cached modules")
     def test_browser(self):
+        self.run_browser()
+
+    def run_browser(self, extra="", check="checkComment"):
         from PIL import Image
         import time
 
@@ -191,16 +194,16 @@ class Client(unittest.TestCase):
                         "--loader:.woff2=file", "--loader:.woff=file", "--loader:.ttf=file",
                         "--asset-names=fonts/[name]", "--public-path=./", "--log-level=warning"], check=True, cwd=src)
         html = (src / "static/index.html").read_text()
-        script = (ROOT / "tests/collab_browser.js").read_text()
+        script = (ROOT / "tests/collab_browser.js").read_text() + extra
         app = '<script src="app.js"></script>'
         for width, owner in [(375, False), (1366, True)]:
             for lang in ("en", "fa"):
                 with self.subTest(width=width, lang=lang):
-                    profile = fixture / f"{lang}-{width}"
+                    profile = fixture / f"{check}-{lang}-{width}"
                     profile.mkdir()
                     shot, page = profile.with_suffix(".png"), profile.with_suffix(".html")
                     page.write_text(html.replace(app, f"<script>const owner={json.dumps(owner)};{script}</script>"
-                                                 + app + "<script>checkComment()</script>"))
+                                                 + app + f"<script>{check}()</script>"))
                     url = page.as_uri() + f"#paper=study&lang={lang}&anchor=p-intro-2"
                     env = dict(os.environ, HOME=str(fixture), XDG_RUNTIME_DIR=str(fixture),
                                MOZ_HEADLESS="1", MOZ_CRASHREPORTER_DISABLE="1")
