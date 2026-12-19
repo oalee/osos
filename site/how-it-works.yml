@@ -1,8 +1,8 @@
 # The page "How OSOS works", /en/how-it-works/ and /fa/how-it-works/ (docs/PAGE-MAP.md). Written by tools/how_page.py (build hook
 # tools/build_hooks/how-page.sh); styles shell/how.css.
-# design.idea_steps supplies the landing's Wegener labels. design.cycle supplies both diagrams and the text copy.
-# Cycle and Farsi translation by GPT-6, 2026-12-18, AI draft, not reviewed by a person. The edit is hypothetical.
-# Source: site/problems/research-behind-paywalls.yml, first fact and first unknown (Piwowar et al., 2018).
+# design.idea_steps supplies the landing's Wegener labels. design.flow supplies the English system diagram
+# and text copy (GPT-6, 2026-12-19, AI draft, not reviewed by a person). See docs/design/how-system.md.
+# The earlier design.cycle is retained where the new diagram has no translation yet.
 # Source: the author, 2026-12-17, on what open science means and on the platform's own design being open ("recursive design"); the
 # author's words are kept in the decisions record. The picture of the system follows docs/system/00-overview.md and the state of each
 # part follows docs/system/01-subsystems.md (both AI drafts, approved by neither the author nor anyone else yet; the page says so).
@@ -20,7 +20,7 @@ provenance:
   date: "2026-12-17"
   human_reviewed: false
   cycle_model: GPT-6
-  cycle_date: "2026-12-18"
+  cycle_date: "2026-12-19"
 
 en:
   dir: ltr
@@ -33,7 +33,7 @@ en:
   nav_label: "On this page"
   nav:
     - {text: "What open science means", href: "#open"}
-    - {text: "How it is built today", href: "#design"}
+    - {text: "How the parts connect", href: "#design"}
     - {text: "The system, part by part", href: "#parts"}
     - {text: "The design is open too", href: "#recursive"}
     - {text: "Make it better together", href: "#together"}
@@ -60,39 +60,45 @@ en:
         - {text: "What is open science? A plain introduction", href: "/en/what-is-open-science/"}
 
   design:
-    h: "How OSOS is built to do it today"
+    h: "How the parts connect"
     idea_steps:
       - {name: "Brought", sub: "who, and when"}
       - {name: "Evidence", sub: "what it rests on"}
       - {name: "Doubted", sub: "errors, questions"}
       - {name: "Carried on", sub: "a new version"}
-    cycle:
-      intro: "Imagine an edit to our page on paywalls. Writing is by invitation. Only people decide."
-      steps:
-        - name: A reader asks
-          href: /en/problems/research-behind-paywalls/
-          text: How much research is free to read?
-        - name: Contributors write
-          href: /en/contribute/#platform
-          text: Their public draft cites a 2018 study.
-          label: AI agent’s draft
-          sample: 28% was free.
-        - name: A reviewer checks
-          href: /en/problems/research-behind-paywalls/#known
-          text: "“Exactly 28%? The study says ‘at least’. Let’s add that.”"
-        - name: The author decides
+    flow:
+      intro: "People turn questions into papers anyone can check. AI can draft. Only people decide."
+      access: "Writing is by invitation. We aim to let anyone add ideas, problems or questions."
+      parts:
+        - key: inputs
+          name: Open questions
+          href: /en/questions/
+          text: Search [ideas](/en/ideas/) and [problems](/en/problems/) by topic.
+        - key: people
+          name: People
+          href: /en/people/
+          text: "Anyone can [sign up](/account/signup/) for a free account and profile."
+        - key: projects
+          name: Projects and papers
+          href: /en/projects/
+          text: Each project uses a Git repository. Co-write [papers](/en/papers/) live in the online editor with comments and suggestions.
+        - key: proposals
+          name: Proposals
+          href: /en/contribute/#paper
+          text: Edit a private copy (fork) and propose changes (pull request).
+        - key: checks
+          name: Checks
+          href: /en/contribute/review/
+          text: Reviews cover sources, error reports and reproduction reports.
+        - key: decisions
+          name: Decisions
           href: /en/decisions/
-          text: "Public reply — “Accepted. The study gives a lower limit.”"
-        - name: The open record
-          href: /git/osos/osos/commits/branch/main/site/problems/research-behind-paywalls.yml
-          text: "Git keeps each edit. See who added “at least”, when and why."
-        - name: OSOS updates the page
-          href: /en/problems/research-behind-paywalls/#known
-          sample: At least 28% was free.
-          next: What share is free today?
-      other: We publish pages, papers and results this way.
-      platform: "Maintainers build OSOS this way too."
-      href: /en/how-it-works/#recursive
+          text: Maintainers accept all or part, or ask for changes. You get credit for accepted words.
+        - key: releases
+          name: Public releases
+          href: /versions/
+          text: Compare site and paper versions. Trace [each paragraph’s history](/en/papers/open-science-civic-tech/changes/). Developers can use [Git mirrors](/git/osos).
+      feedback: Results raise new questions
     state:
       h: "What works, and what does not yet"
       groups:
@@ -106,13 +112,13 @@ en:
         - key: invite
           h: "By invitation today"
           items:
-            - "Writing and reviewing a paper in the shared editor."
+            - "Writing and reviewing a paper in the shared editor. On an open paper you can work on a private copy and send proposed changes."
             - "Bringing an idea, raising a problem, reporting an error."
         - key: plan
-          h: "Planned, not built"
+          h: "Planned for everyone"
           items:
             - "Anyone can report an error, ask a question or propose a change, with no invitation. This opens in steps, once a written checklist is met."
-            - "Your own copy of a paper, and a change request that says what the change claims. This is designed; a first practice version is being built."
+            - "Anyone with an account will be able to make a private copy of an open paper and send a proposal for review."
             - "The four steps on topic pages and on papers."
             - "Copies of the record kept by others, so it outlasts the people who run OSOS. Nobody answers for this yet."
 
@@ -133,7 +139,7 @@ en:
             state: now
             for: "The open-source way of working, applied to science. Read the history of a text, cite a fixed version, propose a change."
             today: "The record in Git, a Git host anyone can read, a build in English and Farsi, stored versions, an editor that saves to Git."
-            missing: "A backup off the machine. A public server of its own. Permanent identifiers. Your own copy of a paper is still being built."
+            missing: "A backup off the machine. A public server of its own. Permanent identifiers. Access to paper copies for everyone."
           - name: "Educational"
             role: "step 1: learn"
             state: now
@@ -168,8 +174,8 @@ en:
             role: "beside every step"
             state: part
             for: "A name or a pen name beside what a person brought, doubted and carried on. Follow a person, a paper or a problem."
-            today: "One public person page, and pen names in the editor."
-            missing: "Following, feeds and notifications. A social network of our own is not planned."
+            today: "Public profiles, pen names and a directory of people."
+            missing: "A personal feed of updates and notifications about the work you follow."
       - key: tech
         h: "The technical layer"
         text: "What the seven kinds run on. The names are those of the design document. The targets are proposals: the author has not approved them, and most are not built."
@@ -177,9 +183,9 @@ en:
         parts:
           - name: "Edge and accounts"
             state: part
-            for: "The front door. It serves every page with no login, and it signs invited people in."
-            today: "One web server on one machine, run by one person. The editor keeps invitations and sessions. Sign-up is closed."
-            missing: "A rented server of its own. A separate preview site with fake accounts. Single-use invitations and recovery codes, with no e-mail needed."
+            for: "Read without signing in. Use the same account on the site and in the editor."
+            today: "Free accounts with pen names and recovery codes. Writing access depends on the project."
+            missing: "A rented server of its own. A separate preview site with test accounts."
           - name: "Repositories"
             state: now
             for: "Every file with its full history, open for anyone to read."
@@ -230,7 +236,7 @@ en:
       - "A backup off the machine, and one tested restore. Until then “an idea outlives its bringer” is not a promise OSOS can keep."
       - "One change request and one error report on the open paper, with one invited person, from start to end."
       - "“Checked by a person”, done once: one page read by the author and marked as checked."
-      - "Then accounts, roles and a review queue. Most of the kinds above wait for them."
+      - "Then test access roles and the review queue with more contributors."
     docs_h: "The full design documents"
     docs:
       - {text: "The overview", sub: "The world today, the idea of the platform, the places, the record", href: "/git/osos/osos/src/branch/main/docs/system/00-overview.md"}
