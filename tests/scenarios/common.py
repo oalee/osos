@@ -141,7 +141,7 @@ def propose(ctx, outcome="accept", phone=False, fa=False):
         expect(b.locator("html")).to_have_attribute("lang", "fa")
         expect(b.locator("html")).to_have_attribute("dir", "rtl")
         expect(b.locator(RICH)).to_have_css("direction", "ltr")
-        expect(b.locator("#cp-send")).to_have_text("ارسال برای بازبینی…")
+        expect(b.locator("#cp-send")).to_have_text("این تغییرها را پیشنهاد کنید")
         expect(b.locator("#reading-back")).to_have_text("بازگشت به مطالعه")
         expect(b.locator("#btn-more")).to_have_text("بیشتر")
         expect(b.locator("#mode-switch [data-mode=suggest]")).to_have_text("پیشنهاد")
@@ -152,7 +152,7 @@ def propose(ctx, outcome="accept", phone=False, fa=False):
         b.keyboard.type("Secondly, ")
     b.click("#cp-send")
     if fa:
-        expect(b.locator("#fr-send")).to_have_text("ارسال برای بازبینی دیگران")
+        expect(b.locator("#fr-send")).to_have_text("این تغییرها را پیشنهاد کنید")
         expect(b.locator(".cl-ev option:checked")).to_have_text("منبع یا پیوند")
     b.fill("#fr-summary", "Clarify the sequence")
     for field in b.locator(".cl-stmt").all():
