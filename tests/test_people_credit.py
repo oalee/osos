@@ -83,7 +83,10 @@ class Credit(unittest.TestCase):
         person = next(p for p in self.people if p["display_name"] == pen)
         for lang, count in (("en", "1"), ("fa", "۱")):
             html = people_pages.member_profile(lang, {"members_h": "People"}, person)
-            self.assertEqual(html.count(f"<dd>{count}</dd>"), 2)
+            for kind in ("accepted", "comments"):
+                self.assertIn(f'href="/{lang}/people/mira-halloway/browse/tab/{kind}/"', html)
+                tab = html.split(f'data-tab="{kind}"', 1)[1].split('</a>', 1)[0]
+                self.assertIn(f"<span>{count}</span>", tab)
             self.assertNotIn("private-note", html)
         self.commit("Change: accept\nSuggested-by: Mira Halloway\nAccount-credit: retired")
         self.assertEqual(self.profiles()[pen]["accepted"], 1)
