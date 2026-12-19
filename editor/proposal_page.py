@@ -331,7 +331,7 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
         steps.append((max(r["closed"] for r in rows), status))
     if not public and (sp := release_status.paper(store, fid)):
         for item in release_status.listing(sp, threads):
-            if item["number"] != number:
+            if item["number"] != change["number"]:
                 continue
             result = (t("Released in version ") + num(item["version"])
                       if item["version"] else t("Accepted, not yet released"))
