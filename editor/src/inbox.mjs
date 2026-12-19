@@ -155,7 +155,7 @@ export function forYou({ api, el, navigate, name, fa, count }) {
         for (const [key, value] of Object.entries(item)) pane.append(field(key, value));
       }
       if (detail.link?.number) pane.append(button(w('proposal') + ' ' + detail.link.number, () => go(detail.link)));
-      if (detail.link) pane.append(button('Open in editor', () => go({ ...detail.link, number: null })));
+      if (detail.link && detail.link.kind !== 'code') pane.append(button('Open in editor', () => go({ ...detail.link, number: null })));
       const controls = el('div', { class: 'fy-controls' });
       const form = el('div');
       pane.append(controls, form);

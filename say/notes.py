@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import secrets
+import tempfile
 from urllib.parse import unquote, urlsplit
 
 import yaml
@@ -137,25 +138,58 @@ def submit(path, lang, kind, place, values):
     return append_private(path, lang, kind, place, values)
 
 
-def append_private(path, lang, kind, place, values):
+def append_private(path, lang, kind, place, values, *, pages=None):
     """Write a private note after its form-specific validation and privacy check."""
     with locked(path, True) as rows:
-        if len(rows) >= 500:
-            raise OverflowError()
         previous = matches(rows, kind, place)
+        code = receipts.issue()
+        prior = None
         if kind == 'code':
-            if any(r.get('kind') == 'code' and not r.get('returned')
-                   and r.get('submitted_by') == values['submitted_by'] for r in rows):
-                raise OverflowError()
-            previous = []  # Each code proposal is reviewed individually.
+            prior = next((r for r in rows if r.get('kind') == 'code' and r.get('number')
+                          and r.get('submitted_by') == values['submitted_by']), None)
+            if not pages:
+                raise PermissionError()
+            if prior:
+                if prior['branch'] != values['branch'] or prior['round'] >= 10:
+                    raise OverflowError()
+                number = prior['number']
+                history = prior['history'] + [{k: prior[k] for k in
+                    ('round', 'time', 'title', 'new', 'text', 'returned', 'tests') if k in prior}]
+                if not pages.execute("""UPDATE patch_pages SET receipt_hash=?, round=round+1
+                        WHERE number=? AND uid=? AND receipt_hash=?""",
+                        (receipts.digest(code), number, values['submitted_by'], prior['receipt_hash'])).rowcount:
+                    raise PermissionError()
+            else:
+                history = []
+                number = pages.execute("INSERT INTO patch_pages(uid,receipt_hash,round) VALUES(?,?,1)",
+                                       (values['submitted_by'], receipts.digest(code))).lastrowid
+            values.update(number=number, round=len(history)+1, history=history)
+            previous = []
+        if not prior and len(rows) >= 500:
+            raise OverflowError()
         if values['metoo'] and not previous:
             raise ValueError()
-        code = receipts.issue()
         row = dict(project='note', private=True, id='n-' + secrets.token_hex(12),
                    group=previous[0]['group'] if previous else secrets.token_hex(12),
                    receipt_hash=receipts.digest(code), lang=lang, kind=kind, part=place, target=place,
                    time=datetime.now(timezone.utc).date().isoformat(), **values)
-        fd = os.open(path, os.O_APPEND | os.O_CREAT | os.O_WRONLY | os.O_NOFOLLOW, 0o600)
-        with os.fdopen(fd, 'a') as stream:
-            stream.write(json.dumps(row) + '\n')
+        persist(path, rows, row, prior)
         return code
+
+
+def persist(path, rows, row, prior):
+    if prior:
+        # A stale decision cannot match a new round's id or digest.
+        rows[rows.index(prior)] = row
+        with tempfile.NamedTemporaryFile('w', dir=Path(path).parent, delete=False) as out:
+            try:
+                for item in rows:
+                    out.write(json.dumps(item) + '\n')
+                out.close()
+                os.replace(out.name, path)
+            finally:
+                Path(out.name).unlink(missing_ok=True)
+        return
+    fd = os.open(path, os.O_APPEND | os.O_CREAT | os.O_WRONLY | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, 'a') as stream:
+        stream.write(json.dumps(row) + '\n')

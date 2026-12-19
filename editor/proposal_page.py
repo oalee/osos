@@ -209,6 +209,7 @@ section{display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,30%);gap:1
 article,aside,form{padding:1em;border:1px solid #cedad9;border-radius:12px;background:white;margin-block-end:1em}
 aside{align-self:start}ol{padding-inline-start:1.3em}li{margin-block:.75em}
 strong{background:#e5f1ee;padding:.25em .6em;border-radius:1em;color:#185451}
+pre{overflow:auto;max-width:100%;text-align:left}
 .diff{font:1.15rem/1.8 Georgia,serif;white-space:pre-wrap}
 del{color:#882e1f;background:#ffe8e5}ins{background:#dff4e9;color:#125b40}
 textarea,button{font:inherit;border:1px solid #246065;border-radius:8px;padding:.5em .8em;max-width:100%}
@@ -217,7 +218,7 @@ textarea{display:block;width:100%;margin-block:.75em}button{background:#175c60;c
 """
 
 
-def render(store, user, lang, slug, fid, threads, change, role, tab):
+def heading(lang, slug, change, state, accepted, count, tabs, tab, *, code=False):
     fa = lang == "fa"
     def t(en, persian):
         return persian if fa else en
@@ -238,27 +239,25 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
         "checks": t("Checks", "بررسی‌ها"),
         "rounds": t("Rounds", "دورها"),
     }
-    state, accepted, count = proposals.outcome(threads, change)
     status = words[state]
     if state == "partial":
         status += f' · {num(accepted)} {t("of", "از")} {num(count)}'
     number = change["number"]
     label = t("Proposal ", "پیشنهاد ") + num(number)
-    public = role == "public"
+    back = f"/{lang}/contribute/tasks/" if code else f"/{lang}/papers/{slug}/"
+    kind = t("Platform", "سکو") if code else t("Paper", "مقاله")
+    unit = t("Files", "پرونده‌ها") if code else t("Paragraphs", "بندها")
     direction = t("ltr", "rtl")
     page = f"""<!doctype html><html lang="{lang}" dir="{direction}"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{label} · OSOS</title>
-<style>{STYLE}</style><main><a href="/{lang}/papers/{slug}/">{t("Paper", "مقاله")}</a>
+<style>{STYLE}</style><main><a href="{back}">{kind}</a>
 <p>{label} · <strong>{status}</strong></p>"""
     if state == "withdrawn":
-        return page + "</main></html>"
-    rows = proposals.parts(threads, change)
-    rounds = features.enabled(store.cfg, "proposal_rounds")
-    tabs = TABS if rounds and not public else ("changes", "checks")
+        return page + "</main></html>", tab, t, num, words
     if tab not in tabs:
         tab = "changes"
     page += f"""<h1 dir="auto">{escape(change["title"])}</h1>
-<p><bdi>{escape(change["author"])}</bdi> · {t("Paragraphs", "بندها")} {num(count)}
+<p><bdi>{escape(change["author"])}</bdi> · {unit} {num(count)}
  · <time>{num(change['sent_at'][:10])}</time></p>
 <small>{t("In software terms", "در زبان نرم‌افزار")} · <bdi dir="ltr">pull request #{number}</bdi></small>"""
     if change.get("ai"):
@@ -267,8 +266,24 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
     for key in tabs:
         active = ' aria-current="page"' if key == tab else ""
         extra = " " + num(change["sent"]) if key == "rounds" else ""
-        page += f'<a href="?tab={key}"{active}>{words[key]}{extra}</a>'
+        prefix = f"lang={lang}&amp;" if code else ""
+        page += f'<a href="?{prefix}tab={key}"{active}>{words[key]}{extra}</a>'
     page += "</nav><section><div>"
+    return page, tab, t, num, words
+
+
+def render(store, user, lang, slug, fid, threads, change, role, tab):
+    state, accepted, count = proposals.outcome(threads, change)
+    public = role == "public"
+    rows = proposals.parts(threads, change)
+    rounds = features.enabled(store.cfg, "proposal_rounds")
+    tabs = TABS if rounds and not public else ("changes", "checks")
+    page, tab, t, num, words = heading(lang, slug, change, state, accepted, count, tabs, tab)
+    if state == "withdrawn":
+        return page
+    status = words[state]
+    if state == "partial":
+        status += f' · {num(accepted)} {t("of", "از")} {num(count)}'
     steps, events = [], []
     for sub in change["submissions"][-1:] if public else change["submissions"]:
         what = words["held"] if state == "held" else t("Sent", "فرستاده شد")
@@ -337,3 +352,55 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
     page += t("The paper’s author decides. Only a separate release makes a change public.",
               "نویسندهٔ مقاله تصمیم می‌گیرد. تغییر تنها پس از انتشار نگارش تازه عمومی می‌شود.")
     return page + "</p></aside></section></main></html>"
+
+
+def render_code(lang, row, tab, result=None):
+    """Use the same status, heading, tabs and layout for the private Code lane."""
+    n = row['number']
+    current = row['round']
+    state = result['state'] if result else ('returned' if row.get('returned') else 'open')
+    count = len(set(re.findall(r'^diff --git a/(\S+)', row.get('new', ''), re.M)))
+    change = dict(number=n, sent=current, title=row['title'], author=row['credit'], sent_at=row['time'])
+    page, tab, t, num, words = heading(lang, '', change, state, 0, count, TABS if not result else (), tab, code=True)
+    label = t('Round ', 'دور ')
+    if result:
+        page += '<p dir="auto">' + escape(result['outcome'].get('note', '')) + '</p>'
+    else:
+        def files(diff):
+            blocks = re.split(r'(?m)(?=^diff --git )', diff)
+            return ''.join(f'<article><h2 dir="ltr">{escape(block.split(" ")[2][2:])}</h2>'
+                           f'<pre dir="ltr">{escape(block)}</pre></article>' for block in blocks if block)
+
+        if tab == 'changes':
+            if row.get('returned'):
+                page += '<article dir="auto">' + escape(row['returned']) + '</article>'
+            page += '<p dir="auto">' + escape(row['text']) + '</p>' + files(row['new'])
+            page += f'<a href="?lang={lang}&amp;download=1">' + t('Download as a patch', 'دریافت پچ') + '</a>'
+        elif tab == 'checks':
+            page += '<ul>'
+            for check in [t('Applied in an isolated copy', 'در نسخهٔ جداگانه اعمال شد'),
+                          t('Offline tests passed', 'آزمون‌های آفلاین موفق بود') if row['tests']
+                          else t('Offline tests failed', 'آزمون‌های آفلاین ناموفق بود'),
+                          t('Privacy scan passed', 'بررسی حریم خصوصی موفق بود'),
+                          t('Pen name only', 'فقط نام مستعار') + ' · ' + escape(row['author']) + ' · 00:00 UTC',
+                          t('Farsi wording needs human review', 'متن فارسی نیاز به بررسی انسانی دارد')]:
+                page += '<li>' + check + '</li>'
+            page += '</ul>'
+        else:
+            for item in reversed([*row['history'], row]):
+                page += f'<article><h2>{label}{num(item["round"])} · {num(item["time"])}</h2>'
+                page += '<p dir="auto">' + escape(item['text']) + '</p>'
+                if item.get('returned'):
+                    page += '<p dir="auto">' + escape(item['returned']) + '</p>'
+                if tab == 'rounds':
+                    page += files(item['new'])
+                page += '</article>'
+    page += '</div><aside><h2>' + t('Where it stands', 'وضعیت') + '</h2><ol>'
+    page += ''.join(f'<li>{label}{num(i)}</li>' for i in range(1, current+1))
+    page += '<li>' + words[state] + '</li>'
+    if state == 'accepted' and result['outcome'].get('ref'):
+        page += '<li>' + t('Live in a release', 'منتشر شد') + '</li>'
+    page += '</ol><h2>' + t('Who decides', 'چه کسی تصمیم می‌گیرد') + '</h2><p>'
+    page += t('The code maintainer decides. Only the owner releases the change.',
+              'نگه‌دارندهٔ کد تصمیم می‌گیرد. تنها مالک تغییر را منتشر می‌کند.')
+    return page + '</p></aside></section></main></html>'

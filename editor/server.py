@@ -2545,7 +2545,7 @@ def make_handler(store, port, public_host):
                     return proposal_page.handle(self, store, match, self.user(), Api, require_decider)
                 if u.path == "/account/style.css":
                     return self.send(200, (HERE / "account.css").read_bytes(), "text/css; charset=utf-8")
-                if u.path == "/account/propose/":
+                if u.path.startswith("/account/propose/"):
                     import platform_proposals
                     return platform_proposals.page(self, u, store.cfg)
                 if u.path.startswith("/account/"):

@@ -2046,6 +2046,7 @@ async function fromReading(params) {
 }
 
 async function fromInbox(row) {
+  if (row.kind === 'code' && row.number) return location.assign('/account/propose/' + row.number + '/?lang=' + lang);
   if (row.number && row.slug) return location.assign(statusUrl(row));
   if (row.kind === 'join') return joinInbox(row.receipt);
   if (row.kind === 'report') return readerInbox(row.receipt);
