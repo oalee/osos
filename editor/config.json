@@ -2,6 +2,7 @@
   "signup": "invite",
   "mention_agents": {},
   "features": {
+    "journeys": false,
     "co_writers": false,
     "inbox": false,
     "inbox_decisions": false,

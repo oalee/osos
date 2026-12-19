@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """The review step of open writing (docs/PLAN-2026-12-11-PROFILES-IDEAS.md section 8): what readers sent through /say with project "open".
 
+  open_queue.py approve ID           problem, reason or metoo in the private review branch
+  open_queue.py merge ID TARGET      merge a problem with permanent credit
+  open_queue.py removed|kept ID      close a report without exporting it
   open_queue.py list                 what waits: id, kind, the record it is on, the public name, the words
   open_queue.py approve ID           move it to site/map/contributions.yml (public, under the reader's generated name); a comment is attached
                                      to its record, an idea or feature becomes a record linked to it (carrying its area and kind of user). Rebuild with tools/ideas.py to show it.
@@ -18,12 +21,16 @@ Only a person runs approve. The queue is private and outside Git; contributions.
 Nothing but the generated name, the date and the words is published: no address is ever stored, and the pen hash stays in the queue.
 """
 import fcntl, json, os, sys
+from contextlib import nullcontext
+from urllib.parse import unquote
 from datetime import datetime
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from say import server as say     # outcomes file and reason codes: one definition, shared with the service
+from tools import journey_drafts
+from say import journeys, server as say     # outcomes file and reason codes: one definition, shared with the service
+EXTENDED = {"problem", "reason", "metoo", "report"}
 APPROVABLE = {"comment", "offer", "idea", "feature", "topic", "proposal", "challenge", "answer"}   # the other kinds (challenge, edit, ...) get their approval in ticket W3 and later
 OUT = os.path.join(ROOT, "site", "map", "contributions.yml")
 HEAD = ("# Approved writing from readers (tools/open_queue.py approve). Public. `by` is the name generated for the reader; no real name, no address.\n"
@@ -127,8 +134,14 @@ def main(argv):
         sys.exit("Human decision required")
     if args and args[0] == "answer":
         return answer_row(args, state, reason, argv)
-    if not args or args[0] not in ("list", "approve", "decline", "return", "seen") or (args[0] != "list" and len(args) < 2) or (args[0] == "return" and len(args) < 3):
+    if not args or args[0] not in ("list", "approve", "merge", "removed", "kept", "decline", "return", "seen") or (args[0] != "list" and len(args) < 2) or (args[0] == "return" and len(args) < 3):
         sys.exit(__doc__)
+    extended = say.chipin_value("journeys") == "true" and args[0] not in ("list", "seen")
+    with journeys.ledger(pending) if extended else nullcontext() as ledger:
+        return review_pending(pending, args, reason, ledger)
+
+
+def review_pending(pending, args, reason, ledger):
     lock = open(pending + ".lock", "a")
     fcntl.flock(lock, fcntl.LOCK_EX)
     try:
@@ -169,6 +182,39 @@ def main(argv):
         if args[0] == "seen":
             m["seen"] = m.get("seen") or datetime.now().strftime("%Y-%m-%d")
             write(rows); print("seen: %s" % m["id"]); return
+        if m["kind"] in EXTENDED and ledger is not None:
+            part = unquote(m["part"]).lower()
+            if "wlf" in part or "propaganda" in part or "%" in part:
+                sys.exit("Unavailable")
+            actor = os.getenv("OSOS_REVIEWER")
+            action = "publish" if args[0] == "approve" else args[0]
+            if not actor or os.getenv("OSOS_MADE_BY") != "person" or m.get("returned"):
+                sys.exit("A human reviewer and waiting row are required")
+            if (action in ("removed", "kept")) != (m["kind"] == "report"):
+                sys.exit("Only reports can be removed or kept")
+            if action == "merge" and (len(args) != 3 or m["kind"] != "problem"):
+                sys.exit("Choose an existing problem")
+            day = datetime.now().date().isoformat()
+            destination = args[2] if action == "merge" else ""
+            if key := m.get("receipt_hash"):
+                owner = ledger.execute("SELECT uid,name FROM claims WHERE key=?", (key,)).fetchone()
+                if owner and actor in tuple(owner):
+                    sys.exit("Someone else must review this")
+                if owner:
+                    m["credit"] = owner["name"]
+                ledger.execute("""INSERT OR REPLACE INTO decisions(key,actor,day,action,scope,original,delegated)
+                    VALUES(?,?,?,?,NULL,?,0)""", (key, actor, day, action, json.dumps(m)))
+            if action in ("return", "decline"):
+                decide(pending, rows, [m], action, reason, args[2] if action == "return" else "", day, write)
+            else:
+                journey_drafts.stage([m], action, destination, day, {}, actor)
+                say.add_outcome(pending, m.get("pen",""), m["id"], m["kind"], m["part"],
+                    "answered" if m["kind"] == "report" else "published", note=action, day=day,
+                    receipt_hash=m.get("receipt_hash"), credit=journey_drafts.credit(m))
+                write([r for r in rows if r is not m])
+            return
+        if args[0] in ("merge","removed","kept"):
+            sys.exit("Unavailable")
         if args[0] in ("return", "decline"):
             try:
                 decide(pending, rows, [m], args[0], reason, args[2][:300] if args[0] == "return" else "",

@@ -11,6 +11,7 @@ import features
 import mentions
 import proposals
 import review
+import stewards
 from say import join_requests, notes
 
 
@@ -19,10 +20,10 @@ def available(store, user):
             or user.get("sandbox") or user.get("local") or user.get("revoked")):
         return False
     person = features.identity(user)
-    return bool(person.id and person.id != "local" and not person.ai and any(
+    return bool(person.id and person.id != "local" and not person.ai and (stewards.grant(store, user) or any(
         person.role(label) == "author" or
         (person.role(label) == "reviewer" and features.enabled(store.cfg, "inbox_invited"))
-        for label in person.roles))
+        for label in person.roles)))
 
 
 def allowed(store, user):

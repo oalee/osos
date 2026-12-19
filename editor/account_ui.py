@@ -20,7 +20,7 @@ SESSION = "__Host-osos_session"
 CSRF = "__Host-osos_form"
 SETUP = "__Host-osos_setup"
 ACTIONS = {"confirm", "login", "signup", "recover", "profile", "password", "delete", "logout", "everywhere",
-           "report", "inbox"}
+           "report", "inbox", "contributions"}
 
 
 def cookie(request, key):
@@ -110,10 +110,13 @@ def destination(value, fallback, store=None):
 
 
 def page(request, route, store, api_error):
+    import journey_account
     if not accounts.enabled() or "Authorization" in request.headers:
         return request.send(404, {})
     action = route.path.removeprefix("/account/").rstrip("/")
     mode = ids.signup_mode(store.cfg)
+    if action == "contributions" and (request.command != "POST" or not journey_account.stewards.active(store)):
+        return request.send(404, {})
     if action and action not in ACTIONS:
         return request.send(404, {})
     fa = parse_qs(route.query).get("lang") == ["fa"]
@@ -150,6 +153,12 @@ def page(request, route, store, api_error):
                 form.pop("csrf", "").encode(), csrf(nonce, session, action).encode()):
             return request.send(403, {})
         target = destination(form.get("next", ""), "", store)
+        if action == "contributions":
+            try:
+                journey_account.handle(store, auth.user_for_cookie(session), form)
+            except (ValueError, KeyError, PermissionError, OSError, sqlite3.Error):
+                return request.send(400, {})
+            return redirect(request, "/account/" + suffix)
         if action in ("report", "inbox"):
             actor = auth.user_for_cookie(session)
             if not contributions.member(actor):
@@ -358,6 +367,8 @@ def page(request, route, store, api_error):
                 "SELECT display_name,about,about_fa,email,dirty,listed FROM accounts WHERE id=?", (user["id"],)).fetchone()
             sessions = db.execute("SELECT count(*) FROM sessions WHERE uid=? AND expires>unixepoch()", (user["id"],)).fetchone()[0]
         body = '<p><bdi>' + esc(user["account"]) + '</bdi></p>'
+        if journey_account.available(store, user):
+            body += journey_account.panel(store, user, t, lang, form_html)
         if contributions.moderators(store, user):
             body += link("inbox", t("For you · Contributor inbox", "برای شما · صندوق مشارکت‌ها")) + " · "
         body += link("report", t("Report an account", "گزارش یک حساب"))
