@@ -380,7 +380,7 @@ includes "WLF refused with every switch forced on" and "an AI identity is refuse
 | FP-07 | **Public copies and the Copies tab.** Switch `public_copies`; the choice; the first-look hold; the read-only copy page with its bar, no indexing, report link; the list with its three views | new | A new account's public copy is invisible to others until a person passes it; the privacy scan failing keeps it private with the reason; private copies appear in no list, count or search; 500 fixture copies render one page of 50 |
 | FP-08 | **Compare with the original.** Counts, three views, "the paper changed after the copy was made" | word diff exists; page new | A copy two versions behind tells apart its own changes from the paper's; added and removed paragraphs are counted; a private copy cannot be compared by a stranger |
 | FP-09 | **Start your own paper from this** (collaboration-layer C22) | switch name exists; all else new | New repository with one first save and a README; "Based on" cannot be removed by its owner; no people, grants, threads, review marks or private history carried; a title equal to the original's is refused; refused for WLF |
-| FP-10 | **Patch intake** (journeys CJ-14). Switch `platform_proposals`; upload; identity rewrite with the before and after shown; apply and test in a scratch tree with no network; the proposal page with files | new | A patch with a real-looking author, e-mail and +0330 is stored with the pen name, a no-reply address and UTC, and the original bytes are gone; a patch touching a path outside the repository is refused; tests run with the network closed; 201 KB is refused |
+| FP-10 | **Patch intake** (journeys CJ-14), on the private patch route and Code lane that UXFIX-03 adds. Switch `platform_proposals`; upload; identity rewrite with the before and after shown; apply and test in a scratch tree with no network; the proposal page with files | send and receipt in progress (UXFIX-03); the rest new | A patch with a real-looking author, e-mail and +0330 is stored with the pen name, a no-reply address and UTC, and the original bytes are gone; a patch touching a path outside the repository is refused; tests run with the network closed; 201 KB is refused |
 | FP-11 | **`tools/propose.py`** and the one-time code on the account page | new | From a clean clone the command creates a proposal and, run again, round 2 of the same one; the code works once and expires in ten minutes; nothing is written to the Git config or the home folder |
 | FP-12 | **"For you" rows** for held, returned, decided and "your copy is behind" | inbox and outcomes store exist; rows new | Each state in the fixture gives exactly one row; "behind" disappears after the update; the number in the bar counts only what waits for the person |
 | FP-13 | **Farsi for the loop on plain texts** (with collaboration-layer C16) and the page "For people who know Git" | editor Farsi strings exist; these new | Every control on the fourteen screens has a Farsi word; «نسخه» and «نگارش» are never swapped (a string test); a paper cannot be opened through the plain-text place |
@@ -409,13 +409,15 @@ follows C16.
 ## 12. Codex review: accepted / rejected
 
 `osos-coordination/ux-codex-review.md` held no review of this document and no section on OPEN-SIGNUP when it was
-finished (2026-12-19, about 18:30 UTC). What Codex had written was its log (`CODEX.md`, OPEN-SIGNUP ACTIVE and
-OVERLAP, 17:00 UTC) and its earlier reviews. Those are answered here; a review of this document is to be answered
+finished (2026-12-19, 17:11 UTC). What Codex had written was its log (`CODEX.md`: OPEN-SIGNUP ACTIVE and OVERLAP
+at 17:00, CHECKPOINT at 17:09; UXFIX-03 OVERLAP at 17:09) and its earlier reviews. Those are answered here; a review of this document is to be answered
 in this section.
 
 | Codex's point | Answer | What it changed here |
 |---|---|---|
 | OPEN-SIGNUP: `/account/join/`, account moderation, "open paper proposal and comment gates" | **Accepted** | Section 6 uses Codex's controls as states a person can read; FP-01 reads the limits from Codex's settings and invents none |
+| OPEN-SIGNUP checkpoint: "member-only copies and moderated admission to private paragraph review", a contributor inbox that works with scripts off | **Accepted** | The same shape as 3.3 and 3.6: a copy is private, and what a new account sends is admitted by a person. FP-01 starts from Codex's gate, not beside it. "Everyone" (FP-07) is a later switch on top |
+| UXFIX-03 overlap: journey J13 moved from the forge link to a private patch send and receipt through the existing private queue and the Code lane of the decisions inbox, off | **Accepted** | It is choice (b) of section 8. FP-10 builds on that route and lane and adds the identity rewrite, the scratch apply and the proposal page; it makes no second intake |
 | OPEN-SIGNUP overlap: "apply server role checks also to new mutation routes" | **Accepted** | Every FP route test includes the role, WLF and AI refusals |
 | UX-REVIEW-01 decisions: keep sign-up, intake and wider grants off until approved | **Superseded by the author** for sign-up (2026-12-19); **accepted** for everything else | Four switches, all off (section 9) |
 | UX-REVIEW-01 visibility: no public waiting counts, published outcomes only | **Accepted** | Private copies are not counted; a private proposal shows nowhere public |
