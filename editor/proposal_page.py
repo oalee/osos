@@ -1,0 +1,351 @@
+"""Numbered, server-rendered paper proposals. AI draft, not reviewed by a person."""
+import difflib
+import hmac
+from html import escape
+import json
+import re
+from urllib.parse import parse_qs
+
+import auth
+import features
+import identity
+import marks
+import proposals
+import proposal_checks
+import review
+
+
+ROUTE = re.compile(r"/(en|fa)/papers/([a-z0-9][a-z0-9-]*)/changes/([1-9][0-9]{0,9})/")
+TABS = ("changes", "discussion", "checks", "rounds")
+
+
+def published(store, paper, change, threads):
+    """FP-07 may clear one explicit revision. Never infer consent from a pen name,
+    a previous pass, membership, or the existence of a public paper.
+    """
+    if not features.enabled(store.cfg, "public_copies") or change["status"] == "held":
+        return False
+    copy = proposals.load(store.review_dir).get(change.get("copy"), {})
+    if not (copy.get("visibility") == "public" and copy.get("uid") == change["uid"]
+            and copy.get("root") == paper["label"] and copy.get("change") == change["id"]
+            and copy.get("public_head") and copy["public_head"] == change.get("head")):
+        return False
+    if change["status"] == "withdrawn":
+        return True
+    # Public text is limited to the cleared snapshot. No private discussion,
+    # earlier submissions, review reasons, paths, links or editor identifiers.
+    try:
+        for value in [change["title"], change["author"]] + [
+                row[k] for row in proposals.parts(threads, change) for k in ("old_plain", "new_plain")]:
+            identity.public(value, 20000)
+            if re.search(r"\b[xcs][0-9a-f]{6}\b", value, re.I):
+                return False
+    except identity.Refused:
+        return False
+    return True
+
+
+def access(store, user, slug, number, error):
+    missing = error(404, "Not found")
+    if not features.enabled(store.cfg, "proposal_pages"):
+        raise missing
+    papers = [sp for sp in store.review_papers.values() if sp["slug"] == slug]
+    if len(papers) != 1:
+        raise missing
+    paper = papers[0]
+    label, doc = paper["label"], paper["doc"]
+    if (label in store.private | store.blind or paper.get("wlf_text")
+            or proposals.forbidden(label, doc, slug, store.projects.get(label), store.roots[label] / doc)):
+        raise missing
+    fid = label + "/" + doc
+    person = features.identity(user)
+    member = (person.id and person.id != "local" and not person.ai
+              and not auth.expired(user)
+              and not any(user.get(k) for k in ("local", "sandbox", "guest", "revoked", "disabled"))
+              and person.role(label) in ("author", "reviewer")
+              and store.can_open(user, label) and not store.hidden_for(user, label, doc))
+    if not member and not features.enabled(store.cfg, "public_copies"):
+        raise missing
+    with review._LOCK:
+        threads = store.threads.load(fid)
+    found = [t for t in threads.values() if t["kind"] == "change" and t.get("number") == number]
+    if len(found) != 1:
+        raise missing
+    change = found[0]
+    own = member and change["uid"] == person.id
+    if change["status"] == "held" and not own:
+        raise missing
+    if not member and not published(store, paper, change, threads):
+        raise missing
+    role = ("sender" if own else person.role(label)) if member else "public"
+    return fid, threads, change, role
+
+
+def stamp(store, user, fid, change, parts):
+    # Bind the form to this person and the exact submission and decision state.
+    data = [user["id"], fid, change["id"], change["status"], change.get("head"),
+            [(p["id"], p["status"]) for p in parts]]
+    return hmac.digest(store.secret.encode(), json.dumps(data).encode(), "sha256").hex()
+
+
+def act(store, user, fid, threads, change, role, data, error, require_decider):
+    if not features.enabled(store.cfg, "proposal_rounds") or role == "public":
+        raise error(404, "Not found")
+    rows = proposals.parts(threads, change)
+    if change["status"] not in ("open", "returned", "held") or any(
+            row["status"] in ("accepted", "rejected") for row in rows):
+        raise error(409, "A decision has already been made.")
+    action = data.get("action")
+    store.scoped_user(user, fid.partition("/")[0])
+    _, _, path = store.resolve(fid, user)
+    if action == "return" and role == "author":
+        require_decider(user, fid)
+        if change["status"] != "open":
+            raise error(409, "Reload the proposal.")
+        reason = proposals.one_line(data.get("reason"), 300)
+        if not any(c.isalnum() for c in reason):
+            raise error(400, "Say what needs to change.")
+        if not store.privacy_ready() or store.privacy_warn(reason):
+            raise error(422, "Check the reason for private details.")
+    elif action != "withdraw" or role != "sender":
+        raise error(403, "Unavailable")
+    if not hmac.compare_digest(stamp(store, user, fid, change, rows).encode(), data.get("revision", "").encode()):
+        raise error(409, "Reload the proposal.")
+    name = store.nm(user, fid)
+    now = review.now()
+    # Only remove the original private marks. Never rewrite a changed paragraph.
+    before = store.document(fid, path)
+    for row in rows:
+        if row["status"] == "open" and proposals.mark_of(before, row["id"]) != row.get("mark"):
+            raise error(409, "The paper changed. Review it again.")
+    after = proposals.unmark(before, {r["id"] for r in rows})
+    if marks.clean(before) != marks.clean(after):
+        raise error(409, "The paper changed. Review it again.")
+
+    def update(th):
+        t = th[change["id"]]
+        for sid in t["suggestions"]:
+            row = th[sid]
+            if action == "withdraw":
+                th[sid] = dict(id=sid, kind="suggestion", status="withdrawn", created=row["created"],
+                               author=row["author"], uid=row["uid"], messages=[], change=t["id"])
+            elif row["status"] == "open":
+                row["status"] = "returned"
+        if action == "return":
+            t["status"] = "returned"
+            t["submissions"][-1]["returned"] = dict(at=now, by=name, reason=reason)
+        else:
+            stub = {k: t[k] for k in ("id", "kind", "number", "uid", "author", "created", "copy", "head") if k in t}
+            stub["sent_at"] = t.get("sent_at", t["created"])
+            th[t["id"]] = dict(stub, status="withdrawn", withdrawn=now, summary="", messages=[],
+                               claims=[], affects=[], suggestions=[], submissions=[])
+
+    if before != after:
+        store.write_document(fid, path, before, after)
+    try:
+        store.threads.update(fid, update, name, f"{name}: {action} proposal {change['number']}")
+    except Exception:
+        if before != after:
+            store.write_document(fid, path, after, before)
+        raise
+
+
+def handle(handler, store, match, user, error, require_decider):
+    lang, slug, number = match.groups()
+    post = handler.command == "POST"
+    if post:
+        if handler.headers.get("Origin") != "https://" + handler.headers.get("Host", ""):
+            raise error(403, "Bad origin")
+        if (handler.headers.get_content_type() != "application/x-www-form-urlencoded"
+                or handler.headers.get("Transfer-Encoding") or len(handler.headers.get_all("Content-Length", [])) != 1):
+            raise error(400, "Check the form.")
+        try:
+            size = int(handler.headers["Content-Length"])
+            if not 0 < size <= 8192:
+                raise error(413, "Check the form.")
+            fields = parse_qs(handler.rfile.read(size).decode(), max_num_fields=3)
+        except ValueError:
+            raise error(400, "Check the form.")
+        data = {k: v[0] for k, v in fields.items()}
+    with store.lock:
+        fid, threads, change, role = access(store, user, slug, int(number), error)
+        if post:
+            act(store, user, fid, threads, change, role, data, error, require_decider)
+    if post:
+        return handler.send(303, b"", "text/plain", [("Location", match[0])])
+    tab = parse_qs(handler.path.partition("?")[2]).get("tab", ["changes"])[0]
+    if tab not in TABS:
+        raise error(404, "Not found")
+    body = render(store, user, lang, slug, fid, threads, change, role, tab)
+    return handler.send(200, body.encode(), "text/html; charset=utf-8", [
+        ("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'")])
+
+
+def diff(before, after):
+    split = lambda s: re.findall(r"\s+|\S+", s)
+    left, right = split(before), split(after)
+    out = []
+    for op, i, j, a, b in difflib.SequenceMatcher(None, left, right).get_opcodes():
+        old, new = escape("".join(left[i:j])), escape("".join(right[a:b]))
+        if op == "equal":
+            out.append(old)
+        else:
+            if old:
+                out.append(f"<del>{old}</del>")
+            if new:
+                out.append(f"<ins>{new}</ins>")
+    return '<p dir="auto" class="diff">' + "".join(out) + "</p>"
+
+
+STYLE = """
+*{box-sizing:border-box;min-width:0}body{margin:auto;max-width:70rem;padding:clamp(14px,4vw,48px);
+font:1rem/1.6 system-ui,sans-serif;color:#1b303a;background:#fafbf9;overflow-wrap:anywhere}
+a{color:#145c63;text-underline-offset:.2em}h1{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.3;margin:.4em 0}
+h2{font-size:1.1rem;margin:0}aside h2{color:#245e61}small,time{color:#526367}
+nav{display:flex;flex-wrap:wrap;gap:0 1.3em;border-block-end:1px solid #becdce;margin-block:1.3em}
+summary{cursor:pointer;min-height:44px;font-weight:bold}
+a,button{display:inline-flex;align-items:center;min-height:44px;max-width:100%}
+nav a{text-decoration:none}a[aria-current]{font-weight:bold;border-block-end:3px solid}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,30%);gap:1.2em}
+article,aside,form{padding:1em;border:1px solid #cedad9;border-radius:12px;background:white;margin-block-end:1em}
+aside{align-self:start}ol{padding-inline-start:1.3em}li{margin-block:.75em}
+strong{background:#e5f1ee;padding:.25em .6em;border-radius:1em;color:#185451}
+.diff{font:1.15rem/1.8 Georgia,serif;white-space:pre-wrap}
+del{color:#882e1f;background:#ffe8e5}ins{background:#dff4e9;color:#125b40}
+textarea,button{font:inherit;border:1px solid #246065;border-radius:8px;padding:.5em .8em;max-width:100%}
+textarea{display:block;width:100%;margin-block:.75em}button{background:#175c60;color:white;cursor:pointer}
+@media(max-width:700px){section{display:block}nav{gap:0 1em}}
+"""
+
+
+def render(store, user, lang, slug, fid, threads, change, role, tab):
+    fa = lang == "fa"
+    def t(en, persian):
+        return persian if fa else en
+
+    def num(value):
+        return str(value).translate(str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")) if fa else str(value)
+
+    words = {
+        "held": t("Held for a first look", "در انتظار نگاه نخست"),
+        "open": t("Sent, waiting", "فرستاده شد، در انتظار"),
+        "returned": t("Returned to you", "به شما برگردانده شد"),
+        "withdrawn": t("Taken back", "پس گرفته شد"),
+        "partial": t("Accepted in part", "بخشی پذیرفته شد"),
+        "accepted": t("Accepted", "پذیرفته شد"),
+        "declined": t("Not accepted", "پذیرفته نشد"),
+        "changes": t("What changed", "چه تغییر کرد"),
+        "discussion": t("Discussion", "گفت‌وگو"),
+        "checks": t("Checks", "بررسی‌ها"),
+        "rounds": t("Rounds", "دورها"),
+    }
+    state, accepted, count = proposals.outcome(threads, change)
+    status = words[state]
+    if state == "partial":
+        status += f' · {num(accepted)} {t("of", "از")} {num(count)}'
+    number = change["number"]
+    label = t("Proposal ", "پیشنهاد ") + num(number)
+    public = role == "public"
+    direction = t("ltr", "rtl")
+    page = f"""<!doctype html><html lang="{lang}" dir="{direction}"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>{label} · OSOS</title>
+<style>{STYLE}</style><main><a href="/{lang}/papers/{slug}/">{t("Paper", "مقاله")}</a>
+<p>{label} · <strong>{status}</strong></p>"""
+    if state == "withdrawn":
+        return page + "</main></html>"
+    rows = proposals.parts(threads, change)
+    rounds = features.enabled(store.cfg, "proposal_rounds")
+    tabs = TABS if rounds and not public else ("changes", "checks")
+    if tab not in tabs:
+        tab = "changes"
+    page += f"""<h1 dir="auto">{escape(change["title"])}</h1>
+<p><bdi>{escape(change["author"])}</bdi> · {t("Paragraphs", "بندها")} {num(count)}
+ · <time>{num(change['sent_at'][:10])}</time></p>
+<small>{t("In software terms", "در زبان نرم‌افزار")} · <bdi dir="ltr">pull request #{number}</bdi></small>"""
+    if change.get("ai"):
+        page += "<p>" + t("An AI helped write this", "هوش مصنوعی در نوشتن این متن کمک کرد") + "</p>"
+    results = {}
+    if role in ("sender", "author") and features.enabled(store.cfg, "proposal_checks"):
+        results = proposal_checks.submitted(store, fid, change, rows)
+        words["checks"] += " " + num(sum(results.values())) + "/" + num(len(results))
+    page += "<nav>"
+    for key in tabs:
+        active = ' aria-current="page"' if key == tab else ""
+        extra = " " + num(change["sent"]) if key == "rounds" else ""
+        page += f'<a href="?tab={key}"{active}>{words[key]}{extra}</a>'
+    page += "</nav><section><div>"
+    steps, events = [], []
+    for sub in change["submissions"][-1:] if public else change["submissions"]:
+        what = words["held"] if state == "held" else t("Sent", "فرستاده شد")
+        if not public:
+            what = t("Round ", "دور ") + num(sub["n"]) + " · " + what
+        steps.append((sub["at"], what))
+        if not public and (request := sub.get("returned")):
+            steps.append((request["at"], t("Asked for changes", "درخواست تغییر")))
+            events.append((request["at"], request["by"], request["reason"]))
+    if state in ("declined", "accepted", "partial"):
+        steps.append((max(r["closed"] for r in rows), status))
+    if type(change.get("released_version")) is int and accepted:
+        steps.append(("", t("In the paper since version ", "از نگارش ") + num(change["released_version"])))
+
+    def card(n, old, new, result=""):
+        return (f'<article><h2>{t("Paragraph", "بند")} {num(n)}</h2>'
+                + diff(old, new) + result + "</article>")
+
+    if tab == "changes":
+        if not public:
+            if state == "returned":
+                page += '<article dir="auto">' + escape(events[-1][2]) + '</article>'
+            page += '<p dir="auto">' + escape(change["summary"]) + '</p>'
+        for row in rows:
+            result = ""
+            if row["status"] in ("accepted", "rejected"):
+                result = words["accepted" if row["status"] == "accepted" else "declined"]
+                if not public:
+                    result += ' · ' + escape(row["closed_by"]) + '<p dir="auto">' + escape(row.get("reason", "")) + "</p>"
+            if not public and row.get("links_before") != row.get("links_after"):
+                result += diff(" ".join(row["links_before"]), " ".join(row["links_after"]))
+            page += card(row["para"], row["old_plain"], row["new_plain"], result)
+    elif tab == "rounds":
+        for sub, changes in reversed(list(proposals.rounds(threads, change))):
+            expanded = " open" if sub["n"] == change["sent"] else ""
+            page += f'<details{expanded}><summary>{t("Round", "دور")} {num(sub["n"])} · {num(sub["at"][:10])}</summary>'
+            page += "".join(card(*change_row) for change_row in changes) or t("No wording changed.", "واژه‌ها تغییر نکردند.")
+            page += "</details>"
+    elif tab == "discussion":
+        events.extend((at, "", what) for at, what in steps)
+        for thread in [change, *rows]:
+            events.extend((m["t"], m["who"], m["text"]) for m in thread.get("messages", []))
+        for at, who, text in sorted(events):
+            page += f'<article><time>{num(at[:10])}</time> <bdi>{escape(who)}</bdi><p dir="auto">{escape(text)}</p></article>'
+    elif results:
+        page += "<ul>"
+        version = store.review_papers[fid.partition("/")[0]].get("released_version")
+        for line in proposal_checks.lines(results, lang, version):
+            mark = t("Pass", "تأیید") if line["passed"] else t("Check", "نیاز به بررسی")
+            page += f'<li data-check="{line["check"]}"><b>{mark}</b> · {escape(line["text"])}</li>'
+        page += "</ul>"
+    else:
+        page += "<p>" + t("No check results are available.", "نتیجهٔ بررسی‌ها در دسترس نیست.") + "</p>"
+    if role == "author" and state == "open":
+        page += f'<a href="/edit/?lang={lang}#review={slug}">{t("Review in editor", "بررسی در ویرایشگر")}</a>'
+    if role == "sender" and state == "returned":
+        page += f'<a href="/edit/?lang={lang}#copy={slug}">{t("Go to my copy", "رفتن به نسخه‌ام")}</a>'
+    if (rounds and ((role == "author" and state == "open") or
+                    (role == "sender" and state in ("held", "open", "returned")))
+            and not any(r["status"] in ("accepted", "rejected") for r in rows)):
+        returning = role == "author"
+        action = "return" if returning else "withdraw"
+        button = (t("Ask for changes", "درخواست تغییر") if returning
+                  else t("Take this proposal back", "پس‌گرفتن این پیشنهاد"))
+        page += f'<form method="post"><input type="hidden" name="revision" value="{stamp(store, user, fid, change, rows)}">'
+        if returning:
+            page += f'<label>{t("What needs to change?", "چه چیزی باید تغییر کند؟")}<textarea dir="auto" name="reason" required maxlength="300"></textarea></label>'
+        page += f'<button name="action" value="{action}">{button}</button></form>'
+    page += f'</div><aside><h2>{t("Where it stands", "وضعیت")}</h2><ol>'
+    for at, what in steps:
+        page += f'<li>{what} <time>{num(at[:10])}</time></li>'
+    page += "</ol><h2>" + t("Who decides", "چه کسی تصمیم می‌گیرد") + "</h2><p>"
+    page += t("The paper’s author decides. Only a separate release makes a change public.",
+              "نویسندهٔ مقاله تصمیم می‌گیرد. تغییر تنها پس از انتشار نگارش تازه عمومی می‌شود.")
+    return page + "</p></aside></section></main></html>"

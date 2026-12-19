@@ -5,9 +5,15 @@ const words = {
   none: ['Nothing here yet.', 'هنوز چیزی اینجا نیست.'],
   close: ['Close', 'بستن'], retry: ['Retry', 'تلاش دوباره'], refresh: ['Refresh', 'تازه‌سازی'],
   sentOnly: ['Waiting for the author', 'منتظر نویسنده'], sent: ['Sent for review', 'برای بررسی فرستاده شد'],
+  held: ['Held for a first look', 'در انتظار نگاه نخست'], returned: ['Returned to you', 'به شما برگردانده شد'],
+  firstLook: ['A moderator looks first.', 'یک ناظر نخست آن را می‌بیند.'],
+  readChanges: ['Read what to change', 'ببینید چه باید تغییر کند'], decision: ['See the decision', 'دیدن تصمیم'],
+  proposal: ['Proposal', 'پیشنهاد'], copy: ['Your copy', 'نسخهٔ شما'], behind: ['Your copy is behind', 'نسخهٔ شما عقب است'],
+  update: ['Update my copy', 'نسخه‌ام را به‌روز کن'], pending: ['Sent, waiting', 'فرستاده شد، در انتظار'],
   draft: ['Saved, not sent', 'ذخیره شده، فرستاده نشده'], unread: ['New', 'تازه'],
   change: ['Proposed change', 'تغییر پیشنهادی'], suggestion: ['Suggestion', 'پیشنهاد'],
   paragraph: ['Paragraph comment', 'نظر روی بند'], comment: ['Comment', 'نظر'],
+  mention: ['Mentioned you', 'از شما نام برد'],
   discussion: ['Discussion', 'گفت‌وگو'], reply: ['Reply', 'پاسخ'], join: ['Join requests', 'درخواست‌های عضویت'],
   note: ['Private note', 'یادداشت خصوصی'], ai: ['An AI helped write this', 'هوش مصنوعی در نوشتن این متن کمک کرد'],
   report: ['Reader report', 'گزارش خواننده'], reports: ['Reader reports', 'گزارش‌های خوانندگان'],
@@ -149,7 +155,8 @@ export function forYou({ api, el, navigate, name, fa, count }) {
         if (row.size > 1) pane.append(el('h4', {}, (i + 1) + ' of ' + row.size));
         for (const [key, value] of Object.entries(item)) pane.append(field(key, value));
       }
-      if (detail.link) pane.append(button('Open in editor', () => go(detail.link)));
+      if (detail.link?.number) pane.append(button(w('proposal') + ' ' + detail.link.number, () => go(detail.link)));
+      if (detail.link) pane.append(button('Open in editor', () => go({ ...detail.link, number: null })));
       const controls = el('div', { class: 'fy-controls' });
       const form = el('div');
       pane.append(controls, form);
@@ -211,14 +218,24 @@ export function forYou({ api, el, navigate, name, fa, count }) {
     for (const row of rows) {
       const age = Math.max(0, Math.floor((Date.now() / 1000 - row.at) / 86400));
       const when = age ? new Intl.RelativeTimeFormat(fa ? 'fa' : 'en').format(-age, 'day') : w('today');
-      const title = [row.test && 'TEST', row.read === false && w('unread'), w(row.kind),
-        row.state && w(row.state), row.para && w('para') + ' ' + row.para].filter(Boolean).join(' · ');
+      const title = [row.test && 'TEST', row.read === false && w('unread'), row.number ? w('proposal') + ' ' + row.number : w(row.kind),
+        row.number && row.state === 'sent' ? w('pending') : row.state && w(row.state), row.para && w('para') + ' ' + row.para].filter(Boolean).join(' · ');
       const entry = row.kind === 'note' ? el('article', {}, title) : button(title, () => open(row, entry));
       entry.className = 'for-you-row';
       const meta = [row.actor, row.paper, when, row.count && w('count') + ' ' + row.count].filter(Boolean);
       entry.append(el('small', {}, ...meta.map(x => el('bdi', {}, x))));
       if (row.ai_model) entry.append(el('span', {}, w('ai') + ' · ', el('bdi', {}, row.ai_model)));
       if (row.summary) entry.append(el('span', { dir: 'auto' }, row.summary));
+      if (row.number) {
+        if (row.state === 'held') entry.append(line(w('firstLook')));
+        if (row.accepted != null) entry.append(line(w('accepted') + ' · ' + row.accepted + '/' + row.count));
+        if (row.reason) entry.append(line(row.reason));
+        if (row.event) entry.append(line(w(row.state === 'returned' ? 'readChanges' : 'decision')));
+      }
+      if (row.state === 'behind') {
+        entry.append(line(fa ? `متن اصلی به نگارش ${row.version} رسید. نسخهٔ شما ${row.behind} نگارش عقب است.` :
+          `The paper moved to version ${row.version}. Your copy is ${row.behind} version${row.behind === 1 ? '' : 's'} behind.`), line(w('update')));
+      }
       body.append(entry);
     }
     panel.scrollTop = 0;
@@ -228,6 +245,7 @@ export function forYou({ api, el, navigate, name, fa, count }) {
     navigate(row);
   }
   async function open(row, entry) {
+    if (row.number && !row.event) return go(row);
     if (!row.event && !(row.kind === 'change' && page === 'waiting' && !row.state)) return go(row);
     entry.disabled = true;
     try {
@@ -235,7 +253,7 @@ export function forYou({ api, el, navigate, name, fa, count }) {
         await api('api/inbox?' + new URLSearchParams({ id: row.fid, proposal: row.tid }));
       if (row.event) {
         for (const item of [...data.waiting, ...data.yours]) if (item.event === row.event) item.read = true;
-        if (row.state === 'reply') return go(row);
+        if (row.number || row.state === 'reply' || row.state === 'mention') return go(row);
       }
       const back = button(w('back'), () => { render(); body.querySelector('button')?.focus(); });
       body.replaceChildren(back, el('h3', {}, w(row.kind)), line(row.paper));

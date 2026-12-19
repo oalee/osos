@@ -1,4 +1,6 @@
 {
+  "signup": "invite",
+  "mention_agents": {},
   "features": {
     "co_writers": false,
     "inbox": false,
@@ -8,11 +10,20 @@
     "paragraph_comments": false,
     "mentions": false,
     "issue_lists": false,
+    "assignments": false,
+    "proposal_links": false,
+    "paragraph_restore": false,
     "public_waiting_count": false,
     "review_requests": false,
     "reader_reports": false,
     "public_discussion": false,
+    "proposal_checks": false,
+    "proposal_pages": false,
+    "proposal_rounds": false,
+    "proposal_inbox": false,
+    "public_copies": false,
     "public_live": false,
+    "copy_updates": false,
     "own_paper_from_this": false,
     "outside_delivery": false
   },
@@ -65,7 +76,7 @@
     "dir": "/home/al/claude/osos-copies",
     "allow": ["Sandbox", "Open science paper"],
     "papers": {
-      "Open science paper": {"slug": "open-science-civic-tech", "doc": "open-science-civic-tech-paper.md"}
+      "Open science paper": {"slug": "open-science-civic-tech", "doc": "open-science-civic-tech-paper.md", "released_version": 2}
     }
   },
   "sandbox": {

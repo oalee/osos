@@ -7,7 +7,9 @@ import re
 import secrets
 
 import auth
+import contributions
 import features
+import mentions
 import proposals
 import review
 
@@ -117,7 +119,14 @@ def change(store, user, fid, folder, rows, threads, data, error):
         stamp["uid"] = user["id"]
     if action in ("create", "reply"):
         body = data.get("text")
-        if not isinstance(body, str) or not 1 <= len(body.strip()) <= 4000 or store.privacy_warn(body):
+        if not isinstance(body, str) or not 1 <= len(body.strip()) <= 4000:
+            raise error(400, "Check the message length and remove private words or handles.")
+        # Check the words even inside an address. The response cannot depend
+        # on whether an address resolves to an active participant.
+        scan = body
+        if action == "reply" and mentions.enabled(store, fid):
+            scan = mentions.ADDRESS.sub(lambda match: match[0][1:], body)
+        if store.privacy_warn(scan):
             raise error(400, "Check the message length and remove private words or handles.")
         stamp["text"] = body.strip()
     if action == "create":
@@ -140,6 +149,7 @@ def change(store, user, fid, folder, rows, threads, data, error):
         if not thread:
             raise error(404, "Unknown thread")
         if action == "reply" and thread["state"] == "open":
+            stamp.update(mentions.address(store, user, fid, stamp["text"]))
             thread["replies"].append(stamp)
         elif action in ("resolve", "reopen"):
             author = features.identity(user).role(fid.partition("/")[0]) == "author"
@@ -175,24 +185,49 @@ def request(store, user, data, write, error):
         raise error(404, "Unknown paper")
     if hasattr(store, "scoped_user"):
         user = store.scoped_user(user, label)
-    if not eligible(store, user, label):
+    shared = eligible(store, user, label)
+    member = contributions.member(user)
+    if member and label not in dict(contributions.papers(store, user)):
+        raise error(403, "Paper unavailable")
+    if shared:
+        _, root, source = store.resolve(fid, user)
+    elif member:
+        root = sp["main"]
+        source = root / sp["doc"]
+    else:
         raise error(403, "Invitation required")
-    _, root, source = store.resolve(fid, user)
     if proposals.forbidden(label, root, source, sp["slug"], *sp["docs"], store.projects.get(label)):
         raise error(403, "Paper unavailable")
-    base = store.threads.base
-    folder = base / fid / "paragraphs"
-    if not folder.resolve().is_relative_to(base.resolve()) or not (base / ".git").is_dir():
-        raise error(503, "Private review history unavailable")
-    with store.lock, review._LOCK:
-        rows = paragraphs(source.read_text("utf-8"))
-        threads = [json.loads(p.read_text("utf-8")) for p in sorted(folder.glob("*.json"))]
-        if write:
-            change(store, user, fid, folder, rows, threads, data, error)
+    held = False
+    with store.lock:
+        try:
+            # Reviewers also post into member discussion. Never copy a quote
+            # from an unreleased working draft into that channel.
+            rows = paragraphs(proposals.released_text(sp) if member else source.read_text("utf-8"))
+        except proposals.Refused as exc:
+            raise error(exc.code, exc.msg)
+        threads = []
+        # Existing invitation-only conversations stay private. New member posts
+        # and replies to them pass through the account intake and its limits.
+        member_write = member and write and (not shared or data.get("action") == "create"
+                        or len(str(data.get("thread"))) == 32)
+        if member:
+            threads, held = contributions.comments(store, user, label, rows, data, member_write, error)
+        if shared:
+            base = store.threads.base
+            folder = base / fid / "paragraphs"
+            if not folder.resolve().is_relative_to(base.resolve()) or not (base / ".git").is_dir():
+                raise error(503, "Private review history unavailable")
+            with review._LOCK:
+                private = [json.loads(p.read_text("utf-8")) for p in sorted(folder.glob("*.json"))]
+                if write and not member_write:
+                    change(store, user, fid, folder, rows, private, data, error)
+                threads.extend(private)
     for thread in threads:
-        thread["mine"] = thread.get("uid") == user["id"]
+        thread.setdefault("mine", thread.get("uid") == user["id"])
         for post in (thread, *thread["replies"], thread.get("decision", {})):
             post.pop("uid", None)
+            post.pop("delivery", None)
         thread["anchor"], thread["match"] = locate(thread, rows)
         if not thread["anchor"]:
             plain = [dict(p, text=store.plain(p["text"])) for p in rows]
@@ -201,11 +236,17 @@ def request(store, user, data, write, error):
         return {"counts": Counter(t["anchor"] for t in threads if t["anchor"] and t["state"] == "open")}
     if data.get("discussion"):
         import paper_work
-        text = store.document(fid, source)
-        threads.extend(t for t in paper_work.inline(store, user, fid, text, rows) if t["kind"] != "change")
+        if shared:
+            text = store.document(fid, source)
+            threads.extend(t for t in paper_work.inline(store, user, fid, text, rows) if t["kind"] != "change")
         for p in rows:
             p["plain"] = store.plain(p["text"])
-    return dict(paragraphs=rows, threads=sorted(threads, key=lambda t: t["time"]))
+    result = dict(paragraphs=rows, threads=sorted(threads, key=lambda t: t["time"]))
+    if shared:
+        result.update(mentions.picker(store, user, fid))
+    if held:
+        result["held"] = True
+    return result
 
 
 def invited(user):
@@ -223,6 +264,8 @@ def eligible(store, user, label):
 def available(store, user):
     if not store.paragraph_comments or not store.proposals or not invited(user):
         return []
+    if contributions.member(user):
+        return [label + "/" + sp["doc"] for label, sp in contributions.papers(store, user)]
     return [label + "/" + sp["doc"] for label, sp in store.proposals["spaces"].items()
             if sp["kind"] == "paper" and eligible(store, user, label) and store.can_open(user, label)
             and not store.hidden_for(user, label, sp["doc"])
