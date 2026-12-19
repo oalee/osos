@@ -19,12 +19,15 @@ def status(queue, code):
     with closing(sqlite3.connect(queue.path)) as db:
         row = db.execute("""SELECT state,created,summary,reason FROM reports
                             LEFT JOIN reviews ON reports.id=reviews.receipt WHERE reports.id=?""", (key,)).fetchone()
+        day = None
+        if row and db.execute("SELECT 1 FROM sqlite_master WHERE name='answers'").fetchone():
+            day = (db.execute('SELECT day FROM answers WHERE receipt=?', (key,)).fetchone() or [None])[0]
     if not row or row[0] == 'spam':
         return receipts.UNKNOWN
     state, created, summary, reason = row
     state = {'waiting': 'sent', 'approved': 'accepted', 'closed': 'answered'}.get(state, state)
     return dict(state=state, sent=datetime.fromtimestamp(created, timezone.utc).date().isoformat(),
-                kind='report', outcome={'note': summary or reason})
+                kind='report', outcome={'note': summary or reason, 'date': day})
 
 
 def respond(handler, store, path, test_account):

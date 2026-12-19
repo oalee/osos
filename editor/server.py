@@ -31,8 +31,8 @@ except Exception:   # the word list is optional for the editor; publishing refus
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-import marks, features, inbox
-from say import reader_reports, join_requests
+import marks, inbox, decisions
+from say import reader_reports, join_requests, receipts
 
 REPORT_FORMS = {"/api/reader-reports/form", "/api/reader-reports/status"}
 REPORT_ROUTES = REPORT_FORMS | {"/api/reader-reports/appeal", "/api/reader-reports", "/api/reader-reports/inbox"}
@@ -208,6 +208,8 @@ def require_decider(user, fid=None):
     person = features.identity(user)
     if fid and "roles" in user and person.role(fid.partition("/")[0]) != "author":
         raise Api(403, "Only the author of this paper can decide")
+    if os.getenv("OSOS_MADE_BY", "person") != "person":
+        raise Api(403, "Human decision required")
     if person.ai or user.get("role") != "author" or (accounts.DB and (
             not isinstance(user, auth.PersonSession) or os.environ.get("OSOS_MADE_BY") != "person")):
         raise Api(403, "A signed-in human author is required")
@@ -1068,6 +1070,10 @@ class Store:
                         self.flush(k[0], k[1])
             except Exception as ex:
                 sys.stderr.write(f"ticker: {ex}\n")
+            try:
+                decisions.deliver(self, Api)
+            except Exception as ex:
+                sys.stderr.write(f"Inbox delivery failed ({type(ex).__name__})\n")
 
     # ---- history, diff -------------------------------------------------------------------------------------
     def history(self, fid, user=None):
@@ -2187,6 +2193,25 @@ def make_handler(store, port, public_host):
         def notice(self, text, code=401):
             self.send(code, (NOTICE % text).encode(), "text/html; charset=utf-8")
 
+        def claim_invitation(self):
+            if not (decisions.enabled(store) and features.enabled(store.cfg, "inbox_invites")
+                    and join_requests.enabled()):
+                raise Api(404, "Not found")
+            length = self.headers.get("Content-Length", "")
+            if (self.headers.get_content_type() != "application/x-www-form-urlencoded"
+                    or urlparse(self.headers.get("Origin", "")).netloc != self.headers.get("Host")
+                    or self.headers.get("Transfer-Encoding") or len(self.headers.get_all("Content-Length", [])) != 1
+                    or not re.fullmatch("[0-9]{1,3}", length)):
+                raise Api(403, "Same site only")
+            if not limits.ok(("claim", self.client()), 10):
+                raise Api(429, "Slow down")
+            fields = parse_qs(self.rfile.read(int(length)).decode("ascii", "ignore"))
+            code = fields.get("code", [""])[0]
+            key = receipts.digest(code)
+            if not key or not receipts.lookup(join_requests.DEFAULT_PENDING, code).get("invitation"):
+                return self.notice(invite_error("invalid"), 410)
+            return self.invitation([decisions.sign(store, "invite", key)], {})
+
         def join_inbox(self):
             user = self.user()
             if not join_requests.enabled():
@@ -2194,6 +2219,8 @@ def make_handler(store, port, public_host):
             if not inbox.can_join(user):
                 raise Api(403, "Author only")
             require_decider(user)
+            if decisions.enabled(store):
+                raise Api(404, "Use For you")
             try:
                 requests = join_requests.Inbox(join_requests.DEFAULT_PENDING)
                 if self.command == "GET":
@@ -2226,6 +2253,8 @@ def make_handler(store, port, public_host):
             private = path == "/api/reader-reports/inbox"
             if private and not store.report_author(self.user()):
                 raise Api(403, "Author only")
+            if private and decisions.enabled(store):
+                raise Api(404, "Use For you")
             if self.command == "GET":
                 if private:
                     return self.send(200, queue.waiting())
@@ -2256,6 +2285,7 @@ def make_handler(store, port, public_host):
                         raise ValueError()
                     if data["action"] == "accept" and not store.privacy_ready():
                         raise Api(503, "Privacy check unavailable")
+                    require_decider(self.user(), store.report_label)
                     queue.moderate(**data)
                     return self.send(200, {"ok": True})
                 required = {"slug", "lang", "version", "anchor", "problem"}
@@ -2369,6 +2399,14 @@ def make_handler(store, port, public_host):
                 if u.path == "/api/inbox":
                     if not inbox.available(store, usr):
                         raise Api(404, "Not found")
+                    if decisions.author(store, usr) and (not q or set(q) == {"group"} or q == {"count": "1"}):
+                        try:
+                            view = decisions.present(store, usr, q.get("group"))
+                        except LookupError:
+                            raise Api(409, "Refresh and review the current group")
+                        if "count" in q:
+                            view = {} if view["errors"] else {"waiting": view["total"]}
+                        return self.send(200, view)
                     if not q:
                         return self.send(200, inbox.project(store, usr))
                     if q == {"count": "1"}:
@@ -2392,10 +2430,10 @@ def make_handler(store, port, public_host):
                                                                                                                   "inbox_available": inbox.available(store, usr),
                                                                                                                   "projects": {l: p for l, p in store.projects.items() if l in store.roots and store.can_open(usr, l)},
                                                                                                                   "publish": [l for l in store.publish_roots if l in store.roots and store.can_open(usr, l)] if usr["role"] == "author" and not usr.get("guest") else [],
-                                                                                                                  "join_requests": inbox.can_join(usr) and join_requests.enabled(),
+                                                                                                                  "join_requests": not decisions.enabled(store) and inbox.can_join(usr) and join_requests.enabled(),
                                                                                                                   "paper_work": paper_work.available(store, usr),
                                                                                                                   "comment_papers": comments.available(store, usr),
-                                                                                                                  "reader_reports": store.report_author(usr), "promote": usr["role"] == "author", "question": usr.get("question"), "proposals": store.copy_info(usr)})
+                                                                                                                  "reader_reports": not decisions.enabled(store) and store.report_author(usr), "promote": usr["role"] == "author", "question": usr.get("question"), "proposals": store.copy_info(usr)})
                 if u.path == "/api/collab/auth":
                     if features.identity(usr).ai:
                         raise Api(403, "Agent credentials are draft-only")
@@ -2510,6 +2548,8 @@ def make_handler(store, port, public_host):
                     return self.send(201, {"ok": True})
                 if "Authorization" in self.headers:
                     raise Api(403, "Agent credentials are draft-only")
+                if path == "/api/join/claim":
+                    return self.claim_invitation()
                 if path == "/api/join/inbox":
                     return self.join_inbox()
                 if path in REPORT_ROUTES:
@@ -2571,6 +2611,22 @@ def make_handler(store, port, public_host):
                     return self.send(200, {"id": uid, "pseudonym": "Invited contributor" if usr.get("account") else pseudonym.get(root, uid), "role": role, "root": root, "token": token})
                 if path != "/api/presence" and not limits.ok(("w", usr["id"]), 60):
                     raise Api(429, "Too many changes in a minute. Wait a few seconds.")
+                if path == "/api/inbox/decide":
+                    if not decisions.enabled(store):
+                        raise Api(404, "Not found")
+                    require_decider(usr)
+                    if (not origin or self.headers.get_content_type() != "application/json" or not 0 < n <= 8192
+                            or self.headers.get("Transfer-Encoding") or len(self.headers.get_all("Content-Length")) != 1):
+                        raise Api(400, "Check the decision")
+                    try:
+                        decisions.submit(store, usr, d, self.session_cookie())
+                    except PermissionError:
+                        raise Api(403, "Human author and current review required")
+                    except LookupError:
+                        raise Api(409, "Refresh and review the current group")
+                    except (ValueError, TypeError):
+                        raise Api(400, "Check the decision and reason")
+                    return self.send(200, {"ok": True})
                 if path == "/api/inbox/read":
                     if not inbox.available(store, usr):
                         raise Api(404, "Not found")

@@ -168,10 +168,12 @@ def outcomes_path(pending=None):
     return os.path.join(os.path.dirname(pending or PENDING), "outcomes.jsonl")
 
 
-def add_outcome(pending, pen_hash, mid, kind, part, state, code="", note="", ref="", receipt_hash="", credit=""):
+def add_outcome(pending, pen_hash, mid, kind, part, state, code="", note="", ref="", receipt_hash="", credit="", *, day=None, sent=None):
     """one line per thing the reviewer did, with NO words of the sender; the caller holds the queue lock"""
     row = {"id": mid, "pen": pen_hash, "kind": kind, "part": part, "state": state, "code": code, "note": note, "ref": ref,
-           "date": datetime.now().strftime("%Y-%m-%d")}
+           "date": day or datetime.now().strftime("%Y-%m-%d")}
+    if sent:
+        row["sent"] = sent
     if receipt_hash:
         row.update(receipt_hash=receipt_hash, credit=credit)
     fd = os.open(outcomes_path(pending), os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)

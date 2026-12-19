@@ -44,9 +44,13 @@ def join_row(pending, key, undo):
         if undo and state == 'waiting':
             db.execute("DELETE FROM requests WHERE receipt=? AND state='waiting'", (key,))
             return {'state': 'withdrawn'}
-        return dict(kind='join', sent=datetime.fromtimestamp(created, timezone.utc).date().isoformat(),
+        day, invitation = None, False
+        if state != 'waiting' and db.execute("SELECT 1 FROM sqlite_master WHERE name='answers'").fetchone():
+            day, invitation = db.execute('SELECT day,invitation FROM answers WHERE receipt=?',
+                                         (key,)).fetchone() or (None, False)
+        return dict(kind='join', invitation=bool(invitation), sent=datetime.fromtimestamp(created, timezone.utc).date().isoformat(),
                     state={'waiting': 'sent', 'invited': 'answered', 'not now': 'declined'}.get(state, state),
-                    outcome={'note': reason}, withdraw=state == 'waiting')
+                    outcome={'note': reason, 'date': day}, withdraw=state == 'waiting')
 
 
 def queue_row(pending, key, undo):
