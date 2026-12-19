@@ -6,7 +6,7 @@
 // Usage: node collab/server.mjs   env: PORT (8131), PY (http://127.0.0.1:8130), SECRET_FILE
 import { WebSocketServer } from 'ws';
 import { trackOwners } from './owners.mjs';
-import { watchAccess } from './access.mjs';
+import { watchAccess, receiveDraft } from './access.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -136,20 +136,22 @@ server.on('upgrade', async (req, socket, head) => {
     const r = await check();
     if (!r.ok) { console.error('auth refused', r.status, await r.text().catch(() => '')); return fail(r.status === 401 ? 401 : 403); }
     const user = await r.json();
+    if (user.room && user.room !== id || user.role !== 'author' &&
+        !(user.role === 'co_writer' && user.room === id)) return fail(403);
     if ((perUser.get(user.uid) || 0) >= 8) return fail(429);
     const d = await getDoc(id);
     wss.handleUpgrade(req, socket, head, (ws) => {
-      connect(ws, d, user);
-      watchAccess(ws, user.uid, async () => {
+      const access = watchAccess(ws, user.uid, async () => {
         const response = await check();
         if (!response.ok) throw new Error('Access ended');
         return response.json();
-      });
+      }, user.role, user.room);
+      connect(ws, d, user, access);
     });
   } catch (e) { console.error('upgrade', e.message); fail(500); }
 });
 
-function connect(ws, d, user) {
+function connect(ws, d, user, access) {
   ws.binaryType = 'arraybuffer';
   d.conns.set(ws, new Set());
   perUser.set(user.uid, (perUser.get(user.uid) || 0) + 1);
@@ -158,7 +160,7 @@ function connect(ws, d, user) {
   const hello = encoding.createEncoder(); encoding.writeVarUint(hello, MSG_SYNC); sync.writeSyncStep1(hello, d.ydoc); send(ws, encoding.toUint8Array(hello));
   const aw = d.awareness.getStates();
   if (aw.size) { const e = encoding.createEncoder(); encoding.writeVarUint(e, MSG_AWARENESS); encoding.writeVarUint8Array(e, awarenessProtocol.encodeAwarenessUpdate(d.awareness, [...aw.keys()])); send(ws, encoding.toUint8Array(e)); }
-  ws.on('message', (data, isBinary) => {
+  function receive(data, isBinary) {
     try {
       if (!isBinary) { const o = JSON.parse(data.toString()); if (o.type === 'flush') write(d).then(() => ws.send(JSON.stringify({ type: 'flushed' }))).catch(() => ws.send(JSON.stringify({ type: 'flushed', error: true }))); return; }
       const dec = decoding.createDecoder(new Uint8Array(data)); const t = decoding.readVarUint(dec);
@@ -175,7 +177,9 @@ function connect(ws, d, user) {
         for (let i = 0; i < n; i++) { const cid = decoding.readVarUint(dd); decoding.readVarUint(dd); const st = decoding.readVarString(dd); if (st !== 'null') d.conns.get(ws).add(cid); }
       }
     } catch (e) { console.error('msg', e.message); }
-  });
+  }
+  if (user.room) receiveDraft(ws, access, receive);
+  else ws.on('message', receive);
   ws.on('close', () => {
     const ids = d.conns.get(ws); d.conns.delete(ws);
     perUser.set(user.uid, Math.max(0, (perUser.get(user.uid) || 1) - 1));

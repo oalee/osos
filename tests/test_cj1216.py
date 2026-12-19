@@ -11,6 +11,7 @@ from unittest.mock import patch
 from urllib.parse import urlencode
 
 import test_cjp1 as base
+import test_collab_p1c as owners
 from say import evidence, notes, note_form
 from say_fixture import request
 
@@ -83,6 +84,8 @@ class Evidence(unittest.TestCase):
                 self.assertEqual(code, 200)
                 self.assertIn(b"Title &lt;A&gt;", page)
                 self.assertIn(b'name="source"', page)
+                self.assertIn(b"Exact words", page)
+                self.assertIn(b'value="Section 2"', page)
             https.assert_called_once_with("api.crossref.org", timeout=4)
             https.return_value.request.assert_called_once_with("GET", "/works/10.1234%2Fedition")
             self.assertFalse(self.inbox.rows)
@@ -102,6 +105,87 @@ class Evidence(unittest.TestCase):
         result, = box.answers.values()
         self.assertEqual(result["state"], "accepted")
         self.assertNotIn(key, result["outcome"]["note"])
+
+
+class Writing(unittest.TestCase):
+    def setUp(self):
+        self.fixture = fx = owners.Invitations()
+        self.addCleanup(fx.doCleanups)
+        fx.setUp()
+        fx.store.collab_port = 8131
+        fx.flags["co_writers"] = True
+        self.api = fx.fixture.request
+        self.store = fx.store
+        self.owner = fx.owner
+        link, self.key = fx.create("co_writer")
+        self.client, self.user = fx.redeem(link)
+        self.room, = self.api(self.client, "collab/rooms")["rooms"]
+        self.room_id = self.room["id"]
+        self.auth = "collab/auth?" + urlencode(dict(id=self.room_id))
+
+    def test_scoped_live_draft(self):
+        self.assertEqual(self.room["title"], "Discussion")
+        for client, role in [(self.owner, "author"), (self.client, "co_writer")]:
+            result = self.api(client, self.auth)
+            self.assertEqual((result["room"], result["role"]), (self.room_id, role))
+        start = self.store.collab_load(self.room_id)
+        saved = self.store.collab_write(self.room_id, "New words", start["version"], "", [self.user["id"]])
+        self.assertEqual(self.store.collab_load(self.room_id), saved)
+        self.assertEqual(saved["text"], "New words")
+        self.assertEqual(self.fixture.fixture.text["First/paper.md"], "Original words.")
+        with self.assertRaises(base.server.Api):
+            self.store.collab_write(self.room_id, "Old words", start["version"], "", [self.user["id"]])
+        data = dict(self.fixture.form(), role="co_writer", section="Methods")
+        self.assertEqual(self.owner.send(self.fixture.url, data)[0], 200)
+        other, = [r for r in self.api(self.owner, "collab/rooms")["rooms"] if r["title"] == "Methods"]
+        self.api(self.client, "collab/auth?" + urlencode(dict(id=other["id"])), status=403)
+        self.assertEqual(self.api(self.client, "collab/rooms")["rooms"], [self.room])
+        with patch.object(owners.Path, "is_file", return_value=True):
+            self.api(self.client, "file?id=First/paper.md", status=403)
+            self.api(self.client, "collab/auth?id=First/paper.md", status=403)
+            self.assertEqual(self.api(self.owner, "collab/auth?id=First/paper.md")["role"], "author")
+
+    def test_no_decision_publication_invitation_or_save(self):
+        for path in ("save", "publish", "promote", "decide", "changedecide", "guest", "inbox/decide"):
+            with self.subTest(path=path):
+                self.api(self.client, path, dict(id="First/paper.md", root="First", role="author",
+                         write=True, force=True, action="accept", text="Overwrite"), 403)
+        self.api(self.client, "thread", dict(id="First/paper.md", action="decide", status="accepted"), 403)
+        self.assertEqual(self.client.send(self.fixture.url)[0], 403)
+        self.assertEqual(self.client.send(self.fixture.url, self.fixture.form())[0], 403)
+        self.assertEqual(self.fixture.fixture.text["First/paper.md"], "Original words.")
+
+    def test_revoked_cannot_reconnect(self):
+        self.api(self.client, self.auth)
+        self.assertEqual(self.owner.post("invitations", project="First", revoke=self.key)[0], 303)
+        self.api(self.client, self.auth, status=401)
+        self.assertEqual(self.client.post("login", handle=owners.PERSON["handle"],
+                                         password=owners.PERSON["password"])[0], 303)
+        self.api(self.client, self.auth, status=403)
+        self.assertFalse(self.api(self.client, "collab/rooms")["rooms"])
+        self.api(self.owner, self.auth)
+
+    def test_wlf_and_off(self):
+        self.assertFalse(json.loads((base.ROOT/"editor/config.json").read_text())["features"]["co_writers"])
+        for label, section in (("WLF", "Methods"), ("First", "  ")):
+            form = dict(self.fixture.form(), project=label, role="co_writer", section=section)
+            self.assertEqual(self.owner.send(self.fixture.url, form)[0], 403)
+        for changed in (patch.dict(self.store.projects, First="wlf-propaganda"),
+                        patch.dict(self.fixture.flags, co_writers=False)):
+            with changed:
+                for client in (self.owner, self.client):
+                    self.api(client, self.auth, status=403)
+                    self.assertFalse(self.api(client, "collab/rooms")["rooms"])
+                with self.assertRaises(base.server.Api):
+                    self.store.collab_load(self.room_id)
+
+
+class Relay(unittest.TestCase):
+    def test_reconnect(self):
+        node = os.getenv("NODE") or shutil.which("node")
+        if not node:
+            self.skipTest("Set NODE for the offline relay fixture")
+        subprocess.run([node, base.ROOT/"tests/cj1216.cjs"], cwd=base.ROOT, check=True, timeout=20)
 
 
 if __name__ == "__main__":

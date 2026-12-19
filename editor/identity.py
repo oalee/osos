@@ -136,6 +136,12 @@ def upgrade(db):
     db.execute("""CREATE TABLE IF NOT EXISTS paper_invitations(
         request TEXT PRIMARY KEY, issuer TEXT REFERENCES accounts, uid TEXT UNIQUE REFERENCES accounts,
         project TEXT NOT NULL, role TEXT NOT NULL, created REAL NOT NULL, revoked REAL)""")
+    db.execute("""CREATE TABLE IF NOT EXISTS writing_rooms(
+        room TEXT PRIMARY KEY, project TEXT NOT NULL, title TEXT NOT NULL,
+        body TEXT NOT NULL DEFAULT '', revision INTEGER NOT NULL DEFAULT 0)""")
+    db.execute("""CREATE TABLE IF NOT EXISTS writing_grants(
+        request TEXT PRIMARY KEY REFERENCES paper_invitations(request),
+        room TEXT NOT NULL REFERENCES writing_rooms(room))""")
     if db.execute("SELECT 1 FROM sqlite_master WHERE name='accounts'").fetchone():
         # Widen the original CHECK only on an explicit stopped-store upgrade.
         sql = db.execute("SELECT sql FROM sqlite_master WHERE name='roles'").fetchone()[0]

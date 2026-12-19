@@ -5,6 +5,7 @@ import writerWords from '../writer.yml';
 import { matchParagraph } from './anchor.mjs';
 import { updateNotice, updateDialog } from './copy-update.mjs';
 import './style.css';
+import { writingPage } from './writing.js';
 import './inbox.css';
 import { reviewSession } from './review-session.mjs';
 import { forYou } from './inbox.mjs';
@@ -856,7 +857,7 @@ const proposeLabel = () => ui('Propose these changes');
 const WHERE = () => isPlain() ? ui('the original') : (isPaper() ? ui('the paper') : ui('the practice text'));
 /** An invited reviewer is held to comments and suggestions on the paper itself, but in her own copy she writes like an author: nothing becomes the paper until the author accepts. */
 function syncRole() {
-  const rev = !!S.me && S.me.role === 'reviewer' && !isCopy();
+  const rev = !!S.me && ['reviewer', 'co_writer'].includes(S.me.role) && !isCopy();
   if (rev === S.reviewer) return;
   S.reviewer = rev; document.body.classList.toggle('reviewer', rev);
   if (!rev) { S.suggesting = false; rich.setSuggesting(false); $('#pane-rich').classList.remove('suggesting'); }
@@ -2211,6 +2212,13 @@ async function fromInbox(row) {
 
 async function start() {
   try { S.me = await loadIdentity(); } catch (e) { document.body.textContent = ui('This is the private writing space. You need an invite link.'); return; }
+  if (S.me.account && S.me.features?.co_writers) {
+    const { rooms } = await api('api/collab/rooms');
+    if (new URLSearchParams(location.search).has('write') || S.me.role === 'co_writer') {
+      return writingPage(rooms, api, el);
+    }
+    if (rooms.length) $('#btn-name').before(el('a', { class: 'btn', href: '?write&lang=' + lang }, ui('Write together')));
+  }
   const proposal = new URLSearchParams(location.search).get('proposal');
   if (proposal) return proposalPage(proposal);
   S.reviewer = S.me.role !== 'author';
