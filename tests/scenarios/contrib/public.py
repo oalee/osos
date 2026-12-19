@@ -117,6 +117,10 @@ class Walk:
             link = self.browser.locator(selector).first
             if not link.is_visible() and self.has('#growth:not([open]) ' + selector.removeprefix('main ')):
                 self.browser.locator('#growth > summary').click()
+            if not link.is_visible():
+                sheet = link.evaluate("e => e.closest('dialog')?.id || ''")
+                if sheet.startswith('sheet-'):
+                    self.browser.locator(f'[data-tile="{sheet[6:]}"]').first.click()
             link.click()
             self.browser.wait_for_url(self.ctx.origin + (self.path if href.startswith('#') else '') + href)
         parts = urlsplit(href)
