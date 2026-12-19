@@ -92,6 +92,37 @@
     [el('span', { 'class': 'ob-ic', 'aria-hidden': 'true', text: '\u29D6' }), el('span', { 'class': 'ob-tx', text: versionsLabel })]);
   var versSheet = el('div', { id: 'ob-versheet', 'class': 'ob-versheet', role: 'region', 'aria-label': versionsLabel, hidden: 'hidden' });
   var versData = null;
+  // Use the very same links in Versions and in the native, script-free disclosure.
+  // Keep them available even if the historical versions request fails.
+  function showDesigns() {
+    var menu = document.querySelector('details.ob-design .ob-designs');
+    if (!menu) return;
+    versSheet.appendChild(el('strong', { text: menu.getAttribute('aria-label') }));
+    versSheet.appendChild(menu.cloneNode(true));
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    var menu = document.querySelector('details.ob-design');
+    if (!menu) return;
+    var base = menu.dataset.base, key = 'osos.design.' + base.slice(ROOT.length);
+    try {
+      if (location.pathname === base) {
+        var savedDesign = localStorage.getItem(key);
+        // Only a link in this build can be a destination. Ignore retired designs.
+        var savedLink = Array.from(menu.querySelectorAll('a[data-design]')).find(function (a) {
+          return a.dataset.design === savedDesign && !a.hasAttribute('aria-current');
+        });
+        if (savedLink) location.replace(savedLink.pathname + location.search + location.hash);
+      }
+    } catch (e) { /* Storage is optional. */ }
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('.ob-designs a[data-design]');
+      if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      try {
+        if (link.dataset.design) localStorage.setItem(key, link.dataset.design);
+        else localStorage.removeItem(key);
+      } catch (error) { /* The ordinary link still works. */ }
+    });
+  });
   function vw(path, fill) {   /* a word of the versions data, in this page's language */
     var n = versData && versData.words, k = path.split('.');
     for (var i = 0; n && i < k.length; i++) n = n[k[i]];
@@ -103,6 +134,8 @@
     var m = location.pathname.match(/^\/v\/([^/]+)\/([^/]+)\//), best = null, bl = -1;
     if (m) return { key: m[1], id: m[2] };
     var lp = location.pathname.slice(-1) === '/' || /\.\w+$/.test(location.pathname) ? location.pathname : location.pathname + '/';
+    var trial = document.querySelector('details.ob-design');
+    if (trial) lp = trial.dataset.base;
     (versData.pages || []).forEach(function (p) {
       ['en', 'fa'].forEach(function (lg) {
         (p.addresses[lg] || []).forEach(function (a) {
@@ -120,6 +153,7 @@
     var close = el('button', { 'class': 'ob-vclose', type: 'button', text: vw('control.close') });
     close.onclick = function () { closeVers(true); };
     versSheet.appendChild(close);
+    showDesigns();
     if (!pg) versSheet.appendChild(el('p', { text: lg === 'fa' ? 'هنوز نسخه‌ای برای این صفحه ثبت نشده است.' : 'No versions recorded for this page yet.' }));
     if (pg) {
       versSheet.appendChild(el('p', { 'class': 'ob-vh', text: vw('control.of_page', { x: pg.title[lg] || pg.title.en }) }));
@@ -155,6 +189,7 @@
     var fa = ROOT === '/fa';
     versSheet.textContent = '';
     var status = el('p', { role: 'status', text: fa ? 'در حال دریافت نسخه‌ها…' : 'Loading versions…' });
+    showDesigns();
     versSheet.appendChild(status);
     var fallback = el('a', { href: versBtn.href, text: fa ? 'همهٔ نسخه‌های سایت' : 'All site versions' });
     versSheet.appendChild(fallback);
@@ -171,6 +206,7 @@
       catch (error) {
         versData = null;
         versSheet.replaceChildren(status, fallback);
+        showDesigns();
         throw error;
       }
     }).catch(function () {
