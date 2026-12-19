@@ -40,7 +40,7 @@ for paper in ("docs/drafts/paper-open-science-civic-tech.md",
 
 js = (editor / "src/main.js").read_text()
 clock = js[js.index("const localTime ="):js.index("const initials =")]
-subprocess.run([os.environ.get("NODE", "node"), "-e", clock + """
+subprocess.run([os.environ.get("NODE", "node"), "-e", "const lang = 'en';\n" + clock + """
 const assert = require('node:assert/strict');
 const t = fmtDate('2026-12-18T20:12:00+01:00');
 assert.match(t, /2:12 PM EST/);

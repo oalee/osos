@@ -93,7 +93,7 @@ class Paper(unittest.TestCase):
         self.flags.update(issue_lists=True, co_writers=True)
         self.store.proposals["spaces"]["Paper"]["slug"] = "wlf-propaganda"
         for route in (WORK, WAIT):
-            self.call(route.replace("study", "wlf-propaganda"), OWNER, code=403)
+            self.call(route.replace("study", "wlf-propaganda"), OWNER, code=404)
         self.call(PANEL, OWNER, code=403)
 
     def test_resume_and_projection(self):
