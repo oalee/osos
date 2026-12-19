@@ -5,6 +5,7 @@
     "farsi_texts": false,
     "git_guide": false,
     "journeys": false,
+    "part_maintainers": false,
     "co_writers": false,
     "inbox": false,
     "inbox_decisions": false,

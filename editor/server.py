@@ -39,6 +39,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import marks, inbox, decisions, proposal_page
 import stewards
+import part_maintainers
 from say import reader_reports, join_requests, receipts
 
 REPORT_FORMS = {"/api/reader-reports/form", "/api/reader-reports/status"}
@@ -868,7 +869,7 @@ class Store:
             if t and t["kind"] == "suggestion" and t["status"] == "open" and t["uid"] != user["id"]:
                 raise Api(403, "Only the author can accept or reject someone else's suggestion.")
 
-    def save(self, fid, text, base_version, base_text, user, message=None, force=False, named=False):
+    def save(self, fid, text, base_version, base_text, user, message=None, force=False, named=False, *, accepted_part=False):
         label, root, p = self.resolve(fid, user)
         if len(text.encode()) > MAX_BYTES:
             raise Api(413, "File too large")
@@ -887,7 +888,7 @@ class Store:
                     raise Api(409, "Your change overlaps with a change someone else just made.", current=self.read(fid), conflicts=conflicts,
                               both=self.union(base_text, text, cur_t))
                 text, merged = out, True
-            if user["role"] == "reviewer" and label not in self.copies:   # in her own copy a reviewer writes freely: nothing becomes the paper until the author accepts
+            if user["role"] == "reviewer" and label not in self.copies and not accepted_part:
                 self.check_reviewer(user, cur_t, text, label, fid)
             data = text.encode("utf-8")
             if data == cur:
@@ -1425,8 +1426,9 @@ class Store:
     def handle(cls, uid):
         return hashlib.sha256(cls._HKEY + str(uid).encode()).hexdigest()[:10] if uid else uid
 
-    def thread_list(self, fid, text=None):
+    def thread_list(self, fid, text=None, user=None):
         th = self.threads.load(fid)
+        allowed = part_maintainers.eligible(text, th, user, part_maintainers.sections(self, user, fid))
         present = review.mark_ids(text) if text is not None else {}
         out = []
         label = fid.partition("/")[0]
@@ -1456,6 +1458,9 @@ class Store:
             t.pop("restore", None)
             if "fixes" in t and not (features.enabled(self.cfg, "proposal_links") and features.enabled(self.cfg, "issue_lists")):
                 t.pop("fixes", None)
+            t.pop("can_accept_part", None)
+            if t["id"] in allowed:
+                t["can_accept_part"] = True
             t["anchored"] = t["id"] in present
             t["state"] = self.thread_state(t)
             out.append(t)
@@ -2302,8 +2307,10 @@ class Store:
     def change_decide(self, fid, user, d):
         """Accept or decline paragraphs of a change request. Under the save lock: the open suggestions must be open and their marks in the text must be exactly the
         submitted ones; then the text, the decisions and the credit are written together and committed as one change; if anything fails, all of it is put back."""
-        require_decider(user, fid)
         status = d.get("status")
+        delegated = user.get("role") == "reviewer" and status == "accepted"
+        if not delegated or not part_maintainers.sections(self, user, fid):
+            require_decider(user, fid)
         tids = list(dict.fromkeys(str(x) for x in d.get("tids") or []))
         reason = " ".join(str(d.get("reason") or "").split())[:300]
         if status not in ("accepted", "rejected") or not tids:
@@ -2317,6 +2324,13 @@ class Store:
             self.flush(fid)   # what others typed so far is committed as their own work first
             cur = self.document(fid, p)
             th = self.threads.load(fid)
+            if delegated:
+                names = part_maintainers.sections(self, user, fid)
+                if not set(tids) <= part_maintainers.eligible(cur, th, user, names):
+                    raise Api(403, "Only the owner can decide this change.")
+                if (d.get("version") != hashlib.sha1(cur.encode()).hexdigest()
+                        or not isinstance(shown, dict) or set(shown) != set(tids)):
+                    raise Api(409, "Refresh the paper before accepting.", stale=True)
             for tid in tids:
                 t = th.get(tid)
                 if not t or t.get("kind") != "suggestion" or not t.get("change"):
@@ -2380,7 +2394,7 @@ class Store:
             self.threads.update(fid, fn, name, f"{name}: {len(tids)} suggestion decisions in {fid}", trailers(fid.partition("/")[2], chg, ",".join(tids)) + self.credit_lines(cr))
             try:
                 if new != cur:
-                    self.save(fid, new, hashlib.sha1(cur.encode()).hexdigest(), None, user, force=not restoring)
+                    self.save(fid, new, hashlib.sha1(cur.encode()).hexdigest(), None, user, force=not (restoring or delegated), accepted_part=delegated)
                 with self.lock:
                     e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": name, "comments": 0, "replies": 0, "suggestions": 0})
                     # Pre-migration work keeps its original credit. Never join
@@ -2394,8 +2408,8 @@ class Store:
             except Exception:
                 try:
                     actual = self.document(fid, p)
-                    if actual != cur and (not restoring or actual == new):
-                        self.save(fid, cur, hashlib.sha1(actual.encode()).hexdigest(), None, user, force=not restoring)
+                    if actual != cur and (not (restoring or delegated) or actual == new):
+                        self.save(fid, cur, hashlib.sha1(actual.encode()).hexdigest(), None, user, force=not (restoring or delegated), accepted_part=delegated)
                 except Exception as e2:
                     sys.stderr.write(f"decision: the text could not be put back: {e2}\n")
                 try:
@@ -2406,6 +2420,9 @@ class Store:
                     self.pending.pop((fid, user["id"]), None)
                 raise
             inbox.record(self, fid, decided)
+            if delegated:
+                return dict(threads=self.thread_list(fid, new, user), text=new,
+                            version=hashlib.sha1(new.encode()).hexdigest(), commit=commit)
             token = secrets.token_urlsafe(9)
             self.undo[token] = {"fid": fid, "uid": user["id"], "version": hashlib.sha1(new.encode()).hexdigest(), "before": cur, "snap": snap, "status": status}
             while len(self.undo) > 50: self.undo.pop(next(iter(self.undo)))
@@ -2473,7 +2490,7 @@ class Store:
         if not k or k["version"] != ver:
             self.known[fid] = k = {"version": ver, "by": None, "at": review.now(), "external": True}
         return {"version": ver, "writer": {"name": k["by"], "at": k["at"], "external": k["external"]},
-                "threads": self.thread_list(fid, data.decode("utf-8")), "presence": self.online(user)}
+                "threads": self.thread_list(fid, data.decode("utf-8"), user), "presence": self.online(user)}
 
     def seen_load(self):
         try:
@@ -2927,7 +2944,7 @@ def make_handler(store, port, public_host):
                         j["me_role"] = usr["role"]
                     if not q.get("rev"):
                         j["since"] = store.since(usr, q.get("id"))
-                        j["threads"] = store.thread_list(q.get("id"), j["text"])
+                        j["threads"] = store.thread_list(q.get("id"), j["text"], usr)
                         j.update(mentions.picker(store, usr, q["id"]))
                         store.known.setdefault(q.get("id"), {"version": j["version"], "by": None, "at": review.now(), "external": False})
                     return self.send(200, j)
