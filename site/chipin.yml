@@ -28,3 +28,5 @@ contribution_counts: null
 # Extended note forms and receipt follow-ups also require editor features.journeys.
 journeys: false
 doi_lookup: false
+# Also requires features.public_discussion and the matching public preview tree.
+public_discussion: {preview: false, live: false}

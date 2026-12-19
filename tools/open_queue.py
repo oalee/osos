@@ -4,6 +4,10 @@
   open_queue.py approve ID           problem, reason or metoo in the private review branch
   open_queue.py merge ID TARGET      merge a problem with permanent credit
   open_queue.py removed|kept ID      close a report without exporting it
+  open_queue.py discussion list --pending FILE   private item threads, replies and review tickets
+  open_queue.py discussion approve|decline TICKET --pending FILE
+  open_queue.py discussion close TICKET --state adopted|partly-adopted|set-aside|rejected --reason TEXT --pending FILE
+  Discussion decisions require OSOS_MADE_BY=person and the matching OSOS_NOTE_PUBLIC preview tree.
   open_queue.py list                 what waits: id, kind, the record it is on, the public name, the words
   open_queue.py approve ID           move it to site/map/contributions.yml (public, under the reader's generated name); a comment is attached
                                      to its record, an idea or feature becomes a record linked to it (carrying its area and kind of user). Rebuild with tools/ideas.py to show it.
@@ -120,7 +124,36 @@ def decide(pending, rows, selected, action, reason, note, day, write):
     write(rows if action == "return" else [r for r in rows if r.get("id") not in ids])
 
 
+def review_discussion(argv):
+    import argparse
+    from say import discussion
+    parser = argparse.ArgumentParser(description="Review item discussion on a private preview")
+    parser.add_argument("action", choices=("list", "approve", "decline", "close"))
+    parser.add_argument("ticket", type=int, nargs="?")
+    parser.add_argument("--pending", required=True)
+    parser.add_argument("--state", choices=discussion.OUTCOMES)
+    parser.add_argument("--reason", default="")
+    args = parser.parse_args(argv)
+    if not discussion.enabled():
+        parser.error("Discussion is closed")
+    with discussion.queue(args.pending, write=args.action != "list") as db:
+        if args.action == "list":
+            for row in db.execute("""SELECT ticket,item,number,parent,state,subject,body FROM messages
+                                     WHERE state='waiting' OR (number IS NOT NULL AND outcome IS NULL)
+                                     ORDER BY ticket"""):
+                print(json.dumps(dict(zip(("ticket","item","thread","reply_to","state","about","text"), row)),
+                                 ensure_ascii=False))
+            return
+        try:
+            discussion.decide(db, args.ticket, args.action, args.state, args.reason)
+        except (ValueError, KeyError, PermissionError):
+            parser.error("Check the human reviewer, item, ticket, outcome, privacy and reason")
+
+
 def main(argv):
+    if argv[:1] == ["discussion"]:
+        return review_discussion(argv[1:])
+
     args = [a for a in argv if not a.startswith("--")]
     reason = ""
     if "--reason" in argv:
