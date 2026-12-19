@@ -297,7 +297,8 @@ def collect(store, user, db=None):
                 if item["project"] == "note":
                     actions.insert(0, "accept")
                 if extended:
-                    detail.update(pick(item, "credit", "question", "location", "relation", "verdict", "sentence", "reopened"))
+                    detail.update(pick(item, "credit", "question", "location", "relation", "verdict", "sentence",
+                                       "source_url", "reopened"))
                     if kind == "check" and item.get("verdict") != "yes":
                         actions = ["return", "decline"]
                     if kind == "question":

@@ -94,12 +94,19 @@ def cite(draft, row, target):
     reference = row["source"]
     if (not name.endswith(".md") or not bib.endswith(".bib") or not sentence
             or text.count(sentence) != 1 or not row["quote"].strip() or not row["location"].strip()
+            or row.get("relation", "supports") not in ("supports", "detail")
             or not reference.strip() or re.search(r"[{}\\\r\n%]", reference)):
         raise ValueError
     key = "source" + hashlib.sha256(reference.encode()).hexdigest()[:12]
-    if "{" + key + "," not in entries:
-        draft.changes[bib] = entries.rstrip() + "\n\n@misc{" + key + ",\n  title = {" + reference + "}\n}\n"
-    draft.changes[name] = text.replace(sentence, sentence + " [@" + key + "]")
+    entry = "@misc{" + key + ",\n  title = {" + reference + "}\n}"
+    if re.search(r"@\w+\s*[{(]\s*" + key + r"\s*,", entries, re.I):
+        if entry not in entries:
+            raise ValueError
+    else:
+        draft.changes[bib] = entries.rstrip() + "\n\n" + entry + "\n"
+    cited = sentence + " [@" + key + "]"
+    if cited not in text:
+        draft.changes[name] = text.replace(sentence, cited)
     return key
 
 

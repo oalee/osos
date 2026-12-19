@@ -57,9 +57,12 @@ def picker(lang, kind, n):
 <p><a href="/{lang}/questions/">{view.words()[lang]["door"]["tiles"]["questions"]["title"]}</a></p>''')
 
 
-def form(lang, kind, place, quote, count, days, kinds, extended=False, lookup=False):
+def form(lang, kind, place, quote, count, days, kinds, extended=False, lookup=False, preview=None):
     t = view.words()[lang]
     n = t['forms']['note']
+    entered, confirmation = preview or ({}, "")
+    def value(key):
+        return escape(entered.get(key, ""))
     fields = hidden(lang=lang, on=place)
     duplicate = ''
     if count and (not extended or kind in ("error","unclear","fault")):
@@ -86,13 +89,20 @@ def form(lang, kind, place, quote, count, days, kinds, extended=False, lookup=Fa
         before = '<label>Original words · عبارت اصلی<input name="old" required maxlength="500"></label>'
         label = "Replacement · عبارت جایگزین"
     if extended and kind == "source":
-        label = "Exact quote · نقل قول دقیق"
-        source = source.replace("name=", "required name=")
-        after = ('<label>Page or section · صفحه یا بخش<input name="location" required></label>'
-            '<select name="relation"><option value="supports">Supports · تأیید</option>'
-            '<option value="contradicts">Contradicts · رد</option><option value="detail">Adds detail · جزئیات</option></select>')
+        labels = evidence.words(lang)
+        label = labels["quote"]
+        options = ''.join(f'<option value="{key}"{" selected" if key == value("relation") else ""}>{text}</option>'
+                          for key, text in zip(evidence.RELATIONS, labels["options"]))
+        before = (f'<label>{n["source_hint"]}<input required name="source" dir="auto" maxlength="1000" '
+                  f'value="{value("source")}"></label>')
         if lookup:
-            after += '<button name="lookup" value="yes" formnovalidate>Check DOI</button>'
+            before += f'<button name="lookup" value="yes" formnovalidate>{labels["lookup"]}</button>'
+        if preview:
+            before += f'<p role="status">{labels["confirm"]} <bdi>{escape(confirmation)}</bdi></p>'
+        source = ""
+        after = (f'<label>{labels["location"]}<input dir="auto" name="location" value="{value("location")}" maxlength="160" required></label>'
+                 f'<label>{labels["relation"]}<select name="relation">{options}</select></label>'
+                 f'<label>{labels["sentence"]}<input name="sentence" dir="auto" value="{value("sentence")}" maxlength="1000"></label>')
     safety = t['safety'].replace(t['door']['safe_link'], '', 1)
     return view.document(lang, title, f'''
 <style>fieldset{{min-width:0;margin:1rem 0;border:1px solid #aec5c0}}
@@ -104,14 +114,14 @@ blockquote{{padding:1rem;background:#edf3ee;border-inline-start:4px solid #18645
 <p>{n["promise"].format(days=view.num(days, lang))}</p>{duplicate}
 <form method="post" action="/say?note" autocomplete="off" spellcheck="false">
 {fields}{choices}<input hidden name="website">
-{before}<label>{label}<textarea name="text" dir="auto" rows="5" required minlength="2" maxlength="2000"></textarea></label>
+{before}<label>{label}<textarea name="text" dir="auto" rows="5" required minlength="2" maxlength="2000">{value("text")}</textarea></label>
 {source}{after}
 <fieldset><legend>{n["credit_l"]}</legend>
-<label><input name="credit" type="radio" value="reader" checked> {n["credit_opts"][0]}</label>
-<label><input name="credit" type="radio" value="pen"> {n["credit_opts"][1]}</label>
-<label>{t["form"]["pen_l"]}<input name="pen" dir="auto" maxlength="48"></label></fieldset>
-<label><input name="ai" type="checkbox" value="yes"> {n["ai"]}</label>
-<label>{n["model"]}<input name="model" dir="auto" maxlength="80"></label>
+<label><input name="credit" type="radio" value="reader" {"checked" if value("credit") != "pen" else ""}> {n["credit_opts"][0]}</label>
+<label><input name="credit" type="radio" value="pen" {"checked" if value("credit") == "pen" else ""}> {n["credit_opts"][1]}</label>
+<label>{t["form"]["pen_l"]}<input name="pen" dir="auto" value="{value('pen')}" maxlength="48"></label></fieldset>
+<label><input name="ai" type="checkbox" value="yes" {"checked" if value("ai") == "yes" else ""}> {n["ai"]}</label>
+<label>{n["model"]}<input name="model" dir="auto" value="{value('model')}" maxlength="80"></label>
 <button>{n["send"]}</button></form>''', script=script)
 
 
@@ -189,8 +199,10 @@ def respond(handler, pending, config, site, limited, data=None):
         days = notes.promise(settings)
         if post:
             if kind == "source" and extended and settings.get("doi_lookup") is True and data.get("lookup") == "yes":
-                title = evidence.doi_title(data["source"].strip())
-                return view.send(handler, view.document(lang, "Is this the work?", "<p>" + escape(title) + "</p>"))
+                doi = data["source"].strip()
+                notes.scan({"source": doi})
+                title = evidence.doi_title(doi)
+                return view.send(handler, form(lang, kind, place, quote, 0, days, kinds, True, True, (data, title)))
             if extended:
                 kind, values = evidence.validate(kind, data, quote)
             else:
@@ -200,7 +212,7 @@ def respond(handler, pending, config, site, limited, data=None):
             return view.send(handler, view.page(lang, days, row, code=code, issued=True), 201)
         with notes.locked(pending) as rows:
             count = len(notes.matches(rows, kind, place))
-        return view.send(handler, form(lang, kind, place, quote[:1000], count, days, kinds, extended, settings.get("doi_lookup") is True))
+        return view.send(handler, form(lang, kind, place, quote if kind == "source" else quote[:1000], count, days, kinds, extended, settings.get("doi_lookup") is True))
     except notes.Private:
         return error(400, 'private_words')
     except OverflowError:
