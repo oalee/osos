@@ -3,7 +3,7 @@ import { ui } from './i18n.js';
 // one undoable transaction, including on the very first live keystroke.
 import { Plugin, TextSelection } from '@tiptap/pm/state';
 import { ReplaceStep } from '@tiptap/pm/transform';
-import { prefixSuffix } from './live.js';
+import { prefixSuffix, mapThrough } from './live.js';
 import { newId } from './critic.js';
 
 export function suggestionMode(enabled, items, mine, warn) {
@@ -144,17 +144,23 @@ export function paragraphButtons(editor, changes, item, card, decide, eligible) 
 
 // Share only Markdown. Remote refreshes must never echo or enter local undo.
 export function liveMarkdown(editor, load, commit, refresh) {
-  let shared;
+  let shared, positions;
   function receive(event, transaction) {
     if (transaction?.origin === editor) return;
     const before = editor.state;
     const text = shared.toString();
     if (text === commit()) return;
+    const old = event && positions?.();
     load(text);
+    const next = old && positions();
     const doc = editor.state.doc;
     const start = before.doc.content.findDiffStart(doc.content);
     const end = before.doc.content.findDiffEnd(doc.content);
-    const map = pos => !end || pos <= start ? pos : Math.min(doc.content.size, Math.max(start, pos + end.b - end.a));
+    const map = pos => {
+      const index = old?.markdown(pos);
+      const mapped = index == null ? null : next.rich(mapThrough(index, event.delta, -1));
+      return mapped ?? (!end || pos <= start ? pos : Math.min(doc.content.size, Math.max(start, pos + end.b - end.a)));
+    };
     const { anchor, head } = before.selection;
     editor.view.dispatch(editor.state.tr.setSelection(TextSelection.between(doc.resolve(map(anchor)), doc.resolve(map(head)))));
     refresh();
@@ -172,7 +178,8 @@ export function liveMarkdown(editor, load, commit, refresh) {
       shared.insert(left, b.slice(left, b.length - right));
     }, editor);
   });
-  return ytext => {
+  return (ytext, mapping) => {
+    positions = mapping;
     shared?.unobserve(receive);
     shared = ytext;
     if (shared) { shared.observe(receive); receive(); }

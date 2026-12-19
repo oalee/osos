@@ -570,3 +570,8 @@ dialog.copy-update { color: var(--ink); width: min(760px, 94vw); overflow-wrap: 
 .writing-page .btn { max-width: 100%; white-space: normal; }
 .writing-room { border: 1px solid var(--line); }
 .writing-room .cm-editor { height: 55dvh; border: 1px solid var(--line); margin-block: 1rem; }
+
+.rich-caret { position: absolute; width: 2px; pointer-events: none; }
+.rich-caret .flag { position: absolute; inset-block-end: 100%; inset-inline-start: 0;
+  max-inline-size: 10em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font: 600 11px/1.35 system-ui, sans-serif; color: white; padding-inline: .4em; border-radius: 3px; }

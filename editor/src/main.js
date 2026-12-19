@@ -99,12 +99,12 @@ async function startLive(id) {
   if (S.reviewer) return false;
   let info;
   try { info = await api('api/collab/auth?id=' + encodeURIComponent(id)); } catch { return false; }
-  const user = { name: S.me.name, color: S.me.color };
+  const user = { name: info.name || S.me.name, color: info.color || S.me.color };
   const ok = await new Promise((resolve) => {
     const L = createLive({ id, url: wsUrl(id, info.port), user,
       onDoc: (l) => l.ydoc.on('update', (u, origin) => { if (origin !== l && S.live === l) { S.liveTouch = Date.now(); status(ui('Saving…')); } }),
       onState: (st) => {
-        if (st === 'reset') { if (S.live === L && S.view === 'rich') rich.bind(L.ytext); if (S.live === L && S.view === 'source') { source.silent = true; source.bind(L); source.silent = false; } }
+        if (st === 'reset') { if (S.live === L && S.view === 'rich') bindRich(L); if (S.live === L && S.view === 'source') { source.silent = true; source.bind(L); source.silent = false; } }
         else if (st === 'synced') { if (S.live === L) { markSaved(); } else resolve(L); liveIndicator(); }
         else if (S.live === L && st === 'offline') { status(ui('Offline: your changes are kept and will be sent')); liveIndicator(); }
         else if (st === 'failed' && S.live !== L) { clearTimeout(L.giveUp); L.destroy(); resolve(null); }
@@ -134,6 +134,9 @@ function liveIndicator() {
 setInterval(liveIndicator, 2000);
 const savedWord = () => (typeof isCopy === 'function' && isCopy() ? ui('Saved in your copy') : ui('All changes saved'));   // (the count of changed paragraphs follows below)
 function markSaved() { status.last = savedWord() + ' ' + fmtShort(Date.now()); status(status.last); S.dirty = false; }
+function bindRich(live) {
+  rich.bind(live.ytext, S.me.features?.rich_carets && live.awareness, renderBars);
+}
 function stopLive() { rich.bind(null); if (!S.live) return; try { source.bind(null); } catch {} S.live.destroy(); S.live = null; liveIndicator(); }
 /** Resolves to true only when the live service acknowledged that it holds everything (false: offline, or no answer in 3 seconds). */
 function liveFlush() {
@@ -1226,6 +1229,16 @@ function renderBars() {
   const layer = $('#bars'); layer.replaceChildren();
   if (S.view !== 'rich' || !S.id || !$('#pane-rich').classList.contains('on')) return;
   const dom = rich.editor.view.dom, wrap = $('#rich-wrap').getBoundingClientRect();
+  const peers = rich.peers();
+  if (peers) {
+    for (const { pos, name, color } of peers) {
+      const rect = rich.editor.view.coordsAtPos(pos);
+      layer.append(el('div', { class: 'rich-caret', 'aria-hidden': 'true',
+        style: `left:${rect.left - wrap.left}px;top:${rect.top - wrap.top}px;height:${rect.bottom - rect.top}px;background:${color}` },
+        el('span', { class: 'flag', dir: 'auto', style: `background:${color}` }, name)));
+    }
+    return;
+  }
   S.presence.filter((p) => p.file === S.id && S.me && p.id !== S.me.handle && p.para != null && p.para >= 0).forEach((p) => {
     const b = dom.children[p.para]; if (!b) return;
     const r = b.getBoundingClientRect();
@@ -1351,7 +1364,7 @@ function enterView(v, text) {
   if (v === 'rich') {
     showPane('rich');
     const ok = rich.load(text);
-    if (S.live) rich.bind(S.live.ytext);
+    if (S.live) bindRich(S.live);
     if (!ok) toast(ui('This file has unusual structure. Rich text may reformat parts you change; Source is safest.'), 'warn');
     $('#status-hint').textContent = S.reviewer ? '' : ui('Rich text keeps front matter, equations and MyST blocks as written.');
   } else {
