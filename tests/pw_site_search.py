@@ -28,7 +28,7 @@ with sync_playwright() as pw:
                 page.locator('#ob-searchbtn').press('Enter')
                 assert q.evaluate('e => e === document.activeElement')
             q.fill('انیشتین' if lang == 'fa' else 'einstein')
-            hit = page.locator('#ob-results a')
+            hit = page.locator('#ob-results a.ob-first')
             assert title in hit.inner_text()
             for item in (q, hit):
                 box = item.bounding_box()

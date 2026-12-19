@@ -2074,3 +2074,18 @@ msgstr "چشم‌انداز"
 # AI draft: Codex, not reviewed by a person
 msgid "Goal"
 msgstr "هدف"
+
+msgid "Follow"
+msgstr "دنبال کردن"
+
+msgid "By feed"
+msgstr "با خوراک"
+
+msgid "Ask a question"
+msgstr "پرسیدن سؤال"
+
+msgid "Suggest an idea"
+msgstr "پیشنهاد ایده"
+
+msgid "Description"
+msgstr "توضیح"
