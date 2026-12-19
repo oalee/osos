@@ -99,19 +99,36 @@
     for (const n of nodes) n.f = fraction(n.y);
   }
 
-  const MAX = 128, PAD = 16, HEADER = 36;
+  // Half the distinct neighbouring dates are at least this far apart.
+  // Compute in years so a dense era can zoom further than a sparse one.
+  const gaps = nodes.slice(1).map((n, i) => n.y - nodes[i].y).filter(g => g > 0).sort((a,b) => a - b);
+  const minYears = gaps[Math.floor(gaps.length / 2)] || 1;
+  const PAD = 16, HEADER = 36;
+  const marks = $('.tv-marks'), empty = $('.tv-empty');
+  let hits = [], animation, singleTap;
   let subject, selected, focused, z, left, listMode, shown, width, drawFrame, saveTimer;
   const relationships = () => new Set(selected?.links.map(l => byId.get(l.f === selected.id ? l.t : l.f)));
   const right = () => left + 1 / z;
   const x = f => PAD + (f - left) * z * width;
   const visible = n => n && n.f >= left - 1e-8 && n.f <= right() + 1e-8;
   const measure = document.createElement('canvas').getContext('2d');
+  // Older engines silently keep the previous canvas font on a variable
+  // weight and can measure only part of a mixed-direction date.
+  const probe = typeof CSS !== 'undefined' && !CSS.supports('font-weight', '650')
+    ? element('span', 'tv-measure') : null;
+  if (probe) root.append(probe);
   const widths = new Map();
   function textWidth(text, font) {
     const key = font + text;
     if (!widths.has(key)) {
-      measure.font = font;
-      widths.set(key, Math.ceil(measure.measureText(text).width) + 6);
+      if (probe) {
+        probe.style.font = font.replace(/^650 /, '700 ');
+        probe.textContent = text;
+        widths.set(key, Math.ceil(probe.getBoundingClientRect().width) + 6);
+      } else {
+        measure.font = font;
+        widths.set(key, Math.ceil(measure.measureText(text).width) + 6);
+      }
     }
     return widths.get(key);
   }
@@ -129,8 +146,10 @@
     names.replaceChildren();
     let top = HEADER;
     for (const l of shown) {
-      l.expanded = !single && selected?.lane === l.id && selected.links.length > 0;
-      const h = row + (l.expanded ? 50 : 0);
+      const peers = [...relationships()].filter(n => n.lane === l.id);
+      const group = peers.length + Number(selected?.lane === l.id);
+      l.tracks = clamp(group - 1, 0, 4);
+      const h = Math.max(row, (single ? 60 : row) + Math.ceil(l.tracks / 2) * 100);
       l.y = top + (h + (phone && !single ? 18 : 0)) / 2;
       if (!single) {
         const name = element('span', 'tv-lname', l.short);
@@ -204,14 +223,14 @@
   function layout(lane, related) {
     const boxes = [];
     const pins = new Set([focused, selected, ...related]);
-    const limit = Math.ceil((subject ? 2 : 1) * Math.max(1, width / 570) * z);
+    const limit = subject ? Infinity : Math.ceil(Math.max(1, width / 570) * z);
     for (const n of [...pins, ...lane.ranked]) {
       if (!visible(n) || n.lane !== lane.id) continue;
       if (pins.has(n)) {
         if (boxes.some(r => r.n === n)) continue;
       } else {
         if (boxes.length >= limit) break;
-        if (rank(n) > 1 && z < (n.k === 2 ? 1.2 : 2.4) && boxes.length) break;
+        if (!subject && rank(n) > 1 && z < (n.k === 2 ? 1.2 : 2.4) && boxes.length) break;
       }
       const cx = x(n.f);
       const nameWidth = Math.max(textWidth(n.n, fonts.name), subject ? 46 : 28);
@@ -219,36 +238,43 @@
       function fit(a, b, y, side, date = true) {
         if (a < 0 || b > width + PAD * 2 || b - a < 44) return false;
         if (boxes.some(r => Math.abs(r.y - y) < 48 && a < r.b + 10 && b > r.a - 10)) return false;
-        // Nearby linked dots on one subject can share an x coordinate. Set
-        // their two targets on opposite sides of the same horizontal guide.
-        const dotY = subject ? lane.y : y;
-        const near = subject && boxes.find(r => Math.abs(r.cx - cx) < 44);
-        if (near) {
-          if (!pins.has(n) || near.y === y || near.dotY !== lane.y) return false;
-          near.dotY = lane.y + Math.sign(near.y - lane.y) * 23;
-        }
-        boxes.push({n, cx, a, b, y, side, date, dotY: near ? lane.y + Math.sign(y - lane.y) * 23 : dotY});
+        const stem = side === 'stem';
+        if (stem && boxes.some(r => Math.abs(r.cx - cx) < 44)) return false;
+        boxes.push({n, cx, a, b, y, side, date, dotY: stem ? lane.y : y});
         return true;
       }
       function place(w, date) {
-        if (subject) {
+        if (subject && !lane.tracks) {
           const a = clamp(cx - w / 2, 4, width + PAD * 2 - w - 4);
           const offset = boxes.length % 2 ? 61 : -61;
           return fit(a, a + w, lane.y + offset, 'stem', date) || fit(a, a + w, lane.y - offset, 'stem', date);
         }
-        const offsets = lane.expanded ? [-25, 25] : [0];
+        const offsets = [0];
+        if (related.has(n)) {
+          for (let i = 1; i <= Math.ceil(lane.tracks / 2); i++) offsets.push(i * 50, -i * 50);
+        }
         const put = (y, before) => before ? fit(cx - w - 20, cx + 12, y, 'before', date)
                                           : fit(cx - 12, cx + w + 20, y, 'after', date);
         return offsets.some(d => put(lane.y + d, cx > width * .75) || put(lane.y + d, cx <= width * .75));
       }
       // A long date qualification belongs intact on the card. Do not truncate
       // it to a precise-looking year or lose the keyboard destination.
-      if (!place(full, true) && full > nameWidth && (pins.has(n) || !boxes.length)) place(nameWidth, false);
+      if (place(full, true) || !(pins.has(n) || !boxes.length)) continue;
+      if (full > nameWidth && place(nameWidth, false)) continue;
+      // A centered dot on a phone can leave too little room on either
+      // side even for the short name. Fit two intact lines in the target.
+      const words = n.n.split(' ');
+      if (words.length > 1) {
+        const wrapped = Math.min(...words.slice(1).map((_,i) => Math.max(
+          textWidth(words.slice(0, i+1).join(' '), fonts.name),
+          textWidth(words.slice(i+1).join(' '), fonts.name))));
+        if (place(Math.max(44, wrapped), false)) boxes.at(-1).wrap = true;
+      }
     }
     return boxes;
   }
 
-  function moment({n, a, b, y, cx, side, date, dotY}, related) {
+  function moment({n, a, b, y, cx, side, date, dotY, wrap}, related) {
     const btn = element('button', 'tv-n ' + side);
     btn.type = 'button';
     btn.dataset.id = n.id;
@@ -262,6 +288,7 @@
     dot.style.left = (cx - a) + 'px';
     if (side === 'stem') dot.style.top = (22 + dotY - y) + 'px';
     const label = element('span', 'tv-lb');
+    if (wrap) label.classList.add('wrapped');
     label.dir = dir;
     label.append(element('b', '', n.n));
     if (date) label.append(element('span', '', n.w));
@@ -276,7 +303,7 @@
       p.setAttribute('class', cls);
       edges.append(p);
     }
-    if (subject) {
+    if (subject && !shown[0].tracks) {
       for (const b of boxes) path('M' + b.cx + ' ' + b.dotY + 'V' + b.y, 'tv-stem');
     }
     if (!selected) return;
@@ -285,10 +312,69 @@
       const a = positions.get(l.f), b = positions.get(l.t);
       if (!a || !b) continue;
       const y1 = a.dotY, y2 = b.dotY;
-      const mid = (a.cx + b.cx) / 2;
-      const d = y1 === y2 ? 'Q' + mid + ' ' + (y1 - 42) :
-                'C' + mid + ' ' + y1 + ' ' + mid + ' ' + y2;
-      path('M' + a.cx + ' ' + y1 + d + ' ' + b.cx + ' ' + y2, 'tv-e tv-e-' + l.k + (l.d ? ' dis' : ''));
+      // Leave each endpoint vertically so a line never runs along its name.
+      const offset = y1 === y2 ? -21 - 5 * Math.abs(a.cx - b.cx) / width : Math.sign(y2 - y1) * 25;
+      const d = 'M' + a.cx + ' ' + y1 + 'V' + (y1 + offset) + 'H' + b.cx + 'V' + y2;
+      path(d, 'tv-e tv-e-' + l.k + (l.d ? ' dis' : ''));
+    }
+  }
+
+  // Unlabelled records stay on the map without adding thousands of tab stops.
+  function background(boxes) {
+    marks.width = width + PAD * 2;
+    marks.height = parseFloat(stage.style.height);
+    const ctx = marks.getContext('2d');
+    ctx.fillStyle = getComputedStyle(marks).color;
+    const named = new Set(boxes.map(b => b.n));
+    hits = [];
+    for (const lane of shown) {
+      const moments = lane.nodes.filter(visible);
+      const alpha = selected ? .18 : .46;
+      if (moments.length > 30) {
+        const bins = new Uint16Array(Math.ceil(marks.width / 4));
+        for (const n of moments) bins[Math.floor(x(n.f) / 4)]++;
+        const peak = Math.log1p(Math.max(...bins));
+        bins.forEach((v, i) => {
+          if (!v) return;
+          const weight = Math.log1p(v) / peak;
+          ctx.globalAlpha = alpha * (.5 + weight);
+          const h = 3 + weight * 7;
+          ctx.fillRect(i * 4, lane.y - h, 4, h * 2);
+        });
+        continue;
+      }
+      ctx.globalAlpha = alpha;
+      const row = boxes.filter(b => b.n.lane === lane.id);
+      for (const n of moments) {
+        if (named.has(n)) continue;
+        const cx = x(n.f);
+        // Keep a mark clear of opaque nameplates and of coincident dates.
+        const cy = [0, 24, -23, 12, -12].map(d => lane.y + d).find(y =>
+          !row.some(b => (Math.abs(y - b.y) < 22 && cx > b.a - 4 && cx < b.b + 4) ||
+            (Math.abs(y - b.dotY) < 23 && Math.abs(cx - b.cx) < 23)) &&
+          !hits.some(h => Math.abs(h.x - cx) < 7 && Math.abs(h.y - y) < 7)) ?? lane.y + 24;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 3, 0, Math.PI * 2);
+        ctx.fill();
+        hits.push({n, x:cx, y:cy});
+      }
+    }
+  }
+
+  function jumps() {
+    empty.hidden = shown.some(l => l.nodes.some(visible));
+    if (empty.hidden) return;
+    empty.replaceChildren();
+    const seq = subject ? shown[0].nodes : nodes;
+    for (const [n, earlier] of [[seq.findLast(n => n.f < left), true], [seq.find(n => n.f > right()), false]]) {
+      if (!n) continue;
+      const label = n.n + (fa ? '، ' : ', ') + n.w;
+      const jump = button(empty, 'tv-jump', label, earlier ? '← ' + label : label + ' →', () => {
+        focused = n;
+        windowAt(n.f - .5 / z, z);
+        focusNode(n);
+      });
+      jump.classList.toggle('later', !earlier);
     }
   }
 
@@ -299,10 +385,14 @@
     const related = relationships();
     const boxes = shown.flatMap(l => layout(l, related)).sort((a,b) => a.cx - b.cx);
     ticks();
+    background(boxes);
     connections(boxes);
     canvas.classList.toggle('has-sel', !!selected);
     canvas.replaceChildren(...boxes.map(b => moment(b, related)));
-    $('.tv-empty').hidden = !!boxes.length;
+    jumps();
+    stage.classList.toggle('whole', z === 1);
+    const help = $('#tv-help'), instruction = z === 1 ? W.instruction : W.dragging;
+    if (help.textContent !== instruction) help.textContent = instruction;
     if (keep) focusNode(byId.get(keep));
     const range = W.scrub_text.replace('{a}', year(dateAt(left))).replace('{b}', right() >= .999999 ? W.today : year(dateAt(right())));
     $('.tv-range').textContent = range;
@@ -313,7 +403,7 @@
     out.disabled = z === 1;
     earlier.disabled = left <= 0;
     later.disabled = right() >= .999999;
-    zoomIn.disabled = z === MAX;
+    zoomIn.disabled = atLimit();
   }
   function overview() {
     const c = ruler.querySelector('canvas'), ctx = c.getContext('2d');
@@ -357,9 +447,34 @@
     const language = $('#ob-lang');
     if (language) language.hash = hash;
   }
-  function windowAt(start, zoom, continuous = false) {
-    z = clamp(zoom, 1, MAX);
+  const spanYears = (a, b) => project(b, stops, years) - project(a, stops, years);
+  const atLimit = () => spanYears(left, right()) <= minYears + 1e-5;
+  function setWindow(start, zoom) {
+    z = Math.max(1, zoom);
     left = clamp(start, 0, 1 - 1 / z);
+    if (spanYears(left, right()) < minYears) {
+      const center = project(left + .5 / z, stops, years);
+      const year = clamp(center - minYears / 2, years[0], years.at(-1) - minYears);
+      left = fraction(year);
+      z = 1 / (fraction(year + minYears) - left);
+    }
+  }
+  function stopMotion() {
+    clearTimeout(singleTap);
+    singleTap = null;
+    if (animation) cancelAnimationFrame(animation);
+    animation = null;
+  }
+  function windowAt(start, zoom, continuous = false, zooming = false) {
+    stopMotion();
+    setWindow(start, zoom);
+    // Keep an inward zoom on the data. A deliberate pan may still visit a gap.
+    if (zooming && !shown.some(l => l.nodes.some(visible))) {
+      const center = left + .5 / z;
+      const seq = subject ? shown[0].nodes : nodes;
+      const near = seq.reduce((a,b) => Math.abs(b.f - center) < Math.abs(a.f - center) ? b : a);
+      setWindow(near.f - .5 / z, z);
+    }
     if (!visible(focused)) focused = null;
     if (continuous) {
       if (!drawFrame) drawFrame = requestAnimationFrame(() => { drawFrame = null; draw(); });
@@ -371,7 +486,8 @@
     }
   }
   function zoomBy(factor, anchor, continuous = false) {
-    const next = clamp(z * factor, 1, MAX);
+    if (factor > 1 && atLimit()) return;
+    const next = Math.max(1, z * factor);
     if (anchor == null) {
       // Keep a selected moment in place. In sparse fields, avoid zooming
       // straight into an empty window when the user presses the + button.
@@ -383,7 +499,7 @@
         if (nearest && Math.abs(nearest.f - center) > .5 / next) anchor = (nearest.f - left) * z;
       }
     }
-    windowAt(left + anchor / z - anchor / next, next, continuous);
+    windowAt(left + anchor / z - anchor / next, next, continuous, factor > 1);
   }
   function pan(fraction) { windowAt(left + fraction / z, z); }
   const action = (label, text, click) => button($('.tv-tools'), 'tv-tool', label, text, click);
@@ -403,7 +519,30 @@
     (btn || stage).focus({preventScroll: true});
   }
   function reveal(n) {
-    if (!visible(n)) left = clamp(n.f - .5 / z, 0, 1 - 1 / z);
+    if (!visible(n)) setWindow(n.f - .5 / z, z);
+  }
+  // Frame a crowded selection once. Saved windows and subsequent pans win.
+  function frameSelection() {
+    const group = [selected, ...relationships()].filter(n =>
+      visible(n) && (!subject || n.lane === subject)).sort((a,b) => a.f - b.f);
+    if (!group.some((n,i) => i && x(n.f) - x(group[i-1].f) <
+        Math.max(textWidth(n.n, fonts.name), textWidth(group[i-1].n, fonts.name)) + 32)) return;
+    const a = group[0].f, b = group.at(-1).f;
+    const span = Math.max((b - a) * 1.24, .001);
+    if (span >= 1 / z || atLimit()) return;
+    const target = clamp((a + b - span) / 2, 0, 1 - span);
+    const from = left, size = 1 / z;
+    let start;
+    function frame(time) {
+      start ??= time;
+      const t = reduce.matches ? 1 : 1 - (1 - Math.min(1, (time - start) / 220)) ** 3;
+      setWindow(from + (target - from) * t, 1 / (size + (span - size) * t));
+      draw();
+      if (t < 1) animation = requestAnimationFrame(frame);
+      else { animation = null; save(); }
+    }
+    if (reduce.matches) frame(0);
+    else animation = requestAnimationFrame(frame);
   }
   function choose(n) {
     if (n && subject && n.lane !== subject) subject = n.lane;
@@ -413,10 +552,14 @@
     update();
     if (n) $('#tv-selected').focus({preventScroll: true});
     else focusNode(focused);
-    if (n) keepInSight();
+    if (n) { frameSelection(); keepInSight(); }
   }
   function keepInSight() {
-    if (getComputedStyle(card).position === 'fixed') {
+    if (getComputedStyle(card).position !== 'fixed') {
+      const bottom = $('#tv-selected').getBoundingClientRect().bottom + 44;
+      if (bottom > window.innerHeight) window.scrollBy({top: bottom - window.innerHeight,
+        behavior: reduce.matches ? 'instant' : 'smooth'});
+    } else {
       const btn = canvas.querySelector('[aria-pressed=true]');
       if (!btn) return;
       const rect = btn.getBoundingClientRect();
@@ -446,8 +589,9 @@
     if (li) {
       body.innerHTML = li.innerHTML;
       const old = body.querySelector('h3');
-      heading.textContent = old.textContent;
-      old.replaceWith(heading);
+      const byline = element('p', 'tv-where', [old.textContent, selected.place].filter(Boolean).join(' · '));
+      body.querySelector('.tv-where')?.remove();
+      old.replaceWith(heading, byline);
     } else {
       body.append(heading, element('p', '', selected.w));
     }
@@ -462,6 +606,7 @@
     }
   });
   function update() {
+    stopMotion();
     root.hidden = listMode;
     for (const t of tabs.children) t.setAttribute('aria-pressed', String((t.dataset.view === 'list') === listMode));
     for (const b of subjects.children) b.setAttribute('aria-pressed', String(subject === b.dataset.subject));
@@ -486,7 +631,7 @@
   linear.addEventListener('change', () => {
     const center = dateAt(left + .5 / z);
     scale();
-    left = clamp(fraction(center) - .5 / z, 0, 1 - 1 / z);
+    setWindow(fraction(center) - .5 / z, z);
     if (selected) reveal(selected);
     update();
   });
@@ -511,7 +656,8 @@
     start = {mid, span, origin, z, anchor: left + (mid - origin) / (width * z)};
   }
   stage.addEventListener('pointerdown', e => {
-    if (e.button !== 0 || pointers.size >= 2) return;
+    if (e.button !== 0 || pointers.size >= 2 || e.target.closest('.tv-jump')) return;
+    if (animation || pointers.size || e.target.closest('button')) stopMotion();
     pointers.set(e.pointerId, {x: e.clientX, y: e.clientY});
     dragged = pointers.size > 1;
     // Keep a stationary tap on the button. Transfer both captures to the
@@ -531,8 +677,8 @@
     if (!stage.hasPointerCapture(e.pointerId)) stage.setPointerCapture(e.pointerId);
     dragged = true;
     stage.classList.add('dragging');
-    const next = clamp(start.span ? start.z * span / start.span : start.z, 1, MAX);
-    windowAt(start.anchor - (mid - start.origin) / (width * next), next, true);
+    const next = start.span ? Math.max(1, start.z * span / start.span) : start.z;
+    windowAt(start.anchor - (mid - start.origin) / (width * next), next, true, next > start.z);
   });
   function release(e) {
     if (!pointers.delete(e.pointerId)) return;
@@ -548,15 +694,60 @@
     const b = e.target.closest('button');
     if (b && (!dragged || !e.detail)) choose(byId.get(b.dataset.id));
   });
+  const anchorAt = e => clamp((e.clientX - plot.getBoundingClientRect().left - PAD) / width, 0, 1);
+  let wheelReady = false, hintShown = false, lastTap;
+  stage.addEventListener('focusin', () => { wheelReady = true; });
+  stage.addEventListener('pointerleave', () => { wheelReady = false; });
+  root.addEventListener('focusin', e => {
+    if (!stage.contains(e.target) && !card.contains(e.target)) wheelReady = false;
+  });
+  stage.addEventListener('click', e => {
+    wheelReady = true;
+    if (dragged || e.target.closest('button')) return;
+    const rect = plot.getBoundingClientRect();
+    if (e.clientX < rect.left) return;
+    const anchor = anchorAt(e), f = left + anchor / z;
+    const px = e.clientX - rect.left, py = e.clientY - rect.top;
+    if (singleTap && Math.hypot(lastTap.x - px, lastTap.y - py) < 28) {
+      stopMotion();
+      zoomBy(2, anchor);
+      return;
+    }
+    stopMotion();
+    lastTap = {x:px, y:py};
+    singleTap = setTimeout(() => {
+      singleTap = null;
+      const distance = h => Math.hypot(h.x - px, h.y - py);
+      const hit = hits.filter(h => distance(h) <= 12).sort((a,b) => distance(a) - distance(b))[0];
+      if (hit) {
+        focused = hit.n;
+        windowAt(focused.f - .25 / z, z * 2);
+        focusNode(focused);
+      } else {
+        const i = stops.findIndex((s,i) => i && s >= f - 1e-8);
+        if (i > 0) windowAt(stops[i-1], 1 / (stops[i] - stops[i-1]));
+      }
+    }, 300);
+  });
   stage.addEventListener('wheel', e => {
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+    const modified = e.ctrlKey || e.metaKey;
+    if (!modified && Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
       if (z === 1) return;
       windowAt(left + e.deltaX / (width * z), z, true);
     } else {
-      if (!e.deltaY || (!e.ctrlKey && (e.deltaY > 0 ? z === 1 : z === MAX))) return;
-      const anchor = clamp((e.clientX - plot.getBoundingClientRect().left - PAD) / width, 0, 1);
+      if (!e.deltaY) return;
+      if (!modified && !wheelReady) {
+        if (!hintShown) {
+          const hint = $('.tv-wheel');
+          hintShown = true;
+          hint.hidden = false;
+          setTimeout(() => { hint.hidden = true; }, 2000);
+        }
+        return;
+      }
+      if (!modified && (e.deltaY > 0 ? z === 1 : atLimit())) return;
       const delta = e.deltaY * (e.deltaMode ? 22 : 1);
-      zoomBy(Math.exp(clamp(-delta * (e.ctrlKey ? .01 : .004), -.7, .7)), anchor, true);
+      zoomBy(Math.exp(clamp(-delta * (modified ? .01 : .004), -.7, .7)), anchorAt(e), true);
     }
     e.preventDefault();
   }, {passive: false});
@@ -618,8 +809,7 @@
     linear.checked = h.get('scale') === 'even';
     listMode = h.get('v') === 'list';
     scale();
-    z = clamp(+h.get('z') || 1, 1, MAX);
-    left = clamp(+h.get('x') || 0, 0, 1 - 1 / z);
+    setWindow(+h.get('x') || 0, +h.get('z') || 1);
     if (selected && !h.has('x')) reveal(selected);
     const anchor = /^#(m-[\w-]+|tv-today-h|list)$/.exec(location.hash);
     if (anchor) {
@@ -627,7 +817,10 @@
       geometry();
     } else {
       update();
-      if (selected && !listMode) keepInSight();
+      if (selected && !listMode) {
+        if (!h.has('x') && !h.has('z')) frameSelection();
+        keepInSight();
+      }
     }
   }
   tabs.hidden = false;

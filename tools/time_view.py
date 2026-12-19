@@ -30,17 +30,19 @@ MAP_TEXT = {
     "en": dict(
         subject="Subject", all="All", math="Math & computing", sky="Sky & physics",
         matter="Matter", earth="Earth", life="Life & medicine", sharing="Sharing & review",
-        instruction="Drag to move through time. Zoom in to see more. Select a moment to explore its connections.",
+        instruction="Zoom in to see more, then drag. Select a moment to explore its connections.",
+        dragging="Drag to move through time. Select a moment to explore its connections.",
+        wheel="Ctrl + scroll to zoom",
         keys="Use the arrow keys to move, + and − to zoom, and Tab to reach each visible moment. Enter opens it and Escape closes it.",
-        empty="No moments here. Move along the ruler or choose Whole time.",
         spacing="Busy periods take up more space.", linear="Space years evenly",
         test="Test", earlier_view="Move earlier", later_view="Move later"),
     "fa": dict(
         subject="موضوع", all="همه", math="ریاضیات و رایانش", sky="آسمان و فیزیک",
         matter="ماده", earth="زمین", life="زندگی و پزشکی", sharing="انتشار و ارزیابی",
-        instruction="زمان از چپ به راست پیش می‌رود. برای حرکت، صفحه را بکشید. برای دیدنِ لحظه‌های بیشتر بزرگ‌نمایی کنید. با انتخاب هر لحظه پیوندهایش را ببینید.",
+        instruction="زمان از چپ به راست پیش می‌رود. ابتدا بزرگ‌نمایی کنید، سپس صفحه را بکشید. با انتخاب هر لحظه پیوندهایش را ببینید.",
+        dragging="برای حرکت در زمان، صفحه را بکشید. با انتخاب هر لحظه پیوندهایش را ببینید.",
+        wheel="برای بزرگ‌نمایی، Ctrl را نگه دارید و پیمایش کنید.",
         keys="با کلیدهای جهت حرکت کنید، با + و − اندازه را تغییر دهید و با Tab میان لحظه‌های نمایان بروید. با Enter باز کنید و با Escape ببندید.",
-        empty="در این بازه لحظه‌ای نیست. روی خط زمان حرکت کنید یا «همهٔ زمان» را بزنید.",
         spacing="دوره‌های پُررویداد فضای بیشتری دارند.", linear="فاصلهٔ سال‌ها برابر باشد",
         test="آزمایش", earlier_view="حرکت به گذشته", later_view="حرکت به آینده"),
 }
@@ -194,7 +196,7 @@ def page(d, lang):
         lang=lang, words={**words, **ui}, eras=d["eras"], end=int(str(d["read_on"])[:4]),
         lanes=[dict(id=l["id"], name=l[lang], short=ui.get(l["id"], l[lang])) for l in d["lanes"]],
         nodes=[dict(id=m["id"], lane=m["lane"], y=m["year"], n=m["short"][lang],
-                    w=when(lang, W, m), k=m.get("weight", 2), st=W["status_" + m["status"]]) for m in ms],
+                    place=(m.get("place") or {}).get(lang), w=when(lang, W, m), k=m.get("weight", 2), st=W["status_" + m["status"]]) for m in ms],
         links=[dict(f=l["from"], t=l["to"], k=l["kind"], d=bool(l.get("disputed"))) for l in d["links"]])
     body = f"""
 <header class="tv-hero">
@@ -217,9 +219,11 @@ def page(d, lang):
         <div class="tv-lanes" aria-hidden="true"></div>
         <div class="tv-plot">
           <div class="tv-axis" aria-hidden="true"></div>
+          <canvas class="tv-marks" aria-hidden="true"></canvas>
           <svg class="tv-edges" aria-hidden="true"></svg>
           <div class="tv-canvas"></div>
-          <p class="tv-empty" dir="{('rtl' if rtl else 'ltr')}" hidden>{E(ui["empty"])}</p>
+          <div class="tv-empty" hidden></div>
+          <p class="tv-wheel" role="status" dir="{('rtl' if rtl else 'ltr')}" hidden>{E(ui["wheel"])}</p>
         </div>
       </div>
       <div class="tv-scrub" dir="ltr">
