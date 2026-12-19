@@ -63,7 +63,7 @@ def pages():
             result[f'/{lang}/problems/{problem["id"]}/'] = problems.page(
                 problem, projects, bugs, ds=entries, lang=lang)
     # Include a cited claim even when the real paper has no published results.
-    evidence = dict(findings=[], claims=[dict(statement='Water flows.', source='River observations')])
+    evidence = dict(slug=CIVIC, findings=[], claims=[dict(statement='Water flows.', source='River observations')])
     paper = dict(title='River study', url=f'/en/papers/{CIVIC}/')
     _, body = paper_results.render(evidence, paper, False)
     result[paper['url'] + 'results/'] = f'<html lang="en" dir="ltr"><main>{body}</main></html>'

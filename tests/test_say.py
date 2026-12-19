@@ -164,7 +164,7 @@ class Trail(Base):
             c, r = self.post(dict(extra, project="open", part="osos/I-001", kind=kind, pen=pen)); self.assertEqual(c, 200); ids.append(r["id"])
         m = self.mine(pen)
         self.assertEqual([w["seen"] for w in m["waiting"]], [False] * 3)
-        self.assertEqual(m["answer_days"], 3)
+        self.assertEqual(m["answer_days"], 7)  # CJ-15: the public promise is never shorter than a week
         self.queue_cli("list")
         self.assertEqual([w["seen"] for w in self.mine(pen)["waiting"]], [True] * 3)
         # decline with a reason: state and reason, no words, anywhere the sender can read

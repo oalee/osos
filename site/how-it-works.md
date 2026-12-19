@@ -40,7 +40,7 @@ One difference in names: the author calls “everyone can understand it” the d
 
 People turn questions into papers anyone can check. AI can draft. Only people decide.
 
-Writing is by invitation. We aim to let anyone add ideas, problems or questions.
+Anyone can join for free. Co-writing a paper is by invitation for now.
 
 Open questions. Search ideas and problems by topic.
 

@@ -48,6 +48,7 @@ class Discovery(unittest.TestCase):
             def doc(url):
                 return BeautifulSoup((self.root/lang/url/'index.html').read_text(),'html.parser')
             directory = doc('search')
+            # Duplicates are redirect stubs now, so only the canonical item is listed.
             self.assertEqual(len(directory.select('.item-row .item-mark')),3)
             self.assertTrue(directory.noscript)
             for name,kind in items.LISTS.items():
@@ -62,6 +63,7 @@ class Discovery(unittest.TestCase):
                 alias = doc(b['url'][4:])
                 self.assertEqual(alias.select_one('link[rel=canonical]')['href'],items.href(a,lang))
                 self.assertTrue(alias.find('a',href=items.href(a,lang)))
+                self.assertTrue(alias.select_one('meta[http-equiv=refresh]'))
                 self.assertFalse(alias.select_one('[data-follow]'))
                 self.assertIn(items.local(b,'title',lang),page.get_text())
                 button = page.select_one('[data-follow]')
