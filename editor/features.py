@@ -4,8 +4,9 @@ from dataclasses import dataclass
 import auth
 
 NAMES = ("co_writers", "inbox", "inbox_decisions", "inbox_invites", "inbox_invited", "paragraph_comments", "mentions",
-         "issue_lists", "public_waiting_count", "review_requests", "reader_reports", "public_discussion",
-         "public_live", "own_paper_from_this", "outside_delivery")
+         "issue_lists", "assignments", "proposal_links", "paragraph_restore", "public_waiting_count", "review_requests", "reader_reports", "public_discussion",
+         "proposal_pages", "proposal_rounds", "proposal_inbox", "public_copies",
+         "public_live", "copy_updates", "own_paper_from_this", "outside_delivery")
 
 
 def enabled(config, name):

@@ -537,3 +537,20 @@ label.about { display: flex; align-items: center; gap: 6px; } label.about select
 @media (max-width: 699px) {
   [dir="rtl"] #files { left: auto; right: 0; }
 }
+
+.copy-update-notice:not(:empty) { background: var(--warn-bg); color: var(--warn); padding: 5px 8px; border-radius: 6px; flex-basis: 100%; }
+.copy-update-notice button { margin-inline-start: 6px; }
+dialog.copy-update { color: var(--ink); width: min(760px, 94vw); overflow-wrap: anywhere; }
+.copy-update::backdrop { background: rgba(10,14,24,.45); }
+.copy-update summary { cursor: pointer; color: var(--accent); padding-block: 6px; }
+.copy-update fieldset { margin: 14px 0; min-width: 0; border: 1px solid var(--line); border-radius: 10px; }
+.copy-update legend { color: var(--warn); font-weight: 650; }
+.copy-update .update-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 12px; }
+.update-cards > div { background: var(--panel2); padding: 10px; border-radius: 8px; }
+.copy-update .update-cards p, .copy-update section p { color: var(--ink); white-space: pre-wrap; }
+.copy-update [aria-pressed=true] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.copy-update textarea { margin-block-start: 12px; font-size: 16px; }
+.copy-update [role=alert] { color: var(--err); }
+.copy-update .update-actions { border: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.copy-update [role=status] { margin-inline-end: auto; }
+.copy-update .btn { white-space: normal; }

@@ -35,7 +35,7 @@ export function target(rows, cursor) {
 }
 
 export function filtered(threads, kind, filter) {
-  return threads.filter(t => t.kind === kind && (filter === 'mine' ? t.mine :
+  return threads.filter(t => t.kind === kind && (filter === 'mine' ? t.mine || t.assigned_to_me :
     filter === 'lost' ? !t.anchor : filter === 'resolved' ? t.state !== 'open' : t.state === 'open'));
 }
 
@@ -52,28 +52,29 @@ export function openComments(id, author, api, el, options) {
   document.body.append(panel);
   panel.showModal();
   const unsaved = dirty();
-  let tab = 'error', filter = 'filterOpen', current, quote = cursor?.quote || '';
+  let tab = options.tab || 'error', filter = options.filter || 'filterOpen', current, quote = cursor?.quote || '';
 
   async function load(data, inline = false) {
     if (body.inert || (data && (unsaved || dirty()) && !confirm(w.confirm))) return;
     body.inert = true;
     notice.textContent = w.loading;
     try {
+      let held = false;
       if (data) {
         if (inline) await api('api/thread', { id, action: data.action, tid: data.thread, text: data.text });
-        else await api('api/comments', { id, ...data });
+        else held = (await api('api/comments', { id, ...data }))?.held;
         quote = '';
       }
       const result = list ? await api('api/paper-work?list=1&paper=' + encodeURIComponent(paper))
         : await api('api/comments?discussion=1&id=' + encodeURIComponent(id));
-      if (list && options.paragraphs) {
+      if (list && options.paragraphs && !result.combined) {
         const saved = await api('api/comments?id=' + encodeURIComponent(id));
         result.threads.push(...saved.threads);
       }
-      notice.textContent = '';
+      notice.textContent = held ? (language === 'fa' ? 'در صندوق خصوصی نویسنده است.' : 'Sent to the author’s private inbox.') : '';
       render(result);
-    } catch {
-      notice.textContent = w.failed;
+    } catch (error) {
+      notice.textContent = error.status === 429 ? error.message : w.failed;
       notice.append(' ', button(w.retry, () => load()));
     } finally { body.inert = false; }
   }
@@ -141,8 +142,9 @@ export function openComments(id, author, api, el, options) {
         const reply = field(w.reply);
         card.append(reply, button(w.reply, () => load({ action: 'reply', thread: t.id, text: reply.value }, t.inline)));
       }
-      if (!t.inline && (author || (open && t.mine))) card.append(button(open ? w.resolve : w.reopen,
+      if (!t.inline && (author || (!t.member && open && t.mine))) card.append(button(open ? w.resolve : w.reopen,
         () => load({ action: open ? 'resolve' : 'reopen', thread: t.id })));
+      if (list) options.decorate?.({ card, panel, result, t, id, load, notice });
       body.append(el('article', {}, card));
       if (options.selected === t.id) card.scrollIntoView({ block: "start" });
     }

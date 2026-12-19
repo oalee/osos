@@ -21,7 +21,9 @@ from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import features
-import paper_work
+import contributions
+import copy_update
+import paper_work, paper_tasks, paragraph_restore
 import account_ui, accounts, auth, identity, review, pseudonym, sandbox, outside, proposals, comments
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 try:
@@ -31,7 +33,7 @@ except Exception:   # the word list is optional for the editor; publishing refus
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-import marks, inbox, decisions
+import marks, inbox, decisions, proposal_page
 from say import reader_reports, join_requests, receipts
 
 REPORT_FORMS = {"/api/reader-reports/form", "/api/reader-reports/status"}
@@ -57,6 +59,7 @@ def load_config(path):
     cfg = {"port": 8130, "roots": DEFAULT_ROOTS}
     if path and Path(path).exists():
         cfg.update(json.loads(Path(path).read_text()))
+    identity.signup_mode(cfg)
     labels = [r["label"] for r in cfg["roots"]]
     if len(set(labels)) != len(labels) or any("/" in l for l in labels):
         sys.exit("root labels must be unique and contain no '/'")
@@ -601,6 +604,9 @@ class Store:
         if not user.get("account"):
             return user
         copy = self.copies.get(label)
+        if copy and copy["uid"] == user["id"] and copy.get("kind") == "paper":
+            user["role"] = "reviewer"  # own copy only, never live author access
+            return user
         project = copy["root"] if copy and copy["uid"] == user["id"] else label
         return identity.scope(user, project)
 
@@ -611,12 +617,17 @@ class Store:
     def can_open(self, user, label):
         if self.isolated(user) and proposals.forbidden(label, self.roots.get(label), self.projects.get(label)):
             return False
+        if label in user.get("blocked_papers", ()):
+            return False
         if user.get("account") and self.scoped_user(user.copy(), label)["role"] == "reader":
             return False
         if label in self.paper_labels and (user.get("guest") or user.get("sandbox")):
             return False   # an open paper's own text is for invited people, never for a guest
         if label in self.copies and user.get("account"):
             c = self.copies[label]
+            if c.get("kind") == "paper":
+                sp = dict(contributions.papers(self, user)).get(c["root"])
+                return bool(c["uid"] == user["id"] and sp and c["doc"] == sp["doc"] and c["slug"] == sp["slug"])
             return c["uid"] == user["id"] and self.can_open(user, c["root"])
         if "*" in user["roots"] or label in user["roots"]:
             return True
@@ -675,6 +686,8 @@ class Store:
                     continue
                 if (root / rel).is_file() and not any(x.startswith(".") for x in Path(rel).parts) and not self.hidden_for(user, label, rel):
                     out.append({"id": f"{label}/{rel}", "root": label, "path": rel, "title": self.file_title(root / rel)})
+                    if features.enabled(self.cfg, "proposal_pages") and label in self.review_papers and rel == self.review_papers[label]["doc"]:
+                        out[-1]["proposal_slug"] = self.review_papers[label]["slug"]
         return out
 
     @staticmethod
@@ -1262,12 +1275,12 @@ class Store:
         return [l for l in t.split("\n") if not re.match(r"^\s*\([\w:.\-]+\)=\s*$", l) and not re.match(r"^\s*:{3,}(\{[^}]*\}.*)?\s*$", l)
                 and not re.match(r"^\s*:[\w-]+:(\s.*)?$", l)]
 
-    def blame(self, fid, user=None):
+    def blame(self, fid, user=None, rev="HEAD"):
         """G8, J5: who wrote this, paragraph by paragraph. Credited only for changes of the words: a save that only added or took back a comment or a suggestion
         changes no line (see blame_lines) and so credits nobody."""
         label, root, p = self.resolve(fid, user)
         v = self.vcs(label, p)
-        r = git(v[0], *v[1], "log", "--first-parent", "--follow", "--reverse", "-n", "400", "--format=%H%x1f%an%x1f%at%x1f%s%x1f%(trailers:key=Thread,key=Change-request,valueonly,separator=%x2c)%x1f%(trailers:key=Suggested-by,valueonly,separator=%x2c)", "--", v[2], check=False)
+        r = git(v[0], *v[1], "log", "--first-parent", "--follow", "--reverse", "-n", "400", "--format=%H%x1f%an%x1f%at%x1f%s%x1f%(trailers:key=Thread,key=Change-request,valueonly,separator=%x2c)%x1f%(trailers:key=Suggested-by,valueonly,separator=%x2c)", rev, "--", v[2], check=False)
         commits = [(x.split("\x1f") + ["", ""])[:6] for x in r.stdout.splitlines() if x.strip()]
         if r.returncode != 0 or not commits:
             return {"paragraphs": [], "note": "Nothing is saved for this file yet."}
@@ -1311,7 +1324,7 @@ class Store:
                 ids = {tid for key in credit[c] for tid in th.get(key, {}).get("suggestions", [key])}
                 cands = [th[i] for i in ids if i in th and th[i].get("change") and th[i].get("status") == "accepted" and th[i].get("landed") and th[i]["landed"] == pl]
                 if cands and len({t["author"] for t in cands}) == 1:   # exactly this paragraph as accepted; two proposers of the same words: nobody is named
-                    proposer = cands[0]["author"]; ai_paragraph = any(t.get("ai") for t in cands)
+                    proposer = cands[0].get("original_author") or cands[0]["author"]; ai_paragraph = any(t.get("ai") for t in cands)
             if proposer and not self.is_blind(label):
                 author = proposer
             out.append({"proposed": bool(proposer), "ai": ai_paragraph, "n": n, "text": txt[:110], "plain": self.plain(" ".join(t for _, t in b)), "heading": bool(re.match(r"\s*#{1,6}\s", b[0][1])), "author": author,
@@ -1389,11 +1402,16 @@ class Store:
             t["messages"] = [dict(m, test_account=auth.test_account(users.get(m.get("uid"))), who=self.alias(label, m.get("who")), role="author" if m.get("uid") in authors else None, uid=self.handle(m.get("uid"))) for m in t.get("messages") or []]
             t["uid"] = self.handle(t.get("uid"))
             if t["kind"] == "change":   # the way to the copy stays on the server
+                if t.get("number") and features.enabled(self.cfg, "proposal_pages") and label in self.review_papers:
+                    t["slug"] = self.review_papers[label]["slug"]
                 for k in ("copy", "branch", "base", "head"): t.pop(k, None)
                 t["submissions"] = [{k: v for k, v in s.items() if k != "head"} for s in t.get("submissions") or []]
             t["type"] = t.get("type") or ("suggestion" if t["kind"] == "suggestion" else "comment")
             t.pop("mark", None)   # the exact submitted mark stays on the server
             t.pop("account_credit", None)
+            t.pop("restore", None)
+            if "fixes" in t and not (features.enabled(self.cfg, "proposal_links") and features.enabled(self.cfg, "issue_lists")):
+                t.pop("fixes", None)
             t["anchored"] = t["id"] in present
             t["state"] = self.thread_state(t)
             out.append(t)
@@ -1521,6 +1539,8 @@ class Store:
                 if t.get("change"):
                     proposals.refresh(th, t["change"]); cr["names"], cr["ids"] = self.credit(th, [tid])
             elif act == "withdraw":
+                if t.get("number") or th.get(t.get("change"), {}).get("number"):
+                    raise Api(409, "Take this proposal back on its proposal page.")
                 if t.get("kind") == "discussion":
                     raise Api(400, "A discussion message cannot be withdrawn")
                 if t.get("uid") != user["id"]:
@@ -1610,7 +1630,7 @@ class Store:
                     and self.can_open(user, self.report_label)
                     and not proposals.forbidden(self.projects.get(self.report_label), self.roots[self.report_label]))
 
-    def space_for(self, user):
+    def space_for(self, user, paper=None):
         """The place where this person may propose a change, or None: a practice guest has the practice room; an invited reviewer has the open papers she can open.
         Never a guest on a paper, never the owner (who edits the paper itself), never anything of the WLF study (proposals.forbidden)."""
         if not self.proposals:
@@ -1618,6 +1638,14 @@ class Store:
         sp = self.proposals["spaces"]
         if user.get("sandbox"):
             return sp.get(self.proposals["root"])
+        if user.get("account"):
+            choices = list(contributions.papers(self, user))
+            if paper is not None:
+                return next((s for _, s in choices if s["slug"] == paper), None)
+            for label, s in choices:
+                if features.identity(user).role(label) != "author":
+                    return s
+            return None
         if user.get("guest") or user.get("id") == "local" or user.get("role") != "reviewer":
             return None
         for l, s in sp.items():
@@ -1625,8 +1653,8 @@ class Store:
                 return s
         return None
 
-    def need_proposals(self, user):
-        sp = self.space_for(user)
+    def need_proposals(self, user, paper=None):
+        sp = self.space_for(user, paper)
         if not sp:
             raise Api(404, "Proposing a change is not set up here")
         return sp
@@ -1639,33 +1667,47 @@ class Store:
             return False
 
     def my_copy(self, user, label=None):
-        self.need_proposals(user)
         self.reconcile()
         reg = proposals.load(self.review_dir)
-        l, c = proposals.mine(reg, user["id"], self.space_for(user)["label"])
+        paper = reg.get(label, {}).get("slug") if user.get("account") else None
+        space = self.need_proposals(user, paper)
+        l, c = proposals.mine(reg, user["id"], space["label"])
         if not c or (label and label != l) or not Path(c["dir"]).is_dir():
             raise Api(404, "You have no copy")
+        if user.get("account") and not self.can_open(user, l):
+            raise Api(403, "Unavailable copy")
         return l, c
 
-    def copy_info(self, user):
+    def copy_info(self, user, paper=None):
         """what /api/me tells: whether this person may propose a change, and her copy (named by its folder label, which holds only her own made-up name)"""
-        sp = self.space_for(user)
+        sp = self.space_for(user, paper)
         if not sp:
             return None
         l, c = proposals.mine(proposals.load(self.review_dir), user["id"], sp["label"])
         if c and not Path(c["dir"]).is_dir():
             l, c = None, None
-        return {"of": sp["label"], "kind": sp["kind"], "slug": sp["slug"], "doc": sp["doc"], "copy": l, "sent": bool(c and c.get("change"))}
+        info = {"of": sp["label"], "kind": sp["kind"], "slug": sp["slug"], "doc": sp["doc"], "copy": l, "sent": bool(c and c.get("change"))}
+        if user.get("account"):
+            info["copy_only"] = not self.can_open(user, sp["label"])
+        return info
 
-    def copy_start(self, user, doc=None):
-        sp = self.need_proposals(user)
+    def copy_start(self, user, doc=None, paper=None):
+        sp = self.need_proposals(user, paper)
+        if user.get("account") and doc is not None and doc != sp["doc"]:
+            raise Api(404, "Unknown manuscript")
         self.reconcile()
         root = sp["label"]
         with SAVE_LOCK:
-            self.flush(label=root)   # the text as it is now is in Git before the copy starts (only this root: nobody else's work is touched)
+            released = contributions.member(user) and sp["kind"] == "paper"
+            if released:
+                # The working mirror may have unreleased ancestors.
+                sp = dict(sp, path=sp["path"].parent / "released" / sp["slug"], base_version=sp["released_version"])
+            else:
+                self.flush(label=root)
             pen = self.nm(user, root) if sp["kind"] == "paper" or user.get("account") else pseudonym.get(root, user["id"])
             try:
-                start = proposals.mirror_sync(sp) if sp["kind"] == "paper" else None   # an open paper: the copy starts from its clean text, in a repository of its own
+                if sp["kind"] == "paper":
+                    proposals.mirror_sync(sp, released=released)
                 label, c, created = proposals.create(self.review_dir, self.proposals, sp["path"] if sp["kind"] == "paper" else self.roots[root], root, user["id"], pen, space=sp)
             except proposals.Refused as e:
                 raise Api(e.code, e.msg)
@@ -1683,6 +1725,106 @@ class Store:
         with self.lock:
             for k in [k for k in self.pending if k[0].partition("/")[0] == l]: self.pending.pop(k, None)
         return {"ok": True, "start": f"{c['root']}/{c.get('doc') or sandbox.START}"}
+
+    def update_space(self, user, c):
+        sp = self.proposals["spaces"].get(c["root"])
+        if (not features.enabled(self.cfg, "copy_updates") or features.identity(user).ai
+                or not sp or not sp.get("released_version") or sp.get("wlf_text")
+                or sp["kind"] != "paper" or c.get("kind") != "paper"
+                or sp["doc"] != c["doc"] or sp["slug"] != c["slug"]
+                or proposals.forbidden(c["root"], c["doc"], c["slug"], c["dir"], c["root_path"],
+                                       sp["main"], self.projects.get(c["root"]))):
+            return None
+        # A member's release mirror and the invited workspace have separate histories.
+        mirror = Path(c["root_path"])
+        if mirror not in (sp["path"], sp["path"].parent / "released" / sp["slug"]):
+            return None
+        return dict(sp, path=mirror)
+
+    def copy_update(self, user, data):
+        label = data.get("label")
+        if not features.enabled(self.cfg, "copy_updates") or not isinstance(label, str) or not label:
+            raise Api(404, "Not found")
+        if features.identity(user).ai:
+            raise Api(403, "Human decision required")
+        with SAVE_LOCK, proposals.locked(self.review_dir):
+            _, c = self.my_copy(user, label)
+            sp = self.update_space(user, c)
+            if not sp:
+                raise Api(404, "Not found")
+            fid = label + "/" + c["doc"]
+            _, root, path = self.resolve(fid, user)
+            if root != Path(c["dir"]).resolve() or path != root / c["doc"]:
+                raise Api(404, "Not found")
+            self.flush(fid)
+            try:
+                return self._update_copy(user, data, sp, c, fid, self.document(fid, path))
+            except proposals.Refused as exc:
+                raise Api(exc.code, "The released manuscript or copy is unavailable.") from None
+            except copy_update.Unmatched:
+                raise Api(409, "A paragraph could not be matched.", unmatched=True)
+            except ValueError:
+                raise Api(400, "Check the paragraph choices.", invalid=True)
+
+    def _update_copy(self, user, data, sp, c, fid, mine):
+        action, label = data.get("action"), data["label"]
+        stale = Api(409, "The paper or copy changed. Check again.", stale=True)
+        if action == "undo":
+            undo = c.get("update_undo")
+            if (not undo or undo["save"] != data.get("save") or
+                    undo["save"] != copy_update.saved_revision(c, mine)):
+                raise stale
+            new = copy_update.read_revision(c, undo["before"])
+            copy_update.check(new)
+            changes = dict(base=undo["base"], base_version=undo["version"], update_undo=None)
+        elif action in ("preview", "finish"):
+            version = sp["released_version"]
+            base = copy_update.read_revision(c, c["base"])
+            paper = proposals.released_text(sp)
+            if (c.get("base_version") or 0) >= version or (not c.get("base_version") and base == paper):
+                raise stale
+            key = copy_update.fingerprint(c, version, mine, paper)
+            if action == "finish" and key != data.get("fingerprint"):
+                raise stale
+            plan = copy_update.Plan(base, mine, paper)
+            if action == "preview":
+                return dict(plan.report, fingerprint=key, version=version)
+            new = plan.finish(data.get("choices"), self.merge3)
+            before = copy_update.saved_revision(c, mine)
+            latest = proposals.mirror_sync(sp, released=True)
+            if copy_update.read_revision(c, latest) != paper:
+                raise stale
+            changes = dict(base=latest, base_version=version,
+                           update_undo=dict(before=before, base=c["base"], version=c.get("base_version")))
+        else:
+            raise Api(400, "Unknown action")
+
+        # Save through the ordinary private writer. Undo appends a save and restores
+        # the previous comparison base, leaving every submitted head intact.
+        previous = hashlib.sha1(mine.encode()).hexdigest()
+        saved = self.save(fid, new, previous, None, user)
+        try:
+            # Even "Keep mine" on the only change advances the comparison
+            # base. Give that update its own save and a distinct undo target.
+            if saved.get("unchanged"):
+                self.pending[fid, user["id"]] = dict(first=time.time(), last=time.time(),
+                    name=self.nm(user, fid), comments=0, replies=0, suggestions=0)
+            commit = self.flush(fid, named="Undo copy update" if action == "undo" else "Update my copy")
+            if not commit:
+                raise Api(503, "Could not save the copy.")
+            head = copy_update.saved_revision(c, new)
+            if changes["update_undo"]:
+                changes["update_undo"]["save"] = head
+            record = proposals.update_entry(self.review_dir, label, **changes)
+            if not record:
+                raise stale
+            self.copies[label] = record
+        except Exception:
+            self.save(fid, mine, saved["version"], None, user)
+            self.flush(fid)
+            raise
+        return dict(text=new, version=saved["version"], threads=self.thread_list(fid, new),
+                    equal=action == "finish" and new == paper)
 
     def _copy_units(self, c, head=None):
         """the changed paragraphs of a copy (its working folder, or the pinned head) against its base, in paper words: (units, per-file data)"""
@@ -1731,9 +1873,44 @@ class Store:
             changes.append({**{k: u[k] for k in ("n", "key", "kind", "before", "after", "links_before", "links_after")}, "state": state, "reason": s[1].get("reason", "") if s else ""})
         res = {"changes": changes, "fingerprint": proposals.fingerprint(c["base"], [u["key"] for u in us]), "sent": bool(c.get("change")), "affects": list(proposals.AFFECTS),
                "outstanding": [x["key"] for x in changes if x["state"] in ("new", "declined")]}
+        if sp := self.update_space(user, c):
+            try:
+                fid = l + "/" + c["doc"]
+                _, _, path = self.resolve(fid, user)
+                mine = self.document(fid, path)
+                undo = c.get("update_undo")
+                if undo and undo["save"] == copy_update.saved_revision(c, mine):
+                    res["undoUpdate"] = undo["save"]
+                if (c.get("base_version") or 0) < sp["released_version"]:
+                    base = copy_update.read_revision(c, c["base"])
+                    paper = proposals.released_text(sp)
+                    if base != paper or c.get("base_version"):
+                        report = copy_update.Plan(base, mine, paper).report
+                        res["update"] = dict(changed=len(report["paper"]) + len(report["both"]), both=len(report["both"]))
+            except copy_update.Unmatched:
+                res["update"] = dict(unmatched=True)
+            except (proposals.Refused, ValueError):
+                pass  # The existing status and send form remain available.
         if t:
             th = self.threads.load(c["root"] + "/" + (c.get("doc") or sandbox.START))
             res["request"] = self.request_status(th, t)
+            if t.get("number") and features.enabled(self.cfg, "proposal_pages"):
+                res["request"].update(number=t["number"], slug=c["slug"], title=t.get("title"),
+                                      status=t["status"])
+        if contributions.member(user) and c.get("kind") == "paper":
+            with accounts.connect() as db:
+                row = db.execute("""SELECT ticket FROM intake WHERE uid=? AND project=? AND kind='proposal'
+                    AND state!='removed' AND json_extract(payload,'$.branch')=? ORDER BY rowid DESC LIMIT 1""",
+                    (user["id"], c["root"], c["branch"])).fetchone()
+            if row:
+                request = self.proposal_status(user, row[0])
+                states = {p["key"]: p for p in request["paragraphs"]}
+                for ch in changes:
+                    if ch["key"] in states:
+                        item = states[ch["key"]]
+                        ch.update(state="waiting" if item["state"] == "open" else item["state"], reason=item["reason"])
+                res.update(request=request, sent=True,
+                           outstanding=[x["key"] for x in changes if x["state"] in ("new","declined")])
         return res
 
     @staticmethod
@@ -1754,6 +1931,27 @@ class Store:
 
     def proposal_status(self, user, cid):
         """A sender may revisit a proposal after discarding the working copy."""
+        if contributions.member(user):
+            with accounts.connect() as db:
+                row = db.execute("""SELECT project,state,reason,payload FROM intake WHERE ticket=?
+                    AND uid=? AND kind='proposal'""", (cid, user["id"])).fetchone()
+            if row:
+                label, state, reason, raw = row
+                if state == "removed":
+                    raise Api(404, "Not found")
+                space = dict(contributions.papers(self, user)).get(label)
+                data = json.loads(raw)
+                if not space or (space["slug"], space["doc"]) != (data["slug"], data["doc"]):
+                    raise Api(404, "Not found")
+                if state != "accepted":
+                    rows = [dict(p, state="open" if state == "held" else "declined", reason=reason or "")
+                            for p in data["paragraphs"]]
+                    return dict(id=cid, summary=data["form"]["summary"], paragraphs=rows,
+                                claims=data["form"]["claims"], sent=1, held=state=="held")
+                threads = self.threads.load(label + "/" + space["doc"])
+                if threads.get(cid, {}).get("uid") == user["id"]:
+                    return self.request_status(threads, threads[cid])
+                raise Api(404, "Not found")
         space = self.need_proposals(user)
         if space["kind"] == "paper":
             threads = self.threads.load(space["label"] + "/" + space["doc"])
@@ -1766,13 +1964,13 @@ class Store:
         """W2: the form. One thread of type `change` in the thread files of the practice document, pinning the base and the head commit of the copy;
         W3: each changed paragraph (as of that head) becomes a suggestion in the practice text under this request's id. Sending again adds a submission:
         the earlier ones, their paragraphs, claims and decisions stay as they were."""
-        label, c = self.my_copy(user, d.get("copy"))
-        root = c["root"]
-        wdir = Path(c["dir"])
-        if not self.privacy_ready():
-            raise Api(503, "Privacy check unavailable. Please try again later.")
-        self.flush(label=label)
         with SAVE_LOCK:
+            label, c = self.my_copy(user, d.get("copy"))
+            if not self.privacy_ready():
+                raise Api(503, "Privacy check unavailable. Please try again later.")
+            root = c["root"]
+            wdir = Path(c["dir"])
+            self.flush(label=label)
             us, files = self._copy_units(c)   # (the copy cannot change while the lock is held: its saves take it too)
             if not us:
                 raise Api(400, "Nothing is different in your copy yet.")
@@ -1783,9 +1981,37 @@ class Store:
                 raise Api(409, "Your copy changed. Check which paragraphs each claim belongs to.", changed=True)
             rel = files[0][0]
             fid = f"{root}/{rel}"
-            _l, _r, p = self.resolve(fid, user)
-            th0 = self.threads.load(fid)
-            prev = th0.get(c.get("change") or "")
+            moderated = contributions.member(user) and c.get("kind") == "paper"
+            if moderated:
+                if rel != c["doc"]:
+                    raise Api(403, "Unknown manuscript")
+                th0, prev = {}, None
+            else:
+                _, _, p = self.resolve(fid, user)
+                th0 = self.threads.load(fid)
+                prev = th0.get(c.get("change") or "")
+            pages = root in self.review_papers and features.enabled(self.cfg, "proposal_pages")
+            if pages and not moderated:
+                paper = self.review_papers[root]
+                if (features.identity(user).ai or rel != paper["doc"] or c["slug"] != paper["slug"]
+                        or proposals.forbidden(fid, c["slug"], self.projects.get(root), p)):
+                    raise Api(403, "Unavailable")
+                if any(x["kind"] == "change" and x.get("uid") == user["id"] and
+                       x["status"] in ("held", "open", "returned") and x != prev for x in th0.values()):
+                    raise Api(409, "You already have a proposal waiting on this paper.")
+            if prev and prev.get("number"):
+                if prev["status"] == "held":
+                    raise Api(409, "Held for a first look")
+                if prev["status"] == "returned" and not features.enabled(self.cfg, "proposal_rounds"):
+                    raise Api(409, "Returned to you")
+            fixes = (prev or {}).get("fixes")
+            if "fixes" in d:
+                if moderated:
+                    raise Api(403, "Unavailable")
+                paper_tasks.lookup(self, user, fid, d["fixes"], Api)
+                if fixes and fixes != d["fixes"]:
+                    raise Api(409, "This proposal is already linked to another item.")
+                fixes = d["fixes"]
             prev_sugg = {i: th0[i] for i in (prev or {}).get("suggestions", []) if i in th0}
             kept = {s["key"]: i for i, s in prev_sugg.items() if s["status"] == "open" and s.get("key") in keys}   # still waiting, unchanged: stays as it is
             done = {s["key"] for s in prev_sugg.values() if s["status"] == "accepted" and s.get("key")}
@@ -1796,65 +2022,168 @@ class Store:
                 form = proposals.check_form(d, outstanding, self.privacy_warn)
             except proposals.Refused as e:
                 raise Api(e.code, e.msg, source_index=e.source_index)
-            cid = c.get("change") or "x" + secrets.token_hex(3)
-            pen = self.nm(user, root) if c.get("kind") == "paper" else c["pen"]
-            ai_line = ("AI-help: yes" + (f" ({form['ai_model']})" if form["ai_model"] else "")) if form["ai"] else None
-            msg = f"Sent for review: {form['summary']}\n\n" + "\n".join(trailers("copy", "request") + [f"Change-request: {cid}"] + ([ai_line] if ai_line else []))
-            ident = {"GIT_AUTHOR_NAME": pen, "GIT_AUTHOR_EMAIL": f"{slugify(pen)}@editor.osos.local", **COMMITTER}
-            git(wdir, "add", "-A")
-            git(wdir, "-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty", "-m", msg, env=ident)
+            if fixes:
+                form["fixes"] = fixes
+            if prev and prev.get("number") and prev["status"] in ("withdrawn", "decided"):
+                prev = None
+                prev_sugg = {}
+            cid = prev["id"] if prev else "x" + secrets.token_hex(3)
+            numbered = pages or (prev or {}).get("number")
+            if numbered:
+                first = next(u for u in us if u["key"] in outstanding)
+                title = proposals.one_line(d.get("title") or "", 140) or (prev or {}).get("title")
+                title = title or proposals.one_line(first["after"] or first["before"], 140) or form["summary"]
+                if self.privacy_warn(title):
+                    raise Api(422, "Remove private details from the title.")
+                form["title"] = title
+            if not moderated:
+                pen = self.nm(user, root) if c.get("kind") == "paper" else c["pen"]
+                ai_line = ("AI-help: yes" + (f" ({form['ai_model']})" if form["ai_model"] else "")) if form["ai"] else None
+                msg = f"Sent for review: {form['summary']}\n\n" + "\n".join(trailers("copy", "request") + [f"Change-request: {cid}"] + ([ai_line] if ai_line else []))
+                ident = {"GIT_AUTHOR_NAME": pen, "GIT_AUTHOR_EMAIL": f"{slugify(pen)}@editor.osos.local", **COMMITTER}
+                git(wdir, "add", "-A")
+                git(wdir, "-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty", "-m", msg, env=ident)
             head = git(wdir, "rev-parse", "HEAD").stdout.strip()   # pinned: everything below is made from this commit, never from the working folder
+            preview = files
             us2, files = self._copy_units(c, head)
-            if [u["key"] for u in us2] != keys:
+            if [u["key"] for u in us2] != keys or (moderated and preview != files):
                 raise Api(409, "Your copy changed. Check which paragraphs each claim belongs to.", changed=True)
             rel, base_clean, head_clean, n0 = files[0]
-            old_open = [i for i, s in prev_sugg.items() if s["status"] == "open" and i not in kept.values()]
-            current = self.document(fid, p)
-            cur_t = proposals.unmark(current, set(old_open))   # an earlier open paragraph that was changed again is taken back and replaced
-            new_text, items = proposals.plan(base_clean, head_clean, cur_t, self.plain, rel=rel, skip=set(kept) | done)
-            if not items and not kept:
-                raise Api(400, "The paper already has these words, so there is nothing to decide.")
-            ver = hashlib.sha1(current.encode()).hexdigest()
-            if new_text != current:
-                self.save(fid, new_text, ver, None, user)
-            for it in items: it["n"] += n0
-            id_of = {it["key"]: it["id"] for it in items}
-            now = review.now()
-            name = self.nm(user, fid)
-
-            def fn(th):
-                for it in items:
-                    t = th.get(it["id"])
-                    if not t and it["unplaced"]:   # no mark can hold it: it exists as an item that can only be kept as it is, or declined
-                        t = th[it["id"]] = {"id": it["id"], "kind": "suggestion", "status": "open", "uid": user["id"], "author": name, "created": now, "quote": it["old"],
-                                            "old": it["old"], "new": "", "before": "", "after": "", "messages": []}
-                    if not t:
-                        continue
-                    if user.get("account"):
-                        t["account_credit"] = True
-                    t.update({"change": cid, "para": it["n"], "key": it["key"], "old_plain": it["old"], "new_plain": it["new"], "proposer": name, "conflict": bool(it["conflict"]),
-                              "solo": bool(it["solo"]), "unplaced": bool(it["unplaced"]), "beside": bool(it.get("beside")), "mark": it["mark"], "ai": form["ai"], "ai_model": form["ai_model"],
-                              "links_before": it["links_before"], "links_after": it["links_after"], "sent_n": ((prev or {}).get("sent") or 0) + 1})
-                    if it["conflict"]:
-                        t["theirs"], t["mine"] = it["theirs"], it["mine"]
-                keep_ids = [i for i in (prev or {}).get("suggestions", []) if i in th]
-                new_claims = [dict(x, supports=[id_of[k] for k in x["paragraphs"] if k in id_of], unmapped=len([k for k in x["paragraphs"] if k not in id_of])) for x in form["claims"]]
-                sub = {"n": ((prev or {}).get("sent") or 0) + 1, "at": now, "head": head, "summary": form["summary"], "ai": form["ai"], "ai_model": form["ai_model"], "affects": form["affects"],
-                       "wording_only": form["wording_only"], "claims": [x["statement"] for x in form["claims"]], "suggestions": [it["id"] for it in items]}
-                th[cid] = {"id": cid, "kind": "change", "type": "change", "status": "open", "uid": (prev or {}).get("uid") or user["id"], "author": (prev or {}).get("author") or name,
-                           "created": (prev or {}).get("created") or now, "quote": "", "before": "", "after": "", "messages": [], "summary": form["summary"],
-                           "claims": list((prev or {}).get("claims") or []) + new_claims, "affects": form["affects"], "wording_only": form["wording_only"],
-                           "ai": bool((prev or {}).get("ai")) or form["ai"], "made_by": "person", "copy": label, "branch": c["branch"], "base": c["base"], "head": head, "docs": [rel],
-                           "suggestions": keep_ids + [it["id"] for it in items], "submissions": list((prev or {}).get("submissions") or []) + [sub],
-                           "sent": ((prev or {}).get("sent") or 0) + 1, "sent_at": now}
-                proposals.refresh(th, cid)
-            self.threads.update(fid, fn, name, f"{name}: sent a change request in {fid}", trailers(rel, "request", cid) + [f"Change-request: {cid}"] + ([ai_line] if ai_line else []))
+            if moderated:
+                if self.privacy_warn(head_clean):
+                    raise Api(422, "Remove private details before sending.")
+                payload = dict(form=form, slug=c["slug"], doc=rel, base=c["base"], head=head,
+                               branch=c["branch"], copy=label, before=base_clean, after=head_clean,
+                               paragraphs=[{k: u[k] for k in ("key","n","before","after")} for u in us2])
+                with accounts.connect(write=True) as db:
+                    ticket, _ = contributions.admit(db, user, root, "proposal", payload, Api)
+                return dict(ok=True, id=ticket, held=True, paragraphs=len(us2), sent=1)
+            result = self._share_proposal(user, fid, label, c, form, cid, head, files[0],
+                                          prev, prev_sugg, kept, done)
             if proposals.update_entry(self.review_dir, label, change=cid, head=head) is None:
                 raise Api(404, "You have no copy")
             self.copies[label] = proposals.load(self.review_dir)[label]
         self.flush(fid)
+        return result
+
+    def withdraw_proposals(self, actor, fid, uid, tickets):
+        """Caller holds SAVE_LOCK. Remove only open marks, never reverse landed words."""
+        label = fid.partition("/")[0]
+        moderator = self.scoped_user(auth.PersonSession(actor), label)
+        require_decider(moderator, fid)
+        _, _, path = self.resolve(fid, moderator)
+        threads = self.threads.load(fid)
+        ids = {tid for tid, t in threads.items() if t.get("uid") == uid and
+               t.get("change") in tickets and t["kind"] == "suggestion" and t["status"] == "open"}
+        if not ids:
+            return
+        current = self.document(fid, path)
+        updated = proposals.unmark(current, ids)
+        if marks.clean(current) != marks.clean(updated) or ids.intersection(review.mark_ids(updated)):
+            raise Api(409, "Review marks changed. Check the paper.")
+
+        def withdraw(rows):
+            for tid in ids:
+                rows[tid] = dict(id=tid, kind="suggestion", status="withdrawn", uid=uid,
+                                 change=threads[tid]["change"], created=threads[tid]["created"], messages=[])
+            for ticket in tickets.intersection(rows):
+                proposals.refresh(rows, ticket)
+                if all(rows[s]["status"] == "withdrawn" for s in rows[ticket]["suggestions"]):
+                    rows[ticket].update(status="withdrawn", summary="", claims=[], submissions=[], messages=[])
+
+        if updated != current:
+            self.write_document(fid, path, current, updated)
+        try:
+            self.threads.update(fid, withdraw, moderator["name"], "Withdraw member proposals")
+        except Exception:
+            if updated != current:
+                self.write_document(fid, path, updated, current)
+            raise
+        for key in list(self.undo):
+            if self.undo[key]["fid"] == fid:
+                self.undo.pop(key)
+
+    def admit_proposal(self, contributor, root, ticket, payload):
+        """Moderator allows one immutable submission into ordinary paragraph review."""
+        sp = dict(contributions.papers(self, contributor)).get(root)
+        if not sp or (sp["slug"], sp["doc"]) != (payload["slug"], payload["doc"]):
+            raise Api(409, "Paper unavailable")
+        fid = root + "/" + sp["doc"]
+        if not self.privacy_ready() or self.privacy_warn(payload["after"]):
+            raise Api(422, "Privacy review unavailable")
+        existing = self.threads.load(fid).get(ticket)
+        if existing and existing.get("uid") == contributor["id"] and existing.get("head") == payload["head"]:
+            return  # retry after a completed private write
+        # A local reviewer can only add suggestion marks to this one paper.
+        # No grant, session or client-supplied role is created.
+        writer = dict(contributor, role="reviewer", roles={root: "reviewer"}, roots=[root])
+        snapshot = (sp["doc"], payload["before"], payload["after"], 0)
+        self._share_proposal(writer, fid, payload["copy"], payload, payload["form"], ticket,
+                             payload["head"], snapshot, None, {}, {}, set())
+        self.flush(fid)
+
+    def _share_proposal(self, user, fid, label, c, form, cid, head, snapshot, prev, prev_sugg, kept, done):
+        rel, base_clean, head_clean, n0 = snapshot
+        ai_line = ("AI-help: yes" + (f" ({form['ai_model']})" if form["ai_model"] else "")) if form["ai"] else None
+        _, _, p = self.resolve(fid, user)
+        pages = fid.partition("/")[0] in self.review_papers and features.enabled(self.cfg, "proposal_pages")
+        numbered = pages or (prev or {}).get("number")
+        title = form.get("title") or form["summary"]
+        old_open = [i for i, s in prev_sugg.items() if s["status"] == "open" and i not in kept.values()]
+        current = self.document(fid, p)
+        cur_t = proposals.unmark(current, set(old_open))   # an earlier open paragraph that was changed again is taken back and replaced
+        new_text, items = proposals.plan(base_clean, head_clean, cur_t, self.plain, rel=rel, skip=set(kept) | done)
+        if not items and not kept:
+            raise Api(400, "The paper already has these words, so there is nothing to decide.")
+        ver = hashlib.sha1(current.encode()).hexdigest()
+        if new_text != current:
+            self.save(fid, new_text, ver, None, user)
+        for it in items: it["n"] += n0
+        id_of = {it["key"]: it["id"] for it in items}
+        now = review.now()
+        name = self.nm(user, fid)
+
+        def fn(th):
+            for it in items:
+                t = th.get(it["id"])
+                if not t and it["unplaced"]:   # no mark can hold it: it exists as an item that can only be kept as it is, or declined
+                    t = th[it["id"]] = {"id": it["id"], "kind": "suggestion", "status": "open", "uid": user["id"], "author": name, "created": now, "quote": it["old"],
+                                        "old": it["old"], "new": "", "before": "", "after": "", "messages": []}
+                if not t:
+                    continue
+                if user.get("account"):
+                    t["account_credit"] = True
+                t.update({"change": cid, "para": it["n"], "key": it["key"], "old_plain": it["old"], "new_plain": it["new"], "proposer": name, "conflict": bool(it["conflict"]),
+                          "solo": bool(it["solo"]), "unplaced": bool(it["unplaced"]), "beside": bool(it.get("beside")), "mark": it["mark"], "ai": form["ai"], "ai_model": form["ai_model"],
+                          "links_before": it["links_before"], "links_after": it["links_after"], "sent_n": ((prev or {}).get("sent") or 0) + 1})
+                if it["conflict"]:
+                    t["theirs"], t["mine"] = it["theirs"], it["mine"]
+            if numbered:
+                for i, row in prev_sugg.items():
+                    if i in th and (i in old_open or row["status"] == "returned"):
+                        th[i]["status"] = "withdrawn"
+            keep_ids = [i for i in (prev or {}).get("suggestions", []) if i in th]
+            new_claims = [dict(x, supports=[id_of[k] for k in x["paragraphs"] if k in id_of], unmapped=len([k for k in x["paragraphs"] if k not in id_of])) for x in form["claims"]]
+            sub = {"n": ((prev or {}).get("sent") or 0) + 1, "at": now, "head": head, "summary": form["summary"], "ai": form["ai"], "ai_model": form["ai_model"], "affects": form["affects"],
+                   "wording_only": form["wording_only"], "claims": [x["statement"] for x in form["claims"]], "suggestions": [it["id"] for it in items]}
+            messages = th.get(cid, {}).get("messages", [])
+            th[cid] = {"id": cid, "kind": "change", "type": "change", "status": "open", "uid": (prev or {}).get("uid") or user["id"], "author": (prev or {}).get("author") or name,
+                       "created": (prev or {}).get("created") or now, "quote": "", "before": "", "after": "", "messages": [], "summary": form["summary"],
+                       "claims": list((prev or {}).get("claims") or []) + new_claims, "affects": form["affects"], "wording_only": form["wording_only"],
+                       "ai": bool((prev or {}).get("ai")) or form["ai"], "made_by": "person", "copy": label, "branch": c["branch"], "base": c["base"], "head": head, "docs": [rel],
+                       "suggestions": keep_ids + [it["id"] for it in items], "submissions": list((prev or {}).get("submissions") or []) + [sub],
+                       "sent": ((prev or {}).get("sent") or 0) + 1, "sent_at": now}
+            if form.get("fixes"):
+                th[cid]["fixes"] = form["fixes"]
+            if numbered:
+                th[cid]["messages"] = messages
+                proposals.numbered(th, th[cid], prev, title)
+            proposals.refresh(th, cid)
+            return th[cid].get("number")
+        number = self.threads.update(fid, fn, name, f"{name}: sent a change request in {fid}", trailers(rel, "request", cid) + [f"Change-request: {cid}"] + ([ai_line] if ai_line else []))
         unmapped = sum(len([k for k in x["paragraphs"] if k not in id_of]) for x in form["claims"])
-        return {"ok": True, "id": cid, "paragraphs": len(items), "both_wordings": sum(1 for i in items if i["conflict"]), "sent": ((prev or {}).get("sent") or 0) + 1,
+        return {**({"number": number, "slug": c["slug"]} if pages else {}),
+                "ok": True, "id": cid, "paragraphs": len(items), "both_wordings": sum(1 for i in items if i["conflict"]), "sent": ((prev or {}).get("sent") or 0) + 1,
                 "unmapped": unmapped, "unplaced": sum(1 for i in items if i["unplaced"])}
 
     # ---- deciding a proposed change: one operation that applies exactly what was submitted and records it (items 2, 3) --------------------------
@@ -1880,17 +2209,27 @@ class Store:
                 t = th.get(tid)
                 if not t or t.get("kind") != "suggestion" or not t.get("change"):
                     raise Api(404, "This is not a proposed change")
+                parent = th.get(t["change"], {})
+                if parent.get("number") and (parent["status"] != "open" or parent["uid"] == user["id"]):
+                    raise Api(409, "This proposal is unavailable for review.")
                 if t["status"] != "open":
                     raise Api(409, "This was already decided. Reload to see the latest.", stale=True)
                 if tid in shown and (t.get("new_plain") or "") != shown[tid]:
                     raise Api(409, "This paragraph changed. Review the latest wording before deciding.", stale=True)
-                if t.get("mark") is None:
+                if t.get("restore"):
+                    if len(tids) != 1:
+                        raise Api(409, "Decide a paragraph restore on its own.")
+                    paper_tasks.require(self, user, fid, "paragraph_restore", Api)
+                elif t.get("mark") is None:
                     if status == "accepted":
                         raise Api(409, "Lost its place. Choose where this belongs.", stale=True)
                 elif proposals.mark_of(cur, tid) != t["mark"]:
                     raise Api(409, "This paragraph changed. Review the latest wording before deciding.", stale=True)
             snap = {t: dict(th[t]) for t in tids}
             new = proposals.apply(cur, {t: status == "accepted" for t in tids if th[t].get("mark") is not None})
+            restoring = bool(th[tids[0]].get("restore"))
+            if status == "accepted" and restoring:
+                new = paragraph_restore.apply(self, cur, th[tids[0]], Api)
             cr = {"names": [], "ids": []}
             acc = []
             if status == "accepted":
@@ -1929,7 +2268,7 @@ class Store:
             self.threads.update(fid, fn, name, f"{name}: {len(tids)} suggestion decisions in {fid}", trailers(fid.partition("/")[2], chg, ",".join(tids)) + self.credit_lines(cr))
             try:
                 if new != cur:
-                    self.save(fid, new, hashlib.sha1(cur.encode()).hexdigest(), None, user, force=True)
+                    self.save(fid, new, hashlib.sha1(cur.encode()).hexdigest(), None, user, force=not restoring)
                 with self.lock:
                     e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": name, "comments": 0, "replies": 0, "suggestions": 0})
                     # Pre-migration work keeps its original credit. Never join
@@ -1942,8 +2281,9 @@ class Store:
                     raise Api(500, "The decision could not be saved. Nothing was changed.")
             except Exception:
                 try:
-                    if self.document(fid, p) != cur:
-                        self.save(fid, cur, None, None, user, force=True)
+                    actual = self.document(fid, p)
+                    if actual != cur and (not restoring or actual == new):
+                        self.save(fid, cur, hashlib.sha1(actual.encode()).hexdigest(), None, user, force=not restoring)
                 except Exception as e2:
                     sys.stderr.write(f"decision: the text could not be put back: {e2}\n")
                 try:
@@ -1966,6 +2306,8 @@ class Store:
         if user["role"] != "author" or not u or u["fid"] != fid or u["uid"] != user["id"]:
             raise Api(409, "This can no longer be undone.", stale=True)
         label, root, p = self.resolve(fid, user)
+        if any(s.get("restore") for s in u["snap"].values()):
+            paper_tasks.require(self, user, fid, "paragraph_restore", Api)
         name = self.nm(user, fid)
         with SAVE_LOCK:
             self.flush(fid)
@@ -2134,7 +2476,8 @@ def make_handler(store, port, public_host):
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("X-Robots-Tag", "noindex, nofollow")
             # no-referrer would also suppress the Origin of a form POST.
-            self.send_header("Referrer-Policy", "same-origin" if self.path.startswith("/account/") else "no-referrer")
+            form = self.path.startswith("/account/") or proposal_page.ROUTE.fullmatch(urlparse(self.path).path)
+            self.send_header("Referrer-Policy", "same-origin" if form else "no-referrer")
             for k, v in headers:
                 self.send_header(k, v)
             self.end_headers()
@@ -2174,6 +2517,9 @@ def make_handler(store, port, public_host):
                     if store.isolated(auth.user_for_cookie(self.session_cookie())) and proposals.forbidden(
                             target, getattr(store, "projects", {}).get(label), getattr(store, "roots", {}).get(label)):
                         raise Api(403, "Paper unavailable")
+            if path in paper_tasks.ROUTES and not (features.enabled(store.cfg, "issue_lists")
+                    and features.enabled(store.cfg, paper_tasks.ROUTES[path])):
+                raise Api(404, "Not found")
             if path in ("/api/inbox", "/api/inbox/read") and not features.enabled(store.cfg, "inbox"):
                 raise Api(404, "Not found")
 
@@ -2340,10 +2686,12 @@ def make_handler(store, port, public_host):
             try:
                 self.guard()
                 u = urlparse(self.path)
+                if match := proposal_page.ROUTE.fullmatch(u.path):
+                    return proposal_page.handle(self, store, match, self.user(), Api, require_decider)
                 if u.path == "/account/style.css":
                     return self.send(200, (HERE / "account.css").read_bytes(), "text/css; charset=utf-8")
                 if u.path.startswith("/account/"):
-                    return account_ui.page(self, u)
+                    return account_ui.page(self, u, store, Api)
                 if u.path == "/api/me" and not self.prefix() and accounts.enabled():
                     return account_ui.me(self, store)
                 if u.path.startswith("/api/"):
@@ -2392,6 +2740,8 @@ def make_handler(store, port, public_host):
                 q = {k: v[0] for k, v in parse_qs(u.query).items()}
                 if usr.get("account") and q.get("id"):
                     store.scoped_user(usr, q["id"].partition("/")[0])
+                if u.path == "/api/paragraph-restore":
+                    return self.send(200, paragraph_restore.request(store, usr, q, False, Api))
                 if u.path == "/api/paper-work":
                     return self.send(200, paper_work.request(store, usr, q, Api))
                 if u.path == "/api/comments":
@@ -2422,7 +2772,8 @@ def make_handler(store, port, public_host):
                                 return self.send(200, store.request_status(threads, change))
                     raise Api(404, "Not found")
                 if u.path == "/api/me":
-                    return self.send(200, {"account": usr.get("account"), "test_account": auth.test_account(usr)} |
+                    return self.send(200, {"account": usr.get("account"), "test_account": auth.test_account(usr),
+                                           "contributor_inbox": bool(contributions.moderators(store, usr))} |
                                      {k: usr.get(k) for k in ("id", "role", "color", "roots", "start")} | {"handle": store.handle(usr["id"]), "guest": bool(usr.get("guest")), "name": store.nm_any(usr), "local": bool(usr.get("local")),
                                                                                                                   "blind": any(store.is_blind(l) for l in store.roots if store.can_open(usr, l)),
                                                                                                                   "pending_reviews": store.pending_reviews(usr),
@@ -2433,7 +2784,7 @@ def make_handler(store, port, public_host):
                                                                                                                   "join_requests": not decisions.enabled(store) and inbox.can_join(usr) and join_requests.enabled(),
                                                                                                                   "paper_work": paper_work.available(store, usr),
                                                                                                                   "comment_papers": comments.available(store, usr),
-                                                                                                                  "reader_reports": not decisions.enabled(store) and store.report_author(usr), "promote": usr["role"] == "author", "question": usr.get("question"), "proposals": store.copy_info(usr)})
+                                                                                                                  "reader_reports": not decisions.enabled(store) and store.report_author(usr), "promote": usr["role"] == "author", "question": usr.get("question"), "proposals": store.copy_info(usr, q.get("paper"))})
                 if u.path == "/api/collab/auth":
                     if features.identity(usr).ai:
                         raise Api(403, "Agent credentials are draft-only")
@@ -2529,8 +2880,12 @@ def make_handler(store, port, public_host):
             try:
                 self.guard()
                 path = urlparse(self.path).path
+                if match := proposal_page.ROUTE.fullmatch(path):
+                    if not limits.ok(("proposal", self.client()), 60):
+                        raise Api(429, "Slow down")
+                    return proposal_page.handle(self, store, match, self.user(), Api, require_decider)
                 if path.startswith("/account/"):
-                    return account_ui.page(self, urlparse(self.path))
+                    return account_ui.page(self, urlparse(self.path), store, Api)
                 if path.startswith("/api/"):
                     self.collaboration_target(path, {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()})
                 if accounts.DB and path == "/api/agent/draft":
@@ -2589,7 +2944,7 @@ def make_handler(store, port, public_host):
                 if n > MAX_BYTES * 2:
                     raise Api(413, "Too large")
                 d = json.loads(self.rfile.read(n) or b"{}")
-                if usr.get("account") and path != "/api/copy":
+                if usr.get("account") and path not in ("/api/copy", "/api/comments"):
                     label = d.get("root") if path == "/api/guest" else (d.get("id") or "").partition("/")[0]
                     if label:
                         store.scoped_user(usr, label)
@@ -2627,6 +2982,10 @@ def make_handler(store, port, public_host):
                     except (ValueError, TypeError):
                         raise Api(400, "Check the decision and reason")
                     return self.send(200, {"ok": True})
+                if path == "/api/paragraph-restore":
+                    return self.send(200, paragraph_restore.request(store, usr, d, True, Api))
+                if path in ("/api/assignment", "/api/proposal-link"):
+                    return self.send(200, paper_tasks.update(store, usr, path, d, Api, require_decider))
                 if path == "/api/inbox/read":
                     if not inbox.available(store, usr):
                         raise Api(404, "Not found")
@@ -2654,9 +3013,11 @@ def make_handler(store, port, public_host):
                     return self.send(200, store.ask(d.get("id"), usr, d))
                 if path == "/api/askread":
                     return self.send(200, store.ask_read(d.get("id"), usr, d.get("rid")))
+                if path == "/api/copyupdate":
+                    return self.send(200, store.copy_update(usr, d))
                 if path == "/api/copy":
                     act = d.get("action")
-                    if act == "start": return self.send(200, store.copy_start(usr, d.get("doc")))
+                    if act == "start": return self.send(200, store.copy_start(usr, d.get("doc"), d.get("paper")))
                     if act == "discard": return self.send(200, store.copy_discard(usr, d.get("label")))
                     if act == "send": return self.send(200, store.send_change(usr, d))
                     raise Api(400, "Unknown action")
