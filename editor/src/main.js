@@ -3,6 +3,7 @@ import './prose-diff.css';
 import { lang, ui, localizeShell, errorText } from './i18n.js';
 import writerWords from '../writer.yml';
 import { matchParagraph } from './anchor.mjs';
+import { updateNotice, updateDialog } from './copy-update.mjs';
 import './style.css';
 import './inbox.css';
 import { forYou } from './inbox.mjs';
@@ -882,6 +883,10 @@ async function refreshCopyState() {
     if (!box || id !== S.id) return;
     S.copyStatus = c;
     showResume(c);
+    $('#copybar .copy-update-notice')?.remove();
+    if (c.update || c.undoUpdate) {
+      $('#copybar').append(updateNotice(el, words, c, () => updateMyCopy(), save => updateMyCopy(save)));
+    }
     if (!c.request) { box.textContent = c.changes.length ? ui` ${c.changes.length} paragraph${c.changes.length > 1 ? 's' : ''} changed so far.` : ui(' Nothing changed yet.'); return; }
     if (!isPaper()) {
       const paras = c.request.paragraphs, count = k => paras.filter(x => x.state === k).length;
@@ -903,6 +908,40 @@ async function refreshCopyState() {
     }
     if (S.view === 'rich' && !S.dirty) rich.editor.view.dispatch(rich.editor.state.tr.setMeta('copyOutcomes', rows));
   } catch { /* the line is a help */ }
+}
+function updateError(e) {
+  if (e.data?.unmatched) return words.unmatched;
+  if (e.data?.invalid) return words.invalidUpdate;
+  if (e.status === 409) return words.staleUpdate;
+  return e.message;
+}
+async function updateMyCopy(save) {
+  const id = S.id, label = S.copy.label;
+  if (!(await flushSave()) || S.id !== id) return toast(ui('Your last changes are not saved yet. Try again in a moment.'), 'warn');
+  const request = body => api('api/copyupdate', { label, ...body });
+  const apply = async body => {
+    if (S.id !== id || S.dirty || S.saving) throw new Error(words.staleUpdate);
+    const result = await request(body);
+    if (S.id !== id) return;
+    if (!S.dirty && !S.saving) {
+      setThreads(result.threads);
+      adopt(result.text, result.version);
+    }
+    await refreshCopyState();
+    toast(save ? words.undone : result.equal ? words.equalPaper : words.updated, 'ok');
+  };
+  try {
+    if (save) return await apply({ action: 'undo', save });
+    const plan = await request({ action: 'preview' });
+    if (S.id !== id) return;
+    const dialog = updateDialog(el, words, plan,
+      choices => apply({ action: 'finish', fingerprint: plan.fingerprint, choices }), updateError);
+    document.body.append(dialog);
+    dialog.showModal();
+  } catch (e) {
+    toast(updateError(e), 'err');
+    refreshOpenCopy();
+  }
 }
 async function startCopy() {
   await flushSave();

@@ -13,6 +13,7 @@
     "reader_reports": false,
     "public_discussion": false,
     "public_live": false,
+    "copy_updates": false,
     "own_paper_from_this": false,
     "outside_delivery": false
   },
