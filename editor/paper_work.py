@@ -85,7 +85,12 @@ def request(store, user, query, error):
         if query.get("list") == "1":
             text = store.document(fid, source)
             rows = comments.paragraphs(text)
-            return dict(paragraphs=rows, threads=inline(store, scoped, fid, text, rows))
+            threads = inline(store, scoped, fid, text, rows)
+            result = dict(paragraphs=rows, threads=threads)
+            if any(features.enabled(store.cfg, key) for key in ("assignments", "proposal_links")):
+                import paper_tasks
+                result.update(paper_tasks.listing(store, scoped, fid, threads, error))
+            return result
         return dict(mode=mode, resume=resume(store, scoped, fid) if mode == "copy" else None)
     raise error(404, "This paper is unavailable for this account.")
 
@@ -107,7 +112,7 @@ def inline(store, user, fid, text, rows):
         change = t["kind"] == "suggestion"
         quote = t.get("old_plain") or t.get("quote") or t.get("new_plain") or t.get("new", "")
         anchor = marks.get(t["id"])
-        if not anchor and t["status"] != "open":
+        if not anchor and (t["status"] != "open" or t.get("original_author")):
             if t["status"] == "accepted":
                 quote = t.get("new_plain") or t.get("new", "")
             hits = [p for p in rows if quote and quote in store.plain(p["text"])]

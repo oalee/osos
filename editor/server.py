@@ -21,7 +21,7 @@ from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import features
-import paper_work
+import paper_work, paper_tasks, paragraph_restore
 import account_ui, accounts, auth, identity, review, pseudonym, sandbox, outside, proposals, comments
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 try:
@@ -1262,12 +1262,12 @@ class Store:
         return [l for l in t.split("\n") if not re.match(r"^\s*\([\w:.\-]+\)=\s*$", l) and not re.match(r"^\s*:{3,}(\{[^}]*\}.*)?\s*$", l)
                 and not re.match(r"^\s*:[\w-]+:(\s.*)?$", l)]
 
-    def blame(self, fid, user=None):
+    def blame(self, fid, user=None, rev="HEAD"):
         """G8, J5: who wrote this, paragraph by paragraph. Credited only for changes of the words: a save that only added or took back a comment or a suggestion
         changes no line (see blame_lines) and so credits nobody."""
         label, root, p = self.resolve(fid, user)
         v = self.vcs(label, p)
-        r = git(v[0], *v[1], "log", "--first-parent", "--follow", "--reverse", "-n", "400", "--format=%H%x1f%an%x1f%at%x1f%s%x1f%(trailers:key=Thread,key=Change-request,valueonly,separator=%x2c)%x1f%(trailers:key=Suggested-by,valueonly,separator=%x2c)", "--", v[2], check=False)
+        r = git(v[0], *v[1], "log", "--first-parent", "--follow", "--reverse", "-n", "400", "--format=%H%x1f%an%x1f%at%x1f%s%x1f%(trailers:key=Thread,key=Change-request,valueonly,separator=%x2c)%x1f%(trailers:key=Suggested-by,valueonly,separator=%x2c)", rev, "--", v[2], check=False)
         commits = [(x.split("\x1f") + ["", ""])[:6] for x in r.stdout.splitlines() if x.strip()]
         if r.returncode != 0 or not commits:
             return {"paragraphs": [], "note": "Nothing is saved for this file yet."}
@@ -1311,7 +1311,7 @@ class Store:
                 ids = {tid for key in credit[c] for tid in th.get(key, {}).get("suggestions", [key])}
                 cands = [th[i] for i in ids if i in th and th[i].get("change") and th[i].get("status") == "accepted" and th[i].get("landed") and th[i]["landed"] == pl]
                 if cands and len({t["author"] for t in cands}) == 1:   # exactly this paragraph as accepted; two proposers of the same words: nobody is named
-                    proposer = cands[0]["author"]; ai_paragraph = any(t.get("ai") for t in cands)
+                    proposer = cands[0].get("original_author") or cands[0]["author"]; ai_paragraph = any(t.get("ai") for t in cands)
             if proposer and not self.is_blind(label):
                 author = proposer
             out.append({"proposed": bool(proposer), "ai": ai_paragraph, "n": n, "text": txt[:110], "plain": self.plain(" ".join(t for _, t in b)), "heading": bool(re.match(r"\s*#{1,6}\s", b[0][1])), "author": author,
@@ -1394,6 +1394,9 @@ class Store:
             t["type"] = t.get("type") or ("suggestion" if t["kind"] == "suggestion" else "comment")
             t.pop("mark", None)   # the exact submitted mark stays on the server
             t.pop("account_credit", None)
+            t.pop("restore", None)
+            if "fixes" in t and not (features.enabled(self.cfg, "proposal_links") and features.enabled(self.cfg, "issue_lists")):
+                t.pop("fixes", None)
             t["anchored"] = t["id"] in present
             t["state"] = self.thread_state(t)
             out.append(t)
@@ -1786,6 +1789,12 @@ class Store:
             _l, _r, p = self.resolve(fid, user)
             th0 = self.threads.load(fid)
             prev = th0.get(c.get("change") or "")
+            fixes = (prev or {}).get("fixes")
+            if "fixes" in d:
+                paper_tasks.lookup(self, user, fid, d["fixes"], Api)
+                if fixes and fixes != d["fixes"]:
+                    raise Api(409, "This proposal is already linked to another item.")
+                fixes = d["fixes"]
             prev_sugg = {i: th0[i] for i in (prev or {}).get("suggestions", []) if i in th0}
             kept = {s["key"]: i for i, s in prev_sugg.items() if s["status"] == "open" and s.get("key") in keys}   # still waiting, unchanged: stays as it is
             done = {s["key"] for s in prev_sugg.values() if s["status"] == "accepted" and s.get("key")}
@@ -1847,6 +1856,8 @@ class Store:
                            "ai": bool((prev or {}).get("ai")) or form["ai"], "made_by": "person", "copy": label, "branch": c["branch"], "base": c["base"], "head": head, "docs": [rel],
                            "suggestions": keep_ids + [it["id"] for it in items], "submissions": list((prev or {}).get("submissions") or []) + [sub],
                            "sent": ((prev or {}).get("sent") or 0) + 1, "sent_at": now}
+                if fixes:
+                    th[cid]["fixes"] = fixes
                 proposals.refresh(th, cid)
             self.threads.update(fid, fn, name, f"{name}: sent a change request in {fid}", trailers(rel, "request", cid) + [f"Change-request: {cid}"] + ([ai_line] if ai_line else []))
             if proposals.update_entry(self.review_dir, label, change=cid, head=head) is None:
@@ -1884,13 +1895,20 @@ class Store:
                     raise Api(409, "This was already decided. Reload to see the latest.", stale=True)
                 if tid in shown and (t.get("new_plain") or "") != shown[tid]:
                     raise Api(409, "This paragraph changed. Review the latest wording before deciding.", stale=True)
-                if t.get("mark") is None:
+                if t.get("restore"):
+                    if len(tids) != 1:
+                        raise Api(409, "Decide a paragraph restore on its own.")
+                    paper_tasks.require(self, user, fid, "paragraph_restore", Api)
+                elif t.get("mark") is None:
                     if status == "accepted":
                         raise Api(409, "Lost its place. Choose where this belongs.", stale=True)
                 elif proposals.mark_of(cur, tid) != t["mark"]:
                     raise Api(409, "This paragraph changed. Review the latest wording before deciding.", stale=True)
             snap = {t: dict(th[t]) for t in tids}
             new = proposals.apply(cur, {t: status == "accepted" for t in tids if th[t].get("mark") is not None})
+            restoring = bool(th[tids[0]].get("restore"))
+            if status == "accepted" and restoring:
+                new = paragraph_restore.apply(self, cur, th[tids[0]], Api)
             cr = {"names": [], "ids": []}
             acc = []
             if status == "accepted":
@@ -1929,7 +1947,7 @@ class Store:
             self.threads.update(fid, fn, name, f"{name}: {len(tids)} suggestion decisions in {fid}", trailers(fid.partition("/")[2], chg, ",".join(tids)) + self.credit_lines(cr))
             try:
                 if new != cur:
-                    self.save(fid, new, hashlib.sha1(cur.encode()).hexdigest(), None, user, force=True)
+                    self.save(fid, new, hashlib.sha1(cur.encode()).hexdigest(), None, user, force=not restoring)
                 with self.lock:
                     e = self.pending.setdefault((fid, user["id"]), {"first": time.time(), "name": name, "comments": 0, "replies": 0, "suggestions": 0})
                     # Pre-migration work keeps its original credit. Never join
@@ -1942,8 +1960,9 @@ class Store:
                     raise Api(500, "The decision could not be saved. Nothing was changed.")
             except Exception:
                 try:
-                    if self.document(fid, p) != cur:
-                        self.save(fid, cur, None, None, user, force=True)
+                    actual = self.document(fid, p)
+                    if actual != cur and (not restoring or actual == new):
+                        self.save(fid, cur, hashlib.sha1(actual.encode()).hexdigest(), None, user, force=not restoring)
                 except Exception as e2:
                     sys.stderr.write(f"decision: the text could not be put back: {e2}\n")
                 try:
@@ -1966,6 +1985,8 @@ class Store:
         if user["role"] != "author" or not u or u["fid"] != fid or u["uid"] != user["id"]:
             raise Api(409, "This can no longer be undone.", stale=True)
         label, root, p = self.resolve(fid, user)
+        if any(s.get("restore") for s in u["snap"].values()):
+            paper_tasks.require(self, user, fid, "paragraph_restore", Api)
         name = self.nm(user, fid)
         with SAVE_LOCK:
             self.flush(fid)
@@ -2174,6 +2195,9 @@ def make_handler(store, port, public_host):
                     if store.isolated(auth.user_for_cookie(self.session_cookie())) and proposals.forbidden(
                             target, getattr(store, "projects", {}).get(label), getattr(store, "roots", {}).get(label)):
                         raise Api(403, "Paper unavailable")
+            if path in paper_tasks.ROUTES and not (features.enabled(store.cfg, "issue_lists")
+                    and features.enabled(store.cfg, paper_tasks.ROUTES[path])):
+                raise Api(404, "Not found")
             if path in ("/api/inbox", "/api/inbox/read") and not features.enabled(store.cfg, "inbox"):
                 raise Api(404, "Not found")
 
@@ -2392,6 +2416,8 @@ def make_handler(store, port, public_host):
                 q = {k: v[0] for k, v in parse_qs(u.query).items()}
                 if usr.get("account") and q.get("id"):
                     store.scoped_user(usr, q["id"].partition("/")[0])
+                if u.path == "/api/paragraph-restore":
+                    return self.send(200, paragraph_restore.request(store, usr, q, False, Api))
                 if u.path == "/api/paper-work":
                     return self.send(200, paper_work.request(store, usr, q, Api))
                 if u.path == "/api/comments":
@@ -2627,6 +2653,10 @@ def make_handler(store, port, public_host):
                     except (ValueError, TypeError):
                         raise Api(400, "Check the decision and reason")
                     return self.send(200, {"ok": True})
+                if path == "/api/paragraph-restore":
+                    return self.send(200, paragraph_restore.request(store, usr, d, True, Api))
+                if path in ("/api/assignment", "/api/proposal-link"):
+                    return self.send(200, paper_tasks.update(store, usr, path, d, Api, require_decider))
                 if path == "/api/inbox/read":
                     if not inbox.available(store, usr):
                         raise Api(404, "Not found")

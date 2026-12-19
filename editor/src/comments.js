@@ -35,7 +35,7 @@ export function target(rows, cursor) {
 }
 
 export function filtered(threads, kind, filter) {
-  return threads.filter(t => t.kind === kind && (filter === 'mine' ? t.mine :
+  return threads.filter(t => t.kind === kind && (filter === 'mine' ? t.mine || t.assigned_to_me :
     filter === 'lost' ? !t.anchor : filter === 'resolved' ? t.state !== 'open' : t.state === 'open'));
 }
 
@@ -52,7 +52,7 @@ export function openComments(id, author, api, el, options) {
   document.body.append(panel);
   panel.showModal();
   const unsaved = dirty();
-  let tab = 'error', filter = 'filterOpen', current, quote = cursor?.quote || '';
+  let tab = options.tab || 'error', filter = options.filter || 'filterOpen', current, quote = cursor?.quote || '';
 
   async function load(data, inline = false) {
     if (body.inert || (data && (unsaved || dirty()) && !confirm(w.confirm))) return;
@@ -66,7 +66,7 @@ export function openComments(id, author, api, el, options) {
       }
       const result = list ? await api('api/paper-work?list=1&paper=' + encodeURIComponent(paper))
         : await api('api/comments?discussion=1&id=' + encodeURIComponent(id));
-      if (list && options.paragraphs) {
+      if (list && options.paragraphs && !result.combined) {
         const saved = await api('api/comments?id=' + encodeURIComponent(id));
         result.threads.push(...saved.threads);
       }
@@ -143,6 +143,7 @@ export function openComments(id, author, api, el, options) {
       }
       if (!t.inline && (author || (open && t.mine))) card.append(button(open ? w.resolve : w.reopen,
         () => load({ action: open ? 'resolve' : 'reopen', thread: t.id })));
+      if (list) options.decorate?.({ card, panel, result, t, id, load, notice });
       body.append(el('article', {}, card));
       if (options.selected === t.id) card.scrollIntoView({ block: "start" });
     }
