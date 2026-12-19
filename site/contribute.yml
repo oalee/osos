@@ -124,6 +124,7 @@ en:
         source: Add or correct a source
         unclear: This was not clear
         fault: Report a page that does not work
+        preference: Which design do you prefer, and why?
       what: What is wrong?
       kinds:
       - A typo or a clumsy sentence
@@ -524,6 +525,7 @@ fa:
         source: افزودن یا اصلاح منبع
         unclear: این روشن نبود
         fault: گزارش صفحه‌ای که کار نمی‌کند
+        preference: کدام طرح را ترجیح می‌دهید و چرا؟
       what: چه چیزی نادرست است؟
       kinds:
       - غلط نوشتاری یا جملهٔ نامفهوم

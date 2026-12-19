@@ -35,7 +35,7 @@ class Notes(unittest.TestCase):
         home = self.home = Path(work.name)
         self.pending = home / 'pending.jsonl'
         self.config = home / 'settings'
-        self.config.write_text('note_kinds: {preview: [error, wording, source, unclear, fault], live: []}\n'
+        self.config.write_text('note_kinds: {preview: [error, wording, source, unclear, fault, preference], live: []}\n'
                                'receipt_withdraw: true\nanswer_days: 13\n')
         editor = home / 'features.json'
         editor.write_text('{"features":{"reader_reports":true}}')

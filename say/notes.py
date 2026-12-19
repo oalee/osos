@@ -19,7 +19,7 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 EDITOR = ROOT / 'editor/config.json'
-KINDS = ('wording', 'error', 'source', 'unclear', 'fault')
+KINDS = ('wording', 'error', 'source', 'unclear', 'fault', 'preference')
 PAPER = '/en/papers/open-science-civic-tech/'
 
 
