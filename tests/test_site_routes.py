@@ -44,14 +44,20 @@ class LiveUnitStart(unittest.TestCase):
             tmp = Path(tmp)
             sock = socket.socket(); sock.bind(("127.0.0.1", 0)); port = sock.getsockname()[1]; sock.close()
             cfg = json.loads((ROOT / "editor/config.json").read_text())
-            cfg.update(port=port, review_dir=str(tmp / "review"), collab_start=False)
+            self.assertEqual(cfg["signup"], "open")
+            # Private roots require real Git histories on startup. Leave them and
+            # practice seeding out of this account-only fixture.
+            cfg.update(port=port, review_dir=str(tmp / "review"), collab_start=False, sandbox=None)
+            cfg["roots"] = [dict(label=r["label"], path=str(tmp / f"root-{i}"))
+                            for i, r in enumerate(cfg["roots"]) if r["label"] not in cfg["private_roots"]]
+            cfg["proposals"]["dir"] = str(tmp / "copies")
             (tmp / "config.json").write_text(json.dumps(cfg))
             (tmp / "empty.json").write_text(json.dumps({"users": {}, "sessions": {}}))
             subprocess.run([sys.executable, "-B", "-c", "import sys; sys.path.insert(0, sys.argv[1]); import accounts; accounts.migrate(sys.argv[2], sys.argv[3], platform_accounts=True)",
                             str(ROOT / "editor"), str(tmp / "empty.json"), str(tmp / "people.db")], check=True)
             env = {k: v for k, v in os.environ.items() if not k.startswith("OSOS_")}
             env.update(OSOS_EDITOR_DB=str(tmp / "people.db"), HOME=str(tmp))
-            p = subprocess.Popen([sys.executable, str(ROOT / "editor/server.py"), "--config", str(tmp / "config.json")],
+            p = subprocess.Popen([sys.executable, "-B", str(ROOT / "editor/server.py"), "--config", str(tmp / "config.json")],
                                  cwd=ROOT / "editor", env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
             try:
                 base = f"http://127.0.0.1:{port}"
@@ -65,7 +71,7 @@ class LiveUnitStart(unittest.TestCase):
                 r = urllib.request.urlopen(base + "/account/login/", timeout=5)
                 self.assertEqual(r.status, 200)
                 self.assertIn(b"/account/style.css", r.read())
-                self.assertEqual(json.load(urllib.request.urlopen(base + "/api/me", timeout=5)), {"signed_in": False})
+                self.assertEqual(json.load(urllib.request.urlopen(base + "/api/me", timeout=5)), {"signed_in": False, "signup": "open"})
                 self.assertEqual(urllib.request.urlopen(base + "/account/style.css", timeout=5).status, 200)
             finally:
                 p.terminate()
