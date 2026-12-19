@@ -2607,7 +2607,13 @@ def make_handler(store, port, public_host):
             return os.environ.get("OSOS_EDITOR_FORCE_REMOTE") == "1" or bool(self.headers.get("X-Forwarded-For") or self.headers.get("X-Forwarded-Host")) or self.headers.get("Host", "") not in allowed_local
 
         def client(self):
-            return (self.headers.get("X-Forwarded-For") or self.client_address[0]).split(",")[-1].strip()
+            # Both proxies run on this host, so walk the chain from the right past loopback hops:
+            # the first other address is the visitor (one limit per visitor, not one for everybody).
+            hops = [h.strip() for h in (self.headers.get("X-Forwarded-For") or "").split(",") if h.strip()]
+            for h in reversed(hops):
+                if h not in ("127.0.0.1", "::1", "localhost"):
+                    return h
+            return hops[0] if hops else self.client_address[0]
 
         def prefix(self):
             return (self.headers.get("X-Forwarded-Prefix") or "").rstrip("/")
