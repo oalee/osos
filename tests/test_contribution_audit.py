@@ -143,20 +143,20 @@ class Routes(unittest.TestCase):
         main = (ROOT / "editor/src/main.js").read_text()
         top = (ROOT / "shell/topbar.js").read_text()
         status = main[main.index("const statusUrl ="):main.index("async function proposalPage(")]
-        inbox = top[top.index("if (Number.isInteger(me.waiting)"):top.index("if (me.follow_inbox)")]
+        inbox = top[top.index("var summary = menu.firstChild;"):top.index("if (me.following) {")]
         join = top[top.index("const back =", top.index("function refreshAccount")):top.index("if (!me || !me.signed_in")]
         script = """
         const assert = require("node:assert/strict"), lang = "en", accountLang = "";
         const accountWord = en => en, el = (_, props) => props;
         """ + status + """
         assert.equal(statusUrl({slug:"sample", number:1}), "/edit/en/papers/sample/changes/1/");
-        for (const [waiting, follow_inbox, expected] of [[null,false,0],[0,false,1],[3,true,1],[null,true,1]]) {
-          const me = {waiting, follow_inbox}, rows = [], badges = [];
+        for (const [count, follow_inbox, expected] of [[null,false,0],[0,false,1],[3,true,1],[null,true,1]]) {
+          const me = {waiting: count, follow_inbox}, rows = [], badges = [];
           const menu = {firstChild:{appendChild:n=>badges.push(n)}}, links = {firstChild:{after:n=>rows.push(n)}};
         """ + inbox + """
           assert.equal(rows.length, expected);
-          if (expected) assert.equal(rows[0].href, "/edit/inbox/");
-          assert.equal(badges.length, Number(waiting > 0));
+          if (expected) assert.equal(rows[0].href, "/account/for-you/");
+          assert.equal(badges.length, Number(count > 0));
         }
         const location = {pathname: "/en/contribute/review/", search:"?private=1"};
         const account = {appendChild:n=>assert.equal(n.href, "/account/signup/?next=" + encodeURIComponent(location.pathname))};

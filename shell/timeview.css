@@ -62,8 +62,8 @@ html[lang=fa] .tv-hero h1{letter-spacing:normal}
 .stem .tv-dot:before{content:"";position:absolute;inset:-16.5px}
 .tv-n:is(:hover,:focus-visible,.rel,[aria-pressed=true]) .tv-dot{box-shadow:0 0 0 5px var(--accent-bg),0 0 0 7px var(--accent)}
 .tv-n:is(:hover,:focus-visible,.rel,[aria-pressed=true]) b{color:var(--accent)}
-.tv-n.current .tv-lb{background:var(--accent);padding-block:2px;text-align:center}
-.tv-n.current .tv-lb,.tv-n.current .tv-lb b{color:var(--panel)}
+.tv-n.current .tv-lb{background:var(--accent);color:var(--panel);padding-block:2px;text-align:center}
+.tv-n.current .tv-lb b{color:inherit}
 .tv-n.rel .tv-lb{background:var(--accent-bg);text-align:center;padding-block:2px}
 .tv-n.current .tv-dot{box-shadow:0 0 0 4px var(--panel),0 0 0 6px var(--accent)}
 .has-sel .tv-n:not(.rel,[aria-pressed=true],:hover,:focus-visible){opacity:.42}
