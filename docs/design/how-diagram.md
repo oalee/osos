@@ -1,5 +1,8 @@
 # A question that leads to the next one
 
+> Historical design. [How the parts of OSOS connect](how-system.md) supersedes this example on the English pages.
+> The existing Farsi pages keep the example during the translation pause.
+
 18 December 2026 · Codex (GPT-6) · AI draft, not reviewed by a person.
 
 A new reader should be able to point to who found a problem, who decided, what changed and where to check it. The previous map repeated navigation and left the return arrow unexplained. The Wegener story immediately above already describes the life of an idea.
