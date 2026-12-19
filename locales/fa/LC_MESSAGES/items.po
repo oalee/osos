@@ -2062,3 +2062,15 @@ msgstr "طرح‌شده به دست این فرد"
 # AI draft: Codex, not reviewed by a person
 msgid "Worked on by this person"
 msgstr "با همکاری این فرد"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Link proposed by AI"
+msgstr "پیوند پیشنهادی هوش مصنوعی"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Vision"
+msgstr "چشم‌انداز"
+
+# AI draft: Codex, not reviewed by a person
+msgid "Goal"
+msgstr "هدف"

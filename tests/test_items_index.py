@@ -1,5 +1,6 @@
 """Run offline with python3 -B tests/test_items_index.py."""
 import os
+import re
 import shutil
 import gzip
 import json
@@ -104,6 +105,34 @@ class Items(unittest.TestCase):
             self.assertEqual(len({r['id'] for r in rows}),len(rows))
             # Recompute from the source attached to each row, independently of the projection.
             _,detail = items.collect(dist)
+            by_id = {r['id']:r for r in rows}
+            for link in items.read('site/map/idea-problem-links.yml')['links']:
+                if link['state'] == 'rejected':
+                    continue
+                idea = by_id[link['idea'].lower()]
+                problem = by_id[link['problem']]
+                for left,right in ((idea,problem),(problem,idea)):
+                    self.assertGreater(left['counts']['linked'],0)
+                    d = detail[left['url']]
+                    self.assertIn(right,d['links'])
+                    self.assertEqual(right['url'] in d['proposed'],link['state']=='proposed')
+            for lang in ('en','fa'):
+                vision = (dist/lang/'ideas/i-065/index.html').read_text()
+                self.assertIn(f'/{lang}/vision/',vision)
+                self.assertGreater(by_id['i-065']['counts']['linked'],0)
+                for name,kind in items.LISTS.items():
+                    root = dist/lang/name
+                    subset = [r for r in rows if r['kind']==kind and r['state'] in ('open','active')]
+                    total = sum(bool(r['needs']) for r in subset)
+                    page = (root/'index.html').read_text()
+                    self.assertIn(items.label(lang,'help')+' <span>'+items.number(total,lang)+'</span>',page)
+                    help_page = (root/'browse/tab/help/index.html').read_text()
+                    self.assertEqual(help_page.count('class="item-row"'),total)
+                    pages = page + ''.join(p.read_text() for p in root.glob('page/*/index.html'))
+                    counts = dict(re.findall(r'<h2><a href="([^"]+)".*?class="item-counts">([^<]+)',pages))
+                    for r in subset:
+                        linked = items.number(r['counts']['linked'],lang)+' '+items.label(lang,'Links').lower()
+                        self.assertTrue(counts[items.href(r,lang)].endswith(' · '+linked),r['id'])
             for r in rows:
                 d = detail[r['url']]
                 raw = d['record']
@@ -129,9 +158,11 @@ class Items(unittest.TestCase):
             first,second = [r for r in graph['nodes'] if r['kind']=='idea'][:2]
             uid = items.public_id(first['id'])
             previous = next(r for r in rows if r['id']==uid)
+            first['replies'] = 3
             first['title'] = second['title']
             items.write(dist,'/api/graph-views.json',json.dumps(graph))
             renamed,_ = items.collect(dist)
+            self.assertEqual(next(r['counts']['replies'] for r in renamed if r['id']==uid),3)
             self.assertEqual(next(r['title'] for r in renamed if r['url']==previous['url']),second['title'])
             self.assertEqual(sum(r['title']==second['title'] for r in renamed),2)
             old = items.read('site/item-redirects.yml')[uid]

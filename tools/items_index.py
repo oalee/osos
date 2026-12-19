@@ -105,13 +105,13 @@ def proposal_questions(path):
     """Structured proposals own their questions. Older proposals only have a Markdown list."""
     if path.suffix == '.yml':
         for q in read(path).get('questions', []):
-            yield q['id'], q['text'], path
+            yield q['id'], q, path
         return
     explanation = path.with_name(path.stem+'-explanation.md')
     if (ROOT/explanation).exists():
         section = (ROOT/explanation).read_text().partition('## Research questions\n')[2].split('\n## ')[0]
         for i,question in enumerate(re.findall(r'^- (?:\*\*.*?\*\* )?(.+)',section,re.M),1):
-            yield str(i), plain(question), explanation
+            yield str(i), {'text':plain(question)}, explanation
 
 
 def slugify(title):
@@ -194,6 +194,7 @@ def collect(dist):
     projects = {p['slug']: p for p in source['projects'] if not p.get('blind')}
     nodes = {n['id']: n for n in graph['nodes']}
     edges = defaultdict(set)
+    proposed = defaultdict(set)
     answers = defaultdict(set)
     for a, rel, b in graph['edges']:
         edges[a].add(b)
@@ -253,7 +254,7 @@ def collect(dist):
                          summary=short(summary), summary_fa=persian(short(summary_fa or '')) or None,
                          status=status, projects=pr, topics=[nodes.get('topic/'+t,{}).get('title', t.replace('-', ' ')) for t in sorted(topic_ids)], url=url,
                          review='reviewed' if reviewed else 'draft', languages=['en','fa'] if available else ['en'],
-                         counts=dict(replies=0, metoo=0, answers=count, facts=len(obj.get('facts') or []),
+                         counts=dict(replies=nodes.get(key, {}).get('replies') or 0, metoo=0, answers=count, facts=len(obj.get('facts') or []),
                                      positions=len(obj.get('statements') or []), contributors=len(names)))
         # No author emails, internal file names or commit subjects in the projection.
         detail[key] = dict(path=path, people=sorted(names), body=plain(summary),
@@ -261,7 +262,9 @@ def collect(dist):
                            record=raw, same_as=raw.get('same_as'), redirect=aliases.get(uid))
         if marks:
             detail[key]['steps'] = {lang:problems.marks(raw,ds,lang=lang) for lang in ('en','fa')}
-            rows[key]['counts']['metoo'] = sum(m['kind']=='metoo' for m in problems.messages(uid,False))
+            messages = problems.messages(uid,False)
+            rows[key]['counts']['metoo'] = sum(m['kind']=='metoo' for m in messages)
+            rows[key]['counts']['replies'] = sum(m['kind']=='view' for m in messages)
             if marks['known'] != 'empty' and rows[key]['state']=='open':
                 rows[key]['state'] = 'active'
             if raw.get('answer'):
@@ -292,13 +295,16 @@ def collect(dist):
                 qkey = key+'/'+qid
                 edges[key].add(qkey)
                 edges[qkey].update({key} | {k for k in edges[key] if k in projects or k.startswith('topic/')})
-                add(qkey,'question',{'title':question,'area':n.get('area')},None,str(file),'open',n['title'],
-                    summary_fa=fa)
+                # The display default for unclassified questions is not evidence of a need.
+                add(qkey,'question',{'title':question['text'],'area':n.get('area')},None,str(file),
+                    question.get('status','open'),n['title'],summary_fa=fa,record=question)
         elif key in records:
             r = records[key]
             if r.get('kind') == 'issue' or r['id'] in hidden:
                 continue
             scope = r['scope']
+            if scope == 'osos' and kind == 'idea':
+                r = {**bank['ideas'].get(r['id'], {}), **r}
             explore = kind == 'exploration'
             fa = titles.get(r['title'])
             if explore:
@@ -321,11 +327,18 @@ def collect(dist):
             p['stage'], p['summary'], project=[p.get('case')], topics=[problems.topic_id(x) for x in p.get('knowledge', [])],
             reviewed=p.get('human_reviewed') is True,
             credits=['The author'] if p.get('raised_by','').startswith('The author') else [])
-    for link in read('site/map/idea-problem-links.yml')['links']:
-        if link['state'] == 'accepted':
-            a, b = 'osos/'+link['idea'], 'problem/'+link['problem']
+    # ideas.py projects the public idea_links.by_idea() results separately
+    # from graph edges. Preserve the distinction between suggestions and decisions.
+    for a, node in nodes.items():
+        for link in node.get('answers_proposed', []):
+            if link['state'] not in ('accepted','proposed'):
+                continue
+            b = 'problem/'+link['problem']
             edges[a].add(b)
             edges[b].add(a)
+            if link['state'] == 'proposed':
+                proposed[a].add(b)
+                proposed[b].add(a)
     for file in sorted((ROOT/'site/qa/qa').glob('*.yml')):
         q = read(file)
         key = 'qa/'+file.stem
@@ -388,11 +401,18 @@ def collect(dist):
                 if entry and project in projects:
                     reader_entry(entry, project, f'papers/{project}/questions/', 'research/'+research)
 
+    # The graph's objective has a bilingual reader page outside the item lists.
+    targets = rows.copy()
+    vision = read('site/vision.yml')
+    if 'goal/accessible-knowledge' in nodes:
+        targets['goal/accessible-knowledge'] = dict(kind='goal', url='/en/vision/',
+            title=vision['en']['h1'], title_fa=vision['fa']['h1'], languages=['en','fa'])
     history = dates({p for d in detail.values() for p in d.get('files',[d['path']])})
     for key, row in rows.items():
         d = detail[key]
         days = history[key] or [day for p in d.get('files',[d['path']]) for day in history[p]]
-        d['links'] = sorted((rows[k] for k in edges[key] if k in rows and k != key),
+        d['proposed'] = {rows[k]['url'] for k in proposed[key] if k in rows}
+        d['links'] = sorted((targets[k] for k in edges[key] if k in targets and k != key),
                             key=lambda x:(x['kind'], x['title']))
         d['days'] = sorted(set(days), reverse=True)
         row['counts']['linked'] = len(d['links'])
@@ -726,7 +746,7 @@ def lists(dist, rows, lang, name, totals, preview=False):
     write(dist,directory,document(lang,title,header+anchor(base,title)+browse))
 DISCUSSION = ('Discussion is not open yet. When it opens, a person reads every message before '
               'it is shown, and every thread ends with an outcome.')
-GROUPS = dict(problem='Related problems',idea='Related ideas',question='Related questions',
+GROUPS = dict(goal='Vision',problem='Related problems',idea='Related ideas',question='Related questions',
               decision='Decisions',exploration='Explorations',proposal='Proposals')
 
 
@@ -801,8 +821,11 @@ def item_page(dist,r,d,lang,source):
     linked = ''
     groups = defaultdict(list)
     for o in d['links']:
+        note = '' if o['kind']=='goal' else ' · '+esc(standing(o,lang))
+        if o['url'] in d['proposed']:
+            note += ' · '+tr('Link proposed by AI')
         groups[o['kind']].append('<li>'+tr(o['kind'])+' · '+anchor(href(o,lang),local(o,'title',lang))+
-                                 ' · '+esc(standing(o,lang))+'</li>')
+                                 note+'</li>')
     full = ''
     for key,group in groups.items():
         heading = '<h3>'+tr(GROUPS[key])+'</h3>'
@@ -830,7 +853,7 @@ def item_page(dist,r,d,lang,source):
             side += f'<dt>{tr(key)}</dt><dd>{value}</dd>'
     side += '</dl>'
     # Keep the existing long reading, its anchors, styles and scripts in place.
-    context = (section('Discussion','<p>'+tr(DISCUSSION)+'</p>',0,True)+
+    context = (section('Discussion','<p>'+tr(DISCUSSION)+'</p>',r['counts']['replies'],True)+
                section('Linked',linked or tr('No linked items'),n)+
                section('People','<p>'+' · '.join(credits)+'</p>' if credits else tr('No public credits'),len(credits))+
                section('History',changes,len(history)))
