@@ -435,6 +435,8 @@ def page(request, route, store, api_error):
                 intro += " " + t(
                     "You can make one private copy per open paper. The author sees your proposal first.",
                     "از هر مقالهٔ باز می‌توانید یک نسخهٔ خصوصی بسازید. نخست نویسنده پیشنهاد شما را می‌بیند.")
+            elif not fa and not setup:
+                intro += " " + t("You need a reviewer invitation to make a private copy of a paper.")
             invitation = '<p>' + intro + '</p>' + invitation
             invitation += '<aside>' + t(
                 "For your first seven days you can send up to %d proposals, comments or replies in total per 24 hours. Next, save eight recovery codes.",
@@ -511,6 +513,8 @@ def page(request, route, store, api_error):
                 "SELECT display_name,about,about_fa,email,dirty,listed FROM accounts WHERE id=?", (user["id"],)).fetchone()
             sessions = db.execute("SELECT count(*) FROM sessions WHERE uid=? AND expires>unixepoch()", (user["id"],)).fetchone()[0]
         body = '<p><bdi>' + esc(user["account"]) + '</bdi></p>'
+        if not fa:
+            body += '<p><a href="/en/contribute/">' + t("Find ways to contribute") + '</a></p>'
         import platform_proposals as patches
         if patches.enabled(store.cfg) and patches.eligible(user):
             body += link("propose", t("Propose a platform change", "پیشنهاد تغییر در سکو"))
@@ -534,7 +538,7 @@ def page(request, route, store, api_error):
         if (plain_texts.LABEL in getattr(store, "review_papers", {})
                 and store.can_open(user, plain_texts.LABEL)):
             body += '<p><a lang="fa" dir="rtl" href="/edit/?lang=fa&amp;paper=farsi-texts">متن‌های سادهٔ فارسی</a></p>'
-        for _, space in contributions.papers(store, user):
+        for _, space in contributions.copy_spaces(store, user):
             slug = esc(space["slug"])
             body += (f'<p><a href="/edit/#fork={slug}&amp;lang={lang}">' +
                      t("Make or open my copy", "ساختن یا باز کردن نسخهٔ من") + f' · <bdi>{slug}</bdi></a></p>')

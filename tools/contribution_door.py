@@ -38,17 +38,31 @@ def route(lang, action, kinds, skills, writer):
         if paper_reports.review_open():
             return 'invite', 'invite', '/account/#reviews'
     if action == 'reproduce':
-        return 'open', 'reader', prefix + '/papers/open-science-civic-tech/results/'
+        slug = 'open-science-civic-tech'
+        url = f'{prefix}/papers/{slug}/results/'
+        if lang == 'en' and action in kinds:
+            from say import paper_reports
+            import paper_results
+            recipes = paper_reports.catalog().get(slug, {}).get('results', {})
+            if recipes:
+                # Only statements on the results page get a submission link.
+                data = paper_results.results(slug)
+                shown = {item['statement'] for item in data['findings'] + data['claims']}
+                if any(r['statement'] in shown for r in recipes.values()):
+                    return 'open', 'reader', url
+        return 'off', 'reader', url
     if action == 'check':
-        return 'open', 'reader', prefix + '/questions/browse/needs/check/'
+        return 'off', 'reader', prefix + '/questions/browse/needs/check/'
     # No public form is built for these journeys yet. Link to a useful
     # read-only destination, never to an unrelated intake or another guide.
-    need = ('role' if action in ('moderate','maintain') else 'account'
+    need = ('invite' if action == 'review' else 'role' if action in ('moderate','maintain') else 'account'
             if action in ('discussion','project','problem','idea','ai','write','translate') else 'reader')
     fallback = dict(ask='questions/', unclear='questions/', problem='problems/', idea='ideas/',
-                    discussion='ideas/browse/tab/help/', project='projects/', translate='learn/',
+                    discussion='ideas/browse/tab/help/', project='start-a-project/' if lang == 'en' else 'projects/',
+                    translate='learn/',
                     code='contribute/tasks/', design='contribute/tasks/', data='contribute/tasks/',
-                    fault='', support='', moderate='problems/', maintain='ideas/browse/tab/help/')
+                    fault='contribute/tasks/design/' if 'design' in skills else 'contribute/tasks/',
+                    support='finances/', ai='provenance/', moderate='problems/', maintain='ideas/browse/tab/help/')
     return 'off', need, prefix + '/' + fallback.get(action, 'papers/' if lang == 'en' else 'questions/')
 
 
@@ -66,7 +80,7 @@ def rows(lang, d, tile, kinds, skills, writer, pauses):
         title = f'<strong>{escape(label)}</strong><span>{d["chip"][state]}</span>'
         detail = f'<small>{d["need"]} · {d["needs"][need]}</small>'
         if state == 'off':
-            today = f'<a href="{escape(url)}">{d["today"]}</a>'
+            today = f'<a href="{escape(url)}" aria-label="{escape(d["today"])} · {escape(label)}">{d["today"]}</a>'
             link = f'{title}{detail}<div>{d["when"]} {d["off_line"].format(today=today)}</div>'
         else:
             link = f'<a href="{escape(url)}">{title}{detail}</a>'
@@ -105,8 +119,9 @@ def render(t, lang, days, kinds, skills, writer, counts, selected, pauses=None):
 <strong>{title}</strong><span>{tile["example"]}</span><small>{step}</small></a></li>''')
         sheets.append(f'''<dialog id="sheet-{key}" aria-labelledby="heading-{key}">
 <button type="button" autofocus>{d["close"]}</button><h2 id="heading-{key}">{title}</h2>{body}</dialog>''')
+    papers = f'<a href="#paper">{escape(d["paper_link"])}</a> ' if d.get("paper_link") else ''
     return f'''<header><strong>{t["kicker"]}</strong><h1>{d["h1"]}</h1><p>{d["lead"]}</p>
-<a href="{base}status/">{d["status_link"]}</a></header>
+{papers}<a href="{base}status/">{d["status_link"]}</a></header>
 <div id="context" hidden><a>{t["forms"]["note"]["back"]}</a></div>
 <ul class="tiles">{"".join(tiles)}</ul>{"".join(sheets)}
 {meter(lang,d["meter"],days,counts)}'''

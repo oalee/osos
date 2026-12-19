@@ -228,7 +228,7 @@
     return Promise.all([get('/edit/api/me' + query, true).catch(() => null), reports]).then(async function ([me, feed]) {
       const account = !me ? await get('/api/me' + query, true).catch(() => null) : null;
       const switches = me?.features || account?.features;
-      const copies = '/' + (fa ? 'fa' : 'en') + '/papers/' + slug + '/copies/';
+      const copies = '/edit/' + (fa ? 'fa' : 'en') + '/papers/' + slug + '/copies/';
       if (switches?.public_copies && (!me || me.proposals?.slug === slug)) {
         const tab = document.createElement('a');
         tab.className = 'pb-btn';

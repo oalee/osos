@@ -11,7 +11,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
-from contribution_door import context, notes
+from contribution_door import context, live_kinds, notes
 from say import paper_reports
 from strip_critic import strip as strip_marks   # the editor's comments and pending suggestions never reach a built page (workspace slice 2)
 CSS = '<link rel="stylesheet" href="/en/_app/papers.css">'
@@ -105,11 +105,18 @@ def paragraph_actions(article, url):
     if url != notes.PAPER:
         return article
     words = CONTRIBUTE['en']['forms']['note']['h']
+    kinds = live_kinds()
+    actions_here = ('error', 'wording', 'source')
+    closed = CONTRIBUTE['en']['door']['chip']['off']
+    all_closed = not any(key in kinds for key in actions_here)
 
     def actions(match):
         place = url + '#' + match[1]
-        links = ' · '.join(link(context('en', key, place), words[key])
-                           for key in ('error', 'wording', 'source'))
+        links = ' · '.join(link(context('en', key, place, kinds),
+                                words[key] if all_closed or key in kinds else f'{words[key]} ({closed})')
+                           for key in actions_here)
+        if all_closed:
+            links = f'<strong>{esc(closed)}</strong> · {links}'
         return match[0] + f'<div class="rp-note" data-pagefind-ignore>{links}</div>'
     return re.sub(r'<p id="(p-[a-z0-9-]+)">.*?</p>', actions, article, flags=re.S)
 

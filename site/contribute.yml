@@ -85,14 +85,15 @@ en:
     total: "Confirmed reproductions · {n}"
   door:
     h1: What would you like to do?
-    lead: Pick one. Most of these take a few minutes. You never have to give your real name.
-    status_link: Sent something already? See what happened
+    lead: You can read papers and explore tasks without an account. Pick an option to see what you can send today. You can use a pen name.
+    paper_link: Which papers can I work on?
+    status_link: Check a receipt from this site
     small: 'Smallest step: {what}, about {minutes} minutes'
     chip:
       open: Open
       invite: By invitation
       'off': Off for now
-    off_line: 'This is designed and not switched on. Today you can: {today}'
+    off_line: '{today}'
     paused: "Paused until {day}"
     meter:
       h: How fast we answer
@@ -111,7 +112,7 @@ en:
       invite: An invitation and a pen name
       account: A pen name account
       role: An offer after accepted work
-    today: Read the text and keep the link and passage.
+    today: Read and save the link for later
     when: Opens after safety review and approval.
     back: All ways to take part
     save: Today, read and keep the link · 1 minute
@@ -156,10 +157,10 @@ en:
         step: run it and note the first step that failed · 15 minutes
         rows:
           write: Write with others
-          translate: Translate
-          code: Code
-          design: Design and usability
-          data: Data and analysis
+          translate: Browse translation tasks
+          code: Browse code tasks
+          design: Browse design and usability tasks
+          data: Browse data and analysis tasks
       support:
         title: Support or help run it
         example: Resources, moderating, looking after a part
