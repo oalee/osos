@@ -31,6 +31,58 @@ links:
   fa_page: "/fa/contribute/#plain"
 
 en:
+  paper_reports:
+    reviews: Reviews
+    results: Results
+    sheet: Review this paper
+    version: Version {n}
+    summary: Summary in your own words
+    claim: Claim
+    note: Your note
+    paragraph: Paragraph {n}
+    comments: Paragraph comments (optional, one per line, starting with the paragraph number and a space)
+    mind: What would change your mind?
+    marks: {supported: Supported, partly: Partly, unsupported: Not supported, unchecked: Could not check}
+    credits: {named: Public under my pen name, unnamed: Public without my name, count: "Private, count my review only"}
+    credit: How should your review appear?
+    save: Save draft
+    send: Send the whole review
+    change_credit: Update credit
+    notice: You can change your credit until the author approves the report for publication. Leave identifying details out of the review.
+    answer: Authors’ answer
+    changed: Changed
+    unchanged: Not changed
+    reason: Link to the change on this paper or give a reason for leaving it unchanged
+    save_answer: Save answer
+    approve: Approve this report for publication
+    approved: Approved for publication
+    tally: "Changed · {changed}. Unchanged · {unchanged}. Awaiting an answer · {waiting}."
+    again: Look again at the changed points
+    by: Reviewed by
+    unnamed: Reviewed by an unnamed reviewer
+    count: Reviewed by one person
+    reproduce: Reproduce this
+    code: Code
+    tier: Public aggregate data only
+    command: Command
+    expected: Expected output
+    duration: Time needed
+    warning: Run this on your own machine. Send only an aggregate number or checksum. No account data, rows, names, links or files.
+    verdicts: {same: Same result, different: Different result, failed: Could not run}
+    environment: Environment in one line
+    output: Aggregate number or SHA-256 checksum
+    difference: What differed or prevented the run?
+    pen: Pen name for confirmed results (optional)
+    submit: Send reproduction report
+    thanks: Thank you for reporting a different result. It helps the authors find errors.
+    error: Open error
+    public: Describe the error in your own words for readers
+    confirmed: Reproduction confirmed
+    task: Task to fix the instructions
+    confirm: Confirm this reproduction
+    reader: a reader
+    credit_line: "Reproduced by {name} on {day}"
+    total: "Confirmed reproductions · {n}"
   door:
     h1: What would you like to do?
     lead: Pick one. Most of these take a few minutes. You never have to give your real name.

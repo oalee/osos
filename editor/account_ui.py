@@ -24,7 +24,7 @@ SESSION = "__Host-osos_session"
 CSRF = "__Host-osos_form"
 SETUP = "__Host-osos_setup"
 ACTIONS = {"confirm", "login", "signup", "recover", "profile", "password", "delete", "logout", "everywhere",
-           "report", "inbox", "copy", "patch-code", "invitations", "contributions"}
+           "report", "inbox", "copy", "patch-code", "invitations", "contributions", "reports"}
 COPY = re.compile(r"/edit/\?do=copy&paper=([a-z0-9-]+)&lang=(en|fa)(?:#(p-[a-z0-9-]+-[1-9][0-9]*))?")
 
 
@@ -148,7 +148,7 @@ def copy_reader(shell, rows, fa):
 
 
 def page(request, route, store, api_error):
-    import journey_account
+    import journey_account, report_panel
     if not accounts.enabled() or "Authorization" in request.headers:
         return request.send(404, {})
     action = route.path.removeprefix("/account/").rstrip("/")
@@ -157,6 +157,8 @@ def page(request, route, store, api_error):
     mode = ids.signup_mode(store.cfg)
     if action == "join" and mode == "open":
         action = "signup"
+    if action == "reports" and (request.command != "POST" or not report_panel.enabled(store)):
+        return request.send(404, {})
     if action == "contributions" and (request.command != "POST" or not journey_account.stewards.active(store)):
         return request.send(404, {})
     if action and action not in ACTIONS:
@@ -217,7 +219,7 @@ def page(request, route, store, api_error):
             return request.send(403, {})
         try:
             values = parse_qs(request.rfile.read(int(size)).decode(), keep_blank_values=True,
-                              strict_parsing=True, errors="strict", max_num_fields=12)
+                              strict_parsing=True, errors="strict", max_num_fields=60 if action == "reports" else 12)
         except ValueError:
             return request.send(400, {})
         form = {k: v[0] for k, v in values.items() if len(v) == 1}
@@ -242,6 +244,13 @@ def page(request, route, store, api_error):
                          f'<title>{heading}</title><link rel="stylesheet" href="/account/style.css">'
                          f'<main><h1>{heading}</h1><p>{hint}</p><code dir="ltr">{code}</code></main></html>')
             return request.send(200, page_html.encode(), "text/html; charset=utf-8", headers)
+        if action == "reports":
+            form.setdefault("op", "save")
+            try:
+                report_panel.handle(store, auth.user_for_cookie(session), form)
+            except (ValueError, KeyError, PermissionError, OSError, sqlite3.Error):
+                return request.send(400, {})
+            return redirect(request, "/account/" + suffix + ("#results" if form["op"] == "result" else "#reviews"))
         if action == "contributions":
             try:
                 journey_account.handle(store, auth.user_for_cookie(session), form)
@@ -500,6 +509,8 @@ def page(request, route, store, api_error):
                     body += f'<p><a href="{patches.url(lang, number)}">' + t("Code proposal", "پیشنهاد کد") + f' {number}</a></p>'
         if any(owner_invites.papers(store, user)):
             body += link("invitations", t("Paper invitations", "دعوت به همکاری در مقاله")) + " · "
+        if report_panel.enabled(store):
+            body += report_panel.panel(store, user, form_html)
         if journey_account.available(store, user):
             body += journey_account.panel(store, user, t, lang, form_html)
         if contributions.moderators(store, user):

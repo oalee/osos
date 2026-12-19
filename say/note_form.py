@@ -151,9 +151,15 @@ def respond(handler, pending, config, site, limited, data=None):
             value = value or "/fa/questions/"
         if kind == "check" and not post and not value:
             return view.send(handler, evidence.choices())
-        if not value and not post:
+        if not value and not post and kind != "reproduce":
             return view.send(handler, picker(lang, kind, n))
         place = notes.target(value, lang, handler.headers['Host'])
+        if kind == "reproduce":
+            if __package__:
+                from . import reproduction_form
+            else:
+                import reproduction_form
+            return reproduction_form.respond(handler, pending, place, settings, data if post else None)
         if kind == "check":
             claim = dict(evidence.claims())[place]
             if not post:
@@ -205,5 +211,5 @@ def respond(handler, pending, config, site, limited, data=None):
         return error(400, 'private_words')
     except OverflowError:
         return error(503, 'full')
-    except (ValueError, KeyError, TypeError, OSError, IndexError):
+    except (ValueError, KeyError, TypeError, OSError, IndexError, join_requests.sqlite3.Error):
         return error(400, 'invalid')

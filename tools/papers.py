@@ -12,6 +12,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from contribution_door import context, notes
+from say import paper_reports
 from strip_critic import strip as strip_marks   # the editor's comments and pending suggestions never reach a built page (workspace slice 2)
 CSS = '<link rel="stylesheet" href="/en/_app/papers.css">'
 START, END = '<!-- research:start -->', '<!-- research:end -->'
@@ -294,6 +295,8 @@ def hub(dist, slug, p, lang, videos, allowed, article="", changes=False):
     add(project, tr('Project', 'پروژه'), '', project.startswith('/en/'))
     if 'data' not in available and slug != 'wlf-propaganda':
         add(p['code_url'], tr('Code', 'کد'), 'expert', True)
+    if not fa and paper_reports.review_open(slug):
+        add("/account/#reviews", paper_reports.words()["sheet"], "expert")
     if p.get('history'):
         add(p['history'], tr('Revision history', 'تاریخچهٔ تغییرها'), 'expert', True)
 
