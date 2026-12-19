@@ -1,6 +1,7 @@
 {
   "signup": "invite",
   "features": {
+    "owner_invites": false,
     "co_writers": false,
     "inbox": false,
     "inbox_decisions": false,

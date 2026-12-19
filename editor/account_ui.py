@@ -14,12 +14,14 @@ import accounts
 import auth
 import contributions
 import identity as ids
+import owner_invites
+import features
 
 SESSION = "__Host-osos_session"
 CSRF = "__Host-osos_form"
 SETUP = "__Host-osos_setup"
 ACTIONS = {"confirm", "login", "signup", "recover", "profile", "password", "delete", "logout", "everywhere",
-           "report", "inbox"}
+           "report", "inbox", "invitations"}
 
 
 def cookie(request, key):
@@ -91,7 +93,7 @@ def invitation_info(setup, t):
         rows = db.execute("""SELECT project,role FROM invites JOIN roles USING(uid)
                            WHERE digest=?""", (ids.digest(setup),)).fetchall()
     roles = {"author": t("Owner", "مسئول متن"), "maintainer": t("Maintainer", "نگه‌دارنده"),
-             "reviewer": t("Reviewer", "بازبین"), "reader": t("Reader", "خواننده")}
+             "co_writer": t("Co-writer", "هم‌نویس"), "reviewer": t("Reviewer", "بازبین"), "reader": t("Reader", "خواننده")}
     titles = {"open-science-civic-tech": t("Open science and civic technology", "علم باز و فناوری مدنی"),
               "osos": "OSOS"}
     lines = [roles[role] + " · " + titles.get(ids.PUBLIC_PROJECTS.get(label), "OSOS") for label, role in rows]
@@ -112,6 +114,8 @@ def page(request, route, store, api_error):
     if not accounts.enabled() or "Authorization" in request.headers:
         return request.send(404, {})
     action = route.path.removeprefix("/account/").rstrip("/")
+    if action == "invitations" and not features.enabled(store.cfg, "owner_invites"):
+        return request.send(404, {})
     mode = ids.signup_mode(store.cfg)
     if action and action not in ACTIONS:
         return request.send(404, {})
@@ -130,6 +134,7 @@ def page(request, route, store, api_error):
     error = ""
     codes = []
     suggested_name = suggested_handle = ""
+    issued_link = None
     if request.command == "POST":
         size = request.headers.get("Content-Length", "")
         if (request.headers.get("Transfer-Encoding") or len(request.headers.get_all("Content-Length", [])) != 1
@@ -168,7 +173,17 @@ def page(request, route, store, api_error):
             suggested_handle = re.sub("[^a-z0-9]+", "-", key)[:32].strip("-")
             if not ids.valid_handle(suggested_handle):
                 suggested_handle = "reader-" + secrets.token_hex(4)
-    if request.command == "POST" and not suggested_handle:
+    if action == "invitations" and request.command == "POST":
+        try:
+            with accounts.connect(write=True) as db:
+                issued_link = owner_invites.change(db, store, session, form)
+        except PermissionError:
+            return request.send(403, {})
+        except OverflowError:
+            return request.send(429, {})
+        if not issued_link:
+            return redirect(request, "/account/invitations/" + suffix)
+    elif request.command == "POST" and not suggested_handle:
         if action == "signup" and setup and not form.get("invite"):
             form["invite"] = setup
         with accounts.connect(write=True) as db:
@@ -249,7 +264,12 @@ def page(request, route, store, api_error):
     current = field("current", t("Current password", "رمز کنونی"), "password", attrs='autocomplete="current-password"')
     new = field("password", t("New password", "رمز تازه") + t(" (minimum %d characters)", " (حداقل %d نویسه)") % ids.MIN_PASSWORD,
                 "password", attrs=f'autocomplete="new-password" minlength="{ids.MIN_PASSWORD}" maxlength="256"')
-    if codes:
+    if action == "invitations":
+        if not any(owner_invites.papers(store, user)):
+            return request.send(403, {})
+        title = t("Paper invitations", "دعوت به همکاری در مقاله")
+        body = owner_invites.screen(store, user, t, form_html, issued_link) + link("", settings)
+    elif codes:
         title = t("Save your recovery codes", "کدهای بازیابی را نگه دارید")
         body = '<p>' + t("Shown only once. Save these somewhere private. Using one replaces the whole set.",
                          "فقط یک بار نمایش داده می‌شوند. در جای امنی نگه دارید. استفاده از یک کد همهٔ آن‌ها را جایگزین می‌کند.") + '</p>'
@@ -357,6 +377,8 @@ def page(request, route, store, api_error):
                 "SELECT display_name,about,about_fa,email,dirty,listed FROM accounts WHERE id=?", (user["id"],)).fetchone()
             sessions = db.execute("SELECT count(*) FROM sessions WHERE uid=? AND expires>unixepoch()", (user["id"],)).fetchone()[0]
         body = '<p><bdi>' + esc(user["account"]) + '</bdi></p>'
+        if any(owner_invites.papers(store, user)):
+            body += link("invitations", t("Paper invitations", "دعوت به همکاری در مقاله")) + " · "
         if contributions.moderators(store, user):
             body += link("inbox", t("For you · Contributor inbox", "برای شما · صندوق مشارکت‌ها")) + " · "
         body += link("report", t("Report an account", "گزارش یک حساب"))
