@@ -1,10 +1,10 @@
 # Science through time: moments of science in order of time, for the time view of the knowledge graph.
-# AI draft (claude-fable-5-2, 2026-12-18), NOT reviewed by a person. Farsi: AI draft, not checked by a native speaker.
+# AI draft (claude-fable-5-2, 2026-12-18, Codex additions 2026-12-19), NOT reviewed by a person. Farsi: AI draft, not checked by a native speaker.
 # Design: docs/design/science-through-time.md. Builder: tools/time_view.py (page /<lang>/science-through-time/, not linked from the navigation).
 # Knowledge about the world (subject: world). Written by others from sources, not by the people named.
 #
 # Rules of this file:
-#   - Every fact in `what`, `why`, `status_note`, `later` and every link was read on 2026-12-18 in one of the entries of `src`
+#   - Every fact in `what`, `why`, `status_note`, `later` and every link was read on 2026-12-18 or 2026-12-19 in one of the entries of `src`
 #     (keys of the `sources` map): the page was fetched that day, or a web search of that day returned the fact from that page.
 #     Nothing is from memory. What the sources read did not give is left out, and `not_confirmed` at the end of the file lists it.
 #   - A moment is one contribution: who, when, where, what, and one line on why it mattered. An idea is not owned:
@@ -23,6 +23,7 @@
 #       overlooked  right, but ignored or not credited in its time
 #     `status_note` says how, in one line. `later`: {year, en, fa} = the year the sources give for the later acceptance or
 #     recognition; the view draws a dashed tail from the moment to that year.
+#   - On a moment, `disputed: true` flags a contested date or interpretation, explained in both languages.
 #   - `weight`: 1 = named even in the widest view, 2 = named when there is room, 3 = named only when zoomed in.
 #   - `links`: from an earlier moment to a later one. `kind` says what the later one did:
 #       built_on        the later work used or continued the earlier one
@@ -31,8 +32,8 @@
 #     `disputed: true`: historians do not agree that the link exists; the note says so. `src` as for moments.
 #   - `today`: where a lane meets OSOS today: open problems, papers and questions a visitor could carry further. Links only.
 #     `short` is the line in the picture, `text` the full line in the dated list.
-made_by: "AI: claude-fable-5-2"
-read_on: 2026-12-18
+made_by: "AI: claude-fable-5-2 and Codex"
+read_on: 2026-12-19  # latest additions
 reviewed: false
 fa_checked: false
 subject: world
@@ -45,7 +46,7 @@ words:
     kicker: "Knowledge · a first sketch"
     h1: "Science through time"
     lead: "From the first written records to today, left to right. Each dot is something a person or a group added. The lines show who built on whom, who disagreed, and which ideas had to wait."
-    draft: "AI draft (claude-fable-5-2), not reviewed by a person. Every moment links to the sources it was written from, read on 18 December 2026. A prototype: it is not linked from the menu."
+    draft: "AI draft (claude-fable-5-2 + Codex), not reviewed by a person. Every moment links to the sources it was written from, read on 18–19 December 2026. A prototype: it is not linked from the menu."
     view_label: "Science through time, as a picture"
     tab_time: "Through time"
     tab_list: "Dated list"
@@ -100,13 +101,13 @@ words:
     unknown_h: "Date not known"
     stress: "Test view with {n} made-up dots, to see how the picture behaves when it is full. They are not real moments."
     eras: ["Before 500 BCE", "500 BCE to 500", "500 to 1500", "1500 to 1800", "1800 to 1900", "1900 to today"]
-    foot: "A sketch, not the history of science: 53 moments chosen by an AI, to be corrected and extended by people."
+    foot: "A sketch, not the history of science: 65 moments chosen by an AI, to be corrected and extended by people."
   fa:
     title: "علم در گذرِ زمان"
     kicker: "دانش · طرحِ اولیه"
     h1: "علم در گذرِ زمان"
     lead: "از نخستین نوشته‌های به‌جامانده تا امروز؛ در تصویر، زمان از چپ به راست پیش می‌رود. هر نقطه چیزی است که یک نفر یا یک گروه افزوده است. خط‌ها نشان می‌دهند چه کسی بر کارِ چه کسی بنا کرد، چه کسی مخالفت کرد، و کدام ایده‌ها ناچار شدند صبر کنند."
-    draft: "پیش‌نویسِ هوش مصنوعی (claude-fable-5-2)، بازبینی‌نشده به دستِ انسان؛ ترجمهٔ فارسی را هم هنوز فارسی‌زبانی بازبینی نکرده است. هر لحظه به منابعی که از روی آن‌ها نوشته شده پیوند دارد (خوانده‌شده در ۱۸ دسامبر ۲۰۲۶). این یک نمونهٔ آزمایشی است و در فهرستِ سایت نیست."
+    draft: "پیش‌نویسِ هوش مصنوعی (claude-fable-5-2 + Codex)، بازبینی‌نشده به دستِ انسان؛ ترجمهٔ فارسی را هم هنوز فارسی‌زبانی بازبینی نکرده است. هر لحظه به منابعی که از روی آن‌ها نوشته شده پیوند دارد (خوانده‌شده در ۱۸ و ۱۹ دسامبر ۲۰۲۶). این یک نمونهٔ آزمایشی است و در فهرستِ سایت نیست."
     view_label: "علم در گذرِ زمان، به شکلِ تصویر"
     tab_time: "در گذرِ زمان"
     tab_list: "فهرستِ تاریخ‌دار"
@@ -161,7 +162,7 @@ words:
     unknown_h: "تاریخ نامعلوم"
     stress: "نمای آزمایشی با {n} نقطهٔ ساختگی، برای دیدنِ رفتارِ تصویر وقتی پُر است. این‌ها لحظه‌های واقعی نیستند."
     eras: ["پیش از ۵۰۰ پیش از میلاد", "۵۰۰ پیش از میلاد تا ۵۰۰ میلادی", "۵۰۰ تا ۱۵۰۰", "۱۵۰۰ تا ۱۸۰۰", "۱۸۰۰ تا ۱۹۰۰", "۱۹۰۰ تا امروز"]
-    foot: "این یک طرح است، نه تاریخِ علم: ۵۳ لحظه به انتخابِ هوش مصنوعی، تا آدم‌ها آن را اصلاح و کامل کنند."
+    foot: "این یک طرح است، نه تاریخِ علم: ۶۵ لحظه به انتخابِ هوش مصنوعی، تا آدم‌ها آن را اصلاح و کامل کنند."
 
 # The years where the scale changes its stretch (the periods of the axis), and where the dated list starts a new heading (`eras`).
 scale: [-2000, -1000, -500, 1, 500, 800, 1000, 1200, 1400, 1500, 1600, 1700, 1800, 1850, 1900, 1925, 1950, 1975, 2000, 2030]
@@ -249,6 +250,41 @@ sources:
   pt-mirzakhani: {label: "Physics Today, Maryam Mirzakhani", url: "https://physicstoday.aip.org/news/maryam-mirzakhani"}
   osc-2015: {label: "Open Science Collaboration 2015, Estimating the reproducibility of psychological science, Science 349(6251)", url: "https://doi.org/10.1126/science.aac4716"}
 
+  # Additions and checks, 2026-12-19
+  douroula: {label: "UNESCO, Ancient Ferrous Metallurgy Sites of Burkina Faso", url: "https://whc.unesco.org/en/list/1602"}
+  deer: {label: "Science Advances, An early Maya calendar record from San Bartolo", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9007507/"}
+  chankillo: {label: "UNESCO, Chankillo", url: "https://whc.unesco.org/en/list/1624/"}
+  classic: {label: "UC Santa Barbara, Classic period", url: "https://www.marc.ucsb.edu/research/maya/ancient-maya-civilization/classic-period"}
+  xultun: {label: "Saturno et al., Ancient Maya astronomical tables from Xultun, Guatemala", url: "https://www.nku.edu/~longa/classes/mat115/days/resources/docs/714.full.pdf#page=1"}
+  igbo: {label: "The Met, Igbo-Ukwu", url: "https://www.metmuseum.org/pt/essays/igbo-ukwu-ca-9th-century"}
+  textile: {label: "African Archaeological Review, Igbo-Ukwu Textiles", url: "https://link.springer.com/article/10.1007/s10437-022-09502-9"}
+  zim: {label: "Smarthistory, Great Zimbabwe", url: "https://smarthistory.org/great-zimbabwe"}
+  peru: {label: "UC Santa Barbara, Ancient Cranial Surgery", url: "https://news.ucsb.edu/2013/013852/ancient-cranial-surgery"}
+  quipu: {label: "Smithsonian, Quipu", url: "https://www.si.edu/collections/snapshot/quipu"}
+  plaques: {label: "The Met, Return of works to Nigeria", url: "https://www.metmuseum.org/press-releases/met-and-ncmm-announcement-2021-news"}
+  wax: {label: "Smarthistory, Benin Plaques", url: "https://smarthistory.org/benin-mfa/"}
+  konso: {label: "UNESCO, Konso Cultural Landscape", url: "https://whc.unesco.org/en/list/1333/"}
+  timbuktu: {label: "Library of Congress, Ancient Manuscripts of Timbuktu", url: "https://www.loc.gov/item/prn-03-109/"}
+  oxford: {label: "Oxford, World history of mathematics", url: "https://www.maths.ox.ac.uk/system/files/attachments/World%20history%20of%20maths.pdf#page=6"}
+  jazra: {label: "Fyza Parviz Jazra, Stanford Library’s Canon of Medicine", url: "https://mla.stanford.edu/sites/default/files/2023-04/mla_tangents_2022_final_0.pdf#page=14"}
+  falco: {label: "Falco and Weintz Allen, Book of Optics", url: "https://wp.optics.arizona.edu/falco/wp-content/uploads/sites/57/2016/08/PaintedOptics2008.pdf#page=3"}
+  wm: {label: "William & Mary, History of optics", url: "https://physics.wm.edu/~inovikova/phys213/lecturenotes/introhistory.pdf#page=9"}
+  nandana: {label: "University of Chicago Press, The History of Cartography, vol. 2 book 1 ch. 8", url: "https://press.uchicago.edu/sites/hoc/HOC_V2_B1/HOC_VOLUME2_Book1_chapter8.pdf#page=8"}
+  shen: {label: "Shen Kuo, Dream Pool Essays, vol. 24 (Chinese transcription)", url: "https://zh.wikisource.org/zh-hant/%E5%A4%A2%E6%BA%AA%E7%AD%86%E8%AB%87/%E5%8D%B724"}
+  commentary: {label: "J. Cardiovasc. Dev. Dis., Ibn al-Nafīs and pulmonary circulation", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12565583/"}
+  goldstein: {label: "Goldstein, Copernicus and the origin of his heliocentric system", url: "https://qstbb.pa.msu.edu/storage/Taylor%26Francis/volumes/volume_test_04_02_2024/volume_2/5_Copernicus/reading_notes/goldstein-2002-copernicus-and-the-origin-of-his-heliocentric-system.pdf%20%281%29%20%281%29_LT.pdf#page=14"}
+  linnean: {label: "Linnean Society, Alfred Russel Wallace", url: "https://www.linnean.org/the-society/history-of-science/alfred-russel-wallace"}
+  maps: {label: "Columbia, About Marie Tharp", url: "https://marietharp.ldeo.columbia.edu/about-marie-tharp"}
+  kcl: {label: "King's College London, Rosalind Franklin", url: "https://www.kcl.ac.uk/people/rosalind-franklin"}
+  cshl: {label: "Cold Spring Harbor Laboratory, Barbara McClintock", url: "https://www.cshl.edu/personal-collections/barbara-mcclintock/"}
+  aldana: {label: "Aldana, Maya Calendar and Mesoamerican Astronomy", url: "https://ethos.lps.library.cmu.edu/article/id/520/"}
+  loc: {label: "Library of Congress, Timbuktu exhibition", url: "https://www.loc.gov/exhibits/mali/mali-exhibit.html"}
+
+  west-nafis: {label: "West, Ibn al-Nafis, the pulmonary circulation, and the Islamic Golden Age", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2612469/"}
+  princeton-hess: {label: "A Princeton Companion, Harry Hammond Hess", url: "https://pr.princeton.edu/history/companion/hess_harry.html"}
+  cambridge-vine: {label: "Sedgwick Museum, The Cambridge contribution to plate tectonics", url: "https://sedgwickmuseum.cam.ac.uk/development-plate-tectonic-theory-cambridge-contribution"}
+  sep-osc: {label: "Stanford Encyclopedia of Philosophy, Reproducibility of Scientific Results", url: "https://plato.stanford.edu/archives/sum2024/entries/scientific-reproducibility/index.html"}
+
 moments:
   # ---- the first written records --------------------------------------------------------------------------------------
   - id: babylon-tablets
@@ -297,6 +333,21 @@ moments:
     status: accepted
     weight: 2
     src: [bm-rhind, mt-egypt]
+  - id: douroula
+    short: {en: "Douroula iron", fa: "آهن دورولا"}
+    lane: matter
+    year: -800
+    about: true
+    when: {en: "8th century BCE", fa: "سدهٔ هشتم پیش از میلاد"}
+    who: {en: "Ironworkers of Douroula", fa: "آهنگران دورولا"}
+    kind: people
+    person: null
+    place: {en: "Douroula, Burkina Faso", fa: "دورولا، بورکینافاسو"}
+    what: {en: "They extracted iron from ore in a furnace.", fa: "در کوره از سنگ معدن آهن به دست می‌آوردند."}
+    why: {en: "The surviving furnace base helps date iron production here.", fa: "پایهٔ به‌جاماندهٔ کوره به تعیین قدمت تولید آهن در اینجا کمک می‌کند."}
+    status: accepted
+    weight: 2
+    src: [douroula]
   - id: diaries
     short: {en: "Babylonian sky diaries", fa: "دفترهای رصدِ بابلی"}
     to: -61
@@ -329,6 +380,22 @@ moments:
     status: accepted
     weight: 1
     src: [mt-euclid]
+  - id: seven-deer
+    short: {en: "7 Deer", fa: "۷ گوزن"}
+    lane: math
+    year: -300
+    to: -200
+    about: true
+    when: {en: "about 300–200 BCE", fa: "حدود ۳۰۰ تا ۲۰۰ پیش از میلاد"}
+    who: {en: "The Maya day sign at San Bartolo", fa: "نشانهٔ روز در تقویم مایا در سان بارتولو"}
+    kind: record
+    person: null
+    place: {en: "San Bartolo, Guatemala", fa: "سان بارتولو، گواتمالا"}
+    what: {en: "A painted deer head and the number seven name a day.", fa: "تصویر سر گوزن و عدد هفت نام یک روز را نشان می‌دهند."}
+    why: {en: "The sign records an early use of the 260-day calendar.", fa: "این نشانه از کاربرد کهن تقویم ۲۶۰ روزه خبر می‌دهد."}
+    status: accepted
+    weight: 2
+    src: [deer]
   - id: aristarchus
     short: {en: "Aristarchus", fa: "آریستارخوس"}
     lane: sky
@@ -345,6 +412,22 @@ moments:
     status_note: {en: "The Greeks did not accept it.", fa: "یونانیان آن را نپذیرفتند."}
     weight: 1
     src: [mt-aristarchus]
+  - id: chankillo
+    short: {en: "Chankillo", fa: "چانکیو"}
+    lane: sky
+    year: -250
+    to: -200
+    about: true
+    when: {en: "250–200 BCE", fa: "۲۵۰ تا ۲۰۰ پیش از میلاد"}
+    who: {en: "Builders of the thirteen towers", fa: "سازندگان سیزده برج"}
+    kind: people
+    person: null
+    place: {en: "Chankillo, Casma Valley, Peru", fa: "چانکیو، درهٔ کاسما، پرو"}
+    what: {en: "They lined a ridge with thirteen towers and set observation points on either side.", fa: "بر فراز یالی سیزده برج در یک ردیف ساختند و در دو سوی آن جایگاه‌هایی برای رصد برگزیدند."}
+    why: {en: "Where the Sun rose or set along that skyline marked the time of year.", fa: "جای طلوع یا غروب خورشید روی این خط افق نشان می‌داد در کجای سال بودند."}
+    status: accepted
+    weight: 2
+    src: [chankillo]
   - id: eratosthenes
     short: {en: "Eratosthenes", fa: "اراتوستن"}
     lane: earth
@@ -390,6 +473,22 @@ moments:
     status_note: {en: "Not superseded until a century after Copernicus's book of 1543.", fa: "تا یک قرن پس از کتابِ کوپرنیک (۱۵۴۳) کنار گذاشته نشد."}
     weight: 1
     src: [mt-ptolemy]
+  - id: maya-zero
+    short: {en: "Maya zero", fa: "صفر مایا"}
+    lane: math
+    year: 250
+    to: 900
+    about: true
+    when: {en: "Classic period, about 250–900", fa: "دورهٔ کلاسیک، حدود ۲۵۰ تا ۹۰۰ میلادی"}
+    who: {en: "Maya scribes", fa: "کاتبان مایا"}
+    kind: people
+    person: null
+    place: {en: "Mesoamerica", fa: "آمریکای میانه"}
+    what: {en: "In Long Count dates they wrote a number beside each unit of time.", fa: "در تاریخ‌های گاه‌شماری بلند، کنار هر واحد زمان عددی می‌نوشتند."}
+    why: {en: "The day count ran from zero to nineteen. Zero marked the start of a new period.", fa: "شمار روزها از صفر تا نوزده بود. صفر آغاز دوره‌ای تازه را نشان می‌داد."}
+    status: accepted
+    weight: 2
+    src: [aldana, classic]
   - id: aryabhata
     short: {en: "Aryabhata", fa: "آریابهاتا"}
     lane: sky
@@ -419,7 +518,38 @@ moments:
     status: accepted
     weight: 2
     src: [mt-brahmagupta]
-  # ---- 800 to 1300 ----------------------------------------------------------------------------------------------------
+  # ---- 800 to 1500 ----------------------------------------------------------------------------------------------------
+  - id: xultun
+    short: {en: "Xultun moons", fa: "ماه‌های شولتون"}
+    lane: sky
+    year: 800
+    about: true
+    when: {en: "early 9th century", fa: "اوایل سدهٔ نهم میلادی"}
+    who: {en: "Maya scribes at Xultun", fa: "کاتبان مایا در شولتون"}
+    kind: people
+    person: null
+    place: {en: "Xultun, Guatemala", fa: "شولتون، گواتمالا"}
+    what: {en: "They painted a table spanning 162 lunar months on a wall.", fa: "روی دیوار جدولی برای ۱۶۲ ماه قمری کشیدند."}
+    why: {en: "Across 4,784 days the months average about 29.53 days each.", fa: "در این ۴۷۸۴ روز، میانگین طول هر ماه حدود ۲۹٫۵۳ روز است."}
+    status: accepted
+    weight: 2
+    src: [xultun, aldana]
+  - id: igbo-ukwu
+    short: {en: "Igbo-Ukwu", fa: "ایگبو اوکوو"}
+    lane: matter
+    year: 800
+    about: true
+    when: {en: "possibly 9th century (disputed)", fa: "شاید سدهٔ نهم میلادی (مورد اختلاف)"}
+    who: {en: "Bronze casters of Igbo-Ukwu", fa: "مفرغ‌ریزان ایگبو اوکوو"}
+    kind: people
+    person: null
+    place: {en: "Igbo-Ukwu, Nigeria", fa: "ایگبو اوکوو، نیجریه"}
+    what: {en: "They cast ritual vessels in bronze, sometimes with added lead.", fa: "ظرف‌های آیینی را از مفرغ می‌ریختند و گاهی به آن سرب می‌افزودند."}
+    why: {en: "The vessels show skill with different alloys. A shrine textile dates to the 11th or 12th century, but the bronzes may be older.", fa: "ظرف‌ها نشان از مهارت در کار با آلیاژهای گوناگون دارند. پارچه‌ای از نیایشگاه به سدهٔ یازدهم یا دوازدهم برمی‌گردد، اما مفرغ‌ها شاید قدیمی‌تر باشند."}
+    disputed: true
+    status: accepted
+    weight: 2
+    src: [igbo, textile]
   - id: khwarizmi
     short: {en: "al-Khwarizmi", fa: "خوارزمی"}
     lane: math
@@ -434,7 +564,7 @@ moments:
     why: {en: "A way to solve a whole kind of problem step by step. The word algorithm comes from his name.", fa: "راهی برای حلِ یک دسته مسئلهٔ کامل، قدم به قدم. واژهٔ «الگوریتم» از نامِ او آمده است."}
     status: accepted
     weight: 1
-    src: [mt-khwarizmi]
+    src: [mt-khwarizmi, oxford]
   - id: razi
     short: {en: "al-Razi", fa: "رازی"}
     lane: life
@@ -450,12 +580,45 @@ moments:
     status: accepted
     weight: 2
     src: [sep-razi]
+  - id: andahuaylas
+    short: {en: "Andahuaylas", fa: "آنداوایلاس"}
+    lane: life
+    year: 1000
+    to: 1250
+    about: true
+    when: {en: "about 1000–1250", fa: "حدود ۱۰۰۰ تا ۱۲۵۰ میلادی"}
+    who: {en: "Surgeons of Andahuaylas", fa: "جراحان آنداوایلاس"}
+    kind: people
+    person: null
+    place: {en: "Andahuaylas, Peru", fa: "آنداوایلاس، پرو"}
+    what: {en: "They made openings in the skull, a procedure called trepanation.", fa: "در جمجمه سوراخ ایجاد می‌کردند، عملی که به آن جمجمه‌گشایی می‌گویند."}
+    why: {en: "Researchers counted 45 operations among the remains of 32 people. Some underwent the procedure more than once.", fa: "پژوهشگران در بقایای ۳۲ نفر آثار ۴۵ عمل یافتند. برخی بیش از یک بار عمل شده بودند."}
+    status: accepted
+    weight: 2
+    src: [peru]
+  - id: great-zimbabwe
+    short: {en: "Great Zimbabwe", fa: "زیمبابوهٔ بزرگ"}
+    lane: matter
+    year: 1000
+    to: 1500
+    about: true
+    when: {en: "11th–15th centuries", fa: "سده‌های یازدهم تا پانزدهم میلادی"}
+    who: {en: "Builders of Great Zimbabwe", fa: "سازندگان زیمبابوهٔ بزرگ"}
+    kind: people
+    person: null
+    place: {en: "Great Zimbabwe", fa: "زیمبابوهٔ بزرگ"}
+    what: {en: "They fitted stones together without mortar.", fa: "سنگ‌ها را بدون ملات کنار هم چیدند."}
+    why: {en: "At the Great Enclosure two parallel walls form a narrow passage to the towers.", fa: "در محوطهٔ بزرگ، دو دیوار موازی گذرگاهی باریک به سوی برج‌ها می‌سازند."}
+    status: accepted
+    weight: 2
+    src: [zim]
   - id: haytham
     short: {en: "Ibn al-Haytham", fa: "ابن هیثم"}
     lane: sky
     year: 1020
     about: true
-    when: {en: "early 1000s", fa: "اوایلِ قرنِ یازدهمِ میلادی"}
+    disputed: true
+    when: {en: "early 1000s (date disputed)", fa: "اوایل سدهٔ یازدهم میلادی (تاریخ مورد اختلاف)"}
     who: {en: "Ibn al-Haytham (Alhazen)", fa: "ابن هیثم"}
     kind: person
     person: ibn-al-haytham
@@ -464,7 +627,7 @@ moments:
     why: {en: "The first correct explanation of vision, resting on experiment. He told readers to make themselves an enemy of all that they read.", fa: "نخستین توضیحِ درستِ دیدن، بر پایهٔ آزمایش. به خواننده می‌گفت خود را دشمنِ هر آنچه می‌خواند کند."}
     status: accepted
     weight: 1
-    src: [mt-haytham, sabra-haytham]
+    src: [mt-haytham, sabra-haytham, falco, wm]
   - id: biruni
     short: {en: "al-Biruni", fa: "بیرونی"}
     lane: earth
@@ -475,11 +638,11 @@ moments:
     kind: person
     person: al-biruni
     place: {en: "Ghazna (today Ghazni, Afghanistan) and India", fa: "غزنه (غزنیِ امروز، افغانستان) و هند"}
-    what: {en: "He measured the Earth with triangulation and found a radius of 6,339.6 km, and wrote a book on India from what he studied there.", fa: "زمین را با مثلث‌بندی اندازه گرفت و شعاعِ ۶٬۳۳۹٫۶ کیلومتر را به دست آورد، و از آنچه در هند آموخت کتابی دربارهٔ هند نوشت."}
+    what: {en: "From a peak near Nandana he observed the dip of the horizon to estimate the Earth’s radius. MacTutor gives his estimate as 6,339.6 km. He wrote a book on India from what he studied there.", fa: "برای برآورد شعاع زمین از قله‌ای نزدیک نندنه افت افق را سنجید. به گزارش مک‌توتر، برآورد او ۶٬۳۳۹٫۶ کیلومتر بود. از آنچه در هند آموخت کتابی دربارهٔ هند نوشت."}
     why: {en: "Careful measurement, and the science of another culture written down from its own sources.", fa: "اندازه‌گیریِ دقیق، و نوشتنِ دانشِ فرهنگی دیگر از روی منابعِ خودِ آن فرهنگ."}
     status: accepted
     weight: 1
-    src: [mt-biruni]
+    src: [mt-biruni, nandana]
   - id: ibn-sina
     short: {en: "Ibn Sina", fa: "ابن سینا"}
     lane: life
@@ -494,7 +657,7 @@ moments:
     why: {en: "Its Latin translation was the basis of medical teaching in European universities until the 17th century.", fa: "ترجمهٔ لاتینیِ آن تا قرنِ هفدهم پایهٔ آموزشِ پزشکی در دانشگاه‌های اروپا بود."}
     status: accepted
     weight: 1
-    src: [mt-avicenna, sep-ibnsina]
+    src: [mt-avicenna, sep-ibnsina, jazra]
   - id: khayyam
     short: {en: "Khayyam", fa: "خیام"}
     lane: math
@@ -520,11 +683,11 @@ moments:
     kind: person
     person: shen-kuo
     place: {en: "Dream Brook, China", fa: "چین"}
-    what: {en: "In the Dream Pool Essays he wrote that the compass needle does not point to true north, and that shells in a cliff far inland mean the place was once a seashore.", fa: "در «جستارهای برکهٔ رؤیا» نوشت که عقربهٔ قطب‌نما شمالِ واقعی را نشان نمی‌دهد، و صدف‌های درونِ صخره‌ای دور از دریا یعنی آن‌جا روزگاری ساحل بوده است."}
+    what: {en: "In the Dream Pool Essays he wrote that a needle rubbed with lodestone points slightly east of south, and that shells in a cliff far inland mean the place was once a seashore.", fa: "در «جستارهای برکهٔ رؤیا» نوشت که سوزنی که با سنگ آهن‌ربا مالش داده شده اندکی به سمت شرق از جهت جنوب منحرف می‌شود، و صدف‌های درونِ صخره‌ای دور از دریا یعنی آن‌جا روزگاری ساحل بوده است."}
     why: {en: "From fossil plants he concluded that climate changes, and from silt that land is built and worn over time.", fa: "از گیاهانِ سنگ‌شده نتیجه گرفت که اقلیم تغییر می‌کند، و از رسوب این‌که خشکی در گذرِ زمان ساخته و فرسوده می‌شود."}
     status: accepted
     weight: 2
-    src: [mt-shenkua, aaas-shenkuo]
+    src: [mt-shenkua, aaas-shenkuo, shen]
   - id: nafis
     short: {en: "Ibn al-Nafis", fa: "ابن نفیس"}
     lane: life
@@ -534,14 +697,14 @@ moments:
     who: {en: "Ibn al-Nafis", fa: "ابن نفیس"}
     kind: person
     person: null
-    place: null
+    place: {en: "Cairo (medical practice)", fa: "قاهره (محل طبابت)"}
     what: {en: "Commenting on the anatomy of Ibn Sina's Canon, at twenty-nine, he wrote that blood goes from the right side of the heart to the left through the lungs, not through the wall between them.", fa: "در بیست‌ونه‌سالگی، در شرحِ بخشِ تشریحِ «قانونِ» ابن سینا، نوشت که خون از سمتِ راستِ قلب از راهِ ریه‌ها به سمتِ چپ می‌رود، نه از دیوارهٔ میانِ آن دو."}
     why: {en: "The first known description of the circulation through the lungs, against Galen.", fa: "نخستین توصیفِ شناخته‌شدهٔ گردشِ خون در ریه‌ها، برخلافِ نظرِ جالینوس."}
     status: overlooked
     status_note: {en: "A manuscript of the commentary was found in a Berlin library in 1924.", fa: "نسخه‌ای خطی از این شرح در سالِ ۱۹۲۴ در کتابخانه‌ای در برلین پیدا شد."}
     later: {year: 1924, en: "Manuscript found, 1924", fa: "پیدا شدنِ نسخهٔ خطی، ۱۹۲۴"}
     weight: 2
-    src: [pmc-nafis]
+    src: [pmc-nafis, commentary, west-nafis]
   - id: tusi
     short: {en: "al-Tusi", fa: "طوسی"}
     lane: sky
@@ -556,7 +719,38 @@ moments:
     status: accepted
     weight: 1
     src: [mt-tusi]
+  - id: inka-quipu
+    short: {en: "Inka quipu", fa: "کیپوی اینکا"}
+    lane: math
+    year: 1400
+    to: 1532
+    about: true
+    when: {en: "about 1400–1532", fa: "حدود ۱۴۰۰ تا ۱۵۳۲ میلادی"}
+    who: {en: "Inka record keepers", fa: "ثبت‌کنندگان اطلاعات در فرمانروایی اینکا"}
+    kind: people
+    person: null
+    place: {en: "Andes", fa: "کوه‌های آند"}
+    what: {en: "They kept records on knotted cords and sent messages by runner.", fa: "اطلاعات را با ریسمان‌های گره‌دار ثبت می‌کردند و پیام‌ها را به دست دوندگان می‌فرستادند."}
+    why: {en: "To read the numbers, the reader used the cord type, its colour and where the knots fell.", fa: "برای خواندن اعداد، جنس و رنگ ریسمان و جای گره‌ها اهمیت داشت."}
+    status: accepted
+    weight: 2
+    src: [quipu]
   # ---- 1500 to 1800 ---------------------------------------------------------------------------------------------------
+  - id: benin-plaques
+    short: {en: "Benin plaques", fa: "لوح‌های بنین"}
+    lane: matter
+    year: 1500
+    about: true
+    when: {en: "16th century", fa: "سدهٔ شانزدهم میلادی"}
+    who: {en: "Metalworkers at the court of Benin", fa: "فلزکاران دربار بنین"}
+    kind: people
+    person: null
+    place: {en: "Kingdom of Benin, in present-day Nigeria", fa: "پادشاهی بنین، در نیجریهٔ امروزی"}
+    what: {en: "They coated a wax model with clay and heated it until the wax flowed out.", fa: "روی نمونه‌ای مومی را با گل رس پوشاندند و آن را گرم کردند تا موم بیرون بریزد."}
+    why: {en: "The hollow mould took molten metal, reproducing the model in brass.", fa: "با ریختن فلز مذاب در قالب خالی، نقش نمونه را در فلز برنج بازآفریدند."}
+    status: accepted
+    weight: 2
+    src: [plaques, wax]
   - id: copernicus
     short: {en: "Copernicus", fa: "کوپرنیک"}
     lane: sky
@@ -572,6 +766,21 @@ moments:
     status_note: {en: "An unsigned preface, added by another hand, said it was only a way to calculate.", fa: "دیباچه‌ای بی‌امضا، افزودهٔ کسی دیگر، می‌گفت این فقط روشی برای محاسبه است."}
     weight: 1
     src: [mt-copernicus]
+  - id: konso
+    short: {en: "Konso terraces", fa: "کشت پلکانی کونسو"}
+    lane: earth
+    year: 1600
+    about: true
+    when: {en: "over four centuries ago, continuing today", fa: "از بیش از چهار سده پیش تا امروز"}
+    who: {en: "Konso farmers", fa: "کشاورزان کونسو"}
+    kind: people
+    person: null
+    place: {en: "Konso highlands, Ethiopia", fa: "ارتفاعات کونسو، اتیوپی"}
+    what: {en: "They built stone walls to make terraced fields in a dry region.", fa: "در منطقه‌ای خشک با دیوارهای سنگی زمین‌های کشاورزی پلکانی ساختند."}
+    why: {en: "The terraces hold soil in place, collect water and drain the excess.", fa: "پله‌ها از فرسایش خاک می‌کاهند، آب را جمع می‌کنند و آب اضافی را بیرون می‌برند."}
+    status: accepted
+    weight: 2
+    src: [konso]
   - id: kepler
     short: {en: "Kepler", fa: "کپلر"}
     lane: sky
@@ -643,6 +852,21 @@ moments:
     status: accepted
     weight: 1
     src: [mt-newton]
+  - id: timbuktu-stars
+    short: {en: "Timbuktu stars", fa: "ستارگان تمبکتو"}
+    lane: sky
+    year: 1733
+    about: false
+    when: {en: "copied in 1733", fa: "رونویسی در ۱۷۳۳ میلادی"}
+    who: {en: "An astronomy teaching manuscript", fa: "دست‌نوشته‌ای برای آموزش نجوم"}
+    kind: record
+    person: null
+    place: {en: "Timbuktu, Mali", fa: "تمبکتو، مالی"}
+    what: {en: "A copy made in Timbuktu includes a diagram of the turning heavens.", fa: "در نسخه‌ای که در تمبکتو رونویسی شد، نموداری از گردش آسمان آمده است."}
+    why: {en: "The text teaches how to use the motions of stars to work out when seasons begin.", fa: "متن می‌آموزد که چگونه از حرکت ستارگان زمان آغاز فصل‌ها را حساب کنیم."}
+    status: accepted
+    weight: 2
+    src: [timbuktu, loc]
   - id: chatelet
     short: {en: "du Chatelet", fa: "دو شاتله"}
     lane: sky
@@ -710,12 +934,12 @@ moments:
     kind: people
     person: null
     place: {en: "England", fa: "انگلستان"}
-    what: {en: "On the Origin of Species: living things descend from common ancestors and change by natural selection. Wallace had reached similar ideas, and their theory was presented together at the Linnean Society in London.", fa: "«خاستگاهِ گونه‌ها»: جانداران از نیاکانِ مشترک می‌آیند و با انتخابِ طبیعی تغییر می‌کنند. والاس به ایده‌های مشابهی رسیده بود و نظریهٔ آن دو با هم در انجمنِ لینه در لندن عرضه شد."}
+    what: {en: "On the Origin of Species: living things descend from common ancestors and change by natural selection. Wallace had reached similar ideas, and their theory was presented together at the Linnean Society in London on 1 July 1858.", fa: "«خاستگاهِ گونه‌ها»: جانداران از نیاکانِ مشترک می‌آیند و با انتخابِ طبیعی تغییر می‌کنند. والاس به ایده‌های مشابهی رسیده بود و نظریهٔ آن دو با هم در ۱ ژوئیهٔ ۱۸۵۸ در انجمنِ لینه در لندن عرضه شد."}
     why: {en: "It transformed how we understand the natural world.", fa: "فهمِ ما از جهانِ طبیعت را دگرگون کرد."}
     status: accepted
     status_note: {en: "It provoked outrage from some members of the Church of England.", fa: "خشمِ برخی از اعضای کلیسای انگلستان را برانگیخت."}
     weight: 1
-    src: [nhm-darwin]
+    src: [nhm-darwin, linnean]
   - id: maxwell
     short: {en: "Maxwell", fa: "ماکسول"}
     lane: sky
@@ -891,14 +1115,14 @@ moments:
     who: {en: "Barbara McClintock", fa: "باربارا مک‌کلینتاک"}
     kind: person
     person: null
-    place: null
+    place: {en: "Cold Spring Harbor, New York", fa: "کلد اسپرینگ هاربر، نیویورک"}
     what: {en: "Studying maize, she found that some genetic elements move from place to place on the chromosomes.", fa: "با مطالعهٔ ذرت دریافت که برخی عنصرهای ژنتیکی روی کروموزوم‌ها از جایی به جای دیگر می‌روند."}
     why: {en: "Other scientists essentially ignored the work for more than a decade. The Nobel Prize, unshared, came more than 30 years later.", fa: "دانشمندانِ دیگر بیش از یک دهه عملاً این کار را نادیده گرفتند. جایزهٔ نوبل، بدونِ شریک، بیش از ۳۰ سال بعد رسید."}
     status: overlooked
     status_note: {en: "How widespread mobile elements are took decades to be recognised.", fa: "دهه‌ها طول کشید تا روشن شود عنصرهای متحرک چقدر گسترده‌اند."}
     later: {year: 1983, en: "Nobel Prize, 1983", fa: "جایزهٔ نوبل، ۱۹۸۳"}
     weight: 2
-    src: [nobel-mcclintock, nobel-mcclintock-press]
+    src: [nobel-mcclintock, nobel-mcclintock-press, cshl]
   - id: franklin
     short: {en: "Franklin", fa: "فرانکلین"}
     lane: life
@@ -909,10 +1133,10 @@ moments:
     person: rosalind-franklin
     place: {en: "King's College London", fa: "کینگز کالج لندن"}
     what: {en: "In May 1952 they took the X-ray image of DNA known as Photo 51.", fa: "در مهِ ۱۹۵۲ تصویرِ پرتوِ ایکس از دی‌ان‌ای را گرفتند که به «عکسِ ۵۱» معروف است."}
-    why: {en: "Watson saw the image early in 1953; it gave him and Crick vital information for the DNA model they built in March. Franklin died of cancer in 1958.", fa: "واتسون اوایلِ ۱۹۵۳ این تصویر را دید؛ برای مدلِ دی‌ان‌ای که او و کریک در مارس ساختند اطلاعاتِ حیاتی داشت. فرانکلین در ۱۹۵۸ از سرطان درگذشت."}
+    why: {en: "Early in 1953 Wilkins showed Watson the image without Franklin’s knowledge. It gave him and Crick vital information for the DNA model they built in March. Franklin died of cancer in 1958.", fa: "اوایل ۱۹۵۳ ویلکینز بدون اطلاع فرانکلین تصویر را به واتسون نشان داد. این تصویر برای مدلِ دی‌ان‌ای که او و کریک در مارس ساختند اطلاعاتِ حیاتی داشت. فرانکلین در ۱۹۵۸ از سرطان درگذشت."}
     status: overlooked
     weight: 1
-    src: [kcl-franklin-dna]
+    src: [kcl-franklin-dna, kcl]
   - id: tharp
     short: {en: "Tharp", fa: "تارپ"}
     lane: earth
@@ -922,12 +1146,12 @@ moments:
     kind: person
     person: null
     place: {en: "Lamont Geological Observatory, United States", fa: "رصدخانهٔ زمین‌شناسیِ لامونت، ایالات متحده"}
-    what: {en: "Drawing profiles of the Atlantic sea floor, she saw a cleft along the crest of the Mid-Atlantic Ridge and thought it was a rift valley.", fa: "هنگامِ کشیدنِ نیم‌رخ‌های کفِ اقیانوسِ اطلس شکافی را در امتدادِ تارکِ رشته‌کوهِ میانیِ اطلس دید و آن را درهٔ کافتی دانست."}
+    what: {en: "Drawing profiles of the Atlantic sea floor, she saw a cleft along the crest of the Mid-Atlantic Ridge and thought it was a rift valley. She and Heezen published a map of the Atlantic in 1957 and of the world’s ocean floors in 1977.", fa: "هنگامِ کشیدنِ نیم‌رخ‌های کفِ اقیانوسِ اطلس شکافی را در امتدادِ تارکِ رشته‌کوهِ میانیِ اطلس دید و آن را درهٔ کافتی دانست. او و هیزن در ۱۹۵۷ نقشهٔ اقیانوس اطلس و در ۱۹۷۷ نقشهٔ کف اقیانوس‌های جهان را منتشر کردند."}
     why: {en: "Her colleague Heezen first called it 'girl talk'. He accepted it when the valley matched the map of earthquake centres.", fa: "همکارش هیزن ابتدا آن را «حرفِ دخترانه» خواند. وقتی دره با نقشهٔ کانونِ زمین‌لرزه‌ها جور درآمد آن را پذیرفت."}
     status: doubted
     status_note: {en: "Dismissed at first by her own colleague, then confirmed by the earthquake data.", fa: "ابتدا همکارِ خودش آن را رد کرد، سپس داده‌های زمین‌لرزه تأییدش کرد."}
     weight: 1
-    src: [aip-tharp]
+    src: [aip-tharp, maps]
   - id: wu
     short: {en: "Wu", fa: "وو"}
     lane: sky
@@ -952,12 +1176,12 @@ moments:
     who: {en: "Harry Hess; Fred Vine and Drummond Matthews", fa: "هری هِس؛ فرد واین و دراموند متیوز"}
     kind: people
     person: null
-    place: null
+    place: {en: "Princeton (Hess) and Cambridge (Vine and Matthews)", fa: "پرینستون (هِس) و کمبریج (واین و متیوز)"}
     what: {en: "Hess published the idea that the sea floor spreads apart at the ocean ridges (1962). Vine and Matthews found bands of opposite magnetism on both sides of the ridges (1963).", fa: "هِس این ایده را منتشر کرد که کفِ دریا در رشته‌کوه‌های اقیانوسی از هم باز می‌شود (۱۹۶۲). واین و متیوز در دو سوی این رشته‌کوه‌ها نوارهایی با مغناطیسِ وارونه یافتند (۱۹۶۳)."}
     why: {en: "By the late 1960s sea-floor spreading was widely accepted: the mechanism Wegener had lacked.", fa: "تا اواخرِ دههٔ ۱۹۶۰ گسترشِ کفِ دریا به‌طورِ گسترده پذیرفته شد: همان سازوکاری که وگنر نداشت."}
     status: accepted
     weight: 1
-    src: [amnh-hess, pbs-vine, columbia-tectonics]
+    src: [amnh-hess, pbs-vine, columbia-tectonics, princeton-hess, cambridge-vine]
   - id: tu
     short: {en: "Tu Youyou", fa: "تو یویو"}
     lane: life
@@ -1038,17 +1262,18 @@ moments:
     who: {en: "The Open Science Collaboration", fa: "همکاریِ علمِ باز (Open Science Collaboration)"}
     kind: people
     person: null
-    place: null
+    place: {en: "Research teams in 11 countries", fa: "گروه‌های پژوهشی در ۱۱ کشور"}
     what: {en: "A large group repeated 100 published psychology studies. 97% of the originals had a statistically significant result; 36% of the repeats did.", fa: "گروهی بزرگ ۱۰۰ پژوهشِ منتشرشدهٔ روان‌شناسی را تکرار کرد. ۹۷ درصدِ پژوهش‌های اصلی نتیجهٔ معنادارِ آماری داشتند؛ از تکرارها ۳۶ درصد."}
     why: {en: "Science checked itself in the open and published what it found. The question it left is still open.", fa: "علم خودش را آشکارا سنجید و آنچه را یافت منتشر کرد. پرسشی که به جا گذاشت هنوز باز است."}
     status: accepted
     weight: 1
-    src: [osc-2015]
+    src: [osc-2015, sep-osc]
 
 links:
+  - {from: seven-deer, to: maya-zero, kind: built_on, src: [deer, aldana], note: {en: "The 260-day count continued alongside the Long Count. Each Classic Maya Long Count date had a matching day in that cycle.", fa: "شمارش ۲۶۰ روزه در کنار گاه‌شماری بلند ادامه یافت. در دورهٔ کلاسیک مایا هر تاریخ در گاه‌شماری بلند روزی متناظر در آن چرخه داشت."}}
   - {from: brahmagupta, to: khwarizmi, kind: built_on, src: [mt-khwarizmi], note: {en: "Al-Khwarizmi described the Indian place-value numerals, zero included. The source read does not name Brahmagupta's book as his source.", fa: "خوارزمی رقم‌های هندی با ارزشِ مکانی و صفر را شرح داد. منبعِ خوانده‌شده کتابِ براهماگوپتا را منبعِ او نمی‌نامد."}}
   - {from: khwarizmi, to: khayyam, kind: built_on, src: [mt-khayyam, mt-khwarizmi], note: {en: "From the first book on algebra to a full classification of cubic equations.", fa: "از نخستین کتابِ جبر تا دسته‌بندیِ کاملِ معادله‌های درجهٔ سه."}}
-  - {from: aristarchus, to: copernicus, kind: accepted_later, src: [mt-aristarchus], note: {en: "MacTutor calls Aristarchus 'a little-known but often cited precursor of Copernicus'. The pages read do not say whether Copernicus used him.", fa: "مک‌توتر آریستارخوس را «پیشگامِ کمترشناخته ولی پُراستنادِ کوپرنیک» می‌نامد. صفحه‌های خوانده‌شده نمی‌گویند کوپرنیک از او بهره گرفت یا نه."}}
+  - {from: aristarchus, to: copernicus, kind: accepted_later, disputed: true, src: [mt-aristarchus, goldstein], note: {en: "Copernicus mentioned Aristarchus in a passage later crossed out. That leaves the question of influence open.", fa: "کوپرنیک در بخشی از دست‌نوشته که بعدها خط خورد از آریستارخوس نام برد. میزان تأثیر او روشن نیست."}}
   - {from: ptolemy, to: haytham, kind: challenged, src: [mt-haytham, sabra-haytham], note: {en: "In 'Doubts concerning Ptolemy' he is critical of Ptolemy's ideas, and his Optics replaced the theory of rays leaving the eye.", fa: "در «الشکوک علی بطلمیوس» از ایده‌های بطلمیوس انتقاد می‌کند، و «المناظر» جای نظریهٔ پرتوهایی را که از چشم بیرون می‌آیند گرفت."}}
   - {from: ptolemy, to: tusi, kind: challenged, src: [mt-tusi], note: {en: "Al-Tusi set out to remove what broke the rule of uniform circular motion.", fa: "طوسی خواست آنچه را با قاعدهٔ حرکتِ دایره‌ایِ یکنواخت نمی‌خواند کنار بگذارد."}}
   - {from: ptolemy, to: copernicus, kind: challenged, src: [mt-ptolemy, mt-copernicus], note: {en: "The Sun, not the Earth, near the centre.", fa: "خورشید، نه زمین، نزدیکِ مرکز."}}
@@ -1079,17 +1304,8 @@ today:
   - {lane: life, kind: question, href: {en: "/en/questions/", fa: "/en/questions/"}, short: {en: "Open research questions", fa: "پرسش‌های بازِ پژوهش"}, text: {en: "Open research questions", fa: "پرسش‌های بازِ پژوهش"}}
   - {lane: sky, kind: page, href: {en: "/en/problems/", fa: "/fa/problems/"}, short: {en: "Bring your own problem or doubt", fa: "مسئله یا تردیدِ خودتان را بیاورید"}, text: {en: "Bring a problem or a doubt of your own", fa: "مسئله یا تردیدِ خودتان را بیاورید"}}
 
-# What the sources read on 2026-12-18 did NOT confirm, so it is not in the file. A person should check these.
+# Remaining uncertainties after the 2026-12-19 checks.
 not_confirmed:
-  - "Ibn Sina, Canon of Medicine 'finished in 1025' (the vision page says 1025): MacTutor and the Stanford Encyclopedia give no year, only 'begun in Hamadan, completed in Isfahan' after 1022."
-  - "Al-Khwarizmi's algebra 'about 820' (the vision page): MacTutor gives no year, only that he worked under Caliph al-Mamun."
-  - "Ibn al-Haytham's Optics: no year in the two sources read."
-  - "Al-Biruni measuring the Earth at Nandana from a mountain: not in the MacTutor page read; only the value and 'triangulation'."
-  - "Shen Kuo: 1088 and the compass passage rest on the AAAS article; the original Chinese passage was not read."
-  - "Ibn al-Nafis 'about 1242': derived from 'at the age of twenty-nine' and a birth year of 1213 in the source."
-  - "Whether Copernicus knew of Aristarchus or used al-Tusi: the sources read call both open questions; the links say so."
-  - "Darwin and Wallace at the Linnean Society: the year (1858) is not on the page read, so it is not stated."
-  - "Marie Tharp's maps of 1957 and 1977: years not confirmed; only the 1952 rift valley is used."
-  - "Rosalind Franklin: that Watson was shown Photo 51 without her knowledge is not on the page read, so it is not stated."
-  - "Places left empty (null) were not on the pages read: Ibn al-Nafis, McClintock, Hess and Vine and Matthews, the Open Science Collaboration."
-  - "Britannica, the USGS 'This Dynamic Earth' pages and several nobelprize.org pages refused automated reading; the facts they would give were taken from the other sources listed or left out."
+  - "Optics, exact date disputed. William & Mary gives 1021, Falco and Weintz Allen give publication in 1028–1038."
+  - "Igbo-Ukwu casting dates remain disputed. The shrine textile does not date the manufacture of the bronzes."
+  - "Whether Copernicus drew on Aristarchus or al-Tusi remains open. Both links are marked disputed."
