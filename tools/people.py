@@ -8,12 +8,14 @@ records in the decision log by kind (graph), estimated hours (finances.json). On
 Fields the person hides in `show` are left out of the JSON. Only display_name is published, never a real name.
 """
 from collections import Counter, defaultdict
-import datetime, json, os, subprocess, sys
+import datetime, json, os, re, subprocess, sys
+from pathlib import Path
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import finances as fin  # noqa: E402
+from paper_history import PRIVATE  # noqa: E402
 
 
 def count_commits(repo):
@@ -28,118 +30,196 @@ def pages(slug):
     return sum(1 for r, _, fs in os.walk(d) for f in fs if f.endswith(".md")) if os.path.isdir(d) else 0
 
 
-def credit_trailers(paths):
-    """Read the final Git trailer block, allowing the project's draft suffix."""
-    if not os.path.exists(os.path.join(ROOT, ".git")):
+def public_text(value):
+    """Use the manuscript history redactions for prose from older public YAML too."""
+    return re.sub(r"\bu[0-9a-f]{6,}\b", "…", PRIVATE.sub("…", value), flags=re.I) if value else value
+
+
+def withheld(row):
+    return (any(row.get(k) for k in ("blind", "private", "draft", "withdrawn"))
+            or row.get("visibility", "public") != "public"
+            or row.get("status") in ("blind", "private", "withdrawn"))
+
+
+def catalogue(site):
+    """Same public project and paper sources as doors.py and papers.py, before their hooks."""
+    def read(path):
+        return (yaml.safe_load(path.read_text()) or {}) if path.exists() else {}
+
+    graph = read(site/"map/graph.yml")
+    projects = {p["slug"]: p for p in graph.get("projects", [])}
+    papers = read(site/"map/papers.yml")
+    for path in (site/"projects").glob("*/paper.yml"):
+        papers[path.parent.name] = read(path)
+    blocked = {slug for mapping in (projects, papers) for slug, row in mapping.items() if withheld(row)}
+
+    def allowed(slug):
+        return (isinstance(slug, str) and re.fullmatch("[a-z][a-z0-9-]*", slug)
+                and public_text(slug) == slug and "wlf" not in slug and slug not in blocked
+                and (not projects or slug in projects))
+
+    return projects, papers, allowed
+
+
+def git_work(allowed, legacy):
+    """One history scan. Keep only the public date, single project and explicit trailer credits."""
+    if not (Path(ROOT)/".git").exists():
+        return
+    if subprocess.run(["git", "-C", ROOT, "rev-parse", "--verify", "--quiet", "HEAD"],
+                      stdout=subprocess.DEVNULL).returncode:
         return
     history = subprocess.check_output(
-        ["git", "-C", ROOT, "log", "--no-merges", "-z", "--format=%B", "--grep=^Change: ",
-         "--", *paths, ":(exclude,icase)site/projects/*wlf*"], text=True, errors="replace")
-    for message in history.split("\0"):
+        ["git", "-C", ROOT, "log", "--no-merges", "--name-only", "-z", "--format=%x1e%as%x00%B",
+         "--grep=^Change: ", "--", "site/projects"], text=True, errors="replace")
+    for entry in history.split("\x1e")[1:]:
+        day, message, *paths = entry.split("\0")
+        slugs = {p.split("/")[2] for p in paths if p.lstrip().startswith("site/projects/")}
+        if len(slugs) != 1 or not allowed(slug := slugs.pop()):
+            continue
         body = message.rstrip().removesuffix("AI draft, not reviewed by a person.").rstrip()
         _, sep, block = body.rpartition("\n\n")
-        if not sep:
-            continue
         lines = block.splitlines()
-        if not all(": " in line for line in lines):
+        if not sep or not all(": " in line for line in lines):
             continue
         changes = [line[8:] for line in lines if line.startswith("Change: ")]
-        if len(changes) == 1:
-            yield changes[0], {tuple(line.split(": ", 1)) for line in lines}
-
-
-def pen_credits(slug):
-    """Legacy invitations have no account address. Scope exact public pens to this project."""
-    counts = defaultdict(Counter)
-    if "wlf" in slug.lower():
-        return counts
-    for change, trailers in credit_trailers([":(literal)site/projects/" + slug]):
-        # A stable credit takes precedence even for a deleted or renamed account.
-        if any(key == "Account-credit" for key, _ in trailers):
+        if len(changes) != 1:
             continue
-        if change == "accept":
-            for key, pen in trailers:
-                if key == "Suggested-by":
-                    counts[pen]["accepted"] += 1
-        if change in {"accept", "edit", "fix", "correct"}:
-            for pen in {v for k, v in trailers if k in {"Commented-by", "Reported-by"}}:
-                counts[pen]["comments"] += 1
-    return counts
+        change = changes[0]
+        trailers = {tuple(line.split(": ", 1)) for line in lines}
+        if any(k.lower() in ("blind", "private", "visibility") and v.lower() not in ("no", "false", "public")
+               for k, v in trailers):
+            continue
+        addresses = {v.strip() for k, v in trailers if k == "Account-credit"}
+        if addresses:
+            if change in ("accept", "comment"):
+                for handle in addresses:
+                    yield handle, "accepted" if change == "accept" else "comments", slug, day
+            continue
+        # GAPS-01: no automatic association of old pens with platform accounts.
+        for key, pen in trailers:
+            handle = legacy.get((slug, pen))
+            if handle and change == "accept" and key == "Suggested-by":
+                yield handle, "accepted", slug, day
+        if change in ("accept", "edit", "fix", "correct"):
+            for pen in {v for k, v in trailers if k in ("Commented-by", "Reported-by")}:
+                if handle := legacy.get((slug, pen)):
+                    yield handle, "comments", slug, day
 
 
-def contributions(records):
-    """Platform accounts are linked only by explicit public credit, never by pen name."""
-    counts = defaultdict(Counter)
-    for change, trailers in credit_trailers(["site/projects"]):
-        if change in {"accept", "comment"}:
-            kind = "accepted" if change == "accept" else "comments"
-            for key, handle in trailers:
-                if key == "Account-credit":
-                    counts[handle.strip()][kind] += 1
+def contributions(records, profiles, allowed):
+    credits = defaultdict(list)
+    names = Counter(y["display_name"] for y in profiles.values())
+    legacy = {(slug, y["display_name"]): handle for handle, y in profiles.items()
+              if not y.get("platform_account") and not y.get("former") and not y.get("ai") and names[y["display_name"]] == 1
+              for slug in y.get("projects") or []}
+    for handle, kind, slug, day in git_work(allowed, legacy):
+        if handle in profiles:
+            credits[handle].append(dict(kind=kind, project=slug, date=day))
     for record in records:
-        if "wlf" in (record.get("scope") or "").lower():
-            continue
+        slug = record.get("scope")
         handle = (record.get("fields") or {}).get("Contributor")
-        if isinstance(handle, str):
-            counts[handle]["comments" if record["kind"] == "comment" else "records"] += 1
-    return counts
+        if not isinstance(handle, str) or handle not in profiles or not allowed(slug) or withheld(record):
+            continue
+        day = str(record.get("date", ""))[:10]
+        try:
+            datetime.date.fromisoformat(day)
+        except ValueError:
+            day = ""
+        kind = "comments" if record["kind"] == "comment" else "records"
+        credits[handle].append(dict(kind=kind, project=slug, date=day))
+    return credits
 
 
 def main(argv):
-    dist = argv[0] if argv else os.path.join(ROOT, "site", "_build", "staging", "html")
-    api = os.path.join(dist, "api")
-    fj = json.load(open(os.path.join(api, "finances.json"))) if os.path.exists(os.path.join(api, "finances.json")) else {"projects": [], "settings": {}}
-    rj = json.load(open(os.path.join(api, "records.json"))) if os.path.exists(os.path.join(api, "records.json")) else {"records": []}
-    fp = {p["slug"]: p for p in fj["projects"]}
-    credits = contributions(rj["records"])
-    people, legacy, profiles = [], {}, {}
-    d = os.path.join(ROOT, "site", "people")
-    for f in sorted(os.listdir(d)):
-        if not f.endswith(".yml"): continue
-        with open(os.path.join(d, f), encoding="utf-8") as source:
-            profiles[f] = yaml.safe_load(source) or {}
-    pens = Counter(y.get("display_name") for y in profiles.values())
-    for f, y in profiles.items():
-        sh = y.get("show") or {}
-        on = lambda k: sh.get(k, True)
-        if not y.get("display_name"): sys.exit("people: %s needs display_name" % f)
+    dist = Path(argv[0]) if argv else Path(ROOT)/"site/_build/staging/html"
+    api = dist/"api"
+    site = Path(ROOT)/"site"
+
+    finances = api/"finances.json"
+    fp = {p["slug"]: p for p in json.loads(finances.read_text())["projects"]} if finances.exists() else {}
+    source = api/"records.json"
+    records = json.loads(source.read_text())["records"] if source.exists() else []
+    projects, papers, allowed = catalogue(site)
+    profiles = {}
+    # Descriptions of the named tools are separate from sign-in profiles and
+    # never participate in legacy pen attribution or the human records graph.
+    directory = site/"people"
+    for path in sorted([*directory.glob("*.yml"), *directory.glob("agents/*.yml")]):
+        y = yaml.safe_load(path.read_text()) or {}
+        if not y.get("display_name"):
+            raise ValueError("Missing display name")
+        if not withheld(y) and not (y.get("former") and y["display_name"] == "a former contributor"):
+            handle = y.get("id") or path.stem
+            if (handle in profiles or (path.parent.name == "agents" and not y.get("ai"))
+                    or not re.fullmatch(r"[a-z][a-z0-9-]*", handle) or public_text(handle) != handle):
+                raise ValueError("Invalid or duplicate public profile")
+            profiles[handle] = y
+    credits = contributions(records, profiles, allowed)
+    kinds = defaultdict(Counter)
+    for record in records:
+        if not withheld(record):
+            kinds[record.get("scope")][record["kind"]] += 1
+    people = []
+    for handle, y in profiles.items():
+        show = y.get("show") or {}
+
+        def on(key):
+            return show.get(key, True)
+
+        work = [w for w in credits[handle] if on("projects") and on("commits")
+                and (w["kind"] != "comments" or on("comments"))]
+        counts = Counter(w["kind"] for w in work)
+        slugs = dict.fromkeys(s for s in y.get("projects") or [] if on("projects") and allowed(s))
+        slugs.update({w["project"]: None for w in work if w["kind"] != "records"})
         projs = []
-        for slug in y.get("projects") or []:
-            repo = fin.repo_of(slug) if not y.get("platform_account") else None
-            recs = [r for r in rj["records"] if r.get("scope") == slug]
-            kinds = {}
-            for r in recs: kinds[r["kind"]] = kinds.get(r["kind"], 0) + 1
-            # language-free paths (the reader adds /en or /fa): the project home (K2) and that project's rows in the ledger (Costs door)
-            p = {"slug": slug, "title": (fp.get(slug) or {}).get("title") or slug, "page": (fp.get(slug) or {}).get("page"),
-                 "home": "/projects/%s/" % slug, "costs": "/finances/#fin-%s" % slug}
-            if on("commits") and repo: p["commits"] = count_commits(repo)
-            if on("pages"): p["pages"] = pages(slug)
-            if on("records"): p["records"] = kinds
-            if on("hours") and slug in fp: p["hours_estimate"] = fp[slug]["total"]["hours"]
+        for slug in slugs:
+            project = projects.get(slug, {})
+            f = fp.get(slug, {})
+            title = project.get("title") or f.get("title") or slug.replace("-", " ").capitalize()
+            p = dict(slug=slug, title=public_text(title), title_fa=public_text(project.get("title_fa")), page=f.get("page"),
+                     home=f"/projects/{slug}/", costs=f"/finances/#fin-{slug}")
+            if on("commits") and not y.get("platform_account") and (repo := fin.repo_of(slug)):
+                p["commits"] = count_commits(repo)
+            if on("pages"):
+                p["pages"] = pages(slug)
+            if on("records"):
+                p["records"] = kinds[slug]
+            if on("hours") and "hours" in f.get("total", {}):
+                p["hours_estimate"] = f["total"]["hours"]
+            if slug in papers:
+                paper = papers[slug]
+                url = paper.get("url", f"/en/papers/{slug}/")
+                if re.fullmatch(r"/en/(?:papers/)?[a-z0-9-]+/", url):
+                    p["paper"] = dict(title=public_text(paper.get("title", title)),
+                                      title_fa=public_text(paper.get("title_fa")), url=url)
             projs.append(p)
-        out = {"id": y.get("id") or f[:-4], "display_name": y["display_name"], "pseudonym": bool(y.get("pseudonym")),
-               "role": y.get("role") if on("role") else None, "about": (y.get("about") or None) if on("about") else None,
-               "projects": projs if on("projects") else [], "finances": on("finances")}
-        out["about_fa"] = y.get("about_fa") if on("about") else None
-        out["test"] = bool(y.get("test") or "test account" in (y.get("role") or "").lower())
-        out["former"] = bool(y.get("former"))
-        out["listed"] = bool(y.get("listed", True))
-        counts = credits[out["id"]].copy()
-        pen = y["display_name"]
-        if (not y.get("platform_account") and not out["former"] and pens[pen] == 1
-                and on("commits") and on("projects")):
-            for slug in set(y.get("projects") or []):
-                if slug not in legacy:
-                    legacy[slug] = pen_credits(slug)
-                counts.update(legacy[slug][pen])
-        out["contributions"] = {k: counts[k] for k in ("accepted", "comments", "records")}
+        roles = sorted({role for slug, role in (y.get("roles") or {}).items()
+                        if slug in slugs and role in ("author", "maintainer", "reviewer", "owner", "reader")})
+        joined = str(y.get("joined") or "")[:7]
+        out = dict(id=handle, display_name=y["display_name"], pseudonym=bool(y.get("pseudonym")),
+                   role=y.get("role") if on("role") else None, roles=roles if on("role") else [],
+                   about=y.get("about") if on("about") else None, about_fa=y.get("about_fa") if on("about") else None,
+                   languages=[v for v in ("fa", "en") if v in (y.get("languages") or [])] if on("languages") else [],
+                   joined=joined if on("joined") and re.fullmatch(r"\d{4}-\d{2}", joined) else "",
+                   active=max((w["date"] for w in work), default="") if on("active") else "",
+                   projects=projs, finances=on("finances"), ai=bool(y.get("ai")),
+                   test=bool(y.get("test") or "test account" in (y.get("role") or "").lower()),
+                   former=bool(y.get("former")), listed=bool(y.get("listed", True)),
+                   contributions={k: counts[k] for k in ("accepted", "comments", "records")},
+                   work=[w for w in work if w["kind"] != "records"])
+        if out["ai"] or out["test"]:
+            for key in ("model", "run_by"):
+                if y.get(key):
+                    out[key] = y[key]
+        for field in ("display_name", "role", "about", "about_fa", "model", "run_by"):
+            if field in out:
+                out[field] = public_text(out[field])
         people.append(out)
     data = {"generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "note": "Public profiles generated from the record. Only display_name is published; people choose what is shown.", "people": people}
-    os.makedirs(api, exist_ok=True)
-    with open(os.path.join(api, "people.json"), "w", encoding="utf-8") as output:
-        json.dump(data, output, indent=1, ensure_ascii=False)
-    print("people: wrote %s/people.json (%d people)" % (api, len(people)))
+    api.mkdir(parents=True, exist_ok=True)
+    (api/"people.json").write_text(json.dumps(data, ensure_ascii=False))
+    print("people: wrote public profiles")
 
 
 if __name__ == "__main__":

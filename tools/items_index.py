@@ -646,6 +646,13 @@ def options(rows,lang):
     return {k:v for k,v in choices.items() if v}
 
 
+def filter_controls(search,directory,tr):
+    return (f'<div hidden class="item-filter"><input name="q" type="search" placeholder="{search}" aria-label="{search}">'
+            f'<button class="mobile" id="filter">{tr("Filter")}</button><div id="options"></div></div>'
+            f'<dialog aria-label="{tr("Filter")}"><button id="apply"></button></dialog>'
+            f'<div id="chips"></div><a class="browse" href="{directory}">{tr("Browse by")}</a>')
+
+
 def lists(dist, rows, lang, name, totals, preview=False):
     base = f'/{lang}/{name}/'
     directory = base+'browse/'

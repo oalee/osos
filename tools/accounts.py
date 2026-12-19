@@ -25,8 +25,8 @@ def export(db, repo):
                                         "-c", "commit.gpgsign=false", *args], text=True, env=env)
     if Path(git("rev-parse", "--show-toplevel").strip()) != repo or git("status", "--porcelain"):
         raise ValueError("Use a clean dedicated checkout")
-    for uid, handle, name, about, fa, test, deleted, listed in db.execute(
-            "SELECT id,handle,display_name,about,about_fa,test,deleted,listed FROM accounts WHERE dirty AND NOT pending"):
+    for uid, handle, name, about, fa, test, deleted, listed, created, ai in db.execute(
+            "SELECT id,handle,display_name,about,about_fa,test,deleted,listed,created,ai FROM accounts WHERE dirty AND NOT pending"):
         if not ids.valid_handle(handle) or not ids.public(name, 60):
             raise ValueError("Invalid public account")
         path = repo/"site/people"/(handle+".yml")
@@ -34,9 +34,11 @@ def export(db, repo):
             raise ValueError("Unsafe profile destination")
         if path.exists() and not yaml.safe_load(path.read_text()).get("platform_account"):
             raise ValueError("Reserved profile")
+        roles = ids.public_roles(db, uid)
         data = dict(id=handle, platform_account=True, display_name=name, pseudonym=True, former=bool(deleted),
                     about=ids.biography(about), about_fa=ids.biography(fa), listed=bool(listed),
-                    projects=ids.public_projects(db, uid), test=bool(test),
+                    projects=sorted(roles), roles=roles, test=bool(test), ai=bool(ai),
+                    joined=time.strftime("%Y-%m", time.gmtime(created)),
                     role="Test account" if test else "Contributor",
                     show=dict(commits=True, pages=False, records=False, hours=False, finances=False))
         if deleted and name == ids.FORMER:
