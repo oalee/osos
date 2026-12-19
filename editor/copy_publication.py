@@ -225,7 +225,7 @@ def asset(sp, version, name):
     return result.stdout
 
 
-def initial_files(store, sp, version, title, intent):
+def original_credit(store, sp, version):
     original = source(sp, version)
     body = store.without_metadata(original)
     meta = {}
@@ -242,6 +242,12 @@ def initial_files(store, sp, version, title, intent):
     heading = re.match(r"^#\s+([^\n]+)", body.lstrip())
     original_title = safe_label(settings.get("title") or meta.get("title") or (heading and heading[1]))
     by = safe_label(settings.get("by") or meta.get("author"))
+    based = f'Based on “{original_title}”, version {version}, by {by}.'
+    return based, original_title, body, heading, meta, settings
+
+
+def initial_files(store, sp, version, title, intent):
+    based, original_title, body, heading, meta, settings = original_credit(store, sp, version)
     licence = meta.get("license") or settings.get("license")
     if (not isinstance(licence, str) or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9. +_-]{0,64}", licence)
             or (INTERNAL.search(licence) and not re.fullmatch(r"CC(?:0|-BY(?:-SA)?)-[1-9]\.[0-9]", licence))):
@@ -255,7 +261,6 @@ def initial_files(store, sp, version, title, intent):
         raise Refused(422, "Choose a title different from the original.", "عنوانی متفاوت از عنوان اصلی انتخاب کنید.")
     if heading:
         body = body.lstrip()[heading.end():].lstrip()
-    based = f'Based on “{original_title}”, version {version}, by {by}.'
     scan(store, title, intent, based, body, licence)
     readme = (f"# {title}\n\n{based}\n\nA separate paper. The original authors have not reviewed or approved it.\n\n"
               f"{intent}\n\nLicence: {licence}\n\nManuscript: paper.md\n")

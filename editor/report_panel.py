@@ -126,6 +126,9 @@ def read_review(row, author, user, t, form):
                         if answer["action"] == "changed" else t["unchanged"] + " · " + value) + "</p>"
     if not pending:
         body += f'<p>{t["approved"]}</p>'
+        if row["state"] == "approved":
+            body += (f'<a href="/en/papers/{esc(row["slug"])}/versions/#v{int(row["version"])}">'
+                     f'{t["view_credit"]}</a>')
     elif author and not remaining:
         body += form("reports", base + hidden(op="approve"), t["approve"])
     elif not author:

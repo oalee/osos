@@ -8,6 +8,9 @@ const words = {
   title: ['For you', 'برای شما'], waiting: ['Waiting for you', 'منتظر شما'], yours: ['Yours', 'کارهای شما'],
   sequential: ['Read proposals one at a time'], following: ['Following'], item: ['Item updated'],
   paper: ['Paper updated'],
+  answerReviews: ['Answer review points'], assessResults: ['Assess reproduction reports'],
+  decideWording: ['Decide which wording to accept'], resolveComment: ['Reply or resolve'],
+  firstDecision: ['Review access requests'],
   empty: ['Nothing is waiting for you.', 'چیزی منتظر شما نیست.'],
   none: ['Nothing here yet.', 'هنوز چیزی اینجا نیست.'],
   close: ['Close', 'بستن'], retry: ['Retry', 'تلاش دوباره'], refresh: ['Refresh', 'تازه‌سازی'],
@@ -16,11 +19,11 @@ const words = {
   firstLook: ['A moderator looks first.', 'یک ناظر نخست آن را می‌بیند.'],
   readChanges: ['Read what to change', 'ببینید چه باید تغییر کند'], decision: ['See the decision', 'دیدن تصمیم'],
   proposal: ['Proposal', 'پیشنهاد'], copy: ['Your copy', 'نسخهٔ شما'], behind: ['Your copy is behind', 'نسخهٔ شما عقب است'],
-  update: ['Update my copy', 'نسخه‌ام را به‌روز کن'], pending: ['Sent, waiting', 'فرستاده شد؛ در انتظار'],
+  update: ['Update my copy', 'نسخه‌ام را به‌روز کن'], pending: ['Waiting for the author to review the wording', 'فرستاده شد؛ در انتظار'],
   draft: ['Saved, not sent', 'ذخیره شده، فرستاده نشده'], unread: ['New', 'تازه'],
   change: ['Proposed change', 'تغییر پیشنهادی'], suggestion: ['Suggestion', 'پیشنهاد'],
   paragraph: ['Paragraph comment', 'نظر روی بند'], comment: ['Comment', 'نظر'],
-  asked: ['Asked you to look at a change'],
+  asked: ['Give a second opinion'],
   mention: ['Mentioned you', 'از شما نام برد'],
   discussion: ['Discussion', 'گفت‌وگو'], reply: ['Reply', 'پاسخ'], join: ['Join requests', 'درخواست‌های عضویت'],
   note: ['Private note', 'یادداشت خصوصی'], ai: ['An AI helped write this', 'هوش مصنوعی در نوشتن این متن کمک کرد'],
@@ -65,7 +68,11 @@ export function forYou({ api, el, wordParts, navigate, name, fa, count, review }
     count(n);
     trigger.textContent = w('title') + (n ? ' (' + n + ')' : '');
     if (show || (first && (n || data.undo?.length || data.errors.length || data.yours.some(x => x.read === false)))) {
-      if (first && !n && !data.errors.length && !data.undo?.length) page = 'yours';
+      if (!panel.open && n === 0 && !data.undo?.length &&
+          (first || data.yours.some(row => ['accepted','partial','declined','rejected','returned'].includes(row.state)))) {
+        page = 'yours';
+        sentOnly = false;
+      }
       render();
       if (!panel.open) panel.showModal();
     }
@@ -88,7 +95,7 @@ export function forYou({ api, el, wordParts, navigate, name, fa, count, review }
       line((data.errors.length ? 'Count unavailable' : waitingCount() + ' waiting') + ' · ' + data.late + ' past the ' + data.days + '-day promise' +
         (rows.length ? ' · oldest ' + rows[0].day : '')),
       el('div', { class: 'fy-columns' }, lanes, list, pane), footer);
-    for (const [key, title] of [['reviews', 'Reviews'], ['results', 'Results']]) {
+    for (const [key, title] of [['reviews', w('answerReviews')], ['results', w('assessResults')]]) {
       const n = data.paper_reports?.[key];
       if (n) area.prepend(el('a', { href: '/account/#' + key }, title + ' · ' + n));
     }
@@ -219,8 +226,10 @@ export function forYou({ api, el, wordParts, navigate, name, fa, count, review }
       pane.replaceChildren(line(shown.length ? 'Open a group to review it.' : 'Nothing waiting here.'));
       if (!waitingCount() && !data.errors.length) pane.replaceChildren(line('Nothing is waiting.' +
         (data.last ? ' Last answer ' + data.last + '.' : '')));
+      const decision = {change:'decideWording', suggestion:'decideWording', comment:'resolveComment',
+        paragraph:'resolveComment', join:'firstDecision', appeal:'asked'};
       for (const row of shown) {
-        const b = button([row.test && (fa ? 'آزمایشی' : w('testAccount')), row.kind, '×' + row.size, row.ai && 'AI-assisted ' + row.ai]
+        const b = button([row.test && (fa ? 'آزمایشی' : w('testAccount')), decision[row.kind] ? w(decision[row.kind]) : row.kind, '×' + row.size, row.ai && 'AI-assisted ' + row.ai]
           .filter(Boolean).join(' · '), () => reviewGroup(row, b));
         b.className = 'for-you-row';
         b.append(el('span', { dir: 'auto' }, row.title),

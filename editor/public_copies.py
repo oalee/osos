@@ -265,6 +265,15 @@ class Page:
 
         if not c and self.own:
             html = "<h1>" + t("Start your own paper from this", "مقالهٔ خودتان را از این آغاز کنید") + "</h1>"
+            html += "<p><strong>" + t("You own the new paper and decide which changes to accept. This sends no changes to the original.") + "</strong></p>"
+            try:
+                based = pub.original_credit(self.store, self.sp, self.current)[0]
+                pub.scan(self.store, based)
+                credit = escape(based)
+            except (pub.Refused, proposals.Refused, OSError):
+                credit = t("Check the original authors and licence before starting.")
+            html += '<p dir="auto">' + link(self.root + "versions/#v" + str(self.current),
+                                            t("Original credit for the latest version")) + " · " + credit + "</p>"
             if self.public:
                 html += link("../make/", t("To improve this paper, make a copy", "برای بهبود همین مقاله نسخه بسازید"))
             html += "<p>" + t(

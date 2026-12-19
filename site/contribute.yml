@@ -56,6 +56,7 @@ en:
     save_answer: Save answer
     approve: Approve this report for publication
     approved: Approved for publication
+    view_credit: Check review credit on this version after publication
     tally: "Changed · {changed}. Unchanged · {unchanged}. Awaiting an answer · {waiting}."
     again: Look again at the changed points
     by: Reviewed by

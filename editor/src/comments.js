@@ -92,8 +92,9 @@ export function openComments(id, author, api, el, options) {
         const saved = await api('api/comments?id=' + encodeURIComponent(id));
         result.threads.push(...saved.threads);
       }
-      notice.textContent = held ? (language === 'fa' ? 'در صندوق خصوصی نویسنده است.' : 'Sent to the author’s private inbox.') : '';
+      notice.textContent = '';
       render(result);
+      if (held) notice.textContent = (language === 'fa' ? 'در صندوق خصوصی نویسنده است.' : options.translate('Waiting for a first look by a moderator. Your comment is still private.'));
     } catch (error) {
       notice.textContent = error.status === 429 ? error.message : w.failed;
       notice.append(' ', button(w.retry, () => load()));

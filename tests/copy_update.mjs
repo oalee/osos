@@ -33,7 +33,10 @@ for (const w of [words.en, words.fa]) {
     both: [{n: 3, mine: 'من', paper: '<b>paper</b>'}, {n: 4, mine: 'B', paper: 'C'}]};
   for (const [label, expected] of [[w.takePaper, 'paper'], [w.keepMine, 'mine'], [w.combine, {text: 'final'}]]) {
     let saved;
-    const dialog = updateDialog(el, w, plan, async choices => { saved = choices; }, String);
+    const dialog = updateDialog(el, w, plan, async choices => { saved = choices; }, String, 'Birds · Copy by Maple');
+    const heading = dialog.querySelectorAll('h3')[0];
+    assert.equal(heading.querySelectorAll('bdi')[0].children[0], 'Birds · Copy by Maple');
+    assert.equal(dialog.querySelectorAll('p')[0].children[0], w.copyOnly);
     assert.equal(dialog.querySelectorAll('details').length, 2);
     assert.equal(dialog.querySelectorAll('b').length, 0);
     const buttons = dialog.querySelectorAll('button');
@@ -56,7 +59,7 @@ for (const w of [words.en, words.fa]) {
     assert.deepEqual(saved, [expected, 'mine']);
     assert.ok(dialog.removed);
   }
-  const clean = updateDialog(el, w, {...plan, both: []}, async choices => assert.deepEqual(choices, []), String);
+  const clean = updateDialog(el, w, {...plan, both: []}, async choices => assert.deepEqual(choices, []), String, 'Copy by Maple');
   const finish = clean.querySelectorAll('button').find(b => b.children[0] === w.finishUpdate);
   assert.equal(finish.disabled, false);
   await finish.click();

@@ -38,6 +38,8 @@ for (const screen in en) {
 // requiring the entire existing dictionary and all fourteen translated screens.
 const paused = new Set(['Accepted changes', 'Released in version ', 'Accepted, not yet released',
   'Proposal ', 'Nothing here yet.', 'Could not load accepted changes.', 'Write together',
+  'Waiting for a first look by a moderator', 'Waiting for a first look by a moderator.',
+  'Waiting for the author to review the wording', 'Checks pending…', 'Checks unavailable. Try again later.',
   'Test account', 'Your profile', 'Dashboard · decisions', 'Invites']);
 const runtime = fs.readFileSync('editor/src/i18n.js', 'utf8')
   .replace("import fa from './fa.json';", '').replaceAll('export ', '');

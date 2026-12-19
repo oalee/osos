@@ -304,7 +304,7 @@ def heading(lang, slug, change, state, accepted, count, tabs, tab, *, code=False
 
     words = {
         "held": t("Held for a first look", "در انتظار نگاه نخست"),
-        "open": t("Sent, waiting", "فرستاده شد؛ در انتظار"),
+        "open": t("Sent, waiting" if code else "Waiting for the author to review the wording", "فرستاده شد؛ در انتظار"),
         "returned": t("Returned to you", "به شما برگردانده شد"),
         "withdrawn": t("Taken back", "پس گرفته شد"),
         "partial": t("Accepted in part", "بخشی از آن پذیرفته شد"),
@@ -341,7 +341,9 @@ def heading(lang, slug, change, state, accepted, count, tabs, tab, *, code=False
     if change.get("ai"):
         page += "<p>" + t("An AI helped write this", "هوش مصنوعی در نوشتن این متن کمک کرد") + "</p>"
     if results:
-        words["checks"] += " " + num(sum(results.values())) + "/" + num(len(results))
+        words["checks"] += " " + num(sum(bool(v) for v in results.values())) + "/" + num(len(results))
+    elif not code:
+        words["checks"] += " · " + (t("Unavailable") if results is None else t("Pending"))
     page += "<nav>"
     for key in tabs:
         active = ' aria-current="page"' if key == tab else ""
@@ -362,7 +364,7 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
     tabs = tuple(key for key in TABS if key in ("changes", "checks")
                  or key == "discussion" and (discussion or rounds and private)
                  or key == "rounds" and rounds and not public)
-    results = {}
+    results = None
     if role in ("sender", "author") and features.enabled(store.cfg, "proposal_checks"):
         results = proposal_checks.submitted(store, fid, change, rows)
     page, tab, t, num, words = heading(lang, slug, change, state, accepted, count, tabs, tab, results=results, paragraph_count=len(rows))
@@ -386,11 +388,17 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
         for item in release_status.listing(sp, threads):
             if item["number"] != change["number"]:
                 continue
-            result = (t("Released in version ") + num(item["version"])
-                      if item["version"] else t("Accepted, not yet released"))
+            version = item["version"]
+            result = (f'<a href="/en/papers/{slug}/versions/#v{version}">' +
+                      t("Released in version ") + num(version) + "</a>"
+                      if version else t("Accepted, not yet released"))
             steps.append(("", t("Paragraph", "بند") + " " + num(item["paragraph"]) + " · " + result))
     elif not features.enabled(store.cfg, "release_status") and type(change.get("released_version")) is int and accepted:
-        steps.append(("", t("In the paper since version ", "از نگارش ") + num(change["released_version"])))
+        version = change["released_version"]
+        label = t("In the paper since version ", "از نگارش ") + num(version)
+        if version > 0 and slug != plain_texts.SLUG:
+            label = f'<a href="/en/papers/{slug}/versions/#v{version}">{label}</a>'
+        steps.append(("", label))
 
     def card(n, old, new, result=""):
         return (f'<article><h2>{t("Paragraph", "بند")} {num(n)}</h2>'
@@ -446,11 +454,22 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
         page += "<ul>"
         version = store.review_papers[fid.partition("/")[0]].get("released_version")
         for line in proposal_checks.lines(results, lang, version):
-            mark = t("Pass", "تأیید") if line["passed"] else t("Check", "نیاز به بررسی")
-            page += f'<li data-check="{line["check"]}"><b>{mark}</b> · {escape(line["text"])}</li>'
+            mark = (t("Unavailable") if line.get("unavailable") else
+                    t("Pass", "تأیید") if line["passed"] else t("Failed", "نیاز به بررسی"))
+            page += f'<li data-check="{line["check"]}"><b>{mark}</b> · {escape(line["text"])}'
+            if (line["check"] == "version" and not line["passed"] and role == "sender"
+                    and features.enabled(store.cfg, "copy_updates") and type(version) is int):
+                copy = proposals.load(store.review_dir).get(change.get("copy"), {})
+                if (copy.get("uid") == user["id"] and copy.get("branch") == change.get("branch")
+                        and copy.get("slug") == slug and type(copy.get("base_version")) is int
+                        and 0 < copy["base_version"] < version):
+                    page += f' <a href="/edit/?lang={lang}&amp;update=1#copy={slug}">{t("Update my copy")}</a>'
+            page += "</li>"
         page += "</ul>"
+    elif results is not None:
+        page += "<p>" + t("Checks pending. Reload this page to see the results.") + "</p>"
     else:
-        page += "<p>" + t("No check results are available.", "نتیجهٔ بررسی‌ها در دسترس نیست.") + "</p>"
+        page += "<p>" + t("Checks are unavailable here. You have nothing to do.", "نتیجهٔ بررسی‌ها در دسترس نیست.") + "</p>"
     if role == "author" and state == "open":
         page += f'<a href="/edit/?lang={lang}#review={slug}">{t("Review in editor", "بررسی در ویرایشگر")}</a>'
     if role in ("sender", "contributor") and state == "returned":

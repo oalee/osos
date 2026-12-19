@@ -11,7 +11,7 @@ export function updateNotice(el, w, state, start, undo) {
   return notice;
 }
 
-export function updateDialog(el, w, plan, finish, errorMessage) {
+export function updateDialog(el, w, plan, finish, errorMessage, copyName) {
   const dialog = el('dialog', { class: 'modal copy-update', 'aria-labelledby': 'update-title' });
   const choices = Array(plan.both.length).fill(null);
   const number = n => w.paragraph + ' ' + n;
@@ -30,7 +30,7 @@ export function updateDialog(el, w, plan, finish, errorMessage) {
     go.disabled = busy || n > 0;
     left.textContent = n ? w.choicesLeft.replace('{n}', n) : '';
   }
-  dialog.append(el('h3', { id: 'update-title' }, w.updateCopy),
+  dialog.append(el('h3', { id: 'update-title' }, w.updateCopy, ' · ', el('bdi', {}, copyName)),
     el('small', {}, w.software, ' ', el('bdi', { dir: 'ltr' }, 'sync fork · merge upstream')),
     el('p', {}, w.copyOnly), list(w.paperChanges, plan.paper), list(w.keptChanges, plan.mine));
   plan.both.forEach((row, i) => {

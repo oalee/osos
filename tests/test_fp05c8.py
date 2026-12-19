@@ -99,7 +99,7 @@ class Checks(Fixture):
         self.text = "A later save."
         for who in (SENDER, OWNER):
             page = self.call(who, PAGE + "?tab=checks")
-            self.assertEqual(page.count("<b>Check</b>"), 3)
+            self.assertEqual(page.count("<b>Failed</b>"), 3)
             self.assertIn("Checks 4/7", page)
             for hidden in ("privateword", "unusedsecret", "@missing", "/fixture", "head-"):
                 self.assertNotIn(hidden, page)
@@ -274,7 +274,9 @@ class Accounts(unittest.TestCase):
             git.return_value.stdout = "head"
             self.request(self.b, "copy", dict(data, title="@private"), 422)
             ticket = self.request(self.b, "copy", data)["id"]
-            self.assertIn("Paper preview builds", owner.send("/account/inbox/")[2])
+            queue = owner.send("/account/inbox/")[2]
+            self.assertIn("Paper preview builds", queue)
+            self.assertIn("Send to paragraph review", queue)
             self.assertTrue(all(x["passed"] for x in self.request(self.b, "proposal?id=" + ticket)["checks"]))
             self.decide(owner, "accept", ticket=ticket)
             self.assertIn("Checks 7/7", owner.send("/en/papers/first/changes/1/?tab=checks")[2])

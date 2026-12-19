@@ -73,11 +73,12 @@ def inbox_summary(store, user):
         if not view["errors"]:
             groups = result["groups"]
             for row in view["waiting"]:
-                key = row["kind"]
+                key = "opinion" if row.get("state") == "asked" else row["kind"]
                 groups[key] = groups.get(key, 0) + row.get("size", 1)
             for key, n in view.get("paper_reports", {}).items():
                 groups[key] = groups.get(key, 0) + n
             result["waiting"] = inbox.waiting_count(view)
+            result["yours"] = view.get("yours", [])
     except (OSError, ValueError, KeyError, TypeError, sqlite3.Error):
         pass
     return result
@@ -557,10 +558,34 @@ def page(request, route, store, api_error):
             body += '<p role="alert">' + t("Waiting count unavailable. Open the inbox to retry.") + '</p>'
         else:
             body += f'<h2>{caption} · {total}</h2><ul>'
+            labels = {"change": t("Decide which wording to accept"), "suggestion": t("Review suggested wording"),
+                      "opinion": t("Give a second opinion"), "appeal": t("Give a second opinion on an appeal"),
+                      "reviews": t("Answer review points"),
+                      "results": t("Assess reproduction reports"), "join": t("Review access requests"),
+                      "comment": t("Reply to or resolve comments"), "paragraph": t("Reply to or resolve paragraph comments")}
             for kind, count in sorted(summary["groups"].items()):
                 if count:
-                    body += f'<li>{esc(t(kind.replace("_", " ").capitalize()))} · {count}</li>'
+                    text = esc(labels.get(kind) or t(kind.replace("_", " ").capitalize()))
+                    if kind in ("reviews", "results"):
+                        text = f'<a href="/account/{suffix}#{kind}">{text}</a>'
+                    body += f'<li>{text} · {count}</li>'
             body += '</ul>'
+            states = {"accepted": t("Accepted"), "partial": t("Accepted in part"),
+                      "declined": t("Not accepted"), "rejected": t("Not accepted"),
+                      "returned": t("Returned for changes")}
+            recent = [row for row in summary["yours"] if row.get("state") in states][:5]
+            if recent:
+                body += '<h2>' + t("Decisions on your work") + '</h2><ul>'
+                for row in recent:
+                    text = states[row["state"]] + ' · <bdi>' + esc(row.get("summary") or row["paper"]) + '</bdi>'
+                    if row.get("number") and row.get("slug") and row["slug"] != plain_texts.SLUG:
+                        text = f'<a href="/edit/{lang}/papers/{esc(row["slug"])}/changes/{row["number"]}/">{text}</a>'
+                    body += '<li>' + text + '</li>'
+                body += '</ul>'
+        if contributions.moderators(store, user):
+            body += link("inbox", t("First look · admit or dismiss contributions")) + " · "
+        if report_panel.enabled(store) and "reviewer" in report_panel.grants(store, user).values():
+            body += f'<a href="/account/{suffix}#reviews">' + t("Your reviews and credit") + '</a> · '
         label = t("Open the dashboard") if summary["dashboard"] else t("Open my inbox")
         body += f'<a href="/edit/inbox/{suffix}">{label}</a> · ' + link("", settings)
     elif action == "copy":
@@ -685,6 +710,9 @@ def page(request, route, store, api_error):
         else:
             title = t("Your contributions")
             body = personal_inbox(store, user, t, lang) + link("", settings)
+        import inbox
+        if inbox.available(store, user):
+            body += f'<p><a href="/edit/inbox/{suffix}">' + t("Review admitted proposals and decide which wording to accept") + '</a></p>'
     elif action == "password":
         title, body = change, form_html(action, current + new, change)
     elif action == "delete":
@@ -891,10 +919,14 @@ def moderation(queue, scopes, t, field, form_html, store, lang, has_copies=False
     def hidden(key, value):
         return f'<input type="hidden" name="{key}" value="{esc(value)}">'
 
-    def controls(ops):
+    def controls(ops, kind=None):
         names = dict(accept=t("Accept for review", "پذیرش برای بررسی"),
                      decline=t("Dismiss", "کنار گذاشتن"), block=t("Block account", "مسدود کردن حساب"),
                      remove=t("Remove all from this account", "حذف همهٔ مشارکت‌های این حساب"))
+        if kind in ("comment", "reply"):
+            names["accept"] = t("Show in member discussion")
+        elif kind == "proposal":
+            names["accept"] = t("Send to paragraph review")
         return "".join('<label><input type="radio" name="operation" value="' + op +
                        '" required>' + names[op] + '</label>' for op in ops) + field(
                            "reason", t("Reason", "دلیل") + (t(" (optional for acceptance)") if "accept" in ops else ""),
@@ -903,7 +935,8 @@ def moderation(queue, scopes, t, field, form_html, store, lang, has_copies=False
     def scope_name(scope):
         return t("Whole site", "کل سایت") if scope == "*" else esc(scope)
 
-    body = '<p>' + t("Accepted comments appear in member discussion. Changes go to paragraph review. Removing work cannot erase published history.",
+    body = '<h2>' + t("First look · admit or dismiss contributions") + '</h2>'
+    body += '<p>' + t("Accepted comments appear in member discussion. Changes go to paragraph review. Removing work cannot erase published history.",
                      "نظرهای پذیرفته‌شده در گفت‌وگوی اعضا دیده می‌شوند. تغییرها برای بررسی بندها می‌روند. حذف مشارکت‌ها تاریخچهٔ منتشرشده را پاک نمی‌کند.") + '</p>'
     confirm = t("Confirm decision", "تأیید تصمیم")
     for ticket, handle, project, kind, first, raw, test in queue:
@@ -931,7 +964,7 @@ def moderation(queue, scopes, t, field, form_html, store, lang, has_copies=False
         if kind != "report":
             ops.insert(0, "accept")
         body += form_html("inbox", hidden("ticket", ticket) + hidden("project", project)
-                          + hidden("handle", handle) + controls(ops), confirm) + '</article>'
+                          + hidden("handle", handle) + controls(ops, kind), confirm) + '</article>'
     if not queue and not has_copies:
         body += '<p>' + t("Nothing waiting.", "موردی در انتظار نیست.") + '</p>'
     options = "".join(f'<option value="{esc(s)}">{scope_name(s)}</option>' for s in sorted(scopes))

@@ -103,3 +103,12 @@ for (const reviewer of [false, true]) for (const allowed of [false, true]) {
   assert.equal(panels, Number(allowed));
   assert.equal(S.draft?.quote, allowed ? undefined : 'Water');
 }
+
+const held = async (_, data) => data ? {held:true} :
+  {paragraphs:[{id:'one', text:'Water flows.'}], threads:[]};
+openComments(id, false, held, el, {words, cursor:{paragraph:'Water flows.'},
+  language:'en', translate:s=>s, dirty:()=>false});
+await tick();
+const panel = document.body.children.at(-1);
+await panel.children.at(-1).children.at(-1).onclick();
+assert.match(panel.children[2].textContent, /Waiting for a first look by a moderator/);

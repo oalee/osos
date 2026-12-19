@@ -929,7 +929,9 @@ async function refreshCopyState() {
     const outcomes = rows.flatMap(x => c.request.paragraphs.find(p => p.key === x.key)?.sentences || [x]);
     const n = state => outcomes.filter(x => x.state === state).length;
     const counts = c.request.status === 'returned' ? ui('Changes requested') + ' · ' + c.request.reason :
-      c.request.held ? ui('Held for a first look') : ui`${n('accepted')} accepted, ${n('declined')} declined, ${n('waiting')} waiting`;
+      c.request.held ? ui('Waiting for a first look by a moderator') :
+      n('waiting') && !n('accepted') && !n('declined') ? ui('Waiting for the author to review the wording') :
+      ui`${n('accepted')} accepted, ${n('declined')} declined, ${n('waiting')} waiting`;
     const details = el('details', { class: 'outcomes' }, el('summary', {}, counts),
       ...rows.map(x => el('p', { dir: 'auto' }, el('b', {}, x.label), ' · ', x.after || ui('Removed: ') + x.before)));
     const previous = box.querySelector('details');
@@ -967,7 +969,8 @@ async function updateMyCopy(save) {
     const plan = await request({ action: 'preview' });
     if (S.id !== id) return;
     const dialog = updateDialog(el, words, plan,
-      choices => apply({ action: 'finish', fingerprint: plan.fingerprint, choices }), updateError);
+      choices => apply({ action: 'finish', fingerprint: plan.fingerprint, choices }), updateError,
+      S.copy.of + ' · ' + label);
     document.body.append(dialog);
     dialog.showModal();
   } catch (e) {
@@ -1097,14 +1100,16 @@ async function openSendForm() {
     const none = claims.findIndex((x) => !x.paragraphs.length);
     if (none >= 0) return fail(ui('Choose at least one paragraph for this claim.'), rows[none].querySelector('.cl-paras input'));
     go.disabled = true;
+    let checking;
     try {
       const payload = { lang, checked_source: checked?.checked, fixes: fixes?.value || undefined, copy: S.copy.label, fingerprint: c.fingerprint, title: title?.value, summary: summary.value, wording_only: wording.checked, claims, affects: [...form.querySelectorAll('.fr-aff:checked')].map((i) => i.value), ai: ai.checked, ai_model: ai.checked ? aiModel.value : '' };
       const signature = JSON.stringify(payload);
       if (checkFirst && reviewed !== signature) {
-        const before = generation;
+        checking = generation;
+        checks.replaceChildren(el('li', {}, ui('Checks pending…')));
         const response = await api('api/copy', { ...payload, action: 'check' });
         go.disabled = false;
-        if (generation !== before) return;
+        if (generation !== checking) return;
         checks.replaceChildren(...response.checks.map(line =>
           el('li', {}, (line.passed ? '✓ ' : '⚠ ') + line.text)));
         if (response.checks.find(line => line.check === 'privacy')?.passed) {
@@ -1116,9 +1121,10 @@ async function openSendForm() {
       }
       const r = await api('api/copy', { ...payload, action: 'send' });
       closeModal();
-      toast((isPlain() ? ui('Sent, waiting') : r.held ? (lang === 'fa' ? 'در صندوق خصوصی نویسنده است.' : 'Sent to the author’s private inbox.') : isPaper() ? ui('Sent. The author will read it and decide; everyone invited to this paper can see it.') : ui('Sent. Other guests can now read it and decide.')) + (r.both_wordings ? ui` ${r.both_wordings} paragraph${r.both_wordings > 1 ? 's were' : ' was'} also changed in the text since your copy was made; they see both wordings.` : '') + (r.unmapped ? ui` ${r.unmapped} claim link${r.unmapped > 1 ? 's point' : ' points'} to a paragraph that needs no decision.` : '') + (r.unplaced ? ui` ${r.unplaced} could not be placed in the text and is listed on its own.` : ''), 'ok', { label: isPaper() ? words.status : ui('Try reviewing your change'), fn: isPaper() ? () => window.open(statusUrl(r), '_blank', 'noopener') : tryReviewing });
+      toast((isPlain() ? ui('Sent, waiting') : r.held ? (lang === 'fa' ? 'در صندوق خصوصی نویسنده است.' : ui('Waiting for a first look by a moderator.')) : isPaper() ? ui('Sent. The author will read it and decide; everyone invited to this paper can see it.') : ui('Sent. Other guests can now read it and decide.')) + (r.both_wordings ? ui` ${r.both_wordings} paragraph${r.both_wordings > 1 ? 's were' : ' was'} also changed in the text since your copy was made; they see both wordings.` : '') + (r.unmapped ? ui` ${r.unmapped} claim link${r.unmapped > 1 ? 's point' : ' points'} to a paragraph that needs no decision.` : '') + (r.unplaced ? ui` ${r.unplaced} could not be placed in the text and is listed on its own.` : ''), 'ok', { label: isPaper() ? words.status : ui('Try reviewing your change'), fn: isPaper() ? () => window.open(statusUrl(r), '_blank', 'noopener') : tryReviewing });
       refreshCopyState();
     } catch (e2) {
+      if (checking === generation) checks.replaceChildren(el('li', {}, ui('Checks unavailable. Try again later.')));
       go.disabled = false;
       const index = e2.data?.source_index;
       if (Number.isInteger(index) && rows[index]?.isConnected) {
@@ -2080,7 +2086,9 @@ async function proposalPage(id) {
     el('h2', { dir: 'auto' }, request.summary));
   if (request.checks) page.append(el('ul', {}, ...request.checks.map(line =>
     el('li', {}, (line.passed ? '✓ ' : '⚠ ') + line.text))));
-  if (request.held) page.append(el('strong', {}, ui('Held for a first look')));
+  if (request.held) page.append(el('strong', {}, ui('Waiting for a first look by a moderator')));
+  else if (request.paragraphs.some(row => row.state === 'open'))
+    page.append(el('strong', {}, ui('Waiting for the author to review the wording')));
   for (const row of request.paragraphs) {
     const comparison = el('div', { class: 'proposal-diff' });
     comparison.innerHTML = renderProseDiff(row.before, row.after, ui, lang);
@@ -2329,8 +2337,14 @@ async function start() {
   if (S.me.features?.proposal_pages) {
     const slug = location.hash.split('=')[1];
     const grant = S.me.proposals;
-    if (location.hash.startsWith('#copy=') && grant?.slug === slug && grant.copy)
-      return openFile(grant.copy + '/' + grant.doc);
+    if (location.hash.startsWith('#copy=') && grant?.slug === slug && grant.copy) {
+      const id = grant.copy + '/' + grant.doc;
+      // Opening the file replaces the address with the ordinary copy link.
+      const preview = S.me.features?.copy_updates && new URLSearchParams(location.search).get('update') === '1';
+      if (await openFile(id) !== false && preview && S.id === id && isCopy())
+        return updateMyCopy();
+      return;
+    }
     if (location.hash.startsWith('#review=')) {
       const file = S.files.find(f => f.proposal_slug === slug);
       if (file && await openFile(file.id) !== false) return openChanges();

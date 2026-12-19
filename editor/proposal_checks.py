@@ -33,9 +33,13 @@ def lines(results, lang, version=None):
     for key, passed in results.items():
         success, remedy = WORDS[key]
         text = (success if passed else remedy)[lang == "fa"]
+        if passed is None:
+            text = "Privacy check unavailable. Try again later."
         if key == "version" and type(version) is int:
             text += (" · نگارش " if lang == "fa" else " · Version ") + str(version)
-        output.append(dict(check=key, passed=passed, text=text))
+        output.append(dict(check=key, passed=bool(passed), text=text))
+        if passed is None:
+            output[-1]["unavailable"] = True
     return output
 
 
@@ -54,9 +58,9 @@ def evaluate(store, fid, text, form, base_version):
     fields = [text, form.get("summary"), form.get("title"), form.get("ai_model")]
     fields.extend(c.get(k) for c in claims for k in ("statement", "source", "source_url", "settle"))
     try:
-        private_ok = store.privacy_ready() and not any(store.privacy_warn(v) for v in fields if v)
+        private_ok = not any(store.privacy_warn(v) for v in fields if v) if store.privacy_ready() else None
     except Exception:
-        private_ok = False
+        private_ok = None
     try:
         from papers import manuscript
         html = manuscript(text)
