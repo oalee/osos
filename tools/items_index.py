@@ -179,12 +179,33 @@ def duplicates(rows, detail):
         if not target or target is r or target['kind'] != r['kind'] or detail[target['url']].get('same_as'):
             raise ValueError('Duplicate must identify an original item of the same kind')
         r.update(state='aside',status='duplicate',needs=[])
-        target['counts']['metoo'] += r['counts']['metoo']
-        for left,right in ((r,target),(target,r)):
-            links = detail[left['url']]['links']
-            if right not in links:
-                links.append(right)
-            left['counts']['linked'] = len(links)
+        target.setdefault('aliases',[]).append([r['title'],r['title_fa']])
+        target.setdefault('alias_urls',[]).append(r['url'])
+        for counter in ('metoo','replies'):
+            target['counts'][counter] += r['counts'][counter]
+        detail[r['url']]['canonical'] = target
+        source = detail[r['url']]
+        destination = detail[target['url']]
+        destination['links'].extend(source['links'])
+        if source.get('proposed'):
+            destination.setdefault('proposed',set()).update(source['proposed'])
+    # Resolve incoming links too. The canonical page must never refer to itself
+    # through an alias, and a suggested relationship must keep its warning.
+    for r in by_id.values():
+        d = detail[r['url']]
+        if 'canonical' in d:
+            d['links'] = [d['canonical']]
+        else:
+            distinct = {}
+            for linked in d['links']:
+                original = detail.get(linked['url'],{}).get('canonical',linked)
+                if original is r:
+                    continue
+                if linked['url'] in d.get('proposed',()):
+                    d['proposed'].add(original['url'])
+                distinct[original['url']] = original
+            d['links'] = list(distinct.values())
+        r['counts']['linked'] = len(d['links'])
 
 
 def collect(dist):
@@ -477,13 +498,20 @@ def display_day(day, lang):
     return f'{year}/{month:02}/{day+1:02}'.translate(str.maketrans('0123456789','۰۱۲۳۴۵۶۷۸۹'))
 
 
+THEME = ('<script>try{var theme=localStorage.getItem("osos.theme");'
+         'if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch(e){}</script>')
+SHELL = '<link rel="stylesheet" href="/en/_app/shell.css">'
+BAR = '<link rel="stylesheet" href="/assets/osos-topbar.css"><script src="/assets/osos-topbar.js" defer></script>'
+ASSETS = ('<link rel="stylesheet" href="/en/_app/items.css">'
+          '<script defer src="/en/_app/items.js"></script><script defer src="/en/_app/item-browse.js"></script>')
+
+
 def document(lang, title, body, mirror=None):
     direction = 'rtl' if lang == 'fa' else 'ltr'
     alternate = f'<link rel="alternate" hreflang="{mirror[1:3]}" href="{esc(mirror)}">' if mirror else ''
     return f'''<!doctype html><html lang="{lang}" dir="{direction}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-{alternate}<title>{esc(title)} · OSOS</title><link rel="stylesheet" href="/en/_app/items.css">
-<script defer src="/en/_app/items.js"></script></head><body>
+{alternate}<title>{esc(title)} · OSOS</title>{THEME}{SHELL}{BAR}{ASSETS}</head><body>
 <main id="main" class="items">{body}</main></body></html>'''
 
 
@@ -623,18 +651,19 @@ def lists(dist, rows, lang, name, totals, preview=False):
     def tr(s):
         return label(lang,s)
     title = tr(name)
-    large = len(rows)>12
+    import item_browse as browse_ui
+    has_rows = bool(rows)
     today = date.today()
     cutoff = str(today-timedelta(days=CONFIG['recent_days']-1))
     choices = options(rows,lang)
     sort = {k:tr(v) for k,v in SORT_WORDS.items()}
     tab_words = {k:tr(k) for k in TABS}
     tab_urls = {k:base if k=='open' else directory+'tab/'+k+'/' for k in TABS}
-    switch = ''.join(anchor(f'/{lang}/{k}/',tr(k)+' '+number(totals[k],lang)).replace(
-        '<a ','<a aria-current="page" ' if k==name else '<a ') for k in LISTS)
-    header = (f'<nav class="item-nav">{switch}</nav><div class="item-title"><h1>{title}</h1>'
-              f'<a class="item-map" href="{base}?map=1">{tr("Map of this selection")}</a></div>'
-              f'<p>{tr(LEADS[name])}</p><p class="draft">{tr(DRAFT)}</p>')
+    header = browse_ui.heading(lang,name,totals)
+    intro = browse_ui.static_guide(lang,name,rows,choices)
+    finder = browse_ui.finder(lang,name) if has_rows else ''
+    saved = f'<section class="saved" hidden><h2>{tr("On this device")}</h2></section>'
+    map_link = f'<a hidden class="item-map" href="{base}?map=1">{tr("Map of this selection")}</a>'
     footer = ''
     words = problems.words(lang)['list']
     if name=='problems':
@@ -663,10 +692,9 @@ def lists(dist, rows, lang, name, totals, preview=False):
     cfg['standing'] = {r['status']+'/'+r['state']+'/'+str(int(bool(r['counts']['facts']))):standing(r,lang) for r in rows}
     cfg['counts'] = {}
     tools = ''
-    if large:
-        search = tr('Search these '+name)
-        tools = (f'<div hidden class="item-filter"><input name="q" type="search" placeholder="{search}" aria-label="{search}">'
-                 f'<button class="mobile" id="filter">{tr("Filter")}</button><div id="options"></div></div>'
+    if has_rows:
+        tools = (f'<div hidden class="item-filter">'
+                 f'<button class="mobile" id="filter">{tr("Filter")}</button><div id="options"></div>{map_link}</div>'
                  f'<dialog aria-label="{tr("Filter")}"><button id="apply"></button></dialog>'
                  f'<div id="chips"></div><a class="browse" href="{directory}">{tr("Browse by")}</a>')
     by_tab = {k:[] for k in TABS}
@@ -679,6 +707,7 @@ def lists(dist, rows, lang, name, totals, preview=False):
             for v in value if isinstance(value,list) else [value]:
                 if v:
                     buckets[k,v].append(r)
+    cfg['people'] = {v:label(lang,v.replace('-',' ').title()) for r in rows for v in r['people'] if v}
     cfg['total'] = len(by_tab['open'])
     for k,field in FACETS.items():
         c = defaultdict(int)
@@ -697,7 +726,11 @@ def lists(dist, rows, lang, name, totals, preview=False):
         current = params or ({} if tab=='open' else {'tab':tab})
         tabs = ''.join(f'<a data-tab="{k}" href="{links[k]}"'+(' aria-current="page"' if k==tab else '')+
                        f'>{tab_words[k]} <span>{number(current_counts[k],lang)}</span></a>' for k in TABS)
-        top = header+f'<nav class="item-tabs">{tabs}</nav>'+tools
+        guide = intro if not current else ''
+        if 'area' in current and set(current)<={'area','tab'} and (tab=='open' or not current_counts['open']):
+            guide = browse_ui.static_guide(lang,name,buckets['area',current['area']],choices,current['area'])
+        top = (header+finder+saved+guide+f'<div id="matches-list" tabindex="-1"><p class="ol-ai draft">{tr(DRAFT)}</p>'
+               f'<nav class="item-tabs">{tabs}</nav>'+tools+'</div>')
         if caption:
             top += '<p class="selection">'+esc(caption)+' '+anchor(base,tr('Clear filters'))+'</p>'
         def page(i):
@@ -710,8 +743,8 @@ def lists(dist, rows, lang, name, totals, preview=False):
                             for r in group[start:start+SIZE])
             shown = tr('{a} to {b} of {n}').format(a=number(start+1,lang),b=number(min(start+SIZE,total),lang),
                                                     n=number(total,lang)) if total else tr(EMPTY[tab])
-            copy = f'<button hidden class="copy">{tr("Copy link to this view")}</button>' if large else ''
-            body = (f'<div data-base="{base}" data-query="{esc(query)}">'+top+
+            copy = f'<button hidden class="copy">{tr("Copy link to this view")}</button>' if has_rows else ''
+            body = (f'<div data-base="{base}" data-query="{esc(query)}">'+(top if n==1 or not guide else top.replace(guide,''))+
                     f'<div class="item-total"><span role="status">{shown}</span>{copy}</div>'
                     f'<ol class="item-list" start="{start+1}">{chunk}</ol><div id="paging">'+
                     pages_nav(n,(total+SIZE-1)//SIZE,page,lang)+'</div>'+footer+'</div>')
@@ -730,6 +763,9 @@ def lists(dist, rows, lang, name, totals, preview=False):
         for value,text in opts.items():
             url = directory+key+'/'+value+'/'
             subset = rows if key=='sort' else buckets[key,value]
+            if key=='area':
+                browse += anchor(url,text+' ('+number(len(subset),lang)+')')+' '
+                continue
             tab_counts = Counter(t for r in subset for t in tabs_for(r,cutoff,str(today)))
             group = (order(by_tab['open'],value) if key=='sort' else
                      [r for r in subset if r['state'] in ('open','active')])
@@ -744,6 +780,31 @@ def lists(dist, rows, lang, name, totals, preview=False):
                 pages(closed,links['closed'],'closed',dict(selected,tab='closed'),
                       tr(key)+' · '+text,tab_counts,links)
             pages(group,url,params=selected,caption=tr(key)+' · '+text,tab_counts=tab_counts,links=links)
+    # Static deep links for the area/topic intersections and area help routes.
+    for area in choices.get('area',{}):
+        group = buckets['area',area]
+        root = directory+'area/'+area+'/'
+        topics = defaultdict(list)
+        for r in group:
+            for topic in r['topic']:
+                topics[topic].append(r)
+        for topic,subset in [('',group),*topics.items()]:
+            params = {'area':area}
+            caption = tr(area)
+            path = root
+            if topic:
+                params['topic'] = topic
+                caption += ' / '+choices['topic'][topic]
+                path += 'topic/'+topic+'/'
+            groups = {t:[] for t in TABS}
+            for r in subset:
+                for t in tabs_for(r,cutoff,str(today)):
+                    groups[t].append(r)
+            tab_counts = {k:len(v) for k,v in groups.items()}
+            links = {k:path+('' if k=='open' else 'closed/' if k=='closed' else 'tab/'+k+'/') for k in TABS}
+            for t,part in groups.items():
+                pages(order(part,'active',t),links[t],t,params if t=='open' else dict(params,tab=t),
+                      caption,tab_counts,links)
     write(dist,directory,document(lang,title,header+anchor(base,title)+browse))
 DISCUSSION = ('Discussion is not open yet. When it opens, a person reads every message before '
               'it is shown, and every thread ends with an outcome.')
@@ -766,7 +827,8 @@ def item_page(dist,r,d,lang,source):
     contribute = contribution_link(lang, 'unclear' if kind == 'question' else 'error', url)
     intents = dict(sources='source', view='discussion', proposal='project',
                    check='check', fa='translate', owner='maintain')
-    back = '<nav class="item-back">'+anchor(base+'?area='+r['area'],label(lang,name)+' › '+label(lang,r['area']))+'</nav>'
+    area_url = base+'browse/area/'+r['area']+'/'
+    back = '<nav class="item-back">'+anchor(area_url,label(lang,name)+' › '+label(lang,r['area']))+'</nav>'
     people = [tr(x) for x in d['people']]
     credits = [tr('Raised by')+' '+p for p in people]
     ai = byline(r,lang)
@@ -774,7 +836,7 @@ def item_page(dist,r,d,lang,source):
         credits.append(tr('Written by')+' '+esc(ai))
     stamp = tr(r['review'])+(' · '+credits[0] if credits else '')+' · '+tr('Changed')+' '+display_day(r['updated'],lang)
     head = (back+'<header>'+mark(r,lang)+' '+tr(kind)+' · '+esc(standing(r,lang))+
-            f'<h1 dir="auto">{esc(title)}</h1><p dir="auto">{esc(local(r,"summary",lang))}</p><p>{stamp}</p></header>')
+            f'<h1 class="ol-h1" dir="auto">{esc(title)}</h1><p class="ol-lead" dir="auto">{esc(local(r,"summary",lang))}</p><p>{stamp}</p></header>')
     needs = ''
     gaps = r['needs'] if r['state'] in ('open','active') else []
     for gap in gaps:
@@ -790,14 +852,13 @@ def item_page(dist,r,d,lang,source):
     if help_available:
         action = 'unclear' if kind == 'question' else 'error'
         actions += ' ' + anchor(contribute, status_page.words()[lang]['forms']['note']['h'][action])
+    if kind in LISTS.values():
+        actions += f' <button hidden data-save-item="{url}" data-label="{esc(title)}"></button>'
     actions += ' '+anchor(f'/{lang}/feeds/site.atom',label(lang,'Follow site'))
     actions += f' <button class="copy" hidden>{tr("Copy link")}</button></div>'
     overview = ''
     if r['counts']['metoo']:
         overview += '<p>'+tr('Me too')+' · '+number(r['counts']['metoo'],lang)+'</p>'
-    if d.get('same_as'):
-        original = next(o for o in d['links'] if o['id']==d['same_as'])
-        overview += tr('Same as')+' '+anchor(href(original,lang),local(original,'title',lang))
     if d['original']!=r['title']:
         overview += '<p>'+esc(d['original_fa'] if lang=='fa' and d['original_fa'] else d['original'])+'</p>'
     if d.get('steps'):
@@ -867,7 +928,9 @@ def item_page(dist,r,d,lang,source):
                section('History',changes,len(history)))
     start = ('<div class="items item-detail">'+head+actions+'<div class="columns"><section><h2>'+tr('Overview')+
              '</h2>'+overview+'</section><aside>'+needs+section('Details',side,opened=True)+'</aside></div></div>')
-    end = '<div class="items item-parts">'+context+'</div>'
+    import item_browse
+    end = ('<div class="items item-parts">'+item_browse.sideways(lang,r,d.get('siblings',[]),area_url)
+           +context+'</div>')
     if source:
         # Astro emits canonical door links. Plain forms need the server URL
         # on enabled builds because a static page cannot read its query.
@@ -878,16 +941,26 @@ def item_page(dist,r,d,lang,source):
         source = re.sub(r'<h1(\b[^>]*)>(.*?)</h1>',r'<h2\1>\2</h2>',source,count=1,flags=re.S)
         def block(content):
             return '<!--items-->'+content+'<!--/items-->'
-        extra = '<link rel="stylesheet" href="/en/_app/items.css"><script defer src="/en/_app/items.js"></script>'
-        html = re.sub(r'<main\b[^>]*>',lambda m:m[0]+block(extra+start),source,count=1)
+        extra = (('' if 'osos.theme' in source else THEME)+('' if '/en/_app/shell.css' in source else SHELL)
+                 +('' if '/assets/osos-topbar.css' in source else BAR)+ASSETS)
+        if '</head>' in source:
+            source = source.replace('</head>',block(extra)+'</head>',1)
+        else:
+            source = block(extra)+source
+        html = re.sub(r'<main\b[^>]*>',lambda m:m[0]+block(start),source,count=1)
         return html.replace('</main>',block(end)+'</main>',1)
     other = 'en' if lang=='fa' else 'fa'
     return document(lang,title,start+end,href(r,other) if other in r['languages'] else None)
 
 
 def details(dist, rows, detail):
+    nearby = defaultdict(list)
+    for r in sorted(rows,key=lambda r:r['updated'] or '',reverse=True):
+        if r['status']!='duplicate':
+            nearby[r['kind'],r['area']].append(r)
     for r in rows:
         d = detail[r['url']]
+        d['siblings'] = [s for s in nearby[r['kind'],r['area']][:4] if s is not r][:3]
         for lang in r['languages']:
             url = href(r,lang)
             path = dist/url.strip('/')/'index.html'
@@ -897,7 +970,15 @@ def details(dist, rows, detail):
                 if 'class="item-detail"' in source or 'class="items item-detail"' in source:
                     source = ''
             if r['kind']!='proposal':
-                write(dist,url,item_page(dist,r,d,lang,source))
+                if d.get('same_as'):
+                    target = d['canonical']
+                    canonical = href(target,lang)
+                    page = document(lang,local(r,'title',lang),anchor(canonical,local(target,'title',lang)))
+                    page = page.replace('<head>',f'<head><link rel="canonical" href="{canonical}">'
+                                        f'<meta http-equiv="refresh" content="0;url={canonical}">')
+                else:
+                    page = item_page(dist,r,d,lang,source)
+                write(dist,url,page)
             if d.get('redirect'):
                 folder = 'ideas' if r['kind'] in ('decision','exploration') else r['kind']+'s'
                 old = f'/{lang}/{folder}/entry/{d["redirect"]}/'
@@ -956,7 +1037,7 @@ def build(dist, rows=None, preview=False):
         rows, detail = collect(dist)
         details(dist,rows,detail)
         doors(dist)
-    rows = sorted(rows,key=lambda r:r['updated'] or '',reverse=True)
+    rows = sorted((r for r in rows if r['status']!='duplicate'),key=lambda r:r['updated'] or '',reverse=True)
     write(dist,'/api/items.json',dump(rows))
     limits = read('tools/perf_budgets.yml')
     totals = {name:sum(r['kind']==kind for r in rows) for name,kind in LISTS.items()}
@@ -973,7 +1054,7 @@ def build(dist, rows=None, preview=False):
                 raise ValueError('At most two pinned items per kind')
             for lang in ('en','fa'):
                 lists(dist,subset,lang,kind+'s',totals,preview)
-    for asset in ('items.js','items.css'):
+    for asset in ('items.js','items.css','item-browse.js'):
         write(dist,'/en/_app/'+asset,(ROOT/'shell'/asset).read_text())
 
 

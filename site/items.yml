@@ -11,3 +11,11 @@ titles:
   proposal-digital-democracy-iran-rq2: ["What safeguards protect participants and their families in online debates?", "چگونه از شرکت‌کنندگان و خانواده‌هایشان محافظت کنیم و چه داده‌هایی نگیریم؟"]
   proposal-digital-democracy-iran-rq3: ["Will diaspora groups participate, find agreement and detect manipulation?", "آیا ایرانیان خارج از کشور شرکت می‌کنند و توافق یا دست‌کاری را می‌بینند؟"]
   proposal-digital-democracy-iran-rq4: ["Which lessons from debate in democracies apply under authoritarian rule?", "کدام تجربه‌های گفت‌وگوی جمعی در دموکراسی‌ها در شرایط استبدادی کاربرد دارند؟"]
+
+# A collection appears only after a maintainer enables it. Public destinations only.
+collections:
+  - enabled: false
+    kind: idea
+    en: How research is checked
+    fa: پژوهش چگونه بررسی می‌شود
+    items: [/en/ideas/i-005/, /en/ideas/i-002/]

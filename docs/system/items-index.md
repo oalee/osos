@@ -6,7 +6,8 @@ Run `python3 -B tools/items_index.py DIST` on clean scratch output after
 the graph, reader, problems, papers and reader question hooks. The build
 hook runs before top bar injection. It reads public sources, Git history,
 `api/graph-views.json` and `api/papers.json`. It uses no editor data.
-The bilingual pages use `shell/items.css`, `shell/items.js` and
+The bilingual pages use the shared shell and look, `shell/items.css`,
+`shell/items.js`, `shell/item-browse.js` and
 `locales/fa/LC_MESSAGES/items.po`.
 
 ## Contract
@@ -33,7 +34,8 @@ the localized vocabulary, choices, build dates and counts.
 | languages, origin | Available detail languages. Questions distinguish paper from general. |
 | review | reviewed requires a person review or checked or accepted answers with named checkers. The default draft label alone does not establish a need. |
 | created, updated | Earliest and latest Git committer days, ISO or null. Shared ledgers compare sections and idea wording. Questions within a proposal or paper share source dates. History groups by day. |
-| counts | answers, facts, positions, contributors, linked, replies and metoo. Only two appear on a row. A duplicate with same_as points to the original public key and contributes its approved me-too count there. |
+| counts | answers, facts, positions, contributors, linked, replies and metoo. Only two appear on a row. An explicit same_as contributes approved me-too and reply counts to its original. |
+| aliases, alias_urls | Optional alternate title pairs and former public routes. Only the canonical item is listed. |
 
 An empty source field or a partially complete known step gives `sources`.
 The reactions stage and an empty views mark give `view`. An explicit empty
@@ -59,7 +61,8 @@ and person. Repeat a facet to match any value within it. Different facets
 must all match. Sort values are active, new, old and linked. The area tree
 at map=1 shows the visible page and selection size, with a link to Explorer.
 The item breadcrumb restores a local list URL and row from the from parameter.
-Without scripts, browse/ holds the tabs, single values, sorts and numbered
+Without scripts, browse/ holds areas with topic and state intersections,
+single values, sorts and numbered
 pages of 50. The old long map text is at idea-map/archive/.
 
 ## Offline checks
@@ -68,7 +71,12 @@ Run `python3 -B tests/test_items_index.py` with NODE pointing to Node for
 the client checks. It builds 10,000 normalized fixture rows per kind in both
 languages. The first-visit gzip measurement includes HTML, labels, CSS and
 JavaScript before the shared shell. Per-kind limits in tools/perf_budgets.yml
-warn about the need for a future query service. No service starts.
+warn when the optional query service should be considered. No service starts.
+
+See [the v2 design](../design/items-at-scale-v2.md) for the read-only SQLite
+compiler, loopback runner, million-record benchmark, review evidence and
+rollout decisions. `python3 -B tests/test_item_browse.py` compares the two
+readers without starting a listener.
 
 Run `python3 -B tests/pw_items.py` with Playwright and cached Chromium for
 route-intercepted mobile and desktop checks, including a fourfold CPU slowdown.
@@ -78,5 +86,6 @@ The integrated landing journey is in tests/pw_journeys.py.
 
 Public raising and discussion remain closed. Only the explicit scratch
 build flag `--preview-raise` adds a local duplicate search and a form with
-no submission. Follow links to the existing site feed. Browser following,
-per-item feeds, a query service and site-wide search changes are separate tasks.
+no submission. Follow links to the existing site feed. Browser bookmarks work locally. The query service and curated collections
+remain off pending review. Per-item feeds and site-wide search changes are
+separate tasks.
