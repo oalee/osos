@@ -68,7 +68,7 @@ en:
       - {name: "Carried on", sub: "a new version"}
     flow:
       intro: "People turn questions into papers anyone can check. AI can draft. Only people decide."
-      access: "Writing is by invitation. We aim to let anyone add ideas, problems or questions."
+      access: "Anyone can join for free. Co-writing a paper is by invitation for now."
       parts:
         - key: inputs
           name: Open questions
