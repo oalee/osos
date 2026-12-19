@@ -48,9 +48,9 @@ def apply(store, user, items, job, queue):
                 if action in ("removed","kept"):
                     message = action.capitalize()
                 elif reference:
-                    message = "Cited at the submitted sentence. Reference " + reference
+                    message = "The source was added to the bibliography and cited at the submitted sentence."
                 server.add_outcome(pending, raw.get("pen", ""), raw["id"], raw["kind"], raw["part"], state,
                     code=job["reason"], note=message, day=day, sent=raw["time"][:10], receipt_hash=key,
                     credit=journey_drafts.credit(raw) if state in ("published","answered") else "",
-                    link=note if action == "already" or job["reason"] == "already-said" else "")
+                    link=raw["part"] if reference else note if action == "already" or job["reason"] == "already-said" else "")
             save(list(by_id.values()))

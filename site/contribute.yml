@@ -185,6 +185,18 @@ en:
       text_hint: One or two sentences. Please do not name other people.
       source_l: Source (if you have one)
       source_hint: A link, a DOI, or the reference in words.
+      evidence:
+        choose: Check one claim
+        question: Does the source say this?
+        explanation: Explain Partly or No in one sentence
+        verdicts: ["Yes", Partly, "No", I could not open the source]
+        sentence: Which sentence above should cite this source? Copy it here if the passage has several sentences.
+        quote: Exact quote from the source
+        location: Page or section
+        relation: How does the source relate to the claim?
+        options: [Supports, Contradicts, Adds detail]
+        lookup: Check DOI with Crossref
+        confirm: Is this the work?
       credit_l: If this is accepted, credit it to
       credit_opts:
       - A reader (no name)
