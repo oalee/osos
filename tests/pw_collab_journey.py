@@ -318,7 +318,8 @@ def drive(pw, f, origin):
     rev.keyboard.press("Home")
     for _ in "Firstly, ":
         rev.keyboard.press("ArrowRight")
-    rev.keyboard.press("Control+Shift+ArrowRight")
+    for _ in "Water":
+        rev.keyboard.press("Shift+ArrowRight")
     panel = discussion(rev)
     expect(panel.locator("blockquote")).to_have_text("Water")
     panel.get_by_label("Start a thread").fill("Check this description.")
