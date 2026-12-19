@@ -282,7 +282,12 @@ class Patch(unittest.TestCase):
                     patch.object(intake.notes, 'settings', return_value=settings), \
                     patch.object(intake.auth, 'user_for_cookie', return_value=self.user) as session, \
                     patch.object(intake.privacy_scan, 'words', return_value=['synthetic-ban']), \
+                    patch.object(intake.patch_box, 'check', return_value=True), \
                     patch.object(intake.notes, 'append_private', return_value=receipts.issue()) as save:
+                def store(path, language, kind, place, values, **kwargs):
+                    values.update(number=1, round=1)
+                    return save.return_value
+                save.side_effect = store
                 for user in (None, dict(self.user, ai=True), dict(self.user, test=True)):
                     session.return_value = user
                     self.assertIn(intake.page(request, route, self.config)[0], (303,403))
@@ -304,6 +309,17 @@ class Patch(unittest.TestCase):
                 request.command = 'POST'
                 request.rfile = io.BytesIO(body)
                 status, html, *_ = intake.page(request, route, self.config)
+                self.assertEqual(status, 200)
+                save.assert_not_called()
+                self.assertIn('+0330', html.decode())
+                self.assertNotIn('Sample Writer', html.decode())
+                fields = BeautifulSoup(html.decode(), 'html.parser').select('input')
+                raw = ''.join(f'--fixture\r\nContent-Disposition: form-data; name="{i["name"]}"\r\n\r\n{i["value"]}\r\n' for i in fields)
+                confirmed = (raw + '--fixture--\r\n').encode()
+                h.replace_header('Content-Length', str(len(confirmed)))
+                request.rfile = io.BytesIO(confirmed)
+                status, html, *_ = intake.page(request, route, self.config)
+                h.replace_header('Content-Length', str(len(body)))
                 self.assertEqual(status, 201)
                 self.assertIn(save.return_value, html.decode())
                 _, language, kind, place, values = save.call_args.args
