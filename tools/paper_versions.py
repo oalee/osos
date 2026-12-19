@@ -260,13 +260,28 @@ def compare_page(slug, title, old, new, rows):
             '<script defer src="/en/_app/papers.js"></script>' + ''.join(out))
 
 
+def public_url(path):
+    return os.environ.get('SITE_URL', 'https://ososcience.duckdns.org').rstrip('/') + path
+
+
+def version_url(slug, v):
+    return public_url(f'/en/papers/{slug}/versions/#v{v["number"]}')
+
+
+def cite_line(slug, v):
+    url = version_url(slug, v)
+    return f'{v["author"]}. {v["title"]}. OSOS, version {v["number"]}, {v["day"]}. {url}'
+
+
 def citation(slug, v, fa=False):
     n, day, title = v['number'], v['day'], v['title']
-    origin = os.environ.get('SITE_URL', 'https://ososcience.duckdns.org').rstrip('/')
-    url = f'{origin}/en/papers/{slug}/versions/#v{n}'
-    pdf = origin + v['pdf_url']
+    plain = cite_line(slug, v)
+    url = version_url(slug, v)
+    pdf = public_url(v['pdf_url']) if v.get('pdf_url') else ''
     name = v['author']
-    plain = f'{name}. {title}. OSOS, version {n}, {day}.\n{url}\nPDF: {pdf}'
+    if pdf:
+        plain += f'\nPDF: {pdf}'
+    how = f',\n  howpublished = {{PDF: {pdf}}}' if pdf else ''
     bib = f"""@misc{{{slug}-v{n},
   author = {{{{{name}}}}},
   title = {{{{{title}}}}},
@@ -274,8 +289,7 @@ def citation(slug, v, fa=False):
   date = {{{day}}},
   version = {{{n}}},
   note = {{OSOS, version {n}, {day}}},
-  url = {{{url}}},
-  howpublished = {{PDF: {pdf}}}
+  url = {{{url}}}{how}
 }}"""
     heading = 'ارجاع به این نسخه' if fa else 'Cite this version'
     doi = 'هنوز DOI ندارد' if fa else 'DOI: not yet'
@@ -302,21 +316,48 @@ def versions_page(slug, title, versions, label, fa=False):
         if v is versions[-1]:
             version += ' (تازه‌ترین)' if fa else ' (latest)'
         day = v['day'] if fa else day_words(v['day'])
+        pdf = f'<a href="{esc(v["pdf_url"])}">PDF</a> · ' if v.get('pdf_url') else ''
         rows.append(f'<li class="pv-row" id="v{n}"><strong>{version}</strong> · <bdi>{day}</bdi>'
-                    f'<br><a href="{v["pdf_url"]}">PDF</a> · {change}{citation(slug, v, fa)}</li>')
+                    f'<br>{pdf}{change}<p lang="en" dir="ltr">{esc(cite_line(slug, v))}</p>'
+                    f'{citation(slug, v, fa)}</li>')
     note = f'<p class="rp-meta">{esc(label)}</p>' if label else ''
     if fa:
         intro = (f'<a href="/fa/papers/{slug}/">بازگشت به مقاله</a><h1>نسخه‌های <bdi>{esc(title)}</bdi></h1>{note}'
-                 '<p>هر نسخه متن مقاله در تاریخی مشخص است. متن مقاله و فایل‌های پی‌دی‌اف فقط به انگلیسی هستند.</p>')
+                 '<p>به شمارهٔ نسخه‌ای که خوانده‌اید ارجاع دهید. هر نسخه متن مقاله در تاریخی مشخص است. متن مقاله و فایل‌های پی‌دی‌اف فقط به انگلیسی هستند.</p>')
     else:
         intro = (papers.tabs('/en/papers/') +
                  f'<p class="rp-meta"><a href="{base}">Back to the paper</a></p><h1>{esc(title)}: versions</h1>{note}'
-                 '<p>A version is a state of the paper that its author has named. Each has a PDF made from the same text as the reading page. '
+                 '<p>Cite the numbered version you read. A version fixes the text on a given date. '
                  'The paper and its PDF are English only.</p>')
     latest = 'تازه‌ترین پی‌دی‌اف' if fa else 'Latest PDF'
-    return (intro + f'<ul class="pv-list">{"".join(rows)}</ul>'
-            f'<p><a href="/papers/{slug}/latest.pdf">{latest}</a></p>'
-            '<script defer src="/en/_app/papers.js"></script>')
+    download = f'<p><a href="/papers/{slug}/latest.pdf">{latest}</a></p>' if versions[-1].get('pdf_url') else ''
+    return (intro + f'<ul class="pv-list">{"".join(rows)}</ul>' + download
+            + '<script defer src="/en/_app/papers.js"></script>')
+
+
+def index_versions(dist, lang, latest):
+    """Fill the two reader indexes in one pass each, using only this build's versions."""
+    file = papers.path(dist, f'/{lang}/papers/')
+    if not file.is_file():
+        return
+
+    def links(match):
+        slug = match[1]
+        if slug not in latest:
+            return match[0]
+        v = latest[slug]
+        n = v['number']
+        url = f'/{lang}/papers/{slug}/versions/'
+        number = str(n).translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹'))
+        cite = f'ارجاع به نسخهٔ {number}' if lang == 'fa' else f'Cite version {n}'
+        all_versions = 'همهٔ نسخه‌ها' if lang == 'fa' else 'All versions'
+        actions = [papers.link(url + f'#v{n}', cite), papers.link(url, all_versions)]
+        if v.get('pdf_url') and (dist / v['pdf_url'].lstrip('/')).is_file():
+            actions.append(papers.link(v['pdf_url'], 'پی‌دی‌اف انگلیسی' if lang == 'fa' else 'PDF'))
+        return '<p class="rp-note rp-version">' + ''.join(actions) + '</p>'
+
+    file.write_text(re.sub(r'<p class="rp-version" data-version-for="([a-z0-9-]+)">[^<]*</p>',
+                           links, file.read_text()))
 
 
 def with_css(file):
@@ -330,6 +371,7 @@ def build(dist, scan=True):
     css = (ROOT / 'shell/paper-versions.css').read_text() + (ROOT / 'editor/src/prose-diff.css').read_text()
     (dist / 'en/_app/paper-versions.css').write_text(css)
     made = 0
+    tagged = {}
     for yml in sorted((ROOT / 'site/projects').glob('*/paper.yml')):
         slug = yml.parent.name
         rec = yaml.safe_load(yml.read_text(encoding='utf-8'))
@@ -356,6 +398,7 @@ def build(dist, scan=True):
             v['compare_url'] = f'/en/papers/{slug}/versions/v{v["number"]}/' if v['number'] > 1 else None
         shutil.copyfile(pdf_dir / f'v{versions[-1]["number"]}.pdf', pdf_dir / 'latest.pdf')
         latest = versions[-1]
+        tagged[slug] = latest
         api = dist / 'api/papers' / slug
         api.mkdir(parents=True, exist_ok=True)
         (api / 'versions.json').write_text(json.dumps(dict(
@@ -383,6 +426,8 @@ def build(dist, scan=True):
             with_css(papers.path(dist, curl))
         made += 1
         print(f'{slug}: {len(versions)} versions, PDFs written')
+    for lang in ('en', 'fa'):
+        index_versions(dist, lang, tagged)
     return made
 
 
