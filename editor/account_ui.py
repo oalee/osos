@@ -713,7 +713,7 @@ def page(request, route, store, api_error):
             title = t("Your contributions")
             body = personal_inbox(store, user, t, lang) + link("", settings)
         import inbox
-        if inbox.available(store, user):
+        if scopes and inbox.available(store, user):
             body += f'<p><a href="/edit/inbox/{suffix}">' + t("Review admitted proposals and decide which wording to accept") + '</a></p>'
     elif action == "password":
         title, body = change, form_html(action, current + new, change)
