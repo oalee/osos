@@ -170,6 +170,7 @@ def build(dist, *, counts=None):
         shutil.copy(ROOT / 'shell' / name, assets)
     (dist / 'assets').mkdir(exist_ok=True)
     shutil.copy(ROOT / 'shell/receipt.js', dist / 'assets')
+    shutil.copy(ROOT / 'shell/question-match.js', dist / 'assets')
     for lang in ('en', 'fa'):
         status = dist / lang / 'contribute/status'
         status.mkdir(parents=True, exist_ok=True)

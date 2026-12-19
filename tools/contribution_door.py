@@ -24,8 +24,8 @@ def context(lang, kind, place, kinds=None):
 
 def route(lang, action, kinds, skills, writer):
     prefix = '/' + lang
-    if action in kinds:
-        language = 'en' if action == 'error' else lang
+    if action in kinds and action != "reproduce":
+        language = 'fa' if action == 'ask' else 'en' if action in ('error','check') else lang
         return 'open', 'reader', context(language, action, '', kinds)
     if action in skills:
         return 'open', 'reader', f'{prefix}/contribute/tasks/{action}/'
@@ -33,6 +33,10 @@ def route(lang, action, kinds, skills, writer):
         return 'invite', 'invite', prefix + '/questions/browse/tab/help/'
     if action == 'write' and writer:
         return 'invite', 'invite', notes.PAPER + '#reading'
+    if action == 'review' and lang == 'en':
+        from say import paper_reports
+        if paper_reports.review_open():
+            return 'invite', 'invite', '/account/#reviews'
     if action == 'reproduce':
         return 'open', 'reader', prefix + '/papers/open-science-civic-tech/results/'
     if action == 'check':

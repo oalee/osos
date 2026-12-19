@@ -42,10 +42,10 @@ from urllib.parse import parse_qsl, urlsplit
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 if __package__:
-    from . import join_requests, receipts, status_page, note_form, notes
+    from . import join_requests, receipts, status_page, note_form, notes, journeys
 else:
     sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    import join_requests, receipts, status_page, note_form, notes
+    import join_requests, receipts, status_page, note_form, notes, journeys
 
 PENDING = join_requests.DEFAULT_PENDING
 INVITES = None            # private invites file (tools/chipin.py); default: invites.json next to the queue
@@ -168,10 +168,12 @@ def outcomes_path(pending=None):
     return os.path.join(os.path.dirname(pending or PENDING), "outcomes.jsonl")
 
 
-def add_outcome(pending, pen_hash, mid, kind, part, state, code="", note="", ref="", receipt_hash="", credit="", *, day=None, sent=None):
+def add_outcome(pending, pen_hash, mid, kind, part, state, code="", note="", ref="", receipt_hash="", credit="", *, day=None, sent=None, link=""):
     """one line per thing the reviewer did, with NO words of the sender; the caller holds the queue lock"""
     row = {"id": mid, "pen": pen_hash, "kind": kind, "part": part, "state": state, "code": code, "note": note, "ref": ref,
            "date": day or datetime.now().strftime("%Y-%m-%d")}
+    if link:
+        row["link"] = link
     if sent:
         row["sent"] = sent
     if receipt_hash:
@@ -433,7 +435,7 @@ class H(BaseHTTPRequestHandler):
                     or origin and urlsplit(origin).netloc != self.headers.get('Host')):
                 return self.send(403, {"error": "Same site only."})
             data = join_requests.unique(parse_qsl(self.rfile.read(n).decode(), keep_blank_values=True,
-                                                   strict_parsing=True, max_num_fields=12))
+                                                   strict_parsing=True, max_num_fields=16))
             if self.path == '/say?note':
                 return note_form.respond(self, PENDING, CHIPIN, SITE, limited, data)
             lang = 'fa' if data.pop('lang', '') == 'fa' else 'en'
@@ -448,11 +450,32 @@ class H(BaseHTTPRequestHandler):
                     return self.send(429, {"error": "Please try later."})
                 return status_page.send(self, status_page.page(lang, answer_days(), code=code, issued=True))
             action = data.pop('action', 'show')
-            if set(data) != {'code'} or action not in ('show', 'confirm', 'withdraw'):
+            extended = chipin_value("journeys") == "true"
+            text = data.pop("text", "")
+            if action in ("appeal", "remove-name") and extended:
+                if not origin or limited(self.addr()):
+                    return self.send(403, {})
+            elif action not in ("show", "confirm", "withdraw"):
+                raise ValueError()
+            if set(data) != {"code"}:
                 raise ValueError()
             code = data['code']
             row = receipts.lookup(PENDING, code, undo=action == 'withdraw',
                                   can_withdraw=chipin_value('receipt_withdraw') == 'true')
+            if extended and row.get("state") == "unknown" and receipts.digest(code):
+                with journeys.ledger(PENDING) as db:
+                    row = journeys.check_result(db, receipts.digest(code)) or row
+                    if row["state"] == "unknown" and chipin_value("paper_reports") == "true":
+                        if __package__:
+                            from . import paper_reports
+                        else:
+                            import paper_reports
+                        paper_reports.schema(db)
+                        undo = action == "withdraw" and chipin_value("receipt_withdraw") == "true"
+                        row = paper_reports.status(db, receipts.digest(code), undo) or row
+            if extended and row.get("state") in ("accepted", "answered", "declined"):
+                with journeys.ledger(PENDING) as db:
+                    row = journeys.extend(db, receipts.digest(code), row, action, text)
             return status_page.send(self, status_page.page(lang, answer_days(), row, code=code, confirm=action == 'confirm'))
         except (ValueError, KeyError, OSError, join_requests.sqlite3.Error):
             return status_page.send(self, status_page.page(lang, answer_days(), {'state': 'unavailable'}), 400)
@@ -537,6 +560,9 @@ class H(BaseHTTPRequestHandler):
         if clean(d.get("website", ""), 200):           # honeypot: looks like success, stores nothing
             return self.send(200, {"ok": True, "time": now.strftime("%H:%M")})
         project, part, kind = (clean(d.get(k, ""), 60) for k in ("project", "part", "kind"))
+        if project == "problems" and kind in ("newproblem", "metoo") and chipin_value("journeys") == "true":
+            return self.send(409, {"project":"open", "kind":"problem" if kind == "newproblem" else "metoo",
+                                   "url":"/say"})
         if project == "note":  # reserved for the plain, switch-gated receipt route
             return self.send(403, {"enabled": False})
         if project == "reply":
