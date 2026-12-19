@@ -209,6 +209,9 @@ export function forYou({ api, el, navigate, name, fa, count, review }) {
       if (value && typeof value === 'object') {
         return el('div', {}, ...Object.entries(value).map(([k,v]) => field(k, v)));
       }
+      if (['source', 'source_url'].includes(key) && /^https?:\/\/[^\s]+$/i.test(value)) {
+        return el('p', {}, el('a', { href: value, dir: 'ltr', target: '_blank', rel: 'noopener noreferrer' }, value));
+      }
       const tag = ['old', 'before', 'old_plain'].includes(key) ? 'del' :
         ['new', 'after', 'new_plain'].includes(key) ? 'ins' : 'span';
       return el('p', {}, el('strong', {}, key === 'ai_model' ? 'AI assistance' : key.replaceAll('_', ' ')),

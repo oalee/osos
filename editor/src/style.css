@@ -556,3 +556,17 @@ dialog.copy-update { color: var(--ink); width: min(760px, 94vw); overflow-wrap: 
 .copy-update .btn { white-space: normal; }
 
 .mention-picker { max-width: 100%; min-height: 2.75rem; font: inherit; margin-block: .35rem; }
+
+.writing-page, .writing-room {
+  box-sizing: border-box;
+  width: min(94vw, 52rem);
+  margin-inline: auto;
+  padding: 1.25rem;
+  background: var(--panel);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.writing-page { max-height: 100dvh; overflow: auto; }
+.writing-page .btn { max-width: 100%; white-space: normal; }
+.writing-room { border: 1px solid var(--line); }
+.writing-room .cm-editor { height: 55dvh; border: 1px solid var(--line); margin-block: 1rem; }

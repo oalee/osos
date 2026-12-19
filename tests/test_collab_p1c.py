@@ -79,6 +79,8 @@ class Invitations(unittest.TestCase):
 
     def create(self, role="reviewer"):
         data = dict(self.form(), role=role)
+        if role == "co_writer":
+            data["section"] = "Discussion"
         code, headers, body = self.owner.send(self.url, data)
         self.assertEqual(code, 200, body)
         self.assertEqual(headers["Cache-Control"], "no-store")

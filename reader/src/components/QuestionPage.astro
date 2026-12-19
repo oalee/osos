@@ -67,8 +67,8 @@ const EN = { lang: 'en', dir: 'ltr' };            // source titles, quotes and i
     <section id="claims" aria-labelledby="claims-h">
       <h2 id="claims-h">{Q.claimsH}</h2>
       <p class="more">{Q.claimsIntro}</p>
-      {q.claims.map((c) => <article class="claim" id={`claim-${c.id.toLowerCase()}`}>
-        <h3><span class="cid">{c.id}</span> {(F && F.claims[c.id]) || c.statement}</h3>
+      {q.claims.map((c, i) => <article class="claim" id={`claim-${c.id.toLowerCase()}`}>
+        <h3 id={fa ? undefined : `p-claim-${i + 1}`}><span class="cid">{c.id}</span> {(F && F.claims[c.id]) || c.statement}</h3>
         <p class="src">{c.sources.length ? <>{Q.source}: {c.sources.map((s, i) => <>{i > 0 ? '; ' : ''}<a href={s.url} rel="noopener" {...(useFa ? EN : {})}>{s.title}</a></>)}</> : Q.sourceSee}</p>
         {c.quote && <blockquote class="qt"><span class="more">{Q.quoteFrom}</span> <q lang="en" dir="ltr">{c.quote}</q></blockquote>}
         <p class="more">{Q.certainty}: {useFa || !fa ? (c.certainty === 'not rated' ? Q.notRated : c.certainty) : c.certainty} · {Q.checkedByPerson}: {q.reviewed ? Q.yes : Q.notYet}</p>
