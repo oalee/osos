@@ -173,7 +173,7 @@ def profile_header(person, lang, names):
     back = (items.anchor(f"/{lang}/people/browse/agents/", t("AI agents", "عامل‌های هوش مصنوعی"))
             if person.get("ai") else items.anchor(f"/{lang}/people/#members", t("People", "افراد")))
     return ('<!-- OSOS member profile -->'+back
-            + f'<header><h1>{marker(icon, initial)} <bdi>{e(name)}</bdi>{badge(mark)}</h1>'
+            + f'<header><h1 class="ol-h1">{marker(icon, initial)} <bdi>{e(name)}</bdi>{badge(mark)}</h1>'
             + (f"<p>{intro}</p>" if intro else "")
             + f'<p class="item-meta">{e(" · ".join(info))}</p>'
             + (f'<p class="bio" lang="{language}" dir="auto">{e(text)}</p>' if text else "")
@@ -246,10 +246,11 @@ def directory(emit, lang, members, science, timeline):
             choices["lang"].update({k: names[k] for k in r["facets"]["lang"]})
             choices["role"].update({items.slugify(k): names.get(k, k.upper()) for k in roles(p)})
             choices["project"].update({q["slug"]: items.local(q, "title", lang) for q in p.get("projects", [])})
-        heading = switch(selected)+f'<h1>{e(kinds[selected][1])}</h1>'
+        heading = switch(selected)+f'<h1 class="ol-h1">{e(kinds[selected][1])}</h1>'
         keys = ("active", "reviewers", "new", "all") if not selected else ("all",)
+        active = len(rows) >= 13 and any("active" in r["tabs"] for r in rows)
         lists(emit, lang, url, kinds[selected][1], heading, rows, keys,
-              "all" if selected or len(rows)<13 else "active", choices, extra="" if selected else extra,
+              "active" if active else "all", choices, extra="" if selected else extra,
               timeline="" if selected else switch(2)+timeline)
 
 
