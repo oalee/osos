@@ -211,7 +211,9 @@ def person(db, uid):
         return
     profile, handle, name, test, ai = row
     u = json.loads(profile)
-    if not active(u) or ai:
+    # Check the stored profile before replacing its role with the scoped grant.
+    import features
+    if not active(u) or ai or features.identity(u).ai:
         return
     roles = dict(db.execute("SELECT project,role FROM roles WHERE uid=?", (uid,)))
     blocked = [r[0] for r in db.execute("SELECT project FROM paper_blocks WHERE uid=?", (uid,))]
