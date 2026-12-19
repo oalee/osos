@@ -45,9 +45,11 @@ class LiveUnitStart(unittest.TestCase):
             sock = socket.socket(); sock.bind(("127.0.0.1", 0)); port = sock.getsockname()[1]; sock.close()
             cfg = json.loads((ROOT / "editor/config.json").read_text())
             self.assertEqual(cfg["signup"], "open")
-            cfg.update(port=port, review_dir=str(tmp / "review"), collab_start=False)
+            # Private roots require real Git histories on startup. Leave them and
+            # practice seeding out of this account-only fixture.
+            cfg.update(port=port, review_dir=str(tmp / "review"), collab_start=False, sandbox=None)
             cfg["roots"] = [dict(label=r["label"], path=str(tmp / f"root-{i}"))
-                            for i, r in enumerate(cfg["roots"])]
+                            for i, r in enumerate(cfg["roots"]) if r["label"] not in cfg["private_roots"]]
             cfg["proposals"]["dir"] = str(tmp / "copies")
             (tmp / "config.json").write_text(json.dumps(cfg))
             (tmp / "empty.json").write_text(json.dumps({"users": {}, "sessions": {}}))
