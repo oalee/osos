@@ -96,7 +96,15 @@
     explain(root, fa ? /متن[‌ ]باز/ : /\bopen[- ]source\b/i, fa
       ? 'همه می‌توانند کد را ببینند، تغییر دهند و با دیگران به اشتراک بگذارند'
       : 'anyone can read, change and share the code')
-    explain(root, fa ? /(?<![\p{L}‌])گیت(?![\p{L}‌])|\bGit\b/u : /\bGit\b/, fa
+    // This file ships in the same script as the theme switch. A lookbehind
+    // literal prevents older browsers from parsing the entire bar, even in English.
+    let git = /\bGit\b/
+    if (fa) {
+      try {
+        git = new RegExp(String.raw`(?<![\p{L}‌])گیت(?![\p{L}‌])|\bGit\b`, 'u')
+      } catch (error) { /* Keep matching the Latin name on older engines. */ }
+    }
+    explain(root, git, fa
       ? 'ابزاری که تغییرات فایل‌ها را ثبت می‌کند تا بتوانید نسخه‌های قبلی را ببینید'
       : 'a tool that records file changes so you can see earlier versions')
   }, { once: true })
