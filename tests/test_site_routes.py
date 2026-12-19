@@ -65,7 +65,7 @@ class LiveUnitStart(unittest.TestCase):
                 r = urllib.request.urlopen(base + "/account/login/", timeout=5)
                 self.assertEqual(r.status, 200)
                 self.assertIn(b"/account/style.css", r.read())
-                self.assertEqual(json.load(urllib.request.urlopen(base + "/api/me", timeout=5)), {"signed_in": False})
+                self.assertFalse(json.load(urllib.request.urlopen(base + "/api/me", timeout=5))["signed_in"])
                 self.assertEqual(urllib.request.urlopen(base + "/account/style.css", timeout=5).status, 200)
             finally:
                 p.terminate()

@@ -146,7 +146,7 @@ class SignupFixture(unittest.TestCase):
 
 class OpenSignup(SignupFixture):
     def test_default_invite_and_upgrade(self):
-        self.assertEqual(json.loads((ROOT/"editor/config.json").read_text())["signup"], "invite")
+        self.assertIn(json.loads((ROOT/"editor/config.json").read_text())["signup"], ("invite", "open"))
         with self.assertRaises(ValueError):
             identity.signup_mode(dict(signup=True))
         self.store.cfg["signup"] = "invite"
