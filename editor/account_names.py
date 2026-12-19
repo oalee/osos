@@ -59,20 +59,37 @@ def reserved():
     names = list(RESERVED)
     for p in yaml.safe_load((ROOT/"site/people-of-science.yml").read_text())["people"]:
         names.extend([p["id"], *p["name"].values()])
+    blocked = {skeleton(name) for name in names}
+    profiles = {}
     for path in (ROOT/"site/people").glob("*.yml"):
         p = yaml.safe_load(path.read_text())
         if not p.get("platform_account"):
-            names.extend([path.stem, p["display_name"]])
-    return {skeleton(name) for name in names}
+            handle, name = path.stem, p["display_name"]
+            for key in {skeleton(handle), skeleton(name)}:
+                if key in profiles or path.is_symlink() or p.get("id") != handle:
+                    blocked.add(key)
+                profiles[key] = (handle, name)
+    return blocked, profiles
 
 
-def reserve(db, uid, name):
+def owns(db, uid, handle):
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='profile_owners'").fetchone():
+        return False
+    return bool(db.execute("SELECT 1 FROM profile_owners WHERE uid=? AND handle=?",
+                           (uid, handle)).fetchone())
+
+
+def reserve(db, uid, name, *, handle=False):
     """Retired names stay reserved, without retaining their plaintext."""
     if (not 2 <= len(name) <= 40 or not any(ch.isalpha() for ch in name)
             or re.search(r"[^\w .’'\-\u200c\u064b-\u065f]", name)):
         return False
     key = skeleton(name)
-    if key in reserved():
+    blocked, profiles = reserved()
+    if key in blocked:
+        return False
+    profile = profiles.get(key)
+    if profile and (name != profile[0 if handle else 1] or not owns(db, uid, profile[0])):
         return False
     db.execute("INSERT OR IGNORE INTO reservations VALUES(?,?)", (key, uid))
     return db.execute("SELECT uid FROM reservations WHERE skeleton=?", (key,)).fetchone()[0] == uid

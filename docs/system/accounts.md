@@ -225,7 +225,30 @@ module remains for anonymous blind work and earlier records. A shared pen
 can connect projects. Do not promise anonymity to account holders. The
 migration preserves ownership by grant key, leaves old bylines intact and
 never infers that two pens are the same person. Pre-migration work does not
-gain a new public handle automatically. Curated profiles remain reserved.
+gain a new public handle automatically. Curated profiles remain reserved except for their verified owners.
+
+### Claiming an existing profile
+
+For new migrations a trusted private grant can carry `profile_id` equal to
+the public page slug. Enrollment binds that slug to the grant key in the
+private `profile_owners` table. The public name and handle must match the
+page exactly to use its reservation. Staff names and lookalikes stay blocked.
+
+For an already provisioned account whose original grant lacked this field,
+use a reviewed private JSON object mapping public profile slugs to original
+grant keys (`users` keys from the migration). Verify ownership independently
+before supplying this file. Never derive it from a current name or handle.
+Keep it outside Git. On a stopped private snapshot, run
+
+```sh
+python3 -B tools/accounts.py rename --db "$snapshot" --account "$current_handle" --to-profile "$slug" --owners "$private_map"
+```
+
+Omit `--owners` when the binding already exists. The default checks the
+change in memory. Add `--apply` only after review. The previous names stay
+reserved. Credentials, roles and historical credits stay with the same grant.
+Review any already exported old page separately before the next export.
+The command neither writes public files nor redirects old addresses.
 
 Settings update the signed-in row and queue a public export. A separate
 operator command commits changed profiles as OSOS Platform with the pen
