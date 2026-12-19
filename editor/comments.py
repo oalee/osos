@@ -176,7 +176,7 @@ def request(store, user, data, write, error):
         raise error(400, "Expected a comment")
     counts = not write and "paper" in data
     for label, sp in store.proposals["spaces"].items():
-        if sp["kind"] != "paper":
+        if sp["kind"] not in ("paper", "plain"):
             continue
         fid = label + "/" + sp["doc"]
         if (sp["slug"] == data.get("paper") if counts else fid == data.get("id")):
@@ -186,7 +186,9 @@ def request(store, user, data, write, error):
     if hasattr(store, "scoped_user"):
         user = store.scoped_user(user, label)
     shared = eligible(store, user, label)
-    member = contributions.member(user)
+    if sp["kind"] == "plain" and write and not store.privacy_ready():
+        raise error(503, "Privacy check unavailable. Please try again later.")
+    member = sp["kind"] == "paper" and contributions.member(user)
     if member and label not in dict(contributions.papers(store, user)):
         raise error(403, "Paper unavailable")
     if shared:
@@ -264,9 +266,9 @@ def eligible(store, user, label):
 def available(store, user):
     if not store.paragraph_comments or not store.proposals or not invited(user):
         return []
-    if contributions.member(user):
-        return [label + "/" + sp["doc"] for label, sp in contributions.papers(store, user)]
-    return [label + "/" + sp["doc"] for label, sp in store.proposals["spaces"].items()
-            if sp["kind"] == "paper" and eligible(store, user, label) and store.can_open(user, label)
+    member = contributions.member(user)
+    released = [label + "/" + sp["doc"] for label, sp in contributions.papers(store, user)]
+    return released + [label + "/" + sp["doc"] for label, sp in store.proposals["spaces"].items()
+            if (sp["kind"] == "plain" or (not member and sp["kind"] == "paper")) and eligible(store, user, label) and store.can_open(user, label)
             and not store.hidden_for(user, label, sp["doc"])
             and not proposals.forbidden(label, sp["main"], sp["slug"], *sp["docs"], store.projects.get(label))]

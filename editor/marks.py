@@ -22,7 +22,7 @@ class Conflict(Exception):
 def papers(config, directory):
     settings = proposals.cfg_of(config, None, directory) or {}
     return {label: space for label, space in settings.get("spaces", {}).items()
-            if space["kind"] == "paper" and not proposals.forbidden(
+            if space["kind"] in ("paper", "plain") and not proposals.forbidden(
                 label, space["main"], space["slug"], *space["docs"])}
 
 

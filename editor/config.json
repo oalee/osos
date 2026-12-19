@@ -2,6 +2,8 @@
   "signup": "invite",
   "mention_agents": {},
   "features": {
+    "farsi_texts": false,
+    "git_guide": false,
     "co_writers": false,
     "inbox": false,
     "inbox_decisions": false,
@@ -76,7 +78,7 @@
   "proposals": {
     "wlf_text": false,
     "dir": "/home/al/claude/osos-copies",
-    "allow": ["Sandbox", "Open science paper"],
+    "allow": ["Sandbox", "Open science paper", "Farsi plain texts"],
     "papers": {
       "Open science paper": {"slug": "open-science-civic-tech", "doc": "open-science-civic-tech-paper.md", "released_version": 2}
     }

@@ -13,10 +13,11 @@ import identity
 import marks
 import proposals
 import proposal_checks
+import plain_texts
 import review
 
 
-ROUTE = re.compile(r"/(en|fa)/papers/([a-z0-9][a-z0-9-]*)/changes/([1-9][0-9]{0,9})/")
+ROUTE = re.compile(r"/(en|fa)/(?:papers/([a-z0-9][a-z0-9-]*)|texts)/changes/([1-9][0-9]{0,9})/")
 TABS = ("changes", "discussion", "checks", "rounds")
 
 
@@ -75,7 +76,7 @@ def access(store, user, slug, number, error):
               and not any(user.get(k) for k in ("local", "sandbox", "guest", "revoked", "disabled"))
               and person.role(label) in ("author", "reviewer")
               and store.can_open(user, label) and not store.hidden_for(user, label, doc))
-    if not member and not features.enabled(store.cfg, "public_copies"):
+    if not member and (paper.get("kind") == "plain" or not features.enabled(store.cfg, "public_copies")):
         raise missing
     with review._LOCK:
         threads = store.threads.load(fid)
@@ -163,6 +164,12 @@ def act(store, user, fid, threads, change, role, data, error, require_decider):
 
 def handle(handler, store, match, user, error, require_decider):
     lang, slug, number = match.groups()
+    if slug is None:
+        if lang != "fa":
+            raise error(404, "Not found")
+        slug = plain_texts.SLUG
+    elif slug == plain_texts.SLUG:
+        raise error(404, "Not found")
     post = handler.command == "POST"
     if post:
         if handler.headers.get("Origin") != "https://" + handler.headers.get("Host", ""):
@@ -240,10 +247,10 @@ def heading(lang, slug, change, state, accepted, count, tabs, tab, *, code=False
 
     words = {
         "held": t("Held for a first look", "در انتظار نگاه نخست"),
-        "open": t("Sent, waiting", "فرستاده شد، در انتظار"),
+        "open": t("Sent, waiting", "فرستاده شد؛ در انتظار"),
         "returned": t("Returned to you", "به شما برگردانده شد"),
         "withdrawn": t("Taken back", "پس گرفته شد"),
-        "partial": t("Accepted in part", "بخشی پذیرفته شد"),
+        "partial": t("Accepted in part", "بخشی از آن پذیرفته شد"),
         "accepted": t("Accepted", "پذیرفته شد"),
         "declined": t("Not accepted", "پذیرفته نشد"),
         "changes": t("What changed", "چه تغییر کرد"),
@@ -260,9 +267,11 @@ def heading(lang, slug, change, state, accepted, count, tabs, tab, *, code=False
     kind = t("Platform", "سکو") if code else t("Paper", "مقاله")
     unit = t("Files", "پرونده‌ها") if code else t("Paragraphs", "بندها")
     direction = t("ltr", "rtl")
+    back_link = ('<a href="/edit/?lang=fa&amp;paper=farsi-texts">متن‌های سادهٔ فارسی</a>'
+                 if slug == plain_texts.SLUG else f'<a href="{back}">{kind}</a>')
     page = f"""<!doctype html><html lang="{lang}" dir="{direction}"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{label} · OSOS</title>
-<style>{STYLE}</style><main><a href="{back}">{kind}</a>
+<style>{STYLE}</style><main>{back_link}
 <p>{label} · <strong>{status}</strong></p>"""
     if state == "withdrawn":
         return page + "</main></html>", tab, t, num, words
@@ -373,7 +382,7 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
         page += f'<li>{what} <time>{num(at[:10])}</time></li>'
     page += "</ol><h2>" + t("Who decides", "چه کسی تصمیم می‌گیرد") + "</h2><p>"
     page += t("The paper’s author decides. Only a separate release makes a change public.",
-              "نویسندهٔ مقاله تصمیم می‌گیرد. تغییر تنها پس از انتشار نگارش تازه عمومی می‌شود.")
+              "نگه‌دار متن تصمیم می‌گیرد. تغییر تنها پس از انتشار نگارش تازه عمومی می‌شود.")
     return page + "</p></aside></section></main></html>"
 
 

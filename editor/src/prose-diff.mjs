@@ -7,15 +7,20 @@ const tokens = s => s.match(/[\p{L}\p{M}\p{N}\u200c\u200d]+|\s+|./gu) || [];
 
 const identity = (text, ...values) => typeof text === 'string' ? text : String.raw({ raw: text }, ...values);
 
-function words(before, after, structured, ui, lang) {
+export function wordParts(before, after) {
   // Tokenize here so Persian words and their joining characters stay together.
   const parts = diffArrays(tokens(before), tokens(after), { maxEditLength: 1500 }) ||
     [{ removed: true, value: [before] }, { added: true, value: [after] }];
+  return parts.map(part => ({ ...part, value: part.value.join('') }));
+}
+
+function words(before, after, structured, ui, lang) {
+  const parts = wordParts(before, after);
   if (structured) return parts.map(part => [
-    part.added ? 'ins' : part.removed ? 'del' : '', part.value.join('')
+    part.added ? 'ins' : part.removed ? 'del' : '', part.value
   ]);
   return parts.map(part => {
-    const text = escape(part.value.join('')).replaceAll('\n', '¶<br>');
+    const text = escape(part.value).replaceAll('\n', '¶<br>');
     if (!part.added && !part.removed) return text;
     const [tag, label] = part.added ? ['ins', 'Added'] : ['del', 'Removed'];
     const cue = s => `<bdi class="pv-a11y" lang="${lang}">${s}</bdi>`;

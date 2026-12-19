@@ -9,6 +9,7 @@ import auth
 import features
 import identity
 import proposals
+import plain_texts
 import review
 
 DAY = 86400
@@ -58,6 +59,10 @@ def member(user):
 def papers(store, user):
     if member(user):
         for label, sp in spaces(store):
+            # A room-only grant never implicitly opens an academic manuscript.
+            person = features.identity(user)
+            if plain_texts.LABEL in person.roles and not person.role(label):
+                continue
             if label not in user.get("blocked_papers", ()):
                 yield label, sp
 

@@ -1,7 +1,7 @@
 // A copy's discussion always belongs to the saved paper, never to the copy.
 export function sharedPaper(state) {
   return state.copy?.label && state.id?.startsWith(state.copy.label + '/')
-    ? state.me.proposals?.of + state.id.slice(state.copy.label.length) : state.id;
+    ? (state.copy.of || state.me.proposals?.of) + state.id.slice(state.copy.label.length) : state.id;
 }
 
 export function commentPaper(state) {
@@ -124,7 +124,7 @@ export function openComments(id, author, api, el, options) {
         current = match?.anchor && paragraphs.find(p => p.anchor === match.anchor)?.id;
       }
       const row = current ? paragraphs.find(p => p.id === current) : target(paragraphs, cursor);
-      const select = el('select', { 'aria-label': w.paragraph, dir: 'ltr' },
+      const select = el('select', { 'aria-label': w.paragraph, dir: 'auto' },
         el('option', { value: '' }, w.choose),
         ...paragraphs.map((p, i) => el('option', { value: p.id }, (i + 1) + '. ' + p.text.slice(0, 68))));
       select.value = row?.id || '';
@@ -135,7 +135,7 @@ export function openComments(id, author, api, el, options) {
         const kind = el('select', { 'aria-label': w.type },
           ...['comment', 'question', 'error', 'claim', 'idea'].map(k => el('option', { value: k }, w[k])));
         const message = field(w.start);
-        body.append(el('blockquote', { lang: 'en', dir: 'ltr' }, quote || row.text), kind, message,
+        body.append(el('blockquote', { dir: 'auto' }, quote || row.text), kind, message,
           button(w.post, () => load({ action: 'create', paragraph: row.id, quote: quote || row.text,
             kind: kind.value, text: message.value })));
         threads = threads.filter(t => t.anchor === row.anchor);

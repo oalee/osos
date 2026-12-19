@@ -285,7 +285,7 @@ def project(store, user, opening=None, *, count_only=False, sources=None):
             registry = proposals._file(store.review_dir)
             copies = json.loads(registry.read_text()) if registry.exists() else {}
             for label, c in copies.items():
-                if c["uid"] != uid or c.get("kind") != "paper":
+                if c["uid"] != uid or c.get("kind") not in ("paper", "plain"):
                     continue
                 fid = c["root"] + "/" + c["doc"]
                 if fid not in documents or not Path(c["dir"]).is_dir():
