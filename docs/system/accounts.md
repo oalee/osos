@@ -63,8 +63,10 @@ previews and uploads. A stolen setup link can be used before its intended
 recipient. A stolen session works until rotated, expired or revoked. Browser
 history and restored tabs may outlive a session.
 
-* Every confirmed person can read, make a private copy and propose on each
-  open paper. Paragraph discussion requires `features.paragraph_comments`.
+* With `features.open_copies` enabled, every confirmed person can make
+  a private copy and propose on each open paper. With it off, invited
+  reviewers retain their scoped access. Paragraph discussion requires
+  `features.paragraph_comments`.
   The server derives these capabilities from the open manuscripts on each
   request. It never writes a wildcard or reviewer grant for a new reader.
   A reviewer can also work within explicitly granted roots.
@@ -102,6 +104,14 @@ to reports for unknown handles. A successful registration necessarily reveals
 that a name could be claimed.
 
 ### Open paper boundary and moderation
+
+`features.open_copies` ships off. It is independent of open registration.
+Use the same setting during the paper build and at runtime. Rebuild the
+paper links and editor assets together. The public link carries a local
+`next` with `do=copy`, paper slug, language and optional paragraph fragment.
+The sign-in or recovery confirmation POST opens or creates the copy.
+The editor GET checks ownership again and includes a script-free paragraph
+view of the private draft. Editing requires JavaScript.
 
 An open paper has an entry in `proposals.allow` and `proposals.papers` with
 a single manuscript and a positive `released_version`. The open science paper

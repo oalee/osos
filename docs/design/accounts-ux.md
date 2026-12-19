@@ -9,15 +9,15 @@ supersedes the invitation-only default **for the planned release** in sections
 2, 3 and 13. The repository still ships in invitation mode. See
 [accounts and moderation](../system/accounts.md) for the controls.
 
-* **Join OSOS** appears beside Sign in when registration is open. An open
-  paper can lead directly to joining and then to **Make your copy** on that
-  paper. Signing in instead preserves the same destination. No outside URL
-  or typed quotation travels in the return field.
-* Keep the permanent address visible. The optional **Suggest an address
-  from my pen name** action works without scripts. It fills an editable
-  address and never checks whether a name is taken. For pens without a
-  usable ASCII spelling, offer a neutral address. Choosing a suggestion
-  clears password fields. An invitation can still add a project grant.
+* With **Make your copy** enabled, the reader chooses a paper or paragraph
+  once. Joining and saving the recovery codes opens that private copy.
+  Signing in instead preserves the same destination. No outside URL or
+  typed quotation travels in the return field.
+* On open signup the server fills the permanent address from the pen name.
+  Readers can preview or change it in the same form without scripts.
+  Preview clears the password and never checks availability. A pen name
+  without a usable ASCII spelling gets a neutral address. The codes page
+  shows the address. An invitation can still add a project grant.
 * Show the first-week budget and the eight-code step before joining. The
   small addition question accepts English, Persian and Arabic digits.
   Recovery confirmation stays mandatory. A pen name is no proof of identity.
