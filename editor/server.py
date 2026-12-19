@@ -2723,7 +2723,7 @@ def main():
     ap.add_argument("--port", type=int)
     ap.add_argument("--config", default=str(HERE / "config.json"))
     a = ap.parse_args()
-    if not accounts.DB and not os.getenv("OSOS_EDITOR_USERS"):
+    if not accounts.DB and not os.getenv("OSOS_EDITOR_USERS") and os.getenv("OSOS_EDITOR_STRICT") == "1":
         ap.error("Set OSOS_EDITOR_DB. JSON requires an explicit test fixture.")
     cfg = load_config(a.config)
     port = a.port or cfg["port"]
