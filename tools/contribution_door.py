@@ -25,7 +25,7 @@ def context(lang, kind, place, kinds=None):
 def route(lang, action, kinds, skills, writer):
     prefix = '/' + lang
     if action in kinds:
-        language = 'en' if action == 'error' else lang
+        language = 'fa' if action == 'ask' else 'en' if action in ('error','check') else lang
         return 'open', 'reader', context(language, action, '', kinds)
     if action in skills:
         return 'open', 'reader', f'{prefix}/contribute/tasks/{action}/'
