@@ -114,3 +114,13 @@ main.safety { max-width:42rem; }
   .existing + form > :is(label,button) { font-size:.94rem; }
   .existing + form > :not(label,button) { grid-column:1 / -1; }
 }
+
+@media screen and (max-width: 32rem) {
+  a, summary { min-width:44px; }
+  fieldset, legend, form > *, .following li > * { max-width:100%; min-width:0; }
+  legend { white-space:normal; word-wrap:break-word; }
+  .following li, .following .update div { flex-wrap:wrap; }
+  .following time { font-size:.875rem; }
+  pre { font-size:1rem; overflow-wrap:anywhere; }
+  table { display:block; max-width:100%; overflow-x:auto; }
+}

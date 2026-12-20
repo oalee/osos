@@ -23,7 +23,9 @@ def fault(m):
 with sync_playwright() as p:
     b = p.chromium.launch()
     for lang in ("en", "fa"):
-        for w, h in ((375, 700), (1024, 600), (1366, 600)):
+        for w, h in ((320, 568), (375, 700), (414, 896), (1024, 600), (1366, 600)):
+            if lang != "en" and w in (320, 414):
+                continue
             phone = w < 761
             c = b.new_context(viewport={"width": w, "height": h}); pg = c.new_page()
             for k, u in list((SAMPLES if lang == "en" else FA_SAMPLES).items()) + [("about" if "/contribute/" in x else "papers" if "/papers/" in x else "research", x) for x in EXTRA[lang]]:
@@ -36,6 +38,15 @@ with sync_playwright() as p:
                 if pg.evaluate("document.documentElement.scrollWidth") > w: fault(tag + " page scrolls sideways")
                 bh = pg.evaluate("document.getElementById('osos-bar').offsetHeight")
                 if bh > (53 if phone else 70): fault(tag + " bar is %d px high (more than one row)" % bh)
+                if w == 320:
+                    pg.locator('#ob-more').click()
+                    for name in ('#ob-vers', '#ob-theme'):
+                        box = pg.locator(name).bounding_box()
+                        assert box and min(box['width'], box['height']) >= 44, (tag, name)
+                        assert box['x'] >= 0 and box['x'] + box['width'] <= w
+                    pg.keyboard.press('Escape')
+                    assert pg.locator('#ob-more:focus').count()
+                    assert pg.locator('#ob-extra').is_hidden()
                 sel = ".ob-dockdoor" if phone else ".ob-door"
                 pinned = phone and pg.evaluate("!!window.OSOS_NAV.pinContribute")
                 links = pg.locator(sel)
@@ -103,6 +114,8 @@ with sync_playwright() as p:
                 if u.endswith('/papers/open-science-civic-tech/') and w == 1366:
                     target = '/en/contribute/?paper=open-science-civic-tech#paper' if lang == 'en' else '/fa/contribute/#plain'
                     assert pg.locator('#paper-bar .rp-contribute').get_attribute('href') == target
+                    if lang == 'en':
+                        pg.locator('.rp-activity > summary').click()
                     for key in ('errors', 'changes'):
                         tab = pg.locator(f'a[data-tab="{key}"]')
                         assert tab.get_attribute('href') == (target if key == 'changes' else

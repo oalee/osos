@@ -939,3 +939,15 @@ body:has(.page.ws-page) nav[aria-label="This project"]{display:none}
 .life-date { color: var(--muted, var(--mute)); font-size: 0.8rem; }
 .life-why { display: block; color: var(--muted, var(--mute)); font-size: 0.8rem; }
 .life-more { color: var(--muted, var(--mute)); font-size: 0.8rem; }
+
+@media screen and (max-width: 700px) {
+  .ws { --ws-bar: 54px; --ws-top: var(--ob-top, 0px); }
+  .ws-bar, .ws-tabs { overflow-x: auto; }
+  .ws-bar :is(.ib, .find, .vt), .ws-tabs button {
+    flex-shrink: 0;
+    min-width: 44px;
+    min-height: 44px;
+    align-content: center;
+  }
+  .ws :is(input[type=search], input[type=text], select) { font-size: 16px; max-width: 100%; }
+}

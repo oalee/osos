@@ -191,7 +191,7 @@
     versSheet.appendChild(el('p', { 'class': 'ob-vlinks' }, [
       el('a', { href: pre + '/versions/#p-site', text: vw('control.whole_site') }), el('a', { href: pre + '/versions/', text: vw('control.all') + ' \u2192' })]));
   }
-  function closeVers(back) { versSheet.hidden = true; versBtn.setAttribute('aria-expanded', 'false'); if (back) versBtn.focus(); }
+  function closeVers(back) { versSheet.hidden = true; versBtn.setAttribute('aria-expanded', 'false'); if (back) (versBtn.offsetWidth ? versBtn : moreBtn).focus(); }
   versSheet.addEventListener('click', function (e) {
     // A link to another section of this page leaves the sheet in the DOM.
     if (e.target.closest('a[href]') && !e.ctrlKey && !e.metaKey && !e.shiftKey) closeVers();
@@ -231,10 +231,15 @@
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !versSheet.hidden) closeVers(true); });
   document.addEventListener('click', function (e) { if (!versSheet.hidden && !versSheet.contains(e.target) && !versBtn.contains(e.target)) closeVers(); });
-  /* between 761 and 1279 px Versions and the theme sit in a "more" menu; elsewhere the box is transparent (display: contents) */
+  /* On compact phones and tablets Versions and the theme sit in a "more" menu; elsewhere the box is transparent (display: contents) */
   var moreBtn = el('button', { 'class': 'ob-btn ob-morebtn', type: 'button', id: 'ob-more', 'aria-label': W('more', 'More'), 'aria-expanded': 'false', 'aria-controls': 'ob-extra' }, [el('span', { 'aria-hidden': 'true', text: '\u22EF' })]);
   moreBtn.appendChild(el('span', { 'class': 'ob-action', text: W('more', 'More') }));
   var extra = el('div', { 'class': 'ob-extra', id: 'ob-extra' }, [versBtn, themeBtn]);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !extra.classList.contains('ob-open')) return;
+    moreBtn.click();
+    moreBtn.focus();
+  });
   moreBtn.onclick = function () { var o = !extra.classList.contains('ob-open'); extra.classList.toggle('ob-open', o); moreBtn.setAttribute('aria-expanded', o ? 'true' : 'false'); };
   document.addEventListener('click', function (e) { if (extra.classList.contains('ob-open') && !extra.contains(e.target) && !moreBtn.contains(e.target)) { extra.classList.remove('ob-open'); moreBtn.setAttribute('aria-expanded', 'false'); } });
   versBtn.addEventListener('click', function () { extra.classList.remove('ob-open'); moreBtn.setAttribute('aria-expanded', 'false'); });

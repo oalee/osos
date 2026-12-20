@@ -301,7 +301,7 @@ main :focus-visible{outline:3px solid #145c63;outline-offset:3px}
  textarea,button{border-color:#92d8d2}
  main :focus-visible{outline-color:#92d8d2}
 }
-@media(max-width:700px){section{display:block}nav{gap:0 .25em}}
+@media(max-width:700px){a,button,summary{min-width:44px}section{display:block}nav{gap:0 .25em}}
 """
 
 
