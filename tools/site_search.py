@@ -10,6 +10,8 @@ from urllib.parse import quote
 from bs4 import BeautifulSoup
 
 import items_index as items
+import search_shards
+import yaml
 
 BUDGET = 1024 * 1024  # uncompressed bytes per language
 PAGES = set("""about about-osos ask code-of-conduct contribute contribute/code contribute/git contribute/rules contribute/tasks decisions faq finances goal
@@ -18,7 +20,7 @@ translations tree vision what-is-science what-is-open-source what-is-open-scienc
 open-source-open-science osos-overview osos-method osos-explainer""".split())
 ROUTE = re.compile(r'(?:wiki(?:-[a-z0-9-]+)?|(?:projects|people|papers|problems|questions|video|case|ideas|learn)'
                    r'(?:/[a-z0-9-]+)?|questions/research/[a-z0-9-]+|learn/(?:level|subject)/[a-z0-9-]+)')
-BLOCKED = re.compile(r'(?:^|[-/])(?:private|raw|drafts?|wlf|preview|internal|unpublished|editor)(?:$|[-/])')
+BLOCKED = re.compile(r'(?:^|[-/])(?:private|raw|drafts?|wlf|preview|internal|unpublished|withdrawn|editor)(?:$|[-/])')
 UNSAFE = re.compile(r'/(?:home|Users|tmp|var|mnt|root|srv|opt)/|file://|\b[A-Z]-\d+\b|\b[A-Z]{2,5}-\d{3,}\b'
                     r'|\b(?:site|docs|tools|editor|video/common)/|\.(?:md|ya?ml|py|json|txt|sh)\b')
 DRAFT = re.compile(r'\bdraft(?:ed|s)?\b|پیش[\s‌]*نویس|بازبینی نشده', re.I)
@@ -33,16 +35,30 @@ def clean(text):
     return ' '.join(text.split())
 
 
+TIMELINE = '/en/science-through-time/'
+DECISION = re.compile(r'records/osos/D-[0-9]+')
+LESSONS = {'what-is-science', 'what-is-open-source', 'what-is-open-science', 'open-source-open-science'}
+
+
+def safe_text(node):
+    return ' '.join(t for t in node.get_text(' ', strip=True).split() if not UNSAFE.search(t))
+
+
 def page(path, url, lang):
     doc = BeautifulSoup(path.read_text(encoding='utf8'), 'html.parser')
     # Base.astro blocks external crawlers even on public reader articles.
     robots = doc.select_one('meta[name=robots][content*="noindex" i]')
-    if robots and not (robots['content'] == 'noindex, nofollow' and doc.select_one('main[data-pagefind-body]')):
+    # Only the canonical generated timeline has this crawler directive and
+    # list. Its build switch remains off by default. Never index design trials.
+    timeline = url == TIMELINE and doc.select_one('main.tv-page .tv-list')
+    if url == TIMELINE and not timeline:
+        return
+    if robots and not timeline and not (robots['content'] == 'noindex, nofollow' and doc.select_one('main[data-pagefind-body]')):
         return
     if doc.select_one('meta[http-equiv=refresh i], meta[name=draft][content=true i], '
                       'meta[name=visibility][content=private i], [data-visibility=private], '
                       'meta[name=status][content=draft i], meta[name=status][content=private i], '
-                      '[data-status=draft], [data-status=private], [data-draft=true], '
+                      '[data-status=withdrawn], meta[name=status][content=withdrawn i], [data-status=draft], [data-status=private], [data-draft=true], '
                       'body[data-private], main[data-private]'):
         return
     main = doc.main or doc.article
@@ -50,19 +66,29 @@ def page(path, url, lang):
         return
     if not main:
         return
+    decision = DECISION.fullmatch(url[4:-1])
+    if decision:
+        status = main.select_one('.recmeta .rbadge')
+        if not status or not status.get_text(strip=True).lower().startswith('accepted'):
+            return
+        for node in main.select('.rid,.kind'):
+            node.decompose()
+    for node in main.select('[data-private], [hidden], .private, [data-search-ignore]'):
+        node.decompose()
+    provenance = ' '.join(node.get_text(' ', strip=True) for node in main.select('footer.prov')) if lang == 'en' else ''
     for node in main.select('.lg-more,.pagebar,.pager,.wplangs,script,style,template,noscript,nav,footer,form,button,svg,pre,code,'
-                            '[hidden],[aria-hidden=true],[data-private],[data-search-ignore],'
-                            '.private,.draft,[style*="display:none"],[style*="display: none"]'):
+                            '[aria-hidden=true],.draft,[style*="display:none"],[style*="display: none"]'):
         node.decompose()
     if not main.h1:
         return
-    title = clean(main.h1.get_text(' ', strip=True))
+    heading = main.select_one('h1 bdi') if url.startswith('/en/people/') else None
+    title = clean((heading or main.h1).get_text(' ', strip=True))
     if not title or UNSAFE.search(title):
         return
-    words = clean(main.get_text(' ', strip=True))
+    words = clean(main.get_text(' ', strip=True) + ' ' + provenance)
     # Preserve the warning even when the page puts it after the searchable excerpt.
     label = ''
-    if DRAFT.search(words) or main.select_one('.aidraft'):
+    if timeline or DRAFT.search(words) or main.select_one('.aidraft'):
         label = ('پیش‌نویس هوش مصنوعی، بازبینی انسانی نشده' if lang == 'fa'
                  else 'AI draft, not reviewed by a person')
         models = sorted(set(MODEL.findall(words)))
@@ -70,11 +96,35 @@ def page(path, url, lang):
             label += ' (' + ', '.join(models) + ')'
     for node in main.select('[data-pagefind-ignore]'):
         node.decompose()
-    words = clean(main.get_text(' ', strip=True))
-    if main.select_one('article#reading'):
-        words = clean(main.select_one('article#reading').get_text(' ', strip=True))
-    body = ' '.join(t for t in words.split() if not UNSAFE.search(t))
-    row = dict(url=url, title=title, text=body[:1800], label=label)
+    if timeline:
+        moments = []
+        for moment in main.select('.tv-list li.tv-m[id]'):
+            if not re.fullmatch('m-[a-z0-9-]+', moment['id']):
+                continue
+            who = moment.select_one('h4,h3')
+            if who and (name := safe_text(who)):
+                moments.append(dict(url=url+'#'+moment['id'], title=name, label=label,
+                                    text=safe_text(moment), kind='timeline'))
+        return dict(parts=moments)
+    reading = main.select_one('article#reading')
+    body = safe_text(reading or main)
+    row = dict(url=url, title=title, text=body[:1800] if lang == 'fa' else body, label=label)
+    if decision:
+        row['kind'] = 'decisions'
+    if lang == 'en' and (url == '/en/osos-paper/' or re.fullmatch('/en/papers/[a-z0-9-]+/', url)):
+        parts = []
+        for paragraph in main.select('p[id^="p-"]'):
+            if paragraph['id'] == 'p-summary-1':
+                # The summary belongs to the paper hit. Number the manuscript
+                # from one, in agreement with the reader's paragraph controls.
+                continue
+            key = paragraph['id']
+            if re.fullmatch('p-[a-z0-9-]+', key) and (text := safe_text(paragraph)):
+                number = items.label(lang, 'Paragraph') + ' ' + str(len(parts)+1)
+                parts.append(dict(url=url+'#'+key, title=title+' · '+number, text=text,
+                                  label=label, kind='papers'))
+                paragraph.decompose()
+        row.update(kind='papers', parts=parts, text=safe_text(main))
     if url == f'/{lang}/how-it-works/' and (parts := main.select_one('section#parts')):
         words = clean(parts.get_text(' ', strip=True))
         row['design'] = dict(url=url + '#parts', label=label,
@@ -120,11 +170,14 @@ def research_questions(root):
         yield row
 
 
-def records(root, lang):
+def records(root, lang, excluded=()):
     aliases = {}
+    excluded = set(excluded)
     for person in feed(root, 'people-of-science', 'people'):
         if (person.get('private') or person.get('draft') or person.get('visibility', 'public') != 'public'
-                or person.get('status') in ('private', 'draft', 'withdrawn')):
+                or person.get('status') in ('private', 'draft', 'withdrawn')
+                or person.get('public') is False or person.get('listed') is False):
+            excluded.add(person.get('url', {}).get(lang))
             continue
         names = list(person['name'].values()) + person.get('also', [])
         if person.get('id') == 'einstein':
@@ -136,17 +189,25 @@ def records(root, lang):
         route = path.parent.relative_to(root / lang).as_posix()
         if re.fullmatch(r'(ideas|questions|problems)/(browse|raise)', route):
             continue
-        if route not in PAGES and not ROUTE.fullmatch(route):
+        extra = lang == 'en' and (route in ('science-through-time', 'osos-paper') or DECISION.fullmatch(route))
+        if not extra and route not in PAGES and not ROUTE.fullmatch(route):
             continue
         if BLOCKED.search(route) or not public_file(root, path):
             continue
         url = f'/{lang}/{route}/'
+        if url in excluded:
+            continue
         row = page(path, url, lang)
         if row:
+            parts = row.pop('parts', ())
+            if url == TIMELINE:
+                yield from parts
+                continue
             if url in aliases:
                 row['aliases'] = aliases[url]
             design = row.pop("design", None)
             yield row
+            yield from parts
             if design:
                 yield design
 
@@ -179,18 +240,38 @@ KINDS = {
 }
 
 
+def kind_label(kind, lang):
+    extra = {'decisions': 'Decisions', 'timeline': 'Timeline moments', 'wiki': 'Wiki pages'}
+    if kind in extra:
+        return items.label(lang, extra[kind])
+    return KINDS[kind][lang == 'fa']
+
+
+def kind_of(row):
+    if 'kind' in row:
+        return row['kind']
+    url = row['url']
+    route = url.split('/')[2]
+    if route.startswith('wiki'):
+        return 'wiki'
+    if url.startswith('/en/') and route in LESSONS:
+        return 'learn'
+    if url.startswith('/explore/'):
+        return 'ideas'
+    return route if route in KINDS else 'pages'
+
+
 def results_page(root, lang, rows, projection):
     fa = lang == 'fa'
     title = 'نتایج جست‌وجو' if fa else 'Search results'
-    hint = 'از جست‌وجوی مرورگر استفاده کنید.' if fa else 'Use Find in your browser to search these titles.'
+    hint = 'از جست‌وجوی مرورگر استفاده کنید.' if fa else 'Use Find in your browser to search this selection of titles.'
     groups = defaultdict(list)
     for row in rows:
         url = row['url']
-        route = url.split('/')[2]
-        kind = 'learn' if route.startswith('wiki') else route if route in KINDS else 'pages'
-        if url.startswith('/explore/'):
-            kind = 'ideas'
-        label = KINDS[kind][fa]
+        kind = kind_of(row)
+        if fa and kind == 'wiki':
+            kind = 'learn'
+        label = kind_label(kind, lang)
         if url in projection:
             markup = items.render_row(projection[url],lang)
             markup = markup.replace('<h2>',f'<small>{label}</small><h2>',1)
@@ -202,16 +283,27 @@ def results_page(root, lang, rows, projection):
                       f'<p class="item-summary" dir="auto">{escape(row["text"][:150])}</p>'
                       f'<div class="item-meta">{escape(row["label"])}</div></div></li>')
         groups[kind].append(markup)
+    hints = '' if fa else (f'data-hint="{items.label(lang,"Type a word or a name to search OSOS.")}" '
+                           f'data-error="{items.label(lang,"Search unavailable")}" '
+                           f'placeholder="{items.label(lang,"Search OSOS")}"')
     body = (f'<h1>{title}</h1><input hidden type="search" id="all-query" maxlength="120" '
-            f'aria-label="{items.label(lang,"Search")}" autocomplete="off" dir="auto">'
+            f'{hints} aria-label="{items.label(lang,"Search")}" autocomplete="off" dir="auto">'
             '<nav class="item-tabs"></nav><p role="status" id="search-total"></p>'
             f'<noscript>{hint}</noscript><div id="all-results">')
     for kind, group in groups.items():
-        body += (f'<section data-kind="{kind}"><h2>{KINDS[kind][fa]}</h2>'
+        body += (f'<section data-kind="{kind}"><h2>{kind_label(kind, lang)}</h2>'
                  f'<ol class="item-list">{"".join(group)}</ol></section>')
-    body += '</div><nav class="item-pages"></nav><script defer src="/en/_app/results.js"></script>'
+    body += '</div><nav class="item-pages"></nav>'
+    if fa:
+        body += '<script defer src="/en/_app/results.js"></script>'
+    else:
+        body += ('<script defer src="../_app/search.js"></script>'
+                 '<script defer src="../_app/search-page.js"></script>')
     mirror = '/en/search/' if fa else '/fa/search/'
-    write_asset(root, f'{lang}/search/index.html', items.document(lang,title,body,mirror))
+    html = items.document(lang,title,body,mirror)
+    if not fa:
+        html = html.replace('href="/en/_app/', 'href="../_app/')
+    write_asset(root, f'{lang}/search/index.html', html)
 
 
 def write_asset(root, name, text):
@@ -222,20 +314,69 @@ def write_asset(root, name, text):
     path.write_text(text, encoding='utf8')
 
 
+def english(root, projection, excluded, budget):
+    folder = root/'en/search/data'
+    emitted = set()
+
+    def write(name, data):
+        write_asset(folder, name, data.decode())
+        emitted.add(name)
+
+    directory = []
+
+    # Mirror the candidate filter even when staging includes the preview tree.
+    tree = items.ROOT/'site/projects/knowledge-tree-education-open-science/tree.yml'
+    if not yaml.safe_load(tree.read_text()).get('live'):
+        excluded.add('/en/tree/')
+
+    def documents():
+        for row in records(root, 'en', excluded):
+            row['kind'] = kind_of(row)
+            row['text'] = row['text'].removeprefix(row['title']).lstrip()
+            # Older item templates may put the public summary outside the reading area.
+            if (item := projection.get(row['url'])) and item['summary'] not in row['text']:
+                row['text'] = clean(item['summary']+' '+row['text'])
+            if len(directory) < items.SIZE:
+                directory.append(dict(row, text=row['text'][:600]))
+            yield row
+
+    labels = {key: kind_label(key, 'en') for key in search_shards.KINDS}
+    labels['of'] = items.label('en', 'Of').lower()
+    labels.update({key: items.label('en', value) for key, value in {
+        'all': 'All', 'next': 'Next', 'previous': 'Previous',
+        'more': 'See all results', 'empty': 'No results found',
+        'filter': 'Filter by kind', 'paging': 'Results pages'}.items()})
+    count = search_shards.build(documents(), labels, write, budget)
+    # --only shell can reuse an earlier staging tree. Drop obsolete generated
+    # shards too, so withdrawn material cannot linger at an old URL.
+    for path in folder.glob('*.js'):
+        if (path.name not in emitted and re.fullmatch(r'r?\d+\.js', path.name)
+                and public_file(root, path)):
+            path.unlink()
+    print(f'en search: {count} destinations, {len(emitted)} shards')
+    return directory
+
+
 def build(root, budget=BUDGET):
     root = root.resolve()
     source = root / 'api/items.json'
     public = json.loads(source.read_text()) if public_file(root, source) else []
-    write_asset(root,'en/_app/results.js',(items.ROOT/'shell/results.js').read_text())
+    for name in ('results.js', 'search.js', 'search-page.js'):
+        write_asset(root, 'en/_app/'+name, (items.ROOT/'shell'/name).read_text())
     for lang in ('en', 'fa'):
         output = root / lang / 'search.json'
         if output.resolve() != output:
             raise ValueError('Refusing to write through a symlink')
+        excluded = {items.href(r, lang) for r in public if r.get('url') and (
+            r.get('private') or r.get('draft') or r.get('public') is False
+            or r.get('visibility', 'public') != 'public'
+            or r.get('status') in ('private', 'draft', 'withdrawn', 'duplicate'))}
         projection = {items.href(r,lang):r for r in public
-                      if r['kind'] in items.LISTS.values() and not r.get('private') and not r.get('draft')
-                      and r.get('visibility','public') == 'public' and r.get('status') not in ('private','draft','withdrawn')
+                      if r['kind'] in items.LISTS.values() and items.href(r,lang) not in excluded
                       and not UNSAFE.search(items.local(r,'title',lang)+' '+items.local(r,'summary',lang))}
-        rows = list(records(root, lang))
+        # English search.json is only a bounded compatibility sample for old
+        # cached bars. Current clients query the inverted index directly.
+        rows = english(root, projection, excluded, budget) if lang == 'en' else list(records(root, lang, excluded))
         # Keep the original URL when an English-only question has a translated title.
         if lang == 'fa':
             for url,r in projection.items():
@@ -247,7 +388,11 @@ def build(root, budget=BUDGET):
                                text=(items.local(r,'summary',lang)+' '+row['text'])[:1800],
                                label='به انگلیسی'+(' · پیش‌نویس هوش مصنوعی، بازبینی انسانی نشده' if row['label'] else ''))
                     rows.append(row)
-        data = json.dumps(rows, ensure_ascii=False, separators=(',', ':')).encode()
+        data = search_shards.encode(rows)
+        if lang == 'en':
+            while rows and len(data) > min(budget, search_shards.BUDGET):
+                rows.pop()
+                data = search_shards.encode(rows)
         if not rows or len(data) > budget:
             raise ValueError(f'{lang} search index empty or exceeds budget ({len(data)} bytes)')
         output.write_bytes(data)

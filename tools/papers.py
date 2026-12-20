@@ -469,6 +469,23 @@ def paper_card(slug, paper, lang, summary_link='', review=''):
             f'{summary_link}<ul class="rp-pending">{"".join(pending[slug, lang])}</ul></details></section>')
 
 
+def reading_anchors(html):
+    """Add link targets after the MyST history matcher has paired both editions."""
+    def article(match):
+        position = 0
+
+        def mark(tag):
+            nonlocal position
+            position += 1
+            if re.search(r'\sid=', tag[0]):
+                return tag[0]
+            return f'<p id="p-reading-{position}"' + tag[0][2:]
+
+        return re.sub(r'<p\b[^>]*>', mark, match[0])
+
+    return re.sub(r'<article\b[^>]* id="reading"[^>]*>.*?</article>', article, html, flags=re.S)
+
+
 def build(dist):
     videos = {v['id']: v for v in read(ROOT/'site/projects/video-explanations/videos.yml')['videos']}
     allowed = set((ROOT/'video/publish.txt').read_text().splitlines())
@@ -600,6 +617,9 @@ def build(dist):
             insert(path(dist,fa_url), fa_prefix+history_assets+fa_hub+fa_related)
             if history_assets:
                 paper_history.annotate_myst(dist, url, source)
+            if url == '/en/osos-paper/':
+                target = path(dist, url)
+                target.write_text(reading_anchors(target.read_text()))
         insert(path(dist, project), intro)
         doors['search'].append(dict(k='paper', t=title, x=p['summary'], u=url, p=slug, d='read'))
 
