@@ -18,7 +18,17 @@ def load(rel):
 
 
 def pages():
-    return sorted(load("site/pages.yml").get("pages") or [], key=lambda p: p.get("order", 50))
+    registry = load("site/pages.yml")
+    pages = registry.get("pages") or []
+    if os.getenv("OSOS_STANDALONE_INDEXES") == "1":
+        for page in pages:
+            if "directory" in page:
+                # Preserve the existing Explorer fallback for other languages.
+                if not page["addresses"].get("fa"):
+                    page["addresses"]["fa"] = page["addresses"]["en"].copy()
+                page["addresses"]["en"].insert(0, page["directory"])
+                page["own"].append(page["directory"].lstrip("/") + "index.html")
+    return sorted(pages, key=lambda p: p.get("order", 50))
 
 
 def entries():

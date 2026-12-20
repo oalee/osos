@@ -77,8 +77,13 @@ def model(W):
                 urls = {lg: addr(lg) for lg in L.LANGS}
                 i["since"] = live_since
             elif i.get("stored", True) and os.path.isdir(os.path.join(L.STORE, p["key"], i["id"])) and p["kind"] in ("page", "app"):
-                # the live address under the version's folder: /v/<page>/<version>/en/, /v/<page>/<version>/explore/#/people ...
-                urls = {lg: "/v/%s/%s%s" % (p["key"], i["id"], addr(lg)) for lg in L.LANGS}
+                # A pre-directory snapshot only has the Explorer bundle.
+                prefix = "/v/%s/%s" % (p["key"], i["id"])
+                urls = {lg: prefix + addr(lg) for lg in L.LANGS}
+                if p.get("directory") and p["directory"] == addr("en"):
+                    folder = os.path.join(L.STORE, p["key"], i["id"])
+                    if not os.path.isfile(os.path.join(folder, addr("en").strip("/"), "index.html")):
+                        urls = {lg: prefix + p["addresses"]["en"][1] for lg in L.LANGS}
             i["urls"] = urls
             if i.get("decision"):
                 i["decision_slug"] = dashboard_slug(i["decision"])

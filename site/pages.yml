@@ -12,6 +12,7 @@
 #           page's versions are that project's history. Landing, Platform, Knowledge and Ideas have one; People, Projects and Video pages have none yet (follow-up).
 # sources   path prefixes in the Git repository that change this page: the History tab names the page when a commit touches one of them (an approximate map, not a promise)
 # lang_root the folder of each language inside a stored version: /v/<key>/<version>/<lang>/
+# directory previews the English primary address with OSOS_STANDALONE_INDEXES=1. Keep Explorer for archived copies.
 pages:
   - key: landing
     order: 1
@@ -32,6 +33,7 @@ pages:
     kind: app
     sources: [explorer/src/Profile, tools/people]
     title: {en: People, fa: افراد}
+    directory: /en/people/
     addresses: {en: ["/explore/#/people"], fa: []}
     own: [explore/, api/]
     own_exclude: [api/versions/]
@@ -72,6 +74,7 @@ pages:
     project: osos-ideas
     sources: [explorer/src/Proposal, explorer/src/Propose, explorer/src/Add, explorer/src/Discussion, explorer/src/Workspace, explorer/src/OpenRow]
     title: {en: Ideas, fa: ایده‌ها}
+    directory: /en/ideas/
     addresses: {en: ["/explore/#/ideas"], fa: []}
     own: [explore/, api/]
     own_exclude: [api/versions/]
