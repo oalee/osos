@@ -2322,7 +2322,7 @@ async function start() {
   if (S.me.inbox_available) {
     const params = new URLSearchParams(location.search);
     const inbox = forYou({ api, el, wordParts, navigate: fromInbox, name: myByline(),
-      review: (order, host, back) => reviewSession({ order, host, back, api, el, wordMarks, ui }),
+      review: (order, host, back) => reviewSession({ order, host, back, api, el, wordParts, ui }),
       fa: lang === 'fa',
       count: n => {
         S.waiting = n ? '(' + n + ') ' : '';

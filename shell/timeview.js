@@ -452,7 +452,9 @@
     if (help.textContent !== instruction) help.textContent = instruction;
     if (keep) focusNode(byId.get(keep));
     const range = W.scrub_text.replace('{a}', year(dateAt(left))).replace('{b}', right() >= .999999 ? W.today : year(dateAt(right())));
-    $('.tv-range').textContent = range;
+    // Redrawing labels or moving focus needn't repeat the same live announcement.
+    const readout = $('.tv-range');
+    if (readout.textContent !== range) readout.textContent = range;
     slider.setAttribute('aria-valuetext', range);
     slider.setAttribute('aria-valuenow', String(Math.round(100 * left / (1 - 1 / z || 1))));
     slider.style.left = (100 * left) + '%';
@@ -659,7 +661,7 @@
     heading.tabIndex = -1;
     if (li) {
       body.innerHTML = li.innerHTML;
-      const old = body.querySelector('h3');
+      const old = body.querySelector('h4, h3');
       const byline = element('p', 'tv-where', [old.textContent, selected.place].filter(Boolean).join(' · '));
       body.querySelector('.tv-where')?.remove();
       old.replaceWith(heading, byline);
@@ -886,6 +888,8 @@
       zoomBy(key === '+' || key === '=' ? 2 : .5, n ? (n.f - left) * z : undefined);
     } else if (key.startsWith('Arrow') && n) {
       preview(arrow(n, key));
+    } else if (e.target === slider && (key === 'ArrowUp' || key === 'ArrowDown')) {
+      pan(key === 'ArrowUp' ? .25 : -.25);
     } else if (key === 'ArrowRight' || key === 'ArrowLeft') {
       const forward = key === 'ArrowRight';
       if (card.contains(e.target) && selected) {
@@ -903,7 +907,7 @@
   root.addEventListener('keydown', navigate);
   document.addEventListener('keydown', e => {
     if (e.target === document.body && !e.defaultPrevented && window.scrollY < root.offsetTop + root.offsetHeight &&
-        ['ArrowLeft', 'ArrowRight', '+', '=', '-', '−'].includes(e.key)) navigate(e);
+        ['ArrowLeft', 'ArrowRight'].includes(e.key)) navigate(e);
   });
 
   function restore() {

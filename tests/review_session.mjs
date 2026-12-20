@@ -1,22 +1,22 @@
 import assert from 'node:assert/strict';
 import { reviewSession } from '../editor/src/review-session.mjs';
 
-let focus, onReturn;
+import { el, wordParts, text, focus, ui } from './review_dom.mjs';
+
+let onReturn;
 globalThis.addEventListener = (name, fn, {signal}) => {
   assert.equal(name, 'focus');
   onReturn = fn;
   signal.addEventListener('abort', () => { onReturn = null; });
 };
-const el = (tag, attrs, ...items) => ({
-  tag, ...attrs, items, value:'', isConnected:true,
-  focus() { focus = this; },
-  replaceChildren(...children) { this.items = children; },
-  append(...children) { this.items.push(...children); },
-});
-const text = node => typeof node === 'string' ? node : node.items.map(text).join(' ');
 const host = el('section', {});
-const button = label => host.items.find(node => node.tag === 'button' && text(node) === label);
+const button = label => host.querySelectorAll('button').find(node => text(node) === label);
 const click = label => button(label).onclick();
+const accept = () => {
+  click('Accept');
+  assert.equal(text(focus), 'Accept 1 edit');
+  return host.querySelector('form').requestSubmit();
+};
 const expectFocus = label => {
   assert.equal(focus.tag, 'h3');
   assert.equal(focus, host.items[0]);
@@ -43,7 +43,7 @@ async function api(url, data) {
   decisions.push(data);
   if (!item.paragraphs.some(p => p.state === 'open') && !item.claims.length) item.done = true;
 }
-await reviewSession({order, host, api, el, wordMarks:(a,b,c,side) => side === 'removed' ? a : b,
+await reviewSession({order, host, api, el, ui, wordParts,
   back:() => { returned = true; }});
 for (let i=1; i<=12; ++i) {
   expectFocus('Change ' + i + ' of 100');
@@ -54,13 +54,13 @@ for (let i=1; i<=12; ++i) {
     assert.ok(!button('Accept all'));
     items.get('7').revision = 'updated';
     await onReturn();
-    assert.ok(!button('Accept 1 edit') && !button('Decline 1 edit'));
+    assert.ok(!button('Accept') && !button('Decline'));
     await click('Refresh this change');
     expectFocus('Change 7 of 100');
     stale = true;
-    await click('Accept 1 edit');
+    await accept();
     expectFocus('The text or decision changed');
-    assert.ok(!button('Accept 1 edit') && !button('Decline 1 edit'));
+    assert.ok(!button('Accept') && !button('Decline'));
     stale = false;
     await click('Refresh this change');
     expectFocus('Change 7 of 100');
@@ -69,17 +69,18 @@ for (let i=1; i<=12; ++i) {
     items.get('13').paragraphs.push({id:'extra', state:'open', n:2, before:'Old', after:'Changed', conflict:true});
     items.get('13').claims.push({state:'open', statement:'Why?'});
   }
-  await click(i === 8 || i === 9 ? 'Skip for now' : 'Accept 1 edit');
+  if (i === 8 || i === 9) await click('Skip for now'); else await accept();
 }
 assert.equal(decisions.length, 10);
 expectFocus('Change 13 of 100 · 10 done · 2 skipped · 90 remaining');
-await click('Accept 1 edit');
+await accept();
 expectFocus('Change 13 of 100 · 10 done');
 assert.match(text(host), /Conflict/);
-await click('Decline 1 edit');
+click('Decline');
+await host.querySelector('form').requestSubmit();
 assert.equal(focus.tag, 'textarea');
 focus.value = 'Missing evidence';
-await click('Decline 1 edit');
+await host.querySelector('form').requestSubmit();
 assert.match(text(host), /Unresolved claim/);
 assert.equal(decisions.at(-1).reason, 'Missing evidence');
 assert.ok(!button('Accept 1 edit'));

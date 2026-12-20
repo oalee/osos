@@ -358,7 +358,7 @@ def project(store, user, opening=None, *, count_only=False, sources=None):
             if notes.enabled(notes.settings(None)):
                 with notes.locked(join_requests.DEFAULT_PENDING) as messages:
                     for m in messages:
-                        if m.get("project") != "note" or not m.get("private"):
+                        if m.get("member_error") or m.get("project") != "note" or not m.get("private"):
                             continue
                         waiting["note", m["id"]] = dict(kind="note", at=stamp(m["time"]),
                             paper=m["kind"], ai_model=m["ai_model"])
@@ -408,6 +408,8 @@ def project(store, user, opening=None, *, count_only=False, sources=None):
             extra["following"] = following.events(store, user)
         except (OSError, ValueError, TypeError, KeyError, sqlite3.Error):
             errors.add("following")
+    if any(role == "author" and review_session.eligible(store, fid) for fid, role in documents.items()):
+        extra["review_available"] = True
     if order:
         extra["review_order"] = sorted(order, key=lambda x: (x["at"], x["fid"], x["tid"]))
     return dict(**extra, waiting=sorted(waiting.values(), key=lambda r: r["at"]),

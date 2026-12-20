@@ -16,6 +16,11 @@
 .hs[dir=rtl] li{line-height:1.8}
 .hs[data-how=b] li{border-radius:4px;border-block-start:3px solid var(--ink)}
 
+/* Without grid, keep the same sequence and room for the connectors. */
+@supports not (display:grid){
+  .hs li+li{margin-top:var(--gap)}
+}
+
 /* Down by default. Keep the end of the arrow short of the next border. */
 .hs li::before,.hs li:not(:last-child)::after,.hs ol::before,.hs ol::after,.hs-feedback::before{
   content:"";position:absolute;box-sizing:border-box;pointer-events:none;color:var(--ink)}
