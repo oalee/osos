@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 import auth
 
-NAMES = ("ai_review", "project_start", "part_maintainers", "assistant_drafts", "owner_invites", "paper_reports", "journeys", "git_guide", "farsi_texts", "co_writers", "inbox", "inbox_decisions", "inbox_invites", "inbox_invited", "paragraph_comments", "mentions",
+NAMES = ("ai_review", "latex_import", "project_start", "part_maintainers", "assistant_drafts", "owner_invites", "paper_reports", "journeys", "git_guide", "farsi_texts", "co_writers", "inbox", "inbox_decisions", "inbox_invites", "inbox_invited", "paragraph_comments", "mentions",
          "issue_lists", "forge_bridge", "assignments", "proposal_links", "paragraph_restore",
          "public_waiting_count", "review_requests", "profile_credits", "error_pilot", "reader_reports", "public_discussion", "moderation",
          "review_session", "release_status", "follow_inbox", "following",

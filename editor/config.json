@@ -13,6 +13,7 @@
   },
   "features": {
     "ai_review": false,
+    "latex_import": false,
     "farsi_texts": false,
     "git_guide": false,
     "owner_invites": false,

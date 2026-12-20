@@ -27,7 +27,7 @@ import writing
 SESSION = "__Host-osos_session"
 CSRF = "__Host-osos_form"
 SETUP = "__Host-osos_setup"
-ACTIONS = {"projects", "errors", "for-you", "data", "confirm", "login", "signup", "recover", "profile", "password", "delete", "logout", "everywhere",
+ACTIONS = {"latex", "projects", "errors", "for-you", "data", "confirm", "login", "signup", "recover", "profile", "password", "delete", "logout", "everywhere",
            "report", "safety", "moderation", "inbox", "copy", "patch-code", "invitations", "contributions", "reports", "assistant", "following"}
 COPY = re.compile(r"/edit/\?do=copy&paper=([a-z0-9-]+)&lang=(en|fa)(?:#(p-[a-z0-9-]+-[1-9][0-9]*))?")
 
@@ -296,6 +296,10 @@ def page(request, route, store, api_error):
         return request.send(404, {})
     if safety_page and action == "moderation" and request.command != "GET":
         return request.send(405, {})
+    if action == "latex":
+        import latex_papers
+        if not features.enabled(store.cfg, "latex_import") or route.path != latex_papers.ROUTE:
+            return request.send(404, {})
     if action == "projects":
         import project_start
         if not features.enabled(store.cfg, "project_start") or route.path != project_start.ROUTE:
@@ -322,7 +326,7 @@ def page(request, route, store, api_error):
     if action and action not in ACTIONS:
         return request.send(404, {})
     fa = parse_qs(route.query).get("lang") == ["fa"]
-    if safety_page:
+    if safety_page or action == "latex":
         fa = False
     lang = "fa" if fa else "en"
     suffix = "?lang=fa" if fa else ""
@@ -379,10 +383,18 @@ def page(request, route, store, api_error):
     issued_link = None
     if request.command == "POST":
         size = request.headers.get("Content-Length", "")
+        multipart = action == "latex" and request.headers.get_content_type() == "multipart/form-data"
+        limit = (8 << 20) + 4096 if multipart else 1600000 if action == "latex" else (
+            49152 if action in ("assistant", "projects") else 16384)
+        if action == "latex":
+            actor = auth.user_for_cookie(session)
+            request.member_budget(action, actor)
+            if not contributions.member(actor):
+                return request.send(404, {})
         if (request.headers.get("Transfer-Encoding") or len(request.headers.get_all("Content-Length", [])) != 1
                 or len(request.headers.get_all("Origin", [])) != 1
-                or not action or not size.isdecimal() or len(size) > 5 or not 0 < int(size) <= (49152 if action in ("assistant", "projects") else 16384)
-                or request.headers.get_content_type() != "application/x-www-form-urlencoded"
+                or not action or not size.isdecimal() or len(size) > len(str(limit)) or not 0 < int(size) <= limit
+                or (not multipart and request.headers.get_content_type() != "application/x-www-form-urlencoded")
                 or request.headers.get("Origin") != "https://" + request.headers["Host"]
                 or not re.fullmatch(r"[a-zA-Z0-9_-]{43}", nonce)):
             return request.send(403, {})
@@ -390,7 +402,7 @@ def page(request, route, store, api_error):
             raw = request.rfile.read(int(size))
             if len(raw) != int(size):
                 raise ValueError
-            values = parse_qs(raw.decode(), keep_blank_values=True,
+            values = latex_papers.upload(request.headers, raw) if multipart else parse_qs(raw.decode(), keep_blank_values=True,
                               strict_parsing=True, errors="strict", max_num_fields=60 if action == "reports" else 24 if action in ("profile", "projects") else 12)
         except ValueError:
             return request.send(400, {})
@@ -401,6 +413,9 @@ def page(request, route, store, api_error):
         if action in ("projects", "following", "assistant", "safety", "report", "inbox", "reports", "contributions"):
             actor = auth.user_for_cookie(session)
             request.member_budget(action, actor)
+        if action == "latex":
+            url = latex_papers.screen(store, auth.user_for_cookie(session), route.query, form, t, None, api_error)
+            return redirect(request, url, headers)
         target = destination(form.get("next", ""), "", store)
         if action == "projects":
             url = project_start.screen(store, actor, session, route.query, form, t, None, api_error)
@@ -636,6 +651,14 @@ def page(request, route, store, api_error):
         body += '<nav>' + link("report", t("Reports and appeals")) + " · " + link("moderation", t("Removal counts")) + "</nav>"
         if user:
             body += link("", settings)
+    elif action == "latex":
+        request.member_budget(action, user)
+        target = ""
+        result = latex_papers.screen(store, user, route.query, None, t, form_html, api_error)
+        if isinstance(result, bytes):
+            return request.send(200, result, "application/zip",
+                                headers + [("Content-Disposition", 'attachment; filename="paper.zip"')])
+        title, body = result
     elif action == "projects":
         target = ""
         result = project_start.screen(store, user, session, route.query, None, t, form_html, api_error)
@@ -836,6 +859,8 @@ def page(request, route, store, api_error):
                 if label in scopes and label in store.review_papers and store.can_open(user, label):
                     href = "/edit/?lang=en#review=" + paper["slug"]
                     body += f'<p><a href="{esc(href)}">{t("Review edits in the editor")} · {esc(label)}</a></p>'
+        if lang == "en" and features.enabled(store.cfg, "latex_import") and contributions.member(user):
+            body += "<p>" + link("latex", t("Import or edit a private LaTeX paper")) + "</p>"
         if lang == "en" and features.enabled(store.cfg, "project_start") and contributions.member(user):
             body += "<p>" + link("projects", t("Project proposals and first looks")) + "</p>"
     elif action == "password":
@@ -939,6 +964,8 @@ def page(request, route, store, api_error):
             body += "<p>" + link("inbox", t("For you · First look", "برای شما · صندوق مشارکت‌ها")) + "</p>"
         else:
             body += "<p>" + link("inbox", t("Your contributions")) + "</p>"
+        if lang == "en" and features.enabled(store.cfg, "latex_import") and contributions.member(user):
+            body += "<p>" + link("latex", t("Import or edit a private LaTeX paper")) + "</p>"
         if lang == "en" and features.enabled(store.cfg, "project_start") and contributions.member(user):
             body += "<p>" + link("projects", t("Start a project or open your proposals")) + "</p>"
         body += "<p>" + link("report", t("Report an account", "گزارش یک حساب")) + "</p>"
@@ -1062,7 +1089,7 @@ def page(request, route, store, api_error):
         switch += "&amp;" + urlencode({"next": target})
     navigation = "".join(f'<a href="/{lang}/{path}/">{label}</a>' for path, label in [
         ("learn", t("Learn", "یادگیری")), ("papers", t("Papers", "مقاله‌ها")), ("people", t("People", "افراد"))])
-    language_link = "" if safety_page or action in ("errors", "projects") else f'<a href="{switch}">{t("فارسی","English")}</a>'
+    language_link = "" if safety_page or action in ("errors", "projects", "latex") else f'<a href="{switch}">{t("فارسی","English")}</a>'
     main_attrs = ' class="feed-page"' if action == "following" else ""
     if action == "projects":
         main_attrs = ' class="projects"'
