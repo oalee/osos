@@ -93,6 +93,7 @@ class Tasks(unittest.TestCase):
         for lang in ('en', 'fa'):
             rows = json.loads((self.dist / lang / 'search.json').read_text())
             urls = {r['url'] for r in rows}
+            self.assertEqual(f'/{lang}/contribute/code/' in urls, lang == 'en')
             for path in ('contribute/', 'contribute/tasks/', 'how-it-works/', 'how-it-works/#parts'):
                 self.assertIn(f'/{lang}/{path}', urls)
             html = (self.dist / lang / 'contribute/tasks/index.html').read_text()
