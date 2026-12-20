@@ -8,7 +8,7 @@ else:
 
 DESIGNS = {
     "en": {
-        "tree": ("Tree", "Trace the branches of an idea as they split and meet."),
+        "tree": ("Tree", "Tree is the chosen view. Follow an idea as it branches."),
         "lanes": ("Lanes", "Compare fields side by side on a time scale."),
         "metro": ("Metro", "Follow a field and change lines at shared discoveries."),
     },
@@ -20,6 +20,7 @@ DESIGNS = {
 }
 GUIDE = {
     "en": {
+        "chosen": {"tree": "Chosen view · Tree", "story": "Guided Story"},
         "legend": "Each colour follows a subject. Only the highlighted links describe historical relationships. Open a moment for the evidence and any disagreement.",
         "tree_key": "Follow a branch from the earliest records on the left towards today on the right.",
         "metro_key": "A station is a moment. Double rings mark connections across subjects.",
@@ -47,4 +48,5 @@ def pages(d, lang, slug, page):
         key = "" if name in ("lanes", "story") else guide[name + "_key"] + " " + guide["legend"]
         return page(d, lang, suffix=url[len(base):], design=name, guide=key)
 
-    return design_variants.pages(base, lang, designs, render, default="tree")
+    return design_variants.pages(base, lang, designs, render, default="tree",
+                                 chosen_labels=GUIDE[lang].get("chosen"))

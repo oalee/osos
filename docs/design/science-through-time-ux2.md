@@ -120,7 +120,7 @@ browser paint timings still need Fable’s browser pass.
 
 ## Free exploration · TIME-UX-04 with TIME-DATA-03
 
-Start at [/en/science-through-time/](/en/science-through-time/) for Lanes.
+Start at [/en/science-through-time/](/en/science-through-time/) for Tree.
 **Try another design** and **Versions** still offer Tree, Lanes and Metro.
 The same controller handles all three maps. The design links carry the
 subject, window, spacing and open record so you can compare the same example.
@@ -217,7 +217,7 @@ directory to save screenshots. No new translations were added.
 
 ## Guided reading · TIME-STORY
 
-On an English trial build, select **Story** next to **Map** and **List**.
+On the English map, select **Story** beside the title.
 The same reading is available in **Try another design** and **Versions**
 at `/en/science-through-time/design/story/`. It starts with a question
 about a circle. On a wide screen choose another story from the left.
@@ -233,9 +233,9 @@ On a phone tap the story title to see the choices.
 Try **How we learned the Earth moves**. Choose **Next** twice. At Kepler,
 the paragraph explains what he did with Brahe’s observations. Open
 **Sources and connections** for the evidence about Kepler and his connection
-to Copernicus. Choose **Explore map** to open Kepler’s ordinary card. From
+to Copernicus. Choose **Back to Tree** to open Kepler’s ordinary card. From
 there follow a different connection, close the card, zoom or change subject.
-The explicit Lanes address works even if the design switcher remembers Story.
+The English main address always opens Tree. **All dates** opens its dated list.
 
 ### Reading the path
 
@@ -247,7 +247,7 @@ The explicit Lanes address works even if the design switcher remembers Story.
   line fills in behind it and stays dashed ahead.
 - Select a stop or use **Back**, **Next**, Left and Right. Home and End go
   to the limits of this story. The final step offers **Replay**. Escape
-  closes an open story chooser or follows **Explore map**. Shortcuts leave
+  closes an open story chooser or follows **Back to Tree**. Shortcuts leave
   the site header and evidence disclosure alone. A status region announces
   the step, date, heading and paragraph.
 - The address follows the selection without adding a browser history entry
@@ -300,8 +300,7 @@ review. Native touch and screen reader behavior still need review.
 
 20 December 2026 · Codex (GPT-6) · AI draft, not reviewed by a person.
 
-**Keep Lanes as the starting map.** It is easiest to see how far apart
-two dates are there. Tree gives the strongest first impression of growth.
+**The author chose Tree and Story on 20 December 2026.** Lanes remains a trial for comparing dates. Tree gives the strongest first impression of growth.
 The impression becomes convincing when I can pick one name and see which
 ideas came next. Story does the best job of explaining why the next step
 mattered. Metro is most useful when I already know which subject to follow.
@@ -315,7 +314,7 @@ walk through the English interface. No visitors took part.
 | Lanes | Dots fell between rows, sometimes beside the next subject heading. I could miss the short dotted link or mistake it for a tick. | Six labels were easy to scan. In dark mode the faint displaced dots were hard to associate with their fields. It looked like six separate histories. | Keep nearby marks together on their guide. Spell out the opening link, “Ibn Sina challenged al-Biruni”, under the strip. Open a name to isolate its branch. |
 | Tree | The fan made the direction obvious. At its root I could lose one of the two links from the tablets. | In both themes the curves flatten into long rows. Several tips ran past the last dated point, implying all fields ended together. | Give the two successors separate rows on selection. Stop the quieter subject curves at their last records and give those dots more weight. |
 | Metro | In dark mode the station rings and arrowheads merged at the right. A thick coloured line carried more weight than the historical link. | Subject lines were easy to follow but a double ring alone gave me no way to choose the next idea. | Thin the guides and remove the end arrows. The selected branch shows dated connections, including those across subjects. |
-| Story | The dates fit but grey dots crowded the numbered route. Swiping the chart did nothing. | The grey grid competed with the dashed path, particularly in dark mode. The paragraphs made this the calmest way to follow a question. | Leave the active segment clear, sample the other dots, soften the grid and allow a horizontal swipe. **Explore map** still opens the step on Lanes. |
+| Story | The dates fit but grey dots crowded the numbered route. Swiping the chart did nothing. | The grey grid competed with the dashed path, particularly in dark mode. The paragraphs made this the calmest way to follow a question. | Leave the active segment clear, sample the other dots, soften the grid and allow a horizontal swipe. **Back to Tree** still opens the step on Lanes. |
 
 ### Following one idea
 
@@ -408,6 +407,6 @@ Regenerate the timeline HTML and assets together. All three maps now load
 
 ## Decisions for the author
 
-No new decision, expense or service. Lanes remains the default. Timeline
+No new decision, expense or service. Tree opens first. Timeline
 and Story are already live per the author. This pass leaves build and
 release settings unchanged.

@@ -7,7 +7,7 @@ WORDS = {
     "en": dict(
         name="Story", description="Follow a question from one discovery to the next.",
         choose="Choose a story", count="{n} steps", progress="Step {i} of {n}",
-        back="Back", next="Next", restart="Replay", exit="Explore map",
+        back="Back", next="Next", restart="Replay", exit="Back to Tree",
         help="Swipe the chart or use ← and → to step through the story. Escape opens the map.",
         scale="Time gaps vary. Grey dots show some other moments.",
         evidence="Sources and connections", all_dates="All dates",

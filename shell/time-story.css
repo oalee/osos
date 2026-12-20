@@ -66,7 +66,7 @@
   .ts-story{padding:12px}
   .ts-story h2{font-size:21px}
   .ts-map{--height:102px}
-  .ts-scale{font-size:12px;line-height:1.35}
+  .ts-scale{font-size:13px;line-height:1.35}
   .ts-stop{padding-bottom:calc(var(--height) + 15px)}
   .ts-ready .ts-actions{margin-bottom:12px}
   .ts-step{margin-top:10px;padding-top:12px}
@@ -74,7 +74,8 @@
   .ts-step h3{font-size:25px}
   .ts-step p{font-size:17px}
   .ts-controls button{padding:6px 10px;font-size:15px}
-  .ts-exit{font-size:14px}
+  .ts-exit{font-size:14px;font-weight:bold}
+  .ts-actions{gap:4px}
 }
 @media(max-width:355px){
   .ts-controls button{font-size:14px;padding:6px}

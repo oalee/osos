@@ -62,7 +62,10 @@ class Trials(unittest.TestCase):
                 with self.subTest(url=url):
                     doc = BeautifulSoup(self.files[url], 'html.parser')
                     self.assertEqual(doc.html['dir'], 'rtl' if lang == 'fa' else 'ltr')
-                    self.assertIn(design_variants.WORDS[lang][0], doc.summary.text)
+                    if lang == 'en' and url in (base, urls[0]):
+                        self.assertIn('Chosen view · Tree', doc.summary.text)
+                    else:
+                        self.assertIn(design_variants.WORDS[lang][0], doc.summary.text)
                     self.assertEqual(doc.select_one('meta[name=robots]')['content'], 'noindex')
                     self.assertEqual(doc.select_one('#tv-data').string, original.select_one('#tv-data').string)
                     self.assertNotIn(str(ROOT), self.files[url])
@@ -216,7 +219,7 @@ def browser():
                 page.locator('#ob-versheet a[data-design=tree]').click()
                 page.wait_for_url(base+'design/tree/')
                 page.goto(base)
-                page.wait_for_url(base+'design/tree/')
+                page.wait_for_url(base if lang == 'en' else base+'design/tree/')
                 page.close()
         browser.close()
 

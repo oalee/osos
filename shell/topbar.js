@@ -114,7 +114,7 @@
   }
   document.addEventListener('DOMContentLoaded', function () {
     var menu = document.querySelector('details.ob-design');
-    if (!menu) return;
+    if (!menu || menu.hasAttribute('data-fixed-default')) return;
     var base = menu.dataset.base, key = 'osos.design.' + base.slice(ROOT.length);
     try {
       if (location.pathname === base) {
