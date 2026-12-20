@@ -6052,13 +6052,13 @@ msgstr "I-010 · ایده · پیشنهادشده (2026-12-09)"
 #. type: Plain text
 #: decisions.md
 #, no-wrap
-msgid "**The thesis becomes papers; its future work becomes proposals**\n"
+msgid "**From the study to papers and proposals**\n"
 msgstr ""
 
 #. type: Plain text
 #: decisions.md
 msgid ""
-"`osos/I-054` · audience: general · The Woman Life Freedom thesis is split "
+"`osos/I-054` · audience: general · The Woman Life Freedom study is split "
 "into papers that can each be published, and every item of its future work "
 "becomes an idea or a proposal on the platform, with deliverables and a cost."
 msgstr ""
@@ -6067,23 +6067,23 @@ msgstr ""
 #: decisions.md
 msgid ""
 "**Idea:** The author: for the paper, things need to change: the video and "
-"everything else. The thesis needs to become papers, and its future work "
-"needs to become ideas and proposals (the author's instructions of "
+"everything else. The study should be split into papers, with"
+" ideas and proposals for future work (the author's instructions of "
 "2026-12-12, put into plain English)."
 msgstr ""
 
 #. type: Bullet: '- '
 #: decisions.md
 msgid ""
-"**Problem addressed:** a thesis is one long text for examiners; papers and "
-"proposals are what others can read, check, fund and continue."
+"**Problem addressed:** A single long report makes individual findings hard to check. Separate papers and "
+"proposals let readers review the evidence and fund or continue the work."
 msgstr ""
 
 #. type: Bullet: '- '
 #: decisions.md
 msgid ""
 "**Coordinator's notes:** the first step the author named is the videos that "
-"explain the basics ([I-019](#i-019)). How to split the thesis is not "
+"explain the basics ([I-019](#i-019)). How to split the study is not "
 "decided; the method changes the author listed come first, and findings must "
 "be re-run before a paper claims them. Saved as an idea; nothing is built."
 msgstr ""
@@ -10961,7 +10961,7 @@ msgstr ""
 #: decisions.md
 msgid ""
 "`osos/D-033` · audience: general · The page of a research project shows the "
-"study in the author's own structure: the way from thesis to paper, the "
+"study in the author's own structure: the way from study to paper, the "
 "answer so far as single findings, the dataset as a card, the method as steps"
 " in progress, the runs and what is saved. Every block says whose words it "
 "is. An AI summary is marked until the author has checked it. Every finding "
@@ -10998,8 +10998,8 @@ msgstr ""
 #. type: Bullet: '  - '
 #: decisions.md
 msgid ""
-"The explainer, the story and the video were written by AI from the 2023 "
-"thesis; no person has checked them, and the method page lists eight planned "
+"The explainer, the story and the video were written by AI from the initial "
+"study; no person has checked them, and the method page lists eight planned "
 "changes."
 msgstr ""
 
@@ -13543,16 +13543,13 @@ msgstr ""
 #. type: Bullet: '  - '
 #: decisions.md
 msgid ""
-"**D-006/C2** Each project, including the thesis, needs its own repository. "
-"Evidence: The author: \"i like the git os os, for the idea, code, all, nice,"
-" with logs, for the thesis also needs a repo you know\" ([author's "
-"instructions](/provenance/direction.md) (2026-12-09T13:26:32)). Counter-"
+"**D-006/C2** Each project, including the study, needs its own repository. "
+"Evidence: The author requested a separate repository for the "
+"study. Counter-"
 "claims: none recorded."
 msgstr ""
-"**D-006/C2** هر پروژه، از جمله پایان‌نامه، مخزن خودش را لازم دارد. شواهد: "
-"نویسنده: «i like the git os os, for the idea, code, all, nice, with logs, "
-"for the thesis also needs a repo you know» ([دستورهای "
-"نویسنده](/provenance/direction.md) (2026-12-09T13:26:32)). ادعاهای مخالف: "
+"**D-006/C2** هر پروژه، از جمله مطالعه، مخزن خودش را لازم دارد"
+". ادعاهای مخالف: "
 "هیچ‌کدام ثبت نشده."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
@@ -13582,11 +13579,11 @@ msgstr ""
 #: decisions.md
 msgid ""
 "**Consequences:** The first research project's pages come from its own "
-"repository at build time. The history of the thesis before 2026-12-09 stays "
+"repository at build time. The history of the study before 2026-12-09 stays "
 "private until the paper is published."
 msgstr ""
 "**پیامدها:** صفحه‌های نخستین پروژه‌ی پژوهشی هنگام ساخت از مخزن خودش می‌آیند."
-" تاریخچه‌ی پایان‌نامه پیش از 2026-12-09 تا انتشار مقاله خصوصی می‌ماند."
+" تاریخچه‌ی مطالعه پیش از 2026-12-09 تا انتشار مقاله خصوصی می‌ماند."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -13605,7 +13602,7 @@ msgstr "2026-12-09 با [D-017](#d-017) گسترش یافت (هر پروژه)"
 #. type: Bullet: '  - '
 #: decisions.md
 msgid ""
-"2026-12-12 the author: the history of the thesis writing and of the code "
+"2026-12-12 the author: the history of the study and its code "
 "will be added to the project's repository, so that researchers can see how "
 "the work was done. This replaces \"the history before 2026-12-09 stays "
 "private until the paper is published\". Before it goes public, the history "
@@ -15021,7 +15018,7 @@ msgstr ""
 #. type: Bullet: '- '
 #: decisions.md
 msgid ""
-"**What happened:** The thesis method was built for an unlabelled dataset and"
+"**What happened:** The study method was built for an unlabelled dataset and"
 " names \"the dataset’s lack of labels\" as a main challenge ([Chapter "
 "5](projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md)). The author "
 "labelled a few hundred hashtags, not tweets. An attempt to label tweets with"
@@ -15032,7 +15029,7 @@ msgid ""
 " a methodology proposal to conduct research on dataset\" (the verbatim text "
 "is not yet in the [instructions log](/provenance/direction.md))."
 msgstr ""
-"**چه رخ داد:** روش پایان‌نامه برای یک مجموعه‌داده‌ی بی‌برچسب ساخته شد و "
+"**چه رخ داد:** روش مطالعه برای یک مجموعه‌داده‌ی بی‌برچسب ساخته شد و "
 "«نبود برچسب در مجموعه‌داده» را چالش اصلی می‌نامد ([فصل ۵](projects/wlf-"
 "propaganda/wlf-paper-5-propaganda-analysis.md)). نویسنده چند صد هشتگ را "
 "برچسب زد، نه توییت. تلاشی برای برچسب‌زدن توییت‌ها با یک ابزار به‌کمک ChatGPT"
@@ -15048,14 +15045,14 @@ msgstr ""
 #: decisions.md
 msgid ""
 "**Impact:** The hashtag labels cannot be checked against tweets, and no "
-"model can be trained or tested on labelled Persian tweets. The thesis lists "
+"model can be trained or tested on labelled Persian tweets. The study lists "
 "labelling tweets by propaganda technique as future work ([Chapter "
 "7](projects/wlf-propaganda/wlf-paper-7-discussion.md)), and the planned "
 "revisions include hand-labelling a few hundred tweets "
 "([Method](projects/wlf-propaganda/wlf-method.md))."
 msgstr ""
 "**تأثیر:** برچسب‌های هشتگ را نمی‌شود با توییت‌ها سنجید، و هیچ مدلی را "
-"نمی‌شود روی توییت‌های فارسیِ برچسب‌خورده آموزش داد یا آزمود. پایان‌نامه "
+"نمی‌شود روی توییت‌های فارسیِ برچسب‌خورده آموزش داد یا آزمود. مطالعه "
 "برچسب‌زدن توییت‌ها بر اساس شگرد تبلیغاتی را کار آینده می‌شمارد ([فصل "
 "۷](projects/wlf-propaganda/wlf-paper-7-discussion.md))، و بازنگری‌های "
 "برنامه‌ریزی‌شده شامل برچسب‌زدن دستیِ چند صد توییت است ([روش](projects/wlf-"
@@ -15078,8 +15075,8 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '  - '
 #: decisions.md
-msgid "2026-12-09 raised from the author's instructions and the thesis"
-msgstr "2026-12-09 از دستورهای نویسنده و پایان‌نامه مطرح شد"
+msgid "2026-12-09 raised from the author's instructions and the study"
+msgstr "2026-12-09 از دستورهای نویسنده و مطالعه مطرح شد"
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10

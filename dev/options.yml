@@ -302,7 +302,7 @@
   title: How ideas in a field developed over time
   goal: 'A regular person sees how thinking about a topic (first: propaganda) developed: who introduced what, who challenged it, what replaced what, and where today''s research (the WLF paper) fits.'
   status: dropped
-  current: {option: story, by: fable, reason: 'Mix. Story is the entry for everyone and doubles as the video script. Link River from the last chapter as ''see all schools at once'' (it is good on desktop and falls back to a clean list on a phone). Drop the family tree: 10 px text, academic, and its ''builds on'' links for our paper are not checked against the thesis.'}
+  current: {option: story, by: fable, reason: 'Mix. Story is the entry for everyone and doubles as the video script. Link River from the last chapter as ''see all schools at once'' (it is good on desktop and falls back to a clean list on a phone). Drop the family tree: 10 px text, academic, and its ''builds on'' links for our paper are not checked against the study.'}
   options:
     - id: story
       name: Story in chapters
@@ -662,8 +662,8 @@
     screenshot: null
 - id: O-020
   area: Content
-  title: Causal words in the thesis
-  title_fa: واژه‌های علّی در پایان‌نامه
+  title: Causal words in the study
+  title_fa: واژه‌های علّی در مطالعه
   goal: Ten sentences say or imply a cause the data cannot show; the proposal changes the wording.
   goal_fa: ده جمله علتی را بیان یا القا می‌کنند که داده‌ها نمی‌توانند نشان دهند؛ پیشنهاد، واژه‌ها را تغییر می‌دهد.
   status: exploring

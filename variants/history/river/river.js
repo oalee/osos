@@ -5,7 +5,7 @@
     var main = document.getElementById("main");
     main.appendChild(el("h1", {text: "River of schools: who thought what, and when"}));
     main.appendChild(el("p", {class: "lead", text: "Each row is a school of thought. Time runs left to right. Click a dot to read about it."}));
-    main.appendChild(el("div", {class: "wlfbox"}, el("p", {html: "<strong>Where today's research fits:</strong> our paper on propaganda on Persian Twitter around Woman Life Freedom (a 2023 thesis, being revised in the open in 2026) sits at the right-hand end of the river."}), el("a", {class: "btn", href: d.wlf_url}, "Read about our research")));
+    main.appendChild(el("div", {class: "wlfbox"}, el("p", {html: "<strong>Where today's research fits:</strong> our paper on propaganda on Persian Twitter around Woman Life Freedom (under revision) sits at the right-hand end of the river."}), el("a", {class: "btn", href: d.wlf_url}, "Read about our research")));
     // legend in words
     var lg = el("div", {class: "legend"});
     lg.appendChild(el("span", {}, S("svg", {viewBox: "0 0 46 14"}, S("path", {d: "M44 7H4M10 2L3 7l7 5", class: "lg-b"})), "Solid line: this idea builds on an older one (the arrow points back to it)"));
@@ -24,7 +24,7 @@
       var list = evs.filter(function (e) { return e.lane === l; }).sort(function (a, b) { return a.year - b.year; });
       var slots = [[], [], [], []], order = [0, 1, 2, 3], lastx = -99;
       list.forEach(function (e) {
-        var x = X(e.year); if (x - lastx < 17) x = lastx + 17; lastx = x;
+        var x = e.isWlf ? W - 44 : X(e.year); if (x - lastx < 17) x = lastx + 17; lastx = x;
         var wlines = wrap((e.isWlf ? "" : e.year + " ") + e.short, 20), w = 6.4 * Math.max.apply(null, wlines.map(function (s) { return s.length; })) + 6, chosen = 0;
         for (var k = 0; k < 4; k++) { var s = slots[order[k]]; if (!s.length || s[s.length - 1] < x - w / 2 - 8) { chosen = order[k]; break; } if (k === 3) chosen = order[3]; }
         slots[chosen].push(x + w / 2);
@@ -59,7 +59,7 @@
     }); });
     var nodes = {};
     evs.forEach(function (e) {
-      var p = pos[e.id], g = S("g", {class: "dotg" + (KEY[e.id] ? " key" : ""), tabindex: 0, role: "button", "aria-label": e.year + ": " + e.short + " (" + (e.isWlf ? "our research" : d.lane[e.lane]) + ")", transform: "translate(" + p.x + " " + p.y + ")"});
+      var p = pos[e.id], g = S("g", {class: "dotg" + (KEY[e.id] ? " key" : ""), tabindex: 0, role: "button", "aria-label": (e.isWlf ? "" : e.year + ": ") + e.short + " (" + (e.isWlf ? "our research" : d.lane[e.lane]) + ")", transform: "translate(" + p.x + " " + p.y + ")"});
       var col = e.isWlf ? "var(--accent)" : "var(--l-" + e.lane + ")";
       g.appendChild(S("circle", {class: "halo", r: 14}));
       g.appendChild(e.isWlf ? S("path", {d: "M0 -10L10 0L0 10L-10 0z", fill: col, stroke: "var(--card)", "stroke-width": 2}) : S("circle", {r: 7, fill: col, stroke: "var(--card)", "stroke-width": 2}));

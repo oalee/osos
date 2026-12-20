@@ -11,6 +11,7 @@ import shutil
 import subprocess
 
 import papers
+from study_words import OLD_LABEL, public_subject
 from paper_versions import compare_blocks, plain
 
 # Filter both sides BEFORE matching. The normal publication gate still applies.
@@ -117,7 +118,7 @@ def metadata(author, day, message, names, proposals, secrets, ai_source, trail=F
     title = public(title, secrets | ({author} if author.casefold() not in names else set()))
     if len(title) > 180:
         title = title[:180].rsplit(' ', 1)[0] + '…'
-    return dict(day=day, people=people, ai=ai, proposals=numbers, summary=title)
+    return dict(day=day, people=people, ai=ai, proposals=numbers, summary=public_subject(title))
 
 
 def history(root, source, draft=None, parse=snapshot):
@@ -150,6 +151,9 @@ def history(root, source, draft=None, parse=snapshot):
     stopped = set()
     for sha, day, author, message in reversed(commits):
         raw = git('show', sha.strip() + ':' + filename)
+        # Withhold the old label before computing diffs, preserving paragraph credit.
+        if filename == 'site/projects/osos/osos-paper.md':
+            raw = OLD_LABEL.sub('…', raw)
         current = parse(raw, draft, secrets)
         if [b[2] for b in current] == [b[2] for b in previous]:
             continue

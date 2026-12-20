@@ -23,36 +23,35 @@ msgstr "مقاله‌ی کامل (پیش‌نویس)"
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper.md
 msgid ""
-"Draft based on a 2023 master's thesis. It is being revised into a paper in "
+"Draft based on the initial study. It is being revised into a paper in "
 "the open and will change."
 msgstr ""
-"پیش‌نویسی بر پایه‌ی یک پایان‌نامه‌ی کارشناسی ارشد در سال ۲۰۲۳. این متن در "
+"پیش‌نویسی بر پایه‌ی یک مطالعه. این متن در "
 "برابر چشم همه به یک مقاله بازنگری می‌شود و تغییر خواهد کرد."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper.md
 msgid ""
-"This is the text of the thesis, converted to a web draft chapter by chapter."
-" It keeps the thesis's wording, tables, figures and citations. Names of the "
+"This is the text of the study, converted to a web draft chapter by chapter."
+" It keeps the study’s wording, tables, figures and citations. Names of the "
 "author, supervisors and institution have been removed while the author "
-"publishes pseudonymously. Tweet tables are lightly anonymised (see [Appendix"
-" D](wlf-paper-8-appendices.md))."
+"publishes pseudonymously. The public [appendices"
+"](wlf-paper-8-appendices.md) omit the tweet tables."
 msgstr ""
-"این متن پایان‌نامه است که فصل‌به‌فصل به یک پیش‌نویس وب تبدیل شده. عبارت‌ها، "
-"جدول‌ها، شکل‌ها و ارجاع‌های پایان‌نامه را نگه می‌دارد. نام نویسنده، استادان "
-"راهنما و دانشگاه حذف شده، چون نویسنده با نام مستعار منتشر می‌کند. جدول‌های "
-"توییت اندکی ناشناس شده‌اند (به [پیوست د](wlf-paper-8-appendices.md) نگاه "
-"کنید)."
+"این متن مطالعه است که فصل‌به‌فصل به یک پیش‌نویس وب تبدیل شده. عبارت‌ها، "
+"جدول‌ها، شکل‌ها و ارجاع‌های مطالعه را نگه می‌دارد. نام نویسنده، استادان "
+"راهنما و دانشگاه حذف شده، چون نویسنده با نام مستعار منتشر می‌کند. "
+"[پیوست](wlf-paper-8-appendices.md)"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper.md
 msgid ""
-"The thesis is titled \"Decoding Computational Propaganda: A Network-Centric "
+"The study is titled \"Decoding Computational Propaganda: A Network-Centric "
 "and LLM Exploration for Identifying and Explaining Propaganda\"."
 msgstr ""
-"عنوان پایان‌نامه «رمزگشایی پروپاگاندای محاسباتی: کاوشی شبکه‌محور و مبتنی بر "
+"عنوان مطالعه «رمزگشایی پروپاگاندای محاسباتی: کاوشی شبکه‌محور و مبتنی بر "
 "مدل‌های زبانی بزرگ برای شناسایی و توضیح پروپاگاندا» است."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
@@ -154,10 +153,10 @@ msgstr "یادداشت‌های تبدیل"
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-paper.md
 msgid ""
-"The thesis front matter (title page, dedication, acknowledgements) is not "
+"The study front matter (title page, dedication, acknowledgements) is not "
 "reproduced."
 msgstr ""
-"بخش‌های آغازین پایان‌نامه (صفحه‌ی عنوان، تقدیم‌نامه، سپاسگزاری) بازتولید "
+"بخش‌های آغازین مطالعه (صفحه‌ی عنوان، تقدیم‌نامه، سپاسگزاری) بازتولید "
 "نشده است."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
@@ -186,14 +185,14 @@ msgstr ""
 #, no-wrap
 msgid ""
 "*Made with AI (model claude-sonnet-5-5) from [prompt "
-"04](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) · not yet"
+"04](/provenance/prompts/04-convert-study-into-project-1-pages.md) · not yet"
 " reviewed by a person · "
 "[history](https://ososcience.duckdns.org/git/osos/wlf-"
 "propaganda/commits/branch/main/paper/wlf-paper.md) · [AI "
 "provenance](provenance.md)*\n"
 msgstr ""
 "*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور "
-"۰۴](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) · هنوز "
+"۰۴](/provenance/prompts/04-convert-study-into-project-1-pages.md) · هنوز "
 "توسط انسان بازبینی نشده · "
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/wlf-"
 "propaganda/commits/branch/main/paper/wlf-paper.md) · [منشأ هوش "

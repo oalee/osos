@@ -221,7 +221,7 @@ NOTES = {
   ('#5.86', '4.1%'): ('cannot', 'The paper says "of the dataset"; the case says "of users". Whether the dataset counts users or tweets is not in either sentence (open question A-020).'),
   ('#5.86', '3.5%'): ('cannot', 'Same as the 4.1% row: "of the dataset" against "of users".'),
   ('#5.86', '0.2%'): ('cannot', 'Same as the 4.1% row: "of the dataset" against "of users".'),
-  ('#5.127', '75%'): ('cannot', 'The paragraph carries a hand correction of 2026-12-09 (from "0.75%", justified by the thesis conclusion). The sentence shows 75%, but only the thesis conclusion, which is not on this sheet, can show the correction is right.'),
+  ('#5.127', '75%'): ('cannot', 'The paragraph carries a hand correction of 2026-12-09 (from "0.75%", justified by the study conclusion). The sentence shows 75%, but only the study conclusion, which is not on this sheet, can show the correction is right.'),
   ('#5.135', '7'): ('cannot', 'The paper dates the surge 18 January and says "seven weeks", but the figure it points to covers 15 to 29 January. The figure is not on this sheet, so the seven weeks cannot be read off. The case says "after a petition"; the paper says "correlates to a petition".'),
   ('#5.135', '18'): ('hint', 'The paper says "correlates to a petition". Check that the case does not say more than a correlation.'),
   ('#5.138', 'travel furthest'): ('cannot', 'The paper says these strategies "exerted the most significant influence on public discourse" and "seemed to be" the Monarchy\'s. Whether "travel furthest" means the same, and whether the paper measured reach or only that the terms appeared together, is not in the sentence.'),

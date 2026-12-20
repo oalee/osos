@@ -36,7 +36,7 @@ Phone version.
 | Choosing the editor | Platform | In progress |
 | Proper localization | Platform | In progress |
 | Project #0: the platform | Research projects | In progress |
-| Project #1: thesis to paper | Research projects | In progress |
+| Project #1: study to paper | Research projects | In progress |
 | Explainers at 5 levels | Community and reach | In progress |
 | Phone-first Learn view | Community and reach | In progress |
 | Images and diagrams | Community and reach | In progress |

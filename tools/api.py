@@ -23,6 +23,7 @@ public title of a plan line) would fail the same filter, the build fails: fix th
 import csv, datetime, json, os, re, shutil, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from study_words import graph_history, public_subject
 import idea_map as im  # noqa: E402
 
 ROOT = im.ROOT
@@ -525,8 +526,8 @@ def write_versions(api, st):
             continue
         recs = parse_records(git_show(full, "site/decisions.md") or "")
         expl = parse_explorations(git_show(full, "site/explorations.md") or "")
-        entries.append({"sha": short, "commit": full, "date": date, "subject": subject,
-                        "nodes": graph_nodes(nodes, recs, expl), "links": links})
+        entries.append({"sha": short, "commit": full, "date": date, "subject": public_subject(subject),
+                        "nodes": graph_history(graph_nodes(nodes, recs, expl)), "links": links})
         if len(entries) >= MAX_VERSIONS:
             break
     index = []

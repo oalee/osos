@@ -167,7 +167,7 @@ body:has(#st-xp:checked) .story .xp{display:block}
 .schip.w-accurate{border-color:var(--pc-accent)}
 .schip.w-not_accurate{border-color:var(--pc-warn);color:var(--pc-warn);font-weight:650}
 .schip.st-recheck{border-color:var(--pc-warn);color:var(--pc-warn);font-weight:650}
-.schip.st-thesis,.schip.st-same{background:var(--pc-bg)}
+.schip.st-original,.schip.st-same{background:var(--pc-bg)}
 .schip.st-withdrawn{text-decoration:line-through}
 .sacts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
 .sbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--pc-accent);border-radius:999px;color:var(--pc-accent);background:var(--pc-surface);text-decoration:none;font-weight:600}
@@ -266,7 +266,7 @@ html[dir=rtl] .study .sdet{text-align:start}
 .hbtn{min-height:44px;font-size:.9rem}
 .hc .sayform{margin-top:6px}
 .m3{grid-template-columns:1fr}@media (min-width:600px){.m3{grid-template-columns:repeat(3,1fr)}}
-.thesisnot{margin:0;padding:10px 14px;border:1px solid var(--pc-border);border-radius:12px;background:var(--pc-soft)}
+.study-cost{margin:0;padding:10px 14px;border:1px solid var(--pc-border);border-radius:12px;background:var(--pc-soft)}
 .srcs{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:0}
 .study .qwas{margin:0 0 4px;font-size:.88rem;color:var(--pc-muted)}
 .fnd .rel{font-style:italic}

@@ -223,8 +223,8 @@ msgstr ""
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-paper-1-introduction.md
-msgid "This thesis makes the following contributions:"
-msgstr "این پایان‌نامه دستاوردهای زیر را دارد:"
+msgid "This study makes the following contributions:"
+msgstr "این مطالعه دستاوردهای زیر را دارد:"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '1.  '
@@ -440,15 +440,15 @@ msgstr ""
 #: projects/wlf-propaganda/wlf-paper-1-introduction.md
 #, no-wrap
 msgid ""
-"*Human author (2023 thesis), converted to MyST by AI (model claude-"
-"sonnet-5-5) from [prompt 04](/provenance/prompts/04-convert-thesis-into-"
+"*Human author (original study), converted to MyST by AI (model claude-"
+"sonnet-5-5) from [prompt 04](/provenance/prompts/04-convert-study-into-"
 "project-1-pages.md) · not yet reviewed by a person · "
 "[history](https://ososcience.duckdns.org/git/osos/wlf-"
 "propaganda/commits/branch/main/paper/wlf-paper-1-introduction.md) · [AI "
 "provenance](provenance.md)*\n"
 msgstr ""
-"*نویسنده‌ی انسانی (پایان‌نامه‌ی ۲۰۲۳)، تبدیل‌شده به MyST با هوش مصنوعی (مدل "
-"claude-sonnet-5-5) از [دستور ۰۴](/provenance/prompts/04-convert-thesis-into-"
+"*نویسنده‌ی انسانی (مطالعه)، تبدیل‌شده به MyST با هوش مصنوعی (مدل "
+"claude-sonnet-5-5) از [دستور ۰۴](/provenance/prompts/04-convert-study-into-"
 "project-1-pages.md) · هنوز توسط انسان بازبینی نشده · "
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/wlf-"
 "propaganda/commits/branch/main/paper/wlf-paper-1-introduction.md) · [منشأ "

@@ -830,8 +830,8 @@ msgstr ""
 #: projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md
 #, no-wrap
 msgid ""
-"*Human author (2023 thesis), converted to MyST by AI (model claude-"
-"sonnet-5-5) from [prompt 04](/provenance/prompts/04-convert-thesis-into-"
+"*Human author (original study), converted to MyST by AI (model claude-"
+"sonnet-5-5) from [prompt 04](/provenance/prompts/04-convert-study-into-"
 "project-1-pages.md) · not yet reviewed by a person · "
 "[history](https://ososcience.duckdns.org/git/osos/wlf-"
 "propaganda/commits/branch/main/paper/wlf-paper-2-computational-"

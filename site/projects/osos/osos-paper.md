@@ -18,7 +18,7 @@ Version 0.1, 2026-12-09. Licensed CC BY 4.0. This document changes through the o
 OSOS is a platform where research is written, reviewed, explained and reproduced in the open, assembled from existing open-source tools rather than built from scratch. It has two faces: a **collaborative workspace** for researchers, and a **public education site** where anyone can learn from the same work at the depth they choose.
 
 - **Neutral start.** OSOS begins as a general open-science platform. Civic and democracy work (Openroot) can come later, built on top of it.
-- **The platform project is OSOS itself.** Its design, decisions and code live on OSOS and follow the same open process. The propaganda study is the thesis paper: an analysis of propaganda on Twitter around the Woman Life Freedom movement.
+- **The platform project is OSOS itself.** Its design, decisions and code live on OSOS and follow the same open process. The study examines propaganda on Twitter around the Woman Life Freedom movement.
 - **It is treated as science.** Hypothesis: writing, reviewing and recording research in the open improves its quality and makes it more understandable to the public. The platform's own history is the evidence, and a methodology paper reports it.
 - **Credit is explicit.** Contributors can become co-authors. Reviewers are acknowledged, and resolving a problem counts for more than finding it.
 
@@ -172,7 +172,7 @@ Fidus Writer is the leading candidate for the editor, and MyST or Quarto for the
 
 ## MVP and test plan
 
-The MVP is done when the supervisor has reviewed a draft of the thesis paper inside the editor, and a public explainer of it is live. Almost everything is configuration of existing tools; the only custom work is the glue between them.
+The MVP is done when the supervisor has reviewed a draft of the study, and a public explainer of it is live. Almost everything is configuration of existing tools; the only custom work is the glue between them.
 
 ### Step 1: hands-on test of Fidus Writer (local, Docker)
 

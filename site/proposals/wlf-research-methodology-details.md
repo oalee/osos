@@ -47,7 +47,7 @@ Months count from the start of funding. There is no start date yet.
 | LLM pre-labelling of the 3,000-tweet sample (optional) | \$4 | \$17 | Claude API price list, checked 2026-12-09 (see the labelling proposal) |
 | Secure server for code-to-data, 12 months (optional) | €108 | €198 | Hetzner cloud price list (CX33 €8.99, CX43 €16.49 per month, excluding VAT), checked 2026-12-09; the page showed these plans as "currently unavailable" |
 | Researcher time (analysis and writing) | not estimated | not estimated | The author's time is unpaid so far |
-| Re-running the pipeline on the analysed tweets (how many is being checked; the collection holds about 1 billion) | not estimated | not estimated | The thesis ran it with Spark NLP; its compute cost was not recorded |
+| Re-running the pipeline on the analysed tweets (how many is being checked; the collection holds about 1 billion) | not estimated | not estimated | The original analysis ran it with Spark NLP; its compute cost was not recorded |
 | Ethics review and legal check | not estimated | not estimated | Depends on the institution |
 | **Total of estimated items** | **about €3,600 + \$4** | **about €7,500 + \$17** | Excludes all "not estimated" items and employer costs |
 
@@ -60,8 +60,8 @@ Months count from the start of funding. There is no start date yet.
 
 ## Open questions
 
-- Which ethics board can review this, given that the author's thesis institution may not be the host?
-- Should the thesis's group names (Islamic Republic, Monarchy, MEK) be kept, or described by their hashtags only, to avoid labelling people?
+- Which ethics board can review this, given that the institution where the author did the study may not be the host?
+- Should the study’s group names (Islamic Republic, Monarchy, MEK) be kept, or described by their hashtags only, to avoid labelling people?
 - Is a code-to-data server worth it before anyone outside has asked for access?
 
 These are not yet recorded as records. The labelling questions are in [the labelling proposal](wlf-labelling.md).
@@ -76,7 +76,7 @@ Each claim is one sentence with its source and what speaks against it, and is a 
 | C1 | Computational propaganda is the use of algorithms, automation and human curation to spread misleading information on social media. | [Woolley and Howard 2017](https://demtech.oii.ox.ac.uk/research/posts/computational-propaganda-worldwide-executive-summary/) | An executive summary of a country-by-country study, not a settled definition. | [claim/computational-propaganda-definition](https://ososcience.duckdns.org/explore/#/map?focus=claim/computational-propaganda-definition) |
 | C2 | Automatic propaganda detection depends on labelled data, and labelling is hard because annotators must judge intent and techniques change. | [Da San Martino et al. 2020, IJCAI survey](https://doi.org/10.24963/ijcai.2020/672) | A survey of mostly English-language work; Persian is little covered. | [claim/propaganda-detection-needs-labels](https://ososcience.duckdns.org/explore/#/map?focus=claim/propaganda-detection-needs-labels) |
 | C3 | The #MahsaAmini movement on Twitter has been described as activism in times of computational propaganda. | [Kermani 2023, record](https://doi.org/10.1080/14742837.2023.2180354) | One scholarly account; it does not measure the groups' sizes. | [claim/kermani-mahsaamini-twitter](https://ososcience.duckdns.org/explore/#/map?focus=claim/kermani-mahsaamini-twitter) |
-| C4 | In the WLF tweets, the slogan 'Men Homeland Prosperity' was spread mainly by the Monarchy group (75% of the first 20 tweets using it). | [WLF paper, discussion chapter](https://ososcience.duckdns.org/en/wlf-paper-7-discussion/) | From the 2023 master's thesis behind the project; not peer reviewed. | [claim/wlf-slogan-spread](https://ososcience.duckdns.org/explore/#/map?focus=claim/wlf-slogan-spread) |
+| C4 | In the WLF tweets, the slogan 'Men Homeland Prosperity' was spread mainly by the Monarchy group (75% of the first 20 tweets using it). | [WLF paper, discussion chapter](https://ososcience.duckdns.org/en/wlf-paper-7-discussion/) | From the initial study behind the project; not peer reviewed. | [claim/wlf-slogan-spread](https://ososcience.duckdns.org/explore/#/map?focus=claim/wlf-slogan-spread) |
 | C5 | SemEval-2023 Task 3 labels persuasion techniques in online news with a taxonomy of 23 techniques in six groups. | [Piskorski et al. 2023](https://doi.org/10.18653/v1/2023.semeval-1.317) | Built and tested on news in six European languages, not on Persian tweets. | [claim/semeval-2023-persuasion-techniques](https://ososcience.duckdns.org/explore/#/map?focus=claim/semeval-2023-persuasion-techniques) |
 
 **Related:** addresses [wlf-propaganda/P-001](../decisions.md#wlf-propaganda-p-001) · part of [Woman Life Freedom propaganda](../projects/wlf-propaganda/wlf-overview.md) · contains [Label the WLF tweet dataset](wlf-labelling.md)
