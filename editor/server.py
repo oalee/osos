@@ -2135,6 +2135,9 @@ class Store:
                 threads = self.threads.load(label + "/" + space["doc"])
                 if threads.get(cid, {}).get("uid") == user["id"]:
                     change = threads[cid]
+                    credit = proposal_page.private_credit(threads, change, user, account_ui.translator(lang == "fa"))
+                    if credit:
+                        extra["credit"] = credit
                     if change.get("number") and features.enabled(self.cfg, "proposal_pages"):
                         extra.update(number=change["number"], slug=space["slug"], title=change.get("title"),
                                      status=change["status"], outcome=proposals.outcome(threads, change)[0])
@@ -2825,7 +2828,7 @@ def make_handler(store, port, public_host):
         def send(self, code, body, ctype="application/json; charset=utf-8", headers=()):
             if not isinstance(body, bytes):
                 path = urlparse(self.path).path
-                if code >= 400 and (path in ("/account/inbox/", "/account/errors/") or proposal_page.ROUTE.fullmatch(path)
+                if code >= 400 and (path in ("/account/inbox/", "/account/errors/", "/account/projects/") or proposal_page.ROUTE.fullmatch(path)
                                     or public_copies.ROUTE.fullmatch(path)):
                     return account_ui.problem(self, code, body.get("error"), headers)
                 body = json.dumps(body).encode()
@@ -3136,6 +3139,8 @@ def make_handler(store, port, public_host):
                         raise Api(429, "Slow down")
                     import error_pilot
                     return self.send(200, error_pilot.public(store, Api))
+                if u.path == "/account/projects/" and not limits.ok(("projects", self.client()), 60):
+                    raise Api(429, "Slow down")
                 if u.path == "/account/errors/" and not limits.ok(("error-read", self.client()), 60):
                     raise Api(429, "Slow down")
                 if u.path == "/account/style.css":
@@ -3356,7 +3361,7 @@ def make_handler(store, port, public_host):
                     fid = info["copy"] + "/" + info["doc"]
                     _, _, path = store.resolve(fid, usr)
                     rows = comments.paragraphs(store.document(fid, path))
-                    content = account_ui.copy_reader(content, rows, q.get("lang") == "fa")
+                    content = account_ui.copy_reader(content, rows, q.get("lang") == "fa", info)
                 return self.send(200, content, ctype)
             except Api as e:
                 self.send(e.code, {"error": e.msg, **e.extra})

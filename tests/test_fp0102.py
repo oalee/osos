@@ -59,6 +59,7 @@ class Copies(SignupFixture):
         status, _, page = self.b.send(self.entry())
         self.assertEqual(status, 200)
         self.assertIn(f"up to {contributions.NEW_DAILY}", page)
+        self.assertIn("straight to your private copy", page)
         self.assertNotIn("required", re.search('<input [^>]+name="handle"[^>]+>', page)[0])
         url, form = self.form(page, "signup")
         status, _, page = self.b.send(url, dict(form, name="Paper Reader", password=PASSWORD))
@@ -83,10 +84,27 @@ class Copies(SignupFixture):
         self.assertEqual(status, 200)
         self.assertEqual(headers["Cache-Control"], "no-store")
         self.assertIn(f'<p id="{target.fragment}">Second &lt;private&gt;.</p>', page)
-        self.assertIn("Your private copy", page)
+        self.assertIn("Your copy of Second", page)
+        self.assertIn('href="/en/papers/second/"', page)
         self.assertNotIn(label, page)
         self.assertNotIn("/fixtures", page)
         self.assertEqual(self.author(scope="Second").send(path, prefix="/edit")[0], 404)
+
+    def test_missing_release_is_actionable_without_repository_details(self):
+        self.join()
+        page = self.b.send(self.entry())[2]
+        url, form = self.form(page, "copy")
+        self.git.return_value.returncode = 128
+        self.mirror.side_effect = lambda sp, **kw: proposals.released_text(sp)
+        status, _, page = self.b.send(url, form)
+        self.assertEqual(status, 503)
+        self.assertIn("check the release tag", page)
+        self.assertIn('href="/account/?lang=en&amp;next=', page)
+        self.assertNotIn("/fixtures", page)
+        self.assertNotIn("refs/", page)
+        self.assertFalse(self.store.copies)
+        self.git.assert_called_once_with(Path("/fixtures/Second"), "show",
+                                         "refs/tags/paper/second/v2:./paper.md", check=False)
 
     def test_login_detour_and_resume(self):
         self.join()
