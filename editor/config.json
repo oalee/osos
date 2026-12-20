@@ -3,6 +3,7 @@
   "mention_agents": {},
   "assistant_kinds": [],
   "features": {
+    "latex_import": false,
     "farsi_texts": false,
     "git_guide": false,
     "owner_invites": false,
