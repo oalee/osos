@@ -1,6 +1,7 @@
 """Public paper evidence, from the same graph and study files as the project pages."""
 from html import escape
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -92,6 +93,7 @@ def render(data, paper, fa):
     title = tr('Results', 'نتیجه‌ها')
     home = paper['url'].replace('/en/', f'/{lang}/', 1)
     name = paper.get('title_fa') if fa else paper['title']
+    anchors = not fa and os.environ.get('OSOS_LOGIC_MAP') == '1'
     out = [f'<a class="ol-kicker" href="{escape(home)}">{escape(name or paper["title"])}</a>',
            f'<h1>{title}</h1>', '<p class="ol-ai">' + tr(
                'AI draft (Codex), not reviewed by a person.',
@@ -105,8 +107,9 @@ def render(data, paper, fa):
         if not data[group]:
             continue
         out.append(f'<h2>{heading}</h2><ol>')
-        for item in data[group]:
-            out.append('<li><p lang="en" dir="ltr">' + escape(item['statement']) + '</p>')
+        for number, item in enumerate(data[group], 1):
+            anchor = '' if not anchors else f' id="{group}-{number}"'
+            out.append(f'<li{anchor}><p lang="en" dir="ltr">' + escape(item['statement']) + '</p>')
             if group == 'findings':
                 if item['caveat']:
                     out.append('<p lang="en" dir="ltr">' + escape(item['caveat']) + '</p>')
@@ -132,8 +135,9 @@ def render(data, paper, fa):
     if data.get('doubts'):
         out.append('<h2>' + tr('Doubts', 'تردیدها') + '</h2><p>' +
                    tr('These claims still need evidence.', 'این ادعاها هنوز به شواهد نیاز دارند.') + '</p><ul>')
-        for item in data['doubts']:
-            out.append('<li><p lang="en" dir="ltr">' + escape(item['statement']) + '</p><p>' +
+        for number, item in enumerate(data['doubts'], 1):
+            anchor = '' if not anchors else f' id="doubts-{number}"'
+            out.append(f'<li{anchor}><p lang="en" dir="ltr">' + escape(item['statement']) + '</p><p>' +
                        tr('What would settle this?', 'چه چیزی این تردید را برطرف می‌کند؟') +
                        ' <bdi lang="en">' + escape(item['settle']) + '</bdi></p></li>')
         out.append('</ul>')
