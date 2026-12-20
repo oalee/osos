@@ -75,7 +75,10 @@ class Trials(unittest.TestCase):
                     self.assertTrue(doc.select_one('.tv-first') and doc.select_one('.tv-last'))
                     for link in doc.select('link[hreflang]'):
                         self.assertEqual(link['href'], '/' + link['hreflang'] + url[3:])
-                    if url == base or url == urls[1]:
+                    if url == base:  # the main page now shows Tree
+                        tree = BeautifulSoup(self.files[urls[0]], 'html.parser')
+                        self.assertEqual(doc.select_one('#tv'), tree.select_one('#tv'))
+                    elif url == urls[1]:
                         self.assertEqual(doc.select_one('#tv'), original.select_one('#tv'))
                     else:
                         self.assertEqual(scripts[0], '/en/_app/time-explorer.js')
@@ -89,7 +92,7 @@ class Trials(unittest.TestCase):
                     self.assertEqual([a['href'] for a in links], urls)
                     self.assertTrue(all(a.span.text and a.strong.text for a in links))
                     self.assertEqual([a['href'] for a in links if a.has_attr('aria-current')],
-                                     [url if url != base else urls[1]])
+                                     [url if url != base else urls[0]])
 
     def test_another_page(self):
         designs = {None: ('Standard', 'Ordinary page'), 'small': ('Short', 'Less <text>')}

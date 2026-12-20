@@ -47,4 +47,4 @@ def pages(d, lang, slug, page):
         key = "" if name in ("lanes", "story") else guide[name + "_key"] + " " + guide["legend"]
         return page(d, lang, suffix=url[len(base):], design=name, guide=key)
 
-    return design_variants.pages(base, lang, designs, render, default="lanes")
+    return design_variants.pages(base, lang, designs, render, default="tree")

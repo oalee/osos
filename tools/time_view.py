@@ -270,7 +270,7 @@ def page(d, lang, *, suffix="", design="lanes", guide=""):
     <button class="tv-tab" data-view="time" aria-pressed="true">{E(ui.get("map_tab", W["tab_time"]))}</button>
     <button class="tv-tab" data-view="list" aria-pressed="false">{E(ui.get("list_tab", W["tab_list"]))}</button>
   </div>"""
-    if design == "lanes" and time_story.enabled(d, lang):
+    if design in ("tree", "lanes") and time_story.enabled(d, lang):
         tabs = (f'<div class="tv-views">{tabs}<a class="tv-story" href="/{lang}/{SLUG}/design/story/">'
                 f'{E(time_story.WORDS[lang]["name"])}</a></div>')
     hero = f"""

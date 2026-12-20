@@ -134,7 +134,7 @@ class FirstVisit(unittest.TestCase):
         data = time_view.load()
         with patch.dict(os.environ, OSOS_TIME_STORY='1', OSOS_TIME_VIEW='1'):
             story = parse(time_view.page(data, 'en', design='story'))
-        self.assertEqual(story.select_one('.ts-dates')['href'], '/en/science-through-time/design/lanes/#list')
+        self.assertEqual(story.select_one('.ts-dates')['href'], '/en/science-through-time/#list')
         lanes = parse(time_view.page(data, 'en'))
         self.assertTrue(lanes.select_one('#list .tv-era'))
         subprocess.run([node, ROOT/'tests/time_view.cjs'], text=True, check=True,

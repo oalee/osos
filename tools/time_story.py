@@ -98,7 +98,7 @@ def render(d, lang, base, ui, when, digits):
     w, words = WORDS[lang], d["words"][lang]
     by = {m["id"]: m for m in d["moments"]}
     edges = {(l["from"], l["to"]): l for l in d["links"]}
-    lanes = base + "design/lanes/"
+    lanes = base  # the default view (tree) also has the dated list
     choices, articles = [], []
     for index, story in enumerate(d["stories"][lang], 1):
         title = escape(story["title"])

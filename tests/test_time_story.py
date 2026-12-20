@@ -47,7 +47,7 @@ class Stories(unittest.TestCase):
         for url in (BASE_URL, LANES):
             page = BeautifulSoup(self.files[url], "html.parser")
             self.assertEqual(page.select_one(".tv-hero a.tv-story")["href"], STORY)
-            self.assertEqual(page.select_one("#tv")["data-design"], "lanes")
+            self.assertEqual(page.select_one("#tv")["data-design"], "tree" if url == BASE_URL else "lanes")
             self.assertNotIn("time-story.", self.files[url])
         for url in (BASE_URL, LANES, BASE_URL+"design/tree/", BASE_URL+"design/metro/", STORY):
             page = BeautifulSoup(self.files[url], "html.parser")
@@ -97,8 +97,8 @@ class Stories(unittest.TestCase):
                 self.assertEqual(stop.bdi.text, time_view.when("en", d["words"]["en"], m))
                 self.assertIn(m["short"]["en"], stop["aria-label"])
                 dest = item.select_one(".ts-exit")["href"]
-                self.assertEqual(dest, LANES + "#m-" + m["id"])
-                self.assertTrue(self.lanes.find(id=urlsplit(dest).fragment))
+                self.assertEqual(dest, BASE_URL + "#m-" + m["id"])
+                self.assertTrue(BeautifulSoup(self.files[BASE_URL], "html.parser").find(id=urlsplit(dest).fragment))
                 refs = set(m["src"])
                 if previous:
                     edge = edges[previous["id"], m["id"]]
@@ -211,7 +211,7 @@ def browser():
             page.keyboard.press("ArrowLeft")
             at = urlsplit(page.url).fragment
             page.keyboard.press("Escape")
-            page.wait_for_url("https://fixture.invalid" + LANES + "#*")
+            page.wait_for_url("https://fixture.invalid" + BASE_URL + "#*")
             page.locator("#tv-selected").wait_for()
             assert at in urlsplit(page.url).fragment
             assert page.locator(".tv-story").get_attribute("href").endswith("#" + at)
