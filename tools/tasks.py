@@ -101,7 +101,28 @@ def findings(root):
             yield en, fa, size, skills, link
 
 
+def code_guide(dist, lang, words):
+    body = [f'<nav class="hw-nav"><a href="/{lang}/contribute/tasks/">{escape(words["back"])}</a></nav>',
+            f'<h1 class="ol-h1">{escape(words["title"])}</h1><p class="ol-lead">{escape(words["lead"])}</p>']
+    for section in words['sections']:
+        body.append(f'<section class="hw-sec"><h2>{escape(section["heading"])}</h2><p>{escape(section["text"])}</p>')
+        blocks = section.get('alternatives', [])
+        if 'commands' in section:
+            blocks = ['\n'.join(section['commands'])]
+        for block in blocks:
+            body.append(f'<pre class="hw-command" dir="ltr"><code>{escape(block)}</code></pre>')
+        if section.get('after'):
+            body.append(f'<p>{escape(section["after"])}</p>')
+        body.append('</section>')
+    body.append(f'<p><a href="{FORGE}README.md">{escape(words["readme"])}</a> · '
+                f'<a href="{FORGE}CONTRIBUTING.md">{escape(words["more"])}</a></p>')
+    write_page(dist, lang, '', escape(words['title']), ''.join(body), section='code')
+
+
 def build(dist, root=ROOT):
+    guides = yaml.safe_load((ROOT / 'site/code-guide.yml').read_text())
+    for lang, words in guides.items():
+        code_guide(dist, lang, words)
     settings = root / 'editor/config.json'
     intake = settings.is_file() and notes.platform_enabled(
         yaml.safe_load(settings.read_text()), notes.settings(root / 'site/chipin.yml'))
@@ -126,10 +147,10 @@ def build(dist, root=ROOT):
                      categories[skill].intersection(map(str.strip, row[3].split(',')))])
                     for en, fa, tasks in groups]
         if not skill or any(rows for _, _, rows in filtered):
-            render(dist, skill, filtered, intake)
+            render(dist, skill, filtered, intake, guides)
 
 
-def render(dist, skill, groups, intake=False):
+def render(dist, skill, groups, intake=False, guides=None):
     for lang in ('en', 'fa'):
         fa = lang == 'fa'
         title = 'فرصت‌های مشارکت' if fa else 'Tasks to pick up'
@@ -147,6 +168,8 @@ def render(dist, skill, groups, intake=False):
         body = [f'<nav class="hw-nav"><a href="/{lang}/contribute/">{back}</a></nav>'
                 f'<h1 class="ol-h1">{title}</h1><p class="ol-lead">{intro}</p>'
                 f'<p><a href="{guide}">{practice}</a> · <a href="{guide}#send">{handoff}</a></p>']
+        if guides and lang in guides:
+            body.append(f'<p><a href="/{lang}/contribute/code/">{escape(guides[lang]["link"])}</a></p>')
         for english, persian, tasks in groups:
             if not tasks:
                 continue
@@ -162,10 +185,10 @@ def render(dist, skill, groups, intake=False):
         write_page(dist, lang, skill, title, ''.join(body))
 
 
-def write_page(dist, lang, skill, title, body):
+def write_page(dist, lang, skill, title, body, section='tasks'):
     fa = lang == 'fa'
     label = 'پیش‌نویس هوش مصنوعی، بازبینی انسانی نشده' if fa else 'AI draft, not reviewed by a person.'
-    out = dist / lang / 'contribute/tasks' / skill
+    out = dist / lang / 'contribute' / section / skill
     out.mkdir(parents=True, exist_ok=True)
     (out / 'index.html').write_text(f"""<!doctype html>
 <html lang="{lang}" dir="{'rtl' if fa else 'ltr'}"><head><meta charset="utf-8">

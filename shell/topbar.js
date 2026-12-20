@@ -580,10 +580,12 @@
     });
     return loading;
   }
-  if (document.getElementById('all-results')) {
+  if (fa && document.getElementById('all-results')) {
     window.ososResults = {loadIndex: loadIndex, matches: matches};
   }
+  var previewTimer;
   function close() {
+    clearTimeout(previewTimer);
     seq++;
     results.hidden = true;
     results.textContent = '';
@@ -632,6 +634,24 @@
     close();
     var q = input.value.trim(), request = seq;
     if (!q) return;
+    if (!fa) {
+      pending = new Promise(function (resolve) {
+        previewTimer = setTimeout(resolve, 120);
+      }).then(function () {
+        if (window.ososSearch) return window.ososSearch;
+        return import('/en/_app/search.js').then(function () { return window.ososSearch; });
+      }).then(function (engine) {
+        return engine.preview(q);
+      }).catch(function () {
+        return el('li', {'class':'ob-head', text:W('unavailable','Search unavailable')});
+      }).then(function (list) {
+        if (request !== seq) return;
+        results.appendChild(list);
+        results.scrollTop = 0;
+        results.hidden = false;
+      });
+      return;
+    }
     pending = loadIndex().then(function (index) {
       if (request !== seq) return;
       var hits = index ? matches(index, q) : [];
@@ -644,14 +664,19 @@
       } else suggestions(hits, 0);
     });
   }
-  input.addEventListener('focus', function () { loadIndex(); if (results.hidden) search(); });
+  input.addEventListener('focus', function () { if (fa) loadIndex(); if (results.hidden) search(); });
   input.addEventListener('input', search);
   input.addEventListener('keydown', function (e) {
     if (e.isComposing) return;
     if (e.key === 'Escape') { e.preventDefault(); dismiss(); return; }
     if (e.key !== 'Enter' && e.key !== 'ArrowDown') return;
     e.preventDefault();
-    if (results.hidden) search();
+    if (!fa && e.key === 'Enter') {
+      var path = location.protocol === 'file:' ? 'index.html?' : '/en/search/?';
+      if (input.value.trim()) location.assign(path + new URLSearchParams({q:input.value.trim()}));
+      return;
+    }
+    if (fa && results.hidden) search();
     var request = seq;
     pending.then(function () {
       var first = results.querySelector('.ob-first');

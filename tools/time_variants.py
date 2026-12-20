@@ -1,9 +1,9 @@
 """Named views over the same timeline document, list, relationships and sources."""
 
 if __package__:
-    from . import design_variants
+    from . import design_variants, time_story
 else:
-    import design_variants
+    import design_variants, time_story
 
 
 DESIGNS = {
@@ -35,12 +35,16 @@ GUIDE = {
 
 
 def pages(d, lang, slug, page):
-    """Keep the controls and dated list identical across designs."""
+    """Offer Story only where both the readings and controls are available."""
     base = f"/{lang}/{slug}/"
+    designs = DESIGNS[lang].copy()
+    if time_story.enabled(d, lang):
+        words = time_story.WORDS[lang]
+        designs["story"] = (words["name"], words["description"])
 
     def render(name, url):
         guide = GUIDE[lang]
-        key = "" if name == "lanes" else guide[name + "_key"] + " " + guide["legend"]
+        key = "" if name in ("lanes", "story") else guide[name + "_key"] + " " + guide["legend"]
         return page(d, lang, suffix=url[len(base):], design=name, guide=key)
 
-    return design_variants.pages(base, lang, DESIGNS[lang], render, default="lanes")
+    return design_variants.pages(base, lang, designs, render, default="lanes")
