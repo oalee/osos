@@ -32,7 +32,7 @@ const el = (tag, attrs = {}, ...kids) => {
 };
 const S = {
   me: null, reviewer: false, files: [], id: null, version: null, saved: '', dirty: false, view: localStorage.getItem('osos-editor-view') || 'rich',
-  landAuto: !localStorage.getItem('osos-editor-view'), baseText: '', suggesting: false, threads: {}, threadSig: '', presence: [], draft: null, drafts: {}, since: null, highlight: [], sheet: false, panel: false,
+  baseText: '', suggesting: false, threads: {}, threadSig: '', presence: [], draft: null, drafts: {}, since: null, highlight: [], sheet: false, panel: false,
 };
 // G3: the kinds of thing a person raises from the text. The word is always shown beside the sign, so colour is never the only signal.
 const TYPES = { comment: { sign: '\u201c', word: ui('Comment'), one: ui('Comments') }, question: { sign: '?', word: ui('Question'), one: ui('Questions') }, error: { sign: '\u00d7', word: ui('Error'), one: ui('Errors') },
@@ -64,7 +64,12 @@ function toast(msg, kind = '', action) {
   t.className = 'show ' + kind; t.style.pointerEvents = action ? 'auto' : 'none';
   clearTimeout(toast.t); toast.t = setTimeout(() => (t.className = ''), action ? 6000 : 4200);
 }
-const status = (m) => ($('#status-text').textContent = m);
+function status(message, warning = false) {
+  const box = $('#status-text');
+  if (box.textContent !== message) box.textContent = message;
+  $('#status').classList.toggle('unsaved', warning);
+}
+const offlineText = () => ui('Offline. Keep this tab open while we reconnect.');
 const localTime = { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' };
 function fmtDate(iso, short = false) {
   // Review timestamps use +HHMM, while Git uses the ISO +HH:MM offset.
@@ -92,7 +97,10 @@ const source = createSource($('#cm'), {
 
 function setDirty(d) {
   S.dirty = d;
-  if (d && !S.live) scheduleSave();
+  if (d && !S.live) {
+    if (!S.offline && !S.refused) status(ui('Saving…'));
+    scheduleSave();
+  }
 }
 const getText = () => (S.live ? S.live.ytext.toString() : S.view === 'rich' ? rich.commit() : source.get());
 
@@ -104,21 +112,24 @@ async function startLive(id) {
   const user = S.me.features?.rich_carets ? { name: info.name, color: info.color } : { name: myByline(), color: S.me.color };
   const ok = await new Promise((resolve) => {
     const L = createLive({ id, url: wsUrl(id, info.port), user,
-      onDoc: (l) => l.ydoc.on('update', (u, origin) => { if (origin !== l && S.live === l) { S.liveTouch = Date.now(); status(ui('Saving…')); } }),
+      onSave: (state) => {
+        if (S.live !== L) return;
+        if (state === 'saved') markSaved();
+        else if (state === 'retry') status(ui('Save unconfirmed. Keep this tab open. Retrying…'), true);
+        else status(ui('Saving…'));
+      },
       onState: (st) => {
         if (st === 'reset') { if (S.live === L && S.view === 'rich') bindRich(L); if (S.live === L && S.view === 'source') { source.silent = true; source.bind(L); source.silent = false; } }
-        else if (st === 'synced') { if (S.live === L) { markSaved(); } else resolve(L); liveIndicator(); }
-        else if (S.live === L && st === 'offline') { status(ui('Offline: your changes are kept and will be sent')); liveIndicator(); }
+        else if (st === 'synced') { if (S.live === L) status(L.pending ? ui('Saving…') : ui('Reconnected · Autosave on')); else resolve(L); liveIndicator(); }
+        else if (S.live === L && st === 'offline') { status(offlineText(), true); liveIndicator(); }
         else if (st === 'failed' && S.live !== L) { clearTimeout(L.giveUp); L.destroy(); resolve(null); }
       },
       onMessage: (m) => {
-        if (m.type === 'saved') { const at = Date.now(); setTimeout(() => { if (S.live === L && (S.liveTouch || 0) < at - 300) markSaved(); }, 400); }
-        else if (m.type === 'banner') banner(m.text.startsWith('Changed by ') ? ui`Changed by ${m.text.slice(11, -1)}.` : ui(m.text));
-        else if (m.type === 'flushed' && L.flushed) L.flushed();
+        if (m.type === 'banner') banner(m.text.startsWith('Changed by ') ? ui`Changed by ${m.text.slice(11, -1)}.` : ui(m.text));
       } });
     L.giveUp = setTimeout(() => { if (S.live !== L) { L.destroy(); resolve(null); } }, 6000);
   });
-  if (!ok || S.id !== id || S.dirty || S.saving) { if (ok) ok.destroy(); return false; }
+  if (!ok || S.id !== id || S.dirty || S.saving || S.live) { if (ok) ok.destroy(); return false; }
   clearTimeout(ok.giveUp);
   S.live = ok; liveIndicator();
   return true;
@@ -129,9 +140,9 @@ function liveIndicator() {
   i.hidden = !showing;
   if (!showing) return;
   const L = S.live;
-  i.className = L && L.connected ? 'on' : 'off';
-  i.textContent = L ? (L.connected ? ui('Live') : ui('Offline: kept, will be sent')) : ui('Not live: saving normally');
-  i.title = L ? (L.connected ? ui('Changes are shared as you type') : ui('Your changes are kept and sent when the connection is back')) : ui('Live typing could not start, changes are saved when you pause');
+  i.className = L?.synced ? 'on' : 'off';
+  i.textContent = L ? (L.synced ? ui('Live') : ui('Offline')) : ui('Autosave');
+  i.title = L ? (L.synced ? ui('Changes are shared as you type') : offlineText()) : ui('Live typing could not start, changes are saved when you pause');
 }
 setInterval(liveIndicator, 2000);
 const savedWord = () => (typeof isCopy === 'function' && isCopy() ? ui('Saved in your copy') : ui('All changes saved'));   // (the count of changed paragraphs follows below)
@@ -142,8 +153,7 @@ function bindRich(live) {
 function stopLive() { rich.bind(null); if (!S.live) return; $('#bars').replaceChildren(); try { source.bind(null); } catch {} S.live.destroy(); S.live = null; liveIndicator(); }
 /** Resolves to true only when the live service acknowledged that it holds everything (false: offline, or no answer in 3 seconds). */
 function liveFlush() {
-  const L = S.live; if (!L) return Promise.resolve(true);
-  return new Promise((res) => { if (!L.connected) return res(false); const t = setTimeout(() => res(false), 3000); L.flushed = () => { clearTimeout(t); res(true); }; L.send({ type: 'flush' }); });
+  return S.live ? S.live.flush() : Promise.resolve(true);
 }
 /** Put a whole new text (restore, accept all) into the shared text as one small change. */
 function liveSetText(text) {
@@ -166,14 +176,21 @@ async function autosave(opts = {}) {
   if (!S.id) return true;
   if (S.live) {
     if (opts.named) {
-      await liveFlush();
+      if (!await liveFlush()) {
+        toast(ui('Version not saved. Keep this tab open and try again after saving.'), 'err');
+        return false;
+      }
       try { const r = await api('api/save', { id: S.id, text: S.live.ytext.toString(), base_version: null, base: null, named: true, message: opts.message, force: true }); if (r.commit) toast(ui('Version saved: ') + r.commit.subject.replace(/^Version: /, ''), 'ok'); } catch (e) { toast(e.message, 'err'); }
     }
     return true;
   }
   if (S.saving) { S.again = true; return S.saving; }
   const text = textForSave();
-  if (text === S.saved && !opts.named) { S.dirty = false; return true; }
+  if (text === S.saved && !opts.named) {
+    if (S.dirty || S.offline) status(status.last || ui('Ready'));
+    S.dirty = S.offline = false;
+    return true;
+  }
   const docId = S.id;   // a save belongs to the document it was made in
   S.saving = (async () => {
     let ok = false;
@@ -186,7 +203,7 @@ async function autosave(opts = {}) {
         else { setTimeout(() => scheduleSave(300), 0); }
       } else { S.version = r.version; S.saved = S.baseText = text; S.dirty = getText() !== text; }
       status.last = savedWord() + ' ' + fmtShort(Date.now());
-      status(status.last);
+      status(S.dirty ? ui('Saving…') : status.last);
       if (typeof isCopy === 'function' && isCopy()) refreshCopyState();   // the count of changed paragraphs follows the acknowledged save
       if (r.commit) toast(ui('Version saved: ') + r.commit.subject.replace(/^Version: /, ''), 'ok');
       S.offline = false;
@@ -195,7 +212,7 @@ async function autosave(opts = {}) {
       else if (e.status === 403 && e.data && e.data.restore) { S.refused = false; status(ui('Not saved: ') + e.message); toast(e.message, 'err'); try { const f = await api('api/file?id=' + encodeURIComponent(S.id)); adopt(f.text, f.version); } catch { /* keep */ } }   // someone else's mark was removed or changed: the editor shows the server's text, the mark is back
       else if (e.status === 403 || e.status === 401 || e.status === 413) { S.refused = true; if (!S.quiet) { status(ui('Not saved: ') + e.message); toast(e.message, 'err'); } if (e.status === 401) location.reload(); }
       else if (e.status === 429) { status(ui('Saving slowly: too many changes in a minute')); clearTimeout(S.retryT); S.retryT = setTimeout(() => scheduleSave(), 5000); }
-      else { S.offline = true; status(ui('Offline: your changes are kept and will be sent')); clearTimeout(S.retryT); S.retryT = setTimeout(() => scheduleSave(), 5000); }
+      else { S.offline = true; status(offlineText(), true); clearTimeout(S.retryT); S.retryT = setTimeout(() => scheduleSave(), 5000); }
     } finally { S.saving = null; if (S.again) { S.again = false; scheduleSave(200); } }
     return ok;
   })();
@@ -393,6 +410,11 @@ function startComment(type) {
   $('#welcome').hidden = true;
   if (typeof type !== 'string') type = 'comment';   // used as a click handler too
   if (!S.id) return;
+  if (S.draft) {
+    if (!WIDE()) S.sheet = true;
+    renderMargin();
+    return S.draft.ta.focus();
+  }
   if (type === 'comment' && commentPaper(S)) return paperPanel();
   let target, around;
   if (S.view === 'rich') {
@@ -402,7 +424,7 @@ function startComment(type) {
     target = { range: r, ...around, top: rich.editor.view.coordsAtPos(r.from).top };
   } else {
     let { from, to } = source.selection(); const t = source.get();
-    if (from === to) { const a = t.lastIndexOf('\n\n', from) + 2, b = t.indexOf('\n\n', from); from = Math.max(0, a); to = b < 0 ? t.length : Math.min(b, from + 240); }
+    if (from === to) { const a = t.lastIndexOf('\n\n', from), b = t.indexOf('\n\n', from); from = a < 0 ? 0 : a + 2; to = b < 0 ? t.length : Math.min(b, from + 240); }
     const quote = t.slice(from, to);
     if (!quote.trim()) return toast(ui('Select some words first.'));
     target = { quote, before: t.slice(Math.max(0, from - 40), from), after: t.slice(to, to + 40), top: 0 };
@@ -412,22 +434,35 @@ function startComment(type) {
   if (!WIDE()) S.sheet = true;
   renderMargin();
 }
-function cancelDraft() { S.draft = null; renderMargin(); }
+function cancelDraft() {
+  if (S.draft?.marked && !th(S.draft.id)) removeMark(S.draft.id);
+  S.draft = null;
+  if (S.sheet) closeSheet();
+  renderMargin();
+  if (S.view === 'rich') rich.editor.commands.focus();
+  else source.focus();
+}
 async function sendDraft(text) {
-  const d = S.draft; S.draft = null;
+  const d = S.draft, id = S.id;
+  if (!d) return;
+  if ((S.live && !S.live.synced) || S.offline) {
+    return toast(ui('Keep this tab open. Send your comment after reconnecting.'), 'warn');
+  }
+  S.draft = null;
   try {
-    if (S.view === 'rich') {
+    if (!d.marked && S.view === 'rich') {
       let r = d.range; const ed = rich.editor;
       if (ed.state.doc.textBetween(r.from, r.to, ' ') !== d.quote) r = findQuote(ed, d.quote, d.before);
       if (!r) return toast(ui('The text moved. Select it again.'), 'warn');
       markComment(ed, r, d.id);
-    } else {
+    } else if (!d.marked) {
       const t2 = addCommentMark(source.get(), d.quote, d.before, d.id);
       if (!t2) return toast(ui('The text moved. Select it again.'), 'warn');
       source.silent = false; source.replace(t2, source.view.state.selection.main.head);
     }
     S.refused = false; S.quiet = true;
-    try { await flushSave(); } finally { S.quiet = false; }
+    let saved;
+    try { saved = await flushSave(); } finally { S.quiet = false; }
     if (S.refused) {   // the server did not take the text with the mark: load its text again (the editor's copy is out of step), keep the place, say it once
       clearTimeout(saveTimer); S.refused = false;
       try { const f = await api('api/file?id=' + encodeURIComponent(S.id)); adopt(f.text, f.version); } catch { /* keep what is shown */ }
@@ -436,10 +471,21 @@ async function sendDraft(text) {
       status(ui('Not sent. Select a shorter piece and try again.'));
       return;
     }
-    await act({ action: 'new', tid: d.id, type: d.type || 'comment', extra: d.extra || undefined, quote: d.quote, before: d.before, after: d.after, text: d.check ? `On the check \u201c${short(d.check.margin, 70)}\u201d: ${text}` : text });
+    if (id !== S.id) return;
+    if (!saved) return keepComment();
+    const sent = await act({ action: 'new', tid: d.id, type: d.type || 'comment', extra: d.extra || undefined, quote: d.quote, before: d.before, after: d.after, text: d.check ? `On the check \u201c${short(d.check.margin, 70)}\u201d: ${text}` : text });
+    if (id !== S.id) return;
+    if (!sent) return keepComment();
     await act({ action: 'flush' });
     status(d.type && d.type !== 'comment' ? (TYPES[d.type].word + ui(' sent')) : ui('Comment sent'));
   } catch (e) { toast(e.message, 'err'); }
+  function keepComment() {
+    S.draft = d;
+    d.marked = true;
+    renderMargin();
+    d.ta.focus();
+    toast(ui('Comment not confirmed. Keep this tab open and try sending again.'), 'warn');
+  }
 }
 
 // resolve / reopen / accept / reject
@@ -516,6 +562,7 @@ async function decideChange(ids, status_, reason, selection) {
 function askReason(title, submit) { composer({ title, placeholder: ui('Why are you declining this change? The person who proposed it will read this.'), submit }); }
 async function decide(tid, status_, it, reason) {
   if (isChangeSug(th(tid))) { if (status_ === 'rejected' && !reason) return askReason(ui('Why are you declining this change?'), (why) => decide(tid, status_, it, why)); return decideChange([tid], status_, reason); }
+  if (!await flushSave()) return toast(ui('Your last changes are not saved yet. Try again in a moment.'), 'warn');
   const action = status_ === 'accepted' ? 'accept' : 'reject';
   try { const r = await api('api/decide', { id: S.id, items: [{ tid, status: status_, reason: reason || undefined }] }); setThreads(r.threads); }
   catch (e) { toast(e.message, 'err'); return false; }   // refused: nothing is applied to the text
@@ -535,6 +582,7 @@ async function decideAll(status_, only, reason) {
   if (todo.length) await decideChange(todo, status_, reason);
 }
 async function decidePlain(status_, only, reason) {
+  if (!await flushSave()) return toast(ui('Your last changes are not saved yet. Try again in a moment.'), 'warn');
   const action = status_ === 'accepted' ? 'accept' : 'reject';
   let before = getText();
   let text = before;
@@ -549,7 +597,8 @@ async function decidePlain(status_, only, reason) {
   }
   const sc = $(S.view === 'rich' ? '#pane-rich .scroll' : '#preview-scroll'); const top = sc ? sc.scrollTop : 0;
   enterView(S.view, text); S.dirty = true; if (sc) sc.scrollTop = top;
-  await flushSave(); await act({ action: 'flush' });
+  if (!await flushSave()) return;
+  await act({ action: 'flush' });
   toast(ui`${items.length} suggestion${items.length === 1 ? '' : 's'} ${ui(status_)}.`, 'ok', { label: ui('Undo'), fn: async () => {
     if (getText() !== text) return toast(ui('The text changed since this decision. Undo would overwrite those edits.'), 'warn');
     await api('api/thread', { id: S.id, action: 'undo_decide', tids: ids.map((x) => x.tid) }).then((r) => setThreads(r.threads)).catch(() => {});
@@ -689,6 +738,8 @@ function renderMargin() {
   if (lost.length) entries.push({ top: -1e9, card: lostCard(lost), lost: true });
   if (loose.length) entries.push({ top: -1e9 + 1, card: looseCard(loose), lost: true });
   if (WIDE()) {
+    S.sheet = false;
+    $('#sheet').classList.remove('on');
     const margin = S.view === 'rich' ? $('#rich-margin') : $('#preview-margin'), wrap = S.view === 'rich' ? $('#rich-wrap') : $('#preview-wrap');
     layoutMargin(margin, wrap, entries);
   } else {
@@ -696,6 +747,12 @@ function renderMargin() {
     entries.sort((a, b) => (b.draft ? 1 : 0) - (a.draft ? 1 : 0));   // the box being written goes first, so the keyboard does not hide it
     entries.forEach((e) => { e.card.style.position = 'static'; list.append(e.card); });
     if (S.draft && !S.draft.shown) { S.draft.shown = true; list.scrollTop = 0; }
+    if (!S.draft && !S.reviewer && PHONE() && !S.filter && !S.me.features?.review_session) {
+      const count = Object.values(S.threads).filter(t => t.kind === 'suggestion' && t.status === 'open' && !(t.change && t.solo)).length;
+      if (count > 1) list.append(el('div', { class: 'row' },
+        el('button', { class: 'btn small', onclick: () => decideAll('accepted') }, ui`Accept all (${count})`),
+        el('button', { class: 'btn small', onclick: () => decideAll('rejected') }, ui('Reject all'))));
+    }
     if (!entries.length) list.append(el('div', { class: 'none' }, S.filter ? ui('Nothing of this kind is open.') : ui('Nothing open in this document.')));
     $('#sheet').classList.toggle('on', S.sheet);
   }
@@ -711,8 +768,32 @@ function renderMargin() {
 }
 window.addEventListener('resize', () => { queueMargin(); updateChip(); });
 document.addEventListener('load', () => queueMargin(), true);
-$('#btn-sheet').addEventListener('click', () => { S.sheet = !S.sheet; renderMargin(); $('#sheet').classList.toggle('on', S.sheet); });
-$('#sheet-close').addEventListener('click', () => { S.sheet = false; $('#sheet').classList.remove('on'); });
+function reviewCards(suggestions) {
+  if ($('#pane-history').classList.contains('on')) closeHistory();
+  if (suggestions) S.filter = null;
+  S.sheet = !WIDE();
+  renderMargin();
+  const host = WIDE() ? $('.pane.on .margin') : $('#sheet-list');
+  const first = host.querySelector(suggestions ? '.card.suggest' : '.card');
+  if (!first) {
+    if (suggestions && !$('#btn-changes').hidden) { closeSheet(); return openChanges(); }
+    if (WIDE()) return toast(ui('Nothing open in this document.'));
+    return $('#sheet-close').focus();
+  }
+  first.tabIndex = -1;
+  first.focus();
+  first.scrollIntoView({ block: 'nearest' });
+}
+function closeSheet() {
+  S.sheet = false;
+  $('#sheet').classList.remove('on');
+  ($('#revbar .review-open') || (PHONE() ? $('#btn-more') : $('#btn-sheet'))).focus();
+}
+$('#btn-sheet').addEventListener('click', () => S.sheet ? closeSheet() : reviewCards(false));
+$('#sheet-close').addEventListener('click', closeSheet);
+$('#sheet').addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !e.target.matches('textarea, input')) closeSheet();
+});
 // tapping highlighted text on a phone opens the sheet at that card
 document.addEventListener('click', (e) => {
   const m = e.target.closest && e.target.closest('mark.cm-hl'); if (!m || WIDE()) return;
@@ -778,15 +859,17 @@ function raiseMenu(anchor) {
   document.body.append(menu);
   if (PHONE()) menu.classList.add('sheet');
   else { const r = anchor.getBoundingClientRect(); menu.style.left = Math.max(8, Math.min(window.innerWidth - 220, r.left)) + 'px'; menu.style.top = (r.bottom + 4) + 'px'; }
-  if (!PHONE()) menu.querySelector('button').focus();   // on a touch screen a first item marked before any touch looks like a choice
-  menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeRaise(); } });
+  if (!PHONE() || document.activeElement === anchor) menu.querySelector('button').focus();   // on a touch screen a first item marked before any touch looks like a choice
+  menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeRaise(); anchor.focus(); } });
   setTimeout(() => document.addEventListener('mousedown', outsideRaise, true), 0);
 }
 function outsideRaise(e) { const m = $('#raise-menu'); if (m && !m.contains(e.target)) closeRaise(); }
 function closeRaise() { const m = $('#raise-menu'); if (m) m.remove(); document.removeEventListener('mousedown', outsideRaise, true); }
 $('#chip-raise').addEventListener('mousedown', (e) => e.preventDefault());
 $('#chip-raise').addEventListener('click', (e) => raiseMenu(e.currentTarget));
-document.addEventListener('keydown', (e) => { if (e.ctrlKey && e.altKey && e.key.toLowerCase() === 'm') { e.preventDefault(); startComment(); } });
+document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.altKey && e.key.toLowerCase() === 'm' &&
+    S.id && !S.draft && !$('#modal-root.on, dialog[open], #pane-history.on') &&
+    !e.target.closest('input, textarea, select')) { e.preventDefault(); startComment(); } });
 
 // ---- revbar: since line, counts, resolved list, accept all ---------------------------------------------------
 function renderRevbar() {
@@ -796,6 +879,7 @@ function renderRevbar() {
   const left = el('div', { class: 'since' });
   const sn = S.since;
   const all = Object.values(S.threads);
+  const openSuggestions = all.filter(t => t.kind === 'suggestion' && t.status === 'open');
   const eligible = t => t.kind === 'suggestion' && t.status === 'open' && !(t.change && t.solo);
   const sugg = all.filter(eligible).length;
   if (sn && !sn.none && sn.counts && !S.sinceDismissed && (sn.ids.length || (sn.mine_ids || []).length || sn.data)) {
@@ -813,12 +897,14 @@ function renderRevbar() {
     left.append(el('span', {}, line + (sn.reasons && sn.reasons.length ? ui('. Reason: ') + sn.reasons.join('; ') : '') + ' · '), el('button', { class: 'linkish', onclick: () => (sn.ids.length || (sn.mine_ids || []).length ? showSince() : $('#btn-ask').click()) }, S.highlight.length ? ui('Next') : ui('Show')), ' ', el('button', { class: 'linkish', title: ui('Hide this line'), onclick: () => { S.sinceDismissed = true; S.highlight = []; renderRevbar(); renderMargin(); } }, '×'));
   }
   bar.append(left, el('span', { class: 'grow' }));
+  if (openSuggestions.length) bar.append(el('button', { class: 'btn small review-open',
+    onclick: () => reviewCards(true) }, ui`Review suggestions (${openSuggestions.length})`));
   if (!S.reviewer && S.me.features?.review_session && new Set(all.filter(t => t.change && t.status === 'open').map(t => t.change)).size > 1)
     bar.append(el('button', { class: 'btn small', onclick: openChanges }, ui('Proposed changes')));
-  else if (!S.reviewer && sugg > 0) bar.append(el('button', { class: 'btn small primary', onclick: () => decideAll('accepted') }, ui`Accept all (${sugg})`), el('button', { class: 'btn small', onclick: () => decideAll('rejected') }, ui('Reject all')));
+  else if (!S.reviewer && sugg > 1 && !PHONE()) bar.append(el('button', { class: 'btn small primary', onclick: () => decideAll('accepted') }, ui`Accept all (${sugg})`), el('button', { class: 'btn small', onclick: () => decideAll('rejected') }, ui('Reject all')));
   const resolved = all.filter((t) => t.status === 'resolved' || (t.kind === 'suggestion' && (t.status === 'accepted' || t.status === 'rejected' || t.status === 'partial'))), lost = all.filter((t) => t.status === 'open' && !t.anchored && t.kind === 'comment');
   if (resolved.length || S.panel) bar.append(el('button', { class: 'btn small', id: 'btn-resolved', onclick: () => { S.panel = !S.panel; renderPanel(); } }, ui`Decided (${resolved.length})`));   // K10: not shown at zero
-  if (PHONE() && !left.childNodes.length && !(!S.reviewer && sugg > 0) && !(resolved.length || S.panel)) bar.className = '';   // nothing to show: the Resolved list is under More
+  if (!left.childNodes.length && !openSuggestions.length && (PHONE() || !(resolved.length || S.panel))) bar.className = '';   // nothing to show: the Resolved list is under More
   S.resolvedLabel = ui`Decided (${resolved.length})`;
   renderPanel();
   document.title = (S.waiting || '') + (S.highlight.length || (sn && sn.ids && !S.sinceDismissed) ? `(${(sn && sn.ids ? sn.ids.length : 0)}) ` : '') + (S.titleBase || ui('OSOS Writing'));
@@ -1252,14 +1338,30 @@ $('#btn-changes').addEventListener('click', openChanges);
 function renderPeople() {
   const box = $('#people'); box.replaceChildren();
   const here = S.presence.filter((p) => p.file === S.id);
-  here.forEach((p) => box.append(el('span', { class: 'av' + (S.me && p.id === S.me.handle ? ' me' : ''), style: `background:${p.color}`, tabindex: 0, title: `${p.name}${S.me && p.id === S.me.handle ? ui(' (you)') : ''} · ${p.section || ui('this document')} · ${p.age < 15 ? ui('now') : p.age + ui(' s ago')}`, 'aria-label': p.name }, initials(p.name))));
-  box.setAttribute('aria-label', ui('In this document now: ') + here.map((p) => p.name).join(', '));
+  box.hidden = !here.length;
+  for (const p of here.slice(0, 3)) {
+    box.append(el('span', { class: 'av' + (p.id === S.me.handle ? ' me' : ''),
+      style: `background:${p.color}`, title: p.name, 'aria-hidden': 'true' }, initials(p.name)));
+  }
+  if (here.length > 3) box.append(el('span', { class: 'extra-count' }, '+' + (here.length - 3)));
+  box.setAttribute('aria-label', ui('In this document now: ') + here.map(p => p.name).join(', '));
+  const list = $('#people-list');
+  if (list) list.replaceChildren(...here.map(p => el('li', {},
+    el('bdi', {}, p.name), p.id === S.me.handle ? ui(' (you)') : '',
+    ' · ', el('bdi', {}, p.section || ui('this document')), ' · ', p.age < 15 ? ui('now') : ui`${p.age} s ago`)));
   document.querySelectorAll('#file-list .file').forEach((b) => {
     b.querySelectorAll('.pdot').forEach((d) => d.remove());
     S.presence.filter((p) => p.file === b.dataset.id && (!S.me || p.id !== S.me.handle)).forEach((p) => b.append(el('span', { class: 'pdot', style: `background:${p.color}`, title: p.name + ui(' is here') })));
   });
   renderBars();
 }
+$('#people').addEventListener('click', () => {
+  const title = ui('In this document now');
+  showModal(el('div', { class: 'modal', role: 'dialog', 'aria-label': title },
+    el('h3', {}, title), el('ul', { id: 'people-list' }),
+    el('button', { class: 'btn', onclick: closeModal }, ui('Close'))));
+  renderPeople();
+});
 function renderBars() {
   const layer = $('#bars'); layer.replaceChildren();
   if (S.view !== 'rich' || !S.id || !$('#pane-rich').classList.contains('on')) return;
@@ -1289,17 +1391,23 @@ function cursorInfo() {
 async function pollOnce() {
   if (!S.id) return;
   try {
-    const r = await api('api/presence', { id: S.id, ...cursorInfo() });
+    const id = S.id;
+    const r = await api('api/presence', { id, ...cursorInfo() });
+    if (id !== S.id) return;
     S.presence = r.presence; renderPeople();
     setThreads(r.threads);
     if (r.version !== S.version && !S.live && !S.saving && !S.dirty && !S.draft && !S.refused) {
       const f = await api('api/file?id=' + encodeURIComponent(S.id));
+      if (id !== S.id || S.dirty || S.saving || S.live || S.draft) return;
       const w = r.writer || {};
       adopt(f.text, f.version, w.external || !w.name ? ui('Changed outside the editor.') : ui`Changed by ${w.name} at ${fmtShort(w.at)}.`);
       setThreads(f.threads);
     }
-    if (S.offline && !S.saving) { S.offline = false; status(status.last || ui('Ready')); }
-  } catch (e) { if (e.status === 401) location.reload(); }
+  } catch (e) {
+    if (e.status === 401) location.reload();
+    S.presence = [];
+    renderPeople();
+  }
 }
 setInterval(pollOnce, 6000);
 let cursorT = null;
@@ -1316,36 +1424,72 @@ function composer({ title, placeholder, submit, value = '', multiline = true, op
     el('div', { class: 'row end' }, el('button', { class: 'btn ghost', onclick: closeModal }, ui('Cancel')), el('button', { class: 'btn primary', onclick: go }, ui('OK'))));
   showModal(box); input.focus();
 }
+let modalOpener;
 function showModal(box) {
-  const root = $('#modal-root'); root.replaceChildren(el('div', { class: 'overlay', onmousedown: (e) => { if (e.target.classList.contains('overlay') && !box.dataset.sticky) closeModal(); } }, box));
+  const root = $('#modal-root');
+  if (!root.classList.contains('on')) modalOpener = document.activeElement;
+  root.replaceChildren(el('div', { class: 'overlay', onmousedown: (e) => { if (e.target.classList.contains('overlay') && !box.dataset.sticky) closeModal(); } }, box));
   root.className = 'on';
+  box.setAttribute('aria-modal', 'true');
+  const controls = () => [...box.querySelectorAll('button, a[href], input, select, textarea, summary, [tabindex="0"]')]
+    .filter(b => !b.disabled && b.getClientRects().length);
+  box.tabIndex = -1;
+  (box.classList.contains('more') ? controls()[0] || box : box).focus();
+  box.addEventListener('keydown', e => {
+    if (e.defaultPrevented || !box.isConnected) return;
+    if (e.key === 'Escape' && !box.dataset.sticky) {
+      e.preventDefault();
+      closeModal();
+    }
+    if (e.key !== 'Tab') return;
+    const buttons = controls(), first = buttons[0] || box, last = buttons.at(-1) || box;
+    if (e.target === box || e.target === (e.shiftKey ? first : last)) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    }
+  });
 }
-function closeModal() { $('#modal-root').replaceChildren(); $('#modal-root').className = ''; }
+function closeModal() {
+  $('#modal-root').replaceChildren();
+  $('#modal-root').className = '';
+  S.changesOpen = false;
+  modalOpener?.focus();
+  modalOpener = null;
+}
 
 function btn(label, title, fn, cls = '') { return el('button', { class: 'tb ' + cls, title, onmousedown: (e) => e.preventDefault(), onclick: fn }, label); }
+function modeSwitch() {
+  const label = ui('Editing changes the text. Suggesting records your changes so the author can accept or reject them.');
+  const mode = (value, word) => {
+    const pressed = (value === 'suggest') === S.suggesting;
+    return el('button', { 'data-mode': value, 'aria-pressed': String(pressed), class: pressed ? 'on' : '',
+      onclick: () => setSuggesting(value === 'suggest') }, word);
+  };
+  return el('div', { class: 'seg mode', id: 'mode-switch', role: 'group', title: label, 'aria-label': label },
+    mode('edit', ui('Editing')), mode('suggest', ui('Suggesting')));
+}
 function buildToolbar() {
   const tb = $('#toolbar'); tb.replaceChildren();
   if (!S.id) return;
   const paper = commentPaper(S);
-  const raiseBtn = btn(isPaper() && proposable() ? ui('Ask or report ▾') : ui('Raise \u25be'), ui('Ask a question, report an error, say that something needs evidence, or propose an idea'), (e) => raiseMenu(e.currentTarget), 'accent raise');
+  const raiseBtn = btn(isPaper() && proposable() && !PHONE() ? ui('Ask or report ▾') : ui('Raise \u25be'), ui('Ask a question, report an error, say that something needs evidence, or propose an idea'), (e) => raiseMenu(e.currentTarget), 'accent raise');
   const commentBtn = btn(paper ? words.comment : ui('Comment'), ui('Select some text, then click here (Ctrl+Alt+M). No selection: comments on this paragraph.'), startComment, paper ? 'accent paper-comment' : 'accent');
+  commentBtn.setAttribute('aria-keyshortcuts', 'Control+Alt+M Meta+Alt+M');
   if (S.reviewer && isPaper() && proposable()) {
     tb.append(btn(ui('Report an error'), ui('Report an error in this paragraph'), () => startComment('error'), 'accent phone-report'));
   }
-  if (S.reviewer) { tb.append(commentBtn, raiseBtn, el('span', { class: 'grow' }), el('span', { class: 'hint' }, ui('Your typing is recorded as suggestions for the author.'))); return; }
+  if (S.reviewer) { tb.append(el('strong', { class: 'fixed-mode' }, ui('Suggesting')), commentBtn, raiseBtn, el('span', { class: 'grow' }), el('span', { class: 'hint' }, ui('Your typing is recorded as suggestions for the author.'))); return; }
   if (S.view === 'rich') {
     const ed = rich.editor, c = () => ed.chain().focus();
     tb.append(
+      modeSwitch(), commentBtn, raiseBtn, el('span', { class: 'sep' }),
       btn(ui('B'), ui('Bold'), () => c().toggleBold().run(), 'b'), btn(ui('I'), ui('Italic'), () => c().toggleItalic().run(), 'i'),
       el('span', { class: 'sep' }),
       btn(ui('Heading 1'), ui('Heading 1'), () => c().toggleHeading({ level: 1 }).run()), btn(ui('Heading 2'), ui('Heading 2'), () => c().toggleHeading({ level: 2 }).run()),
       btn(ui('Text'), ui('Normal paragraph'), () => c().setParagraph().run()),
       el('span', { class: 'sep' }),
       btn(ui('Bullets'), ui('Bulleted list'), () => c().toggleBulletList().run()), btn(ui('Numbers'), ui('Numbered list'), () => c().toggleOrderedList().run()), btn(ui('Quote'), ui('Quote'), () => c().toggleBlockquote().run()),
-      el('span', { class: 'sep' }), commentBtn, raiseBtn, el('span', { class: 'grow' }),
-      el('div', { class: 'seg mode', id: 'mode-switch', title: ui('Editing changes the text. Suggesting records your changes so the author can accept or reject them.') },
-        el('button', { 'data-mode': 'edit', class: S.suggesting ? '' : 'on', onclick: () => setSuggesting(false) }, ui('Editing')),
-        el('button', { 'data-mode': 'suggest', class: S.suggesting ? 'on' : '', onclick: () => setSuggesting(true) }, ui('Suggesting'))));
+    );
   } else {
     const cmSel = () => source.selection();
     const act2 = (kind, ask) => {
@@ -1370,9 +1514,14 @@ function updateToolbar() {
 }
 function setSuggesting(v) {
   S.suggesting = v; rich.setSuggesting(v);
-  document.querySelectorAll('#mode-switch button').forEach((b) => b.classList.toggle('on', (b.dataset.mode === 'suggest') === v));
+  document.querySelectorAll('#mode-switch button').forEach(b => {
+    const selected = (b.dataset.mode === 'suggest') === v;
+    b.classList.toggle('on', selected);
+    b.setAttribute('aria-pressed', String(selected));
+  });
   $('#pane-rich').classList.toggle('suggesting', v);
-  status(v ? ui('Suggesting: your typing and deleting are recorded as suggestions') : ui('Editing'));
+  if (!S.reviewer) toast(v ? ui('Suggesting: your typing and deleting are recorded as suggestions') :
+    isCopy() ? ui('Editing your copy') : ui('Typing changes the shared text directly.'));
   if (!S.reviewer) rich.editor.commands.focus();
 }
 
@@ -1380,10 +1529,17 @@ function setSuggesting(v) {
 function showPane(name) {
   document.querySelectorAll('.pane').forEach((p) => p.classList.toggle('on', p.id === 'pane-' + name));
 }
+function selectView(view) {
+  document.querySelectorAll('#view-switch button').forEach(b => {
+    const selected = b.dataset.view === view;
+    b.classList.toggle('on', selected);
+    b.setAttribute('aria-pressed', String(selected));
+  });
+}
 function enterView(v, text) {
   if (S.reviewer) v = 'rich';
   S.view = v; localStorage.setItem('osos-editor-view', v);
-  document.querySelectorAll('#view-switch button').forEach((b) => b.classList.toggle('on', b.dataset.view === v));
+  selectView(v);
   if (!S.id) { showPane('empty'); return; }
   rich.bind(null);
   if (S.live && v === 'rich') source.bind(null);
@@ -1393,7 +1549,8 @@ function enterView(v, text) {
     const ok = rich.load(text);
     if (S.live) bindRich(S.live);
     if (!ok) toast(ui('This file has unusual structure. Rich text may reformat parts you change; Source is safest.'), 'warn');
-    $('#status-hint').textContent = S.reviewer ? '' : ui('Rich text keeps front matter, equations and MyST blocks as written.');
+    $('#status-hint').textContent = S.reviewer || isCopy() ? '' :
+      ui('Editing changes the text. Suggesting marks it for review. Select words and press Ctrl+Alt+M to comment.');
   } else {
     showPane('source');
     source.silent = true; if (S.live) source.bind(S.live); else source.set(text); source.silent = false;
@@ -1401,17 +1558,17 @@ function enterView(v, text) {
     refreshPreview();
   }
   if (S.reviewer) setSuggesting(true);
-  buildToolbar(); renderMargin(); renderBars(); updateChip(); liveIndicator();
+  buildToolbar(); renderMargin(); renderBars(); renderTip(); updateChip(); liveIndicator();
 }
 async function switchView(v) {
   if (S.reviewer) return;
-  S.landAuto = false;
+
   if (v === S.view && $('#pane-' + v).classList.contains('on')) return;
-  if (!S.id) { S.view = v; document.querySelectorAll('#view-switch button').forEach((b) => b.classList.toggle('on', b.dataset.view === v)); return; }
+  if (!S.id) { S.view = v; selectView(v); return; }
   const text = S.live ? undefined : S.view && $('#pane-history').classList.contains('on') ? S.pending : getText();
   enterView(v, text);
   if (!S.live) setDirty(text !== S.saved);
-  if (v === 'source' && !S.live) { await flushSave(); if (await startLive(S.id)) { enterView('source'); status(ui('Live: changes are shared as you type and saved without a button')); } }
+  if (v === 'source' && !S.live) { await flushSave(); if (await startLive(S.id)) { enterView('source'); status(ui('Live · Autosave on')); } }
 }
 document.querySelectorAll('#view-switch button').forEach((b) => b.addEventListener('click', () => switchView(b.dataset.view)));
 
@@ -1578,10 +1735,12 @@ async function openFile(id, opts = {}) {
     $('#btn-history').disabled = !f.git;
     status.last = f.last ? (f.last.author === 'Earlier author' ? ui`Last saved as it was brought in, ${fmtDate(f.last.date)}` : ui`Last saved by ${f.last.author}, ${fmtDate(f.last.date)}`) : ui('Opened');
     enterView(S.view, f.text);
-    S.dirty = false; status(status.last);
-    // first visit (no view chosen yet): an author lands in Source when live typing works for this document; otherwise Rich text
-    if (S.landAuto && !S.reviewer && S.me.role !== 'reviewer' && !S.me.guest && S.view === 'rich' && await startLive(id)) { S.landAuto = false; enterView('source'); status(ui('Live: changes are shared as you type and saved without a button')); }
-    else if (!S.me.guest && S.me.role !== 'reviewer' && await startLive(id)) { enterView(S.view); status(ui('Live: changes are shared as you type and saved without a button')); }
+    S.dirty = S.offline = false; status(status.last);
+    // Live typing is available in both views. Keep the chosen view on connect.
+    if (!S.me.guest && S.me.role !== 'reviewer' && await startLive(id)) {
+      enterView(S.view);
+      status(ui('Live · Autosave on'));
+    }
     if (f.uncommitted && !S.reviewer) { if (PHONE()) banner(ui('Earlier edits are saved along with yours.')); else toast(ui('This file already had earlier edits that were not saved to its history. They will be included in your next save.'), 'warn'); }
     renderFiles(); renderRevbar();
     welcome();
@@ -1624,7 +1783,7 @@ function leave() {
   try { navigator.sendBeacon('api/leave', new Blob([JSON.stringify({ id: S.id })], { type: 'application/json' })); } catch {}
 }
 window.addEventListener('pagehide', leave);
-window.addEventListener('beforeunload', (e) => { if (S.dirty && !S.saving && S.refused) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', (e) => { if ((S.live ? S.live.pending : S.dirty || S.saving) || S.draft?.ta?.value.trim()) { e.preventDefault(); e.returnValue = ''; } });
 document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); flushSave(); } });
 // ---- diff rendering ---------------------------------------------------------------------------------------
 function pairLines(dels, adds) {
@@ -1717,24 +1876,33 @@ function plainChanges(d) {
   return box;
 }
 async function openHistory() {
-  if (!S.id) return;
+  if (!S.id || $('#pane-history').classList.contains('on')) return;
+  if (S.sheet) closeSheet();
   S.pending = getText();
   S.beforeHistory = S.view;
-  const pane = $('#pane-history'); pane.replaceChildren(el('div', { class: 'empty' }, ui('Loading history')));
+  const pane = $('#pane-history'), id = S.id;
+  const back = el('button', { class: 'btn', onclick: closeHistory }, ui('Back to writing'));
+  const line = el('div', { class: 'empty', role: 'status' }, ui('Loading history'));
+  pane.replaceChildren(back, line);
   showPane('history'); $('#toolbar').replaceChildren();
+  $('#tip').hidden = true;
+  back.focus();
   try {
     const h = await api('api/history?id=' + encodeURIComponent(S.id));
+    if (id !== S.id || !line.isConnected || !pane.classList.contains('on')) return;
     const list = el('div', { class: 'hlist' }), detail = el('div', { class: 'hdetail scroll' }, el('div', { class: 'empty' }, h.commits.length ? ui('Pick a save on the left to see what changed.') : ui('Nothing saved yet.')));
-    const rows = []; let last = null;
+    const rows = []; let last = null, request = 0;
     const who = el('div', { class: 'whodoc' });
     const whoBtn = el('button', { class: 'btn small', id: 'btn-who', 'aria-pressed': 'false' }, ui('Who wrote this'));
     const setWho = (on) => { whoBtn.setAttribute('aria-pressed', String(on)); whoBtn.classList.toggle('on', on); pane.classList.toggle('who-on', on); };
     async function show(c, row) {
+      const current = ++request;
       setWho(false); last = [c, row];
       rows.forEach((r) => r.classList.remove('on')); if (row) row.classList.add('on');
       detail.replaceChildren(el('div', { class: 'empty' }, ui('Loading')));
       try {
         const d = await api(`api/diff?id=${encodeURIComponent(S.id)}&rev=${c.hash}`);
+        if (request !== current) return;
         const named = isVersion(c);
         detail.replaceChildren(
           el('div', { class: 'dhead' }, named ? el('div', { class: 'kind' }, ui('Version')) : null, el('h3', {}, saveWord(h.commits.find(x => x.hash === c.hash) || c)), el('div', { class: 'meta' }, `${penName(d.author)}${d.role === 'author' ? ui(' (author)') : ''}  ·  ${fmtDate(d.date)}` + (d.suggested_by && !c.proposer ? ui('  ·  suggested by ') + d.suggested_by : ''))),
@@ -1744,20 +1912,22 @@ async function openHistory() {
           el('div', { class: 'row' }, ...(d.threads || []).map((x) => el('button', { class: 'btn open-thread', onclick: () => { closeHistory(); setTimeout(() => focusThread(x.id), 150); } }, ui`Open the thread (${(TYPES[x.type] || TYPES.comment).word.toLowerCase()}, ${(STATE_LABEL[x.state] || x.state).toLowerCase()})`)),
             S.reviewer ? null : el('button', { class: 'btn', title: ui('Put this older version back as the current text. It becomes a new version; nothing is lost.'), onclick: () => restore(c) }, ui('Restore this version'))),
           el('details', { class: 'gitfold' }, el('summary', {}, ui('Details for Git users')), el('div', { class: 'meta' }, ui('Commit ') + (d.hash || c.hash)), d.patch ? renderPatch(d.patch) : el('div', { class: 'dnone' }, ui('No text changes in this save.'))));
-      } catch (e) { detail.replaceChildren(el('div', { class: 'empty' }, e.message)); }
+      } catch (e) { if (request === current) detail.replaceChildren(el('div', { class: 'empty' }, e.message)); }
     }
     async function showWho() {
+      const current = ++request;
       setWho(true); rows.forEach((r) => r.classList.remove('on'));
       detail.replaceChildren(el('div', { class: 'empty' }, ui('Loading')));
       try {
         const b = await api('api/blame?id=' + encodeURIComponent(S.id));
+        if (request !== current) return;
         who.replaceChildren(el('div', { class: 'hnote' }, ui(b.note || '')), ...b.paragraphs.map((p) => el('div', { class: 'wp' + (p.heading ? ' head' : '') },
           el('button', { class: 'wrow wname', title: ui('Open the save that last changed this paragraph'), onclick: () => show({ hash: p.hash, short: p.short, subject: p.how, change: '' }, null) }, el('b', {}, penName(p.author)), roleTag(p.role), p.ai ? el('span', { class: 'aitag' }, ui('Written with AI')) : null, el('span', { class: 'wdate' }, fmtDay(p.date))),
           p.sentence_credit ? el('p', {dir:'auto'}, penName(p.sentence_credit.author), ' · ', p.sentence_credit.text) : null,
           el('p', { class: 'ptext', dir: 'auto' }, p.plain || p.text))));
         if (!b.paragraphs.length) who.append(el('div', { class: 'empty' }, ui('Nothing saved yet.')));
         detail.replaceChildren(who);
-      } catch (e) { detail.replaceChildren(el('div', { class: 'empty' }, e.message)); }
+      } catch (e) { if (request === current) detail.replaceChildren(el('div', { class: 'empty' }, e.message)); }
     }
     whoBtn.addEventListener('click', () => { if (whoBtn.getAttribute('aria-pressed') === 'true') { if (last) show(last[0], last[1]); else { setWho(false); detail.replaceChildren(el('div', { class: 'empty' }, ui('Pick a save to see what changed.'))); } } else showWho(); });
     const addRow = (c) => {
@@ -1769,11 +1939,18 @@ async function openHistory() {
     list.append(el('div', { class: 'hhead' }, S.reviewer ? ui('Changes') : ui('Saves')), ...saves.map(addRow));
     if (!saves.length) list.append(el('div', { class: 'hnote' }, S.reviewer ? ui('No changes yet.') : ui('No saves yet.')));
     pane.replaceChildren(el('div', { class: 'hwrap' }, el('div', { class: 'hside' },
-      el('div', { class: 'hbar' }, el('button', { class: 'btn', onclick: closeHistory }, ui('Back to writing')), el('b', {}, ui('History')), el('span', { class: 'grow' }), whoBtn), h.note ? el('div', { class: 'hnote' }, lang === 'fa' ? ui('Names were revealed at publication. Earlier saves use these pen names.') + ' ' + Object.entries(h.note.map).map(([pen, name]) => pen + ' ← ' + name).join('، ') : h.note.text) : null, list), detail));
+      el('div', { class: 'hbar' }, back, el('b', {}, ui('History')), el('span', { class: 'grow' }), whoBtn), h.note ? el('div', { class: 'hnote' }, lang === 'fa' ? ui('Names were revealed at publication. Earlier saves use these pen names.') + ' ' + Object.entries(h.note.map).map(([pen, name]) => pen + ' ← ' + name).join('، ') : h.note.text) : null, list), detail));
+    back.focus();
     (rows.find((r) => r._c === h.commits[0]) || rows[0] || { click() {} }).click();
-  } catch (e) { pane.replaceChildren(el('div', { class: 'empty' }, e.message)); }
+  } catch (e) { line.textContent = ui('History could not load. Return to writing and try again.'); }
 }
-function closeHistory() { const t = S.pending; enterView(S.beforeHistory, S.live ? undefined : t); if (!S.live) setDirty(t !== S.saved); renderRevbar(); }
+function closeHistory() {
+  const t = S.pending;
+  enterView(S.beforeHistory, S.live ? undefined : t);
+  if (!S.live) setDirty(t !== S.saved);
+  renderRevbar();
+  (PHONE() ? $('#btn-more') : $('#btn-history')).focus();
+}
 async function restore(c) {
   const f = await api(`api/file?id=${encodeURIComponent(S.id)}&rev=${c.hash}`);
   S.pending = f.text; closeHistory(); enterView(S.view, f.text); if (!S.live) setDirty(f.text !== S.saved);
@@ -1856,7 +2033,15 @@ async function readerInbox(selected) {
 function openMore() {
   const row = (label, fn, { sub, disabled } = {}) => el('button', { class: 'more-row', disabled: disabled || null, onclick: () => { closeModal(); setTimeout(fn, 0); } }, el('span', {}, label), sub ? el('span', { class: 'sub' }, sub) : null);
   const n = S.openCount || 0, dark = document.documentElement.dataset.theme === 'dark';
-  const rows = [row(ui('Comments') + (n ? ` (${n})` : ''), () => $('#btn-sheet').click(), { sub: ui('Read and answer'), disabled: !S.id })];
+  const rows = [row(ui('Comments') + (n ? ` (${n})` : ''), () => $('#btn-sheet').click(), { sub: ui('Read comments and review suggestions'), disabled: !S.id })];
+  if (PHONE() && $('.rooms-link')) rows.push(row(ui('Write together'), () => $('.rooms-link').click(),
+    { sub: ui('Open private section drafts') }));
+  if (!S.reviewer && PHONE()) {
+    const richView = S.view === 'rich';
+    rows.push(row(richView ? ui('Source') : ui('Rich text'), () => switchView(richView ? 'source' : 'rich'),
+      { sub: richView ? ui('Edit Markdown directly') : ui('Format text or suggest changes') }));
+    rows.push(row(ui('Files'), () => $('#btn-files').click()));
+  }
   if (S.me.account && S.me.inbox_available) rows.push(row(ui('For you') + (S.waiting ? ' ' + S.waiting : ''), () => $('#for-you-open').click()));
   if (S.accountMenu?.profile_ready) rows.push(row(ui('Your profile'), () => { location.href = '/' + lang + '/people/' + S.me.account + '/'; }));
   if (S.accountMenu?.dashboard) rows.push(row(ui('Dashboard · decisions') + (S.waiting ? ' ' + S.waiting : ''), () => $('#for-you-open').click()));
@@ -1907,9 +2092,12 @@ function renderTip() {
       isCopy() ? ui(' · Edit your copy and send it for review.') : ui(' · Tap a paragraph to comment or report an error.')));
     return;
   }
-  const show = PHONE() && S.id && !gone && !S.draft && !Object.values(S.threads).some((x) => S.me && x.uid === S.me.handle);
+  const show = PHONE() && S.id && !$('#pane-history').classList.contains('on') && !gone && !S.draft && !Object.values(S.threads).some((x) => S.me && x.uid === S.me.handle);
   t.hidden = !show; if (!show) return;
-  t.replaceChildren(el('span', {}, ui('Select a sentence, then tap Comment.')), el('button', { class: 'x', 'aria-label': ui('Hide this tip'), onclick: () => { try { localStorage.setItem('osos-editor-tip', '1'); } catch {} renderTip(); } }, '\u00d7'));
+  const hint = !S.reviewer && !isCopy() && S.view === 'rich'
+    ? ui('Editing changes the text. Suggesting marks it for review.')
+    : ui('Select a sentence, then tap Comment.');
+  t.replaceChildren(el('span', {}, hint), el('button', { class: 'x', 'aria-label': ui('Hide this tip'), onclick: () => { try { localStorage.setItem('osos-editor-tip', '1'); } catch {} renderTip(); } }, '\u00d7'));
 }
 window.matchMedia('(max-width: 699px)').addEventListener('change', () => { renderRevbar(); renderTip(); updateChip(); });
 
@@ -1978,7 +2166,7 @@ function focusThread(tid) {
 function updatePublishBtn() { const b = $('#btn-publish'); b.hidden = !(S.id && S.me && (S.me.publish || []).includes(S.id.split('/')[0])); }
 $('#btn-publish').addEventListener('click', async () => {
   if (!S.id) return;
-  await flushSave();
+  if (!await flushSave()) return toast(ui('Your last changes are not saved yet. Try again in a moment.'), 'warn');
   let info; try { info = await api('api/publish?id=' + encodeURIComponent(S.id)); } catch (e) { return toast(e.message, 'err'); }
   const input = el('input', { type: 'text', 'aria-label': ui('Name of this version'), placeholder: ui('For example: Chapter 5 after the first review') });
   const go = el('button', { class: 'btn primary', onclick: async () => {
@@ -2018,7 +2206,10 @@ async function publishThread(t) {
 function applyTheme(t) { document.documentElement.dataset.theme = t; $('#btn-theme').textContent = t === 'dark' ? ui('Light') : ui('Dark'); }
 $('#btn-theme').addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('osos-editor-theme', t); applyTheme(t); });
 applyTheme(document.documentElement.dataset.theme);
-$('#btn-version').addEventListener('click', () => composer({ title: ui('Save a named version'), placeholder: ui('For example: Draft sent to the committee'), multiline: false, submit: async (m) => { await flushSave(); await autosave({ named: true, message: m }); } }));
+$('#btn-version').addEventListener('click', () => composer({ title: ui('Save a named version'), placeholder: ui('For example: Draft sent to the committee'), multiline: false, submit: async (m) => {
+  if (!S.live && !await flushSave()) return toast(ui('Version not saved. Keep this tab open and try again after saving.'), 'err');
+  await autosave({ named: true, message: m });
+} }));
 
 // ---- Ask the data (R5) ---------------------------------------------------------------------------------------------
 const STATE_WORDS = { asked: ui('Asked, waiting'), answered: ui('Answered'), declined: ui('Declined') };
@@ -2197,7 +2388,7 @@ async function jump(params) {
     }
     const href = '/' + lang + '/papers/' + slug + '/' + (anchor ? '#' + encodeURIComponent(anchor) : '');
     S.reading = { id: target.id, href };
-    S.view = 'rich'; S.landAuto = false;
+    S.view = 'rich';
     await openFile(target.id);
     if (S.id !== target.id) return refused();
     $('#welcome').hidden = true;
@@ -2280,7 +2471,7 @@ async function start() {
     if (new URLSearchParams(location.search).has('write') || S.me.role === 'co_writer') {
       return writingPage(rooms, api, el);
     }
-    if (rooms.length) $('#btn-name').before(el('a', { class: 'btn', href: '?write&lang=' + lang }, ui('Write together')));
+    if (rooms.length) $('#btn-name').before(el('a', { class: 'btn rooms-link', href: '?write&lang=' + lang }, ui('Write together')));
   }
   const proposal = new URLSearchParams(location.search).get('proposal');
   if (proposal) return proposalPage(proposal);
@@ -2290,16 +2481,16 @@ async function start() {
   if (PHONE()) document.body.classList.add('nofiles');
   setName();
   if (S.me.guest && (S.me.roots || []).length === 1 && S.me.roots[0] === 'Sandbox') {   // practice space: say once, in the page, that it is cleared
-    S.view = 'rich'; S.landAuto = false; S.sandbox = true;
+    S.view = 'rich'; S.sandbox = true;
     $('#revbar').before(el('div', { id: 'sandbox-note', role: 'note' }, ui('Practice space: what you write here, comments and Raise included, is deleted within a day and never published.')));
   }
   if (S.reviewer) { $('#btn-version').hidden = true; }
   if (S.me.join_requests) $('#btn-guest').before(el('button', { class: 'btn', onclick: joinInbox }, ui('Join requests')));
   if (S.me.reader_reports) $('#btn-guest').before(el('button', { id: 'btn-reports', class: 'btn', onclick: readerInbox }, ui('Reader reports')));
   $('#btn-guest').hidden = S.reviewer || !!S.me.guest;
-  if (!S.me.local) $('#btn-more').style.display = 'inline-block';
+  if (!S.me.local) $('#top').classList.add('has-more');
   $('#btn-more').replaceChildren(ui('More'), el('span', { class: 'badge', hidden: true }));
-  document.querySelectorAll('#view-switch button').forEach((b) => b.classList.toggle('on', b.dataset.view === S.view));
+  selectView(S.view);
   await loadFiles();
   if (S.reviewer && S.files.length <= 1) document.body.classList.add('nofiles');
   loadParas();
@@ -2322,7 +2513,7 @@ async function start() {
       const id = S.me.proposals.copy + '/' + grant.doc;
       const href = '/' + lang + '/papers/' + grant.slug + '/' + (anchor ? '#' + encodeURIComponent(anchor) : '');
       S.reading = { id, href };
-      S.view = 'rich'; S.landAuto = false;
+      S.view = 'rich';
       await openFile(id);
       if (S.id !== id || !isCopy()) return toast(words.unavailable, 'warn');
       $('#welcome').hidden = true;
