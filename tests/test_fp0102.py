@@ -142,7 +142,7 @@ class Copies(SignupFixture):
         with (patch.object(self.store, "_copy_units", return_value=(units, [(record["doc"], base, draft, 0)])),
               patch.object(server, "git") as git, patch.object(contributions, "NEW_DAILY", 2)):
             git.return_value.stdout = "pinned"
-            self.assertIn("2 proposals", self.request(self.b, "copy", form, 429)["error"])
+            self.assertIn("2 contributions", self.request(self.b, "copy", form, 429)["error"])
         self.assertTrue(self.request(self.b, "me?paper=second")["features"]["open_copies"])
 
     def test_no_external_or_ambiguous_intent(self):
