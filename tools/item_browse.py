@@ -64,7 +64,7 @@ def heading(lang,name,totals,area='',topic=''):
         trail = items.anchor(f'/{lang}/{name}/',items.label(lang,name))+' › '
         if area and topic:
             trail += items.anchor(f'/{lang}/{name}/browse/area/{area}/',items.label(lang,area))+' › '
-        place = f'<nav class="crumbs">{trail}</nav>'
+        place = f'<nav class="crumbs" aria-label="{tr("Browse by")}">{trail}</nav>'
     title = esc(topic) if topic else tr(area or name)
     lead = '' if place else f'<p class="ol-lead">{tr(items.LEADS[name])}</p>'
     return (f'<div class="item-heading"><nav class="item-nav" aria-label="{tr("Browse")}">{"".join(links)}</nav>'

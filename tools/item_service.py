@@ -186,7 +186,7 @@ class Reader:
                 continue
             current = ' aria-current="page"' if tab==t else ''
             tabs += f'<a href="{esc(url(tab=t))}"{current}>{tr(t)} <span>{items.number(n,lang)}</span></a>'
-        top = f'<nav class="item-tabs">{tabs}</nav>'
+        top = f'<nav class="item-tabs" aria-label="{tr(name)}">{tabs}</nav>'
         total = counts[tab]
         shown = tr('{a} to {b} of {n}').format(a=items.number(start+1,lang),
             b=items.number(start+len(data['rows']),lang),n=items.number(total,lang)) if total else tr('Nothing matches these filters.')

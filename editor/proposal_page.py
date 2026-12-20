@@ -273,24 +273,35 @@ def diff(before, after):
 
 
 STYLE = """
-*{box-sizing:border-box;min-width:0}body{margin:auto;max-width:70rem;padding:clamp(14px,4vw,48px);
+*{box-sizing:border-box;min-width:0}body{margin:auto;max-width:70rem;padding:14px;padding:clamp(14px,4vw,48px);
 font:1rem/1.6 system-ui,sans-serif;color:#1b303a;background:#fafbf9;overflow-wrap:anywhere}
 a{color:#145c63;text-underline-offset:.2em}h1{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.3;margin:.4em 0}
 h2{font-size:1.1rem;margin:0}aside h2{color:#245e61}small,time{color:#526367}
-nav{display:flex;flex-wrap:wrap;gap:0 1.3em;border-block-end:1px solid #becdce;margin-block:1.3em}
+nav{display:flex;flex-wrap:wrap;gap:0 .5em;border-block-end:1px solid #becdce;margin-block:1.3em}
 summary{cursor:pointer;min-height:44px;font-weight:bold}
 a,button{display:inline-flex;align-items:center;min-height:44px;max-width:100%}
-nav a{text-decoration:none}a[aria-current]{font-weight:bold;border-block-end:3px solid}
+nav a{padding:0 .4em;text-decoration:none}a[aria-current]{font-weight:bold;border-block-end:3px solid}
 section{display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,30%);gap:1.2em}
 article,aside,form{padding:1em;border:1px solid #cedad9;border-radius:12px;background:white;margin-block-end:1em}
 aside{align-self:start}ol{padding-inline-start:1.3em}li{margin-block:.75em}
 strong{background:#e5f1ee;padding:.25em .6em;border-radius:1em;color:#185451}
-pre{overflow:auto;max-width:100%;text-align:left}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-width:100%;text-align:left}
 .diff{font:1.15rem/1.8 Georgia,serif;white-space:pre-wrap}
 del{color:#882e1f;background:#ffe8e5}ins{background:#dff4e9;color:#125b40}
 textarea,button{font:inherit;border:1px solid #246065;border-radius:8px;padding:.5em .8em;max-width:100%}
 textarea{display:block;width:100%;margin-block:.75em}button{background:#175c60;color:white;cursor:pointer}
-@media(max-width:700px){section{display:block}nav{gap:0 1em}}
+main :focus-visible{outline:3px solid #145c63;outline-offset:3px}
+@media(prefers-color-scheme:dark){
+ body{background:#14171a;color:#e8e6e1;color-scheme:dark}
+ article,aside,form{background:#1b1f23;border-color:#626970}
+ a,aside h2{color:#92d8d2}small,time{color:#b4c3c6}
+ strong{background:#204440;color:#bef5ed}
+ del{background:#502b28;color:#ffd2cd}ins{background:#163e30;color:#b9f4d0}
+ textarea{color:#e8e6e1;background:#14171a}
+ textarea,button{border-color:#92d8d2}
+ main :focus-visible{outline-color:#92d8d2}
+}
+@media(max-width:700px){section{display:block}nav{gap:0 .25em}}
 """
 
 
@@ -329,9 +340,10 @@ def heading(lang, slug, change, state, accepted, count, tabs, tab, *, code=False
     page = f"""<!doctype html><html lang="{lang}" dir="{direction}"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{label} · OSOS</title>
 <style>{STYLE}</style><main>{back_link}
-<p>{label} · <strong>{status}</strong></p>"""
+"""
     if state == "withdrawn":
-        return page + "</main></html>", tab, t, num, words
+        return page + f"<h1>{label} · {status}</h1></main></html>", tab, t, num, words
+    page += f"<p>{label} · <strong>{status}</strong></p>"
     if tab not in tabs:
         tab = "changes"
     page += f"""<h1 dir="auto">{escape(change["title"])}</h1>
@@ -344,13 +356,14 @@ def heading(lang, slug, change, state, accepted, count, tabs, tab, *, code=False
         words["checks"] += " " + num(sum(bool(v) for v in results.values())) + "/" + num(len(results))
     elif not code:
         words["checks"] += " · " + (t("Unavailable") if results is None else t("Pending"))
-    page += "<nav>"
+    if tabs:
+        page += f'<nav aria-label="{label}">'
     for key in tabs:
         active = ' aria-current="page"' if key == tab else ""
         extra = " " + num(change["sent"]) if key == "rounds" else ""
         prefix = f"lang={lang}&amp;" if code else ""
         page += f'<a href="?{prefix}tab={key}"{active}>{words[key]}{extra}</a>'
-    page += "</nav><section><div>"
+    page += ("</nav>" if tabs else "") + "<section><div>"
     return page, tab, t, num, words
 
 
