@@ -705,7 +705,7 @@ FA_CHROME = [
     ('<a href="/en/projects/">Projects</a>', '<a href="/en/projects/">پروژه‌ها</a>'),
     ('<a href="/en/problems/">Problems</a>', '<a href="/en/problems/">مسئله‌ها</a>'),
     ('<a href="/en/finances/">Costs</a>', '<a href="/en/finances/">هزینه‌ها</a>'),
-    ('<a href="/en/about-osos/">About OSOS</a>', '<a href="/en/about-osos/">دربارهٔ اوسوس</a>'),
+    ('<a href="/en/about/">About OSOS</a>', '<a href="/en/about/">دربارهٔ اوسوس</a>'),
     ('<a href="/git/osos/osos">Code</a>', '<a href="/git/osos/osos">کد</a>'),
     ('AI drafts, not reviewed by a person', 'پیش‌نویس‌های هوش مصنوعی؛ هیچ انسانی بررسی‌شان نکرده است'),
     ('This page needs JavaScript. The same study is on the <a href="/en/wlf-overview/">project page</a>.', 'این صفحه به جاوااسکریپت نیاز دارد. همین پژوهش در <a href="/en/wlf-overview/">صفحهٔ پروژه</a> هم هست.'),
