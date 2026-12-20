@@ -55,8 +55,21 @@
       else {
         const dialog = selected.closest('dialog');
         if (dialog.showModal) {
+          // A closed note can still lead to an edit of the same passage.
+          // The build supplies the eligible paper and the account destination.
+          const copy = dialog.querySelector('[data-copy-start]');
+          const [paper, anchor] = place.split('#');
+          const passage = copy && selected.dataset.state === 'off' && paper === copy.pathname
+            && /^p-[a-z0-9-]+-[1-9]\d*$/.test(anchor)
+            && ['wording', 'error', 'source', 'check'].includes(action);
+          if (passage) {
+            const url = new URL(copy.dataset.copyStart, location.origin);
+            url.searchParams.set('next', url.searchParams.get('next') + '#' + anchor);
+            copy.href = url.href;
+            copy.textContent = copy.dataset.passage;
+          }
           dialog.showModal();
-          link.focus();
+          (passage ? copy : link).focus();
         }
       }
     }

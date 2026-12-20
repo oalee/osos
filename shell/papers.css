@@ -122,7 +122,9 @@
 .rp-options{min-inline-size:0}
 .rp-options summary{min-block-size:44px;box-sizing:border-box;padding-block:.7rem;cursor:pointer;color:var(--rp-link)}
 .rp-options small{color:var(--rp-muted);font-size:.87rem;margin-inline-start:.35rem}
-.rp-options:has([data-copy]) small,.rp-choices:has(.pb-jump,.pb-report) p{display:none}
+.rp-copy-cue{display:none}
+.rp-options:has([data-copy]) [data-granted],.rp-choices:has(.pb-jump,.pb-report) p{display:none}
+.rp-options:has([data-copy]) .rp-copy-cue{display:inline}
 .rp-options[open],.rp-note>p{flex-basis:100%}
 .rp-choices{display:grid;justify-items:start;padding:.6rem 1rem;background:var(--rp-tint);border-inline-start:2px solid var(--rp-rule)}
 .rp-choices p{margin-block:.35rem}

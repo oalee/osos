@@ -125,7 +125,7 @@ def paragraph_actions(article, url):
     actions_here = ('error', 'wording', 'source')
     closed = CONTRIBUTE['en']['door']['chip']['off']
     public = any(key in kinds and not (key == 'error' and pilot) for key in actions_here)
-    state = closed
+    state = READING['note_state'].format(state=closed)
     if public:
         state = READING['reader']
     elif pilot:
@@ -151,7 +151,8 @@ def paragraph_actions(article, url):
         name = READING['paragraph'].format(n=ordinal)
         return (match[0] + f'<div class="rp-note" data-pagefind-ignore{marker}>'
                 f'<details class="rp-options"><summary><span aria-hidden="true">{esc(READING["contribute"])}</span>'
-                f'<span class="rp-sr">{esc(name)}</span> <small data-granted="{esc(READING["access_open"])}">{esc(state)}</small></summary>'
+                f'<span class="rp-sr">{esc(name)}</span> <small data-granted="{esc(READING["access_open"])}">{esc(state)}</small>'
+                f'<small class="rp-copy-cue">{esc(READING["propose"])}</small></summary>'
                 f'<div class="rp-choices">{hint}{"".join(links)}</div></details></div>')
     return re.sub(r'<p id="(p-[a-z0-9-]+)">.*?</p>', actions, article, flags=re.S)
 

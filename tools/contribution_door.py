@@ -160,13 +160,20 @@ def render(t, lang, days, kinds, skills, writer, counts, selected, pauses=None):
     pauses = pauses or {}
     d = t['door']
     base = f'/{lang}/contribute/'
-    copy = ''
-    if lang == 'en' and d.get('show_copy'):
-        copy = f'<a class="paper-copy" href="{notes.PAPER}#paper-bar">{escape(d["access"]["copy_link"])}</a>'
+
+    def copy_link(key):
+        if not d.get('copy_start') or key not in ('link', 'fix', 'review'):
+            return ''
+        access = d['access']
+        attrs = '' if key == 'link' else (
+            f' data-copy-start="{escape(d["copy_start"])}" data-passage="{escape(access["copy_passage"])}"')
+        return (f'<a class="paper-copy" href="{notes.PAPER}#paper-bar"{attrs}>'
+                f'{escape(access["copy_" + key])}</a>')
+
     if selected:
         tile = d['tiles'][selected]
         return f'''<a href="{base}">{d["back"]}</a><h1>{tile["title"]}</h1>
-{copy if selected == 'fix' else ''}{rows(lang,d,tile,kinds,skills,writer,pauses)}'''
+{copy_link(selected)}{rows(lang,d,tile,kinds,skills,writer,pauses)}'''
     tiles, sheets = [], []
     for key, tile in d['tiles'].items():
         body = rows(lang,d,tile,kinds,skills,writer,pauses)
@@ -178,17 +185,19 @@ def render(t, lang, days, kinds, skills, writer, counts, selected, pauses=None):
             tile = dict(tile, step=t['paper']['member_open'])
         if first not in pauses and route(lang, first, kinds, skills, writer)[0] == 'open':
             step = tile['step']
+        elif d.get('copy_start') and key in ('fix', 'review'):
+            step = d['access'][key + '_step']
         else:
             step = d['examples'][first][1] if lang == 'en' else d['save']
         tiles.append(f'''<li><a href="{base}{key}/" data-tile="{key}">
 <strong>{title}</strong><span>{tile["example"]}</span><small>{step}</small></a></li>''')
         sheets.append(f'''<dialog id="sheet-{key}" aria-labelledby="heading-{key}">
-<button type="button" autofocus>{d["close"]}</button><h2 id="heading-{key}">{title}</h2>{copy if key == 'fix' else ''}{body}</dialog>''')
+<button type="button" autofocus>{d["close"]}</button><h2 id="heading-{key}">{title}</h2>{copy_link(key)}{body}</dialog>''')
     papers = f'<a href="#paper">{escape(d["paper_link"])}</a> ' if d.get("paper_link") else ''
     rules = ''
     if lang == 'en':
         words = (d['membership'], d['access']['roles'], d['private'], d['access']['closed'])
-        rules = '<div id="participation">' + ' '.join(map(escape, words)) + copy + '</div>'
+        rules = '<div id="participation">' + ' '.join(map(escape, words)) + copy_link('link') + '</div>'
     return f'''<header><strong>{t["kicker"]}</strong><h1>{d["h1"]}</h1><p>{d["lead"]}</p>
 {rules}
 {papers}<a href="{base}status/">{d["status_link"]}</a></header>

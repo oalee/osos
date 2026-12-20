@@ -33,6 +33,7 @@ links:
 en:
   first_contributions:
     title: Good first contributions
+    guide_title: Try a small edit to the civic technology paper
     intro: Pick a paragraph in the open science paper. Read it first, then edit your private copy and send your proposal for review.
     action: Make your copy and propose
     notice: suggested by AI, not checked by a person
@@ -73,7 +74,9 @@ en:
     paragraph: Contribute to paragraph {n}
     permalink: Link to paragraph {n}
     link: Link
-    guide: Submissions are closed. These links explain the options.
+    guide: Direct reports and short suggestions are closed.
+    note_state: "Short notes · {state}"
+    propose: Propose an edit
     members: Sign-in required
     member: Members
     reader: Open to readers
@@ -143,13 +146,18 @@ en:
       restricted: Private copies require a reviewer invitation.
       copies: You can make one private copy per open paper. Edit your copy and send a proposal. A moderator takes a first look. The author decides which changes to accept.
       copy_link: Make a private copy of the civic technology paper
+      copy_fix: Propose a correction in a private copy of the civic technology paper
+      copy_review: Disagree with a claim? Propose new wording with evidence in a private copy of the civic technology paper
+      copy_passage: Propose an edit to this paragraph in your private copy
+      fix_step: Correct a sentence in your private copy
+      review_step: Propose a change to a claim
       limit: In your first week, you can send up to 5 proposals, comments or replies per day in total.
       closed: Signing in won’t open closed tasks.
     # For each closed action, give the access rule, link text and public example.
     examples:
-      wording: [We aren’t taking wording suggestions yet., Read the paper’s plain summary, /en/papers/open-science-civic-tech/#s-lay-summary]
-      error: [Error reports are closed., Check the paper’s method, /en/papers/open-science-civic-tech/#s-2]
-      source: [We aren’t taking source corrections yet., See sources for open science, /en/what-is-open-science/#references]
+      wording: [Short wording suggestions are closed., Read the paper’s plain summary, /en/papers/open-science-civic-tech/#s-lay-summary]
+      error: [Separate error reports are closed., Check the paper’s method, /en/papers/open-science-civic-tech/#s-2]
+      source: [Separate source reports are closed., See sources for open science, /en/what-is-open-science/#references]
       fault: [Site fault reports are closed., Try a 15-minute journey test, /en/contribute/tasks/#journey]
       ask: [New questions are closed., "Who should shape a research site?", /en/questions/reader-paper-open-science-civic-tech-civic-technology/]
       unclear: [Feedback on answers is closed., Read the short answer on open science, /en/what-is-open-science/#the-short-answer]
@@ -207,9 +215,9 @@ en:
         example: A typo, an error, a missing source
         step: say which sentence was unclear · 30 seconds
         rows:
-          wording: A typo or clumsy sentence
-          error: An error
-          source: A missing or wrong source
+          wording: Send a short note about a typo
+          error: Report an error
+          source: Report a missing or wrong source
           fault: Report a broken page or something hard to use
       questions:
         title: Questions and answers
@@ -389,6 +397,8 @@ en:
       need: Sign in with your account.
       after: Only you and the paper’s reviewers can read your report. Check your receipt or withdraw before a decision in your account. The author’s answer and your chosen credit appear with an accepted fix.
     open_now: "The author invites co-writers separately"
+    propose: With a free account you can edit a private copy and send a proposal. You don’t need an invitation.
+    start_copy: Open the paper and choose “Make your copy”
     read: "Read the paper"
     steps:
       - name: "1. Read and report an error"
@@ -397,7 +407,7 @@ en:
         after: "The author reads your report in private. They mark it fixed, explain why they disagree or leave it open. Accepted reports appear on the paper’s Errors tab."
         who: "The author of the paper."
         time: "When open, we aim to reply within {days} days. It can take longer."
-        "off": "Reporting from the page is not open yet. Until it is, keep the page link and the passage, and ask to join (step 2) when that opens."
+        "off": "Separate error reports are closed. Keep the link to the passage for reference."
       - name: "2. Ask to join"
         need: "No account. A short private note."
         text: "Tell the author what you would like to do on this paper. Choose a pen name. A way to reach you is optional."

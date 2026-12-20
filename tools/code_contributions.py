@@ -16,7 +16,8 @@ def guide(lang, intake):
     def tr(en, persian):
         return persian if fa else en
 
-    title = tr('Prepare and send a code change', 'آماده‌سازی و فرستادن تغییر کد')
+    title = tr('Prepare and send a code change' if intake else 'Prepare a code change locally',
+               'آماده‌سازی و فرستادن تغییر کد')
     status = (tr('Send a private patch for human review. Save your receipt to check the decision.',
                  'وصله را برای بازبینی انسانی به‌صورت خصوصی بفرستید. رسید را برای پیگیری نگه دارید.')
               if intake else tr('Practice only. Code submissions are closed. Save your change locally.',
@@ -41,6 +42,12 @@ def guide(lang, intake):
                'ذخیرهٔ محلی چیزی نمی‌فرستد.')
     route = '<p>' + tr('Private patch upload is closed. Keep your file locally.',
                         'بارگذاری خصوصی وصله بسته است. فایل را روی رایانهٔ خودتان نگه دارید.') + '</p>'
+    # Task links land directly on #send, below the page's availability notice.
+    before_setup = ''
+    setup_url = '/git/osos/osos/src/branch/main/README.md'
+    if not intake and not fa:
+        before_setup, route = route, ''
+        setup_url = '/en/contribute/code/'
     if intake:
         send = tr('Upload a patch with your OSOS account', 'بارگذاری فایل پچ با حساب اوسوس')
         route = f'''<p>{tr("Or send the commits on your branch from the terminal. Run it again on the same branch for another round.",
@@ -65,8 +72,8 @@ def guide(lang, intake):
 <p><code dir="ltr" lang="en">python3 -B alert.py</code></p><p>{fix}</p>
 <p><code dir="ltr" lang="en">return not backup_present</code></p>
 <p dir="ltr" lang="en"><samp>AssertionError: missing backup</samp> → <samp>OK</samp></p></section>
-<section class="hw-sec" id="send"><h2>{prepare}</h2>
-<p><a href="/git/osos/osos/src/branch/main/README.md">{tr('Run a local copy', 'اجرای نسخهٔ محلی (انگلیسی)')}</a></p>
+<section class="hw-sec" id="send"><h2>{prepare}</h2>{before_setup}
+<p><a href="{setup_url}">{tr('Build and test your change locally', 'اجرای نسخهٔ محلی (انگلیسی)')}</a></p>
 <pre dir="ltr" lang="en"><code>git clone https://ososcience.duckdns.org/git/osos/osos.git
 cd osos &amp;&amp; git switch -c fix-backup-alert</code></pre><p>{checklist}</p>
 <pre dir="ltr" lang="en"><code>{escape(PATCH)}</code></pre><p>{patch}</p>{route}

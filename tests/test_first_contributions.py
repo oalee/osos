@@ -64,8 +64,9 @@ class Suggestions(unittest.TestCase):
         for route in (PAPER, GUIDE):
             page = dist.html(route)
             block, = page.select('#first-contributions')
-            self.assertEqual(block.summary.text, 'Good first contributions')
-            self.assertEqual(block.has_attr('open'), route == GUIDE)
+            self.assertEqual(block.summary.text, 'Good first contributions' if route == PAPER
+                             else 'Try a small edit to the civic technology paper')
+            self.assertFalse(block.has_attr('open'))
             self.assertFalse(block.find_parent('details'))
             self.assertEqual((block['lang'], block['dir']), ('en', 'ltr'))
             self.assertEqual(len(block.select('li')), len(LISTING['items']))

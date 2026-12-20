@@ -76,8 +76,9 @@ def render(rows, words, *, reader):
 <a data-copy="{anchor}" href="{escape(copy)}" aria-label="{escape(action)} · {escape(label)}">{escape(action)}</a></li>''')
     if not items:
         return ""
-    return f'''<details id="first-contributions" lang="en" dir="ltr" data-pagefind-ignore{"" if reader else " open"}>
-<summary>{escape(words["title"])}</summary>
+    title = words["title" if reader else "guide_title"]
+    return f'''<details id="first-contributions" lang="en" dir="ltr" data-pagefind-ignore>
+<summary>{escape(title)}</summary>
 <p>{escape(words["intro"])}</p><ul>{"".join(items)}</ul></details>'''
 
 
