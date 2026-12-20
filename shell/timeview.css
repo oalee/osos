@@ -70,6 +70,7 @@ html[lang=fa] .tv-hero h1{letter-spacing:normal}
 .tv-e{fill:none;stroke:var(--accent);stroke-width:2}
 .tv-e-challenged{stroke:var(--warn);stroke-dasharray:1.5 4.5;stroke-linecap:round}
 .tv-e-accepted_later{stroke-dasharray:7 5}
+.tv-e-applied{stroke-dasharray:9 3 2 3}
 .tv-e.dis{opacity:.65}
 .tv-ex{stroke:var(--warn);stroke-width:1.8;fill:none;stroke-linecap:round}
 .tv-line{flex:none}
