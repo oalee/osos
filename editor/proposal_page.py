@@ -408,6 +408,8 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
         if not public:
             what = t("Round ", "دور ") + num(sub["n"]) + " · " + what
         steps.append((sub["at"], what))
+        if not public and sub.get("reply"):
+            events.append((sub["at"], change["author"], sub["reply"]))
         if not public and (request := sub.get("returned")):
             steps.append((request["at"], t("Asked for changes", "درخواست تغییر")))
             events.append((request["at"], request["by"], request["reason"]))
@@ -437,6 +439,8 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
         if not public:
             if state == "returned":
                 page += '<article dir="auto">' + escape(events[-1][2]) + '</article>'
+            if reply := change["submissions"][-1].get("reply"):
+                page += '<article dir="auto">' + escape(reply) + '</article>'
             page += '<p dir="auto">' + escape(change["summary"]) + '</p>'
         for row in rows:
             result = ""
@@ -459,6 +463,8 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
             page += f'<details{expanded}><summary>{t("Round", "دور")} {num(sub["n"])} · {num(sub["at"][:10])}</summary>'
             if not public and (request := sub.get("returned")):
                 page += '<p dir="auto">' + escape(request["reason"]) + '</p>'
+            if not public and sub.get("reply"):
+                page += '<p dir="auto">' + escape(sub["reply"]) + '</p>'
             page += "".join(card(*change_row) for change_row in changes) or t("No wording changed.", "واژه‌ها تغییر نکردند.")
             page += "</details>"
     elif tab == "discussion":
