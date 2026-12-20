@@ -77,14 +77,11 @@ def run(n):
                 writing.invite(db, "Paper", SPACE, "Draft", name)
 
     def login(i):
-        with accounts.account_write("login") as db:
-            if db is None:
-                raise OverflowError("login queue full")
-            result = identity.submit(db, "login", dict(handle=f"reader{i}", password=PASSWORD),
-                                     "", f"192.0.2.{i+1}")
-            if not result:
-                raise ValueError
-            return result[0]
+        result = accounts.login(dict(handle=f"reader{i}", password=PASSWORD),
+                                "", f"192.0.2.{i+1}")
+        if not result:
+            raise ValueError
+        return result[0]
 
     sessions = phase("login", range(n), login)
     missing = [i for i, session in enumerate(sessions) if not session]
@@ -100,8 +97,8 @@ def run(n):
     users = phase("session", range(n), lookup)
     if not all(users):
         raise RuntimeError("session check failed")
-    if missing and os.getenv("OSOS_LOGIN_QUEUE") == "1":
-        raise RuntimeError("queued sign-ins needed retries")
+    if missing:
+        raise RuntimeError("sign-ins needed retries")
     return sessions
 
 
@@ -149,8 +146,8 @@ def sockets(store, sessions):
                 node.kill()
 
 
-def workload(sessions):
-    import accounts, auth, comments, contributions, proposals, server
+def fixture_store():
+    import server
     store = object.__new__(server.Store)
     main = ROOT / "tests/fixtures/proposals"
     space = dict(SPACE, main=main, label="Paper", kind="paper", docs=[SPACE["doc"]])
@@ -162,6 +159,12 @@ def workload(sessions):
     store.secret, store.collab_port = "fixture", 0
     store.privacy_ready = lambda: True
     store.privacy_warn = lambda text: False
+    return store
+
+
+def workload(sessions):
+    import accounts, auth, comments, contributions, proposals, server
+    store = fixture_store()
     sockets(store, sessions)
 
     def user(i):
@@ -169,7 +172,7 @@ def workload(sessions):
 
     def read(i):
         assert "Paper" in dict(contributions.papers(store, user(i)))
-        return subprocess.check_output(["git", "-C", main, "show", "HEAD:./" + DOC], text=True)
+        return subprocess.check_output(["git", "-C", store.roots["Paper"], "show", "HEAD:./" + DOC], text=True)
 
     indices = range(len(sessions))
     texts = phase("paper", indices, read)
