@@ -384,7 +384,7 @@ with (patch.object(accounts, "connect", return_value=nullcontext(db)),
     runpy.run_path("server.py", run_name="__main__")
     http.return_value.serve_forever.assert_called_once()
     handler = http.call_args.args[1]
-    for path, expected in [("/account/join/", b'name="challenge"'), ("/account/login/", b"/account/style.css"), ("/api/me", b"signed_in"),
+    for path, expected in [("/account/join/", b'name="suggest"'), ("/account/login/", b"/account/style.css"), ("/api/me", b"signed_in"),
                            ("/account/style.css", b"body")]:
         req = handler.__new__(handler)
         req.rfile = BytesIO(("GET "+path+" HTTP/1.0\\r\\nHost: fixture.invalid\\r\\n\\r\\n").encode())
