@@ -298,13 +298,19 @@
     if (r.unread) body.append(el('small','',fa?'از آخرین بازدید تغییر کرده':'Changed since your last visit'))
     if (pin && r.pinned) body.append(el('small','',tr('Pinned by the steward')))
     const h=el('h2')
-    const suffix=fa && !r.languages.includes('fa')?' '+tr(r.title_fa?'(in English)':'(not translated yet)'):''
-    const a=link(href(r),local(r,'title')+suffix)
+    const a=link(href(r),local(r,'title'))
     a.dir='auto'
+    if (fa && !r.languages.includes('fa')) {
+      if (!r.title_fa || r.title_fa===r.title) {
+        const english=el('bdi','',r.title)
+        english.lang='en'
+        a.replaceChildren(tr('(in English)')+' ',english)
+      } else a.append(' '+tr('(in English)'))
+    }
     h.append(a)
     const summary=el('p','item-summary',local(r,'summary'))
     summary.dir='auto'
-    if (fa && r.summary && !r.summary_fa) {
+    if (fa && r.summary && (!r.summary_fa || r.summary_fa===r.summary)) {
       const english=el('bdi','',r.summary)
       english.lang='en'
       summary.replaceChildren(tr('(in English)')+' ',english)

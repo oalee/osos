@@ -280,11 +280,13 @@ def collect(dist):
         ai = obj.get('made_by') or next((a['made_by'] for a in obj.get('answers',[]) if isinstance(a,dict) and 'made_by' in a), '')
         writer = re.fullmatch(r'AI: ([a-z0-9.-]+)', ai)
         who = writer[1] if writer and writer[1] != 'unknown' else ''
-        rows[key] = dict(id=uid, kind=kind, title=titles[0], title_fa=title_fa or None,
+        # Fall back after translation lookup so English text cannot enable a language route.
+        summary_en = short(summary)
+        rows[key] = dict(id=uid, kind=kind, title=titles[0], title_fa=title_fa or titles[0],
                          area=area, state=state(status), needs=gaps, pinned=uid in CONFIG['pinned'],
                          project=project_ids, topic=sorted(topic_ids), people=sorted(slugify(n) for n in names),
                          writer=who, origin=('paper' if key.startswith(('research/','reader/paper/')) else 'general') if kind=='question' else '',
-                         summary=short(summary), summary_fa=persian(short(summary_fa or '')) or None,
+                         summary=summary_en, summary_fa=persian(short(summary_fa or '')) or summary_en,
                          status=status, projects=pr, topics=[nodes.get('topic/'+t,{}).get('title', t.replace('-', ' ')) for t in sorted(topic_ids)], url=url,
                          review='reviewed' if reviewed else 'draft', languages=['en','fa'] if available else ['en'],
                          counts=dict(replies=nodes.get(key, {}).get('replies') or 0, metoo=0, answers=count, facts=len(obj.get('facts') or []),
@@ -604,15 +606,23 @@ def need_label(gap, lang):
     return label(lang,'Needs')+' '+label(lang,NEEDS[gap]).lower()
 
 
+def item_link(r, lang):
+    title = esc(local(r,'title',lang))
+    if lang == 'fa' and 'fa' not in r['languages']:
+        marker = esc(label(lang,'(in English)'))
+        if not r['title_fa'] or r['title_fa'] == r['title']:
+            title = f'{marker} <bdi lang="en">{title}</bdi>'
+        else:
+            title += ' '+marker
+    return f'<a href="{esc(href(r,lang))}" dir="auto">{title}</a>'
+
+
 def render_row(r, lang, pinned=False):
     def tr(word):
         return esc(label(lang,word))
     fa = lang=='fa'
-    title = esc(local(r,'title',lang))
-    if fa and 'fa' not in r['languages']:
-        title += ' '+tr('(in English)' if r['title_fa'] else '(not translated yet)')
     summary = esc(local(r,'summary',lang))
-    if fa and summary and not r['summary_fa']:
+    if fa and summary and (not r['summary_fa'] or r['summary_fa'] == r['summary']):
         summary = tr('(in English)')+f' <bdi lang="en">{summary}</bdi>'
     meta = []
     if r['counts']['replies']:
@@ -636,7 +646,7 @@ def render_row(r, lang, pinned=False):
     if r['updated']:
         meta.append(f'<span class="changed">{tr("Changed")} </span><time datetime="{r["updated"]}">{display_day(r["updated"],lang)}</time>')
     pin = '<small>'+tr('Pinned by the steward')+'</small>' if pinned else ''
-    return (f'<li class="item-row">{mark(r,lang)}<div>{pin}<h2><a href="{href(r,lang)}" dir="auto">{title}</a></h2>'
+    return (f'<li class="item-row">{mark(r,lang)}<div>{pin}<h2>{item_link(r,lang)}</h2>'
             f'<p class="item-summary" dir="auto">{summary}</p>'
             f'{info}<div class="item-meta">{" · ".join(meta)}</div></div></li>')
 
@@ -1042,7 +1052,7 @@ def item_page(dist,r,d,lang,source,discuss=False):
         note = '' if o['kind']=='goal' else ' · '+esc(standing(o,lang))
         if o['url'] in d['proposed']:
             note += ' · '+tr('Link proposed by AI')
-        groups[o['kind']].append('<li>'+tr(o['kind'])+' · '+anchor(href(o,lang),local(o,'title',lang))+
+        groups[o['kind']].append('<li>'+tr(o['kind'])+' · '+item_link(o,lang)+
                                  note+'</li>')
     full = ''
     for key,group in groups.items():
