@@ -219,7 +219,10 @@ def build(dist):
         for pe in ppl:
             for pp in pe.get("projects", []):
                 if pp.get("slug") == slug:
-                    who.append({"id": pe["id"], "name": None if blind else credit_labels.byline(pe), "role": pe.get("role")})
+                    credit = {"id": pe["id"], "name": None if blind else credit_labels.byline(pe), "role": pe.get("role")}
+                    if not blind and pe.get("test"):
+                        credit["test"] = True
+                    who.append(credit)
         rel = [dict(project=r["project"], label=r.get("label"), direction=r.get("direction")) for r in (pj.get(slug, {}).get("related") or [])]
         out[slug] = dict(title=title, status=p.get("status"), goal=p.get("goal"), blind=blind,
                          home="/en/projects/%s/" % slug, doors=doors, who=who, related=rel,

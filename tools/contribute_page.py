@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 sys.path.insert(0, str(ROOT))
 from say import notes, status_page
-from tools import contribution_door as door, git_guide
+from tools import contribution_door as door, git_guide, paper_workspace
 
 
 def read(name):
@@ -59,9 +59,16 @@ def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False
         signup = os.getenv("OSOS_SIGNUP", editor.get("signup")) == "open"
         copies = editor.get("features", {}).get("open_copies") is True
         access = t['door']['access']
+        # Send visitors to the public paper. Its bar checks the current account
+        # before offering a copy. Never infer eligibility from sign-up alone.
+        eligible = paper_workspace.allowed_papers(copies=True, cfg=editor)
+        slug = notes.PAPER.rstrip('/').rsplit('/', 1)[-1]
+        show_copy = signup and slug in eligible and any(
+            p['track'] == 'open' and p['slug'] == slug for p in cfg['papers'])
         guest = t['form']['guest'] if signup else access['invite']
         t = dict(t, form=dict(t['form'], guest=guest + ' ' + access['limit']),
                  door=dict(t['door'], membership=access['open' if signup else 'invite'],
+                           show_copy=show_copy,
                            private=access['copies' if copies else 'restricted']))
     links = {k: escape(v.format(lang=lang)) for k, v in cfg['links'].items()}
     number = str(days).translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')) if fa else str(days)
@@ -173,6 +180,16 @@ def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False
 <small data-ai-draft>{fmt(t['ai_note'])}</small></main></body></html>"""
 
 
+def support_entry(source, kinds, title):
+    """Refresh English entry points on incremental builds, including closing intake."""
+    source = re.sub(r'<p data-support><a [^>]+>[^<]*</a></p>', '', source)
+    if "support" not in kinds:
+        return source
+    url = escape(door.context("en", "support", "", kinds))
+    link = f'<p data-support><a href="{url}">{escape(title)}</a></p>'
+    return source.replace('</h1>', '</h1>' + link, 1)
+
+
 def build(dist, *, counts=None):
     cfg = read('contribute.yml')
     settings = notes.meter.snapshot(read('chipin.yml'))
@@ -187,6 +204,13 @@ def build(dist, *, counts=None):
     writer = any(label not in blocked and proposals.get('papers', {}).get(label, {}).get('slug') == 'open-science-civic-tech'
                  for label in proposals.get('allow', []))
     kinds = notes.enabled(settings)
+    for slug in ("about", "finances"):
+        page_path = dist / "en" / slug / "index.html"
+        if page_path.is_file():
+            source = page_path.read_text()
+            updated = support_entry(source, kinds, cfg["en"]["forms"]["support"]["title"])
+            if updated != source:
+                page_path.write_text(updated)
     lookup = settings.get('receipt_lookup') is True
     report_lookup = reports
     reports = reports and 'error' not in pauses

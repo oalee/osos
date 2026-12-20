@@ -125,6 +125,18 @@ function boxes(f,width) {
   assert.ok(axis.length);
 }
 function exercise(data,width) {
+  const dates = fixture(data,width,'#list');
+  const tabs = dates.$('.tv-tabs');
+  assert.equal(dates.$('#tv').hidden,true);
+  assert.equal(tabs.children[1].attributes['aria-pressed'],'true');
+  assert.equal(dates.location.hash,'#list');
+  tabs.fire('click',{target:tabs.children[0]});
+  assert.equal(dates.$('#tv').hidden,false);
+  assert.equal(dates.location.hash,'');
+  dates.location.hash='#list';
+  dates.window.fire('hashchange');
+  assert.equal(dates.$('#tv').hidden,true);
+  assert.equal(tabs.children[0].attributes['aria-pressed'],'false');
   const f = fixture(data,width);
   const {$, buttons, key, location, document, stage, slider, pointer, flush, select} = f;
   assert.equal($('.tv-subject').value, '');
