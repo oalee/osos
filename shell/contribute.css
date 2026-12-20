@@ -70,6 +70,7 @@
 .contribute .choices span{display:inline-block;margin-inline-start:10px;padding:2px 9px;border:1px solid currentColor;border-radius:20px;font-size:.86em}
 .contribute .choices small{display:block}
 .contribute #participation{scroll-margin-block-start:6rem;border-inline-start:3px solid var(--accent);padding-inline-start:1rem;margin-block:1rem}
+.contribute a.paper-copy{display:flex;width:fit-content;font-weight:700;line-height:1.4;margin-block-start:.4rem}
 .contribute .choices a[data-example]{display:flex;align-items:center;font-weight:600;line-height:1.4}
 .contribute .choices [data-action=answer]{background:var(--accent-bg);border-radius:8px;padding-inline:12px}
 .contribute .choices p{margin-block:4px}
