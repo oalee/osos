@@ -1,0 +1,444 @@
+"""One disposable case of tests/e2e_journey.sh. No external URL or service settings."""
+from contextlib import contextmanager
+from http.server import ThreadingHTTPServer
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import socket
+import subprocess
+import sys
+import threading
+import time
+from types import SimpleNamespace
+from urllib.parse import urlencode
+
+ROOT = Path(__file__).resolve().parents[1]
+WORK = Path("/work")
+HOST = "127.0.0.1:9443"
+ORIGIN = "https://" + HOST
+LABEL = "Open science paper"
+SLUG = "open-science-civic-tech"
+DOC = SLUG + "-paper.md"
+FID = LABEL + "/" + DOC
+READ = f"/en/papers/{SLUG}/"
+FIRST = "/edit" + READ + "changes/1/"
+SECOND = FIRST.replace("/1/", "/2/")
+PASSWORD = "a temporary fixture phrase"
+REVISE = "Please specify the observation time."
+DECLINE = "Keep the original description of the observers."
+PAPER = """# River observations
+
+## Abstract
+
+Water flows through the narrow channel into the river.
+
+Several observers recorded the direction of the current.
+
+## Method
+
+The field team measured depth at the bridge.
+"""
+
+# No admin listener, host trust changes, HTTP redirects or proxy to a live port.
+CADDY = """{
+	admin off
+	persist_config off
+	skip_install_trust
+	auto_https disable_redirects
+}
+https://127.0.0.1:9443 {
+	bind 127.0.0.1
+	tls internal
+	handle_path /edit/* {
+		reverse_proxy 127.0.0.1:9140 {
+			header_up X-Forwarded-Prefix /edit
+		}
+	}
+	@account path /account/* /api/me
+	handle @account {
+		reverse_proxy 127.0.0.1:9140
+	}
+	handle {
+		root * /work/public
+		file_server
+	}
+}
+"""
+
+
+def configuration(step, work):
+    # Only the named rehearsal has an exact set of switches. Fail closed if
+    # the prose or the registry changes. Never inherit live roots or flags.
+    if step != "step1":
+        raise ValueError("Only step1 has a defined rehearsal")
+    plan = (ROOT / "docs/design/opening-plan.md").read_text()
+    order = plan.split("## Recommended opening order\n", 1)[1]
+    first = order.split("\n1. **", 1)[1].split("\n2. **", 1)[0]
+    enabled = set(re.findall(r"`([a-z_]+)`", first))
+    if enabled != {"open_copies", "proposal_pages", "proposal_rounds"} or "open signup" not in first:
+        raise ValueError("Review the opening plan before running step1")
+    registry = json.loads((ROOT / "editor/config.json").read_text())["features"]
+    if not enabled <= registry.keys():
+        raise ValueError("Missing step1 switch")
+    return dict(signup="open", features={key: key in enabled for key in registry},
+                osos_root=str(work / "repo"), review_dir=str(work / "review"),
+                roots=[dict(label=LABEL, path=str(work / "repo/site/projects" / SLUG))],
+                collab_start=False, collab_port=9141,
+                proposals=dict(dir=str(work / "copies"), allow=[LABEL], wlf_text=False,
+                               papers={LABEL: dict(slug=SLUG, doc=DOC, released_version=2)}))
+
+
+def accounts_fixture(db):
+    import accounts
+    import identity
+    accounts.initialize(db)
+    identity.upgrade(db)
+    uid = identity.grant(db, "author", [LABEL])
+    identity.provision(db, uid, "river-editor", "Willow", PASSWORD)
+
+
+def public_page(theme):
+    import papers
+    return f"""<!doctype html>
+<html lang="en" dir="ltr" data-theme="{theme}"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>River observations</title>
+<link rel="stylesheet" href="/look.css"><link rel="stylesheet" href="/papers.css">
+<link rel="stylesheet" href="/paper-bar.css">
+<body class="rp-page"><main class="rp rp-paper"><h1>River observations</h1>
+<div id="paper-bar" data-paper="{SLUG}"></div>
+<article id="reading">{papers.manuscript(PAPER)}</article></main>
+<script src="/bar.js"></script></body></html>"""
+
+
+def prepare(step, theme):
+    # The shell runs one fresh container per cell. Set paths BEFORE the
+    # editor imports the account store or the privacy scanner.
+    for key in list(os.environ):
+        if key.startswith(("OSOS_", "GIT_")):
+            del os.environ[key]
+    db = WORK / "accounts.db"
+    words = WORK / "fixture-words"
+    words.write_text("fixtureblocked\n")
+    os.environ.update(OSOS_EDITOR_DB=str(db), OSOS_EDITOR_USERS=str(WORK / "unused.json"),
+                      OSOS_EDITOR_FORCE_REMOTE="1", OSOS_PRIVACY_LISTS=str(words),
+                      GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1",
+                      GIT_AUTHOR_NAME="Fixture", GIT_AUTHOR_EMAIL="fixture@example.invalid",
+                      GIT_COMMITTER_NAME="Fixture", GIT_COMMITTER_EMAIL="fixture@example.invalid")
+    import pw_collab_journey
+    import accounts
+    import server
+    db.touch(exist_ok=False)
+    with accounts.connect(write=True) as conn:
+        accounts_fixture(conn)
+
+    config = WORK / "config.json"
+    config.write_text(json.dumps(configuration(step, WORK)))
+    cfg = json.loads(config.read_text())
+    path = Path(cfg["roots"][0]["path"]) / DOC
+    path.parent.mkdir(parents=True)
+    path.write_text(PAPER)
+    for args in [("init", "-q", "-b", "main"), ("add", "."),
+                 ("commit", "-qm", "Fixture paper. AI draft, not reviewed by a person."),
+                 ("tag", f"paper/{SLUG}/v2")]:
+        subprocess.run(["git", *args], cwd=cfg["osos_root"], check=True)
+    store = server.Store(cfg)
+    assert list(store.review_papers) == [LABEL] and store.privacy_ready()
+    public = WORK / "public"
+    article = public / READ.strip("/")
+    article.mkdir(parents=True)
+    (article / "index.html").write_text(public_page(theme))
+    for css in ("look.css", "papers.css", "paper-bar.css"):
+        shutil.copy(ROOT / "shell" / css, public)
+    (public / "bar.js").write_text(pw_collab_journey.build(SimpleNamespace(work=WORK)))
+    activity = public / "api/papers" / SLUG / "activity.json"
+    activity.parent.mkdir(parents=True)
+    activity.write_text(json.dumps(dict(version=dict(number=2), propose_url="/edit/#fork=" + SLUG)))
+    return store, path
+
+
+@contextmanager
+def serve(store):
+    import server
+    edge = WORK / "Caddyfile"
+    edge.write_text(CADDY)
+    with ThreadingHTTPServer(("127.0.0.1", 9140), server.make_handler(store, 9140, HOST)) as http:
+        threading.Thread(target=http.serve_forever, daemon=True).start()
+        try:
+            with subprocess.Popen(["caddy", "run", "--config", str(edge)], cwd=WORK) as proxy:
+                try:
+                    for _ in range(100):
+                        if proxy.poll() is not None:
+                            raise RuntimeError("Fixture Caddy exited")
+                        try:
+                            with socket.create_connection(("127.0.0.1", 9443), timeout=1):
+                                break
+                        except OSError:
+                            time.sleep(.1)
+                    else:
+                        raise TimeoutError("Fixture Caddy did not start")
+                    yield
+                finally:
+                    if proxy.poll() is None:
+                        proxy.terminate()
+        finally:
+            http.shutdown()
+
+
+def signup(page, name, capture=None):
+    form = page.locator('form[action^="/account/signup/"]')
+    form.locator('[name=name]').fill(name)
+    form.locator('[name=password]').fill(PASSWORD)
+    question = form.locator("label:has([name=answer]) bdi").inner_text()
+    a, b = map(int, question.split("+"))
+    form.locator('[name=answer]').fill(str(a + b))
+    form.get_by_role("button", name="Join OSOS", exact=True).click()
+    page.check("[name=saved]")
+    if capture:
+        capture(page, "recovery-confirmation")
+    page.get_by_role("button", name="Done", exact=True).click()
+
+
+def edit(page, before, after):
+    # Put the caret at the start of the first visual line even on a phone.
+    paragraph = page.locator("#rich .ProseMirror > p").filter(has_text=before)
+    paragraph.click(position={"x": 6, "y": 8})
+    page.keyboard.press("Home")
+    for _ in before:
+        page.keyboard.press("Shift+ArrowRight")
+    assert page.evaluate("getSelection().toString()") == before
+    page.keyboard.insert_text(after)
+    page.locator("#rich .ProseMirror > p").filter(has_text=after).wait_for()
+
+
+def propose(page, summary, capture):
+    page.click("#cp-send")
+    page.fill("#fr-title", summary)
+    page.fill("#fr-summary", summary)
+    page.check("#fr-wording")
+    capture(page, "send-form")
+    with page.expect_response(lambda r: r.request.method == "POST" and
+                              r.url == ORIGIN + "/edit/api/copy") as response:
+        page.click("#fr-send")
+    assert response.value.ok, f"Proposal returned {response.value.status}"
+    result = response.value.json()
+    page.wait_for_selector("#fr-send", state="hidden")
+    return result
+
+
+def first_look(owner, summary, number, capture):
+    from playwright.sync_api import expect
+    path = FIRST if number == 1 else SECOND
+    assert owner.request.get(ORIGIN + path).status == 404, "Held proposal already numbered"
+    owner.goto(ORIGIN + "/account/inbox/")
+    item = owner.locator("article").filter(has_text=summary)
+    item.locator('[value="accept"]').check()
+    item.locator('[name="reason"]').fill("Ready for review.")
+    capture(owner, f"first-look-{number}")
+    item.get_by_role("button", name="Confirm decision").click()
+    expect(item).to_have_count(0)
+    # Enter the paper's actual Changes panel, then follow its numbered link.
+    owner.goto(ORIGIN + "/edit/?lang=en#review=" + SLUG)
+    link = owner.locator(f'#changes-box a[href="{path}"]')
+    expect(link).to_contain_text(summary, timeout=15000)
+    with owner.context.expect_page() as popup:
+        link.click()
+    numbered = popup.value
+    expect(numbered).to_have_url(ORIGIN + path)
+    expect(numbered.locator("h1")).to_have_text(summary)
+    return numbered
+
+
+def check_other_member(page, copy, manuscript):
+    import comments
+    from playwright.sync_api import expect
+    page.goto(ORIGIN + "/account/signup/")
+    signup(page, "Cedar")
+    expect(page).to_have_url(ORIGIN + "/account/")
+    assert page.request.get(ORIGIN + "/api/me").json()["handle"] == "cedar"
+    file = "/edit/api/file?" + urlencode(dict(id=copy + "/" + DOC))
+    assert page.request.get(ORIGIN + file).status in (403, 404)
+    assert page.request.get(ORIGIN + FIRST).status == 404
+    # Both kinds of comments are closed in step 1. Send real same-origin
+    # writes, since a missing button alone says nothing about authorization.
+    row = comments.paragraphs(manuscript)[0]
+    note = dict(action="create", id=FID, paragraph=row["id"], text="Check the river direction.")
+    status = page.evaluate("""async body => (await fetch('/edit/api/comments', {
+        method: 'POST', headers: {'Content-Type':'application/json', 'X-OSOS-Editor':'1'},
+        body: JSON.stringify(body)})).status""", note)
+    assert status == 404, f"Paragraph comment returned {status}"
+    status = page.evaluate("""async path => (await fetch(path, {method: 'POST',
+        body: new URLSearchParams({action:'comment',text:'When was this measured?'})})).status""", FIRST)
+    assert status == 404, f"Proposal comment returned {status}"
+    page.goto(ORIGIN + READ)
+    expect(page.locator("#paper-bar [data-copy]")).to_be_visible()
+    expect(page.locator("#reading")).to_contain_text("Water flows")
+    public = page.inner_text("body")
+    assert all(word not in public for word in ("At noon", "Local observers", DECLINE, REVISE, copy))
+
+
+def screenshot(page, name):
+    page.screenshot(path=f"/shots/{name}.png", full_page=True, animations="disabled",
+                    mask=[page.locator("input[type=password], pre[dir=ltr]")], timeout=5000)
+
+
+def journey(browser, width, theme, manuscript):
+    from playwright.sync_api import expect
+    from say.request_guard import PRIVATE_DETAIL
+
+    # With no shared typing relay the owner's editor can take six seconds
+    # to fall back to ordinary saves before opening the Changes panel.
+    expect.set_options(timeout=15000)
+
+    def participant():
+        context = browser.new_context(viewport=dict(width=width, height=812 if width == 375 else 900),
+                                      is_mobile=width == 375, has_touch=width == 375,
+                                      color_scheme=theme, locale="en-US", ignore_https_errors=True)
+        page = context.new_page()
+        page.context.set_default_timeout(15000)
+        page.context.route("**/*", lambda route: route.continue_()
+                           if route.request.url.startswith(ORIGIN + "/") else route.abort())
+        return page
+
+    count = 0
+
+    def capture(page, name):
+        nonlocal count
+        count += 1
+        assert page.evaluate("innerWidth") == width
+        screenshot(page, f"{count:02}-{name}")
+        print("PASS", name, flush=True)
+
+    writer = participant()
+    writer.goto(ORIGIN + READ)
+    link = writer.get_by_role("link", name="Make your copy", exact=True)
+    expect(link).to_be_visible()
+    assert not PRIVATE_DETAIL.search(writer.inner_text("body"))
+    capture(writer, "signed-out-paper")
+    link.click()
+    expect(writer.locator('form[action^="/account/signup/"] [name=next]')).to_have_value(
+        f"/edit/?do=copy&paper={SLUG}&lang=en")
+    capture(writer, "signup")
+    signup(writer, "Brook", capture)
+    expect(writer.locator("#copybar")).to_contain_text("Your copy of " + LABEL)
+    expect(writer.locator("#rich .ProseMirror")).to_contain_text("Water flows")
+    copy = writer.request.get(ORIGIN + "/edit/api/me?paper=" + SLUG).json()["proposals"]["copy"]
+    assert copy
+    capture(writer, "private-copy")
+
+    edit(writer, "Water flows", "Today water flows")
+    edit(writer, "Several observers", "Local observers")
+    capture(writer, "two-edits")
+    summary = "Clarify the observations"
+    held = propose(writer, summary, capture)
+    assert held["held"] and held["paragraphs"] == 2
+    expect(writer.locator("#cpstate summary")).to_contain_text("Waiting for a first look")
+    capture(writer, "sent")
+    assert manuscript.read_text() == PAPER
+
+    owner = participant()
+    owner.goto(ORIGIN + "/account/login/")
+    owner.fill("[name=handle]", "river-editor")
+    owner.fill("[name=password]", PASSWORD)
+    owner.get_by_role("button", name="Sign in", exact=True).click()
+    expect(owner).to_have_url(ORIGIN + "/account/")
+    review = first_look(owner, summary, 1, capture)
+    owner.close()
+    review.fill("textarea[name=reason]", REVISE)
+    capture(review, "ask-for-changes")
+    review.get_by_role("button", name="Ask for changes").click()
+    expect(review.locator("main")).to_contain_text(REVISE)
+    writer.goto(ORIGIN + "/account/")
+    expect(writer.locator("#submissions")).to_contain_text(REVISE)
+    writer.locator(f'#submissions a[href="{FIRST}"]').click()
+    expect(writer.locator("main")).to_contain_text(REVISE)
+    capture(writer, "returned")
+    writer.get_by_role("link", name="Go to my copy").click()
+    expect(writer.locator("#cp-send")).to_have_text("Send round 2")
+    edit(writer, "Today water", "At noon water")
+    capture(writer, "revise")
+    result = propose(writer, "Specify the time", capture)
+    assert (result["held"], result["id"], result["number"], result["sent"]) == (False, held["id"], 1, 2)
+    assert manuscript.read_text() == PAPER
+    review.reload()
+    review.locator('a[href="?tab=rounds"]').click()
+    review.locator("summary").filter(has_text="Round 1").click()
+    for evidence in ("Round 2", REVISE, "At noon"):
+        expect(review.locator("main")).to_contain_text(evidence)
+    capture(review, "rounds")
+    review.get_by_role("link", name="Review in editor").click()
+    rows = review.locator("#changes-box .chpara")
+    expect(rows).to_have_count(2)
+    with review.expect_response("**/api/changedecide") as accepted:
+        rows.filter(has_text="At noon").locator(".ch-accept").click()
+    assert accepted.value.ok
+    expect(rows.locator(".chstate")).to_have_text("Accepted")
+    capture(review, "accepted-paragraph")
+    rows.filter(has_text="Local observers").locator(".ch-decline").click()
+    review.fill(".modal.small textarea", DECLINE)
+    capture(review, "decline-with-reason")
+    with review.expect_response("**/api/changedecide") as declined:
+        review.click(".modal.small button.primary")
+    assert declined.value.ok
+    expected = PAPER.replace("Water flows", "At noon water flows")
+    assert manuscript.read_text().strip() == expected.strip()
+    log = subprocess.check_output(["git", "log", "main", "--format=%B"], cwd=manuscript.parent, text=True)
+    assert log.splitlines().count("Account-credit: brook") == 1, "Missing or duplicate Git credit"
+    assert DECLINE not in log
+    writer.reload()
+    expect(writer.locator("#cpstate summary")).to_contain_text("1 accepted, 1 declined, 0 waiting")
+    expect(writer.locator("#cpstate summary")).to_contain_text(DECLINE)
+    capture(writer, "copy-outcome")
+    writer.goto(ORIGIN + "/account/")
+    credit = "Accepted edits credited to Brook."
+    expect(writer.locator("#submissions")).to_contain_text(credit)
+    capture(writer, "account-credit")
+    writer.locator(f'#submissions a[href="{FIRST}"]').click()
+    for evidence in ("Accepted in part", DECLINE, credit):
+        expect(writer.locator("main")).to_contain_text(evidence)
+    capture(writer, "proposal-receipt")
+
+    writer.goto(ORIGIN + READ)
+    writer.locator("#paper-bar [data-copy]").click()
+    # The second proposal should not repeat the rejected description.
+    edit(writer, "Local observers", "Several observers")
+    edit(writer, "The field team", "The river team")
+    summary = "Name the field team"
+    another = propose(writer, summary, capture)
+    assert another["held"] and another["id"] != held["id"]
+    expect(writer.locator("#cpstate summary")).to_contain_text("Waiting for a first look")
+    capture(writer, "second-proposal")
+    numbered = first_look(review, summary, 2, capture)
+    capture(numbered, "second-admitted")
+    assert manuscript.read_text().strip() == expected.strip()
+    other = participant()
+    check_other_member(other, copy, expected)
+    capture(other, "comments-closed")
+
+
+def run(step, width, theme):
+    from playwright.sync_api import sync_playwright
+    if ROOT != Path("/src") or not Path("/.dockerenv").exists() or not __debug__:
+        raise RuntimeError("Run tests/e2e_journey.sh in its isolated container")
+    store, manuscript = prepare(step, theme)
+    with serve(store), sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        try:
+            journey(browser, width, theme, manuscript)
+        except Exception:
+            # Keep the original assertion even if a page itself has crashed.
+            for i, context in enumerate(browser.contexts):
+                for j, page in enumerate(context.pages):
+                    try:
+                        screenshot(page, f"failure-{i}-{j}")
+                    except Exception:
+                        pass
+            raise
+        finally:
+            browser.close()
+
+
+if __name__ == "__main__":
+    run(sys.argv[1], int(sys.argv[2]), sys.argv[3])

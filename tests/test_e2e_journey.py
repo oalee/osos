@@ -1,0 +1,160 @@
+"""Offline checks for the Docker rehearsal. No services, sockets or disk database."""
+import json
+from pathlib import Path
+import shutil
+import sqlite3
+import subprocess
+import unittest
+from unittest.mock import patch
+from urllib.parse import urlencode
+
+import e2e_journey as walk
+import test_open_step1
+from test_journey_fix import Browser, PAGE, soup
+from test_open_signup import SignupFixture, proposals
+
+RUNNER = walk.ROOT / "tests/e2e_journey.sh"
+
+
+class Journey(unittest.TestCase):
+    def test_isolated_step_and_public_fixture(self):
+        cfg = walk.configuration("step1", walk.WORK)
+        self.assertEqual({k for k, v in cfg["features"].items() if v}, set(test_open_step1.FLAGS))
+        self.assertEqual(cfg["proposals"]["allow"], [walk.LABEL])
+        self.assertFalse(cfg["proposals"]["wlf_text"])
+        self.assertNotIn("/home/", json.dumps(cfg))
+        self.assertNotIn("public_host", cfg)
+        with self.assertRaises(ValueError):
+            walk.configuration("unknown", walk.WORK)
+        for theme in ("light", "dark"):
+            page = soup(walk.public_page(theme))
+            self.assertEqual(page.html["data-theme"], theme)
+            self.assertEqual(page.select_one("#paper-bar")["data-paper"], walk.SLUG)
+            self.assertEqual(len(page.select("#reading p")), 3)
+            self.assertNotIn(walk.FID, str(page))
+            self.assertNotIn(str(walk.WORK), str(page))
+
+    def test_cli_fails_closed_before_docker(self):
+        subprocess.run(["bash", "-n", RUNNER], check=True)
+        for args in [[], ["step2", "shots"], ["step1", ".."], ["step1", "/"]]:
+            self.assertEqual(subprocess.run([RUNNER, *args], capture_output=True).returncode, 2)
+
+    @unittest.skipUnless(shutil.which("caddy"), "No local Caddy binary")
+    def test_proxy_adapts_without_installing_trust_or_listening(self):
+        data = json.loads(subprocess.check_output(
+            ["caddy", "adapt", "--config", "-", "--adapter", "caddyfile"],
+            input=walk.CADDY, text=True))
+        self.assertTrue(data["admin"]["disabled"])
+        servers = list(data["apps"]["http"]["servers"].values())
+        self.assertEqual([s["listen"] for s in servers], [[walk.HOST]])
+        self.assertIn("127.0.0.1:9140", str(servers))
+        self.assertIn("X-Forwarded-Prefix", str(servers))
+        self.assertNotIn("8130", str(data))
+
+    def test_signed_out_copy_signup_and_moderator_login(self):
+        f = SignupFixture()
+        self.addCleanup(f.doCleanups)
+        f.setUp()
+        f.db.close()
+        f.db = sqlite3.connect(":memory:")
+        self.addCleanup(f.db.close)
+        walk.accounts_fixture(f.db)
+        store = f.store
+        store.cfg = cfg = walk.configuration("step1", Path("/fixtures"))
+        store.roots = {walk.LABEL: Path(cfg["roots"][0]["path"])}
+        store.proposals = proposals.cfg_of(cfg, None, store.review_dir)
+        store.review_papers = store.proposals["spaces"]
+        store.paper_labels = {walk.LABEL}
+        entry = json.loads(f.b.send("/api/me?paper=" + walk.SLUG)[2])
+        self.assertTrue(entry["may_copy"])
+        self.assertFalse(entry["signed_in"])
+        target = f"/edit/?do=copy&paper={walk.SLUG}&lang=en"
+        url = "/account/?" + urlencode(dict(lang="en", next=target))
+        signup = soup(f.b.send(url)[2]).select_one('form[action="/account/signup/"]')
+        self.assertEqual(signup.select_one("[name=next]")["value"], target)
+        self.assertTrue(signup.select_one("label:has([name=answer]) bdi"))
+        status, _, text = f.b.post("signup", name="Brook", handle="", password=walk.PASSWORD,
+                                   next=target, confirm=False)
+        self.assertEqual(status, 200)
+        confirm = soup(text).select_one('form[action="/account/confirm/"]')
+        fields = {el["name"]: el["value"] for el in confirm.select("input")}
+        with patch.object(store, "copy_start") as start:
+            status, headers, _ = f.b.send("/account/confirm/", fields)
+            self.assertEqual((status, headers["Location"]), (303, target))
+            self.assertEqual(start.call_args.kwargs, dict(paper=walk.SLUG, resume=True))
+        owner = Browser(f.handler)
+        status, headers, _ = owner.post("login", handle="river-editor", password=walk.PASSWORD)
+        self.assertEqual((status, headers["Location"]), (303, "/account/"))
+        self.assertEqual(owner.send("/account/inbox/")[0], 200)
+
+    def test_mixed_review_second_hold_and_private_comments(self):
+        case = test_open_step1.Opening()
+        self.addCleanup(case.doCleanups)
+        case.setUp()
+        f = case.fixture
+        f.store.cfg["features"].update(walk.configuration("step1", walk.WORK)["features"])
+        # Rehearse the same manuscript and ordering as the browser. The
+        # transport, Git snapshots and private file store are in memory.
+        fid = test_open_step1.FID
+        f.f.text[fid] = f.f.releases[2] = walk.PAPER
+        def submit(text, summary):
+            f.f.head = str(len(f.f.drafts))
+            f.f.drafts[f.f.head] = text
+            edits = proposals.units(walk.PAPER, text, f.store.plain, "paper.md")
+            f.store._copy_units = lambda *args: (edits, [("paper.md", walk.PAPER, text, 0)])
+            data = dict(action="send", copy="Copy by Brook", title=summary, summary=summary,
+                        wording_only=True, affects=["wording"], claims=[], ai=False,
+                        fingerprint=proposals.fingerprint("start", [u["key"] for u in edits]))
+            status, _, body = f.writer.send("/api/copy", data, prefix="/edit", editor=True)
+            self.assertEqual(status, 200, body)
+            return json.loads(body)
+
+        initial = walk.PAPER.replace("Water flows", "Today water flows").replace(
+            "Several observers", "Local observers")
+        first = submit(initial, "Clarify the observations")
+        self.assertTrue(first["held"])
+        self.assertEqual(first["paragraphs"], 2)
+        self.assertEqual(f.owner.send(PAGE)[0], 404)
+        queue = soup(f.owner.send("/account/inbox/")[2])
+        self.assertIn("Clarify the observations", queue.article.text)
+        f.moderate(first["id"])
+        form = soup(f.owner.send(PAGE)[2]).select_one('form:has([value="return"])')
+        self.assertEqual(f.owner.send(PAGE, dict(action="return", reason=walk.REVISE,
+                         revision=form.select_one("[name=revision]")["value"]))[0], 303)
+        self.assertIn(walk.REVISE, f.writer.send("/account/")[2])
+        submitted = initial.replace("Today water", "At noon water")
+        second = submit(submitted, "Specify the time")
+        self.assertEqual((second["held"], second["id"], second["number"], second["sent"]),
+                         (False, first["id"], 1, 2))
+        page = soup(f.owner.send(PAGE + "?tab=rounds")[2])
+        for evidence in ("Round 1", "Round 2", walk.REVISE, "At noon", "Review in editor"):
+            self.assertIn(evidence, page.text)
+        threads = f.f.threads[fid]
+        accept, decline = proposals.parts(threads, threads[first["id"]])
+        case.decide(accept, "accepted")
+        case.decide(decline, "rejected", walk.DECLINE)
+        accepted = walk.PAPER.replace("Water flows", "At noon water flows")
+        self.assertEqual(f.f.text[fid].strip(), accepted.strip())
+        receipt = f.writer.send(PAGE)[2]
+        for evidence in ("Accepted in part", walk.DECLINE, "Accepted edits credited to Brook."):
+            self.assertIn(evidence, receipt)
+        next_send = submit(accepted.replace("The field team", "The river team"), "Name the field team")
+        self.assertTrue(next_send["held"])
+        self.assertNotEqual(first["id"], next_send["id"])
+        self.assertNotIn(next_send["id"], threads)
+        f.moderate(next_send["id"])
+        self.assertEqual(threads[next_send["id"]]["number"], 2)
+        self.assertEqual(soup(f.owner.send(PAGE.replace("/1/", "/2/"))[2]).h1.text,
+                         "Name the field team")
+        other = f.f.b
+        other.post("signup", name="Cedar", handle="", password=walk.PASSWORD)
+        self.assertEqual(json.loads(other.send("/api/me")[2])["handle"], "cedar")
+        self.assertEqual(other.send(PAGE)[0], 404)
+        self.assertEqual(other.send(PAGE, dict(action="comment", text="When?"))[0], 404)
+        data = dict(id="First/paper.md", action="create", text="When?")
+        self.assertEqual(other.send("/api/comments", data, prefix="/edit", editor=True)[0], 404)
+        self.assertNotIn("When?", f.owner.send("/account/inbox/")[2])
+
+
+if __name__ == "__main__":
+    unittest.main()
