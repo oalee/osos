@@ -1,0 +1,17 @@
+# Each item is suggested by AI, not checked by a person.
+# Reorder, remove or edit hints here. Keep the paragraph keys intact.
+# Compare with python3 -B tools/first_contributions.py generate before replacing edits.
+version: 2
+items:
+- paragraph: p-4-2-a6b0cc2cfd9ee37f7e1c
+  kind: clarity
+  hint: Replace both uses of “do something” with an example of a reader’s question and an author’s reply.
+- paragraph: p-3-17-a9b00d359a32f26a28bc
+  kind: source
+  hint: Check whether source 12 covers rejected papers. If it doesn’t, add a source or narrow the claim.
+- paragraph: p-8-11-559a04c683b4aaee707e
+  kind: terms
+  hint: Replace “falsifiers 3 to 5” with the wording from section 7 so readers can find the three tests.
+- paragraph: p-6-7-37a00602769e7614fc29
+  kind: typo
+  hint: Check whether the question ending in “shape the conversation” needs a question mark.
