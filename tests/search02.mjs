@@ -115,13 +115,31 @@ key(results,'Escape')
 assert.equal(document.activeElement,input)
 input.value='orchard'
 input.events.input()
+key(input,'Enter')
 input.value='pippin'
 input.events.input()
 await sleep()
+assert.equal(document.activeElement,input,'a superseded search must not take focus')
 assert.equal(results.querySelectorAll('a').length,1)
 assert.equal(results.querySelector('mark').textContent,'pippin')
 assert.equal(results.querySelectorAll('img').length,0)
 assert.equal(location.search,'?q=pippin')
+for (const action of ['Enter','ArrowDown']) {
+  input.events.input()
+  key(input,action)
+  assert.equal(document.activeElement,input)
+  await sleep()
+  assert.equal(document.activeElement,results.querySelector('a'),'honour '+action+' during debounce')
+  key(results,'Escape')
+}
+for (const cancel of ['blur','Escape']) {
+  input.events.input()
+  key(input,'Enter')
+  if (cancel==='blur') input.events.blur()
+  else key(input,cancel)
+  await sleep()
+  assert.equal(document.activeElement,input)
+}
 location.hash='#q=apple&kind=papers'
 window.events.hashchange()
 await sleep()

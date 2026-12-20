@@ -44,6 +44,9 @@ const paused = new Set(['Accepted changes', 'Released in version ', 'Accepted, n
   'A moderator checks each new proposal. Once admitted, the proposal and its revisions are visible to invited reviewers. The author decides what to accept.']);
 // English editor additions during the translation pause.
 for (const key of [
+  "Left out because the author declined these edits. Change the wording to propose them again.",
+  "No wording changed. Revise a paragraph or reply to the author’s request.",
+  "Reply to the author’s request (optional)",
   "Offline. Keep this tab open while we reconnect.",
   "Save unconfirmed. Keep this tab open. Retrying…",
   "Reconnected · Autosave on",

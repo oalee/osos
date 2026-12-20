@@ -28,9 +28,10 @@ import proposals  # noqa: E402  (stdlib only)
 EDIT = "/edit/"
 
 
-def allowed_papers(*, copies=False):
+def allowed_papers(*, copies=False, cfg=None):
     """{slug: (root label, document)} of the papers where people may write from the reading page"""
-    cfg = json.loads((ROOT / "editor/config.json").read_text())
+    if cfg is None:
+        cfg = json.loads((ROOT / "editor/config.json").read_text())
     if copies and cfg.get("features", {}).get("open_copies") is not True:
         return {}
     p = cfg.get("proposals") or {}

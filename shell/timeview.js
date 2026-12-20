@@ -496,7 +496,8 @@
     if (selected) params.set('at', selected.id);
     if (linear.checked) params.set('scale', 'even');
     if (listMode) params.set('v', 'list');
-    const hash = params.size ? '#' + params : '';
+    // Keep Story's plain anchor usable for scrolling, sharing and no-script readers.
+    const hash = listMode && location.hash === '#list' ? '#list' : params.size ? '#' + params : '';
     if (location.hash !== hash) {
       // A static file preview or a restricted iframe may deny history access.
       try { history.replaceState(null, '', location.pathname + location.search + hash); }
@@ -919,11 +920,11 @@
     if (selected && subject && subject !== selected.lane) subject = selected.lane;
     focused = !selected && !h.has('z') ? opening() : null;
     linear.checked = h.get('scale') === 'even';
-    listMode = h.get('v') === 'list';
+    listMode = location.hash === '#list' || h.get('v') === 'list';
     scale();
     setWindow(+h.get('x') || 0, +h.get('z') || 1);
     if (selected && !h.has('x')) reveal(selected);
-    const anchor = /^#(m-[\w-]+|tv-today-h|list)$/.exec(location.hash);
+    const anchor = /^#(m-[\w-]+|tv-today-h)$/.exec(location.hash);
     if (anchor) {
       root.hidden = false;
       geometry();
@@ -938,7 +939,7 @@
   tabs.hidden = false;
   restore();
   window.addEventListener('hashchange', () => {
-    if (!location.hash || location.hash.includes('=')) restore();
+    if (!location.hash || location.hash === '#list' || location.hash.includes('=')) restore();
   });
   window.addEventListener('resize', geometry);
   document.fonts.ready.then(() => { widths.clear(); geometry(); });
