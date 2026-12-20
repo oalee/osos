@@ -570,7 +570,7 @@ label.about { display: flex; align-items: center; gap: 6px; } label.about select
 #proposal-status section { border-top: 1px solid var(--line); margin-block: 1.5rem; }
 #proposal-status .versions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
 #proposal-status .versions > div { background: var(--accent-soft); padding: 1rem; border-radius: .5rem; }
-#proposal-status a, .proposal-link { color: var(--accent); }
+#proposal-status a, .proposal-link, .reply-link { color: var(--accent); }
 
 .paper-panel {margin:0 0 0 auto;width:min(100%,30rem);height:100dvh;max-height:100dvh;max-width:100%;box-sizing:border-box;border:0;padding:1rem;background:var(--panel);color:var(--ink);overflow-wrap:anywhere}
 .paper-panel article {padding-block:1rem;border-block-start:1px solid var(--line);margin-block:1rem}

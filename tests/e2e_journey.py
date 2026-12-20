@@ -130,6 +130,19 @@ def accounts_fixture(db, labels=(LABEL,)):
     identity.provision(db, uid, "river-editor", "Willow", PASSWORD)
 
 
+def discovery(theme):
+    import papers
+    wrapper = f"""<!doctype html><html lang="en" dir="ltr" data-theme="{theme}">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/topbar.css"><link rel="stylesheet" href="/look.css">
+<link rel="stylesheet" href="/papers.css"><script defer src="/topbar.js"></script>
+<body class="rp-page"><main class="rp rp-index">"""
+    card = papers.paper_card(SLUG, dict(title="River observations", url=READ, questions=[],
+        summary="Measuring a river.", type="Paper", status="Draft", project="/en/projects/"), "en")
+    return {"/en/": wrapper + "<h1>OSOS</h1></main></body></html>",
+            "/en/papers/": wrapper + "<h1>Papers</h1>" + card + "</main></body></html>"}
+
+
 def public_page(theme, text=PAPER, *, pilot=False):
     import papers
     article = papers.manuscript(text)
@@ -217,6 +230,10 @@ def prepare(step, theme):
     assert list(store.review_papers) == cfg["proposals"]["allow"] and store.privacy_ready()
     public = WORK / "public"
     release(store, theme, text, 2)
+    if step == "step1":
+        shutil.copy(ROOT / "shell/topbar.js", public)
+        for url, html in discovery(theme).items():
+            (public / url.strip("/") / "index.html").write_text(html)
     for css in ("topbar.css", "look.css", "papers.css", "paper-bar.css"):
         shutil.copy(ROOT / "shell" / css, public)
     assets = public / "en/_app"
@@ -275,6 +292,13 @@ def edit(page, before, after, controls=None):
     (controls or Controls()).edit(page, before, after)
 
 
+REASONS = {
+    "Clarify the observations": "I named the day and observers so readers can place the report.",
+    "Specify the time": "I added noon so readers know when we measured.",
+    "Name the field team": "I named the river team to distinguish it from the survey team.",
+}
+
+
 def propose(controls, page, summary, capture):
     controls.activate(page.locator("#cp-send"))
     if controls.keys:
@@ -286,7 +310,7 @@ def propose(controls, page, summary, capture):
         expect(page.locator("#cp-send")).to_be_focused()
         controls.activate(page.locator("#cp-send"))
     controls.write(page.locator("#fr-title"), summary)
-    controls.write(page.locator("#fr-summary"), summary)
+    controls.write(page.get_by_label("What changed and why does it help?", exact=True), REASONS[summary])
     controls.check(page.locator("#fr-wording"))
     capture(page, "send-form")
     with page.expect_response(lambda r: r.request.method == "POST" and
@@ -302,15 +326,17 @@ def first_look(controls, owner, summary, number, capture):
     from playwright.sync_api import expect
     path = FIRST if number == 1 else SECOND
     assert owner.request.get(ORIGIN + path).status == 404, "Held proposal already numbered"
-    owner.goto(ORIGIN + "/account/inbox/")
-    item = owner.locator("article").filter(has_text=summary)
+    if number != 1:
+        owner.goto(ORIGIN + "/account/")
+    controls.activate(owner.get_by_role("link", name="For you · First look", exact=True))
+    item = owner.locator("article").filter(has_text=REASONS[summary])
     controls.check(item.locator('[value="accept"]'))
     controls.write(item.locator('[name="reason"]'), "Ready for review.")
     capture(owner, f"first-look-{number}")
     controls.activate(item.get_by_role("button", name="Confirm decision"))
     expect(item).to_have_count(0)
     # Enter the paper's actual Changes panel, then follow its numbered link.
-    owner.goto(ORIGIN + "/edit/?lang=en#review=" + SLUG)
+    controls.activate(owner.locator(f'a[href="/edit/?lang=en#review={SLUG}"]'))
     link = owner.locator(f'#changes-box a[href="{path}"]')
     expect(link).to_contain_text(summary, timeout=15000)
     with owner.context.expect_page() as popup:
@@ -545,7 +571,14 @@ def journey(browser, width, theme, manuscript, *, step2_store=None, step4_releas
 
     controls = Controls(keys)
     writer = participant()
-    writer.goto(ORIGIN + READ)
+    writer.goto(ORIGIN + "/en/")
+    controls.activate(writer.locator("summary.ob-footh"))
+    capture(writer, "site-navigation")
+    controls.activate(writer.locator(".ob-foot h2 a[href='/en/papers/']"))
+    expect(writer.locator(".rp-row h2")).to_have_text("River observations")
+    capture(writer, "papers")
+    controls.activate(writer.locator(".rp-row h2 a"))
+    expect(writer.locator("#paper-bar")).to_contain_text("edit a private copy")
     link = writer.get_by_role("link", name="Make your copy", exact=True)
     expect(link).to_be_visible()
     assert not PRIVATE_DETAIL.search(writer.inner_text("body"))
@@ -568,7 +601,18 @@ def journey(browser, width, theme, manuscript, *, step2_store=None, step4_releas
     held = propose(controls, writer, summary, capture)
     assert held["held"] and held["paragraphs"] == 2
     expect(writer.locator("#cpstate summary")).to_contain_text("Waiting for a first look")
+    expect(writer.locator("#cp-send")).to_have_text("Check status")
+    controls.activate(writer.locator("#cp-send"))
+    expect(writer.locator("#fr-send")).to_have_count(0)
     capture(writer, "sent")
+    with writer.context.expect_page() as popup:
+        controls.activate(writer.locator("#cpstate .proposal-link"))
+    receipt = popup.value
+    expect(receipt.locator("#proposal-status")).to_contain_text("decide on each paragraph")
+    capture(receipt, "waiting")
+    controls.activate(receipt.get_by_role("link", name="Track replies in your account"))
+    expect(receipt.locator("#submissions")).to_contain_text(REASONS[summary])
+    receipt.close()
     assert manuscript.read_text() == PAPER
 
     owner = participant()
@@ -652,7 +696,7 @@ def journey(browser, width, theme, manuscript, *, step2_store=None, step4_releas
 
 
 def run(step, width, theme, mode=""):
-    if mode and (mode != "keys" or step != "step1" or width != 1366):
+    if mode and (mode != "keys" or step != "step1" or width not in (375, 1366)):
         raise ValueError("Invalid keyboard case")
     from playwright.sync_api import sync_playwright
     if ROOT != Path("/src") or not Path("/.dockerenv").exists() or not __debug__:

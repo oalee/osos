@@ -349,8 +349,11 @@ def heading(lang, slug, change, state, accepted, count, tabs, tab, *, code=False
         tab = "changes"
     page += f"""<h1 dir="auto">{escape(change["title"])}</h1>
 <p>{t("Test account") + " · " if change.get("test_account") else ""}<bdi>{escape(change["author"])}</bdi> · {unit} {num(count if paragraph_count is None else paragraph_count)}
- · <time>{num(change['sent_at'][:10])}</time></p>
-<small>{t("In software terms", "در زبان نرم‌افزار")} · <bdi dir="ltr">pull request #{number}</bdi></small>"""
+ · <time>{num(change['sent_at'][:10])}</time></p>"""
+    if lang == "en":
+        page += "<small>" + t("In software, this proposal is called pull request #%s.") % number + "</small>"
+    else:
+        page += f"""<small>{t("In software terms", "در زبان نرم‌افزار")} · <bdi dir="ltr">pull request #{number}</bdi></small>"""
     if change.get("ai"):
         page += "<p>" + t("An AI helped write this", "هوش مصنوعی در نوشتن این متن کمک کرد") + "</p>"
     if results:
@@ -522,6 +525,8 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
     if role == "author" and state == "open":
         page += f'<a href="/edit/?lang={lang}#review={slug}">{t("Review in editor", "بررسی در ویرایشگر")}</a>'
     if role in ("sender", "contributor") and state == "returned":
+        if lang == "en" and rounds:
+            page += "<p>" + t("Revise your copy or reply to the author, then send the next round from your copy.") + "</p>"
         page += f'<a href="/edit/?lang={lang}#copy={slug}">{t("Go to my copy", "رفتن به نسخه‌ام")}</a>'
     if (rounds and ((role == "author" and state == "open") or
                     (role == "sender" and state in ("held", "open", "returned")))
