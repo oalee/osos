@@ -69,7 +69,13 @@ for (let i=1; i<=12; ++i) {
     items.get('13').paragraphs.push({id:'extra', state:'open', n:2, before:'Old', after:'Changed', conflict:true});
     items.get('13').claims.push({state:'open', statement:'Why?'});
   }
+  const previousFocus = onReturn;
   if (i === 8 || i === 9) await click('Skip for now'); else await accept();
+  // Older engines may deliver a focus callback even after its signal aborted.
+  const currentFocus = onReturn;
+  await previousFocus();
+  assert.equal(onReturn, currentFocus);
+  assert.equal(typeof host.onkeydown, 'function');
 }
 assert.equal(decisions.length, 10);
 expectFocus('Change 13 of 100 · 10 done · 2 skipped · 90 remaining');
