@@ -117,12 +117,19 @@ def overview(row, e, ctx=None):
     doors = {d["id"]: d["url"] for d in e["doors"] if d["state"] == "ok"}
     def field(key, body):
         return f'<div class="summary-{key}"><dt>{E(t[key])}</dt><dd>{body}</dd></div>'
-    people = []
+    people, tests = [], []
     if not blind:
         for w in e.get("who") or []:
             if w.get("name"):
                 name = anchor(f'/en/people/{w["id"]}/', w["name"]) if w.get("id") else E(w["name"])
-                people.append(name + (f' ({E(w["role"])})' if w.get("role") else ""))
+                if w.get("test"):
+                    tests.append(name)
+                else:
+                    people.append(name + (f' ({E(w["role"])})' if w.get("role") else ""))
+    credits = E(t["blind"]) if blind else " · ".join(people) or E(t["no_people"])
+    if tests:
+        credits += (f'<details><summary>{E(t["test_accounts"])} ({len(tests)})</summary>'
+                    + " · ".join(tests) + "</details>")
     repo = []
     if not blind and row["src"]:
         repo.append(anchor(row["src"], t["files"]))
@@ -161,7 +168,7 @@ def overview(row, e, ctx=None):
          f'<h1>{E(e["title"])}</h1>', f'<p class="project-question">{E(row["q"] or t["no_question"])}</p>',
          '<p class="project-actions">' + " ".join(actions) + '</p>' if actions else "",
          '<dl>', field("status", E(status) + date),
-         field("people", E(t["blind"]) if blind else " · ".join(people) or E(t["no_people"])),
+         field("people", credits),
          field("repo", E(t["blind"]) if blind else " · ".join(repo) or E(t["norepo"])),
          field("papers", papers), field("problems", problems or E(t["no_problem"])),
          field("help", " · ".join(help_links) or E(t["no_help"])), '</dl>']
@@ -379,8 +386,10 @@ def people_of(dist):
 
 
 def who_of(people, door):
-    """(name, profile link) of the first person of a project's doors; the Explorer's name and link when it knows the person"""
-    w = ((door or {}).get("who") or [{}])[0]
+    """Use the first public, non-test credit for the project card."""
+    if not door or door.get("blind"):
+        return None, None
+    w = next((p for p in door.get("who") or [] if not p.get("test") and p.get("name")), {})
     return people.get(w.get("id")) or (w.get("name"), None)
 
 
@@ -560,7 +569,7 @@ STR = {
  "en": {"title": "Research projects", "tag": "Research done in the open, and the platform it is done on.", "find": "Find a project", "ph": "A name or a topic",
         "case": "Case study", "bykind": "Project type", "byproblem": "Problem", "needs": "Requests",
         "back": "All projects", "draft": "AI draft, not reviewed", "no_question": "No question recorded yet",
-        "status": "Status", "people": "People", "repo": "Repository", "papers": "Papers", "problems": "Problems",
+        "status": "Status", "people": "People", "test_accounts": "Test accounts", "repo": "Repository", "papers": "Papers", "problems": "Problems",
         "help": "Help needed", "files": "Browse files", "history": "History", "questions": "Questions",
         "blind": "Hidden during blind review", "no_paper": "No paper listed", "no_people": "No public credits yet",
         "no_problem": "No problem linked", "no_help": "No current request", "feedback": "Feedback on the proposal",

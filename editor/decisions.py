@@ -21,13 +21,13 @@ import inbox
 import marks
 import proposals
 import stewards
-from say import journeys, meter, notes
+from say import journeys, meter, notes, support
 from say import join_requests, reader_reports, status_page
 from say import server as say
 from tools import open_queue
 
 LANES = ("Safety", "Past promise", "Quick", "Needs reading", "Questions",
-         "New items", "Changes", "Reviews", "Code", "Private")
+         "New items", "Changes", "Reviews", "Code", "Platform", "Private")
 NOTES = {"error", "wording", "source", "unclear", "fault", "code"}
 PRIVATE = {"join", "support", "remove-name", "offer"}
 INDIVIDUAL = PRIVATE | {"code", "proposal", "change", "suggestion", "review", "reproduction"}
@@ -118,6 +118,8 @@ def lane(kind, item):
         return "Reviews"
     if kind in ("code", "patch"):
         return "Code"
+    if kind == "fault":
+        return "Platform"
     if kind in ("unclear", "metoo", "check") or (
             kind in ("wording", "edit", "typo", "translation") and small_change(item)):
         return "Quick"
@@ -291,6 +293,13 @@ def collect(store, user, db=None):
                 detail.setdefault("conversation", []).append(pick(msg, "who", "author", "text"))
         link = pick(row, "fid", "tid", "kind", "change", "number", "slug")
         add("editor", [fid, tid], typ, day, None, raw, detail, actions, (thread, parts), link)
+    if extended and admin and human_session(user):
+        with journeys.ledger(join_requests.DEFAULT_PENDING) as book:
+            for offer in book.execute("SELECT * FROM support WHERE action IS NULL"):
+                raw = dict(offer)
+                detail = pick(raw, "resource", "text", "contact", "credit", "name")
+                add("support", raw["key"], "support", raw["sent"], None, raw, detail,
+                    list(support.ACTIONS), raw)
     if admin or delegated or (extended and paper_authors):
         try:
             for item in review_rows(store):
@@ -306,6 +315,13 @@ def collect(store, user, db=None):
                               "quote", "text", "source", "side", "code", "ai_model", "metoo", "fields",
                               "deliverables", "reason", "state", "area", "persona", "at_risk")
                 actions = ["return", "decline"]
+                if kind == "fault" and item["project"] == "note":
+                    if item.get("screenshot_png") and not (admin and human_session(user)):
+                        continue
+                    detail.update(pick(item, "finding", "role", "device", "tried", "affected",
+                                       "unchanged", "screenshot_png"))
+                    if item.get("finding"):
+                        target = None  # Test sheets and proposals need individual decisions.
                 if item["project"] == "note":
                     actions.insert(0, "accept")
                 if extended:
@@ -551,13 +567,16 @@ def submit(store, user, data, session):
         if any(action not in x["actions"] for x in items):
             raise ValueError
         if extended and ("batch" in data or len(keys) > 1 and entry["source"] in ("note","open")):
-            if any(action not in stewards.batch_actions(x) for x in items) or (
+            grouped_fault = ("batch" not in data and entry["kind"] == "fault" and action == "accept"
+                             and entry["lane"] == "Platform" and global_author(user))
+            if (not grouped_fault and any(action not in stewards.batch_actions(x) for x in items)) or (
                     action in ("return", "decline") and len(keys) > 50):
                 raise ValueError
         if action == "answer" and len({x["raw"].get("lang") for x in items}) != 1:
             raise ValueError
-        if action == "answer":
-            from say import notes
+        if action == "answer" or entry["source"] == "support":
+            if not note:
+                raise ValueError
             notes.scan(dict(text=note, source="", credit="", ai_model="", target=""))
         if action in ("remove", "already") or (reason == "already-said" and extended):
             journeys.pages(note)
@@ -570,7 +589,7 @@ def submit(store, user, data, session):
             if reason not in say.REPORT_CODES:
                 raise ValueError
         elif reason or (not note and (action in ("return", "decline", "answer", "opinion") or entry["source"] == "report"
-                                     or entry["kind"] == "code")):
+                                     or entry["kind"] in ("code", "fault"))):
             raise ValueError
         if entry["source"] == "report" and action == "accept":
             if not store.privacy_ready():
@@ -593,7 +612,12 @@ def apply(store, user, items, job, error):
     entry = items[0]
     source, raw = entry["source"], entry["raw"]
     action, note, day = job["action"], job["note"], job["day"]
-    if source == "report":
+    if source == "support":
+        if len(items) != 1 or not global_author(user) or not human_session(user):
+            raise PermissionError
+        with journeys.ledger(join_requests.DEFAULT_PENDING) as book:
+            support.answer(book, raw["key"], action, note, day)
+    elif source == "report":
         if action == "accept" and not store.privacy_ready():
             raise PermissionError
         store.reports.moderate([x["raw"][0] for x in items], action, note, day=day)

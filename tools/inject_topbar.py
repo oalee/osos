@@ -6,6 +6,7 @@ English (the addresses in api/doors.json "index", with the same exceptions as to
 Idempotent. Usage: inject_topbar.py DIST"""
 import json, os, re, sys
 from topbar_nav import DOORS_TAG, TAG, fallback, nav
+from contribution_door import finding_footer
 
 DIST = sys.argv[1]
 def pages(sub):
@@ -52,6 +53,8 @@ def put(p, tag):
     if nav_s and 'id="account-noscript"' not in s:
         sign_in = fallback("fa" if tag == TAG_FA else "en")
         s = re.sub(r"(<body[^>]*>)", lambda m: m[1]+sign_in, s, count=1)
+    if tag == TAG_EN:
+        s = finding_footer(s, "/" + os.path.relpath(p, DIST))
     if s == original:
         return False
     open(p, "w", encoding="utf-8", errors="surrogateescape").write(s)
