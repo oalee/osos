@@ -29,7 +29,8 @@ def published(store, paper, change, threads):
     """FP-07 may clear one explicit revision. Never infer consent from a pen name,
     a previous pass, membership, or the existence of a public paper.
     """
-    if not features.enabled(store.cfg, "public_copies") or change["status"] == "held":
+    if (not features.enabled(store.cfg, "public_copies") or change["status"] == "held"
+            or change.get("test_account") or change.get("test")):
         return False
     copy = proposals.load(store.review_dir).get(change.get("copy"), {})
     if copy.get("edition"):

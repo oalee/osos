@@ -5,7 +5,7 @@ import shutil
 import sqlite3
 import subprocess
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, call, patch
 from urllib.parse import urlencode
 
 import e2e_journey as walk
@@ -15,6 +15,56 @@ from test_journey_fix import Browser, PAGE, soup
 from test_open_signup import SignupFixture, proposals
 
 RUNNER = walk.ROOT / "tests/e2e_journey.sh"
+
+
+class Keyboard(unittest.TestCase):
+    def test_matrix(self):
+        # Exercise the actual dispatch without creating files or starting Docker.
+        script = RUNNER.read_text().split("rows=()", 1)[1]
+        stub = """
+        mkdir() { return 0; }
+        docker() { echo "case ${@: -4}"; }
+        failed=0
+        """
+        for step in ("step1", "step2", "step4"):
+            result = subprocess.check_output(["bash", "-c", stub + script, "bash", step], text=True)
+            cases = [line.split()[1:] for line in result.splitlines() if line.startswith("case ")]
+            expected = [[step, width, theme] for width in ("375", "1366") for theme in ("light", "dark")]
+            if step == "step1":
+                expected += [[step, "1366", theme, "keys"] for theme in ("light", "dark")]
+            self.assertEqual(cases, expected)
+
+    def test_unnamed_control_fails_even_among_named_controls(self):
+        page = Mock()
+        session = page.context.new_cdp_session.return_value
+        nodes = [dict(ignored=False, role=dict(value="link"), name=dict(value="Make your copy")),
+                 dict(ignored=True, role=dict(value="button"))]
+        session.send.return_value = dict(nodes=nodes)
+        walk.check_names(page, "paper")
+        nodes.append(dict(ignored=False, role=dict(value="textbox"), name=dict(value=" ")))
+        with self.assertRaisesRegex(AssertionError, "copy.*textbox"):
+            walk.check_names(page, "copy")
+        self.assertEqual(session.detach.call_count, 2)
+
+    def test_keyboard_input_and_trapped_focus(self):
+        controls = walk.Controls(keys=True)
+        target = Mock(spec=["page", "evaluate", "input_value", "is_checked"])
+        target.evaluate.side_effect = [False, True, True, True]
+        target.is_checked.side_effect = [False, True]
+        target.input_value.side_effect = ["AB", "New"]
+        keyboard = target.page.keyboard
+        with patch.dict("sys.modules", {"playwright.sync_api": Mock()}):
+            controls.write(target, "New")
+            controls.check(target)
+            controls.activate(target)
+            self.assertEqual(keyboard.method_calls, [
+                call.press("Tab"), call.press("ArrowLeft"), call.press("ArrowLeft"),
+                call.press("Shift+ArrowRight"), call.press("Shift+ArrowRight"),
+                call.type("New"), call.press("Space"), call.press("Enter")])
+            target.evaluate.side_effect = None
+            target.evaluate.return_value = False
+            with self.assertRaisesRegex(AssertionError, "Tab could not reach"):
+                controls.activate(target)
 
 
 class Journey(unittest.TestCase):
@@ -38,7 +88,7 @@ class Journey(unittest.TestCase):
 
     def test_cli_fails_closed_before_docker(self):
         subprocess.run(["bash", "-n", RUNNER], check=True)
-        for args in [[], ["step2", "shots"], ["step1", ".."], ["step1", "/"],
+        for args in [[], ["step3", "shots"], ["step2", ".."], ["step2", "/"], ["step1", ".."], ["step1", "/"],
                      ["step4", "../other"], ["step4", "/"], ["step4", "shots:other"]]:
             self.assertEqual(subprocess.run([RUNNER, *args], capture_output=True).returncode, 2)
 
@@ -61,13 +111,13 @@ class Journey(unittest.TestCase):
         f.db.close()
         f.db = sqlite3.connect(":memory:")
         self.addCleanup(f.db.close)
-        walk.accounts_fixture(f.db)
         store = f.store
         store.cfg = cfg = walk.configuration(step, Path("/fixtures"))
-        store.roots = {walk.LABEL: Path(cfg["roots"][0]["path"])}
+        walk.accounts_fixture(f.db, cfg["proposals"]["allow"])
+        store.roots = {r["label"]: Path(r["path"]) for r in cfg["roots"]}
         store.proposals = proposals.cfg_of(cfg, None, store.review_dir)
         store.review_papers = store.proposals["spaces"]
-        store.paper_labels = {walk.LABEL}
+        store.paper_labels = set(store.review_papers)
         return f
 
     def test_signed_out_copy_signup_and_moderator_login(self):

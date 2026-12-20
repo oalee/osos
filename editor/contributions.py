@@ -19,6 +19,7 @@ NEW_DAILY = 5
 COPY_LIMIT = "You can have one copy per paper. Open your copy or delete it to start again."
 DAILY = 50
 QUEUE = 500
+SITE_SUBMISSIONS = 500
 FIRST = "new contributor, first contribution"
 
 
@@ -168,8 +169,15 @@ def admit(db, user, label, kind, payload, error, *, parent=None):
         raise error(409, "One proposal at a time per paper. Your copy is still editable.")
     ticket = secrets.token_hex(16)
     raw = json.dumps(payload, ensure_ascii=False)
-    if len(raw.encode()) > 1_000_000:
+    size = len(raw.encode())
+    if size > 1_000_000:
         raise error(413, "Please send a smaller change.")
+    # Include admitted rounds and comments that never occupy a held slot.
+    # Reserve in the same transaction as intake, across papers and accounts.
+    if (not identity.throttle(db, "intake:all", SITE_SUBMISSIONS)
+            or not identity.throttle(db, "intake:bytes", SITE_BYTES, period=DAY,
+                                     cost=size + 4096)):
+        raise error(429, "Review inbox full. Try again later.")
     db.execute("""INSERT INTO intake(ticket,uid,project,kind,created,first,state,payload,parent)
         VALUES(?,?,?,?,?,?,?,?,?)""", (ticket, uid, label, kind, now, first,
                                       "recorded" if kind == "error" else "held" if held else "accepted", raw, parent))

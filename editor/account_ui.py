@@ -394,15 +394,18 @@ def page(request, route, store, api_error):
         if len(values) != len(form) or not hmac.compare_digest(
                 form.pop("csrf", "").encode(), csrf(nonce, session, action).encode()):
             return request.send(403, {})
+        if action in ("projects", "following", "assistant", "safety", "report", "inbox", "reports", "contributions"):
+            actor = auth.user_for_cookie(session)
+            request.member_budget(action, actor)
         target = destination(form.get("next", ""), "", store)
         if action == "projects":
-            url = project_start.screen(store, auth.user_for_cookie(session), session, route.query, form, t, None, api_error)
+            url = project_start.screen(store, actor, session, route.query, form, t, None, api_error)
             return redirect(request, url, headers)
         if action == "copy":
             return open_copy(session, headers)
         if action == "following":
             view, page = for_you.location(route.query, api_error)
-            for_you.request(store, auth.user_for_cookie(session), form, True, api_error)
+            for_you.request(store, actor, form, True, api_error)
             return redirect(request, for_you.address(view, page), headers)
         if action == "patch-code":
             import platform_proposals as patches
@@ -434,20 +437,19 @@ def page(request, route, store, api_error):
         if action == "reports":
             form.setdefault("op", "save")
             try:
-                report_panel.handle(store, auth.user_for_cookie(session), form)
+                report_panel.handle(store, actor, form)
             except (ValueError, KeyError, PermissionError, OSError, sqlite3.Error):
                 return request.send(400, {})
             return redirect(request, "/account/" + suffix + ("#results" if form["op"] == "result" else "#reviews"))
         if action == "contributions":
             try:
-                answer = journey_account.handle(store, auth.user_for_cookie(session), form, lang)
+                answer = journey_account.handle(store, actor, form, lang)
             except (ValueError, KeyError, PermissionError, OSError, sqlite3.Error):
                 return request.send(400, {})
             if answer:
                 return redirect(request, "/account/?" + urlencode({"lang": lang, "question": answer}) + "#answers")
             return redirect(request, "/account/" + suffix)
         if not safety_page and action in ("report", "inbox"):
-            actor = auth.user_for_cookie(session)
             if not contributions.member(actor):
                 return request.send(403, {})
             if action == "inbox":
@@ -550,6 +552,8 @@ def page(request, route, store, api_error):
         nonce = ids.secret()
         headers.append(set_cookie(CSRF, nonce, 3600))
     user = auth.user_for_cookie(session)
+    if request.command == "GET" and action in ("projects", "following", "safety", "moderation", "report", "inbox"):
+        request.member_budget(action, user)
     if not safety_page and not codes and not user and action not in ("signup", "recover", "login"):
         if action == "projects":
             return redirect(request, "/account/login/?" + urlencode({"next": project_start.ROUTE}), headers)

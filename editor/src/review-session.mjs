@@ -64,7 +64,9 @@ export function reviewSession({ order, host, api, el, wordParts, back, ui }) {
     // The server also checks the exact revision under the save lock.
     watch = new AbortController();
     const {signal} = watch;
-    globalThis.addEventListener?.('focus', async () => {
+    async function checkOnFocus() {
+      // A late event from the previous edit must never stop the current watch.
+      if (signal.aborted) return;
       if (!active()) return stopChecking();
       try {
         const latest = await api(url);
@@ -72,8 +74,14 @@ export function reviewSession({ order, host, api, el, wordParts, back, ui }) {
       } catch {
         if (!signal.aborted && active()) freeze(ui('This proposal could not be opened.'));
       }
-    }, {signal});
+    }
+    globalThis.addEventListener?.('focus', checkOnFocus, {signal});
     dialog?.addEventListener('close', stopChecking, {signal});
+    // Some browsers support AbortController but ignore the signal option.
+    signal.addEventListener('abort', () => {
+      globalThis.removeEventListener?.('focus', checkOnFocus);
+      dialog?.removeEventListener('close', stopChecking);
+    }, {once:true});
     const edits = item.paragraphs.filter(p => p.state === 'open');
     let saving = false;
     async function decide(edit, status, reason, sentences) {

@@ -10,6 +10,18 @@ import features
 import proposals
 
 
+def visible(row):
+    from say.request_guard import public_record
+    return public_record(row)
+
+
+def read_release(directory, name):
+    path = directory / (name + ".json")
+    if not path.resolve(strict=True).is_relative_to(directory):
+        raise ValueError("Outside release")
+    return json.loads(path.read_text())
+
+
 def enabled(store, user):
     return bool(user and features.enabled(store.cfg, "follow_inbox") and features.enabled(store.cfg, "inbox")
                 and user.get("id") and user["id"] != "local" and not auth.expired(user)
@@ -33,7 +45,7 @@ def catalogue(store):
             projects = [projects]
         if (not re.fullmatch(r"/en/(?:[a-z0-9][a-z0-9-]*/)+", url)
                 or proposals.forbidden(url.lstrip("/"), slug, *projects)
-                or row.get("blind") or row.get("private")):
+                or not visible(row)):
             return
         if url in records:
             raise ValueError("Ambiguous public record")
@@ -41,9 +53,9 @@ def catalogue(store):
         records[url] = dict(url=url, kind=kind, title=row["title"], title_fa=row.get("title_fa"),
                             fa=kind == "paper" or "fa" in row.get("languages", []), revision=revision)
 
-    for item in json.loads((directory / "items.json").read_text()):
+    for item in read_release(directory, "items"):
         add(item, "item")
-    for slug, paper in json.loads((directory / "papers.json").read_text())["papers"].items():
+    for slug, paper in read_release(directory, "papers")["papers"].items():
         add(paper, "paper", slug)
     return records
 

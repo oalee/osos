@@ -1,7 +1,6 @@
 """Private, read-time view of the current release and permitted member discussion."""
 from datetime import datetime, timezone
 from html import escape
-import json
 from pathlib import Path
 import re
 import sqlite3
@@ -15,6 +14,7 @@ import contributions
 import features
 import identity
 import proposals
+from following import read_release, visible
 
 PAGE = 15
 BASE = "/account/following/"
@@ -42,12 +42,6 @@ class Event(NamedTuple):
 def enabled(store, user):
     return (features.enabled(store.cfg, "following") and isinstance(user, auth.PersonSession)
             and contributions.member(user) and not user.get("pending") and not auth.expired(user))
-
-
-def visible(row):
-    return (not any(row.get(k) for k in ("private", "blind", "withdrawn", "draft", "hidden"))
-            and row.get("status") not in ("private", "blind", "withdrawn", "duplicate")
-            and row.get("visibility", "public") == "public")
 
 
 def safe_title(text):
@@ -92,7 +86,7 @@ class Release:
                 self.papers[slug] = url
         for row in self.read("people")["people"]:
             url = f'/en/people/{row["id"]}/'
-            if (row.get("listed", True) and not any(row.get(k) for k in ("test", "former", "ai"))
+            if (not row.get("former") and not row.get("ai")
                     and re.fullmatch(SLUG, row["id"]) and add("person", row, url, row["display_name"])):
                 self.people[url] = row.get("work", [])
         for row in self.read("items"):
@@ -106,10 +100,7 @@ class Release:
             self.items.append(row)
 
     def read(self, name):
-        path = self.api / (name + ".json")
-        if not path.resolve(strict=True).is_relative_to(self.api):
-            raise ValueError("Outside release")
-        return json.loads(path.read_text())
+        return read_release(self.api, name)
 
     def paper_events(self, slug):
         url = self.papers[slug]
