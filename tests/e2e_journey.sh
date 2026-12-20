@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# From an integrated commit, run tests/e2e_journey.sh step1 run-one
+# or pass an absolute screenshot directory under the same scratch root.
+# Requires the cached osos-pw image, host Caddy, PyYAML and editor dependencies.
+# Set NODE_PATH to a cached editor/node_modules when using a linked checkout.
+# JOURNEY_REV can select a local review commit before integration.
+set -euo pipefail
+umask 077
+cd "$(git rev-parse --show-toplevel)"
+scratch=/home/al/claude/osos-scratch-e2ejourney
+if [[ $# != 2 || $1 != step1 ]]; then
+    echo "Usage: tests/e2e_journey.sh step1 SCREENSHOT_DIRECTORY" >&2
+    exit 2
+fi
+shots=$2
+[[ $shots == /* ]] || shots=$scratch/$shots
+shots=$(realpath -m -- "$shots")
+[[ $(realpath -m "$scratch") == "$scratch" && $shots == "$scratch/"* && $shots != *:* ]] || {
+    echo "Choose a directory below $scratch" >&2
+    exit 2
+}
+trap 'echo "FAIL  setup  (line $LINENO)" >&2' ERR
+modules=$(realpath -e "${NODE_PATH:-editor/node_modules}")
+test -x "$modules/.bin/esbuild"
+revision=$(git rev-parse --verify --end-of-options "${JOURNEY_REV:-HEAD}^{commit}")
+caddy=$(command -v caddy)
+yaml=$(python3 -B -c 'from pathlib import Path; import yaml; print(Path(yaml.__file__).parent)')
+mkdir -p "$scratch"
+work=$(mktemp -d "$scratch/fixture.XXXXXXXX")
+trap 'rm -rf -- "$work"' EXIT
+mkdir "$work/src"
+# Never mount a checkout, .git, editor user files or any service directories.
+git archive "$revision" editor tools say site/people site/{people-of-science,code-guide}.yml \
+    site/{contribute,chipin}.yml shell/{look,papers,paper-bar}.css shell/paper-bar.js \
+    docs/design/opening-plan.md tests/{pw_collab_journey,e2e_journey}.py |
+    tar -xf - -C "$work/src"
+mkdir -p "$work/src/editor/node_modules" "$shots"
+trap - ERR
+failed=0
+rows=()
+for width in 375 1366; do
+    for theme in light dark; do
+        name=$1-$width-$theme
+        state=$work/$name
+        result=FAIL
+        if mkdir "$state" "$shots/$name" &&
+            docker run --pull=never --rm --network none --user "$(id -u):$(id -g)" \
+              -e HOME=/work -e TMPDIR=/work -e PYTHONPATH=/deps:/src \
+              -v "$yaml:/deps/yaml:ro" -v "$caddy:/usr/local/bin/caddy:ro" \
+              -v "$work/src:/src:ro" -v "$modules:/src/editor/node_modules:ro" \
+              -v "$state:/work" -v "$shots/$name:/shots" -w /src \
+              osos-pw python3 -B tests/e2e_journey.py "$1" "$width" "$theme"; then
+            result=PASS
+        else
+            failed=1
+        fi
+        rows+=("$name" "$result")
+    done
+done
+printf '\n%-22s %s\n' Journey Result
+printf '%-22s %s\n' "${rows[@]}"
+printf 'Screenshots in %s\n' "$shots"
+exit "$failed"
