@@ -83,9 +83,17 @@ function IdeasHome({ g, area }: { g: G; area: string }) {
 
 // ---- screens ----
 export function Views({ route }: { route: Route }) {
-  const [g, setG] = useState<G | null | undefined>(undefined);
+  const peopleOnly = route.path === "/people" || route.path === "/views";
+  const [loaded, setLoaded] = useState<{ graph: G | null; directory: boolean }>();
+  const g = loaded && (!loaded.directory || peopleOnly) ? loaded.graph : undefined;
   const inv = useInvite(), wide = useWide();
-  useEffect(() => { loadViews().then(setG); }, []);
+  useEffect(() => {
+    let current = true;
+    loadViews(peopleOnly).then(graph => {
+      if (current) setLoaded({ graph, directory: peopleOnly });
+    });
+    return () => { current = false; };
+  }, [peopleOnly]);
   useEffect(() => { window.scrollTo(0, 0); }, [route.path]);
   // old addresses go to the nearest new screen: the old ideas view is the Ideas screen, any other old view is the platform
   useEffect(() => {
