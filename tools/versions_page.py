@@ -152,7 +152,22 @@ def item_html(it, W, lang, here=None):
     return s + '<div class="acts">%s</div></li>' % " ".join(acts)
 
 
-def page_block(pg, W, lang):
+def landing_trials(dist, W, lang):
+    """Direct links under Landing, outside the stored releases and their comparison tool."""
+    if not dist or lang != "en":
+        return ""
+    routes = {key: f"/en/preview/landing-{key}/" for key in ("a", "b")}
+    if not all(os.path.isfile(os.path.join(dist, u.strip("/"), "index.html")) for u in routes.values()):
+        return ""
+    t = L.load("site/landing-preview.yml")[lang]
+    return ('<li class="v v-open" data-tags="experiment">' + tag_html("experiment", W, lang)
+            + '<h3>' + E(t["trials"]) + '</h3><div class="acts">'
+            + "".join(f'<a href="{routes[k]}">{E(d["label"])} · {E(d["title"])}</a>'
+                      for k, d in t["designs"].items())
+            + '</div></li>')
+
+
+def page_block(pg, W, lang, *, dist=None):
     P = W["page"]
     s = '<section class="pgblock" id="p-%s" aria-labelledby="h-%s"><h2 id="h-%s">%s</h2>' % (pg["key"], pg["key"], pg["key"], E(L.tr(pg["title"], lang)))
     if pg.get("ladder"):
@@ -161,8 +176,10 @@ def page_block(pg, W, lang):
             '<span class="step%s">%s</span>' % (" cur" if st == pg["ladder"] else "", E(L.tr(W["ladder"][st], lang))) for st in steps))
         if any(i["state"] == "awaiting" for i in pg["items"]):
             s += '<p class="ladder">%s</p>' % E(L.tr(W["ladder"]["awaiting"], lang))
-    s += "<ul>" + "".join(item_html(i, W, lang) for i in pg["items"]) + "</ul>"
-    if len(pg["items"]) <= 1:
+    trials = landing_trials(dist, W, lang) if pg["key"] == "landing" else ""
+    s += "<ul>" + "".join(item_html(i, W, lang) + (trials if i["state"] == "live" else "")
+                          for i in pg["items"]) + "</ul>"
+    if not trials and len(pg["items"]) <= 1:
         s += '<p class="none">%s</p>' % E(L.tr(P["no_other"], lang))
     return s + "</section>"
 
@@ -256,7 +273,7 @@ def render(lang, W, pgs, vs, history="", *, dist=None):
         E(L.tr(P["h1"], lang)), E(L.tr(P["intro"], lang)), E(L.tr(W["control"]["whole_site"], lang)),
         E(L.tr(P["steward_line"], lang)), lang, E(L.tr(P["dashboard_link"], lang)), E(L.tr(P["tab_list"], lang)), E(L.tr(P["tab_history"], lang)),
         E(L.tr(P["filter"], lang)), chips,
-        "".join(page_block(pg, W, lang) for pg in pgs), whole_site(vs, W, lang), history, lang, JS, versions_history.JS)
+        "".join(page_block(pg, W, lang, dist=dist) for pg in pgs), whole_site(vs, W, lang), history, lang, JS, versions_history.JS)
 
 
 def main(snaps, dist):

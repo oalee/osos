@@ -1,0 +1,134 @@
+/* Only the two English trials load this sheet. The shared .hs draws the diagram. */
+.lp {
+  max-width: 1080px;
+  padding: 8px 18px 36px;
+  overflow-wrap: anywhere;
+}
+.lp a { text-underline-offset: .21em; scroll-margin-block: 6rem }
+.lp a:hover { text-decoration-thickness: 2px }
+.lp a:focus-visible { outline-offset: 3px }
+.lp-mast, .lp-trials, .lp-ways ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+}
+.lp-mast {
+  justify-content: space-between;
+  padding-block: 8px;
+  border-block-end: 1px solid var(--line);
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.lp-mast strong { color: var(--accent) }
+.lp-example { padding-block-start: 24px }
+.lp-example :is(h1,h2,p,blockquote) { margin: 0 }
+.lp-example h1, .lp-source h2, .lp-question { text-wrap: balance }
+.lp-example a, .lp-trials a, .lp-ways a, .lp-system > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1rem;
+  line-height: 1.35;
+  font-weight: 650;
+}
+.lp-example a { max-width: 100% }
+.lp-example .ol-kicker { color: var(--accent) }
+.lp-a h1, .lp-pair blockquote {
+  margin-block: 8px;
+  font-family: Georgia, "Liberation Serif", serif;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+/* A reads like a marked passage with a question in the margin. */
+.lp-a h1 {
+  font-size: clamp(2.15rem, 5vw, 4.1rem);
+  line-height: 1.07;
+}
+.lp-a .lp-source {
+  margin-block-start: 14px;
+  padding-inline-start: 18px;
+  border-inline-start: 3px solid var(--accent);
+}
+.lp-a .lp-source h2 {
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  line-height: 1.25;
+  margin-block-end: 8px;
+}
+.lp-a .lp-cite { margin-block-start: 12px; color: var(--muted); font-size: .9rem }
+
+/* B pairs the two passages at equal weight, in the same order on phones. */
+.lp-b h1 { max-width: 24ch }
+.lp-pair {
+  margin-block-start: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.lp-pair > div { padding: 14px 16px 4px }
+.lp-pair .lp-source { background: var(--accent-bg) }
+.lp-pair p { margin-block-start: 6px; font-size: .95rem }
+.lp-pair blockquote {
+  font-size: clamp(1.45rem, 3vw, 2.25rem);
+  line-height: 1.15;
+  margin-block-end: 0;
+}
+.lp-b .lp-question {
+  margin-block-start: 20px;
+  font-size: clamp(1.125rem, 2vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.lp-action { margin-block-start: 8px }
+.lp-a .lp-action {
+  margin-block-start: 20px;
+  padding: 15px 18px 12px;
+  background: var(--accent-bg);
+  border-radius: 8px;
+}
+.lp-system, .lp-ways {
+  margin-block-start: 32px;
+  padding-block-start: 24px;
+  border-block-start: 1px solid var(--line);
+}
+.lp-system h2, .lp-ways h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.5rem, 4vw, 1.875rem);
+  line-height: 1.2;
+}
+.lp-ways ul { padding: 0; margin: 0; list-style: none }
+.lp-trials { margin-block: 24px 12px; border-block-start: 1px solid var(--line) }
+
+/* Leave the two rows of phone navigation clear on short screens. */
+@media (max-width: 779px) and (max-height: 760px) {
+  .lp { padding-block-start: 0 }
+  .lp-mast { padding-block: 4px }
+  .lp-example { padding-block-start: 12px; font-size: 1rem; line-height: 1.4 }
+  .lp-a .lp-source, .lp-a .lp-action, .lp-pair, .lp-b .lp-question { margin-block-start: 10px }
+  .lp-a .lp-action, .lp-pair > div { padding: 8px 12px 0 }
+  .lp-pair p, .lp-pair blockquote { margin-block-start: 3px }
+  .lp-b .lp-question { font-size: 1.0625rem }
+  .lp-b .lp-claim p { display: none }
+}
+
+@media (min-width: 780px) {
+  .lp { padding: 16px 32px 48px }
+  .lp-mast { padding-block: 14px }
+  .lp-example { padding-block-start: 40px }
+  .lp-a .lp-example, .lp-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lp-a .lp-example { grid-template-columns: 1.35fr 1fr; gap: 32px 5% }
+  .lp-a .lp-source { align-self: center; margin: 0; padding-inline-start: 28px }
+  .lp-a .lp-action { grid-column: 1 / -1; margin: 0; padding: 18px 24px 12px }
+  .lp-pair { margin-block-start: 24px }
+  .lp-pair > div { display: flex; flex-direction: column; padding: 24px 30px 16px }
+  .lp-pair blockquote { margin-block-end: 20px }
+  .lp-pair a { align-self: flex-start; margin-block-start: auto }
+  .lp-b h1 { max-width: none }
+  .lp-b .lp-question { margin-block-start: 24px }
+}

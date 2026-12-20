@@ -1,0 +1,30 @@
+# English design trials only. Both passages and the citation must still match
+# the public reader. The question comes from the source check in First contributions.
+en:
+  dir: ltr
+  designs:
+    a:
+      label: Trial A
+      title: Start with a claim
+      prompt: Does the source cover rejected papers?
+      context: The draft quotes eLife’s editors saying that reviews are “{excerpt}”.
+    b:
+      label: Trial B
+      title: Compare the wording
+      prompt: Can you tell why a paper was rejected?
+      context: On peer reviews, as quoted in the draft
+  draft: A claim from an AI draft
+  paper: Open science as civic technology
+  claim: A rejected paper leaves no public trace of why.
+  paragraph: Read the paragraph in section 3.3
+  source: Peer review without gatekeeping
+  citation: Source 12 · eLife
+  excerpt: discarded once a decision is made
+  compare: Could the reasons be public even if the reviews aren’t?
+  check: Suggest a source or a narrower claim.
+  copy: Sign in to edit a private copy
+  ways: Ways to take part
+  film: Watch the introduction
+  trials: Landing page trials
+  live: Live page
+  versions: Versions
