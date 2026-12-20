@@ -15,7 +15,7 @@ def run(ctx):
     assert response.status == 403 and "Fixture sentinel" not in response.text()
     a = ctx.sign("Ola Owner")
     response = a.request.post(ctx.origin + "/api/changedecide",
-                              headers={"Authorization": "Bearer agent.fixture", "X-OSOS-Editor": "1"},
+                              headers={"Authorization": "Bearer agent.fixture", "X-OSOS-Editor": "1", "Origin": ctx.origin},
                               data={"id": ctx.f.fid, "status": "accepted", "tids": ["s12345"]})
     assert response.status == 403 and "draft-only" in response.text()
     b.click("#btn-more")
