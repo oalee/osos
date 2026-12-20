@@ -7,14 +7,19 @@ Usage:
                          clients to DIST/en/_app/. The page is NOT linked from the navigation and asks search
                          engines not to index it. The build hook tools/build_hooks/zzzzzzzzzzzzzz-time-view.sh calls this
                          only when OSOS_TIME_VIEW=1 (off until a person has reviewed the sources).
+                         OSOS_TIME_STORY=1 also includes the guided English readings.
   time_view.py --check   validate the data file (ids, lanes, links from earlier to later, a source for every moment and link,
                          both languages present); exit 1 on an error
 
-The page without scripts is the dated list: every moment with its text, its links and its sources, in order of time. With
+Without scripts, the maps show the dated list and Story shows the complete readings with links to that list. With
 shell/timeview.js the same moments are drawn left to right on a time axis (also in Farsi: only the text is right to left).
 """
 import html, json, os, shutil, sys
 import yaml
+if __package__:
+    from . import time_story
+else:
+    import time_story
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "site", "map", "history.yml")
@@ -145,7 +150,7 @@ def check(d):
         missing -= {p + k for p in ("link_", "verb_") for k in LINK_KINDS}
         if missing:
             errs.append("words.%s differs from words.en: %s" % (lg, sorted(missing)))
-    return errs
+    return errs + time_story.check(d, languages)
 
 
 def people_ids():
@@ -193,6 +198,11 @@ def page(d, lang, *, suffix="", design="lanes", guide=""):
              links=[l for l in d["links"] if lang in languages(l)])
     W = d["words"][lang]
     rtl = lang == "fa"
+    if design == "story":
+        if not time_story.enabled(d, lang):
+            raise ValueError("Story is unavailable for this build")
+        body = time_story.render(d, lang, f"/{lang}/{SLUG}/", MAP_TEXT[lang], when, dg)
+        return document(lang, W, body, design, suffix)
     lanes = {l["id"]: l for l in d["lanes"]}
     ms = sorted([m for m in d["moments"] if m.get("year") is not None], key=lambda m: (m["year"], m["id"]))
     undated = [m for m in d["moments"] if m.get("year") is None]
@@ -220,13 +230,17 @@ def page(d, lang, *, suffix="", design="lanes", guide=""):
         nodes=[dict(id=m["id"], lane=m["lane"], y=m["year"], n=m["short"][lang],
                     place=(m.get("place") or {}).get(lang), w=when(lang, W, m), k=m.get("weight", 2), st=W["status_" + m["status"]]) for m in ms],
         links=[dict(f=l["from"], t=l["to"], k=l["kind"], d=bool(l.get("disputed"))) for l in d["links"]])
+    tabs = f"""<div class="tv-tabs" hidden>
+    <button class="tv-tab" data-view="time" aria-pressed="true">{E(ui.get("map_tab", W["tab_time"]))}</button>
+    <button class="tv-tab" data-view="list" aria-pressed="false">{E(ui.get("list_tab", W["tab_list"]))}</button>
+  </div>"""
+    if design == "lanes" and time_story.enabled(d, lang):
+        tabs = (f'<div class="tv-views">{tabs}<a class="tv-story" href="/{lang}/{SLUG}/design/story/">'
+                f'{E(time_story.WORDS[lang]["name"])}</a></div>')
     hero = f"""
 <header class="tv-hero">
   <h1>{E(W["h1"])}</h1>
-  <div class="tv-tabs" hidden>
-    <button class="tv-tab" data-view="time" aria-pressed="true">{E(ui.get("map_tab", W["tab_time"]))}</button>
-    <button class="tv-tab" data-view="list" aria-pressed="false">{E(ui.get("list_tab", W["tab_list"]))}</button>
-  </div>
+  {tabs}
 </header>
 """
     options = "".join(f'<option value="{E(l["id"])}">{E(l["short"])}</option>' for l in data["lanes"])
@@ -293,12 +307,25 @@ def page(d, lang, *, suffix="", design="lanes", guide=""):
   </section>
 </section>
 <p class="tv-foot">{E(W["foot"])}</p>"""
+    return document(lang, W, body, design, suffix, data)
+
+
+def document(lang, W, body, design, suffix, data=None):
+    rtl = lang == "fa"
+    routes = design in ("tree", "metro")
+    client = "time-story" if design == "story" else "timeview"
+    extra = "time-explorer" if routes else ("time-story" if design == "story" else "")
+    payload = ""
+    if data is not None:
+        encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        payload = f'<script type="application/json" id="tv-data">{encoded}</script>'
+    alternates = (lang,) if design == "story" else LANGS
     return PAGE % dict(lang=lang, dir="rtl" if rtl else "ltr", title=E(W["title"]), desc=E(W["lead"]), body=body,
                        font='<link rel="stylesheet" href="/assets/vazirmatn.css">\n' if rtl else "",
-                       routes='<script src="/en/_app/time-explorer.js" defer></script>' if design != "lanes" else "",
-                       extra_css='<link rel="stylesheet" href="/en/_app/time-explorer.css">' if design != "lanes" else "",
-                       others="".join(f'<link rel="alternate" hreflang="{l}" href="/{l}/{SLUG}/{suffix}">' for l in LANGS),
-                       data=json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
+                       routes='<script src="/en/_app/time-explorer.js" defer></script>' if routes else "",
+                       extra_css=f'<link rel="stylesheet" href="/en/_app/{extra}.css">' if extra else "",
+                       others="".join(f'<link rel="alternate" hreflang="{l}" href="/{l}/{SLUG}/{suffix}">' for l in alternates),
+                       data=payload, client=client)
 
 
 PAGE = """<!DOCTYPE html>
@@ -320,8 +347,8 @@ PAGE = """<!DOCTYPE html>
 <main class="tv-page" id="main">
 %(body)s
 </main>
-<script type="application/json" id="tv-data">%(data)s</script>
-%(routes)s<script src="/en/_app/timeview.js" defer></script>
+%(data)s
+%(routes)s<script src="/en/_app/%(client)s.js" defer></script>
 </body>
 </html>
 """
@@ -347,7 +374,10 @@ def build(dist):
                 target.write(document)
             made.append(url)
     os.makedirs(os.path.join(dist, "en", "_app"), exist_ok=True)
-    for f in ("timeview.css", "timeview.js", "time-explorer.css", "time-explorer.js"):
+    assets = ["timeview.css", "timeview.js", "time-explorer.css", "time-explorer.js"]
+    if any(url.endswith("/design/story/") for url in made):
+        assets.extend(["time-story.css", "time-story.js"])
+    for f in assets:
         shutil.copy(os.path.join(ROOT, "shell", f), os.path.join(dist, "en", "_app", f))
     return made
 

@@ -504,6 +504,8 @@
     }
     const language = $('#ob-lang');
     if (language) language.hash = hash;
+    const story = $('.tv-story');
+    if (story) story.hash = selected && !stress ? '#at=' + selected.id : '';
     for (const link of document.querySelectorAll('.ob-designs a[data-design]')) link.hash = hash;
   }
   const spanYears = (a, b) => project(b, stops, years) - project(a, stops, years);

@@ -9,6 +9,9 @@ html[lang=fa] .tv-page{font-family:Vazirmatn,Tahoma,system-ui,sans-serif}
 .tv-hero h1{font-size:clamp(25px,3vw,36px);line-height:1.25;margin:0;letter-spacing:-.025em}
 html[lang=fa] .tv-hero h1{letter-spacing:normal}
 .tv-tabs{gap:8px}
+.tv-views,.tv-story{display:flex;align-items:center}
+.tv-story{margin-inline-start:8px;padding:4px 12px;min-height:44px;background:var(--accent-bg);color:var(--accent);border-radius:8px;font-size:15px;font-weight:650;text-decoration:none}
+.tv-story:hover{text-decoration:underline}
 .tv-tab{border:0;border-bottom:2px solid transparent;color:var(--muted);background:none;font-size:15px;padding:6px}
 .tv-tab[aria-pressed=true]{color:var(--accent);border-color:currentColor;font-weight:650}
 .tv-hint,.tv-legend,.tv-draft,.tv-foot,.tv-stress{color:var(--muted);font-size:15px;margin:0}

@@ -21,7 +21,7 @@ NAMES = ('tree', 'lanes', 'metro')
 BASE = '/{}/science-through-time/'
 
 
-def fixtures():
+def fixtures(*, story="0"):
     # Exercise build() without a staging tree, temporary files or network.
     files = {}
 
@@ -39,7 +39,7 @@ def fixtures():
     def copy(src, dest):
         files[dest.removeprefix('/fixture')] = Path(src).read_text()
 
-    with patch.dict(os.environ, OSOS_TIME_VIEW='1'), patch.object(time_view, 'load', return_value=data), \
+    with patch.dict(os.environ, OSOS_TIME_VIEW='1', OSOS_TIME_STORY=story), patch.object(time_view, 'load', return_value=data), \
          patch.object(time_view, 'open', Output, create=True), patch.object(time_view.os.path, 'isdir', return_value=True), \
          patch.object(time_view, 'people_ids', return_value=people), \
          patch.object(time_view.os, 'makedirs'), patch.object(time_view.shutil, 'copy', copy):
