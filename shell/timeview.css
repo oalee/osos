@@ -14,7 +14,7 @@ html[lang=fa] .tv-hero h1{letter-spacing:normal}
 .tv-hint,.tv-legend,.tv-draft,.tv-foot,.tv-stress{color:var(--muted);font-size:15px;margin:0}
 .tv-hint{margin-bottom:14px}
 .tv-field{gap:10px;font-size:14px;color:var(--muted)}
-.tv-subject,.tv-tool{border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);min-height:44px}
+.tv-subject,.tv-tool{border:1px solid var(--muted);border-radius:8px;background:var(--panel);color:var(--text);min-height:44px}
 .tv-subject{font:inherit;font-weight:bold;font-size:16px;padding:4px 10px;max-width:100%}
 .tv-subject:hover,.tv-tool:hover:enabled{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
 .tv-tool{padding:3px 8px;font-size:21px}
@@ -66,7 +66,7 @@ html[lang=fa] .tv-hero h1{letter-spacing:normal}
 .tv-n.current .tv-lb b{color:inherit}
 .tv-n.rel .tv-lb{background:var(--accent-bg);text-align:center;padding-block:2px}
 .tv-n.current .tv-dot{box-shadow:0 0 0 4px var(--panel),0 0 0 6px var(--accent)}
-.has-sel .tv-n:not(.rel,[aria-pressed=true],:hover,:focus-visible){opacity:.42}
+.has-sel .tv-n:not(.rel,[aria-pressed=true],:hover,:focus-visible) b{color:var(--muted)}
 .tv-e{fill:none;stroke:var(--accent);stroke-width:2}
 .tv-e-challenged{stroke:var(--warn);stroke-dasharray:1.5 4.5;stroke-linecap:round}
 .tv-e-accepted_later{stroke-dasharray:7 5}
@@ -133,9 +133,14 @@ html[dir=rtl] .tv-eh{letter-spacing:0;text-transform:none;font-size:16px}
 .tv-stress{color:var(--warn);margin-bottom:10px}
 @media (max-width:1000px){
   .tv-card{position:fixed;overflow:auto;overscroll-behavior:contain;inset:auto 0 0;z-index:1010;max-height:42dvh;width:100%;padding-bottom:calc(18px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;box-shadow:0 -4px 30px #0002}
+  /* Let keyboard users leave the sheet without covering later controls. */
+  .tv-page:has(:focus-visible) .tv-card:not(:focus-within){position:static;max-height:none}
   .tv-card a{display:inline-flex;align-items:center;min-height:44px;max-width:100%}
   .tv-card .tv-cbody,.tv-card .tv-cbar{max-width:640px;margin:auto}
   .tv-page:has(.tv-card:not([hidden])){padding-bottom:50dvh}
+}
+@media (max-width:1000px) and (max-height:500px){
+  .tv-card{position:static;max-height:none}
 }
 @media (max-width:760px){
   .tv-page{padding-inline:12px}
