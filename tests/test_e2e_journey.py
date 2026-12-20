@@ -85,7 +85,12 @@ class Journey(unittest.TestCase):
             self.assertEqual(page.html["data-theme"], theme)
             self.assertTrue(page.select_one('link[rel="stylesheet"][href="/topbar.css"]'))
             self.assertEqual(page.select_one("#paper-bar")["data-paper"], walk.SLUG)
-            self.assertEqual(len(page.select("#reading p")), 3)
+            self.assertEqual(len(page.select('#reading p[id^="p-"]')), 3)
+            menu = page.select_one(f"#{walk.ANCHOR} + .rp-note")
+            for kind in ("source", "ask", "problem"):
+                choice = menu.select_one(f'a[href*="do={kind}"]')
+                self.assertIn("Off for now", choice.text)
+                self.assertTrue(choice["href"].startswith("/en/contribute/"))
             self.assertNotIn(walk.FID, str(page))
             self.assertNotIn(str(walk.WORK), str(page))
 

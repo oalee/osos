@@ -244,6 +244,10 @@ def submission_panel(store, user, lang, t, api_error):
             state = t("Waiting for the author to review your proposal.")
         else:
             state = ' · '.join(labels[key] for key in labels if any(p["state"] == key for p in parts))
+        reasons = dict.fromkeys(p["reason"] for p in parts
+                                if p["state"] in ("partial", "declined") and p.get("reason"))
+        if lang == "en" and reasons:
+            state += ' · ' + ' · '.join('<bdi>' + esc(reason) + '</bdi>' for reason in reasons)
         slug = spaces[project]["slug"]
         if result.get("number"):
             href = f'/edit/{lang}/papers/{slug}/changes/{result["number"]}/'
@@ -902,7 +906,29 @@ def page(request, route, store, api_error):
                 body += (f'<p><a href="/edit/?write&amp;lang={lang}#section={section}">' +
                          t("Open private section draft") + ' · <bdi>' + esc(room["paper"]) +
                          '</bdi> · <bdi>' + esc(room["title"]) + '</bdi></a></p>')
+        saved, available = [], []
+        for _, space in contributions.copy_spaces(store, user):
+            slug = esc(space["slug"])
+            if fa:
+                body += (f'<p><a href="/edit/#fork={slug}&amp;lang={lang}">' +
+                         t("Make or open my copy", "ساختن یا باز کردن نسخهٔ من") + f' · <bdi>{esc(space["label"])}</bdi></a></p>')
+                continue
+            info = store.copy_info(user, space["slug"])
+            existing = info and info["copy"]
+            label = t("Go to my copy") if existing else t("Make my copy")
+            item = f'<a href="/edit/#fork={slug}&amp;lang={lang}">{label} · <bdi>{esc(space["label"])}</bdi></a>'
+            if existing:
+                base = store.copies.get(existing, {}).get("base_version")
+                version = space.get("released_version")
+                if type(base) is int and type(version) is int and 0 < base < version:
+                    message = t("Your copy started at version %d. See what changed through version %d.") % (base, version)
+                    item += f' <a href="/en/papers/{slug}/versions/#v{version}">{message}</a>'
+            (saved if existing else available).append(f'<li>{item}</li>')
+        if saved:
+            body += '<section id="copies"><h2>' + t("My saved copies") + '</h2><ul>' + ''.join(saved) + '</ul></section>'
         body += submission_panel(store, user, lang, t, api_error)
+        if available:
+            body += '<details><summary>' + t("Papers I can copy") + '</summary><ul>' + ''.join(available) + '</ul></details>'
         body += assistant_drafts.panel(store, user, t, form_html)
         if report_panel.enabled(store):
             body += report_panel.panel(store, user, form_html)
@@ -925,10 +951,6 @@ def page(request, route, store, api_error):
                 if safety.admin(user) or safety.role(db, user["id"]):
                     body += "<p>" + link("safety", t("Safety")) + "</p>"
             body += "<p>" + link("report", t("Check a report or appeal a decision")) + "</p>"
-        for _, space in contributions.copy_spaces(store, user):
-            slug = esc(space["slug"])
-            body += (f'<p><a href="/edit/#fork={slug}&amp;lang={lang}">' +
-                     t("Make or open my copy", "ساختن یا باز کردن نسخهٔ من") + f' · <bdi>{esc(space["label"])}</bdi></a></p>')
         if user["test"]:
             body += '<strong>' + t("Test account", "حساب آزمایشی") + '</strong>'
         if held_profile and held_profile[0]:
@@ -1073,6 +1095,7 @@ def personal_inbox(store, user, t, lang):
         if project not in spaces:
             continue
         title = esc(spaces[project]["label"])
+        next_step = ""
         if kind == "proposal":
             if project not in copies:
                 continue
@@ -1091,9 +1114,12 @@ def personal_inbox(store, user, t, lang):
                 if change.get("number") and features.enabled(store.cfg, "proposal_pages"):
                     url = f'/edit/{lang}/papers/{sp["slug"]}/changes/{change["number"]}/'
                     title = f'<a href="{url}">{title}</a>'
+            if (lang == "en" and state in ("rejected", "declined", "partial", "returned")
+                    and (info := store.copy_info(user, sp["slug"])) and info["copy"]):
+                next_step = f'<a href="/edit/#fork={esc(sp["slug"])}&amp;lang={lang}">' + t("Revise my copy") + '</a>'
         label = {"held": t("Waiting for a first look"), "returned": t("Changes requested"),
                  "open": t("Waiting for review"), "partial": t("Accepted in part")}.get(state, t(state.capitalize()))
-        body += f'<article><h2>{title}</h2><p>{label}</p><p dir="auto">{esc(reason or "")}</p></article>'
+        body += f'<article><h2>{title}</h2><p>{label}</p><p dir="auto">{esc(reason or "")}</p>{next_step}</article>'
     return body or "<p>" + t("No contributions yet.") + "</p>"
 
 

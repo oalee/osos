@@ -123,6 +123,10 @@ def paragraph_actions(article, url):
         labels = CONTRIBUTE["en"]["forms"]["note"]
         attributes = f' data-fix="{esc(labels["fixed"])}" data-thanks="{esc(labels["thanks"])}" data-reader="{esc(labels["reader"])}"'
     actions_here = ('error', 'wording', 'source')
+    door = CONTRIBUTE['en']['door']
+    # The question form only accepts Farsi. Keep English readers on the guide.
+    other = {key: door['tiles'][tile]['rows'][key] for key, tile in
+             (('ask', 'questions'), ('problem', 'bring'))}
     closed = CONTRIBUTE['en']['door']['chip']['off']
     public = any(key in kinds and not (key == 'error' and pilot) for key in actions_here)
     state = READING['note_state'].format(state=closed)
@@ -148,6 +152,8 @@ def paragraph_actions(article, url):
             else:
                 label += ' · ' + CONTRIBUTE['en']['door']['chip']['open']
             links.append(link(context('en', key, place, kinds, pilot=pilot), label))
+        for key, label in other.items():
+            links.append(link(context('en', key, place, ()), label + ' · ' + closed))
         name = READING['paragraph'].format(n=ordinal)
         return (match[0] + f'<div class="rp-note" data-pagefind-ignore{marker}>'
                 f'<details class="rp-options"><summary><span aria-hidden="true">{esc(READING["contribute"])}</span>'

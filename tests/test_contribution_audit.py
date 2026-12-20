@@ -75,7 +75,7 @@ class Entry(unittest.TestCase):
         for enabled in (set(), {"source"}, {"wording", "error", "source"}):
             with patch.object(papers, "live_kinds", return_value=enabled):
                 group = doc(papers.paragraph_actions(passage, door.notes.PAPER)).select_one(".rp-note")
-            self.assertEqual(len(group.select("a")), 3)
+            self.assertEqual(len(group.select("a")), 5)
             for a in group.select("a"):
                 url = urlsplit(a["href"])
                 query = parse_qs(url.query)

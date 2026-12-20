@@ -61,6 +61,7 @@ class Opening(unittest.TestCase):
         for path in (PAGE, "/account/"):
             html = self.writer.send(path)[2]
             self.assertEqual(html.count(CREDIT), 1)
+            self.assertEqual(html.count("Thank you for improving the paper."), 1)
             self.assertIn("Accepted in part", html)
             self.assertIn("when we next publish updated profiles on the site", html)
             self.assertNotIn(CREDIT, self.owner.send(path)[2])
@@ -115,6 +116,34 @@ class Opening(unittest.TestCase):
         result = self.writer.send("/api/copy", data, prefix="/edit", editor=True)
         self.assertEqual(result[0], code, result[2])
         return result[2]
+
+    def test_returning_after_group_decline(self):
+        f = self.fixture
+        ticket = f.submit("green")["id"]
+        f.moderate(ticket)
+        threads = f.f.threads[FID]
+        parts = proposals.parts(threads, threads[ticket])
+        self.assertEqual(len(parts), 2)
+        data = dict(id=FID, tids=[p["id"] for p in parts], status="rejected",
+                    shown={p["id"]: p["new_plain"] for p in parts}, reason=DECLINE)
+        result = self.owner.send("/api/changedecide", data, prefix="/edit", editor=True)
+        self.assertEqual(result[0], 200, result[2])
+        self.assertEqual(f.f.text[FID], journey.BASE)
+        self.assertEqual(f.f.drafts["green"], "A green bird.\n\nAnother small bird.")
+        self.assertEqual([p["reason"] for p in parts], [DECLINE, DECLINE])
+        f.f.c["base_version"] = 1
+        account = soup(self.writer.send("/account/")[2])
+        self.assertEqual(account.select_one("#copies a")["href"], "/edit/#fork=first&lang=en")
+        self.assertIn("version 4", account.select_one("#copies").text)
+        self.assertEqual(account.select_one("#submissions").text.count(DECLINE), 1)
+        self.assertNotIn(CREDIT, account.text)
+        self.assertIn("Revise my copy", self.writer.send("/account/inbox/")[2])
+        receipt = self.writer.send(PAGE)[2]
+        self.assertIn("Unchanged declined edits are left out", receipt)
+        self.assertIn("#copy=first", receipt)
+        self.assertNotIn("Revise my copy", self.owner.send(PAGE)[2])
+        with patch.object(f.store, "copy_info", return_value={"copy": None}):
+            self.assertNotIn("Revise my copy", self.writer.send(PAGE)[2])
 
     def test_return_requires_wording_or_private_reply(self):
         f = self.fixture

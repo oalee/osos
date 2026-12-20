@@ -1,5 +1,7 @@
 // Only the inbox is bilingual. Submitted text keeps its original language.
 const words = {
+  oldest: ['Oldest first'], largest: ['Largest group first'], select: ['Select'],
+  reviewSelected: ['Review selected'], sharedReason: ['Everyone in this selection will get the same reason.'],
   combine: ['Combine'], keepItem: ['Problem or idea to keep'],
   overdue: ['Overdue'], groups: ['Review groups'], assignTo: ['Profile address or area of work'],
   findingImage: ['Private screenshot or sketch'],
@@ -96,9 +98,10 @@ export function forYou({ api, el, wordParts, navigate, name, fa, count, review }
     const list = el('div', { class: 'fy-list' });
     const pane = el('section', { class: 'fy-detail', tabindex: '-1', 'aria-label': 'Review' });
     const footer = el('footer', {}, w('delivery') + ' ' + data.next_day + ' ' + data.next + ' UTC.');
+    const oldest = rows.reduce((day, row) => !day || row.day < day ? row.day : day, '');
     const area = el('div', { class: 'fy-work', lang: 'en', dir: 'ltr' },
       line((data.errors.length ? 'Count unavailable' : waitingCount() + ' waiting') + ' · ' + data.late + ' past the ' + data.days + '-day promise' +
-        (rows.length ? ' · oldest ' + rows[0].day : '')),
+        (oldest ? ' · oldest ' + oldest : '')),
       el('div', { class: 'fy-columns' }, lanes, list, pane), footer);
     for (const [key, title] of [['reviews', w('answerReviews')], ['results', w('assessResults')]]) {
       const n = data.paper_reports?.[key];
@@ -143,14 +146,23 @@ export function forYou({ api, el, wordParts, navigate, name, fa, count, review }
         button('Undo', () => send(footer, { undo: job.operation }))));
     }
     for (const key of data.lanes) {
-      const b = button((key === 'Past promise' ? w('overdue') : key) + ' ' + counts(key), () => { lane = key; draw(); });
+      const b = button((key === 'Past promise' ? w('overdue') : key) + ' ' + counts(key), () => {
+        if (lane === key) return;
+        lane = key;
+        clearSelection();
+        draw();
+      });
       b.dataset.lane = key;
       lanes.append(b);
     }
     let selection, current, actionButtons = {};
     let aiOnly = false;
     const chosen = new Map();
-    const batchButton = button('Review selected', reviewSelection);
+    const batchButton = button(w('reviewSelected'), reviewSelection);
+    function clearSelection() {
+      chosen.clear();
+      batchButton.textContent = w('reviewSelected');
+    }
     if (data.journeys) {
       footer.append(batchButton, line('j/k move · x select · a accept · r return · d decline · m assign · u undo'));
       if (data.digest?.length) {
@@ -182,16 +194,24 @@ export function forYou({ api, el, wordParts, navigate, name, fa, count, review }
       else actionButtons[({a:'accept', r:'return', d:'decline', m:'assign'})[key]]?.click();
     };
     function toggle(row) {
+      revision++;
+      if (!current) {
+        pane.replaceChildren();
+        actionButtons = {};
+      }
       if (chosen.has(row.group)) chosen.delete(row.group);
       else chosen.set(row.group, row);
-      batchButton.textContent = 'Review selected (' + chosen.size + ')';
+      batchButton.textContent = w('reviewSelected') + ' (' + chosen.size + ')';
       const tick = list.querySelector('[data-group="' + row.group + '"]');
       if (tick) tick.checked = chosen.has(row.group);
     }
+    let revision = 0;
     async function reviewSelection() {
+      const request = ++revision;
       const selected = [...chosen.values()];
       if (!selected.length) return;
       current = selection = null;
+      actionButtons = {};
       const batch = [];
       const items = [];
       let actions = selected[0].batch;
@@ -206,27 +226,32 @@ export function forYou({ api, el, wordParts, navigate, name, fa, count, review }
           actions = actions.filter(x => row.batch.includes(x) && detail.actions.includes(x));
         }
       } catch { problem(pane); return; }
-      if (selection || version !== generation) return;
+      if (request !== revision || selection || version !== generation) return;
       if (items.length > 50) actions = actions.filter(x => !['decline','return'].includes(x));
       show({kind:'Selected',size:items.length}, {items, actions, recommend, batch, source:'note',
         reasons:data.reasons});
     }
-    function draw() {
+    function draw(focus) {
+      revision++;
       current = selection = null;
       actionButtons = {};
       for (const b of lanes.children) b.setAttribute('aria-pressed', b.dataset.lane === lane);
       const shown = rows.filter(r => fits(r, lane) && (!aiOnly || r.ai));
+      // Preserve the server's priority for name removal requests.
       if (largest) shown.sort((a, b) => b.size - a.size);
-      const sort = button(largest ? 'Largest group first' : 'Oldest first', () => { largest = !largest; draw(); });
+      const sort = button(w(largest ? 'largest' : 'oldest'), () => {
+        largest = !largest;
+        draw('sort');
+      });
       list.replaceChildren(el('div', { class: 'fy-sort' }, shown.length + ' groups', sort));
       if (rows.some(row => row.ai)) {
         const filter = button(w(aiOnly ? 'allGroups' : 'aiOnly'), () => {
           aiOnly = !aiOnly;
-          chosen.clear();
-          batchButton.textContent = 'Review selected';
-          draw();
+          clearSelection();
+          draw('filter');
         });
         list.children[0].append(filter);
+        if (focus === 'filter') filter.focus();
       }
       pane.replaceChildren(line(shown.length ? 'Open a group to review it.' : 'Nothing waiting here.'));
       if (!waitingCount() && !data.errors.length) pane.replaceChildren(line('Nothing is waiting.' +
@@ -240,12 +265,13 @@ export function forYou({ api, el, wordParts, navigate, name, fa, count, review }
         b.append(el('span', { dir: 'auto' }, row.title),
           el('small', {}, el('bdi', {}, row.target), row.day, row.late ? w('overdue') : ''));
         if (data.journeys && row.batch.length) {
-          const tick = el('input', {type:'checkbox', 'data-group':row.group, checked:chosen.has(row.group), onchange:() => toggle(row)});
+          const tick = el('input', {type:'checkbox', 'aria-label':[w('select'), row.kind, row.title, row.day].join(' '), 'data-group':row.group, checked:chosen.has(row.group), onchange:() => toggle(row)});
           list.append(el('label', {}, tick, ' Select ' + row.kind));
         }
         list.append(b);
       }
       list.scrollTop = 0;
+      if (focus === 'sort') sort.focus();
     }
     function fields(block, item) {
       const pair = wordParts && [['before','after'], ['old_plain','new_plain'], ['old','new']]
@@ -326,6 +352,7 @@ export function forYou({ api, el, wordParts, navigate, name, fa, count, review }
           const required = !coded && (detail.source === 'support' || ['decline', 'return'].includes(action) || detail.source === 'report' || ['code', 'fault'].includes(row.kind));
           const reason = el('select', {}, el('option', { value: '' }, 'Choose a reason'),
             ...detail.reasons.map(x => el('option', {value:x}, x.replaceAll('-', ' '))));
+          if (coded && row.size > 1) form.append(line(w('sharedReason')));
           if (coded) form.append(el('label', {}, 'Reason (required)', reason));
           const note = el('textarea', { maxlength: '300', rows: '3', dir: 'auto' });
           const label = detail.source === 'support' ? 'Private reply on the receipt (required)' : ({merge:w('keepItem'), remove:'Changed page links, separated by spaces',
