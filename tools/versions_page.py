@@ -205,6 +205,8 @@ main .chip{border-radius:999px}
 #sitelist li.v:not([hidden]){display:flex;gap:1rem;align-items:center;justify-content:space-between}
 #sitelist li.v>div{flex:1}
 main a{color:var(--ol-accent);text-underline-offset:.2em}
+.tabs button:focus-visible,.pgblock:focus-visible,#th:focus-visible{outline:3px solid var(--ol-accent);outline-offset:3px}
+.pgblock,#th{scroll-margin-block-start:8rem}
 .steward{border-inline-start:4px solid var(--ol-accent);padding:.2rem .9rem;margin:1rem 0}
 @media(max-width:560px){#sitelist li.v:not([hidden]){flex-direction:column;align-items:stretch}}
 """
@@ -240,8 +242,8 @@ def render(lang, W, pgs, vs, history="", *, dist=None):
             '<link rel="alternate" hreflang="en" href="/versions/"><link rel="alternate" hreflang="fa" href="/fa/versions/">'
             '%s<style>%s</style></head><body>%s<main>'
             '<h1 class="ol-h1">%s</h1><p class="ol-lead">%s <a href="#p-site">%s</a></p><div class="steward"><p>%s <a href="/%s/dashboard/">%s</a></p></div>'
-            '<div class="tabs" role="tablist"><button type="button" role="tab" data-tab="list" aria-selected="true">%s</button><button type="button" role="tab" data-tab="history" aria-selected="false">%s</button></div>'
-            '<section id="tab-list"><div class="chips" role="group" aria-label="%s">%s</div>%s%s</section>%s'
+            '<div class="tabs" role="tablist"><button type="button" role="tab" id="list-tab" aria-controls="tab-list" data-tab="list" aria-selected="true">%s</button><button type="button" role="tab" aria-controls="tab-history" data-tab="history" aria-selected="false">%s</button></div>'
+            '<section id="tab-list" role="tabpanel" aria-labelledby="list-tab"><div class="chips" role="group" aria-label="%s">%s</div>%s%s</section>%s'
             '<script>var LANGROOT="/%s/";%s</script><script>%s</script><script src="/osos-version-bar.js" defer></script></main></body></html>') % (
         lang, "rtl" if lang == "fa" else "ltr", E(L.tr(P["title"], lang)),
         topbar_nav.nav(lang, dist) + topbar_nav.TAG + topbar_nav.DOORS_TAG, CSS, topbar_nav.fallback(lang),

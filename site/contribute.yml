@@ -41,6 +41,10 @@ en:
     activity: Activity
     changed: This draft differs from version {n}. Use the PDF when citing it.
     fixed: Version {n}
+    projects: Projects
+    questions: Questions
+    editions: Paper editions
+    citation_help: Use a numbered edition for citations when available. Site versions track website changes.
     untagged: No fixed version to cite yet
     compare: Compare v{old} and v{new}
     cite: Cite version {n}

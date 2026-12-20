@@ -39,10 +39,13 @@ body.pjfind{padding-bottom:24px}
 
 /* switch, chips, detail */
 .pj-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:6px 0 14px}
-.pj-sw{display:inline-flex;gap:6px}
-.pj-chips{display:flex;gap:6px;align-items:center;max-width:100%;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.pj-sw{display:inline-flex;flex-wrap:wrap;gap:6px}
+.pj-chips{display:flex;gap:6px;align-items:center;max-width:100%;flex-wrap:wrap;padding-block:4px}
 .pj-chips>*{flex:0 0 auto}
-.pj-ctl .pchip2{min-height:44px}
+.pj-ctl .pchip2:focus-visible{outline:3px solid var(--ol-accent);outline-offset:2px}
+.pj-ctl .pchip2{min-height:44px;cursor:pointer}
+.pj-ctl .pchip2[aria-pressed=true],.pj-ctl .pchip2[aria-current=true]{background:var(--ol-accent);color:var(--ol-accent-ink);border-color:var(--ol-accent);font-weight:650}
+.pj-examples{max-inline-size:68ch;font-size:.95rem;line-height:1.55;margin-block:.5rem 1rem}
 
 /* groups and cards */
 .pgrp{margin:0 0 22px}
