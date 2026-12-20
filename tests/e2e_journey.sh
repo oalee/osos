@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Run tests/e2e_journey.sh step1 run-one from the integrated checkout.
+# Run tests/e2e_journey.sh step4 run-one for the signed-in error pilot.
 # The second argument is a screenshot directory under the scratch root.
 # Each run gets a new directory so earlier evidence survives reruns.
 # Requires the cached osos-pw image, host Caddy, PyYAML and editor dependencies.
@@ -9,10 +10,11 @@ set -euo pipefail
 umask 077
 cd "$(git rev-parse --show-toplevel)"
 scratch=/home/al/claude/osos-scratch-e2ejourney
-if [[ $# != 2 || $1 != step1 ]]; then
-    echo "Usage: tests/e2e_journey.sh step1 SCREENSHOT_DIRECTORY" >&2
+if [[ $# != 2 || ($1 != step1 && $1 != step4) ]]; then
+    echo "Usage: tests/e2e_journey.sh {step1|step4} SCREENSHOT_DIRECTORY" >&2
     exit 2
 fi
+if [[ $1 == step4 ]]; then scratch=/home/al/claude/osos-scratch-e2estep4; fi
 shots=$2
 [[ $shots == /* ]] || shots=$scratch/$shots
 shots=$(realpath -m -- "$shots")
@@ -36,7 +38,7 @@ trap 'rm -rf -- "$work"' EXIT
 mkdir "$work/src"
 # Never mount a checkout, .git, editor user files or any service directories.
 git archive "$revision" editor tools say site/people site/{people-of-science,code-guide}.yml \
-    site/{contribute,chipin}.yml shell/{look,papers,paper-bar}.css shell/paper-bar.js \
+    site/{contribute,chipin}.yml shell/{topbar,look,papers,paper-bar,paper-versions}.css shell/{paper-bar,papers}.js \
     docs/design/opening-plan.md tests/{pw_collab_journey,e2e_journey}.py |
     tar -xf - -C "$work/src"
 mkdir -p "$work/src/editor/node_modules" "$shots"
