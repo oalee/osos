@@ -26,6 +26,9 @@ def download(store, user, lang):
         renamed, _, prefs = identity.settings(db, uid)
         data.update(preferences=prefs, renamed=renamed)
         data["followed_pages"] = sorted(for_you.subscriptions(db, uid))
+        if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='project_starts'").fetchone():
+            data["project_proposals"] = [dict(state=state, **json.loads(content)) for state, content in db.execute(
+                "SELECT state,content FROM project_starts WHERE uid=?", (uid,))]
         source = issuer(db, uid)
         if source:
             data["invited_by"] = dict(zip(("name", "test_account", "ai_agent"), source))
@@ -71,4 +74,6 @@ def cleanup(store, uid):
             for mapping in (store.copies, store.roots, store.top_cache):
                 mapping.pop(label, None)
     with accounts.connect(write=True) as db:
+        if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='project_starts'").fetchone():
+            db.execute("DELETE FROM project_starts WHERE uid=? AND state IN ('draft','returned')", (uid,))
         db.execute("UPDATE account_settings SET cleanup_pending=0 WHERE uid=?", (uid,))
