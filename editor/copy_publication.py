@@ -138,6 +138,8 @@ def visible(store, sp, own, state="public", *, include_hidden=False):
             if state == "public" and not include_hidden and safety.blocked(db, c):
                 continue
             person = eligible(db, c["uid"], sp["label"])
+            if state == "public" and person and person.get("test"):
+                continue
             if (person and person["account"] == e["handle"] and identity.valid_handle(e["handle"])
                     and person["name"] == e["pen"] and e["version"] <= sp["released_version"]):
                 yield key, dict(c, edition=dict(e, test_account=person.get("test", False)))
