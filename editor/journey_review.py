@@ -37,7 +37,7 @@ def apply(store, user, items, job, queue):
                 if key:
                     db.execute("""INSERT OR REPLACE INTO decisions(key,actor,day,action,scope,original,delegated)
                         VALUES(?,?,?,?,?,?,?)""", (key, user["id"], day, action, item["scope"],
-                        json.dumps(raw), bool(item["scope"])))
+                        json.dumps({k: v for k, v in raw.items() if k != "screenshot_png"}), bool(item["scope"])))
                 if action == "return":
                     by_id.setdefault(raw["id"], raw.copy()).update(returned=note, returned_on=day)
                 else:

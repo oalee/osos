@@ -1,5 +1,7 @@
 // Only the inbox is bilingual. Submitted text keeps its original language.
 const words = {
+  findingImage: ['Private screenshot or sketch'],
+  findingDecision: ['Name the task or the release that fixes this problem.'],
   testAccount: ['Test account'],
   copyLooks: ['Public copies awaiting a first look'],
   askChanges: ['Ask for changes'], shortcut: ['R opens Ask for changes'],
@@ -258,6 +260,11 @@ export function forYou({ api, el, wordParts, navigate, name, fa, count, review }
       }
     }
     function field(key, value) {
+      if (key === 'screenshot_png') {
+        return el('details', {}, el('summary', {}, w('findingImage')),
+          el('img', {src: 'data:image/png;base64,' + value, alt: w('findingImage'),
+            loading: 'lazy', style: 'max-width:100%;height:auto'}));
+      }
       if (Array.isArray(value)) {
         const parts = document.createDocumentFragment();
         for (const part of value) {
@@ -314,7 +321,7 @@ export function forYou({ api, el, wordParts, navigate, name, fa, count, review }
           form.replaceChildren();
           const suggested = detail.items[0]?.recommended?.find(r => r.action === action);
           const coded = action === 'decline' && ['open', 'note'].includes(detail.source);
-          const required = !coded && (detail.source === 'support' || ['decline', 'return'].includes(action) || detail.source === 'report' || row.kind === 'code');
+          const required = !coded && (detail.source === 'support' || ['decline', 'return'].includes(action) || detail.source === 'report' || ['code', 'fault'].includes(row.kind));
           const reason = el('select', {}, el('option', { value: '' }, 'Choose a reason'),
             ...detail.reasons.map(x => el('option', {value:x}, x.replaceAll('-', ' '))));
           if (coded) form.append(el('label', {}, 'Reason (required)', reason));
@@ -323,6 +330,7 @@ export function forYou({ api, el, wordParts, navigate, name, fa, count, review }
             opinion:'Second opinion', answer:'Answer for every asker', already:'Link to the answer',
             assign:'Account handle or scope'})[action] || (action === 'decline' && !coded ? 'Reason (required)' :
             action === 'accept' && row.kind === 'code' ? 'Reason (required)' :
+            action === 'accept' && row.kind === 'fault' ? w('findingDecision') :
             action === 'accept' && detail.source === 'report' ? 'Public summary (required). Use your own words.' :
             action === 'return' ? 'What to change (required)' : 'A sentence for the sender (optional)');
           if (action !== 'resolve') form.append(el('label', {}, label, note));
