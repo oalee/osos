@@ -9,9 +9,11 @@ from urllib.parse import quote
 
 from bs4 import BeautifulSoup
 
+import credit_labels
 import items_index as items
 import search_shards
 import yaml
+from say.request_guard import PRIVATE_DETAIL, public_record
 
 BUDGET = 1024 * 1024  # uncompressed bytes per language
 PAGES = set("""about about-osos ask code-of-conduct contribute contribute/code contribute/git contribute/rules contribute/tasks decisions faq finances goal
@@ -21,8 +23,11 @@ open-source-open-science osos-overview osos-method osos-explainer""".split())
 ROUTE = re.compile(r'(?:wiki(?:-[a-z0-9-]+)?|(?:projects|people|papers|problems|questions|video|case|ideas|learn)'
                    r'(?:/[a-z0-9-]+)?|questions/research/[a-z0-9-]+|learn/(?:level|subject)/[a-z0-9-]+)')
 BLOCKED = re.compile(r'(?:^|[-/])(?:private|raw|drafts?|wlf|preview|internal|unpublished|withdrawn|editor)(?:$|[-/])')
-UNSAFE = re.compile(r'/(?:home|Users|tmp|var|mnt|root|srv|opt)/|file://|\b[A-Z]-\d+\b|\b[A-Z]{2,5}-\d{3,}\b'
+UNSAFE = re.compile('(?i:' + PRIVATE_DETAIL.pattern + r')|/(?:home|Users|tmp|var|mnt|root|srv|opt)/'
+                    r'|\b[A-Z]-\d+\b|\b[A-Z]{2,5}-\d{3,}\b'
                     r'|\b(?:site|docs|tools|editor|video/common)/|\.(?:md|ya?ml|py|json|txt|sh)\b')
+WITHHELD = ('[data-private], [hidden], .private, [data-search-ignore], [data-test-account], '
+            '[data-status=held i], [data-status=hidden i], [data-visibility=held i], [data-visibility=hidden i]')
 DRAFT = re.compile(r'\bdraft(?:ed|s)?\b|پیش[\s‌]*نویس|بازبینی نشده', re.I)
 MODEL = re.compile(r'\b(?:claude-[\w.-]+|(?:Codex )?GPT-[\d.]+)', re.I)
 
@@ -61,12 +66,11 @@ def page(path, url, lang):
                       'meta[name=visibility][content=private i], [data-visibility=private], '
                       'meta[name=status][content=draft i], meta[name=status][content=private i], '
                       '[data-status=withdrawn], meta[name=status][content=withdrawn i], [data-status=draft], [data-status=private], [data-draft=true], '
-                      'body[data-private], main[data-private]'):
+                      'meta[name=status][content=held i], meta[name=visibility][content=held i], '
+                      'meta[name=status][content=hidden i], meta[name=visibility][content=hidden i]'):
         return
     main = doc.main or doc.article
-    if doc.select_one('body.private, body.draft, main.private, main.draft, article.private, article.draft'):
-        return
-    if not main:
+    if not main or any(node.css.match(WITHHELD + ', .draft') for node in (main, *main.parents)):
         return
     decision = DECISION.fullmatch(url[4:-1])
     if decision:
@@ -75,7 +79,7 @@ def page(path, url, lang):
             return
         for node in main.select('.rid,.kind'):
             node.decompose()
-    for node in main.select('[data-private], [hidden], .private, [data-search-ignore]'):
+    for node in main.select(WITHHELD):
         node.decompose()
     provenance = ' '.join(node.get_text(' ', strip=True) for node in main.select('footer.prov')) if lang == 'en' else ''
     for node in main.select('.lg-more,.pagebar,.pager,.wplangs,script,style,template,noscript,nav,footer,form,button,svg,pre,code,'
@@ -155,9 +159,7 @@ def research_questions(root):
         if (item.get('kind') != 'question' or item.get('origin') != 'paper'
                 or not re.fullmatch(r'/en/questions/research/[a-z0-9-]+/', url)
                 or BLOCKED.search(url) or url in seen or 'fa' in item.get('languages', [])
-                or item.get('private') or item.get('draft') or item.get('public') is False
-                or item.get('visibility', 'public') != 'public'
-                or item.get('status') in ('private', 'draft', 'withdrawn')):
+                or not public_record(item)):
             continue
         path = root / url.strip('/') / 'index.html'
         if not public_file(root, path) or not (row := page(path, url, 'fa')):
@@ -177,10 +179,13 @@ def research_questions(root):
 def records(root, lang, excluded=()):
     aliases = {}
     excluded = set(excluded)
+    # A reused staging tree can retain an earlier profile page after delisting.
+    for person in feed(root, 'people', 'people'):
+        if not public_record(person):
+            excluded.add(f'/{lang}/people/{person["id"]}/')
+    excluded.update(f'/{lang}/people/{handle}/' for handle in credit_labels.test_identities())
     for person in feed(root, 'people-of-science', 'people'):
-        if (person.get('private') or person.get('draft') or person.get('visibility', 'public') != 'public'
-                or person.get('status') in ('private', 'draft', 'withdrawn')
-                or person.get('public') is False or person.get('listed') is False):
+        if not public_record(person):
             excluded.add(person.get('url', {}).get(lang))
             continue
         names = list(person['name'].values()) + person.get('also', [])
@@ -223,9 +228,7 @@ def records(root, lang, excluded=()):
         return
     for node in feed(root, 'graph-views', 'nodes'):
         if (node.get('kind') != 'idea' or node.get('stage') not in ('proposed', 'underway', 'built')
-                or not re.fullmatch(r'osos/I-\d+', node['id']) or node.get('private')
-                or node.get('draft') or node.get('status') in ('private', 'draft', 'withdrawn')
-                or node.get('visibility', 'public') != 'public'):
+                or not re.fullmatch(r'osos/I-\d+', node['id']) or not public_record(node)):
             continue
         title, text = node['title'], node['sentence']
         if UNSAFE.search(title + ' ' + text):
@@ -371,10 +374,7 @@ def build(root, budget=BUDGET):
         output = root / lang / 'search.json'
         if output.resolve() != output:
             raise ValueError('Refusing to write through a symlink')
-        excluded = {items.href(r, lang) for r in public if r.get('url') and (
-            r.get('private') or r.get('draft') or r.get('public') is False
-            or r.get('visibility', 'public') != 'public'
-            or r.get('status') in ('private', 'draft', 'withdrawn', 'duplicate'))}
+        excluded = {items.href(r, lang) for r in public if r.get('url') and not public_record(r)}
         projection = {items.href(r,lang):r for r in public
                       if r['kind'] in items.LISTS.values() and items.href(r,lang) not in excluded
                       and not UNSAFE.search(items.local(r,'title',lang)+' '+items.local(r,'summary',lang))}

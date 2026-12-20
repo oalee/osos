@@ -40,8 +40,11 @@ def respond(handler, store, path, test_account):
                     or handler.headers.get('Transfer-Encoding') or len(handler.headers.get_all('Content-Length', [])) != 1
                     or not length.isdecimal() or int(length) > 32768):
                 raise ValueError()
-            data = join_requests.unique(parse_qsl(handler.rfile.read(int(length)).decode(), keep_blank_values=True,
-                                                  max_num_fields=8, strict_parsing=True))
+            raw = handler.rfile.read(int(length))
+            if len(raw) != int(length):
+                raise ValueError()
+            data = join_requests.unique(parse_qsl(raw.decode(), keep_blank_values=True,
+                                                  max_num_fields=8, strict_parsing=True, errors="strict"))
             lang = data.pop('lang')
             if lang not in ('en', 'fa'):
                 raise ValueError()

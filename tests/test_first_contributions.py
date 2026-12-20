@@ -174,7 +174,7 @@ class Availability(unittest.TestCase):
         self.assertEqual(list(json.loads(body)), ['available'])
         return json.loads(body)['available']
 
-    def test_actual_first_submission_held_before_review_retires_changed_and_deleted(self):
+    def test_first_look_is_private_until_admission(self):
         f = self.member
         before = list(self.rows)
         original = [row[0] for row in self.rows.values()]
@@ -187,7 +187,16 @@ class Availability(unittest.TestCase):
         code, _, body = f.writer.send('/api/copy', data, prefix='/edit', editor=True)
         self.assertEqual(code, 200, body)
         self.assertTrue(json.loads(body)['held'])
+        self.assertEqual(self.remaining(), before)
+        ticket = json.loads(body)['id']
+        f.moderate(ticket)
         self.assertEqual(self.remaining(), [before[0], before[2]])
+        f.f.db.execute("UPDATE accounts SET test=1 WHERE id=?", (f.f.uid,))
+        self.assertEqual(self.remaining(), before)
+        f.f.db.execute("UPDATE accounts SET test=0 WHERE id=?", (f.f.uid,))
+        for state in ('declined', 'removed', 'returned', 'hidden'):
+            f.f.db.execute("UPDATE intake SET state=? WHERE ticket=?", (state, ticket))
+            self.assertEqual(self.remaining(), before)
 
     def test_no_probing_other_papers_or_private_data(self):
         f = self.member.f
@@ -197,7 +206,7 @@ class Availability(unittest.TestCase):
             ('proposal', SLUG, 'other.md', before[2]), ('proposal', SLUG, 'paper.md', '')]):
             payload = dict(slug=slug, doc=doc, paragraphs=[dict(before=old, after=before[3], n=1)])
             f.db.execute("INSERT INTO intake(ticket,uid,project,kind,created,first,state,payload) "
-                         "VALUES(?,?,'First',?,0,1,'held',?)", (str(n), f.uid, kind, json.dumps(payload)))
+                         "VALUES(?,?,'First',?,0,1,'accepted',?)", (str(n), f.uid, kind, json.dumps(payload)))
         self.assertEqual(self.remaining(), list(self.rows))
         self.assertEqual(self.browser.send(ENDPOINT + '?paper=wlf')[0], 404)
         with patch.dict(f.flags, open_copies=False):
