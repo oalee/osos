@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The compare page: /versions/compare/ and /fa/versions/compare/ (docs/DESIGN-2026-12-12-VERSIONS.md, ticket V6).
   /versions/compare/?page=<key>&a=<version|live>&b=<version>
-Two panes (iframes of the stored addresses; the live address for "live"), scrolling together, a swap button, a panel "what changed"
+Two panes (iframes of the stored addresses; the live address for "live"), optionally scrolling together, a swap button, a panel "what changed"
 (a line diff of the visible text, with + and - marks as well as colour), and the names, tags, dates and Git link of both versions.
 Any two versions can be compared: live, previous, an experiment in any state. On a narrow screen the panes stack behind three tabs
 (A, B, What changed). Works on the built HTML only (no MyST). All words come from site/versions-words.yml; nothing is worded here.
@@ -10,6 +10,7 @@ import html, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import versions_lib as L
 import topbar_nav
+from versions_history import TAB_KEYS
 
 E = lambda s: html.escape(str(s), quote=True)
 
@@ -19,19 +20,22 @@ CSS = """
 .cmp-ctl .sync{flex-direction:row;align-items:center;gap:.4rem;font-size:.95rem}
 .cmp-metas{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}.cmp-meta{border:1px solid var(--ob-line);border-radius:10px;padding:.6rem .9rem;font-size:.92rem}
 .cmp-meta h3{margin:.2rem 0}.cmp-meta p{margin:.2rem 0}.cmp-meta .ab{font:700 .8rem system-ui;letter-spacing:.04em;opacity:.75}
-.cmp-tabs{display:none;gap:.4rem;margin:.8rem 0}.cmp-tabs button{flex:1}
+.cmp-tabs{display:none;gap:.4rem;margin:.8rem 0}.cmp-tabs button{flex:1;min-height:44px}
+.cmp-tabs button:focus-visible,.cmp-pane:focus-visible,.cmp-diff:focus-visible{outline:3px solid var(--ol-accent);outline-offset:3px}
+.cmp-pane,.cmp-diff{scroll-margin-block-start:8rem}
 .cmp-panes{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.8rem 0}.cmp-pane{border:1px solid var(--ob-line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
 .cmp-pane header{padding:.3rem .7rem;font:700 .85rem system-ui;background:var(--ob-panel)}.cmp-pane iframe{border:0;width:100%;height:70vh;background:var(--ob-bg)}.cmp-pane .off{padding:1rem}
 #cmp-main{max-width:none;overflow-x:hidden}
 .cmp-diff{margin:1rem 0}.cmp-diff ul{margin:.4rem 0}.cmp-diff li{padding:.15rem .6rem;border-inline-start:4px solid transparent;font-size:.92rem;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
 .cmp-diff li .mk{display:inline-block;width:1.3em;font-weight:800}.cmp-diff li.add{background:var(--ol-accent-bg);border-color:var(--ol-accent)}.cmp-diff li.del{background:var(--ob-panel);border-color:var(--ob-muted);text-decoration:line-through}
 .cmp-diff li.ctx{color:var(--ob-muted);font-style:italic}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media(max-width:760px){.cmp-tabs{display:flex}.cmp-metas{grid-template-columns:1fr}.cmp-panes{grid-template-columns:1fr}
+@media(max-width:760px){.cmp-tabs{display:flex}.cmp-metas{grid-template-columns:1fr}
+#cmp-main[data-view=a] #meta-b,#cmp-main[data-view=b] #meta-a{display:none}.cmp-panes{grid-template-columns:1fr}
 #cmp-main[data-view=a] #pane-b,#cmp-main[data-view=a] #cmp-diff,#cmp-main[data-view=b] #pane-a,#cmp-main[data-view=b] #cmp-diff,#cmp-main[data-view=diff] .cmp-panes{display:none}
 .cmp-pane iframe{height:65vh}.cmp-ctl{display:grid;grid-template-columns:minmax(0,1fr)}.cmp-ctl button{width:100%}.cmp-ctl .sync{display:none}}"""
 
-JS = r"""(function(){
-var Q=new URLSearchParams(location.search),LANG=document documentElement_LANG,D=null,A=null,B=null,ig=null,sync=true,done={a:false,b:false},lines={a:[],b:[]};
+JS = "(function(){" + TAB_KEYS + r"""
+var Q=new URLSearchParams(location.search),LANG=document documentElement_LANG,D=null,A=null,B=null,ig=null,sync=false,done={a:false,b:false},lines={a:[],b:[]};
 function $(i){return document.getElementById(i)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function tx(o){return o?(o[LANG]||o.en||''):''}
@@ -78,9 +82,10 @@ function render(){var box=$('cmp-diff');box.textContent='';box.appendChild(el('h
 function ready(w,f){lines[w]=textOf(f.contentDocument);done[w]=true;if(done.a&&done.b)render()}
 function hook(f,w){f.addEventListener('load',function(){var d,win;try{d=f.contentDocument;win=f.contentWindow;if(!d.body)throw 0}catch(e){done[w]=true;return}
  var st=d.createElement('style');st.textContent='#osos-vbar{display:none!important}';d.head.appendChild(st);
- win.addEventListener('scroll',function(){if(!sync)return;if(ig===w){ig=null;return}
+ win.addEventListener('scroll',function(){if(!sync||window.matchMedia('(max-width:760px)').matches)return;if(ig===w){ig=null;return}
   var o=w==='a'?$('pane-b').querySelector('iframe'):$('pane-a').querySelector('iframe');if(!o||!o.contentDocument)return;
-  var se=d.documentElement,oe=o.contentDocument.documentElement,r=se.scrollTop/Math.max(1,se.scrollHeight-se.clientHeight);
+  var se=d.scrollingElement||d.documentElement,oe=o.contentDocument.scrollingElement||o.contentDocument.documentElement;
+  var r=win.pageYOffset/Math.max(1,se.scrollHeight-se.clientHeight);
   ig=w==='a'?'b':'a';o.contentWindow.scrollTo(0,r*(oe.scrollHeight-oe.clientHeight))},{passive:true});
  var tries=0;(function wait(){var n=textOf(d).join('').length;if(n>0||tries++>10){ready(w,f)}else setTimeout(wait,300)})()})}
 function go(){var p=page();if(!p){main.appendChild(el('p','',W.not_found));return}
@@ -99,9 +104,26 @@ function init(){var sp=$('sel-page');sp.textContent='';D.pages.forEach(function(
  sp.onchange=function(){Q=new URLSearchParams();Q.set('page',sp.value);history.replaceState(null,'','?page='+sp.value);init()};
  $('sel-a').onchange=$('sel-b').onchange=function(){url();go()};
  $('swap').onclick=function(){var x=$('sel-a').value;$('sel-a').value=$('sel-b').value;$('sel-b').value=x;url();go()};
- $('sync').onchange=function(){sync=this.checked};
+ $('sync').onchange=function(){ig=null;sync=this.checked};
  go()}
-document.querySelectorAll('.cmp-tabs button').forEach(function(t){t.addEventListener('click',function(){main.dataset.view=t.dataset.v;document.querySelectorAll('.cmp-tabs button').forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false')})})});
+var tabs=document.querySelectorAll('.cmp-tabs button');
+tabKeys(tabs);
+function select(t){
+ main.dataset.view=t.dataset.v;
+ tabs.forEach(function(x){
+  x.tabIndex=x===t?0:-1;
+  x.setAttribute('aria-selected',String(x===t));
+ });
+}
+tabs.forEach(function(t){t.addEventListener('click',function(){select(t)})});
+function fragment(){
+ var id=location.hash.slice(1);
+ tabs.forEach(function(t){
+  if(t.getAttribute('aria-controls')===id){select(t);$(id).focus();$(id).scrollIntoView()}
+ });
+}
+window.addEventListener('hashchange',fragment);
+fragment();
 fetch('/osos-versions.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){D=d;init()},function(){main.appendChild(el('p','',W.not_found))});
 })();"""
 
@@ -128,13 +150,13 @@ def render(lang, W, css, *, dist=None):
             '<noscript><p>%s</p></noscript>'
             '<div class="cmp-ctl"><label>%s<select id="sel-page"></select></label><label>%s<select id="sel-a"></select></label>'
             '<button type="button" id="swap">%s</button><label>%s<select id="sel-b"></select></label>'
-            '<label class="sync"><input type="checkbox" id="sync" checked> %s</label></div>'
+            '<label class="sync"><input type="checkbox" id="sync"> %s</label></div>'
             '<div class="cmp-metas"><div class="cmp-meta" id="meta-a"></div><div class="cmp-meta" id="meta-b"></div></div>'
-            '<div class="cmp-tabs" role="tablist"><button type="button" role="tab" data-v="a" aria-selected="true">%s</button>'
-            '<button type="button" role="tab" data-v="b" aria-selected="false">%s</button>'
-            '<button type="button" role="tab" data-v="diff" aria-selected="false">%s</button></div>'
-            '<div class="cmp-panes"><section class="cmp-pane" id="pane-a"></section><section class="cmp-pane" id="pane-b"></section></div>'
-            '<section class="cmp-diff" id="cmp-diff" aria-live="polite"></section>'
+            '<div class="cmp-tabs" role="tablist"><button type="button" role="tab" id="choose-a" aria-controls="pane-a" data-v="a" aria-selected="true">%s</button>'
+            '<button type="button" role="tab" id="choose-b" aria-controls="pane-b" data-v="b" tabindex="-1" aria-selected="false">%s</button>'
+            '<button type="button" role="tab" id="choose-diff" aria-controls="cmp-diff" data-v="diff" tabindex="-1" aria-selected="false">%s</button></div>'
+            '<div class="cmp-panes"><section class="cmp-pane" id="pane-a" role="tabpanel" tabindex="0" aria-labelledby="choose-a"></section><section class="cmp-pane" id="pane-b" role="tabpanel" tabindex="0" aria-labelledby="choose-b"></section></div>'
+            '<section class="cmp-diff" id="cmp-diff" role="tabpanel" tabindex="0" aria-labelledby="choose-diff" aria-live="polite"></section>'
             '<p><a href="%s/versions/">%s</a></p>'
             '<script>var W=%s;%s</script><script src="/osos-version-bar.js" defer></script></main></body></html>') % (
         lang, "rtl" if lang == "fa" else "ltr", t("title"),
