@@ -43,27 +43,27 @@ The field team measured depth at the bridge.
 
 # No admin listener, host trust changes, HTTP redirects or proxy to a live port.
 CADDY = """{
-    admin off
-    persist_config off
-    skip_install_trust
-    auto_https disable_redirects
+	admin off
+	persist_config off
+	skip_install_trust
+	auto_https disable_redirects
 }
 https://127.0.0.1:9443 {
-    bind 127.0.0.1
-    tls internal
-    handle_path /edit/* {
-        reverse_proxy 127.0.0.1:9140 {
-            header_up X-Forwarded-Prefix /edit
-        }
-    }
-    @account path /account/* /api/me
-    handle @account {
-        reverse_proxy 127.0.0.1:9140
-    }
-    handle {
-        root * /work/public
-        file_server
-    }
+	bind 127.0.0.1
+	tls internal
+	handle_path /edit/* {
+		reverse_proxy 127.0.0.1:9140 {
+			header_up X-Forwarded-Prefix /edit
+		}
+	}
+	@account path /account/* /api/me
+	handle @account {
+		reverse_proxy 127.0.0.1:9140
+	}
+	handle {
+		root * /work/public
+		file_server
+	}
 }
 """
 
@@ -187,7 +187,7 @@ def serve(store):
             http.shutdown()
 
 
-def signup(page, name):
+def signup(page, name, capture=None):
     form = page.locator('form[action^="/account/signup/"]')
     form.locator('[name=name]').fill(name)
     form.locator('[name=password]').fill(PASSWORD)
@@ -196,6 +196,8 @@ def signup(page, name):
     form.locator('[name=answer]').fill(str(a + b))
     form.get_by_role("button", name="Join OSOS", exact=True).click()
     page.check("[name=saved]")
+    if capture:
+        capture(page, "recovery-confirmation")
     page.get_by_role("button", name="Done", exact=True).click()
 
 
@@ -211,12 +213,14 @@ def edit(page, before, after):
     page.locator("#rich .ProseMirror > p").filter(has_text=after).wait_for()
 
 
-def propose(page, summary):
+def propose(page, summary, capture):
     page.click("#cp-send")
     page.fill("#fr-title", summary)
     page.fill("#fr-summary", summary)
     page.check("#fr-wording")
-    with page.expect_response("**/api/copy") as response:
+    capture(page, "send-form")
+    with page.expect_response(lambda r: r.request.method == "POST" and
+                              r.url == ORIGIN + "/edit/api/copy") as response:
         page.click("#fr-send")
     assert response.value.ok, f"Proposal returned {response.value.status}"
     result = response.value.json()
@@ -238,8 +242,8 @@ def first_look(owner, summary, number, capture):
     # Enter the paper's actual Changes panel, then follow its numbered link.
     owner.goto(ORIGIN + "/edit/?lang=en#review=" + SLUG)
     link = owner.locator(f'#changes-box a[href="{path}"]')
-    expect(link).to_contain_text(summary)
-    with owner.expect_popup() as popup:
+    expect(link).to_contain_text(summary, timeout=15000)
+    with owner.context.expect_page() as popup:
         link.click()
     numbered = popup.value
     expect(numbered).to_have_url(ORIGIN + path)
@@ -271,12 +275,22 @@ def check_other_member(page, copy, manuscript):
     page.goto(ORIGIN + READ)
     expect(page.locator("#paper-bar [data-copy]")).to_be_visible()
     expect(page.locator("#reading")).to_contain_text("Water flows")
-    assert "At noon" not in page.inner_text("body")
+    public = page.inner_text("body")
+    assert all(word not in public for word in ("At noon", "Local observers", DECLINE, REVISE, copy))
+
+
+def screenshot(page, name):
+    page.screenshot(path=f"/shots/{name}.png", full_page=True, animations="disabled",
+                    mask=[page.locator("input[type=password], pre[dir=ltr]")], timeout=5000)
 
 
 def journey(browser, width, theme, manuscript):
     from playwright.sync_api import expect
     from say.request_guard import PRIVATE_DETAIL
+
+    # With no shared typing relay the owner's editor can take six seconds
+    # to fall back to ordinary saves before opening the Changes panel.
+    expect.set_options(timeout=15000)
 
     def participant():
         context = browser.new_context(viewport=dict(width=width, height=812 if width == 375 else 900),
@@ -294,8 +308,7 @@ def journey(browser, width, theme, manuscript):
         nonlocal count
         count += 1
         assert page.evaluate("innerWidth") == width
-        page.screenshot(path=f"/shots/{count:02}-{name}.png", full_page=True,
-                        animations="disabled", mask=[page.locator("input[type=password], pre[dir=ltr]")])
+        screenshot(page, f"{count:02}-{name}")
         print("PASS", name, flush=True)
 
     writer = participant()
@@ -308,7 +321,7 @@ def journey(browser, width, theme, manuscript):
     expect(writer.locator('form[action^="/account/signup/"] [name=next]')).to_have_value(
         f"/edit/?do=copy&paper={SLUG}&lang=en")
     capture(writer, "signup")
-    signup(writer, "Brook")
+    signup(writer, "Brook", capture)
     expect(writer.locator("#copybar")).to_contain_text("Your copy of " + LABEL)
     expect(writer.locator("#rich .ProseMirror")).to_contain_text("Water flows")
     copy = writer.request.get(ORIGIN + "/edit/api/me?paper=" + SLUG).json()["proposals"]["copy"]
@@ -319,7 +332,7 @@ def journey(browser, width, theme, manuscript):
     edit(writer, "Several observers", "Local observers")
     capture(writer, "two-edits")
     summary = "Clarify the observations"
-    held = propose(writer, summary)
+    held = propose(writer, summary, capture)
     assert held["held"] and held["paragraphs"] == 2
     expect(writer.locator("#cpstate summary")).to_contain_text("Waiting for a first look")
     capture(writer, "sent")
@@ -346,7 +359,7 @@ def journey(browser, width, theme, manuscript):
     expect(writer.locator("#cp-send")).to_have_text("Send round 2")
     edit(writer, "Today water", "At noon water")
     capture(writer, "revise")
-    result = propose(writer, "Specify the time")
+    result = propose(writer, "Specify the time", capture)
     assert (result["held"], result["id"], result["number"], result["sent"]) == (False, held["id"], 1, 2)
     assert manuscript.read_text() == PAPER
     review.reload()
@@ -371,6 +384,9 @@ def journey(browser, width, theme, manuscript):
     assert declined.value.ok
     expected = PAPER.replace("Water flows", "At noon water flows")
     assert manuscript.read_text().strip() == expected.strip()
+    log = subprocess.check_output(["git", "log", "main", "--format=%B"], cwd=manuscript.parent, text=True)
+    assert log.splitlines().count("Account-credit: brook") == 1, "Missing or duplicate Git credit"
+    assert DECLINE not in log
     writer.reload()
     expect(writer.locator("#cpstate summary")).to_contain_text("1 accepted, 1 declined, 0 waiting")
     expect(writer.locator("#cpstate summary")).to_contain_text(DECLINE)
@@ -386,9 +402,11 @@ def journey(browser, width, theme, manuscript):
 
     writer.goto(ORIGIN + READ)
     writer.locator("#paper-bar [data-copy]").click()
+    # The second proposal should not repeat the rejected description.
+    edit(writer, "Local observers", "Several observers")
     edit(writer, "The field team", "The river team")
     summary = "Name the field team"
-    another = propose(writer, summary)
+    another = propose(writer, summary, capture)
     assert another["held"] and another["id"] != held["id"]
     expect(writer.locator("#cpstate summary")).to_contain_text("Waiting for a first look")
     capture(writer, "second-proposal")
@@ -409,6 +427,15 @@ def run(step, width, theme):
         browser = pw.chromium.launch()
         try:
             journey(browser, width, theme, manuscript)
+        except Exception:
+            # Keep the original assertion even if a page itself has crashed.
+            for i, context in enumerate(browser.contexts):
+                for j, page in enumerate(context.pages):
+                    try:
+                        screenshot(page, f"failure-{i}-{j}")
+                    except Exception:
+                        pass
+            raise
         finally:
             browser.close()
 

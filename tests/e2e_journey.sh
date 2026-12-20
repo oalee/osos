@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# From an integrated commit, run tests/e2e_journey.sh step1 run-one
-# or pass an absolute screenshot directory under the same scratch root.
+# Run tests/e2e_journey.sh step1 run-one from the integrated checkout.
+# The second argument is a screenshot directory under the scratch root.
+# Each run gets a new directory so earlier evidence survives reruns.
 # Requires the cached osos-pw image, host Caddy, PyYAML and editor dependencies.
 # Set NODE_PATH to a cached editor/node_modules when using a linked checkout.
 # JOURNEY_REV can select a local review commit before integration.
@@ -19,8 +20,12 @@ shots=$(realpath -m -- "$shots")
     echo "Choose a directory below $scratch" >&2
     exit 2
 }
-trap 'echo "FAIL  setup  (line $LINENO)" >&2' ERR
-modules=$(realpath -e "${NODE_PATH:-editor/node_modules}")
+trap 'printf "Journey                Result\nsetup                  FAIL (line %s)\n" "$LINENO" >&2' ERR
+cache=editor/node_modules
+if [[ ! -d $cache && -f .git ]]; then
+    cache=$(git rev-parse --git-common-dir)/../editor/node_modules
+fi
+modules=$(realpath -e "${NODE_PATH:-$cache}")
 test -x "$modules/.bin/esbuild"
 revision=$(git rev-parse --verify --end-of-options "${JOURNEY_REV:-HEAD}^{commit}")
 caddy=$(command -v caddy)
@@ -35,6 +40,8 @@ git archive "$revision" editor tools say site/people site/{people-of-science,cod
     docs/design/opening-plan.md tests/{pw_collab_journey,e2e_journey}.py |
     tar -xf - -C "$work/src"
 mkdir -p "$work/src/editor/node_modules" "$shots"
+shots=$(mktemp -d "$shots/run.XXXXXXXX")
+printf 'Testing commit %s\n' "$revision"
 trap - ERR
 failed=0
 rows=()

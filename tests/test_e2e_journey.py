@@ -93,7 +93,59 @@ class Journey(unittest.TestCase):
         case.setUp()
         f = case.fixture
         f.store.cfg["features"].update(walk.configuration("step1", walk.WORK)["features"])
-        case.test_admit_ask_resend_partial_credit_and_next_first_look()
+        # Rehearse the same manuscript and ordering as the browser. The
+        # transport, Git snapshots and private file store are in memory.
+        fid = test_open_step1.FID
+        f.f.text[fid] = f.f.releases[2] = walk.PAPER
+        def submit(text, summary):
+            f.f.head = str(len(f.f.drafts))
+            f.f.drafts[f.f.head] = text
+            edits = proposals.units(walk.PAPER, text, f.store.plain, "paper.md")
+            f.store._copy_units = lambda *args: (edits, [("paper.md", walk.PAPER, text, 0)])
+            data = dict(action="send", copy="Copy by Brook", title=summary, summary=summary,
+                        wording_only=True, affects=["wording"], claims=[], ai=False,
+                        fingerprint=proposals.fingerprint("start", [u["key"] for u in edits]))
+            status, _, body = f.writer.send("/api/copy", data, prefix="/edit", editor=True)
+            self.assertEqual(status, 200, body)
+            return json.loads(body)
+
+        initial = walk.PAPER.replace("Water flows", "Today water flows").replace(
+            "Several observers", "Local observers")
+        first = submit(initial, "Clarify the observations")
+        self.assertTrue(first["held"])
+        self.assertEqual(first["paragraphs"], 2)
+        self.assertEqual(f.owner.send(PAGE)[0], 404)
+        queue = soup(f.owner.send("/account/inbox/")[2])
+        self.assertIn("Clarify the observations", queue.article.text)
+        f.moderate(first["id"])
+        form = soup(f.owner.send(PAGE)[2]).select_one('form:has([value="return"])')
+        self.assertEqual(f.owner.send(PAGE, dict(action="return", reason=walk.REVISE,
+                         revision=form.select_one("[name=revision]")["value"]))[0], 303)
+        self.assertIn(walk.REVISE, f.writer.send("/account/")[2])
+        submitted = initial.replace("Today water", "At noon water")
+        second = submit(submitted, "Specify the time")
+        self.assertEqual((second["held"], second["id"], second["number"], second["sent"]),
+                         (False, first["id"], 1, 2))
+        page = soup(f.owner.send(PAGE + "?tab=rounds")[2])
+        for evidence in ("Round 1", "Round 2", walk.REVISE, "At noon", "Review in editor"):
+            self.assertIn(evidence, page.text)
+        threads = f.f.threads[fid]
+        accept, decline = proposals.parts(threads, threads[first["id"]])
+        case.decide(accept, "accepted")
+        case.decide(decline, "rejected", walk.DECLINE)
+        accepted = walk.PAPER.replace("Water flows", "At noon water flows")
+        self.assertEqual(f.f.text[fid].strip(), accepted.strip())
+        receipt = f.writer.send(PAGE)[2]
+        for evidence in ("Accepted in part", walk.DECLINE, "Accepted edits credited to Brook."):
+            self.assertIn(evidence, receipt)
+        next_send = submit(accepted.replace("The field team", "The river team"), "Name the field team")
+        self.assertTrue(next_send["held"])
+        self.assertNotEqual(first["id"], next_send["id"])
+        self.assertNotIn(next_send["id"], threads)
+        f.moderate(next_send["id"])
+        self.assertEqual(threads[next_send["id"]]["number"], 2)
+        self.assertEqual(soup(f.owner.send(PAGE.replace("/1/", "/2/"))[2]).h1.text,
+                         "Name the field team")
         other = f.f.b
         other.post("signup", name="Cedar", handle="", password=walk.PASSWORD)
         self.assertEqual(json.loads(other.send("/api/me")[2])["handle"], "cedar")
