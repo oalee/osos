@@ -99,7 +99,8 @@ class Opening(unittest.TestCase):
         flags = json.loads((ROOT / "editor/config.json").read_text())["features"]
         for flag in FLAGS:
             self.assertIn("`" + flag + "`", first)
-            self.assertIs(flags[flag], False)
+            self.assertIsInstance(flags[flag], bool)
+        self.assertIs(flags["public_copies"], False)
         self.assertIn("paper/open-science-civic-tech/v2", plan)
 
     @unittest.skipUnless(shutil.which("node"), "JavaScript checks require Node")

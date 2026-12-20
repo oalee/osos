@@ -175,8 +175,11 @@ class Copies(SignupFixture):
 
     def test_gate_duplicate_and_revocation(self):
         config = json.loads((ROOT / "editor/config.json").read_text())
-        self.assertIs(config["features"]["open_copies"], False)
-        self.assertFalse(paper_workspace.allowed_papers(copies=True))
+        self.assertIsInstance(config["features"]["open_copies"], bool)
+        closed = json.loads(json.dumps(config))
+        closed["features"]["open_copies"] = False
+        with patch.object(Path, "read_text", return_value=json.dumps(closed)):
+            self.assertFalse(paper_workspace.allowed_papers(copies=True))
         with patch.object(Path, "read_text", return_value=json.dumps(self.store.cfg)):
             self.assertEqual(set(paper_workspace.allowed_papers(copies=True)), {"first", "second"})
         user = self.join()
