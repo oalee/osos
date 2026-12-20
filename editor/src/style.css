@@ -495,7 +495,7 @@ label.about { display: flex; align-items: center; gap: 6px; } label.about select
 @media (max-width: 699px) { .modal.send, .modal.changes { width: 100vw; max-height: 94vh; border-radius: 12px; padding: 14px 14px; } }
 
 .copy-outcome::after { content: attr(data-outcome); display: block; font: 600 14px/1.5 system-ui; color: var(--accent); overflow-wrap: anywhere; }
-.outcomes[open] { max-height: 22vh; overflow: auto; overflow-wrap: anywhere; }
+.outcomes { max-height: 22vh; overflow: auto; overflow-wrap: anywhere; }
 .outcomes summary, .writing-guide summary { cursor: pointer; }
 @media (max-width: 699px) {
   #welcome { max-height: 46vh; }
@@ -503,7 +503,7 @@ label.about { display: flex; align-items: center; gap: 6px; } label.about select
   .modal button, .modal select, .modal input[type=text], #welcome button, .writing-guide summary, .outcomes summary, #copybar button, .draft button, .send button, .send .chk, .ritem { min-height: 44px; min-width: 44px; }
   #copybar.on { gap: 2px; padding: 3px 8px; font-size: 12px; }
   #copybar .cpbtns { gap: 4px; }
-  #copybar .cpbtns button { padding: 4px 9px; }
+  #copybar .cpbtns .btn { padding: 4px 7px; min-height: 44px; }
 }
 .reader-card { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: 1rem; overflow-wrap: anywhere; }
 .reader-card textarea { width: 100%; }

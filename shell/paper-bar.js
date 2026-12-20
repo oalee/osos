@@ -9,7 +9,7 @@
   var W = fa ? { edit: 'ویرایش', propose: 'نسخهٔ خودتان را بسازید', report: 'گزارش خطا', note: 'نوشتن فعلاً فقط با دعوت ممکن است.', label: 'نوشتن روی این مقاله', reportTitle: 'گزارش خطا در این بند' }
     : { edit: 'Edit', propose: 'Make your copy', report: 'Report an error', note: 'Sign-up is free. Co-writing or proposing changes from a private copy requires an invitation.', label: 'Write on this paper', reportTitle: 'Report an error in this paragraph' };
   if (fa && !document.getElementById("paper-lists")) return;
-  var get = function (u, cred) { var c = window.AbortController ? new AbortController() : null; if (c) setTimeout(function () { c.abort(); }, 4000); return fetch(u, cred ? { credentials: 'same-origin', headers: { Accept: 'application/json' }, signal: c && c.signal } : { signal: c && c.signal }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
+  var get = function (u, cred) { var c = window.AbortController ? new AbortController() : null; if (c) setTimeout(function () { c.abort(); }, 4000); return fetch(u, cred ? { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' }, signal: c && c.signal } : { signal: c && c.signal }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
   const endpoint = '/edit/api/reader-reports';
   function reporting(activity, errors, lists = false, buttons = true, testAccount = false) {
     const persian = fa || new URLSearchParams(location.search).get('report') === 'fa';
@@ -296,12 +296,24 @@
         return paperWork(a, me, feed, box);
       }
       // A static build can predate the runtime switch. Only the server grants a copy.
-      if (!entry && me?.account && me.features?.open_copies && me.proposals?.slug === slug) {
+      const join = !me && account?.may_copy === true;
+      if (entry && ((!me && account && !join) || me?.features?.open_copies === false)) {
+        document.querySelectorAll('a[data-copy]').forEach(link => link.remove());
+        entry = null;
+      }
+      if (!entry && (join || (me?.account && me.features?.open_copies && me.proposals?.slug === slug))) {
         entry = document.createElement('a');
         entry.dataset.copy = '';
         entry.textContent = W.propose;
+        if (join) {
+          const lang = fa ? 'fa' : 'en';
+          const next = '/edit/?' + new URLSearchParams({do: 'copy', paper: slug, lang});
+          entry.href = '/account/?' + new URLSearchParams({lang, next});
+          entry.className = 'pb-btn pb-propose';
+        }
         bar.prepend(entry);
       }
+      if (join) bar.dataset.memberAccess = 'yes';
       if (entry && (!me || (me.account && me.features?.open_copies))) {
         if (me?.proposals?.slug === slug) {
           entry.className = 'pb-btn pb-propose';

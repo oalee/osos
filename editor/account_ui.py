@@ -95,12 +95,12 @@ def translator(fa):
     return t
 
 
-def problem(request, status, message, headers):
+def problem(request, status, message, headers, *, retry=None):
     route = urlparse(request.path)
     fa = route.path.startswith("/fa/") or parse_qs(route.query).get("lang") == ["fa"]
     lang, direction = ("fa", "rtl") if fa else ("en", "ltr")
     t = translator(fa)
-    path = route.path if route.path.startswith("/account/") else proposal_page.editor_url(request, route.path)
+    path = retry or (route.path if route.path.startswith("/account/") else proposal_page.editor_url(request, route.path))
     title = esc(t(message or "This page is unavailable."))
     html = (f'<!doctype html><html lang="{lang}" dir="{direction}"><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -214,7 +214,7 @@ def submission_panel(store, user, lang, t, api_error):
         return ""
     with accounts.connect() as db:
         rows = db.execute("""SELECT ticket,project FROM intake
-            WHERE uid=? AND kind='proposal' AND state!='removed'
+            WHERE uid=? AND kind='proposal' AND state!='removed' AND parent IS NULL
             ORDER BY created DESC,rowid DESC LIMIT 20""", (user["id"],)).fetchall()
     if not rows:
         return ""
@@ -238,13 +238,20 @@ def submission_panel(store, user, lang, t, api_error):
             state = t("Waiting for a moderator’s first look.")
         elif result.get("status") == "returned":
             state = t("Returned for changes") + ' · <bdi>' + esc(result["return_reason"]) + '</bdi>'
+        elif result.get("outcome") == "partial":
+            state = labels["partial"]
         elif any(p["state"] == "open" for p in parts):
             state = t("Waiting for the author to review the wording.")
         else:
             state = ' · '.join(labels[key] for key in labels if any(p["state"] == key for p in parts))
-        query = urlencode(dict(proposal=ticket, lang=lang, paper=spaces[project]["slug"]))
-        items.append(f'<li><a href="/edit/?{esc(query)}"><bdi>{esc(result["summary"])}</bdi></a>'
-                     f'<p>{state}</p></li>')
+        slug = spaces[project]["slug"]
+        if result.get("number"):
+            href = f'/edit/{lang}/papers/{slug}/changes/{result["number"]}/'
+        else:
+            href = "/edit/?" + urlencode(dict(proposal=ticket, lang=lang, paper=slug))
+        credit = f'<p dir="auto">{esc(result["credit"])}</p>' if result.get("credit") else ""
+        items.append(f'<li><a href="{esc(href)}"><bdi>{esc(result["summary"])}</bdi></a>'
+                     f'<p>{state}</p>{credit}</li>')
     if not items:
         return ""
     return '<section id="submissions"><h2>' + t("Recent private proposals") + '</h2><ul>' + ''.join(items) + '</ul></section>'
@@ -256,15 +263,20 @@ def profile_address(name):
     return address if ids.valid_handle(address) else "reader-x" + secrets.token_hex(4)
 
 
-def copy_reader(shell, rows, fa):
+def copy_reader(shell, rows, fa, info):
     """The fragment scrolls to the actual private copy even without the editor JS."""
     title = "نسخهٔ خصوصی شما" if fa else "Your private copy"
     hint = "برای ویرایش، جاوااسکریپت را روشن کنید." if fa else "Turn on JavaScript to edit."
+    lang = "fa" if fa else "en"
+    t = translator(fa)
+    if not fa:
+        title = t("Your copy of %s") % esc(info["of"])
+    back = f'<a href="/{lang}/papers/{esc(info["slug"])}/">{t("Back to the paper")}</a>'
     text = "".join(f'<p id="{esc(row["anchor"])}">{esc(row["text"])}</p>' for row in rows)
     reader = ('<noscript><style>body > :not(noscript){display:none!important}'
               'main{max-width:42rem;margin:auto;padding:1rem;overflow-wrap:anywhere}'
               'p:target{background:var(--warn-bg);outline:2px solid var(--accent)}</style>'
-              f'<main><header lang="{"fa" if fa else "en"}" dir="auto"><h1>{title}</h1>{hint}</header>'
+              f'<main lang="{lang}" dir="{t("ltr","rtl")}"><header><h1>{title}</h1>{back} · {hint}</header>'
               f'{text}</main></noscript>')
     return shell.replace(b"<body>", b"<body>" + reader.encode(), 1)
 
@@ -332,6 +344,9 @@ def page(request, route, store, api_error):
         try:
             store.copy_start(actor, paper=intent[1], resume=True)
         except api_error as exc:
+            if exc.msg == proposals.MISSING_RELEASE:
+                retry = "/account/?" + urlencode(dict(lang=lang, next=target))
+                return problem(request, exc.code, exc.msg, headers, retry=retry)
             return request.send(exc.code, {"error": t("Copy unavailable", "نسخه در دسترس نیست")}, headers=headers)
         return redirect(request, target, headers)
 
@@ -919,6 +934,8 @@ def page(request, route, store, api_error):
         body += '<h2 id="data">' + t("Your data") + '</h2>' + download + " · " + link("delete", delete)
 
     if COPY.fullmatch(target) and (codes or action == "signup"):
+        if not fa:
+            body = '<p>' + t("After you save your recovery codes, you’ll go straight to your private copy. You can return to the paper from there.") + '</p>' + body
         body = '<p>' + t("1. Join · 2. Save recovery codes · 3. Your private copy",
                          "۱. عضویت · ۲. ذخیرهٔ کدهای بازیابی · ۳. نسخهٔ خصوصی شما") + '</p>' + body
     message = f'<p role="alert">{error}</p>' if error else ""
