@@ -2,17 +2,11 @@
 
 AI draft, not reviewed by a person.
 
-Pick a [task](https://ososcience.duckdns.org/en/contribute/tasks/), read the [design](docs/system/) and [run a local copy](README.md). You can prepare a patch offline. Forge registration is closed.
+Pick a [task](https://ososcience.duckdns.org/en/contribute/tasks/), follow the [developer guide](https://ososcience.duckdns.org/en/contribute/code/) and [run a local copy](README.md). You can prepare a patch offline. Forge registration is closed.
 
 ## Clone and start a branch
 
-On Linux use Git, Python 3.11+ with SQLite, PyYAML and Beautiful Soup 4 for the task tests. Use **one** source. The public Git host is upstream.
-
-```sh
-git clone https://ososcience.duckdns.org/git/osos/osos.git
-```
-
-The GitHub mirror may lag behind upstream.
+On Linux use Git, Python 3.11+ with SQLite, PyYAML and Beautiful Soup 4 for the task tests. Clone the main repository from the public Git host.
 
 ```sh
 git clone https://ososcience.duckdns.org/git/osos/osos.git
@@ -58,7 +52,7 @@ python3 -B tests/test_tasks.py
 git diff --check
 ```
 
-## Commit and prepare a pull request
+## Commit and prepare a patch
 
 For a tracked change, select only relevant hunks. Inspect the staged patch before committing. Adapt the example message to the change and follow the AI disclosure rules below.
 
@@ -69,7 +63,7 @@ git commit -m "Fix the task link in the code guide"
 git log -1 --format=fuller
 ```
 
-Keep your branch local while intake is closed. **Once a host is approved**, sign in there under your pen name, choose Fork on the upstream repository and copy your fork’s clone URL. Add that URL as a remote named fork. Push your topic branch to fork. Choose New pull request, select your branch as the source and upstream main as the base, and inspect the comparison. Include the reproduction, expected behavior, test results, privacy impact, rollback plan and desired Git credit. Respond to review with new commits on the same branch. Keep security reports private.
+Keep your branch local. **Patch upload and push-to-propose are off.** When preparing a proposal, include the reproduction, expected behavior, test results, privacy impact, rollback plan and desired Git credit. Keep security reports private.
 
 A merge does not publish the site. The release maintainer checks the pending changes, runs privacy checks, builds staging and verifies the approved version before promoting it. Contributors stop at passing tests.
 

@@ -1,6 +1,16 @@
 # OSOS · Open Source Open Science
 
-Follow research from a question to a published result. See the [system design](docs/system/), [platform contribution guide](CONTRIBUTING.md) and [tasks to pick up](https://ososcience.duckdns.org/en/contribute/tasks/).
+[Explore OSOS](https://ososcience.duckdns.org/en/) · [Platform project](https://ososcience.duckdns.org/en/projects/osos/) · [All projects](https://ososcience.duckdns.org/en/projects/) · [System design](docs/system/)
+
+This is [osos/osos](https://ososcience.duckdns.org/git/osos/osos), the main repository for the OSOS platform. Project mirrors show selected files from here.
+
+## Propose a code change
+
+1. [Pick a task](https://ososcience.duckdns.org/en/contribute/tasks/) and follow the [developer guide](https://ososcience.duckdns.org/en/contribute/code/) to clone this repository and run a local preview.
+2. Follow [CONTRIBUTING.md](CONTRIBUTING.md) to test and commit on a local branch. Run `git format-patch main --stdout > change.patch` and check the file for personal information.
+3. **Patch upload and push-to-propose are off.** Keep the patch locally. Check the [submission guide](https://ososcience.duckdns.org/en/contribute/tasks/send/) for review options.
+
+Anyone with a free account can copy an eligible paper and propose changes for review.
 
 ## Local development
 
