@@ -27,7 +27,7 @@ import writing
 SESSION = "__Host-osos_session"
 CSRF = "__Host-osos_form"
 SETUP = "__Host-osos_setup"
-ACTIONS = {"errors", "for-you", "data", "confirm", "login", "signup", "recover", "profile", "password", "delete", "logout", "everywhere",
+ACTIONS = {"projects", "errors", "for-you", "data", "confirm", "login", "signup", "recover", "profile", "password", "delete", "logout", "everywhere",
            "report", "inbox", "copy", "patch-code", "invitations", "contributions", "reports", "assistant", "following"}
 COPY = re.compile(r"/edit/\?do=copy&paper=([a-z0-9-]+)&lang=(en|fa)(?:#(p-[a-z0-9-]+-[1-9][0-9]*))?")
 
@@ -190,6 +190,8 @@ def invitation_info(setup, t):
 
 def destination(value, fallback, store=None):
     import error_pilot
+    if store and features.enabled(store.cfg, "project_start") and value == "/account/projects/":
+        return value
     if (value == "/edit/?lang=fa&paper=farsi-texts" and store
             and plain_texts.LABEL in getattr(store, "review_papers", {})):
         return value
@@ -272,6 +274,10 @@ def page(request, route, store, api_error):
     if not accounts.enabled() or "Authorization" in request.headers:
         return request.send(404, {})
     action = route.path.removeprefix("/account/").rstrip("/")
+    if action == "projects":
+        import project_start
+        if not features.enabled(store.cfg, "project_start") or route.path != project_start.ROUTE:
+            return request.send(404, {})
     if action == "errors":
         error_pilot.space(store, api_error)
         if route.path != error_pilot.ROUTE:
@@ -341,7 +347,7 @@ def page(request, route, store, api_error):
         size = request.headers.get("Content-Length", "")
         if (request.headers.get("Transfer-Encoding") or len(request.headers.get_all("Content-Length", [])) != 1
                 or len(request.headers.get_all("Origin", [])) != 1
-                or not action or not size.isdecimal() or len(size) > 5 or not 0 < int(size) <= (49152 if action == "assistant" else 16384)
+                or not action or not size.isdecimal() or len(size) > 5 or not 0 < int(size) <= (49152 if action in ("assistant", "projects") else 16384)
                 or request.headers.get_content_type() != "application/x-www-form-urlencoded"
                 or request.headers.get("Origin") != "https://" + request.headers["Host"]
                 or not re.fullmatch(r"[a-zA-Z0-9_-]{43}", nonce)):
@@ -351,7 +357,7 @@ def page(request, route, store, api_error):
             if len(raw) != int(size):
                 raise ValueError
             values = parse_qs(raw.decode(), keep_blank_values=True,
-                              strict_parsing=True, errors="strict", max_num_fields=60 if action == "reports" else 24 if action == "profile" else 12)
+                              strict_parsing=True, errors="strict", max_num_fields=60 if action == "reports" else 24 if action in ("profile", "projects") else 12)
         except ValueError:
             return request.send(400, {})
         form = {k: v[0] for k, v in values.items() if len(v) == 1}
@@ -359,6 +365,9 @@ def page(request, route, store, api_error):
                 form.pop("csrf", "").encode(), csrf(nonce, session, action).encode()):
             return request.send(403, {})
         target = destination(form.get("next", ""), "", store)
+        if action == "projects":
+            url = project_start.screen(store, auth.user_for_cookie(session), session, route.query, form, t, None, api_error)
+            return redirect(request, url, headers)
         if action == "copy":
             return open_copy(session, headers)
         if action == "following":
@@ -507,6 +516,8 @@ def page(request, route, store, api_error):
         headers.append(set_cookie(CSRF, nonce, 3600))
     user = auth.user_for_cookie(session)
     if not codes and not user and action not in ("signup", "recover", "login"):
+        if action == "projects":
+            return redirect(request, "/account/login/?" + urlencode({"next": project_start.ROUTE}), headers)
         if action == "errors":
             if request.command != "GET" or not error_pilot.DESTINATION.fullmatch(request.path):
                 return request.send(403, {})
@@ -561,7 +572,14 @@ def page(request, route, store, api_error):
         return request.send(200, account_data.download(store, user, lang),
                             "application/json; charset=utf-8",
                             headers + [("Content-Disposition", 'attachment; filename="account.json"')])
-    if action == "errors":
+    if action == "projects":
+        target = ""
+        result = project_start.screen(store, user, session, route.query, None, t, form_html, api_error)
+        if isinstance(result, bytes):
+            return request.send(200, result, "application/octet-stream",
+                                headers + [("Content-Disposition", 'attachment; filename="project.bundle"')])
+        title, body = result
+    elif action == "errors":
         if request.command == "POST" and form.get("op") == "submit" and not request.allow_error_submission():
             raise api_error(429, "Too many reports. Try again in a minute.")
         title = t("Paper error reports")
@@ -735,6 +753,8 @@ def page(request, route, store, api_error):
         import inbox
         if scopes and inbox.available(store, user):
             body += f'<p><a href="/edit/inbox/{suffix}">' + t("Review admitted proposals and decide which wording to accept") + '</a></p>'
+        if lang == "en" and features.enabled(store.cfg, "project_start") and contributions.member(user):
+            body += "<p>" + link("projects", t("Project proposals and first looks")) + "</p>"
     elif action == "password":
         title, body = change, form_html(action, current + new, change)
     elif action == "delete":
@@ -812,6 +832,8 @@ def page(request, route, store, api_error):
             body += "<p>" + link("inbox", t("For you · Contributor inbox", "برای شما · صندوق مشارکت‌ها")) + "</p>"
         else:
             body += "<p>" + link("inbox", t("Your contributions")) + "</p>"
+        if lang == "en" and features.enabled(store.cfg, "project_start") and contributions.member(user):
+            body += "<p>" + link("projects", t("Start a project or open your proposals")) + "</p>"
         body += "<p>" + link("report", t("Report an account", "گزارش یک حساب")) + "</p>"
         if (plain_texts.LABEL in getattr(store, "review_papers", {})
                 and store.can_open(user, plain_texts.LABEL)):
@@ -905,8 +927,10 @@ def page(request, route, store, api_error):
         switch += "&amp;" + urlencode({"next": target})
     navigation = "".join(f'<a href="/{lang}/{path}/">{label}</a>' for path, label in [
         ("learn", t("Learn", "یادگیری")), ("papers", t("Papers", "مقاله‌ها")), ("people", t("People", "افراد"))])
-    language_link = "" if action == "errors" else f'<a href="{switch}">{t("فارسی","English")}</a>'
+    language_link = "" if action in ("errors", "projects") else f'<a href="{switch}">{t("فارسی","English")}</a>'
     main_attrs = ' class="feed-page"' if action == "following" else ""
+    if action == "projects":
+        main_attrs = ' class="projects"'
     markup = f"""<!doctype html><html lang="{lang}" dir="{t('ltr','rtl')}"><head>
 <meta charset="utf-8"><meta name="referrer" content="same-origin"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · OSOS</title><link rel="stylesheet" href="/account/style.css"></head>

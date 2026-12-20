@@ -15,12 +15,16 @@ def live_kinds():
     return notes.enabled(notes.settings(None))
 
 
-def error_pilot():
+def enabled(name):
     try:
         config = json.loads(notes.EDITOR.read_text(), object_pairs_hook=notes.join_requests.unique)
-        return config["features"].get("error_pilot") is True
+        return config["features"].get(name) is True
     except (AttributeError, KeyError, ValueError, OSError):
         return False
+
+
+def error_pilot():
+    return enabled("error_pilot")
 
 
 def context(lang, kind, place, kinds=None, *, pilot=None):
@@ -37,6 +41,8 @@ def context(lang, kind, place, kinds=None, *, pilot=None):
 
 def route(lang, action, kinds, skills, writer):
     prefix = '/' + lang
+    if action == "project" and lang == "en" and enabled("project_start"):
+        return "open", "account", "/account/projects/"
     if action == "error" and lang == "en" and error_pilot():
         return "open", "account", notes.PAPER + "#reading"
     if action in kinds and action != "reproduce":

@@ -2825,7 +2825,7 @@ def make_handler(store, port, public_host):
         def send(self, code, body, ctype="application/json; charset=utf-8", headers=()):
             if not isinstance(body, bytes):
                 path = urlparse(self.path).path
-                if code >= 400 and (path in ("/account/inbox/", "/account/errors/") or proposal_page.ROUTE.fullmatch(path)
+                if code >= 400 and (path in ("/account/inbox/", "/account/errors/", "/account/projects/") or proposal_page.ROUTE.fullmatch(path)
                                     or public_copies.ROUTE.fullmatch(path)):
                     return account_ui.problem(self, code, body.get("error"), headers)
                 body = json.dumps(body).encode()
@@ -3136,6 +3136,8 @@ def make_handler(store, port, public_host):
                         raise Api(429, "Slow down")
                     import error_pilot
                     return self.send(200, error_pilot.public(store, Api))
+                if u.path == "/account/projects/" and not limits.ok(("projects", self.client()), 60):
+                    raise Api(429, "Slow down")
                 if u.path == "/account/errors/" and not limits.ok(("error-read", self.client()), 60):
                     raise Api(429, "Slow down")
                 if u.path == "/account/style.css":
