@@ -61,11 +61,18 @@ class Door(unittest.TestCase):
                     self.assertTrue(row.small.text)
                     self.assertEqual(row.span.text, d['chip'][row['data-state']])
                     if row['data-state']=='off':
-                        self.assertIn(d['when'],row.text)
-                        self.assertIn(d['today'],row.text)
+                        if lang == 'en':
+                            key = row['data-action']
+                            self.assertEqual([row.small.text, row.a.text, row.a['href']], d['examples'][key])
+                        else:
+                            self.assertIn(d['when'],row.text)
+                            self.assertIn(d['today'],row.text)
                     else:
                         self.assertTrue(row.a.strong)
-                        self.assertRegex(row.a['href'],r'^/(en|fa)/(papers/|questions/browse/|contribute/tasks/)')
+                        if lang == 'en' and row['data-action'] == 'answer':
+                            self.assertEqual(row.a['href'], '/account/#answers')
+                        else:
+                            self.assertRegex(row.a['href'],r'^/(en|fa)/(papers/|questions/browse/|contribute/tasks/)')
                         if '/tasks/' in row.a['href']:
                             self.assertTrue(self.page(row.a['href']).select('li a'))
                     self.assertNotRegex(row.text,r'/home/|\b[A-Z]-\d{3}|\{\w+\}')

@@ -51,7 +51,7 @@ def route(lang, action, kinds, skills, writer):
     if action in skills:
         return 'open', 'reader', f'{prefix}/contribute/tasks/{action}/'
     if action == 'answer':
-        return 'invite', 'invite', prefix + '/questions/browse/tab/help/'
+        return 'invite', 'invite', '/account/#answers' if lang == 'en' else prefix + '/questions/browse/tab/help/'
     if action == 'write' and writer:
         return 'invite', 'invite', notes.PAPER + '#reading'
     if action == 'review' and lang == 'en':
@@ -91,28 +91,36 @@ def rows(lang, d, tile, kinds, skills, writer, pauses):
     result = []
     for key, label in tile['rows'].items():
         state, need, url = route(lang, key, kinds, skills, writer)
-        if key in pauses:
+        if lang == 'en' and (key in pauses or state == 'off'):
+            state = 'paused' if key in pauses else state
+            chip = d['paused'].format(day=pauses[key]) if state == 'paused' else d['chip'][state]
+            access, example, target = d['examples'][key]
+            link = (f'<strong>{escape(label)}</strong><span>{escape(chip)}</span>'
+                    f'<small>{escape(access)}</small>'
+                    f'<a data-example href="{escape(target)}">{escape(example)}</a>')
+        elif key in pauses:
             day = pauses[key]
             when = escape(d.get("paused", status_page.words()["en"]["door"]["paused"]).format(day=day))
             language = '' if "paused" in d else ' lang="en" dir="ltr"'
             result.append(f'''<li data-action="{key}" data-state="paused"><strong>{escape(label)}</strong>
 <span{language}>{when}</span><small><a href="/{lang}/">{d["today"]}</a></small></li>''')
             continue
-        title = f'<strong>{escape(label)}</strong><span>{d["chip"][state]}</span>'
-        detail = f'<small>{d["need"]} · {d["needs"][need]}</small>'
-        if state == 'off':
-            today = f'<a href="{escape(url)}" aria-label="{escape(d["today"])} · {escape(label)}">{d["today"]}</a>'
-            link = f'{title}{detail}<div>{d["when"]} {d["off_line"].format(today=today)}</div>'
         else:
-            link = f'<a href="{escape(url)}">{title}{detail}</a>'
+            title = f'<strong>{escape(label)}</strong><span>{d["chip"][state]}</span>'
+            detail = f'<small>{d["need"]} · {d["needs"][need]}</small>'
+            if state == 'off':
+                today = f'<a href="{escape(url)}" aria-label="{escape(d["today"])} · {escape(label)}">{d["today"]}</a>'
+                link = f'{title}{detail}<div>{d["when"]} {d["off_line"].format(today=today)}</div>'
+            else:
+                link = f'<a href="{escape(url)}">{title}{detail}</a>'
         if key == 'moderate' and 'moderation' in d:
             link += (f'<p>{escape(d["moderation"])}</p>'
                      f'<a href="/account/report/">{escape(d["report"])}</a>')
-        if key == 'answer' and 'assigned' in d:
-            link += f'<p>{escape(d["assigned"])} <a href="/account/#answers">{escape(d["account"])}</a></p>'
-        if key == 'write' and 'drafts' in d:
+        if key == 'answer' and state == 'invite' and 'assigned' in d:
+            link += f'<p>{escape(d["assigned"])}</p>'
+        if key == 'write' and state == 'invite' and 'drafts' in d:
             link += f'<a href="/account/">{escape(d["drafts"])}</a>'
-        if key == 'maintain' and 'invitation' in d:
+        if key == 'maintain' and 'invitation' in d and lang != 'en':
             link += f'<p>{escape(d["invitation"])}</p>'
         result.append(f'<li data-action="{key}" data-state="{state}">{link}</li>')
     return '<ul class="choices">' + ''.join(result) + '</ul>'
@@ -147,13 +155,21 @@ def render(t, lang, days, kinds, skills, writer, counts, selected, pauses=None):
         if key == 'fix' and lang == 'en' and error_pilot():
             first = 'error'
             tile = dict(tile, step=t['paper']['member_open'])
-        step = tile['step'] if first not in pauses and route(lang,first,kinds,skills,writer)[0] == 'open' else d['save']
+        if first not in pauses and route(lang, first, kinds, skills, writer)[0] == 'open':
+            step = tile['step']
+        else:
+            step = d['examples'][first][1] if lang == 'en' else d['save']
         tiles.append(f'''<li><a href="{base}{key}/" data-tile="{key}">
 <strong>{title}</strong><span>{tile["example"]}</span><small>{step}</small></a></li>''')
         sheets.append(f'''<dialog id="sheet-{key}" aria-labelledby="heading-{key}">
 <button type="button" autofocus>{d["close"]}</button><h2 id="heading-{key}">{title}</h2>{body}</dialog>''')
     papers = f'<a href="#paper">{escape(d["paper_link"])}</a> ' if d.get("paper_link") else ''
+    rules = ''
+    if lang == 'en':
+        words = (d['membership'], d['access']['roles'], d['private'], d['access']['closed'])
+        rules = '<div id="participation">' + ' '.join(map(escape, words)) + '</div>'
     return f'''<header><strong>{t["kicker"]}</strong><h1>{d["h1"]}</h1><p>{d["lead"]}</p>
+{rules}
 {papers}<a href="{base}status/">{d["status_link"]}</a></header>
 <div id="context" hidden><a>{t["forms"]["note"]["back"]}</a></div>
 <ul class="tiles">{"".join(tiles)}</ul>{"".join(sheets)}

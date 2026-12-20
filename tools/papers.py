@@ -3,6 +3,7 @@ from datetime import date
 from html import escape as esc
 from pathlib import Path
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -278,6 +279,13 @@ def review_line(paper, provenance):
             f'<p>{esc(paper["status"])}</p></details>')
 
 
+def participation_note(url):
+    if url != notes.PAPER or os.getenv('OSOS_PAPER_RULES') != '1':
+        return ''
+    return (f'<p class="rp-meta" data-pagefind-ignore>{esc(READING["context"])} '
+            f'{link("/en/contribute/#participation", READING["current"])}</p>')
+
+
 def hub(dist, slug, p, lang, videos, allowed, article="", changes=False):
     fa = lang == 'fa'
 
@@ -412,6 +420,7 @@ def hub(dist, slug, p, lang, videos, allowed, article="", changes=False):
 {chooser}</details>
 {follow}{twin_link}{accepted.removeprefix(' · ')}</div>
 <div id="paper-bar" data-paper="{esc(slug)}"><a class="rp-contribute" href="{improve}">{esc(READING['access'])}</a></div>
+{participation_note(p['url'])}
 </section><script defer src="/en/_app/papers.js"></script>'''
     return f'''<div id="paper-bar" data-paper="{esc(slug)}"><a class="rp-contribute" href="{improve}">{esc(entry['entry']['paper_bar'])}</a></div>
 <section class="rp-hub" lang="{lang}" dir="{tr('ltr','rtl')}">
