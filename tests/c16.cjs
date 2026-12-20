@@ -104,6 +104,14 @@ for (const key of [
   "Waiting for a first look by a moderator",
   "What changed and why does it help?",
   "Your last edits are not saved. Close and risk losing them?",
+  "Send the manuscript and any selected proposal to the configured external AI service? The review will be shared in Discussion.",
+  "Save your changes first.",
+  "First-pass review",
+  "Saved in Discussion. Verify claims and sources yourself.",
+  "See proposed changes",
+  "Ask AI to review this paper",
+  "Share the review in Discussion and any suggestion in Changes.",
+  "Ask AI to review this proposal",
 ]) paused.add(key);
 const runtime = fs.readFileSync('editor/src/i18n.js', 'utf8')
   .replace("import fa from './fa.json';", '').replaceAll('export ', '');
