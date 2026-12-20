@@ -42,10 +42,10 @@ from urllib.parse import parse_qsl
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 if __package__:
-    from . import join_requests, receipts, status_page, note_form, notes, discussion, journeys, request_guard
+    from . import join_requests, receipts, status_page, note_form, findings, notes, discussion, journeys, request_guard
 else:
     sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    import join_requests, receipts, status_page, note_form, notes, discussion, journeys, request_guard
+    import join_requests, receipts, status_page, note_form, findings, notes, discussion, journeys, request_guard
 
 PENDING = join_requests.DEFAULT_PENDING
 INVITES = None            # private invites file (tools/chipin.py); default: invites.json next to the queue
@@ -571,7 +571,8 @@ class H(BaseHTTPRequestHandler):
             return self.send(403, {"error": "Draft credentials cannot send."})
         if self.path.split("?")[0].rstrip("/") != "/say" and self.path != "/contribute/status/":
             return self.send(404, {"error": "not found"})
-        if not request_guard.framed(self.headers, MAX_EDIT_BODY):
+        upload = self.path == '/say?note' and self.headers.get_content_type() == 'multipart/form-data'
+        if not request_guard.framed(self.headers, findings.MAX_BODY if upload else MAX_EDIT_BODY):
             return self.send(413, {"error": "That message is too long."})
         host = self.headers.get("Host", "")
         local = bool(re.fullmatch(r"(?:localhost|127[.]0[.]0[.]1)(?::[0-9]+)?", host))
@@ -579,6 +580,14 @@ class H(BaseHTTPRequestHandler):
             return self.send(403, {"error": "Same site only."})
         n = int(self.headers["Content-Length"])
         try:
+            if upload:
+                readers = findings.READERS
+                if not readers.acquire(blocking=False):
+                    return self.send(429, {"ok": False})
+                try:
+                    return note_form.respond(self, PENDING, CHIPIN, SITE, limited, multipart_length=n)
+                finally:
+                    readers.release()
             if self.path == '/say?discussion':
                 return self.discussion(n)
             if self.path in ('/say?note', '/say?status', '/say?join-form', '/contribute/status/'):

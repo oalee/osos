@@ -27,7 +27,7 @@ from say import server as say
 from tools import open_queue
 
 LANES = ("Safety", "Past promise", "Quick", "Needs reading", "Questions",
-         "New items", "Changes", "Reviews", "Code", "Private")
+         "New items", "Changes", "Reviews", "Code", "Platform", "Private")
 NOTES = {"error", "wording", "source", "unclear", "fault", "code"}
 PRIVATE = {"join", "support", "remove-name", "offer"}
 INDIVIDUAL = PRIVATE | {"code", "proposal", "change", "suggestion", "review", "reproduction"}
@@ -118,6 +118,8 @@ def lane(kind, item):
         return "Reviews"
     if kind in ("code", "patch"):
         return "Code"
+    if kind == "fault":
+        return "Platform"
     if kind in ("unclear", "metoo", "check") or (
             kind in ("wording", "edit", "typo", "translation") and small_change(item)):
         return "Quick"
@@ -313,6 +315,13 @@ def collect(store, user, db=None):
                               "quote", "text", "source", "side", "code", "ai_model", "metoo", "fields",
                               "deliverables", "reason", "state", "area", "persona", "at_risk")
                 actions = ["return", "decline"]
+                if kind == "fault" and item["project"] == "note":
+                    if item.get("screenshot_png") and not (admin and human_session(user)):
+                        continue
+                    detail.update(pick(item, "finding", "role", "device", "tried", "affected",
+                                       "unchanged", "screenshot_png"))
+                    if item.get("finding"):
+                        target = None  # Test sheets and proposals need individual decisions.
                 if item["project"] == "note":
                     actions.insert(0, "accept")
                 if extended:
@@ -558,7 +567,9 @@ def submit(store, user, data, session):
         if any(action not in x["actions"] for x in items):
             raise ValueError
         if extended and ("batch" in data or len(keys) > 1 and entry["source"] in ("note","open")):
-            if any(action not in stewards.batch_actions(x) for x in items) or (
+            grouped_fault = ("batch" not in data and entry["kind"] == "fault" and action == "accept"
+                             and entry["lane"] == "Platform" and global_author(user))
+            if (not grouped_fault and any(action not in stewards.batch_actions(x) for x in items)) or (
                     action in ("return", "decline") and len(keys) > 50):
                 raise ValueError
         if action == "answer" and len({x["raw"].get("lang") for x in items}) != 1:
@@ -578,7 +589,7 @@ def submit(store, user, data, session):
             if reason not in say.REPORT_CODES:
                 raise ValueError
         elif reason or (not note and (action in ("return", "decline", "answer", "opinion") or entry["source"] == "report"
-                                     or entry["kind"] == "code")):
+                                     or entry["kind"] in ("code", "fault"))):
             raise ValueError
         if entry["source"] == "report" and action == "accept":
             if not store.privacy_ready():
