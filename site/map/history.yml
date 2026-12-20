@@ -2897,6 +2897,87 @@ links:
   - {from: rhind, to: primer, kind: built_on, english_only: true, src: [mt-egypt, loc],
      note: {en: "Both texts teach arithmetic through worked examples. The sources do not show that one inspired the other."}}
 
+# Guided readings. Each step draws on its moment and the link from the previous
+# moment. A shared question across centuries need not mean direct influence.
+stories:
+  en:
+    - title: From counting to computers
+      steps:
+        - moment: rhind
+          heading: How much space does a circle cover?
+          text: >-
+            The Egyptian scribe Ahmose copied 84 problems onto a roll of papyrus. Among the lessons in counting and fractions was a rule for finding the area of a circle. How close could a calculation get?
+        - moment: archimedes
+          heading: Trapping a curve between straight lines
+          text: >-
+            Archimedes tackled the distance around a circle. He fitted polygons just inside and outside it. Their perimeters put a lower and an upper limit on π, the distance around divided by the distance across.
+        - moment: kashi
+          heading: More sides, more digits
+          text: >-
+            Add sides to the polygons and the two limits draw closer. Jamshid al-Kashi used this method to calculate twice π. He wrote down the result to sixteen decimal places.
+        - moment: machine-pi
+          heading: A test for a new machine
+          text: >-
+            How many digits could a computer find? A team put ENIAC to work on the same number. In nearly three days the machine calculated more than 2,000 decimal places of π.
+        - moment: cloud-pi
+          heading: Where do you put a trillion digits?
+          text: >-
+            Emma Haruka Iwao and her team calculated 100 trillion digits of π. At that scale, the old circle problem tested how fast computers could store and retrieve the digits as well as how fast they could calculate them.
+    - title: How we learned the Earth moves
+      steps:
+        - moment: ptolemy
+          heading: A sky that turns around us
+          text: >-
+            Ptolemy worked out where the Sun, Moon and planets would appear in the sky. His calculations made good predictions with Earth fixed at the centre. Could the same sky make sense if Earth moved?
+        - moment: copernicus
+          heading: Put Earth among the planets
+          text: >-
+            Nicolaus Copernicus redid the mathematics with the Sun near the centre and Earth in motion. He kept one old assumption. Planets had to move in circles, so he still needed smaller circles riding on larger ones.
+        - moment: kepler
+          heading: Mars breaks the circle
+          text: >-
+            Johannes Kepler took the moving Earth seriously. He worked through Tycho Brahe’s observations of Mars and found a better fit for its path around the Sun. It was an ellipse, with the Sun off centre.
+        - moment: newton
+          heading: What keeps a planet in orbit?
+          text: >-
+            Kepler had connected the time a planet takes to orbit the Sun with its distance from the Sun. Isaac Newton used that pattern to work out how gravity weakens with distance. One law could explain both falling objects and orbiting planets.
+    - title: Germs and medicine
+      steps:
+        - moment: variolation
+          heading: Could one illness prevent another?
+          text: >-
+            Writers in China described a risky way to protect people against smallpox. People were deliberately exposed to the disease in the hope of gaining protection. This practice, called variolation, could itself cause serious illness.
+        - moment: jenner
+          heading: A different disease offers protection
+          text: >-
+            Edward Jenner changed what people were exposed to. He showed that exposure to cowpox could protect a person against smallpox. That gave people a less dangerous way to gain protection.
+        - moment: eradication
+          heading: Break the chain of infection
+          text: >-
+            Could vaccination stop smallpox from reaching the next person? An international campaign broke those chains of infection. Three years after the last known natural case, in Somalia, the World Health Organization declared smallpox eradicated.
+    - title: How science learned to check itself
+      steps:
+        - moment: philtrans
+          heading: Let other people read the result
+          text: >-
+            Henry Oldenburg started a journal, Philosophical Transactions, at his own expense. Printing reports meant more people could check what others had found. But who decided which reports they got to see?
+        - moment: committee
+          heading: Who chooses what to print?
+          text: >-
+            The Royal Society handed the choice of papers to a committee of 21. A decision that once rested with one editor was now shared. What if a paper needed expertise the committee lacked?
+        - moment: referees
+          heading: Ask a specialist
+          text: >-
+            The committee could now ask other readers to assess a paper in writing. Specialists could point out problems before publication. By then, though, the researchers had already done the work.
+        - moment: registered
+          heading: Review the plan before the result
+          text: >-
+            The journal Cortex moved the check earlier. Reviewers could assess a study plan before the main data came in. Editors could commit to publishing a sound study even if the result surprised no one.
+        - moment: replications
+          heading: Try the experiment again
+          text: >-
+            Cancer researchers submitted their plans for review, then repeated 50 experiments from 23 papers. They had planned to repeat more. The gap revealed another question worth investigating. What makes a published experiment hard to repeat?
+
 # Where each lane meets OSOS today. Links only; the records live on their own pages (docs/PAGE-MAP.md, rule 3).
 today:
   - {lane: sharing, kind: problem, href: {en: "/en/problems/results-that-do-not-replicate/", fa: "/fa/problems/results-that-do-not-replicate/"}, short: {en: "Results that do not replicate", fa: "نتیجه‌هایی که تکرار نمی‌شوند"}, text: {en: "Published results that do not hold when the study is done again", fa: "نتیجه‌های منتشرشده‌ای که با تکرارِ پژوهش برقرار نمی‌مانند"}}
