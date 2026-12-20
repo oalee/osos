@@ -4,6 +4,12 @@ AI draft, not reviewed by a person.
 
 Pick a [task](https://ososcience.duckdns.org/en/contribute/tasks/), follow the [developer guide](https://ososcience.duckdns.org/en/contribute/code/) and [run a local copy](README.md). You can prepare a patch offline. Forge registration is closed.
 
+## Paper changes and platform changes
+
+For a paper correction, [sign up](https://ososcience.duckdns.org/account/signup/) with a pen name and follow [the paper guide](https://ososcience.duckdns.org/en/contribute/#paper). Make one private copy of the released Open science paper. Every new proposal gets a first look. If the author asks for changes, revise the same copy and send the next round under the same number. Only accepted wording earns credit. Publishing is separate. Co-writing needs an invitation.
+
+For platform work, the public task list and local preview are available. Private resource offers, design reports, reader error reports and project creation are switched off. Paper proposals cannot carry code patches. The [system inventory](docs/system/02-infrastructure.md#1-today) explains which features are active.
+
 ## Clone and start a branch
 
 On Linux use Git, Python 3.11+ with SQLite, PyYAML and Beautiful Soup 4 for the task tests. Clone the main repository from the public Git host.
@@ -52,6 +58,8 @@ python3 -B tests/test_tasks.py
 git diff --check
 ```
 
+For documentation changes run `python3 -B tests/test_signup_copy.py`, `python3 -B tests/test_how_diagram.py` and `python3 -B tests/test_opening_plan.py`. After editing the English How page source, run `python3 -B tools/how_page.py --text` and include the updated English Markdown copy. Keep the existing translation catalogue intact.
+
 ## Commit and prepare a patch
 
 For a tracked change, select only relevant hunks. Inspect the staged patch before committing. Adapt the example message to the change and follow the AI disclosure rules below.
@@ -74,6 +82,8 @@ Public pull requests are **OFF**. Choose an intake host and confirm moderation, 
 Private code submissions are **OFF**. The [worked task and submission guide](https://ososcience.duckdns.org/en/contribute/tasks/send/) shows how to save a text patch locally with `git format-patch main --stdout > change.patch`. Do not send it to a public mirror.
 
 Before opening intake, the author needs to approve independent review, a private queue and an isolated environment for testing changes. The `platform_proposals` switch in `editor/config.json` requires OSOS accounts, the inbox and inbox decisions, receipt withdrawal and an active review period. Rebuild the task pages after changing it. The form sends a text patch of at most 200 KB to the private Code queue. The original mail headers are discarded. Check the diff for identifying information before sending. Save the receipt to see the decision. If asked, submit a corrected patch under the same title and keep the new receipt. A reviewer must never run the patch with access to production. Acceptance does not apply or release code.
+
+The read-only forge bridge (`forge_bridge`) mirrors approved activity in fixtures. Push-to-propose (`forge_push`) receives changes in disposable storage for private review. Both are off. Before enabling either, review the exported fields or the isolation of the receiving service, respectively.
 
 The author also needs to decide whether to adopt the review and credit rules below.
 
@@ -103,7 +113,7 @@ Check your Git author name and email before committing. Use a non-identifying ad
 
 ## Updating the task list
 
-The build reads the gap and migration tables in [Infrastructure](docs/system/02-infrastructure.md), open OSOS issues and platform-tagged problems. The first two migration steps are complete. Mark later completed changes with `(done)` in the change column. Add bilingual first checks and effort estimates in [the generator](tools/tasks.py).
+The build reads the gap and migration tables in [Infrastructure](docs/system/02-infrastructure.md), open OSOS issues and platform-tagged problems. The first two migration steps are complete. Mark later completed changes with `(done)` in the change column. During the translation pause reuse existing wording and keep translation hooks. Define first checks and effort estimates in [the generator](tools/tasks.py).
 
 For a public finding, add a line like this to a tracked `docs/**/findings-*.md` file. Change `[open]` to `[closed]` to remove it. Only use public summaries. Never import private review notes.
 
