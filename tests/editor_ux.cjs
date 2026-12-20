@@ -17,6 +17,7 @@ class Element {
     this.tag = tag;
     this.attrs = attrs;
     this.dataset = {};
+    this.style = {};
     this.classList = {contains: name => this.className?.split(' ').includes(name), toggle: noop, add: noop, remove: noop};
     this.className = attrs.class;
     this.isConnected = true;
@@ -29,7 +30,7 @@ class Element {
   get textContent() { return this.childNodes.map(x => x.textContent ?? x).join(''); }
   addEventListener(event, fn) { this['on'+event] = fn; }
   focus() { document.activeElement = this; }
-  click() { return this.attrs.onclick(); }
+  click() { return this.attrs.onclick({currentTarget:this}); }
   getClientRects() { return [1]; }
   querySelectorAll() { return this.childNodes.filter(x => x.tag === 'button'); }
   showModal() { this.open = true; }
@@ -75,10 +76,15 @@ function room(client, peer) {
   app.openRoom(client,client,el);
   const panel = body.childNodes.at(-1), {onState, onSave} = events.options;
   const close = panel.childNodes[0].childNodes[1];
+  assert.ok(panel.textContent.includes(client.name));
   onState('synced');
   assert.match(panel.textContent,/paper stays unchanged/);
   assert.ok(panel.textContent.includes(client.role === 'author' ? 'Owner' : 'Co-writer'));
   assert.ok(panel.textContent.includes(peer.name));
+  onState('offline');
+  assert.ok(panel.textContent.includes(client.name));
+  assert.ok(!panel.textContent.includes(peer.name));
+  onState('synced');
   states.delete(2);
   awareness.emit('change');
   assert.ok(!panel.textContent.includes(peer.name));
@@ -136,7 +142,7 @@ async function owner(width) {
   const history = $('#pane-history');
   events.api = async () => { throw Error('offline'); };
   await app.openHistory();
-  assert.match(history.textContent,/Back to writing.*History could not load/);
+  assert.match(history.textContent,/Back to writing.*History could not load.*Try again/);
 
   // Two revisions selected in quick succession. A slow response for the
   // first save must not overwrite the second selection.
@@ -156,13 +162,164 @@ async function owner(width) {
   const [sidebar, detail] = history.childNodes[0].childNodes;
   const rows = sidebar.childNodes.at(-1).querySelectorAll('button');
   await rows[1].click();
+  assert.equal(rows[1].attrs['aria-current'], 'true');
+  assert.equal(rows[0].attrs['aria-current'], 'false');
   release({author:'Maple', words:'Latest wording'});
   await Promise.resolve();
   assert.match(detail.textContent,/Earlier wording/);
   assert.doesNotMatch(detail.textContent,/Latest wording/);
   history.className = 'pane';
 }
+function handlers(code, names, overrides = {}) {
+  const values = {...scope, ...overrides};
+  return new Function(...Object.keys(values), code + '\nreturn {' + names + '};')(...Object.values(values));
+}
+const deferred = () => {
+  let resolve;
+  const promise = new Promise(done => {resolve = done;});
+  return {resolve, promise};
+};
+async function saveAndView() {
+  const calls = [], ack = deferred(), connect = deferred();
+  const live = {ytext: 'One', pending:false};
+  const state = {id:'River',live,view:'rich',saved:'One'};
+  const {autosave, switchView, textForSave} = handlers(
+    section('function textForSave()', '/** Stops every pending') +
+    section('async function switchView(', "document.querySelectorAll('#view-switch"),
+    'autosave, switchView, textForSave', {S:state, liveFlush:()=>ack.promise,
+      api:async (path, data)=>calls.push(data), getText:()=>state.saved, setDirty:noop, status:noop,
+      localStorage:{setItem:(k,v)=>calls.push(v)}, enterView:v=>state.view=v,
+      flushSave:async()=>true, startLive:()=>connect.promise});
+  const saving = autosave({named:true,message:'For review'});
+  state.id = 'Lake';
+  ack.resolve(true);
+  assert.equal(await saving,false);
+  assert.deepEqual(calls,[]);
+  state.live = null;
+  const switching = switchView('source');
+  await Promise.resolve();
+  await switchView('rich');
+  connect.resolve(true);
+  await switching;
+  assert.equal(state.view,'rich');
+  assert.deepEqual(calls,['source','rich']);
+  $('#pane-history').className = 'pane on';
+  state.pending = 'Updated by a peer';
+  assert.equal(textForSave(),state.pending);
+  const {syncRole} = handlers(section('function syncRole()', 'function updateProposeUi()'),
+    'syncRole',{S:state,isCopy:()=>state.copy});
+  state.me = {role:'reviewer'};
+  syncRole();
+  assert.ok(state.reviewer && $('#btn-version').hidden);
+  state.copy = true;
+  syncRole();
+  assert.ok(!state.reviewer && !$('#btn-version').hidden);
+  $('#pane-history').className = 'pane';
+}
+async function unavailable() {
+  const {writingPage} = handlers(writing.slice(writing.indexOf('function writingPage')), 'writingPage',
+    {lang:'en', location:{hash:''}, document:{body,getElementById:()=>el('div',{})}});
+  writingPage([{...clients[0],id:'sample'}],async()=>{throw Error('offline');},el);
+  const page = body.childNodes.at(-1), button = page.childNodes.at(-2).childNodes[0];
+  const label = button.textContent;
+  await button.click();
+  assert.equal(button.textContent,label);
+  assert.ok(!button.disabled);
+  assert.match(page.textContent,/again to retry/);
+}
+async function comment(critic) {
+  let text = 'Water flows.', sent = 0, success = 0;
+  const first = deferred();
+  const draft = {id:'c12345',quote:text,el:el('div',{},el('button',{})),ta:el('textarea',{})};
+  const state = {id:'River', view:'source',draft, threads:{}};
+  const source = {get:()=>text,replace:v=>text=v,view:{state:{selection:{main:{head:1}}}}};
+  const {sendDraft, hasDraft} = handlers(section('function hasDraft()', '// resolve / reopen'),
+    'sendDraft, hasDraft', {...critic,S:state,source,getText:source.get,th:id=>state.threads[id],
+      flushSave:()=>first.promise,renderMargin:noop,status:()=>success++,act:async()=>{sent++;}});
+  const send = sendDraft('Check this');
+  assert.ok(hasDraft());
+  assert.equal(draft.el.childNodes[0].disabled,true);
+  await sendDraft('Check this');
+  first.resolve(true);
+  await send;
+  assert.equal(sent,1);
+  assert.equal(success,0);
+  assert.equal(state.draft,draft);
+  assert.equal(draft.el.childNodes[0].disabled,false);
+  // A poll delivered the thread when the HTTP response was lost.
+  state.threads[draft.id] = {messages:[{text:'Check this'}]};
+  await sendDraft('Check this');
+  assert.equal(sent,1);
+  assert.equal(success,1);
+  assert.equal(state.draft,null);
+  assert.equal(text,'{==Water flows.==}{>>c12345<<}');
+  state.draft = {...draft,marked:false,quote:'Moved'};
+  await sendDraft('Another comment');
+  assert.ok(state.draft);
+  assert.equal(success,1);
+}
+async function batch(critic) {
+  const calls = [];
+  const threads = Object.fromEntries(['a','b','c','d','e'].map(id=>[id,{id,kind:'suggestion',status:'open'}]));
+  threads.b.solo = true;
+  threads.c.status = 'returned';
+  const state = {id:'River',threads,view:'rich',sheet:true,me:{}};
+  const entries = () => ['a','b','c','d','a'].map(id=>({id,card:el('div',{})}));
+  const {renderMargin} = handlers(section('function renderMargin()', "window.addEventListener('resize'"),
+    'renderMargin',{S:state, th:id=>threads[id], WIDE:()=>false, PHONE:()=>true,richEntries:entries,
+      lostThreads:()=>[],looseThreads:()=>[],renderBars:noop,renderTypebar:noop,
+      decideAll:(result,ids)=>calls.push([result,ids])});
+  renderMargin();
+  const sheet = $('#sheet-list');
+  assert.match(sheet.textContent,/Accept all \(2\)/);
+  sheet.childNodes.at(-1).childNodes[0].click();
+  assert.deepEqual(calls,[['accepted',['a','d']]]);
+  state.reviewer = true;
+  renderMargin();
+  assert.doesNotMatch(sheet.textContent,/Accept all/);
+
+  // The actual action must use the same set, even if another suggestion
+  // appeared or one became ineligible while the reason dialog was open.
+  const group = Object.fromEntries(['s1111','s2222','s3333','s4444'].map(id =>
+    [id,{id,kind:'suggestion',status:'open',change:'round'}]));
+  const marks = Object.keys(group).map(id => '{++A++}{>>'+id+'<<}').join(' ');
+  let submit, handled;
+  const {decideAll} = handlers(section('async function decideAll(', 'async function decidePlain('),
+    'decideAll', {...critic,S:state,th:id=>group[id],getText:()=>marks,isChangeSug:t=>!!t.change,
+      askReason:(prompt,fn)=>submit=fn,decideChange:ids=>handled=ids});
+  state.reviewer = false;
+  await decideAll('rejected',['s1111','s2222','s3333']);
+  group.s2222.solo = true;
+  group.s3333.status = 'withdrawn';
+  await submit('Needs more evidence');
+  assert.deepEqual(handled,['s1111']);
+}
+async function restores() {
+  for (const outcome of ['closed','peer','failure','success']) {
+    const file = deferred(), state = {id:'River',pending:'Now'};
+    let selected = true, applied, saves = 0;
+    const {restore} = handlers(section('async function restore(', "$('#btn-history').addEventListener"),
+      'restore',{S:state,flushSave:async()=>++saves > 0,api:()=>file.promise,closeHistory:()=>applied=state.pending});
+    const button = el('button',{});
+    const attempt = restore({hash:'a'},button,()=>selected);
+    await Promise.resolve();
+    assert.ok(button.disabled);
+    if (outcome === 'closed') selected = false;
+    if (outcome === 'peer') state.pending = 'Changed by peer';
+    file.resolve(outcome === 'failure' ? Promise.reject(Error('offline')) : {text:'Before'});
+    await attempt;
+    assert.equal(button.disabled,false);
+    assert.equal(applied,outcome === 'success' ? 'Before' : undefined);
+    assert.equal(saves,outcome === 'success' ? 2 : 1);
+  }
+}
 (async()=>{
+  const critic = await import('data:text/javascript,' + encodeURIComponent(fs.readFileSync('editor/src/critic.js','utf8')));
+  await unavailable();
+  await saveAndView();
+  await batch(critic);
+  await comment(critic);
+  await restores();
   for (const width of [375,1366]) {
     await owner(width);
     room(clients[0],clients[1]);

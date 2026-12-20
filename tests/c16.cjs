@@ -42,10 +42,55 @@ const paused = new Set(['Accepted changes', 'Released in version ', 'Accepted, n
   'Waiting for the author to review the wording', 'Checks pending…', 'Checks unavailable. Try again later.',
   'Test account', 'Your profile', 'Dashboard · decisions', 'Invites', 'The author checks your first contribution. After admission, invited reviewers can see your proposals. Only a separate decision changes the paper.', 'Changes requested',
   'A moderator checks each new proposal. Once admitted, the proposal and its revisions are visible to invited reviewers. The author decides what to accept.']);
+// English editor additions during the translation pause.
+for (const key of [
+  "Offline. Keep this tab open while we reconnect.",
+  "Save unconfirmed. Keep this tab open. Retrying…",
+  "Reconnected · Autosave on",
+  "Offline",
+  "Autosave",
+  "Version not saved. Keep this tab open and try again after saving.",
+  "Keep this tab open. Send your comment after reconnecting.",
+  "Comment not sent. Check the selection and try again.",
+  "Comment not confirmed. Keep this tab open and try sending again.",
+  "An earlier comment was sent. Copy your new words before closing this draft.",
+  "Editing your copy",
+  "Typing changes the shared text directly.",
+  "Editing changes the text. Suggesting marks it for review. Select words and press Ctrl+Alt+M to comment.",
+  "Live · Autosave on",
+  "Send or cancel your draft before changing documents.",
+  "History could not load.",
+  "Try again",
+  "Return to writing and check your changes before restoring.",
+  "Version restored and saved.",
+  "Restore not confirmed. Keep this tab open.",
+  "This version could not load. Try again.",
+  "Read comments and review suggestions",
+  "Open private section drafts",
+  "Edit Markdown directly",
+  "Format text or suggest changes",
+  "Editing changes the text. Suggesting marks it for review.",
+  "Account",
+  "This private section draft is separate from the paper.",
+  "No section invitations are active.",
+  "Choose a section to write with the other people invited to it. Your edits save automatically.",
+  "This draft could not open. Choose the section again to retry.",
+  "Owner",
+  "Co-writer",
+  "This draft is unavailable.",
+  "Connecting…",
+  "Private draft",
+  "Typing edits this section for everyone here. The paper stays unchanged.",
+  "Suggestions, comments and version history belong to the paper.",
+  "Also here",
+  "Disconnected. Keep this page open while reconnecting.",
+  "Draft saved",
+  "Your last edits are not saved. Close and risk losing them?",
+]) paused.add(key);
 const runtime = fs.readFileSync('editor/src/i18n.js', 'utf8')
   .replace("import fa from './fa.json';", '').replaceAll('export ', '');
 const lookup = vm.runInNewContext(runtime + '\nui', {fa:dictionary, URLSearchParams, location:{search:'?lang=fa'}});
-for (const file of ['main.js', 'prose-diff.mjs', 'i18n.js']) {
+for (const file of ['main.js', 'writing.js', 'prose-diff.mjs', 'i18n.js']) {
   const code = fs.readFileSync('editor/src/' + file, 'utf8');
   for (const [, literal] of code.matchAll(/\bui\(('[^'\\]*(?:\\.[^'\\]*)*'|"[^"\\]*(?:\\.[^"\\]*)*")\)/g)) {
     const key = vm.runInNewContext(literal);
