@@ -10,7 +10,8 @@
                                   (run after tools/doors.py; the hook tools/build_hooks/zz-doors.sh does both).
 The home is plain HTML (works without JavaScript): head, the seven doors, connected projects, more, the Say box.
 Stdlib + PyYAML."""
-import glob, html, json, os, re, shutil, sys, yaml
+from pathlib import Path
+import html, json, os, re, shutil, sys, yaml
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ladder
 import deliverables
@@ -20,7 +21,6 @@ import study_html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPECIAL = {"qa": "questions"}   # project slugs whose page is not a project page file
-STATUS = {"active": "Active", "idea": "Idea", "proposal": "Proposal", "done": "Done"}
 E = html.escape
 
 
@@ -58,24 +58,17 @@ def redirects(dist):
     print("project addresses:", len(made)); [print("  " + m) for m in made]
 
 
-def study_context(slug, e, dist):
-    """what the study page needs from the rest of the site: the question, the lead line, the video part, the person, the problem, the Git source"""
+def study_context(slug, e, dist, row):
+    """Supplementary reading, sources and costs for the study sections."""
     ctx = {}
     cf = os.path.join(ROOT, "site/projects", slug, "case.yml")
     case = (yaml.safe_load(open(cf, encoding="utf-8")) or {}) if os.path.exists(cf) else {}
-    ctx["question"] = case.get("question")
     ctx["question_was"] = case.get("question_was")
-    ctx["line"] = (view_fields().get(slug) or {}).get("lead_line")
     vid = next((p["id"] for p in case.get("parts") or [] if p.get("video")), None)
     if vid:
         ctx["watch"] = f"/en/case/{slug}/#{vid}"
-    name, link = who_of(people_of(dist) if dist else {}, e)
-    if name:
-        ctx["by"] = f'<a href="{E(link)}">{E(name)}</a>' if link else E(name)
-    ans = deliverables.answers(slug)
-    if ans and problem_link(ans[0][0]):
-        ctx["answers"] = (deliverables.record_title(ans[0][0]), problem_link(ans[0][0]))
-    ctx["src"] = next((d["url"] for d in e["doors"] if d["id"] == "code" and d["state"] == "ok"), None)
+    ctx["src"] = row["src"]
+    ctx["closed"] = STR["en"]["closed"]
     # what was made from the study, for readers: the story, the video (English and Farsi), the plain explanation (case.yml names them)
     parts = case.get("parts") or []
     allf = sorted({f for p in parts for f in p.get("uses_findings") or []})
@@ -93,13 +86,9 @@ def study_context(slug, e, dist):
         ex.append({"title": "The plain explanation", "href": f"/en/{doc}/", "note": "Questions and answers, in plain words", "findings": []})
     ctx["explained"] = ex
     # money: the three numbers of the project card (spent, asked, funded), as words
-    try:
-        r = next((x for x in build_rows(dist)[0] if x["s"] == slug and x["k"] == "project"), None)
-    except Exception:
-        r = None
-    if r and r.get("mo") is not None:
+    if row.get("mo") is not None:
         t = STR["en"]
-        mo = r["mo"]
+        mo = row["mo"]
         ctx["money"] = {"spent": f'<a href="/en/finances/#fin-{E(slug)}">{eur(mo["s"])}</a>' if mo.get("s") is not None else E(t["notmeasured"]),
                         "asked": f'{eur(mo["a"][0])} to {eur(mo["a"][1])}' if mo.get("a") else E(t["notwritten"]),
                         "funded": f'{mo["f"]} {E(t["committed"])}' if mo.get("f") else E(t["none"])}
@@ -117,48 +106,84 @@ def study_context(slug, e, dist):
     return ctx
 
 
-def home_body(slug, e, all_, dist=None):
-    st = study.load(slug)   # a project with a study/ folder gets the study page (docs/DESIGN-2026-12-12-PROJECTS.md section 4)
+def anchor(url, text):
+    return f'<a href="{E(url)}">{E(text)}</a>'
+
+
+def overview(row, e, ctx=None):
+    """The same public summary precedes every story, study or project package."""
+    t = STR["en"]
+    blind = e.get("blind")
+    doors = {d["id"]: d["url"] for d in e["doors"] if d["state"] == "ok"}
+    def field(key, body):
+        return f'<div class="summary-{key}"><dt>{E(t[key])}</dt><dd>{body}</dd></div>'
+    people = []
+    if not blind:
+        for w in e.get("who") or []:
+            if w.get("name"):
+                name = anchor(f'/en/people/{w["id"]}/', w["name"]) if w.get("id") else E(w["name"])
+                people.append(name + (f' ({E(w["role"])})' if w.get("role") else ""))
+    repo = []
+    if not blind and row["src"]:
+        repo.append(anchor(row["src"], t["files"]))
+        if doors.get("history"):
+            repo.append(anchor(row.get("history") or doors["history"], t["history"]))
+    paper = row.get("paper") if not blind else None
+    papers = anchor(paper["url"], t["read_paper"]) if paper else E(t["no_paper"])
+    if paper:
+        papers += " · " + anchor(paper["url"] + "#research-questions", t["questions"])
+    problems = "".join(anchor(x["url"], x["title"]) for x in row["problems"])
+    help_links = []
+    if row.get("ask"):
+        help_links.append(anchor("#help", row["ask"]) if ctx else E(row["ask"]))
+    for n in row["n"]:
+        if n.get("study"):
+            continue
+        if n["k"] == "view":
+            help_links.append(anchor("#saybox", t["feedback"]))
+        elif n["k"] == "check":
+            help_links.append(E(n["t"] + " · " + ", ".join(n["items"])))
+        elif n["k"] == "funding":
+            help_links.append(E(t["n_funding"]))
+    status = row.get("study_status") or row["st"]
+    last = e.get("last") if not blind else None
+    date = " · " + anchor(last["url"], t["last"] + " " + last["date"]) if last else ""
+    actions = []
+    if ctx:
+        actions.append(anchor("#answer", t["findings"]))
+        if ctx.get("watch"):
+            actions.append(anchor(ctx["watch"], t["watch"]))
+    if doors.get("case"):
+        actions.append(anchor(doors["case"], t["story"]))
+    b = [f'<p class="crumb">{anchor("/en/projects/", t["back"])}</p>',
+         '<header class="project-summary">',
+         f'<p class="project-type">{E(t[row["f"] or "kind_none"])} · {E(t["draft"])}</p>',
+         f'<h1>{E(e["title"])}</h1>', f'<p class="project-question">{E(row["q"] or t["no_question"])}</p>',
+         '<p class="project-actions">' + " ".join(actions) + '</p>' if actions else "",
+         '<dl>', field("status", E(status) + date),
+         field("people", E(t["blind"]) if blind else " · ".join(people) or E(t["no_people"])),
+         field("repo", E(t["blind"]) if blind else " · ".join(repo) or E(t["norepo"])),
+         field("papers", papers), field("problems", problems or E(t["no_problem"])),
+         field("help", " · ".join(help_links) or E(t["no_help"])), '</dl>']
+    return "\n".join(b + ['</header>'])
+
+
+def home_body(slug, e, all_, dist=None, row=None):
+    if row is None:
+        row = next(r for r in build_rows(dist, all_)[0] if r["k"] == "project" and r["s"] == slug)
+    st = study.load(slug)
+    ctx = study_context(slug, e, dist, row) if st is not None else None
+    b = [overview(row, e, ctx)]
     if st is not None:
-        return study_html.page(slug, e, all_, dist, st, study_context(slug, e, dist))
-    b = []
-    b.append(f'<p class="crumb"><a href="/en/projects/">‹ Projects</a><span class="t"> › {E(e["title"])}</span></p>')
-    b.append(f'<h1>{E(e["title"])}</h1>')
-    meta = [f'<span class="pill">{E(STATUS.get(e.get("status"), e.get("status") or ""))}</span>', '<span>AI draft, not reviewed</span>']
-    if e.get("last"):
-        l = e["last"]
-        meta.append(f'<span>Last change <a href="{E(l["url"])}">{E(l["date"])}</a></span>')
-    if e.get("who"):
-        if e.get("blind"):
-            meta.append("<span>Who: " + ", ".join(E(w.get("role") or "reviewer") for w in e["who"]) + " (names hidden during blind review)</span>")
-        else:
-            meta.append("<span>Who: " + ", ".join(f'<a href="/en/people/{E(w["id"])}/">{E(w.get("name") or w["id"])}</a>' + (f' ({E(w["role"])})' if w.get("role") else "") for w in e["who"]) + "</span>")
-    b.append('<p class="meta">' + " ".join(meta) + "</p>")
+        return b[0] + study_html.page(slug, e, all_, dist, st, ctx)
     sw = (yaml.safe_load(open(os.path.join(ROOT, "site/map/views.yml"), encoding="utf-8")) or {}).get("source_words", {}).get("en", {})
-    src = next((d["url"] for d in e["doors"] if d["id"] == "code" and d["state"] == "ok"), None)
-    hist = next((d["url"] for d in e["doors"] if d["id"] == "history" and d["state"] == "ok"), None)
-    # The late papers hook supplies the academic reader for these projects.
-    paper_dir = f"site/projects/{slug}"
-    has_paper = os.path.isfile(os.path.join(ROOT, paper_dir, "paper.yml")) and not e.get("blind")
-    if has_paper and src and src.rstrip("/") == "/git/osos/osos":
-        src = f"/git/osos/osos/src/branch/main/{paper_dir}"
-        if hist:
-            hist = f"/git/osos/osos/commits/branch/main/{paper_dir}"
-    b.append('<p class="srcrow">' + (f'<a class="lad-btn srcbtn" href="{E(src)}">{E(sw.get("button", ""))}</a>' if src else "" if e.get("blind") else f'<span class="pc-meta">{E(sw.get("none", ""))}</span>')
-             + (f' <a class="lad-next srcalt" href="{E(hist)}">{E(sw.get("history", ""))}</a>' if hist else "") + "</p>")
+    has_paper = bool(row.get("paper"))
     if e.get("goal"):
         b.append(f'<p class="goal">{E(e["goal"])}</p>')
     rd = next((d for d in e["doors"] if d["id"] == "read" and d["state"] == "ok"), None)
-    items = deliverables.load(slug)
-    todo = sum(1 for i in items if i["status"] in ("ready", "sent_back"))
-    story = project_story.render(slug, dist)   # the project's own story (story.yml in its package), if it has one
+    story = project_story.render(slug, dist)
     btn = False
-    if todo:   # the one next action: what is waiting to be checked comes first
-        b.append(f'<p class="lad-open"><a class="lad-btn" href="#deliverables">{todo} ready to test \u203a</a></p>')
-        if rd and not story:
-            b.append(f'<p class="lad-also"><a href="{E(rd["url"])}">Read the plain explanation \u203a</a></p>')
-            btn = True
-    elif rd and not story:
+    if rd and not story:
         b.append(f'<p class="lad-open"><a class="lad-btn" href="{E(rd["url"])}">Read the plain explanation \u203a</a></p>')
         btn = True
     if story:   # the page itself is the plain explanation: the idea, the story, then the depth behind it (no step printed twice)
@@ -167,13 +192,13 @@ def home_body(slug, e, all_, dist=None):
         b.append("<!-- ladder --><!-- /ladder -->")   # the depth ladder of this project's package, filled by tools/ladder.py
     b.append('<h2 id="doors" class="sr">More of this project</h2><ul class="doorlist">')
     shown = ladder.technical_door_ids(slug, e["doors"], dist)   # Code, History, Costs are in the technical record: one link each
+    shown.update({"code", "history", "case", "write", "problems"})
     for d in e["doors"]:
         if d["state"] != "ok" or (btn and d is rd) or d["id"] in shown:   # the next-action button above is the Read door
             continue
-        if d["state"] == "ok":
-            b.append(f'<li><a class="door" href="{E(d["url"])}" data-door="{d["id"]}"><span class="dn">{E(d["label"])}</span><span class="df">{E(d.get("fact", ""))}</span><span class="go" aria-hidden="true">›</span></a></li>')
+        b.append(f'<li><a class="door" href="{E(d["url"])}" data-door="{d["id"]}"><span class="dn">{E(d["label"])}</span><span class="df">{E(d.get("fact", ""))}</span><span class="go" aria-hidden="true">›</span></a></li>')
     b.append("</ul>")
-    grey = [d["label"].lower() for d in e["doors"] if d["state"] != "ok" and not (has_paper and d["id"] == "read")]
+    grey = [d["label"].lower() for d in e["doors"] if d["id"] not in shown and d["state"] != "ok" and not (has_paper and d["id"] == "read")]
     if grey:    # missing parts collapse into one quiet line, never a list of apologies
         b.append(f'<p class="notyet">Not yet: {E(", ".join(grey))}.</p>')
     b.append(f'<p class="aid2"><a href="/explore/#/map?focus={E(slug)}">See on the map</a></p>')
@@ -194,20 +219,21 @@ def home_body(slug, e, all_, dist=None):
             more.append(f'<li><a href="{E(a["url"])}">{E(a["label"])}</a> <span class="muted">({E(d["label"])})</span></li>')
     if more:
         b.append('<h2>More</h2><ul class="plain">' + "".join(more) + "</ul>")
-    b.append(f'<h2>Say something about this project</h2><div id="saybox"><p class="ainote">Writing to the author opens soon; for now the author reads every message by hand.</p></div>')
+    b.append(f'<h2>Say something about this project</h2><div id="saybox"><p class="ainote">{E(STR["en"]["closed"])}</p></div>')
     return "\n".join(b)
 
 
 def homes(dist):
     doors = json.load(open(os.path.join(dist, "api/doors.json"), encoding="utf-8"))
     tpl = open(os.path.join(ROOT, "shell/project.html"), encoding="utf-8").read()
+    rows = {r["s"]: r for r in build_rows(dist, doors["projects"])[0] if r["k"] == "project"}
     n = 0
     for slug, e in doors["projects"].items():
         d = os.path.join(dist, "en/projects", slug)
         os.makedirs(d, exist_ok=True)
         page = (tpl.replace("{{TITLE}}", E(e["title"])).replace("{{SLUG}}", E(slug))
                 .replace("{{DESC}}", E((e.get("goal") or "")[:200])).replace("{{BODY}}", re.sub(r"(<p class=\"crumb\">.*?</p>)", lambda m: m.group(1) + part_of_html(slug, doors["projects"]),
-                                                                                       home_body(slug, e, doors["projects"], dist), count=1, flags=re.S)))
+                                                                                       home_body(slug, e, doors["projects"], dist, rows[slug]), count=1, flags=re.S)))
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page)
         n += 1
     print("project homes:", n)
@@ -223,7 +249,7 @@ def state_of(graph_status, has_proposal, items, funded):
     k = sum(1 for i in items if i["status"] == "approved")
     if graph_status == "paused":
         return "Paused"
-    if n and k == n and graph_status == "done":
+    if k == n and graph_status == "done":
         return "Done"
     if any(i["status"] == "ready" for i in items):
         return "Ready to check"
@@ -238,15 +264,20 @@ def state_of(graph_status, has_proposal, items, funded):
     return "Idea"
 
 
-def needs_of(state, items, consultation_open):
+def needs_of(state, items, consultation_open, funding=None):
     out = []
     ready = sum(1 for i in items if i["status"] == "ready")
     back = sum(1 for i in items if i["status"] == "sent_back")
+    def titles(status):
+        return [i["title"] for i in items if i["status"] == status and i.get("title")]
     if ready:
-        out.append({"k": "check", "t": f"{ready} ready to test"})
+        out.append({"k": "check", "t": f"{ready} ready to test", "items": titles("ready")})
     if back:
-        out.append({"k": "check", "t": f"{back} " + ("change requested" if back == 1 else "changes requested")})
-    if state == "Proposal":
+        out.append({"k": "check", "t": f"{back} " + ("change requested" if back == 1 else "changes requested"), "items": titles("sent_back")})
+    # Preserve the legacy state-only API. Built projects supply explicit funding records.
+    sought = state == "Proposal" if funding is None else any(
+        f.get("state") == "sought" and f.get("what") == "money" for f in funding if isinstance(f, dict))
+    if sought:
         out.append({"k": "funding", "t": "funding"})
     if consultation_open:
         out.append({"k": "view", "t": "your view"})
@@ -360,17 +391,49 @@ def by_line(r):
     return E(r["by"]) if r.get("by") else ""
 
 
-def build_rows(dist=None):
+def project_details(slug, view, problems, legacy, door, row):
+    """Only real problem pages are problems. Keep requirements in the original records."""
+    root = Path(ROOT) / "site/projects" / slug
+    case = root / "case.yml"
+    question = yaml.safe_load(case.read_text()).get("question") if case.is_file() else None
+    row["q"] = question or (view.get("question") or {}).get("en")
+    row["study_status"] = (view.get("study_status") or {}).get("en")
+    row["ask"] = view.get("lead_needs")
+    if row["ask"] and view.get("request") in NEEDS_KINDS:
+        row["n"].append({"k": view["request"], "t": row["ask"], "study": True})
+    refs = set(row["m"])
+    row["problems"] = [{"url": problem_link(ref), "title": d["title"]} for ref, d in problems.items()
+                       if d.get("case") == slug or ref in refs]
+    if door.get("blind"):
+        row.pop("paper", None)
+        row.pop("history", None)
+        row.update(by=None, bu=None, src=None, d="")
+        return
+    record = root / "paper.yml"
+    paper = yaml.safe_load(record.read_text()) if record.is_file() else legacy.get(slug)
+    if paper:
+        row["paper"] = {"url": paper.get("url", f"/en/papers/{slug}/"), "title": paper.get("title", row["t"])}
+        if record.is_file() and row["src"] and row["src"].rstrip("/") == "/git/osos/osos":
+            row["src"] = f"/git/osos/osos/src/branch/main/site/projects/{slug}"
+            row["history"] = f"/git/osos/osos/commits/branch/main/site/projects/{slug}"
+
+
+def build_rows(dist=None, doors=None):
     g = yaml.safe_load(open(os.path.join(ROOT, "site/map/graph.yml"), encoding="utf-8"))
-    doors = {}
-    if dist and os.path.exists(os.path.join(dist, "api/doors.json")):
+    problems = {}
+    for path in sorted((Path(ROOT) / "site/problems").glob("*.yml")):
+        d = yaml.safe_load(path.read_text())
+        problems["problem/" + d["id"]] = d
+    legacy = yaml.safe_load((Path(ROOT) / "site/map/papers.yml").read_text())
+    if doors is None and dist and os.path.exists(os.path.join(dist, "api/doors.json")):
         doors = json.load(open(os.path.join(dist, "api/doors.json"), encoding="utf-8"))["projects"]
+    doors = doors or {}
     people = people_of(dist) if dist else {}
     tops = top_topics(g.get("topics") or [])
     umbrella = {b for t in g.get("topics") or [] if t.get("level") == 1 for b in t.get("broader") or []
                 if any(x["id"] == b and x.get("level") == 1 for x in g["topics"])}   # a level-1 topic that holds other level-1 topics
     ttitle = {t["id"]: t["title"] for t in g.get("topics") or []}
-    ptitle = {}
+    ptitle = {ref: d["title"] for ref, d in problems.items()}
     rows = []
     view = view_fields()
     spent = spent_by_project(dist) if dist else {}
@@ -412,7 +475,7 @@ def build_rows(dist=None):
         tp = [t for t in tp if t not in umbrella] or tp
         rows.append({"s": slug, "t": title, "u": url, "st": st, "p": parent, "d": last or "", "k": kind,
                      "a": deliverables.record_title(first) if first else None, "ar": first, "m": meets, "ad": [a for a, _ in ans if a], "tp": tp,
-                     "n": needs_of(st, items, bool((fm.get("consultation") or {}).get("open"))),
+                     "n": needs_of(st, items, bool((fm.get("consultation") or {}).get("open")), fm.get("funding") or []),
                      "ok": any(i["status"] == "approved" for i in items) or st == "Done",
                      "f": family_of(slug) if kind == "project" else None, "lead": bool((view.get(slug) or {}).get("lead")) and kind == "project",
                      "dl": [sum(1 for i in items if i["status"] == "approved"), len(items)],
@@ -430,6 +493,9 @@ def build_rows(dist=None):
         d = doors.get(slug) or {}
         make(slug, p["title"], p.get("status"), fm, deliverables.load(slug), d.get("home") or f"/en/projects/{slug}/",
              p.get("nested_in"), p.get("topics") or [], (d.get("last") or {}).get("date"), "project", os.path.exists(pf))
+        row = rows[-1]
+        project_details(slug, view.get(slug, {}), problems, legacy, d, row)
+        row["y"] += " " + " ".join([row["q"] or "", *(x["title"] for x in row["problems"])]).lower()
     for p in g.get("proposals") or []:
         slug = p["slug"]
         pg = os.path.join(ROOT, "site", p.get("page") or "")
@@ -492,9 +558,17 @@ STATE_KEY = {"Idea": "idea", "Proposal": "proposal", "In progress": "progress", 
 
 STR = {
  "en": {"title": "Research projects", "tag": "Research done in the open, and the platform it is done on.", "find": "Find a project", "ph": "A name or a topic",
-        "case": "Case study", "bykind": "By kind", "byproblem": "By problem", "needs": "Needs:", "all": "All",
+        "case": "Case study", "bykind": "Project type", "byproblem": "Problem", "needs": "Requests",
+        "back": "All projects", "draft": "AI draft, not reviewed", "no_question": "No question recorded yet",
+        "status": "Status", "people": "People", "repo": "Repository", "papers": "Papers", "problems": "Problems",
+        "help": "Help needed", "files": "Browse files", "history": "History", "questions": "Questions",
+        "blind": "Hidden during blind review", "no_paper": "No paper listed", "no_people": "No public credits yet",
+        "no_problem": "No problem linked", "no_help": "No current request", "feedback": "Feedback on the proposal",
+        "closed": "Messages are unavailable here.",
+        "findings": "Read the findings", "watch": "Watch the video", "story": "Read the story", "group": "Group by", "all": "All",
         "n_funding": "Funding", "n_check": "Checking", "n_view": "Feedback",
-        "examples": "Fund a hosting bill, check a result against its source or flag a claim that needs an example.",
+        "examples": "Requests can cover hosting costs, checking a source or suggesting a clearer example.",
+        "read_paper": "Read paper", "no_matches": "No project has this request. Choose All to clear the filter.",
         "research": "Research", "platform": "Building OSOS", "noprob": "Problem not written yet", "kind_none": "Other",
         "answers": "Answers:", "spent": "Spent", "asked": "Asked", "funded": "Funded", "none": "none", "notwritten": "not written",
         "notmeasured": "not measured yet", "committed": "committed", "estimate": "estimate", "parts1": "1 part", "parts": "{n} parts",
@@ -502,7 +576,7 @@ STR = {
         "approved": "{k} of {n} approved", "last": "Last change", "more": "More detail", "simple": "Simple", "start": "Start a project",
         "idea": "Have an idea?", "foot": "Made from the project records. AI draft, not reviewed by a person.",
         "dataprivate": "", "fig": "Figure", "stateof": "State", "empty": "Nothing matches yet.", "results": "Projects found", "andmore": "And {n} more: type in the search field to find them.",
-        "st_idea": "Idea", "st_proposal": "Proposal", "st_progress": "In progress", "st_check": "Check", "st_done": "Done", "st_paused": "Paused", "st_changes": "Changes asked",
+        "st_idea": "Idea", "st_proposal": "Proposal", "st_progress": "In progress", "st_check": "Ready to check", "st_done": "Done", "st_paused": "Paused", "st_changes": "Changes requested",
         "step_idea": "Idea", "step_proposal": "Proposal", "step_progress": "In progress", "step_check": "Check", "step_done": "Done",
         "journey": "Where it is", "note": ""},
  "fa": {"title": "پروژه‌ها", "tag": "پژوهش باز، و پلتفرمی که روی آن انجام می‌شود.",
@@ -541,6 +615,8 @@ def track_html(state, t):
     done_all = state.startswith("Done")
     lis = "".join(f'<li class="{"done" if (i < now or done_all) else "now" if i == now else ""}"></li>' for i, k in enumerate(STEPS))
     word = t["st_paused"] if paused else t["st_done"] if done_all else t["step_" + STEPS[now]]
+    if t is STR["en"] and state_key(state) in ("check", "changes"):
+        word = t["st_" + state_key(state)]
     return (f'<div class="pc-st" role="img" aria-label="{E(t["stateof"])}: {E(word)}"><ol class="trk{" paused" if paused else ""}" aria-hidden="true">{lis}</ol>'
             f'<span class="pc-sw" aria-hidden="true">{E(word)}</span></div>')
 
@@ -569,19 +645,32 @@ def money_line(r, t, slug_ledger=True):
 def card_html(r, t, kids=(), kind_label=False, goals=None, folded=None):
     """one project card (design 3.3). Simple shows title, sentence, track, needs, parts; More detail (class pdetail) adds the rest."""
     h = [f'<li class="pcard" data-x="{E(r["x"] + " " + (r.get("g") or "").lower())}" data-n="{" ".join(sorted({n["k"] for n in r["n"]}))}">']
-    if kind_label and r["f"]:
+    if (kind_label or (t is STR["en"] and "q" in r)) and r["f"]:
         h.append(f'<span class="pc-kind">{E(t[r["f"]])}</span>')
     h.append(f'<h3 class="pc-t"><a href="{E(r["u"])}">{E(r["t"])}</a></h3>')
-    if r.get("g"):
-        h.append(f'<p class="pc-one">{E(r["g"])}</p>')
-    h.append(track_html(r["st"], t))
-    if r["n"]:
+    english = t is STR["en"] and "q" in r
+    line = (r.get("q") if english else None) or r.get("g")
+    if line:
+        h.append(f'<p class="pc-one">{E(line)}</p>')
+    if english and r.get("study_status"):
+        h.append(f'<p class="pc-one"><b>{E(r["study_status"])}</b></p>')
+    else:
+        h.append(track_html(r["st"], t))
+    if english and r.get("ask"):
+        h.append(f'<p class="pc-meta"><b>{E(t["help"])}</b> {E(r["ask"])}</p>')
+    requests = [n for n in r["n"] if not n.get("study")]
+    if requests:
         names = []
-        for n in r["n"]:
+        for n in requests:
             nm = t.get("n_" + n["k"]) if n["k"] in NEEDS_KINDS else None
             names.append(E(n["t"] if n["k"] == "check" and n["t"][0].isdigit() and t is STR["en"] else (nm or n["t"])))
         h.append(f'<p class="pc-meta"><b>{E(t["needs"])}</b> {", ".join(dict.fromkeys(names))}</p>')
-    if r["a"]:
+    if english:
+        for x in r["problems"]:
+            h.append(f'<p class="pc-meta pdetail">{E(t["byproblem"])} · <a class="pc-ans" href="{E(x["url"])}">{E(x["title"])}</a></p>')
+        if r.get("paper"):
+            h.append(f'<p class="pc-meta pc-in">{anchor(r["paper"]["url"], t["read_paper"])}</p>')
+    elif r["a"]:
         pl = problem_link(r["ar"])
         h.append(f'<p class="pc-meta pdetail">{E(t["answers"])} ' + (f'<a class="pc-ans" href="{E(pl)}">{E(r["a"])}</a>' if pl else E(r["a"])) + "</p>")
     else:
@@ -615,10 +704,11 @@ def problem_link(ref):
     return f"/en/problems/{rid}/" if kind == "problem" else None
 
 
-def group_blocks(top, kids, t, group, ptitle):
+def group_blocks(top, kids, t, group, ptitle, lead=None):
     """[(heading html, [cards])] for the chosen grouping. A group over CAP splits by state; each part shows CAP cards."""
     def cards(rs, label):
-        return [card_html(r, t, kids.get(r["s"], []), kind_label=label) for r in rs]
+        return [f'<li>{lead_html(lead, t, "en")}</li>' if lead and r["s"] == lead["slug"] and r.get("featured")
+                else card_html(r, t, kids.get(r["s"], []), kind_label=label) for r in rs]
     blocks = []
     if group == "kind":
         for fam in FAMILIES:
@@ -631,13 +721,26 @@ def group_blocks(top, kids, t, group, ptitle):
     else:
         order = {}
         for r in top:
-            order.setdefault(r["ar"] or "", []).append(r)
-        for ref in sorted((k for k in order if k), key=lambda k: (-len(order[k]), ptitle.get(k, k))):
-            u = problem_link(ref)
-            hd = f'<a href="{E(u)}">{E(ptitle.get(ref, ref))}</a>' if u else E(ptitle.get(ref, ref))
-            blocks.append((hd, order[ref], True))
+            if t is STR["en"]:
+                links = r.get("problems")
+                if links is None:  # older rows
+                    url = problem_link(r.get("ar"))
+                    title = ptitle.get(r.get("ar")) or r.get("a")
+                    links = [dict(url=url, title=title)] if url and title else []
+                for i, x in enumerate(links):
+                    order.setdefault(anchor(x["url"], x["title"]), []).append(dict(r, featured=i == 0))
+                if not links:
+                    order.setdefault("", []).append(r)
+            else:
+                ref = r["ar"]
+                url = problem_link(ref)
+                title = ptitle.get(ref) or r.get("a") or ""
+                order.setdefault(anchor(url, title) if url else E(title), []).append(r)
+        for hd in sorted((k for k in order if k), key=lambda k: (-len(order[k]), k)):
+            blocks.append((hd, order[hd], True))
         if "" in order:
-            blocks.append((E(t["noprob"]), order[""], True))
+            label = t["no_problem"] if t is STR["en"] and any("problems" in r for r in top) else t["noprob"]
+            blocks.append((E(label), order[""], True))
     out = []
     for hd, rs, lab in blocks:
         if len(rs) <= CAP:
@@ -656,10 +759,11 @@ def group_blocks(top, kids, t, group, ptitle):
 
 def part_row(r, t, tag=None):
     """a part of a group: one compact row (name, one line, tag, status, link); a proposal has the same row"""
+    line = (r.get("q") if t is STR["en"] else None) or cut(r.get("g"), 110)
     return (f'<li class="prow"><span class="pr-h"><a class="pr-t" href="{E(r["u"])}">{E(r["t"])}</a>'
             + (f'<span class="pr-tag">{E(tag)}</span>' if tag else "") + "</span>"
             + f'<span class="pr-st">{E(t["st_" + state_key(r["st"])])}</span>'
-            + (f'<span class="pr-one">{E(cut(r.get("g"), 110))}</span>' if r.get("g") else "") + "</li>")
+            + (f'<span class="pr-one">{E(line)}</span>' if line else "") + "</li>")
 
 
 def project_groups(top, proj, kids, rows, t, lang, lead, needs):
@@ -673,20 +777,39 @@ def project_groups(top, proj, kids, rows, t, lang, lead, needs):
             continue
         members = [(by[x], tag) for x, tag in gr["parts"] if x in by]
         used |= {gr["main"]} | {r["s"] for r, _ in members}
-        if needs and not any(any(n["k"] == needs for n in r["n"]) for r in [main] + [m for m, _ in members]):
-            continue
         listed = {r["s"] for r, _ in members}
         folded = [k for k in kids.get(gr["main"], []) if k["s"] not in listed]
         used |= {k["s"] for k in folded}
+        def matches(r):
+            return not needs or any(n["k"] == needs for n in r["n"])
+        if lang == "en" and needs:
+            members = [(r, tag) for r, tag in members if r["k"] == "project" and matches(r)]
+            members += [(r, None) for r in folded if matches(r)]
+            folded = []
+        if not matches(main) and not any(matches(r) for r, _ in members):
+            continue
         tr = lambda d: (d or {}).get(lang) or (d or {}).get("en") or ""
-        head = f'<h2 id="pg-{E(gr["id"])}">{E(tr(gr["title"]))}</h2><p class="pc-one pg-line">{E(tr(gr["line"]))}</p>'
-        card = lead_html(lead, t, lang) if (lead and lead["slug"] == gr["main"]) else \
-            f'<ul class="pgrid pg-main">{card_html(main, t, folded, False, None, tr(gr.get("folded")) or None)}</ul>'
+        level = "h3" if lang == "en" else "h2"
+        head = f'<{level} id="pg-{E(gr["id"])}">{E(tr(gr["title"]))}</{level}><p class="pc-one pg-line">{E(tr(gr["line"]))}</p>'
+        card = ""
+        if lang != "en" or matches(main):
+            if lead and lead["slug"] == gr["main"]:
+                card = lead_html(lead, t, lang)
+            else:
+                body = card_html(main, t, folded, folded=tr(gr.get("folded")) or None)
+                card = f'<ul class="pgrid pg-main">{body}</ul>'
         plist = (f'<ul class="pg-parts" aria-label="{E(tr((view_file().get("words") or {}).get("parts")))}">'
                  + "".join(part_row(r, t, tr(tag) if tag else None) for r, tag in members) + "</ul>") if members else ""
         out.append((gr, f'<section class="pgrp pgroup" aria-labelledby="pg-{E(gr["id"])}">{head}{card}{plist}</section>'))
     # the group of the lead project comes first: the lead leads the page
     out.sort(key=lambda x: 0 if (lead and lead["slug"] == x[0]["main"]) else 1)
+    if lang == "en":
+        groups = []
+        for family in FAMILIES:
+            html = "".join(h for gr, h in out if by[gr["main"]]["f"] == family)
+            if html:
+                groups.append(f'<section class="pj-family"><h2>{E(t[family])}</h2>{html}</section>')
+        return "".join(groups), used
     return "".join(h for _, h in out), used
 
 
@@ -704,6 +827,7 @@ def lead_html(lead, t, lang):
             f'<p class="pl-data">{E(lead["data"] or "")} {E(lead["open"] or "")}</p>'
             + (f'<p class="pc-meta"><b>{E(t["needs"])}</b> {E(lead["needs"])}</p>' if lead.get("needs") else "")
             + '<p class="pl-btns">' + (f'<a class="pbtn" href="{E(watch["url"])}">▶ {E(watch["label"])}</a>' if watch else "")
+            + (f'<a class="pbtn" href="{E(lead["paper"]["url"])}">{E(t["read_paper"])}</a>' if lead.get("paper") else "")
             + f'<a class="pbtn pbtn-main" href="{E(lead["url"])}">{E(t["open"])}</a></p>'
             + f'<p class="pc-meta pl-by">{by_line(lead)}' + (f' · <a href="{E(lead["src"])}">{E(t["source"])}</a>' if lead.get("src") else "") + '</p></section>')
 
@@ -712,6 +836,9 @@ def index_page(rows, lead=None, group="kind", needs="", lang="en", ptitle=None):
     t = STR[lang]
     ptitle = ptitle or {}
     proj = [r for r in rows if r["k"] == "project"]
+    if lang == "en" and lead:
+        r = next((r for r in proj if r["s"] == lead["slug"]), {})
+        lead = dict(lead, line=r.get("study_status") or lead["line"], paper=r.get("paper"))
     kids = {}
     for r in proj:
         if r["p"]:
@@ -719,6 +846,9 @@ def index_page(rows, lead=None, group="kind", needs="", lang="en", ptitle=None):
     for v in kids.values():
         v.sort(key=lambda x: x["t"])
     top = [r for r in proj if not r["p"] and not r["lead"]]
+    if group == "problem" and lang == "en":
+        top = list(proj)
+        kids = {}
     if needs:
         top = [r for r in top if any(n["k"] == needs for n in r["n"])]
     top.sort(key=lambda r: (r["d"], r["t"]), reverse=True)
@@ -727,15 +857,17 @@ def index_page(rows, lead=None, group="kind", needs="", lang="en", ptitle=None):
     if group == "kind":   # the default view: the groups of projects-view.yml (a main project, its parts); any project in no group follows in its kind
         topic_groups, used = project_groups(top, proj, kids, rows, t, lang, lead, needs)
         top = [r for r in top if r["s"] not in used]
-    else:
+    elif lang != "en":
         lead_top = lead_html(lead, t, lang)
     blocks = topic_groups + "".join(f'<section class="pgrp"><h2>{hd}</h2><ul class="pgrid">{"".join(cs)}</ul>'
-                     + (f'<p class="pc-meta">{E(t["andmore"].format(n=more))}</p>' if more else "") + "</section>" for hd, cs, more in group_blocks(top, kids, t, group, ptitle))
+                     + (f'<p class="pc-meta">{E(t["andmore"].format(n=more))}</p>' if more else "") + "</section>" for hd, cs, more in group_blocks(top, kids, t, group, ptitle, lead if lang == "en" and group == "problem" else None))
     if not blocks and not lead_top:
-        blocks = f'<p class="pc-meta">{E(t["empty"])}</p>'
+        empty = t.get("no_matches", t["empty"]) if needs else t["empty"]
+        blocks = f'<p class="pc-meta">{E(empty)}</p>'
     sw = "".join(f'<a class="pchip2" href="{vurl(lang, g, needs)}" data-g="{g}" data-n="{needs}"' + (' aria-current="true"' if g == group else "") + f'>{E(t["by" + g])}</a>' for g in GROUPS)
     ch = (f'<a class="pchip2" href="{vurl(lang, group, "")}" data-g="{group}" data-n=""' + (' aria-current="true"' if not needs else "") + f'>{E(t["all"])}</a>'
           + "".join(f'<a class="pchip2" href="{vurl(lang, group, k)}" data-g="{group}" data-n="{k}"' + (' aria-current="true"' if needs == k else "") + f'>{E(t["n_" + k])}</a>' for k in NEEDS_KINDS))
+    label = f'<span class="pc-meta">{E(t["group"])}</span>' if t.get("group") else ""
     rtl = ' dir="rtl"' if lang == "fa" else ' dir="ltr"'
     note = f'<p class="pc-meta pj-note" lang="fa">{E(t["note"])}</p>' if t["note"] else ""
     alt = {"en": "fa", "fa": "en"}[lang]
@@ -761,12 +893,12 @@ def index_page(rows, lead=None, group="kind", needs="", lang="en", ptitle=None):
 <input id="pj-q" type="search" name="q" autocomplete="off" enterkeyhint="search" placeholder="{E(t["ph"])}"></form></div>
 {note}
 <div id="pj-body">
-<div class="pj-ctl"><div class="pj-sw" role="group">{sw}</div><div class="pj-chips" role="group" aria-label="{E(t["needs"])}"><span class="pc-meta">{E(t["needs"])}</span>{ch}</div>
+<div class="pj-ctl"><div class="pj-sw" role="group" aria-label="{E(t.get('group', t['title']))}">{label}{sw}</div><div class="pj-chips" role="group" aria-label="{E(t["needs"])}"><span class="pc-meta">{E(t["needs"])}</span>{ch}</div>
 <button type="button" class="needjs pchip2" id="pj-detail" data-more="{E(t["more"])}" data-simple="{E(t["simple"])}">{E(t["more"])}</button></div>
 {f'<p class="pj-examples">{E(t["examples"])}</p>' if t.get("examples") else ""}
 <div id="pj-groups" aria-live="polite">{lead_top}{blocks}</div>
 </div>
-<div id="pj-found" hidden><h2>{E(t["results"])}</h2><ul class="pgrid" id="pj-found-list"></ul><p class="pc-meta" id="pj-empty" hidden>{E(t["empty"])}</p></div>
+<div id="pj-found" aria-live="polite" hidden><h2>{E(t["results"])}</h2><ul class="pgrid" id="pj-found-list"></ul><p class="pc-meta" id="pj-empty" hidden>{E(t["empty"])}</p></div>
 <p class="pfoot"><a class="pbtn" href="/en/start-a-project/">+ {E(t["start"])}</a> {E(t["idea"])}<br>{E(t["foot"])}</p>
 </main>
 <script src="/en/_app/projects.js"></script>

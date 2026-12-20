@@ -57,7 +57,7 @@ button.metoo[aria-pressed=true]:hover{background:var(--accent)}
 .ppath{display:flex;gap:8px;list-style:none;margin:6px 0;padding:0;flex-wrap:wrap}
 .ppath li.pmk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
 .pnm{white-space:nowrap}
-.psr,.pnm.psr{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.psr,.pnm.psr{position:absolute;width:1px;height:1px;inline-size:1px;block-size:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .pdot{inline-size:16px;block-size:16px;border-radius:50%;border:2px solid var(--accent);display:inline-block;flex:none;background:transparent}
 .pmk[data-s=full] .pdot{background:var(--accent)}
 .pmk[data-s=part] .pdot{background:linear-gradient(to right,var(--accent) 50%,transparent 50%)}
@@ -204,3 +204,7 @@ button.metoo[aria-pressed=true]:hover{background:var(--accent)}
 .life-more { color: var(--muted, var(--mute)); font-size: 0.8rem; }
 @media (min-width: 760px) { .life-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .life-title{font-size:15px;font-weight:600;color:var(--muted);margin:0 0 6px}
+
+.prob .problem-projects{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;font-size:1rem;margin:10px 0;padding:6px 12px;border-inline-start:3px solid var(--accent);background:var(--accent-bg)}
+.problem-projects a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+.prob .pstations,.prob .st{min-width:0;overflow-wrap:anywhere}

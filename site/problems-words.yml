@@ -134,8 +134,8 @@ en:
     note: "Costs are estimates."
   s5:
     h: Results
-    work_h: At work on this
-    work_none: "No project works on this yet."
+    work_h: Related projects
+    work_none: "No project is linked yet."
     answer_h: The answer
     delivered: Delivered
     delivered_none: "Nothing delivered yet: this project has no deliverables written down."

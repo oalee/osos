@@ -57,6 +57,8 @@ def insert(file, contents):
     if not main:
         raise ValueError(f'No main element in {file}')
     i = main.end()
+    if 'class="project-summary"' in html:
+        i = html.index('</header>', i) + len('</header>')
     # Keep the original reader title above the hub or question collections.
     if file.parent.name == 'questions' or 'id="paper-bar"' in contents:
         end = html.find('</h1>', i)
@@ -631,7 +633,15 @@ def build(dist):
             if url == '/en/osos-paper/':
                 target = path(dist, url)
                 target.write_text(reading_anchors(target.read_text()))
-        insert(path(dist, project), intro)
+        # Current project homes already link the reader, questions and repository.
+        # Keep the older navigation for archived shells and standalone reader builds.
+        home = path(dist, project)
+        if 'class="project-summary"' in home.read_text():
+            extras = [('Data and code' if slug == 'wlf-propaganda' else 'Code', p['code_url'])]
+            if 'source' in p:
+                extras.append(('Revisions', url+'#revisions'))
+            intro = nav(extras, project, 'Study')
+        insert(home, intro)
         doors['search'].append(dict(k='paper', t=title, x=p['summary'], u=url, p=slug, d='read'))
 
     page(dist, '/en/papers/', 'Papers', '<div class="rp-index"><h1>Papers</h1>'

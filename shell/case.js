@@ -4,12 +4,12 @@
 (function () {
   'use strict';
   var SITE = 'https://ososcience.duckdns.org', APP = '/en/_app/', FORGE = SITE + '/git/osos/wlf-propaganda';
-  /* api/doors.json (tools/doors.py) says where this project's repository, costs and writing space are, and whether a door is grey
+  /* api/doors.json (tools/doors.py) says where this project's repository and costs are, and whether a door is grey
      (a project under blind review shows no History or Code link: the Git pages show authors). Fallbacks keep the page working without it. */
   var DP = null;
   function door(id) { var r = null; if (DP) DP.doors.forEach(function (d) { if (d.id === id) r = d; }); return r; }
   /* a door is drawn only once doors.json has answered (or failed): a project under blind review shows no History or Source link, not even for a moment */
-  function doorOn(id) { var d = door(id); return !!(SETTLED && DP && d && d.state === 'ok');   /* fail closed: no doors.json entry, no History/Source/Write */ }
+  function doorOn(id) { var d = door(id); return !!(SETTLED && DP && d && d.state === 'ok');   /* fail closed: no doors.json entry, no History/Source */ }
   var wide = window.matchMedia('(min-width:1280px)');
   var ADDR = /^\/(en|fa)\/case\/([\w-]+)\/?/.exec(location.pathname) || [], LANG = ADDR[1] || 'en', SLUG = ADDR[2] || '';
   var AUDS = [['plain', 'Simple'], ['standard', 'Standard'], ['expert', 'Expert']], AUD = 'plain';
@@ -114,6 +114,9 @@
     story.appendChild(el('p', { 'class': 'cmeta' }, [label ? label + ' · ' : '', C.human_reviewed ? T('checked', 'Checked by a person.') : T('draft', 'AI draft by ' + ai + '; no person has checked it yet.'),
       other ? ' · ' : null, other ? (LANG === 'fa' ? el('a', { href: '/en/case/' + SLUG + '/', lang: 'en', dir: 'ltr', text: 'English' }) : el('a', { href: '/fa/case/' + SLUG + '/', lang: 'fa', dir: 'rtl', text: 'فارسی' })) : null]));
     story.appendChild(el('h1', { text: C.question }));
+    if (LANG === 'en') story.appendChild(el('p', { 'class': 'cmeta' }, [
+      el('a', { href: '/en/projects/' + C.project + '/', text: T('projhome', 'Project home') })
+    ]));
     parts.forEach(function (p, i) { story.appendChild(partEl(p, i)); });
     $('crail').setAttribute('aria-label', (UI.railLabel && UI.railLabel.replace('{n}', parts.length)) || ('The ' + (COUNTWORD[parts.length] || parts.length) + ' parts of the case'));
     var rail = $('crail'), ol = el('ol');
@@ -420,7 +423,6 @@
       Array.prototype.forEach.call(box.querySelectorAll('img'), function (m) { m.loading = 'lazy'; });
       chapterNav(box, id);
       box.appendChild(links(it));
-      if (/^wlf-paper/.test(id) && doorOn('write')) box.lastChild.appendChild(el('span', { 'class': 'edwho' }, [editorLink(it, null)]));
       wireDoc(box, id);
       if (anchorId) setTimeout(function () { if (!paragraphIn(box, id, it, anchorId, num) && !revealAnchor(box, anchorId, true)) revealAnchor(box, 'd-' + id + '-' + anchorId); }, 30);
     }).catch(function () { box.textContent = 'The chapter could not be loaded. Open it on its own page: ' + it.site_url; });
@@ -433,7 +435,7 @@
     var marked = num && markSentence(p, num);
     revealAnchor(box, anchorId, false);
     if (!marked) p.classList.add('hit');
-    var line = el('p', { 'class': 'pfrom' }, [el('span', { text: 'From the paper, ' + (ch === 'A' ? 'appendices' : 'chapter ' + ch) + ', paragraph ' + pn }), doorOn('write') ? ' · ' : null, doorOn('write') ? editorLink(it, blocks[pn], p.textContent) : null, doorOn('history') ? ' · ' : null, doorOn('history') ? historyLink(it) : null]);
+    var line = el('p', { 'class': 'pfrom' }, [el('span', { text: 'From the paper, ' + (ch === 'A' ? 'appendices' : 'chapter ' + ch) + ', paragraph ' + pn }), doorOn('history') ? ' · ' : null, doorOn('history') ? historyLink(it) : null]);
     p.parentNode.insertBefore(line, p);
     pbody.scrollTop = Math.max(0, line.getBoundingClientRect().top - pbody.getBoundingClientRect().top + pbody.scrollTop - 12);
     return true;
@@ -456,17 +458,9 @@
     });
     return true;
   }
-  /* the editor opens a file by "#<file id>&p=<block>"; the block number of each paragraph is in paper-blocks.json (tools/paper_blocks.py) */
-  var blocks = {};
   /* Git keeps the history of a file, not of one paragraph: the link opens the commits of this chapter's file */
   function historyLink(it) {
     return el('a', { href: FORGE + '/commits/branch/main/paper/' + (it.file ? it.file.split('/').pop() : ''), 'class': 'edlink', title: 'Git keeps the history of the chapter file; every change to this chapter, newest first', text: 'History of this chapter' });
-  }
-  function editorLink(it, idx, text) {
-    var f = it.file ? it.file.split('/').pop() : '';
-    /* q = the paragraph's opening words: the editor finds the paragraph by its text (block numbers can differ) */
-    var q = text ? text.replace(/\s+/g, ' ').trim().split(' ').slice(0, 10).join(' ') : '';
-    return el('a', { href: SITE + '/edit/#' + encodeURIComponent('WLF paper/' + f) + (idx != null ? '&p=' + idx : '') + (q ? '&q=' + encodeURIComponent(q) : ''), target: '_blank', rel: 'noopener', 'class': 'edlink', title: 'Only for invited reviewers: you need a personal invite link. Everyone else can use the Say something box.', text: 'Suggest a change (invited reviewers)' });
   }
   function wireDoc(box, id) {
     box.addEventListener('click', function (e) {
@@ -554,7 +548,7 @@
     var ul = el('ul', { 'class': 'caselist-items' });
     d.cases.forEach(function (c, i) {
       var a = el('a', { href: '/en/case/' + c.project + '/', 'class': 'doorb' }, [el('span', {}, [el('small', { text: ORD[i] + ' case · ' + (c.n || c.parts.length) + ' parts' }), el('strong', { text: c.question })]), el('span', { 'class': 'chev', 'aria-hidden': 'true', text: '›' })]);
-      ul.appendChild(el('li', {}, [a]));
+      ul.appendChild(el('li', {}, [a, el('a', { href: '/en/projects/' + c.project + '/', text: T('projhome', 'Project home') })]));
     });
     story.appendChild(ul);
   }
@@ -577,7 +571,7 @@
 
   /* ---------- start ---------- */
   /* 1. draw the case from its own data (inline in the page, or built from content.json when a page has none)
-     2. after the first paint, fetch doors.json, case-panel.json, paper-blocks.json and the message box state
+     2. after the first paint, fetch doors.json, case-panel.json and the message box state
      3. settle(): the panel, the doors, History/Source links and the Farsi project name get what they need */
   function metaFrom(d) {
     if (!SLUG) return { list: d.cases.map(function (c) { return { project: c.project, question: c.question, n: c.parts.length }; }) };
@@ -623,7 +617,6 @@
   function fetchAll() {
     if (SLUG && window.OSOSsay) window.OSOSsay.probe(function (on) { if (!on) { CLOSED = true; parts.forEach(function (p, i) { quiet(document.getElementById(p.id), i); }); } });
     var doorsP = json('/api/doors.json').catch(function () { return null; });
-    json(APP + 'paper-blocks.json').then(function (j) { blocks = j; }).catch(function () {});
     return json(APP + 'case-panel.json').catch(function () { return json(APP + 'content.json'); })
       .then(function (d) { return doorsP.then(function (dj) { settle(d, dj, true); }); })
       .catch(function () { return doorsP.then(function (dj) { settle(null, dj, false); }); });

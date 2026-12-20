@@ -751,6 +751,9 @@ def write_case_pages(dist):
         if lang == "fa":
             t = t.replace('<html lang="en" dir="ltr">', '<html lang="fa" dir="rtl">', 1).replace('<body class="casepage">', '<body class="casepage" data-lang="fa">', 1)
             for a, b in FA_CHROME: t = t.replace(a, b, 1)
+        elif obj:
+            home = "/en/projects/" + html.escape(obj["case"]["project"]) + "/" if "case" in obj else "/en/projects/"
+            t = t.replace('/en/wlf-overview/', home).replace('The same study is on the', 'See the')
         t = t.replace("<!--case-data-->", inline(obj) if obj is not None else "", 1)
         # the two small files the first draw needs are written into the page: a phone asks for only a few files at once
         for tag, kind in (('<link rel="stylesheet" href="/en/_app/paper.css">', "style"), ('<script src="/en/_app/say.js"></script>', "script")):

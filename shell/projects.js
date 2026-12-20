@@ -37,7 +37,8 @@
       var d = new DOMParser().parseFromString(t, 'text/html'), nb = d.getElementById('pj-body'); if (!nb) throw Error('Missing projects');
       body.innerHTML = nb.innerHTML; controls(); main.setAttribute('data-group', g); main.setAttribute('data-needs', n); setMore(main.classList.contains('more'));
       var u = new URLSearchParams(); if (g !== 'kind') u.set('group', g); if (n) u.set('needs', n);
-      var s = u.toString(); if (push) history.pushState(null, '', base + (s ? '?' + s : ''));
+      var s = u.toString(); if (push) history.pushState({project:q.value}, '', base + (s ? '?' + s : ''));
+      if (q && q.value) search();
       if (push) body.querySelector((push.closest('.pj-sw') ? '.pj-sw' : '.pj-chips') + ' [aria-pressed=true]').focus();
     }).catch(function () {
       if (current === request && push) location.assign(push.href);
@@ -47,20 +48,46 @@
     var a = e.target.closest && e.target.closest('a.pchip2[data-g]');
     if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) { e.preventDefault(); show(a.getAttribute('data-g'), a.getAttribute('data-n') || '', a); }
   });
-  window.addEventListener('popstate', function () { restore(); var p = new URLSearchParams(location.search); show(p.get('group') === 'problem' ? 'problem' : 'kind', ['funding', 'check', 'view'].indexOf(p.get('needs')) >= 0 ? p.get('needs') : '', false); });
-  (function () { var p = new URLSearchParams(location.search), g = p.get('group') === 'problem' ? 'problem' : 'kind', n = ['funding', 'check', 'view'].indexOf(p.get('needs')) >= 0 ? p.get('needs') : '';
-    if ((g !== 'kind' || n) && (g !== main.getAttribute('data-group') || n !== main.getAttribute('data-needs'))) show(g, n, false); })();
+  function readView() {
+    var p = new URLSearchParams(location.search);
+    var route = /\/view\/(kind|problem)-(all|funding|check|view)\/?$/.exec(location.pathname);
+    var group = p.get('group') || (route && route[1]);
+    var need = p.get('needs') || (route && route[2]);
+    var g = group === 'problem' ? 'problem' : 'kind';
+    var n = ['funding', 'check', 'view'].indexOf(need) >= 0 ? need : '';
+    if (g !== (main.getAttribute('data-group') || 'kind') || n !== (main.getAttribute('data-needs') || '')) show(g, n, false);
+    else request++;
+  }
+  window.addEventListener('popstate', function () { readView(); restore(); });
+  readView();
 
   /* search: every word must be in the title, the sentence or a topic; results replace the groups */
   function load() { return data ? Promise.resolve(data) : fetch(main.getAttribute('data-rows')).then(function (r) { return r.json(); }).then(function (d) { data = d; return d; }); }
-  function card(r) { return '<li class="pcard"><h3 class="pc-t"><a href="' + esc(r.u) + '">' + esc(r.t) + '</a></h3>' + (r.g ? '<p class="pc-one">' + esc(r.g) + '</p>' : '') + '<p class="pc-meta">' + esc(r.st) + '</p></li>'; }
+  function card(r) {
+    var line = lang === 'en' && r.q || r.g;
+    var state = lang === 'en' && r.study_status || r.st;
+    return '<li class="pcard"><h3 class="pc-t"><a href="' + esc(r.u) + '">' + esc(r.t) + '</a></h3>' + (line ? '<p class="pc-one">' + esc(line) + '</p>' : '') + '<p class="pc-meta">' + esc(state) + '</p></li>';
+  }
   function search() {
     var v = q.value.trim().toLowerCase();
-    if (!v) { found.hidden = true; body.hidden = false; return; }
+    if (lang === 'en') main.classList.toggle('pj-searching', !!v);
+    if (!v) {
+      found.hidden = true; body.hidden = false;
+      var groups = document.getElementById('pj-groups');
+      if (groups) groups.hidden = false;
+      return;
+    }
     load().then(function (d) {
       if (v !== q.value.trim().toLowerCase()) return;
-      var ws = v.split(/\s+/), rows = d.rows.filter(function (r) { return r.k === 'project' && ws.every(function (w) { return r.x.indexOf(w) >= 0 || r.y.indexOf(w) >= 0; }); });
-      list.innerHTML = rows.slice(0, 60).map(card).join(''); empty.hidden = rows.length > 0; found.hidden = false; body.hidden = true;
+      var need = lang === 'en' && main.getAttribute('data-needs');
+      var ws = v.split(/\s+/), rows = d.rows.filter(function (r) {
+        if (r.k !== 'project' || (need && !r.n.some(function (n) { return n.k === need; }))) return false;
+        return ws.every(function (w) { return r.x.indexOf(w) >= 0 || r.y.indexOf(w) >= 0; });
+      });
+      list.innerHTML = rows.slice(0, 60).map(card).join(''); empty.hidden = rows.length > 0; found.hidden = false;
+      var groups = document.getElementById('pj-groups');
+      if (groups && lang === 'en') groups.hidden = true;
+      else body.hidden = true;
     });
   }
   var timer;
