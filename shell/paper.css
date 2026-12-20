@@ -16,7 +16,7 @@
 .lb-bar{flex:none;background:#14171a;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 10px;font:14px/1.3 system-ui,sans-serif}
 .lb-bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.85}
 .lb-close{flex:none;min-height:44px;min-width:44px;border:1px solid #8a9199;background:#1d2125;color:#fff;border-radius:8px;font:600 16px system-ui,sans-serif;padding:0 16px;cursor:pointer}
-.lb-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;background:#fff}
+.lb-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;background:var(--bg)}
 .lb-scroll img{display:block;max-width:none;height:auto;margin:0 auto}
 .lb-cap{flex:none;max-height:28vh;overflow:auto;padding:8px 12px;font:14px/1.4 system-ui,sans-serif;background:#14171a}
 body.lb-open{overflow:hidden}

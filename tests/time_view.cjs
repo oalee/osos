@@ -78,10 +78,18 @@ function fixture(data, width, hash = '', stress = 0, design = 'lanes') {
   };
   const location = {hash, search:stress ? '?stress=' + stress : '', pathname:'/'};
   const window = new Element('window');
+  let dark = false;
+  window.MutationObserver = class {
+    constructor(callback) { this.callback = callback; }
+    observe(target, options) {
+      assert.deepEqual([...options.attributeFilter], ['data-theme']);
+      window.flipTheme = () => { dark = !dark; this.callback(); };
+    }
+  };
   const history = {replaceState(a,b,url){ location.hash = new URL(url,'https://fixture.invalid').hash; }};
   const context = {
-    window, history, document, location, URLSearchParams, matchMedia: () => ({matches:true}),
-    getComputedStyle: () => ({fontFamily:'sans',getPropertyValue: () => '#fff'}),
+    window, MutationObserver:window.MutationObserver, history, document, location, URLSearchParams, matchMedia: () => ({matches:true}),
+    getComputedStyle: () => ({fontFamily:'sans',getPropertyValue: key => key.startsWith('--route-') ? (dark ? '#eee00' : '#22200') + key.slice(-1) : '#fff'}),
     requestAnimationFrame: fn => { frames.set(++count,fn); return count; },
     setTimeout: fn => { timers.set(++count,fn); return count; }, clearTimeout: id => timers.delete(id),
   };

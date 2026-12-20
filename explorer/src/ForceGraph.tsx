@@ -52,7 +52,7 @@ export function ForceGraph({ nodes, links, lit, settings, big, onOpen, label, wo
         if (strong !== !!pass) continue;
         ctx.moveTo(X(a), Y(a)); ctx.lineTo(X(b), Y(b));
       }
-      ctx.strokeStyle = pass ? s.col.accent : s.col.line; ctx.globalAlpha = pass ? 0.95 : hov || s.lit ? 0.25 : s.big && s.ls.length > 40 ? 0.4 : 0.7; ctx.lineWidth = pass ? 1.6 : 1; ctx.stroke();
+      ctx.strokeStyle = pass ? s.col.accent : s.col.line; ctx.globalAlpha = pass ? 0.95 : hov || s.lit ? 0.25 : s.big && s.ls.length > 40 ? 0.72 : 0.9; ctx.lineWidth = pass ? 1.6 : 1; ctx.stroke();
     }
     ctx.globalAlpha = 1;
     // the word of a link, only in a small picture and only on the links of the centre (or of the hovered node)

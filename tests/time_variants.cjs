@@ -15,6 +15,13 @@ for (const design of ['lanes', 'tree', 'metro']) {
     const current = () => buttons().filter(b => b.attributes['aria-current'] === 'true');
     const paths = () => $('.tv-routes').children;
     const connections = () => $('.tv-edges').children.filter(p => p.attributes.class.startsWith('tv-e '));
+    if (design !== 'lanes') {
+      const before = paths().map(path => path.attributes.stroke);
+      f.window.flipTheme();
+      assert.notDeepEqual(paths().map(path => path.attributes.stroke), before);
+      f.window.flipTheme();
+      assert.deepEqual(paths().map(path => path.attributes.stroke), before);
+    }
     const pos = () => parseFloat(slider.style.left);
     const span = () => parseFloat(slider.style.width);
     function check() {

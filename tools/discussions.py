@@ -135,7 +135,8 @@ LOG_PAGE = """<!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The author's instructions, word for word · OSOS</title>
 <style>
 :root{color-scheme:light dark;--bg:#fafafb;--s:#fff;--t:#1c2230;--m:#596273;--b:#e1e4ea;--a:#0b6e6e;--as:#e3f3f2}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1218;--s:#171b23;--t:#e6e8ec;--m:#9aa3b2;--b:#272d38;--a:#5cc8c8;--as:#14302f}}
+[data-theme=dark]{--bg:#0f1218;--s:#171b23;--t:#e6e8ec;--m:#9aa3b2;--b:#272d38;--a:#5cc8c8;--as:#14302f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1218;--s:#171b23;--t:#e6e8ec;--m:#9aa3b2;--b:#272d38;--a:#5cc8c8;--as:#14302f}}
 body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 system-ui,sans-serif}main{max-width:44rem;margin:0 auto;padding:1rem 1rem 4rem}
 h1{font-size:1.4rem;line-height:1.2}a{color:var(--a)}.lead{color:var(--m)}
 article{background:var(--s);border:1px solid var(--b);border-radius:12px;padding:.6rem .8rem;margin:.6rem 0;scroll-margin-top:5rem}

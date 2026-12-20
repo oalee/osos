@@ -43,8 +43,8 @@
   background: var(--panel); color: inherit; border: 1px solid var(--line); padding: .5rem; min-height: 44px; }
 .fy-detail label { display: block; margin-block: 1rem; }
 .fy-part { padding-inline-start: .7rem; border-inline-start: 3px solid var(--line); }
-.fy-detail ins { background: #d3f0da; color: #173d22; }
-.fy-detail del { background: #ffe2dd; color: #662d1d; }
+.fy-detail ins { background: var(--add-bg); color: var(--add-ink); }
+.fy-detail del { background: var(--del-bg); color: var(--del-ink); }
 @media (max-width: 850px) {
   .fy-columns { display: block; }
   .fy-lanes { flex-wrap: nowrap; }

@@ -327,9 +327,10 @@
   function guides() {
     if (!route) return;
     routes.replaceChildren();
+    const palette = getComputedStyle(root);
     const center = (shown[0].y + shown.at(-1).y) / 2;
     for (const lane of shown) {
-      lane.route = route(root.dataset.design, lane, lanes.indexOf(lane), center, !!subject, x);
+      lane.route = route(root.dataset.design, lane, lanes.indexOf(lane), center, !!subject, x, palette);
       const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       line.setAttribute('d', lane.route.path);
       line.setAttribute('stroke', lane.route.ink);
@@ -942,5 +943,11 @@
     if (!location.hash || location.hash === '#list' || location.hash.includes('=')) restore();
   });
   window.addEventListener('resize', geometry);
+  // Canvas pixels do not follow a CSS palette change on their own.
+  if (window.MutationObserver) {
+    new MutationObserver(() => {
+      if (!listMode) { overview(); draw(); }
+    }).observe(document.documentElement, {attributeFilter: ['data-theme']});
+  }
   document.fonts.ready.then(() => { widths.clear(); geometry(); });
 })();

@@ -1,6 +1,7 @@
 """Shared navigation for the main build and for pages generated after it."""
 import json
 import os
+import re
 
 import yaml
 
@@ -8,6 +9,26 @@ import yaml
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TAG = '<link rel="stylesheet" href="/assets/osos-topbar.css"><script src="/assets/osos-topbar.js" defer></script>'
 DOORS_TAG = '<link rel="stylesheet" href="/assets/osos-doors.css"><script src="/assets/osos-doors.js" defer></script>'
+
+
+# Run before blocking styles and the deferred navigation, including on pages
+# without their own theme picker. Storage may be disabled in private windows.
+THEME = """<script id="osos-theme-init">(function(){
+var t;
+try{t=localStorage.getItem('osos.theme')}catch(e){}
+if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.dataset.theme=t;
+})();</script>
+<style>@media screen{html[data-theme=dark]{color-scheme:dark;background:#14171a}
+html[data-theme=light]{color-scheme:light}}</style>"""
+
+
+def with_theme(page):
+    if 'id="osos-theme-init"' in page:
+        return page
+    # Leave the encoding declaration at the beginning of the document.
+    return re.sub(r'<head\b[^>]*>(?:\s*<meta\s+charset=[^>]+>)?', lambda m: m[0] + THEME,
+                  page, count=1, flags=re.I)
 
 
 def nav(lang, dist=None):

@@ -1,13 +1,13 @@
 :root {
   color-scheme:light dark;
   font:1rem/1.55 system-ui,sans-serif;
-  --bg:#fbfaf7; --paper:#fff; --text:#1d1f23; --line:#d9d5cb; --ink:#1f5f8b;
+  --control:#696969; --danger:#98331e; --danger-ink:#fff; --bg:#fbfaf7; --paper:#fff; --text:#1d1f23; --line:#d9d5cb; --ink:#1f5f8b;
 }
 @media (prefers-color-scheme:dark) {
-  :root:not([data-theme=light]) { --bg:#14171a; --paper:#1b1f23; --text:#e8e6e1; --line:#626970; --ink:#86c0e8; }
+  :root:not([data-theme=light]) { --control:#9099a4; --danger:#ffac98; --danger-ink:#14171a; --bg:#14171a; --paper:#1b1f23; --text:#e8e6e1; --line:#626970; --ink:#86c0e8; }
 }
 /* Account entry has no scripts or public shell dependency. Match shell/look.css. */
-:root[data-theme=dark] { color-scheme:dark; --bg:#14171a; --paper:#1b1f23; --text:#e8e6e1; --line:#626970; --ink:#86c0e8; }
+:root[data-theme=dark] { color-scheme:dark; --control:#9099a4; --danger:#ffac98; --danger-ink:#14171a; --bg:#14171a; --paper:#1b1f23; --text:#e8e6e1; --line:#626970; --ink:#86c0e8; }
 :root[data-theme=light] { color-scheme:light; }
 main.entry { max-width:34rem; margin-block:clamp(12px,3vw,36px); }
 .entry h1 { font-size:clamp(28px,7vw,44px); font-weight:780; line-height:1.12; letter-spacing:-.01em; margin-block:0 12px; }
@@ -16,6 +16,8 @@ main.entry { max-width:34rem; margin-block:clamp(12px,3vw,36px); }
 .entry :focus-visible { outline:3px solid var(--ink); outline-offset:3px; border-radius:.4rem; }
 .entry [role=alert] { background:var(--paper); font-weight:600; }
 * { box-sizing:border-box; }
+html { background:var(--bg); accent-color:var(--ink); }
+::placeholder { opacity:1; color:var(--control); }
 body { margin:0; color:var(--text); background:var(--bg); overflow-wrap:anywhere; }
 header { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem 1rem; padding:.4rem 1rem; border-block-end:1px solid var(--line); }
 header a:first-child { font-weight:750; font-size:1.15rem; color:inherit; text-decoration:none; }
@@ -26,9 +28,9 @@ form,label,fieldset { min-inline-size:0; grid-template-columns:minmax(0,1fr); di
 form { padding:.75rem; padding:clamp(.65rem,3vw,1.3rem); gap:1rem; margin-block:.6rem 1rem; background:var(--paper); border:1px solid var(--line); border-radius:.8rem; }
 form p { margin:0; }
 fieldset { gap:1rem; border:2px solid var(--ink); border-radius:.6rem; padding:.75rem; min-inline-size:0; }
-fieldset.private { border:2px dashed #838383; }
+fieldset.private { border:2px dashed var(--control); }
 legend,label { font-weight:650; }
-input,button,textarea,select { font:400 1rem/1.5 system-ui,sans-serif; border:1px solid #838997; border-radius:.5rem; padding:.6rem; width:100%; min-width:0; min-height:44px; }
+input,button,textarea,select { font:400 1rem/1.5 system-ui,sans-serif; border:1px solid var(--control); border-radius:.5rem; padding:.6rem; width:100%; min-width:0; min-height:44px; }
 input,textarea,select { color:var(--text); background:var(--bg); }
 textarea { min-height:6rem; }
 label:has([type=checkbox],[type=radio]) { display:flex; align-items:center; font-weight:400; }
@@ -36,7 +38,7 @@ input[type=checkbox],input[type=radio] { width:1.5rem; padding:0; flex:none; }
 button { background:var(--ink); color:var(--bg); font-weight:700; cursor:pointer; border-color:transparent; }
 a,summary { display:inline-flex; align-items:center; min-height:44px; color:var(--ink); max-inline-size:100%; }
 :focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
-[role=alert],aside { padding:.65rem; border-inline-start:.3rem solid #c64a21; }
+[role=alert],aside { padding:.65rem; border-inline-start:.3rem solid var(--danger); }
 pre { user-select:all; font-size:clamp(.7rem,3.8vw,1rem); line-height:2; white-space:pre-wrap; }
 
 main.feed-page { max-width:45rem; }
@@ -72,9 +74,9 @@ h2 { font-size:1.12rem; margin:0; }
 .consequences { display:flex; flex-wrap:wrap; gap:.75rem; }
 .consequences section { flex:1 1 13rem; padding:.75rem; background:var(--paper); border:1px solid var(--line); border-radius:.6rem; }
 .consequences p { margin:.25rem 0 0; }
-form[action^="/account/delete/"] button { background:#98331e; color:white; }
+form[action^="/account/delete/"] button { background:var(--danger); color:var(--danger-ink); }
 .final-warning { font-weight:650; margin:0 0 .75rem; }
-.consequences section:first-child { border-inline-start:.25rem solid #c64a21; }
+.consequences section:first-child { border-inline-start:.25rem solid var(--danger); }
 .consequences section:last-child { border-inline-start:.25rem solid var(--ink); }
 form[action^="/account/delete/"] fieldset { gap:.25rem; }
 .sections { display:flex; flex-wrap:wrap; gap:0 .3rem; border-block:1px solid var(--line); }

@@ -17,8 +17,8 @@
 .ts-map{--height:156px;display:flex;align-items:flex-end}
 .ts-fields{display:flex;flex-direction:column;justify-content:space-around;flex:0 0 130px;height:var(--height);font-size:13px;color:var(--muted)}
 .ts-plot{flex:1;min-width:0;position:relative}
-.ts-plot svg,.ts-track{position:absolute;left:0;bottom:0;width:100%;height:var(--height);stroke:var(--line)}
-.ts-plot circle{fill:var(--muted);stroke:none;opacity:.45}
+.ts-plot svg,.ts-track{position:absolute;left:0;bottom:0;width:100%;height:var(--height);stroke:var(--muted)}
+.ts-plot circle{fill:var(--muted);stroke:none;opacity:.85}
 .ts-link{stroke:var(--accent);stroke-width:3;stroke-dasharray:4 4}
 .ts-link.ts-past{stroke-dasharray:none}
 .ts-stops{position:relative;display:flex;align-items:flex-end}

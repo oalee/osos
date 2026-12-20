@@ -2312,7 +2312,7 @@ async function publishThread(t) {
 
 // ---- theme, start -----------------------------------------------------------------------------------------
 function applyTheme(t) { document.documentElement.dataset.theme = t; $('#btn-theme').textContent = t === 'dark' ? ui('Light') : ui('Dark'); }
-$('#btn-theme').addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('osos-editor-theme', t); applyTheme(t); });
+$('#btn-theme').addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; applyTheme(t); try { localStorage.setItem('osos-editor-theme', t); } catch {} });
 applyTheme(document.documentElement.dataset.theme);
 $('#btn-version').addEventListener('click', () => composer({
   title: ui('Name this version'), placeholder: ui('Name of this version'), multiline: false, maxLength: 200,

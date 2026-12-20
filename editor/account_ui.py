@@ -102,7 +102,7 @@ def problem(request, status, message, headers, *, retry=None):
     t = translator(fa)
     path = retry or (route.path if route.path.startswith("/account/") else proposal_page.editor_url(request, route.path))
     title = esc(t(message or "This page is unavailable."))
-    html = (f'<!doctype html><html lang="{lang}" dir="{direction}"><meta charset="utf-8">'
+    html = (f'<!doctype html><html lang="{lang}" dir="{direction}"><meta charset="utf-8"><meta name="color-scheme" content="light dark">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{title}</title><link rel="stylesheet" href="/account/style.css">'
             f'<main><h1>{title}</h1><a href="{esc(path)}">{t("Try again")}</a> · '
@@ -414,7 +414,7 @@ def page(request, route, store, api_error):
             heading = t("One code for one proposal round", "یک کد برای یک دور پیشنهاد")
             hint = t("Enter this in tools/propose.py within ten minutes. Keep it private.",
                      "تا ده دقیقه این کد را در tools/propose.py وارد کنید. آن را محرمانه نگه دارید.")
-            page_html = (f'<!doctype html><html lang="{lang}" dir="{t("ltr","rtl")}"><meta charset="utf-8">'
+            page_html = (f'<!doctype html><html lang="{lang}" dir="{t("ltr","rtl")}"><meta charset="utf-8"><meta name="color-scheme" content="light dark">'
                          '<meta name="viewport" content="width=device-width, initial-scale=1">'
                          f'<title>{heading}</title><link rel="stylesheet" href="/account/style.css">'
                          f'<main><h1>{heading}</h1><p>{hint}</p><code dir="ltr">{code}</code></main></html>')
@@ -1035,7 +1035,7 @@ def page(request, route, store, api_error):
             caption = t("Back to Papers") if target == "/en/papers/" else t("Back to the previous page")
             back = f'<a class="entry-back" href="{esc(target)}">{caption}</a>'
     markup = f"""<!doctype html><html lang="{lang}" dir="{t('ltr','rtl')}"{theme}><head>
-<meta charset="utf-8"><meta name="referrer" content="same-origin"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="referrer" content="same-origin"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · OSOS</title><link rel="stylesheet" href="/account/style.css"></head>
 <body><header><a href="/{lang}/">OSOS</a>{navigation}{language_link}</header>
 <main{main_attrs}>{back}<h1>{title}</h1>{message}{body}</main></body></html>"""

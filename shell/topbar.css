@@ -1,8 +1,8 @@
 /* The one OSOS top bar, shared by the shell, the reader pages, the Explorer, the history pages and the 404 page.
    Everything is scoped under #osos-bar so no page style can change it. */
 :root{--ob-bg:#fbfaf7;--ob-panel:#fff;--ob-text:#1d1f23;--ob-muted:#585d65;--ob-line:#d9d5cb;--ob-accent:#1f5f8b;--ob-accent-bg:#e6f0f7}
-[data-theme=dark]{--ob-bg:#14171a;--ob-panel:#1b1f23;--ob-text:#e8e6e1;--ob-muted:#a5aab1;--ob-line:#30363c;--ob-accent:#86c0e8;--ob-accent-bg:#1f2f3b}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ob-bg:#14171a;--ob-panel:#1b1f23;--ob-text:#e8e6e1;--ob-muted:#a5aab1;--ob-line:#30363c;--ob-accent:#86c0e8;--ob-accent-bg:#1f2f3b}}
+[data-theme=dark]{--ob-figure:brightness(.82);--ob-bg:#14171a;--ob-panel:#1b1f23;--ob-text:#e8e6e1;--ob-muted:#a5aab1;--ob-line:#30363c;--ob-accent:#86c0e8;--ob-accent-bg:#1f2f3b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ob-figure:brightness(.82);--ob-bg:#14171a;--ob-panel:#1b1f23;--ob-text:#e8e6e1;--ob-muted:#a5aab1;--ob-line:#30363c;--ob-accent:#86c0e8;--ob-accent-bg:#1f2f3b}}
 #osos-bar{display:flex;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid var(--ob-line);background:var(--ob-bg);color:var(--ob-text);position:sticky;top:0;z-index:1000;flex-wrap:wrap;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-sizing:border-box;min-height:56px}
 #osos-bar *{box-sizing:border-box}
 #osos-bar .ob-brand{font-weight:700;font-size:20px;text-decoration:none;color:var(--ob-text);letter-spacing:.02em;padding:4px 2px}
@@ -255,4 +255,12 @@ html:root{scroll-padding-block:var(--ob-top,56px) var(--ob-bottom,0px)}
 @media(max-width:759px){
   #search-kind:not([hidden]){display:block;width:100%;margin-block-end:8px;font-weight:650;color:var(--blue)}
   #search-kind+.item-tabs{display:none}
+}
+
+/* Keep the original data colours and give transparent ink a backing.
+   Leave photographs, themed pictures and print output alone. */
+@media screen{
+  :is(.pl-fig,.doc figure,article figure,.lb-scroll,.vp-frame) > img:not([data-theme]){
+    background-color:white;filter:var(--ob-figure,none)
+  }
 }
