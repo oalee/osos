@@ -55,6 +55,8 @@ const ui = (s,...args) => typeof s === 'string' ? s : String.raw({raw:s}, ...arg
   });
   const status = body.querySelector('main');
   assert.match(status.querySelector('strong').textContent, /first look/);
+  assert.match(status.querySelector('p').textContent, /decide on each paragraph/);
+  assert.equal(status.children.find(x=>x.href?.includes('#submissions')).href, '/account/?lang=en#submissions');
   assert.match(status.querySelector('section').querySelector('h3').textContent, /^Change 1 · Waiting/);
 }
 const reason = 'Please supply a source.';
@@ -68,7 +70,7 @@ for (const [paragraphs, expected] of [
   const box = el('span');
   const $ = s => s === '#cpstate' ? box : s.includes('notice') ? null : el('button');
   const api = async () => ({request:{paragraphs}, changes:[{key:'unsent', state:'new'}]});
-  await vm.runInNewContext(src.slice(src.indexOf('async function refreshCopyState()'),
+  await vm.runInNewContext(src.slice(src.indexOf('async function refreshCopyState('),
     src.indexOf('function updateError(')) + 'refreshCopyState()', {
     $, el, api, ui, S:{copy:{label:'Mine'}}, words:{status:'Status'}, showResume(){},
     proposeLabel:()=>'', isPaper:()=>true, isCopy:()=>true, statusUrl:()=>'/private/',

@@ -31,7 +31,7 @@ class Keyboard(unittest.TestCase):
             cases = [line.split()[1:] for line in result.splitlines() if line.startswith("case ")]
             expected = [[step, width, theme] for width in ("375", "1366") for theme in ("light", "dark")]
             if step == "step1":
-                expected += [[step, "1366", theme, "keys"] for theme in ("light", "dark")]
+                expected += [[step, width, theme, "keys"] for width in ("375", "1366") for theme in ("light", "dark")]
             self.assertEqual(cases, expected)
 
     def test_unnamed_control_fails_even_among_named_controls(self):
@@ -78,6 +78,9 @@ class Journey(unittest.TestCase):
         with self.assertRaises(ValueError):
             walk.configuration("unknown", walk.WORK)
         for theme in ("light", "dark"):
+            pages = walk.discovery(theme)
+            self.assertTrue(soup(pages["/en/"]).select_one('script[src="/topbar.js"]'))
+            self.assertEqual(soup(pages["/en/papers/"]).select_one(".rp-row h2 a")["href"], walk.READ)
             page = soup(walk.public_page(theme))
             self.assertEqual(page.html["data-theme"], theme)
             self.assertTrue(page.select_one('link[rel="stylesheet"][href="/topbar.css"]'))
@@ -305,7 +308,7 @@ class Journey(unittest.TestCase):
             f.f.drafts[f.f.head] = text
             edits = proposals.units(walk.PAPER, text, f.store.plain, "paper.md")
             f.store._copy_units = lambda *args: (edits, [("paper.md", walk.PAPER, text, 0)])
-            data = dict(action="send", copy="Copy by Brook", title=summary, summary=summary,
+            data = dict(action="send", copy="Copy by Brook", title=summary, summary=walk.REASONS[summary],
                         wording_only=True, affects=["wording"], claims=[], ai=False,
                         fingerprint=proposals.fingerprint("start", [u["key"] for u in edits]))
             status, _, body = f.writer.send("/api/copy", data, prefix="/edit", editor=True)
@@ -319,12 +322,17 @@ class Journey(unittest.TestCase):
         self.assertEqual(first["paragraphs"], 2)
         self.assertEqual(f.owner.send(PAGE)[0], 404)
         queue = soup(f.owner.send("/account/inbox/")[2])
-        self.assertIn("Clarify the observations", queue.article.text)
+        self.assertIn(walk.REASONS["Clarify the observations"], queue.article.text)
+        self.assertIn("Waiting for a first look", soup(f.writer.send("/account/")[2]).select_one("#submissions").text)
         f.moderate(first["id"])
+        review = 'a[href="/edit/?lang=en#review=first"]'
+        self.assertIn("Review edits", soup(f.owner.send("/account/inbox/")[2]).select_one(review).text)
+        self.assertIsNone(soup(f.writer.send("/account/inbox/")[2]).select_one(review))
         form = soup(f.owner.send(PAGE)[2]).select_one('form:has([value="return"])')
         self.assertEqual(f.owner.send(PAGE, dict(action="return", reason=walk.REVISE,
                          revision=form.select_one("[name=revision]")["value"]))[0], 303)
         self.assertIn(walk.REVISE, f.writer.send("/account/")[2])
+        self.assertIn("send the next round from your copy", f.writer.send(PAGE)[2])
         submitted = initial.replace("Today water", "At noon water")
         second = submit(submitted, "Specify the time")
         self.assertEqual((second["held"], second["id"], second["number"], second["sent"]),

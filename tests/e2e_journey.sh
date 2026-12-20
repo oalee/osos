@@ -43,7 +43,7 @@ trap 'rm -rf -- "$work"' EXIT
 mkdir "$work/src"
 # Never mount a checkout, .git, editor user files or any service directories.
 git archive "$revision" editor tools say site/people site/{people-of-science,code-guide}.yml \
-    site/{contribute,chipin}.yml shell/{topbar,look,papers,paper-bar,paper-versions}.css shell/{paper-bar,papers}.js \
+    site/{contribute,chipin}.yml shell/topbar.js shell/{topbar,look,papers,paper-bar,paper-versions}.css shell/{paper-bar,papers}.js \
     docs/design/opening-plan.md tests/{pw_collab_journey,e2e_journey,e2e_step2,e2e_step5,journey_input}.py |
     tar -xf - -C "$work/src"
 mkdir -p "$work/src/editor/node_modules" "$shots"
@@ -53,7 +53,7 @@ trap - ERR
 failed=0
 rows=()
 cases=(375 1366)
-if [[ $1 == step1 ]]; then cases+=(1366-keys); fi
+if [[ $1 == step1 ]]; then cases+=(375-keys 1366-keys); fi
 for cell in "${cases[@]}"; do
     width=${cell%%-*}
     mode=${cell#"$width"}

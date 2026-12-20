@@ -826,6 +826,12 @@ def page(request, route, store, api_error):
         import inbox
         if scopes and inbox.available(store, user):
             body += f'<p><a href="/edit/inbox/{suffix}">' + t("Review proposals after the first look and choose which edits to accept") + '</a></p>'
+        elif scopes and lang == "en" and features.enabled(store.cfg, "proposal_pages"):
+            # First look and paragraph decisions are separate even without the review inbox.
+            for label, paper in contributions.papers(store, user):
+                if label in scopes and label in store.review_papers and store.can_open(user, label):
+                    href = "/edit/?lang=en#review=" + paper["slug"]
+                    body += f'<p><a href="{esc(href)}">{t("Review edits in the editor")} · {esc(label)}</a></p>'
         if lang == "en" and features.enabled(store.cfg, "project_start") and contributions.member(user):
             body += "<p>" + link("projects", t("Project proposals and first looks")) + "</p>"
     elif action == "password":
