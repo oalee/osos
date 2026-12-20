@@ -54,7 +54,10 @@ class KeyboardTests(unittest.TestCase):
 
             bg = declaration('.rp-page', 'background')
             palette = audit.variables(bar, theme)
-            inks = [declaration('.rp-page', 'color'), declaration('rp-tabs) a' if theme == 'dark' else '.rp-tabs a', 'color'),
+            look = audit.variables(list(audit.rules((shell/'look.css').read_text())), theme)
+            def resolved(value):
+                return look[value[4:-1]] if value.startswith('var(--ol-') else value
+            inks = [declaration('.rp-page', 'color'), resolved(declaration('.rp-tabs a', 'color')),
                     declaration('.rp-pending li.rp-later', 'color'),
                     palette['--ob-muted'], palette['--ob-accent']]
             for ink in inks:

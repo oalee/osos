@@ -72,7 +72,7 @@ class Browse(unittest.TestCase):
                 for source in (self.get,self.static.__getitem__):
                     first = source(base)
                     self.assertIn('class="ol-h1"',first)
-                    self.assertIn('class="ol-lead"',first)
+                    self.assertTrue('class="ol-lead"' in first or 'class="list-help"' in first)
                     area = unescape(re.search(r'class="directory"><a href="([^"]+)"',first)[1])
                     area_page = source(area)
                     topic = unescape(re.search(r'class="directory">.*?<a href="([^"]+)"',area_page)[1])

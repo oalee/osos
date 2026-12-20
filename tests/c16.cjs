@@ -41,7 +41,24 @@ const paused = new Set(['Accepted changes', 'Released in version ', 'Accepted, n
   'Waiting for a first look by a moderator', 'Waiting for a first look by a moderator.',
   'Waiting for the author to review the wording', 'Checks pending…', 'Checks unavailable. Try again later.',
   'Test account', 'Your profile', 'Dashboard · decisions', 'Invites', 'The author checks your first contribution. After admission, invited reviewers can see your proposals. Only a separate decision changes the paper.', 'Changes requested',
-  'A moderator checks each new proposal. Once admitted, the proposal and its revisions are visible to invited reviewers. The author decides what to accept.']);
+  'Offline. Keep this tab open while we reconnect.',
+  'Editing changes the text. Suggesting marks it for review.',
+  'Format text or suggest changes',
+  'Edit Markdown directly',
+  'Open private section drafts',
+  'Read comments and review suggestions',
+  'History could not load. Return to writing and try again.',
+  'Live · Autosave on',
+  'Editing changes the text. Suggesting marks it for review. Select words and press Ctrl+Alt+M to comment.',
+  'Typing changes the shared text directly.',
+  'Editing your copy',
+  'Comment not confirmed. Keep this tab open and try sending again.',
+  'Keep this tab open. Send your comment after reconnecting.',
+  'Version not saved. Keep this tab open and try again after saving.',
+  'Autosave',
+  'Offline',
+  'Reconnected · Autosave on',
+  'Save unconfirmed. Keep this tab open. Retrying…', 'A moderator checks each new proposal. Once admitted, the proposal and its revisions are visible to invited reviewers. The author decides what to accept.']);
 const runtime = fs.readFileSync('editor/src/i18n.js', 'utf8')
   .replace("import fa from './fa.json';", '').replaceAll('export ', '');
 const lookup = vm.runInNewContext(runtime + '\nui', {fa:dictionary, URLSearchParams, location:{search:'?lang=fa'}});

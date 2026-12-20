@@ -147,7 +147,7 @@ class Routes(unittest.TestCase):
         join = top[top.index("const back =", top.index("function refreshAccount")):top.index("if (!me || !me.signed_in")]
         script = """
         const assert = require("node:assert/strict"), lang = "en", accountLang = "";
-        const accountWord = en => en, el = (_, props) => props;
+        const accountWord = en => en, el = (_, props) => props, applyAccountTheme = () => {};
         """ + status + """
         assert.equal(statusUrl({slug:"sample", number:1}), "/edit/en/papers/sample/changes/1/");
         for (const [count, follow_inbox, expected] of [[null,false,0],[0,false,1],[3,true,1],[null,true,1]]) {
