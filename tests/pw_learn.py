@@ -41,8 +41,16 @@ with sync_playwright() as p:
             if pg.locator("h1 + .lidea").count() != 1: fault(tag + " no idea sentence directly under the title")
             order = pg.evaluate("[...document.querySelectorAll('.lhomegrid > section')].map(e=>e.className)")
             ys = pg.evaluate("[...document.querySelectorAll('.lhomegrid > section')].map(e=>Math.round(e.getBoundingClientRect().top))")
-            if w < 900 and not (ys[1] < ys[2]): fault(tag + " at phone width By subject is not before By level")
+            if w < 900 and not (ys[order.index("lsubj")] < ys[order.index("llevels")]): fault(tag + " at phone width By subject is not before By level")
             first = pg.locator(".lg-guide [data-topic]:visible ol li").first
+            if lang == "en":
+                start = pg.locator(".lstart .lbegin")
+                if start.bounding_box()["y"] + start.bounding_box()["height"] > h:
+                    fault(tag + " Start lesson 1 is below the first screen")
+                if pg.locator("#courses .lcard").count() != 4:
+                    fault(tag + " not all courses listed")
+                if w < 900:
+                    pg.locator('a[href="#reading-guide"]').click()
             top = first.bounding_box()["y"]
             for level, kind in (("new", "plain"), ("background", "wiki"), ("expert", "paper")):
                 pg.select_option("#lg-level", level)
