@@ -75,11 +75,11 @@
   function mark() {   /* the door whose address the page is under; the longest match wins, so a project page is not the Projects door when it is the Platform's */
     var best = -1, bestLen = 0;
     topDoors.forEach(function (a, i) { a._m.forEach(function (m) { if (here(m) && m.length > bestLen) { best = i; bestLen = m.length; } }); });
-    // Contribute is a separate link on desktop and lives inside About on phones.
+    // The phone link either lives inside About or stands beside the section strip.
     var takingPart = contribute && here(contribute.pathname.replace(/^\/fa\//, '/en/'));
     [topDoors, dockDoors].forEach(function (list) {
       list.forEach(function (a, i) {
-        if (i !== best || (takingPart && list === topDoors)) a.removeAttribute('aria-current');
+        if (i !== best || (takingPart && (list === topDoors || pinned))) a.removeAttribute('aria-current');
         else a.setAttribute('aria-current', takingPart ? 'location' : 'page');
       });
     });
@@ -393,13 +393,17 @@
       account.querySelector('summary').focus();
     }
   });
-  var contribute, sheetContribute;
+  var contribute, sheetContribute, pinned;
   if (NAV.contribute) {
+    pinned = NAV.pinContribute && !EXFA;
     contribute = el('a', { 'class': 'ob-contribute', href: EXFA ? '/fa/contribute/' : NAV.contribute.target,
       text: EXFA ? NAV.contribute.label_fa : NAV.contribute.label });
     doorNav.after(contribute);
     var about = dock.querySelector('[data-door="about"]');
-    if (about && window.HTMLDialogElement && HTMLDialogElement.prototype.showModal) {
+    if (pinned) {
+      sheetContribute = contribute.cloneNode(true);
+      dock.appendChild(sheetContribute);
+    } else if (about && window.HTMLDialogElement && HTMLDialogElement.prototype.showModal) {
       sheetContribute = contribute.cloneNode(true);
       var sheet = el('dialog', { 'class': 'ob-about', 'aria-label': about.textContent },
         [sheetContribute, el('a', { href: about.href, text: about.textContent }),

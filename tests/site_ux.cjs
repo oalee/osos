@@ -15,7 +15,7 @@ function link(door) {
 const topDoors = nav.doors.map(link), dockDoors = nav.doors.map(link)
 const contribute = link(nav.contribute), sheetContribute = link(nav.contribute)
 const location = {hash:''}
-const scope = {topDoors, dockDoors, contribute, sheetContribute, location}
+const scope = {topDoors, dockDoors, contribute, sheetContribute, location, pinned:false}
 vm.runInNewContext(bar.slice(bar.indexOf('  function here('), bar.indexOf('  function doorLinks(')) +
   bar.slice(bar.indexOf('  function mark('), bar.indexOf("  window.addEventListener('hashchange', mark)")), scope)
 for (const path of ['/en/contribute/', '/en/contribute/tasks/']) {

@@ -37,13 +37,17 @@ with sync_playwright() as p:
                 bh = pg.evaluate("document.getElementById('osos-bar').offsetHeight")
                 if bh > (53 if phone else 70): fault(tag + " bar is %d px high (more than one row)" % bh)
                 sel = ".ob-dockdoor" if phone else ".ob-door"
+                pinned = phone and pg.evaluate("!!window.OSOS_NAV.pinContribute")
                 links = pg.locator(sel)
                 if links.count() != N: fault(tag + " %d places, not %d" % (links.count(), N)); continue
                 if [links.nth(i).get_attribute("data-door") for i in range(N)] != IDS: fault(tag + " order of platforms differs")
                 if "/contribute/" in u:
                     assert not pg.locator('.ob-door[aria-current]').count()
                     assert pg.locator('#osos-bar > .ob-contribute').get_attribute('aria-current') == 'page'
-                    if phone:
+                    if pinned:
+                        assert not pg.locator('.ob-dockdoor[aria-current]').count()
+                        assert pg.locator('.ob-dock > .ob-contribute').get_attribute('aria-current') == 'page'
+                    elif phone:
                         assert pg.locator('.ob-dockdoor[data-door="about"]').get_attribute('aria-current') == 'location'
                         assert pg.locator('.ob-about .ob-contribute').get_attribute('aria-current') == 'page'
                 else:
@@ -56,7 +60,22 @@ with sync_playwright() as p:
                         fault(tag + " label exceeds target %d" % i)
                 row = pg.locator(".ob-dockrow" if phone else ".ob-doors")
                 sw, cw = row.evaluate("e=>[e.scrollWidth,e.clientWidth]")
-                if sw > cw + 2: fault(tag + " the row of places scrolls (%d > %d)" % (sw, cw))
+                if sw > cw + 2 and not pinned: fault(tag + " the row of places scrolls (%d > %d)" % (sw, cw))
+                if phone and u == '/en/papers/open-science-civic-tech/':
+                    if pinned:
+                        action = pg.locator('.ob-dock > .ob-contribute')
+                        box = action.bounding_box()
+                        assert box['x'] >= 0 and box['x'] + box['width'] <= w and box['height'] >= 44
+                    else:
+                        pg.locator('.ob-dockdoor[data-door="about"]').click()
+                        action = pg.locator('.ob-about[open] .ob-contribute')
+                    action.click()
+                    pg.wait_for_url(BASE + '/en/contribute/')
+                    assert pg.locator('#participation').is_visible()
+                    pg.locator('[data-tile="bring"]').click()
+                    assert pg.locator('dialog[open] [data-action="idea"] a[data-example]').is_visible()
+                    pg.keyboard.press('Escape')
+                    pg.go_back(wait_until='networkidle')
                 if pg.locator(".ob-dockadd:visible, .ob-add:visible").count(): fault(tag + " Add shows, but sending is not open")
                 if u == f'/{lang}/contribute/':
                     target = f'/{lang}/contribute/'
@@ -71,11 +90,12 @@ with sync_playwright() as p:
                         assert tile.evaluate('e => e === document.activeElement')
                     pg.locator('#growth > summary').press('Enter')
                     assert pg.locator('.steps details[open]').count() == (2 if phone else 8)
-                    if phone:
+                    if phone and not pinned:
                         pg.locator('.ob-dockdoor[data-door="about"]').click()
                         assert pg.locator('.ob-about[open] a').first.is_visible()
                         assert pg.locator('.ob-about[open] a').first.get_attribute('href') == target
                         pg.keyboard.press('Escape')
+                    if phone:
                         pg.locator('.steps summary').first.press('Enter')
                         assert pg.locator('.steps details').first.evaluate('e => e.open')
                     assert pg.locator('main a:visible, main summary:visible').evaluate_all('els => els.every(e => e.offsetHeight >= 44)')
