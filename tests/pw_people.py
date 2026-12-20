@@ -116,7 +116,7 @@ with sync_playwright() as p:
                 if not pg.evaluate("(()=>{const a=document.querySelector('#science'),m=document.querySelector('#members');return !!a&&!!m&&(m.compareDocumentPosition(a)&4)>0})()"): fault(tag + " members should come before People of science")
                 if not pg.locator("#members .item-row").count(): fault(tag + " no platform member listed")
                 if lang == "fa" and re.search(r"[A-Za-z]{5,}", pg.locator("#members .pmabout").first.inner_text()): fault(tag + " the member's description is English")
-                pg.locator('#members .item-nav a[href$="#science"]').click()
+                pg.locator('.item-nav a[href$="#science"]').first.click()
                 pg.locator("#science").wait_for()
                 chips = pg.locator(".pchip")
                 if chips.count() < 8: fault(tag + " only %d period chips" % chips.count())
