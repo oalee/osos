@@ -97,7 +97,7 @@ class Receiver(AccountFixture):
         status, _, page = self.b.send(url)
         self.assertEqual(status, 200)
         self.assertEqual(page, intake.proposal_page.render_code('en', row, 'changes'))
-        self.assertIn('The code maintainer decides', page)
+        self.assertIn('The person responsible for the code decides', page)
         self.assertNotIn(HOST, page)
         self.assertIn('check.py', page)
         self.assertIn('sky@users.osos.invalid', self.b.send(url + '&download=1')[2])

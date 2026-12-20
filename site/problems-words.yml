@@ -10,22 +10,22 @@ en:
   outcomes: {Adopt: Adopt, Partly adopt: Partly adopt, Set aside: Set aside, Reject: Reject}
   list:
     title: Problems
-    desc: "We work on a problem in the open: what is known, what people think, what is proposed, what came of it."
-    lead: "We work on a problem in the open: what is known, what people think, what is proposed, what came of it."
+    desc: "See what we know about each problem, what people think, what they propose and what happened next."
+    lead: "See what we know about each problem, what people think, what they propose and what happened next."
     first: The first problem
     inside: A problem inside it
     follow: Follow the path
     case_study: Case study
     read_study: Read the study
-    raise_closed: "Raising a problem is not open yet."
-    raise_why: "Why, and what opens it"
+    raise_closed: "You can’t send a new problem yet."
+    raise_why: "Why submissions are closed"
     raise_url: "/en/decisions/#opening-writing"
     raised_by_readers: "Raised by readers, no owner yet"
-    raised_note: "These were read and approved. They become problems only when an owner takes them."
+    raised_note: "Someone has checked and approved these reports. Each needs a person to take responsibility before work can begin."
     simulated: simulated
     others: Other problems
-    platform_h: "The platform's own problems and questions"
-    platform_note: "What is wrong or undecided about OSOS itself. They live in the OSOS project, not here."
+    platform_h: "Problems with OSOS"
+    platform_note: "See what needs fixing and which questions are still open in the OSOS project."
     platform_go: "Open them in the OSOS project"
     platform_url: "/explore/#/osos/open-problems"
   stations:
@@ -65,18 +65,18 @@ en:
     knowledge_h: "Read about it: Knowledge"
     knowledge_note: "Topics on this site that explain what this problem rests on."
     learn_h: "Learn it: Education"
-    learn_note: "Courses and subjects that cover the topics above. Worked out from the topics, not typed."
+    learn_note: "We match courses and subjects to the topics above automatically."
     learn_courses: "Courses"
     learn_subjects: "Subjects"
     learn_none: "No course or subject covers these topics yet."
     learn_all: "All of Education"
     ideas_h: "Ideas for it"
-    ideas_note: "Ideas people proposed in the same area as this problem. They are proposals, not built."
+    ideas_note: "People have proposed these ideas for similar problems. Nobody has tried them here yet."
     ideas_confirmed: "Ideas the author confirmed answer it"
     ideas_proposed: "Proposed by an AI, not confirmed"
-    ideas_proposed_note: "An AI read each idea and this problem and suggests these. Nobody has checked them yet."
+    ideas_proposed_note: "AI matched these ideas to the problem. Nobody has checked the matches yet."
     ideas_other: "Other ideas in this area"
-    ideas_none: "No idea is filed under this problem's area yet."
+    ideas_none: "No ideas in this area yet."
     ideas_more: "All {n} ideas in this area"
   s2:
     h: What is known
@@ -127,10 +127,10 @@ en:
     read: Read the proposal
     costs: What it would cost
     more: More detail
-    write_closed: "Writing a proposal is not open yet."
+    write_closed: "You can’t send a proposal for this problem yet."
     write_link: "The nine questions"
     write_url: "/en/projects/"
-    none: "Nothing is proposed yet."
+    none: "No proposals yet."
     note: "Costs are estimates."
   s5:
     h: Results
@@ -138,17 +138,17 @@ en:
     work_none: "No project is linked yet."
     answer_h: The answer
     delivered: Delivered
-    delivered_none: "Nothing delivered yet: this project has no deliverables written down."
-    delivered_some: "{n} deliverables, {k} read and approved by a person."
+    delivered_none: "This project has no results listed yet."
+    delivered_some: "Results listed · {n}. A person has read and approved {k}."
     video: Video series
-    owner_role: "The maintainer of OSOS"
+    owner_role: "The person who runs OSOS"
     not_set: "not set yet"
-    answer_none: "Not given yet. The owner answers with one of four words, with reasons: {words}."
+    answer_none: "No answer yet. The person responsible will explain their choice of {words}."
     or: or
     owner: Owner
     owner_none: "not named yet"
     date: Answer date
-    parent_note: "This is a wide problem. It is answered through the narrower problems inside it, not as a whole."
+    parent_note: "For answers, see the smaller problems that make up this one."
     taiwan: "Owner and date come first: the rule vTaiwan used"
     taiwan_url: "/en/case/taiwan-digital-democracy/"
   foot:
@@ -160,22 +160,22 @@ en:
     code: Code
     note: AI draft, not reviewed by a person.
     noscript: "Reading works without JavaScript. Sending a message needs it."
-  privacy: "Nothing here asks for your name, e-mail or phone number."
+  privacy: "We don’t ask for your name, email or phone number."
   # words that shell/problem.js shows (passed to it in the page)
   js:
     metoo: Me too
     metoo_done: You said me too
-    metoo_help: "People who share this problem. A count is shown only for messages a person has read and approved."
-    metoo_received: "Received. A person approves it, and the count changes after the next build."
+    metoo_help: "We count only messages a person has read and approved."
+    metoo_received: "Received. If a person approves it, the count will change when we next update the site."
     addview: Add your view
     buildon: Build on this
     send: Send
     sending_failed: "It was not sent. Please try again."
     title_short: "Please write a short title."
     text_short: "Please write a few words."
-    received: "Received at {time}. A person will read it. It shows here once approved and the page is rebuilt."
+    received: "Received at {time}. A person will read it. If approved, it will appear here the next time we update this page."
     shown_as: "Shown as {name} if approved."
-    form_note: "A person reads every message. It is private until the author approves it. No account, no e-mail address, nothing about your device is kept."
+    form_note: "A person reads every message in private. Only messages the author approves appear here. You need no account or email. We keep no device details."
     your_view: Your view
     view_ph: "What do you think about this problem, or about how to solve it?"
     build_label: "How would you like to build on this?"

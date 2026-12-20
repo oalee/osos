@@ -13,30 +13,30 @@ en:
     path: Follow the democracy example
   title: "About OSOS"
   kicker: "About"
-  h1: "Why OSOS exists, who runs it, and how it is built"
+  h1: "Why OSOS exists and who runs it"
   lead: "OSOS stands for Open Source Open Science. You can learn about a topic, check the evidence behind a claim and see how a research project changes over time. This directory links to the people, costs and decisions behind the work."
   more_note: "AI draft (claude-sonnet-5-5), not reviewed by a person. Each page says so."
   groups:
-    - h: "Why and what"
+    - h: "What OSOS aims to do"
       items:
-        - {text: "The vision", sub: "The world OSOS wants, in a minute", href: "/en/vision/"}
-        - {text: "How OSOS works", sub: "The principles and the parts", href: "/en/how-it-works/"}
-        - {text: "Who decides, and the rules", sub: "Governance, moderation, code of conduct", href: "/en/governance/"}
+        - {text: "The vision", sub: "Read our goals in a minute", href: "/en/vision/"}
+        - {text: "How OSOS works", sub: "How people work together", href: "/en/how-it-works/"}
+        - {text: "Who decides, and the rules", sub: "Who makes decisions and how we handle reports", href: "/en/governance/"}
     - h: "What is happening"
       items:
         - {text: "Roadmap", sub: "What is done and what is next", href: "/en/roadmap/"}
-        - {text: "Status of the data", sub: "What the records hold today", href: "/explore/#/status"}
+        - {text: "Status of the data", sub: "What information is available", href: "/explore/#/status"}
         - {text: "Decisions", sub: "What was asked, decided and tried", href: "/en/decisions/"}
         - {text: "Contribute", sub: "How to help, report an error or ask a question", href: "/en/contribute/"}
     - h: "Trust"
       items:
         - {text: "Costs", sub: "What this has cost so far", href: "/en/finances/"}
-        - {text: "Who made what", sub: "Provenance of every page", href: "/en/provenance/"}
+        - {text: "Who made what", sub: "Who wrote and checked each page", href: "/en/provenance/"}
         - {text: "Versions", sub: "Every stored version of every main page", href: "/versions/"}
         - {text: "Who is here", sub: "The people on the platform", href: "/en/people/"}
     - h: "Tools"
       items:
-        - {text: "Write and review", sub: "Co-write a paper by invitation. Anyone can sign up for a free account.", href: "/edit/"}
+        - {text: "Write and review", sub: "Sign up for free to propose changes to open papers. Co-writing takes an invitation.", href: "/edit/"}
         - {text: "Code and history", sub: "Every file and every change, in Git", href: "/git/osos"}
         - {text: "For programs", sub: "Text index and MCP for AI tools", href: "/llms.txt"}
 fa:

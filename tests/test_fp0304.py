@@ -344,7 +344,7 @@ class Loop(unittest.TestCase):
         result = self.send()
         change = self.store.threads.rows[result["id"]]
         change["status"] = "held"
-        self.assertIn("Held for a first look", self.call())
+        self.assertIn("Waiting for a first look", self.call())
         self.call(OWNER, code=404)
         self.assertEqual(self.view(OWNER)["waiting"], [])
         held, = self.view()["yours"]

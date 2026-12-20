@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Mirror every project of the main repo (osos/osos) into its own public repository osos/<slug> on the Forgejo.
 
-Usage: tools/mirror_projects.py [--dry-run] [--only SLUG ...]
+Usage: tools/mirror_projects.py (--dry-run | --run) [SLUG ...]
 Which paths belong to which project: projects/repos.yml. Each project is assembled from those paths (only files
 Git does not ignore), plus a generated README.md and the licence files, in a working clone under
 /home/al/claude/osos-mirrors/<slug>. A commit is made only when the content changed ("Mirror of osos/osos <sha>:
@@ -111,12 +111,15 @@ def doors_line(slug):
     only the project home link when that file is missing or has no entry for the project."""
     home = "[Project home](%s/en/projects/%s/)" % (PUBLIC, slug)
     try:
-        doors = json.load(open(os.path.join(ROOT, "site", "_build", "html", "api", "doors.json"), encoding="utf-8"))["projects"][slug]["doors"]
+        with open(os.path.join(ROOT, "site", "_build", "html", "api", "doors.json"), encoding="utf-8") as source:
+            doors = json.load(source)["projects"][slug]["doors"]
     except (OSError, ValueError, KeyError, TypeError):
         return "**Doors:** " + home
     parts = []
     for x in doors:
-        label, url = x.get("label") or x.get("id") or "", x.get("url")
+        label, url = x.get("label"), x.get("url")
+        if not label:
+            continue
         if url and x.get("state") == "ok":
             parts.append("[%s](%s%s)" % (label, PUBLIC, url) if url.startswith("/") else "[%s](%s)" % (label, url))
         else:
@@ -135,8 +138,7 @@ def parts_of(slug, graph, repos):
 
 
 def readme_data(slug):
-    p = os.path.join(ROOT, "projects", "readme", slug + ".yml")
-    return (yaml.safe_load(open(p, encoding="utf-8")) or {}) if os.path.exists(p) else {}
+    return load_yaml(f"projects/readme/{slug}.yml")
 
 
 def doc_link(d, have):
@@ -151,7 +153,10 @@ def doc_link(d, have):
 
 def load_yaml(rel):
     p = os.path.join(ROOT, rel)
-    return (yaml.safe_load(open(p, encoding="utf-8")) or {}) if os.path.exists(p) else {}
+    if not os.path.exists(p):
+        return {}
+    with open(p, encoding="utf-8") as source:
+        return yaml.safe_load(source) or {}
 
 
 def connections(slug, graph, repos):
@@ -209,17 +214,25 @@ def readme(slug, i, sha, subject, parent=None, have=(), parts=(), connected=""):
     kind = "proposal" if i["kind"] == "proposal" else "project"
     d = readme_data(slug)
     fork = ("- **Fork of:** [osos/%s](%s/git/osos/%s)\n" % (parent, PUBLIC, parent)) if parent else ""
-    out = """%s
+    out = f"""# OSOS · {i['title']}
 
-# %s
+{doors_line(slug)}
 
-%s
+{i['summary']}
 
-- **Status:** %s (%s of the OSOS platform)
-%s- **Live page:** %s
-- **Main repository:** %s/git/osos/osos (this repository is a read-only mirror of the files that belong to this %s)
-- **This repository:** %s/git/osos/%s
-""" % (doors_line(slug), i["title"], i["summary"], i["status"], kind, fork, live_url(slug, i), PUBLIC, kind, PUBLIC, slug)
+- **Status:** {i['status']} ({kind})
+{fork}- [Read on OSOS]({live_url(slug, i)}) · [Ways to contribute]({PUBLIC}/en/contribute/)
+
+## Propose a code change
+
+`osos/{slug}` is a read-only mirror. Start a local branch in [osos/osos]({PUBLIC}/git/osos/osos).
+Follow the [developer guide]({PUBLIC}/en/contribute/code/) and
+[CONTRIBUTING.md]({PUBLIC}/git/osos/osos/src/branch/main/CONTRIBUTING.md) to test your change.
+After committing, run `git format-patch main --stdout > change.patch` and check the file for personal information.
+
+**Patch upload and push-to-propose are off.** Keep the patch locally.
+The [submission guide]({PUBLIC}/en/contribute/tasks/send/) shows the current review options.
+"""
     if d.get("what"):
         out += "\n## What it is\n\n%s\n" % d["what"].strip()
     if d.get("contents"):
@@ -239,18 +252,15 @@ def readme(slug, i, sha, subject, parent=None, have=(), parts=(), connected=""):
         out = out.rstrip("\n") + "\n"
     out += connected
     docs = [doc_link(x, have) for x in d.get("docs") or []]
-    docs.append("- [Project page on the live site](%s)" % live_url(slug, i))
-    out += "\n## Docs\n\n" + "\n".join(docs) + "\n"
-    out += """
-## How to contribute
+    if docs:
+        out += "\n## Docs\n\n" + "\n".join(docs) + "\n"
+    out += f"""
+## License
 
-- **Suggest a change:** open the [project home](%s/en/projects/%s/) on the live site and use its suggestion box; the authors answer each suggestion and the reason is kept on record. More ways to help: [how to take part](%s/en/contribute/).
-- **Change files:** this repository is generated, so changes are made in the main repository, [osos/osos](%s/git/osos/osos), and copied here at every publish. Do not edit here.
+Text and figures are CC BY 4.0. Code is MIT. See [LICENSE](LICENSE).
 
-Text and figures are CC BY 4.0, code is MIT; see `LICENSE`, `LICENSE-CC-BY-4.0.txt` and `LICENSE-MIT.txt`.
-
-%s Mirrored from osos/osos %s: %s
-""" % (PUBLIC, slug, PUBLIC, PUBLIC, MARK, sha, subject)
+{MARK} Mirrored from [osos/osos at {sha}]({PUBLIC}/git/osos/osos/commit/{sha})
+"""
     return out
 
 
@@ -311,6 +321,22 @@ def topics_of(slug):
     return [x for n, x in enumerate(out) if x not in out[:n]]
 
 
+def metadata(slug, i, parent=None):
+    """Use the same project names and destinations in search and on the mirror."""
+    name = "OSOS · Open Source Open Science" if slug == "osos" else "OSOS · " + i["title"]
+    role = "Main repository" if slug == "osos" else "Read-only mirror"
+    if parent:
+        role += " (fork of osos/" + parent + ")"
+    site = PUBLIC + "/en/" if slug == "osos" else PUBLIC + "/en/projects/" + slug + "/"
+    return {"website": site, "description": f"{name} · {role}. Patch upload and push-to-propose off. Developer guide: {PUBLIC}/en/contribute/code/"}
+
+
+def set_metadata(slug, data, pw):
+    code, _ = api("PATCH", f"/api/v1/repos/{ORG}/{slug}", data, pw)
+    if code not in (200, 204):
+        raise RuntimeError("repository metadata failed: HTTP %s" % code)
+
+
 def set_topics(slug, pw):
     tp = topics_of(slug)
     c, b = api("PUT", "/api/v1/repos/%s/%s/topics" % (ORG, slug), {"topics": tp}, pw)
@@ -329,9 +355,11 @@ def mirror(slug, spec, graph, head, dry, pw, repos):
     files["README.md"] = readme(slug, i, head[0], head[1], parent, set(rels), parts_of(slug, graph, repos), connected_section(slug, graph, repos)).encode()
     for lic in LICENSES:
         files[lic] = open(os.path.join(ROOT, lic), "rb").read()
-    hits = privacy(files)
+    data = metadata(slug, i, parent)
+    hits = privacy({**files, "repository metadata": json.dumps(data, ensure_ascii=False).encode()})
     total = sum(len(v) for v in files.values())
     if dry:
+        print("== %s: %s" % (slug, data))
         print("== %s: topics: %s" % (slug, " ".join(topics_of(slug))))
         print("== %s: %d files, %.1f KB, privacy: %s" % (slug, len(files), total / 1024, "%d hit(s)" % len(hits) if hits else "0 hits"))
         for h in hits:
@@ -364,16 +392,14 @@ def mirror(slug, spec, graph, head, dry, pw, repos):
                not json.loads(api("GET", "/api/v1/repos/%s/%s" % (ORG, slug))[1]).get("empty"):
                 break
     elif code == 404:
-        c, b = api("POST", "/api/v1/orgs/%s/repos" % ORG, {"name": slug, "description": (i["summary"] or i["title"])[:250],
+        c, b = api("POST", "/api/v1/orgs/%s/repos" % ORG, {"name": slug, "description": data["description"],
                    "private": False, "default_branch": "main", "auto_init": False}, pw)
         if c not in (200, 201):
             raise RuntimeError("repo create failed: HTTP %s" % c)
         created = True
     elif code != 200:
         raise RuntimeError("repo lookup failed: HTTP %s" % code)
-    desc = ("Fork of osos/%s. " % parent if parent else "") + (i["summary"] or i["title"])
-    desc = desc[:250]
-    c, _ = api("PATCH", "/api/v1/repos/%s/%s" % (ORG, slug), {"website": live_url(slug, i), "description": desc}, pw)
+    set_metadata(slug, data, pw)
     set_topics(slug, pw)
     wd = os.path.join(MIRRORS, slug)
     url = "%s/%s/%s.git" % (FORGE, ORG, slug)
@@ -427,8 +453,10 @@ def main():
         return 2
     dry = "--dry-run" in args
     only = [a for a in args if not a.startswith("--")]
-    repos = yaml.safe_load(open(os.path.join(ROOT, "projects/repos.yml")))
-    graph = yaml.safe_load(open(os.path.join(ROOT, "site/map/graph.yml")))
+    with open(os.path.join(ROOT, "projects/repos.yml"), encoding="utf-8") as source:
+        repos = yaml.safe_load(source)
+    with open(os.path.join(ROOT, "site/map/graph.yml"), encoding="utf-8") as source:
+        graph = yaml.safe_load(source)
     head = (sh("git", "rev-parse", "--short", "HEAD").strip(), sh("git", "log", "-1", "--format=%s").strip())
     pw = None if dry else admin_secret()
     if not dry and not pw:
@@ -450,6 +478,12 @@ def main():
         if only and slug not in only:
             continue
         try:
+            if slug == "osos":
+                data = metadata(slug, info(slug, graph))
+                if dry:
+                    print("== osos:", data)
+                else:
+                    set_metadata(slug, data, pw)
             print("topics %-26s %s" % (slug, " ".join(topics_of(slug)) if dry else "set: " + " ".join(set_topics(slug, pw))))
         except Exception as e:
             failed += 1

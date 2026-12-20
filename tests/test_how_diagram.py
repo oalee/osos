@@ -79,9 +79,9 @@ class SystemDiagram(unittest.TestCase):
             ('ideas', 'problems', 'questions', 'topic'),
             ('account', 'profile', 'sign up', 'free'),
             ('git repository', 'online editor', 'co-write', 'live', 'comments', 'suggestions'),
-            ('private copy', 'fork', 'propose changes', 'pull request'),
-            ('reviews', 'sources', 'error reports', 'reproduction reports'),
-            ('maintainers', 'accept all or part', 'ask for changes', 'credit', 'accepted words'),
+            ('open paper', 'sign in', 'private copy', 'send a proposal'),
+            ('reviewers', 'sources', 'error reports', 'people who repeated the work'),
+            ('author', 'accept all or part', 'ask for changes', 'credit', 'words they accept'),
             ('site and paper versions', 'paragraph', 'public releases', 'history', 'git mirrors', 'developers'),
         ), strict=True):
             for term in terms:

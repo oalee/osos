@@ -31,7 +31,7 @@ class Audit(unittest.TestCase):
         self.assertIn("Checks · Unavailable", f.call(path=path))
         f.flags["proposal_checks"] = True
         with patch.object(proposal_checks, "submitted", return_value={}):
-            self.assertIn("Checks pending", f.call(path=path))
+            self.assertIn("Checks are running", f.call(path=path))
         self.assertIn("Checks · Unavailable", f.call(dict(rounds.SENDER, id="other"), path))
         f.store.privacy_ready = lambda: False
         self.assertIn('data-check="privacy"><b>Unavailable', f.call(path=path))
@@ -65,12 +65,12 @@ class Audit(unittest.TestCase):
         self.assertTrue(f.comment()["held"])
         page = owner.send("/account/inbox/")[2]
         self.assertIn("Show in member discussion", page)
-        self.assertIn('href="/edit/inbox/">Review admitted proposals', page)
+        self.assertIn('href="/edit/inbox/">Review proposals after the first look', page)
         status, _, personal = f.b.send("/account/inbox/")
         self.assertEqual(status, 200)
         self.assertIn("Your contributions", personal)
         self.assertNotIn("Show in member discussion", personal)
-        self.assertNotIn("Review admitted proposals", personal)
+        self.assertNotIn("Review proposals after the first look", personal)
 
     def test_queue_labels(self):
         f = self.fixture(members.SignupFixture)
@@ -81,13 +81,13 @@ class Audit(unittest.TestCase):
         with patch.object(decisions, "present", return_value=view):
             page = owner.send("/account/for-you/")[2]
         for label in ("First look", "Decide which wording", "Give a second opinion",
-                      '#reviews">Answer review points', '#results">Assess reproduction reports'):
+                      '#reviews">Answer review points', '#results">Check reports from people who repeated the work'):
             self.assertIn(label, page)
 
     def test_decision_at_zero_and_release(self):
         f = self.fixture(rounds.Loop)
         cid = f.send(title="Colour correction")["id"]
-        self.assertIn("Waiting for the author to review the wording", f.call())
+        self.assertIn("Waiting for the author to review your proposal", f.call())
         tids = f.store.threads.rows[cid]["suggestions"]
         f.store.change_decide(rounds.FID, rounds.OWNER, dict(tids=tids, status="accepted"))
         view = f.view()

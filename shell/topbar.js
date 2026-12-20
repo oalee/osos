@@ -191,7 +191,7 @@
     versSheet.appendChild(el('p', { 'class': 'ob-vlinks' }, [
       el('a', { href: pre + '/versions/#p-site', text: vw('control.whole_site') }), el('a', { href: pre + '/versions/', text: vw('control.all') + ' \u2192' })]));
   }
-  function closeVers(back) { versSheet.hidden = true; versBtn.setAttribute('aria-expanded', 'false'); if (back) versBtn.focus(); }
+  function closeVers(back) { versSheet.hidden = true; versBtn.setAttribute('aria-expanded', 'false'); if (back) (versBtn.offsetWidth ? versBtn : moreBtn).focus(); }
   versSheet.addEventListener('click', function (e) {
     // A link to another section of this page leaves the sheet in the DOM.
     if (e.target.closest('a[href]') && !e.ctrlKey && !e.metaKey && !e.shiftKey) closeVers();
@@ -231,10 +231,15 @@
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !versSheet.hidden) closeVers(true); });
   document.addEventListener('click', function (e) { if (!versSheet.hidden && !versSheet.contains(e.target) && !versBtn.contains(e.target)) closeVers(); });
-  /* between 761 and 1279 px Versions and the theme sit in a "more" menu; elsewhere the box is transparent (display: contents) */
+  /* On compact phones and tablets Versions and the theme sit in a "more" menu; elsewhere the box is transparent (display: contents) */
   var moreBtn = el('button', { 'class': 'ob-btn ob-morebtn', type: 'button', id: 'ob-more', 'aria-label': W('more', 'More'), 'aria-expanded': 'false', 'aria-controls': 'ob-extra' }, [el('span', { 'aria-hidden': 'true', text: '\u22EF' })]);
   moreBtn.appendChild(el('span', { 'class': 'ob-action', text: W('more', 'More') }));
   var extra = el('div', { 'class': 'ob-extra', id: 'ob-extra' }, [versBtn, themeBtn]);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !extra.classList.contains('ob-open')) return;
+    moreBtn.click();
+    moreBtn.focus();
+  });
   moreBtn.onclick = function () { var o = !extra.classList.contains('ob-open'); extra.classList.toggle('ob-open', o); moreBtn.setAttribute('aria-expanded', o ? 'true' : 'false'); };
   document.addEventListener('click', function (e) { if (extra.classList.contains('ob-open') && !extra.contains(e.target) && !moreBtn.contains(e.target)) { extra.classList.remove('ob-open'); moreBtn.setAttribute('aria-expanded', 'false'); } });
   versBtn.addEventListener('click', function () { extra.classList.remove('ob-open'); moreBtn.setAttribute('aria-expanded', 'false'); });
@@ -321,7 +326,7 @@
         ]);
         var links = menu.lastChild;
         if (Number.isInteger(me.moderation)) logout.before(el('a', { href: '/account/inbox/' + accountLang,
-          text: accountWord('Contributor inbox', 'صندوق مشارکت‌ها') + ' · ' + me.moderation }));
+          text: accountWord('First look', 'صندوق مشارکت‌ها') + ' · ' + me.moderation }));
         if (me.can_edit) logout.before(el('a', { href: '/edit/', text: accountWord('Open editor', 'ویرایشگر') }));
         if (!me.profile_ready && ROOT === '/en' && me.features && me.features.profile_credits)
           links.firstChild.after(el('a', {href:'/account/#credits', text:accountWord('Your credit')}));
@@ -336,15 +341,15 @@
         if (me.for_you || me.follow_inbox || Number.isInteger(me.waiting)) {
           if (me.waiting > 0) summary.appendChild(el('span', { text: String(me.waiting) }));
           links.firstChild.after(el('a', { href: '/account/for-you/' + accountLang,
-            text: (me.following ? accountWord('Editor inbox') : accountWord('For you', 'برای شما')) + waiting }));
+            text: accountWord('For you', 'برای شما') + waiting }));
           if (me.dashboard) logout.before(el('a', { href: '/edit/inbox/' + accountLang,
             text: accountWord('Dashboard · decisions') + waiting }));
         }
         if (me.following) {
-          links.firstChild.after(el('a', {href:'/account/following/', text:accountWord('For you')}));
+          links.firstChild.after(el('a', {href:'/account/following/', text:accountWord('Following')}));
         }
         if (me.invitations) logout.before(el('a', { href: '/account/invitations/' + accountLang,
-          text: accountWord('Invites') }));
+          text: accountWord('Paper invitations') }));
         const followPage = /^\/(en|fa)\/(?:(?:people|papers|projects|ideas|problems)\/[a-z0-9-]+|[a-z0-9-]+-paper)\/$/.test(location.pathname);
         if (me.following ? followPage : me.follow_inbox) {
           const endpoint = me.following ? '/edit/api/following' : '/edit/api/follow';
@@ -354,7 +359,7 @@
             control.disabled = false;
             control.setAttribute('aria-pressed', String(result.following));
             control.textContent = result.following ? accountWord('Unfollow') :
-              (me.following ? accountWord('Follow') : accountWord('Follow in my inbox'));
+              (me.following ? accountWord('Follow') : accountWord('Follow in For you'));
             control.onclick = async function () {
               control.disabled = true;
               try {

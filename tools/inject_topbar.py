@@ -5,7 +5,7 @@ under /fa/ (H5). On the Farsi pages the project strip (assets/osos-doors.js/.css
 English (the addresses in api/doors.json "index", with the same exceptions as tools/inject_doors.py), when the Farsi page exists.
 Idempotent. Usage: inject_topbar.py DIST"""
 import json, os, re, sys
-from topbar_nav import DOORS_TAG, TAG, fallback, nav
+from topbar_nav import DOORS_TAG, TAG, fallback, nav, with_theme
 from contribution_door import finding_footer
 
 DIST = sys.argv[1]
@@ -34,6 +34,7 @@ def put(p, tag):
     if 'http-equiv="refresh"' in s or 'id="lookup" method="post" action="/say?status"' in s:
         return False
     original = s
+    s = with_theme(s)
     # Some templates already load the bar. Keep learn after it for #ob-lang.
     for name in ("topbar", "doors", "learn"):
         src = f'<script src="/assets/osos-{name}.js"'

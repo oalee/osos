@@ -106,13 +106,17 @@ def activity(slug, rec, dist, allow):
     }
 
 
+def copy_url(slug, lang, anchor=""):
+    target = f"/edit/?do=copy&paper={slug}&lang={lang}" + ("#" + anchor if anchor else "")
+    return "/account/?" + urlencode(dict(lang=lang, next=target))
+
+
 def copy_links(html, slug, lang):
     """Keep links outside the quoted paragraph. Only public slugs and anchors travel."""
     fa = lang == "fa"
 
     def button(anchor=""):
-        target = f"/edit/?do=copy&paper={slug}&lang={lang}" + ("#" + anchor if anchor else "")
-        href = "/account/?" + urlencode(dict(lang=lang, next=target))
+        href = copy_url(slug, lang, anchor)
         if anchor:
             words = "این بند را در نسخهٔ خودتان تغییر دهید" if fa else "Change this paragraph in your copy"
             style = "pb-jump"

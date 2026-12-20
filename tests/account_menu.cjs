@@ -64,7 +64,7 @@ async function open(info) {
     const menu = control.firstChild, summary = menu.firstChild, links = menu.lastChild;
     assert.ok(summary.textContent.includes('Test account'));
     assert.equal(links.lastChild.action, '/account/logout/');
-    assert.ok(links.textContent.includes('Invites'));
+    assert.ok(links.textContent.includes('Paper invitations'));
     assert.ok(links.textContent.includes('Dashboard'));
     assert.equal(links.textContent.includes('Count unavailable'), waiting === null);
     assert.equal(summary.textContent.includes('5'), waiting === 5);

@@ -213,7 +213,7 @@ export function proseRows(before, after, withRanges = false, ui = identity, lang
     ];
     const section = b ? next[b.start].section : old[a.start].section;
     const movement = a && b && !stable ? ui` from block ${a.start + 1} to ${b.start + 1}` : '';
-    const label = kind === 'same' ? ui('Unchanged') : ui(kind[0].toUpperCase() + kind.slice(1)) +
+    const label = kind === 'same' ? ui('Unchanged') : ui(kind === 'merged' ? 'Combined' : kind[0].toUpperCase() + kind.slice(1)) +
       (a?.size > 1 ? ui` ${a.size} paragraphs` : b?.size > 1 ? ui` into ${b.size} paragraphs` : '') +
       (movement && kind !== 'moved' ? ui(' and moved') : '') + movement;
     const body = kind === 'same' ? escape(b.text) : words(a?.text || '', b?.text || '', false, ui, lang);

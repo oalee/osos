@@ -15,6 +15,7 @@ steward), Decided and Closed are the four lists. Only the steward decides, and o
 import html, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import versions_lib as L
+import topbar_nav
 
 E = lambda s: html.escape(str(s), quote=True)
 ITEM_FIELDS = ("title", "title_fa", "goal", "goal_fa", "reason_public", "reason_public_fa", "date", "publish", "applied_default", "added_by", "version", "status", "current", "options")
@@ -133,11 +134,11 @@ def render_item(it, kind, lang, W, versions):
     return s + "</li>"
 
 
-CSS = """body{font:17px/1.55 system-ui,sans-serif;margin:0;color:#1d2330;background:#fff}main{max-width:50rem;margin:0 auto;padding:1rem 1.2rem 3rem}
-h2{margin:2rem 0 .4rem;border-bottom:1px solid #cfd5df;padding-bottom:.2rem}h3{margin:.2rem 0}h4{margin:.6rem 0 .2rem}ul{list-style:none;padding:0}
-li.it{border:1px solid #cfd5df;border-radius:10px;padding:.7rem 1rem;margin:.7rem 0}li.it p{margin:.3rem 0}ul.opts{margin:.2rem 0}ul.opts li{margin:.35rem 0;padding-inline-start:.8rem;border-inline-start:3px solid #cfd5df}
-.m{font-size:.9rem;opacity:.8}.first{border-inline-start:4px solid #0b6e6e;padding:.4rem .9rem;margin:1rem 0;font-weight:600}a{color:#0b6e6e}
-@media(prefers-color-scheme:dark){body{background:#14181f;color:#e6e9ef}li.it,h2,ul.opts li{border-color:#333b4a}a{color:#6fd3d3}}"""
+CSS = """body{font:17px/1.55 system-ui,sans-serif;margin:0;color:var(--ob-text);background:var(--ob-bg)}main{max-width:50rem;margin:0 auto;padding:1rem 1.2rem 3rem}
+h2{margin:2rem 0 .4rem;border-bottom:1px solid var(--ob-line);padding-bottom:.2rem}h3{margin:.2rem 0}h4{margin:.6rem 0 .2rem}ul{list-style:none;padding:0}
+li.it{border:1px solid var(--ob-line);border-radius:10px;padding:.7rem 1rem;margin:.7rem 0}li.it p{margin:.3rem 0}ul.opts{margin:.2rem 0}ul.opts li{margin:.35rem 0;padding-inline-start:.8rem;border-inline-start:3px solid var(--ob-line)}
+.m{font-size:.9rem;opacity:.8}.first{border-inline-start:4px solid var(--ob-accent);padding:.4rem .9rem;margin:1rem 0;font-weight:600}a{color:var(--ob-accent)}
+"""
 GROUPS = (("waiting", "waiting_h", None), ("applied", "applied_h", "applied_intro"), ("decided", "decided_h", None), ("closed", "closed_h", "closed_intro"))
 
 
@@ -159,7 +160,8 @@ def build(lang, items, W, versions):
         if not by[k] and k != "waiting":
             out = out.replace('<section aria-labelledby="g-%s"><h2 id="g-%s">%s</h2><ul></ul></section>' % (k, k, E(L.tr(D[h], lang))), "")
     other = "fa" if lang == "en" else "en"
-    return ('<!doctype html><html lang="%s" dir="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+    return ('<!doctype html><html lang="%s" dir="%s"><head><meta charset="utf-8">' + topbar_nav.THEME +
+            '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta name="color-scheme" content="light dark"><title>%s</title>'
             '<link rel="alternate" hreflang="en" href="/en/dashboard/"><link rel="alternate" hreflang="fa" href="/fa/dashboard/">'
             '<link rel="stylesheet" href="/assets/osos-topbar.css"><script src="/assets/osos-topbar.js"></script><style>%s</style></head><body><main>'

@@ -34,7 +34,7 @@
     if (event.ai) people.push(tr('AI', 'هوش مصنوعی'))
     if (!people.length) people.push(tr('Contributor', 'مشارکت‌کننده'))
     const labels = event.proposals.map(n => proposal + ' ' + n)
-    const link = element('a', tr('View diff', 'مشاهدهٔ تفاوت‌ها'))
+    const link = element('a', tr('See what changed', 'مشاهدهٔ تفاوت‌ها'))
     link.href = new URL('changes/' + (index + 1) + '/', location.href)
     const summary = element('p', event.summary)
     summary.dir = 'auto'
@@ -52,7 +52,7 @@
       } else diff.append(text)
     }
     section.append(element('h3', [event.day, ...people, ...labels].join(' · ')), summary,
-      element('strong', fa ? kinds[kind] : kind[0].toUpperCase() + kind.slice(1)))
+      element('strong', fa ? kinds[kind] : kind === 'merged' ? 'Combined' : kind[0].toUpperCase() + kind.slice(1)))
     if (trail && kind !== 'added' && parts.some(([tag]) => tag)) {
       const wording = element('p', parts.filter(([tag]) => tag !== 'del').map(([, text]) => text).join(''))
       wording.lang = 'en'

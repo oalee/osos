@@ -81,19 +81,19 @@ en:
         - key: projects
           name: Projects and papers
           href: /en/projects/
-          text: Each project uses a Git repository. Invited authors co-write [papers](/en/papers/) live in the online editor with comments and suggestions.
+          text: Each project keeps its files and history in a Git repository. Invited authors co-write [papers](/en/papers/) live in the online editor with comments and suggestions.
         - key: proposals
           name: Proposals
           href: /en/contribute/#paper
-          text: With an invitation, you can edit a private copy (fork) and propose changes (pull request).
+          text: On an open paper, sign in and edit a private copy. Send a proposal to ask the author to use your changes.
         - key: checks
           name: Checks
           href: /en/contribute/review/
-          text: Reviews cover sources, error reports and reproduction reports.
+          text: Reviewers check sources, error reports and reports from people who repeated the work.
         - key: decisions
           name: Decisions
           href: /en/decisions/
-          text: Maintainers accept all or part, or ask for changes. You get credit for accepted words.
+          text: The author can accept all or part of a proposal or ask for changes. You get credit for the words they accept.
         - key: releases
           name: Public releases
           href: /versions/
@@ -105,42 +105,41 @@ en:
         - key: now
           h: "Works today, for everyone"
           items:
-            - "Reading everything, with no account: the lessons, one study from its question to its data, the ideas, the problems."
-            - "Anyone can sign up for a free account with a pen name. No email is needed. In your first week, you can send up to 5 proposals, comments or replies per day in total."
-            - "The four steps on every idea page and problem page. Most steps are still empty."
-            - "The history of every file, and the decisions, the costs and who made what."
-            - "A label on text that an AI wrote and no person has reviewed. Today that is most of the text."
+            - "Read without an account. Explore lessons, ideas and problems. Follow a study from its question to its data."
+            - "Anyone can sign up for a free account with a pen name. No email is needed. In your first week, you can send up to 5 proposals, comments or replies per day in total. On each open paper you can make one private copy and send a proposal. A moderator takes a first look before the author decides."
+            - "Follow four steps on each idea or problem page. Most steps are still empty."
+            - "See what changed, who did the work, what it cost and who decided."
+            - "Look for the label on AI drafts that nobody has reviewed yet. Most text has this label."
         - key: invite
           h: "By invitation today"
           items:
             - "Co-writing and reviewing a paper in the shared editor."
-            - "Working on a private copy of a paper and proposing changes from it. Signing up alone does not give you this access."
+            - "Join a private discussion with the author and other invited reviewers."
         - key: plan
           h: "Planned for everyone"
           items:
             - "A public form for raising issues about the platform."
-            - "Anyone with an account will be able to make a private copy of an open paper and send a proposal for review."
             - "The four steps on topic pages and on papers."
-            - "Copies of the record kept by others, so it outlasts the people who run OSOS. Nobody answers for this yet."
+            - "Others will keep copies so the work survives if OSOS closes. Nobody has taken this on yet."
 
   system:
     h: "The system, part by part"
-    intro: "The picture above is what a reader meets. Underneath, the design has two layers: seven kinds of infrastructure, and one technical layer they stand on."
-    honest: "Read this as a plan with some parts running. So far, no person other than the author has used any of it for real work."
-    labels: {for: "For you", today: "Runs on today", missing: "Still missing"}
+    intro: "The diagram shows what you can do. Below you can see the seven parts of the plan and the technology they need."
+    honest: "Some parts already work. So far, only the author has used them for real work."
+    labels: {for: "For you", today: "What works now", missing: "Still missing"}
     states: {now: "Works today", invite: "By invitation", part: "In part", plan: "Not built"}
     groups:
       - key: kinds
         h: "Seven kinds of infrastructure"
-        text: "The seven kinds are the author's. The design reads them as one ground, four steps a person takes, and two things beside every step. The author has not decided on that reading yet."
+        text: "The author named seven kinds of infrastructure. This plan groups them into software, four steps you can take, and two kinds of help at each step. The author has yet to approve that grouping."
         doc: {text: "The full design document: the infrastructure, by kind", href: "/git/osos/osos/src/branch/main/docs/system/03-infrastructure-kinds.md"}
         parts:
           - name: "Software"
-            role: "the ground"
+            role: "supports every step"
             state: now
             for: "The open-source way of working, applied to science. Read the history of a text, cite a fixed version, propose a change."
-            today: "The record in Git, a Git host anyone can read, a build in English and Farsi, stored versions, an editor that saves to Git."
-            missing: "A backup off the machine. A public server of its own. Permanent identifiers. Access to paper copies for everyone."
+            today: "The editor saves changes in Git. Anyone can read the public history. We keep earlier versions and publish pages in English and Farsi."
+            missing: "Keep a backup on another machine. Give the site its own server and the work permanent links."
           - name: "Educational"
             role: "step 1: learn"
             state: now
@@ -152,13 +151,13 @@ en:
             state: part
             for: "Ask, doubt or report an error at the exact place it concerns, and get an answer."
             today: "With a free account you can comment and reply where discussion is open. Private review threads are for invited reviewers."
-            missing: "A first message from a second person. It will not be a general forum: each thread ends with an outcome."
+            missing: "We still need someone else to try it. Each discussion should end with an answer or a decision."
           - name: "Collaborative problem-solving"
             role: "step 3: propose and work"
             state: part
-            for: "A problem becomes a proposal, then work, then a result a person checked. For a paper: a change request that states its claims."
+            for: "Describe a problem, propose a solution and test it. A person checks the result. For a paper, say which claims your proposal makes."
             today: "Problem pages, proposals, projects, one finished study, and the editor with accept or decline per paragraph."
-            missing: "The chain has never carried one item with a second person. So far the author has played every role."
+            missing: "So far the author has done every step alone."
           - name: "Democratic"
             role: "step 4: decide"
             state: part
@@ -169,7 +168,7 @@ en:
             role: "beside every step"
             state: now
             for: "AI drafts, translates and narrates. Each text says which model made it and whether a person has checked it."
-            today: "Labels on AI text, saved prompts, public AI costs, and a read-only door through which AI assistants can read the record."
+            today: "We label AI drafts, keep the instructions and show what AI costs. AI assistants can read the record but cannot change it."
             missing: "A way for a person to mark a page as checked, with a name and a date. An AI never decides."
           - name: "Social: people and following"
             role: "beside every step"
@@ -179,34 +178,34 @@ en:
             missing: "A personal feed of updates and notifications about the work you follow."
       - key: tech
         h: "The technical layer"
-        text: "What the seven kinds run on. The names are those of the design document. The targets are proposals: the author has not approved them, and most are not built."
+        text: "These tools support the seven parts of the plan. The author has yet to approve the proposed work. Most of it is still to come."
         doc: {text: "The full design document: infrastructure for shared work", href: "/git/osos/osos/src/branch/main/docs/system/02-infrastructure.md"}
         parts:
-          - name: "Edge and accounts"
+          - name: "Getting access and signing in"
             state: part
             for: "Read without signing in. Use the same account on the site and in the editor."
-            today: "Anyone can sign up for a free account with a pen name. No email is needed. Keep your recovery code. Co-writing requires a project invitation."
+            today: "Anyone can sign up for a free account with a pen name. No email is needed. Save your recovery codes. Co-writing requires a project invitation."
             missing: "A rented server of its own. A separate preview site with test accounts."
-          - name: "Repositories"
+          - name: "Files and their history"
             state: now
             for: "Every file with its full history, open for anyone to read."
             today: "A public Git host, with registration closed. Private drafts are kept apart from it."
-            missing: "A clean path from a private draft to public history, with pen-name credit. Protected version tags."
-          - name: "Workspace and threads"
+            missing: "Publish private drafts with credit under a pen name. Protect the names of published versions from changes."
+          - name: "Writing and discussion"
             state: invite
             for: "Where invited people write a paper together, comment on a paragraph and propose a change."
             today: "The shared editor with live editing, private review threads, and a practice room that is reset every day."
             missing: "Tests for crashes, conflicts and withdrawn access on a real paper. A place for comments whose paragraph is gone."
-          - name: "Decision protocol"
+          - name: "How decisions work"
             state: invite
             for: "When a person accepts or declines a change, the decision is about exactly the text they saw."
             today: "Accept or decline per paragraph in the editor, with a reason that is kept."
-            missing: "A journal that survives a crash. A proof that two people deciding at the same moment cannot overwrite each other."
-          - name: "Records and API"
+            missing: "Keep decisions safe after a crash. Check that two people deciding at once cannot erase each other’s work."
+          - name: "Records for people and programs"
             state: now
             for: "Ideas, problems, questions and decisions as small linked files. Programs can read them too."
             today: "Files in Git, checked by one set of rules, and read-only data files for programs."
-            missing: "A live API: it is built and kept private until its output is checked. One reviewed path from a private comment to a public fact."
+            missing: "We built a way for programs to read updates. It stays private until we check what it shares. We also need a way to check facts from private comments before publishing them."
           - name: "Reports and notifications"
             state: plan
             for: "Report an error or abuse, and hear what became of it."
@@ -215,14 +214,14 @@ en:
           - name: "AI and people"
             state: part
             for: "You can always tell what an AI wrote, and only a person can approve."
-            today: "The label “AI draft, not reviewed by a person”, and a rule in the records that refuses an AI that accepts."
-            missing: "A separate identity for each AI agent, which can be withdrawn. A proof that the approver is a person, tied to the exact change."
-          - name: "Build and release"
+            today: "The label “AI draft, not reviewed by a person”. The system prevents AI from approving changes."
+            missing: "Give each AI tool separate access that we can withdraw. Check that a person approved the exact change."
+          - name: "Publishing the site"
             state: now
             for: "The pages you read are built from the files in Git. They go live only when a person publishes."
-            today: "A build in English and Farsi with a privacy check, stored releases, and a way back to the release before."
-            missing: "An isolated builder. An approval tied to the exact files released. Today Git and the site are published in two separate steps."
-          - name: "Reading, versions and discovery"
+            today: "We check for private details, save each edition in English and Farsi and can restore the previous one."
+            missing: "Build the site on a separate machine. Approve the exact files people will see. Today we publish Git and the site separately."
+          - name: "Reading, versions and search"
             state: part
             for: "Read a paper as a page or as a PDF, cite a fixed version, compare versions, search."
             today: "Versions of the first paper, a PDF per version, and tabs on each paper."
@@ -231,11 +230,11 @@ en:
             state: part
             for: "Your work is not lost when a disk fails, and the record outlasts the people who run OSOS."
             today: "A backup on the same machine, and a public copy of the code on GitHub."
-            missing: "An encrypted copy somewhere else. A restore that was tested. Monitoring. A named keeper of the keys."
+            missing: "Keep an encrypted backup elsewhere. Test that it works, watch for failures and choose someone to keep the keys."
     next_h: "What the design puts first"
     next:
       - "A backup off the machine, and one tested restore. Until then “an idea outlives its bringer” is not a promise OSOS can keep."
-      - "One change request and one error report on the open paper, with one invited person, from start to end."
+      - "Work through one proposal and one error report with an invited contributor on the open paper."
       - "“Checked by a person”, done once: one page read by the author and marked as checked."
       - "Then test access roles and the review queue with more contributors."
     docs_h: "The full design documents"
@@ -265,7 +264,7 @@ en:
 
   together:
     h: "Make it better together"
-    text: "Nobody can build open science alone, and this is a first attempt. If something here is wrong, unclear or missing, that is a finding, and OSOS is meant to keep it and act on it. Start by reading: the ideas behind the platform, the problems it has not solved, the decisions made so far."
+    text: "This is a first attempt. We want to hear what is wrong, unclear or missing so we can fix it. Start with the ideas, the problems we still face and the decisions so far."
     links:
       - {text: "The ideas", href: "/explore/#/ideas"}
       - {text: "The problems", href: "/en/problems/"}

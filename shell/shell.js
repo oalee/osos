@@ -258,10 +258,10 @@
 
   function historyPane(it) {
     var p = el('div', { 'class': 'pane' });
-    p.appendChild(el('p', { 'class': 'ainote', text: 'Every saved change to ' + it.file + ' in Git. Last changed ' + it.changed + '.' }));
+    p.appendChild(el('p', { 'class': 'ainote', text: 'Saved changes to this page. Last updated ' + it.changed + '.' }));
     var ul = el('ul', { 'class': 'list commits' });
     (it.commits || []).forEach(function (c) {
-      ul.appendChild(el('li', {}, [el('a', { href: c.url, target: '_blank', rel: 'noopener' }, [el('small', { text: c.date + ' · ' + c.hash }), el('span', { 'class': 't', text: c.subject })])]));
+      ul.appendChild(el('li', {}, [el('a', { href: c.url, target: '_blank', rel: 'noopener' }, [el('small', { text: c.date }), el('span', { 'class': 't', text: c.subject })])]));
     });
     if (!(it.commits || []).length) ul.appendChild(el('li', {}, [el('span', { text: 'No saved change is listed for this file yet.' })]));
     p.appendChild(ul);
@@ -276,7 +276,7 @@
     var pre = el('pre', { 'class': 'src', tabindex: '0', 'aria-label': 'Source of ' + it.title, text: 'Loading the source…' });
     p.appendChild(pre);
     fetch(APP + 'src/' + it.id + '.txt').then(function (r) { if (!r.ok) throw 0; return r.text(); })
-      .then(function (t) { pre.textContent = t; }).catch(function () { pre.textContent = 'The source could not be loaded. Open the file in Git: ' + it.file; });
+      .then(function (t) { pre.textContent = t; }).catch(function () { pre.textContent = 'We couldn’t load the source. Try opening the file in Git.'; });
     return p;
   }
 
@@ -402,7 +402,6 @@
         var d = el('details'); if (k === 0) d.open = true;
         d.appendChild(el('summary', { text: s.heading }));
         d.appendChild(renderText(s.text));
-        d.appendChild(el('p', { 'class': 'ainote', text: 'From ' + s.file }));
         c.appendChild(d);
       });
     } else if (panel === 'sources') {
@@ -435,7 +434,6 @@
       });
       c.appendChild(pl);
     } else if (panel === 'file') {
-      c.appendChild(el('p', {}, ['File in Git: ', el('span', { 'class': 'mono', text: it.file })]));
       c.appendChild(el('p', { text: 'Last changed ' + it.changed + '. ' + it.ai_note }));
       c.appendChild(el('div', { 'class': 'btns' }, [
         el('a', { href: GIT + '/src/branch/main/' + it.file, target: '_blank', rel: 'noopener', text: 'Open the file in Git' }),

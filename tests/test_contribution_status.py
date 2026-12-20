@@ -207,7 +207,7 @@ class Status(unittest.TestCase):
         for value in re.findall(r'(?<![\w.])(\d+|three|seven|هفت|سه)\s+(?:days?\b|روز\b)', html, re.I):
             self.assertTrue(value.isdecimal() and int(value) == days, value)
         if re.search(r'(?:remov\w* (?:my|your) (?:pen )?name|name removed|برداشتن نام|حذف نام)', doc.text, re.I):
-            self.assertRegex(doc.text, 'person who invited you|contact the maintainer privately|کسی که شما را دعوت کرده')
+            self.assertRegex(doc.text, 'person who invited you|contact the founder privately|کسی که شما را دعوت کرده')
 
     def check_resources(self, source):
         self.assertNotRegex(source, r'''(?i)(?:url\(|@import\s+|fetch\(|sendBeacon\(|\.open\(|import\(|new (?:WebSocket|EventSource|Worker)\(|\.src\s*=)\s*['"` ]*(?:https?:|wss?:)?//''')

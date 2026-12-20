@@ -101,7 +101,7 @@ body.vp{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui
 .vp-scene{padding:18px 0;border-top:1px solid var(--line);display:flow-root}
 .vp-fig{float:inline-start;width:112px;margin-inline-end:12px;margin-bottom:6px}
 .vp-nofig .vp-fig{display:none}
-.vp-frame{display:block;position:relative;width:100%;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;line-height:0}
+.vp-frame{display:block;position:relative;width:100%;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel);line-height:0}
 .vp-frame img{width:100%;height:auto;display:block}
 .vp-playic{position:absolute;inset-inline-start:6px;bottom:6px;width:28px;height:28px;border-radius:99px;background:rgba(0,0,0,.66)}
 .vp-playic::before{content:"";position:absolute;left:11px;top:8px;border:6px solid transparent;border-left:9px solid #fff;border-right-width:0}

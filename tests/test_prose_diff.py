@@ -62,7 +62,7 @@ class ProseDiff(unittest.TestCase):
         one = 'First sentence. Second sentence. Third sentence.'
         many = 'First sentence.\n\nSecond sentence.\n\nThird sentence.'
         self.assertIn('Split into 3 paragraphs', editor(one, many))
-        self.assertIn('Merged 3 paragraphs', editor(many, one))
+        self.assertIn('Combined 3 paragraphs', editor(many, one))
         edited = editor(one, 'First sentence.\n\nSecond draft. Third sentence.')
         self.assertIn('Split into 2', edited)
         self.assertIn('<ins>draft</ins>', edited)

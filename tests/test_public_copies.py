@@ -115,7 +115,7 @@ class Copies(unittest.TestCase):
     def test_hold_atomic_save_consent_and_revocation(self):
         self.assertIn('value="private" checked', self.call("make/", self.writer))
         self.share()
-        self.assertIn("Held for a first look", self.call("make/", self.writer))
+        self.assertIn("Waiting for a first look", self.call("make/", self.writer))
         self.call("look/", self.writer, code=404)
         self.call("copy/brook/", code=404)
         self.call("copy/brook/compare/", self.editor, code=404)

@@ -315,14 +315,8 @@ msgstr "**خواندن حساب کاربری نمی‌خواهد.**"
 msgid ""
 "Anyone can sign up for a free account with a pen name. No email is needed. "
 "In your first week, you can send up to 5 proposals, comments or replies per "
-"day in total."
-msgstr ""
-
-#. type: Bullet: '- '
-#: contribute.md
-msgid ""
-"Co-writing a paper or proposing changes from a private copy requires an "
-"invitation."
+"day in total. Sign in to make a private copy of an open paper and send a "
+"proposal. Co-writing requires an invitation."
 msgstr ""
 
 # AI draft: Codex, not reviewed by a person

@@ -517,7 +517,7 @@
         ul.appendChild(el('li', {}, [el('a', { href: '#doc:wlf-paper-' + k, 'class': 'doorb' }, [el('span', { text: it.title }), el('span', { 'class': 'chev', 'aria-hidden': 'true', text: '›' })])]));
       })(n);
       pbody.appendChild(ul);
-      pbody.appendChild(el('p', { 'class': 'ainote', text: 'Tip: in every chapter, each paragraph has a number such as 5.86. The same numbers are in the printed paper.' }));
+      pbody.appendChild(el('p', { 'class': 'ainote', text: 'Each paragraph has a number, such as 5.86. Use it to find the same passage in print.' }));
       pbody.appendChild(el('p', { 'class': 'ainote' }, [el('a', { href: '/en/print/', text: 'Print the paper' })]));
       return;
     }
@@ -544,7 +544,7 @@
     $('crail').hidden = true; document.body.classList.add('caselist');
     story.appendChild(el('p', { 'class': 'cmeta', text: 'AI drafts, not reviewed by a person' }));
     story.appendChild(el('h1', { text: 'Cases' }));
-    story.appendChild(el('p', { 'class': 'ptext', text: 'Each case is one real study or question, told in short parts: the problem, what was found, how we know, what comes next, what it cost.' }));
+    story.appendChild(el('p', { 'class': 'ptext', text: 'Each case follows one study or question. See the problem, the findings, the evidence, the next steps and the cost.' }));
     var ul = el('ul', { 'class': 'caselist-items' });
     d.cases.forEach(function (c, i) {
       var a = el('a', { href: '/en/case/' + c.project + '/', 'class': 'doorb' }, [el('span', {}, [el('small', { text: ORD[i] + ' case · ' + (c.n || c.parts.length) + ' parts' }), el('strong', { text: c.question })]), el('span', { 'class': 'chev', 'aria-hidden': 'true', text: '›' })]);

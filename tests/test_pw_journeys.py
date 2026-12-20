@@ -43,14 +43,17 @@ class Journeys(unittest.TestCase):
 
     def test_phone_boundaries(self):
         p, node = Mock(), Mock()
-        p.viewport_size = {'width': 375}
-        with patch.object(journeys, 'ISSUES', []) as issues, patch.object(journeys, 'expect', create=True):
-            for width, height, scroll in [(44, 44, 375), (43, 44, 375), (44, 22, 375), (44, 44, 377)]:
-                p.evaluate.return_value = [375, scroll]
-                node.bounding_box.return_value = dict(width=width, height=height)
-                journeys.target(p, node, 'report')
-            self.assertEqual(len(issues), 3)
-            self.assertIn('377', issues[-1])
+        for viewport in (320, 375, 414):
+            p.viewport_size = {'width': viewport}
+            with self.subTest(viewport=viewport), patch.object(journeys, 'ISSUES', []) as issues, \
+                    patch.object(journeys, 'expect', create=True):
+                for width, height, scroll in [(44, 44, viewport), (43, 44, viewport),
+                                              (44, 22, viewport), (44, 44, viewport + 2)]:
+                    p.evaluate.return_value = [viewport, scroll]
+                    node.bounding_box.return_value = dict(width=width, height=height)
+                    journeys.target(p, node, 'report')
+                self.assertEqual(len(issues), 3)
+                self.assertIn(str(viewport + 2), issues[-1])
 
     def test_isolated_store(self):
         # A fresh interpreter matches the launcher. Module-level paths must be

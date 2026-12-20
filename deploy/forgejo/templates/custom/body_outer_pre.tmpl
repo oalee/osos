@@ -3,7 +3,11 @@
   directory as custom/templates/custom/ (FORGEJO custom path, see deploy/go-live.sh), then restart Forgejo.
   Restart is for the lead (see dev/handoff/coordinator.md). Nothing here is read from the database.
 */}}
-<nav class="osos-back" aria-label="OSOS" style="display:flex;align-items:center;gap:12px;padding:6px 14px;background:#0b4f4a;color:#fff;font-size:14px">
-  <a href="/en/" style="color:#fff;font-weight:600;text-decoration:none">&lsaquo; OSOS</a>
-  <span style="opacity:.8">Git: public read-only record of the project</span>
+<style>
+.osos-project,.osos-cost {color:var(--color-text,CanvasText);background:var(--color-body,Canvas)}
+:is(.osos-project,.osos-cost) a {color:var(--color-primary,LinkText);text-decoration:underline}
+</style>
+<nav class="osos-back" aria-label="OSOS" style="display:flex;align-items:center;gap:12px;padding:6px 14px;background:var(--color-secondary-bg,Canvas);color:var(--color-text,CanvasText);font-size:14px">
+  <a href="/en/" style="color:var(--color-primary,LinkText);font-weight:600;text-decoration:none">&lsaquo; OSOS</a>
+  <span>Git: public read-only record of the project</span>
 </nav>

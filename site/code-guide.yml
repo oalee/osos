@@ -1,16 +1,15 @@
 en:
   title: Contribute code
-  link: Build locally and prepare a pull request
+  link: Build locally and prepare a patch
   back: Pick a task
-  lead: Start with one reproducible bug or a small improvement. You can build and test your change offline after cloning. Code submissions are closed for now.
+  lead: Start with a bug you can show someone or a small improvement. Once you have the code, you can build and test offline. Code submissions are closed for now.
   sections:
     - heading: Get the source
-      text: On Linux, use Git and Python 3.11 or newer with PyYAML. Add Beautiful Soup 4 for tests. Choose one clone command. The first uses the public Git host. The second uses the GitHub mirror, which can lag behind main.
-      alternatives:
-        - git clone https://ososcience.duckdns.org/git/osos/osos.git
+      text: On Linux, use Git and Python 3.11 or newer with PyYAML. Add Beautiful Soup 4 for tests. Clone the main OSOS repository from the public Git host.
+      commands:
         - git clone https://ososcience.duckdns.org/git/osos/osos.git
     - heading: Work under a pen name
-      text: Enter the checkout and start a branch. Replace River Finch and the example address with a public alias and a non-identifying address. Git stores both in each commit. Check the author and committer before sharing. A pen name cannot guarantee anonymity.
+      text: Open the project folder and start a branch for your changes. Replace River Finch and the example email with a pen name and an address that won’t identify you. Each saved change (commit) records both. Check the author and committer details before sharing. A pen name alone can’t keep you anonymous.
       commands:
         - cd osos
         - git switch -c fix-task-link
@@ -33,15 +32,15 @@ en:
         - python3 -B tests/test_tasks.py
         - git diff --check
       after: Run the tests for the feature you changed. Keep secrets, invitations, account databases, private messages, reviewer identities, machine paths and participant or WLF data out of Git and screenshots. WLF stays outside collaborative editing.
-    - heading: Check your commit
-      text: Stage only the intended changes. Review every line, then commit with a short explanation. This example assumes you fixed a task link. Disclose AI assistance and end unreviewed AI commits with “AI draft, not reviewed by a person.”
+    - heading: Check and save your changes
+      text: Select only the changes you want to share. Review every line and save the changes with a short explanation. This example assumes you fixed a task link. Disclose AI assistance and end unreviewed AI commits with “AI draft, not reviewed by a person.”
       commands:
         - git add -p
         - git diff --cached
         - git commit -m "Fix the task link in the code guide"
         - git log -1 --format=fuller
-    - heading: From fork to release
-      text: Keep your branch local for now. Once the author announces an approved host, choose Fork there. Copy your fork’s clone URL, add it as a remote named fork and push your branch to that remote. Select New pull request with your branch as the source and upstream main as the target. Leave the mirror read-only.
-      after: Give steps to reproduce, expected and actual results, tests, privacy impact and a rollback plan. Request credit under your Git pen name. In the proposed process an independent reviewer tests in isolation. Add follow-up commits to the same branch. The founder decides whether to merge. A maintainer separately checks the staged build and privacy scans and releases an approved version.
+    - heading: Prepare a patch
+      text: After saving your changes, run git format-patch main --stdout > change.patch and check the file for personal information. Patch upload and push-to-propose are off. Keep the patch locally.
+      after: Explain how to repeat the problem, what you expected and what happened. Include tests, privacy risks and how to undo the change. Ask for credit under your Git pen name. Under the proposed rules, someone else tests your change separately. Add any fixes to the same branch. The founder decides whether to add your changes to the main version. The person publishing it checks the preview and privacy scans first.
   more: Review the contribution rules
   readme: Full build requirements

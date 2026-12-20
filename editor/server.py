@@ -158,6 +158,8 @@ REFUSED = r"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta n
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
 .bar{display:flex;gap:8px;align-items:center;padding:6px 16px;border-bottom:1px solid var(--ln);font-size:14px;color:var(--mu)}
 .bar a{color:var(--fg);text-decoration:none;font-weight:650}
+@media(max-width:699px){body{overflow-wrap:anywhere}.bar{flex-wrap:wrap}
+.bar a,.links a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;max-width:100%}}
 main{max-width:34em;margin:0 auto;padding:6vh 20px 10vh}
 h1{font-size:1.55em;line-height:1.25;margin:.2em 0 .6em}
 p{margin:.7em 0}.mu{color:var(--mu)}
@@ -870,7 +872,7 @@ class Store:
                 f = Path(d) / name; f.write_text(content, "utf-8"); files.append(str(f))
             r = subprocess.run(["git", "merge-file", "-p", "-L", "yours", "-L", "original", "-L", "on disk", *files], capture_output=True, text=True)
         if r.returncode < 0 or r.returncode > 127:
-            raise Api(500, "Merge failed")
+            raise Api(500, "We couldn’t combine the edits.")
         return r.stdout, r.returncode
 
     def union(self, base, mine, disk):
@@ -2209,7 +2211,7 @@ class Store:
             if not us:
                 raise Api(400, "Nothing is different in your copy yet.")
             if len(files) != 1:
-                raise Api(400, "A change request holds the changes of one document.")
+                raise Api(400, "Send a separate proposal for each document.")
             keys = [u["key"] for u in us]
             if d.get("fingerprint") != proposals.fingerprint(c["base"], keys):
                 raise Api(409, "Your copy changed. Check which paragraphs each claim belongs to.", changed=True)
@@ -2255,7 +2257,7 @@ class Store:
                     raise Api(409, "You already have a proposal waiting on this paper.")
             if prev and prev.get("number"):
                 if prev["status"] == "held":
-                    raise Api(409, "Held for a first look")
+                    raise Api(409, "Waiting for a first look")
                 if prev["status"] == "returned" and not features.enabled(self.cfg, "proposal_rounds"):
                     raise Api(409, "Returned to you")
             fixes = (prev or {}).get("fixes")
@@ -3192,6 +3194,14 @@ def make_handler(store, port, public_host):
                     if rows is None:
                         raise Api(503, "Credits unavailable")
                     return self.send(200, dict(credits=rows))
+                if u.path == "/api/first-contributions":
+                    if u.query:
+                        raise Api(404, "Not found")
+                    if (not limits.ok(("first-contributions", self.client()), 30)
+                            or not limits.ok(("first-contributions",), 240)):
+                        raise Api(429, "Slow down")
+                    import first_tasks
+                    return self.send(200, {"available": first_tasks.available(store, Api)})
                 if u.path == "/api/error-fixes":
                     if not limits.ok(("error-fixes", self.client()), 30):
                         raise Api(429, "Slow down")

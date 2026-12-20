@@ -4,11 +4,11 @@
 video:
   en:
     stems: [osos-pilot-layman-v4-en]
-    label: "Watch · {length} · draft, not yet heard by a person"
+    label: "Watch · {length} · draft, nobody has listened to it yet"
     aria: "Draft video: the idea of open science and OSOS, {length}, with captions"
     play: "Play the video, {length}, with captions"
     captions: English
-    coming: "The video is not ready yet. It will be here."
+    coming: "The video isn’t ready yet."
     seconds: "{n} seconds"
     minute: "1 minute"
     minutes: "{n} minutes"
@@ -74,12 +74,10 @@ home:
   en:
     dir: ltr
     title: 'OSOS: Open Source Open Science'
-    description: 'Open science means the work is open, not only the result: everyone can see it, check it and add to it. OSOS is a place to do
-      science this way.'
+    description: 'With open science, everyone can see how researchers got their results. On OSOS you can check their work and build on it.'
     kicker: OSOS · Open Source Open Science
     h1: Science that everyone can learn, check and carry further
-    lead: 'OSOS (Open Source Open Science) is a place to do science the way open-source software is made: in the open, where anyone
-      can see the work, find a mistake and propose a fix.'
+    lead: 'On OSOS, researchers share their work as they go, like people who write open-source software. Anyone can check the work, spot a mistake and propose a fix.'
     contribute: {text: Contribute to a paper or the platform, href: /en/contribute/}
     # LANDING-VISION-01, 2026-12-17. Codex AI draft, not reviewed by a person.
     vision_story:
@@ -113,13 +111,13 @@ home:
     open:
       today_label: 'Here today:'
       parts:
-      - today: the first papers are free to read, as drafts.
+      - today: you can read the first draft papers for free.
         link: {text: Read the papers, href: /en/papers/}
       - today: a first course on how science works, in plain words, and the first videos.
         link: {text: Start learning, href: /en/learn/}
-      - today: the first problems are written up, each with its facts and sources. Anyone can sign up for a free account with a pen name. No email is needed.
+      - today: each problem lists the facts and sources. Anyone can sign up for a free account with a pen name. No email is needed.
         link: {text: See the problems, href: /en/problems/}
-      - today: one study can be followed from its question to its data.
+      - today: follow a study from its question to its data.
         link: {text: Follow one real study, href: /en/case/wlf-propaganda/}
     idea:
       h: How an idea lives here
@@ -145,8 +143,7 @@ home:
       - {text: The system design, href: '/en/how-it-works/#parts'}
     close:
       h: Where this stands today
-      text: 'OSOS started in December 2026 and it is small: one researcher, a first paper being written, the first problems written up.
-        Reading is open to everyone; most of the text was drafted by AI and says so until a person has reviewed it.'
+      text: 'One researcher started OSOS in December 2026 with a draft paper and a few problems to explore. Anyone can read the work. AI drafted most of the text. We label those drafts until a person reviews them.'
       open_label: 'Everything is in the open:'
       links:
       - {text: the projects, href: /en/projects/}

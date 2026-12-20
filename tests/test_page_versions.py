@@ -188,7 +188,7 @@ class History(unittest.TestCase):
 
     def test_panel_is_a_line_of_cards_without_names_or_addresses(self):
         out = H.panel(L.words(), "en", 30)
-        self.assertIn('id="hist"', out); self.assertIn('class="gr"', out); self.assertIn("Show every commit", out)
+        self.assertIn('id="hist"', out); self.assertIn('class="gr"', out); self.assertIn("Show every saved change", out)
         self.assertNotRegex(out, r"[\w.]+@[\w.]+\.\w+"); self.assertNotIn("/home/", out); self.assertNotIn("Author", out)
         self.assertIn('data-core="1"', out)
 

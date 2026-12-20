@@ -1,28 +1,30 @@
 // Only the inbox is bilingual. Submitted text keeps its original language.
 const words = {
+  combine: ['Combine'], keepItem: ['Problem or idea to keep'],
+  overdue: ['Overdue'], groups: ['Review groups'], assignTo: ['Profile address or area of work'],
   findingImage: ['Private screenshot or sketch'],
   findingDecision: ['Name the task or the release that fixes this problem.'],
   testAccount: ['Test account'],
   copyLooks: ['Public copies awaiting a first look'],
   askChanges: ['Ask for changes'], shortcut: ['R opens Ask for changes'],
-  delivery: ['Scheduled decisions appear on site on'],
+  delivery: ['Decisions will appear on the site on'],
   aiOnly: ['AI-assisted only'], allGroups: ['All groups'],
   title: ['For you', 'برای شما'], waiting: ['Waiting for you', 'منتظر شما'], yours: ['Yours', 'کارهای شما'],
   caughtUp: ['Nothing waiting for review'], checkLater: ['New proposals will appear here. You can close the inbox.'],
   sequential: ['Read proposals one at a time'], following: ['Following'], item: ['Item updated'],
   paper: ['Paper updated'],
-  answerReviews: ['Answer review points'], assessResults: ['Assess reproduction reports'],
+  answerReviews: ['Answer review points'], assessResults: ['Check reports from people who repeated the work'],
   decideWording: ['Decide which wording to accept'], resolveComment: ['Reply or resolve'],
   firstDecision: ['Review access requests'],
   empty: ['Nothing is waiting for you.', 'چیزی منتظر شما نیست.'],
   none: ['Nothing here yet.', 'هنوز چیزی اینجا نیست.'],
   close: ['Close', 'بستن'], retry: ['Retry', 'تلاش دوباره'], refresh: ['Refresh', 'تازه‌سازی'],
   sentOnly: ['Waiting for the author', 'منتظر نویسنده'], sent: ['Sent for review', 'برای بررسی فرستاده شد'],
-  held: ['Held for a first look', 'در انتظار نگاه نخست'], returned: ['Returned to you', 'به شما برگردانده شد'],
-  firstLook: ['A moderator looks first.', 'یک ناظر نخست آن را می‌بیند.'],
+  held: ['Waiting for a first look', 'در انتظار نگاه نخست'], returned: ['Returned to you', 'به شما برگردانده شد'],
+  firstLook: ['A moderator checks it before review.', 'یک ناظر نخست آن را می‌بیند.'],
   readChanges: ['Read what to change', 'ببینید چه باید تغییر کند'], decision: ['See the decision', 'دیدن تصمیم'],
   proposal: ['Proposal', 'پیشنهاد'], copy: ['Your copy', 'نسخهٔ شما'], behind: ['Your copy is behind', 'نسخهٔ شما عقب است'],
-  update: ['Update my copy', 'نسخه‌ام را به‌روز کن'], pending: ['Waiting for the author to review the wording', 'فرستاده شد؛ در انتظار'],
+  update: ['Update my copy', 'نسخه‌ام را به‌روز کن'], pending: ['Waiting for the author to review your proposal', 'فرستاده شد؛ در انتظار'],
   draft: ['Saved, not sent', 'ذخیره شده، فرستاده نشده'], unread: ['New', 'تازه'],
   change: ['Proposed change', 'تغییر پیشنهادی'], suggestion: ['Suggestion', 'پیشنهاد'],
   paragraph: ['Paragraph comment', 'نظر روی بند'], comment: ['Comment', 'نظر'],
@@ -90,7 +92,7 @@ export function forYou({ api, el, wordParts, navigate, name, fa, count, review }
     const counts = key => rows.reduce((n, r) =>
       n + (key === 'Past promise' ? r.late : r.lane === key ? r.size : 0), 0);
     if (!lane || !counts(lane)) lane = data.lanes.find(counts) || data.lanes[0];
-    const lanes = el('div', { class: 'fy-lanes', role: 'group', 'aria-label': 'Lanes' });
+    const lanes = el('div', { class: 'fy-lanes', role: 'group', 'aria-label': w('groups') });
     const list = el('div', { class: 'fy-list' });
     const pane = el('section', { class: 'fy-detail', tabindex: '-1', 'aria-label': 'Review' });
     const footer = el('footer', {}, w('delivery') + ' ' + data.next_day + ' ' + data.next + ' UTC.');
@@ -141,7 +143,7 @@ export function forYou({ api, el, wordParts, navigate, name, fa, count, review }
         button('Undo', () => send(footer, { undo: job.operation }))));
     }
     for (const key of data.lanes) {
-      const b = button(key + ' ' + counts(key), () => { lane = key; draw(); });
+      const b = button((key === 'Past promise' ? w('overdue') : key) + ' ' + counts(key), () => { lane = key; draw(); });
       b.dataset.lane = key;
       lanes.append(b);
     }
@@ -236,7 +238,7 @@ export function forYou({ api, el, wordParts, navigate, name, fa, count, review }
           .filter(Boolean).join(' · '), () => reviewGroup(row, b));
         b.className = 'for-you-row';
         b.append(el('span', { dir: 'auto' }, row.title),
-          el('small', {}, el('bdi', {}, row.target), row.day, row.late ? 'Past promise' : ''));
+          el('small', {}, el('bdi', {}, row.target), row.day, row.late ? w('overdue') : ''));
         if (data.journeys && row.batch.length) {
           const tick = el('input', {type:'checkbox', 'data-group':row.group, checked:chosen.has(row.group), onchange:() => toggle(row)});
           list.append(el('label', {}, tick, ' Select ' + row.kind));
@@ -312,7 +314,7 @@ export function forYou({ api, el, wordParts, navigate, name, fa, count, review }
       const form = el('div');
       pane.append(controls, form);
       if (detail.recommend) pane.append(line('Recommendation only. An author must decide.'));
-      const labels = { merge:'Merge', publish:'Publish', removed:'Removed', kept:'Kept', assign:'Assign',
+      const labels = { merge:w('combine'), publish:'Publish', removed:'Removed', kept:'Kept', assign:'Assign',
         remove:'Confirm name removal', opinion:'Give second opinion', answer:'Answer', already:'Already answered',
         accept: detail.source === 'report' ? 'Accept, fix later' : 'Accept',
         question: 'Ask a question', decline: detail.source === 'support' ? 'Decline' : 'Not accepted', return: detail.source === 'editor' ? w('askChanges') : 'Return', invite: 'Invite', resolve: 'Resolve' };
@@ -326,9 +328,9 @@ export function forYou({ api, el, wordParts, navigate, name, fa, count, review }
             ...detail.reasons.map(x => el('option', {value:x}, x.replaceAll('-', ' '))));
           if (coded) form.append(el('label', {}, 'Reason (required)', reason));
           const note = el('textarea', { maxlength: '300', rows: '3', dir: 'auto' });
-          const label = detail.source === 'support' ? 'Private reply on the receipt (required)' : ({merge:'Surviving problem or idea', remove:'Changed page links, separated by spaces',
+          const label = detail.source === 'support' ? 'Private reply on the receipt (required)' : ({merge:w('keepItem'), remove:'Changed page links, separated by spaces',
             opinion:'Second opinion', answer:'Answer for every asker', already:'Link to the answer',
-            assign:'Account handle or scope'})[action] || (action === 'decline' && !coded ? 'Reason (required)' :
+            assign:w('assignTo')})[action] || (action === 'decline' && !coded ? 'Reason (required)' :
             action === 'accept' && row.kind === 'code' ? 'Reason (required)' :
             action === 'accept' && row.kind === 'fault' ? w('findingDecision') :
             action === 'accept' && detail.source === 'report' ? 'Public summary (required). Use your own words.' :

@@ -102,7 +102,7 @@ def credit(data, t):
 
 
 def article(data, t, *, proposal=False, standalone=False):
-    role = t("Proposed by") if proposal else t("Maintainer")
+    role = t("Proposed by") if proposal else t("Project lead")
     heading, sub = ("h1", "h2") if standalone else ("h2", "h3")
     body = f'<article><{heading} dir="auto">' + escape(data["title"]) + f'</{heading}><p>' + role + ' · <bdi>'
     body += escape(credit(data, t)) + '</bdi></p>'
@@ -116,7 +116,7 @@ def files(data, t):
     def literal(text):
         return "\n".join("    " + line for line in text.split("\n"))
 
-    readme = literal(data["title"]) + "\n\n" + t("Maintainer") + "\n\n" + literal(credit(data, t))
+    readme = literal(data["title"]) + "\n\n" + t("Project lead") + "\n\n" + literal(credit(data, t))
     for question, key in zip(QUESTIONS, ANSWERS):
         readme += "\n\n## " + t(question) + "\n\n" + literal(data[key])
     page = ('<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8">'
@@ -403,7 +403,7 @@ def detail(db, item, user, t, wrap):
                       '<textarea name="reply" dir="auto" maxlength="700"></textarea></label>' +
                       '<label><input type="checkbox" name="consent" value="yes" required>' +
                       t("If accepted, I’ll maintain this project and agree to publication under CC BY 4.0 with the credit shown. Git keeps earlier versions.") +
-                      '</label><p>' + t("Sending locks this version for the site author. Only you and site authors can see the proposal.") + '</p>')
+                      '</label><p>' + t("You can’t edit this version once you send it. Only you and the site authors can see your proposal.") + '</p>')
             body += '<h2 id="next">' + t("First look") + '</h2>' + wrap("projects", fields, t("Send for a first look"))
         else:
             body += '<p>' + t("Answer all eight questions before sending.") + '</p>'
@@ -414,7 +414,7 @@ def detail(db, item, user, t, wrap):
         for op, label in (("return", t("Return for changes")), ("decline", t("Do not accept")),
                           ("accept", t("Accept as a project"))):
             fields += f'<label><input type="radio" name="op" value="{op}" required>{label}</label>'
-        fields += ('</fieldset><p>' + t("Acceptance creates a private project page and Git repository. The proposer becomes maintainer.") +
+        fields += ('</fieldset><p>' + t("If you accept, the project gets a private page and a place to keep its files in Git. The person who proposed it takes charge.") +
                    '</p><label>' + t("Reason for the proposer") +
                    '<textarea dir="auto" name="reason" maxlength="700" required></textarea></label>')
         body += wrap("projects", fields, t("Record decision"))

@@ -7,7 +7,7 @@
   if (!bar || bar.getAttribute('data-bar') === 'done') return;
   var slug = bar.getAttribute('data-paper'), fa = (document.documentElement.lang || 'en') === 'fa';
   var W = fa ? { edit: 'ویرایش', propose: 'نسخهٔ خودتان را بسازید', report: 'گزارش خطا', note: 'نوشتن فعلاً فقط با دعوت ممکن است.', label: 'نوشتن روی این مقاله', reportTitle: 'گزارش خطا در این بند' }
-    : { edit: 'Edit', propose: 'Make your copy', report: 'Report an error', note: 'Sign-up is free. Co-writing or proposing changes from a private copy requires an invitation.', label: 'Write on this paper', reportTitle: 'Report an error in this paragraph' };
+    : { edit: 'Edit', propose: 'Make your copy', report: 'Report an error', note: 'Sign-up is free. Sign in to make a private copy of an open paper and send a proposal. Co-writing requires an invitation.', label: 'Write on this paper', reportTitle: 'Report an error in this paragraph' };
   if (fa && !document.getElementById("paper-lists")) return;
   var get = function (u, cred) { var c = window.AbortController ? new AbortController() : null; if (c) setTimeout(function () { c.abort(); }, 4000); return fetch(u, cred ? { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' }, signal: c && c.signal } : { signal: c && c.signal }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
   const endpoint = '/edit/api/reader-reports';
@@ -78,7 +78,7 @@
       form.autocomplete = 'off';
       // AI draft, not reviewed by a person.
       form.append(node('h2', title), node('p', tr(
-        'No email or account is needed, and your report stays private for human review. Only a reviewed summary and any public pen name you choose can appear here.',
+        'No email or account needed. A person reads your report in private. Only a summary they check and the pen name you choose to share can appear here.',
         'نیازی به ایمیل یا حساب کاربری نیست و گزارش شما برای بررسی انسانی محرمانه می‌ماند. فقط خلاصهٔ بررسی‌شده و نام مستعاری که برای انتشار انتخاب می‌کنید ممکن است اینجا نمایش داده شود.')));
       function field(label, max, required) {
         const wrap = node('label', label);
@@ -337,7 +337,7 @@
       if (feed) {
         reporting(a, feed.errors, false, true, me?.test_account);
         if (!document.querySelector('.rp-note')) W.note = fa ? 'ویرایش مقاله به دعوت نیاز دارد، اما گزارش خطا برای همه آزاد است.' :
-          'Editing requires an invitation. Anyone can report an error.';
+          'Co-writing requires an invitation. Anyone can report an error.';
       }
       var label = (a.propose_url.match(/#([^&]*)/) || [])[1]; label = label ? decodeURIComponent(label).split('/')[0] : '';
       var invited = !!(me && me.role && !me.guest && me.roots && (me.roots.indexOf('*') >= 0 || me.roots.indexOf(label) >= 0));
@@ -364,7 +364,7 @@
         });
       }
       var count = me.pending_reviews?.[slug];
-      if (count > 0) link(fa ? count + ' مورد در انتظار بررسی' : 'Pending reviews (' + count + ')', a.propose_url.replace(/&go=[a-z]+/, ''), 'pb-reviews');
+      if (count > 0) link(fa ? count + ' مورد در انتظار بررسی' : 'Waiting for review (' + count + ')', a.propose_url.replace(/&go=[a-z]+/, ''), 'pb-reviews');
       if (me.role !== 'author') link(W.propose, a.propose_url, 'pb-propose');
       if (feed || pilot) return;
       // "Report an error" on each paragraph of the reading page: the editor opens its Raise box on that paragraph (found by its first words)

@@ -5,9 +5,18 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OSOS Writing</title>
+<meta name="color-scheme" content="light dark">
+<script>
+(function(){
+  var t;
+  try { t = localStorage.getItem('osos-editor-theme') || localStorage.getItem('osos.theme'); } catch(e) {}
+  if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.dataset.theme = t;
+})();
+</script>
+<style>html[data-theme=dark]{color-scheme:dark;background-color:#12151c}</style>
 <link rel="stylesheet" href="app.css">
 <link rel="icon" href="data:,">
-<script>try{var t=localStorage.getItem('osos-editor-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <div id="app">

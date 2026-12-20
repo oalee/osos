@@ -54,8 +54,8 @@ def permitted(base, url, method, scratch=False):
             and '%' not in path and ';' not in path)
 
 
-def page(browser, base, phone=False, fa=False, key=None):
-    ctx = browser.new_context(viewport=dict(width=375, height=812) if phone else dict(width=1366, height=768),
+def page(browser, base, phone=False, fa=False, key=None, width=375):
+    ctx = browser.new_context(viewport=dict(width=width, height=568 if width == 320 else 812) if phone else dict(width=1366, height=768),
                               has_touch=phone, is_mobile=phone, device_scale_factor=2 if phone else 1,
                               locale='fa-IR' if fa else 'en-US', service_workers='block')
     ctx.set_default_timeout(12000)
@@ -104,7 +104,7 @@ def target(p, node, label):
     expect(node).to_be_visible()
     node.scroll_into_view_if_needed()
     layout(p, label)
-    if p.viewport_size['width'] == 375:
+    if p.viewport_size['width'] <= 414:
         box = node.bounding_box()
         if not box or min(box['width'], box['height']) < 44:
             ISSUES.append(f'{label} needs 44 × 44 CSS px, got {box}')
@@ -116,7 +116,7 @@ def press(p, selector, text=None):
     if text:
         node = node.filter(has_text=text)
     node = target(p, node.first, text or selector)
-    if p.viewport_size['width'] == 375:
+    if p.viewport_size['width'] <= 414:
         node.tap()
     else:
         node.click()
@@ -143,8 +143,8 @@ def follow(p, base, path, text=None):
 
 def find_sources(browser, base):
     """Three taps from the unchanged landing to an evidenced gap."""
-    for lang in ('en','fa'):
-        p = page(browser,base,phone=True,fa=lang=='fa')
+    for lang, width in [('en', 320), ('en', 375), ('en', 414), ('fa', 375)]:
+        p = page(browser, base, phone=True, fa=lang=='fa', width=width)
         visit(p,base,f'/{lang}/')
         press(p,'.ob-dockdoor[data-door="problems"]')
         press(p,'.item-tabs a[data-tab="help"]')
@@ -227,7 +227,7 @@ def researcher(browser, base):
     follow(p, base, PAPER, 'Carrying ideas further')
     see(p, '#reading', 'no person has reviewed it', 'what would falsify the view',
         'Appendix A', 'No field trial is reported')
-    see(p, '#paper-bar', 'Co-writing or proposing changes from a private copy requires an invitation')
+    see(p, '#paper-bar', 'Co-writing requires an invitation')
     expect(p.locator('.pb-btn,.pb-report')).to_have_count(0)
     press(p, '.rp-work button[data-tab=errors]', 'Errors')
     see(p, '#paper-errors', 'No errors have been reported publicly yet', 'invitation')
@@ -308,7 +308,7 @@ def append_text(p, index, phrase):
     paragraphs = p.locator(RICH + ' > p').filter(has_text=re.compile('.{121}'))
     node = paragraphs.nth(index)
     target(p, node, 'Paragraph to edit')
-    if p.viewport_size['width'] == 375:
+    if p.viewport_size['width'] <= 414:
         node.tap()
     else:
         node.click()
