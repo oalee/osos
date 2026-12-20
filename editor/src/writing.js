@@ -18,17 +18,19 @@ export function writingPage(rooms, api, el) {
   const selected = new URLSearchParams(location.hash.slice(1)).get('section');
   let target;
   for (const room of rooms) {
+    const error = el('div', { role: 'status', class: 'room-error' });
     const button = el('button', { class: 'btn', onclick: async () => {
+      error.textContent = '';
       button.disabled = true;
       try {
         const info = await api('api/collab/auth?id=' + encodeURIComponent(room.id));
         openRoom(room, info, el);
       } catch {
-        button.replaceChildren(ui('This draft is unavailable.'));
+        error.textContent = ui('This draft could not open. Choose the section again to retry.');
       } finally { button.disabled = false; }
     } }, el('bdi', {}, room.paper), ' · ', el('bdi', {}, room.title),
       el('span', { class: 'room-role' }, room.role === 'author' ? ui('Owner') : ui('Co-writer')));
-    page.append(el('p', {}, button));
+    page.append(el('p', {}, button), error);
     if (selected && room.id.split('/').pop() === selected) target = button;
   }
   if (target) target.click();
@@ -50,9 +52,9 @@ function openRoom(room, info, el) {
   document.body.append(panel);
   panel.showModal();
   let source, awareness;
-  function showPeople() {
+  function showPeople(connected = true) {
     const peers = [];
-    for (const [id, state] of awareness.getStates()) {
+    for (const [id, state] of connected ? awareness.getStates() : []) {
       if (id !== live.ydoc.clientID && typeof state.user?.name === 'string') {
         peers.push(el('bdi', {}, state.user.name));
       }
@@ -65,6 +67,7 @@ function openRoom(room, info, el) {
     status.textContent = message;
     status.classList.toggle('unsaved', warning);
   }
+  showPeople(false);
   const live = createLive({
     id: room.id, url: wsUrl(room.id, info.port), user: info,
     onState(state) {
@@ -80,7 +83,7 @@ function openRoom(room, info, el) {
         showPeople();
         report(live.pending ? ui('Saving…') : ui('Live · Autosave on'));
       } else {
-        people.replaceChildren();
+        showPeople(false);
         report(ui('Disconnected. Keep this page open while reconnecting.'), true);
       }
     },
