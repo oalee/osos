@@ -249,7 +249,7 @@ class Accounts(SignupFixture):
             view.update(errors=["people"])
             self.assertIsNone(json.loads(owner.send("/api/me")[2])["waiting"])
             self.assertEqual(self.request(owner, "inbox?count=1"), {})
-            self.assertIn("unavailable", owner.send(path)[2])
+            self.assertIn("We couldn’t count what’s waiting", owner.send(path)[2])
             view.update(errors=[], waiting=[], paper_reports={}, total=0)
             self.assertEqual(json.loads(owner.send("/api/me")[2])["waiting"], 0)
             self.assertIn(path, owner.send("/account/")[2])

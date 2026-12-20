@@ -39,9 +39,9 @@ for (const screen in en) {
 const paused = new Set(['Accepted changes', 'Released in version ', 'Accepted, not yet released',
   'Proposal ', 'Nothing here yet.', 'Could not load accepted changes.', 'Write together',
   'Waiting for a first look by a moderator', 'Waiting for a first look by a moderator.',
-  'Waiting for the author to review the wording', 'Checks pending…', 'Checks unavailable. Try again later.',
-  'Test account', 'Your profile', 'Dashboard · decisions', 'Invites', 'The author checks your first contribution. After admission, invited reviewers can see your proposals. Only a separate decision changes the paper.', 'Changes requested',
-  'A moderator checks each new proposal. Once admitted, the proposal and its revisions are visible to invited reviewers. The author decides what to accept.']);
+  'Waiting for the author to review your proposal', 'Running checks…', 'Checks unavailable. Try again later.',
+  'Test account', 'Your profile', 'Dashboard · decisions', 'Paper invitations', 'The author checks your first contribution. After admission, invited reviewers can see your proposals. Only a separate decision changes the paper.', 'Changes requested',
+  'A moderator takes a first look at each new proposal. If they pass it on, invited reviewers can see it and later edits. The author decides what to accept.']);
 // English editor additions during the translation pause.
 for (const key of [
   "Left out because the author declined these edits. Change the wording to propose them again.",

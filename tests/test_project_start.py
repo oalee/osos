@@ -125,7 +125,7 @@ class Journey(signup.SignupFixture):
         self.assertNotIn("project:river-watch", self.store.roots)
         self.assertNotIn("project:river-watch", self.store.proposals["spaces"])
         page = self.get(self.member, query).select_one('[href^="?page="]')["href"]
-        self.assertIn("Maintainer", self.get(self.member, page).text)
+        self.assertIn("Project lead", self.get(self.member, page).text)
         self.get(self.other, page, 404)
         self.assertIn(REASON, self.get(self.member, query).text)
         self.assertNotIn(REASON, self.get(self.member, page).text)

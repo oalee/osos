@@ -64,8 +64,8 @@ class PriorityThree(unittest.TestCase):
         words = versions.L.words()
         with patch.object(history, 'model', return_value=[]):
             page = soup(versions.render('en', words, [], [], history.panel(words, 'en')))
-        self.assertIn('author is the steward', page.select_one('.steward').text)
-        for term in ('A commit records', 'A merge brings'):
+        self.assertIn('author decides which experiments', page.select_one('.steward').text)
+        for term in ('newest changes come first', 'bring separate work together'):
             self.assertIn(term, page.select_one('#tab-history').text)
         both = soup(compare.render('en', words, versions.CSS))
         self.assertFalse(both.select_one('#sync[checked]'))

@@ -16,18 +16,18 @@ class Labels(HTMLParser):
     def __init__(self):
         super().__init__()
         self.labels = set()
-        self.script = False
+        self.non_text = False
 
     def handle_starttag(self, tag, attrs):
-        self.script = tag == "script"
+        self.non_text = tag in {"script", "style"}
         self.labels.update(v for k, v in attrs if k in {"title", "aria-label", "placeholder"})
 
     def handle_endtag(self, tag):
-        if tag == "script":
-            self.script = False
+        if tag in {"script", "style"}:
+            self.non_text = False
 
     def handle_data(self, text):
-        if not self.script and re.search("[A-Za-z]", text):
+        if not self.non_text and re.search("[A-Za-z]", text):
             self.labels.add(text)
 
 

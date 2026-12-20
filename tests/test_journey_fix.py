@@ -179,7 +179,7 @@ class Member(unittest.TestCase):
         self.assertEqual(other.send(url, data, origin="https://else.invalid")[0], 403)
         post = other.send(url, data, prefix="/edit")
         self.assertEqual(post[1]["Location"], "/edit" + url)
-        self.assertIn("Held for a first look", other.send(url)[2])
+        self.assertIn("Waiting for a first look", other.send(url)[2])
         self.assertNotIn(data["text"], self.writer.send(url)[2])
         row, = contributions.waiting(self.f.db, {"First"})
         self.moderate(row[0], handle="fern")

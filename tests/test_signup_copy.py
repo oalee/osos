@@ -25,9 +25,12 @@ class SignupCopy(unittest.TestCase):
     def test_paper_permissions_are_separate(self):
         design = how_page.config()['en']['design']
         self.assertIn('by invitation', design['flow']['access'])
-        self.assertIn('invitation', next(p['text'] for p in design['flow']['parts'] if p['key'] == 'proposals'))
+        self.assertIn('private copy', next(p['text'] for p in design['flow']['parts'] if p['key'] == 'proposals'))
         for script in ('papers.js', 'paper-bar.js'):
-            self.assertIn('private copy requires an invitation', (ROOT / 'shell' / script).read_text())
+            source = (ROOT / 'shell' / script).read_text()
+            self.assertIn('private copy of an open paper and send a proposal', source)
+            self.assertIn('Co-writing requires an invitation', source)
+            self.assertNotIn('private copy requires an invitation', source)
 
     def test_no_blanket_restrictions(self):
         for name in ('about', 'contribute', 'landing', 'how-it-works', 'vision',

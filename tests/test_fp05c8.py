@@ -276,7 +276,7 @@ class Accounts(unittest.TestCase):
             ticket = self.request(self.b, "copy", data)["id"]
             queue = owner.send("/account/inbox/")[2]
             self.assertIn("Paper preview builds", queue)
-            self.assertIn("Send to paragraph review", queue)
+            self.assertIn("Send to the author for review", queue)
             self.assertTrue(all(x["passed"] for x in self.request(self.b, "proposal?id=" + ticket)["checks"]))
             self.decide(owner, "accept", ticket=ticket)
             self.assertIn("Checks 7/7", owner.send("/en/papers/first/changes/1/?tab=checks")[2])

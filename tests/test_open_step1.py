@@ -62,7 +62,7 @@ class Opening(unittest.TestCase):
             html = self.writer.send(path)[2]
             self.assertEqual(html.count(CREDIT), 1)
             self.assertIn("Accepted in part", html)
-            self.assertIn("next profile export and site release", html)
+            self.assertIn("when we next publish updated profiles on the site", html)
             self.assertNotIn(CREDIT, self.owner.send(path)[2])
         self.assertEqual(len(soup(html).select("#submissions li")), 1)
         self.assertIn("/edit" + PAGE, html)

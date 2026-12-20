@@ -61,7 +61,7 @@ class AccountEntry(SignupFixture):
         self.assertEqual([i["name"] for i in details.form.select("input:not([type=hidden])")][:3],
                          ["name", "handle", "password"])
         self.assertEqual(details.select_one("[name=handle]")["value"], PERSON["handle"])
-        self.assertIn("Permanent", details.text)
+        self.assertIn("can’t change this address after you join", details.text)
         self.assertIn("seven days", details.text)
         a, b = map(int, re.search(r"(\d+) \+ (\d+)", details.form.text).groups())
         data = dict(hidden(details.form), **PERSON, answer=a + b)
@@ -126,7 +126,7 @@ class AccountEntry(SignupFixture):
 class Profile(SignupFixture):
     def profile(self):
         doc = parse(self.b.send("/account/")[2])
-        self.assertIn("public Git history, even after deletion", doc.select_one("#profile").text)
+        self.assertIn("public history even if you delete your profile", doc.select_one("#profile").text)
         self.assertTrue(doc.select_one("#private"))
         return doc
 
@@ -147,7 +147,7 @@ class Profile(SignupFixture):
                 self.comment(text="Another suggestion.")
         waiting = self.profile()
         self.assertNotIn("profile is private", waiting.text)
-        self.assertIn("next profile export and site release", waiting.select_one("#profile").text)
+        self.assertIn("when we next publish updated profiles on the site", waiting.select_one("#profile").text)
         self.assertNotIn("Anyone can read", waiting.text)
         self.db.execute("UPDATE accounts SET dirty=0 WHERE id=?", (user["id"],))
         published = self.profile()

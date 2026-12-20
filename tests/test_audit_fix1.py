@@ -23,7 +23,7 @@ class Receipts(signup.SignupFixture):
                 html = status_page.entry("en", 7, lookup=lookup, reports=reports)
                 page = doc(html)
                 if not reports and not lookup:
-                    self.assertIn("unavailable here", page.text)
+                    self.assertIn("We can’t check this receipt here", page.text)
                     self.assertIsNone(page.form)
                     continue
                 self.assertEqual(page.form["method"], "post")
@@ -86,7 +86,7 @@ class Entry(unittest.TestCase):
 
     def test_join(self):
         self.assertIn("author sends a separate invitation", self.page.select_one("#ask").text)
-        self.assertIn("maintainer can offer a role", self.page.select_one("[data-action=maintain]").text)
+        self.assertIn("founder can offer you a role", self.page.select_one("[data-action=maintain]").text)
         self.assertIsNone(self.page.select_one('#ask form'))
 
     def test_discussion(self):
