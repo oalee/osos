@@ -143,8 +143,9 @@ def locked(path, write=False):
         yield [json.loads(line) for line in p.read_text().splitlines() if line.strip()] if p.exists() else []
 
 
-def matches(rows, kind, place):
+def matches(rows, kind, place, mode=None):
     return [r for r in rows if r.get('project') == 'note' and r.get('private') is True
+            and r.get('finding', 'fault') == (mode or 'fault')
             and not r.get('member_error') and r['kind'] == kind and r['target'] == place
             and r.get('status', 'sent') in ('sent','seen','review') and not r.get('returned')]
 
@@ -157,7 +158,7 @@ def submit(path, lang, kind, place, values):
 def append_private(path, lang, kind, place, values, *, pages=None, receipt_hash=None):
     """Write a private note after its form-specific validation and privacy check."""
     with locked(path, True) as rows:
-        previous = matches(rows, kind, place)
+        previous = matches(rows, kind, place, values.get("finding"))
         if values.get("member_error"):
             # Never group with anonymous notes or reveal other members' submissions.
             previous = []

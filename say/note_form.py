@@ -8,9 +8,9 @@ import re
 from urllib.parse import parse_qsl, urlencode
 
 if __package__:
-    from . import evidence, join_requests, journeys, notes, status_page as view
+    from . import evidence, findings, join_requests, journeys, notes, status_page as view
 else:
-    import evidence, join_requests, journeys, notes, status_page as view
+    import evidence, findings, join_requests, journeys, notes, status_page as view
 
 
 class Reading(HTMLParser):
@@ -66,15 +66,18 @@ def picker(lang, kind, n, kinds):
 <p><a href="/{lang}/questions/">{view.words()[lang]["door"]["tiles"]["questions"]["title"]}</a></p>''')
 
 
-def form(lang, kind, place, quote, count, days, kinds, extended=False, lookup=False, preview=None):
+def form(lang, kind, place, quote, count, days, kinds, extended=False, lookup=False, preview=None,
+         *, mode=None, upload=False):
     t = view.words()[lang]
     n = t['forms']['note']
     entered, confirmation = preview or ({}, "")
     def value(key):
         return escape(entered.get(key, ""))
     fields = hidden(lang=lang, on=place)
+    context = f'<a href="{escape(place)}">{n["back"]}</a><blockquote dir="auto">{escape(quote)}</blockquote>'
+    encoding = ""
     duplicate = ''
-    if count and (not extended or kind in ("error","unclear","fault")):
+    if count and mode in (None, "fault") and (not extended or kind in ("error","unclear","fault")):
         duplicate = f'''<form method="post" action="/say?note" autocomplete="off">
 {fields}{hidden(do=kind)}<p>{n["one"] if count == 1 else n["dupe"].format(n=view.num(count, lang))}</p>
 <button name="metoo" value="yes">{n["metoo"]}</button></form>'''
@@ -90,6 +93,30 @@ def form(lang, kind, place, quote, count, days, kinds, extended=False, lookup=Fa
     source = f'<label>{n["source_l"]}<input name="source" dir="auto" maxlength="1000"></label>'
     if not extended:
         source = f'<label>{n["source_l"]} · {n["source_hint"]}<input name="source" dir="auto" maxlength="1000"></label>'
+    if mode:
+        words = n["findings"]
+        title, label = words[mode]
+        links = []
+        for other in findings.FIELDS:
+            if other != mode:
+                params = urlencode(dict(lang=lang, do=kind, mode=other, on=place))
+                links.append(f'<a href="/say?note&amp;{escape(params)}">{words[other][0]}</a>')
+        context = '<nav>' + ''.join(links) + '</nav>'
+        context += f'<p>{words["caution"]}</p>'
+        if place:
+            context += f'<p>{words["page"]} <bdi dir="ltr">{escape(place)}</bdi></p>'
+        else:
+            fields = hidden(lang=lang)
+            before = f'<label>{words["pick"]}<input name="on" dir="ltr" required maxlength="400"></label>'
+        fields += hidden(mode=mode)
+        for key in findings.FIELDS[mode]:
+            before += f'<label>{words[key]}<input name="{key}" dir="auto" required maxlength="240"></label>'
+        source = (f'<label>{words["link"]}<input name="source" dir="ltr" maxlength="1000" type="url"></label>'
+                  if mode == "design" else "")
+        if upload:
+            encoding = ' enctype="multipart/form-data"'
+            after = (f'<p id="image-hint">{words["privacy"]}</p><label>{words["file"]}'
+                     '<input type="file" name="screenshot" accept="image/png,image/jpeg" aria-describedby="image-hint"></label>')
     if extended and kind == "ask":
         before = evidence.matches() + '<style>#matches a:not([hidden]){display:block}</style>'
         script = '<script defer src="/assets/question-match.js"></script>'
@@ -116,16 +143,19 @@ def form(lang, kind, place, quote, count, days, kinds, extended=False, lookup=Fa
     if kind == "error" and "source" in kinds and "add_source" in n:
         params = urlencode(dict(lang=lang, do="source", on=place))
         source += f'<a href="/say?note&amp;{escape(params)}">{n["add_source"]}</a>'
+    safety_open = "" if mode else " open"
     safety = t['safety'].replace(t['door']['safe_link'], '', 1)
     return view.document(lang, title, f'''
 <style>fieldset{{min-width:0;margin:1rem 0;border:1px solid #aec5c0}}
-textarea,button,input:not([type]){{display:block;width:100%}}
+[hidden]{{display:none!important}}
+textarea,button,input:not([type]),input[type=url],input[type=file]{{display:block;width:100%}}
+input[type=file]{{min-width:0}} #image-hint{{padding:.75rem;background:#edf3ee;border-inline-start:4px solid #18645c}}
 input[type=radio]{{min-height:auto}}label,summary{{min-height:44px;cursor:pointer}}
 blockquote{{padding:1rem;background:#edf3ee;border-inline-start:4px solid #18645c}}</style>
-<a href="{escape(place)}">{n["back"]}</a><blockquote dir="auto">{escape(quote)}</blockquote>
-<details open><summary>{t["door"]["safe_link"]}</summary><p>{n["privacy"]} {safety}</p></details>
+{context}
+<details{safety_open}><summary>{t["door"]["safe_link"]}</summary><p>{n["privacy"]} {safety}</p></details>
 <p>{n["promise"].format(days=view.num(days, lang))}</p>{duplicate}
-<form method="post" action="/say?note" autocomplete="off" spellcheck="false">
+<form method="post" action="/say?note"{encoding} autocomplete="off" spellcheck="false">
 {fields}{choices}<input hidden name="website">
 {before}<label>{label}<textarea name="text" dir="auto" rows="5" required minlength="2" maxlength="2000">{value("text")}</textarea></label>
 {source}{after}
@@ -138,7 +168,7 @@ blockquote{{padding:1rem;background:#edf3ee;border-inline-start:4px solid #18645
 <button>{n["send"]}</button></form>''', script=script)
 
 
-def respond(handler, pending, config, site, limited, data=None):
+def respond(handler, pending, config, site, limited, data=None, *, multipart_length=None):
     lang = 'en'
     def error(code, key):
         t = view.words()[lang]
@@ -147,10 +177,13 @@ def respond(handler, pending, config, site, limited, data=None):
                          else t['entry']['label'], f'<p role="alert">{message}</p>'), code)
 
     try:
+        image = None
+        if multipart_length is not None:
+            data = dict(lang="en", do="fault")
         post = data is not None
         if not post:
             data = join_requests.unique(parse_qsl(handler.path.partition('&')[2], keep_blank_values=True,
-                                                 strict_parsing=True, max_num_fields=3, errors='strict'))
+                                                 strict_parsing=True, max_num_fields=4, errors='strict'))
         language = data.pop('lang', 'en')
         if language not in ('en', 'fa'):
             raise ValueError()
@@ -163,6 +196,19 @@ def respond(handler, pending, config, site, limited, data=None):
         if limited('note-send' if post else 'note-read', 120 if post else 600) or limited(
                 ('send:' if post else 'read:') + handler.addr(), 15 if post else 90):
             return error(429, 'rate')
+        finding = lang == 'en' and kind == 'fault'
+        upload = finding and findings.uploads(settings, site)
+        if multipart_length is not None:
+            if not upload:
+                return error(403, 'uploads_closed')
+            raw = handler.rfile.read(multipart_length)
+            if len(raw) != multipart_length:
+                raise ValueError
+            data, image = findings.multipart(handler.headers, raw)
+            del data["lang"], data["do"]
+        mode = data.pop("mode", "fault") if finding else None
+        if finding and mode not in findings.FIELDS:
+            raise ValueError
         value = data.pop('on', '')
         n = view.words()[lang]['forms']['note']
         if not post and data:
@@ -187,8 +233,12 @@ def respond(handler, pending, config, site, limited, data=None):
         if kind == "check" and not post and not value:
             return view.send(handler, evidence.choices())
         if not value and not post and kind != "reproduce":
+            if finding:
+                return view.send(handler, form(lang, kind, "", "", 0, notes.promise(settings), kinds,
+                                               mode=mode, upload=upload))
             return view.send(handler, picker(lang, kind, n, kinds))
-        place = notes.target(value, lang, handler.headers['Host'])
+        target = findings.target if finding else notes.target
+        place = target(value, lang, handler.headers['Host'])
         if kind == "reproduce":
             if __package__:
                 from . import reproduction_form
@@ -212,7 +262,7 @@ def respond(handler, pending, config, site, limited, data=None):
             return view.send(handler, view.page(lang, notes.promise(settings), code=code, issued=True), 201)
         path, _, anchor = place.partition('#')
         try:
-            parts = Reading(path).parts
+            parts = {"": path} if finding and not anchor else Reading(path).parts
         except FileNotFoundError:
             if kind != 'fault' or anchor:
                 raise
@@ -236,7 +286,9 @@ def respond(handler, pending, config, site, limited, data=None):
                 notes.scan({"source": doi})
                 title = evidence.doi_title(doi)
                 return view.send(handler, form(lang, kind, place, quote, 0, days, kinds, True, True, (data, title)))
-            if extended:
+            if finding:
+                values = findings.validate(mode, data, image)
+            elif extended:
                 kind, values = evidence.validate(kind, data, quote)
             else:
                 values = notes.validate(data)
@@ -246,8 +298,12 @@ def respond(handler, pending, config, site, limited, data=None):
             row = dict(state='sent', sent=datetime.now(timezone.utc).date().isoformat(), withdraw=True, kind=kind)
             return view.send(handler, view.page(lang, days, row, code=code, issued=True), 201)
         with notes.locked(pending) as rows:
-            count = len(notes.matches(rows, kind, place))
-        return view.send(handler, form(lang, kind, place, quote if kind == "source" else quote[:1000], count, days, kinds, extended, settings.get("doi_lookup") is True))
+            count = len(notes.matches(rows, kind, place, mode))
+        return view.send(handler, form(lang, kind, place, quote if kind == "source" else quote[:1000], count,
+                                       days, kinds, extended, settings.get("doi_lookup") is True,
+                                       mode=mode, upload=upload))
+    except findings.InvalidImage:
+        return error(400, 'invalid_image')
     except notes.Private:
         return error(400, 'private_words')
     except OverflowError:
