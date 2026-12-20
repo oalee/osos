@@ -308,18 +308,18 @@ export function forYou({ api, el, wordParts, navigate, name, fa, count, review }
       const labels = { merge:'Merge', publish:'Publish', removed:'Removed', kept:'Kept', assign:'Assign',
         remove:'Confirm name removal', opinion:'Give second opinion', answer:'Answer', already:'Already answered',
         accept: detail.source === 'report' ? 'Accept, fix later' : 'Accept',
-        decline: 'Not accepted', return: detail.source === 'editor' ? w('askChanges') : 'Return', invite: 'Invite', resolve: 'Resolve' };
+        question: 'Ask a question', decline: detail.source === 'support' ? 'Decline' : 'Not accepted', return: detail.source === 'editor' ? w('askChanges') : 'Return', invite: 'Invite', resolve: 'Resolve' };
       for (const action of detail.actions) {
         actionButtons[action] = button(labels[action] + '…', () => {
           form.replaceChildren();
           const suggested = detail.items[0]?.recommended?.find(r => r.action === action);
           const coded = action === 'decline' && ['open', 'note'].includes(detail.source);
-          const required = !coded && (['decline', 'return'].includes(action) || detail.source === 'report' || row.kind === 'code');
+          const required = !coded && (detail.source === 'support' || ['decline', 'return'].includes(action) || detail.source === 'report' || row.kind === 'code');
           const reason = el('select', {}, el('option', { value: '' }, 'Choose a reason'),
             ...detail.reasons.map(x => el('option', {value:x}, x.replaceAll('-', ' '))));
           if (coded) form.append(el('label', {}, 'Reason (required)', reason));
           const note = el('textarea', { maxlength: '300', rows: '3', dir: 'auto' });
-          const label = ({merge:'Surviving problem or idea', remove:'Changed page links, separated by spaces',
+          const label = detail.source === 'support' ? 'Private reply on the receipt (required)' : ({merge:'Surviving problem or idea', remove:'Changed page links, separated by spaces',
             opinion:'Second opinion', answer:'Answer for every asker', already:'Link to the answer',
             assign:'Account handle or scope'})[action] || (action === 'decline' && !coded ? 'Reason (required)' :
             action === 'accept' && row.kind === 'code' ? 'Reason (required)' :

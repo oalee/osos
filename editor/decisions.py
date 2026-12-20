@@ -21,7 +21,7 @@ import inbox
 import marks
 import proposals
 import stewards
-from say import journeys, meter, notes
+from say import journeys, meter, notes, support
 from say import join_requests, reader_reports, status_page
 from say import server as say
 from tools import open_queue
@@ -291,6 +291,13 @@ def collect(store, user, db=None):
                 detail.setdefault("conversation", []).append(pick(msg, "who", "author", "text"))
         link = pick(row, "fid", "tid", "kind", "change", "number", "slug")
         add("editor", [fid, tid], typ, day, None, raw, detail, actions, (thread, parts), link)
+    if extended and admin and human_session(user):
+        with journeys.ledger(join_requests.DEFAULT_PENDING) as book:
+            for offer in book.execute("SELECT * FROM support WHERE action IS NULL"):
+                raw = dict(offer)
+                detail = pick(raw, "resource", "text", "contact", "credit", "name")
+                add("support", raw["key"], "support", raw["sent"], None, raw, detail,
+                    list(support.ACTIONS), raw)
     if admin or delegated or (extended and paper_authors):
         try:
             for item in review_rows(store):
@@ -556,8 +563,9 @@ def submit(store, user, data, session):
                 raise ValueError
         if action == "answer" and len({x["raw"].get("lang") for x in items}) != 1:
             raise ValueError
-        if action == "answer":
-            from say import notes
+        if action == "answer" or entry["source"] == "support":
+            if not note:
+                raise ValueError
             notes.scan(dict(text=note, source="", credit="", ai_model="", target=""))
         if action in ("remove", "already") or (reason == "already-said" and extended):
             journeys.pages(note)
@@ -593,7 +601,12 @@ def apply(store, user, items, job, error):
     entry = items[0]
     source, raw = entry["source"], entry["raw"]
     action, note, day = job["action"], job["note"], job["day"]
-    if source == "report":
+    if source == "support":
+        if len(items) != 1 or not global_author(user) or not human_session(user):
+            raise PermissionError
+        with journeys.ledger(join_requests.DEFAULT_PENDING) as book:
+            support.answer(book, raw["key"], action, note, day)
+    elif source == "report":
         if action == "accept" and not store.privacy_ready():
             raise PermissionError
         store.reports.moderate([x["raw"][0] for x in items], action, note, day=day)

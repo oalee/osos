@@ -48,6 +48,9 @@ def enabled(settings, site='live'):
             allowed = set(KINDS)
             if settings.get("journeys") is True and config.get("features", {}).get("journeys") is True:
                 allowed.update(("ask", "check"))
+                if settings.get("receipt_lookup") is True and all(
+                        config["features"].get(k) is True for k in ("inbox", "inbox_decisions")):
+                    allowed.add("support")
                 if settings.get("paper_reports") is True and config["features"].get("paper_reports") is True:
                     allowed.add("reproduce")
             return allowed.intersection(kinds).difference(meter.pauses(settings))
