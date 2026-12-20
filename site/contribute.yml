@@ -128,6 +128,7 @@ en:
       roles: Answering and co-writing need invitations.
       restricted: Private copies require a reviewer invitation.
       copies: You can make one private copy per open paper with your account.
+      copy_link: Make a private copy of the civic technology paper
       limit: In your first week, you can send up to 5 proposals, comments or replies per day in total.
       closed: Signing in won’t open closed tasks.
     # For each closed action, give the access rule, link text and public example.

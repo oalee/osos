@@ -160,10 +160,13 @@ def render(t, lang, days, kinds, skills, writer, counts, selected, pauses=None):
     pauses = pauses or {}
     d = t['door']
     base = f'/{lang}/contribute/'
+    copy = ''
+    if lang == 'en' and d.get('show_copy'):
+        copy = f'<a class="paper-copy" href="{notes.PAPER}#paper-bar">{escape(d["access"]["copy_link"])}</a>'
     if selected:
         tile = d['tiles'][selected]
         return f'''<a href="{base}">{d["back"]}</a><h1>{tile["title"]}</h1>
-{rows(lang,d,tile,kinds,skills,writer,pauses)}'''
+{copy if selected == 'fix' else ''}{rows(lang,d,tile,kinds,skills,writer,pauses)}'''
     tiles, sheets = [], []
     for key, tile in d['tiles'].items():
         body = rows(lang,d,tile,kinds,skills,writer,pauses)
@@ -180,12 +183,12 @@ def render(t, lang, days, kinds, skills, writer, counts, selected, pauses=None):
         tiles.append(f'''<li><a href="{base}{key}/" data-tile="{key}">
 <strong>{title}</strong><span>{tile["example"]}</span><small>{step}</small></a></li>''')
         sheets.append(f'''<dialog id="sheet-{key}" aria-labelledby="heading-{key}">
-<button type="button" autofocus>{d["close"]}</button><h2 id="heading-{key}">{title}</h2>{body}</dialog>''')
+<button type="button" autofocus>{d["close"]}</button><h2 id="heading-{key}">{title}</h2>{copy if key == 'fix' else ''}{body}</dialog>''')
     papers = f'<a href="#paper">{escape(d["paper_link"])}</a> ' if d.get("paper_link") else ''
     rules = ''
     if lang == 'en':
         words = (d['membership'], d['access']['roles'], d['private'], d['access']['closed'])
-        rules = '<div id="participation">' + ' '.join(map(escape, words)) + '</div>'
+        rules = '<div id="participation">' + ' '.join(map(escape, words)) + copy + '</div>'
     return f'''<header><strong>{t["kicker"]}</strong><h1>{d["h1"]}</h1><p>{d["lead"]}</p>
 {rules}
 {papers}<a href="{base}status/">{d["status_link"]}</a></header>

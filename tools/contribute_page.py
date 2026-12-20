@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 sys.path.insert(0, str(ROOT))
 from say import notes, status_page
-from tools import contribution_door as door, git_guide
+from tools import contribution_door as door, git_guide, paper_workspace
 
 
 def read(name):
@@ -59,9 +59,16 @@ def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False
         signup = os.getenv("OSOS_SIGNUP", editor.get("signup")) == "open"
         copies = editor.get("features", {}).get("open_copies") is True
         access = t['door']['access']
+        # Send visitors to the public paper. Its bar checks the current account
+        # before offering a copy. Never infer eligibility from sign-up alone.
+        eligible = paper_workspace.allowed_papers(copies=True, cfg=editor)
+        slug = notes.PAPER.rstrip('/').rsplit('/', 1)[-1]
+        show_copy = signup and slug in eligible and any(
+            p['track'] == 'open' and p['slug'] == slug for p in cfg['papers'])
         guest = t['form']['guest'] if signup else access['invite']
         t = dict(t, form=dict(t['form'], guest=guest + ' ' + access['limit']),
                  door=dict(t['door'], membership=access['open' if signup else 'invite'],
+                           show_copy=show_copy,
                            private=access['copies' if copies else 'restricted']))
     links = {k: escape(v.format(lang=lang)) for k, v in cfg['links'].items()}
     number = str(days).translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')) if fa else str(days)
