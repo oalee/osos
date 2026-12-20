@@ -29,9 +29,9 @@ export function recordParts(blocks, lang, claimLabel = 'Link to this claim') {
     const body = first.children.slice(1);
     if (body[0]?.type === 'text') body[0] = { ...body[0], value: body[0].value.replace(/^\s+/, '') };
     let html = (body.length && textOf(body).trim() ? R([{ type: 'paragraph', children: body }]) : '') + R(rest);
-    html = html.replace(/<li([^>]*)>(<p[^>]*>)<strong>([A-Z]-\d+)\/(C\d+)<\/strong>/g, (m, a, p, id, c) => {
+    html = html.replace(/<li([^>]*)>(<p[^>]*>)?<strong>([A-Z]-\d+)\/(C\d+)<\/strong>/g, (m, a, p, id, c) => {
       const cid = c.toLowerCase();
-      return `<li${a} id="${cid}" class="claimrow">${p}<a class="cid" href="#${cid}" title="${esc(claimLabel)}: ${id}/${c}"><strong>${id}/${c}</strong></a>`;
+      return `<li${a} id="${cid}" class="claimrow">${p || ""}<a class="cid" href="#${cid}" title="${esc(claimLabel)}"><strong>${lang === 'en' ? esc(claimLabel) : id + '/' + c}</strong></a>`;
     });
     sections.push({ label, id: slugify(label), html });
   }

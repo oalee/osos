@@ -1,6 +1,16 @@
 // Interface strings. English is the source. Farsi reuses strings that already exist on the site (page bar, Explorer,
 // the reader trial); where none exists the English text is used (marked lang="en" by the template), never invented here.
+import { notes } from './decision-notes.mjs';
 const en = {
+  log: {
+    notes, related: 'related record', file: 'source file', area: 'Area', reset: 'Clear filters', trial: 'Trial', newest: 'Newest first',
+    why: 'Why', choice: 'What changed', proposed: 'Proposed change', person: 'Who decided',
+    author: 'The OSOS author', request: 'The author requested the direction. Approval of the details is unrecorded.',
+    pending: 'Awaiting a decision from the author', unknown: 'No human approval recorded',
+    missing: 'No reason recorded', revision: 'See the edit that added this entry', versions: 'Browse all versions of the log',
+    intro: 'Search what people asked, what OSOS tried and why decisions were made. Dates refer to the record. A decision can precede changes to the site.',
+    search: 'Search titles, reasons and changes', project: 'Research project'
+  },
   skip: 'Skip to content', home: 'Home', menu: 'Menu', search: 'Search', searchPh: 'Search topics, papers, projects, decisions', searchAll: 'Search everything',
   answersProblem: 'Answers the problem',
   nav: { start: 'Start here', explore: 'Explore', progress: 'Progress', records: 'Records', take: 'Take part' },
