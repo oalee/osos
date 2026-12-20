@@ -493,7 +493,8 @@ STATE_KEY = {"Idea": "idea", "Proposal": "proposal", "In progress": "progress", 
 STR = {
  "en": {"title": "Research projects", "tag": "Research done in the open, and the platform it is done on.", "find": "Find a project", "ph": "A name or a topic",
         "case": "Case study", "bykind": "By kind", "byproblem": "By problem", "needs": "Needs:", "all": "All",
-        "n_funding": "funding", "n_check": "a person to check", "n_view": "your view",
+        "n_funding": "Funding", "n_check": "Checking", "n_view": "Feedback",
+        "examples": "Fund a hosting bill, check a result against its source or flag a claim that needs an example.",
         "research": "Research", "platform": "Building OSOS", "noprob": "Problem not written yet", "kind_none": "Other",
         "answers": "Answers:", "spent": "Spent", "asked": "Asked", "funded": "Funded", "none": "none", "notwritten": "not written",
         "notmeasured": "not measured yet", "committed": "committed", "estimate": "estimate", "parts1": "1 part", "parts": "{n} parts",
@@ -762,6 +763,7 @@ def index_page(rows, lead=None, group="kind", needs="", lang="en", ptitle=None):
 <div id="pj-body">
 <div class="pj-ctl"><div class="pj-sw" role="group">{sw}</div><div class="pj-chips" role="group" aria-label="{E(t["needs"])}"><span class="pc-meta">{E(t["needs"])}</span>{ch}</div>
 <button type="button" class="needjs pchip2" id="pj-detail" data-more="{E(t["more"])}" data-simple="{E(t["simple"])}">{E(t["more"])}</button></div>
+{f'<p class="pj-examples">{E(t["examples"])}</p>' if t.get("examples") else ""}
 <div id="pj-groups" aria-live="polite">{lead_top}{blocks}</div>
 </div>
 <div id="pj-found" hidden><h2>{E(t["results"])}</h2><ul class="pgrid" id="pj-found-list"></ul><p class="pc-meta" id="pj-empty" hidden>{E(t["empty"])}</p></div>

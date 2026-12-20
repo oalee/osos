@@ -5,11 +5,16 @@
 en:
   runs: Who runs OSOS
   maintainer: One researcher founded OSOS and runs it under the pen name {name}. AI tools drafted most of the text and help with translation and code. The founder makes decisions and records the reasons publicly.
-  rules: How decisions are made
+  history:
+    title: Earlier OSOS introduction
+    note: This tour describes an earlier version of OSOS. Access and reuse rules may have changed.
+    current: About OSOS today
+    case: Read the first case study
+    path: Follow the democracy example
   title: "About OSOS"
   kicker: "About"
   h1: "Why OSOS exists, who runs it, and how it is built"
-  lead: "OSOS is an open place where anyone can learn science, check the work behind a claim, bring an idea, doubt it or carry it on, and work together on problems. Everything here is kept in the open, including who made what, what it costs and every decision, so you can judge it for yourself."
+  lead: "OSOS stands for Open Source Open Science. You can learn about a topic, check the evidence behind a claim and see how a research project changes over time. This directory links to the people, costs and decisions behind the work."
   more_note: "AI draft (claude-sonnet-5-5), not reviewed by a person. Each page says so."
   groups:
     - h: "Why and what"

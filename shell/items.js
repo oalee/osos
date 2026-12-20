@@ -193,7 +193,10 @@
     wide.addEventListener('change',fold)
     fold()
     const from=new URLSearchParams(location.search).get('from')
-    if (from && /^\/(en|fa)\/(ideas|questions|problems)\/(?:[a-z0-9-]+\/)*(?:\?[^#]*)?(?:#row-\d+)?$/.test(from)) back.href=from
+    if (from && /^\/(en|fa)\/(ideas|questions|problems)\/(?:[a-z0-9-]+\/)*(?:\?[^#]*)?(?:#row-\d+)?$/.test(from)) {
+      back.href=from
+      if (back.dataset.return) back.textContent=back.dataset.return
+    }
     return
   }
   let p, rows, cfg, loading
@@ -530,7 +533,11 @@
       }
       box.append(btn)
     }
-    if (box.childElementCount) box.append(link(address(changedTab()),tr('Clear filters')))
+    if (box.childElementCount) {
+      const clear=link(address(changedTab()),tr('Clear filters'))
+      clear.dataset.clear=''
+      box.append(clear)
+    }
   }
   function changedTab() {
     return new URLSearchParams(p.has('tab')?{tab:p.get('tab')}:{})
@@ -784,7 +791,11 @@
       // A plain visit to a scoped tab or page needs only its static slice.
       if (scoped && !location.search && !a.search && !rows) return
       if (!rows && !a.search && staticSlice(location.search,p,scoped) && a.closest('.item-pages,.item-jump')) return
-      if (a.dataset.tab) {
+      if (a.dataset.clear!==undefined) {
+        e.preventDefault()
+        navigate(changedTab())
+        $('.item-total span').focus()
+      } else if (a.dataset.tab) {
         e.preventDefault()
         navigate(changed('tab',a.dataset.tab))
       } else if (a.closest('.item-pages,.item-jump')) {

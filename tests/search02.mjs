@@ -46,6 +46,8 @@ if (process.argv[2] !== 'ui') {
 class Element {
   constructor(tag) { this.tag=tag; this.children=[]; this.events={} }
   remove() {}
+  before(node) { this.previous = node }
+  hasAttribute(key) { return Object.hasOwn(this,key) }
   append(...args) { this.children.push(...args) }
   appendChild(item) { this.append(item) }
   replaceChildren(...args) { this.children=args }
@@ -64,7 +66,8 @@ const fields = Object.fromEntries(['#all-query','#all-results','.item-tabs','.it
 globalThis.document = {head,createElement:tag=>new Element(tag),createDocumentFragment:()=>new Element(),
   querySelector:s=>fields[s.split(' ').at(-1)]}
 globalThis.location = new URL('https://fixture.invalid/en/search/?q=orchard+apple')
-globalThis.history = {replaceState:(_,t,url)=>location.href=new URL(url,location)}
+const visits=[]
+globalThis.history = {pushState:(_,t,url)=>{visits.push(location.href);location.href=new URL(url,location)},replaceState:(_,t,url)=>location.href=new URL(url,location)}
 globalThis.window = Object.assign(new Element(),{ososSearch:engine})
 const input = fields['#all-query'], results = fields['#all-results']
 input.dataset={hint:'hint',error:'error'}
@@ -75,6 +78,31 @@ assert.equal(fields['#search-total'].textContent,'1–10 of 10')
 assert.equal(results.querySelectorAll('h2').length,9)
 assert.ok(results.querySelectorAll('a').some(a=>a.href.endsWith('#p-method-1')))
 assert.ok(results.querySelectorAll('mark').length>=10)
+const chooser = fields['.item-tabs'].previous
+assert.equal(chooser.hidden,false)
+const pick = label => chooser.children.find(option=>option.textContent.startsWith(label))
+assert.equal(pick('All').textContent,'All (10)')
+assert.equal(pick('Papers').textContent,'Papers (1)')
+chooser.value=pick('Papers').value
+chooser.events.change()
+await sleep()
+assert.equal(pick('Papers').selected,true)
+assert.equal(fields['#search-total'].textContent,'1–1 of 1 · All (10)')
+assert.equal(results.querySelectorAll('a').length,1)
+chooser.value=pick('All').value
+chooser.events.change()
+await sleep()
+async function back() {
+  location.href=visits.pop()
+  window.events.popstate()
+  await sleep()
+}
+await back()
+assert.equal(pick('Papers').selected,true)
+assert.equal(results.querySelector('a').href,'/en/papers/fruit/#p-method-1')
+await back()
+assert.equal(pick('All').selected,true)
+assert.equal(results.querySelectorAll('a').length,10)
 const key = (el,key)=>el.events.keydown({key,preventDefault(){}})
 key(input,'ArrowDown')
 const [first,second] = results.querySelectorAll('a')

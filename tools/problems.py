@@ -495,7 +495,7 @@ def head(title, desc, lang, path):
 
 def foot(lang="en"):
     W = words(lang)["foot"]
-    return ('<footer class="bar casefoot"><nav aria-label="%s" class="sitenav"><a href="/en/projects/">%s</a> · <a href="/%s/problems/">%s</a> · <a href="/en/finances/">%s</a> · <a href="/en/about-osos/">%s</a> · <a href="/git/osos/osos">%s</a></nav>'
+    return ('<footer class="bar casefoot"><nav aria-label="%s" class="sitenav"><a href="/en/projects/">%s</a> · <a href="/%s/problems/">%s</a> · <a href="/en/finances/">%s</a> · <a href="/en/about/">%s</a> · <a href="/git/osos/osos">%s</a></nav>'
             '<span class="note">%s</span></footer><noscript><p style="padding:16px">%s</p></noscript><script src="/en/_app/say.js"></script><script src="/en/_app/problem.js"></script></body></html>') % (
         e(W["nav"]), e(W["projects"]), lang, e(W["problems"]), e(W["costs"]), e(W["about"]), e(W["code"]), e(W["note"]), e(W["noscript"]))
 

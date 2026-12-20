@@ -399,6 +399,110 @@ sources:
   helix: {label: "NHGRI, The DNA double helix", url: "https://www.genome.gov/25520255/online-education-kit-1953-dna-double-helix"}
   removal: {label: "IPCC, Removing carbon dioxide from the atmosphere", url: "https://www.ipcc.ch/report/ar6/wg1/downloads/faqs/IPCC_AR6_WGI_FAQs.pdf#page=34"}
 
+# English AI draft profiles reuse the credited moments and their sources.
+profile_names:
+  abd-al-rahman-al-sufi: {en: "Abd al-Rahman al-Sufi"}
+  adelard-of-bath: {en: "Adelard of Bath"}
+  ahmose: {en: "Ahmose (Ahmes)"}
+  akira-yoshino: {en: "Akira Yoshino"}
+  al-hajjaj-ibn-yusuf-ibn-matar: {en: "Al-Hajjaj ibn Yusuf ibn Matar"}
+  al-rasmuki: {en: "Al-Rasmuki"}
+  alan-turing: {en: "Alan Turing"}
+  albert-michelson: {en: "Albert Michelson"}
+  alexander-wylie: {en: "Alexander Wylie"}
+  alfred-russel-wallace: {en: "Alfred Russel Wallace"}
+  alfred-wegener: {en: "Alfred Wegener"}
+  antoine-lavoisier: {en: "Antoine Lavoisier"}
+  antoni-van-leeuwenhoek: {en: "Antoni van Leeuwenhoek"}
+  archimedes: {en: "Archimedes"}
+  aristarchus-of-samos: {en: "Aristarchus of Samos"}
+  barbara-mcclintock: {en: "Barbara McClintock"}
+  barry-marshall: {en: "Barry Marshall"}
+  bertram-boltwood: {en: "Bertram Boltwood"}
+  bi-sheng: {en: "Bi Sheng"}
+  cai-lun: {en: "Cai Lun"}
+  charles-babbage: {en: "Charles Babbage"}
+  charles-darwin: {en: "Charles Darwin"}
+  charles-david-keeling: {en: "Charles David Keeling"}
+  chien-shiung-wu: {en: "Chien-Shiung Wu"}
+  clair-patterson: {en: "Clair Patterson"}
+  colin-macleod: {en: "Colin MacLeod"}
+  dmitri-mendeleev: {en: "Dmitri Mendeleev"}
+  dorothy-crowfoot-hodgkin: {en: "Dorothy Crowfoot Hodgkin"}
+  drummond-matthews: {en: "Drummond Matthews"}
+  edward-jenner: {en: "Edward Jenner"}
+  edward-morley: {en: "Edward Morley"}
+  edwin-hubble: {en: "Edwin Hubble"}
+  emilie-du-chatelet: {en: "Emilie du Chatelet"}
+  emma-haruka-iwao: {en: "Emma Haruka Iwao"}
+  emmy-noether: {en: "Emmy Noether"}
+  eratosthenes: {en: "Eratosthenes"}
+  erhard-ratdolt: {en: "Erhard Ratdolt"}
+  ernest-rutherford: {en: "Ernest Rutherford"}
+  euclid: {en: "Euclid"}
+  eunice-foote: {en: "Eunice Foote"}
+  francis-crick: {en: "Francis Crick"}
+  fred-vine: {en: "Fred Vine"}
+  frederick-sanger: {en: "Frederick Sanger"}
+  galen: {en: "Galen"}
+  ge-hong: {en: "Ge Hong"}
+  gregor-mendel: {en: "Gregor Mendel"}
+  harry-hess: {en: "Harry Hess"}
+  henrietta-swan-leavitt: {en: "Henrietta Swan Leavitt"}
+  henry-moseley: {en: "Henry Moseley"}
+  ibn-al-nafis: {en: "Ibn al-Nafis"}
+  inge-lehmann: {en: "Inge Lehmann"}
+  j-j-thomson: {en: "J. J. Thomson"}
+  james-clerk-maxwell: {en: "James Clerk Maxwell"}
+  james-hutton: {en: "James Hutton"}
+  james-watson: {en: "James Watson"}
+  jamshid-al-kashi: {en: "Jamshid al-Kashi"}
+  jia-xian: {en: "Jia Xian"}
+  jocelyn-bell-burnell: {en: "Jocelyn Bell Burnell"}
+  johannes-kepler: {en: "Johannes Kepler"}
+  john-dalton: {en: "John Dalton"}
+  john-goodenough: {en: "John Goodenough"}
+  john-tyndall: {en: "John Tyndall"}
+  joseph-fourier: {en: "Joseph Fourier"}
+  joseph-priestley: {en: "Joseph Priestley"}
+  joseph-taylor: {en: "Joseph Taylor"}
+  leonardo-of-pisa: {en: "Leonardo of Pisa"}
+  li-shanlan: {en: "Li Shanlan"}
+  lise-meitner: {en: "Lise Meitner"}
+  liu-hui: {en: "Liu Hui"}
+  maclyn-mccarty: {en: "Maclyn McCarty"}
+  madhava-of-sangamagrama: {en: "Madhava of Sangamagrama"}
+  marie-anne-lavoisier: {en: "Marie-Anne Lavoisier"}
+  marie-tharp: {en: "Marie Tharp"}
+  maryam-mirzakhani: {en: "Maryam Mirzakhani"}
+  matteo-ricci: {en: "Matteo Ricci"}
+  max-von-laue: {en: "Max von Laue"}
+  nasir-al-din-al-tusi: {en: "Nasir al-Din al-Tusi"}
+  nicolas-steno: {en: "Nicolas Steno"}
+  nicolaus-copernicus: {en: "Nicolaus Copernicus"}
+  omar-khayyam: {en: "Omar Khayyam"}
+  oswald-avery: {en: "Oswald Avery"}
+  otto-frisch: {en: "Otto Frisch"}
+  paul-emile-lecoq-de-boisbaudran: {en: "Paul-Émile Lecoq de Boisbaudran"}
+  pierre-curie: {en: "Pierre Curie"}
+  posidonius: {en: "Posidonius"}
+  ptolemy: {en: "Ptolemy"}
+  raymond-gosling: {en: "Raymond Gosling"}
+  richard-oldham: {en: "Richard Oldham"}
+  richard-wetherald: {en: "Richard Wetherald"}
+  robin-warren: {en: "Robin Warren"}
+  russell-hulse: {en: "Russell Hulse"}
+  stanley-whittingham: {en: "Stanley Whittingham"}
+  subrahmanyan-chandrasekhar: {en: "Subrahmanyan Chandrasekhar"}
+  svante-arrhenius: {en: "Svante Arrhenius"}
+  syukuro-manabe: {en: "Syukuro Manabe"}
+  william-gilbert: {en: "William Gilbert"}
+  william-harvey: {en: "William Harvey"}
+  william-smith: {en: "William Smith"}
+  xu-guangqi: {en: "Xu Guangqi"}
+  yang-hui: {en: "Yang Hui"}
+  zu-chongzhi: {en: "Zu Chongzhi"}
+
 moments:
   # ---- the first written records --------------------------------------------------------------------------------------
   - id: uruk
@@ -488,6 +592,7 @@ moments:
     who: {en: "Ahmose (Ahmes), scribe", fa: "اَحمُس، کاتب"}
     kind: person
     person: null
+    contributors: [ahmose]
     place: {en: "Thebes, Egypt", fa: "تِب، مصر"}
     what: {en: "He copied an older text, now lost, onto the Rhind papyrus: 84 problems with fractions, multiplication by doubling, areas and simple equations.", fa: "متنی کهن‌تر را که اکنون گم شده روی پاپیروسِ رایند رونویسی کرد: ۸۴ مسئله دربارهٔ کسرها، ضرب با دو برابر کردن، مساحت و معادله‌های ساده."}
     why: {en: "It shows how Egyptians calculated, and that knowledge was already being copied and handed on.", fa: "نشان می‌دهد مصریان چگونه حساب می‌کردند، و این‌که دانش همان زمان هم رونویسی و دست‌به‌دست می‌شد."}
@@ -567,6 +672,7 @@ moments:
     who: {en: "Euclid", fa: "اقلیدس"}
     kind: person
     person: null
+    contributors: [euclid]
     place: {en: "Alexandria, Egypt", fa: "اسکندریه، مصر"}
     what: {en: "He wrote the Elements: geometry and number theory in 13 books, each result proved from the ones before.", fa: "«اصول» را نوشت: هندسه و نظریهٔ اعداد در ۱۳ کتاب، که هر نتیجه از نتیجه‌های پیشین ثابت می‌شود."}
     why: {en: "It was the centre of mathematics teaching for 2,000 years. Probably none of the results was first proved by him: the order and the exposition are his.", fa: "دو هزار سال در مرکزِ آموزشِ ریاضیات بود. احتمالاً هیچ‌یک از نتیجه‌ها را نخستین بار او ثابت نکرد: ترتیب و شیوهٔ بیان از اوست."}
@@ -598,6 +704,7 @@ moments:
     who: {en: "Aristarchus of Samos", fa: "آریستارخوسِ ساموسی"}
     kind: person
     person: null
+    contributors: [aristarchus-of-samos]
     place: {en: "Samos and Alexandria", fa: "ساموس و اسکندریه"}
     what: {en: "He proposed that the Earth goes around the Sun. His own text is lost: we know it from Archimedes.", fa: "گفت که زمین به دورِ خورشید می‌گردد. نوشتهٔ خودش گم شده است: از راهِ ارشمیدس از آن خبر داریم."}
     why: {en: "The first known sun-centred universe, about 1,800 years before Copernicus.", fa: "نخستین جهانِ خورشیدمرکزِ شناخته‌شده، حدود ۱۸۰۰ سال پیش از کوپرنیک."}
@@ -614,6 +721,7 @@ moments:
     who: {en: "Archimedes"}
     kind: person
     person: null
+    contributors: [archimedes]
     place: {en: "Syracuse"}
     what: {en: "He trapped the value of π between two estimates using polygons with up to 96 sides."}
     why: {en: "Adding sides narrowed the gap between the estimates."}
@@ -645,6 +753,7 @@ moments:
     who: {en: "Eratosthenes", fa: "اراتوستن"}
     kind: person
     person: null
+    contributors: [eratosthenes]
     place: {en: "Alexandria, Egypt (born in Cyrene, today Libya)", fa: "اسکندریه، مصر (زادهٔ کورنه، لیبیِ امروز)"}
     what: {en: "He compared the midsummer noon shadow at Syene and at Alexandria and worked out the size of the Earth: 250,000 stadia around.", fa: "سایهٔ ظهرِ اولِ تابستان را در سوئنه و اسکندریه مقایسه کرد و اندازهٔ زمین را به دست آورد: ۲۵۰٬۰۰۰ استادیا."}
     why: {en: "The Earth measured with a shadow and geometry. How good the value is depends on the length of his stadium, which is debated.", fa: "اندازه‌گیریِ زمین با یک سایه و هندسه. دقتِ عدد به طولِ استادیای او بستگی دارد که محلِ بحث است."}
@@ -661,6 +770,7 @@ moments:
     who: {en: "Posidonius"}
     kind: person
     person: null
+    contributors: [posidonius]
     place: {en: "Rhodes and Alexandria"}
     what: {en: "Posidonius used the star Canopus to estimate the distance around Earth."}
     why: {en: "The same star appears at different heights from different places."}
@@ -693,6 +803,7 @@ moments:
     who: {en: "Cai Lun and imperial workshop workers"}
     kind: people
     person: null
+    contributors: [cai-lun]
     place: {en: "China"}
     what: {en: "Cai Lun helped develop a way to make paper in quantity from plant fibres."}
     why: {en: "Paper gradually took the place of writing surfaces such as bamboo and silk."}
@@ -722,6 +833,7 @@ moments:
     who: {en: "Ptolemy", fa: "بطلمیوس"}
     kind: person
     person: null
+    contributors: [ptolemy]
     place: {en: "Alexandria, Egypt", fa: "اسکندریه، مصر"}
     what: {en: "In the Almagest, thirteen books, he gave the mathematics of the motions of the Sun, Moon and planets around a fixed Earth.", fa: "در «مجسطی»، سیزده کتاب، ریاضیاتِ حرکتِ خورشید و ماه و سیاره‌ها را به دورِ زمینِ ثابت نوشت."}
     why: {en: "The Earth-centred model prevailed for 1,400 years. It predicted well and was wrong: both belong in the record.", fa: "مدلِ زمین‌مرکز ۱۴۰۰ سال حاکم بود. خوب پیش‌بینی می‌کرد و نادرست بود: هر دو باید ثبت بماند."}
@@ -739,6 +851,7 @@ moments:
     who: {en: "Galen"}
     kind: person
     person: null
+    contributors: [galen]
     what: {en: "Galen taught that blood could pass through the wall between the lower chambers of the heart."}
     why: {en: "His account shaped debate about how blood crosses the heart for centuries."}
     status: replaced
@@ -769,6 +882,7 @@ moments:
     who: {en: "Liu Hui"}
     kind: person
     person: null
+    contributors: [liu-hui]
     place: {en: "China"}
     what: {en: "Liu Hui estimated π by fitting a many-sided polygon inside a circle."}
     why: {en: "Doubling the number of sides brought the polygon closer to the circle."}
@@ -785,6 +899,7 @@ moments:
     who: {en: "Ge Hong"}
     kind: person
     person: null
+    contributors: [ge-hong]
     place: {en: "China"}
     what: {en: "Ge Hong recorded a remedy for fevers that used a plant called qinghao."}
     why: {en: "A detail in his account gave Tu Youyou a new lead centuries later."}
@@ -800,6 +915,7 @@ moments:
     who: {en: "Zu Chongzhi"}
     kind: person
     person: null
+    contributors: [zu-chongzhi]
     place: {en: "China"}
     what: {en: "Zu Chongzhi gave the fraction 355/113 as an estimate for π."}
     why: {en: "This small fraction agrees with π to six decimal places."}
@@ -877,6 +993,7 @@ moments:
     who: {en: "Al-Hajjaj ibn Yusuf ibn Matar"}
     kind: person
     person: null
+    contributors: [al-hajjaj-ibn-yusuf-ibn-matar]
     what: {en: "Al-Hajjaj translated Euclid’s Elements from Greek into Arabic."}
     why: {en: "Students could now follow the proofs in Arabic."}
     status: accepted
@@ -935,6 +1052,7 @@ moments:
     who: {en: "Abd al-Rahman al-Sufi"}
     kind: person
     person: null
+    contributors: [abd-al-rahman-al-sufi]
     place: {en: "Isfahan and Baghdad"}
     what: {en: "Al-Sufi described the constellations in his Book of the Fixed Stars."}
     why: {en: "Arabic readers could compare his account of the sky with Ptolemy’s."}
@@ -1029,6 +1147,7 @@ moments:
     who: {en: "Bi Sheng"}
     kind: person
     person: null
+    contributors: [bi-sheng]
     place: {en: "China"}
     what: {en: "Bi Sheng made individual pieces of type from fired clay."}
     why: {en: "A printer could rearrange the characters for a different page."}
@@ -1045,6 +1164,7 @@ moments:
     who: {en: "Jia Xian"}
     kind: person
     person: null
+    contributors: [jia-xian]
     place: {en: "China"}
     what: {en: "Jia Xian arranged numbers in a triangle to show how to expand powers of a sum."}
     why: {en: "For a cube, the row reads 1, 3, 3, 1."}
@@ -1060,6 +1180,7 @@ moments:
     who: {en: "Omar Khayyam", fa: "عمر خیام"}
     kind: person
     person: null
+    contributors: [omar-khayyam]
     place: {en: "Samarkand, then Isfahan (born in Nishapur)", fa: "سمرقند، سپس اصفهان (زادهٔ نیشابور)"}
     what: {en: "His algebra classified all cubic equations and solved them with geometry, by crossing conic sections.", fa: "در رسالهٔ جبرش همهٔ معادله‌های درجهٔ سه را دسته‌بندی کرد و با هندسه، از برخوردِ مقاطعِ مخروطی، حل کرد."}
     why: {en: "Algebra went past the equations al-Khwarizmi had solved. In 1079 he also took part in a calendar reform at Isfahan.", fa: "جبر از معادله‌هایی که خوارزمی حل کرده بود فراتر رفت. در ۱۰۷۹ در اصفهان در اصلاحِ تقویم هم سهم داشت."}
@@ -1090,6 +1211,7 @@ moments:
     who: {en: "Adelard of Bath"}
     kind: person
     person: null
+    contributors: [adelard-of-bath]
     what: {en: "Adelard translated Euclid’s Elements from Arabic into Latin."}
     why: {en: "A surviving copy shows how Arabic texts carried Greek mathematics to Latin readers."}
     status: accepted
@@ -1103,6 +1225,7 @@ moments:
     who: {en: "Leonardo of Pisa"}
     kind: person
     person: null
+    contributors: [leonardo-of-pisa]
     place: {en: "Mediterranean"}
     what: {en: "In his Book of Calculation, Fibonacci explained how to use the nine Indian digits and zero."}
     why: {en: "He drew on the mathematics he learned in Béjaïa in North Africa."}
@@ -1118,6 +1241,7 @@ moments:
     who: {en: "Ibn al-Nafis", fa: "ابن نفیس"}
     kind: person
     person: null
+    contributors: [ibn-al-nafis]
     place: {en: "Cairo (medical practice)", fa: "قاهره (محل طبابت)"}
     what: {en: "Commenting on the anatomy of Ibn Sina's Canon, at twenty-nine, he wrote that blood goes from the right side of the heart to the left through the lungs, not through the wall between them.", fa: "در بیست‌ونه‌سالگی، در شرحِ بخشِ تشریحِ «قانونِ» ابن سینا، نوشت که خون از سمتِ راستِ قلب از راهِ ریه‌ها به سمتِ چپ می‌رود، نه از دیوارهٔ میانِ آن دو."}
     why: {en: "The first known description of the circulation through the lungs, against Galen.", fa: "نخستین توصیفِ شناخته‌شدهٔ گردشِ خون در ریه‌ها، برخلافِ نظرِ جالینوس."}
@@ -1134,6 +1258,7 @@ moments:
     who: {en: "Nasir al-Din al-Tusi", fa: "خواجه نصیرالدین طوسی"}
     kind: person
     person: null
+    contributors: [nasir-al-din-al-tusi]
     place: {en: "Maragheh, Persia (today Iran)", fa: "مراغه"}
     what: {en: "He proposed an observatory to Hulegu; building began in 1259. With the Tusi couple, two circles that make a straight-line motion, he set out to remove the parts of Ptolemy's system that broke its own rule of uniform circles.", fa: "ساختِ رصدخانه‌ای را به هولاکو پیشنهاد کرد که از ۱۲۵۹ آغاز شد. با «جفتِ طوسی»، دو دایره که حرکتی راست‌خط می‌سازند، خواست بخش‌هایی از دستگاهِ بطلمیوس را که با قاعدهٔ خودِ آن (دایره‌های یکنواخت) نمی‌خواند کنار بگذارد."}
     why: {en: "He made trigonometry a subject of its own, not just a tool of astronomy.", fa: "مثلثات را دانشی مستقل کرد، نه فقط ابزارِ نجوم."}
@@ -1148,6 +1273,7 @@ moments:
     who: {en: "Yang Hui"}
     kind: person
     person: null
+    contributors: [yang-hui]
     place: {en: "China"}
     what: {en: "Yang Hui explained Jia Xian’s mathematical methods in a commentary."}
     why: {en: "His book preserves an earlier way of calculating with a triangle of numbers."}
@@ -1209,6 +1335,7 @@ moments:
     who: {en: "Madhava of Sangamagrama"}
     kind: person
     person: null
+    contributors: [madhava-of-sangamagrama]
     place: {en: "Kerala, India"}
     what: {en: "Madhava showed how to calculate π by adding and subtracting an endless sequence of fractions."}
     why: {en: "Stopping after a finite number of terms gave an estimate."}
@@ -1223,6 +1350,7 @@ moments:
     who: {en: "Jamshid al-Kashi"}
     kind: person
     person: null
+    contributors: [jamshid-al-kashi]
     place: {en: "Samarkand"}
     what: {en: "Al-Kashi calculated twice π and wrote the result to sixteen decimal places."}
     why: {en: "He could express the same result in base sixty and base ten."}
@@ -1237,6 +1365,7 @@ moments:
     who: {en: "Erhard Ratdolt"}
     kind: person
     person: null
+    contributors: [erhard-ratdolt]
     place: {en: "Venice"}
     what: {en: "Ratdolt printed the version of Euclid’s Elements prepared by Campanus."}
     why: {en: "A press could reproduce a whole collection of geometric proofs."}
@@ -1267,6 +1396,7 @@ moments:
     who: {en: "Nicolaus Copernicus", fa: "نیکلاس کوپرنیک"}
     kind: person
     person: null
+    contributors: [nicolaus-copernicus]
     place: {en: "Frombork, Poland (printed in Nuremberg)", fa: "فرومبورک، لهستان (چاپِ نورنبرگ)"}
     what: {en: "His life's work, On the Revolutions, put a motionless Sun near the centre and gave the Earth several motions.", fa: "اثرِ عمرش، «دربارهٔ گردشِ افلاک»، خورشیدِ بی‌حرکت را نزدیکِ مرکز گذاشت و به زمین چند حرکت داد."}
     why: {en: "The Sun-centred idea came back, this time with full mathematics. He still needed epicycles, because he kept circles.", fa: "ایدهٔ خورشیدمرکزی بازگشت، این بار با ریاضیاتِ کامل. چون دایره را نگه داشت هنوز به فلکِ تدویر نیاز داشت."}
@@ -1298,6 +1428,7 @@ moments:
     who: {en: "William Gilbert"}
     kind: person
     person: null
+    contributors: [william-gilbert]
     place: {en: "England"}
     what: {en: "Gilbert argued that Earth itself acts like a giant magnet."}
     why: {en: "A compass needle could reveal something about the whole planet."}
@@ -1327,6 +1458,7 @@ moments:
     who: {en: "Xu Guangqi and Matteo Ricci"}
     kind: people
     person: null
+    contributors: [xu-guangqi, matteo-ricci]
     place: {en: "China"}
     what: {en: "Xu and Ricci translated the first six books of Euclid’s Elements into Chinese."}
     why: {en: "Their readers included Li Shanlan, who later helped translate the rest."}
@@ -1341,6 +1473,7 @@ moments:
     who: {en: "Johannes Kepler", fa: "یوهانس کپلر"}
     kind: person
     person: null
+    contributors: [johannes-kepler]
     place: {en: "Prague", fa: "پراگ"}
     what: {en: "Working through Tycho Brahe's many observations of Mars, he found that it moves on an ellipse with the Sun at one focus.", fa: "با کار روی رصدهای بسیارِ تیکو براهه از مریخ دریافت که مریخ روی بیضی‌ای حرکت می‌کند که خورشید در یک کانونِ آن است."}
     why: {en: "The circles that even Copernicus had kept gave way to what the data said.", fa: "دایره‌هایی که حتی کوپرنیک نگه داشته بود جای خود را به آنچه داده‌ها می‌گفتند دادند."}
@@ -1370,6 +1503,7 @@ moments:
     who: {en: "William Harvey", fa: "ویلیام هاروی"}
     kind: person
     person: null
+    contributors: [william-harvey]
     place: {en: "England (printed in Frankfurt)", fa: "انگلستان (چاپِ فرانکفورت)"}
     what: {en: "In De Motu Cordis he showed that the heart pumps the blood around the body in a closed circuit.", fa: "در کتابِ «دربارهٔ حرکتِ قلب» نشان داد که قلب خون را در مداری بسته در بدن می‌گرداند."}
     why: {en: "He had taught it for nine years before he printed it. The missing piece, the capillaries, was seen by Malpighi in 1660, after Harvey's death.", fa: "نُه سال پیش از چاپ آن را درس داده بود. حلقهٔ گم‌شده، مویرگ‌ها، را مالپیگی در ۱۶۶۰ پس از مرگِ هاروی دید."}
@@ -1400,6 +1534,7 @@ moments:
     who: {en: "Nicolas Steno"}
     kind: person
     person: null
+    contributors: [nicolas-steno]
     what: {en: "Steno reasoned that sediment usually settles in horizontal layers."}
     why: {en: "Tilted beds of rock must have moved after they formed."}
     status: accepted
@@ -1413,6 +1548,7 @@ moments:
     who: {en: "Antoni van Leeuwenhoek"}
     kind: person
     person: null
+    contributors: [antoni-van-leeuwenhoek]
     place: {en: "Delft, Netherlands"}
     what: {en: "Leeuwenhoek reported seeing tiny living things in water under his microscope."}
     why: {en: "Others could look for the same creatures and test his report."}
@@ -1472,6 +1608,7 @@ moments:
     who: {en: "Al-Rasmuki"}
     kind: person
     person: null
+    contributors: [al-rasmuki]
     place: {en: "Timbuktu and North Africa"}
     what: {en: "Al-Rasmuki used charts and worked problems to explain an earlier arithmetic text."}
     why: {en: "Students in Timbuktu and across North Africa used it to learn the four rules of arithmetic."}
@@ -1500,6 +1637,7 @@ moments:
     who: {en: "Emilie du Chatelet", fa: "امیلی دو شاتله"}
     kind: person
     person: null
+    contributors: [emilie-du-chatelet]
     place: {en: "Paris and Luneville, France", fa: "پاریس و لونه‌ویل، فرانسه"}
     what: {en: "She began translating Newton's Principia into French in 1745. She died in 1749; the complete work appeared in 1759.", fa: "ترجمهٔ «اصولِ» نیوتن به فرانسوی را در ۱۷۴۵ آغاز کرد. در ۱۷۴۹ درگذشت؛ اثرِ کامل در ۱۷۵۹ منتشر شد."}
     why: {en: "For many years it was the only French translation: an idea crosses a language border because one person carries it.", fa: "سال‌های بسیار تنها ترجمهٔ فرانسوی بود: ایده از مرزِ زبان می‌گذرد چون یک نفر آن را می‌برد."}
@@ -1514,6 +1652,7 @@ moments:
     who: {en: "Joseph Priestley"}
     kind: person
     person: null
+    contributors: [joseph-priestley]
     place: {en: "England"}
     what: {en: "Priestley isolated oxygen and explained it in terms of a substance called phlogiston."}
     why: {en: "Other chemists could repeat the experiment and question his explanation."}
@@ -1528,6 +1667,7 @@ moments:
     who: {en: "James Hutton"}
     kind: person
     person: null
+    contributors: [james-hutton]
     place: {en: "Siccar Point, Scotland"}
     what: {en: "Hutton saw younger sandstone resting on the tilted edges of older rock."}
     why: {en: "The older layers had time to tilt and wear down before new sand covered them."}
@@ -1542,6 +1682,7 @@ moments:
     who: {en: "Antoine and Marie-Anne Lavoisier", fa: "آنتوان و ماری-آن لاووازیه"}
     kind: people
     person: null
+    contributors: [antoine-lavoisier, marie-anne-lavoisier]
     place: {en: "Paris", fa: "پاریس"}
     what: {en: "He repeated Priestley's experiment, read it differently and named the gas oxygen. His textbook of the new chemistry came out in 1789. Marie-Anne was his collaborator and illustrator.", fa: "آزمایشِ پریستلی را تکرار کرد، آن را جورِ دیگری تفسیر کرد و گاز را اکسیژن نامید. کتابِ درسیِ شیمیِ نو در ۱۷۸۹ منتشر شد. ماری-آن همکار و تصویرگرِ او بود."}
     why: {en: "It overturned the phlogiston explanation of burning, which could not say why metals get heavier when burned.", fa: "توضیحِ فلوژیستونیِ سوختن را برانداخت، که نمی‌توانست بگوید چرا فلز پس از سوختن سنگین‌تر می‌شود."}
@@ -1556,6 +1697,7 @@ moments:
     who: {en: "Edward Jenner"}
     kind: person
     person: null
+    contributors: [edward-jenner]
     place: {en: "England"}
     what: {en: "Jenner showed that exposure to cowpox could protect against smallpox."}
     why: {en: "Cowpox offered a less dangerous way to gain protection."}
@@ -1571,6 +1713,7 @@ moments:
     who: {en: "John Dalton"}
     kind: person
     person: null
+    contributors: [john-dalton]
     place: {en: "England"}
     what: {en: "Dalton described matter as atoms with different weights."}
     why: {en: "The proportions of elements in compounds gave him a way to estimate those weights."}
@@ -1585,6 +1728,7 @@ moments:
     who: {en: "William Smith"}
     kind: person
     person: null
+    contributors: [william-smith]
     place: {en: "Britain"}
     what: {en: "Smith mapped rock layers across England, Wales and part of Scotland."}
     why: {en: "Characteristic fossils helped him recognise the same layer in distant places."}
@@ -1599,6 +1743,7 @@ moments:
     who: {en: "Charles Babbage"}
     kind: person
     person: null
+    contributors: [charles-babbage]
     place: {en: "England"}
     what: {en: "Babbage began designing a machine to calculate tables of numbers and print them."}
     why: {en: "Printing directly would remove a chance to copy a number incorrectly."}
@@ -1613,6 +1758,7 @@ moments:
     who: {en: "Joseph Fourier"}
     kind: person
     person: null
+    contributors: [joseph-fourier]
     what: {en: "Fourier argued that Earth would be much colder without its atmosphere."}
     why: {en: "His proposal raised a question about how air keeps the surface warm."}
     status: accepted
@@ -1640,6 +1786,7 @@ moments:
     who: {en: "Charles Babbage"}
     kind: person
     person: null
+    contributors: [charles-babbage]
     place: {en: "England"}
     what: {en: "Babbage proposed a machine that could follow different sets of instructions."}
     why: {en: "Changing the program would change the problem it solved."}
@@ -1683,6 +1830,7 @@ moments:
     who: {en: "Eunice Foote"}
     kind: person
     person: null
+    contributors: [eunice-foote]
     place: {en: "United States"}
     what: {en: "Foote found that a container of carbon dioxide heated up strongly in sunlight."}
     why: {en: "She suggested that an atmosphere richer in this gas could mean a warmer Earth."}
@@ -1697,6 +1845,7 @@ moments:
     who: {en: "Li Shanlan and Alexander Wylie"}
     kind: people
     person: null
+    contributors: [li-shanlan, alexander-wylie]
     place: {en: "China"}
     what: {en: "Li and Wylie published a Chinese translation of the remaining nine books of the Elements."}
     why: {en: "Chinese readers could now study the whole collection."}
@@ -1711,6 +1860,7 @@ moments:
     who: {en: "Charles Darwin, with Alfred Russel Wallace", fa: "چارلز داروین، همراه با آلفرد راسل والاس"}
     kind: people
     person: null
+    contributors: [charles-darwin, alfred-russel-wallace]
     place: {en: "England", fa: "انگلستان"}
     what: {en: "On the Origin of Species: living things descend from common ancestors and change by natural selection. Wallace had reached similar ideas, and their theory was presented together at the Linnean Society in London on 1 July 1858.", fa: "«خاستگاهِ گونه‌ها»: جانداران از نیاکانِ مشترک می‌آیند و با انتخابِ طبیعی تغییر می‌کنند. والاس به ایده‌های مشابهی رسیده بود و نظریهٔ آن دو با هم در ۱ ژوئیهٔ ۱۸۵۸ در انجمنِ لینه در لندن عرضه شد."}
     why: {en: "It transformed how we understand the natural world.", fa: "فهمِ ما از جهانِ طبیعت را دگرگون کرد."}
@@ -1726,6 +1876,7 @@ moments:
     who: {en: "John Tyndall"}
     kind: person
     person: null
+    contributors: [john-tyndall]
     what: {en: "Tyndall showed that some gases absorb invisible heat radiation."}
     why: {en: "Changing the mixture of gases could change how much heat escapes."}
     status: accepted
@@ -1740,6 +1891,7 @@ moments:
     who: {en: "James Clerk Maxwell", fa: "جیمز کلارک ماکسول"}
     kind: person
     person: null
+    contributors: [james-clerk-maxwell]
     place: {en: "London", fa: "لندن"}
     what: {en: "Putting Faraday's ideas of electricity and magnetism into mathematics, he calculated that an electromagnetic disturbance travels at about the speed of light, and proposed that light is one.", fa: "ایده‌های فارادی دربارهٔ الکتریسیته و مغناطیس را به زبانِ ریاضی درآورد، حساب کرد که آشفتگیِ الکترومغناطیسی تقریباً با سرعتِ نور پیش می‌رود، و گفت نور خودش از همین جنس است."}
     why: {en: "Electricity, magnetism and light became one subject. His full equations appeared in 1873.", fa: "الکتریسیته، مغناطیس و نور یک موضوع شدند. معادله‌های کاملش در ۱۸۷۳ منتشر شد."}
@@ -1754,6 +1906,7 @@ moments:
     who: {en: "Gregor Mendel", fa: "گرگور مندل"}
     kind: person
     person: null
+    contributors: [gregor-mendel]
     place: {en: "Brno (today Czech Republic)", fa: "برنو (جمهوریِ چکِ امروز)"}
     what: {en: "After years of crossing pea plants he published the rules by which traits are inherited, in the journal of the Brno natural history society.", fa: "پس از سال‌ها آمیزشِ بوته‌های نخود، قاعده‌های به ارث رسیدنِ صفت‌ها را در نشریهٔ انجمنِ تاریخِ طبیعیِ برنو منتشر کرد."}
     why: {en: "The paper had little impact for more than thirty years. In 1900 de Vries, Correns and Tschermak published results that brought it back.", fa: "مقاله بیش از سی سال اثرِ چندانی نداشت. در ۱۹۰۰ دِ وریس، کورنس و چرماک نتیجه‌هایی منتشر کردند که آن را بازگرداند."}
@@ -1770,6 +1923,7 @@ moments:
     who: {en: "Dmitri Mendeleev", fa: "دیمیتری مندلیف"}
     kind: person
     person: null
+    contributors: [dmitri-mendeleev]
     place: {en: "Russia", fa: "روسیه"}
     what: {en: "His periodic table left gaps and predicted the elements that would fill them. Gallium (1875), scandium (1879) and germanium (1886) were then found.", fa: "در جدولِ تناوبی‌اش جاهای خالی گذاشت و عنصرهایی را که آن‌ها را پر می‌کنند پیش‌بینی کرد. سپس گالیم (۱۸۷۵)، اسکاندیم (۱۸۷۹) و ژرمانیم (۱۸۸۶) پیدا شدند."}
     why: {en: "A theory that risks a prediction. Not all of his later predictions held, and that is recorded too.", fa: "نظریه‌ای که خطرِ پیش‌بینی را می‌پذیرد. همهٔ پیش‌بینی‌های بعدی‌اش درست درنیامد، و این هم ثبت شده است."}
@@ -1784,6 +1938,7 @@ moments:
     who: {en: "Paul-Émile Lecoq de Boisbaudran"}
     kind: person
     person: null
+    contributors: [paul-emile-lecoq-de-boisbaudran]
     place: {en: "Paris, France"}
     what: {en: "A violet line in the light from a sample revealed the element gallium."}
     why: {en: "Its properties tested a prediction Mendeleev made from a gap in his table."}
@@ -1798,6 +1953,7 @@ moments:
     who: {en: "Albert Michelson and Edward Morley", fa: "آلبرت مایکلسون و ادوارد مورلی"}
     kind: people
     person: null
+    contributors: [albert-michelson, edward-morley]
     place: {en: "Cleveland, United States", fa: "کلیولند، ایالات متحده"}
     what: {en: "They tried to measure the Earth's motion through the ether, the medium light was thought to need, and found no difference in the speed of light. They reported the null result in November 1887.", fa: "خواستند حرکتِ زمین را در «اِتِر» اندازه بگیرند، محیطی که گمان می‌رفت نور به آن نیاز دارد، و هیچ تفاوتی در سرعتِ نور نیافتند. این نتیجهٔ منفی را در نوامبرِ ۱۸۸۷ گزارش کردند."}
     why: {en: "Both thought the experiment a failure and went on believing in the ether. A published 'nothing found' became one of the most useful results in physics.", fa: "هر دو آزمایش را شکست می‌دانستند و به اِتِر باور داشتند. یک «چیزی پیدا نشد» که منتشر شد، از سودمندترین نتیجه‌های فیزیک شد."}
@@ -1813,6 +1969,7 @@ moments:
     who: {en: "Svante Arrhenius"}
     kind: person
     person: null
+    contributors: [svante-arrhenius]
     what: {en: "Arrhenius calculated how a rise in atmospheric carbon dioxide could warm Earth."}
     why: {en: "Researchers now had an estimate they could refine."}
     status: accepted
@@ -1826,6 +1983,7 @@ moments:
     who: {en: "J. J. Thomson"}
     kind: person
     person: null
+    contributors: [j-j-thomson]
     place: {en: "England"}
     what: {en: "Thomson found evidence for a tiny particle called the electron."}
     why: {en: "Atoms had smaller parts."}
@@ -1840,6 +1998,7 @@ moments:
     who: {en: "Marie Curie, with Pierre Curie", fa: "ماری کوری، همراه با پیر کوری"}
     kind: people
     person: marie-curie
+    contributors: [pierre-curie]
     place: {en: "Born in Warsaw", fa: "زادهٔ ورشو"}
     what: {en: "They discovered polonium, named after her country and added to the periodic table in 1898, and then the still more radioactive radium.", fa: "پولونیم را کشف کردند که به نامِ کشورِ او نام گرفت و در ۱۸۹۸ به جدولِ تناوبی افزوده شد، و سپس رادیم را که از آن هم پرتوزاتر است."}
     why: {en: "In 1903 she was the first woman to receive a Nobel Prize; at first only her husband and Becquerel had been proposed. She is the only person with Nobel Prizes in two sciences.", fa: "در ۱۹۰۳ نخستین زنی بود که جایزهٔ نوبل گرفت؛ در آغاز فقط همسرش و بکرل پیشنهاد شده بودند. او تنها کسی است که در دو رشتهٔ علمی نوبل گرفته است."}
@@ -1855,6 +2014,7 @@ moments:
     who: {en: "Richard Oldham"}
     kind: person
     person: null
+    contributors: [richard-oldham]
     what: {en: "Oldham found evidence of a distinct core inside Earth in earthquake records."}
     why: {en: "Waves from earthquakes could reveal hidden layers deep below the surface."}
     status: accepted
@@ -1868,6 +2028,7 @@ moments:
     who: {en: "Bertram Boltwood"}
     kind: person
     person: null
+    contributors: [bertram-boltwood]
     place: {en: "Yale University"}
     what: {en: "Boltwood published ages for rocks based on radioactivity."}
     why: {en: "Radioactive decay offered a clock for geological time."}
@@ -1896,6 +2057,7 @@ moments:
     who: {en: "Ernest Rutherford"}
     kind: person
     person: null
+    contributors: [ernest-rutherford]
     place: {en: "England"}
     what: {en: "Rutherford concluded that most of an atom’s mass sits in its tiny centre."}
     why: {en: "A model of the atom had to explain how electrons fit around this nucleus."}
@@ -1910,6 +2072,7 @@ moments:
     who: {en: "Max von Laue and colleagues"}
     kind: people
     person: null
+    contributors: [max-von-laue]
     what: {en: "The team found that a crystal scatters X-rays into a pattern of spots."}
     why: {en: "The pattern carries clues to how atoms line up inside the crystal."}
     status: accepted
@@ -1923,6 +2086,7 @@ moments:
     who: {en: "Henrietta Swan Leavitt"}
     kind: person
     person: null
+    contributors: [henrietta-swan-leavitt]
     place: {en: "United States"}
     what: {en: "Leavitt showed that Cepheid stars with longer cycles shine more brightly."}
     why: {en: "Timing a star’s pulses gave astronomers a way to estimate its distance."}
@@ -1937,6 +2101,7 @@ moments:
     who: {en: "Alfred Wegener", fa: "آلفرد وگنر"}
     kind: person
     person: null
+    contributors: [alfred-wegener]
     place: {en: "Frankfurt, Germany", fa: "فرانکفورت، آلمان"}
     what: {en: "On 6 January 1912 he proposed that the continents move. In his book of 1915 he said they had once formed a single mass, Pangaea.", fa: "در ۶ ژانویهٔ ۱۹۱۲ گفت که قاره‌ها حرکت می‌کنند. در کتابِ ۱۹۱۵ نوشت که آن‌ها روزگاری یک تودهٔ یکپارچه بودند: پانگه‌آ."}
     why: {en: "He had the evidence that they moved and no convincing mechanism for how. He died on the Greenland ice in 1930.", fa: "برای این‌که حرکت کرده‌اند شاهد داشت، ولی سازوکارِ قانع‌کننده‌ای برای چگونگی‌اش نداشت. در ۱۹۳۰ روی یخِ گرینلند درگذشت."}
@@ -1952,6 +2117,7 @@ moments:
     who: {en: "Henry Moseley"}
     kind: person
     person: null
+    contributors: [henry-moseley]
     what: {en: "Moseley measured the X-rays that different elements give off."}
     why: {en: "The measurements showed how to put the elements in order by atomic number."}
     status: accepted
@@ -1981,6 +2147,7 @@ moments:
     who: {en: "Emmy Noether", fa: "امی نوتر"}
     kind: person
     person: null
+    contributors: [emmy-noether]
     place: {en: "Göttingen, Germany", fa: "گوتینگن، آلمان"}
     what: {en: "Invited by Hilbert and Klein to help with questions from Einstein's general relativity, she showed that symmetries in physics and conservation laws are linked.", fa: "هیلبرت و کلاین او را دعوت کردند تا در پرسش‌های برخاسته از نسبیتِ عامِ اینشتین کمک کند، و او نشان داد که تقارن‌ها در فیزیک و قانون‌های پایستگی به هم پیوسته‌اند."}
     why: {en: "As a woman she was not allowed to qualify as a lecturer until 1919; Hilbert advertised her courses under his own name. In 1933 she was dismissed because she was Jewish.", fa: "چون زن بود تا ۱۹۱۹ اجازهٔ احرازِ صلاحیتِ تدریس نداشت؛ هیلبرت درس‌های او را به نامِ خودش اعلام می‌کرد. در ۱۹۳۳ چون یهودی بود برکنار شد."}
@@ -1995,6 +2162,7 @@ moments:
     who: {en: "Albert Einstein"}
     kind: person
     person: null
+    contributors: [einstein]
     what: {en: "Einstein predicted that disturbances in gravity could travel as waves."}
     why: {en: "Astronomers could look for a loss of energy as two stars orbited each other."}
     status: accepted
@@ -2008,6 +2176,7 @@ moments:
     who: {en: "Edwin Hubble"}
     kind: person
     person: null
+    contributors: [edwin-hubble]
     place: {en: "Mount Wilson, California"}
     what: {en: "Hubble identified a star in Andromeda that brightened and faded in a regular cycle."}
     why: {en: "Its distance placed Andromeda beyond the Milky Way."}
@@ -2022,6 +2191,7 @@ moments:
     who: {en: "Edwin Hubble"}
     kind: person
     person: null
+    contributors: [edwin-hubble]
     what: {en: "Hubble reported that more distant galaxies generally recede faster."}
     why: {en: "The pattern was evidence that the universe expands."}
     status: accepted
@@ -2035,6 +2205,7 @@ moments:
     who: {en: "Subrahmanyan Chandrasekhar", fa: "سوبرامانیان چاندراسخار"}
     kind: person
     person: null
+    contributors: [subrahmanyan-chandrasekhar]
     place: {en: "Born in Lahore; died in Chicago", fa: "زادهٔ لاهور؛ درگذشته در شیکاگو"}
     what: {en: "In 1930 he showed that a star heavier than about 1.4 times the Sun cannot end quietly: it must collapse into something extremely dense.", fa: "در ۱۹۳۰ نشان داد ستاره‌ای که از حدودِ ۱٫۴ برابرِ خورشید سنگین‌تر باشد آرام به پایان نمی‌رسد: باید به چیزی بی‌اندازه چگال فروبریزد."}
     why: {en: "Eddington called it almost a reduction to absurdity. The Nobel Prize came in 1983.", fa: "ادینگتون آن را تقریباً «برهانِ خلف» خواند. جایزهٔ نوبل در ۱۹۸۳ رسید."}
@@ -2051,6 +2222,7 @@ moments:
     who: {en: "Inge Lehmann"}
     kind: person
     person: null
+    contributors: [inge-lehmann]
     place: {en: "Denmark"}
     what: {en: "Lehmann proposed a solid inner core inside Earth’s liquid outer core."}
     why: {en: "This extra boundary helped explain earthquake waves that arrived where few were expected."}
@@ -2065,6 +2237,7 @@ moments:
     who: {en: "Alan Turing", fa: "آلن تورینگ"}
     kind: person
     person: null
+    contributors: [alan-turing]
     place: {en: "King's College, Cambridge", fa: "کینگز کالج، کمبریج"}
     what: {en: "In 'On Computable Numbers' he described an abstract machine that follows a table of rules, and a universal one that can do the work of any other.", fa: "در مقالهٔ «دربارهٔ اعدادِ محاسبه‌پذیر» ماشینی انتزاعی را وصف کرد که از جدولی از قاعده‌ها پیروی می‌کند، و ماشینی همگانی که کارِ هر ماشینِ دیگر را انجام می‌دهد."}
     why: {en: "The theoretical foundation of computer science.", fa: "پایهٔ نظریِ علمِ رایانه."}
@@ -2079,6 +2252,7 @@ moments:
     who: {en: "Lise Meitner and Otto Frisch", fa: "لیزه مایتنر و اتو فریش"}
     kind: people
     person: null
+    contributors: [lise-meitner, otto-frisch]
     place: {en: "Born in Vienna; worked in Berlin from 1907", fa: "زادهٔ وین؛ از ۱۹۰۷ در برلین"}
     what: {en: "They explained nuclear fission with the liquid-drop model of the nucleus, and gave it its name. Their paper appeared in Nature on 11 February 1939.", fa: "شکافتِ هسته‌ای را با مدلِ «قطرهٔ مایعِ» هسته توضیح دادند و نامش را هم آن‌ها گذاشتند. مقالهٔ آن‌ها در ۱۱ فوریهٔ ۱۹۳۹ در «نیچر» منتشر شد."}
     why: {en: "The 1944 Nobel Prize in Chemistry for fission went to Otto Hahn alone.", fa: "جایزهٔ نوبلِ شیمیِ ۱۹۴۴ برای شکافت فقط به اتو هان داده شد."}
@@ -2094,6 +2268,7 @@ moments:
     who: {en: "Oswald Avery, Colin MacLeod and Maclyn McCarty"}
     kind: people
     person: null
+    contributors: [oswald-avery, colin-macleod, maclyn-mccarty]
     what: {en: "The team identified DNA as the material that passed a trait between bacteria."}
     why: {en: "This gave researchers a specific molecule to study to understand inheritance."}
     status: accepted
@@ -2108,6 +2283,7 @@ moments:
     who: {en: "Dorothy Crowfoot Hodgkin"}
     kind: person
     person: null
+    contributors: [dorothy-crowfoot-hodgkin]
     place: {en: "Oxford, England"}
     what: {en: "Hodgkin used X-rays to work out how atoms fit together in penicillin."}
     why: {en: "The resulting model showed the shape of the antibiotic molecule."}
@@ -2152,6 +2328,7 @@ moments:
     who: {en: "Barbara McClintock", fa: "باربارا مک‌کلینتاک"}
     kind: person
     person: null
+    contributors: [barbara-mcclintock]
     place: {en: "Cold Spring Harbor, New York", fa: "کلد اسپرینگ هاربر، نیویورک"}
     what: {en: "Studying maize, she found that some genetic elements move from place to place on the chromosomes.", fa: "با مطالعهٔ ذرت دریافت که برخی عنصرهای ژنتیکی روی کروموزوم‌ها از جایی به جای دیگر می‌روند."}
     why: {en: "Other scientists essentially ignored the work for more than a decade. The Nobel Prize, unshared, came more than 30 years later.", fa: "دانشمندانِ دیگر بیش از یک دهه عملاً این کار را نادیده گرفتند. جایزهٔ نوبل، بدونِ شریک، بیش از ۳۰ سال بعد رسید."}
@@ -2168,6 +2345,7 @@ moments:
     who: {en: "Rosalind Franklin and Raymond Gosling", fa: "روزالیند فرانکلین و ریموند گاسلینگ"}
     kind: people
     person: rosalind-franklin
+    contributors: [raymond-gosling]
     place: {en: "King's College London", fa: "کینگز کالج لندن"}
     what: {en: "In May 1952 they took the X-ray image of DNA known as Photo 51.", fa: "در مهِ ۱۹۵۲ تصویرِ پرتوِ ایکس از دی‌ان‌ای را گرفتند که به «عکسِ ۵۱» معروف است."}
     why: {en: "Early in 1953 Wilkins showed Watson the image without Franklin’s knowledge. It gave him and Crick vital information for the DNA model they built in March. Franklin died of cancer in 1958.", fa: "اوایل ۱۹۵۳ ویلکینز بدون اطلاع فرانکلین تصویر را به واتسون نشان داد. این تصویر برای مدلِ دی‌ان‌ای که او و کریک در مارس ساختند اطلاعاتِ حیاتی داشت. فرانکلین در ۱۹۵۸ از سرطان درگذشت."}
@@ -2182,6 +2360,7 @@ moments:
     who: {en: "Marie Tharp", fa: "ماری تارپ"}
     kind: person
     person: null
+    contributors: [marie-tharp]
     place: {en: "Lamont Geological Observatory, United States", fa: "رصدخانهٔ زمین‌شناسیِ لامونت، ایالات متحده"}
     what: {en: "Drawing profiles of the Atlantic sea floor, she saw a cleft along the crest of the Mid-Atlantic Ridge and thought it was a rift valley. She and Heezen published a map of the Atlantic in 1957 and of the world’s ocean floors in 1977.", fa: "هنگامِ کشیدنِ نیم‌رخ‌های کفِ اقیانوسِ اطلس شکافی را در امتدادِ تارکِ رشته‌کوهِ میانیِ اطلس دید و آن را درهٔ کافتی دانست. او و هیزن در ۱۹۵۷ نقشهٔ اقیانوس اطلس و در ۱۹۷۷ نقشهٔ کف اقیانوس‌های جهان را منتشر کردند."}
     why: {en: "Her colleague Heezen first called it 'girl talk'. He accepted it when the valley matched the map of earthquake centres.", fa: "همکارش هیزن ابتدا آن را «حرفِ دخترانه» خواند. وقتی دره با نقشهٔ کانونِ زمین‌لرزه‌ها جور درآمد آن را پذیرفت."}
@@ -2197,6 +2376,7 @@ moments:
     who: {en: "James Watson and Francis Crick"}
     kind: people
     person: null
+    contributors: [james-watson, francis-crick]
     place: {en: "Cambridge, England"}
     what: {en: "Watson and Crick proposed that DNA has two strands twisted around each other."}
     why: {en: "Their model had to fit the X-ray evidence from Franklin and Gosling."}
@@ -2211,6 +2391,7 @@ moments:
     who: {en: "Clair Patterson"}
     kind: person
     person: null
+    contributors: [clair-patterson]
     what: {en: "Patterson used lead in a meteorite to estimate Earth’s age at about 4.55 billion years."}
     why: {en: "Meteorites preserve evidence from the time Earth formed."}
     status: accepted
@@ -2224,6 +2405,7 @@ moments:
     who: {en: "Chien-Shiung Wu", fa: "چین-شیونگ وو"}
     kind: person
     person: null
+    contributors: [chien-shiung-wu]
     place: {en: "National Bureau of Standards, United States (born in Liuhe, China)", fa: "ادارهٔ ملیِ استانداردها، ایالات متحده (زادهٔ لیوهه، چین)"}
     what: {en: "Lee and Yang asked her, an expert on beta decay, to test their idea. Her experiment with cobalt-60 showed in December 1956 that nature tells left from right in the weak interaction.", fa: "لی و یانگ از او که متخصصِ واپاشیِ بتا بود خواستند ایده‌شان را بیازماید. آزمایشِ او با کبالت-۶۰ در دسامبرِ ۱۹۵۶ نشان داد که طبیعت در برهم‌کنشِ ضعیف چپ را از راست بازمی‌شناسد."}
     why: {en: "Lee and Yang received the 1957 Nobel Prize in Physics. Wu did not.", fa: "لی و یانگ جایزهٔ نوبلِ فیزیکِ ۱۹۵۷ را گرفتند. وو نگرفت."}
@@ -2238,6 +2420,7 @@ moments:
     who: {en: "Charles David Keeling"}
     kind: person
     person: null
+    contributors: [charles-david-keeling]
     place: {en: "Mauna Loa, Hawaiʻi"}
     what: {en: "Keeling began a long series of measurements of carbon dioxide in the air."}
     why: {en: "The record revealed a steady rise beneath the seasonal ups and downs."}
@@ -2254,6 +2437,7 @@ moments:
     who: {en: "Harry Hess; Fred Vine and Drummond Matthews", fa: "هری هِس؛ فرد واین و دراموند متیوز"}
     kind: people
     person: null
+    contributors: [harry-hess, fred-vine, drummond-matthews]
     place: {en: "Princeton (Hess) and Cambridge (Vine and Matthews)", fa: "پرینستون (هِس) و کمبریج (واین و متیوز)"}
     what: {en: "Hess published the idea that the sea floor spreads apart at the ocean ridges (1962). Vine and Matthews found bands of opposite magnetism on both sides of the ridges (1963).", fa: "هِس این ایده را منتشر کرد که کفِ دریا در رشته‌کوه‌های اقیانوسی از هم باز می‌شود (۱۹۶۲). واین و متیوز در دو سوی این رشته‌کوه‌ها نوارهایی با مغناطیسِ وارونه یافتند (۱۹۶۳)."}
     why: {en: "By the late 1960s sea-floor spreading was widely accepted: the mechanism Wegener had lacked.", fa: "تا اواخرِ دههٔ ۱۹۶۰ گسترشِ کفِ دریا به‌طورِ گسترده پذیرفته شد: همان سازوکاری که وگنر نداشت."}
@@ -2268,6 +2452,7 @@ moments:
     who: {en: "Syukuro Manabe and Richard Wetherald"}
     kind: people
     person: null
+    contributors: [syukuro-manabe, richard-wetherald]
     what: {en: "They calculated how the atmosphere would warm if carbon dioxide doubled."}
     why: {en: "Their model let them test how assumptions about moisture changed the answer."}
     status: accepted
@@ -2281,6 +2466,7 @@ moments:
     who: {en: "Jocelyn Bell Burnell"}
     kind: person
     person: null
+    contributors: [jocelyn-bell-burnell]
     place: {en: "Cambridge, England"}
     what: {en: "Bell Burnell spotted a radio signal repeating at remarkably regular intervals."}
     why: {en: "The pulses came from a rapidly spinning neutron star."}
@@ -2325,6 +2511,7 @@ moments:
     who: {en: "Russell Hulse and Joseph Taylor"}
     kind: people
     person: null
+    contributors: [russell-hulse, joseph-taylor]
     what: {en: "They discovered a pulsar orbiting another star."}
     why: {en: "Changes in the orbit later gave indirect evidence for gravitational waves."}
     status: accepted
@@ -2340,6 +2527,7 @@ moments:
     who: {en: "Stanley Whittingham"}
     kind: person
     person: null
+    contributors: [stanley-whittingham]
     what: {en: "Whittingham made a battery with layers of material that could hold lithium ions."}
     why: {en: "The ions could move in and out as the battery charged and discharged."}
     status: accepted
@@ -2353,6 +2541,7 @@ moments:
     who: {en: "Frederick Sanger and colleagues"}
     kind: people
     person: null
+    contributors: [frederick-sanger]
     what: {en: "The team developed a way to read the order of the chemical letters in DNA."}
     why: {en: "Researchers could now compare sequences letter by letter."}
     status: accepted
@@ -2380,6 +2569,7 @@ moments:
     who: {en: "John Goodenough"}
     kind: person
     person: null
+    contributors: [john-goodenough]
     what: {en: "Goodenough showed that a cobalt compound could raise the voltage of a lithium battery."}
     why: {en: "The new material doubled the voltage available from the cell."}
     status: accepted
@@ -2393,6 +2583,7 @@ moments:
     who: {en: "Barry Marshall and Robin Warren", fa: "بری مارشال و رابین وارن"}
     kind: people
     person: null
+    contributors: [barry-marshall, robin-warren]
     place: {en: "Perth, Australia", fa: "پرت، استرالیا"}
     what: {en: "They linked many stomach ulcers to infection with a bacterium called Helicobacter pylori.", fa: "دریافتند که زخمِ معده از عفونت با باکتری‌ای به نامِ هلیکوباکتر پیلوری پدید می‌آید."}
     why: {en: "The finding challenged the view that stress and lifestyle were the main causes of ulcers.", fa: "در ۱۹۸۲ استرس و سبکِ زندگی علتِ اصلی شمرده می‌شد. امروز زخمِ معده با یک دورهٔ کوتاهِ آنتی‌بیوتیک درمان می‌شود."}
@@ -2409,6 +2600,7 @@ moments:
     who: {en: "Akira Yoshino"}
     kind: person
     person: null
+    contributors: [akira-yoshino]
     place: {en: "Japan"}
     what: {en: "Yoshino made a rechargeable cell that stored lithium ions in carbon at one end."}
     why: {en: "Replacing reactive lithium metal helped make the battery practical."}
@@ -2506,6 +2698,7 @@ moments:
     who: {en: "Maryam Mirzakhani", fa: "مریم میرزاخانی"}
     kind: person
     person: null
+    contributors: [maryam-mirzakhani]
     place: {en: "Stanford, United States (born in Tehran)", fa: "استنفورد، ایالات متحده (زادهٔ تهران)"}
     what: {en: "She received the Fields Medal for her work on the dynamics and geometry of Riemann surfaces and their moduli spaces.", fa: "برای کارش دربارهٔ دینامیک و هندسهٔ رویه‌های ریمانی و فضاهای پیمانه‌ایِ آن‌ها مدالِ فیلدز گرفت."}
     why: {en: "The first woman and the first Iranian to receive it since the medal began in 1936. She died of cancer in 2017, aged 40.", fa: "نخستین زن و نخستین ایرانی که از آغازِ این مدال در ۱۹۳۶ آن را گرفت. در ۲۰۱۷ در ۴۰ سالگی از سرطان درگذشت."}
@@ -2589,6 +2782,7 @@ moments:
     who: {en: "Emma Haruka Iwao and the Google Cloud team"}
     kind: people
     person: null
+    contributors: [emma-haruka-iwao]
     place: {en: "Google Cloud"}
     what: {en: "The team calculated 100 trillion digits of π using the Chudnovsky algorithm."}
     why: {en: "The calculation tested how quickly computers could store and retrieve huge amounts of data."}

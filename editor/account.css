@@ -4,8 +4,17 @@
   --bg:#fbfaf7; --paper:#fff; --text:#1d1f23; --line:#d9d5cb; --ink:#1f5f8b;
 }
 @media (prefers-color-scheme:dark) {
-  :root { --bg:#14171a; --paper:#1b1f23; --text:#e8e6e1; --line:#626970; --ink:#86c0e8; }
+  :root:not([data-theme=light]) { --bg:#14171a; --paper:#1b1f23; --text:#e8e6e1; --line:#626970; --ink:#86c0e8; }
 }
+/* Account entry has no scripts or public shell dependency. Match shell/look.css. */
+:root[data-theme=dark] { color-scheme:dark; --bg:#14171a; --paper:#1b1f23; --text:#e8e6e1; --line:#626970; --ink:#86c0e8; }
+:root[data-theme=light] { color-scheme:light; }
+main.entry { max-width:34rem; margin-block:clamp(12px,3vw,36px); }
+.entry h1 { font-size:clamp(28px,7vw,44px); font-weight:780; line-height:1.12; letter-spacing:-.01em; margin-block:0 12px; }
+.entry a { text-underline-offset:.2em; }
+.entry-back { margin-block-end:8px; }
+.entry :focus-visible { outline:3px solid var(--ink); outline-offset:3px; border-radius:.4rem; }
+.entry [role=alert] { background:var(--paper); font-weight:600; }
 * { box-sizing:border-box; }
 body { margin:0; color:var(--text); background:var(--bg); overflow-wrap:anywhere; }
 header { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem 1rem; padding:.4rem 1rem; border-block-end:1px solid var(--line); }

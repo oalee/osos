@@ -674,10 +674,10 @@ def home(lg, W, ctx):
     _, videos_h = video_row(lg, W, ctx)
     return """<h1>%s</h1>
 <p class="lead lidea">%s</p>
-%s
 <form class="lfind" role="search" onsubmit="return false"><label for="lq">%s</label><input id="lq" type="search" placeholder="%s" autocomplete="off"></form>
 <ul class="lhits" id="lhits" hidden aria-live="polite"></ul>
 <div id="lbody">
+%s
 <div class="lhomegrid">
 <section class="lstart"><h2>%s</h2><ul class="lcards">%s</ul></section>
 <section class="lsubj"><h2>%s</h2><ul class="lcards lsubjects">%s</ul>
@@ -690,7 +690,7 @@ def home(lg, W, ctx):
 <p class="lmore"><a href="/%s/wiki/">%s &rarr;</a></p>
 </div>
 <p class="lhonest">%s</p>""" % (
-        e(W["title"]), e(first_sentence(ctx["edu"]["idea"][lg])), guide(lg, ctx), e(ctx["guide"]["words"][lg]["search"]), e(W["find_ph"]), e(W["paths"]), "".join(course_card(lg, W, p, fa_keys) for p in start),
+        e(W["title"]), e(first_sentence(ctx["edu"]["idea"][lg])), e(ctx["guide"]["words"][lg]["search"]), e(W["find_ph"]), guide(lg, ctx), e(W["paths"]), "".join(course_card(lg, W, p, fa_keys) for p in start),
         e(W["by_subject"]), sub, e(F(lg, W["not_yet"], n=len(off))), chips, e(W["by_level"]), "".join(lv), videos_h + '<p><a href="/%s/video/">%s</a></p>' % (lg, e(ctx["guide"]["words"][lg]["videos"])), problems_row(lg, W, ctx, topics_of([s for p in paths for s in p["steps"]])), lg, e(W["progress"]), lg, e(W["all_topics"]), e(W["honest"]))
 
 

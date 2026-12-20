@@ -181,11 +181,30 @@ CSS = """.hist{margin:0;padding:0;list-style:none}.cm{position:relative;display:
 .cb{font:600 .72rem/1 system-ui;border:1.5px solid currentColor;border-radius:999px;padding:.2rem .5rem}.ctext{font-size:1rem}.cmeta{font-size:.88rem;color:var(--ob-muted)}.cacts{display:flex;gap:.3rem 1rem;flex-wrap:wrap;font-size:.9rem}
 .htools{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin:.6rem 0}.tabs{display:flex;gap:.4rem;margin:1rem 0 .4rem}"""
 
-JS = """(function(){var tl=document.querySelectorAll('.tabs button'),pn={list:document.getElementById('tab-list'),history:document.getElementById('tab-history')};
+# Shared arrow-key navigation for both Versions and the phone comparison.
+TAB_KEYS = """function tabKeys(tabs){
+ tabs.forEach(function(tab,i){
+  tab.addEventListener('keydown',function(e){
+   var next,dir=document.documentElement.dir==='rtl'?-1:1;
+   if(e.key==='Home')next=0;
+   else if(e.key==='End')next=tabs.length-1;
+   else if(e.key==='ArrowRight')next=i+dir;
+   else if(e.key==='ArrowLeft')next=i-dir;
+   else return;
+   e.preventDefault();
+   var target=tabs[(next+tabs.length)%tabs.length];
+   target.click();target.focus();
+  });
+ });
+}
+"""
+
+JS = "(function(){" + TAB_KEYS + """var tl=document.querySelectorAll('.tabs button'),pn={list:document.getElementById('tab-list'),history:document.getElementById('tab-history')};
 function open(k){
- tl.forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.tab===k))});
+ tl.forEach(function(b){b.tabIndex=b.dataset.tab===k?0:-1;b.setAttribute('aria-selected',String(b.dataset.tab===k))});
  for(var x in pn)if(pn[x])pn[x].hidden=x!==k;
 }
+tabKeys(tl);
 tl.forEach(function(b){b.addEventListener('click',function(){
  open(b.dataset.tab);
  history.replaceState(null,'',b.dataset.tab==='history'?'#history':location.pathname+location.search);
@@ -194,6 +213,12 @@ function fromHash(){
  // Reveal the list before the shared bar focuses a link such as #p-site.
  if(location.hash==='#history')open('history');
  else if(!location.hash||location.hash.indexOf('#p-')===0)open('list');
+ var id=location.hash.slice(1);
+ var target=document.getElementById(id==='history'?'th':id);
+ if(target&&(id==='history'||id.indexOf('p-')===0)){
+  if(target.hidden)document.querySelector('.chips button[data-t="*"]').click();
+  target.tabIndex=-1;target.focus();target.scrollIntoView();
+ }
 }
 fromHash();
 window.addEventListener('hashchange',fromHash);
@@ -214,7 +239,7 @@ def panel(W, lang, limit=None):
     for p in pgs:   # the address of a page inside a stored version: the live address under /v/<page>/<version>
         titles["_a_" + p["key"]] = ((p["addresses"].get(lang) or p["addresses"].get("en") or ["/"])[0])
     cs = model(limit)
-    s = '<section id="tab-history" aria-labelledby="th" hidden><h2 id="th">%s</h2><p>%s</p><p class="none">%s</p>' % (
+    s = '<section id="tab-history" role="tabpanel" aria-labelledby="th" hidden><h2 id="th">%s</h2><p>%s</p><p class="none">%s</p>' % (
         E(L.tr(H["h"], lang)), E(L.tr(H["intro"], lang)), E(L.tr(H["keys"], lang)))
     s += '<div class="htools"><button type="button" class="chip" id="hist-every" aria-pressed="false" aria-controls="hist" data-a="%s" data-b="%s">%s</button></div>' % (
         E(L.tr(H["every"], lang)), E(L.tr(H["fewer"], lang)), E(L.tr(H["every"], lang)))

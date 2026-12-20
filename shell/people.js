@@ -51,6 +51,12 @@
   }
 
   function jump() {
+    const targetSection = document.getElementById(location.hash.slice(1))
+    const section = science.contains(targetSection) ? '#science' : '#members'
+    for (const link of document.querySelectorAll('.people-sections a')) {
+      if (link.hash === section) link.setAttribute('aria-current', 'location')
+      else link.removeAttribute('aria-current')
+    }
     start = 0
     show()
     const target = document.getElementById(location.hash.slice(1))

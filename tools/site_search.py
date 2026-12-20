@@ -45,6 +45,8 @@ def safe_text(node):
 
 
 def page(path, url, lang):
+    if url == '/en/about-osos/':
+        return  # The old reader tour stays at its original URL.
     doc = BeautifulSoup(path.read_text(encoding='utf8'), 'html.parser')
     # Base.astro blocks external crawlers even on public reader articles.
     robots = doc.select_one('meta[name=robots][content*="noindex" i]')
@@ -82,6 +84,8 @@ def page(path, url, lang):
     if not main.h1:
         return
     heading = main.select_one('h1 bdi') if url.startswith('/en/people/') else None
+    if url == '/en/about/' and doc.title:
+        heading = doc.title
     title = clean((heading or main.h1).get_text(' ', strip=True))
     if not title or UNSAFE.search(title):
         return

@@ -1,5 +1,6 @@
 """Static contributor tracks. The private join workflow is deliberately dormant."""
 from html import escape
+import os
 from pathlib import Path
 import re
 import shutil
@@ -46,12 +47,22 @@ def paper_cards(entries, t, steps, fmt):
     return ('' if opened else f"<p>{fmt(t['paper']['none'])}</p>") + ''.join(cards)
 
 
-def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False, kinds=(), skills=(), writer=False, counts=None, selected=None, room=False, guide=False, pauses=None):
+def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False, kinds=(), skills=(), writer=False, counts=None, selected=None, room=False, guide=False, pauses=None, editor=None):
     if counts is not None:
         days = max(7, days, notes.meter.numbers(counts)["median"])
     fa = lang == 'fa'
     other, direction, first, cross = ('en', 'rtl', 'plain', 'paper') if fa else ('fa', 'ltr', 'paper', 'plain')
     t = cfg[lang]
+    if not fa:
+        if editor is None:
+            editor = yaml.safe_load((ROOT / "editor/config.json").read_text())
+        signup = os.getenv("OSOS_SIGNUP", editor.get("signup")) == "open"
+        copies = editor.get("features", {}).get("open_copies") is True
+        access = t['door']['access']
+        guest = t['form']['guest'] if signup else access['invite']
+        t = dict(t, form=dict(t['form'], guest=guest + ' ' + access['limit']),
+                 door=dict(t['door'], membership=access['open' if signup else 'invite'],
+                           private=access['copies' if copies else 'restricted']))
     links = {k: escape(v.format(lang=lang)) for k, v in cfg['links'].items()}
     number = str(days).translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')) if fa else str(days)
 
@@ -95,7 +106,8 @@ def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False
         primary = f"""<h3>{fmt(track['where_h'])}</h3>{resources(track['where'])}
             {'' if has_questions else fmt(track['none'])}{steps(first)}<p>{fmt(track['safe'])}</p>"""
     else:
-        primary = paper_cards(cfg['papers'], t, steps, fmt)
+        primary = (f'<a href="#participation">{fmt(t["reading"]["current"])}</a>'
+                   + paper_cards(cfg['papers'], t, steps, fmt))
     platform, credit, leave, form = (t[k] for k in ('platform', 'credit', 'leave', 'form'))
     rule = platform['decide']
     areas = ''.join(f"""<li><strong>{fmt(a['name'])}</strong> {fmt(a['text'])}</li>"""
@@ -206,7 +218,7 @@ def build(dist, *, counts=None):
         for key in (None, *cfg[lang]['door']['tiles']):
             html = page(cfg, lang, days, any((dist / lang / 'questions').glob('*/index.html')),
                         tasks.exists() and '<li>' in tasks.read_text(), join=join, reports=reports,
-                        kinds=kinds, skills=skills, writer=writer, counts=counts, selected=key, room=room, guide=guide, pauses=pauses)
+                        kinds=kinds, skills=skills, writer=writer, counts=counts, selected=key, room=room, guide=guide, pauses=pauses, editor=editor)
             folder = out / (key or '')
             folder.mkdir(exist_ok=True)
             (folder / 'index.html').write_text(html)

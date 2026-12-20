@@ -157,6 +157,11 @@ def lang_of(html):
 def stored_html(page, vid, kind, text, W, present):
     base = "/v/%s/%s" % (page["key"], vid)
     lang = lang_of(text)
+    # Archived directories show the saved rows. A live filter request would mix editions.
+    directory = page.get("directory")
+    if directory and directory == page["addresses"]["en"][0] and 'class="items' in text:
+        text = re.sub(r'<script defer src="/en/_app/(?:items|item-browse)\.js"></script>', '', text)
+        text = text.replace('href="' + directory + '#', 'href="#')
     # the page's own files now come from the copy
     for o in sorted(present):
         if not o.endswith(".html"):
@@ -244,12 +249,16 @@ def store(page, vid, kind, files, meta, W):
     if entry:   # an app page: one address, its own language switch
         a0 = page["addresses"]["en"][0]
         app = base + "/" + entry.rsplit("index.html", 1)[0] + ("#" + a0.split("#", 1)[1] if "#" in a0 else "")
+        if page.get("directory") == a0:
+            app = base + (a0 if a0.lstrip("/") + "index.html" in files else page["addresses"]["en"][-1])
         chooser = ('<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>%s</title>'
                    '<script>location.replace("%s")</script></head><body><main><p><a href="%s">%s</a></p></main><script src="/osos-version-bar.js" defer></script></body></html>') % (
             L.tr(page["title"], "en"), app, app, L.tr(page["title"], "en"))
     else:       # a page in one or two languages: the chooser sends the reader to the right one
         adr = {lg: base + (page["addresses"].get(lg) or [""])[0] for lg in L.LANGS
                if (page["addresses"].get(lg) or [""])[0].strip("/").split("/") and any(f.startswith(lg + "/") for f in files)}
+        if page.get("directory") == a0:
+            app = base + (a0 if a0.lstrip("/") + "index.html" in files else page["addresses"]["en"][-1])
         chooser = ('<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">'
                    '<title>%s</title><script>(function(){var a=%s,l="en";try{l=localStorage.getItem("osos-lang")==="fa"?"fa":"en"}catch(e){}location.replace(a[l]||a.en||a.fa)})()</script></head>'
                    '<body><main>%s</main><script src="/osos-version-bar.js" defer></script></body></html>') % (
