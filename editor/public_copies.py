@@ -189,8 +189,13 @@ class Page:
         name = self.byline(e)
         html = self.credit(c) if self.own else '<h1 class="notice">' + t(
             f"A copy by {name}. Not the paper. Not reviewed.", f"نسخهٔ {name} است. مقالهٔ اصلی نیست. داوری نشده است.") + '</h1>'
-        html += link(f"/account/report/?handle={self.handle}&lang={self.lang}", t(
-            "Report a problem with this copy", "گزارش مشکل این نسخه"))
+        if features.enabled(self.store.cfg, "moderation") and self.lang == "en":
+            html += link(f"/account/report/?copy={self.slug}&type={self.mode}&handle={self.handle}",
+                         t("Report this contribution")) + " · "
+            html += link(f"/account/report/?handle={self.handle}", t("Report this account"))
+        else:
+            html += link(f"/account/report/?handle={self.handle}&lang={self.lang}", t(
+                "Report a problem with this copy", "گزارش مشکل این نسخه"))
         if e.get("proposal") and features.enabled(self.store.cfg, "proposal_pages"):
             threads = self.store.threads.load(self.sp["label"] + "/" + self.sp["doc"])
             change = threads.get(e["proposal"])

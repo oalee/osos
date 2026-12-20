@@ -157,8 +157,15 @@ export function openComments(id, author, api, el, options) {
       if (i < 0) card.append(el('p', {}, place));
       else card.append(button(place, () => { panel.close(); go(paragraphs[i]); }));
       card.append(el('blockquote', { dir: 'auto' }, t.quote));
+      const report = post => {
+        if (post.report && language === 'en') {
+          card.append(el('a', { href: post.report }, options.translate?.('Report this') || 'Report this'));
+        }
+      };
+      report(t);
       for (const post of t.replies) {
         card.append(el('p', {}, el('bdi', {}, post.test_account ? w.test + ' · ' + post.author : post.author), ' · ', post.time), el('p', { dir: 'auto' }, post.text));
+        report(post);
       }
       if (open) {
         const reply = field(w.reply);

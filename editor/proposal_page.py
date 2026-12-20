@@ -397,6 +397,12 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
     page, tab, t, num, words = heading(lang, slug, change, state, accepted, count, tabs, tab, results=results, paragraph_count=len(rows))
     if state == "withdrawn":
         return page
+
+    if public and lang == "en" and features.enabled(store.cfg, "moderation"):
+        edition = proposals.load(store.review_dir).get(change.get("copy"), {}).get("edition")
+        if edition:
+            page += (f'<a href="/account/report/?copy={escape(slug)}&amp;type=copy&amp;handle={escape(edition["handle"])}">'
+                     + t("Report this contribution") + "</a>")
     if role in ("sender", "contributor") and (credit := private_credit(threads, change, user, t)):
         page += '<p dir="auto">' + escape(credit) + '</p>'
     status = words[state]
@@ -474,19 +480,24 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
                 events.extend((m["t"], m["who"], m["text"]) for m in thread.get("messages", []))
         if discussion:
             with accounts.connect() as db:
-                posts = db.execute("""SELECT state,payload FROM intake WHERE project=? AND kind='proposal-comment'
+                posts = db.execute("""SELECT state,payload,ticket,uid FROM intake WHERE project=? AND kind='proposal-comment'
                     AND (state='accepted' OR (state='held' AND uid=?))
                     AND json_extract(payload,'$.change')=? AND json_extract(payload,'$.head')=?""",
                     (fid.partition("/")[0], user["id"], change["id"], change["head"])).fetchall()
-            for visibility, raw in posts:
+            for visibility, raw, ticket, uid in posts:
                 post = json.loads(raw)
                 who = post["author"] + (" · " + t("Held for a first look") if visibility == "held" else "")
-                events.append((post["time"], who, post["text"]))
+                report = (ticket if lang == "en" and visibility == "accepted" and uid != user["id"]
+                          and features.enabled(store.cfg, "moderation") else "")
+                events.append((post["time"], who, post["text"], report))
             page += (f'<form method="post"><input type="hidden" name="revision" value="{stamp(store, user, fid, change, rows)}">'
                      f'<label>{t("Comment for signed-in members")}<textarea dir="auto" name="text" required maxlength="2000"></textarea></label>'
                      f'<button name="action" value="comment">{t("Send comment")}</button></form>')
-        for at, who, text in sorted(events):
-            page += f'<article><time>{num(at[:10])}</time> <bdi>{escape(who)}</bdi><p dir="auto">{escape(text)}</p></article>'
+        for at, who, text, *report in sorted(events):
+            page += f'<article><time>{num(at[:10])}</time> <bdi>{escape(who)}</bdi><p dir="auto">{escape(text)}</p>'
+            if report and report[0]:
+                page += f'<a href="/account/report/?post={escape(report[0])}">' + t("Report this") + "</a>"
+            page += "</article>"
     elif results:
         page += "<ul>"
         version = store.review_papers[fid.partition("/")[0]].get("released_version")
