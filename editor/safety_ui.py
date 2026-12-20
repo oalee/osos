@@ -1,4 +1,6 @@
 """No-script Safety forms inside the account origin, CSRF and session boundary."""
+import sys
+from pathlib import Path
 import time
 from html import escape
 from urllib.parse import parse_qs
@@ -6,7 +8,8 @@ from urllib.parse import parse_qs
 import accounts
 import identity
 import safety
-from say import receipts
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # repo root, for the say package
+from say import receipts  # noqa: E402
 
 
 def hidden(key, value):

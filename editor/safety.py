@@ -1,5 +1,7 @@
 """Private Safety lane. Mutations run under the editor lock and BEGIN IMMEDIATE."""
 from dataclasses import dataclass
+import sys
+from pathlib import Path
 import hmac
 import json
 import os
@@ -11,7 +13,8 @@ import contributions
 import copy_publication as pub
 import features
 import identity
-from say import receipts
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # repo root, for the say package
+from say import receipts  # noqa: E402
 
 REASONS = {
     "names-a-person": "Names a person",
