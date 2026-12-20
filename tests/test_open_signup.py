@@ -194,6 +194,9 @@ class OpenSignup(SignupFixture):
         page = self.b.send("/account/signup/?lang=fa")[2]
         self.assertNotIn("<script", page)
         self.assertIn('dir="rtl"', page)
+        token = re.search('name="csrf" value="([^"]+)"', page)[1]
+        _, _, page = self.b.send("/account/signup/?lang=fa", dict(csrf=token, suggest="yes"))
+        self.assertIn('dir="rtl"', page)
         self.assertIn('name="answer"', page)
         self.assertEqual(self.b.post("signup", answer="0", **PERSON)[0], 400)
         self.assertEqual(self.b.post("signup", invite="bad", **PERSON)[0], 400)
