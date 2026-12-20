@@ -272,3 +272,24 @@ html[dir=rtl] .study .sdet{text-align:start}
 .fnd .rel{font-style:italic}
 .ph .partof{font-size:14px;color:var(--muted);margin:2px 0 6px}
 .ph .partof a{color:var(--accent,inherit);font-weight:600}
+
+/* Common reading order for the project package and the study. */
+.project-summary{margin:8px 0 20px;overflow-wrap:anywhere}
+.project-summary h1{font-size:1.75rem;line-height:1.16;letter-spacing:-.02em;margin:6px 0}
+.project-type{font-size:.875rem;color:var(--muted);margin:0}
+.project-question{font-size:1.12rem;line-height:1.45;margin:10px 0 16px}
+.project-summary dl{margin:0;border-block:1px solid var(--line);font-size:1rem}
+.project-summary dl>div{display:flex;align-items:flex-start;gap:8px;padding:7px 8px}
+.project-summary dl>div+div{border-block-start:1px solid var(--line)}
+.project-summary dt{font-size:.875rem;flex:0 0 6rem;color:var(--muted);font-weight:600}
+.project-summary dd{margin:0;min-width:0}
+.project-summary dd a{display:inline-block;max-width:100%;padding-block:5px}
+.project-summary .summary-help:has(a){background:var(--accent-bg)}
+.project-actions{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0}
+.project-actions a,.ph>.crumb a{display:inline-flex;align-items:center;min-height:44px}
+.project-actions a:first-child{padding:6px 16px;border-radius:22px;background:var(--accent);color:var(--panel);text-decoration:none;font-weight:600}
+@media(min-width:700px){.project-summary h1{font-size:2.1rem}.project-summary dt{flex-basis:9rem}}
+@media(max-width:350px){.project-summary dl>div{display:block}}
+.project-summary .summary-problems a{display:block}
+.project-summary dd{line-height:1.35}
+.project-summary dd a{padding-block:3px}

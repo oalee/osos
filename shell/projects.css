@@ -82,7 +82,7 @@ body.pjfind{padding-bottom:24px}
 
 /* topic groups (site/map/projects-view.yml): title and sentence, the main card, then the parts as compact rows */
 .pgroup{margin:0 0 28px;padding-bottom:6px}
-.pgroup>h2{margin:0 0 2px;font-size:1.3rem}
+.pgroup>h2,.pgroup>h3{margin:0 0 2px;font-size:1.3rem}
 .pg-line{margin:0 0 10px!important;color:var(--pc-muted)}
 .pgroup .plead{margin:6px 0 8px}
 .pg-main{margin:0}
@@ -96,3 +96,21 @@ body.pjfind{padding-bottom:24px}
 .prow .pr-one{grid-column:1/-1;font-size:.88rem;line-height:1.4;color:var(--pc-muted)}
 .partof{margin:2px 0 8px;font-size:.95rem}
 @media (min-width:760px){.pg-parts{grid-template-columns:1fr 1fr}}
+
+.pj-family,.pj .pgrid>li{min-width:0}
+.pj-family>h2{font-size:1rem;color:var(--accent);border-block-end:2px solid var(--accent);padding-block:6px}
+.pj[data-lang=en] .pj-ctl{gap:8px 24px;padding-block:10px;border-block:1px solid var(--pc-border);margin:14px 0 6px}
+.pj[data-lang=en] .pj-sw{align-items:center}
+.pj[data-lang=en] .pj-ctl .pc-meta{font-weight:650;color:var(--pc-text)}
+.pj .pchip2[aria-current=true],.pj .pchip2[aria-pressed=true]{background:var(--pc-accent);color:var(--pc-accent-ink)}
+.pj[data-lang=en] .pg-main{grid-template-columns:1fr}
+.pcard .pc-ans{position:relative;z-index:1}
+.pj .pgrid>li:has(.plead){grid-column:1/-1}
+@media(max-width:600px){
+  .pj[data-lang=en] .pj-head h1{font-size:1.6rem;line-height:1.2;margin:8px 0}
+  .pj[data-lang=en] .lead{margin:4px 0}
+  .pj[data-lang=en] .pj-chips .pc-meta{width:100%}
+  .pj[data-lang=en] .pchip2{padding-inline:9px}
+  .pj[data-lang=en] .pj-examples{font-size:.875rem}
+}
+.pj-searching .pj-sw,.js .pj-searching #pj-detail{display:none}
