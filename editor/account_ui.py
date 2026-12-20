@@ -480,18 +480,23 @@ def page(request, route, store, api_error):
             form["invite"] = setup
         errors = []
         leaving = auth.user_for_cookie(session) if action == "delete" else None
-        with accounts.account_write(action) as db:
-            if db is None:
-                return request.send(503, {})
+        if action == "login":
             try:
-                result = ids.submit(db, action, form, session, request.client(), mode=mode, nonce=nonce, errors=errors)
-            except ids.NameTaken:
-                result = None
-                suggested_name = t("Reader") + " " + secrets.token_hex(3)
-                suggested_handle = profile_address(suggested_name)
-            if result and result[0]:
-                persistent = db.execute("SELECT persistent FROM sessions WHERE digest=?",
-                                        (ids.digest(result[0]),)).fetchone()[0]
+                result = accounts.login(form, session, request.client())
+            except accounts.LoginBusy:
+                return request.send(503, {})
+            persistent = form.get("remember") == "yes"
+        else:
+            with accounts.connect(write=True) as db:
+                try:
+                    result = ids.submit(db, action, form, session, request.client(), mode=mode, nonce=nonce, errors=errors)
+                except ids.NameTaken:
+                    result = None
+                    suggested_name = t("Reader") + " " + secrets.token_hex(3)
+                    suggested_handle = profile_address(suggested_name)
+                if result and result[0]:
+                    persistent = db.execute("SELECT persistent FROM sessions WHERE digest=?",
+                                            (ids.digest(result[0]),)).fetchone()[0]
         if result is None:
             if action == "confirm":
                 return request.send(400, {})

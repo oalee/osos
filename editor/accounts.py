@@ -22,36 +22,43 @@ def connect(path=None, write=False):
         yield db
 
 
-# Login verifies a password inside BEGIN IMMEDIATE. Queue before SQLite so
-# a stream of new requests cannot repeatedly jump ahead of older waiters.
+# Bound memory-hard password work per editor process (about 128 MiB per
+# scrypt verification). Waiting threads must not own a SQLite transaction.
 _logins = deque()
 _turn = threading.Condition()
+_LOGIN_WORKERS = 4
+
+
+class LoginBusy(Exception):
+    pass
 
 
 @contextmanager
-def account_write(action):
-    if action != "login" or os.getenv("OSOS_LOGIN_QUEUE") != "1":
-        with connect(write=True) as db:
-            yield db
-        return
+def login_slot():
+    serial = os.getenv("OSOS_LOGIN_QUEUE") == "1"
+    workers = 1 if serial else _LOGIN_WORKERS
     ticket = object()
     with _turn:
-        if len(_logins) >= 16:
-            ticket = None
-        else:
-            _logins.append(ticket)
-    if ticket is None:
-        yield None
-        return
+        if serial and len(_logins) >= 16:
+            raise LoginBusy
+        _logins.append(ticket)
     try:
         with _turn:
-            _turn.wait_for(lambda: _logins[0] is ticket)
-        with connect(write=True) as db:
-            yield db
+            # Keep the optional serial queue's original patience. Otherwise
+            # bound admission wait to SQLite's former five-second timeout.
+            if not _turn.wait_for(lambda: _logins.index(ticket) < workers,
+                                  timeout=None if serial else 5):
+                raise LoginBusy
+        yield
     finally:
         with _turn:
             _logins.remove(ticket)
             _turn.notify_all()
+
+
+def login(form, cookie, ip):
+    with login_slot():
+        return identity.login(lambda: connect(write=True), form, cookie, ip)
 
 
 def insert(db, u):

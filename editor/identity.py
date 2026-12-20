@@ -1,4 +1,7 @@
 """Platform identities. Call mutations inside accounts.connect(write=True)."""
+from contextlib import nullcontext
+from typing import NamedTuple
+
 import account_names
 import hashlib
 import hmac
@@ -27,6 +30,7 @@ PUBLIC_PROJECTS = json.loads(os.getenv("OSOS_PUBLIC_PROJECTS", '{"Open science p
 SIGNUP = os.getenv("OSOS_SIGNUP", "invite")
 SIGNUP_CLIENT = 8
 SIGNUP_GLOBAL = 60
+CLIENT_TRIES = 60
 SUBJECT_TRIES = 30
 LOGIN_TRIES = 240
 SESSION_LIMIT = 12
@@ -295,7 +299,11 @@ def recovery_code():
 def reset(db, uid, password):
     if not MIN_PASSWORD <= len(password) <= 256:
         raise Refused
-    db.execute("INSERT OR REPLACE INTO credentials VALUES(?,?)", (uid, encode(password)))
+    return _rotate(db, uid, encode(password))
+
+
+def _rotate(db, uid, encoded):
+    db.execute("INSERT OR REPLACE INTO credentials VALUES(?,?)", (uid, encoded))
     for table in ("sessions", "recovery", "invites"):
         db.execute(f"DELETE FROM {table} WHERE uid=?", (uid,))
     codes = [recovery_code() for _ in range(8)]
@@ -365,8 +373,92 @@ def throttle(db, key, limit, backoff=False, *, cost=1, period=None):
     return True
 
 
+def _reserve(db, action, handle, form, client):
+    if (len(handle) > 160 or len(form.get("password", "")) > 256
+            or len(form.get("code", "")) > 128
+            or not throttle(db, action + ":all", LOGIN_TRIES)):
+        return None
+    # The profile address and pen name spend one account budget even
+    # across clients. Keep recovery independent from password failures.
+    row = db.execute("SELECT id FROM accounts WHERE handle=? OR login_name=?", (handle, handle)).fetchone()
+    target = "id:" + row[0] if row else "unknown:" + handle
+    subject = hmac.digest(ATTEMPT_KEY, (action + ":" + target).encode(), "sha256").hex()
+    if not throttle(db, subject, SUBJECT_TRIES):
+        return None
+    key = digest(client + ":" + subject)
+    if throttle(db, key, MAX_TRIES, backoff=True):
+        return subject, key
+
+
+def _credential(db, handle):
+    return db.execute("""SELECT uid,password,pending FROM credentials JOIN accounts ON uid=id
+                         WHERE handle=? OR login_name=?""", (handle, handle)).fetchone()
+
+
+class _Attempt(NamedTuple):
+    count: int
+    until: float
+    blocked: float
+
+
+def _attempts(db, keys):
+    return {key: _Attempt(count, until, blocked) for key, count, until, blocked in db.execute(
+        "SELECT key,count,until,blocked FROM attempts WHERE key IN (?,?,?,?)", keys)}
+
+
+def login(transaction, form, cookie, ip):
+    """Charge before expensive work. Bind the result to the original account and limits."""
+    handle = account_names.login_key(form.get("handle", ""))
+    password = form.get("password", "")
+    client = client_key(ip)
+    with transaction() as db:
+        if not throttle(db, client, CLIENT_TRIES):
+            return None
+        reserved = _reserve(db, "login", handle, form, client)
+        if not reserved:
+            return None
+        subject, pair = reserved
+        keys = (client, "login:all", subject, pair)
+        before = _attempts(db, keys)
+        row = _credential(db, handle)
+
+    if not row or not row[1]:
+        encode(password)  # pay the same KDF cost even for a missing handle
+        return None
+    uid, stored, pending = row
+    if not matches(password, stored):
+        return None
+    if pending:
+        if not MIN_PASSWORD <= len(password) <= 256:
+            return None
+        replacement = encode(password)
+
+    with transaction() as db:
+        if _credential(db, handle) != row or not person(db, uid):
+            return None
+        current = _attempts(db, keys)
+        now = time.time()
+        # A later request may have exhausted a shared budget or triggered
+        # backoff. The request that set its own backoff is still admissible.
+        if (any(k not in current or k not in before or current[k].until != before[k].until
+                or current[k].until <= now for k in keys)
+                or current[client].count > CLIENT_TRIES or current["login:all"].count > LOGIN_TRIES
+                or current[subject].count > SUBJECT_TRIES
+                or current[pair].blocked != before[pair].blocked):
+            return None
+        # Never clear failures charged while this verification was running.
+        for key in reserved:
+            if current[key] == before[key]:
+                db.execute("DELETE FROM attempts WHERE key=?", (key,))
+        codes = _rotate(db, uid, replacement) if pending else []
+        return _session(db, uid, cookie, form.get("remember") == "yes", codes)
+
+
 def submit(db, action, form, cookie, ip, *, mode=None, nonce="", errors=None):
     """Commit counters even on failure. Roll back every other failed mutation."""
+    if action == "login":
+        # Callers already inside their own transaction keep ownership of it.
+        return login(lambda: nullcontext(db), form, cookie, ip)
     handle = account_names.login_key(form.get("handle", ""))
     client = client_key(ip)
     mode = SIGNUP if mode is None else mode
@@ -376,32 +468,24 @@ def submit(db, action, form, cookie, ip, *, mode=None, nonce="", errors=None):
                 or not throttle(db, "signup:all", SIGNUP_GLOBAL)
                 or (mode == "open" and not solved(db, nonce, form))):
             return None
-    if action not in ("logout", "everywhere") and not throttle(db, client, 60):
+    if action not in ("logout", "everywhere") and not throttle(db, client, CLIENT_TRIES):
         return None
     key = None
-    if action in ("login", "recover"):
-        if (len(handle) > 160 or len(form.get("password", "")) > 256
-                or len(form.get("code", "")) > 128
-                or not throttle(db, action + ":all", LOGIN_TRIES)):
+    if action == "recover":
+        reserved = _reserve(db, action, handle, form, client)
+        if not reserved:
             return None
-        # The profile address and pen name spend one account budget even
-        # across clients. Keep recovery independent from password failures.
-        row = db.execute("SELECT id FROM accounts WHERE handle=? OR login_name=?", (handle, handle)).fetchone()
-        target = "id:" + row[0] if row else "unknown:" + handle
-        subject = hmac.digest(ATTEMPT_KEY, (action + ":" + target).encode(), "sha256").hex()
-        if not throttle(db, subject, SUBJECT_TRIES):
-            return None
-        key = digest(client + ":" + subject)
-    if action in ("password", "delete"):
+        subject, key = reserved
+    elif action in ("password", "delete"):
         key = digest("current:" + cookie)
-    if key and not throttle(db, key, MAX_TRIES, backoff=True):
-        return None
+        if not throttle(db, key, MAX_TRIES, backoff=True):
+            return None
     db.execute("SAVEPOINT change")
     try:
         result = change(db, action, form, cookie, handle, mode)
         if key:
             db.execute("DELETE FROM attempts WHERE key=?", (key,))
-        if action in ("login", "recover"):
+        if action == "recover":
             db.execute("DELETE FROM attempts WHERE key=?", (subject,))
     except Refused as exc:
         db.execute("ROLLBACK TO change")
@@ -418,7 +502,7 @@ def submit(db, action, form, cookie, ip, *, mode=None, nonce="", errors=None):
 def change(db, action, f, cookie, handle, mode):
     codes = []
     password = f.get("password", "")
-    persistent = action == "login" and f.get("remember") == "yes"
+    persistent = False
     if action == "signup":
         code = f.get("invite", "").strip()
         row = db.execute("SELECT uid FROM invites WHERE digest=? AND (expires IS NULL OR expires>?)",
@@ -431,24 +515,15 @@ def change(db, action, f, cookie, handle, mode):
         if not row:
             db.execute("INSERT INTO self_registered(uid) VALUES(?)", (uid,))
         db.execute("DELETE FROM invites WHERE digest=?", (digest(code),))
-    elif action in ("login", "recover"):
-        row = db.execute("""SELECT uid,password,pending FROM credentials JOIN accounts ON uid=id
-                           WHERE handle=? OR login_name=?""", (handle, handle)).fetchone()
-        uid, stored, pending = row or ("", "", False)
-        if action == "login":
-            if not stored:
-                encode(password)  # pay the same KDF cost even for a missing handle
-                raise Refused
-            valid = matches(password, stored)
-        else:
-            hashed = digest(normalize_code(f.get("code", "")))
-            found = db.execute("SELECT digest FROM recovery WHERE uid=? AND digest=?", (uid, hashed)).fetchone()
-            valid = hmac.compare_digest(hashed, found[0] if found else "0"*64) and bool(found)
+    elif action == "recover":
+        row = _credential(db, handle)
+        uid = row[0] if row else ""
+        hashed = digest(normalize_code(f.get("code", "")))
+        found = db.execute("SELECT digest FROM recovery WHERE uid=? AND digest=?", (uid, hashed)).fetchone()
+        valid = hmac.compare_digest(hashed, found[0] if found else "0"*64) and bool(found)
         if not valid or not person(db, uid):
             raise Refused
-        # A browser closed before acknowledgement can get fresh codes, never the originals.
-        if action == "recover" or pending:
-            codes = reset(db, uid, password)
+        codes = reset(db, uid, password)
     else:
         row = db.execute("""SELECT uid,password,persistent,pending FROM sessions JOIN credentials USING(uid)
                            JOIN accounts ON id=uid WHERE digest=? AND expires>?""",
@@ -509,6 +584,10 @@ def change(db, action, f, cookie, handle, mode):
             codes = reset(db, uid, password)
         else:
             raise Refused
+    return _session(db, uid, cookie, persistent, codes)
+
+
+def _session(db, uid, cookie, persistent, codes):
     if codes:
         db.execute("UPDATE accounts SET pending=1 WHERE id=?", (uid,))
     db.execute("DELETE FROM sessions WHERE digest=? OR expires<=?", (digest(cookie), time.time()))
