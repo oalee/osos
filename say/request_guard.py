@@ -8,7 +8,7 @@ PROXIES = {"127.0.0.1", "::1"}
 # out of material that can be promoted to a public page.
 PRIVATE_DETAIL = re.compile(
     r"(?:file://|[a-z]:\\|(?<!\w)(?:~/(?!/)|/(?:home|users|tmp|root|var|mnt|srv|opt)/)"
-    r"|\b(?:[ucsx][0-9a-f]{6,32}|[0-9a-f]{24}|[0-9a-f]{32})\b)", re.I)
+    r"|\b(?:[ucsx](?:(?=[0-9a-f]*[a-f])[0-9a-f]{6,32}|[0-9]{6,12})|[0-9a-f]{24}|[0-9a-f]{32})\b)", re.I)
 
 
 def public_record(row):

@@ -180,7 +180,8 @@ class Reports(unittest.TestCase):
             headers["Content-Type"] = "application/x-www-form-urlencoded"
             headers["Content-Length"] = str(len(data))
             headers["Cookie"] = f"{account_ui.CSRF}={nonce}; {account_ui.SESSION}={session}"
-            req = SimpleNamespace(command="POST", headers=headers, rfile=BytesIO(data), send=lambda code,*_: code)
+            req = SimpleNamespace(command="POST", headers=headers, rfile=BytesIO(data), send=lambda code,*_: code,
+                              member_budget=lambda *_: None)
             with (patch.object(account_ui.accounts, "enabled", return_value=True),
                   patch.object(auth, "user_for_cookie", return_value=self.reviewer)):
                 return account_ui.page(req, urlparse("/account/reports/"), self.store, server.Api)
