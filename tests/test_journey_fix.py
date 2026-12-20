@@ -38,6 +38,7 @@ class Member(unittest.TestCase):
         os.environ.pop("OSOS_MADE_BY", None)
         f.flags.update(proposal_pages=True, proposal_rounds=True, proposal_inbox=True)
         s = self.store = f.store
+        s.roots["Copy by Brook"] = Path(f.c["dir"])
         s.secret = "fixture"
         s.roots["Copy by Brook"] = Path(f.c["dir"])  # SEC-OPEN: a copy is opened only through its registered folder
         s.flush = lambda *a, **kw: "saved"
