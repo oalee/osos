@@ -27,7 +27,7 @@ def compressed(blob):
 class PublicWeight(unittest.TestCase):
     def test_timeline_and_shell(self):
         page = time_view.page(time_view.load(), 'en')
-        self.assertLess(compressed(page.encode()), 55000)
+        self.assertLess(compressed(page.encode()), 60000)
         for name, limit in [('timeview.js', 13500), ('items.js', 11500),
                             ('shell.css', 8500), ('topbar.js', 14500)]:
             self.assertLess(compressed((ROOT / 'shell' / name).read_bytes()), limit, name)

@@ -47,7 +47,7 @@ class People(unittest.TestCase):
             for url in actual:
                 self.assertIn(url, pages)
                 expected.setdefault(url, []).append(m["id"])
-        self.assertEqual(len(expected), 122)
+        self.assertEqual(len(expected), 127)
         self.assertEqual(expected["/en/people/einstein/"], ["einstein", "waves"])
         self.assertEqual(expected["/en/people/pierre-curie/"], ["curie"])
         for url, ids in expected.items():
