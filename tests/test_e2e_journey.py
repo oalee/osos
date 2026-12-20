@@ -26,7 +26,7 @@ class Keyboard(unittest.TestCase):
         docker() { echo "case ${@: -4}"; }
         failed=0
         """
-        for step in ("step1", "step2", "step4"):
+        for step in ("step1", "step2", "step4", "step5"):
             result = subprocess.check_output(["bash", "-c", stub + script, "bash", step], text=True)
             cases = [line.split()[1:] for line in result.splitlines() if line.startswith("case ")]
             expected = [[step, width, theme] for width in ("375", "1366") for theme in ("light", "dark")]
@@ -89,7 +89,7 @@ class Journey(unittest.TestCase):
     def test_cli_fails_closed_before_docker(self):
         subprocess.run(["bash", "-n", RUNNER], check=True)
         for args in [[], ["step3", "shots"], ["step2", ".."], ["step2", "/"], ["step1", ".."], ["step1", "/"],
-                     ["step4", "../other"], ["step4", "/"], ["step4", "shots:other"]]:
+                     ["step5", "../other"], ["step4", "../other"], ["step4", "/"], ["step4", "shots:other"]]:
             self.assertEqual(subprocess.run([RUNNER, *args], capture_output=True).returncode, 2)
 
     @unittest.skipUnless(shutil.which("caddy"), "No local Caddy binary")
@@ -146,6 +146,54 @@ class Journey(unittest.TestCase):
         status, headers, _ = owner.post("login", handle="river-editor", password=walk.PASSWORD)
         self.assertEqual((status, headers["Location"]), (303, "/account/"))
         self.assertEqual(owner.send("/account/inbox/")[0], 200)
+
+    def test_step5_private_release(self):
+        import e2e_step5 as feed
+        f = self.fixture("step5")
+        cfg = f.store.cfg
+        self.assertEqual({k for k, v in cfg["features"].items() if v},
+                         {*test_open_step1.FLAGS, "following"})
+        root = Path(cfg["follow_release_api"]).parent
+        self.assertEqual(root, Path("/fixtures/public"))
+        reader = f.join(name="Brook", handle="brook")
+        other, guest = Browser(f.handler), Browser(f.handler)
+        cedar = f.join(other, name="Cedar", handle="cedar")
+        self.assertEqual(soup(f.b.send("/account/")[2]).find("a", href=feed.BASE).text, "For you")
+        files = feed.snapshot(False)
+        self.enterContext(patch.object(Path, "resolve", lambda path, **kw: path))
+        self.enterContext(patch.object(Path, "read_text", lambda p: files[str(p.relative_to(root))]))
+        self.enterContext(patch.object(Path, "read_bytes", lambda p: p.read_text().encode()))
+
+        def screen(query="", browser=f.b):
+            status, headers, body = browser.send(feed.BASE + query)
+            self.assertEqual(status, 200)
+            self.assertIn("no-store", headers["Cache-Control"])
+            for hidden in (reader["id"], cedar["id"], str(root)):
+                self.assertNotIn(hidden, body)
+            page = soup(body)
+            self.assertEqual(page.h1.text, "For you")
+            return page
+
+        def submit(view, label, url):
+            form = screen("?view=" + view).find("button", attrs={"aria-label": label}).parent
+            fields = {e["name"]: e["value"] for e in form.select("[name]")}
+            self.assertEqual(fields["url"], url)
+            self.assertEqual(f.b.send(form["action"], fields)[0], 303)
+
+        for view, (_, title, url) in zip(("paper", "person", "problem"), feed.TARGETS):
+            submit(view, "Follow " + title, url)
+        self.assertEqual([a.text for a in screen().select(".update a")], [feed.QUESTION])
+        files.update(feed.snapshot(True))
+        self.assertEqual([e.text for e in screen().select(".update span")],
+                         [feed.VERSION, feed.ACCEPTED, "Updated"])
+        self.assertIn("Following (0)", screen("?view=saved", other).text)
+        self.assertFalse(screen(browser=other).select(".update"))
+        self.assertEqual(guest.send(feed.BASE)[0], 303)
+        self.assertIn(guest.send("/api/following?url=" + walk.READ, prefix="/edit")[0], (401, 403))
+        for (_, title, url), expected in zip(feed.TARGETS, ([feed.ACCEPTED, "Updated"], ["Updated"], [])):
+            submit("saved", "Unfollow " + title, url)
+            self.assertEqual([e.text for e in screen().select(".update span")], expected)
+        self.assertIn("Following (0)", screen().text)
 
     def test_step4_released_paragraph_and_private_decision(self):
         f = self.fixture("step4")

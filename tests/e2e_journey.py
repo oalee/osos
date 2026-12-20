@@ -83,7 +83,7 @@ https://127.0.0.1:9443 {
 def configuration(step, work):
     # Only the named rehearsal has an exact set of switches. Fail closed if
     # the prose or the registry changes. Never inherit live roots or flags.
-    if step not in ("step1", "step2", "step4"):
+    if step not in ("step1", "step2", "step4", "step5"):
         raise ValueError("Unknown rehearsal")
     plan = (ROOT / "docs/design/opening-plan.md").read_text()
     order = plan.split("## Recommended opening order\n", 1)[1]
@@ -104,10 +104,16 @@ def configuration(step, work):
         if "`features.error_pilot`" not in pilot or "only switch needed" not in pilot:
             raise ValueError("Review the opening plan before running step4")
         enabled.add("error_pilot")
+    extra = {}
+    if step == "step5":
+        if "Try private follows" not in order or "| `following` | off | FOLLOW-01" not in plan:
+            raise ValueError("Review the opening plan before running step5")
+        enabled.add("following")
+        extra["follow_release_api"] = str(work / "public/api")
     registry = json.loads((ROOT / "editor/config.json").read_text())["features"]
     if not enabled <= registry.keys():
         raise ValueError("Missing rehearsal switch")
-    return dict(signup="open", features={key: key in enabled for key in registry},
+    return dict(**extra, signup="open", features={key: key in enabled for key in registry},
                 osos_root=str(work / "repo"), review_dir=str(work / "review"),
                 roots=[dict(label=k, path=str(work / "repo/site/projects" / v["slug"]))
                        for k, v in papers.items()],
@@ -487,7 +493,7 @@ def error_journey(participant, capture, stage):
     capture(reader, "accepted-receipt")
 
 
-def journey(browser, width, theme, manuscript, *, step2_store=None, step4_release=None, keys=False):
+def journey(browser, width, theme, manuscript, *, step2_store=None, step4_release=None, step5=False, keys=False):
     from playwright.sync_api import expect
     from say.request_guard import PRIVATE_DETAIL
 
@@ -511,7 +517,10 @@ def journey(browser, width, theme, manuscript, *, step2_store=None, step4_releas
         nonlocal count
         count += 1
         assert page.evaluate("innerWidth") == width
-        if step4_release:
+        if step5:
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), name
+            check_names(page, name)
+        elif step4_release:
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), name
             assert page.evaluate("matchMedia('(prefers-color-scheme: dark)').matches") == (theme == "dark")
             # papers.css inherits its palette from topbar.css. An absent
@@ -525,6 +534,10 @@ def journey(browser, width, theme, manuscript, *, step2_store=None, step4_releas
 
     if step4_release:
         return error_journey(participant, capture, step4_release)
+
+    if step5:
+        import e2e_step5
+        return e2e_step5.journey(participant, capture, signup, WORK / "public", ORIGIN)
 
     if step2_store:
         import e2e_step2
@@ -651,7 +664,7 @@ def run(step, width, theme, mode=""):
             def stage(text, version):
                 release(store, theme, text, version)
             journey(browser, width, theme, manuscript, keys=mode == "keys",
-                    step2_store=store if step == "step2" else None,
+                    step5=step == "step5", step2_store=store if step == "step2" else None,
                     step4_release=stage if step == "step4" else None)
         except Exception:
             # Keep the original assertion even if a page itself has crashed.

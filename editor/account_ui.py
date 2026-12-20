@@ -694,7 +694,8 @@ def page(request, route, store, api_error):
     elif action == "following":
         if not for_you.enabled(store, user):
             return request.send(404, {})
-        title = t("Following")
+        import inbox
+        title = t("Following") if inbox.available(store, user) else t("For you")
         body = for_you.screen(store, user, route.query, t, csrf(nonce, session, action), api_error)
         body += link("", settings)
     elif action == "invitations":
@@ -888,7 +889,7 @@ def page(request, route, store, api_error):
         if any(owner_invites.papers(store, user)):
             body += link("invitations", t("Paper invitations", "دعوت به همکاری در مقاله")) + " · "
         if for_you.enabled(store, user):
-            body += link("following", t("Following")) + " · "
+            body += link("following", t("Following") if has_inbox else t("For you")) + " · "
         for room in writing.available(store, user):
             if room["role"] == "co_writer":
                 section = room["id"].rsplit("/", 1)[-1]
