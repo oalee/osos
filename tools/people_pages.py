@@ -15,6 +15,8 @@ sys.path.insert(0, HERE)
 ROOT = os.path.dirname(HERE)
 import items_index as items
 import people_index
+import science_profiles
+import time_view
 import profile_work
 import people_of_science as pos  # noqa: E402
 from history_timeline import dg, num, wrap, gap_years, wiki_title, GAP_MIN  # noqa: E402
@@ -47,7 +49,7 @@ def alt(tail):
            '<link rel="alternate" hreflang="x-default" href="%s/en/%s">' % (SITE_URL, tail)
 
 
-def page(lg, title, desc, tail, body):
+def page(lg, title, desc, tail, body, *, draft=False):
     return """<!DOCTYPE html>
 <html lang="%s" dir="%s">
 <head>
@@ -65,7 +67,8 @@ def page(lg, title, desc, tail, body):
 %s
 </main>
 </body></html>
-""" % (lg, "rtl" if lg == "fa" else "ltr", e(title), e(desc), SITE_URL, lg, tail, alt(tail), body)
+""" % (lg, "rtl" if lg == "fa" else "ltr", e(title), e(desc), SITE_URL, lg, tail,
+       '<meta name="robots" content="noindex">' if draft else alt(tail), body)
 
 
 def members(dist):
@@ -136,11 +139,12 @@ def timeline(lg, d):
               f'data-empty="{tr("Nothing matches these filters.")}"></p>')
     pager = (f'<nav class="item-pages" hidden aria-label="{e(W["contributions"])}"><button type="button">{tr("Previous")}</button>'
              f'<button type="button">{tr("Next")}</button></nav>')
-    return ('<h1 class="ol-h1">%s</h1><p class="lead ol-lead">%s</p>'
+    heading = '<h2>%s</h2>' if lg == "en" else '<h1 class="ol-h1">%s</h1>'
+    return (heading % e(W["title"]) + '<p class="lead ol-lead">%s</p>'
             '%s<nav aria-label="%s"><h2 class="pjump">%s</h2><ul class="pchips">%s</ul></nav>'
             '%s<ol class="plist" aria-label="%s">%s</ol>%s<p class="lhonest">%s</p>'
             '<script defer src="/assets/osos-people.js"></script>'
-            % (e(W["title"]), e(W["lead"]), names_index(lg, W, d)+controls, e(W["pick_year"]), e(W["jump"]), reset+chips, status,
+            % (e(W["lead"]), names_index(lg, W, d)+controls, e(W["pick_year"]), e(W["jump"]), reset+chips, status,
                e(W["contributions"]), "".join(parts),
                pager,
                re.sub(r"(claude-[a-z0-9-]+)", r"<bdi>\1</bdi>", e(W["draft"]))))
@@ -194,7 +198,7 @@ def src_links(lg, d, keys, latin):
     return out
 
 
-def profile(lg, d, dist, p, order, probs=()):
+def profile(lg, d, dist, p, order, probs=(), moments=""):
     W = d["words"][lg]
     latin = d.get("latin") or []
     t = lambda v: wrap(lg, v[lg], latin)
@@ -240,7 +244,7 @@ def profile(lg, d, dist, p, order, probs=()):
             '<section class="psec"><h2>%s</h2><ol class="pcontrib">%s</ol></section>%s'
             '<section class="psec"><h2>%s</h2><ul class="plinks">%s</ul></section>'
             '<p class="pnote">%s</p><p class="pnote">%s</p><p class="pnote">%s</p>%s'
-            % (lg, e(W["back"]), t(p["name"]), also, t(p["added"]), '<dl class="pfacts">%s</dl>' % facts if facts else "", e(W["contributions"]), "".join(cs), nk,
+            % (lg, e(W["back"]), t(p["name"]), also, t(p["added"]), '<dl class="pfacts">%s</dl>' % facts if facts else "", e(W["contributions"]), "".join(cs), moments + nk,
                e(W["sources"]), "".join("<li>%s</li>" % x for x in src_links(lg, d, p["sources"], latin)),
                e(W["written_by_others"]), e(W["no_portrait"]), re.sub(r"(claude-[a-z0-9-]+)", r"<bdi>\1</bdi>", e(W["draft"])), nav))
     return page(lg, re.sub(r"<[^>]+>", "", p["name"][lg]) + " · " + W["title"], p["added"][lg], "people/%s/" % p["id"], body)
@@ -315,6 +319,24 @@ def search_entries(dist, d):
     return len(d["people"])
 
 
+def science_pages(lg, d, emit, members):
+    if not time_view.profiles_enabled(lg):
+        return {}
+    history = time_view.load()
+    sections = science_profiles.sections(history, lg)
+    reserved = {p["id"] for p in members + d["people"]}
+    words = history["words"][lg]
+    for slug, names in history["profile_names"].items():
+        if slug in reserved or not re.fullmatch("[a-z][a-z0-9-]*", slug):
+            raise ValueError("Invalid or reserved science profile")
+        tail = f"people/{slug}/"
+        body = (f'<!-- OSOS timeline profile --><p class="crumb"><a href="/{lg}/{time_view.SLUG}/">'
+                f'{e(words["title"])}</a></p><h1>{e(names[lg])}</h1>'
+                f'<p class="pnote">{e(words["draft"])}</p>{sections[slug]}')
+        emit(f"/{lg}/{tail}", page(lg, names[lg], words["title"], tail, body, draft=True))
+    return sections
+
+
 def build(dist):
     errs = pos.check()
     if errs:
@@ -342,7 +364,7 @@ def build(dist):
                 continue
             with path.open() as src:
                 head = src.read()
-            if "<!-- OSOS scoped list -->" in head or "<!-- OSOS member profile -->" in head:
+            if "<!-- OSOS timeline profile -->" in head or "<!-- OSOS scoped list -->" in head or "<!-- OSOS member profile -->" in head:
                 old.add(path)
                 if "data-scoped" in head:
                     old.update(path.parent/name for name in ("rows.json", "labels.json"))
@@ -355,6 +377,7 @@ def build(dist):
             old.discard(target)
             items.write(Path(dist), url, text)
 
+        sections = science_pages(lg, d, emit, mem)
         for member in mem:
             handle = member["id"]
             if not re.fullmatch(r"[a-z][a-z0-9-]*", handle) or handle in order:
@@ -366,7 +389,7 @@ def build(dist):
                 path.unlink()
         for p in d["people"]:
             os.makedirs(os.path.join(base, p["id"]), exist_ok=True)
-            open(os.path.join(base, p["id"], "index.html"), "w", encoding="utf-8").write(profile(lg, d, dist, p, order, probs))
+            open(os.path.join(base, p["id"], "index.html"), "w", encoding="utf-8").write(profile(lg, d, dist, p, order, probs, sections.get(p["id"], "")))
             n += 1
     api(dist, d)
     nw = wiki_lines(dist, d)

@@ -480,7 +480,9 @@ def label(lang, value):
         return local(AREAS[value],'title',lang)
     word = LABELS.get(value, value.replace('-', ' ').capitalize() if value.islower() else value)
     if lang != 'fa':
-        return word
+        return {'Pinned by the steward': 'Pinned by the maintainer',
+                'On this device': 'Bookmarks in this browser',
+                'Browse by area': 'Areas'}.get(word, word)
     translations = catalog('items')
     if word in translations:
         return translations[word]
@@ -688,11 +690,11 @@ def options(rows,lang):
     return {k:v for k,v in choices.items() if v}
 
 
-def filter_controls(search,directory,tr):
+def filter_controls(search,directory,tr,lang):
     return (f'<div hidden class="item-filter"><input name="q" type="search" placeholder="{search}" aria-label="{search}">'
             f'<button class="mobile" id="filter">{tr("Filter")}</button><div id="options"></div></div>'
             f'<dialog aria-label="{tr("Filter")}"><button id="apply">{tr("Show results")}</button></dialog>'
-            f'<div id="chips"></div><a class="browse" href="{directory}">{tr("Browse by")}</a>')
+            f'<div id="chips"></div><a class="browse" href="{directory}">{tr("All filters" if lang == "en" else "Browse by")}</a>')
 
 
 def lists(dist, rows, lang, name, totals, preview=False):
@@ -707,7 +709,7 @@ def lists(dist, rows, lang, name, totals, preview=False):
     cutoff = str(today-timedelta(days=CONFIG['recent_days']-1))
     choices = options(rows,lang)
     sort = {k:tr(v) for k,v in SORT_WORDS.items()}
-    tab_words = {k:tr(k) for k in TABS}
+    tab_words = {k:browse_ui.tab_label(lang,name,k) for k in TABS}
     tab_urls = {k:base if k=='open' else directory+'tab/'+k+'/' for k in TABS}
     header = browse_ui.heading(lang,name,totals)
     intro = browse_ui.static_guide(lang,name,rows,choices)
@@ -744,7 +746,7 @@ def lists(dist, rows, lang, name, totals, preview=False):
     tools = ''
     if has_rows:
         tools = browse_ui.filters(lang,choices,base,base+'?map=1')
-        tools += f'<a class="browse" href="{directory}">{tr("Browse by")}</a>'
+        tools += f'<a class="browse" href="{directory}">{tr("All filters" if lang == "en" else "Browse by")}</a>'
     by_tab = {k:[] for k in TABS}
     buckets = defaultdict(list)
     for r in rows:
@@ -909,6 +911,9 @@ def item_page(dist,r,d,lang,source,discuss=False):
                    check='check', fa='translate', owner='maintain')
     area_url = base+'browse/area/'+r['area']+'/'
     back = '<nav class="item-back">'+anchor(area_url,label(lang,name)+' › '+label(lang,r['area']))+'</nav>'
+    if lang == 'en':
+        back = (f'<nav class="item-back"><a href="{base}" data-return="{tr("Back to results")}">'
+                +tr(name)+'</a> · '+anchor(area_url,label(lang,r['area']))+'</nav>')
     people = [tr(x) for x in d['people']]
     credits = [tr('Raised by')+' '+p for p in people]
     ai = byline(r,lang)
@@ -935,7 +940,10 @@ def item_page(dist,r,d,lang,source,discuss=False):
     if kind in LISTS.values():
         feed = anchor(f'/{lang}/feeds/{item_feeds.item_name(r)}.atom',tr('By feed')) if item_feeds.eligible(r) else ''
         actions += f' <button hidden data-save-item="{url}" data-label="{esc(title)}"></button>'
-        actions += (f'<details data-search-ignore><summary>{tr("Follow")}</summary>'
+        note = ''
+        if lang == 'en':
+            note = '<p class="follow-note">'+tr('Your choice is saved in this browser. Check Following on the list for changes.')+'</p>'
+        actions += (f'<details data-search-ignore><summary>{tr("Follow")}</summary>{note}'
                     f'<button hidden data-follow="{r["url"]}" data-version="{item_feeds.revision(r)}"></button> '
                     +feed+' '+anchor(f'/{lang}/feeds/site.atom',tr('Follow site'))+'</details>')
     else:

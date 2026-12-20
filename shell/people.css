@@ -143,3 +143,21 @@
 .directory .profile-empty a{display:flex;font-weight:600}
 .directory .profile-tools+header .account-badge{max-width:100%;overflow-wrap:anywhere}
 .directory .profile-tools+header,.directory .profile-paths{overflow-wrap:anywhere}
+.pmoments{list-style:none;padding:0;margin:18px 0;overflow-wrap:anywhere}
+.pmoments>li{margin-inline-start:6px;-webkit-border-start:2px solid var(--ob-line);border-inline-start:2px solid var(--ob-line);padding:0 16px 20px}
+.pmoments .pyear:before{content:"";display:inline-block;margin:0 6px;margin-inline:-22px 12px;width:10px;height:10px;border-radius:50%;background:var(--ob-accent)}
+.pmoments h3,.pmoments p{margin:0 0 8px}
+.pmoments ul{padding-inline-start:20px}
+.pmoments ul li{margin-block:8px}
+
+.directory .people-sections{max-width:none;margin-block-end:12px}
+.directory .people-sections .item-nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0}
+.directory .people-sections a{white-space:normal;justify-content:start;flex:none}
+.people-sections~#members>h2,.people-sections~#science>h2{font-size:22px;margin:0 0 8px}
+.directory .people-sections~#science{width:100%;min-width:0;margin-inline:0}
+.directory .people-sections~:is(#members,#science){scroll-margin-block-start:13rem}
+.directory:not(:has(#science:target,#science :target)) .people-sections a[href$="#members"],
+.directory:has(#science:target,#science :target) .people-sections a[href$="#science"]{
+  border-color:currentColor;font-weight:650;color:var(--blue)}
+.people-sections~#science .pbody summary{max-width:100%;white-space:normal}
+.people-sections~#science .pwork{min-width:0;display:block}

@@ -74,7 +74,7 @@ function broadcastJson(d, o) { const s = JSON.stringify(o); for (const ws of d.c
 function schedule(d, ms = WRITE_MS) { clearTimeout(d.timer); d.timer = setTimeout(() => write(d).catch(() => {}), ms); }
 /** A document with nobody in it is dropped only after its text has reached the file. */
 function dropIfIdle(d) {
-  if (d.conns.size || d.dirty.size || docs.get(d.id) !== d) return;
+  if (d.conns.size || d.dirty.size || d.flushes?.size || docs.get(d.id) !== d) return;
   clearInterval(d.diskTimer); clearTimeout(d.timer); d.ydoc.destroy(); docs.delete(d.id);
 }
 
@@ -88,6 +88,11 @@ async function watchDisk(d) {
 async function write(d, outside = false) {
   if (d.writing) { d.again = true; return; }
   d.writing = true;
+  // A flush arriving during this write belongs to the NEXT snapshot. Keep
+  // only the latest request per socket, including across rapid Ctrl+S presses.
+  const flushes = d.flushes;
+  d.flushes = new Map();
+  let saved = false;
   try {
     const text = d.ytext.toString(), uids = [...d.dirty];
     d.dirty.clear(); // edits during the request belong to the next batch
@@ -101,15 +106,19 @@ async function write(d, outside = false) {
         d.base = { text: r.text, version: r.version };
         const who = r.by ? `Changed by ${r.by}.` : 'Changed outside the editor.';
         broadcastJson(d, { type: 'banner', text: r.conflict ? 'Your text and a change made outside the editor overlapped; both were kept. Please read it through.' : who });
-      } else { d.again = true; }   // typing went on meanwhile: keep the old base, the next write merges again
+      } else { d.again = true; return; }   // typing went on meanwhile: keep the old base, the next write merges again
     } else d.base = { text, version: r.version };
     d.fails = 0;
+    saved = true;
     broadcastJson(d, { type: 'saved', t: Date.now(), version: r.version });
   } catch (e) {
     d.fails++; console.error('write failed', d.id, e.message, '(retry', d.fails + ')');
     schedule(d, Math.min(30000, 1000 * 2 ** d.fails));   // the text stays in memory and in the browsers; try again with backoff
     throw e;
   } finally {
+    for (const [ws, request] of flushes || []) {
+      send(ws, JSON.stringify({ type: 'flushed', request, error: !saved }));
+    }
     d.writing = false;
     if (d.again) { d.again = false; schedule(d, 100); }
     else if (!d.fails) dropIfIdle(d);
@@ -162,7 +171,20 @@ function connect(ws, d, user, access) {
   if (aw.size) { const e = encoding.createEncoder(); encoding.writeVarUint(e, MSG_AWARENESS); encoding.writeVarUint8Array(e, awarenessProtocol.encodeAwarenessUpdate(d.awareness, [...aw.keys()])); send(ws, encoding.toUint8Array(e)); }
   function receive(data, isBinary) {
     try {
-      if (!isBinary) { const o = JSON.parse(data.toString()); if (o.type === 'flush') write(d).then(() => ws.send(JSON.stringify({ type: 'flushed' }))).catch(() => ws.send(JSON.stringify({ type: 'flushed', error: true }))); return; }
+      if (!isBinary) {
+        const o = JSON.parse(data.toString());
+        if (o.type === 'flush') {
+          const request = Number.isSafeInteger(o.request) ? o.request : undefined;
+          if (o.automatic && !d.writing && !d.dirty.size && d.base.text === d.ytext.toString()) {
+            send(ws, JSON.stringify({ type: 'flushed', request }));
+          } else {
+            (d.flushes ||= new Map()).set(ws, request);
+            clearTimeout(d.timer);
+            write(d).catch(() => {});
+          }
+        }
+        return;
+      }
       const dec = decoding.createDecoder(new Uint8Array(data)); const t = decoding.readVarUint(dec);
       if (t === MSG_SYNC) {
         const enc = encoding.createEncoder(); encoding.writeVarUint(enc, MSG_SYNC);

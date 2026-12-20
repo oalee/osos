@@ -2,7 +2,8 @@
 """The About hub, /en/about/ and /fa/about/ (docs/SYSTEM-REDESIGN-2026-12-17.md slice 2). Words: site/about.yml; styles: shell/vision.css
 (its .vz-doors cards) plus shell/about.css. Usage: about_page.py DIST  (build hook tools/build_hooks/about-page.sh).
 The old governance text now lives at /en/governance/ (site/governance.md). AI draft, not reviewed by a person."""
-import html, os, shutil, sys
+import html, os, re, shutil, sys
+from pathlib import Path
 import yaml
 import field
 
@@ -30,7 +31,7 @@ PAGE = """<!DOCTYPE html>
 <h1>%(h1)s</h1>
 <p class="vz-lead">%(lead)s</p>
 <section class="ab-group"><h2>%(runs)s</h2><p>%(maintainer)s</p>
-<a href="/%(lang)s/governance/">%(rules)s</a></section>
+%(rules)s</section>
 %(groups)s
 <p class="ab-note ai-line">%(note)s</p>
 </main>
@@ -44,19 +45,43 @@ def group(g):
     return '<section class="ab-group"><h2>%s</h2><ul class="vz-doors">%s</ul></section>' % (E(g["h"]), li)
 
 
+def historical_intro(source, words, enabled):
+    """Keep the original reader and its fragments intact on incremental builds."""
+    marker = '<!-- earlier tour -->'
+    source = re.sub(marker + '.*?' + marker, '', source, flags=re.S)
+    if not enabled:
+        return source
+    notice = f'''{marker}<aside lang="en" dir="ltr" data-pagefind-ignore>
+<strong>{E(words["title"])}</strong> · <a href="/en/about/">{E(words["current"])}</a>
+<p>{E(words["note"])}</p>
+<a href="/en/case/wlf-propaganda/">{E(words["case"])}</a> ·
+<a href="#follow-h">{E(words["path"])}</a></aside>{marker}'''
+    return re.sub(r'<main\b[^>]*>', lambda m: m[0] + notice, source, count=1)
+
+
+def page(t, lang):
+    fa = lang == "fa"
+    return PAGE % dict(lang=lang, dir="rtl" if fa else "ltr", olang="en" if fa else "fa", title=E(t["title"]), desc=E(t["lead"]), kicker=E(t["kicker"]), h1=E(t["h1"]),
+                       runs=E(t["runs"]), rules=f'<a href="/fa/governance/">{E(t["rules"])}</a>' if fa else "",
+                       maintainer=E(t["maintainer"]).format(name="<bdi>" + E(field.profile_name()) + "</bdi>"),
+                       lead=E(t["lead"]), groups="".join(group(g) for g in t["groups"]), note=E(t["more_note"]),
+                       font='<link rel="stylesheet" href="/assets/vazirmatn.css">\n' if fa else "")
+
+
 def build(dist):
-    cfg = yaml.safe_load(open(os.path.join(ROOT, "site", "about.yml"), encoding="utf-8"))
+    cfg = yaml.safe_load((Path(ROOT) / "site/about.yml").read_text(encoding="utf-8"))
+    old = Path(dist) / "en/about-osos/index.html"
+    if old.is_file():
+        source = old.read_text(encoding="utf-8")
+        revised = historical_intro(source, cfg["en"]["history"], os.getenv("OSOS_ABOUT_HISTORY") == "1")
+        if revised != source:
+            old.write_text(revised, encoding="utf-8")
     os.makedirs(os.path.join(dist, "en", "_app"), exist_ok=True)
     shutil.copy(os.path.join(ROOT, "shell", "about.css"), os.path.join(dist, "en", "_app", "about.css"))
     for lang in ("en", "fa"):
         if not os.path.isdir(os.path.join(dist, lang)):
             continue
-        t = cfg[lang]; fa = lang == "fa"
-        out = PAGE % dict(lang=lang, dir="rtl" if fa else "ltr", olang="en" if fa else "fa", title=E(t["title"]), desc=E(t["lead"]), kicker=E(t["kicker"]), h1=E(t["h1"]),
-                          runs=E(t["runs"]), rules=E(t["rules"]),
-                          maintainer=E(t["maintainer"]).format(name="<bdi>" + E(field.profile_name()) + "</bdi>"),
-                          lead=E(t["lead"]), groups="".join(group(g) for g in t["groups"]), note=E(t["more_note"]),
-                          font='<link rel="stylesheet" href="/assets/vazirmatn.css">\n' if fa else "")
+        out = page(cfg[lang], lang)
         d = os.path.join(dist, lang, "about"); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(out)
         print("about_page: /%s/about/" % lang)

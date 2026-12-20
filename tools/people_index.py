@@ -262,9 +262,15 @@ def directory(emit, lang, members, science, timeline):
              (agent_url, t("AI agents", "عامل‌های هوش مصنوعی"), len(agents)),
              (base+"#science", w["title"], len(science["people"]))]
     def switch(selected):
-        return f'<nav class="item-nav" aria-label="{e(items.label(lang,"Browse"))}">' + "".join(
-            f'<a href="{url}"'+(' aria-current="page"' if i == selected else '')+
-            f'>{e(title)} {items.number(count, lang)}</a>' for i, (url, title, count) in enumerate(kinds))+"</nav>"
+        links = []
+        for i, (url, title, count) in enumerate(kinds):
+            if lang == "en" and i == 1 and not count and selected != i:
+                continue
+            current = ' aria-current="page"' if i == selected else ''
+            if lang == "en" and not selected:
+                current = ''  # In-page links. The active section depends on the fragment.
+            links.append(f'<a href="{url}"{current}>{e(title)} {items.number(count, lang)}</a>')
+        return f'<nav class="item-nav" aria-label="{e(items.label(lang,"Browse"))}">' + "".join(links)+"</nav>"
 
     extra = ""
     if tests:
@@ -282,15 +288,23 @@ def directory(emit, lang, members, science, timeline):
             choices["role"].update({items.slugify(k): names.get(k, k.upper()) for k in roles(p)})
             choices["project"].update({q["slug"]: items.local(q, "title", lang) for q in p.get("projects", [])})
         heading = switch(selected)+f'<h1 class="ol-h1">{e(kinds[selected][1])}</h1>'
+        page_head = ""
+        title = kinds[selected][1]
+        if lang == "en" and not selected:
+            title = t("People")
+            page_head = f'<header class="people-sections"><h1 class="ol-h1">{title}</h1>{switch(0)}</header>'
+            heading = f'<h2>{kinds[0][1]}</h2>'
+            if not rows:
+                heading += '<p>' + t("Only members who choose a public profile appear here.") + '</p>'
         keys = ("active", "reviewers", "new", "all") if not selected else ("all",)
         active = len(rows) >= 13 and any("active" in r["tabs"] for r in rows)
-        lists(emit, lang, url, kinds[selected][1], heading, rows, keys,
-              "active" if active else "all", choices, extra="" if selected else extra,
-              timeline="" if selected else switch(2)+timeline)
+        lists(emit, lang, url, title, heading, rows, keys,
+              "active" if active else "all", choices, page_head=page_head, extra="" if selected else extra,
+              timeline="" if selected else (timeline if lang == "en" else switch(2)+timeline))
 
 
 def lists(emit, lang, base, title, heading, rows, keys, default, choices, *,
-          extra="", timeline="", overview="", noindex=False):
+          extra="", timeline="", overview="", noindex=False, page_head=""):
     """Static tab, page and single-filter URLs plus the ITEMS-02 client for combined queries."""
     names = labels(lang)
     t = words(lang)
@@ -318,6 +332,11 @@ def lists(emit, lang, base, title, heading, rows, keys, default, choices, *,
         empty.update(overview=t("No public changes or comments yet.") if rows else t("No work in this edition yet. Help check a claim or suggest a correction."), accepted=t("No accepted changes yet."),
                      comments=t("No public comments yet."), projects=t("No public projects yet."),
                      papers=t("No public papers yet."))
+    elif lang == "en":
+        empty.update(active=t("No listed members have been active this month."),
+                     reviewers=t("No reviewers or maintainers have a public profile here yet."),
+                     new=t("No listed members joined this month."),
+                     all=t("No public member profiles yet.") if page_head else t("No AI agents are listed yet."))
     elif profile:
         empty["overview"] = t("No recent changes or comments.", "تغییر یا نظر تازه‌ای نیست.")
     ui = ["Filter", "More filters", "Show results", "Sort", "Search", "Clear filters", "See all", "Copied",
@@ -329,7 +348,7 @@ def lists(emit, lang, base, title, heading, rows, keys, default, choices, *,
                empty=empty, words={k: tr(k) for k in ui}, totals={k: len(v) for k,v in by_tab.items()}, facets=facets)
     search = t("Search this work", "جست‌وجو در کارها") if profile else t(
         "Search names and profile texts", "جست‌وجو در نام‌ها و متن نمایه‌ها")
-    controls = items.filter_controls(search, browse, tr) if rows else ""
+    controls = items.filter_controls(search, browse, tr, lang) if rows else ""
     if emit and rows:
         emit(base+"labels.json", items.dump(cfg))
         emit(base+"rows.json", items.dump(rows))
@@ -342,13 +361,15 @@ def lists(emit, lang, base, title, heading, rows, keys, default, choices, *,
             params["tab"] = tab
         navigation = ""
         for key in keys:
+            if page_head and not by_tab[key] and key != tab:
+                continue
             count = "" if key == "overview" else f" <span>{number(len(by_tab[key]))}</span>"
             current = ' aria-current="page"' if key == tab else ""
             navigation += f'<a data-tab="{key}" href="{urls[key]}"{current}>{tabs[key]}{count}</a>'
         top = heading
         if overview and lang == "en":
             top += '<div data-overview'+(' hidden' if tab != "overview" else '')+'>'+overview+'</div>'
-        if rows or not profile or lang != "en" or tab != "overview":
+        if rows or (not page_head and (not profile or lang != "en" or tab != "overview")):
             top += f'<nav class="item-tabs" aria-label="{e(title)}">{navigation}</nav>'+controls
         if caption:
             top += '<p class="selection">'+e(caption)+" "+items.anchor(urls[tab], tr("Clear filters"))+"</p>"
@@ -374,7 +395,7 @@ def lists(emit, lang, base, title, heading, rows, keys, default, choices, *,
                     f'<div id="paging">{nav}</div></div>')
             if timeline and page(n) == base:
                 body += f'<div class="people science" id="science">{timeline}</div>'
-            html = document(lang, title, page(n), body, noindex or page(n) != base)
+            html = document(lang, title, page(n), page_head + body, noindex or page(n) != base)
             if not emit:
                 return html
             emit(page(n), html)
@@ -385,7 +406,7 @@ def lists(emit, lang, base, title, heading, rows, keys, default, choices, *,
         pages(by_tab[tab], urls[tab], tab)
     if not rows:
         return
-    links = heading+items.anchor(base, tr("Clear filters"))
+    links = page_head+heading+items.anchor(base, tr("Clear filters"))
     for key, options in {**choices, "sort": sort}.items():
         if not options:
             continue

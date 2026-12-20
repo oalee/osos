@@ -83,6 +83,7 @@ body:has(.ob-foot) footer.bar .sitenav{display:none}
   .ob-dock a{min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 8px;color:var(--ob-text);text-decoration:none;font-weight:550}
   .ob-dockrow{flex:1 1 auto;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;}
   .ob-dockrow::-webkit-scrollbar{display:none}
+  .ob-dock > .ob-contribute{flex:none;border-inline-start:1px solid var(--ob-line);color:var(--ob-accent);font-weight:700}
   .ob-dockrow a{flex:1 0 auto;min-width:44px;padding:0;white-space:nowrap}
   /* Give longer labels their natural width and share spare space. */
   .ob-dockrow:not(:lang(fa)){font-size:clamp(11px,3.1vw,14px)}
@@ -247,6 +248,11 @@ html:root{scroll-padding-block:var(--ob-top,56px) var(--ob-bottom,0px)}
 #all-results .ob-t{display:block;font-weight:650;text-decoration:underline}
 #all-results .ob-s{display:block;color:var(--ink);font-size:1rem;margin-block:4px;line-height:1.45}
 #all-results .ob-w{display:block;color:var(--muted);font-size:.875rem}
-@media(min-width:760px){
-  #all-query+.item-tabs{flex-wrap:wrap}
+#search-kind{display:none;min-height:44px;padding:8px 12px;border:1px solid var(--blue);border-radius:8px;
+  background:var(--panel);font:inherit}
+#search-kind:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#search-kind+.item-tabs{flex-wrap:wrap}
+@media(max-width:759px){
+  #search-kind:not([hidden]){display:block;width:100%;margin-block-end:8px;font-weight:650;color:var(--blue)}
+  #search-kind+.item-tabs{display:none}
 }

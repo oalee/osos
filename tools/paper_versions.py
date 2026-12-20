@@ -258,7 +258,7 @@ def compare_page(slug, title, old, new, rows):
     return (papers.tabs('/en/papers/') +
             f'<p class="rp-meta"><a href="{base}versions/">All versions</a> · <a href="{base}">The paper</a></p>'
             f'<h1>{esc(title)}: what changed from version {old["number"]} to version {new["number"]}</h1>'
-            f'<p class="rp-meta">{checks}</p>'
+            f'<p class="rp-meta">{checks}</p>' + papers.participation_note(base) +
             f'<p>Version {old["number"]} is from {day_words(old["day"])}, version {new["number"]} from {day_words(new["day"])}. '
             f'{summary} <ins>New words</ins> are underlined, <del>removed words</del> are struck through. '
             f'The text is English only.</p>' + citation(slug, new) +
@@ -335,7 +335,7 @@ def versions_page(slug, title, versions, label, fa=False):
         intro = (papers.tabs('/en/papers/') +
                  f'<p class="rp-meta"><a href="{base}">Back to the paper</a></p><h1>{esc(title)}: versions</h1>{note}'
                  '<p>Cite the numbered version you read. A version fixes the text on a given date. '
-                 'The paper and its PDF are English only.</p>')
+                 'The paper and its PDF are English only.</p>' + papers.participation_note(base))
     latest = 'تازه‌ترین پی‌دی‌اف' if fa else 'Latest PDF'
     download = f'<p><a href="/papers/{slug}/latest.pdf">{latest}</a></p>' if versions[-1].get('pdf_url') else ''
     return (intro + f'<ul class="pv-list">{"".join(rows)}</ul>' + download
