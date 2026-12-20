@@ -137,6 +137,15 @@
     });
   }
   const copy = /*WRITER_WORDS*/null;
+  // The English reader has a native disclosure and public routes already.
+  // Leave older manuscripts and their editor integration alone.
+  function choices(p) {
+    return p.nextElementSibling?.querySelector('.rp-choices');
+  }
+  function granted(menu) {
+    const status = menu.parentElement.querySelector('[data-granted]');
+    if (status) status.textContent = status.dataset.granted;
+  }
   async function paperWork(a, me, feed, box) {
     const lang = fa ? 'fa' : 'en', w = copy[lang];
     const query = '?paper=' + encodeURIComponent(slug);
@@ -188,7 +197,10 @@
     } else if (!feed) box.append(W.note);
     if (fa || (feed && !invited) || (work?.mode === 'copy' && bar.querySelector('[data-copy]'))) return;
     for (const p of document.querySelectorAll('#reading p[id^="p-"]')) {
-      const action = link(p, !invited ? w.takePart : work.mode === 'shared' ? w.editHere : w.proposeHere,
+      const menu = choices(p);
+      if (menu && !invited) continue;
+      if (menu) granted(menu);
+      const action = link(menu || p, !invited ? w.takePart : work.mode === 'shared' ? w.editHere : w.proposeHere,
         invited ? jump({ anchor: p.id }) : '/en/contribute/');
       action.className = 'pb-jump';
     }
@@ -198,7 +210,26 @@
     bar.dataset.suggestions = 'done';
     const lang = fa ? 'fa' : 'en', words = copy[lang];
     document.querySelectorAll('#reading p[id^="p-"]').forEach(p => {
+      const menu = choices(p);
+      if (menu && !allowed) return;
       const quote = p.textContent.trim();
+      const action = document.createElement('a');
+      if (allowed) {
+        action.href = '/edit/#' + new URLSearchParams({ suggest: slug, anchor: p.id, quote, lang });
+        action.textContent = words.suggest;
+        if (menu) {
+          action.className = 'pb-jump';
+          menu.prepend(action);
+          granted(menu);
+          return;
+        }
+      } else {
+        const wording = p.nextElementSibling?.querySelector('.rp-note a[href*="do=wording"]');
+        action.textContent = wording?.textContent || words.suggest + ' · ' + words.join;
+        action.href = wording?.href || '/' + lang + '/contribute/?' + new URLSearchParams({
+          do: 'wording', on: '/' + lang + '/papers/' + slug + '/#' + p.id
+        });
+      }
       const group = document.createElement('span');
       group.className = 'pb-suggest';
       const toggle = document.createElement('button');
@@ -207,13 +238,6 @@
       toggle.setAttribute('aria-label', words.menu);
       toggle.setAttribute('aria-expanded', 'false');
       toggle.onclick = () => toggle.setAttribute('aria-expanded', toggle.getAttribute('aria-expanded') !== 'true');
-      const action = document.createElement('a');
-      const wording = p.nextElementSibling?.querySelector('.rp-note a[href*="do=wording"]');
-      action.textContent = allowed ? words.suggest : wording?.textContent || words.suggest + ' · ' + words.join;
-      action.href = allowed ? '/edit/#' + new URLSearchParams({ suggest: slug, anchor: p.id, quote, lang })
-        : wording?.href || '/' + lang + '/contribute/?' + new URLSearchParams({
-          do: 'wording', on: '/' + lang + '/papers/' + slug + '/#' + p.id
-        });
       group.append(toggle, action);
       p.append(group);
     });
@@ -300,7 +324,7 @@
       suggestions(me?.proposals?.kind === 'paper' && me.proposals.slug === slug);
       if (feed) {
         reporting(a, feed.errors, false, true, me?.test_account);
-        W.note = fa ? 'ویرایش مقاله به دعوت نیاز دارد، اما گزارش خطا برای همه آزاد است.' :
+        if (!document.querySelector('.rp-note')) W.note = fa ? 'ویرایش مقاله به دعوت نیاز دارد، اما گزارش خطا برای همه آزاد است.' :
           'Editing requires an invitation. Anyone can report an error.';
       }
       var label = (a.propose_url.match(/#([^&]*)/) || [])[1]; label = label ? decodeURIComponent(label).split('/')[0] : '';
@@ -316,7 +340,7 @@
             const count = counts[p.id] || 0;
             const badge = document.createElement('span');
             badge.textContent = fa ? ' · گفت‌وگوهای باز ' + count : ' · ' + count + (count === 1 ? ' open thread' : ' open threads');
-            p.appendChild(badge);
+            (choices(p) || p).appendChild(badge);
           });
         }).catch(() => { /* Keep the paper readable without a session. */ });
       }
@@ -342,7 +366,9 @@
         var r = document.createElement('a'); r.className = 'pb-report'; r.textContent = W.report; r.title = W.reportTitle;
         r.href = base + '&q=' + encodeURIComponent(words) + '&raise=error&lang=' + (fa ? 'fa' : 'en');
         r.setAttribute('aria-label', W.reportTitle + ': ' + words.split(' ').slice(0, 5).join(' '));
-        p.appendChild(document.createTextNode(' ')); p.appendChild(r);
+        const target = choices(p) || p;
+        if (target !== p) granted(target);
+        target.appendChild(document.createTextNode(' ')); target.appendChild(r);
       });
     });
   }).catch(function () { suggestions(false); });

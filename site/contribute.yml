@@ -31,6 +31,34 @@ links:
   fa_page: "/fa/contribute/#plain"
 
 en:
+  reading:
+    browse: Read the latest draft or cite a dated version.
+    papers: All papers
+    contents: Sections
+    read: Read paper
+    formats: Formats and sources
+    more: Research links
+    activity: Activity
+    changed: This draft differs from version {n}. Use the PDF when citing it.
+    fixed: Version {n}
+    untagged: No fixed version to cite yet
+    compare: Compare v{old} and v{new}
+    cite: Cite version {n}
+    ai: AI draft
+    unchecked: Not checked by a person
+    checked: Checked by a person
+    unknown: No record of a human check
+    access: Contribution options
+    contribute: Contribute
+    paragraph: Contribute to paragraph {n}
+    permalink: Link to paragraph {n}
+    link: Link
+    guide: Submissions are closed. These links explain the options.
+    members: Sign-in required
+    member: Members
+    reader: Open to readers
+    access_open: Open to you
+    paused: Reports paused
   paper_reports:
     reviews: Reviews
     results: Results
