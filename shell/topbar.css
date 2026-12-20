@@ -35,7 +35,7 @@ body>header.top{display:none!important}
 #osos-bar .ob-doors{display:flex;gap:2px;margin-inline-start:6px}
 #osos-bar .ob-door{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:var(--ob-text);text-decoration:none;font-weight:550}
 #osos-bar .ob-door:hover{background:var(--ob-accent-bg)}
-#osos-bar .ob-door[aria-current]{background:var(--ob-accent-bg);color:var(--ob-accent);font-weight:700}
+#osos-bar .ob-door[aria-current],#osos-bar .ob-contribute[aria-current]{background:var(--ob-accent-bg);color:var(--ob-accent);font-weight:700}
 #osos-bar .ob-add{min-height:44px;background:var(--ob-accent);border-color:var(--ob-accent);color:var(--ob-bg);font-weight:700}
 #osos-bar .ob-add:hover{background:var(--ob-accent);filter:brightness(1.1)}
 #osos-bar .ob-search{margin-inline-start:auto}
@@ -142,6 +142,11 @@ details.ob-design{font-size:14px;color:var(--ob-muted);border-bottom:1px solid v
   #osos-bar .ob-brand,#osos-bar .ob-btn,#osos-bar .ob-lang{flex:0 0 auto;white-space:nowrap}
   #osos-bar .ob-search{flex:1 1 160px;min-width:120px;margin-inline-start:auto}
 }
+@media (min-width:1280px) and (max-width:1440px){
+  #osos-bar{gap:6px}
+  #osos-bar .ob-door{padding-inline:9px}
+  #osos-bar .ob-btn{padding-inline:10px}
+}
 @media (min-width:761px) and (max-width:1279px){
   #osos-bar .ob-door{padding:0 10px;font-size:15px}
   #osos-bar .ob-searchbtn{display:inline-flex;justify-content:center;min-width:44px;padding:0;margin-inline-start:auto}
@@ -200,7 +205,8 @@ html:root{scroll-padding-block:var(--ob-top,56px) var(--ob-bottom,0px)}
   #osos-bar > .ob-contribute{font-size:14px}
 }
 
-#osos-bar .ob-account{flex:none}
+#osos-bar .ob-account{flex:none;display:flex;gap:4px}
+#osos-bar .ob-join-short{display:none}
 #osos-bar .ob-account summary{min-width:44px;justify-content:center;gap:6px;padding:4px;font-weight:700}
 #osos-bar .ob-account summary::-webkit-details-marker{display:none}
 #osos-bar .ob-account-links{position:absolute;inset-inline-end:10px;top:100%;display:grid;max-width:min(20rem,90vw);overflow-wrap:anywhere;padding:14px;background:var(--ob-panel);border:1px solid var(--ob-line);border-radius:10px;box-shadow:0 6px 24px #0002;z-index:1004}
@@ -208,6 +214,14 @@ html:root{scroll-padding-block:var(--ob-top,56px) var(--ob-bottom,0px)}
 @media(max-width:599px){
   #osos-bar{gap:3px;padding-inline:5px}
   #osos-bar .ob-account .ob-btn,#osos-bar .ob-lang{padding-inline:6px}
+}
+/* Keep both account links and the language switch on the 375px row. */
+@media(max-width:439px){
+  html:lang(en) #osos-bar .ob-brand{font-size:17px;margin-inline-end:0}
+  html:lang(en) #osos-bar .ob-account .ob-btn,html:lang(en) #osos-bar .ob-lang{
+    font-size:14px;min-width:44px;justify-content:center;padding-inline:4px}
+  html:lang(en) #osos-bar .ob-join-full{display:none}
+  html:lang(en) #osos-bar .ob-join-short{display:inline}
 }
 
 #osos-bar .ob-initial{display:grid;place-items:center;min-width:32px;height:32px;border-radius:50%;background:var(--ob-accent-bg)}
