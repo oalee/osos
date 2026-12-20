@@ -130,6 +130,8 @@ def matches(password, stored):
 def upgrade(db):
     import contributions
     contributions.upgrade(db)
+    import project_start
+    project_start.upgrade(db)
     db.execute("""CREATE TABLE IF NOT EXISTS account_settings(
         uid TEXT PRIMARY KEY REFERENCES accounts, renamed REAL, left_month TEXT, cleanup_pending INTEGER DEFAULT 0,
         preferences TEXT NOT NULL DEFAULT '{}')""")
@@ -230,7 +232,9 @@ def person(db, uid):
     roles = dict(db.execute("SELECT project,role FROM roles WHERE uid=?", (uid,)))
     blocked = [r[0] for r in db.execute("SELECT project FROM paper_blocks WHERE uid=?", (uid,))]
     # For unscoped calls never infer site authority from a paper role.
-    role = "author" if roles and set(roles.values()) <= {"maintainer", "author"} else (
+    # Maintaining a standalone project grants no platform or manuscript authority.
+    editor_roles = {k: v for k, v in roles.items() if not k.startswith("project:")}
+    role = "author" if editor_roles and set(editor_roles.values()) <= {"maintainer", "author"} else (
         "reviewer" if "reviewer" in roles.values() else "co_writer" if "co_writer" in roles.values() else "reader")
     u.update(account=handle, name=name, test=bool(test), blocked_papers=blocked,
              test_account=bool(test), role=role, roots=list(roles), roles=roles)

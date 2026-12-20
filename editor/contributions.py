@@ -1,4 +1,5 @@
 """Member intake. Automatic paper access never grants access to the shared editor."""
+from contextlib import nullcontext
 import json
 import os
 import secrets
@@ -89,7 +90,7 @@ def check_size(text):
         raise proposals.Refused("Please shorten the manuscript.", 413)
 
 
-def copy_budget(user, directory, text=None):
+def copy_budget(user, directory, text=None, *, transaction=None):
     """Reserve before creating a worktree or saving a changed member draft.
     The existing attempts ledger persists across restarts and discards.
     """
@@ -102,7 +103,7 @@ def copy_budget(user, directory, text=None):
             raise proposals.Refused("Storage is full. Keep a local draft.", 503)
     except OSError:
         raise proposals.Refused("Storage unavailable.", 503) from None
-    with accounts.connect(write=True) as db:
+    with (accounts.connect(write=True) if transaction is None else nullcontext(transaction)) as db:
         uid = user["id"]
         if not identity.person(db, uid):
             raise proposals.Refused("Account unavailable.", 403)
@@ -157,7 +158,7 @@ def admit(db, user, label, kind, payload, error, *, parent=None):
     first = not approved
     # Admission is per proposal. Only the server can attach a revision to
     # an already admitted proposal on the same private branch.
-    held = first or kind == "error" or (kind == "proposal" and parent is None)
+    held = first or kind in ("error", "project-start") or (kind == "proposal" and parent is None)
     if held and db.execute("SELECT count(*) FROM intake WHERE state='held'").fetchone()[0] >= QUEUE:
         raise error(503, "Review inbox full. Try again later.")
     if kind == "proposal" and db.execute("""SELECT 1 FROM intake WHERE uid=? AND project=?
