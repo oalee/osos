@@ -15,11 +15,12 @@ else:
 
 class Reading(HTMLParser):
     """Quote only visible text from the configured public build, never client HTML."""
-    def __init__(self, path):
+    def __init__(self, path, *, root=None):
         super().__init__()
         self.parts = {}
+        self.duplicates = set()
         self.current = None
-        root = Path(os.environ['OSOS_NOTE_PUBLIC']).resolve(strict=True)
+        root = root or Path(os.environ['OSOS_NOTE_PUBLIC']).resolve(strict=True)
         page = root / path.strip('/') / 'index.html'
         if page.resolve() != page or page.stat().st_size > 4_000_000:
             raise ValueError()
@@ -30,6 +31,8 @@ class Reading(HTMLParser):
         anchor = dict(attrs).get('id') or ''
         if tag == 'h1' or tag == 'p' and re.fullmatch('p-[a-z0-9-]+', anchor):
             self.current = '' if tag == 'h1' else anchor
+            if self.current in self.parts:
+                self.duplicates.add(self.current)
             self.parts[self.current] = ''
 
     def handle_data(self, data):

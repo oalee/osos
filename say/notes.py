@@ -142,7 +142,7 @@ def locked(path, write=False):
 
 def matches(rows, kind, place):
     return [r for r in rows if r.get('project') == 'note' and r.get('private') is True
-            and r['kind'] == kind and r['target'] == place
+            and not r.get('member_error') and r['kind'] == kind and r['target'] == place
             and r.get('status', 'sent') in ('sent','seen','review') and not r.get('returned')]
 
 
@@ -155,6 +155,12 @@ def append_private(path, lang, kind, place, values, *, pages=None, receipt_hash=
     """Write a private note after its form-specific validation and privacy check."""
     with locked(path, True) as rows:
         previous = matches(rows, kind, place)
+        if values.get("member_error"):
+            # Never group with anonymous notes or reveal other members' submissions.
+            previous = []
+            if any(r.get("member_error") and r.get("submitted_by") == values["submitted_by"]
+                   and r["target"] == place and r["status"] == "sent" for r in rows):
+                raise ValueError("Already reported")
         code = receipts.issue()
         prior = None
         if kind == 'code':
@@ -202,15 +208,23 @@ def persist(path, rows, row, prior):
     if prior:
         # A stale decision cannot match a new round's id or digest.
         rows[rows.index(prior)] = row
-        with tempfile.NamedTemporaryFile('w', dir=Path(path).parent, delete=False) as out:
-            try:
-                for item in rows:
-                    out.write(json.dumps(item) + '\n')
-                out.close()
-                os.replace(out.name, path)
-            finally:
-                Path(out.name).unlink(missing_ok=True)
+        replace_rows(path, rows)
         return
+    append_line(path, line)
+
+
+def replace_rows(path, rows):
+    with tempfile.NamedTemporaryFile('w', dir=Path(path).parent, delete=False) as out:
+        try:
+            for item in rows:
+                out.write(json.dumps(item) + '\n')
+            out.close()
+            os.replace(out.name, path)
+        finally:
+            Path(out.name).unlink(missing_ok=True)
+
+
+def append_line(path, line):
     fd = os.open(path, os.O_APPEND | os.O_CREAT | os.O_WRONLY | os.O_NOFOLLOW, 0o600)
     with os.fdopen(fd, 'a') as stream:
         stream.write(line)

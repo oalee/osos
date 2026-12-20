@@ -27,7 +27,7 @@ import writing
 SESSION = "__Host-osos_session"
 CSRF = "__Host-osos_form"
 SETUP = "__Host-osos_setup"
-ACTIONS = {"for-you", "data", "confirm", "login", "signup", "recover", "profile", "password", "delete", "logout", "everywhere",
+ACTIONS = {"errors", "for-you", "data", "confirm", "login", "signup", "recover", "profile", "password", "delete", "logout", "everywhere",
            "report", "inbox", "copy", "patch-code", "invitations", "contributions", "reports", "assistant", "following"}
 COPY = re.compile(r"/edit/\?do=copy&paper=([a-z0-9-]+)&lang=(en|fa)(?:#(p-[a-z0-9-]+-[1-9][0-9]*))?")
 
@@ -187,8 +187,11 @@ def invitation_info(setup, t):
 
 
 def destination(value, fallback, store=None):
+    import error_pilot
     if (value == "/edit/?lang=fa&paper=farsi-texts" and store
             and plain_texts.LABEL in getattr(store, "review_papers", {})):
+        return value
+    if store and features.enabled(store.cfg, "error_pilot") and error_pilot.DESTINATION.fullmatch(value):
         return value
     if value in ("/account/report/", "/account/report/?lang=fa"):
         return value
@@ -263,10 +266,14 @@ def copy_reader(shell, rows, fa):
 
 
 def page(request, route, store, api_error):
-    import account_data, assistant_drafts, journey_account, report_panel
+    import account_data, assistant_drafts, journey_account, report_panel, error_pilot
     if not accounts.enabled() or "Authorization" in request.headers:
         return request.send(404, {})
     action = route.path.removeprefix("/account/").rstrip("/")
+    if action == "errors":
+        error_pilot.space(store, api_error)
+        if route.path != error_pilot.ROUTE:
+            return request.send(404, {})
     if action == "following" and not features.enabled(store.cfg, "following"):
         return request.send(404, {})
     if action in ("data", "for-you") and request.command != "GET":
@@ -427,7 +434,7 @@ def page(request, route, store, api_error):
             return request.send(429, {})
         if not issued_link:
             return redirect(request, "/account/invitations/" + suffix)
-    elif request.command == "POST" and not suggested_handle:
+    elif request.command == "POST" and action != "errors" and not suggested_handle:
         if action == "signup" and setup and not form.get("invite"):
             form["invite"] = setup
         errors = []
@@ -498,6 +505,10 @@ def page(request, route, store, api_error):
         headers.append(set_cookie(CSRF, nonce, 3600))
     user = auth.user_for_cookie(session)
     if not codes and not user and action not in ("signup", "recover", "login"):
+        if action == "errors":
+            if request.command != "GET" or not error_pilot.DESTINATION.fullmatch(request.path):
+                return request.send(403, {})
+            return redirect(request, "/account/login/?" + urlencode({"next": request.path}), headers)
         if action == "report":
             query = urlencode({"lang": lang, "next": "/account/report/" + suffix})
             return redirect(request, "/account/login/?" + query, headers)
@@ -548,7 +559,14 @@ def page(request, route, store, api_error):
         return request.send(200, account_data.download(store, user, lang),
                             "application/json; charset=utf-8",
                             headers + [("Content-Disposition", 'attachment; filename="account.json"')])
-    if action == "for-you":
+    if action == "errors":
+        if request.command == "POST" and form.get("op") == "submit" and not request.allow_error_submission():
+            raise api_error(429, "Too many reports. Try again in a minute.")
+        title = t("Paper error reports")
+        target = ""
+        body = error_pilot.screen(store, user, session, route.query, form if request.command == "POST" else None,
+                                  t, form_html, api_error)
+    elif action == "for-you":
         summary = inbox_summary(store, user)
         if not summary:
             return request.send(404, {})
@@ -749,6 +767,8 @@ def page(request, route, store, api_error):
             sessions = db.execute("SELECT count(*) FROM sessions WHERE uid=? AND expires>unixepoch()", (user["id"],)).fetchone()[0]
         body = ''
         if not fa:
+            if features.enabled(store.cfg, "error_pilot"):
+                body += "<p>" + link("errors", t("Paper error reports")) + "</p>"
             body += '<p><a href="/en/contribute/">' + t("Find ways to contribute") + '</a></p>'
         body += '<p>' + t("Profile address") + ' · ' + marked(user["account"], user["test"], False, t) + '</p>'
         body += ('<nav class="sections"><a href="#profile">' + t("Profile") +
@@ -870,11 +890,12 @@ def page(request, route, store, api_error):
         switch += "&amp;" + urlencode({"next": target})
     navigation = "".join(f'<a href="/{lang}/{path}/">{label}</a>' for path, label in [
         ("learn", t("Learn", "یادگیری")), ("papers", t("Papers", "مقاله‌ها")), ("people", t("People", "افراد"))])
+    language_link = "" if action == "errors" else f'<a href="{switch}">{t("فارسی","English")}</a>'
     main_attrs = ' class="feed-page"' if action == "following" else ""
     markup = f"""<!doctype html><html lang="{lang}" dir="{t('ltr','rtl')}"><head>
 <meta charset="utf-8"><meta name="referrer" content="same-origin"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · OSOS</title><link rel="stylesheet" href="/account/style.css"></head>
-<body><header><a href="/{lang}/">OSOS</a>{navigation}<a href="{switch}">{t('فارسی','English')}</a></header>
+<body><header><a href="/{lang}/">OSOS</a>{navigation}{language_link}</header>
 <main{main_attrs}><h1>{title}</h1>{message}{body}</main></body></html>"""
     request.send(400 if error else 200, markup.encode(), "text/html; charset=utf-8", headers)
 
@@ -885,7 +906,7 @@ def personal_inbox(store, user, t, lang):
     papers = {}
     with accounts.connect() as db:
         rows = db.execute("""SELECT ticket,project,state,kind,reason,json_extract(payload,'$.form.summary') FROM intake
-            WHERE uid=? AND kind!='report' AND state!='removed' AND parent IS NULL
+            WHERE uid=? AND kind NOT IN ('report','error') AND state!='removed' AND parent IS NULL
             ORDER BY rowid DESC LIMIT 50""", (user["id"],)).fetchall()
     body = ""
     for ticket, project, state, kind, reason, summary in rows:
