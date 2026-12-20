@@ -491,7 +491,7 @@ STATE_KEY = {"Idea": "idea", "Proposal": "proposal", "In progress": "progress", 
              "Changes requested": "changes", "Done": "done", "Paused": "paused"}
 
 STR = {
- "en": {"title": "Projects", "tag": "Research done in the open, and the platform it is done on.", "find": "Find a project", "ph": "A name or a topic",
+ "en": {"title": "Research projects", "tag": "Research done in the open, and the platform it is done on.", "find": "Find a project", "ph": "A name or a topic",
         "case": "Case study", "bykind": "By kind", "byproblem": "By problem", "needs": "Needs:", "all": "All",
         "n_funding": "funding", "n_check": "a person to check", "n_view": "your view",
         "research": "Research", "platform": "Building OSOS", "noprob": "Problem not written yet", "kind_none": "Other",

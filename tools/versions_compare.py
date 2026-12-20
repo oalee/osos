@@ -9,23 +9,23 @@ Called by tools/versions_page.py main(); the data is read in the browser from /o
 import html, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import versions_lib as L
+import topbar_nav
 
 E = lambda s: html.escape(str(s), quote=True)
 
 CSS = """
 .cmp-ctl{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:end;margin:1rem 0}.cmp-ctl label{display:flex;flex-direction:column;font-size:.85rem;gap:.15rem}
-.cmp-ctl label{min-width:0}.cmp-ctl select{width:100%;min-width:0;text-overflow:ellipsis;font:inherit;padding:.4rem .5rem;border-radius:8px;border:1px solid #8a93a3;background:inherit;color:inherit;max-width:100%}
+.cmp-ctl label{min-width:0}.cmp-ctl select{width:100%;min-width:0;text-overflow:ellipsis;font:inherit;padding:.4rem .5rem;border-radius:8px;border:1px solid var(--ob-muted);background:var(--ob-panel);color:inherit;min-height:44px;max-width:100%}
 .cmp-ctl .sync{flex-direction:row;align-items:center;gap:.4rem;font-size:.95rem}
-.cmp-metas{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}.cmp-meta{border:1px solid #cfd5df;border-radius:10px;padding:.6rem .9rem;font-size:.92rem}
+.cmp-metas{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}.cmp-meta{border:1px solid var(--ob-line);border-radius:10px;padding:.6rem .9rem;font-size:.92rem}
 .cmp-meta h3{margin:.2rem 0}.cmp-meta p{margin:.2rem 0}.cmp-meta .ab{font:700 .8rem system-ui;letter-spacing:.04em;opacity:.75}
-.cmp-tabs{display:none;gap:.4rem;margin:.8rem 0}.cmp-tabs button{flex:1;background:transparent;color:inherit;border:1.5px solid #8a93a3}.cmp-tabs button[aria-selected=true]{background:#0b6e6e;color:#fff;border-color:#0b6e6e}
-.cmp-panes{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.8rem 0}.cmp-pane{border:1px solid #cfd5df;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.cmp-pane header{padding:.3rem .7rem;font:700 .85rem system-ui;background:rgba(127,127,127,.12)}.cmp-pane iframe{border:0;width:100%;height:70vh;background:#fff}.cmp-pane .off{padding:1rem}
+.cmp-tabs{display:none;gap:.4rem;margin:.8rem 0}.cmp-tabs button{flex:1}
+.cmp-panes{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.8rem 0}.cmp-pane{border:1px solid var(--ob-line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.cmp-pane header{padding:.3rem .7rem;font:700 .85rem system-ui;background:var(--ob-panel)}.cmp-pane iframe{border:0;width:100%;height:70vh;background:var(--ob-bg)}.cmp-pane .off{padding:1rem}
 #cmp-main{max-width:none;overflow-x:hidden}
 .cmp-diff{margin:1rem 0}.cmp-diff ul{margin:.4rem 0}.cmp-diff li{padding:.15rem .6rem;border-inline-start:4px solid transparent;font-size:.92rem;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
-.cmp-diff li .mk{display:inline-block;width:1.3em;font-weight:800}.cmp-diff li.add{background:#e3f5e8;border-color:#0a6b3a;color:#0b3d22}.cmp-diff li.del{background:#fde7e7;border-color:#a22;color:#5a1010}
-.cmp-diff li.ctx{opacity:.6;font-style:italic}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media(prefers-color-scheme:dark){.cmp-meta,.cmp-pane{border-color:#333b4a}.cmp-diff li.add{background:#12301e;color:#bdf0cf}.cmp-diff li.del{background:#3a1717;color:#ffc9c9}}
+.cmp-diff li .mk{display:inline-block;width:1.3em;font-weight:800}.cmp-diff li.add{background:var(--ol-accent-bg);border-color:var(--ol-accent)}.cmp-diff li.del{background:var(--ob-panel);border-color:var(--ob-muted);text-decoration:line-through}
+.cmp-diff li.ctx{color:var(--ob-muted);font-style:italic}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:760px){.cmp-tabs{display:flex}.cmp-metas{grid-template-columns:1fr}.cmp-panes{grid-template-columns:1fr}
 #cmp-main[data-view=a] #pane-b,#cmp-main[data-view=a] #cmp-diff,#cmp-main[data-view=b] #pane-a,#cmp-main[data-view=b] #cmp-diff,#cmp-main[data-view=diff] .cmp-panes{display:none}
 .cmp-pane iframe{height:65vh}.cmp-ctl{display:grid;grid-template-columns:minmax(0,1fr)}.cmp-ctl button{width:100%}.cmp-ctl .sync{display:none}}"""
@@ -114,7 +114,7 @@ def words_for(W, lang):
     return out
 
 
-def render(lang, W, css):
+def render(lang, W, css, *, dist=None):
     C = W["compare"]
     t = lambda k: E(L.tr(C[k], lang))
     ws = words_for(W, lang)
@@ -123,9 +123,8 @@ def render(lang, W, css):
     return ('<!doctype html><html lang="%s" dir="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><title>%s</title>'
             '<link rel="alternate" hreflang="en" href="/versions/compare/"><link rel="alternate" hreflang="fa" href="/fa/versions/compare/">'
-            '<link rel="stylesheet" href="/assets/osos-topbar.css"><script src="/assets/osos-topbar.js"></script>'
-            '<link rel="stylesheet" href="/assets/osos-doors.css"><script src="/assets/osos-doors.js"></script><style>%s%s</style></head>'
-            '<body><main id="cmp-main" data-view="a"><h1>%s</h1><p>%s</p>'
+            '%s<style>%s%s</style></head>'
+            '<body>%s<main id="cmp-main" data-view="a"><h1 class="ol-h1">%s</h1><p class="ol-lead">%s</p>'
             '<noscript><p>%s</p></noscript>'
             '<div class="cmp-ctl"><label>%s<select id="sel-page"></select></label><label>%s<select id="sel-a"></select></label>'
             '<button type="button" id="swap">%s</button><label>%s<select id="sel-b"></select></label>'
@@ -138,7 +137,9 @@ def render(lang, W, css):
             '<section class="cmp-diff" id="cmp-diff" aria-live="polite"></section>'
             '<p><a href="%s/versions/">%s</a></p>'
             '<script>var W=%s;%s</script><script src="/osos-version-bar.js" defer></script></main></body></html>') % (
-        lang, "rtl" if lang == "fa" else "ltr", t("title"), css, CSS, t("h1"), t("intro"), t("need_js"),
+        lang, "rtl" if lang == "fa" else "ltr", t("title"),
+        topbar_nav.nav(lang, dist) + topbar_nav.TAG + topbar_nav.DOORS_TAG, css, CSS, topbar_nav.fallback(lang),
+        t("h1"), t("intro"), t("need_js"),
         t("page"), t("version_a"), t("swap"), t("version_b"), t("sync"), t("pane_a"), t("pane_b"), t("diff_tab"),
         "" if lang == "en" else "/fa", t("back"), json.dumps(ws, ensure_ascii=False), js)
 
@@ -146,4 +147,4 @@ def render(lang, W, css):
 def write(dist, W, css):
     for lang, rel in (("en", "versions/compare"), ("fa", "fa/versions/compare")):
         os.makedirs(os.path.join(dist, rel), exist_ok=True)
-        open(os.path.join(dist, rel, "index.html"), "w", encoding="utf-8").write(render(lang, W, css))
+        open(os.path.join(dist, rel, "index.html"), "w", encoding="utf-8").write(render(lang, W, css, dist=dist))

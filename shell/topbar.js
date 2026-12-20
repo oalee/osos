@@ -75,7 +75,19 @@
   function mark() {   /* the door whose address the page is under; the longest match wins, so a project page is not the Projects door when it is the Platform's */
     var best = -1, bestLen = 0;
     topDoors.forEach(function (a, i) { a._m.forEach(function (m) { if (here(m) && m.length > bestLen) { best = i; bestLen = m.length; } }); });
-    [topDoors, dockDoors].forEach(function (list) { list.forEach(function (a, i) { if (i === best) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); });
+    // Contribute is a separate link on desktop and lives inside About on phones.
+    var takingPart = contribute && here(contribute.pathname.replace(/^\/fa\//, '/en/'));
+    [topDoors, dockDoors].forEach(function (list) {
+      list.forEach(function (a, i) {
+        if (i !== best || (takingPart && list === topDoors)) a.removeAttribute('aria-current');
+        else a.setAttribute('aria-current', takingPart ? 'location' : 'page');
+      });
+    });
+    [contribute, sheetContribute].forEach(function (a) {
+      if (!a) return;
+      if (takingPart) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
     var cur = dockDoors[best];   /* the current platform is in view in the strips that scroll */
     if (cur && cur.scrollIntoView) { try { cur.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} }
   }
@@ -180,6 +192,10 @@
       el('a', { href: pre + '/versions/#p-site', text: vw('control.whole_site') }), el('a', { href: pre + '/versions/', text: vw('control.all') + ' \u2192' })]));
   }
   function closeVers(back) { versSheet.hidden = true; versBtn.setAttribute('aria-expanded', 'false'); if (back) versBtn.focus(); }
+  versSheet.addEventListener('click', function (e) {
+    // A link to another section of this page leaves the sheet in the DOM.
+    if (e.target.closest('a[href]') && !e.ctrlKey && !e.metaKey && !e.shiftKey) closeVers();
+  });
   versBtn.addEventListener('click', function (e) {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
     e.preventDefault();
@@ -270,8 +286,11 @@
         if (me && me.signed_in === false && me.signup === 'open') {
           const back = /^\/(en|fa)\/(?:[a-zA-Z0-9._-]+\/)*$/.test(location.pathname)
             ? (accountLang ? '&' : '?') + 'next=' + encodeURIComponent(location.pathname) : '';
+          var joinLabel = accountWord('Join OSOS', 'پیوستن به اوسوس');
+          var joinWords = [el('span', { 'class': 'ob-join-full', text: joinLabel })];
+          if (!accountLang) joinWords.push(el('span', { 'class': 'ob-join-short', text: accountWord('Join') }));
           account.appendChild(el('a', { 'class': 'ob-btn', href: '/account/signup/' + accountLang + back,
-            text: accountWord('Join OSOS', 'پیوستن به اوسوس') }));
+            'aria-label': joinLabel }, joinWords));
         }
         if (!me || !me.signed_in || !/^[a-z][a-z0-9-]+$/.test(me.handle)) return;
         var name = me.display_name;
@@ -374,14 +393,16 @@
       account.querySelector('summary').focus();
     }
   });
+  var contribute, sheetContribute;
   if (NAV.contribute) {
-    var contribute = el('a', { 'class': 'ob-contribute', href: EXFA ? '/fa/contribute/' : NAV.contribute.target,
+    contribute = el('a', { 'class': 'ob-contribute', href: EXFA ? '/fa/contribute/' : NAV.contribute.target,
       text: EXFA ? NAV.contribute.label_fa : NAV.contribute.label });
     doorNav.after(contribute);
     var about = dock.querySelector('[data-door="about"]');
     if (about && window.HTMLDialogElement && HTMLDialogElement.prototype.showModal) {
+      sheetContribute = contribute.cloneNode(true);
       var sheet = el('dialog', { 'class': 'ob-about', 'aria-label': about.textContent },
-        [contribute.cloneNode(true), el('a', { href: about.href, text: about.textContent }),
+        [sheetContribute, el('a', { href: about.href, text: about.textContent }),
          el('button', { type: 'button', text: '×', 'aria-label': ROOT === '/fa' ? 'بستن' : 'Close' })]);
       bar.appendChild(sheet);
       about.setAttribute('aria-haspopup', 'dialog');
@@ -559,10 +580,12 @@
     });
     return loading;
   }
-  if (document.getElementById('all-results')) {
+  if (fa && document.getElementById('all-results')) {
     window.ososResults = {loadIndex: loadIndex, matches: matches};
   }
+  var previewTimer;
   function close() {
+    clearTimeout(previewTimer);
     seq++;
     results.hidden = true;
     results.textContent = '';
@@ -611,6 +634,24 @@
     close();
     var q = input.value.trim(), request = seq;
     if (!q) return;
+    if (!fa) {
+      pending = new Promise(function (resolve) {
+        previewTimer = setTimeout(resolve, 120);
+      }).then(function () {
+        if (window.ososSearch) return window.ososSearch;
+        return import('/en/_app/search.js').then(function () { return window.ososSearch; });
+      }).then(function (engine) {
+        return engine.preview(q);
+      }).catch(function () {
+        return el('li', {'class':'ob-head', text:W('unavailable','Search unavailable')});
+      }).then(function (list) {
+        if (request !== seq) return;
+        results.appendChild(list);
+        results.scrollTop = 0;
+        results.hidden = false;
+      });
+      return;
+    }
     pending = loadIndex().then(function (index) {
       if (request !== seq) return;
       var hits = index ? matches(index, q) : [];
@@ -623,14 +664,19 @@
       } else suggestions(hits, 0);
     });
   }
-  input.addEventListener('focus', function () { loadIndex(); if (results.hidden) search(); });
+  input.addEventListener('focus', function () { if (fa) loadIndex(); if (results.hidden) search(); });
   input.addEventListener('input', search);
   input.addEventListener('keydown', function (e) {
     if (e.isComposing) return;
     if (e.key === 'Escape') { e.preventDefault(); dismiss(); return; }
     if (e.key !== 'Enter' && e.key !== 'ArrowDown') return;
     e.preventDefault();
-    if (results.hidden) search();
+    if (!fa && e.key === 'Enter') {
+      var path = location.protocol === 'file:' ? 'index.html?' : '/en/search/?';
+      if (input.value.trim()) location.assign(path + new URLSearchParams({q:input.value.trim()}));
+      return;
+    }
+    if (fa && results.hidden) search();
     var request = seq;
     pending.then(function () {
       var first = results.querySelector('.ob-first');

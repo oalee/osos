@@ -33,12 +33,12 @@ page:
   title: {en: "Versions of OSOS", fa: "نسخه‌های اوسوس"}
   h1: {en: Versions, fa: نسخه‌ها}
   intro: 
-    en: "Each main page keeps its own versions: the one that is live, older ones, and experiments. Open one to try it. A bar on every version that is not live says where you are and takes you back. Whole-site versions are listed last."
+    en: "Open a page as it looks today, try an earlier version or compare two versions."
     fa: "هر صفحهٔ اصلی نسخه‌های خود را دارد: نسخهٔ زنده، نسخه‌های قدیمی‌تر و آزمایش‌ها. یکی را باز کنید تا امتحان کنید. نواری در هر نسخهٔ غیرزنده می‌گوید کجا هستید و شما را برمی‌گرداند. نسخه‌های کل سایت در پایان آمده‌اند."
   steward_line: 
-    en: "Experiments that wait for a decision are decided only by the author, on their own computer. See what waits and what was decided."
+    en: "The author decides which experiments to adopt."
     fa: "درباره آزمایش‌های در انتظار تصمیم، فقط مسئول و روی رایانهٔ خودش تصمیم می‌گیرد. ببینید چه چیزی در انتظار است و چه تصمیم‌هایی گرفته شده است."
-  dashboard_link: {en: "What waits and what was decided", fa: "چه چیزی در انتظار است و چه تصمیمی گرفته شده"}
+  dashboard_link: {en: "See pending and past decisions", fa: "چه چیزی در انتظار است و چه تصمیمی گرفته شده"}
   filter: {en: "Show", fa: "نمایش"}
   all_tags: {en: "All", fa: "همه"}
   try: {en: "Try it", fa: "امتحان کنید"}
@@ -54,13 +54,13 @@ page:
   no_other: {en: "No other versions yet.", fa: "هنوز نسخهٔ دیگری نیست."}
   whole_h: {en: "Whole site", fa: "کل سایت"}
   whole_intro: 
-    en: "The whole platform as it was at a publish. Pick one and every page, the map and the search show it, until you go back to today. A bar says which one you are in."
+    en: "Choose a saved copy to browse the site, map and search as they were on that date. Use the banner to return to today’s site."
     fa: "کل پلتفرم در زمان یک انتشار. یکی را انتخاب کنید تا همهٔ صفحه‌ها، نقشه و جستجو آن را نشان دهند، تا وقتی که به امروز برگردید. نواری می‌گوید در کدام نسخه هستید."
   view_site: {en: "View the site as it was", fa: "دیدن سایت در آن زمان"}
   viewing_this: {en: "Viewing this one", fa: "در حال دیدن این نسخه"}
   stay_today: {en: "Stay with today's site", fa: "ماندن در سایت امروز"}
-  show_every: {en: "Show every build", fa: "نمایش همهٔ ساخت‌ها"}
-  hide_every: {en: "Show published only", fa: "فقط منتشرشده‌ها"}
+  show_every: {en: "Include versions no longer stored", fa: "نمایش همهٔ ساخت‌ها"}
+  hide_every: {en: "Show stored versions only", fa: "فقط منتشرشده‌ها"}
   latest: {en: "latest", fa: "تازه‌ترین"}
   kind_ai: {en: "AI", fa: "هوش مصنوعی"}
   rebuild: {en: "Not stored. It can be rebuilt from Git by the author.", fa: "ذخیره نشده است. نویسنده می‌تواند آن را از روی گیت بازسازی کند."}
@@ -108,7 +108,7 @@ compare:
   title: {en: "Compare versions", fa: "مقایسهٔ نسخه‌ها"}
   h1: {en: "Compare two versions", fa: "مقایسهٔ دو نسخه"}
   intro:
-    en: "Two versions of one page, side by side, and the words that differ. Any two can be compared: the live one, an older one, or an experiment, also one that is waiting for approval or was rejected."
+    en: "Choose two versions of the same page. On a phone, switch between A, B and the list of changes."
     fa: "دو نسخه از یک صفحه، کنار هم، و واژه‌هایی که فرق دارند. هر دو نسخه‌ای را می‌شود مقایسه کرد: نسخهٔ زنده، نسخهٔ قدیمی یا یک آزمایش، حتی آزمایشی که در انتظار تأیید است یا رد شده است."
   page: {en: "Page", fa: "صفحه"}
   version_a: {en: "Version A", fa: "نسخهٔ الف"}
@@ -141,10 +141,10 @@ compare:
 history:
   h: {en: "History of the platform", fa: "تاریخچهٔ پلتفرم"}
   intro:
-    en: "The record of every change, newest first. By default it shows what was published and the named versions. A card shows the date, what was done in plain words, the pages it touched, and a link to try or compare when that moment is kept as a page version."
+    en: "Start with releases, named versions and merged changes, newest first. Where a copy is available, you can open it or compare it with today’s page."
     fa: "فهرست همهٔ تغییر‌ها، تازه‌ترین بالا. به‌طور پیش‌فرض آنچه منتشر شده و نسخه‌های نام‌دار را نشان می‌دهد. هر کارت تاریخ، کاری که انجام شد با واژه‌های ساده، صفحه‌هایی که تغییر کردند، و در صورت نگه‌داشتن آن لحظه به‌صورت نسخهٔ صفحه، پیوند امتحان یا مقایسه را نشان می‌دهد."
   every: {en: "Show every commit", fa: "نمایش همهٔ تغییر‌ها"}
-  fewer: {en: "Show published only", fa: "فقط منتشرشده‌ها"}
+  fewer: {en: "Show releases, named versions and merges", fa: "فقط منتشرشده‌ها"}
   published: {en: "Published", fa: "منتشرشده"}
   labelled: {en: "Named version", fa: "نسخهٔ نام‌دار"}
   merge: {en: "Branches joined", fa: "شاخه‌ها یکی شدند"}
