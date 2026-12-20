@@ -100,8 +100,9 @@ def request(store, user, data, write, error):
 
 
 def apply(store, text, row, error):
-    start = row["restore"]["start"]
-    if version(text) != row["restore"]["version"] or not text.startswith(row["old"], start):
+    location = row.get("ai_location") or row["restore"]
+    start = location["start"]
+    if version(text) != location["version"] or not text.startswith(row["old"], start):
         raise error(409, "The paper changed. Propose the restore again.", stale=True)
     if not store.privacy_ready() or store.privacy_warn(row["new"]):
         raise error(409, "Check the proposed paragraph for private words.")

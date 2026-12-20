@@ -20,6 +20,7 @@ from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import features
+import ai_review
 import contributions
 import copy_update
 import proposal_checks
@@ -1557,6 +1558,7 @@ class Store:
             t.pop("mark", None)   # the exact submitted mark stays on the server
             t.pop("account_credit", None)
             t.pop("restore", None)
+            t.pop("ai_location", None)
             for private in ("requests", "accepted_file", "before_file", "changed_blocks"):
                 t.pop(private, None)
             if "fixes" in t and not (features.enabled(self.cfg, "proposal_links") and features.enabled(self.cfg, "issue_lists")):
@@ -2589,7 +2591,13 @@ class Store:
                     raise Api(409, "This was already decided. Reload to see the latest.", stale=True)
                 if tid in shown and (t.get("new_plain") or "") != shown[tid]:
                     raise Api(409, "This paragraph changed. Review the latest wording before deciding.", stale=True)
-                if t.get("restore"):
+                if t.get("ai_location"):
+                    require_decider(user, fid)
+                    if len(tids) != 1 or partial or not ai_review.allowed(self, user, fid):
+                        raise Api(403, "Only the paper owner can decide one AI suggestion at a time.")
+                    if accepting and not session and shown != {tid: t["new"]}:
+                        raise Api(409, "Refresh the suggestion.")
+                elif t.get("restore"):
                     if len(tids) != 1:
                         raise Api(409, "Decide a paragraph restore on its own.")
                     paper_tasks.require(self, user, fid, "paragraph_restore", Api)
@@ -2610,7 +2618,7 @@ class Store:
                 replacements[tid], mixed = sentence_review.decide(cur, th[tid], d.get("sentences"), Api)
             new = proposals.apply(cur, {t: accepting for t in tids if th[t].get("mark") is not None},
                                   replacements=replacements)
-            restoring = bool(th[tids[0]].get("restore"))
+            restoring = bool(th[tids[0]].get("restore") or th[tids[0]].get("ai_location"))
             if accepting and restoring:
                 new = paragraph_restore.apply(self, cur, th[tids[0]], Api)
             cr = {"names": [], "ids": []}
@@ -3398,6 +3406,8 @@ def make_handler(store, port, public_host):
                     if not q.get("rev"):
                         j["since"] = store.since(usr, q.get("id"))
                         j["threads"] = store.thread_list(q.get("id"), j["text"], usr)
+                        if ai_review.allowed(store, usr, q["id"]):
+                            j["ai_review"] = store.cfg.get("ai_review", {}).get("provider")
                         j.update(mentions.picker(store, usr, q["id"]))
                         store.known.setdefault(q.get("id"), {"version": j["version"], "by": None, "at": review.now(), "external": False})
                     return self.send(200, j)
@@ -3612,6 +3622,11 @@ def make_handler(store, port, public_host):
                     except (ValueError, TypeError):
                         raise Api(400, "Check the decision and reason")
                     return self.send(200, {"ok": True})
+                if path == "/api/ai-review":
+                    if (origin != "https://" + self.headers.get("Host", "")
+                            or self.headers.get_content_type() != "application/json" or n > 2048):
+                        raise Api(403, "Bad review request")
+                    return self.send(200, ai_review.request(store, usr, d, self.user, Api))
                 if path == "/api/paragraph-restore":
                     return self.send(200, paragraph_restore.request(store, usr, d, True, Api))
                 if path in ("/api/assignment", "/api/proposal-link"):
