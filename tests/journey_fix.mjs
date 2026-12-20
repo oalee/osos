@@ -130,3 +130,37 @@ const reason = ctx.form.querySelectorAll('label').find(n=>n.for==='fr-summary');
 assert.deepEqual(reason.children,['What changed and why does it help?']);
 await ctx.form.submit({preventDefault(){}});
 assert.match(ctx.form.querySelector('.ferr').textContent,/why it helps/);
+
+// A returning member can reach receipts without opening the editor.
+const returning = el('div', {'data-paper':'first'});
+me.proposals.copy = 'Private folder';
+vm.runInNewContext(read('shell/paper-bar.js'), {
+  document:{...doc, getElementById:id=>id==='paper-bar'?returning:null,
+    querySelectorAll:s=>s==='a[data-copy]'?[returning.children[0]]:[]}, window:{}, URLSearchParams,
+  fetch: async url=>({ok:true,json:async()=>url.startsWith('/edit/')?me:{propose_url:'/edit/#paper=first'}})
+});
+await new Promise(setImmediate);
+assert.equal(returning.querySelectorAll('a').find(a=>a.textContent==='My copies and proposals').href,'/account/#copies');
+assert.doesNotMatch(JSON.stringify(returning), /Private folder/);
+
+const changes = el('div');
+const cards = ['closed','later','earlier'].map((id,i)=>({
+  id, kind:'change', status:i?'open':'accepted', created:['03','02','01'][i], claims:[], affects:[], author:'River'
+}));
+const suggestions = [1,2,3].map(id=>({id,kind:'suggestion',change:'earlier',status:'open',solo:id===3}));
+let prompt, decision;
+const review = {el,ui,$:()=>changes, S:{me:{},threads:[...cards,...suggestions]},
+  th:id=>suggestions.find(t=>t.id===id), toast:msg=>feedback=msg, avatar:()=>'', fmtShort:x=>x, changeLabel:()=>'', aiTag:()=>'', linkNote:()=>'', claimLines:()=>'',
+  sentenceResults:()=>'',workSlug:()=>null, composer:x=>prompt=x, decideChange:(...args)=>decision=args};
+vm.runInNewContext(fragment('function changeThreads()', 'function openChanges()')+'paintChanges()',review);
+assert.deepEqual(changes.querySelectorAll('section').map(c=>c['data-change']),['earlier','later','closed']);
+changes.querySelectorAll('button').find(b=>b.class.includes('ch-decline-group')).click();
+assert.equal(decision,undefined);
+prompt.submit('Please cite the observation.');
+assert.deepEqual(JSON.parse(JSON.stringify(decision)),[[1,2],'rejected','Please cite the observation.']);
+
+decision = undefined;
+suggestions[0].solo = true;
+prompt.submit('Please cite the observation.');
+assert.equal(decision,undefined);
+assert.match(feedback,/Review them again/);

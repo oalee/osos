@@ -66,7 +66,7 @@ def check(browser, local, scratch, width):
     page.locator('.pv-cite summary').press('Space')
     row = page.locator('#p-intro-1 + .rp-note')
     row.locator('summary').press('Enter')
-    assert row.locator('.rp-choices a').count() == 3
+    assert row.locator('.rp-choices a').count() == 5
     shot('options')
     button = row.locator('.ph-open')
     button.press('Enter')

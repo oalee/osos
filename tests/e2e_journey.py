@@ -145,11 +145,10 @@ def discovery(theme):
 
 def public_page(theme, text=PAPER, *, pilot=False):
     import papers
-    article = papers.manuscript(text)
+    article = papers.paragraph_actions(papers.manuscript(text), READ)
     hub = f'<div id="paper-bar" data-paper="{SLUG}"></div>'
     if pilot:
         import paper_workspace
-        article = papers.paragraph_actions(article, READ)
         paper = dict(url=READ, project="/en/projects/", code_url="/en/code/", summary="Measuring a river.")
         hub = papers.hub(WORK / "public", SLUG, paper, "en", {}, set(), article)
     html = f"""<!doctype html>
@@ -554,6 +553,7 @@ def journey(browser, width, theme, manuscript, *, step2_store=None, step4_releas
             background = page.evaluate("getComputedStyle(document.body).backgroundColor")
             assert background == ("rgb(20, 23, 26)" if theme == "dark" else "rgb(251, 250, 247)"), name
         else:
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), name
             check_names(page, name)
         screenshot(page, f"{count:02}-{name}")
         print("PASS", name, flush=True)
@@ -583,6 +583,15 @@ def journey(browser, width, theme, manuscript, *, step2_store=None, step4_releas
     expect(link).to_be_visible()
     assert not PRIVATE_DETAIL.search(writer.inner_text("body"))
     capture(writer, "signed-out-paper")
+    menu = writer.locator(f"#{ANCHOR} + .rp-note")
+    controls.activate(menu.locator("summary"))
+    for kind in ("source", "ask", "problem"):
+        choice = menu.locator(f'a[href*="do={kind}"]')
+        controls.reach(choice)
+        expect(choice).to_contain_text("Off for now")
+        assert choice.get_attribute("href").startswith("/en/contribute/")
+    capture(writer, "paragraph-options")
+    controls.activate(menu.locator("summary"))
     controls.activate(link)
     expect(writer.locator('form[action^="/account/signup/"] [name=next]')).to_have_value(
         f"/edit/?do=copy&paper={SLUG}&lang=en")
@@ -675,10 +684,14 @@ def journey(browser, width, theme, manuscript, *, step2_store=None, step4_releas
     controls.activate(writer.locator(f'#submissions a[href="{FIRST}"]'))
     for evidence in ("Accepted in part", DECLINE, credit):
         expect(writer.locator("main")).to_contain_text(evidence)
+    controls.reach(writer.get_by_role("link", name="Revise my copy"))
     capture(writer, "proposal-receipt")
 
     writer.goto(ORIGIN + READ)
-    controls.activate(writer.locator("#paper-bar [data-copy]"))
+    controls.activate(writer.get_by_role("link", name="My copies and proposals"))
+    expect(writer.locator("#submissions")).to_contain_text(DECLINE)
+    capture(writer, "returning")
+    controls.activate(writer.locator("#copies a").first)
     # The second proposal should not repeat the rejected description.
     edit(writer, "Local observers", "Several observers", controls)
     edit(writer, "The field team", "The river team", controls)

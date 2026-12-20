@@ -586,7 +586,7 @@ async function decideChange(ids, status_, reason, selection) {
     return false;
   }
   setThreads(r.threads); if (!S.live) adopt(r.text, r.version);
-  if (!r.undo) { toast(ui('Accepted'), 'ok'); return true; }
+  if (!r.undo) { toast(status_ === 'rejected' ? ui('Declined') : ui('Accepted'), 'ok'); return true; }
   toast(selection ? ui('Accepted in part') : ui`${ids.length} change${ids.length === 1 ? '' : 's'} ${status_ === 'accepted' ? ui('accepted') : ui('declined')}.`, 'ok', { label: ui('Undo'), fn: async () => {
     try { const u = await api('api/changeundo', { id: S.id, token: r.undo }); setThreads(u.threads); if (!S.live) adopt(u.text, u.version); toast(ui('Undone.'), 'ok'); } catch (e) { toast(e.message, 'err'); }
   } });
@@ -1332,7 +1332,13 @@ async function tryReviewing() {
 function changeThreads() { return Object.values(S.threads).filter((t) => t.kind === 'change').sort((a, b) => (b.created || '').localeCompare(a.created || '')); }
 function paintChanges() {
   const box = $('#changes-box'); if (!box) return;
-  const list = changeThreads(); box.replaceChildren();
+  const list = changeThreads();
+  box.replaceChildren();
+  if (!S.reviewer && list.length > 1) {
+    list.sort((a, b) => a.status === 'open' && b.status === 'open'
+      ? (a.created || '').localeCompare(b.created || '') : Number(b.status === 'open') - Number(a.status === 'open'));
+    box.append(el('p', { class: 'hint' }, ui('Proposals waiting for you come first, oldest first.')));
+  }
   if (S.me.features?.release_status && S.files.some(f => f.id === S.id && f.release_status)) {
     const ledger = el('details', {}, el('summary', {}, ui('Accepted changes')));
     box.append(ledger);
@@ -1392,7 +1398,24 @@ function paintChanges() {
           el('div', { class: 'row' }, ...buttons));
       card.append(row);
     });
-    if (allable.length > 1 && !S.reviewer) card.append(el('div', { class: 'row' }, el('button', { class: 'btn primary ch-all', onclick: () => decideChange(allable.map((t) => t.id), 'accepted') }, ui`Accept all (${allable.length})`)));
+    if (allable.length > 1 && !S.reviewer) {
+      const ids = allable.map(t => t.id);
+      const decline = ui`Decline together (${ids.length})`;
+      card.append(el('div', { class: 'row wrap' },
+        el('button', { class: 'btn primary ch-all', onclick: () => decideChange(ids, 'accepted') }, ui`Accept all (${ids.length})`),
+        el('button', { class: 'btn ch-decline-group', onclick: () => composer({
+          title: decline, action: decline, maxLength: 300,
+          hint: ui('The contributor will see the same reason for each of these edits. Edits that need a separate decision stay open.'),
+          placeholder: ui('Why are you declining these edits?'),
+          submit: reason => {
+            if (allable.some(t => {
+              const now = th(t.id);
+              return !now || now.status !== 'open' || now.solo || now.change !== c.id || now.new_plain !== t.new_plain;
+            })) return toast(ui('These edits changed. Review them again before declining.'), 'warn');
+            return decideChange(ids, 'rejected', reason);
+          }
+        }) }, decline + '…')));
+    }
     if (solo.length && !S.reviewer) card.append(el('p', { class: 'hint' }, ui`${solo.length} change${solo.length > 1 ? 's need' : ' needs'} a decision of ${solo.length > 1 ? 'their own' : 'its own'}: it is not part of "Accept all".`));
     box.append(card);
   });

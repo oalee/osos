@@ -381,7 +381,7 @@ def private_credit(threads, change, user, t):
     if not edits:
         return ""
     names = ", ".join(dict.fromkeys(row["author"] for row in edits))
-    return (t("Accepted edits credited to %s.") % names + " " +
+    return (t("Thank you for improving the paper.") + " " + t("Accepted edits credited to %s.") % names + " " +
             t("Your credit will appear when we next publish updated profiles on the site."))
 
 
@@ -524,6 +524,12 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
         page += "<p>" + t("Checks are unavailable here. You have nothing to do.", "نتیجهٔ بررسی‌ها در دسترس نیست.") + "</p>"
     if role == "author" and state == "open":
         page += f'<a href="/edit/?lang={lang}#review={slug}">{t("Review in editor", "بررسی در ویرایشگر")}</a>'
+    if role in ("sender", "contributor") and state in ("declined", "partial") and lang == "en" and contributions.member(user):
+        info = store.copy_info(user, slug)
+        if (info and info["copy"] and info["copy"] == change.get("copy")
+                and store.copies.get(info["copy"], {}).get("branch") == change.get("branch")):
+            page += "<p>" + t("Your edits stay in your copy. To try again, revise the declined wording and send a new proposal. Unchanged declined edits are left out.") + "</p>"
+            page += f'<a href="/edit/?lang={lang}#copy={slug}">{t("Revise my copy")}</a>'
     if role in ("sender", "contributor") and state == "returned":
         if lang == "en" and rounds:
             page += "<p>" + t("Revise your copy or reply to the author, then send the next round from your copy.") + "</p>"

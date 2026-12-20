@@ -149,7 +149,10 @@ class Reading(unittest.TestCase):
             self.assertEqual(page.p.get_text(), 'First passage.')
             self.assertIn('Open to readers' if kinds else 'Off for now', page.summary.text)
             self.assertFalse(page.details.has_attr('open'))
-            for link in page.select('.rp-choices a'):
+            links = page.select('.rp-choices a')
+            self.assertEqual([parse_qs(urlsplit(a['href']).query)['do'][0] for a in links],
+                             ['error', 'wording', 'source', 'ask', 'problem'])
+            for link in links:
                 url = urlsplit(link['href'])
                 query = parse_qs(url.query)
                 enabled = query['do'][0] in kinds
