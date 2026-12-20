@@ -24,7 +24,7 @@ class FakeOutbox:
         return len(self.items) != before
 
 
-class OutsideDelivery(unittest.TestCase):
+class OutboxFixture(unittest.TestCase):
     def setUp(self):
         self.flags = dict(inbox=True, inbox_invited=True, proposal_inbox=True,
                           proposal_pages=True, outside_delivery=True)
@@ -56,6 +56,8 @@ class OutsideDelivery(unittest.TestCase):
     def offer(self, uid="writer"):
         return enqueue(self.store, uid, self.event, opted_in=self.preferences.get, outbox=self.outbox)
 
+
+class OutsideDelivery(OutboxFixture):
     def test_off_by_default(self):
         config = json.loads((ROOT / "editor/config.json").read_text())
         self.assertIs(config["features"]["outside_delivery"], False)
