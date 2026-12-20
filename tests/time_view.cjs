@@ -150,6 +150,9 @@ function exercise(data,width) {
   key('Escape');
   assert.equal($('.tv-card').hidden,true);
   assert.ok(document.activeElement.dataset.id);
+  // Opening close neighbours can zoom to their dates. Count each subject at full span.
+  $('.tv-tools').children.at(-1).fire('click');
+  assert.equal(slider.style.width, '100%');
   for (const l of data.lanes) {
     select(l.id);
     boxes(f,width);
