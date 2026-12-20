@@ -219,11 +219,31 @@
     });
   }
   get('/api/papers/' + encodeURIComponent(slug) + '/activity.json').then(function (a) {
+    const pilot = !fa && slug === 'open-science-civic-tech' && document.querySelector('.rp-note[data-fix]');
+    if (pilot) {
+      get('/edit/api/error-fixes').then(({version, fixes}) => {
+        if (version !== a?.version?.number) return;
+        const reviewed = [];
+        for (const fix of fixes) {
+          const links = document.getElementById('report-' + fix.anchor);
+          if (!links?.dataset?.fix) continue;
+          const answer = document.createElement('p');
+          const credit = document.createElement('bdi');
+          credit.textContent = fix.credit || links.dataset.reader;
+          answer.append(links.dataset.fix + ' ' + fix.version + ' · ' + fix.answer + ' · ' + links.dataset.thanks + ' ', credit);
+          links.append(answer);
+          reviewed.push({state: 'resolved', anchor: fix.anchor, version: fix.reported,
+            summary: links.dataset.fix + ' ' + fix.version + ' · ' + fix.answer,
+            pen: links.dataset.thanks + ' ' + credit.textContent});
+        }
+        if (reviewed.length) reporting(a, reviewed, !!document.getElementById('paper-errors'), false);
+      }).catch(() => {}); // The paper stays readable without the correction service.
+    }
     if (!a || !a.propose_url || /wlf/i.test(slug)) return suggestions(false);
     bar.setAttribute('data-bar', 'done');
     var box = document.createElement('div'); box.className = 'pb-actions'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', W.label);
     bar.appendChild(box);
-    const reports = slug === 'open-science-civic-tech' && Number.isInteger(a.version?.number)
+    const reports = !pilot && slug === 'open-science-civic-tech' && Number.isInteger(a.version?.number)
       ? get(endpoint).catch(() => null) : null;
     const query = '?paper=' + encodeURIComponent(slug);
     return Promise.all([get('/edit/api/me' + query, true).catch(() => null), reports]).then(async function ([me, feed]) {
@@ -310,7 +330,7 @@
       var count = me.pending_reviews?.[slug];
       if (count > 0) link(fa ? count + ' مورد در انتظار بررسی' : 'Pending reviews (' + count + ')', a.propose_url.replace(/&go=[a-z]+/, ''), 'pb-reviews');
       if (me.role !== 'author') link(W.propose, a.propose_url, 'pb-propose');
-      if (feed) return;
+      if (feed || pilot) return;
       // "Report an error" on each paragraph of the reading page: the editor opens its Raise box on that paragraph (found by its first words)
       var base = (a.report_url || '').replace(/&raise=[a-z]+/, '');
       if (!base) return;
