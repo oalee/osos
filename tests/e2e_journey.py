@@ -14,6 +14,8 @@ import time
 from types import SimpleNamespace
 from urllib.parse import urlencode
 
+from journey_input import Controls, check_names
+
 ROOT = Path(__file__).resolve().parents[1]
 WORK = Path("/work")
 HOST = "127.0.0.1:9443"
@@ -232,76 +234,77 @@ def serve(store):
             http.shutdown()
 
 
-def signup(page, name, capture=None):
+def signup(page, name, capture=None, controls=None):
+    controls = controls or Controls()
     form = page.locator('form[action^="/account/signup/"]')
-    form.locator('[name=name]').fill(name)
-    form.get_by_role("button", name="Preview profile address", exact=True).click()
-    form.locator('[name=password]').fill(PASSWORD)
+    controls.write(form.locator('[name=name]'), name)
+    controls.activate(form.get_by_role("button", name="Preview profile address", exact=True))
+    controls.write(form.locator('[name=password]'), PASSWORD)
     question = form.locator("label:has([name=answer]) bdi").inner_text()
     a, b = map(int, question.split("+"))
-    form.locator('[name=answer]').fill(str(a + b))
-    form.get_by_role("button", name="Join OSOS", exact=True).click()
-    page.check("[name=saved]")
+    controls.write(form.locator('[name=answer]'), str(a + b))
+    controls.activate(form.get_by_role("button", name="Join OSOS", exact=True))
+    controls.check(page.locator("[name=saved]"))
     if capture:
         capture(page, "recovery-confirmation")
-    page.get_by_role("button", name="Done", exact=True).click()
+    controls.activate(page.get_by_role("button", name="Done", exact=True))
 
 
-def edit(page, before, after):
-    # Put the caret at the start of the first visual line even on a phone.
-    paragraph = page.locator("#rich .ProseMirror > p").filter(has_text=before)
-    paragraph.click(position={"x": 6, "y": 8})
-    page.keyboard.press("Home")
-    for _ in before:
-        page.keyboard.press("Shift+ArrowRight")
-    assert page.evaluate("getSelection().toString()") == before
-    page.keyboard.insert_text(after)
-    page.locator("#rich .ProseMirror > p").filter(has_text=after).wait_for()
+def edit(page, before, after, controls=None):
+    (controls or Controls()).edit(page, before, after)
 
 
-def propose(page, summary, capture):
-    page.click("#cp-send")
-    page.fill("#fr-title", summary)
-    page.fill("#fr-summary", summary)
-    page.check("#fr-wording")
+def propose(controls, page, summary, capture):
+    controls.activate(page.locator("#cp-send"))
+    if controls.keys:
+        title = page.locator("#fr-title")
+        from playwright.sync_api import expect
+        expect(title).to_be_focused()
+        page.keyboard.press("Escape")
+        title.wait_for(state="hidden")
+        expect(page.locator("#cp-send")).to_be_focused()
+        controls.activate(page.locator("#cp-send"))
+    controls.write(page.locator("#fr-title"), summary)
+    controls.write(page.locator("#fr-summary"), summary)
+    controls.check(page.locator("#fr-wording"))
     capture(page, "send-form")
     with page.expect_response(lambda r: r.request.method == "POST" and
                               r.url == ORIGIN + "/edit/api/copy") as response:
-        page.click("#fr-send")
+        controls.activate(page.locator("#fr-send"))
     assert response.value.ok, f"Proposal returned {response.value.status}"
     result = response.value.json()
     page.wait_for_selector("#fr-send", state="hidden")
     return result
 
 
-def first_look(owner, summary, number, capture):
+def first_look(controls, owner, summary, number, capture):
     from playwright.sync_api import expect
     path = FIRST if number == 1 else SECOND
     assert owner.request.get(ORIGIN + path).status == 404, "Held proposal already numbered"
     owner.goto(ORIGIN + "/account/inbox/")
     item = owner.locator("article").filter(has_text=summary)
-    item.locator('[value="accept"]').check()
-    item.locator('[name="reason"]').fill("Ready for review.")
+    controls.check(item.locator('[value="accept"]'))
+    controls.write(item.locator('[name="reason"]'), "Ready for review.")
     capture(owner, f"first-look-{number}")
-    item.get_by_role("button", name="Confirm decision").click()
+    controls.activate(item.get_by_role("button", name="Confirm decision"))
     expect(item).to_have_count(0)
     # Enter the paper's actual Changes panel, then follow its numbered link.
     owner.goto(ORIGIN + "/edit/?lang=en#review=" + SLUG)
     link = owner.locator(f'#changes-box a[href="{path}"]')
     expect(link).to_contain_text(summary, timeout=15000)
     with owner.context.expect_page() as popup:
-        link.click()
+        controls.activate(link)
     numbered = popup.value
     expect(numbered).to_have_url(ORIGIN + path)
     expect(numbered.locator("h1")).to_have_text(summary)
     return numbered
 
 
-def check_other_member(page, copy, manuscript):
+def check_other_member(controls, page, copy, manuscript):
     import comments
     from playwright.sync_api import expect
     page.goto(ORIGIN + "/account/signup/")
-    signup(page, "Cedar")
+    signup(page, "Cedar", controls=controls)
     expect(page).to_have_url(ORIGIN + "/account/")
     assert page.request.get(ORIGIN + "/api/me").json()["handle"] == "cedar"
     file = "/edit/api/file?" + urlencode(dict(id=copy + "/" + DOC))
@@ -469,7 +472,7 @@ def error_journey(participant, capture, stage):
     capture(reader, "accepted-receipt")
 
 
-def journey(browser, width, theme, manuscript, *, step4_release=None):
+def journey(browser, width, theme, manuscript, *, step4_release=None, keys=False):
     from playwright.sync_api import expect
     from say.request_guard import PRIVATE_DETAIL
 
@@ -500,34 +503,37 @@ def journey(browser, width, theme, manuscript, *, step4_release=None):
             # stylesheet would otherwise produce a transparent paper in both modes.
             background = page.evaluate("getComputedStyle(document.body).backgroundColor")
             assert background == ("rgb(20, 23, 26)" if theme == "dark" else "rgb(251, 250, 247)"), name
+        else:
+            check_names(page, name)
         screenshot(page, f"{count:02}-{name}")
         print("PASS", name, flush=True)
 
     if step4_release:
         return error_journey(participant, capture, step4_release)
 
+    controls = Controls(keys)
     writer = participant()
     writer.goto(ORIGIN + READ)
     link = writer.get_by_role("link", name="Make your copy", exact=True)
     expect(link).to_be_visible()
     assert not PRIVATE_DETAIL.search(writer.inner_text("body"))
     capture(writer, "signed-out-paper")
-    link.click()
+    controls.activate(link)
     expect(writer.locator('form[action^="/account/signup/"] [name=next]')).to_have_value(
         f"/edit/?do=copy&paper={SLUG}&lang=en")
     capture(writer, "signup")
-    signup(writer, "Brook", capture)
+    signup(writer, "Brook", capture, controls)
     expect(writer.locator("#copybar")).to_contain_text("Your copy of " + LABEL)
     expect(writer.locator("#rich .ProseMirror")).to_contain_text("Water flows")
     copy = writer.request.get(ORIGIN + "/edit/api/me?paper=" + SLUG).json()["proposals"]["copy"]
     assert copy
     capture(writer, "private-copy")
 
-    edit(writer, "Water flows", "Today water flows")
-    edit(writer, "Several observers", "Local observers")
+    edit(writer, "Water flows", "Today water flows", controls)
+    edit(writer, "Several observers", "Local observers", controls)
     capture(writer, "two-edits")
     summary = "Clarify the observations"
-    held = propose(writer, summary, capture)
+    held = propose(controls, writer, summary, capture)
     assert held["held"] and held["paragraphs"] == 2
     expect(writer.locator("#cpstate summary")).to_contain_text("Waiting for a first look")
     capture(writer, "sent")
@@ -535,47 +541,47 @@ def journey(browser, width, theme, manuscript, *, step4_release=None):
 
     owner = participant()
     owner.goto(ORIGIN + "/account/login/")
-    owner.fill("[name=handle]", "river-editor")
-    owner.fill("[name=password]", PASSWORD)
-    owner.get_by_role("button", name="Sign in", exact=True).click()
+    controls.write(owner.locator("[name=handle]"), "river-editor")
+    controls.write(owner.locator("[name=password]"), PASSWORD)
+    controls.activate(owner.get_by_role("button", name="Sign in", exact=True))
     expect(owner).to_have_url(ORIGIN + "/account/")
-    review = first_look(owner, summary, 1, capture)
+    review = first_look(controls, owner, summary, 1, capture)
     owner.close()
-    review.fill("textarea[name=reason]", REVISE)
+    controls.write(review.locator("textarea[name=reason]"), REVISE)
     capture(review, "ask-for-changes")
-    review.get_by_role("button", name="Ask for changes").click()
+    controls.activate(review.get_by_role("button", name="Ask for changes"))
     expect(review.locator("main")).to_contain_text(REVISE)
     writer.goto(ORIGIN + "/account/")
     expect(writer.locator("#submissions")).to_contain_text(REVISE)
-    writer.locator(f'#submissions a[href="{FIRST}"]').click()
+    controls.activate(writer.locator(f'#submissions a[href="{FIRST}"]'))
     expect(writer.locator("main")).to_contain_text(REVISE)
     capture(writer, "returned")
-    writer.get_by_role("link", name="Go to my copy").click()
+    controls.activate(writer.get_by_role("link", name="Go to my copy"))
     expect(writer.locator("#cp-send")).to_have_text("Send round 2")
-    edit(writer, "Today water", "At noon water")
+    edit(writer, "Today water", "At noon water", controls)
     capture(writer, "revise")
-    result = propose(writer, "Specify the time", capture)
+    result = propose(controls, writer, "Specify the time", capture)
     assert (result["held"], result["id"], result["number"], result["sent"]) == (False, held["id"], 1, 2)
     assert manuscript.read_text() == PAPER
     review.reload()
-    review.locator('a[href="?tab=rounds"]').click()
-    review.locator("summary").filter(has_text="Round 1").click()
+    controls.activate(review.locator('a[href="?tab=rounds"]'))
+    controls.activate(review.locator("summary").filter(has_text="Round 1"))
     for evidence in ("Round 2", REVISE, "At noon"):
         expect(review.locator("main")).to_contain_text(evidence)
     capture(review, "rounds")
-    review.get_by_role("link", name="Review in editor").click()
+    controls.activate(review.get_by_role("link", name="Review in editor"))
     rows = review.locator("#changes-box .chpara")
     expect(rows).to_have_count(2)
     with review.expect_response("**/api/changedecide") as accepted:
-        rows.filter(has_text="At noon").locator(".ch-accept").click()
+        controls.activate(rows.filter(has_text="At noon").locator(".ch-accept"))
     assert accepted.value.ok
     expect(rows.locator(".chstate")).to_have_text("Accepted")
     capture(review, "accepted-paragraph")
-    rows.filter(has_text="Local observers").locator(".ch-decline").click()
-    review.fill(".modal.small textarea", DECLINE)
+    controls.activate(rows.filter(has_text="Local observers").locator(".ch-decline"))
+    controls.write(review.locator(".modal.small textarea"), DECLINE)
     capture(review, "decline-with-reason")
     with review.expect_response("**/api/changedecide") as declined:
-        review.click(".modal.small button.primary")
+        controls.activate(review.locator(".modal.small button.primary"))
     assert declined.value.ok
     expected = PAPER.replace("Water flows", "At noon water flows")
     assert manuscript.read_text().strip() == expected.strip()
@@ -590,30 +596,32 @@ def journey(browser, width, theme, manuscript, *, step4_release=None):
     credit = "Accepted edits credited to Brook."
     expect(writer.locator("#submissions")).to_contain_text(credit)
     capture(writer, "account-credit")
-    writer.locator(f'#submissions a[href="{FIRST}"]').click()
+    controls.activate(writer.locator(f'#submissions a[href="{FIRST}"]'))
     for evidence in ("Accepted in part", DECLINE, credit):
         expect(writer.locator("main")).to_contain_text(evidence)
     capture(writer, "proposal-receipt")
 
     writer.goto(ORIGIN + READ)
-    writer.locator("#paper-bar [data-copy]").click()
+    controls.activate(writer.locator("#paper-bar [data-copy]"))
     # The second proposal should not repeat the rejected description.
-    edit(writer, "Local observers", "Several observers")
-    edit(writer, "The field team", "The river team")
+    edit(writer, "Local observers", "Several observers", controls)
+    edit(writer, "The field team", "The river team", controls)
     summary = "Name the field team"
-    another = propose(writer, summary, capture)
+    another = propose(controls, writer, summary, capture)
     assert another["held"] and another["id"] != held["id"]
     expect(writer.locator("#cpstate summary")).to_contain_text("Waiting for a first look")
     capture(writer, "second-proposal")
-    numbered = first_look(review, summary, 2, capture)
+    numbered = first_look(controls, review, summary, 2, capture)
     capture(numbered, "second-admitted")
     assert manuscript.read_text().strip() == expected.strip()
     other = participant()
-    check_other_member(other, copy, expected)
+    check_other_member(controls, other, copy, expected)
     capture(other, "comments-closed")
 
 
-def run(step, width, theme):
+def run(step, width, theme, mode=""):
+    if mode and (mode != "keys" or step != "step1" or width != 1366):
+        raise ValueError("Invalid keyboard case")
     from playwright.sync_api import sync_playwright
     if ROOT != Path("/src") or not Path("/.dockerenv").exists() or not __debug__:
         raise RuntimeError("Run tests/e2e_journey.sh in its isolated container")
@@ -623,7 +631,8 @@ def run(step, width, theme):
         try:
             def stage(text, version):
                 release(store, theme, text, version)
-            journey(browser, width, theme, manuscript, step4_release=stage if step == "step4" else None)
+            journey(browser, width, theme, manuscript, keys=mode == "keys",
+                    step4_release=stage if step == "step4" else None)
         except Exception:
             # Keep the original assertion even if a page itself has crashed.
             for i, context in enumerate(browser.contexts):
@@ -638,4 +647,4 @@ def run(step, width, theme):
 
 
 if __name__ == "__main__":
-    run(sys.argv[1], int(sys.argv[2]), sys.argv[3])
+    run(sys.argv[1], int(sys.argv[2]), *sys.argv[3:])

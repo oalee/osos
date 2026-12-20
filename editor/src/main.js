@@ -1307,7 +1307,7 @@ async function openSendForm() {
       err.focus();
     }
   });
-  showModal(form); summary.focus();
+  showModal(form); (title || summary).focus();
 }
 /** After sending: the shared text, with the list of proposed changes open, as the person who decides would see it. */
 async function tryReviewing() {
@@ -1482,6 +1482,7 @@ function composer({ title, placeholder, submit, hint, action, maxLength, value =
   closeModal();
   const input = multiline ? el('textarea', { rows: 3, placeholder }) : el('input', { type: 'text', placeholder });
   input.value = value;
+  input.setAttribute('aria-label', placeholder || title);
   const go = () => { const v = input.value.trim(); if (!v && !optional) return; closeModal(); submit(v); };
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey || !multiline)) { e.preventDefault(); go(); } if (e.key === 'Escape') closeModal(); });
   const box = el('div', { class: 'modal small', role: 'dialog', 'aria-label': title }, el('h3', {}, title),
@@ -1489,7 +1490,6 @@ function composer({ title, placeholder, submit, hint, action, maxLength, value =
     el('div', { class: 'row end' }, el('button', { class: 'btn ghost', onclick: closeModal }, ui('Cancel')), el('button', { class: 'btn primary', onclick: go }, action || ui('OK'))));
   if (hint) {
     input.setAttribute('aria-describedby', 'composer-hint');
-    input.setAttribute('aria-label', placeholder);
   }
   if (maxLength) input.maxLength = maxLength;
   showModal(box); input.focus();
