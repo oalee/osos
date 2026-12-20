@@ -72,7 +72,9 @@ class Journey(unittest.TestCase):
         url = "/account/?" + urlencode(dict(lang="en", next=target))
         signup = soup(f.b.send(url)[2]).select_one('form[action="/account/signup/"]')
         self.assertEqual(signup.select_one("[name=next]")["value"], target)
-        self.assertTrue(signup.select_one("label:has([name=answer]) bdi"))
+        preview = {el["name"]: el["value"] for el in signup.select("input")}
+        _, _, details = f.b.send(signup["action"], dict(preview, name="Brook"))
+        self.assertTrue(soup(details).select_one("label:has([name=answer]) bdi"))
         status, _, text = f.b.post("signup", name="Brook", handle="", password=walk.PASSWORD,
                                    next=target, confirm=False)
         self.assertEqual(status, 200)
