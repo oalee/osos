@@ -191,8 +191,8 @@ class Accounts(unittest.TestCase):
             server.require_decider(body)
         server.require_decider(auth.user_for_cookie(cookie))
         del os.environ["OSOS_MADE_BY"]
-        for path in ("/api/changedecide", "/api/decide", "/api/thread"):
-            self.assertEqual(self.request(path, cookie, body=body)[0], 403)
+        # JOURNEY-FIX: a signed-in human author decides from the grant itself, so no server-wide setting is needed.
+        server.require_decider(auth.user_for_cookie(cookie))
 
     def test_collab(self):
         cookie = auth.redeem(self.link)[1]

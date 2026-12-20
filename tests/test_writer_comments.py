@@ -63,7 +63,7 @@ class HTTP(unittest.TestCase):
         self.user = dict(id="test", name="Blue Lake", roots=["Paper"], role="reviewer")
         self.handler = server.make_handler(s, 8123, "test.invalid")
         self.handler.user = lambda handler: self.user
-        self.new = dict(action="create", paragraph=comments.paragraphs(TEXT)[0]["id"], text="Which river?", author="Fake")
+        self.new = dict(action="create", paragraph=comments.paragraphs(TEXT)[0]["id"], text="Which river?")
 
     def call(self, data=None, code=200, counts=False, header=True):
         reply = io.BytesIO()
@@ -90,6 +90,7 @@ class HTTP(unittest.TestCase):
     def test_permissions(self):
         self.call(self.new, 403, header=False)
         self.call(dict(self.new, text="blocked"), 400)
+        self.call(dict(self.new, author="Fake"), 400)  # SEC-OPEN: identity comes from the account only
         self.call(dict(self.new, quote="invented"), 400)
         self.store.paragraph_comments = False
         self.call(self.new, 404)
@@ -143,7 +144,8 @@ class HTTP(unittest.TestCase):
         decision = dict(action="resolve", thread=t["id"])
         self.user.update(id="other")
         self.call(dict(action="reply", thread=t["id"], text="I have an answer"))
-        self.call(dict(decision, uid="other", mine=True), 403)
+        self.call(dict(decision, uid="other", mine=True), 400)  # SEC-OPEN: forged identity is refused
+        self.call(decision, 403)
         self.user.update(id="test", name="New pen")
         closed = self.call(decision)["threads"][0]
         self.assertEqual(closed["state"], "resolved")

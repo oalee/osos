@@ -156,7 +156,7 @@ class Status(unittest.TestCase):
         self.assertEqual(doc.form['action'], '/edit' + path)
         self.assertNotIn('p-intro-', content.decode())
         data = dict(lang='en', version='2', paragraph='1', problem='A private error', evidence='', pen='')
-        self.assertEqual(post(data, path, handler=handler, origin='https://other.invalid')[0], 400)
+        self.assertEqual(post(data, path, handler=handler, origin='https://other.invalid')[0], 403)  # SEC-OPEN: a foreign origin is refused at the boundary
         self.assertEqual(post(dict(data, version='1'), path, handler=handler)[0], 400)
         status, html = post(data, path, handler=handler)
         self.assertEqual(status, 201)

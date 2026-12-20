@@ -231,7 +231,7 @@ class Store:
     def __init__(self, cfg):
         # The offline WLF prose experiment is never an editor capability.
         if isinstance(cfg.get("proposals"), dict):
-            cfg = dict(cfg, proposals=dict(cfg["proposals"], wlf_text=False))
+            cfg["proposals"] = dict(cfg["proposals"], wlf_text=False)
         self.roots = {r["label"]: Path(r["path"]).resolve() for r in cfg["roots"]}
         self.extra_bib = {r["label"]: [Path(b) for b in r.get("bib", [])] for r in cfg["roots"]}
         self.private = set(cfg.get("private_roots", []))

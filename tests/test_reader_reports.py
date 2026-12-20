@@ -87,7 +87,7 @@ class Reports(unittest.TestCase):
         for i in range(1, 7):
             self.request(dict(REPORT, anchor=f'p-intro-{i}'), status=201 if i <= 5 else 429)
         for i in range(56):
-            self.request(REPORT, client=str(i), status=201 if i < 55 else 429)
+            self.request(REPORT, client=f'192.0.2.{i}', status=201 if i < 55 else 429)
         self.assertEqual(len(self.store.reports.waiting()), 60)
 
     def test_capacity_and_duplicates(self):

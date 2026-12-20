@@ -68,8 +68,8 @@ class Decisions(unittest.TestCase):
         self.assertEqual(status, 200)
         return body.decode()
 
-    def decision(self, row, action="accept", note="", reason=""):
-        detail = self.call(API + "?group=" + row["group"])
+    def decision(self, row, action="accept", note="", reason="", user=None):
+        detail = self.call(API + "?group=" + row["group"], *([user] if user else []))
         self.assertIn(action, detail["actions"])
         return dict(group=row["group"], opened=detail["opened"], action=action, note=note, reason=reason)
 
@@ -243,14 +243,14 @@ class Decisions(unittest.TestCase):
         self.notes()
         self.assertEqual(self.call("/api/me", owner)["waiting"], 15)
         row = next(r for r in self.call(user=owner)["waiting"] if r["kind"] == "join")
-        decision = self.decision(row, "invite")
+        decision = self.decision(row, "invite", user=owner)
         self.call(POST, owner, decision)
         self.assertEqual(self.call("/api/me", owner)["waiting"], 14)
         platform = receipts.issue()
         queue.submit(dict(pen="Volunteer", area="Design", text="Fixture offer", contact=""),
                      "platform", receipts.digest(platform))
         row = next(r for r in self.call(user=owner)["waiting"] if r["kind"] == "join")
-        self.call(POST, owner, self.decision(row, "invite"))
+        self.call(POST, owner, self.decision(row, "invite", user=owner))
         self.at(18)
         self.flush()
         self.assertIn("Open your invitation", self.status(code))

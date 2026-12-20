@@ -75,7 +75,7 @@ class Join(unittest.TestCase):
         for i, change in enumerate((dict(pen=' '), dict(area=[]), dict(contact=None), dict(track='other'),
                                     dict(text='a'*1001), dict(extra=True), dict(project='open'),
                                     dict(website=False), dict(contact='a'*255), dict(pen='a\x00b'))):
-            self.request(dict(REQUEST, **change), 400, client=str(i))
+            self.request(dict(REQUEST, **change), 400, client=f'192.0.2.{i % 250 + 1}')
         self.request(b'{"kind":"join","kind":"join"}', 400)
         self.request(dict(REQUEST, text='x'*8200), 413)
         self.request(dict(REQUEST, website='bot'))
@@ -89,7 +89,7 @@ class Join(unittest.TestCase):
         for i in range(6):
             self.request(REQUEST, 429 if i == 5 else 200)
         for i in range(116):
-            self.request(REQUEST, 429 if i == 115 else 200, client=str(i))
+            self.request(REQUEST, 429 if i == 115 else 200, client=f'192.0.2.{i % 250 + 1}')
         self.assertEqual(sum(self.request()['weeks'].values()), 120)
 
     def test_private(self):

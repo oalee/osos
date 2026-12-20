@@ -49,7 +49,8 @@ class Base(unittest.TestCase):
         return [json.loads(l) for l in open(self.q) if l.strip()]
 
     def clear(self):
-        open(self.q, "w").close(); self.__class__.restart_counters = True
+        open(self.q, "w").close(); os.chmod(self.q, 0o600)  # SEC-OPEN: the queue must be private to be used
+        self.__class__.restart_counters = True
 
 
 class Say(Base):
