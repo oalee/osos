@@ -14,14 +14,14 @@ The most consequential ambiguity was the word **Live**. Two people could see the
 
 ## Confusions ranked by impact
 
-| Rank | What happened | Result in this draft |
-| --- | --- | --- |
-| 1 | Reconnecting could announce a save just from syncing. A write already in progress could answer a later save request before the second snapshot reached storage. A failed flush could still lead to naming a version. | The client waits for the relay to confirm its own request. Later edits stay pending. Offline and retry messages say to keep the tab open. Leaving with outstanding edits triggers a warning. A failed save stops the named version. |
-| 2 | The section dialog said Live beside a large empty area. I could see neither my role nor the other writer without looking for a cursor. | The draft names the scope, the effect of typing and who is present. It distinguishes live connection, saving, saved and disconnected. Close is reachable at the top. The manuscript's initials open a list with names and sections. |
-| 3 | The owner's first successful connection switched Rich text to Source. At 375 pixels there was no visible mode switch, and Comment came after a row of formatting commands. | Connecting preserves the view. Editing, Suggesting and Comment come first. The selected mode has a pressed state. On a phone More has Files and the alternative view. A reviewer sees the fixed Suggesting label. |
-| 4 | On a phone I could accept everything before seeing individual suggestions. The reason dialog could appear behind the card sheet. | Review suggestions counts open suggestions and goes to the first card. Batch actions follow the cards on a phone when multiple changes qualify. The reason dialog sits above the sheet. Changes still opens the separate proposal review. |
-| 5 | A comment on the first Source paragraph could lose its first letter. A failed send could report success. | The whole first paragraph is quoted. A detected disconnect keeps the draft open. An unconfirmed comment can be retried without inserting a second mark. |
-| 6 | More could leave keyboard focus behind the menu. A failed History request removed Back to writing. Choosing another save quickly could show the wrong diff. | More focuses its first available command. Tab stays in the dialog and Escape returns to its opener. History keeps a way back while loading and on error. Only the latest selection fills the detail pane. |
+| Rank | What happened | EDITOR-UX | Status after EDITOR-UX-2 |
+| --- | --- | --- | --- |
+| 1 | Reconnecting could announce a save just from syncing. A write already in progress could answer a later save request before the second snapshot reached storage. A failed flush could still lead to naming a version. | The client waits for the relay to confirm its own request. Later edits stay pending. Offline and retry messages say to keep the tab open. Leaving with outstanding edits triggers a warning. A failed save stops the named version. | Fixed. Naming a version checks the document and live session again after saving. History uses a newer save received while the writing view was hidden. |
+| 2 | The section dialog said Live beside a large empty area. I could see neither my role nor the other writer without looking for a cursor. | The draft names the scope, the effect of typing and who is present. It distinguishes live connection, saving, saved and disconnected. Close is reachable at the top. The manuscript's initials open a list with names and sections. | Fixed. The invitation keeps the paper, section and role after a failed open. During a disconnect the writer still sees their own role and name. Peers reappear on sync. |
+| 3 | The owner's first successful connection switched Rich text to Source. At 375 pixels there was no visible mode switch, and Comment came after a row of formatting commands. | Connecting preserves the view. Editing, Suggesting and Comment come first. The selected mode has a pressed state. On a phone More has Files and the alternative view. A reviewer sees the fixed Suggesting label. | Fixed. Only an explicit view choice changes the preference. A late connection respects a return to Rich text or History. A personal copy restores author controls. |
+| 4 | On a phone I could accept everything before seeing individual suggestions. The reason dialog could appear behind the card sheet. | Review suggestions counts open suggestions and goes to the first card. Batch actions follow the cards on a phone when multiple changes qualify. The reason dialog sits above the sheet. Changes still opens the separate proposal review. | Fixed. Phone batch actions use the distinct eligible suggestions on the sheet. Submitting a reason rechecks eligibility. Close returns focus to the control that opened the sheet. |
+| 5 | A comment on the first Source paragraph could lose its first letter. A failed send could report success. | The whole first paragraph is quoted. A detected disconnect keeps the draft open. An unconfirmed comment can be retried without inserting a second mark. | Fixed. A draft stays available while sending, after a moved selection or if the reply is lost. Retry recognizes a matching thread received by polling. Switching documents requires sending or cancelling the draft. |
+| 6 | More could leave keyboard focus behind the menu. A failed History request removed Back to writing. Choosing another save quickly could show the wrong diff. | More focuses its first available command. Tab stays in the dialog and Escape returns to its opener. History keeps a way back while loading and on error. Only the latest selection fills the detail pane. | Fixed. History offers a retry and identifies the selected save. A restore checks for navigation, a different selection or intervening edits. It announces success only after saving. |
 
 ## Walk and evidence
 
@@ -32,6 +32,17 @@ The sandbox denied the requested scratch directory, loopback sockets and the nat
 1. In the baseline phone fixture, three people and the view switch left about 39 pixels for the title. In the first revision the title got about 189 pixels, the draft showed both names and the primary actions moved ahead of formatting. The toolbar still squeezed the labels.
 2. The second revision kept the buttons at their content width, shortened the phone menu to Raise and moved the offline warning above the writing area. The title, mode, Comment and Raise were readable at 375. The formatting strip scrolls horizontally. The 1366 layout keeps Rich text and Source side by side in the header.
 
+### Follow-up checks for EDITOR-UX-2
+
+The first review described repairs in every row. The status column records the remaining cases found in a second fixture walk. “Fixed” means covered by local checks. A person still needs to try the editor on a real phone.
+
+I checked the offline section, History comparison and manuscript review entry at both sizes in both themes. The sandbox denied the requested scratch directory and native browser startup. The baseline and two revisions used 12 in-memory Qt WebKit captures each, with sample text, simulated controls and CSS substitutions for grid and newer units. No screenshots were retained.
+
+1. The first revision separated the offline warning from the text and left more room for comparing changes at 375 pixels.
+2. The second centered the History heading between the controls, distinguished the selected save from other named versions and emphasized Review suggestions on the phone. The role and warning remained visible above the draft in both themes.
+
+The offline tests exercise delayed responses, switches between views, a failed invitation, selection of an exact group of suggestions, repeated sends, and a restore interrupted by another edit. A draft kept in the tab can still be lost if the tab closes.
+
 ## Repeating the checks
 
 Use the existing editor dependencies. The offline build accepts Node on PATH or via NODE and an existing dependency directory via NODE_PATH. Keep the static application and the relay from the same revision because save confirmations now carry a request number.
@@ -39,6 +50,7 @@ Use the existing editor dependencies. The offline build accepts Node on PATH or 
 ```sh
 editor/build.sh --offline
 python3 -B tests/test_editor_ux.py
+python3 -B tests/test_c16.py Texts.test_fourteen_screens
 python3 -B tests/test_cj1216.py
 python3 -B tests/test_open_step1.py
 python3 -B tests/test_journey_fix.py
