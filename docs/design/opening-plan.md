@@ -2,7 +2,7 @@
 
 **First opening — anyone can make an account, copy the released Open science paper and propose a change.** A fork is a private working copy. A pull request asks a person to review a specific change. The author has decided who may participate. The remaining work is to prove that the review queue, privacy boundaries and recovery procedures work together.
 
-This is a plan for English, based on main at c7a32cf0. States below describe checked-in settings only. All 40 flags under `features` are off. Signup is already open in the file. Batch 11 is included. FOLLOW-01 adds one pending flag. No deployment assumptions. WLF stays excluded from collaborative editing at every step, even with all flags enabled.
+This English plan includes the review queue and error pilot. States below describe checked-in settings only. All flags under `features` are off. Signup is already open in the file. No deployment assumptions. WLF stays excluded from collaborative editing at every step, even with all flags enabled.
 
 ## Recommended opening order
 
@@ -22,6 +22,22 @@ In `editor/contributions.py` and `editor/server.py`, member intake allows **one 
 The first contribution stays held until the account has an accepted or resolved contribution. Waiting a week or receiving a decline does not clear that hold. **Every member proposal goes through first look**, even after earlier approval. Use the contributor queue with a current human paper-author grant and a recorded reason. Rehearse decline, block, removal and admission. Admission brings the proposal into private review. A person still decides the wording, and publication is a separate action. Verify a stale proposal cannot overwrite newer text. The contributor queue works independently of the optional editor inbox.
 
 Before each expansion, name the reviewer and backup, set a response target and test a restore. Stop on unauthorized access, lost saves, missed review targets or a full queue. Close the newest intake, preserve copies and outstanding tickets, reconcile them with their owners and retest before reopening. Rehearse access to existing copies during closure because copy access also checks the flag. Keep public reading available.
+
+### Step 2 rehearsal
+
+In an offline fixture, enable `inbox` and `review_session` for a human author or maintainer with a current paper grant. Open **For you → Waiting for you → Read proposals one at a time** at `/edit/inbox/`. Work oldest first. The history count covers earlier admitted proposals on this paper, excludes withdrawals and counts resubmissions once. The reply target uses the same effective days as the group inbox, starting from the latest submission in UTC. A missing target is shown explicitly.
+
+| Key | Action |
+|---|---|
+| A | Accept the displayed edit. A conflict may offer to keep both paragraphs. |
+| P | Accept selected sentence changes and explain why the others were declined. Requires `sentence_review` and an unambiguous split. |
+| R | Ask for changes to the whole proposal before deciding any edit. Requires a numbered proposal, `proposal_pages` and `proposal_rounds`. |
+| D | Decline the displayed edit with a reason. |
+| N or S | N shows the next open edit. S leaves this proposal in the inbox and moves on. |
+
+The action keys open a confirmation. Edit the suggested reason or write your own. Use Ctrl or Command + Enter to confirm and Escape to cancel. A confirmed decision applies immediately in the private manuscript. The group inbox uses scheduled delivery separately. Check that scheduled proposals stay out of the session until undone, a stale tab cannot decide, and skipped proposals and unresolved claims remain available. No decision publishes the paper.
+
+Run `python3 -B tests/test_review_queue.py` with Node available. With the existing editor dependencies and Playwright installed, `python3 -B tests/review_viewports.py` captures the synthetic comparison, sentence selection and request at 375 and 1366 pixels under the sibling scratch directory. The fixture uses no editor service.
 
 ## Editor inventory
 
@@ -64,7 +80,8 @@ The first column uses exact keys from `editor/config.json` and `editor/features.
 | `public_copies` | off | Owners offer a save for public reading and comparison | Explicit consent, separate author first look, scan and snapshot isolation | Test withdrawal, reporting, cache removal and private later edits |
 | `own_paper_from_this` | off | Eligible contributors start an independent paper | Accepted change and licence checks | Agree attribution, stewardship, storage and removal rules |
 | `follow_inbox` | off | Eligible inbox users follow released papers and items | Private subscriptions and explicit release catalogue | Configure approved release input and test disappearing records |
-| `following` | pending, off | FOLLOW-01 gives members a private feed for people, papers, projects, ideas and problems | Personal session, filtered release and permitted discussion | Reconcile account menu, deletion and export with ACC-AUDIT, test unfollow |
+| `following` | off | FOLLOW-01 gives members a private feed for people, papers, projects, ideas and problems | Personal session, filtered release and permitted discussion | Reconcile account menu, deletion and export with ACC-AUDIT, test unfollow |
+| `error_pilot` | off | Signed-in members can report an English paragraph on the released Open science paper | Account-only receipts, paper-author review and checked fixes | Rehearse step 4 below |
 | `reader_reports` | off | Readers submit private paragraph errors, also gates notes below | Paper queue checks anchors and privacy, 5 per visitor and 60 total per minute, 500 waiting | Verify scanner, public tree, moderation, receipt and redacted outcomes |
 | `journeys` | off | Readers gain extended forms and receipt follow-ups | Matching site setting for extended notes, receipt ownership | Test removal, appeal and second reviewer routing |
 | `paper_reports` | off | Eligible reviewers submit structured reviews and readers can report reproduction | Account panel needs journeys and inbox, separate reproduction gate below, reviewed export | Check credit choices, version binding and aggregate-only results |
@@ -76,6 +93,17 @@ The first column uses exact keys from `editor/config.json` and `editor/features.
 | `outside_delivery` | off | Opted-in inbox users could get external alerts | Batch 11 adapter rechecks unread status, access and consent, deduplicates generic alerts | No transport supplied. Decide provider, costs, unsubscribe and retention first |
 
 Other configuration bounds scope. `proposals.allow` lists Sandbox, Open science paper and Farsi plain texts. Only Open science paper has a released paper mapping (version 2). Practice is capped at 50 guests, 24 hours and six admissions per minute. Private and blind roots, reviewer file filters, project mappings and publish roots remain separate restrictions. `mention_agents` is empty and `assistant_kinds` allows nothing. Review each agent and allowed kind separately before populating either.
+
+## Step 4 rehearsal · member error reports
+
+Run `python3 -B tests/test_err_pilot.py` offline. This exercises the paragraph link, sign-in boundary, private queue, receipt, withdrawal, author decision and public correction with temporary configuration and synthetic releases in memory. Keep `features.error_pilot` false in the checked-in editor configuration. It is the only switch needed for this rehearsal. Leave anonymous reader reports, note kinds, general receipt services, discussion and copy access at their existing settings.
+
+- The paper builder and account service must agree on the switch. Rebuild the paper, contribution pages and paper bar together for a future change. Set `OSOS_NOTE_PUBLIC` to a trusted released HTML tree with the matching activity file and version pin. The builder never opens private notes.
+- Start at the English Open science paper. The paragraph link returns through sign-in to `/account/errors/`. Check the quoted passage. Send privately and keep the receipt. The account page lists the sender’s own reports and accepts a code by POST. Withdrawal while waiting erases the report, evidence, quoted passage, AI disclosure and credit. The receipt keeps its withdrawn status. A copied code gives another account no access.
+- The pilot uses current paper authors and maintainers as reviewers. A different human with that grant checks the private queue on the same account page. Dismiss spam, decline with a private reason, or leave the report waiting while preparing the fix through ordinary review and release. A paper block stops further reports. Test accounts are marked and their reports never appear publicly.
+- After a newer release, check the original and changed passage at the same unique anchor. A human must confirm the fix and supply a separate public answer. Stop if the anchor moved, the paragraph is ambiguous or the release changed during review. `/edit/api/error-fixes` returns the answer, versions, paragraph anchor and opted-in pen credit only while the corrected passage still matches. The paper shows these beside the fix and on Errors. Default credit is “a reader”. A rollback or further edit hides the answer. The receipt preserves the outcome.
+- The existing locked reader note file holds one private row per report, including terminal outcomes. Its limits are 500 rows and 32 MiB. No new schema or service is required. The account intake table records only a quota event. Reports share the 5 then 50 per rolling day limit with proposals and comments, including after withdrawal. The editor also limits report attempts to 5 per visitor and 60 overall per minute. A missing privacy scanner blocks new reports and publication.
+- Pause new intake with the existing site pause or error-kind pause. Receipt access and withdrawal stay available during a pause. Turning off the entire pilot hides the account route and public answers. Preserve the queue for reconciliation. Check both stores after an interrupted write because the file and account transaction commit separately. The rehearsal does not prove deployment permissions, disk recovery or browser operation.
 
 ## Reader notes and other say intake
 
@@ -109,6 +137,8 @@ The site-side journeys and paper report flags are off. Optional DOI lookup and t
 | `report` | off | Flag a contribution | Separate report handling exempt from ordinary pauses | Name a safety reviewer and rehearse removal |
 
 ## Decisions for the author
+
+- Keep the error pilot off until the author confirms the release pin, queue access, human reviewers, response target, public credit and removal policy, including later renames or account deletion. Decide how to archive terminal receipts before the queue fills. Rehearse a rollback and review the public answers before reopening.
 
 - Name the first paper moderator, backup and appeal reviewer. Set response and queue closure targets, and agree how long rejected material is kept.
 - Decide separately who may grant access, share typing or accept a section. Keep those permissions closed until assigned.

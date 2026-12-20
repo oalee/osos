@@ -2444,9 +2444,13 @@ class Store:
         """Accept or decline paragraphs of a change request. Under the save lock: the open suggestions must be open and their marks in the text must be exactly the
         submitted ones; then the text, the decisions and the credit are written together and committed as one change; if anything fails, all of it is put back."""
         status = d.get("status")
-        delegated = user.get("role") == "reviewer" and status == "accepted"
+        session = "review_revision" in d
+        returning = status == "returned" and session
+        delegated = not session and user.get("role") == "reviewer" and status == "accepted"
         if not delegated or not part_maintainers.sections(self, user, fid):
             require_decider(user, fid)
+        if returning and set(d) != {"id", "proposal", "review_revision", "status", "reason"}:
+            raise Api(400, "Check the request.")
         tids = list(dict.fromkeys(str(x) for x in d.get("tids") or []))
         reason = " ".join(str(d.get("reason") or "").split())[:300]
         partial = status == "partial"
@@ -2458,7 +2462,7 @@ class Store:
                 raise Api(400, "Decide one paragraph and give a reason for declining.")
         elif "sentences" in d or "sentence_revision" in d:
             raise Api(400, "Bad decision")
-        if status not in ("accepted", "rejected", "partial") or not tids:
+        if not returning and (status not in ("accepted", "rejected", "partial") or not tids):
             raise Api(400, "Bad decision")
         if status == "rejected" and not reason:
             raise Api(400, "Why are you declining this change?")
@@ -2466,17 +2470,38 @@ class Store:
         label, root, p = self.resolve(fid, user)
         name = self.nm(user, fid)
         with SAVE_LOCK:
+            if session:
+                if (not inbox.available(self, user) or not review_session.eligible(self, fid)
+                        or dict(inbox.allowed(self, user)).get(fid) != "author"):
+                    raise Api(404, "Not found")
+                if status != "accepted":
+                    if not isinstance(d.get("reason"), str) or len(d["reason"]) > 300 or not any(c.isalnum() for c in reason):
+                        raise Api(400, "Give a short reason.")
+                    if not self.privacy_ready() or self.privacy_warn(reason):
+                        raise Api(422, "Check the reason for private details.")
+                elif reason:
+                    raise Api(400, "Bad decision")
             self.flush(fid)   # what others typed so far is committed as their own work first
             cur = self.document(fid, p)
             th = self.threads.load(fid)
-            if "review_revision" in d:
-                if not review_session.eligible(self, fid) or dict(inbox.allowed(self, user)).get(fid) != "author":
-                    raise Api(404, "Not found")
+            if session:
                 change = th.get(str(d.get("proposal")))
-                if (len(tids) != 1 or not change or change["kind"] != "change" or change["status"] != "open"
-                        or change["uid"] == user["id"] or tids[0] not in change["suggestions"]
-                        or th.get(tids[0], {}).get("change") != change["id"]
+                if (not change or change["kind"] != "change" or change["status"] != "open"
+                        or change["uid"] == user["id"]
                         or d["review_revision"] != review_session.revision(fid, cur, change, proposals.parts(th, change))):
+                    raise Api(409, "Refresh to review the current text.", stale=True)
+                parts = proposals.parts(th, change)
+                if decisions.proposal_scheduled(self, fid, change, parts):
+                    raise Api(409, "A decision is already scheduled.", stale=True)
+                if returning:
+                    # Same canonical author grant, mark checks and rollback as the numbered page.
+                    if not review_session.can_return(self, change, parts):
+                        raise Api(409, "This proposal cannot be returned.")
+                    form = dict(action="return", reason=reason,
+                                revision=proposal_page.stamp(self, user, fid, change, parts))
+                    return proposal_page.act(self, user, fid, th, change, "author", form, Api, require_decider)
+                if (len(tids) != 1 or tids[0] not in change["suggestions"]
+                        or th.get(tids[0], {}).get("change") != change["id"]):
                     raise Api(409, "Refresh to review the current text.", stale=True)
             if (len({th.get(t, {}).get("change") for t in tids}) > 1
                     and features.enabled(self.cfg, "review_session")):
@@ -2794,7 +2819,7 @@ def make_handler(store, port, public_host):
         def send(self, code, body, ctype="application/json; charset=utf-8", headers=()):
             if not isinstance(body, bytes):
                 path = urlparse(self.path).path
-                if code >= 400 and (path == "/account/inbox/" or proposal_page.ROUTE.fullmatch(path)
+                if code >= 400 and (path in ("/account/inbox/", "/account/errors/") or proposal_page.ROUTE.fullmatch(path)
                                     or public_copies.ROUTE.fullmatch(path)):
                     return account_ui.problem(self, code, body.get("error"), headers)
                 body = json.dumps(body).encode()
@@ -2835,6 +2860,9 @@ def make_handler(store, port, public_host):
 
         def remote(self):
             return os.environ.get("OSOS_EDITOR_FORCE_REMOTE") == "1" or self.proxied()
+
+        def allow_error_submission(self):
+            return limits.ok(("member-errors", self.client()), 5) and limits.ok(("member-errors",), 60)
 
         def client(self):
             return request_guard.client(self)
@@ -3086,6 +3114,13 @@ def make_handler(store, port, public_host):
                     if not limits.ok(("proposal", self.client()), 60):
                         raise Api(429, "Slow down")
                     return proposal_page.handle(self, store, match, self.user(), Api, require_decider)
+                if u.path == "/api/error-fixes":
+                    if not limits.ok(("error-fixes", self.client()), 30):
+                        raise Api(429, "Slow down")
+                    import error_pilot
+                    return self.send(200, error_pilot.public(store, Api))
+                if u.path == "/account/errors/" and not limits.ok(("error-read", self.client()), 60):
+                    raise Api(429, "Slow down")
                 if u.path == "/account/style.css":
                     return self.send(200, (HERE / "account.css").read_bytes(), "text/css; charset=utf-8")
                 if u.path.startswith("/account/propose/"):

@@ -1,5 +1,6 @@
 """Static intent pages and the identical rows for the enhanced door."""
 from html import escape
+import json
 from functools import lru_cache
 from pathlib import Path
 import sys
@@ -14,7 +15,19 @@ def live_kinds():
     return notes.enabled(notes.settings(None))
 
 
-def context(lang, kind, place, kinds=None):
+def error_pilot():
+    try:
+        config = json.loads(notes.EDITOR.read_text(), object_pairs_hook=notes.join_requests.unique)
+        return config["features"].get("error_pilot") is True
+    except (AttributeError, KeyError, ValueError, OSError):
+        return False
+
+
+def context(lang, kind, place, kinds=None, *, pilot=None):
+    if lang == "en" and kind == "error" and (error_pilot() if pilot is None else pilot):
+        if place.startswith(notes.PAPER + "#p-"):
+            return "/account/errors/?" + urlencode({"paragraph": place.partition("#")[2]})
+        return notes.PAPER + "#reading"
     if kinds is None:
         kinds = live_kinds()
     if kind in kinds:
@@ -24,6 +37,8 @@ def context(lang, kind, place, kinds=None):
 
 def route(lang, action, kinds, skills, writer):
     prefix = '/' + lang
+    if action == "error" and lang == "en" and error_pilot():
+        return "open", "account", notes.PAPER + "#reading"
     if action in kinds and action != "reproduce":
         language = 'fa' if action == 'ask' else 'en' if action in ('error','check') else lang
         return 'open', 'reader', context(language, action, '', kinds)
@@ -123,6 +138,9 @@ def render(t, lang, days, kinds, skills, writer, counts, selected, pauses=None):
         title = tile['title']
         first = dict(fix='wording', questions='ask', bring='idea', review='check',
                      skills='translate' if lang == 'fa' else 'code', support='support')[key]
+        if key == 'fix' and lang == 'en' and error_pilot():
+            first = 'error'
+            tile = dict(tile, step=t['paper']['member_open'])
         step = tile['step'] if first not in pauses and route(lang,first,kinds,skills,writer)[0] == 'open' else d['save']
         tiles.append(f'''<li><a href="{base}{key}/" data-tile="{key}">
 <strong>{title}</strong><span>{tile["example"]}</span><small>{step}</small></a></li>''')
