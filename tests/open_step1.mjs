@@ -8,6 +8,7 @@ function el(tag, attrs, ...children) {
     getAttribute(key) { return this[key]; },
     setAttribute(key, value) { this[key] = value; },
     querySelector(selector) { return this.children.find(x => x.tag === selector); },
+    append(...items) { this.children.push(...items); },
     appendChild(child) { this.children.push(child); },
     prepend(child) { this.children.unshift(child); },
     replaceChildren(...kids) { this.children = kids; },
@@ -41,6 +42,21 @@ for (const enabled of [true, false]) for (const built of [true, false]) {
 
 const src = read('editor/src/main.js');
 const ui = (s,...args) => typeof s === 'string' ? s : String.raw({raw:s}, ...args);
+// The first edit might be halfway through the paper. Its number is local to the proposal.
+{
+  const body = el('body');
+  const request = {id:'held', held:true, summary:'Question mark', paragraphs:[
+    {n:1, state:'open', before:'Why.', after:'Why?'}]};
+  await vm.runInNewContext(src.slice(src.indexOf('async function proposalPage('),
+    src.indexOf('const paperTools =')) + "proposalPage('held')", {
+    el, ui, document:{body}, $:()=>({style:{}}), words:JSON.parse(read('editor/writer.yml')).en,
+    S:{me:{proposals:{slug:'first'}}}, lang:'en', isPaper:()=>true, isPlain:()=>false,
+    api:async()=>request, renderProseDiff:()=>'', sentenceResults:()=>'',
+  });
+  const status = body.querySelector('main');
+  assert.match(status.querySelector('strong').textContent, /first look/);
+  assert.match(status.querySelector('section').querySelector('h3').textContent, /^Change 1 · Waiting/);
+}
 const reason = 'Please supply a source.';
 const row = {key:'sent', state:'declined', reason, after:'Edited text'};
 for (const [paragraphs, expected] of [

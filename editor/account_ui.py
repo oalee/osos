@@ -1019,6 +1019,8 @@ def page(request, route, store, api_error):
         else:
             step = t("Your private copy of this paper")
         href = f"/{intent[2]}/papers/{intent[1]}/"
+        if intent[3]:
+            href += "#" + intent[3]
         body = (f'<div class="copy-context"><p>{step}</p>'
                 f'<a href="{href}"><bdi>{esc(paper)}</bdi></a></div>' + body)
     message = f'<p role="alert">{error}</p>' if error else ""

@@ -2420,7 +2420,7 @@ async function proposalPage(id) {
     comparison.innerHTML = renderProseDiff(row.before, row.after, ui, lang);
     const version = (label, text) => el('div', {}, el('strong', {}, label), el('p', { dir: 'auto' }, text || words.empty));
     page.append(el('section', { 'data-state': row.state },
-      el('h3', {}, words.paragraph + ' ' + row.n + ' · ' + (row.state === 'returned' ? ui('Changes requested') : row.state === 'partial' ? ui('Accepted in part') : words[row.state])),
+      el('h3', {}, ui('Change ') + row.n + ' · ' + (row.state === 'returned' ? ui('Changes requested') : row.state === 'partial' ? ui('Accepted in part') : words[row.state])),
       sentenceResults(el, ui, row.sentences),
       row.reason ? el('p', { dir: 'auto' }, row.reason) : null,
       comparison, el('div', { class: 'versions' }, version(words.original, row.before), version(words.suggested, row.after))));

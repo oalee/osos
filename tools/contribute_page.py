@@ -38,7 +38,11 @@ def paper_cards(entries, t, steps, fmt):
                 <a href="/en/{escape(method)}/">{fmt(w['method'])}</a>"""
         elif item['track'] == 'open':
             opened = True
-            body = f"""<strong>{fmt(t['paper']['open_now'])}</strong>
+            proposal = ''
+            if t['door'].get('copy_start') and url == notes.PAPER:
+                proposal = (f'<p>{fmt(t["paper"]["propose"])}</p>'
+                            f'<a class="paper-copy" href="{escape(url)}#paper-bar">{fmt(t["paper"]["start_copy"])}</a>')
+            body = f"""{proposal}<strong>{fmt(t['paper']['open_now'])}</strong>
                 <a href="{escape(url)}">{fmt(t['paper']['read'])}</a>{steps('paper')}"""
         else:
             raise ValueError('Unknown contribution track')
@@ -68,7 +72,7 @@ def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False
         guest = t['form']['guest'] if signup else access['invite']
         t = dict(t, form=dict(t['form'], guest=guest + ' ' + access['limit']),
                  door=dict(t['door'], membership=access['open' if signup else 'invite'],
-                           show_copy=show_copy,
+                           copy_start=paper_workspace.copy_url(slug, lang) if show_copy else '',
                            private=access['copies' if copies else 'restricted']))
     links = {k: escape(v.format(lang=lang)) for k, v in cfg['links'].items()}
     number = str(days).translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')) if fa else str(days)

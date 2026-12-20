@@ -35,7 +35,7 @@ class AccountEntry(SignupFixture):
         self.assertIn("private copy", doc.select_one(".copy-context").text)
         back = doc.select_one(".copy-context a")
         self.assertIn(self.title, back.text)
-        self.assertEqual(back["href"], f"/en/papers/{SLUG}/")
+        self.assertEqual(back["href"], f"/en/papers/{SLUG}/#p-method-2")
         self.assertEqual(doc.select_one("input[name=next]")["value"], TARGET)
         for private in ("/fixtures", "Internal workspace", "paper.md", TARGET, PASSWORD):
             self.assertNotIn(private, doc.text)
