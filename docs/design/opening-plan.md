@@ -6,20 +6,41 @@ This English plan describes checked-in settings through batch 13. All 42 flags u
 
 ## Recommended opening order
 
-1. **Copy + propose with first-look moderation.** Keep open signup and enable only `open_copies` after the rehearsal below. Start with the one released paper. Leave public copies, shared typing, comments and numbered pages off. Check one complete decision and the contributor's view of it before expanding.
-2. **Help reviewers handle the queue.** Trial the private author inbox, then one-at-a-time review. Add proposal checks separately. Pilot numbered pages with invited reviewers before adding rounds, inbox entries and release status. Check that the ordinary account path still works.
+1. **Copy, propose and revise privately.** Keep open signup. For the one released paper enable exactly `open_copies`, `proposal_pages` and `proposal_rounds` together after rehearsal. Each new member proposal needs a moderator’s first look. Admission gives it a private numbered page. The owner can ask for changes there before deciding any edit. The contributor revises the same copy and sends round 2 under the same number. Leave public copies, shared typing, comments, inbox features and sentence review off.
+2. **Help reviewers handle the queue.** Trial the private author inbox, then one-at-a-time review. Add proposal checks, inbox entries and release status separately. Check that the ordinary account path still works.
 3. **Coordinate invited work.** Try issue lists, then assignments and links. Add invited inbox access before mentions or review requests. Pilot paragraph comments separately because members can participate. Require individual grants for any shared editing or delegated decisions.
 4. **Take one kind of reader note.** Staff private decisions first. Start with error reports on one paper, then test receipt withdrawal and add one note kind at a time. Add journeys before structured reviews. Keep discussion and general writing closed.
 5. **Expand visibility separately.** Try private follows, then assess aggregate counts. Pilot one consenting public snapshot only after a takedown drill. Review independent papers separately. Never infer consent from sending a proposal.
 6. **Consider additional channels individually.** Reassess moderation capacity before discussion, platform patches, automation or external delivery. Reserved and paused features stay closed. No step requires opening every row.
 
-### Rehearsal and stop conditions
+### Step 1 release source and controls
+
+The Open science paper root in `editor/config.json` is `/home/al/claude/osos/site/projects/open-science-civic-tech`. Its Git repository is `/home/al/claude/osos`. For a member’s first copy, `editor/proposals.py` reads the tagged manuscript from **that repository** and makes a clean released mirror. The branch starts there. Unreleased edits, the review repository and the public HTML are never the source. Existing copies reopen without refreshing the mirror.
+
+The configured version is 2. At rehearsal the tag and manuscript both existed. From the repository root the author can verify them without changing anything.
+
+```sh
+python3 -B tools/paper_versions.py list open-science-civic-tech
+git cat-file -e refs/tags/paper/open-science-civic-tech/v2:site/projects/open-science-civic-tech/open-science-civic-tech-paper.md
+```
+
+If a restored checkout lacks a published tag, restore the original tag from the trusted release record. For a **new** v2 release only, confirm that v1 is the latest tag, compare the proposed manuscript with the approved release and run `python3 -B tools/paper_versions.py next open-science-civic-tech APPROVED_COMMIT` in that repository, replacing the last argument with its exact reviewed commit. This creates the next annotated tag. Never move an existing tag or use a draft to fill a missing release. Recheck both commands above. Keep intake closed on any mismatch. An unreadable or empty tagged manuscript returns 503 with a message asking the owner to check the release tag.
+
+Release the updated editor assets and paper bar once through normal review. On eligible reading pages the bar checks the uncached editor identity and, for signed-out readers, `/api/me?paper=open-science-civic-tech`. An explicit `may_copy` opens the account link. Once the service is using the new settings, changing the three switches requires no static rebuild for this JavaScript button. For scriptless links and paragraph shortcuts, build and publish with matching settings after a switch change. The server rechecks access even for stale links.
+
+### Step 1 rehearsal and stop conditions
+
+Run `python3 -B tests/test_open_step1.py` with Node and `python3 -B tests/test_fp0102.py`. With existing editor dependencies, Playwright and Chromium, run `python3 -B tests/open_step1_browser.py` for the two 375-pixel dialogs. These use synthetic data and no service.
 
 Use synthetic accounts and a restored fixture. Check account schema upgrades, session revocation, signup limits and recovery. Confirm the effective signup mode and the paper allowlist. Follow the signed-out copy link through registration, save, send and return. A second account must be unable to read the copy. Deny guests, agents, blocked members, private and blind papers and WLF. Check public output for private text, internal identifiers and filesystem paths.
 
 In `editor/contributions.py` and `editor/server.py`, member intake allows **one copy and one held proposal per paper**. Across papers, proposals, comments and replies share a rolling 24-hour limit of **5 in the first seven days, then 50**. Declined and removed submissions count. Held intake stops at **500**. A submission payload over 1,000,000 bytes is refused. Race two sends, fill the queue and verify the contributor can still recover their work.
 
-The first contribution stays held until the account has an accepted or resolved contribution. Waiting a week or receiving a decline does not clear that hold. **Every member proposal goes through first look**, even after earlier approval. Use the contributor queue with a current human paper-author grant and a recorded reason. Rehearse decline, block, removal and admission. Admission brings the proposal into private review. A person still decides the wording, and publication is a separate action. Verify a stale proposal cannot overwrite newer text. The contributor queue works independently of the optional editor inbox.
+First comments and replies stay held until the account has an accepted or resolved contribution. Waiting a week or receiving a decline does not clear that hold. **Every member proposal goes through first look**, even after earlier approval. Use the contributor queue at `/account/inbox/` with a current human paper-author grant. Rehearse dismissal with a reason, blocking, removal and admission. Admission brings the proposal into private review. It does not accept any wording.
+
+1. Open the numbered proposal from **Changes** in the editor. Verify that only the sender and authorized paper participants can read it. A copy-only sender sees their own admitted proposal and its rounds, without private reviewer discussion or access to the shared manuscript. Held work stays out of numbered review. Keep `public_copies` off.
+2. Before any paragraph decision, choose **Ask for changes** and give a reason without private details. Check the owner grant, same-origin POST, current revision and exact marks. Reject stale or repeated requests. The sender follows **Go to my copy**, edits and sends round 2. Only the server links this revision to the admitted proposal by account, paper and branch. It counts against the daily limit and keeps the original number and prior reason. A new proposal needs fresh admission.
+3. Accept one paragraph, decline another with a reason and check the manuscript. Verify the copy banner still reports both decisions after more edits. Check immediate credit for accepted wording on the contributor’s status and account pages. Public profiles update after the next profile export and site release. Paper publication is a separate decision.
 
 Before each expansion, name the reviewer and backup, set a response target and test a restore. Stop on unauthorized access, lost saves, missed review targets or a full queue. Close the newest intake, preserve copies and outstanding tickets, reconcile them with their owners and retest before reopening. Rehearse access to existing copies during closure because copy access also checks the flag. Keep public reading available.
 
@@ -71,9 +92,9 @@ The first column uses exact keys from `editor/config.json` and `editor/features.
 | `review_session` | off | Authorized reviewers work through one proposal at a time | Inbox, eligible paper and revision checks | Race decisions and check outstanding claims survive |
 | `sentence_review` | off | Decision makers accept selected sentences | Eligible changes only, server validates selection | Compare resulting text and credit for mixed outcomes |
 | `proposal_checks` | off | Senders and reviewers get checks on proposed changes | Server-side checks on eligible submissions and decisions | Test stale bases, failed checks and clear recovery instructions |
-| `proposal_pages` | off | Invited workflow gets numbered proposal pages | Access checks, held changes excluded from public view, public access also needs public copies | Verify mounted links and separation from member intake and public history |
+| `proposal_pages` | off | Admitted senders and authorized reviewers see numbered proposals | Sender ownership and admission checks, paper grants, separate public copy gate | Verify isolation, mounted links and no access to reviewer discussion for copy-only senders |
 | `proposal_comments` | off | Eligible participants discuss numbered changes | Separate page access and moderation gates | Confirm who can read the thread and test held comments |
-| `proposal_rounds` | off | Authorized participants return and revise numbered proposals | Page role and proposal state checks | Test resends against stale rounds and preserve prior reasons |
+| `proposal_rounds` | off | Owners request changes and senders revise the same proposal | Requires pages, current revision and a reason before any decision | Check stale requests, round history and separate admission of new proposals |
 | `proposal_inbox` | off | Inbox users see numbered proposal activity | Requires proposal pages and inbox access | Check deduplication and removed permissions |
 | `release_status` | off | Proposal readers see whether accepted words reached a release | Compares snapshots against released material | Verify partial acceptance, later edits and rollback |
 | `copy_updates` | off | Copy owners can bring in newer original text | Copy access, conflict and revision checks | Rehearse conflicting edits and preserve outstanding proposals |
@@ -137,6 +158,8 @@ The site-side journeys and paper report flags are off. Optional DOI lookup and t
 | `report` | off | Flag a contribution | Separate report handling exempt from ordinary pauses | Name a safety reviewer and rehearse removal |
 
 ## Decisions for the author
+
+- Confirm the reviewed release pin and choose the opening date after rehearsal. Keep all three step 1 switches off until then. No purchase is required.
 
 - Keep the error pilot off until the author confirms the release pin, queue access, human reviewers, response target, public credit and removal policy, including later renames or account deletion. Decide how to archive terminal receipts before the queue fills. Rehearse a rollback and review the public answers before reopening.
 
