@@ -50,6 +50,8 @@ def identity(person, names):
     icon = "test" if person.get("test") else "ai" if person.get("ai") else "person"
     initial = "AI" if icon == "ai" else name[:1].upper()
     marks = [names[icon]] if icon != "person" else []
+    if person.get("ai") and person.get("test"):
+        marks.append(names["ai"])
     marks.extend(names.get(role, role.upper()) for role in roles(person) if role != "ai")
     return icon, initial, " · ".join(marks)
 
@@ -121,6 +123,13 @@ def work_rows(person, lang, names):
         title = items.local(target, "title", lang)
         url = target.get("url", f"/en/projects/{slug}/").replace("/en/", f"/{lang}/", 1)
         label = t("Accepted change", "تغییر پذیرفته‌شده") if kind == "accepted" else t("Comment", "نظر")
+        if lang == "en" and entry.get("report"):
+            label = t("Reported an error")
+        if lang == "en" and entry.get("words"):
+            label = (t("Accepted passage · 1 word") if entry["words"] == 1 else
+                     t("Accepted passage · {n} words").format(n=entry["words"]))
+        if lang == "en" and entry.get("ai"):
+            label += " · " + t("AI-assisted")
         yield dict(title=title, url=url, icon="work", initial="✓" if kind == "accepted" else "¶",
                    meta=label + (" · "+items.display_day(day, lang) if day else ""), badge="",
                    search=search_terms(target, project), created=day, updated=day,
@@ -181,12 +190,23 @@ def profile_header(person, lang, names):
     text, language = about(person, lang)
     back = (items.anchor(f"/{lang}/people/browse/agents/", t("AI agents", "عامل‌های هوش مصنوعی"))
             if person.get("ai") else items.anchor(f"/{lang}/people/#members", t("People", "افراد")))
+    if lang == "en":
+        back = '<div class="profile-tools">' + back
+        if not person.get("ai") and not person.get("former"):
+            back += '<a hidden data-profile-edit href="/account/#profile">' + t("Edit profile") + '</a>'
+        back += '</div>'
+
+        if person.get("pseudonym"):
+            info.insert(0, t("Pen name"))
+    project_info = "<ul>" + "".join(project_facts) + "</ul>" if project_facts else ""
+    if project_info and lang == "en":
+        project_info = '<details><summary>' + t("Project costs and time") + '</summary>' + project_info + '</details>'
     return ('<!-- OSOS member profile -->'+back
             + f'<header><h1 class="ol-h1">{marker(icon, initial)} <bdi>{e(name)}</bdi>{badge(mark)}</h1>'
             + (f"<p>{intro}</p>" if intro else "")
             + f'<p class="item-meta">{e(" · ".join(info))}</p>'
             + (f'<p class="bio" lang="{language}" dir="auto">{e(text)}</p>' if text else "")
-            + ("<ul>" + "".join(project_facts) + "</ul>" if project_facts else "")
+            + project_info
             + '<p class="credit-note">' + t("Only work credited in the public record appears here.",
                                           "فقط کارهایی که در سابقهٔ عمومی به این نام ثبت شده‌اند اینجا می‌آیند.")+'</p></header>')
 
@@ -202,11 +222,13 @@ def member_profile(lang, person, emit=None):
         r["tabs"].append("overview")
     t = words(lang)
     overview = ""
-    if ongoing:
+    if lang != "en" and ongoing:
         overview = ('<h2>'+t("Working on now", "پروژه‌های کنونی")+'</h2>'
                     + " · ".join(items.anchor(r["url"], r["title"]) for r in ongoing))
-    if latest:
+    if lang != "en" and latest:
         overview += '<h2>'+t("Latest work", "تازه‌ترین کارها")+'</h2>'
+    if lang == "en":
+        overview = highlights(person, t)
     choices = {"project": {p["slug"]: items.local(p, "title", lang) for p in person.get("projects", [])}}
     title = person["display_name"]
     if person.get("test") or person.get("ai"):
@@ -292,7 +314,11 @@ def lists(emit, lang, base, title, heading, rows, keys, default, choices, *,
     if profile:
         sort["old"] = items.label(lang, "Oldest")
     empty = {k: t("Nothing here yet.", "هنوز موردی نیست.") for k in keys}
-    if profile:
+    if profile and lang == "en":
+        empty.update(overview=t("No public changes or comments yet.") if rows else t("No work in this edition yet. Help check a claim or suggest a correction."), accepted=t("No accepted changes yet."),
+                     comments=t("No public comments yet."), projects=t("No public projects yet."),
+                     papers=t("No public papers yet."))
+    elif profile:
         empty["overview"] = t("No recent changes or comments.", "تغییر یا نظر تازه‌ای نیست.")
     ui = ["Filter", "More filters", "Show results", "Sort", "Search", "Clear filters", "See all", "Copied",
           "Nothing matches these filters.", "{n} matches in {tab}", "{a} to {b} of {n}", "Previous", "Next",
@@ -319,10 +345,14 @@ def lists(emit, lang, base, title, heading, rows, keys, default, choices, *,
             count = "" if key == "overview" else f" <span>{number(len(by_tab[key]))}</span>"
             current = ' aria-current="page"' if key == tab else ""
             navigation += f'<a data-tab="{key}" href="{urls[key]}"{current}>{tabs[key]}{count}</a>'
-        top = heading+f'<nav class="item-tabs" aria-label="{e(title)}">{navigation}</nav>'+controls
+        top = heading
+        if overview and lang == "en":
+            top += '<div data-overview'+(' hidden' if tab != "overview" else '')+'>'+overview+'</div>'
+        if rows or not profile or lang != "en" or tab != "overview":
+            top += f'<nav class="item-tabs" aria-label="{e(title)}">{navigation}</nav>'+controls
         if caption:
             top += '<p class="selection">'+e(caption)+" "+items.anchor(urls[tab], tr("Clear filters"))+"</p>"
-        if overview:
+        if overview and lang != "en":
             top += '<div data-search-ignore data-overview'+(' hidden' if tab != "overview" else '')+'>'+overview+'</div>'
         def page(n):
             return url if n == 1 else url+f"page/{n}/"
@@ -332,6 +362,10 @@ def lists(emit, lang, base, title, heading, rows, keys, default, choices, *,
             chunk = "".join(markup[r["nameOrder"]] for r in group[start:start+items.SIZE])
             shown = tr("{a} to {b} of {n}").format(a=number(start+1), b=number(min(start+items.SIZE, total)),
                                                     n=number(total)) if total else empty[tab]
+            if profile and lang == "en" and not total:
+                shown += " " + items.anchor("/en/contribute/", t("Find a way to contribute"))
+                if not rows:
+                    shown = '<span class="profile-empty">' + shown + '</span>'
             copy = f'<button hidden class="copy">{tr("Copy link to this view")}</button>'
             nav = items.pages_nav(n, (total+items.SIZE-1)//items.SIZE, page, lang)
             attrs = f'data-base="{base}" data-query="{e(query)}" data-scoped' if rows else ""
@@ -378,3 +412,48 @@ def lists(emit, lang, base, title, heading, rows, keys, default, choices, *,
                 links += items.anchor(dest, caption+" ("+number(len(subset))+")")+" "
                 pages(subset, dest, tab, {key: value}, caption)
     emit(browse, document(lang, title, browse, links, True))
+
+
+def highlights(person, t):
+    """Three small reading paths before the existing filterable archive."""
+    def link(row, label):
+        note = label + (" · " + t("AI-assisted") if row.get("ai") else "")
+        return (f'<li><a href="{e(row["url"])}"><bdi>{e(row["title"])}</bdi>'
+                f'<span>{e(note)}</span></a></li>')
+
+    def group(title, links, prompt, url, action):
+        body = '<ul>' + ''.join(links[:3]) + '</ul>' if links else (
+            '<p>' + prompt + '</p>' + items.anchor(url, action))
+        if len(links) > 3:
+            body += ('<details><summary>' + t("Show {n} more").format(n=len(links)-3) +
+                     '</summary><ul>' + ''.join(links[3:]) + '</ul></details>')
+        return '<section><h2>' + title + '</h2>' + body + '</section>'
+
+    brought = [link(i, t("Idea")) for i in person.get("ideas", [])]
+    checked = [link(i, t("Reviewed version {version}").format(**i)) for i in person.get("reviews", [])]
+    reports = Counter(w["project"] for w in person.get("work", []) if w.get("report"))
+    carried = []
+    accepted = Counter(w["project"] for w in person.get("work", []) if w["kind"] == "accepted")
+    assisted = {w["project"] for w in person.get("work", []) if w["kind"] == "accepted" and w.get("ai")}
+    for p in person.get("projects", []):
+        target = p.get("paper") or dict(title=p["title"], url=f'/en/projects/{p["slug"]}/')
+        count = reports[p["slug"]]
+        if count:
+            checked.append(link(target, t("Reported an error") if count == 1 else t("{n} error reports").format(n=count)))
+        n = accepted[p["slug"]]
+        if n:
+            detail = t("1 accepted change") if n == 1 else t("{n} accepted changes").format(n=n)
+            if p.get("paper") and target["url"].startswith("/en/papers/"):
+                target = dict(target, url=target["url"]+"#paper-changes")
+            carried.append(link(dict(target, ai=p["slug"] in assisted), detail))
+        else:
+            carried.append(link(target, t("Listed paper") if p.get("paper") else t("Listed project")))
+    live = ('<div class="profile-live" role="status" hidden></div>'
+            if person.get("profile_work") and not person.get("ai") and not person.get("former") else "")
+    if not (brought or checked or carried):
+        return live
+    return (live + '<div class="profile-paths">' +
+            group(t("Brought"), brought, t("No ideas credited yet."), "/en/ideas/", t("Explore ideas")) +
+            group(t("Checked"), checked, t("No reviews or error reports in this edition."), "/en/papers/", t("Check a paper")) +
+            group(t("Carried on"), carried, t("No public projects yet."), "/en/contribute/", t("Help with a project")) +
+            '</div><h2 class="profile-archive">' + t("Browse the record") + '</h2>')

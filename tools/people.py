@@ -32,7 +32,7 @@ def pages(slug):
 
 def public_text(value):
     """Use the manuscript history redactions for prose from older public YAML too."""
-    return re.sub(r"\bu[0-9a-f]{6,}\b", "…", PRIVATE.sub("…", value), flags=re.I) if value else value
+    return re.sub(r"\b(?:[ucsx][0-9a-f]{6,}|[A-Z]+-\d+)\b", "…", PRIVATE.sub("…", value), flags=re.I) if value else value
 
 
 def withheld(row):
@@ -51,7 +51,15 @@ def catalogue(site):
     papers = read(site/"map/papers.yml")
     for path in (site/"projects").glob("*/paper.yml"):
         papers[path.parent.name] = read(path)
-    blocked = {slug for mapping in (projects, papers) for slug, row in mapping.items() if withheld(row)}
+    blocked = {slug for slug, row in projects.items() if withheld(row)}
+    for slug, row in papers.items():
+        # This released paper uses "draft" for the reader-facing AI notice.
+        # Keep boolean draft gates and every other visibility check intact.
+        if (slug == "open-science-civic-tech" and slug in projects
+                and isinstance(row.get("draft"), str) and row["draft"].startswith("Draft, written with AI")):
+            row = dict(row, draft=False)
+        if withheld(row):
+            blocked.add(slug)
 
     def allowed(slug):
         return (isinstance(slug, str) and re.fullmatch("[a-z][a-z0-9-]*", slug)
@@ -89,21 +97,26 @@ def git_work(allowed, legacy):
         if any(k.lower() in ("blind", "private", "visibility") and v.lower() not in ("no", "false", "public")
                for k, v in trailers):
             continue
+        ai = any((k == "AI-help" and v.startswith("yes")) or
+                 (k == "Made-by" and v.lower().startswith("ai")) for k, v in trailers)
+        sizes = [int(v) for k, v in trailers if k == "Accepted-words" and re.fullmatch("[1-9][0-9]{0,6}", v)]
         addresses = {v.strip() for k, v in trailers if k == "Account-credit"}
         if addresses:
             if change in ("accept", "comment"):
+                count = sizes[0] if change == "accept" and len(addresses) == len(sizes) == 1 else None
                 for handle in addresses:
-                    yield handle, "accepted" if change == "accept" else "comments", slug, day
+                    yield handle, "accepted" if change == "accept" else "comments", slug, day, ai, count
             continue
         # GAPS-01: no automatic association of old pens with platform accounts.
         for key, pen in trailers:
             handle = legacy.get((slug, pen))
             if handle and change == "accept" and key == "Suggested-by":
-                yield handle, "accepted", slug, day
+                yield handle, "accepted", slug, day, ai, None
         if change in ("accept", "edit", "fix", "correct"):
             for pen in {v for k, v in trailers if k in ("Commented-by", "Reported-by")}:
                 if handle := legacy.get((slug, pen)):
-                    yield handle, "comments", slug, day
+                    kind = "report" if ("Reported-by", pen) in trailers and change in ("fix", "correct") else "comments"
+                    yield handle, kind, slug, day, ai, None
 
 
 def contributions(records, profiles, allowed):
@@ -112,9 +125,16 @@ def contributions(records, profiles, allowed):
     legacy = {(slug, y["display_name"]): handle for handle, y in profiles.items()
               if not y.get("platform_account") and not y.get("former") and not y.get("ai") and names[y["display_name"]] == 1
               for slug in y.get("projects") or []}
-    for handle, kind, slug, day in git_work(allowed, legacy):
+    for handle, kind, slug, day, ai, count in git_work(allowed, legacy):
         if handle in profiles:
-            credits[handle].append(dict(kind=kind, project=slug, date=day))
+            item = dict(kind=kind, project=slug, date=day)
+            if kind == "report":
+                item.update(kind="comments", report=True)
+            if ai:
+                item["ai"] = True
+            if count:
+                item["words"] = count
+            credits[handle].append(item)
     for record in records:
         slug = record.get("scope")
         handle = (record.get("fields") or {}).get("Contributor")
@@ -207,6 +227,9 @@ def main(argv):
                    former=bool(y.get("former")), listed=bool(y.get("listed", True)),
                    contributions={k: counts[k] for k in ("accepted", "comments", "records")},
                    work=[w for w in work if w["kind"] != "records"])
+        # Only a stable, public handle can opt into new credit sources.
+        out["profile_work"] = bool(on("projects") and on("commits"))
+        out["profile_records"] = bool(out["profile_work"] and on("records"))
         if out["former"] and re.fullmatch(r"\d{4}-\d{2}", str(y.get("left", ""))):
             out["left"] = y["left"]
         if out["ai"] or out["test"]:
