@@ -152,10 +152,10 @@ def admit(db, user, label, kind, payload, error, *, parent=None):
         FROM intake WHERE uid=? AND kind!='report'""", (now-DAY, uid)).fetchone()
     limit = NEW_DAILY if now - row[0] < 7 * DAY else DAILY
     if count >= limit:
-        raise error(429, f"Limit reached. You can send {limit} proposals, comments or replies in 24 hours.")
+        raise error(429, f"Limit reached. You can send {limit} contributions in 24 hours.")
     # No bypass by racing a second message, waiting seven days or having a first one declined.
     first = not approved
-    held = first
+    held = first or kind == "error"
     if held and db.execute("SELECT count(*) FROM intake WHERE state='held'").fetchone()[0] >= QUEUE:
         raise error(503, "Review inbox full. Try again later.")
     if kind == "proposal" and db.execute("""SELECT 1 FROM intake WHERE uid=? AND project=?
@@ -167,7 +167,7 @@ def admit(db, user, label, kind, payload, error, *, parent=None):
         raise error(413, "Please send a smaller change.")
     db.execute("""INSERT INTO intake(ticket,uid,project,kind,created,first,state,payload,parent)
         VALUES(?,?,?,?,?,?,?,?,?)""", (ticket, uid, label, kind, now, first,
-                                      "held" if held else "accepted", raw, parent))
+                                      "recorded" if kind == "error" else "held" if held else "accepted", raw, parent))
     return ticket, held
 
 

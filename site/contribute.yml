@@ -179,6 +179,9 @@ en:
           ai: Work with an AI assistant
   forms:
     note:
+      fixed: Fixed in version
+      thanks: Reported by
+      reader: a reader
       h:
         error: Report an error
         wording: Suggest better wording
@@ -255,6 +258,11 @@ en:
   paper:
     h: "Improve a paper"
     intro: "Choose a paper. Each one says which steps are open for it. Papers are written, changed and reviewed in English."
+    member_open: Signed-in members can report an error on the Open science paper.
+    member_status: Check a paper error report
+    member_error:
+      need: Sign in with your account.
+      after: Only you and the paper’s reviewers can read your report. Check your receipt or withdraw before a decision in your account. The author’s answer and your chosen credit appear with an accepted fix.
     open_now: "Open to invited contributors"
     read: "Read the paper"
     steps:

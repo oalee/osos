@@ -67,9 +67,16 @@ def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False
             f"""<li class="{r['href']}"><a href="{links[r['href']]}">{fmt(r['text'])}
             <small>{fmt(r['sub'])}</small></a></li>""" for r in rows) + '</ul>'
 
+    pilot = not fa and door.error_pilot()
+    if pilot:
+        paper = t["paper"]
+        first_step = dict(paper["steps"][0], **paper["member_error"])
+        t = dict(t, paper=dict(paper, open_now=paper["member_open"], steps=[first_step, *paper["steps"][1:]]),
+                 today=dict(t["today"], off=paper["member_open"]))
+
     def steps(key):
         cards = []
-        states = ('open' if key == 'paper' and 'error' in kinds else 'off',
+        states = ('open' if key == 'paper' and ('error' in kinds or pilot) else 'off',
                   'open' if join else 'off', 'invite', 'proposed')
         for step, state in zip(t[key]['steps'], states, strict=True):
             facts = ''.join(f'<div><dt>{fmt(t[k])}</dt><dd>{fmt(step[k])}</dd></div>'
@@ -104,7 +111,9 @@ def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False
     plain = ''
     if join:
         plain += f'<a href="/say?join-form&amp;lang={lang}">{fmt(form["h"])}</a>'
-    if reports and not fa and not kinds:
+    if pilot:
+        plain += f'<a href="/account/errors/">{fmt(t["paper"]["member_status"])}</a>'
+    elif reports and not fa and not kinds:
         plain += '<a href="/edit/api/reader-reports/form">Report an error on the open science paper</a>'
     errors = ''.join(f'<span data-error="{k}">{fmt(v)}</span>' for k, v in form['errors'].items())
     router = door.render(t, lang, days, kinds, skills, writer, counts, selected, pauses)
