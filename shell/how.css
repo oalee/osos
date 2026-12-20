@@ -9,6 +9,7 @@ html[dir=rtl] .hw{line-height:1.85}
 .hw#tasks:lang(fa){font-family:Vazirmatn,Tahoma,system-ui,sans-serif}
 .hw#tasks:lang(fa) .hw-cards strong{line-height:1.7}
 .hw#tasks pre{overflow:auto;max-width:100%;padding:.75rem;box-sizing:border-box;background:var(--hw-soft);text-align:left}
+.hw#tasks .hw-command{white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;font-size:1rem;text-align:start}
 .hw#tasks p a{display:inline-flex;align-items:center;min-height:44px}
 .hw p{margin:0 0 12px;max-width:40em}
 .hw h2{font-size:clamp(23px,5.6vw,30px);line-height:1.2;font-weight:750;margin:0 0 10px;text-wrap:balance}

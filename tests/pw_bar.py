@@ -40,8 +40,15 @@ with sync_playwright() as p:
                 links = pg.locator(sel)
                 if links.count() != N: fault(tag + " %d places, not %d" % (links.count(), N)); continue
                 if [links.nth(i).get_attribute("data-door") for i in range(N)] != IDS: fault(tag + " order of platforms differs")
-                cur = pg.locator(sel + '[aria-current="page"]')
-                if cur.count() != 1 or cur.get_attribute("data-door") != k: fault(tag + " current is not %s" % k)
+                if "/contribute/" in u:
+                    assert not pg.locator('.ob-door[aria-current]').count()
+                    assert pg.locator('#osos-bar > .ob-contribute').get_attribute('aria-current') == 'page'
+                    if phone:
+                        assert pg.locator('.ob-dockdoor[data-door="about"]').get_attribute('aria-current') == 'location'
+                        assert pg.locator('.ob-about .ob-contribute').get_attribute('aria-current') == 'page'
+                else:
+                    cur = pg.locator(sel + '[aria-current="page"]')
+                    if cur.count() != 1 or cur.get_attribute("data-door") != k: fault(tag + " current is not %s" % k)
                 for i in range(N):
                     box = links.nth(i).bounding_box()
                     if not box or box["height"] < 43.5 or box["width"] < 43.5: fault(tag + " target %d too small %r" % (i, box))

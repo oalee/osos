@@ -51,6 +51,12 @@ async function open(info) {
   const guest = await open({signed_in:false, signup:'open'});
   assert.equal(guest.children.length, 2);
   assert.match(guest.lastChild.href, /signup.*next=%2Fen%2Fpapers%2F/);
+  assert.equal(guest.lastChild['aria-label'], 'Join OSOS');
+  assert.equal(guest.lastChild.firstChild.textContent, 'Join OSOS');
+  assert.equal(guest.lastChild.lastChild.textContent, 'Join');
+  const restricted = await open({signed_in:false, signup:'invite'});
+  assert.equal(restricted.children.length, 1);
+  assert.equal(restricted.firstChild.textContent, 'Sign in');
   const owner = {signed_in:true, handle:'robin', display_name:'Blue Robin', test_account:true,
     dashboard:true, invitations:true, for_you:true, profile_ready:true, logout_csrf:'fixture'};
   for (const waiting of [0,5,null]) {

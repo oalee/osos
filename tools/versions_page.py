@@ -7,6 +7,7 @@ Per page the groups run: Live, Awaiting approval, open Experiments, Approved, Re
 import html, json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import versions_lib as L
+import topbar_nav
 import versions_history
 
 E = lambda s: html.escape(str(s), quote=True)
@@ -89,9 +90,14 @@ def model(W):
 
 def snapshots(snaps):
     vs = []
+    words = versions_history.privacy_words()
     for f in os.listdir(snaps):
         if f.endswith(".json"):
-            v = json.load(open(os.path.join(snaps, f)))
+            with open(os.path.join(snaps, f), encoding="utf-8") as file:
+                v = json.load(file)
+            # Project public text once for both the list and the JSON used by the bar.
+            for field in ("message", "note"):
+                v[field] = versions_history.plain(v.get(field) or "", words)
             v["stored"] = os.path.isdir(os.path.join(snaps, f[:-5]))
             vs.append(v)
     vs.sort(key=lambda v: (v["date"], v["created"]), reverse=True)
@@ -126,7 +132,7 @@ def item_html(it, W, lang, here=None):
         s += '<p class="why"><b>%s</b> %s</p>' % (E(L.tr(P["reason"], lang)), E(L.tr(it["decided"]["reason"], lang)))
     acts = []
     if it.get("urls"):
-        acts.append('<a class="btn" href="%s">%s</a>' % (E(it["urls"][lang] or it["urls"]["en"]), E(L.tr(P["page_link"] if it["state"] == "live" else P["try"], lang))))
+        acts.append('<a href="%s">%s</a>' % (E(it["urls"][lang] or it["urls"]["en"]), E(L.tr(P["page_link"] if it["state"] == "live" else P["try"], lang))))
     elif it["state"] != "live":
         acts.append('<span class="off">%s</span>' % E(L.tr(P["not_stored"], lang)))
     if it.get("urls") and it["state"] != "live" and it.get("page"):
@@ -156,72 +162,90 @@ def page_block(pg, W, lang):
     return s + "</section>"
 
 
-def scrub(message):
-    """a commit message in plain words: no internal ids, no paths (the same rule as the History tab)"""
-    import versions_history
-    return versions_history.plain(message, versions_history.privacy_words()) or message.split(":")[0][:60]
-
-
 def whole_site(vs, W, lang):
     P = W["page"]
     rows = ""
     for i, v in enumerate(vs):
-        pub = bool(v.get("keep"))
+        stored = v["stored"]  # keep is a retention flag, not availability
         note = '<span class="note">%s</span>' % E(v["note"]) if v.get("note") else ""
         act = ('<button data-v="%s" data-a="%s" data-b="%s">%s</button>' % (E(v["name"]), E(L.tr(P["viewing_this"], lang)), E(L.tr(P["view_site"], lang)), E(L.tr(P["view_site"], lang)))
-               if v["stored"] else '<div class="off">%s<code class="local" hidden>tools/build_version.sh %s</code></div>' % (E(L.tr(P["rebuild"], lang)), E(v["name"])))
-        rows += '<li class="v%s" data-pub="%d"><div><span class="tag t-previous">%s</span> <b>%s</b>%s<br><span lang="en" dir="ltr">%s</span>%s</div>%s</li>\n' % (
-            "" if pub else " every", int(pub), E(L.tr(W["tags"]["live" if i == 0 else "previous"], lang)), E(v["date"]),
-            " <em>%s</em>" % E(L.tr(P["latest"], lang)) if i == 0 else "", E(scrub(v["message"])), note, act)
+               if stored else '<div class="off">%s</div>' % E(L.tr(P["rebuild"], lang)))
+        rows += '<li class="v%s"><div><span class="tag t-previous">%s</span> <b>%s</b>%s<br><span lang="en" dir="ltr">%s</span>%s</div>%s</li>\n' % (
+            "" if stored else " every", E(L.tr(W["tags"]["live" if i == 0 else "previous"], lang)), E(v["date"]),
+            " <em>%s</em>" % E(L.tr(P["latest"], lang)) if i == 0 else "", E(v["message"] or L.tr(W["history"]["small_change"], lang)), note, act)
     return ('<section class="pgblock" id="p-site" aria-labelledby="h-site"><h2 id="h-site">%s</h2><p>%s</p>'
-            '<p><button class="chip" id="every" data-a="%s" data-b="%s">%s</button> <a class="btn" href="/%s/" id="today">%s</a></p><ul id="sitelist">\n%s</ul></section>') % (
+            '<p class="site-actions"><button type="button" class="chip" id="every" hidden aria-controls="sitelist" aria-expanded="false" data-a="%s" data-b="%s">%s</button> <a href="/%s/" id="today">%s</a></p><ul id="sitelist">\n%s</ul></section>') % (
         E(L.tr(P["whole_h"], lang)), E(L.tr(P["whole_intro"], lang)), E(L.tr(P["show_every"], lang)), E(L.tr(P["hide_every"], lang)),
         E(L.tr(P["show_every"], lang)), lang, E(L.tr(P["stay_today"], lang)), rows)
 
 
-CSS = versions_history.CSS + """body{font:17px/1.55 system-ui,sans-serif;margin:0;color:#1d2330;background:#fff}
-main{max-width:50rem;margin:0 auto;padding:1rem 1.2rem 3rem}h1{margin:.6rem 0}h2{margin:2rem 0 .4rem;border-bottom:1px solid #cfd5df;padding-bottom:.2rem}h3{margin:.3rem 0;font-size:1.05rem}
-ul{list-style:none;padding:0}li.v{border:1px solid #cfd5df;border-radius:10px;padding:.7rem 1rem;margin:.6rem 0}li.v p{margin:.25rem 0}
-.vtags{display:flex;gap:.4rem;flex-wrap:wrap}.tag{font:600 .78rem/1 system-ui;padding:.25rem .55rem;border-radius:999px;border:1.5px solid currentColor;display:inline-block}
-.t-live{color:#0a6b3a}.t-previous{color:#555e6e}.t-experiment{color:#5a3fb0}.t-awaiting{color:#8a4b00}.t-approved{color:#0a6b3a}.t-rejected{color:#a22}
-.meta,.note,.none,.off{font-size:.88rem;opacity:.8}.acts{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-top:.4rem}.acts a{color:#0b6e6e}
-code{background:#eef1f5;padding:0 .3rem;border-radius:4px}.ladder{font-size:.92rem;margin:.2rem 0}.step{padding:.1rem .5rem;border:1px solid #cfd5df;border-radius:6px;margin-inline-end:.2rem;opacity:.7}.step.cur{opacity:1;font-weight:700;border-color:#0b6e6e;color:#0b6e6e}
-button,.btn{font:inherit;padding:.5rem .9rem;border-radius:8px;border:1px solid #0b6e6e;background:#0b6e6e;color:#fff;cursor:pointer}a.btn{text-decoration:none;display:inline-block;color:#fff!important}
-.chips{display:flex;gap:.4rem;flex-wrap:wrap;margin:.8rem 0}.chip{background:transparent;color:inherit;border:1.5px solid #8a93a3;padding:.3rem .8rem;border-radius:999px}.chip[aria-pressed=true]{background:#0b6e6e;color:#fff;border-color:#0b6e6e}
-li.every{display:none}#sitelist.all li.every{display:block}#sitelist li.v{display:flex;gap:1rem;align-items:center;justify-content:space-between}
-a{color:#0b6e6e}.steward{border-inline-start:4px solid #0b6e6e;padding:.2rem .9rem;margin:1rem 0}
-@media(prefers-color-scheme:dark){body{background:#14181f;color:#e6e9ef}li.v,h2{border-color:#333b4a}code{background:#262d3a}.t-live,.t-approved{color:#5fd391}.t-previous{color:#aab2c2}.t-experiment{color:#b9a6ff}.t-awaiting{color:#ffb766}.t-rejected{color:#ff8d8d}.acts a{color:#6fd3d3}.step{border-color:#333b4a}}
-@media(max-width:560px){#sitelist li.v{flex-direction:column;align-items:stretch}}"""
+CSS = versions_history.CSS + """
+body{font:17px/1.55 system-ui,sans-serif;margin:0;color:var(--ob-text);background:var(--ob-bg)}
+main{max-width:50rem;margin:0 auto;padding:1rem 1.2rem 3rem;overflow-wrap:anywhere}
+main h2{margin:2rem 0 .4rem;border-bottom:1px solid var(--ob-line);padding-bottom:.2rem}
+main h3{margin:.3rem 0;font-size:1.05rem}
+main ul{list-style:none;padding:0}
+li.v{border:1px solid var(--ob-line);border-radius:10px;padding:.7rem 1rem;margin:.6rem 0;background:var(--ob-panel)}
+li.v p{margin:.25rem 0}
+.vtags,.ladder,.acts,.chips,.site-actions{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.tag{font:600 .8rem/1.2 system-ui,sans-serif;padding:.25rem .55rem;border-radius:999px;border:1px solid currentColor;display:inline-block}
+.t-live,.t-approved,.step.cur{font-weight:700;color:var(--ol-accent);background:var(--ol-accent-bg);border-color:currentColor}
+.meta,.note,.none,.off,.step,.t-previous{color:var(--ob-muted)}
+.meta,.note,.none,.off{font-size:.9rem}
+.acts,.site-actions{gap:.2rem 1rem;margin-top:.4rem}
+.acts a,.site-actions a,.cacts a,.cmp-meta a{display:inline-flex;align-items:center;min-height:44px}
+.ladder{font-size:.92rem;margin:.2rem 0}
+.step{padding:.1rem .5rem;border:1px solid var(--ob-line);border-radius:6px}
+main button{font:inherit;min-height:44px;padding:.4rem .9rem;border-radius:8px;cursor:pointer}
+main button,main button[aria-selected=true],main button[aria-pressed=true]{border:1px solid var(--ol-accent);background:var(--ol-accent);color:var(--ol-accent-ink)}
+main button:disabled{cursor:default}
+main button[aria-selected=false],main .chip{background:transparent;color:inherit;border:1px solid var(--ob-muted)}
+.chips{margin:.8rem 0}
+main .chip{border-radius:999px}
+#sitelist li.v:not([hidden]){display:flex;gap:1rem;align-items:center;justify-content:space-between}
+#sitelist li.v>div{flex:1}
+main a{color:var(--ol-accent);text-underline-offset:.2em}
+.steward{border-inline-start:4px solid var(--ol-accent);padding:.2rem .9rem;margin:1rem 0}
+@media(max-width:560px){#sitelist li.v:not([hidden]){flex-direction:column;align-items:stretch}}
+"""
 
 JS = """var cur=(document.cookie.match(/(?:^|;\\s*)osos_version=([^;]+)/)||[])[1];
-if(['localhost','127.0.0.1','::1','[::1]'].indexOf(location.hostname)>-1)document.querySelectorAll('.local').forEach(function(e){e.hidden=false});
 document.querySelectorAll('button[data-v]').forEach(function(b){if(b.dataset.v===cur){b.textContent=b.dataset.a;b.disabled=true}
  b.addEventListener('click',function(){document.cookie='osos_version='+b.dataset.v+'; Path=/; Max-Age=31536000; SameSite=Lax';location.href=LANGROOT})});
 var t=document.getElementById('today');if(t)t.addEventListener('click',function(){document.cookie='osos_version=; Max-Age=0; Path=/; SameSite=Lax'});
-var ev=document.getElementById('every');if(ev)ev.addEventListener('click',function(){var l=document.getElementById('sitelist'),on=l.classList.toggle('all');ev.textContent=on?ev.dataset.b:ev.dataset.a});
+var ev=document.getElementById('every'), missing=document.querySelectorAll('#sitelist .every');
+if(ev && missing.length && missing.length < document.querySelectorAll('#sitelist li').length){
+ function expand(all){
+  missing.forEach(function(row){row.hidden=!all});
+  ev.setAttribute('aria-expanded',String(all));
+  ev.textContent=all?ev.dataset.b:ev.dataset.a;
+ }
+ expand(false);
+ ev.hidden=false;
+ ev.addEventListener('click',function(){expand(ev.getAttribute('aria-expanded')!=='true')});
+}
 var chips=document.querySelectorAll('.chips button');chips.forEach(function(c){c.addEventListener('click',function(){
  chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});var k=c.dataset.t;
  document.querySelectorAll('li.v[data-tags]').forEach(function(li){li.hidden=k!=='*'&&(' '+li.dataset.tags+' ').indexOf(' '+k+' ')<0});
  document.querySelectorAll('.pgblock').forEach(function(s){var li=s.querySelectorAll('li.v[data-tags]');if(li.length)s.hidden=!Array.prototype.some.call(li,function(x){return!x.hidden})})})});"""
 
 
-def render(lang, W, pgs, vs, history=""):
+def render(lang, W, pgs, vs, history="", *, dist=None):
     P = W["page"]
-    other = "fa" if lang == "en" else "en"
     used = [t for t in W["tags"] if any(t in i["tags"] for pg in pgs for i in pg["items"])]
     chips = '<button class="chip" data-t="*" aria-pressed="true">%s</button>' % E(L.tr(P["all_tags"], lang)) + "".join(
         '<button class="chip" data-t="%s" aria-pressed="false">%s</button>' % (t, E(L.tr(W["tags"][t], lang))) for t in used)
-    base = "" if lang == "en" else "/fa"
     return ('<!doctype html><html lang="%s" dir="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><title>%s</title>'
             '<link rel="alternate" hreflang="en" href="/versions/"><link rel="alternate" hreflang="fa" href="/fa/versions/">'
-            '<link rel="stylesheet" href="/assets/osos-topbar.css"><script src="/assets/osos-topbar.js"></script>'
-            '<link rel="stylesheet" href="/assets/osos-doors.css"><script src="/assets/osos-doors.js"></script><style>%s</style></head><body><main>'
-            '<h1>%s</h1><p>%s</p><div class="steward"><p>%s <a href="/%s/dashboard/">%s</a></p></div>'
+            '%s<style>%s</style></head><body>%s<main>'
+            '<h1 class="ol-h1">%s</h1><p class="ol-lead">%s <a href="#p-site">%s</a></p><div class="steward"><p>%s <a href="/%s/dashboard/">%s</a></p></div>'
             '<div class="tabs" role="tablist"><button type="button" role="tab" data-tab="list" aria-selected="true">%s</button><button type="button" role="tab" data-tab="history" aria-selected="false">%s</button></div>'
             '<section id="tab-list"><div class="chips" role="group" aria-label="%s">%s</div>%s%s</section>%s'
             '<script>var LANGROOT="/%s/";%s</script><script>%s</script><script src="/osos-version-bar.js" defer></script></main></body></html>') % (
-        lang, "rtl" if lang == "fa" else "ltr", E(L.tr(P["title"], lang)), CSS, E(L.tr(P["h1"], lang)), E(L.tr(P["intro"], lang)),
+        lang, "rtl" if lang == "fa" else "ltr", E(L.tr(P["title"], lang)),
+        topbar_nav.nav(lang, dist) + topbar_nav.TAG + topbar_nav.DOORS_TAG, CSS, topbar_nav.fallback(lang),
+        E(L.tr(P["h1"], lang)), E(L.tr(P["intro"], lang)), E(L.tr(W["control"]["whole_site"], lang)),
         E(L.tr(P["steward_line"], lang)), lang, E(L.tr(P["dashboard_link"], lang)), E(L.tr(P["tab_list"], lang)), E(L.tr(P["tab_history"], lang)),
         E(L.tr(P["filter"], lang)), chips,
         "".join(page_block(pg, W, lang) for pg in pgs), whole_site(vs, W, lang), history, lang, JS, versions_history.JS)
@@ -233,7 +257,7 @@ def main(snaps, dist):
     vs = snapshots(snaps)
     for lang, rel in (("en", "versions"), ("fa", "fa/versions")):
         os.makedirs(os.path.join(dist, rel), exist_ok=True)
-        open(os.path.join(dist, rel, "index.html"), "w", encoding="utf-8").write(render(lang, W, pgs, vs, versions_history.panel(W, lang)))
+        open(os.path.join(dist, rel, "index.html"), "w", encoding="utf-8").write(render(lang, W, pgs, vs, versions_history.panel(W, lang), dist=dist))
     import versions_compare
     versions_compare.write(dist, W, CSS)
     data = {"versions": vs, "pages": pgs, "words": {k: W[k] for k in ("tags", "bar", "control", "title_prefix", "timeline")}}

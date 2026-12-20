@@ -76,7 +76,7 @@ def page(cfg, lang, vid, stem, G):
         '<section class="ld-hero"><div class="ld-htext"><p class="ld-kicker">%s</p><h1>%s</h1><p class="ld-lead">%s</p>%s</div>'
           '<div class="ld-video" id="video"><!-- landing-video %s -->%s<!-- /landing-video -->%s</div></section>' % (
               vlabel, h1, E(t["lead"]), go(t["contribute"]) if t.get("contribute") else "", lang, vid, script)
-        + '<section class="ld-sec" aria-labelledby="h-open"><h2 id="h-open">%s</h2><p>%s</p><ol class="ld-parts">%s</ol>'
+        + '<section class="ld-sec" id="open-science" aria-labelledby="h-open"><h2 id="h-open">%s</h2><p>%s</p><ol class="ld-parts">%s</ol>'
           '<p class="ld-meta"><a href="%s">%s</a></p></section>' % (E(o["h"]), E(o["intro"]), parts, E(o["credit_link"]["href"]), E(o["credit_link"]["text"]))
         + '<section class="ld-sec" aria-labelledby="h-idea"><h2 id="h-idea">%s</h2><p>%s</p><ol class="ld-steps">%s</ol>'
           '<p class="ld-meta"><a href="%s">%s</a></p></section>' % (E(I["h"]), E(I["text"]), steps, E(I["source"]["href"]), E(I["source"]["text"]))
