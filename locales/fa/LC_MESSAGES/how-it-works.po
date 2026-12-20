@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-20 04:10+0000\n"
+"POT-Creation-Date: 2026-12-20 06:04+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -243,15 +243,19 @@ msgstr "چه چیزی کار می‌کند و چه چیزی هنوز نه"
 #| "label on text that an AI wrote and no person has reviewed. Today that is "
 #| "most of the text."
 msgid ""
-"Works today, for everyone: Read without an account. Explore lessons, ideas "
-"and problems. Follow a study from its question to its data. Anyone can sign "
-"up for a free account with a pen name. No email is needed. In your first "
-"week, you can send up to 5 proposals, comments or replies per day in total. "
-"On each open paper you can make one private copy and send a proposal. A "
-"moderator takes a first look before the author decides. Follow four steps on"
-" each idea or problem page. Most steps are still empty. See what changed, "
-"who did the work, what it cost and who decided. Look for the label on AI "
-"drafts that nobody has reviewed yet. Most text has this label."
+"Works today, for everyone: Read without an account. Search public pages, "
+"including lessons, questions and papers. Follow a study from its question to"
+" its data. Anyone can sign up for a free account with a pen name. No email "
+"is needed. In your first week, you can send up to 5 proposals in 24 hours. "
+"After that, the limit is 50. Comments and replies would count towards the "
+"same limit. Public discussion is closed. Make one private copy of the "
+"released Open science paper. Edit it and send a proposal. A moderator takes "
+"a first look at every proposal before the author reviews the wording. If the"
+" author asks for changes, revise the same copy and send another round under "
+"the same proposal number. Follow four steps on each idea or problem page. "
+"Most steps are still empty. See what changed, who did the work, what it cost"
+" and who decided. Look for the label on AI drafts that nobody has reviewed "
+"yet. Most text has this label."
 msgstr ""
 "امروز کار می‌کند، برای همه: خواندن همه‌چیز، بدون حساب کاربری: درس‌ها، یک "
 "پژوهش از پرسش تا داده‌هایش، ایده‌ها، مسئله‌ها. چهار گام در صفحهٔ هر ایده و "
@@ -274,30 +278,15 @@ msgstr ""
 "امروز با دعوت: نوشتن و داوری مقاله در ویرایشگر مشترک. آوردن ایده، طرح مسئله،"
 " گزارش خطا."
 
-# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
-# date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
-#, fuzzy
-#| msgid ""
-#| "Planned, not built: Anyone can report an error, ask a question or propose a "
-#| "change, with no invitation. This opens in steps, once a written checklist is"
-#| " met. Your own copy of a paper, and a change request that says what the "
-#| "change claims. This is designed; a first practice version is being built. "
-#| "The four steps on topic pages and on papers. Copies of the record kept by "
-#| "others, so it outlasts the people who run OSOS. Nobody answers for this yet."
 msgid ""
-"Planned for everyone: A public form for raising issues about the platform. "
-"The four steps on topic pages and on papers. Others will keep copies so the "
-"work survives if OSOS closes. Nobody has taken this on yet."
+"What you cannot do yet: Follow someone from your account, start a project "
+"online or share your copy publicly. Send a reader error report, report a "
+"design problem or offer resources through the site. Submit code through the "
+"site or by pushing to the Git host. You can prepare a patch on your own "
+"computer."
 msgstr ""
-"برنامه‌ریزی‌شده، هنوز ساخته نشده: هر کسی بتواند بدون دعوت خطا گزارش کند، "
-"پرسش بپرسد یا تغییری پیشنهاد بدهد. این کار گام‌به‌گام باز می‌شود، وقتی یک "
-"فهرست نوشته‌شده از شرط‌ها برآورده شود. نسخهٔ خودتان از یک مقاله، و درخواست "
-"تغییری که بگوید آن تغییر چه ادعایی دارد. این طراحی شده است؛ اولین نسخهٔ "
-"تمرینی در حال ساخت است. چهار گام در صفحهٔ موضوع‌ها و مقاله‌ها. نسخه‌هایی از "
-"سابقه که دیگران نگه می‌دارند، تا سابقه بیشتر از گردانندگان OSOS عمر کند. "
-"هنوز کسی مسئول این کار نیست."
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
@@ -318,16 +307,12 @@ msgstr ""
 "تصویرِ بالا همان چیزی است که خواننده می‌بیند. زیرِ آن، طراحی دو لایه دارد: "
 "هفت نوع زیرساخت، و یک لایهٔ فنی که این هفت نوع روی آن سوارند."
 
-# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
-# date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"Some parts already work. So far, only the author has used them for real "
-"work."
+"You can propose a change without an invitation. Only invited collaborators "
+"can work on the shared manuscript."
 msgstr ""
-"این را یک برنامه بدانید که بخشی از آن راه افتاده است. تا امروز هیچ‌کس جز "
-"نویسنده با هیچ بخشی از آن کارِ واقعی نکرده است."
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
@@ -410,10 +395,10 @@ msgstr ""
 #| "an outcome."
 msgid ""
 "Forum (In part). Ask, doubt or report an error at the exact place it "
-"concerns, and get an answer. What works now: With a free account you can "
-"comment and reply where discussion is open. Private review threads are for "
-"invited reviewers. Still missing: We still need someone else to try it. Each"
-" discussion should end with an answer or a decision."
+"concerns, and get an answer. What works now: Invited reviewers can discuss a"
+" paper privately. Public comments and replies are closed. Still missing: The"
+" reader report form is switched off. Each discussion needs someone "
+"responsible for answering it."
 msgstr ""
 "تالار گفت‌وگو (با دعوت). درست همان‌جا که به موضوع مربوط است بپرسید، تردید "
 "کنید یا خطایی را گزارش بدهید، و پاسخ بگیرید. امروز با چه کار می‌کند: نظرها و"
@@ -437,9 +422,10 @@ msgstr ""
 msgid ""
 "Collaborative problem-solving (In part). Describe a problem, propose a "
 "solution and test it. A person checks the result. For a paper, say which "
-"claims your proposal makes. What works now: Problem pages, proposals, "
-"projects, one finished study, and the editor with accept or decline per "
-"paragraph. Still missing: So far the author has done every step alone."
+"claims your proposal makes. What works now: Anyone with an account can "
+"propose a correction to the Open science paper. The author can accept or "
+"decline individual paragraphs. Still missing: The form for starting a "
+"project is built and switched off."
 msgstr ""
 "حلِ مسئله با هم (با دعوت). مسئله به پیشنهاد تبدیل می‌شود، بعد به کار، بعد به"
 " نتیجه‌ای که یک آدم آن را سنجیده است. برای مقاله: درخواستِ تغییری که ادعایش "
@@ -500,8 +486,8 @@ msgid ""
 "Social: people and following (In part). A name or a pen name beside what a "
 "person brought, doubted and carried on. Follow a person, a paper or a "
 "problem. What works now: Public profiles, pen names and a directory of "
-"people. Still missing: A personal feed of updates and notifications about "
-"the work you follow."
+"people. Still missing: Private following is built but switched off. You "
+"cannot get account notifications about changes yet."
 msgstr ""
 "اجتماعی: آدم‌ها و دنبال کردن (تا حدی). نام یا نامِ مستعارِ هر کس کنارِ چیزی "
 "که آورده، در آن تردید کرده یا ادامه‌اش داده است. یک آدم، یک مقاله یا یک "
@@ -521,9 +507,13 @@ msgstr "لایهٔ فنی"
 # date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
+#, fuzzy
+#| msgid ""
+#| "These tools support the seven parts of the plan. The author has yet to "
+#| "approve the proposed work. Most of it is still to come."
 msgid ""
-"These tools support the seven parts of the plan. The author has yet to "
-"approve the proposed work. Most of it is still to come."
+"These tools support the seven parts of the plan. Some tools have been tested"
+" with sample accounts and are still switched off."
 msgstr ""
 "آن هفت نوع روی این لایه کار می‌کنند. نام‌ها همان نام‌های سندِ طراحی‌اند. "
 "هدف‌ها پیشنهادند: نویسنده هنوز آن‌ها را تأیید نکرده و بیشترشان ساخته نشده "
@@ -543,12 +533,18 @@ msgstr ""
 # date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
+#, fuzzy
+#| msgid ""
+#| "Files and their history (Works today). Every file with its full history, "
+#| "open for anyone to read. What works now: A public Git host, with "
+#| "registration closed. Private drafts are kept apart from it. Still missing: "
+#| "Publish private drafts with credit under a pen name. Protect the names of "
+#| "published versions from changes."
 msgid ""
-"Files and their history (Works today). Every file with its full history, "
-"open for anyone to read. What works now: A public Git host, with "
-"registration closed. Private drafts are kept apart from it. Still missing: "
-"Publish private drafts with credit under a pen name. Protect the names of "
-"published versions from changes."
+"Files and their history (Works today). Read the history of published work. "
+"What works now: A public Git host, with registration closed. Private drafts "
+"are kept apart from it. Still missing: Tools to copy public activity to the "
+"Git host and receive patches through Git are switched off."
 msgstr ""
 "مخزن‌ها (امروز کار می‌کند). هر فایل با همهٔ سرگذشتش، که هر کسی می‌تواند "
 "بخواند. امروز با چه کار می‌کند: یک میزبانِ عمومیِ گیت که ثبت‌نام در آن بسته "
@@ -556,35 +552,34 @@ msgstr ""
 "پاکیزه از پیش‌نویسِ خصوصی به سرگذشتِ عمومی، با ذکرِ نامِ مستعار. برچسب‌های "
 "نسخه که کسی نتواند عوضشان کند."
 
-# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
-# date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"Writing and discussion (By invitation). Where invited people write a paper "
-"together, comment on a paragraph and propose a change. What works now: The "
-"shared editor with live editing, private review threads, and a practice room"
-" that is reset every day. Still missing: Tests for crashes, conflicts and "
-"withdrawn access on a real paper. A place for comments whose paragraph is "
-"gone."
+"Writing and discussion (In part). Try a correction without changing the "
+"paper everyone reads. What works now: Your copy starts from a published "
+"version. Only you can edit it. Invited collaborators can write together and "
+"review the shared text. Still missing: Sharing a copy publicly and inviting "
+"people to type in it are switched off."
 msgstr ""
-"فضای کار و رشته‌های گفت‌وگو (با دعوت). جایی که دعوت‌شده‌ها با هم مقاله "
-"می‌نویسند، روی یک بند نظر می‌دهند و تغییری پیشنهاد می‌کنند. امروز با چه کار "
-"می‌کند: ویرایشگرِ مشترک با ویرایشِ هم‌زمان، رشته‌های خصوصیِ داوری، و اتاقِ "
-"تمرینی که هر روز از نو می‌شود. هنوز چه کم دارد: آزمونِ خرابی، تداخل و "
-"پس‌گرفتنِ دسترسی روی یک مقالهٔ واقعی. جایی برای نظرهایی که بندشان دیگر وجود "
-"ندارد."
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
+#, fuzzy
+#| msgid ""
+#| "How decisions work (By invitation). When a person accepts or declines a "
+#| "change, the decision is about exactly the text they saw. What works now: "
+#| "Accept or decline per paragraph in the editor, with a reason that is kept. "
+#| "Still missing: Keep decisions safe after a crash. Check that two people "
+#| "deciding at once cannot erase each other’s work."
 msgid ""
 "How decisions work (By invitation). When a person accepts or declines a "
 "change, the decision is about exactly the text they saw. What works now: "
-"Accept or decline per paragraph in the editor, with a reason that is kept. "
-"Still missing: Keep decisions safe after a crash. Check that two people "
-"deciding at once cannot erase each other’s work."
+"Passing the first check opens a private proposal page. The author can ask "
+"for another round or decide paragraph by paragraph. Accepting a change does "
+"not publish it. Still missing: Recovery after a crash has been tested on "
+"sample work. The separate review inbox is still off."
 msgstr ""
 "روالِ تصمیم (با دعوت). وقتی کسی تغییری را می‌پذیرد یا رد می‌کند، تصمیم درست "
 "دربارهٔ همان متنی است که دیده است. امروز با چه کار می‌کند: پذیرفتن یا رد "
@@ -615,11 +610,18 @@ msgstr ""
 # date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
+#, fuzzy
+#| msgid ""
+#| "Reports and notifications (Not built). Report an error or abuse, and hear "
+#| "what became of it. What works now: A message service that runs, with no "
+#| "public form. Still missing: A private queue where a person reads each "
+#| "report. An appeal to a second person. An inbox on the site."
 msgid ""
-"Reports and notifications (Not built). Report an error or abuse, and hear "
-"what became of it. What works now: A message service that runs, with no "
-"public form. Still missing: A private queue where a person reads each "
-"report. An appeal to a second person. An inbox on the site."
+"Reports and notifications (In part). Report an error or abuse, and hear what"
+" became of it. What works now: Authors can screen incoming proposals. The "
+"forms for reporting errors and safety concerns are separate. Still missing: "
+"The error reporting trial, safety review and appeals, and automatic "
+"notifications are switched off."
 msgstr ""
 "گزارش‌ها و خبر دادن (ساخته نشده). خطا یا سوءاستفاده‌ای را گزارش کنید و باخبر"
 " شوید که چه بر سرش آمد. امروز با چه کار می‌کند: یک سرویسِ پیام که روشن است، "
@@ -630,12 +632,18 @@ msgstr ""
 # date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
+#, fuzzy
+#| msgid ""
+#| "AI and people (In part). You can always tell what an AI wrote, and only a "
+#| "person can approve. What works now: The label “AI draft, not reviewed by a "
+#| "person”. The system prevents AI from approving changes. Still missing: Give "
+#| "each AI tool separate access that we can withdraw. Check that a person "
+#| "approved the exact change."
 msgid ""
 "AI and people (In part). You can always tell what an AI wrote, and only a "
 "person can approve. What works now: The label “AI draft, not reviewed by a "
-"person”. The system prevents AI from approving changes. Still missing: Give "
-"each AI tool separate access that we can withdraw. Check that a person "
-"approved the exact change."
+"person”. The system prevents AI from approving changes. Still missing: The "
+"option to request an assistant draft in the editor is switched off."
 msgstr ""
 "هوش مصنوعی و آدم‌ها (تا حدی). همیشه می‌توانید بفهمید چه چیزی را هوش مصنوعی "
 "نوشته است، و فقط آدم می‌تواند تأیید کند. امروز با چه کار می‌کند: برچسبِ "
@@ -667,12 +675,20 @@ msgstr ""
 # date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
+#, fuzzy
+#| msgid ""
+#| "Reading, versions and search (In part). Read a paper as a page or as a PDF, "
+#| "cite a fixed version, compare versions, search. What works now: Versions of "
+#| "the first paper, a PDF per version, and tabs on each paper. Still missing: "
+#| "Search over lessons, questions and papers in both languages. Farsi checked "
+#| "by native readers."
 msgid ""
 "Reading, versions and search (In part). Read a paper as a page or as a PDF, "
-"cite a fixed version, compare versions, search. What works now: Versions of "
-"the first paper, a PDF per version, and tabs on each paper. Still missing: "
-"Search over lessons, questions and papers in both languages. Farsi checked "
-"by native readers."
+"cite a fixed version, compare versions, search. What works now: Search "
+"public pages in English and Farsi. Follow published changes in a feed "
+"reader. Compare versions of the Open science paper and read a PDF of each "
+"version. Still missing: Some pages are available only in English. The Farsi "
+"text still needs review by native readers."
 msgstr ""
 "خواندن، نسخه‌ها و پیدا کردن (تا حدی). مقاله را به شکلِ صفحه یا PDF بخوانید، "
 "به یک نسخهٔ ثابت ارجاع بدهید، نسخه‌ها را مقایسه کنید، جست‌وجو کنید. امروز با"
@@ -684,12 +700,20 @@ msgstr ""
 # date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
+#, fuzzy
+#| msgid ""
+#| "Backup and recovery (In part). Your work is not lost when a disk fails, and "
+#| "the record outlasts the people who run OSOS. What works now: A backup on the"
+#| " same machine, and a public copy of the code on GitHub. Still missing: Keep "
+#| "an encrypted backup elsewhere. Test that it works, watch for failures and "
+#| "choose someone to keep the keys."
 msgid ""
-"Backup and recovery (In part). Your work is not lost when a disk fails, and "
-"the record outlasts the people who run OSOS. What works now: A backup on the"
-" same machine, and a public copy of the code on GitHub. Still missing: Keep "
-"an encrypted backup elsewhere. Test that it works, watch for failures and "
-"choose someone to keep the keys."
+"Backup and recovery (In part). Recover work after a disk fails and preserve "
+"the record for future readers. What works now: We can test encrypted "
+"backups, restore sample work and check for outages. A public copy of the "
+"code cannot restore private drafts. Still missing: We still need to "
+"demonstrate a restore from another machine, arrange independent alerts and "
+"choose who keeps the keys."
 msgstr ""
 "پشتیبان‌گیری و بازیابی (تا حدی). اگر دیسکی خراب شود کارتان از دست نمی‌رود، و"
 " سابقه بیشتر از گردانندگانِ OSOS عمر می‌کند. امروز با چه کار می‌کند: یک "
@@ -716,16 +740,12 @@ msgstr ""
 "پشتیبانی بیرون از این دستگاه، و یک بازیابیِ آزموده. تا آن وقت «ایده بیشتر از"
 " آورنده‌اش عمر می‌کند» قولی نیست که OSOS بتواند به آن عمل کند."
 
-# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
-# date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"Work through one proposal and one error report with an invited contributor "
-"on the open paper."
+"Review a proposal with a contributor. Try an error report with sample "
+"accounts before opening the form."
 msgstr ""
-"یک درخواستِ تغییر و یک گزارشِ خطا روی مقالهٔ باز، با یک دعوت‌شده، از اول تا "
-"آخر."
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
@@ -895,9 +915,8 @@ msgstr "امروز چطور می‌شود ایرادی مطرح کرد یا تغ
 #| "issues, and accounts on the Git host are not open."
 msgid ""
 "Anyone: You can read all of it and check it against what the site does. Sign"
-" up for free to send proposals, comments or replies where available. There "
-"is no general issue form, and registration on the separate Git host is "
-"closed."
+" up for free to propose a change to the Open science paper. There is no "
+"general issue form, and registration on the separate Git host is closed."
 msgstr ""
 "هر کسی: می‌توانید همه‌اش را بخوانید و با کاری که سایت واقعاً می‌کند مقایسه "
 "کنید. هنوز نمی‌توانید از راه سایت چیزی بفرستید: فرم عمومی برای ایرادها وجود "
@@ -916,33 +935,19 @@ msgstr ""
 "متن تغییری پیشنهاد بدهید. یک آدم تصمیم می‌گیرد و دلیلش را می‌نویسد، و هر دو "
 "نگه داشته می‌شوند."
 
-# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
-# date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"What happens to it: An accepted change becomes a new version in Git. A "
-"change that is not accepted is set aside with the reason, not erased."
+"What happens to it: The author can accept part of a proposal or ask for "
+"changes. Publishing a new version takes a separate decision."
 msgstr ""
-"بعد چه می‌شود: تغییرِ پذیرفته‌شده نسخهٔ تازه‌ای در گیت می‌شود. تغییری که "
-"پذیرفته نشود با دلیلش کنار گذاشته می‌شود، پاک نمی‌شود."
 
-# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
-# date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
-#, fuzzy
-#| msgid ""
-#| "This is the weakest part of OSOS today. The design says anyone may question "
-#| "it, and so far only invited people can. One person maintains it, and nobody "
-#| "from outside has tested the design."
 msgid ""
-"You can question the design with a free account where discussion is open. "
-"One person maintains it, and nobody from outside has tested the design."
+"You can inspect the design and prepare a patch locally. Public discussion "
+"and online patch submissions are closed."
 msgstr ""
-"این ضعیف‌ترین بخش OSOS در امروز است. طراحی می‌گوید هر کسی می‌تواند آن را زیر"
-" سؤال ببرد، ولی تا امروز فقط دعوت‌شده‌ها می‌توانند. یک نفر آن را نگه می‌دارد"
-" و هیچ‌کس از بیرون این طراحی را نیازموده است."
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
@@ -976,6 +981,77 @@ msgid ""
 "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/how-"
 "it-works.yml) · [AI provenance](provenance.md)*\n"
 msgstr ""
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#, fuzzy
+#~ msgid ""
+#~ "Planned for everyone: A public form for raising issues about the platform. "
+#~ "The four steps on topic pages and on papers. Others will keep copies so the "
+#~ "work survives if OSOS closes. Nobody has taken this on yet."
+#~ msgstr ""
+#~ "برنامه‌ریزی‌شده، هنوز ساخته نشده: هر کسی بتواند بدون دعوت خطا گزارش کند، "
+#~ "پرسش بپرسد یا تغییری پیشنهاد بدهد. این کار گام‌به‌گام باز می‌شود، وقتی یک "
+#~ "فهرست نوشته‌شده از شرط‌ها برآورده شود. نسخهٔ خودتان از یک مقاله، و درخواست "
+#~ "تغییری که بگوید آن تغییر چه ادعایی دارد. این طراحی شده است؛ اولین نسخهٔ "
+#~ "تمرینی در حال ساخت است. چهار گام در صفحهٔ موضوع‌ها و مقاله‌ها. نسخه‌هایی از "
+#~ "سابقه که دیگران نگه می‌دارند، تا سابقه بیشتر از گردانندگان OSOS عمر کند. "
+#~ "هنوز کسی مسئول این کار نیست."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#~ msgid ""
+#~ "Some parts already work. So far, only the author has used them for real "
+#~ "work."
+#~ msgstr ""
+#~ "این را یک برنامه بدانید که بخشی از آن راه افتاده است. تا امروز هیچ‌کس جز "
+#~ "نویسنده با هیچ بخشی از آن کارِ واقعی نکرده است."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#~ msgid ""
+#~ "Writing and discussion (By invitation). Where invited people write a paper "
+#~ "together, comment on a paragraph and propose a change. What works now: The "
+#~ "shared editor with live editing, private review threads, and a practice room"
+#~ " that is reset every day. Still missing: Tests for crashes, conflicts and "
+#~ "withdrawn access on a real paper. A place for comments whose paragraph is "
+#~ "gone."
+#~ msgstr ""
+#~ "فضای کار و رشته‌های گفت‌وگو (با دعوت). جایی که دعوت‌شده‌ها با هم مقاله "
+#~ "می‌نویسند، روی یک بند نظر می‌دهند و تغییری پیشنهاد می‌کنند. امروز با چه کار "
+#~ "می‌کند: ویرایشگرِ مشترک با ویرایشِ هم‌زمان، رشته‌های خصوصیِ داوری، و اتاقِ "
+#~ "تمرینی که هر روز از نو می‌شود. هنوز چه کم دارد: آزمونِ خرابی، تداخل و "
+#~ "پس‌گرفتنِ دسترسی روی یک مقالهٔ واقعی. جایی برای نظرهایی که بندشان دیگر وجود "
+#~ "ندارد."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#~ msgid ""
+#~ "Work through one proposal and one error report with an invited contributor "
+#~ "on the open paper."
+#~ msgstr ""
+#~ "یک درخواستِ تغییر و یک گزارشِ خطا روی مقالهٔ باز، با یک دعوت‌شده، از اول تا "
+#~ "آخر."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#~ msgid ""
+#~ "What happens to it: An accepted change becomes a new version in Git. A "
+#~ "change that is not accepted is set aside with the reason, not erased."
+#~ msgstr ""
+#~ "بعد چه می‌شود: تغییرِ پذیرفته‌شده نسخهٔ تازه‌ای در گیت می‌شود. تغییری که "
+#~ "پذیرفته نشود با دلیلش کنار گذاشته می‌شود، پاک نمی‌شود."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#, fuzzy
+#~ msgid ""
+#~ "You can question the design with a free account where discussion is open. "
+#~ "One person maintains it, and nobody from outside has tested the design."
+#~ msgstr ""
+#~ "این ضعیف‌ترین بخش OSOS در امروز است. طراحی می‌گوید هر کسی می‌تواند آن را زیر"
+#~ " سؤال ببرد، ولی تا امروز فقط دعوت‌شده‌ها می‌توانند. یک نفر آن را نگه می‌دارد"
+#~ " و هیچ‌کس از بیرون این طراحی را نیازموده است."
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
