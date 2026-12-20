@@ -7,10 +7,15 @@
 # Round numbers only on the lead card (the exact ones are the author's call, ticket P0). Nothing here comes from Appendix D.
 # AI draft; the author has not checked the wording.
 projects:
-  open-science-civic-tech: {family: research}
+  open-science-civic-tech:
+    family: research
+    question: {en: "When does a research platform become civic technology?"}
   wlf-propaganda:
     family: research
     lead: true
+    question: {en: "What patterns of propaganda appeared during Woman Life Freedom?"}
+    request: check
+    study_status: {en: "2023 thesis finished · Paper under revision"}
     lead_line: "a paper under revision"
     # Exact matches only, so changed study wording cannot inherit an old translation.
     lead_fa:
@@ -40,17 +45,63 @@ projects:
       - {t: "Initial study", state: done}
       - {t: "Paper in revision", state: now}
       - {t: "Reviewed by others", state: next}
-  osos: {family: platform}
-  explaining-propaganda: {family: research}
-  collaborative-editor: {family: platform}
-  video-explanations: {family: platform}
-  dev-dashboard: {family: platform}
-  qa: {family: platform}
+  osos:
+    family: platform
+    question: {en: "How can people write, check and explain research together in public?"}
+  explaining-propaganda:
+    family: research
+    question: {en: "How can readers recognise propaganda and check the evidence behind a claim?"}
+  collaborative-editor:
+    family: platform
+    question: {en: "How can several people revise a paper and see who changed what?"}
+  video-explanations:
+    family: platform
+    question: {en: "How can we check whether a narrated video explains the research accurately?"}
+  dev-dashboard:
+    family: platform
+    question: {en: "How can a maintainer track the work that AI agents do on OSOS?"}
+  qa:
+    family: platform
+    question: {en: "How can readers find the evidence behind an answer and ask a follow-up question?"}
   taiwan-digital-democracy: {family: research}
-  localization-farsi: {family: platform}
-  levels-of-depth: {family: platform}
-  human-knowledge-tree: {family: platform}
-  digital-democracy-iran-2023: {family: research}
+  localization-farsi:
+    family: platform
+    question: {en: "How can readers check whether a translated explanation keeps the original meaning?"}
+  levels-of-depth:
+    family: platform
+    question: {en: "How can a reader move from a short explanation to the evidence in a paper?"}
+  human-knowledge-tree:
+    family: platform
+    question: {en: "How can a map connect plain explanations to technical accounts of the same topic?"}
+  digital-democracy-iran-2023:
+    family: research
+    question: {en: "What did the 2023 project explore about digital participation in Iran?"}
+  landing-page:
+    question: {en: "What does a first-time visitor need to understand about OSOS?"}
+  taiwan-vtaiwan:
+    question: {en: "How did vTaiwan take a policy question from a proposal to a decision?"}
+  taiwan-polis:
+    question: {en: "How does Pol.is find agreement across groups of voters?"}
+  taiwan-join:
+    question: {en: "How can a petition on Join get a response from the government?"}
+  taiwan-g0v:
+    question: {en: "How do g0v volunteers make government information easier to use?"}
+  taiwan-mask-map:
+    question: {en: "How did open pharmacy data help people find masks in Taiwan?"}
+  taiwan-1922-sms:
+    question: {en: "How did Taiwan’s text message check-in system handle contact tracing?"}
+  taiwan-cofacts:
+    question: {en: "How do Cofacts volunteers check claims that spread through private chats?"}
+  taiwan-alignment-assemblies:
+    question: {en: "How did Taiwan involve citizens in decisions about AI?"}
+  taiwan-lessons-for-osos:
+    question: {en: "Which parts of Taiwan’s approach to public decisions could work on OSOS?"}
+  video-explanations-farsi:
+    question: {en: "Which voice and pronunciation make a spoken explanation easiest to follow?"}
+  knowledge-tree-education-open-science:
+    question: {en: "How are education research and open science connected?"}
+  osos-ideas:
+    question: {en: "How can someone find an unfinished idea and carry it further?"}
 
 # The groups of the Projects page (author, 2026-12-12: too many separate projects, group them by topic). One section per group: the
 # title and sentence, the main project's card, then the parts as compact rows. A part is a slug, or {project, tag: {en, fa}} to show a tag
