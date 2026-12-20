@@ -15,6 +15,7 @@ sys.path.insert(0, HERE)
 ROOT = os.path.dirname(HERE)
 import items_index as items
 import people_index
+import profile_work
 import people_of_science as pos  # noqa: E402
 from history_timeline import dg, num, wrap, gap_years, wiki_title, GAP_MIN  # noqa: E402
 
@@ -326,6 +327,7 @@ def build(dist):
     for asset in ("items.css", "items.js", "item-browse.js"):
         items.write(Path(dist), "/en/_app/"+asset, (Path(ROOT)/"shell"/asset).read_text())
     mem = members(dist)
+    profile_work.enrich(dist, mem)
     order = [p["id"] for p in sorted(d["people"], key=lambda q: (q["year"], q["id"]))]
     n = 0
     probs = problems()

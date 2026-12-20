@@ -197,7 +197,7 @@ COMMITTER = {"GIT_COMMITTER_NAME": "OSOS editor", "GIT_COMMITTER_EMAIL": "editor
 TYPES = ("comment", "question", "error", "claim", "idea")   # G3: what a comment thread is; old threads have no type and read as comment
 CHANGES = ("edit", "suggest", "accept", "decline", "comment", "raise", "restore", "version", "publish", "discuss", "marks", "withdraw", "copy", "request")
 HANDLE = re.compile(r"(?<![\w.])@[\w.]{2,}|(?:twitter|x)\.com/|t\.co/|https?://\S*(?:twitter|x)\.com", re.I)   # a handle or a link to a social account
-TRAILER_RE = re.compile(r"^(File|Doc|Change|Thread|Suggested-by|Change-request|Account-credit|Test-account|AI-help|Made-by|Record|Outside-file|Published): .*$", re.M)
+TRAILER_RE = re.compile(r"^(File|Doc|Change|Thread|Suggested-by|Change-request|Account-credit|Accepted-words|Test-account|AI-help|Made-by|Record|Outside-file|Published): .*$", re.M)
 
 
 def trailers(doc, change, thread=None, made_by="person"):
@@ -1146,6 +1146,8 @@ class Store:
                     row = db.execute("SELECT handle,test FROM accounts WHERE id=? AND handle IS NOT NULL", (uid,)).fetchone()
                     if row:
                         extra.append("Account-credit: " + row[0])
+                        if change == "accept" and main.get("accepted_words"):
+                            extra.append(f"Accepted-words: {main['accepted_words']}")
                         if row[1]:
                             extra.append("Test-account: TEST")
         if platform:
@@ -2601,6 +2603,10 @@ class Store:
                     # Pre-migration work keeps its original credit. Never join
                     # old blind names to a newly claimed public handle by UID.
                     e["accepted_uids"] = [s["uid"] for s in acc if s.get("account_credit")]
+                    if (features.enabled(self.cfg, "profile_credits") and len(e["accepted_uids"]) == len(acc)
+                            and len(set(e["accepted_uids"])) == 1):
+                        # Count only the accepted sentences in a split decision.
+                        e["accepted_words"] = sum(len(s.get("landed", "").split()) for s in decided)
                     e.update({"decided": len(tids), "last": time.time(), "change": chg, "thread": ",".join(tids), "suggested_by": cr["names"], "change_request": cr["ids"], "ai": ai})
                 commit = self.flush(fid, user["id"])
                 changed = marks.clean(new) != marks.clean(cur) if label in self.review_papers else new != cur
@@ -3114,6 +3120,17 @@ def make_handler(store, port, public_host):
                     if not limits.ok(("proposal", self.client()), 60):
                         raise Api(429, "Slow down")
                     return proposal_page.handle(self, store, match, self.user(), Api, require_decider)
+                if u.path == "/api/profile-credits":
+                    if (not features.enabled(store.cfg, "profile_credits") or not accounts.enabled()
+                            or not re.fullmatch(r"handle=[a-z][a-z0-9-]{2,31}", u.query)):
+                        raise Api(404, "Not found")
+                    if not limits.ok(("profile", self.client()), 30) or not limits.ok(("profiles",), 240):
+                        raise Api(429, "Slow down")
+                    import profile_credits
+                    rows = profile_credits.load(store, self.user(), u.query[7:], account_ui.translator(False), Api)
+                    if rows is None:
+                        raise Api(503, "Credits unavailable")
+                    return self.send(200, dict(credits=rows))
                 if u.path == "/api/error-fixes":
                     if not limits.ok(("error-fixes", self.client()), 30):
                         raise Api(429, "Slow down")

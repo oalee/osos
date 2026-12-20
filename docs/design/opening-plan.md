@@ -72,8 +72,8 @@ The first column uses exact keys from `editor/config.json` and `editor/features.
 | `sentence_review` | off | Decision makers accept selected sentences | Eligible changes only, server validates selection | Compare resulting text and credit for mixed outcomes |
 | `proposal_checks` | off | Senders and reviewers get checks on proposed changes | Server-side checks on eligible submissions and decisions | Test stale bases, failed checks and clear recovery instructions |
 | `proposal_pages` | off | Invited workflow gets numbered proposal pages | Access checks, held changes excluded from public view, public access also needs public copies | Verify mounted links and separation from member intake and public history |
-| `proposal_comments` | off | Eligible participants discuss numbered changes | Separate page access and moderation gates | Confirm who can read the thread and test held comments |
 | `proposal_rounds` | off | Authorized participants return and revise numbered proposals | Page role and proposal state checks | Test resends against stale rounds and preserve prior reasons |
+| `proposal_comments` | off | Signed-in members discuss an approved public revision of a numbered proposal | Requires proposal pages and public copies, members only, first contribution waits for moderation, shared daily limits | Pilot after numbered pages; check that held comments never show and that removal leaves no trace |
 | `proposal_inbox` | off | Inbox users see numbered proposal activity | Requires proposal pages and inbox access | Check deduplication and removed permissions |
 | `release_status` | off | Proposal readers see whether accepted words reached a release | Compares snapshots against released material | Verify partial acceptance, later edits and rollback |
 | `copy_updates` | off | Copy owners can bring in newer original text | Copy access, conflict and revision checks | Rehearse conflicting edits and preserve outstanding proposals |
@@ -81,6 +81,7 @@ The first column uses exact keys from `editor/config.json` and `editor/features.
 | `own_paper_from_this` | off | Eligible contributors start an independent paper | Accepted change and licence checks | Agree attribution, stewardship, storage and removal rules |
 | `follow_inbox` | off | Eligible inbox users follow released papers and items | Private subscriptions and explicit release catalogue | Configure approved release input and test disappearing records |
 | `following` | off | FOLLOW-01 gives members a private feed for people, papers, projects, ideas and problems | Personal session, filtered release and permitted discussion | Reconcile account menu, deletion and export with ACC-AUDIT, test unfollow |
+| `profile_credits` | off | Immediate credit for the signed-in contributor and links to already public proposals and fixes | Requires accounts, a matching released profile for public links and existing publication gates | Confirm consent, pin OSOS_NOTE_PUBLIC, rehearse removal and sign-out |
 | `error_pilot` | off | Signed-in members can report an English paragraph on the released Open science paper | Account-only receipts, paper-author review and checked fixes | Rehearse step 4 below |
 | `reader_reports` | off | Readers submit private paragraph errors, also gates notes below | Paper queue checks anchors and privacy, 5 per visitor and 60 total per minute, 500 waiting | Verify scanner, public tree, moderation, receipt and redacted outcomes |
 | `journeys` | off | Readers gain extended forms and receipt follow-ups | Matching site setting for extended notes, receipt ownership | Test removal, appeal and second reviewer routing |
@@ -144,3 +145,15 @@ The site-side journeys and paper report flags are off. Optional DOI lookup and t
 - Decide separately who may grant access, share typing or accept a section. Keep those permissions closed until assigned.
 - Approve public credit, snapshot removal and licence terms before public copies or independent papers.
 - Defer external delivery, paid hosting or storage, external lookup and forge connections until their operators, privacy terms and costs are approved.
+
+## Profile credit rehearsal
+
+The English profile keeps the released record available without scripts. The idea links use public item addresses and the author's selected ideas. The paper link leads to the accepted wording. Passage sizes count whitespace-separated words in the accepted text, including retained wording. A split decision counts only the accepted sentences. Older decisions without that evidence show the change and date.
+
+Keep `profile_credits` off. To rehearse it in a fixture, run `python3 -B tests/test_profile_ux.py`. The current account sees its own receipts at `/account/#credits` before the next export, even when there is no public profile yet. A held registration still waits for admission. On a released profile, the account menu checks the signed-in address and reveals **Edit profile** only to the owner.
+
+When enabled, the no-store credit request checks the account, canonical paper, and matching released profile in `OSOS_NOTE_PUBLIC`. Only a separately cleared public proposal can get a live public proposal link. Named reviews and error reports each have a separate choice for linking to a profile. An approved review joins the public profile with the reviewed snapshot in `OSOS_APPROVED_REPORTS`. An accepted report links to the corrected paragraph only while its released text still matches. Neither historical names nor anonymous receipts establish an account link. Profile text and new public addresses still require the regular export and site release.
+
+### Decisions for the author
+
+Confirm profile linking, the public passage size, removal of old credits, and the pinned release before enabling this switch. Rehearse sign-out, removal, and a changed paragraph. Keep the existing proposal, public copy, review and error switches off until separately approved. No new service, expense or schema migration is required.
