@@ -1814,6 +1814,8 @@ async function openFile(id, opts = {}) {
     S.id = id; refreshAsk();   // after S.id is set: refreshAsk reads it (J1: the button was missing on the first document)
     if (rootOf(id) !== S.root && S.roots.includes(rootOf(id))) setRoot(rootOf(id)); if (f.me_name) { S.me.name = f.me_name; setName(); } S.version = f.version; S.saved = f.text; S.baseText = f.text; S.since = f.since; S.sinceDismissed = false; S.highlight = []; S.sinceIdx = undefined; S.draft = null;
     S.mentions = f.mentions;
+    S.aiExternal = f.ai_review === 'gateway';
+    S.aiReview = f.ai_review && lang === 'en' ? id : null;
     S.threads = Object.fromEntries((f.threads || []).map((t) => [t.id, t])); S.threadSig = JSON.stringify(f.threads || []);
     S.copyStatus = null; S.copy = f.copy || null; syncRole(); updateProposeUi();
     updateDiscussBtn(); updatePublishBtn(); showPaperTools();
@@ -2146,10 +2148,37 @@ async function readerInbox(selected) {
   } catch (e) { toast(e.message, 'err'); }
 }
 
+async function requestAIReview(proposal) {
+  const id = S.id;
+  if (S.aiExternal && !window.confirm(ui('Send the manuscript and any selected proposal to the configured external AI service? The review will be shared in Discussion.'))) return;
+  if (!(await flushSave()) || S.id !== id) return toast(ui('Save your changes first.'), 'warn');
+  try {
+    const result = await api('api/ai-review', {id, version: S.version, proposal});
+    if (id !== S.id) return;
+    const file = await api('api/file?id=' + encodeURIComponent(id));
+    if (id !== S.id) return;
+    setThreads(file.threads);
+    const title = ui('First-pass review');
+    showModal(el('div', {class:'modal wide', role:'dialog', lang:'en', dir:'ltr', 'aria-label':title},
+      el('h3', {}, title),
+      ...result.report.split('\n\n').map(line => el('p', {dir:'auto'}, line)),
+      el('p', {}, ui('Saved in Discussion. Verify claims and sources yourself.')),
+      result.suggested ? el('button', {class:'btn', onclick:openChanges}, ui('See proposed changes')) : null,
+      el('button', {class:'btn', onclick:closeModal}, ui('Close'))));
+  } catch (e) { toast(e.message, 'err'); }
+}
+
 function openMore() {
   const row = (label, fn, { sub, disabled } = {}) => el('button', { class: 'more-row', disabled: disabled || null, onclick: () => { closeModal(); setTimeout(fn, 0); } }, el('span', {}, label), sub ? el('span', { class: 'sub' }, sub) : null);
   const n = S.openCount || 0, dark = document.documentElement.dataset.theme === 'dark';
   const rows = [row(ui('Comments') + (n ? ` (${n})` : ''), () => $('#btn-sheet').click(), { sub: ui('Read comments and review suggestions'), disabled: !S.id })];
+  if (S.id && S.aiReview === S.id) {
+    rows.push(row(ui('Ask AI to review this paper'), () => requestAIReview(),
+      {sub:ui('Share the review in Discussion and any suggestion in Changes.')}));
+    for (const c of changeThreads().filter(c => c.status === 'open' && c.made_by === 'person' && c.submissions?.length)) {
+      rows.push(row(ui('Ask AI to review this proposal'), () => requestAIReview(c.id), {sub:c.title || c.summary}));
+    }
+  }
   if (PHONE() && $('.rooms-link')) rows.push(row(ui('Write together'), () => $('.rooms-link').click(),
     { sub: ui('Open private section drafts') }));
   if (!S.reviewer && PHONE()) {

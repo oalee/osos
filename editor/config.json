@@ -2,7 +2,17 @@
   "signup": "open",
   "mention_agents": {},
   "assistant_kinds": [],
+  "ai_review": {
+    "provider": "local-fake",
+    "allow_external": false,
+    "model": "",
+    "max_request_cents": 0,
+    "hourly_per_person": 2,
+    "hourly_site": 10,
+    "daily_cents": 0
+  },
   "features": {
+    "ai_review": false,
     "farsi_texts": false,
     "git_guide": false,
     "owner_invites": false,
