@@ -439,7 +439,7 @@
   "Only the title and the first message are written, as \"a reviewer\". Names and the other messages stay private. Below is exactly what will be written.": "تنها عنوان و پیام نخست با نام «یک بازبین» ثبت می‌شوند. نام‌ها و پیام‌های دیگر خصوصی می‌مانند. در زیر متن دقیق را می‌بینید.",
   "Light": "روشن",
   "Dark": "تیره",
-  "Save a named version": "ذخیرهٔ نگارش با نام",
+  "Name this version": "ذخیرهٔ نگارش با نام",
   "For example: Draft sent to the committee": "مثلاً پیش‌نویس ارسال‌شده به کمیته",
   "Asked, waiting": "پرسیده شده، در انتظار پاسخ",
   "Which claim": "کدام ادعا",

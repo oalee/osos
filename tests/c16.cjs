@@ -88,6 +88,12 @@ for (const key of [
   "Also here",
   "Disconnected. Keep this page open while reconnecting.",
   "Draft saved",
+  "Find it in History without sending changes",
+  "Find this draft in History",
+  "Version named in your copy. Nothing sent. ",
+  "Your draft saves automatically. Naming this version helps you find it in History without sending a proposal.",
+  "Your draft saves automatically. A name helps you find this version in History.",
+  "Send proposal",
   "Your last edits are not saved. Close and risk losing them?",
 ]) paused.add(key);
 const runtime = fs.readFileSync('editor/src/i18n.js', 'utf8')

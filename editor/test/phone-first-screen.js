@@ -37,11 +37,11 @@ const nameOk = (p) => p.evaluate(() => { const n = document.querySelector('#titl
   await a.locator('#btn-more').tap(); await a.waitForSelector('.modal.more'); await sleep(300);
   await a.screenshot({ path: '/shots/e-more-sheet-375.png' });
   const rows = await a.locator('.more-row').allInnerTexts();
-  check('author: More holds Comments, Decided, History, Save version, Invite a guest', ['Comments', 'Decided', 'History', 'Save version', 'Invite a guest'].every((w) => rows.some((x) => x.startsWith(w))), JSON.stringify(rows));
+  check('author: More holds Comments, Decided, History, Name this version, Invite a guest', ['Comments', 'Decided', 'History', 'Name this version', 'Invite a guest'].every((w) => rows.some((x) => x.startsWith(w))), JSON.stringify(rows));
   await a.locator('.more-row.close').tap();
   await r.locator('#btn-more').tap(); await r.waitForSelector('.modal.more');
   const rrows = await r.locator('.more-row').allInnerTexts();
-  check('reviewer: More has no Invite, Save version or History', !rrows.some((x) => /Invite|Save version|History/.test(x)) && rrows.some((x) => x.startsWith('Comments')), JSON.stringify(rrows));
+  check('reviewer: More has no Invite or Name this version', !rrows.some((x) => /Invite|Name this version/.test(x)) && rrows.some((x) => x.startsWith('Comments')), JSON.stringify(rrows));
   await r.locator('.more-row.close').tap();
   // 4. the reviewer comments in two taps
   await r.evaluate(() => { const ed = window.__osos.rich.editor; let at = null; ed.state.doc.descendants((n, pos) => { if (at === null && n.isText && n.text.includes('Earlier work focused on bots')) at = pos + n.text.indexOf('Earlier work focused on bots'); }); ed.chain().focus().setTextSelection({ from: at, to: at + 'Earlier work focused on bots'.length }).run(); });
