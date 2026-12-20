@@ -528,11 +528,17 @@ def lead_card(rows, lang="en"):
                 break
     fig = v.get("lead_figure") or {}
     st = study.load(r["s"])
-    steps = v.get("lead_steps") or []
+    labels = v.get("lead_steps") or []
+    def short_step(x):
+        return {"t": x.get(lang, x["t"]), "state": x["state"]}
+    steps = [short_step(x) for x in labels]
     if st is not None and st.get("journey"):   # the journey is data (study/journey.yml): the first step, the current one and the last (three at most)
         js = st["journey"]["steps"]
         pick = [js[0], next((x for x in js if x["state"] == "now"), js[0]), js[-1]]
-        steps = [{"t": x["title"], "state": x["state"]} for i, x in enumerate(pick) if x not in pick[:i]]
+        # A pending review label must retire when the recorded step moves on.
+        by_state = {(x["step"], x["state"]): short_step(x) for x in labels if "step" in x}
+        steps = [by_state.get((x.get("id"), x["state"]), {"t": x["title"], "state": x["state"]})
+                 for i, x in enumerate(pick) if x not in pick[:i]]
     card = {"slug": r["s"], "url": r["u"], "title": q or r["t"], "line": v.get("lead_line"), "state": r["st"],
             "figure": ({"url": f"/en/projects/{r['s']}/figures/{fig['file']}", **{k: fig.get(k) for k in ("alt", "caption", "source")}} if fig.get("file") else None),
             "data": v.get("lead_data"), "open": v.get("lead_open"), "needs": v.get("lead_needs"), "watch": v.get("lead_watch"),
@@ -842,7 +848,7 @@ def index_page(rows, lead=None, group="kind", needs="", lang="en", ptitle=None):
     proj = [r for r in rows if r["k"] == "project"]
     if lang == "en" and lead:
         r = next((r for r in proj if r["s"] == lead["slug"]), {})
-        lead = dict(lead, line=r.get("study_status") or lead["line"], paper=r.get("paper"))
+        lead = dict(lead, paper=r.get("paper"))
     kids = {}
     for r in proj:
         if r["p"]:

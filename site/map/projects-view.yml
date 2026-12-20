@@ -41,10 +41,11 @@ projects:
     lead_open: "No post has a human label yet."
     lead_needs: "people who read Persian to label posts; someone to check the method"
     lead_watch: {label: "Watch the video", url: "/en/case/wlf-propaganda/#watch"}
-    lead_steps:     # stand-in until study/journey.yml exists (ticket P5): three of the six steps of design 4.2
-      - {t: "Initial study", state: done}
-      - {t: "Paper in revision", state: now}
-      - {t: "Reviewed by others", state: next}
+    # Short card labels for these journey states, also used without the study checkout.
+    lead_steps:
+      - {step: thesis, t: "Initial study finished", state: done}
+      - {step: revise, t: "Method being revised", state: now}
+      - {step: reviewed, t: "Reviewed by others", state: next, en: "No review recorded for this draft"}
   osos:
     family: platform
     question: {en: "How can people write, check and explain research together in public?"}
