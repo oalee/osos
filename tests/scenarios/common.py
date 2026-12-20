@@ -112,13 +112,16 @@ def together(ctx, conflict=False):
 
 
 def profile(f):
+    import credit_labels
     import people
     folder = f.repo / "site/people"
     folder.mkdir(exist_ok=True)
     for slug in ("mira-halloway", "linden-dunmore"):
         shutil.copy(journey.ROOT / ("site/people/" + slug + ".yml"), folder)
     dist = f.repo / "site/_build/html"
-    with patch.object(people, "ROOT", str(f.repo)), patch.object(people.fin, "repo_of", return_value=str(f.repo)):
+    # Public data now leaves test accounts out; the scenarios still check their credit counts.
+    with patch.object(people, "ROOT", str(f.repo)), patch.object(people.fin, "repo_of", return_value=str(f.repo)), \
+            patch.object(credit_labels, "is_test", return_value=False):
         people.main([str(dist)])
     return {p["display_name"]: p for p in json.loads((dist / "api/people.json").read_text())["people"]}
 
