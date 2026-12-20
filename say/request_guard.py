@@ -7,8 +7,19 @@ PROXIES = {"127.0.0.1", "::1"}
 # Keep local filesystem references and private account or review identifiers
 # out of material that can be promoted to a public page.
 PRIVATE_DETAIL = re.compile(
-    r"(?:file://|[a-z]:\\|(?<!\w)(?:~/(?!/)|/(?:home|users|tmp|root|var|mnt)/)"
+    r"(?:file://|[a-z]:\\|(?<!\w)(?:~/(?!/)|/(?:home|users|tmp|root|var|mnt|srv|opt)/)"
     r"|\b(?:[ucsx][0-9a-f]{6,32}|[0-9a-f]{24}|[0-9a-f]{32})\b)", re.I)
+
+
+def public_record(row):
+    """Recheck release rows before projecting them into search, credit or follows."""
+    withheld = ("private", "blind", "withdrawn", "draft", "hidden", "held", "removed")
+    return (not any(row.get(key) for key in (*withheld, "test", "test_account"))
+            and "test account" not in str(row.get("role", "")).casefold()
+            and row.get("status") not in (*withheld, "duplicate")
+            and row.get("state") not in withheld
+            and row.get("public", True) is True and row.get("listed", True) is True
+            and row.get("visibility", "public") == "public")
 
 
 def address(value):
@@ -55,3 +66,26 @@ def framed(headers, maximum):
     return ("Transfer-Encoding" not in headers and len(values) == 1
             and len(headers.get_all("Content-Type", [])) <= 1
             and bool(re.fullmatch(r"[0-9]{1,8}", values[0])) and int(values[0]) <= maximum)
+
+
+def form_parts(headers, raw, maximum):
+    """Flat browser multipart forms only. Bound parts before any MIME decoding."""
+    boundary = headers.get_boundary() or ""
+    if not re.fullmatch(r"[a-zA-Z0-9'()+_,./:=?-]{1,70}", boundary):
+        raise ValueError
+    delimiter = b"--" + boundary.encode()
+    if not raw.startswith(delimiter):
+        raise ValueError
+    parts = raw[len(delimiter):].split(b"\r\n" + delimiter, maximum + 1)
+    if not 2 <= len(parts) <= maximum + 1 or parts.pop() not in (b"--", b"--\r\n"):
+        raise ValueError
+    for part in parts:
+        header, sep, body = part.partition(b"\r\n\r\n")
+        if not sep or len(header) > 2048:
+            raise ValueError
+        match = re.fullmatch(
+            rb'\r\nContent-Disposition: form-data; name="([a-z_]+)"'
+            rb'(?:; filename="([^"\r\n]*)"(?:\r\nContent-Type: [^\r\n]+)?)?', header, re.I)
+        if not match:
+            raise ValueError
+        yield match[1].decode(), match[2], body

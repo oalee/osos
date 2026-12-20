@@ -420,7 +420,7 @@ class H(BaseHTTPRequestHandler):
         return request_guard.client(self)
 
     def receipt_post(self, n):
-        if self.path != '/say?note' and limited("lookup:" + self.addr(), 60):
+        if self.path != '/say?note' and (limited("lookup:" + self.addr(), 60) or limited("lookup", 600)):
             return self.send(429, {"error": "Please try later."})
         if (self.headers.get_content_type() != 'application/x-www-form-urlencoded'
                 or self.headers.get("Transfer-Encoding") or len(self.headers.get_all("Content-Length", [])) != 1
@@ -428,8 +428,11 @@ class H(BaseHTTPRequestHandler):
             return self.send(403, {"error": "Same site only."})
         lang = 'en'
         try:
-            data = join_requests.unique(parse_qsl(self.rfile.read(n).decode(), keep_blank_values=True,
-                                                   strict_parsing=True, max_num_fields=16))
+            raw = self.rfile.read(n)
+            if len(raw) != n:
+                raise ValueError
+            data = join_requests.unique(parse_qsl(raw.decode(), keep_blank_values=True,
+                                                   strict_parsing=True, max_num_fields=16, errors="strict"))
             if self.path == '/say?note':
                 return note_form.respond(self, PENDING, CHIPIN, SITE, limited, data)
             lang = 'fa' if data.pop('lang', '') == 'fa' else 'en'
@@ -501,7 +504,10 @@ class H(BaseHTTPRequestHandler):
                     or self.headers.get("Sec-Fetch-Site", "same-origin") != "same-origin"
                     or self.headers.get("X-OSOS-Discussion") != "1"):
                 return self.send(403, {"ok": False})
-            data = json.loads(self.rfile.read(n), object_pairs_hook=join_requests.unique)
+            raw = self.rfile.read(n)
+            if len(raw) != n:
+                raise ValueError
+            data = json.loads(raw.decode(), object_pairs_hook=join_requests.unique)
             if not isinstance(data, dict):
                 raise ValueError()
             item = discussion.target(data.pop("item"))
@@ -594,7 +600,10 @@ class H(BaseHTTPRequestHandler):
                 return self.receipt_post(n)
             if self.headers.get_content_type() != "application/json":
                 return self.send(415, {"ok": False})
-            d = json.loads(self.rfile.read(n) or b"{}", object_pairs_hook=join_requests.unique)
+            raw = self.rfile.read(n)
+            if len(raw) != n:
+                raise ValueError
+            d = json.loads(raw.decode() or "{}", object_pairs_hook=join_requests.unique)
             if not isinstance(d, dict) or ("deliverables" in d and not isinstance(d["deliverables"], list)):
                 raise ValueError
             json.dumps(d, ensure_ascii=False).encode("utf-8")

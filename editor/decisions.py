@@ -304,8 +304,11 @@ def collect(store, user, db=None):
         try:
             for item in review_rows(store):
                 kind = item["kind"]
+                # The review group exposes the same private diff as the patch
+                # page. A language or paper grant must not open it.
                 if kind == "code" and (not features.enabled(store.cfg, "platform_proposals")
-                                       or item.get("submitted_by") == user["id"] or features.identity(user).ai):
+                                       or not admin or not human_session(user)
+                                       or item.get("submitted_by") == user["id"]):
                     continue
                 target = [item.get(k) for k in ("project", "part", "target", "sub", "anchor", "lang",
                                                 "version", "base", "field")]

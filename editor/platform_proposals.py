@@ -1,6 +1,4 @@
 """Private account proposals for platform code. No host execution."""
-from email import policy
-from email.parser import BytesParser
 from html import escape
 import base64
 import hmac
@@ -22,7 +20,7 @@ import patch_mail
 from patch_mail import LIMIT, author, diff_only, prepare
 import proposal_page
 import identity
-from say import join_requests, notes, receipts, status_page
+from say import join_requests, notes, receipts, request_guard, status_page
 from tools import privacy_scan
 
 # Per-process confirmation only. Cookie holders cannot sign arbitrary file lists.
@@ -48,16 +46,14 @@ def upload(request):
     content_type = headers['Content-Type']
     if b'\x00' in body or '\n' in content_type or '\r' in content_type or len(body) != int(size):
         raise ValueError()
-    msg = BytesParser(policy=policy.default).parsebytes(
-        ('Content-Type: ' + content_type + '\r\n\r\n').encode() + body)
     data = {}
-    for part in msg.iter_parts():
-        key = part.get_param('name', header='content-disposition')
-        if (part.is_multipart() or part.defects or part.get_content_disposition() != 'form-data'
-                or key not in ('csrf', 'title', 'why', 'patch', 'credit', 'preview')
-                or key in data or part.get('Content-Transfer-Encoding')):
+    for key, filename, value in request_guard.form_parts(headers, body, 5):
+        if (key in data or (filename is not None) != (key == 'patch')
+                or key == 'patch' and (not filename or len(value) > LIMIT)):
             raise ValueError()
-        data[key] = part.get_payload(decode=True).decode('utf-8')
+        data[key] = value.decode('utf-8')
+    if set(data) not in ({'csrf', 'title', 'why', 'patch', 'credit'}, {'csrf', 'preview'}):
+        raise ValueError()
     return data
 
 
@@ -122,7 +118,8 @@ def issue(session):
     if not eligible(user):
         return None
     with accounts.connect(write=True) as db:
-        if not identity.throttle(db, 'patch-code:' + user['id'], 12):
+        if (not identity.throttle(db, 'patch-code:' + user['id'], 12)
+                or not identity.throttle(db, 'patch-code:all', 120)):
             return None
         code = identity.secret()
         db.execute('DELETE FROM patch_codes WHERE expires<=?', (time.time(),))
@@ -195,7 +192,7 @@ def confirm(data, user, nonce, session):
 def view(request, user, lang, number, query):
     with accounts.connect() as db:
         info = db.execute('SELECT uid,receipt_hash,round FROM patch_pages WHERE number=?', (number,)).fetchone()
-    if not info or (info[0] != user['id'] and not decisions.global_author(user)):
+    if not info or (info[0] != user['id'] and not (decisions.global_author(user) and decisions.human_session(user))):
         return request.send(404, {})
     path = Path(join_requests.DEFAULT_PENDING)
     with notes.locked(path) as rows:
@@ -246,15 +243,15 @@ def page(request, route, cfg):
                 headers.append(account_ui.set_cookie(account_ui.CSRF, nonce, 3600))
             html = screen(user, account_ui.csrf(nonce, session, 'code'), lang)
             return request.send(200, html.encode(), 'text/html; charset=utf-8', headers)
+        limit_submission(user)
         if not cli:
-            data = upload(request)
             if not re.fullmatch(r'[a-zA-Z0-9_-]{43}', nonce):
                 raise PermissionError()
+            data = upload(request)
             if 'preview' in data:
                 values = confirm(data, user, nonce, session)
             elif not hmac.compare_digest(data['csrf'], account_ui.csrf(nonce, session, 'code')):
                 raise PermissionError()
-        limit_submission(user)
         if 'preview' not in data:
             values, found = prepare(data, user)
         if not cli and 'preview' not in data:

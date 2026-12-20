@@ -62,3 +62,45 @@ The broader run covers copy updates, public editions, comments, patch mail, forg
 1. Choose the pilot manuscript, release pin, reviewers and queue owner before enabling `features.open_copies`. Keep public editions, independent papers and public live editing off pending separate approval.
 2. Confirm capacity, retention and the proposed daily budgets. Decide how to handle moderation delays and false positives on shared networks. No paid anti-abuse service is enabled.
 3. Keep `features.platform_proposals` and `features.forge_push` off until the isolated test environment, account upload ceiling and reviewer coverage have been approved. Confirm any reader intake and receipt routing separately.
+
+## SEC-RECHECK · 20 December 2026
+
+**Current opening status supersedes the earlier pilot advice.** Registration, private copies and proposals are open. The checkout has `signup=open` and only `open_copies`, `proposal_pages` and `proposal_rounds` enabled in the editor feature map. This review leaves those settings in place. WLF remains excluded from collaborative editing. The checks used synthetic accounts and releases on main `88acebce` with the batch 22 integration through `d078609d`. They establish local behavior only. No live service, private records, proxy or deployed headers were inspected.
+
+### Findings and fixes
+
+| Severity | What could happen | Change and regression evidence |
+| --- | --- | --- |
+| High, gated code review | A delegated reviewer with a matching language and code grant could see a private patch in a grouped review even when the patch page denied access. | Require a human site author for third-party access on both paths. Exclude the sender from deciding their own submission. Exercise the group list, direct group lookup, an AI session and the permitted author in `test_sec_recheck.py`. |
+| Medium, open paper | Sending a held proposal changed the public list of available first contributions. A reader could infer which paragraph someone had privately edited or deleted. | A suggestion now disappears only when a moderator admits a proposal from an active, non-test contributor. Admission does not merge or publish the proposal. Held, declined, returned, removed and hidden rows leave the list unchanged. `test_first_contributions.py` follows a fixture submission through admission. |
+| Medium, public credit and discovery | Old release pages and differing visibility checks could surface test accounts, unlisted credits or held material. A moderated reader report could expose a test pen name even after resolution. | Filter search pages, feeds, follow targets, profile credits, report summaries and legacy proposal visibility. Recheck current listing consent before serving public credit. Owners retain their private receipts. Resolve both follow catalogues within the configured release. See `test_sec_recheck.py`, `test_profile_ux.py`, `test_follow01.py` and `test_public_copies.py`. |
+| Medium, intake boundaries | The older draft handler accepted ambiguous credentials and weaker JSON framing. Patch uploads used a general mail parser for a flat browser form. Short reads could be treated as complete submissions. | Require one scoped bearer on the exact draft route without cookies. Check any browser origin and fetch metadata. Reject truncated bodies and duplicate fields. Limit patch multipart parsing before checking the diff. Confirm the exact signed preview in the original session. Filter local paths and private identifiers in patch text, report summaries and search. See `test_sec_recheck.py`, `test_fp1011.py` and `test_uxfix03.py Patch`. |
+| Medium, shared capacity | Separate accounts, sessions and transports could multiply expensive work. Admitted rounds could keep accumulating without occupying held slots. | Share request limits across equivalent forms and APIs. Reserve site intake count and bytes in the same transaction as the submission. Count discarded assistant deposits and confirmed sends separately. Charge browser patch attempts before parsing an upload. See `test_sec_recheck.py`, `test_sec_open.py`, `test_cj19.py` and `test_fp20.py`. |
+
+### Route and rendering checks
+
+- **Account and editor.** The common guard checks Host, Origin and fetch metadata before dispatch. Moderation, safety, reports, project start, following, copy and assistant forms use a session, nonce and action proof. Ordinary editor JSON writes also require the editor header. Script-free proposal decisions check the HTTPS origin, authenticated role and current review state. Search and first-contribution availability are read-only. Follow membership comes from the current session. Discussion activity requires admission of both the reply and its parent.
+- **Reader offers and design reports.** Anonymous note forms use same-origin POST, bounded fields and private receipt codes. Contact details stay out of public credit and receipts. Screenshot intake accepts a single still JPEG or PNG by actual decoding, with a 2 MiB limit on both input and output, 8 million pixels, an 8,192-pixel side limit and two concurrent decoders. Orientation is applied before flattening onto fresh RGB pixels. Only a new PNG reaches private review. Tests check GPS and author metadata removal, malformed and animated images, capacity and reviewer access. Visible text or faces in the pixels still need human review.
+- **Stored text and CSP.** Checked escaping of moderation evidence, offer and report details, project text, search results, proposal diffs, patch previews and assistant drafts. Regression tests include markup in stored fields and verify that private evidence stays out of summaries. The exact inline theme script served by the editor still matches its SHA-256 policy. The tested account pages remain script-free and uncached. No hash change was required.
+- **Code and assistant transports.** The cookie-free patch client uses a one-use code. The separate forge receiver checks its listener, account, ref and authorship before queuing a text diff. The bridge projects fixed public event labels, UTC times and a canonical link from a pinned feed. Neither adapter was connected to a remote. Assistant credentials can deposit drafts only. Sending requires a separate signed human review. See `test_c25.py`, `test_fp20.py`, `test_cj19.py`, `test_cj20.py`, `test_cj22.py`, `test_support.py`, `test_project_start.py` and `test_search02.py`.
+
+### Additional limits
+
+| Work | Ceiling |
+| --- | --- |
+| Account review actions, projects, following, paper pages and report handling | 60 per account or anonymous client and 600 across the handler per minute, per action group and HTTP method. Existing tighter client limits still apply. |
+| History, copy, diff, blame and proposal API reads | 30 per client and 600 across the handler per minute. First-contribution reads retain 30 and 240 respectively. |
+| Paper intake including admitted rounds | 500 submissions per default 15-minute window and 1 GiB per fixed day across accounts, charging encoded bytes plus 4 KiB per record. Separate from the existing draft save budget. |
+| Reader notes and receipt lookups | Note sends retain 15 per client and 120 across the handler per minute. Receipt lookups have 60 and 600 respectively. |
+| Assistant drafts | 60 draft requests per client and 240 across the handler per minute. Five deposits and five sends per person, 500 of each across accounts in a rolling day. |
+| Code | 12 one-use codes per account and 120 across accounts per default window. Upload, CLI and forge share 10 attempts per account and 60 across accounts. Browser and CLI requests also share a 240 per minute handler ceiling. |
+
+Minute counters are local to a running handler. SQLite quotas span sessions using the same store. These limits reuse existing stores and require no schema change. They can delay legitimate requests during bursts.
+
+### Offline verification
+
+Run `python3 -B tests/test_sec_recheck.py` for the focused regression suite and `python3 -B tests/test_sec_open.py` for the baseline. The broader run covered 29 suites with 286 passes and seven skips. Five checks need isolated filesystem scratch, one needs an offline browser and one is the optional million-record search run. No deployment, network push or browser acceptance is implied.
+
+### Decisions for the author
+
+No new decision, expenditure or switch change is needed for these fixes. The existing decisions about opening additional intake, reviewer capacity and isolated code checks remain with the author. All additional switches stay off.

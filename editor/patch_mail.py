@@ -6,7 +6,7 @@ from email.utils import parseaddr
 import re
 
 import identity
-from say import join_requests
+from say import join_requests, request_guard
 from tools import privacy_scan
 
 LIMIT = 200_000
@@ -16,7 +16,8 @@ FILE = re.compile(r'diff --git a/([a-zA-Z0-9_./-]+) b/\1$')
 def safe(text):
     words = privacy_scan.words()
     value = privacy_scan.norm(text)
-    if (not words or any(word in value for word in words) or re.search(
+    if (not words or request_guard.PRIVATE_DETAIL.search(value)
+            or any(word in value for word in words) or re.search(
             r'[\w.+-]@[\w.-]|/(?:home|users|tmp|root|var|mnt)/|file://|[a-z]:\\|\bwlf\b', value)):
         raise ValueError()
 

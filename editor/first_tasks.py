@@ -32,7 +32,7 @@ def candidates(text, listing):
 
 @lru_cache(maxsize=1)
 def released(label, main, doc, version):
-    """Only cache the fixed public tag. Availability changes on every submission."""
+    """Only cache the fixed public tag. Admission can change availability."""
     return proposals.released_text(dict(label=label, main=main, doc=doc, slug=SLUG,
                                         released_version=version))
 
@@ -40,9 +40,8 @@ def released(label, main, doc, version):
 def available(store, error):
     """Return only remaining public fragments. No client-supplied lookup keys.
 
-    Member proposals enter intake before moderation. Match the original words
-    of submitted edits and deletions, including earlier rounds. A new paragraph
-    has no original words. The displayed change number is NOT a paper position.
+    Only proposals admitted to review can retire a suggestion. The public
+    response must not change when a private first look is pending or declined.
     """
     import accounts
     import contributions
@@ -71,8 +70,10 @@ def available(store, error):
         with accounts.connect() as db:
             touched = {r[0] for r in db.execute(f"""
                 SELECT DISTINCT json_extract(part.value, '$.before')
-                FROM intake AS i, json_each(i.payload, '$.paragraphs') AS part
-                WHERE i.project=? AND i.kind='proposal'
+                FROM intake AS i JOIN accounts AS a ON a.id=i.uid,
+                     json_each(i.payload, '$.paragraphs') AS part
+                WHERE i.project=? AND i.kind='proposal' AND i.state='accepted'
+                  AND NOT (a.test OR a.disabled OR a.deleted OR a.pending OR a.ai)
                   AND json_extract(i.payload, '$.slug')=?
                   AND json_extract(i.payload, '$.doc')=?
                   AND json_extract(part.value, '$.before') IN ({placeholders})

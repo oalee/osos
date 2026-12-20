@@ -2936,6 +2936,20 @@ def make_handler(store, port, public_host):
         def client(self):
             return request_guard.client(self)
 
+        def member_budget(self, group, user):
+            """Share a budget across HTML and JSON, including multiple sessions."""
+            subject = ("account", user["id"]) if user and user.get("id") else ("client", self.client())
+            key = (group, self.command)
+            if not limits.ok(key + subject, 60) or not limits.ok(key, 600):
+                raise Api(429, "Slow down")
+
+        def paper_request(self, group, page, match):
+            if not limits.ok((group, self.client()), 60):
+                raise Api(429, "Slow down")
+            user = self.user()
+            self.member_budget(group, user)
+            return page.handle(self, store, match, user, Api, require_decider)
+
         def prefix(self):
             return "/edit" if self.headers.get("X-Forwarded-Prefix") == "/edit" else ""
 
@@ -2951,10 +2965,21 @@ def make_handler(store, port, public_host):
             if not request_guard.framed(self.headers, MAX_BYTES * 2):
                 raise Api(413, "Check request size")
             path = urlparse(self.path).path
-            if path in ("/api/collab/write", "/api/agent/draft"):
-                return  # authenticated by a separate internal secret or draft bearer
+            if path == "/api/collab/write":
+                return  # authenticated by a separate internal secret
+            if path == "/api/agent/draft":
+                # Only a single, scoped bearer can replace browser credentials.
+                credentials = self.headers.get_all("Authorization", [])
+                if (not accounts.DB or self.path != path or len(credentials) != 1
+                        or not re.fullmatch(r"Bearer (?:assistant|agent)\.[a-zA-Z0-9_-]{43}", credentials[0])
+                        or "Cookie" in self.headers):
+                    raise Api(403, "Draft credential required")
+                if not limits.ok(("draft", self.client()), 60) or not limits.ok(("draft",), 240):
+                    raise Api(429, "Slow down")
+                if "Origin" not in self.headers and "Sec-Fetch-Site" not in self.headers:
+                    return
             if (path == "/account/propose/" and self.headers.get_content_type() == "application/json"
-                    and "Cookie" not in self.headers and "Origin" not in self.headers):
+                    and not any(k in self.headers for k in ("Cookie", "Origin", "Sec-Fetch-Site"))):
                 return  # one-use CLI code, no browser session
             if not request_guard.same_origin(self.headers, local=host in allowed_local and not self.proxied()):
                 if public_copies.ROUTE.fullmatch(path):
@@ -3047,6 +3072,7 @@ def make_handler(store, port, public_host):
             require_decider(user)
             if decisions.enabled(store):
                 raise Api(404, "Use For you")
+            self.member_budget("inbox", user)
             try:
                 requests = join_requests.Inbox(join_requests.DEFAULT_PENDING)
                 if self.command == "GET":
@@ -3058,7 +3084,7 @@ def make_handler(store, port, public_host):
                 if (not re.fullmatch("[0-9]{1,4}", length) or int(length) > 8192
                         or self.headers.get("Transfer-Encoding") or len(self.headers.get_all("Content-Length")) != 1):
                     raise Api(413, "Check decision size")
-                requests.decide(json.loads(self.rfile.read(int(length)), object_pairs_hook=join_requests.unique))
+                requests.decide(self.json_body(8192))
                 return self.send(200, {"ok": True})
             except (ValueError, RecursionError):
                 raise Api(400, "Check decision or reload the inbox")
@@ -3069,6 +3095,8 @@ def make_handler(store, port, public_host):
             queue = getattr(store, 'reports', None)
             if queue is None:
                 raise Api(404, "Reports closed")
+            actor = auth.user_for_cookie(self.session_cookie())
+            self.member_budget("reader-reports", actor)
             if path.endswith("/form") or (path == "/api/reader-reports" and self.command == "POST"):
                 from say import notes
                 if "error" in notes.meter.pauses(notes.settings(None)):
@@ -3077,7 +3105,7 @@ def make_handler(store, port, public_host):
                 from say import report_form
                 if not limits.ok(("reports", False, self.client()), 20):
                     raise Api(429, "Slow down")
-                return report_form.respond(self, store, path, auth.test_account(auth.user_for_cookie(self.session_cookie())))
+                return report_form.respond(self, store, path, auth.test_account(actor))
             if path.endswith("/appeal"):
                 raise Api(501, "Appeals are not open yet")
             private = path == "/api/reader-reports/inbox"
@@ -3101,15 +3129,8 @@ def make_handler(store, port, public_host):
                     or self.headers.get("Transfer-Encoding") or len(self.headers.get_all("Content-Length")) != 1):
                 raise Api(413, "Check report size")
 
-            def unique(pairs):
-                if len(dict(pairs)) != len(pairs):
-                    raise ValueError()
-                return dict(pairs)
-
             try:
-                data = json.loads(self.rfile.read(int(length)).decode(), object_pairs_hook=unique)
-                if type(data) is not dict:
-                    raise ValueError()
+                data = self.json_body(16384)
                 if private:
                     if set(data) != {"receipt", "action", "text"}:
                         raise ValueError()
@@ -3135,7 +3156,7 @@ def make_handler(store, port, public_host):
                 if (data["version"] != activity["version"]["number"] or not activity.get("propose_url")
                         or data["anchor"] not in re.findall(r'<p id="(p-[a-z0-9-]+)">', page)):
                     raise ValueError()
-                receipt = queue.submit(self.client(), test_account=features.identity(auth.user_for_cookie(self.session_cookie())).test, **data)
+                receipt = queue.submit(self.client(), test_account=features.identity(actor).test, **data)
                 return self.send(201, {"receipt": receipt})
             except reader_reports.Full:
                 raise Api(429, "Try later")
@@ -3172,17 +3193,13 @@ def make_handler(store, port, public_host):
                 if "Authorization" in self.headers:
                     raise Api(403, "Agent credentials are draft-only")
                 u = urlparse(self.path)
-                if (u.path in ("/api/blame", "/api/copy", "/api/diff", "/api/history")
-                        and not limits.ok(("history", self.client()), 30)):
+                if (u.path in ("/api/blame", "/api/copy", "/api/diff", "/api/history", "/api/proposal")
+                        and (not limits.ok(("history", self.client()), 30) or not limits.ok(("history",), 600))):
                     raise Api(429, "Slow down")
                 if match := public_copies.ROUTE.fullmatch(u.path):
-                    if not limits.ok(("copies", self.client()), 60):
-                        raise Api(429, "Slow down")
-                    return public_copies.handle(self, store, match, self.user(), Api, require_decider)
+                    return self.paper_request("copies", public_copies, match)
                 if match := proposal_page.ROUTE.fullmatch(u.path):
-                    if not limits.ok(("proposal", self.client()), 60):
-                        raise Api(429, "Slow down")
-                    return proposal_page.handle(self, store, match, self.user(), Api, require_decider)
+                    return self.paper_request("proposal", proposal_page, match)
                 if u.path == "/api/profile-credits":
                     if (not features.enabled(store.cfg, "profile_credits") or not accounts.enabled()
                             or not re.fullmatch(r"handle=[a-z][a-z0-9-]{2,31}", u.query)):
@@ -3214,7 +3231,7 @@ def make_handler(store, port, public_host):
                 if u.path == "/account/style.css":
                     return self.send(200, (HERE / "account.css").read_bytes(), "text/css; charset=utf-8")
                 if u.path.startswith("/account/propose/"):
-                    if not limits.ok(("patches", self.client()), 30):
+                    if not limits.ok(("patches", self.client()), 30) or not limits.ok(("patches",), 600):
                         raise Api(429, "Slow down")
                     import platform_proposals
                     return platform_proposals.page(self, u, store.cfg)
@@ -3281,6 +3298,8 @@ def make_handler(store, port, public_host):
                     return self.send(200, paper_work.request(store, usr, q, Api))
                 if u.path == "/api/comments":
                     return self.send(200, comments.request(store, usr, q, False, Api))
+                if u.path in ("/api/follow", "/api/following"):
+                    self.member_budget("following", usr)
                 if u.path == "/api/following":
                     return self.send(200, for_you.request(store, usr, q, False, Api))
                 if u.path == "/api/follow":
@@ -3302,6 +3321,7 @@ def make_handler(store, port, public_host):
                 if u.path == "/api/inbox":
                     if not inbox.available(store, usr):
                         raise Api(404, "Not found")
+                    self.member_budget("inbox", usr)
                     if decisions.author(store, usr) and (not q or set(q) == {"group"} or q == {"count": "1"}):
                         try:
                             view = decisions.present(store, usr, q.get("group"))
@@ -3466,32 +3486,25 @@ def make_handler(store, port, public_host):
                         raise Api(403, "Agent credentials are draft-only")
                     if self.headers["Authorization"].startswith("Bearer assistant."):
                         import assistant_drafts
-                        if not limits.ok(("assistant", self.client()), 60):
-                            raise Api(429, "Slow down")
                         return assistant_drafts.receive(self, store)
                 if match := public_copies.ROUTE.fullmatch(path):
-                    if not limits.ok(("copies", self.client()), 60):
-                        raise Api(429, "Slow down")
-                    return public_copies.handle(self, store, match, self.user(), Api, require_decider)
+                    return self.paper_request("copies", public_copies, match)
                 if path.startswith("/account/") and not limits.ok(("account", self.client()), 90):
                     raise Api(429, "Slow down")
                 if path == "/account/propose/":
+                    if not limits.ok(("patch-post",), 240):
+                        raise Api(429, "Slow down")
                     import platform_proposals
                     return platform_proposals.page(self, urlparse(self.path), store.cfg)
                 if match := proposal_page.ROUTE.fullmatch(path):
-                    if not limits.ok(("proposal", self.client()), 60):
-                        raise Api(429, "Slow down")
-                    return proposal_page.handle(self, store, match, self.user(), Api, require_decider)
+                    return self.paper_request("proposal", proposal_page, match)
                 if path.startswith("/account/"):
                     return account_ui.page(self, urlparse(self.path), store, Api)
                 if path.startswith("/api/"):
                     self.collaboration_target(path, {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()})
                 if accounts.DB and path == "/api/agent/draft":
-                    key = self.headers.get("Authorization", "")
-                    n = int(self.headers.get("Content-Length", "0"))
-                    if not key.startswith("Bearer agent.") or not 0 < n <= MAX_BYTES:
-                        raise Api(403, "Draft credential required")
-                    d = json.loads(self.rfile.read(n))
+                    key = self.headers["Authorization"]
+                    d = self.json_body(MAX_BYTES)
                     project, text = d.get("project"), d.get("text")
                     if (not isinstance(project, str) or project not in store.roots
                             or proposals.forbidden(project, store.roots[project], store.projects.get(project))
@@ -3571,11 +3584,14 @@ def make_handler(store, port, public_host):
                         else limits.ok(("w", usr["id"]), 60)):
                     raise Api(429, "Too many changes in a minute. Wait a few seconds.")
                 if path in ("/api/follow", "/api/following"):
+                    self.member_budget("following", usr)
                     if (origin != "https://" + self.headers.get("Host", "")
                             or self.headers.get_content_type() != "application/json"):
                         raise Api(403, "Bad origin or content type")
                     module = for_you if path == "/api/following" else following
                     return self.send(200, module.request(store, usr, d, True, Api))
+                if path in ("/api/inbox/decide", "/api/inbox/read"):
+                    self.member_budget("inbox", usr)
                 if path == "/api/inbox/decide":
                     if not decisions.enabled(store):
                         raise Api(404, "Not found")

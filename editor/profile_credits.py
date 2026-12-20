@@ -13,13 +13,13 @@ import identity
 import proposal_page
 import proposals
 import report_panel
-from say import join_requests, journeys, notes, paper_reports
+from say import join_requests, journeys, notes, paper_reports, request_guard
 
 
 def released_profile(handle, name, test):
     """Only add public links to a matching profile in the pinned release."""
     root = os.getenv("OSOS_NOTE_PUBLIC")
-    if not root:
+    if test or not root:
         return False
     root = Path(root).resolve(strict=True)
     path = root / "api/people.json"
@@ -27,7 +27,7 @@ def released_profile(handle, name, test):
         return False
     rows = json.loads(path.read_text())["people"]
     return any(p["id"] == handle and p["display_name"] == name and p.get("profile_work") is True
-               and not p.get("former") and not p.get("ai") and bool(p.get("test")) == test for p in rows)
+               and not p.get("former") and not p.get("ai") and request_guard.public_record(p) for p in rows)
 
 
 def decisions(store, uid, name, papers, own, public, t):
@@ -96,15 +96,15 @@ def current(store, user, handle, t, error):
     own = (isinstance(user, auth.PersonSession) and contributions.member(user)
            and user.get("account") == handle)
     with accounts.connect() as db:
-        row = db.execute("""SELECT id,display_name,test FROM accounts LEFT JOIN self_registered ON uid=id
+        row = db.execute("""SELECT id,display_name,test,listed FROM accounts LEFT JOIN self_registered ON uid=id
             WHERE handle=? AND NOT disabled AND NOT deleted AND NOT pending AND NOT ai
             AND (uid IS NULL OR (admitted AND NOT removed))""", (handle,)).fetchone()
         if not row:
             return []
-        uid, name, test = row
+        uid, name, test, listed = row
         own = own and user["id"] == uid
     try:
-        public = released_profile(handle, name, bool(test))
+        public = listed == 1 and released_profile(handle, name, bool(test))
     except (OSError, KeyError, TypeError, ValueError):
         if not own:
             raise

@@ -1,7 +1,6 @@
 """Private fault reports. Only freshly encoded pixels may enter the notes queue."""
 from base64 import b64encode
 from io import BytesIO
-import re
 from threading import BoundedSemaphore
 
 if __package__:
@@ -36,33 +35,15 @@ def target(value, lang, host):
 
 def multipart(headers, raw):
     """Accept the browser's flat form only. No spooling, transfer encodings or nested parts."""
-    boundary = headers.get_boundary() or ""
-    if not re.fullmatch(r"[a-zA-Z0-9'()+_,./:=?-]{1,70}", boundary):
-        raise ValueError
-    delimiter = b"--" + boundary.encode()
-    if not raw.startswith(delimiter):
-        raise ValueError
-    parts = raw[len(delimiter):].split(b"\r\n" + delimiter, 17)
-    if not 2 <= len(parts) <= 17 or parts.pop() not in (b"--", b"--\r\n"):
-        raise ValueError
     fields = {}
     image = None
-    for part in parts:
-        header, sep, body = part.partition(b"\r\n\r\n")
-        if not sep or len(header) > 2048:
-            raise ValueError
-        match = re.fullmatch(
-            rb'\r\nContent-Disposition: form-data; name="([a-z_]+)"'
-            rb'(?:; filename="([^"\r\n]*)"(?:\r\nContent-Type: [^\r\n]+)?)?', header, re.I)
-        if not match:
-            raise ValueError
-        key = match[1].decode()
+    for key, filename, body in notes.request_guard.form_parts(headers, raw, 16):
         if key == "screenshot":
-            if image is not None or match[2] is None or bool(match[2]) != bool(body) or len(body) > MAX_FILE:
+            if image is not None or filename is None or bool(filename) != bool(body) or len(body) > MAX_FILE:
                 raise InvalidImage
             image = body
         else:
-            if key in fields or match[2] is not None or len(body) > 8192:
+            if key in fields or filename is not None or len(body) > 8192:
                 raise ValueError
             fields[key] = body.decode("utf-8")
     if fields.get("lang") != "en" or fields.get("do") != "fault" or "metoo" in fields:

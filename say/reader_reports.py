@@ -8,6 +8,11 @@ import sqlite3
 import time
 import unicodedata
 
+if __package__:
+    from . import request_guard
+else:
+    import request_guard
+
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = 'open-science-civic-tech'
 
@@ -54,7 +59,8 @@ class Queue:
     def validate(self, body):
         for field in ('quote', 'before', 'after', 'problem', 'evidence', 'pen'):
             text = unicodedata.normalize('NFKC', body.get(field, ''))
-            if re.search(r'[\x00-\x08\x0b-\x1f\x7f\ud800-\udfff\u202a-\u202e\u2066-\u2069]', text) or LINK.search(text) or self.scan(text):
+            if (re.search(r'[\x00-\x08\x0b-\x1f\x7f\ud800-\udfff\u202a-\u202e\u2066-\u2069]', text)
+                    or LINK.search(text) or request_guard.PRIVATE_DETAIL.search(text) or self.scan(text)):
                 raise ValueError('Leave out links and private words')
 
     def submit(self, visitor, *, slug, lang, version, anchor, problem, quote='', before='', after='', evidence='', pen='', test_account=False, receipt_hash=None):
@@ -71,8 +77,6 @@ class Queue:
         if test_account:
             body["test_account"] = True
         self.validate(body)
-        if test_account:
-            body["test_account"] = True
         receipt = receipt_hash or secrets.token_urlsafe(24)
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute('BEGIN IMMEDIATE')
@@ -171,6 +175,10 @@ class Queue:
                 if state == 'closed' and not include_resolved:
                     continue
                 body = json.loads(raw)
+                # Apply the disclosure rules to older decisions too.
+                if (not request_guard.public_record(body)
+                        or request_guard.PRIVATE_DETAIL.search(unicodedata.normalize('NFKC', summary))):
+                    continue
                 item = dict(anchor=body['anchor'], version=body['version'], summary=summary)
                 if state == 'closed':
                     item['state'] = 'resolved'

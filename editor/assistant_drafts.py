@@ -21,6 +21,7 @@ from say import evidence, join_requests, journeys, note_form, notes, receipts, s
 
 DAY = 86400
 DAILY = contributions.NEW_DAILY
+SITE_DAILY = contributions.QUEUE
 LIFETIME = 7 * DAY
 FIELDS = {
     "error": ("text", "source"),
@@ -129,7 +130,9 @@ def deposit(store, token, body):
         now = time.time()
         recent, pending = db.execute("""SELECT count(*) FILTER(WHERE created>?),
             count(body) FROM assistant_drafts WHERE uid=?""", (now-DAY, uid)).fetchone()
-        if recent >= DAILY or pending >= 20:
+        if (recent >= DAILY or pending >= 20
+                or db.execute("SELECT count(*) FROM assistant_drafts WHERE created>?",
+                              (now-DAY,)).fetchone()[0] >= SITE_DAILY):
             raise OverflowError
         body = body.copy()
         kind = body.pop("kind")
@@ -151,7 +154,10 @@ def receive(request, store):
             or headers.get_content_type() != "application/json"):
         return request.send(403, {})
     try:
-        data = json.loads(request.rfile.read(int(headers["Content-Length"])), object_pairs_hook=join_requests.unique)
+        raw = request.rfile.read(int(headers["Content-Length"]))
+        if len(raw) != int(headers["Content-Length"]):
+            raise ValueError
+        data = json.loads(raw.decode(), object_pairs_hook=join_requests.unique)
         deposit(store, headers["Authorization"][7:], data)
     except OverflowError:
         return request.send(429, {})
@@ -200,8 +206,10 @@ def handle(store, session, form):
             return row, quote, user["name"], dict(form, ref=ref, until=str(until), proof=signature)
         if not hmac.compare_digest(signature.encode(), proof.encode()):
             raise PermissionError
-        if db.execute("SELECT count(*) FROM assistant_drafts WHERE uid=? AND sent>?",
-                      (uid, now-DAY)).fetchone()[0] >= DAILY:
+        if (db.execute("SELECT count(*) FROM assistant_drafts WHERE uid=? AND sent>?",
+                       (uid, now-DAY)).fetchone()[0] >= DAILY
+                or db.execute("SELECT count(*) FROM assistant_drafts WHERE sent>?",
+                              (now-DAY,)).fetchone()[0] >= SITE_DAILY):
             raise OverflowError
         pending = Path(join_requests.DEFAULT_PENDING)
         # Reconcile a queue append that survived a failed ledger commit.
