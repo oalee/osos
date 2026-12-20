@@ -13,6 +13,7 @@ the Git log of the script and DIST/api/graph-views.json. A video whose data cann
 import glob, html, json, os, re, subprocess, sys
 import yaml
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from perf_web import poster_url
 from check_translations_sync import state as translation_state
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -568,7 +569,10 @@ class Site:
         items = ""
         for r in [x for x in rows if x["lang"] == lang]:
             twin = next((x for x in rows if x["id"] == r["id"] and x["lang"] == other), None)
-            poster = '<img src="/variants/video/%s.jpg" alt="" width="320" height="180" loading="lazy">' % r["stem"] if r["shown"] and os.path.exists(os.path.join(self.vid, r["stem"] + ".jpg")) else '<span class="vp-noposter" aria-hidden="true"></span>'
+            poster = '<span class="vp-noposter" aria-hidden="true"></span>'
+            if r["shown"] and os.path.isfile(os.path.join(self.vid, r["stem"] + ".jpg")):
+                url = poster_url(self.vid, r["stem"], self.out if lang == "en" else None, 400)
+                poster = '<img src="%s" alt="" width="320" height="180" loading="lazy">' % E(url)
             state = W("state_" + r["state"], date=r["date"])
             if not r["shown"]:
                 state = W("script_only") + " · " + state
