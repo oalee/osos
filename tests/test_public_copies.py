@@ -174,6 +174,15 @@ class Copies(unittest.TestCase):
         self.assertIn('class="pair"', self.call("copy/brook/compare/?view=side"))
         self.assertIn('dir="rtl"', self.call("copy/brook/compare/", prefix=URL.replace("en", "fa")))
 
+    def test_test_account_excluded_from_public_copies(self):
+        self.share()
+        self.approve()
+        self.assertIn("Brook", self.call())
+        self.db.execute("UPDATE accounts SET test=1 WHERE id=?", (self.uid,))
+        self.assertNotIn("Brook", self.call())
+        self.assertNotIn("<article>", self.call())
+        self.call("copy/brook/", code=404)
+
     def test_only_public_rows_paginate_and_scope(self):
         self.share()
         self.approve()

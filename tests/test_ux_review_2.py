@@ -99,7 +99,7 @@ class FirstVisit(unittest.TestCase):
             self.assertTrue(doc.select_one(selector), selector)
         self.assertIn('example (AI)', doc.text)
 
-    def test_test_profiles_keep_links_but_do_not_get_the_byline(self):
+    def test_test_profiles_are_absent_from_projects(self):
         test = dict(id='sample', display_name='Sample', role='Contributor (test account)',
                     test=True, projects=[dict(slug=SLUG)])
         with patch.object(doors, 'git_log', return_value=(0, None, None)), \
@@ -113,7 +113,9 @@ class FirstVisit(unittest.TestCase):
         profiles = {'sample': ('Sample', '/example/')}
         self.assertEqual(project_pages.who_of(profiles, entry), (None, None))
         self.assertIn('No public credits', people().text)
-        self.assertTrue(people().select_one('details:not([open]) a[href="/en/people/sample/"]'))
+        self.assertEqual(entry['who'], [])
+        entry['who'].append(dict(id='sample', name='Sample', test=True))
+        self.assertNotIn('Sample', str(people()))
         entry['who'].append(dict(id='river', name='River', role='Author'))
         self.assertEqual(project_pages.who_of(profiles, entry), ('River', None))
         self.assertIn('River', people().select_one('dd > a').text)

@@ -47,6 +47,14 @@ def profiles(root):
     for file in (root / 'site/people').glob('*.yml'):
         profile = papers.read(file)
         name = profile.get('display_name')
+        if credit_labels.is_test(profile):
+            # Keep suppressed aliases for summary redaction and distinguish
+            # test accounts from deleted contributors.
+            names['account:' + file.stem] = None
+            for key in (profile.get('id'), file.stem, name):
+                if key:
+                    names[key.casefold()] = None
+            continue
         if name and profile.get('show', {}).get('commits', True) and not PRIVATE.search(name):
             marked = credit_labels.byline(profile, plain=True)
             names['account:' + file.stem] = marked
@@ -82,13 +90,15 @@ def metadata(author, day, message, names, proposals, secrets, ai_source, trail=F
         credits = []
         for address in addresses:
             test = f'Account-credit: {address.strip()}\nTest-account: TEST' in message
-            missing = ('TEST ' if test else '') + 'a former contributor'
+            if test:
+                continue
+            missing = 'a former contributor'
             pen = names.get('account:' + address.strip(), missing)
-            if pen not in people:
+            if pen and pen not in people:
                 people.append(pen)
     for value in credits:
         pen = value.split('<')[0].strip().casefold()
-        if pen in names and names[pen] not in people:
+        if names.get(pen) and names[pen] not in people:
             people.append(names[pen])
     ai = bool(re.search(r'\b(?:AI draft|Claude|Codex|ChatGPT|GPT-\d)|^(?:OSOS-)?(?:Made-by|AI):\s*(?:AI|yes)',
                         message + '\n' + author, re.I | re.M))
@@ -130,7 +140,7 @@ def history(root, source, draft=None, parse=snapshot):
     fields = log.split('\0')[:-1]
     commits = [fields[i:i+4] for i in range(0, len(fields), 4)]
     names = profiles(root)
-    secrets = {key for key, name in names.items() if key != name.casefold() and key != 'maintainer'}
+    secrets = {key for key, name in names.items() if not name or (key != name.casefold() and key != 'maintainer')}
     for _, _, _, message in commits:
         for value in re.findall(r'^(?:OSOS-)?(?:Thread|Change-request|Proposal): (.+)$', message, re.M | re.I):
             secrets.update(x.strip() for x in value.split(',') if x.strip())

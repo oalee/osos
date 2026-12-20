@@ -75,7 +75,7 @@ class Research(unittest.TestCase):
         pp.project_details(PAPER, {}, {}, {}, entry, row)
         self.assertFalse(row['by'] or row['bu'] or row['src'])
 
-    def test_finished_thesis_open_revision_and_no_editing(self):
+    def test_finished_study_open_revision_and_no_editing(self):
         write = next(d for d in self.entries[STUDY]['doors'] if d['id'] == 'write')
         self.assertEqual(write['state'], 'grey')
         self.assertNotIn('url', write)
@@ -92,7 +92,7 @@ class Research(unittest.TestCase):
         self.assertFalse(doc.find('a', href='/en/withheld/'))
         self.assertNotIn('/edit/', (ROOT/'shell/case.js').read_text())
         self.assertEqual(len(doc.find_all('h1')), 1)
-        self.assertIn('thesis finished', doc.header.text)
+        self.assertIn('Initial study finished', doc.header.text)
         self.assertIn('Paper under revision', doc.header.text)
         for url in ('#help', '#answer', '/en/wlf-paper/', '/en/case/wlf-propaganda/'):
             self.assertTrue(doc.header.find('a', href=url), url)

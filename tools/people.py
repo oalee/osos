@@ -14,6 +14,7 @@ import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import credit_labels
 import finances as fin  # noqa: E402
 from paper_history import PRIVATE  # noqa: E402
 
@@ -181,6 +182,8 @@ def main(argv):
             kinds[record.get("scope")][record["kind"]] += 1
     people = []
     for handle, y in profiles.items():
+        if credit_labels.is_test(y):
+            continue
         show = y.get("show") or {}
 
         def on(key):
@@ -223,7 +226,7 @@ def main(argv):
                    joined=joined if on("joined") and re.fullmatch(r"\d{4}-\d{2}", joined) else "",
                    active=max((w["date"] for w in work), default="") if on("active") else "",
                    projects=projs, finances=on("finances"), ai=bool(y.get("ai")),
-                   test=bool(y.get("test") or "test account" in (y.get("role") or "").lower()),
+                   test=False,
                    former=bool(y.get("former")), listed=bool(y.get("listed", True)),
                    contributions={k: counts[k] for k in ("accepted", "comments", "records")},
                    work=[w for w in work if w["kind"] != "records"])
@@ -232,7 +235,7 @@ def main(argv):
         out["profile_records"] = bool(out["profile_work"] and on("records"))
         if out["former"] and re.fullmatch(r"\d{4}-\d{2}", str(y.get("left", ""))):
             out["left"] = y["left"]
-        if out["ai"] or out["test"]:
+        if out["ai"]:
             for key in ("model", "run_by"):
                 if y.get(key):
                     out[key] = y[key]

@@ -924,8 +924,14 @@ class Store:
                     contributions.check_size(base_text)
             except proposals.Refused as exc:
                 raise Api(exc.code, exc.msg) from None
-        if named and user["role"] != "author":
-            raise Api(403, "Only the author can name a version")
+        if named:
+            # resolve() already checks access. Copy owners remain reviewers on the original.
+            own_copy = (user["role"] == "reviewer" and label in self.copies
+                        and self.copies[label]["uid"] == user["id"])
+            if user["role"] != "author" and not own_copy:
+                raise Api(403, "Only the author can name a version")
+            if not isinstance(message, str) or not message.strip() or any(ord(c) < 32 for c in message):
+                raise Api(400, "Enter a version name on one line.")
         merged = False
         with SAVE_LOCK:
             cur = self.document(fid, p).encode()
@@ -942,6 +948,14 @@ class Store:
             if user["role"] == "reviewer" and label not in self.copies and not accepted_part:
                 self.check_reviewer(user, cur_t, text, label, fid)
             data = text.encode("utf-8")
+            if len(data) > MAX_BYTES:
+                raise Api(413, "File too large")
+            if member_copy and (named or data != cur):
+                # Naming an unchanged draft still writes a commit. Charge its overhead once.
+                try:
+                    contributions.copy_budget(user, root, text if data != cur else "")
+                except proposals.Refused as exc:
+                    raise Api(exc.code, exc.msg) from None
             if data == cur:
                 self.known.setdefault(fid, {"version": cur_v, "by": None, "at": review.now(), "external": False})
                 if named:
@@ -949,13 +963,6 @@ class Store:
                     e["last"] = time.time()
                     return {"unchanged": True, "version": cur_v, "text": text if merged else None, "commit": self.flush(fid, user["id"], named=message)}
                 return {"unchanged": True, "version": cur_v, "text": text if merged else None}
-            if len(data) > MAX_BYTES:
-                raise Api(413, "File too large")
-            if member_copy:
-                try:
-                    contributions.copy_budget(user, root, text)
-                except proposals.Refused as exc:
-                    raise Api(exc.code, exc.msg) from None
             self.write_document(fid, p, cur_t, text)
             ver = hashlib.sha1(data).hexdigest()
             self.known[fid] = {"version": ver, "by": self.nm(user, fid), "at": review.now(), "external": False}

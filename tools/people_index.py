@@ -7,6 +7,7 @@ from html import escape as e
 import re
 from urllib.parse import urlencode
 
+import credit_labels
 import items_index as items
 
 
@@ -253,8 +254,7 @@ def directory(emit, lang, members, science, timeline):
     base = f"/{lang}/people/"
     agent_url = base+"browse/agents/"
     visible = [p for p in members if p.get("listed", True) and not p.get("former")]
-    tests = [p for p in visible if p.get("test")]
-    regular = [p for p in visible if not p.get("test")]
+    regular = [p for p in visible if not credit_labels.is_test(p)]
     people = [p for p in regular if not p.get("ai")]
     agents = [p for p in regular if p.get("ai")]
     w = science["words"][lang]
@@ -272,14 +272,6 @@ def directory(emit, lang, members, science, timeline):
             links.append(f'<a href="{url}"{current}>{e(title)} {items.number(count, lang)}</a>')
         return f'<nav class="item-nav" aria-label="{e(items.label(lang,"Browse"))}">' + "".join(links)+"</nav>"
 
-    extra = ""
-    if tests:
-        links = "".join(f'<li>{marker("test", p["display_name"][:1])} '
-                        +items.anchor(base+p["id"]+"/", p["display_name"])+badge(names["test"])+"</li>" for p in tests)
-        label = "test account hidden · Show it" if len(tests) == 1 else "test accounts hidden · Show them"
-        extra = ('<details data-search-ignore class="test-list"><summary>'
-                 +items.number(len(tests), lang)+" "+t(label, "حساب آزمایشی پنهان است · نمایش")
-                 +f'</summary><ul>{links}</ul></details>')
     for group, url, selected in ((people, base, 0), (agents, agent_url, 1)):
         rows = list(directory_rows(group, lang, names))
         choices = {k: {} for k in ("lang", "project", "role")}
@@ -299,7 +291,7 @@ def directory(emit, lang, members, science, timeline):
         keys = ("active", "reviewers", "new", "all") if not selected else ("all",)
         active = len(rows) >= 13 and any("active" in r["tabs"] for r in rows)
         lists(emit, lang, url, title, heading, rows, keys,
-              "active" if active else "all", choices, page_head=page_head, extra="" if selected else extra,
+              "active" if active else "all", choices, page_head=page_head,
               timeline="" if selected else (timeline if lang == "en" else switch(2)+timeline))
 
 
