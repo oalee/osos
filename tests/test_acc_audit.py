@@ -296,7 +296,7 @@ class Public(unittest.TestCase):
                 for node in doc.find_all(string=re.compile(name)):
                     host = node.find_parent(["title", "li", "h1", "h2"])
                     self.assertTrue(host and mark in host.text, path)
-        self.assertIn("Synthetic Pen", pages[base])
+        self.assertNotIn("Synthetic Pen", pages[base])
         self.assertIn("Draft Helper", pages[base+"browse/agents/"])
         self.assertEqual(credit_labels.byline(dict(role="Contributor (test account)"), "Sample"), "Test account · Sample")
         self.assertEqual(credit_labels.byline(dict(ai=True), "Helper"), "AI agent · Helper")

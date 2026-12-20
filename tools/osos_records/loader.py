@@ -457,6 +457,8 @@ class Loader:
         for path in sorted(glob.glob(self.path("site/people/*.yml"))):
             rel = os.path.relpath(path, self.root)
             x = yamlines.load_file(path) or {}
+            if credit_labels.is_test(x):
+                continue
             lead = [l for l in lst(x.get("lead"))]
             self.add("person/" + str(x.get("id")), "person", x, rel, title=credit_labels.byline(x),
                      extra={"role": x.get("role"), "about": x.get("about"), "pseudonym": x.get("pseudonym"), "projects": ["project/%s" % p for p in lst(x.get("projects"))],

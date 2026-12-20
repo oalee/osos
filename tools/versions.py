@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write <dist>/versions.json: Git history (older versions) of every page source (Python standard library only).
+"""Write <dist>/versions.json: Git history (older versions) of every page source.
 
 Site pages live in /home/al/claude/osos (site/<path>); project #1 pages are synced from the separate repository
 /home/al/claude/osos-projects/wlf-propaganda (paper/<file>), so their history comes from that repository.
@@ -8,6 +8,7 @@ Key = site-relative path of the page source ("roadmap.md", "projects/wlf-propaga
   python3 tools/versions.py [DIST]      (default site/_build/staging/html)
 """
 import json, os, subprocess, sys
+import credit_labels
 from study_words import public_subject
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -25,6 +26,7 @@ def history(gitdir, path):
     for line in r.stdout.splitlines():
         parts = line.split("|", 3)
         if len(parts) == 4:
+            parts[3] = credit_labels.public_subject(parts[3])
             out.append(parts)
     return out
 
@@ -56,4 +58,5 @@ def main(dist):
     print("versions.json: %d pages, %d versions" % (len(result), sum(len(v["versions"]) for v in result.values())))
 
 
-main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "site/_build/staging/html"))
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "site/_build/staging/html"))

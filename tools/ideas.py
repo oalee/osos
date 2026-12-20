@@ -275,7 +275,9 @@ class Graph:
         # people (public names only)
         people_src = []
         for f in sorted(glob.glob(os.path.join(ROOT, "site", "people", "*.yml"))):
-            y = load(os.path.relpath(f, ROOT)); y.setdefault("id", os.path.basename(f)[:-4]); people_src.append(y)
+            y = load(os.path.relpath(f, ROOT)); y.setdefault("id", os.path.basename(f)[:-4])
+            if not credit_labels.is_test(y):
+                people_src.append(y)
         author_name, author_id = field.profile_name(), None
         leads = [k for y in people_src for k in (y.get("lead") or [])]
         for k in leads:

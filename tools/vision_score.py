@@ -16,6 +16,10 @@ No project, person or page is named in this file: all of it is data.
 """
 import datetime, glob, hashlib, json, os, re, subprocess, sys
 import yaml
+try:
+    import credit_labels
+except ImportError:
+    from tools import credit_labels
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ORDER = ["idea", "planned", "partial", "preview", "built"]
@@ -55,7 +59,10 @@ def not_a_person(name, D):
     if pseud:
         banned.add(str(pseud).lower())
     for f in glob.glob(os.path.join(ROOT, "site/people/*.yml")):
-        if (yaml.safe_load(open(f, encoding="utf-8")) or {}).get("author"):
+        profile = load(f, {}) or {}
+        if credit_labels.is_test(profile) and n in (os.path.basename(f)[:-4].lower(), str(profile.get("display_name")).lower()):
+            return "a test account does not count"
+        if profile.get("author"):
             banned.add(os.path.basename(f)[:-4].lower())
     if n in banned:
         return "the author does not count"
@@ -158,7 +165,8 @@ def check_foundation(f, infra, D, used_by_infra, today):
         v = (load(args[0], {}) or {}).get(args[1])
         return v is True, f"{args[0]}: {args[1]} is {str(v).lower()}"
     if kind == "people":
-        n = len(glob.glob(os.path.join(ROOT, "site/people/*.yml")))
+        n = sum(not credit_labels.is_test(load(path, {}) or {})
+                for path in glob.glob(os.path.join(ROOT, "site/people/*.yml")))
         return n >= int(args[0]), f"{n} public profile(s)"
     if kind == "approved":
         n = 0

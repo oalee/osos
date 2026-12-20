@@ -1,7 +1,6 @@
 """Credit from scratch Git trailers, including the editor's actual accept workflow."""
 import json
 from pathlib import Path
-import shutil
 import sys
 import tempfile
 import unittest
@@ -21,7 +20,9 @@ class Credit(unittest.TestCase):
         self.folder = self.f.repo / "site/people"
         self.folder.mkdir()
         for slug in ("mira-halloway", "linden-dunmore"):
-            shutil.copy(journey.ROOT / "site/people" / (slug + ".yml"), self.folder)
+            # Exercise real credit using ordinary profiles in the isolated repo.
+            path = journey.ROOT / "site/people" / (slug + ".yml")
+            (self.folder / path.name).write_text(path.read_text().replace(" (test account)", ""))
 
     def profiles(self):
         dist = self.f.repo / "dist"
