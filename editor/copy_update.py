@@ -17,7 +17,7 @@ MARKER = re.compile(r"<{7,}|>{7,}|\|{7,}|(?m:^[ \t]*={7,}[ \t]*\r?$)")
 
 def check(text):
     if MARKER.search(text) or "\0" in text:
-        raise ValueError("Check the paragraph for merge markers")
+        raise ValueError("Remove the lines that mark where the two versions differ.")
     text.encode("utf-8")
 
 

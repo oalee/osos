@@ -42,7 +42,7 @@ function localLink(url) {
 }
 
 const emptyActivity = {
-  results: ['No results have been posted yet. Findings from studies that test this paper’s claims will appear here.',
+  results: ['No results yet. This page will show what studies found when they tested the claims in this paper.',
     'هنوز نتیجه‌ای منتشر نشده است. یافته‌های پژوهش‌هایی که ادعاهای مقاله را می‌آزمایند اینجا می‌آید.'],
   discussion: ['No public discussion yet. Readers’ comments and replies will appear here.',
     'هنوز گفت‌وگوی عمومی شکل نگرفته است. نظرهای خوانندگان و پاسخ‌ها اینجا می‌آید.']
@@ -67,10 +67,10 @@ function emptyButton(nav, tab, key, fa, invited) {
   access.className = 'rp-invitation'
   if (invited) access.append(fa
     ? ' مشارکت در نوشتن فعلاً با دعوت است. از کسی که مقاله را به شما معرفی کرده دعوت‌نامه بخواهید. '
-    : ' Anyone can sign up for free. Co-writing a paper or proposing changes from a private copy requires an invitation. ')
+    : ' Anyone can sign up for free. Sign in to make a private copy of an open paper and send a proposal. Co-writing requires an invitation. ')
   else access.append(fa
     ? ' ویرایش گروهی این مقاله فعال نیست. برای مشارکت در دیگر کارهای اوسوس دعوت‌نامه لازم است. '
-    : ' This paper is closed to collaborative editing. You can sign up for free to contribute elsewhere on OSOS. ')
+    : ' This paper is open for reading only. Sign up for free to help elsewhere on OSOS. ')
   panel.append(access, link)
   button.setAttribute('aria-controls', panel.id)
   button.setAttribute('aria-expanded', 'false')

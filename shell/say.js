@@ -69,14 +69,14 @@
       var ta = el('textarea', { id: uid + 't', rows: '4', maxlength: '2000', 'class': 'saytext', placeholder: X('msgp', 'What do you want the author to know?') });
       box.appendChild(el('label', { 'for': uid + 't', text: X('msgl', 'Your message') })); box.appendChild(ta);
       var nm = el('input', { type: 'text', id: uid + 'n', 'class': 'saytext', maxlength: '60', autocomplete: 'off', placeholder: X('namep', 'Leave empty to stay anonymous') });
-      if (iv) box.appendChild(el('p', { 'class': 'saywho' }, ['You write as ', el('b', { text: iv.inv.pseudonym }), '. The author answers in the writing space (the Discussion of the chapter), not here. For private remarks, write in the writing space.']));
-      else { box.appendChild(el('label', { 'for': uid + 'n', text: X('namel', 'Your name (optional; shown with your message if it is approved)') })); box.appendChild(nm); }
+      if (iv) box.appendChild(el('p', { 'class': 'saywho' }, ['You write as ', el('b', { text: iv.inv.pseudonym }), '. Find the author’s reply in the chapter’s Discussion in the editor. Use the editor for private messages.']));
+      else { box.appendChild(el('label', { 'for': uid + 'n', text: X('namel', 'Name (optional, public if your message is approved)') })); box.appendChild(nm); }
       var hp = el('input', { type: 'text', name: 'website', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true' });
       box.appendChild(el('div', { 'class': 'sayhp', 'aria-hidden': 'true' }, [hp]));
       var msg = el('p', { 'class': 'saymsg', role: 'status' }), go = el('button', { type: 'button', 'class': 'saygo', text: X('send', 'Send') });
       box.appendChild(el('div', { 'class': 'sayrow' }, [go, msg]));
-      if (iv) box.appendChild(el('p', { 'class': 'ainote' }, ['This box is not the private writing space. A message sent here is read by a person, and once the author approves it, it can show under this part for everyone. What you write in the ', el('a', { href: '/edit/', text: 'writing space' }), ' is not public.']));
-      else box.appendChild(el('p', { 'class': 'ainote', text: X('note', 'A person reads every message. It is private until the author approves it; then it shows under this part. No account, no e-mail address, nothing about your device is kept.') }));
+      if (iv) box.appendChild(el('p', { 'class': 'ainote' }, ['A person reads your message. If the author approves it, anyone can read it here. What you write in the ', el('a', { href: '/edit/', text: 'editor' }), ' is not public.']));
+      else box.appendChild(el('p', { 'class': 'ainote', text: X('note', 'A person reads each message in private. Messages the author approves appear here. You need no account or email. We keep no device details.') }));
       go.onclick = function () {
         var text = ta.value.trim(); msg.textContent = '';
         if (text.length < 2) { msg.textContent = X('few', 'Please write a few words.'); ta.focus(); return; }

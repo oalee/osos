@@ -69,8 +69,7 @@ It also follows common authorship criteria: a substantial contribution, approval
 ## Accounts and privacy
 
 - **Reading needs no account.**
-- Anyone can sign up for a free account with a pen name. No email is needed. In your first week, you can send up to 5 proposals, comments or replies per day in total.
-- Co-writing a paper or proposing changes from a private copy requires an invitation.
+- Anyone can sign up for a free account with a pen name. No email is needed. In your first week, you can send up to 5 proposals, comments or replies per day in total. Sign in to make a private copy of an open paper and send a proposal. Co-writing requires an invitation.
 - **Reading papers requires no GitHub account or Git knowledge.**
 - **Pseudonyms are allowed.** You do not need to give your real name.
 

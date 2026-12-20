@@ -20,7 +20,7 @@ answers:
     full: |
       Reading needs no account [C1].
 
-      Anyone can sign up for a free account with a pen name. No email is needed. In your first week, you can send up to 5 proposals, comments or replies per day in total. You still need an invitation to co-write a paper or propose changes from a private copy [C2].
+      Anyone can sign up for a free account with a pen name. No email is needed. In your first week, you can send up to 5 proposals, comments or replies per day in total. Sign in to make a private copy of an open paper and send a proposal. Co-writing requires an invitation [C2].
 
       If you already know the author, share your idea directly and agree how to credit it [C3].
     claims:
@@ -30,10 +30,10 @@ answers:
         source_title: "OSOS contribution rules, accounts and privacy"
         quote: "Reading needs no account."
       - id: C2
-        statement: "Anyone can sign up for a free account with a pen name. No email is needed."
+        statement: "Sign up for free to propose edits to an open paper. Co-writing requires an invitation."
         source_url: "https://ososcience.duckdns.org/en/contribute/rules/#accounts-and-privacy"
         source_title: "OSOS contribution rules, accounts and privacy"
-        quote: "Anyone can sign up for a free account with a pen name. No email is needed. In your first week, you can send up to 5 proposals, comments or replies per day in total."
+        quote: "Anyone can sign up for a free account with a pen name. No email is needed. In your first week, you can send up to 5 proposals, comments or replies per day in total. Sign in to make a private copy of an open paper and send a proposal. Co-writing requires an invitation."
       - id: C3
         statement: "The project template has no online submission form. People who know the author can agree on credit directly."
         source_url: "https://ososcience.duckdns.org/en/start-a-project/"

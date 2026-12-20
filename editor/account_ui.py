@@ -235,13 +235,13 @@ def submission_panel(store, user, lang, t, api_error):
         if result.get("status") == "withdrawn":
             continue
         if result.get("held"):
-            state = t("Waiting for a moderator’s first look.")
+            state = t("Waiting for a first look by a moderator.")
         elif result.get("status") == "returned":
             state = t("Returned for changes") + ' · <bdi>' + esc(result["return_reason"]) + '</bdi>'
         elif result.get("outcome") == "partial":
             state = labels["partial"]
         elif any(p["state"] == "open" for p in parts):
-            state = t("Waiting for the author to review the wording.")
+            state = t("Waiting for the author to review your proposal.")
         else:
             state = ' · '.join(labels[key] for key in labels if any(p["state"] == key for p in parts))
         slug = spaces[project]["slug"]
@@ -411,8 +411,8 @@ def page(request, route, store, api_error):
             code = patches.issue(session)
             if not code:
                 return request.send(403, {})
-            heading = t("One code for one proposal round", "یک کد برای یک دور پیشنهاد")
-            hint = t("Enter this in tools/propose.py within ten minutes. Keep it private.",
+            heading = t("One code for this proposal", "یک کد برای یک دور پیشنهاد")
+            hint = t("Enter this code in the proposal tool within ten minutes. Keep it private.",
                      "تا ده دقیقه این کد را در tools/propose.py وارد کنید. آن را محرمانه نگه دارید.")
             page_html = (f'<!doctype html><html lang="{lang}" dir="{t("ltr","rtl")}"><meta charset="utf-8"><meta name="color-scheme" content="light dark">'
                          '<meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -495,12 +495,12 @@ def page(request, route, store, api_error):
         if result is None:
             if action == "confirm":
                 return request.send(400, {})
-            error = t("That didn’t work. Check your details. After repeated attempts, wait and try again.",
+            error = t("Check your details. If you’ve tried several times, wait before trying again.",
                       "انجام نشد. اطلاعات را بررسی کنید. پس از چند تلاش کمی صبر کنید و دوباره امتحان کنید.")
             if action == "delete":
                 error = t("Check your pen name, current password and credit choice.")
             if action in ("signup", "profile"):
-                error = t("Check the invitation and field rules. Try a different pen name or profile address.",
+                error = t("Check your invitation and the instructions for each field. Try another pen name or profile address.",
                           "دعوت و ضوابط را بررسی کنید. نام قلمی یا نشانی نمایهٔ دیگری را امتحان کنید.")
                 if mode == "open":
                     error = t("Check the answer and your details. Try another pen name or address. After repeated attempts, wait and try again.",
@@ -513,7 +513,7 @@ def page(request, route, store, api_error):
                 elif errors == ["cooldown"]:
                     error = t("You can change your pen name once every 90 days. Keep your current name to save other changes.")
                 elif errors == ["name"]:
-                    error = t("Choose a different pen name. That spelling or a similar one is unavailable.")
+                    error = t("Choose a different pen name. This one is taken or too close to another name.")
                 elif errors == ["handle"]:
                     error = t("Choose another profile address. That address is unavailable or invalid.")
                 elif action == "signup":
@@ -530,7 +530,7 @@ def page(request, route, store, api_error):
                 try:
                     account_data.cleanup(store, leaving["id"])
                 except (OSError, ValueError, sqlite3.Error, api_error):
-                    return request.send(503, {"error": t("Sign-in was deleted. Private data cleanup needs attention.")},
+                    return request.send(503, {"error": t("You can no longer sign in. We could not finish deleting your private data.")},
                                         headers=[set_cookie(SESSION, "", 0)])
             ttl = (ids.REMEMBER_TTL if persistent else None) if session else 0
             headers += [set_cookie(SESSION, session, ttl), set_cookie(SETUP, "", 0)]
@@ -646,13 +646,13 @@ def page(request, route, store, api_error):
         caption = t("Waiting for your decision") if summary["dashboard"] else t("Waiting for you")
         body = '<p>' + t("Only you can see this page.") + '</p>'
         if total is None:
-            body += '<p role="alert">' + t("Waiting count unavailable. Open the inbox to retry.") + '</p>'
+            body += '<p role="alert">' + t("We couldn’t count what’s waiting. Reload this page to try again.") + '</p>'
         else:
             body += f'<h2>{caption} · {total}</h2><ul>'
             labels = {"change": t("Decide which wording to accept"), "suggestion": t("Review suggested wording"),
                       "opinion": t("Give a second opinion"), "appeal": t("Give a second opinion on an appeal"),
                       "reviews": t("Answer review points"),
-                      "results": t("Assess reproduction reports"), "join": t("Review access requests"),
+                      "results": t("Check reports from people who repeated the work"), "join": t("Review access requests"),
                       "comment": t("Reply to or resolve comments"), "paragraph": t("Reply to or resolve paragraph comments")}
             for kind, count in sorted(summary["groups"].items()):
                 if count:
@@ -674,7 +674,7 @@ def page(request, route, store, api_error):
                     body += '<li>' + text + '</li>'
                 body += '</ul>'
         if contributions.moderators(store, user):
-            body += link("inbox", t("First look · admit or dismiss contributions")) + " · "
+            body += link("inbox", t("First look · decide what goes to review")) + " · "
         if report_panel.enabled(store) and "reviewer" in report_panel.grants(store, user).values():
             body += f'<a href="/account/{suffix}#reviews">' + t("Your reviews and credit") + '</a> · '
         label = t("Open the dashboard") if summary["dashboard"] else t("Open my inbox")
@@ -685,7 +685,7 @@ def page(request, route, store, api_error):
     elif action == "following":
         if not for_you.enabled(store, user):
             return request.send(404, {})
-        title = t("For you")
+        title = t("Following")
         body = for_you.screen(store, user, route.query, t, csrf(nonce, session, action), api_error)
         body += link("", settings)
     elif action == "invitations":
@@ -695,7 +695,7 @@ def page(request, route, store, api_error):
         body = owner_invites.screen(store, user, t, form_html, issued_link) + link("", settings)
     elif codes:
         title = t("Save your recovery codes", "کدهای بازیابی را نگه دارید")
-        body = '<p>' + t("Shown only once. Save these somewhere private. Using one replaces the whole set.",
+        body = '<p>' + t("You’ll see these codes only once. Save them somewhere private. Using one replaces the whole set.",
                          "فقط یک بار نمایش داده می‌شوند. در جای امنی نگه دارید. استفاده از یک کد همهٔ آن‌ها را جایگزین می‌کند.") + '</p>'
         if action == "signup":
             body += '<p>' + label + ' <bdi>' + esc(form["handle"]) + '</bdi></p>'
@@ -738,7 +738,7 @@ def page(request, route, store, api_error):
             intro = t("Joining is free.", "عضویت رایگان است.")
             if features.enabled(store.cfg, "open_copies"):
                 intro += " " + t(
-                    "You can make one private copy per open paper. The author sees your proposal first.",
+                    "You can make one private copy per open paper. A moderator takes a first look at your proposal. The author decides what to accept.",
                     "از هر مقالهٔ باز می‌توانید یک نسخهٔ خصوصی بسازید. نخست نویسنده پیشنهاد شما را می‌بیند.")
             elif not fa and not setup:
                 intro += " " + t("You need a reviewer invitation to make a private copy of a paper.")
@@ -750,7 +750,7 @@ def page(request, route, store, api_error):
             check = (f'<input type="hidden" name="challenge" value="{ticket}">' +
                      field("answer", t("What is", "حاصل جمع") + f' <bdi dir="ltr">{a} + {b}</bdi> ' + t("?", "چند است؟"),
                            attrs='inputmode="numeric" maxlength="2" autocomplete="off"'))
-        info = t("Permanent once you join. Use 3–32 lowercase English letters, numbers or hyphens. Start with a letter and end with a letter or number.",
+        info = t("You can’t change this address after you join. Use 3–32 lowercase English letters, numbers or hyphens. Start with a letter and end with a letter or number.",
                  "نام قلمی با ۲ تا ۴۰ نویسه انتخاب کنید. نشانی عمومی نمایه ثابت است. با حرف کوچک انگلیسی شروع کنید و از ۳ تا ۳۲ حرف کوچک انگلیسی، عدد یا خط تیره استفاده کنید. نیازی به ایمیل نیست.")
         warning = t("If you’re at risk, choose a name you use nowhere else. Timing and writing style can identify you. Published work and past profiles stay public.",
                     "اگر شناسایی برایتان خطرناک است، نامی انتخاب کنید که جای دیگری به کار نمی‌برید. کار و نسخه‌های قبلی نمایه عمومی می‌مانند. زمان و سبک نوشتن می‌تواند شما را شناسایی کند.")
@@ -801,7 +801,7 @@ def page(request, route, store, api_error):
         body += link("", settings)
     elif action == "inbox":
         scopes = contributions.moderators(store, user)
-        title = t("For you · Contributor inbox", "برای شما · صندوق مشارکت‌ها")
+        title = t("For you · First look", "برای شما · صندوق مشارکت‌ها")
         with accounts.connect() as db:
             queue = contributions.waiting(db, scopes)
         if scopes:
@@ -815,7 +815,7 @@ def page(request, route, store, api_error):
             body = personal_inbox(store, user, t, lang) + link("", settings)
         import inbox
         if scopes and inbox.available(store, user):
-            body += f'<p><a href="/edit/inbox/{suffix}">' + t("Review admitted proposals and decide which wording to accept") + '</a></p>'
+            body += f'<p><a href="/edit/inbox/{suffix}">' + t("Review proposals after the first look and choose which edits to accept") + '</a></p>'
         if lang == "en" and features.enabled(store.cfg, "project_start") and contributions.member(user):
             body += "<p>" + link("projects", t("Project proposals and first looks")) + "</p>"
     elif action == "password":
@@ -870,7 +870,7 @@ def page(request, route, store, api_error):
         if patches.enabled(store.cfg) and patches.eligible(user):
             body += link("propose", t("Propose a platform change", "پیشنهاد تغییر در سکو"))
             body += form_html("patch-code", '<p dir="ltr">' + esc(patches.author(user)) +
-                              ' · 00:00 UTC</p>', t("Get a one-time code for tools/propose.py",
+                              ' · 00:00 UTC</p>', t("Get a one-time code for the proposal tool",
                                                     "دریافت کد یک‌بارمصرف برای tools/propose.py"))
             with accounts.connect() as db:
                 for number, in db.execute("SELECT number FROM patch_pages WHERE uid=? ORDER BY number DESC LIMIT 20",
@@ -879,7 +879,7 @@ def page(request, route, store, api_error):
         if any(owner_invites.papers(store, user)):
             body += link("invitations", t("Paper invitations", "دعوت به همکاری در مقاله")) + " · "
         if for_you.enabled(store, user):
-            body += link("following", t("For you")) + " · "
+            body += link("following", t("Following")) + " · "
         for room in writing.available(store, user):
             if room["role"] == "co_writer":
                 section = room["id"].rsplit("/", 1)[-1]
@@ -894,7 +894,7 @@ def page(request, route, store, api_error):
             question = parse_qs(route.query).get("question", [""])[0]
             body += journey_account.panel(store, user, t, lang, form_html, question)
         if contributions.moderators(store, user):
-            body += "<p>" + link("inbox", t("For you · Contributor inbox", "برای شما · صندوق مشارکت‌ها")) + "</p>"
+            body += "<p>" + link("inbox", t("For you · First look", "برای شما · صندوق مشارکت‌ها")) + "</p>"
         else:
             body += "<p>" + link("inbox", t("Your contributions")) + "</p>"
         if lang == "en" and features.enabled(store.cfg, "project_start") and contributions.member(user):
@@ -920,12 +920,12 @@ def page(request, route, store, api_error):
                 "Your profile is marked for removal. Earlier releases may still show your profile.") + '</p>'
         elif held_profile:
             visibility = '<p id="credits">' + t(
-                "Your profile is private. Once a moderator accepts your first contribution, "
-                "these fields become public in the first site release that includes your profile.",
+                "Your profile is private. After a moderator accepts your first contribution, "
+                "these fields become public when we first publish your profile.",
                 "نمایهٔ شما تا پذیرش یک مشارکت توسط ناظر خصوصی می‌ماند.") + '</p>'
         elif dirty:
             visibility = '<p>' + t(
-                "Your latest changes will be public after the next profile export and site release.",
+                "Your latest changes will appear when we next publish updated profiles on the site.",
                 "تغییرات پس از انتقال نمایه و انتشار سایت دیده می‌شوند.") + '</p>'
         else:
             visibility = '<p>' + t("Anyone can read the published version of these fields.") + '</p>'
@@ -944,7 +944,7 @@ def page(request, route, store, api_error):
                 body += '<a href="/en/contribute/">' + t("Find a claim to check or a paper to improve") + '</a>'
             body += '</section>'
         legend = t("Profile") if held_profile else t("Public", "عمومی")
-        history = t("Published versions stay in public Git history, even after deletion. Leave out identifying details.",
+        history = t("Earlier versions stay in the public history even if you delete your profile. Leave out details that could identify you.",
                     None if held_profile or dirty else
                     "این بخش برای همه خواندنی است. نسخه‌های قبلی حتی پس از حذف در تاریخچهٔ عمومی گیت باقی می‌مانند. از نوشتن اطلاعات شناسایی خودداری کنید.")
         fields = f'<fieldset id="profile"><legend>{legend}</legend>{visibility}<p>{history}</p>'
@@ -967,7 +967,7 @@ def page(request, route, store, api_error):
         fields += option("en", t("English")) + option("fa", t("Farsi"))
         fields += '<h2>' + t("Profile visibility") + '</h2><p>' + t("Published profiles always show accepted changes, papers and projects.") + '</p>'
         fields += option("hide_comments", t("Hide my list of comments"))
-        fields += option("hide_active", t("Hide my monthly activity indicator"))
+        fields += option("hide_active", t("Hide my monthly activity"))
         fields += option("hours", t("Show project hours")) + option("finances", t("Show project finances"))
         unlisted = t("Hide me from the people list. This does not hide a published profile or credits.",
                      None if held_profile else
@@ -980,10 +980,10 @@ def page(request, route, store, api_error):
             private += '<p>' + t("Invited by") + " · " + marked(*invited, t) + '</p>'
         private += '<h2>' + t("Notifications") + '</h2>'
         if has_inbox and "reviewer" in user.get("roles", {}).values():
-            private += '<p>' + t("For you keeps decisions in Waiting. You can move reviewer notifications to Yours.") + '</p>'
+            private += '<p>' + t("In “For you”, decisions stay under “Waiting for you”. You can move mentions and replies to “Yours”.") + '</p>'
             private += option("quiet_mention", t("Move mentions to Yours")) + option("quiet_reply", t("Move replies to Yours"))
         elif has_inbox:
-            private += '<p>' + t("For you lists work that needs you without email.") + '</p>'
+            private += '<p>' + t("Check “For you” to see what needs your attention. You won’t need email.") + '</p>'
         if not ids.EMAIL:
             private += '<p>' + t("Email notifications are off.") + '</p>'
         if ids.EMAIL:
@@ -1073,7 +1073,7 @@ def personal_inbox(store, user, t, lang):
                 if change.get("number") and features.enabled(store.cfg, "proposal_pages"):
                     url = f'/edit/{lang}/papers/{sp["slug"]}/changes/{change["number"]}/'
                     title = f'<a href="{url}">{title}</a>'
-        label = {"held": t("Held for a first look"), "returned": t("Changes requested"),
+        label = {"held": t("Waiting for a first look"), "returned": t("Changes requested"),
                  "open": t("Waiting for review"), "partial": t("Accepted in part")}.get(state, t(state.capitalize()))
         body += f'<article><h2>{title}</h2><p>{label}</p><p dir="auto">{esc(reason or "")}</p></article>'
     return body or "<p>" + t("No contributions yet.") + "</p>"
@@ -1091,7 +1091,7 @@ def moderation(queue, scopes, t, field, form_html, store, lang, has_copies=False
         if kind in ("comment", "reply"):
             names["accept"] = t("Show in member discussion")
         elif kind == "proposal":
-            names["accept"] = t("Send to paragraph review")
+            names["accept"] = t("Send to the author for review")
         return "".join('<label><input type="radio" name="operation" value="' + op +
                        '" required>' + names[op] + '</label>' for op in ops) + field(
                            "reason", t("Reason", "دلیل") + (t(" (optional for acceptance)") if "accept" in ops else ""),
@@ -1100,8 +1100,8 @@ def moderation(queue, scopes, t, field, form_html, store, lang, has_copies=False
     def scope_name(scope):
         return t("Whole site", "کل سایت") if scope == "*" else esc(scope)
 
-    body = '<h2>' + t("First look · admit or dismiss contributions") + '</h2>'
-    body += '<p>' + t("Accepted comments appear in member discussion. Changes go to paragraph review. Removing work cannot erase published history.",
+    body = '<h2>' + t("First look · decide what goes to review") + '</h2>'
+    body += '<p>' + t("Members can read comments you approve. Proposals go to the author for review, one paragraph at a time. Removing work here leaves published history intact.",
                      "نظرهای پذیرفته‌شده در گفت‌وگوی اعضا دیده می‌شوند. تغییرها برای بررسی بندها می‌روند. حذف مشارکت‌ها تاریخچهٔ منتشرشده را پاک نمی‌کند.") + '</p>'
     confirm = t("Confirm decision", "تأیید تصمیم")
     for ticket, handle, project, kind, first, raw, test in queue:

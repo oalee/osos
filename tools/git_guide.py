@@ -35,11 +35,11 @@ def page(lang):
                    for term, english, persian in TERMS)
     intro = ('نسخهٔ شما جایی برای کار خصوصی است. با پیشنهاد، از نگه‌دار متن می‌خواهید تغییرها را بند به بند بررسی کند. '
              'پذیرش یک تغییر و انتشار نگارش تازه دو تصمیم جدا هستند.' if fa else
-             'Your copy starts private. A proposal asks a maintainer to review the changes paragraph by paragraph. '
+             'Your copy starts private. A proposal asks the author to review your changes one paragraph at a time. '
              'Accepting a change and publishing a new version are separate decisions.')
     note = ('این راهنما واژه‌ها را توضیح می‌دهد. دسترسی به هر کار به دعوت و باز بودن آن بخش بستگی دارد. '
             'مقاله‌ها انگلیسی‌اند. به فارسی می‌توانید روی پرسش‌ها، پاسخ‌ها و خلاصه‌های ساده کار کنید.' if fa else
-            'This guide explains the labels. Sign-up is free. Co-writing a paper or proposing changes from a private copy requires an invitation. '
+            'This guide explains the labels. Sign-up is free. Sign in to make a private copy of an open paper and send a proposal. Co-writing requires an invitation. '
             'Papers are in English. Farsi contributions cover questions, answers, FAQs and plain summaries.')
     return f"""<!doctype html>
 <html lang="{lang}" dir="{'rtl' if fa else 'ltr'}"><head><meta charset="utf-8">

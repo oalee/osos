@@ -283,7 +283,7 @@ def screen(store, user, query, t, csrf, error):
     def reader(url, title):
         return f'<a href="{escape(url)}"><bdi>{escape(title)}</bdi></a>'
 
-    body = '<div class="following"><p>' + t("Your follows are private. No emails.") + '</p>'
+    body = '<div class="following"><p>' + t("Only you can see what you follow. We won’t send email.") + '</p>'
     body += '<nav aria-label="' + t("Following") + '">'
     body += link("updates", t("Updates"), active=view == "updates")
     body += link("saved", t("Following") + f" ({len(saved)})", active=view == "saved")

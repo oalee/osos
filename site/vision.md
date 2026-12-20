@@ -16,7 +16,7 @@ Science that everyone can learn, check and carry further. An idea should outlive
 
 ## Where this stands today
 
-OSOS started in December 2026 and it is small: one researcher, a first paper being written, a first problem written up. Reading needs no account. Anyone can sign up for a free account with a pen name. No email is needed. Co-writing a paper still requires an invitation. Most of the text was drafted by AI and says so until a person has reviewed it.
+One researcher started OSOS in December 2026. Work began with one paper and one problem. You can read without an account. Anyone can sign up for a free account with a pen name. No email is needed. Co-writing a paper still requires an invitation. Most of the text was drafted by AI and says so until a person has reviewed it.
 
 ## The world we want
 
@@ -24,7 +24,7 @@ The world today: Knowledge sits behind prices and expert language, and school te
 
 ### Anyone can learn anything, in the way that suits them
 
-Whatever you want to understand, you start from where you are: in your language, at your depth, by reading, watching or asking. Nothing sits behind a price or behind expert words. Like a school that is open to every child, whoever their parents are, it is one open place you can walk through, from the first questions people asked to what nobody knows yet. The people who first proposed each idea are there too, from Ibn Sina to Einstein.
+Read, watch or ask a question in your language. Start with the basics or go deeper. Nobody should need money or specialist knowledge to learn. Trace an idea from the first questions to the ones nobody can answer yet. Meet the people behind the ideas, from Ibn Sina to Einstein.
 
 A sketch of the tree of science through time, with six real moments: al-Khwarizmi, about 820 (Mathematics): He wrote the book that gave algebra its name: a way to solve a whole kind of problem step by step. Ibn Sina, 1025 (Medicine): He finished the Canon of Medicine. Doctors in Asia and Europe learned from it for centuries. Newton, 1687 (Physics): One law of gravity for the falling apple and for the moon. Einstein, 1915 (Physics): He showed that gravity is the bending of space and time. Newton's law was not thrown away: it stayed as a very good approximation. Wegener, 1912 (Earth science): He proposed that the continents move. Most geologists rejected the idea for about fifty years. Accepted, 1960s (Earth science): New measurements of the sea floor showed that Wegener was right. The tree keeps both: when the idea was rejected, and why it was accepted.
 
@@ -51,7 +51,7 @@ Someone writes down an idea with its evidence and its open questions. Someone el
 
 One branch of the tree, up close: one idea, four people or groups, fifty years: 1912, Wegener brings the idea: The continents move. 1912 to the 1950s, Most geologists doubt it: Nobody can say what would move a continent. 1960s, Other researchers carry it on: They measure the sea floor and find it spreading. Since then, Geology accepts it: The record keeps both: why it was doubted and why it was accepted.
 
-On OSOS today: you can sign up to contribute. In your first week, you can send up to 5 proposals, comments or replies per day in total.
+On OSOS today: sign in to make a private copy of an open paper and send a proposal. In your first week, you can send up to 5 proposals, comments or replies per day in total.
 
 How we get there: every idea is written down with the person who recorded it first, its evidence and its open questions. Whoever doubts it or carries it on is added to the same record, and nothing is deleted.
 

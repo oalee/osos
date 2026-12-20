@@ -117,7 +117,7 @@ en:
     command: Command
     expected: Expected output
     duration: Time needed
-    warning: Run this on your own machine. Send only an aggregate number or checksum. No account data, rows, names, links or files.
+    warning: Run this on your computer. Send only a total or a checksum to compare the results. Leave out account details, individual rows, names, links and files.
     verdicts: {same: Same result, different: Different result, failed: Could not run}
     environment: Environment in one line
     output: Aggregate number or SHA-256 checksum
@@ -137,11 +137,11 @@ en:
     h1: What would you like to do?
     lead: Read without an account.
     access:
-      open: With a free pen name account, you can comment and propose changes where allowed.
+      open: Sign up for free with a pen name. You can comment and propose changes where allowed.
       invite: You need an invitation to register a pen name and contribute where submissions are open.
       roles: Answering and co-writing need invitations.
       restricted: Private copies require a reviewer invitation.
-      copies: You can make one private copy per open paper with your account.
+      copies: You can make one private copy per open paper. Edit your copy and send a proposal. A moderator takes a first look. The author decides which changes to accept.
       copy_link: Make a private copy of the civic technology paper
       limit: In your first week, you can send up to 5 proposals, comments or replies per day in total.
       closed: Signing in won’t open closed tasks.
@@ -168,7 +168,7 @@ en:
       data: [Data tasks are unavailable., See how costs are grouped by task, /en/finances/#per-task]
       support: [We aren’t accepting offers of support., See what AI use costs, /en/finances/#ai-usage]
       moderate: [Moderator applications are closed., Read the moderation rules, /en/governance/#moderation]
-      maintain: [The maintainer can offer a role after reviewing your work., See who makes decisions today, /en/governance/#who-decides-now]
+      maintain: [The founder can offer you a role after reviewing your work., See who makes decisions today, /en/governance/#who-decides-now]
       ai: [AI-assisted submissions are closed., See how AI work is credited, /en/provenance/#reading]
     paper_link: Which papers can I work on?
     status_link: Check a receipt from this site
@@ -191,9 +191,9 @@ en:
     close: Close
     need: What you need
     assigned: Sign in with the account named in your invitation.
-    moderation: Moderators review other people’s submissions by invitation. Anyone with an account can send a private report to the moderators.
+    moderation: Moderators are invited to check what people send. Anyone with an account can report a problem to them in private.
     report: Report an account privately
-    invitation: An account gives you a pen name. The paper’s author sends a separate invitation to review a paper or co-write a named section. The OSOS maintainer can offer a role after reviewing your work.
+    invitation: Your account uses a pen name. The paper’s author sends a separate invitation to review a paper or help write a section. The founder can offer you a role after reviewing your work.
     drafts: Find my invited section drafts
     needs:
       reader: No account needed
@@ -343,7 +343,7 @@ en:
         start: Send a journey test
         fault: [Report a broken page or a design problem, "What did you try and where did you get stuck?"]
         journey: [Test a journey in 15 minutes, "What stopped you? List the biggest obstacle first."]
-        design: [Suggest a design change, "What is the problem and how would you change the page?"]
+        design: [Suggest a design change, "What went wrong? How would you change the page?"]
         page: Page
         pick: Which page? Paste its English OSOS address without search terms.
         role: Your role in one line, without your name
@@ -356,13 +356,13 @@ en:
         privacy: Crop out names, messages and anything private first. The author sees the image. We remove hidden details such as location and camera data, but everything visible stays. Use one PNG or JPEG up to 2 MiB and 8 megapixels.
       privacy: This form stores no network address and saves nothing on this device unless you ask it to.
       closed: Sending notes is off for now. Read the text and keep the link and passage.
-  safety: "Is this safe for me? Nobody asks who you are. A pen name hides your name. It does not hide how you write or when, and it does not hide from your internet provider that you visited this site. If being linked to this text could put you or your family in danger, do not write it here today. Do not write details only you would know. What is published stays in the public history for good, even if it is later taken off the page. Your browser may keep this page's address in its own history; use a private window if you need to. Choose a pen name you have not used anywhere else."
+  safety: "Is this safe for me? If someone linking you to this text could put you or your family in danger, do not write here. We don’t ask who you are. Choose a pen name you use nowhere else. Your writing style, timing or details only you know could identify you. Your internet provider can see that you visited. Your browser may save the address in its history. Use a private window if needed. Published work stays in the public history forever, even if we remove it from this page."
   empty_tab: "none yet"
   entry: {label: "Contribute", paper_bar: "Improve this paper", system: "Improve the platform", landing: "Contribute: improve a paper or the platform"}
   title: "Contribute to OSOS"
   kicker: "Contribute"
   h1: "Help make a paper or the platform better"
-  lead: "There are two things you can improve here: a paper, or OSOS itself. Both follow the same four steps. You can stop at any step, and you never have to give your real name."
+  lead: "Help improve a paper or OSOS itself. Both follow four steps. Stop at any time. You never need to give your real name."
   plain_note: "Papers are written in English. Farsi speakers help in another way: with questions, answers and plain-language texts for the general public."
   plain_link: "مشارکت به فارسی"
   ai_note: "AI draft, not reviewed by a person."
@@ -393,28 +393,28 @@ en:
     steps:
       - name: "1. Read and report an error"
         need: "No account."
-        text: "Read the paper. Under each paragraph there is “Report an error”. Say what is wrong and, if you can, where the right answer is."
-        after: "Your report is private until the author has read it. The author answers it: fixed, not an error (with the reason), or still open. An accepted report is listed on the paper's Errors tab."
+        text: "Choose “Report an error” under a paragraph. Say what is wrong and give a source if you can."
+        after: "The author reads your report in private. They mark it fixed, explain why they disagree or leave it open. Accepted reports appear on the paper’s Errors tab."
         who: "The author of the paper."
-        time: "Target when open: {days} days. There is no guaranteed deadline."
+        time: "When open, we aim to reply within {days} days. It can take longer."
         "off": "Reporting from the page is not open yet. Until it is, keep the page link and the passage, and ask to join (step 2) when that opens."
       - name: "2. Ask to join"
         need: "No account. A short private note."
         text: "Tell the author what you would like to do on this paper. Choose a pen name. A way to reach you is optional."
         after: "You get a code. Use “Check a receipt” to see the answer without e-mail."
         who: "The author of the paper, alone, for now."
-        time: "Target when open: {days} days. There is no guaranteed deadline."
+        time: "When open, we aim to reply within {days} days. It can take longer."
         "off": "Requests are closed. The author can still invite you to review a paper or draft a section."
       - name: "3. Invited contributor"
         need: "An invitation for this paper and your pen name account."
         text: "Sign in to work on the paper. Your invitation specifies what you can review or co-write. The paper itself does not change until the author accepts."
-        after: "You send your changes for review, each with what it claims and its source. The author accepts or declines each paragraph, and a declined one always comes with a reason you can read. Accepted text enters the next version, and the history names you."
+        after: "Send a proposal with the claim and source for each change. The author decides paragraph by paragraph and explains each refusal. The next version includes the accepted text. The history credits you."
         who: "The author of the paper. An AI may draft or check, but it can never accept a change."
-        time: "Target when open: {days} days. There is no guaranteed deadline."
-      - name: "4. Maintainer of a part"
-        need: "Offered by the author after sustained accepted work."
+        time: "When open, we aim to reply within {days} days. It can take longer."
+      - name: "4. Look after part of a paper"
+        need: "The author may invite you after accepting several of your changes."
         text: "You look after one part of the paper, for example one section. You may accept other people's changes in that part, never your own."
-        after: "Your role is recorded with the paper. The author still releases each version."
+        after: "The paper lists your role. The author still publishes each version."
         who: "The author offers it, with the reason on record. You can say no."
         time: "No fixed time."
         proposed: "This step is a proposed rule. The author has not decided it yet."
@@ -454,23 +454,23 @@ en:
         text: "Read the design, copy the code, run it. If something is broken or wrong, say so with the form below: choose “Something is wrong on the site”."
         after: "A person reads it. A confirmed fault becomes a task on the task list, without your words unless you agree."
         who: "The founder."
-        time: "Target when open: {days} days. There is no guaranteed deadline."
+        time: "When open, we aim to reply within {days} days. It can take longer."
         "off": "Reporting through the site is not built yet. You can still read, copy and run everything, and prepare a change on your own computer."
       - name: "2. Ask to join"
         need: "No account. A short private note."
         text: "Say what you would like to work on: a task from the list, or your own idea. Choose a pen name. A way to reach you is optional."
         after: "Use the code under “Check a receipt” to see the answer."
         who: "The founder, alone, for now."
-        time: "Target when open: {days} days. There is no guaranteed deadline."
+        time: "When open, we aim to reply within {days} days. It can take longer."
         "off": "Requests and Git host accounts are closed. The founder sends invitations for specific platform tasks."
       - name: "3. Invited contributor"
         need: "An invitation."
-        text: "For code: an account on the Git host under your pen name, your own copy of the code, and a change request. For words (Farsi, documentation): the same shared editor the papers use. For design and accessibility: your findings become tasks."
-        after: "One person other than you checks the change: tests, both languages, keyboard use, privacy. The founder accepts, declines with a reason, or asks for changes. An accepted change goes out with the next release."
+        text: "Use a pen name on the Git host. Edit your copy of the code and send a proposal. Use the paper editor for Farsi or documentation. Design and accessibility reports become tasks."
+        after: "Someone else runs the tests and checks both languages, keyboard access and privacy. The founder accepts, explains why they declined or asks for changes. Accepted changes go into the next release."
         who: "The founder. An AI may draft or check, but it can never accept a change."
-        time: "Target when open: {days} days. There is no guaranteed deadline."
-      - name: "4. Maintainer of an area"
-        need: "Offered by the founder after sustained accepted work."
+        time: "When open, we aim to reply within {days} days. It can take longer."
+      - name: "4. Look after one area"
+        need: "The founder may invite you after accepting several of your changes."
         text: "You look after one area, for example the Farsi text, accessibility or the editor. You may accept changes in that area after one other person has checked them."
         after: "Your role is recorded in the public decisions. Releases stay with the founder for now."
         who: "The founder offers it, with the reason on record. You can say no."
@@ -502,7 +502,7 @@ en:
     where: "Use this code only on the site that issued it. A preview code works only on that preview."
     regular: "Notes and requests"
     report: "Paper report"
-    unavailable: "Receipt lookup is unavailable here. Return to the site that issued your code, including the same preview if you used one."
+    unavailable: "We can’t check this receipt here. Go back to the site or preview that gave you the code."
     keep: "This code is the only way to see the answer. We cannot recover it. Write it down."
     remember: "Remember it on this device"
     remember_hint: "Leave this off on a shared device, or if someone may look through your phone."
@@ -519,7 +519,7 @@ en:
     code_l: "Code"
     show: "Show"
     unknown: "We do not know this code. Check the letters, or it may have been deleted 30 days after the answer."
-    late: "We promised an answer within {days} days and missed it. We are sorry. It is still in the queue."
+    late: "We’re sorry we missed the {days}-day deadline. Your note is still waiting for a reply."
     in_version: "You can see it in version {n}"
     diff: "Compare before and after"
     credited: "Credited to: {name}"
@@ -566,8 +566,8 @@ en:
     items:
       - "You can stop at any time. You do not have to say why."
       - "If you have a receipt, check its status. If “Take it back” is offered, confirm there to delete the waiting note."
-      - "To withdraw other work, ask for a second look or have your pen name removed from current pages, contact the maintainer privately. There is no public request form or fixed response time."
-      - "One honest limit: versions already published and the Git history keep the pen name as it was written. This is why we ask for a pen name and not your real name."
+      - "To withdraw other work, ask for a second look or have your pen name removed from current pages, contact the founder privately. There is no public request form or fixed response time."
+      - "Published versions and the change history keep the pen name you used then. That’s why we ask for a pen name."
   form:
     h: "Ask to join"
     private: "This note is private. Only the person who runs OSOS reads it. It is never published and never put in Git."
@@ -588,7 +588,7 @@ en:
     reach_hint: "An e-mail address or any other handle. Leave it empty and use your code to read the answer here."
     send: "Send privately"
     privacy: "No account or cookies needed. Keep your receipt private."
-    off_h: "Requesting an invitation through this form is not available yet"
+    off_h: "You can’t request an invitation here yet"
     "off": "To co-write a paper, ask the author for an invitation."
     guest: "Anyone can sign up for a free account with a pen name. No email is needed."
     off_today_h: "What you can do today"

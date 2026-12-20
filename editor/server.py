@@ -872,7 +872,7 @@ class Store:
                 f = Path(d) / name; f.write_text(content, "utf-8"); files.append(str(f))
             r = subprocess.run(["git", "merge-file", "-p", "-L", "yours", "-L", "original", "-L", "on disk", *files], capture_output=True, text=True)
         if r.returncode < 0 or r.returncode > 127:
-            raise Api(500, "Merge failed")
+            raise Api(500, "We couldn’t combine the edits.")
         return r.stdout, r.returncode
 
     def union(self, base, mine, disk):
@@ -2211,7 +2211,7 @@ class Store:
             if not us:
                 raise Api(400, "Nothing is different in your copy yet.")
             if len(files) != 1:
-                raise Api(400, "A change request holds the changes of one document.")
+                raise Api(400, "Send a separate proposal for each document.")
             keys = [u["key"] for u in us]
             if d.get("fingerprint") != proposals.fingerprint(c["base"], keys):
                 raise Api(409, "Your copy changed. Check which paragraphs each claim belongs to.", changed=True)
@@ -2257,7 +2257,7 @@ class Store:
                     raise Api(409, "You already have a proposal waiting on this paper.")
             if prev and prev.get("number"):
                 if prev["status"] == "held":
-                    raise Api(409, "Held for a first look")
+                    raise Api(409, "Waiting for a first look")
                 if prev["status"] == "returned" and not features.enabled(self.cfg, "proposal_rounds"):
                     raise Api(409, "Returned to you")
             fixes = (prev or {}).get("fixes")

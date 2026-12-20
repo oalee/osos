@@ -46,13 +46,13 @@ Open questions. Search ideas and problems by topic.
 
 People. Anyone can sign up for a free account and profile with a pen name. No email needed.
 
-Projects and papers. Each project uses a Git repository. Invited authors co-write papers live in the online editor with comments and suggestions.
+Projects and papers. Each project keeps its files and history in a Git repository. Invited authors co-write papers live in the online editor with comments and suggestions.
 
-Proposals. With an invitation, you can edit a private copy (fork) and propose changes (pull request).
+Proposals. On an open paper, sign in and edit a private copy. Send a proposal to ask the author to use your changes.
 
-Checks. Reviews cover sources, error reports and reproduction reports.
+Checks. Reviewers check sources, error reports and reports from people who repeated the work.
 
-Decisions. Maintainers accept all or part, or ask for changes. You get credit for accepted words.
+Decisions. The author can accept all or part of a proposal or ask for changes. You get credit for the words they accept.
 
 Public releases. Compare site and paper versions. Trace each paragraph’s history. Developers can use Git mirrors.
 
@@ -60,65 +60,65 @@ Results raise new questions.
 
 ### What works, and what does not yet
 
-Works today, for everyone: Reading everything, with no account: the lessons, one study from its question to its data, the ideas, the problems. Anyone can sign up for a free account with a pen name. No email is needed. In your first week, you can send up to 5 proposals, comments or replies per day in total. The four steps on every idea page and problem page. Most steps are still empty. The history of every file, and the decisions, the costs and who made what. A label on text that an AI wrote and no person has reviewed. Today that is most of the text.
+Works today, for everyone: Read without an account. Explore lessons, ideas and problems. Follow a study from its question to its data. Anyone can sign up for a free account with a pen name. No email is needed. In your first week, you can send up to 5 proposals, comments or replies per day in total. On each open paper you can make one private copy and send a proposal. A moderator takes a first look before the author decides. Follow four steps on each idea or problem page. Most steps are still empty. See what changed, who did the work, what it cost and who decided. Look for the label on AI drafts that nobody has reviewed yet. Most text has this label.
 
-By invitation today: Co-writing and reviewing a paper in the shared editor. Working on a private copy of a paper and proposing changes from it. Signing up alone does not give you this access.
+By invitation today: Co-writing and reviewing a paper in the shared editor. Join a private discussion with the author and other invited reviewers.
 
-Planned for everyone: A public form for raising issues about the platform. Anyone with an account will be able to make a private copy of an open paper and send a proposal for review. The four steps on topic pages and on papers. Copies of the record kept by others, so it outlasts the people who run OSOS. Nobody answers for this yet.
+Planned for everyone: A public form for raising issues about the platform. The four steps on topic pages and on papers. Others will keep copies so the work survives if OSOS closes. Nobody has taken this on yet.
 
 ## The system, part by part
 
-The picture above is what a reader meets. Underneath, the design has two layers: seven kinds of infrastructure, and one technical layer they stand on.
+The diagram shows what you can do. Below you can see the seven parts of the plan and the technology they need.
 
-Read this as a plan with some parts running. So far, no person other than the author has used any of it for real work.
+Some parts already work. So far, only the author has used them for real work.
 
 ### Seven kinds of infrastructure
 
-The seven kinds are the author's. The design reads them as one ground, four steps a person takes, and two things beside every step. The author has not decided on that reading yet.
+The author named seven kinds of infrastructure. This plan groups them into software, four steps you can take, and two kinds of help at each step. The author has yet to approve that grouping.
 
-Software (Works today). The open-source way of working, applied to science. Read the history of a text, cite a fixed version, propose a change. Runs on today: The record in Git, a Git host anyone can read, a build in English and Farsi, stored versions, an editor that saves to Git. Still missing: A backup off the machine. A public server of its own. Permanent identifiers. Access to paper copies for everyone.
+Software (Works today). The open-source way of working, applied to science. Read the history of a text, cite a fixed version, propose a change. What works now: The editor saves changes in Git. Anyone can read the public history. We keep earlier versions and publish pages in English and Farsi. Still missing: Keep a backup on another machine. Give the site its own server and the work permanent links.
 
-Educational (Works today). Understand a topic from where you are, in your language, and see what is still open. Runs on today: The first courses, wiki pages, pages on people of science and the first videos, in English and Farsi. All are AI drafts. Still missing: No teacher has read a lesson. No native speaker has checked the Farsi. Nobody has checked that anyone learned.
+Educational (Works today). Understand a topic from where you are, in your language, and see what is still open. What works now: The first courses, wiki pages, pages on people of science and the first videos, in English and Farsi. All are AI drafts. Still missing: No teacher has read a lesson. No native speaker has checked the Farsi. Nobody has checked that anyone learned.
 
-Forum (In part). Ask, doubt or report an error at the exact place it concerns, and get an answer. Runs on today: With a free account you can comment and reply where discussion is open. Private review threads are for invited reviewers. Still missing: A first message from a second person. It will not be a general forum: each thread ends with an outcome.
+Forum (In part). Ask, doubt or report an error at the exact place it concerns, and get an answer. What works now: With a free account you can comment and reply where discussion is open. Private review threads are for invited reviewers. Still missing: We still need someone else to try it. Each discussion should end with an answer or a decision.
 
-Collaborative problem-solving (In part). A problem becomes a proposal, then work, then a result a person checked. For a paper: a change request that states its claims. Runs on today: Problem pages, proposals, projects, one finished study, and the editor with accept or decline per paragraph. Still missing: The chain has never carried one item with a second person. So far the author has played every role.
+Collaborative problem-solving (In part). Describe a problem, propose a solution and test it. A person checks the result. For a paper, say which claims your proposal makes. What works now: Problem pages, proposals, projects, one finished study, and the editor with accept or decline per paragraph. Still missing: So far the author has done every step alone.
 
-Democratic (In part). Decisions are made in the open, with reasons, and you can see what became of them. Runs on today: A public record of decisions with reasons, public costs, and the rule that an AI cannot accept a change. Still missing: Every decision was made by one person. No vote, no deliberation, and no rule yet for who decides once others take part.
+Democratic (In part). Decisions are made in the open, with reasons, and you can see what became of them. What works now: A public record of decisions with reasons, public costs, and the rule that an AI cannot accept a change. Still missing: Every decision was made by one person. No vote, no deliberation, and no rule yet for who decides once others take part.
 
-AI (Works today). AI drafts, translates and narrates. Each text says which model made it and whether a person has checked it. Runs on today: Labels on AI text, saved prompts, public AI costs, and a read-only door through which AI assistants can read the record. Still missing: A way for a person to mark a page as checked, with a name and a date. An AI never decides.
+AI (Works today). AI drafts, translates and narrates. Each text says which model made it and whether a person has checked it. What works now: We label AI drafts, keep the instructions and show what AI costs. AI assistants can read the record but cannot change it. Still missing: A way for a person to mark a page as checked, with a name and a date. An AI never decides.
 
-Social: people and following (In part). A name or a pen name beside what a person brought, doubted and carried on. Follow a person, a paper or a problem. Runs on today: Public profiles, pen names and a directory of people. Still missing: A personal feed of updates and notifications about the work you follow.
+Social: people and following (In part). A name or a pen name beside what a person brought, doubted and carried on. Follow a person, a paper or a problem. What works now: Public profiles, pen names and a directory of people. Still missing: A personal feed of updates and notifications about the work you follow.
 
 ### The technical layer
 
-What the seven kinds run on. The names are those of the design document. The targets are proposals: the author has not approved them, and most are not built.
+These tools support the seven parts of the plan. The author has yet to approve the proposed work. Most of it is still to come.
 
-Edge and accounts (In part). Read without signing in. Use the same account on the site and in the editor. Runs on today: Anyone can sign up for a free account with a pen name. No email is needed. Keep your recovery code. Co-writing requires a project invitation. Still missing: A rented server of its own. A separate preview site with test accounts.
+Getting access and signing in (In part). Read without signing in. Use the same account on the site and in the editor. What works now: Anyone can sign up for a free account with a pen name. No email is needed. Save your recovery codes. Co-writing requires a project invitation. Still missing: A rented server of its own. A separate preview site with test accounts.
 
-Repositories (Works today). Every file with its full history, open for anyone to read. Runs on today: A public Git host, with registration closed. Private drafts are kept apart from it. Still missing: A clean path from a private draft to public history, with pen-name credit. Protected version tags.
+Files and their history (Works today). Every file with its full history, open for anyone to read. What works now: A public Git host, with registration closed. Private drafts are kept apart from it. Still missing: Publish private drafts with credit under a pen name. Protect the names of published versions from changes.
 
-Workspace and threads (By invitation). Where invited people write a paper together, comment on a paragraph and propose a change. Runs on today: The shared editor with live editing, private review threads, and a practice room that is reset every day. Still missing: Tests for crashes, conflicts and withdrawn access on a real paper. A place for comments whose paragraph is gone.
+Writing and discussion (By invitation). Where invited people write a paper together, comment on a paragraph and propose a change. What works now: The shared editor with live editing, private review threads, and a practice room that is reset every day. Still missing: Tests for crashes, conflicts and withdrawn access on a real paper. A place for comments whose paragraph is gone.
 
-Decision protocol (By invitation). When a person accepts or declines a change, the decision is about exactly the text they saw. Runs on today: Accept or decline per paragraph in the editor, with a reason that is kept. Still missing: A journal that survives a crash. A proof that two people deciding at the same moment cannot overwrite each other.
+How decisions work (By invitation). When a person accepts or declines a change, the decision is about exactly the text they saw. What works now: Accept or decline per paragraph in the editor, with a reason that is kept. Still missing: Keep decisions safe after a crash. Check that two people deciding at once cannot erase each other’s work.
 
-Records and API (Works today). Ideas, problems, questions and decisions as small linked files. Programs can read them too. Runs on today: Files in Git, checked by one set of rules, and read-only data files for programs. Still missing: A live API: it is built and kept private until its output is checked. One reviewed path from a private comment to a public fact.
+Records for people and programs (Works today). Ideas, problems, questions and decisions as small linked files. Programs can read them too. What works now: Files in Git, checked by one set of rules, and read-only data files for programs. Still missing: We built a way for programs to read updates. It stays private until we check what it shares. We also need a way to check facts from private comments before publishing them.
 
-Reports and notifications (Not built). Report an error or abuse, and hear what became of it. Runs on today: A message service that runs, with no public form. Still missing: A private queue where a person reads each report. An appeal to a second person. An inbox on the site.
+Reports and notifications (Not built). Report an error or abuse, and hear what became of it. What works now: A message service that runs, with no public form. Still missing: A private queue where a person reads each report. An appeal to a second person. An inbox on the site.
 
-AI and people (In part). You can always tell what an AI wrote, and only a person can approve. Runs on today: The label “AI draft, not reviewed by a person”, and a rule in the records that refuses an AI that accepts. Still missing: A separate identity for each AI agent, which can be withdrawn. A proof that the approver is a person, tied to the exact change.
+AI and people (In part). You can always tell what an AI wrote, and only a person can approve. What works now: The label “AI draft, not reviewed by a person”. The system prevents AI from approving changes. Still missing: Give each AI tool separate access that we can withdraw. Check that a person approved the exact change.
 
-Build and release (Works today). The pages you read are built from the files in Git. They go live only when a person publishes. Runs on today: A build in English and Farsi with a privacy check, stored releases, and a way back to the release before. Still missing: An isolated builder. An approval tied to the exact files released. Today Git and the site are published in two separate steps.
+Publishing the site (Works today). The pages you read are built from the files in Git. They go live only when a person publishes. What works now: We check for private details, save each edition in English and Farsi and can restore the previous one. Still missing: Build the site on a separate machine. Approve the exact files people will see. Today we publish Git and the site separately.
 
-Reading, versions and discovery (In part). Read a paper as a page or as a PDF, cite a fixed version, compare versions, search. Runs on today: Versions of the first paper, a PDF per version, and tabs on each paper. Still missing: Search over lessons, questions and papers in both languages. Farsi checked by native readers.
+Reading, versions and search (In part). Read a paper as a page or as a PDF, cite a fixed version, compare versions, search. What works now: Versions of the first paper, a PDF per version, and tabs on each paper. Still missing: Search over lessons, questions and papers in both languages. Farsi checked by native readers.
 
-Backup and recovery (In part). Your work is not lost when a disk fails, and the record outlasts the people who run OSOS. Runs on today: A backup on the same machine, and a public copy of the code on GitHub. Still missing: An encrypted copy somewhere else. A restore that was tested. Monitoring. A named keeper of the keys.
+Backup and recovery (In part). Your work is not lost when a disk fails, and the record outlasts the people who run OSOS. What works now: A backup on the same machine, and a public copy of the code on GitHub. Still missing: Keep an encrypted backup elsewhere. Test that it works, watch for failures and choose someone to keep the keys.
 
 ### What the design puts first
 
 A backup off the machine, and one tested restore. Until then “an idea outlives its bringer” is not a promise OSOS can keep.
 
-One change request and one error report on the open paper, with one invited person, from start to end.
+Work through one proposal and one error report with an invited contributor on the open paper.
 
 “Checked by a person”, done once: one page read by the author and marked as checked.
 
@@ -162,7 +162,7 @@ You can question the design with a free account where discussion is open. One pe
 
 ## Make it better together
 
-Nobody can build open science alone, and this is a first attempt. If something here is wrong, unclear or missing, that is a finding, and OSOS is meant to keep it and act on it. Start by reading: the ideas behind the platform, the problems it has not solved, the decisions made so far.
+This is a first attempt. We want to hear what is wrong, unclear or missing so we can fix it. Start with the ideas, the problems we still face and the decisions so far.
 
 <!-- provenance-footer -->
 ---

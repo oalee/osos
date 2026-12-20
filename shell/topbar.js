@@ -326,7 +326,7 @@
         ]);
         var links = menu.lastChild;
         if (Number.isInteger(me.moderation)) logout.before(el('a', { href: '/account/inbox/' + accountLang,
-          text: accountWord('Contributor inbox', 'صندوق مشارکت‌ها') + ' · ' + me.moderation }));
+          text: accountWord('First look', 'صندوق مشارکت‌ها') + ' · ' + me.moderation }));
         if (me.can_edit) logout.before(el('a', { href: '/edit/', text: accountWord('Open editor', 'ویرایشگر') }));
         if (!me.profile_ready && ROOT === '/en' && me.features && me.features.profile_credits)
           links.firstChild.after(el('a', {href:'/account/#credits', text:accountWord('Your credit')}));
@@ -341,15 +341,15 @@
         if (me.for_you || me.follow_inbox || Number.isInteger(me.waiting)) {
           if (me.waiting > 0) summary.appendChild(el('span', { text: String(me.waiting) }));
           links.firstChild.after(el('a', { href: '/account/for-you/' + accountLang,
-            text: (me.following ? accountWord('Editor inbox') : accountWord('For you', 'برای شما')) + waiting }));
+            text: accountWord('For you', 'برای شما') + waiting }));
           if (me.dashboard) logout.before(el('a', { href: '/edit/inbox/' + accountLang,
             text: accountWord('Dashboard · decisions') + waiting }));
         }
         if (me.following) {
-          links.firstChild.after(el('a', {href:'/account/following/', text:accountWord('For you')}));
+          links.firstChild.after(el('a', {href:'/account/following/', text:accountWord('Following')}));
         }
         if (me.invitations) logout.before(el('a', { href: '/account/invitations/' + accountLang,
-          text: accountWord('Invites') }));
+          text: accountWord('Paper invitations') }));
         const followPage = /^\/(en|fa)\/(?:(?:people|papers|projects|ideas|problems)\/[a-z0-9-]+|[a-z0-9-]+-paper)\/$/.test(location.pathname);
         if (me.following ? followPage : me.follow_inbox) {
           const endpoint = me.following ? '/edit/api/following' : '/edit/api/follow';
@@ -359,7 +359,7 @@
             control.disabled = false;
             control.setAttribute('aria-pressed', String(result.following));
             control.textContent = result.following ? accountWord('Unfollow') :
-              (me.following ? accountWord('Follow') : accountWord('Follow in my inbox'));
+              (me.following ? accountWord('Follow') : accountWord('Follow in For you'));
             control.onclick = async function () {
               control.disabled = true;
               try {

@@ -314,8 +314,8 @@ def heading(lang, slug, change, state, accepted, count, tabs, tab, *, code=False
         return str(value).translate(str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")) if fa else str(value)
 
     words = {
-        "held": t("Held for a first look", "در انتظار نگاه نخست"),
-        "open": t("Sent, waiting" if code else "Waiting for the author to review the wording", "فرستاده شد؛ در انتظار"),
+        "held": t("Waiting for a first look", "در انتظار نگاه نخست"),
+        "open": t("Sent, waiting" if code else "Waiting for the author to review your proposal", "فرستاده شد؛ در انتظار"),
         "returned": t("Returned to you", "به شما برگردانده شد"),
         "withdrawn": t("Taken back", "پس گرفته شد"),
         "partial": t("Accepted in part", "بخشی از آن پذیرفته شد"),
@@ -378,7 +378,7 @@ def private_credit(threads, change, user, t):
         return ""
     names = ", ".join(dict.fromkeys(row["author"] for row in edits))
     return (t("Accepted edits credited to %s.") % names + " " +
-            t("Public profiles update after the next profile export and site release."))
+            t("Your credit will appear when we next publish updated profiles on the site."))
 
 
 def render(store, user, lang, slug, fid, threads, change, role, tab):
@@ -486,7 +486,7 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
                     (fid.partition("/")[0], user["id"], change["id"], change["head"])).fetchall()
             for visibility, raw, ticket, uid in posts:
                 post = json.loads(raw)
-                who = post["author"] + (" · " + t("Held for a first look") if visibility == "held" else "")
+                who = post["author"] + (" · " + t("Waiting for a first look") if visibility == "held" else "")
                 report = (ticket if lang == "en" and visibility == "accepted" and uid != user["id"]
                           and features.enabled(store.cfg, "moderation") else "")
                 events.append((post["time"], who, post["text"], report))
@@ -515,7 +515,7 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
             page += "</li>"
         page += "</ul>"
     elif results is not None:
-        page += "<p>" + t("Checks pending. Reload this page to see the results.") + "</p>"
+        page += "<p>" + t("Checks are running. Reload this page for results.") + "</p>"
     else:
         page += "<p>" + t("Checks are unavailable here. You have nothing to do.", "نتیجهٔ بررسی‌ها در دسترس نیست.") + "</p>"
     if role == "author" and state == "open":
@@ -594,6 +594,6 @@ def render_code(lang, row, tab, result=None):
     if state == 'accepted' and result['outcome'].get('ref'):
         page += '<li>' + t('Live in a release', 'منتشر شد') + '</li>'
     page += '</ol><h2>' + t('Who decides', 'چه کسی تصمیم می‌گیرد') + '</h2><p>'
-    page += t('The code maintainer decides. Only the owner releases the change.',
+    page += t('The person responsible for the code decides. Only the owner can publish the change.',
               'نگه‌دارندهٔ کد تصمیم می‌گیرد. تنها مالک تغییر را منتشر می‌کند.')
     return page + '</p></aside></section></main></html>'

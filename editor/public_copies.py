@@ -209,7 +209,7 @@ class Page:
 
     def look(self, data, decide):
         t = self.t
-        html = "<h1>" + t("Held for a first look", "در انتظار نگاه نخست") + "</h1>"
+        html = "<h1>" + t("Waiting for a first look", "در انتظار نگاه نخست") + "</h1>"
         for own in (False, True):
             for key, c in pub.visible(self.store, self.sp, own, "held"):
                 e = c["edition"]
@@ -304,7 +304,7 @@ class Page:
                              + escape(pub.read(c, head)) + "</textarea></label>")
         if self.public:
             state = (c or {}).get("visibility", "private")
-            html += "<p><strong>" + {"private": t("Only you", "فقط شما"), "held": t("Held for a first look", "در انتظار نگاه نخست"),
+            html += "<p><strong>" + {"private": t("Only you", "فقط شما"), "held": t("Waiting for a first look", "در انتظار نگاه نخست"),
                                       "public": t("Public save", "ذخیرهٔ عمومی")}[state] + "</strong></p>"
             if state == "public":
                 html += link("../" + ("paper" if self.own else "copy") + "/" + c["edition"]["handle"] + "/",

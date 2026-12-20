@@ -251,7 +251,7 @@ def compare_page(slug, title, old, new, rows):
             last_section = section
         out.append(body)
     flush()
-    summary = ', '.join(f'{counts[k]} {k}' for k in KINDS) + f', {same} unchanged.'
+    summary = ', '.join(f'{counts[k]} {"combined" if k == "merged" else k}' for k in KINDS) + f', {same} unchanged.'
     base = f'/en/papers/{slug}/'
     checks = ' · '.join(f'{esc(papers.READING["fixed"].format(n=v["number"]))} — {esc(v["review"])}'
                         for v in (old, new) if v.get("review"))

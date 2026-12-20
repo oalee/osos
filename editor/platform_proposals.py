@@ -75,7 +75,7 @@ def screen(user, csrf, lang):
     body += form + f'''<label>{t("Task and proposal title", "کار و عنوان پیشنهاد")}<input name="title" dir="auto" required maxlength="120"></label>
 <label>{t("What did you fix and how did you test it?", "چه چیزی را اصلاح کردید و چگونه آزمودید؟")}<textarea name="why" dir="auto" required maxlength="2000"></textarea></label>
 <label>{t("Text patch up to 200 KB", "فایل پچ متنی تا ۲۰۰ کیلوبایت")}<input type="file" name="patch" required accept=".patch,text/plain"></label>
-<p>{t("Your file may include a name, email and time zone. We discard commit headers. Remove private details from the diff. Stored as", "فایل ممکن است نام، ایمیل و منطقهٔ زمانی داشته باشد. سربرگ ثبت‌ها حذف می‌شود. اطلاعات خصوصی را از تغییرها پاک کنید. مشخصات ثبت‌شده")}</p>
+<p>{t("Your file may include a name, email and time zone. We remove the Git header. Check the changes themselves for private details before sending. We save the file under this name and time.", "فایل ممکن است نام، ایمیل و منطقهٔ زمانی داشته باشد. سربرگ ثبت‌ها حذف می‌شود. اطلاعات خصوصی را از تغییرها پاک کنید. مشخصات ثبت‌شده")}</p>
 <bdi dir="ltr">{identity_line}</bdi>
 <label><input required name="credit" type="checkbox" value="yes">{t("Credit my pen name if accepted", "در صورت پذیرش، نام قلمی مرا ثبت کنید")}</label>
 <button type="submit">{t("Review before sending","بررسی پیش از ارسال")}</button></form>'''
