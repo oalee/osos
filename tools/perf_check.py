@@ -76,11 +76,15 @@ def mobile_source(img, display):
     return next((url for scale, url in sorted(candidates) if scale >= 2), max(candidates)[1])
 
 
-def audit(root, limits):
+def audit(root, limits, *, routes=None, variants=None, extra_data=None, include_lazy=False):
     root = root.resolve()
 
     @lru_cache(None)
     def asset(path):
+        if variants and path.startswith('/variants/video/') and path.endswith(('.jpg', '.webp')):
+            folder = variants.resolve() / 'video'
+            file = (folder / path.removeprefix('/variants/video/')).resolve()
+            return file if file.is_relative_to(folder) and file.is_file() else None
         file = (root / path.lstrip('/')).resolve()
         if not file.is_relative_to(root) or not file.is_file():
             return None
@@ -155,6 +159,8 @@ def audit(root, limits):
                 if url.partition('?')[0] == '/assets/osos-doors.js':
                     add(url, '/api/doors.json', 'data')
 
+        for ref in (extra_data or {}).get(route, ()):
+            add(base, ref, 'data')
         for link in doc.xpath('//link[@href]'):
             rel = link.get('rel', '').lower().split()
             if 'stylesheet' in rel:
@@ -199,7 +205,7 @@ def audit(root, limits):
                 iw, ih = dimensions(file)
                 if iw > 2 * display or (h and ih > 2 * h):
                     issues['oversized'].append(src)
-            if img.get('loading', '').lower() != 'lazy':
+            if include_lazy or img.get('loading', '').lower() != 'lazy':
                 add(base, src, 'images')
         for poster in doc.xpath('//video/@poster'):
             add(base, poster, 'images')
@@ -233,6 +239,11 @@ def audit(root, limits):
                     over=over, issues=dict(issues))
 
     paths = ('/' + f.relative_to(root).as_posix() for f in sorted(root.rglob('*.html')))
+    if routes is not None:
+        paths = [route + 'index.html' for route in routes]
+        for path in paths:
+            if not asset(path):
+                raise ValueError('Missing page: ' + path)
     pages = [page(path) for path in paths if asset(path)]
     if not pages:
         raise ValueError('No HTML found')

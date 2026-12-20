@@ -124,7 +124,10 @@
       r.unread=saved.has(r.url) && saved.get(r.url)!==r.version
     }
   }
-  if (typeof module!=='undefined') { module.exports={select,prepare,nearest,markFollowing,closestLabel}; return }
+  function staticSlice(search, params, scoped) {
+    return !search && [...params.keys()].every(k=>k==='page' || (scoped && k==='tab'))
+  }
+  if (typeof module!=='undefined') { module.exports={staticSlice,select,prepare,nearest,markFollowing,closestLabel}; return }
 
   const $ = sel=>document.querySelector(sel)
   const fa = document.documentElement.lang==='fa'
@@ -727,6 +730,8 @@
     return
   }
   p=params()
+  // Plain paging already has an ordered HTML slice. Keep interactive queries
+  // on the full index so filters and search still cover every page.
   decorate()
   json(base+'labels.json').then(data=>{
     cfg=data
@@ -767,6 +772,7 @@
       if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
       // A plain visit to a scoped tab or page needs only its static slice.
       if (scoped && !location.search && !a.search && !rows) return
+      if (!rows && !a.search && staticSlice(location.search,p,scoped) && a.closest('.item-pages,.item-jump')) return
       if (a.dataset.tab) {
         e.preventDefault()
         navigate(changed('tab',a.dataset.tab))
@@ -780,7 +786,7 @@
       }
     })
     window.addEventListener('popstate',()=>{ p=params(); sync(); refresh() })
-    if (location.search || (root.dataset.query && (!scoped || [...p.keys()].some(k=>!['tab','page'].includes(k))))) refresh()
+    if (!staticSlice(location.search,p,scoped)) refresh()
     root.dataset.ready='true'
   })
 })()

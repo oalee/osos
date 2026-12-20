@@ -147,11 +147,12 @@ def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False
 <a href="{links['decision_open']}">{fmt(form['off_why'])}</a></div>
 <template id="join-errors">{errors}</template><div role="status"></div>
 <a href="{links['conduct']}">{fmt(t['rules_note'])}</a></section>"""
+    font = '<link rel="stylesheet" href="/assets/vazirmatn.css">' if fa else ''
     return f"""<!doctype html>
 <html lang="{lang}" dir="{direction}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{fmt(t['title'])}</title><link rel="alternate" hreflang="{other}" href="/{other}/contribute/">
-<link rel="stylesheet" href="/assets/vazirmatn.css">
+{font}
 <link rel="stylesheet" href="/en/_app/shell.css">
 <link rel="stylesheet" href="/en/_app/contribute.css">
 <script defer src="/en/_app/contribute.js"></script></head><body>
