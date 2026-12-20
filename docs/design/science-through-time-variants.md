@@ -4,8 +4,12 @@
 
 In a build with `OSOS_TIME_VIEW=1`, open `/en/science-through-time/` or
 `/fa/science-through-time/`. Use **Versions → Try another design** or the
-disclosure above the title. Lanes opens first. A choice is remembered on
-this device. For a direct link append `design/tree/`, `design/lanes/` or
+disclosure above the title. The author chose Tree and Story on 20 December.
+The English main page always opens Tree, even after a visit to a trial.
+**Story** beside the title opens guided readings when `OSOS_TIME_STORY=1`.
+**Back to Tree** returns to the current moment. **Dated list** on Tree and
+**All dates** in Story lead to the chronological accounts. Lanes and Metro
+remain design trials. For a direct link append `design/tree/`, `design/lanes/` or
 `design/metro/` to either base address.
 
 | Design | Try this | What you can see | Tradeoff |
@@ -43,6 +47,5 @@ native touch and the site's Farsi font separately before release.
 
 ## Decisions for the author
 
-Keep the timeline off pending source, language and usability review. Choose
-whether to keep a design as the default after comparing the three.
+The choice of views is settled.
 [Preference notes](variants.md#decisions-for-the-author) remain off.

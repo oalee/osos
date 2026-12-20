@@ -34,9 +34,9 @@ E = lambda s: html.escape(str(s), quote=True)
 MAP_TEXT = {
     "en": dict(
         subject="Subject", all="All subjects", earlier_btn="Earlier", later_btn="Later",
-        first="Earliest", last="Latest", fit="All time", map_tab="Map", list_tab="List", math="Math & computing", sky="Sky & physics",
+        first="Earliest", last="Latest", fit="All time", map_tab="Map", list_tab="Dated list", math="Math & computing", sky="Sky & physics",
         matter="Matter", earth="Earth", life="Life & medicine", sharing="Sharing & review",
-        instruction="Pick a name to trace an idea. Zoom for more.",
+        instruction="Choose a name to follow an idea. Use + to see more names.",
         forward="Follow this idea", back="Earlier connections", same="At the same time",
         latest_help="Latest moment in each subject. Pick a name to trace it back.",
         dragging="Drag to move. Pinch or use + and − to zoom.",
@@ -270,14 +270,16 @@ def page(d, lang, *, suffix="", design="lanes", guide=""):
     <button class="tv-tab" data-view="time" aria-pressed="true">{E(ui.get("map_tab", W["tab_time"]))}</button>
     <button class="tv-tab" data-view="list" aria-pressed="false">{E(ui.get("list_tab", W["tab_list"]))}</button>
   </div>"""
+    story = ""
     if design in ("tree", "lanes") and time_story.enabled(d, lang):
-        tabs = (f'<div class="tv-views">{tabs}<a class="tv-story" href="/{lang}/{SLUG}/design/story/">'
-                f'{E(time_story.WORDS[lang]["name"])}</a></div>')
+        story = (f'<a class="tv-story" href="/{lang}/{SLUG}/design/story/">'
+                f'{E(time_story.WORDS[lang]["name"])}</a>')
     hero = f"""
 <header class="tv-hero">
   <h1>{E(W["h1"])}</h1>
-  {tabs}
+  {story or tabs}
 </header>
+{tabs if story else ""}
 """
     options = "".join(f'<option value="{E(l["id"])}">{E(l["short"])}</option>' for l in data["lanes"])
     frontier = ""

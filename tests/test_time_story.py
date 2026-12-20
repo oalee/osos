@@ -32,6 +32,18 @@ class Stories(unittest.TestCase):
         cls.doc = BeautifulSoup(cls.files[STORY], "html.parser")
         cls.lanes = BeautifulSoup(cls.files[LANES], "html.parser")
 
+    def test_main_tree_and_visible_story(self):
+        page = BeautifulSoup(self.files[BASE_URL], "html.parser")
+        self.assertTrue(page.select_one('#tv[data-design="tree"]'))
+        self.assertTrue(page.select_one('.ob-design[data-fixed-default]'))
+        link = page.select_one("header.tv-hero > a.tv-story")
+        self.assertEqual(link["href"], STORY)
+        self.assertIn("Story", link.get_text())
+        self.assertFalse(link.has_attr("hidden") or link.find_parent(hidden=True))
+        self.assertFalse(link.find_parent("details"))
+        self.assertEqual(page.select_one('[data-view="list"]').text, "Dated list")
+        self.assertEqual(self.doc.select_one(".ts-exit").text, "Back to Tree")
+
     def test_trial_gate(self):
         with patch.dict(os.environ):
             os.environ.pop("OSOS_TIME_STORY", None)
@@ -194,7 +206,11 @@ def browser():
             page = engine.new_page(viewport=dict(width=width, height=height), reduced_motion="reduce")
             page.route("**/*", local)
             page.goto("https://fixture.invalid" + BASE_URL)
-            page.locator(".tv-story").click()
+            assert page.locator('#tv[data-design="tree"]').is_visible()
+            link = page.locator(".tv-story")
+            assert link.is_visible() and link.bounding_box()["height"] >= 44
+            link.focus()
+            page.keyboard.press("Enter")
             page.locator(".ts-ready").wait_for()
             for s, choice in enumerate(page.locator(".ts-nav a").all()):
                 if width == 375:

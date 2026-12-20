@@ -9,13 +9,13 @@ html[lang=fa] .tv-page{font-family:Vazirmatn,Tahoma,system-ui,sans-serif}
 .tv-hero h1{font-size:clamp(25px,3vw,36px);line-height:1.25;margin:0;letter-spacing:-.025em}
 html[lang=fa] .tv-hero h1{letter-spacing:normal}
 .tv-tabs{gap:8px}
-.tv-views,.tv-story{display:flex;align-items:center}
-.tv-story{margin-inline-start:8px;padding:4px 12px;min-height:44px;background:var(--accent-bg);color:var(--accent);border-radius:8px;font-size:15px;font-weight:650;text-decoration:none}
-.tv-story:hover{text-decoration:underline}
+.tv-story{display:inline-flex;align-items:center;padding:4px 16px;min-height:44px;background:var(--accent);color:var(--panel);border-radius:8px;font-size:15px;font-weight:650;text-underline-offset:3px}
+.tv-story:hover{text-decoration-thickness:2px}
+.tv-page .ob-design>summary span{display:inline-block}
 .tv-tab{border:0;border-bottom:2px solid transparent;color:var(--muted);background:none;font-size:15px;padding:6px}
 .tv-tab[aria-pressed=true]{color:var(--accent);border-color:currentColor;font-weight:650}
 .tv-hint,.tv-legend,.tv-draft,.tv-foot,.tv-stress{color:var(--muted);font-size:15px;margin:0}
-.tv-hint{margin-bottom:14px}
+.tv-hint{margin:6px 0 14px}
 .tv-field{gap:10px;font-size:14px;color:var(--muted)}
 .tv-subject,.tv-tool{border:1px solid var(--muted);border-radius:8px;background:var(--panel);color:var(--text);min-height:44px}
 .tv-subject{font:inherit;font-weight:bold;font-size:16px;padding:4px 10px;max-width:100%}
@@ -158,7 +158,7 @@ html[dir=rtl] .tv-eh{letter-spacing:0;text-transform:none;font-size:16px}
 @media (max-width:760px){
   .tv-page{padding-inline:12px}
   .tv-hero{margin:4px 0;gap:4px}
-  .tv-hint{font-size:13px;margin-bottom:8px}
+  .tv-hint{font-size:14px;margin-bottom:8px}
   .tv-field{display:block;font-size:0;width:50%}
   .tv-subject{padding:3px;font-size:16px;width:100%}
   .tv-tool span{display:none}
@@ -167,13 +167,16 @@ html[dir=rtl] .tv-eh{letter-spacing:0;text-transform:none;font-size:16px}
   .tv-tools .tv-tool:nth-child(2){margin-right:2px}
   .tv-hero h1{font-size:clamp(18px,5.25vw,24px)}
   .tv-tabs{gap:2px}
-  .tv-tab{padding:4px}
+  .tv-tab{padding:4px 10px}
+  .tv-story{padding:4px 12px}
   .tv-main{margin-inline:-12px}
   .tv-left{padding:6px 12px 0;border-radius:0;border-inline:none}
   .tv-top{gap:4px;padding-bottom:5px;margin-bottom:0}
   .tv-range{font-size:13px;max-width:47%;text-align:end}
   .tv-ends .tv-place{font-size:13px}
-  .tv-ends{font-size:12px}
+  .tv-ends{font-size:13px}
+  .tv-ends .tv-first,.tv-ends .tv-last{flex:none}
+  .tv-ends .tv-place{overflow-wrap:anywhere}
   .tv-below{gap:0 10px}
   .tx-today{gap:10px}
   .tv-below a{font-size:13px}

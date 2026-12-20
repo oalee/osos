@@ -1,5 +1,7 @@
 # Science through time: the time view of the knowledge graph
 
+> **20 December 2026** · The author chose Tree as the opening map and Story for guided reading. This document records the original Lanes prototype, now a design trial alongside Metro. See [current views](science-through-time-variants.md).
+
 AI draft (claude-fable-5-2, 2026-12-18), not reviewed by a person. Design and working prototype. Nothing here is linked from the
 navigation, and nothing on the landing page or in a video was changed.
 

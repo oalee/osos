@@ -15,13 +15,14 @@ WORDS = {
 }
 
 
-def pages(base, lang, designs, render, *, default=None):
+def pages(base, lang, designs, render, *, default=None, chosen_labels=None):
     """Yield (URL, HTML) for the ordinary page and each named trial.
 
     designs maps public slugs to localized (title, one-line description) pairs.
     render(name, url) returns a complete document, with a <main> and </head>.
     A normal indexable page uses a None key. A prototype may set default to
     one of its named trials, so even the base URL is marked as a trial.
+    chosen_labels names adopted views and keeps the base route stable after a trial.
     """
     if not re.fullmatch(r"/" + lang + r"/(?:[a-z0-9][a-z0-9-]*/)*", base):
         raise ValueError("Expected a localized page directory")
@@ -49,12 +50,16 @@ def pages(base, lang, designs, render, *, default=None):
             query = urlencode(dict(lang=lang, do="preference", on=routes[current]))
             links.append(f'<a href="/say?note&amp;{escape(query)}">{note}</a>')
         label = f"{trial} · {title}" if current else title
-        control = (f'<details class="ob-design" data-base="{base}">'
+        fixed = ' data-fixed-default' if chosen_labels else ''
+        page_title = f"{title} · {trial}"
+        if chosen_labels and current in chosen_labels:
+            label = page_title = escape(chosen_labels[current])
+        control = (f'<details class="ob-design" data-base="{base}"{fixed}>'
                    f'<summary><strong>{label}</strong> <span>{switch}</span></summary>'
                    f'<nav class="ob-designs" aria-label="{switch}">{"".join(links)}</nav></details>')
         doc = doc[:main.end()] + control + doc[main.end():]
         if current:
             if 'name="robots" content="noindex"' not in doc:
                 doc = doc.replace("</head>", '<meta name="robots" content="noindex">\n</head>', 1)
-            doc = doc.replace("</title>", f" · {title} · {trial}</title>", 1)
+            doc = doc.replace("</title>", f" · {page_title}</title>", 1)
         yield url, doc
