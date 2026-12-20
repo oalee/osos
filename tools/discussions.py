@@ -23,6 +23,7 @@ No record, person or address is named in this code.
 """
 import difflib, glob, json, os, re, subprocess, sys
 import yaml
+from study_words import OLD_LABEL, public_subject
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = "site/map/discussions.yml"
@@ -91,12 +92,35 @@ def anchor(ts):
     return "t-" + ts.replace(":", "-")
 
 
+def public_log():
+    """Omit whole messages, preserving their timestamps and the source log."""
+    def message(match):
+        if OLD_LABEL.search(match[2]):
+            return match[1] + "> [message omitted]\n"
+        return match[0]
+    return re.sub(r"^(\*\*%s\*\*\n\n)((?:>.*\n?)+)" % TS, message, read(LOG), flags=re.M)
+
+
+def public_trail(data):
+    """Filter the JSON export only, leaving the quoted record intact."""
+    import copy
+    result = copy.deepcopy(data)
+    for discussion in result["discussions"]:
+        for step in discussion["steps"]:
+            for key in ("quote", "said_in_full"):
+                if OLD_LABEL.search(step.get(key, "")):
+                    del step[key]
+            if step["type"] == "commit" and "text" in step:
+                step["text"] = public_subject(step["text"])
+    return result
+
+
 def log_page():
-    """the public log as one readable page, a place to land on for every message (same words as the file, nothing added)"""
+    """the public log as one readable page, retaining anchors for omitted messages"""
     import html
     rows = []
     seen = {}
-    for m in re.finditer(r"^\*\*(%s)\*\*\n\n((?:>.*\n?)+)" % TS, read(LOG), re.M):
+    for m in re.finditer(r"^\*\*(%s)\*\*\n\n((?:>.*\n?)+)" % TS, public_log(), re.M):
         said = "\n".join(l[1:].strip() for l in m.group(2).strip().split("\n")).strip()
         key = anchor(m.group(1))
         seen[key] = seen.get(key, 0) + 1
@@ -119,7 +143,7 @@ article:target{border-color:var(--a);background:var(--as);box-shadow:0 0 0 2px v
 time{display:block;font-size:.78rem;color:var(--m)}p{margin:.2rem 0 0;overflow-wrap:anywhere}.omitted p{color:var(--m);font-style:italic}
 </style></head><body><main>
 <h1>The author's instructions, word for word</h1>
-<p class="lead">Every message the author typed to the AI coordinator while building OSOS, in order, spelling kept. Messages about the author's private life, and political statements that name their targets, are left out and marked. <a href="direction.md">The same text as a file</a></p>
+<p class="lead">The author’s instructions in order, with spelling preserved. Omitted messages are marked. <a href="direction.md">The same text as a file</a></p>
 ROWS
 </main></body></html>
 """
@@ -427,8 +451,10 @@ def main(argv):
         dist = argv[argv.index("--json") + 1]
         os.makedirs(os.path.join(dist, "api"), exist_ok=True)
         with open(os.path.join(dist, "api", "discussions.json"), "w", encoding="utf-8") as f:
-            json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+            json.dump(public_trail(data), f, ensure_ascii=False, separators=(",", ":"))
         os.makedirs(os.path.join(dist, "provenance-files"), exist_ok=True)
+        with open(os.path.join(dist, "provenance-files", "direction.md"), "w", encoding="utf-8") as f:
+            f.write(public_log())
         with open(os.path.join(dist, "provenance-files", "direction.html"), "w", encoding="utf-8") as f:      # the page the steps link to
             f.write(log_page())
     print(line + " -> " + OUT)
