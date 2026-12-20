@@ -15,12 +15,12 @@ projects:
     lead: true
     question: {en: "What patterns of propaganda appeared during Woman Life Freedom?"}
     request: check
-    study_status: {en: "2023 thesis finished · Paper under revision"}
+    study_status: {en: "Initial study finished · Paper under revision"}
     lead_line: "a paper under revision"
     # Exact matches only, so changed study wording cannot inherit an old translation.
     lead_fa:
       "a paper under revision": "مقاله در حال بازنگری است"
-      "Thesis finished": "پایان‌نامه تکمیل شد"
+      "Initial study finished": "مطالعهٔ اولیه تکمیل شد"
       "Method being revised": "روش پژوهش در حال بازنگری است"
       "Reviewed by others": "بازبینی دیگران"
       "Initial study": "مطالعهٔ اولیه"
