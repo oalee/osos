@@ -15,7 +15,7 @@ Translations are gettext PO files stored in Git, one per page and language, in `
 
 ## Farsi (fa)
 
-Whole language: 4588 sentences translated (4483 of them AI drafts not yet reviewed by a person, 105 reviewed), 265 fuzzy, 2173 untranslated.
+Whole language: 4588 sentences translated (4483 of them AI drafts not yet reviewed by a person, 105 reviewed), 265 fuzzy, 2172 untranslated.
 
 | Page | Translated / fuzzy / untranslated | AI draft | Reviewed |
 | --- | --- | --- | --- |
@@ -179,7 +179,7 @@ Whole language: 4588 sentences translated (4483 of them AI drafts not yet review
 | [vision.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/vision.po) | 40 / 2 / 4 | 40 | 0 |
 | [roadmap.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/roadmap.po) | 49 / 0 / 1 | 49 | 0 |
 | [start-a-project.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/start-a-project.po) | 36 / 0 / 0 | 36 | 0 |
-| [contribute.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/contribute.po) | 49 / 0 / 2 | 49 | 0 |
+| [contribute.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/contribute.po) | 49 / 0 / 1 | 49 | 0 |
 | [code-of-conduct.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/code-of-conduct.po) | 39 / 0 / 0 | 39 | 0 |
 | [governance.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/governance.po) | 28 / 0 / 0 | 28 | 0 |
 | [how-it-works.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/how-it-works.po) | 55 / 10 / 13 | 55 | 0 |

@@ -119,7 +119,7 @@ class Login(unittest.TestCase):
                 check.assert_called_once()
                 with accounts.connect(write=True) as db:
                     self.assertFalse(db.execute("SELECT 1 FROM sessions").fetchone())
-                    db.execute("UPDATE credentials SET password='original'")
+                    db.execute("UPDATE credentials SET password=?", ("original",))
                     db.execute("UPDATE accounts SET disabled=0,deleted=0,pending=0,login_name='pen'")
                     db.execute("UPDATE grants SET profile=json_set(profile,'$.revoked',0,'$.expires',NULL)")
                     db.execute("DELETE FROM attempts")
