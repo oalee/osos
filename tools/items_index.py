@@ -539,6 +539,7 @@ def document(lang, title, body, mirror=None):
 
 NEEDS = dict(sources='Sources', view='A view', proposal='A proposal', check='A check by a person',
              fa='A Farsi text', owner='An owner')
+ANSWERS = dict(draft='Draft answer',reviewed='Checked by a person',none='No answer yet')
 SORT_WORDS = dict(active='Recent', discussed='Most discussed', help='Needs help',
                   new='Newest', old='Oldest', linked='Most linked')
 SORTS = tuple(SORT_WORDS)
@@ -589,6 +590,20 @@ def byline(r, lang):
     return r['writer']+' ('+label(lang,'AI')+')' if r['writer'] else ''
 
 
+def eligibility(gap):
+    if gap == 'sources' and 'source' in live_kinds():
+        return 'Open'
+    if gap in ('check','fa'):
+        return 'By invitation'
+    return 'Not open yet'
+
+
+def need_label(gap, lang):
+    if gap=='check' and lang=='en':
+        return label(lang,'Needs review')
+    return label(lang,'Needs')+' '+label(lang,NEEDS[gap]).lower()
+
+
 def render_row(r, lang, pinned=False):
     def tr(word):
         return esc(label(lang,word))
@@ -602,9 +617,17 @@ def render_row(r, lang, pinned=False):
     meta = []
     if r['counts']['replies']:
         meta.append(f'{tr("Replies")} {number(r["counts"]["replies"],lang)}')
-    if r['state'] in ('open','active') and r['needs']:
+    info = ''
+    if r['kind']=='question' and not fa:
+        answer = tr(ANSWERS[r['review'] if r['counts']['answers'] else 'none'])
+        info = f'<p class="answer-state">{answer}</p>'
+    if r['kind']=='problem' and not fa and r['state'] in ('open','active') and r['needs']:
+        info = '<ul class="row-needs">'+''.join(
+            f'<li><strong>{esc(need_label(gap,lang))}</strong> · {tr(eligibility(gap))}</li>'
+            for gap in r['needs'])+'</ul>'
+    elif r['state'] in ('open','active') and r['needs']:
         first = r['needs'][0]
-        need = tr('Needs review') if first=='check' and not fa else tr('Needs')+' '+tr(NEEDS[first]).lower()
+        need = esc(need_label(first,lang))
         if len(r['needs'])>1:
             more = ('، ' if fa else ', ')+tr(NEEDS[r['needs'][1]]).lower()
             need += f'<span class="extra-need">{more}</span>'
@@ -615,12 +638,20 @@ def render_row(r, lang, pinned=False):
     pin = '<small>'+tr('Pinned by the steward')+'</small>' if pinned else ''
     return (f'<li class="item-row">{mark(r,lang)}<div>{pin}<h2><a href="{href(r,lang)}" dir="auto">{title}</a></h2>'
             f'<p class="item-summary" dir="auto">{summary}</p>'
-            f'<div class="item-meta">{" · ".join(meta)}</div></div></li>')
+            f'{info}<div class="item-meta">{" · ".join(meta)}</div></div></li>')
+
+
+def list_tabs(kind):
+    if kind=='question':
+        return ('open','answered',*TABS[1:])
+    return TABS
 
 
 def tabs_for(r, cutoff, today):
     opened = r['state'] in ('open','active')
     yield 'open' if opened else 'closed'
+    if r['kind']=='question' and r['counts']['answers']:
+        yield 'answered'
     if opened and r['needs']:
         yield 'help'
     if opened and cutoff <= (r['created'] or '') <= today:
@@ -709,10 +740,15 @@ def lists(dist, rows, lang, name, totals, preview=False):
     cutoff = str(today-timedelta(days=CONFIG['recent_days']-1))
     choices = options(rows,lang)
     sort = {k:tr(v) for k,v in SORT_WORDS.items()}
-    tab_words = {k:browse_ui.tab_label(lang,name,k) for k in TABS}
-    tab_urls = {k:base if k=='open' else directory+'tab/'+k+'/' for k in TABS}
+    view_tabs = list_tabs(LISTS[name])
+    tab_words = {k:browse_ui.tab_label(lang,name,k) for k in view_tabs}
+    tab_urls = {k:base if k=='open' else directory+'tab/'+k+'/' for k in view_tabs}
     header = browse_ui.heading(lang,name,totals)
-    intro = browse_ui.static_guide(lang,name,rows,choices)
+    example = ''
+    if name=='ideas':
+        idea = next((r for r in rows if r['url']==browse_ui.EXAMPLE_IDEA),None)
+        example = browse_ui.example(lang,idea)
+    intro = browse_ui.static_guide(lang,name,rows,choices,has_example=bool(example))
     finder = browse_ui.finder(lang,name) if has_rows else ''
     footer = ''
     words = problems.words(lang)['list']
@@ -742,12 +778,17 @@ def lists(dist, rows, lang, name, totals, preview=False):
     phrases.update(noReplies=tr(NO_REPLIES),noNeeds=tr(NO_NEEDS),needsReview=tr('Needs review'))
     cfg = dict(words=phrases,tabs=tab_words,empty={k:tr(v) for k,v in EMPTY.items()},sort=sort,
                choices=choices,states={k:tr(v) for k,v in STATES.items()},cutoff=cutoff,today=str(today))
+    if name=='questions':
+        cfg['answers'] = {key:tr(text) for key,text in ANSWERS.items()}
+        cfg['empty']['answered'] = tr('Nothing matches these filters.')
+    if name=='problems':
+        cfg['requests'] = {gap:dict(need=need_label(gap,lang),access=tr(eligibility(gap))) for gap in NEEDS}
     cfg['counts'] = {}
     tools = ''
     if has_rows:
         tools = browse_ui.filters(lang,choices,base,base+'?map=1')
         tools += f'<a class="browse" href="{directory}">{tr("All filters" if lang == "en" else "Browse by")}</a>'
-    by_tab = {k:[] for k in TABS}
+    by_tab = {k:[] for k in view_tabs}
     buckets = defaultdict(list)
     for r in rows:
         for t in tabs_for(r,cutoff,str(today)):
@@ -786,7 +827,7 @@ def lists(dist, rows, lang, name, totals, preview=False):
         total = len(group)
         current = params or ({} if tab=='open' else {'tab':tab})
         tabs = ''.join(f'<a data-tab="{k}" href="{links[k]}"'+(' aria-current="page"' if k==tab else '')+
-                       ('' if show_tab(k,current_counts) else ' hidden')+f'>{tab_words[k]} <span>{number(current_counts[k],lang)}</span></a>' for k in TABS)
+                       ('' if show_tab(k,current_counts) else ' hidden')+f'>{tab_words[k]} <span>{number(current_counts[k],lang)}</span></a>' for k in view_tabs)
         guide = intro if not current else ''
         area,topic = current.get('area',''),current.get('topic','')
         place = choices.get('topic',{}).get(topic,'')
@@ -812,7 +853,7 @@ def lists(dist, rows, lang, name, totals, preview=False):
                             markup[r['id']]
                             for r in group[start:start+SIZE])
             shown = tr('{a} to {b} of {n}').format(a=number(start+1,lang),b=number(min(start+SIZE,total),lang),
-                                                    n=number(total,lang)) if total else tr(EMPTY[tab])
+                                                    n=number(total,lang)) if total else cfg['empty'][tab]
             if not start and group:
                 shown += browse_ui.order_note(lang,current.get('sort'),group[0])
             bar = browse_ui.result_bar(lang,shown,page(n-1) if start else '',
@@ -821,7 +862,8 @@ def lists(dist, rows, lang, name, totals, preview=False):
                        f'<ol class="item-list" start="{start+1}">{chunk}</ol><div id="paging">'+
                        pages_nav(n,(total+SIZE-1)//SIZE,page,lang)+'</div>'+subscriptions+footer)
             layout = browse_ui.layout(lang,results,guide if not start or topic else '',
-                                      shortcuts if not current and not start else '',bool(area or topic))
+                                      shortcuts if not current and not start else '',bool(area or topic),
+                                      example if not current and not start else '')
             body = f'<div data-base="{base}" data-query="{esc(query)}">{page_header}{finder}{layout}</div>'
             mirror = page(n).replace(base,'/'+('en' if lang=='fa' else 'fa')+'/'+name+'/')
             write(dist,page(n),document(lang,title,body,mirror))
@@ -829,7 +871,9 @@ def lists(dist, rows, lang, name, totals, preview=False):
     for t,group in by_tab.items():
         pages(order(group,'active',t,t=='open'),tab_urls[t],t)
     browse = ''
-    for key in ('open','closed'):
+    for key in view_tabs:
+        if key not in ('open','answered','closed'):
+            continue
         pages_count = (counts[key]+SIZE-1)//SIZE
         browse += '<h2>'+tab_words[key]+'</h2>'+anchor(tab_urls[key],tab_words[key])
         browse += ' '.join(anchor(tab_urls[key]+f'page/{i}/',number(i,lang)) for i in range(2,pages_count+1))
@@ -849,6 +893,14 @@ def lists(dist, rows, lang, name, totals, preview=False):
             links = dict(tab_urls,open=url)
             if tab_counts['closed']:
                 links['closed'] = url+'closed/'
+            if tab_counts['answered']:
+                links['answered'] = url+'tab/answered/'
+                answered = [r for r in subset if r['counts']['answers']]
+                if key=='sort':
+                    answered = order(answered,value)
+                pages(answered,links['answered'],'answered',dict(selected,tab='answered'),
+                      tr(key)+' · '+text,tab_counts,links)
+            if tab_counts['closed']:
                 closed = [r for r in subset if r['state'] in ('done','aside')]
                 if key=='sort':
                     closed = order(closed,value)
@@ -871,12 +923,12 @@ def lists(dist, rows, lang, name, totals, preview=False):
                 params['topic'] = topic
                 caption += ' / '+choices['topic'][topic]
                 path += 'topic/'+topic+'/'
-            groups = {t:[] for t in TABS}
+            groups = {t:[] for t in view_tabs}
             for r in subset:
                 for t in tabs_for(r,cutoff,str(today)):
                     groups[t].append(r)
             tab_counts = {k:len(v) for k,v in groups.items()}
-            links = {k:path+('' if k=='open' else 'closed/' if k=='closed' else 'tab/'+k+'/') for k in TABS}
+            links = {k:path+('' if k=='open' else 'closed/' if k=='closed' else 'tab/'+k+'/') for k in view_tabs}
             for t,part in groups.items():
                 pages(order(part,'active',t),links[t],t,params if t=='open' else dict(params,tab=t),
                       caption,tab_counts,links)
@@ -902,9 +954,10 @@ def item_page(dist,r,d,lang,source,discuss=False):
         return ('<details class="part"'+(' open' if opened else '')+'><summary>'+tr(title)+suffix+
                 '</summary>'+content+'</details>')
     kind = r['kind']
-    # QuestionPage already owns the title, review badge, answer and feedback link.
+    # Q&A and research templates own the heading and answer before the shared tools.
     slot = '<div id="question-tools">'
     reader_question = lang == 'en' and kind == 'question' and slot in source
+    paper_question = reader_question and r['url'].startswith('/en/questions/research/')
     name = kind+'s' if kind in LISTS.values() else 'ideas'
     title = local(r,'title',lang)
     base = f'/{lang}/{name}/'
@@ -928,16 +981,14 @@ def item_page(dist,r,d,lang,source,discuss=False):
     needs = ''
     gaps = r['needs'] if r['state'] in ('open','active') else []
     for gap in gaps:
-        mode = 'Not open yet' if gap in ('owner','view','proposal') else 'By invitation'
-        if gap == 'sources':
-            mode = 'Open' if 'source' in live_kinds() else 'Not open yet'
+        mode = eligibility(gap)
         needs += '<li>'+anchor(contribution_link(lang, intents[gap], url),label(lang,NEEDS[gap]))+' · '+tr(mode)+'</li>'
     if needs:
         needs = f'<details id="needs" open><summary>{tr("Needs")}</summary><ul>{needs}</ul></details>'
     help_available = set(gaps)-{'owner','view'}
     actions = ('<div class="actions">'+anchor('#needs',label(lang,'Help with this '+kind)) if help_available
                else '<div class="actions">'+anchor(contribute,label(lang,'How to take part')))
-    if help_available and not reader_question:
+    if help_available and (not reader_question or paper_question):
         action = 'unclear' if kind == 'question' else 'error'
         actions += ' ' + anchor(contribute, status_page.words()[lang]['forms']['note']['h'][action])
     if kind in LISTS.values():
@@ -961,14 +1012,16 @@ def item_page(dist,r,d,lang,source,discuss=False):
         words = problems.words(lang)
         overview += '<ol class="steps">'
         for key,(status,count) in d['steps'][lang].items():
-            text = words['stations'][key]['name']+' · '+words['mark'][status]
-            if count:
+            station = words['stations'][key]['name']
+            heading = anchor('#'+key,station) if source and status!='empty' else esc(station)
+            text = ' · '+words['mark'][status]
+            # Empty stages can still have a count of suggested positions.
+            if count and (status!='empty' or lang!='en' or (key=='views' and r['counts']['positions'])):
                 text += ' · '+(number(count,lang).replace(',', '،') if lang=='fa' else count)
             for gap,step in [('sources','known'),('view','views'),('proposal','proposals')]:
                 if gap in gaps and key==step:
                     text += ' · '+tr('Needs')+' '+tr(NEEDS[gap]).lower()
-            opener = anchor('#'+key,label(lang,'Open')) if source else ''
-            overview += '<li>'+esc(text)+' '+opener+'</li>'
+            overview += '<li>'+heading+esc(text)+'</li>'
         overview += '</ol>'
     else:
         text = d['body'] if lang=='en' else d.get('body_fa',local(r,'summary',lang))
@@ -1014,7 +1067,7 @@ def item_page(dist,r,d,lang,source,discuss=False):
     area = anchor(area_url, label(lang, r['area'])) if reader_question else tr(r['area'])
     for key,value in [('Status',esc(standing(r,lang))),('Owner',tr(role)),('Area',area),
                       ('Topics',' · '.join(map(tr,r['topics']))),('Languages',' · '.join(map(tr,r['languages']))),
-                      ('Cite as',anchor(url,title))]:
+                      ('Cite as',anchor(url,label(lang,'Link to this question') if paper_question else title))]:
         if value:
             side += f'<dt>{tr(key)}</dt><dd>{value}</dd>'
     side += '</dl>'

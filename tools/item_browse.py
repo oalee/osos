@@ -54,6 +54,8 @@ def words(lang):
 
 
 def tab_label(lang, name, key):
+    if lang == 'en' and key == 'answered':
+        key = 'Has an answer'
     if lang == 'en' and key == 'open':
         key = {'ideas': 'Proposed or active', 'problems': 'Unresolved'}.get(name, key)
     return items.label(lang, key)
@@ -73,6 +75,8 @@ def heading(lang,name,totals,area='',topic=''):
         place = f'<nav class="crumbs" aria-label="{tr("Browse by")}">{trail}</nav>'
     title = esc(topic) if topic else tr(area or name)
     lead = '' if place else f'<p class="ol-lead">{tr(items.LEADS[name])}</p>'
+    if lang == 'en' and name == 'questions' and not place:
+        lead = f'<p class="list-help">{tr("Choose “Has an answer” to read answers to both open and closed questions.")}</p>'
     if lang == 'en' and name in ('ideas', 'problems'):
         text = ('Unresolved problems still need answers.' if name == 'problems'
                 else 'Ideas can lead to projects.')
@@ -95,7 +99,23 @@ def topic_links(lang,name,topics):
             +''.join(links)+'</nav>')
 
 
-def layout(lang,results,guide,topics='',area=False):
+EXAMPLE_IDEA = '/en/ideas/i-020/'
+
+
+def example(lang, row):
+    """Use only the public link recorded between the idea and its project."""
+    project = 'human-knowledge-tree'
+    if lang!='en' or not row or row['url']!=EXAMPLE_IDEA or project not in row['project']:
+        return ''
+    tr = words(lang)
+    title = tr('Project plan')+' · '+row['projects'][row['project'].index(project)]
+    return (f'<section class="start idea-example"><h2>{tr("Where to start")}</h2>'
+            f'<div>{title_link(row,lang)}'
+            f'<p>{tr("Before studying propaganda, start with cognitive biases. The project proposes links like this to show what to learn first.")}</p>'
+            +items.anchor(f'/{lang}/projects/{project}/',title)+'</div></section>')
+
+
+def layout(lang,results,guide,topics='',area=False,example_html=''):
     """Keep the directory beside the results. Only enhanced phones fold it."""
     tr = words(lang)
     side = ''
@@ -103,7 +123,7 @@ def layout(lang,results,guide,topics='',area=False):
         caption = tr('Topics' if area else 'Browse by area')
         side = (f'<details class="item-explore" open><summary>{caption}</summary>{guide}</details>')
     saved = f'<details class="saved" hidden><summary>{tr("On this device")}</summary></details>'
-    return (topics+f'<div class="item-layout"><aside>{side}{saved}</aside>'
+    return (topics+f'<div class="item-layout"><aside>{example_html}{side}{saved}</aside>'
             f'<div class="item-results">{results}</div></div>')
 
 
@@ -212,7 +232,7 @@ def collections(lang,name,lookup):
     return result
 
 
-def static_guide(lang,name,rows,choices,area='',topic=''):
+def static_guide(lang,name,rows,choices,area='',topic='',*,has_example=False):
     prefix = f'/{lang}/{name}/browse/'
     if area:
         prefix += 'area/'+area+'/'
@@ -229,7 +249,8 @@ def static_guide(lang,name,rows,choices,area='',topic=''):
                for v,n in sorted(buckets.items(),key=lambda x:(-x[1],natural(choices[key][x[0]])))]
     by_url = {} if area or topic else {r['url']:r for r in rows}
     compact = len(rows)<25 or bool(topic)
-    return guide(lang,name,entries,[] if compact else highlights(rows,area),area,
+    picks = [] if compact or has_example else highlights(rows,area)
+    return guide(lang,name,entries,picks,area,
                  None if area or topic else collections(lang,name,by_url.get),
                  prefix.removesuffix('topic/'),compact=compact,topics=bool(topic))
 
