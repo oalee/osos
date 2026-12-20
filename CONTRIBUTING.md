@@ -15,7 +15,7 @@ git clone https://ososcience.duckdns.org/git/osos/osos.git
 The GitHub mirror may lag behind upstream.
 
 ```sh
-git clone https://github.com/oalee/osos.git
+git clone https://ososcience.duckdns.org/git/osos/osos.git
 ```
 
 Choose a short branch name. Replace both example values with your public pen name and a non-identifying address. Commit metadata is public and a pen name cannot guarantee anonymity. These settings apply to this clone. Check both identities because environment variables can override them.

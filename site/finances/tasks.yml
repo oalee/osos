@@ -22,25 +22,25 @@ total:
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 994.8
-  ai_covered_eur: 916.44
+  ai_covered_usd: 997.01
+  ai_covered_eur: 918.48
   money_spent_eur_excl_server: 709.03
-  tokens: 2427936242
-  requests: 18123
+  tokens: 2437812249
+  requests: 18246
   server_eur: null
 reconciliation:
   ai_usage_yml:
-    requests: 18123
-    tokens: 2427936243
-    cost_usd: 994.8
+    requests: 18246
+    tokens: 2437812250
+    cost_usd: 997.01
     api_usd: 0
-    covered_usd: 994.8
+    covered_usd: 997.01
   tasks_yml:
-    requests: 18123
-    tokens: 2427936242
-    cost_usd: 994.8
+    requests: 18246
+    tokens: 2437812249
+    cost_usd: 997.01
     api_usd: 0.0
-    covered_usd: 994.8
+    covered_usd: 997.01
   match: true
   note: ai-usage.yml is written by `tokens`; a difference means the transcripts grew between the two runs. Run `tokens` then `tasks` together.
   author_minutes_total: 1056.7
@@ -219,6 +219,8 @@ reconciliation:
   - Integrate 8 READY Codex bundles
   - Integrate batch 11 and browser-test journey
   - Integrate batch 13 and rehearse opening
+  - Integrate batch 15 bundles
+  - Integrate batch 16 and rehearse step 1
   - Integrate batch 3 Codex bundles
   - Integrate batch 6 Codex bundles
   - Integrate batch 7 and run browser tests
@@ -318,13 +320,13 @@ projects:
 - tickets: 76
   author_minutes: 979.6
   author_eur: 527.56
-  tokens_total: 2304546509
-  requests: 17362.0
+  tokens_total: 2314422516
+  requests: 17485.0
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 955.91
-  ai_covered_eur: 880.61
+  ai_covered_usd: 958.12
+  ai_covered_eur: 882.65
   server_eur: null
   total_eur_excl_server: 667.56
   paid_by:
@@ -439,19 +441,19 @@ tasks:
   author_minutes: 617.0
   author_eur: 332.23
   tokens:
-    input: 5380
+    input: 5414
     cache_write_5m: 0
-    cache_write_1h: 4174261
-    cache_read: 370190211
-    output: 1198103
-  tokens_total: 375567955
-  requests: 2137.0
+    cache_write_1h: 4192895
+    cache_read: 373191208
+    output: 1207374
+  tokens_total: 378596891
+  requests: 2152.0
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 131.4157
-  ai_covered_eur: 121.0647
+  ai_covered_usd: 132.3505
+  ai_covered_eur: 121.9259
   list_usd_direct: 0.0
-  list_usd_coordinator_estimate: 131.4157
+  list_usd_coordinator_estimate: 132.3505
   server_eur: null
   agents: 0
   models:
@@ -2892,21 +2894,21 @@ tasks:
   author_minutes: 0.0
   author_eur: 0.0
   tokens:
-    input: 24118
-    cache_write_5m: 39398256
+    input: 24338
+    cache_write_5m: 39533234
     cache_write_1h: 0
-    cache_read: 1331914939
-    output: 11392389
-  tokens_total: 1382729702
-  requests: 11675
+    cache_read: 1338599307
+    output: 11419894
+  tokens_total: 1389576773
+  requests: 11783
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 643.9089
-  ai_covered_eur: 593.1911
-  list_usd_direct: 643.9089
+  ai_covered_usd: 645.1903
+  ai_covered_eur: 594.3715
+  list_usd_direct: 645.1903
   list_usd_coordinator_estimate: 0.0
   server_eur: null
-  agents: 267
+  agents: 269
   models:
   - claude-fable-5-2
   - claude-haiku-5-5
