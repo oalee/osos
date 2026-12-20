@@ -185,7 +185,7 @@ class Reader:
             if not items.show_tab(t,counts):
                 continue
             current = ' aria-current="page"' if tab==t else ''
-            tabs += f'<a href="{esc(url(tab=t))}"{current}>{tr(t)} <span>{items.number(n,lang)}</span></a>'
+            tabs += f'<a href="{esc(url(tab=t))}"{current}>{esc(ui.tab_label(lang,name,t))} <span>{items.number(n,lang)}</span></a>'
         top = f'<nav class="item-tabs" aria-label="{tr(name)}">{tabs}</nav>'
         total = counts[tab]
         shown = tr('{a} to {b} of {n}').format(a=items.number(start+1,lang),
@@ -211,7 +211,7 @@ class Reader:
                 shown = tr(items.EMPTY[tab])
             for t in ('open','closed'):
                 if counts[t]:
-                    shown += ' '+items.anchor(url(tab=t),tr('{n} matches in {tab}').format(n=items.number(counts[t],lang),tab=tr(t)))
+                    shown += ' '+items.anchor(url(tab=t),tr('{n} matches in {tab}').format(n=items.number(counts[t],lang),tab=ui.tab_label(lang,name,t)))
         grouped = 'map' in keep
         toggle = dict(keep)
         if grouped:
@@ -284,7 +284,10 @@ class Reader:
         url = base+'browse/area/'+area+'/'
         related = self.catalog.query(kind,{'area':[area]},lang)['rows'][:4]
         title = items.local(row,'title',lang)
-        body = (f'<nav class="item-back">{items.anchor(url,items.label(lang,area))}</nav>'
+        back = items.anchor(url,items.label(lang,area))
+        if lang == 'en':
+            back = f'<a href="{base}" data-return="{items.label(lang,"Back to results")}">{items.label(lang,name)}</a> · '+back
+        body = (f'<nav class="item-back">{back}</nav>'
                 f'<h1 class="ol-h1" dir="auto">{esc(title)}</h1>'
                 f'<p class="ol-lead" dir="auto">{esc(items.local(row,"summary",lang))}</p>'
                 f'<p>{esc(items.standing(row,lang))} · {esc(items.label(lang,row["review"]))}</p>'

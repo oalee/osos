@@ -52,7 +52,7 @@
   /* the Education page: the box searches lesson pages only and says where a hit sits in its path */
   if (D.mode === 'home') {
     var box = document.getElementById('lq'), hits = document.getElementById('lhits'), body = document.getElementById('lbody');
-    box.addEventListener('input', function () {
+    function findLesson() {
       var t = box.value.trim().toLowerCase(); hits.textContent = '';
       if (!t) { hits.hidden = true; body.hidden = false; return; }
       body.hidden = true; hits.hidden = false;
@@ -66,6 +66,14 @@
         hits.appendChild(el('li', {}, [el('a', { href: s.url + '?path=' + s.path, text: s.title }), el('span', { 'class': 'lmeta', text: ' ' + dg(fmt(tpl, { n: s.n, path: s.pathTitle, b: b })) })]));
       });
       if (!found.length && !pf.length) hits.appendChild(el('li', { 'class': 'lnone', text: W.no_hit }));
+    }
+    box.addEventListener('input', function () {
+      history.replaceState(Object.assign({}, history.state, {lesson: box.value}), '');
+      findLesson();
+    });
+    window.addEventListener('pageshow', function () {
+      box.value = (history.state || {}).lesson || '';
+      findLesson();
     });
     return;
   }

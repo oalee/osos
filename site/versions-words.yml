@@ -15,7 +15,7 @@ title_prefix:
 bar:
   viewing: {en: "You are viewing:", fa: "در حال دیدن:"}
   not_live: {en: "not the live site", fa: "نه سایت زندهٔ فعلی"}
-  back: {en: "Back to live", fa: "بازگشت به نسخهٔ زنده"}
+  back: {en: "Back to today’s site", fa: "بازگشت به نسخهٔ زنده"}
   all: {en: "All versions", fa: "همهٔ نسخه‌ها"}
   compare: {en: "Compare with live", fa: "مقایسه با نسخهٔ زنده"}
   whole_site: {en: "Whole site as of {x}", fa: "کل سایت در تاریخ {x}"}
@@ -36,7 +36,7 @@ page:
     en: "Open a page as it looks today, try an earlier version or compare two versions."
     fa: "هر صفحهٔ اصلی نسخه‌های خود را دارد: نسخهٔ زنده، نسخه‌های قدیمی‌تر و آزمایش‌ها. یکی را باز کنید تا امتحان کنید. نواری در هر نسخهٔ غیرزنده می‌گوید کجا هستید و شما را برمی‌گرداند. نسخه‌های کل سایت در پایان آمده‌اند."
   steward_line: 
-    en: "The author decides which experiments to adopt."
+    en: "The author is the steward who decides which experiments to adopt."
     fa: "درباره آزمایش‌های در انتظار تصمیم، فقط مسئول و روی رایانهٔ خودش تصمیم می‌گیرد. ببینید چه چیزی در انتظار است و چه تصمیم‌هایی گرفته شده است."
   dashboard_link: {en: "See pending and past decisions", fa: "چه چیزی در انتظار است و چه تصمیمی گرفته شده"}
   filter: {en: "Show", fa: "نمایش"}
@@ -108,7 +108,7 @@ compare:
   title: {en: "Compare versions", fa: "مقایسهٔ نسخه‌ها"}
   h1: {en: "Compare two versions", fa: "مقایسهٔ دو نسخه"}
   intro:
-    en: "Choose two versions of the same page. On a phone, switch between A, B and the list of changes."
+    en: "Choose two versions of the same page. Scroll each copy separately or select “Scroll together” on a larger screen. On a phone, switch between A, B and the changes."
     fa: "دو نسخه از یک صفحه، کنار هم، و واژه‌هایی که فرق دارند. هر دو نسخه‌ای را می‌شود مقایسه کرد: نسخهٔ زنده، نسخهٔ قدیمی یا یک آزمایش، حتی آزمایشی که در انتظار تأیید است یا رد شده است."
   page: {en: "Page", fa: "صفحه"}
   version_a: {en: "Version A", fa: "نسخهٔ الف"}
@@ -141,7 +141,7 @@ compare:
 history:
   h: {en: "History of the platform", fa: "تاریخچهٔ پلتفرم"}
   intro:
-    en: "Start with releases, named versions and merged changes, newest first. Where a copy is available, you can open it or compare it with today’s page."
+    en: "A commit records a change. A merge brings separate lines of work together. The newest releases, named versions and merges appear first. Where a copy is available, you can open it or compare it with today’s page."
     fa: "فهرست همهٔ تغییر‌ها، تازه‌ترین بالا. به‌طور پیش‌فرض آنچه منتشر شده و نسخه‌های نام‌دار را نشان می‌دهد. هر کارت تاریخ، کاری که انجام شد با واژه‌های ساده، صفحه‌هایی که تغییر کردند، و در صورت نگه‌داشتن آن لحظه به‌صورت نسخهٔ صفحه، پیوند امتحان یا مقایسه را نشان می‌دهد."
   every: {en: "Show every commit", fa: "نمایش همهٔ تغییر‌ها"}
   fewer: {en: "Show releases, named versions and merges", fa: "فقط منتشرشده‌ها"}

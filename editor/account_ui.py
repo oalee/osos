@@ -314,6 +314,12 @@ def page(request, route, store, api_error):
     fa = parse_qs(route.query).get("lang") == ["fa"]
     lang = "fa" if fa else "en"
     suffix = "?lang=fa" if fa else ""
+    theme = ""
+    if not fa and action in ("login", "signup", "recover"):
+        preference = parse_qs(route.query).get("theme")
+        if preference in (["dark"], ["light"]):
+            suffix = "?theme=" + preference[0]
+            theme = f' data-theme="{preference[0]}"'
     targets = parse_qs(route.query).get("next", [])
     target = destination(targets[0], "", store) if len(targets) == 1 else ""
     if not action and not target and len(targets) == 1 and COPY.fullmatch(targets[0]):
@@ -948,11 +954,17 @@ def page(request, route, store, api_error):
     main_attrs = ' class="feed-page"' if action == "following" else ""
     if action == "projects":
         main_attrs = ' class="projects"'
-    markup = f"""<!doctype html><html lang="{lang}" dir="{t('ltr','rtl')}"><head>
+    back = ""
+    if not fa and action in ("login", "signup", "recover"):
+        main_attrs = ' class="entry"'
+        if target.startswith("/en/"):
+            caption = t("Back to Papers") if target == "/en/papers/" else t("Back to the previous page")
+            back = f'<a class="entry-back" href="{esc(target)}">{caption}</a>'
+    markup = f"""<!doctype html><html lang="{lang}" dir="{t('ltr','rtl')}"{theme}><head>
 <meta charset="utf-8"><meta name="referrer" content="same-origin"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · OSOS</title><link rel="stylesheet" href="/account/style.css"></head>
 <body><header><a href="/{lang}/">OSOS</a>{navigation}{language_link}</header>
-<main{main_attrs}><h1>{title}</h1>{message}{body}</main></body></html>"""
+<main{main_attrs}>{back}<h1>{title}</h1>{message}{body}</main></body></html>"""
     request.send(400 if error else 200, markup.encode(), "text/html; charset=utf-8", headers)
 
 

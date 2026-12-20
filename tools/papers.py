@@ -3,6 +3,7 @@ from datetime import date
 from html import escape as esc
 from pathlib import Path
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -278,6 +279,13 @@ def review_line(paper, provenance):
             f'<p>{esc(paper["status"])}</p></details>')
 
 
+def participation_note(url):
+    if url != notes.PAPER or os.getenv('OSOS_PAPER_RULES') != '1':
+        return ''
+    return (f'<p class="rp-meta" data-pagefind-ignore>{esc(READING["context"])} '
+            f'{link("/en/contribute/#participation", READING["current"])}</p>')
+
+
 def hub(dist, slug, p, lang, videos, allowed, article="", changes=False):
     fa = lang == 'fa'
 
@@ -402,15 +410,17 @@ def hub(dist, slug, p, lang, videos, allowed, article="", changes=False):
 <a data-tab="read" aria-current="page" href="{target}">{esc(READING['read'])}</a>
 <details class="rp-contents"><summary>{esc(READING['contents'])}</summary><ol>{contents}</ol></details>
 <details class="rp-activity"><summary>{esc(READING['activity'])}</summary>
-<div>{activity}<a data-tab="versions" href="#paper-versions">Versions</a></div></details>
+<div>{activity}<a data-tab="versions" href="#paper-versions">{esc(READING['editions'])}</a></div></details>
 </nav>
 <div id="paper-versions"><span data-pdf="{pdf}">{esc(READING['untagged'])}</span></div>
+<p class="rp-editions">{esc(READING['citation_help'])}</p>
 <div id="paper-summary"><p class="rp-abstract" id="p-summary-1"><strong>In short</strong> {esc(p['summary'])}</p></div>
 <div class="rp-explore">
 <details class="rp-more"><summary>{esc(READING['formats'])}</summary>
 {chooser}</details>
 {follow}{twin_link}{accepted.removeprefix(' · ')}</div>
 <div id="paper-bar" data-paper="{esc(slug)}"><a class="rp-contribute" href="{improve}">{esc(READING['access'])}</a></div>
+{participation_note(p['url'])}
 </section><script defer src="/en/_app/papers.js"></script>'''
     return f'''<div id="paper-bar" data-paper="{esc(slug)}"><a class="rp-contribute" href="{improve}">{esc(entry['entry']['paper_bar'])}</a></div>
 <section class="rp-hub" lang="{lang}" dir="{tr('ltr','rtl')}">
@@ -562,6 +572,7 @@ def build(dist):
                 head, _ = split_front(text)
                 review = review_line(p, head.get('options', {}).get('provenance', {}))
                 info = (f'<div class="rp-back">{link("/en/papers/", READING["papers"])}'
+                        f'{link("/en/projects/", READING["projects"])}{link("/en/questions/", READING["questions"])}'
                         f'<p class="rp-type">{esc(p["type"])}</p></div>')
                 prefix = ''
             if source.suffix.lower() in ('.md', '.markdown'):

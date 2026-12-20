@@ -40,7 +40,7 @@ def filters(lang,choices,base,map_url,params=None,counts=None,hidden='',chips=''
         options += f'<option value="{key}"{selected}>{tr("Sort")} · {tr(label)}</option>'
     attr = f'data-reader="{total}"' if service else 'hidden'
     submit = f'<button type="submit">{tr("Show results")}</button>' if service else ''
-    return (f'<form {attr} class="item-filter" action="{base}">{hidden}'
+    return (f'<form {attr} class="item-filter" aria-label="{tr("Filter results" if lang == "en" else "Filter")}" action="{base}">{hidden}'
             f'<button type="button" class="mobile" id="filter">{tr("Filter")}</button>'
             f'<div id="options"><select aria-label="{tr("Sort")}" name="sort">{options}</select>{"".join(groups)}{submit}</div>'
             f'<a class="item-map" href="{esc(map_url)}" aria-label="{tr("List" if grouped else "Map of this selection")}">'
@@ -51,6 +51,12 @@ def filters(lang,choices,base,map_url,params=None,counts=None,hidden='',chips=''
 
 def words(lang):
     return lambda word: esc(items.label(lang,word))
+
+
+def tab_label(lang, name, key):
+    if lang == 'en' and key == 'open':
+        key = {'ideas': 'Proposed or active', 'problems': 'Unresolved'}.get(name, key)
+    return items.label(lang, key)
 
 
 def heading(lang,name,totals,area='',topic=''):
@@ -67,6 +73,11 @@ def heading(lang,name,totals,area='',topic=''):
         place = f'<nav class="crumbs" aria-label="{tr("Browse by")}">{trail}</nav>'
     title = esc(topic) if topic else tr(area or name)
     lead = '' if place else f'<p class="ol-lead">{tr(items.LEADS[name])}</p>'
+    if lang == 'en' and name in ('ideas', 'problems'):
+        text = ('Unresolved problems still need answers.' if name == 'problems'
+                else 'Ideas can lead to projects.')
+        lead = (f'<p class="list-help">{tr(text)} '
+                + tr('Anyone can read. Editing requires permission. Check each request for who can help.') + '</p>')
     return (f'<div class="item-heading"><nav class="item-nav" aria-label="{tr("Browse")}">{"".join(links)}</nav>'
             f'<header class="place">{place}<h1 class="ol-h1">{title}</h1>{lead}</header></div>')
 
@@ -79,7 +90,7 @@ def topic_links(lang,name,topics):
         links.append(f'<a href="{esc(url)}"><bdi>{esc(text)}</bdi><span>{items.number(total,lang)}</span></a>')
     if not links:
         return ''
-    title = words(lang)('Topics')
+    title = words(lang)('Explore topics' if lang == 'en' else 'Topics')
     return (f'<nav class="quick-topics" aria-label="{title}"><strong class="ol-kicker">{title}</strong>'
             +''.join(links)+'</nav>')
 
