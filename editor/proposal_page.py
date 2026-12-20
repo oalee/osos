@@ -354,6 +354,20 @@ def heading(lang, slug, change, state, accepted, count, tabs, tab, *, code=False
     return page, tab, t, num, words
 
 
+def private_credit(threads, change, user, t):
+    """Derive the sender's receipt from current decisions, including undo."""
+    if not contributions.member(user) or change.get("uid") != user["id"]:
+        return ""
+    edits = [row for row in proposals.parts(threads, change)
+             if row.get("account_credit") and row.get("uid") == user["id"]
+             and row["status"] in ("accepted", "partial")]
+    if not edits:
+        return ""
+    names = ", ".join(dict.fromkeys(row["author"] for row in edits))
+    return (t("Accepted edits credited to %s.") % names + " " +
+            t("Public profiles update after the next profile export and site release."))
+
+
 def render(store, user, lang, slug, fid, threads, change, role, tab):
     state, accepted, count = proposals.outcome(threads, change)
     public = role == "public"
@@ -370,6 +384,8 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
     page, tab, t, num, words = heading(lang, slug, change, state, accepted, count, tabs, tab, results=results, paragraph_count=len(rows))
     if state == "withdrawn":
         return page
+    if role in ("sender", "contributor") and (credit := private_credit(threads, change, user, t)):
+        page += '<p dir="auto">' + escape(credit) + '</p>'
     status = words[state]
     if state == "partial":
         status += f' · {num(accepted)} {t("of", "از")} {num(count)}'
@@ -428,6 +444,8 @@ def render(store, user, lang, slug, fid, threads, change, role, tab):
         for sub, changes in reversed(list(proposals.rounds(threads, change))):
             expanded = " open" if sub["n"] == change["sent"] else ""
             page += f'<details{expanded}><summary>{t("Round", "دور")} {num(sub["n"])} · {num(sub["at"][:10])}</summary>'
+            if not public and (request := sub.get("returned")):
+                page += '<p dir="auto">' + escape(request["reason"]) + '</p>'
             page += "".join(card(*change_row) for change_row in changes) or t("No wording changed.", "واژه‌ها تغییر نکردند.")
             page += "</details>"
     elif tab == "discussion":

@@ -155,7 +155,9 @@ def admit(db, user, label, kind, payload, error, *, parent=None):
         raise error(429, f"Limit reached. You can send {limit} contributions in 24 hours.")
     # No bypass by racing a second message, waiting seven days or having a first one declined.
     first = not approved
-    held = first or kind == "error"
+    # Admission is per proposal. Only the server can attach a revision to
+    # an already admitted proposal on the same private branch.
+    held = first or kind == "error" or (kind == "proposal" and parent is None)
     if held and db.execute("SELECT count(*) FROM intake WHERE state='held'").fetchone()[0] >= QUEUE:
         raise error(503, "Review inbox full. Try again later.")
     if kind == "proposal" and db.execute("""SELECT 1 FROM intake WHERE uid=? AND project=?
