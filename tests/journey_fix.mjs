@@ -78,5 +78,6 @@ const ui = (strings,...args)=>typeof strings==='string'?strings:String.raw({raw:
 vm.runInNewContext(main.slice(main.indexOf('function renderRevbar()'), main.indexOf('function showSince()')) +
   'renderRevbar()', {S,document,ui,el,th:id=>threads[id],$:()=>revbar,PHONE:()=>true,renderTip(){},renderPanel(){}});
 assert.match(JSON.stringify(revbar), /1 suggestion/);
-assert.match(JSON.stringify(revbar), /Accept all \(1\)/);
+assert.match(JSON.stringify(revbar), /Review suggestions \(1\)/);
+assert.doesNotMatch(JSON.stringify(revbar), /Accept all|Reject all/);
 assert.doesNotMatch(JSON.stringify(revbar), /3 suggestions/);
