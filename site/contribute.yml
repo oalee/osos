@@ -41,6 +41,8 @@ en:
     formats: Formats and sources
     more: Research links
     activity: Activity
+    experiment: Read the proposed experiment
+    back_results: Back to results
     changed: This draft differs from version {n}. Use the PDF when citing it.
     fixed: Version {n}
     projects: Projects

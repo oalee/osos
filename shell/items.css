@@ -270,3 +270,11 @@
   .items:lang(en) .item-results .item-tabs{flex-wrap:wrap}
   .items:lang(en) .item-results .item-tabs a{padding-inline:7px}
 }
+.items .item-row .answer-state,.items .row-needs{font-size:14px;line-height:19px;color:var(--ink);margin:0}
+.items .answer-state{font-weight:600}
+.items .row-needs{display:flex;flex-wrap:wrap;gap:2px 20px;list-style:none;padding:0}
+.items .row-needs li{padding:0}
+.items .idea-example{margin-block:8px 18px;font-size:15px}
+.items .idea-example h2{font-size:19px;margin:0 0 6px}
+.items .idea-example a{text-decoration:underline}
+.rp .rp-experiment a{display:inline-flex;align-items:center;min-block-size:44px;font-weight:600}

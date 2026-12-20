@@ -660,9 +660,12 @@ def build(dist):
         own = {label_for(records[s_], False) for s_, _ in q['papers']} - {DRAFT}
         listing.append(f'<li>{link(url,title)}' + (f' <small>({esc("; ".join(sorted(own)))})</small>' if own else '') + '</li>')
         answers = []
+        experiment = ''
         for slug, item in q['papers']:
             p = records[slug]
             target = p['url'] + (f'#s-{item["section"]}' if 'section' in item else '')
+            if item['slug'] == 'testing-revisions' and item.get('open'):
+                experiment = '<p class="rp-experiment">'+link(target, READING['experiment'])+'</p>'
             label = 'Open question' if item.get('open') else p['type']
             summary_url = p['url'].replace('/en/', '/fa/') + '#paper-summary'
             answers.append(f'<section class="rp-row"><p class="rp-meta">{esc(label)}</p>'
@@ -672,8 +675,12 @@ def build(dist):
                            f'خلاصهٔ فارسی مقالهٔ «{esc(p["title_fa"])}»</a></section>')
             doors['search'].append(dict(k='research-question', t=title, x=p['title'], u=url, p=slug, d='read'))
         labels = list(dict.fromkeys(label_for(records[s_], False) for s_, _ in q['papers']))
-        page(dist, url, title, tabs('/en/questions/')+
-             f'<p class="rp-meta">Research question · {esc(" / ".join(labels))}</p><h1>{esc(title)}</h1>'+''.join(answers))
+        back = (f'<span class="item-back"><a href="/en/questions/" data-return="{esc(READING["back_results"])}" '
+                'aria-current="page">Questions</a></span>')
+        page(dist, url, title, '<nav class="rp-tabs" aria-label="Research">'
+             +link('/en/projects/','Projects')+back+'</nav>'+
+             f'<p class="rp-meta">Research question · {esc(" / ".join(labels))}</p><h1>{esc(title)}</h1>'
+             +experiment+''.join(answers)+'<div id="question-tools"></div>')
         if len(q['papers']) == 1:
             doors['index'][url] = q['papers'][0][0]
     insert(path(dist, '/en/questions/'), tabs('/en/questions/')+

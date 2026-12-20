@@ -302,11 +302,11 @@ class Catalog:
         def one(key, default=''):
             return params.get(key,[default])[0]
         tab, sort = one('tab','open'), one('sort','active')
-        if kind not in items.LISTS.values() or tab not in items.TABS or sort not in items.SORTS:
+        if kind not in items.LISTS.values() or tab not in items.list_tabs(kind) or sort not in items.SORTS:
             raise ValueError('Invalid view')
         if len(one('q'))>120:
             raise ValueError('Query too long')
-        tabs = {t:self.mask(kind,'tab',t) for t in items.TABS}
+        tabs = {t:self.mask(kind,'tab',t) for t in items.list_tabs(kind)}
         base = tabs['open'] | tabs['closed']
         if one('q').strip():
             base &= self.search(kind,fold(one('q')))

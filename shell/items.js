@@ -41,6 +41,7 @@
                   lang:r.languages,checked:[r.review],origin:[r.origin]}
       const open = r.state==='open' || r.state==='active'
       r.tabs = [open?'open':'closed']
+      if (r.kind==='question' && r.counts.answers) r.tabs.push('answered')
       if (open && r.needs.length) r.tabs.push('help')
       if (open && r.created>=cfg.cutoff && r.created<=cfg.today) r.tabs.push('new')
       if (open && r.updated>=cfg.cutoff && r.updated<=cfg.today) r.tabs.push('active')
@@ -55,7 +56,7 @@
     const person = !cfg.scoped && p.get('person')
     const sort = p.get('sort')
     const counts = cfg.scoped ? Object.fromEntries(Object.keys(cfg.tabs).map(k=>[k,0]))
-      : {open:0,help:0,new:0,active:0,closed:0,following:0}
+      : {open:0,answered:0,help:0,new:0,active:0,closed:0,following:0}
     const facets = Object.fromEntries(keys.map(k=>[k,new Map()]))
     const selected = keys.filter(k=>p.has(k)).map(k=>[k,new Set(p.getAll(k))])
     const pin = !q && !person && !selected.length && tab==='open' && !sort
@@ -311,7 +312,20 @@
     const meta=el('div','item-meta')
     const labels=cfg.choices
     if (r.counts.replies) meta.append(tr('Replies')+' '+num(r.counts.replies)+' · ')
-    if (r.tabs.includes('help')) {
+    body.append(h,summary)
+    if (!fa && r.kind==='question') {
+      body.append(el('p','answer-state',cfg.answers[r.counts.answers?r.review:'none']))
+    }
+    if (!fa && r.kind==='problem' && r.tabs.includes('help')) {
+      const needs=el('ul','row-needs')
+      for (const gap of r.needs) {
+        const li=el('li')
+        const {need,access}=cfg.requests[gap]
+        li.append(el('strong','',need),' · '+access)
+        needs.append(li)
+      }
+      body.append(needs)
+    } else if (r.tabs.includes('help')) {
       const [first,second]=r.needs
       const need=el('strong','',first==='check' && !fa ? tr('needsReview') : tr('Needs')+' '+labels.needs[first].toLowerCase())
       if (second) need.append(el('span','extra-need',(fa?'، ':', ')+labels.needs[second].toLowerCase()))
@@ -324,7 +338,7 @@
       time.textContent=relative.format(Math.floor(Date.parse(r.updated)/86400000)-day,'day')
       meta.append(' · ',el('span','changed',tr('Changed')+' '),time)
     }
-    body.append(h,summary,meta)
+    body.append(meta)
     row.append(mark,body)
     return row
   }
@@ -556,6 +570,8 @@
       if (guide) guide.hidden=area?!sameArea:!sameTopic && p.size>0
       const topics=$('.quick-topics')
       if (topics) topics.hidden=p.size>0
+      const example=$('.idea-example')
+      if (example) example.hidden=p.size>0
       if (guide && sameArea && guide.querySelector('.start')) guide.querySelector('.start').hidden=!!topic || p.has('q')
       $('.context-topics')?.remove()
       if (topic && !sameArea && !sameTopic) {

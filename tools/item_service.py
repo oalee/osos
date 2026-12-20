@@ -91,7 +91,7 @@ class Reader:
         next_url = base+'?'+urlencode(dict(area=area,topics=1,after=rows[-1][0],term=term)) if extra else ''
         return entries,next_url
 
-    def _guide(self,lang,name,area,topic=''):
+    def _guide(self,lang,name,area,topic='',has_example=False):
         kind = items.LISTS[name]
         base = f'/{lang}/{name}/'
         c = self.catalog
@@ -116,7 +116,7 @@ class Reader:
             entries.sort(key=lambda x:-x[1])
         opened = scope & c.mask(kind,'tab','open')
         picks = []
-        if not compact:
+        if not compact and not has_example:
             pinned = opened & c.mask(kind,'priority','pinned')
             first = 0
             for mask in ([opened] if area else [pinned,opened & ~pinned]):
@@ -172,10 +172,11 @@ class Reader:
         form = ui.finder(lang,name,keep.get('q',[''])[0],hidden({k:v for k,v in keep.items() if k!='q'}))
         guide = shortcuts = ''
         home = not keep and not start
+        example = ui.example(lang,self.catalog.by_url(ui.EXAMPLE_IDEA)) if home and name=='ideas' else ''
         if home:
             shortcuts = ui.topic_links(lang,name,self.catalog.top_topics(kind,lang,ui.TOPICS))
         if home or area and (place or not start and set(keep)<={'area','tab'}):
-            guide = self.guide(lang,name,area,topic)
+            guide = self.guide(lang,name,area,topic,has_example=bool(example))
         elif place:
             siblings = [(t,n,base+'?'+urlencode(dict(topic=v))) for v,(t,n) in facets['topic'].items()]
             guide = ui.guide(lang,name,sorted(siblings,key=lambda x:(-x[1],ui.natural(x[0]))),
@@ -271,7 +272,7 @@ class Reader:
         bottom = f'<nav class="item-pages">{position if start else ""} {pager}</nav>' if pager else ''
         results = (top+ui.result_bar(lang,shown,previous,next_url)+f'<p class="ol-ai draft">{tr(items.DRAFT)}</p>'
                    f'<ol class="{layout}" start="{start+1}">{rows}</ol>{bottom}')
-        body = nav+form+ui.layout(lang,results,guide,shortcuts,bool(area or place))
+        body = nav+form+ui.layout(lang,results,guide,shortcuts,bool(area or place),example)
         mirror = base.replace('/'+lang+'/', '/fa/' if lang=='en' else '/en/')
         return document(lang,items.label(lang,name),body,mirror)
 
