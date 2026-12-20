@@ -118,6 +118,9 @@ class Walk:
             if not link.is_visible() and self.has('#growth:not([open]) ' + selector.removeprefix('main ')):
                 self.browser.locator('#growth > summary').click()
             if not link.is_visible():
+                # Paragraph actions sit inside a native disclosure on the English paper reader.
+                link.evaluate("e => { for (let d = e.closest('details'); d; d = d.parentElement?.closest('details')) d.open = true; }")
+            if not link.is_visible():
                 sheet = link.evaluate("e => e.closest('dialog')?.id || ''")
                 if sheet.startswith('sheet-'):
                     self.browser.locator(f'[data-tile="{sheet[6:]}"]').first.click()
