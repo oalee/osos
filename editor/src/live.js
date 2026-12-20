@@ -52,11 +52,48 @@ export function localDiffOps(r, T) {
   return todo;
 }
 
-export function createLive({ id, url, user, onState, onMessage, onDoc }) {
+export function createLive({ id, url, user, onState, onMessage, onDoc, onSave }) {
   let ws = null, closed = false, synced = false, helloed = false, wait = 500, everSynced = false, reset = null;
   // baseText: the text the server is known to have (set at a sync and when it confirms a save with nothing typed since), so a lost
   // last keystroke cannot be mistaken for delivered
-  const L = { epoch: null, baseText: '', lastLocal: 0, get synced() { return synced; }, get everSynced() { return everSynced; }, get connected() { return !!ws && ws.readyState === 1; } };
+  let local = 0, confirmed = 0, serial = 0, saving, timer;
+  const L = { epoch: null, baseText: '', get pending() { return confirmed !== local; }, get synced() { return synced; }, get everSynced() { return everSynced; }, get connected() { return !!ws && ws.readyState === 1; } };
+
+  // Sync only tells us that the relay has exchanged Yjs updates. A broadcast
+  // save may be for someone else's earlier edit. Wait for our own snapshot.
+  function schedule(ms) {
+    clearTimeout(timer);
+    if (!closed && synced && L.pending) timer = setTimeout(() => L.flush(true), ms);
+  }
+  function finish(ok) {
+    if (!saving) return;
+    const batch = saving;
+    saving = null;
+    clearTimeout(batch.timeout);
+    if (ok) confirmed = batch.local;
+    const current = ok && !L.pending;
+    if (current) L.baseText = L.ytext.toString();
+    batch.resolve(current);
+    if (closed || !synced) return;
+    if (current) onSave?.('saved');
+    else if (!ok && L.pending) { onSave?.('retry'); schedule(5000); }
+  }
+  L.flush = (automatic = false) => {
+    if (closed || !synced || !L.connected) return Promise.resolve(false);
+    if (saving?.local === local) return saving.promise;
+    if (saving) { clearTimeout(saving.timeout); saving.resolve(false); }
+    clearTimeout(timer);
+    const request = ++serial;
+    let resolve;
+    const promise = new Promise(done => { resolve = done; });
+    saving = { local, request, resolve, promise, timeout: setTimeout(() => finish(false), 3000) };
+    ws.send(JSON.stringify({ type: 'flush', request, automatic }));
+    return promise;
+  };
+  function ready() {
+    onState?.('synced');
+    if (L.pending) { onSave?.('saving'); schedule(0); }
+  }
 
   // W: the document that talks to the server (L itself, except between a new-epoch hello and its sync answer, when W is a
   // fresh one and L.ydoc is still the old one the person types into)
@@ -67,7 +104,10 @@ export function createLive({ id, url, user, onState, onMessage, onDoc }) {
     awareness.setLocalStateField('user', { name: user.name, color: user.color, colorLight: user.color + '33' });
     ydoc.on('update', (u, origin) => {
       if (origin !== L && W.ydoc === ydoc && L.connected && helloed) { const e = encoding.createEncoder(); encoding.writeVarUint(e, 0); sync.writeUpdate(e, u); ws.send(encoding.toUint8Array(e)); }
-      if (origin !== L) L.lastLocal = Date.now();
+      if (origin !== L) {
+        local++;
+        if (synced) { onSave?.('saving'); schedule(800); }
+      }
     });
     awareness.on('update', ({ added, updated, removed }, origin) => {
       if (origin === L || W.awareness !== awareness || !L.connected || !helloed) return;
@@ -117,7 +157,8 @@ export function createLive({ id, url, user, onState, onMessage, onDoc }) {
           if (W.awareness.getLocalState() !== null) { const a = encoding.createEncoder(); encoding.writeVarUint(a, 1); encoding.writeVarUint8Array(a, awarenessProtocol.encodeAwarenessUpdate(W.awareness, [W.ydoc.clientID])); ws.send(encoding.toUint8Array(a)); }
           return;
         }
-        if (m.type === 'saved') { const at = Date.now(); setTimeout(() => { if (L.lastLocal < at - 300 && L.connected && synced) L.baseText = L.ytext.toString(); }, 400); }
+        if (m.type === 'flushed' && saving && m.request === saving.request) finish(!m.error);
+        if (m.type === 'saved' && synced && !L.pending) L.baseText = L.ytext.toString();
         onMessage && onMessage(m); return;
       }
       const dec = decoding.createDecoder(new Uint8Array(ev.data)); const t = decoding.readVarUint(dec);
@@ -132,14 +173,15 @@ export function createLive({ id, url, user, onState, onMessage, onDoc }) {
             const r = reset, w = W;
             setTimeout(() => {
               if (closed || reset !== r || W !== w || !L.connected || synced) return;
-              synced = true; everSynced = true; swapIn(); L.baseText = L.ytext.toString(); applyLocalDiff(r); onState && onState('reset'); onState && onState('synced');
+              synced = true; everSynced = true; swapIn(); L.baseText = L.ytext.toString(); applyLocalDiff(r); onState && onState('reset'); ready();
             }, 30 + Math.random() * 500);
-          } else { synced = true; everSynced = true; L.baseText = L.ytext.toString(); onState && onState('synced'); }
+          } else { synced = true; everSynced = true; if (!L.pending) L.baseText = L.ytext.toString(); ready(); }
         }
       } else if (t === 1) awarenessProtocol.applyAwarenessUpdate(W.awareness, decoding.readVarUint8Array(dec), L);
     };
     ws.onclose = () => {
       const was = synced; synced = false; helloed = false;
+      clearTimeout(timer); finish(false);
       awarenessProtocol.removeAwarenessStates(W.awareness, [...W.awareness.getStates().keys()].filter((c) => c !== W.ydoc.clientID), L);
       if (closed) return;
       onState && onState(everSynced ? 'offline' : 'failed', was);
@@ -149,7 +191,7 @@ export function createLive({ id, url, user, onState, onMessage, onDoc }) {
   }
   open();
   L.send = (o) => { if (L.connected) ws.send(JSON.stringify(o)); };
-  L.destroy = () => { closed = true; try { L.awareness.setLocalState(null); } catch {} try { ws && ws.close(); } catch {} if (W !== L) { try { W.ydoc.destroy(); } catch {} } L.ydoc.destroy(); };
+  L.destroy = () => { closed = true; clearTimeout(timer); finish(false); try { L.awareness.setLocalState(null); } catch {} try { ws && ws.close(); } catch {} if (W !== L) { try { W.ydoc.destroy(); } catch {} } L.ydoc.destroy(); };
   L.disconnect = () => { try { ws && ws.close(); } catch {} };   // for tests; reconnects by itself
   return L;
 }

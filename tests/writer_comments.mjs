@@ -94,7 +94,7 @@ for (const reviewer of [false, true]) for (const allowed of [false, true]) {
   const source = { get: () => 'Water flows.', selection: () => ({ from: 0, to: 5 }) };
   let panels = 0;
   runInNewContext(toolbar + start + '\nbuildToolbar()', { S, commentPaper, words, el, ui: s => s,
-    isPaper: () => false, btn: (label, title, onclick) => ({label, onclick}),
+    isPaper: () => false, btn: (label, title, onclick) => el('button', {label, onclick}),
     paperPanel: () => panels++, source, newId: () => 'c12345', WIDE: () => true,
     renderMargin() {}, $: selector => selector === '#toolbar' ? tb : {classList: {remove() {}}} });
   const commands = tb.children.filter(x => x.label === words.comment);
@@ -102,6 +102,12 @@ for (const reviewer of [false, true]) for (const allowed of [false, true]) {
   commands[0].onclick({type: 'click'});
   assert.equal(panels, Number(allowed));
   assert.equal(S.draft?.quote, allowed ? undefined : 'Water');
+  if (!allowed) {
+    S.draft = null;
+    source.selection = () => ({ from: 0, to: 0 });
+    commands[0].onclick({type: 'click'});
+    assert.equal(S.draft.quote, 'Water flows.');
+  }
 }
 
 const held = async (_, data) => data ? {held:true} :
