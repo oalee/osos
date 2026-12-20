@@ -3192,6 +3192,14 @@ def make_handler(store, port, public_host):
                     if rows is None:
                         raise Api(503, "Credits unavailable")
                     return self.send(200, dict(credits=rows))
+                if u.path == "/api/first-contributions":
+                    if u.query:
+                        raise Api(404, "Not found")
+                    if (not limits.ok(("first-contributions", self.client()), 30)
+                            or not limits.ok(("first-contributions",), 240)):
+                        raise Api(429, "Slow down")
+                    import first_tasks
+                    return self.send(200, {"available": first_tasks.available(store, Api)})
                 if u.path == "/api/error-fixes":
                     if not limits.ok(("error-fixes", self.client()), 30):
                         raise Api(429, "Slow down")

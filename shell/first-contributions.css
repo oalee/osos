@@ -1,0 +1,20 @@
+#first-contributions {
+  margin-block: 1rem 1.5rem;
+  padding: .6rem 1rem;
+  border: 1px solid #83979788;
+  border-radius: .75rem;
+  overflow-wrap: anywhere;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+#first-contributions summary {
+  cursor: pointer;
+  font-weight: 650;
+  line-height: 1.5;
+  padding-block: .65rem;
+}
+#first-contributions ul { list-style: none; padding: 0; margin: 0 }
+#first-contributions li { margin: 0; padding-block: 1rem .5rem; border-block-start: 1px solid #83979766 }
+#first-contributions :is(strong,small) { display: block }
+#first-contributions a { display: flex; align-items: center; min-block-size: 44px; padding-block: .25rem }
+#first-contributions [data-copy] { font-weight: 600 }
+@media print { #first-contributions { display: none } }
