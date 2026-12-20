@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-18 21:01+0000\n"
+"POT-Creation-Date: 2026-12-19 23:42+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -310,15 +310,20 @@ msgstr "حساب‌ها و حریم خصوصی"
 msgid "**Reading needs no account.**"
 msgstr "**خواندن حساب کاربری نمی‌خواهد.**"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: contribute.md
 msgid ""
-"**Reviewers and co-authors will sign in with email (planned).** Other "
-"options are under consideration."
+"Anyone can sign up for a free account with a pen name. No email is needed. "
+"In your first week, you can send up to 5 proposals, comments or replies per "
+"day in total."
 msgstr ""
-"**بازبین‌ها و هم‌نویسندگان با ایمیل وارد خواهند شد (برنامه‌ریزی‌شده).** "
-"گزینه‌های دیگر در دست بررسی است."
+
+#. type: Bullet: '- '
+#: contribute.md
+msgid ""
+"Co-writing a paper or proposing changes from a private copy requires an "
+"invitation."
+msgstr ""
 
 # AI draft: Codex, not reviewed by a person
 #. type: Bullet: '- '
@@ -414,3 +419,11 @@ msgstr ""
 " توسط انسان بازبینی نشده · "
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/contribute.md)"
 " · [منشأ هوش مصنوعی](provenance.md)*\n"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid ""
+#~ "**Reviewers and co-authors will sign in with email (planned).** Other "
+#~ "options are under consideration."
+#~ msgstr ""
+#~ "**بازبین‌ها و هم‌نویسندگان با ایمیل وارد خواهند شد (برنامه‌ریزی‌شده).** "
+#~ "گزینه‌های دیگر در دست بررسی است."

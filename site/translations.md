@@ -15,7 +15,7 @@ Translations are gettext PO files stored in Git, one per page and language, in `
 
 ## Farsi (fa)
 
-Whole language: 4610 sentences translated (4505 of them AI drafts not yet reviewed by a person, 105 reviewed), 249 fuzzy, 2166 untranslated.
+Whole language: 4588 sentences translated (4483 of them AI drafts not yet reviewed by a person, 105 reviewed), 265 fuzzy, 2173 untranslated.
 
 | Page | Translated / fuzzy / untranslated | AI draft | Reviewed |
 | --- | --- | --- | --- |
@@ -174,15 +174,15 @@ Whole language: 4610 sentences translated (4505 of them AI drafts not yet review
 | [wiki/wiki-version-control.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-version-control.po) | 16 / 0 / 0 | 15 | 1 |
 | [wiki/wiki-vtaiwan.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-vtaiwan.po) | 13 / 0 / 1 | 13 | 0 |
 | [wiki/wiki-woman-life-freedom.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/wiki/wiki-woman-life-freedom.po) | 17 / 0 / 0 | 16 | 1 |
-| [decisions.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/decisions.po) | 779 / 203 / 514 | 776 | 3 |
+| [decisions.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/decisions.po) | 768 / 212 / 516 | 765 | 3 |
 | [explorations.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/explorations.po) | 236 / 0 / 0 | 236 | 0 |
-| [vision.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/vision.po) | 44 / 0 / 2 | 44 | 0 |
-| [roadmap.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/roadmap.po) | 50 / 0 / 0 | 50 | 0 |
+| [vision.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/vision.po) | 40 / 2 / 4 | 40 | 0 |
+| [roadmap.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/roadmap.po) | 49 / 0 / 1 | 49 | 0 |
 | [start-a-project.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/start-a-project.po) | 36 / 0 / 0 | 36 | 0 |
-| [contribute.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/contribute.po) | 50 / 0 / 0 | 50 | 0 |
+| [contribute.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/contribute.po) | 49 / 0 / 2 | 49 | 0 |
 | [code-of-conduct.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/code-of-conduct.po) | 39 / 0 / 0 | 39 | 0 |
 | [governance.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/governance.po) | 28 / 0 / 0 | 28 | 0 |
-| [how-it-works.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/how-it-works.po) | 60 / 5 / 13 | 60 | 0 |
+| [how-it-works.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/how-it-works.po) | 55 / 10 / 13 | 55 | 0 |
 
 Not translated yet (shown in English, with a notice): 28 pages, 1569 sentences. Pages: `projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md`, `projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md`, `projects/wlf-propaganda/wlf-paper-4-dataset.md`, `projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md`, `projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md`, `projects/wlf-propaganda/wlf-paper-8-appendices.md`, `projects/dev-dashboard/dev-dashboard.md`, `projects/explaining-propaganda/research/video-series-facts.md`, `projects/taiwan-digital-democracy/taiwan-digital-democracy.md`, `projects/taiwan-vtaiwan/taiwan-vtaiwan.md`, `projects/taiwan-polis/taiwan-polis.md`, `projects/taiwan-join/taiwan-join.md`, `projects/taiwan-g0v/taiwan-g0v.md`, `projects/taiwan-mask-map/taiwan-mask-map.md`, `projects/taiwan-1922-sms/taiwan-1922-sms.md`, `projects/taiwan-cofacts/taiwan-cofacts.md`, `projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md`, `projects/taiwan-lessons-for-osos/taiwan-lessons-for-osos.md`, `projects/localization-farsi/localization-farsi.md`, `projects/video-explanations-farsi/video-explanations-farsi.md`, `projects/levels-of-depth/levels-of-depth.md`, `projects/human-knowledge-tree/human-knowledge-tree.md`, `projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md`, `projects/osos-ideas/osos-ideas.md`, `projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md`, `idea-map.md`, `translations.md`, `provenance.md`.
 

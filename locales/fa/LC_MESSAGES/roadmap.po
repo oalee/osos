@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 01:32+0000\n"
+"POT-Creation-Date: 2026-12-19 23:42+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -75,14 +75,12 @@ msgid ""
 "written."
 msgstr "ابزارهای ویرایشگر و سایت عمومی بررسی و سند طراحی نوشته شد."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: roadmap.md
 msgid ""
-"Writing and review tools set up for testing, not yet open to the public."
+"Free sign-up with a pen name and no email. Co-writing and reviewing a paper "
+"still require an invitation."
 msgstr ""
-"ابزارهای نوشتن و بازبینی برای آزمایش راه‌اندازی شده‌اند و هنوز برای عموم باز"
-" نیستند."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -487,6 +485,13 @@ msgstr ""
 "انسان بازبینی نشده · "
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/roadmap.md)"
 " · [منشأ هوش مصنوعی](provenance.md)*\n"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid ""
+#~ "Writing and review tools set up for testing, not yet open to the public."
+#~ msgstr ""
+#~ "ابزارهای نوشتن و بازبینی برای آزمایش راه‌اندازی شده‌اند و هنوز برای عموم باز"
+#~ " نیستند."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)

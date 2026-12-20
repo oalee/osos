@@ -1,5 +1,5 @@
 # Written by tools/finances.py tasks. Do not edit by hand (edit task-map.yml). Only numbers and public ticket titles. Every split is an estimate.
-generated: '2026-12-19'
+generated: '2026-12-20'
 method: 'Author time: only the timestamps of the author''s own typed messages in the coordinator sessions are used (no text). Messages less than
   20 minutes apart belong to one session and the whole gap counts as active time; a message that starts a session counts 3 minutes of reading
   and writing before it. AI tokens: every API request of a subagent is counted for the ticket its task label maps to (site/finances/task-map.yml,
@@ -22,25 +22,25 @@ total:
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 979.74
-  ai_covered_eur: 902.57
+  ai_covered_usd: 986.63
+  ai_covered_eur: 908.92
   money_spent_eur_excl_server: 709.03
-  tokens: 2327471237
-  requests: 17555
+  tokens: 2371769834
+  requests: 17834
   server_eur: null
 reconciliation:
   ai_usage_yml:
-    requests: 17555
-    tokens: 2327471238
-    cost_usd: 979.74
+    requests: 17834
+    tokens: 2371769835
+    cost_usd: 986.63
     api_usd: 0
-    covered_usd: 979.74
+    covered_usd: 986.63
   tasks_yml:
-    requests: 17555
-    tokens: 2327471237
-    cost_usd: 979.74
+    requests: 17834
+    tokens: 2371769834
+    cost_usd: 986.63
     api_usd: 0.0
-    covered_usd: 979.74
+    covered_usd: 986.63
   match: true
   note: ai-usage.yml is written by `tokens`; a difference means the transcripts grew between the two runs. Run `tokens` then `tasks` together.
   author_minutes_total: 1056.7
@@ -217,6 +217,7 @@ reconciliation:
   - History and Education fixes
   - Home, top bar, supervisor feedback
   - Integrate 8 READY Codex bundles
+  - Integrate batch 11 and browser-test journey
   - Integrate batch 3 Codex bundles
   - Integrate batch 6 Codex bundles
   - Integrate batch 7 and run browser tests
@@ -316,13 +317,13 @@ projects:
 - tickets: 76
   author_minutes: 979.6
   author_eur: 527.56
-  tokens_total: 2204081504
-  requests: 16794.0
+  tokens_total: 2248380101
+  requests: 17073.0
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 940.85
-  ai_covered_eur: 866.74
+  ai_covered_usd: 947.74
+  ai_covered_eur: 873.09
   server_eur: null
   total_eur_excl_server: 667.56
   paid_by:
@@ -437,25 +438,25 @@ tasks:
   author_minutes: 617.0
   author_eur: 332.23
   tokens:
-    input: 5298
+    input: 5342
     cache_write_5m: 0
-    cache_write_1h: 4125262
-    cache_read: 364315146
-    output: 1175474
-  tokens_total: 369621180
-  requests: 2102.0
+    cache_write_1h: 4154193
+    cache_read: 367267500
+    output: 1188130
+  tokens_total: 372615165
+  requests: 2121.0
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 129.3958
-  ai_covered_eur: 119.2039
+  ai_covered_usd: 130.471
+  ai_covered_eur: 120.1944
   list_usd_direct: 0.0
-  list_usd_coordinator_estimate: 129.3958
+  list_usd_coordinator_estimate: 130.471
   server_eur: null
   agents: 0
   models:
   - claude-opus-5-5
   first: '2026-12-06'
-  last: '2026-12-19'
+  last: '2026-12-20'
   paid_by:
   - payer: the author (Claude subscription, 140 EUR/month)
     time_eur: 0.0
@@ -2890,28 +2891,28 @@ tasks:
   author_minutes: 0.0
   author_eur: 0.0
   tokens:
-    input: 23044
-    cache_write_5m: 38772785
+    input: 23570
+    cache_write_5m: 39060453
     cache_write_1h: 0
-    cache_read: 1238233411
-    output: 11182232
-  tokens_total: 1288211472
-  requests: 11142
+    cache_read: 1279149316
+    output: 11282745
+  tokens_total: 1329516084
+  requests: 11402
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 630.8734
-  ai_covered_eur: 581.1823
-  list_usd_direct: 630.8734
+  ai_covered_usd: 636.6903
+  ai_covered_eur: 586.541
+  list_usd_direct: 636.6903
   list_usd_coordinator_estimate: 0.0
   server_eur: null
-  agents: 265
+  agents: 266
   models:
   - claude-fable-5-2
   - claude-haiku-5-5
   - claude-opus-5-5
   - claude-sonnet-5-5
   first: '2026-12-10'
-  last: '2026-12-19'
+  last: '2026-12-20'
   paid_by:
   - payer: the author (Claude subscription, 140 EUR/month)
     time_eur: 0.0

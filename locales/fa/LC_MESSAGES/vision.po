@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-17 13:42+0000\n"
+"POT-Creation-Date: 2026-12-19 23:42+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -48,11 +48,18 @@ msgstr "امروز کجا هستیم"
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
+#, fuzzy
+#| msgid ""
+#| "OSOS started in December 2026 and it is small: one researcher, a first paper"
+#| " being written, a first problem written up. Reading is open to everyone; "
+#| "writing is by invitation for now. Most of the text was drafted by AI and "
+#| "says so until a person has reviewed it."
 msgid ""
 "OSOS started in December 2026 and it is small: one researcher, a first paper"
-" being written, a first problem written up. Reading is open to everyone; "
-"writing is by invitation for now. Most of the text was drafted by AI and "
-"says so until a person has reviewed it."
+" being written, a first problem written up. Reading needs no account. Anyone"
+" can sign up for a free account with a pen name. No email is needed. Co-"
+"writing a paper still requires an invitation. Most of the text was drafted "
+"by AI and says so until a person has reviewed it."
 msgstr ""
 "OSOS در دسامبر ۲۰۲۶ شروع شده و هنوز کوچک است: یک پژوهشگر، اولین مقاله که در "
 "حال نوشته شدن است، و اولین مسئله که نوشته شده است. خواندن برای همه آزاد است؛"
@@ -279,16 +286,12 @@ msgstr ""
 " آن را می‌پذیرد: هر دو ثبت می‌ماند: این‌که چرا در آن تردید شد، و چرا پذیرفته"
 " شد."
 
-# AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
-# date=2026-12-17
 #. type: Plain text
 #: vision.md
 msgid ""
-"On OSOS today: the ideas of the first researcher are written down this way. "
-"Writing is by invitation for now."
+"On OSOS today: you can sign up to contribute. In your first week, you can "
+"send up to 5 proposals, comments or replies per day in total."
 msgstr ""
-"امروز در OSOS: ایده‌های اولین پژوهشگر همین‌طور نوشته شده‌اند (به انگلیسی). "
-"نوشتن فعلاً با دعوت است."
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
@@ -499,9 +502,13 @@ msgstr "یک دقیقه وقت: ویدیوی کوتاه دربارهٔ این ا
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
+#, fuzzy
+#| msgid ""
+#| "A question, a doubt or an idea: See how ideas are written down and who "
+#| "brought them. Writing is by invitation for now."
 msgid ""
 "A question, a doubt or an idea: See how ideas are written down and who "
-"brought them. Writing is by invitation for now."
+"brought them. With a free account you can comment where discussion is open."
 msgstr ""
 "یک پرسش، یک تردید یا یک ایده: ببینید ایده‌ها چطور نوشته می‌شوند و چه کسی "
 "آن‌ها را آورده است. نوشتن فعلاً با دعوت است. (به انگلیسی)"
@@ -517,16 +524,12 @@ msgstr ""
 "مشکلی که در دنیا می‌بینید: بخوانید که روی اولین مسئله چطور کار می‌شود. (به "
 "انگلیسی)"
 
-# AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
-# date=2026-12-17
 #. type: Plain text
 #: vision.md
 msgid ""
-"Knowledge of a field, or code: Review a paper, write one with others, or "
-"improve the open-source platform."
+"Knowledge of a field, or code: Improve the open-source platform or join a "
+"paper by invitation to write or review."
 msgstr ""
-"دانشِ یک رشته، یا برنامه‌نویسی: یک مقاله را داوری کنید، با دیگران مقاله "
-"بنویسید، یا این پلتفرمِ متن‌باز را بهتر کنید."
 
 #. type: Plain text
 #: vision.md
@@ -538,3 +541,21 @@ msgid ""
 "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/vision.yml)"
 " · [AI provenance](provenance.md)*\n"
 msgstr ""
+
+# AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
+# date=2026-12-17
+#~ msgid ""
+#~ "On OSOS today: the ideas of the first researcher are written down this way. "
+#~ "Writing is by invitation for now."
+#~ msgstr ""
+#~ "امروز در OSOS: ایده‌های اولین پژوهشگر همین‌طور نوشته شده‌اند (به انگلیسی). "
+#~ "نوشتن فعلاً با دعوت است."
+
+# AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
+# date=2026-12-17
+#~ msgid ""
+#~ "Knowledge of a field, or code: Review a paper, write one with others, or "
+#~ "improve the open-source platform."
+#~ msgstr ""
+#~ "دانشِ یک رشته، یا برنامه‌نویسی: یک مقاله را داوری کنید، با دیگران مقاله "
+#~ "بنویسید، یا این پلتفرمِ متن‌باز را بهتر کنید."

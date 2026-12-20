@@ -644,7 +644,7 @@
    "scope": "osos",
    "audience": "general",
    "status": "open",
-   "title": "How can anyone be heard or propose an idea while sign-up is closed?",
+   "title": "How can anyone be heard or propose an idea on OSOS?",
    "anchor": "q-013",
    "level": 3,
    "url": "https://ososcience.duckdns.org/en/records/osos/Q-013/"
@@ -6591,7 +6591,7 @@
    "audience": "general",
    "status": "drafted",
    "title": "How can I take part?",
-   "summary": "Reading needs no account. Writing and reporting errors require an invitation. Save your idea locally unless you already know the author.",
+   "summary": "Reading needs no account. Anyone can sign up for a free account with a pen name. No email is needed.",
    "qa_slug": "how-can-i-take-part",
    "qa_type": "explanation",
    "answer_status": "ai-draft",

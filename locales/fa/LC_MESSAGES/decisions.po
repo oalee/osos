@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-17 21:47+0000\n"
+"POT-Creation-Date: 2026-12-19 23:41+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -55,10 +55,14 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: decisions.md
+#, fuzzy
+#| msgid ""
+#| "While sign-up is closed, only the author can add entries. Which editor will "
+#| "keep this record is still open ([Q-002](#q-002)). This page is written by "
+#| "hand for now."
 msgid ""
-"While sign-up is closed, only the author can add entries. Which editor will "
-"keep this record is still open ([Q-002](#q-002)). This page is written by "
-"hand for now."
+"Only the author can add entries. Which editor will keep this record is still"
+" open ([Q-002](#q-002)). This page is written by hand for now."
 msgstr ""
 "تا وقتی ثبت‌نام بسته است، فقط نویسنده می‌تواند ورودی اضافه کند. اینکه کدام "
 "ویرایشگر این رکورد را نگه دارد هنوز باز است ([Q-002](#q-002)). فعلاً این "
@@ -940,9 +944,10 @@ msgstr "Q-013 · پرسش · باز (2026-12-09)"
 # date=2026-12-10
 #. type: Plain text
 #: decisions.md
-#, no-wrap
-msgid ""
-"**How can anyone be heard or propose an idea while sign-up is closed?**\n"
+#, fuzzy, no-wrap
+#| msgid ""
+#| "**How can anyone be heard or propose an idea while sign-up is closed?**\n"
+msgid "**How can anyone be heard or propose an idea on OSOS?**\n"
 msgstr ""
 "**تا وقتی ثبت‌نام بسته است، چگونه می‌شود صدای کسی را شنید یا ایده‌ای پیشنهاد"
 " داد؟**\n"
@@ -951,9 +956,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: decisions.md
+#, fuzzy
+#| msgid ""
+#| "`osos/Q-013` · audience: general · People cannot sign up yet, so there is no"
+#| " public way to take part."
 msgid ""
-"`osos/Q-013` · audience: general · People cannot sign up yet, so there is no"
-" public way to take part."
+"`osos/Q-013` · audience: general · Anyone can sign up for a free account "
+"with a pen name. No email is needed."
 msgstr ""
 "`osos/Q-013` · مخاطب: عمومی · مردم هنوز نمی‌توانند ثبت‌نام کنند، پس راه "
 "عمومی‌ای برای مشارکت نیست."
@@ -978,26 +987,25 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: decisions.md
+#, fuzzy
+#| msgid ""
+#| "**Why it matters:** The Public school of open science asks for citizens "
+#| "taking part. While sign-up is closed, only the author can add records (see "
+#| "the introduction)."
 msgid ""
 "**Why it matters:** The Public school of open science asks for citizens "
-"taking part. While sign-up is closed, only the author can add records (see "
-"the introduction)."
+"taking part. Only the author can add records (see the introduction)."
 msgstr ""
 "**چرا اهمیت دارد:** مکتب عمومی علم باز مشارکت شهروندان را می‌خواهد. تا وقتی "
 "ثبت‌نام بسته است، فقط نویسنده می‌تواند رکورد اضافه کند (مقدمه را ببینید)."
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
 #. type: Bullet: '- '
 #: decisions.md
 msgid ""
-"**Current answer:** Interim answer: it is not open yet. Ideas reach the "
-"author directly, and the author records them here with credit to the person."
-" A real answer needs accounts and a way to take part: Not recorded."
+"**Current answer:** In your first week, you can send up to 5 proposals, "
+"comments or replies per day in total. The author still records new ideas "
+"here with credit."
 msgstr ""
-"**پاسخ فعلی:** پاسخ موقت: هنوز باز نیست. ایده‌ها مستقیم به نویسنده می‌رسند و"
-" او با ذکر نام صاحبشان اینجا ثبتشان می‌کند. پاسخ واقعی به حساب کاربری و راهی"
-" برای مشارکت نیاز دارد: ثبت نشده."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -1866,9 +1874,12 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: decisions.md
+#, fuzzy
+#| msgid ""
+#| "**Depends on:** People who can take part (sign-up is closed, "
+#| "[Q-013](#q-013))."
 msgid ""
-"**Depends on:** People who can take part (sign-up is closed, "
-"[Q-013](#q-013))."
+"**Depends on:** People who can take part (sign-up is open, [Q-013](#q-013))."
 msgstr ""
 "**وابسته به:** افرادی که بتوانند مشارکت کنند (ثبت‌نام بسته است، "
 "[Q-013](#q-013))."
@@ -2775,25 +2786,26 @@ msgstr ""
 "نویسنده در 2026-12-09 (عصر؛ متن کامل هنوز در [گزارش "
 "دستورها](/provenance/direction.md) نیست))"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
 #. type: Bullet: '- '
 #: decisions.md
 msgid ""
-"**Problem addressed:** Proposing something today needs knowledge of research"
-" proposals and of Git; there is no public way in at all ([Q-013](#q-013))."
+"**Problem addressed:** Submitting a new project still requires a separate "
+"process ([Q-013](#q-013))."
 msgstr ""
-"**مسئله‌ای که حل می‌کند:** پیشنهاددادن امروز به دانش درباره‌ی طرح‌های پژوهشی"
-" و Git نیاز دارد؛ اصلاً راه ورود عمومی‌ای نیست ([Q-013](#q-013))."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
 #. type: Bullet: '- '
 #: decisions.md
+#, fuzzy
+#| msgid ""
+#| "**Depends on:** A way to submit while sign-up is closed ([Q-013](#q-013)). A"
+#| " first version of the questions exists as a template on [Propose an idea or "
+#| "a project](start-a-project.md); the form itself is not built."
 msgid ""
-"**Depends on:** A way to submit while sign-up is closed ([Q-013](#q-013)). A"
-" first version of the questions exists as a template on [Propose an idea or "
-"a project](start-a-project.md); the form itself is not built."
+"**Depends on:** A way to submit a project online ([Q-013](#q-013)). A first "
+"version of the questions exists as a template on [Propose an idea or a "
+"project](start-a-project.md); the form itself is not built."
 msgstr ""
 "**وابسته به:** راهی برای ارسال تا وقتی ثبت‌نام بسته است ([Q-013](#q-013)). "
 "نسخه‌ی اول پرسش‌ها به‌صورت یک الگو در [پیشنهاد یک ایده یا یک پروژه](start-a-"
@@ -4688,7 +4700,7 @@ msgstr ""
 #, fuzzy
 #| msgid "**Depends on:** A graph file in Git ([D-013](#d-013))."
 msgid ""
-"**Depends on:** A safe way to write without open sign-up ([Q-013](#q-013))."
+"**Depends on:** A safe way to write without an account ([Q-013](#q-013))."
 msgstr "**وابسته به:** یک فایل گراف در Git ([D-013](#d-013))."
 
 #. type: Bullet: '  - '
@@ -7208,12 +7220,19 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: decisions.md
+#, fuzzy
+#| msgid ""
+#| "**Consequences:** A self-hosted Git forge ([Forgejo](https://forgejo.org), "
+#| "[prompt 08](/provenance/prompts/08-git-repo-and-forgejo-for-"
+#| "transparency.md)) gives sign-in without GitHub. ORCID needs an API client ID"
+#| " once the editor is hosted ([Q-006](#q-006)). Sign-up is closed for now "
+#| "([Q-013](#q-013))."
 msgid ""
 "**Consequences:** A self-hosted Git forge ([Forgejo](https://forgejo.org), "
 "[prompt 08](/provenance/prompts/08-git-repo-and-forgejo-for-"
 "transparency.md)) gives sign-in without GitHub. ORCID needs an API client ID"
-" once the editor is hosted ([Q-006](#q-006)). Sign-up is closed for now "
-"([Q-013](#q-013))."
+" once the editor is hosted ([Q-006](#q-006)). Git host registration is "
+"separate from open OSOS sign-up ([Q-013](#q-013))."
 msgstr ""
 "**پیامدها:** یک مخزن Git خودمیزبان ([Forgejo](https://forgejo.org)، [دستور "
 "08](/provenance/prompts/08-git-repo-and-forgejo-for-transparency.md)) ورود "
@@ -9750,9 +9769,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '  - '
 #: decisions.md
+#, fuzzy
+#| msgid ""
+#| "A server-side app with a database. Against: not needed while there are no "
+#| "accounts."
 msgid ""
-"A server-side app with a database. Against: not needed while there are no "
-"accounts."
+"A server-side app with a database. Against: considered unnecessary before "
+"accounts opened."
 msgstr ""
 "یک برنامه‌ی سمت سرور با پایگاه داده. علیه: تا وقتی حساب کاربری نیست لازم "
 "نیست."
@@ -13958,9 +13981,14 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: decisions.md
+#, fuzzy
+#| msgid ""
+#| "**Consequences:** Public pages must not link to private tools "
+#| "([P-002](#p-002)). Accounts are closed ([Q-013](#q-013))."
 msgid ""
 "**Consequences:** Public pages must not link to private tools "
-"([P-002](#p-002)). Accounts are closed ([Q-013](#q-013))."
+"([P-002](#p-002)). OSOS accounts are free and do not grant access to private"
+" tools ([Q-013](#q-013))."
 msgstr ""
 "**پیامدها:** صفحه‌های عمومی نباید به ابزارهای خصوصی پیوند بدهند "
 "([P-002](#p-002)). حساب‌ها بسته‌اند ([Q-013](#q-013))."
@@ -15076,6 +15104,26 @@ msgid ""
 msgstr ""
 "صفحه‌های تحت تأثیر: [روش](projects/wlf-propaganda/wlf-method.md)، [داده و "
 "کد](projects/wlf-propaganda/wlf-data.md)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#~ msgid ""
+#~ "**Current answer:** Interim answer: it is not open yet. Ideas reach the "
+#~ "author directly, and the author records them here with credit to the person."
+#~ " A real answer needs accounts and a way to take part: Not recorded."
+#~ msgstr ""
+#~ "**پاسخ فعلی:** پاسخ موقت: هنوز باز نیست. ایده‌ها مستقیم به نویسنده می‌رسند و"
+#~ " او با ذکر نام صاحبشان اینجا ثبتشان می‌کند. پاسخ واقعی به حساب کاربری و راهی"
+#~ " برای مشارکت نیاز دارد: ثبت نشده."
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#~ msgid ""
+#~ "**Problem addressed:** Proposing something today needs knowledge of research"
+#~ " proposals and of Git; there is no public way in at all ([Q-013](#q-013))."
+#~ msgstr ""
+#~ "**مسئله‌ای که حل می‌کند:** پیشنهاددادن امروز به دانش درباره‌ی طرح‌های پژوهشی"
+#~ " و Git نیاز دارد؛ اصلاً راه ورود عمومی‌ای نیست ([Q-013](#q-013))."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
