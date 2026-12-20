@@ -31,6 +31,16 @@ links:
   fa_page: "/fa/contribute/#plain"
 
 en:
+  first_contributions:
+    title: Good first contributions
+    intro: Pick a paragraph in the open science paper. Read it first, then edit your private copy and send your proposal for review.
+    action: Make your copy and propose
+    notice: suggested by AI, not checked by a person
+    kinds:
+      clarity: Unclear sentence
+      source: Missing or weak source
+      terms: Inconsistent terms
+      typo: Possible typo
   reading:
     browse: Read the latest draft or cite a dated version.
     papers: All papers
