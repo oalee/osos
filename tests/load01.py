@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "editor"))
 PASSWORD = "load fixture only 12345"
 DOC = "digital-democracy-iran.md.orig"
-SPACE = dict(slug="study", doc=DOC, released_version=1)
+SPACE = dict(slug="study", doc=DOC.removesuffix(".orig"), released_version=1)
 
 
 def report(name, samples, errors, start):
@@ -106,7 +106,7 @@ def run(n):
 
 
 def sockets(store, sessions):
-    import server, writing
+    import account_ui, server, writing
     room = writing.room_id("Paper", SPACE, "Draft")
     handler = server.make_handler(store, 0, "fixture.invalid")
     modules = Path(os.environ.get("LOAD_MODULES", ROOT / "editor/node_modules")).resolve()
@@ -114,7 +114,7 @@ def sockets(store, sessions):
     with subprocess.Popen(["node", ROOT / "tests/load01.mjs"], env=env,
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True) as node:
         try:
-            print(json.dumps(dict(room=room, cookies=["osos_ed="+s for s in sessions[:20]])),
+            print(json.dumps(dict(room=room, cookies=[account_ui.SESSION+"="+s for s in sessions[:20]])),
                   file=node.stdin, flush=True)
             for line in node.stdout:
                 message = json.loads(line)
