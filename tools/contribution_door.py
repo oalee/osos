@@ -1,18 +1,34 @@
 """Static intent pages and the identical rows for the enhanced door."""
 from html import escape
 import json
+import re
 from functools import lru_cache
 from pathlib import Path
 import sys
 from urllib.parse import urlencode
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from say import notes, status_page
+from say import findings, notes, status_page
 
 
 @lru_cache(maxsize=1)
 def live_kinds():
     return notes.enabled(notes.settings(None))
+
+
+def finding_footer(html, path):
+    """Keep the original page, without collecting query strings or browser state."""
+    html = re.sub(r'<footer data-finding>.*?</footer>', '', html)
+    if "fault" not in live_kinds() or not path.endswith("/index.html"):
+        return html
+    try:
+        page = findings.target(path.removesuffix("index.html"), "en", "")
+    except ValueError:
+        return html
+    url = context("en", "fault", page)
+    label = status_page.words()["en"]["forms"]["note"]["findings"]["footer"]
+    footer = f'<footer data-finding><p><a href="{escape(url)}">{escape(label)}</a></p></footer>'
+    return html.replace("</body>", footer + "</body>", 1)
 
 
 def enabled(name):
