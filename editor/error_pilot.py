@@ -1,0 +1,283 @@
+"""Member-only paragraph errors in the reader note queue.
+
+One private row per receipt. Only the paper's human decision makers review
+these rows. Never expose them through the anonymous receipt or group flows.
+"""
+from datetime import date
+from hashlib import sha256
+from html import escape
+import json
+import os
+from pathlib import Path
+import re
+import sqlite3
+import time
+from urllib.parse import parse_qs
+
+import accounts
+import auth
+import contributions
+import features
+import identity
+from say import join_requests, note_form, notes, reader_reports, receipts
+
+SLUG = reader_reports.PAPER
+ROUTE = "/account/errors/"
+ANCHOR = r"p-[a-z0-9-]{1,140}-[1-9][0-9]{0,5}"
+DESTINATION = re.compile(ROUTE + r"(?:\?paragraph=" + ANCHOR + r")?")
+
+
+def space(store, error):
+    if features.enabled(store.cfg, "error_pilot"):
+        eligible = [(label, sp) for label, sp in contributions.spaces(store) if sp["slug"] == SLUG]
+        if len(eligible) == 1:
+            return eligible[0]
+    raise error(404, "Reports are closed.")
+
+
+def release(sp, error):
+    """Read both artifacts from one resolved public release, never an editor buffer."""
+    root = Path(os.environ["OSOS_NOTE_PUBLIC"]).resolve(strict=True)
+    metadata = root / "api/papers" / SLUG / "activity.json"
+    if metadata.resolve() != metadata or metadata.stat().st_size > 100_000:
+        raise ValueError
+    data = json.loads(metadata.read_text(), object_pairs_hook=join_requests.unique)
+    version = data["version"]["number"]
+    if (data["slug"] != SLUG or type(version) is not int or version != sp["released_version"]
+            or data["tab_urls"]["read"] != notes.PAPER):
+        raise error(503, "The released paper is unavailable.")
+    reading = note_form.Reading(notes.PAPER, root=root)
+    return version, {k: v.strip() for k, v in reading.parts.items()
+                     if re.fullmatch(ANCHOR, k) and k not in reading.duplicates and 0 < len(v.strip()) <= 12000}
+
+
+def fingerprint(text):
+    return sha256(text.encode()).hexdigest()
+
+
+def intake_days(error):
+    settings = notes.settings(None)
+    until = settings.get("paused_until")
+    days = notes.promise(settings)
+    if not days or "error" in notes.meter.pauses(settings) or until and date.fromisoformat(str(until)) > date.today():
+        raise error(503, "New reports are paused. You can still check or withdraw reports in your account.")
+    return days
+
+
+def cleared(text):
+    value = identity.public(text, 1000)
+    if not value or re.search(r"[A-Za-z0-9_-]{32,}|\b[A-Z2-9]{4}(?:-[A-Z2-9]{4}){2}\b", value, re.I):
+        raise ValueError
+    notes.scan(dict(text=value))
+    return value
+
+
+def submit(db, user, label, form, publication, error):
+    intake_days(error)
+    version, parts = publication
+    anchor = form["paragraph"]
+    quote = parts.get(anchor)
+    if not quote or form["version"] != str(version) or form["passage"] != fingerprint(quote):
+        raise error(409, "The passage changed. Start again from the released paper.")
+    fields = {k: v for k, v in form.items() if k not in ("op", "paragraph", "passage", "version", "byline")}
+    if set(fields) - {"text", "source", "ai", "model", "website"} or form.get("byline", "") not in ("", "yes"):
+        raise ValueError
+    values = notes.validate(fields)
+    if form.get("byline"):
+        values["credit"] = cleared(user["name"])
+    place = notes.PAPER + "#" + anchor
+    notes.scan(dict(values, target=place))
+    # Share the rolling member quota without copying any note into the editor inbox.
+    contributions.admit(db, user, label, "error", {}, error)
+    values.update(member_error=True, submitted_by=user["id"], status="sent", anchor=anchor,
+                  version=version, quote=quote, test_account=features.identity(user).test)
+    return notes.append_private(join_requests.DEFAULT_PENDING, "en", "error", place, values)
+
+
+def reports(rows):
+    return [r for r in rows if r.get("member_error") is True and r.get("project") == "note"
+            and r.get("kind") == "error" and r.get("private") is True and r["lang"] == "en"
+            and re.fullmatch(ANCHOR, r["anchor"]) and r["target"] == notes.PAPER + "#" + r["anchor"]]
+
+
+def transition(user, author, form, publication, error):
+    op = form["op"]
+    expected = {"withdraw": set(), "spam": set(), "decline": {"answer"},
+                "accept": {"answer", "version", "passage"}}
+    if op not in expected or set(form) != expected[op] | {"op", "ticket"}:
+        raise ValueError
+    path = join_requests.DEFAULT_PENDING
+    with notes.locked(path, write=True) as rows:
+        prior = next((r for r in reports(rows) if r["id"] == form["ticket"]), None)
+        if not prior or (prior["submitted_by"] != user["id"] if op == "withdraw"
+                         else not author or prior["submitted_by"] == user["id"]):
+            raise error(404, "Report unavailable.")
+        if prior["status"] != "sent":
+            raise error(409, "Already decided or withdrawn.")
+        row = dict(prior)
+        if op == "withdraw":
+            for key in ("text", "source", "quote", "credit", "ai_model"):
+                row.pop(key, None)
+            row["status"] = "withdrawn"
+        else:
+            if os.getenv("OSOS_MADE_BY", "person") != "person":
+                raise error(403, "Human decision required.")
+            row.update(reviewer=user["id"], status="declined")
+            if op == "spam":
+                row["spam"] = True
+            else:
+                row["answer"] = cleared(form["answer"])
+            if op == "accept":
+                version, parts = publication
+                fixed = parts.get(row["anchor"])
+                if (version <= row["version"] or not fixed or fixed == row["quote"]
+                        or str(version) != form["version"] or form["passage"] != fingerprint(fixed)):
+                    raise error(409, "Check the changed paragraph in a newer release first.")
+                if row["credit"]:
+                    cleared(row["credit"])
+                if row["answer"] in (row["text"], row["source"]):
+                    raise ValueError
+                row.update(status="accepted", fixed_version=version, fixed_passage=fingerprint(fixed))
+        notes.persist(path, rows, row, prior)
+
+
+def public(store, error):
+    """Only cleared answers whose corrected paragraph is still in the release."""
+    _, sp = space(store, error)
+    try:
+        version, parts = release(sp, error)
+        with notes.locked(join_requests.DEFAULT_PENDING) as rows:
+            fixes = []
+            for row in reports(rows):
+                if (row["status"] != "accepted" or row["test_account"] or row["fixed_version"] > version
+                        or fingerprint(parts.get(row["anchor"], "")) != row["fixed_passage"]):
+                    continue
+                fixes.append(dict(anchor=row["anchor"], reported=row["version"], version=row["fixed_version"],
+                                  answer=cleared(row["answer"]), credit=cleared(row["credit"]) if row["credit"] else ""))
+            return dict(version=version, fixes=fixes)
+    except (OSError, KeyError, TypeError, ValueError):
+        raise error(503, "Corrections unavailable.") from None
+
+
+def screen(store, user, session, query, form, t, wrap, error):
+    label, sp = space(store, error)
+    if not isinstance(user, auth.PersonSession) or label not in dict(contributions.papers(store, user)):
+        raise error(403, "Sign in with an eligible member account.")
+    author = label in contributions.moderators(store, user)
+    try:
+        code = key = None
+        anchor = ""
+        if query:
+            if form is not None or not DESTINATION.fullmatch(ROUTE + "?" + query):
+                raise ValueError
+            anchor = parse_qs(query)["paragraph"][0]
+        if form is not None:
+            op = form["op"]
+            if op == "lookup" and set(form) == {"op", "code"}:
+                key = receipts.digest(form["code"])
+                if not key:
+                    raise error(404, "Report unavailable.")
+            else:
+                publication = release(sp, error) if op in ("submit", "accept") else None
+                with accounts.connect(write=True) as db:
+                    if not db.execute("""SELECT 1 FROM sessions JOIN accounts ON uid=id
+                            WHERE digest=? AND uid=? AND expires>? AND NOT pending""",
+                            (identity.digest(session), user["id"], time.time())).fetchone():
+                        raise error(403, "Sign in again.")
+                    fresh = auth.PersonSession(identity.person(db, user["id"]) or {})
+                    if label not in dict(contributions.papers(store, fresh)):
+                        raise error(403, "Account unavailable.")
+                    if op == "submit":
+                        code = submit(db, fresh, label, form, publication, error)
+                        key = receipts.digest(code)
+                    else:
+                        transition(fresh, label in contributions.moderators(store, fresh), form, publication, error)
+        if anchor:
+            days = intake_days(error)
+            version, parts = release(sp, error)
+            if anchor not in parts:
+                raise error(404, "Paragraph unavailable.")
+            return compose(user, anchor, parts[anchor], version, days, t, wrap)
+        with notes.locked(join_requests.DEFAULT_PENDING) as rows:
+            items = [r for r in reports(rows) if r["submitted_by"] == user["id"] or author and r["status"] == "sent"]
+        if key:
+            items = [r for r in items if r["receipt_hash"] == key and r["submitted_by"] == user["id"]]
+            if not items:
+                raise error(404, "Report unavailable.")
+        publication = None
+        if any(r["submitted_by"] != user["id"] for r in items):
+            try:
+                publication = release(sp, error)
+            except (OSError, KeyError, TypeError, ValueError, error):
+                pass  # Keep private triage available even if a release is missing.
+        return dashboard(user, items, publication, code, t, wrap)
+    except OverflowError:
+        raise error(429, "The note queue is full. Please try later.") from None
+    except (OSError, sqlite3.Error):
+        raise error(503, "The private queue or privacy check is unavailable.") from None
+    except (ValueError, KeyError, TypeError):
+        raise error(400, "Check the paragraph, duplicate reports, disclosure and private details.") from None
+
+
+def compose(user, anchor, quote, version, days, t, wrap):
+    hidden = note_form.hidden(op="submit", paragraph=anchor, version=str(version), passage=fingerprint(quote))
+    fields = (hidden + '<input hidden name="website"><label>' + t("What is wrong and how can we check it?") +
+              '<textarea name="text" dir="auto" required minlength="2" maxlength="2000"></textarea></label>'
+              '<label>' + t("Source or evidence (optional)") + '<input name="source" dir="auto" maxlength="1000"></label>'
+              '<label><input type="checkbox" name="ai" value="yes">' + t("I used AI") + '</label>'
+              '<label>' + t("Model, required if you used AI") + '<input name="model" dir="auto" maxlength="80"></label>'
+              '<label><input type="checkbox" name="byline" value="yes">' +
+              t("If accepted, credit me publicly as") + ' <bdi>' + escape(user["name"]) + '</bdi></label>')
+    return (f'<p><a href="{notes.PAPER}#{anchor}">' + t("Back to the paragraph") + '</a> · ' +
+            t("Version") + f' {version}</p><blockquote dir="auto">{escape(quote)}</blockquote><p>' +
+            t("Only you and the paper’s reviewers can read this report. Leave out personal details. "
+              "You can withdraw until a decision. We aim to reply within {days} days.").format(days=days) +
+            '</p><p>' + t("If accepted, the author’s answer appears with the fix. Credit defaults to “a reader”.") +
+            '</p>' + wrap("errors", fields, t("Send privately")))
+
+
+def dashboard(user, items, publication, code, t, wrap):
+    hidden = note_form.hidden
+    result = ('<p role="status">' + t("Report sent. Keep your receipt.") +
+              f' <strong dir="ltr">{code}</strong></p>') if code else ""
+    result += ('<p>' + t("Check status or withdraw a waiting report here in your account.") + '</p>' +
+               wrap("errors", hidden(op="lookup") + '<label>' + t("Receipt") +
+                    '<input name="code" dir="ltr" autocomplete="off" required></label>', t("Check status")))
+    labels = {"sent": t("Waiting for review"), "withdrawn": t("Withdrawn"),
+              "declined": t("Declined"), "accepted": t("Accepted")}
+    for row in reversed(items):
+        mine = row["submitted_by"] == user["id"]
+        result += ('<article><h2>' + (t("Your report") if mine else t("For your review")) +
+                   ' · ' + labels[row["status"]] + '</h2>' +
+                   f'<a href="{row["target"]}">' + t("Paragraph") + '</a> · ' +
+                   t("Reported on version") + f' {row["version"]} · {row["time"]}')
+        if row.get("test_account"):
+            result += " · " + t("Test account")
+        for field, label in (("quote", t("Original passage")), ("text", t("Report")), ("source", t("Evidence")),
+                             ("ai_model", t("AI model")), ("answer", t("Author’s answer"))):
+            if row.get(field):
+                result += f'<p>{label}</p><blockquote dir="auto">{escape(row[field])}</blockquote>'
+        if row["status"] in ("sent", "accepted"):
+            result += '<p>' + t("Credit if accepted") + ' · <bdi>' + escape(row["credit"] or t("a reader")) + '</bdi></p>'
+        ticket = hidden(ticket=row["id"])
+        if row["status"] == "accepted":
+            result += '<p>' + t("Fixed in version") + f' {row["fixed_version"]}</p>'
+        elif row["status"] == "sent" and mine:
+            result += wrap("errors", ticket + hidden(op="withdraw"), t("Withdraw report"))
+        elif row["status"] == "sent":
+            version, parts = publication or (0, {})
+            fixed = parts.get(row["anchor"])
+            if version > row["version"] and fixed and fixed != row["quote"]:
+                result += ('<p>' + t("Check the corrected passage in version") + f' {version}</p>' +
+                           f'<blockquote dir="auto">{escape(fixed)}</blockquote>' +
+                           wrap("errors", ticket + hidden(op="accept", version=str(version), passage=fingerprint(fixed)) +
+                                '<label>' + t("Public answer in your own words. Leave out private details.") +
+                                '<textarea name="answer" required maxlength="1000"></textarea></label>',
+                                t("Confirm fix and publish answer with credit")))
+            else:
+                result += '<p>' + t("Acceptance needs a changed paragraph at the same place in a newer release.") + '</p>'
+            result += wrap("errors", ticket + hidden(op="decline") + '<label>' + t("Private reason") +
+                           '<textarea name="answer" required maxlength="1000"></textarea></label>', t("Decline"))
+            result += wrap("errors", ticket + hidden(op="spam"), t("Dismiss as spam"))
+        result += '</article>'
+    return result + f'<p><a href="{ROUTE}">' + t("All my reports") + '</a> · <a href="/account/">' + t("Your account") + '</a></p>'

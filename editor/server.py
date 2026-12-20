@@ -2787,7 +2787,7 @@ def make_handler(store, port, public_host):
         def send(self, code, body, ctype="application/json; charset=utf-8", headers=()):
             if not isinstance(body, bytes):
                 path = urlparse(self.path).path
-                if code >= 400 and (path == "/account/inbox/" or proposal_page.ROUTE.fullmatch(path)
+                if code >= 400 and (path in ("/account/inbox/", "/account/errors/") or proposal_page.ROUTE.fullmatch(path)
                                     or public_copies.ROUTE.fullmatch(path)):
                     return account_ui.problem(self, code, body.get("error"), headers)
                 body = json.dumps(body).encode()
@@ -2828,6 +2828,9 @@ def make_handler(store, port, public_host):
 
         def remote(self):
             return os.environ.get("OSOS_EDITOR_FORCE_REMOTE") == "1" or self.proxied()
+
+        def allow_error_submission(self):
+            return limits.ok(("member-errors", self.client()), 5) and limits.ok(("member-errors",), 60)
 
         def client(self):
             return request_guard.client(self)
@@ -3079,6 +3082,13 @@ def make_handler(store, port, public_host):
                     if not limits.ok(("proposal", self.client()), 60):
                         raise Api(429, "Slow down")
                     return proposal_page.handle(self, store, match, self.user(), Api, require_decider)
+                if u.path == "/api/error-fixes":
+                    if not limits.ok(("error-fixes", self.client()), 30):
+                        raise Api(429, "Slow down")
+                    import error_pilot
+                    return self.send(200, error_pilot.public(store, Api))
+                if u.path == "/account/errors/" and not limits.ok(("error-read", self.client()), 60):
+                    raise Api(429, "Slow down")
                 if u.path == "/account/style.css":
                     return self.send(200, (HERE / "account.css").read_bytes(), "text/css; charset=utf-8")
                 if u.path.startswith("/account/propose/"):

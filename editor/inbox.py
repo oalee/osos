@@ -358,7 +358,7 @@ def project(store, user, opening=None, *, count_only=False, sources=None):
             if notes.enabled(notes.settings(None)):
                 with notes.locked(join_requests.DEFAULT_PENDING) as messages:
                     for m in messages:
-                        if m.get("project") != "note" or not m.get("private"):
+                        if m.get("member_error") or m.get("project") != "note" or not m.get("private"):
                             continue
                         waiting["note", m["id"]] = dict(kind="note", at=stamp(m["time"]),
                             paper=m["kind"], ai_model=m["ai_model"])

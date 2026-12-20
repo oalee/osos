@@ -147,7 +147,7 @@ def queue(write=False):
 def queue_rows(extended=False):
     with queue() as (rows, _):
         for item in rows:
-            note = item.get("project") == "note" and item.get("private") is True
+            note = item.get("project") == "note" and item.get("private") is True and not item.get("member_error")
             if (not (note and (item["kind"] in NOTES or extended and item["kind"] in {"question","check","typo","translation","answer"}) or item.get("project") == "open")
                     or item.get("returned") or item.get("status", "sent") not in ("sent", "seen", "review")
                     or proposals.forbidden(item.get("part"), item.get("target"), item.get("slug"))):
