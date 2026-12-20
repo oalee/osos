@@ -37,15 +37,120 @@
   var FAD = '۰۱۲۳۴۵۶۷۸۹';
   function dg(s) { return D.lang === 'fa' ? String(s).replace(/[0-9]/g, function (c) { return FAD[+c]; }) : String(s); }
   function fmt(s, o) { for (var k in o) s = s.replace('{' + k + '}', o[k]); return s; }
-  function done() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+  function done() {
+    try {
+      var values = JSON.parse(localStorage.getItem(KEY));
+      if (Array.isArray(values)) return values;
+    } catch (e) {}
+    return [];
+  }
   function tick(key) { var d = done(); if (d.indexOf(key) < 0) { d.push(key); try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} } }
   var q = new URLSearchParams(location.search);
 
   /* the path page: a tick on the steps done on this device */
   if (D.mode === 'part') return;
+  var B = W.browse;
   if (D.mode === 'path') {
-    var dn = done();
-    Array.prototype.forEach.call(document.querySelectorAll('.ladder li'), function (li) { if (dn.indexOf(li.getAttribute('data-key')) >= 0) { li.classList.add('ldone'); li.querySelector('.ltick').hidden = false; } });
+    function progress() {
+      var dn = done(), first, count = 0;
+      var rows = document.querySelectorAll('.ladder li');
+      rows.forEach(function (li, i) {
+        var complete = dn.indexOf(li.getAttribute('data-key')) >= 0;
+        li.classList.toggle('ldone', complete);
+        li.querySelector('.ltick').hidden = !complete;
+        if (complete) count++;
+        else if (!first) first = i + 1;
+      });
+      var start = document.querySelector('.lbegin');
+      if (!start || !B) return;
+      start.href = rows[(first || 1) - 1].querySelector('a').href;
+      start.textContent = !first ? B.reset_read : count ? fmt(B.resume, {n:first}) : B.start;
+      document.getElementById('lprogress').textContent = !count ? B.saved : first ?
+        fmt(B.marked, {n:count, total:rows.length}) : B.completed;
+    }
+    progress();
+    window.addEventListener('pageshow', progress);
+    return;
+  }
+
+  // Match the site's word folding. Local titles and course context work offline.
+  if (B && (D.mode === 'home' || D.mode === 'wiki')) {
+    var input = document.getElementById('lq'), results = document.getElementById('lhits');
+    var clear = document.getElementById('lclear'), status = document.getElementById('lcount');
+    var content = document.getElementById('lbody');
+    var catalog = (D.steps || []).map(function (s) {
+      return {title:s.title, url:s.url + '?path=' + s.path, kind:fmt(B.lesson, {n:s.n, total:s.total, course:s.pathTitle})};
+    }).concat((D.parts || []).map(function (s) {
+      return {title:s.title, url:s.url, info:s.info, kind:W['kind_' + s.kind]};
+    }), D.library);
+    function fold(value) {
+      return value.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '')
+        .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    }
+    catalog.forEach(function (s) {
+      s.name = fold(s.title);
+      s.words = s.name + ' ' + fold(s.info || '');
+    });
+    function find(showAll) {
+      var raw = input.value.trim(), term = fold(raw);
+      results.textContent = status.textContent = '';
+      results.hidden = clear.hidden = !raw;
+      if (content) content.hidden = !!raw;
+      if (!raw) return;
+      var terms = term.split(' ');
+      var matches = term ? catalog.filter(function (s) {
+        return terms.every(function (t) { return s.words.includes(t); });
+      }) : [];
+      function rank(s) {
+        if (s.name === term) return 0;
+        if (s.name.startsWith(term)) return 1;
+        return terms.every(function (t) { return s.name.includes(t); }) ? 2 : 3;
+      }
+      matches.sort(function (a,b) { return rank(a)-rank(b); });
+      var wiki = D.mode === 'wiki';
+      status.textContent = !matches.length ? (wiki ? B.wiki_empty : B.empty) :
+        matches.length === 1 ? (wiki ? B.single_wiki : B.single) :
+        fmt(wiki ? B.matches_wiki : B.matches, {n:matches.length});
+      var shown = showAll ? matches : matches.slice(0,8);
+      shown.forEach(function (s) {
+        var link = el('a', {href:s.url}, [el('strong', {text:s.title}), el('span', {'class':'lmeta', text:s.kind})]);
+        results.appendChild(el('li', {}, [link]));
+      });
+      if (shown.length < matches.length) {
+        var more = el('button', {type:'button', 'class':'lbtn', text:fmt(B.all_results,{n:matches.length})});
+        more.onclick = function () { find(true); results.querySelectorAll('a')[shown.length].focus(); };
+        results.appendChild(el('li', {}, [more]));
+      }
+      var query = new URLSearchParams({q:raw});
+      results.appendChild(el('li', {}, [el('a', {href:'/' + D.lang + '/search/#' + query, text:B.search_site})]));
+    }
+    function changed() {
+      try { history.replaceState(Object.assign({}, history.state, {lesson: input.value}), ''); } catch (e) {}
+      find(false);
+    }
+    function reset() { input.value = ''; changed(); }
+    clear.onclick = function () { reset(); input.focus(); };
+    input.addEventListener('input', changed);
+    input.form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (!results.hidden) results.querySelector('a').focus();
+    });
+    function navigate(ev) {
+      if (results.hidden || ev.isComposing) return;
+      if (ev.key === 'Escape') { ev.preventDefault(); clear.onclick(); return; }
+      if (ev.key !== 'ArrowDown' && ev.key !== 'ArrowUp') return;
+      var controls = [input].concat(Array.from(results.querySelectorAll('a,button')));
+      var at = controls.indexOf(ev.target) + (ev.key === 'ArrowDown' ? 1 : -1);
+      if (controls[at]) { ev.preventDefault(); controls[at].focus(); }
+    }
+    input.addEventListener('keydown', navigate);
+    results.addEventListener('keydown', navigate);
+    var courses = document.querySelector('.lsections a[href$="#courses"]');
+    if (courses && content) courses.addEventListener('click', reset);
+    window.addEventListener('pageshow', function () {
+      input.value = (history.state || {}).lesson || '';
+      find(false);
+    });
     return;
   }
 
@@ -79,7 +184,7 @@
   }
 
   /* a step page */
-  var main = document.querySelector('main'); if (!main) return;
+  var main = document.querySelector('main') || document.querySelector('[role="main"]'); if (!main) return;
   var article = main.querySelector('article') || main;
   var pid = q.get('path'), path = null, idx = -1;
   (D.paths || []).forEach(function (p) { if (p.id === pid) { path = p; } });
@@ -104,7 +209,15 @@
       next ? el('a', { 'class': 'lbtn', rel: 'next', href: next.url + '?path=' + path.id, text: W.next + ' ›' }) : el('a', { 'class': 'lbtn', href: D.home + path.id + '/', text: W.back })
     ]);
     if (cur.academic) strip.appendChild(el('span', { 'class': 'lswitch' }, [el('span', { 'aria-current': 'true', text: W.everyone }), ' / ', el('a', { href: cur.academic, text: W.academic })]));
-    main.insertBefore(strip, main.firstChild);
+    if (B) {
+      var joins = document.querySelector('.ljoins');
+      if (joins) joins.hidden = true;
+      if (prev) strip.querySelector('[rel=prev]').setAttribute('aria-label', W.prev + ' · ' + prev.title);
+      if (next) strip.querySelector('[rel=next]').setAttribute('aria-label', W.next + ' · ' + next.title);
+    }
+    // The case layout owns its grid. Keep course navigation outside the columns.
+    if (main.id === 'case') main.parentNode.insertBefore(strip, main);
+    else main.insertBefore(strip, main.firstChild);
     if (checks.length) strip.appendChild(el('a', { 'class': 'lskip', href: '#check', text: W.check_skip }));
   }
 
@@ -151,7 +264,7 @@
           var ok = oi === c.answer; out.textContent = ''; out.className = 'lfeed ' + (ok ? 'lright' : 'lwrong');
           out.appendChild(el('strong', { text: (ok ? W.right : W.wrong) + ' ' }));
           out.appendChild(document.createTextNode(c.options[c.answer] + '. ' + W.reason + ' ' + c.reason + ' '));
-          if (c.anchor) out.appendChild(el('a', { href: '#' + c.anchor, text: '↓' }));
+          if (c.anchor) out.appendChild(el('a', { href: '#' + c.anchor, text: B ? B.passage : '↓' }));
           answered++;
         });
         fs.appendChild(el('div', { 'class': 'lopt' }, [inp, el('label', { 'for': id, text: op })]));
@@ -169,6 +282,14 @@
     var stay = el('a', { 'class': 'lbtn', href: '#main', text: W.stay });
     var anchor = document.getElementById('check') || article;
     var box2 = el('section', { 'class': 'lmove' }, [el('p', { 'class': 'lacts' }, [mv, stay]), el('p', { 'class': 'lmeta', text: W.deeper + '. ' + W.deeper_note })]);
-    anchor.parentNode.insertBefore(box2, anchor.nextSibling);
+    if (B) {
+      mv.textContent = next ? B.move : B.finish;
+      box2.querySelector('.lmeta').textContent = B.keep;
+      if (next) box2.insertBefore(el('p', {'class':'lnext', text:B.next_lesson + ' · ' + next.title}), box2.firstChild);
+      if (main.id === 'case') { anchor = main; stay.href = '#case'; }
+    }
+    var watch = B && main.querySelector('.vp-watch');
+    if (watch) watch.appendChild(box2);
+    else anchor.parentNode.insertBefore(box2, anchor.nextSibling);
   }
 })();

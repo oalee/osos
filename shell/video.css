@@ -198,3 +198,23 @@ body.vp{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui
 .vp-repo{margin:0 0 14px}
 .vp-repo .vp-btn{background:var(--accent);color:var(--bg)}
 [dir=rtl] .vp-repo .vp-btn{direction:rtl}
+
+/* English Learn templates. */
+html[lang=en] .vp-head h1{font-size:var(--ol-h1);line-height:var(--ol-h1-lh);font-weight:var(--ol-h1-weight);letter-spacing:var(--ol-h1-ls)}
+html[lang=en] .vp-head .vp-state{margin-inline-start:.5rem}
+html[lang=en] .vp-crumbs a,.vp-group .vp-item h2 a{display:inline-flex;align-items:center;min-height:44px;padding:0}
+.vp-group{margin-block-start:28px}
+.vp-group>.vp-index{margin-block-start:10px}
+.vp-group .vp-ithumb{align-self:start}
+.vp-group .vp-ithumb:has(.vp-noposter){display:none}
+.vp-group .vp-ithumb:has(.vp-noposter)+div{grid-column:1/-1}
+.vp-group .vp-item:focus-within,.vp-group .vp-item:hover{border-color:var(--ob-accent)}
+.vp-main .vp-watch .lmove{margin-block:14px;padding-inline:0}
+.vp-main .lmove .lprimary{color:var(--ol-accent-ink)}
+html[lang=en] .vp-repo{margin-block:18px}
+html[lang=en] .vp-repo .vp-btn{background:var(--panel);color:var(--accent)}
+@media(max-width:600px){
+  .vp-group .vp-item{grid-template-columns:minmax(0,1fr);gap:8px}
+  .vp-group .vp-ithumb{max-width:100%}
+  html[lang=en] .vp-switch a,html[lang=en] .vp-switch .vp-off{white-space:normal;max-width:100%;padding-inline:10px}
+}

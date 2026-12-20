@@ -1,9 +1,9 @@
 # Codex (GPT-6) AI draft, not reviewed by a person. Farsi needs native review.
 words:
   en:
-    search: Search all lessons and subjects
-    topic: What do you want to learn?
-    level: How much do you know about this?
+    search: Find a topic, course, person or video
+    topic: Topic
+    level: Your starting point
     new: New to the subject
     background: Some background
     expert: Expert
@@ -13,7 +13,7 @@ words:
     video: Video
     intro: Background video
     paper: Paper
-    later: coming later
+    later: unavailable
     steps: Suggested order
     prompts:
       new: Can you explain the main idea in your own words?
@@ -24,6 +24,47 @@ words:
     draft: AI draft, not reviewed by a person. Codex (GPT-6).
     text: Full text in English
     videos: All videos
+    browse:
+      nav: Browse Learn
+      wiki: Wiki
+      people: People of science
+      search_site: Search all of OSOS
+      clear: Clear
+      empty: No match in Learn. Try a shorter name or search all of OSOS.
+      matches: "{n} matches in Learn"
+      single: "1 match in Learn"
+      matches_wiki: "{n} wiki topics"
+      single_wiki: "1 wiki topic"
+      review_none: "AI draft, not reviewed by a person"
+      saved: "Progress stays in this browser."
+      see_also: "Explore the topic"
+      join: "Join at lesson {n} of {total} · {course}"
+      all_results: "Show all {n} matches"
+      find_wiki: Find a wiki topic
+      wiki_empty: No match in the wiki. Try another word or search all of OSOS.
+      lesson: "Lesson {n} of {total} · {course}"
+      start: "Start lesson 1"
+      resume: "Continue with lesson {n}"
+      completed: "All lessons marked done on this device"
+      reset_read: "Read again"
+      marked: "{n} of {total} marked done on this device"
+      finish: "Mark done and return to the course"
+      move: "Mark done and continue"
+      passage: "Return to the passage"
+      next_lesson: "Next lesson"
+      keep: "Marking a lesson done saves a tick in this browser."
+      checks: Self-check
+      unchecked: "No human review recorded"
+      reviewed: "Reviewed by a person"
+      review_count: "{reviewed} of {total} lessons reviewed by a person"
+      course_guide: Explore this topic in another order
+      related: Related courses and reading
+      gaps: "Not available for this topic"
+      open: "Open problems"
+      connections: "Connections"
+      course_list: "Other courses"
+      guide_title: "Reading guide"
+      script: "Read the script"
   fa:
     search: جست‌وجو در همهٔ درس‌ها و موضوع‌ها
     topic: چه می‌خواهید یاد بگیرید؟

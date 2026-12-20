@@ -161,3 +161,12 @@
   border-color:currentColor;font-weight:650;color:var(--blue)}
 .people-sections~#science .pbody summary{max-width:100%;white-space:normal}
 .people-sections~#science .pwork{min-width:0;display:block}
+
+/* The science directory is also a destination from Learn. */
+.people .pquick{display:flex;flex-wrap:wrap;gap:0 16px;border-block:1px solid var(--ob-line)}
+.people .pquick a,.science .plearn{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.people .psec{scroll-margin-block-start:5rem}
+.people .pfacts dd,.people .pnav>span,.pbody,.people .plinks li,.people .pwhon{min-width:0;word-wrap:break-word;overflow-wrap:anywhere}
+.science .pbody summary{white-space:normal}
+.science .psearch input{box-sizing:border-box;font:inherit;min-height:44px;background:var(--ob-panel);color:var(--ob-text)}
+.people .pquick,.people .psearch,.people .pnote{margin-block:10px}
