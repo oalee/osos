@@ -411,6 +411,13 @@ def case_rows(d, rows):
     return [r for r in rows if d.get("case") and r["s"] == d["case"] and not r["p"]]
 
 
+def related_projects(d, rows):
+    """The study itself and projects that explicitly cite this problem."""
+    url = f'/en/problems/{d["id"]}/'
+    return [r for r in rows if r["k"] == "project" and
+            (r["s"] == d.get("case") or any(x["url"] == url for x in r.get("problems", [])))]
+
+
 def deliverables_of(slug):
     p = os.path.join(ROOT, "site/projects", slug or "-", "deliverables.yml")
     items = load(p) if os.path.exists(p) else []
@@ -643,6 +650,10 @@ def page(d, projs, bugs, rows=(), ds=(), lang="en"):
     o.append('<section class="st" id="problem" aria-labelledby="h-problem"><p class="st-n" id="h-problem">1 · %s</p>' % e(W["stations"]["problem"]["name"]))
     lay = ('<div class="layman"><p class="lbl">%s</p><p class="plainp">%s</p></div>' % (e(s1["layman"]), loc(d, "layman", lang, W))) if d.get("layman") else ""
     o.append('<h1>%s</h1><p class="ainote aid">%s</p>%s<p class="plainp">%s</p>' % (loc(d, "title", lang, W), e(W["ai_note"].format(who=d["made_by"].replace("AI: ", ""))), lay, loc(d, "plain", lang, W)))
+    cr = related_projects(d, rows) if lang == "en" else case_rows(d, rows)
+    if cr and lang == "en":
+        links = "".join(f'<a href="{e(r["u"])}">{e(r["t"])}</a>' for r in cr)
+        o.append(f'<p class="problem-projects"><b>{e(W["s5"]["work_h"])}</b>{links}</p>')
     meta = ['<span class="lbl">%s</span> %s' % (e(s1["raised_by"]), loc(d, "raised_by", lang, W, False))]
     if parent:
         meta.append('<span class="lbl">%s</span> <a href="%s%s/">%s</a>' % (e(s1["part_of"]), P, e(parent["id"]), loc(parent, "title", lang, W, False)))
@@ -724,11 +735,10 @@ def page(d, projs, bugs, rows=(), ds=(), lang="en"):
     # 5 results
     s5 = W["s5"]
     o.append('<section class="st" id="results" aria-labelledby="h-results"><p class="st-n">5</p><h2 id="h-results">%s</h2>' % e(W["stations"]["results"]["name"]))
-    cr = case_rows(d, rows)
     import project_pages as pp
     t = pp.STR[lang]
     o.append('<h3 class="sub">%s</h3>' % e(s5["work_h"]))
-    o.append(('<ul class="pgrid pcx">%s</ul>' % "".join(pp.card_html(dict(r, n=[]), t) for r in cr)) if cr else '<p class="muted">%s</p>' % e(s5["work_none"]))
+    o.append(('<ul class="pgrid pcx">%s</ul>' % "".join(pp.card_html(r if lang == "en" else dict(r, n=[]), t) for r in cr)) if cr else '<p class="muted">%s</p>' % e(s5["work_none"]))
     if d.get("case"):
         dl = deliverables_of(d["case"])
         okn = sum(1 for x in dl if x.get("approved"))

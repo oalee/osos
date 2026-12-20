@@ -62,42 +62,6 @@ def section(sid, title, body, lead=None):
 
 # ---- head (4.1) ---------------------------------------------------------------------------------------------------------------
 
-def head(slug, e, s, ctx):
-    q = ctx.get("question") or e["title"]
-    now = next((x for x in s["journey"]["steps"] if x["state"] == "now"), None)
-    unchecked = any(S.whose(b)[0] == "unchecked" for b in (s["findings"] or []))
-    out = [f'<p class="crumb"><a href="/en/projects/">‹ Projects</a></p>',
-           f'<p class="skick">Case study{(" · " + E(ctx["line"])) if ctx.get("line") else ""}</p>',
-           f'<h1>{E(q)}</h1>']
-    pills = []
-    if now:
-        pills.append(chip(now["title"], "pillnow"))
-    if unchecked:
-        pills.append(chip("AI summaries: not checked by the author", "w-unchecked"))
-    meta = ['<span class="pills">' + " ".join(pills) + "</span>"]
-    if e.get("last"):
-        meta.append(f'<span>Last change <a href="{E(e["last"]["url"])}">{E(e["last"]["date"])}</a></span>')
-    if ctx.get("by"):
-        meta.append("<span>" + ctx["by"] + "</span>")
-    if ctx.get("question_was"):
-        out.append(f'<p class="qwas">First wording of the question: \u201c{E(ctx["question_was"])}\u201d (reworded by an AI draft, for the author to check)</p>')
-    out.append('<p class="meta">' + " ".join(meta) + "</p>")
-    acts = []
-    d = {x["id"]: x for x in e["doors"] if x["state"] == "ok"}
-    if ctx.get("watch"):
-        acts.append(f'<a class="sbtn main" href="{E(ctx["watch"])}">▶ Watch the video</a>')
-    if "case" in d:
-        acts.append(f'<a class="sbtn" href="{E(d["case"]["url"])}">The story</a>')
-    if "read" in d:
-        acts.append(f'<a class="sbtn" href="{E(d["read"]["url"])}">The paper</a>')
-    if acts:
-        out.append('<p class="sacts">' + " ".join(acts) + "</p>")
-    ans = ctx.get("answers")
-    if ans:
-        out.append(f'<p class="sans">Answers: <a href="{E(ans[1])}">{E(ans[0])}</a></p>')
-    return "\n".join(out)
-
-
 def nav(sections):
     return ('<nav class="snav" aria-label="On this page">' + "".join(f'<a class="pchip2" href="#{i}">{E(t)}</a>' for i, t in sections) + "</nav>"
             '<p class="sdet"><button type="button" id="pj-detail" class="pchip2" data-simple="Simple" data-more="More detail" aria-pressed="false">More detail</button></p>')
@@ -271,7 +235,6 @@ def paper(s, ctx):
             links.append(f'<a href="/en/{E(c["page"])}/">Read</a>')
             if ctx.get("src"):
                 links.append(f'<a href="{E(ctx["src"])}/commits/branch/main/paper/{E(c["page"])}.md">History</a>')
-            links.append(f'<a href="/edit/#{E("WLF%20paper/" + c["page"] + ".md")}" rel="noopener" title="Only for invited reviewers">Comment in the editor</a>')
         chips.append(f'<li class="pcard chap"><h3 class="pc-t">{c["n"]}. {E(c["title"])}</h3>{chip(CHAPTER_STATE[c["state"]])}'
                      f'<p class="clinks pc-meta">{" \u00b7 ".join(links)}</p></li>')
     body = f'<ol class="chapgrid">{"".join(chips)}</ol><p class="pc-meta">{E(pp.get("latex_sentence") or "")}</p>'
@@ -383,11 +346,13 @@ def page(slug, e, all_, dist, s, ctx):
             ("explained", "Explained", explained(s, ctx)), ("help", "Help", help_(s, ctx)), ("checks", "To correct or prove", checks(s, ctx)), ("money", "Money", money(s, ctx)),
             ("sources", "Sources", sources(e, s, ctx))]
     secs = [x for x in secs if x[2]]
-    b = [head(slug, e, s, ctx), nav([(i, t) for i, t, _ in secs])] + [x for _, _, x in secs]
+    b = [nav([(i, t) for i, t, _ in secs])] + [x for _, _, x in secs]
+    if ctx.get("question_was"):
+        b.insert(1, f'<p class="qwas">First wording of the question: “{E(ctx["question_was"])}” (reworded by an AI draft, for the author to check)</p>')
     rl = review_line(slug, dist) if dist else ""
     if rl:
         b.append(rl)
     b.append(f'<p class="aid2"><a href="/explore/#/map?focus={E(slug)}">See what this is connected to</a></p>')
     b.append(f'<p class="aid2"><a href="/explore/#/r/{E(slug)}">{E(SOURCE_WORDS.get("connections", ""))}</a></p>')
-    b.append('<h2>Say something about this project</h2><div id="saybox"><p class="ainote">Writing to the author opens soon; for now the author reads every message by hand.</p></div>')
+    b.append(f'<h2>Say something about this project</h2><div id="saybox"><p class="ainote">{E(ctx["closed"])}</p></div>')
     return '<div class="pcx study">' + "\n".join(b) + "</div>"

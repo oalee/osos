@@ -27,7 +27,7 @@ OUTSIDE = "/home/al/claude/osos-projects"
 DOORS = [("case", "The story"), ("read", "Read"), ("write", "Write"), ("problems", "Problems"),
          ("costs", "Costs"), ("history", "History"), ("code", "Code")]
 SPECIAL_PAGE = {"qa": "questions"}     # project slugs whose page is not a project page file
-EDITOR_PROJECTS = {"wlf-propaganda"}   # projects whose paper is in the collaborative editor (/edit/)
+EDITOR_PROJECTS = set()   # No public project opens the collaborative editor.
 
 
 def load(p):
