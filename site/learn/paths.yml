@@ -11,7 +11,7 @@
 # Words of the page are in `words`, in English and Farsi. AI draft (claude-sonnet-5-5), not reviewed by a person; the Farsi is an AI draft no native speaker has checked.
 words:
   en:
-    title: "Education"
+    title: "Learn"
     lead: "Learn about a topic, step by step. Start from what you know."
     find_label: "What do you want to learn?"
     find_ph: "A topic, for example peer review"

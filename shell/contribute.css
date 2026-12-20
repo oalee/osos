@@ -1,8 +1,10 @@
 .contribute { max-inline-size:752px; margin-inline:auto; padding:32px 16px 64px; overflow-wrap:anywhere; line-height:1.65 }
 [lang=fa] .contribute {font-family:Vazirmatn,system-ui,sans-serif;line-height:1.95}
 .contribute :is(h1,h2,h3){line-height:1.35;margin-block:0 .6em}
-.contribute h1{font-size:clamp(2rem,4vw,3rem);margin-block-start:.25em}
-.contribute header p{font-size:1.2em}
+.contribute h1{font-size:var(--ol-h1);font-weight:var(--ol-h1-weight);margin-block:.25em 12px}
+.contribute:lang(en) h1{line-height:var(--ol-h1-lh);letter-spacing:var(--ol-h1-ls)}
+.contribute header p{font-size:var(--ol-lead);max-inline-size:34em;line-height:var(--ol-lead-lh)}
+@media(min-width:900px){.contribute header p{font-size:var(--ol-lead-lg)}}
 .contribute header strong,.contribute dt{color:var(--accent);font-weight:700}
 .contribute button{min-block-size:44px}
 .contribute small,.contribute .note{color:var(--muted)}

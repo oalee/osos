@@ -11,7 +11,16 @@ import versions_lib as L
 
 E = lambda s: html.escape(str(s), quote=True)
 GIT = ["git", "-C", L.ROOT]
-ID = re.compile(r"\b(?:[A-Z]{1,2}-\d{2,3}|V\d{1,2})\b[:,]?\s*")
+# Record numbers, work packages (including ranges) and task labels in commit
+# subjects. Preserve the licence and scientific terms that also use capitals.
+ID = re.compile(
+    r"\b(?!(?:COVID-19|BY-SA|CC-BY-SA|ISCED-F)\b)"
+    r"(?:[A-Z][A-Z0-9]*(?:-[A-Z0-9]{2,})+|(?:KI|[A-Z])\d{1,2})\b[:,]?\s*"
+)
+LOCAL_PATH = re.compile(
+    r"(?:(?:/home|/tmp|/srv|/Users|/var/tmp|~)/|"
+    r"(?<![\w/])(?:tools|tests|shell|site|editor|deploy|docs)/)[^\s,;)]+"
+)
 TAIL = re.compile(r"[\s.]*AI drafts?,? (?:not|never) reviewed by a (?:person|native speaker)\.?\s*$", re.I)
 
 
@@ -29,12 +38,12 @@ def plain(subject, words):
     s = re.sub(r"^Live:\s*", "", s)
     s = re.sub(r"\((?:[^()]*merge\+deploy|[^()]*Fable[^()]*)\)", "", s)
     s = TAIL.sub("", s)
+    s = LOCAL_PATH.sub("", s)
     s = ID.sub("", s)
-    s = re.sub(r"(?:/home|/tmp|/srv)/\S+", "", s)
     s = re.sub(r"\b[0-9a-f]{7,40}\b", "", s)
     s = re.sub(r"\(\s*(?:to|and|,|\s)*\)", "", s)
     s = re.sub(r"\s+([:;,.])", r"\1", s)
-    s = re.sub(r"\s{2,}", " ", s).strip(" :;,-")
+    s = re.sub(r"\s{2,}", " ", s).strip(" :;,-+")
     s = s[:1].upper() + s[1:]
     if len(s) > 170:
         s = s[:170].rsplit(" ", 1)[0].rstrip(",;:") + "…"
@@ -166,19 +175,30 @@ def card(i, n, c, W, lang, titles):
 
 
 CSS = """.hist{margin:0;padding:0;list-style:none}.cm{position:relative;display:flex;gap:.2rem;min-height:64px;outline-offset:-2px;border-radius:8px}.cm.more{display:none}.hist.all .cm.more{display:flex}
-.cm:focus-visible,.cm:focus-within{background:rgba(11,110,110,.08)}.gr{flex:0 0 30px;align-self:stretch;overflow:visible}.ln{stroke:#8a93a3;stroke-width:2}.br{stroke:#8a93a3;stroke-width:2;fill:none}.bd{fill:#8a93a3}
-.dot{fill:#fff;stroke:#555e6e;stroke-width:2}.dot.pub{fill:#0b6e6e;stroke:#0b6e6e}.dot.lab{fill:#5a3fb0;stroke:#5a3fb0}
-.cd{padding:.35rem .2rem .7rem;min-width:0;flex:1}.cd p{margin:.15rem 0}.cdate{font-size:.85rem;opacity:.85;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
-.cb{font:600 .72rem/1 system-ui;border:1.5px solid currentColor;border-radius:999px;padding:.2rem .5rem}.ctext{font-size:1rem}.cmeta{font-size:.88rem;opacity:.85}.cacts{display:flex;gap:.3rem 1rem;flex-wrap:wrap;font-size:.9rem}
-.htools{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin:.6rem 0}.tabs{display:flex;gap:.4rem;margin:1rem 0 .4rem}.tabs button{background:transparent;color:inherit;border:1.5px solid #8a93a3}.tabs button[aria-selected=true]{background:#0b6e6e;color:#fff;border-color:#0b6e6e}
-@media(prefers-color-scheme:dark){.dot{fill:#14181f;stroke:#aab2c2}.dot.pub{fill:#5fd391;stroke:#5fd391}.dot.lab{fill:#b9a6ff;stroke:#b9a6ff}.ln,.br{stroke:#59627a}.bd{fill:#59627a}}"""
+.cm:focus-visible,.cm:focus-within{background:var(--ol-accent-bg)}.gr{flex:0 0 30px;align-self:stretch;overflow:visible}.ln{stroke:var(--ob-muted);stroke-width:2}.br{stroke:var(--ob-muted);stroke-width:2;fill:none}.bd{fill:var(--ob-muted)}
+.dot{fill:var(--ob-panel);stroke:var(--ob-muted);stroke-width:2}.dot.pub{fill:var(--ol-accent);stroke:var(--ol-accent)}.dot.lab{fill:var(--ob-text);stroke:var(--ob-text)}
+.cd{padding:.35rem .2rem .7rem;min-width:0;flex:1}.cd p{margin:.15rem 0}.cdate{font-size:.85rem;color:var(--ob-muted);display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.cb{font:600 .72rem/1 system-ui;border:1.5px solid currentColor;border-radius:999px;padding:.2rem .5rem}.ctext{font-size:1rem}.cmeta{font-size:.88rem;color:var(--ob-muted)}.cacts{display:flex;gap:.3rem 1rem;flex-wrap:wrap;font-size:.9rem}
+.htools{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin:.6rem 0}.tabs{display:flex;gap:.4rem;margin:1rem 0 .4rem}"""
 
 JS = """(function(){var tl=document.querySelectorAll('.tabs button'),pn={list:document.getElementById('tab-list'),history:document.getElementById('tab-history')};
-function open(k){tl.forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===k?'true':'false')});for(var x in pn)pn[x].hidden=x!==k;if(history.replaceState)history.replaceState(null,'',k==='history'?'#history':location.pathname+location.search)}
-tl.forEach(function(b){b.addEventListener('click',function(){open(b.dataset.tab)})});
-function fromHash(){open(location.hash==='#history'?'history':'list')}
-if(location.hash==='#history')open('history');window.addEventListener('hashchange',function(){if(location.hash==='#history'||location.hash==='')fromHash()});
+function open(k){
+ tl.forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.tab===k))});
+ for(var x in pn)if(pn[x])pn[x].hidden=x!==k;
+}
+tl.forEach(function(b){b.addEventListener('click',function(){
+ open(b.dataset.tab);
+ history.replaceState(null,'',b.dataset.tab==='history'?'#history':location.pathname+location.search);
+})});
+function fromHash(){
+ // Reveal the list before the shared bar focuses a link such as #p-site.
+ if(location.hash==='#history')open('history');
+ else if(!location.hash||location.hash.indexOf('#p-')===0)open('list');
+}
+fromHash();
+window.addEventListener('hashchange',fromHash);
 var h=document.getElementById('hist'),eb=document.getElementById('hist-every');
+if(!h)return;
 if(eb)eb.addEventListener('click',function(){var on=h.classList.toggle('all');eb.setAttribute('aria-pressed',on?'true':'false');eb.textContent=on?eb.dataset.b:eb.dataset.a});
 function vis(){return Array.prototype.filter.call(h.querySelectorAll('li.cm'),function(l){return l.offsetParent!==null})}
 h.addEventListener('keydown',function(e){var li=e.target.closest&&e.target.closest('li.cm');if(!li||!/^(ArrowDown|ArrowUp|Home|End)$/.test(e.key)||e.target!==li)return;

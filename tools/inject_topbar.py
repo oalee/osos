@@ -5,42 +5,15 @@ under /fa/ (H5). On the Farsi pages the project strip (assets/osos-doors.js/.css
 English (the addresses in api/doors.json "index", with the same exceptions as tools/inject_doors.py), when the Farsi page exists.
 Idempotent. Usage: inject_topbar.py DIST"""
 import json, os, re, sys
-import yaml
+from topbar_nav import DOORS_TAG, TAG, fallback, nav
+
 DIST = sys.argv[1]
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TAG = '<link rel="stylesheet" href="/assets/osos-topbar.css"><script src="/assets/osos-topbar.js" defer></script>'
-DOORS_TAG = '<link rel="stylesheet" href="/assets/osos-doors.css"><script src="/assets/osos-doors.js" defer></script>'
-
-
 def pages(sub):
     out = []
     for d, dirs, fs in os.walk(os.path.join(DIST, sub)):
         dirs[:] = [x for x in dirs if x not in ("_app", "_reader")]
         out += [os.path.join(d, f) for f in fs if f.endswith(".html")]
     return out
-
-
-def nav(lang):
-    """The doors, Add and the Status link from site/map/views.yml, as the page-level script tag shell/topbar.js reads (T4).
-    On a Farsi page a door goes to /fa/... where that page exists."""
-    v = yaml.safe_load(open(os.path.join(ROOT, "site", "map", "views.yml"), encoding="utf-8")) or {}
-    def one(e):
-        t = e["target"]
-        if lang == "fa" and t.startswith("/en/") and os.path.exists(os.path.join(DIST, "fa", t[4:].split("#")[0], "index.html")):
-            t = "/fa/" + t[4:]
-        r = {"id": e.get("id"), "label": e.get("label_fa") if lang == "fa" and e.get("label_fa") else e["label"], "target": t, "match": e.get("match", [])}
-        if e.get("label_fa"):
-            r["label_fa"] = e["label_fa"]               # the Explorer shows it when its address says ?lang=fa
-        note = (e.get("note_fa") if lang == "fa" else None) or e.get("note")   # the small honest label under the word (state: partial, invite)
-        if note:
-            r["note"] = note
-        if e.get("state"):
-            r["state"] = e["state"]
-        return r
-    data = {"doors": [one(d) for d in v.get("doors") or []], "add": one(v["add"]) if v.get("add") and v.get("show_add") else None,
-            "contribute": one(v["contribute"]) if v.get("contribute") else None,
-            "status": one(v["status_link"]) if v.get("status_link") else None}
-    return '<script>window.OSOS_NAV=%s</script>' % json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
 
 def author_id():
@@ -77,10 +50,7 @@ def put(p, tag):
             return False
         s = s[:m.end()] + tag + s[m.end():]
     if nav_s and 'id="account-noscript"' not in s:
-        sign_in = ('<noscript id="account-noscript"><a href="/account/?lang=fa">ورود</a></noscript>'
-                   if tag == TAG_FA else '<noscript id="account-noscript"><a href="/account/">Sign in</a></noscript>')
-        sign_in += ('<noscript><a href="/fa/search/">جست‌وجو</a></noscript>' if tag == TAG_FA
-                    else '<noscript><a href="/en/search/">Search</a></noscript>')
+        sign_in = fallback("fa" if tag == TAG_FA else "en")
         s = re.sub(r"(<body[^>]*>)", lambda m: m[1]+sign_in, s, count=1)
     if s == original:
         return False
@@ -88,7 +58,7 @@ def put(p, tag):
     return True
 
 
-EN_NAV, FA_NAV = nav("en"), nav("fa")
+EN_NAV, FA_NAV = nav("en", DIST), nav("fa", DIST)
 TAG_EN, TAG_FA = EN_NAV + TAG, FA_NAV + TAG
 PEOPLE = author_id()
 AUTHOR = next((pid for pid, a in PEOPLE.values() if a), "")
