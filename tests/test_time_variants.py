@@ -1,6 +1,7 @@
 """Offline build, no-script navigation and interaction checks. Add --browser for Playwright."""
 from contextlib import nullcontext
 from io import StringIO
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -138,6 +139,15 @@ class Trials(unittest.TestCase):
             data = doc.select_one('#tv-data').string
             for script, payload in [('time_variants.cjs', data), ('time_view.cjs', '{"data":'+data+'}')]:
                 subprocess.run([os.environ.get('NODE', 'node'), ROOT/'tests'/script], input=payload, text=True, check=True)
+
+    def test_follow_a_branch(self):
+        page = BeautifulSoup(self.files[BASE.format("en")], "html.parser")
+        self.assertEqual([s["src"] for s in page.select("script[defer]")],
+                         ["/en/_app/time-explorer.js", "/en/_app/timeview.js"])
+        self.assertIsNotNone(page.select_one("marker#tv-arrow"))
+        data = json.loads(page.select_one("#tv-data").string)
+        subprocess.run([os.environ.get("NODE", "node"), ROOT / "tests/time_polish.cjs"],
+                       input=json.dumps(data), text=True, check=True)
 
 
 def browser():

@@ -79,6 +79,14 @@ class Stories(unittest.TestCase):
             self.assertTrue(article.select_one(".ts-map[hidden][dir=ltr]"))
             self.assertEqual(len(article.select(".ts-fields span")), len(d["lanes"]))
             self.assertTrue(article.select("circle"))
+            rows = {}
+            for dot in article.select("circle"):
+                x = float(dot["cx"].rstrip("%"))
+                self.assertGreaterEqual(x - rows.get(dot["cy"], -10), 2.999)
+                rows[dot["cy"]] = x
+                for line in article.select(".ts-link"):
+                    if float(line["x1"][:-1]) <= x <= float(line["x2"][:-1]):
+                        self.assertNotAlmostEqual(float(dot["cy"][:-1]), float(line["y1"][:-1]), places=2)
             self.assertEqual(len(article.select(".ts-link")), len(story["steps"]) - 1)
             previous = None
             for item, stop, step in zip(article.select(".ts-step"), article.select(".ts-stop"), story["steps"], strict=True):

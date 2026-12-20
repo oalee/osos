@@ -77,6 +77,26 @@ const current = (group, i) => {
   assert.equal($('.ts-next').hidden, i === article.querySelectorAll('.ts-step').length - 1);
 };
 current(0,0);
+const chart = $('.ts-map');
+const touch = (type,x,y,primary=true) => chart.events['pointer'+type]({
+  pointerType:'touch', pointerId:primary ? 1 : 2, isPrimary:primary, clientX:x, clientY:y,
+});
+touch('down',220,60);
+touch('up',130,63);
+all('.ts-stop')[3].events.click({detail:1});
+current(0,1);
+touch('down',140,12);
+touch('up',90,110);
+touch('down',200,20);
+touch('cancel',150,25);
+touch('up',100,20);
+touch('down',200,20);
+touch('down',150,20,false);
+touch('up',100,20);
+current(0,1);
+touch('down',140,32);
+touch('up',214,28);
+current(0,0);
 for (const [s, link] of all('.ts-nav a').entries()) {
   $('.ts-toggle').click();
   link.click();

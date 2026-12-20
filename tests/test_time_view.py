@@ -216,7 +216,7 @@ def docker_check():
 
     for lang, page in fixtures().items():
         add(f"/{lang}/science-through-time/", "text/html;charset=utf-8", page.encode())
-    for name in ("timeview.js", "timeview.css", "shell.css", "topbar.js", "topbar.css"):
+    for name in ("time-explorer.js", "timeview.js", "timeview.css", "shell.css", "topbar.js", "topbar.css"):
         url = "/assets/osos-" + name if name.startswith("topbar") else "/en/_app/" + name
         add(url, "text/css" if name.endswith(".css") else "application/javascript",
             (ROOT / "shell" / name).read_bytes())
