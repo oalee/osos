@@ -902,6 +902,9 @@ def item_page(dist,r,d,lang,source,discuss=False):
         return ('<details class="part"'+(' open' if opened else '')+'><summary>'+tr(title)+suffix+
                 '</summary>'+content+'</details>')
     kind = r['kind']
+    # QuestionPage already owns the title, review badge, answer and feedback link.
+    slot = '<div id="question-tools">'
+    reader_question = lang == 'en' and kind == 'question' and slot in source
     name = kind+'s' if kind in LISTS.values() else 'ideas'
     title = local(r,'title',lang)
     base = f'/{lang}/{name}/'
@@ -934,7 +937,7 @@ def item_page(dist,r,d,lang,source,discuss=False):
     help_available = set(gaps)-{'owner','view'}
     actions = ('<div class="actions">'+anchor('#needs',label(lang,'Help with this '+kind)) if help_available
                else '<div class="actions">'+anchor(contribute,label(lang,'How to take part')))
-    if help_available:
+    if help_available and not reader_question:
         action = 'unclear' if kind == 'question' else 'error'
         actions += ' ' + anchor(contribute, status_page.words()[lang]['forms']['note']['h'][action])
     if kind in LISTS.values():
@@ -1008,7 +1011,8 @@ def item_page(dist,r,d,lang,source,discuss=False):
     role = ('Maintainer' if isinstance(owner,dict) and owner.get('named')
             and 'maintainer' in owner.get('role','') else 'Not recorded')
     side = '<dl>'
-    for key,value in [('Status',esc(standing(r,lang))),('Owner',tr(role)),('Area',tr(r['area'])),
+    area = anchor(area_url, label(lang, r['area'])) if reader_question else tr(r['area'])
+    for key,value in [('Status',esc(standing(r,lang))),('Owner',tr(role)),('Area',area),
                       ('Topics',' · '.join(map(tr,r['topics']))),('Languages',' · '.join(map(tr,r['languages']))),
                       ('Cite as',anchor(url,title))]:
         if value:
@@ -1031,17 +1035,22 @@ def item_page(dist,r,d,lang,source,discuss=False):
         if kind == 'question':
             for key in live_kinds():
                 source = source.replace(esc(contribution_link(lang,key,url,())), esc(contribution_link(lang,key,url)))
-        # Keep the existing question controls and station anchors. The new head owns the title.
-        source = re.sub(r'<h1(\b[^>]*)>(.*?)</h1>',r'<h2\1>\2</h2>',source,count=1,flags=re.S)
         def block(content):
             return '<!--items-->'+content+'<!--/items-->'
+        if reader_question:
+            tools = '<div class="items item-detail">' + actions + needs + '</div>'
+            source = source.replace(slot, slot + block(tools), 1)
+            end = '<div class="items">' + section('Details','<p>'+stamp+'</p>'+side) + '</div>' + end
+        else:
+            # Other source pages use the item header and retain their station anchors.
+            source = re.sub(r'<h1(\b[^>]*)>(.*?)</h1>',r'<h2\1>\2</h2>',source,count=1,flags=re.S)
         extra = (('' if 'osos.theme' in source else THEME)+('' if '/en/_app/shell.css' in source else SHELL)
                  +('' if '/assets/osos-topbar.css' in source else BAR)+ASSETS)
         if '</head>' in source:
             source = source.replace('</head>',block(extra)+'</head>',1)
         else:
             source = block(extra)+source
-        html = re.sub(r'<main\b[^>]*>',lambda m:m[0]+block(start),source,count=1)
+        html = source if reader_question else re.sub(r'<main\b[^>]*>',lambda m:m[0]+block(start),source,count=1)
         return html.replace('</main>',block(end)+'</main>',1)
     other = 'en' if lang=='fa' else 'fa'
     return document(lang,title,start+end,href(r,other) if other in r['languages'] else None)
