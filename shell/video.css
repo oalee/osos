@@ -210,7 +210,7 @@ html[lang=en] .vp-crumbs a,.vp-group .vp-item h2 a{display:inline-flex;align-ite
 .vp-group .vp-ithumb:has(.vp-noposter)+div{grid-column:1/-1}
 .vp-group .vp-item:focus-within,.vp-group .vp-item:hover{border-color:var(--ob-accent)}
 .vp-main .vp-watch .lmove{margin-block:14px;padding-inline:0}
-.vp-main .lmove .lprimary{color:var(--ol-accent-ink)}
+.vp-main .lmove .lprimary{color:var(--ol-accent-ink);background:var(--ol-accent)}
 html[lang=en] .vp-repo{margin-block:18px}
 html[lang=en] .vp-repo .vp-btn{background:var(--panel);color:var(--accent)}
 @media(max-width:600px){
