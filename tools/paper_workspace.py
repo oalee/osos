@@ -125,8 +125,15 @@ def copy_links(html, slug, lang):
             or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug)):
         return html
     html = html.replace(marker, marker + button() + " ", 1)
-    return re.sub(r'(<p id="(p-[a-z0-9-]+-[1-9][0-9]*)">.*?</p>)(<div class="rp-note"[^>]*>)?',
-                  lambda m: m[1] + (m[3] or "") + button(m[2]) + (" · " if m[3] else ""), html, flags=re.S)
+
+    def insert(match):
+        prefix = match[1] + (match[3] or '') + (match[4] or '')
+        return prefix + button(match[2]) + (" · " if match[3] and not match[4] else "")
+
+    return re.sub(r'(<p id="(p-[a-z0-9-]+-[1-9][0-9]*)">.*?</p>)'
+                  r'(<div class="rp-note"[^>]*>)?'
+                  r'(<details class="rp-options"><summary>.*?</summary><div class="rp-choices">)?',
+                  insert, html, flags=re.S)
 
 
 def inject(dist):

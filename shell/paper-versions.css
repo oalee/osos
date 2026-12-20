@@ -16,3 +16,8 @@
 .pv-cite summary,.pv-cite button{cursor:pointer}
 .pv-cite pre{white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}
 .pv-row{scroll-margin-block-start:5rem}
+.pv-cite button,.pv-cite summary,.pv-row a{min-block-size:44px;box-sizing:border-box;font:inherit}
+.pv-cite button{border:1px solid currentColor;border-radius:.4rem;padding-inline:.9rem;color:inherit;background:transparent}
+.pv-cite summary{padding-block:.65rem}
+.pv-row a{display:inline-flex;align-items:center}
+.pv-row:target{padding-inline:.9rem;border-inline-start:3px solid currentColor}

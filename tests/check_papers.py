@@ -67,7 +67,11 @@ for slug, paper in papers.items():
             assert url+'#reading' in fa.links and 'متن مقاله (به انگلیسی)' in block
             assert 'پی‌دی‌اف (به انگلیسی)' in block
         else:
-            assert 'PDF: coming later' in block
+            if slug == 'open-science-civic-tech':
+                assert 'PDF: coming later' not in block
+                assert 'No fixed version to cite yet' in block or re.search(r'data-pdf="PDF".*?</a>', block)
+            else:
+                assert 'PDF: coming later' in block
         assert 'PDF' in block or 'پی‌دی‌اف' in block
         assert all(f'value="{level}"' in block and re.search(
             f'data-levels="[^"]*{level}', block) for level in ('new','background','expert'))
@@ -128,12 +132,10 @@ for slug, paper in papers.items():
             q = Page(questions[item['slug']]['url']).source
             if len(questions[item['slug']]['papers']) == 1:
                 q = html.unescape(q); assert paper['draft'] in q and 'AI draft, not reviewed by a person' not in q, item['slug']
-# index cards: greyed items; Farsi never says coming later for the PDF
-for route in ('/en/papers/', '/fa/papers/'):
-    src = Page(route).source
-    assert 'class="rp-later"' in src, route
-    assert 'در دست تهیه' in src if route == '/fa/papers/' else 'coming later' in src
+# English cards show available links only. The existing translation keeps its pending items.
+assert 'coming later' not in Page('/en/papers/').source
 fa_src = Page('/fa/papers/').source
+assert 'class="rp-later"' in fa_src and 'در دست تهیه' in fa_src
 assert re.search(r'<span>پی‌دی‌اف \(به انگلیسی\)</span>', fa_src) and 'پی‌دی‌اف (به انگلیسی): ' not in fa_src
 example = runpy.run_path(str(Path(__file__).resolve().parents[1]/'site/projects/open-science-civic-tech/heat_map.py'))
 a, midpoint, b = example['example']()

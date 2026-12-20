@@ -73,7 +73,9 @@
     const label = history + tr(' of paragraph ', ' بند ') + (index + 1)
     button.setAttribute('aria-label', label)
     button.setAttribute('aria-haspopup', 'dialog')
-    paragraph.after(button)
+    const tools = paragraph.nextElementSibling
+    if (tools?.matches('.rp-note')) tools.prepend(button)
+    else paragraph.after(button)
     button.onclick = async () => {
       title.textContent = label
       body.textContent = tr('Loading…', 'در حال بارگیری…')

@@ -1,4 +1,5 @@
 """Generate bilingual research views from project sources after the project and reader builds."""
+from datetime import date
 from html import escape as esc
 from pathlib import Path
 import json
@@ -24,6 +25,7 @@ def read(path):
 
 
 CONTRIBUTE = read(ROOT / "site/contribute.yml")
+READING = CONTRIBUTE['en']['reading']
 
 
 def link(url, label, active=False):
@@ -108,26 +110,46 @@ def paragraph_actions(article, url):
     kinds = live_kinds()
     attributes = ""
     pilot = error_pilot()
+    paused = False
     if pilot:
-        kinds = kinds | {"error"}
+        settings = notes.settings(None)
+        until = settings.get('paused_until')
+        paused = (not notes.promise(settings) or "error" in notes.meter.pauses(settings)
+                  or bool(until and date.fromisoformat(str(until)) > date.today()))
+        kinds = kinds - {"error"} if paused else kinds | {"error"}
         labels = CONTRIBUTE["en"]["forms"]["note"]
         attributes = f' data-fix="{esc(labels["fixed"])}" data-thanks="{esc(labels["thanks"])}" data-reader="{esc(labels["reader"])}"'
     actions_here = ('error', 'wording', 'source')
     closed = CONTRIBUTE['en']['door']['chip']['off']
-    all_closed = not any(key in kinds for key in actions_here)
+    public = any(key in kinds and not (key == 'error' and pilot) for key in actions_here)
+    state = closed
+    if public:
+        state = READING['reader']
+    elif pilot:
+        state = READING['paused' if paused else 'member']
+    hint = '' if public or pilot else f'<p>{esc(READING["guide"])}</p>'
+    ordinal = 0
 
     def actions(match):
+        nonlocal ordinal
+        ordinal += 1
         place = url + '#' + match[1]
-        if pilot:
-            marker = f'{attributes} id="report-{match[1]}"'
-        else:
-            marker = ""
-        links = ' · '.join(link(context('en', key, place, kinds, pilot=pilot),
-                                words[key] if all_closed or key in kinds else f'{words[key]} ({closed})')
-                           for key in actions_here)
-        if all_closed:
-            links = f'<strong>{esc(closed)}</strong> · {links}'
-        return match[0] + f'<div class="rp-note" data-pagefind-ignore{marker}>{links}</div>'
+        marker = f'{attributes} id="report-{match[1]}"' if pilot else ''
+        links = []
+        for key in actions_here:
+            label = words[key]
+            if key == 'error' and pilot:
+                label += ' · ' + READING['paused' if paused else 'members']
+            elif key not in kinds:
+                label += ' · ' + closed
+            else:
+                label += ' · ' + CONTRIBUTE['en']['door']['chip']['open']
+            links.append(link(context('en', key, place, kinds, pilot=pilot), label))
+        name = READING['paragraph'].format(n=ordinal)
+        return (match[0] + f'<div class="rp-note" data-pagefind-ignore{marker}>'
+                f'<details class="rp-options"><summary><span aria-hidden="true">{esc(READING["contribute"])}</span>'
+                f'<span class="rp-sr">{esc(name)}</span> <small data-granted="{esc(READING["access_open"])}">{esc(state)}</small></summary>'
+                f'<div class="rp-choices">{hint}{"".join(links)}</div></details></div>')
     return re.sub(r'<p id="(p-[a-z0-9-]+)">.*?</p>', actions, article, flags=re.S)
 
 
@@ -138,9 +160,18 @@ def slug_anchor(title):
     return re.sub('[^a-z0-9]+', '-', title.lower().split('. ')[0]).strip('-') or 'section'
 
 
+def public_references(text):
+    """Keep the attribution in prose without exposing the author's idea keys."""
+    text = re.sub(r' recorded as I-\d+ in ', ' recorded in ', text)
+    text = re.sub(r'\(record I-\d+ in ', '(in ', text)
+    text = re.sub(r'\(record I-\d+\)', '(public decisions record)', text)
+    text = re.sub(r' \((?:ideas )?I-\d+(?:(?:, | to )I-\d+)*\)', '', text)
+    return re.sub(r"(?<=author's idea) I-\d+\b", '', text)
+
+
 def manuscript(text, displayed_draft=None, collect=None):
     """Restricted format for project papers. Every source paragraph is escaped."""
-    body = text.split('\n---\n', 1)[-1]
+    body = public_references(text.split('\n---\n', 1)[-1])
     result = []
     anchor, paragraph = "intro", 0
     line = text.count('\n') - body.lstrip().count('\n') + 1
@@ -232,6 +263,19 @@ def label_for(p, fa):
 
 def draft_in_status(p):
     return label_for(p, False).rstrip('.') == p['status'].rstrip('.')
+
+
+def review_label(provenance):
+    reviewed = provenance.get('human_reviewed')
+    state = 'checked' if reviewed is True else 'unchecked' if reviewed is False else 'unknown'
+    ai = str(provenance.get('made_by', '')).startswith('AI:')
+    return (READING['ai'] + ' · ' if ai else '') + READING[state]
+
+
+def review_line(paper, provenance):
+    """Keep author approval distinct from the manuscript's explicit review flag."""
+    return (f'<details class="rp-review"><summary>{esc(review_label(provenance))}</summary>'
+            f'<p>{esc(paper["status"])}</p></details>')
 
 
 def hub(dist, slug, p, lang, videos, allowed, article="", changes=False):
@@ -341,6 +385,33 @@ def hub(dist, slug, p, lang, videos, allowed, article="", changes=False):
     if fa or 'source' not in p or not draft_in_status(p):
         draft = f'<br><small>{esc(label_for(p, fa))}</small>'
     notice = 'برخی پیوندها به مطالب انگلیسی می‌رسند و بعضی صفحه‌ها فقط تا حدی ترجمه شده‌اند.' if fa else ''
+    twin_link = f'<a hreflang="{other}" lang="{other}" href="{esc(twin)}">{tr("فارسی","English")}</a>'
+    chooser = f'''<label hidden>{tr('Show first for','اولویت نمایش برای')}
+<select><option value="new">{tr('New to the subject','تازه‌کار')}</option>
+<option value="background">{tr('Some background','آشنا با موضوع')}</option>
+<option value="expert">{tr('Expert','متخصص')}</option></select></label>
+<ul>{''.join(row for _, row in rows)}</ul>'''
+    if not fa and p['url'] == notes.PAPER:
+        # The versions hook fills the static slot only once the numbered files exist.
+        headings = re.findall(r'<h2 id="(s-[a-z0-9-]+)">(.*?)</h2>', article)
+        contents = ''.join(f'<li><a href="#{key}">{text}</a></li>' for key, text in headings)
+        target = '#s-abstract' if 'id="s-abstract"' in article else '#reading'
+        return f'''<section class="rp-hub" lang="en" dir="ltr">
+<link rel="stylesheet" href="/en/_app/paper-versions.css">
+<nav class="rp-work" {feed} aria-label="Paper">
+<a data-tab="read" aria-current="page" href="{target}">{esc(READING['read'])}</a>
+<details class="rp-contents"><summary>{esc(READING['contents'])}</summary><ol>{contents}</ol></details>
+<details class="rp-activity"><summary>{esc(READING['activity'])}</summary>
+<div>{activity}<a data-tab="versions" href="#paper-versions">Versions</a></div></details>
+</nav>
+<div id="paper-versions"><span data-pdf="{pdf}">{esc(READING['untagged'])}</span></div>
+<div id="paper-summary"><p class="rp-abstract" id="p-summary-1"><strong>In short</strong> {esc(p['summary'])}</p></div>
+<div class="rp-explore">
+<details class="rp-more"><summary>{esc(READING['formats'])}</summary>
+{chooser}</details>
+{follow}{twin_link}{accepted.removeprefix(' · ')}</div>
+<div id="paper-bar" data-paper="{esc(slug)}"><a class="rp-contribute" href="{improve}">{esc(READING['access'])}</a></div>
+</section><script defer src="/en/_app/papers.js"></script>'''
     return f'''<div id="paper-bar" data-paper="{esc(slug)}"><a class="rp-contribute" href="{improve}">{esc(entry['entry']['paper_bar'])}</a></div>
 <section class="rp-hub" lang="{lang}" dir="{tr('ltr','rtl')}">
 <link rel="stylesheet" href="/en/_app/paper-versions.css">
@@ -351,22 +422,18 @@ def hub(dist, slug, p, lang, videos, allowed, article="", changes=False):
 </nav>
 <div id="paper-versions">
 <span data-pdf="{pdf}">{pdf}{tr(': coming later','، در دست تهیه')}</span></div>
-<a hreflang="{other}" lang="{other}" href="{esc(twin)}">{tr('فارسی','English')}</a> · {link(text_url, text_label)}{accepted}{draft}
+{twin_link} · {link(text_url, text_label)}{accepted}{draft}
 <!-- citation -->
 {follow}
 <div id="paper-summary"><p class="rp-links" id="p-summary-1"><strong>{tr('In short','خلاصه')}</strong><br>{esc(p[tr('summary','summary_fa')])}</p></div>
 {notice}
 <details class="rp-more"><summary>{tr('More ways to explore this paper','راه‌های دیگر برای آشنایی با مقاله')}</summary>
-<label hidden>{tr('Show first for','اولویت نمایش برای')}
-<select><option value="new">{tr('New to the subject','تازه‌کار')}</option>
-<option value="background">{tr('Some background','آشنا با موضوع')}</option>
-<option value="expert">{tr('Expert','متخصص')}</option></select></label>
-<ul>{''.join(row for _, row in rows)}</ul>
+{chooser}
 <p class="rp-meta">{note}</p></details></section>
 <script defer src="/en/_app/papers.js"></script>'''
 
 
-def paper_card(slug, paper, lang, summary_link=''):
+def paper_card(slug, paper, lang, summary_link='', review=''):
     fa = lang == 'fa'
     url = paper['url'].replace('/en/', f'/{lang}/')
     title = paper['title_fa' if fa else 'title']
@@ -382,10 +449,17 @@ def paper_card(slug, paper, lang, summary_link=''):
         status = esc(paper['type']) + ' · ' + esc(paper['status'])
         if not draft_in_status(paper):
             status += ' · ' + esc(label_for(paper, False))
-        version = 'No fixed version to cite yet'
+        version = READING['untagged']
     actions = [link(url + '#research-questions', related)] if count else []
     if not fa:
         actions.append(link(paper['project'], 'Project'))
+        if review:
+            status = esc(paper['type'])
+        return (f'<section class="rp-row"><h2>{link(url, title)}</h2>'
+                f'<p class="rp-meta">{status}</p>{review}<p class="rp-abstract">{esc(summary)}</p>'
+                f'<p class="rp-version" data-version-for="{esc(slug)}">{esc(version)}</p>'
+                f'<details><summary>{esc(READING["more"])}</summary>'
+                f'<div class="rp-note">{"".join(actions)}</div></details></section>')
     # The later versions hook fills this slot only after producing the tagged pages.
     return (f'<section class="rp-row"><h2>{link(url, title)}</h2>'
             f'<p class="rp-meta">{status}</p>'
@@ -462,9 +536,17 @@ def build(dist):
         intro = nav(study, project, 'Study')
         prefix = tabs(None)
         fa_prefix = link('/fa/papers/', 'مقاله‌ها')
-        article = history_assets = fa_reading = ''
+        article = history_assets = fa_reading = review = ''
         if 'source' in p:
-            article = manuscript(strip_marks(source.read_text()), displayed_draft=label_for(p, False))
+            text = strip_marks(source.read_text())
+            article = manuscript(text, displayed_draft=label_for(p, False))
+            if url == notes.PAPER:
+                from paper_versions import split_front
+                head, _ = split_front(text)
+                review = review_line(p, head.get('options', {}).get('provenance', {}))
+                info = (f'<div class="rp-back">{link("/en/papers/", READING["papers"])}'
+                        f'<p class="rp-type">{esc(p["type"])}</p></div>')
+                prefix = ''
             if source.suffix.lower() in ('.md', '.markdown'):
                 import paper_history
                 history_assets = paper_history.build(ROOT, dist, source, p, url)
@@ -479,7 +561,7 @@ def build(dist):
                 history_assets = paper_history.build(ROOT, dist, source, p, url, paper_history.myst_snapshot)
         en_hub = hub(dist, slug, p, 'en', videos, allowed, article, bool(history_assets))
         fa_hub = hub(dist, slug, p, 'fa', videos, allowed, changes=bool(history_assets))
-        cards.append(paper_card(slug, p, 'en'))
+        cards.append(paper_card(slug, p, 'en', review=review))
         fa_cards.append(paper_card(slug, p, 'fa', summary_link))
         related_html = (f'<details class="rp-links" id="research-questions"><summary>Research questions</summary>'
                         f'<ul>{qlinks}</ul></details>')
@@ -492,12 +574,17 @@ def build(dist):
             article = paragraph_actions(article, url)
             assets = (link(url+p['source'], 'Manuscript')+' · '+link(p['git'],'Source files')+
                       ' · '+link('#revisions','Revisions'))
-            page(dist, url, title, prefix+history_assets+f'<article>{info}<h1>{esc(title)}</h1>'+
-                 en_hub+related_html+f'<div id="reading"><p class="rp-actions">{assets}</p>{article}</div></article>'
+            page(dist, url, title, prefix+history_assets+f'<article class="rp-paper">{info}<h1>{esc(title)}</h1>'+
+                 review+en_hub+f'<div id="reading" data-link="{esc(READING["link"])}" data-label="{esc(READING["permalink"])}">{article}</div>'+
+                 related_html+f'<p class="rp-actions">{assets}</p></article>'
                  f'<section id="revisions"><h2>Revision history</h2>{revision_list(source)}</section>')
             page(dist, fa_url, fa_title, fa_prefix+f'<h1>{esc(fa_title)}</h1>'+fa_hub+fa_related+history_assets+fa_reading)
             for name in (p['source'], p['code']):
-                (path(dist, url).parent/name).write_text(strip_marks((directory/name).read_text()), encoding='utf-8') if name.endswith('.md') else shutil.copyfile(directory/name, path(dist, url).parent/name)
+                target = path(dist, url).parent/name
+                if name.endswith('.md'):
+                    target.write_text(public_references(strip_marks((directory/name).read_text())), encoding='utf-8')
+                else:
+                    shutil.copyfile(directory/name, target)
             intro += f'<div class="rp-links"><strong>{link(url,"Read the academic paper")}</strong> · {link(p["git"],"Git source")} · {link(url+"#revisions","Revisions")}<p>{esc(p["summary"])}</p></div>'
             entry = doors['projects'][slug]
             for door in entry['doors']:
@@ -516,9 +603,9 @@ def build(dist):
         insert(path(dist, project), intro)
         doors['search'].append(dict(k='paper', t=title, x=p['summary'], u=url, p=slug, d='read'))
 
-    page(dist, '/en/papers/', 'Papers', tabs(None)+
-         link('/fa/papers/', 'فارسی')+'<h1>Papers</h1>'
-         '<script defer src="/en/_app/papers.js"></script><p>Read the academic text, trace its evidence or explore the project behind it.</p>'+''.join(cards))
+    page(dist, '/en/papers/', 'Papers', '<div class="rp-index"><h1>Papers</h1>'
+         f'<p>{esc(READING["browse"])}</p><script defer src="/en/_app/papers.js"></script>'+
+         ''.join(cards)+tabs(None)+link('/fa/papers/', 'فارسی')+'</div>')
     page(dist, '/fa/papers/', 'مقاله‌ها', nav([('پروژه‌ها','/fa/projects/'),
          ('پرسش‌ها','/fa/questions/')], None, 'پژوهش')+link('/en/papers/', 'English')+
          '<script defer src="/en/_app/papers.js"></script><h1>مقاله‌ها</h1>'+''.join(fa_cards))
