@@ -135,7 +135,7 @@ en:
       wording: [We aren’t taking wording suggestions yet., Read the paper’s plain summary, /en/papers/open-science-civic-tech/#s-lay-summary]
       error: [Error reports are closed., Check the paper’s method, /en/papers/open-science-civic-tech/#s-2]
       source: [We aren’t taking source corrections yet., See sources for open science, /en/what-is-open-science/#references]
-      fault: [Site fault reports are closed., See a failing backup alert test, /en/contribute/tasks/send/#practice]
+      fault: [Site fault reports are closed., Try a 15-minute journey test, /en/contribute/tasks/#journey]
       ask: [New questions are closed., "Who should shape a research site?", /en/questions/reader-paper-open-science-civic-tech-civic-technology/]
       unclear: [Feedback on answers is closed., Read the short answer on open science, /en/what-is-open-science/#the-short-answer]
       answer: [Only assigned writers can answer., Read a question about civic technology, /en/questions/reader-paper-open-science-civic-tech-civic-technology/]
@@ -195,7 +195,7 @@ en:
           wording: A typo or clumsy sentence
           error: An error
           source: A missing or wrong source
-          fault: A page that does not work
+          fault: Report a broken page or something hard to use
       questions:
         title: Questions and answers
         example: Ask about a lesson or find an assigned answer
@@ -236,11 +236,35 @@ en:
         example: Resources, moderating, looking after a part
         step: an offer in one sentence · 2 minutes
         rows:
-          support: Money or resources
+          support: Support OSOS with time, skills or equipment
           moderate: Help moderate
           maintain: Look after a part
           ai: Work with an AI assistant
   forms:
+    support:
+      title: Support OSOS
+      rule: A gift buys no decision.
+      privacy: Only the author sees your offer. Leave out passwords and other people’s details. Put your own contact details only in the optional contact box.
+      receipt: Keep your receipt to check for a reply within {days} days or withdraw before a decision.
+      resource: What can you offer?
+      choose: Choose one
+      time: Time
+      skills: Specialist skills
+      equipment: Equipment
+      hosting: Hosting or a server
+      compute: Computing time
+      access: Access to data or a library
+      text: Describe your offer in one sentence
+      contact: How to reach you (optional)
+      credit: If accepted, how may we thank you on the public costs page?
+      none: Leave me off the page
+      anonymous: As “a supporter”
+      named: By the name below
+      name: Name or pen name (only for named credit)
+      send: Send privately
+      accept: Offer accepted
+      decline: Offer declined
+      question: The author has a question
     note:
       fixed: Fixed in version
       thanks: Reported by
@@ -292,6 +316,29 @@ en:
       ai: An AI helped write this
       model: Model name if you used AI
       invalid: Check the link and fields. Write 2 to 2000 characters. Include the model name if AI helped.
+      uploads_closed: Screenshots are off for now. Reopen the page to send a text report.
+      invalid_image: We could not clean this image. Nothing was sent. Try a smaller PNG or JPEG, or send the report without an image.
+      findings:
+        footer: Was something hard to use here?
+        caution: Leave out names and private details. If writing here could put you at risk, do not send a report.
+        task: Test a journey
+        exercise: Take 15 minutes. Start at Learn, choose a topic and try to reach the next lesson. Note where you had to guess or go back.
+        sheet: Describe your role without a name, your device and what you tried. List the obstacles, starting with the one that mattered most.
+        closed: Sending findings is off for now.
+        start: Send a journey test
+        fault: [Report a broken page or a design problem, "What did you try and where did you get stuck?"]
+        journey: [Test a journey in 15 minutes, "What stopped you? List the biggest obstacle first."]
+        design: [Suggest a design change, "What is the problem and how would you change the page?"]
+        page: Page
+        pick: Which page? Paste its English OSOS address without search terms.
+        role: Your role in one line, without your name
+        device: Device, such as a phone or laptop
+        tried: What did you try to do?
+        affected: Who runs into this problem?
+        unchanged: What happens if the page stays as it is?
+        link: Link to a sketch (optional)
+        file: Screenshot or sketch (optional)
+        privacy: Crop out names, messages and anything private first. The author sees the image. We remove hidden details such as location and camera data, but everything visible stays. Use one PNG or JPEG up to 2 MiB and 8 megapixels.
       privacy: This form stores no network address and saves nothing on this device unless you ask it to.
       closed: Sending notes is off for now. Read the text and keep the link and passage.
   safety: "Is this safe for me? Nobody asks who you are. A pen name hides your name. It does not hide how you write or when, and it does not hide from your internet provider that you visited this site. If being linked to this text could put you or your family in danger, do not write it here today. Do not write details only you would know. What is published stays in the public history for good, even if it is later taken off the page. Your browser may keep this page's address in its own history; use a private window if you need to. Choose a pen name you have not used anywhere else."

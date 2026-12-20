@@ -24,6 +24,8 @@ receipt_lookup: false
 # Private, receipt-only notes. Also requires receipt_withdraw, features.reader_reports
 # and an explicitly configured public reading tree and privacy scanner.
 note_kinds: {preview: [], live: []}
+# Optional screenshot or sketch for English fault notes. Requires Pillow.
+finding_uploads: {preview: false, live: false}
 # Optional, reviewed aggregate only. No queue paths or private rows in a build.
 # Keys: total, waiting, median (last 20 answers in days), done, ads, names (last 30 days).
 contribution_counts: null

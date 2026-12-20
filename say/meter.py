@@ -6,7 +6,7 @@ from pathlib import Path
 from statistics import median
 
 KINDS = ("idea", "problem", "answer", "wording", "error", "source", "unclear", "fault",
-         "ask", "check", "code", "comment", "feature", "topic", "offer", "challenge",
+         "ask", "check", "support", "code", "comment", "feature", "topic", "offer", "challenge",
          "edit", "solution", "reason", "metoo", "proposal")
 FIELDS = ("total", "waiting", "done", "ads", "names", "median")
 ANSWERS = {"answered", "published", "accepted", "not-published", "returned"}
