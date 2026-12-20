@@ -861,7 +861,8 @@ const loadIdentity = (slug = S.me?.proposals?.slug || selectedPaper) =>
   api(slug ? 'api/me?paper=' + encodeURIComponent(slug) : 'api/me');
 const isPlain = () => S.me?.proposals?.kind === 'plain';
 const isPaper = () => isPlain() || S.me?.proposals?.kind === 'paper';
-const proposeLabel = () => ui('Propose these changes');
+const proposeLabel = request => request?.status === 'returned'
+  ? ui`Send round ${request.sent + 1}` : ui('Propose these changes');
 const WHERE = () => isPlain() ? ui('the original') : (isPaper() ? ui('the paper') : ui('the practice text'));
 /** An invited reviewer is held to comments and suggestions on the paper itself, but in her own copy she writes like an author: nothing becomes the paper until the author accepts. */
 function syncRole() {
@@ -878,7 +879,9 @@ function updateProposeUi() {
   const ch = Object.values(S.threads).filter((t) => t.kind === 'change'), nopen = ch.filter((t) => t.status === 'open').length;
   const bc = $('#btn-changes'); bc.hidden = isCopy() || !ch.length; bc.textContent = ui('Changes') + (nopen ? ` (${nopen})` : '');
   if (!isCopy()) { bar.className = ''; bar.replaceChildren(); return; }
-  bar.replaceChildren(el('div', { class: 'cptext' }, el('b', {}, ui('This is your copy. ')), el('small', {}, words.software, ' ', el('bdi', { dir: 'ltr' }, 'fork'), ' · '), PHONE() && isPaper() ? ui('Only accepted edits reach the paper.') : ui('Change anything. The paper itself does not change until the author accepts.'), el('span', { id: 'cpstate', class: 'cpstate' })),
+  const memberPaper = isPaper() && !isPlain() && S.me.account;
+  const heading = memberPaper ? ui`Your copy of ${S.copy.of}` + ' · ' : ui('This is your copy. ');
+  bar.replaceChildren(el('div', { class: 'cptext' }, el('b', {}, heading), el('small', {}, words.software, ' ', el('bdi', { dir: 'ltr' }, 'fork'), ' · '), PHONE() && isPaper() ? ui('Only accepted edits reach the paper.') : ui('Change anything. The paper itself does not change until the author accepts.'), el('span', { id: 'cpstate', class: 'cpstate' })),
     el('div', { class: 'cpbtns' }, el('button', { class: 'btn small primary', id: 'cp-send', onclick: () => openSendForm() }, proposeLabel()),
       S.reading?.id === S.id ? el('a', { class: 'btn small', id: 'reading-back', href: S.reading.href,
         onclick: async e => {
@@ -886,7 +889,14 @@ function updateProposeUi() {
           const href = e.currentTarget.href;
           if (await flushSave()) location.assign(href);
         } }, words.back) : null,
-      el('button', { class: 'btn small', id: 'cp-back', onclick: () => S.me.proposals?.copy_only ? location.assign('/' + lang + '/papers/' + S.me.proposals.slug + '/') : openFile(`${S.copy.of}/${S.id.split('/').slice(1).join('/')}`) }, PHONE() ? ui('Back') : ui('Back to ') + WHERE()),
+      S.me.proposals?.copy_only && S.reading?.id === S.id ? null :
+      el('button', { class: 'btn small', id: 'cp-back', onclick: async () => {
+        if (S.me.proposals?.copy_only) {
+          if (await flushSave()) location.assign('/' + lang + '/papers/' + S.me.proposals.slug + '/');
+          return;
+        }
+        openFile(`${S.copy.of}/${S.id.split('/').slice(1).join('/')}`);
+      } }, S.me.proposals?.copy_only ? words.back : PHONE() ? ui('Back') : ui('Back to ') + WHERE()),
       el('button', { class: 'btn small ghost', id: 'cp-throw', onclick: throwCopy }, PHONE() ? ui('Delete copy') : ui('Throw my copy away'))));
   if (isPaper() && S.me.account && S.me.features?.public_copies) {
     const url = '/edit/' + lang + '/papers/' + S.me.proposals.slug + '/copies/make/';
@@ -903,7 +913,7 @@ function refreshOpenCopy() {
 }
 window.addEventListener('focus', refreshOpenCopy);
 setInterval(() => {
-  if (S.copyStatus?.changes.some(x => x.state === 'waiting')) refreshOpenCopy();
+  if (S.copyStatus?.request?.paragraphs.some(x => x.state === 'open')) refreshOpenCopy();
 }, 30000);
 async function refreshCopyState() {
   if (!isCopy()) return;
@@ -911,6 +921,8 @@ async function refreshCopyState() {
     const id = S.id, c = await api('api/copy?label=' + encodeURIComponent(S.copy.label)), box = $('#cpstate');
     if (!box || id !== S.id) return;
     S.copyStatus = c;
+    const label = proposeLabel(c.request);
+    $('#cp-send').textContent = $('#btn-propose').textContent = label;
     showResume(c);
     $('#copybar .copy-update-notice')?.remove();
     if (c.update || c.undoUpdate) {
@@ -923,16 +935,19 @@ async function refreshCopyState() {
       box.textContent = ui`Sent to the author: ${count('accepted')} accepted, ${count('declined')} declined, ${count('open')} waiting. ${reasons.join(' · ')}`;
       return;
     }
-    const rows = c.changes.filter(x => x.state !== 'new').map(x => ({
-      ...x, label: ({ returned: ui('Changes requested'), partial: ui('Accepted in part'), accepted: ui('Accepted'), waiting: ui('Waiting'), declined: ui('Declined') })[x.state] + (x.reason ? ' · ' + x.reason : ''),
+    // A decision belongs to the submitted text. The working copy may have
+    // changed again, including a complete reversal of an edit.
+    const rows = c.request.paragraphs.map(x => ({
+      ...x, label: ({ returned: ui('Changes requested'), partial: ui('Accepted in part'), accepted: ui('Accepted'), open: ui('Waiting'), declined: ui('Declined') })[x.state] + (x.reason ? ' · ' + x.reason : ''),
     }));
-    const outcomes = rows.flatMap(x => c.request.paragraphs.find(p => p.key === x.key)?.sentences || [x]);
+    const outcomes = rows.flatMap(x => x.sentences || [x]);
     const n = state => outcomes.filter(x => x.state === state).length;
     const counts = c.request.status === 'returned' ? ui('Changes requested') + ' · ' + c.request.reason :
       c.request.held ? ui('Waiting for a first look by a moderator') :
-      n('waiting') && !n('accepted') && !n('declined') ? ui('Waiting for the author to review the wording') :
-      ui`${n('accepted')} accepted, ${n('declined')} declined, ${n('waiting')} waiting`;
-    const details = el('details', { class: 'outcomes' }, el('summary', {}, counts),
+      ui`${n('accepted')} accepted, ${n('declined')} declined, ${n('open')} waiting`;
+    const reasons = [...new Set(rows.filter(x => ['declined', 'partial'].includes(x.state) && x.reason).map(x => x.reason))];
+    const details = el('details', { class: 'outcomes' }, el('summary', {}, counts,
+      ...reasons.map(reason => el('bdi', {}, ' · ', reason))),
       ...rows.map(x => el('p', { dir: 'auto' }, el('b', {}, x.label), ' · ', x.after || ui('Removed: ') + x.before)));
     const previous = box.querySelector('details');
     if (previous?.textContent !== details.textContent ||
@@ -940,7 +955,10 @@ async function refreshCopyState() {
       details.open = !!previous?.open;
       box.replaceChildren(el('a', { class: 'proposal-link', href: statusUrl(c.request), target: '_blank', rel: 'noopener' }, words.status), details);
     }
-    if (S.view === 'rich' && !S.dirty) rich.editor.view.dispatch(rich.editor.state.tr.setMeta('copyOutcomes', rows));
+    if (S.view === 'rich' && !S.dirty) {
+      const current = new Set(c.changes.map(x => x.key));
+      rich.editor.view.dispatch(rich.editor.state.tr.setMeta('copyOutcomes', rows.filter(row => current.has(row.key))));
+    }
   } catch { /* the line is a help */ }
 }
 function updateError(e) {
@@ -1037,12 +1055,12 @@ async function openSendForm() {
   const rest = c.changes.filter((x) => x.state === 'waiting');
   const done = rest.length ? el('p', { class: 'hint' }, rest.map((x) => ui`Change ${x.n}: ${WAITING[x.state]}`).join(' · ')) : null;
   const memberProposal = isPaper() && !isPlain() && S.me.account;
-  const heading = proposeLabel();
+  const heading = proposeLabel(c.request);
   const go = el('button', { class: 'btn primary', id: 'fr-send', type: 'submit' }, heading);
   const checked = isPlain() ? el('input', { type: 'checkbox', required: true }) : null;
   const form = el('form', { class: 'modal send', role: 'dialog', 'aria-label': heading, novalidate: true },
     el('h3', {}, heading), el('p', {}, isPlain() ? ui('Invited readers can see your proposal. The maintainer decides paragraph by paragraph.') : memberProposal
-      ? ui('The author checks your first contribution. After admission, invited reviewers can see your proposals. Only a separate decision changes the paper.')
+      ? ui('A moderator checks each new proposal. Once admitted, the proposal and its revisions are visible to invited reviewers. The author decides what to accept.')
       : isPaper() ? ui('The author reads what you send and decides paragraph by paragraph. Everyone invited to this paper can see it. You can keep working and send again.') : ui('Other guests can read and decide on what you send under your made-up name. They decide paragraph by paragraph. You can keep working and send again.')),
     title ? el('label', { for: 'fr-title' }, lang === 'fa' ? 'عنوان' : 'Title') : null, title,
     el('h4', {}, ui('What did you change?')), list, done || '', el('label', { for: 'fr-summary' }, ui('In one line')), summary,
@@ -2084,6 +2102,7 @@ async function proposalPage(id) {
   if (!request || request.id !== id) return page.append(words.unavailable);
   page.append(el('a', { href: isPlain() ? '?lang=fa&paper=farsi-texts' : '/' + lang + '/papers/' + encodeURIComponent(grant.slug) + '/' }, isPlain() ? ui('Farsi plain texts') : words.back),
     el('h2', { dir: 'auto' }, request.summary));
+  if (request.credit) page.append(el('p', { dir: 'auto' }, request.credit));
   if (request.checks) page.append(el('ul', {}, ...request.checks.map(line =>
     el('li', {}, (line.passed ? '✓ ' : '⚠ ') + line.text))));
   if (request.held) page.append(el('strong', {}, ui('Waiting for a first look by a moderator')));

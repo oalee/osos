@@ -2135,6 +2135,9 @@ class Store:
                 threads = self.threads.load(label + "/" + space["doc"])
                 if threads.get(cid, {}).get("uid") == user["id"]:
                     change = threads[cid]
+                    credit = proposal_page.private_credit(threads, change, user, account_ui.translator(lang == "fa"))
+                    if credit:
+                        extra["credit"] = credit
                     if change.get("number") and features.enabled(self.cfg, "proposal_pages"):
                         extra.update(number=change["number"], slug=space["slug"], title=change.get("title"),
                                      status=change["status"], outcome=proposals.outcome(threads, change)[0])
@@ -3356,7 +3359,7 @@ def make_handler(store, port, public_host):
                     fid = info["copy"] + "/" + info["doc"]
                     _, _, path = store.resolve(fid, usr)
                     rows = comments.paragraphs(store.document(fid, path))
-                    content = account_ui.copy_reader(content, rows, q.get("lang") == "fa")
+                    content = account_ui.copy_reader(content, rows, q.get("lang") == "fa", info)
                 return self.send(200, content, ctype)
             except Api as e:
                 self.send(e.code, {"error": e.msg, **e.extra})

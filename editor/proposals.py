@@ -288,6 +288,10 @@ def paper_location(pc, space, record, *, released=False):
             and not forbidden(path, doc, space["label"], space["slug"], record.get("root_path")))
 
 
+MISSING_RELEASE = ("We can’t make your copy because the released version of this paper is missing. "
+                   "The paper owner needs to check the release tag. Please try again later.")
+
+
 def released_text(sp):
     """Only the operator's release pin. HEAD and uncommitted changes may be private."""
     doc = sp["doc"]
@@ -298,7 +302,7 @@ def released_text(sp):
     ref = f"refs/tags/paper/{sp['slug']}/v{version}:./{doc}"
     result = _git(sp["main"], "show", ref, check=False)
     if result.returncode or not result.stdout.strip():
-        raise Refused("Released manuscript unavailable", 503)
+        raise Refused(MISSING_RELEASE, 503)
     return review.strip(result.stdout)
 
 
