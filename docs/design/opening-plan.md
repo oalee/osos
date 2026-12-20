@@ -78,6 +78,7 @@ The first column uses exact keys from `editor/config.json` and `editor/features.
 | `release_status` | off | Proposal readers see whether accepted words reached a release | Compares snapshots against released material | Verify partial acceptance, later edits and rollback |
 | `copy_updates` | off | Copy owners can bring in newer original text | Copy access, conflict and revision checks | Rehearse conflicting edits and preserve outstanding proposals |
 | `public_copies` | off | Owners offer a save for public reading and comparison | Explicit consent, separate author first look, scan and snapshot isolation | Test withdrawal, reporting, cache removal and private later edits |
+| `project_start` | off | Members draft a project and send it for a private first look | Upgraded accounts, separate site author, private storage and Git | [Rehearse J11](../system/project-start.md) and agree on hosting, credit and removal before enabling |
 | `own_paper_from_this` | off | Eligible contributors start an independent paper | Accepted change and licence checks | Agree attribution, stewardship, storage and removal rules |
 | `follow_inbox` | off | Eligible inbox users follow released papers and items | Private subscriptions and explicit release catalogue | Configure approved release input and test disappearing records |
 | `following` | off | FOLLOW-01 gives members a private feed for people, papers, projects, ideas and problems | Personal session, filtered release and permitted discussion | Reconcile account menu, deletion and export with ACC-AUDIT, test unfollow |
