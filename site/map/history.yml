@@ -2906,7 +2906,7 @@ stories:
         - moment: rhind
           heading: How much space does a circle cover?
           text: >-
-            The Egyptian scribe Ahmose copied 84 problems onto a roll of papyrus. Among the lessons in counting and fractions was a rule for finding the area of a circle. How close could a calculation get?
+            The Egyptian scribe Ahmose copied 84 problems onto a roll of papyrus. Among the lessons in arithmetic was a rule for finding the area of a circle. How close could a calculation get?
         - moment: archimedes
           heading: Trapping a curve between straight lines
           text: >-
@@ -2972,11 +2972,11 @@ stories:
         - moment: registered
           heading: Review the plan before the result
           text: >-
-            The journal Cortex moved the check earlier. Reviewers could assess a study plan before the main data came in. Editors could commit to publishing a sound study even if the result surprised no one.
+            The journal Cortex moved the check earlier. Reviewers could assess a study plan before the main data came in. Editors could commit to publishing a sound study whatever the result.
         - moment: replications
           heading: Try the experiment again
           text: >-
-            Cancer researchers submitted their plans for review, then repeated 50 experiments from 23 papers. They had planned to repeat more. The gap revealed another question worth investigating. What makes a published experiment hard to repeat?
+            Cancer researchers submitted their plans for review, then repeated 50 experiments from 23 papers. They had planned to repeat more. What made some published experiments so hard to repeat?
 
 # Where each lane meets OSOS today. Links only; the records live on their own pages (docs/PAGE-MAP.md, rule 3).
 today:
