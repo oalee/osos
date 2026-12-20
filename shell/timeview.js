@@ -661,7 +661,7 @@
     heading.tabIndex = -1;
     if (li) {
       body.innerHTML = li.innerHTML;
-      const old = body.querySelector('h3');
+      const old = body.querySelector('h4, h3');
       const byline = element('p', 'tv-where', [old.textContent, selected.place].filter(Boolean).join(' · '));
       body.querySelector('.tv-where')?.remove();
       old.replaceWith(heading, byline);
@@ -907,7 +907,7 @@
   root.addEventListener('keydown', navigate);
   document.addEventListener('keydown', e => {
     if (e.target === document.body && !e.defaultPrevented && window.scrollY < root.offsetTop + root.offsetHeight &&
-        ['ArrowLeft', 'ArrowRight', '+', '=', '-', '−'].includes(e.key)) navigate(e);
+        ['ArrowLeft', 'ArrowRight'].includes(e.key)) navigate(e);
   });
 
   function restore() {

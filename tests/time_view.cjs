@@ -36,7 +36,7 @@ function fixture(data, width, hash = '', stress = 0, design = 'lanes') {
     closest(sel) { return sel === '.' + this.className?.split(' ')[0] || this.tag === sel ? this : null; }
     querySelector(sel) {
       if (sel === 'canvas') return this.surface ??= new Element('canvas');
-      if (sel === 'h3') return {textContent: 'Heading', replaceWith: h => this.append(h)};
+      if (sel === 'h4, h3') return {textContent: 'Heading', replaceWith: h => this.append(h)};
       return this.children.find(e => e.className === sel.slice(1));
     }
     focus() { document.activeElement = this; }
