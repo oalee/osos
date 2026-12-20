@@ -1,5 +1,6 @@
 """Run in osos-pw with BASE pointing at a complete scratch static build."""
 import os
+from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get('BASE', 'http://127.0.0.1:8094').rstrip('/')
@@ -72,12 +73,13 @@ def tab_to(page, selector):
 def visit(page, route, theme, forced):
     response = page.goto(BASE + route, wait_until='networkidle')
     assert response.ok, route
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), route
     assert page.evaluate('document.documentElement.dataset.theme') == theme
     assert page.evaluate("localStorage.getItem('osos.theme')") is None
     if not forced:
         assert not (bad := page.evaluate(CONTRAST)), (route, theme, bad)
         if route == PAPER:
-            expected = 'rgb(18, 35, 38)' if theme == 'dark' else 'rgb(251, 250, 245)'
+            expected = 'rgb(20, 23, 26)' if theme == 'dark' else 'rgb(251, 250, 247)'
             assert page.evaluate('getComputedStyle(document.body).backgroundColor') == expected
     page.keyboard.press('Tab')
     assert page.locator('#ob-skip:focus').count(), route
@@ -87,29 +89,68 @@ def visit(page, route, theme, forced):
     visible(page)
 
 
-def journey(browser, height, theme, forced=False):
-    page = browser.new_page(viewport={'width': 683, 'height': height}, device_scale_factor=2,
+def phone_fixtures(browser, width, height):
+    """Measure production styles without requesting an account or editor session."""
+    root = Path(__file__).resolve().parents[1]
+    page = browser.new_page(viewport=dict(width=width, height=height), has_touch=True)
+    page.route('**/*', lambda route: route.abort())
+    long_word = 'LongName' * 16
+    cells = '<td style="white-space:nowrap">Comparison</td>' * 9
+    for sheet, content in (
+        ('editor/account.css', f'<main class="entry"><form><fieldset><legend>{long_word}</legend>'
+         '<label>Name<input type="text"></label><button>Continue</button></fieldset></form></main>'),
+        ('editor/static/app.css', f'<div id="app"><nav id="osos-bar"><a href="#">OSOS</a></nav>'
+         '<header id="top"><div id="title"><span id="title-name">Manuscript</span></div>'
+         '<button class="btn" id="btn-more">More</button></header>'
+         '<div id="toolbar"><button class="tb">B</button></div>'
+         f'<div class="rich-doc">{long_word}<table><tr>{cells}</tr></table></div></div>'),
+        ('shell/topbar.css', f'<main><article>{long_word}<table><tr>{cells}</tr></table>'
+         '<details><summary>Sources</summary></details></article></main>'),
+    ):
+        page.set_content(f'<!doctype html><html lang="en" dir="ltr"><style>{(root / sheet).read_text()}</style>'
+                         f'<body>{content}</body></html>')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (sheet, width)
+        for control in page.locator('a,button,input,summary').all():
+            box = control.bounding_box()
+            assert box and min(box['width'], box['height']) >= 44, (sheet, width, box)
+        for table in page.locator('table').all():
+            assert table.evaluate("""e => e.scrollWidth > e.clientWidth &&
+                getComputedStyle(e).overflowX === 'auto'"""), (sheet, width)
+    page.close()
+
+
+def journey(browser, height, theme, forced=False, width=683):
+    page = browser.new_page(viewport={'width': width, 'height': height}, device_scale_factor=2,
                             color_scheme=theme, forced_colors='active' if forced else 'none')
     page.set_default_timeout(5000)
     page.route('**/edit/**', lambda route: route.abort())
     for path in ('/en/', '/fa/', '/en/how-it-works/', '/fa/papers/', '/en/papers/'):
+        if width < 683 and path.startswith('/fa/'):
+            continue
         visit(page, path, theme, forced)
     tab_to(page, '.rp-row h2 a')
     visit(page, PAPER, theme, forced)
-    tab_to(page, '.rp-work button[data-tab="changes"]')
+    tab_to(page, '.rp-activity > summary')
+    page.keyboard.press('Enter')
+    tab_to(page, '.rp-work button[data-tab="discussion"]')
     for key in ('Enter', 'Space'):
         page.keyboard.press(key)
-        page.wait_for_selector('#paper-changes:focus')
+        page.wait_for_selector('#paper-discussion:focus')
         visible(page)
-        page.locator('[data-tab="changes"]').focus()
+        page.locator('[data-tab="discussion"]').focus()
         page.keyboard.press(key)
-        assert page.locator('#paper-changes').is_hidden()
-    for link, target in [('[data-tab="questions"]', 'research-questions'),
-                         ('a[href="#revisions"]', 'revisions')]:
-        page.locator(link).first.focus()
+        assert page.locator('#paper-discussion').is_hidden()
+    for tab in ('read', 'versions'):
+        link = page.locator(f'.rp-work a[data-tab="{tab}"]')
+        href = link.get_attribute('href')
+        assert href.startswith('#'), href
+        target = href[1:]
+        link.focus()
         page.keyboard.press('Enter')
         page.wait_for_selector('#' + target + ':focus')
         visible(page)
+    if page.locator('#ob-more').is_visible():
+        page.locator('#ob-more').press('Enter')
     page.locator('#ob-theme').press('Enter')
     page.reload()
     assert page.evaluate('document.documentElement.dataset.theme') != theme
@@ -122,5 +163,8 @@ if __name__ == '__main__':
         journey(browser, 384, 'dark')
         journey(browser, 740, 'light')
         journey(browser, 384, 'light', forced=True)
+        for width, height in ((320, 568), (375, 812), (414, 896)):
+            phone_fixtures(browser, width, height)
+            journey(browser, height, 'light', width=width)
         browser.close()
     print('Keyboard journeys passed')

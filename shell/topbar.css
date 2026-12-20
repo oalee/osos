@@ -155,14 +155,14 @@ details.ob-design{font-size:14px;color:var(--ob-muted);border-bottom:1px solid v
   #osos-bar.ob-searching .ob-search{display:block;position:absolute;inset:0;max-width:none;padding:8px 16px;background:var(--ob-bg);z-index:2}
   #osos-bar .ob-addtx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   #osos-bar .ob-add{min-width:44px;justify-content:center;padding:0}
+}
+@media (min-width:761px) and (max-width:1279px), (max-width:374px){
   #osos-bar .ob-morebtn{display:inline-flex;justify-content:center;min-width:44px;padding:0}
   #osos-bar .ob-extra{display:none;position:absolute;top:100%;inset-inline-end:16px;flex-direction:column;gap:4px;padding:8px;background:var(--ob-panel);border:1px solid var(--ob-line);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.22);z-index:1002;min-width:180px}
   #osos-bar .ob-extra.ob-open{display:flex}
   #osos-bar .ob-extra .ob-btn{justify-content:flex-start}
 }
-@media (max-width:760px){
-  #osos-bar .ob-morebtn{display:none}
-}
+
 #osos-bar .ob-add>span:first-child{margin-inline-end:.35em}
 .ob-footdet>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:.4em;list-style:none}
 .ob-footdet>summary::-webkit-details-marker{display:none}
@@ -256,6 +256,67 @@ html:root{scroll-padding-block:var(--ob-top,56px) var(--ob-bottom,0px)}
   #search-kind:not([hidden]){display:block;width:100%;margin-block-end:8px;font-weight:650;color:var(--blue)}
   #search-kind+.item-tabs{display:none}
 }
+
+/* Keep the account list scrollable between the two measured bars. */
+@media screen and (max-width: 760px) {
+  #osos-bar .ob-account-links, #osos-bar .ob-extra.ob-open {
+    max-height: calc(100dvh - var(--ob-top, 56px) - var(--ob-bottom, 60px));
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  #osos-bar .ob-extra .ob-btn { flex-shrink: 0; }
+  #osos-bar input { font-size: 16px; }
+  .ob-dockrow:lang(en), .ob-dockrow:lang(en) .ob-dn { font-size: max(13px, 1em); }
+  .ob-dockrow:lang(en) a { padding-inline: 5px; }
+  body, .ob-foot, main, article, [role=main], dialog { overflow-wrap: anywhere; }
+  /* Keep mixed-direction runs and wide formulae in the reader column. */
+  article#reading > div, article#reading > section { max-width: 100%; overflow-x: auto; }
+  main pre, article pre, .katex-display, main .katex, article .katex {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  main .katex, article .katex { display: inline-block; vertical-align: middle; }
+  /* Leave existing scroll wrappers and responsive card tables intact. */
+  :not(.tablewrap) > table:not(.cmp) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-wrap: normal;
+  }
+  .goalpage .g-tools select, :root body button, :root body summary, :root body select,
+  :root body input:not([type=hidden],[type=checkbox],[type=radio],[type=range]),
+  :root body nav a, .ob-foot a, .pagebar a, .osos-sub a {
+    min-height: 44px;
+    min-width: 44px;
+    box-sizing: border-box;
+  }
+  :where(nav, .pagebar) a:where([href]):not([hidden]) { display: inline-block; }
+  :root body :is(textarea, select, input:not([type=checkbox],[type=radio])) {
+    font-size: 16px;
+    max-width: 100%;
+  }
+  .st-sw label, label[for^="tlk-"] {
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* Without a pinned action all seven destinations fit in two balanced rows. */
+@media screen and (max-width: 459px) {
+  .ob-dock:has(.ob-dockrow:only-child:lang(en)) { height: auto; }
+  .ob-dockrow:only-child:lang(en) { flex-wrap: wrap; }
+  .ob-dockrow:only-child:lang(en) a {
+    flex: 1 1 25%;
+    box-sizing: border-box;
+    padding-inline: 2px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .ob-foot:lang(en) { padding-bottom: calc(16px + var(--ob-bottom, 90px)); }
+}
+
 
 /* Keep the original data colours and give transparent ink a backing.
    Leave photographs, themed pictures and print output alone. */

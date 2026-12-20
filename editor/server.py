@@ -158,6 +158,8 @@ REFUSED = r"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta n
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
 .bar{display:flex;gap:8px;align-items:center;padding:6px 16px;border-bottom:1px solid var(--ln);font-size:14px;color:var(--mu)}
 .bar a{color:var(--fg);text-decoration:none;font-weight:650}
+@media(max-width:699px){body{overflow-wrap:anywhere}.bar{flex-wrap:wrap}
+.bar a,.links a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;max-width:100%}}
 main{max-width:34em;margin:0 auto;padding:6vh 20px 10vh}
 h1{font-size:1.55em;line-height:1.25;margin:.2em 0 .6em}
 p{margin:.7em 0}.mu{color:var(--mu)}

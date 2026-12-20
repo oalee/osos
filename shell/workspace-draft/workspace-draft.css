@@ -144,7 +144,11 @@ body:has(> .wsd){margin:0;background:#fbfaf7}
 [dir=rtl] .wsd :is(h1,.wsd-kicker,.wsd-life b,.wsd-short h2,.wsd-where,.wsd-paper-note,.wsd-tag){letter-spacing:0}
 
 @media (max-width:640px){
-  .wsd{padding:12px 12px 80px}
+  .wsd{padding:12px 12px 80px;overflow-wrap:anywhere}
+  .wsd button,.wsd select,.wsd .wsd-git summary,.wsd-dialog button,.wsd-dialog select{
+    min-height:44px;min-width:44px;max-width:100%}
+  .wsd .wsd-flag{font-size:14px}
+  .wsd select,.wsd input[type=text],.wsd-dialog select,.wsd-dialog textarea{font-size:16px}
   .wsd-life{grid-template-columns:1fr 1fr}
   .wsd-life li:nth-child(3){border-inline-start:0}
   .wsd-life li:nth-child(n+3){border-block-start:1px solid var(--w-line)}
