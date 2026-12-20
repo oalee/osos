@@ -1,12 +1,14 @@
 # Science through time: moments of science in order of time, for the time view of the knowledge graph.
-# AI draft (claude-fable-5-2, 2026-12-18, Codex additions 2026-12-19), NOT reviewed by a person. Farsi: AI draft, not checked by a native speaker.
-# Design: docs/design/science-through-time.md. Builder: tools/time_view.py (page /<lang>/science-through-time/, not linked from the navigation).
+# AI draft (claude-fable-5-2, 2026-12-18, Codex additions through 2026-12-20), NOT reviewed by a person. Farsi: AI draft, not checked by a native speaker.
+# Design: docs/design/science-through-time.md. Builder: tools/time_view.py (page /<lang>/science-through-time/).
 # Knowledge about the world (subject: world). Written by others from sources, not by the people named.
 #
 # Rules of this file:
-#   - Every fact in `what`, `why`, `status_note`, `later` and every link was read on 2026-12-18 or 2026-12-19 in one of the entries of `src`
+#   - Every fact in `what`, `why`, `status_note`, `later` and every link was read on 18–20 December 2026 in one of the entries of `src`
 #     (keys of the `sources` map): the page was fetched that day, or a web search of that day returned the fact from that page.
 #     Nothing is from memory. What the sources read did not give is left out, and `not_confirmed` at the end of the file lists it.
+#   - During the translation pause, english_only: true limits a moment or link to English.
+#     Remove that flag once its translations are ready. Keep both endpoints in every language of a link.
 #   - A moment is one contribution: who, when, where, what, and one line on why it mattered. An idea is not owned:
 #     "who" is the person, the people or the written record the sources name.
 #   - `year`: integer, negative = BCE. It places the moment on the axis. `about: true`: the source gives no exact year, or says
@@ -27,13 +29,15 @@
 #   - `weight`: 1 = named even in the widest view, 2 = named when there is room, 3 = named only when zoomed in.
 #   - `links`: from an earlier moment to a later one. `kind` says what the later one did:
 #       built_on        the later work used or continued the earlier one
+#       applied         the later work put a method, result or tool to use
 #       challenged      the later work disputed or corrected the earlier one
 #       accepted_later  the earlier idea was not accepted in its time; the later work is where it was shown right
 #     `disputed: true`: historians do not agree that the link exists; the note says so. `src` as for moments.
+#   - A link can follow a shared question across cultures without implying direct contact or priority.
 #   - `today`: where a lane meets OSOS today: open problems, papers and questions a visitor could carry further. Links only.
 #     `short` is the line in the picture, `text` the full line in the dated list.
 made_by: "AI: claude-fable-5-2 and Codex"
-read_on: 2026-12-19  # latest additions
+read_on: 2026-12-20  # latest additions
 reviewed: false
 fa_checked: false
 subject: world
@@ -45,8 +49,8 @@ words:
     title: "Science through time"
     kicker: "Knowledge · a first sketch"
     h1: "Science through time"
-    lead: "From the first written records to today, left to right. Each dot is something a person or a group added. The lines show who built on whom, who disagreed, and which ideas had to wait."
-    draft: "AI draft (claude-fable-5-2 + Codex), not reviewed by a person. Every moment links to the sources it was written from, read on 18–19 December 2026. A prototype: it is not linked from the menu."
+    lead: "Follow discoveries from the first written records to today. Each dot marks a contribution. The lines show how people extended, questioned or applied earlier ideas."
+    draft: "AI draft (claude-fable-5-2 + Codex), not reviewed by a person. Every moment links to the sources it was written from, checked on 18–20 December 2026."
     view_label: "Science through time, as a picture"
     tab_time: "Through time"
     tab_list: "Dated list"
@@ -89,6 +93,8 @@ words:
     status_doubted: "Proposed, not accepted at the time"
     status_replaced: "Held for a long time, later replaced"
     status_overlooked: "Right, but overlooked or not credited"
+    link_applied: "applied"
+    verb_applied: "{b} applied ideas from {a}"
     link_built_on: "built on"
     link_challenged: "challenged"
     link_accepted_later: "accepted later"
@@ -101,7 +107,7 @@ words:
     unknown_h: "Date not known"
     stress: "Test view with {n} made-up dots, to see how the picture behaves when it is full. They are not real moments."
     eras: ["Before 500 BCE", "500 BCE to 500", "500 to 1500", "1500 to 1800", "1800 to 1900", "1900 to today"]
-    foot: "A sketch, not the history of science: 65 moments chosen by an AI, to be corrected and extended by people."
+    foot: "This selection leaves many stories untold. A connection can trace the same question across centuries even when the researchers never read each other’s work."
   fa:
     title: "علم در گذرِ زمان"
     kicker: "دانش · طرحِ اولیه"
@@ -215,7 +221,7 @@ sources:
   mt-lovelace: {label: "MacTutor, Ada Lovelace", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Lovelace/"}
   shi-semmelweis: {label: "Science History Institute, Ignaz Semmelweis", url: "https://www.sciencehistory.org/education/scientific-biographies/ignaz-semmelweis/"}
   nhm-darwin: {label: "Natural History Museum, London, Charles Darwin", url: "https://www.nhm.ac.uk/discover/charles-darwin-most-famous-biologist.html"}
-  pmc-mendel: {label: "Mendel's work and its rediscovery (PMC5068835)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5068835"}
+  pmc-mendel: {label: "Darwin’s influence on Mendel (PMC5068835)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5068835/"}
   natgeo-mendel: {label: "National Geographic, How Gregor Mendel's pea plant experiments created modern genetics", url: "https://nationalgeographic.com/science/article/gregor-mendel-genetics"}
   mt-maxwell: {label: "MacTutor, Maxwell", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Maxwell/"}
   sn-mendeleev: {label: "Science News, How the periodic table went from a sketch to an enduring masterpiece", url: "https://www.sciencenews.org/article/periodic-table-history-chemical-elements-150-anniversary"}
@@ -251,12 +257,12 @@ sources:
   osc-2015: {label: "Open Science Collaboration 2015, Estimating the reproducibility of psychological science, Science 349(6251)", url: "https://doi.org/10.1126/science.aac4716"}
 
   # Additions and checks, 2026-12-19
-  douroula: {label: "UNESCO, Ancient Ferrous Metallurgy Sites of Burkina Faso", url: "https://whc.unesco.org/en/list/1602"}
+  douroula: {label: "UNESCO, Ancient Ferrous Metallurgy Sites of Burkina Faso", url: "https://whc.unesco.org/en/list/1602/"}
   deer: {label: "Science Advances, An early Maya calendar record from San Bartolo", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9007507/"}
   chankillo: {label: "UNESCO, Chankillo", url: "https://whc.unesco.org/en/list/1624/"}
   classic: {label: "UC Santa Barbara, Classic period", url: "https://www.marc.ucsb.edu/research/maya/ancient-maya-civilization/classic-period"}
   xultun: {label: "Saturno et al., Ancient Maya astronomical tables from Xultun, Guatemala", url: "https://www.nku.edu/~longa/classes/mat115/days/resources/docs/714.full.pdf#page=1"}
-  igbo: {label: "The Met, Igbo-Ukwu", url: "https://www.metmuseum.org/pt/essays/igbo-ukwu-ca-9th-century"}
+  igbo: {label: "The Met, Igbo-Ukwu", url: "https://www.metmuseum.org/essays/igbo-ukwu-ca-9th-century"}
   textile: {label: "African Archaeological Review, Igbo-Ukwu Textiles", url: "https://link.springer.com/article/10.1007/s10437-022-09502-9"}
   zim: {label: "Smarthistory, Great Zimbabwe", url: "https://smarthistory.org/great-zimbabwe"}
   peru: {label: "UC Santa Barbara, Ancient Cranial Surgery", url: "https://news.ucsb.edu/2013/013852/ancient-cranial-surgery"}
@@ -285,8 +291,163 @@ sources:
   cambridge-vine: {label: "Sedgwick Museum, The Cambridge contribution to plate tectonics", url: "https://sedgwickmuseum.cam.ac.uk/development-plate-tectonic-theory-cambridge-contribution"}
   sep-osc: {label: "Stanford Encyclopedia of Philosophy, Reproducibility of Scientific Results", url: "https://plato.stanford.edu/archives/sum2024/entries/scientific-reproducibility/index.html"}
 
+  # Additional sources checked on 19–20 December 2026.
+  ulcers: {label: "NIDDK, Causes of peptic ulcers", url: "https://www.niddk.nih.gov/health-information/digestive-diseases/peptic-ulcers-stomach-ulcers/symptoms-causes"}
+  medical-papyri: {label: "Traditional ancient Egyptian medicine, a review", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8459052/"}
+  uruk: {label: "The Met, The Origins of Writing", url: "https://www.metmuseum.org/essays/the-origins-of-writing"}
+  pi-history: {label: "MacTutor, A history of pi", url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Pi_through_the_ages/"}
+  pi-dates: {label: "MacTutor, A chronology of pi", url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Pi_chronology/"}
+  china-math: {label: "MacTutor, Chinese mathematics", url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Chinese_overview/"}
+  jia: {label: "MacTutor, Jia Xian", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Jia_Xian/"}
+  fibonacci: {label: "MacTutor, Fibonacci", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Fibonacci/"}
+  pisa: {label: "Heinz Klaus Strick, Leonardo of Pisa", url: "https://mathshistory.st-andrews.ac.uk/Strick/Fibonacci.pdf#page=1"}
+  madhava: {label: "MacTutor, Madhava", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Madhava/"}
+  kashi: {label: "MacTutor, Al-Kashi", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Kashi/"}
+  kashi-polygons: {label: "Dictionary of Scientific Biography, Al-Kashi", url: "https://mathshistory.st-andrews.ac.uk/DSB/Al-Kashi.pdf#page=3"}
+  engines: {label: "Computer History Museum, The Engines", url: "https://www.computerhistory.org/babbage/engines/"}
+  babbage: {label: "Computer History Museum, Babbage’s designs", url: "https://www.computerhistory.org/babbage/history/"}
+  eniac: {label: "Penn Today, The women of ENIAC", url: "https://penntoday.upenn.edu/2015-04-09/latest-news/documentary-film-showcases-women-eniac"}
+  army: {label: "Computer History Museum, ENIAC contract", url: "https://www.computerhistory.org/tdih/april/9/"}
+  pi-machine: {label: "Computer History Museum, Computing the digits of pi", url: "https://www.computerhistory.org/tdih/january/6/"}
+  pi-cloud: {label: "Iwao and team, Calculating 100 trillion digits of pi", url: "https://cloud.google.com/blog/products/compute/calculating-100-trillion-digits-of-pi-on-google-cloud"}
+  sufi: {label: "Library of Congress, Book of the Fixed Stars", url: "https://www.loc.gov/item/2008401028"}
+  cepheids: {label: "NASA, Leavitt and the distance scale", url: "https://science.nasa.gov/dark-energy/"}
+  ligo-history: {label: "LIGO, Gravitational waves and binary pulsars", url: "https://www.ligo.caltech.edu/MIT/page/faq"}
+  hubble: {label: "NASA, Hubble’s discovery of a new universe", url: "https://science.nasa.gov/missions/hubble/nasa-celebrates-edwin-hubbles-discovery-of-a-new-universe/"}
+  andromeda: {label: "NASA, The variable star in Andromeda", url: "https://science.nasa.gov/missions/hubble/hubble-views-the-star-that-changed-the-universe/"}
+  expansion: {label: "NASA, Measuring cosmic expansion", url: "https://science.nasa.gov/missions/hubble/hubble-completes-eight-year-effort-to-measure-expanding-universe/"}
+  redshift: {label: "NASA, Cosmological redshift", url: "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-cosmological-redshift/"}
+  bell: {label: "Cambridge, Mullard Radio Astronomy Observatory", url: "https://www.phy.cam.ac.uk/about/our-history/mullard-radio-astronomy-observatory-at-lords-bridge/"}
+  ligo: {label: "LIGO, First direct detection", url: "https://www.ligo.caltech.edu/page/press-release-gw150914"}
+  merger: {label: "LIGO, Comparing two neutron star collisions", url: "https://www.ligo.caltech.edu/LA/news/ligo20200106"}
+  timing: {label: "NANOGrav, Evidence for a gravitational-wave background", url: "https://nanograv.org/15yr/Summary/Background"}
+  webb: {label: "NASA, Webb’s measurement of MoM-z14", url: "https://science.nasa.gov/missions/webb/nasa-webb-pushes-boundaries-of-observable-universe-closer-to-big-bang/"}
+  beads: {label: "The Met, Early Dynastic beads", url: "https://www.metmuseum.org/art/collection/search/570873"}
+  faience: {label: "The Met, Egyptian faience", url: "https://www.metmuseum.org/essays/egyptian-faience-technology-and-production"}
+  glass: {label: "The Met, Roman glass and earlier vessels", url: "https://www.metmuseum.org/essays/roman-glass"}
+  blowing: {label: "The Met, Blown glass", url: "https://www.metmuseum.org/essays/blown-glass-from-islamic-lands"}
+  ife: {label: "British Museum, Brass head from Ife", url: "https://www.britishmuseum.org/sites/default/files/2019-11/Getting_the_most_from_your_museum_visit_2014.pdf#page=11"}
+  casting: {label: "The Met, African lost-wax casting", url: "https://www.metmuseum.org/essays/african-lost-wax-casting"}
+  guinea: {label: "The Met, Guinea Coast, 1000–1400", url: "https://www.metmuseum.org/toah/ht/07/afg.html"}
+  oxygen: {label: "Science History Institute, Joseph Priestley", url: "https://www.sciencehistory.org/education/scientific-biographies/joseph-priestley/"}
+  dalton: {label: "Science History Institute, John Dalton", url: "https://www.sciencehistory.org/education/scientific-biographies/john-dalton/"}
+  gallium: {label: "Royal Society of Chemistry, Gallium", url: "https://periodic-table.rsc.org/element/31/Ga"}
+  atom: {label: "American Institute of Physics, Chronology of atomic discoveries", url: "https://history.aip.org/exhibits/mod/fission/fission2/07.html"}
+  diffraction: {label: "Dan Shechtman, Nobel lecture on crystallography", url: "https://www.nobelprize.org/uploads/2018/06/shechtman-lecture_slides.pdf#page=5"}
+  rsc: {label: "Royal Society of Chemistry, Development of the periodic table", url: "https://periodic-table.rsc.org/history/about"}
+  penicillin: {label: "Oxford, Modelling the structure of penicillin", url: "https://www.mhs.ox.ac.uk/backfromthedead/exhibition/the-structure-of-penicillin/index.html"}
+  hodgkin: {label: "Dorothy Hodgkin, Nobel lecture", url: "https://www.nobelprize.org/uploads/2018/06/hodgkin-lecture-1.pdf#page=3"}
+  lithium: {label: "Nobel Committee, Lithium-ion batteries", url: "https://www.nobelprize.org/uploads/2019/10/press-chemistry-2019-2.pdf#page=1"}
+  voltage: {label: "Royal Swedish Academy of Sciences, The chemistry of rechargeable batteries", url: "https://www.nobelprize.org/uploads/2019/10/popular-chemistryprize2019.pdf#page=1"}
+  powder: {label: "UC Berkeley, Capturing carbon from air", url: "https://news.berkeley.edu/2024/10/23/capturing-carbon-from-the-air-just-got-easier/"}
+  posidonius: {label: "Biographical Encyclopedia of Astronomers, Posidonius", url: "https://mathshistory.st-andrews.ac.uk/BEA/posidonius_bea.pdf#page=1"}
+  gilbert: {label: "Royal Society, William Gilbert’s De Magnete", url: "https://pictures.royalsociety.org/image-rs-10433"}
+  layers: {label: "US Geological Survey, Rocks and layers", url: "https://pubs.usgs.gov/gip/fossils/rocks-layers.html"}
+  hutton: {label: "Geowalks, Siccar Point", url: "https://geowalks.scot/siccar-point/"}
+  smith: {label: "Geological Society, Smith’s map of 1815", url: "https://www.geolsoc.org.uk/about-us/history/visiting-the-william-smith-map/a-delineation-of-the-strata-of-england-and-wales-with-part-of-scotland"}
+  time: {label: "US Geological Survey, Geologic time then and now", url: "https://www.usgs.gov/news/powell-expedition-geologic-time-then-and-now"}
+  strata: {label: "Geological Society, Identifying strata by fossils", url: "https://www.geolsoc.org.uk/the-library/online-exhibitions/william-strata-smith/aftermath-of-the-map/strata-identified-by-organized-fossils/"}
+  climate: {label: "American Institute of Physics, Global warming timeline", url: "https://history.aip.org/climate/timeline.htm"}
+  foote: {label: "NOAA, Eunice Foote’s experiments", url: "https://www.climate.gov/news-features/features/happy-200th-birthday-eunice-foote-hidden-climate-science-pioneer"}
+  core: {label: "US Geological Survey, Earthquakes and the core", url: "https://www.usgs.gov/programs/earthquake-hazards/cool-earthquake-facts"}
+  clock: {label: "US Geological Survey, Radiometric time scale", url: "https://pubs.usgs.gov/gip/geotime/radiometric.html"}
+  lehmann: {label: "American Museum of Natural History, Inge Lehmann", url: "https://www.amnh.org/learn-teach/curriculum-collections/earth-inside-and-out/inge-lehmann-discoverer-of-the-earth-s-inner-core"}
+  keeling: {label: "NOAA, The Keeling curve", url: "https://www.climate.gov/news-features/understanding-climate/carbon-dioxide-earths-hottest-topic-just-warming"}
+  model: {label: "John Mitchell, Manabe and Wetherald’s 1967 study", url: "https://www.carbonbrief.org/prof-john-mitchell-how-a-1967-study-greatly-influenced-climate-change-science"}
+  spreading: {label: "US Geological Survey, Developing plate tectonics", url: "https://pubs.usgs.gov/gip/dynamic/developing.html"}
+  ipcc: {label: "IPCC, 2023 Synthesis Report", url: "https://report.ipcc.ch/ar6syr/headline.html"}
+  magnetic: {label: "NOAA, World Magnetic Model", url: "https://www.ncei.noaa.gov/products/world-magnetic-model"}
+  scroll: {label: "Leipzig University Library, Dating the Ebers scroll", url: "https://papyrusebers.de/en/the-scroll/"}
+  ebers: {label: "Leipzig University Library, Ebers Papyrus", url: "https://www.ub.uni-leipzig.de/en/about-us/exhibitions/permanent-exhibition/ebers-papyrus/"}
+  vaccination: {label: "WHO, History of smallpox vaccination", url: "https://www.who.int/news-room/spotlight/history-of-vaccination/history-of-smallpox-vaccination"}
+  letter: {label: "Royal Society, Leeuwenhoek’s letter of October 1676", url: "https://catalogues.royalsociety.org/CalmView/Record.aspx?id=EL%2FL1%2F22&src=CalmView.Catalog"}
+  observation: {label: "The bacterial cell envelope, historical review", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4632596/"}
+  transforming: {label: "NHGRI, DNA as the transforming principle", url: "https://www.genome.gov/25520250/online-education-kit-1944-dna-is-transforming-principle"}
+  genetics: {label: "NHGRI, Landmarks in genetics and genomics", url: "https://www.genome.gov/sites/default/files/media/files/2020-09/HGP_Timeline.pdf#page=1"}
+  sequencing: {label: "NHGRI, DNA sequencing", url: "https://www.genome.gov/25520304/online-education-kit-197577-dna-sequencing"}
+  eradication: {label: "WHO, Smallpox eradication", url: "https://www.who.int/emergencies/situations/smallpox"}
+  gaps: {label: "NHGRI, Completing a human genome", url: "https://www.genome.gov/about-nhgri/Director/genomics-landscape/april-7-2022-the-human-genome-sequence-is-now-complete"}
+  genome: {label: "NHGRI, Human Genome Project", url: "https://www.genome.gov/about-genomics/educational-resources/fact-sheets/human-genome-project"}
+  complete: {label: "Nurk and colleagues, The complete sequence of a human genome", url: "https://pmc.ncbi.nlm.nih.gov/articles/pmid/35357919/"}
+  pangenome: {label: "NHGRI, A human pangenome reference", url: "https://www.genome.gov/news/news-release/scientists-release-a-new-human-pangenome-reference"}
+  greek: {label: "MacTutor, How Greek mathematics reached us", url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Greek_sources_1/"}
+  papyrus: {label: "The Met, Papyrus in Ancient Egypt", url: "https://www.metmuseum.org/essays/papyrus-in-ancient-egypt"}
+  paper: {label: "The Met, China in the first five centuries", url: "https://www.metmuseum.org/toah/ht/05/eac.html"}
+  hajjaj: {label: "Max Planck Institute, Al-Hajjaj and the Elements", url: "https://ismi.mpiwg-berlin.mpg.de/node/402350"}
+  sutra: {label: "British Library, The Dunhuang scrolls", url: "https://idp.bl.uk/learn/dunhuang/dunhuang-articles/cave-17-the-library-cave/what-was-stored-in-cave-17/"}
+  printing: {label: "Library of Congress, History of printing in Asia", url: "https://blogs.loc.gov/international-collections/2021/06/the-history-of-printing-in-asia-according-to-library-of-congress-asian-collections-part-1/"}
+  jikji: {label: "UNESCO, The surviving volume of Jikji", url: "https://www.unesco.org/en/memory-world/baegun-hwasang-chorok-buljo-jikji-simche-yojeol-volii-second-volume-anthology-great-buddhist-priests?hub=915"}
+  campanus: {label: "Dictionary of Scientific Biography, Campanus", url: "https://mathshistory.st-andrews.ac.uk/DSB/Campanus.pdf#page=5"}
+  li: {label: "MacTutor, Li Shanlan", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Li_Shanlan/"}
+  reports: {label: "Royal Society, Archive of referee reports", url: "https://makingscience.royalsociety.org/items/rr/referees-reports-on-scientific-papers-submitted-to-the-royal-society-for-publication"}
+  translation: {label: "Abstraction in the Historiography of Mathematics", url: "https://faculty.ucr.edu/~raphals/pubs/2018Human%20and%20Animal.pdf#page=317"}
+  browser: {label: "CERN, A short history of the Web", url: "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/"}
+  access: {label: "Budapest Open Access Initiative, Declaration and FAQ", url: "https://www.budapestopenaccessinitiative.org/faq/"}
+  registered: {label: "Nature, Reciprocating trust in Registered Reports", url: "https://www.nature.com/articles/s44271-024-00101-9"}
+  review: {label: "Center for Open Science, Registered Reports", url: "https://www.cos.io/initiatives/registered-reports"}
+  replication: {label: "Center for Open Science, Reproducibility Project in Cancer Biology", url: "https://www.cos.io/rpcb"}
+  experiments: {label: "eLife, Challenges in assessing replication", url: "https://elifesciences.org/articles/67995v1"}
+  unesco: {label: "UNESCO, Recommendation on Open Science", url: "https://www.unesco.org/en/open-science/about"}
+  stars: {label: "The Met, Al-Sufi’s Book of the Fixed Stars", url: "https://www.metmuseum.org/art/collection/search/446297"}
+  strata-scotland: {label: "Geological Society, The rocks at Siccar Point", url: "https://www.geolsoc.org.uk/~/media/shared/documents/groups/regional/east%20midlands/2013%20Meeting%20Report.pdf?la=en#page=3"}
+  chagas: {label: "Oswaldo Cruz Institute, Carlos Chagas", url: "https://www.ioc.fiocruz.br/en/personalidades/carlos-chagas"}
+  trypanosome: {label: "Memórias do Instituto Oswaldo Cruz, History of Chagas disease", url: "https://memorias.ioc.fiocruz.br/article/2084/0236_ecoepidemiology-short-history-and-control-of-chagas-disease-in-the-endemic-countries-and-the-new-challenge-for-non-endemic-countries"}
+  becquerel: {label: "Henri Becquerel, Nobel lecture", url: "https://www.nobelprize.org/uploads/2018/06/becquerel-lecture.pdf#page=4"}
+  tu-lecture: {label: "Tu Youyou, Nobel lecture", url: "https://www.nobelprize.org/uploads/2018/06/tu-lecture.pdf"}
+  warren: {label: "Robin Warren, Nobel lecture", url: "https://www.nobelprize.org/uploads/2018/06/warren-lecture-1.pdf#page=10"}
+  pairing: {label: "NHGRI, How DNA strands pair", url: "https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet"}
+  helix: {label: "NHGRI, The DNA double helix", url: "https://www.genome.gov/25520255/online-education-kit-1953-dna-double-helix"}
+  removal: {label: "IPCC, Removing carbon dioxide from the atmosphere", url: "https://www.ipcc.ch/report/ar6/wg1/downloads/faqs/IPCC_AR6_WGI_FAQs.pdf#page=34"}
+
 moments:
   # ---- the first written records --------------------------------------------------------------------------------------
+  - id: uruk
+    english_only: true
+    short: {en: "Uruk tablets"}
+    lane: math
+    year: -3200
+    about: true
+    when: {en: "About 3200–3000 BCE"}
+    who: {en: "Scribes of Uruk"}
+    kind: people
+    person: null
+    place: {en: "Mesopotamia"}
+    what: {en: "Scribes pressed signs into clay to keep accounts."}
+    why: {en: "The tablets made quantities easier to check long after a transaction."}
+    status: accepted
+    weight: 2
+    src: [uruk]
+  - id: papyrus
+    english_only: true
+    short: {en: "Papyrus"}
+    lane: sharing
+    year: -3000
+    about: true
+    who: {en: "Egyptian scribes"}
+    kind: people
+    person: null
+    place: {en: "Nile Delta, Egypt"}
+    what: {en: "Scribes used sheets made from the papyrus plant to keep written records."}
+    why: {en: "Sheets could be joined into long rolls."}
+    status: accepted
+    weight: 2
+    src: [greek, papyrus]
+  - id: faience
+    english_only: true
+    short: {en: "Glazed beads"}
+    lane: matter
+    year: -2900
+    about: true
+    when: {en: "About 3100–2650 BCE"}
+    who: {en: "Egyptian bead makers"}
+    kind: people
+    person: null
+    place: {en: "Egypt"}
+    what: {en: "Craft workers made beads from a material called faience."}
+    why: {en: "Heating a mixture rich in quartz formed a glassy surface."}
+    status: accepted
+    weight: 2
+    src: [beads, faience]
   - id: babylon-tablets
     short: {en: "Babylonian tablets", fa: "لوح‌های بابلی"}
     to: -1650
@@ -333,6 +494,38 @@ moments:
     status: accepted
     weight: 2
     src: [bm-rhind, mt-egypt]
+  - id: ebers
+    english_only: true
+    short: {en: "Ebers papyrus"}
+    lane: life
+    year: -1525
+    about: true
+    when: {en: "Late 16th century BCE"}
+    who: {en: "The Ebers papyrus"}
+    kind: record
+    person: null
+    place: {en: "Egypt"}
+    what: {en: "Scribes recorded remedies for many ailments on a long scroll."}
+    why: {en: "Many ingredients remain unidentified, which limits what we can learn from the recipes."}
+    status: accepted
+    weight: 2
+    src: [scroll, ebers, medical-papyri]
+  - id: vessels
+    english_only: true
+    short: {en: "Glass vessels"}
+    lane: matter
+    year: -1450
+    about: true
+    when: {en: "15th century BCE"}
+    who: {en: "Glass workers in Egypt and Mesopotamia"}
+    kind: people
+    person: null
+    place: {en: "Egypt and Mesopotamia"}
+    what: {en: "Glass workers shaped hollow vessels around a solid core."}
+    why: {en: "The core held the shape of the inside while they formed the walls."}
+    status: accepted
+    weight: 2
+    src: [glass]
   - id: douroula
     short: {en: "Douroula iron", fa: "آهن دورولا"}
     lane: matter
@@ -412,6 +605,21 @@ moments:
     status_note: {en: "The Greeks did not accept it.", fa: "یونانیان آن را نپذیرفتند."}
     weight: 1
     src: [mt-aristarchus]
+  - id: archimedes
+    english_only: true
+    short: {en: "Archimedes"}
+    lane: math
+    year: -250
+    about: true
+    who: {en: "Archimedes"}
+    kind: person
+    person: null
+    place: {en: "Syracuse"}
+    what: {en: "He trapped the value of π between two estimates using polygons with up to 96 sides."}
+    why: {en: "Adding sides narrowed the gap between the estimates."}
+    status: accepted
+    weight: 2
+    src: [pi-history, pi-dates]
   - id: chankillo
     short: {en: "Chankillo", fa: "چانکیو"}
     lane: sky
@@ -443,6 +651,54 @@ moments:
     status: accepted
     weight: 2
     src: [mt-eratosthenes]
+  - id: posidonius
+    english_only: true
+    short: {en: "Posidonius"}
+    lane: earth
+    year: -90
+    about: true
+    when: {en: "First century BCE"}
+    who: {en: "Posidonius"}
+    kind: person
+    person: null
+    place: {en: "Rhodes and Alexandria"}
+    what: {en: "Posidonius used the star Canopus to estimate the distance around Earth."}
+    why: {en: "The same star appears at different heights from different places."}
+    status: accepted
+    weight: 2
+    src: [posidonius]
+  - id: blowing
+    english_only: true
+    short: {en: "Blown glass"}
+    lane: matter
+    year: -50
+    about: true
+    when: {en: "First century BCE"}
+    who: {en: "Glass workers in the eastern Mediterranean"}
+    kind: people
+    person: null
+    place: {en: "Eastern Mediterranean"}
+    what: {en: "Glass workers learned to shape a vessel by blowing into hot glass."}
+    why: {en: "A bubble of air could form the hollow inside a container."}
+    status: accepted
+    weight: 2
+    src: [blowing]
+  - id: paper
+    english_only: true
+    short: {en: "Paper"}
+    lane: sharing
+    year: 105
+    about: true
+    when: {en: "Early second century"}
+    who: {en: "Cai Lun and imperial workshop workers"}
+    kind: people
+    person: null
+    place: {en: "China"}
+    what: {en: "Cai Lun helped develop a way to make paper in quantity from plant fibres."}
+    why: {en: "Paper gradually took the place of writing surfaces such as bamboo and silk."}
+    status: accepted
+    weight: 2
+    src: [paper]
   - id: zhang-heng
     short: {en: "Zhang Heng", fa: "ژانگ هِنگ"}
     lane: earth
@@ -473,6 +729,21 @@ moments:
     status_note: {en: "Not superseded until a century after Copernicus's book of 1543.", fa: "تا یک قرن پس از کتابِ کوپرنیک (۱۵۴۳) کنار گذاشته نشد."}
     weight: 1
     src: [mt-ptolemy]
+  - id: galen
+    english_only: true
+    short: {en: "Galen"}
+    lane: life
+    year: 170
+    about: true
+    when: {en: "Second century"}
+    who: {en: "Galen"}
+    kind: person
+    person: null
+    what: {en: "Galen taught that blood could pass through the wall between the lower chambers of the heart."}
+    why: {en: "His account shaped debate about how blood crosses the heart for centuries."}
+    status: replaced
+    weight: 2
+    src: [west-nafis]
   - id: maya-zero
     short: {en: "Maya zero", fa: "صفر مایا"}
     lane: math
@@ -489,6 +760,52 @@ moments:
     status: accepted
     weight: 2
     src: [aldana, classic]
+  - id: liu-hui
+    english_only: true
+    short: {en: "Liu Hui"}
+    lane: math
+    year: 263
+    about: true
+    who: {en: "Liu Hui"}
+    kind: person
+    person: null
+    place: {en: "China"}
+    what: {en: "Liu Hui estimated π by fitting a many-sided polygon inside a circle."}
+    why: {en: "Doubling the number of sides brought the polygon closer to the circle."}
+    status: accepted
+    weight: 2
+    src: [china-math, pi-dates]
+  - id: ge-hong
+    english_only: true
+    short: {en: "Ge Hong"}
+    lane: life
+    year: 365
+    about: true
+    when: {en: "Fourth century"}
+    who: {en: "Ge Hong"}
+    kind: person
+    person: null
+    place: {en: "China"}
+    what: {en: "Ge Hong recorded a remedy for fevers that used a plant called qinghao."}
+    why: {en: "A detail in his account gave Tu Youyou a new lead centuries later."}
+    status: accepted
+    weight: 2
+    src: [tu-lecture]
+  - id: zu
+    english_only: true
+    short: {en: "Zu Chongzhi"}
+    lane: math
+    year: 480
+    about: true
+    who: {en: "Zu Chongzhi"}
+    kind: person
+    person: null
+    place: {en: "China"}
+    what: {en: "Zu Chongzhi gave the fraction 355/113 as an estimate for π."}
+    why: {en: "This small fraction agrees with π to six decimal places."}
+    status: accepted
+    weight: 2
+    src: [pi-dates, china-math]
   - id: aryabhata
     short: {en: "Aryabhata", fa: "آریابهاتا"}
     lane: sky
@@ -519,21 +836,6 @@ moments:
     weight: 2
     src: [mt-brahmagupta]
   # ---- 800 to 1500 ----------------------------------------------------------------------------------------------------
-  - id: xultun
-    short: {en: "Xultun moons", fa: "ماه‌های شولتون"}
-    lane: sky
-    year: 800
-    about: true
-    when: {en: "early 9th century", fa: "اوایل سدهٔ نهم میلادی"}
-    who: {en: "Maya scribes at Xultun", fa: "کاتبان مایا در شولتون"}
-    kind: people
-    person: null
-    place: {en: "Xultun, Guatemala", fa: "شولتون، گواتمالا"}
-    what: {en: "They painted a table spanning 162 lunar months on a wall.", fa: "روی دیوار جدولی برای ۱۶۲ ماه قمری کشیدند."}
-    why: {en: "Across 4,784 days the months average about 29.53 days each.", fa: "در این ۴۷۸۴ روز، میانگین طول هر ماه حدود ۲۹٫۵۳ روز است."}
-    status: accepted
-    weight: 2
-    src: [xultun, aldana]
   - id: igbo-ukwu
     short: {en: "Igbo-Ukwu", fa: "ایگبو اوکوو"}
     lane: matter
@@ -550,6 +852,36 @@ moments:
     status: accepted
     weight: 2
     src: [igbo, textile]
+  - id: xultun
+    short: {en: "Xultun moons", fa: "ماه‌های شولتون"}
+    lane: sky
+    year: 800
+    about: true
+    when: {en: "early 9th century", fa: "اوایل سدهٔ نهم میلادی"}
+    who: {en: "Maya scribes at Xultun", fa: "کاتبان مایا در شولتون"}
+    kind: people
+    person: null
+    place: {en: "Xultun, Guatemala", fa: "شولتون، گواتمالا"}
+    what: {en: "They painted a table spanning 162 lunar months on a wall.", fa: "روی دیوار جدولی برای ۱۶۲ ماه قمری کشیدند."}
+    why: {en: "Across 4,784 days the months average about 29.53 days each.", fa: "در این ۴۷۸۴ روز، میانگین طول هر ماه حدود ۲۹٫۵۳ روز است."}
+    status: accepted
+    weight: 2
+    src: [xultun, aldana]
+  - id: arabic-elements
+    english_only: true
+    short: {en: "Arabic geometry"}
+    lane: sharing
+    year: 805
+    about: true
+    when: {en: "Early ninth century"}
+    who: {en: "Al-Hajjaj ibn Yusuf ibn Matar"}
+    kind: person
+    person: null
+    what: {en: "Al-Hajjaj translated Euclid’s Elements from Greek into Arabic."}
+    why: {en: "Students could now follow the proofs in Arabic."}
+    status: accepted
+    weight: 2
+    src: [hajjaj]
   - id: khwarizmi
     short: {en: "al-Khwarizmi", fa: "خوارزمی"}
     lane: math
@@ -565,6 +897,20 @@ moments:
     status: accepted
     weight: 1
     src: [mt-khwarizmi, oxford]
+  - id: blocks
+    english_only: true
+    short: {en: "Woodblock printing"}
+    lane: sharing
+    year: 868
+    who: {en: "Chinese printers"}
+    kind: people
+    person: null
+    place: {en: "China"}
+    what: {en: "Printers made an illustrated scroll of the Diamond Sutra using carved blocks."}
+    why: {en: "A printer could use the same block to make many copies."}
+    status: accepted
+    weight: 2
+    src: [sutra]
   - id: razi
     short: {en: "al-Razi", fa: "رازی"}
     lane: life
@@ -580,6 +926,21 @@ moments:
     status: accepted
     weight: 2
     src: [sep-razi]
+  - id: sufi
+    english_only: true
+    short: {en: "Al-Sufi"}
+    lane: sky
+    year: 964
+    about: true
+    who: {en: "Abd al-Rahman al-Sufi"}
+    kind: person
+    person: null
+    place: {en: "Isfahan and Baghdad"}
+    what: {en: "Al-Sufi described the constellations in his Book of the Fixed Stars."}
+    why: {en: "Arabic readers could compare his account of the sky with Ptolemy’s."}
+    status: accepted
+    weight: 2
+    src: [sufi, stars]
   - id: andahuaylas
     short: {en: "Andahuaylas", fa: "آنداوایلاس"}
     lane: life
@@ -658,6 +1019,38 @@ moments:
     status: accepted
     weight: 1
     src: [mt-avicenna, sep-ibnsina, jazra]
+  - id: type
+    english_only: true
+    short: {en: "Movable type"}
+    lane: sharing
+    year: 1045
+    about: true
+    when: {en: "Between 1041 and 1048"}
+    who: {en: "Bi Sheng"}
+    kind: person
+    person: null
+    place: {en: "China"}
+    what: {en: "Bi Sheng made individual pieces of type from fired clay."}
+    why: {en: "A printer could rearrange the characters for a different page."}
+    status: accepted
+    weight: 2
+    src: [printing]
+  - id: jia
+    english_only: true
+    short: {en: "Jia Xian"}
+    lane: math
+    year: 1050
+    about: true
+    when: {en: "11th century"}
+    who: {en: "Jia Xian"}
+    kind: person
+    person: null
+    place: {en: "China"}
+    what: {en: "Jia Xian arranged numbers in a triangle to show how to expand powers of a sum."}
+    why: {en: "For a cube, the row reads 1, 3, 3, 1."}
+    status: accepted
+    weight: 2
+    src: [jia]
   - id: khayyam
     short: {en: "Khayyam", fa: "خیام"}
     lane: math
@@ -688,6 +1081,34 @@ moments:
     status: accepted
     weight: 2
     src: [mt-shenkua, aaas-shenkuo, shen]
+  - id: latin-elements
+    english_only: true
+    short: {en: "Latin geometry"}
+    lane: sharing
+    year: 1120
+    about: true
+    who: {en: "Adelard of Bath"}
+    kind: person
+    person: null
+    what: {en: "Adelard translated Euclid’s Elements from Arabic into Latin."}
+    why: {en: "A surviving copy shows how Arabic texts carried Greek mathematics to Latin readers."}
+    status: accepted
+    weight: 2
+    src: [greek]
+  - id: fibonacci
+    english_only: true
+    short: {en: "Fibonacci"}
+    lane: math
+    year: 1202
+    who: {en: "Leonardo of Pisa"}
+    kind: person
+    person: null
+    place: {en: "Mediterranean"}
+    what: {en: "In his Book of Calculation, Fibonacci explained how to use the nine Indian digits and zero."}
+    why: {en: "He drew on the mathematics he learned in Béjaïa in North Africa."}
+    status: accepted
+    weight: 2
+    src: [fibonacci, pisa]
   - id: nafis
     short: {en: "Ibn al-Nafis", fa: "ابن نفیس"}
     lane: life
@@ -719,6 +1140,50 @@ moments:
     status: accepted
     weight: 1
     src: [mt-tusi]
+  - id: yang
+    english_only: true
+    short: {en: "Yang Hui"}
+    lane: sharing
+    year: 1261
+    who: {en: "Yang Hui"}
+    kind: person
+    person: null
+    place: {en: "China"}
+    what: {en: "Yang Hui explained Jia Xian’s mathematical methods in a commentary."}
+    why: {en: "His book preserves an earlier way of calculating with a triangle of numbers."}
+    status: accepted
+    weight: 2
+    src: [jia]
+  - id: ife
+    english_only: true
+    short: {en: "Ife brass"}
+    lane: matter
+    year: 1375
+    about: true
+    when: {en: "Probably the 1300s or early 1400s"}
+    who: {en: "Brass casters of Ife"}
+    kind: people
+    person: null
+    place: {en: "Ife, Nigeria"}
+    what: {en: "Metalworkers cast a ruler’s head in brass."}
+    why: {en: "The head preserves the fine detail that skilled casters could achieve."}
+    status: accepted
+    weight: 2
+    src: [ife, casting, guinea]
+  - id: jikji
+    english_only: true
+    short: {en: "Metal type"}
+    lane: sharing
+    year: 1377
+    who: {en: "Printers at Heungdeok Temple"}
+    kind: people
+    person: null
+    place: {en: "Cheongju, Korea"}
+    what: {en: "The printers used movable metal letters to make a book known as Jikji."}
+    why: {en: "A surviving volume shows how Korean printers put metal type to work."}
+    status: accepted
+    weight: 2
+    src: [jikji]
   - id: inka-quipu
     short: {en: "Inka quipu", fa: "کیپوی اینکا"}
     lane: math
@@ -735,6 +1200,49 @@ moments:
     status: accepted
     weight: 2
     src: [quipu]
+  - id: madhava
+    english_only: true
+    short: {en: "Madhava"}
+    lane: math
+    year: 1400
+    about: true
+    who: {en: "Madhava of Sangamagrama"}
+    kind: person
+    person: null
+    place: {en: "Kerala, India"}
+    what: {en: "Madhava showed how to calculate π by adding and subtracting an endless sequence of fractions."}
+    why: {en: "Stopping after a finite number of terms gave an estimate."}
+    status: accepted
+    weight: 2
+    src: [madhava, pi-dates]
+  - id: kashi
+    english_only: true
+    short: {en: "Al-Kashi"}
+    lane: math
+    year: 1424
+    who: {en: "Jamshid al-Kashi"}
+    kind: person
+    person: null
+    place: {en: "Samarkand"}
+    what: {en: "Al-Kashi calculated twice π and wrote the result to sixteen decimal places."}
+    why: {en: "He could express the same result in base sixty and base ten."}
+    status: accepted
+    weight: 2
+    src: [kashi, kashi-polygons]
+  - id: print-elements
+    english_only: true
+    short: {en: "Euclid in print"}
+    lane: sharing
+    year: 1482
+    who: {en: "Erhard Ratdolt"}
+    kind: person
+    person: null
+    place: {en: "Venice"}
+    what: {en: "Ratdolt printed the version of Euclid’s Elements prepared by Campanus."}
+    why: {en: "A press could reproduce a whole collection of geometric proofs."}
+    status: accepted
+    weight: 2
+    src: [campanus]
   # ---- 1500 to 1800 ---------------------------------------------------------------------------------------------------
   - id: benin-plaques
     short: {en: "Benin plaques", fa: "لوح‌های بنین"}
@@ -766,6 +1274,36 @@ moments:
     status_note: {en: "An unsigned preface, added by another hand, said it was only a way to calculate.", fa: "دیباچه‌ای بی‌امضا، افزودهٔ کسی دیگر، می‌گفت این فقط روشی برای محاسبه است."}
     weight: 1
     src: [mt-copernicus]
+  - id: variolation
+    english_only: true
+    short: {en: "Smallpox records"}
+    lane: life
+    year: 1550
+    about: true
+    when: {en: "Mid-1500s"}
+    who: {en: "Chinese accounts of smallpox prevention"}
+    kind: record
+    person: null
+    place: {en: "China"}
+    what: {en: "Writers described attempts to protect people against smallpox by exposing them to the disease."}
+    why: {en: "The practice, called variolation, carried a risk of serious illness."}
+    status: accepted
+    weight: 2
+    src: [vaccination]
+  - id: gilbert
+    english_only: true
+    short: {en: "Gilbert"}
+    lane: earth
+    year: 1600
+    who: {en: "William Gilbert"}
+    kind: person
+    person: null
+    place: {en: "England"}
+    what: {en: "Gilbert argued that Earth itself acts like a giant magnet."}
+    why: {en: "A compass needle could reveal something about the whole planet."}
+    status: accepted
+    weight: 2
+    src: [gilbert]
   - id: konso
     short: {en: "Konso terraces", fa: "کشت پلکانی کونسو"}
     lane: earth
@@ -781,6 +1319,20 @@ moments:
     status: accepted
     weight: 2
     src: [konso]
+  - id: chinese-elements
+    english_only: true
+    short: {en: "Chinese geometry"}
+    lane: sharing
+    year: 1607
+    who: {en: "Xu Guangqi and Matteo Ricci"}
+    kind: people
+    person: null
+    place: {en: "China"}
+    what: {en: "Xu and Ricci translated the first six books of Euclid’s Elements into Chinese."}
+    why: {en: "Their readers included Li Shanlan, who later helped translate the rest."}
+    status: accepted
+    weight: 2
+    src: [li]
   - id: kepler
     short: {en: "Kepler", fa: "کپلر"}
     lane: sky
@@ -838,6 +1390,49 @@ moments:
     status: accepted
     weight: 1
     src: [rs-philtrans]
+  - id: steno
+    english_only: true
+    short: {en: "Steno"}
+    lane: earth
+    year: 1665
+    about: true
+    when: {en: "Mid-1600s"}
+    who: {en: "Nicolas Steno"}
+    kind: person
+    person: null
+    what: {en: "Steno reasoned that sediment usually settles in horizontal layers."}
+    why: {en: "Tilted beds of rock must have moved after they formed."}
+    status: accepted
+    weight: 2
+    src: [layers]
+  - id: microbes
+    english_only: true
+    short: {en: "Leeuwenhoek"}
+    lane: life
+    year: 1676
+    who: {en: "Antoni van Leeuwenhoek"}
+    kind: person
+    person: null
+    place: {en: "Delft, Netherlands"}
+    what: {en: "Leeuwenhoek reported seeing tiny living things in water under his microscope."}
+    why: {en: "Others could look for the same creatures and test his report."}
+    status: accepted
+    weight: 2
+    src: [letter, observation]
+  - id: verification
+    english_only: true
+    short: {en: "A public check"}
+    lane: sharing
+    year: 1677
+    who: {en: "The Royal Society"}
+    kind: people
+    person: null
+    place: {en: "London"}
+    what: {en: "The society printed an account of Leeuwenhoek’s observations of microscopic life."}
+    why: {en: "Robert Hooke’s own observations helped resolve doubts about the report."}
+    status: accepted
+    weight: 2
+    src: [observation, letter]
   - id: newton
     short: {en: "Newton", fa: "نیوتن"}
     lane: sky
@@ -867,6 +1462,36 @@ moments:
     status: accepted
     weight: 2
     src: [timbuktu, loc]
+  - id: primer
+    english_only: true
+    short: {en: "Arithmetic lessons"}
+    lane: sharing
+    year: 1750
+    about: true
+    when: {en: "18th century"}
+    who: {en: "Al-Rasmuki"}
+    kind: person
+    person: null
+    place: {en: "Timbuktu and North Africa"}
+    what: {en: "Al-Rasmuki used charts and worked problems to explain an earlier arithmetic text."}
+    why: {en: "Students in Timbuktu and across North Africa used it to learn the four rules of arithmetic."}
+    status: accepted
+    weight: 2
+    src: [loc]
+  - id: committee
+    english_only: true
+    short: {en: "Selecting papers"}
+    lane: sharing
+    year: 1752
+    who: {en: "The Royal Society"}
+    kind: people
+    person: null
+    place: {en: "London"}
+    what: {en: "A committee of 21 took on the job of choosing papers for Philosophical Transactions."}
+    why: {en: "Responsibility for choosing articles now rested with a group."}
+    status: accepted
+    weight: 2
+    src: [rs-philtrans]
   - id: chatelet
     short: {en: "du Chatelet", fa: "دو شاتله"}
     lane: sky
@@ -881,6 +1506,34 @@ moments:
     status: accepted
     weight: 2
     src: [mt-chatelet]
+  - id: priestley
+    english_only: true
+    short: {en: "Priestley"}
+    lane: matter
+    year: 1774
+    who: {en: "Joseph Priestley"}
+    kind: person
+    person: null
+    place: {en: "England"}
+    what: {en: "Priestley isolated oxygen and explained it in terms of a substance called phlogiston."}
+    why: {en: "Other chemists could repeat the experiment and question his explanation."}
+    status: replaced
+    weight: 2
+    src: [oxygen]
+  - id: hutton
+    english_only: true
+    short: {en: "Hutton"}
+    lane: earth
+    year: 1788
+    who: {en: "James Hutton"}
+    kind: person
+    person: null
+    place: {en: "Siccar Point, Scotland"}
+    what: {en: "Hutton saw younger sandstone resting on the tilted edges of older rock."}
+    why: {en: "The older layers had time to tilt and wear down before new sand covered them."}
+    status: accepted
+    weight: 2
+    src: [hutton, strata-scotland]
   - id: lavoisier
     short: {en: "Lavoisier", fa: "لاووازیه"}
     lane: matter
@@ -895,7 +1548,104 @@ moments:
     status: accepted
     weight: 1
     src: [shi-lavoisier]
+  - id: jenner
+    english_only: true
+    short: {en: "Jenner"}
+    lane: life
+    year: 1796
+    who: {en: "Edward Jenner"}
+    kind: person
+    person: null
+    place: {en: "England"}
+    what: {en: "Jenner showed that exposure to cowpox could protect against smallpox."}
+    why: {en: "Cowpox offered a less dangerous way to gain protection."}
+    status: accepted
+    weight: 2
+    src: [vaccination]
   # ---- 1800 to 1900 ---------------------------------------------------------------------------------------------------
+  - id: dalton
+    english_only: true
+    short: {en: "Dalton"}
+    lane: matter
+    year: 1808
+    who: {en: "John Dalton"}
+    kind: person
+    person: null
+    place: {en: "England"}
+    what: {en: "Dalton described matter as atoms with different weights."}
+    why: {en: "The proportions of elements in compounds gave him a way to estimate those weights."}
+    status: accepted
+    weight: 2
+    src: [dalton]
+  - id: smith
+    english_only: true
+    short: {en: "Smith’s map"}
+    lane: earth
+    year: 1815
+    who: {en: "William Smith"}
+    kind: person
+    person: null
+    place: {en: "Britain"}
+    what: {en: "Smith mapped rock layers across England, Wales and part of Scotland."}
+    why: {en: "Characteristic fossils helped him recognise the same layer in distant places."}
+    status: accepted
+    weight: 2
+    src: [smith, time, strata]
+  - id: difference
+    english_only: true
+    short: {en: "Difference Engine"}
+    lane: math
+    year: 1821
+    who: {en: "Charles Babbage"}
+    kind: person
+    person: null
+    place: {en: "England"}
+    what: {en: "Babbage began designing a machine to calculate tables of numbers and print them."}
+    why: {en: "Printing directly would remove a chance to copy a number incorrectly."}
+    status: accepted
+    weight: 2
+    src: [engines]
+  - id: fourier
+    english_only: true
+    short: {en: "Fourier"}
+    lane: earth
+    year: 1824
+    who: {en: "Joseph Fourier"}
+    kind: person
+    person: null
+    what: {en: "Fourier argued that Earth would be much colder without its atmosphere."}
+    why: {en: "His proposal raised a question about how air keeps the surface warm."}
+    status: accepted
+    weight: 2
+    src: [climate]
+  - id: referees
+    english_only: true
+    short: {en: "Referee reports"}
+    lane: sharing
+    year: 1831
+    who: {en: "The Royal Society"}
+    kind: people
+    person: null
+    place: {en: "London"}
+    what: {en: "The society gave its committee the option to seek written assessments of papers."}
+    why: {en: "Editors could ask specialists to judge a study before publication."}
+    status: accepted
+    weight: 2
+    src: [reports]
+  - id: analytical
+    english_only: true
+    short: {en: "Analytical Engine"}
+    lane: math
+    year: 1834
+    who: {en: "Charles Babbage"}
+    kind: person
+    person: null
+    place: {en: "England"}
+    what: {en: "Babbage proposed a machine that could follow different sets of instructions."}
+    why: {en: "Changing the program would change the problem it solved."}
+    status: accepted
+    weight: 2
+    src: [babbage]
   - id: lovelace
     short: {en: "Lovelace", fa: "لاولیس"}
     lane: math
@@ -925,6 +1675,34 @@ moments:
     status_note: {en: "Colleagues refused to believe they were causing the deaths. He died in an asylum in 1865; his findings were accepted only after his death.", fa: "همکارانش باور نمی‌کردند که خودشان سببِ مرگ‌ها هستند. در ۱۸۶۵ در آسایشگاهی درگذشت؛ یافته‌هایش فقط پس از مرگش پذیرفته شد."}
     weight: 1
     src: [shi-semmelweis]
+  - id: foote
+    english_only: true
+    short: {en: "Foote"}
+    lane: earth
+    year: 1856
+    who: {en: "Eunice Foote"}
+    kind: person
+    person: null
+    place: {en: "United States"}
+    what: {en: "Foote found that a container of carbon dioxide heated up strongly in sunlight."}
+    why: {en: "She suggested that an atmosphere richer in this gas could mean a warmer Earth."}
+    status: accepted
+    weight: 2
+    src: [foote]
+  - id: remaining
+    english_only: true
+    short: {en: "Completing Euclid"}
+    lane: sharing
+    year: 1857
+    who: {en: "Li Shanlan and Alexander Wylie"}
+    kind: people
+    person: null
+    place: {en: "China"}
+    what: {en: "Li and Wylie published a Chinese translation of the remaining nine books of the Elements."}
+    why: {en: "Chinese readers could now study the whole collection."}
+    status: accepted
+    weight: 2
+    src: [translation, li]
   - id: darwin
     short: {en: "Darwin, Wallace", fa: "داروین، والاس"}
     lane: life
@@ -940,6 +1718,19 @@ moments:
     status_note: {en: "It provoked outrage from some members of the Church of England.", fa: "خشمِ برخی از اعضای کلیسای انگلستان را برانگیخت."}
     weight: 1
     src: [nhm-darwin, linnean]
+  - id: tyndall
+    english_only: true
+    short: {en: "Tyndall"}
+    lane: earth
+    year: 1859
+    who: {en: "John Tyndall"}
+    kind: person
+    person: null
+    what: {en: "Tyndall showed that some gases absorb invisible heat radiation."}
+    why: {en: "Changing the mixture of gases could change how much heat escapes."}
+    status: accepted
+    weight: 2
+    src: [climate, foote]
   - id: maxwell
     short: {en: "Maxwell", fa: "ماکسول"}
     lane: sky
@@ -985,6 +1776,20 @@ moments:
     status: accepted
     weight: 1
     src: [sn-mendeleev, springer-mendeleev]
+  - id: gallium
+    english_only: true
+    short: {en: "Gallium"}
+    lane: matter
+    year: 1875
+    who: {en: "Paul-Émile Lecoq de Boisbaudran"}
+    kind: person
+    person: null
+    place: {en: "Paris, France"}
+    what: {en: "A violet line in the light from a sample revealed the element gallium."}
+    why: {en: "Its properties tested a prediction Mendeleev made from a gap in his table."}
+    status: accepted
+    weight: 2
+    src: [gallium]
   - id: michelson-morley
     short: {en: "Michelson, Morley", fa: "مایکلسون، مورلی"}
     lane: sky
@@ -1000,6 +1805,33 @@ moments:
     status_note: {en: "The ether itself is the idea that was replaced: in 1905 Einstein's special relativity did without it.", fa: "ایده‌ای که کنار رفت خودِ اِتِر است: در ۱۹۰۵ نسبیتِ خاصِ اینشتین بدونِ آن کار کرد."}
     weight: 2
     src: [aps-mm]
+  - id: arrhenius
+    english_only: true
+    short: {en: "Arrhenius"}
+    lane: earth
+    year: 1896
+    who: {en: "Svante Arrhenius"}
+    kind: person
+    person: null
+    what: {en: "Arrhenius calculated how a rise in atmospheric carbon dioxide could warm Earth."}
+    why: {en: "Researchers now had an estimate they could refine."}
+    status: accepted
+    weight: 2
+    src: [climate]
+  - id: electron
+    english_only: true
+    short: {en: "The electron"}
+    lane: matter
+    year: 1897
+    who: {en: "J. J. Thomson"}
+    kind: person
+    person: null
+    place: {en: "England"}
+    what: {en: "Thomson found evidence for a tiny particle called the electron."}
+    why: {en: "Atoms had smaller parts."}
+    status: accepted
+    weight: 2
+    src: [atom]
   - id: curie
     short: {en: "Marie Curie", fa: "ماری کوری"}
     lane: matter
@@ -1013,8 +1845,90 @@ moments:
     why: {en: "In 1903 she was the first woman to receive a Nobel Prize; at first only her husband and Becquerel had been proposed. She is the only person with Nobel Prizes in two sciences.", fa: "در ۱۹۰۳ نخستین زنی بود که جایزهٔ نوبل گرفت؛ در آغاز فقط همسرش و بکرل پیشنهاد شده بودند. او تنها کسی است که در دو رشتهٔ علمی نوبل گرفته است."}
     status: accepted
     weight: 1
-    src: [nobel-curie, nobel-curie-women]
+    src: [nobel-curie, nobel-curie-women, becquerel]
   # ---- 1900 to today --------------------------------------------------------------------------------------------------
+  - id: oldham
+    english_only: true
+    short: {en: "Oldham"}
+    lane: earth
+    year: 1906
+    who: {en: "Richard Oldham"}
+    kind: person
+    person: null
+    what: {en: "Oldham found evidence of a distinct core inside Earth in earthquake records."}
+    why: {en: "Waves from earthquakes could reveal hidden layers deep below the surface."}
+    status: accepted
+    weight: 2
+    src: [core]
+  - id: boltwood
+    english_only: true
+    short: {en: "Boltwood"}
+    lane: earth
+    year: 1907
+    who: {en: "Bertram Boltwood"}
+    kind: person
+    person: null
+    place: {en: "Yale University"}
+    what: {en: "Boltwood published ages for rocks based on radioactivity."}
+    why: {en: "Radioactive decay offered a clock for geological time."}
+    status: accepted
+    weight: 2
+    src: [clock]
+  - id: chagas
+    english_only: true
+    short: {en: "Chagas"}
+    lane: life
+    year: 1909
+    who: {en: "Carlos Chagas"}
+    kind: person
+    person: carlos-chagas
+    place: {en: "Lassance, Brazil"}
+    what: {en: "Chagas used a microscope to find a parasite in the blood of a child with a fever."}
+    why: {en: "The observation linked the parasite to a human disease."}
+    status: accepted
+    weight: 2
+    src: [chagas, trypanosome]
+  - id: nucleus
+    english_only: true
+    short: {en: "The nucleus"}
+    lane: matter
+    year: 1911
+    who: {en: "Ernest Rutherford"}
+    kind: person
+    person: null
+    place: {en: "England"}
+    what: {en: "Rutherford concluded that most of an atom’s mass sits in its tiny centre."}
+    why: {en: "A model of the atom had to explain how electrons fit around this nucleus."}
+    status: accepted
+    weight: 2
+    src: [atom]
+  - id: diffraction
+    english_only: true
+    short: {en: "X-ray patterns"}
+    lane: matter
+    year: 1912
+    who: {en: "Max von Laue and colleagues"}
+    kind: people
+    person: null
+    what: {en: "The team found that a crystal scatters X-rays into a pattern of spots."}
+    why: {en: "The pattern carries clues to how atoms line up inside the crystal."}
+    status: accepted
+    weight: 2
+    src: [diffraction]
+  - id: leavitt
+    english_only: true
+    short: {en: "Leavitt"}
+    lane: sky
+    year: 1912
+    who: {en: "Henrietta Swan Leavitt"}
+    kind: person
+    person: null
+    place: {en: "United States"}
+    what: {en: "Leavitt showed that Cepheid stars with longer cycles shine more brightly."}
+    why: {en: "Timing a star’s pulses gave astronomers a way to estimate its distance."}
+    status: accepted
+    weight: 2
+    src: [cepheids]
   - id: wegener
     short: {en: "Wegener", fa: "وگنر"}
     lane: earth
@@ -1030,6 +1944,19 @@ moments:
     status_note: {en: "Met with scepticism: critics said the forces he named were far too weak to move continents.", fa: "با تردید روبه‌رو شد: منتقدان می‌گفتند نیروهایی که او نام می‌برد برای جابه‌جا کردنِ قاره بسیار ضعیف است."}
     weight: 1
     src: [aps-wegener, ucmp-wegener]
+  - id: moseley
+    english_only: true
+    short: {en: "Moseley"}
+    lane: matter
+    year: 1913
+    who: {en: "Henry Moseley"}
+    kind: person
+    person: null
+    what: {en: "Moseley measured the X-rays that different elements give off."}
+    why: {en: "The measurements showed how to put the elements in order by atomic number."}
+    status: accepted
+    weight: 2
+    src: [rsc]
   - id: einstein
     short: {en: "Einstein", fa: "اینشتین"}
     lane: sky
@@ -1060,6 +1987,46 @@ moments:
     status: accepted
     weight: 1
     src: [mt-noether]
+  - id: waves
+    english_only: true
+    short: {en: "Gravitational waves"}
+    lane: sky
+    year: 1916
+    who: {en: "Albert Einstein"}
+    kind: person
+    person: null
+    what: {en: "Einstein predicted that disturbances in gravity could travel as waves."}
+    why: {en: "Astronomers could look for a loss of energy as two stars orbited each other."}
+    status: accepted
+    weight: 2
+    src: [ligo-history]
+  - id: andromeda
+    english_only: true
+    short: {en: "Andromeda"}
+    lane: sky
+    year: 1923
+    who: {en: "Edwin Hubble"}
+    kind: person
+    person: null
+    place: {en: "Mount Wilson, California"}
+    what: {en: "Hubble identified a star in Andromeda that brightened and faded in a regular cycle."}
+    why: {en: "Its distance placed Andromeda beyond the Milky Way."}
+    status: accepted
+    weight: 2
+    src: [hubble, andromeda]
+  - id: recession
+    english_only: true
+    short: {en: "Galaxy speeds"}
+    lane: sky
+    year: 1929
+    who: {en: "Edwin Hubble"}
+    kind: person
+    person: null
+    what: {en: "Hubble reported that more distant galaxies generally recede faster."}
+    why: {en: "The pattern was evidence that the universe expands."}
+    status: accepted
+    weight: 2
+    src: [expansion, redshift]
   - id: chandrasekhar
     short: {en: "Chandrasekhar", fa: "چاندراسخار"}
     lane: sky
@@ -1076,6 +2043,20 @@ moments:
     later: {year: 1983, en: "Nobel Prize, 1983", fa: "جایزهٔ نوبل، ۱۹۸۳"}
     weight: 2
     src: [mt-chandrasekhar]
+  - id: lehmann
+    english_only: true
+    short: {en: "Lehmann"}
+    lane: earth
+    year: 1936
+    who: {en: "Inge Lehmann"}
+    kind: person
+    person: null
+    place: {en: "Denmark"}
+    what: {en: "Lehmann proposed a solid inner core inside Earth’s liquid outer core."}
+    why: {en: "This extra boundary helped explain earthquake waves that arrived where few were expected."}
+    status: accepted
+    weight: 2
+    src: [lehmann]
   - id: turing
     short: {en: "Turing", fa: "تورینگ"}
     lane: math
@@ -1105,6 +2086,62 @@ moments:
     status_note: {en: "Hahn's own report of January 1939 did not list her as a co-author.", fa: "گزارشِ خودِ هان در ژانویهٔ ۱۹۳۹ نامِ او را در میانِ نویسندگان نیاورد."}
     weight: 1
     src: [aps-meitner, nobel-hahn]
+  - id: heredity
+    english_only: true
+    short: {en: "DNA and heredity"}
+    lane: life
+    year: 1944
+    who: {en: "Oswald Avery, Colin MacLeod and Maclyn McCarty"}
+    kind: people
+    person: null
+    what: {en: "The team identified DNA as the material that passed a trait between bacteria."}
+    why: {en: "This gave researchers a specific molecule to study to understand inheritance."}
+    status: accepted
+    weight: 2
+    src: [transforming, genetics]
+  - id: hodgkin
+    english_only: true
+    short: {en: "Hodgkin"}
+    lane: matter
+    year: 1945
+    about: true
+    who: {en: "Dorothy Crowfoot Hodgkin"}
+    kind: person
+    person: null
+    place: {en: "Oxford, England"}
+    what: {en: "Hodgkin used X-rays to work out how atoms fit together in penicillin."}
+    why: {en: "The resulting model showed the shape of the antibiotic molecule."}
+    status: accepted
+    weight: 2
+    src: [penicillin, hodgkin]
+  - id: eniac
+    english_only: true
+    short: {en: "ENIAC programmers"}
+    lane: math
+    year: 1946
+    who: {en: "The six women who programmed ENIAC"}
+    kind: people
+    person: null
+    place: {en: "University of Pennsylvania"}
+    what: {en: "Six women programmed ENIAC for the US Army."}
+    why: {en: "Its public unveiling left their contribution unmentioned."}
+    status: overlooked
+    weight: 2
+    src: [eniac, army]
+  - id: machine-pi
+    english_only: true
+    short: {en: "ENIAC and π"}
+    lane: math
+    year: 1949
+    who: {en: "The ENIAC computing team"}
+    kind: people
+    person: null
+    place: {en: "United States"}
+    what: {en: "ENIAC calculated more than 2,000 decimal places of π in nearly three days."}
+    why: {en: "A familiar mathematical problem now measured what a computer could do."}
+    status: accepted
+    weight: 2
+    src: [pi-machine]
   - id: mcclintock
     short: {en: "McClintock", fa: "مک‌کلینتاک"}
     to: 1951
@@ -1152,6 +2189,33 @@ moments:
     status_note: {en: "Dismissed at first by her own colleague, then confirmed by the earthquake data.", fa: "ابتدا همکارِ خودش آن را رد کرد، سپس داده‌های زمین‌لرزه تأییدش کرد."}
     weight: 1
     src: [aip-tharp, maps]
+  - id: helix
+    english_only: true
+    short: {en: "Double helix"}
+    lane: life
+    year: 1953
+    who: {en: "James Watson and Francis Crick"}
+    kind: people
+    person: null
+    place: {en: "Cambridge, England"}
+    what: {en: "Watson and Crick proposed that DNA has two strands twisted around each other."}
+    why: {en: "Their model had to fit the X-ray evidence from Franklin and Gosling."}
+    status: accepted
+    weight: 2
+    src: [helix, kcl-franklin-dna]
+  - id: patterson
+    english_only: true
+    short: {en: "Patterson"}
+    lane: earth
+    year: 1956
+    who: {en: "Clair Patterson"}
+    kind: person
+    person: null
+    what: {en: "Patterson used lead in a meteorite to estimate Earth’s age at about 4.55 billion years."}
+    why: {en: "Meteorites preserve evidence from the time Earth formed."}
+    status: accepted
+    weight: 2
+    src: [time]
   - id: wu
     short: {en: "Wu", fa: "وو"}
     lane: sky
@@ -1166,6 +2230,20 @@ moments:
     status: overlooked
     weight: 2
     src: [nist-wu, aps-wu]
+  - id: keeling
+    english_only: true
+    short: {en: "Keeling"}
+    lane: earth
+    year: 1958
+    who: {en: "Charles David Keeling"}
+    kind: person
+    person: null
+    place: {en: "Mauna Loa, Hawaiʻi"}
+    what: {en: "Keeling began a long series of measurements of carbon dioxide in the air."}
+    why: {en: "The record revealed a steady rise beneath the seasonal ups and downs."}
+    status: accepted
+    weight: 2
+    src: [keeling]
   - id: seafloor
     short: {en: "Sea-floor spreading", fa: "گسترشِ کفِ دریا"}
     to: 1966
@@ -1182,6 +2260,49 @@ moments:
     status: accepted
     weight: 1
     src: [amnh-hess, pbs-vine, columbia-tectonics, princeton-hess, cambridge-vine]
+  - id: climate-model
+    english_only: true
+    short: {en: "A climate model"}
+    lane: earth
+    year: 1967
+    who: {en: "Syukuro Manabe and Richard Wetherald"}
+    kind: people
+    person: null
+    what: {en: "They calculated how the atmosphere would warm if carbon dioxide doubled."}
+    why: {en: "Their model let them test how assumptions about moisture changed the answer."}
+    status: accepted
+    weight: 2
+    src: [model]
+  - id: pulsar
+    english_only: true
+    short: {en: "Pulsars"}
+    lane: sky
+    year: 1967
+    who: {en: "Jocelyn Bell Burnell"}
+    kind: person
+    person: null
+    place: {en: "Cambridge, England"}
+    what: {en: "Bell Burnell spotted a radio signal repeating at remarkably regular intervals."}
+    why: {en: "The pulses came from a rapidly spinning neutron star."}
+    status: accepted
+    weight: 2
+    src: [bell]
+  - id: drilling
+    english_only: true
+    short: {en: "Ocean drilling"}
+    lane: earth
+    year: 1968
+    to: 1969
+    when: {en: "1968–1969"}
+    who: {en: "The Glomar Challenger expedition"}
+    kind: people
+    person: null
+    place: {en: "South Atlantic"}
+    what: {en: "Scientists drilled into the seabed on both sides of the Mid-Atlantic Ridge."}
+    why: {en: "The rocks grew older with distance from the ridge, just as sea-floor spreading predicted."}
+    status: accepted
+    weight: 2
+    src: [spreading]
   - id: tu
     short: {en: "Tu Youyou", fa: "تو یویو"}
     lane: life
@@ -1195,7 +2316,75 @@ moments:
     why: {en: "An old text, read again with a new question. Nobel Prize 2015, without a doctorate or training abroad.", fa: "متنی کهن که با پرسشی تازه دوباره خوانده شد. جایزهٔ نوبلِ ۲۰۱۵، بدونِ دکترا یا تحصیل در خارج."}
     status: accepted
     weight: 1
-    src: [pmc-tu, nobel-tu-women]
+    src: [pmc-tu, nobel-tu-women, tu-lecture]
+  - id: binary
+    english_only: true
+    short: {en: "A binary pulsar"}
+    lane: sky
+    year: 1974
+    who: {en: "Russell Hulse and Joseph Taylor"}
+    kind: people
+    person: null
+    what: {en: "They discovered a pulsar orbiting another star."}
+    why: {en: "Changes in the orbit later gave indirect evidence for gravitational waves."}
+    status: accepted
+    weight: 2
+    src: [ligo-history]
+  - id: whittingham
+    english_only: true
+    short: {en: "Lithium cells"}
+    lane: matter
+    year: 1975
+    about: true
+    when: {en: "1970s"}
+    who: {en: "Stanley Whittingham"}
+    kind: person
+    person: null
+    what: {en: "Whittingham made a battery with layers of material that could hold lithium ions."}
+    why: {en: "The ions could move in and out as the battery charged and discharged."}
+    status: accepted
+    weight: 2
+    src: [lithium]
+  - id: sequencing
+    english_only: true
+    short: {en: "Reading DNA"}
+    lane: life
+    year: 1977
+    who: {en: "Frederick Sanger and colleagues"}
+    kind: people
+    person: null
+    what: {en: "The team developed a way to read the order of the chemical letters in DNA."}
+    why: {en: "Researchers could now compare sequences letter by letter."}
+    status: accepted
+    weight: 2
+    src: [sequencing, genetics, pairing]
+  - id: eradication
+    english_only: true
+    short: {en: "Smallpox ends"}
+    lane: life
+    year: 1980
+    who: {en: "World Health Organization"}
+    kind: people
+    person: null
+    place: {en: "Worldwide"}
+    what: {en: "The WHO declared smallpox eradicated."}
+    why: {en: "Three years had passed since the last known natural case in Somalia."}
+    status: accepted
+    weight: 2
+    src: [eradication, vaccination]
+  - id: goodenough
+    english_only: true
+    short: {en: "Higher voltage"}
+    lane: matter
+    year: 1980
+    who: {en: "John Goodenough"}
+    kind: person
+    person: null
+    what: {en: "Goodenough showed that a cobalt compound could raise the voltage of a lithium battery."}
+    why: {en: "The new material doubled the voltage available from the cell."}
+    status: accepted
+    weight: 2
+    src: [lithium, voltage]
   - id: hpylori
     short: {en: "Marshall, Warren", fa: "مارشال، وارن"}
     lane: life
@@ -1205,13 +2394,41 @@ moments:
     kind: people
     person: null
     place: {en: "Perth, Australia", fa: "پرت، استرالیا"}
-    what: {en: "They found that stomach ulcers are caused by an infection with a bacterium, Helicobacter pylori.", fa: "دریافتند که زخمِ معده از عفونت با باکتری‌ای به نامِ هلیکوباکتر پیلوری پدید می‌آید."}
-    why: {en: "In 1982 stress and lifestyle were held to be the main causes. Today an ulcer is cured with a short course of antibiotics.", fa: "در ۱۹۸۲ استرس و سبکِ زندگی علتِ اصلی شمرده می‌شد. امروز زخمِ معده با یک دورهٔ کوتاهِ آنتی‌بیوتیک درمان می‌شود."}
+    what: {en: "They linked many stomach ulcers to infection with a bacterium called Helicobacter pylori.", fa: "دریافتند که زخمِ معده از عفونت با باکتری‌ای به نامِ هلیکوباکتر پیلوری پدید می‌آید."}
+    why: {en: "The finding challenged the view that stress and lifestyle were the main causes of ulcers.", fa: "در ۱۹۸۲ استرس و سبکِ زندگی علتِ اصلی شمرده می‌شد. امروز زخمِ معده با یک دورهٔ کوتاهِ آنتی‌بیوتیک درمان می‌شود."}
     status: doubted
     status_note: {en: "The Nobel committee: they 'challenged prevailing dogmas'.", fa: "به گفتهٔ کمیتهٔ نوبل، آن‌ها «جزم‌های رایج را به چالش کشیدند»."}
     later: {year: 2005, en: "Nobel Prize, 2005", fa: "جایزهٔ نوبل، ۲۰۰۵"}
     weight: 2
-    src: [nobel-hpylori]
+    src: [nobel-hpylori, warren, ulcers]
+  - id: yoshino
+    english_only: true
+    short: {en: "Yoshino"}
+    lane: matter
+    year: 1985
+    who: {en: "Akira Yoshino"}
+    kind: person
+    person: null
+    place: {en: "Japan"}
+    what: {en: "Yoshino made a rechargeable cell that stored lithium ions in carbon at one end."}
+    why: {en: "Replacing reactive lithium metal helped make the battery practical."}
+    status: accepted
+    weight: 2
+    src: [lithium]
+  - id: browser
+    english_only: true
+    short: {en: "The first browser"}
+    lane: sharing
+    year: 1990
+    who: {en: "Tim Berners-Lee"}
+    kind: person
+    person: tim-berners-lee
+    place: {en: "CERN"}
+    what: {en: "Berners-Lee got a web browser and server working together."}
+    why: {en: "Researchers at different institutions needed a way to share information."}
+    status: accepted
+    weight: 2
+    src: [browser]
   - id: arxiv
     short: {en: "arXiv", fa: "آرکایو"}
     lane: sharing
@@ -1240,6 +2457,47 @@ moments:
     status: accepted
     weight: 1
     src: [cern-licensing-web]
+  - id: budapest
+    english_only: true
+    short: {en: "Open access"}
+    lane: sharing
+    year: 2002
+    who: {en: "Budapest Open Access Initiative"}
+    kind: people
+    person: null
+    place: {en: "Budapest, Hungary"}
+    what: {en: "The initiative called for free online access to research articles."}
+    why: {en: "Authors could share papers in archives or publish in open journals."}
+    status: accepted
+    weight: 2
+    src: [access]
+  - id: genome
+    english_only: true
+    short: {en: "Human genome"}
+    lane: life
+    year: 2003
+    who: {en: "Human Genome Project"}
+    kind: people
+    person: null
+    place: {en: "International"}
+    what: {en: "The project finished with a reference sequence covering most of the human genome."}
+    why: {en: "Long stretches of repeated letters still left gaps."}
+    status: accepted
+    weight: 2
+    src: [gaps, genome]
+  - id: registered
+    english_only: true
+    short: {en: "Registered Reports"}
+    lane: sharing
+    year: 2013
+    who: {en: "The journal Cortex"}
+    kind: people
+    person: null
+    what: {en: "The journal began reviewing study plans before researchers collected the main data."}
+    why: {en: "Editors could agree to publish a well-designed study regardless of its results."}
+    status: accepted
+    weight: 2
+    src: [registered, review]
   - id: mirzakhani
     short: {en: "Mirzakhani", fa: "میرزاخانی"}
     lane: math
@@ -1254,6 +2512,20 @@ moments:
     status: accepted
     weight: 1
     src: [stanford-mirzakhani, pt-mirzakhani]
+  - id: ligo
+    english_only: true
+    short: {en: "LIGO"}
+    lane: sky
+    year: 2015
+    who: {en: "The LIGO team"}
+    kind: people
+    person: null
+    place: {en: "United States"}
+    what: {en: "Two detectors recorded waves from a pair of merging black holes."}
+    why: {en: "The signal revealed the final moments of the merger."}
+    status: accepted
+    weight: 2
+    src: [ligo]
   - id: osc
     short: {en: "100 studies repeated", fa: "تکرارِ ۱۰۰ پژوهش"}
     lane: sharing
@@ -1268,6 +2540,159 @@ moments:
     status: accepted
     weight: 1
     src: [osc-2015, sep-osc]
+  - id: merger
+    english_only: true
+    short: {en: "A flash and a wave"}
+    lane: sky
+    year: 2017
+    who: {en: "LIGO, Virgo and telescope teams"}
+    kind: people
+    person: null
+    place: {en: "International"}
+    what: {en: "Astronomers detected both light and gravitational waves from a neutron star merger."}
+    why: {en: "Two ways of observing the same event could now be compared."}
+    status: accepted
+    weight: 2
+    src: [merger]
+  - id: open-science
+    english_only: true
+    short: {en: "Open science"}
+    lane: sharing
+    year: 2021
+    who: {en: "UNESCO member countries"}
+    kind: people
+    person: null
+    place: {en: "International"}
+    what: {en: "Representatives of 193 countries agreed on a common definition of open science."}
+    why: {en: "They set shared expectations for access to research and participation in it."}
+    status: accepted
+    weight: 2
+    src: [unesco]
+  - id: replications
+    english_only: true
+    short: {en: "Repeating studies"}
+    lane: sharing
+    year: 2021
+    who: {en: "Reproducibility Project in Cancer Biology"}
+    kind: people
+    person: null
+    what: {en: "Researchers reported completing 50 repeat experiments from 23 papers."}
+    why: {en: "The gap between what they planned and what they could repeat was itself a finding."}
+    status: accepted
+    weight: 2
+    src: [replication, experiments]
+  - id: cloud-pi
+    english_only: true
+    short: {en: "100 trillion digits"}
+    lane: math
+    year: 2022
+    who: {en: "Emma Haruka Iwao and the Google Cloud team"}
+    kind: people
+    person: null
+    place: {en: "Google Cloud"}
+    what: {en: "The team calculated 100 trillion digits of π using the Chudnovsky algorithm."}
+    why: {en: "The calculation tested how quickly computers could store and retrieve huge amounts of data."}
+    status: accepted
+    weight: 2
+    src: [pi-cloud]
+  - id: complete
+    english_only: true
+    short: {en: "Closing the gaps"}
+    lane: life
+    year: 2022
+    who: {en: "Telomere-to-Telomere Consortium"}
+    kind: people
+    person: null
+    place: {en: "International"}
+    what: {en: "Researchers read 22 human chromosomes and the X chromosome from end to end without gaps."}
+    why: {en: "They could finally study many of the repeated regions missing from the earlier reference."}
+    status: accepted
+    weight: 2
+    src: [complete, gaps]
+  - id: pangenome
+    english_only: true
+    short: {en: "Many genomes"}
+    lane: life
+    year: 2023
+    who: {en: "Human Pangenome Reference Consortium"}
+    kind: people
+    person: null
+    place: {en: "International"}
+    what: {en: "The team combined genetic sequences from 47 people in a new reference."}
+    why: {en: "It represents more of the differences between people than a single sequence can."}
+    status: accepted
+    weight: 2
+    src: [pangenome]
+  - id: synthesis
+    english_only: true
+    short: {en: "Climate evidence"}
+    lane: earth
+    year: 2023
+    who: {en: "Intergovernmental Panel on Climate Change"}
+    kind: people
+    person: null
+    place: {en: "International"}
+    what: {en: "The panel concluded that human activity had caused global warming."}
+    why: {en: "The global surface average for 2011–2020 was 1.1 °C above the 1850–1900 average."}
+    status: accepted
+    weight: 2
+    src: [ipcc]
+  - id: timing
+    english_only: true
+    short: {en: "Pulsar clocks"}
+    lane: sky
+    year: 2023
+    who: {en: "NANOGrav"}
+    kind: people
+    person: null
+    place: {en: "North America"}
+    what: {en: "Researchers found a shared pattern in tiny shifts in the arrival times of radio pulses."}
+    why: {en: "The pattern is evidence for a background of long gravitational waves."}
+    status: accepted
+    weight: 2
+    src: [timing]
+  - id: capture
+    english_only: true
+    short: {en: "Capturing carbon"}
+    lane: matter
+    year: 2024
+    who: {en: "The Berkeley research team"}
+    kind: people
+    person: null
+    place: {en: "California, United States"}
+    what: {en: "Researchers made a porous powder that trapped carbon dioxide from ordinary air."}
+    why: {en: "The material kept working in the presence of moisture."}
+    status: accepted
+    weight: 2
+    src: [powder, removal]
+  - id: magnetic-map
+    english_only: true
+    short: {en: "Magnetic north"}
+    lane: earth
+    year: 2024
+    who: {en: "The World Magnetic Model team"}
+    kind: people
+    person: null
+    place: {en: "International"}
+    what: {en: "The team updated its model of Earth’s magnetic field for navigation."}
+    why: {en: "It helps travellers correct the difference between compass north and true north."}
+    status: accepted
+    weight: 2
+    src: [magnetic]
+  - id: distant
+    english_only: true
+    short: {en: "An early galaxy"}
+    lane: sky
+    year: 2026
+    who: {en: "The Webb telescope team"}
+    kind: people
+    person: null
+    place: {en: "James Webb Space Telescope"}
+    what: {en: "The team measured the stretching of light from the distant galaxy MoM-z14."}
+    why: {en: "We see it as it was just 280 million years after the Big Bang."}
+    status: accepted
+    weight: 2
+    src: [webb]
 
 links:
   - {from: seven-deer, to: maya-zero, kind: built_on, src: [deer, aldana], note: {en: "The 260-day count continued alongside the Long Count. Each Classic Maya Long Count date had a matching day in that cycle.", fa: "شمارش ۲۶۰ روزه در کنار گاه‌شماری بلند ادامه یافت. در دورهٔ کلاسیک مایا هر تاریخ در گاه‌شماری بلند روزی متناظر در آن چرخه داشت."}}
@@ -1293,6 +2718,184 @@ links:
   - {from: mendeleev, to: curie, kind: built_on, src: [nobel-curie], note: {en: "Polonium took its place in the periodic table in 1898.", fa: "پولونیم در ۱۸۹۸ جای خود را در جدولِ تناوبی گرفت."}}
   - {from: tharp, to: seafloor, kind: built_on, src: [aip-tharp, amnh-hess], note: {en: "The rift along the ocean ridges is where, in Hess's account, the sea floor spreads apart.", fa: "کافتِ امتدادِ رشته‌کوه‌های اقیانوسی همان جایی است که در روایتِ هِس کفِ دریا از هم باز می‌شود."}}
   - {from: wegener, to: seafloor, kind: accepted_later, src: [aps-wegener, amnh-hess, columbia-tectonics], note: {en: "Fifty years later, sea-floor spreading supplied the mechanism for moving continents.", fa: "پنجاه سال بعد، گسترشِ کفِ دریا سازوکارِ حرکتِ قاره‌ها را به دست داد."}}
+
+  - {from: uruk, to: babylon-tablets, kind: built_on, english_only: true, src: [uruk, mt-babylon, mt-babylon-pyth],
+     note: {en: "Clay records in Mesopotamia grew to include worked problems alongside accounts."}}
+  - {from: archimedes, to: kashi, kind: built_on, english_only: true, src: [pi-history, pi-dates, kashi, kashi-polygons],
+     note: {en: "Both calculations used polygons inside and outside a circle to bound its circumference."}}
+  - {from: liu-hui, to: zu, kind: built_on, english_only: true, src: [china-math, pi-dates],
+     note: {en: "The later fraction came closer to π than Liu Hui’s estimate."}}
+  - {from: madhava, to: machine-pi, kind: built_on, english_only: true, src: [madhava, pi-dates, pi-machine],
+     note: {en: "Centuries after Madhava summed fractions by hand, a computer took the search for digits of π further."}}
+  - {from: kashi, to: machine-pi, kind: built_on, english_only: true, src: [kashi, kashi-polygons, pi-machine],
+     note: {en: "Computers carried the search for more digits far beyond hand calculation."}}
+  - {from: machine-pi, to: cloud-pi, kind: built_on, english_only: true, src: [pi-machine, pi-cloud],
+     note: {en: "Computing π became a test of storage as well as speed."}}
+  - {from: jia, to: yang, kind: built_on, english_only: true, src: [jia],
+     note: {en: "Yang explained how to use the rows of Jia Xian’s triangle."}}
+  - {from: khwarizmi, to: fibonacci, kind: built_on, english_only: true, src: [mt-khwarizmi, oxford, fibonacci, pisa],
+     note: {en: "Both books taught calculation with Indian place-value numerals."}}
+  - {from: difference, to: analytical, kind: built_on, english_only: true, src: [engines, babbage],
+     note: {en: "Babbage moved from a machine for one kind of table to one that could follow a program."}}
+  - {from: analytical, to: lovelace, kind: applied, english_only: true, src: [babbage, mt-lovelace],
+     note: {en: "Lovelace worked out instructions for a calculation on Babbage’s proposed machine."}}
+  - {from: eniac, to: machine-pi, kind: applied, english_only: true, src: [eniac, army, pi-machine],
+     note: {en: "The computer originally designed for military calculations was put to work on π."}}
+  - {from: ptolemy, to: sufi, kind: built_on, english_only: true, src: [mt-ptolemy, sufi, stars],
+     note: {en: "Al-Sufi used Ptolemy’s catalogue as a starting point for his account of the stars."}}
+  - {from: leavitt, to: andromeda, kind: applied, english_only: true, src: [cepheids, hubble, andromeda],
+     note: {en: "Hubble used a Cepheid’s cycle to estimate how far away Andromeda was."}}
+  - {from: andromeda, to: recession, kind: built_on, english_only: true, src: [hubble, andromeda, expansion, redshift],
+     note: {en: "Distances to other galaxies made it possible to compare distance with speed."}}
+  - {from: recession, to: distant, kind: applied, english_only: true, src: [expansion, redshift, webb],
+     note: {en: "Expansion stretches light on its journey. Webb measured that stretch to look back into the early universe."}}
+  - {from: einstein, to: waves, kind: built_on, english_only: true, src: [mt-einstein, mt-gr, ligo-history],
+     note: {en: "General relativity led Einstein to predict ripples travelling through space."}}
+  - {from: pulsar, to: binary, kind: built_on, english_only: true, src: [bell, ligo-history],
+     note: {en: "A changing pulse rhythm revealed motion around a companion."}}
+  - {from: binary, to: ligo, kind: built_on, english_only: true, src: [ligo-history, ligo],
+     note: {en: "A shrinking orbit gave indirect evidence. LIGO measured the passing waves themselves."}}
+  - {from: waves, to: ligo, kind: built_on, english_only: true, src: [ligo-history, ligo],
+     note: {en: "The signal matched the prediction for two merging black holes."}}
+  - {from: ligo, to: merger, kind: built_on, english_only: true, src: [ligo, merger],
+     note: {en: "Wave detectors caught a different kind of collision, this time with a flash that telescopes could see."}}
+  - {from: pulsar, to: timing, kind: applied, english_only: true, src: [bell, timing],
+     note: {en: "The team used regular radio pulses like clocks to look for passing waves."}}
+  - {from: waves, to: timing, kind: applied, english_only: true, src: [ligo-history, timing],
+     note: {en: "The team looked for the pattern of timing changes predicted by general relativity."}}
+  - {from: vessels, to: blowing, kind: built_on, english_only: true, src: [glass, blowing],
+     note: {en: "Instead of shaping glass around a core, workers could expand a bubble inside it."}}
+  - {from: ife, to: benin-plaques, kind: built_on, english_only: true, disputed: true, src: [ife, casting, guinea, plaques, wax],
+     note: {en: "Benin oral tradition describes a caster arriving from Ife. The exact route by which these skills spread is uncertain."}}
+  - {from: priestley, to: lavoisier, kind: challenged, english_only: true, src: [oxygen, shi-lavoisier],
+     note: {en: "Lavoisier repeated the experiment and gave oxygen a different role in burning."}}
+  - {from: dalton, to: mendeleev, kind: built_on, english_only: true, src: [dalton, sn-mendeleev, springer-mendeleev],
+     note: {en: "Atomic weights gave Mendeleev a way to order elements and look for repeating properties."}}
+  - {from: mendeleev, to: gallium, kind: built_on, english_only: true, src: [sn-mendeleev, springer-mendeleev, gallium],
+     note: {en: "The properties of gallium matched those expected for an empty place below aluminium."}}
+  - {from: dalton, to: electron, kind: challenged, english_only: true, src: [dalton, atom],
+     note: {en: "A particle smaller than an atom challenged the idea that an atom could never be divided."}}
+  - {from: electron, to: nucleus, kind: built_on, english_only: true, src: [atom],
+     note: {en: "Rutherford’s picture placed electrons outside a dense centre."}}
+  - {from: mendeleev, to: moseley, kind: challenged, english_only: true, src: [sn-mendeleev, springer-mendeleev, rsc],
+     note: {en: "Atomic number resolved cases where sorting by atomic weight put elements in the wrong order."}}
+  - {from: diffraction, to: hodgkin, kind: applied, english_only: true, src: [diffraction, penicillin, hodgkin],
+     note: {en: "Hodgkin read the pattern made by a penicillin crystal to work out its structure."}}
+  - {from: diffraction, to: franklin, kind: applied, english_only: true, src: [diffraction, kcl-franklin-dna, kcl],
+     note: {en: "The way X-rays scattered from DNA fibres gave clues to the molecule’s shape."}}
+  - {from: whittingham, to: goodenough, kind: built_on, english_only: true, src: [lithium, voltage],
+     note: {en: "Goodenough kept the idea of storing ions in layers and changed the material holding them."}}
+  - {from: goodenough, to: yoshino, kind: applied, english_only: true, src: [lithium, voltage],
+     note: {en: "Yoshino paired the cobalt compound with a carbon material that also stored lithium ions."}}
+  - {from: eratosthenes, to: posidonius, kind: built_on, english_only: true, src: [mt-eratosthenes, posidonius],
+     note: {en: "Posidonius used a star where Eratosthenes had used the Sun to measure an angle."}}
+  - {from: shen-kuo, to: gilbert, kind: built_on, english_only: true, src: [mt-shenkua, aaas-shenkuo, shen, gilbert],
+     note: {en: "Shen described how a compass points. Gilbert proposed a magnetic Earth to explain the needle’s behaviour."}}
+  - {from: gilbert, to: magnetic-map, kind: applied, english_only: true, src: [gilbert, magnetic],
+     note: {en: "Modern navigators use measurements of Earth’s field to correct compass readings."}}
+  - {from: steno, to: hutton, kind: applied, english_only: true, src: [layers, hutton, strata-scotland],
+     note: {en: "If the older beds began level, their steep tilt records movement before the younger beds formed."}}
+  - {from: steno, to: smith, kind: built_on, english_only: true, src: [layers, smith, time, strata],
+     note: {en: "Fossils added a way to match rock layers even where the beds could not be followed continuously."}}
+  - {from: boltwood, to: patterson, kind: built_on, english_only: true, src: [clock, time],
+     note: {en: "Patterson extended radioactive dating beyond Earth’s rocks to a meteorite."}}
+  - {from: oldham, to: lehmann, kind: built_on, english_only: true, src: [core, lehmann],
+     note: {en: "Lehmann found evidence for a second boundary inside the core."}}
+  - {from: seafloor, to: drilling, kind: applied, english_only: true, src: [amnh-hess, pbs-vine, columbia-tectonics, princeton-hess, cambridge-vine, spreading],
+     note: {en: "The expedition tested the prediction that a spreading ocean floor gets older away from a ridge."}}
+  - {from: fourier, to: foote, kind: built_on, english_only: true, src: [climate, foote],
+     note: {en: "Foote investigated how the particular gases in the atmosphere could affect heating."}}
+  - {from: foote, to: arrhenius, kind: built_on, english_only: true, src: [foote, climate],
+     note: {en: "Foote suggested a link between carbon dioxide and warmth. Arrhenius later put numbers to that question."}}
+  - {from: arrhenius, to: climate-model, kind: built_on, english_only: true, src: [climate, model],
+     note: {en: "A model of the atmosphere allowed a new calculation of the effect of doubling carbon dioxide."}}
+  - {from: climate-model, to: synthesis, kind: built_on, english_only: true, src: [model, ipcc],
+     note: {en: "Researchers compared the expected effects of greenhouse gases with the warming people measured."}}
+  - {from: keeling, to: synthesis, kind: built_on, english_only: true, src: [keeling, ipcc],
+     note: {en: "The rise in atmospheric carbon dioxide is one piece of the evidence for human influence on climate."}}
+  - {from: synthesis, to: capture, kind: applied, english_only: true, src: [ipcc, powder, removal],
+     note: {en: "The experiment addressed one part of the climate problem by taking carbon dioxide out of the air."}}
+  - {from: papyrus, to: edwin-smith, kind: applied, english_only: true, src: [greek, papyrus, nlm-smith],
+     note: {en: "A roll of papyrus kept dozens of accounts of injuries together in a single text."}}
+  - {from: galen, to: nafis, kind: challenged, english_only: true, src: [west-nafis, pmc-nafis, commentary],
+     note: {en: "Ibn al-Nafis rejected a passage through the heart wall and traced a route through the lungs."}}
+  - {from: variolation, to: jenner, kind: built_on, english_only: true, src: [vaccination],
+     note: {en: "Jenner used the idea of protection through earlier exposure but changed the disease used."}}
+  - {from: jenner, to: eradication, kind: applied, english_only: true, src: [vaccination, eradication],
+     note: {en: "An international campaign used vaccination to break chains of smallpox infection."}}
+  - {from: microbes, to: verification, kind: built_on, english_only: true, src: [letter, observation],
+     note: {en: "Circulating a detailed description let other observers check what Leeuwenhoek saw."}}
+  - {from: mendel, to: heredity, kind: built_on, english_only: true, src: [pmc-mendel, natgeo-mendel, transforming, genetics],
+     note: {en: "Mendel traced inheritance in peas. The bacterial experiments asked what substance carries a trait."}}
+  - {from: heredity, to: helix, kind: built_on, english_only: true, src: [transforming, genetics, helix, kcl-franklin-dna],
+     note: {en: "The way the two strands fit together suggested how DNA could copy itself."}}
+  - {from: franklin, to: helix, kind: applied, english_only: true, src: [kcl-franklin-dna, kcl, helix],
+     note: {en: "Watson saw Franklin and Gosling’s X-ray image without Franklin’s knowledge before the model was published."}}
+  - {from: sequencing, to: genome, kind: applied, english_only: true, src: [sequencing, genetics, pairing, gaps, genome],
+     note: {en: "The project used a faster version of Sanger’s method to read billions of DNA letters."}}
+  - {from: genome, to: complete, kind: built_on, english_only: true, src: [gaps, genome, complete],
+     note: {en: "New ways of reading long pieces of DNA let the team span gaps left by earlier tools."}}
+  - {from: genome, to: pangenome, kind: built_on, english_only: true, src: [gaps, genome, pangenome],
+     note: {en: "Combining many sequences made differences between people easier to see against the reference."}}
+  - {from: paper, to: blocks, kind: applied, english_only: true, src: [paper, sutra],
+     note: {en: "The printers joined seven printed sheets of paper into a scroll."}}
+  - {from: blocks, to: type, kind: built_on, english_only: true, src: [sutra, printing],
+     note: {en: "A printer could reuse individual characters as well as whole carved pages."}}
+  - {from: type, to: jikji, kind: built_on, english_only: true, src: [printing, jikji],
+     note: {en: "Both systems used separate, reusable characters. The Korean printers used metal."}}
+  - {from: euclid, to: arabic-elements, kind: built_on, english_only: true, src: [mt-euclid, hajjaj],
+     note: {en: "A translation carried Euclid’s arguments from Greek into Arabic."}}
+  - {from: arabic-elements, to: latin-elements, kind: built_on, english_only: true, src: [hajjaj, greek],
+     note: {en: "Adelard worked from an Arabic text. Its precise relationship to Al-Hajjaj’s version is unclear."}}
+  - {from: euclid, to: print-elements, kind: applied, english_only: true, src: [mt-euclid, campanus],
+     note: {en: "Ratdolt put a medieval version of the Elements into print."}}
+  - {from: euclid, to: chinese-elements, kind: built_on, english_only: true, src: [mt-euclid, li],
+     note: {en: "Xu and Ricci made the opening books of the Elements available to Chinese readers."}}
+  - {from: chinese-elements, to: remaining, kind: built_on, english_only: true, src: [li, translation],
+     note: {en: "Li studied the earlier translation as a boy and later helped complete it."}}
+  - {from: philtrans, to: verification, kind: applied, english_only: true, src: [rs-philtrans, observation, letter],
+     note: {en: "The journal printed part of Leeuwenhoek’s letter so more readers could examine his claims."}}
+  - {from: philtrans, to: committee, kind: built_on, english_only: true, src: [rs-philtrans],
+     note: {en: "A journal that began with one editor gained a committee to select the papers."}}
+  - {from: committee, to: referees, kind: built_on, english_only: true, src: [rs-philtrans, reports],
+     note: {en: "The committee could ask other readers for advice before deciding what to print."}}
+  - {from: referees, to: registered, kind: built_on, english_only: true, src: [reports, registered, review],
+     note: {en: "Reviewers could judge the plan of a study before knowing how it turned out."}}
+  - {from: registered, to: replications, kind: applied, english_only: true, src: [registered, review, replication, experiments],
+     note: {en: "The teams submitted their plans to the journal for review before repeating experiments."}}
+  - {from: osc, to: replications, kind: built_on, english_only: true, src: [osc-2015, sep-osc, replication, experiments],
+     note: {en: "A separate project asked how much published work could be repeated, this time in cancer biology."}}
+  - {from: browser, to: web, kind: built_on, english_only: true, src: [browser, cern-licensing-web],
+     note: {en: "CERN made the underlying software available for others to use and extend."}}
+  - {from: arxiv, to: budapest, kind: built_on, english_only: true, src: [arxiv-about, access],
+     note: {en: "The initiative promoted a practice already in use at arXiv, sharing papers through public archives."}}
+  - {from: budapest, to: open-science, kind: built_on, english_only: true, src: [access, unesco],
+     note: {en: "Access to publications became part of a broader agreement about sharing research."}}
+  - {from: microbes, to: chagas, kind: applied, english_only: true, src: [letter, observation, chagas, trypanosome],
+     note: {en: "Microscopy made it possible to spot a parasite in a patient’s blood."}}
+  - {from: fourier, to: tyndall, kind: built_on, english_only: true, src: [climate, foote],
+     note: {en: "Absorption of heat radiation gave a physical explanation for the warming effect of air."}}
+  - {from: tyndall, to: arrhenius, kind: built_on, english_only: true, src: [climate, foote],
+     note: {en: "Arrhenius asked how much warming a change in a heat-absorbing gas would cause."}}
+  - {from: helix, to: sequencing, kind: applied, english_only: true, src: [helix, kcl-franklin-dna, sequencing, genetics, pairing],
+     note: {en: "The two strands pair in a predictable way, so reading a new DNA strand reveals the sequence of the one it copied."}}
+  - {from: rhind, to: archimedes, kind: built_on, english_only: true, src: [bm-rhind, mt-egypt, pi-history, pi-dates],
+     note: {en: "The Egyptian text gives a way to calculate a circle’s area. Archimedes later worked out bounds for π."}}
+
+  - {from: ge-hong, to: tu, kind: applied, english_only: true, src: [tu-lecture, pmc-tu],
+     note: {en: "The old text led Tu to reconsider how heat affected the plant’s active ingredient."}}
+  - {from: galen, to: razi, kind: challenged, english_only: true, src: [sep-razi],
+     note: {en: "Al-Razi wrote a book questioning arguments by a medical authority he admired."}}
+  - {from: edwin-smith, to: ebers, kind: built_on, english_only: true, src: [medical-papyri, nlm-smith, ebers],
+     note: {en: "Egyptian scribes used scrolls to preserve medical knowledge, from accounts of injuries to collections of remedies."}}
+  - {from: darwin, to: mendel, kind: built_on, disputed: true, english_only: true, src: [pmc-mendel],
+     note: {en: "Mendel marked passages in Darwin’s book after his pea experiments. Scholars debate how the reading shaped his paper."}}
+  - {from: nucleus, to: meitner, kind: built_on, english_only: true, src: [atom, aps-meitner],
+     note: {en: "Meitner and Frisch explained how the nucleus itself could split."}}
+  - {from: uruk, to: diaries, kind: applied, english_only: true, src: [uruk, mt-babylon, livius-diaries],
+     note: {en: "Clay tablets that kept accounts could also preserve observations of the sky across generations."}}
+  - {from: rhind, to: primer, kind: built_on, english_only: true, src: [mt-egypt, loc],
+     note: {en: "Both texts teach arithmetic through worked examples. The sources do not show that one inspired the other."}}
 
 # Where each lane meets OSOS today. Links only; the records live on their own pages (docs/PAGE-MAP.md, rule 3).
 today:
