@@ -7,7 +7,7 @@ contents:
   - site/projects/video-explanations/: "the project pages (idea, proposal, details, records) and the scripts in scripts/"
   - site/finances/video-explanations.yml: "what the project cost so far"
 run:
-  - "Needs Linux, Docker, `ffmpeg` and Python 3 on the host. The first run builds two Docker images (about 3 GB) and downloads voice models (about 0.9 GB) into `~/claude/osos-video-cache/` (override with `OSOS_VIDEO_CACHE`). No GPU is needed. Commands are run from the repository root."
+  - "Needs Linux, Docker, `ffmpeg` and Python 3 on the host. The first run builds two Docker images (about 3 GB) and downloads voice models (about 0.9 GB) to a cache (set its location with `OSOS_VIDEO_CACHE`). No GPU is needed. Commands are run from the repository root."
   - text: "The best pipeline (P4), English, on the short explainer \"What is OSOS and why\":"
     cmd: |
       video/p4-best/run-osos.sh en

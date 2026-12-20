@@ -29,7 +29,6 @@ if CLEAN:
 
 # Never execute arbitrary instructions from Markdown or YAML.
 COMMANDS = """git clone https://ososcience.duckdns.org/git/osos/osos.git
-git clone https://ososcience.duckdns.org/git/osos/osos.git
 cd osos
 git switch -c fix-task-link
 git config --local user.name "River Finch"
@@ -63,7 +62,7 @@ class Guide(unittest.TestCase):
         source = (ROOT / 'CONTRIBUTING.md').read_text()
         self.assertEqual(re.findall(r'```sh\n(.*?)\n```', source, re.S),
                          ['\n'.join(COMMANDS[a:b]) for a, b in
-                          [(0, 1), (1, 2), (2, 8), (8, 9), (9, 10), (10, 12), (12, 16)]])
+                          [(0, 1), (1, 7), (7, 8), (8, 9), (9, 11), (11, 15)]])
         self.assertIn('Private code submissions are **OFF**', source)
 
     def test_editor_grants(self):
@@ -102,34 +101,29 @@ class Rehearsal(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             env = dict(PATH=os.environ['PATH'], TMPDIR=tmp, HOME=tmp, GIT_CONFIG_NOSYSTEM='1',
                        GIT_CONFIG_GLOBAL=os.devnull, GIT_ALLOW_PROTOCOL='file',
-                       GIT_CONFIG_COUNT='2')
-            for i, line in enumerate(COMMANDS[:2]):
-                env[f'GIT_CONFIG_KEY_{i}'] = f'url.{ROOT}.insteadOf'
-                env[f'GIT_CONFIG_VALUE_{i}'] = line.split()[-1]
-            parent = Path(tmp)
-            for i in range(2):
-                cwd = parent / str(i)
-                cwd.mkdir()
+                       GIT_CONFIG_COUNT='1', GIT_CONFIG_KEY_0=f'url.{ROOT}.insteadOf',
+                       GIT_CONFIG_VALUE_0=COMMANDS[0].split()[-1])
+            cwd = Path(tmp)
 
-                def run(cmd, answer=''):
-                    return subprocess.run(shlex.split(cmd), cwd=cwd, env=env, check=True,
-                                          text=True, input=answer, stdout=subprocess.PIPE).stdout
+            def run(cmd, answer=''):
+                return subprocess.run(shlex.split(cmd), cwd=cwd, env=env, check=True,
+                                      text=True, input=answer, stdout=subprocess.PIPE).stdout
 
-                run(COMMANDS[i])
-                cwd /= COMMANDS[2].split()[1]
-                self.assertEqual(run('git status --porcelain'), '')
+            run(COMMANDS[0])
+            cwd /= COMMANDS[1].split()[1]
+            self.assertEqual(run('git status --porcelain'), '')
             if run('git branch --show-current').strip() != 'main':
                 run('git branch main HEAD')
-            for line in COMMANDS[3:8]:
+            for line in COMMANDS[2:7]:
                 run(line)
-            for line in COMMANDS[8:10]:
+            for line in COMMANDS[7:9]:
                 self.preview(line, cwd, env)
-            run(COMMANDS[10])
+            run(COMMANDS[9])
             run('python3 -B tools/records.py check')
             run('python3 -B tools/idea_map.py --check')
             with (cwd / 'CONTRIBUTING.md').open('a') as f:
                 f.write('\nOffline fixture.\n')
-            for line in COMMANDS[11:]:
+            for line in COMMANDS[10:]:
                 result = run(line, 'y\n')
             self.assertIn('River Finch <river-finch@example.invalid>', result)
             output = run('git format-patch main --stdout')

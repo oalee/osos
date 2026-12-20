@@ -5,13 +5,10 @@ contents:
   - editor/: "the editor: server.py (Python, standard library only), auth.py, review.py, collab/ (live co-editing), src/ (browser code), test/"
   - site/projects/collaborative-editor/: "the research pages, proposal and deliverables"
 run:
-  - "Needs Python 3 and `git`; Node (or Docker) only to bundle the browser code. The bundle `editor/static/app.js` is not stored in Git, so build it once after checkout:"
+  - "Use the main repository for the practice editor. Follow the developer guide above to build the browser interface, then run this from the root of your local osos/osos clone:"
   - cmd: |
-      sh editor/build.sh
-  - text: "Then start the server. It listens on 127.0.0.1 only and never pushes; it only commits to the local repository:"
-  - cmd: |
-      python3 editor/server.py --port 8130 --config editor/config.json
-  - "`editor/config.json` is local and not mirrored: it names the repositories the editor may open. Access is by personal invite link (`editor/auth.py`); a request straight to 127.0.0.1 is the person at that computer. `python3 editor/server.py --help` lists the options."
+      python3 -B tools/dev_preview.py editor
+  - "Use the sample author and reviewer links in separate browser profiles. Use invented text and stop with Ctrl+C to discard the practice session."
 docs:
   - {label: "Collaboration UX design", file: docs/COLLAB-UX.md}
   - {label: "Review of stage 2", file: docs/REVIEW-COLLAB-STAGE2.md}
