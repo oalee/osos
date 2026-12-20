@@ -190,6 +190,7 @@ def serve(store):
 def signup(page, name, capture=None):
     form = page.locator('form[action^="/account/signup/"]')
     form.locator('[name=name]').fill(name)
+    form.get_by_role("button", name="Preview profile address", exact=True).click()
     form.locator('[name=password]').fill(PASSWORD)
     question = form.locator("label:has([name=answer]) bdi").inner_text()
     a, b = map(int, question.split("+"))

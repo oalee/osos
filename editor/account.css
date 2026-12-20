@@ -90,3 +90,25 @@ main.projects { max-width:42rem; }
 .projects [role=status] { font-weight:700; color:var(--ink); }
 .projects .start-project { border-radius:.5rem; padding:.65rem 1rem; font-weight:700; text-decoration:none; background:var(--ink); color:var(--bg); }
 .projects textarea { resize:vertical; }
+
+main.safety { max-width:42rem; }
+.safety article { margin-block:1.75rem; border-block-start:1px solid var(--line); }
+.safety h2 { font-size:1.15rem; }
+.safety blockquote { margin:0; border-inline-start:.25rem solid var(--ink); padding-inline-start:.85rem;
+  white-space:pre-wrap; max-height:16rem; overflow:auto; }
+.safety summary { cursor:pointer; font-weight:650; }
+.safety nav { margin-block-start:1rem; }
+
+.copy-context { margin-block:0 1rem; padding-inline-start:.85rem; border-inline-start:.25rem solid var(--ink); }
+.copy-context p { margin:0; }
+.copy-context a { font-weight:650; line-height:1.35; }
+.name-warning { font-size:.94rem; line-height:1.45; padding-block:.25rem; }
+.terms { font-size:.94rem; }
+.existing { margin-block:0; }
+.existing a { font-weight:650; }
+.entry form[action^="/account/signup/"] small { margin-block-start:-.55rem; line-height:1.45; }
+@media (min-width:34rem) {
+  .existing + form { grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); align-items:end; }
+  .existing + form > :is(label,button) { font-size:.94rem; }
+  .existing + form > :not(label,button) { grid-column:1 / -1; }
+}
