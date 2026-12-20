@@ -14,7 +14,7 @@ Usage:
 Without scripts, the maps show the dated list and Story shows the complete readings with links to that list. With
 shell/timeview.js the same moments are drawn left to right on a time axis (also in Farsi: only the text is right to left).
 """
-import html, json, os, shutil, sys
+import html, json, os, re, shutil, sys
 import yaml
 if __package__:
     from . import time_story
@@ -85,15 +85,36 @@ def languages(record):
     return ("en",) if record.get("english_only") is True else LANGS
 
 
+def profiles_enabled(lang):
+    return lang == "en" and os.getenv("OSOS_TIME_VIEW") == "1" and os.getenv("OSOS_SCI_PEOPLE") == "1"
+
+
+def credits(m):
+    return ([m["person"]] if m.get("person") else []) + m.get("contributors", [])
+
+
 def check(d):
     errs = []
     lanes = {l["id"] for l in d["lanes"]}
+    known = people_ids()
+    drafts = d.get("profile_names", {})
+    used = set()
+    for slug, names in drafts.items():
+        if slug in known or not re.fullmatch("[a-z][a-z0-9-]*", slug) or not names.get("en"):
+            errs.append("invalid draft profile %s" % slug)
     ids = {}
     for m in d["moments"]:
         i = m.get("id")
         if i in ids:
             errs.append("duplicate id %s" % i)
         ids[i] = m
+        if m.get("person") and m["person"] not in known:
+            errs.append("%s: unknown person" % i)
+        for slug in credits(m):
+            if slug not in known and slug not in drafts:
+                errs.append("%s: unknown contributor %s" % (i, slug))
+            if "en" in languages(m):
+                used.add(slug)
         if m.get("lane") not in lanes:
             errs.append("%s: unknown lane" % i)
         if m.get("status") not in STATUSES:
@@ -150,16 +171,22 @@ def check(d):
         missing -= {p + k for p in ("link_", "verb_") for k in LINK_KINDS}
         if missing:
             errs.append("words.%s differs from words.en: %s" % (lg, sorted(missing)))
+    for slug in drafts.keys() - used:
+        errs.append("no English moment for %s" % slug)
     return errs + time_story.check(d, languages)
 
 
-def people_ids():
+def people_names():
     try:
         with open(os.path.join(ROOT, "site", "people-of-science.yml"), encoding="utf-8") as source:
             p = yaml.safe_load(source)
-        return {x["id"] for x in p["people"]}
+        return {x["id"]: x["name"] for x in p["people"]}
     except OSError:
-        return set()
+        return {}
+
+
+def people_ids():
+    return set(people_names())
 
 
 def rel_items(lang, W, d, m, by):
@@ -184,10 +211,16 @@ def moment(lang, W, d, m, by, lanes, ppl):
     later = '<p class="tv-later"><b>%s:</b> %s</p>' % (E(W["later"]), E(m["later"][lang])) if m.get("later") else ""
     rel = rel_items(lang, W, d, m, by)
     prof = ' · <a href="/%s/people/%s/">%s</a>' % (lang, E(m["person"]), E(W["profile"])) if m.get("person") in ppl else ""
+    profiles = ""
+    if profiles_enabled(lang) and credits(m):
+        prof = ""
+        names = " · ".join('<a href="/%s/people/%s/">%s</a>' %
+                           (lang, E(slug), E(ppl[slug][lang])) for slug in credits(m))
+        profiles = f'<p class="tv-profiles">{E(W["profile"])} · {names}</p>'
     place = '<p class="tv-where"><b>%s:</b> %s</p>' % (E(W["where"]), E(m["place"][lang])) if m.get("place") else ""
     return ('<li id="m-%s" class="tv-m tv-s-%s" data-id="%s"><p class="tv-mk"><span class="tv-when"><bdi>%s</bdi></span> <span class="tv-lane">%s</span></p>'
             '<h4>%s</h4>%s<p class="tv-what">%s</p><p class="tv-why"><b>%s:</b> %s</p>%s%s%s<p class="tv-src"><b>%s:</b> <bdi lang="en" dir="ltr">%s</bdi>%s</p></li>') % (
-        E(m["id"]), m["status"], E(m["id"]), E(when(lang, W, m)), E(lanes[m["lane"]][lang]), E(m["who"][lang]), place, E(m["what"][lang]),
+        E(m["id"]), m["status"], E(m["id"]), E(when(lang, W, m)), E(lanes[m["lane"]][lang]), E(m["who"][lang]), profiles + place, E(m["what"][lang]),
         E(W["why"]), E(m["why"][lang]), met, later, '<ul class="tv-rel">%s</ul>' % "".join(rel) if rel else "",
         E(W["sources"]), src, prof)
 
@@ -207,7 +240,7 @@ def page(d, lang, *, suffix="", design="lanes", guide=""):
     ms = sorted([m for m in d["moments"] if m.get("year") is not None], key=lambda m: (m["year"], m["id"]))
     undated = [m for m in d["moments"] if m.get("year") is None]
     by = {m["id"]: m for m in d["moments"]}
-    ppl = people_ids()
+    ppl = {**people_names(), **d["profile_names"]} if profiles_enabled(lang) else people_ids()
     # the dated list, one heading per era
     cuts = list(d["eras"]) + [10 ** 6]
     groups = [[] for _ in cuts]
