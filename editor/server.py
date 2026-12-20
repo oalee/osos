@@ -2907,7 +2907,7 @@ def make_handler(store, port, public_host):
             if ctype.startswith("text/html") and not any(k.lower() == "content-security-policy" for k, _ in headers):
                 # Hash of the static index's early theme selection. Never hash submitted HTML.
                 self.send_header("Content-Security-Policy",
-                    "default-src 'none'; script-src 'self' 'sha256-+ddv2cbnM2vNd1zMgOIdDuLtANWg3dVg3mLAENlmejQ='; "
+                    "default-src 'none'; script-src 'self' 'sha256-F9LdIw7PeJQG6cyKpR4CpajN71nYzJPCCYw831S2vmo='; "
                     "style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; "
                     "connect-src 'self' wss://" + public_host + self.local_live() + "; frame-ancestors 'none'; "
                     "base-uri 'none'; form-action 'self'; object-src 'none'")

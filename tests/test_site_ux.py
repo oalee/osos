@@ -55,7 +55,10 @@ class PublicSite(unittest.TestCase):
 
     def test_both_version_views_respect_manual_theme(self):
         for page in self.pages:
-            css = page.style.string
+            # The theme preamble (first style) sets the dark canvas colour before paint; the rest is the page sheet.
+            sheets = [x.string or '' for x in page.select('style')]
+            self.assertIn('html[data-theme=dark]{color-scheme:dark;', sheets[0])
+            css = ''.join(sheets[1:])
             self.assertIn('background:var(--ob-bg)', css)
             self.assertIn('color:var(--ob-text)', css)
             self.assertIn('color:var(--ol-accent-ink)', css)
