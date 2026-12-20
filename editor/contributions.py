@@ -23,6 +23,8 @@ FIRST = "new contributor, first contribution"
 
 
 def upgrade(db):
+    import safety
+    safety.upgrade(db)
     # Also runs on existing platform databases. Keep sessions and grants intact.
     db.execute("""CREATE TABLE IF NOT EXISTS self_registered(
         uid TEXT PRIMARY KEY REFERENCES accounts, admitted INTEGER DEFAULT 0,
@@ -190,6 +192,25 @@ def report(db, user, handle, reason):
     return True
 
 
+def check_discussion(store, db, contributor, scope, kind, payload, parent, error):
+    if kind in ("comment", "reply") and not store.paragraph_comments:
+        raise error(403, "Unavailable")
+    if parent and not db.execute("""SELECT 1 FROM intake WHERE ticket=? AND project=?
+                               AND state='accepted'""", (parent, scope)).fetchone():
+        raise error(409, "Discussion unavailable")
+    if kind == "proposal-comment":
+        import proposal_page
+        item = json.loads(payload)
+        sp = store.review_papers[scope]
+        fid = scope + "/" + sp["doc"]
+        threads = store.threads.load(fid)
+        change = threads.get(item["change"])
+        if (not features.enabled(store.cfg, "proposal_pages") or not change
+                or change.get("head") != item["head"] or not proposal_page.discussion_open(
+                    store, auth.PersonSession(contributor), fid, threads, change)):
+            raise error(409, "Discussion unavailable")
+
+
 def decision(store, user, form, error, session):
     """Accept for shared review only. The existing paragraph decision still governs merging."""
     scope = form.get("project")
@@ -213,6 +234,16 @@ def decision(store, user, form, error, session):
             raise error(400, "Check the account and scope")
         uid = target[0]
         if op in ("block", "remove"):
+            if features.enabled(store.cfg, "moderation") and features.enabled(store.cfg, "public_copies"):
+                import copy_publication
+                if any(c["uid"] == uid for label, sp in spaces(store) if scope in ("*", label)
+                       for own in (False, True) for _, c in copy_publication.visible(store, sp, own, include_hidden=True)):
+                    raise error(403, "Use Safety to review public copies individually.")
+            if features.enabled(store.cfg, "moderation") and db.execute("""
+                    SELECT 1 FROM intake WHERE uid=? AND kind IN ('comment','reply','proposal-comment')
+                    AND state IN ('accepted','resolved','hidden') AND (?='*' OR project=?)""",
+                    (uid, scope, scope)).fetchone():
+                raise error(403, "Use Safety to review published contributions individually.")
             if db.execute("""SELECT 1 FROM roles WHERE uid=? AND role IN ('author','maintainer')
                           AND (?='*' OR project IN ('*',?))""", (uid, scope, scope)).fetchone():
                 raise error(403, "Review privileged grants separately")
@@ -248,23 +279,14 @@ def decision(store, user, form, error, session):
         kind, payload, parent = row
         if op == "accept":
             contributor = identity.person(db, uid)
-            if (kind == "report" or not contributor or scope not in dict(papers(store, contributor))
-                    or (kind in ("comment", "reply") and not store.paragraph_comments)):
+            if kind == "report" or not contributor or scope not in dict(papers(store, contributor)):
                 raise error(403, "Unavailable")
-            if parent and not db.execute("""SELECT 1 FROM intake WHERE ticket=? AND project=?
-                                       AND state='accepted'""", (parent, scope)).fetchone():
-                raise error(409, "Discussion unavailable")
-            if kind == "proposal-comment":
-                import proposal_page
-                item = json.loads(payload)
-                sp = store.review_papers[scope]
-                fid = scope + "/" + sp["doc"]
-                threads = store.threads.load(fid)
-                change = threads.get(item["change"])
-                if (not features.enabled(store.cfg, "proposal_pages") or not change
-                        or change.get("head") != item["head"] or not proposal_page.discussion_open(
-                            store, auth.PersonSession(contributor), fid, threads, change)):
-                    raise error(409, "Discussion unavailable")
+            if features.enabled(store.cfg, "moderation") and kind in ("comment", "reply", "proposal-comment"):
+                post = json.loads(payload)
+                if (not store.privacy_ready() or post.get("flagged") or post.get("privacy_hit")
+                        or store.privacy_warn(post["text"])):
+                    raise error(403, "Safety review required.")
+            check_discussion(store, db, contributor, scope, kind, payload, parent, error)
             if kind == "proposal":
                 store.admit_proposal(contributor, scope, form["ticket"], json.loads(payload))
             db.execute("UPDATE self_registered SET admitted=1,removed=0 WHERE uid=?", (uid,))
@@ -319,6 +341,8 @@ def comments(store, user, label, rows, data, write, error):
             post = json.loads(payload)
             # Moderation retains the submission. Readers see the current credit.
             post.update(author=name, test_account=bool(test))
+            if features.enabled(store.cfg, "moderation") and uid != user["id"]:
+                post["report"] = "/account/report/?post=" + ticket
             if parent:
                 if parent in threads:
                     threads[parent]["replies"].append(post)

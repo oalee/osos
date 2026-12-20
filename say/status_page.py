@@ -73,6 +73,9 @@ def result(row, lang, days, code, confirm):
     day = outcome.get('date')
     if isinstance(day, str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', day):
         body += f'<time datetime="{day}" dir="ltr">{num(day, lang)}</time>'
+    if kind == "support" and state == "answered":
+        labels = t["forms"].get("support", words()["en"]["forms"]["support"])
+        body += f'<p>{escape(labels[outcome["decision"]])}</p>'
     if kind == 'join' and state == 'answered' and row.get('invitation'):
         invite = 'Open your invitation' if lang == 'en' else 'دعوت‌نامه‌تان را باز کنید'
         body += (f'<form method="post" action="/edit/api/join/claim" autocomplete="off">'
@@ -97,7 +100,7 @@ def result(row, lang, days, code, confirm):
         link = outcome.get(key, '')
         if isinstance(link, str) and re.fullmatch(r'/(?:en|fa)/(?:papers|questions|ideas|problems|projects|video)/[a-z0-9/-]+(?:#[a-z0-9-]+)?', link):
             body += f'<p><a href="{link}">{text}</a></p>'
-    if state in ('accepted', 'part', 'answered') and kind != 'join' and (kind != 'reproduce' or row.get('credit')):
+    if state in ('accepted', 'part', 'answered') and kind not in ('join', 'support') and (kind != 'reproduce' or row.get('credit')):
         credit = public_text(row.get('credit')) or s['reader']
         body += '<p>' + s['credited'].format(name=f'<bdi>{credit}</bdi>') + '</p>'
     if action := row.get("request"):

@@ -292,4 +292,5 @@ html[dir=rtl] .study .sdet{text-align:start}
 @media(max-width:350px){.project-summary dl>div{display:block}}
 .project-summary .summary-problems a{display:block}
 .project-summary dd{line-height:1.35}
+.project-summary .summary-people summary{cursor:pointer;min-block-size:44px;padding-block:10px;box-sizing:border-box}
 .project-summary dd a{padding-block:3px}

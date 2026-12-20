@@ -9,7 +9,8 @@ from code_contributions import guide
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from say import notes
+from say import notes, status_page
+from tools import contribution_door
 INFRA = 'docs/system/02-infrastructure.md'
 FORGE = '/git/osos/osos/src/branch/main/'
 
@@ -155,7 +156,7 @@ def render(dist, skill, groups, intake=False, guides=None):
         fa = lang == 'fa'
         title = 'فرصت‌های مشارکت' if fa else 'Tasks to pick up'
         intro = ('برای توسعهٔ سامانه از دادهٔ ساختگی و محیط محلی استفاده کنید. هنوز راه عمومی برای ارسال کد نداریم. اندازهٔ کار فقط برای نخستین آزمون است. سند فنی به انگلیسی است.'
-                 if fa else 'Use local fixtures to contribute code. Public submissions are still closed. Each link gives context for a first check. Sizes estimate that check, not the whole project.')
+                 if fa else 'Use local fixtures to contribute code. Code submissions are still closed. Each link gives context for a first check. Sizes estimate that check, not the whole project.')
         sizes = ('کوچک', 'متوسط', 'بزرگ') if fa else ('Small', 'Medium', 'Large')
         back = 'راهنمای مشارکت' if fa else 'How to contribute'
         guide = f'/{lang}/contribute/tasks/send/'
@@ -170,6 +171,14 @@ def render(dist, skill, groups, intake=False, guides=None):
                 f'<p><a href="{guide}">{practice}</a> · <a href="{guide}#send">{handoff}</a></p>']
         if guides and lang in guides:
             body.append(f'<p><a href="/{lang}/contribute/code/">{escape(guides[lang]["link"])}</a></p>')
+        if not fa and skill in ("", "design"):
+            words = status_page.words()[lang]["forms"]["note"]["findings"]
+            action = escape(words["closed"])
+            if "fault" in contribution_door.live_kinds():
+                url = contribution_door.context(lang, "fault", "") + "&mode=journey"
+                action = f'<a href="{escape(url)}">{escape(words["start"])}</a>'
+            body.append(f'<section class="hw-sec" id="journey"><h2>{escape(words["task"])}</h2>'
+                        f'<p>{escape(words["exercise"])}</p><p>{escape(words["sheet"])}</p><p>{action}</p></section>')
         for english, persian, tasks in groups:
             if not tasks:
                 continue

@@ -78,7 +78,62 @@ class Opening(unittest.TestCase):
         self.assertIn("purple", self.owner.send("/account/inbox/")[2])
         self.assertEqual(self.owner.send(PAGE.replace("/1/", "/2/"))[0], 404)
         f.moderate(next_send["id"])
-        self.assertEqual(threads[next_send["id"]]["number"], 2)
+        next_change = threads[next_send["id"]]
+        self.assertEqual(next_change["number"], 2)
+        self.assertEqual(next_send["paragraphs"], 1)
+        only, = proposals.parts(threads, next_change)
+        self.assertEqual(only["new_plain"], "A purple bird.")
+        self.assertTrue(only["conflict"])
+        for empty in (" ", "Kept the current wording."):
+            response = self.owner.send("/api/changedecide", dict(id=FID, tids=[only["id"]],
+                status="rejected", reason=empty), prefix="/edit", editor=True)
+            self.assertEqual(response[0], 400)
+        why = "The field notes confirm red."
+        self.decide(only, "rejected", why)
+        self.assertIn(why, self.writer.send(PAGE.replace("/1/", "/2/"))[2])
+        status = f.store.copy_status(f.user, "Copy by Brook")
+        self.assertFalse(status["outstanding"])
+        self.assertEqual([x["reason"] for x in status["changes"] if x["omitted"]], [why, DECLINE])
+        self.assertIn("declined", self.resend(400))
+        # Revise the older declined edit only. The more recent one stays out.
+        draft = "A purple bird.\n\nAnother large bird."
+        units = proposals.units(journey.BASE, draft, str, "paper.md")
+        f.f.head = "large"
+        f.f.drafts["large"] = draft
+        f.store._copy_units = lambda *a: (units, [("paper.md", journey.BASE, draft, 0)])
+        third = json.loads(self.resend(200))
+        self.assertEqual(third["paragraphs"], 1)
+        f.moderate(third["id"])
+        revised, = proposals.parts(threads, threads[third["id"]])
+        self.assertEqual(revised["new_plain"], "Another large bird.")
+
+    def resend(self, code, **fields):
+        f = self.fixture
+        status = f.store.copy_status(f.user, "Copy by Brook")
+        data = dict(action="send", copy="Copy by Brook", summary="Updated summary",
+                    wording_only=True, fingerprint=status["fingerprint"], **fields)
+        result = self.writer.send("/api/copy", data, prefix="/edit", editor=True)
+        self.assertEqual(result[0], code, result[2])
+        return result[2]
+
+    def test_return_requires_wording_or_private_reply(self):
+        f = self.fixture
+        ticket = f.submit("green")["id"]
+        f.moderate(ticket)
+        form = soup(self.owner.send(PAGE)[2]).select_one('form:has([value="return"])')
+        request = dict(action="return", reason=REASON, revision=form.select_one('[name="revision"]')["value"])
+        self.assertEqual(self.owner.send(PAGE, request)[0], 303)
+        for fields in ({}, dict(reply="  "), dict(reply="...")):
+            self.assertIn("No wording changed", self.resend(400, **fields))
+        self.resend(422, reply="@private")
+        self.resend(400, reply="a" * 301)
+        self.assertEqual(f.f.threads[FID][ticket]["sent"], 1)
+        reply = "I checked <both> observations."
+        result = json.loads(self.resend(200, reply=reply))
+        self.assertEqual((result["sent"], result["id"]), (2, ticket))
+        for suffix in ("", "?tab=rounds", "?tab=discussion"):
+            self.assertIn(reply, soup(self.owner.send(PAGE + suffix)[2]).text)
+        self.assertEqual(len(proposals.parts(f.f.threads[FID], f.f.threads[FID][ticket])), 2)
 
     def test_moderator_decline_after_draft_changes(self):
         f = self.fixture
@@ -93,13 +148,13 @@ class Opening(unittest.TestCase):
                          [("declined", DECLINE)] * 2)
         self.assertNotIn("credit", status["request"])
 
-    def test_plan_and_defaults(self):
+    def test_plan_and_opening_flags(self):
         plan = (ROOT / "docs/design/opening-plan.md").read_text()
         first = plan.split("## Recommended opening order")[1].split("2. **")[0]
         flags = json.loads((ROOT / "editor/config.json").read_text())["features"]
         for flag in FLAGS:
             self.assertIn("`" + flag + "`", first)
-            self.assertIsInstance(flags[flag], bool)
+            self.assertIs(flags[flag], True)
         self.assertIs(flags["public_copies"], False)
         self.assertIn("paper/open-science-civic-tech/v2", plan)
 

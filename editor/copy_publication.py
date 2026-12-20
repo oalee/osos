@@ -123,7 +123,8 @@ def eligible(db, uid, label):
     return person
 
 
-def visible(store, sp, own, state="public"):
+def visible(store, sp, own, state="public", *, include_hidden=False):
+    import safety
     if own and not features.enabled(store.cfg, "own_paper_from_this"):
         return
     with accounts.connect() as db:
@@ -133,6 +134,8 @@ def visible(store, sp, own, state="public"):
             e = c["edition"]
             if state == "public" and (not c.get("public_head") or c["public_head"] != e["head"]
                                       or not e.get("passed_by") or e["passed_by"] == c["uid"]):
+                continue
+            if state == "public" and not include_hidden and safety.blocked(db, c):
                 continue
             person = eligible(db, c["uid"], sp["label"])
             if (person and person["account"] == e["handle"] and identity.valid_handle(e["handle"])

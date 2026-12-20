@@ -28,7 +28,7 @@ SESSION = "__Host-osos_session"
 CSRF = "__Host-osos_form"
 SETUP = "__Host-osos_setup"
 ACTIONS = {"projects", "errors", "for-you", "data", "confirm", "login", "signup", "recover", "profile", "password", "delete", "logout", "everywhere",
-           "report", "inbox", "copy", "patch-code", "invitations", "contributions", "reports", "assistant", "following"}
+           "report", "safety", "moderation", "inbox", "copy", "patch-code", "invitations", "contributions", "reports", "assistant", "following"}
 COPY = re.compile(r"/edit/\?do=copy&paper=([a-z0-9-]+)&lang=(en|fa)(?:#(p-[a-z0-9-]+-[1-9][0-9]*))?")
 
 
@@ -286,6 +286,12 @@ def page(request, route, store, api_error):
     if not accounts.enabled() or "Authorization" in request.headers:
         return request.send(404, {})
     action = route.path.removeprefix("/account/").rstrip("/")
+    safety_page = (action in ("report", "safety", "moderation") and features.enabled(store.cfg, "moderation")
+                   and not (action == "report" and parse_qs(route.query).get("lang") == ["fa"]))
+    if action in ("safety", "moderation") and not safety_page:
+        return request.send(404, {})
+    if safety_page and action == "moderation" and request.command != "GET":
+        return request.send(405, {})
     if action == "projects":
         import project_start
         if not features.enabled(store.cfg, "project_start") or route.path != project_start.ROUTE:
@@ -312,6 +318,8 @@ def page(request, route, store, api_error):
     if action and action not in ACTIONS:
         return request.send(404, {})
     fa = parse_qs(route.query).get("lang") == ["fa"]
+    if safety_page:
+        fa = False
     lang = "fa" if fa else "en"
     suffix = "?lang=fa" if fa else ""
     theme = ""
@@ -437,7 +445,7 @@ def page(request, route, store, api_error):
             if answer:
                 return redirect(request, "/account/?" + urlencode({"lang": lang, "question": answer}) + "#answers")
             return redirect(request, "/account/" + suffix)
-        if action in ("report", "inbox"):
+        if not safety_page and action in ("report", "inbox"):
             actor = auth.user_for_cookie(session)
             if not contributions.member(actor):
                 return request.send(403, {})
@@ -466,7 +474,7 @@ def page(request, route, store, api_error):
             return request.send(429, {})
         if not issued_link:
             return redirect(request, "/account/invitations/" + suffix)
-    elif request.command == "POST" and action != "errors" and not suggested_handle:
+    elif not safety_page and request.command == "POST" and action != "errors" and not suggested_handle:
         if action == "signup" and setup and not form.get("invite"):
             form["invite"] = setup
         errors = []
@@ -536,7 +544,7 @@ def page(request, route, store, api_error):
         nonce = ids.secret()
         headers.append(set_cookie(CSRF, nonce, 3600))
     user = auth.user_for_cookie(session)
-    if not codes and not user and action not in ("signup", "recover", "login"):
+    if not safety_page and not codes and not user and action not in ("signup", "recover", "login"):
         if action == "projects":
             return redirect(request, "/account/login/?" + urlencode({"next": project_start.ROUTE}), headers)
         if action == "errors":
@@ -593,7 +601,29 @@ def page(request, route, store, api_error):
         return request.send(200, account_data.download(store, user, lang),
                             "application/json; charset=utf-8",
                             headers + [("Content-Disposition", 'attachment; filename="account.json"')])
-    if action == "projects":
+    if safety_page:
+        import safety_ui
+        target = ""
+        try:
+            result = safety_ui.screen(store, action, user, session, route.query,
+                                      form if request.command == "POST" else None, request.client(), t, form_html)
+        except PermissionError:
+            return problem(request, 403, t("This action requires permission."), headers)
+        except OverflowError:
+            return problem(request, 429, t("Too many reports. Try again later."), headers)
+        except (ValueError, KeyError):
+            return problem(request, 400, t("Check the reason and the report details."), headers)
+        except (LookupError, copy_publication.Refused):
+            return problem(request, 409, t("This item has changed. Open it again."), headers)
+        except (sqlite3.Error, OSError):
+            return problem(request, 503, t("Safety review is unavailable."), headers)
+        if result is None:
+            return redirect(request, "/account/safety/")
+        title, body = result
+        body += '<nav>' + link("report", t("Reports and appeals")) + " · " + link("moderation", t("Removal counts")) + "</nav>"
+        if user:
+            body += link("", settings)
+    elif action == "projects":
         target = ""
         result = project_start.screen(store, user, session, route.query, None, t, form_html, api_error)
         if isinstance(result, bytes):
@@ -859,6 +889,12 @@ def page(request, route, store, api_error):
         if (plain_texts.LABEL in getattr(store, "review_papers", {})
                 and store.can_open(user, plain_texts.LABEL)):
             body += '<p><a lang="fa" dir="rtl" href="/edit/?lang=fa&amp;paper=farsi-texts">متن‌های سادهٔ فارسی</a></p>'
+        if not fa and features.enabled(store.cfg, "moderation"):
+            import safety
+            with accounts.connect() as db:
+                if safety.admin(user) or safety.role(db, user["id"]):
+                    body += "<p>" + link("safety", t("Safety")) + "</p>"
+            body += "<p>" + link("report", t("Check a report or appeal a decision")) + "</p>"
         for _, space in contributions.copy_spaces(store, user):
             slug = esc(space["slug"])
             body += (f'<p><a href="/edit/#fork={slug}&amp;lang={lang}">' +
@@ -950,10 +986,12 @@ def page(request, route, store, api_error):
         switch += "&amp;" + urlencode({"next": target})
     navigation = "".join(f'<a href="/{lang}/{path}/">{label}</a>' for path, label in [
         ("learn", t("Learn", "یادگیری")), ("papers", t("Papers", "مقاله‌ها")), ("people", t("People", "افراد"))])
-    language_link = "" if action in ("errors", "projects") else f'<a href="{switch}">{t("فارسی","English")}</a>'
+    language_link = "" if safety_page or action in ("errors", "projects") else f'<a href="{switch}">{t("فارسی","English")}</a>'
     main_attrs = ' class="feed-page"' if action == "following" else ""
     if action == "projects":
         main_attrs = ' class="projects"'
+    if safety_page:
+        main_attrs = ' class="safety"'
     back = ""
     if not fa and action in ("login", "signup", "recover"):
         main_attrs = ' class="entry"'

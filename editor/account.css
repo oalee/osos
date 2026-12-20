@@ -90,3 +90,11 @@ main.projects { max-width:42rem; }
 .projects [role=status] { font-weight:700; color:var(--ink); }
 .projects .start-project { border-radius:.5rem; padding:.65rem 1rem; font-weight:700; text-decoration:none; background:var(--ink); color:var(--bg); }
 .projects textarea { resize:vertical; }
+
+main.safety { max-width:42rem; }
+.safety article { margin-block:1.75rem; border-block-start:1px solid var(--line); }
+.safety h2 { font-size:1.15rem; }
+.safety blockquote { margin:0; border-inline-start:.25rem solid var(--ink); padding-inline-start:.85rem;
+  white-space:pre-wrap; max-height:16rem; overflow:auto; }
+.safety summary { cursor:pointer; font-weight:650; }
+.safety nav { margin-block-start:1rem; }

@@ -60,3 +60,28 @@ for (const [paragraphs, expected] of [
   const summary = box.querySelector('details').querySelector('summary').textContent;
   assert.ok(summary.includes(expected) && summary.includes(reason), summary);
 }
+
+// Both conflict choices that keep the original must wait for a written reason.
+for (const unplaced of [true, false]) {
+  const calls = [];
+  let submit;
+  const keep = vm.runInNewContext(src.slice(src.indexOf('const decline = () => askReason'),
+    src.indexOf("const row = el('div', { class: 'chpara")) + 'buttons[0]', {
+    t: { id: 'edit', conflict: true, unplaced }, ui, el,
+    askReason: (_, callback) => { submit = callback; },
+    decideChange: (...args) => calls.push(args),
+  });
+  keep.onclick();
+  assert.equal(calls.length, 0);
+  submit(reason);
+  assert.equal(calls[0][0][0], 'edit');
+  assert.deepEqual(calls[0].slice(1), ['rejected', reason]);
+}
+
+const omitted = {...row, omitted:true, n:2};
+const notice = await vm.runInNewContext(src.slice(src.indexOf('async function openSendForm()'),
+  src.indexOf('  const title = isPaper() && S.me.features?.proposal_pages')) + '} openSendForm()', {
+  ui, el, S:{copy:{label:'Mine'}}, flushSave:async () => true, opening:s => s, toast:s => s,
+  api:async () => ({changes:[omitted], outstanding:[]}),
+});
+assert.match(notice, /Left out.*Change 2.*Edited text/);

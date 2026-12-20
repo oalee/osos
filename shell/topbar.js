@@ -264,7 +264,8 @@
         result.credits.forEach(function (row) {
           if (!row || (row.private !== false && !own) || typeof row.text !== 'string') return;
           var review = own && row.private === true && row.url === '/account/#reviews';
-          if (!review && !/^\/(?:edit\/)?en\/papers\/[a-z0-9-]+\/(?:changes\/[1-9][0-9]*\/|#p-[a-z0-9-]+)?$/.test(row.url)) return;
+          var moderation = row.private === false && row.url === '/account/moderation/';
+          if (!review && !moderation && !/^\/(?:edit\/)?en\/papers\/[a-z0-9-]+\/(?:changes\/[1-9][0-9]*\/|#p-[a-z0-9-]+)?$/.test(row.url)) return;
           list.appendChild(el('li', {}, [el('a', {href:row.url, text:row.text})]));
         });
         if (list.firstChild) {
