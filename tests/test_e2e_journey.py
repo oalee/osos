@@ -9,6 +9,7 @@ from unittest.mock import patch
 from urllib.parse import urlencode
 
 import e2e_journey as walk
+import test_err_pilot
 import test_open_step1
 from test_journey_fix import Browser, PAGE, soup
 from test_open_signup import SignupFixture, proposals
@@ -29,6 +30,7 @@ class Journey(unittest.TestCase):
         for theme in ("light", "dark"):
             page = soup(walk.public_page(theme))
             self.assertEqual(page.html["data-theme"], theme)
+            self.assertTrue(page.select_one('link[rel="stylesheet"][href="/topbar.css"]'))
             self.assertEqual(page.select_one("#paper-bar")["data-paper"], walk.SLUG)
             self.assertEqual(len(page.select("#reading p")), 3)
             self.assertNotIn(walk.FID, str(page))
@@ -36,7 +38,8 @@ class Journey(unittest.TestCase):
 
     def test_cli_fails_closed_before_docker(self):
         subprocess.run(["bash", "-n", RUNNER], check=True)
-        for args in [[], ["step2", "shots"], ["step1", ".."], ["step1", "/"]]:
+        for args in [[], ["step2", "shots"], ["step1", ".."], ["step1", "/"],
+                     ["step4", "../other"], ["step4", "/"], ["step4", "shots:other"]]:
             self.assertEqual(subprocess.run([RUNNER, *args], capture_output=True).returncode, 2)
 
     @unittest.skipUnless(shutil.which("caddy"), "No local Caddy binary")
@@ -51,8 +54,8 @@ class Journey(unittest.TestCase):
         self.assertIn("X-Forwarded-Prefix", str(servers))
         self.assertNotIn("8130", str(data))
 
-    def test_signed_out_copy_signup_and_moderator_login(self):
-        f = SignupFixture()
+    def fixture(self, step):
+        f = test_err_pilot.Pilot() if step == "step4" else SignupFixture()
         self.addCleanup(f.doCleanups)
         f.setUp()
         f.db.close()
@@ -60,11 +63,16 @@ class Journey(unittest.TestCase):
         self.addCleanup(f.db.close)
         walk.accounts_fixture(f.db)
         store = f.store
-        store.cfg = cfg = walk.configuration("step1", Path("/fixtures"))
+        store.cfg = cfg = walk.configuration(step, Path("/fixtures"))
         store.roots = {walk.LABEL: Path(cfg["roots"][0]["path"])}
         store.proposals = proposals.cfg_of(cfg, None, store.review_dir)
         store.review_papers = store.proposals["spaces"]
         store.paper_labels = {walk.LABEL}
+        return f
+
+    def test_signed_out_copy_signup_and_moderator_login(self):
+        f = self.fixture("step1")
+        store = f.store
         entry = json.loads(f.b.send("/api/me?paper=" + walk.SLUG)[2])
         self.assertTrue(entry["may_copy"])
         self.assertFalse(entry["signed_in"])
@@ -88,6 +96,101 @@ class Journey(unittest.TestCase):
         status, headers, _ = owner.post("login", handle="river-editor", password=walk.PASSWORD)
         self.assertEqual((status, headers["Location"]), (303, "/account/"))
         self.assertEqual(owner.send("/account/inbox/")[0], 200)
+
+    def test_step4_released_paragraph_and_private_decision(self):
+        f = self.fixture("step4")
+        cfg = f.store.cfg
+        self.assertEqual({k for k, v in cfg["features"].items() if v},
+                         {*test_open_step1.FLAGS, "error_pilot"})
+        self.assertFalse(cfg["proposals"]["wlf_text"])
+        self.assertEqual(list(f.store.review_papers), [walk.LABEL])
+        f.reader, other, owner = (Browser(f.handler) for _ in range(3))
+        for browser, name in ((f.reader, "Brook"), (other, "Cedar")):
+            self.assertEqual(browser.post("signup", name=name, handle="", password=walk.PASSWORD)[0], 200)
+        self.assertEqual(owner.post("login", handle="river-editor", password=walk.PASSWORD)[0], 303)
+        self.assertIn(walk.ERRORS, owner.send("/account/")[2])
+
+        def stage(text, version):
+            f.version = f.store.review_papers[walk.LABEL]["released_version"] = version
+            for theme in ("light", "dark"):
+                f.article = walk.public_page(theme, text, pilot=True)
+                page = soup(f.article)
+                self.assertEqual(page.html["data-theme"], theme)
+                actions = page.find(id="report-" + walk.ANCHOR)
+                self.assertEqual(actions.select_one("[data-copy]")["data-copy"], walk.ANCHOR)
+                self.assertTrue(actions.select_one(f'a[href="{walk.REPORT_FORM}"]'))
+                self.assertNotIn(walk.REPORT, f.article)
+                self.assertNotIn(walk.SOURCE, f.article)
+                self.assertNotIn(walk.FID, f.article)
+
+        def submit(text, status=200, **extra):
+            fields = f.fields(f.reader, "submit", walk.REPORT_FORM)
+            data = dict(fields, text=text, source=walk.SOURCE, byline="yes", **extra)
+            return f.visit(f.reader, data=data, status=status)
+
+        def lookup(browser, code, status=200):
+            return f.visit(browser, data=dict(f.fields(browser, "lookup"), code=code), status=status)
+
+        stage(walk.PAPER, 2)
+        f.reader.jar.clear()
+        status, headers, _ = f.reader.send(walk.REPORT_FORM)
+        self.assertEqual(status, 303)
+        login = f.visit(f.reader, headers["Location"]).select_one('form[action^="/account/login/"]')
+        fields = {i["name"]: i["value"] for i in login.select('input[type="hidden"]')}
+        self.assertEqual(fields["next"], walk.REPORT_FORM)
+        status, headers, _ = f.reader.send(login["action"], dict(fields, handle="brook", password=walk.PASSWORD))
+        self.assertEqual((status, headers["Location"]), (303, walk.REPORT_FORM))
+        self.assertEqual(f.visit(f.reader, walk.REPORT_FORM).blockquote.text, walk.ORIGINAL)
+        sent = submit(walk.RETRACT, ai="yes", model="Fixture model")
+        withdrawn = sent.select_one("[role=status] strong").text
+        f.visit(f.reader, data=f.fields(f.reader, "withdraw"))
+        self.assertIn("Withdrawn", lookup(f.reader, withdrawn).text)
+        for field in ("quote", "text", "credit", "ai_model", "source"):
+            self.assertNotIn(field, json.loads(f.queue))
+        receipt = submit(walk.REPORT).select_one("[role=status] strong").text
+        self.assertNotEqual(withdrawn, receipt)
+        self.assertNotIn(receipt, f.queue)
+        self.assertFalse(f.visit(other).article)
+        lookup(other, receipt, 404)
+        self.assertEqual(f.fixes(), dict(version=2, fixes=[]))
+        for text in (walk.REPORT, "blockedword", "<bad>"):
+            submit(text, 400)
+        self.assertIn("Too many reports", submit("Another report", 429).text)
+        self.assertEqual(f.db.execute("SELECT kind, state, payload FROM intake").fetchall(),
+                         [("error", "recorded", "{}")] * 2)
+        queue = f.visit(owner)
+        self.assertEqual(len(queue.select("article")), 1)
+        self.assertIn(walk.REPORT, queue.text)
+        self.assertNotIn("Confirm fix", queue.text)
+        stage(walk.PAPER.replace(walk.ORIGINAL, walk.CORRECTED), 3)
+        self.assertFalse(f.fixes()["fixes"])
+        review = f.visit(owner)
+        for text in (walk.ORIGINAL, walk.CORRECTED, walk.SOURCE):
+            self.assertIn(text, review.text)
+        decision = dict(f.fields(owner, "accept"), answer=walk.ANSWER)
+        f.visit(owner, data=decision)
+        self.assertEqual(f.fixes(), dict(version=3, fixes=[dict(
+            anchor=walk.ANCHOR, reported=2, version=3, answer=walk.ANSWER, credit="Brook")]))
+        stage(walk.PAPER, 2)
+        self.assertFalse(f.fixes()["fixes"])
+        receipt_page = lookup(f.reader, receipt)
+        self.assertIn("Fixed in version 3", receipt_page.text)
+        self.assertIn(walk.ANSWER, receipt_page.text)
+        self.assertNotIn("Withdraw report", receipt_page.text)
+
+    def test_step4_withdrawal_does_not_restore_daily_allowance(self):
+        f = self.fixture("step4")
+        f.reader = Browser(f.handler)
+        f.join(f.reader, name="Brook", handle="brook")
+        f.article = walk.public_page("light", pilot=True)
+        for _ in range(5):
+            f.send(walk.REPORT_FORM)
+            f.visit(f.reader, data=f.fields(f.reader, "withdraw"))
+        # A new visitor address removes the per-minute constraint. The same
+        # member's rolling quota must still stop the sixth submission.
+        with patch.object(f.handler, "client", return_value="192.0.2.4"):
+            self.assertIn("24 hours", f.send(walk.REPORT_FORM, status=429).text)
+        self.assertEqual([json.loads(r)["status"] for r in f.queue.splitlines()], ["withdrawn"] * 5)
 
     def test_mixed_review_second_hold_and_private_comments(self):
         case = test_open_step1.Opening()

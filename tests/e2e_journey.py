@@ -28,6 +28,16 @@ SECOND = FIRST.replace("/1/", "/2/")
 PASSWORD = "a temporary fixture phrase"
 REVISE = "Please specify the observation time."
 DECLINE = "Keep the original description of the observers."
+ERRORS = "/account/errors/"
+FIXES = "/edit/api/error-fixes"
+ANCHOR = "p-method-1"
+REPORT_FORM = ERRORS + "?paragraph=" + ANCHOR
+ORIGINAL = "The field team measured depth at the bridge."
+CORRECTED = "The field team measured depth at the weir."
+RETRACT = "I misread the instrument number."
+REPORT = "The location in the field log differs from this description."
+SOURCE = "River notebook page seven"
+ANSWER = "We corrected the measurement location to the weir."
 PAPER = """# River observations
 
 ## Abstract
@@ -71,17 +81,22 @@ https://127.0.0.1:9443 {
 def configuration(step, work):
     # Only the named rehearsal has an exact set of switches. Fail closed if
     # the prose or the registry changes. Never inherit live roots or flags.
-    if step != "step1":
-        raise ValueError("Only step1 has a defined rehearsal")
+    if step not in ("step1", "step4"):
+        raise ValueError("Unknown rehearsal")
     plan = (ROOT / "docs/design/opening-plan.md").read_text()
     order = plan.split("## Recommended opening order\n", 1)[1]
     first = order.split("\n1. **", 1)[1].split("\n2. **", 1)[0]
     enabled = set(re.findall(r"`([a-z_]+)`", first))
     if enabled != {"open_copies", "proposal_pages", "proposal_rounds"} or "open signup" not in first:
         raise ValueError("Review the opening plan before running step1")
+    if step == "step4":
+        pilot = plan.split("## Step 4 rehearsal", 1)[1].split("\n## ", 1)[0]
+        if "`features.error_pilot`" not in pilot or "only switch needed" not in pilot:
+            raise ValueError("Review the opening plan before running step4")
+        enabled.add("error_pilot")
     registry = json.loads((ROOT / "editor/config.json").read_text())["features"]
     if not enabled <= registry.keys():
-        raise ValueError("Missing step1 switch")
+        raise ValueError("Missing rehearsal switch")
     return dict(signup="open", features={key: key in enabled for key in registry},
                 osos_root=str(work / "repo"), review_dir=str(work / "review"),
                 roots=[dict(label=LABEL, path=str(work / "repo/site/projects" / SLUG))],
@@ -99,18 +114,45 @@ def accounts_fixture(db):
     identity.provision(db, uid, "river-editor", "Willow", PASSWORD)
 
 
-def public_page(theme):
+def public_page(theme, text=PAPER, *, pilot=False):
     import papers
-    return f"""<!doctype html>
+    article = papers.manuscript(text)
+    hub = f'<div id="paper-bar" data-paper="{SLUG}"></div>'
+    if pilot:
+        import paper_workspace
+        article = papers.paragraph_actions(article, READ)
+        paper = dict(url=READ, project="/en/projects/", code_url="/en/code/", summary="Measuring a river.")
+        hub = papers.hub(WORK / "public", SLUG, paper, "en", {}, set(), article)
+    html = f"""<!doctype html>
 <html lang="en" dir="ltr" data-theme="{theme}"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>River observations</title>
+<link rel="stylesheet" href="/topbar.css">
 <link rel="stylesheet" href="/look.css"><link rel="stylesheet" href="/papers.css">
 <link rel="stylesheet" href="/paper-bar.css">
 <body class="rp-page"><main class="rp rp-paper"><h1>River observations</h1>
-<div id="paper-bar" data-paper="{SLUG}"></div>
-<article id="reading">{papers.manuscript(PAPER)}</article></main>
+{hub}
+<article id="reading">{article}</article></main>
 <script src="/bar.js"></script></body></html>"""
+    return paper_workspace.copy_links(html, SLUG, "en") if pilot else html
+
+
+def release(store, theme, text, version):
+    # Simulate the output of an approved release in the disposable public tree.
+    # The manuscript and the note queue are never sources for public answers.
+    public = WORK / "public"
+    article = public / READ.strip("/") / "index.html"
+    article.parent.mkdir(parents=True, exist_ok=True)
+    pilot = store.cfg["features"]["error_pilot"]
+    article.write_text(public_page(theme, text, pilot=pilot))
+    feed = public / "api/papers" / SLUG / "activity.json"
+    feed.parent.mkdir(parents=True, exist_ok=True)
+    activity = dict(schema_version=1, slug=SLUG, version=dict(number=version),
+                    tab_urls=dict(read=READ), propose_url=("/edit/#paper=" if pilot else "/edit/#fork=") + SLUG)
+    feed.write_text(json.dumps(activity))
+    store.proposals["spaces"][LABEL]["released_version"] = version
+    store.cfg["proposals"]["papers"][LABEL]["released_version"] = version
+    (WORK / "config.json").write_text(json.dumps(store.cfg))
 
 
 def prepare(step, theme):
@@ -137,6 +179,10 @@ def prepare(step, theme):
     config = WORK / "config.json"
     config.write_text(json.dumps(configuration(step, WORK)))
     cfg = json.loads(config.read_text())
+    from say import join_requests, notes
+    notes.EDITOR = config
+    join_requests.DEFAULT_PENDING = str(WORK / "pending.jsonl")
+    os.environ["OSOS_NOTE_PUBLIC"] = str(WORK / "public")
     path = Path(cfg["roots"][0]["path"]) / DOC
     path.parent.mkdir(parents=True)
     path.write_text(PAPER)
@@ -147,15 +193,14 @@ def prepare(step, theme):
     store = server.Store(cfg)
     assert list(store.review_papers) == [LABEL] and store.privacy_ready()
     public = WORK / "public"
-    article = public / READ.strip("/")
-    article.mkdir(parents=True)
-    (article / "index.html").write_text(public_page(theme))
-    for css in ("look.css", "papers.css", "paper-bar.css"):
+    release(store, theme, PAPER, 2)
+    for css in ("topbar.css", "look.css", "papers.css", "paper-bar.css"):
         shutil.copy(ROOT / "shell" / css, public)
+    assets = public / "en/_app"
+    assets.mkdir()
+    for asset in ("papers.js", "paper-versions.css"):
+        shutil.copy(ROOT / "shell" / asset, assets)
     (public / "bar.js").write_text(pw_collab_journey.build(SimpleNamespace(work=WORK)))
-    activity = public / "api/papers" / SLUG / "activity.json"
-    activity.parent.mkdir(parents=True)
-    activity.write_text(json.dumps(dict(version=dict(number=2), propose_url="/edit/#fork=" + SLUG)))
     return store, path
 
 
@@ -283,10 +328,148 @@ def check_other_member(page, copy, manuscript):
 
 def screenshot(page, name):
     page.screenshot(path=f"/shots/{name}.png", full_page=True, animations="disabled",
-                    mask=[page.locator("input[type=password], pre[dir=ltr]")], timeout=5000)
+                    mask=[page.locator("input[type=password], pre[dir=ltr], [role=status] strong, input[name=code]")],
+                    timeout=5000)
 
 
-def journey(browser, width, theme, manuscript):
+def error_journey(participant, capture, stage):
+    from playwright.sync_api import expect
+    from say.request_guard import PRIVATE_DETAIL
+
+    def post(page, button, status=200):
+        with page.expect_response(lambda r: r.request.method == "POST" and r.url == ORIGIN + ERRORS) as sent:
+            page.get_by_role("button", name=button, exact=True).click()
+        assert sent.value.status == status, (button, sent.value.status)
+        assert "no-store" in sent.value.headers["cache-control"]
+
+    def report(text):
+        reader.goto(ORIGIN + READ + "#" + ANCHOR)
+        actions = reader.locator("#report-" + ANCHOR)
+        actions.locator("summary").click()
+        link = actions.get_by_role("link", name=re.compile("Report an error"))
+        expect(link).to_have_attribute("href", REPORT_FORM)
+        capture(reader, "paragraph")
+        link.click()
+        if text == RETRACT:
+            expect(reader.locator('form[action^="/account/login/"] [name=next]')).to_have_value(REPORT_FORM)
+            reader.fill("[name=handle]", "brook")
+            reader.fill("[name=password]", PASSWORD)
+            reader.get_by_role("button", name="Sign in", exact=True).click()
+        expect(reader).to_have_url(ORIGIN + REPORT_FORM)
+        expect(reader.locator("blockquote")).to_have_text(ORIGINAL)
+        reader.fill("textarea[name=text]", text)
+        reader.fill("input[name=source]", SOURCE)
+        if text == RETRACT:
+            reader.check("input[name=ai]")
+            reader.fill("input[name=model]", "Fixture model")
+        reader.check("input[name=byline]")
+        capture(reader, "private-report")
+        post(reader, "Send privately")
+        expect(reader.locator("article")).to_contain_text("Waiting for review")
+        code = reader.locator('[role=status] strong').inner_text()
+        assert code and code not in reader.url
+        capture(reader, "receipt")
+        return code
+
+    def lookup(page, code, status=200):
+        page.goto(ORIGIN + ERRORS)
+        page.fill("input[name=code]", code)
+        post(page, "Check status", status)
+        assert code not in page.url
+
+    def public(version, fixes):
+        with visitor.expect_response(ORIGIN + FIXES) as response:
+            visitor.goto(ORIGIN + READ)
+        assert response.value.ok
+        assert response.value.json() == dict(version=version, fixes=fixes)
+        if fixes:
+            beside = visitor.locator("#report-" + ANCHOR + " > p")
+            expect(beside).to_contain_text(ANSWER)
+            expect(beside.locator("bdi")).to_have_text("Brook")
+        else:
+            expect(visitor.locator("#paper-errors")).to_have_count(0)
+            expect(visitor.locator("body")).not_to_contain_text(ANSWER)
+        body = visitor.inner_text("body")
+        assert not PRIVATE_DETAIL.search(body)
+        assert all(secret not in body for secret in (RETRACT, REPORT, SOURCE, receipt, withdrawn, FID, str(WORK)))
+
+    reader, other, owner, visitor = (participant() for _ in range(4))
+    for page, name in ((reader, "Brook"), (other, "Cedar")):
+        page.goto(ORIGIN + "/account/signup/")
+        signup(page, name)
+        expect(page).to_have_url(ORIGIN + "/account/")
+    # Check that signing back in preserves the exact paragraph on the first attempt.
+    reader.context.clear_cookies()
+    withdrawn = report(RETRACT)
+    lookup(reader, withdrawn)
+    post(reader, "Withdraw report")
+    lookup(reader, withdrawn)
+    expect(reader.locator("article")).to_contain_text("Withdrawn")
+    expect(reader.locator("article blockquote")).to_have_count(0)
+    capture(reader, "withdrawn")
+
+    receipt = report(REPORT)
+    assert receipt != withdrawn
+    other.goto(ORIGIN + ERRORS)
+    expect(other.locator("article")).to_have_count(0)
+    lookup(other, receipt, 404)
+    expect(other.locator("body")).not_to_contain_text(REPORT)
+    public(2, [])
+    capture(visitor, "no-public-reports")
+
+    # The first two sends count even though one was withdrawn. A duplicate
+    # and two unsafe attempts consume the rest of the per-visitor window.
+    for text, status in [(REPORT, 400), ("fixtureblocked", 400), ("<bad>", 400), ("Another report", 429)]:
+        reader.goto(ORIGIN + REPORT_FORM)
+        reader.fill("textarea[name=text]", text)
+        post(reader, "Send privately", status)
+    expect(reader.locator("body")).to_contain_text("Too many reports")
+    capture(reader, "rate-limited")
+
+    owner.goto(ORIGIN + "/account/login/")
+    owner.fill("[name=handle]", "river-editor")
+    owner.fill("[name=password]", PASSWORD)
+    owner.get_by_role("button", name="Sign in", exact=True).click()
+    expect(owner).to_have_url(ORIGIN + "/account/")
+    owner.locator(f'a[href="{ERRORS}"]').first.click()
+    queue = owner.locator("article")
+    expect(queue).to_have_count(1)
+    for text in (ORIGINAL, REPORT, SOURCE, "Brook"):
+        expect(queue).to_contain_text(text)
+    expect(queue.locator('[value="accept"]')).to_have_count(0)
+    capture(owner, "private-review")
+
+    stage(PAPER.replace(ORIGINAL, CORRECTED), 3)
+    public(3, [])
+    owner.reload()
+    for text in (ORIGINAL, CORRECTED):
+        expect(queue).to_contain_text(text)
+    queue.locator('form:has([value="accept"]) textarea').fill(ANSWER)
+    capture(owner, "compare-and-answer")
+    post(owner, "Confirm fix and publish answer with credit")
+    expect(queue).to_have_count(0)
+
+    public(3, [dict(anchor=ANCHOR, reported=2, version=3, answer=ANSWER, credit="Brook")])
+    expect(visitor.locator("#" + ANCHOR)).to_have_text(CORRECTED)
+    visitor.locator(".rp-activity summary").click()
+    visitor.locator('[data-tab="errors"]').click()
+    panel = visitor.locator("#paper-errors")
+    expect(panel.locator("p")).to_be_visible()
+    for text in (ANSWER, "Brook", "reported on version 2"):
+        expect(panel).to_contain_text(text)
+    expect(panel.locator("a")).to_have_attribute("href", READ + "#" + ANCHOR)
+    capture(visitor, "credited-correction")
+    stage(PAPER, 2)
+    public(2, [])
+    lookup(reader, receipt)
+    outcome = reader.locator("article")
+    for text in ("Accepted", ANSWER, "Fixed in version 3"):
+        expect(outcome).to_contain_text(text)
+    expect(outcome.locator("button")).to_have_count(0)
+    capture(reader, "accepted-receipt")
+
+
+def journey(browser, width, theme, manuscript, *, step4_release=None):
     from playwright.sync_api import expect
     from say.request_guard import PRIVATE_DETAIL
 
@@ -310,8 +493,18 @@ def journey(browser, width, theme, manuscript):
         nonlocal count
         count += 1
         assert page.evaluate("innerWidth") == width
+        if step4_release:
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), name
+            assert page.evaluate("matchMedia('(prefers-color-scheme: dark)').matches") == (theme == "dark")
+            # papers.css inherits its palette from topbar.css. An absent
+            # stylesheet would otherwise produce a transparent paper in both modes.
+            background = page.evaluate("getComputedStyle(document.body).backgroundColor")
+            assert background == ("rgb(20, 23, 26)" if theme == "dark" else "rgb(251, 250, 247)"), name
         screenshot(page, f"{count:02}-{name}")
         print("PASS", name, flush=True)
+
+    if step4_release:
+        return error_journey(participant, capture, step4_release)
 
     writer = participant()
     writer.goto(ORIGIN + READ)
@@ -428,7 +621,9 @@ def run(step, width, theme):
     with serve(store), sync_playwright() as pw:
         browser = pw.chromium.launch()
         try:
-            journey(browser, width, theme, manuscript)
+            def stage(text, version):
+                release(store, theme, text, version)
+            journey(browser, width, theme, manuscript, step4_release=stage if step == "step4" else None)
         except Exception:
             # Keep the original assertion even if a page itself has crashed.
             for i, context in enumerate(browser.contexts):
