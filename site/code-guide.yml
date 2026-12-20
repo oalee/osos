@@ -8,7 +8,7 @@ en:
       text: On Linux, use Git and Python 3.11 or newer with PyYAML. Add Beautiful Soup 4 for tests. Choose one clone command. The first uses the public Git host. The second uses the GitHub mirror, which can lag behind main.
       alternatives:
         - git clone https://ososcience.duckdns.org/git/osos/osos.git
-        - git clone https://github.com/oalee/osos.git
+        - git clone https://ososcience.duckdns.org/git/osos/osos.git
     - heading: Work under a pen name
       text: Enter the checkout and start a branch. Replace River Finch and the example address with a public alias and a non-identifying address. Git stores both in each commit. Check the author and committer before sharing. A pen name cannot guarantee anonymity.
       commands:

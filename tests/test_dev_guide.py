@@ -29,7 +29,7 @@ if CLEAN:
 
 # Never execute arbitrary instructions from Markdown or YAML.
 COMMANDS = """git clone https://ososcience.duckdns.org/git/osos/osos.git
-git clone https://github.com/oalee/osos.git
+git clone https://ososcience.duckdns.org/git/osos/osos.git
 cd osos
 git switch -c fix-task-link
 git config --local user.name "River Finch"
