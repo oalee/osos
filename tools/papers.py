@@ -405,11 +405,13 @@ def hub(dist, slug, p, lang, videos, allowed, article="", changes=False):
         # The versions hook fills the static slot only once the numbered files exist.
         headings = re.findall(r'<h2 id="(s-[a-z0-9-]+)">(.*?)</h2>', article)
         contents = ''.join(f'<li><a href="#{key}">{text}</a></li>' for key, text in headings)
+        lay = link('#s-lay-summary', READING['lay_summary']) if 's-lay-summary' in dict(headings) else ''
         target = '#s-abstract' if 'id="s-abstract"' in article else '#reading'
         return f'''<section class="rp-hub" lang="en" dir="ltr">
 <link rel="stylesheet" href="/en/_app/paper-versions.css">
 <nav class="rp-work" {feed} aria-label="Paper">
 <a data-tab="read" aria-current="page" href="{target}">{esc(READING['read'])}</a>
+{lay}
 <details class="rp-contents"><summary>{esc(READING['contents'])}</summary><ol>{contents}</ol></details>
 <details class="rp-activity"><summary>{esc(READING['activity'])}</summary>
 <div>{activity}<a data-tab="versions" href="#paper-versions">{esc(READING['editions'])}</a></div></details>
@@ -469,6 +471,8 @@ def paper_card(slug, paper, lang, summary_link='', review=''):
             status = esc(paper['type'])
         return (f'<section class="rp-row"><h2>{link(url, title)}</h2>'
                 f'<p class="rp-meta">{status}</p>{review}<p class="rp-abstract">{esc(summary)}</p>'
+                f'<a class="rp-draft" href="{esc(url)}" aria-label="{esc(READING["read_draft"])} — {esc(title)}">'
+                f'{esc(READING["read_draft"])}</a>'
                 f'<p class="rp-version" data-version-for="{esc(slug)}">{esc(version)}</p>'
                 f'<details><summary>{esc(READING["more"])}</summary>'
                 f'<div class="rp-note">{"".join(actions)}</div></details></section>')

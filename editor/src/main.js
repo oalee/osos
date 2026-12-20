@@ -174,6 +174,11 @@ function textForSave() {
   if (t2 !== t) { source.silent = true; source.replace(t2, source.view.state.selection.main.head); source.silent = false; }
   return t2;
 }
+function showVersion(commit) {
+  if (!commit) return toast(ui('Version not saved. Keep this tab open and try again after saving.'), 'err');
+  const label = isCopy() ? ui('Version named in your copy. Nothing sent. ') : ui('Version saved: ');
+  toast(label + commit.subject.replace(/^Version: /, ''), 'ok');
+}
 /** Saves the open document. Resolves to true when everything is acknowledged by the server (or nothing needed saving), false when it failed or is waiting. */
 async function autosave(opts = {}) {
   if (!S.id) return true;
@@ -186,7 +191,7 @@ async function autosave(opts = {}) {
       }
       try {
         const r = await api('api/save', { id, text: live.ytext.toString(), base_version: null, base: null, named: true, message: opts.message, force: true });
-        if (r.commit) toast(ui('Version saved: ') + r.commit.subject.replace(/^Version: /, ''), 'ok');
+        showVersion(r.commit);
       } catch (e) { toast(e.message, 'err'); return false; }
     }
     return true;
@@ -212,7 +217,7 @@ async function autosave(opts = {}) {
       status.last = savedWord() + ' ' + fmtShort(Date.now());
       status(S.dirty ? ui('Saving…') : status.last);
       if (typeof isCopy === 'function' && isCopy()) refreshCopyState();   // the count of changed paragraphs follows the acknowledged save
-      if (r.commit) toast(ui('Version saved: ') + r.commit.subject.replace(/^Version: /, ''), 'ok');
+      if (opts.named) showVersion(r.commit);
       S.offline = false;
     } catch (e) {
       if (e.status === 409) { S.dirty = true; showConflict(text, e.data); status(ui('Waiting for you: your change overlaps with someone else\'s')); }
@@ -1195,7 +1200,8 @@ async function openSendForm() {
     el('textarea', { id: 'fr-reply', maxlength: 300, dir: 'auto' }) : null;
   const returned = c.request?.paragraphs.filter(x => x.state === 'returned') || [];
   const unchanged = reply && returned.length === out.length && returned.every(x => c.outstanding.includes(x.key));
-  const go = el('button', { class: 'btn primary', id: 'fr-send', type: 'submit' }, heading);
+  const sendLabel = reply || lang === 'fa' ? heading : ui('Send proposal');
+  const go = el('button', { class: 'btn primary', id: 'fr-send', type: 'submit' }, sendLabel);
   const checked = isPlain() ? el('input', { type: 'checkbox', required: true }) : null;
   const form = el('form', { class: 'modal send', role: 'dialog', 'aria-label': heading, novalidate: true },
     el('h3', {}, heading), el('p', {}, isPlain() ? ui('Invited readers can see your proposal. The maintainer decides paragraph by paragraph.') : memberProposal
@@ -1215,7 +1221,6 @@ async function openSendForm() {
     el('p', { class: 'hint' }, isPaper() ? ui`They read it under your name, ${myByline()}. Please do not write private details or accounts.` : ui`They read it under your made-up name, ${myByline()}. Please do not write names of people or accounts.`),
     err, el('div', { class: 'row end' }, el('button', { type: 'button', class: 'btn ghost', onclick: closeModal }, ui('Cancel')), go));
   const checkFirst = isPaper() && S.me.features?.proposal_checks;
-  const sendLabel = go.textContent;
   const checkLabel = lang === 'fa' ? 'بررسی پیش از ارسال' : 'Check before sending';
   const checks = el('ul', { role: 'status', tabindex: -1 });
   let reviewed, generation = 0;
@@ -1473,14 +1478,20 @@ let cursorT = null;
 const cursorTick = () => { clearTimeout(cursorT); cursorT = setTimeout(pollOnce, 1200); };
 
 // ---- toolbar ----------------------------------------------------------------------------------------------
-function composer({ title, placeholder, submit, value = '', multiline = true, optional = false }) {
+function composer({ title, placeholder, submit, hint, action, maxLength, value = '', multiline = true, optional = false }) {
   closeModal();
   const input = multiline ? el('textarea', { rows: 3, placeholder }) : el('input', { type: 'text', placeholder });
   input.value = value;
   const go = () => { const v = input.value.trim(); if (!v && !optional) return; closeModal(); submit(v); };
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey || !multiline)) { e.preventDefault(); go(); } if (e.key === 'Escape') closeModal(); });
-  const box = el('div', { class: 'modal small', role: 'dialog', 'aria-label': title }, el('h3', {}, title), input,
-    el('div', { class: 'row end' }, el('button', { class: 'btn ghost', onclick: closeModal }, ui('Cancel')), el('button', { class: 'btn primary', onclick: go }, ui('OK'))));
+  const box = el('div', { class: 'modal small', role: 'dialog', 'aria-label': title }, el('h3', {}, title),
+    hint ? el('p', { class: 'hint', id: 'composer-hint' }, hint) : null, input,
+    el('div', { class: 'row end' }, el('button', { class: 'btn ghost', onclick: closeModal }, ui('Cancel')), el('button', { class: 'btn primary', onclick: go }, action || ui('OK'))));
+  if (hint) {
+    input.setAttribute('aria-describedby', 'composer-hint');
+    input.setAttribute('aria-label', placeholder);
+  }
+  if (maxLength) input.maxLength = maxLength;
   showModal(box); input.focus();
 }
 let modalOpener;
@@ -1799,7 +1810,7 @@ async function openFile(id, opts = {}) {
     const ent = S.files.find((x) => x.id === id);
     $('#title-name').textContent = (ent && ent.title) || parts[parts.length - 1].replace(/\.md$/, '');
     $('#title-path').textContent = plain && !isCopy() ? ui('Farsi plain texts') : isCopy() && isPaper() ? ui('Your copy') : parts.slice(0, -1).join(' / ');
-    $('#btn-history').disabled = !f.git;
+    $('#btn-version').disabled = $('#btn-history').disabled = !f.git;
     status.last = f.last ? (f.last.author === 'Earlier author' ? ui`Last saved as it was brought in, ${fmtDate(f.last.date)}` : ui`Last saved by ${f.last.author}, ${fmtDate(f.last.date)}`) : ui('Opened');
     enterView(S.view, f.text);
     S.dirty = S.offline = false; status(status.last);
@@ -2149,7 +2160,10 @@ function openMore() {
     showModal(el('div', { class: 'modal', role: 'dialog' }, el('h3', {}, myByline()), guide,
       el('button', { class: 'btn', onclick: closeModal }, ui('Close'))));
   }, { sub: ui('How to contribute · راهنمای همکاری') }));
-  if (!S.reviewer) rows.push(row(ui('Save version'), () => $('#btn-version').click(), { sub: ui('Give this moment a name'), disabled: !S.id }));
+  if (!S.reviewer) rows.push(row($('#btn-version').textContent, () => $('#btn-version').click(), {
+    sub: isCopy() ? ui('Find it in History without sending changes') : ui('Find this draft in History'),
+    disabled: !S.id || $('#btn-version').disabled,
+  }));
   if (!$('#btn-publish').hidden) rows.push(row(ui('Publish this version'), () => $('#btn-publish').click(), { sub: ui('Make the text public, without comments') }));
   if (!$('#btn-propose').hidden) rows.push(row($('#btn-propose').textContent, () => $('#btn-propose').click(), { sub: isCopy() ? ui('Tell the author what you changed') : ui('Your own copy of this text') }));
   if (!$('#btn-changes').hidden) rows.push(row($('#btn-changes').textContent, () => $('#btn-changes').click(), { sub: ui('What others propose') }));
@@ -2300,11 +2314,18 @@ async function publishThread(t) {
 function applyTheme(t) { document.documentElement.dataset.theme = t; $('#btn-theme').textContent = t === 'dark' ? ui('Light') : ui('Dark'); }
 $('#btn-theme').addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('osos-editor-theme', t); applyTheme(t); });
 applyTheme(document.documentElement.dataset.theme);
-$('#btn-version').addEventListener('click', () => composer({ title: ui('Save a named version'), placeholder: ui('For example: Draft sent to the committee'), multiline: false, submit: async (m) => {
-  const id = S.id;
-  if (!S.live && (!await flushSave() || S.id !== id)) return toast(ui('Version not saved. Keep this tab open and try again after saving.'), 'err');
-  await autosave({ named: true, message: m });
-} }));
+$('#btn-version').addEventListener('click', () => composer({
+  title: ui('Name this version'), placeholder: ui('Name of this version'), multiline: false, maxLength: 200,
+  hint: isCopy()
+    ? ui('Your draft saves automatically. Naming this version helps you find it in History without sending a proposal.')
+    : ui('Your draft saves automatically. A name helps you find this version in History.'),
+  action: ui('Name this version'),
+  submit: async (m) => {
+    const id = S.id;
+    if (!S.live && (!await flushSave() || S.id !== id)) return toast(ui('Version not saved. Keep this tab open and try again after saving.'), 'err');
+    await autosave({ named: true, message: m });
+  }
+}));
 
 // ---- Ask the data (R5) ---------------------------------------------------------------------------------------------
 const STATE_WORDS = { asked: ui('Asked, waiting'), answered: ui('Answered'), declined: ui('Declined') };

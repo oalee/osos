@@ -36,6 +36,8 @@ en:
     papers: All papers
     contents: Sections
     read: Read paper
+    read_draft: Read draft
+    lay_summary: Lay summary
     formats: Formats and sources
     more: Research links
     activity: Activity
