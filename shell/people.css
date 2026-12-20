@@ -143,3 +143,9 @@
 .directory .profile-empty a{display:flex;font-weight:600}
 .directory .profile-tools+header .account-badge{max-width:100%;overflow-wrap:anywhere}
 .directory .profile-tools+header,.directory .profile-paths{overflow-wrap:anywhere}
+.pmoments{list-style:none;padding:0;margin:18px 0;overflow-wrap:anywhere}
+.pmoments>li{margin-inline-start:6px;-webkit-border-start:2px solid var(--ob-line);border-inline-start:2px solid var(--ob-line);padding:0 16px 20px}
+.pmoments .pyear:before{content:"";display:inline-block;margin:0 6px;margin-inline:-22px 12px;width:10px;height:10px;border-radius:50%;background:var(--ob-accent)}
+.pmoments h3,.pmoments p{margin:0 0 8px}
+.pmoments ul{padding-inline-start:20px}
+.pmoments ul li{margin-block:8px}
