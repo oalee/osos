@@ -93,7 +93,7 @@ class Door(unittest.TestCase):
         article = papers.paragraph_actions('<p id="p-test-1">Reader</p>',notes.PAPER)
         self.assertNotIn('contribute', papers.paragraph_actions('<p id="p-test-1">x</p>','/en/wlf-paper/'))
         links = parse(article).select('a')
-        self.assertEqual(len(links),3)
+        self.assertEqual(len(links),5)
         for link in links:
             self.assertEqual(parse_qs(urlsplit(link['href']).query)['on'],[notes.PAPER+'#p-test-1'])
         subprocess.run([sys.executable,'-B',ROOT/'tools/ideas.py',self.root],check=True)
