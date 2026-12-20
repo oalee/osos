@@ -172,10 +172,18 @@ class Items(unittest.TestCase):
             first,second = [r for r in graph['nodes'] if r['kind']=='idea'][:2]
             uid = items.public_id(first['id'])
             previous = next(r for r in rows if r['id']==uid)
+            graph['nodes'].append(dict(id='open/example', kind='question',
+                                       title='What happens after 3 tries?', sentence='Try 4 times.'))
             first['replies'] = 3
             first['title'] = second['title']
             items.write(dist,'/api/graph-views.json',json.dumps(graph))
             renamed,_ = items.collect(dist)
+            example = next(r for r in renamed if r['title']=='What happens after 3 tries?')
+            self.assertEqual(example['title_fa'], example['title'])
+            self.assertEqual(example['summary_fa'], 'Try 4 times.')
+            self.assertEqual(example['languages'], ['en'])
+            self.assertEqual(items.href(example,'fa'), example['url'])
+            self.assertIn('<bdi lang="en">Try 4 times.</bdi>', items.render_row(example,'fa'))
             self.assertEqual(next(r['counts']['replies'] for r in renamed if r['id']==uid),3)
             self.assertEqual(next(r['title'] for r in renamed if r['url']==previous['url']),second['title'])
             self.assertEqual(sum(r['title']==second['title'] for r in renamed),2)

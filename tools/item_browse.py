@@ -163,10 +163,7 @@ def finder(lang,name,query=None,hidden=''):
 
 
 def title_link(row,lang):
-    text = items.local(row,'title',lang)
-    if lang=='fa' and 'fa' not in row['languages']:
-        text += ' '+items.label(lang,'(in English)')
-    return f'<a dir="auto" href="{esc(items.href(row,lang))}">{esc(text)}</a>'
+    return items.item_link(row,lang)
 
 
 def highlights(rows,area):
