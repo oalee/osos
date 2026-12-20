@@ -15,7 +15,7 @@ The Woman Life Freedom study found three ideological groups on Persian Twitter, 
 
 **ID:** `proposal/wlf-research-methodology` · **Part of:** [Woman Life Freedom propaganda](../projects/wlf-propaganda/wlf-overview.md) · **Contains:** [Label the WLF tweet dataset](wlf-labelling.md) · [Show in map](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wlf-research-methodology) · Funding: none yet
 
-This is an open research proposal (CC-BY 4.0), drafted by AI from the author's direction and the 2023 thesis. No person has reviewed it yet.
+This is an open research proposal (CC-BY 4.0), drafted by AI from the author's direction and the initial study. No person has reviewed it yet.
 
 ## Deliverables at a glance
 
@@ -37,7 +37,7 @@ Key claims (AI drafts, each with a source and counter-claims in the [details](wl
 - **C1** Computational propaganda is the use of algorithms, automation and human curation to spread misleading information.
 - **C2** Detecting propaganda automatically depends on labelled data, and labelling is hard.
 - **C3** Iranian Twitter activism around #MahsaAmini took place in times of computational propaganda.
-- **C4** In the thesis data a partisan slogan spread mainly from one network, so the search terms may skew the sample.
+- **C4** In the study data a partisan slogan spread mainly from one network, so the search terms may skew the sample.
 - **C5** SemEval-2023 Task 3 defines 23 persuasion techniques in six groups.
 
 **Related:** addresses [wlf-propaganda/P-001](../decisions.md#wlf-propaganda-p-001) · part of [Woman Life Freedom propaganda](../projects/wlf-propaganda/wlf-overview.md) · contains [Label the WLF tweet dataset](wlf-labelling.md)

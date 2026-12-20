@@ -14,7 +14,7 @@ built_from:
 
 # What is propaganda, and what did we find on Persian Twitter?
 
-**AI draft.** Written by an AI only from the pages listed above, nothing added from outside. A person must check every claim against the sources before this video is published. The study is a 2023 master's thesis that is being revised, so the findings may change.
+**AI draft.** Written by an AI only from the pages listed above, nothing added from outside. A person must check every claim against the sources before this video is published. The study is under revision, so the findings may change.
 
 ## Scene 1: A word you hear often
 - **Narration:** You hear the word propaganda all the time. But what does it mean? Propaganda is an attempt to shape what people think, on purpose, to reach a goal chosen in advance. It is not just sharing an opinion. It often shows only the facts that help its side. It uses loaded words, to make you feel first and think later.

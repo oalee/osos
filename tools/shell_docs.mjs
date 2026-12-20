@@ -102,7 +102,7 @@ function build(slug, id) {
     if (n.type === 'comment' && /provenance-footer/.test(n.value || '')) break_ = true;
     if (typeof break_ !== 'undefined' && break_ && n.type !== 'footnoteDefinition') continue;
     if (n.type === 'heading' && n.depth === 1 && !seenH1) { seenH1 = true; continue; }   // the first h1 is the chapter title; a later h1 (chapter 5 "Deadends") is a section, as in the source
-    if (n.type === 'paragraph' && /^Draft based on a 2023/.test(textOf(n))) continue;
+    if (n.type === 'paragraph' && /^Draft based on the initial study/.test(textOf(n))) continue;
     if (n.type === 'heading' && (n.depth === 2 || n.depth === 1)) { cur = { h: n, body: [] }; secs.push(cur); continue; }
     (cur ? cur.body : intro).push(n);
   }
@@ -201,7 +201,7 @@ main table{border-collapse:collapse;font-size:13px}main th,main td{border:1px so
 <table class="pt"><thead><tr><td><div class="running">OSOS · Propaganda on Twitter around Woman Life Freedom · AI draft, not reviewed by a person · text commit ${esc(PAPER)} · platform commit ${esc(PLATFORM)} · ${DATE}</div></td></tr></thead><tbody><tr><td>
 <main>
 <h1>Propaganda on Twitter around Woman Life Freedom: the paper, for printing</h1>
-<p class="meta">AI draft based on a 2023 thesis, not reviewed by a person. Text commit ${esc(PAPER)}, platform commit ${esc(PLATFORM)}, printed ${DATE}. Online: https://ososcience.duckdns.org/en/#/osos/wlf-propaganda</p>
+<p class="meta">AI draft based on the initial study, not reviewed by a person. Text commit ${esc(PAPER)}, platform commit ${esc(PLATFORM)}, printed ${DATE}. Online: https://ososcience.duckdns.org/en/#/osos/wlf-propaganda</p>
 <div class="how"><p><strong>How to comment on paper.</strong> Print this page (the browser's Print command, or Save as PDF). Every paragraph has a number such as <strong>5.12</strong> (chapter 5, paragraph 12; A is the appendices). Write your comments on the sheet at the end, one row per comment, starting with that number. Hand the sheet back or photograph it; the author copies each comment into the editor.</p>
 <p><button type="button" onclick="window.print()">Print or save as PDF</button> <a class="b" href="#sheet">Go to the comment sheet</a> <a class="b" href="/en/#/osos/wlf-propaganda">Read online</a></p></div>
 <nav aria-label="Chapters" style="margin-top:1.4em"><h2>Chapters</h2><ol>${toc}</ol></nav>

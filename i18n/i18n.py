@@ -120,7 +120,9 @@ def update():
     tmp = tempfile.mkdtemp()
     for lang in LANGS:
         for p in pages():
-            if p in NO_PO:
+            # Keep the original appendix catalogue intact. The public import
+            # ends at C and may use existing translations for those sections.
+            if p in NO_PO or p == "projects/wlf-propaganda/wlf-paper-8-appendices.md":
                 continue
             extract(p, lang, tmp)
         update_site_po(lang)

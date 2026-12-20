@@ -23,10 +23,10 @@ msgstr "گزارش روند"
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-process-log.md
 msgid ""
-"Draft based on a 2023 master's thesis. It is being revised into a paper in "
+"Draft based on the initial study. It is being revised into a paper in "
 "the open and will change."
 msgstr ""
-"پیش‌نویسی بر پایه‌ی یک پایان‌نامه‌ی کارشناسی ارشد در سال ۲۰۲۳. این متن در "
+"پیش‌نویسی بر پایه‌ی یک مطالعه. این متن در "
 "برابر چشم همه به یک مقاله بازنگری می‌شود و تغییر خواهد کرد."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
@@ -72,18 +72,18 @@ msgstr ""
 #: projects/wlf-propaganda/wlf-process-log.md
 #, no-wrap
 msgid ""
-"| 2026-12-09 | Thesis imported as the starting draft of the paper (converted"
+"| 2026-12-09 | Study imported as the starting draft of the paper (converted"
 " from LaTeX). |\n"
 msgstr ""
-"| 2026-12-09 | پایان‌نامه به‌عنوان پیش‌نویس آغازین مقاله وارد شد (تبدیل‌شده "
+"| 2026-12-09 | مطالعه به‌عنوان پیش‌نویس آغازین مقاله وارد شد (تبدیل‌شده "
 "از LaTeX). |\n"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-process-log.md
 #, no-wrap
-msgid "| 2023-08-25 | Last version of the thesis source. |\n"
-msgstr "| 2023-08-25 | آخرین نسخه‌ی منبع پایان‌نامه. |\n"
+msgid "| Earlier | Last version of the original manuscript. |\n"
+msgstr "| — | آخرین نسخه‌ی منبع مطالعه. |\n"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
@@ -170,14 +170,14 @@ msgstr ""
 #, no-wrap
 msgid ""
 "*Made with AI (model claude-sonnet-5-5) from [prompt "
-"04](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) · not yet"
+"04](/provenance/prompts/04-convert-study-into-project-1-pages.md) · not yet"
 " reviewed by a person · "
 "[history](https://ososcience.duckdns.org/git/osos/wlf-"
 "propaganda/commits/branch/main/paper/wlf-process-log.md) · [AI "
 "provenance](provenance.md)*\n"
 msgstr ""
 "*ساخته‌شده با هوش مصنوعی (مدل claude-sonnet-5-5) از [دستور "
-"۰۴](/provenance/prompts/04-convert-thesis-into-project-1-pages.md) · هنوز "
+"۰۴](/provenance/prompts/04-convert-study-into-project-1-pages.md) · هنوز "
 "توسط انسان بازبینی نشده · "
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/wlf-"
 "propaganda/commits/branch/main/paper/wlf-process-log.md) · [منشأ هوش "

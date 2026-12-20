@@ -92,11 +92,11 @@ msgstr ""
 #~ msgid ""
 #~ "[Propaganda on Twitter around Woman Life Freedom](/en/projects/wlf-"
 #~ "propaganda/): an analysis of propaganda on Persian Twitter, being revised "
-#~ "from a 2023 master's thesis into a paper in the open."
+#~ "from the initial study into a paper in the open."
 #~ msgstr ""
 #~ "[پروپاگاندا در توییتر پیرامون زن، زندگی، آزادی](projects/wlf-propaganda/wlf-"
-#~ "overview.md): تحلیلی از پروپاگاندا در توییتر فارسی که از یک پایان‌نامه‌ی "
-#~ "کارشناسی ارشد سال ۲۰۲۳ در برابر چشم همه به مقاله بازنگری می‌شود."
+#~ "overview.md): تحلیلی از پروپاگاندا در توییتر فارسی که از یک مطالعه"
+#~ " در برابر چشم همه به مقاله بازنگری می‌شود."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -232,10 +232,10 @@ msgstr ""
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
 #~ msgid ""
-#~ "Status: draft based on a 2023 master's thesis, being revised into a paper in"
+#~ "Status: draft based on the initial study, being revised into a paper in"
 #~ " the open."
 #~ msgstr ""
-#~ "وضعیت: پیش‌نویس بر پایه‌ی یک پایان‌نامه‌ی کارشناسی ارشد در سال ۲۰۲۳، که در "
+#~ "وضعیت: پیش‌نویس بر پایه‌ی یک مطالعه، که در "
 #~ "برابر چشم همه به مقاله بازنویسی می‌شود. (صفحه‌ها به انگلیسی)"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;

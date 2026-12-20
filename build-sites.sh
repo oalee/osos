@@ -46,13 +46,21 @@ myst() { # work-tree base-url
   sg docker -c "docker run --rm --sysctl net.ipv6.conf.all.disable_ipv6=1 --user 1000:1000 -e HOME=/tmp -e npm_config_cache=/tmp/.npm -e BASE_URL=$2 -v $1:/site -w /site node:22-slim npx -y mystmd build --html"
 }
 
+sync_study() {
+  project=/home/al/claude/osos-projects/wlf-propaganda
+  target="$ROOT/site/projects/wlf-propaganda"
+  chapter=wlf-paper-8-appendices.md
+  rsync -a --delete --exclude _build --exclude "/$chapter" "$project/paper/" "$target/"
+  python3 -B "$ROOT/tools/public_appendices.py" "$project/paper/$chapter" "$target"
+  rsync -a --delete "$project/study/" "$target/study/"
+}
+
 if [ -n "$ONLY" ]; then
   # fast path: needs a complete base build in staging
   [ -f "$STAGE/.base-ok" ] && [ -f "$DIST/en/about-osos/index.html" ] && [ -f "$DIST/en/_app/content.json" ] && [ -f "$DIST/explore/index.html" ] && [ -d "$DIST/_reader" ] || {
     echo "build-sites --only shell: $STAGE has no complete base build (.base-ok); run ./build-sites.sh once without --only." >&2; exit 1; }
   rm -f "$STAGE/.build-ok" "$STAGE/.build-run"      # until this run has finished, staging must not be promoted
-  rsync -a --delete --exclude _build /home/al/claude/osos-projects/wlf-propaganda/paper/ "$ROOT/site/projects/wlf-propaganda/"   # case.yml etc. (step 1)
-  rsync -a --delete /home/al/claude/osos-projects/wlf-propaganda/study/ "$ROOT/site/projects/wlf-propaganda/study/"   # the study data the project page draws (P5)
+  sync_study
 else
 # 0. tooling image (cached after the first run)
 sg docker -c "docker build -q -t osos-i18n $ROOT/i18n" >/dev/null
@@ -70,8 +78,7 @@ python3 "$ROOT/tools/proposals.py" check
 python3 "$ROOT/tools/proposals.py" render
 
 # 1. project pages come from each project's own repository; PO files follow the English pages
-rsync -a --delete --exclude _build /home/al/claude/osos-projects/wlf-propaganda/paper/ "$ROOT/site/projects/wlf-propaganda/"
-rsync -a --delete /home/al/claude/osos-projects/wlf-propaganda/study/ "$ROOT/site/projects/wlf-propaganda/study/"   # the study data the project page draws (P5)
+sync_study
 i18n i18n/i18n.py update            # new/changed English sentences become untranslated/fuzzy in locales/*
 i18n check-translations.py          # statistics page site/translations.md and site/provenance.md
 i18n i18n/i18n.py lint              # English -> PO -> English must be lossless
@@ -129,10 +136,10 @@ cp -r "$ROOT/site/_build/reader-out/pagefind" "$DIST/pagefind"
 python3 -c "import sys; sys.path.insert(0,'$ROOT'); import postbuild; postbuild.sitemaps('$DIST')"   # sitemaps now include the item pages
 
 # 5. shared static files: assets (font, i18n.js/css), AI provenance prompts, the /learn/ redirect page
-# provenance/ is copied verbatim (never rewritten) to /provenance-files/; /provenance/ is only a redirect to the Provenance page
+# Prompts are copied verbatim. discussions.py exports the public instructions log to /provenance-files/; /provenance/ is only a redirect to the Provenance page
 mkdir -p "$DIST/provenance-files" "$DIST/learn"
 cp -r "$ROOT/assets" "$DIST/assets"
-cp -r "$ROOT/provenance/." "$DIST/provenance-files/"
+rsync -a --exclude /direction.md "$ROOT/provenance/" "$DIST/provenance-files/"
 cp -r "$ROOT/learn/." "$DIST/learn/"
 fi   # end of the base build (skipped by --only shell)
 
@@ -189,6 +196,7 @@ if [ -n "$HOOK_FAILS" ]; then
   echo "staging is incomplete and will not be promoted; fix the hook and build again." >&2
   exit 1
 fi
+python3 -B "$ROOT/tests/test_public_words.py" "$DIST"
 date -u +%Y-%m-%dT%H:%M:%SZ > "$STAGE/.build-ok"   # tools/promote_staging.sh refuses a staging without this marker
 # the run this build belongs to (set by publish.sh): promote refuses a staging that another run built (BUGHUNT-01 item 5)
 if [ -n "$OSOS_RUN_ID" ]; then printf '%s\n' "$OSOS_RUN_ID" > "$STAGE/.build-run"; else rm -f "$STAGE/.build-run"; fi

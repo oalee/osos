@@ -1288,13 +1288,13 @@ Questions, problems, ideas and decisions about the platform that are not technic
 (i-054)=
 ### I-054 · Idea · proposed (2026-12-12)
 
-**The thesis becomes papers; its future work becomes proposals**
+**From the study to papers and proposals**
 
-`osos/I-054` · audience: general · The Woman Life Freedom thesis is split into papers that can each be published, and every item of its future work becomes an idea or a proposal on the platform, with deliverables and a cost.
+`osos/I-054` · audience: general · The Woman Life Freedom study is split into papers that can each be published, and every item of its future work becomes an idea or a proposal on the platform, with deliverables and a cost.
 
-- **Idea:** The author: for the paper, things need to change: the video and everything else. The thesis needs to become papers, and its future work needs to become ideas and proposals (the author's instructions of 2026-12-12, put into plain English).
-- **Problem addressed:** a thesis is one long text for examiners; papers and proposals are what others can read, check, fund and continue.
-- **Coordinator's notes:** the first step the author named is the videos that explain the basics ([I-019](#i-019)). How to split the thesis is not decided; the method changes the author listed come first, and findings must be re-run before a paper claims them. Saved as an idea; nothing is built.
+- **Idea:** The author: for the paper, things need to change: the video and everything else. The study should be split into papers, with ideas and proposals for future work (the author's instructions of 2026-12-12, put into plain English).
+- **Problem addressed:** A single long report makes individual findings hard to check. Separate papers and proposals let readers review the evidence and fund or continue the work.
+- **Coordinator's notes:** the first step the author named is the videos that explain the basics ([I-019](#i-019)). How to split the study is not decided; the method changes the author listed come first, and findings must be re-run before a paper claims them. Saved as an idea; nothing is built.
 - **Status history:**
   - 2026-12-12 recorded as an idea from the author's direction (AI draft; not confirmed by a person)
 - **Links:**
@@ -2059,12 +2059,12 @@ Questions, problems, ideas and decisions about the platform that are not technic
 
 **A research project page is a frame for the author's study: whose words, which version, what is unfinished**
 
-`osos/D-033` · audience: general · The page of a research project shows the study in the author's own structure: the way from thesis to paper, the answer so far as single findings, the dataset as a card, the method as steps in progress, the runs and what is saved. Every block says whose words it is. An AI summary is marked until the author has checked it. Every finding names the method version and the run it came from, and is marked for re-checking when either changes.
+`osos/D-033` · audience: general · The page of a research project shows the study in the author's own structure: the way from study to paper, the answer so far as single findings, the dataset as a card, the method as steps in progress, the runs and what is saved. Every block says whose words it is. An AI summary is marked until the author has checked it. Every finding names the method version and the run it came from, and is marked for re-checking when either changes.
 
 - **Claim:** The author: the project will change, and the AI's simplification is not necessarily accurate; refining the method, the computations and saving the artifacts are still to be done (our wording of his message of 2026-12-12).
 - **Options:** keep the project page as a list of doors and the story page as the answer; rewrite the summaries more carefully; make the page a frame that shows the state of each part, quotes the author's text for the method, and computes which findings need re-checking.
 - **Reasons** (sources as checked in the topic [showing a dataset that cannot be published](projects/osos/research/documenting-sensitive-datasets.yml), 2026-12-12):
-  - The explainer, the story and the video were written by AI from the 2023 thesis; no person has checked them, and the method page lists eight planned changes.
+  - The explainer, the story and the video were written by AI from the initial study; no person has checked them, and the method page lists eight planned changes.
   - A dataset is documented by its motivation, composition, collection process and recommended uses (Gebru et al., 2021, https://arxiv.org/abs/1803.09010), and its description stays open when the data do not (FAIR A2, https://www.gofair.foundation/fair-principles/).
   - The more vulnerable the people in the data, the greater the duty to protect them; an exact quote can be found by a search (AoIR Internet Research Ethics 3.0, https://aoir.org/reports/ethics3.pdf).
   - A sentence that rests on a computation is only as current as the last run of that computation, so the page has to know which run that was.
@@ -2561,13 +2561,13 @@ Records about how the OSOS platform is built: editors, hosting, build tools and 
   - One repository per project (chosen).
 - **Reasons:**
   - **D-006/C1** Revisions on the first site were not transparent without Git. Evidence: The author: "here revisions are not transparent" ([author's instructions](/provenance/direction.md) (2026-12-09T13:16:24)). Counter-claims: none recorded.
-  - **D-006/C2** Each project, including the thesis, needs its own repository. Evidence: The author: "i like the git os os, for the idea, code, all, nice, with logs, for the thesis also needs a repo you know" ([author's instructions](/provenance/direction.md) (2026-12-09T13:26:32)). Counter-claims: none recorded.
+  - **D-006/C2** Each project, including the study, needs its own repository. Evidence: The author requested a separate repository for the study. Counter-claims: none recorded.
 - **How it was decided:** The author decided in conversation. an AI worker (claude-sonnet-5-5) built the repositories ([prompt 08-git-repo-and-forgejo-for-transparency: Git repo and Forgejo for transparency](/provenance/prompts/08-git-repo-and-forgejo-for-transparency.md) and [prompt 10-create-project-1-git-repository: Create project #1 Git repository](/provenance/prompts/10-create-project-1-git-repository.md)).
-- **Consequences:** The first research project's pages come from its own repository at build time. The history of the thesis before 2026-12-09 stays private until the paper is published.
+- **Consequences:** The first research project's pages come from its own repository at build time. The history of the study before 2026-12-09 stays private until the paper is published.
 - **Status history:**
   - 2026-12-09T13:26:32 decided
   - 2026-12-09 extended by [D-017](#d-017) (every project)
-  - 2026-12-12 the author: the history of the thesis writing and of the code will be added to the project's repository, so that researchers can see how the work was done. This replaces "the history before 2026-12-09 stays private until the paper is published". Before it goes public, the history is checked for personal names and emails in commit metadata, secrets, raw tweets, usernames and local paths (AI draft; not confirmed by a person)
+  - 2026-12-12 the author: the history of the study and its code will be added to the project's repository, so that researchers can see how the work was done. This replaces "the history before 2026-12-09 stays private until the paper is published". Before it goes public, the history is checked for personal names and emails in commit metadata, secrets, raw tweets, usernames and local paths (AI draft; not confirmed by a person)
 - **Links:**
   - Source: [author's instructions](/provenance/direction.md) (2026-12-09T13:26:32); [prompt 10-create-project-1-git-repository: Create project #1 Git repository](/provenance/prompts/10-create-project-1-git-repository.md); [process log](projects/osos/osos-process-log.md)
   - Implemented by: [commits mentioning D-006](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/search?q=D-006); [c5a08ec](https://ososcience.duckdns.org/git/osos/osos/commit/c5a08ec)
@@ -2805,11 +2805,11 @@ Questions, problems, ideas and decisions for the [Woman Life Freedom propaganda]
 
 `wlf-propaganda/P-001` · audience: general · No tweet in the dataset has a human label for propaganda technique or ideology. Only a few hundred hashtags were labelled by hand.
 
-- **What happened:** The thesis method was built for an unlabelled dataset and names "the dataset’s lack of labels" as a main challenge ([Chapter 5](projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md)). The author labelled a few hundred hashtags, not tweets. An attempt to label tweets with a ChatGPT-assisted tool labelled about 350 tweets in three weeks and was dropped, because several labellers must agree and there were not enough resources ([Method](projects/wlf-propaganda/wlf-method.md)). The author, 2026-12-09: "I could then have a proposal to label data, cost x, as part of a methodology proposal to conduct research on dataset" (the verbatim text is not yet in the [instructions log](/provenance/direction.md)).
-- **Impact:** The hashtag labels cannot be checked against tweets, and no model can be trained or tested on labelled Persian tweets. The thesis lists labelling tweets by propaganda technique as future work ([Chapter 7](projects/wlf-propaganda/wlf-paper-7-discussion.md)), and the planned revisions include hand-labelling a few hundred tweets ([Method](projects/wlf-propaganda/wlf-method.md)).
+- **What happened:** The study method was built for an unlabelled dataset and names "the dataset’s lack of labels" as a main challenge ([Chapter 5](projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md)). The author labelled a few hundred hashtags, not tweets. An attempt to label tweets with a ChatGPT-assisted tool labelled about 350 tweets in three weeks and was dropped, because several labellers must agree and there were not enough resources ([Method](projects/wlf-propaganda/wlf-method.md)). The author, 2026-12-09: "I could then have a proposal to label data, cost x, as part of a methodology proposal to conduct research on dataset" (the verbatim text is not yet in the [instructions log](/provenance/direction.md)).
+- **Impact:** The hashtag labels cannot be checked against tweets, and no model can be trained or tested on labelled Persian tweets. The study lists labelling tweets by propaganda technique as future work ([Chapter 7](projects/wlf-propaganda/wlf-paper-7-discussion.md)), and the planned revisions include hand-labelling a few hundred tweets ([Method](projects/wlf-propaganda/wlf-method.md)).
 - **Fix:** Proposed: [Label the WLF tweet dataset](proposals/wlf-labelling.md), part of [Research methodology for the WLF dataset](proposals/wlf-research-methodology.md). Not started.
 - **Status history:**
-  - 2026-12-09 raised from the author's instructions and the thesis
+  - 2026-12-09 raised from the author's instructions and the study
 - **Links:**
   - Source: the author's instructions of 2026-12-09; [Chapter 5](projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md); [Method](projects/wlf-propaganda/wlf-method.md)
   - Implemented by: not implemented yet

@@ -454,7 +454,7 @@ author_requirements:
     records: []
   - id: AR-C13
     theme: explanations-levels-video
-    requirement: "The thesis text is a stand-in; build the explanation style and several versions of a text (layman, technical) now"
+    requirement: "The study text is a stand-in; build the explanation style and several versions of a text (layman, technical) now"
     status: partial
     said: 3
     last: "2026-12-11"

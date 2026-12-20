@@ -12,6 +12,7 @@ and YAML files named in ITEMS.
 """
 import argparse, collections, datetime, glob, html, json, os, re, subprocess, sys
 import yaml
+from study_words import public_subject
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_OUT = os.path.join(ROOT, "site/_build/staging/variants/content.json")
@@ -295,8 +296,8 @@ def finances_item(nodes_by_item):
                generated_at=d["generated_at"],
                ledger_url=SITE + "/en/finances/#fin-" + FIN_PROJECT, per_task_url=SITE + "/en/finances/#per-task")
     # the number is shown once (in the box below); the words say what it is and what it is not
-    sentence = "What it has cost to put this study on OSOS so far: the author's active time and the AI subscription fee. It is not the cost of the original 2023 study. Paid by %s." % "; ".join(payers)
-    para = ("The author's active time is counted from the times of his own messages, at %.2f %s an hour, since December 2026 when the work moved to this platform; the thesis work before that is not counted. AI work covered by the flat subscription is not added. %d cost%s not given yet; nothing is guessed."
+    sentence = "What it has cost to put this study on OSOS so far: the author's active time and the AI subscription fee. It is not the cost of the initial study. Paid by %s." % "; ".join(payers)
+    para = ("The author's active time is counted from the times of his own messages, at %.2f %s an hour, since December 2026 when the work moved to this platform; earlier work is not counted. AI work covered by the flat subscription is not added. %d cost%s not given yet; nothing is guessed."
             % (fin["rate"], cur, t["unknown"], "" if t["unknown"] == 1 else "s"))
     return dict(
         id="finances", title="What it costs", kind="finances", sentence=sentence, paragraph=para,
@@ -463,7 +464,7 @@ def commits_of(file, repo=None, repo_path=None, forge=None):
     for ln in r.stdout.strip().split("\n"):
         if ln.count("\t") >= 2:
             d, h, sub = ln.split("\t", 2)
-            out.append(dict(date=d, hash=h, subject=sub, url="%s/git/osos/%s/commit/%s" % (SITE, forge or "osos", h)))
+            out.append(dict(date=d, hash=h, subject=public_subject(sub), url="%s/git/osos/%s/commit/%s" % (SITE, forge or "osos", h)))
     return out
 
 
@@ -480,7 +481,7 @@ def doc_item(cid, fname, label):
     rel = "site/projects/wlf-propaganda/" + fname
     front, body = read_md(rel)
     body = re.sub(r"^\([\w:.-]+\)=\s*$", "", body, flags=re.M)
-    body = re.sub(r"^Draft based on a 2023 master.*\n", "", body, flags=re.M)   # the "draft" note is shown as the AI chip
+    body = re.sub(r"^Draft based on the initial study.*\n", "", body, flags=re.M)   # the "draft" note is shown as the AI chip
     h1, intro, secs = split_sections(body)
     prov = (front.get("options") or {}).get("provenance") or {}
     ai = "Made by %s; %s" % (prov.get("made_by", "unknown"), "checked by a person." if prov.get("human_reviewed") else "not yet checked by a person.")

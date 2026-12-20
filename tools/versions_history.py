@@ -8,6 +8,7 @@ shows the rest. Words come from site/versions-words.yml. Works on the repository
 import html, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import versions_lib as L
+from study_words import public_subject
 
 E = lambda s: html.escape(str(s), quote=True)
 GIT = ["git", "-C", L.ROOT]
@@ -33,7 +34,7 @@ def privacy_words():
 
 def plain(subject, words):
     """a commit subject in plain words: no ids, no paths, no tail, short"""
-    s = subject.strip()
+    s = public_subject(subject).strip()
     s = re.sub(r"^Publish \d{4}-\d{2}-\d{2}(?: \(\d+\))?:\s*", "", s)
     s = re.sub(r"^Live:\s*", "", s)
     s = re.sub(r"\((?:[^()]*merge\+deploy|[^()]*Fable[^()]*)\)", "", s)

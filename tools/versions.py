@@ -8,6 +8,7 @@ Key = site-relative path of the page source ("roadmap.md", "projects/wlf-propaga
   python3 tools/versions.py [DIST]      (default site/_build/staging/html)
 """
 import json, os, subprocess, sys
+from study_words import public_subject
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = os.environ.get("SITE_URL", "https://ososcience.duckdns.org").rstrip("/")
@@ -44,7 +45,7 @@ def main(dist):
             versions = []
             for sha, short, date, subject in history(gitdir, path):
                 versions.append({
-                    "sha": sha, "short": short, "date": date, "subject": subject,
+                    "sha": sha, "short": short, "date": date, "subject": public_subject(subject),
                     "view": "%s/%s/src/commit/%s/%s" % (FORGE, repo, sha, path),
                     "compare": "%s/%s/compare/%s...main" % (FORGE, repo, sha),
                 })

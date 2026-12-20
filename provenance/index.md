@@ -9,7 +9,7 @@ See also: [the initial plan](initial-plan.md) and [the author's instructions, ve
 | 2026-12-09T13:00:26 | task | Build MyST public site skeleton | sonnet | [01-build-myst-public-site-skeleton.md](prompts/01-build-myst-public-site-skeleton.md) |
 | 2026-12-09T13:00:40 | task | Write contribute and explainer content | sonnet | [02-write-contribute-and-explainer-content.md](prompts/02-write-contribute-and-explainer-content.md) |
 | 2026-12-09T13:05:27 | task | Fill OSOS project #0 site pages | sonnet | [03-fill-osos-project-0-site-pages.md](prompts/03-fill-osos-project-0-site-pages.md) |
-| 2026-12-09T13:07:09 | task | Convert thesis into project #1 pages | sonnet | [04-convert-thesis-into-project-1-pages.md](prompts/04-convert-thesis-into-project-1-pages.md) |
+| 2026-12-09T13:07:09 | task | Convert study into project #1 pages | sonnet | [04-convert-study-into-project-1-pages.md](prompts/04-convert-study-into-project-1-pages.md) |
 | 2026-12-09T13:08:52 | follow-up | Include tweet table, lightly anonymised | (same worker) | [04-followup-1.md](prompts/04-followup-1.md) |
 | 2026-12-09T13:09:07 | task | OSOS explainer levels and Farsi | sonnet | [05-osos-explainer-levels-and-farsi.md](prompts/05-osos-explainer-levels-and-farsi.md) |
 | 2026-12-09T13:09:20 | task | OSOS images, share cards, video | sonnet | [06-osos-images-share-cards-video.md](prompts/06-osos-images-share-cards-video.md) |
