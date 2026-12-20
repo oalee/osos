@@ -104,10 +104,12 @@ def points(slug, version, form, draft):
     return rows
 
 
-def review(db, slug, version, owner, pen, form):
+def review(db, slug, version, owner, pen, form, *, profile=None):
     """Only the reviewer may edit a draft or change its credit before approval."""
     op, credit = form["op"], form["credit"]
     if not public_paper(slug) or credit not in words()["credits"]:
+        raise ValueError
+    if profile and credit != "named":
         raise ValueError
     pen = scanned(pen, 48) if credit == "named" else ""
     key = slug, version, owner
@@ -116,12 +118,18 @@ def review(db, slug, version, owner, pen, form):
     if revision != (old["revision"] if old else 0):
         raise ValueError
     if op == "credit" and old and old["state"] == "sent":
-        db.execute("""UPDATE sheets SET credit=?,pen=?,revision=revision+1
-                      WHERE slug=? AND version=? AND owner=?""", (credit, pen, *key))
+        body = json.loads(old["body"])
+        body[0].pop("profile", None)
+        if profile:
+            body[0]["profile"] = profile
+        db.execute("""UPDATE sheets SET credit=?,pen=?,body=?,revision=revision+1
+                      WHERE slug=? AND version=? AND owner=?""", (credit, pen, json.dumps(body), *key))
         return
     if op not in ("save", "send") or old and old["state"] != "draft":
         raise ValueError
     body = points(slug, version, form, op == "save")
+    if profile:
+        body[0]["profile"] = profile
     db.execute("INSERT OR REPLACE INTO sheets VALUES(?,?,?,?,?,?,?,?,?)",
                (*key, pen, credit, json.dumps(body), "{}", "draft" if op == "save" else "sent", revision+1))
 
@@ -154,9 +162,15 @@ def report(row):
         return dict(credit=credit)
     if credit not in ("named", "unnamed"):
         raise ValueError
+    profile = body[0].pop("profile", None)
     result = dict(credit=credit, points=body)
     if credit == "named":
         result["pen"] = scanned(row["pen"], 48)
+        if profile:
+            if not re.fullmatch(r"[a-z][a-z0-9-]{1,30}[a-z0-9]", profile) or re.fullmatch(
+                    r"[ucsx][0-9a-f]{6,}|[a-z]+-[0-9]+|[0-9a-f]{7,}", profile):
+                raise ValueError("Invalid public profile address")
+            result["profile"] = profile
     return result
 
 

@@ -72,7 +72,7 @@ def cleared(text):
     return value
 
 
-def submit(db, user, label, form, publication, error):
+def submit(db, user, label, form, publication, error, *, profiles=False):
     intake_days(error)
     version, parts = publication
     anchor = form["paragraph"]
@@ -80,13 +80,16 @@ def submit(db, user, label, form, publication, error):
     if not quote or form["version"] != str(version) or form["passage"] != fingerprint(quote):
         raise error(409, "The passage changed. Start again from the released paper.")
     fields = {k: v for k, v in form.items() if k not in ("op", "paragraph", "passage", "version", "byline")}
-    if set(fields) - {"text", "source", "ai", "model", "website"} or form.get("byline", "") not in ("", "yes"):
+    choices = ("", "yes", "profile") if profiles else ("", "yes")
+    if set(fields) - {"text", "source", "ai", "model", "website"} or form.get("byline", "") not in choices:
         raise ValueError
     values = notes.validate(fields)
     if form.get("byline"):
         values["credit"] = cleared(user["name"])
     place = notes.PAPER + "#" + anchor
     notes.scan(dict(values, target=place))
+    if form.get("byline") == "profile":
+        values["profile_credit"] = True
     # Share the rolling member quota without copying any note into the editor inbox.
     contributions.admit(db, user, label, "error", {}, error)
     values.update(member_error=True, submitted_by=user["id"], status="sent", anchor=anchor,
@@ -141,7 +144,7 @@ def transition(user, author, form, publication, error):
         notes.persist(path, rows, row, prior)
 
 
-def public(store, error):
+def public(store, error, *, contributor=None):
     """Only cleared answers whose corrected paragraph is still in the release."""
     _, sp = space(store, error)
     try:
@@ -152,8 +155,15 @@ def public(store, error):
                 if (row["status"] != "accepted" or row["test_account"] or row["fixed_version"] > version
                         or fingerprint(parts.get(row["anchor"], "")) != row["fixed_passage"]):
                     continue
+                answer = cleared(row["answer"])
+                credit = cleared(row["credit"]) if row["credit"] else ""
+                if contributor is not None:
+                    if row.get("profile_credit") is True and credit and (row["submitted_by"], credit) == contributor:
+                        fixes.append(dict(anchor=row["anchor"], version=row["fixed_version"],
+                                          ai=bool(row.get("ai_model"))))
+                    continue
                 fixes.append(dict(anchor=row["anchor"], reported=row["version"], version=row["fixed_version"],
-                                  answer=cleared(row["answer"]), credit=cleared(row["credit"]) if row["credit"] else ""))
+                                  answer=answer, credit=credit))
             return dict(version=version, fixes=fixes)
     except (OSError, KeyError, TypeError, ValueError):
         raise error(503, "Corrections unavailable.") from None
@@ -164,6 +174,7 @@ def screen(store, user, session, query, form, t, wrap, error):
     if not isinstance(user, auth.PersonSession) or label not in dict(contributions.papers(store, user)):
         raise error(403, "Sign in with an eligible member account.")
     author = label in contributions.moderators(store, user)
+    profiles = features.enabled(store.cfg, "profile_credits") and not features.identity(user).test
     try:
         code = key = None
         anchor = ""
@@ -188,7 +199,7 @@ def screen(store, user, session, query, form, t, wrap, error):
                     if label not in dict(contributions.papers(store, fresh)):
                         raise error(403, "Account unavailable.")
                     if op == "submit":
-                        code = submit(db, fresh, label, form, publication, error)
+                        code = submit(db, fresh, label, form, publication, error, profiles=profiles)
                         key = receipts.digest(code)
                     else:
                         transition(fresh, label in contributions.moderators(store, fresh), form, publication, error)
@@ -197,7 +208,7 @@ def screen(store, user, session, query, form, t, wrap, error):
             version, parts = release(sp, error)
             if anchor not in parts:
                 raise error(404, "Paragraph unavailable.")
-            return compose(user, anchor, parts[anchor], version, days, t, wrap)
+            return compose(user, anchor, parts[anchor], version, days, t, wrap, profiles=profiles)
         with notes.locked(join_requests.DEFAULT_PENDING) as rows:
             items = [r for r in reports(rows) if r["submitted_by"] == user["id"] or author and r["status"] == "sent"]
         if key:
@@ -219,15 +230,23 @@ def screen(store, user, session, query, form, t, wrap, error):
         raise error(400, "Check the paragraph, duplicate reports, disclosure and private details.") from None
 
 
-def compose(user, anchor, quote, version, days, t, wrap):
+def compose(user, anchor, quote, version, days, t, wrap, *, profiles=False):
     hidden = note_form.hidden(op="submit", paragraph=anchor, version=str(version), passage=fingerprint(quote))
     fields = (hidden + '<input hidden name="website"><label>' + t("What is wrong and how can we check it?") +
               '<textarea name="text" dir="auto" required minlength="2" maxlength="2000"></textarea></label>'
               '<label>' + t("Source or evidence (optional)") + '<input name="source" dir="auto" maxlength="1000"></label>'
               '<label><input type="checkbox" name="ai" value="yes">' + t("I used AI") + '</label>'
-              '<label>' + t("Model, required if you used AI") + '<input name="model" dir="auto" maxlength="80"></label>'
-              '<label><input type="checkbox" name="byline" value="yes">' +
-              t("If accepted, credit me publicly as") + ' <bdi>' + escape(user["name"]) + '</bdi></label>')
+              '<label>' + t("Model, required if you used AI") + '<input name="model" dir="auto" maxlength="80"></label>')
+    name = ' <bdi>' + escape(user["name"]) + '</bdi>'
+    if profiles:
+        fields += ('<fieldset><legend>' + t("Credit if the paper is corrected") + '</legend>'
+                   '<label><input type="radio" name="byline" value="" checked>' + t("Credit a reader") + '</label>'
+                   '<label><input type="radio" name="byline" value="yes">' + t("On the paper only as") + name + '</label>'
+                   '<label><input type="radio" name="byline" value="profile">' +
+                   t("On the paper and my public profile as") + name + '</label></fieldset>')
+    else:
+        fields += ('<label><input type="checkbox" name="byline" value="yes">' +
+                   t("If accepted, credit me publicly as") + name + '</label>')
     return (f'<p><a href="{notes.PAPER}#{anchor}">' + t("Back to the paragraph") + '</a> · ' +
             t("Version") + f' {version}</p><blockquote dir="auto">{escape(quote)}</blockquote><p>' +
             t("Only you and the paper’s reviewers can read this report. Leave out personal details. "

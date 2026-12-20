@@ -230,11 +230,43 @@
     text: accountWord('Sign in', 'ورود') });
   var account = el('div', { 'class': 'ob-account' }, [signIn]);
   bar.insertBefore(account, versSheet);
+  var profilePath = location.pathname.match(/^\/en\/people\/([a-z][a-z0-9-]*)\/(?:browse\/.*)?$/);
+  var profileEdit = profilePath && document.querySelector('[data-profile-edit]');
+  var profileLive = profilePath && document.querySelector('.profile-live');
+  var accountRequest = 0;
+  function refreshProfile(me, request) {
+    if (!profilePath || !me) return;
+    var own = me.signed_in === true && me.handle === profilePath[1];
+    if (profileEdit) profileEdit.hidden = !own;
+    if (!profileLive || !me.features || !me.features.profile_credits) return;
+    fetch('/edit/api/profile-credits?handle=' + profilePath[1],
+      {cache:'no-store', credentials:'same-origin', redirect:'error'})
+      .then(function (r) { return r.ok && r.json(); })
+      .then(function (result) {
+        if (request !== accountRequest || !result || !Array.isArray(result.credits)) return;
+        var list = el('ul');
+        result.credits.forEach(function (row) {
+          if (!row || (row.private !== false && !own) || typeof row.text !== 'string') return;
+          var review = own && row.private === true && row.url === '/account/#reviews';
+          if (!review && !/^\/(?:edit\/)?en\/papers\/[a-z0-9-]+\/(?:changes\/[1-9][0-9]*\/|#p-[a-z0-9-]+)?$/.test(row.url)) return;
+          list.appendChild(el('li', {}, [el('a', {href:row.url, text:row.text})]));
+        });
+        if (list.firstChild) {
+          profileLive.replaceChildren(el('strong', {text:accountWord('Current credit')}), list);
+          profileLive.hidden = false;
+        }
+      }).catch(function () { /* Keep the released record. */ });
+  }
   function refreshAccount() {
+    var request = ++accountRequest;
+    if (profileEdit) profileEdit.hidden = true;
+    if (profileLive) { profileLive.hidden = true; profileLive.replaceChildren(); }
     account.replaceChildren(signIn);
     fetch('/api/me', { cache: 'no-store', credentials: 'same-origin', redirect: 'error' })
       .then(function (r) { return r.ok && r.json(); })
       .then(function (me) {
+        if (request !== accountRequest) return;
+        refreshProfile(me, request);
         if (me && me.signed_in === false && me.signup === 'open') {
           const back = /^\/(en|fa)\/(?:[a-zA-Z0-9._-]+\/)*$/.test(location.pathname)
             ? (accountLang ? '&' : '?') + 'next=' + encodeURIComponent(location.pathname) : '';
@@ -261,6 +293,8 @@
         if (Number.isInteger(me.moderation)) logout.before(el('a', { href: '/account/inbox/' + accountLang,
           text: accountWord('Contributor inbox', 'صندوق مشارکت‌ها') + ' · ' + me.moderation }));
         if (me.can_edit) logout.before(el('a', { href: '/edit/', text: accountWord('Open editor', 'ویرایشگر') }));
+        if (!me.profile_ready && ROOT === '/en' && me.features && me.features.profile_credits)
+          links.firstChild.after(el('a', {href:'/account/#credits', text:accountWord('Your credit')}));
         if (me.profile_ready) links.firstChild.after(el('a', { href: ROOT + '/people/' + me.handle + '/',
           text: accountWord('Your profile', 'نمایهٔ شما') }));
         menu.firstChild.firstChild.replaceWith(el('span', { 'aria-hidden': 'true', 'class': 'ob-initial', text: Array.from(name)[0] }));
