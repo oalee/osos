@@ -13,7 +13,7 @@ output=$(mktemp -d)
 git archive HEAD editor tools tests/scenarios tests/pw_collab_journey.py \
     tests/{say_fixture,test_scenario_delivery,test_contribution_status,test_cjp1,test_cj19,test_cj1718}.py \
     tests/{test_fp1011,test_platform,test_open_signup,test_fp0304}.py \
-    site/people-of-science.yml site/qa/qa \
+    site/people-of-science.yml site/code-guide.yml site/qa/qa \
     CONTRIBUTING.md docs/proposal-template.md docs/system/02-infrastructure.md \
     site/map/{graph,papers,areas,views,life-strip,ideas}.yml site/{ladder,reader-questions,chipin,about,problems-words}.yml \
     site/problems site/projects/open-science-civic-tech/paper.yml \
