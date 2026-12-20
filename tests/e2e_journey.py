@@ -265,12 +265,13 @@ def check_other_member(page, copy, manuscript):
     # writes, since a missing button alone says nothing about authorization.
     row = comments.paragraphs(manuscript)[0]
     note = dict(action="create", id=FID, paragraph=row["id"], text="Check the river direction.")
-    status = page.evaluate("""async body => (await fetch('/edit/api/comments', {
-        method: 'POST', headers: {'Content-Type':'application/json', 'X-OSOS-Editor':'1'},
-        body: JSON.stringify(body)})).status""", note)
+    # The script-free account page forbids page scripts, so send the writes
+    # with the browser context's own cookies and a same-origin Origin header.
+    status = page.request.post(ORIGIN + "/edit/api/comments", data=note,
+                               headers={"Origin": ORIGIN, "X-OSOS-Editor": "1"}).status
     assert status == 404, f"Paragraph comment returned {status}"
-    status = page.evaluate("""async path => (await fetch(path, {method: 'POST',
-        body: new URLSearchParams({action:'comment',text:'When was this measured?'})})).status""", FIRST)
+    status = page.request.post(ORIGIN + FIRST, form={"action": "comment", "text": "When was this measured?"},
+                               headers={"Origin": ORIGIN}).status
     assert status == 404, f"Proposal comment returned {status}"
     page.goto(ORIGIN + READ)
     expect(page.locator("#paper-bar [data-copy]")).to_be_visible()
