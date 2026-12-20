@@ -15,13 +15,13 @@
   <header id="top">
     <button id="btn-files" class="btn ghost" title="Show or hide the list of files" aria-label="Files">Files</button>
     <div id="title"><span id="title-name">Choose a file</span><span id="title-path"></span></div>
-    <div class="seg" id="view-switch" role="tablist" aria-label="View">
-      <button role="tab" data-view="rich" class="on">Rich text</button>
-      <button role="tab" data-view="source">Source</button>
+    <div class="seg" id="view-switch" role="group" aria-label="View">
+      <button aria-pressed="true" data-view="rich" class="on">Rich text</button>
+      <button aria-pressed="false" data-view="source">Source</button>
     </div>
     <span class="grow"></span>
     <span id="live-ind" hidden></span>
-    <div id="people" role="list" aria-label="In this document now"></div>
+    <button id="people" aria-haspopup="dialog" aria-label="In this document now" hidden></button>
     <button id="btn-sheet" class="btn" hidden>Comments</button>
     <button id="btn-propose" class="btn" hidden>Make your copy</button>
     <button id="btn-changes" class="btn" title="Changes that others propose, paragraph by paragraph" hidden>Changes</button>
@@ -51,7 +51,7 @@
     </main>
   </div>
   <a id="see-site" target="_blank" rel="noopener" hidden>See on the site</a>
-  <footer id="status"><span id="status-text">Ready.</span><span class="grow"></span><span id="status-hint"></span></footer>
+  <footer id="status"><span id="status-text" role="status">Ready.</span><span class="grow"></span><span id="status-hint"></span></footer>
 </div>
 <div id="resolved-panel"></div>
 <button id="chip" class="chip">Comment</button><button id="chip-raise" class="chip" aria-haspopup="menu">Raise &#9662;</button>

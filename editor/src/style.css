@@ -174,7 +174,7 @@ pre.code { background: var(--code-bg); border-radius: 8px; padding: 10px 14px; o
 
 /* dialogs */
 #modal-root:not(.on) { display: none; }
-.overlay { position: fixed; inset: 0; background: rgba(10,14,24,.45); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.overlay { position: fixed; inset: 0; background: rgba(10,14,24,.45); display: flex; align-items: center; justify-content: center; z-index: 56; }
 .modal { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 20px 24px; width: min(440px, 92vw); max-height: 90vh; overflow: auto; }
 .modal.wide { width: min(1000px, 94vw); }
 .modal h3 { margin: 0 0 8px; } .modal p { color: var(--muted); margin: 6px 0 12px; }
@@ -190,7 +190,28 @@ span.raw-i code.raw-i { font: .85em ui-monospace, Menlo, Consolas, monospace; ba
 
 /* ---- collaboration (stage 1) ---- */
 .who-am-i { font-size: 13px; color: var(--muted); white-space: nowrap; }
-#people { display: flex; align-items: center; }
+#people { display: flex; align-items: center; flex: none; background: transparent; padding: 0 3px; border: 0; border-radius: 6px; cursor: pointer; }
+#people[hidden] { display: none; }
+#people:hover { background: var(--accent-soft); }
+#top.has-more #btn-more { display: inline-block; }
+#people .extra-count { font-size: 13px; margin-inline-start: 3px; }
+#people-list { overflow-wrap: anywhere; padding-inline-start: 1.2rem; }
+#people-list li { margin-block: .6rem; }
+#status.unsaved, .room-status.unsaved { color: var(--warn); background: var(--warn-bg); font-weight: 600; }
+.fixed-mode { font-size: 14px; padding-inline: 8px; color: var(--accent); }
+#mode-switch, #view-switch { flex: none; }
+#mode-switch button:focus-visible, #view-switch button:focus-visible { outline-offset: -3px; }
+.seg button.on:focus-visible { outline-color: var(--accent-ink); }
+#title-name { overflow-wrap: anywhere; }
+#top { flex-wrap: wrap; }
+#title { flex: 1 1 160px; }
+#revbar .review-open { color: var(--accent); border-color: var(--accent); font-weight: 600; }
+@media (min-width: 700px) and (max-width: 1440px) {
+  #top { gap: 6px; font-size: 14px; }
+  #top .btn { padding-inline: 9px; }
+  #top .grow { display: none; }
+  #top.has-more :is(#btn-guest, #btn-publish, #btn-ask) { display: none; }
+}
 .av { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; color: #fff; font: 600 11px system-ui, sans-serif; border: 2px solid var(--panel); margin-left: -6px; flex: none; }
 #people .av:first-child { margin-left: 0; }
 #people .av.me { outline: 2px solid var(--accent); outline-offset: -2px; }
@@ -253,7 +274,8 @@ span.raw-i code.raw-i { font: .85em ui-monospace, Menlo, Consolas, monospace; ba
   #title-name { font-size: 14px; line-height: 1.25; overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .reviewer #title { cursor: default; }
   #people { order: 2; flex: none; }
-  #view-switch { order: 3; flex: none; }
+  #view-switch, #osos-bar .rooms-link { display: none; }
+  #people { min-height: 44px; }
   #view-switch button { padding: 6px 8px; font-size: 13px; }
   #top:has(#btn-changes:not([hidden])) { flex-wrap: wrap; }
   #btn-changes { order: 4; min-height: 44px; padding-inline: 8px; }
@@ -271,15 +293,31 @@ span.raw-i code.raw-i { font: .85em ui-monospace, Menlo, Consolas, monospace; ba
   #banner .btn.small { padding: 2px 8px; font-size: 13px; }
   .chip { display: none !important; }
   #btn-resolved { display: none; }
-  /* the comment and formatting strip: only while the text is touched, above the keyboard; suggest buttons only while words are selected */
-  #toolbar { display: none; position: fixed; left: 0; right: 0; bottom: var(--kb, 0px); z-index: 44; padding: 4px 8px; overflow-x: auto; flex-wrap: nowrap; min-height: 48px; border-top: 1px solid var(--line); border-bottom: 0; box-shadow: 0 -4px 14px rgba(0,0,0,.12); }
-  body.ed-focus #toolbar:not(:empty) { display: flex; }
-  #toolbar .tb { min-height: 40px; white-space: nowrap; }
+  /* Keep the mode and Comment visible before the keyboard opens. */
+  #toolbar { padding: 3px 8px; overflow-x: auto; flex-wrap: nowrap; flex: none; font-size: 13px; }
+  #toolbar > *, #mode-switch button { flex: none; }
+  #toolbar .tb, #mode-switch button { min-height: 44px; padding-inline: 5px; white-space: nowrap; }
+  #mode-switch button { font-size: 12.5px; }
+  #status.unsaved { order: -1; flex: none; }
+  #toolbar .raise { padding-inline: 4px; }
+  #toolbar .tb:focus-visible { outline-offset: -2px; }
+  #toolbar .seg { margin-inline-end: 2px; }
+  #toolbar .fixed-mode { font-size: 13px; padding-inline: 2px; }
+  #toolbar .phone-report { order: 1; }
   #toolbar .tb.sg { display: none; }
   body.sel-on #toolbar .tb.sg { display: inline-block; }
-  #toolbar .hint, #toolbar .seg { display: none; }
+  #toolbar .hint { display: none; }
   #cm .cm-gutters { display: none; }
-  body.ed-focus .scroll, body.ed-focus #cm .cm-scroller { padding-bottom: 56px; }
+  #app { height: 100dvh; }
+  #osos-bar { flex-wrap: wrap; }
+  #osos-bar .bar-project { min-width: 4em; }
+  #revbar.on { max-height: 20vh; overflow-y: auto; }
+  #revbar .since:empty { display: none; }
+  #revbar .review-open { width: 100%; }
+  #revbar .since:empty + .grow { display: none; }
+  #sheet { bottom: var(--kb, 0px); max-height: min(62vh, calc(100dvh - var(--kb, 0px))); }
+  #sheet .card .row { flex-wrap: wrap; }
+  #sheet button { min-width: 44px; min-height: 44px; }
   #status-text { overflow-wrap: anywhere; }
   #toolbar .phone-report { display: inline-block; }
   #toolbar:has(.phone-report) .tb { padding-inline: 5px; }
@@ -337,7 +375,7 @@ span.raw-i:has(.xref) { white-space: normal; }
 
 /* the More sheet (a phone shows it from the bottom) */
 .modal.more { display: grid; gap: 6px; padding: 12px; }
-.more-row { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; width: 100%; min-height: 48px; padding: 8px 14px; text-align: left; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); cursor: pointer; font-size: 16px; }
+.more-row { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; width: 100%; min-height: 48px; padding: 8px 14px; text-align: start; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); cursor: pointer; font-size: 16px; }
 .more-row .sub { font-size: 12.5px; color: var(--muted); }
 .more-row:disabled { opacity: .5; }
 .more-row.close { align-items: center; justify-content: center; border-color: transparent; color: var(--muted); }
@@ -570,8 +608,26 @@ dialog.copy-update { color: var(--ink); width: min(760px, 94vw); overflow-wrap: 
 }
 .writing-page { max-height: 100dvh; overflow: auto; }
 .writing-page .btn { max-width: 100%; white-space: normal; }
-.writing-room { border: 1px solid var(--line); }
-.writing-room .cm-editor { height: 55dvh; border: 1px solid var(--line); margin-block: 1rem; }
+.writing-page .btn, .writing-room .btn { min-height: 44px; }
+.writing-page .room-role { margin-inline-start: .65rem; color: var(--muted); font-size: .9em; }
+.writing-room { border: 1px solid var(--line); border-radius: 14px; max-height: 94dvh; }
+.writing-room::backdrop { background: rgba(10,14,24,.5); }
+.room-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; color: var(--muted); }
+.room-head h2 { margin: 0; line-height: 1.3; color: var(--ink); }
+.writing-room p { margin: .4rem 0; }
+.room-people { margin-block-start: .8rem; font-size: .9rem; }
+.room-status { color: var(--ok); font-size: .9rem; }
+.writing-room .cm-editor { height: 52dvh; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.writing-room .cm-content { padding: 12px; font: 16px/1.6 system-ui, sans-serif; }
+.writing-room .cm-gutters { background: var(--panel2); color: var(--muted); border-color: var(--line); }
+.writing-room .cm-activeLine { background: var(--accent-soft); }
+.writing-room .cm-cursor { border-color: var(--ink); }
+@media (max-width: 699px) {
+  .writing-room, .writing-page { padding: .8rem; }
+  .writing-room { max-width: 96vw; font-size: 14px; }
+  .writing-room .cm-gutters { display: none; }
+  .writing-room .cm-editor { height: max(10rem, 42dvh); }
+}
 
 .rich-caret { position: absolute; width: 2px; pointer-events: none; }
 .rich-caret .flag { position: absolute; inset-block-end: 100%; inset-inline-start: 0;
