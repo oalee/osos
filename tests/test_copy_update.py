@@ -102,6 +102,7 @@ class Routes(unittest.TestCase):
         s.cfg = {"features": dict.fromkeys(server.features.NAMES, True)}
         s.projects, s.copies, s.pending, s.known = {}, {}, {}, {}
         s.lock = server.SAVE_LOCK
+        s.threads = type("Threads", (), {"load": staticmethod(lambda fid: {})})()   # no comment threads in the fixture
         s.review_dir = Path("/fixture/review")
         s.paper_labels, s.review_papers = {"Paper"}, {}
         root = Path("/fixture/copy")
@@ -110,7 +111,7 @@ class Routes(unittest.TestCase):
                        main=s.roots["Paper"], path=Path("/fixture/mirror"), released_version=2)
         s.proposals = dict(spaces={"Paper": self.sp})
         self.c = dict(id="one", root="Paper", uid=USER["id"], kind="paper", slug="paper", doc="doc.md",
-                      dir=str(root), root_path=str(self.sp["path"]), base="base", base_version=1)
+                      dir=str(root), root_path=str(self.sp["path"]), base="base", base_version=1, branch="copy")
         s.copies[LABEL] = self.c
         self.original = self.text = "My first  \r\n\r\nB\r\n\r\nمال من\r\n"
         self.paper = "A\n\nNew second\n\nPaper wording\n"
