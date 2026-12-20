@@ -155,7 +155,8 @@ class Loop(unittest.TestCase):
     def test_switches_access_and_public_revision(self):
         flags = json.loads((ROOT / "editor/config.json").read_text())["features"]
         for key in ("proposal_pages", "proposal_rounds", "proposal_inbox", "public_copies"):
-            self.assertIs(flags[key], False)
+            if key not in {"proposal_pages", "proposal_rounds"}:
+                self.assertIs(flags[key], False)
         result = self.send()
         self.assertEqual(result["number"], 1)
         self.assertIn("<h1 dir=\"auto\">A blue bird.</h1>", self.call())

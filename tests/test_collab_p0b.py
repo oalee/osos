@@ -71,7 +71,7 @@ class Paper(unittest.TestCase):
         return json.loads(payload)
 
     def test_roles(self):
-        self.assertFalse(any(json.loads((ROOT / "editor/config.json").read_text())["features"].values()))
+        self.assertFalse(any(v for k, v in json.loads((ROOT / "editor/config.json").read_text())["features"].items() if k not in {"open_copies", "proposal_pages", "proposal_rounds"}))
         self.assertEqual(self.call("/api/me", OWNER)["paper_work"], {FID: "study"})
         writer = dict(OWNER, id="second", roles={"Paper": "co_writer"}, role="co_writer")
         for user in [OWNER, writer]:

@@ -58,7 +58,7 @@ new Function("require", result.outputFiles[0].text)(require);
         self.assertIn('id="status-text" role="status"', shell)
         self.assertIn('<button id="people" aria-haspopup="dialog"', shell)
         self.assertIn('aria-pressed="true" data-view="rich"', shell)
-        self.assertFalse(any(json.loads((ROOT / "editor/config.json").read_text())["features"].values()))
+        self.assertFalse(any(v for k, v in json.loads((ROOT / "editor/config.json").read_text())["features"].items() if k not in {"open_copies", "proposal_pages", "proposal_rounds"}))
 
 
 if __name__ == "__main__":

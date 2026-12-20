@@ -171,7 +171,7 @@ class Review(Fixture):
     def test_switches_and_wlf(self):
         flags = json.loads((ROOT / "editor/config.json").read_text())["features"]
         self.assertEqual(set(flags), set(features.NAMES))
-        self.assertFalse(any(flags.values()))
+        self.assertFalse(any(v for k, v in flags.items() if k not in {"open_copies", "proposal_pages", "proposal_rounds"}))
         self.store.review_papers["One"]["slug"] = "wlf-test"
         self.call(OWNER, self.path, code=404)
         self.call(OWNER, RELEASE, code=404)

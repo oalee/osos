@@ -86,7 +86,7 @@ class Inbox(unittest.TestCase):
     def test_switches(self):
         cfg = json.loads((ROOT / "editor/config.json").read_text())
         self.assertEqual(set(cfg["features"]), set(features.NAMES))
-        self.assertTrue(all(v is False for v in cfg["features"].values()))
+        self.assertTrue(all(v is False for k, v in cfg["features"].items() if k not in {"open_copies", "proposal_pages", "proposal_rounds"}))
         self.assertFalse(cfg["proposals"]["wlf_text"])
         self.assertFalse(json.loads((ROOT / "say/join.json").read_text())["enabled"])
         chip = yaml.safe_load((ROOT / "site/chipin.yml").read_text())

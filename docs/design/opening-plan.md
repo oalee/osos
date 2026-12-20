@@ -67,7 +67,7 @@ The first column uses exact keys from `editor/config.json` and `editor/features.
 | Switch | State | Who gets what | Existing protection | Before opening or expanding |
 |---|---|---|---|---|
 | `signup` | open | Anyone can register a personal account | Single-use arithmetic challenge, invite mode via OSOS_SIGNUP, default attempt window 15 minutes with ceilings of 8 per client and 60 overall | Verify effective mode, client accounting, recovery and abuse handling |
-| `open_copies` | off | Human members can fork eligible papers and send proposals without an invitation | Released canonical paper checks, reviewer fallback when closed, limits and holds above | Pass the first rehearsal including withdrawal and queue closure |
+| `open_copies` | on | Human members can fork eligible papers and send proposals without an invitation | Released canonical paper checks, reviewer fallback when closed, limits and holds above | Pass the first rehearsal including withdrawal and queue closure |
 | `proposals.wlf_text` | off, hard denied | Nobody gets WLF collaboration | Resolver always returns false and paper filters exclude WLF | Keep exclusion tests even if configuration changes |
 | `join` | off | Visitors can request paper or platform involvement | Separate say/join.json, private owner queue, 120/hour and 500 waiting, no automatic grant | Decide if extra requests are needed and set contact retention |
 | `git_guide` | off | Readers get the built Git contribution guide | Static instructions confer no repository rights | Check commands against a disposable project and label closed submission routes |
@@ -92,8 +92,8 @@ The first column uses exact keys from `editor/config.json` and `editor/features.
 | `review_session` | off | Authorized reviewers work through one proposal at a time | Inbox, eligible paper and revision checks | Race decisions and check outstanding claims survive |
 | `sentence_review` | off | Decision makers accept selected sentences | Eligible changes only, server validates selection | Compare resulting text and credit for mixed outcomes |
 | `proposal_checks` | off | Senders and reviewers get checks on proposed changes | Server-side checks on eligible submissions and decisions | Test stale bases, failed checks and clear recovery instructions |
-| `proposal_pages` | off | Admitted senders and authorized reviewers see numbered proposals | Sender ownership and admission checks, paper grants, separate public copy gate | Verify isolation, mounted links and no access to reviewer discussion for copy-only senders |
-| `proposal_rounds` | off | Owners request changes and senders revise the same proposal | Requires pages, current revision and a reason before any decision | Check stale requests, round history and separate admission of new proposals |
+| `proposal_pages` | on | Admitted senders and authorized reviewers see numbered proposals | Sender ownership and admission checks, paper grants, separate public copy gate | Verify isolation, mounted links and no access to reviewer discussion for copy-only senders |
+| `proposal_rounds` | on | Owners request changes and senders revise the same proposal | Requires pages, current revision and a reason before any decision | Check stale requests, round history and separate admission of new proposals |
 | `proposal_comments` | off | Signed-in members discuss an approved public revision of a numbered proposal | Requires proposal pages and public copies, members only, first contribution waits for moderation, shared daily limits | Pilot after numbered pages; check that held comments never show and that removal leaves no trace |
 | `proposal_inbox` | off | Inbox users see numbered proposal activity | Requires proposal pages and inbox access | Check deduplication and removed permissions |
 | `release_status` | off | Proposal readers see whether accepted words reached a release | Compares snapshots against released material | Verify partial acceptance, later edits and rollback |
