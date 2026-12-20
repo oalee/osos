@@ -924,6 +924,25 @@ def project_repo_problems():
     return out
 
 
+def people_view(data):
+    """Keep biographies, previews and the by and works-on edges used by People."""
+    people = [n for n in data['nodes'] if n['kind'] == 'person' and not n.get('guest')]
+    ids = {n['id'] for n in people}
+    bios = {n.get('vision') for n in people}
+    edges = [(a, t, b) for a, t, b in data['edges']
+             if (t == 'by' and b in ids) or (t == 'works-on' and a in ids)]
+    related = {key for a, _, b in edges for key in (a, b)} - ids
+    related.update(bios)
+    nodes = people.copy()
+    for n in data['nodes']:
+        if n['id'] not in ids and n['id'] in related:
+            row = dict(id=n['id'], kind=n['kind'], title='', sentence='')
+            if n['id'] in bios:
+                row['sentence'] = n.get('sentence', '')
+            nodes.append(row)
+    return dict(data, nodes=nodes, edges=edges)
+
+
 def main(argv):
     check, live = "--check" in argv, "--live" in argv
     rest = [a for a in argv if not a.startswith("--")]
@@ -948,6 +967,8 @@ def main(argv):
     fold_people(data, api)
     life_strip.attach(data)      # the life strip of every idea (docs/SYSTEM-REDESIGN-2026-12-17.md slice 4)
     json.dump(data, open(os.path.join(api, "graph-views.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    with open(os.path.join(api, "graph-people.json"), "w", encoding="utf-8") as cards:
+        json.dump(people_view(data), cards, ensure_ascii=False, separators=(",", ":"))
     print("ideas: wrote %s/graph-views.json: %s" % (api, summary))
 
 
