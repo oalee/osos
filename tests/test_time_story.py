@@ -82,8 +82,15 @@ class Stories(unittest.TestCase):
         by = {m["id"]: m for m in d["moments"]}
         edges = {(l["from"], l["to"]): l for l in d["links"]}
         self.assertEqual(time_view.check(d), [])
-        self.assertEqual(len(self.doc.select(".ts-story")), 4)
-        self.assertEqual(len(self.doc.select(".ts-nav a")), 4)
+        self.assertEqual(len(self.doc.select(".ts-story")), 8)
+        self.assertEqual(self.doc.select_one(".ts-prompt").text, self.doc.select_one("#ts-choose").text)
+        self.assertEqual(len(self.doc.select(".ts-nav a")), 8)
+        self.assertEqual([[step["moment"] for step in story["steps"]] for story in d["stories"]["en"][4:]], [
+            ["leavitt", "andromeda", "recession", "distant"],
+            ["diffraction", "franklin", "helix", "sequencing", "genome"],
+            ["paper", "blocks", "type", "jikji"],
+            ["ibn-sina", "nafis", "harvey"],
+        ])
         for article, story in zip(self.doc.select(".ts-story"), d["stories"]["en"], strict=True):
             self.assertEqual(article.h2.text, story["title"])
             self.assertTrue(self.doc.find("a", href="#" + article["id"]))
@@ -111,6 +118,7 @@ class Stories(unittest.TestCase):
                 dest = item.select_one(".ts-exit")["href"]
                 self.assertEqual(dest, BASE_URL + "#m-" + m["id"])
                 self.assertTrue(BeautifulSoup(self.files[BASE_URL], "html.parser").find(id=urlsplit(dest).fragment))
+                self.assertTrue(m["src"])
                 refs = set(m["src"])
                 if previous:
                     edge = edges[previous["id"], m["id"]]
@@ -125,7 +133,8 @@ class Stories(unittest.TestCase):
         for change, message in [({"moment": "unknown"}, "unknown or undated"),
                                 ({"moment": "cloud-pi"}, "missing link"),
                                 ({"moment": "rhind"}, "dates must increase"),
-                                ({"text": "a\n\nb"}, "one paragraph"), ({"heading": " "}, "heading")]:
+                                ({"text": "a\n\nb"}, "one paragraph"), ({"heading": " "}, "heading"),
+                                ({"text": "word " * 56}, "55 words")]:
             with self.subTest(change=change):
                 d = deepcopy(self.data)
                 d["stories"]["en"][0]["steps"][1].update(change)
@@ -182,7 +191,7 @@ LAYOUT = """() => {
 
 def browser():
     """Keep Playwright's own profile and screenshots in the requested scratch tree."""
-    scratch = ROOT.parent / "osos-scratch-time-story"
+    scratch = ROOT.parent / "osos-scratch-storymore"
     scratch.mkdir(mode=0o700, exist_ok=True)
     os.environ["TMPDIR"] = str(scratch)
     from playwright.sync_api import sync_playwright
@@ -212,6 +221,23 @@ def browser():
             link.focus()
             page.keyboard.press("Enter")
             page.locator(".ts-ready").wait_for()
+            menu = page.locator(".ts-nav a")
+            toggle = page.locator(".ts-toggle")
+            for theme in ("light", "dark"):
+                page.evaluate("theme => document.documentElement.dataset.theme = theme", theme)
+                if width == 375:
+                    toggle.press("Enter")
+                assert menu.count() == 8
+                for link in menu.all():
+                    box = link.bounding_box()
+                    assert box["height"] >= 44 and box["x"] >= 0 and box["x"] + box["width"] <= width
+                    assert link.evaluate("a => a.scrollWidth <= a.clientWidth")
+                menu.first.press("End")
+                assert menu.last.evaluate("a => a === document.activeElement && getComputedStyle(a).outlineStyle !== 'none'")
+                page.keyboard.press("Enter")
+                assert menu.last.get_attribute("aria-current") == "true"
+                if width == 375:
+                    assert toggle.evaluate("b => b === document.activeElement && b.scrollWidth <= b.clientWidth")
             for s, choice in enumerate(page.locator(".ts-nav a").all()):
                 if width == 375:
                     page.locator(".ts-toggle").click()

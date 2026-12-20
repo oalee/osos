@@ -118,7 +118,13 @@
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey ||
         (e.target !== document.body && !reader.contains(e.target)) ||
         e.target.closest('select, input, textarea, [contenteditable], details')) return;
-    if (toggle.getAttribute('aria-expanded') === 'true') {
+    const choice = choices.indexOf(e.target);
+    if (choice >= 0 && ['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) {
+      const last = choices.length - 1;
+      const to = {ArrowDown: Math.min(last, choice + 1), ArrowUp: Math.max(0, choice - 1),
+                  Home: 0, End: last};
+      choices[to[e.key]].focus();
+    } else if (toggle.getAttribute('aria-expanded') === 'true') {
       if (e.key !== 'Escape') return;
       closeMenu();
     } else if (e.key === 'ArrowRight') show(story, index + 1);

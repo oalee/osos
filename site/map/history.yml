@@ -3830,6 +3830,78 @@ stories:
           heading: Try the experiment again
           text: >-
             Cancer researchers submitted their plans for review, then repeated 50 experiments from 23 papers. They had planned to repeat more. What made some published experiments so hard to repeat?
+    - title: How far away are galaxies?
+      steps:
+        - moment: leavitt
+          heading: Time a star
+          text: >-
+            A faint star might be dim or it might be far away. Henrietta Swan Leavitt found a clue in stars called Cepheids. The longer they take to brighten and fade, the brighter they are intrinsically.
+        - moment: andromeda
+          heading: Measure the distance to Andromeda
+          text: >-
+            Edwin Hubble spotted a Cepheid in Andromeda. Its rhythm gave him an estimate of its true brightness. Comparing that with how faint it looked from Earth put Andromeda well outside the Milky Way.
+        - moment: recession
+          heading: Compare distance with speed
+          text: >-
+            With distances to several galaxies in hand, Hubble compared them with measurements of how fast the galaxies were moving away. The more distant ones generally receded faster. That pattern offered evidence for an expanding universe.
+        - moment: distant
+          heading: Look back in time
+          text: >-
+            As the universe expands, it stretches light travelling through space. By measuring that stretch in light from one distant galaxy, the Webb telescope team could tell how early they were seeing it. The universe was then about 280 million years old.
+    - title: From X-rays to the human genome
+      steps:
+        - moment: diffraction
+          heading: Read a pattern of spots
+          text: >-
+            How can you tell where atoms sit inside a crystal? Max von Laue and colleagues found that a crystal scatters X-rays into a pattern of spots. The arrangement of those spots gives clues to the arrangement of the atoms.
+        - moment: franklin
+          heading: Turn the beam on DNA
+          text: >-
+            Rosalind Franklin and Raymond Gosling recorded the pattern made by X-rays passing through DNA fibres. Their image, known as Photo 51, put limits on the shapes a model of DNA could take.
+        - moment: helix
+          heading: Fit two strands together
+          text: >-
+            Maurice Wilkins showed Photo 51 to James Watson without Franklin’s knowledge. Watson and Francis Crick proposed a model with two strands twisted around each other. The way the strands paired suggested how each could serve as a template for a copy.
+        - moment: sequencing
+          heading: Read the copy
+          text: >-
+            Frederick Sanger and colleagues found a way to read the order of the chemical letters in a newly made strand. Because the letters pair predictably, that sequence also tells you what was on the original strand.
+        - moment: genome
+          heading: Piece together billions of letters
+          text: >-
+            The Human Genome Project used a faster version of Sanger’s method to assemble a reference sequence. By the time the project ended, it covered most of the human genome. Long runs of repeated letters still left gaps.
+    - title: How printers reused a page
+      steps:
+        - moment: paper
+          heading: Make sheets in quantity
+          text: >-
+            In China, Cai Lun and imperial workshop workers helped develop ways to make paper from plant fibres in quantity. Over time, paper replaced bamboo and silk for many kinds of writing. What could printers do with a stack of sheets?
+        - moment: blocks
+          heading: Carve once, print many times
+          text: >-
+            Chinese printers used carved blocks to print an illustrated copy of the Diamond Sutra. They joined seven sheets into a scroll. They could use the blocks again for another copy. But what if they wanted to print a different text?
+        - moment: type
+          heading: Take the page apart
+          text: >-
+            Bi Sheng made separate characters out of fired clay. Once a printer had finished with one page, the same pieces could be rearranged to make the next.
+        - moment: jikji
+          heading: Cast the characters in metal
+          text: >-
+            A surviving volume of Jikji shows how printers at Heungdeok Temple in Korea used movable metal type. The material changed, but the unit they could reuse was still a single character.
+    - title: Which way does blood flow?
+      steps:
+        - moment: ibn-sina
+          heading: Open a medical textbook
+          text: >-
+            Ibn Sina began writing his Canon of Medicine in Hamadan. Generations of readers studied its account of anatomy. One reader would challenge a crucial detail. How does blood get from the right side of the heart to the left?
+        - moment: nafis
+          heading: Follow the route through the lungs
+          text: >-
+            In his commentary on the Canon, Ibn al-Nafis rejected the idea that blood passes through the wall dividing the heart. He described a longer route from the right side through the lungs and back to the left.
+        - moment: harvey
+          heading: Trace the whole circuit
+          text: >-
+            William Harvey showed that the heart pumps blood around the body in a closed circuit. The route through the lungs fits into that circuit. Whether the earlier account by Ibn al-Nafis reached Europe remains uncertain.
 
 # Where each lane meets OSOS today. Links only; the records live on their own pages (docs/PAGE-MAP.md, rule 3).
 today:

@@ -44,6 +44,8 @@ def check(d, languages):
                 text = step.get("text") or ""
                 if not (step.get("heading") or "").strip() or not text.strip() or "\n" in text:
                     errors.append(f"{title}: {key} needs a heading and one paragraph")
+                if lang == "en" and len(text.split()) > 55:
+                    errors.append(f"{title}: {key} exceeds 55 words")
                 if previous:
                     if previous["year"] >= moment["year"]:
                         errors.append(f"{title}: dates must increase at {key}")
@@ -149,7 +151,8 @@ def render(d, lang, base, ui, when, digits):
     </header>
     <div class="ts-reader" data-design="story">
       <button class="ts-toggle" type="button" aria-controls="ts-choices" aria-expanded="false"
-              aria-labelledby="ts-choose ts-title" hidden><span id="ts-title"></span></button>
+              hidden><span><span class="ts-prompt">{escape(w["choose"])}</span>
+                <span id="ts-title"></span></span></button>
       <nav class="ts-nav" id="ts-choices" aria-labelledby="ts-choose">
         <h2 id="ts-choose">{escape(w["choose"])}</h2>{"".join(choices)}
       </nav>
