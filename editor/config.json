@@ -30,6 +30,7 @@
     "release_status": false,
     "follow_inbox": false,
     "following": false,
+    "error_pilot": false,
     "reader_reports": false,
     "public_discussion": false,
     "proposal_checks": false,
