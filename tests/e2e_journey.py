@@ -83,7 +83,7 @@ https://127.0.0.1:9443 {
 def configuration(step, work):
     # Only the named rehearsal has an exact set of switches. Fail closed if
     # the prose or the registry changes. Never inherit live roots or flags.
-    if step not in ("step1", "step4"):
+    if step not in ("step1", "step2", "step4"):
         raise ValueError("Unknown rehearsal")
     plan = (ROOT / "docs/design/opening-plan.md").read_text()
     order = plan.split("## Recommended opening order\n", 1)[1]
@@ -91,6 +91,14 @@ def configuration(step, work):
     enabled = set(re.findall(r"`([a-z_]+)`", first))
     if enabled != {"open_copies", "proposal_pages", "proposal_rounds"} or "open signup" not in first:
         raise ValueError("Review the opening plan before running step1")
+    papers = {LABEL: dict(slug=SLUG, doc=DOC, released_version=2)}
+    if step == "step2":
+        import e2e_step2 as queue
+        rehearsal = plan.split("### Step 2 rehearsal", 1)[1].split("## Editor inventory", 1)[0]
+        if "enable `inbox` and `review_session`" not in rehearsal:
+            raise ValueError("Review the opening plan before running step2")
+        enabled.update("inbox review_session proposal_checks proposal_inbox release_status".split())
+        papers[queue.LABEL] = dict(slug=queue.SLUG, doc=DOC, released_version=2)
     if step == "step4":
         pilot = plan.split("## Step 4 rehearsal", 1)[1].split("\n## ", 1)[0]
         if "`features.error_pilot`" not in pilot or "only switch needed" not in pilot:
@@ -101,18 +109,18 @@ def configuration(step, work):
         raise ValueError("Missing rehearsal switch")
     return dict(signup="open", features={key: key in enabled for key in registry},
                 osos_root=str(work / "repo"), review_dir=str(work / "review"),
-                roots=[dict(label=LABEL, path=str(work / "repo/site/projects" / SLUG))],
+                roots=[dict(label=k, path=str(work / "repo/site/projects" / v["slug"]))
+                       for k, v in papers.items()],
                 collab_start=False, collab_port=9141,
-                proposals=dict(dir=str(work / "copies"), allow=[LABEL], wlf_text=False,
-                               papers={LABEL: dict(slug=SLUG, doc=DOC, released_version=2)}))
+                proposals=dict(dir=str(work / "copies"), allow=list(papers), wlf_text=False, papers=papers))
 
 
-def accounts_fixture(db):
+def accounts_fixture(db, labels=(LABEL,)):
     import accounts
     import identity
     accounts.initialize(db)
     identity.upgrade(db)
-    uid = identity.grant(db, "author", [LABEL])
+    uid = identity.grant(db, "author", labels)
     identity.provision(db, uid, "river-editor", "Willow", PASSWORD)
 
 
@@ -174,28 +182,35 @@ def prepare(step, theme):
     import pw_collab_journey
     import accounts
     import server
+    cfg = configuration(step, WORK)
     db.touch(exist_ok=False)
     with accounts.connect(write=True) as conn:
-        accounts_fixture(conn)
+        accounts_fixture(conn, cfg["proposals"]["allow"])
 
     config = WORK / "config.json"
-    config.write_text(json.dumps(configuration(step, WORK)))
+    config.write_text(json.dumps(cfg))
     cfg = json.loads(config.read_text())
     from say import join_requests, notes
     notes.EDITOR = config
     join_requests.DEFAULT_PENDING = str(WORK / "pending.jsonl")
     os.environ["OSOS_NOTE_PUBLIC"] = str(WORK / "public")
     path = Path(cfg["roots"][0]["path"]) / DOC
-    path.parent.mkdir(parents=True)
-    path.write_text(PAPER)
+    text = PAPER
+    if step == "step2":
+        import e2e_step2 as queue
+        text = queue.TEXT
+    for root in cfg["roots"]:
+        document = Path(root["path"]) / DOC
+        document.parent.mkdir(parents=True)
+        document.write_text(text)
     for args in [("init", "-q", "-b", "main"), ("add", "."),
                  ("commit", "-qm", "Fixture paper. AI draft, not reviewed by a person."),
-                 ("tag", f"paper/{SLUG}/v2")]:
+                 *(("tag", f"paper/{p['slug']}/v2") for p in cfg["proposals"]["papers"].values())]:
         subprocess.run(["git", *args], cwd=cfg["osos_root"], check=True)
     store = server.Store(cfg)
-    assert list(store.review_papers) == [LABEL] and store.privacy_ready()
+    assert list(store.review_papers) == cfg["proposals"]["allow"] and store.privacy_ready()
     public = WORK / "public"
-    release(store, theme, PAPER, 2)
+    release(store, theme, text, 2)
     for css in ("topbar.css", "look.css", "papers.css", "paper-bar.css"):
         shutil.copy(ROOT / "shell" / css, public)
     assets = public / "en/_app"
@@ -472,7 +487,7 @@ def error_journey(participant, capture, stage):
     capture(reader, "accepted-receipt")
 
 
-def journey(browser, width, theme, manuscript, *, step4_release=None, keys=False):
+def journey(browser, width, theme, manuscript, *, step2_store=None, step4_release=None, keys=False):
     from playwright.sync_api import expect
     from say.request_guard import PRIVATE_DETAIL
 
@@ -510,6 +525,10 @@ def journey(browser, width, theme, manuscript, *, step4_release=None, keys=False
 
     if step4_release:
         return error_journey(participant, capture, step4_release)
+
+    if step2_store:
+        import e2e_step2
+        return e2e_step2.journey(participant, capture, step2_store, manuscript, width)
 
     controls = Controls(keys)
     writer = participant()
@@ -632,6 +651,7 @@ def run(step, width, theme, mode=""):
             def stage(text, version):
                 release(store, theme, text, version)
             journey(browser, width, theme, manuscript, keys=mode == "keys",
+                    step2_store=store if step == "step2" else None,
                     step4_release=stage if step == "step4" else None)
         except Exception:
             # Keep the original assertion even if a page itself has crashed.

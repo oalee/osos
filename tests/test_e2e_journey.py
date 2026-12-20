@@ -26,7 +26,7 @@ class Keyboard(unittest.TestCase):
         docker() { echo "case ${@: -4}"; }
         failed=0
         """
-        for step in ("step1", "step4"):
+        for step in ("step1", "step2", "step4"):
             result = subprocess.check_output(["bash", "-c", stub + script, "bash", step], text=True)
             cases = [line.split()[1:] for line in result.splitlines() if line.startswith("case ")]
             expected = [[step, width, theme] for width in ("375", "1366") for theme in ("light", "dark")]
@@ -88,7 +88,7 @@ class Journey(unittest.TestCase):
 
     def test_cli_fails_closed_before_docker(self):
         subprocess.run(["bash", "-n", RUNNER], check=True)
-        for args in [[], ["step2", "shots"], ["step1", ".."], ["step1", "/"],
+        for args in [[], ["step3", "shots"], ["step2", ".."], ["step2", "/"], ["step1", ".."], ["step1", "/"],
                      ["step4", "../other"], ["step4", "/"], ["step4", "shots:other"]]:
             self.assertEqual(subprocess.run([RUNNER, *args], capture_output=True).returncode, 2)
 
@@ -111,13 +111,13 @@ class Journey(unittest.TestCase):
         f.db.close()
         f.db = sqlite3.connect(":memory:")
         self.addCleanup(f.db.close)
-        walk.accounts_fixture(f.db)
         store = f.store
         store.cfg = cfg = walk.configuration(step, Path("/fixtures"))
-        store.roots = {walk.LABEL: Path(cfg["roots"][0]["path"])}
+        walk.accounts_fixture(f.db, cfg["proposals"]["allow"])
+        store.roots = {r["label"]: Path(r["path"]) for r in cfg["roots"]}
         store.proposals = proposals.cfg_of(cfg, None, store.review_dir)
         store.review_papers = store.proposals["spaces"]
-        store.paper_labels = {walk.LABEL}
+        store.paper_labels = set(store.review_papers)
         return f
 
     def test_signed_out_copy_signup_and_moderator_login(self):
