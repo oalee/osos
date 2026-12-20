@@ -996,7 +996,7 @@ const loadIdentity = (slug = S.me?.proposals?.slug || selectedPaper) =>
   api(slug ? 'api/me?paper=' + encodeURIComponent(slug) : 'api/me');
 const isPlain = () => S.me?.proposals?.kind === 'plain';
 const isPaper = () => isPlain() || S.me?.proposals?.kind === 'paper';
-const proposeLabel = request => request?.status === 'returned'
+const proposeLabel = request => request?.held ? ui('Check status') : request?.status === 'returned'
   ? ui`Send round ${request.sent + 1}` : ui('Propose these changes');
 const WHERE = () => isPlain() ? ui('the original') : (isPaper() ? ui('the paper') : ui('the practice text'));
 /** An invited reviewer is held to comments and suggestions on the paper itself, but in her own copy she writes like an author: nothing becomes the paper until the author accepts. */
@@ -1011,15 +1011,15 @@ function syncRole() {
 function updateProposeUi() {
   const b = $('#btn-propose'), bar = $('#copybar');
   b.hidden = !proposable();
-  b.textContent = isCopy() ? proposeLabel() : S.me && S.me.proposals && S.me.proposals.copy ? ui('Go to my copy') : ui('Make your copy');
+  b.textContent = isCopy() ? proposeLabel(S.copyStatus?.request) : S.me && S.me.proposals && S.me.proposals.copy ? ui('Go to my copy') : ui('Make your copy');
   b.title = isCopy() ? ui('Tell the author what you changed and why') : ui('Edit your own copy. Only changes the author accepts reach the paper.');
   const ch = Object.values(S.threads).filter((t) => t.kind === 'change'), nopen = ch.filter((t) => t.status === 'open').length;
   const bc = $('#btn-changes'); bc.hidden = isCopy() || !ch.length; bc.textContent = ui('Changes') + (nopen ? ` (${nopen})` : '');
   if (!isCopy()) { bar.className = ''; bar.replaceChildren(); return; }
   const memberPaper = isPaper() && !isPlain() && S.me.account;
   const heading = memberPaper ? ui`Your copy of ${S.copy.of}` + ' · ' : ui('This is your copy. ');
-  bar.replaceChildren(el('div', { class: 'cptext' }, el('b', {}, heading), el('small', {}, words.software, ' ', el('bdi', { dir: 'ltr' }, 'fork'), ' · '), PHONE() && isPaper() ? ui('Only accepted edits reach the paper.') : ui('Edit freely. Only changes the author accepts reach the paper.'), el('span', { id: 'cpstate', class: 'cpstate' })),
-    el('div', { class: 'cpbtns' }, el('button', { class: 'btn small primary', id: 'cp-send', onclick: () => openSendForm() }, proposeLabel()),
+  bar.replaceChildren(el('div', { class: 'cptext' }, el('b', {}, heading), memberPaper ? null : el('small', {}, words.software, ' ', el('bdi', { dir: 'ltr' }, 'fork'), ' · '), PHONE() && isPaper() ? ui('Only accepted edits reach the paper.') : ui('Edit freely. Only changes the author accepts reach the paper.'), el('span', { id: 'cpstate', class: 'cpstate' })),
+    el('div', { class: 'cpbtns' }, el('button', { class: 'btn small primary', id: 'cp-send', onclick: () => openSendForm() }, proposeLabel(S.copyStatus?.request)),
       S.reading?.id === S.id ? el('a', { class: 'btn small', id: 'reading-back', href: S.reading.href,
         onclick: async e => {
           e.preventDefault();
@@ -1052,14 +1052,15 @@ window.addEventListener('focus', refreshOpenCopy);
 setInterval(() => {
   if (S.copyStatus?.request?.paragraphs.some(x => x.state === 'open')) refreshOpenCopy();
 }, 30000);
-async function refreshCopyState() {
+async function refreshCopyState(snapshot) {
   if (!isCopy()) return;
   try {
-    const id = S.id, c = await api('api/copy?label=' + encodeURIComponent(S.copy.label)), box = $('#cpstate');
+    const id = S.id, c = snapshot || await api('api/copy?label=' + encodeURIComponent(S.copy.label)), box = $('#cpstate');
     if (!box || id !== S.id) return;
     S.copyStatus = c;
     const label = proposeLabel(c.request);
     $('#cp-send').textContent = $('#btn-propose').textContent = label;
+    $('#btn-propose').title = c.request?.held ? label : ui('Tell the author what you changed and why');
     showResume(c);
     $('#copybar .copy-update-notice')?.remove();
     if (c.update || c.undoUpdate) {
@@ -1091,6 +1092,8 @@ async function refreshCopyState() {
         box.querySelector('.proposal-link')?.getAttribute('href') !== statusUrl(c.request)) {
       details.open = !!previous?.open;
       box.replaceChildren(el('a', { class: 'proposal-link', href: statusUrl(c.request), target: '_blank', rel: 'noopener' }, words.status), details);
+      if (c.request.held) box.append(el('a', { class: 'reply-link', href: '/account/?lang=' + lang + '#submissions', target: '_blank', rel: 'noopener' },
+        ui('Track replies in your account')));
     }
     if (S.view === 'rich' && !S.dirty) {
       const current = new Set(c.changes.map(x => x.key));
@@ -1150,7 +1153,14 @@ $('#btn-propose').addEventListener('click', () => { if (isCopy()) openSendForm()
 const WAITING = { returned: ui('Changes requested'), partial: ui('Accepted in part'), new: '', waiting: ui('Waiting for review'), accepted: ui('Already accepted'), declined: ui('Declined earlier') };
 async function openSendForm() {
   if (!(await flushSave())) return toast(ui('Your last changes are not saved yet. Try again in a moment.'), 'warn');
+  const id = S.id;
   let c; try { c = await api('api/copy?label=' + encodeURIComponent(S.copy.label)); } catch (e) { return toast(e.message, 'err'); }
+  if (id !== S.id) return;
+  if (c.request?.held || S.copyStatus?.request?.held) {
+    await refreshCopyState(c);
+    return toast(c.request?.held ? ui('Already sent. You can keep editing while you wait for a moderator.') :
+      ui('The review status changed. Check your copy for the next step.'), 'ok');
+  }
   const err = el('div', { class: 'ferr', role: 'alert', tabindex: '-1' });
   if (!c.changes.length) return toast(ui('Your copy matches the original. Edit a paragraph first.'), 'warn');
   const out = c.changes.filter((x) => c.outstanding.includes(x.key));
@@ -1161,7 +1171,8 @@ async function openSendForm() {
   const title = isPaper() && S.me.features?.proposal_pages ? el('input', { type: 'text', id: 'fr-title',
     maxlength: 140, dir: 'auto', value: (['open', 'returned'].includes(c.request?.status) && c.request.title) ||
       (out[0].after || out[0].before).replace(/\s+/g, ' ').trim().slice(0, 140) }) : null;
-  const summary = el('input', { type: 'text', id: 'fr-summary', required: true, maxlength: 300, dir: 'auto', placeholder: ui('For example: Brighter lamps, earlier song') });
+  const explain = title && !isPlain() && lang === 'en';
+  const summary = el('input', { type: 'text', id: 'fr-summary', required: true, maxlength: 300, dir: 'auto', placeholder: explain ? ui('I added the time so readers know when we measured.') : ui('For example: Brighter lamps, earlier song') });
   const wording = el('input', { type: 'checkbox', id: 'fr-wording', class: 'fr-aff', value: 'wording' });
   if (isPlain() && out.some(change => change.kind === 'add')) wording.disabled = true;
   const claimsBox = el('div', { class: 'claims' });
@@ -1207,13 +1218,13 @@ async function openSendForm() {
     el('h3', {}, heading), el('p', {}, isPlain() ? ui('Invited readers can see your proposal. The person responsible for this text decides on each paragraph.') : memberProposal
       ? ui('A moderator takes a first look at each new proposal. If they pass it on, invited reviewers can see it and later edits. The author decides what to accept.')
       : isPaper() ? ui('Everyone invited to this paper can see your proposal. The author decides on each paragraph. You can keep editing and send an update.') : ui('Other guests see your proposal under your pen name. They decide on each paragraph. You can keep editing and send an update.')),
-    title ? el('label', { for: 'fr-title' }, lang === 'fa' ? 'عنوان' : 'Title') : null, title,
+    title ? el('label', { for: 'fr-title' }, lang === 'fa' ? 'عنوان' : ui('Title')) : null, title,
     leftOut ? el('p', { class: 'hint', dir: 'auto' }, leftOut) : null,
     reply ? el('p', { dir: 'auto' }, c.request.reason) : null,
     reply ? el('label', { for: 'fr-reply' }, unchanged ?
       ui('No wording changed. Revise a paragraph or reply to the author’s request.') :
       ui('Reply to the author’s request (optional)')) : null, reply,
-    el('h4', {}, ui('What did you change?')), list, done || '', el('label', { for: 'fr-summary' }, ui('In one line')), summary,
+    el('h4', {}, ui('What did you change?')), list, done || '', el('label', { for: 'fr-summary' }, explain ? ui('What changed and why does it help?') : ui('In one line')), summary,
     el('label', { class: 'chk' }, wording, ui(' Only wording: no new claim')), claimsWrap,
     checked ? el('label', { class: 'chk' }, checked, ui('This answer claims no more than the paper itself.')) : null,
     el('h4', {}, ui('What does it affect?')), el('div', { class: 'chks' }, ...affects),
@@ -1248,7 +1259,7 @@ async function openSendForm() {
   form.addEventListener('submit', async (e) => {
     e.preventDefault(); err.textContent = '';
     if (unchanged && !reply.value.trim()) return fail(ui('No wording changed. Revise a paragraph or reply to the author’s request.'), reply);
-    if (!summary.value.trim()) return fail(ui('Say in one line what you changed.'), summary);
+    if (!summary.value.trim()) return fail(explain ? ui('Describe the change and why it helps in one sentence.') : ui('Say in one line what you changed.'), summary);
     const rows = wording.checked ? [] : [...claimsBox.children];
     claimsBox.querySelectorAll('.source-error').forEach(e => e.remove());
     claimsBox.querySelectorAll('[aria-invalid]').forEach(field => {
@@ -2412,7 +2423,11 @@ async function proposalPage(id) {
   if (request.credit) page.append(el('p', { dir: 'auto' }, request.credit));
   if (request.checks) page.append(el('ul', {}, ...request.checks.map(line =>
     el('li', {}, (line.passed ? '✓ ' : '⚠ ') + line.text))));
-  if (request.held) page.append(el('strong', {}, ui('Waiting for a first look by a moderator')));
+  if (request.held) {
+    page.append(el('strong', {}, ui('Waiting for a first look by a moderator')),
+      el('p', {}, ui('If the moderator passes it on, the author can ask for changes or decide on each paragraph.')),
+      el('a', { href: '/account/?lang=' + lang + '#submissions' }, ui('Track replies in your account')));
+  }
   else if (request.paragraphs.some(row => row.state === 'open'))
     page.append(el('strong', {}, ui('Waiting for the author to review your proposal')));
   for (const row of request.paragraphs) {

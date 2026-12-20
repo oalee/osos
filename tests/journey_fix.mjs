@@ -81,3 +81,52 @@ assert.match(JSON.stringify(revbar), /1 suggestion/);
 assert.match(JSON.stringify(revbar), /Review suggestions \(1\)/);
 assert.doesNotMatch(JSON.stringify(revbar), /Accept all|Reject all/);
 assert.doesNotMatch(JSON.stringify(revbar), /3 suggestions/);
+
+// A signed-out reader should only see an invitation when the account API
+// confirms they can make a copy of this particular paper.
+for (const allowed of [true, false]) {
+  const entry = el('div', {'data-paper':'first'});
+  vm.runInNewContext(read('shell/paper-bar.js'), {
+    document:{...doc, getElementById:id=>id==='paper-bar'?entry:null}, window:{}, URLSearchParams,
+    fetch: async url=>({ok:!url.startsWith('/edit/'), json:async()=>url.startsWith('/api/me') ?
+      {may_copy:allowed} : {propose_url:'/edit/#paper=first'}})
+  });
+  await new Promise(setImmediate);
+  assert.equal(JSON.stringify(entry).includes('Join free, edit a private copy'), allowed);
+}
+
+const copy = {id:'copy', copy:{label:'Mine',of:'River'}, me:{account:true, proposals:{kind:'paper'}}};
+const nodes = Object.fromEntries(['#copybar','#btn-propose','#btn-changes','#cp-send','#cpstate'].map(id=>[id,el('div')]));
+const held = {request:{held:true,paragraphs:[]}};
+let feedback;
+const ctx = vm.createContext({el,ui,lang:'en',S:{...copy,threads:{}},words:{status:'Proposal status'},
+  $:id=>nodes[id], isCopy:()=>true, proposable:()=>true, PHONE:()=>true, throwCopy(){}, showResume(){},
+  statusUrl:r=>r.held?'?proposal=fixture':'/changes/1/', flushSave:async()=>true,
+  api:async()=>held, toast:msg=>feedback=msg, opening:x=>x, AFFECT_KEYS:[], linkNote:()=>null,
+  closeModal(){}, myByline:()=>'Brook', workSlug:()=>null, showModal:form=>ctx.form=form, setTimeout:fn=>fn()});
+const fragment = (start,end)=>main.slice(main.indexOf(start),main.indexOf(end,main.indexOf(start)));
+vm.runInContext(fragment('const isPlain =','function syncRole()') +
+  fragment('function updateProposeUi()', 'function refreshOpenCopy()') +
+  fragment('async function refreshCopyState(', 'function updateError(') +
+  fragment('async function openSendForm()', 'async function tryReviewing('), ctx);
+vm.runInContext('updateProposeUi()',ctx);
+await new Promise(setImmediate);
+assert.doesNotMatch(JSON.stringify(nodes['#copybar']), /fork/);
+assert.equal(nodes['#cp-send'].textContent,'Check status');
+assert.equal(nodes['#cpstate'].children.at(-1).href,'/account/?lang=en#submissions');
+await vm.runInContext('openSendForm()',ctx);
+assert.match(feedback,/Already sent/);
+await vm.runInContext("refreshCopyState({request:{status:'returned',sent:1,paragraphs:[]}})",ctx);
+assert.equal(nodes['#cp-send'].textContent,'Send round 2');
+assert.equal(nodes['#cpstate'].children.length,2);
+
+ctx.S.me.features = {proposal_pages:true};
+ctx.api = async()=>({changes:[{n:1,key:'a',after:'River'}],outstanding:['a']});
+ctx.el = (...args)=>Object.assign(el(...args), {
+  addEventListener(event, handler) { this[event]=handler; }
+});
+await vm.runInContext('openSendForm()',ctx);
+const reason = ctx.form.querySelectorAll('label').find(n=>n.for==='fr-summary');
+assert.deepEqual(reason.children,['What changed and why does it help?']);
+await ctx.form.submit({preventDefault(){}});
+assert.match(ctx.form.querySelector('.ferr').textContent,/why it helps/);
