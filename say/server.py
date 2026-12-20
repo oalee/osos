@@ -458,7 +458,13 @@ class H(BaseHTTPRequestHandler):
                                   can_withdraw=chipin_value('receipt_withdraw') == 'true')
             if extended and row.get("state") == "unknown" and receipts.digest(code):
                 with journeys.ledger(PENDING) as db:
-                    row = journeys.check_result(db, receipts.digest(code)) or row
+                    if __package__:
+                        from . import support
+                    else:
+                        import support
+                    key = receipts.digest(code)
+                    row = (support.status(db, key, action == "withdraw", chipin_value("receipt_withdraw") == "true")
+                           or journeys.check_result(db, key) or row)
                     if row["state"] == "unknown" and chipin_value("paper_reports") == "true":
                         if __package__:
                             from . import paper_reports

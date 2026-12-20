@@ -173,6 +173,16 @@ def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False
 <small data-ai-draft>{fmt(t['ai_note'])}</small></main></body></html>"""
 
 
+def support_entry(source, kinds, title):
+    """Refresh English entry points on incremental builds, including closing intake."""
+    source = re.sub(r'<p data-support><a [^>]+>[^<]*</a></p>', '', source)
+    if "support" not in kinds:
+        return source
+    url = escape(door.context("en", "support", "", kinds))
+    link = f'<p data-support><a href="{url}">{escape(title)}</a></p>'
+    return source.replace('</h1>', '</h1>' + link, 1)
+
+
 def build(dist, *, counts=None):
     cfg = read('contribute.yml')
     settings = notes.meter.snapshot(read('chipin.yml'))
@@ -187,6 +197,13 @@ def build(dist, *, counts=None):
     writer = any(label not in blocked and proposals.get('papers', {}).get(label, {}).get('slug') == 'open-science-civic-tech'
                  for label in proposals.get('allow', []))
     kinds = notes.enabled(settings)
+    for slug in ("about", "finances"):
+        page_path = dist / "en" / slug / "index.html"
+        if page_path.is_file():
+            source = page_path.read_text()
+            updated = support_entry(source, kinds, cfg["en"]["forms"]["support"]["title"])
+            if updated != source:
+                page_path.write_text(updated)
     lookup = settings.get('receipt_lookup') is True
     report_lookup = reports
     reports = reports and 'error' not in pauses

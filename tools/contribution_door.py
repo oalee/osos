@@ -45,6 +45,8 @@ def route(lang, action, kinds, skills, writer):
         return "open", "account", "/account/projects/"
     if action == "error" and lang == "en" and error_pilot():
         return "open", "account", notes.PAPER + "#reading"
+    if action == "support" and lang != "en":
+        return "off", "reader", prefix + "/finances/"
     if action in kinds and action != "reproduce":
         language = 'fa' if action == 'ask' else 'en' if action in ('error','check') else lang
         return 'open', 'reader', context(language, action, '', kinds)

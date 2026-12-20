@@ -167,6 +167,18 @@ def respond(handler, pending, config, site, limited, data=None):
         n = view.words()[lang]['forms']['note']
         if not post and data:
             raise ValueError()
+        if kind == "support":
+            if __package__:
+                from . import support
+            else:
+                import support
+            if lang != "en" or value:
+                raise ValueError
+            days = notes.promise(settings)
+            if not post:
+                return view.send(handler, support.form(lang, days))
+            code = support.submit(pending, data)
+            return view.send(handler, view.page(lang, days, code=code, issued=True), 201)
         extended = settings.get("journeys") is True
         if kind == "ask":
             if lang != "fa":

@@ -236,11 +236,35 @@ en:
         example: Resources, moderating, looking after a part
         step: an offer in one sentence · 2 minutes
         rows:
-          support: Money or resources
+          support: Support OSOS with time, skills or equipment
           moderate: Help moderate
           maintain: Look after a part
           ai: Work with an AI assistant
   forms:
+    support:
+      title: Support OSOS
+      rule: A gift buys no decision.
+      privacy: Only the author sees your offer. Leave out passwords and other people’s details. Put your own contact details only in the optional contact box.
+      receipt: Keep your receipt to check for a reply within {days} days or withdraw before a decision.
+      resource: What can you offer?
+      choose: Choose one
+      time: Time
+      skills: Specialist skills
+      equipment: Equipment
+      hosting: Hosting or a server
+      compute: Computing time
+      access: Access to data or a library
+      text: Describe your offer in one sentence
+      contact: How to reach you (optional)
+      credit: If accepted, how may we thank you on the public costs page?
+      none: Leave me off the page
+      anonymous: As “a supporter”
+      named: By the name below
+      name: Name or pen name (only for named credit)
+      send: Send privately
+      accept: Offer accepted
+      decline: Offer declined
+      question: The author has a question
     note:
       fixed: Fixed in version
       thanks: Reported by
