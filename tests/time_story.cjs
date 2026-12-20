@@ -66,6 +66,8 @@ const current = (group, i) => {
   const article = all('.ts-story')[group];
   const step = article.querySelectorAll('.ts-step')[i];
   const stop = article.querySelectorAll('.ts-stop')[i];
+  assert.deepEqual(all('.ts-nav a').filter(a => a.getAttribute('aria-current')), [all('.ts-nav a')[group]]);
+  assert.equal($('#ts-title').textContent, article.querySelector('h2').textContent);
   assert.deepEqual(all('.ts-story').filter(n => !n.hidden), [article]);
   assert.deepEqual(article.querySelectorAll('.ts-step').filter(n => !n.hidden), [step]);
   assert.equal(stop.getAttribute('aria-current'), 'step');
@@ -97,9 +99,25 @@ current(0,1);
 touch('down',140,32);
 touch('up',214,28);
 current(0,0);
+const menu = all('.ts-nav a');
+for (const mobile of [false, true]) {
+  if (mobile) $('.ts-toggle').click();
+  menu[0].focus();
+  for (const [k,i] of [['ArrowDown',1],['ArrowUp',0],['End',7],['Home',0]]) {
+    assert.ok(key(k, document.activeElement));
+    assert.equal(document.activeElement, menu[i]);
+    current(0,0);
+  }
+  if (mobile) {
+    key('Escape', document.activeElement);
+    assert.equal(document.activeElement, $('.ts-toggle'));
+  }
+}
 for (const [s, link] of all('.ts-nav a').entries()) {
   $('.ts-toggle').click();
   link.click();
+  assert.equal($('.ts-toggle').getAttribute('aria-expanded'), 'false');
+  assert.equal(document.activeElement, $('.ts-toggle'));
   const stops = all('.ts-story')[s].querySelectorAll('.ts-stop');
   key('ArrowLeft');
   current(s,0);
