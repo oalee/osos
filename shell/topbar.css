@@ -18,7 +18,7 @@
 #osos-bar .ob-results .ob-t{display:block;font-weight:600;color:var(--ob-accent)}
 #osos-bar .ob-results .ob-s{display:block;color:var(--ob-muted);font-size:14px;margin-top:2px;overflow-wrap:anywhere}
 #osos-bar .ob-results .ob-w{font-size:12px;font-weight:400;color:var(--ob-muted);margin-left:6px}
-#osos-bar mark{background:#ffe38a;color:#1d1f23;border-radius:2px;padding:0 1px}
+#osos-bar mark{padding:0 1px}
 #osos-bar .ob-head{padding:6px 10px;font-size:13px;color:var(--ob-muted);border-top:1px solid var(--ob-line)}
 #osos-bar .ob-head:first-child{border-top:0}
 #osos-bar .ob-pager{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;padding-inline:8px;font-size:14px}
@@ -237,7 +237,7 @@ html:root{scroll-padding-block:var(--ob-top,56px) var(--ob-bottom,0px)}
 /* Search previews and the matching results directory */
 #osos-bar .ob-results a.ob-all{color:var(--ob-accent);font-weight:650;text-decoration:underline}
 #osos-bar .ob-results a:focus-visible{outline:2px solid var(--ob-accent);outline-offset:-2px}
-#osos-bar .ob-results mark,#all-results mark{color:#282014;background:#ffe49a;border-radius:2px}
+#osos-bar .ob-results mark,#all-results mark{color:var(--ol-accent-ink);background:var(--ol-accent);border-radius:2px}
 #all-query{width:100%;margin-block-end:12px}
 #search-total{padding-block:10px}
 #all-results>h2{font-size:1.15rem;margin-block:12px}

@@ -66,6 +66,12 @@ class PublicSite(unittest.TestCase):
         self.assertTrue(self.pages[0].select_one('a[href="#p-site"]'))
         self.assertTrue(self.pages[0].find(id='p-site'))
 
+    def test_search_highlights_follow_the_theme_in_both_views(self):
+        sheet = (ROOT / 'shell/topbar.css').read_text()
+        rule = sheet.split('#osos-bar .ob-results mark,#all-results mark{', 1)[1].split('}', 1)[0]
+        self.assertIn('color:var(--ol-accent-ink)', rule)
+        self.assertIn('background:var(--ol-accent)', rule)
+
     def test_snapshot_text_stays_filtered_in_json_and_html(self):
         data = dict(name='example', date='2026-12-19', created=1, keep=True,
                     message='PrivateExample: keep out', note='ITEMS-05: Improve /home/example/file lists')
