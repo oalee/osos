@@ -4,7 +4,78 @@ AI draft, not reviewed by a person.
 
 Pick a [task](https://ososcience.duckdns.org/en/contribute/tasks/), read the [design](docs/system/) and [run a local copy](README.md). You can prepare a patch offline. Forge registration is closed.
 
+## Clone and start a branch
+
+On Linux use Git, Python 3.11+ with SQLite, PyYAML and Beautiful Soup 4 for the task tests. Use **one** source. The public Git host is upstream.
+
+```sh
+git clone https://ososcience.duckdns.org/git/osos/osos.git
+```
+
+The GitHub mirror may lag behind upstream.
+
+```sh
+git clone https://github.com/oalee/osos.git
+```
+
+Choose a short branch name. Replace both example values with your public pen name and a non-identifying address. Commit metadata is public and a pen name cannot guarantee anonymity. These settings apply to this clone. Check both identities because environment variables can override them.
+
+```sh
+cd osos
+git switch -c fix-task-link
+git config --local user.name "River Finch"
+git config --local user.email "river-finch@example.invalid"
+git var GIT_AUTHOR_IDENT
+git var GIT_COMMITTER_IDENT
+```
+
+## Build and run locally
+
+From the checkout root, build a small offline site and open the printed localhost address. It includes the code guide, task lists and How OSOS works. Stop with Ctrl+C. Rerun after changing sources.
+
+```sh
+python3 -B tools/dev_preview.py site
+```
+
+For the full MyST and Astro site follow [the full build instructions](README.md#local-development) on a prepared build host. That build needs Docker, registry access and separate paper and study checkouts. A standalone clone can run the preview above.
+
+The editor API needs only Git and Python with the project’s Python dependencies. For the browser UI, first follow the [README editor build](README.md#local-development) using Node 22 and npm in the editor directory. Use the lockfile and build the JavaScript bundle. Return to the checkout root.
+
+```sh
+python3 -B tools/dev_preview.py editor
+```
+
+Open the printed one-use links for Finch (author) and Robin (reviewer) in separate localhost browser profiles. Try suggesting a change to the sample document as Robin and inspect it as Finch. The dev configuration binds to loopback on a free port, with a temporary SQLite database, practice Git repository and review directory. Live typing and public registration are off. Use invented text only. Local fixtures have no production privacy list. Ctrl+C discards the session.
+
+## Style and tests
+
+Match neighboring files. Prefer small functions, descriptive names and four spaces for Python. Change source YAML, templates and shell styles. Leave generated outputs out of the diff. Keep interface strings in the existing language mapping, preserve lang and dir and use logical CSS properties. Check narrow and wide layouts and keyboard navigation. New Farsi copy is paused.
+
+Add an offline regression test using synthetic fixtures. For this guide run the task tests and check whitespace. Node enables the optional reader check. For other changes also run the corresponding individual Python test files under tests.
+
+```sh
+python3 -B tests/test_tasks.py
+git diff --check
+```
+
+## Commit and prepare a pull request
+
+For a tracked change, select only relevant hunks. Inspect the staged patch before committing. Adapt the example message to the change and follow the AI disclosure rules below.
+
+```sh
+git add -p
+git diff --cached
+git commit -m "Fix the task link in the code guide"
+git log -1 --format=fuller
+```
+
+Keep your branch local while intake is closed. **Once a host is approved**, sign in there under your pen name, choose Fork on the upstream repository and copy your fork’s clone URL. Add that URL as a remote named fork. Push your topic branch to fork. Choose New pull request, select your branch as the source and upstream main as the base, and inspect the comparison. Include the reproduction, expected behavior, test results, privacy impact, rollback plan and desired Git credit. Respond to review with new commits on the same branch. Keep security reports private.
+
+A merge does not publish the site. The release maintainer checks the pending changes, runs privacy checks, builds staging and verifies the approved version before promoting it. Contributors stop at passing tests.
+
 ## Decisions for the author
+
+Public pull requests are **OFF**. Choose an intake host and confirm moderation, isolated review and pen-name attribution before inviting forks for submission.
 
 Private code submissions are **OFF**. The [worked task and submission guide](https://ososcience.duckdns.org/en/contribute/tasks/send/) shows how to save a text patch locally with `git format-patch main --stdout > change.patch`. Do not send it to a public mirror.
 
@@ -34,7 +105,7 @@ Preserve Git commit authorship under each contributor’s chosen public name or 
 
 Label AI-assisted changes in the proposal and commit. Identify the tool, its work and what a person checked. End unreviewed AI commits with “AI draft, not reviewed by a person.” Keep the label on generated text and translations pending human review.
 
-Check your Git author name and email before committing. Use a non-identifying address and inspect the diff, history and screenshots. Keep credentials, invitations, private messages, reviewer identities, local paths and participant data out of patches, prompts and logs. Use invented fixtures. Keep internal IDs off public pages. WLF stays outside collaborative editing. Do not publish, deploy or rewrite history as part of a contribution.
+Check your Git author name and email before committing. Use a non-identifying address and inspect the diff, history and screenshots. Keep credentials, invitations, private messages, reviewer identities, local paths and participant data, WLF data and account databases out of patches, prompts and logs. Use invented fixtures. Keep internal IDs off public pages. WLF stays outside collaborative editing. Do not publish, deploy or rewrite history as part of a contribution.
 
 ## Updating the task list
 
@@ -44,4 +115,4 @@ For a public finding, add a line like this to a tracked `docs/**/findings-*.md` 
 
     - [open] Check keyboard navigation | پیمایش با صفحه‌کلید را بیازمایید | S | HTML | contribute/
 
-Use S, M or L and a destination of `contribute/`, `problems/` or `how-it-works/#parts`. Run `python3 -B tools/tasks.py "$DEV/html"` to preview both lists.
+Use S, M or L and a destination of `contribute/`, `problems/` or `how-it-works/#parts`. Use the site preview above to check both lists.
