@@ -78,7 +78,7 @@ class T(unittest.TestCase):
         self.assertEqual(t.count('class="pcard chap"'), 8)
         self.assertEqual(t.count('class="pcard hc"'), 6)
         self.assertEqual(t.count('data-kind="'), 6)
-        self.assertIn("The 2023 thesis work is not counted.", t)
+        self.assertIn("Work on the initial study is excluded.", t)
         self.assertIn("AI summary, the author has not checked it", study_html.explained(s, ctx))
         step = study.step_map(s)["place-accounts"]
         step["version"] = "v1"
@@ -87,7 +87,7 @@ class T(unittest.TestCase):
     @unittest.skipUnless(os.path.exists(PAGE), "no build")
     def test_built_page_money_sentence_and_old_address(self):
         t = body(PAGE)
-        self.assertIn("The 2023 thesis work is not counted.", t)
+        self.assertIn("Work on the initial study is excluded.", t)
         self.assertNotIn("Not written yet", t)
         self.assertTrue(os.path.exists(os.path.join(os.path.dirname(PAGE), "../../case/wlf-propaganda/index.html")))
 

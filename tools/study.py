@@ -24,7 +24,7 @@ PERSIAN = re.compile("[؀-ۿ]")
 NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 
 STATE_WORDS = {   # the five states of a finding (design 4.3); the page shows these words
-    "thesis": "From the thesis, not run again", "same": "Run again, same result", "changed": "Run again, changed",
+    "thesis": "Original analysis, not run again", "same": "Run again, same result", "changed": "Run again, changed",
     "recheck": "Needs re-checking", "withdrawn": "Withdrawn"}
 AI_UNCHECKED = "AI summary, the author has not checked it"
 
@@ -116,13 +116,13 @@ def step_status(st, s):
     todo = [c["n"] for c in m.get("planned_changes") or [] if c["n"] in (st.get("planned") or []) and c.get("state") != "done"]
     ver = next((v for v in m["versions"] if v["id"] == st.get("version")), {})
     if st.get("version") != order[0]:
-        return "done in 2023", "changed", f"changed in {ver.get('title') or st['version']}"
+        return "done", "changed", f"changed in {ver.get('title') or st['version']}"
     run = s["runs"].get(st.get("last_run"))
     if run and not run.get("thesis"):
-        return "done in 2023", "rerun", f"run again, {run.get('date')}"
+        return "done", "rerun", f"run again, {run.get('date')}"
     if todo:
-        return "done in 2023", "changing", f"changing: {len(todo)} planned"
-    return "done in 2023", "unchanged", "unchanged"
+        return "done", "changing", f"changing: {len(todo)} planned"
+    return "done", "unchanged", "unchanged"
 
 
 def planned_counts(s):

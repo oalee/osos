@@ -28,7 +28,7 @@ method:
   expert: "See the method options below: a literature review, a threat model and safety case, a diaspora deliberation pilot and, if the review finds suitable cases, a comparative case study."
 why:
   - {title: "The author's case.", text: "The OSOS project on [propaganda around Woman Life Freedom](../projects/wlf-propaganda/wlf-overview.md) already studies Iranian online discourse, so the project has language skills, context and data on propaganda in this setting."}
-  - {title: "A contested online space.", text: "Research describes Iranian Twitter activism as taking place \"in times of computational propaganda\" [@kermani2023mahsaamini], and the WLF thesis found coordinated ideological groups using the same movement hashtags for opposite aims ([Chapter 7](../projects/wlf-propaganda/wlf-paper-7-discussion.md)). Any deliberation tool here must expect manipulation."}
+  - {title: "A contested online space.", text: "Research describes Iranian Twitter activism as taking place \"in times of computational propaganda\" [@kermani2023mahsaamini], and the WLF study found coordinated ideological groups using the same movement hashtags for opposite aims ([Chapter 7](../projects/wlf-propaganda/wlf-paper-7-discussion.md)). Any deliberation tool here must expect manipulation."}
   - {title: "A large diaspora", text: "that discusses Iran's future in public, often under pseudonyms. Its size and composition are not estimated here."}
 questions:
   - {id: RQ1, name: Literature, text: "What is known about online deliberation and participation under authoritarian rule: what has been tried, what harmed participants, what worked?"}

@@ -15,7 +15,7 @@ No tweet in the Woman Life Freedom dataset has a human label, so no one can chec
 
 **ID:** `proposal/wlf-labelling` · **Part of:** [Research methodology for the WLF dataset](wlf-research-methodology.md) · **Addresses:** [wlf-propaganda/P-001](../decisions.md#wlf-propaganda-p-001) · [Show in map](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wlf-labelling) · Funding: none yet
 
-This is an open proposal (CC-BY 4.0), drafted by AI from the author's direction and the 2023 thesis. No person has reviewed it yet.
+This is an open proposal (CC-BY 4.0), drafted by AI from the author's direction and the initial study. No person has reviewed it yet.
 
 ## Deliverables at a glance
 

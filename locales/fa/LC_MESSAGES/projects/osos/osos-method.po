@@ -69,12 +69,12 @@ msgstr "نخستین آزمایش: MVP"
 #. type: Plain text
 #: projects/osos/osos-method.md
 msgid ""
-"The MVP is done when the supervisor has reviewed a draft of the thesis paper"
-" inside the editor, and a public explainer of it is live. Almost everything "
+"The MVP is done when the supervisor has reviewed a draft of the stu"
+"dy, and a public explainer of it is live. Almost everything "
 "is configuration of existing tools; the only custom work is the glue between"
 " them."
 msgstr ""
-"MVP وقتی تمام است که سرپرست پیش‌نویس مقاله‌ی پایان‌نامه را داخل ویرایشگر "
+"MVP وقتی تمام است که سرپرست پیش‌نویس مقاله‌ی مطالعه را "
 "بازبینی کرده باشد و یک توضیح ساده‌ی عمومی از آن زنده باشد. تقریباً همه‌چیز "
 "پیکربندی ابزارهای موجود است؛ تنها کار سفارشی چسب میان آن‌هاست."
 

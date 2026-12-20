@@ -27,7 +27,7 @@ links:
   - {idea: I-058, problem: personal-learning-at-scale, why: "Pointing to the best existing video for each topic brings good teaching to many learners at no extra cost.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
   - {idea: I-019, problem: propaganda, why: "A learning path from the history of propaganda to how it works on the mind teaches people to see it.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
   - {idea: I-057, problem: propaganda, why: "Learning to spot your own thinking errors is the guard against manipulation that this problem says few people have.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
-  - {idea: I-054, problem: propaganda, why: "Turning the Woman Life Freedom thesis into checkable papers makes the study of how that propaganda worked usable by others.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
+  - {idea: I-054, problem: propaganda, why: "Turning the Woman Life Freedom study into checkable papers makes the study of how that propaganda worked usable by others.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
   - {idea: I-054, problem: truth-about-iran-online, why: "Papers that others can check, with their future work as proposals, answer the call to see who pushed what.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
   - {idea: I-006, problem: results-that-do-not-replicate, why: "Showing each claim's history, counter-claims and who accepts it tells a reader which results are holding up.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
   - {idea: I-025, problem: results-that-do-not-replicate, why: "A bug report against a claim or argument gives a public place to say a result did not hold.", state: proposed, made_by: "ai:claude-sonnet-5-5"}

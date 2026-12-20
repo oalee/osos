@@ -51,10 +51,10 @@ msgstr ""
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-overview.md
 msgid ""
-"Draft based on a 2023 master's thesis. It is being revised into a paper in "
+"Draft based on the initial study. It is being revised into a paper in "
 "the open and will change."
 msgstr ""
-"پیش‌نویسی بر پایه‌ی یک پایان‌نامه‌ی کارشناسی ارشد در سال ۲۰۲۳. این متن در "
+"پیش‌نویسی بر پایه‌ی یک مطالعه. این متن در "
 "برابر چشم همه به یک مقاله بازنگری می‌شود و تغییر خواهد کرد."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
@@ -81,9 +81,9 @@ msgstr ""
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-overview.md
 msgid ""
-"[Paper](wlf-paper.md): a starting draft converted from the thesis text."
+"[Paper](wlf-paper.md): a starting draft converted from the study text."
 msgstr ""
-"[مقاله](wlf-paper.md): پیش‌نویسی اولیه که از متن پایان‌نامه تبدیل شده است."
+"[مقاله](wlf-paper.md): پیش‌نویسی اولیه که از متن مطالعه تبدیل شده است."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -167,13 +167,13 @@ msgstr ""
 #~ "Readers pick how deep they want to go (level of knowledge) and in what form "
 #~ "(artifact). The table shows which combinations exist for this project. The "
 #~ "explainer is written for a curious 15-year-old, and the paper is a starting "
-#~ "draft converted from the thesis text. See [how it works](../../how-it-"
+#~ "draft converted from the study text. See [how it works](../../how-it-"
 #~ "works.md)."
 #~ msgstr ""
 #~ "خوانندگان انتخاب می‌کنند تا چه عمقی (سطح دانش) و در چه شکلی (نوع محصول) "
 #~ "بخوانند. جدول نشان می‌دهد کدام ترکیب‌ها برای این پروژه هست. توضیح ساده برای "
 #~ "یک نوجوان ۱۵ ساله‌ی کنجکاو نوشته شده و مقاله پیش‌نویس آغازین است که از متن "
-#~ "پایان‌نامه تبدیل شده. [چگونه کار می‌کند](../../how-it-works.md) را ببینید."
+#~ "مطالعه تبدیل شده. [چگونه کار می‌کند](../../how-it-works.md) را ببینید."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #, no-wrap

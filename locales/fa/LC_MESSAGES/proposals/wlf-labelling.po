@@ -80,10 +80,10 @@ msgstr ""
 #: proposals/wlf-labelling.md
 msgid ""
 "This is an open proposal (CC-BY 4.0), drafted by AI from the author's "
-"direction and the 2023 thesis. No person has reviewed it yet."
+"direction and the initial study. No person has reviewed it yet."
 msgstr ""
 "این یک طرح پیشنهادی باز است (CC-BY 4.0) که هوش مصنوعی از روی جهت‌گیری "
-"نویسنده و پایان‌نامه‌ی ۲۰۲۳ پیش‌نویس کرده است. هنوز کسی آن را بازبینی نکرده "
+"نویسنده و مطالعه پیش‌نویس کرده است. هنوز کسی آن را بازبینی نکرده "
 "است."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,

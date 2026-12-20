@@ -18,7 +18,7 @@ SOURCE_WORDS = ((yaml.safe_load(open(os.path.join(ROOT, "site/map/views.yml"), e
 
 RELEASE_WORDS = {"private": "Private, never published", "public_totals": "Public totals", "public": "Public"}
 RELATES = {"what": "Answers: what the propaganda was", "shape": "Answers: how it seemed to shape the conversation (a link seen in the data, not a proven cause)"}
-STATE_CLASS = {"thesis": "st-thesis", "same": "st-same", "changed": "st-changed", "recheck": "st-recheck", "withdrawn": "st-withdrawn"}
+STATE_CLASS = {"thesis": "st-original", "same": "st-same", "changed": "st-changed", "recheck": "st-recheck", "withdrawn": "st-withdrawn"}
 
 
 def para_link(s, ref):
@@ -117,7 +117,7 @@ def findings(slug, s, ctx):
             f'<p class="pc-meta"><b>Method:</b> {E(version_label(s, f["method"]))} · <b>Run:</b> {E(run_label(s, f["run"]))}</p>'
             f'<p class="fchips">{chip(S.STATE_WORDS[key], STATE_CLASS[key])} {whose_chip(f)}</p>'
             + "".join(det) + "</li>")
-    lead = notice(s["findings"], "These sentences were written by an AI from the 2023 thesis, and the method is being revised, so they may change. "
+    lead = notice(s["findings"], "These sentences were written by an AI from the initial study, and the method is being revised, so they may change. "
                   "Each card says how it relates to the question: what the propaganda was, or how it seemed to shape the conversation.")
     return section("answer", "The answer so far", '<ul class="fgrid">' + "".join(cards) + "</ul>", lead=lead)
 
@@ -176,7 +176,7 @@ def pipeline(s, ctx):
     changes = {c["n"]: c for c in m["planned_changes"]}
     cards = []
     for i, st in enumerate(m["steps"], 1):
-        _, rkey, rwords = S.step_status(st, s)
+        original, rkey, rwords = S.step_status(st, s)
         q = st["quote"]
         planned = "".join(f'<li><span class="pnum">{n}</span> {E(changes[n]["text"])}'
                           + (' <b>(done)</b>' if changes[n].get("state") == "done" else "") + "</li>" for n in st.get("planned") or [])
@@ -187,7 +187,7 @@ def pipeline(s, ctx):
             f'<li class="pcard step" id="s-{E(st["id"])}"><span class="snum">{i}</span><h3 class="pc-t">{E(st["title"])}</h3>'
             f'<p class="pc-meta sdetail">{E(st["technical"])}</p>'
             f'<blockquote class="squote">\u201c{E(q["text"])}\u201d<footer><a href="{qlink}">From the method page \u203a</a> {whose_chip(st)}</footer></blockquote>'
-            f'<p class="pc-meta"><b>In the thesis:</b> done in 2023</p>'
+            f'<p class="pc-meta"><b>In the initial study:</b> {E(original)}</p>'
             f'<p class="pc-meta"><b>In the revision:</b> <span class="rev rev-{rkey}">{E(rwords)}</span></p>'
             + (f'<ul class="plan">{planned}</ul>' if planned else "")
             + f'<p class="pc-meta"><b>Code:</b> {code}</p><ul class="prod">{prod}</ul></li>')
@@ -221,7 +221,7 @@ def runs(s, ctx):
 
 # ---- paper, explained, help, money, sources (4.7 to 4.9, 3.6) ----------------------------------------------------------------------
 
-CHAPTER_STATE = {"as_converted": "As converted from the thesis", "being_revised": "Being revised", "revised_v1": "Revised for version 1"}
+CHAPTER_STATE = {"as_converted": "Converted from the original manuscript", "being_revised": "Being revised", "revised_v1": "Revised for version 1"}
 
 
 def paper(s, ctx):
@@ -238,7 +238,7 @@ def paper(s, ctx):
         chips.append(f'<li class="pcard chap"><h3 class="pc-t">{c["n"]}. {E(c["title"])}</h3>{chip(CHAPTER_STATE[c["state"]])}'
                      f'<p class="clinks pc-meta">{" \u00b7 ".join(links)}</p></li>')
     body = f'<ol class="chapgrid">{"".join(chips)}</ol><p class="pc-meta">{E(pp.get("latex_sentence") or "")}</p>'
-    return section("paper", "The paper", body, lead=E("From the paper: the author's text, as converted from the 2023 thesis."))
+    return section("paper", "The paper", body, lead=E("From the paper: the author's text, as converted from the initial study."))
 
 
 def explained(s, ctx):
@@ -250,12 +250,12 @@ def explained(s, ctx):
         if any(st.get(i, ("",))[0] == "recheck" for i in used):
             extra.append(chip("Rests on findings that are being re-checked", "st-recheck"))
         elif used and all(st.get(i, ("",))[0] == "thesis" for i in used):
-            extra.append(chip("Made from the 2023 thesis"))
+            extra.append(chip("Made from the initial study"))
         tiles.append(f'<li class="pcard xt"><h3 class="pc-t"><a href="{E(t["href"])}">{E(t["title"])}</a></h3><p class="pc-meta">{E(t["note"])}</p>'
                      f'<p class="fchips">{"".join(extra)}</p></li>')
     if not tiles:
         return ""
-    return section("explained", "The study explained", f'<ul class="fgrid">{"".join(tiles)}</ul>', lead=f"<b>{E(S.AI_UNCHECKED)}.</b> These were made by an AI from the 2023 thesis.")
+    return section("explained", "The study explained", f'<ul class="fgrid">{"".join(tiles)}</ul>', lead=f"<b>{E(S.AI_UNCHECKED)}.</b> These were made by an AI from the initial study.")
 
 
 def help_(s, ctx):
@@ -291,7 +291,7 @@ def checks(s, ctx):
                      f'<p class="pc-meta">Where it appears: {E(c["appears"])}</p>'
                      f'<p class="pc-meta">What would settle it: {E(c["settle"])}</p>'
                      f'<p class="pc-meta">Raised by: {E(c["source"])}</p>' +
-                     (f'<p class="pc-meta">Thesis source: {forge_link(ctx, c["latex"])}</p>' if c.get("latex") else "") + f'{fixed}</li>')
+                     (f'<p class="pc-meta">Original source: {forge_link(ctx, c["latex"])}</p>' if c.get("latex") else "") + f'{fixed}</li>')
     co = ck.get("coming") or {}
     coming = f'<h3 class="sub">{E(co["title"])}</h3><p class="pc-meta">{E(co["text"])}</p>' if co.get("title") else ""
     return section("checks", "To correct or prove", f'<ul class="fgrid">{"".join(cards)}</ul>' + coming,
@@ -305,7 +305,7 @@ def money(s, ctx):
     body = (f'<div class="dtiles m3"><div class="ptile"><b>{m["spent"]}</b><span>Spent on OSOS so far</span></div>'
             f'<div class="ptile"><b>{m["asked"]}</b><span>Asked, by the two proposals</span></div>'
             f'<div class="ptile"><b>{m["funded"]}</b><span>Funded</span></div></div>'
-            '<p class="thesisnot"><b>The 2023 thesis work is not counted.</b> This is the time spent on this project on OSOS since December 2026.</p>')
+            '<p class="study-cost"><b>Work on the initial study is excluded.</b> This is the time spent on this project on OSOS since December 2026.</p>')
     return section("money", "Money and time", body)
 
 

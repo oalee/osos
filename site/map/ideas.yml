@@ -7,7 +7,7 @@
 # (part-of), `came_from` the ideas that led to this one (led-to), `outside_platform: true` an idea that is no part of any infrastructure.
 # `tags` (optional, a list of short words) show as chips on the note and are searched; `body` (optional) is note text in which [[I-003]] or [[a title]] becomes a link to that record (R11, R12; AI draft tags).
 # They live here because tools/idea_map.py allows part-of and led-to only for other kinds.
-hidden: [Q-022]             # kept off every public page: it states the fear that the thesis reads as an attack on a political camp (plan 6A3)
+hidden: [Q-022]             # kept off every public page: it states the fear that the study reads as an attack on a political camp (plan 6A3)
 states:                      # status in the graph -> one word on the page
   proposed: Proposed
   accepted: Decided
@@ -40,7 +40,7 @@ ideas:
   I-051: {title: "The community decides, not one steward", sentence: "Move decisions on OSOS from one steward to the people who take part, in steps, by an open proposal.", area: digital-democracy, infrastructures: [democratic]}
   I-052: {title: "How much each person collaborated", sentence: "Each person's profile shows how much they contributed to each piece of work: collaboration measured with money, credit and deliverables.", area: platform, infrastructures: [collaborative-problem-solving]}
   I-053: {title: "Historical scientists with profiles", sentence: "Scientists of the past each get a profile with their ideas, so you meet them in the tree of knowledge and see whose work a topic builds on.", area: education, infrastructures: [educational]}
-  I-054: {title: "The thesis becomes papers", sentence: "Split the Woman Life Freedom thesis into papers others can check, and turn its future work into proposals.", area: computational-propaganda, infrastructures: [collaborative-problem-solving]}
+  I-054: {title: "From the study to papers", sentence: "Split the Woman Life Freedom study into papers others can check, and turn its future work into proposals.", area: computational-propaganda, infrastructures: [collaborative-problem-solving]}
   I-055: {title: "Our own Farsi voice", sentence: "Record one consenting Farsi narrator, publish the recordings openly, and fine-tune an open voice model on them.", area: education, infrastructures: [educational]}
   I-059: {title: "A video and artefacts for every paper", sentence: "Each paper comes with a narrated video, plain and detailed versions, data and code, so every reader finds a way in.", area: education, infrastructures: [educational]}
   I-058: {title: "Use good videos that already exist", sentence: "For each topic, point learners to the best public video, credited and embedded, and make our own only where none is good.", area: education, infrastructures: [educational]}

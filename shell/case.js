@@ -371,7 +371,7 @@
     if (LANG === 'fa' && UI.costtitle) { pbody.classList.add('rtlsheet'); ptitle.classList.add('rtlsheet'); }
     if (!f) { pbody.appendChild(el('p', { text: T('costfail', 'The cost figures could not be loaded.') })); return; }
     pbody.appendChild(el('p', { 'class': 'bignum' }, [f.total_amount.toFixed(2) + ' ' + f.currency]));
-    pbody.appendChild(el('p', { text: UI.costcount ? UI.costcount.replace('{h}', f.total_hours.toFixed(1)) : 'Counted on this platform since December 2026, for this project only: ' + f.total_hours.toFixed(1) + ' hours of the author and AI agents. The 2023 thesis work is not counted.' }));
+    pbody.appendChild(el('p', { text: UI.costcount ? UI.costcount.replace('{h}', f.total_hours.toFixed(1)) : 'Counted on this platform since December 2026, for this project only: ' + f.total_hours.toFixed(1) + ' hours of the author and AI agents. Work on the initial study is excluded.' }));
     var dl = el('dl', { 'class': 'fin' });
     [[T('paidby', 'Paid by'), UI.payers || f.payers.join('; ')], [T('notgiven', 'Not given yet'), UI.unknown ? UI.unknown.replace('{n}', f.unknown) : f.unknown + ' cost' + (f.unknown === 1 ? '' : 's') + ', never guessed']].forEach(function (r) { dl.appendChild(el('dt', { text: r[0] })); dl.appendChild(el('dd', { text: r[1] })); });
     pbody.appendChild(dl);

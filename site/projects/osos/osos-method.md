@@ -20,7 +20,7 @@ Writing, reviewing and recording research in the open improves its quality and m
 
 ## The first experiment: the MVP
 
-The MVP is done when the supervisor has reviewed a draft of the thesis paper inside the editor, and a public explainer of it is live. Almost everything is configuration of existing tools; the only custom work is the glue between them.
+The MVP is done when the supervisor has reviewed a draft of the study, and a public explainer of it is live. Almost everything is configuration of existing tools; the only custom work is the glue between them.
 
 ### Step 1: hands-on test of Fidus Writer (local, Docker)
 

@@ -51,7 +51,7 @@ class FarsiPages(unittest.TestCase):
 
     def test_project_labels_follow_current_journey(self):
         rows = [dict(lead=True, s="wlf-propaganda", t="Study", st="Active", u="/", by="", src="")]
-        steps = [dict(title="Thesis finished", state="done"),
+        steps = [dict(title="Initial study finished", state="done"),
                  dict(title="Method being revised", state="now"),
                  dict(title="Changed wording", state="next")]
         with patch.object(project_pages.study, "load", return_value={"journey": {"steps": steps}}):

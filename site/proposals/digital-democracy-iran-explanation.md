@@ -18,7 +18,7 @@ Deliberative democracy asks that decisions come from reasoned discussion among t
 ## Why Iran
 
 - **The author's case.** The OSOS project on [propaganda around Woman Life Freedom](../projects/wlf-propaganda/wlf-overview.md) already studies Iranian online discourse, so the project has language skills, context and data on propaganda in this setting.
-- **A contested online space.** Research describes Iranian Twitter activism as taking place "in times of computational propaganda" [@kermani2023mahsaamini], and the WLF thesis found coordinated ideological groups using the same movement hashtags for opposite aims ([Chapter 7](../projects/wlf-propaganda/wlf-paper-7-discussion.md)). Any deliberation tool here must expect manipulation.
+- **A contested online space.** Research describes Iranian Twitter activism as taking place "in times of computational propaganda" [@kermani2023mahsaamini], and the WLF study found coordinated ideological groups using the same movement hashtags for opposite aims ([Chapter 7](../projects/wlf-propaganda/wlf-paper-7-discussion.md)). Any deliberation tool here must expect manipulation.
 - **A large diaspora** that discusses Iran's future in public, often under pseudonyms. Its size and composition are not estimated here.
 
 ## Research questions
