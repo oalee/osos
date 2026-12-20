@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 01:15+0000\n"
+"POT-Creation-Date: 2026-12-20 03:38+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -83,8 +83,7 @@ msgid ""
 "direction and the initial study. No person has reviewed it yet."
 msgstr ""
 "این یک طرح پیشنهادی باز است (CC-BY 4.0) که هوش مصنوعی از روی جهت‌گیری "
-"نویسنده و مطالعه پیش‌نویس کرده است. هنوز کسی آن را بازبینی نکرده "
-"است."
+"نویسنده و مطالعه پیش‌نویس کرده است. هنوز کسی آن را بازبینی نکرده است."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10

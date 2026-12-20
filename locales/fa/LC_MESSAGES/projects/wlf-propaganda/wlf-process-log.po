@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-12 19:04+0000\n"
+"POT-Creation-Date: 2026-12-20 03:38+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -23,11 +23,11 @@ msgstr "گزارش روند"
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-process-log.md
 msgid ""
-"Draft based on the initial study. It is being revised into a paper in "
-"the open and will change."
+"Draft based on the initial study. It is being revised into a paper in the "
+"open and will change."
 msgstr ""
-"پیش‌نویسی بر پایه‌ی یک مطالعه. این متن در "
-"برابر چشم همه به یک مقاله بازنگری می‌شود و تغییر خواهد کرد."
+"پیش‌نویسی بر پایه‌ی یک مطالعه. این متن در برابر چشم همه به یک مقاله بازنگری "
+"می‌شود و تغییر خواهد کرد."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -72,11 +72,11 @@ msgstr ""
 #: projects/wlf-propaganda/wlf-process-log.md
 #, no-wrap
 msgid ""
-"| 2026-12-09 | Study imported as the starting draft of the paper (converted"
-" from LaTeX). |\n"
+"| 2026-12-09 | Study imported as the starting draft of the paper (converted "
+"from LaTeX). |\n"
 msgstr ""
-"| 2026-12-09 | مطالعه به‌عنوان پیش‌نویس آغازین مقاله وارد شد (تبدیل‌شده "
-"از LaTeX). |\n"
+"| 2026-12-09 | مطالعه به‌عنوان پیش‌نویس آغازین مقاله وارد شد (تبدیل‌شده از "
+"LaTeX). |\n"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -170,8 +170,8 @@ msgstr ""
 #, no-wrap
 msgid ""
 "*Made with AI (model claude-sonnet-5-5) from [prompt "
-"04](/provenance/prompts/04-convert-study-into-project-1-pages.md) · not yet"
-" reviewed by a person · "
+"04](/provenance/prompts/04-convert-study-into-project-1-pages.md) · not yet "
+"reviewed by a person · "
 "[history](https://ososcience.duckdns.org/git/osos/wlf-"
 "propaganda/commits/branch/main/paper/wlf-process-log.md) · [AI "
 "provenance](provenance.md)*\n"

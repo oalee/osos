@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 02:10+0000\n"
+"POT-Creation-Date: 2026-12-20 03:38+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -69,14 +69,13 @@ msgstr "نخستین آزمایش: MVP"
 #. type: Plain text
 #: projects/osos/osos-method.md
 msgid ""
-"The MVP is done when the supervisor has reviewed a draft of the stu"
-"dy, and a public explainer of it is live. Almost everything "
-"is configuration of existing tools; the only custom work is the glue between"
-" them."
+"The MVP is done when the supervisor has reviewed a draft of the study, and a"
+" public explainer of it is live. Almost everything is configuration of "
+"existing tools; the only custom work is the glue between them."
 msgstr ""
-"MVP وقتی تمام است که سرپرست پیش‌نویس مقاله‌ی مطالعه را "
-"بازبینی کرده باشد و یک توضیح ساده‌ی عمومی از آن زنده باشد. تقریباً همه‌چیز "
-"پیکربندی ابزارهای موجود است؛ تنها کار سفارشی چسب میان آن‌هاست."
+"MVP وقتی تمام است که سرپرست پیش‌نویس مقاله‌ی مطالعه را بازبینی کرده باشد و "
+"یک توضیح ساده‌ی عمومی از آن زنده باشد. تقریباً همه‌چیز پیکربندی ابزارهای "
+"موجود است؛ تنها کار سفارشی چسب میان آن‌هاست."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ###

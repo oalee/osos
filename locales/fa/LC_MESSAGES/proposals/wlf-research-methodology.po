@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 01:15+0000\n"
+"POT-Creation-Date: 2026-12-20 03:38+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -241,8 +241,8 @@ msgid ""
 "**C4** In the study data a partisan slogan spread mainly from one network, "
 "so the search terms may skew the sample."
 msgstr ""
-"**C4** در داده‌ی مطالعه یک شعار جناحی عمدتاً از یک شبکه پخش شد، پس "
-"عبارت‌های جست‌وجو ممکن است نمونه را کج کنند."
+"**C4** در داده‌ی مطالعه یک شعار جناحی عمدتاً از یک شبکه پخش شد، پس عبارت‌های"
+" جست‌وجو ممکن است نمونه را کج کنند."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-12 19:56+0000\n"
+"POT-Creation-Date: 2026-12-20 03:38+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -51,11 +51,11 @@ msgstr ""
 #. type: Plain text
 #: projects/wlf-propaganda/wlf-overview.md
 msgid ""
-"Draft based on the initial study. It is being revised into a paper in "
-"the open and will change."
+"Draft based on the initial study. It is being revised into a paper in the "
+"open and will change."
 msgstr ""
-"پیش‌نویسی بر پایه‌ی یک مطالعه. این متن در "
-"برابر چشم همه به یک مقاله بازنگری می‌شود و تغییر خواهد کرد."
+"پیش‌نویسی بر پایه‌ی یک مطالعه. این متن در برابر چشم همه به یک مقاله بازنگری "
+"می‌شود و تغییر خواهد کرد."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -80,8 +80,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: projects/wlf-propaganda/wlf-overview.md
-msgid ""
-"[Paper](wlf-paper.md): a starting draft converted from the study text."
+msgid "[Paper](wlf-paper.md): a starting draft converted from the study text."
 msgstr ""
 "[مقاله](wlf-paper.md): پیش‌نویسی اولیه که از متن مطالعه تبدیل شده است."
 

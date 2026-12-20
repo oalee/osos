@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 01:15+0000\n"
+"POT-Creation-Date: 2026-12-20 03:38+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -88,8 +88,8 @@ msgid ""
 "themselves (research question M2 of the [methodology](wlf-research-"
 "methodology.md))."
 msgstr ""
-"برای وارسی برچسب‌های گروهِ مبتنی بر هشتگ در مطالعه با خود توییت‌ها (پرسش"
-" پژوهشی M2 در [روش‌شناسی](wlf-research-methodology.md))."
+"برای وارسی برچسب‌های گروهِ مبتنی بر هشتگ در مطالعه با خود توییت‌ها (پرسش "
+"پژوهشی M2 در [روش‌شناسی](wlf-research-methodology.md))."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -103,13 +103,13 @@ msgstr "برای سنجش فن‌های اقناع در توییت‌ها، نه
 #. type: Bullet: '- '
 #: proposals/wlf-labelling-explanation.md
 msgid ""
-"To test models on real Persian tweets (M5). The study tested models only on"
-" news paragraphs in six European languages ([Method](../projects/wlf-"
+"To test models on real Persian tweets (M5). The study tested models only on "
+"news paragraphs in six European languages ([Method](../projects/wlf-"
 "propaganda/wlf-method.md))."
 msgstr ""
-"برای آزمودن مدل‌ها روی توییت‌های فارسی واقعی (M5). مطالعه مدل‌ها را فقط "
-"روی بندهای خبری در شش زبان اروپایی آزمود ([روش](../projects/wlf-"
-"propaganda/wlf-method.md))."
+"برای آزمودن مدل‌ها روی توییت‌های فارسی واقعی (M5). مطالعه مدل‌ها را فقط روی "
+"بندهای خبری در شش زبان اروپایی آزمود ([روش](../projects/wlf-propaganda/wlf-"
+"method.md))."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -142,8 +142,7 @@ msgid ""
 "uses, so results can be compared with its Chapter 6."
 msgstr ""
 "هر توییت سه لایه برچسب می‌گیرد. لایه‌ی ۲ از رده‌بندی‌ای استفاده می‌کند که "
-"مطالعه از پیش به کار برده است، تا نتیجه‌ها با فصل ۶ آن قابل مقایسه "
-"باشند."
+"مطالعه از پیش به کار برده است، تا نتیجه‌ها با فصل ۶ آن قابل مقایسه باشند."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -169,14 +168,14 @@ msgid ""
 "in six groups: attack on reputation, justification, simplification, "
 "distraction, call, and manipulative wording [@piskorski-etal-2023-semeval]. "
 "The detailed definitions are the published guidelines [@JRC132862]. A tweet "
-"can have several techniques or none. The study also found \"Appeal to "
-"Time\" and \"Repetition\" in hashtags; both are in the taxonomy."
+"can have several techniques or none. The study also found \"Appeal to Time\""
+" and \"Repetition\" in hashtags; both are in the taxonomy."
 msgstr ""
 "**فن‌های اقناع.** هر یک از ۲۳ فن وظیفه‌ی ۳ در SemEval-2023، در شش گروه: حمله"
 " به اعتبار، توجیه، ساده‌سازی، انحراف توجه، فراخوان و واژه‌گزینی فریبنده "
 "[@piskorski-etal-2023-semeval]. تعریف‌های مفصل همان راهنمای منتشرشده است "
-"[@JRC132862]. یک توییت می‌تواند چند فن داشته باشد یا هیچ. مطالعه «توسل "
-"به زمان» و «تکرار» را هم در هشتگ‌ها یافت؛ هر دو در رده‌بندی هستند."
+"[@JRC132862]. یک توییت می‌تواند چند فن داشته باشد یا هیچ. مطالعه «توسل به "
+"زمان» و «تکرار» را هم در هشتگ‌ها یافت؛ هر دو در رده‌بندی هستند."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -189,8 +188,8 @@ msgid ""
 "persuasion.md))."
 msgstr ""
 "**هدف‌ها (اختیاری).** چه کسی مثبت نشان داده می‌شود، چه کسی منفی، و هدف پیام "
-"چیست، همان‌گونه که در برچسب‌گذاری پیشنهادی مطالعه برای توضیح‌ها آمده "
-"([فصل ۶](../projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md))."
+"چیست، همان‌گونه که در برچسب‌گذاری پیشنهادی مطالعه برای توضیح‌ها آمده ([فصل "
+"۶](../projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md))."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -231,10 +230,10 @@ msgid ""
 "the report shows which techniques have enough examples."
 msgstr ""
 "**مجموعه‌ی اصلی:** ۳٬۰۰۰ توییت، طبقه‌بندی‌شده بر پایه‌ی گروه (از تخصیص "
-"مطالعه، به‌علاوه‌ی کاربران بی‌وابستگی) و دوره (پیش و پس از ۱۴ سپتامبر "
-"۲۰۲۲). فن‌های نادر همچنان نادر خواهند بود؛ عدد ۳٬۰۰۰ انتخابی بودجه‌ای است، "
-"نه هدفی آماری. توافق برای هر فن جدا سنجیده می‌شود، پس گزارش نشان می‌دهد کدام"
-" فن‌ها نمونه‌ی کافی دارند."
+"مطالعه، به‌علاوه‌ی کاربران بی‌وابستگی) و دوره (پیش و پس از ۱۴ سپتامبر ۲۰۲۲)."
+" فن‌های نادر همچنان نادر خواهند بود؛ عدد ۳٬۰۰۰ انتخابی بودجه‌ای است، نه هدفی"
+" آماری. توافق برای هر فن جدا سنجیده می‌شود، پس گزارش نشان می‌دهد کدام فن‌ها "
+"نمونه‌ی کافی دارند."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -257,13 +256,13 @@ msgstr "چه کسی برچسب می‌زند: گزینه‌ها"
 #: proposals/wlf-labelling-explanation.md
 msgid ""
 "Annotators must read Persian fluently, including slang, sarcasm and "
-"political references. The study notes, for example, a sarcastic slogan that"
-" calls for executing protesters ([Chapter 5](../projects/wlf-propaganda/wlf-"
+"political references. The study notes, for example, a sarcastic slogan that "
+"calls for executing protesters ([Chapter 5](../projects/wlf-propaganda/wlf-"
 "paper-5-propaganda-analysis.md))."
 msgstr ""
 "برچسب‌زنان باید فارسی را روان بخوانند، از جمله زبان محاوره، طعنه و اشاره‌های"
-" سیاسی. مطالعه برای نمونه شعاری طعنه‌آمیز را ذکر می‌کند که خواستار اعدام"
-" معترضان است ([فصل ۵](../projects/wlf-propaganda/wlf-paper-5-propaganda-"
+" سیاسی. مطالعه برای نمونه شعاری طعنه‌آمیز را ذکر می‌کند که خواستار اعدام "
+"معترضان است ([فصل ۵](../projects/wlf-propaganda/wlf-paper-5-propaganda-"
 "analysis.md))."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
