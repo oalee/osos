@@ -40,7 +40,8 @@ const paused = new Set(['Accepted changes', 'Released in version ', 'Accepted, n
   'Proposal ', 'Nothing here yet.', 'Could not load accepted changes.', 'Write together',
   'Waiting for a first look by a moderator', 'Waiting for a first look by a moderator.',
   'Waiting for the author to review the wording', 'Checks pending…', 'Checks unavailable. Try again later.',
-  'Test account', 'Your profile', 'Dashboard · decisions', 'Invites', 'The author checks your first contribution. After admission, invited reviewers can see your proposals. Only a separate decision changes the paper.', 'Changes requested']);
+  'Test account', 'Your profile', 'Dashboard · decisions', 'Invites', 'The author checks your first contribution. After admission, invited reviewers can see your proposals. Only a separate decision changes the paper.', 'Changes requested',
+  'A moderator checks each new proposal. Once admitted, the proposal and its revisions are visible to invited reviewers. The author decides what to accept.']);
 const runtime = fs.readFileSync('editor/src/i18n.js', 'utf8')
   .replace("import fa from './fa.json';", '').replaceAll('export ', '');
 const lookup = vm.runInNewContext(runtime + '\nui', {fa:dictionary, URLSearchParams, location:{search:'?lang=fa'}});
