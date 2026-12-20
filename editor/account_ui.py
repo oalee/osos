@@ -322,12 +322,6 @@ def page(request, route, store, api_error):
         fa = False
     lang = "fa" if fa else "en"
     suffix = "?lang=fa" if fa else ""
-    theme = ""
-    if not fa and action in ("login", "signup", "recover"):
-        preference = parse_qs(route.query).get("theme")
-        if preference in (["dark"], ["light"]):
-            suffix = "?theme=" + preference[0]
-            theme = f' data-theme="{preference[0]}"'
     targets = parse_qs(route.query).get("next", [])
     target = destination(targets[0], "", store) if len(targets) == 1 else ""
     if not action and not target and len(targets) == 1 and COPY.fullmatch(targets[0]):
@@ -348,6 +342,13 @@ def page(request, route, store, api_error):
             action = "signup" if mode == "open" else "login"
     if action == "copy" and not features.enabled(store.cfg, "open_copies"):
         return request.send(404, {})
+
+    theme = ""
+    if not fa and action in ("login", "signup", "recover"):
+        preference = parse_qs(route.query).get("theme")
+        if preference in (["dark"], ["light"]):
+            suffix = "?theme=" + preference[0]
+            theme = f' data-theme="{preference[0]}"'
 
     def open_copy(session, headers):
         # Only a CSRF-checked POST can create a copy. GET and refresh are read-only.
@@ -587,8 +588,7 @@ def page(request, route, store, api_error):
     change = t("Change password", "تغییر رمز")
     settings = t("Your account", "حساب شما")
     label = t("Profile address", "نشانی نمایه") if action == "signup" else t("Pen name or profile address", "نام قلمی یا نشانی نمایه")
-    handle = field("handle", label, value=suggested_handle,
-                   optional=action == "signup" and mode == "open",
+    handle = field("handle", label,
                    attrs='dir="auto" autocomplete="username" autocapitalize="none" maxlength="40"')
     pen = t("Pen name", "نام قلمی")
     current = field("current", t("Current password", "رمز کنونی"), "password", attrs='autocomplete="current-password"')
@@ -721,17 +721,20 @@ def page(request, route, store, api_error):
         body += '<p>' + t("Otherwise, sign-in lasts until you close the browser or seven days, whichever comes first.") + '</p>'
         body += link("recover", recover) + " · " + link("signup", signup)
     elif action == "signup":
-        title = signup
+        # A preview is a separate POST. Never put a password or invitation in it.
+        preview = mode == "open" and request.command == "GET"
+        title = t("Finish joining") if not fa and mode == "open" and not preview else signup
+        invite_details = invitation_info(setup, t) if setup else ""
         invitation = field("invite", t("Invitation code", "کد دعوت"), attrs='autocomplete="off" dir="ltr"',
                            optional=mode == "open" or bool(setup))
         if setup:
-            invitation = invitation_info(setup, t) + (
+            invitation = invite_details + (
                 '<details><summary>' + t("Use a different code", "استفاده از کد دیگر") + '</summary>' + invitation + '</details>')
         elif mode == "open":
             invitation = ('<details><summary>' + t("I have an invitation", "دعوت‌نامه دارم")
                           + '</summary>' + invitation + '</details>')
-        check = ""
-        if mode == "open":
+        check = limits = ""
+        if preview:
             intro = t("Joining is free.", "عضویت رایگان است.")
             if features.enabled(store.cfg, "open_copies"):
                 intro += " " + t(
@@ -739,31 +742,40 @@ def page(request, route, store, api_error):
                     "از هر مقالهٔ باز می‌توانید یک نسخهٔ خصوصی بسازید. نخست نویسنده پیشنهاد شما را می‌بیند.")
             elif not fa and not setup:
                 intro += " " + t("You need a reviewer invitation to make a private copy of a paper.")
-            invitation = '<p>' + intro + '</p>' + invitation
-            invitation += '<aside>' + t(
+        elif mode == "open":
+            limits = '<p class="terms">' + t(
                 "For your first seven days you can send up to %d proposals, comments or replies in total per 24 hours. Next, save eight recovery codes.",
-                "در هفت روز نخست، در هر ۲۴ ساعت در مجموع تا %d پیشنهاد، نظر یا پاسخ می‌توانید بفرستید. در گام بعد هشت کد بازیابی را نگه دارید.") % contributions.NEW_DAILY + '</aside>'
+                "در هفت روز نخست، در هر ۲۴ ساعت در مجموع تا %d پیشنهاد، نظر یا پاسخ می‌توانید بفرستید. در گام بعد هشت کد بازیابی را نگه دارید.") % contributions.NEW_DAILY + '</p>'
             a, b, ticket = ids.challenge(nonce)
             check = (f'<input type="hidden" name="challenge" value="{ticket}">' +
                      field("answer", t("What is", "حاصل جمع") + f' <bdi dir="ltr">{a} + {b}</bdi> ' + t("?", "چند است؟"),
                            attrs='inputmode="numeric" maxlength="2" autocomplete="off"'))
-        info = t("Choose a pen name of 2–40 characters. Your public profile address is permanent. Use 3–32 lowercase English letters, numbers or hyphens, beginning with a letter. No email needed.",
+        info = t("Permanent once you join. Use 3–32 lowercase English letters, numbers or hyphens. Start with a letter and end with a letter or number.",
                  "نام قلمی با ۲ تا ۴۰ نویسه انتخاب کنید. نشانی عمومی نمایه ثابت است. با حرف کوچک انگلیسی شروع کنید و از ۳ تا ۳۲ حرف کوچک انگلیسی، عدد یا خط تیره استفاده کنید. نیازی به ایمیل نیست.")
-        warning = t("If identification could put you at risk, choose a name you use nowhere else. Your work and older profile versions stay public. Timing and writing style can identify you.",
+        warning = t("If you’re at risk, choose a name you use nowhere else. Timing and writing style can identify you. Published work and past profiles stay public.",
                     "اگر شناسایی برایتان خطرناک است، نامی انتخاب کنید که جای دیگری به کار نمی‌برید. کار و نسخه‌های قبلی نمایه عمومی می‌مانند. زمان و سبک نوشتن می‌تواند شما را شناسایی کند.")
-        suggest = ""
-        if mode == "open":
-            handle = ('<details' + (' open' if suggested_handle or error else '') + '><summary>' +
-                      t("Change the address generated from my pen name", "تغییر نشانی ساخته‌شده از نام قلمی") +
-                      '</summary>' + handle + '</details>')
-            suggest = ('<button name="suggest" value="yes" type="submit" formnovalidate>' +
-                       t("Suggest a name or preview my address", "پیشنهاد نام یا پیش‌نمایش نشانی") +
-                       '</button><small>' + t("Previewing clears the password field.",
-                                              "پیش‌نمایش، کادر رمز را خالی می‌کند.") + '</small>')
-        body = form_html(action, invitation + f"<p>{info}</p><aside>{warning}</aside>" +
-                         field("name", pen, value=suggested_name, attrs='minlength="2" maxlength="40" dir="auto"') +
-                         handle + new + check, signup, suggest)
-        body += link("login", login)
+        name_label = pen if fa else t("Pen name (2–40 characters)")
+        if error and not suggested_name:
+            suggested_name = form.get("name", "")[:40]
+            suggested_handle = form.get("handle", "")[:32]
+        hint_id = ' aria-describedby="name-hint"' if preview else ""
+        name_field = field("name", name_label, value=suggested_name, optional=preview,
+                           attrs='minlength="2" maxlength="40" dir="auto" autocomplete="off"' + hint_id)
+        warning = f'<aside class="name-warning">{warning}</aside>'
+        if preview:
+            hint = t("Leave blank for a suggested name. No email needed.")
+            body = '<p class="existing">' + t("Already a member?") + " " + link("login", login) + '</p>'
+            body += form_html(action, invite_details + warning +
+                             name_field + '<input type="hidden" name="suggest" value="yes">',
+                             t("Preview profile address", "پیشنهاد نام یا پیش‌نمایش نشانی"), f'<small id="name-hint">{hint}</small>')
+            body += f'<p class="terms">{intro}</p>'
+        else:
+            address = field("handle", label, value=suggested_handle,
+                            attrs='dir="ltr" autocomplete="username" autocapitalize="none" '
+                                  'minlength="3" maxlength="32" aria-describedby="address-hint"')
+            fields = (warning + name_field + address + f'<small id="address-hint">{info}</small>' +
+                      new + check + invitation + limits)
+            body = form_html(action, fields, signup) + link("login", login)
         if mode == "invite":
             body += f' · <a href="/{lang}/contribute/">' + t("Ask to join", "درخواست پیوستن") + '</a>'
     elif action == "recover":
@@ -835,6 +847,8 @@ def page(request, route, store, api_error):
         with accounts.connect() as db:
             name, about, about_fa, email, dirty, listed = db.execute(
                 "SELECT display_name,about,about_fa,email,dirty,listed FROM accounts WHERE id=?", (user["id"],)).fetchone()
+            held_profile = db.execute("SELECT removed FROM self_registered WHERE uid=? AND NOT admitted",
+                                      (user["id"],)).fetchone()
             renamed, _, prefs = ids.settings(db, user["id"])
             invited = account_data.issuer(db, user["id"])
             sessions = db.execute("SELECT count(*) FROM sessions WHERE uid=? AND expires>unixepoch()", (user["id"],)).fetchone()[0]
@@ -901,16 +915,20 @@ def page(request, route, store, api_error):
                      t("Make or open my copy", "ساختن یا باز کردن نسخهٔ من") + f' · <bdi>{esc(space["label"])}</bdi></a></p>')
         if user["test"]:
             body += '<strong>' + t("Test account", "حساب آزمایشی") + '</strong>'
-        with accounts.connect() as db:
-            held_profile = db.execute("SELECT 1 FROM self_registered WHERE uid=? AND NOT admitted",
-                                      (user["id"],)).fetchone()
-        if held_profile:
-            body += '<p id="credits">' + t("Your profile stays private until a moderator accepts a contribution.",
-                              "نمایهٔ شما تا پذیرش یک مشارکت توسط ناظر خصوصی می‌ماند.") + '</p>'
+        if held_profile and held_profile[0]:
+            visibility = '<p id="credits">' + t(
+                "Your profile is marked for removal. Earlier releases may still show your profile.") + '</p>'
+        elif held_profile:
+            visibility = '<p id="credits">' + t(
+                "Your profile is private. Once a moderator accepts your first contribution, "
+                "these fields become public in the first site release that includes your profile.",
+                "نمایهٔ شما تا پذیرش یک مشارکت توسط ناظر خصوصی می‌ماند.") + '</p>'
         elif dirty:
-            body += '<p>' + t("Changes are waiting for the next profile export and site release.",
-                              "تغییرات پس از انتقال نمایه و انتشار سایت دیده می‌شوند.") + '</p>'
+            visibility = '<p>' + t(
+                "Your latest changes will be public after the next profile export and site release.",
+                "تغییرات پس از انتقال نمایه و انتشار سایت دیده می‌شوند.") + '</p>'
         else:
+            visibility = '<p>' + t("Anyone can read the published version of these fields.") + '</p>'
             body += f'<a href="/{lang}/people/{user["account"]}/">' + t("Public profile", "نمایهٔ عمومی") + '</a>'
         if lang == "en" and not held_profile and features.enabled(store.cfg, "profile_credits"):
             import profile_credits
@@ -925,9 +943,11 @@ def page(request, route, store, api_error):
             else:
                 body += '<a href="/en/contribute/">' + t("Find a claim to check or a paper to improve") + '</a>'
             body += '</section>'
-        fields = '<fieldset id="profile"><legend>' + t("Public", "عمومی") + '</legend><p>' + t(
-            "Anyone can read these fields. Older versions stay in public Git history, even after deletion. Leave out identifying details.",
-            "این بخش برای همه خواندنی است. نسخه‌های قبلی حتی پس از حذف در تاریخچهٔ عمومی گیت باقی می‌مانند. از نوشتن اطلاعات شناسایی خودداری کنید.") + '</p>'
+        legend = t("Profile") if held_profile else t("Public", "عمومی")
+        history = t("Published versions stay in public Git history, even after deletion. Leave out identifying details.",
+                    None if held_profile or dirty else
+                    "این بخش برای همه خواندنی است. نسخه‌های قبلی حتی پس از حذف در تاریخچهٔ عمومی گیت باقی می‌مانند. از نوشتن اطلاعات شناسایی خودداری کنید.")
+        fields = f'<fieldset id="profile"><legend>{legend}</legend>{visibility}<p>{history}</p>'
         locked = renamed is not None and time.time() < renamed + ids.RENAME_INTERVAL
         attrs = 'dir="auto" minlength="2" maxlength="40"' + (' readonly' if locked else '')
         fields += field("name", pen + (" · " + t("Test account") if user["test"] else ""), value=name, attrs=attrs)
@@ -945,14 +965,15 @@ def page(request, route, store, api_error):
 
         fields += '<input type="hidden" name="settings" value="yes"><h2>' + t("Languages you work in") + '</h2>'
         fields += option("en", t("English")) + option("fa", t("Farsi"))
-        fields += '<h2>' + t("Profile visibility") + '</h2><p>' + t("Accepted changes, papers and projects always appear.") + '</p>'
-        fields += '<small>' + t("Saved changes appear after the next site release.") + '</small>'
+        fields += '<h2>' + t("Profile visibility") + '</h2><p>' + t("Published profiles always show accepted changes, papers and projects.") + '</p>'
         fields += option("hide_comments", t("Hide my list of comments"))
         fields += option("hide_active", t("Hide my monthly activity indicator"))
         fields += option("hours", t("Show project hours")) + option("finances", t("Show project finances"))
-        fields += '<label><input type="checkbox" name="unlisted" value="yes"' + ('' if listed else ' checked') + '>' + t(
-            "Hide me from the people list. My profile and credits stay public.",
-            "مرا در فهرست افراد نشان نده. نمایه و نامم در مشارکت‌ها عمومی می‌ماند.") + '</label></fieldset>'
+        unlisted = t("Hide me from the people list. This does not hide a published profile or credits.",
+                     None if held_profile else
+                     "مرا در فهرست افراد نشان نده. نمایه و نامم در مشارکت‌ها عمومی می‌ماند.")
+        fields += ('<label><input type="checkbox" name="unlisted" value="yes"' + ('' if listed else ' checked') +
+                   '>' + unlisted + '</label></fieldset>')
         private = '<fieldset class="private" id="private"><legend>' + t("Private", "خصوصی") + '</legend><p>' + t(
             "Signed-in sessions (including this one)", "نشست‌های فعال (شامل این نشست)") + f' · {sessions}</p>'
         if invited:
@@ -975,11 +996,26 @@ def page(request, route, store, api_error):
         body += form_html("logout", "", logout) + form_html("everywhere", "", everywhere)
         body += '<h2 id="data">' + t("Your data") + '</h2>' + download + " · " + link("delete", delete)
 
-    if COPY.fullmatch(target) and (codes or action == "signup"):
-        if not fa:
-            body = '<p>' + t("After you save your recovery codes, you’ll go straight to your private copy. You can return to the paper from there.") + '</p>' + body
-        body = '<p>' + t("1. Join · 2. Save recovery codes · 3. Your private copy",
-                         "۱. عضویت · ۲. ذخیرهٔ کدهای بازیابی · ۳. نسخهٔ خصوصی شما") + '</p>' + body
+    intent = COPY.fullmatch(target)
+    if intent and action in ("login", "signup", "recover", "copy"):
+        # destination() already checked eligibility. Never use a workspace label or file name.
+        paper = t("Back to the paper")
+        if intent[1] == "open-science-civic-tech":
+            paper = t("Back to %s") % t("Carrying ideas further: open science as civic technology")
+        if fa and (codes or action == "signup"):
+            step = t("1. Join · 2. Save recovery codes · 3. Your private copy",
+                     "۱. عضویت · ۲. ذخیرهٔ کدهای بازیابی · ۳. نسخهٔ خصوصی شما")
+        elif codes:
+            step = t("Save your recovery codes to open your private copy.")
+        elif action in ("signup", "recover"):
+            step = t("After setup, you’ll go straight to your private copy.")
+        elif action == "login":
+            step = t("Sign in to open your private copy.")
+        else:
+            step = t("Your private copy of this paper")
+        href = f"/{intent[2]}/papers/{intent[1]}/"
+        body = (f'<div class="copy-context"><p>{step}</p>'
+                f'<a href="{href}"><bdi>{esc(paper)}</bdi></a></div>' + body)
     message = f'<p role="alert">{error}</p>' if error else ""
     switch = "?lang=" + t("fa", "en")
     if target:

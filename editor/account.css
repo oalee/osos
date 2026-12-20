@@ -98,3 +98,17 @@ main.safety { max-width:42rem; }
   white-space:pre-wrap; max-height:16rem; overflow:auto; }
 .safety summary { cursor:pointer; font-weight:650; }
 .safety nav { margin-block-start:1rem; }
+
+.copy-context { margin-block:0 1rem; padding-inline-start:.85rem; border-inline-start:.25rem solid var(--ink); }
+.copy-context p { margin:0; }
+.copy-context a { font-weight:650; line-height:1.35; }
+.name-warning { font-size:.94rem; line-height:1.45; padding-block:.25rem; }
+.terms { font-size:.94rem; }
+.existing { margin-block:0; }
+.existing a { font-weight:650; }
+.entry form[action^="/account/signup/"] small { margin-block-start:-.55rem; line-height:1.45; }
+@media (min-width:34rem) {
+  .existing + form { grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); align-items:end; }
+  .existing + form > :is(label,button) { font-size:.94rem; }
+  .existing + form > :not(label,button) { grid-column:1 / -1; }
+}

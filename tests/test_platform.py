@@ -60,6 +60,10 @@ class Browser:
         _, _, page = self.send(url if action != "profile" else "/account/")
         form = page.split('action="' + url + '"')[1].split("</form>")[0]
         token = re.search('name="csrf" value="([^"]+)"', form)[1]
+        if action == "signup" and 'name="suggest"' in form and "suggest" not in data:
+            _, _, page = self.send(url, dict(csrf=token, suggest="yes", name=data.get("name", "")))
+            form = page.split('action="' + url + '"')[1].split("</form>")[0]
+            token = re.search('name="csrf" value="([^"]+)"', form)[1]
         if action == "signup" and 'name="challenge"' in form:
             data.setdefault("challenge", re.search('name="challenge" value="([^"]+)"', form)[1])
             data.setdefault("answer", sum(map(int, re.search(r'>([0-9]+) \+ ([0-9]+)<', form).groups())))

@@ -104,6 +104,9 @@ class Account(signup.SignupFixture):
         path = "/en/contribute/review/"
         page = self.b.send("/account/signup/?next=" + path)[2]
         url, fields = copies.Copies.form(self, page, "signup")
+        status, _, page = self.b.send(url, dict(fields, name=signup.PERSON["name"]))
+        self.assertEqual(status, 200)
+        url, fields = copies.Copies.form(self, page, "signup")
         status, _, codes = self.b.send(url, dict(fields, **signup.PERSON))
         self.assertEqual(status, 200)
         url, fields = copies.Copies.form(self, codes, "confirm")
