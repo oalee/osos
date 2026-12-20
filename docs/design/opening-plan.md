@@ -161,7 +161,7 @@ The site-side journeys and paper report flags are off. Optional DOI lookup and t
 
 ## Decisions for the author
 
-- Confirm the reviewed release pin and choose the opening date after rehearsal. Keep all three step 1 switches off until then. No purchase is required.
+- Step 1 opened on 20 December 2026 (author decision: free accounts may copy and propose), after the rehearsal passed at 375 and 1366 and tests/e2e_journey.sh step1 passed. Release pin: paper/open-science-civic-tech/v2. No purchase is required.
 
 - Keep the error pilot off until the author confirms the release pin, queue access, human reviewers, response target, public credit and removal policy, including later renames or account deletion. Decide how to archive terminal receipts before the queue fills. Rehearse a rollback and review the public answers before reopening.
 
