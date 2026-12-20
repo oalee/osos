@@ -32,7 +32,11 @@ const EN = { lang: 'en', dir: 'ltr' };            // source titles, quotes and i
     {fa && !useFa && <p class="notice" role="status" lang="fa" dir="rtl">{T.untranslated}</p>}
     {useFa && <p class="notice" role="status" data-pagefind-ignore>{T.testing}</p>}
     <p class="kind">{Q.question} · {Q.qtype[q.type] || q.type} · {statusKey.split(':')[0]}</p>
-    <nav class="crumbs" data-pagefind-ignore aria-label={Q.crumbPath}><a href={L('')}>{Q.home}</a>{' › '}<a href={L('questions')}>{Q.questions}</a>{' › '}<span aria-current="page">{title}</span></nav>
+    <nav class="crumbs" data-pagefind-ignore aria-label={Q.crumbPath}>
+      <a href={L('')}>{Q.home}</a>{' › '}
+      {fa ? <><a href={L('questions')}>{Q.questions}</a>{' › '}<span aria-current="page">{title}</span></>
+        : <span class="item-back"><a href={L('questions')} data-return={T.backToResults}>{Q.questions}</a></span>}
+    </nav>
     <h1 data-pagefind-weight="10">{title}</h1>
     <p class="qline"><QaBits q={q} lang={useFa || !fa ? lang : 'en'} /> <span class="more">{Q.statusWord}: {statusKey}.</span></p>
     <div class="pagebar" data-pagefind-ignore>
@@ -53,6 +57,7 @@ const EN = { lang: 'en', dir: 'ltr' };            // source titles, quotes and i
       {q.answer_status === 'ai-draft' && <p class="draftnote" data-pagefind-ignore><b>{Q.draftBold}</b>{Q.draftRest}</p>}
     </section>
 
+    {!fa && <div id="question-tools"></div>}
     <section id="full-answer" aria-labelledby="full-h">
       <h2 id="full-h">{Q.fullAnswer}</h2>
       <div set:html={fullHtml} />
@@ -61,7 +66,7 @@ const EN = { lang: 'en', dir: 'ltr' };            // source titles, quotes and i
 
     {answeredBy && <section class="went" data-pagefind-ignore>
       <h2>{Q.whereFrom}</h2>
-      <p>{Q.howWeChose} <a href={decisionHref}>{answeredBy.display_id || answeredBy.id}, {answeredBy.title}</a>. {q.answer_note}</p>
+      <p>{Q.howWeChose} <a href={decisionHref}>{fa && <>{answeredBy.display_id || answeredBy.id}, </>}{answeredBy.title}</a>. {q.answer_note}</p>
     </section>}
 
     <section id="claims" aria-labelledby="claims-h">
@@ -94,8 +99,8 @@ const EN = { lang: 'en', dir: 'ltr' };            // source titles, quotes and i
     </section>
 
     <footer class="prov" data-pagefind-ignore>
-      <p>{Q.answerStatus}: {Q.badge[q.answer_status] || q.answer_status}. {q.made_by ? <>{Q.draftedBy} <bdi dir="ltr">{q.made_by}</bdi>. </> : ''}{q.checked_by ? <>{Q.checkedBy} {q.checked_by} {Q.on} {q.checked_on}. </> : Q.nobodyChecked + ' '}{q.prompt ? <>{Q.prompt}: <bdi dir="ltr">{q.prompt}</bdi>. </> : ''}{Q.askedBy}: <span {...(useFa ? EN : {})}>{q.asked_by}</span>.</p>
-      <p>{Q.fileInGit} <a href={q.history_url}>{Q.historyLink}</a>. <bdi dir="ltr"><code>{q.id}</code></bdi>. {Q.slugNote}</p>
+      <p>{Q.answerStatus}: {Q.badge[q.answer_status] || q.answer_status}. {q.made_by ? <>{Q.draftedBy} <bdi dir="ltr">{q.made_by}</bdi>. </> : ''}{q.checked_by ? <>{Q.checkedBy} {q.checked_by} {Q.on} {q.checked_on}. </> : Q.nobodyChecked + ' '}{fa && q.prompt ? <>{Q.prompt}: <bdi dir="ltr">{q.prompt}</bdi>. </> : ''}{Q.askedBy}: <span {...(useFa ? EN : {})}>{q.asked_by}</span>.</p>
+      <p>{Q.fileInGit} <a href={q.history_url}>{Q.historyLink}</a>.{fa && <> <bdi dir="ltr"><code>{q.id}</code></bdi>. {Q.slugNote}</>}</p>
     </footer>
     </div>
   </main>

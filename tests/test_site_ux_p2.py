@@ -120,7 +120,7 @@ class Directory(unittest.TestCase):
         self.assertEqual(len(html.select('.item-nav')),1)
         self.assertEqual([a['href'] for a in html.select('.item-nav a')],
                          ['/en/people/#members','/en/people/#science'])
-        self.assertIn('Test account',html.select_one('.test-list').text)
+        self.assertNotIn('Sample Pen',str(html))
         self.assertNotIn('Sample Pen',html.select_one('.item-list').text)
         self.assertIn('No listed members joined',doc(self.people['/en/people/browse/tab/new/']).text)
         empty,_ = directory([])

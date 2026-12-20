@@ -1149,7 +1149,10 @@ async function openSendForm() {
   const err = el('div', { class: 'ferr', role: 'alert', tabindex: '-1' });
   if (!c.changes.length) return toast(ui('Nothing is different in your copy yet. Change a paragraph first.'), 'warn');
   const out = c.changes.filter((x) => c.outstanding.includes(x.key));
-  if (!out.length) return toast(ui('No new changes to send. Check the decisions in your copy.'), 'warn');
+  const omitted = c.changes.filter(x => x.omitted);
+  const leftOut = omitted.length ? ui('Left out because the author declined these edits. Change the wording to propose them again.') +
+    ' ' + omitted.map(x => ui('Change ') + x.n + ' · ' + opening(x.after || x.before)).join(' · ') : '';
+  if (!out.length) return toast(leftOut || ui('No new changes to send. Check the decisions in your copy.'), 'warn');
   const title = isPaper() && S.me.features?.proposal_pages ? el('input', { type: 'text', id: 'fr-title',
     maxlength: 140, dir: 'auto', value: (['open', 'returned'].includes(c.request?.status) && c.request.title) ||
       (out[0].after || out[0].before).replace(/\s+/g, ' ').trim().slice(0, 140) }) : null;
@@ -1188,6 +1191,10 @@ async function openSendForm() {
   const done = rest.length ? el('p', { class: 'hint' }, rest.map((x) => ui`Change ${x.n}: ${WAITING[x.state]}`).join(' · ')) : null;
   const memberProposal = isPaper() && !isPlain() && S.me.account;
   const heading = proposeLabel(c.request);
+  const reply = c.request?.status === 'returned' ?
+    el('textarea', { id: 'fr-reply', maxlength: 300, dir: 'auto' }) : null;
+  const returned = c.request?.paragraphs.filter(x => x.state === 'returned') || [];
+  const unchanged = reply && returned.length === out.length && returned.every(x => c.outstanding.includes(x.key));
   const go = el('button', { class: 'btn primary', id: 'fr-send', type: 'submit' }, heading);
   const checked = isPlain() ? el('input', { type: 'checkbox', required: true }) : null;
   const form = el('form', { class: 'modal send', role: 'dialog', 'aria-label': heading, novalidate: true },
@@ -1195,6 +1202,11 @@ async function openSendForm() {
       ? ui('A moderator checks each new proposal. Once admitted, the proposal and its revisions are visible to invited reviewers. The author decides what to accept.')
       : isPaper() ? ui('The author reads what you send and decides paragraph by paragraph. Everyone invited to this paper can see it. You can keep working and send again.') : ui('Other guests can read and decide on what you send under your made-up name. They decide paragraph by paragraph. You can keep working and send again.')),
     title ? el('label', { for: 'fr-title' }, lang === 'fa' ? 'عنوان' : 'Title') : null, title,
+    leftOut ? el('p', { class: 'hint', dir: 'auto' }, leftOut) : null,
+    reply ? el('p', { dir: 'auto' }, c.request.reason) : null,
+    reply ? el('label', { for: 'fr-reply' }, unchanged ?
+      ui('No wording changed. Revise a paragraph or reply to the author’s request.') :
+      ui('Reply to the author’s request (optional)')) : null, reply,
     el('h4', {}, ui('What did you change?')), list, done || '', el('label', { for: 'fr-summary' }, ui('In one line')), summary,
     el('label', { class: 'chk' }, wording, ui(' Only wording: no new claim')), claimsWrap,
     checked ? el('label', { class: 'chk' }, checked, ui('This answer claims no more than the paper itself.')) : null,
@@ -1230,6 +1242,7 @@ async function openSendForm() {
   const fail = (msg, target) => { err.textContent = msg; err.focus(); if (target) setTimeout(() => target.focus(), 0); return false; };
   form.addEventListener('submit', async (e) => {
     e.preventDefault(); err.textContent = '';
+    if (unchanged && !reply.value.trim()) return fail(ui('No wording changed. Revise a paragraph or reply to the author’s request.'), reply);
     if (!summary.value.trim()) return fail(ui('Say in one line what you changed.'), summary);
     const rows = wording.checked ? [] : [...claimsBox.children];
     claimsBox.querySelectorAll('.source-error').forEach(e => e.remove());
@@ -1252,7 +1265,7 @@ async function openSendForm() {
     go.disabled = true;
     let checking;
     try {
-      const payload = { lang, checked_source: checked?.checked, fixes: fixes?.value || undefined, copy: S.copy.label, fingerprint: c.fingerprint, title: title?.value, summary: summary.value, wording_only: wording.checked, claims, affects: [...form.querySelectorAll('.fr-aff:checked')].map((i) => i.value), ai: ai.checked, ai_model: ai.checked ? aiModel.value : '' };
+      const payload = { lang, checked_source: checked?.checked, fixes: fixes?.value || undefined, copy: S.copy.label, fingerprint: c.fingerprint, reply: reply?.value, title: title?.value, summary: summary.value, wording_only: wording.checked, claims, affects: [...form.querySelectorAll('.fr-aff:checked')].map((i) => i.value), ai: ai.checked, ai_model: ai.checked ? aiModel.value : '' };
       const signature = JSON.stringify(payload);
       if (checkFirst && reviewed !== signature) {
         checking = generation;
@@ -1342,11 +1355,11 @@ function paintChanges() {
       c.affects.length ? el('p', { class: 'hint' }, ui('Affects: ') + c.affects.map((a) => AFFECT_WORDS[a] || a).join(', ')) : null);
     sg.forEach((t) => {
       const st = t.status === 'partial' ? ui('Accepted in part') + ' · ' + t.reason : t.status === 'accepted' ? ui('Accepted') : t.status === 'rejected' ? ui('Declined') + (t.reason ? ': ' + t.reason : '') : '';
-      const keep = () => decideChange([t.id], 'rejected', ui('Kept the current wording.'));
-      const buttons = t.unplaced ? [el('button', { class: 'btn small ch-keep', onclick: keep }, ui('Keep current wording'))]
-        : t.conflict ? [el('button', { class: 'btn small ch-keep', onclick: keep }, ui('Keep current wording')), el('button', { class: 'btn small primary ch-accept', onclick: () => decideChange([t.id], 'accepted') }, t.beside ? ui('Keep both') : ui('Use proposed wording'))]
+      const decline = () => askReason(ui('Why are you declining this change?'), (why) => decideChange([t.id], 'rejected', why));
+      const buttons = t.unplaced ? [el('button', { class: 'btn small ch-keep', onclick: decline }, ui('Keep current wording'))]
+        : t.conflict ? [el('button', { class: 'btn small ch-keep', onclick: decline }, ui('Keep current wording')), el('button', { class: 'btn small primary ch-accept', onclick: () => decideChange([t.id], 'accepted') }, t.beside ? ui('Keep both') : ui('Use proposed wording'))]
         : [el('button', { class: 'btn small primary ch-accept', onclick: () => decideChange([t.id], 'accepted') }, ui('Accept')),
-          el('button', { class: 'btn small ch-decline', onclick: () => askReason(ui('Why are you declining this change?'), (why) => decideChange([t.id], 'rejected', why)) }, ui('Decline…'))];
+          el('button', { class: 'btn small ch-decline', onclick: decline }, ui('Decline…'))];
       const row = el('div', { class: 'chpara st-' + t.status, 'data-tid': t.id }, el('span', { class: 'plabel' }, changeLabel(t)), ' ', aiTag(t) || '',
         t.unplaced ? el('div', { class: 'both', role: 'note' }, el('b', {}, ui('Lost its place. Choose where this belongs. ')), ui('Their change removes this paragraph, but other people have comments or suggestions in it. It cannot be applied here without losing those.'),
           el('div', { class: 'pside before' }, el('span', { class: 'plabel' }, ui('The text now')), el('p', { class: 'ptext', dir: 'auto' }, t.theirs || ''))) :

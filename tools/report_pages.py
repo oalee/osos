@@ -3,6 +3,7 @@ from datetime import date
 from html import escape
 from urllib.parse import urlencode
 
+import credit_labels
 from contribution_door import live_kinds
 from say import paper_reports as reports
 from say.reproduction_form import instructions
@@ -22,6 +23,8 @@ def reviews(slug, version):
     t = reports.words()
     html = []
     for row in rows:
+        if credit_labels.test_credit(row):
+            continue
         credit = row["credit"]
         if credit == "count":
             html.append(f'<p>{t["count"]}</p>')
@@ -80,6 +83,8 @@ def result(slug, statement):
                     f'<a href="/say?note&amp;{escape(query)}">{t["submit"]}</a></details>')
     count = 0
     for row in rows:
+        if credit_labels.test_credit(row):
+            continue
         if "error" in row:
             body.append(f'<aside><strong>{t["error"]}</strong><p dir="auto">{text(row["error"])}</p></aside>')
         else:

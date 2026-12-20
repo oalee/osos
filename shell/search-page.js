@@ -21,7 +21,7 @@ chooser.addEventListener('change', () => {
   render()
 })
 tabs.before(chooser)
-let generation = 0, timer, chooserQuery
+let generation = 0, timer, chooserQuery, focusRequest
 input.hidden = false
 
 function link(parent, text, href, current) {
@@ -106,6 +106,7 @@ function render() {
         }
         if (page < pages) add(page+1,labels.next)
       }
+      if (focusRequest === request && document.activeElement === input) list.querySelector('a')?.focus()
     } catch {
       if (request === generation) {
         chooser.hidden = true
@@ -122,10 +123,14 @@ input.addEventListener('input', () => {
   else history.replaceState(null,'',address(input.value))
   render()
 })
+input.addEventListener('blur', () => { focusRequest = undefined })
 input.addEventListener('keydown', e => {
+  if (e.key === 'Escape') focusRequest = undefined
   if (!e.isComposing && (e.key === 'ArrowDown' || e.key === 'Enter')) {
     e.preventDefault()
-    list.querySelector('a')?.focus()
+    // The debounce and the index reads can both outlast a quick Enter.
+    if (list.hasAttribute('aria-busy')) focusRequest = generation
+    else list.querySelector('a')?.focus()
   }
 })
 list.addEventListener('keydown', e => {

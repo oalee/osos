@@ -30,7 +30,7 @@ class Pages(unittest.TestCase):
         self.git("init", "-q")
         self.profile = self.members / "example-pen.yml"
         self.profile.write_text(yaml.safe_dump(dict(
-            id="example-pen", display_name="Example Pen", platform_account=True, test=True,
+            id="example-pen", display_name="Example Pen", platform_account=True, test=False, role="Contributor",
             about="Writing & reading", about_fa="مطالعه", projects=["osos"],
             show=dict(commits=True, pages=False, records=False, hours=False, finances=False))))
         for i, change in enumerate(("accept", "comment", "decline", "suggest", "accept")):
@@ -61,12 +61,12 @@ class Pages(unittest.TestCase):
             message = "A change\n\nChange: accept\nSuggested-by: Old Pen\nAccount-credit: example-pen" + extra
             event = paper_history.metadata("Owner", "2026-01-01", message, names, {}, set(), False)
             return event["people"]
-        self.assertEqual(credit(), ["TEST Example Pen"])
+        self.assertEqual(credit(), ["Example Pen"])
         self.profile.write_text(self.profile.read_text().replace("Example Pen", "New Pen"))
-        self.assertEqual(credit(), ["TEST New Pen"])
+        self.assertEqual(credit(), ["New Pen"])
         self.profile.unlink()
         self.assertEqual(credit(), ["a former contributor"])
-        self.assertEqual(credit("\nTest-account: TEST"), ["TEST a former contributor"])
+        self.assertEqual(credit("\nTest-account: TEST"), [])
 
     def test_build(self):
         people.main([str(self.dist)])
@@ -82,14 +82,14 @@ class Pages(unittest.TestCase):
             self.assertIn(f'/{lang}/people/example-pen/', index)
             self.assertIn('account-badge', index)
             page = (base / "example-pen/index.html").read_text()
-            self.assertIn("TEST", page)
+            self.assertNotIn("<strong lang=\"en\" dir=\"ltr\">TEST", page)
             self.assertIn("Writing &amp; reading" if lang == "en" else "مطالعه", page)
-            self.assertIn("Test account" if lang == "en" else "حساب آزمایشی", page)
+            self.assertNotIn("Test account" if lang == "en" else "حساب آزمایشی", page)
             self.assertIn(f'/{lang}/projects/osos/', page)
             self.assertEqual(page.count('id="account-noscript"'), 1)
             for hidden in ("http-equiv", "D-472", "Never expose", str(self.repo), "site/people", "somebody-else"):
                 self.assertNotIn(hidden, page)
-        self.profile.unlink()
+        self.profile.write_text(self.profile.read_text().replace("test: false", "test: true"))
         people.main([str(self.dist)])
         people_pages.build(self.dist)
         self.assertFalse((self.dist / "fa/people/example-pen/index.html").exists())

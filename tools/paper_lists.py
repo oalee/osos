@@ -18,7 +18,7 @@ def accepted(root, dist, slug, rec):
         events = json.loads(history.read_text())["events"]
         for n, event in reversed(list(enumerate(events, 1))):
             if event.get("proposals") and event.get("status", "accepted") == "accepted":
-                yield n, event["day"], event["people"], event.get("ai")
+                yield n, event["day"], [p for p in event["people"] if not p.startswith(("TEST ", "Test account · "))], event.get("ai")
         return
     # Until paper_history is installed, use only accepted manuscript trailers
     # and credit names whose public profile permits attribution.
@@ -28,7 +28,7 @@ def accepted(root, dist, slug, rec):
     for file in (root / "site/people").glob("*.yml"):
         profile = yaml.safe_load(file.read_text())
         name = profile.get("display_name")
-        if name and profile.get("show", {}).get("commits", True):
+        if name and not credit_labels.is_test(profile) and profile.get("show", {}).get("commits", True):
             names[name.casefold()] = credit_labels.byline(profile)
     path = f"site/projects/{slug}/{rec['source']}"
     log = subprocess.check_output(["git", "log", "--format=%as%x00%(trailers:only)%x00",

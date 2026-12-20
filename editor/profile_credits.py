@@ -122,6 +122,11 @@ def current(store, user, handle, t, error):
             if not public:
                 label += " · " + t("Only you can see this credit here")
             rows.append(dict(text=label, url=notes.PAPER + "#" + fix["anchor"], private=not public))
+    if features.enabled(store.cfg, "moderation") and public:
+        with accounts.connect() as db:
+            if db.execute("""SELECT 1 FROM safety_history WHERE actor=?
+                    AND action IN ('hide','keep','restore','refer','publish','return','decline')""", (uid,)).fetchone():
+                rows.append(dict(text=t("Moderation"), url="/account/moderation/", private=False))
     if own:
         rows.extend(review_receipts(store, user, t))
     if test:

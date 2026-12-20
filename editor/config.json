@@ -35,6 +35,7 @@
     "error_pilot": false,
     "reader_reports": false,
     "public_discussion": false,
+    "moderation": false,
     "proposal_checks": false,
     "proposal_pages": true,
     "proposal_rounds": true,

@@ -27,6 +27,8 @@ def ledger(pending):
 def initialize(db):
     db.row_factory = sqlite3.Row
     db.executescript("""
+            CREATE TABLE IF NOT EXISTS support(key TEXT PRIMARY KEY, sent TEXT, resource TEXT,
+                text TEXT, contact TEXT, credit TEXT, name TEXT, action TEXT, reply TEXT, answered TEXT);
             CREATE TABLE IF NOT EXISTS checks(key TEXT PRIMARY KEY, target TEXT, day TEXT, verdict TEXT);
             CREATE TABLE IF NOT EXISTS claims(key TEXT PRIMARY KEY, uid TEXT, name TEXT);
             CREATE TABLE IF NOT EXISTS decisions(key TEXT PRIMARY KEY, actor TEXT, day TEXT,

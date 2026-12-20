@@ -224,6 +224,9 @@ def require_decider(user, fid=None):
         raise Api(403, "A signed-in human author is required")
 
 
+EMPTY_ROUND = "No wording changed. Revise a paragraph or reply to the author’s request."
+
+
 class Store:
     require_decider = staticmethod(require_decider)
     IMG = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"}
@@ -2038,6 +2041,17 @@ class Store:
                 out[s["key"]] = (sid, s)
         return out, t
 
+    @staticmethod
+    def _declined_keys(threads, uid, branch):
+        # A copy can outlive several numbered proposals. Match the exact edit,
+        # never its display number, which shifts as other paragraphs change.
+        return {row["key"]: row.get("reason", "")
+                for change in threads.values()
+                if change["kind"] == "change" and change.get("number")
+                and change.get("uid") == uid and change.get("branch") == branch
+                for row in proposals.parts(threads, change)
+                if row["status"] == "rejected" and row.get("key")}
+
     def copy_status(self, user, label, *, flush=True):
         """for the form and the banner of a copy: the changed paragraphs (paper words, with a stable key) and, once sent, what became of each and of each claim"""
         l, c = self.my_copy(user, label)
@@ -2090,6 +2104,14 @@ class Store:
                         ch.update(state="waiting" if item["state"] == "open" else item["state"], reason=item["reason"])
                 res.update(request=request, sent=True,
                            outstanding=[x["key"] for x in changes if x["state"] in ("new","declined","returned")])
+        if c.get("kind") == "paper" and features.enabled(self.cfg, "proposal_pages"):
+            threads = self.threads.load(c["root"] + "/" + c["doc"])
+            declined = self._declined_keys(threads, user["id"], c["branch"])
+            for ch in changes:
+                if ch["key"] in declined and ch["state"] in ("new", "declined"):
+                    ch.update(state="declined", omitted=True, reason=declined[ch["key"]])
+            res["outstanding"] = [ch["key"] for ch in changes if not ch.get("omitted")
+                                  and ch["state"] in ("new", "declined", "returned")]
         return res
 
     @staticmethod
@@ -2240,9 +2262,27 @@ class Store:
             prev_sugg = {i: th0[i] for i in (prev or {}).get("suggestions", []) if i in th0}
             kept = {s["key"]: i for i, s in prev_sugg.items() if s["status"] == "open" and s.get("key") in keys}   # still waiting, unchanged: stays as it is
             done = {s["key"] for s in prev_sugg.values() if s["status"] in ("accepted", "partial") and s.get("key")}
+            omitted = set()
+            if pages and c.get("kind") == "paper":
+                omitted = self._declined_keys(th0, user["id"], c["branch"]).keys() & set(keys)
+                omitted.difference_update(s["key"] for s in prev_sugg.values() if s["status"] == "returned")
+                done.update(omitted)
             outstanding = [u["key"] for u in us if u["key"] not in kept and u["key"] not in done]
+            if not outstanding and omitted:
+                raise Api(400, "Only previously declined edits remain. Revise them before sending.")
             if not outstanding:
                 raise Api(400, "No new changes to send.")
+            reply = ""
+            if prev and prev.get("number") and prev["status"] == "returned":
+                raw = d.get("reply", "")
+                if not isinstance(raw, str) or len(raw) > 300:
+                    raise Api(400, "Keep your reply within 300 characters.")
+                reply = proposals.one_line(raw, 300)
+                if reply and self.privacy_warn(reply):
+                    raise Api(422, "Remove private details from your reply.")
+                returned = {s["key"] for s in prev_sugg.values() if s["status"] == "returned"}
+                if (reply or set(outstanding) == returned) and not any(c.isalnum() for c in reply):
+                    raise Api(400, EMPTY_ROUND)
             if checking:
                 try:
                     results = proposal_checks.evaluate(self, fid, files[0][2], d, c.get("base_version"))
@@ -2264,6 +2304,8 @@ class Store:
                         raise Api(400, "Include at least one source.")
             except proposals.Refused as e:
                 raise Api(e.code, e.msg, source_index=e.source_index)
+            if reply:
+                form["reply"] = reply
             if fixes:
                 form["fixes"] = fixes
             if prev and prev.get("number") and prev["status"] in ("withdrawn", "decided"):
@@ -2298,13 +2340,13 @@ class Store:
                     raise Api(422, "Remove private details before sending.")
                 payload = dict(title=title if numbered else None, form=form, slug=c["slug"], doc=rel, base=c["base"], head=head,
                                base_version=c.get("base_version"),
-                               branch=c["branch"], copy=label, before=base_clean, after=head_clean,
-                               paragraphs=[{k: u[k] for k in ("key","n","before","after")} for u in us2])
+                               branch=c["branch"], copy=label, omitted=sorted(omitted), before=base_clean, after=head_clean,
+                               paragraphs=[{k: u[k] for k in ("key","n","before","after")} for u in us2 if u["key"] not in omitted])
                 with accounts.connect(write=True) as db:
                     ticket, held = contributions.admit(db, user, root, "proposal", payload, Api,
                                                        parent=prev["id"] if prev else None)
                     if held:
-                        return dict(ok=True, id=ticket, held=True, paragraphs=len(us2), sent=1)
+                        return dict(ok=True, id=ticket, held=True, paragraphs=len(payload["paragraphs"]), sent=1)
                     result = self.admit_proposal(user, root, ticket, payload, prev, prev_sugg, kept, done)
                     return dict(result, held=False)
             result = self._share_proposal(user, fid, label, c, form, cid, head, files[0],
@@ -2372,7 +2414,7 @@ class Store:
         snapshot = (sp["doc"], payload["before"], payload["after"], 0)
         result = self._share_proposal(writer, fid, payload["copy"], payload, payload["form"],
                                       prev["id"] if prev else ticket, payload["head"], snapshot,
-                                      prev, previous or {}, kept or {}, done or set(), title=payload.get("title"))
+                                      prev, previous or {}, kept or {}, done or set(payload.get("omitted", [])), title=payload.get("title"))
         self.flush(fid)
         return result
 
@@ -2389,6 +2431,11 @@ class Store:
         new_text, items = proposals.plan(base_clean, head_clean, cur_t, self.plain, rel=rel, skip=set(kept) | done)
         if not items and not kept:
             raise Api(400, "The paper already has these words, so there is nothing to decide.")
+        # Planning can also drop edits already present in the paper.
+        if numbered and prev and not form.get("reply"):
+            prior = {s["key"] for s in proposals.parts(prev_sugg, prev)}
+            if prior == set(kept) | {item["key"] for item in items}:
+                raise Api(400, EMPTY_ROUND if prev["status"] == "returned" else "No new changes to send.")
         ver = hashlib.sha1(current.encode()).hexdigest()
         if new_text != current:
             self.save(fid, new_text, ver, None, user)
@@ -2420,6 +2467,8 @@ class Store:
             new_claims = [dict(x, supports=[id_of[k] for k in x["paragraphs"] if k in id_of], unmapped=len([k for k in x["paragraphs"] if k not in id_of])) for x in form["claims"]]
             sub = {"n": ((prev or {}).get("sent") or 0) + 1, "at": now, "head": head, "summary": form["summary"], "ai": form["ai"], "ai_model": form["ai_model"], "affects": form["affects"],
                    "wording_only": form["wording_only"], "claims": [x["statement"] for x in form["claims"]], "suggestions": [it["id"] for it in items]}
+            if form.get("reply"):
+                sub["reply"] = form["reply"]
             messages = th.get(cid, {}).get("messages", [])
             th[cid] = {"id": cid, "kind": "change", "type": "change", "status": "open", "uid": (prev or {}).get("uid") or user["id"], "author": (prev or {}).get("author") or name,
                        "created": (prev or {}).get("created") or now, "quote": "", "before": "", "after": "", "messages": [], "summary": form["summary"],
@@ -2469,7 +2518,9 @@ class Store:
             raise Api(400, "Bad decision")
         if not returning and (status not in ("accepted", "rejected", "partial") or not tids):
             raise Api(400, "Bad decision")
-        if status == "rejected" and not reason:
+        if status == "rejected" and (not isinstance(d.get("reason"), str)
+                                     or not any(c.isalnum() for c in reason)
+                                     or reason == "Kept the current wording."):
             raise Api(400, "Why are you declining this change?")
         shown = d.get("shown") or {}
         label, root, p = self.resolve(fid, user)
