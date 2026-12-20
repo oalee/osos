@@ -180,6 +180,21 @@ def browser():
                 for name in NAMES:
                     page.goto(base+'design/'+name+'/')
                     page.evaluate('document.fonts.ready')
+                    if lang == 'en':
+                        # Verify the exposed names, real Enter/Escape path and focus return.
+                        group = page.locator('.tv-stage')
+                        moment = group.locator('.tv-n.current')
+                        label = moment.get_attribute('aria-label')
+                        assert label
+                        group.get_by_role('button', name=label, exact=True).press('Enter')
+                        heading = page.locator('#tv-selected')
+                        assert heading.evaluate('e => document.activeElement === e')
+                        assert page.get_by_role('complementary', name=heading.inner_text()).count() == 1
+                        page.keyboard.press('Escape')
+                        assert moment.evaluate('e => document.activeElement === e')
+                        assert page.get_by_role('slider').get_attribute('aria-valuetext')
+                        page.reload()
+                        page.evaluate('document.fonts.ready')
                     if os.environ.get('TIME_SHOTS'):
                         page.screenshot(path=Path(os.environ['TIME_SHOTS'])/f'{name}-{lang}-{width}.png')
                     assert page.evaluate('() => {' + review + '\nreturn checkTimeTrial()}') == 'ok'

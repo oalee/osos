@@ -180,8 +180,8 @@ def moment(lang, W, d, m, by, lanes, ppl):
     rel = rel_items(lang, W, d, m, by)
     prof = ' · <a href="/%s/people/%s/">%s</a>' % (lang, E(m["person"]), E(W["profile"])) if m.get("person") in ppl else ""
     place = '<p class="tv-where"><b>%s:</b> %s</p>' % (E(W["where"]), E(m["place"][lang])) if m.get("place") else ""
-    return ('<li id="m-%s" class="tv-m tv-s-%s" data-id="%s"><p class="tv-mk"><span class="tv-when"><bdi>%s</bdi></span><span class="tv-lane">%s</span></p>'
-            '<h3>%s</h3>%s<p class="tv-what">%s</p><p class="tv-why"><b>%s:</b> %s</p>%s%s%s<p class="tv-src"><b>%s:</b> <bdi lang="en" dir="ltr">%s</bdi>%s</p></li>') % (
+    return ('<li id="m-%s" class="tv-m tv-s-%s" data-id="%s"><p class="tv-mk"><span class="tv-when"><bdi>%s</bdi></span> <span class="tv-lane">%s</span></p>'
+            '<h4>%s</h4>%s<p class="tv-what">%s</p><p class="tv-why"><b>%s:</b> %s</p>%s%s%s<p class="tv-src"><b>%s:</b> <bdi lang="en" dir="ltr">%s</bdi>%s</p></li>') % (
         E(m["id"]), m["status"], E(m["id"]), E(when(lang, W, m)), E(lanes[m["lane"]][lang]), E(m["who"][lang]), place, E(m["what"][lang]),
         E(W["why"]), E(m["why"][lang]), met, later, '<ul class="tv-rel">%s</ul>' % "".join(rel) if rel else "",
         E(W["sources"]), src, prof)
@@ -203,10 +203,10 @@ def page(d, lang, *, suffix="", design="lanes", guide=""):
     groups = [[] for _ in cuts]
     for m in ms:
         groups[next(i for i, c in enumerate(cuts) if m["year"] < c)].append(m)
-    lst = "".join('<section class="tv-era" aria-labelledby="tv-era-%d"><h3 class="tv-eh" id="tv-era-%d">%s</h3><ol>%s</ol></section>' % (
+    lst = "".join('<section class="tv-era" aria-labelledby="tv-era-%d"><h3 class="tv-eh" id="tv-era-%d">%s</h3><ol role="list">%s</ol></section>' % (
         i, i, E(W["eras"][i]), "".join(moment(lang, W, d, m, by, lanes, ppl) for m in g)) for i, g in enumerate(groups) if g)
     if undated:
-        lst += '<section class="tv-era"><h3 class="tv-eh">%s</h3><ol>%s</ol></section>' % (E(W["unknown_h"]), "".join(moment(lang, W, d, m, by, lanes, ppl) for m in undated))
+        lst += '<section class="tv-era"><h3 class="tv-eh">%s</h3><ol role="list">%s</ol></section>' % (E(W["unknown_h"]), "".join(moment(lang, W, d, m, by, lanes, ppl) for m in undated))
     today = "".join('<li><span class="tv-tk">%s · %s</span> <a href="%s">%s</a></li>' % (E(lanes[t["lane"]][lang]), E(W["kind_" + t["kind"]]), E(t["href"][lang]), E(t["text"][lang])) for t in d["today"])
     ui = MAP_TEXT[lang]
     legend = "".join('<li><svg class="tv-line" viewBox="0 0 40 14" width="40" height="14" aria-hidden="true">%s</svg>%s</li>' %

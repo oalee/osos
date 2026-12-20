@@ -2,7 +2,7 @@
 
 **First opening — anyone can make an account, copy the released Open science paper and propose a change.** A fork is a private working copy. A pull request asks a person to review a specific change. The author has decided who may participate. The remaining work is to prove that the review queue, privacy boundaries and recovery procedures work together.
 
-This English plan describes checked-in settings through batch 13. All 42 flags under `features` are off. Signup is open in the file. Verify deployed settings separately. WLF stays excluded from collaborative editing at every step, even with all flags enabled.
+This English plan includes the review queue and error pilot. States below describe checked-in settings only. All flags under `features` are off. Signup is already open in the file. No deployment assumptions. WLF stays excluded from collaborative editing at every step, even with all flags enabled.
 
 ## Recommended opening order
 
@@ -72,8 +72,8 @@ The first column uses exact keys from `editor/config.json` and `editor/features.
 | `sentence_review` | off | Decision makers accept selected sentences | Eligible changes only, server validates selection | Compare resulting text and credit for mixed outcomes |
 | `proposal_checks` | off | Senders and reviewers get checks on proposed changes | Server-side checks on eligible submissions and decisions | Test stale bases, failed checks and clear recovery instructions |
 | `proposal_pages` | off | Invited workflow gets numbered proposal pages | Access checks, held changes excluded from public view, public access also needs public copies | Verify mounted links and separation from member intake and public history |
-| `proposal_comments` | off | Eligible participants discuss numbered changes | Separate page access and moderation gates | Confirm who can read the thread and test held comments |
 | `proposal_rounds` | off | Authorized participants return and revise numbered proposals | Page role and proposal state checks | Test resends against stale rounds and preserve prior reasons |
+| `proposal_comments` | off | Signed-in members discuss an approved public revision of a numbered proposal | Requires proposal pages and public copies, members only, first contribution waits for moderation, shared daily limits | Pilot after numbered pages; check that held comments never show and that removal leaves no trace |
 | `proposal_inbox` | off | Inbox users see numbered proposal activity | Requires proposal pages and inbox access | Check deduplication and removed permissions |
 | `release_status` | off | Proposal readers see whether accepted words reached a release | Compares snapshots against released material | Verify partial acceptance, later edits and rollback |
 | `copy_updates` | off | Copy owners can bring in newer original text | Copy access, conflict and revision checks | Rehearse conflicting edits and preserve outstanding proposals |

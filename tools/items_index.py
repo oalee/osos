@@ -668,7 +668,7 @@ def pages_nav(n, total, page, lang):
         last = i
     if n<total:
         links.append(anchor(page(n+1),label(lang,'Next')))
-    return '<nav class="item-pages">'+' '.join(links)+'</nav>'
+    return f'<nav class="item-pages" aria-label="{esc(label(lang,"Previous"))} · {esc(label(lang,"Next"))}">'+' '.join(links)+'</nav>'
 
 
 def options(rows,lang):
@@ -691,7 +691,7 @@ def options(rows,lang):
 def filter_controls(search,directory,tr):
     return (f'<div hidden class="item-filter"><input name="q" type="search" placeholder="{search}" aria-label="{search}">'
             f'<button class="mobile" id="filter">{tr("Filter")}</button><div id="options"></div></div>'
-            f'<dialog aria-label="{tr("Filter")}"><button id="apply"></button></dialog>'
+            f'<dialog aria-label="{tr("Filter")}"><button id="apply">{tr("Show results")}</button></dialog>'
             f'<div id="chips"></div><a class="browse" href="{directory}">{tr("Browse by")}</a>')
 
 
@@ -795,7 +795,7 @@ def lists(dist, rows, lang, name, totals, preview=False):
         if area or topic:
             scope = buckets['area',area] if area else rows
             guide = browse_ui.static_guide(lang,name,scope,choices,area,topic)
-        controls = f'<div id="matches-list"><nav class="item-tabs">{tabs}</nav>'+tools+'</div>'
+        controls = f'<div id="matches-list"><nav class="item-tabs" aria-label="{esc(title)}">{tabs}</nav>'+tools+'</div>'
         feeds = f'/{lang}/feeds/items/{name}/'
         subscriptions = (f'<div class="item-feeds" data-search-ignore>{anchor(feeds+"all.atom",tr("By feed")+" · "+title)}'
                 f'<a class="tab-feed" href="{feeds}{tab}.atom">{tr("By feed")} · {tab_words[tab]}</a></div>')
