@@ -690,7 +690,9 @@
   // Start with a documented cross-field example, leaving the full card closed.
   function opening() {
     if (stress || subject) return null;
-    return nodes.find(n => n.transfer);
+    // Prefer a single, same-year connection clear of the tree's common origin.
+    return nodes.find(n => n.transfer && n.links.length === 1 && n.links[0].f === n.id &&
+      n.y === byId.get(n.links[0].t).y) || nodes.find(n => n.transfer);
   }
   picker.addEventListener('change', () => {
     subject = picker.value;

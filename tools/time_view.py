@@ -21,7 +21,7 @@ DATA = os.path.join(ROOT, "site", "map", "history.yml")
 SLUG = "science-through-time"
 LANGS = ("en", "fa")
 STATUSES = ("accepted", "doubted", "replaced", "overlooked")
-LINK_KINDS = ("built_on", "challenged", "accepted_later")
+LINK_KINDS = ("built_on", "challenged", "applied", "accepted_later")
 FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 E = lambda s: html.escape(str(s), quote=True)
 
@@ -49,6 +49,7 @@ MAP_TEXT = {
 }
 
 LINES = {
+    "applied": '<path d="M2 7H38" class="tv-e tv-e-applied"/>',
     "built_on": '<path d="M2 7H38" class="tv-e tv-e-built_on"/>',
     "challenged": '<path d="M2 7H38" class="tv-e tv-e-challenged"/><path d="M17 4l6 6M23 4l-6 6" class="tv-ex"/>',
     "accepted_later": '<path d="M2 7H38" class="tv-e tv-e-accepted_later"/>',
@@ -75,6 +76,10 @@ def when(lang, W, m):
     return year_text(lang, W, m["year"], m.get("about"))
 
 
+def languages(record):
+    return ("en",) if record.get("english_only") is True else LANGS
+
+
 def check(d):
     errs = []
     lanes = {l["id"] for l in d["lanes"]}
@@ -98,12 +103,12 @@ def check(d):
             if s not in d["sources"]:
                 errs.append("%s: unknown source %s" % (i, s))
         for f in ("who", "short", "what", "why"):
-            for lg in LANGS:
+            for lg in languages(m):
                 if not (m.get(f) or {}).get(lg):
                     errs.append("%s: %s.%s is missing" % (i, f, lg))
         for f in ("place", "when", "status_note"):
-            if m.get(f) and not all(m[f].get(lg) for lg in LANGS):
-                errs.append("%s: %s needs both languages" % (i, f))
+            if m.get(f) and not all(m[f].get(lg) for lg in languages(m)):
+                errs.append("%s: %s needs a translation" % (i, f))
         if m.get("later") and not (isinstance(m["later"].get("year"), int) and m["later"]["year"] > m["year"]):
             errs.append("%s: later.year must be after year" % i)
     for l in d["links"]:
@@ -112,20 +117,32 @@ def check(d):
             errs.append("link %s -> %s: unknown moment" % (l["from"], l["to"])); continue
         if l["kind"] not in LINK_KINDS:
             errs.append("link %s -> %s: unknown kind" % (l["from"], l["to"]))
-        if a["year"] > b["year"]:
+        if a is b:
+            errs.append("link %s: self reference" % l["from"])
+        if a["year"] is not None and b["year"] is not None and a["year"] > b["year"]:
             errs.append("link %s -> %s: goes back in time" % (l["from"], l["to"]))
         if not l.get("src") or any(s not in d["sources"] for s in l["src"]):
             errs.append("link %s -> %s: needs a known source" % (l["from"], l["to"]))
-        if not all((l.get("note") or {}).get(lg) for lg in LANGS):
-            errs.append("link %s -> %s: needs a note in both languages" % (l["from"], l["to"]))
+        for lg in languages(l):
+            if lg not in languages(a) or lg not in languages(b):
+                errs.append("link %s -> %s: missing endpoint in %s" % (l["from"], l["to"], lg))
+            if not (l.get("note") or {}).get(lg):
+                errs.append("link %s -> %s: needs a note in %s" % (l["from"], l["to"], lg))
+            for prefix in ("link_", "verb_"):
+                if not d["words"][lg].get(prefix + l["kind"]):
+                    errs.append("missing %s%s in %s" % (prefix, l["kind"], lg))
     for t in d["today"]:
         if t["lane"] not in lanes:
             errs.append("today: unknown lane %s" % t["lane"])
     for s, v in d["sources"].items():
+        if not (v.get("label") or "").strip():
+            errs.append("source %s: no label" % s)
         if not str(v.get("url", "")).startswith("https://"):
             errs.append("source %s: no https address" % s)
     for lg in LANGS:
         missing = set(d["words"]["en"]) ^ set(d["words"][lg])
+        # Relation vocabulary is required only where that relation is displayed.
+        missing -= {p + k for p in ("link_", "verb_") for k in LINK_KINDS}
         if missing:
             errs.append("words.%s differs from words.en: %s" % (lg, sorted(missing)))
     return errs
@@ -171,6 +188,9 @@ def moment(lang, W, d, m, by, lanes, ppl):
 
 
 def page(d, lang, *, suffix="", design="lanes", guide=""):
+    # Filter before building either the dated list or the interactive graph.
+    d = dict(d, moments=[m for m in d["moments"] if lang in languages(m)],
+             links=[l for l in d["links"] if lang in languages(l)])
     W = d["words"][lang]
     rtl = lang == "fa"
     lanes = {l["id"]: l for l in d["lanes"]}
@@ -190,7 +210,8 @@ def page(d, lang, *, suffix="", design="lanes", guide=""):
     today = "".join('<li><span class="tv-tk">%s · %s</span> <a href="%s">%s</a></li>' % (E(lanes[t["lane"]][lang]), E(W["kind_" + t["kind"]]), E(t["href"][lang]), E(t["text"][lang])) for t in d["today"])
     ui = MAP_TEXT[lang]
     legend = "".join('<li><svg class="tv-line" viewBox="0 0 40 14" width="40" height="14" aria-hidden="true">%s</svg>%s</li>' %
-                     (LINES[k], E(W["link_" + k])) for k in LINK_KINDS)
+                     (LINES[k], E(W["link_" + k])) for k in LINK_KINDS
+                     if any(l["kind"] == k for l in d["links"]))
     words = {k: W[k] for k in ("eras", "earlier", "today", "zoom_in", "zoom_out", "fit", "scrub",
                                "scrub_text", "prev", "next", "close", "bce", "stress", "view_label")}
     data = dict(

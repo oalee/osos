@@ -1,8 +1,14 @@
-"""Offline checks for the bilingual science timeline and its evidence."""
+"""Offline checks for the science timeline, its translations and evidence."""
+from bisect import bisect
+from collections import Counter
+from copy import deepcopy
 from html import escape
+import json
 from pathlib import Path
+import re
 import sys
 import unittest
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -14,6 +20,80 @@ class TimelineEvidence(unittest.TestCase):
     def setUpClass(cls):
         cls.data = time_view.load()
         cls.by_id = {m["id"]: m for m in cls.data["moments"]}
+
+    def test_coverage(self):
+        self.assertEqual(time_view.check(self.data), [])
+        self.assertGreaterEqual(len(self.by_id), 145)
+        eras = Counter()
+        for m in self.by_id.values():
+            self.assertIs(type(m["year"]), int, m["id"])
+            self.assertTrue(m["what"]["en"].strip(), m["id"])
+            eras[bisect(self.data["eras"], m["year"])] += 1
+        for era in range(len(self.data["eras"]) + 1):
+            self.assertGreaterEqual(eras[era], 8)
+        for lane in self.data["lanes"]:
+            dates = [m["year"] for m in self.by_id.values() if m["lane"] == lane["id"]]
+            self.assertGreaterEqual(len(dates), 20, lane["id"])
+            self.assertLess(min(dates), 1500, lane["id"])
+            self.assertGreaterEqual(max(dates), 2020, lane["id"])
+        self.assertTrue({"built_on", "challenged", "applied"} <= {l["kind"] for l in self.data["links"]})
+
+    def test_sources_for_every_moment_and_link(self):
+        for item in self.data["moments"] + self.data["links"]:
+            with self.subTest(moment=item.get("id"), edge=(item.get("from"), item.get("to"))):
+                refs = item["src"]
+                self.assertIsInstance(refs, list)
+                self.assertTrue(refs)
+                hosts = []
+                for ref in refs:
+                    source = self.data["sources"][ref]
+                    self.assertTrue(source["label"].strip())
+                    url = urlsplit(source["url"])
+                    self.assertEqual(url.scheme, "https")
+                    self.assertIn(".", url.hostname)
+                    self.assertIsNone(url.username)
+                    hosts.append(url.hostname)
+                self.assertTrue(any(not (host == "wikipedia.org" or host.endswith(".wikipedia.org"))
+                                    for host in hosts), "needs independent evidence")
+
+    def test_reject_broken_references(self):
+        for section, key, value, message in (
+            ("links", "from", "missing", "unknown moment"),
+            ("links", "to", "missing", "unknown moment"),
+            ("links", "src", [], "needs a known source"),
+            ("links", "src", ["missing"], "needs a known source"),
+            ("moments", "src", [], "no source"),
+            ("moments", "src", ["missing"], "unknown source"),
+        ):
+            with self.subTest(section=section, key=key, value=value):
+                d = deepcopy(self.data)
+                d[section][0][key] = value
+                self.assertIn(message, " ".join(time_view.check(d)))
+        d = deepcopy(self.data)
+        d["sources"]["uruk"].update(label=" ", url="file:///example")
+        errors = " ".join(time_view.check(d))
+        self.assertIn("no label", errors)
+        self.assertIn("no https address", errors)
+
+    def test_language_specific_links(self):
+        for lang in time_view.LANGS:
+            page = time_view.page(self.data, lang)
+            graph = json.loads(re.search('id="tv-data">(.*?)</script>', page)[1])
+            nodes = {n["id"] for n in graph["nodes"]}
+            self.assertEqual(nodes, {m["id"] for m in self.by_id.values() if lang in m["what"]})
+            self.assertEqual(nodes, set(re.findall(r'<li id="m-([^"]+)"', page)))
+            edges = {(l["f"], l["t"], l["k"]) for l in graph["links"]}
+            self.assertEqual(len(edges), len(graph["links"]))
+            self.assertEqual(edges, {(l["from"], l["to"], l["kind"]) for l in self.data["links"]
+                                     if lang in l["note"]})
+            for a, b, kind in edges:
+                self.assertTrue({a, b} <= nodes, (lang, a, b))
+                self.assertIn('href="#m-%s"' % a, page)
+                self.assertIn('href="#m-%s"' % b, page)
+                self.assertIn("tv-r-" + kind, page)
+        d = deepcopy(self.data)
+        next(link for link in d["links"] if not link.get("english_only"))["to"] = "distant"
+        self.assertIn("missing endpoint", " ".join(time_view.check(d)))
 
     def test_regional_cards(self):
         americas = "seven-deer chankillo maya-zero xultun andahuaylas inka-quipu"
