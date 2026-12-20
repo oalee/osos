@@ -40,8 +40,17 @@ export const isHub = (g: G, kind: string) => !!g.kind.get(kind)?.hub;       // s
 export const KEY = "osos.chipin";
 
 let cache: Promise<G | null> | null = null;
-export function loadViews(): Promise<G | null> {
-  return cache ?? (cache = fetch("/api/graph-views.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((d: GV | null) => {
+let directory: Promise<G | null> | null = null;
+export function loadViews(peopleOnly = false): Promise<G | null> {
+  if (cache) return cache;
+  if (peopleOnly) {
+    return directory ??= readGraph("/api/graph-people.json").then(g => g ?? loadViews());
+  }
+  return cache = readGraph("/api/graph-views.json");
+}
+
+function readGraph(url: string): Promise<G | null> {
+  return fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((d: GV | null) => {
     if (!d) return null;
     if (new URLSearchParams(location.search).get("lang") === "fa") {     // the words views.yml and areas.yml have in Farsi replace the English ones; a record's own text stays as written
       for (const k of d.kinds) { if (k.label_fa) k.label = k.label_fa; if (k.plural_fa) k.plural = k.plural_fa; }
@@ -55,7 +64,7 @@ export function loadViews(): Promise<G | null> {
     }
     return { ...d, by, adj, kind: new Map(d.kinds.map((k) => [k.id, k] as [string, Kind])), rel: new Map(d.relations.map((r) => [r.type, r] as [string, Rel])),
       relOrder: new Map(d.relations.map((r, i) => [r.type, i] as [string, number])), stage: new Map(d.stages.map((s) => [s.id, s.label] as [string, string])) };
-  }).catch(() => null));
+  }).catch(() => null);
 }
 
 export function useInvite(): Invite | null {

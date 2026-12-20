@@ -37,11 +37,25 @@ for (const design of ['lanes', 'tree', 'metro']) {
       assert.equal(new Set(paths().map(p => p.attributes.stroke)).size,data.lanes.length);
       for (const p of paths()) assert.match(p.attributes.d,design === 'tree' ? /C/ : /H.*l/);
     }
+    const control = load('');
+    control.key('+');
+    const startValue = Number(control.slider.attributes['aria-valuenow']);
+    control.key('ArrowUp',control.slider);
+    assert.ok(Number(control.slider.attributes['aria-valuenow']) > startValue);
+    control.key('ArrowDown',control.slider);
+    assert.equal(Number(control.slider.attributes['aria-valuenow']),startValue);
+    assert.equal(control.slider.attributes['aria-valuetext'],control.$('.tv-range').textContent);
+    for (const b of buttons()) {
+      const n = byId.get(b.dataset.id);
+      assert.ok(b.attributes['aria-label'].includes(n.n) && b.attributes['aria-label'].includes(n.w));
+    }
     key('Enter');
+    assert.equal(f.document.activeElement,$('#tv-selected'));
     assert.equal(span(),100,'same date in two subjects should stay in context');
     assert.equal(buttons().length,2);
     assert.ok(!$('.tv-card').hidden);
     key('Escape');
+    assert.ok(buttons().includes(f.document.activeElement));
     pointer('down',160); pointer('move',130); pointer('up',130); flush();
     assert.ok(pos()>0 && span()<100, 'drag from the overview');
     click(4);

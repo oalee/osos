@@ -43,6 +43,7 @@ en:
     comments: Paragraph comments (optional, one per line, starting with the paragraph number and a space)
     mind: What would change your mind?
     marks: {supported: Supported, partly: Partly, unsupported: Not supported, unchecked: Could not check}
+    linked_credit: Public under my pen name and on my profile
     credits: {named: Public under my pen name, unnamed: Public without my name, count: "Private, count my review only"}
     credit: How should your review appear?
     save: Save draft

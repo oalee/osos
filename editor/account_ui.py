@@ -121,6 +121,8 @@ def me(request, store):
     if (paper and any(features.enabled(store.cfg, key) for key in ("public_copies", "own_paper_from_this"))
             and any(paper == [sp["slug"]] for _, sp in contributions.spaces(store))):
         flags.update({key: features.enabled(store.cfg, key) for key in ("public_copies", "own_paper_from_this")})
+    if features.enabled(store.cfg, "profile_credits"):
+        flags["profile_credits"] = True
     switches = {"features": flags} if flags else {}
     if not user or not user.get("account"):
         info = dict(signed_in=False, **switches)
@@ -771,7 +773,7 @@ def page(request, route, store, api_error):
                 body += "<p>" + link("errors", t("Paper error reports")) + "</p>"
             body += '<p><a href="/en/contribute/">' + t("Find ways to contribute") + '</a></p>'
         body += '<p>' + t("Profile address") + ' · ' + marked(user["account"], user["test"], False, t) + '</p>'
-        body += ('<nav class="sections"><a href="#profile">' + t("Profile") +
+        body += (f'<nav class="sections" aria-label="{settings}"><a href="#profile">' + t("Profile") +
                  '</a><a href="#private">' + t("Private settings") +
                  '</a><a href="#devices">' + t("Sign-in") +
                  '</a><a href="#data">' + t("Your data") + '</a></nav>')
@@ -824,13 +826,26 @@ def page(request, route, store, api_error):
             held_profile = db.execute("SELECT 1 FROM self_registered WHERE uid=? AND NOT admitted",
                                       (user["id"],)).fetchone()
         if held_profile:
-            body += '<p>' + t("Your profile stays private until a moderator accepts a contribution.",
+            body += '<p id="credits">' + t("Your profile stays private until a moderator accepts a contribution.",
                               "نمایهٔ شما تا پذیرش یک مشارکت توسط ناظر خصوصی می‌ماند.") + '</p>'
         elif dirty:
             body += '<p>' + t("Changes are waiting for the next profile export and site release.",
                               "تغییرات پس از انتقال نمایه و انتشار سایت دیده می‌شوند.") + '</p>'
         else:
             body += f'<a href="/{lang}/people/{user["account"]}/">' + t("Public profile", "نمایهٔ عمومی") + '</a>'
+        if lang == "en" and not held_profile and features.enabled(store.cfg, "profile_credits"):
+            import profile_credits
+            rows = profile_credits.load(store, user, user["account"], t, api_error)
+            body += '<section id="credits"><h2>' + t("Your credit") + '</h2>'
+            if rows is None:
+                body += '<p>' + t("Current credit is unavailable. Try again later.") + '</p>'
+            elif rows:
+                body += '<p>' + t("You can see accepted work here before your public profile updates.") + '</p>'
+                body += '<ul>' + ''.join('<li><a href="' + esc(r["url"]) + '">' + esc(r["text"]) +
+                                         '</a></li>' for r in rows) + '</ul>'
+            else:
+                body += '<a href="/en/contribute/">' + t("Find a claim to check or a paper to improve") + '</a>'
+            body += '</section>'
         fields = '<fieldset id="profile"><legend>' + t("Public", "عمومی") + '</legend><p>' + t(
             "Anyone can read these fields. Older versions stay in public Git history, even after deletion. Leave out identifying details.",
             "این بخش برای همه خواندنی است. نسخه‌های قبلی حتی پس از حذف در تاریخچهٔ عمومی گیت باقی می‌مانند. از نوشتن اطلاعات شناسایی خودداری کنید.") + '</p>'

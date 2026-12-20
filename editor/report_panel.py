@@ -7,6 +7,7 @@ import auth
 import contributions
 import features
 import inbox
+import identity
 from say import join_requests, journeys, paper_reports as reports
 
 
@@ -39,7 +40,13 @@ def handle(store, user, form):
     with journeys.ledger(join_requests.DEFAULT_PENDING) as db:
         reports.schema(db)
         if role == "reviewer":
-            reports.review(db, slug, int(form["version"]), user["id"], user["name"], form)
+            profile = None
+            if form.get("credit") == "linked":
+                if not features.enabled(store.cfg, "profile_credits") or not identity.valid_handle(user["account"]):
+                    raise PermissionError
+                profile = user["account"]
+                form = dict(form, credit="named")
+            reports.review(db, slug, int(form["version"]), user["id"], user["name"], form, profile=profile)
         elif form["op"] == "result":
             reports.decide(db, slug, user["id"], form)
         else:
@@ -61,9 +68,13 @@ def text(key, label, value):
     return f'<label>{esc(label)}<textarea name="{key}" dir="auto">{esc(value)}</textarea></label>'
 
 
-def credit(t, pen, selected):
+def credit(t, pen, selected, linked):
     labels = dict(t["credits"])
     labels["named"] += " · " + pen
+    if t.get("offer_profile"):
+        labels["linked"] = t["linked_credit"] + " · " + pen
+        if linked:
+            selected = "linked"
     return f'<fieldset><legend>{t["credit"]}</legend>{choices("credit", labels, selected)}</fieldset>'
 
 
@@ -81,7 +92,7 @@ def sheet(slug, version, row, user, t, form):
     comments = "\n".join(f'{p["number"]} {p["text"]}' for p in body if p["kind"] == "paragraph")
     content += text("comments", t["comments"], comments)
     content += text("mind", t["mind"], body[-1]["text"] if body else "")
-    content += f'<p>{t["notice"]}</p>' + credit(t, user["name"], row["credit"] if row else "count")
+    content += f'<p>{t["notice"]}</p>' + credit(t, user["name"], row["credit"] if row else "count", body and body[0].get("profile"))
     return form("reports", content, t["save"], f'<button name="op" value="send">{t["send"]}</button>')
 
 
@@ -132,7 +143,7 @@ def read_review(row, author, user, t, form):
     elif author and not remaining:
         body += form("reports", base + hidden(op="approve"), t["approve"])
     elif not author:
-        body += form("reports", base + hidden(op="credit") + credit(t, user["name"], row["credit"]),
+        body += form("reports", base + hidden(op="credit") + credit(t, user["name"], row["credit"], points[0].get("profile")),
                      t["change_credit"])
     return body
 
@@ -141,7 +152,7 @@ def panel(store, user, form):
     roles = grants(store, user)
     if not roles:
         return ""
-    t = reports.words()
+    t = dict(reports.words(), offer_profile=features.enabled(store.cfg, "profile_credits"))
     reviews, results = [], []
     with journeys.ledger(join_requests.DEFAULT_PENDING) as db:
         reports.schema(db)

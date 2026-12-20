@@ -9,6 +9,7 @@ Usage: landing.py DIST
 No text is typed here: labels come from site/landing.yml."""
 import html, json, os, re, shutil, sys
 import yaml
+from perf_web import poster_url
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = sys.argv[1]
@@ -80,7 +81,9 @@ def block(lang):
     if not stem:
         return '<p class="l2-coming"><span class="l2-coming-ic" aria-hidden="true"></span>%s</p>' % E(c["coming"]), None
     ln = length(c, seconds(stem)); f = lambda k: E(c[k].format(length=ln))
-    poster = ' poster="/variants/video/%s.jpg"' % stem if os.path.exists(os.path.join(VID, stem + ".jpg")) else ""
+    poster = ''
+    if os.path.isfile(os.path.join(VID, stem + ".jpg")):
+        poster = ' poster="%s"' % E(poster_url(VID, stem, DIST if lang == "en" else None, 960))
     track = '<track kind="captions" src="/variants/video/%s.vtt" srclang="%s" label="%s">' % (stem, lang, E(c["captions"])) if os.path.exists(os.path.join(VID, stem + ".vtt")) else ""
     return ('<div class="lad-video"><p class="lad-vlabel">%s</p><div class="lad-player"><video preload="none" playsinline%s aria-label="%s">'
             '<source src="/variants/video/%s.mp4" type="video/mp4">%s</video>'

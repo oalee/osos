@@ -26,10 +26,16 @@ class Element {
   querySelectorAll() { return this.firstChild.lastChild.children.filter(c => c.tag === 'a'); }
 }
 const document = {createElement: tag => new Element(tag), addEventListener() {}};
-const window = {addEventListener() {}};
+const window = {addEventListener(key, callback) { this[key] = callback; }};
 const bar = {insertBefore() {}}, versSheet = {}, location = {pathname:'/en/papers/'}, ROOT = '/en';
-let state;
-const fetch = async path => {
+let state, credits;
+const edit = new Element('a'), live = new Element('div');
+document.querySelector = selector => selector === '[data-profile-edit]' ? edit : live;
+const fetch = async (path, options) => {
+  if (path === '/edit/api/profile-credits?handle=robin') {
+    assert.equal(options.cache, 'no-store');
+    return {ok:true, json:() => ({credits})};
+  }
   assert.equal(path, '/api/me');
   return {ok:true, json:() => state};
 };
@@ -67,4 +73,26 @@ async function open(info) {
     assert.equal(document.activeElement, summary);
     assert.equal(menu.open, false);
   }
+  location.pathname = '/en/people/robin/';
+  credits = [{text:'Accepted passage', url:'/en/papers/river/', private:true},
+    {text:'Reported an error', url:'/en/papers/river/#p-intro-1', private:false},
+    {text:'Ignored', url:'//evil.invalid', private:false}];
+  const features = {profile_credits:true};
+  const page = await open({...owner, features, profile_ready:false});
+  assert.equal(edit.hidden, false);
+  assert.match(page.textContent, /Your credit/);
+  assert.match(live.textContent, /Accepted passage/);
+  assert.doesNotMatch(live.textContent, /Ignored/);
+  state = {signed_in:false, features};
+  window.pageshow({persisted:true});
+  assert.ok(edit.hidden && live.hidden);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.match(live.textContent, /Reported an error/);
+  assert.doesNotMatch(live.textContent, /Accepted/);
+  await open({...owner, handle:'somebody-else', features});
+  assert.ok(edit.hidden);
+  assert.doesNotMatch(live.textContent, /Accepted/);
+  await open(owner);
+  assert.equal(edit.hidden, false);
+  assert.equal(live.hidden, true);
 })().catch(err => { console.error(err); process.exitCode = 1; });
