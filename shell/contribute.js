@@ -30,7 +30,7 @@
         url.searchParams.set('on', place);
         link.href = url.href;
       }
-      if (place && row.dataset.state === 'off') link.href = place;
+      if (place && row.dataset.state === 'off' && !link.hasAttribute('data-example')) link.href = place;
       if (!selected && row.dataset.action === action) selected = row;
     }
     for (const tile of page.querySelectorAll('[data-tile]')) {
@@ -38,6 +38,10 @@
       if (!dialog.showModal) continue;
       tile.setAttribute('aria-haspopup', 'dialog');
       dialog.querySelector('button').onclick = () => dialog.close();
+      if (place && dialog.querySelector('[data-example]')) {
+        const back = page.querySelector('#context a').cloneNode(true);
+        dialog.querySelector('h2').after(back);
+      }
       dialog.onclose = () => tile.focus();
       tile.onclick = event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;

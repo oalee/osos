@@ -52,7 +52,9 @@ en:
     unchecked: Not checked by a person
     checked: Checked by a person
     unknown: No record of a human check
-    access: Contribution options
+    access: Contribute to this paper
+    context: The “Public writing” row describes OSOS on 17 December 2026.
+    current: Current participation rules
     contribute: Contribute
     paragraph: Contribute to paragraph {n}
     permalink: Link to paragraph {n}
@@ -119,7 +121,40 @@ en:
     total: "Confirmed reproductions · {n}"
   door:
     h1: What would you like to do?
-    lead: You can read papers and explore tasks without an account. Pick an option to see what you can send today. You can use a pen name.
+    lead: Read without an account.
+    access:
+      open: With a free pen name account, you can comment and propose changes where allowed.
+      invite: You need an invitation to register a pen name and contribute where submissions are open.
+      roles: Answering and co-writing need invitations.
+      restricted: Private copies require a reviewer invitation.
+      copies: You can make one private copy per open paper with your account.
+      limit: In your first week, you can send up to 5 proposals, comments or replies per day in total.
+      closed: Signing in won’t open closed tasks.
+    # For each closed action, give the access rule, link text and public example.
+    examples:
+      wording: [We aren’t taking wording suggestions yet., Read the paper’s plain summary, /en/papers/open-science-civic-tech/#s-lay-summary]
+      error: [Error reports are closed., Check the paper’s method, /en/papers/open-science-civic-tech/#s-2]
+      source: [We aren’t taking source corrections yet., See sources for open science, /en/what-is-open-science/#references]
+      fault: [Site fault reports are closed., See a failing backup alert test, /en/contribute/tasks/send/#practice]
+      ask: [New questions are closed., "Who should shape a research site?", /en/questions/reader-paper-open-science-civic-tech-civic-technology/]
+      unclear: [Feedback on answers is closed., Read the short answer on open science, /en/what-is-open-science/#the-short-answer]
+      answer: [Only assigned writers can answer., Read a question about civic technology, /en/questions/reader-paper-open-science-civic-tech-civic-technology/]
+      problem: [We aren’t taking new problems yet., See how paywalls limit research, /en/problems/research-behind-paywalls/]
+      idea: [Idea submissions are closed., Read a proposal for narrated videos, /en/start-a-project/#the-template]
+      discussion: [Public replies are closed., Read why public writing is limited, /en/decisions/#opening-writing]
+      project: [You can plan a project offline while submissions are closed., Explore the video explanations project, /en/projects/video-explanations/]
+      check: [You can check the source but cannot send a check yet., Check the history of open science, /en/what-is-open-science/#the-idea-is-old]
+      reproduce: [You can repeat the work but cannot submit a report yet., Read a worked example from a study, /en/papers/open-science-civic-tech/#s-6-2]
+      review: [Formal review is closed., Read the limits of the civic technology paper, /en/papers/open-science-civic-tech/#s-7]
+      write: [Co-writing is closed for this paper., Read how a change is reviewed, /en/papers/open-science-civic-tech/#s-5-2]
+      translate: [Translation tasks are unavailable., Compare the layers of a lesson, /en/learn/what-open-science-is/]
+      code: [Code tasks are unavailable., Try the backup alert exercise, /en/contribute/tasks/send/#practice]
+      design: [Design tasks are unavailable., Explore how a lesson is organised, /en/learn/what-open-science-is/]
+      data: [Data tasks are unavailable., See how costs are grouped by task, /en/finances/#per-task]
+      support: [We aren’t accepting offers of support., See what AI use costs, /en/finances/#ai-usage]
+      moderate: [Moderator applications are closed., Read the moderation rules, /en/governance/#moderation]
+      maintain: [The maintainer can offer a role after reviewing your work., See who makes decisions today, /en/governance/#who-decides-now]
+      ai: [AI-assisted submissions are closed., See how AI work is credited, /en/provenance/#reading]
     paper_link: Which papers can I work on?
     status_link: Check a receipt from this site
     small: 'Smallest step: {what}, about {minutes} minutes'
@@ -127,7 +162,6 @@ en:
       open: Open
       invite: By invitation
       'off': Off for now
-    off_line: '{today}'
     paused: "Paused until {day}"
     meter:
       h: How fast we answer
@@ -141,8 +175,7 @@ en:
     grow: How taking part grows
     close: Close
     need: What you need
-    assigned: If you have an invitation, sign in with the assigned account to find your answer editor.
-    account: Open my account
+    assigned: Sign in with the account named in your invitation.
     moderation: Moderators review other people’s submissions by invitation. Anyone with an account can send a private report to the moderators.
     report: Report an account privately
     invitation: An account gives you a pen name. The paper’s author sends a separate invitation to review a paper or co-write a named section. The OSOS maintainer can offer a role after reviewing your work.
@@ -152,10 +185,7 @@ en:
       invite: An invitation and a pen name
       account: A pen name account
       role: An offer after accepted work
-    today: Read and save the link for later
-    when: Opens after safety review and approval.
     back: All ways to take part
-    save: Today, read and keep the link · 1 minute
     tiles:
       fix:
         title: Fix or flag something I read
@@ -167,13 +197,13 @@ en:
           source: A missing or wrong source
           fault: A page that does not work
       questions:
-        title: Ask or answer a question
-        example: About a plain summary or a lesson
+        title: Questions and answers
+        example: Ask about a lesson or find an assigned answer
         step: one question · 2 minutes
         rows:
           ask: Ask a question
           unclear: Say an answer was unclear
-          answer: Write an answer
+          answer: Write an assigned answer
       bring:
         title: Bring a problem or an idea
         example: For science, or for OSOS itself
@@ -277,7 +307,7 @@ en:
   today:
     h: "What works today"
     notes: "The actions above show which private notes you can send today."
-    "off": "Today you can read everything and check it. Anyone can sign up for a free account with a pen name. No email is needed. In your first week, you can send up to 5 proposals, comments or replies per day in total. Co-writing and proposing changes from a private copy still require an invitation. One person runs OSOS, and nobody else has contributed so far."
+    "off": "You can read and check the work here without an account."
     "on": "Today you can read everything, and you can ask to join with the short form below. A person reads every request within {days} days."
   tracks:
     h: "What do you want to improve?"
@@ -296,7 +326,7 @@ en:
     member_error:
       need: Sign in with your account.
       after: Only you and the paper’s reviewers can read your report. Check your receipt or withdraw before a decision in your account. The author’s answer and your chosen credit appear with an accepted fix.
-    open_now: "Open to invited contributors"
+    open_now: "The author invites co-writers separately"
     read: "Read the paper"
     steps:
       - name: "1. Read and report an error"
@@ -314,8 +344,8 @@ en:
         time: "Target when open: {days} days. There is no guaranteed deadline."
         "off": "Requests are closed. The author can still invite you to review a paper or draft a section."
       - name: "3. Invited contributor"
-        need: "Your invitation link. No password, no Git."
-        text: "The link opens the paper in the shared editor under your pen name. You can comment, report errors, and change the text in your own copy. The paper itself does not change until the author accepts."
+        need: "An invitation for this paper and your pen name account."
+        text: "Sign in to work on the paper. Your invitation specifies what you can review or co-write. The paper itself does not change until the author accepts."
         after: "You send your changes for review, each with what it claims and its source. The author accepts or declines each paragraph, and a declined one always comes with a reason you can read. Accepted text enters the next version, and the history names you."
         who: "The author of the paper. An AI may draft or check, but it can never accept a change."
         time: "Target when open: {days} days. There is no guaranteed deadline."
@@ -497,7 +527,7 @@ en:
     send: "Send privately"
     privacy: "No account or cookies needed. Keep your receipt private."
     off_h: "Requesting an invitation through this form is not available yet"
-    "off": "You can sign up without this form. To co-write a paper, ask the author for an invitation."
+    "off": "To co-write a paper, ask the author for an invitation."
     guest: "Anyone can sign up for a free account with a pen name. No email is needed."
     off_today_h: "What you can do today"
     off_today:

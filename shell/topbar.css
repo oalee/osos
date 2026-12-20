@@ -83,6 +83,7 @@ body:has(.ob-foot) footer.bar .sitenav{display:none}
   .ob-dock a{min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 8px;color:var(--ob-text);text-decoration:none;font-weight:550}
   .ob-dockrow{flex:1 1 auto;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;}
   .ob-dockrow::-webkit-scrollbar{display:none}
+  .ob-dock > .ob-contribute{flex:none;border-inline-start:1px solid var(--ob-line);color:var(--ob-accent);font-weight:700}
   .ob-dockrow a{flex:1 0 auto;min-width:44px;padding:0;white-space:nowrap}
   /* Give longer labels their natural width and share spare space. */
   .ob-dockrow:not(:lang(fa)){font-size:clamp(11px,3.1vw,14px)}
