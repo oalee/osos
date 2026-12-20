@@ -1,4 +1,5 @@
 """Offline checks for English account and paper access copy."""
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -20,7 +21,29 @@ class SignupCopy(unittest.TestCase):
                 with self.subTest(page=name):
                     self.assertIn('free account with a pen name', text)
                     self.assertIn('No email is needed', text)
-                    self.assertIn('first week, you can send up to 5 proposals, comments or replies per day in total', text)
+                    limit = ('5 proposals in 24 hours. After that, the limit is 50'
+                             if name == 'how-it-works' else '5 proposals, comments or replies per day in total')
+                    self.assertIn('first week, you can send up to ' + limit, text)
+
+    def test_how_matches_current_opening(self):
+        config = json.loads((ROOT / 'editor/config.json').read_text())
+        self.assertEqual(config['signup'], 'open')
+        self.assertEqual({k for k, on in config['features'].items() if on},
+                         {'open_copies', 'proposal_pages', 'proposal_rounds'})
+        self.assertEqual(list(config['proposals']['papers']), ['Open science paper'])
+        self.assertFalse(config['proposals']['wlf_text'])
+        settings = yaml.safe_load((ROOT / 'site/chipin.yml').read_text())
+        for key in ('note_kinds', 'open_writing'):
+            self.assertEqual(settings[key]['live'], [])
+        page = BeautifulSoup(how_page.page(how_page.config(), 'en'), 'html.parser')
+        for text in (page.get_text(' ', strip=True), (ROOT / 'site/how-it-works.md').read_text()):
+            for phrase in ('one private copy of the released Open science paper',
+                           'first look at every proposal', 'same proposal number',
+                           'Accepting a change does not publish it', 'Public discussion is closed',
+                           'Private following is built but switched off',
+                           'Search public pages in English and Farsi'):
+                self.assertIn(phrase, text)
+            self.assertNotRegex(text, r'/(?:home|tmp|Users|var|srv)/|file://|\b(?!GPT-6\b)[A-Z]+-\d+\b')
 
     def test_paper_permissions_are_separate(self):
         design = how_page.config()['en']['design']

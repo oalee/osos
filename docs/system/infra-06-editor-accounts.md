@@ -2,8 +2,8 @@
 
 This earlier invitation rehearsal uses an explicit JSON test fixture before
 SQLite migration. For shared site and editor accounts follow
-[the platform migration](accounts.md) instead. The editor requires
-`OSOS_EDITOR_DB` outside fixture tests.
+[the platform migration](accounts.md) instead. Use `OSOS_EDITOR_DB` for platform accounts. Without it,
+the legacy invitation store remains available unless strict mode requires an explicit fixture.
 Run `python3 -B tests/test_editor_accounts.py` offline. Include Node 22 or newer
 on PATH for the socket monitor test. It uses a duplex stream and the Python
 authorization handler, without starting services.

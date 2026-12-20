@@ -2,24 +2,79 @@
 
 18 December 2026 · Codex (GPT-6) · AI draft, not reviewed by a person.
 
-**Keep reading public and independent of login. Keep real writing by invitation.**
-Before expanding the pilot, demonstrate recovery of one unpublished review, a safe
-release from an exact revision, and a human decision that survives two simultaneous
-edits. Buying a bigger server alone solves none of these.
-
-This is a proposal against [L0](00-overview.md), [L1 and contracts C1–C12](01-subsystems.md)
-and the [paper workspace](../DESIGN-2026-12-17-PAPER-WORKSPACE.md).
-The first unit of success is two invited people carrying a correction from a Learn
-page through a paper to a new version, then using the same process to fix OSOS.
+**20 December 2026 · Current opening.** Public reading needs no account. Free
+sign-up and private proposals on the Open science paper are live. Shared
+manuscript access still requires a grant. WLF is excluded from collaborative
+editing. Sections 2–5 describe targets, remaining checks and decisions.
 
 ## 1. Today
 
-Evidence at Git `8022482`, plus a read-only check of existing staging files. The
-diagram shows configuration on one home machine. It is not a live network survey.
-`systemctl --user list-units 'osos*'` failed at the user bus. Installed user unit
-files for editor and say match the templates byte for byte. No matching backup,
-sandbox reset or records API unit file appeared there. Running state, actual edge
-rules, container versions, timers and remote storage remain unverified.
+Evidence comes from main at `485632ed` and the author’s opening status. No
+runtime or private data was inspected. Use [editor configuration](../../editor/config.json)
+and [message settings](../../site/chipin.yml) for the checked-in switches.
+The [opening plan](../design/opening-plan.md) describes rehearsals. Its
+all-off baseline predates the opening. The migration numbers below are
+independent of the opening steps.
+
+### From sign-up to publication
+
+1. **On.** `signup=open` allows a pen name without email. Save the recovery
+   codes and confirm setup. The site and editor share a SQLite account,
+   with scoped roles and revocable sessions. The operator can override signup.
+   See [accounts](accounts.md) for the database prerequisite and legacy invitation fallback.
+2. **On.** `open_copies` permits one private copy per member per eligible paper.
+   The only released manuscript configured is the Open science paper at v2.
+   New copies use the tagged text. A missing tag stops creation. Reopening
+   preserves the owner's draft. Practice is separate.
+3. **First look.** Sending pins a revision. Every new member proposal waits
+   for a human with paper authority at `/account/inbox/`. They can dismiss,
+   block, remove or admit. One held proposal per member per paper is allowed.
+   The rolling 24-hour limit across proposals, comments and replies is five
+   during the first week and fifty thereafter. Intake stops at 500 held items.
+4. **On.** `proposal_pages` gives admitted proposals a private number.
+   With `proposal_rounds`, the author can ask for changes before deciding any
+   paragraph. Resubmission uses the same branch and number, retains the reason
+   and spends another submission. The sender sees their rounds without gaining
+   access to reviewer threads. Only accepted wording earns credit. Public
+   profile export and manuscript release are separate.
+5. **Public reads.** The build generates paper history, version PDFs, Atom
+   feeds and search from public material. English search uses shards.
+   [Items](items-index.md) and search must never expose private queue contents.
+
+### Built and switched off
+
+Every other editor feature flag is false. An available module or preview
+does not authorize intake.
+
+| Area | Boundary |
+|---|---|
+| Review | The optional author inbox, sequential review, sentence decisions, checks, assignments, comments and release notifications are off. First look works independently. [Journal recovery](infra-07-paper-journal.md) uses an isolated adapter. |
+| Safety | The separate `moderation` pilot covers safety reports, holds and independent appeals. Ordinary proposal screening remains active. |
+| Reader participation | The signed-in `error_pilot`, reader reports, [structured paper reports](paper-reports.md) and public discussion are off. Both live writing and note lists are empty. Resource offers (`say/support.py`), design faults and preferences (`say/findings.py`) and optional uploads stay closed. |
+| Following | Public feeds work independently of private follows, the personal feed, inbox updates and outside delivery. |
+| New work | [Project start](project-start.md) can create a private repository after approval in a fixture. Public copies, shared live copies, independent paper creation and assistant drafts are off. New Farsi work is paused. |
+| Code | The [forge bridge](forge-bridge.md) exports approved activity only. Git push intake (`editor/forge_receive.py`) and text patches (`editor/platform_proposals.py`) lead to private review in fixtures. All three are off. |
+
+### Operational evidence
+
+* [Security recheck](security-open-signup.md) covers private review access,
+  public credit and size limits. [Load fixes](load-01.md) eliminated first-pass
+  SQLite timeouts for 50 and 200 synthetic sign-ins. These figures measure a fixture.
+* [Health checks and safe copy](05-safe-copy.md), [inventory](infra-03-recovery.md)
+  and [encrypted local backup drills](backup.md) are implemented. Templates and
+  local restores do not establish scheduled operation, independent alerts or
+  recovery from another host.
+* At this revision `tests/e2e_journey.sh` selects step 1 (copy, review and
+  revision, including keyboard use), step 2 (author queue) and step 4
+  (signed-in error report). Step 5 (private following and unfollowing) was
+  handed off separately for integration. Only step 1 is open. Journey fixtures
+  enable extra switches locally.
+
+### Deployment layout
+
+The diagram and routing notes describe the deployment templates. Check
+actual upstreams separately. Preview can reach the editor. Use isolated
+fixtures for rehearsals.
 
 ```mermaid
 flowchart LR
@@ -48,42 +103,24 @@ deployment checkout or its parent, never instructions to run deployment here.
 |---|---|
 | `deploy/go-live.sh`, `site.Caddyfile`, `run-site.sh`, `run-mcp.sh` | Host forwards the fallback to Docker Caddy with a read-only build mount. Its routes include the editor despite the outer script's comment. Preview shares editor and MCP upstreams. Only preview enables the scratch say route. Snapshot cookie selects `site/_build/snapshots`, page versions use `/v/` and `pages/`. |
 | `deploy/run-forge.sh` | Forgejo default 15.0.13, host 3001 to container 3000, SQLite and repos under `/data`. Registration and SSH disabled. The proxy does not enforce read-only methods. Check repository permissions independently. The older threat-model version is historical. |
-| `editor/server.py`, `auth.py`, `config.json` | Python service, Node 22 collaboration container started by editor, project grants, author/reviewer, project pseudonyms. Hashed reusable invitations and 90-day sessions in `editor/users.local.json`. Revocation clears sessions. Local requests can get implicit author access. Private roots have shadow Git under `../osos-review`. |
-| `editor/review.py`, `sandbox.py`, `proposals.py` | YAML comment records under `<root>.review/threads` or `threads`, legacy JSONL reads. Practice guests get a shared sample in `../osos-sandbox` for 24 hours, cap 50. Practice copies default to `../osos-copies`, registry `copies.json` under review, locked updates and pinned submissions. Reset template at 04:00. Real civic-paper work is a separate integration effort. |
+| `editor/server.py`, `accounts.py`, `auth.py` | Python handles accounts and grants. Node handles live collaboration. Keep account storage, private review Git and member copies outside public builds. |
+| `editor/review.py`, `sandbox.py`, `proposals.py` | Private YAML threads, locked copy registry and pinned submissions. Practice uses a shared sample with a 24-hour guest lifetime and a cap of 50. |
 | `say/server.py`, `deploy/run-preview-say.sh` | Real queue `../osos-say/pending.jsonl`, scratch `site/_build/say-scratch/pending.jsonl`. A service file for 8140 does not imply a public form. |
 | `tools/records.py`, `tools/osos_records/{core,threads,api}.py` | Markdown and YAML including `site/decisions.md` and `site/map/graph.yml`, schema and rules, optional private thread check. CLI defaults to diff, strict checks opt in. Writes lock and recheck originals. Person status relies on OSOS_MADE_BY. API template 8150 and unapplied Caddy snippet. HEAD archive → in-memory SQLite with blind filtering, GET health/kinds/records, author-authenticated POST previews only, real writes return 403. Static `/api/*.json` is separate. |
 | `build-sites.sh`, `publish.sh`, `tools/promote_staging.sh` | Full build exchanges staging.new and staging under `site/_build`. Shell-only path mutates staging. Ordered hooks must pass. Docker `osos-pw` with host networking is a browser test tool, no automatic browser gate in publish. Publish stages all, scans text, commits and pushes before building. GitHub and some mirror failures are nonfatal. Shared lock, .build-ok and expected .build-run guard promotion. Promotion edits a copy for live flags, snapshots, flips `live` to `releases/<stamp>` behind html and variants, retains three. Page freeze can fail without blocking. |
 | `deploy/backup.sh`, `backup/status.yml` under deploy | Last recorded 11 Dec, 529 MB, 27 repositories checked, unencrypted, offmachine false. Default local sibling `osos-backup`, three archives. Forge dump, platform bundle, editor local files, say and osos-private if present. Restore checks bundle HEAD, SQL presence and Git integrity. Daily 04:30 template. No demonstrated off-site recovery. |
 
-Parallel work reported by Claude, outside this base, matters for integration.
-The infrastructure inventory at `89f565c` (03-infrastructure-kinds.md) reports
-editor, Git host, MCP and say running, say closed publicly and a local Polis
-trial container restarting. Keep deliberation experimental and outside the
-decision path. MCP should read the same released projection as search.
-The versions builder reports civic-paper v1 and v2 local tags, Chromium PDFs
-under `/papers/<slug>/` and `versions.json` beside activity. Reuse that hook.
-Pushing main alone does not replicate those tags. Check their recovery explicitly.
-
-**Three misleading assurances.** The default archive omits the review directory
-and external working copies. A successful Git check cannot recover missing threads.
-An offline private key also makes the script's immediate local decryption test
-impossible. Rotation precedes verification. Second, a failed build can leave the
-old website intact after new history has already escaped. Third, previewing a
-page can still reach real editor state. Separate those boundaries before inviting
-people to test.
-
-BUGHUNT-01's scan error, unterminated word list, staging race and stale record
-plans now have explicit guards. BUGHUNT-02's unexpected HTTP errors now return
-constant text, though logs still need review. REVIEW-W1 predates the registry
-lock and separate practice cleanup. Keep its failure cases as tests. Code changes
-alone do not establish correct credit, reset or concurrent acceptance.
+The older local archive alone omits private review and external copies.
+Verify manuscript tags and pending reviews explicitly. A successful Git
+check alone cannot establish recovery. A failed build can leave the prior site
+visible after source history has already been pushed.
 
 ## 2. Target and contracts
 
 ```mermaid
 flowchart TB
   Reader --> Static[Released HTML, feeds, PDF and search]
-  Reader -->|invitation| Account[Accounts and grants]
+  Reader -->|sign up| Account[Accounts and grants]
   Account --> Workspace[Workspace and review]
   Agent[Scoped AI identity] -->|draft only| Workspace
   Workspace --> Private[(Private Git, threads and inbox)]
@@ -110,8 +147,7 @@ flowchart TB
   atomic single-use invitation redemption, opaque account ID, per-project pen,
   scoped roles, session hashes and recovery codes. No email requirement.
   Remove implicit local author. Require secure HttpOnly cookies, origin and CSRF
-  checks, expiry and revocation on HTTP and active sockets. Later sign-up grants
-  a rate-limited pending account only. Project access remains explicit.
+  checks, expiry and revocation on HTTP and active sockets. Preserve open sign-up and rate limits. Shared project access remains explicit.
 * **Repositories.** Keep Forgejo for browsing and mirrors. The catalog binds
   slug to repository, path, language and owner (C5). A shared repo is safe only
   within one visibility boundary. Keep private drafts in separate repos under
@@ -238,13 +274,13 @@ of safe releases with another custodian.
 | 5 | Records, API and moderation lack one reviewed path from private evidence to public facts | Safe issue resolution |
 | 6 | Build, mirrors, PDF and history lack one approved immutable artifact set | Releasing corrections |
 | 7 | Search, language parity and notifications need release and audience checks | Finding and following work |
-| 8 | Platform patches and open accounts need isolated execution, staffed intake and appeals | Wider participation |
+| 8 | Platform patches need isolated execution, staffed intake and appeals | Wider participation |
 
 ## 4. Migration with stop tests
 
 Planning allowances in euros, excluding labor and tax. Time is person-days
 unless marked hours. Recurring costs are incremental monthly estimates, not
-vendor quotes. Steps 1 and 2 are offline and implemented here. Keep new routes
+vendor quotes. These are the original work packages. SQLite accounts, paper versions, search and the pilot adapters have landed. The remaining work includes operational verification and approved rollout. Steps 1 and 2 are offline and implemented here. Keep new routes
 off until their tests pass. On failure retain the previous reader, disable the
 new writer and reconcile pending operations before retrying.
 
@@ -260,7 +296,7 @@ new writer and reconcile pending operations before retrying.
 | 8 | Private reports, moderation and reviewed records, 3–5 d, €0 | Reject flood, exercise appeal and denied inbox access, strict schema check and public projection comparison | No public writes, existing Q&A |
 | 9 | Isolated build, human manifest approval, PDF and rollback, 4–7 d, €5–20/month | Poison a fixture PDF and fail before push. Compare tags, printed text, RTL and previous release after rollback | Snapshot links, films, legacy readers and C1 fallback |
 | 10 | Search and platform contribution pilot, 3–5 d, €0 | Find both spellings in Farsi, submit an OSOS fix, verify sandbox and independent approval | No draft search hits or production access |
-| 11 | Only after approval, limited platform intake then pending sign-up, 3–6 d, €0 plus moderator time | Rehearse spam, safety removal and queue closure with two moderators | Anonymous reading, invitation-only paper grants |
+| 11 | Only after approval, limited platform intake with existing accounts, 3–6 d, €0 plus moderator time | Rehearse spam, safety removal and queue closure with two moderators | Anonymous reading, invitation-only paper grants |
 
 Run from the checkout with Python 3 and the project's PyYAML dependency.
 
@@ -283,8 +319,8 @@ archive contents, HTTP availability, full translation, privacy or authorization.
 | Who holds recovery keys and pays for continuity? | Name an operator and independent recovery custodian before real work. Budget €23–72/month including builder, storage and host. Require a witnessed drill. |
 | Where to host and what risk to accept? | Approve a dedicated VPS and separate backup provider after reviewing jurisdiction, operator access and the threat model. Keep sensitive source data offline. |
 | What about WLF and prior public history? | Restrict repository access pending audit. No new mirror, history link, editor pilot or PDF. Document residual exposure honestly. |
-| Which paper, visibility and credit? | Start with open-science-civic-tech. Invited project members see submitted changes on open papers. Blind submissions limited to proposer and assigned decision maker, public credit “a reviewer” until consent. |
+| Which paper, visibility and credit? | Keep the Open science paper as the sole open manuscript. Invited project members see submitted changes on open papers. Blind submissions limited to proposer and assigned decision maker, public credit “a reviewer” until consent. |
 | Who decides contested claims and AI work? | Author decides ordinary changes. Independent human closes challenges to the author's own analysis. Require second review for policy changes. AI proposes only. |
 | What becomes public? | Approved claims, checks, reasons and sanitized releases. Keep raw threads private. Review closed private reports for deletion after 30 days, explain backup expiry and allow safety removal immediately. Keep API static initially. |
 | How to publish versions and languages? | Print the reading page first. Label English-only work honestly. Require native review of critical Farsi instructions before expansion. |
-| Who can join and report? | Invitations now. After the drills and staffed moderation, trial platform reports first, then pending accounts. No automatic writing or review rights. |
+| Who can join and report? | Keep free registration. Choose reviewers and response times before opening additional report channels. No automatic shared editing or review rights. |

@@ -4,9 +4,9 @@ ACCOUNTS-01 and OPEN-SIGNUP · 19 December 2026 · Codex (GPT-6) · AI draft, no
 
 One person signs in to the site and editor with the same account. A public
 pen name cannot prove someone's identity. The author chose free accounts,
-private copies and proposals on open papers. Registration remains set to
-`invite` until the coordinator switches it at release. No
-service, proxy, release job or mail provider is changed by this patch.
+private copies and proposals on open papers. Registration is open in the checked-in configuration. Only `open_copies`,
+`proposal_pages` and `proposal_rounds` are enabled under `features`.
+See [the opening sequence](02-infrastructure.md#1-today).
 
 ## Trust boundaries and stored data
 
@@ -105,7 +105,7 @@ that a name could be claimed.
 
 ### Open paper boundary and moderation
 
-`features.open_copies` ships off. It is independent of open registration.
+`features.open_copies` is on. It is independent of open registration.
 Use the same setting during the paper build and at runtime. Rebuild the
 paper links and editor assets together. The public link carries a local
 `next` with `do=copy`, paper slug, language and optional paragraph fragment.
@@ -276,7 +276,7 @@ can retain earlier names and text. This is not retroactive erasure.
 
 ## Offline rehearsal and configuration
 
-With no `OSOS_EDITOR_DB`, the existing invitation store remains available
+With no `OSOS_EDITOR_DB`, the legacy invitation store remains available
 and account routes stay off, even if `signup` is set to `open`.
 `OSOS_EDITOR_STRICT=1` requires a database or an explicit JSON fixture.
 A missing configured database fails closed. Use a disposable private
@@ -310,7 +310,7 @@ existing platform database. The additive intake migration preserves sessions.
 
 | Configuration | Default |
 | --- | --- |
-| `signup` in editor configuration | `invite`. Only `open` permits code-free accounts. An explicit `OSOS_SIGNUP` overrides the file. Other values fail startup. |
+| `signup` in editor configuration | `invite` if omitted. The file selects `open`. Only `open` permits code-free accounts. An explicit `OSOS_SIGNUP` overrides the file. Other values fail startup. |
 | `OSOS_PASSWORD_MIN`, `OSOS_SESSION_HOURS`, `OSOS_REMEMBER_DAYS` | 15, 168, 30 |
 | `OSOS_ACCOUNT_TRIES`, `OSOS_ACCOUNT_WINDOW` | 5 attempts, 900 seconds |
 | `OSOS_PUBLIC_PROJECTS` | JSON mapping of the civic paper and site root labels to public slugs |
@@ -342,8 +342,7 @@ not establish live TLS, proxy behavior or production readiness.
 * Confirm permanent public Git history for both biographies. This follows the
   requested public-field export. Fable recommends keeping biographies in the
   database to make withdrawal easier. Keep real exports off pending review.
-* The open-signup decision is made. Keep the release switch at `invite` until
-  the coordinator verifies the release pin and moderator coverage. Confirm
+* Keep checking the release pin and moderator coverage. Confirm
   retention and appeal handling for reports, the pilot limits and Persian copy.
   Keep paragraph comments, notifications, paid delivery, public copies,
   historical alias linking and assisted recovery off pending review.

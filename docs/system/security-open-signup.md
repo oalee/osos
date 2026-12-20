@@ -2,7 +2,7 @@
 
 **SEC-OPEN · 19 December 2026 · Offline review for the author**
 
-Keep `features.open_copies` off pending the decisions below. The author reports that free registration is already live. This change leaves that setting alone. A registered reader can enter a moderated discussion where enabled. A private copy starts from a designated release. Admission to review, merging and making a copy public are separate decisions.
+The [20 December recheck](#sec-recheck--20-december-2026) records the current opening. A registered reader can enter a moderated discussion where enabled. A private copy starts from a designated release. Admission to review, merging and making a copy public are separate decisions.
 
 This review covers the account store and forms, the editor's copy, proposal, patch and comment handlers, the reader note queue, the offline account tool and the site proxy source. It uses synthetic identities and manuscripts. Severity describes the consequence of a missing control when access expands. The tests exercise the proposed controls locally. No production exposure, incident or deployed configuration was verified.
 
@@ -59,7 +59,7 @@ The broader run covers copy updates, public editions, comments, patch mail, forg
 
 ## Decisions for the author
 
-1. Choose the pilot manuscript, release pin, reviewers and queue owner before enabling `features.open_copies`. Keep public editions, independent papers and public live editing off pending separate approval.
+1. Recheck the pilot manuscript, release pin, reviewers and queue owner before expanding access. Keep public editions, independent papers and public live editing off pending separate approval.
 2. Confirm capacity, retention and the proposed daily budgets. Decide how to handle moderation delays and false positives on shared networks. No paid anti-abuse service is enabled.
 3. Keep `features.platform_proposals` and `features.forge_push` off until the isolated test environment, account upload ceiling and reviewer coverage have been approved. Confirm any reader intake and receipt routing separately.
 
