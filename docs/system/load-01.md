@@ -1,13 +1,79 @@
 # LOAD-01 · Editor burst rehearsal
 
-AI draft, not reviewed by a person. Local component measurements on 2026-12-19 UTC.
+AI draft, not reviewed by a person.
+
+## LOAD-FIX · 2026-12-20 UTC
+
+With the optional serial queue off, all **50/50 and 200/200** accounts signed
+in on the first attempt. Before the fix, 23 and 103 attempts respectively
+timed out waiting for SQLite. At 200 accounts the time to sign everyone in
+fell from 73.53 to 19.16 seconds, including the baseline's serial retries.
+
+### Sign-in with 16 workers
+
+Fresh runs on the same host, before then after, 50 followed by 200 each time.
+The baseline at `61f6ead47d` includes the two relay fixture corrections
+below and the editor from `38a6701b`. Both runs used scrypt and a new in-memory SQLite store per batch.
+Times start when a worker takes the request and include admission wait. Setup
+is excluded. Percentiles cover successful first attempts only. In particular,
+the baseline's 382 ms p95 at 200 omits over half the requests.
+
+| Accounts | Run | First successes | SQLITE_BUSY | p50 / p95 ms | First batch s | Retry s | Total s |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 50 | Before | 27 | 23 | 365 / 4687 | 10.10 | 8.34 | 18.44 |
+| 50 | After | 50 | 0 | 1547 / 1615 | 5.10 | 0 | 5.10 |
+| 200 | Before | 97 | 103 | 367 / 382 | 35.76 | 37.77 | 73.53 |
+| 200 | After | 200 | 0 | 1506 / 1593 | 19.16 | 0 | 19.16 |
+
+### Editor and account operations
+
+Milliseconds, p50 / p95 except for the single save acknowledgment per room.
+The baseline completed retries before starting these phases.
+
+| Operation | 50 before | 50 after | 200 before | 200 after |
+|---|---:|---:|---:|---:|
+| Session lookup | 7.1 / 10.0 | 7.5 / 10.4 | 8.4 / 11.0 | 7.5 / 9.4 |
+| WebSocket join through sync | 67.5 / 79.1 | 68.9 / 80.7 | 70.2 / 83.0 | 66.8 / 78.5 |
+| All 20 edits visible per client | 53.7 / 54.1 | 57.5 / 57.9 | 55.4 / 55.9 | 52.0 / 52.7 |
+| Last save acknowledgment | 855.8 | 859.4 | 857.1 | 854.0 |
+| Authorized Git read | 18.3 / 24.5 | 16.3 / 20.3 | 19.2 / 23.6 | 17.3 / 20.3 |
+| Paragraph diff and proposal intake | 12.8 / 67.8 | 13.9 / 62.2 | 7.9 / 70.7 | 4.5 / 81.3 |
+| Member comment intake | 9.9 / 87.8 | 9.9 / 87.6 | 4.4 / 69.7 | 4.4 / 109.0 |
+
+No errors in these phases. All clients converged and each draft stored every
+marker exactly once. Every account had a held proposal and a held comment.
+At 200 accounts intake p95 rose for proposals and comments. One batch per
+size cannot establish a trend. The relay's 800 ms debounce accounts for
+most of the save time. Named rooms save to SQLite. The Git phase only reads.
+These results give no evidence for changing Yjs, Git commits or journal mode.
+
+### What changed
+
+Previously a password check held the only SQLite writer. A login now spends
+its client, site, account and client/account budgets and reads the credential
+in one short transaction. Verification runs with the connection closed.
+A second transaction checks the name mapping, credential, pending status,
+active grant, account state, budgets and backoff before issuing a session.
+Changed failure counters survive a concurrent success. Pending sign-ins
+still rotate recovery codes and require confirmation. Password cost, session
+limits, database schema and feature settings are unchanged.
+
+The default admits four verifications per process (about 512 MiB of concurrent
+scrypt work) with up to five seconds waiting for a slot, then HTTP 503.
+The optional serial queue remains off. Other account operations, including
+signup and recovery, can still hold the writer during password work. The
+offline regression test pauses verification and completes a named room save
+on another connection before resuming the login.
+
+## Original LOAD-01 · 2026-12-19 UTC
+
 The first limit appeared during sign-in. With 16 workers, 23 of 50 and 105 of
 200 first attempts hit SQLITE_BUSY. Password verification (scrypt here) runs
 inside BEGIN IMMEDIATE. One writer holds SQLite for roughly 370 ms and a
 new arrival can win the next slot while older connections reach the five-second
 timeout. Serial retries succeeded for every failed account.
 
-## Results
+### Original results
 
 One batch of 50 followed by one of 200 per configuration. Each phase uses
 up to 16 concurrent operations with no think time except the separate
@@ -48,15 +114,20 @@ to an existing node_modules directory if outside editor. Run from the checkout.
 ```sh
 python3 -B tests/test_load01.py
 OSOS_LOGIN_QUEUE=0 python3 -B tests/load01.py --memory
-OSOS_LOGIN_QUEUE=1 python3 -B tests/load01.py --memory
 ```
 
-The baseline measurements cover sign-in, retry and session lookup. The full
-workload was measured with the queue. The sandbox denied scratch creation
-and TCP, including loopback. SQLite's memdb VFS keeps separate connections
-to a fresh process-local database. Synthetic accounts share a fixture password
-hash, each verified independently by identity.submit with a distinct simulated
-client address. This excludes form rendering, edge limits and disk sync.
+The current runner fails if any sign-in needs a retry. The original LOAD-01
+baseline measured sign-in, retries and session lookup only. LOAD-FIX ran all
+phases in both configurations. The fixture now uses the platform session
+cookie and a logical `.md` manuscript name. The tracked Git input retains
+its `.orig` suffix. The old guest cookie and manuscript metadata failed
+current access checks.
+
+SQLite's memdb VFS keeps separate connections to a fresh process-local
+database. Synthetic accounts share a fixture password hash, each verified
+independently through the account POST handler's `accounts.login` function
+with a distinct simulated address. This excludes form rendering, edge
+limits and disk sync.
 
 Twenty accounts receive co-writer grants for one named draft. The remaining
 accounts are reviewers. Real ws clients and the editor relay exchange HTTP
@@ -75,10 +146,7 @@ remain unverified. The measured relay and Git read costs were below sign-in.
 
 ## Decisions for the author
 
-Leave OSOS_LOGIN_QUEUE off by default. The opt-in process-local queue admits
-16 login requests including the active writer, returning HTTP 503 above that
-bound. Other writes and other processes can still contend. Decide whether
-roughly six seconds of waiting at this burst size is acceptable before enabling
-it. Verify disk-backed mixed traffic and proxy timeouts first. Moving verification
-outside the transaction would require rechecking credentials, revocation and
-rate limits before creating a session. No password cost or access policy changed.
+None required for this fix. Keep `OSOS_LOGIN_QUEUE` off. It remains an
+optional serial mode for up to 16 outstanding logins per process, returning
+HTTP 503 above that bound. Before making a capacity commitment, check memory
+headroom, disk-backed mixed writes and proxy timeouts on an isolated host.
