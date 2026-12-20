@@ -94,6 +94,15 @@ for (const key of [
   "Your draft saves automatically. Naming this version helps you find it in History without sending a proposal.",
   "Your draft saves automatically. A name helps you find this version in History.",
   "Send proposal",
+  "Check status",
+  "Already sent. You can keep editing while you wait for a moderator.",
+  "Describe the change and why it helps in one sentence.",
+  "I added the time so readers know when we measured.",
+  "If the moderator passes it on, the author can ask for changes or decide on each paragraph.",
+  "The review status changed. Check your copy for the next step.",
+  "Track replies in your account",
+  "Waiting for a first look by a moderator",
+  "What changed and why does it help?",
   "Your last edits are not saved. Close and risk losing them?",
 ]) paused.add(key);
 const runtime = fs.readFileSync('editor/src/i18n.js', 'utf8')
