@@ -10,7 +10,7 @@ document.addEventListener('keydown', event => {
 for (const hub of document.querySelectorAll('.rp-hub')) {
   const chooser = hub.querySelector('select')
   const twin = hub.querySelector('[hreflang]')
-  const list = hub.querySelector('ul')
+  const list = hub.querySelector('.rp-more ul')
   const rows = Array.from(list.children)
   const requested = new URLSearchParams(location.search).get('level')
   if (['new', 'background', 'expert'].includes(requested)) chooser.value = requested
@@ -142,8 +142,20 @@ async function showVersions(slug, slot, tab) {
 
 for (const nav of document.querySelectorAll('.rp-work')) {
   showActivity(nav)
-  if (nav.dataset.slug) showVersions(nav.dataset.slug, nav.closest('.rp-hub').querySelector('[data-pdf]'),
+  // The English manuscript and its numbered links come from one build. A
+  // separately cached versions feed must never change that edition.
+  const pdf = !nav.closest('.rp-paper') && nav.closest('.rp-hub').querySelector('span[data-pdf]')
+  if (nav.dataset.slug && pdf) showVersions(nav.dataset.slug, pdf,
     nav.querySelector('[data-tab="versions"]'))
+}
+// Keep reader actions outside the text used to quote or match a paragraph.
+for (const [index, note] of document.querySelectorAll('#reading[data-link] > .rp-note').entries()) {
+  const words = note.parentElement.dataset
+  const link = document.createElement('a')
+  link.href = '#' + note.previousElementSibling.id
+  link.textContent = words.link
+  link.setAttribute('aria-label', words.label.replace('{n}', index + 1))
+  note.insertBefore(link, note.querySelector('.rp-options'))
 }
 for (const slot of document.querySelectorAll('li[data-pdf]')) {
   showVersions(slot.dataset.slug, slot)

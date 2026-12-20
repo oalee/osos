@@ -253,9 +253,12 @@ def compare_page(slug, title, old, new, rows):
     flush()
     summary = ', '.join(f'{counts[k]} {k}' for k in KINDS) + f', {same} unchanged.'
     base = f'/en/papers/{slug}/'
+    checks = ' · '.join(f'{esc(papers.READING["fixed"].format(n=v["number"]))} — {esc(v["review"])}'
+                        for v in (old, new) if v.get("review"))
     return (papers.tabs('/en/papers/') +
             f'<p class="rp-meta"><a href="{base}versions/">All versions</a> · <a href="{base}">The paper</a></p>'
             f'<h1>{esc(title)}: what changed from version {old["number"]} to version {new["number"]}</h1>'
+            f'<p class="rp-meta">{checks}</p>'
             f'<p>Version {old["number"]} is from {day_words(old["day"])}, version {new["number"]} from {day_words(new["day"])}. '
             f'{summary} <ins>New words</ins> are underlined, <del>removed words</del> are struck through. '
             f'The text is English only.</p>' + citation(slug, new) +
@@ -275,7 +278,7 @@ def cite_line(slug, v):
     return f'{v["author"]}. {v["title"]}. OSOS, version {v["number"]}, {v["day"]}. {url}'
 
 
-def citation(slug, v, fa=False):
+def citation(slug, v, fa=False, *, working=False):
     n, day, title = v['number'], v['day'], v['title']
     plain = cite_line(slug, v)
     url = version_url(slug, v)
@@ -300,7 +303,8 @@ def citation(slug, v, fa=False):
         return (f'<pre dir="ltr" lang="en">{esc(text)}</pre>'
                 f'<button type="button" hidden>{label}</button><span role="status"></span>')
 
-    return (f'<details class="pv-cite"><summary>{heading} (v{n})</summary><p>{doi}</p>'
+    summary = papers.READING['cite'].format(n=n) if working else f'{heading} (v{n})'
+    return (f'<details class="pv-cite"><summary>{esc(summary)}</summary><p>{doi}</p>'
             + block(plain, 'کپی متن' if fa else 'Copy text')
             + block(bib, 'کپی BibTeX' if fa else 'Copy BibTeX') + '</details>')
 
@@ -319,8 +323,9 @@ def versions_page(slug, title, versions, label, fa=False):
             version += ' (تازه‌ترین)' if fa else ' (latest)'
         day = v['day'] if fa else day_words(v['day'])
         pdf = f'<a href="{esc(v["pdf_url"])}">PDF</a> · ' if v.get('pdf_url') else ''
+        check = f'<p class="rp-meta">{esc(v["review"])}</p>' if not fa and v.get('review') else ''
         rows.append(f'<li class="pv-row" id="v{n}"><strong>{version}</strong> · <bdi>{day}</bdi>'
-                    f'<br>{pdf}{change}<p lang="en" dir="ltr">{esc(cite_line(slug, v))}</p>'
+                    f'{check or "<br>"}{pdf}{change}<p lang="en" dir="ltr">{esc(cite_line(slug, v))}</p>'
                     f'{citation(slug, v, fa)}{"" if fa else report_pages.reviews(slug, n)}</li>')
     note = f'<p class="rp-meta">{esc(label)}</p>' if label else ''
     if fa:
@@ -337,6 +342,31 @@ def versions_page(slug, title, versions, label, fa=False):
             + '<script defer src="/en/_app/papers.js"></script>')
 
 
+def version_stamp(v):
+    day = v['day']
+    title = papers.READING['fixed'].format(n=v['number'])
+    return f'<strong>{esc(title)}</strong> · <time datetime="{esc(day)}">{day_words(day)}</time>'
+
+
+def version_links(v):
+    links = []
+    if v.get('pdf_url'):
+        links.append(f'<a href="{esc(v["pdf_url"])}" data-pdf="PDF">PDF</a>')
+    if v.get('compare_url'):
+        n = v['number']
+        links.append(papers.link(v['compare_url'], papers.READING['compare'].format(old=n-1, new=n)))
+    return ''.join(links)
+
+
+def reader_version(slug, v, working):
+    """Always bind PDF, citation and comparison to the same fixed edition."""
+    note = ''
+    if working:
+        note = f'<p class="rp-drift">{esc(papers.READING["changed"].format(n=v["number"]))}</p>'
+    return (f'<div id="paper-versions">{note}<span>{version_stamp(v)}</span>'
+            f'{version_links(v)}{citation(slug, v, working=working)}</div>')
+
+
 def index_versions(dist, lang, latest):
     """Fill the two reader indexes in one pass each, using only this build's versions."""
     file = papers.path(dist, f'/{lang}/papers/')
@@ -350,12 +380,19 @@ def index_versions(dist, lang, latest):
         v = latest[slug]
         n = v['number']
         url = f'/{lang}/papers/{slug}/versions/'
+        if lang == 'en':
+            pdf = v.get('pdf_url')
+            available = pdf and (dist / pdf.lstrip('/')).is_file()
+            actions = (papers.link(url + f'#v{n}', papers.READING['cite'].format(n=n))
+                       + version_links(dict(v, pdf_url=pdf if available else None))
+                       + papers.link(url, 'All versions'))
+            return f'<p class="rp-note rp-version"><span>{version_stamp(v)}</span>{actions}</p>'
         number = str(n).translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹'))
-        cite = f'ارجاع به نسخهٔ {number}' if lang == 'fa' else f'Cite version {n}'
-        all_versions = 'همهٔ نسخه‌ها' if lang == 'fa' else 'All versions'
+        cite = f'ارجاع به نسخهٔ {number}'
+        all_versions = 'همهٔ نسخه‌ها'
         actions = [papers.link(url + f'#v{n}', cite), papers.link(url, all_versions)]
         if v.get('pdf_url') and (dist / v['pdf_url'].lstrip('/')).is_file():
-            actions.append(papers.link(v['pdf_url'], 'پی‌دی‌اف انگلیسی' if lang == 'fa' else 'PDF'))
+            actions.append(papers.link(v['pdf_url'], 'پی‌دی‌اف انگلیسی'))
         return '<p class="rp-note rp-version">' + ''.join(actions) + '</p>'
 
     file.write_text(re.sub(r'<p class="rp-version" data-version-for="([a-z0-9-]+)">[^<]*</p>',
@@ -386,8 +423,10 @@ def build(dist, scan=True):
         label = rec.get('draft', '')
         pdf_dir = dist / 'papers' / slug
         pdf_dir.mkdir(parents=True, exist_ok=True)
-        for v in versions:
-            meta, _ = split_front(manuscript_at(slug, v['tag']))
+        for index, v in enumerate(versions):
+            tagged_text = manuscript_at(slug, v['tag'])
+            meta, _ = split_front(tagged_text)
+            v['review'] = papers.review_label(meta.get('options', {}).get('provenance', {}))
             v['title'] = meta.get('title') or title
             # Keep the public pen name attached to the tag, even after a profile change.
             v['author'] = yaml.safe_load(git('show', v['tag'] + ':data/profile.yml'))['pseudonym']
@@ -397,7 +436,8 @@ def build(dist, scan=True):
             shutil.copyfile(pdf, pdf_dir / f'v{v["number"]}.pdf')
             v['pdf_url'] = f'/papers/{slug}/v{v["number"]}.pdf'
             v['versions_url'] = f'/en/papers/{slug}/versions/'
-            v['compare_url'] = f'/en/papers/{slug}/versions/v{v["number"]}/' if v['number'] > 1 else None
+            previous = index and versions[index-1]['number'] == v['number']-1
+            v['compare_url'] = f'/en/papers/{slug}/versions/v{v["number"]}/' if previous else None
         shutil.copyfile(pdf_dir / f'v{versions[-1]["number"]}.pdf', pdf_dir / 'latest.pdf')
         latest = versions[-1]
         tagged[slug] = latest
@@ -418,7 +458,15 @@ def build(dist, scan=True):
             papers.page(dist, url, f'{title}: {heading}', versions_page(slug, title, versions, notice, fa))
             with_css(papers.path(dist, url))
             reader = papers.path(dist, base)
-            html = reader.read_text().replace('<!-- citation -->', citation(slug, latest, fa))
+            html = reader.read_text()
+            if base == papers.notes.PAPER:
+                # Compare the copy already used by the reader with the last tag above.
+                fixed = papers.public_references(papers.strip_marks(tagged_text))
+                working = (reader.parent / rec['source']).read_text() != fixed
+                html = re.sub(r'<div id="paper-versions">.*?</div>',
+                              lambda _: reader_version(slug, latest, working), html, count=1, flags=re.S)
+            else:
+                html = html.replace('<!-- citation -->', citation(slug, latest, fa))
             reader.write_text(html.replace('href="#paper-versions"', f'href="{url}"', 1))
         for old, new in zip(versions, versions[1:]):
             rows = compare(manuscript_at(slug, old['tag']), manuscript_at(slug, new['tag']))
