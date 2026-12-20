@@ -2784,6 +2784,13 @@ def make_handler(store, port, public_host):
         def log_message(self, *a):
             pass
 
+        def local_live(self):
+            """Direct use on this computer reaches the live-typing service on its own port. Never added behind the proxy."""
+            host = self.headers.get("Host", "")
+            if host in allowed_local and not self.proxied():
+                return " ws://127.0.0.1:* ws://localhost:*"
+            return ""
+
         def send(self, code, body, ctype="application/json; charset=utf-8", headers=()):
             if not isinstance(body, bytes):
                 path = urlparse(self.path).path
@@ -2808,7 +2815,7 @@ def make_handler(store, port, public_host):
                 self.send_header("Content-Security-Policy",
                     "default-src 'none'; script-src 'self' 'sha256-+ddv2cbnM2vNd1zMgOIdDuLtANWg3dVg3mLAENlmejQ='; "
                     "style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; "
-                    "connect-src 'self' wss://" + public_host + "; frame-ancestors 'none'; "
+                    "connect-src 'self' wss://" + public_host + self.local_live() + "; frame-ancestors 'none'; "
                     "base-uri 'none'; form-action 'self'; object-src 'none'")
             if ctype.startswith("image/svg+xml"):
                 self.send_header("Content-Security-Policy", "sandbox; default-src 'none'; style-src 'unsafe-inline'")
