@@ -74,10 +74,27 @@
   }
 
   paths.forEach((path, s) => {
+    const map = articles[s].querySelector('.ts-map');
+    let start, swiped;
+    map.addEventListener('pointerdown', e => {
+      swiped = false;
+      start = e.pointerType === 'touch' && e.isPrimary ? e : null;
+    });
+    map.addEventListener('pointercancel', () => { start = null; });
+    map.addEventListener('pointerup', e => {
+      if (!start || e.pointerId !== start.pointerId) return;
+      const dx = e.clientX - start.clientX, dy = e.clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) < Math.max(40, Math.abs(dy) * 1.5)) return;
+      swiped = true;
+      show(s, index + (dx < 0 ? 1 : -1));
+    });
     path.steps.forEach((step, i) => {
       const link = step.querySelector('.ts-exit');
       link.hash = '#at=' + link.hash.slice(3);
-      path.stops[i].addEventListener('click', () => show(s, i));
+      path.stops[i].addEventListener('click', e => {
+        if (!swiped || !e.detail) show(s, i);
+      });
     });
     choices[s].addEventListener('click', e => {
       if (e.button || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;

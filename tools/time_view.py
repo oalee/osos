@@ -36,11 +36,13 @@ MAP_TEXT = {
         subject="Subject", all="All subjects", earlier_btn="Earlier", later_btn="Later",
         first="Earliest", last="Latest", fit="All time", map_tab="Map", list_tab="List", math="Math & computing", sky="Sky & physics",
         matter="Matter", earth="Earth", life="Life & medicine", sharing="Sharing & review",
-        instruction="Zoom for more names. Pick one to see links.",
+        instruction="Pick a name to trace an idea. Zoom for more.",
+        forward="Follow this idea", back="Earlier connections", same="At the same time",
+        latest_help="Latest moment in each subject. Pick a name to trace it back.",
         dragging="Drag to move. Pinch or use + and − to zoom.",
         wheel="Ctrl + scroll to zoom",
         keys="Use ← and → to move through time and + and − to zoom. Home and End jump to the earliest and latest records. Tab to a name, then use arrows to explore nearby moments. Enter opens the details. Escape closes them.",
-        spacing="Busy periods take more space. The shaded window on the strip shows the dates in view. The marker shows your place.", linear="Space years evenly",
+        spacing="Busy periods take more space. Close dots are grouped until you zoom in. The strip shows the dates in view. Latest brings the newest record in each subject into view.", linear="Space years evenly",
         test="Test", earlier_view="Move earlier", later_view="Move later"),
     "fa": dict(
         subject="موضوع", all="همه", math="ریاضیات و رایانش", sky="آسمان و فیزیک",
@@ -256,7 +258,8 @@ def page(d, lang, *, suffix="", design="lanes", guide=""):
                      (LINES[k], E(W["link_" + k])) for k in LINK_KINDS
                      if any(l["kind"] == k for l in d["links"]))
     words = {k: W[k] for k in ("eras", "earlier", "today", "zoom_in", "zoom_out", "fit", "scrub",
-                               "scrub_text", "prev", "next", "close", "bce", "stress", "view_label")}
+                               "scrub_text", "prev", "next", "close", "bce", "stress", "view_label", "disputed")}
+    words.update({key: value for key, value in W.items() if key.startswith("verb_")})
     data = dict(
         lang=lang, words={**words, **ui}, eras=d["eras"], end=int(str(d["read_on"])[:4]),
         lanes=[dict(id=l["id"], name=l[lang], short=ui.get(l["id"], l[lang])) for l in d["lanes"]],
@@ -299,6 +302,11 @@ def page(d, lang, *, suffix="", design="lanes", guide=""):
           <div class="tv-axis" aria-hidden="true"></div>
           <svg class="tv-routes" aria-hidden="true"></svg>
           <canvas class="tv-marks" aria-hidden="true"></canvas>
+          <svg width="0" height="0" aria-hidden="true" class="tv-symbols"><defs>
+            <marker id="tv-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+              <path d="M0 0L10 5L0 10Z"/>
+            </marker>
+          </defs></svg>
           <svg class="tv-edges" aria-hidden="true"></svg>
           <div class="tv-canvas"></div>
           <div class="tv-empty" hidden></div>
@@ -355,7 +363,7 @@ def document(lang, W, body, design, suffix, data=None):
     alternates = (lang,) if design == "story" else LANGS
     return PAGE % dict(lang=lang, dir="rtl" if rtl else "ltr", title=E(W["title"]), desc=E(W["lead"]), body=body,
                        font='<link rel="stylesheet" href="/assets/vazirmatn.css">\n' if rtl else "",
-                       routes='<script src="/en/_app/time-explorer.js" defer></script>' if routes else "",
+                       routes='<script src="/en/_app/time-explorer.js" defer></script>' if data else "",
                        extra_css=f'<link rel="stylesheet" href="/en/_app/{extra}.css">' if extra else "",
                        others="".join(f'<link rel="alternate" hreflang="{l}" href="/{l}/{SLUG}/{suffix}">' for l in alternates),
                        data=payload, client=client)

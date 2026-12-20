@@ -8,8 +8,8 @@ WORDS = {
         name="Story", description="Follow a question from one discovery to the next.",
         choose="Choose a story", count="{n} steps", progress="Step {i} of {n}",
         back="Back", next="Next", restart="Replay", exit="Explore map",
-        help="Use ← and → to step through the story. Escape opens the map.",
-        scale="Time gaps vary. Grey dots mark other moments.",
+        help="Swipe the chart or use ← and → to step through the story. Escape opens the map.",
+        scale="Time gaps vary. Grey dots show some other moments.",
         evidence="Sources and connections", all_dates="All dates",
     )
 }
@@ -63,12 +63,17 @@ def path_map(lanes, moments, path, ui, labels):
     for i in rows.values():
         level = (i + .5) * 100 / len(lanes)
         marks.append(f'<line x2="100%" y1="{level}%" y2="{level}%"/>')
-    for m in moments:
+    last = {}
+    for m in sorted((m for m in moments if m["year"] is not None), key=lambda m: m["year"]):
         year = m["year"]
-        if year is None or not years[0] <= year <= years[-1] or m in path:
+        if not years[0] <= year <= years[-1] or m in path:
             continue
         i = min(len(years) - 2, bisect_right(years, year) - 1)
         pos = x(i + (year - years[i]) / (years[i + 1] - years[i]))
+        # Clear the active segment and separate context dots even on a phone.
+        if m["lane"] in (path[i]["lane"], path[i + 1]["lane"]) or pos - last.get(m["lane"], -10) < 3:
+            continue
+        last[m["lane"]] = pos
         marks.append(f'<circle cx="{pos:.3f}%" cy="{y(m):.3f}%" r="2.5"/>')
     lines = "".join(
         f'<line class="ts-link" x1="{x(i)}%" x2="{x(i+1)}%" y1="{y(a)}%" y2="{y(b)}%"/>'

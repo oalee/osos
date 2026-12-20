@@ -1,5 +1,7 @@
 # Science through time, interaction design
 
+[Jump to the latest review and screenshots](#first-visit-with-157-moments--time-polish)
+
 19–20 December 2026 · Codex (GPT-6) · AI draft, not reviewed by a person.
 
 The author wants an easy way to move through history and choose a field. In the
@@ -294,9 +296,118 @@ the first and last steps at both review widths to the sibling
 `osos-scratch-time-story` directory. No screenshots are retained from this
 review. Native touch and screen reader behavior still need review.
 
+## First visit with 157 moments · TIME-POLISH
+
+20 December 2026 · Codex (GPT-6) · AI draft, not reviewed by a person.
+
+**Keep Lanes as the starting map.** It is easiest to see how far apart
+two dates are there. Tree gives the strongest first impression of growth.
+The impression becomes convincing when I can pick one name and see which
+ideas came next. Story does the best job of explaining why the next step
+mattered. Metro is most useful when I already know which subject to follow.
+
+I started with the Uruk tablets, tried to follow an idea forward and then
+looked for work at the right edge. These are observations from an offline
+walk through the English interface. No visitors took part.
+
+| View | At 375 px | At 1366 px | What changed |
+| --- | --- | --- | --- |
+| Lanes | Dots fell between rows, sometimes beside the next subject heading. I could miss the short dotted link or mistake it for a tick. | Six labels were easy to scan. In dark mode the faint displaced dots were hard to associate with their fields. It looked like six separate histories. | Keep nearby marks together on their guide. Spell out the opening link, “Ibn Sina challenged al-Biruni”, under the strip. Open a name to isolate its branch. |
+| Tree | The fan made the direction obvious. At its root I could lose one of the two links from the tablets. | In both themes the curves flatten into long rows. Several tips ran past the last dated point, implying all fields ended together. | Give the two successors separate rows on selection. Stop the quieter subject curves at their last records and give those dots more weight. |
+| Metro | In dark mode the station rings and arrowheads merged at the right. A thick coloured line carried more weight than the historical link. | Subject lines were easy to follow but a double ring alone gave me no way to choose the next idea. | Thin the guides and remove the end arrows. The selected branch shows dated connections, including those across subjects. |
+| Story | The dates fit but grey dots crowded the numbered route. Swiping the chart did nothing. | The grey grid competed with the dashed path, particularly in dark mode. The paragraphs made this the calmest way to follow a question. | Leave the active segment clear, sample the other dots, soften the grid and allow a horizontal swipe. **Explore map** still opens the step on Lanes. |
+
+### Following one idea
+
+Choose **Mendeleev**. In the old card, Marie Curie and Dalton appeared
+together before I could see the other choices. The first is a later
+connection and the second an earlier one. Now **Follow this idea** offers
+Gallium, Marie Curie and Moseley in date order. **Earlier connections**
+leads to Dalton. The card separates same-year links and flags disputed
+ones. The full sentences and sources remain below.
+
+| Before | After |
+| --- | --- |
+| ![Mendeleev with mixed earlier and later links](shots/time-polish/lanes-375-light-branch-before.png) | ![Mendeleev with dated choices and arrows above the sheet](shots/time-polish/lanes-375-light-branch-after.png) |
+
+The branch shows one documented step in either direction. Follow another
+name to see its own neighbors. Try Copernicus → Kepler → Newton → Einstein.
+A link may record a challenge, application or later confirmation. The
+curves in the overview simply group subjects. They cannot establish who
+read whose work.
+
+The map keeps each year on the same horizontal scale and fits the current
+group when needed. It gives each connected name its own row and runs lines
+between labels. On phones the sheet leaves room for the branch when it fits,
+otherwise the chosen name stays in view. Closing the sheet restores the field
+guides and focus. This last change followed a second check that found lines
+crossing unrelated names after closing. A saved window and a manual zoom
+still take precedence. The card keeps links outside the window or subject.
+
+### Finding the newest work
+
+With **All subjects**, choose **Latest**. This used to select one sky record
+amid the entire history. Now the range fits the newest record from each
+subject. Here the six labels span 2021–2026. **Magnetic north** leads back
+to Gilbert. **All time** restores the overview. **Today** still goes to
+current work and open questions.
+
+| Example | Before | After |
+| --- | --- | --- |
+| Metro, phone | [All time with one record selected](shots/time-polish/metro-375-dark-latest-before.png) | [Six dated tips](shots/time-polish/metro-375-dark-latest-after.png) |
+| Tree, desktop | [Arrowheads on the last stations](shots/time-polish/tree-1366-dark-latest-before.png) | [Branches ending at different dates](shots/time-polish/tree-1366-dark-latest-after.png) |
+
+The zoomed-out plots keep representative dots at actual dates. Zooming
+reveals more. The lower strip still counts all moments and the dated list
+keeps all 157 accounts and 111 links. A vertical swipe on the map or
+strip leaves the page free to scroll. A horizontal drag moves the window.
+The strip waits for a tap or deliberate drag before moving. Pinching uses
+the midpoint and lifting one finger lets the other continue panning.
+
+### First-screen comparisons
+
+Each pair uses the same fixture and viewport, starting at All time or the
+first Story step. The baseline is `88acebce`. The English fixtures include
+Story and omit the global navigation. The screenshots use in-memory Qt
+WebKit 602.1, system fonts, transpiled JavaScript and compatibility
+substitutions for newer CSS, DOM and history APIs. These checks cover
+layout and simulated input. Chromium, native phone gestures, screen readers
+and a full staged build remain unverified.
+
+| View | 375 × 812 light | 375 × 812 dark | 1366 × 900 light | 1366 × 900 dark |
+| --- | --- | --- | --- | --- |
+| Lanes | [Before](shots/time-polish/lanes-375-light-before.png) · [After](shots/time-polish/lanes-375-light-after.png) | [Before](shots/time-polish/lanes-375-dark-before.png) · [After](shots/time-polish/lanes-375-dark-after.png) | [Before](shots/time-polish/lanes-1366-light-before.png) · [After](shots/time-polish/lanes-1366-light-after.png) | [Before](shots/time-polish/lanes-1366-dark-before.png) · [After](shots/time-polish/lanes-1366-dark-after.png) |
+| Tree | [Before](shots/time-polish/tree-375-light-before.png) · [After](shots/time-polish/tree-375-light-after.png) | [Before](shots/time-polish/tree-375-dark-before.png) · [After](shots/time-polish/tree-375-dark-after.png) | [Before](shots/time-polish/tree-1366-light-before.png) · [After](shots/time-polish/tree-1366-light-after.png) | [Before](shots/time-polish/tree-1366-dark-before.png) · [After](shots/time-polish/tree-1366-dark-after.png) |
+| Metro | [Before](shots/time-polish/metro-375-light-before.png) · [After](shots/time-polish/metro-375-light-after.png) | [Before](shots/time-polish/metro-375-dark-before.png) · [After](shots/time-polish/metro-375-dark-after.png) | [Before](shots/time-polish/metro-1366-light-before.png) · [After](shots/time-polish/metro-1366-light-after.png) | [Before](shots/time-polish/metro-1366-dark-before.png) · [After](shots/time-polish/metro-1366-dark-after.png) |
+| Story | [Before](shots/time-polish/story-375-light-before.png) · [After](shots/time-polish/story-375-light-after.png) | [Before](shots/time-polish/story-375-dark-before.png) · [After](shots/time-polish/story-375-dark-after.png) | [Before](shots/time-polish/story-1366-light-before.png) · [After](shots/time-polish/story-1366-light-after.png) | [Before](shots/time-polish/story-1366-dark-before.png) · [After](shots/time-polish/story-1366-dark-after.png) |
+
+### Regression checks
+
+Run the offline commands below with Node on PATH or set `NODE` to an
+existing executable. The client tests cover branch links, dates, crowded
+targets, a multi-step walk, scroll intent, cancellation, pinch handoff,
+Story swipes and the 4,000-point stress fixture. The separate WebKit
+layout pass opened and closed each English moment in each free map at
+320, 375 and 1366 px. It checked the labels, sampled the connecting lines
+and checked that all direct neighbors appeared on opening.
+
+```sh
+python3 -B tools/time_view.py --check
+python3 -B tests/test_time_view.py
+python3 -B tests/test_time_variants.py
+python3 -B tests/test_time_story.py
+python3 -B tests/test_time_data.py
+python3 -B tests/test_sci_people.py
+python3 -B tests/test_a11y_keyboard.py
+python3 -B tests/test_dark_pass.py
+python3 -B tests/test_perf_web.py
+```
+
+Regenerate the timeline HTML and assets together. All three maps now load
+`time-explorer.js` before `timeview.js`. Story keeps its separate client.
+
 ## Decisions for the author
 
-Both build switches default to off. For a private English trial set
-`OSOS_TIME_VIEW=1` and `OSOS_TIME_STORY=1` together. Keep Lanes as the
-default and review the readings and their historical evidence before
-enabling Story for readers. No paid dependency or new service.
+No new decision, expense or service. Lanes remains the default. Timeline
+and Story are already live per the author. This pass leaves build and
+release settings unchanged.

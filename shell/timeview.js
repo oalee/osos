@@ -16,7 +16,8 @@
   const canvas = $('.tv-canvas'), edges = $('.tv-edges'), card = $('.tv-card');
   const ruler = $('.tv-scrub'), slider = $('.tv-win'), linear = $('.tv-linear');
   const tabs = $('.tv-tabs'), picker = $('.tv-subject');
-  const route = root.dataset.design !== 'lanes' && window.timeRoute;
+  const {route: guide, background, connection} = window.timePlot;
+  const route = root.dataset.design !== 'lanes';
   const routes = $('.tv-routes'), place = $('.tv-place'), pin = $('.tv-pin');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   function element(tag, cls, text) {
@@ -109,17 +110,25 @@
   const minYears = gaps[Math.floor(gaps.length / 2)] || 1;
   const PAD = 16, HEADER = 36;
   const marks = $('.tv-marks'), empty = $('.tv-empty');
-  let hits = [], animation, singleTap;
+  let hits = [], animation, singleTap, tracing;
   let subject, selected, focused, z, left, listMode, shown, width, drawFrame, saveTimer;
   const sequence = () => subject ? fields.get(subject).nodes : nodes;
   const current = () => selected || focused;
   const relationships = () => {
     const n = current();
+    // Closing a branch restores the field guides. A single opening
+    // example can still be read without opening the sheet.
+    if (!selected && (z !== 1 || n !== opening())) return new Set();
     return new Set(n?.links.map(l => byId.get(l.f === n.id ? l.t : l.f)));
   };
   const right = () => left + 1 / z;
   const x = f => PAD + (f - left) * z * width;
   const visible = n => n && n.f >= left - 1e-8 && n.f <= right() + 1e-8;
+  const latestSpan = () => Math.min(1, Math.max(.001,
+    1 - fraction(years.at(-1) - minYears),
+    1.15 * (1 - Math.min(...lanes.map(l => l.nodes.at(-1)?.f ?? 1)))));
+  const latest = () => W.latest_help && !stress && !subject && !selected && z > 1 &&
+    right() >= .999999 && Math.abs(1 / z - latestSpan()) < .000001;
   const measure = document.createElement('canvas').getContext('2d');
   // Older engines silently keep the previous canvas font on a variable
   // weight and can measure only part of a mixed-direction date.
@@ -153,14 +162,23 @@
     const row = single ? 204 : route ? (phone ? 56 : 62) : (phone ? 60 : 56);
     const names = $('.tv-lanes');
     names.replaceChildren();
+    // Separate the selected branch from the subject guides. Keep dates
+    // fixed on x and give every connected name a row, even at the tree root.
+    const related = relationships();
+    tracing = !!selected && [...related].some(n => !single || subject === n.lane);
+    stage.classList.toggle('tracing', tracing);
+    const step = phone ? 56 : 64;
     let top = HEADER;
     for (const l of shown) {
-      const peers = [...relationships()].filter(n => n.lane === l.id);
+      const peers = [...related].filter(n => n.lane === l.id).sort((a,b) => a.f - b.f);
       const group = peers.length + Number(current()?.lane === l.id);
-      l.tracks = clamp(group - 1, 0, 4);
-      const h = Math.max(row, (single ? 60 : row) + Math.ceil(l.tracks / 2) * 100);
-      l.y = top + (h + (phone && !single && !route ? 16 : 0)) / 2;
-      if (!single && (!phone || !route)) {
+      const h = tracing ? group * step : row;
+      const middle = Math.floor(group / 2);
+      if (tracing && selected.lane === l.id) peers.splice(middle, 0, selected);
+      const rowY = i => top + (i + .5) * step;
+      l.rows = new Map(peers.map((n,i) => [n, rowY(i)]));
+      l.y = tracing ? rowY(middle) : top + (h + (phone && !single && !route ? 16 : 0)) / 2;
+      if (h && !single && (!phone || (!route && !tracing))) {
         const name = element('span', 'tv-lname', l.short);
         name.dir = dir;
         name.style.top = (phone ? top : l.y - 10) + 'px';
@@ -168,12 +186,13 @@
       }
       if (!route) {
         const line = element('span', 'tv-guide');
+        line.hidden = !h;
         line.style.top = l.y + 'px';
         names.append(line);
       }
       top += h;
     }
-    stage.style.height = (top + (route ? 20 : 6)) + 'px';
+    stage.style.height = (top + (route && !tracing ? 20 : 6)) + 'px';
     const font = getComputedStyle(stage).fontFamily;
     fonts = {name: '650 ' + (single ? 17 : 14) + 'px ' + font, date: '400 13px ' + font,
              tick: '500 13px ' + font};
@@ -230,17 +249,18 @@
   }
 
   // Place whole hit rectangles, not just text. Try the other side of a dot
-  // before skipping it. Only the focused lane needs a second track for links.
+  // before skipping it.
   function layout(lane, related, placed) {
     const boxes = [];
     const detail = Math.floor(Math.log2(z));
     const compact = width < 600;
     const pins = new Set([current(), ...related]);
-    // While reading a connection, leave unrelated records as marks.
     const budget = subject ? (compact ? 3 : 5) + detail * 2 : 1 + detail;
-    const limit = selected && related.size ? 0 : budget;
+    const recent = latest();
+    const limit = tracing ? 0 : recent ? 1 : budget;
     const showDate = !!subject || z >= 2;
-    for (const n of [...pins, ...lane.ranked]) {
+    const ranked = recent ? [lane.nodes.at(-1), ...lane.ranked] : lane.ranked;
+    for (const n of [...pins, ...ranked]) {
       if (!visible(n) || n.lane !== lane.id) continue;
       if (pins.has(n)) {
         if (boxes.some(r => r.n === n)) continue;
@@ -252,7 +272,7 @@
       const padding = pins.has(n) ? 12 : route ? 6 : 0;
       const nameWidth = Math.max(textWidth(n.n, fonts.name) + padding, subject || route ? 46 : 28);
       const full = Math.max(nameWidth, textWidth(n.w, fonts.date) + padding);
-      const cy = route ? lane.route.at(n.f) : lane.y;
+      const cy = tracing ? lane.rows.get(n) : route ? lane.route.at(n.f) : lane.y;
       function fit(a, b, y, side, date = true) {
         if (a < 0 || b > width + PAD * 2 || b - a < 44) return false;
         if (y < HEADER + 18) return false;
@@ -265,21 +285,17 @@
       }
       function place(w, date) {
         // Keep the first label above the trunk where the branches meet.
-        if (root.dataset.design === 'tree' && n === nodes[0] && !subject) {
+        if (!tracing && root.dataset.design === 'tree' && n === nodes[0] && !subject) {
           return fit(4, 4 + w, lane.y, 'stem', date);
         }
-        if (subject && !lane.tracks) {
+        if (!tracing && subject) {
           const a = clamp(cx - w / 2, 4, width + PAD * 2 - w - 4);
           const offset = boxes.length % 2 ? 61 : -61;
           return fit(a, a + w, cy + offset, 'stem', date) || fit(a, a + w, cy - offset, 'stem', date);
         }
-        const offsets = [0];
-        if (related.has(n)) {
-          for (let i = 1; i <= Math.ceil(lane.tracks / 2); i++) offsets.push(i * 50, -i * 50);
-        }
-        const put = (y, before) => before ? fit(cx - w - 20, cx + 12, y, 'before', date)
-                                          : fit(cx - 12, cx + w + 20, y, 'after', date);
-        return offsets.some(d => put(cy + d, cx > width * .75) || put(cy + d, cx <= width * .75));
+        const put = before => before ? fit(cx - w - 20, cx + 12, cy, 'before', date)
+                                     : fit(cx - 12, cx + w + 20, cy, 'after', date);
+        return put(cx > width * .75) || put(cx <= width * .75);
       }
       // A long date qualification belongs intact on the card. Do not truncate
       // it to a precise-looking year or lose the keyboard destination.
@@ -330,7 +346,8 @@
     const palette = getComputedStyle(root);
     const center = (shown[0].y + shown.at(-1).y) / 2;
     for (const lane of shown) {
-      lane.route = route(root.dataset.design, lane, lanes.indexOf(lane), center, !!subject, x, palette);
+      lane.route = guide(root.dataset.design, lane, lanes.indexOf(lane), center, !!subject, x, palette);
+      if (tracing) continue;
       const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       line.setAttribute('d', lane.route.path);
       line.setAttribute('stroke', lane.route.ink);
@@ -338,7 +355,7 @@
     }
   }
 
-  function connections(boxes) {
+  function connections(boxes, related) {
     edges.replaceChildren();
     function path(d, cls) {
       const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
@@ -349,67 +366,12 @@
     for (const b of boxes) {
       if (b.side === 'stem') path('M' + b.cx + ' ' + b.dotY + 'V' + b.y, 'tv-stem');
     }
-    if (!current()) return;
+    if (!related.size) return;
     const positions = new Map(boxes.map(b => [b.n.id, b]));
     for (const l of current().links) {
       const a = positions.get(l.f), b = positions.get(l.t);
       if (!a || !b) continue;
-      const y1 = a.dotY, y2 = b.dotY;
-      // Leave each endpoint vertically so a line never runs along its name.
-      const offset = y1 === y2 ? -21 - 5 * Math.abs(a.cx - b.cx) / width : Math.sign(y2 - y1) * 25;
-      const d = 'M' + a.cx + ' ' + y1 + 'V' + (y1 + offset) + 'H' + b.cx + 'V' + y2;
-      path(d, 'tv-e tv-e-' + l.k + (l.d ? ' dis' : ''));
-    }
-  }
-
-  // Unlabelled records stay on the map without adding thousands of tab stops.
-  function background(boxes) {
-    marks.width = width + PAD * 2;
-    marks.height = parseFloat(stage.style.height);
-    const ctx = marks.getContext('2d');
-    ctx.fillStyle = getComputedStyle(marks).color;
-    const station = root.dataset.design === 'metro' && getComputedStyle(root).getPropertyValue('--panel');
-    const named = new Set(boxes.map(b => b.n));
-    hits = [];
-    for (const lane of shown) {
-      const moments = lane.nodes.filter(visible);
-      const alpha = selected ? .24 : .44;
-      if (moments.length > 30) {
-        const bins = new Uint16Array(Math.ceil(marks.width / 4));
-        for (const n of moments) bins[Math.floor(x(n.f) / 4)]++;
-        const peak = Math.log1p(Math.max(...bins));
-        bins.forEach((v, i) => {
-          if (!v) return;
-          const weight = Math.log1p(v) / peak;
-          ctx.globalAlpha = alpha * (.5 + weight);
-          const h = 3 + weight * 7;
-          ctx.fillRect(i * 4, lane.y - h, 4, h * 2);
-        });
-        continue;
-      }
-      ctx.globalAlpha = route ? 1 : alpha;
-      if (route) ctx.fillStyle = lane.route.ink;
-      const row = boxes.filter(b => b.n.lane === lane.id);
-      for (const n of moments) {
-        if (named.has(n)) continue;
-        const cx = x(n.f);
-        // Keep a mark clear of opaque nameplates and of coincident dates.
-        const cy = route ? lane.route.at(n.f) : [0, 21, -20, 12, -12].map(d => lane.y + d).find(y =>
-          !row.some(b => (Math.abs(y - b.y) < 22 && cx > b.a - 4 && cx < b.b + 4) ||
-            (Math.abs(y - b.dotY) < 23 && Math.abs(cx - b.cx) < 23)) &&
-          !hits.some(h => Math.abs(h.x - cx) < 7 && Math.abs(h.y - y) < 7)) ?? lane.y + 21;
-        ctx.beginPath();
-        ctx.arc(cx, cy, route ? 4 : 2.5, 0, Math.PI * 2);
-        ctx.fill();
-        if (station) {
-          ctx.fillStyle = station;
-          ctx.beginPath();
-          ctx.arc(cx, cy, 2.5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = lane.route.ink;
-        }
-        hits.push({n, x:cx, y:cy});
-      }
+      path(connection(a, b, boxes, marks.width), 'tv-e tv-e-' + l.k + (l.d ? ' dis' : ''));
     }
   }
 
@@ -443,13 +405,16 @@
     }
     boxes.sort((a,b) => a.cx - b.cx);
     ticks();
-    background(boxes);
-    connections(boxes);
+    marks.width = width + PAD * 2;
+    marks.height = parseFloat(stage.style.height);
+    hits = tracing ? [] : background(marks, shown, boxes, visible, x, root.dataset.design, z, selected);
+    connections(boxes, related);
     canvas.classList.toggle('has-sel', !!selected);
     canvas.replaceChildren(...boxes.map(b => moment(b, related)));
     jumps();
     stage.classList.toggle('whole', z === 1);
-    const help = $('#tv-help'), instruction = z === 1 ? W.instruction : W.dragging;
+    const help = $('#tv-help'), instruction = z === 1 ? W.instruction :
+      latest() ? W.latest_help : W.dragging;
     if (help.textContent !== instruction) help.textContent = instruction;
     if (keep) focusNode(byId.get(keep));
     const range = W.scrub_text.replace('{a}', year(dateAt(left))).replace('{b}', right() >= .999999 ? W.today : year(dateAt(right())));
@@ -467,7 +432,12 @@
     const here = visible(n) ? n.f : left + .5 / z;
     pin.style.left = (100 * here) + '%';
     place.hidden = !n;
-    if (n) place.textContent = n.w + ' · ' + n.n;
+    if (n) {
+      const edge = n.links[0];
+      const example = !selected && related.size === 1 && W['verb_' + edge.k];
+      place.textContent = example ? example.replace('{a}', byId.get(edge.f).n).replace('{b}', byId.get(edge.t).n)
+                                  : n.w + ' · ' + n.n;
+    }
     level.textContent = digits(+z.toFixed(z < 10 ? 1 : 0)) + '×';
     zoomIn.disabled = atLimit();
   }
@@ -601,12 +571,14 @@
   // Frame a crowded selection once. Saved windows and subsequent pans win.
   function frameSelection() {
     const group = [selected, ...relationships()].filter(n =>
-      visible(n) && (!subject || n.lane === subject)).sort((a,b) => a.f - b.f);
-    if (!group.some((n,i) => i && n.lane === group[i-1].lane && x(n.f) - x(group[i-1].f) <
-        Math.max(textWidth(n.n, fonts.name), textWidth(group[i-1].n, fonts.name)) + 32)) return;
+      !subject || n.lane === subject).sort((a,b) => a.f - b.f);
+    if (group.length < 2) return;
+    const outside = group.some(n => !visible(n));
+    if (!outside && !group.some((n,i) => group.slice(0,i).some(m => n.lane === m.lane &&
+        x(n.f) - x(m.f) < Math.max(textWidth(n.n, fonts.name), textWidth(m.n, fonts.name)) + 32))) return;
     const a = group[0].f, b = group.at(-1).f;
-    const span = Math.max((b - a) * 1.24, .001);
-    if (span >= 1 / z || atLimit()) return;
+    const span = Math.min(1, Math.max((b - a) * 1.24, .001));
+    if (!outside && (span >= 1 / z || atLimit())) return;
     const target = clamp((a + b - span) / 2, 0, 1 - span);
     const from = left, size = 1 / z;
     let start;
@@ -639,10 +611,12 @@
     } else {
       const btn = canvas.querySelector('[aria-pressed=true]');
       if (!btn) return;
-      const rect = btn.getBoundingClientRect();
       const bottom = card.getBoundingClientRect().top - 12;
+      const branch = stage.getBoundingClientRect();
+      const fit = tracing && branch.height <= bottom - 70;
+      const rect = fit ? branch : btn.getBoundingClientRect();
       if (rect.bottom > bottom || rect.top < 70) {
-        window.scrollBy({top: rect.top - Math.max(70, (bottom + 26) / 2),
+        window.scrollBy({top: rect.top - Math.max(70, (bottom + 70 - rect.height) / 2),
                          behavior: reduce.matches ? 'instant' : 'smooth'});
       }
     }
@@ -669,8 +643,28 @@
       const byline = element('p', 'tv-where', [old.textContent, selected.place].filter(Boolean).join(' · '));
       body.querySelector('.tv-where')?.remove();
       old.replaceWith(heading, byline);
-      const related = body.querySelector('.tv-rel');
-      if (related) byline.after(related);
+      // Offer the next steps before the full account. Keep the original
+      // sentences with their qualifications in the reading below.
+      if (W.forward && selected.links.length && !stress) {
+        const links = element('div', 'tv-follow');
+        const peers = [...relationships()].sort((a,b) => a.y - b.y);
+        for (const [label, sign] of [[W.forward, 1], [W.same, 0], [W.back, -1]]) {
+          const group = peers.filter(n => Math.sign(n.y - selected.y) === sign);
+          if (!group.length) continue;
+          const row = element('div', 'tv-steps');
+          row.append(element('strong', '', label));
+          for (const n of group) {
+            const disputed = selected.links.some(l => l.d && (l.f === n.id || l.t === n.id));
+            const name = n.n + ' · ' + n.w + (disputed ? ' · ' + W.disputed : '');
+            button(row, 'tv-step', name, name, () => choose(n)).dir = 'auto';
+          }
+          links.append(row);
+        }
+        byline.after(links);
+      } else {
+        const related = body.querySelector('.tv-rel');
+        if (related) byline.after(related);
+      }
     } else {
       body.append(heading, element('p', '', selected.w));
     }
@@ -718,6 +712,9 @@
     focusNode(n);
   }
   function jumpTo(end) {
+    if (end && !subject && !stress && W.latest_help) {
+      setWindow(1, 1 / latestSpan());
+    }
     preview(end ? sequence().at(-1) : sequence()[0]);
   }
   $('.tv-first').addEventListener('click', () => jumpTo(false));
@@ -743,12 +740,12 @@
   let start, dragged = false;
   function sample() {
     const [a, b = a] = pointers.values();
-    return {mid: (a.x + b.x) / 2, span: Math.hypot(a.x - b.x, a.y - b.y)};
+    return {mid: (a.x + b.x) / 2, y: a.y, span: Math.hypot(a.x - b.x, a.y - b.y)};
   }
   function rebase() {
-    const {mid, span} = sample();
+    const {mid, y, span} = sample();
     const origin = plot.getBoundingClientRect().left + PAD;
-    start = {mid, span, origin, z, anchor: left + (mid - origin) / (width * z)};
+    start = {mid, y, span, origin, z, anchor: left + (mid - origin) / (width * z)};
   }
   stage.addEventListener('pointerdown', e => {
     if (e.button !== 0 || pointers.size >= 2 || e.target.closest('.tv-jump')) return;
@@ -768,7 +765,14 @@
     if (!pointers.has(e.pointerId)) return;
     pointers.set(e.pointerId, {x: e.clientX, y: e.clientY});
     const {mid, span} = sample();
-    if (!dragged && Math.abs(mid - start.mid) < 4) return;
+    if (!dragged) {
+      const dx = Math.abs(mid - start.mid);
+      if (e.pointerType === 'touch' && Math.abs(e.clientY - start.y) > Math.max(7, dx)) {
+        start.vertical = true;
+        stopMotion();
+      }
+      if (start.vertical || dx < (e.pointerType === 'touch' ? 8 : 4)) return;
+    }
     if (!stage.hasPointerCapture(e.pointerId)) stage.setPointerCapture(e.pointerId);
     dragged = true;
     stage.classList.add('dragging');
@@ -784,6 +788,7 @@
   });
   function release(e) {
     if (!pointers.delete(e.pointerId)) return;
+    if (start.vertical || e.type === 'pointercancel') dragged = true;
     if (pointers.size) rebase();
     else {
       stage.classList.remove('dragging');
@@ -855,21 +860,24 @@
   let grab;
   const rulerX = e => (e.clientX - ruler.getBoundingClientRect().left) / ruler.clientWidth;
   ruler.addEventListener('pointerdown', e => {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || grab) return;
     ruler.setPointerCapture(e.pointerId);
     const f = rulerX(e);
-    if (z === 1) {
-      grab = .25;
-      windowAt(f - grab, 2, true);
-      return;
-    }
-    grab = e.target === slider ? f - left : .5 / z;
-    windowAt(f - grab, z, true);
+    grab = {id:e.pointerId, x:e.clientX, y:e.clientY, zoom:z === 1 ? 2 : z,
+      offset:z === 1 ? .25 : e.target === slider ? f - left : .5 / z};
   });
-  ruler.addEventListener('pointermove', e => {
-    if (ruler.hasPointerCapture(e.pointerId)) windowAt(rulerX(e) - grab, z, true);
-  });
-  ruler.addEventListener('pointerup', save);
+  function scrub(e, end) {
+    if (grab?.id !== e.pointerId) return;
+    const dx = Math.abs(e.clientX - grab.x);
+    if (!grab.moved && Math.abs(e.clientY - grab.y) > Math.max(7, dx)) grab = null;
+    if (!grab || (!end && !grab.moved && dx < 5)) return;
+    grab.moved = true;
+    windowAt(rulerX(e) - grab.offset, grab.zoom, !end);
+    if (end) grab = null;
+  }
+  ruler.addEventListener('pointermove', e => scrub(e, false));
+  ruler.addEventListener('pointerup', e => scrub(e, true));
+  ruler.addEventListener('pointercancel', () => { grab = null; });
 
   function arrow(n, key) {
     const forward = key === 'ArrowRight' || key === 'ArrowDown';
