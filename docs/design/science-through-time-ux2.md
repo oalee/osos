@@ -116,7 +116,7 @@ are unsupported. The additional layout checks covered 320, 375, 390, 768,
 1024, 1366 and 1920 pixels. Native touch, the complete site shell and modern
 browser paint timings still need Fable’s browser pass.
 
-## Current interaction · TIME-UX-04
+## Free exploration · TIME-UX-04 with TIME-DATA-03
 
 Start at [/en/science-through-time/](/en/science-through-time/) for Lanes.
 **Try another design** and **Versions** still offer Tree, Lanes and Metro.
@@ -126,16 +126,15 @@ The dated list still contains every account, source and link without JavaScript.
 
 ### A short walk through the map
 
-1. At **All time**, find the Babylonian tablets on the left and the 2015
-   replication study on the right. These are the bounds of this collection.
-   **Today** leads to work and questions that are still open. The data still
-   has 65 dated moments and 23 documented connections.
+1. At **All time**, find the Uruk tablets on the left and **An early galaxy**
+   on the right. **Today** leads to work and questions that are still open.
+   The English graph now has 157 dated moments and 111 documented connections.
 2. The opening example highlights al-Biruni and his connection to Ibn Sina.
    Choose the name or the date below the strip to read the account. The card
    puts links and qualifications just after the name and place. Follow a
    linked name to move to its account. The subject changes if needed.
-3. Pick **Earth** from the subject menu. Use **Latest** to find sea-floor
-   spreading. Press Enter to open it and follow its connection to Wegener.
+3. Pick **Earth** from the subject menu. Use **Latest** to find magnetic
+   north. Press Enter to open it and follow its connection to Gilbert.
    **Earliest** and **Latest** work within the selected subject. **All time**
    resets the window and closes the card while keeping the subject.
 4. Use **+** and **−** to change the scale. The date range above the plot,
@@ -214,9 +213,90 @@ build remain unverified. The opt-in Playwright drivers are
 existing offline Docker image. Set TIME_SHOTS to a writable review
 directory to save screenshots. No new translations were added.
 
+## Guided reading · TIME-STORY
+
+On an English trial build, select **Story** next to **Map** and **List**.
+The same reading is available in **Try another design** and **Versions**
+at `/en/science-through-time/design/story/`. It starts with a question
+about a circle. On a wide screen choose another story from the left.
+On a phone tap the story title to see the choices.
+
+| Story | What the reader follows |
+| --- | --- |
+| From counting to computers | Five steps from an Egyptian rule for area through bounds for π to the problem of storing 100 trillion digits. |
+| How we learned the Earth moves | Four steps from Ptolemy’s successful predictions to a moving Earth, the orbit of Mars and Newton’s explanation. |
+| Germs and medicine | Three steps from the risks of variolation to Jenner’s use of cowpox and the campaign to eradicate smallpox. |
+| How science learned to check itself | Five steps from publishing reports to choosing papers, asking specialists, reviewing plans and trying to repeat experiments. |
+
+Try **How we learned the Earth moves**. Choose **Next** twice. At Kepler,
+the paragraph explains what he did with Brahe’s observations. Open
+**Sources and connections** for the evidence about Kepler and his connection
+to Copernicus. Choose **Explore map** to open Kepler’s ordinary card. From
+there follow a different connection, close the card, zoom or change subject.
+The explicit Lanes address works even if the design switcher remembers Story.
+
+### Reading the path
+
+- Dates run left to right. Each pair of consecutive stops gets equal room,
+  even across very different time gaps. Within each gap, the grey dots are
+  other dated moments, placed by year on the same six subject rows as Lanes.
+  The compact view keeps the dates. Full names on the buttons remain
+  available to assistive technology. A ring marks the current step. The
+  line fills in behind it and stays dashed ahead.
+- Select a stop or use **Back**, **Next**, Left and Right. Home and End go
+  to the limits of this story. The final step offers **Replay**. Escape
+  closes an open story chooser or follows **Explore map**. Shortcuts leave
+  the site header and evidence disclosure alone. A status region announces
+  the step, date, heading and paragraph.
+- The address follows the selection without adding a browser history entry
+  per step. A shared moment such as `#at=kepler` opens at that step. A
+  moment outside the four readings opens the first story. The design
+  switcher carries the active moment back to any free map.
+- Without scripts the four ordered readings, disclosures, links to the
+  corresponding dated entries and **All dates** still work. The free maps
+  retain their complete list. Story loads its own small client and styles
+  only on its route. It needs no new service, storage or account.
+
+### Editing and verification
+
+`site/map/history.yml` holds the English headings and paragraphs under
+`stories.en`. Each step points to an existing moment. The builder checks
+strictly increasing dates and a direct, sourced graph link for each move.
+Dates, places, names, link notes and source addresses come from the graph.
+The first step cites its moment. Later steps combine the moment and incoming
+link sources. A shared problem across centuries does not establish that one
+author read another. The English build has no alternate link to an
+untranslated Story. The other language retains its existing three trials.
+
+With Node on PATH or set in `NODE`, run the four commands under **Offline
+verification** above, then `python3 -B tests/test_time_story.py` and
+`python3 -B tests/test_a11y_keyboard.py`. The story tests exercise both
+switch states, missing links and dates, escaped text, source access without
+scripts, keyboard navigation, focus, URL restoration and all 17 exits to
+Lanes at two widths.
+
+### Screenshot critique and revisions
+
+I reviewed English screenshots at 375 × 812 and 1366 × 900 in memory.
+The sandbox blocked creation of the sibling scratch directory. The captures
+used Qt WebKit with local fonts, transpiled JavaScript, an offline header
+and compatibility shims for newer CSS, DOM and browser APIs.
+
+| Pass | Finding and response |
+| --- | --- |
+| Baseline | The phone repeated the title. The first marker covered part of BCE, and Next fell below the screen. The desktop controls moved as the paragraph changed length. |
+| First revision | Giving dates their own space and putting the controls directly under the map fixed the collision and the moving controls. A highlight layer hid the active point. The longest title clipped in a narrow native selector. |
+| Second revision | The tint now sits behind the ring, the phone chooser wraps, and the final button reads Replay. Both widths showed the controls and current stop. Layout checks covered all 17 steps in light and dark at 320, 375, 768, 980, 981, 1024 and 1366 px. |
+
+For the remaining Chromium check, `python3 -B tests/test_time_story.py --browser`
+uses existing Playwright, intercepts requests with local fixtures and writes
+the first and last steps at both review widths to the sibling
+`osos-scratch-time-story` directory. No screenshots are retained from this
+review. Native touch and screen reader behavior still need review.
+
 ## Decisions for the author
 
-The existing build gate `OSOS_TIME_VIEW` remains off by default. Keep
-Lanes as the default trial pending review of the three designs. The
-author can decide whether to promote another design after reviewing the
-interaction and historical sources. No paid dependency or new service.
+Both build switches default to off. For a private English trial set
+`OSOS_TIME_VIEW=1` and `OSOS_TIME_STORY=1` together. Keep Lanes as the
+default and review the readings and their historical evidence before
+enabling Story for readers. No paid dependency or new service.
