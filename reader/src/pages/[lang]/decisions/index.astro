@@ -1,6 +1,9 @@
 ---
 // /decisions/ is the index of records (docs/UX.md M2): short intro, search and filters, one compact row per record linking its own page.
 // Works without scripts (every record is listed with a link). Old anchors (#d-012) are sent to the record page by a small script.
+import { timeline } from '../../../lib/decision-list.mjs';
+import DecisionBrief from '../../../components/DecisionBrief.astro';
+import { items } from '../../../lib/data.mjs';
 import { reasonsFor } from '../../../lib/decision-reasons.mjs';
 import Base from '../../../layouts/Base.astro';
 import { publicComments, recordList, recHref, byId, LANGS, pageTitle, recBlocksFa } from '../../../lib/data.mjs';
@@ -11,11 +14,14 @@ const { lang } = Astro.props;
 const T = ui(lang), R = T.rec, X = R.ix;
 const fa = lang === 'fa';
 const L = (p) => `/${lang}/${p}/`;
+const C = T.log;
+const rows = fa ? recordList : timeline(recordList, items.filter(i => i.kind === 'exploration'), C);
 const scopes = [...new Set(recordList.map((r) => r.scope))].sort((a, b) => (a === 'osos' ? -1 : b === 'osos' ? 1 : a.localeCompare(b)));
-const scopeTitle = (s) => (s === 'osos' ? 'OSOS' : byId.get(s)?.title || s);
+const scopeTitle = (s) => (s === 'osos' ? 'OSOS' : byId.get(s)?.title || (fa ? s : C.project));
 const norm = (t) => t.toLowerCase().replace(/[^a-z0-9؀-ۿ]+/g, '');
-const kinds = ['Q', 'P', 'I', 'D'];
-const statuses = [...new Set(recordList.map((r) => r.status))].sort();
+const kinds = fa ? ['Q', 'P', 'I', 'D'] : ['D', 'Q', 'P', 'I', 'E'];
+const areas = [...new Set(rows.map(r => r.audience).filter(Boolean))];
+const statuses = [...new Set(rows.map((r) => r.status))].sort();
 const anchorMap = Object.fromEntries(recordList.map((r) => [r.anchor, recHref(r.id, lang)]));
 const nTech = recordList.filter((r) => r.audience === 'technical').length;
 const discussion = T.decisionDiscussion;
@@ -34,33 +40,37 @@ const faRow = (r) => {
   return { title: hasFa(t) ? t : r.title, summary: hasFa(sm) ? sm : r.summary, rtl: hasFa(t) || hasFa(sm), tfa: hasFa(t), sfa: hasFa(sm) };
 };
 ---
-<Base title={title} lang={lang} desc={X.intro.slice(0, 160)} place="records" slug="decisions" path="/decisions/">
+<Base title={title} lang={lang} desc={(fa ? X.intro : C.intro).slice(0, 160)} place="records" slug="decisions" path="/decisions/">
   <main id="main" data-pagefind-body>
     <span hidden data-pagefind-filter="kind:page"></span><span hidden data-pagefind-meta={`title:${title}`}></span>
     <div>
-    <h1>{fa ? X.h1 : 'Ideas, questions and decisions'}</h1>
-    <p class="ixintro">{X.intro} <a href="#expl">{X.expl}</a></p>
+    <h1>{X.h1}</h1>
+    <p class="ixintro">{fa ? X.intro : C.intro} <a href="#expl">{X.expl}</a></p>
     <p class="testnote">{X.noteTesting}</p>
 
-    <form class="ixfilter" id="ixf" role="search" aria-label={X.filters} onsubmit="return false" data-pagefind-ignore>
-      <label class="sr" for="ixq">{X.search}</label>
-      <input id="ixq" type="search" placeholder={X.search} autocomplete="off" />
+    <form class="ixfilter" id="ixf" hidden role="search" aria-label={X.filters} onsubmit="return false" data-pagefind-ignore>
+      <label class="sr" for="ixq">{fa ? X.search : C.search}</label>
+      <input id="ixq" type="search" placeholder={fa ? X.search : C.search} autocomplete="off" />
       <div class="ixsel">
-        <label>{X.kind}<select id="ixk"><option value="">{X.all}</option>{kinds.map((k) => <option value={k}>{k} {R.kind[k]}</option>)}</select></label>
+        {!fa && <label>{C.area}<select id="ixa"><option value="">{X.all}</option>{areas.map(a => <option value={a}>{R.aud[a]}</option>)}</select></label>}
+        <label>{X.kind}<select id="ixk"><option value="">{X.all}</option>{kinds.map((k) => <option value={k}>{fa ? k + ' ' : ''}{k === 'E' ? C.trial : R.kind[k]}</option>)}</select></label>
         <label>{X.status}<select id="ixs"><option value="">{X.all}</option>{statuses.map((s) => <option value={s}>{s}</option>)}</select></label>
         <label>{X.scope}<select id="ixp"><option value="">{X.all}</option>{scopes.map((s) => <option value={s}>{scopeTitle(s)}</option>)}</select></label>
       </div>
-      <label class="ixtech"><input type="checkbox" id="ixt" /> {X.tech} ({nTech})</label>
-      <p class="more" id="ixn" role="status" aria-live="polite">{recordList.length} {fa ? '' : 'records'}</p>
+      {fa && <label class="ixtech"><input type="checkbox" id="ixt" /> {X.tech} ({nTech})</label>}
+      {!fa && <button class="btn" type="button" id="ixclear">{C.reset}</button>}
+      <p class="more" id="ixn" role="status" aria-live="polite">{rows.length}</p>
     </form>
 
-    {scopes.map((s) => <section class="ixgrp" id={`project-${s}`} data-scope-sec={s}>
-      <h2>{scopeTitle(s)}</h2>
+    {(fa ? scopes : ['osos']).map((s) => <section class="ixgrp" id={`project-${s}`} data-scope-sec={s}>
+      <h2>{fa ? scopeTitle(s) : C.newest}</h2>
       <ul class="ixlist">
-        {recordList.filter((r) => r.scope === s).map((r0) => { const r = { ...r0, ...faRow(r0) }; return <li id={r.id === 'osos/D-038' ? 'opening-writing' : undefined} class="ixrow" data-aud={r.audience} data-kind={r.letter} data-status={r.status} data-scope={r.scope} data-q={norm(`${r.id} ${r.display_id} ${r0.title} ${r0.summary} ${r.title} ${r.summary}`)}>
-          <a href={recHref(r.id, lang)}><span class="rid" dir="ltr">{r.id.split('/')[1]}</span> <b lang={r.tfa ? 'fa' : undefined} dir={r.tfa ? 'rtl' : undefined}>{r.title}</b></a>
-          <span class="ixm"><span class={`rbadge ${/^(accepted|answered|done|decided)/.test(r.status) ? 'ok' : /^(open|proposed|drafted)/.test(r.status) ? 'open' : 'other'}`}>{r.status}</span> <span class="more"><time datetime={r.date}>{r.date}</time></span>{r.audience === 'technical' && <span class="abadge technical">{R.aud.technical}</span>}</span>
-          <span class="ixs more" lang={r.sfa ? 'fa' : undefined} dir={r.sfa ? 'rtl' : undefined} style={r.sfa ? 'display:block;text-align:right' : ''}>{r.summary}</span>
+        {rows.filter((r) => !fa || r.scope === s).map((r0) => { const r = { ...r0, ...(fa ? faRow(r0) : {}) }; return <li id={r.id === 'osos/D-038' ? 'opening-writing' : undefined} class="ixrow" data-aud={r.audience} data-kind={r.letter} data-status={r.status} data-scope={r.scope} data-q={fa ? norm(`${r.id} ${r.display_id} ${r0.title} ${r0.summary} ${r.title} ${r.summary}`) : undefined}>
+          {!fa && <div class="more">{r.letter === 'E' ? C.trial : R.kind[r.letter]} · {R.aud[r.audience]} · {scopeTitle(r.scope)}</div>}
+          <a href={r.letter === 'E' ? L('explorations') + '#' + r.anchor : recHref(r.id, lang)}>{fa && <span class="rid" dir="ltr">{r.id.split('/')[1]}</span>} <b lang={r.tfa ? 'fa' : undefined} dir={r.tfa ? 'rtl' : undefined}>{r.title}</b></a>
+          <span class="ixm"><span class={`rbadge ${/^(accepted|answered|done|decided)/.test(r.status) ? 'ok' : /^(open|proposed|drafted)/.test(r.status) ? 'open' : 'other'}`}>{r.status}</span> <span class="more"><time datetime={r.date}>{r.date}</time></span>{fa && r.audience === 'technical' && <span class="abadge technical">{R.aud.technical}</span>}</span>
+          {!fa && r.letter === 'D' ? <DecisionBrief r={r} copy={C} /> : <span class="ixs more" lang={r.sfa ? 'fa' : undefined} dir={r.sfa ? 'rtl' : undefined} style={r.sfa ? 'display:block;text-align:right' : ''}>{r.summary}</span>}
+          {!fa && r.letter === "E" && r.reason && <details><summary>{C.why}</summary><p>{r.reason}</p></details>}
           {!fa && r.id === 'osos/D-038' && <section lang="en" dir="ltr">
             <h3>{discussion.title}</h3>
             {openingReasons.map(({side, text}) =>
@@ -80,32 +90,53 @@ const faRow = (r) => {
     <span id="explorations-log"></span>
     </div>
   </main>
-  <script is:inline define:vars={{ anchorMap, nTotal: recordList.length, shownTpl: X.shown, fa }}>
+  <script is:inline define:vars={{ anchorMap, nTotal: rows.length, shownTpl: X.shown, fa }}>
     (function () {
       var h = decodeURIComponent((location.hash || '').slice(1)).toLowerCase();
       if (h && anchorMap[h]) { location.replace(anchorMap[h]); return; }
       var $ = function (i) { return document.getElementById(i); };
       var rows = [].slice.call(document.querySelectorAll('.ixrow')), secs = [].slice.call(document.querySelectorAll('.ixgrp'));
-      var q = $('ixq'), k = $('ixk'), s = $('ixs'), p = $('ixp'), t = $('ixt'), n = $('ixn'), none = $('ixnone');
+      var area = $('ixa'), q = $('ixq'), k = $('ixk'), s = $('ixs'), p = $('ixp'), t = $('ixt'), n = $('ixn'), none = $('ixnone');
       var norm = function (x) { return x.toLowerCase().replace(/[^a-z0-9؀-ۿ]+/g, ''); };
+      if (!fa) rows.forEach(function (row) { row.dataset.q = norm(row.textContent); });
       var apply = function () {
         var qq = norm(q.value), shown = 0;
+        var terms = fa ? [qq] : q.value.split(/\s+/).map(norm).filter(Boolean);
         rows.forEach(function (r) {
-          var d = r.dataset, ok = (!qq || d.q.indexOf(qq) >= 0) && (!k.value || d.kind === k.value) && (!s.value || d.status === s.value) && (!p.value || d.scope === p.value) && (t.checked || d.aud !== 'technical' || (qq && d.q.indexOf(qq) >= 0 && /^[a-z]\d/.test(qq)));
+          var d = r.dataset, ok = terms.every(function (term) { return d.q.indexOf(term) >= 0; }) && (!k.value || d.kind === k.value) && (!s.value || d.status === s.value) && (!p.value || d.scope === p.value) && (!area || !area.value || d.aud === area.value) && (!fa || t.checked || d.aud !== 'technical' || (qq && d.q.indexOf(qq) >= 0 && /^[a-z]\d/.test(qq)));
           r.hidden = !ok; if (ok) shown++;
         });
         secs.forEach(function (c) { c.hidden = !c.querySelector('.ixrow:not([hidden])'); });
         none.hidden = shown > 0;
         n.textContent = shownTpl.replace('{n}', shown).replace('{m}', nTotal);
-        try { var u = new URL(location.href); u.hash = ''; var sp = new URLSearchParams(); if (q.value) sp.set('q', q.value); if (k.value) sp.set('kind', k.value); if (s.value) sp.set('status', s.value); if (p.value) sp.set('scope', p.value); if (t.checked) sp.set('tech', '1'); history.replaceState(null, '', location.pathname + (sp.toString() ? '?' + sp : '') + location.hash); } catch (e) {}
+        try { var u = new URL(location.href); u.hash = ''; var sp = new URLSearchParams(); if (q.value) sp.set('q', q.value); if (k.value) sp.set('kind', k.value); if (s.value) sp.set('status', s.value); if (p.value) sp.set('scope', p.value); if (area && area.value) sp.set('area', area.value); if (t && t.checked) sp.set('tech', '1'); history.replaceState(null, '', location.pathname + (sp.toString() ? '?' + sp : '') + location.hash); } catch (e) {}
       };
       var sp = new URLSearchParams(location.search);
-      q.value = sp.get('q') || ''; k.value = sp.get('kind') || ''; s.value = sp.get('status') || ''; p.value = sp.get('scope') || ''; t.checked = sp.get('tech') === '1';
-      if (h === 'project-osos-engineering') { t.checked = true; }
-      [q, k, s, p, t].forEach(function (e) { e.addEventListener('input', apply); e.addEventListener('change', apply); });
+      q.value = sp.get('q') || ''; k.value = sp.get('kind') || ''; s.value = sp.get('status') || ''; p.value = sp.get('scope') || ''; if (t) t.checked = sp.get('tech') === '1';
+      if (area) {
+        area.value = sp.get('area') || '';
+        $('ixclear').addEventListener('click', function () {
+          q.value = k.value = s.value = p.value = area.value = '';
+          apply(); q.focus();
+        });
+      }
+      $('ixf').hidden = false;
+      if (!fa && (h === 'project-wlf' || h === 'project-wlf-propaganda')) p.value = 'wlf-propaganda';
+      if (h === 'project-osos-engineering') { if (t) t.checked = true; else area.value = 'technical'; }
+      [q, k, s, p, t || area].forEach(function (e) { e.addEventListener('input', apply); e.addEventListener('change', apply); });
       apply();
       if (h === 'project-osos-engineering') { var el = $('project-osos'); if (el) el.scrollIntoView(); }
     })();
     window.addEventListener('hashchange', function () { var h = decodeURIComponent(location.hash.slice(1)).toLowerCase(); if (anchorMap[h]) location.replace(anchorMap[h]); });
   </script>
 </Base>
+<style>
+  :global(html[lang=en]) .ixsel label { min-width:0; flex:1 1 20%; }
+  :global(html[lang=en]) .ixsel select, #ixclear { min-height:44px; }
+  :global(html[lang=en]) .ixrow { padding-block:1rem; overflow-wrap:anywhere; }
+  :global(html[lang=en]) .ixrow > a { font-size:1.12rem; }
+  :global(html[lang=en]) .ixs { white-space:normal; }
+  @media (max-width: 540px) {
+    :global(html[lang=en]) .ixsel label { flex-basis:45%; }
+  }
+</style>

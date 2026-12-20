@@ -1,0 +1,17 @@
+---
+import { SITE, historyUrl, byId } from '../lib/data.mjs';
+const { r, copy: C } = Astro.props;
+const forge = process.env.FORGE_BASE || SITE + '/git';
+---
+<div class="brief">
+  <p><strong>{r.status === 'proposed' ? C.proposed : C.choice}</strong> {r.change}</p>
+  <p><strong>{C.why}</strong> {r.reason || C.missing}</p>
+  <p><strong>{C.person}</strong> {r.who}</p>
+  {r.revision && <a href={forge + '/osos/osos/commit/' + r.revision}>{C.revision}</a>}
+  <a href={historyUrl(byId.get(r.id))}>{C.versions}</a>
+</div>
+<style>
+  .brief p { margin:.45rem 0; }
+  .brief strong { padding-inline-end:.25em; }
+  .brief a { display:block; width:fit-content; padding-block:.4rem; text-decoration:underline; }
+</style>
