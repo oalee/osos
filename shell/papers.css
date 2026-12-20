@@ -88,6 +88,7 @@ html[data-theme=dark] .rp-page{color-scheme:dark;background:#122326;color:#f2efe
 .rp-index .rp-abstract{margin-block:.45rem .8rem;font-size:1.02rem;max-inline-size:68ch}
 .rp-index .rp-version>span{display:block;color:inherit}
 .rp-index .rp-version{padding-block:.25rem}
+.rp-index .rp-draft{display:inline-flex;align-items:center;min-block-size:44px;font-weight:650;text-decoration-thickness:2px}
 .rp-index .rp-tabs{border-block:1px solid var(--rp-rule);margin-block:1.5rem .7rem}
 .rp-paper .rp-hub{margin:0 0 1.6rem}
 .rp-paper #paper-versions{align-items:center;gap:0 16px;border-block-end:1px solid var(--rp-rule);padding-block:.5rem;color:var(--rp-muted)}
@@ -101,6 +102,7 @@ html[data-theme=dark] .rp-page{color-scheme:dark;background:#122326;color:#f2efe
 .rp-paper .rp-work{border-block:1px solid var(--rp-rule);gap:0 16px;align-items:center;padding-block:.4rem}
 .rp-paper .rp-work a[aria-current]{color:var(--rp-link);background:var(--rp-tint);border:1px solid currentColor;box-shadow:none;padding-inline:.85rem;border-radius:.35rem;box-sizing:border-box}
 .rp-paper .rp-work a[aria-current]:hover{background:var(--ol-accent-bg)}
+.rp-paper .rp-work>a:not([aria-current]){text-decoration:underline}
 .rp-paper .rp-work summary{min-block-size:44px;box-sizing:border-box;color:var(--rp-link)}
 .rp-paper .rp-work details[open]{flex-basis:100%}
 .rp-activity>div{display:flex;gap:.35rem 1rem;flex-wrap:wrap}
@@ -132,6 +134,7 @@ html[data-theme=dark] .rp-page{color-scheme:dark;background:#122326;color:#f2efe
 .rp-paper .rp-choices :is(.pb-report,.pb-jump){white-space:normal;margin:0;font:inherit;min-block-size:44px}
 .rp-sr{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
 @media (max-width:42rem){
+  .rp-paper .rp-work:has(>a+a)>a{flex:1 0 46%;justify-content:center}
   .rp-index .rp-version>span,.rp-paper #paper-versions>span{flex-basis:100%}
   .rp-paper .rp-work,.rp-paper #paper-versions,.rp-paper #reading .rp-note,.rp-index .rp-note{column-gap:.8rem}
   .rp-paper .rp-work,.rp-paper #paper-versions{font-size:.9rem}
