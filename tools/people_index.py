@@ -240,7 +240,7 @@ def directory(emit, lang, members, science, timeline):
              (agent_url, t("AI agents", "عامل‌های هوش مصنوعی"), len(agents)),
              (base+"#science", w["title"], len(science["people"]))]
     def switch(selected):
-        return '<nav class="item-nav">' + "".join(
+        return f'<nav class="item-nav" aria-label="{e(items.label(lang,"Browse"))}">' + "".join(
             f'<a href="{url}"'+(' aria-current="page"' if i == selected else '')+
             f'>{e(title)} {items.number(count, lang)}</a>' for i, (url, title, count) in enumerate(kinds))+"</nav>"
 
@@ -319,7 +319,7 @@ def lists(emit, lang, base, title, heading, rows, keys, default, choices, *,
             count = "" if key == "overview" else f" <span>{number(len(by_tab[key]))}</span>"
             current = ' aria-current="page"' if key == tab else ""
             navigation += f'<a data-tab="{key}" href="{urls[key]}"{current}>{tabs[key]}{count}</a>'
-        top = heading+f'<nav class="item-tabs">{navigation}</nav>'+controls
+        top = heading+f'<nav class="item-tabs" aria-label="{e(title)}">{navigation}</nav>'+controls
         if caption:
             top += '<p class="selection">'+e(caption)+" "+items.anchor(urls[tab], tr("Clear filters"))+"</p>"
         if overview:
@@ -335,7 +335,7 @@ def lists(emit, lang, base, title, heading, rows, keys, default, choices, *,
             copy = f'<button hidden class="copy">{tr("Copy link to this view")}</button>'
             nav = items.pages_nav(n, (total+items.SIZE-1)//items.SIZE, page, lang)
             attrs = f'data-base="{base}" data-query="{e(query)}" data-scoped' if rows else ""
-            body = (f'<div id="members" {attrs}>{top}<div class="item-total" data-search-ignore><span role="status">{shown}</span>'
+            body = (f'<div id="members" {attrs}>{top}<div class="item-total" data-search-ignore><span role="status" tabindex="-1">{shown}</span>'
                     f'{extra}{copy}</div><ol class="item-list" data-search-ignore start="{start+1}">{chunk}</ol>'
                     f'<div id="paging">{nav}</div></div>')
             if timeline and page(n) == base:

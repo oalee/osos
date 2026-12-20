@@ -133,10 +133,10 @@ def timeline(lg, d):
     reset = f'<li hidden><a class="pall" href="#science">{e(people_index.labels(lg)["all"])}</a></li>'
     status = (f'<p class="prange" tabindex="-1" role="status" data-range="{tr("{a} to {b} of {n}")}" '
               f'data-empty="{tr("Nothing matches these filters.")}"></p>')
-    pager = (f'<nav class="item-pages" hidden><button type="button">{tr("Previous")}</button>'
+    pager = (f'<nav class="item-pages" hidden aria-label="{e(W["contributions"])}"><button type="button">{tr("Previous")}</button>'
              f'<button type="button">{tr("Next")}</button></nav>')
     return ('<h1 class="ol-h1">%s</h1><p class="lead ol-lead">%s</p>'
-            '%s<nav aria-label="%s"><p class="pjump">%s</p><ul class="pchips">%s</ul></nav>'
+            '%s<nav aria-label="%s"><h2 class="pjump">%s</h2><ul class="pchips">%s</ul></nav>'
             '%s<ol class="plist" aria-label="%s">%s</ol>%s<p class="lhonest">%s</p>'
             '<script defer src="/assets/osos-people.js"></script>'
             % (e(W["title"]), e(W["lead"]), names_index(lg, W, d)+controls, e(W["pick_year"]), e(W["jump"]), reset+chips, status,

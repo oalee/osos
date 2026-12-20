@@ -370,10 +370,20 @@
         },180)
       }
     }
-    sheet.onclose=()=>form.insertBefore(options,$('.item-map'))
-    document.addEventListener('click',e=>{
+    // Desktop menus float above the next field. Close them on keyboard exit too.
+    const closeOutside=e=>{
       if (!sheet.open) for (const d of options.querySelectorAll('details[open]')) if (!d.contains(e.target)) d.open=false
+    }
+    document.addEventListener('focusin',closeOutside)
+    options.addEventListener('keydown',e=>{
+      const menu=e.target.closest('details[open]')
+      if (e.key!=='Escape' || !menu || sheet.open) return
+      e.preventDefault()
+      menu.open=false
+      menu.querySelector('summary').focus()
     })
+    sheet.onclose=()=>form.insertBefore(options,$('.item-map'))
+    document.addEventListener('click',closeOutside)
   }
   function categories(q) {
     const results=[]
@@ -652,6 +662,7 @@
     nav.replaceChildren()
     if (pages>1) {
       const pager=el('nav','item-pages')
+      pager.setAttribute('aria-label',tr('Previous')+' · '+tr('Next'))
       const add=(n,text)=>{
         const a=link(address(changed('page',n===1?'':n)),text)
         if (n===page) a.setAttribute('aria-current','page')
@@ -779,7 +790,7 @@
       } else if (a.closest('.item-pages,.item-jump')) {
         e.preventDefault()
         navigate(a.pathname===base?new URLSearchParams(a.search):changed('page',a.pathname.match(/\/page\/(\d+)/)?.[1]))
-        $('.item-tabs').scrollIntoView()
+        $('.item-total span').focus()
       } else if (a.matches('.item-map')) {
         e.preventDefault()
         navigate(changed('map',p.has('map')?'':'1'))

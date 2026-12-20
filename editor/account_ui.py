@@ -771,7 +771,7 @@ def page(request, route, store, api_error):
                 body += "<p>" + link("errors", t("Paper error reports")) + "</p>"
             body += '<p><a href="/en/contribute/">' + t("Find ways to contribute") + '</a></p>'
         body += '<p>' + t("Profile address") + ' · ' + marked(user["account"], user["test"], False, t) + '</p>'
-        body += ('<nav class="sections"><a href="#profile">' + t("Profile") +
+        body += (f'<nav class="sections" aria-label="{settings}"><a href="#profile">' + t("Profile") +
                  '</a><a href="#private">' + t("Private settings") +
                  '</a><a href="#devices">' + t("Sign-in") +
                  '</a><a href="#data">' + t("Your data") + '</a></nav>')
