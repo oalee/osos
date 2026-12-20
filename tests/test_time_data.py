@@ -23,20 +23,35 @@ class TimelineEvidence(unittest.TestCase):
 
     def test_coverage(self):
         self.assertEqual(time_view.check(self.data), [])
-        self.assertGreaterEqual(len(self.by_id), 145)
+        self.assertGreaterEqual(len(self.by_id), 195)
         eras = Counter()
         for m in self.by_id.values():
             self.assertIs(type(m["year"]), int, m["id"])
             self.assertTrue(m["what"]["en"].strip(), m["id"])
             eras[bisect(self.data["eras"], m["year"])] += 1
         for era in range(len(self.data["eras"]) + 1):
-            self.assertGreaterEqual(eras[era], 8)
+            self.assertGreaterEqual(eras[era], 20)
         for lane in self.data["lanes"]:
             dates = [m["year"] for m in self.by_id.values() if m["lane"] == lane["id"]]
-            self.assertGreaterEqual(len(dates), 20, lane["id"])
+            self.assertGreaterEqual(len(dates), 30, lane["id"])
             self.assertLess(min(dates), 1500, lane["id"])
             self.assertGreaterEqual(max(dates), 2020, lane["id"])
         self.assertTrue({"built_on", "challenged", "applied"} <= {l["kind"] for l in self.data["links"]})
+
+    def test_thin_periods_and_existing_profiles(self):
+        moments = list(self.by_id.values())
+        self.assertEqual([m["year"] for m in moments], sorted(m["year"] for m in moments))
+        self.assertTrue(any(m["lane"] == "earth" and m["year"] < -500 for m in moments))
+        self.assertGreaterEqual(sum(m["lane"] == "math" and 1500 <= m["year"] < 1800
+                                    for m in moments), 6)
+        page = time_view.page(self.data, "en", design="tree")
+        for key, slug in (("hypatia-notes", "hypatia"), ("hatsubi", "seki-takakazu"),
+                          ("mortality-chart", "florence-nightingale"),
+                          ("hardy-letters", "srinivasa-ramanujan"),
+                          ("green-belt", "wangari-maathai")):
+            self.assertEqual(self.by_id[key]["person"], slug)
+            card = page.split(f'id="m-{key}"', 1)[1].split("</li>", 1)[0]
+            self.assertIn(f'href="/en/people/{slug}/"', card)
 
     def test_sources_for_every_moment_and_link(self):
         for item in self.data["moments"] + self.data["links"]:

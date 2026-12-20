@@ -398,6 +398,44 @@ sources:
   pairing: {label: "NHGRI, How DNA strands pair", url: "https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet"}
   helix: {label: "NHGRI, The DNA double helix", url: "https://www.genome.gov/25520255/online-education-kit-1953-dna-double-helix"}
   removal: {label: "IPCC, Removing carbon dioxide from the atmosphere", url: "https://www.ipcc.ch/report/ar6/wg1/downloads/faqs/IPCC_AR6_WGI_FAQs.pdf#page=34"}
+  liangzhu-dams: {label: "PNAS, Hydraulic engineering at Liangzhu", url: "https://pubmed.ncbi.nlm.nih.gov/29203672/"}
+  met-hours: {label: "The Met, Telling Time in Ancient Egypt", url: "https://www.metmuseum.org/essays/telling-time-in-ancient-egypt"}
+  met-palette: {label: "The Met, Scribe’s Palette", url: "https://www.metmuseum.org/art/collection/search/560805"}
+  met-shang: {label: "The Met, The Bronze Age of China", url: "https://www.metmuseum.org/essays/shang-and-zhou-dynasties-the-bronze-age-of-china"}
+  met-music: {label: "The Met, Music and Art of China", url: "https://www.metmuseum.org/essays/music-and-art-of-china"}
+  toe: {label: "University of Manchester, Egyptian prosthetic toes", url: "https://www.manchester.ac.uk/about/news/egyptian-toes-likely-to-be-the-worlds-oldest-prosthetics"}
+  met-jade: {label: "The Met, Ancient American Jade", url: "https://www.metmuseum.org/essays/ancient-american-jade"}
+  tikal-filter: {label: "Scientific Reports, Water filtration at Tikal", url: "https://pubmed.ncbi.nlm.nih.gov/33093562/"}
+  met-qin: {label: "The Met, Qin dynasty", url: "https://www.metmuseum.org/essays/qin-dynasty-221-206-b-c"}
+  met-han: {label: "The Met, Han dynasty", url: "https://www.metmuseum.org/essays/han-dynasty-206-b-c-220-a-d"}
+  mt-hypatia: {label: "MacTutor, Hypatia", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Hypatia/"}
+  met-tang: {label: "The Met, Tang dynasty", url: "https://www.metmuseum.org/essays/tang-dynasty-618-906"}
+  met-andes: {label: "The Met, Andean Textiles", url: "https://www.metmuseum.org/essays/andean-textiles"}
+  met-lustre: {label: "The Met, Fragment of a Luster-Painted Bowl", url: "https://www.metmuseum.org/art/collection/search/448836"}
+  mt-napier: {label: "MacTutor, John Napier", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Napier/"}
+  mt-briggs: {label: "MacTutor, Henry Briggs", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Briggs/"}
+  mt-pascal: {label: "MacTutor, Blaise Pascal", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Pascal/"}
+  mt-seki: {label: "MacTutor, Takakazu Seki", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Seki/"}
+  mt-euler: {label: "MacTutor, Leonhard Euler", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Euler/"}
+  mt-agnesi: {label: "MacTutor, Maria Agnesi", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Agnesi/"}
+  mt-caroline: {label: "MacTutor, Caroline Herschel", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Herschel_Caroline/"}
+  mt-lagrange: {label: "MacTutor, Joseph-Louis Lagrange", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Lagrange/"}
+  mt-ceres: {label: "MacTutor, The missing planet", url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Missing_Planet/"}
+  mt-gauss: {label: "MacTutor, Carl Friedrich Gauss", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Gauss/"}
+  mt-somerville: {label: "MacTutor, Mary Somerville", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Somerville/"}
+  mt-nightingale: {label: "MacTutor, Florence Nightingale", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Nightingale/"}
+  upc-nightingale: {label: "Universitat Politècnica de Catalunya, Nightingale’s mortality diagrams", url: "https://grbio.upc.edu/en/shared/grbio-divulga-files/outreach/Slides_FN_SEB_110221opt.pdf#page=24"}
+  mt-ramanujan: {label: "MacTutor, Srinivasa Ramanujan", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Ramanujan/"}
+  mit-bits: {label: "MIT, Information Theory", url: "https://betterworld.mit.edu/information-theory/"}
+  chm-languages: {label: "Computer History Museum, Software and Languages", url: "https://www.computerhistory.org/timeline/software-languages/"}
+  chm-networks: {label: "Computer History Museum, Networking and the Web", url: "https://www.computerhistory.org/timeline/networking-the-web/"}
+  mit-molina: {label: "MIT, Molina and the threat to ozone", url: "https://news.mit.edu/1995/molina"}
+  yale-trees: {label: "Yale, A Billion Trees, A Singular Voice", url: "https://reflections.yale.edu/article/gods-green-earth/billion-trees-singular-voice"}
+  barre-sinoussi: {label: "Science, Isolation of a retrovirus in a patient at risk of AIDS", url: "https://pubmed.ncbi.nlm.nih.gov/6189183/"}
+  kariko: {label: "Immunity, RNA recognition and modified nucleosides", url: "https://pubmed.ncbi.nlm.nih.gov/16111635/"}
+  jinek: {label: "Science, RNA guidance in bacterial immunity", url: "https://pubmed.ncbi.nlm.nih.gov/22745249/"}
+  senior: {label: "Nature, Predicting protein structure with learned potentials", url: "https://pubmed.ncbi.nlm.nih.gov/31942072/"}
+  jumper: {label: "Nature, Protein structure prediction with AlphaFold", url: "https://pubmed.ncbi.nlm.nih.gov/34265844/"}
 
 # English AI draft profiles reuse the credited moments and their sources.
 profile_names:
@@ -521,6 +559,38 @@ moments:
     status: accepted
     weight: 2
     src: [uruk]
+  - id: liangzhu
+    english_only: true
+    short: {en: "Liangzhu dams"}
+    lane: earth
+    year: -3150
+    about: true
+    when: {en: "About 3150 BCE"}
+    who: {en: "Liangzhu communities"}
+    kind: people
+    person: null
+    place: {en: "Yangtze delta, China"}
+    what: {en: "People built dams, ditches and embankments around an early city."}
+    why: {en: "The works show how much of the surrounding landscape residents reshaped to manage water."}
+    status: accepted
+    weight: 3
+    src: [liangzhu-dams]
+  - id: regnal
+    english_only: true
+    short: {en: "Years by event"}
+    lane: sharing
+    year: -3100
+    about: true
+    when: {en: "Around 3100 BCE"}
+    who: {en: "Egyptian record keepers"}
+    kind: people
+    person: null
+    place: {en: "Egypt"}
+    what: {en: "Scribes identified a year of a ruler’s reign by an event such as the founding of a temple."}
+    why: {en: "A date could preserve a piece of the history it helped people track."}
+    status: accepted
+    weight: 3
+    src: [met-hours]
   - id: papyrus
     english_only: true
     short: {en: "Papyrus"}
@@ -552,6 +622,54 @@ moments:
     status: accepted
     weight: 2
     src: [beads, faience]
+  - id: civil-year
+    english_only: true
+    short: {en: "A 365-day year"}
+    lane: sky
+    year: -2450
+    about: true
+    when: {en: "By about 2450 BCE"}
+    who: {en: "Egyptian calendar makers"}
+    kind: people
+    person: null
+    place: {en: "Egypt"}
+    what: {en: "They counted twelve 30-day months and added five days at the end of the year."}
+    why: {en: "The calendar gradually slipped out of step with the seasons because the solar year lasts about a quarter day longer."}
+    status: accepted
+    weight: 3
+    src: [met-hours]
+  - id: reign-count
+    english_only: true
+    short: {en: "Numbered years"}
+    lane: sharing
+    year: -2130
+    about: true
+    when: {en: "About 2130–2030 BCE"}
+    who: {en: "Egyptian record keepers"}
+    kind: people
+    person: null
+    place: {en: "Egypt"}
+    what: {en: "Scribes began numbering the years of each king’s reign."}
+    why: {en: "To place an event in time, a reader needed both the year number and the ruler’s name."}
+    status: accepted
+    weight: 3
+    src: [met-hours]
+  - id: palette
+    english_only: true
+    short: {en: "Two inks"}
+    lane: sharing
+    year: -2030
+    about: true
+    when: {en: "About 2030–1550 BCE"}
+    who: {en: "An Egyptian scribe’s palette"}
+    kind: record
+    person: null
+    place: {en: "Egypt"}
+    what: {en: "A wooden palette held brushes and inks of two colours."}
+    why: {en: "Black ink still clings to the palette. Only traces of the red remain."}
+    status: accepted
+    weight: 3
+    src: [met-palette]
   - id: babylon-tablets
     short: {en: "Babylonian tablets", fa: "لوح‌های بابلی"}
     to: -1650
@@ -583,6 +701,22 @@ moments:
     status: accepted
     weight: 2
     src: [nlm-smith]
+  - id: section-moulds
+    english_only: true
+    short: {en: "Section moulds"}
+    lane: matter
+    year: -1600
+    about: true
+    when: {en: "Shang dynasty, about 1600–1046 BCE"}
+    who: {en: "Shang bronze workers"}
+    kind: people
+    person: null
+    place: {en: "China"}
+    what: {en: "Workers took a clay mould from a model, cut it apart and reassembled the fired pieces for casting."}
+    why: {en: "A core inside the mould left a hollow space in a bronze vessel."}
+    status: accepted
+    weight: 3
+    src: [met-shang, met-music]
   - id: rhind
     short: {en: "Rhind papyrus", fa: "پاپیروسِ رایند"}
     lane: math
@@ -615,6 +749,22 @@ moments:
     status: accepted
     weight: 2
     src: [scroll, ebers, medical-papyri]
+  - id: water-clock
+    english_only: true
+    short: {en: "Water clocks"}
+    lane: sky
+    year: -1500
+    about: true
+    when: {en: "By about 1500 BCE"}
+    who: {en: "Egyptian timekeepers"}
+    kind: people
+    person: null
+    place: {en: "Egypt"}
+    what: {en: "Timekeepers measured hours with water clocks as well as sundials and shadow clocks."}
+    why: {en: "Water gave them a way to follow the hours without a shadow."}
+    status: accepted
+    weight: 3
+    src: [met-hours]
   - id: vessels
     english_only: true
     short: {en: "Glass vessels"}
@@ -631,6 +781,56 @@ moments:
     status: accepted
     weight: 2
     src: [glass]
+  - id: oracle-music
+    english_only: true
+    short: {en: "Music on bone"}
+    lane: sharing
+    year: -1400
+    about: true
+    when: {en: "14th–12th centuries BCE"}
+    who: {en: "Shang oracle bone inscriptions"}
+    kind: record
+    person: null
+    place: {en: "China"}
+    what: {en: "Inscriptions on bone mention the use of musical instruments."}
+    why: {en: "The pictures on the bones link instruments with ritual music and dance."}
+    status: accepted
+    weight: 3
+    src: [met-music]
+  - id: luxor-toe
+    english_only: true
+    short: {en: "An artificial toe"}
+    lane: life
+    year: -950
+    about: true
+    when: {en: "950–710 BCE"}
+    who: {en: "Makers of a wooden toe"}
+    kind: people
+    person: null
+    place: {en: "Near Luxor, Egypt"}
+    what: {en: "A woman buried near Luxor wore an artificial big toe made of wood and leather."}
+    why: {en: "Walking tests with replicas suggest the toe could have helped her walk."}
+    status: accepted
+    disputed: true
+    status_note: {en: "The original purpose remains uncertain. Tests with replicas cannot establish how she used it."}
+    weight: 3
+    src: [toe]
+  - id: olmec-face
+    english_only: true
+    short: {en: "Carving jadeite"}
+    lane: matter
+    year: -900
+    about: true
+    when: {en: "900–400 BCE"}
+    who: {en: "Olmec artists"}
+    kind: people
+    person: null
+    place: {en: "Mesoamerica"}
+    what: {en: "Artists shaped jadeite into a human face."}
+    why: {en: "The face shows how finely artists could work the stone."}
+    status: accepted
+    weight: 3
+    src: [met-jade]
   - id: douroula
     short: {en: "Douroula iron", fa: "آهن دورولا"}
     lane: matter
@@ -760,6 +960,39 @@ moments:
     status: accepted
     weight: 2
     src: [mt-eratosthenes]
+  - id: corriental
+    english_only: true
+    short: {en: "Filtering water"}
+    lane: earth
+    year: -235
+    to: 985
+    about: true
+    when: {en: "About 235 BCE to 985 CE"}
+    who: {en: "Maya water managers"}
+    kind: people
+    person: null
+    place: {en: "Tikal, Guatemala"}
+    what: {en: "Researchers found zeolite and quartz in sediments from the Corriental drinking water reservoir."}
+    why: {en: "Researchers interpret the minerals as a filter. The pores in zeolite can trap substances dissolved in water."}
+    status: accepted
+    weight: 3
+    src: [tikal-filter]
+  - id: qin-measures
+    english_only: true
+    short: {en: "Shared measures"}
+    lane: sharing
+    year: -221
+    about: true
+    when: {en: "During imperial rule, 221–210 BCE"}
+    who: {en: "Qin Shihuang’s administration"}
+    kind: people
+    person: null
+    place: {en: "China"}
+    what: {en: "The emperor standardised measurements alongside the script and currency."}
+    why: {en: "People in different parts of the empire could express quantities in the same units."}
+    status: accepted
+    weight: 3
+    src: [met-qin]
   - id: posidonius
     english_only: true
     short: {en: "Posidonius"}
@@ -793,6 +1026,22 @@ moments:
     status: accepted
     weight: 2
     src: [blowing]
+  - id: lead-glaze
+    english_only: true
+    short: {en: "Green glaze"}
+    lane: matter
+    year: 1
+    about: true
+    when: {en: "1st to early 3rd century CE"}
+    who: {en: "Han potters"}
+    kind: people
+    person: null
+    place: {en: "China"}
+    what: {en: "Potters coated a model animal pen with a green lead glaze."}
+    why: {en: "The green came from the coating on the surface of the earthenware."}
+    status: accepted
+    weight: 3
+    src: [met-han]
   - id: paper
     english_only: true
     short: {en: "Paper"}
@@ -906,6 +1155,24 @@ moments:
     status: accepted
     weight: 2
     src: [tu-lecture]
+  - id: hypatia-notes
+    english_only: true
+    short: {en: "Hypatia’s notes"}
+    lane: sharing
+    year: 400
+    about: true
+    when: {en: "Around 400 CE, attribution disputed"}
+    who: {en: "Hypatia"}
+    kind: person
+    person: hypatia
+    place: {en: "Alexandria, Egypt"}
+    what: {en: "A later account credits Hypatia with commentaries on works by Diophantus and Apollonius."}
+    why: {en: "Titles and references give clues to the mathematics she explained. Her texts are lost."}
+    status: accepted
+    disputed: true
+    status_note: {en: "Historians also question whether she wrote about Ptolemy independently of her father."}
+    weight: 3
+    src: [mt-hypatia]
   - id: zu
     english_only: true
     short: {en: "Zu Chongzhi"}
@@ -951,7 +1218,23 @@ moments:
     status: accepted
     weight: 2
     src: [mt-brahmagupta]
-  # ---- 800 to 1500 ----------------------------------------------------------------------------------------------------
+  # ---- 700 to 1500 ----------------------------------------------------------------------------------------------------
+  - id: sancai
+    english_only: true
+    short: {en: "Three colours"}
+    lane: matter
+    year: 710
+    about: true
+    when: {en: "Early 8th century"}
+    who: {en: "Tang potters"}
+    kind: people
+    person: null
+    place: {en: "China"}
+    what: {en: "Potters used a three-colour glaze on an earthenware horse and rider."}
+    why: {en: "The figure shows how potters combined glaze with added pigment."}
+    status: accepted
+    weight: 3
+    src: [met-tang]
   - id: igbo-ukwu
     short: {en: "Igbo-Ukwu", fa: "ایگبو اوکوو"}
     lane: matter
@@ -983,6 +1266,22 @@ moments:
     status: accepted
     weight: 2
     src: [xultun, aldana]
+  - id: catfish
+    english_only: true
+    short: {en: "A woven picture"}
+    lane: matter
+    year: 800
+    about: true
+    when: {en: "800–850 CE"}
+    who: {en: "Nasca-Wari weavers"}
+    kind: people
+    person: null
+    place: {en: "Andes"}
+    what: {en: "Weavers made a tunic with facing catfish using camelid hair."}
+    why: {en: "The tapestry technique built the picture into the fabric itself."}
+    status: accepted
+    weight: 3
+    src: [met-andes]
   - id: arabic-elements
     english_only: true
     short: {en: "Arabic geometry"}
@@ -1014,6 +1313,24 @@ moments:
     status: accepted
     weight: 1
     src: [mt-khwarizmi, oxford]
+  - id: lustre
+    english_only: true
+    short: {en: "Lustre on clay"}
+    lane: matter
+    year: 850
+    about: true
+    when: {en: "9th century"}
+    who: {en: "Potters in Iraq"}
+    kind: people
+    person: null
+    place: {en: "Iraq"}
+    what: {en: "Potters developed a lustre finish for ceramics. A bowl fragment from Ctesiphon shows gold-green and brown lustre."}
+    why: {en: "An opaque white glaze gave the coloured lustre a light background."}
+    status: accepted
+    disputed: true
+    status_note: {en: "An earlier technique for glass may have inspired the potters. The connection is uncertain."}
+    weight: 3
+    src: [met-lustre]
   - id: blocks
     english_only: true
     short: {en: "Woodblock printing"}
@@ -1495,6 +1812,32 @@ moments:
     status_note: {en: "Convicted of 'vehement suspicion of heresy' in June 1633.", fa: "در ژوئنِ ۱۶۳۳ به «ظنِ شدید به بدعت» محکوم شد."}
     weight: 1
     src: [mt-galileo, sep-galileo]
+  - id: logarithms
+    english_only: true
+    short: {en: "Logarithms"}
+    lane: math
+    year: 1614
+    who: {en: "John Napier"}
+    kind: person
+    person: null
+    what: {en: "Napier published a way to calculate with logarithms."}
+    why: {en: "The method spared people much of the long work of multiplication and division."}
+    status: accepted
+    weight: 3
+    src: [mt-napier]
+  - id: log-tables
+    english_only: true
+    short: {en: "Tables of logs"}
+    lane: math
+    year: 1624
+    who: {en: "Henry Briggs"}
+    kind: person
+    person: null
+    what: {en: "Briggs published logarithms to fourteen decimal places for two stretches of the number line."}
+    why: {en: "Readers could look up values from 1 to 20,000 and from 90,000 to 100,000."}
+    status: accepted
+    weight: 3
+    src: [mt-briggs]
   - id: harvey
     short: {en: "Harvey", fa: "هاروی"}
     lane: life
@@ -1510,6 +1853,19 @@ moments:
     status: accepted
     weight: 2
     src: [stanford-harvey, caius-harvey]
+  - id: points
+    english_only: true
+    short: {en: "An unfinished game"}
+    lane: math
+    year: 1654
+    who: {en: "Blaise Pascal and Pierre de Fermat"}
+    kind: people
+    person: null
+    what: {en: "In letters they asked how to split the stakes when a game ends early."}
+    why: {en: "They solved the problem for two players. More players posed a harder question."}
+    status: accepted
+    weight: 3
+    src: [mt-pascal]
   - id: philtrans
     short: {en: "The first journal", fa: "نخستین نشریه"}
     lane: sharing
@@ -1540,6 +1896,20 @@ moments:
     status: accepted
     weight: 2
     src: [layers]
+  - id: hatsubi
+    english_only: true
+    short: {en: "Fifteen problems"}
+    lane: math
+    year: 1674
+    who: {en: "Seki Takakazu"}
+    kind: person
+    person: seki-takakazu
+    place: {en: "Japan"}
+    what: {en: "Seki published solutions to fifteen problems that had circulated for four years."}
+    why: {en: "In Hatsubi Sampo readers could study his analysis alongside the answers."}
+    status: accepted
+    weight: 3
+    src: [mt-seki]
   - id: microbes
     english_only: true
     short: {en: "Leeuwenhoek"}
@@ -1598,6 +1968,35 @@ moments:
     status: accepted
     weight: 2
     src: [timbuktu, loc]
+  - id: functions
+    english_only: true
+    short: {en: "Functions"}
+    lane: math
+    year: 1748
+    who: {en: "Leonhard Euler"}
+    kind: person
+    person: null
+    what: {en: "Euler refined Johann Bernoulli’s definition of a function."}
+    why: {en: "He put functions at the centre of calculus, where geometric curves had been the starting point."}
+    status: accepted
+    weight: 3
+    src: [mt-euler]
+  - id: agnesi-text
+    english_only: true
+    short: {en: "Teaching analysis"}
+    lane: sharing
+    year: 1748
+    to: 1749
+    when: {en: "1748–1749"}
+    who: {en: "Maria Gaetana Agnesi"}
+    kind: person
+    person: null
+    place: {en: "Italy"}
+    what: {en: "Agnesi brought methods of mathematical analysis together in a textbook for young readers."}
+    why: {en: "A Paris review singled out how clearly she organised discoveries scattered across many books."}
+    status: accepted
+    weight: 3
+    src: [mt-agnesi]
   - id: primer
     english_only: true
     short: {en: "Arithmetic lessons"}
@@ -1659,6 +2058,21 @@ moments:
     status: replaced
     weight: 2
     src: [oxygen]
+  - id: comet-watch
+    english_only: true
+    short: {en: "A comet in Slough"}
+    lane: sky
+    year: 1786
+    when: {en: "1 August 1786"}
+    who: {en: "Caroline Herschel"}
+    kind: person
+    person: null
+    place: {en: "Slough, England"}
+    what: {en: "Herschel found her first comet while pursuing her own observing programme."}
+    why: {en: "She went on to discover eight comets in all by 1797."}
+    status: accepted
+    weight: 3
+    src: [mt-caroline]
   - id: hutton
     english_only: true
     short: {en: "Hutton"}
@@ -1674,6 +2088,19 @@ moments:
     status: accepted
     weight: 2
     src: [hutton, strata-scotland]
+  - id: mechanics
+    english_only: true
+    short: {en: "Equations of motion"}
+    lane: math
+    year: 1788
+    who: {en: "Joseph-Louis Lagrange"}
+    kind: person
+    person: null
+    what: {en: "Lagrange gathered a century of work on mechanics in a book that used differential equations."}
+    why: {en: "His approach made the study of motion part of mathematical analysis."}
+    status: accepted
+    weight: 3
+    src: [mt-lagrange]
   - id: lavoisier
     short: {en: "Lavoisier", fa: "لاووازیه"}
     lane: matter
@@ -1705,6 +2132,32 @@ moments:
     weight: 2
     src: [vaccination]
   # ---- 1800 to 1900 ---------------------------------------------------------------------------------------------------
+  - id: flamsteed-index
+    english_only: true
+    short: {en: "Missing stars"}
+    lane: sharing
+    year: 1798
+    who: {en: "Caroline Herschel"}
+    kind: person
+    person: null
+    what: {en: "Herschel checked Flamsteed’s star catalogue against his observations."}
+    why: {en: "She sent the Royal Society an index and a list of 560 stars missing from the catalogue."}
+    status: accepted
+    weight: 3
+    src: [mt-caroline]
+  - id: ceres
+    english_only: true
+    short: {en: "Finding Ceres"}
+    lane: sky
+    year: 1801
+    who: {en: "Carl Friedrich Gauss and von Zach"}
+    kind: people
+    person: null
+    what: {en: "Gauss predicted where to look for Ceres after Giuseppe Piazzi had seen just nine degrees of its orbit."}
+    why: {en: "Von Zach found it again close to the predicted position."}
+    status: accepted
+    weight: 3
+    src: [mt-gauss, mt-ceres]
   - id: dalton
     english_only: true
     short: {en: "Dalton"}
@@ -1778,6 +2231,19 @@ moments:
     status: accepted
     weight: 2
     src: [reports]
+  - id: heavens
+    english_only: true
+    short: {en: "Explaining orbits"}
+    lane: sharing
+    year: 1831
+    who: {en: "Mary Somerville"}
+    kind: person
+    person: null
+    what: {en: "The Mechanism of the Heavens explained the mathematics behind Laplace’s work on celestial motion."}
+    why: {en: "Many mathematicians in England were unfamiliar with the methods she unpacked for readers."}
+    status: accepted
+    weight: 3
+    src: [mt-somerville]
   - id: analytical
     english_only: true
     short: {en: "Analytical Engine"}
@@ -1852,6 +2318,19 @@ moments:
     status: accepted
     weight: 2
     src: [translation, li]
+  - id: mortality-chart
+    english_only: true
+    short: {en: "Deaths by cause"}
+    lane: math
+    year: 1858
+    who: {en: "Florence Nightingale"}
+    kind: person
+    person: florence-nightingale
+    what: {en: "Nightingale used coloured wedges to show causes of death among troops in the Crimean War."}
+    why: {en: "The area of each wedge showed the size of the loss. Readers could see the toll of preventable disease."}
+    status: accepted
+    weight: 3
+    src: [mt-nightingale, upc-nightingale]
   - id: darwin
     short: {en: "Darwin, Wallace", fa: "داروین، والاس"}
     lane: life
@@ -1882,6 +2361,20 @@ moments:
     status: accepted
     weight: 2
     src: [climate, foote]
+  - id: nurse-school
+    english_only: true
+    short: {en: "Training nurses"}
+    lane: sharing
+    year: 1860
+    who: {en: "The Nightingale Training School"}
+    kind: people
+    person: null
+    place: {en: "London, England"}
+    what: {en: "Ten students joined a new nursing school at St Thomas’s Hospital."}
+    why: {en: "Public donations to the Nightingale Fund paid for their training."}
+    status: accepted
+    weight: 3
+    src: [mt-nightingale]
   - id: maxwell
     short: {en: "Maxwell", fa: "ماکسول"}
     lane: sky
@@ -2123,6 +2616,20 @@ moments:
     status: accepted
     weight: 2
     src: [rsc]
+  - id: hardy-letters
+    english_only: true
+    short: {en: "Letters to Hardy"}
+    lane: math
+    year: 1913
+    who: {en: "Srinivasa Ramanujan"}
+    kind: person
+    person: srinivasa-ramanujan
+    place: {en: "India"}
+    what: {en: "Ramanujan sent mathematical results to G. H. Hardy in letters."}
+    why: {en: "The letters carried findings from his work in India to another mathematician before publication."}
+    status: accepted
+    weight: 3
+    src: [mt-ramanujan]
   - id: einstein
     short: {en: "Einstein", fa: "اینشتین"}
     lane: sky
@@ -2304,6 +2811,19 @@ moments:
     status: overlooked
     weight: 2
     src: [eniac, army]
+  - id: bits
+    english_only: true
+    short: {en: "Measuring messages"}
+    lane: math
+    year: 1948
+    who: {en: "Claude Shannon"}
+    kind: person
+    person: null
+    what: {en: "Shannon described how messages could travel as strings of ones and zeroes."}
+    why: {en: "The bit gave communication theory a unit for measuring information."}
+    status: accepted
+    weight: 3
+    src: [mit-bits, chm-languages]
   - id: machine-pi
     english_only: true
     short: {en: "ENIAC and π"}
@@ -2368,6 +2888,19 @@ moments:
     status_note: {en: "Dismissed at first by her own colleague, then confirmed by the earthquake data.", fa: "ابتدا همکارِ خودش آن را رد کرد، سپس داده‌های زمین‌لرزه تأییدش کرد."}
     weight: 1
     src: [aip-tharp, maps]
+  - id: a-zero
+    english_only: true
+    short: {en: "A-0"}
+    lane: math
+    year: 1952
+    who: {en: "Grace Hopper"}
+    kind: person
+    person: null
+    what: {en: "Hopper finished A-0 for the UNIVAC I computer."}
+    why: {en: "It let people give instructions in words resembling English in place of numbers."}
+    status: accepted
+    weight: 3
+    src: [chm-languages]
   - id: helix
     english_only: true
     short: {en: "Double helix"}
@@ -2444,6 +2977,20 @@ moments:
     status: accepted
     weight: 1
     src: [amnh-hess, pbs-vine, columbia-tectonics, princeton-hess, cambridge-vine]
+  - id: dartmouth-basic
+    english_only: true
+    short: {en: "Learning BASIC"}
+    lane: sharing
+    year: 1964
+    who: {en: "Thomas Kurtz and John Kemeny"}
+    kind: people
+    person: null
+    place: {en: "Dartmouth College"}
+    what: {en: "They created BASIC for students who had never written a program."}
+    why: {en: "The language spread to schools around the world."}
+    status: accepted
+    weight: 3
+    src: [chm-languages]
   - id: climate-model
     english_only: true
     short: {en: "A climate model"}
@@ -2489,6 +3036,21 @@ moments:
     status: accepted
     weight: 2
     src: [spreading]
+  - id: network-mail
+    english_only: true
+    short: {en: "Mail across networks"}
+    lane: sharing
+    year: 1971
+    about: true
+    when: {en: "Early 1970s"}
+    who: {en: "Ray Tomlinson and other programmers"}
+    kind: people
+    person: null
+    what: {en: "Electronic mail crossed from individual time-sharing systems to computer networks."}
+    why: {en: "Tomlinson chose the @ sign for addresses so mail could reach users on other machines."}
+    status: accepted
+    weight: 3
+    src: [chm-networks]
   - id: tu
     short: {en: "Tu Youyou", fa: "تو یویو"}
     lane: life
@@ -2517,6 +3079,20 @@ moments:
     status: accepted
     weight: 2
     src: [ligo-history]
+  - id: ozone-risk
+    english_only: true
+    short: {en: "A threat to ozone"}
+    lane: earth
+    year: 1974
+    who: {en: "Mario Molina and F. Sherwood Rowland"}
+    kind: people
+    person: null
+    what: {en: "They calculated that gases used in sprays and refrigeration threatened the ozone layer."}
+    why: {en: "Their paper connected everyday uses of chlorofluorocarbons with changes high in the atmosphere."}
+    status: doubted
+    status_note: {en: "Many criticised the calculations. Later work showed that the authors had underestimated the risk."}
+    weight: 3
+    src: [mit-molina]
   - id: whittingham
     english_only: true
     short: {en: "Lithium cells"}
@@ -2547,6 +3123,20 @@ moments:
     status: accepted
     weight: 2
     src: [sequencing, genetics, pairing]
+  - id: green-belt
+    english_only: true
+    short: {en: "Planting trees"}
+    lane: earth
+    year: 1977
+    who: {en: "Wangari Maathai"}
+    kind: person
+    person: wangari-maathai
+    place: {en: "Kenya"}
+    what: {en: "Maathai founded the Green Belt Movement to help people replant forests."}
+    why: {en: "By the 1980s participants were planting on public land too."}
+    status: accepted
+    weight: 3
+    src: [yale-trees]
   - id: eradication
     english_only: true
     short: {en: "Smallpox ends"}
@@ -2592,6 +3182,19 @@ moments:
     later: {year: 2005, en: "Nobel Prize, 2005", fa: "جایزهٔ نوبل، ۲۰۰۵"}
     weight: 2
     src: [nobel-hpylori, warren, ulcers]
+  - id: retrovirus
+    english_only: true
+    short: {en: "A retrovirus"}
+    lane: life
+    year: 1983
+    who: {en: "Françoise Barré-Sinoussi and colleagues"}
+    kind: people
+    person: null
+    what: {en: "The team reported isolating a retrovirus from a person at risk of AIDS."}
+    why: {en: "The report gave researchers a specific virus to investigate. The observation alone could not establish the cause of AIDS."}
+    status: accepted
+    weight: 3
+    src: [barre-sinoussi]
   - id: yoshino
     english_only: true
     short: {en: "Yoshino"}
@@ -2677,6 +3280,32 @@ moments:
     status: accepted
     weight: 2
     src: [gaps, genome]
+  - id: rna-signals
+    english_only: true
+    short: {en: "RNA and immunity"}
+    lane: life
+    year: 2005
+    who: {en: "Katalin Karikó, Michael Buckstein, Houping Ni and Drew Weissman"}
+    kind: people
+    person: null
+    what: {en: "They reported that immune cells responded less strongly to some modified forms of RNA."}
+    why: {en: "The chemical form of RNA mattered to how the cells recognised it."}
+    status: accepted
+    weight: 3
+    src: [kariko]
+  - id: guided-dna
+    english_only: true
+    short: {en: "A guide for Cas9"}
+    lane: life
+    year: 2012
+    who: {en: "Martin Jinek, Jennifer Doudna, Emmanuelle Charpentier and colleagues"}
+    kind: people
+    person: null
+    what: {en: "The team showed that RNA guides the protein Cas9 to a particular site in DNA."}
+    why: {en: "The result explained how a bacterial defence system could recognise a target."}
+    status: accepted
+    weight: 3
+    src: [jinek]
   - id: registered
     english_only: true
     short: {en: "Registered Reports"}
@@ -2747,6 +3376,19 @@ moments:
     status: accepted
     weight: 2
     src: [merger]
+  - id: fold-distance
+    english_only: true
+    short: {en: "Distances in proteins"}
+    lane: matter
+    year: 2020
+    who: {en: "Andrew Senior and the AlphaFold team"}
+    kind: people
+    person: null
+    what: {en: "The team predicted distances between pairs of building blocks in a protein."}
+    why: {en: "Knowing how far apart the parts sit gives more clues to the shape than knowing only which parts touch."}
+    status: accepted
+    weight: 3
+    src: [senior]
   - id: open-science
     english_only: true
     short: {en: "Open science"}
@@ -2774,6 +3416,19 @@ moments:
     status: accepted
     weight: 2
     src: [replication, experiments]
+  - id: fold-test
+    english_only: true
+    short: {en: "Testing protein shapes"}
+    lane: matter
+    year: 2021
+    who: {en: "John Jumper and the AlphaFold team"}
+    kind: people
+    person: null
+    what: {en: "The team tested a redesigned model in an international contest to predict protein shapes."}
+    why: {en: "In most test cases its predictions rivalled structures measured in experiments."}
+    status: accepted
+    weight: 3
+    src: [jumper]
   - id: cloud-pi
     english_only: true
     short: {en: "100 trillion digits"}
@@ -2889,6 +3544,10 @@ moments:
     src: [webb]
 
 links:
+  - {from: regnal, to: reign-count, english_only: true, kind: built_on, src: [met-hours], note: {en: "Egyptian scribes kept dating events by reign as they moved from naming years to numbering them."}}
+  - {from: logarithms, to: log-tables, english_only: true, kind: built_on, src: [mt-napier, mt-briggs], note: {en: "Briggs read Napier’s book and discussed with him how to change the scale so that the logarithm of one would be zero."}}
+  - {from: newton, to: mechanics, english_only: true, kind: built_on, src: [mt-lagrange], note: {en: "Lagrange brought together work on mechanics since Newton and expressed it through differential equations."}}
+  - {from: fold-distance, to: fold-test, english_only: true, kind: built_on, src: [senior, jumper], note: {en: "After testing AlphaFold in the thirteenth contest, the team redesigned it for the fourteenth."}}
   - {from: seven-deer, to: maya-zero, kind: built_on, src: [deer, aldana], note: {en: "The 260-day count continued alongside the Long Count. Each Classic Maya Long Count date had a matching day in that cycle.", fa: "شمارش ۲۶۰ روزه در کنار گاه‌شماری بلند ادامه یافت. در دورهٔ کلاسیک مایا هر تاریخ در گاه‌شماری بلند روزی متناظر در آن چرخه داشت."}}
   - {from: brahmagupta, to: khwarizmi, kind: built_on, src: [mt-khwarizmi], note: {en: "Al-Khwarizmi described the Indian place-value numerals, zero included. The source read does not name Brahmagupta's book as his source.", fa: "خوارزمی رقم‌های هندی با ارزشِ مکانی و صفر را شرح داد. منبعِ خوانده‌شده کتابِ براهماگوپتا را منبعِ او نمی‌نامد."}}
   - {from: khwarizmi, to: khayyam, kind: built_on, src: [mt-khayyam, mt-khwarizmi], note: {en: "From the first book on algebra to a full classification of cubic equations.", fa: "از نخستین کتابِ جبر تا دسته‌بندیِ کاملِ معادله‌های درجهٔ سه."}}
