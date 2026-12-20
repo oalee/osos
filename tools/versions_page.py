@@ -242,7 +242,8 @@ def render(lang, W, pgs, vs, history="", *, dist=None):
     used = [t for t in W["tags"] if any(t in i["tags"] for pg in pgs for i in pg["items"])]
     chips = '<button class="chip" data-t="*" aria-pressed="true">%s</button>' % E(L.tr(P["all_tags"], lang)) + "".join(
         '<button class="chip" data-t="%s" aria-pressed="false">%s</button>' % (t, E(L.tr(W["tags"][t], lang))) for t in used)
-    return ('<!doctype html><html lang="%s" dir="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+    return ('<!doctype html><html lang="%s" dir="%s"><head><meta charset="utf-8">' + topbar_nav.THEME +
+            '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><title>%s</title>'
             '<link rel="alternate" hreflang="en" href="/versions/"><link rel="alternate" hreflang="fa" href="/fa/versions/">'
             '%s<style>%s</style></head><body>%s<main>'

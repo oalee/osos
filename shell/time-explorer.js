@@ -3,13 +3,12 @@
    AI draft, not reviewed by a person. */
 (() => {
   'use strict';
-  const inks = ['#2475b5', '#8845a5', '#bf591c', '#008578', '#bc3853', '#65751f'];
 
   // Build each guide and its vertical coordinates together. A record's x
   // always comes from the same time scale as the ruler and the other fields.
-  function route(design, lane, index, center, single, x) {
+  function route(design, lane, index, center, single, x, palette) {
     const metro = design === 'metro';
-    const ink = inks[index % inks.length];
+    const ink = palette.getPropertyValue('--route-' + index % 6).trim();
     const y = lane.y;
     let path, at;
     if (metro) {

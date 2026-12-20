@@ -1,5 +1,10 @@
 /* The rest of the map, including the scale and gestures, is shared with Lanes. */
-.tv-routes path{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.65}
+:root{--route-0:#2475b5;--route-1:#8845a5;--route-2:#bf591c;--route-3:#008578;--route-4:#bc3853;--route-5:#65751f}
+[data-theme=dark]{--route-0:#79bef5;--route-1:#d3a2f5;--route-2:#ffa66e;--route-3:#5cd9cb;--route-4:#ff91aa;--route-5:#bed66b}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){--route-0:#79bef5;--route-1:#d3a2f5;--route-2:#ffa66e;--route-3:#5cd9cb;--route-4:#ff91aa;--route-5:#bed66b}
+}
+.tv-routes path{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
 [data-design=metro] .tv-routes path{stroke-width:5;opacity:.86}
 [data-design=metro] .tv-dot{background:var(--panel);border:3px solid var(--ink);width:15px;height:15px}
 [data-design=metro] .transfer .tv-dot:after{content:"";position:absolute;inset:-7px;border:2px solid var(--text);border-radius:50%}

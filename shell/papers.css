@@ -1,5 +1,4 @@
-.rp-page{margin:0;background:#fbfaf5;color:#182f36;font:1.08rem/1.65 system-ui,sans-serif}
-html[data-theme=dark] .rp-page{color-scheme:dark;background:#122326;color:#f2efe6}
+.rp-page{margin:0;background:var(--ob-bg);color:var(--ob-text);font:1.08rem/1.65 system-ui,sans-serif}
 .rp{max-width:48rem;margin:auto;padding:2rem clamp(1rem,4vw,3rem) 6rem;overflow-wrap:anywhere}
 .rp h1,.rp h2,.rp h3{line-height:1.18;text-wrap:balance;margin:1.6em 0 .6em}
 .rp h1{font:600 clamp(2.2rem,6vw,3.8rem)/1.07 Georgia,serif;letter-spacing:-.03em;margin:.4em 0}
@@ -39,18 +38,16 @@ html[data-theme=dark] .rp-page{color-scheme:dark;background:#122326;color:#f2efe
 .rp-hub:lang(fa){line-height:1.9}
 .rp-links:lang(fa) li{margin-inline:1.1em 0}
 @media print{.rp-hub{display:none}}
-.rp-hub li.rp-later{padding-block:.62rem;color:#5d6f72;font-style:italic}
+.rp-hub li.rp-later{padding-block:.62rem;color:var(--ob-muted);font-style:italic}
 .rp-hub li.rp-later span::before{content:"\25CB\00a0";font-style:normal}
-[data-theme=dark] .rp-hub li.rp-later{color:#a9bcbc}
 .rp-table{overflow-x:auto;max-inline-size:100%;margin:1.2rem 0}
 .rp-table table{border-collapse:collapse;font:.92rem/1.5 system-ui,sans-serif;min-inline-size:34rem}
 .rp-table :is(th,td){border:1px solid #83979777;padding:.4rem .6rem;text-align:start;vertical-align:top}
 .rp pre{overflow-x:auto;max-inline-size:100%;font-size:.88rem;padding:.8rem;background:#649b9417}
 .rp code{font-size:.92em}
 .rp-pending{list-style:none;padding:0;margin-block:.5rem;display:flex;flex-wrap:wrap;gap:.2rem 1.2rem}
-.rp-pending li.rp-later{padding-block:.2rem;color:#5d6f72;font-style:italic;font-size:.92rem}
+.rp-pending li.rp-later{padding-block:.2rem;color:var(--ob-muted);font-style:italic;font-size:.92rem}
 .rp-pending li.rp-later span::before{content:"\25CB\00a0";font-style:normal}
-[data-theme=dark] .rp-pending li.rp-later{color:#a9bcbc}
 
 .rp-work{display:flex;flex-wrap:wrap;gap:.15rem 1rem;border-block-end:1px solid var(--ob-line);font:600 .94rem/1.5 system-ui,sans-serif}
 .rp-work a{display:inline-flex;align-items:center;gap:.35em;min-block-size:44px;text-decoration:none}
@@ -69,8 +66,7 @@ html[data-theme=dark] .rp-page{color-scheme:dark;background:#122326;color:#f2efe
 .rp-note a{display:inline-flex;min-height:44px;align-items:center}
 
 /* English papers index and manuscript. Keep the text independent of the action rows. */
-.rp-index,.rp-paper{--rp-muted:#475f61;--rp-rule:var(--ob-line);--rp-tint:var(--ol-accent-bg);--rp-link:var(--ol-accent)}
-[data-theme=dark] :is(.rp-index,.rp-paper){--rp-muted:#b6cac7}
+.rp-index,.rp-paper{--rp-muted:var(--ob-muted);--rp-rule:var(--ob-line);--rp-tint:var(--ol-accent-bg);--rp-link:var(--ol-accent)}
 :is(.rp-index,.rp-paper) :focus-visible,.pv-cite :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 :is(.rp-index,.rp-paper) :is(a,summary,button){scroll-margin-block:6rem 2rem}
 .rp-index>h1,.rp-paper h1{font-size:clamp(1.95rem,4vw,2.9rem);line-height:1.13}

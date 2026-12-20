@@ -142,7 +142,8 @@ def render(lang, W, css, *, dist=None):
     ws = words_for(W, lang)
     other = "fa" if lang == "en" else "en"
     js = JS.replace("document documentElement_LANG", json.dumps(lang))
-    return ('<!doctype html><html lang="%s" dir="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+    return ('<!doctype html><html lang="%s" dir="%s"><head><meta charset="utf-8">' + topbar_nav.THEME +
+            '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><title>%s</title>'
             '<link rel="alternate" hreflang="en" href="/versions/compare/"><link rel="alternate" hreflang="fa" href="/fa/versions/compare/">'
             '%s<style>%s%s</style></head>'
