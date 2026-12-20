@@ -1,0 +1,23 @@
+#logic-map {
+  margin-block: 1.25rem;
+  padding-block: .75rem;
+  border-block: 1px solid currentColor;
+  color: var(--ob-text, inherit);
+  font: 1rem/1.5 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  scroll-margin-block-start: 6rem;
+}
+#logic-map :is(h2,h3,p) { margin: 0 0 .4rem; }
+#logic-map h2 { font: 600 1.45rem/1.3 Georgia, serif; }
+#logic-map h3 { font: 700 1rem/1.5 system-ui, sans-serif; }
+#logic-map > ol { padding-inline-start: 1.75rem; margin-block: .75rem; }
+#logic-map > ol > li { padding: .5rem .75rem; border-inline-start: .2rem solid var(--ol-accent,currentColor); }
+#logic-map li::marker { font-weight: bold; }
+#logic-map ul { padding-inline-start: 1rem; margin: 0; }
+#logic-map ul li + li { margin-block-start: .4rem; }
+#logic-map a { color: var(--ol-accent, inherit); text-decoration: underline; text-underline-offset: .15em; }
+#logic-map summary { cursor: pointer; padding-block: .45rem; }
+#logic-map :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+@media (min-width: 48rem) {
+  #logic-map > ol { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem 2rem; }
+}

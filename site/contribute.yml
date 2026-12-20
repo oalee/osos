@@ -31,6 +31,18 @@ links:
   fa_page: "/fa/contribute/#plain"
 
 en:
+  logic_map:
+    title: Logic map
+    guide: Follow the argument in reading order. A linked source still needs checking.
+    stages: [Problem, Contributions, Method, Evidence, Claims, Open questions]
+    missing: Nothing linked yet
+    gap: no source yet
+    help: help check this
+    source: Source
+    related: Related project records
+    method: Research method
+    data: Study data
+    more: More links
   first_contributions:
     title: Good first contributions
     guide_title: Try a small edit to the civic technology paper
