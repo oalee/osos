@@ -142,7 +142,8 @@ export function createRich(el, { onChange, onSelect, mine = () => false, warn = 
       Markdown.configure({ html: true, tightLists: true, bulletListMarker: '-', linkify: false, breaks: false, transformPastedText: false }),
       Extension.create({ name: 'suggestMode', priority: 1000, addProseMirrorPlugins: () => [mode.plugin, labelPlugin(), outcomePlugin(), targetPlugin()] }),
     ],
-    editorProps: { transformPastedHTML: sanitize, attributes: { class: 'rich-doc', spellcheck: 'true' } },
+    editorProps: { transformPastedHTML: sanitize, attributes: { class: 'rich-doc', spellcheck: 'true',
+      role: 'textbox', 'aria-multiline': 'true', 'aria-label': ui('Rich text') } },
     onUpdate: () => onChange && onChange(),
     onSelectionUpdate: () => onSelect && onSelect(),
   });

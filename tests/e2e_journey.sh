@@ -15,6 +15,7 @@ if [[ $# != 2 || ($1 != step1 && $1 != step4) ]]; then
     exit 2
 fi
 if [[ $1 == step4 ]]; then scratch=/home/al/claude/osos-scratch-e2estep4; fi
+if [[ $1 == step1 ]]; then scratch=/home/al/claude/osos-scratch-e2ekeys; fi
 shots=$2
 [[ $shots == /* ]] || shots=$scratch/$shots
 shots=$(realpath -m -- "$shots")
@@ -39,7 +40,7 @@ mkdir "$work/src"
 # Never mount a checkout, .git, editor user files or any service directories.
 git archive "$revision" editor tools say site/people site/{people-of-science,code-guide}.yml \
     site/{contribute,chipin}.yml shell/{topbar,look,papers,paper-bar,paper-versions}.css shell/{paper-bar,papers}.js \
-    docs/design/opening-plan.md tests/{pw_collab_journey,e2e_journey}.py |
+    docs/design/opening-plan.md tests/{pw_collab_journey,e2e_journey,journey_input}.py |
     tar -xf - -C "$work/src"
 mkdir -p "$work/src/editor/node_modules" "$shots"
 shots=$(mktemp -d "$shots/run.XXXXXXXX")
@@ -47,9 +48,13 @@ printf 'Testing commit %s\n' "$revision"
 trap - ERR
 failed=0
 rows=()
-for width in 375 1366; do
+cases=(375 1366)
+if [[ $1 == step1 ]]; then cases+=(1366-keys); fi
+for cell in "${cases[@]}"; do
+    width=${cell%%-*}
+    mode=${cell#"$width"}
     for theme in light dark; do
-        name=$1-$width-$theme
+        name=$1-$cell-$theme
         state=$work/$name
         result=FAIL
         if mkdir "$state" "$shots/$name" &&
@@ -58,7 +63,7 @@ for width in 375 1366; do
               -v "$yaml:/deps/yaml:ro" -v "$caddy:/usr/local/bin/caddy:ro" \
               -v "$work/src:/src:ro" -v "$modules:/src/editor/node_modules:ro" \
               -v "$state:/work" -v "$shots/$name:/shots" -w /src \
-              osos-pw python3 -B tests/e2e_journey.py "$1" "$width" "$theme"; then
+              osos-pw python3 -B tests/e2e_journey.py "$1" "$width" "$theme" "${mode:1}"; then
             result=PASS
         else
             failed=1
