@@ -185,3 +185,99 @@ html[dir=rtl] .lg-guide ol{list-style-type:persian}
 .lg-more{margin-block:.75rem}
 .lg-more summary{cursor:pointer;color:var(--ol-accent);padding-block:.6rem;font-weight:650}
 .lg-more .lg-guide{margin-block:.6rem}
+
+/* Learn directories and course navigation share the reader's palette. */
+.lsections,.ljoins,.lcourse-actions,.lfind>div{display:flex;align-items:center;gap:4px 16px;flex-wrap:wrap}
+.lsections,.ljoins,.lconnect,.lg-more{font:16px/1.45 system-ui,sans-serif}
+.lsections{font-size:15px;margin-block:0 16px;border-block-end:1px solid var(--ob-line)}
+.lsections a,.ljoins a,.lconnect,.lg-more summary,.learn .crumb a{
+  display:inline-flex;align-items:center;min-height:44px;color:var(--ob-accent);font-weight:600;overflow-wrap:anywhere}
+.lg-more summary{display:list-item;box-sizing:border-box;cursor:pointer}
+.lsections a,.lbtn,.learn a,.ljoins a,.lconnect,.lhits a{text-underline-offset:.18em}
+.ljoins[hidden],.lhits[hidden],.lfind button[hidden],.lg-choices[hidden]{display:none}
+.lfind,.lhits{max-width:48rem;font:16px/1.5 system-ui,sans-serif;color:var(--ob-text)}
+.lfind>div{gap:6px;flex-wrap:nowrap}
+.lfind input{min-width:0;flex:1;border-color:var(--ob-muted);padding-inline:10px}
+.lfind input::placeholder{opacity:1;color:var(--ob-muted)}
+.lfind button{background:transparent;color:var(--ob-accent);min-height:44px;border:0;text-decoration:underline;font:inherit;cursor:pointer}
+.lfind [role=status]:not(:empty){display:block;margin-block-start:12px;color:var(--ob-muted)}
+.lhits{gap:0;margin-block:8px 18px}
+.lhits li{padding:0}
+.lhits a{box-sizing:border-box;display:block;min-height:44px;padding:10px 8px;overflow-wrap:anywhere;color:var(--ob-accent)}
+.lhits a:has(strong){text-decoration:none}
+.lhits a:hover,.lhits a:focus-visible{background:var(--ob-accent-bg)}
+.lhits a strong{text-decoration:underline}
+.lhits a .lmeta{display:block}
+.lhits button{margin-block:8px}
+.learn :focus-visible,.lsections a:focus-visible,.lg-more summary:focus-visible,.ljoins a:focus-visible,
+.lfind :focus-visible,.lhits :focus-visible,.lstrip a:focus-visible,.lmove a:focus-visible,.lcheck :focus-visible{
+  outline:3px solid var(--ob-accent);outline-offset:2px}
+.learn,.learn a,.lg-guide,.lstrip,.lmove,.lcheck,.lbtn{overflow-wrap:anywhere}
+.learn .lcard,.learn .llevel{color:var(--ob-text)}
+.learn h1,.learn .lead{margin-block-start:0}
+.learn .lead{margin-block-end:6px}
+.lchoices{display:grid;grid-template-columns:minmax(0,1fr);gap:0 24px;margin-block-start:18px}
+.lchoices>*{min-width:0}
+.lnotice.ol-ai{margin-block:8px 0}
+.lshortcuts{display:flex;flex-wrap:wrap;gap:0 20px}
+.lshortcuts a{display:inline-flex;align-items:center;font-size:15px;min-height:44px;font-weight:600}
+.lothers h2{margin-block-start:6px}
+.lg-choices select{box-sizing:border-box}
+.ljoins:not([hidden]){max-width:100%;margin-inline:auto}
+.casepage>.ljoins,.casepage>.lg-more{max-width:720px;margin-inline:auto;padding-inline:16px}
+.lconnect+.lconnect{margin-inline-start:18px}
+#open-problems{scroll-margin-block-start:5rem}
+.lg-more .lg-guide{min-width:0}
+.lg-more .lg-guide select{min-width:0;max-width:100%}
+.lchoices .lstart{background:var(--ob-accent-bg);border-radius:12px;padding:16px}
+.lchoices .lstart h2{color:var(--ob-accent);font-size:15px;margin:0 0 4px}
+.lchoices .lstart .lcard{padding:0;background:transparent;border:0}
+.lchoices .lcard strong{text-decoration:underline;text-underline-offset:.18em}
+.lchoices .lstart .lcard strong{font-size:21px}
+.lchoices .lstart .lbegin{margin-block-start:12px}
+.lchoices .lcard .lmeta{margin-block-start:6px}
+.lchoices .lg-guide{margin:0}
+.lchoices .lg-choices{gap:8px}
+.lchoices .lg-choices select{font-size:16px;min-width:0;max-width:100%;text-overflow:ellipsis}
+.lchoices+.lhomegrid{grid-template-areas:none}
+.lchoices+.lhomegrid>.lsubj,.lchoices+.lhomegrid>.llevels{grid-area:auto;min-width:0}
+.lcourse-actions{margin-block:16px;gap:10px 16px}
+.lbegin.lprimary,.lmove .lprimary{color:var(--ol-accent-ink);background:var(--ol-accent)}
+.lg-guide li a{display:inline-block;min-height:44px;box-sizing:border-box;padding-block:9px}
+.lg-guide ol li{padding-block:0}
+.lg-gaps{color:var(--ob-muted);font-size:15px;border-block-start:1px solid var(--ob-line);margin-block-start:8px;padding-block-start:10px}
+.lg-gaps .lg-missing{display:flex;flex-wrap:wrap;padding:0;gap:0 20px;list-style:none}
+.lg-gaps li{padding-block:0}
+.learn .ladder{margin:0}
+.learn .ladder li{grid-template-columns:36px minmax(0,1fr);padding-block:8px 12px}
+.learn .ladder a{display:flex;align-items:center;padding:0}
+.learn .ladder .ln{margin-block-start:4px}
+.ladder .lmeta{grid-column:2}
+.lstrip .lpath,.lstrip .lskip{display:inline-flex;align-items:center;min-height:44px}
+.lstrip .lpath{min-width:0}
+.lstrip .lbtn,.lmove .lbtn,.lbegin{box-sizing:border-box;justify-content:center;text-align:center;max-width:100%}
+.lstrip .lbtn.off{display:none}
+html[lang=en] .lstrip .lbtn,html[lang=en] .lstrip .lpath{font-size:15px}
+.lcourse-actions,.lcheck,.learn [id],.ljoins,.lmove,.lstrip{scroll-margin-block-start:5rem}
+.lcheck fieldset,.lcheck legend,.lopt label{min-width:0;max-width:100%;box-sizing:border-box}
+.lcheck .lfeed a{display:inline-flex;align-items:center;min-height:44px}
+.lmove{border-block-start:1px solid var(--ob-line);padding-block-start:12px}
+.lmove p{margin-block:6px}
+.lnext{font-weight:600}
+@media(min-width:900px){
+  .lchoices{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .lchoices .lg-guide{margin:0}
+  .lchoices #reading-guide h2{margin-block-start:0}
+  .lchoices+.lhomegrid{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+}
+@media(max-width:600px){
+  .lsections{font-size:14px;justify-content:space-between;gap:0 8px}
+  .lchoices .lstart{padding:12px}
+  .lchoices .lstart .lab{font-size:16px}
+  .lchoices .lstart .lmeta{font-size:14px}
+  .lchoices .lg-choices{grid-template-columns:minmax(0,1fr)}
+  .lstrip .lpath{flex-basis:100%}
+  .lstrip .lbtn{padding-inline:10px}
+  .lstrip .lstep{font-size:14px}
+}
+@media print{.lsections,.ljoins,.lfind,.lhits,.lcourse-actions{display:none}}

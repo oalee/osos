@@ -197,7 +197,7 @@ const pfMeta = `title:${title.replace(/[,:]/g, ' ')}${it ? `, id:${it.id}` : ''}
             {g.total > g.rows.length && <p class="more">{moreN(g.total - g.rows.length)}. <a href={mapHref}>{T.seeOnMap}</a></p>}
           </>)}
           {citing.length > 0 && <>
-            <h3>{T.problemsCite} ({citing.length})</h3>
+            <h3 id="open-problems">{T.problemsCite} ({citing.length})</h3>
             <ul>{citing.map((c) => <li><a href={`/${lang}/problems/${c.id}/`} lang={lang === 'fa' && !c.title_fa ? 'en' : undefined} dir={lang === 'fa' && !c.title_fa ? 'ltr' : undefined}>{lang === 'fa' && c.title_fa ? c.title_fa : c.title}</a><span class="k">{lang === 'fa' ? 'مسئله' : 'Problem'}</span></li>)}</ul>
           </>}
           {platN > 0 && <p class="more">{T.onPlatform.replace('{n}', platN)} · <a href={mapHref}>{T.seeThem}</a></p>}
@@ -245,6 +245,13 @@ const pfMeta = `title:${title.replace(/[,:]/g, ' ')}${it ? `, id:${it.id}` : ''}
       const L = JSON.parse(btn.dataset.labels!);
       const order = ['plain', 'standard', 'expert'];
       const params = new URLSearchParams(location.search);
+      // Reading controls own just these two parameters. Keep the course and fragment.
+      function clearReadingOverride() {
+        const url = new URL(location.href);
+        url.searchParams.delete('reading');
+        url.searchParams.delete('length');
+        history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+      }
       const stored = () => { let d = 'plain', l = 'full'; try { d = localStorage.getItem('osos.reading') || 'plain'; l = localStorage.getItem('osos.length') || 'full'; } catch {} return { diff: d, len: l }; };
       let fromLink = false, mine = stored();
       let cur = { ...mine };
@@ -260,12 +267,12 @@ const pfMeta = `title:${title.replace(/[,:]/g, ' ')}${it ? `, id:${it.id}` : ''}
         let msg = note || '';
         if (fromLink && !note) msg = L.fromLink.replace('{s}', L[shown]).replace('{l}', l === 'short' ? L.shortLabel : '');
         notice.hidden = !msg && !fromLink; notice.innerHTML = '';
-        if (msg || fromLink) { notice.append(msg); if (fromLink) { const a = document.createElement('a'); a.href = '#'; a.textContent = L.useMine.replace('{d}', L[mine.diff] || mine.diff); a.onclick = (e) => { e.preventDefault(); fromLink = false; cur = stored(); history.replaceState(null, '', location.pathname + location.hash); sync(); }; notice.append(a); } }
+        if (msg || fromLink) { notice.append(msg); if (fromLink) { const a = document.createElement('a'); a.href = '#'; a.textContent = L.useMine.replace('{d}', L[mine.diff] || mine.diff); a.onclick = (e) => { e.preventDefault(); fromLink = false; cur = stored(); clearReadingOverride(); sync(); }; notice.append(a); } }
       };
       const set = (k: 'diff' | 'len', v: string) => {
         if (fromLink) { fromLink = false; }
         cur[k] = v; mine = { ...cur }; try { localStorage.setItem('osos.reading', mine.diff); localStorage.setItem('osos.length', mine.len); } catch {}
-        const u = new URL(location.href); u.searchParams.delete('reading'); u.searchParams.delete('length'); history.replaceState(null, '', u.pathname + u.hash);
+        clearReadingOverride();
         sync();
       };
       const toggle = (open: boolean) => { panel.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };

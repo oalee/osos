@@ -139,15 +139,21 @@ def timeline(lg, d):
               f'data-empty="{tr("Nothing matches these filters.")}"></p>')
     pager = (f'<nav class="item-pages" hidden aria-label="{e(W["contributions"])}"><button type="button">{tr("Previous")}</button>'
              f'<button type="button">{tr("Next")}</button></nav>')
-    heading = '<h2>%s</h2>' if lg == "en" else '<h1 class="ol-h1">%s</h1>'
+    draft = re.sub(r"(claude-[a-z0-9-]+)", r"<bdi>\1</bdi>", e(W["draft"]))
+    heading = '<h1 class="ol-h1">%s</h1>'
+    if lg == "en":
+        t = people_index.words(lg)
+        heading = ('<h2>%s</h2>' + f'<p class="ol-ai">{draft}</p>'
+                   + f'<a class="plearn" href="/{lg}/learn/">{e(t("Learn"))}</a>')
+        draft = ""
     return (heading % e(W["title"]) + '<p class="lead ol-lead">%s</p>'
             '%s<nav aria-label="%s"><h2 class="pjump">%s</h2><ul class="pchips">%s</ul></nav>'
-            '%s<ol class="plist" aria-label="%s">%s</ol>%s<p class="lhonest">%s</p>'
+            '%s<ol class="plist" aria-label="%s">%s</ol>%s%s'
             '<script defer src="/assets/osos-people.js"></script>'
             % (e(W["lead"]), names_index(lg, W, d)+controls, e(W["pick_year"]), e(W["jump"]), reset+chips, status,
                e(W["contributions"]), "".join(parts),
                pager,
-               re.sub(r"(claude-[a-z0-9-]+)", r"<bdi>\1</bdi>", e(W["draft"]))))
+               f'<p class="lhonest">{draft}</p>' if draft else ""))
 
 
 def fact(lg, W, label, b, latin):
@@ -240,13 +246,22 @@ def profile(lg, d, dist, p, order, probs=(), moments=""):
         e(W["title"]),
         '<a href="/%s/people/%s/" rel="prev">%s: %s</a>' % (lg, pv, e(W["prev"]), wrap(lg, nm[pv], latin)) if pv else "",
         '<a href="/%s/people/%s/" rel="next">%s: %s</a>' % (lg, nx, e(W["next"]), wrap(lg, nm[nx], latin)) if nx else "")
-    body = ('<p class="crumb"><a href="/%s/people/#science">%s</a></p><h1>%s</h1>%s<p class="lead">%s</p>%s'
-            '<section class="psec"><h2>%s</h2><ol class="pcontrib">%s</ol></section>%s'
-            '<section class="psec"><h2>%s</h2><ul class="plinks">%s</ul></section>'
-            '<p class="pnote">%s</p><p class="pnote">%s</p><p class="pnote">%s</p>%s'
-            % (lg, e(W["back"]), t(p["name"]), also, t(p["added"]), '<dl class="pfacts">%s</dl>' % facts if facts else "", e(W["contributions"]), "".join(cs), moments + nk,
+    draft = '<p class="pnote">%s</p>' % re.sub(r"(claude-[a-z0-9-]+)", r"<bdi>\1</bdi>", e(W["draft"]))
+    lead, tail = "", draft
+    if lg == "en":
+        label = people_index.words(lg)
+        lead = (draft + f'<nav class="pquick" aria-label="{e(W["profile"])}">'
+                f'<a href="#contributions">{e(label("Contributions"))}</a>'
+                f'<a href="#sources">{e(W["sources"])}</a>'
+                f'<a href="/{lg}/learn/">{e(label("Learn"))}</a></nav>')
+        tail = ""
+    body = ('<p class="crumb"><a href="/%s/people/#science">%s</a></p><h1>%s</h1>%s<p class="lead">%s</p>%s%s'
+            '<section class="psec" id="contributions"><h2>%s</h2><ol class="pcontrib">%s</ol></section>%s'
+            '<section class="psec" id="sources"><h2>%s</h2><ul class="plinks">%s</ul></section>'
+            '<p class="pnote">%s</p><p class="pnote">%s</p>%s%s'
+            % (lg, e(W["back"]), t(p["name"]), also, t(p["added"]), lead, '<dl class="pfacts">%s</dl>' % facts if facts else "", e(W["contributions"]), "".join(cs), moments + nk,
                e(W["sources"]), "".join("<li>%s</li>" % x for x in src_links(lg, d, p["sources"], latin)),
-               e(W["written_by_others"]), e(W["no_portrait"]), re.sub(r"(claude-[a-z0-9-]+)", r"<bdi>\1</bdi>", e(W["draft"])), nav))
+               e(W["written_by_others"]), e(W["no_portrait"]), tail, nav))
     return page(lg, re.sub(r"<[^>]+>", "", p["name"][lg]) + " · " + W["title"], p["added"][lg], "people/%s/" % p["id"], body)
 
 

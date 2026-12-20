@@ -13,6 +13,7 @@ import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import history_timeline
+import people_of_science
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LDIR = os.path.join(ROOT, "site", "learn")
@@ -261,7 +262,9 @@ def resolve(d, checks, dist):
                 sub = sub_of(s)
                 t_lg = page_title(dist, lg, sub)
                 eng = lg == "fa" and not t_lg
-                title = t_lg or page_title(dist, "en", sub) or key_of(s)
+                title = t_lg or page_title(dist, "en", sub)
+                if not title:
+                    raise ValueError(f"Missing lesson page or title: {sub}")
                 url = "/%s/%s/" % ("en" if eng else lg, sub)
                 st = {"key": key_of(s), "url": url, "title": title, "kind": "watch" if "video" in s else "read", "english": eng}
                 if "page" in s or "project" in s:
@@ -431,11 +434,23 @@ def objs_of(lg, W, items, checks, calc=None, lvl=None):
     return out
 
 
+def review_count(lg, W, steps):
+    return F(lg, W["browse"]["review_count"], reviewed=sum(bool(s.get("reviewed")) for s in steps), total=len(steps))
+
+
+def begin(lg, W, p):
+    step = p["steps"][0]
+    return ('<a class="lbtn lprimary lbegin" href="%s?path=%s">%s</a>'
+            % (e(step["url"]), e(p["id"]), e(W["browse"]["start"])))
+
+
 def course_card(lg, W, p, fa_keys, show_levels=True):
     ks = [s["key"] for s in p["steps"]]
     meta = [N(lg, W, "steps_n", len(p["steps"])), kinds(p["steps"], W)]
     if lg == "fa":
         meta.append(F(lg, W["fa_of"], f=sum(1 for k in ks if k in fa_keys), n=len(ks)))
+    if "browse" in W and any(step.get("reviewed") for step in p["steps"]):
+        meta.append(review_count(lg, W, p["steps"]))
     if show_levels:
         meta.append(" / ".join(p["level_titles"]))
     return ('<li><a class="lcard" href="/%s/learn/%s/"><strong>%s</strong><span class="lab">%s</span><span class="lmeta">%s</span></a></li>'
@@ -467,6 +482,8 @@ def video_row(lg, W, ctx):
     for p in ctx["paths"]:
         for s in p["steps"]:
             if s["kind"] == "watch" and s.get("video") and s["video"] not in seen:
+                if "browse" in W and (lg, s["video"]) not in ctx["films"]:
+                    continue
                 seen.add(s["video"])
                 meta = " · ".join(([s["length"]] if s.get("length") else []) + [F(lg, W["video_in"], course=p["title"])])
                 li.append('<li><a class="lcard lvid" href="%s?path=%s"><strong><span class="lplay" aria-hidden="true">&#9654;</span> %s</strong><span class="lmeta">%s</span></a></li>'
@@ -505,7 +522,7 @@ def problems_row(lg, W, ctx, topics, title_key="prob_h", small=False):
         return '<section class="lprobs"><h2>%s</h2><p class="lmeta">%s</p></section>' % (e(W[title_key]), e(W["prob_none"]))
     li = "".join('<li><a class="lcard" href="/%s/problems/%s/"><strong>%s</strong><span class="lmeta">%s</span></a></li>'
                  % (lg, pr["id"], e(pr["title"][lg]), e(N(lg, W, "prob_topics", n))) for _, _, pr, n in hits)
-    return '<section class="lprobs"><h2>%s</h2><p class="lmeta">%s</p><ul class="lcards">%s</ul></section>' % (e(W[title_key]), e(W["prob_note"]), li)
+    return '<section class="lprobs" id="open-problems"><h2>%s</h2><p class="lmeta">%s</p><ul class="lcards">%s</ul></section>' % (e(W[title_key]), e(W["prob_note"]), li)
 
 
 def wiki_topics(lg, ctx):
@@ -514,6 +531,7 @@ def wiki_topics(lg, ctx):
     names = {p["id"]: p["title"] for p in ctx["paths"]}
     mapped = {t["wiki"]: key for key, t in topics.items() if t.get("wiki")}
     wiki = {}
+    ctx["wiki_titles"] = {}
     for filename in sorted(os.listdir(os.path.join(ROOT, "site", "wiki"))):
         sub, ext = os.path.splitext(filename)
         if ext != ".md" or not sub.startswith("wiki-") or not SLUG.fullmatch(sub):
@@ -521,6 +539,7 @@ def wiki_topics(lg, ctx):
         title = page_title(ctx["dist"], lg, sub)
         if not title:
             continue
+        ctx["wiki_titles"][sub] = title
         wiki[sub] = mapped.get(sub, sub)
         with open(os.path.join(ctx["dist"], lg, sub, "index.html"), encoding="utf-8") as f:
             html = f.read()
@@ -544,11 +563,61 @@ def wiki_topics(lg, ctx):
     ctx.update(wiki=wiki, names=names)
 
 
-def related(lg, ctx):
+def section_links(lg, W, current):
+    b = W["browse"]
+    links = [("learn/", W["title"]), ("learn/#courses", W["paths"]), ("wiki/", b["wiki"]),
+             ("people/#science", b["people"]), ("video/", W["videos_h"])]
+    items = "".join(f'<a href="/{lg}/{url}">{e(label)}</a>' for url, label in links if url != current)
+    return f'<nav class="lsections" aria-label="{e(b["nav"])}">{items}</nav>'
+
+
+def finder(lg, W, label):
+    b = W["browse"]
+    return (f'<form class="lfind" role="search" aria-label="{e(label)}" action="/{lg}/search/">'
+            f'<label for="lq">{e(label)}</label><div><input id="lq" type="search" dir="auto" '
+            f'name="q" maxlength="120" placeholder="{e(W["find_ph"])}" autocomplete="off" aria-controls="lhits">'
+            f'<button type="button" id="lclear" hidden>{e(b["clear"])}</button></div>'
+            '<span role="status" id="lcount"></span></form><ul class="lhits" id="lhits" hidden></ul>')
+
+
+def library(lg, ctx):
+    """Only public wiki titles, science biographies and current, playable films.
+    People pages build after Learn. Never import member records or gated profiles.
+    """
+    b = ctx["guide"]["words"][lg]["browse"]
+    rows = [dict(title=name, url=f"/{lg}/{slug}/", kind=b["wiki"])
+            for slug, name in ctx["wiki_titles"].items()]
+    for person in people_of_science.load()["people"]:
+        if (person.get("private") or person.get("draft") or person.get("visibility", "public") != "public"
+                or person.get("status") in ("private", "draft", "withdrawn")
+                or person.get("public") is False or person.get("listed") is False):
+            continue
+        rows.append(dict(title=person["name"][lg], url=f'/{lg}/people/{person["id"]}/',
+                         kind=b["people"], info=" ".join(person.get("also") or [])))
+    for (lang, slug), film in ctx["films"].items():
+        if lang == lg:
+            rows.append(dict(title=film["title"], url=f"/{lg}/video/{slug}/",
+                             kind=ctx["guide"]["words"][lg]["video"], info=film.get("explains", "")))
+    return rows
+
+
+def lesson_link(lg, W, path, number):
+    label = F(lg, W["browse"]["join"], n=number, total=len(path["steps"]), course=path["title"])
+    step = path["steps"][number-1]
+    return f'<a href="{e(step["url"])}?path={e(path["id"])}">{e(label)}</a>'
+
+
+def related(lg, ctx, W):
     """Return paths on reading and video pages, including direct visits from Wiki."""
     config = ctx["guide"]
     w = config["words"][lg]
     links = {"wiki": {"/%s/learn/" % lg: w["steps"]}}
+    entries = {}
+    if "browse" in W:
+        for path in ctx["paths"]:
+            for number, step in enumerate(path["steps"], 1):
+                sub = step["url"].split("/", 2)[2].rstrip("/")
+                entries.setdefault(sub, []).append(lesson_link(lg, W, path, number))
     for course in ctx["paths"]:
         key = course["id"]
         topic = config["topics"][key]
@@ -564,6 +633,10 @@ def related(lg, ctx):
                 group["/%s/%s/" % (lg, topic["paper"])] = paper + (" (" + w["text"] + ")" if lg == "fa" else "")
     for sub in ctx["wiki"]:
         links.setdefault(sub, {})
+    if "browse" in W:
+        links["video"] = {}
+        for sub in entries:
+            links.setdefault(sub, {})
     for sub, group in links.items():
         path = os.path.join(ctx["dist"], lg, sub, "index.html")
         if not os.path.isfile(path):
@@ -581,9 +654,35 @@ def related(lg, ctx):
                      '<details class="lg-more"><summary>%s</summary>%s%s</details><!--/learn-links-->'
                      % (e(w["steps"]), anchors, content))
         clean = re.sub(r"<!--learn-links-->.*?<!--/learn-links-->", "", before, flags=re.S)
+        if "browse" in W:
+            b = W["browse"]
+            style = '<link rel="stylesheet" href="/assets/osos-learn.css">'
+            if sub == "video":
+                inner = section_links(lg, W, "video/")
+            elif sub == "wiki":
+                payload = json.dumps(dict(mode="wiki", lang=lg, words=W, library=[
+                    row for row in ctx["library"] if row["kind"] == b["wiki"]]), ensure_ascii=False).replace("</", "<\\/")
+                inner = (section_links(lg, W, "wiki/") + finder(lg, W, b["find_wiki"])
+                         + f'<script>window.OSOS_LEARN={payload}</script><script src="/assets/osos-learn.js" defer></script>')
+            else:
+                joins = "".join(entries.get(sub, ()))
+                inner = f'<nav class="ljoins" aria-label="{e(b["related"])}">{joins}</nav>' if joins else ""
+                if sub in ctx["wiki"]:
+                    if 'id="connections"' in clean:
+                        inner += f'<a class="lconnect" href="#connections">{e(b["connections"])}</a>'
+                    if 'id="open-problems"' in clean:
+                        inner += f'<a class="lconnect" href="#open-problems">{e(b["open"])}</a>'
+                    inner += (f'<details class="lg-more"><summary>{e(b["see_also"])}</summary>'
+                              f'{anchors}{content}</details>')
+                elif anchors:
+                    inner += f'<details class="lg-more"><summary>{e(b["related"])}</summary>{anchors}</details>'
+            block = f'<!--learn-links-->{style}{inner}<!--/learn-links-->'
         # Keep the suggested order heading below the topic title.
-        anchor = r"</h1>" if sub in ctx["wiki"] and "</h1>" in clean else r"<main\b[^>]*>"
-        after = re.sub(anchor, lambda m: m.group() + block, clean, count=1)
+        anchor = r"</h1>" if (sub in ctx["wiki"] or (sub == "wiki" and "browse" in W)) and "</h1>" in clean else r"<main\b[^>]*>"
+        if sub.startswith("case/") and "browse" in W:
+            after = re.sub(r'<div role="main" class="case"[^>]*>', lambda m: block + m.group(), clean, count=1)
+        else:
+            after = re.sub(anchor, lambda m: m.group() + block, clean, count=1)
         if before != after:
             with open(path, "w", encoding="utf-8") as f:
                 f.write(after)
@@ -623,9 +722,14 @@ def guide(lg, ctx, current=None):
                     lang = "en"
                     title = page_title(ctx["dist"], lang, sub)
             if not title:
-                missing.append("<li>%s · %s</li>" % (e(label), e(w["later"])))
+                missing.append("<li>%s</li>" % e(label) if "browse" in w else "<li>%s · %s</li>" % (e(label), e(w["later"])))
                 continue
             url = "/%s/%s/" % (lang, sub) + topic.get(kind + "_suffix", "")
+            if "browse" in w:
+                course = next((p for p in ctx["paths"] if p["id"] == key), None)
+                if course and any(s["url"] == url.split("?")[0] for s in course["steps"]):
+                    route, _, fragment = url.partition("#")
+                    url = route + ("&" if "?" in route else "?") + "path=" + key + ("#" + fragment if fragment else "")
             if lang != lg:
                 note = "به انگلیسی" if lg == "fa" else "English"
             steps.append('<li data-kind="%s"><a href="%s">%s · <bdi lang="%s">%s</bdi></a>%s</li>' %
@@ -633,16 +737,19 @@ def guide(lg, ctx, current=None):
         extra = key.startswith("wiki-")
         target = key if extra else "learn/" + key
         heading = '' if current else '<h3><a href="/%s/%s/">%s</a></h3>' % (lg, target, e(name))
+        gaps = '<ul class="lg-missing">%s</ul>' % "".join(missing) if missing else ""
+        if gaps and "browse" in w:
+            gaps = '<div class="lg-gaps">%s%s</div>' % (e(w["browse"]["gaps"]), gaps)
         panels.append('<div data-topic="%s"%s>%s<ol aria-label="%s">%s</ol>%s</div>' %
                       (key, " hidden" if extra and not current else "", heading, e(w["steps"]), "".join(steps),
-                       '<ul class="lg-missing">%s</ul>' % "".join(missing) if missing else ""))
+                       gaps))
     def select(name, label, items):
         return '<label>%s<select id="lg-%s">%s</select></label>' % (e(label), name, "".join(items))
     choose = "" if current else select("topic", w["topic"], options)
     levels = select("level", w["level"], ['<option value="%s">%s</option>' % (k, e(w[k])) for k in config["orders"]])
     prompts = "".join('<p data-prompt="%s"%s>%s</p>' % (k, "" if k == "new" else " hidden", e(w["prompts"][k]))
                       for k in config["orders"])
-    return ('<section class="lg-guide ol-today" data-orders="%s"><div class="lg-choices" hidden>%s%s</div>'
+    return ('<section class="lg-guide ol-today" data-search-ignore data-orders="%s"><div class="lg-choices" hidden>%s%s</div>'
             '<h2>%s</h2><div aria-live="polite">%s</div><p class="lmeta">%s %s</p></section>' %
             (e(json.dumps(config["orders"])), choose, levels, e(w["steps"]), prompts + "".join(panels), e(w["local"]), e(w["draft"]))) + '<script src="/assets/osos-learn-guide.js" defer></script>'
 
@@ -651,7 +758,8 @@ def progress(lg, W, ctx):
     st_all, calc = ctx["stats_all"], ctx["calc"]
     about = block(lg, W, ctx["edu"]["idea"][lg], objs_of(lg, W, ctx["edu"]["objectives"], ctx["checks"], calc), st_all, ctx["edu"].get("next", {}).get(lg), extra=ctx["platform_extra"],
                   more_links=False, lead=W["obj_lead_platform"])
-    return '<h1>%s</h1><div class="labout lblock lcols">%s</div><p class="lhonest">%s</p>' % (e(W["progress"]), about, e(W["honest"]))
+    back = crumb(lg, W) if "browse" in W else ""
+    return back + '<h1>%s</h1><div class="labout lblock lcols">%s</div><p class="lhonest">%s</p>' % (e(W["progress"]), about, e(W["honest"]))
 
 
 def home(lg, W, ctx):
@@ -672,6 +780,32 @@ def home(lg, W, ctx):
         lv.append('<li><a class="llevel" href="/%s/learn/level/%s/"><span class="lmark" aria-hidden="true">%s</span> <strong>%s</strong> <span class="lmeta">%s</span></a></li>'
                   % (lg, x["id"], "◐" if n else "○", e(x["title"][lg]), e(N(lg, W, "cnt_courses", n) if n else W["st_not"])))
     _, videos_h = video_row(lg, W, ctx)
+    if "browse" in W:
+        b = W["browse"]
+        cards = "".join(course_card(lg, W, p, fa_keys) for p in paths if not p["start"])
+        first = "".join(course_card(lg, W, p, fa_keys) for p in start)
+        topics = topics_of([s for p in paths for s in p["steps"]])
+        problems = problems_row(lg, W, ctx, topics)
+        more = f'<a href="#reading-guide">{e(b["guide_title"])}</a>'
+        if 'id="open-problems"' in problems:
+            more += f'<a href="#open-problems">{e(b["open"])}</a>'
+        starter = (f'<section class="lstart"><h2>{e(W["start_here"])}</h2>'
+                   f'<ul class="lcards">{first}</ul>{begin(lg, W, start[0])}</section>') if start else ""
+        notice = review_count(lg, W, [s for p in paths for s in p["steps"]]) if any(
+            s.get("reviewed") for p in paths for s in p["steps"]) else b["review_none"]
+        return (f'<h1>{e(W["title"])}</h1><p class="lead lidea">{e(W["lead"])}</p>'
+                + section_links(lg, W, "learn/") + finder(lg, W, ctx["guide"]["words"][lg]["search"])
+                + f'<p class="ol-ai lnotice">{e(notice)}</p>'
+                + f'<div id="lbody"><div class="lchoices"><div id="courses">{starter}'
+                + f'<nav class="lshortcuts" aria-label="{e(b["see_also"])}">{more}</nav>'
+                + f'<section class="lothers"><h2>{e(b["course_list"])}</h2><ul class="lcards">{cards}</ul></section></div>'
+                + f'<div id="reading-guide"><h2>{e(b["guide_title"])}</h2>{guide(lg, ctx)}</div></div>'
+                f'<div class="lhomegrid"><section class="lsubj"><h2>{e(W["by_subject"])}</h2><ul class="lcards lsubjects">{sub}</ul>'
+                f'<h3 class="lnoth">{e(F(lg, W["not_yet"], n=len(off)))}</h3><ul class="lchips">{chips}</ul></section>'
+                f'<section class="llevels"><h2>{e(W["by_level"])}</h2><ul class="llist">{"".join(lv)}</ul></section></div>'
+                + videos_h + problems
+                + f'<p><a href="/{lg}/learn/progress/">{e(W["progress"])}</a></p></div>'
+                f'<p class="lhonest">{e(b["saved"])}</p>')
     return """<h1>%s</h1>
 <p class="lead lidea">%s</p>
 <form class="lfind" role="search" onsubmit="return false"><label for="lq">%s</label><input id="lq" type="search" placeholder="%s" autocomplete="off"></form>
@@ -760,8 +894,17 @@ def subject_page(lg, W, ctx, f):
 
 def ladder(lg, p, W, ctx):
     li = []
+    reviewed = sum(bool(s.get("reviewed")) for s in p["steps"])
     for i, s in enumerate(p["steps"], 1):
         meta = [("▶ " if s["kind"] == "watch" else "") + W["kind_" + s["kind"]] + (" " + F(lg, W["minutes"], n=s["min"]) if s.get("min") else "") + (" " + s["length"] if s.get("length") else "")]
+        if "browse" in W:
+            b = W["browse"]
+            if s.get("video") and (lg, s["video"]) not in ctx["films"]:
+                meta = [b["script"]]
+            if s.get("checks"):
+                meta.append(b["checks"])
+            if 0 < reviewed < len(p["steps"]):
+                meta.append(b["reviewed"] if s.get("reviewed") else b["unchecked"])
         if s["english"]:
             meta.append(W["english"])
         li.append('<li data-key="%s"><span class="ln" aria-hidden="true">%s</span><a href="%s?path=%s" %s>%s</a><span class="lmeta">%s</span><span class="ltick" hidden>&#10003; %s</span></li>'
@@ -771,6 +914,21 @@ def ladder(lg, p, W, ctx):
     objs = objs_of(lg, W, p["objectives_raw"], ctx["checks"])
     meta = '<p class="lmeta">%s: <a href="/%s/learn/subject/%s/">%s</a> · %s: %s</p>' % (e(W["subject_l"]), lg, f["id"], e(f["title"][lg]), e(W["level_l"]), " / ".join(
         '<a href="/%s/learn/level/%s/">%s</a>' % (lg, x["id"], e(x["title"][lg])) for x in ctx["levels"] if x["id"] in p["levels"]))
+    if "browse" in W:
+        b = W["browse"]
+        problems = problems_row(lg, W, ctx, topics_of(p["steps"]))
+        crumb_links = f'<a href="/{lg}/learn/#courses">{e(W["paths"])}</a>'
+        if 'id="open-problems"' in problems:
+            crumb_links += f'<a href="#open-problems">{e(b["open"])}</a>'
+        intro = (f'<nav class="lshortcuts" aria-label="{e(b["nav"])}">{crumb_links}</nav>'
+                 f'<h1>{e(p["title"])}</h1><p class="lead">{e(p["about"])}</p>{meta}'
+                 f'<p class="ol-ai">{e(review_count(lg, W, p["steps"]) if reviewed else b["review_none"])}</p>')
+        steps = (f'<div class="lcourse-actions">{begin(lg, W, p)}<span class="lmeta" id="lprogress"></span></div>'
+                 f'<h2>{e(ctx["guide"]["words"][lg]["all"])}</h2><ol class="ladder">{"".join(li)}</ol>')
+        more = (f'<details class="lg-more"><summary>{e(b["course_guide"])}</summary>{guide(lg, ctx, p["id"])}</details>'
+                + problems)
+        about = block(lg, W, "", objs, st, None, with_idea=False, more_links=False)
+        return intro + steps + more + f'<div class="lblock lcols">{about}</div>'
     return """%s
 <h1>%s</h1>
 <p class="lead">%s</p>%s
@@ -787,19 +945,21 @@ def inject(dist, lg, steps_by_key, paths, W, words):
     seen = set()
     for p in paths:
         for s in p["steps"]:
-            if s["kind"] != "read" or s["key"] in seen:
+            if (s["kind"] != "read" and "browse" not in W) or s["key"] in seen:
                 continue
             seen.add(s["key"])
-            f = os.path.join(dist, lg, s["key"], "index.html")
+            sub = "video/" + s["video"] if s.get("video") else s["key"]
+            f = os.path.join(dist, lg, sub, "index.html")
             if not os.path.exists(f):
                 continue
             mine = [{"id": q["id"], "title": q["title"], "steps": [{k: v for k, v in x.items() if k in ("key", "url", "title", "kind", "english", "academic")} for x in q["steps"]]}
                     for q in paths if any(x["key"] == s["key"] for x in q["steps"])]
             step = next(x for q in paths for x in q["steps"] if x["key"] == s["key"])
             payload = {"lang": lg, "mode": "step", "key": s["key"], "words": W, "paths": mine, "checks": step.get("checks", []), "outside": step.get("outside"), "home": "/%s/learn/" % lg}
-            block = MARK[0] + '<link rel="stylesheet" href="/assets/osos-learn.css"><script>window.OSOS_LEARN=%s</script><script src="/assets/osos-learn.js"></script>' % json.dumps(payload, ensure_ascii=False).replace("</", "<\\/") + MARK[1]
             t = open(f, encoding="utf-8", errors="surrogateescape").read()
             t = re.sub(re.escape(MARK[0]) + ".*?" + re.escape(MARK[1]), "", t, flags=re.S)
+            css = '<link rel="stylesheet" href="/assets/osos-learn.css">'
+            block = MARK[0] + ("" if css in t else css) + '<script>window.OSOS_LEARN=%s</script><script src="/assets/osos-learn.js"></script>' % json.dumps(payload, ensure_ascii=False).replace("</", "<\\/") + MARK[1]
             t = t.replace("</body>", block + "</body>", 1)
             open(f, "w", encoding="utf-8", errors="surrogateescape").write(t)
             n += 1
@@ -825,6 +985,8 @@ def build(dist):
     total, pages = 0, 0
     for lg in ("en", "fa"):
         W = d["words"][lg]
+        if "browse" in config["words"][lg]:
+            W = dict(W, browse=config["words"][lg]["browse"])
         paths = res[lg]
         lt = {x["id"]: x["title"][lg] for x in levels}
         for p, raw in zip(paths, d["paths"]):
@@ -845,7 +1007,9 @@ def build(dist):
                "platform_extra": extra, "broad": broad, "dist": dist, "problems": load_problems()}
         ctx.update(guide=dict(config, topics={k: dict(v) for k, v in config["topics"].items()}), films=films)
         wiki_topics(lg, ctx)
-        flat = [{"title": s["title"], "url": s["url"], "path": p["id"], "pathTitle": p["title"], "n": i, "english": s["english"]} for p in paths for i, s in enumerate(p["steps"], 1)]
+        if "browse" in W:
+            ctx["library"] = library(lg, ctx)
+        flat = [{"title": s["title"], "url": s["url"], "path": p["id"], "pathTitle": p["title"], "n": i, "total": len(p["steps"]), "english": s["english"]} for p in paths for i, s in enumerate(p["steps"], 1)]
         parts_idx = ([{"title": f["title"][lg], "info": f["idea"][lg], "url": "/%s/learn/subject/%s/" % (lg, f["id"]), "kind": "subject"} for f in fields]
                      + [{"title": p["title"], "info": p["about"], "url": "/%s/learn/%s/" % (lg, p["id"]), "kind": "course"} for p in paths]
                      + [{"title": x["title"][lg], "info": x["idea"][lg], "url": "/%s/learn/level/%s/" % (lg, x["id"]), "kind": "level"} for x in levels])
@@ -858,7 +1022,7 @@ def build(dist):
             os.makedirs(global_pages, exist_ok=True)
             open(os.path.join(global_pages, "index.html"), "w", encoding="utf-8").write(shell(lg, title, desc, tail, body, mode, pj(extra_json or {"mode": mode}), W))
         put("progress", "learn/progress/", W["progress"], W["about_edu"], progress(lg, W, ctx), "part")
-        put("", "learn/", W["title"], W["lead"], home(lg, W, ctx), "home", {"mode": "home", "steps": flat, "parts": parts_idx})
+        put("", "learn/", W["title"], W["lead"], home(lg, W, ctx), "home", {"mode": "home", "steps": flat, "parts": parts_idx, "library": ctx.get("library", [])})
         for p in paths:
             put(p["id"], "learn/%s/" % p["id"], p["title"] + " · " + W["title"], p["about"], ladder(lg, p, W, ctx), "path")
         for x in levels:
@@ -867,7 +1031,7 @@ def build(dist):
         for f in fields:
             put("subject/" + f["id"], "learn/subject/%s/" % f["id"], f["title"][lg] + " · " + W["title"], f["idea"][lg], subject_page(lg, W, ctx, f), "part")
             pages += 1
-        related(lg, ctx)
+        related(lg, ctx, W)
         total += inject(dist, lg, None, paths, W, None)
     print("learn_pages: %d courses, %d level and subject pages, step pages prepared %d" % (len(d["paths"]), pages, total))
     print("learn_pages: history timeline on %d page(s)" % history_timeline.inject(dist))

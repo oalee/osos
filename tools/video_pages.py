@@ -282,7 +282,7 @@ class Site:
             rows += '<div><dt>%s</dt><dd>%s</dd></div>' % (E(W("status")), chips)
             if srcs:
                 rows += '<div><dt>%s</dt><dd><ul class="vp-src">%s</ul></dd></div>' % (E(W("source")), "".join(
-                    '<li><a href="%s" dir="ltr">%s</a></li>' % (E(self.src(s)), E(s)) for s in srcs))
+                    '<li><a href="%s" dir="ltr">%s</a></li>' % (E(self.src(s)), E(W("source_number", n=i) if lang == "en" else s)) for i, s in enumerate(srcs, 1)))
             acts = ""
             if people:
                 acts = '<p class="vp-acts"><a class="vp-btn vp-primary" href="#script">%s</a> <a class="vp-quiet" href="%s/_edit/main/%s">%s</a></p>' % (
@@ -344,9 +344,10 @@ class Site:
         stem = f["stem"]
         poster = ' poster="/variants/video/%s.jpg"' % stem if os.path.exists(os.path.join(self.vid, stem + ".jpg")) else ""
         track = '<track kind="captions" src="/variants/video/%s.vtt" srclang="%s" label="%s" default>' % (stem, lang, E(W("captions"))) if os.path.exists(os.path.join(self.vid, stem + ".vtt")) else ""
+        aria = "captions_missing" if lang == "en" and not track else "watch_aria"
         return ('<div class="vp-player"><video id="vp-video" controls preload="metadata" playsinline%s aria-label="%s">'
                 '<source src="/variants/video/%s.mp4" type="video/mp4">%s</video></div>%s'
-                % (poster, E(W("watch_aria", title=sc["title"], length=f.get("length", ""))), stem, track, read))
+                % (poster, E(W(aria, title=sc["title"], length=f.get("length", ""))), stem, track, read))
 
     def scenes(self, lang, v, f, sc, en_sc, have):
         W = lambda k, **kw: self.w(lang, k, **kw)
@@ -372,6 +373,8 @@ class Site:
                 val = per[n].get("cer", per[n].get("wer"))
                 chk = ' <span class="vp-note">%s</span>' % E(W("heard", v=self.pct(lang, val)))
             src_html = ('<p class="vp-ssrc"%s><span class="vp-lab">%s</span> %s</p>' % (name_attr, E(W("scene_source")), E(s["source"]))) if s["source"] else ""
+            if lang == "en" and s["source"]:
+                src_html = f'<p class="vp-ssrc"><a href="{E(self.src(f["script_path"]))}">{E(W("source_note"))}</a></p>'
             out.append(
                 '<li class="vp-scene%s" id="scene-%d"><div class="vp-fig">%s</div><div class="vp-stext">'
                 '<h3><span class="vp-sn">%s</span> <bdi class="vp-sname"%s>%s</bdi></h3>'
@@ -404,15 +407,15 @@ class Site:
         recs = []
         for rid in v.get("records") or []:
             n = self.nodes.get(rid)
-            if n:
-                recs.append('<li%s><a href="%s">%s</a> <span class="vp-note">%s %s</span></li>' % (
-                    en, E(n.get("url") or "/explore/#/r/" + rid), E(n.get("title", rid)), E(n.get("kind", "")), E(rid.split("/")[-1])))
+            if n and n.get("title") and n["title"] != rid:
+                recs.append('<li%s><a href="%s">%s</a> <span class="vp-note">%s</span></li>' % (
+                    en, E(n.get("url") or "/explore/#/r/" + rid), E(n["title"]), E(n.get("kind", ""))))
         if recs:
             out += '<div class="vp-card"><h3>%s</h3><ul class="vp-list">%s</ul></div>' % (E(W("records_h")), "".join(recs))
         pr = self.nodes.get(self.d["project"]) or {}
         links = "".join('<li%s><a href="%s">%s</a></li>' % (en, E(l["href"]), E(l["text"])) for l in v.get("links") or [])
         out += '<div class="vp-card"><h3>%s</h3><ul class="vp-list"><li%s><a href="%s">%s</a>%s</li>%s</ul></div>' % (
-            E(W("project_h")), en, E(pr.get("url") or "/en/projects/%s/" % self.d["project"]), E(pr.get("title") or self.d["project"]),
+            E(W("project_h")), en, E(pr.get("url") or "/en/projects/%s/" % self.d["project"]), E(pr.get("title") or W("project")),
             (' <span class="vp-note">%s</span>' % E(pr["sentence"])) if pr.get("sentence") else "", links)
         srcs = "".join('<li><a href="%s"%s>%s</a>%s</li>' % (E(s["href"]), en, E(s["text"]), (' <span class="vp-note">%s</span>' % E(self.tr(lang, s["used"]))) if s.get("used") else "")
                        for s in v.get("sources") or [])
@@ -422,6 +425,11 @@ class Site:
             b = str(b); path = b.split(" ")[0].rstrip(",")
             rest = b[len(path):]
             ok = os.path.exists(os.path.join(ROOT, path)) and bool(git("ls-files", "--", path).strip())
+            if lang == "en":
+                if ok:
+                    label = W("source_number", n=built.index(b)+1)
+                    bl += f'<li><a href="{E(self.src(path))}">{E(label)}</a>{E(rest)}</li>'
+                continue
             bl += '<li lang="en" dir="ltr">%s%s</li>' % ('<a href="%s">%s</a>' % (E(self.src(path)), E(path)) if ok else E(path), E(rest))
         if srcs or bl:
             out += '<div class="vp-card vp-wide"><h3>%s</h3>%s%s</div>' % (
@@ -437,6 +445,10 @@ class Site:
         en = ' lang="en" dir="ltr"' if lang != "en" else ""
         out = ""
         for i, p in enumerate(sc["paras"]):
+            if lang == "en":
+                # Keep technical paths in the linked source. Preserve the surrounding notes.
+                p = re.sub(r"\[[^]]+\]\(/git/[^)]+\)", W("source"), p)
+                p = re.sub(r"`?[\w./-]+\.(?:md|py|sh|ya?ml|html|txt|json)\b`?", W("source"), p)
             m = re.match(r"\*\*(.+?)\*\*\s*(.*)$", p)
             if i == 0 or not m:
                 title, body = W("more_about" if i == 0 else "more_pipeline"), p
@@ -453,6 +465,9 @@ class Site:
                 E(W("more_wrong")), self.num(lang, len(wrong)), E(W("scene", n="")), E(W("wrong_script")), E(W("wrong_heard")), rows)
         if f["log"]:
             rows = "".join('<li lang="en" dir="ltr"><a href="%s/commit/%s"><code>%s</code></a> %s · %s</li>' % (E(self.forge), E(h), E(h), E(d), E(s[:160] + ("…" if len(s) > 160 else ""))) for h, d, s in f["log"][:20])
+            if lang == "en":
+                rows = "".join(f'<li><a href="{E(self.forge)}/commit/{E(h)}">{E(W("changes"))} · {E(d)}</a></li>'
+                               for h, d, _ in f["log"][:20])
             out += '<details><summary>%s (%s)</summary><ul class="vp-list vp-log">%s</ul><p><a href="%s/commits/branch/main/%s">%s</a></p></details>' % (
                 E(W("more_changes")), self.num(lang, len(f["log"])), rows, E(self.forge), E(f["script_path"]), E(W("more_changes_all")))
         return ('<section class="vp-sec vp-moresec" id="more" aria-labelledby="vp-more-h"><h2 id="vp-more-h">%s</h2><p class="vp-lead">%s</p>%s'
@@ -538,22 +553,33 @@ class Site:
         srcbtn = ('<p class="vp-acts vp-repo"><a class="vp-btn" href="%s/%s">%s</a></p>' % (E(self.forge.rsplit("/git/", 1)[0] + "/git"), E(repo), E(sw.get("button", "")))
                   if repo else '<p class="vp-note">%s</p>' % E(sw.get("none", "")))
         reviewed = str(sc["fm"].get("status", "")).lower().startswith("reviewed")
-        badge = '<p class="vp-badge%s">%s%s</p>' % (" vp-ok" if reviewed else "", E(W("reviewed") if reviewed else W("draft_long")),
+        draft = "draft_script" if lang == "en" and not f["shown"] else "draft_long"
+        badge = '<p class="vp-badge%s">%s%s</p>' % (" vp-ok" if reviewed else "", E(W("reviewed") if reviewed else W(draft)),
                                                    (" " + E(W("fa_note"))) if lang == "fa" and not reviewed else "")
         tn = self.translation_note(lang, sc, self.script_path(v["scripts"][lang]))
         badge += ('<p class="vp-note vp-sync">%s</p>' % E(tn)) if tn else ""
         crumbs = '<nav class="vp-crumbs" aria-label="%s"><a href="%s"%s>%s</a> <span aria-hidden="true">›</span> <a href="%s">%s</a></nav>' % (
             E(W("project")), E(pr.get("url") or "/en/projects/%s/" % self.d["project"]), ' lang="en" dir="ltr"' if lang != "en" else "",
-            E(pr.get("title") or self.d["project"]), self.url(lang), E(W("videos")))
+            E(pr.get("title") or W("project")), self.url(lang), E(W("videos")))
+        if lang == "en":
+            crumbs = (f'<nav class="vp-crumbs" aria-label="{E(W("course_home"))}">'
+                      f'<a href="/{lang}/learn/">{E(W("course_home"))}</a> › '
+                      f'<a href="{self.url(lang)}">{E(W("videos"))}</a></nav>')
+            badge += f'<span class="vp-state">{E(W("state_" + versions[0]["state"], date=versions[0].get("date", "")))}</span>'
         data = {"lang": lang, "part": self.d["say"]["part"].format(script=v["scripts"][lang]), "kind": self.d["say"]["kind"], "max": self.d["say"]["max"],
                 "base": f["base"], "mine": "/explore/#/me",
                 "w": {k: W(k) for k in ("sg_label", "sg_why", "sg_diff", "sg_none", "sg_send", "sg_cancel", "sg_checking", "sg_closed", "sg_sent", "sg_mine", "sg_fail", "sg_same")}}
         data["w"]["sg_open"] = W("sg_open", days=self.num(lang, self.answer_days))
+        if lang == "en":
+            # Keep source access with the production notes, after the player.
+            srcbtn, production = "", srcbtn
+        else:
+            production = ""
         main = ('<main class="vp-main" id="main">%s<header class="vp-head"><h1>%s</h1>%s%s%s</header>'
                 '<div class="vp-top"><div class="vp-watch">%s</div>%s</div>%s%s%s%s</main>\n'
                 '<script type="application/json" id="vp-data">%s</script>\n<script src="/en/_app/video.js" defer></script>\n</body>\n</html>\n'
                 % (crumbs, E(sc["title"]), badge, srcbtn, self.switches(lang, v, langs), self.player(lang, v, f, sc), self.versions(lang, v, f),
-                   self.pipeline(lang, v, f, sc), self.scenes(lang, v, f, sc, scripts.get("en"), have), self.connected(lang, v, f, sc, others),
+                   production + self.pipeline(lang, v, f, sc), self.scenes(lang, v, f, sc, scripts.get("en"), have), self.connected(lang, v, f, sc, others),
                    self.more(lang, v, f, sc), json.dumps(data, ensure_ascii=False).replace("</", "<\\/")))
         alts = [(l, self.site_url + self.url(l, v["id"])) for l in langs]
         open(os.path.join(outdir, "index.html"), "w", encoding="utf-8").write(
@@ -566,6 +592,7 @@ class Site:
         W = lambda k, **kw: self.w(lang, k, **kw)
         lv = {l["id"]: l[lang] for l in self.d["levels"]}
         other = "fa" if lang == "en" else "en"
+        groups = {"watch_now": [], "archive": [], "scripts": []}
         items = ""
         for r in [x for x in rows if x["lang"] == lang]:
             twin = next((x for x in rows if x["id"] == r["id"] and x["lang"] == other), None)
@@ -578,14 +605,25 @@ class Site:
                 state = W("script_only") + " · " + state
             switch = (' · <a href="%s" lang="%s" hreflang="%s">%s</a>' %
                       (twin["url"], other, other, E(W("lang_" + other)))) if twin else ""
-            items += ('<li class="vp-item"><a class="vp-ithumb" href="%s" aria-label="%s">%s</a><div><h2><a href="%s">%s</a></h2><p>%s</p>'
+            item = ('<li class="vp-item"><a class="vp-ithumb" href="%s" aria-label="%s">%s</a><div><h2><a href="%s">%s</a></h2><p>%s</p>'
                       '<p class="vp-note">%s · %s%s%s</p></div></li>'
                       % (r["url"], E(r["title"]), poster, r["url"], E(r["title"]), E(r["explains"]), E(lv.get(r["level"], r["level"])), E(state),
                          (" · " + E(r["length"])) if r["length"] else "", switch))
+            if lang == "en":
+                group = "scripts" if not r["shown"] else "watch_now" if r["state"] == "current" else "archive"
+                groups[group].append(item)
+            else:
+                items += item
+        listing = f'<ul class="vp-index">{items}</ul>'
+        if lang == "en":
+            listing = "".join(
+                f'<section class="vp-group"><h2>{E(W(key))} ({len(group)})</h2>'
+                f'<ul class="vp-index">{"".join(group)}</ul></section>'
+                for key, group in groups.items() if group)
         main = ('<main class="vp-main" id="main"><header class="vp-head"><h1>%s</h1>'
                 '<p class="vp-lead">%s</p><p class="vp-note">%s</p></header>'
-                '<ul class="vp-index">%s</ul><p><a href="/%s/learn/">%s</a></p></main></body></html>'
-                % (E(W("videos")), E(W("index_lead")), E(W("index_draft")), items, lang, E(W("learn"))))
+                '%s<p><a href="/%s/learn/">%s</a></p></main></body></html>'
+                % (E(W("videos")), E(W("index_lead")), E(W("index_draft")), listing, lang, E(W("learn"))))
         folder = os.path.join(self.out, lang, "video")
         os.makedirs(folder, exist_ok=True)
         alts = [(l, self.site_url + self.url(l)) for l in ("en", "fa")]
