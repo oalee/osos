@@ -129,7 +129,7 @@ async function startLive(id) {
       } });
     L.giveUp = setTimeout(() => { if (S.live !== L) { L.destroy(); resolve(null); } }, 6000);
   });
-  if (!ok || S.id !== id || S.dirty || S.saving || S.live) { if (ok) ok.destroy(); return false; }
+  if (!ok || S.id !== id || S.dirty || S.saving || S.live || $('#pane-history').classList.contains('on')) { if (ok) ok.destroy(); return false; }
   clearTimeout(ok.giveUp);
   S.live = ok; liveIndicator();
   return true;
@@ -166,6 +166,9 @@ function liveSetText(text) {
 let saveTimer = null;
 function scheduleSave(ms = 1500) { clearTimeout(saveTimer); saveTimer = setTimeout(() => autosave(), ms); }
 function textForSave() {
+  // While History is open a poll can advance the document without refreshing
+  // the hidden editor. Do not write that older buffer back over the new save.
+  if (!S.dirty && $('#pane-history').classList.contains('on')) return S.pending;
   if (S.view === 'rich') { ensureSuggestionIds(rich.editor); return rich.commit(); }
   const t = source.get(), t2 = ensureIds(t);
   if (t2 !== t) { source.silent = true; source.replace(t2, source.view.state.selection.main.head); source.silent = false; }
@@ -176,11 +179,15 @@ async function autosave(opts = {}) {
   if (!S.id) return true;
   if (S.live) {
     if (opts.named) {
-      if (!await liveFlush()) {
+      const live = S.live, id = S.id;
+      if (!await liveFlush() || id !== S.id || live !== S.live || live.pending) {
         toast(ui('Version not saved. Keep this tab open and try again after saving.'), 'err');
         return false;
       }
-      try { const r = await api('api/save', { id: S.id, text: S.live.ytext.toString(), base_version: null, base: null, named: true, message: opts.message, force: true }); if (r.commit) toast(ui('Version saved: ') + r.commit.subject.replace(/^Version: /, ''), 'ok'); } catch (e) { toast(e.message, 'err'); }
+      try {
+        const r = await api('api/save', { id, text: live.ytext.toString(), base_version: null, base: null, named: true, message: opts.message, force: true });
+        if (r.commit) toast(ui('Version saved: ') + r.commit.subject.replace(/^Version: /, ''), 'ok');
+      } catch (e) { toast(e.message, 'err'); return false; }
     }
     return true;
   }
@@ -388,14 +395,16 @@ function draftCard() {
     el('div', { class: 'quote', dir: 'auto' }, '“' + short(d.quote, 90) + '”'), ta, ex,
     ty === 'comment' ? '' : el('div', { class: 'notice' }, ty === 'error' && isPaper() && proposable() ? ui('The author and invited reviewers will see this report. It stays open until resolved or withdrawn.') : S.sandbox ? ui('Practice only: deleted within a day. Not public.') : S.reviewer ? ui('Seen by the author and the invited reviewers. Not public.') : ui('Kept in the project\'s record. Not public.')),
     el('div', { class: 'row' }, el('button', { class: 'btn small primary', onclick: go }, ui('Send')), el('button', { class: 'btn small ghost', onclick: cancelDraft }, ui('Cancel'))));
-  d.el = card; d.ta = ta;
+  d.el = card; d.ta = ta; d.extraInput = ex;
   return card;
 }
 const short = (s, n = 140) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
 
 async function act(body) {
   try {
-    const r = await api('api/thread', { id: S.id, ...body });
+    const id = S.id;
+    const r = await api('api/thread', { id, ...body });
+    if (id !== S.id) return;
     setThreads(r.threads); return r;
   } catch (e) { toast(e.message, 'err'); }
 }
@@ -434,7 +443,12 @@ function startComment(type) {
   if (!WIDE()) S.sheet = true;
   renderMargin();
 }
+function hasDraft() {
+  const d = S.draft;
+  return d && (d.sending || d.marked || d.ta?.value.trim() || d.extraInput?.value.trim());
+}
 function cancelDraft() {
+  if (S.draft?.sending) return;
   if (S.draft?.marked && !th(S.draft.id)) removeMark(S.draft.id);
   S.draft = null;
   if (S.sheet) closeSheet();
@@ -444,15 +458,19 @@ function cancelDraft() {
 }
 async function sendDraft(text) {
   const d = S.draft, id = S.id;
-  if (!d) return;
+  if (!d || d.sending) return;
   if ((S.live && !S.live.synced) || S.offline) {
     return toast(ui('Keep this tab open. Send your comment after reconnecting.'), 'warn');
   }
-  S.draft = null;
+  // Keep the draft and the unload guard until the thread itself is confirmed.
+  d.sending = true;
+  const controls = d.el.querySelectorAll('textarea, button');
+  controls.forEach(control => { control.disabled = true; });
   try {
+    if (d.marked) d.marked = findCritic(getText()).some(item => item.ids?.includes(d.id));
     if (!d.marked && S.view === 'rich') {
       let r = d.range; const ed = rich.editor;
-      if (ed.state.doc.textBetween(r.from, r.to, ' ') !== d.quote) r = findQuote(ed, d.quote, d.before);
+      if (!r || r.to > ed.state.doc.content.size || ed.state.doc.textBetween(r.from, r.to, ' ') !== d.quote) r = findQuote(ed, d.quote, d.before);
       if (!r) return toast(ui('The text moved. Select it again.'), 'warn');
       markComment(ed, r, d.id);
     } else if (!d.marked) {
@@ -460,31 +478,41 @@ async function sendDraft(text) {
       if (!t2) return toast(ui('The text moved. Select it again.'), 'warn');
       source.silent = false; source.replace(t2, source.view.state.selection.main.head);
     }
+    d.marked = true;
     S.refused = false; S.quiet = true;
     let saved;
     try { saved = await flushSave(); } finally { S.quiet = false; }
-    if (S.refused) {   // the server did not take the text with the mark: load its text again (the editor's copy is out of step), keep the place, say it once
+    if (id !== S.id) return;
+    if (S.refused) {
       clearTimeout(saveTimer); S.refused = false;
-      try { const f = await api('api/file?id=' + encodeURIComponent(S.id)); adopt(f.text, f.version); } catch { /* keep what is shown */ }
-      if (!WIDE()) S.sheet = false;   // the sheet would cover the bar: give the phone its toolbar back
-      renderMargin();
-      status(ui('Not sent. Select a shorter piece and try again.'));
-      return;
+      try {
+        const f = await api('api/file?id=' + encodeURIComponent(id));
+        if (S.id === id) adopt(f.text, f.version);
+      } catch { /* retain the local text */ }
+      return toast(ui('Comment not sent. Check the selection and try again.'), 'warn');
+    }
+    const message = d.check ? `On the check “${short(d.check.margin, 70)}”: ${text}` : text;
+    // A previous response may have been lost. The regular poll can already
+    // have confirmed this exact message. Never create a second thread for it.
+    if (saved && !th(d.id)) {
+      await act({ action: 'new', tid: d.id, type: d.type || 'comment', extra: d.extra || undefined,
+        quote: d.quote, before: d.before, after: d.after, text: message });
     }
     if (id !== S.id) return;
-    if (!saved) return keepComment();
-    const sent = await act({ action: 'new', tid: d.id, type: d.type || 'comment', extra: d.extra || undefined, quote: d.quote, before: d.before, after: d.after, text: d.check ? `On the check \u201c${short(d.check.margin, 70)}\u201d: ${text}` : text });
-    if (id !== S.id) return;
-    if (!sent) return keepComment();
-    await act({ action: 'flush' });
-    status(d.type && d.type !== 'comment' ? (TYPES[d.type].word + ui(' sent')) : ui('Comment sent'));
-  } catch (e) { toast(e.message, 'err'); }
-  function keepComment() {
-    S.draft = d;
-    d.marked = true;
+    const thread = th(d.id);
+    if (!thread) return toast(ui('Comment not confirmed. Keep this tab open and try sending again.'), 'warn');
+    if (thread.messages?.[0]?.text !== message || (thread.extra || '') !== (d.extra || '')) {
+      return toast(ui('An earlier comment was sent. Copy your new words before closing this draft.'), 'warn');
+    }
+    S.draft = null;
     renderMargin();
-    d.ta.focus();
-    toast(ui('Comment not confirmed. Keep this tab open and try sending again.'), 'warn');
+    const settled = S.live ? S.live.synced && !S.live.pending : !S.dirty && !S.offline;
+    if (saved && settled) status(d.type && d.type !== 'comment' ? (TYPES[d.type].word + ui(' sent')) : ui('Comment sent'));
+  } catch (e) { toast(e.message, 'err'); }
+  finally {
+    d.sending = false;
+    controls.forEach(control => { control.disabled = false; });
+    if (S.draft === d) d.ta.focus();
   }
 }
 
@@ -571,15 +599,23 @@ async function decide(tid, status_, it, reason) {
   await flushSave(); await act({ action: 'flush' });
 }
 async function decideAll(status_, only, reason) {
-  const items = findCritic(getText()).filter((x) => ['add', 'del', 'sub'].includes(x.type) && (!only || only.includes(x.id)));
-  const chg = items.filter((x) => isChangeSug(th(x.id)) && (only || !th(x.id).solo)).map((x) => x.id);   // "all" never takes the ones that need their own decision
-  const plainIds = items.filter((x) => !isChangeSug(th(x.id))).map((x) => x.id);
-  const lost = only ? only.filter((i) => isChangeSug(th(i)) && !chg.includes(i)) : [];   // proposed changes that have no mark in the text (they cannot be accepted)
-  if (S.me.features?.review_session && new Set([...chg, ...lost].map(id => th(id).change)).size > 1) return openChanges();
-  if (chg.length + lost.length && status_ === 'rejected' && !reason) return askReason(ui('Why are you declining?'), (why) => decideAll(status_, only, why));
-  if (plainIds.length) await decidePlain(status_, plainIds, reason);
-  const todo = [...chg, ...lost];
-  if (todo.length) await decideChange(todo, status_, reason);
+  if (S.reviewer) return;
+  // Recheck the displayed group when the person submits a reason. A poll
+  // may have closed a thread or made a change require its own decision.
+  const items = findCritic(getText()).filter(x => {
+    const t = th(x.id);
+    return ['add', 'del', 'sub'].includes(x.type) && t?.kind === 'suggestion' &&
+      t.status === 'open' && !t.solo && (!only || only.includes(x.id));
+  });
+  const ids = [...new Set(items.map(x => x.id))];
+  const changes = ids.filter(id => isChangeSug(th(id)));
+  const plain = ids.filter(id => !isChangeSug(th(id)));
+  if (S.me.features?.review_session && new Set(changes.map(id => th(id).change)).size > 1) return openChanges();
+  if (changes.length && status_ === 'rejected' && !reason) {
+    return askReason(ui('Why are you declining?'), why => decideAll(status_, ids, why));
+  }
+  if (plain.length) await decidePlain(status_, plain, reason);
+  if (changes.length) await decideChange(changes, status_, reason);
 }
 async function decidePlain(status_, only, reason) {
   if (!await flushSave()) return toast(ui('Your last changes are not saved yet. Try again in a moment.'), 'warn');
@@ -748,10 +784,14 @@ function renderMargin() {
     entries.forEach((e) => { e.card.style.position = 'static'; list.append(e.card); });
     if (S.draft && !S.draft.shown) { S.draft.shown = true; list.scrollTop = 0; }
     if (!S.draft && !S.reviewer && PHONE() && !S.filter && !S.me.features?.review_session) {
-      const count = Object.values(S.threads).filter(t => t.kind === 'suggestion' && t.status === 'open' && !(t.change && t.solo)).length;
+      const ids = [...new Set(entries.map(e => e.id).filter(id => {
+        const t = th(id);
+        return t?.kind === 'suggestion' && t.status === 'open' && !t.solo;
+      }))];
+      const count = ids.length;
       if (count > 1) list.append(el('div', { class: 'row' },
-        el('button', { class: 'btn small', onclick: () => decideAll('accepted') }, ui`Accept all (${count})`),
-        el('button', { class: 'btn small', onclick: () => decideAll('rejected') }, ui('Reject all'))));
+        el('button', { class: 'btn small', onclick: () => decideAll('accepted', ids) }, ui`Accept all (${count})`),
+        el('button', { class: 'btn small', onclick: () => decideAll('rejected', ids) }, ui('Reject all'))));
     }
     if (!entries.length) list.append(el('div', { class: 'none' }, S.filter ? ui('Nothing of this kind is open.') : ui('Nothing open in this document.')));
     $('#sheet').classList.toggle('on', S.sheet);
@@ -771,6 +811,7 @@ document.addEventListener('load', () => queueMargin(), true);
 function reviewCards(suggestions) {
   if ($('#pane-history').classList.contains('on')) closeHistory();
   if (suggestions) S.filter = null;
+  S.sheetOpener = suggestions ? '#revbar .review-open' : PHONE() ? '#btn-more' : '#btn-sheet';
   S.sheet = !WIDE();
   renderMargin();
   const host = WIDE() ? $('.pane.on .margin') : $('#sheet-list');
@@ -787,7 +828,9 @@ function reviewCards(suggestions) {
 function closeSheet() {
   S.sheet = false;
   $('#sheet').classList.remove('on');
-  ($('#revbar .review-open') || (PHONE() ? $('#btn-more') : $('#btn-sheet'))).focus();
+  const opener = S.sheetOpener && $(S.sheetOpener);
+  S.sheetOpener = null;
+  (opener || (PHONE() ? $('#btn-more') : $('#btn-sheet'))).focus();
 }
 $('#btn-sheet').addEventListener('click', () => S.sheet ? closeSheet() : reviewCards(false));
 $('#sheet-close').addEventListener('click', closeSheet);
@@ -880,8 +923,9 @@ function renderRevbar() {
   const sn = S.since;
   const all = Object.values(S.threads);
   const openSuggestions = all.filter(t => t.kind === 'suggestion' && t.status === 'open');
-  const eligible = t => t.kind === 'suggestion' && t.status === 'open' && !(t.change && t.solo);
-  const sugg = all.filter(eligible).length;
+  const eligible = t => t.kind === 'suggestion' && t.status === 'open' && !t.solo;
+  const ids = all.filter(eligible).map(t => t.id);
+  const sugg = ids.length;
   if (sn && !sn.none && sn.counts && !S.sinceDismissed && (sn.ids.length || (sn.mine_ids || []).length || sn.data)) {
     const c = sn.counts, parts = [], mn = sn.mine || {}, mt = (mn.answered || 0) + (mn.accepted || 0) + (mn.declined || 0);
     if (c.comments) parts.push(ui`left ${c.comments} comment${c.comments > 1 ? 's' : ''}`);
@@ -901,7 +945,7 @@ function renderRevbar() {
     onclick: () => reviewCards(true) }, ui`Review suggestions (${openSuggestions.length})`));
   if (!S.reviewer && S.me.features?.review_session && new Set(all.filter(t => t.change && t.status === 'open').map(t => t.change)).size > 1)
     bar.append(el('button', { class: 'btn small', onclick: openChanges }, ui('Proposed changes')));
-  else if (!S.reviewer && sugg > 1 && !PHONE()) bar.append(el('button', { class: 'btn small primary', onclick: () => decideAll('accepted') }, ui`Accept all (${sugg})`), el('button', { class: 'btn small', onclick: () => decideAll('rejected') }, ui('Reject all')));
+  else if (!S.reviewer && sugg > 1 && !PHONE()) bar.append(el('button', { class: 'btn small primary', onclick: () => decideAll('accepted', ids) }, ui`Accept all (${sugg})`), el('button', { class: 'btn small', onclick: () => decideAll('rejected', ids) }, ui('Reject all')));
   const resolved = all.filter((t) => t.status === 'resolved' || (t.kind === 'suggestion' && (t.status === 'accepted' || t.status === 'rejected' || t.status === 'partial'))), lost = all.filter((t) => t.status === 'open' && !t.anchored && t.kind === 'comment');
   if (resolved.length || S.panel) bar.append(el('button', { class: 'btn small', id: 'btn-resolved', onclick: () => { S.panel = !S.panel; renderPanel(); } }, ui`Decided (${resolved.length})`));   // K10: not shown at zero
   if (!left.childNodes.length && !openSuggestions.length && (PHONE() || !(resolved.length || S.panel))) bar.className = '';   // nothing to show: the Resolved list is under More
@@ -955,6 +999,8 @@ function syncRole() {
   const rev = !!S.me && ['reviewer', 'co_writer'].includes(S.me.role) && !isCopy();
   if (rev === S.reviewer) return;
   S.reviewer = rev; document.body.classList.toggle('reviewer', rev);
+  $('#btn-version').hidden = rev;
+  $('#btn-guest').hidden = rev || !!S.me.guest;
   if (!rev) { S.suggesting = false; rich.setSuggesting(false); $('#pane-rich').classList.remove('suggesting'); }
 }
 function updateProposeUi() {
@@ -1482,7 +1528,7 @@ function modeSwitch() {
     mode('edit', ui('Editing')), mode('suggest', ui('Suggesting')));
 }
 function buildToolbar() {
-  const tb = $('#toolbar'); tb.replaceChildren();
+  const tb = $('#toolbar'); tb.replaceChildren(); tb.scrollLeft = 0;
   if (!S.id) return;
   const paper = commentPaper(S);
   const raiseBtn = btn(isPaper() && proposable() && !PHONE() ? ui('Ask or report ▾') : ui('Raise \u25be'), ui('Ask a question, report an error, say that something needs evidence, or propose an idea'), (e) => raiseMenu(e.currentTarget), 'accent raise');
@@ -1551,7 +1597,7 @@ function selectView(view) {
 }
 function enterView(v, text) {
   if (S.reviewer) v = 'rich';
-  S.view = v; localStorage.setItem('osos-editor-view', v);
+  S.view = v;
   selectView(v);
   if (!S.id) { showPane('empty'); return; }
   rich.bind(null);
@@ -1577,11 +1623,18 @@ async function switchView(v) {
   if (S.reviewer) return;
 
   if (v === S.view && $('#pane-' + v).classList.contains('on')) return;
+  localStorage.setItem('osos-editor-view', v);
   if (!S.id) { S.view = v; selectView(v); return; }
   const text = S.live ? undefined : S.view && $('#pane-history').classList.contains('on') ? S.pending : getText();
   enterView(v, text);
   if (!S.live) setDirty(text !== S.saved);
-  if (v === 'source' && !S.live) { await flushSave(); if (await startLive(S.id)) { enterView('source'); status(ui('Live · Autosave on')); } }
+  if (v === 'source' && !S.live) {
+    const id = S.id;
+    if (await flushSave() && S.id === id && S.view === v && await startLive(id)) {
+      enterView(S.view);
+      status(ui('Live · Autosave on'));
+    }
+  }
 }
 document.querySelectorAll('#view-switch button').forEach((b) => b.addEventListener('click', () => switchView(b.dataset.view)));
 
@@ -1704,6 +1757,12 @@ $('#btn-files').addEventListener('click', () => document.body.classList.toggle('
 
 async function openFile(id, opts = {}) {
   if (S.id) {
+    if (hasDraft()) {
+      toast(ui('Send or cancel your draft before changing documents.'), 'warn');
+      if ($('#pane-history').classList.contains('on')) closeHistory();
+      startComment();
+      return false;
+    }
     if (opts.discard) cancelSaves();   // letting go on purpose: no retry may save these words after all
     else {
       const stillRemoving = [...S.withdrawing.values()].some((w) => w.id === S.id && !w.saved);
@@ -1720,12 +1779,7 @@ async function openFile(id, opts = {}) {
     const file = S.files.find(item => item.id === id);
     if (file?.copy_space && file.copy_space !== S.me.proposals?.slug) S.me = await loadIdentity(file.copy_space);
     const f = await api('api/file?id=' + encodeURIComponent(id));
-    if (f.me_role) {
-      S.me.role = f.me_role;
-      S.reviewer = f.me_role !== 'author';
-      $('#btn-version').hidden = S.reviewer;
-      $('#btn-guest').hidden = S.reviewer || !!S.me.guest;
-    }
+    if (f.me_role) S.me.role = f.me_role;
     const plain = file?.language === 'fa';
     for (const pane of document.querySelectorAll('#rich, #cm, #preview')) {
       pane.lang = plain ? 'fa' : 'en';
@@ -1796,7 +1850,7 @@ function leave() {
   try { navigator.sendBeacon('api/leave', new Blob([JSON.stringify({ id: S.id })], { type: 'application/json' })); } catch {}
 }
 window.addEventListener('pagehide', leave);
-window.addEventListener('beforeunload', (e) => { if ((S.live ? S.live.pending : S.dirty || S.saving) || S.draft?.ta?.value.trim()) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', (e) => { if ((S.live ? S.live.pending : S.dirty || S.saving) || hasDraft()) { e.preventDefault(); e.returnValue = ''; } });
 document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); flushSave(); } });
 // ---- diff rendering ---------------------------------------------------------------------------------------
 function pairLines(dels, adds) {
@@ -1894,6 +1948,7 @@ async function openHistory() {
   S.pending = getText();
   S.beforeHistory = S.view;
   const pane = $('#pane-history'), id = S.id;
+  pane.classList.remove('who-on');
   const back = el('button', { class: 'btn', onclick: closeHistory }, ui('Back to writing'));
   const line = el('div', { class: 'empty', role: 'status' }, ui('Loading history'));
   pane.replaceChildren(back, line);
@@ -1905,17 +1960,21 @@ async function openHistory() {
     if (id !== S.id || !line.isConnected || !pane.classList.contains('on')) return;
     const list = el('div', { class: 'hlist' }), detail = el('div', { class: 'hdetail scroll' }, el('div', { class: 'empty' }, h.commits.length ? ui('Pick a save on the left to see what changed.') : ui('Nothing saved yet.')));
     const rows = []; let last = null, request = 0;
+    const currentSelection = n => n === request && S.id === id && detail.isConnected && pane.classList.contains('on');
     const who = el('div', { class: 'whodoc' });
     const whoBtn = el('button', { class: 'btn small', id: 'btn-who', 'aria-pressed': 'false' }, ui('Who wrote this'));
     const setWho = (on) => { whoBtn.setAttribute('aria-pressed', String(on)); whoBtn.classList.toggle('on', on); pane.classList.toggle('who-on', on); };
     async function show(c, row) {
       const current = ++request;
       setWho(false); last = [c, row];
-      rows.forEach((r) => r.classList.remove('on')); if (row) row.classList.add('on');
+      rows.forEach(r => {
+        r.classList.toggle('on', r === row);
+        r.setAttribute('aria-current', String(r === row));
+      });
       detail.replaceChildren(el('div', { class: 'empty' }, ui('Loading')));
       try {
         const d = await api(`api/diff?id=${encodeURIComponent(S.id)}&rev=${c.hash}`);
-        if (request !== current) return;
+        if (!currentSelection(current)) return;
         const named = isVersion(c);
         detail.replaceChildren(
           el('div', { class: 'dhead' }, named ? el('div', { class: 'kind' }, ui('Version')) : null, el('h3', {}, saveWord(h.commits.find(x => x.hash === c.hash) || c)), el('div', { class: 'meta' }, `${penName(d.author)}${d.role === 'author' ? ui(' (author)') : ''}  ·  ${fmtDate(d.date)}` + (d.suggested_by && !c.proposer ? ui('  ·  suggested by ') + d.suggested_by : ''))),
@@ -1923,26 +1982,26 @@ async function openHistory() {
           workSlug() && !isCopy() && S.me.features?.paragraph_restore
             ? tasks.restore(S.id, c.hash, plainChanges, () => S.dirty || S.saving || S.live && S.live.ytext.toString() !== S.saved) : null,
           el('div', { class: 'row' }, ...(d.threads || []).map((x) => el('button', { class: 'btn open-thread', onclick: () => { closeHistory(); setTimeout(() => focusThread(x.id), 150); } }, ui`Open the thread (${(TYPES[x.type] || TYPES.comment).word.toLowerCase()}, ${(STATE_LABEL[x.state] || x.state).toLowerCase()})`)),
-            S.reviewer ? null : el('button', { class: 'btn', title: ui('Put this older version back as the current text. It becomes a new version; nothing is lost.'), onclick: () => restore(c) }, ui('Restore this version'))),
+            S.reviewer ? null : el('button', { class: 'btn', title: ui('Put this older version back as the current text. It becomes a new version; nothing is lost.'), onclick: e => restore(c, e.currentTarget, () => currentSelection(current)) }, ui('Restore this version'))),
           el('details', { class: 'gitfold' }, el('summary', {}, ui('Details for Git users')), el('div', { class: 'meta' }, ui('Commit ') + (d.hash || c.hash)), d.patch ? renderPatch(d.patch) : el('div', { class: 'dnone' }, ui('No text changes in this save.'))));
-      } catch (e) { if (request === current) detail.replaceChildren(el('div', { class: 'empty' }, e.message)); }
+      } catch (e) { if (currentSelection(current)) detail.replaceChildren(el('div', { class: 'empty' }, e.message)); }
     }
     async function showWho() {
       const current = ++request;
-      setWho(true); rows.forEach((r) => r.classList.remove('on'));
+      setWho(true); rows.forEach(r => { r.classList.remove('on'); r.setAttribute('aria-current', 'false'); });
       detail.replaceChildren(el('div', { class: 'empty' }, ui('Loading')));
       try {
         const b = await api('api/blame?id=' + encodeURIComponent(S.id));
-        if (request !== current) return;
+        if (!currentSelection(current)) return;
         who.replaceChildren(el('div', { class: 'hnote' }, ui(b.note || '')), ...b.paragraphs.map((p) => el('div', { class: 'wp' + (p.heading ? ' head' : '') },
           el('button', { class: 'wrow wname', title: ui('Open the save that last changed this paragraph'), onclick: () => show({ hash: p.hash, short: p.short, subject: p.how, change: '' }, null) }, el('b', {}, penName(p.author)), roleTag(p.role), p.ai ? el('span', { class: 'aitag' }, ui('Written with AI')) : null, el('span', { class: 'wdate' }, fmtDay(p.date))),
           p.sentence_credit ? el('p', {dir:'auto'}, penName(p.sentence_credit.author), ' · ', p.sentence_credit.text) : null,
           el('p', { class: 'ptext', dir: 'auto' }, p.plain || p.text))));
         if (!b.paragraphs.length) who.append(el('div', { class: 'empty' }, ui('Nothing saved yet.')));
         detail.replaceChildren(who);
-      } catch (e) { if (request === current) detail.replaceChildren(el('div', { class: 'empty' }, e.message)); }
+      } catch (e) { if (currentSelection(current)) detail.replaceChildren(el('div', { class: 'empty' }, e.message)); }
     }
-    whoBtn.addEventListener('click', () => { if (whoBtn.getAttribute('aria-pressed') === 'true') { if (last) show(last[0], last[1]); else { setWho(false); detail.replaceChildren(el('div', { class: 'empty' }, ui('Pick a save to see what changed.'))); } } else showWho(); });
+    whoBtn.addEventListener('click', () => { if (whoBtn.getAttribute('aria-pressed') === 'true') { if (last) show(last[0], last[1]); else { request++; setWho(false); detail.replaceChildren(el('div', { class: 'empty' }, ui('Pick a save to see what changed.'))); } } else showWho(); });
     const addRow = (c) => {
       const row = el('button', { class: 'hrow' + (isVersion(c) ? ' named' : ''), onclick: () => show(c, row) }, el('div', { class: 'hsub' }, saveWord(c)), el('div', { class: 'hmeta' }, saveWord(c) === BROUGHT_IN ? null : el('b', {}, penName(c.author)), saveWord(c) === BROUGHT_IN ? null : roleTag(c.role), (saveWord(c) === BROUGHT_IN ? '' : '  ') + fmtDate(c.date)));
       row._c = c; rows.push(row); return row;
@@ -1952,10 +2011,15 @@ async function openHistory() {
     list.append(el('div', { class: 'hhead' }, S.reviewer ? ui('Changes') : ui('Saves')), ...saves.map(addRow));
     if (!saves.length) list.append(el('div', { class: 'hnote' }, S.reviewer ? ui('No changes yet.') : ui('No saves yet.')));
     pane.replaceChildren(el('div', { class: 'hwrap' }, el('div', { class: 'hside' },
-      el('div', { class: 'hbar' }, back, el('b', {}, ui('History')), el('span', { class: 'grow' }), whoBtn), h.note ? el('div', { class: 'hnote' }, lang === 'fa' ? ui('Names were revealed at publication. Earlier saves use these pen names.') + ' ' + Object.entries(h.note.map).map(([pen, name]) => pen + ' ← ' + name).join('، ') : h.note.text) : null, list), detail));
+      el('div', { class: 'hbar' }, back, el('b', {}, ui('History')), whoBtn), h.note ? el('div', { class: 'hnote' }, lang === 'fa' ? ui('Names were revealed at publication. Earlier saves use these pen names.') + ' ' + Object.entries(h.note.map).map(([pen, name]) => pen + ' ← ' + name).join('، ') : h.note.text) : null, list), detail));
     back.focus();
     (rows.find((r) => r._c === h.commits[0]) || rows[0] || { click() {} }).click();
-  } catch (e) { line.textContent = ui('History could not load. Return to writing and try again.'); }
+  } catch {
+    line.replaceChildren(ui('History could not load.'), ' ', el('button', { class: 'btn', onclick: () => {
+      closeHistory();
+      openHistory();
+    } }, ui('Try again')));
+  }
 }
 function closeHistory() {
   const t = S.pending;
@@ -1964,10 +2028,27 @@ function closeHistory() {
   renderRevbar();
   (PHONE() ? $('#btn-more') : $('#btn-history')).focus();
 }
-async function restore(c) {
-  const f = await api(`api/file?id=${encodeURIComponent(S.id)}&rev=${c.hash}`);
-  S.pending = f.text; closeHistory(); enterView(S.view, f.text); if (!S.live) setDirty(f.text !== S.saved);
-  toast(ui`Version ${c.short} is back in the editor and is saved automatically.`, 'ok');
+async function restore(c, button, current) {
+  const id = S.id;
+  const currentText = () => S.live ? getText() : S.pending;
+  const before = currentText();
+  button.disabled = true;
+  try {
+    if (!await flushSave()) return toast(ui('Your last changes are not saved yet. Try again in a moment.'), 'warn');
+    if (!current()) return;
+    const f = await api(`api/file?id=${encodeURIComponent(id)}&rev=${c.hash}`);
+    if (!current()) return;
+    if (currentText() !== before || S.draft) {
+      return toast(ui('Return to writing and check your changes before restoring.'), 'warn');
+    }
+    S.pending = f.text;
+    closeHistory();
+    if (S.live) liveSetText(f.text);
+    if (await flushSave() && S.id === id) toast(ui('Version restored and saved.'), 'ok');
+    else if (S.id === id) toast(ui('Restore not confirmed. Keep this tab open.'), 'warn');
+  } catch {
+    if (current()) toast(ui('This version could not load. Try again.'), 'err');
+  } finally { button.disabled = false; }
 }
 $('#btn-history').addEventListener('click', openHistory);
 
@@ -2220,7 +2301,8 @@ function applyTheme(t) { document.documentElement.dataset.theme = t; $('#btn-the
 $('#btn-theme').addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('osos-editor-theme', t); applyTheme(t); });
 applyTheme(document.documentElement.dataset.theme);
 $('#btn-version').addEventListener('click', () => composer({ title: ui('Save a named version'), placeholder: ui('For example: Draft sent to the committee'), multiline: false, submit: async (m) => {
-  if (!S.live && !await flushSave()) return toast(ui('Version not saved. Keep this tab open and try again after saving.'), 'err');
+  const id = S.id;
+  if (!S.live && (!await flushSave() || S.id !== id)) return toast(ui('Version not saved. Keep this tab open and try again after saving.'), 'err');
   await autosave({ named: true, message: m });
 } }));
 
