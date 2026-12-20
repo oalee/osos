@@ -77,7 +77,7 @@ def queue_row(pending, key, undo):
             if not line.strip():
                 continue
             item = json.loads(line)
-            if item.get('receipt_hash') != key:
+            if item.get('member_error') or item.get('receipt_hash') != key:
                 continue
             state = item.get('status') or ('seen' if item.get('seen') else 'sent')
             waiting = state in ('sent', 'seen', 'review') and not item.get('returned')
