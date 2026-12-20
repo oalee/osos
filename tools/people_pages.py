@@ -139,11 +139,12 @@ def timeline(lg, d):
               f'data-empty="{tr("Nothing matches these filters.")}"></p>')
     pager = (f'<nav class="item-pages" hidden aria-label="{e(W["contributions"])}"><button type="button">{tr("Previous")}</button>'
              f'<button type="button">{tr("Next")}</button></nav>')
-    return ('<h1 class="ol-h1">%s</h1><p class="lead ol-lead">%s</p>'
+    heading = '<h2>%s</h2>' if lg == "en" else '<h1 class="ol-h1">%s</h1>'
+    return (heading % e(W["title"]) + '<p class="lead ol-lead">%s</p>'
             '%s<nav aria-label="%s"><h2 class="pjump">%s</h2><ul class="pchips">%s</ul></nav>'
             '%s<ol class="plist" aria-label="%s">%s</ol>%s<p class="lhonest">%s</p>'
             '<script defer src="/assets/osos-people.js"></script>'
-            % (e(W["title"]), e(W["lead"]), names_index(lg, W, d)+controls, e(W["pick_year"]), e(W["jump"]), reset+chips, status,
+            % (e(W["lead"]), names_index(lg, W, d)+controls, e(W["pick_year"]), e(W["jump"]), reset+chips, status,
                e(W["contributions"]), "".join(parts),
                pager,
                re.sub(r"(claude-[a-z0-9-]+)", r"<bdi>\1</bdi>", e(W["draft"]))))

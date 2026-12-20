@@ -257,3 +257,16 @@
 [data-item-discussion] form, [data-item-discussion] label { display:grid; gap:.5rem; margin-block:1rem; }
 [data-item-discussion] :is(input,textarea,button) { box-sizing:border-box; font:inherit; min-width:0; width:100%; min-height:44px; padding:.5rem; }
 [data-item-discussion] textarea { min-height:6rem; }
+
+.items .list-help,.items .follow-note{font-size:16px;max-inline-size:62ch}
+.items .follow-note{max-inline-size:32ch}
+.items:lang(en) .quick-topics{border-block-end:1px solid var(--line);padding-block:4px 10px}
+.items:lang(en) .quick-topics a{background:transparent;text-decoration:underline;padding-inline:4px}
+.items:lang(en) .quick-topics span{color:var(--muted)}
+.items:lang(en) .quick-topics .ol-kicker{display:block}
+@media(max-width:760px){
+  .items:lang(en) .quick-topics .ol-kicker{flex-basis:100%}
+  .items:lang(en) .quick-topics a{min-width:0}
+  .items:lang(en) .item-results .item-tabs{flex-wrap:wrap}
+  .items:lang(en) .item-results .item-tabs a{padding-inline:7px}
+}

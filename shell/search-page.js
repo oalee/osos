@@ -12,7 +12,16 @@ if (location.protocol === 'file:') {
 const get = selector => document.querySelector('main.items '+selector)
 const input = get('#all-query'), list = get('#all-results'), tabs = get('.item-tabs')
 const pager = get('.item-pages'), status = get('#search-total')
-let generation = 0, timer
+const chooser = document.createElement('select')
+chooser.id = 'search-kind'
+chooser.hidden = true
+chooser.addEventListener('change', () => {
+  const url = new URL(chooser.value, location.href)
+  history.pushState(null, '', location.protocol === 'file:' ? '#'+url.search.slice(1) : url.href)
+  render()
+})
+tabs.before(chooser)
+let generation = 0, timer, chooserQuery
 input.hidden = false
 
 function link(parent, text, href, current) {
@@ -30,6 +39,7 @@ function render() {
   const q = (p.get('q') || '').slice(0,120)
   input.value = q
   tabs.replaceChildren()
+  if (chooserQuery !== q) chooser.hidden = true
   list.replaceChildren()
   pager.replaceChildren()
   status.textContent = input.dataset.hint
@@ -61,7 +71,18 @@ function render() {
       for (const group of groups) {
         link(tabs,labels[group.kind]+' ('+group.ids.length+')',address(q,group.kind),group === selected)
       }
+      chooser.setAttribute('aria-label',labels.filter)
+      chooser.replaceChildren(...Array.from(tabs.querySelectorAll('a'), a => {
+        const option = document.createElement('option')
+        option.value = a.href
+        option.textContent = a.textContent
+        option.selected = a.hasAttribute('aria-current')
+        return option
+      }))
+      chooserQuery = q
+      chooser.hidden = !count
       status.textContent = count ? (start+1)+'–'+(start+ids.length)+' '+labels.of+' '+count : labels.empty
+      if (selected) status.textContent += ' · '+labels.all+' ('+total+')'
       let previous, results
       for (const row of entries) {
         if (row.kind !== previous) {
@@ -86,7 +107,10 @@ function render() {
         if (page < pages) add(page+1,labels.next)
       }
     } catch {
-      if (request === generation) status.textContent = input.dataset.error
+      if (request === generation) {
+        chooser.hidden = true
+        status.textContent = input.dataset.error
+      }
     } finally {
       if (request === generation) list.removeAttribute('aria-busy')
     }

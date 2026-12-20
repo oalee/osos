@@ -23,7 +23,7 @@
   }
   /* Words of the bar on the Farsi pages. AI draft (claude-sonnet-5-5), not reviewed by a native speaker. */
   var FAW = { search: 'جستجو در اوسوس', theme: 'تغییر میان روشن و تاریک', themeBtn: 'پوسته', home: 'اوسوس، صفحهٔ اصلی', doors: 'بخش‌های اوسوس', parts: 'همهٔ بخش‌ها', partsLabel: 'همهٔ بخش‌های اوسوس', light: 'روشن', dark: 'تاریک', searchBtn: 'جستجو', source: 'متن در گیت', versions: 'نسخه‌ها', more: 'بیشتر' };
-  /* The foot of every page: the parts of the site grouped in six groups (docs/SYSTEM-REDESIGN-2026-12-17.md slice 2).
+  /* The foot of every page: the parts of the site by section (docs/SYSTEM-REDESIGN-2026-12-17.md slice 2).
      [heading, its address, [[label, address, Farsi label], ...]] */
   var GROUPS = [
     ['Learn', '/en/learn/', 'یادگیری', [['Basics', '/en/what-is-science/', 'مبانی'], ['Wiki', '/en/wiki/', 'ویکی'], ['Videos', '/en/video/', 'ویدیوها'], ['Knowledge', '/explore/#/knowledge', 'دانش'], ['People of science', '/en/people/#science', 'دانشمندان']]],
@@ -273,11 +273,20 @@
         }
       }).catch(function () { /* Keep the released record. */ });
   }
+  function applyAccountTheme() {
+    if (!window.OSOS_NAV?.accountTheme || accountLang || !['light','dark'].includes(saved)) return;
+    for (const link of account.querySelectorAll('a[href^="/account/login/"],a[href^="/account/signup/"]')) {
+      const url = new URL(link.href);
+      url.searchParams.set('theme', saved);
+      link.href = url.pathname + url.search;
+    }
+  }
   function refreshAccount() {
     var request = ++accountRequest;
     if (profileEdit) profileEdit.hidden = true;
     if (profileLive) { profileLive.hidden = true; profileLive.replaceChildren(); }
     account.replaceChildren(signIn);
+    applyAccountTheme();
     fetch('/api/me', { cache: 'no-store', credentials: 'same-origin', redirect: 'error' })
       .then(function (r) { return r.ok && r.json(); })
       .then(function (me) {
@@ -291,6 +300,7 @@
           if (!accountLang) joinWords.push(el('span', { 'class': 'ob-join-short', text: accountWord('Join') }));
           account.appendChild(el('a', { 'class': 'ob-btn', href: '/account/signup/' + accountLang + back,
             'aria-label': joinLabel }, joinWords));
+          applyAccountTheme();
         }
         if (!me || !me.signed_in || !/^[a-z][a-z0-9-]+$/.test(me.handle)) return;
         var name = me.display_name;
@@ -423,6 +433,15 @@
   var FAPAGES = /^\/en\/(learn|video|what-is-science|wiki|people|projects|papers|problems|dashboard|vision|how-it-works|roadmap|decisions|finances|provenance|contribute|about)\//;
   function fhref(h) { return ROOT === '/fa' && FAPAGES.test(h) ? '/fa/' + h.slice(4) : h; }   /* Farsi pages link to the Farsi mirror where the page has one */
   var fgrid = el('div', { 'class': 'ob-footgrid' });
+  if (ROOT === '/en' && NAV.standaloneIndexes) {
+    var people = NAV.doors.find(function (door) { return door.id === 'people'; });
+    if (people) {
+      var learn = GROUPS.find(function (g) { return g[1] === '/en/learn/'; });
+      var science = learn[3].filter(function (p) { return p[1] === '/en/people/#science'; });
+      learn[3] = learn[3].filter(function (p) { return p[1] !== '/en/people/#science'; });
+      GROUPS.splice(GROUPS.length - 1, 0, [people.label, people.target, '', science]);
+    }
+  }
   GROUPS.forEach(function (g) {
     var fa = ROOT === '/fa', ul = el('ul', {});
     g[3].forEach(function (p) { ul.appendChild(el('li', {}, [el('a', { href: fa ? fhref(p[1]) : p[1], text: fa ? p[2] : p[0] })])); });
@@ -515,6 +534,7 @@
     root.setAttribute('data-theme', theme);
     themeWord.textContent = theme === 'dark' ? W('light', 'Light') : W('dark', 'Dark');
     themeBtn.setAttribute('aria-label', themeWord.textContent);
+    applyAccountTheme();
   }
   applyTheme();
   systemDark.addEventListener('change', applyTheme);
