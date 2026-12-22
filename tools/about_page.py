@@ -63,7 +63,7 @@ def page(t, lang):
     fa = lang == "fa"
     return PAGE % dict(lang=lang, dir="rtl" if fa else "ltr", olang="en" if fa else "fa", title=E(t["title"]), desc=E(t["lead"]), kicker=E(t["kicker"]), h1=E(t["h1"]),
                        runs=E(t["runs"]), rules=f'<a href="/fa/governance/">{E(t["rules"])}</a>' if fa else "",
-                       maintainer=E(t["maintainer"]).format(name="<bdi>" + E(field.profile_name()) + "</bdi>"),
+                       maintainer=E(t["maintainer"]).format(name=f'<a href="/{lang}/people/maintainer/"><bdi>{E(field.profile_name())}</bdi></a>'),
                        lead=E(t["lead"]), groups="".join(group(g) for g in t["groups"]), note=E(t["more_note"]),
                        font='<link rel="stylesheet" href="/assets/vazirmatn.css">\n' if fa else "")
 

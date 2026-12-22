@@ -52,7 +52,7 @@ def system(S, how, lang, go):
     return (
         '<section class="ld-sec" aria-labelledby="h-sys"><h2 id="h-sys">%s</h2>%s'
         '<div class="ld-gos">%s</div></section>' % (
-            E(S["h"]), how_page.diagram(how, lang), "".join(go(link) for link in S["links"])))
+            E(S["h"]), how_page.diagram(how, lang, landing=True), "".join(go(link) for link in S["links"])))
 
 
 def page(cfg, lang, vid, stem, G):
@@ -134,6 +134,15 @@ def build(root, dist, cfg, block, G):
         open(os.path.join(dist, lang, "index.html"), "w", encoding="utf-8").write(page(h, lang, vid, stem, G))
         made.append("/%s/" % lang)
         redirect(dist, lang)
+        draft = (cfg.get("home_lead_draft") or {}).get(lang)
+        if draft:   # a new lead beside the live one, for the author to compare (unlinked, noindex)
+            t = dict(h); t[lang] = dict(h[lang], lead=draft["lead"])
+            d = os.path.join(dist, lang, draft["path"]); os.makedirs(d, exist_ok=True)
+            html = page(t, lang, vid, stem, G).replace(
+                '<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">', 1).replace(
+                '<main class="ld" id="hero"', '<p class="note" style="text-align:center;margin:.5rem">%s <a href="/%s/">%s</a></p>\n<main class="ld" id="hero"' % (
+                    E(draft["banner"]), lang, E(draft["live"])), 1)
+            open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
     app = os.path.join(dist, "en/_app")
     images = os.path.join(app, "img", "landing-vision")
     os.makedirs(images, exist_ok=True)

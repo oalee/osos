@@ -4,9 +4,17 @@ AI draft, not reviewed by a person.
 
 Pick a [task](https://ososcience.duckdns.org/en/contribute/tasks/), follow the [developer guide](https://ososcience.duckdns.org/en/contribute/code/) and [run a local copy](README.md). You can prepare a patch offline. Forge registration is closed.
 
+## Find a first task
+
+The English task list includes starter cards tied to public sources and numbered passages. Follow the link and check the wording against the source. On the science timeline, Tree is the main view. Story walks through selected moments and links back to Tree. Check the linked profiles and evidence before treating a comparison as historical influence.
+
 ## Paper changes and platform changes
 
-For a paper correction, [sign up](https://ososcience.duckdns.org/account/signup/) with a pen name and follow [the paper guide](https://ososcience.duckdns.org/en/contribute/#paper). Make one private copy of the released Open science paper. Every new proposal gets a first look. If the author asks for changes, revise the same copy and send the next round under the same number. Only accepted wording earns credit. Publishing is separate. Co-writing needs an invitation.
+For a paper correction, [sign up](https://ososcience.duckdns.org/account/signup/) with a pen name and follow [the paper guide](https://ososcience.duckdns.org/en/contribute/#paper). Make one private copy of the released Open science paper. Start from the paper to keep your place through signup. Save your recovery codes and finish setup. Use the section links, references and figures to check a passage, then explain the correction in your proposal. Every new proposal gets a first look. If the author asks for changes, revise the same copy and send the next round under the same number. Only accepted wording earns credit. Publishing is separate. Co-writing needs an invitation.
+
+Returning to a draft? Choose **Go to my copy** on the paper or open your account to find your saved work and read the decisions. Check there for replies while notifications are off. WLF stays outside collaborative editing.
+
+**Built but off** are the paper logic map, AI review, LaTeX import and export, private access for your own AI agent through MCP, Git sync for paper copies, reviewer practice and applications, and notifications. The forms to propose data, offer resources or share another person’s idea with consent are also off.
 
 For platform work, the public task list and local preview are available. Private resource offers, design reports, reader error reports and project creation are switched off. Paper proposals cannot carry code patches. The [system inventory](docs/system/02-infrastructure.md#1-today) explains which features are active.
 
@@ -15,7 +23,7 @@ For platform work, the public task list and local preview are available. Private
 On Linux use Git, Python 3.11+ with SQLite, PyYAML and Beautiful Soup 4 for the task tests. Clone the main repository from the public Git host.
 
 ```sh
-git clone https://ososcience.duckdns.org/git/osos/osos.git
+git clone --depth 1 https://ososcience.duckdns.org/git/osos/osos.git
 ```
 
 Choose a short branch name. Replace both example values with your public pen name and a non-identifying address. Commit metadata is public and a pen name cannot guarantee anonymity. These settings apply to this clone. Check both identities because environment variables can override them.
@@ -76,6 +84,8 @@ Keep your branch local. **Patch upload and push-to-propose are off.** When prepa
 A merge does not publish the site. The release maintainer checks the pending changes, runs privacy checks, builds staging and verifies the approved version before promoting it. Contributors stop at passing tests.
 
 ## Decisions for the author
+
+Keep the pilots above off pending evidence checks, reviewer staffing, consent and retention rules, private repository access, upload limits and any provider or delivery costs. See the [opening plan](docs/design/opening-plan.md).
 
 Public pull requests are **OFF**. Choose an intake host and confirm moderation, isolated review and pen-name attribution before inviting forks for submission.
 

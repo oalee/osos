@@ -257,8 +257,6 @@ def store(page, vid, kind, files, meta, W):
     else:       # a page in one or two languages: the chooser sends the reader to the right one
         adr = {lg: base + (page["addresses"].get(lg) or [""])[0] for lg in L.LANGS
                if (page["addresses"].get(lg) or [""])[0].strip("/").split("/") and any(f.startswith(lg + "/") for f in files)}
-        if page.get("directory") == a0:
-            app = base + (a0 if a0.lstrip("/") + "index.html" in files else page["addresses"]["en"][-1])
         chooser = ('<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">'
                    '<title>%s</title><script>(function(){var a=%s,l="en";try{l=localStorage.getItem("osos-lang")==="fa"?"fa":"en"}catch(e){}location.replace(a[l]||a.en||a.fa)})()</script></head>'
                    '<body><main>%s</main><script src="/osos-version-bar.js" defer></script></body></html>') % (

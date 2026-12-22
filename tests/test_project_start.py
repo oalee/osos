@@ -53,7 +53,7 @@ class Journey(signup.SignupFixture):
 
     def fields(self, browser, query, op):
         page = self.get(browser, query)
-        form = page.select_one(f'input[name=op][value="{op}"]').find_parent("form")
+        form = page.select_one(f'input[name=op][value="{op}"], select[name=op] option[value="{op}"]').find_parent("form")
         self.assertEqual(form["action"], URL)
         return dict({x["name"]: x["value"] for x in form.select('input[type="hidden"]')}, op=op)
 
@@ -94,7 +94,7 @@ class Journey(signup.SignupFixture):
         self.save(edit)
         self.assertIn("AI assistance", self.get(self.member, query).text)
         self.send(query)
-        self.assertIn("Waiting", self.get(self.member, query).text)
+        self.assertIn("Held for a first look", self.get(self.member, query).text)
         self.assertIn("River watch", self.get(self.author).text)
         self.assertNotIn("River watch", self.get(self.other).text)
         self.get(self.other, query, 404)
@@ -215,7 +215,7 @@ class Journey(signup.SignupFixture):
         self.repo.side_effect = OSError("/private/path")
         self.post(self.author, self.decision(query), 503)
         self.assertFalse(self.db.execute("SELECT * FROM roles WHERE uid=?", (self.uid,)).fetchall())
-        self.assertIn("Waiting", self.get(self.member, query).text)
+        self.assertIn("Held for a first look", self.get(self.member, query).text)
         self.post(self.author, self.decision(query, "decline"))
         self.assertIn("Not accepted", self.get(self.member, query).text)
         self.assertIn(REASON, self.get(self.member, query).text)

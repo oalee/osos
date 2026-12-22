@@ -9,7 +9,9 @@ from unittest.mock import Mock, call, patch
 from urllib.parse import urlencode
 
 import e2e_journey as walk
+import test_copy_update
 import test_err_pilot
+import test_journey_fix
 import test_open_step1
 from test_journey_fix import Browser, PAGE, soup
 from test_open_signup import SignupFixture, proposals
@@ -26,7 +28,7 @@ class Keyboard(unittest.TestCase):
         docker() { echo "case ${@: -4}"; }
         failed=0
         """
-        for step in ("step1", "step2", "step4", "step5"):
+        for step in ("step1", "step2", "step4", "step5", "fp14"):
             result = subprocess.check_output(["bash", "-c", stub + script, "bash", step], text=True)
             cases = [line.split()[1:] for line in result.splitlines() if line.startswith("case ")]
             expected = [[step, width, theme] for width in ("375", "1366") for theme in ("light", "dark")]
@@ -96,7 +98,7 @@ class Journey(unittest.TestCase):
 
     def test_cli_fails_closed_before_docker(self):
         subprocess.run(["bash", "-n", RUNNER], check=True)
-        for args in [[], ["step3", "shots"], ["step2", ".."], ["step2", "/"], ["step1", ".."], ["step1", "/"],
+        for args in [[], ["step3", "shots"], ["fp14", "../other"], ["step2", ".."], ["step2", "/"], ["step1", ".."], ["step1", "/"],
                      ["step5", "../other"], ["step4", "../other"], ["step4", "/"], ["step4", "shots:other"]]:
             self.assertEqual(subprocess.run([RUNNER, *args], capture_output=True).returncode, 2)
 
@@ -298,12 +300,13 @@ class Journey(unittest.TestCase):
             self.assertIn("24 hours", f.send(walk.REPORT_FORM, status=429).text)
         self.assertEqual([json.loads(r)["status"] for r in f.queue.splitlines()], ["withdrawn"] * 5)
 
-    def test_mixed_review_second_hold_and_private_comments(self):
+    def review_through_partial_acceptance(self, step):
         case = test_open_step1.Opening()
         self.addCleanup(case.doCleanups)
         case.setUp()
         f = case.fixture
-        f.store.cfg["features"].update(walk.configuration("step1", walk.WORK)["features"])
+        f.store.cfg["features"].update(walk.configuration(step, walk.WORK)["features"])
+        f.f.sp["released_version"] = 2
         # Rehearse the same manuscript and ordering as the browser. The
         # transport, Git snapshots and private file store are in memory.
         fid = test_open_step1.FID
@@ -328,16 +331,35 @@ class Journey(unittest.TestCase):
         self.assertEqual(f.owner.send(PAGE)[0], 404)
         queue = soup(f.owner.send("/account/inbox/")[2])
         self.assertIn(walk.REASONS["Clarify the observations"], queue.article.text)
-        self.assertIn("Waiting for a first look", soup(f.writer.send("/account/")[2]).select_one("#submissions").text)
+        self.assertIn("Held for a first look", soup(f.writer.send("/account/")[2]).select_one("#submissions").text)
+        if step == "fp14":
+            held = soup(f.writer.send("/account/for-you/")[2])
+            self.assertEqual(held.text.count("Held for a first look"), 1)
+            self.assertIn("Waiting for you · 0", held.text)
+            self.assertNotIn("update=1", str(held))
         f.moderate(first["id"])
-        review = 'a[href="/edit/?lang=en#review=first"]'
-        self.assertIn("Review edits", soup(f.owner.send("/account/inbox/")[2]).select_one(review).text)
+        review = 'a[href^="/edit/inbox/"]' if step == "fp14" else 'a[href="/edit/?lang=en#review=first"]'
+        label = "Review proposals" if step == "fp14" else "Review edits"
+        self.assertIn(label, soup(f.owner.send("/account/inbox/")[2]).select_one(review).text)
         self.assertIsNone(soup(f.writer.send("/account/inbox/")[2]).select_one(review))
+        if step == "fp14":
+            code, _, body = f.owner.send("/api/inbox", prefix="/edit", editor=True)
+            self.assertEqual(code, 200)
+            view = json.loads(body)
+            self.assertFalse(view["errors"])
+            row, = view["waiting"]
+            self.assertEqual((row["number"], row["slug"], row["summary"]),
+                             (1, "first", "Clarify the observations"))
         form = soup(f.owner.send(PAGE)[2]).select_one('form:has([value="return"])')
         self.assertEqual(f.owner.send(PAGE, dict(action="return", reason=walk.REVISE,
                          revision=form.select_one("[name=revision]")["value"]))[0], 303)
         self.assertIn(walk.REVISE, f.writer.send("/account/")[2])
         self.assertIn("send the next round from your copy", f.writer.send(PAGE)[2])
+        if step == "fp14":
+            returned = soup(f.writer.send("/account/for-you/")[2])
+            self.assertEqual(len(returned.select(f'.queue a[href="/edit{PAGE}"]')), 1)
+            self.assertIn("Waiting for you · 1", returned.text)
+            self.assertEqual(json.loads(f.writer.send("/api/me")[2])["waiting"], 1)
         submitted = initial.replace("Today water", "At noon water")
         second = submit(submitted, "Specify the time")
         self.assertEqual((second["held"], second["id"], second["number"], second["sent"]),
@@ -354,6 +376,119 @@ class Journey(unittest.TestCase):
         receipt = f.writer.send(PAGE)[2]
         for evidence in ("Accepted in part", walk.DECLINE, "Accepted edits credited to Brook."):
             self.assertIn(evidence, receipt)
+        return f, submit, first, submitted, accepted
+
+    def test_fp12_private_copy_update_without_a_submission(self):
+        f = test_journey_fix.Member()
+        self.addCleanup(f.doCleanups)
+        f.setUp()
+        f.f.flags.update(inbox=True, public_copies=False, copy_updates=False)
+        self.assertFalse(f.store.can_open(f.user, "First"))
+
+        def updates(browser=f.writer):
+            code, headers, body = browser.send("/account/for-you/")
+            self.assertEqual(code, 200)
+            self.assertEqual(headers["Cache-Control"], "no-store")
+            return soup(body).select('.queue a[href*="update=1"]')
+
+        link, = updates()
+        self.assertEqual(link["href"], "/edit/?lang=en&update=1#fork=first")
+        for label in ("Update my copy", "First", "version 4", "2 versions behind"):
+            self.assertIn(label, link.text)
+        for private in (f.f.uid, "Copy by Brook", "paper.md", "/fixtures", f.f.c["branch"]):
+            self.assertNotIn(private, str(link))
+        self.assertEqual(json.loads(f.writer.send("/api/me")[2])["waiting"], 0)
+        self.assertFalse(updates(f.owner))
+        self.assertFalse(updates(f.f.account("cedar")[1]))
+        for flag in ("proposal_inbox", "proposal_pages", "open_copies"):
+            with patch.dict(f.f.flags, {flag: False}):
+                self.assertFalse(updates())
+        for value in (None, True, 0, 4, 5):
+            with patch.dict(f.f.c, base_version=value):
+                self.assertFalse(updates())
+        with patch.dict(f.f.sp, wlf_text=True):
+            self.assertFalse(updates())
+        with patch.object(proposals, "load", return_value={}):
+            self.assertFalse(updates())
+        with patch.object(proposals, "load", side_effect=proposals.Refused("private detail")):
+            page = soup(f.writer.send("/account/for-you/")[2])
+            self.assertIn("Waiting for you · 0", page.text)
+            self.assertIn("couldn’t check your copies", page.text)
+            self.assertNotIn("private detail", page.text)
+            self.assertEqual(json.loads(f.writer.send("/api/me")[2])["waiting"], 0)
+        f.f.db.execute("INSERT INTO paper_blocks VALUES(?, 'First')", (f.f.uid,))
+        self.assertFalse(updates())
+
+    def test_fp14_member_for_you_and_conflicting_update(self):
+        f, _, _, submitted, accepted = self.review_through_partial_acceptance("fp14")
+        self.assertEqual({k for k, v in f.f.flags.items() if v},
+                         {*test_open_step1.FLAGS, "inbox", "proposal_inbox"})
+        self.assertFalse(f.store.can_open(f.user, "First"))
+        member = soup(f.writer.send("/account/")[2])
+        queue = member.find("a", string="For you")["href"]
+        code, headers, body = f.writer.send(queue)
+        self.assertEqual(code, 200)
+        self.assertEqual(headers["Cache-Control"], "no-store")
+        page = soup(body)
+        self.assertIn("Waiting for you · 0", page.text)
+        link, = page.select(f'.queue a[href="/edit{PAGE}"]')
+        self.assertIn("Accepted in part", link.text)
+        receipt = soup(f.writer.send(PAGE)[2])
+        self.assertIn("#copy=first", receipt.find("a", string="Revise my copy")["href"])
+        _, stranger = f.f.account("cedar")
+        code, _, body = stranger.send(queue)
+        self.assertEqual(code, 200)
+        self.assertNotIn("/edit" + PAGE, body)
+        self.assertEqual(stranger.send(PAGE)[0], 404)
+
+        # Model repository storage. Keep the real account checks, copy writer,
+        # paragraph matching and Git merge.
+        released = accepted.replace("Several observers", "Three observers")
+        copy = "Copy by Brook"
+        document = copy + "/paper.md"
+        f.f.text[document] = submitted
+        f.f.text[test_open_step1.FID] = f.f.releases[3] = released
+        f.f.sp["released_version"] = 3
+        behind = soup(f.writer.send(queue)[2])
+        self.assertIn("Waiting for you · 0", behind.text)
+        update_link, = behind.select('.queue a[href*="update=1"]')
+        self.assertIn("1 version behind", update_link.text)
+        self.assertEqual(len(behind.select(f'.queue a[href="/edit{PAGE}"]')), 1)
+        revisions = {"start": walk.PAPER, "v3": released}
+        update = test_copy_update.update
+        self.enterContext(patch.object(update, "read_revision", side_effect=lambda c, rev: revisions[rev]))
+        self.enterContext(patch.object(update, "saved_revision", side_effect=["draft", "merged"]))
+        self.enterContext(patch.object(proposals, "mirror_sync", return_value="v3"))
+        f.store.merge3 = test_copy_update.merge3
+        f.store.thread_list = lambda *args: []
+
+        def request(action, browser=f.writer, status=200, **details):
+            data = dict(label=copy, action=action, **details)
+            code, headers, body = browser.send("/api/copyupdate", data, prefix="/edit", editor=True)
+            self.assertEqual(code, status, body)
+            self.assertEqual(headers["Cache-Control"], "no-store")
+            return json.loads(body)
+
+        request("preview", stranger, 404)
+        preview = request("preview")
+        both, = preview["both"]
+        self.assertEqual((preview["version"], both["paper"], both["mine"]),
+                         (3, walk.PAPER_OBSERVERS, walk.COPY_OBSERVERS))
+        token = preview["fingerprint"]
+        request("finish", status=400, fingerprint=token, choices=[])
+        self.assertEqual(f.f.text[document], submitted)
+        result = request("finish", fingerprint=token, choices=[dict(text=walk.COMBINED)])
+        self.assertEqual(result["text"], released.replace(walk.PAPER_OBSERVERS, walk.COMBINED))
+        self.assertEqual(f.f.text[document], result["text"])
+        self.assertEqual(f.f.c["base_version"], 3)
+        self.assertNotIn("update=1", f.writer.send(queue)[2])
+        self.assertEqual(f.f.text[test_open_step1.FID], released)
+        self.assertNotIn(walk.COMBINED, f.writer.send(PAGE)[2])
+        request("preview", status=409)
+
+    def test_mixed_review_second_hold_and_private_comments(self):
+        f, submit, first, _, accepted = self.review_through_partial_acceptance("step1")
+        threads = f.f.threads[test_open_step1.FID]
         next_send = submit(accepted.replace("The field team", "The river team"), "Name the field team")
         self.assertTrue(next_send["held"])
         self.assertNotEqual(first["id"], next_send["id"])

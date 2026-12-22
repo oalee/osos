@@ -2,8 +2,8 @@
 # A person may use a pseudonym: display_name is the only name published; a real name never goes in this file (the privacy gate blocks personal names).
 # `show` lets the person choose what the page shows. Set a field to false to hide it. Nothing hidden here is published in api/people.json.
 id: maintainer
-display_name: "OSOS maintainer"
-pseudonym: false          # true for a person who works under a pseudonym (planned for Iranian contributors)
+display_name: "Jolly Ocelot"
+pseudonym: true          # true for a person who works under a pseudonym (planned for Iranian contributors)
 role: "R&D"
 about: "Started OSOS and keeps it going: the platform, and a paper on propaganda on Twitter around the Woman Life Freedom movement."   # AI draft from the projects below, for the person to rewrite
 about_fa: "OSOS را آغاز کرده و ادامه می‌دهد: خود پلتفرم و مقاله‌ای درباره تبلیغات در توییتر پیرامون جنبش زن، زندگی، آزادی."

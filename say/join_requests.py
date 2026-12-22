@@ -1,4 +1,4 @@
-"""Private intake only. No account, outgoing message or publication queue."""
+"""Private contact intake and separate, signed-in project requests."""
 from contextlib import closing
 from datetime import datetime, timezone
 import json
@@ -122,3 +122,104 @@ def pending_metadata(*, detail=False):
             return [dict(row) for row in db.execute(
                 "SELECT receipt,created,pen,track,area,text FROM requests WHERE state='waiting'")]
         return db.execute("SELECT receipt,created FROM requests WHERE state='waiting'").fetchall()
+
+
+# Project participation lives in the account transaction, never the anonymous
+# contact inbox above. Callers hold BEGIN IMMEDIATE for the entire mutation.
+PROJECT_ROUTE = "/account/project-join/"
+WAIT = 14 * 86400
+
+
+def offered(config, slug):
+    flags = config.get("features")
+    projects = config.get("project_join_projects")
+    return (isinstance(flags, dict) and flags.get("project_join") is True
+            and isinstance(projects, list) and slug in projects
+            and isinstance(slug, str) and re.fullmatch(r"[a-z][a-z0-9-]{0,79}", slug)
+            and "wlf" not in slug)
+
+
+def _needs_upgrade(db):
+    row = db.execute("""SELECT sql FROM sqlite_master
+                        WHERE type='table' AND name='project_requests'""").fetchone()
+    return row is not None and "'returned'" not in row[0]
+
+
+def upgrade_stored(path):
+    """Both servers may start together. Serialize the check and rebuild."""
+    if not path or path == ":memory:" or not Path(path).is_file():
+        return
+    uri = Path(path).resolve().as_uri() + "?mode=rw"
+    with closing(sqlite3.connect(uri, uri=True)) as db, db:
+        db.execute("PRAGMA foreign_keys=ON")
+        db.execute("BEGIN IMMEDIATE")
+        # Leave JSON, grants-only and unprovisioned stores alone.
+        if _needs_upgrade(db):
+            upgrade(db)
+
+
+def upgrade(db):
+    db.execute("""CREATE TABLE IF NOT EXISTS project_tasks(
+        number INTEGER PRIMARY KEY AUTOINCREMENT, project TEXT NOT NULL, creator TEXT NOT NULL REFERENCES accounts,
+        what TEXT NOT NULL, done_when TEXT NOT NULL, open_all INTEGER NOT NULL,
+        taken_by TEXT REFERENCES accounts, finished REAL,
+        CHECK(finished IS NULL OR taken_by IS NOT NULL))""")
+    db.execute("CREATE INDEX IF NOT EXISTS task_project ON project_tasks(project,number)")
+    # Widen the decision CHECK inside the caller’s write transaction.
+    migrate = _needs_upgrade(db)
+    if migrate:
+        db.execute("DROP TRIGGER IF EXISTS leave_projects")
+        db.execute("ALTER TABLE project_requests RENAME TO previous_project_requests")
+    db.execute("""CREATE TABLE IF NOT EXISTS project_requests(
+        number INTEGER PRIMARY KEY AUTOINCREMENT, project TEXT NOT NULL, uid TEXT NOT NULL REFERENCES accounts,
+        sent REAL NOT NULL, plan TEXT NOT NULL, task INTEGER REFERENCES project_tasks,
+        decision TEXT CHECK(decision IN ('accepted','returned','declined')), reason TEXT,
+        lead TEXT REFERENCES accounts, answered REAL,
+        CHECK(plan!='' OR task IS NOT NULL),
+        CHECK(decision IS NULL OR (reason!='' AND reason IS NOT NULL AND lead IS NOT NULL AND lead!=uid)))""")
+    if migrate:
+        db.execute("INSERT INTO project_requests SELECT * FROM previous_project_requests")
+        # A stale form must never address a new request after its applicant left.
+        db.execute("""UPDATE sqlite_sequence SET seq=max(seq,coalesce(
+            (SELECT seq FROM sqlite_sequence WHERE name='previous_project_requests'),0))
+            WHERE name='project_requests'""")
+        db.execute("DROP TABLE previous_project_requests")
+    db.execute("""CREATE UNIQUE INDEX IF NOT EXISTS project_waiting ON project_requests(project,uid)
+                  WHERE decision IS NULL""")
+    db.execute("CREATE INDEX IF NOT EXISTS requests_by_project ON project_requests(project,number)")
+    db.execute("""CREATE TABLE IF NOT EXISTS project_members(
+        project TEXT NOT NULL, uid TEXT NOT NULL REFERENCES accounts, PRIMARY KEY(project,uid))""")
+    db.execute("""CREATE TRIGGER IF NOT EXISTS leave_projects AFTER UPDATE OF deleted ON accounts
+        WHEN NEW.deleted=1 BEGIN
+        DELETE FROM project_members WHERE uid=NEW.id;
+        DELETE FROM project_requests WHERE uid=NEW.id AND decision IS NULL;
+        UPDATE project_tasks SET taken_by=NULL WHERE taken_by=NEW.id AND finished IS NULL;
+        END""")
+
+
+def ask(db, project, uid, plan, task, now):
+    if not plan and task is None:
+        raise ValueError
+    if task is not None and not db.execute("""SELECT 1 FROM project_tasks
+            WHERE project=? AND number=? AND taken_by=?""", (project, task, uid)).fetchone():
+        raise ValueError
+    if db.execute("""SELECT 1 FROM project_requests
+            WHERE project=? AND uid=? AND decision IS NULL""", (project, uid)).fetchone():
+        raise LookupError
+    db.execute("""INSERT INTO project_requests(project,uid,sent,plan,task)
+                  VALUES(?,?,?,?,?)""", (project, uid, now, plan, task))
+
+
+def answer(db, project, number, lead, decision, reason, now, eligible):
+    """The authenticated lead and current eligibility check come from the account service."""
+    if decision not in ("accepted", "returned", "declined") or not reason.strip():
+        raise ValueError
+    row = db.execute("""SELECT uid FROM project_requests
+        WHERE project=? AND number=? AND decision IS NULL AND uid!=?""",
+        (project, number, lead)).fetchone()
+    if not row or not eligible(row[0]):
+        raise LookupError
+    db.execute("""UPDATE project_requests SET decision=?,reason=?,lead=?,answered=?
+                  WHERE number=?""", (decision, reason, lead, now, number))
+    if decision == "accepted":
+        db.execute("INSERT INTO project_members VALUES(?,?)", (project, row[0]))

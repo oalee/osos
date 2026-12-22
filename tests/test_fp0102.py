@@ -168,6 +168,72 @@ class Copies(SignupFixture):
             self.assertIn("2 contributions", self.request(self.b, "copy", form, 429)["error"])
         self.assertTrue(self.request(self.b, "me?paper=second")["features"]["open_copies"])
 
+    def held_edit(self):
+        self.store.cfg["features"]["proposal_pages"] = True
+        self.join()
+        admin = self.author(scope="Second")
+        label = self.request(self.b, "copy", dict(action="start", paper="second"))["copy"]
+        record = self.store.copies[label]
+        base, draft = self.text["Second/paper.md"], "Corrected words."
+        units = proposals.units(base, draft, self.store.plain, record["doc"])
+        key = units[0]["key"]
+        form = dict(action="send", copy=label, summary="Fix words", wording_only=True,
+                    fingerprint=proposals.fingerprint(record["base"], [key]),
+                    paragraph_reasons={key: "Match <table>."})
+        with (patch.object(self.store, "_copy_units", return_value=(units, [(record["doc"], base, draft, 0)])),
+              patch.object(server, "git") as git):
+            git.return_value.stdout = "pinned"
+            held = self.request(self.b, "copy", form)
+        self.assertTrue(held["held"])
+        return admin, held["id"], record
+
+    def test_first_look_includes_the_explanation_beside_the_edit(self):
+        admin, ticket, _ = self.held_edit()
+        preview = admin.send("/account/inbox/")[2]
+        self.assertLess(preview.index("<ins>Corrected"), preview.index("Match &lt;table&gt;."))
+        self.assertNotIn("Match <table>.", preview)
+        with patch.object(self.store, "privacy_warn", side_effect=lambda text: "Match" in text):
+            self.decide(admin, "accept", scope="Second", ticket=ticket, status=422)
+        self.decide(admin, "accept", scope="Second", ticket=ticket)
+        for browser in (admin, self.b):
+            page = browser.send("/en/papers/second/changes/1/", prefix="/edit")[2]
+            self.assertIn("Match &lt;table&gt;.", page)
+
+    def test_proposer_can_compare_the_current_copy_after_first_look(self):
+        admin, ticket, record = self.held_edit()
+        path = "/en/papers/second/changes/1/"
+        compare = "/en/papers/second/copies/make/compare/"
+        self.assertEqual(self.b.send(path)[0], 404)
+        # The release and working copy both move while the original is held.
+        self.store.review_papers["Second"]["released_version"] = 3
+        record["base_version"] = 3
+        self.decide(admin, "accept", scope="Second", ticket=ticket)
+        for prefix in ("", "/edit"):
+            status, _, page = self.b.send(path, prefix=prefix)
+            self.assertEqual(status, 200)
+            self.assertIn("Round 1 was based on version 2.", page)
+            self.assertNotIn("/versions/#v", page)
+            self.assertIn(f'href="{prefix}{compare}"', page)
+            self.assertIn("edits you saved after sending", page)
+            for value in (record["branch"], record["dir"], ticket, "pinned"):
+                self.assertNotIn(value, page)
+            self.assertNotIn(compare, admin.send(path, prefix=prefix)[2])
+        with (patch.object(proposals, "released_text", return_value="Latest paper."),
+              patch.object(proposals, "show", return_value="Later edit.")):
+            self.git.return_value.stdout = "later"
+            status, _, body = self.b.send(compare, prefix="/edit")
+            self.assertEqual(status, 200)
+            self.assertIn("Later", body)
+            self.assertEqual(admin.send(compare)[0], 404)
+        with patch.dict(record, branch="copy/replacement"):
+            self.assertNotIn(compare, self.b.send(path)[2])
+        with patch.dict(self.store.cfg["features"], open_copies=False):
+            self.assertNotIn(compare, self.b.send(path)[2])
+            self.assertEqual(self.b.send(compare)[0], 404)
+        self.db.execute("INSERT INTO paper_blocks VALUES(?,?)", (record["uid"], "Second"))
+        self.assertEqual(self.b.send(path)[0], 404)
+        self.assertEqual(self.b.send(compare)[0], 404)
+
     def test_no_external_or_ambiguous_intent(self):
         self.join()
         b = Browser(self.handler)

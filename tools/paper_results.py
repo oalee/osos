@@ -9,6 +9,7 @@ import yaml
 
 import papers
 import report_pages
+from say import notes, status_page
 import study
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -132,6 +133,9 @@ def render(data, paper, fa):
                 out.append(report_pages.result(data["slug"], item["statement"]))
             out.append('</li>')
         out.append('</ol>')
+    if not fa and home == notes.PAPER and "data" in report_pages.live_kinds():
+        label = status_page.words()[lang]["forms"]["research"]["data"]
+        out.append(f'<p><a href="/say?note&amp;lang=en&amp;do=data">{escape(label)}</a></p>')
     if data.get('doubts'):
         out.append('<h2>' + tr('Doubts', 'تردیدها') + '</h2><p>' +
                    tr('These claims still need evidence.', 'این ادعاها هنوز به شواهد نیاز دارند.') + '</p><ul>')

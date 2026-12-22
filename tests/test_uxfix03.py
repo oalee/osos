@@ -204,6 +204,9 @@ class Reader(unittest.TestCase):
             base = f'/{lang}/contribute/tasks/'
             for suffix in ('', 'code/'):
                 listing = d.html(base + suffix)
+                if lang == 'en' and not suffix:
+                    self.assertFalse(listing.select('li, a[href$="#send"]'))
+                    continue
                 self.assertTrue(listing.select_one(f'a[href="{base}send/#send"]'))
                 self.assertIn('نداریم' if lang == 'fa' else 'closed', listing.select_one('.ol-lead').text)
             guide = d.html(base + 'send/')

@@ -59,6 +59,8 @@ def profiles(root):
         if name and profile.get('show', {}).get('commits', True) and not PRIVATE.search(name):
             marked = credit_labels.byline(profile, plain=True)
             names['account:' + file.stem] = marked
+            if file.stem == 'maintainer':
+                names['osos maintainer'] = marked
             if profile.get('platform_account'):
                 # Use the stable, public address only. An old alias or a matching
                 # byline is not consent to connect those identities.

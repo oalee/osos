@@ -161,28 +161,52 @@ def pick(item, *fields):
     return {k: item[k] for k in fields if item.get(k)}
 
 
-def review_rows(store):
+def _claims():
+    """Read existing claims for the private index without creating a ledger."""
+    path = notes.checked(Path(join_requests.DEFAULT_PENDING).with_name("journeys.sqlite"))
+    if not path.exists():
+        return {}
+    with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
+        db.row_factory = sqlite3.Row
+        return {r["key"]: r for r in db.execute("SELECT * FROM claims")}
+
+
+def _with_credit(rows, owners):
+    for item in rows:
+        if owner := owners.get(item.get("receipt_hash")):
+            item = dict(item, owner=owner["uid"], credit=owner["name"])
+        yield item
+
+
+def review_rows(store, *, pending_only=False):
     if not stewards.active(store):
         yield from queue_rows()
+        return
+    if pending_only:
+        yield from _with_credit(queue_rows(True), _claims())
         return
     with journeys.ledger(join_requests.DEFAULT_PENDING) as db:
         owners = {r["key"]: r for r in db.execute("SELECT * FROM claims")}
         rows = [*queue_rows(True), *journeys.followups(db)]
         for r in db.execute("SELECT original FROM decisions WHERE reopened=1"):
             rows.append(dict(json.loads(r[0]), reopened=True))
-        for item in rows:
-            if owner := owners.get(item.get("receipt_hash")):
-                item.update(owner=owner["uid"], credit=owner["name"])
-            yield item
+        yield from _with_credit(rows, owners)
 
 
-def collect(store, user, db=None):
+def collect(store, user, db=None, *, pending_only=False):
     """Reuse the authorized P0A projection. Keep raw records on this side of the API."""
     sources = {}
     extended = stewards.active(store)
     admin = global_author(user)
     delegated = stewards.grant(store, user) and not admin
-    view = (dict(waiting=[], yours=[], errors=[]) if delegated else inbox.project(store, user, sources=sources))
+    if delegated:
+        view = dict(waiting=[], yours=[], errors=[])
+    elif pending_only:
+        # Skip notifications and their read/write bookkeeping. Keep the same grants.
+        snapshot = inbox.project(store, user, sources=sources, count_only=True)
+        view = dict(waiting=snapshot["waiting"].values(), errors=sorted(snapshot["errors"]))
+    else:
+        view = inbox.project(store, user, sources=sources)
     entries = {}
     paper_authors = {paper["slug"] for label, paper in getattr(store, "review_papers", {}).items()
                      if user.get("roles", {}).get(label) == "author"
@@ -267,7 +291,7 @@ def collect(store, user, db=None):
         raw = thread.get("raw", thread)
         typ = raw.get("type") or raw.get("kind") or kind
         detail = pick(raw, "author", "summary", "section", "quote", "text", "extra", "ai", "test_account")
-        detail["paper"] = row["paper"]
+        detail["paper"] = fid.partition("/")[0]
         if row.get("state") == "mention":
             detail["title"] = row["actor"] + " mentioned you"
         if row.get("number"):
@@ -293,16 +317,18 @@ def collect(store, user, db=None):
                 detail.setdefault("conversation", []).append(pick(msg, "who", "author", "text"))
         link = pick(row, "fid", "tid", "kind", "change", "number", "slug")
         add("editor", [fid, tid], typ, day, None, raw, detail, actions, (thread, parts), link)
-    if extended and admin and human_session(user):
+    if extended and admin and not pending_only and human_session(user):
         with journeys.ledger(join_requests.DEFAULT_PENDING) as book:
             for offer in book.execute("SELECT * FROM support WHERE action IS NULL"):
                 raw = dict(offer)
                 detail = pick(raw, "resource", "text", "contact", "credit", "name")
+                if raw["resource"] in support.RESEARCH:
+                    detail.update(json.loads(raw["text"]))
                 add("support", raw["key"], "support", raw["sent"], None, raw, detail,
-                    list(support.ACTIONS), raw)
+                    list(support.actions(raw["resource"])), raw)
     if admin or delegated or (extended and paper_authors):
         try:
-            for item in review_rows(store):
+            for item in review_rows(store, pending_only=pending_only):
                 kind = item["kind"]
                 # The review group exposes the same private diff as the patch
                 # page. A language or paper grant must not open it.

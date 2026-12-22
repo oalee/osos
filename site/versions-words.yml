@@ -139,6 +139,8 @@ compare:
   back: {en: "Back to versions", fa: "بازگشت به نسخه‌ها"}
   hint_bar: {en: "Pick two to compare", fa: "دو نسخه را برای مقایسه انتخاب کنید"}
 history:
+  newer: {en: "Newer changes", fa: null}
+  older: {en: "Older changes", fa: null}
   h: {en: "History of the platform", fa: "تاریخچهٔ پلتفرم"}
   intro:
     en: "The newest changes come first. The list shows releases, named versions and changes that bring separate work together. Open a saved copy to read it or compare it with today’s page."

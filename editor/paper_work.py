@@ -38,7 +38,7 @@ def grants(store, user):
         scoped = store.scoped_user(user.copy(), label) if hasattr(store, "scoped_user") else user
         if not store.can_open(scoped, label) or store.hidden_for(scoped, label, sp["doc"]):
             continue
-        if mode == "copy" and store.space_for(scoped) != sp:
+        if mode == "copy" and store.space_for(scoped, sp["slug"]) != sp:
             continue
         yield fid, sp["slug"], mode, scoped
 
@@ -53,17 +53,22 @@ def waiting(store, slug, error):
     for _, sp, fid in papers(store):
         if slug == sp["slug"]:
             from proposal_page import published
-            threads = store.threads.load(fid)
-            return {"waiting": sum(t.get("kind") == "change" and t.get("status") == "open"
-                                   and (not t.get("number") or (features.enabled(store.cfg, "proposal_pages")
-                                        and published(store, sp, t, threads)))
-                                   for t in threads.values())}
+            # Even a 0 → 1 transition discloses a private submission. Legacy
+            # unnumbered changes have no public page and can never contribute.
+            if not all(features.enabled(store.cfg, key) for key in ("proposal_pages", "public_copies")):
+                return {"waiting": 0}
+            with store.lock, review._LOCK:
+                threads = store.threads.load(fid)
+                return {"waiting": sum(1 for t in threads.values()
+                                       if t.get("kind") == "change" and t.get("status") == "open"
+                                       and type(t.get("number")) is int and 0 < t["number"] < 10**10
+                                       and published(store, sp, t, threads))}
     raise error(404, "Not found")
 
 
-def resume(store, user, fid):
+def resume(store, user, fid, slug):
     """Never include private wording, reasons, addresses or identities on the reader."""
-    copy = store.copy_info(user)
+    copy = store.copy_info(user, slug)
     request = None
     if copy and copy["copy"]:
         status = store.copy_status(user, copy["copy"], flush=False)
@@ -95,8 +100,12 @@ def request(store, user, query, error):
             if any(features.enabled(store.cfg, key) for key in ("assignments", "proposal_links")):
                 import paper_tasks
                 result.update(paper_tasks.listing(store, scoped, fid, threads, error))
+            if query.get("suggest") == "1" and features.enabled(store.cfg, "proposal_links"):
+                # Match the wording returned by copy_status, including Markdown links.
+                for row in rows:
+                    row["plain"] = store.plain(row["text"])
             return result
-        return dict(mode=mode, resume=resume(store, scoped, fid) if mode == "copy" else None)
+        return dict(mode=mode, resume=resume(store, scoped, fid, slug) if mode == "copy" else None)
     raise error(404, "This paper is unavailable for this account.")
 
 

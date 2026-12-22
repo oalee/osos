@@ -88,7 +88,7 @@ class Member(unittest.TestCase):
         with self.assertRaises(server.Api):
             server.require_decider(auth.PersonSession(auth.user_for_cookie(self.owner.session), ai=True), FID)
         self.moderate(ticket)
-        self.assertIn("Waiting for review", self.writer.send("/account/inbox/")[2])
+        self.assertIn("Sent, waiting", self.writer.send("/account/inbox/")[2])
         with patch.dict(self.f.flags, public_copies=False):
             self.assertEqual(self.writer.send(PAGE)[0], 200)
             self.assertEqual(self.f.b.send(PAGE)[0], 404)
@@ -179,7 +179,7 @@ class Member(unittest.TestCase):
         self.assertEqual(other.send(url, data, origin="https://else.invalid")[0], 403)
         post = other.send(url, data, prefix="/edit")
         self.assertEqual(post[1]["Location"], "/edit" + url)
-        self.assertIn("Waiting for a first look", other.send(url)[2])
+        self.assertIn("Held for a first look", other.send(url)[2])
         self.assertNotIn(data["text"], self.writer.send(url)[2])
         row, = contributions.waiting(self.f.db, {"First"})
         self.moderate(row[0], handle="fern")
@@ -217,11 +217,14 @@ class Interface(unittest.TestCase):
 
     def test_docker_delivery_sources(self):
         from scenarios.contrib import delivery
-        self.assertEqual(len(delivery.CHECKS), 19)
+        from scenarios import run
+        self.assertIn("write-collab", run.CASES)
+        self.assertEqual(len(delivery.CHECKS), 22)
         script = (ROOT / "tests/scenarios/docker.sh").read_text()
         subprocess.run(["bash", "-n"], input=script, text=True, check=True)
         args = script.split("git archive HEAD ", 1)[1].split("|", 1)[0].strip()
         paths = subprocess.check_output(["bash", "-c", "printf '%s\\n' " + args], text=True).splitlines()
+        self.assertIn("tests/pw_write_collab.py", paths)
         for path in paths:
             self.assertTrue((ROOT / path).exists(), path)
         for module in {check[0] for check in delivery.CHECKS.values()} | {

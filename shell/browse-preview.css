@@ -1,0 +1,26 @@
+/* Additions to the Problems comparison layout. */
+.browse-preview .filters label,.browse-preview .filters label:first-child{width:calc(25% - 12px)}
+.browse-preview .subject{width:31%;padding-right:20px;overflow-wrap:anywhere}
+.browse-preview .subject h3{width:100%;max-width:none}
+.browse-preview .area .breakdown{font-size:15px;margin-top:8px;color:var(--muted)}
+.browse-preview .area .breakdown a{display:inline;padding:0}
+.browse-preview h3 small,.browse-preview h2 small{display:block;color:var(--muted);font-size:14px;font-weight:400}
+.browse-preview .area h3 a{display:inline}
+.browse-preview .area ul{width:58%}
+.browse-preview li span{display:block;line-height:1.35}
+.browse-preview li{padding:7px 0}
+.browse-preview li a,.browse-preview .area li a{display:inline;padding:0;text-underline-offset:3px}
+.browse-preview .root .counts{color:var(--accent);font-weight:600;font-size:16px}
+.browse-preview .all{min-height:44px}
+.browse-preview .trail a{display:inline-block;padding:10px 0}
+@media(max-width:900px){
+ .browse-preview .filters label,.browse-preview .filters label:first-child{width:calc(50% - 12px);margin-bottom:8px}
+ .browse-preview .area ul{width:54%}
+}
+@media(max-width:720px){
+ .browse-preview ul,.browse-preview .area ul{width:100%;max-width:100%}
+ .browse-preview .subject{width:74%;padding-right:0}
+ .browse-preview .area h3 a{display:inline-block}
+ .browse-preview li{padding:10px 0}
+}
+.browse-preview .scope{margin:-6px 0 12px}

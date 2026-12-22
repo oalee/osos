@@ -1,4 +1,5 @@
 """Run python3 -B tests/test_paper_reading.py. Generated files stay in memory."""
+import gzip
 import os
 from pathlib import Path
 import shutil
@@ -94,6 +95,33 @@ class Reading(unittest.TestCase):
         for page in [dist.html(PAPER), dist.html(INDEX)]:
             self.assertIn('No fixed version', page.text)
             self.assertFalse(page.select_one('.pv-cite, a[href^="/papers/"][href$=".pdf"], a[href*="/versions/"]'))
+
+    def test_reader_assets_and_weight(self):
+        dist = build()
+        page = dist.html(PAPER)
+        self.assertIn(papers.READING['claims'], page.select_one('#paper-summary').text)
+        self.assertTrue(page.select_one('.rp-paper > .read-strip .rp-contents summary'))
+        self.assertTrue(page.select_one('.read-strip progress[hidden][aria-label]'))
+        self.assertTrue(page.select_one('script[data-jump][src$="/paper.js"][defer]'))
+        self.assertFalse(dist.html(PAPER.replace('/en/', '/fa/')).select('.read-strip, script[data-jump]'))
+        cites = page.select('#reading a[href^="#ref-"]')
+        self.assertTrue(cites)
+        for cite in cites:
+            self.assertIsNotNone(page.select_one('.rp-ref' + cite['href']))
+        # Count the document and local reader assets, including the shared shell styles.
+        assets = {'look.css', 'topbar.css', 'topbar.js', 'paper-history.js', 'paper-history.css',
+                  'paper-bar.css', 'paper-bar.js'}
+        for tag in page.select('script[src], link[rel=stylesheet]'):
+            assets.add(Path(tag.get('src') or tag['href']).name)
+        blobs = [papers.path(dist, PAPER).read_text().encode()]
+        self.assertIn('paper-reading.css', assets)
+        for name in assets:
+            if name == 'paper-reading.css':
+                blobs.append((dist/'en/_app'/name).read_text().encode())
+            else:
+                blobs.append((ROOT/'shell'/name).read_bytes())
+        self.assertLessEqual(len(blobs), 12)
+        self.assertLessEqual(sum(len(gzip.compress(blob, 6)) for blob in blobs), 100000)
 
     def test_public_paragraphs_and_navigation(self):
         dist = build()

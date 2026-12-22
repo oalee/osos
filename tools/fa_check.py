@@ -95,7 +95,9 @@ class Audit(HTMLParser):
         if (tag == "meta" and (attrs.get("http-equiv") or "").lower() == "refresh"
                 and "url=" in (attrs.get("content") or "").lower()):
             self.redirect = True
-        if self.hidden or tag in SKIP or "hidden" in attrs or attrs.get("aria-hidden") == "true":
+        # Text explicitly marked as English (a citation, a title) is English by intent, not a missed translation.
+        english = (attrs.get("lang") or "").lower().startswith("en") and tag != "html"
+        if self.hidden or tag in SKIP or "hidden" in attrs or attrs.get("aria-hidden") == "true" or english:
             if tag not in VOID:
                 self.hidden.append(tag)
             self.parts.append(" ")

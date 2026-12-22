@@ -60,7 +60,7 @@ def guide(lang, intake):
        "پیش از فرستادن، نام قلمی و تغییرها را بررسی کنید. رسید را نگه دارید. اگر اصلاحی خواستند، پچ تازه را با همان عنوان کار بفرستید.")}</p>'''
     review = tr('Example only · From proposal to release', 'فقط نمونه · از پیشنهاد تا انتشار')
     example = tr('Received. An independent reviewer repeats the failure and asks for a test with a backup present. '
-                 'The contributor resubmits both tests. The maintainer accepts because the alert now fires only when a backup is missing. '
+                 'The contributor resubmits both tests. The founder accepts because the alert now fires only when a backup is missing. '
                  'The contributor agrees to software credit under a pen name. The author later links the release on the request.',
                  'درخواست دریافت شد. بازبینی مستقل خطا را تکرار کرد و آزمونی برای حالت وجود نسخهٔ پشتیبان خواست. '
                  'مشارکت‌کننده هر دو آزمون را دوباره فرستاد. مسئول کد تغییر را پذیرفت، چون هشدار فقط هنگام نبود نسخهٔ پشتیبان فعال شد. '
@@ -74,7 +74,7 @@ def guide(lang, intake):
 <p dir="ltr" lang="en"><samp>AssertionError: missing backup</samp> → <samp>OK</samp></p></section>
 <section class="hw-sec" id="send"><h2>{prepare}</h2>{before_setup}
 <p><a href="{setup_url}">{tr('Build and test your change locally', 'اجرای نسخهٔ محلی (انگلیسی)')}</a></p>
-<pre dir="ltr" lang="en"><code>git clone https://ososcience.duckdns.org/git/osos/osos.git
+<pre dir="ltr" lang="en"><code>git clone --depth 1 https://ososcience.duckdns.org/git/osos/osos.git
 cd osos &amp;&amp; git switch -c fix-backup-alert</code></pre><p>{checklist}</p>
 <pre dir="ltr" lang="en"><code>{escape(PATCH)}</code></pre><p>{patch}</p>{route}
 <p><a href="/git/osos/osos/src/branch/main/CONTRIBUTING.md">{tr('Review and credit rules', 'راهنمای بازبینی و ثبت سهم (انگلیسی)')}</a></p></section>

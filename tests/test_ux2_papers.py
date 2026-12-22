@@ -57,7 +57,7 @@ class Public(unittest.TestCase):
             self.assertEqual(link.text, 'Lay summary')
             self.assertEqual(link['href'], '#s-lay-summary')
             self.assertEqual(page.select_one('#reading ' + link['href']).text, link.text)
-            self.assertIsNone(link.find_parent('details'))
+            self.assertIn('rp-about', link.find_parent('details')['class'])
 
     def test_no_missing_summary_anchor(self):
         dist = reading.build(numbers=())

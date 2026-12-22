@@ -132,7 +132,10 @@ class PublicWords(unittest.TestCase):
 
 if __name__ == "__main__":
     if len(sys.argv) == 2 and not sys.argv[1].startswith("-"):
-        sys.exit(check_build(Path(sys.argv[1])))
+        # Final build gate, after search, top bar and snapshot injection.
+        from build_hooks import internal_links
+        root = Path(sys.argv[1])
+        sys.exit(check_build(root) or internal_links.check_build(root))
     dist = Path(os.environ.get("OSOS_DIST", ROOT / "site/_build/staging/html"))
     if os.environ.get("OSOS_DIST") or dist.exists():
         if check_build(dist):

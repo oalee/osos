@@ -301,7 +301,8 @@ field_rules:
   - {id: flow-infra, kind: flow, path: extra.infrastructures, min_items: 1, source: "check_views_data.py"}
   - {id: flow-steps, kind: flow, path: extra.steps, min_items: 1, source: "check_views_data.py"}
   - {id: place-rule, kind: place, path: extra.decides.rule, required: true, source: "tools/ideas.py: place decides.rule is missing"}
-  # --- problem pages (tools/problems.py check())
+  # --- problem pages and project blockers (tools/problems.py check())
+  - {id: problem-level, kind: problem, path: extra.level, enum: [open-science, world, project], required: true, source: "problems.py check_level"}
   - {id: page-title, kind: problem, path: title, min_len: 5, when: {scope: problems}, source: "problems.py: missing text: title"}
   - {id: page-plain, kind: problem, path: extra.plain, min_len: 5, when: {scope: problems}, source: "problems.py"}
   - {id: page-made-by, kind: problem, path: provenance, required: true, when: {scope: problems}, source: "problems.py: made_by"}
@@ -310,7 +311,7 @@ field_rules:
   - {id: page-outcomes, kind: problem, path: extra.outcomes, equals: [Adopt, Partly adopt, Set aside, Reject], when: {scope: problems}, source: "problems.py OUTCOMES: exactly these four"}
   - {id: page-owner, kind: problem, path: extra.owner.role, required: true, when: {scope: problems}, source: "problems.py: owner needs role and named"}
   - {id: page-answer-by, kind: problem, path: extra.answer_by, pattern: "^(not set yet|\\d{4}-\\d{2}-\\d{2})$", when: {scope: problems}, source: "problems.py: not set yet, or an ISO date"}
-  - {id: page-facts, kind: problem, path: extra.facts, min_items: 1, when: {scope: problems}, source: "problems.py"}
+  - {id: page-facts, kind: problem, path: extra.facts, min_items: 0, when: {scope: problems}, source: "problems.py"}
   # --- Q and A questions (tools/idea_map.py check_qa())
   - {id: qa-type, kind: question, path: extra.qtype, enum: [fact, explanation, how-we-chose, values, research, error], required: true, when: {scope: qa}, source: "idea_map.py QUESTION_TYPES"}
   - {id: qa-title-question, kind: question, path: title, ends_with: "?", when: {scope: qa}, source: "idea_map.py: the title must be a question ending with ?"}

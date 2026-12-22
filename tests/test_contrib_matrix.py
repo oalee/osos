@@ -34,7 +34,7 @@ class Matrix(unittest.TestCase):
 
     def test_scenarios(self):
         self.assertEqual(len(CASES), 33)
-        self.assertEqual(len(delivery.CHECKS), 19)
+        self.assertEqual(len(delivery.CHECKS), 22)
         self.assertTrue(set(GAPS).isdisjoint(delivery.CHECKS))
         features = json.loads((ROOT / 'editor/config.json').read_text())['features']
         for key in ('inbox', 'inbox_decisions', 'journeys', 'assistant_drafts', 'paper_reports', 'reader_reports'):

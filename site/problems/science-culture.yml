@@ -1,0 +1,24 @@
+# English and Farsi are AI drafts, not reviewed by a person.
+id: science-culture
+level: open-science
+parent: science-hard-to-understand
+order: 2
+area: education
+title: "Science is explained in ways that fit one culture"
+title_fa: "علم را به شیوه‌هایی متناسب با یک فرهنگ توضیح می‌دهند"
+summary: &summary "An example from a familiar game can puzzle someone who has never played it."
+summary_fa: &summary_fa "مثالی از یک بازی آشنا ممکن است کسی را که هرگز آن را بازی نکرده سردرگم کند."
+plain: *summary
+plain_fa: *summary_fa
+made_by: "AI: codex"
+human_reviewed: false
+raised_by: "The author, 2026-12-22"
+raised_by_fa: "نویسنده، ۲۰۲۶-۱۲-۲۲"
+stage: raised
+owner: {role: the maintainer of OSOS, named: false}
+answer_by: not set yet
+outcomes: [Adopt, Partly adopt, Set aside, Reject]
+knowledge: [open-science]
+unknown: ["Which examples make sense across cultures?"]
+unknown_fa: ["کدام مثال‌ها در فرهنگ‌های گوناگون روشن‌اند؟"]
+facts: []

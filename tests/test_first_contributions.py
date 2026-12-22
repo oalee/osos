@@ -65,7 +65,7 @@ class Suggestions(unittest.TestCase):
             page = dist.html(route)
             block, = page.select('#first-contributions')
             self.assertEqual(block.summary.text, 'Good first contributions' if route == PAPER
-                             else 'Try a small edit to the civic technology paper')
+                             else 'Try a small edit to the paper')
             self.assertFalse(block.has_attr('open'))
             self.assertFalse(block.find_parent('details'))
             self.assertEqual((block['lang'], block['dir']), ('en', 'ltr'))
@@ -85,7 +85,11 @@ class Suggestions(unittest.TestCase):
                 self.assertEqual(parse_qs(url.query)['next'], [f'/edit/?do=copy&paper={SLUG}&lang=en#{anchor}'])
             self.assertTrue(page.select_one('script[src$="/first-contributions.js"]'))
             self.assertTrue(page.select_one('link[href$="/first-contributions.css"]'))
-        self.assertFalse(reader.select('#reading #first-contributions'))
+        self.assertTrue(reader.select_one('#reading + #first-contributions'))
+        self.assertTrue(reader.select_one('h1 + .rp-review + .rp-hub #paper-summary + #paper-bar .pb-propose'))
+        self.assertTrue(reader.select_one('.rp-about:not([open]) #paper-versions .pv-cite'))
+        self.assertTrue(reader.select_one('.rp-about .rp-more'))
+        self.assertTrue(reader.select_one('#reading > .rp-preface:not([open]) + #s-abstract'))
         for route in ('/en/wlf-paper/', '/en/papers/', PAPER + 'versions/'):
             self.assertFalse(dist.html(route).select('#first-contributions'))
         self.assertFalse(dist.html(GUIDE).select('[data-paper=wlf-propaganda] [data-copy]'))

@@ -238,7 +238,7 @@ def discussion(page, *, shortcut=False):
         page.keyboard.press("Control+Alt+m")
     else:
         page.locator("#toolbar").get_by_role("button", name="Comment", exact=True).click()
-    return page.get_by_role("dialog", name="Discussion", exact=True)
+    return page.get_by_role("dialog", name="Review", exact=True)
 
 
 def discussion_action(page, panel, name):
@@ -355,13 +355,17 @@ def drive(pw, f, origin):
     expect(owner.locator(".chpara .ad").first).to_contain_text("Firstly")
     shot(owner, "05-review")
     with owner.expect_response("**/api/changedecide"):
-        owner.locator(".ch-accept").first.click()
+        form = owner.locator(".chpara form.decision").first
+        form.locator("select").select_option(label="Accept")
+        form.locator("textarea").fill("The evidence supports this edit.")
+        form.locator("button").click()
     if not owner.is_visible("#changes-box"):
         owner.click("#btn-changes")
-    owner.locator(".ch-decline").first.click()
-    owner.fill(".modal.small textarea", WHY)
+    form = owner.locator(".chpara form.decision").first
+    form.locator("select").select_option(label="Decline")
+    form.locator("textarea").fill(WHY)
     with owner.expect_response("**/api/changedecide"):
-        owner.click(".modal.small button.primary")
+        form.locator("button").click()
     status.reload()
     expect(status.locator("section[data-state=accepted]")).to_contain_text("Firstly")
     expect(status.locator("section[data-state=declined]")).to_contain_text(WHY)

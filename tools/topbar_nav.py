@@ -52,7 +52,7 @@ def nav(lang, dist=None):
     data = {"doors": [one(d) for d in v.get("doors") or []], "add": one(v["add"]) if v.get("add") and v.get("show_add") else None,
             "contribute": one(v["contribute"]) if v.get("contribute") else None,
             "status": one(v["status_link"]) if v.get("status_link") else None}
-    if lang == "en" and os.getenv("OSOS_PHONE_CONTRIBUTE") == "1":
+    if lang == "en":
         data["pinContribute"] = True
     if lang == "en" and os.getenv("OSOS_STANDALONE_INDEXES") == "1":
         data["standaloneIndexes"] = True

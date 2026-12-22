@@ -16,7 +16,7 @@ Science that everyone can learn, check and carry further. An idea should outlive
 
 ## Where this stands today
 
-One researcher started OSOS in December 2026. Work began with one paper and one problem. You can read without an account. Anyone can sign up for a free account with a pen name. No email is needed. Co-writing a paper still requires an invitation. Most of the text was drafted by AI and says so until a person has reviewed it.
+The founder started OSOS in December 2026. Work began with one paper and one problem. You can read without an account. Anyone can sign up for a free account with a pen name. No email is needed. Co-writing a paper still requires an invitation. Most of the text was drafted by AI and says so until a person has reviewed it.
 
 ## The world we want
 

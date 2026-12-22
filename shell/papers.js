@@ -149,8 +149,8 @@ for (const nav of document.querySelectorAll('.rp-work')) {
     nav.querySelector('[data-tab="versions"]'))
 }
 // Keep reader actions outside the text used to quote or match a paragraph.
-for (const [index, note] of document.querySelectorAll('#reading[data-link] > .rp-note').entries()) {
-  const words = note.parentElement.dataset
+for (const [index, note] of document.querySelectorAll('#reading[data-link] .rp-note').entries()) {
+  const words = note.closest('#reading').dataset
   const link = document.createElement('a')
   link.href = '#' + note.previousElementSibling.id
   link.textContent = words.link

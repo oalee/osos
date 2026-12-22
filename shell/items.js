@@ -130,6 +130,7 @@
   }
   if (typeof module!=='undefined') { module.exports={staticSlice,select,prepare,nearest,markFollowing,closestLabel}; return }
 
+  if (document.querySelector('[data-live-list]:not([hidden])')) return
   const $ = sel=>document.querySelector(sel)
   const fa = document.documentElement.lang==='fa'
   const num = new Intl.NumberFormat(fa?'fa':'en').format
@@ -206,6 +207,7 @@
   const relative=new Intl.RelativeTimeFormat(fa?'fa':'en',{numeric:'auto'})
   const day=Math.floor(Date.now()/86400000)
   const raise=$('#raise-title')
+  if (raise?.dataset.similar) return
   if (raise) {
     const kind=raise.dataset.kind
     p=new URLSearchParams()
@@ -441,7 +443,7 @@
     }
   }
   function controls() {
-    if (!form) return
+    if (!form) return enableFinder()
     if (scoped) {
       const more=el('details','more')
       more.append(el('summary','',tr('More filters')))
@@ -508,6 +510,9 @@
     form.onsubmit=e=>e.preventDefault()
     form.hidden=false
     if ($('.item-map')) $('.item-map').hidden=false
+    enableFinder()
+  }
+  function enableFinder() {
     if (finder) finder.hidden=false
     if (finder) finder.suggest=async text=>{
       await (loading ||= load())
@@ -539,8 +544,8 @@
     options.querySelector('select').value=p.get('sort')||'active'
   }
   function chips() {
-    if (!form) return
     const box=$('#chips')
+    if (!box) return
     box.replaceChildren()
     for (const [k,v] of p) {
       if (scoped ? !Object.hasOwn(cfg.choices,k) && k!=='q' : !fields.includes(k) && !['q','person'].includes(k)) continue

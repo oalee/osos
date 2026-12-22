@@ -15,7 +15,7 @@ import pw_collab_journey as journey
 
 CASES = ("two-users-live-edit", "suggest-and-accept", "suggest-and-decline-with-reason",
          "comment-thread", "report-error", "own-copy-proposal", "conflict", "permissions",
-         "phone-suggest", "phone-comment", "farsi-ui")
+         "phone-suggest", "phone-comment", "farsi-ui", "write-collab")
 PUBLIC = "https://ososcience.duckdns.org/en/papers/open-science-civic-tech/"
 
 
@@ -83,6 +83,9 @@ def main():
         try:
             if args.live_readonly:
                 readonly(args.worker)
+            elif args.case == "write-collab":
+                import pw_write_collab
+                pw_write_collab.run()
             else:
                 scratch(args.case, args.worker)
         except Exception as exc:

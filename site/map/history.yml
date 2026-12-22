@@ -33,6 +33,8 @@
 #       challenged      the later work disputed or corrected the earlier one
 #       accepted_later  the earlier idea was not accepted in its time; the later work is where it was shown right
 #     `disputed: true`: historians do not agree that the link exists; the note says so. `src` as for moments.
+#   - same_person and shared_method do not imply influence. comparison flags parallels
+#     or uncertain transmission. kind_en refines older bilingual labels during the pause.
 #   - A link can follow a shared question across cultures without implying direct contact or priority.
 #   - `today`: where a lane meets OSOS today: open problems, papers and questions a visitor could carry further. Links only.
 #     `short` is the line in the picture, `text` the full line in the dated list.
@@ -49,7 +51,7 @@ words:
     title: "Science through time"
     kicker: "Knowledge · a first sketch"
     h1: "Science through time"
-    lead: "Follow discoveries from the first written records to today. Each dot marks a contribution. The lines show how people extended, questioned or applied earlier ideas."
+    lead: "Follow discoveries from the first written records to today. Each dot marks a contribution. Follow a line to see how ideas travelled, compare methods or find other work by the same person."
     draft: "AI draft (claude-fable-5-2 + Codex), not reviewed by a person. Every moment links to the sources it was written from, checked on 18–20 December 2026."
     view_label: "Science through time, as a picture"
     tab_time: "Through time"
@@ -93,6 +95,12 @@ words:
     status_doubted: "Proposed, not accepted at the time"
     status_replaced: "Held for a long time, later replaced"
     status_overlooked: "Right, but overlooked or not credited"
+    link_same_person: "same person"
+    verb_same_person: "{a} and {b} feature the same person"
+    link_shared_method: "shared method"
+    verb_shared_method: "{a} and {b} share a method"
+    link_comparison: "comparison"
+    verb_comparison: "Compare {a} with {b}"
     link_applied: "applied"
     verb_applied: "{b} applied ideas from {a}"
     link_built_on: "built on"
@@ -183,6 +191,48 @@ lanes:
   - {id: sharing, field: science, en: "How science is shared and checked", fa: "علم چگونه منتشر و سنجیده می‌شود"}
 
 sources:
+  raman-effect: {label: "ACS, The Raman effect", url: "https://www.acs.org/education/whatischemistry/landmarks/ramaneffect.html"}
+  raman-light: {label: "ACS, Molecular vibrations", url: "https://www.acs.org/content/dam/acsorg/education/whatischemistry/landmarks/ramaneffect/the-raman-effect-commemorative-booklet.pdf#page=4"}
+  sugar: {label: "Leloir, Sugar nucleotides", url: "https://www.nobelprize.org/uploads/2018/06/leloir-lecture.pdf"}
+  trieste: {label: "ICTP, Our history", url: "https://www.ictp.it/home/our-history"}
+  silla: {label: "ESO, La Silla", url: "https://www.eso.org/sci/facilities/lasilla/site/aboutls.html"}
+  scenes: {label: "USGS, Imagery for Everyone", url: "https://www.usgs.gov/landsat-missions/april-20-2018-10th-anniversary-imagery-everyone"}
+  hadar: {label: "Smithsonian, Lucy", url: "https://humanorigins.si.edu/evidence/human-fossils/fossils/al-288-1"}
+  orbit: {label: "ISRO, Aryabhata", url: "https://www.isro.gov.in/aryabhata_1.html?timeline=timeline"}
+  bond: {label: "Nobel Prize, Femtochemistry", url: "https://www.nobelprize.org/uploads/2018/06/advanced-chemistryprize1999-1.pdf#page=5"}
+  portal: {label: "SciELO timeline", url: "https://timeline.scielo.org/"}
+  journals: {label: "SciELO, 15 years of open access", url: "https://wp.scielo.org/wp-content/uploads/2018/08/book.pdf#page=43"}
+  dikika: {label: "Smithsonian, Selam", url: "https://humanorigins.si.edu/evidence/human-fossils/fossils/dik-1-1"}
+  cells: {label: "Yamanaka, The winding road to pluripotency", url: "https://www.nobelprize.org/uploads/2018/06/yamanaka-lecture.pdf#page=1"}
+  zoo: {label: "Galaxy Zoo data", url: "https://static.zooniverse.org/data.galaxyzoo.org/"}
+  lunar: {label: "ISRO, Chandrayaan-1", url: "https://www.isro.gov.in/SpaceOnWheels.html"}
+  peas: {label: "Astronomy & Geophysics, Citizen science", url: "https://academic.oup.com/astrogeo/article/61/2/2.20/5804772"}
+  grains: {label: "JAXA, Hayabusa and Itokawa", url: "https://curation.isas.jaxa.jp/en/research/hayabusa/index.html"}
+  alma: {label: "ESO, ALMA", url: "https://www.hq.eso.org/public/teles-instr/alma/"}
+  biology: {label: "Cold Spring Harbor Laboratory, bioRxiv", url: "https://www.cshl.edu/cshl-launches-biorxiv-a-freely-accessible-citable-preprint-server-for-biology/"}
+  mars: {label: "ISRO, Mars Orbiter Mission", url: "https://www.isro.gov.in/ISRO_EN/FAQ_MarsOrbiterMission.html"}
+  beam: {label: "SESAME, The SESAME story", url: "https://www.sesame.org.jo/sites/default/files/images/Brochures/SESAME_Brochure.pdf#page=8"}
+  allan: {label: "SESAME, The centre in Jordan", url: "https://www.sesame.org.jo/about-us/what-is-sesame"}
+  panorama: {label: "Diamond Fields Advertiser, MeerKAT launch", url: "https://www.sarao.ac.za/wp-content/uploads/2018/08/Meerkat-Red-book-July-2019_red.pdf#page=726"}
+  medicine: {label: "BMJ, New preprint server", url: "https://www.bmj.com/content/365/bmj.l4110"}
+  bubbles: {label: "SARAO, Radio bubbles", url: "https://www.sarao.ac.za/media-releases/south-africas-meerkat-discovers-giant-radio-bubbles-at-centre-of-milky-way/"}
+  ryugu: {label: "JAXA, Hayabusa2", url: "https://www.isas.jaxa.jp/en/missions/spacecraft/current/hayabusa2.html"}
+  preprints: {label: "SciELO Preprints begins operations", url: "https://blog.scielo.org/en/2020/04/07/scielo-preprints-begins-operations/"}
+  samples: {label: "Chinese Academy of Sciences, Lunar exploration", url: "https://english.cas.cn/newsroom/news--archives/2024/cas-in-media/202409/t20240930_1130087.shtml"}
+  jordan: {label: "ICTP, Collaboration in the Middle East", url: "https://www.ictp.it/news/2021/9/new-ictp-collaboration-middle-east"}
+  aires: {label: "Paladini and Leloir, Studies on UDP-glucose", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC1197862/"}
+  caltech: {label: "Caltech, Interview with Ahmed Zewail", url: "https://digital.archives.caltech.edu/collections/OralHistories/OH_Zewail_A/OH_Zewail_A.pdf#page=8"}
+  synthesis1955: {label: "Cardini and colleagues, The biosynthesis of sucrose", url: "https://pubmed.ncbi.nlm.nih.gov/14367373/"}
+  bell-earth: {label: "University of Minnesota, Bell Library, Ptolemy’s choice of circumference", url: "https://apps.lib.umn.edu/bell/map/PTO/WRITE/erat.html"}
+  physical-astronomy: {label: "Mary Somerville, Mechanism of the Heavens, Physical Astronomy", url: "https://www.cambridge.org/core/books/abs/mechanism-of-the-heavens/physical-astronomy/AFC403692076EFBA0C733DCFBE3C9128"}
+  kepler-ceres: {label: "Harvard Mathematics, The discovery of Ceres", url: "https://people.math.harvard.edu/~knill/teaching/math21b2001/ceres/index.html"}
+  turing-engine: {label: "Alan Turing, Computing Machinery and Intelligence, Lady Lovelace’s objection", url: "https://www.cs.toronto.edu/~frank/csc2501/Readings/R1_Turing/Turing-1950.pdf#page=19"}
+  sep-aristarchus: {label: "Stanford Encyclopedia of Philosophy, Copernicus, note 3", url: "https://plato.stanford.edu/entries/copernicus/notes.html"}
+  kyoto: {label: "Einstein, Kyoto lecture on relativity", url: "https://mlpfeher.physics.ucsd.edu/2021/Fall/physics2d/einsteinonrelativity.pdf#page=2"}
+  norton: {label: "John Norton, The optical experiments that mattered to Einstein", url: "https://sites.pitt.edu/~jdnorton/papers/Einstein1905.pdf#page=38"}
+  nafis-west: {label: "Capillary-Mitochondrial Oxygen Transport in Muscle, historical review", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10165549/"}
+  benin-origins: {label: "Smithsonian Libraries, Benin art as power", url: "https://www.si.edu/object/benin-art-power-lart-du-benin-instrument-du-pouvoir%3Asiris_sil_543135"}
+  mendel-debate: {label: "Heredity, Mendel and Darwin, untangling a persistent enigma", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6972880/"}
   mt-babylon: {label: "MacTutor, Babylonian mathematics", url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Babylonian_mathematics/"}
   mt-babylon-pyth: {label: "MacTutor, Pythagoras's theorem in Babylonian mathematics", url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Babylonian_Pythagoras/"}
   mt-egypt: {label: "MacTutor, Mathematics in Egyptian papyri", url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Egyptian_papyri/"}
@@ -450,6 +500,7 @@ profile_names:
   alexander-wylie: {en: "Alexander Wylie"}
   alfred-russel-wallace: {en: "Alfred Russel Wallace"}
   alfred-wegener: {en: "Alfred Wegener"}
+  andrew-senior: {en: "Andrew Senior"}
   antoine-lavoisier: {en: "Antoine Lavoisier"}
   antoni-van-leeuwenhoek: {en: "Antoni van Leeuwenhoek"}
   archimedes: {en: "Archimedes"}
@@ -459,6 +510,7 @@ profile_names:
   bertram-boltwood: {en: "Bertram Boltwood"}
   bi-sheng: {en: "Bi Sheng"}
   cai-lun: {en: "Cai Lun"}
+  caroline-herschel: {en: "Caroline Herschel"}
   charles-babbage: {en: "Charles Babbage"}
   charles-darwin: {en: "Charles Darwin"}
   charles-david-keeling: {en: "Charles David Keeling"}
@@ -487,6 +539,7 @@ profile_names:
   gregor-mendel: {en: "Gregor Mendel"}
   harry-hess: {en: "Harry Hess"}
   henrietta-swan-leavitt: {en: "Henrietta Swan Leavitt"}
+  henry-briggs: {en: "Henry Briggs"}
   henry-moseley: {en: "Henry Moseley"}
   ibn-al-nafis: {en: "Ibn al-Nafis"}
   inge-lehmann: {en: "Inge Lehmann"}
@@ -500,6 +553,8 @@ profile_names:
   johannes-kepler: {en: "Johannes Kepler"}
   john-dalton: {en: "John Dalton"}
   john-goodenough: {en: "John Goodenough"}
+  john-jumper: {en: "John Jumper"}
+  john-napier: {en: "John Napier"}
   john-tyndall: {en: "John Tyndall"}
   joseph-fourier: {en: "Joseph Fourier"}
   joseph-priestley: {en: "Joseph Priestley"}
@@ -512,6 +567,7 @@ profile_names:
   madhava-of-sangamagrama: {en: "Madhava of Sangamagrama"}
   marie-anne-lavoisier: {en: "Marie-Anne Lavoisier"}
   marie-tharp: {en: "Marie Tharp"}
+  mary-somerville: {en: "Mary Somerville"}
   maryam-mirzakhani: {en: "Maryam Mirzakhani"}
   matteo-ricci: {en: "Matteo Ricci"}
   max-von-laue: {en: "Max von Laue"}
@@ -1820,6 +1876,7 @@ moments:
     who: {en: "John Napier"}
     kind: person
     person: null
+    contributors: [john-napier]
     what: {en: "Napier published a way to calculate with logarithms."}
     why: {en: "The method spared people much of the long work of multiplication and division."}
     status: accepted
@@ -1833,7 +1890,8 @@ moments:
     who: {en: "Henry Briggs"}
     kind: person
     person: null
-    what: {en: "Briggs published logarithms to fourteen decimal places for two stretches of the number line."}
+    contributors: [henry-briggs]
+    what: {en: "After discussing the scale with Napier, Briggs published base-ten logarithms to fourteen decimal places for two stretches of the number line."}
     why: {en: "Readers could look up values from 1 to 20,000 and from 90,000 to 100,000."}
     status: accepted
     weight: 3
@@ -2067,6 +2125,7 @@ moments:
     who: {en: "Caroline Herschel"}
     kind: person
     person: null
+    contributors: [caroline-herschel]
     place: {en: "Slough, England"}
     what: {en: "Herschel found her first comet while pursuing her own observing programme."}
     why: {en: "She went on to discover eight comets in all by 1797."}
@@ -2140,6 +2199,7 @@ moments:
     who: {en: "Caroline Herschel"}
     kind: person
     person: null
+    contributors: [caroline-herschel]
     what: {en: "Herschel checked Flamsteed’s star catalogue against his observations."}
     why: {en: "She sent the Royal Society an index and a list of 560 stars missing from the catalogue."}
     status: accepted
@@ -2239,8 +2299,9 @@ moments:
     who: {en: "Mary Somerville"}
     kind: person
     person: null
+    contributors: [mary-somerville]
     what: {en: "The Mechanism of the Heavens explained the mathematics behind Laplace’s work on celestial motion."}
-    why: {en: "Many mathematicians in England were unfamiliar with the methods she unpacked for readers."}
+    why: {en: "Her book introduced methods unfamiliar to many mathematicians in England. Somerville also helped Ada Lovelace study mathematics."}
     status: accepted
     weight: 3
     src: [mt-somerville]
@@ -2690,6 +2751,20 @@ moments:
     status: accepted
     weight: 2
     src: [hubble, andromeda]
+  - id: raman
+    english_only: true
+    short: {en: "Scattered light"}
+    lane: matter
+    year: 1928
+    who: {en: "C. V. Raman and K. S. Krishnan"}
+    kind: people
+    person: c-v-raman
+    place: {en: "Calcutta, India"}
+    what: {en: "They saw a change of colour in a small fraction of the light scattered by a liquid."}
+    why: {en: "The shift gave physicists a way to study how molecules vibrate."}
+    status: accepted
+    weight: 3
+    src: [raman-effect, raman-light]
   - id: recession
     english_only: true
     short: {en: "Galaxy speeds"}
@@ -2857,6 +2932,20 @@ moments:
     later: {year: 1983, en: "Nobel Prize, 1983", fa: "جایزهٔ نوبل، ۱۹۸۳"}
     weight: 2
     src: [nobel-mcclintock, nobel-mcclintock-press, cshl]
+  - id: udp
+    english_only: true
+    short: {en: "A sugar carrier"}
+    lane: matter
+    year: 1950
+    who: {en: "Luis Leloir and colleagues"}
+    kind: people
+    person: null
+    place: {en: "Buenos Aires, Argentina"}
+    what: {en: "The team proposed a structure for a compound they called UDP-glucose."}
+    why: {en: "It was the first recognised member of a family of molecules called sugar nucleotides."}
+    status: accepted
+    weight: 3
+    src: [sugar, aires]
   - id: franklin
     short: {en: "Franklin", fa: "فرانکلین"}
     lane: life
@@ -2916,6 +3005,20 @@ moments:
     status: accepted
     weight: 2
     src: [helix, kcl-franklin-dna]
+  - id: sucrose
+    english_only: true
+    short: {en: "Making sucrose"}
+    lane: matter
+    year: 1955
+    who: {en: "C. E. Cardini, Luis Leloir and J. Chiriboga"}
+    kind: people
+    person: null
+    place: {en: "Buenos Aires, Argentina"}
+    what: {en: "The group described an enzyme that joins glucose from UDP-glucose to fructose."}
+    why: {en: "The reaction helped explain how plants make sugar."}
+    status: accepted
+    weight: 3
+    src: [sugar, aires, synthesis1955]
   - id: patterson
     english_only: true
     short: {en: "Patterson"}
@@ -2991,6 +3094,20 @@ moments:
     status: accepted
     weight: 3
     src: [chm-languages]
+  - id: ictp
+    english_only: true
+    short: {en: "A centre for physics"}
+    lane: sharing
+    year: 1964
+    who: {en: "Abdus Salam and Paolo Budinich"}
+    kind: people
+    person: null
+    place: {en: "Trieste, Italy"}
+    what: {en: "They founded the International Centre for Theoretical Physics."}
+    why: {en: "Physicists in developing countries gained a meeting place with colleagues from around the world."}
+    status: accepted
+    weight: 3
+    src: [trieste]
   - id: climate-model
     english_only: true
     short: {en: "A climate model"}
@@ -3036,6 +3153,20 @@ moments:
     status: accepted
     weight: 2
     src: [spreading]
+  - id: la-silla
+    english_only: true
+    short: {en: "La Silla"}
+    lane: sky
+    year: 1969
+    who: {en: "European Southern Observatory"}
+    kind: people
+    person: null
+    place: {en: "La Silla, Chile"}
+    what: {en: "Astronomers dedicated the first stage of the mountain observatory."}
+    why: {en: "The site brought several telescopes together, including one with a 1.5 metre mirror."}
+    status: accepted
+    weight: 3
+    src: [silla]
   - id: network-mail
     english_only: true
     short: {en: "Mail across networks"}
@@ -3065,6 +3196,20 @@ moments:
     status: accepted
     weight: 1
     src: [pmc-tu, nobel-tu-women, tu-lecture]
+  - id: landsat
+    english_only: true
+    short: {en: "Landsat 1"}
+    lane: earth
+    year: 1972
+    who: {en: "The Landsat programme"}
+    kind: people
+    person: null
+    place: {en: "Earth orbit"}
+    what: {en: "The programme launched Landsat 1."}
+    why: {en: "Its images mark the beginning of a decades-long archive of Earth’s surface."}
+    status: accepted
+    weight: 3
+    src: [scenes]
   - id: binary
     english_only: true
     short: {en: "A binary pulsar"}
@@ -3093,6 +3238,20 @@ moments:
     status_note: {en: "Many criticised the calculations. Later work showed that the authors had underestimated the risk."}
     weight: 3
     src: [mit-molina]
+  - id: lucy
+    english_only: true
+    short: {en: "Lucy"}
+    lane: life
+    year: 1974
+    who: {en: "Donald Johanson’s team"}
+    kind: people
+    person: null
+    place: {en: "Hadar, Ethiopia"}
+    what: {en: "The team found much of the skeleton of a human relative who lived about 3.2 million years ago."}
+    why: {en: "The bones together reveal more about how Lucy moved than a single bone could."}
+    status: accepted
+    weight: 3
+    src: [hadar]
   - id: whittingham
     english_only: true
     short: {en: "Lithium cells"}
@@ -3109,6 +3268,20 @@ moments:
     status: accepted
     weight: 2
     src: [lithium]
+  - id: indian-satellite
+    english_only: true
+    short: {en: "Aryabhata satellite"}
+    lane: sky
+    year: 1975
+    who: {en: "India’s satellite team"}
+    kind: people
+    person: null
+    place: {en: "India and the Soviet Union"}
+    what: {en: "A Soviet rocket launched India’s first satellite, designed and built in India."}
+    why: {en: "It carried experiments to study the Sun, X-rays and the upper atmosphere."}
+    status: accepted
+    weight: 3
+    src: [orbit]
   - id: sequencing
     english_only: true
     short: {en: "Reading DNA"}
@@ -3210,6 +3383,20 @@ moments:
     status: accepted
     weight: 2
     src: [lithium]
+  - id: bond-break
+    english_only: true
+    short: {en: "A bond breaks"}
+    lane: matter
+    year: 1987
+    who: {en: "Ahmed Zewail and colleagues"}
+    kind: people
+    person: null
+    place: {en: "Caltech, United States"}
+    what: {en: "The team reported seeing a bond between iodine and carbon partway through breaking."}
+    why: {en: "They could follow a reaction that took just 200 femtoseconds, or two ten-trillionths of a second."}
+    status: accepted
+    weight: 3
+    src: [bond, caltech]
   - id: browser
     english_only: true
     short: {en: "The first browser"}
@@ -3252,6 +3439,34 @@ moments:
     status: accepted
     weight: 1
     src: [cern-licensing-web]
+  - id: scielo
+    english_only: true
+    short: {en: "Open journals"}
+    lane: sharing
+    year: 1998
+    who: {en: "SciELO Brazil"}
+    kind: people
+    person: null
+    place: {en: "Brazil"}
+    what: {en: "The public portal opened with 801 articles from 29 journals."}
+    why: {en: "Readers could use one open access collection across journals."}
+    status: accepted
+    weight: 3
+    src: [portal, journals]
+  - id: selam
+    english_only: true
+    short: {en: "The Dikika child"}
+    lane: life
+    year: 2000
+    who: {en: "Zeresenay Alemseged’s team"}
+    kind: people
+    person: null
+    place: {en: "Dikika, Ethiopia"}
+    what: {en: "The team found the remains of a child of Lucy’s species."}
+    why: {en: "Such rare finds let researchers study how early human relatives grew."}
+    status: accepted
+    weight: 3
+    src: [dikika]
   - id: budapest
     english_only: true
     short: {en: "Open access"}
@@ -3293,6 +3508,118 @@ moments:
     status: accepted
     weight: 3
     src: [kariko]
+  - id: mouse-cells
+    english_only: true
+    short: {en: "Mouse cells reset"}
+    lane: life
+    year: 2006
+    who: {en: "Shinya Yamanaka’s team"}
+    kind: people
+    person: null
+    place: {en: "Kyoto, Japan"}
+    what: {en: "Four factors returned mouse body cells to a state from which they could form many cell types."}
+    why: {en: "A cell’s specialised role could be reversed."}
+    status: accepted
+    weight: 3
+    src: [cells]
+  - id: human-cells
+    english_only: true
+    short: {en: "Human cells reset"}
+    lane: life
+    year: 2007
+    who: {en: "Shinya Yamanaka’s team"}
+    kind: people
+    person: null
+    place: {en: "Kyoto, Japan"}
+    what: {en: "The team reported reprogramming human body cells too."}
+    why: {en: "The change of cell identity seen in mice was possible in humans."}
+    status: accepted
+    weight: 3
+    src: [cells]
+  - id: galaxy-zoo
+    english_only: true
+    short: {en: "Galaxy Zoo"}
+    lane: sharing
+    year: 2007
+    who: {en: "Galaxy Zoo volunteers"}
+    kind: people
+    person: null
+    place: {en: "Online"}
+    what: {en: "Volunteers began sorting images from the Sloan Digital Sky Survey into six groups."}
+    why: {en: "Anyone can download their classifications of nearly 900,000 galaxies."}
+    status: accepted
+    weight: 3
+    src: [zoo]
+  - id: open-landsat
+    english_only: true
+    short: {en: "Free Earth images"}
+    lane: sharing
+    year: 2008
+    who: {en: "US Geological Survey"}
+    kind: people
+    person: null
+    place: {en: "United States"}
+    what: {en: "The survey began opening its Landsat archive for free download, starting with Landsat 7."}
+    why: {en: "By March 2018 people had downloaded more than 75 million scenes."}
+    status: accepted
+    weight: 3
+    src: [scenes]
+  - id: chandrayaan
+    english_only: true
+    short: {en: "Chandrayaan-1"}
+    lane: sky
+    year: 2008
+    who: {en: "India’s lunar mission team"}
+    kind: people
+    person: null
+    place: {en: "Sriharikota, India"}
+    what: {en: "India launched its first mission to the Moon."}
+    why: {en: "The mission later found evidence of water and hydroxyl on the lunar surface."}
+    status: accepted
+    weight: 3
+    src: [lunar]
+  - id: green-peas
+    english_only: true
+    short: {en: "Green peas"}
+    lane: sky
+    year: 2009
+    who: {en: "Cardamone and colleagues"}
+    kind: people
+    person: null
+    place: {en: "Galaxy Zoo"}
+    what: {en: "The researchers described small green galaxies that volunteers had nicknamed green peas."}
+    why: {en: "The galaxies form stars unusually fast for their mass."}
+    status: accepted
+    weight: 3
+    src: [peas]
+  - id: itokawa
+    english_only: true
+    short: {en: "Itokawa grains"}
+    lane: sky
+    year: 2010
+    who: {en: "Japan’s Hayabusa team"}
+    kind: people
+    person: null
+    place: {en: "Asteroid Itokawa and Earth"}
+    what: {en: "Hayabusa’s capsule returned with tiny grains from an asteroid."}
+    why: {en: "The mix of oxygen isotopes in the grains confirmed they came from beyond Earth."}
+    status: accepted
+    weight: 3
+    src: [grains]
+  - id: alma-array
+    english_only: true
+    short: {en: "ALMA observes"}
+    lane: sky
+    year: 2011
+    who: {en: "The ALMA collaboration"}
+    kind: people
+    person: null
+    place: {en: "Atacama Desert, Chile"}
+    what: {en: "Astronomers began scientific observations while only part of the array was ready."}
+    why: {en: "They could study stars and planets forming inside gas clouds."}
+    status: accepted
+    weight: 3
+    src: [alma]
   - id: guided-dna
     english_only: true
     short: {en: "A guide for Cas9"}
@@ -3319,6 +3646,33 @@ moments:
     status: accepted
     weight: 2
     src: [registered, review]
+  - id: biorxiv
+    english_only: true
+    short: {en: "Biology preprints"}
+    lane: sharing
+    year: 2013
+    who: {en: "Cold Spring Harbor Laboratory"}
+    kind: people
+    person: null
+    place: {en: "United States"}
+    what: {en: "The laboratory opened bioRxiv for biologists to post manuscripts before peer review."}
+    why: {en: "Readers could freely read and cite a preprint."}
+    status: accepted
+    weight: 3
+    src: [biology]
+  - id: cancer-plan
+    english_only: true
+    short: {en: "Choosing what to repeat"}
+    lane: sharing
+    year: 2013
+    who: {en: "Reproducibility Project in Cancer Biology"}
+    kind: people
+    person: null
+    what: {en: "The team began searching for influential papers published from 2010 to 2012."}
+    why: {en: "The search led to a set of 50 papers against which readers could measure how much the team managed to repeat."}
+    status: accepted
+    weight: 3
+    src: [experiments]
   - id: mirzakhani
     short: {en: "Mirzakhani", fa: "میرزاخانی"}
     lane: math
@@ -3334,6 +3688,20 @@ moments:
     status: accepted
     weight: 1
     src: [stanford-mirzakhani, pt-mirzakhani]
+  - id: mangalyaan
+    english_only: true
+    short: {en: "Mars orbit"}
+    lane: sky
+    year: 2014
+    who: {en: "India’s Mars Orbiter Mission team"}
+    kind: people
+    person: null
+    place: {en: "Mars orbit"}
+    what: {en: "The spacecraft entered orbit around Mars on 24 September."}
+    why: {en: "Its instruments could study both surface features and the atmosphere."}
+    status: accepted
+    weight: 3
+    src: [mars]
   - id: ligo
     english_only: true
     short: {en: "LIGO"}
@@ -3376,19 +3744,132 @@ moments:
     status: accepted
     weight: 2
     src: [merger]
+  - id: sesame
+    english_only: true
+    short: {en: "SESAME opens"}
+    lane: matter
+    year: 2017
+    who: {en: "The SESAME collaboration"}
+    kind: people
+    person: null
+    place: {en: "Allan, Jordan"}
+    what: {en: "The team circulated a beam in the main ring in January. The light source opened in May."}
+    why: {en: "Scientists in the region could plan experiments at a shared facility."}
+    status: accepted
+    weight: 3
+    src: [beam, allan]
+  - id: sesame-users
+    english_only: true
+    short: {en: "First visiting teams"}
+    lane: matter
+    year: 2018
+    who: {en: "SESAME’s first users"}
+    kind: people
+    person: null
+    place: {en: "Allan, Jordan"}
+    what: {en: "Visiting scientists began experiments with X-rays in July and infrared light in November."}
+    why: {en: "Two different kinds of light were now available to study materials."}
+    status: accepted
+    weight: 3
+    src: [beam, allan]
+  - id: meerkat
+    english_only: true
+    short: {en: "MeerKAT"}
+    lane: sky
+    year: 2018
+    who: {en: "South African radio astronomers"}
+    kind: people
+    person: null
+    place: {en: "Northern Cape, South Africa"}
+    what: {en: "At the launch of the 64-antenna telescope the team showed a radio image of the Milky Way’s centre."}
+    why: {en: "Radio waves revealed detail hidden from ordinary telescopes by dust."}
+    status: accepted
+    weight: 3
+    src: [panorama]
+  - id: medrxiv
+    english_only: true
+    short: {en: "Medical preprints"}
+    lane: sharing
+    year: 2019
+    who: {en: "The BMJ, Yale University and Cold Spring Harbor Laboratory"}
+    kind: people
+    person: null
+    place: {en: "Online"}
+    what: {en: "The partners announced medRxiv for medical research."}
+    why: {en: "Authors could share methods and findings before journal review."}
+    status: accepted
+    weight: 3
+    src: [medicine]
+  - id: radio-bubbles
+    english_only: true
+    short: {en: "Radio bubbles"}
+    lane: sky
+    year: 2019
+    who: {en: "An international team using MeerKAT"}
+    kind: people
+    person: null
+    place: {en: "South Africa"}
+    what: {en: "Astronomers reported huge bubbles of radio emission above and below the Milky Way’s centre."}
+    why: {en: "The bubbles preserve evidence of an energetic event near the centre."}
+    status: accepted
+    weight: 3
+    src: [bubbles]
   - id: fold-distance
     english_only: true
     short: {en: "Distances in proteins"}
     lane: matter
     year: 2020
-    who: {en: "Andrew Senior and the AlphaFold team"}
+    who: {en: "Andrew Senior, John Jumper and colleagues"}
     kind: people
     person: null
-    what: {en: "The team predicted distances between pairs of building blocks in a protein."}
+    contributors: [andrew-senior, john-jumper]
+    what: {en: "The team reported how AlphaFold predicted distances between pairs of building blocks in a protein."}
     why: {en: "Knowing how far apart the parts sit gives more clues to the shape than knowing only which parts touch."}
     status: accepted
     weight: 3
     src: [senior]
+  - id: scielo-preprints
+    english_only: true
+    short: {en: "SciELO Preprints"}
+    lane: sharing
+    year: 2020
+    who: {en: "The SciELO programme"}
+    kind: people
+    person: null
+    place: {en: "Brazil"}
+    what: {en: "The programme opened a server for research manuscripts."}
+    why: {en: "Authors could share a paper before or during its assessment."}
+    status: accepted
+    weight: 3
+    src: [preprints]
+  - id: hayabusa-two
+    english_only: true
+    short: {en: "Ryugu samples"}
+    lane: sky
+    year: 2020
+    who: {en: "Japan’s Hayabusa2 team"}
+    kind: people
+    person: null
+    place: {en: "Asteroid Ryugu and Earth"}
+    what: {en: "The capsule returned samples collected during two landings in 2019."}
+    why: {en: "Researchers could study a different type of asteroid from Itokawa."}
+    status: accepted
+    weight: 3
+    src: [ryugu]
+  - id: change-five
+    english_only: true
+    short: {en: "Moon samples"}
+    lane: sky
+    year: 2020
+    who: {en: "China’s Chang’e 5 team"}
+    kind: people
+    person: null
+    place: {en: "Moon and Earth"}
+    what: {en: "The probe brought China’s first lunar samples back to Earth."}
+    why: {en: "It completed a programme of orbiting the Moon, landing and returning samples."}
+    status: accepted
+    weight: 3
+    src: [samples]
   - id: open-science
     english_only: true
     short: {en: "Open science"}
@@ -3421,14 +3902,29 @@ moments:
     short: {en: "Testing protein shapes"}
     lane: matter
     year: 2021
-    who: {en: "John Jumper and the AlphaFold team"}
+    who: {en: "John Jumper, Andrew Senior and colleagues"}
     kind: people
     person: null
-    what: {en: "The team tested a redesigned model in an international contest to predict protein shapes."}
+    contributors: [john-jumper, andrew-senior]
+    what: {en: "The team published results from an international contest where they tested a redesigned AlphaFold model."}
     why: {en: "In most test cases its predictions rivalled structures measured in experiments."}
     status: accepted
     weight: 3
     src: [jumper]
+  - id: jordan-training
+    english_only: true
+    short: {en: "Training in Jordan"}
+    lane: sharing
+    year: 2021
+    who: {en: "Jordan’s Royal Scientific Society, SESAME and ICTP"}
+    kind: people
+    person: null
+    place: {en: "Jordan and Italy"}
+    what: {en: "The three institutions agreed to collaborate on science education and research."}
+    why: {en: "The agreement aimed to give researchers in Jordan training opportunities at both centres."}
+    status: accepted
+    weight: 3
+    src: [jordan]
   - id: cloud-pi
     english_only: true
     short: {en: "100 trillion digits"}
@@ -3528,6 +4024,20 @@ moments:
     status: accepted
     weight: 2
     src: [magnetic]
+  - id: change-six
+    english_only: true
+    short: {en: "The Moon’s far side"}
+    lane: sky
+    year: 2024
+    who: {en: "China’s Chang’e 6 team"}
+    kind: people
+    person: null
+    place: {en: "Far side of the Moon"}
+    what: {en: "The probe collected nearly two kilograms of lunar material."}
+    why: {en: "For the first time, samples came from the Moon’s far side."}
+    status: accepted
+    weight: 3
+    src: [samples]
   - id: distant
     english_only: true
     short: {en: "An early galaxy"}
@@ -3544,49 +4054,99 @@ moments:
     src: [webb]
 
 links:
+  - {from: raman, to: bond-break, kind: comparison, english_only: true, src: [raman-effect, raman-light, bond, caltech],
+     note: {en: "One experiment measured changes in light scattered by molecules. The other followed a molecular bond as it broke."}}
+  - {from: udp, to: sucrose, kind: applied, english_only: true, src: [sugar, aires, synthesis1955],
+     note: {en: "The enzyme used UDP-glucose to supply glucose for sucrose."}}
+  - {from: ictp, to: jordan-training, kind: built_on, english_only: true, src: [trieste, jordan],
+     note: {en: "The centre Salam and Budinich founded joined the agreement with Jordan’s Royal Scientific Society and SESAME."}}
+  - {from: la-silla, to: alma-array, kind: comparison, english_only: true, src: [silla, alma],
+     note: {en: "At La Silla astronomers dedicated an initial group of telescopes. At ALMA they started observing before the full array was ready."}}
+  - {from: landsat, to: open-landsat, kind: built_on, english_only: true, src: [scenes],
+     note: {en: "The plan for free access covered an archive reaching back to Landsat 1."}}
+  - {from: lucy, to: selam, kind: comparison, english_only: true, src: [hadar, dikika],
+     note: {en: "The child found near Lucy belonged to the same species and lived about 100,000 years earlier."}}
+  - {from: indian-satellite, to: chandrayaan, kind: comparison, english_only: true, src: [orbit, lunar],
+     note: {en: "India’s first satellite carried experiments on the Sun and upper atmosphere. Its first lunar mission studied the Moon’s surface."}}
+  - {from: chandrayaan, to: mangalyaan, kind: comparison, english_only: true, src: [lunar, mars],
+     note: {en: "Both Indian missions studied the surface of another world."}}
+  - {from: scielo, to: scielo-preprints, kind: comparison, english_only: true, src: [portal, journals, preprints],
+     note: {en: "SciELO made journal articles available through its portal and later provided a server for manuscripts still under review."}}
+  - {from: mouse-cells, to: human-cells, kind: shared_method, english_only: true, src: [cells],
+     note: {en: "Yamanaka’s group reprogrammed specialised cells in both species."}}
+  - {from: galaxy-zoo, to: green-peas, kind: built_on, english_only: true, src: [zoo, peas],
+     note: {en: "Galaxy Zoo volunteers picked out the small green objects in survey images and gave them their name."}}
+  - {from: itokawa, to: hayabusa-two, kind: shared_method, english_only: true, src: [grains, ryugu],
+     note: {en: "Both spacecraft delivered asteroid material to Earth in a capsule."}}
+  - {from: biorxiv, to: medrxiv, kind: comparison, english_only: true, src: [biology, medicine],
+     note: {en: "Cold Spring Harbor Laboratory helped launch both servers, one for biology and one for medicine."}}
+  - {from: cancer-plan, to: replications, kind: built_on, english_only: true, src: [experiments],
+     note: {en: "The team began with 50 papers and ultimately repeated 50 experiments from 23 of them."}}
+  - {from: sesame, to: sesame-users, kind: applied, english_only: true, src: [beam, allan],
+     note: {en: "The first visiting teams used the centre’s X-ray and infrared beamlines."}}
+  - {from: sesame, to: jordan-training, kind: built_on, english_only: true, src: [beam, allan, jordan],
+     note: {en: "The agreement included opportunities for researchers to train at SESAME."}}
+  - {from: meerkat, to: radio-bubbles, kind: applied, english_only: true, src: [panorama, bubbles],
+     note: {en: "The team used MeerKAT to detect radio structures on both sides of the Galactic centre."}}
+  - {from: change-five, to: change-six, kind: shared_method, english_only: true, src: [samples],
+     note: {en: "Both missions collected lunar material. Chang’e 6 reached the far side."}}
+  - {from: posidonius, to: ptolemy, kind: applied, english_only: true, src: [bell-earth],
+     note: {en: "In his geography, Ptolemy used the estimate of Earth’s circumference attributed to Posidonius."}}
+  - {from: ptolemy, to: hypatia-notes, kind: built_on, english_only: true, src: [mt-hypatia],
+     note: {en: "Hypatia helped her father Theon write a commentary on Ptolemy’s Almagest."}}
+  - {from: kepler, to: ceres, kind: applied, english_only: true, src: [kepler-ceres],
+     note: {en: "Gauss fitted a Keplerian orbit to Piazzi’s observations to predict where Ceres would appear."}}
+  - {from: newton, to: heavens, kind: built_on, english_only: true, src: [physical-astronomy],
+     note: {en: "Somerville opened her account of celestial motion by explaining how Newton’s gravity connected falling bodies on Earth with the motions of planets."}}
+  - {from: comet-watch, to: flamsteed-index, kind: same_person, english_only: true, src: [mt-caroline],
+     note: {en: "After discovering eight comets, Caroline Herschel turned to checking Flamsteed’s star catalogue."}}
+  - {from: mortality-chart, to: nurse-school, kind: same_person, english_only: true, src: [mt-nightingale],
+     note: {en: "Florence Nightingale charted wartime deaths and later established a school for nurses at St Thomas’s Hospital."}}
+  - {from: analytical, to: turing, kind: shared_method, english_only: true, src: [turing-engine, mt-turing],
+     note: {en: "In 1950 Turing described Babbage’s engine as a universal computer. With enough storage and time, it could follow instructions to imitate another machine."}}
   - {from: regnal, to: reign-count, english_only: true, kind: built_on, src: [met-hours], note: {en: "Egyptian scribes kept dating events by reign as they moved from naming years to numbering them."}}
   - {from: logarithms, to: log-tables, english_only: true, kind: built_on, src: [mt-napier, mt-briggs], note: {en: "Briggs read Napier’s book and discussed with him how to change the scale so that the logarithm of one would be zero."}}
   - {from: newton, to: mechanics, english_only: true, kind: built_on, src: [mt-lagrange], note: {en: "Lagrange brought together work on mechanics since Newton and expressed it through differential equations."}}
   - {from: fold-distance, to: fold-test, english_only: true, kind: built_on, src: [senior, jumper], note: {en: "After testing AlphaFold in the thirteenth contest, the team redesigned it for the fourteenth."}}
-  - {from: seven-deer, to: maya-zero, kind: built_on, src: [deer, aldana], note: {en: "The 260-day count continued alongside the Long Count. Each Classic Maya Long Count date had a matching day in that cycle.", fa: "شمارش ۲۶۰ روزه در کنار گاه‌شماری بلند ادامه یافت. در دورهٔ کلاسیک مایا هر تاریخ در گاه‌شماری بلند روزی متناظر در آن چرخه داشت."}}
-  - {from: brahmagupta, to: khwarizmi, kind: built_on, src: [mt-khwarizmi], note: {en: "Al-Khwarizmi described the Indian place-value numerals, zero included. The source read does not name Brahmagupta's book as his source.", fa: "خوارزمی رقم‌های هندی با ارزشِ مکانی و صفر را شرح داد. منبعِ خوانده‌شده کتابِ براهماگوپتا را منبعِ او نمی‌نامد."}}
-  - {from: khwarizmi, to: khayyam, kind: built_on, src: [mt-khayyam, mt-khwarizmi], note: {en: "From the first book on algebra to a full classification of cubic equations.", fa: "از نخستین کتابِ جبر تا دسته‌بندیِ کاملِ معادله‌های درجهٔ سه."}}
-  - {from: aristarchus, to: copernicus, kind: accepted_later, disputed: true, src: [mt-aristarchus, goldstein], note: {en: "Copernicus mentioned Aristarchus in a passage later crossed out. That leaves the question of influence open.", fa: "کوپرنیک در بخشی از دست‌نوشته که بعدها خط خورد از آریستارخوس نام برد. میزان تأثیر او روشن نیست."}}
+  - {from: seven-deer, to: maya-zero, kind_en: comparison, kind: built_on, src: [deer, aldana], note: {en: "The 260-day count continued alongside the Long Count. Each Classic Maya Long Count date had a matching day in that cycle.", fa: "شمارش ۲۶۰ روزه در کنار گاه‌شماری بلند ادامه یافت. در دورهٔ کلاسیک مایا هر تاریخ در گاه‌شماری بلند روزی متناظر در آن چرخه داشت."}}
+  - {from: brahmagupta, to: khwarizmi, kind_en: comparison, kind: built_on, src: [mt-brahmagupta, mt-khwarizmi], note: {en: "Al-Khwarizmi described the Indian place-value numerals, zero included. The source read does not name Brahmagupta's book as his source.", fa: "خوارزمی رقم‌های هندی با ارزشِ مکانی و صفر را شرح داد. منبعِ خوانده‌شده کتابِ براهماگوپتا را منبعِ او نمی‌نامد."}}
+  - {from: khwarizmi, to: khayyam, kind_en: comparison, kind: built_on, src: [mt-khayyam, mt-khwarizmi], note: {en: "From the first book on algebra to a full classification of cubic equations.", fa: "از نخستین کتابِ جبر تا دسته‌بندیِ کاملِ معادله‌های درجهٔ سه."}}
+  - {from: aristarchus, to: copernicus, kind_en: comparison, kind: accepted_later, disputed: true, src: [sep-aristarchus, mt-aristarchus, goldstein], note: {en: "Koestler argued that Copernicus took the idea from Aristarchus. Gingerich found no proof of that borrowing.", fa: "کوپرنیک در بخشی از دست‌نوشته که بعدها خط خورد از آریستارخوس نام برد. میزان تأثیر او روشن نیست."}}
   - {from: ptolemy, to: haytham, kind: challenged, src: [mt-haytham, sabra-haytham], note: {en: "In 'Doubts concerning Ptolemy' he is critical of Ptolemy's ideas, and his Optics replaced the theory of rays leaving the eye.", fa: "در «الشکوک علی بطلمیوس» از ایده‌های بطلمیوس انتقاد می‌کند، و «المناظر» جای نظریهٔ پرتوهایی را که از چشم بیرون می‌آیند گرفت."}}
   - {from: ptolemy, to: tusi, kind: challenged, src: [mt-tusi], note: {en: "Al-Tusi set out to remove what broke the rule of uniform circular motion.", fa: "طوسی خواست آنچه را با قاعدهٔ حرکتِ دایره‌ایِ یکنواخت نمی‌خواند کنار بگذارد."}}
   - {from: ptolemy, to: copernicus, kind: challenged, src: [mt-ptolemy, mt-copernicus], note: {en: "The Sun, not the Earth, near the centre.", fa: "خورشید، نه زمین، نزدیکِ مرکز."}}
-  - {from: tusi, to: copernicus, kind: built_on, disputed: true, src: [mt-tusi], note: {en: "Disputed: many historians say Copernicus used the Tusi couple; others hold he took the result from Proclus.", fa: "محلِ اختلاف: بسیاری از مورخان می‌گویند کوپرنیک از جفتِ طوسی بهره گرفت؛ برخی دیگر می‌گویند آن را از پروکلوس گرفت."}}
+  - {from: tusi, to: copernicus, kind_en: comparison, kind: built_on, disputed: true, src: [mt-tusi], note: {en: "Disputed: many historians say Copernicus used the Tusi couple; others hold he took the result from Proclus.", fa: "محلِ اختلاف: بسیاری از مورخان می‌گویند کوپرنیک از جفتِ طوسی بهره گرفت؛ برخی دیگر می‌گویند آن را از پروکلوس گرفت."}}
   - {from: haytham, to: kepler, kind: built_on, src: [sabra-haytham], note: {en: "The Latin Optics, printed in Basel in 1572, drew the attention of Kepler, Descartes and Huygens.", fa: "ترجمهٔ لاتینیِ «المناظر»، چاپِ بازل در ۱۵۷۲، توجهِ کپلر، دکارت و هویگنس را جلب کرد."}}
   - {from: copernicus, to: kepler, kind: built_on, src: [mt-kepler], note: {en: "Kepler accepted almost at once that the Copernican system was physically true.", fa: "کپلر تقریباً بی‌درنگ پذیرفت که دستگاهِ کوپرنیک واقعیتِ فیزیکی دارد."}}
   - {from: copernicus, to: galileo, kind: built_on, src: [sep-galileo], note: {en: "Galileo's telescope discoveries supported the Copernican hypothesis.", fa: "کشف‌های گالیله با تلسکوپ فرضیهٔ کوپرنیک را تأیید کرد."}}
   - {from: kepler, to: newton, kind: built_on, src: [mt-newton], note: {en: "Newton deduced the inverse-square law with the help of Kepler's third law.", fa: "نیوتن قانونِ عکسِ مجذور را به کمکِ قانونِ سومِ کپلر به دست آورد."}}
   - {from: newton, to: chatelet, kind: built_on, src: [mt-chatelet], note: {en: "She translated the Principia into French.", fa: "او «اصول» را به فرانسوی ترجمه کرد."}}
   - {from: newton, to: einstein, kind: challenged, src: [mt-gr], note: {en: "General relativity explained the drift of Mercury's orbit, which Newton's highly successful theory could not.", fa: "نسبیتِ عام جابه‌جاییِ مدارِ عطارد را توضیح داد که نظریهٔ بسیار موفقِ نیوتن از آن برنمی‌آمد."}}
-  - {from: maxwell, to: einstein, kind: built_on, src: [mt-einstein], note: {en: "Einstein took the speed of light to be the same in all frames, 'as required by Maxwell's theory'.", fa: "اینشتین سرعتِ نور را در همهٔ چارچوب‌ها یکسان گرفت، «چنان‌که نظریهٔ ماکسول ایجاب می‌کند»."}}
-  - {from: michelson-morley, to: einstein, kind: built_on, disputed: true, src: [aps-mm], note: {en: "Special relativity (1905) explained their null result. It is uncertain whether the experiment influenced Einstein.", fa: "نسبیتِ خاص (۱۹۰۵) نتیجهٔ منفیِ آن‌ها را توضیح داد. روشن نیست که این آزمایش بر اینشتین اثر گذاشته باشد."}}
+  - {from: maxwell, to: einstein, kind_en: comparison, kind: built_on, src: [mt-einstein], note: {en: "Einstein took the speed of light to be the same in all frames, 'as required by Maxwell's theory'.", fa: "اینشتین سرعتِ نور را در همهٔ چارچوب‌ها یکسان گرفت، «چنان‌که نظریهٔ ماکسول ایجاب می‌کند»."}}
+  - {from: michelson-morley, to: einstein, kind_en: comparison, kind: built_on, disputed: true, src: [kyoto, norton, aps-mm], note: {en: "Einstein’s Kyoto lecture links the experiment to his path to special relativity in 1905. Norton argues that it played only a small part.", fa: "نسبیتِ خاص (۱۹۰۵) نتیجهٔ منفیِ آن‌ها را توضیح داد. روشن نیست که این آزمایش بر اینشتین اثر گذاشته باشد."}}
   - {from: einstein, to: noether, kind: built_on, src: [mt-noether], note: {en: "Her theorem came from work on questions raised by general relativity.", fa: "قضیهٔ او از کار روی پرسش‌های برخاسته از نسبیتِ عام بیرون آمد."}}
-  - {from: biruni, to: ibn-sina, kind: challenged, src: [mt-biruni], note: {en: "Al-Biruni put questions to Ibn Sina 'in a rather confrontational fashion' about heat and light; eighteen letters of answer are recorded.", fa: "بیرونی «به شیوه‌ای نسبتاً ستیزه‌جویانه» دربارهٔ گرما و نور از ابن سینا پرسید؛ هجده نامهٔ پاسخ ثبت شده است."}}
+  - {from: biruni, to: ibn-sina, kind_en: comparison, kind: challenged, src: [mt-biruni], note: {en: "Al-Biruni put questions to Ibn Sina 'in a rather confrontational fashion' about heat and light; eighteen letters of answer are recorded.", fa: "بیرونی «به شیوه‌ای نسبتاً ستیزه‌جویانه» دربارهٔ گرما و نور از ابن سینا پرسید؛ هجده نامهٔ پاسخ ثبت شده است."}}
   - {from: ibn-sina, to: nafis, kind: challenged, src: [pmc-nafis], note: {en: "In a commentary on the anatomy of the Canon he corrected the received account of the heart.", fa: "در شرحی بر بخشِ تشریحِ «قانون» روایتِ پذیرفته‌شده دربارهٔ قلب را اصلاح کرد."}}
-  - {from: nafis, to: harvey, kind: accepted_later, disputed: true, src: [pmc-nafis, stanford-harvey], note: {en: "Harvey showed the whole circulation in 1628. Whether Ibn al-Nafis's text was known in Europe is not settled.", fa: "هاروی در ۱۶۲۸ کلِ گردشِ خون را نشان داد. این‌که متنِ ابن نفیس در اروپا شناخته بود یا نه روشن نیست."}}
-  - {from: mendeleev, to: curie, kind: built_on, src: [nobel-curie], note: {en: "Polonium took its place in the periodic table in 1898.", fa: "پولونیم در ۱۸۹۸ جای خود را در جدولِ تناوبی گرفت."}}
-  - {from: tharp, to: seafloor, kind: built_on, src: [aip-tharp, amnh-hess], note: {en: "The rift along the ocean ridges is where, in Hess's account, the sea floor spreads apart.", fa: "کافتِ امتدادِ رشته‌کوه‌های اقیانوسی همان جایی است که در روایتِ هِس کفِ دریا از هم باز می‌شود."}}
+  - {from: nafis, to: harvey, kind_en: comparison, kind: accepted_later, disputed: true, src: [nafis-west, pmc-nafis, stanford-harvey], note: {en: "Ibn al-Nafis described the route through the lungs before Harvey traced the full circuit. West suggests that Servetus may have known the earlier work. Other historians consider that unlikely.", fa: "هاروی در ۱۶۲۸ کلِ گردشِ خون را نشان داد. این‌که متنِ ابن نفیس در اروپا شناخته بود یا نه روشن نیست."}}
+  - {from: mendeleev, to: curie, kind_en: comparison, kind: built_on, src: [nobel-curie], note: {en: "Polonium took its place in the periodic table in 1898.", fa: "پولونیم در ۱۸۹۸ جای خود را در جدولِ تناوبی گرفت."}}
+  - {from: tharp, to: seafloor, kind_en: comparison, kind: built_on, src: [aip-tharp, amnh-hess], note: {en: "The rift along the ocean ridges is where, in Hess's account, the sea floor spreads apart.", fa: "کافتِ امتدادِ رشته‌کوه‌های اقیانوسی همان جایی است که در روایتِ هِس کفِ دریا از هم باز می‌شود."}}
   - {from: wegener, to: seafloor, kind: accepted_later, src: [aps-wegener, amnh-hess, columbia-tectonics], note: {en: "Fifty years later, sea-floor spreading supplied the mechanism for moving continents.", fa: "پنجاه سال بعد، گسترشِ کفِ دریا سازوکارِ حرکتِ قاره‌ها را به دست داد."}}
 
-  - {from: uruk, to: babylon-tablets, kind: built_on, english_only: true, src: [uruk, mt-babylon, mt-babylon-pyth],
+  - {from: uruk, to: babylon-tablets, kind: comparison, english_only: true, src: [uruk, mt-babylon, mt-babylon-pyth],
      note: {en: "Clay records in Mesopotamia grew to include worked problems alongside accounts."}}
-  - {from: archimedes, to: kashi, kind: built_on, english_only: true, src: [pi-history, pi-dates, kashi, kashi-polygons],
+  - {from: archimedes, to: kashi, kind: shared_method, english_only: true, src: [pi-history, pi-dates, kashi, kashi-polygons],
      note: {en: "Both calculations used polygons inside and outside a circle to bound its circumference."}}
-  - {from: liu-hui, to: zu, kind: built_on, english_only: true, src: [china-math, pi-dates],
+  - {from: liu-hui, to: zu, kind: comparison, english_only: true, src: [china-math, pi-dates],
      note: {en: "The later fraction came closer to π than Liu Hui’s estimate."}}
-  - {from: madhava, to: machine-pi, kind: built_on, english_only: true, src: [madhava, pi-dates, pi-machine],
+  - {from: madhava, to: machine-pi, kind: comparison, english_only: true, src: [madhava, pi-dates, pi-machine],
      note: {en: "Centuries after Madhava summed fractions by hand, a computer took the search for digits of π further."}}
-  - {from: kashi, to: machine-pi, kind: built_on, english_only: true, src: [kashi, kashi-polygons, pi-machine],
+  - {from: kashi, to: machine-pi, kind: comparison, english_only: true, src: [kashi, kashi-polygons, pi-machine],
      note: {en: "Computers carried the search for more digits far beyond hand calculation."}}
-  - {from: machine-pi, to: cloud-pi, kind: built_on, english_only: true, src: [pi-machine, pi-cloud],
+  - {from: machine-pi, to: cloud-pi, kind: comparison, english_only: true, src: [pi-machine, pi-cloud],
      note: {en: "Computing π became a test of storage as well as speed."}}
   - {from: jia, to: yang, kind: built_on, english_only: true, src: [jia],
      note: {en: "Yang explained how to use the rows of Jia Xian’s triangle."}}
-  - {from: khwarizmi, to: fibonacci, kind: built_on, english_only: true, src: [mt-khwarizmi, oxford, fibonacci, pisa],
+  - {from: khwarizmi, to: fibonacci, kind: shared_method, english_only: true, src: [mt-khwarizmi, oxford, fibonacci, pisa],
      note: {en: "Both books taught calculation with Indian place-value numerals."}}
   - {from: difference, to: analytical, kind: built_on, english_only: true, src: [engines, babbage],
      note: {en: "Babbage moved from a machine for one kind of table to one that could follow a program."}}
@@ -3600,7 +4160,7 @@ links:
      note: {en: "Hubble used a Cepheid’s cycle to estimate how far away Andromeda was."}}
   - {from: andromeda, to: recession, kind: built_on, english_only: true, src: [hubble, andromeda, expansion, redshift],
      note: {en: "Distances to other galaxies made it possible to compare distance with speed."}}
-  - {from: recession, to: distant, kind: applied, english_only: true, src: [expansion, redshift, webb],
+  - {from: recession, to: distant, kind: comparison, english_only: true, src: [expansion, redshift, webb],
      note: {en: "Expansion stretches light on its journey. Webb measured that stretch to look back into the early universe."}}
   - {from: einstein, to: waves, kind: built_on, english_only: true, src: [mt-einstein, mt-gr, ligo-history],
      note: {en: "General relativity led Einstein to predict ripples travelling through space."}}
@@ -3616,10 +4176,10 @@ links:
      note: {en: "The team used regular radio pulses like clocks to look for passing waves."}}
   - {from: waves, to: timing, kind: applied, english_only: true, src: [ligo-history, timing],
      note: {en: "The team looked for the pattern of timing changes predicted by general relativity."}}
-  - {from: vessels, to: blowing, kind: built_on, english_only: true, src: [glass, blowing],
+  - {from: vessels, to: blowing, kind: comparison, english_only: true, src: [glass, blowing],
      note: {en: "Instead of shaping glass around a core, workers could expand a bubble inside it."}}
-  - {from: ife, to: benin-plaques, kind: built_on, english_only: true, disputed: true, src: [ife, casting, guinea, plaques, wax],
-     note: {en: "Benin oral tradition describes a caster arriving from Ife. The exact route by which these skills spread is uncertain."}}
+  - {from: ife, to: benin-plaques, kind: comparison, english_only: true, disputed: true, src: [benin-origins, ife, casting, guinea, plaques, wax],
+     note: {en: "Oral tradition traces Benin’s lost-wax casting to Ife. The Smithsonian catalogue describes the origins of the technique in Benin as unknown."}}
   - {from: priestley, to: lavoisier, kind: challenged, english_only: true, src: [oxygen, shi-lavoisier],
      note: {en: "Lavoisier repeated the experiment and gave oxygen a different role in burning."}}
   - {from: dalton, to: mendeleev, kind: built_on, english_only: true, src: [dalton, sn-mendeleev, springer-mendeleev],
@@ -3640,33 +4200,33 @@ links:
      note: {en: "Goodenough kept the idea of storing ions in layers and changed the material holding them."}}
   - {from: goodenough, to: yoshino, kind: applied, english_only: true, src: [lithium, voltage],
      note: {en: "Yoshino paired the cobalt compound with a carbon material that also stored lithium ions."}}
-  - {from: eratosthenes, to: posidonius, kind: built_on, english_only: true, src: [mt-eratosthenes, posidonius],
+  - {from: eratosthenes, to: posidonius, kind: shared_method, english_only: true, src: [mt-eratosthenes, posidonius],
      note: {en: "Posidonius used a star where Eratosthenes had used the Sun to measure an angle."}}
-  - {from: shen-kuo, to: gilbert, kind: built_on, english_only: true, src: [mt-shenkua, aaas-shenkuo, shen, gilbert],
+  - {from: shen-kuo, to: gilbert, kind: comparison, english_only: true, src: [mt-shenkua, aaas-shenkuo, shen, gilbert],
      note: {en: "Shen described how a compass points. Gilbert proposed a magnetic Earth to explain the needle’s behaviour."}}
   - {from: gilbert, to: magnetic-map, kind: applied, english_only: true, src: [gilbert, magnetic],
      note: {en: "Modern navigators use measurements of Earth’s field to correct compass readings."}}
-  - {from: steno, to: hutton, kind: applied, english_only: true, src: [layers, hutton, strata-scotland],
+  - {from: steno, to: hutton, kind: comparison, english_only: true, src: [layers, hutton, strata-scotland],
      note: {en: "If the older beds began level, their steep tilt records movement before the younger beds formed."}}
-  - {from: steno, to: smith, kind: built_on, english_only: true, src: [layers, smith, time, strata],
+  - {from: steno, to: smith, kind: comparison, english_only: true, src: [layers, smith, time, strata],
      note: {en: "Fossils added a way to match rock layers even where the beds could not be followed continuously."}}
-  - {from: boltwood, to: patterson, kind: built_on, english_only: true, src: [clock, time],
+  - {from: boltwood, to: patterson, kind: comparison, english_only: true, src: [clock, time],
      note: {en: "Patterson extended radioactive dating beyond Earth’s rocks to a meteorite."}}
   - {from: oldham, to: lehmann, kind: built_on, english_only: true, src: [core, lehmann],
      note: {en: "Lehmann found evidence for a second boundary inside the core."}}
   - {from: seafloor, to: drilling, kind: applied, english_only: true, src: [amnh-hess, pbs-vine, columbia-tectonics, princeton-hess, cambridge-vine, spreading],
      note: {en: "The expedition tested the prediction that a spreading ocean floor gets older away from a ridge."}}
-  - {from: fourier, to: foote, kind: built_on, english_only: true, src: [climate, foote],
+  - {from: fourier, to: foote, kind: comparison, english_only: true, src: [climate, foote],
      note: {en: "Foote investigated how the particular gases in the atmosphere could affect heating."}}
-  - {from: foote, to: arrhenius, kind: built_on, english_only: true, src: [foote, climate],
+  - {from: foote, to: arrhenius, kind: comparison, english_only: true, src: [foote, climate],
      note: {en: "Foote suggested a link between carbon dioxide and warmth. Arrhenius later put numbers to that question."}}
-  - {from: arrhenius, to: climate-model, kind: built_on, english_only: true, src: [climate, model],
+  - {from: arrhenius, to: climate-model, kind: comparison, english_only: true, src: [climate, model],
      note: {en: "A model of the atmosphere allowed a new calculation of the effect of doubling carbon dioxide."}}
   - {from: climate-model, to: synthesis, kind: built_on, english_only: true, src: [model, ipcc],
      note: {en: "Researchers compared the expected effects of greenhouse gases with the warming people measured."}}
   - {from: keeling, to: synthesis, kind: built_on, english_only: true, src: [keeling, ipcc],
      note: {en: "The rise in atmospheric carbon dioxide is one piece of the evidence for human influence on climate."}}
-  - {from: synthesis, to: capture, kind: applied, english_only: true, src: [ipcc, powder, removal],
+  - {from: synthesis, to: capture, kind: comparison, english_only: true, src: [ipcc, powder, removal],
      note: {en: "The experiment addressed one part of the climate problem by taking carbon dioxide out of the air."}}
   - {from: papyrus, to: edwin-smith, kind: applied, english_only: true, src: [greek, papyrus, nlm-smith],
      note: {en: "A roll of papyrus kept dozens of accounts of injuries together in a single text."}}
@@ -3678,7 +4238,7 @@ links:
      note: {en: "An international campaign used vaccination to break chains of smallpox infection."}}
   - {from: microbes, to: verification, kind: built_on, english_only: true, src: [letter, observation],
      note: {en: "Circulating a detailed description let other observers check what Leeuwenhoek saw."}}
-  - {from: mendel, to: heredity, kind: built_on, english_only: true, src: [pmc-mendel, natgeo-mendel, transforming, genetics],
+  - {from: mendel, to: heredity, kind: comparison, english_only: true, src: [pmc-mendel, natgeo-mendel, transforming, genetics],
      note: {en: "Mendel traced inheritance in peas. The bacterial experiments asked what substance carries a trait."}}
   - {from: heredity, to: helix, kind: built_on, english_only: true, src: [transforming, genetics, helix, kcl-franklin-dna],
      note: {en: "The way the two strands fit together suggested how DNA could copy itself."}}
@@ -3694,11 +4254,11 @@ links:
      note: {en: "The printers joined seven printed sheets of paper into a scroll."}}
   - {from: blocks, to: type, kind: built_on, english_only: true, src: [sutra, printing],
      note: {en: "A printer could reuse individual characters as well as whole carved pages."}}
-  - {from: type, to: jikji, kind: built_on, english_only: true, src: [printing, jikji],
+  - {from: type, to: jikji, kind: shared_method, english_only: true, src: [printing, jikji],
      note: {en: "Both systems used separate, reusable characters. The Korean printers used metal."}}
   - {from: euclid, to: arabic-elements, kind: built_on, english_only: true, src: [mt-euclid, hajjaj],
      note: {en: "A translation carried Euclid’s arguments from Greek into Arabic."}}
-  - {from: arabic-elements, to: latin-elements, kind: built_on, english_only: true, src: [hajjaj, greek],
+  - {from: arabic-elements, to: latin-elements, kind: comparison, english_only: true, src: [hajjaj, greek],
      note: {en: "Adelard worked from an Arabic text. Its precise relationship to Al-Hajjaj’s version is unclear."}}
   - {from: euclid, to: print-elements, kind: applied, english_only: true, src: [mt-euclid, campanus],
      note: {en: "Ratdolt put a medieval version of the Elements into print."}}
@@ -3712,19 +4272,19 @@ links:
      note: {en: "A journal that began with one editor gained a committee to select the papers."}}
   - {from: committee, to: referees, kind: built_on, english_only: true, src: [rs-philtrans, reports],
      note: {en: "The committee could ask other readers for advice before deciding what to print."}}
-  - {from: referees, to: registered, kind: built_on, english_only: true, src: [reports, registered, review],
+  - {from: referees, to: registered, kind: comparison, english_only: true, src: [reports, registered, review],
      note: {en: "Reviewers could judge the plan of a study before knowing how it turned out."}}
   - {from: registered, to: replications, kind: applied, english_only: true, src: [registered, review, replication, experiments],
      note: {en: "The teams submitted their plans to the journal for review before repeating experiments."}}
-  - {from: osc, to: replications, kind: built_on, english_only: true, src: [osc-2015, sep-osc, replication, experiments],
+  - {from: osc, to: replications, kind: comparison, english_only: true, src: [osc-2015, sep-osc, replication, experiments],
      note: {en: "A separate project asked how much published work could be repeated, this time in cancer biology."}}
   - {from: browser, to: web, kind: built_on, english_only: true, src: [browser, cern-licensing-web],
      note: {en: "CERN made the underlying software available for others to use and extend."}}
-  - {from: arxiv, to: budapest, kind: built_on, english_only: true, src: [arxiv-about, access],
+  - {from: arxiv, to: budapest, kind: comparison, english_only: true, src: [arxiv-about, access],
      note: {en: "The initiative promoted a practice already in use at arXiv, sharing papers through public archives."}}
   - {from: budapest, to: open-science, kind: built_on, english_only: true, src: [access, unesco],
      note: {en: "Access to publications became part of a broader agreement about sharing research."}}
-  - {from: microbes, to: chagas, kind: applied, english_only: true, src: [letter, observation, chagas, trypanosome],
+  - {from: microbes, to: chagas, kind: comparison, english_only: true, src: [letter, observation, chagas, trypanosome],
      note: {en: "Microscopy made it possible to spot a parasite in a patient’s blood."}}
   - {from: fourier, to: tyndall, kind: built_on, english_only: true, src: [climate, foote],
      note: {en: "Absorption of heat radiation gave a physical explanation for the warming effect of air."}}
@@ -3732,22 +4292,22 @@ links:
      note: {en: "Arrhenius asked how much warming a change in a heat-absorbing gas would cause."}}
   - {from: helix, to: sequencing, kind: applied, english_only: true, src: [helix, kcl-franklin-dna, sequencing, genetics, pairing],
      note: {en: "The two strands pair in a predictable way, so reading a new DNA strand reveals the sequence of the one it copied."}}
-  - {from: rhind, to: archimedes, kind: built_on, english_only: true, src: [bm-rhind, mt-egypt, pi-history, pi-dates],
+  - {from: rhind, to: archimedes, kind: comparison, english_only: true, src: [bm-rhind, mt-egypt, pi-history, pi-dates],
      note: {en: "The Egyptian text gives a way to calculate a circle’s area. Archimedes later worked out bounds for π."}}
 
   - {from: ge-hong, to: tu, kind: applied, english_only: true, src: [tu-lecture, pmc-tu],
      note: {en: "The old text led Tu to reconsider how heat affected the plant’s active ingredient."}}
   - {from: galen, to: razi, kind: challenged, english_only: true, src: [sep-razi],
      note: {en: "Al-Razi wrote a book questioning arguments by a medical authority he admired."}}
-  - {from: edwin-smith, to: ebers, kind: built_on, english_only: true, src: [medical-papyri, nlm-smith, ebers],
+  - {from: edwin-smith, to: ebers, kind: comparison, english_only: true, src: [medical-papyri, nlm-smith, ebers],
      note: {en: "Egyptian scribes used scrolls to preserve medical knowledge, from accounts of injuries to collections of remedies."}}
-  - {from: darwin, to: mendel, kind: built_on, disputed: true, english_only: true, src: [pmc-mendel],
-     note: {en: "Mendel marked passages in Darwin’s book after his pea experiments. Scholars debate how the reading shaped his paper."}}
+  - {from: darwin, to: mendel, kind: comparison, disputed: true, english_only: true, src: [mendel-debate, pmc-mendel],
+     note: {en: "Fairbanks and Abbott see Darwin’s influence in the way Mendel explained his results. Callender read Mendel’s work as opposing evolution."}}
   - {from: nucleus, to: meitner, kind: built_on, english_only: true, src: [atom, aps-meitner],
      note: {en: "Meitner and Frisch explained how the nucleus itself could split."}}
-  - {from: uruk, to: diaries, kind: applied, english_only: true, src: [uruk, mt-babylon, livius-diaries],
+  - {from: uruk, to: diaries, kind: comparison, english_only: true, src: [uruk, mt-babylon, livius-diaries],
      note: {en: "Clay tablets that kept accounts could also preserve observations of the sky across generations."}}
-  - {from: rhind, to: primer, kind: built_on, english_only: true, src: [mt-egypt, loc],
+  - {from: rhind, to: primer, kind: shared_method, english_only: true, src: [mt-egypt, loc],
      note: {en: "Both texts teach arithmetic through worked examples. The sources do not show that one inspired the other."}}
 
 # Guided readings. Each step draws on its moment and the link from the previous
@@ -3907,9 +4467,9 @@ stories:
 today:
   - {lane: sharing, kind: problem, href: {en: "/en/problems/results-that-do-not-replicate/", fa: "/fa/problems/results-that-do-not-replicate/"}, short: {en: "Results that do not replicate", fa: "نتیجه‌هایی که تکرار نمی‌شوند"}, text: {en: "Published results that do not hold when the study is done again", fa: "نتیجه‌های منتشرشده‌ای که با تکرارِ پژوهش برقرار نمی‌مانند"}}
   - {lane: sharing, kind: problem, href: {en: "/en/problems/results-that-are-never-published/", fa: "/fa/problems/results-that-are-never-published/"}, short: {en: "Results never published", fa: "نتیجه‌هایی که منتشر نمی‌شوند"}, text: {en: "Studies that find nothing are rarely published", fa: "پژوهش‌هایی که چیزی پیدا نمی‌کنند کمتر منتشر می‌شوند"}}
-  - {lane: sharing, kind: problem, href: {en: "/en/problems/research-behind-paywalls/", fa: "/fa/problems/research-behind-paywalls/"}, short: {en: "Research behind paywalls", fa: "پژوهش پشتِ دیوارِ پول"}, text: {en: "Research is locked away from many of the people who need it", fa: "پژوهش از دسترسِ بسیاری از کسانی که به آن نیاز دارند دور است"}}
+  - {lane: sharing, kind: problem, href: {en: "/en/problems/science-out-of-reach/", fa: "/fa/problems/science-out-of-reach/"}, short: {en: "Research behind paywalls", fa: "پژوهش پشتِ دیوارِ پول"}, text: {en: "Research is locked away from many of the people who need it", fa: "پژوهش از دسترسِ بسیاری از کسانی که به آن نیاز دارند دور است"}}
   - {lane: sharing, kind: paper, href: {en: "/en/papers/", fa: "/fa/papers/"}, short: {en: "Papers written in the open", fa: "مقاله‌هایی که آشکارا نوشته می‌شوند"}, text: {en: "Papers written and reviewed in the open on OSOS", fa: "مقاله‌هایی که در اوسوس آشکارا نوشته و داوری می‌شوند"}}
-  - {lane: math, kind: problem, href: {en: "/en/problems/personal-learning-at-scale/", fa: "/fa/problems/personal-learning-at-scale/"}, short: {en: "A personal teacher for everyone", fa: "یک معلمِ شخصی برای هر کس"}, text: {en: "A personal teacher for everyone, in every language and culture", fa: "یک معلمِ شخصی برای هر کس، به هر زبان و فرهنگ"}}
+  - {lane: math, kind: problem, href: {en: "/en/problems/science-hard-to-understand/", fa: "/fa/problems/science-hard-to-understand/"}, short: {en: "Science is hard to understand", fa: "فهم علم دشوار است"}, text: {en: "Science is hard to understand for most people, by language, culture and prior knowledge", fa: "فهم علم برای بیشتر مردم دشوار است، به سبب زبان، فرهنگ و دانسته‌های پیشین"}}
   - {lane: life, kind: question, href: {en: "/en/questions/", fa: "/en/questions/"}, short: {en: "Open research questions", fa: "پرسش‌های بازِ پژوهش"}, text: {en: "Open research questions", fa: "پرسش‌های بازِ پژوهش"}}
   - {lane: sky, kind: page, href: {en: "/en/problems/", fa: "/fa/problems/"}, short: {en: "Bring your own problem or doubt", fa: "مسئله یا تردیدِ خودتان را بیاورید"}, text: {en: "Bring a problem or a doubt of your own", fa: "مسئله یا تردیدِ خودتان را بیاورید"}}
 

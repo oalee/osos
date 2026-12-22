@@ -22,7 +22,7 @@ NAMES = ('tree', 'lanes', 'metro')
 BASE = '/{}/science-through-time/'
 
 
-def fixtures(*, story="0"):
+def fixtures(*, story="0", index="0"):
     # Exercise build() without a staging tree, temporary files or network.
     files = {}
 
@@ -40,7 +40,7 @@ def fixtures(*, story="0"):
     def copy(src, dest):
         files[dest.removeprefix('/fixture')] = Path(src).read_text()
 
-    with patch.dict(os.environ, OSOS_TIME_VIEW='1', OSOS_TIME_STORY=story), patch.object(time_view, 'load', return_value=data), \
+    with patch.dict(os.environ, OSOS_TIME_VIEW='1', OSOS_TIME_STORY=story, OSOS_TIME_INDEX=index), patch.object(time_view, 'load', return_value=data), \
          patch.object(time_view, 'open', Output, create=True), patch.object(time_view.os.path, 'isdir', return_value=True), \
          patch.object(time_view, 'people_ids', return_value=people), \
          patch.object(time_view.os, 'makedirs'), patch.object(time_view.shutil, 'copy', copy):
@@ -52,6 +52,16 @@ class Trials(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.files = fixtures()
+
+    def test_reviewed_tree_and_evidence(self):
+        base = BASE.format("en")
+        reviewed = fixtures(index="1")
+        for path in (base, base + "evidence/"):
+            self.assertIn('content="noindex"', self.files[path])
+            self.assertNotIn('content="noindex"', reviewed[path])
+        self.assertIn('content="noindex"', reviewed[base + "design/tree/"])
+        self.assertIn('content="noindex"', reviewed[BASE.format("fa")])
+        self.assertNotIn("timeview.js", reviewed[base + "evidence/"])
 
     def test_build_and_plain_links(self):
         for lang in time_view.LANGS:

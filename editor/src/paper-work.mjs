@@ -34,11 +34,11 @@ export async function publishedParagraph(slug, anchor) {
   } catch { return ''; }
 }
 
-export function focusParagraph(editor, anchor, quote, tools, el, w) {
+export function focusParagraph(editor, anchor, quote, tools, el, w, select) {
   const { view, commands } = editor;
   const focus = block => {
     const pos = view.posAtDOM(block, 0);
-    commands.setTextSelection(pos);
+    commands.setTextSelection(select?.(view.state.doc.resolve(pos).parent, pos) || pos);
     commands.focus();
     // Main's readingTarget decoration follows redraws during live sync.
     const at = view.state.doc.resolve(pos).before(1);

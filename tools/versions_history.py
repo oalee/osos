@@ -176,7 +176,7 @@ def card(i, n, c, W, lang, titles):
     return s + '<p class="cacts">%s</p></div></li>' % " ".join(acts)
 
 
-CSS = """.hist{margin:0;padding:0;list-style:none}.cm{position:relative;display:flex;gap:.2rem;min-height:64px;outline-offset:-2px;border-radius:8px}.cm.more{display:none}.hist.all .cm.more{display:flex}
+CSS = """#hist-pages[hidden],#hist .cm[hidden]{display:none}#hist-pages button{min-height:44px}.hist{margin:0;padding:0;list-style:none}.cm{position:relative;display:flex;gap:.2rem;min-height:64px;outline-offset:-2px;border-radius:8px}.cm.more{display:none}.hist.all .cm.more{display:flex}
 .cm:focus-visible,.cm:focus-within{background:var(--ol-accent-bg)}.gr{flex:0 0 30px;align-self:stretch;overflow:visible}.ln{stroke:var(--ob-muted);stroke-width:2}.br{stroke:var(--ob-muted);stroke-width:2;fill:none}.bd{fill:var(--ob-muted)}
 .dot{fill:var(--ob-panel);stroke:var(--ob-muted);stroke-width:2}.dot.pub{fill:var(--ol-accent);stroke:var(--ol-accent)}.dot.lab{fill:var(--ob-text);stroke:var(--ob-text)}
 .cd{padding:.35rem .2rem .7rem;min-width:0;flex:1}.cd p{margin:.15rem 0}.cdate{font-size:.85rem;color:var(--ob-muted);display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
@@ -226,7 +226,33 @@ fromHash();
 window.addEventListener('hashchange',fromHash);
 var h=document.getElementById('hist'),eb=document.getElementById('hist-every');
 if(!h)return;
-if(eb)eb.addEventListener('click',function(){var on=h.classList.toggle('all');eb.setAttribute('aria-pressed',on?'true':'false');eb.textContent=on?eb.dataset.b:eb.dataset.a});
+var pager=document.getElementById('hist-pages'),start=0,size=10;
+function showPage(offset){
+ if(!pager)return;
+ var rows=h.querySelectorAll('li.cm'),count=0,all=h.classList.contains('all');
+ start=offset;
+ rows.forEach(function(row){
+  var include=all||row.dataset.core==='1';
+  row.hidden=!include||count<start||count>=start+size;
+  row.tabIndex=include&&count===start?0:-1;
+  if(include)count++;
+ });
+ pager.hidden=count<=size;
+ pager.firstElementChild.disabled=start===0;
+ pager.lastElementChild.disabled=start+size>=count;
+ pager.querySelector('output').textContent=(count?start+1:0)+'–'+Math.min(start+size,count)+' / '+count;
+}
+if(pager){
+ pager.firstElementChild.onclick=function(){showPage(start-size);if(this.disabled)pager.lastElementChild.focus()};
+ pager.lastElementChild.onclick=function(){showPage(start+size);if(this.disabled)pager.firstElementChild.focus()};
+ showPage(0);
+}
+if(eb)eb.addEventListener('click',function(){
+ var on=h.classList.toggle('all');
+ eb.setAttribute('aria-pressed',on?'true':'false');
+ eb.textContent=on?eb.dataset.b:eb.dataset.a;
+ showPage(0);
+});
 function vis(){return Array.prototype.filter.call(h.querySelectorAll('li.cm'),function(l){return l.offsetParent!==null})}
 h.addEventListener('keydown',function(e){var li=e.target.closest&&e.target.closest('li.cm');if(!li||!/^(ArrowDown|ArrowUp|Home|End)$/.test(e.key)||e.target!==li)return;
  var v=vis(),i=v.indexOf(li),n=e.key==='ArrowDown'?v[i+1]:e.key==='ArrowUp'?v[i-1]:e.key==='Home'?v[0]:v[v.length-1];if(!n)return;e.preventDefault();
@@ -245,6 +271,12 @@ def panel(W, lang, limit=None):
         E(L.tr(H["h"], lang)), E(L.tr(H["intro"], lang)), E(L.tr(H["keys"], lang)))
     s += '<div class="htools"><button type="button" class="chip" id="hist-every" aria-pressed="false" aria-controls="hist" data-a="%s" data-b="%s">%s</button></div>' % (
         E(L.tr(H["every"], lang)), E(L.tr(H["fewer"], lang)), E(L.tr(H["every"], lang)))
+    if lang == "en" and len(cs) > 10:
+        s += ('<div class="htools" id="hist-pages" hidden>'
+              '<button type="button" class="chip" aria-controls="hist">%s</button>'
+              '<output aria-live="polite"></output>'
+              '<button type="button" class="chip" aria-controls="hist">%s</button></div>'
+              % (E(L.tr(H["newer"], lang)), E(L.tr(H["older"], lang))))
     s += '<ol class="hist" id="hist" aria-label="%s">%s</ol></section>' % (
         E(L.tr(H["graph_label"], lang)), "".join(card(i, len(cs), c, W, lang, titles) for i, c in enumerate(cs)))
     return s

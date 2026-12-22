@@ -41,6 +41,18 @@ class Controls:
         else:
             target.click()
 
+    def choose(self, target, label):
+        self.reach(target)
+        if self.keys:
+            target.page.keyboard.press("Home")
+            for _ in range(target.locator("option").count()):
+                if target.locator("option:checked").inner_text() == label:
+                    break
+                target.page.keyboard.press("ArrowDown")
+        else:
+            target.select_option(label=label)
+        assert target.locator("option:checked").inner_text() == label
+
     def check(self, target):
         self.reach(target)
         if not self.keys:

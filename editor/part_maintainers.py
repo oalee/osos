@@ -95,3 +95,25 @@ def eligible(text, threads, user, names):
         return set()
     return {tid for tid, marker in candidates.items()
             if positions.get(marker) in names and counts[positions[marker]] == 1}
+
+
+def owners(store, fid, text):
+    """Show only active section grants, by pen name, on the invited manuscript."""
+    import accounts
+    import mentions
+
+    if not accounts.enabled() or not features.enabled(store.cfg, "part_maintainers"):
+        return {}
+    candidates = [uid for uid, grants in store.cfg.get("part_grants", {}).items() if fid in grants]
+    if not candidates:
+        return {}
+    _, counts = locations(review.strip(text))
+    result = {}
+    for person in mentions.people(candidates):
+        if not person:
+            continue
+        # Apply the same role, paper and revocation checks as the decision path.
+        for heading in sections(store, auth.PersonSession(person), fid):
+            if counts[heading] == 1:
+                result.setdefault(heading, []).append(store.nm(person, fid))
+    return result

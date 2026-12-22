@@ -3,14 +3,14 @@ from dataclasses import dataclass
 
 import auth
 
-NAMES = ("ai_review", "latex_import", "project_start", "part_maintainers", "assistant_drafts", "owner_invites", "paper_reports", "journeys", "git_guide", "farsi_texts", "co_writers", "inbox", "inbox_decisions", "inbox_invites", "inbox_invited", "paragraph_comments", "mentions",
+NAMES = ("reviewers", "notifications", "email_digest", "ai_review", "latex_import", "project_start", "project_join", "part_maintainers", "assistant_drafts", "owner_invites", "paper_reports", "journeys", "git_guide", "farsi_texts", "co_writers", "inbox", "inbox_decisions", "inbox_invites", "inbox_invited", "paragraph_comments", "mentions",
          "issue_lists", "forge_bridge", "assignments", "proposal_links", "paragraph_restore",
          "public_waiting_count", "review_requests", "profile_credits", "error_pilot", "reader_reports", "public_discussion", "moderation",
-         "review_session", "release_status", "follow_inbox", "following",
-         "rich_carets", "sentence_review",
-         "proposal_checks", "proposal_pages", "proposal_rounds", "proposal_comments", "proposal_inbox", "public_copies",
+         "review_session", "release_status", "follow_inbox", "following", "record_watch", "record_new_slots",
+         "record_merge", "record_adopt", "record_links", "rich_carets", "sentence_review",
+         "proposal_checks", "proposal_pages", "proposal_rounds", "proposal_comments", "proposal_inbox", "record_proposals", "public_copies",
          "public_live", "copy_updates", "open_copies", "own_paper_from_this", "platform_proposals",
-         "forge_push", "outside_delivery")
+         "mcp_agent", "git_sync", "forge_push", "outside_delivery")
 
 
 def enabled(config, name):

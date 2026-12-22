@@ -183,15 +183,19 @@ def propose(ctx, outcome="accept", phone=False, fa=False):
     a.screenshot(path=ctx.shots / "review.png")
     if outcome != "decline":
         with a.expect_response("**/api/changedecide") as response:
-            a.locator(".ch-accept").first.click()
+            form = a.locator(".chpara form.decision").first
+            form.locator("select").select_option(label="Accept")
+            form.locator("textarea").fill("The evidence supports this edit.")
+            form.locator("button").click()
         assert response.value.ok
     if outcome != "accept":
         if not a.is_visible("#changes-box"):
             a.click("#btn-changes")
-        a.locator(".ch-decline").first.click()
-        a.fill(".modal.small textarea", journey.WHY)
+        form = a.locator(".chpara form.decision").first
+        form.locator("select").select_option(label="Decline")
+        form.locator("textarea").fill(journey.WHY)
         with a.expect_response("**/api/changedecide") as response:
-            a.click(".modal.small button.primary")
+            form.locator("button").click()
         assert response.value.ok
         status.reload()
         expect(status.locator("section[data-state=declined]")).to_contain_text(journey.WHY)

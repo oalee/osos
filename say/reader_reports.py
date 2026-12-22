@@ -24,6 +24,12 @@ class Full(ValueError):
 LINK = re.compile(r'@|://|www\.|\b[\w-]+(?:\.[\w-]+)*\.[^\W\d_]{2,}\b|\]\s*\(|//|[<>]', re.I)
 
 
+def valid_target(slug, lang, version, anchor, pen):
+    return (slug == PAPER and lang in ('en', 'fa') and type(version) is int and version > 0
+            and isinstance(anchor, str) and re.fullmatch(r'p-[a-z0-9-]{1,120}-[1-9]\d{0,5}', anchor)
+            and isinstance(pen, str) and len(pen) <= 48 and all(c.isalpha() or c in ' -‌' for c in pen))
+
+
 class Queue:
     def __init__(self, directory, secret, scan, config=None, *, enabled=False):
         self.enabled = (json.loads(config.read_text()).get('enabled') if config else enabled) is True
@@ -66,9 +72,7 @@ class Queue:
     def submit(self, visitor, *, slug, lang, version, anchor, problem, quote='', before='', after='', evidence='', pen='', test_account=False, receipt_hash=None):
         self.check()
         if (any(type(x) is not str for x in (visitor, slug, lang, anchor, problem, evidence, pen, quote, before, after))
-                or len(pen) > 48 or (pen and not all(c.isalpha() or c in ' -‌' for c in pen))
-                or not visitor or slug != PAPER or lang not in ('en', 'fa')
-                or type(version) is not int or version < 1 or not re.fullmatch(r'p-[a-z0-9-]{1,120}-[1-9]\d{0,5}', anchor)
+                or not visitor or not valid_target(slug, lang, version, anchor, pen)
                 or not problem.strip() or max(map(len, (problem, evidence, quote))) > 1500
                 or max(len(before), len(after)) > 40):
             raise ValueError('Check the paragraph and report')
@@ -159,11 +163,19 @@ class Queue:
         if action == 'accept':
             body = json.loads(db.execute('SELECT body FROM reports WHERE id=?', (receipt,)).fetchone()[0])
             self.validate(body)
-            self.validate({'problem': text})
-            if '/' in unicodedata.normalize('NFKC', text) or '\\' in text or re.search(r'[A-Za-z0-9_-]{32,}', text):
-                raise ValueError('Leave out paths and receipts')
+            self.validate_public(body, text)
         db.execute('INSERT INTO reviews VALUES(?,?,?)',
                    (receipt, text if action == 'accept' else None, text if action == 'decline' else None))
+
+    def validate_public(self, body, summary):
+        pen = body.get('pen', '')
+        if (not valid_target(body.get('slug'), body.get('lang'), body.get('version'), body.get('anchor'), pen)
+                or not isinstance(summary, str) or not summary.strip() or len(summary) > 1000):
+            raise ValueError('Check the paragraph and summary')
+        self.validate({'problem': summary, 'pen': pen})
+        normalized = unicodedata.normalize('NFKC', summary)
+        if '/' in normalized or '\\' in normalized or re.search(r'[A-Za-z0-9_-]{32,}', normalized):
+            raise ValueError('Leave out paths and receipts')
 
     def public(self, include_resolved=False):
         self.check()
@@ -174,10 +186,13 @@ class Queue:
             for raw, summary, state in rows:
                 if state == 'closed' and not include_resolved:
                     continue
-                body = json.loads(raw)
-                # Apply the disclosure rules to older decisions too.
-                if (not request_guard.public_record(body)
-                        or request_guard.PRIVATE_DETAIL.search(unicodedata.normalize('NFKC', summary))):
+                # Closed reports may predate the current disclosure rules.
+                try:
+                    body = json.loads(raw)
+                    if not isinstance(body, dict) or not request_guard.public_record(body):
+                        continue
+                    self.validate_public(body, summary)
+                except ValueError:
                     continue
                 item = dict(anchor=body['anchor'], version=body['version'], summary=summary)
                 if state == 'closed':

@@ -68,8 +68,11 @@ class ReaderWords(unittest.TestCase):
         words = json.loads(read("editor/writer.yml"))["en"]
         self.assertIn("saved, not sent", words["saved"])
         self.assertIn("copy", words["copyOnly"])
-        self.assertIn("waiting for a first look", read("editor/src/inbox.mjs").lower())
-        self.assertIn("Waiting for the author to review your proposal", read("editor/src/main.js"))
+        statuses = json.loads(read("editor/decision.json"))["status"]
+        self.assertEqual(statuses["held"], "Held for a first look")
+        self.assertEqual(statuses["open"], "Sent, waiting")
+        self.assertIn("spec.status.held", read("editor/src/inbox.mjs"))
+        self.assertIn("decision.status.open", read("editor/src/main.js"))
         for label in words.values():
             self.assertNotRegex(label, INTERNAL)
 

@@ -1,0 +1,22 @@
+# English and Farsi are AI drafts, not reviewed by a person.
+id: science-hard-to-understand
+level: open-science
+area: science
+title: "Science is hard to understand for most people"
+title_fa: "فهم علم برای بیشتر مردم دشوار است"
+summary: &summary "Language, culture and prior knowledge shape who can follow an explanation."
+summary_fa: &summary_fa "زبان، فرهنگ و دانسته‌های قبلی بر فهم توضیح‌های علمی اثر می‌گذارند."
+plain: *summary
+plain_fa: *summary_fa
+made_by: "AI: codex"
+human_reviewed: false
+raised_by: "The author, 2026-12-22"
+raised_by_fa: "نویسنده، ۲۰۲۶-۱۲-۲۲"
+stage: raised
+owner: {role: the maintainer of OSOS, named: false}
+answer_by: not set yet
+outcomes: [Adopt, Partly adopt, Set aside, Reject]
+knowledge: [open-science]
+unknown: ["Where do readers first lose the thread?"]
+unknown_fa: ["خوانندگان نخست در کجای توضیح رشتهٔ مطلب را گم می‌کنند؟"]
+facts: []

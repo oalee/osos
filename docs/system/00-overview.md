@@ -68,7 +68,11 @@ with a pen name, copy the released Open science paper privately and propose
 a correction. A person screens each proposal. The author can ask for another
 round or decide individual edits. Co-writing needs an invitation. WLF stays
 outside collaborative editing. Most text is labelled as an AI draft.
-Independent recovery still needs proof. See [current access and limits](02-infrastructure.md#1-today).
+A newcomer can pick a starter task tied to a source or passage. A returning
+writer can reopen a saved copy and see what happened to each proposed edit.
+On the science timeline, Tree shows connections and Story guides readers
+through selected moments. Paper readers can move between sections, figures
+and references. Independent recovery still needs proof. See [current access and limits](02-infrastructure.md#1-today).
 
 ## 4. The means
 
@@ -229,8 +233,7 @@ the "paper" is the platform's own design.
 
 1. Is section 1 the picture of the world you mean? It was softened after Codex's review ("often", "may"); say if it is
    now too weak.
-2. "Anyone can raise an issue about the platform": today that needs an invite. Is the first open door for strangers an
-   issue about OSOS itself, before issues on papers?
+2. "Anyone can raise an issue about the platform": general intake is closed. Should platform issues open before reader reports on papers?
 3. Agreed with Codex, for you to confirm: change requests and error reports stay private threads in the editor; only
    approved claims and checks are published through the record. No new record kinds for now.
 4. Which users come next after readers, paper contributors and invited researchers: people who bring ideas, or people who raise problems?

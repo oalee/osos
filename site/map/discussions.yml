@@ -15,8 +15,8 @@ stages:
 - decided
 - recorded
 coverage:
-  ideas: 74
-  steps: 301
+  ideas: 75
+  steps: 302
   in_log: 31
   quote_exact: 6
   quote_edited: 26
@@ -25,7 +25,7 @@ coverage:
   challenged: 5
   with_commits: 59
   comments: 0
-  no_author_words: 24
+  no_author_words: 25
 discussions:
 - id: osos/I-002
   title: A visible history for every page and record
@@ -4925,6 +4925,33 @@ discussions:
     stage: recorded
     consent: public
     turning: false
+- id: osos/I-073
+  title: A personal teacher for everyone, in every language and culture
+  kind: idea
+  state: proposed
+  story:
+    said: Not on record.
+    challenged: Nothing on record yet.
+    changed: '2026-12-22: Reclassified from the author''s learning problem. AI draft, not reviewed by a person.'
+    state: generated
+  stages:
+    said: 0
+    challenged: 0
+    decided: 1
+    recorded: 0
+  pending: 0
+  steps:
+  - n: 1
+    type: change
+    at: '2026-12-22'
+    text: Reclassified from the author's learning problem. AI draft, not reviewed by a person.
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-073
+    stage: decided
+    consent: public
+    turning: true
 - id: osos/I-001
   title: AI assistants can read OSOS
   kind: idea

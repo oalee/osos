@@ -303,25 +303,35 @@ html:root{scroll-padding-block:var(--ob-top,56px) var(--ob-bottom,0px)}
   }
 }
 
-/* Without a pinned action all seven destinations fit in two balanced rows. */
-@media screen and (max-width: 459px) {
-  .ob-dock:has(.ob-dockrow:only-child:lang(en)) { height: auto; }
-  .ob-dockrow:only-child:lang(en) { flex-wrap: wrap; }
-  .ob-dockrow:only-child:lang(en) a {
-    flex: 1 1 25%;
-    box-sizing: border-box;
-    padding-inline: 2px;
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-  .ob-foot:lang(en) { padding-bottom: calc(16px + var(--ob-bottom, 90px)); }
-}
-
-
 /* Keep the original data colours and give transparent ink a backing.
    Leave photographs, themed pictures and print output alone. */
 @media screen{
   :is(.pl-fig,.doc figure,article figure,.lb-scroll,.vp-frame) > img:not([data-theme]){
     background-color:white;filter:var(--ob-figure,none)
   }
+}
+#osos-bar .ob-unread{padding-inline:.38em;border-radius:1em;background:var(--ob-accent);color:var(--ob-bg);font-size:.8rem;font-variant-numeric:tabular-nums}
+#osos-bar .ob-notice-status{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+.ob-dockrow.more-left{--fade-left:transparent}
+.ob-dockrow.more-right{--fade-right:transparent}
+.ob-dockrow.more-left,.ob-dockrow.more-right{
+  mask-image:linear-gradient(to right,var(--fade-left,black),black 26px,black calc(100% - 26px),var(--fade-right,black));
+  scroll-padding-inline:26px
+}
+
+[data-record-version]:not([hidden]) {
+  margin-block:1rem; padding:.85rem 1rem; border-inline-start:.25rem solid var(--ob-accent);
+  color:var(--ob-text); background:var(--ob-accent-bg); overflow-wrap:anywhere; line-height:1.55;
+}
+[data-record-version] p { margin-block:.3rem; color:inherit; }
+[data-record-version] a, [data-record-version] button {
+  display:inline-flex; align-items:center; box-sizing:border-box; min-height:44px;
+  max-width:100%; margin-block-start:.4rem; font:inherit; color:var(--ob-accent);
+}
+[data-record-version] a { margin-inline-end:1rem; text-decoration:underline; }
+[data-record-version] button {
+  padding:.3rem .8rem; border:1px solid currentColor; border-radius:.4rem; background:var(--ob-panel); cursor:pointer;
+}
+[data-record-version] :focus-visible, [data-record-version]:focus-visible {
+  outline:3px solid var(--ob-accent); outline-offset:3px;
 }

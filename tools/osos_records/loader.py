@@ -91,6 +91,10 @@ def provenance_of(made_by):
     return {"by": "person"}
 
 
+def problem_fields(row):
+    return {k: row[k] for k in ("level", "parent", "project", "blocks", "serves", "aliases") if k in row}
+
+
 class Loader:
     def __init__(self, root=ROOT, overlay=None):
         self.root = root
@@ -241,7 +245,7 @@ class Loader:
         for r in g.get("records") or []:
             full = "%s/%s" % (r.get("scope"), r.get("id"))
             d = decs.get(full)
-            ex = {}
+            ex = problem_fields(r) if r.get("kind") == "problem" else {}
             top = {}
             if d:
                 text = "\n".join(d["body"]).strip()
@@ -524,7 +528,7 @@ class Loader:
             pid = d.get("id")
             rid = "problems/%s" % pid
             self.add(rid, "problem", d, rel, title=d.get("title"), prov=provenance_of(d.get("made_by")),
-                     extra={"plain": d.get("plain"), "stage": d.get("stage"), "owner": d.get("owner"), "answer_by": d.get("answer_by"),
+                     extra={**problem_fields(d), "plain": d.get("plain"), "stage": d.get("stage"), "owner": d.get("owner"), "answer_by": d.get("answer_by"),
                             "outcomes": d.get("outcomes"), "facts": d.get("facts"), "human_reviewed": d.get("human_reviewed"),
                             "case": "project/%s" % d["case"] if d.get("case") else None, "bug": "bug/%s" % d["bug"] if d.get("bug") else None,
                             "raised_by": d.get("raised_by")})

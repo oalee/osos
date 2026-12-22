@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-19 23:42+0000\n"
+"POT-Creation-Date: 2026-12-20 17:30+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -314,9 +314,9 @@ msgstr "**خواندن حساب کاربری نمی‌خواهد.**"
 #: contribute.md
 msgid ""
 "Anyone can sign up for a free account with a pen name. No email is needed. "
-"In your first week, you can send up to 5 proposals, comments or replies per "
-"day in total. Sign in to make a private copy of an open paper and send a "
-"proposal. Co-writing requires an invitation."
+"In your first week, you can send up to 5 proposals in 24 hours. Public "
+"comments and replies are planned. Sign in to make a private copy of an open "
+"paper and send a proposal. Co-writing requires an invitation."
 msgstr ""
 
 # AI draft: Codex, not reviewed by a person

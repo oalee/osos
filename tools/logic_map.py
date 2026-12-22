@@ -9,6 +9,7 @@ from typing import NamedTuple
 
 from bs4 import BeautifulSoup
 import papers
+from say.request_guard import PRIVATE_DETAIL, public_record
 from say.status_page import public_text
 
 WORDS = papers.CONTRIBUTE['en']['logic_map']
@@ -42,22 +43,41 @@ class Node(NamedTuple):
     source: str
 
 
+def public_paper(paper):
+    # The paper catalogue also uses draft for the visible provenance sentence.
+    label = paper.get('draft')
+    if isinstance(label, str) and label.rstrip('.') == paper.get('status', '').rstrip('.'):
+        paper = dict(paper, draft=False)
+    return public_record(paper)
+
+
 def extract(slug, paper, questions, html, results, items):
     groups = {key: [] for key in (*STAGES, 'related')}
 
+    if not public_paper(paper):
+        return groups
+
     def add(group, url, title, *, gap=False, source=''):
-        if public_text(title) and re.fullmatch(r'(?:/en/(?:[a-z0-9-]+/)+)?(?:#[a-zA-Z0-9_-]+)?', url) and url:
+        if not public_text(title) or PRIVATE_DETAIL.search(url) or PRIVATE_DETAIL.search(title):
+            return
+        if re.fullmatch(r'(?:/en/(?:[a-z0-9-]+/)+)?(?:#[a-zA-Z0-9_-]+)?', url) and url:
             groups[group].append(Node(url, title, gap, source))
 
     # Never inspect the protected manuscript, project records or study data.
     protected = slug == 'wlf-propaganda'
     for ref in paper.get('questions', []):
-        q = questions[ref['slug']]
+        if not public_record(ref):
+            continue
+        q = questions.get(ref['slug'])
+        if not q or not public_record(q):
+            continue
         if protected and (ref['slug'] != 'propaganda-and-conversation'
                           or q['title'] != 'What patterns of propaganda appeared during Woman Life Freedom?'):
             continue
         add('open' if ref.get('open') else 'problem', q['url'], q['title'])
     for artifact in paper.get('artifacts', []):
+        if not public_record(artifact):
+            continue
         kind = artifact['kind']
         if kind in ('method', 'data') and 'en' in artifact['languages']:
             if not protected or artifact['id'] == 'wlf-' + kind:
@@ -102,6 +122,8 @@ def extract(slug, paper, questions, html, results, items):
     base = f'/en/papers/{slug}/results/#'
     for group in ('findings', 'claims', 'doubts'):
         for number, row in enumerate(results.get(group, []), 1):
+            if not public_record(results) or not public_record(row):
+                continue
             url = base + group + '-' + str(number)
             if group == 'findings':
                 add('evidence', url, row['statement'])
@@ -115,7 +137,7 @@ def extract(slug, paper, questions, html, results, items):
     groups['claims'].sort(key=lambda row: not row.gap)
     # Project associations alone never establish support for a paper's claims.
     for item in items:
-        if (item['kind'] in ('problem', 'idea') and slug in item['project']
+        if (public_record(item) and item['kind'] in ('problem', 'idea') and slug in item['project']
                 and 'wlf-propaganda' not in item['project']):
             add('related', item['url'], item['title'])
     return groups
@@ -148,7 +170,8 @@ def render(groups):
         rows = groups[group]
         out.append('<li><h3>' + escape(title) + '</h3>' + listing(rows[:2]))
         if len(rows) > 2:
-            out.append('<details><summary>' + escape(WORDS['more']) + f' ({len(rows)-2})</summary>'
+            more = escape(WORDS['more']) + f' ({len(rows)-2})'
+            out.append(f'<details><summary aria-label="{more} — {escape(title)}">{more}</summary>'
                        + listing(rows[2:]) + '</details>')
         out.append('</li>')
     out.append('</ol>')
@@ -167,6 +190,8 @@ def build(dist):
     css = 'logic-map.css'
     (dist / 'en/_app' / css).write_text((papers.ROOT / 'shell' / css).read_text())
     for slug, paper in catalog['papers'].items():
+        if not public_paper(paper):
+            continue
         page = papers.path(dist, paper['url'])
         html = page.read_text()
         if 'id="logic-map"' in html:
@@ -178,6 +203,12 @@ def build(dist):
         if html.count(marker) != 1:
             raise ValueError('Missing or ambiguous paper summary')
         html = html.replace('</head>', f'<link rel="stylesheet" href="/en/_app/{css}"></head>', 1)
+        if '<!--paper-context-->' in html:
+            page.write_text(html.replace('<!--paper-context-->', render(groups), 1))
+            continue
+        summary_end = html.index('</div>', html.index(marker))
+        jump = papers.link('#logic-map', WORDS['title'])
+        html = html[:summary_end] + jump + html[summary_end:]
         end = html.index('</section>', html.index(marker)) + len('</section>')
         page.write_text(html[:end] + render(groups) + html[end:])
 

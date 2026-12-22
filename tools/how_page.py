@@ -42,7 +42,7 @@ def diagram_css(design):
     return "how-system.css" if "flow" in design else "how-cycle.css"
 
 
-def diagram(t, lang):
+def diagram(t, lang, *, landing=False):
     """One reading order. Only the optional layout comparison needs script."""
     design = t["design"]
     if "flow" not in design:
@@ -50,7 +50,8 @@ def diagram(t, lang):
     flow = design["flow"]
     items = []
     for part in flow["parts"]:
-        caption = CAPTION_LINK.sub(r'<a href="\2">\1</a>', E(part["text"]))
+        text = part.get("landing_text", part["text"]) if landing else part["text"]
+        caption = CAPTION_LINK.sub(r'<a href="\2">\1</a>', E(text))
         items.append(
             f'<li class="hs-{E(part["key"])}">'
             f'<a class="hs-name" href="{E(part["href"])}">{E(part["name"])}</a>'

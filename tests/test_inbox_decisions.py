@@ -292,7 +292,7 @@ class Decisions(unittest.TestCase):
         review = self.call(API + "?group=" + data["waiting"][0]["group"])
         src = ROOT / "editor/src"
         style = (src / "style.css").read_text() + (src / "inbox.css").read_text()
-        script = (src / "inbox.mjs").read_text().replace("export function", "function")
+        script = base.inbox_script(src)
         helper = (ROOT / "tests/inbox_fixture.js").read_text().split("(async ()")[0]
         fixture = (ROOT / "tests/inbox_decisions_fixture.js").read_text()
         page = self.home / "review.html"

@@ -63,7 +63,7 @@ def route(lang, action, kinds, skills, writer):
         return "open", "account", notes.PAPER + "#reading"
     if action == "support" and lang != "en":
         return "off", "reader", prefix + "/finances/"
-    if action in kinds and action != "reproduce":
+    if action in kinds and action not in ("reproduce", "data"):
         language = 'fa' if action == 'ask' else 'en' if action in ('error','check') else lang
         return 'open', 'reader', context(language, action, '', kinds)
     if action in skills:
@@ -109,6 +109,8 @@ def rows(lang, d, tile, kinds, skills, writer, pauses):
     result = []
     for key, label in tile['rows'].items():
         state, need, url = route(lang, key, kinds, skills, writer)
+        if lang == 'en' and key == 'code' and not d.get('code_intake'):
+            state = 'off'
         if lang == 'en' and (key in pauses or state == 'off'):
             state = 'paused' if key in pauses else state
             chip = d['paused'].format(day=pauses[key]) if state == 'paused' else d['chip'][state]
@@ -131,6 +133,13 @@ def rows(lang, d, tile, kinds, skills, writer, pauses):
                 link = f'{title}{detail}<div>{d["when"]} {d["off_line"].format(today=today)}</div>'
             else:
                 link = f'<a href="{escape(url)}">{title}{detail}</a>'
+        # Keep the existing task browser and general support links available.
+        if lang == "en" and key in ("data", "support"):
+            research = status_page.words()[lang]["forms"]["research"]
+            for kind in (("data",) if key == "data" else ("resources", "mediated")):
+                if kind in kinds:
+                    url = context(lang, kind, "", kinds)
+                    link += f'<a href="{escape(url)}">{escape(research[kind])}</a>'
         if key == 'moderate' and 'moderation' in d:
             link += (f'<p>{escape(d["moderation"])}</p>'
                      f'<a href="/account/report/">{escape(d["report"])}</a>')
@@ -145,9 +154,13 @@ def rows(lang, d, tile, kinds, skills, writer, pauses):
 
 
 def meter(lang, words, days, counts):
+    if lang == 'en' and counts is None:
+        return ''
     text = words['unavailable']
     if counts is not None:
         values = notes.meter.numbers(counts)
+        if lang == 'en' and not any(values[k] for k in ('total', 'ads', 'names', 'waiting', 'done')):
+            return ''
         values['days'] = max(7, days, values['median'])
         v = {k:status_page.num(n,lang) for k,n in values.items()}
         text = words['line'].format(**v) if values['total'] else words['none']
@@ -156,7 +169,7 @@ def meter(lang, words, days, counts):
     return f'<section class="meter"><h2>{words["h"]}</h2><p>{text}</p></section>'
 
 
-def render(t, lang, days, kinds, skills, writer, counts, selected, pauses=None):
+def render(t, lang, days, kinds, skills, writer, counts, selected, pauses=None, *, extra=""):
     pauses = pauses or {}
     d = t['door']
     base = f'/{lang}/contribute/'
@@ -178,29 +191,35 @@ def render(t, lang, days, kinds, skills, writer, counts, selected, pauses=None):
     for key, tile in d['tiles'].items():
         body = rows(lang,d,tile,kinds,skills,writer,pauses)
         title = tile['title']
-        first = dict(fix='wording', questions='ask', bring='idea', review='check',
-                     skills='translate' if lang == 'fa' else 'code', support='support')[key]
-        if key == 'fix' and lang == 'en' and error_pilot():
-            first = 'error'
-            tile = dict(tile, step=t['paper']['member_open'])
-        if first not in pauses and route(lang, first, kinds, skills, writer)[0] == 'open':
-            step = tile['step']
-        elif d.get('copy_start') and key in ('fix', 'review'):
-            step = d['access'][key + '_step']
-        else:
-            step = d['examples'][first][1] if lang == 'en' else d['save']
+        detail = f'<small>{tile["example"]}</small>'
+        if lang == 'fa':
+            first = dict(fix='wording', questions='ask', bring='idea', review='check',
+                         skills='translate', support='support')[key]
+            available = first not in pauses and route(lang, first, kinds, skills, writer)[0] == 'open'
+            step = tile['step'] if available else d['save']
+            detail = f'<span>{tile["example"]}</span><small>{step}</small>'
         tiles.append(f'''<li><a href="{base}{key}/" data-tile="{key}">
-<strong>{title}</strong><span>{tile["example"]}</span><small>{step}</small></a></li>''')
+<strong>{title}</strong>{detail}</a></li>''')
         sheets.append(f'''<dialog id="sheet-{key}" aria-labelledby="heading-{key}">
 <button type="button" autofocus>{d["close"]}</button><h2 id="heading-{key}">{title}</h2>{copy_link(key)}{body}</dialog>''')
-    papers = f'<a href="#paper">{escape(d["paper_link"])}</a> ' if d.get("paper_link") else ''
-    rules = ''
     if lang == 'en':
-        words = (d['membership'], d['access']['roles'], d['private'], d['access']['closed'])
-        rules = '<div id="participation">' + ' '.join(map(escape, words)) + copy_link('link') + '</div>'
+        start = copy_link('link')
+        if start:
+            start += f'<a class="starters" href="{base}tasks/">{escape(d["starters"])}</a>'
+        return f'''<header id="paper"><strong id="today">{t["kicker"]}</strong><h1>{d["h1"]}</h1>
+<div id="participation" data-paper="{notes.PAPER.strip('/').split('/')[-1]}">
+{escape(d["membership"])} {escape(d["private"])}{start}</div>
+<a href="{notes.PAPER}">{escape(t["paper"]["read"])}</a></header>
+{meter(lang,d["meter"],days,counts)}
+<div id="context" hidden><a>{t["forms"]["note"]["back"]}</a></div>
+<!--first-contributions-->
+<details id="growth"><summary>{escape(d["later"])}</summary>
+<p id="tracks">{escape(d["planned"])}</p>
+<ul class="tiles">{"".join(tiles)}</ul>
+<a href="{base}status/">{d["status_link"]}</a>
+{extra}</details>{"".join(sheets)}'''
     return f'''<header><strong>{t["kicker"]}</strong><h1>{d["h1"]}</h1><p>{d["lead"]}</p>
-{rules}
-{papers}<a href="{base}status/">{d["status_link"]}</a></header>
+<a href="{base}status/">{d["status_link"]}</a></header>
 <div id="context" hidden><a>{t["forms"]["note"]["back"]}</a></div>
 <ul class="tiles">{"".join(tiles)}</ul>{"".join(sheets)}
 {meter(lang,d["meter"],days,counts)}'''

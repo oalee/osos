@@ -19,7 +19,7 @@ LOOK = dict(SENDER, id="private-uid", name="Blue Elm")
 RELEASE = "/api/release-status?id=One/text.md"
 
 
-class Review(Fixture):
+class ReviewFixture(Fixture):
     form, view = test_fp0304.Loop.form, test_fp0304.Loop.view
 
     def setUp(self):
@@ -31,6 +31,8 @@ class Review(Fixture):
         self.cid = self.send()["id"]
         self.path = "/api/inbox?id=One/text.md&review=" + self.cid
 
+
+class Review(ReviewFixture):
     def get(self):
         return json.loads(self.call(OWNER, self.path))
 
@@ -52,7 +54,7 @@ class Review(Fixture):
         self.assertNotIn(LOOK["id"], str(self.store.thread_list(FID)))
         self.assertNotIn("recipient", self.call(OWNER))
         self.call(SENDER, PAGE, self.form(SENDER, "needs"), 403)
-        yes = self.form(LOOK, "right")
+        yes = self.form(LOOK, "right", summary="The source checks out.")
         self.call(dict(LOOK, roots=[]), PAGE, yes, 404)
         self.call(LOOK, PAGE, yes, 303)
         self.call(LOOK, PAGE, yes, 403)
@@ -77,10 +79,103 @@ class Review(Fixture):
             self.assertFalse(advice.agent_requests(self.store, FID, "draft-uid"))
             page = self.call(OWNER)
             self.assertIn("AI advice</h2><ul><li><bdi>Finch</bdi> · Needs changes", page)
+            discussion, aside = self.call(OWNER, PAGE + "?tab=discussion").split("<aside>")
+            self.assertNotIn("Finch", discussion)
+            self.assertIn("AI advice</h2><ul><li><bdi>Finch", aside)
             self.assertEqual(self.store.threads.rows[self.cid]["status"], "open")
             self.flags["review_requests"] = False
             self.assertNotIn("Finch", self.call(OWNER))
             self.call(OWNER, PAGE, form, 404)
+
+    def test_rounds_keep_carried_edits_and_attribute_the_request(self):
+        self.flags["proposal_checks"] = False
+        with patch.object(server.review, "now", return_value="2026-12-19T13:00:00Z"):
+            self.call(OWNER, PAGE, self.form(OWNER, "return", reason="Please check the colour."), 303)
+        self.send(test_fp0304.SECOND)
+        for user in (OWNER, SENDER):
+            page = self.call(user, PAGE + "?tab=rounds")
+            self.assertNotIn('href="?tab=checks"', page)
+            self.assertNotIn("Checks · Unavailable", page)
+            latest, first = page.split("<summary>Round 1 ·")
+            delta, second = latest.split("Full proposal compared with the paper at submission")
+            self.assertIn("<details><summary>What changed since round 1</summary>", delta)
+            self.assertIn("<del>blue</del>", delta)
+            self.assertNotIn("green", delta)
+            for body, colour in ((first, "blue"), (second, "red")):
+                self.assertIn(f"<ins>{colour} </ins>", body)
+                self.assertIn("<ins>green </ins>", body)
+            self.assertIn("Asked for changes by <bdi>Elm</bdi></b> · <time>2026-12-19</time>", first)
+            self.assertIn("Please check the colour.", first)
+        self.flags["proposal_checks"] = True
+        self.assertIn('href="?tab=checks"', self.call(OWNER))
+
+    def test_discussion_keeps_human_advice_with_its_round(self):
+        path = PAGE + "?tab=discussion"
+
+        def timeline(user):
+            return self.call(user, path).split("<aside>")[0]
+
+        # A quick return and resubmission can share a timestamp with an answer.
+        at = self.store.threads.rows[self.cid]["sent_at"]
+        with patch.object(advice.review, "now", return_value=at):
+            self.call(OWNER, PAGE, self.form(OWNER, "ask", pen=LOOK["name"]), 303)
+            self.assertNotIn("Blue Elm", timeline(SENDER))
+            self.call(LOOK, PAGE, self.form(LOOK, "needs", summary="Check the colour."), 303)
+            for user in (OWNER, LOOK, SENDER):
+                body = timeline(user)
+                self.assertIn("Blue Elm</bdi>", body)
+                self.assertEqual(body.count("Round 1 · Needs changes"), 1)
+                self.assertNotIn(LOOK["id"], body)
+            self.call(OWNER, PAGE, self.form(OWNER, "return", reason="Please check the colour."), 303)
+            self.send(test_fp0304.SECOND)
+            self.assertIn("Blue Elm</bdi> · Needs changes on round 1", self.call(OWNER))
+            self.call(OWNER, PAGE, self.form(OWNER, "ask", pen=LOOK["name"]), 303)
+            self.assertEqual(len(self.view(LOOK)["waiting"]), 1)
+            self.call(LOOK, PAGE, self.form(LOOK, "right", summary="The colour is correct."), 303)
+        body = timeline(SENDER)
+        labels = ["Round 1 · Sent", "Round 1 · Needs changes", "Asked for changes",
+                  "Please check the colour.", "Round 2 · Sent", "Round 2 · Looks right"]
+        positions = [body.index(label) for label in labels]
+        self.assertEqual(positions, sorted(positions))
+        self.assertEqual(body.count("Blue Elm</bdi>"), 2)
+        self.assertFalse(self.view(LOOK)["waiting"])
+        change = self.store.threads.rows[self.cid]
+        self.assertEqual(change["status"], "open")
+        self.assertEqual(change["submissions"][0]["advice"],
+                         [dict(name="Blue Elm", recipient=LOOK["id"], answer="needs", answered=at,
+                               summary="Check the colour.")])
+        visible = next(row for row in self.store.thread_list(FID) if row["id"] == self.cid)
+        self.assertNotIn("advice", visible["submissions"][0])
+        self.flags["review_requests"] = False
+        self.assertNotIn("Blue Elm", timeline(OWNER))
+        self.flags["review_requests"] = True
+        self.call(SENDER, PAGE, self.form(SENDER, "withdraw"), 303)
+        self.assertNotIn("Blue Elm", self.call(OWNER, path))
+        self.assertEqual(self.store.threads.rows[self.cid]["submissions"], [])
+
+    def test_unanswered_request_expires_without_a_discussion_event(self):
+        self.call(OWNER, PAGE, self.form(OWNER, "ask", pen=LOOK["name"]), 303)
+        stale = self.form(LOOK, "right")
+        self.send(test_fp0304.SECOND)
+        self.call(LOOK, PAGE, stale, 409)
+        self.assertFalse(self.view(LOOK)["waiting"])
+        self.assertNotIn("advice", self.store.threads.rows[self.cid]["submissions"][0])
+        self.assertNotIn("Blue Elm", self.call(SENDER, PAGE + "?tab=discussion"))
+
+    def test_advice_is_private_and_escaped(self):
+        path = PAGE + "?tab=discussion"
+        self.call(OWNER, PAGE, self.form(OWNER, "ask", pen=LOOK["name"]), 303)
+        self.call(LOOK, PAGE, self.form(LOOK, "right", summary="Looks good."), 303)
+        request, = self.store.threads.rows[self.cid]["requests"]
+        request["name"] = "Blue <Elm>"
+        body = self.call(SENDER, path)
+        self.assertIn("Blue &lt;Elm&gt;</bdi>", body.split("<aside>")[0])
+        self.assertNotIn("Blue <Elm>", body)
+        self.assertNotIn(request["event"], body)
+        self.call(dict(LOOK, revoked=True), path, code=404)
+        self.flags["public_copies"] = True
+        self.copy.update(visibility="public", public_head=self.copy["head"])
+        self.assertNotIn("Blue", self.call(None, path))
 
     def test_session_partial_both_tabs_and_drift(self):
         row, = self.view(OWNER)["review_order"]
@@ -185,6 +280,7 @@ class Review(Fixture):
 class Follow(Fixture):
     def setUp(self):
         super().setUp()
+        self.store.cfg["signup"] = "open"  # Reader inbox eligibility is independent of follows.
         self.flags["follow_inbox"] = True
         self.store.cfg["follow_release_api"] = "/fixture/released"
         self.item = dict(url="/en/ideas/garden/", title="Garden", id="internal")

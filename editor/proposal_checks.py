@@ -1,5 +1,6 @@
 """Offline advisory checks for one private submission. Only privacy gates sending."""
 import re
+from typing import NamedTuple
 from urllib.parse import unquote
 
 import features
@@ -51,11 +52,12 @@ def evidence(c):
                 and (value or "").strip())
 
 
-def evaluate(store, fid, text, form, base_version):
+def evaluate(store, fid, text, form, base_version, *, extra_fields=()):
     """Render the restricted paper format in memory. Never follow a supplied URL."""
     paper = store.review_papers[fid.partition("/")[0]]
     claims = form.get("claims") or []
-    fields = [text, form.get("summary"), form.get("title"), form.get("ai_model")]
+    fields = [text, form.get("summary"), form.get("title"), form.get("ai_model"), *extra_fields]
+    fields.extend(form.get("paragraph_reasons", {}).values())
     fields.extend(c.get(k) for c in claims for k in ("statement", "source", "source_url", "settle"))
     try:
         private_ok = not any(store.privacy_warn(v) for v in fields if v) if store.privacy_ready() else None
@@ -99,15 +101,70 @@ def evaluate(store, fid, text, form, base_version):
                 english=english)
 
 
-def submitted(store, fid, change, rows):
+def _passages(rows):
+    return "\n\n".join(row.get("new_plain", "") + "".join(
+        " [link](" + url + ")" for url in row.get("links_after", [])) for row in rows)
+
+
+def submitted(store, fid, change, rows, *, extra_fields=()):
     snapshot = change.get("check_input")
     if snapshot and snapshot["head"] == change.get("head"):
-        return evaluate(store, fid, snapshot["text"], snapshot["form"], snapshot.get("base_version"))
+        return evaluate(store, fid, snapshot["text"], snapshot["form"], snapshot.get("base_version"),
+                        extra_fields=extra_fields)
     # Before rollout only the changed passages and their links were preserved.
-    text = "\n\n".join(row.get("new_plain", "") + "".join(
-        " [link](" + url + ")" for url in row.get("links_after", [])) for row in rows)
-    results = evaluate(store, fid, text, change, change.get("base_version"))
+    results = evaluate(store, fid, _passages(rows), change, change.get("base_version"),
+                       extra_fields=extra_fields)
     return {key: results[key] for key in ("privacy", "citations", "claims")}
+
+
+class RoundChecks(NamedTuple):
+    submission: dict
+    results: dict
+    full_text: bool
+
+
+def by_round(store, fid, threads, change, *, history=False):
+    """Newest first. Read only the authorized thread, never the working copy."""
+    snapshot = change.get("check_input") or {}
+    claims = change.get("claims", [])
+    end = len(claims)
+    version = store.review_papers[fid.partition("/")[0]].get("released_version")
+    for sub in reversed(change["submissions"] if history else change["submissions"][-1:]):
+        # _share_proposal appends evidence in submission order. A repeated
+        # statement can have different evidence even on the same paragraph.
+        statements = sub.get("claims", [])
+        start = max(0, end - len(statements))
+        evidence_rows = claims[start:end]
+        end = start
+        latest = sub["n"] == change["sent"]
+        rows = list(proposals.round_parts(threads, sub).values())
+        extra = [sub.get("reply"), *(row.get("proposer_reason") for row in rows)]
+        full = (latest and bool(snapshot.get("head"))
+                and snapshot["head"] == change.get("head") == sub.get("head"))
+        if full:
+            results = submitted(store, fid, change, rows, extra_fields=extra)
+            base = snapshot.get("base_version")
+        else:
+            if not rows or len(rows) != len(sub.get("parts", sub["suggestions"])):
+                # Never report a pass for an incomplete set of saved passages,
+                # or let an earlier result stand in for the latest round.
+                if latest:
+                    return
+                continue
+            # Only the latest round retains a full manuscript. Include carried
+            # edits and since-replaced suggestions, but only this round's claims.
+            if [c["statement"] for c in evidence_rows] != statements:
+                evidence_rows = [dict(statement=s) for s in statements]
+            form = dict(sub, claims=evidence_rows, title=change.get("title") if latest else None)
+            base = sub.get("base_version")
+            checks = evaluate(store, fid, _passages(rows), form, base, extra_fields=extra)
+            results = {key: checks[key] for key in ("privacy", "citations", "claims", "version")}
+        if not all(type(v) is int and v > 0 for v in (base, version)):
+            results.pop("version", None)
+        if results:
+            yield RoundChecks(sub, results, full)
+        elif latest:
+            return
 
 
 def intake(store, label, data, lang):

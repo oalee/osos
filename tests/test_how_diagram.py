@@ -1,4 +1,5 @@
 """Offline system diagram regressions. Run python3 -B tests/test_how_diagram.py."""
+from copy import copy
 import gzip
 from pathlib import Path
 import sys
@@ -36,7 +37,12 @@ class SystemDiagram(unittest.TestCase):
         cls.css = (ROOT / 'shell/how-system.css').read_bytes()
 
     def test_one_list_on_both_pages(self):
-        self.assertEqual(self.flow, self.how.select_one('#design .hs'))
+        how = copy(self.how.select_one('#design .hs'))
+        self.assertIn('reproduction reports are planned', how.select_one('.hs-checks').text)
+        self.assertNotIn('Reviewers check sources', how.text)
+        self.assertIn('Reviewers check sources', self.flow.select_one('.hs-checks').text)
+        how.select_one('.hs-checks').replace_with(copy(self.flow.select_one('.hs-checks')))
+        self.assertEqual(self.flow, how)
         for page in (self.home, self.how):
             self.assertEqual(len(page.select('.hs')), 1)
             self.assertEqual(len(page.select('link[href="/en/_app/how-system.css"]')), 1)

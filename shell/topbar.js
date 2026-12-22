@@ -1,6 +1,4 @@
-/* The one OSOS top bar: logo, All parts, search, Projects, Problems, Map, theme. Loaded by the shell, the reader pages, the Explorer,
-   the history pages and the 404 page, so the whole site has one header. Plain JS, no dependencies.
-   Search uses the public index for this language, loaded on demand. */
+/* Shared OSOS navigation. Search loads the language index on demand. */
 (function () {
   'use strict';
   if (document.getElementById('osos-bar')) return;
@@ -12,7 +10,7 @@
     return e;
   }
   var root = document.documentElement;
-  /* /api/doors.json is asked for by this bar, by the project strip and by the case page: ask the network once per page */
+  /* Share one doors request across the bar, project and case pages. */
   if (!window.__doorsOnce) {
     window.__doorsOnce = true;
     var nf = window.fetch, dj = null;
@@ -23,8 +21,7 @@
   }
   /* Words of the bar on the Farsi pages. AI draft (claude-sonnet-5-5), not reviewed by a native speaker. */
   var FAW = { search: 'جستجو در اوسوس', theme: 'تغییر میان روشن و تاریک', themeBtn: 'پوسته', home: 'اوسوس، صفحهٔ اصلی', doors: 'بخش‌های اوسوس', parts: 'همهٔ بخش‌ها', partsLabel: 'همهٔ بخش‌های اوسوس', light: 'روشن', dark: 'تاریک', searchBtn: 'جستجو', source: 'متن در گیت', versions: 'نسخه‌ها', more: 'بیشتر' };
-  /* The foot of every page: the parts of the site by section (docs/SYSTEM-REDESIGN-2026-12-17.md slice 2).
-     [heading, its address, [[label, address, Farsi label], ...]] */
+  /* Footer sections contain a heading, URL and bilingual links. */
   var GROUPS = [
     ['Learn', '/en/learn/', 'یادگیری', [['Basics', '/en/what-is-science/', 'مبانی'], ['Wiki', '/en/wiki/', 'ویکی'], ['Videos', '/en/video/', 'ویدیوها'], ['Knowledge', '/explore/#/knowledge', 'دانش'], ['People of science', '/en/people/#science', 'دانشمندان']]],
     ['Research', '/en/projects/', 'پژوهش', [['Projects', '/en/projects/', 'پروژه‌ها'], ['Cases and videos', '/en/case/', 'پرونده‌ها و ویدیوها']]],
@@ -40,8 +37,7 @@
   var results = el('ul', { 'class': 'ob-results', id: 'ob-results', 'aria-live': 'polite', hidden: 'hidden' });
   var themeWord = el('span', { 'class': 'ob-tx', text: W('themeBtn', 'Theme') });
   var themeBtn = el('button', { 'class': 'ob-btn ob-themebtn', type: 'button', 'aria-label': W('theme', 'Switch between light and dark'), id: 'ob-theme' }, [el('span', { 'class': 'ob-ic', 'aria-hidden': 'true', text: '\u25D0' }), themeWord]);
-  /* phone: search is an icon that opens the box (one 52 px row, docs/PLAN-2026-12-11-LANDING-V2.md) */
-  var searchBtn = el('button', { 'class': 'ob-btn ob-searchbtn', type: 'button', id: 'ob-searchbtn', 'aria-label': W('searchBtn', 'Search'), 'aria-expanded': 'false', 'aria-controls': 'ob-q' });
+  var searchBtn = el('button', { 'class': 'ob-btn ob-searchbtn', type: 'button', id: 'ob-searchbtn', title: W('searchBtn', 'Search'), 'aria-label': W('searchBtn', 'Search'), 'aria-expanded': 'false', 'aria-controls': 'ob-q' });
   searchBtn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
   searchBtn.appendChild(el('span', { 'class': 'ob-action', text: W('searchBtn', 'Search') }));
   /* the other language, by its own name: only where the page names its mirror (link rel=alternate hreflang) */
@@ -52,8 +48,7 @@
     langBtn = el('a', { 'class': 'ob-btn ob-lang', id: 'ob-lang', href: h, hreflang: OTHER, lang: OTHER, dir: OTHER === 'fa' ? 'rtl' : 'ltr', rel: 'alternate', text: OTHER === 'fa' ? '\u0641\u0627\u0631\u0633\u06CC' : 'English' });
   })();
   var brand = el('a', { 'class': 'ob-brand', href: ROOT + '/', id: 'ob-brand', 'aria-label': W('home', 'OSOS, home'), text: 'OSOS' });
-  /* The doors (docs/UX-DESIGN.md section 2): People, Platform, Projects, Knowledge, then Add. The list, the words and the targets come from
-     window.OSOS_NAV, which tools/inject_topbar.py writes into each page from `doors:` in site/map/views.yml. Nothing is named here. */
+  /* tools/inject_topbar.py supplies doors from site/map/views.yml. */
   var EXFA = location.pathname.indexOf('/explore') === 0 && /[?&]lang=fa/.test(location.search);   /* the Explorer's own ?lang=fa: door words in Farsi */
   var NAV = window.OSOS_NAV || { doors: [], add: null, status: null };
   function here(m) {   /* an address prefix: "/path/" or "/path/#/hash" */
@@ -62,7 +57,7 @@
     if (lp.indexOf(path) !== 0) return false;
     return !hash || location.hash.indexOf(hash.replace(/^#/, '#')) === 0;
   }
-  function doorLinks(cls) {   /* the word, and under it the small honest note (basics, invite, English): in the link's name too, never colour alone */
+  function doorLinks(cls) {   /* Keep access notes in the accessible name. */
     return NAV.doors.map(function (d) {
       var a = el('a', { 'class': cls, href: d.target, 'data-door': d.id }, [el('span', { 'class': 'ob-dw', text: EXFA && d.label_fa ? d.label_fa : d.label })].concat(d.note ? [el('span', { 'class': 'ob-dn', text: d.note })] : []));
       if (d.note) a.setAttribute('aria-label', d.label + ', ' + d.note);
@@ -72,7 +67,7 @@
   var topDoors = doorLinks('ob-door'), dockDoors = doorLinks('ob-dockdoor');
   var addTop = NAV.add ? el('a', { 'class': 'ob-btn ob-add', href: NAV.add.target, id: 'ob-add', 'aria-label': NAV.add.label }, [el('span', { 'aria-hidden': 'true', text: '+ ' }), el('span', { 'class': 'ob-addtx', text: NAV.add.label })]) : null;
   var addDock = NAV.add ? el('a', { 'class': 'ob-dockadd', href: NAV.add.target, id: 'ob-dockadd', 'aria-label': NAV.add.label }, [el('span', { 'aria-hidden': 'true', text: '+' })]) : null;
-  function mark() {   /* the door whose address the page is under; the longest match wins, so a project page is not the Projects door when it is the Platform's */
+  function mark() {   /* Prefer the longest matching route. */
     var best = -1, bestLen = 0;
     topDoors.forEach(function (a, i) { a._m.forEach(function (m) { if (here(m) && m.length > bestLen) { best = i; bestLen = m.length; } }); });
     // The phone link either lives inside About or stands beside the section strip.
@@ -96,11 +91,10 @@
   /* phone: the platforms are a strip at the bottom that scrolls sideways; Add is pinned at its end */
   var dock = el('nav', { 'class': 'ob-dock', id: 'ob-dock', 'aria-label': W('doors', 'Sections of OSOS') },
     [el('div', { 'class': 'ob-dockrow' }, dockDoors)].concat(addDock ? [addDock] : []));
-  /* Versions (docs/DESIGN-2026-12-12-VERSIONS.md section 3): the versions of THIS page, read from /osos-versions.json when the control is
-     opened. Without JavaScript it is a plain link to the Versions page. The words come from the data (site/versions-words.yml). */
+  /* Load /osos-versions.json on demand. Keep a plain Versions link. */
   var versionsLabel = /^\/(en|fa)\/(papers|osos-paper|wlf-paper)\//.test(location.pathname)
     ? (ROOT === '/fa' ? 'نسخه‌های سایت' : 'Site versions') : W('versions', 'Versions');
-  var versBtn = el('a', { 'class': 'ob-btn ob-vers', id: 'ob-vers', 'aria-label': versionsLabel, href: (ROOT === '/fa' ? '/fa' : '') + '/versions/', 'aria-expanded': 'false', 'aria-controls': 'ob-versheet' },
+  var versBtn = el('a', { 'class': 'ob-btn ob-vers', id: 'ob-vers', 'aria-label': versionsLabel, title: versionsLabel, href: (ROOT === '/fa' ? '/fa' : '') + '/versions/', 'aria-expanded': 'false', 'aria-controls': 'ob-versheet' },
     [el('span', { 'class': 'ob-ic', 'aria-hidden': 'true', text: '\u29D6' }), el('span', { 'class': 'ob-tx', text: versionsLabel })]);
   var versSheet = el('div', { id: 'ob-versheet', 'class': 'ob-versheet', role: 'region', 'aria-label': versionsLabel, hidden: 'hidden' });
   var versData = null;
@@ -231,8 +225,8 @@
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !versSheet.hidden) closeVers(true); });
   document.addEventListener('click', function (e) { if (!versSheet.hidden && !versSheet.contains(e.target) && !versBtn.contains(e.target)) closeVers(); });
-  /* On compact phones and tablets Versions and the theme sit in a "more" menu; elsewhere the box is transparent (display: contents) */
-  var moreBtn = el('button', { 'class': 'ob-btn ob-morebtn', type: 'button', id: 'ob-more', 'aria-label': W('more', 'More'), 'aria-expanded': 'false', 'aria-controls': 'ob-extra' }, [el('span', { 'aria-hidden': 'true', text: '\u22EF' })]);
+  /* Compact screens put Versions and theme in More. */
+  var moreBtn = el('button', { 'class': 'ob-btn ob-morebtn', type: 'button', id: 'ob-more', title: W('more', 'More'), 'aria-label': W('more', 'More'), 'aria-expanded': 'false', 'aria-controls': 'ob-extra' }, [el('span', { 'aria-hidden': 'true', text: '\u22EF' })]);
   moreBtn.appendChild(el('span', { 'class': 'ob-action', text: W('more', 'More') }));
   var extra = el('div', { 'class': 'ob-extra', id: 'ob-extra' }, [versBtn, themeBtn]);
   document.addEventListener('keydown', function (e) {
@@ -298,6 +292,27 @@
       .then(function (me) {
         if (request !== accountRequest) return;
         refreshProfile(me, request);
+        if (me && me.features && me.features.discuss && ROOT === '/en' && !/wlf/i.test(location.pathname)) {
+          const slot = document.querySelector('[data-member-discussion]');
+          const path = location.pathname;
+          function discussion(at) {
+            return el('a', {text:at ? accountWord('Discuss') : accountWord('Discussion'),
+              href:'/account/discuss/?on=' + encodeURIComponent(path) + at});
+          }
+          if (slot) slot.replaceChildren(discussion(''));
+          else if ((/^\/en\/projects\/[a-z0-9-]+\/$/.test(path) || me.features.discuss.includes(path))
+                   && !document.querySelector('[data-discuss-link]')) {
+            const heading = document.querySelector('main h1');
+            if (heading) heading.after(el('p', {'data-discuss-link':''}, [discussion('')]));
+            if (me.features.discuss.includes(path)) document.querySelectorAll('#reading p[id^="p-"]').forEach((p,i) => {
+              const action = discussion('&at=' + encodeURIComponent(p.id));
+              action.setAttribute('aria-label', accountWord('Discuss paragraph {n}').replace('{n}', i+1));
+              const note = p.nextElementSibling;
+              if (note?.matches('.rp-note')) note.insertBefore(action, note.querySelector('.rp-options'));
+              else { action.className = 'pb-jump'; p.after(action); }
+            });
+          }
+        }
         if (me && me.signed_in === false && me.signup === 'open') {
           const back = /^\/(en|fa)\/(?:[a-zA-Z0-9._-]+\/)*$/.test(location.pathname)
             ? (accountLang ? '&' : '?') + 'next=' + encodeURIComponent(location.pathname) : '';
@@ -339,23 +354,36 @@
         var waiting = Number.isInteger(me.waiting) ? (me.waiting ? ' · ' + me.waiting : '') :
           ' · ' + accountWord('Count unavailable');
         if (me.for_you || me.follow_inbox || Number.isInteger(me.waiting)) {
-          if (me.waiting > 0) summary.appendChild(el('span', { text: String(me.waiting) }));
+          if (me.waiting > 0 && !(ROOT === '/en' && me.unread > 0)) summary.appendChild(el('span', { text: String(me.waiting) }));
           links.firstChild.after(el('a', { href: '/account/for-you/' + accountLang,
             text: accountWord('For you', 'برای شما') + waiting }));
           if (me.dashboard) logout.before(el('a', { href: '/edit/inbox/' + accountLang,
             text: accountWord('Dashboard · decisions') + waiting }));
         }
         if (me.following) {
-          links.firstChild.after(el('a', {href:'/account/following/', text:accountWord('Following')}));
+          links.firstChild.after(el('a', {href:'/account/following/', text:me.record_watch && !me.for_you ? accountWord('For you') : accountWord('Following')}));
         }
         if (me.invitations) logout.before(el('a', { href: '/account/invitations/' + accountLang,
           text: accountWord('Paper invitations') }));
         const followPage = /^\/(en|fa)\/(?:(?:people|papers|projects|ideas|problems)\/[a-z0-9-]+|[a-z0-9-]+-paper)\/$/.test(location.pathname);
-        if (me.following ? followPage : me.follow_inbox) {
+        const watching = me.following && me.record_watch && ROOT === '/en';
+        const record = watching && document.querySelector('[data-record-version]');
+        const question = watching && /^\/en\/questions\/(?:[a-z0-9-]+\/)+$/.test(location.pathname);
+        if ((me.following ? (followPage || record || question) : me.follow_inbox) && !document.querySelector("[data-historical]")) {
           const endpoint = me.following ? '/edit/api/following' : '/edit/api/follow';
           const url = location.pathname;
           const control = el('button', { type:'button', 'class':'ob-btn' });
+          async function post(data) {
+            const response = await fetch(endpoint, {method:'POST', credentials:'same-origin', redirect:'error',
+              headers:{'X-OSOS-Editor':'1','Content-Type':'application/json'}, body:JSON.stringify({url, ...data})});
+            if (!response.ok) throw Error();
+            return response.json();
+          }
           function display(result) {
+            if (record) {
+              import('/en/_app/record-watch.js').then(m => m.showRecordWatch(record, result.watch,
+                version => post({action:'seen', version}), el, accountWord)).catch(() => {});
+            }
             control.disabled = false;
             control.setAttribute('aria-pressed', String(result.following));
             control.textContent = result.following ? accountWord('Unfollow') :
@@ -363,11 +391,7 @@
             control.onclick = async function () {
               control.disabled = true;
               try {
-                const response = await fetch(endpoint, {method:'POST', credentials:'same-origin', redirect:'error',
-                  headers:{'X-OSOS-Editor':'1','Content-Type':'application/json'},
-                  body:JSON.stringify({url, action:result.following ? 'unfollow' : 'follow'})});
-                if (!response.ok) throw Error();
-                display(await response.json());
+                display(await post({action:result.following ? 'unfollow' : 'follow'}));
               } catch {
                 control.disabled = false;
                 control.textContent = accountWord('Try again');
@@ -382,12 +406,26 @@
         if (me.test_account) menu.className = 'ob-test';
         if (me.test_account) menu.lastChild.prepend(el('strong', { text: accountWord('Test account', 'حساب آزمایشی') }));
         if (me.test_account) caption.textContent = accountWord('Test account') + ' · ' + name;
-        summary.setAttribute('aria-label', caption.textContent + (me.for_you ? waiting : ''));
+        var notice = '';
+        if (ROOT === '/en' && (Number.isInteger(me.unread) || me.unread === null)) {
+          notice = accountWord('Notifications') + ' · ' + (me.unread === null ?
+            accountWord('Count unavailable') : me.unread + ' ' + accountWord('unread'));
+          links.firstChild.after(el('a', {href:'/account/notifications/', text:notice}));
+          if (me.unread > 0) summary.appendChild(el('span', {'class':'ob-unread', 'aria-hidden':'true',
+            text:me.unread > 99 ? '99+' : String(me.unread)}));
+        }
+        summary.setAttribute('aria-label', caption.textContent + (me.for_you ? waiting : '') +
+          (notice ? ' · ' + notice : ''));
         summary.setAttribute('aria-expanded', 'false');
         menu.addEventListener('toggle', function () {
           summary.setAttribute('aria-expanded', String(menu.open));
         });
         account.replaceChildren(menu);
+        if (notice) {
+          var status = el('span', {'class':'ob-notice-status', role:'status'});
+          account.appendChild(status);
+          status.textContent = notice;
+        }
       }).catch(function () { /* Reading also works offline. */ });
   }
   refreshAccount();
@@ -431,9 +469,8 @@
     }
   }
   mark();
-  /* the foot of every page: the other parts of the site and the Explorer's Status page */
   var foot = el('footer', { 'class': 'ob-foot', 'aria-label': W('parts', 'All parts') });
-  /* closed by default (2026-12-18, the author found the long list too heavy): one line "All parts", opened on demand */
+  /* Open the full footer on demand. */
   var fdet = el('details', { 'class': 'ob-footdet' }, [el('summary', { 'class': 'ob-footh', text: W('parts', 'All parts') })]);
   foot.appendChild(fdet);
   var FAPAGES = /^\/en\/(learn|video|what-is-science|wiki|people|projects|papers|problems|dashboard|vision|how-it-works|roadmap|decisions|finances|provenance|contribute|about)\//;
@@ -486,7 +523,16 @@
       if (fallback) fallback.hidden = true;
     }
     document.body.append(foot, dock);
+    var row = dock.querySelector('.ob-dockrow');
+    function edges() {
+      var x = Math.abs(row.scrollLeft), rtl = getComputedStyle(row).direction === 'rtl';
+      var start = x > 1, end = x + row.clientWidth < row.scrollWidth - 1;
+      row.classList.toggle('more-left', rtl ? end : start);
+      row.classList.toggle('more-right', rtl ? start : end);
+    }
+    row.addEventListener('scroll', edges, {passive:true});
     function measure() {
+      edges();
       root.style.setProperty('--ob-top', bar.offsetHeight + 'px');
       root.style.setProperty('--ob-bottom', (getComputedStyle(dock).position === 'fixed' ? dock.offsetHeight : 0) + 'px');
     }
@@ -494,6 +540,8 @@
     var observer = new ResizeObserver(measure);
     observer.observe(bar);
     observer.observe(dock);
+    observer.observe(row);
+    dockDoors.forEach(function (item) { observer.observe(item); });
     window.addEventListener('resize', measure);
     focusFragment();
   }
@@ -539,7 +587,8 @@
     var theme = saved === 'light' || saved === 'dark' ? saved : (systemDark.matches ? 'dark' : 'light');
     root.setAttribute('data-theme', theme);
     themeWord.textContent = theme === 'dark' ? W('light', 'Light') : W('dark', 'Dark');
-    themeBtn.setAttribute('aria-label', themeWord.textContent);
+    themeBtn.title = W('theme', 'Switch between light and dark');
+    themeBtn.setAttribute('aria-label', themeWord.textContent + ' · ' + themeBtn.title);
     applyAccountTheme();
   }
   applyTheme();
@@ -551,10 +600,7 @@
     window.dispatchEvent(new Event('osos-theme'));
   };
 
-  /* the old section row (Start here, Explore, Progress, Records, Take part) is gone: the bar replaces it; its links are in the foot */
   document.addEventListener('DOMContentLoaded', function () {
-    /* reader view: no "Changes (N)" menu with dates and "Compare with current" (the author, 2026-12-11: two versions, plain and expert,
-       not a list of changes). One quiet link to the page's source stays. Pages built after the reader change carry the link themselves. */
     var pb = document.querySelector('.pagebar');
     if (pb && !pb.querySelector('.srclink')) {
       var gone = false;

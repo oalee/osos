@@ -71,5 +71,5 @@ for lang in ('en', 'fa'):
     assert 'Jolly Ocelot' in about and f'/{lang}/governance/' in about
     people = (dist / lang / 'people/index.html').read_text()
     group = people.split('id="science"')[0].split('id="members"')[1]
-    assert 'OSOS maintainer' in group and ('AI agents' if lang == 'en' else 'هوش مصنوعی') in group
+    assert 'Jolly Ocelot' in group and ('AI agents' if lang == 'en' else 'هوش مصنوعی') in group
 print('Bilingual citation, About and People checks passed.')

@@ -128,16 +128,21 @@ export function markupFor(kind, sel, extra) {
   return `{~~${sel}~>${extra}~~}`;
 }
 
-/** Put a comment mark with this id around the first occurrence of quote (prefer the one with the same text before it). */
+/** Put a comment mark with this id around a unique quote or context match. */
 export function addCommentMark(text, quote, before, id) {
   if (!quote) return null;
   const zones = protectedRanges(text), marks = findCritic(text);
   const ok = (i) => !zones.some(([a, b]) => i >= a && i < b) && !marks.some((m) => i >= m.start && i < m.end);
-  let best = -1, from = 0, i;
+  const matches = [], hits = [];
+  let from = 0, i;
   while ((i = text.indexOf(quote, from)) >= 0) {
-    if (ok(i)) { if (best < 0) best = i; if (before && text.slice(Math.max(0, i - before.length), i) === before) { best = i; break; } }
+    if (ok(i)) {
+      matches.push(i);
+      if (before && text.slice(Math.max(0, i - before.length), i) === before) hits.push(i);
+    }
     from = i + 1;
   }
+  const best = hits.length === 1 ? hits[0] : matches.length === 1 ? matches[0] : -1;
   if (best < 0) return null;
   return text.slice(0, best) + `{==${quote}==}{>>${id}<<}` + text.slice(best + quote.length);
 }

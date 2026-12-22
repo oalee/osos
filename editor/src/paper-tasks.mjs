@@ -1,22 +1,69 @@
 // Controls shared by the private paper list, proposal form, review and history.
 export function paperTasks({ el, api, words: w, toast, openChange, openItem }) {
   const button = (text, onclick) => el('button', { type: 'button', class: 'btn small', onclick }, text);
-  const items = async paper => (await api('api/paper-work?list=1&paper=' + encodeURIComponent(paper)))
-    .threads.filter(t => t.item);
+  const list = (paper, suggest) => api('api/paper-work?list=1&paper=' + encodeURIComponent(paper) +
+    (suggest ? '&suggest=1' : ''));
   const label = t => [w[t.kind], t.author, t.text.slice(0, 100)].join(' · ');
   function picker(rows) {
     return el('select', { 'aria-label': w.fixes },
       el('option', { value: '' }, w.noLink),
       ...rows.filter(t => t.state === 'open').map(t => el('option', { value: t.item, dir: 'auto' }, label(t))));
   }
-  async function sendPicker(paper, proposal) {
-    const rows = await items(paper);
-    const linked = rows.find(t => t.changes?.some(c => c.id === proposal));
-    if (linked) return el('p', {}, w.fixes + ' · ' + label(linked));
-    return el('label', {}, w.fixes, picker(rows));
+  async function sendPicker(paper, proposal, edits) {
+    const { threads, paragraphs } = await list(paper, edits);
+    const rows = threads.filter(t => t.item);
+    const linked = proposal && rows.find(t => t.changes?.some(c => c.id === proposal));
+    if (linked) return { field: el('p', {}, w.fixes + ' · ' + label(linked)) };
+    if (!edits) {
+      const select = picker(rows);
+      return { field: el('label', {}, w.fixes, select), get value() { return select.value; } };
+    }
+
+    // A copy may be behind the paper. Neither position nor a short quote identifies an edit.
+    const unique = new Map(), changed = new Set(edits.map(e => e.before).filter(Boolean));
+    for (const { plain, anchor } of paragraphs) {
+      if (changed.has(plain)) unique.set(plain, unique.has(plain) ? null : anchor);
+    }
+    const anchors = new Set([...unique.values()].filter(Boolean));
+    const choices = rows.filter(t => t.state === 'open').map(t => {
+      const suggested = ['error', 'question'].includes(t.kind) && anchors.has(t.anchor) &&
+        (t.inline || t.match === 'exact');
+      const radio = el('input', { type: 'radio', name: 'fixes', value: t.item });
+      const caption = [w[t.kind], t.author, t.text].join(' · ');
+      const row = el('label', { class: 'chk' }, radio, el('bdi', {}, caption));
+      return { suggested, radio, row, search: (caption + ' ' + (t.quote || '')).toLowerCase() };
+    });
+    if (!choices.length) return null;
+    choices.sort((a, b) => Number(b.suggested) - Number(a.suggested));
+    const none = el('input', { type: 'radio', name: 'fixes', value: '', checked: true });
+    const notice = el('p', { class: 'hint', role: 'status' });
+    const search = el('input', { type: 'text', autocomplete: 'off', oninput: filter,
+      onkeydown: e => { if (e.key === 'Enter') e.preventDefault(); } });
+    function filter() {
+      const query = search.value.trim().toLowerCase();
+      let matches = 0;
+      for (const choice of choices) {
+        const match = choice.search.includes(query);
+        choice.row.hidden = !match && !choice.radio.checked;
+        if (match) matches++;
+      }
+      notice.textContent = matches ? '' : 'No open items match your search.';
+    }
+    const results = el('div', { class: 'fix-options' });
+    for (const choice of choices) {
+      if (choice.suggested) {
+        choice.row.append(el('small', {}, 'On a changed paragraph'));
+      }
+      results.append(choice.row);
+    }
+    const field = el('fieldset', { class: 'fix-picker', onchange: filter },
+      el('legend', {}, w.fixes + ' (optional)'),
+      el('label', { class: 'chk' }, none, w.noLink),
+      el('label', {}, 'Search open items on this paper', search), notice, results);
+    return { field, get value() { return choices.find(c => c.radio.checked)?.radio.value; } };
   }
 
-  function decorate({ card, panel, result, t, id, load, notice }) {
+  function decorate({ card, panel, result, t, id, load, notice, paper, language }) {
     if (!t.item) return;
     async function update(url, data) {
       card.inert = true;
@@ -42,6 +89,10 @@ export function paperTasks({ el, api, words: w, toast, openChange, openItem }) {
       }
     }
     for (const change of t.changes || []) {
+      if (language === 'en' && change.number) {
+        card.append(el('a', { href: '/edit/en/papers/' + paper + '/changes/' + change.number + '/' },
+          'Proposal ' + change.number));
+      }
       card.append(button(w.change + ' · ' + change.text, () => { panel.close(); openChange(id, change.id); }));
       if (change.can_close) card.append(button(w.closeFixed, () =>
         update('api/proposal-link', { action: 'close', proposal: change.id })));
@@ -52,7 +103,7 @@ export function paperTasks({ el, api, words: w, toast, openChange, openItem }) {
   async function reviewLinks(box, changes, id, paper, owner, handle) {
     try {
       const cards = box.querySelectorAll('[data-change]');
-      const rows = await items(paper);
+      const rows = (await list(paper)).threads.filter(t => t.item);
       const byId = new Map(changes.map(c => [c.id, c]));
       const targets = new Map(rows.flatMap(t => (t.changes || []).map(c => [c.id, t])));
       for (const card of cards) {

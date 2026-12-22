@@ -53,7 +53,7 @@ other subsystem edits that file.
 - **Users.** Readers with no account. Later: people who write or correct a topic.
 - **Data it owns.** `site/learn/` (`paths.yml` courses and words, `levels.yml`, `fields.yml`, `education.yml`,
   `history-of-science.yml`, `checks/`); `site/wiki/` (about 100 topic pages); the basics pages (`site/what-is-science.md` and
-  three more); `site/people-of-science.yml` (54 people); topics in `site/map/graph.yml`. Builders: `tools/learn_pages.py`,
+  three more); `site/people-of-science.yml`; topics in `site/map/graph.yml`. Builders: `tools/learn_pages.py`,
   `tools/people_of_science.py`, `tools/history_timeline.py`, `tools/tree.py`.
 - **Interfaces.** Reads topics, claims and works from the records store. Links to video pages (subsystem 10) and to
   studies (2a). Should show "what is still open" by linking to Ideas and Problems (designed). Addresses: `/en/learn/`,
@@ -61,6 +61,10 @@ other subsystem edits that file.
   `/api/people-of-science.json`.
 - **State: partial.** Each part is built and live. They are six places with three looks (`docs/SYSTEM-REDESIGN-2026-12-17.md`
   2.2). The merge into one place with one topic page (slice 5) is designed in two paragraphs only.
+- **Science through time.** `tools/time_view.py` opens Tree with a dated list fallback.
+  The expansion adds 42 moments, seven sourced connections and six English
+  profiles. A comparison alone does not establish historical influence.
+  `tools/time_story.py` adds four more guided readings with links back to Tree.
 - **Main gaps.** No single topic page (plain text, deeper text, video, people, what is open). No life strip on topics.
   Lessons are AI drafts no teacher has read. The knowledge view still lives in the Explorer with its own toolbar.
 - **Owner.** Claude.
@@ -99,6 +103,8 @@ other subsystem edits that file.
   discussion. Reading must work without scripts and without the activity file (C1). Papers has its own navigation entry (C4). Addresses:
   `/en/papers/`, `/en/papers/<slug>/`, `/en/questions/`, `/en/questions/research/<slug>/`.
 - **State.** Paper and question indexes, reading pages, paragraph history and version PDFs are built.
+  Readers can jump to sections, follow references and inspect figures. The optional
+  logic map uses the finished English article and public indexes. It is off.
   Public releases feed search and Atom. Keep signed-in actions separate from the public index.
 - **Owner.** Codex (accepted): papers index, reading pages, question links, print styles, its tests; it can also write the
   shared anchor parser and the catalog validation. The manuscript text is Claude's.
@@ -117,7 +123,9 @@ other subsystem edits that file.
 - **Interfaces.** The paper bar asks for current access before offering a copy. The server verifies
   it again. A copy-only member may save their draft and see their proposal without seeing the
   author's private discussion. Shared editing uses `/edit/` and `/edit/collab/`.
-- **State.** Members can revise after a request for changes. The author decides specific wording.
+- **State.** Signup carries the paper choice through recovery setup. Returning members can
+  resume a private draft from the paper or account, read decision reasons and revise
+  after a request for changes. The author decides specific wording.
   Publishing, profile export and public activity generation are separate steps. Shared live copies,
   public snapshots, sentence review and the [journal experiment](infra-07-paper-journal.md) remain off.
 
@@ -177,7 +185,9 @@ other subsystem edits that file.
 - **Purpose.** Separate public reading, membership, project grants and human decisions.
 - **Data.** [Accounts](accounts.md) documents the SQLite accounts, session, role, moderation and
   intake stores. The account UI owns registration, recovery and private contribution status.
-  Public profiles expose selected fields only. An account gives no automatic reviewer rights.
+  Public profiles expose selected fields only.
+  Starter cards on the English task list come from `tools/starter_tasks.py` after
+  paper and item generation. They use public evidence and numbered locations. An account gives no automatic reviewer rights.
 - **Interfaces.** Authors screen member proposals at `/account/inbox/`. Admitting a proposal
   opens private review. The optional [decision inbox](inbox-decisions.md) and safety queue are
   separate and off. Public discussion and general message intake remain closed.

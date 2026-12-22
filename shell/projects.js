@@ -3,6 +3,8 @@
    and Simple / More detail (the reader's stored setting, osos.explain). */
 (function () {
   'use strict';
+  var live = document.getElementById('live-list');
+  if (live && !live.hidden) return;
   var main = document.getElementById('main'); if (!main) return;
   var lang = main.getAttribute('data-lang') || 'en', base = '/' + lang + '/projects/';
   var q = document.getElementById('pj-q'), body = document.getElementById('pj-body'), found = document.getElementById('pj-found'), list = document.getElementById('pj-found-list'), empty = document.getElementById('pj-empty');

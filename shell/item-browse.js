@@ -1,5 +1,6 @@
 (() => {
   'use strict'
+  if (document.querySelector('[data-live-list]:not([hidden])')) return;
   const fa=document.documentElement.lang==='fa'
   const form=document.querySelector('.items .finder')
   // Bookmarks stay on the device, including for a signed-in reader. Never put

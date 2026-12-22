@@ -13,6 +13,8 @@ dashboard); me-too counts and approved views are read from there at build time. 
 (kind newproblem) are in site/messages/problems/_raised.yml.
 """
 import html, json, os, re, shutil, sys
+from collections import defaultdict
+from pathlib import Path
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -28,7 +30,7 @@ e = html.escape
 
 def load(path):
     with open(path, encoding="utf-8") as f:
-        return yaml.safe_load(f)
+        return yaml.load(f, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
 
 
 def graph():
@@ -161,7 +163,7 @@ def check_deliberation(d, w, errs):
     for k in ("title_fa", "plain_fa", "raised_by_fa"):
         if k in d and not _txt(d[k]):
             errs.append(w + k + " must be text")
-    for i, f in enumerate(d.get("facts") or []):
+    for i, f in enumerate(d["facts"] if isinstance(d.get("facts"), list) else []):
         for k in ("text_fa", "detail_fa"):
             if isinstance(f, dict) and k in f and not _txt(f[k]):
                 errs.append(w + "fact %d: %s must be text" % (i + 1, k))
@@ -240,15 +242,63 @@ def check_proposal(pr, d, w, errs):
             errs.append(pw + "answers names a position that does not exist: " + str(a))
 
 
+ROOTS = ("science-out-of-reach", "science-hard-to-understand", "science-hard-to-check", "ideas-get-lost")
+LEVELS = ("open-science", "world", "project")
+
+
+def check_level(d, by_id, projects, papers, w, errs):
+    level = d.get("level")
+    if level not in LEVELS:
+        errs.append(w + "level must be one of " + ", ".join(LEVELS))
+    if level != "open-science" and not d.get("parent"):
+        errs.append(w + "parent required outside open science")
+    if "parent" in d and (not isinstance(d["parent"], str) or not SLUG.fullmatch(d["parent"])):
+        errs.append(w + "parent must be a single problem slug")
+    parent = by_id.get(str(d.get("parent")), {})
+    if parent.get("level") == "project" or (level == "open-science" and parent.get("level") == "world"):
+        errs.append(w + "invalid parent level")
+    if level != "project":
+        if {"project", "blocks", "serves"}.intersection(d):
+            errs.append(w + "only project problems can name project, blocks or serves")
+        return
+    project = d.get("project")
+    if not isinstance(project, str) or project not in projects or d.get("scope", project) != project:
+        errs.append(w + "unknown or mismatched project")
+    if parent.get("level") != "open-science":
+        errs.append(w + "project parent must be an open-science problem")
+    if "blocks" in d and (d["blocks"] != project or str(project) not in papers):
+        errs.append(w + "blocks must name a paper of this project")
+    if "serves" in d and by_id.get(str(d["serves"]), {}).get("level") != "world":
+        errs.append(w + "serves must name a world problem")
+
+
+def check_facts(facts, w, errs):
+    if not isinstance(facts, list):
+        errs.append(w + "facts must be a list")
+        return
+    for i, f in enumerate(facts, 1):
+        if not _src_ok(f) or not f.get("text"):
+            errs.append(w + "fact %d needs text and source {label, url}" % i)
+        elif "checked" in f and not isinstance(f["checked"], bool):
+            errs.append(w + "fact %d: checked must be true or false" % i)
+        elif "detail" in f and not (isinstance(f["detail"], str) and f["detail"].strip()):
+            errs.append(w + "fact %d: detail must be text" % i)
+
+
 def check():
     errs = []
     projs, bugs = graph()
-    cases = {d for d in os.listdir(os.path.join(ROOT, "site/projects")) if os.path.isdir(os.path.join(ROOT, "site/projects", d))}
+    cases = {slug for slug, project in project_info().items() if not project["blind"]}
+    papers = set(load(Path(ROOT, "site/map/papers.yml")))
+    papers.update(p.parent.name for p in Path(ROOT, "site/projects").glob("*/paper.yml"))
+    real = os.path.abspath(PDIR) == os.path.join(ROOT, "site/problems")
     seen = set()
     tops, area_ids = topics(), {a["id"] for a in areas()}
     allp = [(fn, d) for fn, d in problems() if isinstance(d, dict)]
-    ids = {d.get("id") for _, d in allp}
-    kids = {d.get("parent") for _, d in allp if d.get("parent")}   # ids that have children
+    by_id = {str(d.get("id")): d for _, d in allp}
+    ids = set(by_id)
+    reserved = ids.copy()
+    kids = {str(d.get("parent")) for _, d in allp if d.get("parent")}   # ids that have children
     for fn, d in problems():
         w = fn + ": "
         if not isinstance(d, dict):
@@ -259,6 +309,16 @@ def check():
         if pid in seen:
             errs.append(w + "duplicate id")
         seen.add(pid)
+        check_level(d, by_id, cases, papers, w, errs)
+        aliases = d.get("aliases", [])
+        if not isinstance(aliases, list):
+            errs.append(w + "aliases must be a list")
+        else:
+            for alias in aliases:
+                if not isinstance(alias, str) or not SLUG.fullmatch(alias) or alias in reserved:
+                    errs.append(w + "invalid or duplicate alias")
+                else:
+                    reserved.add(alias)
         wide = pid in kids
         for k in ("title", "plain", "made_by"):
             if not isinstance(d.get(k), str) or len(d[k].strip()) < 5:
@@ -271,14 +331,14 @@ def check():
             errs.append(w + "outcomes must be exactly: " + ", ".join(OUTCOMES))
         # (wide is set above) a wide problem (it has children) is answered through them: no owner, date, outcome or proposal is required of it
         par = d.get("parent")
-        if par is not None:
+        if isinstance(par, str):
             seen_p, cur = {pid}, par
             if par not in ids:
                 errs.append(w + "parent is not a problem: " + str(par))
-            while cur in ids and cur not in seen_p:
+            while isinstance(cur, str) and cur in ids and cur not in seen_p:
                 seen_p.add(cur)
-                cur = next((x.get("parent") for _, x in allp if x.get("id") == cur), None)
-            if par in ids and cur is not None and cur in seen_p:
+                cur = by_id[cur].get("parent")
+            if isinstance(cur, str) and cur in seen_p:
                 errs.append(w + "parent loop through " + str(cur))
         if "order" in d and (not isinstance(d["order"], int) or isinstance(d["order"], bool)):
             errs.append(w + "order must be a whole number")
@@ -291,22 +351,13 @@ def check():
             errs.append(w + 'answer_by must be "not set yet" or an ISO date (set by the owner, never invented)')
         if wide and ab != "not set yet":
             errs.append(w + "a wide problem has no answer date of its own: it is answered through its children")
-        if d.get("case") and d["case"] not in cases:
+        if d.get("case") and str(d["case"]) not in cases:
             errs.append(w + "unknown case project " + str(d["case"]))
         if d.get("bug") and d["bug"] not in bugs:
             errs.append(w + "bug not in site/map/graph.yml: " + str(d["bug"]))
-        facts = d.get("facts")
-        if not isinstance(facts, list) or not facts:
-            errs.append(w + "facts: at least one")
-        else:
-            for i, f in enumerate(facts):
-                s = f.get("source") if isinstance(f, dict) else None
-                if not isinstance(f, dict) or not f.get("text") or not isinstance(s, dict) or not s.get("label") or not s.get("url"):
-                    errs.append(w + "fact %d needs text and source {label, url}" % (i + 1))
-                elif "checked" in f and not isinstance(f["checked"], bool):
-                    errs.append(w + "fact %d: checked must be true or false" % (i + 1))
-                elif "detail" in f and not (isinstance(f["detail"], str) and f["detail"].strip()):
-                    errs.append(w + "fact %d: detail must be text" % (i + 1))
+        check_facts(d.get("facts"), w, errs)
+        if d.get("facts") == [] and not (d.get("unknown") or wide or d.get("level") == "project"):
+            errs.append(w + "a problem without facts needs an open question")
         unk = d.get("unknown")
         if unk is not None and not (isinstance(unk, list) and all(isinstance(u, str) and u.strip() for u in unk)):
             errs.append(w + "unknown must be a list of texts")
@@ -356,7 +407,24 @@ def check():
         for m in raised_rows(True):
             if not m.get("title") or not DATE.match(str(m.get("date", ""))):
                 errs.append("messages/problems/_raised.yml: bad row %r" % (m,))
-    if os.path.abspath(PDIR) == os.path.join(ROOT, "site/problems"):   # the real folder only (tests check a temporary one)
+    if real:
+        roots = {pid for pid, d in by_id.items() if not d.get("parent") and d.get("level") == "open-science"}
+        if roots != set(ROOTS):
+            errs.append("expected the four fixed open-science roots")
+        for r in load(Path(ROOT, "site/map/graph.yml"))["records"]:
+            if r["kind"] == "problem":
+                check_level(r, by_id, cases, papers, r["scope"] + "/" + r["id"] + ": ", errs)
+                if r.get("level") != "project":
+                    errs.append("project record must have level project")
+        for key, idea in load(Path(ROOT, "site/map/ideas.yml"))["ideas"].items():
+            if "facts" in idea:
+                check_facts(idea["facts"], key + ": ", errs)
+            if "redirects_from" in idea:
+                old = idea["redirects_from"]
+                if not isinstance(old, str) or not SLUG.fullmatch(old) or old in reserved:
+                    errs.append(key + ": invalid or duplicate redirect")
+                else:
+                    reserved.add(old)
         import idea_links
         errs += ["idea-problem-links: " + x for x in idea_links.check(problem_ids=ids)]
     for x in errs:
@@ -399,7 +467,7 @@ def loc(obj, key, lang, W, tag=True):
 
 
 def children(d, ds):
-    return sorted([x for x in ds if x.get("parent") == d["id"]], key=sort_key)
+    return sorted([x for x in ds if x.get("parent") == d["id"] and x.get("level") != "project"], key=sort_key)
 
 
 def sort_key(d):
@@ -511,7 +579,10 @@ def eur(n):
     return "€{:,}".format(int(n))
 
 
-def src_link(s, cls="srcl"):
+def src_link(s, cls="srcl", lang="en"):
+    # Sources keep their original (English) title; on a Farsi page say so, for readers and screen readers.
+    if lang == "fa":
+        return '<a class="%s" href="%s" lang="en" dir="ltr">%s</a> (به انگلیسی)' % (cls, e(s["url"]), e(s["label"]))
     return '<a class="%s" href="%s">%s</a>' % (cls, e(s["url"]), e(s["label"]))
 
 
@@ -521,7 +592,7 @@ def fact_card(f, W, lang):
     more = ('<details class="fmore"><summary>%s</summary><p>%s</p></details>' % (e(s2["more"]), loc(f, "detail", lang, W))) if f.get("detail") else ""
     return ('<li class="fact"><p class="ftext">%s</p><p class="fsrc"><span class="lbl">%s</span> %s</p>'
             '<p class="fcheck" data-checked="%s">%s</p>%s</li>' % (
-        loc(f, "text", lang, W), e(s2["source"]), src_link(f["source"]), "yes" if ok else "no", e(s2["checked_yes" if ok else "checked_no"]), more))
+        loc(f, "text", lang, W), e(s2["source"]), src_link(f["source"], lang=lang), "yes" if ok else "no", e(s2["checked_yes" if ok else "checked_no"]), more))
 
 
 def next_link(sid, W):
@@ -618,7 +689,218 @@ def views_station(d, W, lang, views):
     return "".join(out)
 
 
-def page(d, projs, bugs, rows=(), ds=(), lang="en"):
+# Until the author switches lists, both existing list builders use the old
+# membership and hierarchy. Read the actual wording and evidence in one place.
+def live_items(rows):
+    if any(r["url"] == "/en/problems/personal-learning-at-scale/" for r in rows):
+        return [r for r in rows if r["url"] != idea_url("I-073", "en")]
+    return rows
+
+
+def live_target(idea, target):
+    if target == "science-out-of-reach":
+        return "research-behind-paywalls"
+    if target == "science-hard-to-understand" and idea != "osos/I-073":
+        return "personal-learning-at-scale"
+    return target
+
+
+def live_list(ds):
+    teacher = load(Path(ROOT, "site/map/ideas.yml"))["ideas"]["I-073"]
+    language = next(d for d in ds if d["id"] == "science-language")
+    live = [dict(teacher, id=teacher["redirects_from"], facts=teacher["facts"] + language["facts"])]
+    for d in ds:
+        if d["id"] in ROOTS[1:] or d.get("parent") == "science-hard-to-understand" or d.get("level") == "project":
+            continue
+        row = dict(d)
+        if row.get("parent") in ROOTS:
+            row.pop("parent")
+        if row.get("aliases"):
+            row["id"] = row["aliases"][0]
+        live.append(row)
+    return sorted(live, key=lambda x: x["id"])
+
+
+def idea_evidence(idea, lang):
+    W = words(lang)
+    facts = "".join(fact_card(f, W, lang) for f in idea["facts"])
+    questions = "".join(f"<li>{e(q)}</li>" for q in idea.get("unknown_fa" if lang == "fa" else "unknown", []))
+    return (f'<p class="ainote">{e(W["ai_note"].format(who=idea["made_by"].removeprefix("AI: ")))}</p>'
+            f'<h3>{e(W["stations"]["known"]["name"])}</h3><ul class="facts2">{facts}</ul>'
+            f'<h3>{e(W["s2"]["unknown_h"])}</h3><ul>{questions}</ul>')
+
+
+def idea_url(key, lang):
+    return f"/{lang}/ideas/{key.lower()}/"
+
+
+class Tree:
+    """Collect distinct answers and projects up each parent chain once per build."""
+    def __init__(self, ds, rows):
+        import idea_links
+        self.by_id = {d["id"]: d for d in ds}
+        self.kids = defaultdict(list)
+        self.answers = defaultdict(dict)
+        self.projects = defaultdict(dict)
+        self.bank = load(Path(ROOT, "site/map/ideas.yml"))
+        records = load(Path(ROOT, "site/map/graph.yml"))["records"]
+        self.ideas = {r["id"]: r for r in records if r["scope"] == "osos" and r["kind"] == "idea"
+                      and r["audience"] in ("general", "feature") and r["id"] not in self.bank["hidden"]}
+        self.blockers = [r for r in records if r["kind"] == "problem" and r.get("level") == "project"
+                         and r["audience"] == "general"]
+        self.blockers.extend(d for d in ds if d.get("level") == "project")
+        links = idea_links.by_problem()
+        for d in ds:
+            pid = d["id"]
+            if d.get("level") == "project":
+                continue
+            if d.get("parent"):
+                self.kids[d["parent"]].append(d)
+            projects = {r["s"]: r for r in related_projects(d, rows)}
+            for target in [d, *self.ancestors(d)]:
+                dest = target["id"]
+                self.projects[dest].update(projects)
+                for link in links.get(pid, []):
+                    key = link["idea"]
+                    if key in self.ideas and self.answers[dest].get(key) != "accepted":
+                        self.answers[dest][key] = link["state"]
+        for blocker in self.blockers:
+            project = next((r for r in rows if r["s"] == blocker["project"] and r["k"] == "project"), None)
+            if project:
+                for target in self.ancestors(blocker):
+                    self.projects[target["id"]][project["s"]] = project
+
+    def ancestors(self, d):
+        while d.get("parent") in self.by_id:
+            d = self.by_id[d["parent"]]
+            yield d
+
+    def area(self, d):
+        return d.get("area") or next(a["area"] for a in self.ancestors(d) if a.get("area"))
+
+    def proposals(self, d, lang, limit=None):
+        items = []
+        for key, link in self.answers[d["id"]].items():
+            if limit is not None and len(items) == limit:
+                break
+            record = self.ideas[key]
+            wording = self.bank["ideas"].get(key, {})
+            title = loc({**record, **wording}, "title", lang, words(lang), False)
+            state = self.bank["states"].get(record["status"], record["status"].capitalize())
+            note = words(lang)["s1"]["ideas_proposed"] if link == "proposed" else words(lang)["s1"]["ideas_confirmed"]
+            items.append(f'<li><a href="{idea_url(key, lang)}">{title}</a> · <bdi>{e(state)}</bdi>'
+                         f'<p class="ainote">{e(note)}</p></li>')
+        if not items:
+            return ""
+        heading = "Ideas for this problem and narrower problems" if lang == "en" else "ایده‌هایی برای این مسئله و زیرمسئله‌های آن"
+        return f'<h3 class="sub">{heading}</h3><ul class="pk-list">{"".join(items)}</ul>'
+
+
+# Short labels for the four fixed cards, in vision order. AI draft.
+CARDS = (
+    ("Out of reach", "M4 10h16v11H4z M8 10V7a5 5 0 0 1 10 0 M12 14v3"),
+    ("Hard to understand", "M3 4h18v13H10l-5 4v-4H3z M9 9a3 3 0 1 1 4 2l-1 1 M12 14h.01"),
+    ("Hard to check", "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6 M7 10l2 2 4-4"),
+    ("Ideas get lost", "M9 17c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9z M10 21h4"),
+)
+
+
+def activity(d):
+    dates = [str(d.get("updated", "")), str((d.get("round") or {}).get("date", ""))]
+    return max(dates + [str(m["date"]) for m in messages(d["id"], False)])
+
+
+def preview(tree):
+    top = head("Problems", "Why science is not open yet and problems research works on.", "en", "")
+    top = re.sub(r'<link rel="alternate"[^>]+>', '<meta name="robots" content="noindex">', top)
+    out = [top.replace('</head>', '<link rel="stylesheet" href="/en/_app/problems-preview.css"></head>'),
+           '<main class="levels"><header><h1 class="ol-h1">Problems</h1>'
+           '<p class="quiet">Preview · AI draft, awaiting human review</p></header>',
+           '<h2>Why science is not open yet</h2><div class="roots">']
+    for pid, (label, icon) in zip(ROOTS, CARDS):
+        d = tree.by_id[pid]
+        counts = [(len(tree.kids[pid]), "narrower"), (len(tree.answers[pid]), "idea"), (len(tree.projects[pid]), "project")]
+        line = " · ".join(f'<span>{n} {name}{"s" if n != 1 and name != "narrower" else ""}</span>' for n, name in counts)
+        out.append(f'<a class="root" href="/en/problems/{pid}/">'
+                   '<div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+                   f'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{icon}"/></svg><span>→</span></div>'
+                   f'<h3>{e(label)}</h3><p>{e(d.get("card") or d["summary"])}</p><div class="counts">{line}</div></a>')
+    out.append('</div><h2>Problems research works on</h2>')
+    groups = defaultdict(list)
+    for d in tree.by_id.values():
+        if d["level"] == "world":
+            groups[tree.area(d)].append(d)
+    # Open science is the four cards above, not an area of world problems.
+    areas_ = [a for a in areas() if a["id"] != "science"]
+    options = "".join(f'<option value="{e(a["id"])}">{e(a["title"])}</option>' for a in areas_)
+    states = sorted({d["stage"] for group in groups.values() for d in group})
+    state_opts = "".join(f'<option value="{s}">{s.capitalize()}</option>' for s in states)
+    if any(len(group) > 20 for group in groups.values()):
+        out.append('<p class="quiet">Search covers the problems shown here. Open an area for its full list.</p>')
+    out.append('<div class="filters" hidden><label>Search problems<input type="search" placeholder="Search by title or summary"></label>'
+               f'<label>Area<select><option value="">All areas</option>{options}</select></label>'
+               f'<label>State<select><option value="">All states</option>{state_opts}</select></label></div>'
+               '<p role="status"></p>')
+    for a in areas_:
+        key = e(a["id"])
+        group = sorted(groups[a["id"]], key=activity, reverse=True)
+        n = len(group)
+        out.append(f'<section class="area" data-area="{key}" data-count="{n}"><h3>{e(a["title"])} <span>({n})</span></h3>')
+        if not n:
+            out.append('<p class="quiet">No problems yet</p>')
+        else:
+            out.append(f'<ul id="in-{key}">')
+            for d in group[:3] if n > 20 else group:
+                out.append(f'<li data-state="{d["stage"]}" data-summary="{e(d["summary"])}">'
+                           f'<a href="/en/problems/{e(d["id"])}/">{e(d["title"])}</a></li>')
+            out.append('</ul>')
+            if 3 < n <= 20:
+                out.append(f'<button hidden class="all" aria-expanded="false" aria-controls="in-{key}">All {n}</button>')
+            else:
+                out.append(f'<a class="all" href="/en/problems/browse/area/{key}/">All {n} →</a>')
+        out.append('</section>')
+    out.append('<p class="project-note">For problems inside a project, see <strong>What this needs</strong> '
+               'on the <a href="/en/projects/">project page</a>.</p></main>'
+               '<script src="/en/_app/problems-preview.js"></script>')
+    return "".join(out) + foot()
+
+
+def project_needs(dist, tree):
+    groups = defaultdict(list)
+    for d in tree.blockers:
+        groups[d["project"]].append(d)
+    papers = load(Path(ROOT, "site/map/papers.yml"))
+    for slug, group in groups.items():
+        path = Path(dist, "en/projects", slug, "index.html")
+        if not path.is_file():
+            continue  # First pass precedes project homes.
+        source = path.read_text()
+        if 'id="project-needs"' in source:
+            continue
+        items = []
+        for d in group:
+            title = e(d["title"])
+            if d.get("blocks"):
+                paper_url = papers.get(d["blocks"], {}).get("url") or f'/en/papers/{d["blocks"]}/'
+                title += f' · <a href="{e(paper_url)}">Paper</a>'
+            if d.get("serves"):
+                world = tree.by_id[d["serves"]]
+                title += f' · Serves <a href="/en/problems/{world["id"]}/">{e(world["title"])}</a>'
+            items.append(f'<li>{title}</li>')
+        section = '<section id="project-needs"><h2>What this needs</h2><ul>' + "".join(items) + '</ul></section>'
+        before, marker, after = source.partition('<header class="project-summary">')
+        if not marker or '</header>' not in after:
+            raise ValueError("Missing project summary for " + slug)
+        path.write_text(before + marker + after.replace("</header>", "</header>" + section, 1))
+
+
+def redirect(url, title):
+    return (f'<!DOCTYPE html><meta charset="utf-8"><title>{e(title)}</title>'
+            f'<link rel="canonical" href="{e(url)}"><meta http-equiv="refresh" content="0;url={e(url)}">'
+            f'<a href="{e(url)}">{e(title)}</a>')
+
+
+def page(d, projs, bugs, rows=(), ds=(), lang="en", tree=None, organized=False):
     W = words(lang)
     pid = d["id"]
     ms = messages(pid)
@@ -626,17 +908,25 @@ def page(d, projs, bugs, rows=(), ds=(), lang="en"):
     views = [m for m in ms if m["kind"] == "view"]
     ds = list(ds) or [d]
     kids = children(d, ds)
+    if organized:
+        kids = kids[:3]
     parent = next((x for x in ds if x["id"] == d.get("parent")), None)
     mk = marks(d, ds, rows, lang)
     props = d.get("proposals") or []
+    if tree and not props and tree.answers[pid]:
+        count = len(tree.answers[pid])
+        noun = ("idea" if count == 1 else "ideas") if lang == "en" else "ایده"
+        mk["proposals"] = ("part", f"{count} {noun}")
     stids = [x["id"] for x in d.get("statements") or []]
     P = "/%s/problems/" % lang
     o = [head(d["title"] if lang == "en" else (d.get("title_fa") or d["title"]), d["plain"][:155] if lang == "en" else W["list"]["desc"], lang, pid + "/")]
     js = dict(W["js"]); js.update({"pid": pid})
     o.append('<main class="prob wide" id="prob" data-id="%s" data-count="%d" data-words="%s">' % (e(pid), metoo, e(json.dumps(js, ensure_ascii=False))))
     crumbs = ['<a href="%s">%s</a>' % (P, e(W["crumb_problems"]))]
-    if parent:
-        crumbs.append('<a href="%s%s/">%s</a>' % (P, e(parent["id"]), loc(parent, "title", lang, W, False)))
+    if tree and (not organized or d["level"] == "open-science"):
+        crumbs.append("Open science" if lang == "en" else "علم باز")
+    for ancestor in reversed(list(tree.ancestors(d)) if tree else ([parent] if parent else [])):
+        crumbs.append('<a href="%s%s/">%s</a>' % (P, e(ancestor["id"]), loc(ancestor, "title", lang, W, False)))
     o.append('<p class="crumb">%s › <span>%s</span></p>' % (" › ".join(crumbs), loc(d, "title", lang, W, False)))
     rail = []
     for n, sid in enumerate(("problem", "known", "views", "proposals", "results"), 1):
@@ -651,6 +941,10 @@ def page(d, projs, bugs, rows=(), ds=(), lang="en"):
     lay = ('<div class="layman"><p class="lbl">%s</p><p class="plainp">%s</p></div>' % (e(s1["layman"]), loc(d, "layman", lang, W))) if d.get("layman") else ""
     o.append('<h1>%s</h1><p class="ainote aid">%s</p>%s<p class="plainp">%s</p>' % (loc(d, "title", lang, W), e(W["ai_note"].format(who=d["made_by"].replace("AI: ", ""))), lay, loc(d, "plain", lang, W)))
     cr = related_projects(d, rows) if lang == "en" else case_rows(d, rows)
+    if tree and lang == "en":
+        cr = list(tree.projects[pid].values())
+        if organized:
+            cr = cr[:3]
     if cr and lang == "en":
         links = "".join(f'<a href="{e(r["u"])}">{e(r["t"])}</a>' for r in cr)
         o.append(f'<p class="problem-projects"><b>{e(W["s5"]["work_h"])}</b>{links}</p>')
@@ -706,13 +1000,20 @@ def page(d, projs, bugs, rows=(), ds=(), lang="en"):
     if links:
         o.append('<div class="doors">%s</div>' % "".join(links))
     if kids:
+        if len(kids) > 20:
+            label = "Search narrower problems" if lang == "en" else "جست‌وجو در زیرمسئله‌ها"
+            o.append(f'<label>{label} <input id="filter-kids" type="search"></label>'
+                     """<script>document.getElementById("filter-kids").oninput=function(){
+                     for(const row of document.querySelectorAll(".pl-kids li"))
+                       row.hidden=!row.innerText.toLowerCase().includes(this.value.toLowerCase())
+                     }</script>""")
         o.append('<h2 class="sub">%s</h2><p class="muted">%s</p><ul class="pl-kids">%s</ul>' % (e(s1["inside_h"]), e(s1["inside_note"]), "".join(
             '<li class="pl-in"><h3><a href="%s%s/">%s</a></h3>%s<p class="pl-meta">%s</p></li>' % (P, e(k["id"]), loc(k, "title", lang, W, False), path_html(k, ds, lang=lang), e(summary_line(k, ds, lang))) for k in kids)))
     o.append(next_link("known", W) + "</section>")
     # 2 what is known
     s2 = W["s2"]
     o.append('<section class="st" id="known" aria-labelledby="h-known"><p class="st-n">2</p><h2 id="h-known">%s</h2><p class="muted">%s</p><ul class="facts2">%s</ul>' % (
-        e(W["stations"]["known"]["name"]), e(s2["lead"]), "".join(fact_card(f, W, lang) for f in d["facts"])))
+        e(W["stations"]["known"]["name"]), e(s2["lead"] if d["facts"] else ("No facts listed yet." if lang == "en" else "هنوز داده‌ای ثبت نشده است.")), "".join(fact_card(f, W, lang) for f in d["facts"])))
     unk = d.get("unknown") or []
     o.append('<h3 class="sub">%s</h3>' % e(s2["unknown_h"]))
     if unk:
@@ -726,9 +1027,11 @@ def page(d, projs, bugs, rows=(), ds=(), lang="en"):
     # 4 proposals
     s4 = W["s4"]
     o.append('<section class="st" id="proposals" aria-labelledby="h-proposals"><p class="st-n">4</p><h2 id="h-proposals">%s</h2><p class="muted">%s</p>' % (e(W["stations"]["proposals"]["name"]), e(s4["lead"])))
+    if tree:
+        o.append(tree.proposals(d, lang, 3 if organized else None))
     if props:
         o.append('<ul class="props2">%s</ul><p class="ainote">%s</p>' % ("".join(proposal_card(pr, projs[pr["slug"]], W, lang, stids) for pr in props), e(s4["note"])))
-    else:
+    elif not tree or not tree.answers[pid]:
         o.append('<p class="muted">%s</p>' % e(s4["none"]))
     o.append('<p class="muted">%s <a href="%s">%s ›</a></p>' % (e(s4["write_closed"]), e(s4["write_url"]), e(s4["write_link"])))
     o.append(next_link("results", W) + "</section>")
@@ -756,7 +1059,7 @@ def page(d, projs, bugs, rows=(), ds=(), lang="en"):
         ow = [x.lower() for x in ow] if lang == "en" else ow
         o.append('<p>%s</p><dl class="who"><dt>%s</dt><dd>%s%s</dd><dt>%s</dt><dd>%s</dd></dl><p class="ainote"><a href="%s">%s</a></p>' % (
             e(s5["answer_none"].format(words=", ".join(ow[:-1]) + " " + s5["or"] + " " + ow[-1])), e(s5["owner"]),
-            e(role), "", e(s5["date"]), e(s5["not_set"] if d["answer_by"] == "not set yet" else d["answer_by"]), e(s5["taiwan_url"]), e(s5["taiwan"])))
+            e("The founder" if role == "The maintainer of OSOS" else role), "", e(s5["date"]), e(s5["not_set"] if d["answer_by"] == "not set yet" else d["answer_by"]), e(s5["taiwan_url"]), e(s5["taiwan"])))
     if d.get("case") and lang == "en":
         o.append('<div class="slot" data-slot="say" data-project="%s" data-part="problem-%s"></div>' % (e(d["case"]), e(pid)))
     o.append("</section></div></div>")
@@ -840,19 +1143,49 @@ def build(dist):
     ds = [d for _, d in problems()]
     import project_pages as pp
     rows = pp.build_rows(dist)[0]
+    tree = Tree(ds, rows)
+    live = live_list(ds)
+    project_needs(dist, tree)
+    preview_dir = Path(dist, "en/problems-preview")
+    preview_dir.mkdir(parents=True, exist_ok=True)
+    (preview_dir / "index.html").write_text(preview(tree))
+    for ext in ("css", "js"):
+        shutil.copy(Path(ROOT, "site/problems/preview." + ext), Path(dist, "en/_app/problems-preview." + ext))
     for lang in ("en", "fa"):
+        page_ds, page_tree = ds, tree
+        organized = False
+        if lang == "en" and os.environ.get("OSOS_SCALE_LIVE") == "1":
+            import idea_map
+            organized = idea_map.placement_enabled()
+        if organized:
+            # Match ORG-01 in the station counts and child links as well as
+            # the SCALE-LIVE breadcrumb. Leave the comparison page intact.
+            page_ds = [dict(d) for d in ds]
+            for d in page_ds:
+                if d.get("level") == "world" and d.get("parent") in ROOTS:
+                    del d["parent"]
+            page_tree = Tree(page_ds, rows)
         out = os.path.join(dist, lang, "problems")
         shutil.rmtree(out, ignore_errors=True)
         os.makedirs(out)
         with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
-            f.write(index_page(ds, projs, rows, lang))
-        for d in ds:
+            f.write(index_page(live, projs, rows, lang))
+        for d in page_ds:
             os.makedirs(os.path.join(out, d["id"]))
             with open(os.path.join(out, d["id"], "index.html"), "w", encoding="utf-8") as f:
-                f.write(page(d, projs, bugs, rows, ds, lang))
+                f.write(page(d, projs, bugs, rows, page_ds, lang, page_tree, organized))
+            for alias in d.get("aliases", []):
+                path = Path(out, alias)
+                path.mkdir()
+                (path / "index.html").write_text(redirect(f'/{lang}/problems/{d["id"]}/', d["title"]))
+        for key, idea in tree.bank["ideas"].items():
+            if idea.get("redirects_from"):
+                path = Path(out, idea["redirects_from"])
+                path.mkdir()
+                (path / "index.html").write_text(redirect(idea_url(key, lang), idea["title"]))
     out = os.path.join(dist, "en/problems")
     counts = {}
-    for d in ds:
+    for d in live:
         ms = messages(d["id"])
         counts[d["id"]] = {"title": d["title"], "url": "/en/problems/%s/" % d["id"], "metoo": sum(1 for m in ms if m["kind"] == "metoo"),
                            "simulated": sum(1 for m in ms if m["kind"] == "metoo" and m["simulated"])}

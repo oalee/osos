@@ -1,0 +1,5011 @@
+- number: 291
+  state: closed
+  id: A11Y-01
+  title: Keyboard navigation
+  goal: Review accessible navigation.
+  why: Readers use different input methods.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Test keyboard paths.
+  owner: codex
+  area: learn
+  kind: build
+- number: 292
+  state: closed
+  id: A11Y-02
+  title: Control names
+  goal: Improve accessible controls.
+  why: Screen readers need meaningful names.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Check labels and focus order.
+  owner: codex
+  area: learn
+  kind: build
+- number: 293
+  state: closed
+  id: A11Y-03
+  title: Accessibility regression checks
+  goal: Recheck accessibility after updates.
+  why: New pages can reintroduce barriers.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Exercise navigation across updated screens.
+  owner: codex
+  area: learn
+  kind: build
+- number: 197
+  state: closed
+  id: ACC-AUDIT
+  title: Account review
+  goal: Review the account journey.
+  why: Personal actions should stay private.
+  milestone: Step 1
+  status: done
+  links:
+  - I-070
+  - docs/design/contributor-path.md
+  done-when: Check role boundaries and stale sessions.
+  owner: codex
+  area: contribute
+  kind: design
+- number: 196
+  state: closed
+  id: ACCOUNTS-01
+  title: Personal account controls
+  goal: Build personal account controls.
+  why: Contributors need continuity.
+  milestone: Step 1
+  status: done
+  links:
+  - I-070
+  - docs/design/contributor-path.md
+  done-when: Test registration and member access.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 42
+  state: open
+  id: AGENT-PILOT
+  title: Choose when a personal agent can help
+  goal: Give a member control over which material an assistant may use.
+  why: Sharing unpublished text has lasting consequences.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - D-038
+  - docs/design/opening-plan.md
+  done-when: Define scope, expiry, quotas and audit rules for mcp_agent.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 41
+  state: open
+  id: AI-PILOT
+  title: Set rules for AI review and drafts
+  goal: Keep responsibility for final wording and evidence with a person.
+  why: Machine suggestions require human evidence checks.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - D-038
+  - docs/design/opening-plan.md
+  done-when: Decide audience, consent, cost ceiling and reviewer for ai_review and assistant_drafts separately.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 161
+  state: closed
+  id: AI-REVIEW
+  title: AI review prototype
+  goal: Offer labelled first-pass review.
+  why: Automated comments need human judgement.
+  milestone: Step 6
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Test a local example with spending disabled.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 186
+  state: closed
+  id: AUDIT-FIX-1
+  title: Contribution entry repairs
+  goal: Repair the first set of contribution gaps.
+  why: Entry controls hid available actions.
+  milestone: Step 1
+  status: done
+  links:
+  - I-070
+  - docs/design/contributor-path.md
+  done-when: Recheck the affected paths.
+  owner: codex
+  area: contribute
+  kind: fix
+- number: 187
+  state: closed
+  id: AUDIT-FIX-2
+  title: Returning contributor fixes
+  goal: Correct follow-up contribution gaps.
+  why: Returning contributors need accurate status.
+  milestone: Step 1
+  status: done
+  links:
+  - I-070
+  - docs/design/contributor-path.md
+  done-when: Verify updated controls and wording.
+  owner: codex
+  area: contribute
+  kind: fix
+- number: 106
+  state: closed
+  id: BACKUP-01
+  title: Backup evidence
+  goal: Automate backup evidence.
+  why: Restore coverage changes over time.
+  milestone: Step 6
+  status: done
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: Check archived state against required components.
+  owner: codex
+  area: infra
+  kind: build
+- number: 135
+  state: closed
+  id: BLAME-01
+  title: Paragraph authorship
+  goal: Trace paragraph authorship.
+  why: Readers need evidence for credit.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Associate wording with revision history.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 3
+  state: open
+  id: BOARD-DISCUSS
+  title: Connect board issues to record discussions
+  goal: Give each approved platform task a route back to its public discussion.
+  why: Contributors need somewhere to pick up work.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - I-072
+  - docs/design/open-board.md
+  done-when: After moderated comments open each participating issue links to its record thread.
+  owner: author
+  area: infra
+  kind: decision
+- number: 2
+  state: open
+  id: BOARD-RELEASE
+  title: Open the board on Forgejo
+  goal: Make the reviewed queue readable by anyone and reconcile changes at release time.
+  why: Readers need a place to follow development.
+  milestone: Step 6
+  status: ready
+  links:
+  - I-072
+  - docs/design/open-board.md
+  done-when: Verify five columns and one card per task then export at every release.
+  owner: claude
+  area: infra
+  kind: build
+- number: 115
+  state: closed
+  id: BUGHUNT-01
+  title: Reader and release review
+  goal: Review release and reader workflows.
+  why: Failures can cross components.
+  milestone: Step 6
+  status: done
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: Hand over reproducible findings and limits.
+  owner: codex
+  area: infra
+  kind: rehearse
+- number: 64
+  state: open
+  id: BUGHUNT-02
+  title: Account for gaps in the editor review
+  goal: Identify which assurances still need human review.
+  why: The first review covered only part of the editor.
+  milestone: Step 6
+  status: in-review
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: Review the recorded limits and assign remaining assurance work before widening access.
+  owner: claude
+  area: infra
+  kind: design
+- number: 144
+  state: closed
+  id: C14
+  title: Paragraph history
+  goal: Show a paragraph trail.
+  why: A passage can move across revisions.
+  milestone: Step 2
+  status: done
+  links:
+  - I-067
+  - docs/design/collaboration-layer.md
+  done-when: Follow wording through earlier versions.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 157
+  state: closed
+  id: C16
+  title: Farsi room and Git guide
+  goal: Prepare the Farsi text room and English Git guide.
+  why: Different writing tools need a shared explanation.
+  milestone: Step 6
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Plain text access is gated and the guide maps copies to Git actions.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 145
+  state: closed
+  id: C20+C21
+  title: Shared carets and sentence decisions
+  goal: Show shared carets and allow partial decisions.
+  why: Editors need precision within paragraphs.
+  milestone: Step 2
+  status: done
+  links:
+  - I-067
+  - docs/design/collaboration-layer.md
+  done-when: Check cursor alignment and sentence selection.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 162
+  state: closed
+  id: C23
+  title: External alert adapter
+  goal: Prepare an external alert adapter.
+  why: Duplicate notices frustrate contributors.
+  milestone: Step 6
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: A fake outbox removes repeated messages.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 146
+  state: closed
+  id: C24+CJ-15
+  title: Section review and workload limits
+  goal: Limit section review and measure workload.
+  why: Delegation needs boundaries and capacity controls.
+  milestone: Step 2
+  status: done
+  links:
+  - I-067
+  - docs/design/collaboration-layer.md
+  done-when: Check section grants and aggregate intake limits.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 163
+  state: closed
+  id: C25
+  title: Forge activity bridge
+  goal: Prepare a one-way forge bridge.
+  why: Developers need the same approved outcomes.
+  milestone: Step 6
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Test a sanitized release through a fake transport.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 62
+  state: open
+  id: CHALLENGES
+  title: Assign independent review of disputed claims
+  goal: Keep final judgement independent of the disputed work.
+  why: Authors may have a stake in a contested conclusion.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: Name a human reviewer for challenges and specify when policy needs a second decision.
+  owner: author
+  area: infra
+  kind: decision
+- number: 166
+  state: closed
+  id: CJ-01
+  title: Private contribution index
+  goal: Index pending contributions privately.
+  why: Reviewers need one inventory.
+  milestone: Step 4
+  status: done
+  links:
+  - D-038
+  - docs/design/contribution-journeys.md
+  done-when: Restrict results to authorized reviewers.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 167
+  state: closed
+  id: CJ-02+07
+  title: Receipt status wording
+  goal: Explain contribution status safely.
+  why: A receipt should make a reliable promise.
+  milestone: Step 4
+  status: done
+  links:
+  - D-038
+  - docs/design/contribution-journeys.md
+  done-when: Check status wording and safe outcomes.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 168
+  state: closed
+  id: CJ-03+04
+  title: Contribution choices and forms
+  goal: Route contributions to the right form.
+  why: Different reports need different evidence.
+  milestone: Step 4
+  status: done
+  links:
+  - D-038
+  - docs/design/contribution-journeys.md
+  done-when: Show six entry choices and validate notes.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 169
+  state: closed
+  id: CJ-05+06
+  title: Scheduled decisions
+  goal: Review submissions and batch replies.
+  why: Senders need predictable decisions.
+  milestone: Step 4
+  status: done
+  links:
+  - D-038
+  - docs/design/contribution-journeys.md
+  done-when: Test scheduled outcomes and undo.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 171
+  state: closed
+  id: CJ-12+16
+  title: Source checks and shared drafts
+  goal: Connect source checks and invited writing.
+  why: Writers need a precise reference.
+  milestone: Step 4
+  status: done
+  links:
+  - D-038
+  - docs/design/contribution-journeys.md
+  done-when: Anchor checks and limit editing to granted sections.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 310
+  state: open
+  id: CJ-13
+  title: Sentence translation review
+  goal: Review the sentence translation workflow.
+  why: Parallel text needs a fluent checker.
+  milestone: Step 4
+  status: waiting-author
+  links:
+  - D-038
+  - docs/design/contribution-journeys.md
+  done-when: On resumption compare source and Farsi sentences and track approval of changes.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 204
+  state: closed
+  id: CJ-14
+  title: Private task reservations
+  goal: Reserve a developer task privately.
+  why: Two contributors may start the same change.
+  milestone: Step 1
+  status: done
+  links:
+  - I-070
+  - docs/design/contributor-path.md
+  done-when: A quiet reservation expires after fourteen days.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 172
+  state: closed
+  id: CJ-17+18
+  title: Structured research reports
+  goal: Collect review and reproduction reports.
+  why: Research claims need independent checks.
+  milestone: Step 4
+  status: done
+  links:
+  - D-038
+  - docs/design/contribution-journeys.md
+  done-when: Verify structured findings against versions.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 173
+  state: closed
+  id: CJ-19
+  title: Human confirmation for drafts
+  goal: Require confirmation of assistant drafts.
+  why: Software must not send on behalf of a person.
+  milestone: Step 4
+  status: done
+  links:
+  - D-038
+  - docs/design/contribution-journeys.md
+  done-when: Only a human can confirm a submission.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 174
+  state: closed
+  id: CJ-20
+  title: Safety queue and appeals
+  goal: Build a private safety queue.
+  why: Moderation decisions need recourse.
+  milestone: Step 4
+  status: done
+  links:
+  - D-038
+  - docs/design/contribution-journeys.md
+  done-when: Test reversible holds and independent appeals.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 175
+  state: closed
+  id: CJ-21
+  title: Volunteer offers
+  goal: Accept private offers of help in fixtures.
+  why: Volunteer contact needs protection.
+  milestone: Step 4
+  status: done
+  links:
+  - D-038
+  - docs/design/contribution-journeys.md
+  done-when: Keep offers out of public output.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 176
+  state: closed
+  id: CJ-22
+  title: Design feedback intake
+  goal: Collect design feedback safely.
+  why: Journey tests may include private evidence.
+  milestone: Step 4
+  status: done
+  links:
+  - D-038
+  - docs/design/contribution-journeys.md
+  done-when: Check review and attachment handling.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 177
+  state: closed
+  id: CJ-23
+  title: Recipient checks before delivery
+  goal: Recheck recipients of external alerts.
+  why: An old alert can outlive a grant.
+  milestone: Step 4
+  status: done
+  links:
+  - D-038
+  - docs/design/contribution-journeys.md
+  done-when: Deny delivery after access changes.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 308
+  state: open
+  id: CJ-DELEGATE
+  title: Maintainer authority
+  goal: Set the boundary for maintainer decisions.
+  why: A large queue needs accountable delegation.
+  milestone: Step 4
+  status: waiting-author
+  links:
+  - D-038
+  - docs/design/contribution-journeys.md
+  done-when: Define training, permitted decisions and a period to reopen them.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 309
+  state: open
+  id: CJ-MONEY
+  title: Financial offers
+  goal: Decide whether financial offers belong on OSOS.
+  why: Payments carry costs and identity obligations.
+  milestone: Step 4
+  status: waiting-author
+  links:
+  - D-038
+  - docs/design/contribution-journeys.md
+  done-when: Keep collection closed until a channel and responsible person are approved.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 170
+  state: closed
+  id: CJ-P1
+  title: Personal contribution queue
+  goal: Extend the personal contributions queue.
+  why: People can lose track of sent work.
+  milestone: Step 4
+  status: done
+  links:
+  - D-038
+  - docs/design/contribution-journeys.md
+  done-when: Exercise receipt claims and grouped decisions.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 307
+  state: open
+  id: CJ-RECEIPTS
+  title: Contributions without signup
+  goal: Decide which small acts can use a receipt alone.
+  why: Registration can deter a first report.
+  milestone: Step 4
+  status: waiting-author
+  links:
+  - D-038
+  - docs/design/contribution-journeys.md
+  done-when: Specify guest eligibility, intake order and a second look after decline.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 198
+  state: closed
+  id: CLAIM-NAME
+  title: Public name ownership
+  goal: Connect a chosen name to contributions.
+  why: Attribution needs continuity.
+  milestone: Step 1
+  status: done
+  links:
+  - I-070
+  - docs/design/contributor-path.md
+  done-when: Verify name ownership before linking.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 7
+  state: open
+  id: CLASSROOM-LAB
+  title: Choose how to describe the classroom and lab
+  goal: Agree how learning and research meet on one record.
+  why: People can learn and check the same claim without choosing a permanent role.
+  milestone: Organize at scale
+  status: waiting-author
+  links:
+  - I-071
+  - docs/design/landing-preview.md
+  done-when: Decide whether the metaphor fits what learners and researchers can do today.
+  owner: author
+  area: learn
+  kind: decision
+- number: 9
+  state: closed
+  id: CLASSROOM-LAB-REVIEW
+  title: Compare two independent readings of the learner and researcher paths
+  goal: Check the proposed wording against what visitors can actually do.
+  why: Promises about teaching need evidence.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-071
+  - docs/design/landing-preview.md
+  done-when: Compare both analyses against Learn, the paper and the film and identify the missing test.
+  owner: codex
+  area: learn
+  kind: design
+- number: 138
+  state: closed
+  id: COLLAB-P0A
+  title: Private work inbox
+  goal: Build the private work inbox.
+  why: Reviewers need one entry point.
+  milestone: Step 2
+  status: done
+  links:
+  - I-067
+  - docs/design/collaboration-layer.md
+  done-when: List authorized waiting work.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 139
+  state: closed
+  id: COLLAB-P0B
+  title: Return links to passages
+  goal: Resume work at its source.
+  why: An inbox link should lead to the relevant passage.
+  milestone: Step 2
+  status: done
+  links:
+  - I-067
+  - docs/design/collaboration-layer.md
+  done-when: Test role-aware jumps and replies.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 140
+  state: closed
+  id: COLLAB-P1A
+  title: Paper assignments and restoration
+  goal: Track paper work and restoration.
+  why: A change should explain what it addresses.
+  milestone: Step 2
+  status: done
+  links:
+  - I-067
+  - docs/design/collaboration-layer.md
+  done-when: Test assignments, links and paragraph restoration.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 141
+  state: closed
+  id: COLLAB-P1B
+  title: Review and release states
+  goal: Build review sessions and release checks.
+  why: Accepted text may still await publication.
+  milestone: Step 2
+  status: done
+  links:
+  - I-067
+  - docs/design/collaboration-layer.md
+  done-when: Exercise sequential review and publication state.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 142
+  state: closed
+  id: COLLAB-P1C
+  title: Paper invitations
+  goal: Manage invitations per paper.
+  why: Owners need to withdraw access.
+  milestone: Step 2
+  status: done
+  links:
+  - I-067
+  - docs/design/collaboration-layer.md
+  done-when: Verify limited grants and revocation.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 137
+  state: closed
+  id: COLLABAUDIT
+  title: Collaboration audit
+  goal: Audit collaborative writing.
+  why: The first editor paths needed independent review.
+  milestone: Step 2
+  status: done
+  links:
+  - I-067
+  - docs/design/collaboration-layer.md
+  done-when: Document gaps and exercise invited discussions.
+  owner: codex
+  area: contribute
+  kind: design
+- number: 206
+  state: closed
+  id: COMMENT-FIX
+  title: Comment anchors
+  goal: Repair paragraph discussion controls.
+  why: Readers need a stable comment anchor.
+  milestone: Step 3
+  status: done
+  links:
+  - I-067
+  - docs/design/editor-ux-review.md
+  done-when: Test a reply on the correct paragraph.
+  owner: codex
+  area: contribute
+  kind: fix
+- number: 182
+  state: closed
+  id: CONTRIB-02
+  title: Contributor entry links
+  goal: Clarify how to contribute.
+  why: Visitors need a starting point.
+  milestone: Step 1
+  status: done
+  links:
+  - I-070
+  - docs/design/contributor-path.md
+  done-when: Check links from the contribution page.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 185
+  state: closed
+  id: CONTRIB-AUDIT
+  title: First contribution audit
+  goal: Audit the full contribution path.
+  why: Descriptions can drift from available tools.
+  milestone: Step 1
+  status: done
+  links:
+  - I-070
+  - docs/design/contributor-path.md
+  done-when: List reproducible breaks.
+  owner: codex
+  area: contribute
+  kind: design
+- number: 189
+  state: closed
+  id: CONTRIB-AUDIT-2
+  title: Second contribution audit
+  goal: Repeat the contribution audit.
+  why: New options changed available paths.
+  milestone: Step 1
+  status: done
+  links:
+  - I-070
+  - docs/design/contributor-path.md
+  done-when: Document remaining barriers.
+  owner: codex
+  area: contribute
+  kind: design
+- number: 178
+  state: closed
+  id: CONTRIB-KINDS
+  title: Additional note types
+  goal: Prepare additional submission types.
+  why: Data, resources and assisted contributions differ.
+  milestone: Step 4
+  status: done
+  links:
+  - D-038
+  - docs/design/contribution-journeys.md
+  done-when: Exercise consent and evidence rules.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 183
+  state: closed
+  id: CONTRIB-MATRIX
+  title: Roles and actions
+  goal: Map contributor roles and actions.
+  why: Available actions vary by role.
+  milestone: Step 1
+  status: done
+  links:
+  - I-070
+  - docs/design/contributor-path.md
+  done-when: Compare role and access combinations.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 194
+  state: closed
+  id: CONTRIB-TRIM
+  title: Shorter contribution page
+  goal: Lead with the open contribution route.
+  why: Closed options crowded the page.
+  milestone: Step 1
+  status: done
+  links:
+  - I-070
+  - docs/design/contributor-path.md
+  done-when: Keep other paths available behind details.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 190
+  state: closed
+  id: CONTRIB-WALK-3
+  title: First submission walkthrough
+  goal: Walk the first contribution again.
+  why: A visitor may lack prior context.
+  milestone: Step 1
+  status: done
+  links:
+  - I-070
+  - docs/design/contributor-path.md
+  done-when: Test entry through submission.
+  owner: codex
+  area: contribute
+  kind: rehearse
+- number: 191
+  state: closed
+  id: CONTRIB-WALK-4
+  title: Returning contributor walkthrough
+  goal: Walk the return journey.
+  why: Revisions need a clear next action.
+  milestone: Step 1
+  status: done
+  links:
+  - I-070
+  - docs/design/contributor-path.md
+  done-when: Test the return to pending work.
+  owner: codex
+  area: contribute
+  kind: rehearse
+- number: 296
+  state: closed
+  id: COPY-PASS
+  title: Public terminology
+  goal: Simplify public wording.
+  why: Internal terms distract newcomers.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Check revised labels in context.
+  owner: codex
+  area: learn
+  kind: build
+- number: 294
+  state: closed
+  id: DARK-PASS
+  title: Dark theme legibility
+  goal: Check the dark theme.
+  why: Readers need legible text in both themes.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Verify contrast on key screens.
+  owner: codex
+  area: learn
+  kind: build
+- number: 29
+  state: open
+  id: DATA-OFFERS
+  title: Decide how to accept data
+  goal: Make offered data usable and safe to share.
+  why: Reuse needs evidence of origin and rights.
+  milestone: Step 4
+  status: waiting-author
+  links:
+  - D-038
+  - docs/design/opening-plan.md
+  done-when: Set source, consent and licence checks for data before intake.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 149
+  state: closed
+  id: DECIDE-ONE
+  title: One decision form
+  goal: Unify decision forms.
+  why: Reviewers should recognize available actions.
+  milestone: Step 2
+  status: done
+  links:
+  - I-067
+  - docs/design/collaboration-layer.md
+  done-when: Use consistent decisions across work queues.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 282
+  state: closed
+  id: DECISIONS-UX
+  title: Decision history
+  goal: Improve decision browsing.
+  why: Readers need to trace reasons.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Check access to decisions and history.
+  owner: codex
+  area: learn
+  kind: build
+- number: 40
+  state: open
+  id: DELIVERY
+  title: Set limits for external alerts
+  goal: Ensure that only consenting recipients receive updates.
+  why: An alert can reveal private participation.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - D-038
+  - docs/design/opening-plan.md
+  done-when: Choose consent, cancellation, provider and budget before notifications, email_digest or outside_delivery.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 201
+  state: closed
+  id: DEV-01
+  title: Developer task list
+  goal: List developer tasks.
+  why: Developers need a way to find work.
+  milestone: Step 1
+  status: done
+  links:
+  - I-070
+  - docs/design/contributor-path.md
+  done-when: Index tasks and check search.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 202
+  state: closed
+  id: DEV-GUIDE
+  title: Developer guide
+  goal: Explain developer contributions.
+  why: Local work and approval are separate steps.
+  milestone: Step 1
+  status: done
+  links:
+  - I-070
+  - docs/design/contributor-path.md
+  done-when: Document available submission routes.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 180
+  state: closed
+  id: DISCUSS
+  title: Moderated record discussion
+  goal: Prepare moderated discussion under records.
+  why: Questions need context.
+  milestone: Step 4
+  status: done
+  links:
+  - D-038
+  - docs/design/contribution-journeys.md
+  done-when: Check moderation with public intake closed.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 38
+  state: open
+  id: DISCUSSION-PILOT
+  title: Choose where public discussion belongs
+  goal: Offer a place to raise doubts where a person can answer.
+  why: A moderated question should end with an answer or action.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - D-038
+  - docs/design/opening-plan.md
+  done-when: Choose threads under records or a general forum and staff moderation before public_discussion or open
+    writing.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 118
+  state: closed
+  id: DOCS-DAY
+  title: Operating notes
+  goal: Update operating notes.
+  why: New switches affect user journeys.
+  milestone: Step 6
+  status: done
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: Reconcile documented settings with implementation.
+  owner: codex
+  area: infra
+  kind: design
+- number: 117
+  state: closed
+  id: DOCS-SYSTEM
+  title: System documentation
+  goal: Refresh system documentation.
+  why: Old descriptions overstate live features.
+  milestone: Step 6
+  status: done
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: Separate available work from planned access.
+  owner: codex
+  area: infra
+  kind: design
+- number: 91
+  state: closed
+  id: DOORS-FIX
+  title: Renamed problem links
+  goal: Preserve old problem addresses.
+  why: Renamed problems broke incoming links.
+  milestone: Step 6
+  status: done
+  links:
+  - I-072
+  - docs/system/02-infrastructure.md
+  done-when: Older entries resolve and pass the page index check.
+  owner: claude
+  area: release
+  kind: fix
+- number: 213
+  state: closed
+  id: E2E-01
+  title: Connected reader and editor test
+  goal: Build a full journey test.
+  why: Separate checks miss broken transitions.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/opening-plan.md
+  done-when: Connect reader and editor steps in a fixture.
+  owner: codex
+  area: release
+  kind: rehearse
+- number: 214
+  state: closed
+  id: E2E-JOURNEY
+  title: Opening journey automation
+  goal: Automate the opening journey.
+  why: Each opening needs a repeatable check.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/opening-plan.md
+  done-when: Test signup through a proposed change.
+  owner: codex
+  area: release
+  kind: rehearse
+- number: 215
+  state: closed
+  id: E2E-KEYS
+  title: Keyboard review tests
+  goal: Check keyboard review actions.
+  why: Focus changes can swallow shortcuts.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/opening-plan.md
+  done-when: Verify actions after confirmation.
+  owner: codex
+  area: release
+  kind: rehearse
+- number: 216
+  state: closed
+  id: E2E-STEP2
+  title: Review focus restoration
+  goal: Test the focused review journey.
+  why: The next proposal must restore controls.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/opening-plan.md
+  done-when: Check keyboard focus and the review queue.
+  owner: codex
+  area: release
+  kind: rehearse
+- number: 217
+  state: closed
+  id: E2E-STEP4
+  title: Report sign-in continuity
+  goal: Test the signed-in report journey.
+  why: A sign-in may lose the cited paragraph.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/opening-plan.md
+  done-when: Preserve the target through receipt creation.
+  owner: codex
+  area: release
+  kind: rehearse
+- number: 218
+  state: closed
+  id: E2E-STEP5
+  title: Following without inbox access
+  goal: Test returning to followed work.
+  why: Following should work without an inbox.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/opening-plan.md
+  done-when: Verify the fallback navigation.
+  owner: codex
+  area: release
+  kind: rehearse
+- number: 325
+  state: closed
+  id: EDITOR-GIT
+  title: Paper versions in Git
+  goal: Keep versions and authorship beside the text.
+  why: Readers need a readable change record.
+  milestone: Step 1
+  status: done
+  links:
+  - I-067
+  - docs/design/collaboration-layer.md
+  done-when: Trace wording and publish a named paper version in fixtures.
+  owner: claude
+  area: contribute
+  kind: build
+- number: 209
+  state: closed
+  id: EDITOR-UX
+  title: Editor usability review
+  goal: Review editor usability.
+  why: Long writing sessions expose friction.
+  milestone: Step 3
+  status: done
+  links:
+  - I-067
+  - docs/design/editor-ux-review.md
+  done-when: Document the main obstacles.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 210
+  state: closed
+  id: EDITOR-UX-2
+  title: Editor controls
+  goal: Simplify the editor after review.
+  why: Common actions were hard to find.
+  milestone: Step 3
+  status: done
+  links:
+  - I-067
+  - docs/design/editor-ux-review.md
+  done-when: Recheck changed controls.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 179
+  state: closed
+  id: ERR-PILOT
+  title: Member error reports
+  goal: Build a member error pilot.
+  why: Corrections need a verifiable outcome.
+  milestone: Step 4
+  status: done
+  links:
+  - D-038
+  - docs/design/contribution-journeys.md
+  done-when: Test a private receipt and a confirmed public fix.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 252
+  state: closed
+  id: FA-QA-01
+  title: First Farsi review
+  goal: Check Farsi learning material.
+  why: Translation gaps impede understanding.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-073
+  - docs/design/learn-ux.md
+  done-when: Record reviewed entries and gaps.
+  owner: codex
+  area: learn
+  kind: build
+- number: 253
+  state: closed
+  id: FA-QA-02
+  title: Second Farsi review
+  goal: Complete the follow-up language checks.
+  why: New entries need consistency.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-073
+  - docs/design/learn-ux.md
+  done-when: Verify the revised set.
+  owner: codex
+  area: learn
+  kind: build
+- number: 94
+  state: closed
+  id: FAILOVER-01
+  title: Builder queue and handoff
+  goal: Keep a queue and structured handoff.
+  why: A builder may stop before delivery.
+  milestone: Step 6
+  status: done
+  links:
+  - I-072
+  - docs/system/02-infrastructure.md
+  done-when: Offline checks cover pausing and resuming a task.
+  owner: codex
+  area: release
+  kind: build
+- number: 254
+  state: closed
+  id: FAQ-FA-01
+  title: Common questions in Farsi
+  goal: Improve common questions in Farsi.
+  why: Readers need help in their language.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-073
+  - docs/design/learn-ux.md
+  done-when: Check translated answers.
+  owner: codex
+  area: learn
+  kind: build
+- number: 154
+  state: closed
+  id: FEEDS-01
+  title: Public feeds
+  goal: Publish feeds for readers.
+  why: Readers need updates without membership.
+  milestone: Step 5
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Verify feeds against public records.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 192
+  state: closed
+  id: FIRST-CONTRIB
+  title: First available action
+  goal: Simplify the first contribution.
+  why: Too many choices hide the open route.
+  milestone: Step 1
+  status: done
+  links:
+  - I-070
+  - docs/design/contributor-path.md
+  done-when: Identify one available action.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 56
+  state: open
+  id: FIRST-LOOK
+  title: Staff screening and independent appeals
+  goal: Ensure that no participant has to judge an appeal against their own action.
+  why: A growing queue needs accountability beyond one reviewer.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - I-072
+  - docs/system/01-subsystems.md
+  done-when: Name a moderator, backup and independent appeal reviewer with targets for response and closure.
+  owner: author
+  area: infra
+  kind: decision
+- number: 193
+  state: closed
+  id: FIRST-TASKS
+  title: Starter tasks with evidence
+  goal: Offer concrete starting tasks.
+  why: Readers need evidence to inspect.
+  milestone: Step 1
+  status: done
+  links:
+  - I-070
+  - docs/design/contributor-path.md
+  done-when: Link suggestions to candidate passages.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 243
+  state: closed
+  id: FIX-01
+  title: Repeated paper status
+  goal: Remove repeated paper status wording.
+  why: Duplicate labels distracted readers.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/paper-reading.md
+  done-when: Preserve one accurate status.
+  owner: codex
+  area: learn
+  kind: fix
+- number: 153
+  state: closed
+  id: FOLLOW-01
+  title: Private following
+  goal: Allow private following.
+  why: Readers want to return after changes.
+  milestone: Step 5
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Test follow and unfollow without public disclosure.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 150
+  state: closed
+  id: FOR-YOU-NAV
+  title: Personal work navigation
+  goal: Complete personal work navigation.
+  why: Pending items span multiple screens.
+  milestone: Step 2
+  status: done
+  links:
+  - I-067
+  - docs/design/collaboration-layer.md
+  done-when: Link each available queue from one place.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 287
+  state: closed
+  id: FORGE-UX
+  title: Forge navigation
+  goal: Connect the forge to OSOS.
+  why: Visitors need a route back from code.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Check repository navigation.
+  owner: codex
+  area: learn
+  kind: build
+- number: 152
+  state: closed
+  id: FORK-TREE
+  title: Paper family tree
+  goal: Show the family of a paper.
+  why: Related copies can be hard to find.
+  milestone: Step 5
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Display only cleared relationships.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 119
+  state: closed
+  id: FP-01+02
+  title: Copy after signup
+  goal: Preserve copy intent through registration.
+  why: Signing in used to interrupt a contribution.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Return to the requested copy after joining.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 120
+  state: closed
+  id: FP-03+04+12
+  title: Numbered proposal rounds
+  goal: Number proposals and revisions.
+  why: A contributor needs one stable reference.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Returned work keeps its number and inbox state.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 143
+  state: closed
+  id: FP-05+C8
+  title: Proposal checks and mentions
+  goal: Check proposals and deliver mentions.
+  why: Reviewers need evidence and relevant alerts.
+  milestone: Step 2
+  status: done
+  links:
+  - I-067
+  - docs/design/collaboration-layer.md
+  done-when: Only eligible colleagues receive mentions on the paper.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 121
+  state: closed
+  id: FP-06
+  title: Private copy updates
+  goal: Update a private copy.
+  why: The original paper may change during editing.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Compare three versions and allow undo.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 151
+  state: closed
+  id: FP-07+08+09
+  title: Public copies and attribution
+  goal: Compare, credit and branch from public copies.
+  why: A new paper should preserve its origin.
+  milestone: Step 5
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Test opt-in snapshots, comparison and independent attribution.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 155
+  state: closed
+  id: FP-10+11
+  title: Private patch submission
+  goal: Submit a platform patch with a single-use code.
+  why: Developers need a private review path.
+  milestone: Step 6
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Verify submission and prevent code reuse.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 122
+  state: closed
+  id: FP-14
+  title: Full browser rehearsal
+  goal: Walk the contribution journey in a browser.
+  why: Separate controls must work together.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Verify the round trip in both themes and widths.
+  owner: claude
+  area: contribute
+  kind: rehearse
+- number: 156
+  state: closed
+  id: FP-20
+  title: Git proposal adapter
+  goal: Route proposed Git changes into review.
+  why: Pushing code should not confer approval.
+  milestone: Step 6
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Exercise a disposable proposal adapter.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 184
+  state: closed
+  id: GAPS-01
+  title: Missing contributor steps
+  goal: Identify missing contributor steps.
+  why: Partial paths can strand a newcomer.
+  milestone: Step 1
+  status: done
+  links:
+  - I-070
+  - docs/design/contributor-path.md
+  done-when: Report gaps and priorities.
+  owner: codex
+  area: contribute
+  kind: design
+- number: 44
+  state: open
+  id: GIT-PILOT
+  title: Decide whether to connect personal repositories
+  goal: Keep a personal repository separate from an approved proposal.
+  why: A mistaken binding can expose private work.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - D-038
+  - docs/design/opening-plan.md
+  done-when: Confirm ownership, disconnection and limits before git_sync and verify git_guide instructions separately.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 158
+  state: closed
+  id: GIT-SYNC
+  title: Git updates for private copies
+  goal: Bring private Git edits into a copy.
+  why: Researchers use local tools.
+  milestone: Step 6
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Compare changes before a separate proposal.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 4
+  state: open
+  id: GITHUB-HISTORY
+  title: Decide whether to rewrite GitHub history
+  goal: Choose how to restore the secondary mirror without losing the audit trail.
+  why: Malformed historical trees block updates to the second public mirror.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: Record approval or refusal with a plan for old references and a verified recovery copy.
+  owner: author
+  area: release
+  kind: decision
+- number: 67
+  state: open
+  id: GOVERNANCE
+  title: Choose how people decide about OSOS
+  goal: Give affected people a visible route to challenge a platform decision.
+  why: People affected by decisions need a way to object.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - I-065
+  - docs/system/03-infrastructure-kinds.md
+  done-when: Clarify platform and world decisions, distinguish learning from governance and trial a written comment
+    rule with replies.
+  owner: author
+  area: infra
+  kind: decision
+- number: 128
+  state: closed
+  id: GUEST-01
+  title: Guest isolation
+  goal: Separate practice access.
+  why: Guest work needs an expiry boundary.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Check isolated guest sessions.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 30
+  state: open
+  id: HELP-OFFERS
+  title: Choose who can follow up on resource offers
+  goal: Accept practical help without promising access or payment.
+  why: Contact details and costs require stewardship.
+  milestone: Step 4
+  status: waiting-author
+  links:
+  - D-038
+  - docs/design/opening-plan.md
+  done-when: Set retention and spending authority for resources.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 60
+  state: open
+  id: HISTORY-PRIVACY
+  title: Set access rules for a private study
+  goal: Limit further exposure of historical material.
+  why: Earlier public versions can retain sensitive information.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: Keep collaboration excluded and decide access after a history review.
+  owner: author
+  area: infra
+  kind: decision
+- number: 59
+  state: open
+  id: HOSTING
+  title: Choose an acceptable hosting arrangement
+  goal: Keep reading and recovery available through an outage.
+  why: Jurisdiction, availability and operator access affect participants.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: Review hosting and backup providers, costs, alerts and a reversible cutover.
+  owner: author
+  area: infra
+  kind: decision
+- number: 273
+  state: closed
+  id: HOW-DIAGRAM-01
+  title: Process diagram
+  goal: Illustrate how OSOS works.
+  why: The record crosses several steps.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Provide a readable process diagram.
+  owner: codex
+  area: learn
+  kind: build
+- number: 274
+  state: closed
+  id: HOW-SYSTEM
+  title: How OSOS works
+  goal: Explain the system behind the diagram.
+  why: Readers need a plain description.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Connect the diagram to working examples.
+  owner: codex
+  area: learn
+  kind: build
+- number: 69
+  state: open
+  id: HUMAN-CHECK
+  title: Record a real human check on an AI draft
+  goal: Show what a person checked and when.
+  why: Readers need evidence behind a review label.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - I-065
+  - docs/system/03-infrastructure-kinds.md
+  done-when: Have a person read one page and show their consented credit and date.
+  owner: author
+  area: infra
+  kind: decision
+- number: 43
+  state: open
+  id: IMPORT-PILOT
+  title: Set terms for private LaTeX imports
+  goal: Allow researchers to evaluate conversions without exposing manuscripts.
+  why: An upload can lose meaning during conversion.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - D-038
+  - docs/design/opening-plan.md
+  done-when: Decide eligibility, storage limits and retention for latex_import.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 95
+  state: closed
+  id: INFRA-01
+  title: Backup and release checks
+  goal: Check backup and release evidence.
+  why: A stale sample can suggest false readiness.
+  milestone: Step 6
+  status: done
+  links:
+  - I-072
+  - docs/system/02-infrastructure.md
+  done-when: Reject incomplete evidence in offline tests.
+  owner: codex
+  area: release
+  kind: build
+- number: 99
+  state: closed
+  id: INFRA-03
+  title: Recovery rehearsal
+  goal: Rehearse recovery from encrypted copies.
+  why: A backup needs a restore test.
+  milestone: Step 6
+  status: done
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: A fixture detects missing state.
+  owner: codex
+  area: infra
+  kind: build
+- number: 100
+  state: closed
+  id: INFRA-04
+  title: Public history checks
+  goal: Check public history and isolate previews.
+  why: Private edits must stay separate.
+  milestone: Step 6
+  status: done
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: Reject unsafe fixture history and preview writes.
+  owner: codex
+  area: infra
+  kind: build
+- number: 101
+  state: closed
+  id: INFRA-05
+  title: Service health reports
+  goal: Report service health.
+  why: Outages need early detection.
+  milestone: Step 6
+  status: done
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: Test degraded and healthy reports.
+  owner: codex
+  area: infra
+  kind: build
+- number: 102
+  state: closed
+  id: INFRA-06
+  title: Member and agent permissions
+  goal: Separate member and agent grants.
+  why: Access must reflect current roles.
+  milestone: Step 6
+  status: done
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: Exercise redemption and revocation.
+  owner: codex
+  area: infra
+  kind: build
+- number: 103
+  state: closed
+  id: INFRA-07
+  title: Manuscript decision journal
+  goal: Journal manuscript decisions.
+  why: Interrupted saves can lose credit.
+  milestone: Step 6
+  status: done
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: Test replay of an interrupted change.
+  owner: codex
+  area: infra
+  kind: build
+- number: 104
+  state: closed
+  id: INFRA-08
+  title: Private report queue
+  goal: Build a private reader report queue.
+  why: Reports need controlled review.
+  milestone: Step 6
+  status: done
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: Test private intake and appeals with intake closed by default.
+  owner: codex
+  area: infra
+  kind: build
+- number: 96
+  state: closed
+  id: INFRA-09
+  title: Release consistency gate
+  goal: Check candidate releases before promotion.
+  why: Readers need matching artifacts.
+  milestone: Step 6
+  status: done
+  links:
+  - I-072
+  - docs/system/02-infrastructure.md
+  done-when: Reject inconsistent release fixtures.
+  owner: codex
+  area: release
+  kind: build
+- number: 105
+  state: closed
+  id: INFRA-10
+  title: Bilingual search index
+  goal: Index public content for search.
+  why: Readers need language-aware discovery.
+  milestone: Step 6
+  status: done
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: Find released text in both languages.
+  owner: codex
+  area: infra
+  kind: build
+- number: 51
+  state: open
+  id: INTAKE-ORDER
+  title: Choose whether platform issues or paper reports open first
+  goal: Direct a limited moderation team to one manageable first queue.
+  why: Both channels compete for reviewer time.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - I-072
+  - docs/system/00-overview.md
+  done-when: Record the first intake and conditions for the second.
+  owner: author
+  area: infra
+  kind: decision
+- number: 129
+  state: closed
+  id: INVITE-ERR-01
+  title: Invitation errors
+  goal: Explain failed invitations safely.
+  why: A failed invitation can confuse a newcomer.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Show a useful recovery action.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 220
+  state: closed
+  id: ITEMS-01
+  title: Shared record index
+  goal: Index ideas, problems and questions.
+  why: Readers need a common way to browse.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/items-at-scale-v3.md
+  done-when: Produce a shared item index.
+  owner: codex
+  area: organize
+  kind: build
+- number: 221
+  state: closed
+  id: ITEMS-02
+  title: Large list pagination
+  goal: Paginate large lists.
+  why: Long pages become slow.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/items-at-scale-v3.md
+  done-when: Check static output against a large fixture.
+  owner: codex
+  area: organize
+  kind: build
+- number: 223
+  state: closed
+  id: ITEMS-03
+  title: Browse and reader views
+  goal: Add browse and reading views.
+  why: Readers switch between discovery and detail.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/items-at-scale-v3.md
+  done-when: Test query-based reading.
+  owner: codex
+  area: organize
+  kind: build
+- number: 224
+  state: closed
+  id: ITEMS-04
+  title: Search and feed integration
+  goal: Connect browsing to search and feeds.
+  why: Different routes should find the same items.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/items-at-scale-v3.md
+  done-when: Check canonical item addresses.
+  owner: codex
+  area: organize
+  kind: build
+- number: 225
+  state: closed
+  id: ITEMS-05
+  title: Topic filters and ordering
+  goal: Show topics, order and counts above results.
+  why: Readers need to understand the current selection.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/items-at-scale-v3.md
+  done-when: Exercise both sort orders at scale.
+  owner: codex
+  area: organize
+  kind: build
+- number: 226
+  state: closed
+  id: ITEMS-BUDGET
+  title: Item page size limit
+  goal: Set a size budget for item pages.
+  why: Large lists can burden mobile readers.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/items-at-scale-v3.md
+  done-when: Check output size against the budget.
+  owner: codex
+  area: organize
+  kind: build
+- number: 222
+  state: closed
+  id: ITEMS-FIX
+  title: List navigation repairs
+  goal: Correct list behavior.
+  why: Navigation should preserve context.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/items-at-scale-v3.md
+  done-when: Verify pagination and detail links.
+  owner: codex
+  area: organize
+  kind: fix
+- number: 315
+  state: open
+  id: ITEMS-SERVICE
+  title: Threshold for a query service
+  goal: Define when browsing needs a query service.
+  why: Static output may exceed its budget at scale.
+  milestone: Organize at scale
+  status: ready
+  links:
+  - I-066
+  - docs/design/items-at-scale.md
+  done-when: Measure the threshold and demonstrate identical first results before proposing a service.
+  owner: codex
+  area: organize
+  kind: rehearse
+- number: 181
+  state: closed
+  id: JOIN-01
+  title: Requests to join
+  goal: Prepare a request to join.
+  why: Interested readers need a route to help.
+  milestone: Step 1
+  status: done
+  links:
+  - I-070
+  - docs/design/contributor-path.md
+  done-when: Check the private request queue.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 188
+  state: closed
+  id: JOURNEY-FIX
+  title: Journey navigation repair
+  goal: Reconnect the contribution walk.
+  why: A changed screen interrupted navigation.
+  milestone: Step 1
+  status: done
+  links:
+  - I-070
+  - docs/design/contributor-path.md
+  done-when: Exercise the repaired sequence.
+  owner: codex
+  area: contribute
+  kind: fix
+- number: 65
+  state: open
+  id: KINDS
+  title: Confirm the seven infrastructure categories
+  goal: Keep the design diagram and item categories consistent.
+  why: The diagram and idea tags should describe the same system.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - I-065
+  - docs/system/03-infrastructure-kinds.md
+  done-when: Decide on the foundation, four steps and two companions and whether to retain all seven tag names.
+  owner: author
+  area: infra
+  kind: decision
+- number: 328
+  state: closed
+  id: KNOWLEDGE-LINKS
+  title: Learning and problem links
+  goal: Connect problems with the learning library.
+  why: A newcomer needs background before joining research.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-071
+  - docs/design/how-system.md
+  done-when: Link 17 new topics in both directions and check translations.
+  owner: claude
+  area: learn
+  kind: build
+- number: 8
+  state: open
+  id: LANDING-LEAD
+  title: Review the landing lead draft
+  goal: Choose an opening sentence that gives a first-time visitor something real to try.
+  why: A newcomer needs a concrete first action.
+  milestone: Organize at scale
+  status: waiting-author
+  links:
+  - I-071
+  - docs/design/landing-preview.md
+  done-when: Compare the preview with the current introduction and approve wording or retain the original.
+  owner: author
+  area: learn
+  kind: decision
+- number: 333
+  state: closed
+  id: LANDING-LEAD-DRAFT
+  title: Revised landing preview
+  goal: Revise the landing preview after both reviews.
+  why: Learners need to see a realistic action.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-071
+  - docs/design/how-system.md
+  done-when: Keep the revised wording available for comparison with the current home page.
+  owner: claude
+  area: learn
+  kind: design
+- number: 272
+  state: closed
+  id: LANDING-PREVIEW
+  title: First screen preview
+  goal: Preview a revised first screen.
+  why: A change needs comparison before adoption.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Keep the alternative beside the current page.
+  owner: codex
+  area: learn
+  kind: build
+- number: 271
+  state: closed
+  id: LANDING-VISION-01
+  title: Landing page vision
+  goal: Explain the vision on the landing page.
+  why: Readers need to know why OSOS exists.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Connect the introduction to learning and research.
+  owner: codex
+  area: learn
+  kind: build
+- number: 45
+  state: open
+  id: LANGUAGE
+  title: Decide when to resume Farsi work
+  goal: Make the next translation pass reviewable by a fluent speaker.
+  why: Critical instructions need a fluent reviewer.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - D-038
+  - docs/design/opening-plan.md
+  done-when: Approve language checks for farsi_texts, the unified directory and pending translations.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 159
+  state: closed
+  id: LATEX-IMPORT
+  title: Private LaTeX imports
+  goal: Import a private LaTeX manuscript.
+  why: Researchers need a route from existing papers.
+  milestone: Step 6
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Report conversion limits and preserve the original.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 250
+  state: closed
+  id: LEARN-01
+  title: Learning paths
+  goal: Organize learning entry points.
+  why: Readers arrive with different backgrounds.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-073
+  - docs/design/learn-ux.md
+  done-when: Connect topics to lessons.
+  owner: codex
+  area: learn
+  kind: build
+- number: 11
+  state: open
+  id: LEARN-RETURN
+  title: Show how a correction changes a lesson
+  goal: Link a revised paper back to the material that teaches it.
+  why: Readers should see what happened after they questioned a claim.
+  milestone: Organize at scale
+  status: ready
+  links:
+  - I-071
+  - docs/design/landing-preview.md
+  done-when: Trace a version change back to the explanation and test the return link.
+  owner: codex
+  area: learn
+  kind: design
+- number: 10
+  state: open
+  id: LEARN-TRIAL
+  title: Watch a new reader move from a lesson to a claim
+  goal: Find where a newcomer gets stuck between understanding a topic and checking its evidence.
+  why: Reading preferences alone cannot prove learning.
+  milestone: Organize at scale
+  status: waiting-author
+  links:
+  - I-071
+  - docs/design/landing-preview.md
+  done-when: Invite an outside reader to try a course, find its paper and check source 12, then record confusion
+    without identifying them.
+  owner: author
+  area: learn
+  kind: decision
+- number: 251
+  state: closed
+  id: LEARN-UX
+  title: Reading level choices
+  goal: Offer a choice of starting level.
+  why: A single explanation misses some readers.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-073
+  - docs/design/learn-ux.md
+  done-when: Show different reading orders on one topic.
+  owner: codex
+  area: learn
+  kind: build
+- number: 136
+  state: closed
+  id: LINDEN-FIX
+  title: Invited writing repair
+  goal: Correct the invited writing path.
+  why: An invited participant encountered a workflow problem.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Recheck the affected path with a fixture.
+  owner: codex
+  area: contribute
+  kind: fix
+- number: 90
+  state: closed
+  id: LINKS-FIX
+  title: Broken internal links
+  goal: Repair 23 missing link targets.
+  why: Visitors could reach dead ends in either language.
+  milestone: Step 6
+  status: done
+  links:
+  - I-072
+  - docs/system/02-infrastructure.md
+  done-when: All targets resolve and the build rejects broken internal links.
+  owner: codex
+  area: release
+  kind: fix
+- number: 5
+  state: open
+  id: LIVE-LISTS
+  title: Decide whether previews replace the live lists
+  goal: Agree which directory layout should become the main entry point.
+  why: Readers need one way to browse problems, ideas, questions and projects.
+  milestone: Organize at scale
+  status: waiting-author
+  links:
+  - I-066
+  - docs/design/organize-at-scale.md
+  done-when: Review counts, old addresses and mobile layouts before approving each replacement.
+  owner: author
+  area: organize
+  kind: decision
+- number: 110
+  state: closed
+  id: LOAD-01
+  title: Concurrent use rehearsal
+  goal: Exercise concurrent use.
+  why: Traffic can strain independent services.
+  milestone: Step 6
+  status: done
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: Record limits and stop conditions.
+  owner: codex
+  area: infra
+  kind: rehearse
+- number: 111
+  state: closed
+  id: LOAD-FIX
+  title: Load fixture repairs
+  goal: Repair load rehearsal fixtures.
+  why: Simulated traffic needs repeatable results.
+  milestone: Step 6
+  status: done
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: Run corrected scenarios offline.
+  owner: codex
+  area: infra
+  kind: fix
+- number: 46
+  state: open
+  id: LOGIC-GUIDE
+  title: Choose who checks the paper logic map
+  goal: Keep the relationship between claims and evidence accurate across versions.
+  why: Missing links may be mistaken for missing evidence.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - D-038
+  - docs/design/opening-plan.md
+  done-when: Assign revision checks before showing logic_map.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 247
+  state: closed
+  id: LOGIC-MAP
+  title: Claim reading guide
+  goal: Build an optional guide to claims.
+  why: Readers need to follow reasoning.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/paper-reading.md
+  done-when: Link claims to evidence and unresolved questions.
+  owner: codex
+  area: learn
+  kind: build
+- number: 134
+  state: closed
+  id: MARKS-01
+  title: Review mark protection
+  goal: Protect review marks.
+  why: Editing can detach a pending suggestion.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Test preservation through edits.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 160
+  state: closed
+  id: MCP-AGENT
+  title: Personal research assistants
+  goal: Scope personal assistant access to one paper.
+  why: Members need control over automated help.
+  milestone: Step 6
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Check expiry and human approval.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 31
+  state: open
+  id: MEDIATED
+  title: Decide how helpers confirm consent
+  goal: Protect the original contributor when someone else transcribes an idea.
+  why: A helper may misunderstand the original contributor.
+  milestone: Step 4
+  status: waiting-author
+  links:
+  - D-038
+  - docs/design/opening-plan.md
+  done-when: Require permission for wording and credit plus a withdrawal process for mediated notes.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 295
+  state: closed
+  id: MOBILE-PASS
+  title: Phone layouts
+  goal: Review narrow layouts.
+  why: Phone visitors need usable controls.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Check small screens for overflow.
+  owner: codex
+  area: learn
+  kind: build
+- number: 107
+  state: closed
+  id: MONITOR-01
+  title: Service alerts
+  goal: Check service monitoring.
+  why: Silent failures delay recovery.
+  milestone: Step 6
+  status: done
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: Detect stale health signals in fixtures.
+  owner: codex
+  area: infra
+  kind: build
+- number: 53
+  state: open
+  id: NEXT-USERS
+  title: Choose which contributors to support next
+  goal: Focus the next contribution path on one clearly defined need.
+  why: Idea authors and problem reporters need different help.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - I-072
+  - docs/system/00-overview.md
+  done-when: Select one next group and describe its first successful action.
+  owner: author
+  area: infra
+  kind: decision
+- number: 28
+  state: open
+  id: NOTE-KINDS
+  title: Set a review rule for each additional note kind
+  goal: Give each report type a specific recipient and response policy.
+  why: Readers need to know who will act on evidence.
+  milestone: Step 4
+  status: waiting-author
+  links:
+  - D-038
+  - docs/design/opening-plan.md
+  done-when: Assign owners for wording, source, unclear, fault, preference, ask, check and reproduce before each
+    trial.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 164
+  state: closed
+  id: NOTIFY
+  title: Optional notifications
+  goal: Prepare opt-in notifications.
+  why: A recipient may lose access.
+  milestone: Step 6
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Recheck permission before delivery.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 1
+  state: open
+  id: OPEN-BOARD
+  title: Bring OSOS work onto one public board
+  goal: Track each task in one public issue and keep a screened copy of the board in Git.
+  why: Keep decisions and work visible across handoffs.
+  milestone: Step 6
+  status: in-review
+  links:
+  - I-072
+  - docs/design/open-board.md
+  done-when: A screened inventory plans offline and repeated sync preserves issue numbers.
+  owner: codex
+  area: infra
+  kind: build
+- number: 124
+  state: closed
+  id: OPEN-SIGNUP
+  title: Free signup
+  goal: Allow free registration.
+  why: Newcomers need a route into the paper.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Test signup limits and personal access.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 126
+  state: closed
+  id: OPEN-STEP1
+  title: First opening rehearsal
+  goal: Prepare the first opening rehearsal.
+  why: The first public change needs rollback checks.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Exercise copies, holds, rounds and decisions offline.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 77
+  state: closed
+  id: ORG-01
+  title: Check placement of ideas, questions and projects
+  goal: Give every record a verifiable place or flag it for review.
+  why: Missing parents hide related work.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/organize-at-scale.md
+  done-when: Validate kind, level and parent and list unplaced items.
+  owner: codex
+  area: organize
+  kind: build
+- number: 78
+  state: closed
+  id: ORG-02
+  title: Propose a move or a change of kind or level
+  goal: Preserve the history of a record when its classification changes.
+  why: A correction should preserve earlier references.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/organize-at-scale.md
+  done-when: Reviewers see the proposal and history retains redirects.
+  owner: codex
+  area: organize
+  kind: build
+- number: 79
+  state: closed
+  id: ORG-03
+  title: Catch misplaced records during submission
+  goal: Prevent duplicate or misplaced records before publication.
+  why: A related entry may already exist under another kind.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/organize-at-scale.md
+  done-when: Show similar items, a kind hint and a required parent picker.
+  owner: codex
+  area: organize
+  kind: build
+- number: 80
+  state: closed
+  id: ORG-04
+  title: Give each area a tidy-up queue
+  goal: Focus each maintainer on gaps in their area.
+  why: One person cannot check every record.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/organize-at-scale.md
+  done-when: Run five placement checks and label machine suggestions.
+  owner: codex
+  area: organize
+  kind: build
+- number: 81
+  state: closed
+  id: ORG-05
+  title: Filter by kind, level and parent
+  goal: Make large collections navigable from broad problems down to individual records.
+  why: Readers need to narrow large lists.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/organize-at-scale.md
+  done-when: Facets and detail counts reflect the same records.
+  owner: codex
+  area: organize
+  kind: build
+- number: 82
+  state: closed
+  id: ORG-06
+  title: Preview a common layout for the other three lists
+  goal: Let visitors compare the proposed directories with the current ones.
+  why: Switching sections should keep familiar controls.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/organize-at-scale.md
+  done-when: Ideas, questions and projects have separate previews alongside current lists.
+  owner: codex
+  area: organize
+  kind: build
+- number: 83
+  state: closed
+  id: ORG-06-FIX
+  title: Count only explicit placements
+  goal: Keep records with no explicit parent out of the totals for that parent.
+  why: Broad subjects inflated all four totals.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/organize-at-scale.md
+  done-when: Unplaced records stay visible outside root counts.
+  owner: codex
+  area: organize
+  kind: fix
+- number: 84
+  state: closed
+  id: ORG-07
+  title: Draft placements for unlinked items
+  goal: Provide reviewers with a candidate placement for every unlinked item.
+  why: Reviewers need a starting point for the backlog.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/organize-at-scale.md
+  done-when: All 56 drafts stay labelled in the review queue.
+  owner: codex
+  area: organize
+  kind: build
+- number: 6
+  state: open
+  id: ORG-REVIEW
+  title: Review the 56 proposed placements
+  goal: Resolve missing parent links without letting a suggestion change a public record by itself.
+  why: Suggested links can misclassify work.
+  milestone: Organize at scale
+  status: ready
+  links:
+  - I-066
+  - docs/design/organize-at-scale.md
+  done-when: Check 25 existing targets and 31 proposed problems and record each decision.
+  owner: claude
+  area: organize
+  kind: design
+- number: 301
+  state: open
+  id: OSF-ACCESS
+  title: Credit and editing permissions
+  goal: Verify credit separately from edit access.
+  why: An author may be read-only and a writer may decline credit.
+  milestone: Step 3
+  status: ready
+  links:
+  - I-069
+  - docs/design/learning-from-osf.md
+  done-when: Test citation order, uncredited writing and revocation without disclosing identities.
+  owner: codex
+  area: contribute
+  kind: rehearse
+- number: 303
+  state: open
+  id: OSF-CITE
+  title: Local version citations
+  goal: Build a local version citation.
+  why: Readers need to identify the exact artifact they checked.
+  milestone: Step 3
+  status: ready
+  links:
+  - I-069
+  - docs/design/learning-from-osf.md
+  done-when: Test bilingual files, byte changes, withdrawal and reuse rights.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 306
+  state: open
+  id: OSF-DEPOSIT
+  title: Archive and credit consent
+  goal: Choose terms for permanent credit and deposit.
+  why: An archive can retain identities after withdrawal.
+  milestone: Step 3
+  status: waiting-author
+  links:
+  - I-069
+  - docs/design/learning-from-osf.md
+  done-when: Name the responsible archive and correction owner and obtain separate consent before any deposit.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 305
+  state: open
+  id: OSF-IMPORT
+  title: Offline OSF citation checks
+  goal: Validate saved OSF citations offline.
+  why: A changed citation service can misidentify research.
+  milestone: Step 3
+  status: ready
+  links:
+  - I-069
+  - docs/design/learning-from-osf.md
+  done-when: Test synthetic identifiers, embargo, withdrawal and malformed pages.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 304
+  state: open
+  id: OSF-PLAN
+  title: Research plans and deviations
+  goal: Compare one plan and result.
+  why: Retrospective changes must remain visible.
+  milestone: Step 3
+  status: ready
+  links:
+  - I-069
+  - docs/design/learning-from-osf.md
+  done-when: Check amended and withdrawn versions against the original plan.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 275
+  state: closed
+  id: OSF-STUDY
+  title: Lessons from OSF
+  goal: Review another open research workflow.
+  why: Established practices may inform OSOS.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Document useful lessons and differences.
+  owner: codex
+  area: learn
+  kind: design
+- number: 302
+  state: open
+  id: OSF-TRACE
+  title: Decision to release rehearsal
+  goal: Trace a partial decision to release.
+  why: Replays should never duplicate a public outcome.
+  milestone: Step 3
+  status: ready
+  links:
+  - I-069
+  - docs/design/learning-from-osf.md
+  done-when: Replay twice, remove the copy and fail one inbox source with a single released event.
+  owner: codex
+  area: contribute
+  kind: rehearse
+- number: 54
+  state: open
+  id: OWNERS
+  title: Confirm subsystem ownership
+  goal: Give each shared surface a named integration and review owner.
+  why: Reading and editing share release surfaces.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - I-072
+  - docs/system/01-subsystems.md
+  done-when: Approve the split for papers, films, manuscripts, workspace, production and releases.
+  owner: author
+  area: infra
+  kind: decision
+- number: 326
+  state: closed
+  id: PAPER-EXPORT
+  title: Manuscript print exports
+  goal: Export chapters with citations and equations.
+  why: Authors need a portable manuscript.
+  milestone: Step 1
+  status: done
+  links:
+  - I-067
+  - docs/design/collaboration-layer.md
+  done-when: Check tables, numbering and Farsi text in print output.
+  owner: claude
+  area: contribute
+  kind: build
+- number: 246
+  state: closed
+  id: PAPER-FIRST
+  title: First screen of a paper
+  goal: Show text on the first screen.
+  why: Controls pushed the paper below the fold.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/paper-reading.md
+  done-when: Verify the start of the manuscript is visible.
+  owner: codex
+  area: learn
+  kind: build
+- number: 245
+  state: closed
+  id: PAPER-READ
+  title: Reading citations and figures
+  goal: Make the paper easier to read.
+  why: Evidence should stay within reach.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/paper-reading.md
+  done-when: Check citations and figure navigation.
+  owner: codex
+  area: learn
+  kind: build
+- number: 327
+  state: closed
+  id: PAPER-REVISION
+  title: Civic technology paper revision
+  goal: Revise the civic technology manuscript.
+  why: The definition of openness needed a clearer basis.
+  milestone: Step 1
+  status: done
+  links:
+  - I-067
+  - docs/design/collaboration-layer.md
+  done-when: Connect the four aims with supporting literature and label the draft.
+  owner: claude
+  area: contribute
+  kind: design
+- number: 61
+  state: open
+  id: PAPER-SCOPE
+  title: Confirm eligibility and anonymous credit
+  goal: Establish who may work on each manuscript and how they appear in public.
+  why: An invitation should not imply public attribution.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: Confirm the single open manuscript and who can see or credit blind submissions.
+  owner: author
+  area: infra
+  kind: decision
+- number: 55
+  state: open
+  id: PAPER-SUMMARY
+  title: Choose where a short paper explanation belongs
+  goal: Offer one clear starting point for readers who want the short version.
+  why: A plain explanation needs a stable home.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - I-072
+  - docs/system/01-subsystems.md
+  done-when: Decide between an introduction linked to Learn and a separate wiki page.
+  owner: author
+  area: infra
+  kind: decision
+- number: 244
+  state: closed
+  id: PAPER-UX
+  title: Paper section navigation
+  goal: Improve manuscript navigation.
+  why: Long papers need landmarks.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/paper-reading.md
+  done-when: Verify section and reference links.
+  owner: codex
+  area: learn
+  kind: build
+- number: 238
+  state: closed
+  id: PAPERS-01
+  title: Paper question links
+  goal: Connect the paper and its questions.
+  why: Claims need a research context.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/paper-reading.md
+  done-when: Link the manuscript and questions in both directions.
+  owner: codex
+  area: learn
+  kind: build
+- number: 240
+  state: closed
+  id: PAPERS-TAB-01
+  title: Paper navigation tabs
+  goal: Organize the paper tabs.
+  why: Reading and activity share a page.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/paper-reading.md
+  done-when: Verify tab destinations.
+  owner: codex
+  area: learn
+  kind: build
+- number: 239
+  state: closed
+  id: PAPERS-UX-01
+  title: Paper home pages
+  goal: Introduce a paper home page.
+  why: Readers need a route into the text.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/paper-reading.md
+  done-when: Check summaries and reading links.
+  owner: codex
+  area: learn
+  kind: build
+- number: 39
+  state: open
+  id: PATCH-PILOT
+  title: Decide how to accept platform changes
+  goal: Keep submitted code separate from running services and published releases.
+  why: Reviewing submitted code needs independent oversight.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - D-038
+  - docs/design/opening-plan.md
+  done-when: Approve isolation, limits and reviewers for platform_proposals before considering forge_push and forge_bridge
+    separately.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 86
+  state: closed
+  id: PEOPLE-01
+  title: Public contribution profiles
+  goal: Build public contribution profiles.
+  why: Credit should follow the work.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/people-one-directory.md
+  done-when: Profile pages connect people with recorded contributions.
+  owner: codex
+  area: people
+  kind: build
+- number: 87
+  state: closed
+  id: PEOPLE-FIX
+  title: People directory links
+  goal: Correct directory navigation.
+  why: Readers need stable routes to people.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/people-one-directory.md
+  done-when: Older links resolve to the intended entries.
+  owner: codex
+  area: people
+  kind: fix
+- number: 85
+  state: closed
+  id: PEOPLE-ONE
+  title: Unify the English people directory
+  goal: Help readers find everyone through one list while distinguishing the roles they play.
+  why: Readers had to search three lists.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/people-one-directory.md
+  done-when: One layout distinguishes participants, labelled agents and historical figures.
+  owner: codex
+  area: people
+  kind: build
+- number: 108
+  state: closed
+  id: PERF-01
+  title: Build timing
+  goal: Measure build performance.
+  why: Growth can slow releases.
+  milestone: Step 6
+  status: done
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: Record repeatable timings.
+  owner: codex
+  area: infra
+  kind: build
+- number: 109
+  state: closed
+  id: PERF-WEB
+  title: Page size budgets
+  goal: Check page performance.
+  why: Large transfers affect phone readers.
+  milestone: Step 6
+  status: done
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: Measure page budgets and flag overruns.
+  owner: codex
+  area: infra
+  kind: build
+- number: 230
+  state: closed
+  id: PHONE-FIND
+  title: Phone filters
+  goal: Put filters within reach on phones.
+  why: Narrow screens hide controls.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/items-at-scale-v3.md
+  done-when: Check discovery at phone width.
+  owner: codex
+  area: organize
+  kind: build
+- number: 16
+  state: open
+  id: PILOT-PEOPLE
+  title: Choose the first invited contributors and reviewers
+  goal: Verify a real contribution with participants who agree to take part.
+  why: Synthetic accounts cannot demonstrate a working collaboration.
+  milestone: Step 1
+  status: waiting-author
+  links:
+  - I-069
+  - docs/design/opening-plan.md
+  done-when: Name participants privately and follow one correction through revision, decision and credit.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 330
+  state: closed
+  id: PLATFORM-BAR
+  title: Shared section navigation
+  goal: Connect the main sections through common navigation.
+  why: Readers need to switch sections on small screens.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-071
+  - docs/design/how-system.md
+  done-when: Check the bar and footer in both languages and three widths.
+  owner: claude
+  area: learn
+  kind: build
+- number: 297
+  state: closed
+  id: POLISH-3
+  title: Paper and contribution entry
+  goal: Refine contribution and paper entry points.
+  why: Readers need the current route first.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Verify changed controls and page order.
+  owner: codex
+  area: learn
+  kind: build
+- number: 298
+  state: closed
+  id: POLISH-4
+  title: Joining on a phone
+  goal: Clarify joining and mobile menus.
+  why: Visitors missed the way into a copy.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Check the copy action and menu cue.
+  owner: codex
+  area: learn
+  kind: build
+- number: 299
+  state: closed
+  id: POLISH-4-FIX
+  title: Paper shortcut repairs
+  goal: Repair dock size and history fallback.
+  why: Small screens hid paper shortcuts.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Test dock and history navigation.
+  owner: codex
+  area: learn
+  kind: fix
+- number: 68
+  state: open
+  id: PRIORITIES
+  title: Set the order for infrastructure trials
+  goal: Decide which real-world verification should come first.
+  why: Outside participation depends on recovery and trustworthy roles.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - I-065
+  - docs/system/03-infrastructure-kinds.md
+  done-when: Confirm whether recovery and identity precede the remaining trials.
+  owner: author
+  area: infra
+  kind: decision
+- number: 76
+  state: closed
+  id: PROBLEM-LEVELS
+  title: Three levels of problems
+  goal: Separate open science, world and project problems.
+  why: An idea for teaching was filed as a problem.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/organize-at-scale.md
+  done-when: Four roots and project problems appear in a preview tree.
+  owner: codex
+  area: organize
+  kind: build
+- number: 329
+  state: closed
+  id: PROBLEM-PATH
+  title: Five stages of a problem
+  goal: Give each problem a reading path.
+  why: Evidence and possible actions were scattered.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-071
+  - docs/design/how-system.md
+  done-when: Show five stages and cite sources for facts.
+  owner: claude
+  area: learn
+  kind: build
+- number: 35
+  state: open
+  id: PROFILE-RULES
+  title: Set rules for public credit
+  goal: Let people understand and control which contributions appear under their name.
+  why: A contributor may change their mind about attribution.
+  milestone: Step 5
+  status: waiting-author
+  links:
+  - I-066
+  - docs/design/opening-plan.md
+  done-when: Approve profile_credits only after checking consent, renames, passage size and removal.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 89
+  state: closed
+  id: PROFILE-UX
+  title: Credit for accepted passages
+  goal: Show credit for accepted wording.
+  why: A contributor needs to find their own work.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/people-one-directory.md
+  done-when: Check private receipts separately from public passages.
+  owner: codex
+  area: people
+  kind: build
+- number: 237
+  state: closed
+  id: PROJ-START
+  title: Member project creation
+  goal: Prepare member project creation.
+  why: A proposal may grow into a project.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/collaborate-on-records.md
+  done-when: Check project creation behind its switch.
+  owner: codex
+  area: organize
+  kind: build
+- number: 236
+  state: closed
+  id: PROJECT-JOIN
+  title: Project membership
+  goal: Prepare project membership and tasks.
+  why: Volunteers need roles and expectations.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/collaborate-on-records.md
+  done-when: Test a request and task completion.
+  owner: codex
+  area: organize
+  kind: build
+- number: 47
+  state: open
+  id: PROJECT-PILOT
+  title: Choose how members start and join projects
+  goal: Define how a group forms without granting editorial rights automatically.
+  why: Projects need accountable owners and working response rules.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - D-038
+  - docs/design/opening-plan.md
+  done-when: Approve project_start, project_join, join and inbox_invites separately with contact expiry and role
+    boundaries.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 52
+  state: open
+  id: PUBLIC-RECORD
+  title: Set the boundary between private review and public records
+  goal: Keep sensitive evidence out of the public record while preserving review outcomes.
+  why: People need to know which words become public.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - I-072
+  - docs/system/00-overview.md
+  done-when: Confirm private threads, approved claims and checks, deletion periods and whether new record kinds
+    are needed.
+  owner: author
+  area: infra
+  kind: decision
+- number: 98
+  state: closed
+  id: PW-FIX
+  title: Browser fixture repairs
+  goal: Repair browser checks.
+  why: Navigation changed during development.
+  milestone: Step 6
+  status: done
+  links:
+  - I-072
+  - docs/system/02-infrastructure.md
+  done-when: Fixture walks use current controls.
+  owner: codex
+  area: release
+  kind: fix
+- number: 57
+  state: open
+  id: RECORD-API
+  title: Decide whether to open the records API for reading
+  goal: Let readers retrieve the same approved facts across interfaces.
+  why: Other tools need a reliable public projection.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - I-072
+  - docs/system/01-subsystems.md
+  done-when: Approve or defer read access after checking fields against the static release.
+  owner: author
+  area: infra
+  kind: decision
+- number: 231
+  state: closed
+  id: RECORD-EDIT
+  title: Proposed record edits
+  goal: Propose record edits.
+  why: Contributors need a reviewable correction path.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/collaborate-on-records.md
+  done-when: Test revision checks and decisions.
+  owner: codex
+  area: organize
+  kind: build
+- number: 233
+  state: closed
+  id: RECORD-LINK
+  title: Evidence for record links
+  goal: Propose links with evidence.
+  why: A directed link affects two records.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/collaborate-on-records.md
+  done-when: Require a target decision.
+  owner: codex
+  area: organize
+  kind: build
+- number: 317
+  state: closed
+  id: RECORD-LOCK
+  title: Record update lock
+  goal: Serialize record updates.
+  why: Overlapping edits could lose a decision.
+  milestone: Step 6
+  status: done
+  links:
+  - I-072
+  - docs/system/02-infrastructure.md
+  done-when: Compare originals and retain a lock through commit.
+  owner: claude
+  area: release
+  kind: fix
+- number: 232
+  state: closed
+  id: RECORD-MAINTAIN
+  title: Record stewards
+  goal: Assign record stewardship.
+  why: Unclaimed work needs a responsible person.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/collaborate-on-records.md
+  done-when: Exercise adoption and review rights.
+  owner: codex
+  area: organize
+  kind: build
+- number: 234
+  state: closed
+  id: RECORD-MERGE
+  title: Record merges and splits
+  goal: Combine or split records.
+  why: Duplicates divide discussion and credit.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/collaborate-on-records.md
+  done-when: Preserve references and attribution.
+  owner: codex
+  area: organize
+  kind: build
+- number: 319
+  state: closed
+  id: RECORD-READ
+  title: Read API prototype
+  goal: Prepare the read side of the records API.
+  why: Consumers need stable public fields.
+  milestone: Step 6
+  status: done
+  links:
+  - I-072
+  - docs/system/02-infrastructure.md
+  done-when: Include fixtures and a request limit with deployment deferred.
+  owner: claude
+  area: release
+  kind: build
+- number: 48
+  state: open
+  id: RECORD-RULES
+  title: Set the first edit and stewardship rules
+  goal: Assign responsibility for new and unclaimed records.
+  why: Authors and future maintainers need clear decision rights.
+  milestone: Organize at scale
+  status: waiting-author
+  links:
+  - I-066
+  - docs/design/collaborate-on-records.md
+  done-when: Decide on a first week edit window, initial stewards and the order for record_proposals, record_adopt,
+    record_links and record_merge.
+  owner: author
+  area: organize
+  kind: decision
+- number: 318
+  state: closed
+  id: RECORD-SCHEMA
+  title: Record schema alignment
+  goal: Reconcile existing records with one schema.
+  why: A common API needs consistent input.
+  milestone: Step 6
+  status: done
+  links:
+  - I-072
+  - docs/system/02-infrastructure.md
+  done-when: Resolve the 118 reported disagreements and verify the loader.
+  owner: claude
+  area: release
+  kind: build
+- number: 49
+  state: open
+  id: RECORD-SLOTS
+  title: Decide whether to reserve discovery slots
+  goal: Give unfamiliar records a fair chance to reach a reader.
+  why: New work can be buried by established records.
+  milestone: Organize at scale
+  status: waiting-author
+  links:
+  - I-066
+  - docs/design/collaborate-on-records.md
+  done-when: Evaluate one fifth for new entries before enabling record_new_slots.
+  owner: author
+  area: organize
+  kind: decision
+- number: 235
+  state: closed
+  id: RECORD-WATCH
+  title: Changes since last visit
+  goal: Surface changes since the last visit.
+  why: Followers need relevant updates.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/collaborate-on-records.md
+  done-when: Group unseen changes in the inbox.
+  owner: codex
+  area: organize
+  kind: build
+- number: 58
+  state: open
+  id: RECOVERY
+  title: Assign independent recovery and schedule a restore
+  goal: Prove that another person can restore the record after loss of the primary copy.
+  why: A local copy alone cannot preserve the record.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: Choose a custodian, location, budget and date for a witnessed independent restore.
+  owner: author
+  area: infra
+  kind: decision
+- number: 165
+  state: closed
+  id: REHEARSE
+  title: Optional journey rehearsals
+  goal: Exercise optional contributions offline.
+  why: Hidden features need verification before decisions.
+  milestone: Step 6
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Run the eight available fixture journeys.
+  owner: codex
+  area: contribute
+  kind: rehearse
+- number: 316
+  state: closed
+  id: RELEASE-LOCK
+  title: Release promotion lock
+  goal: Bind promotion to a successful build.
+  why: A stale build could replace a new release.
+  milestone: Step 6
+  status: done
+  links:
+  - I-072
+  - docs/system/02-infrastructure.md
+  done-when: Check locking, failure handling and the privacy gate.
+  owner: claude
+  area: release
+  kind: fix
+- number: 63
+  state: open
+  id: RELEASE-PROOF
+  title: Verify a complete release before promotion
+  goal: Demonstrate a reversible release of one consistent set of artifacts.
+  why: Separate outputs may carry different revisions.
+  milestone: Step 6
+  status: ready
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: Compare approved manifest, mirrors, PDF, languages and rollback in an isolated rehearsal.
+  owner: claude
+  area: infra
+  kind: rehearse
+- number: 281
+  state: closed
+  id: RESEARCH-UX
+  title: Research navigation
+  goal: Simplify the research area.
+  why: Questions and papers need distinct routes.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Verify research navigation.
+  owner: codex
+  area: learn
+  kind: build
+- number: 241
+  state: closed
+  id: RESULTS-01
+  title: Research results and checks
+  goal: Present results and evidence.
+  why: Claims need visible checks.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/paper-reading.md
+  done-when: Generate result entries for the paper.
+  owner: codex
+  area: learn
+  kind: build
+- number: 242
+  state: closed
+  id: RESULTS-02
+  title: Incorrect result count
+  goal: Show the correct result count.
+  why: A zero count hid published results.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/paper-reading.md
+  done-when: Match the activity count to the results tab.
+  owner: codex
+  area: learn
+  kind: build
+- number: 148
+  state: closed
+  id: REVIEW-PANEL
+  title: Shared review panel
+  goal: Use a common review panel.
+  why: Changing layouts obscure decisions.
+  milestone: Step 2
+  status: done
+  links:
+  - I-067
+  - docs/design/collaboration-layer.md
+  done-when: Display relevant review evidence together.
+  owner: codex
+  area: contribute
+  kind: design
+- number: 147
+  state: closed
+  id: REVIEW-QUEUE
+  title: Focused review queue
+  goal: Work through proposals one at a time.
+  why: A busy reviewer needs predictable controls.
+  milestone: Step 2
+  status: done
+  links:
+  - I-067
+  - docs/design/collaboration-layer.md
+  done-when: Test skip, return and partial decisions.
+  owner: codex
+  area: contribute
+  kind: design
+- number: 324
+  state: closed
+  id: REVIEW-SCAN
+  title: Review privacy checks
+  goal: Screen review text before publication.
+  why: Personal details may appear in comments.
+  milestone: Step 1
+  status: done
+  links:
+  - I-067
+  - docs/design/collaboration-layer.md
+  done-when: Report counts without showing private text.
+  owner: claude
+  area: contribute
+  kind: build
+- number: 323
+  state: closed
+  id: REVIEW-STATE
+  title: Outcomes for review threads
+  goal: Give reviewer threads an outcome.
+  why: A question can remain unanswered indefinitely.
+  milestone: Step 1
+  status: done
+  links:
+  - I-067
+  - docs/design/collaboration-layer.md
+  done-when: Support open, answered, accepted and declined with reason.
+  owner: claude
+  area: contribute
+  kind: build
+- number: 123
+  state: closed
+  id: REVIEW-W1
+  title: Practice workspace review
+  goal: Review the practice workspace.
+  why: Personal edits must remain isolated.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Deliver findings on saving, review and wording.
+  owner: claude
+  area: contribute
+  kind: design
+- number: 322
+  state: closed
+  id: REVIEW-WALK
+  title: Invited reviewer walkthroughs
+  goal: Walk the invited reviewer journey twice.
+  why: Readers need a reliable path from doubt to resolution.
+  milestone: Step 1
+  status: done
+  links:
+  - I-067
+  - docs/design/collaboration-layer.md
+  done-when: Record both sets of ten findings and recheck fixes.
+  owner: claude
+  area: contribute
+  kind: rehearse
+- number: 199
+  state: closed
+  id: REVIEWERS
+  title: Volunteer applications
+  goal: Prepare applications for volunteer review.
+  why: Applications should not grant access automatically.
+  milestone: Step 1
+  status: done
+  links:
+  - I-070
+  - docs/design/contributor-path.md
+  done-when: Check private review and withdrawal.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 24
+  state: open
+  id: REVIEWERS-OPEN
+  title: Decide whether to accept reviewer applications
+  goal: Define a fair process for taking on new reviewers.
+  why: A volunteer needs a fair answer and clear duties.
+  milestone: Step 3
+  status: waiting-author
+  links:
+  - I-067
+  - docs/design/opening-plan.md
+  done-when: Confirm eligible papers, response targets, practice, retention and revocation before reviewers opens.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 75
+  state: closed
+  id: ROUNDS-UX
+  title: Revision round comparisons
+  goal: Make revision rounds readable on their own.
+  why: Reviewers need to know who requested changes.
+  milestone: Researcher pull requests
+  status: done
+  links:
+  - I-069
+  - docs/design/researcher-pull-request.md
+  done-when: Each round shows the request and a comparison with earlier text.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 70
+  state: closed
+  id: RPR-01
+  title: Browse proposals by paper
+  goal: Help a researcher find the right change by outcome and kind.
+  why: Researchers need to distinguish open from decided work.
+  milestone: Researcher pull requests
+  status: done
+  links:
+  - I-069
+  - docs/design/researcher-pull-request.md
+  done-when: Lists show counts, filters and change kinds.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 71
+  state: closed
+  id: RPR-02
+  title: Explain each proposal before a decision
+  goal: Put the reason for a change beside the evidence for accepting it.
+  why: Reviewers need the reason and supporting checks together.
+  milestone: Researcher pull requests
+  status: done
+  links:
+  - I-069
+  - docs/design/researcher-pull-request.md
+  done-when: Overview begins with the opening post and shows a decision box.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 72
+  state: closed
+  id: RPR-03
+  title: Collect review verdicts
+  goal: Let a reviewer express a judgement without making the final decision.
+  why: Advice should be visible without conferring approval.
+  milestone: Researcher pull requests
+  status: done
+  links:
+  - I-069
+  - docs/design/researcher-pull-request.md
+  done-when: Reviewers can choose one of three verdicts and see recorded reviews.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 73
+  state: closed
+  id: RPR-04
+  title: Suggest wording on a paragraph
+  goal: Allow a suggestion to become a private edit at the discretion of its author.
+  why: A proposer needs control over edits.
+  milestone: Researcher pull requests
+  status: done
+  links:
+  - I-069
+  - docs/design/researcher-pull-request.md
+  done-when: The proposer can take a suggestion into their copy.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 74
+  state: closed
+  id: RPR-05
+  title: Show checks for each submitted round
+  goal: Keep the evidence for each version attached to that version.
+  why: Old evidence may no longer apply.
+  milestone: Researcher pull requests
+  status: done
+  links:
+  - I-069
+  - docs/design/researcher-pull-request.md
+  done-when: Only rounds with results show the checks tab.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 229
+  state: closed
+  id: SCALE-LIVE
+  title: Large collection browsing
+  goal: Build browsing for large collections.
+  why: Growth requires bounded work per page.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/items-at-scale-v3.md
+  done-when: Measure search and filtering on large fixtures.
+  owner: codex
+  area: organize
+  kind: build
+- number: 212
+  state: closed
+  id: SCENARIOS-01
+  title: Scenario collection
+  goal: Collect contribution scenarios.
+  why: Cross-feature behavior needs repeatable examples.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/opening-plan.md
+  done-when: Run an offline scenario suite.
+  owner: codex
+  area: release
+  kind: rehearse
+- number: 88
+  state: closed
+  id: SCI-PEOPLE
+  title: Scientific biographies
+  goal: Introduce people in science.
+  why: Learning needs context for discoveries.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/people-one-directory.md
+  done-when: Biographical pages connect to their sources.
+  owner: codex
+  area: people
+  kind: build
+- number: 331
+  state: closed
+  id: SCIENCE-BIOS
+  title: Historical contributor profiles
+  goal: Build a sourced directory of historical contributors.
+  why: A timeline needs links back to the people involved.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-071
+  - docs/design/how-system.md
+  done-when: Connect biographies to topics and contributions in both languages.
+  owner: claude
+  area: learn
+  kind: build
+- number: 227
+  state: closed
+  id: SEARCH-01
+  title: Item discovery
+  goal: Connect item search and feeds.
+  why: Readers need routes back to results.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/items-at-scale-v3.md
+  done-when: Exercise discovery and feed links.
+  owner: codex
+  area: organize
+  kind: build
+- number: 228
+  state: closed
+  id: SEARCH-02
+  title: Search destinations
+  goal: Improve search discovery.
+  why: A useful result needs a clear destination.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-066
+  - docs/design/items-at-scale-v3.md
+  done-when: Verify released result links.
+  owner: codex
+  area: organize
+  kind: build
+- number: 114
+  state: closed
+  id: SEC-DAY
+  title: Access review
+  goal: Review the latest access changes.
+  why: Optional features share permissions.
+  milestone: Step 6
+  status: done
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: Document the review and remaining checks.
+  owner: codex
+  area: infra
+  kind: rehearse
+- number: 112
+  state: closed
+  id: SEC-OPEN
+  title: Signup review
+  goal: Review signup safeguards.
+  why: Free signup widens participation.
+  milestone: Step 6
+  status: done
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: Document coverage and limits.
+  owner: codex
+  area: infra
+  kind: rehearse
+- number: 113
+  state: closed
+  id: SEC-RECHECK
+  title: Signup regression checks
+  goal: Recheck signup protections.
+  why: Recent changes affect access.
+  milestone: Step 6
+  status: done
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: Verify defensive regression cases.
+  owner: codex
+  area: infra
+  kind: rehearse
+- number: 125
+  state: closed
+  id: SIGNUP-COPY
+  title: Registration return path
+  goal: Connect registration and copy controls.
+  why: A reader should resume at the paper.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Verify the return after signup.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 277
+  state: closed
+  id: SITE-UX
+  title: First visit review
+  goal: Review the site as a newcomer.
+  why: A first visit spans multiple sections.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Prioritize observed obstacles.
+  owner: codex
+  area: learn
+  kind: build
+- number: 278
+  state: closed
+  id: SITE-UX-P1
+  title: About and search fixes
+  goal: Fix priority entry and search problems.
+  why: First impressions depend on clear wording.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Check About, problems and search.
+  owner: codex
+  area: learn
+  kind: build
+- number: 279
+  state: closed
+  id: SITE-UX-P2
+  title: Directory navigation
+  goal: Align navigation across directories.
+  why: Changing controls slow readers.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Check people, items and member navigation.
+  owner: codex
+  area: learn
+  kind: build
+- number: 280
+  state: closed
+  id: SITE-UX-P3
+  title: Learning and project page fixes
+  goal: Refine learning and project pages.
+  why: Readers need a route from explanation to work.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Verify paper and project links.
+  owner: codex
+  area: learn
+  kind: build
+- number: 66
+  state: open
+  id: SOCIAL
+  title: Set the scope of social features
+  goal: Agree what people can follow and what may leave the platform.
+  why: Profiles and following can serve different needs from a network.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - I-065
+  - docs/system/03-infrastructure-kinds.md
+  done-when: Choose the scope and state conditions for any future federation.
+  owner: author
+  area: infra
+  kind: decision
+- number: 93
+  state: closed
+  id: STANDIN
+  title: Outstanding integration handoffs
+  goal: Reconcile outstanding builder handoffs.
+  why: Repeated deliveries obscured integration status.
+  milestone: Step 6
+  status: done
+  links:
+  - I-072
+  - docs/system/02-infrastructure.md
+  done-when: Review incoming work once and report test gaps.
+  owner: codex
+  area: release
+  kind: rehearse
+- number: 14
+  state: closed
+  id: STEP1
+  title: Open private copies and revisions on the Open science paper
+  goal: Let a reader propose a change without touching the released original.
+  why: New contributors need a safe way to correct a claim.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/opening-plan.md
+  done-when: Free signup preserves copy intent and a screened proposal can return under its original number.
+  owner: claude
+  area: contribute
+  kind: build
+- number: 15
+  state: closed
+  id: STEP1-FIX
+  title: Second round submission test
+  goal: Repair the second round browser fixture.
+  why: The rehearsal sent a field the real browser omits.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/opening-plan.md
+  done-when: Resending round two passes at phone and desktop widths.
+  owner: codex
+  area: contribute
+  kind: fix
+- number: 127
+  state: closed
+  id: STEP1-POLISH
+  title: First proposal instructions
+  goal: Clarify the first proposal journey.
+  why: New contributors can lose their place.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Keep the next action visible through the return path.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 17
+  state: closed
+  id: STEP2
+  title: Open the author inbox and focused review
+  goal: Help a paper author review the oldest eligible proposal first.
+  why: Reviewers need a way to handle proposals in order.
+  milestone: Step 2
+  status: done
+  links:
+  - I-067
+  - docs/design/opening-plan.md
+  done-when: Enable inbox followed by review_session on eligible papers.
+  owner: claude
+  area: contribute
+  kind: build
+- number: 18
+  state: closed
+  id: STEP2-BROWSER
+  title: Check Step 2 in a browser
+  goal: Verify the live feature combination in synthetic browser sessions.
+  why: Admission and review should work for consecutive proposals.
+  milestone: Step 2
+  status: done
+  links:
+  - I-067
+  - docs/design/opening-plan.md
+  done-when: Rehearse ordinary access, two sends, stale tabs and a decision on phone and desktop in eight browser
+    cases.
+  owner: codex
+  area: contribute
+  kind: rehearse
+- number: 19
+  state: open
+  id: STEP2-DEFAULTS
+  title: Outdated inbox test defaults
+  goal: Update test expectations for Step 2.
+  why: Older tests still assume the inbox and focused review are closed.
+  milestone: Step 2
+  status: ready
+  links:
+  - I-067
+  - docs/design/opening-plan.md
+  done-when: Check both current defaults and explicit closed fixtures for the seven affected suites.
+  owner: codex
+  area: contribute
+  kind: fix
+- number: 20
+  state: open
+  id: STEP2-EXTRAS
+  title: Choose additional review tools
+  goal: Add evidence and release tracking to the review queue in separate trials.
+  why: Each new control changes what reviewers see.
+  milestone: Step 2
+  status: waiting-author
+  links:
+  - I-067
+  - docs/design/opening-plan.md
+  done-when: Pilot proposal_checks then proposal_inbox then release_status separately and review sentence_review
+    and copy_updates independently.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 21
+  state: open
+  id: STEP3
+  title: Approve the Step 3 switch order for invited work
+  goal: Allow invited reviewers to coordinate one capability at a time.
+  why: Assignments and requests should reach only eligible colleagues.
+  milestone: Step 3
+  status: waiting-author
+  links:
+  - I-067
+  - docs/design/opening-plan.md
+  done-when: After Step 2 try issue_lists, assignments, proposal_links, inbox_invited, mentions and review_requests
+    one at a time, then paragraph_comments last with a named moderator, keeping reader_reports off.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 23
+  state: open
+  id: STEP3-GRANTS
+  title: Decide who can invite, write and accept sections
+  goal: Separate permission to collaborate from permission to approve words.
+  why: Writing access and editorial authority have different consequences.
+  milestone: Step 3
+  status: waiting-author
+  links:
+  - I-067
+  - docs/design/opening-plan.md
+  done-when: Approve owner_invites, co_writers, rich_carets, part_maintainers and paragraph_restore separately after
+    revocation and conflict drills.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 22
+  state: closed
+  id: STEP3-REHEARSE
+  title: Invited reviewer rehearsal
+  goal: Rehearse invited coordination.
+  why: A second reviewer must see only their own work.
+  milestone: Step 3
+  status: done
+  links:
+  - I-067
+  - docs/design/opening-plan.md
+  done-when: Check issue links, assignments, mentions, requests and comment access with two reviewers at both widths.
+  owner: codex
+  area: contribute
+  kind: rehearse
+- number: 25
+  state: open
+  id: STEP4
+  title: Decide whether to pilot one kind of error report
+  goal: Test one correction from private report to a confirmed public answer.
+  why: A reader needs a reliable answer and a way to withdraw.
+  milestone: Step 4
+  status: waiting-author
+  links:
+  - D-038
+  - docs/design/opening-plan.md
+  done-when: Staff inbox_decisions first, confirm the release and error_pilot on one paper, test receipts and withdrawal,
+    then consider reader_reports one kind at a time before journeys and paper_reports.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 27
+  state: closed
+  id: STEP4-FIX
+  title: Redirects in report tests
+  goal: Keep report redirects inside the browser fixture.
+  why: Following a redirect escaped the test harness.
+  milestone: Step 4
+  status: done
+  links:
+  - D-038
+  - docs/design/opening-plan.md
+  done-when: All twelve member and reviewer browser cases pass.
+  owner: codex
+  area: contribute
+  kind: fix
+- number: 26
+  state: closed
+  id: STEP4-REHEARSE
+  title: Error receipt rehearsal
+  goal: Exercise report withdrawal and correction.
+  why: A receipt must never disclose another report.
+  milestone: Step 4
+  status: done
+  links:
+  - D-038
+  - docs/design/opening-plan.md
+  done-when: Test the error journey through withdrawal, human confirmation and rollback.
+  owner: codex
+  area: contribute
+  kind: rehearse
+- number: 32
+  state: open
+  id: STEP5
+  title: Approve visibility changes separately
+  goal: Widen access only after checking what each change reveals.
+  why: A private action must never reveal a person or imply consent.
+  milestone: Step 5
+  status: waiting-author
+  links:
+  - I-066
+  - docs/design/opening-plan.md
+  done-when: Pilot following, follow_inbox and record_watch in order, assess public_waiting_count, drill removal
+    before public_copies, then decide own_paper_from_this separately.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 34
+  state: closed
+  id: STEP5-FIX
+  title: Browser policy in visibility tests
+  goal: Run visibility checks from the correct page.
+  why: Browser policy blocked the test request.
+  milestone: Step 5
+  status: done
+  links:
+  - I-066
+  - docs/design/opening-plan.md
+  done-when: All sixteen visibility cases pass in both themes.
+  owner: codex
+  area: contribute
+  kind: fix
+- number: 33
+  state: closed
+  id: STEP5-REHEARSE
+  title: Visibility and takedown rehearsal
+  goal: Check following, counts and snapshot removal.
+  why: Hidden activity changed a public count.
+  milestone: Step 5
+  status: done
+  links:
+  - I-066
+  - docs/design/opening-plan.md
+  done-when: Test unfollow, cleared copies, small counts and removal at both widths.
+  owner: codex
+  area: contribute
+  kind: rehearse
+- number: 36
+  state: open
+  id: STEP6
+  title: Review additional channels one at a time
+  goal: Keep costly or sensitive channels closed until individually approved.
+  why: Each channel adds moderation or operating costs.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - D-038
+  - docs/design/opening-plan.md
+  done-when: Recheck capacity and appeals before discussion, platform patches, automation or outside delivery and
+    leave public_live reserved.
+  owner: author
+  area: contribute
+  kind: decision
+- number: 37
+  state: open
+  id: STEP6-REHEARSE
+  title: Rehearse the optional channels together offline
+  goal: Check feature combinations before opening additional channels.
+  why: Separate checks can miss interactions across permissions.
+  milestone: Step 6
+  status: ready
+  links:
+  - D-038
+  - docs/design/opening-plan.md
+  done-when: Verify closed defaults, two independent logins, withdrawal and rollback across the chosen channels.
+  owner: codex
+  area: contribute
+  kind: rehearse
+- number: 265
+  state: closed
+  id: STORY-MORE
+  title: Four more stories
+  goal: Add four guided readings.
+  why: Different interests need more starting points.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/science-through-time.md
+  done-when: Check every new story link.
+  owner: codex
+  area: learn
+  kind: build
+- number: 248
+  state: closed
+  id: STUDY-ACCESS
+  title: Access to a private study
+  goal: Check access boundaries for a private study.
+  why: Sensitive work needs separate treatment.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/paper-reading.md
+  done-when: Verify exclusion from shared editing.
+  owner: codex
+  area: learn
+  kind: design
+- number: 195
+  state: closed
+  id: SWITCHES-PLAN
+  title: Opening plan
+  goal: Document the opening order.
+  why: Expansions need separate decisions.
+  milestone: Step 1
+  status: done
+  links:
+  - I-070
+  - docs/design/contributor-path.md
+  done-when: Describe six steps and stop conditions.
+  owner: codex
+  area: contribute
+  kind: design
+- number: 116
+  state: closed
+  id: SYSDESIGN-01
+  title: Shared paper interfaces
+  goal: Review subsystem contracts.
+  why: Readers and editors share a paper bar.
+  milestone: Step 6
+  status: done
+  links:
+  - I-066
+  - docs/system/02-infrastructure.md
+  done-when: Record ownership and interface agreements.
+  owner: claude
+  area: infra
+  kind: design
+- number: 203
+  state: closed
+  id: TASKS-STYLE
+  title: Task list layout
+  goal: Improve task readability.
+  why: Long lists obscure useful work.
+  milestone: Step 1
+  status: done
+  links:
+  - I-070
+  - docs/design/contributor-path.md
+  done-when: Check compact task layouts.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 219
+  state: closed
+  id: TEST-ACCTS
+  title: Synthetic test members
+  goal: Provide synthetic member fixtures.
+  why: Rehearsals need distinct roles.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/opening-plan.md
+  done-when: Separate test activity from public output.
+  owner: codex
+  area: release
+  kind: rehearse
+- number: 211
+  state: closed
+  id: TEST-SUGGEST
+  title: Suggestion test imports
+  goal: Restore suggestion tests.
+  why: Import changes interrupted checks.
+  milestone: Step 3
+  status: done
+  links:
+  - I-067
+  - docs/design/editor-ux-review.md
+  done-when: Exercise suggestion transactions and attribution.
+  owner: codex
+  area: contribute
+  kind: rehearse
+- number: 97
+  state: closed
+  id: TESTFIX
+  title: Integration test repairs
+  goal: Repair the integration test set.
+  why: Old expectations blocked verification.
+  milestone: Step 6
+  status: done
+  links:
+  - I-072
+  - docs/system/02-infrastructure.md
+  done-when: Run corrected fixtures against current controls.
+  owner: codex
+  area: release
+  kind: fix
+- number: 249
+  state: closed
+  id: THESIS-SWEEP
+  title: Public status terminology
+  goal: Review public status descriptions.
+  why: Unverified labels can mislead readers.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/paper-reading.md
+  done-when: Check page titles and summaries for unsupported wording.
+  owner: codex
+  area: learn
+  kind: build
+- number: 311
+  state: open
+  id: TIME-CHECK
+  title: Human checks for historical dates
+  goal: Assign human review of the science timeline.
+  why: Draft dates and sources need verification.
+  milestone: Organize at scale
+  status: waiting-author
+  links:
+  - I-068
+  - docs/design/science-through-time.md
+  done-when: Start with the two dates used on the vision page and document each check.
+  owner: author
+  area: learn
+  kind: decision
+- number: 256
+  state: closed
+  id: TIME-DATA-02
+  title: Early science moments
+  goal: Expand the early timeline.
+  why: Sparse coverage hid connections.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/science-through-time.md
+  done-when: Check new moments against sources.
+  owner: codex
+  area: learn
+  kind: build
+- number: 257
+  state: closed
+  id: TIME-DATA-03
+  title: Cross-field timeline entries
+  goal: Add another group of science moments.
+  why: Readers need examples across fields.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/science-through-time.md
+  done-when: Validate dates and attribution.
+  owner: codex
+  area: learn
+  kind: build
+- number: 258
+  state: closed
+  id: TIME-DATA-04
+  title: 42 additional moments
+  goal: Add 42 timeline moments.
+  why: The tree needed wider coverage.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/science-through-time.md
+  done-when: Check links and people credits.
+  owner: codex
+  area: learn
+  kind: build
+- number: 259
+  state: closed
+  id: TIME-DATA-05
+  title: 30 further moments
+  goal: Add 30 more moments.
+  why: Readers need further examples.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/science-through-time.md
+  done-when: Check sources and updated totals.
+  owner: codex
+  area: learn
+  kind: build
+- number: 313
+  state: open
+  id: TIME-EXPLORER
+  title: Timeline in the Explorer
+  goal: Decide how the timeline fits in the Explorer.
+  why: Multiple entry points can fragment navigation.
+  milestone: Organize at scale
+  status: waiting-author
+  links:
+  - I-068
+  - docs/design/science-through-time.md
+  done-when: Review the tree and trials before adding a shared route.
+  owner: author
+  area: learn
+  kind: decision
+- number: 255
+  state: closed
+  id: TIME-FIX-01
+  title: Timeline navigation fixes
+  goal: Repair timeline navigation.
+  why: Visitors need stable event links.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/science-through-time.md
+  done-when: Verify movement between moments.
+  owner: codex
+  area: learn
+  kind: fix
+- number: 269
+  state: closed
+  id: TIME-LINKS
+  title: Timeline sources
+  goal: Strengthen timeline sources.
+  why: Dates need verifiable references.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/science-through-time.md
+  done-when: Check supporting links.
+  owner: codex
+  area: learn
+  kind: fix
+- number: 270
+  state: closed
+  id: TIME-PEOPLE
+  title: Historical contributors
+  goal: Connect moments with people.
+  why: Discoveries need human context.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/science-through-time.md
+  done-when: Add six sourced profiles.
+  owner: codex
+  area: learn
+  kind: build
+- number: 266
+  state: closed
+  id: TIME-POLISH
+  title: Timeline presentation
+  goal: Refine timeline presentation.
+  why: Long pages obscure the main path.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/science-through-time.md
+  done-when: Verify details and navigation.
+  owner: codex
+  area: learn
+  kind: build
+- number: 314
+  state: open
+  id: TIME-SCHEMA
+  title: Shared historical events
+  goal: Unify the historical events used in three views.
+  why: Repeated dates can drift across pages.
+  milestone: Organize at scale
+  status: ready
+  links:
+  - I-068
+  - docs/design/science-through-time.md
+  done-when: Map the science lesson, vision tree and timeline to common event identifiers.
+  owner: codex
+  area: learn
+  kind: design
+- number: 312
+  state: open
+  id: TIME-SCOPE
+  title: Timeline display choices
+  goal: Choose the timeline categories and time scale.
+  why: The default view shapes which history readers see.
+  milestone: Organize at scale
+  status: waiting-author
+  links:
+  - I-068
+  - docs/design/science-through-time.md
+  done-when: Set subject coverage, calendar choices, scale and inclusion of present ideas.
+  owner: author
+  area: learn
+  kind: decision
+- number: 264
+  state: closed
+  id: TIME-STORY
+  title: Guided history readings
+  goal: Build guided timeline readings.
+  why: A chronology alone can overwhelm newcomers.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/science-through-time.md
+  done-when: Connect moments into a story.
+  owner: codex
+  area: learn
+  kind: build
+- number: 260
+  state: closed
+  id: TIME-UX-02
+  title: Finding timeline events
+  goal: Improve event discovery.
+  why: Dense dates are hard to scan.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/science-through-time.md
+  done-when: Check timeline navigation.
+  owner: codex
+  area: learn
+  kind: build
+- number: 261
+  state: closed
+  id: TIME-UX-03
+  title: Reading timeline events
+  goal: Refine the event reading view.
+  why: Context can disappear after selection.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/science-through-time.md
+  done-when: Verify movement to related events.
+  owner: codex
+  area: learn
+  kind: build
+- number: 262
+  state: closed
+  id: TIME-UX-04
+  title: Timeline controls
+  goal: Simplify timeline controls.
+  why: Readers need a clear way back.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/science-through-time.md
+  done-when: Check control behavior across views.
+  owner: codex
+  area: learn
+  kind: build
+- number: 263
+  state: closed
+  id: TIME-VARIANTS
+  title: Timeline alternatives
+  goal: Compare timeline layouts.
+  why: One layout may obscure relationships.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/science-through-time.md
+  done-when: Test alternative views in both languages.
+  owner: codex
+  area: learn
+  kind: build
+- number: 267
+  state: closed
+  id: TREE-MAIN
+  title: Tree as primary view
+  goal: Make the tree the main timeline.
+  why: Readers need a consistent starting point.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/science-through-time.md
+  done-when: Keep the story and trial views reachable.
+  owner: codex
+  area: learn
+  kind: build
+- number: 268
+  state: closed
+  id: TREE-SIZE
+  title: Timeline page size
+  goal: Reduce the timeline payload.
+  why: Large trees slow the first view.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-068
+  - docs/design/science-through-time.md
+  done-when: Check the page budget.
+  owner: codex
+  area: learn
+  kind: build
+- number: 290
+  state: closed
+  id: UTFIX-A11Y
+  title: Accessible focus fixes
+  goal: Repair accessibility regressions.
+  why: Recent controls need keyboard support.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Check focus and readable text.
+  owner: codex
+  area: learn
+  kind: fix
+- number: 205
+  state: closed
+  id: UTFIX-COLLAB
+  title: Save feedback
+  goal: Repair shared writing interactions.
+  why: Reviewers need clear save feedback.
+  milestone: Step 3
+  status: done
+  links:
+  - I-067
+  - docs/design/editor-ux-review.md
+  done-when: Exercise invited editing controls.
+  owner: codex
+  area: contribute
+  kind: fix
+- number: 288
+  state: closed
+  id: UTFIX-EN
+  title: English labels
+  goal: Repair English page wording.
+  why: Ambiguous terms confused readers.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Check people and paper labels.
+  owner: codex
+  area: learn
+  kind: fix
+- number: 289
+  state: closed
+  id: UTFIX-FA
+  title: Farsi layout
+  goal: Repair Farsi page presentation.
+  why: Right-to-left readers need consistent controls.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Verify layout and translated labels.
+  owner: codex
+  area: learn
+  kind: fix
+- number: 276
+  state: closed
+  id: UX-REVIEW-01
+  title: Independent design comparison
+  goal: Compare the first experience designs.
+  why: Design assumptions need a second reading.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Record agreements and objections.
+  owner: codex
+  area: learn
+  kind: design
+- number: 283
+  state: closed
+  id: UX-REVIEW-2
+  title: Follow-up experience review
+  goal: Repeat the site experience review.
+  why: Recent additions changed workflows.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Document remaining issues.
+  owner: codex
+  area: learn
+  kind: design
+- number: 284
+  state: closed
+  id: UX2-ACCOUNT
+  title: Personal navigation
+  goal: Refine personal navigation.
+  why: Members need to find their work.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Check entry and return controls.
+  owner: codex
+  area: learn
+  kind: build
+- number: 286
+  state: closed
+  id: UX2-ITEMS
+  title: Item details
+  goal: Refine item details.
+  why: A record needs visible context.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Verify item navigation and links.
+  owner: codex
+  area: learn
+  kind: build
+- number: 285
+  state: closed
+  id: UX2-PAPERS
+  title: Finding papers
+  goal: Improve paper discovery.
+  why: Readers need a clear reading route.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Check the paper list and detail pages.
+  owner: codex
+  area: learn
+  kind: build
+- number: 200
+  state: closed
+  id: UXFIX-03
+  title: Developer submission receipts
+  goal: Connect developer submissions to private review.
+  why: Sending a patch needs a receipt.
+  milestone: Step 1
+  status: done
+  links:
+  - I-070
+  - docs/design/contributor-path.md
+  done-when: Verify the submission path.
+  owner: codex
+  area: contribute
+  kind: fix
+- number: 92
+  state: closed
+  id: VERSIONS-FIX
+  title: Page version build failure
+  goal: Restore bilingual page version builds.
+  why: A missing value stopped the release.
+  milestone: Step 6
+  status: done
+  links:
+  - I-072
+  - docs/system/02-infrastructure.md
+  done-when: The version builder completes in both languages.
+  owner: claude
+  area: release
+  kind: fix
+- number: 12
+  state: open
+  id: VIDEO-V4-TEST
+  title: Ask a new viewer to explain the current film
+  goal: Learn whether the example makes sense before commissioning another script.
+  why: Nobody has tested what a viewer takes away.
+  milestone: Organize at scale
+  status: waiting-author
+  links:
+  - I-071
+  - docs/design/landing-preview.md
+  done-when: Collect an unaided explanation of open science and a next step before revising the film.
+  owner: author
+  area: video
+  kind: decision
+- number: 13
+  state: open
+  id: VIDEO-V5-SCRIPT
+  title: Decide whether to commission video v5
+  goal: Decide whether a new film would help people find their way into shared research.
+  why: The cancelled draft needs evidence from v4 before production.
+  milestone: Organize at scale
+  status: waiting-author
+  links:
+  - I-071
+  - docs/design/landing-preview.md
+  done-when: Choose between keeping v4, a new ending or a shorter example showing digital tools, then review text
+    before any render.
+  owner: author
+  area: video
+  kind: decision
+- number: 332
+  state: closed
+  id: VISION-REVIEW
+  title: Vision alternatives
+  goal: Compare alternative vision statements.
+  why: The public purpose needs a clear explanation.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-071
+  - docs/design/how-system.md
+  done-when: Document three candidates and their tradeoffs.
+  owner: claude
+  area: learn
+  kind: design
+- number: 300
+  state: closed
+  id: WORDS-TIDY
+  title: Decision vocabulary
+  goal: Use consistent decision words.
+  why: Different names obscured identical actions.
+  milestone: Organize at scale
+  status: done
+  links:
+  - I-070
+  - docs/design/site-ux-review.md
+  done-when: Check shared decision labels.
+  owner: codex
+  area: learn
+  kind: build
+- number: 320
+  state: closed
+  id: WORKSPACE
+  title: Practice proposals
+  goal: Introduce proposals in the practice room.
+  why: People need a safe way to learn review.
+  milestone: Step 1
+  status: done
+  links:
+  - I-067
+  - docs/design/collaboration-layer.md
+  done-when: Test a copy, claim, paragraph decision and credit.
+  owner: claude
+  area: contribute
+  kind: build
+- number: 321
+  state: closed
+  id: WORKSPACE-FIX
+  title: Practice workflow repairs
+  goal: Resolve the practice review findings.
+  why: Saving and withdrawal must respect other writers.
+  milestone: Step 1
+  status: done
+  links:
+  - I-067
+  - docs/design/collaboration-layer.md
+  done-when: Recheck the seventeen reported corrections.
+  owner: claude
+  area: contribute
+  kind: fix
+- number: 50
+  state: open
+  id: WORLD-VIEW
+  title: Check the overview against the intended vision
+  goal: Describe present limits to science without overstating their reach.
+  why: The description of science may overstate or soften the problem.
+  milestone: Step 6
+  status: waiting-author
+  links:
+  - I-072
+  - docs/system/00-overview.md
+  done-when: Approve the account of present conditions and the four aims or specify changes.
+  owner: author
+  area: infra
+  kind: decision
+- number: 207
+  state: closed
+  id: WRITE-COLLAB
+  title: Shared editing awareness
+  goal: Show shared selections and revision comparisons.
+  why: Writers need awareness of others.
+  milestone: Step 3
+  status: done
+  links:
+  - I-067
+  - docs/design/editor-ux-review.md
+  done-when: Compare saves and show discussion context.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 208
+  state: closed
+  id: WRITE-COLLAB-FIX
+  title: Presence during saves
+  goal: Keep presence updates timely.
+  why: Frequent saves delayed updates.
+  milestone: Step 3
+  status: done
+  links:
+  - I-067
+  - docs/design/editor-ux-review.md
+  done-when: Check polling during active editing.
+  owner: codex
+  area: contribute
+  kind: fix
+- number: 130
+  state: closed
+  id: WRITER-01
+  title: Paragraph suggestions
+  goal: Open paragraph suggestions in a copy.
+  why: Readers need the original context.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Display submitted decisions beside edits.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 131
+  state: closed
+  id: WRITER-02
+  title: Private suggestion storage
+  goal: Keep suggested changes private.
+  why: Typing together should preserve draft boundaries.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Test suggestion storage through shared editing.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 132
+  state: closed
+  id: WRITER-03
+  title: Invited paper comments
+  goal: Add invited paper comments.
+  why: Reviewers need context for feedback.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Show eligible discussions on the paper and in the editor.
+  owner: codex
+  area: contribute
+  kind: build
+- number: 133
+  state: closed
+  id: WRITER-04
+  title: Inline word differences
+  goal: Compare wording inline.
+  why: Whole paragraphs hide small corrections.
+  milestone: Step 1
+  status: done
+  links:
+  - I-069
+  - docs/design/fork-and-pr.md
+  done-when: Align blocks and highlight changed words.
+  owner: codex
+  area: contribute
+  kind: build

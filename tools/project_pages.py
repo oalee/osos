@@ -21,6 +21,7 @@ import study
 import study_html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 SPECIAL = {"qa": "questions"}   # project slugs whose page is not a project page file
 E = html.escape
 
@@ -111,6 +112,17 @@ def anchor(url, text):
     return f'<a href="{E(url)}">{E(text)}</a>'
 
 
+def project_join_link(slug, title):
+    from contribution_door import notes
+    try:
+        config = json.loads(notes.EDITOR.read_text(), object_pairs_hook=notes.join_requests.unique)
+        if notes.join_requests.offered(config, slug):
+            return anchor(notes.join_requests.PROJECT_ROUTE + "?project=" + slug, title)
+    except (OSError, ValueError, AttributeError):
+        pass
+    return ""
+
+
 def overview(row, e, ctx=None):
     """The same public summary precedes every story, study or project package."""
     t = STR["en"]
@@ -155,6 +167,8 @@ def overview(row, e, ctx=None):
         actions.append(anchor("#answer", t["findings"]))
         if ctx.get("watch"):
             actions.append(anchor(ctx["watch"], t["watch"]))
+    if not blind and (join := project_join_link(row.get("s"), t["tasks"])):
+        actions.append(join)
     if doors.get("case"):
         actions.append(anchor(doors["case"], t["story"]))
     b = [f'<p class="crumb">{anchor("/en/projects/", t["back"])}</p>',
@@ -175,7 +189,19 @@ def home_body(slug, e, all_, dist=None, row=None):
         row = next(r for r in build_rows(dist, all_)[0] if r["k"] == "project" and r["s"] == slug)
     st = study.load(slug)
     ctx = study_context(slug, e, dist, row) if st is not None else None
-    b = [overview(row, e, ctx)]
+    panel = ''
+    if not e.get("blind"):
+        from say import record_pages
+        parts, panel = record_pages.released(f"/en/projects/{slug}/", "project", lambda word: E(STR["en"].get(word, word)))
+        if parts:
+            e = dict(e, title=parts["title"], goal=parts["body"])
+            row = dict(row, q=parts["summary"], ask=parts["needs"])
+            if st is not None:
+                panel += '<p dir="auto">' + E(parts["body"]) + '</p>'
+    b = [overview(row, e, ctx) + panel]
+    if not e.get('blind'):
+        from say import record_links
+        b[0] += record_links.more(f"/en/projects/{slug}/", lambda word: E(STR["en"].get(word, word)))
     if st is not None:
         return b[0] + study_html.page(slug, e, all_, dist, st, ctx)
     sw = (yaml.safe_load(open(os.path.join(ROOT, "site/map/views.yml"), encoding="utf-8")) or {}).get("source_words", {}).get("en", {})
@@ -225,19 +251,51 @@ def home_body(slug, e, all_, dist=None, row=None):
     return "\n".join(b)
 
 
+def farsi_fallback(dist, slug, title):
+    """Keep translated homes and existing project-specific redirects intact."""
+    page = dist / "fa/projects" / slug / "index.html"
+    if not page.exists():
+        page.parent.mkdir(parents=True, exist_ok=True)
+        page.write_text(redirect_page("fa", f"/en/projects/{slug}/", title), encoding="utf-8")
+
+
 def homes(dist):
     doors = json.load(open(os.path.join(dist, "api/doors.json"), encoding="utf-8"))
     tpl = open(os.path.join(ROOT, "shell/project.html"), encoding="utf-8").read()
     rows = {r["s"]: r for r in build_rows(dist, doors["projects"])[0] if r["k"] == "project"}
+    from say import record_pages, record_structure
+    moved = record_structure.redirects("project")
     n = 0
     for slug, e in doors["projects"].items():
         d = os.path.join(dist, "en/projects", slug)
         os.makedirs(d, exist_ok=True)
+        url = f"/en/projects/{slug}/"
+        if not e.get("blind"):
+            farsi_fallback(Path(dist), slug, e["title"])
+        if url in moved:
+            if e.get("blind"):
+                raise ValueError("Unavailable project.")
+            (Path(d) / "index.html").write_text(redirect_page("en", moved[url], e["title"]))
+            continue
         page = (tpl.replace("{{TITLE}}", E(e["title"])).replace("{{SLUG}}", E(slug))
                 .replace("{{DESC}}", E((e.get("goal") or "")[:200])).replace("{{BODY}}", re.sub(r"(<p class=\"crumb\">.*?</p>)", lambda m: m.group(1) + part_of_html(slug, doors["projects"]),
                                                                                        home_body(slug, e, doors["projects"], dist, rows[slug]), count=1, flags=re.S)))
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page)
         n += 1
+    for key, entry in record_pages.catalogue().items():
+        if entry["kind"] != "project" or not entry["versions"][0].get("parent"):
+            continue
+        url = entry["url"]
+        if key in doors["projects"] or url != f"/en/projects/{key}/":
+            raise ValueError("Split address unavailable.")
+        parts, panel = record_pages.released(url, "project", lambda word: E(STR["en"].get(word, word)))
+        title = E(parts["title"])
+        body = f'<h1>{title}</h1>{panel}<p dir="auto">{E(parts["body"])}</p>'
+        page = (tpl.replace("{{TITLE}}", title).replace("{{SLUG}}", key)
+                .replace("{{DESC}}", E(parts["body"][:200])).replace("{{BODY}}", body))
+        d = Path(dist) / url.strip("/")
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(redirect_page("en", moved[url], title) if url in moved else page)
     print("project homes:", n)
 
 
@@ -569,7 +627,7 @@ STATE_KEY = {"Idea": "idea", "Proposal": "proposal", "In progress": "progress", 
 STR = {
  "en": {"title": "Research projects", "tag": "Research done in the open, and the platform it is done on.", "find": "Find a project", "ph": "A name or a topic",
         "case": "Case study", "bykind": "Project type", "byproblem": "Problem", "needs": "Requests",
-        "back": "All projects", "draft": "AI draft, not reviewed", "no_question": "No question recorded yet",
+        "tasks": "Tasks and people · Ask to join", "back": "All projects", "draft": "AI draft, not reviewed", "no_question": "No question recorded yet",
         "status": "Status", "people": "People", "repo": "Repository", "papers": "Papers", "problems": "Problems",
         "help": "Help needed", "files": "Browse files", "history": "History", "questions": "Questions",
         "blind": "Hidden during blind review", "no_paper": "No paper listed", "no_people": "No public credits yet",
@@ -919,6 +977,9 @@ def index_page(rows, lead=None, group="kind", needs="", lang="en", ptitle=None):
 
 def index(dist):
     rows, ptitle, ttitle = build_rows(dist)
+    from say import record_structure
+    moved = record_structure.redirects("project")
+    rows = [r for r in rows if r["u"] not in moved]
     os.makedirs(os.path.join(dist, "api"), exist_ok=True)
     json.dump({"rows": rows, "problems": ptitle, "topics": ttitle, "page": CAP, "parts": PARTS},
               open(os.path.join(dist, "api/projects-rows.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

@@ -434,7 +434,13 @@ class OpenSignup(SignupFixture):
             self.assertEqual(self.text[fid], base)
             self.assertFalse(self.threads)
             self.assertTrue(s.proposal_status(u,ticket)["held"])
-            self.assertIn("Waiting for a first look by a moderator", self.b.send("/account/")[2])
+            with patch.dict(s.cfg["features"], inbox=True):
+                queue = self.b.send("/account/for-you/")[2]
+                self.assertIn("Yours, waiting on others", queue)
+                self.assertIn("Paper proposal", queue)
+                self.assertIn("Fix words", queue)
+                self.assertNotIn(ticket, queue)
+            self.assertIn("Held for a first look", self.b.send("/account/")[2])
             self.assertEqual(s.copy_status(u,copy)["changes"][0]["state"], "waiting")
             self.assertIn("<ins>Corrected</ins>", admin.send("/account/inbox/")[2])
             self.assertNotIn("/fixtures", admin.send("/account/inbox/")[2])
@@ -442,7 +448,7 @@ class OpenSignup(SignupFixture):
             self.assertEqual(marks.clean(self.text[fid]), base)
             self.assertEqual(s.proposal_status(u,ticket)["paragraphs"][0]["state"], "open")
             account = self.b.send("/account/")[2]
-            self.assertIn("Waiting for the author to review your proposal.", account)
+            self.assertIn("Sent, waiting", account)
             self.assertIn(f'/edit/?proposal={ticket}&amp;lang=en&amp;paper=second', account)
             self.assertNotIn(ticket, admin.send("/account/")[2])
             self.assertFalse(s.can_open(u,"Second"))

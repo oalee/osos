@@ -83,3 +83,14 @@
 .git-guide { width: 100%; table-layout: fixed; border-collapse: collapse; overflow-wrap: anywhere; }
 .git-guide th, .git-guide td { padding: .7rem; text-align: start; border-bottom: 1px solid currentColor; }
 .git-guide tbody th { font-weight: normal; }
+
+.contribute .starters{margin-inline:0;font-weight:700}
+.contribute #growth .tiles{display:block}
+.contribute #growth .tiles a{padding:.5rem 0;border:0;border-radius:0;gap:0}
+.contribute #growth .tiles small{border:0;padding:0}
+.contribute:lang(en) a.paper-copy{
+  align-items:center;min-block-size:44px;box-sizing:border-box;padding:.6rem 1rem;
+  background:var(--ol-accent);color:var(--ol-accent-ink);border-radius:8px;text-decoration:none
+}
+.contribute a.paper-copy:hover{text-decoration:underline}
+.contribute a.paper-copy:focus-visible{outline:3px solid var(--ol-accent);outline-offset:3px}

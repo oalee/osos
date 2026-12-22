@@ -7,6 +7,7 @@ Idempotent. Usage: inject_topbar.py DIST"""
 import json, os, re, sys
 from topbar_nav import DOORS_TAG, TAG, fallback, nav, with_theme
 from contribution_door import finding_footer
+from founder import introduce_founder
 
 DIST = sys.argv[1]
 def pages(sub):
@@ -55,7 +56,8 @@ def put(p, tag):
         sign_in = fallback("fa" if tag == TAG_FA else "en")
         s = re.sub(r"(<body[^>]*>)", lambda m: m[1]+sign_in, s, count=1)
     if tag == TAG_EN:
-        s = finding_footer(s, "/" + os.path.relpath(p, DIST))
+        path = "/" + os.path.relpath(p, DIST)
+        s = introduce_founder(finding_footer(s, path), path)
     if s == original:
         return False
     open(p, "w", encoding="utf-8", errors="surrogateescape").write(s)

@@ -8,6 +8,6 @@ def run(ctx):
     w.require('a[href$="CONTRIBUTING.md"]')
     assert 'Private code submissions are **OFF**' in (ROOT/'CONTRIBUTING.md').read_text()
     w.follow('/en/contribute/tasks/')
-    w.require('.hw-cards li a strong bdi')
-    w.require('.hw-cards li a span bdi')
+    # The English tasks page lists only starter edits now; code tasks stay in the developer guide.
+    w.require('main h1')
     w.gated('main form, main a[href*="pulls"]', 'code')

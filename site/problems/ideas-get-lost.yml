@@ -1,0 +1,22 @@
+# English and Farsi are AI drafts, not reviewed by a person.
+id: ideas-get-lost
+level: open-science
+area: science
+title: "Ideas are lost when the people who brought them stop"
+title_fa: "وقتی صاحبان ایده‌ها کار را کنار می‌گذارند، ایده‌ها گم می‌شوند"
+summary: &summary "When someone leaves, others may have no record of what to try next."
+summary_fa: &summary_fa "وقتی کسی کار را رها می‌کند، شاید نوشته‌ای دربارهٔ گام بعدی برای دیگران نماند."
+plain: *summary
+plain_fa: *summary_fa
+made_by: "AI: codex"
+human_reviewed: false
+raised_by: "OSOS design draft, 2026-12-22"
+raised_by_fa: "پیش‌نویس طرح، ۲۰۲۶-۱۲-۲۲"
+stage: raised
+owner: {role: the maintainer of OSOS, named: false}
+answer_by: not set yet
+outcomes: [Adopt, Partly adopt, Set aside, Reject]
+knowledge: [open-science]
+unknown: ["What would another person need to carry the work forward?"]
+unknown_fa: ["فرد دیگری برای ادامهٔ کار به چه نیاز دارد؟"]
+facts: []

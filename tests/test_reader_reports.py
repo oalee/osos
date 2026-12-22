@@ -1,6 +1,7 @@
 """Offline HTTP adapter and private SQLite tests. No sockets or real identities."""
 import io
 import json
+import os
 from pathlib import Path
 import sqlite3
 import sys
@@ -27,13 +28,15 @@ class Reports(unittest.TestCase):
         self.enterContext(patch.object(server.privacy_scan, 'LISTS', [words]))
         self.cfg = dict(reader_reports=True, review_dir=str(root / 'private'), osos_root=str(root),
                         roots=[dict(label='Paper', path=str(root / 'paper'))],
-                        proposals=dict(allow=['Paper'], papers={'Paper': dict(slug=PAPER, doc='paper.md')}))
-        dist = root / 'site/_build/html'
+                        proposals=dict(allow=['Paper'], papers={'Paper': dict(slug=PAPER, doc='paper.md', released_version=2)}))
+        dist = root / 'released'
+        self.enterContext(patch.dict(os.environ, OSOS_NOTE_PUBLIC=str(dist)))
         api = dist / 'api/papers' / PAPER
         paper = dist / 'en/papers' / PAPER
         for path in (api, paper):
             path.mkdir(parents=True)
-        (api / 'activity.json').write_text('{"version":{"number":2},"propose_url":"/edit/"}')
+        (api / 'activity.json').write_text(json.dumps(dict(slug=PAPER, version=dict(number=2),
+            propose_url="/edit/", tab_urls=dict(read=f"/en/papers/{PAPER}/"))))
         (paper / 'index.html').write_text(''.join(f'<p id="p-intro-{i}">Text</p>' for i in range(1, 8)))
         self.store = server.Store(self.cfg)
         self.handler = server.make_handler(self.store, 1234, 'fixture.test')

@@ -44,7 +44,17 @@ class Contributor(unittest.TestCase):
                 t = self.cfg[lang]
                 doc = parse(dist / lang / 'contribute/index.html')
                 self.assertEqual(doc.html['dir'], 'rtl' if lang == 'fa' else 'ltr')
-                self.assertEqual([h.text for h in doc.select('h1')], [t['door']['h1']])
+                self.assertEqual([h.text for h in doc.select('h1')], [t['door']['h1'].format(paper="Carrying ideas further: open science as civic technology")])
+                if lang == 'en':
+                    self.assertNotRegex(doc.main.text, r'/home/|\b[A-Z]-\d{3}|WLF')
+                    self.assertTrue(doc.select_one('#growth:not([open]) .tiles'))
+                    self.assertTrue(doc.select_one('header .starters'))
+                    self.assertFalse(doc.select('#plain'))
+                    wlf = doc.select_one('[data-paper=wlf-propaganda]')
+                    self.assertFalse(wlf.select('details'))
+                    self.assertIn(t['wlf']['off'], wlf.text)
+                    self.assertEqual([a['href'] for a in wlf.select('a')], ['/en/wlf-paper/', '/en/wlf-method/'])
+                    continue
                 self.assertIn(t['form']['off_h'], doc.main.text)
                 self.assertEqual(len(doc.select('#ask li')), 4)
                 self.assertFalse(doc.select('form, input, [disabled]'))
@@ -70,12 +80,6 @@ class Contributor(unittest.TestCase):
                     self.assertEqual({a['href'] for a in doc.select('#plain a')},
                                      {'/fa/questions/?tab=help', '/fa/faq/', '/fa/learn/'})
                     self.assertTrue(doc.select_one('bdi[dir=ltr]').text)
-                else:
-                    self.assertFalse(doc.select('#plain'))
-                    wlf = doc.select_one('[data-paper=wlf-propaganda]')
-                    self.assertFalse(wlf.select('details'))
-                    self.assertIn(t['wlf']['off'], wlf.text)
-                    self.assertEqual([a['href'] for a in wlf.select('a')], ['/en/wlf-paper/', '/en/wlf-method/'])
                 for item in t['platform']['dev']:
                     href = self.cfg['links'][item['href']].format(lang=lang)
                     self.assertTrue(doc.select_one(f'#platform a[href="{href}"]'))
@@ -117,6 +121,10 @@ class Contributor(unittest.TestCase):
         cfg['papers'] = []
         for lang in ('en', 'fa'):
             html = guide.page(cfg, lang, 12, False, False)
+            if lang == 'en':
+                self.assertIn(cfg[lang]['paper']['none'], html)
+                self.assertNotIn('class="starters"', html)
+                continue
             self.assertIn(cfg[lang]['platform']['tasks_none'], html)
             self.assertIn(cfg[lang]['credit']['none'], html)
             self.assertIn(cfg[lang]['plain' if lang == 'fa' else 'paper']['none'], html)

@@ -28,7 +28,7 @@ if CLEAN:
     sys.argv.remove('--clean')
 
 # Never execute arbitrary instructions from Markdown or YAML.
-COMMANDS = """git clone https://ososcience.duckdns.org/git/osos/osos.git
+COMMANDS = """git clone --depth 1 https://ososcience.duckdns.org/git/osos/osos.git
 cd osos
 git switch -c fix-task-link
 git config --local user.name "River Finch"
@@ -53,9 +53,10 @@ class Guide(unittest.TestCase):
             tasks.build(Path('dist'))
         html = pages['dist/en/contribute/code/index.html']
         page = BeautifulSoup(html, 'html.parser')
+        self.assertIn("Code submissions are not open yet, so these steps are for practice only.", page.text)
         self.assertEqual((page.html['lang'], page.html['dir']), ('en', 'ltr'))
         self.assertNotIn('dist/fa/contribute/code/index.html', pages)
-        self.assertIn('/en/contribute/code/', pages['dist/en/contribute/tasks/index.html'])
+        self.assertIn('/en/contribute/code/', pages['dist/en/contribute/tasks/code/index.html'])
         self.assertNotRegex(html, r'/home/|/tmp/|\b[A-Z]+-\d+|<form')
         self.assertEqual([line for code in page.select('pre code')
                           for line in code.text.splitlines()], COMMANDS)

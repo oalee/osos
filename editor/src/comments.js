@@ -63,15 +63,19 @@ export function mentionPicker(el, field, people, language, translate = text => t
 export function openComments(id, author, api, el, options) {
   const { words: w, cursor, list, paper, dirty, go, language } = options;
   const heading = list ? w.lists : w.discussion;
-  const panel = el('dialog', { class: 'paper-panel', 'aria-label': heading,
+  const panel = options.panel || el('dialog', { class: 'paper-panel', 'aria-label': heading,
     lang: language, dir: language === 'fa' ? 'rtl' : 'ltr' });
   const button = (label, onclick) => el('button', { class: 'btn', onclick }, label);
   const field = label => el('textarea', { 'aria-label': label, placeholder: label, rows: 3, dir: 'auto', maxlength: 2000 });
   const notice = el('p', { role: 'alert' }), body = el('div');
-  panel.append(button(w.close, () => panel.close()), el('h2', {}, heading), notice, body);
-  panel.onclose = () => panel.remove();
-  document.body.append(panel);
-  panel.showModal();
+  if (options.host) {
+    options.host.replaceChildren(notice, body);
+  } else {
+    panel.append(button(w.close, () => panel.close()), el('h2', {}, heading), notice, body);
+    panel.onclose = () => panel.remove();
+    document.body.append(panel);
+    panel.showModal();
+  }
   const unsaved = dirty();
   let tab = options.tab || 'error', filter = options.filter || 'filterOpen', current, quote = cursor?.quote || '';
 
@@ -93,6 +97,18 @@ export function openComments(id, author, api, el, options) {
         result.threads.push(...saved.threads);
       }
       notice.textContent = '';
+      if (list && options.fixes && !options.selected) {
+        // Resolve only within the freshly authorized list, including resolved items.
+        const matches = result.threads.filter(t => t.changes?.some(c => c.number === options.fixes));
+        if (matches.length !== 1) {
+          notice.textContent = w.unavailable;
+          return;
+        }
+        const [item] = matches;
+        options.selected = item.id;
+        tab = item.kind;
+        filter = item.state === 'open' ? 'filterOpen' : 'resolved';
+      }
       render(result);
       if (held) notice.textContent = (language === 'fa' ? 'در صندوق خصوصی نویسنده است.' : options.translate('Waiting for a first look by a moderator. Your comment is still private.'));
     } catch (error) {
@@ -119,7 +135,7 @@ export function openComments(id, author, api, el, options) {
       threads = filtered(threads, tab, filter);
       if (!threads.length) body.append(el('p', {}, w.none));
     } else {
-      body.append(el('p', {}, w.shared));
+      if (!options.host) body.append(el('p', {}, w.shared));
       if (!current && options.selected) {
         const match = threads.find(t => t.id === options.selected);
         current = match?.anchor && paragraphs.find(p => p.anchor === match.anchor)?.id;
@@ -155,7 +171,7 @@ export function openComments(id, author, api, el, options) {
           el('small', {}, w[t.kind] + ' · ' + state + ' · ', el('bdi', {}, t.test_account ? w.test + ' · ' + t.author : t.author),
             ' · ', el('bdi', {}, t.time.slice(0, 10)), ' · ', w.reply + ' ' + t.replies.length)));
       if (i < 0) card.append(el('p', {}, place));
-      else card.append(button(place, () => { panel.close(); go(paragraphs[i]); }));
+      else card.append(button(place, () => { if (options.close) options.close(); else panel.close(); go(paragraphs[i]); }));
       card.append(el('blockquote', { dir: 'auto' }, t.quote));
       const report = post => {
         if (post.report && language === 'en') {
@@ -175,7 +191,7 @@ export function openComments(id, author, api, el, options) {
       }
       if (!t.inline && (author || (!t.member && open && t.mine))) card.append(button(open ? w.resolve : w.reopen,
         () => load({ action: open ? 'resolve' : 'reopen', thread: t.id })));
-      if (list) options.decorate?.({ card, panel, result, t, id, load, notice });
+      if (list) options.decorate?.({ card, panel, result, t, id, load, notice, paper, language });
       body.append(el('article', {}, card));
       if (options.selected === t.id) card.scrollIntoView({ block: "start" });
     }

@@ -90,7 +90,8 @@ class NewPages(unittest.TestCase):
                 doc = self.check_page(pages[f'/en/{name}/'])
                 self.assertTrue(doc.select_one('.item-total [role=status][tabindex="-1"]'))
                 self.assertTrue(doc.select_one('nav.item-tabs[aria-label]'))
-                self.assertTrue(doc.select_one('dialog #apply').get_text(strip=True))
+                if name != 'problems':  # PAPER-FIRST hides filters on short English problem lists
+                    self.assertTrue(doc.select_one('dialog #apply').get_text(strip=True))
         data = time_view.load()
         for design in ('lanes', 'metro', 'tree'):
             doc = self.check_page(time_view.page(data, 'en', design=design))

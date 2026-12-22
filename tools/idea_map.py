@@ -2,6 +2,7 @@
 """OSOS idea map data (docs/DESIGN.md sections 5 and 6a).
 
   idea_map.py --check      validate site/map/graph.yml against site/decisions.md; exit 1 on any error
+  idea_map.py --unplaced   offline JSON report of items with no place, including proposed placements in the search
   idea_map.py              check, then generate:
                              site/idea-map/graph.json   graph for the MCP server and scripts
                              site/idea-map.md           short page pointing to OSOS Explorer + a text list (no-JS fallback)
@@ -32,12 +33,17 @@ its exploration stays in the current graph: a failed attempt is knowledge too.
 Every node has a `level` for semantic zoom: 1 discipline, 2 field or main topic (projects too), 3 concept, idea,
 record, bug, claim, case study, proposal, 4 works and technical records. Topics set it in graph.yml; other kinds get
 a default by kind (bugs, claims and case studies may override it).
+For current records only, record_proposals enables a separate placement object.
+Its level is open-science, world or project. The offline checks and --unplaced
+also run while proposals are off. They never accept an AI suggestion.
 
 Audience is three-way: general (ideas, questions, principles), feature (something a reader sees or does),
 technical (how it is built). Records whose status in decisions.md starts with "retired" or "superseded" are history:
 they stay in decisions.md and Git, and are left out of graph.yml and the current graph (past versions: api.py).
 """
 import glob, json, os, re, sys
+from collections import defaultdict, deque
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
@@ -467,7 +473,269 @@ def check_timelines(g, works, topics, extra):
     return errs
 
 
-def check(g, decs, qa=None):
+def question_sources(site, g, questions, papers, load):
+    """Use the same keys as items_index, including one question shared by several papers."""
+    from items_index import proposal_questions
+
+    titles = {"qa/" + slug: q.get("title") for slug, q in questions.items()}
+    reader = load(site / "reader-questions.yml")
+    for i, entry in enumerate(reader["faq"], 1):
+        key = entry.get("id", entry.get("source", str(i)))
+        titles["reader/faq/" + key] = entry["en"][0]
+    projects = {p["slug"] for p in g.get("projects") or []}
+    for path in (site / "projects").glob("*/case.yml"):
+        project = path.parent.name
+        if project in projects and project != "wlf-propaganda":
+            question = load(path).get("question")
+            if question:
+                titles["case/" + project] = question
+    for proposal in g.get("proposals") or []:
+        slug = proposal["slug"]
+        path = site / "proposals" / (slug + ".yml")
+        if not path.is_file():
+            if not proposal.get("page"):
+                continue
+            path = site / proposal["page"]
+        for qid, q, _ in proposal_questions(path):
+            titles[f"proposal/{slug}/{qid}"] = q["text"]
+    about = defaultdict(list)
+    readings = {}
+    for project, paper in papers.items():
+        for q in paper.get("questions", []):
+            slug = q["slug"]
+            key = "research/" + slug
+            about[key].append("paper/" + project)
+            titles[key] = q.get("title") or titles.get(key)
+            reading = reader["papers"].get(project, {}).get(slug)
+            if reading:
+                readings[f"reader/paper/{project}/{slug}"] = dict(
+                    kind="question", title=reading["en"][0], level="project", project=project,
+                    parent=key, asked_about=["paper/" + project])
+    return titles, about, readings
+
+
+def placement_graph(g, errors, questions=None, wording=None):
+    """Current English placement graph, independent of the historical map's numeric zoom.
+
+    Use scoped record keys and project slugs as in graph.yml. Namespace problem
+    and paper slugs because the same slug can also denote a project or topic.
+    Never treat legacy about, relates-to or infrastructure links as parents.
+    """
+    tools = os.path.dirname(os.path.abspath(__file__))
+    if tools not in sys.path:
+        sys.path.insert(0, tools)
+    import problems, idea_links
+
+    site = Path(SITE)
+    if questions is None:
+        questions = load_qa()[0]
+    if wording is None:
+        wording = problems.load(site / "map/ideas.yml")
+    bank = wording.get("ideas", {})
+    items = {}
+
+    def add(key, kind, row):
+        if key in items:
+            errors.append(f"{key}: duplicate placement")
+        if row.get("kind") != kind:
+            errors.append(f"{key}: kind must be {kind}")
+        if "parents" in row:
+            errors.append(f"{key}: use one parent, never a parents list")
+        # Keep the working set small. Public text, facts and legacy links stay in their sources.
+        fields = ("title", "level", "parent", "project", "nested_in", *PLACEMENT_LINKS)
+        items[key] = {"kind": kind, **{f: row[f] for f in fields if f in row}}
+
+    for row in g.get("projects") or []:
+        add(row["slug"], "project", row)
+    for row in g.get("records") or []:
+        expected = KINDS.get(str(row.get("id"))[:1])
+        if expected in ("idea", "question") or row.get("kind") in ("idea", "question", "problem"):
+            key = f"{row.get('scope')}/{row.get('id')}"
+            if expected not in ("idea", "question", "problem"):
+                errors.append(f"{key}: id and kind disagree")
+                continue
+            add(key, expected, row)
+            if "addresses" in row:
+                errors.append(f"{key}: use idea-problem-links.yml for addresses")
+                items[key].pop("addresses")
+    papers = problems.load(site / "map/papers.yml")
+    for path in sorted((site / "projects").glob("*/paper.yml")):
+        papers[path.parent.name] = problems.load(path)
+    titles, about, readings = question_sources(site, g, questions, papers, problems.load)
+    for row in g.get("question_placements") or []:
+        key = row.get("id")
+        if not isinstance(key, str) or key not in titles:
+            errors.append(f"{key}: unknown question")
+            continue
+        add(key, "question", dict(row, title=titles[key]))
+        if key in about:
+            if "asked_about" in row:
+                errors.append(f"{key}: research links come from the papers")
+            items[key]["asked_about"] = about[key]
+    for key in sorted(titles.keys() - items.keys()):
+        errors.append(f"{key}: missing question placement")
+    for key, row in readings.items():
+        add(key, "question", row)
+
+    for path in sorted((site / "problems").glob("*.yml")):
+        row = problems.load(path)
+        row.setdefault("kind", "problem")
+        add("problem/" + row["id"], "problem", row)
+    for project in sorted(papers):
+        add("paper/" + project, "paper", dict(kind="paper", title=papers[project].get("title", project),
+                                             level="project", project=project, reports_on=[project]))
+
+    # Keep the existing person-only link decisions authoritative, including rejections.
+    decisions = {(r["idea"], r["problem"]): r for r in idea_links.load()}
+    for local, note in bank.items():
+        key = "osos/" + local
+        if any(f in note for f in ("kind", "level", "parent", "project")):
+            errors.append(f"{key}: put placement fields on the graph record")
+        targets = note.get("proposed_addresses", [])
+        if not isinstance(targets, list) or not all(isinstance(t, str) for t in targets):
+            errors.append(f"{key}: proposed_addresses must be a list of problem slugs")
+            continue
+        for target in targets:
+            decisions.setdefault((local, target), {"state": "proposed"})
+    for (local, slug), link in decisions.items():
+        if link["state"] == "rejected":
+            continue
+        key = "osos/" + local
+        if items.get(key, {}).get("kind") != "idea":
+            errors.append(f"{key}: addresses must start at an idea")
+            continue
+        items[key].setdefault("addresses", []).append("problem/" + slug)
+
+    roots = {"problem/" + slug for slug in problems.ROOTS}
+    for row in items.values():
+        if row["kind"] != "problem":
+            continue
+        if isinstance(row.get("parent"), str):
+            parent = "problem/" + row["parent"]
+            # PROBLEM-LEVELS requires provisional parents on the two world
+            # branches. In §2 world problems stand alone or below other world problems.
+            if row.get("level") == "world" and parent in roots:
+                del row["parent"]
+            else:
+                row["parent"] = parent
+        if "serves" in row:
+            row["serves"] = ["problem/" + str(row["serves"])]
+    if {k for k, r in items.items() if r["kind"] == "problem" and r.get("level") == "open-science"
+            and "parent" not in r} != roots:
+        errors.append("expected the four fixed open-science problem roots")
+    check_placements(items, errors, problems.LEVELS)
+    return items
+
+
+PLACEMENT_LINKS = {
+    "addresses": ("idea", ("problem",)),
+    "works_on": ("project", ("problem", "idea")),
+    "asked_about": ("question", ("problem", "idea", "paper")),
+    "reports_on": ("paper", ("project",)),
+    "serves": ("problem", ("problem",)),
+}
+
+
+def check_placements(items, errors, levels):
+    parents = {}
+    for key, row in items.items():
+        kind, level, parent = row["kind"], row.get("level"), row.get("parent")
+        if level not in levels:
+            errors.append(f"{key}: level must be one of {', '.join(levels)}")
+        if "parent" in row:
+            if not isinstance(parent, str) or not parent:
+                errors.append(f"{key}: parent must be one item id")
+            elif parent == key:
+                errors.append(f"{key}: cannot be its own parent")
+            elif items.get(parent, {}).get("kind") != kind:
+                errors.append(f"{key}: parent {parent} must be an existing {kind}")
+            else:
+                parents[key] = parent
+                if level != "project" and items[parent].get("level") != level:
+                    errors.append(f"{key}: invalid parent level for {parent}")
+        if kind == "project":
+            if parent != row.get("nested_in") or (level == "project") != bool(parent):
+                errors.append(f"{key}: a subproject needs level project and parent matching nested_in")
+        if level == "project" and kind != "project":
+            project = row.get("project")
+            if not isinstance(project, str) or items.get(project, {}).get("kind") != "project":
+                errors.append(f"{key}: project level requires an existing project")
+            if kind == "problem" and "serves" not in row:
+                errors.append(f"{key}: project problem must serve a world problem")
+        elif "project" in row:
+            errors.append(f"{key}: unexpected project field")
+        for field, (source, kinds) in PLACEMENT_LINKS.items():
+            if field not in row:
+                continue
+            targets = row[field]
+            if kind != source or not isinstance(targets, list):
+                errors.append(f"{key}: {field} must be a list on a {source}")
+                continue
+            for target in targets:
+                if not isinstance(target, str) or items.get(target, {}).get("kind") not in kinds:
+                    errors.append(f"{key}: {field} target {target} must be an existing {' or '.join(kinds)}")
+                elif field == "serves" and (level != "project" or items[target].get("level") != "world"):
+                    errors.append(f"{key}: serves must connect a project problem to a world problem")
+
+    # Walk each parent edge once, even on a branch deeper than Python's recursion limit.
+    done = set()
+    for start in parents:
+        key = start
+        path = set()
+        while key in parents and key not in done:
+            if key in path:
+                errors.append(f"{key}: parent cycle")
+                break
+            path.add(key)
+            key = parents[key]
+        done.update(path)
+
+
+def unplaced(items):
+    """A topic or area alone cannot place an item. Follow parents and typed links transitively."""
+    incoming = defaultdict(list)
+    placed = set()
+    for key, row in items.items():
+        if row["kind"] == "problem" and row["level"] in ("world", "open-science") and "parent" not in row:
+            placed.add(key)
+        for field in ("parent", "project"):
+            if field in row:
+                incoming[row[field]].append(key)
+        for field in PLACEMENT_LINKS:
+            for target in row.get(field, []):
+                incoming[target].append(key)
+    queue = deque(placed)
+    while queue:
+        for child in incoming[queue.popleft()]:
+            if child not in placed:
+                placed.add(child)
+                queue.append(child)
+    return [dict(id=k, kind=items[k]["kind"], level=items[k]["level"], title=items[k].get("title", ""),
+                 reason="No parent, project or typed link reaches a world or open-science problem")
+            for k in sorted(items.keys() - placed)]
+
+
+def placement_enabled():
+    config = Path(ROOT, "editor/config.json")
+    if not config.is_file():
+        return False
+    features = json.loads(config.read_text(encoding="utf-8")).get("features")
+    return isinstance(features, dict) and features.get("record_proposals") is True
+
+
+def attach_placements(nodes, items):
+    """Only add proposal metadata to existing nodes. Never replace numeric zoom or add public pages."""
+    if not placement_enabled():
+        return
+    for key in nodes.keys() & items.keys():
+        row = items[key]
+        # Match the editor's typed relation names (asked-about, works-on, reports-on).
+        fields = ("level", "parent", "project", *PLACEMENT_LINKS)
+        nodes[key]["placement"] = {"state": "proposed",
+                                   **{f.replace("_", "-"): row[f] for f in fields if f in row}}
+
+
+def check(g, decs, qa=None, *, placements=None):
     errs = []
     projects = {p["slug"]: p for p in g.get("projects") or []}
     if len(projects) != len(g.get("projects") or []):
@@ -699,6 +967,9 @@ def check(g, decs, qa=None):
         if w not in served:
             errs.append("way %s: must serve a goal (add a serves link to it)" % w)
     qs, faqs = qa if qa is not None else load_qa()
+    items = placement_graph(g, errs, qs)
+    if placements is not None:
+        placements.update(items)
     qids = {"qa/%s" % s for s in qs}
     for x in qids:
         if x in ids:
@@ -1115,12 +1386,16 @@ def main():
     g = load_graph()
     decs = load_decisions()
     qa = load_qa()
-    errs = check(g, decs, qa)
+    placements = {}
+    errs = check(g, decs, qa, placements=placements)
     if errs:
         print("idea_map check: %d error(s)" % len(errs), file=sys.stderr)
         for e in errs:
             print("  - " + e, file=sys.stderr)
         sys.exit(1)
+    if "--unplaced" in sys.argv:
+        print(json.dumps(unplaced(placements), ensure_ascii=False, indent=2))
+        return
     if "--check" in sys.argv:
         nodes, links = build_model(g, qa)
         kinds, types = {}, {}
@@ -1129,6 +1404,7 @@ def main():
         for l in links:
             types[l["type"]] = types.get(l["type"], 0) + 1
         print("idea_map check: OK (%d nodes, %d links)" % (len(nodes), len(links)))
+        print("  items without a place: %d (use --unplaced for details)" % len(unplaced(placements)))
         print("  nodes by kind: " + ", ".join("%s %d" % (k, kinds.get(k, 0)) for k in NODE_KINDS))
         print("  links by type: " + ", ".join("%s %d" % (t, types.get(t, 0)) for t in LINK_TYPES))
         about_from = {l["from"] for l in links if l["type"] == "about"}
@@ -1138,6 +1414,7 @@ def main():
         print("  questions: %d, FAQ files: %d (%d entries)" % (len(qa[0]), len(qa[1]), sum(len(f.get("entries") or []) for f in qa[1].values())))
         return
     nodes, links = build_model(g, qa)
+    attach_placements(nodes, placements)
     os.makedirs(OUT, exist_ok=True)
     for old in glob.glob(os.path.join(OUT, "*.svg")) + glob.glob(os.path.join(SITE, "idea-map-*.md")):
         os.remove(old)                                # retired static views

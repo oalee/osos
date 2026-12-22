@@ -220,7 +220,7 @@ def researcher(browser, base):
     see(p, 'body', 'Who runs OSOS', 'pen name', 'AI tools')
     see(p, 'a[href="/git/osos"]', 'Code and history')
     follow(p, base, '/en/people/', 'Who is here')
-    see(p, '#members', 'OSOS maintainer')
+    see(p, '.people-one', 'Jolly Ocelot')
     visit(p, base, '/en/')
     follow(p, base, '/en/papers/', 'Read the papers')
     see(p, 'body', 'Draft, written with AI', 'not yet approved')
@@ -271,7 +271,7 @@ def report(p, base, phone):
     press(p, '#welcome button', 'Confirm')
     expect(p.locator('#welcome')).to_be_hidden()
     visit(p, base, PAPER)
-    for selector, label in [('.pb-edit', 'Edit'), ('.pb-propose', 'Make your copy')]:
+    for selector, label in [('.pb-edit', 'Edit'), ('#paper-bar .pb-propose', 'Make your copy')]:
         target(p, see(p, selector, label), label)
     link = p.locator('#reading .pb-report').nth(5 if phone else 3)
     para = link.locator('..')
@@ -298,7 +298,7 @@ def report(p, base, phone):
     if not phone:
         see(p, '.card.type-error:visible', message)
     visit(p, base, PAPER)
-    press(p, '.pb-propose', 'Make your copy')
+    press(p, '#paper-bar .pb-propose', 'Make your copy')
     see(p, '#copybar.on', 'This is your copy',
         'Only accepted edits reach the paper' if phone else 'until the author accepts')
     see(p, RICH, 'Carrying ideas further')
@@ -347,7 +347,7 @@ def collaborator(browser, fixture):
     p.fill('#cl-stmt-2', fee_claim)
     p.fill('#cl-src-2', 'DOAJ 2023')
     press(p, '#fr-send', 'Send')
-    see(p, '#cpstate', '0 accepted, 0 declined, 2 waiting')
+    see(p, '#cpstate', 'Accepted 0 · Not accepted 0 · Sent, waiting 2')
 
     owner = page(browser, base, key=key)
     visit(owner, base, '/author')
@@ -355,20 +355,24 @@ def collaborator(browser, fixture):
     press(owner, '#btn-changes', 'Changes')
     see(owner, '#changes-box .chcard', 'Sara Reviewer', summary, claim, fee_claim, 'DOAJ 2023', 'Has evidence',
         'Before', 'After', first, second)
-    owner.locator('.chpara').filter(has_text=first).locator('.ch-accept').click()
-    see(owner, '#toast.show', '1 change accepted')
+    form = owner.locator('.chpara').filter(has_text=first).locator('form.decision')
+    form.locator('select').select_option(label='Accept')
+    form.locator('textarea').fill('The reference supports this change.')
+    form.locator('button').click()
+    see(owner, '#toast.show', 'Accepted · 1')
     if not owner.is_visible('#changes-box'):
         press(owner, '#btn-changes')
-    owner.locator('.chpara').filter(has_text=second).locator('.ch-decline').click()
-    see(owner, '.modal.small', 'Why')
+    form = owner.locator('.chpara').filter(has_text=second).locator('form.decision')
+    form.locator('select').select_option(label='Decline')
+    assert 'Why? Write at least one sentence.' in form.inner_text()
     reason = 'Please cite the exact page for the fee figure.'
-    owner.fill('.modal.small textarea', reason)
-    press(owner, '.modal.small button.primary', 'OK')
-    see(owner, '#toast.show', '1 change declined')
+    form.locator('textarea').fill(reason)
+    form.locator('button').click()
+    see(owner, '#toast.show', 'Not accepted · 1')
     owner.context.close()
 
     p.reload()
-    see(p, '#cpstate', '1 accepted, 1 declined, 0 waiting')
+    see(p, '#cpstate', 'Accepted 1 · Not accepted 1 · Sent, waiting 0')
     press(p, '#cpstate summary')
     see(p, '#cpstate', reason, first, second)
     see(p, '.copy-outcome[data-outcome="Accepted"]', first)
@@ -385,7 +389,7 @@ def collaborator(browser, fixture):
 
     mobile = page(browser, base, phone=True, key=key)
     report(mobile, base, True)
-    see(mobile, '#cpstate', '1 accepted, 1 declined')
+    see(mobile, '#cpstate', 'Accepted 1 · Not accepted 1')
     assert mobile.locator('#copybar').bounding_box()['height'] < 160, 'Phone copy banner too tall'
     append_text(mobile, 1, 'See the fee table.')
     press(mobile, '#cp-send', 'Send')

@@ -42,7 +42,7 @@
         const back = page.querySelector('#context a').cloneNode(true);
         dialog.querySelector('h2').after(back);
       }
-      dialog.onclose = () => tile.focus();
+      dialog.onclose = () => (growth.contains(tile) && !growth.open ? growth.querySelector("summary") : tile).focus();
       tile.onclick = event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
         event.preventDefault();
@@ -86,7 +86,7 @@
   const slug = new URLSearchParams(location.search).get('paper');
   const paper = Array.from(page.querySelectorAll('article[data-paper]')).find(p => p.dataset.paper === slug);
   if (paper) {
-    if (growth) growth.open = true;
+    if (growth && growth.contains(paper)) growth.open = true;
     paper.classList.add('selected');
     if (paper.querySelector('.steps')) page.querySelector('[data-join]').dataset.paper = slug;
     if (!location.hash || location.hash === '#paper') {

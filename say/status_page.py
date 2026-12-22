@@ -75,7 +75,12 @@ def result(row, lang, days, code, confirm):
         body += f'<time datetime="{day}" dir="ltr">{num(day, lang)}</time>'
     if kind == "support" and state == "answered":
         labels = t["forms"].get("support", words()["en"]["forms"]["support"])
+        if row.get("research"):
+            labels = t["forms"].get("research", words()["en"]["forms"]["research"])
         body += f'<p>{escape(labels[outcome["decision"]])}</p>'
+        if row.get("credit") or row.get("anonymous"):
+            name = escape(labels["anonymous"]) if row.get("anonymous") else public_text(row["credit"])
+            body += '<p>' + s["credited"].format(name=f'<bdi>{name}</bdi>') + '</p>'
     if kind == 'join' and state == 'answered' and row.get('invitation'):
         invite = 'Open your invitation' if lang == 'en' else 'دعوت‌نامه‌تان را باز کنید'
         body += (f'<form method="post" action="/edit/api/join/claim" autocomplete="off">'
@@ -177,8 +182,15 @@ a,small{{color:#125d59}}h1,h2{{line-height:1.35}}button,input,textarea,select{{f
 button{{background:#115f59;color:white;cursor:pointer}}#code{{flex:1 1 12rem;min-width:0;font:1.1rem monospace}}
 input[type=checkbox]{{min-height:0}}label{{display:block;margin-block:.6rem}}article,[role=status]{{margin-block:1.4rem;background:white;padding:1rem;border-inline-start:4px solid #177269}}
 blockquote{{margin:1rem 0}}footer{{border-top:1px solid #cedad5;margin-block:2rem;padding-block:1rem}}
+@media (prefers-color-scheme:dark) {{
+  body {{color-scheme:dark;background:#14171a;color:#e8e6e1}}
+  a,small {{color:#98ded5}}
+  article,[role=status] {{background:#1b1f23;border-inline-start-color:#98ded5}}
+  button,input,textarea,select {{border-color:#98ded5}}
+  :focus-visible {{outline:3px solid #98ded5;outline-offset:3px}}
+}}
 </style>{script}</head><body>
-<main><nav><a href="/{lang}/contribute/">{t["entry"]["label"]}</a>
+<main><nav aria-label="{escape(t["entry"]["label"])}"><a href="/{lang}/contribute/">{t["entry"]["label"]}</a>
 <a lang="{other}" href="/{other}/contribute/status/">{switch}</a></nav>
 <h1>{title}</h1>{content}
 <footer><button hidden id="forget">{s["clear"]}</button><p><small>{t["ai_note"]}</small></p></footer>

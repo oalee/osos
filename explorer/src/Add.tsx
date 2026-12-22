@@ -162,7 +162,8 @@ export function Add({ g, kind, params }: { g: G; kind: string; params: URLSearch
   useEffect(() => { setChosen(!!kind); }, [kind]);
   const areas = g.nodes.filter((n) => n.kind === "area"), personas = g.nodes.filter((n) => n.kind === "persona"), infras = g.nodes.filter((n) => n.kind === "infrastructure");
   const text = f.kind === "idea" || f.kind === "problem" || f.kind === "solution" ? f.title : f.kind === "feature" ? f.title + " " + f.text : "";
-  const like = f.kind === "comment" || f.kind === "challenge" || f.kind === "offer" ? [] : similar(g, text, f.builds || f.on);
+  const remote = (f.kind === "idea" || f.kind === "problem") && document.querySelector('script[src="/en/_app/scale-live.js"]');
+  const like = remote || f.kind === "comment" || f.kind === "challenge" || f.kind === "offer" ? [] : similar(g, text, f.builds || f.on);
   const on = f.on ? g.by.get(f.on) : null;
   const said = f.kind === "challenge" && on ? (on.challenges ?? []).slice(-3) : [];      // so she adds, and does not repeat
   const ok = s?.open === true;
@@ -239,13 +240,13 @@ export function Add({ g, kind, params }: { g: G; kind: string; params: URLSearch
           )}
           {(f.kind === "problem" || f.kind === "solution") && (
             <>
-              <label>{f.kind === "problem" ? "The problem in one sentence" : "Your solution in one sentence"}<input type="text" maxLength={140} minLength={4} required value={f.title} onInput={(e) => set({ title: (e.target as HTMLInputElement).value })} /></label>
+              <label>{f.kind === "problem" ? "The problem in one sentence" : "Your solution in one sentence"}<input data-similar={f.kind === "problem" ? "problem" : undefined} type="text" maxLength={140} minLength={4} required value={f.title} onInput={(e) => set({ title: (e.target as HTMLInputElement).value })} /></label>
               <label>{f.kind === "problem" ? "Who is affected, and how? (optional)" : "How would it work? (optional)"}<textarea rows={3} maxLength={2000} value={f.text} onInput={(e) => set({ text: (e.target as HTMLTextAreaElement).value })} /></label>
             </>
           )}
           {f.kind === "idea" && (
             <>
-              <label>Your idea in one sentence<input type="text" maxLength={140} minLength={4} required value={f.title} onInput={(e) => set({ title: (e.target as HTMLInputElement).value })} /></label>
+              <label>Your idea in one sentence<input data-similar="idea" type="text" maxLength={140} minLength={4} required value={f.title} onInput={(e) => set({ title: (e.target as HTMLInputElement).value })} /></label>
               <Chips label="Its area" items={areas.map((a) => ({ id: slugOf(a.id), label: a.title }))} value={f.area} set={(v) => set({ area: v })} />
               <Pick g={g} label="It builds on" value={f.builds} set={(id) => set({ builds: id })} optional />
               <label>Why, or how (optional)<textarea rows={3} maxLength={2000} value={f.why} onInput={(e) => set({ why: (e.target as HTMLTextAreaElement).value })} /></label>

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import {decisionForm, spec} from '../editor/src/decision.mjs';
 import { forYou } from '../editor/src/inbox.mjs';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
@@ -43,17 +44,19 @@ assert.deepEqual(work.querySelector('del').children, ['blue']);
 assert.deepEqual(work.querySelector('ins').children, ['red']);
 assert.match(work.querySelector('footer').children[0], /2026-12-20 06:00 UTC/);
 const key = typing => work.onkeydown({key:'r',target:{matches:()=>typing}});
+const choice = work.querySelector('select');
 key(true);
-assert.equal(work.querySelector('textarea'), undefined);
+assert.equal(choice.value,'');
 key(false);
-const confirm = work.querySelectorAll('button').find(b => b.children[0].startsWith('Confirm'));
-assert.match(confirm.children[0], /Ask for changes/);
-assert.equal(confirm.disabled,true);
+assert.equal(choice.value,'return');
+const form = work.querySelector('form');
+const confirm = form.querySelector('button');
+assert.equal(confirm.children[0], 'Save decision');
+await form.onsubmit({preventDefault(){}});
 assert.equal(posted,undefined);
 const note = work.querySelector('textarea');
 note.value = 'Check colour.';
-note.oninput();
-await confirm.click();
+await form.onsubmit({preventDefault(){}});
 assert.equal(posted.action,'return');
 assert.equal(posted.note,note.value);
 
@@ -99,7 +102,7 @@ const copy = {id:'copy', copy:{label:'Mine',of:'River'}, me:{account:true, propo
 const nodes = Object.fromEntries(['#copybar','#btn-propose','#btn-changes','#cp-send','#cpstate'].map(id=>[id,el('div')]));
 const held = {request:{held:true,paragraphs:[]}};
 let feedback;
-const ctx = vm.createContext({el,ui,lang:'en',S:{...copy,threads:{}},words:{status:'Proposal status'},
+const ctx = vm.createContext({decision:spec,el,ui,lang:'en',S:{...copy,threads:{}},words:{status:'Proposal status'},
   $:id=>nodes[id], isCopy:()=>true, proposable:()=>true, PHONE:()=>true, throwCopy(){}, showResume(){},
   statusUrl:r=>r.held?'?proposal=fixture':'/changes/1/', flushSave:async()=>true,
   api:async()=>held, toast:msg=>feedback=msg, opening:x=>x, AFFECT_KEYS:[], linkNote:()=>null,
@@ -149,18 +152,20 @@ const cards = ['closed','later','earlier'].map((id,i)=>({
 }));
 const suggestions = [1,2,3].map(id=>({id,kind:'suggestion',change:'earlier',status:'open',solo:id===3}));
 let prompt, decision;
-const review = {el,ui,$:()=>changes, S:{me:{},threads:[...cards,...suggestions]},
+const review = {decisionForm,decision:spec,el,ui,$:()=>changes, S:{me:{},threads:[...cards,...suggestions]},
   th:id=>suggestions.find(t=>t.id===id), toast:msg=>feedback=msg, avatar:()=>'', fmtShort:x=>x, changeLabel:()=>'', aiTag:()=>'', linkNote:()=>'', claimLines:()=>'',
   sentenceResults:()=>'',workSlug:()=>null, composer:x=>prompt=x, decideChange:(...args)=>decision=args};
 vm.runInNewContext(fragment('function changeThreads()', 'function openChanges()')+'paintChanges()',review);
 assert.deepEqual(changes.querySelectorAll('section').map(c=>c['data-change']),['earlier','later','closed']);
-changes.querySelectorAll('button').find(b=>b.class.includes('ch-decline-group')).click();
+const group = changes.querySelector('details').querySelector('form');
+group.querySelector('select').value='decline';
+group.querySelector('textarea').value='Please cite the observation.';
 assert.equal(decision,undefined);
-prompt.submit('Please cite the observation.');
+await group.onsubmit({preventDefault(){}});
 assert.deepEqual(JSON.parse(JSON.stringify(decision)),[[1,2],'rejected','Please cite the observation.']);
 
 decision = undefined;
 suggestions[0].solo = true;
-prompt.submit('Please cite the observation.');
+await group.onsubmit({preventDefault(){}});
 assert.equal(decision,undefined);
 assert.match(feedback,/Review them again/);

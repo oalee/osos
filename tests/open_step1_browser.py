@@ -23,27 +23,27 @@ def bundle():
     code = """
 import {wordParts} from './prose-diff.mjs';
 import {ui, lang} from './i18n.js';
-import {sentenceResults} from './sentence-review.mjs';
+import {sentenceResults, sentenceReview} from './sentence-review.mjs';
+import {decisionForm, spec as decision} from './decision.mjs';
 import writerWords from '../writer.yml';
 const words = writerWords[lang];
 const S = window.fixture, th = id => S.threads[id];
 const flushSave = async () => true, workSlug = () => null, showResume = () => {};
 const throwCopy = () => {}, setThreads = () => {}, adopt = () => {};
-const api = async (path, body) => {
-  if (!body) return S.status;
-  window.posted = {path, body};
-  return S.response;
+// Capture the JSON sent by api(). Playwright turns raw undefined fields into Python None.
+const fetch = async (path, {body}) => {
+  if (body) window.posted = {path, body: JSON.parse(body)};
+  return {ok: true, json: async () => body ? S.response : S.status};
 };
 """ + "".join([
         section("const $ = ", "const S = "),
-        section("const PHONE = ", "// paths are relative"),
-        section("function toast(", "/** J7:"),
+        section("const PHONE = ", "/** J7:"),
         section("const opening = ", "async function decide("),
         section("const AFFECT_WORDS =", "const paperParams"),
         section("const isPlain =", "/** An invited reviewer"),
         section("function updateProposeUi()", "function updateError("),
         section("const WAITING =", "/** After sending:"),
-        section("function changeThreads()", "// ---- presence"),
+        section("async function returnProposal(", "// ---- presence"),
         section("function composer(", "function btn("),
         section("function wordMarks(", "function plainChanges("),
         section("function myByline()", "function setName("),
@@ -84,6 +84,7 @@ def rehearse(interact):
                         status=f.store.copy_status(f.user, "Copy by Brook"), response=dict(number=1, slug="first"))
         post = interact("resend", copy())
         case.assertEqual(post["path"], "api/copy")
+        case.assertNotIn("fixes", post["body"])
         status, _, text = f.writer.send("/api/copy", post["body"], prefix="/edit", editor=True)
         case.assertEqual(status, 200, text)
         result = json.loads(text)
@@ -109,16 +110,19 @@ def run(browser, code):
         try:
             if action == "decline":
                 page.tap("#btn-changes")
-                page.locator(".ch-decline").first.tap()
-                page.fill(".modal.small textarea", DECLINE)
-                page.tap(".modal.small button.primary")
+                form = page.locator(".chpara form.decision").first
+                form.locator("select").select_option(label="Decline")
+                form.locator("textarea").fill(DECLINE)
+                form.locator("button").tap()
+                page.wait_for_function("window.posted && window.posted.body.status === 'rejected'")
+                page.get_by_role("button", name="Close", exact=True).tap()
             else:
                 assert "Your copy of First" in page.inner_text("#copybar")
                 assert page.get_attribute("#reading-back", "href") == "/en/papers/first/"
                 if action == "receipt":
                     page.wait_for_selector("#cpstate summary")
                     text = page.inner_text("#cpstate summary")
-                    assert "0 accepted, 1 declined, 1 waiting" in text and DECLINE in text
+                    assert "Accepted 0 · Not accepted 1 · Sent, waiting 1" in text and DECLINE in text
                     return
                 page.wait_for_function("document.querySelector('#cp-send')?.textContent === 'Send round 2'")
                 page.tap("#cp-send")

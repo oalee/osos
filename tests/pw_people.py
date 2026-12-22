@@ -1,8 +1,8 @@
 """Browser check of People of science (docs/DESIGN-2026-12-16-PEOPLE-OF-SCIENCE.md, P6). AI draft, not reviewed by a person.
 Needs a preview (BASE, default http://127.0.0.1:8094). Run:
 sg docker -c "docker run --rm --network host --user 1000:1000 -e HOME=/tmp -v $PWD/tests:/t -v $PWD/dev/shots/2026-12-16/people:/out osos-pw python3 /t/pw_people.py"
-At 375 and 1366, en and fa, light and dark: /people/ (the right direction, no sideways scroll, all contribution rows in year order, platform members before
-People of science, chips of 44px that jump to their period, the same rows with JavaScript off), a profile with uncertain dates (Ibn Sina: "about", the note,
+At 375 and 1366, en and fa, light and dark, check the English directory, static fallback, agent labels,
+period redirects and Farsi timeline, a profile with uncertain dates (Ibn Sina: "about", the note,
 the disputed line) and one with firm dates, 44px targets on chips and the previous/next links, contrast of 4.5 to 1, Farsi: Persian digits in years and no
 English sentence outside bdi or lang=en, every internal link and every one of the science profiles answers 200 in both languages, sources are https, no image,
 the People door leads to /people/, the wiki page of physics lists its people. Shots go to /out. Exits 1 on any fault."""
@@ -46,8 +46,9 @@ def check_lists(pg, width, theme, tag):
             const ok = root.dataset.theme === theme && root.scrollWidth <= width &&
                 css('body').backgroundColor === color('ob-bg') &&
                 css('main').color === color('ob-text') &&
-                css('.item-list').backgroundColor === color('ob-panel') &&
-                css('h1').fontSize === (width === 375 ? '28px' : '44px')
+                (!!document.querySelector('.people-one') ||
+                 (css('.item-list').backgroundColor === color('ob-panel') &&
+                  css('h1').fontSize === (width === 375 ? '28px' : '44px')))
             probe.remove()
             return ok
         }""", [width, theme]):
@@ -70,27 +71,24 @@ def check_lists(pg, width, theme, tag):
                 fault(tag + ' People click from Ideas')
 
 
-def check_timeline(pg, tag):
-    rows = pg.locator('.prow')
-    expected = rows.all_text_contents()
-    visible = pg.locator('.prow:visible')
-    shown = []
-    for _ in range((len(expected) + 19) // 20):
-        if not 0 < visible.count() <= 20:
-            fault(tag + ' science page size')
-            return
-        shown.extend(visible.all_text_contents())
-        more = pg.locator('#science .item-pages button').last
-        if more.is_disabled():
-            break
-        more.click()
-    if shown != expected:
-        fault(tag + ' science paging lost or repeated rows')
-    search = pg.locator('.psearch input')
-    search.fill('Galileo')
-    if not visible.count() or any('galileo' not in text.lower() for text in visible.all_text_contents()):
-        fault(tag + ' science search')
-    search.clear()
+def check_directory(pg, tag):
+    cards = pg.locator('.people-one ol li')
+    if cards.count() != 20:
+        fault(tag + ' first page size')
+    pg.locator('.people-one [name=people]').uncheck()
+    pg.wait_for_selector('.people-one li .account-badge')
+    if any('AI agent' not in text or 'Run by' not in text for text in cards.all_text_contents()):
+        fault(tag + ' agent labels')
+    pg.locator('.people-one [name=people]').check()
+    pg.locator('.people-one [name=agents]').uncheck()
+    pg.locator('.people-one [name=q]').fill('Galileo')
+    pg.locator('.people-one button').click()
+    pg.wait_for_selector('.people-one a[href="/en/people/galileo/"]')
+    if cards.count() != 1 or pg.locator('.people-one .account-badge').count():
+        fault(tag + ' people only')
+    pg.goto(BASE+'/en/people/#p-1900', wait_until='networkidle')
+    if pg.locator('.people-one [name=period]').input_value() != 'p-1900':
+        fault(tag + ' period redirect')
 
 
 with sync_playwright() as p:
@@ -111,38 +109,36 @@ with sync_playwright() as p:
                 if r.status != 200: fault(tag + " /people/ status %d" % r.status); continue
                 if pg.evaluate("document.documentElement.scrollWidth") > w: fault(tag + " index scrolls sideways")
                 if pg.evaluate("document.documentElement.dir") != ("rtl" if lang == "fa" else "ltr"): fault(tag + " wrong direction")
-                n = pg.locator(".prow").count()
-                if n != contributions: fault(tag + " incomplete contribution timeline")
-                if not pg.evaluate("(()=>{const a=document.querySelector('#science'),m=document.querySelector('#members');return !!a&&!!m&&(m.compareDocumentPosition(a)&4)>0})()"): fault(tag + " members should come before People of science")
-                if not pg.locator("#members .item-row").count(): fault(tag + " no platform member listed")
-                if lang == "fa" and re.search(r"[A-Za-z]{5,}", pg.locator("#members .pmabout").first.inner_text()): fault(tag + " the member's description is English")
-                pg.locator('.item-nav a[href$="#science"]').first.click()
-                pg.locator("#science").wait_for()
-                chips = pg.locator(".pchip")
-                if chips.count() < 8: fault(tag + " only %d period chips" % chips.count())
-                for i in range(chips.count()):
-                    bb = chips.nth(i).bounding_box()
-                    if bb["height"] < 43.5 or bb["width"] < 43.5: fault(tag + " chip %d is %dx%d" % (i, bb["width"], bb["height"]))
-                rows = pg.evaluate("[...document.querySelectorAll('.prow .pyear')].map(e=>e.textContent)")
-                if lang == "fa" and any(re.search(r"[0-9]", y) for y in rows): fault(tag + " Western digits in a year")
-                if lang == "en":
-                    ys = pg.evaluate("[...document.querySelectorAll('.prow .pyear')].map(e=>{const t=e.textContent;const n=+t.match(/\\d+/)[0];return /BCE/.test(t)?-n:n})")
-                    if ys != sorted(ys): fault(tag + " rows are not in year order")
-                if pg.evaluate("document.querySelectorAll('main img, main picture').length"): fault(tag + " an image on the page (no portraits)")
-                # P8: names index (all names, grouped by period), phone page well under a third of the old 26,900px; no year 0
-                if pg.locator("#names .pnlist a").count() != len(science): fault(tag + " incomplete names index")
-                hgt = pg.evaluate("document.documentElement.scrollHeight")
-                if w == 375 and hgt > 9000: fault(tag + " the page is %dpx high, over 9000" % hgt)
                 if lang == 'en':
-                    check_timeline(pg, tag)
-                if re.search(r"(^|\D)0(\D|$)", " ".join(pg.evaluate("[...document.querySelectorAll('.pchip,.pperiod h3')].map(e=>e.textContent)")).replace("۰", "0")): fault(tag + " a period named year 0")
-                chips.nth(5).click(); pg.wait_for_timeout(200)
-                tgt = pg.evaluate("(()=>{const t=document.querySelector(location.hash);return t?Math.round(t.getBoundingClientRect().top):null})()")
-                if tgt is None or tgt > 200 or tgt < -5: fault(tag + " chip did not jump to its period (top %s)" % tgt)
-                for sel in (".pyear", ".pwhon", ".pchip", ".pnote", ".pperiod h3", ".lead"):
-                    pg.evaluate("window.scrollTo(0,0)")
-                    if sel == ".pnote": continue
-                    contrast(pg, sel, tag + " index")
+                    check_directory(pg, tag)
+                else:
+                    n = pg.locator(".prow").count()
+                    if n != contributions: fault(tag + " incomplete contribution timeline")
+                    if not pg.evaluate("(()=>{const a=document.querySelector('#science'),m=document.querySelector('#members');return !!a&&!!m&&(m.compareDocumentPosition(a)&4)>0})()"): fault(tag + " members should come before People of science")
+                    if not pg.locator("#members .item-row").count(): fault(tag + " no platform member listed")
+                    if lang == "fa" and re.search(r"[A-Za-z]{5,}", pg.locator("#members .pmabout").first.inner_text()): fault(tag + " the member's description is English")
+                    pg.locator('.item-nav a[href$="#science"]').first.click()
+                    pg.locator("#science").wait_for()
+                    chips = pg.locator(".pchip")
+                    if chips.count() < 8: fault(tag + " only %d period chips" % chips.count())
+                    for i in range(chips.count()):
+                        bb = chips.nth(i).bounding_box()
+                        if bb["height"] < 43.5 or bb["width"] < 43.5: fault(tag + " chip %d is %dx%d" % (i, bb["width"], bb["height"]))
+                    rows = pg.evaluate("[...document.querySelectorAll('.prow .pyear')].map(e=>e.textContent)")
+                    if lang == "fa" and any(re.search(r"[0-9]", y) for y in rows): fault(tag + " Western digits in a year")
+                    if pg.evaluate("document.querySelectorAll('main img, main picture').length"): fault(tag + " an image on the page (no portraits)")
+                    # P8: names index (all names, grouped by period), phone page well under a third of the old 26,900px; no year 0
+                    if pg.locator("#names .pnlist a").count() != len(science): fault(tag + " incomplete names index")
+                    hgt = pg.evaluate("document.documentElement.scrollHeight")
+                    if w == 375 and hgt > 9000: fault(tag + " the page is %dpx high, over 9000" % hgt)
+                    if re.search(r"(^|\D)0(\D|$)", " ".join(pg.evaluate("[...document.querySelectorAll('.pchip,.pperiod h3')].map(e=>e.textContent)")).replace("۰", "0")): fault(tag + " a period named year 0")
+                    chips.nth(5).click(); pg.wait_for_timeout(200)
+                    tgt = pg.evaluate("(()=>{const t=document.querySelector(location.hash);return t?Math.round(t.getBoundingClientRect().top):null})()")
+                    if tgt is None or tgt > 200 or tgt < -5: fault(tag + " chip did not jump to its period (top %s)" % tgt)
+                    for sel in (".pyear", ".pwhon", ".pchip", ".pnote", ".pperiod h3", ".lead"):
+                        pg.evaluate("window.scrollTo(0,0)")
+                        if sel == ".pnote": continue
+                        contrast(pg, sel, tag + " index")
                 pg.goto("%s/%s/people/" % (BASE, lang)); pg.screenshot(path="%s/index-%s-%d-%s.png" % (OUT, lang, w, theme))
                 bad_links = []
                 for a in pg.evaluate("[...new Set([...document.querySelectorAll('main a[href]')].map(a=>a.getAttribute('href')))]"):
@@ -151,7 +147,7 @@ with sync_playwright() as p:
                         if s != 200: bad_links.append((a, s))
                 if bad_links: fault(tag + " links that fail: %s" % bad_links[:5])
                 if ids is None:
-                    ids = pg.evaluate("[...new Set([...document.querySelectorAll('.pwho a')].map(a=>a.getAttribute('href')))]")
+                    ids = [person["url"]["en"] for person in science]
                     if len(ids) != len(science): fault("incomplete profile links")
                 # a profile with uncertain dates
                 r = pg.goto("%s/%s/people/ibn-sina/" % (BASE, lang), wait_until="networkidle")
@@ -200,9 +196,10 @@ with sync_playwright() as p:
                 r = pg.request.get(BASE + u)
                 if r.status != 200: fault("profile %s answers %d" % (u, r.status))
         c.close()
-    # JavaScript off: the same rows, the chips are anchors
-    c = b.new_context(java_script_enabled=False); pg = c.new_page(); pg.goto(BASE + "/en/people/#science")
-    if not pg.locator("#science").is_visible() or pg.locator(".prow").count() != contributions or pg.locator(".pchip").count() < 8: fault("without JavaScript the list is incomplete")
+    # The static English view has the first page and a real link to the next.
+    c = b.new_context(java_script_enabled=False); pg = c.new_page(); pg.goto(BASE + "/en/people/")
+    if pg.locator(".people-one ol li").count() != 20 or not pg.locator('.people-one a[href$="/page/2/"]').count():
+        fault("missing static page")
     c.close()
     b.close()
 print("FAULTS: %d" % len(bad)); sys.exit(1 if bad else 0)

@@ -244,7 +244,7 @@ class Accounts(SignupFixture):
             self.assertEqual(me["waiting"], 5)
             self.assertEqual(self.request(owner, "inbox?count=1")["waiting"], me["waiting"])
             page = owner.send(path)[2]
-            self.assertIn("Waiting for your decision · 5", page)
+            self.assertIn("Waiting for you · 5", page)
             self.assertIn("Open the dashboard", page)
             view.update(errors=["people"])
             self.assertIsNone(json.loads(owner.send("/api/me")[2])["waiting"])
@@ -279,14 +279,14 @@ class Public(unittest.TestCase):
         pages = {}
         emit = pages.__setitem__
         members = [dict(id=f"pen{i}", display_name=f"Pen {i}", languages=["en"]) for i in range(1000)]
-        members += [dict(id="agent", display_name="Draft Helper", ai=True),
+        members += [dict(id="agent", display_name="Draft Helper", ai=True, run_by="River"),
                     dict(id="sample", display_name="Synthetic Pen", test=True),
                     dict(id="hidden", display_name="Unlisted Pen", listed=False)]
         people_index.directory(emit, "en", members, dict(words={"en": dict(title="Science")}, people=[]), "")
         for person in members[-3:-1]:
             people_index.member_profile("en", person, emit)
         base = "/en/people/"
-        self.assertEqual(json.loads(pages[base+"labels.json"])["totals"]["all"], 1000)
+        self.assertEqual(sum(not p["ai"] for p in json.loads(pages[base+"rows.json"])), 1000)
         for path, html in pages.items():
             self.assertNotIn("Unlisted Pen", html)
             if path.endswith(".json"):
@@ -297,7 +297,7 @@ class Public(unittest.TestCase):
                     host = node.find_parent(["title", "li", "h1", "h2"])
                     self.assertTrue(host and mark in host.text, path)
         self.assertNotIn("Synthetic Pen", pages[base])
-        self.assertIn("Draft Helper", pages[base+"browse/agents/"])
+        self.assertIn("Draft Helper", pages[base])
         self.assertEqual(credit_labels.byline(dict(role="Contributor (test account)"), "Sample"), "Test account · Sample")
         self.assertEqual(credit_labels.byline(dict(ai=True), "Helper"), "AI agent · Helper")
         change = dict(author="Synthetic Pen", test_account=True, title="Revision", number=1, sent_at="2026-01-01")

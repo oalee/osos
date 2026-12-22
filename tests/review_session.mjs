@@ -12,9 +12,16 @@ globalThis.addEventListener = (name, fn, {signal}) => {
 const host = el('section', {});
 const button = label => host.querySelectorAll('button').find(node => text(node) === label);
 const click = label => button(label).onclick();
-const accept = () => {
-  click('Accept');
-  assert.equal(text(focus), 'Accept 1 edit');
+const accept = async () => {
+  const choice = host.querySelector('select');
+  assert.equal(choice.items.find(item => item.value === 'accept').items[0], 'Accept');
+  choice.value = 'accept';
+  choice.onchange();
+  await host.querySelector('form').requestSubmit();
+  assert.equal(host.querySelector('textarea').value,'');
+  assert.equal(focus.tag, 'textarea');
+  assert.equal(host.querySelector('select').value, 'accept');
+  focus.value = 'This corrects the number.';
   return host.querySelector('form').requestSubmit();
 };
 const expectFocus = label => {
@@ -54,13 +61,13 @@ for (let i=1; i<=12; ++i) {
     assert.ok(!button('Accept all'));
     items.get('7').revision = 'updated';
     await onReturn();
-    assert.ok(!button('Accept') && !button('Decline'));
+    assert.ok(!host.querySelector('form') && !host.querySelector('select'));
     await click('Refresh this change');
     expectFocus('Change 7 of 100');
     stale = true;
     await accept();
     expectFocus('The text or decision changed');
-    assert.ok(!button('Accept') && !button('Decline'));
+    assert.ok(!host.querySelector('form') && !host.querySelector('select'));
     stale = false;
     await click('Refresh this change');
     expectFocus('Change 7 of 100');
@@ -82,14 +89,17 @@ expectFocus('Change 13 of 100 · 10 done · 2 skipped · 90 remaining');
 await accept();
 expectFocus('Change 13 of 100 · 10 done');
 assert.match(text(host), /Conflict/);
-click('Decline');
+const decline = host.querySelector('select');
+assert.equal(decline.items.find(item => item.value === 'decline').items[0], 'Decline');
+decline.value = 'decline';
+decline.onchange();
 await host.querySelector('form').requestSubmit();
 assert.equal(focus.tag, 'textarea');
 focus.value = 'Missing evidence';
 await host.querySelector('form').requestSubmit();
 assert.match(text(host), /Unresolved claim/);
 assert.equal(decisions.at(-1).reason, 'Missing evidence');
-assert.ok(!button('Accept 1 edit'));
+assert.ok(!button('Save decision'));
 items.get('14').done = true; // Another tab.
 await click('Skip for now');
 expectFocus('Change 15 of 100 · 11 done');

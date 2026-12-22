@@ -51,7 +51,7 @@ def main():
                 for _ in range(len("Several")):
                     rev.keyboard.press("Shift+ArrowRight")
                 rev.locator("#toolbar").get_by_role("button", name="Comment", exact=True).click()
-                assert not rev.get_by_role("dialog", name="Discussion").count(), "paragraph panel opened with switch off"
+                assert not rev.get_by_role("dialog", name="Review", exact=True).count(), "paragraph panel opened with switch off"
                 rev.fill(".draft-in", "Which observers?")
                 rev.keyboard.press("Enter")
                 expect(rev.locator(".card:not(.draft):not(.suggest)").filter(has_text="Which observers?").first).to_contain_text("Which observers?")
@@ -59,7 +59,7 @@ def main():
                 expect(owner.locator(rich)).to_contain_text("Water flows")
                 owner.locator(rich + " > p").filter(has_text="field team").click()
                 owner.locator("#toolbar").get_by_role("button", name="Comment", exact=True).click()
-                assert not owner.get_by_role("dialog", name="Discussion").count()
+                assert not owner.get_by_role("dialog", name="Review", exact=True).count()
                 # Switched-off routes answer as before: nothing public, no inbox, no paragraph threads, no WLF paper.
                 for page in (rev, owner):
                     for path, bad in (("/inbox/", {200}), ("/api/inbox?count=1", {200}),

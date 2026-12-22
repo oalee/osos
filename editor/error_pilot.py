@@ -3,12 +3,11 @@
 One private row per receipt. Only the paper's human decision makers review
 these rows. Never expose them through the anonymous receipt or group flows.
 """
-from datetime import date
+from collections import Counter
+from dataclasses import dataclass
 from hashlib import sha256
 from html import escape
-import json
 import os
-from pathlib import Path
 import re
 import sqlite3
 import time
@@ -19,7 +18,7 @@ import auth
 import contributions
 import features
 import identity
-from say import join_requests, note_form, notes, reader_reports, receipts
+from say import join_requests, note_form, notes, reader_reports, receipts, report_form
 
 SLUG = reader_reports.PAPER
 ROUTE = "/account/errors/"
@@ -35,33 +34,34 @@ def space(store, error):
     raise error(404, "Reports are closed.")
 
 
+@dataclass
+class Release:
+    version: int
+    parts: dict
+    passages: Counter
+
+    def correction(self, row):
+        # Paragraph numbers can be reused after an insertion. Never treat a
+        # move or an ambiguous replacement as evidence of a correction.
+        fixed = self.parts.get(row["anchor"])
+        if (self.version > row["version"] and fixed and self.passages[fixed] == 1
+                and row["quote"] not in self.passages):
+            return fixed
+
+
 def release(sp, error):
     """Read both artifacts from one resolved public release, never an editor buffer."""
-    root = Path(os.environ["OSOS_NOTE_PUBLIC"]).resolve(strict=True)
-    metadata = root / "api/papers" / SLUG / "activity.json"
-    if metadata.resolve() != metadata or metadata.stat().st_size > 100_000:
-        raise ValueError
-    data = json.loads(metadata.read_text(), object_pairs_hook=join_requests.unique)
-    version = data["version"]["number"]
-    if (data["slug"] != SLUG or type(version) is not int or version != sp["released_version"]
-            or data["tab_urls"]["read"] != notes.PAPER):
-        raise error(503, "The released paper is unavailable.")
-    reading = note_form.Reading(notes.PAPER, root=root)
-    return version, {k: v.strip() for k, v in reading.parts.items()
-                     if re.fullmatch(ANCHOR, k) and k not in reading.duplicates and 0 < len(v.strip()) <= 12000}
+    try:
+        version, reading = report_form.release(sp)
+    except (OSError, KeyError, TypeError, ValueError):
+        raise error(503, "The released paper is unavailable.") from None
+    parts = {k: v.strip() for k, v in reading.parts.items()
+             if re.fullmatch(ANCHOR, k) and k not in reading.duplicates and 0 < len(v.strip()) <= 12000}
+    return Release(version, parts, Counter(v.strip() for k, v in reading.parts.items() if k))
 
 
 def fingerprint(text):
     return sha256(text.encode()).hexdigest()
-
-
-def intake_days(error):
-    settings = notes.settings(None)
-    until = settings.get("paused_until")
-    days = notes.promise(settings)
-    if not days or "error" in notes.meter.pauses(settings) or until and date.fromisoformat(str(until)) > date.today():
-        raise error(503, "New reports are paused. You can still check or withdraw reports in your account.")
-    return days
 
 
 def cleared(text):
@@ -73,8 +73,8 @@ def cleared(text):
 
 
 def submit(db, user, label, form, publication, error, *, profiles=False):
-    intake_days(error)
-    version, parts = publication
+    report_form.intake_days(error)
+    version, parts = publication.version, publication.parts
     anchor = form["paragraph"]
     quote = parts.get(anchor)
     if not quote or form["version"] != str(version) or form["passage"] != fingerprint(quote):
@@ -103,7 +103,7 @@ def reports(rows):
             and re.fullmatch(ANCHOR, r["anchor"]) and r["target"] == notes.PAPER + "#" + r["anchor"]]
 
 
-def transition(user, author, form, publication, error):
+def transition(user, author, form, sp, error):
     op = form["op"]
     expected = {"withdraw": set(), "spam": set(), "decline": {"answer"},
                 "accept": {"answer", "version", "passage"}}
@@ -119,7 +119,7 @@ def transition(user, author, form, publication, error):
             raise error(409, "Already decided or withdrawn.")
         row = dict(prior)
         if op == "withdraw":
-            for key in ("text", "source", "quote", "credit", "ai_model"):
+            for key in ("text", "source", "quote", "credit", "profile_credit", "ai_model"):
                 row.pop(key, None)
             row["status"] = "withdrawn"
         else:
@@ -131,10 +131,11 @@ def transition(user, author, form, publication, error):
             else:
                 row["answer"] = cleared(form["answer"])
             if op == "accept":
-                version, parts = publication
-                fixed = parts.get(row["anchor"])
-                if (version <= row["version"] or not fixed or fixed == row["quote"]
-                        or str(version) != form["version"] or form["passage"] != fingerprint(fixed)):
+                # The release can change while waiting for either write lock.
+                publication = release(sp, error)
+                version = publication.version
+                fixed = publication.correction(row)
+                if (not fixed or str(version) != form["version"] or form["passage"] != fingerprint(fixed)):
                     raise error(409, "Check the changed paragraph in a newer release first.")
                 if row["credit"]:
                     cleared(row["credit"])
@@ -148,12 +149,13 @@ def public(store, error, *, contributor=None):
     """Only cleared answers whose corrected paragraph is still in the release."""
     _, sp = space(store, error)
     try:
-        version, parts = release(sp, error)
         with notes.locked(join_requests.DEFAULT_PENDING) as rows:
+            publication = release(sp, error)
+            version = publication.version
             fixes = []
             for row in reports(rows):
                 if (row["status"] != "accepted" or row["test_account"] or row["fixed_version"] > version
-                        or fingerprint(parts.get(row["anchor"], "")) != row["fixed_passage"]):
+                        or fingerprint(publication.correction(row) or "") != row["fixed_passage"]):
                     continue
                 answer = cleared(row["answer"])
                 credit = cleared(row["credit"]) if row["credit"] else ""
@@ -189,7 +191,6 @@ def screen(store, user, session, query, form, t, wrap, error):
                 if not key:
                     raise error(404, "Report unavailable.")
             else:
-                publication = release(sp, error) if op in ("submit", "accept") else None
                 with accounts.connect(write=True) as db:
                     if not db.execute("""SELECT 1 FROM sessions JOIN accounts ON uid=id
                             WHERE digest=? AND uid=? AND expires>? AND NOT pending""",
@@ -199,16 +200,16 @@ def screen(store, user, session, query, form, t, wrap, error):
                     if label not in dict(contributions.papers(store, fresh)):
                         raise error(403, "Account unavailable.")
                     if op == "submit":
-                        code = submit(db, fresh, label, form, publication, error, profiles=profiles)
+                        code = submit(db, fresh, label, form, release(sp, error), error, profiles=profiles)
                         key = receipts.digest(code)
                     else:
-                        transition(fresh, label in contributions.moderators(store, fresh), form, publication, error)
+                        transition(fresh, label in contributions.moderators(store, fresh), form, sp, error)
         if anchor:
-            days = intake_days(error)
-            version, parts = release(sp, error)
-            if anchor not in parts:
+            days = report_form.intake_days(error)
+            publication = release(sp, error)
+            if anchor not in publication.parts:
                 raise error(404, "Paragraph unavailable.")
-            return compose(user, anchor, parts[anchor], version, days, t, wrap, profiles=profiles)
+            return compose(user, anchor, publication.parts[anchor], publication.version, days, t, wrap, profiles=profiles)
         with notes.locked(join_requests.DEFAULT_PENDING) as rows:
             items = [r for r in reports(rows) if r["submitted_by"] == user["id"] or author and r["status"] == "sent"]
         if key:
@@ -284,9 +285,9 @@ def dashboard(user, items, publication, code, t, wrap):
         elif row["status"] == "sent" and mine:
             result += wrap("errors", ticket + hidden(op="withdraw"), t("Withdraw report"))
         elif row["status"] == "sent":
-            version, parts = publication or (0, {})
-            fixed = parts.get(row["anchor"])
-            if version > row["version"] and fixed and fixed != row["quote"]:
+            fixed = publication and publication.correction(row)
+            if fixed:
+                version = publication.version
                 result += ('<p>' + t("Check the corrected passage in version") + f' {version}</p>' +
                            f'<blockquote dir="auto">{escape(fixed)}</blockquote>' +
                            wrap("errors", ticket + hidden(op="accept", version=str(version), passage=fingerprint(fixed)) +

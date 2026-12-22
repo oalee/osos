@@ -12,10 +12,12 @@ import time
 import accounts
 import auth
 import contributions
+import decision as decisions_ui
 import copy_publication
 import features
 import identity
 import proposals
+from say import project_lineage
 
 ROUTE = "/account/projects/"
 QUEUE = "project-start"
@@ -47,9 +49,9 @@ def reviewer(user):
     return user["roles"].get("*") == "author" and os.getenv("OSOS_MADE_BY", "person") == "person"
 
 
-def fresh(db, uid, error, session=None):
+def fresh(db, uid, error, session=None, *, scope=QUEUE):
     person = identity.person(db, uid)
-    if (not contributions.member(person) or QUEUE in person["blocked_papers"]
+    if (not contributions.member(person) or scope in person["blocked_papers"]
             or not db.execute("SELECT 1 FROM accounts WHERE id=? AND NOT pending", (uid,)).fetchone()
             or session is not None and not db.execute(
                 "SELECT 1 FROM sessions WHERE uid=? AND digest=? AND expires>?",
@@ -77,11 +79,22 @@ def clean(value, size, error):
     return text
 
 
+def origin(key, error):
+    source = project_lineage.released(key)
+    if not source or not project_lineage.valid(key, source):
+        raise error(404, "This idea or problem is unavailable.")
+    return dict(source=source, source_key=key)
+
+
 def validate(store, data, error):
     if not store.privacy_ready():
         raise error(503, "Privacy checks are unavailable. Try again later.")
     if proposals.forbidden(data["title"]) or not re.search("[A-Za-z0-9]", data["title"]):
         raise error(400, "Choose a different project title.")
+    if "source" in data:
+        source = origin(data["source_key"], error)["source"]
+        if source != data["source"] or any(store.privacy_warn(source[k]) for k in ("title", "by")):
+            raise error(409, "Check the source and its credit before sending.")
     for key in (*FIELDS, "pen"):
         value = data[key]
         # Allow web references in sources. Reject path fragments elsewhere.
@@ -106,6 +119,8 @@ def article(data, t, *, proposal=False, standalone=False):
     heading, sub = ("h1", "h2") if standalone else ("h2", "h3")
     body = f'<article><{heading} dir="auto">' + escape(data["title"]) + f'</{heading}><p>' + role + ' · <bdi>'
     body += escape(credit(data, t)) + '</bdi></p>'
+    if data.get("source"):
+        body += project_lineage.attribution(data["source"], t)
     for question, key in zip(QUESTIONS, ANSWERS):
         body += f'<{sub}>' + t(question) + f'</{sub}><p dir="auto">' + escape(data[key]).replace("\n", "<br>") + '</p>'
     return body + '<p>' + t("CC BY 4.0") + '</p></article>'
@@ -117,6 +132,10 @@ def files(data, t):
         return "\n".join("    " + line for line in text.split("\n"))
 
     readme = literal(data["title"]) + "\n\n" + t("Project lead") + "\n\n" + literal(credit(data, t))
+    if data.get("source"):
+        source = data["source"]
+        readme += "\n\n" + t("Built on") + "\n\n" + literal(
+            "\n".join(filter(None, (source["title"], source["by"], source["url"]))))
     for question, key in zip(QUESTIONS, ANSWERS):
         readme += "\n\n## " + t(question) + "\n\n" + literal(data[key])
     page = ('<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8">'
@@ -166,11 +185,18 @@ def repository(store, slug, ticket, contents):
 
 
 def save(db, store, user, item, form, error):
-    if set(form) != {"op", "revision", "number", *FIELDS}:
+    fields = {"op", "revision", "number", *FIELDS}
+    if item is None and "source" in form:
+        fields.add("source")
+    if set(form) != fields:
         raise error(400, "Check your proposal fields.")
     data = {k: clean(form[k], size, error) for k, size in FIELDS.items()}
     if not data["title"]:
         raise error(400, "Give the draft a title.")
+    if item and "source" in item["data"]:
+        data.update(source=item["data"]["source"], source_key=item["data"]["source_key"])
+    elif "source" in form:
+        data.update(origin(form["source"], error))
     data.update(pen=user["name"], test=features.identity(user).test)
     content = json.dumps(data, ensure_ascii=False)
     if item is None:
@@ -290,6 +316,8 @@ def screen(store, actor, session, query, form, t, wrap, error):
                 return ROUTE + (f"?view={number}" if number else "")
             if query in ("", "reviewed"):
                 return dashboard(db, user, t, query)
+            if query.startswith("from="):
+                return editor(None, t, wrap, origin(query[5:], error))
             if query == "new":
                 return editor(None, t, wrap)
             match = re.fullmatch(r"(edit|view|page|git)=([1-9][0-9]{0,15})", query)
@@ -325,8 +353,7 @@ def back(t):
 
 
 def status(state, t):
-    return {"draft": t("Private draft"), "returned": t("Changes requested"), "held": t("Waiting for a first look"),
-            "declined": t("Not accepted"), "accepted": t("Accepted as a project")}[state]
+    return t("Private draft") if state == "draft" else decisions_ui.statuses(t)[state]
 
 
 def dashboard(db, user, t, query):
@@ -358,11 +385,15 @@ def hidden(item, op=None):
     return content + (f'<input type="hidden" name="op" value="{op}">' if op else "")
 
 
-def editor(item, t, wrap):
-    data = item["data"] if item else {}
+def editor(item, t, wrap, initial=None):
+    data = item["data"] if item else initial or {}
     intro = (back(t) + '<p>' + t("Only you can see this draft. Leave blanks or write “I don’t know”.") +
              ' ' + t("Each answer can be up to 420 characters.") + '</p>')
     fields = hidden(item, "save")
+    if data.get("source"):
+        intro += project_lineage.attribution(data["source"], t)
+        if not item:
+            fields += '<input type="hidden" name="source" value="' + escape(data["source_key"]) + '">'
     fields += ('<label>' + t("Project title") + '<input required name="title" dir="auto" maxlength="100" value="' +
                escape(data.get("title", "")) + '"></label>')
     for i, (q, key) in enumerate(zip(QUESTIONS, ANSWERS), 1):
@@ -410,12 +441,8 @@ def detail(db, item, user, t, wrap):
         body += ('<details><summary>' + t("Discard draft") + '</summary>' +
                  wrap("projects", hidden(item, "discard"), t("Permanently discard this draft")) + '</details>')
     elif state == "held" and user["id"] != item["uid"]:
-        fields = hidden(item) + '<fieldset id="next"><legend>' + t("First look") + '</legend>'
-        for op, label in (("return", t("Return for changes")), ("decline", t("Do not accept")),
-                          ("accept", t("Accept as a project"))):
-            fields += f'<label><input type="radio" name="op" value="{op}" required>{label}</label>'
-        fields += ('</fieldset><p>' + t("If you accept, the project gets a private page and a place to keep its files in Git. The person who proposed it takes charge.") +
-                   '</p><label>' + t("Reason for the proposer") +
-                   '<textarea dir="auto" name="reason" maxlength="700" required></textarea></label>')
-        body += wrap("projects", fields, t("Record decision"))
+        fields = (hidden(item) + '<h2 id="next">' + t("First look") + '</h2><p>' +
+                  t("If you accept, the project gets a private page and a place to keep its files in Git. The person who proposed it takes charge.") + '</p>')
+        body += decisions_ui.form(t, lambda controls, save: wrap("projects", controls, save),
+                                  fields, limit=700)
     return t("Saved preview") if draft else t("Project proposal"), body

@@ -1,3 +1,4 @@
+import { quotePlugin } from './thread-quotes.js';
 import { carets, positions } from './rich-carets.js';
 import { ui } from './i18n.js';
 // Rich text view: Tiptap (ProseMirror) with Markdown parse/serialise, CriticMarkup as marks, MyST blocks as atoms.
@@ -140,7 +141,7 @@ export function createRich(el, { onChange, onSelect, mine = () => false, warn = 
       Image, Table.configure({ resizable: false }), TableRow, TableHeader, TableCell,
       SuggestAdd, SuggestDel, CommentMark, CommentPoint, RawInline, RawBlock,
       Markdown.configure({ html: true, tightLists: true, bulletListMarker: '-', linkify: false, breaks: false, transformPastedText: false }),
-      Extension.create({ name: 'suggestMode', priority: 1000, addProseMirrorPlugins: () => [mode.plugin, labelPlugin(), outcomePlugin(), targetPlugin()] }),
+      Extension.create({ name: 'suggestMode', priority: 1000, addProseMirrorPlugins: () => [mode.plugin, labelPlugin(), outcomePlugin(), targetPlugin(), quotePlugin()] }),
     ],
     editorProps: { transformPastedHTML: sanitize, attributes: { class: 'rich-doc', spellcheck: 'true',
       role: 'textbox', 'aria-multiline': 'true', 'aria-label': ui('Rich text') } },
@@ -261,20 +262,20 @@ export function ensureSuggestionIds(editor) {
 /** Document range of a plain-text quote inside one paragraph (prefer the occurrence with the same text before it). */
 export function findQuote(editor, quote, before) {
   if (!quote) return null;
-  let hit = null, first = null;
+  const hits = [], matches = [];
   editor.state.doc.descendants((node, pos) => {
-    if (hit || !node.isTextblock) return;
+    if (!node.isTextblock) return;
     let text = '', map = [];
     node.forEach((child, off) => { if (child.isText) { for (let k = 0; k < child.text.length; k++) map.push(pos + 1 + off + k); text += child.text; } else { map.push(-1); text += '\u0001'; } });
     let from = 0, i;
     while ((i = text.indexOf(quote, from)) >= 0) {
       const r = { from: map[i], to: map[i + quote.length - 1] + 1 };
-      if (!first) first = r;
-      if (before && text.slice(Math.max(0, i - before.length), i) === before) { hit = r; return; }
+      matches.push(r);
+      if (before && textAround(editor, r).before.endsWith(before)) hits.push(r);
       from = i + 1;
     }
   });
-  return hit || first;
+  return hits.length === 1 ? hits[0] : matches.length === 1 ? matches[0] : null;
 }
 
 /** The range to comment on: the selection, or the paragraph (first sentence run) around the cursor. */

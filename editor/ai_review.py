@@ -1,10 +1,12 @@
 """Private first-pass review. Providers receive text only and return untrusted data."""
 from contextlib import closing
 import http.client
+import ipaddress
 import json
 import os
 import re
 import secrets
+import socket
 import sqlite3
 import time
 
@@ -43,15 +45,32 @@ class LocalFake:
         return result
 
 
+def public_connection(address, timeout, source_address):
+    """Connect only to a checked DNS answer. TLS still verifies the configured name."""
+    host, port = address
+    answers = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    if not answers or port != 443:
+        raise ValueError
+    for *_, endpoint in answers:
+        ip = ipaddress.ip_address(endpoint[0])
+        if (not ip.is_global or ip.is_multicast or ip.is_reserved
+                or getattr(ip, "ipv4_mapped", None) or getattr(ip, "sixtofour", None)):
+            raise ValueError
+    return socket.create_connection((answers[0][-1][0], port), timeout, source_address)
+
+
 class Gateway:
     """One bounded JSON request to an operator-approved HTTPS adapter. No redirects."""
     def __init__(self, cfg):
         self.model = cfg.get("model")
         self.max_cents = cfg.get("max_request_cents")
         self.host = os.getenv("OSOS_AI_REVIEW_HOST", "")
+        self.approved = cfg.get("gateway_host")
 
     def ready(self):
-        return (re.fullmatch(r"[a-zA-Z0-9.-]{1,253}", self.host)
+        return (self.host == self.approved and len(self.host) <= 253
+                and re.fullmatch(r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}", self.host)
+                and not self.host.endswith((".localhost", ".local", ".internal"))
                 and isinstance(self.model, str) and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9 ._-]{0,63}", self.model)
                 and type(self.max_cents) is int and self.max_cents > 0)
 
@@ -64,6 +83,7 @@ class Gateway:
                           "paragraph of the manuscript. Omit edit when unsure."),
             paper=paper, proposal=proposal)
         with closing(http.client.HTTPSConnection(self.host, timeout=30)) as conn:
+            conn._create_connection = public_connection
             conn.request("POST", "/review", json.dumps(payload),
                          {"Content-Type": "application/json", "Authorization": "Bearer " + key})
             response = conn.getresponse()
@@ -86,7 +106,7 @@ def provider_for(cfg, error):
     if cfg.get("provider") == "gateway" and cfg.get("allow_external") is True:
         adapter = Gateway(cfg)
         key = os.getenv("OSOS_AI_REVIEW_KEY")
-        if adapter.ready() and key:
+        if adapter.ready() and key and re.fullmatch(r"[a-zA-Z0-9._~+/-]{1,4096}=*", key) and len(key) <= 4096:
             return adapter, key
     raise error(503, "Review unavailable.")
 
@@ -100,6 +120,7 @@ def allowed(store, user, fid):
     return (bool(person.id) and person.id != "local" and not person.ai and not person.test
             and not any(user.get(k) for k in ("revoked", "guest", "sandbox", "disabled"))
             and not auth.expired(user) and os.getenv("OSOS_MADE_BY", "person") == "person"
+            and label not in user.get("blocked_papers", ())
             and person.role(label) in ("author", "reviewer")
             and space.get("kind") == "paper" and doc == space["doc"]
             and label not in store.private | store.blind and not space.get("wlf_text")
@@ -109,7 +130,7 @@ def allowed(store, user, fid):
 
 def reserve(db, uid, cfg, price, error):
     limits = [cfg.get(k) for k in ("hourly_per_person", "hourly_site", "daily_cents")]
-    if any(type(n) is not int or n < 0 for n in limits + [price]):
+    if any(type(n) is not int or not 0 <= n < 2**53 for n in limits + [price]):
         raise error(503, "Review limits unavailable.")
     with db:
         db.execute("BEGIN IMMEDIATE")

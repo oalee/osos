@@ -131,6 +131,10 @@ def copy_links(html, slug, lang):
         return html
     html = html.replace(marker, marker + button() + " ", 1)
 
+    if not fa:
+        html = re.sub(r'(<nav class="read-strip"[^>]*>.*?</progress>)(</nav>)',
+                      lambda m: m[1] + button() + m[2], html, count=1, flags=re.S)
+
     def insert(match):
         prefix = match[1] + (match[3] or '') + (match[4] or '')
         return prefix + button(match[2]) + (" · " if match[3] and not match[4] else "")

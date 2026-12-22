@@ -56,7 +56,8 @@ An adapter supplies a trusted model name, maximum integer cost in cents and
 `review(paper, proposal, *, key)`. The included HTTPS gateway requires
 `ai_review.provider` set to `gateway`, `allow_external` true, a reviewed
 `model`, positive `max_request_cents` and sufficient `daily_cents`.
-Supply `OSOS_AI_REVIEW_HOST` (hostname only) and `OSOS_AI_REVIEW_KEY`
+Pin the approved public DNS name in `ai_review.gateway_host`.
+Supply the identical lowercase `OSOS_AI_REVIEW_HOST` (hostname only) and `OSOS_AI_REVIEW_KEY`
 through the runtime environment. Never put credentials in configuration,
 client code or Git. The editor asks for confirmation before external transfer.
 

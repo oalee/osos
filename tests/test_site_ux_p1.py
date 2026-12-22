@@ -102,10 +102,8 @@ class Actions(unittest.TestCase):
         with patch.dict(os.environ):
             os.environ.pop("OSOS_PHONE_CONTRIBUTE", None)
             default = nav()
-            self.assertNotIn("pinContribute", default)
-            os.environ["OSOS_PHONE_CONTRIBUTE"] = "1"
-            preview = nav()
-            self.assertTrue(preview["pinContribute"])
+            self.assertTrue(default["pinContribute"])
+            preview = dict(default, pinContribute=False)
         self.assertEqual(default["contribute"]["target"], "/en/contribute/")
         node = os.environ.get("NODE") or shutil.which("node")
         if node:
@@ -120,10 +118,10 @@ class Access(members.SignupFixture):
             page = contribute(editor=self.store.cfg)
             rules = page.find(id="participation")
             self.assertIn("free", rules.text)
-            self.assertIn("comment and propose", rules.text)
-            self.assertIn("co-writing", rules.text)
-            self.assertIn("closed", rules.text)
-            self.assertTrue(page.select_one('#paper a[href="#participation"]'))
+            self.assertNotIn("you can comment", page.text.lower())
+            self.assertIn("Public comments", page.select_one("#growth").text)
+            self.assertIn("planned", page.select_one("#growth").text)
+            self.assertTrue(page.select_one("#paper #participation"))
             login = parse(self.b.send("/account/login/?next=" + PAPER)[2])
             signup = login.select_one('a[href^="/account/signup/"]')["href"]
             self.assertEqual(parse_qs(urlsplit(signup).query)["next"], [PAPER])

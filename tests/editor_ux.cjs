@@ -13,15 +13,17 @@ const section = (start, end) => {
 const ui = (s, ...values) => typeof s === 'string' ? s : String.raw(s, ...values);
 const noop = () => {};
 class Element {
-  constructor(tag, attrs, ...children) {
+  constructor(tag, attrs = {}, ...children) {
     this.tag = tag;
     this.attrs = attrs;
+    this.id = attrs.id;
     this.dataset = {};
     this.style = {};
     this.classList = {contains: name => this.className?.split(' ').includes(name), toggle: noop, add: noop, remove: noop};
     this.className = attrs.class;
     this.isConnected = true;
     this.replaceChildren(...children);
+    if (tag === 'select') this.value = this.childNodes.find(x => x.attrs.selected)?.attrs.value;
   }
   setAttribute(k,v) { this.attrs[k] = v; }
   append(...xs) { this.childNodes.push(...xs.flat().filter(x => x != null)); }
@@ -168,6 +170,26 @@ async function owner(width) {
   await Promise.resolve();
   assert.match(detail.textContent,/Earlier wording/);
   assert.doesNotMatch(detail.textContent,/Latest wording/);
+  const compare = sidebar.childNodes[0].childNodes.find(x => x.attrs?.class?.includes('compare-open'));
+  const calls = [];
+  events.api = async path => {
+    calls.push(path);
+    return {changes:[{}],words:'Two selected saves'};
+  };
+  compare.click();
+  await Promise.resolve();
+  const [before, after] = detail.childNodes[0].childNodes.map(label => label.childNodes[1]);
+  assert.equal(document.activeElement, before);
+  assert.equal(before.attrs['aria-label'], 'Before');
+  assert.match(calls[0], /base=b&rev=a$/);
+  after.value = 1;
+  await after.onchange();
+  assert.match(detail.textContent, /Choose two different saves/);
+  before.value = 0;
+  await before.onchange();
+  assert.match(calls[1], /base=a&rev=b$/);
+  assert.match(detail.textContent, /Two selected saves/);
+  assert.doesNotMatch(detail.textContent, /Restore/);
   history.className = 'pane';
 }
 function handlers(code, names, overrides = {}) {
@@ -179,6 +201,58 @@ const deferred = () => {
   const promise = new Promise(done => {resolve = done;});
   return {resolve, promise};
 };
+async function paragraphPresence() {
+  const peer = {id:'oak', name:'Oak', color:'#234567'};
+  const state = {id:'River', view:'rich', me:{handle:'elm'}, presence:[]};
+  const awareness = new EventEmitter();
+  awareness.getStates = () => new Map([[2, {user:peer}]]);
+  const rect = {getBoundingClientRect:()=>({top:10,height:24})};
+  $('#pane-rich').className = 'pane on';
+  $('#rich-wrap').getBoundingClientRect = rect.getBoundingClientRect;
+  const timers = new Map(), reports = [];
+  let now = 0, onMessage, paragraph = 0;
+  const {startLive, cursorTick} = handlers(
+    section('async function startLive(', 'function liveIndicator()') +
+    section('function renderPeople()', "$('#people').after") +
+    section('function renderBars()', '// ---- toolbar'),
+    'startLive, cursorTick', {
+      S:state, liveIndicator:noop, myByline:()=>'Elm', initials:name=>name[0],
+      rich:{peers:()=>undefined, editor:{view:{dom:{children:[rect,rect]}},
+        state:{doc:{childCount:0}, selection:{$head:{index:()=>paragraph}}}}},
+      createLive:options=>{
+        onMessage = options.onMessage;
+        queueMicrotask(()=>options.onState('synced'));
+        return {synced:true, awareness};
+      },
+      setInterval:noop, clearTimeout:key=>timers.delete(key),
+      setTimeout:(fn,delay)=>{const key = {fn};timers.set(key,now+delay);return key;},
+      api:async (path, data)=>{
+        if (path.startsWith('api/collab/auth')) return {};
+        reports.push([path,data.para]);
+        return {presence:[{...peer,file:state.id,para:1}], threads:[]};
+      }, setThreads:noop
+    });
+  assert.ok(await startLive(state.id));
+  assert.equal($('#people').textContent,'O');
+  assert.equal($('#bars').textContent,'');
+  cursorTick();
+  now = 400;
+  paragraph = 1;
+  cursorTick();
+  now = 820; // Relay autosave plus write latency, before the pending cursor poll.
+  onMessage({type:'saved'});
+  assert.equal(timers.size,1);
+  const [[timer, due]] = timers;
+  assert.ok(due < 2000, 'Presence poll delayed until ' + due + ' ms');
+  now = due;
+  timers.delete(timer);
+  await timer.fn();
+  assert.deepEqual(reports,[['api/presence',1]]);
+  assert.equal($('#bars').childNodes[0].className,'pbar');
+  assert.equal($('#bars').textContent,peer.name);
+  onMessage({type:'saved'});
+  assert.equal(timers.size,1, 'A later save still refreshes threads');
+}
 async function saveAndView() {
   const calls = [], ack = deferred(), connect = deferred();
   const live = {ytext: 'One', pending:false};
@@ -258,16 +332,107 @@ async function comment(critic) {
   assert.ok(state.draft);
   assert.equal(success,1);
 }
+const {reviewRows, reviewPanel, paperThreads} = handlers(
+  fs.readFileSync('editor/src/review-list.mjs', 'utf8').replace(/^import .*$/m, '').replaceAll('export ', ''),
+  'reviewRows, reviewPanel, paperThreads', {lang:'en'});
+
+async function review() {
+  const state = {me:{}};
+  const {reviewRule} = handlers(section('function reviewRule(', 'function openReview('), 'reviewRule',
+    {S:state, isCopy:()=>state.copy, isPlain:()=>false});
+  assert.match(reviewRule(null), /invited collaborators.*immediately.*Public posts wait for a person/);
+  state.copy = true;
+  assert.match(reviewRule('River'), /this copy.*saved paper/);
+  state.me.account = true;
+  assert.match(reviewRule('River'), /Members.*moderator/);
+  let closed = 0;
+  const {panel, threads, suggestions} = reviewPanel(el, {rule:reviewRule('River'), close:()=>closed++});
+  assert.equal(panel.attrs['aria-label'], 'Review');
+  assert.equal(panel.attrs['aria-describedby'], 'review-rule');
+  const tabs = panel.childNodes.find(x=>x.attrs.role === 'tablist');
+  const [first, second] = tabs.childNodes;
+  const draft = el('textarea', {});
+  draft.value = 'Words in progress';
+  threads.append(draft);
+  for (const [key,index] of [['ArrowLeft',1],['Home',0],['End',1],['ArrowRight',0]]) {
+    let prevented = false;
+    tabs.onkeydown({target:index ? first : second,key,preventDefault:()=>prevented=true});
+    assert.ok(prevented);
+    assert.equal(document.activeElement, tabs.childNodes[index]);
+    [threads,suggestions].forEach((pane,i)=>{
+      const tab = tabs.childNodes[i];
+      assert.equal(tab.attrs['aria-controls'], pane.id);
+      assert.equal(tab.id, pane.attrs['aria-labelledby']);
+      assert.equal(tab.attrs['aria-selected'], String(i === index));
+      assert.equal(tab.tabIndex, i === index ? 0 : -1);
+      assert.equal(pane.hidden, i !== index);
+    });
+  }
+  assert.equal(threads.childNodes[0].value, draft.value);
+  second.click();
+  assert.ok(threads.hidden && !suggestions.hidden);
+  first.click();
+  const host = el('div', {});
+  threads.append(host);
+  let tries = 0, selected, jumped;
+  const t = {id:'private',state:'open',quote:'Water',text:'Question',anchor:'a',replies:[]};
+  paperThreads(el,host,{load:async()=>{
+    if (!tries++) throw Error('offline');
+    return {paragraphs:[{anchor:'a'}],threads:[t,{...t,inline:true},{...t,state:'resolved'}]};
+  },open:id=>selected=id,jump:row=>jumped=row.quote});
+  await Promise.resolve();
+  assert.match(host.textContent, /Comments could not load/);
+  await host.childNodes[0].childNodes.at(-1).click();
+  assert.doesNotMatch(host.textContent,/private/);
+  const articles = host.childNodes[1].childNodes.filter(x=>x.tag==='article');
+  assert.equal(articles.length, 1);
+  const [jump, open] = articles[0].childNodes.at(-1).childNodes;
+  jump.click();
+  open.click();
+  assert.equal(jumped, 'Water');
+  assert.equal(selected, 'private');
+  panel.oncancel({preventDefault:noop});
+  assert.equal(closed, 1);
+}
+
+async function suggestionDecision() {
+  const {decisionForm} = await import('../editor/src/decision.mjs');
+  const {el, text} = await import('./review_dom.mjs');
+  const state = {...S, me:{handle:'owner'}, reviewer:false, drafts:{}};
+  const calls = [];
+  const {threadCard} = handlers(section('function threadCard(', 'function legacyCard('), 'threadCard', {
+    S:state, decisionForm, el, decide:(...args) => calls.push(args), typeOf:noop, short:x=>x,
+    typeTag:noop, avatar:noop, fmtShort:noop, stateChip:noop, withdrawRow:noop, replyBox:noop
+  });
+  const item = {add:'height'};
+  const render = () => threadCard({kind:'suggestion', id:'s', uid:'other', messages:[]}, item, {}).querySelector('form');
+  for (const [choice, status] of [['accept','accepted'], ['decline','rejected']]) {
+    const form = render();
+    assert.deepEqual(form.querySelectorAll('option').map(text), ['Choose a decision','Accept','Decline']);
+    form.querySelector('select').value = choice;
+    const why = form.querySelector('textarea');
+    why.value = ' ';
+    await form.requestSubmit();
+    assert.equal(calls.length, 0);
+    why.value = '  Matches the notes.  ';
+    form.oninput();
+    await render().requestSubmit();
+    assert.deepEqual(calls.pop(), ['s', status, item, 'Matches the notes.']);
+  }
+  state.reviewer = true;
+  assert.equal(render(), undefined);
+}
+
 async function batch(critic) {
   const calls = [];
-  const threads = Object.fromEntries(['a','b','c','d','e'].map(id=>[id,{id,kind:'suggestion',status:'open'}]));
+  const threads = Object.fromEntries(['a','b','c','d','e'].map(id=>[id,{id,kind:'suggestion',status:'open',messages:[]}]));
   threads.b.solo = true;
   threads.c.status = 'returned';
   const state = {id:'River',threads,view:'rich',sheet:true,me:{}};
   const entries = () => ['a','b','c','d','a'].map(id=>({id,card:el('div',{})}));
   const {renderMargin} = handlers(section('function renderMargin()', "window.addEventListener('resize'"),
     'renderMargin',{S:state, th:id=>threads[id], WIDE:()=>false, PHONE:()=>true,richEntries:entries,
-      lostThreads:()=>[],looseThreads:()=>[],renderBars:noop,renderTypebar:noop,
+      reviewRows,lostThreads:()=>[],looseThreads:()=>[],renderBars:noop,renderTypebar:noop,
       decideAll:(result,ids)=>calls.push([result,ids])});
   renderMargin();
   const sheet = $('#sheet-list');
@@ -286,7 +451,7 @@ async function batch(critic) {
   let submit, handled;
   const {decideAll} = handlers(section('async function decideAll(', 'async function decidePlain('),
     'decideAll', {...critic,S:state,th:id=>group[id],getText:()=>marks,isChangeSug:t=>!!t.change,
-      askReason:(prompt,fn)=>submit=fn,decideChange:ids=>handled=ids});
+      decision:require("../editor/decision.json"),askReason:(prompt,fn)=>submit=fn,decideChange:ids=>handled=ids});
   state.reviewer = false;
   await decideAll('rejected',['s1111','s2222','s3333']);
   group.s2222.solo = true;
@@ -316,7 +481,10 @@ async function restores() {
 (async()=>{
   const critic = await import('data:text/javascript,' + encodeURIComponent(fs.readFileSync('editor/src/critic.js','utf8')));
   await unavailable();
+  await paragraphPresence();
   await saveAndView();
+  await review();
+  await suggestionDecision();
   await batch(critic);
   await comment(critic);
   await restores();

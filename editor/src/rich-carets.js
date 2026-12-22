@@ -87,8 +87,10 @@ export function carets(editor, model, ytext, awareness, redraw) {
         if (abs?.type !== ytext) continue;
         const pos = current().rich(abs.index);
         if (pos == null) continue;
+        const other = state.cursor.anchor && Y.createAbsolutePositionFromRelativePosition(state.cursor.anchor, ytext.doc);
+        const anchor = other?.type === ytext ? current().rich(other.index) : null;
         const { name, color } = state.user || {};
-        out.push({ pos, name: typeof name === 'string' ? name.slice(0, 80) : '',
+        out.push({ pos, anchor, name: typeof name === 'string' ? name.slice(0, 80) : '',
           color: /^#[0-9a-f]{6}$/i.test(color) ? color : '#21689f' });
       } catch { /* An unknown or malformed position cannot place a caret. */ }
     }
@@ -111,10 +113,22 @@ export function carets(editor, model, ytext, awareness, redraw) {
 
 // The overlay sits outside contenteditable. Both rectangles are viewport-relative.
 export function drawCarets(peers, view, layer, wrap, el) {
-  for (const { pos, name, color } of peers) {
+  for (const { pos, anchor, name, color } of peers) {
+    if (anchor != null && anchor !== pos) {
+      // DOM ranges handle wrapped lines, reverse selections and mixed scripts.
+      const start = view.domAtPos(Math.min(anchor, pos), 1);
+      const end = view.domAtPos(Math.max(anchor, pos), -1);
+      const range = view.dom.ownerDocument.createRange();
+      range.setStart(start.node, start.offset);
+      range.setEnd(end.node, end.offset);
+      for (const r of range.getClientRects()) {
+        if (r.width && r.height) layer.append(el('div', { class: 'rich-selection', 'aria-hidden': 'true',
+          style: `left:${r.left - wrap.left}px;top:${r.top - wrap.top}px;width:${r.width}px;height:${r.height}px;background:${color}` }));
+      }
+    }
     const rect = view.coordsAtPos(pos);
     layer.append(el('div', { class: 'rich-caret', 'aria-hidden': 'true',
       style: `left:${rect.left - wrap.left}px;top:${rect.top - wrap.top}px;height:${rect.bottom - rect.top}px;background:${color}` },
-      el('span', { class: 'flag', dir: 'auto', style: `background:${color}` }, name)));
+      el('span', { class: rect.left + 130 > wrap.right ? 'flag at-end' : 'flag', dir: 'auto', style: `background:${color}` }, name)));
   }
 }

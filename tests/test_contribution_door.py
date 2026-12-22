@@ -45,7 +45,7 @@ class Door(unittest.TestCase):
         for lang in ('en','fa'):
             d = self.cfg[lang]['door']
             doc = self.page(f'/{lang}/contribute/')
-            self.assertEqual(doc.h1.text, d['h1'])
+            self.assertEqual(doc.h1.text, d['h1'].format(paper="Carrying ideas further: open science as civic technology"))
             self.assertTrue(doc.find('a', string=d['status_link']))
             self.assertFalse(doc.select('form, [disabled], button:not([type=button]), #growth[open]'))
             self.assertEqual(bool(doc.select('#safety[open]')), lang == 'fa')
@@ -147,6 +147,7 @@ onload = () => {
     const script = doc.createElement('script');
     script.textContent = ''' + json.dumps(js) + ''';
     doc.body.append(script);
+    doc.querySelector('#growth').open = true;
     for (const tile of doc.querySelectorAll('[data-tile]')) {
       tile.focus();
       tile.click();

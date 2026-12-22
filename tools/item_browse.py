@@ -81,9 +81,13 @@ def heading(lang,name,totals,area='',topic=''):
         text = ('Unresolved problems still need answers.' if name == 'problems'
                 else 'Ideas can lead to projects.')
         lead = (f'<p class="list-help">{tr(text)} '
-                + tr('Anyone can read. Editing requires permission. Check each request for who can help.') + '</p>')
+                + tr('Open a request to see how you can help.') + '</p>')
     return (f'<div class="item-heading"><nav class="item-nav" aria-label="{tr("Browse")}">{"".join(links)}</nav>'
             f'<header class="place">{place}<h1 class="ol-h1">{title}</h1>{lead}</header></div>')
+
+
+def show_filters(lang, name, count):
+    return lang != 'en' or name != 'problems' or count >= 12
 
 
 def topic_links(lang,name,topics):

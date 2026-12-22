@@ -173,9 +173,10 @@ class Reader:
         guide = shortcuts = ''
         home = not keep and not start
         example = ui.example(lang,self.catalog.by_url(ui.EXAMPLE_IDEA)) if home and name=='ideas' else ''
-        if home:
+        filters = ui.show_filters(lang,name,self.totals[name])
+        if home and filters:
             shortcuts = ui.topic_links(lang,name,self.catalog.top_topics(kind,lang,ui.TOPICS))
-        if home or area and (place or not start and set(keep)<={'area','tab'}):
+        if (home and filters) or area and (place or not start and set(keep)<={'area','tab'}):
             guide = self.guide(lang,name,area,topic,has_example=bool(example))
         elif place:
             siblings = [(t,n,base+'?'+urlencode(dict(topic=v))) for v,(t,n) in facets['topic'].items()]
@@ -238,7 +239,10 @@ class Reader:
         choices = {k:{v:t for v,(t,n) in pairs.items()} for k,pairs in facets.items()}
         amounts = {k:{v:n for v,(t,n) in pairs.items()} for k,pairs in facets.items()}
         extras = hidden({k:v for k,v in keep.items() if k not in (*facets,'sort')})
-        top += ui.filters(lang,choices,base,base+'?'+urlencode(toggle,doseq=True),keep,amounts,extras,chips,grouped,total)
+        if filters:
+            top += ui.filters(lang,choices,base,base+'?'+urlencode(toggle,doseq=True),keep,amounts,extras,chips,grouped,total)
+        elif chips:
+            top += f'<div id="chips">{chips}</div>'
         if total>items.SIZE:
             top += '<p class="narrow">'+items.number(total,lang)+' '+tr(name).lower()+'. '+tr('Narrow by topic, need or search.')+'</p>'
         if topic and total>500:

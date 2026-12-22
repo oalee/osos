@@ -56,7 +56,7 @@ export function OpenRow({ n, kindLabel, open, mode: sort }: { n: { id: string; c
           {mode === "idea" && (
             <>
               {asks && <p class="pick"><label><input type="radio" name="as" checked={as === "idea"} onChange={() => setAs("idea")} /> An idea</label> <label><input type="radio" name="as" checked={as === "feature"} onChange={() => setAs("feature")} /> A feature</label></p>}
-              <label>{tree ? "The topic, in a few words" : "Your " + (asks ? as : "idea") + " in one sentence"}<input type="text" maxLength={140} required minLength={4} value={title} onInput={(e) => setTitle((e.target as HTMLInputElement).value)} /></label>
+              <label>{tree ? "The topic, in a few words" : "Your " + (asks ? as : "idea") + " in one sentence"}<input data-similar={!tree && as === "idea" ? "idea" : undefined} type="text" maxLength={140} required minLength={4} value={title} onInput={(e) => setTitle((e.target as HTMLInputElement).value)} /></label>
             </>
           )}
           <label>{mode === "idea" ? "Why, or how (optional)" : mode === "offer" ? "What you would write, and from which sources (optional)" : "Your comment on this " + kindLabel}<textarea rows={3} maxLength={2000} required={mode === "comment"} value={text} onInput={(e) => setText((e.target as HTMLTextAreaElement).value)} /></label>

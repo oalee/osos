@@ -111,16 +111,25 @@ for (const key of [
   "Send the manuscript and any selected proposal to the configured external AI service? The review will be shared in Discussion.",
   "Save your changes first.",
   "First-pass review",
+  "Requesting a first-pass review…",
   "Saved in Discussion. Verify claims and sources yourself.",
   "See proposed changes",
   "Ask AI to review this paper",
   "Share the review in Discussion and any suggestion in Changes.",
   "Ask AI to review this proposal",
+  // WRITE-COLLAB
+  "Add reason", "Edit reason", "Reason for this suggestion", "Why would this help?",
+  "Review", "Open review", "Section owner", "Open thread", "Jump to text",
+  "Lost its place", "Replies", "Comments could not load.", "Try again",
+  "Compare saves", "Changed paragraphs", "Choose two different saves.", "The words are the same.",
+  "Only the person who suggested this can give a reason.", "Give a reason in 500 characters or less.",
 ]) paused.add(key);
+for (const key of JSON.parse(fs.readFileSync('editor/decision-waits-for-farsi.json'))) paused.add(key);
+for (const key of JSON.parse(fs.readFileSync('editor/review-panel-waits-for-farsi.json'))) paused.add(key);
 const runtime = fs.readFileSync('editor/src/i18n.js', 'utf8')
   .replace("import fa from './fa.json';", '').replaceAll('export ', '');
 const lookup = vm.runInNewContext(runtime + '\nui', {fa:dictionary, URLSearchParams, location:{search:'?lang=fa'}});
-for (const file of ['main.js', 'writing.js', 'prose-diff.mjs', 'i18n.js']) {
+for (const file of ['main.js', 'review-list.mjs', 'writing.js', 'prose-diff.mjs', 'i18n.js']) {
   const code = fs.readFileSync('editor/src/' + file, 'utf8');
   for (const [, literal] of code.matchAll(/\bui\(('[^'\\]*(?:\\.[^'\\]*)*'|"[^"\\]*(?:\\.[^"\\]*)*")\)/g)) {
     const key = vm.runInNewContext(literal);

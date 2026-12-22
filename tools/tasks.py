@@ -5,10 +5,10 @@ import re
 import sys
 
 import yaml
-from code_contributions import guide
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from tools.code_contributions import guide
 from say import notes, status_page
 from tools import contribution_door
 INFRA = 'docs/system/02-infrastructure.md'
@@ -120,7 +120,28 @@ def code_guide(dist, lang, words):
     write_page(dist, lang, '', escape(words['title']), ''.join(body), section='code')
 
 
-def build(dist, root=ROOT):
+def groups_for(root):
+    rows = list(infrastructure((root / INFRA).read_text()))
+    return [
+        ('Infrastructure gaps', 'کاستی‌های زیرساخت', [t for k, t in rows if k == '3.']),
+        ('Unfinished steps', 'گام‌های ناتمام', [t for k, t in rows if k == '4.']),
+        ('Open platform problems', 'مشکلات باز سامانه', list(problems(root))),
+        ('Open findings', 'یافته‌های باز', list(findings(root / 'docs'))),
+    ]
+
+
+def reservable(groups):
+    """Only unambiguous addresses made from public English titles."""
+    titles = {}
+    for _, _, rows in groups:
+        for title, _, _, _, _ in rows:
+            slug = re.sub('[^a-z0-9]+', '-', title.lower()).strip('-')
+            if slug and len(slug) <= 160 and not UNSAFE.search(title):
+                titles[slug] = title if slug not in titles else None
+    return {slug: title for slug, title in titles.items() if title}
+
+
+def build(dist, root=ROOT, *, early=False):
     guides = yaml.safe_load((ROOT / 'site/code-guide.yml').read_text())
     for lang, words in guides.items():
         code_guide(dist, lang, words)
@@ -130,28 +151,29 @@ def build(dist, root=ROOT):
     for lang in ('en', 'fa'):
         title, body = guide(lang, intake)
         write_page(dist, lang, 'send', title, body)
-    rows = list(infrastructure((root / INFRA).read_text()))
-    groups = [
-        ('Infrastructure gaps', 'کاستی‌های زیرساخت', [t for k, t in rows if k == '3.']),
-        ('Unfinished steps', 'گام‌های ناتمام', [t for k, t in rows if k == '4.']),
-        ('Open platform problems', 'مشکلات باز سامانه', list(problems(root))),
-        ('Open findings', 'یافته‌های باز', list(findings(root / 'docs'))),
-    ]
+    groups = groups_for(root)
+    addresses = {title: slug for slug, title in reservable(groups).items()} if intake else {}
     categories = {
         'code': {'Python','JavaScript','Git','HTTP','Linux'},
         'design': {'UX','HTML'},
         'data': {'JSON','SQLite'},
         'translate': {'Unicode','WebVTT'},
     }
+    starters = '' if early else starter_cards(dist, root)
     for skill in ('', *categories):
         filtered = [(en, fa, [row for row in tasks if not skill or
                      categories[skill].intersection(map(str.strip, row[3].split(',')))])
                     for en, fa, tasks in groups]
         if not skill or any(rows for _, _, rows in filtered):
-            render(dist, skill, filtered, intake, guides)
+            render(dist, skill, filtered, intake, guides, starters, addresses)
 
 
-def render(dist, skill, groups, intake=False, guides=None):
+def starter_cards(dist, root):
+    import starter_tasks
+    return starter_tasks.cards(dist, root, status_page.words()['en']['first_tasks'])
+
+
+def render(dist, skill, groups, intake=False, guides=None, starters='', addresses=None):
     for lang in ('en', 'fa'):
         fa = lang == 'fa'
         title = 'فرصت‌های مشارکت' if fa else 'Tasks to pick up'
@@ -166,12 +188,18 @@ def render(dist, skill, groups, intake=False, guides=None):
             handoff = 'فرستادن وصله برای بازبینی' if fa else 'Send a patch for review'
             intro = ('برای فرستادن وصله حساب اوسوس لازم است. اندازهٔ کار برای نخستین آزمون است.' if fa else
                      'Send a private patch with your OSOS account. Sizes estimate the first check.')
+        start = '' if fa or skill else '<!--first-->' + starters + '<!--/first-->'
         body = [f'<nav class="hw-nav"><a href="/{lang}/contribute/">{back}</a></nav>'
-                f'<h1 class="ol-h1">{title}</h1><p class="ol-lead">{intro}</p>'
-                f'<p><a href="{guide}">{practice}</a> · <a href="{guide}#send">{handoff}</a></p>']
+                f'<h1 class="ol-h1">{title}</h1>{start}']
+        if not fa and not skill and not intake:
+            # The skill pages remain available as local exercises.
+            write_page(dist, lang, skill, title, ''.join(body))
+            continue
+        body.append(f'<p class="ol-lead">{intro}</p>'
+                    f'<p><a href="{guide}">{practice}</a> · <a href="{guide}#send">{handoff}</a></p>')
         if guides and lang in guides:
             body.append(f'<p><a href="/{lang}/contribute/code/">{escape(guides[lang]["link"])}</a></p>')
-        if not fa and skill in ("", "design"):
+        if not fa and skill == "design":
             words = status_page.words()[lang]["forms"]["note"]["findings"]
             action = escape(words["closed"])
             if "fault" in contribution_door.live_kinds():
@@ -183,12 +211,18 @@ def render(dist, skill, groups, intake=False, guides=None):
             if not tasks:
                 continue
             body.append(f'<section class="hw-sec"><h2>{persian if fa else english}</h2><ul class="hw-cards">')
+            if not fa and not skill:
+                tasks = tasks[:4]
             for en, translated, size, skills, link in tasks:
                 url = link if link.startswith('/') else f'/{lang}/{link}'
                 if fa:
                     skills = '، '.join(FA_SKILLS.get(k, k) for k in map(str.strip, skills.split(',')))
                 body.append(f'<li><a href="{escape(url)}"><strong><bdi>{escape(translated if fa else en)}</bdi></strong>'
-                            f' <span>{sizes["SML".index(size)]} · <bdi>{escape(skills)}</bdi></span></a></li>')
+                            f' <span>{sizes["SML".index(size)]} · <bdi>{escape(skills)}</bdi></span></a>')
+                if intake and not fa and addresses and en in addresses:
+                    body.append(f'<a href="/account/code-task/?task={addresses[en]}" '
+                                f'aria-label="Check availability for {escape(en)}">Check availability</a>')
+                body.append('</li>')
             body.append('</ul></section>')
         body.append(f'<p><a href="{guide}#send">{handoff}</a></p>')
         write_page(dist, lang, skill, title, ''.join(body))
@@ -210,5 +244,18 @@ def write_page(dist, lang, skill, title, body, section='tasks'):
 <main class="hw" id="tasks">{body}<p class="ol-ai hw-ai">{label}</p></main></body></html>""")
 
 
+def refresh(dist, root=ROOT):
+    page = dist / 'en/contribute/tasks/index.html'
+    before, marker, rest = page.read_text().partition('<!--first-->')
+    _, end, after = rest.partition('<!--/first-->')
+    if not marker or not end:
+        raise ValueError('Missing starter task slot')
+    page.write_text(before + marker + starter_cards(dist, root) + end + after)
+
+
 if __name__ == '__main__':
-    build(Path(sys.argv[1]))
+    dist = Path(sys.argv[1])
+    if '--refresh' in sys.argv:
+        refresh(dist)
+    else:
+        build(dist, early='--early' in sys.argv)

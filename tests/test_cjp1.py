@@ -235,6 +235,7 @@ class Inbox(unittest.TestCase):
         self.send("decline",reason="advertisement",note="First decision")
         self.flush()
         body = urlencode(dict(code=code, action="appeal", text="Please read it again")).encode()
+        self.enterContext(patch.object(notes, "EDITOR", SimpleNamespace(read_text=lambda: json.dumps(self.store.cfg))))
         with patch.object(review.say,"chipin_value",return_value="true"), patch.object(review.say,"limited",return_value=False):
             self.assertEqual(request("/say?status",body,content_type="application/x-www-form-urlencoded")[0],200)
             self.assertEqual(request("/say?status",body,content_type="application/x-www-form-urlencoded")[0],400)

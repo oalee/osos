@@ -101,6 +101,20 @@ $\input{secret}$ $^^5cinput$ $\csname foo\endcsname$
             with self.assertRaises(ValueError):
                 latex.unpack(data)
 
+    def test_preflight_before_decompression(self):
+        for files in ({"first": "ok", "large": b"x" * (256 << 10)},
+                      {"first": "ok", "second": "../", "../last": ""}):
+            data = archive(files)
+            with patch.object(zipfile.ZipFile, "open", side_effect=AssertionError) as opened:
+                with self.assertRaises(ValueError):
+                    latex.unpack(data)
+                opened.assert_not_called()
+
+    def test_source_bytes_and_conversion_budget(self):
+        for body in ("é" * 256000, r"\unknown{}" * 2001):
+            with self.assertRaises(ValueError):
+                latex.convert(archive({"main.tex": r"\begin{document}" + body + r"\end{document}"}))
+
     def test_loop(self):
         with self.assertRaises(ValueError):
             latex.convert(archive({"main.tex": r"\begin{document}\input{main}\end{document}"}))
@@ -131,7 +145,7 @@ class Account(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn(b'multipart/form-data', html)
 
-    def test_post_and_owner(self):
+    def import_project(self):
         self.req.command = "POST"
         self.req.headers["Content-Type"] = "multipart/form-data; boundary=example"
         self.req.headers["Host"] = "fixture.invalid"
@@ -154,6 +168,10 @@ class Account(unittest.TestCase):
         self.assertIn("paper.md", saved)
         self.req.path = dict(headers)["Location"]
         self.req.command = "GET"
+        return saved
+
+    def test_post_and_owner(self):
+        self.import_project()
         with patch.object(papers.papers, "revision", return_value="abc"), \
                 patch.object(papers.papers, "read", return_value="</textarea><script>"):
             html = self.page()[1]

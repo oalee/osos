@@ -4,7 +4,7 @@
 # AI draft (claude-sonnet-5-5, 2026-12-17), not reviewed by a person.
 en:
   runs: Who runs OSOS
-  maintainer: One researcher founded OSOS and runs it under the pen name {name}. AI tools drafted most of the text and help with translation and code. The founder makes decisions and records the reasons publicly.
+  maintainer: The founder ({name}) runs OSOS under a pen name. AI tools drafted most of the text and help with translation and code. The founder makes decisions and records the reasons publicly.
   history:
     title: Earlier OSOS introduction
     note: This tour describes an earlier version of OSOS. Access and reuse rules may have changed.

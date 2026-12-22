@@ -107,6 +107,16 @@ class Checks(Fixture):
         self.assertNotIn("data-check", self.call(other, PAGE + "?tab=checks"))
         self.assertNotIn("check_input", str(self.store.thread_list(FID)))
 
+    def test_private_explanation_checked_before_sending(self):
+        data = self.form("Birds sing.")
+        key, = data["claims"][0]["paragraphs"]
+        data["paragraph_reasons"] = {key: "privateword"}
+        checks = self.post("copy", SENDER, data)["checks"]
+        self.assertFalse(next(line["passed"] for line in checks if line["check"] == "privacy"))
+        self.post("copy", SENDER, dict(data, action="send"), 422)
+        self.assertFalse(self.store.threads.rows)
+        self.assertEqual(self.sequence, 0)
+
     def test_valid_and_pinned(self):
         data = self.form("Birds [@bird] [1]. [See](#ref-1)\n\n[1] Water.")
         data["claims"][0].update(settle="Count songs")

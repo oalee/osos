@@ -147,7 +147,7 @@ class Review(unittest.TestCase):
 
     def test_gateway_requires_opt_in_key_and_budget(self):
         cfg = self.store.cfg["ai_review"]
-        cfg.update(provider="gateway", model="Example", max_request_cents=5)
+        cfg.update(provider="gateway", model="Example", max_request_cents=5, gateway_host="example.invalid")
         with patch.object(ai.http.client, "HTTPSConnection") as factory:
             with self.assertRaises(server.Api):
                 self.ask()
@@ -170,10 +170,50 @@ class Review(unittest.TestCase):
             self.assertEqual(args[3]["Authorization"], "Bearer fixture")
             self.assertEqual(json.loads(args[2])["max_cents"], 5)
             self.assertNotIn("fixture", json.dumps(self.rows))
+            response.read.return_value = json.dumps(dict(model="Example",
+                review=dict(ai.LOCAL.review(TEXT, None, key=None), Summary="fixture"))).encode()
+            with self.assertRaises(server.Api) as exc:
+                self.ask()
+            self.assertNotIn("fixture", str(exc.exception))
+            self.assertNotIn("fixture", json.dumps(self.rows))
             response.status = 302
             with self.assertRaises(server.Api):
                 self.ask()
             self.assertEqual(len(self.rows["d-doc"]["messages"]), 1)
+
+    def test_gateway_requires_independent_pin_and_safe_key(self):
+        cfg = self.store.cfg["ai_review"]
+        cfg.update(provider="gateway", model="Example", allow_external=True, max_request_cents=1)
+        os.environ.update(OSOS_AI_REVIEW_HOST="example.invalid", OSOS_AI_REVIEW_KEY="fixture")
+        for host in (None, "other.invalid"):
+            cfg["gateway_host"] = host
+            with self.assertRaises(server.Api):
+                ai.provider_for(cfg, server.Api)
+        cfg["gateway_host"] = "example.invalid"
+        os.environ["OSOS_AI_REVIEW_KEY"] = "invalid\nkey"
+        with self.assertRaises(server.Api):
+            ai.provider_for(cfg, server.Api)
+
+    def test_gateway_resolves_once_and_checks_all_addresses(self):
+        with patch.object(ai.socket, "getaddrinfo") as resolve, patch.object(ai.socket, "create_connection") as dial:
+            destination = ("example.invalid", 443)
+            good = (2, 1, 6, "", ("8.8.8.8", 443))
+            for ip in ("127.0.0.1", "::1", "10.0.0.1", "169.254.1.1", "ff02::1"):
+                resolve.return_value = [good, (2, 1, 6, "", (ip, 443))]
+                with self.assertRaises(ValueError):
+                    ai.public_connection(destination, 30, None)
+            dial.assert_not_called()
+            resolve.return_value = [good]
+            ai.public_connection(destination, 30, None)
+            dial.assert_called_once_with(good[-1], 30, None)
+
+    def test_blocked_paper_and_invalid_budget(self):
+        self.user["blocked_papers"] = ["Paper"]
+        self.assertFalse(ai.allowed(self.store, self.user, FID))
+        self.user.pop("blocked_papers")
+        self.store.cfg["ai_review"]["daily_cents"] = 2**53
+        with self.assertRaises(server.Api):
+            self.ask()
 
     def test_proposal_changes_during_review(self):
         self.rows.update(x=dict(kind="change", status="open", made_by="person", submissions=[{}],

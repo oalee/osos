@@ -222,6 +222,8 @@ def build(dist):
             for pp in pe.get("projects", []):
                 if pp.get("slug") == slug:
                     credit = {"id": pe["id"], "name": None if blind else credit_labels.byline(pe), "role": pe.get("role")}
+                    if pe.get("listed") is False:
+                        credit.update(id=None, role=None)
                     who.append(credit)
         rel = [dict(project=r["project"], label=r.get("label"), direction=r.get("direction")) for r in (pj.get(slug, {}).get("related") or [])]
         out[slug] = dict(title=title, status=p.get("status"), goal=p.get("goal"), blind=blind,
@@ -255,6 +257,17 @@ def build(dist):
             index["/en/problems/%s/" % d["id"]] = d["case"]
         elif not d.get("case") and "osos" in out:
             index["/en/problems/%s/" % d["id"]] = "osos"   # a world problem with no study yet: the platform hosts it
+    # Old problem addresses still built until the author switches lists (docs/design/problem-levels.md):
+    # a renamed problem's aliases, and a problem that became an idea (redirects_from in site/map/ideas.yml).
+    for d in problems:
+        owner = d.get("case") if d.get("case") in out else ("osos" if not d.get("case") and "osos" in out else None)
+        for old_id in (d.get("aliases") or []) if owner else []:
+            index["/en/problems/%s/" % old_id] = owner
+    with open(os.path.join(ROOT, "site/map/ideas.yml"), encoding="utf-8") as fh:
+        ideas_map = yaml.safe_load(fh)
+    for idea in ((ideas_map or {}).get("ideas") or {}).values():
+        if isinstance(idea, dict) and idea.get("redirects_from") and "osos" in out:
+            index["/en/problems/%s/" % idea["redirects_from"]] = "osos"
     for r in g.get("records", []):
         if r.get("scope") in out:
             index["/en/records/%s/%s/" % (r["scope"], r["id"])] = r["scope"]

@@ -3,6 +3,7 @@ import io
 import posixpath
 import re
 import stat
+import struct
 import zipfile
 import zlib
 
@@ -20,10 +21,16 @@ def unpack(data):
         if data.count(b"PK\x01\x02") > 256:
             raise ValueError
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
-            for item in archive.infolist():
+            entries = archive.infolist()
+            if len(entries) > 256:
+                raise ValueError
+            # Validate the entire inventory before opening even the first stream.
+            for item in entries:
                 name = item.orig_filename
                 size += item.file_size
                 if (size > 16 << 20 or item.file_size > LIMIT or len(name) > 240
+                        or item.file_size > max(128 << 10, 200 * item.compress_size)
+                        or item.is_dir() and item.file_size
                         or re.search(r"[\\:\x00-\x1f]", name)
                         or any(p in ("", ".", "..") for p in name.removesuffix("/").split("/"))
                         or name.casefold() in seen or item.flag_bits & 1
@@ -32,11 +39,14 @@ def unpack(data):
                         (0, stat.S_IFDIR if item.is_dir() else stat.S_IFREG)):
                     raise ValueError
                 seen.add(name.casefold())
+            for item in entries:
                 if not item.is_dir():
-                    files[name] = archive.read(item)
+                    name = item.orig_filename
+                    with archive.open(item) as src:
+                        files[name] = src.read(item.file_size + 1)
                     if len(files[name]) != item.file_size:
                         raise ValueError
-    except (zipfile.BadZipFile, RuntimeError, EOFError, zlib.error, OSError) as exc:
+    except (zipfile.BadZipFile, RuntimeError, EOFError, zlib.error, struct.error, OSError) as exc:
         raise ValueError from exc
     return files
 
@@ -64,9 +74,11 @@ COMMAND = re.compile(
 
 def convert(data):
     files = unpack(data)
+    if sum(len(v) for k, v in files.items() if k.lower().endswith((".tex", ".bib"))) > 512000:
+        raise ValueError
     sources = {k: v.decode("utf-8-sig").replace("\r\n", "\n") for k, v in files.items()
                if k.lower().endswith((".tex", ".bib"))}
-    if sum(map(len, sources.values())) > 512000 or any("\0" in v for v in sources.values()):
+    if any("\0" in v for v in sources.values()):
         raise ValueError
     roots = [k for k in sources if k.endswith(".tex") and r"\begin{document}" in sources[k]]
     main = [k for k in roots if posixpath.basename(k) == "main.tex"] or roots
@@ -96,6 +108,8 @@ def convert(data):
         return re.sub(r"\\(?:input|include)\s*\{([^{}]+)\}", include, source)
 
     def raw(token, reason):
+        if len(notes) >= 2000:
+            raise ValueError
         notes.append(reason + " kept as raw LaTeX.")
         fence = "`" * max([3] + [len(s)+1 for s in re.findall(r"`+", token)])
         return f"\n\n{fence}latex\n{token}\n{fence}\n\n"

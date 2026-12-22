@@ -28,6 +28,12 @@ echo "promote: copying staging ($(cat "$STAGE/.build-ok")) to releases/$NAME"
 mkdir "$REL"
 cp -a "$STAGE/html" "$REL/html"
 cp -a "$STAGE/variants" "$REL/variants"
+# The read-only editor route follows live. Keep the database outside both web roots.
+if [ "${OSOS_SCALE_LIVE:-0}" = 1 ]; then
+    grep -q 'data-live-list="idea"' "$STAGE/html/en/ideas/index.html" || exit 1
+    test -s "$STAGE/browse.sqlite" && test ! -L "$STAGE/browse.sqlite" || exit 1
+    cp "$STAGE/browse.sqlite" "$REL/browse.sqlite"
+fi
 # invited-replies pages stay on the preview until site/chipin.yml says live: true (plan 2026-12-11 questions 1 and 3)
 if ! grep -qE '^live: *true' "$ROOT/site/chipin.yml" 2>/dev/null; then rm -rf "$REL/html/en/field" "$REL/html/en/record" "$REL/html/en/_app/chipin.js" "$REL/html/en/_app/chipin.css"; fi
 # the Explorer views read api/graph-views.json; without it the Ideas tab is not drawn. The live copy is written again with the live switches (open writing)

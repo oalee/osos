@@ -234,6 +234,7 @@ Concrete cases that show a topic in practice.
 - [I-070](decisions.md#i-070) Accommodate every kind of user, but start with what is manageable (proposed). Links: serves [Science that everyone can learn, check and carry further](projects.md).
 - [I-071](decisions.md#i-071) What open science means, and how digital tools can do it (proposed). Links: serves [Science that everyone can learn, check and carry further](projects.md).
 - [I-072](decisions.md#i-072) Recursive design: the platform's own design is open and improved together (proposed). Links: serves [Science that everyone can learn, check and carry further](projects.md).
+- [I-073](decisions.md#i-073) A personal teacher for everyone, in every language and culture (proposed). Links: serves [Science that everyone can learn, check and carry further](projects.md); is about [Personalised learning](https://ososcience.duckdns.org/explore/#/map?focus=topic/personalised-learning).
 
 ### Decisions
 

@@ -10,6 +10,6 @@ CASES = (
 
 GAPS = {
     'answer-fa': 'ANSWER', 'translate-ui': 'LANG', 'translate-qa': 'ANSWER',
-    'translate-summary': 'SUMMARY', 'data': 'DATA', 'organize': 'ROLE',
-    'money': 'MONEY', 'resources': 'RESOURCE', 'mediated': 'PROXY',
+    'translate-summary': 'SUMMARY', 'organize': 'ROLE',
+    'money': 'MONEY',
 }

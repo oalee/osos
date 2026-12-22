@@ -25,3 +25,11 @@ Run `python3 -B tests/test_project_start.py` and `python3 -B tests/test_opening_
 - Confirm the first-look reviewers, storage budget, backup coverage and response capacity before enabling.
 - Confirm credit, licence, retention and takedown rules, including what happens if a maintainer leaves.
 - Choose whether to release each project and where to host its Git remote. This pilot creates no remote and incurs no hosting charge.
+
+## Projects built on an idea or problem
+
+With `project_start` on, the English item build writes `api/project-sources.json` from public ideas and problems. A unique title supplies a readable link to the form. The editor resolves it in the current release under `OSOS_NOTE_PUBLIC`. The first draft pins the public title, credit and address. Later saves preserve them. Sending and acceptance recheck all three. If the source changes, start again with its current credit.
+
+The project page and README retain the source. Acceptance alone stays private. When a person releases the generated project page at `/en/projects/<name>/`, stage that page before the item build. The build looks for matching source credit in those public pages. It never opens a private project repository or account database. Remove the released page and rebuild to withdraw the reverse link.
+
+Run `python3 -B tests/test_fork_tree.py` for the offline account, public list and item fixtures.

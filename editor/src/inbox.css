@@ -99,3 +99,8 @@
   .rq-actions > button { flex: 1 1 46%; padding-inline: .35rem; }
   .fy-review kbd { display: none; }
 }
+
+.decision { box-sizing:border-box; min-inline-size:0; margin-block:.75rem; }
+.decision label, .decision small { display:block; }
+.decision :is(select,textarea,button) { box-sizing:border-box; max-inline-size:100%; min-block-size:44px; }
+.decision :focus-visible { outline:3px solid currentColor; outline-offset:2px; }

@@ -47,7 +47,16 @@ class People(unittest.TestCase):
             for url in actual:
                 self.assertIn(url, pages)
                 expected.setdefault(url, []).append(m["id"])
-        self.assertEqual(len(expected), 127)
+        self.assertEqual(len(expected), 134)
+        for slug, moments in {
+            "caroline-herschel": ["comet-watch", "flamsteed-index"],
+            "mary-somerville": ["heavens"],
+            "john-napier": ["logarithms"],
+            "henry-briggs": ["log-tables"],
+            "andrew-senior": ["fold-distance", "fold-test"],
+            "john-jumper": ["fold-distance", "fold-test"],
+        }.items():
+            self.assertEqual(expected[f"/en/people/{slug}/"], moments)
         self.assertEqual(expected["/en/people/einstein/"], ["einstein", "waves"])
         self.assertEqual(expected["/en/people/pierre-curie/"], ["curie"])
         for url, ids in expected.items():

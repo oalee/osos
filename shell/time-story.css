@@ -45,7 +45,7 @@
 .ts-actions{justify-content:space-between}
 .ts-ready .ts-actions{border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:16px}
 .ts-controls button{border:1px solid var(--muted);border-radius:8px;padding:8px 18px;font-size:16px;font-weight:bold;background:var(--panel);color:var(--accent)}
-.ts-controls button+button{background:var(--accent);color:var(--panel);margin-left:8px;border-color:var(--accent)}
+.ts-controls button+button{background:var(--accent);color:var(--panel);margin-inline-start:8px;border-color:var(--accent)}
 .ts-controls button:disabled{color:var(--muted);opacity:.55;cursor:default}
 .ts-controls button:hover:enabled{text-decoration:underline}
 .ts-step details{margin-top:12px;font-size:15px;padding:0}
@@ -83,5 +83,12 @@
 }
 @media(max-width:355px){
   .ts-controls button{font-size:14px;padding:6px}
-  .ts-controls button+button{margin-left:4px}
+  .ts-controls button+button{margin-inline-start:4px}
+}
+
+@media(max-width:300px){
+  .ts-plot{overflow-x:auto;padding-block:6px}
+  .ts-nav a{flex-wrap:wrap}
+  .ts-controls{gap:4px}
+  .ts-controls button+button{margin-inline-start:0}
 }

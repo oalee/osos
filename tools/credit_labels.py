@@ -20,6 +20,8 @@ def byline(profile, name=None, *, plain=False):
         return name
     if profile.get("ai"):
         return "AI agent · " + name
+    if profile.get("listed") is False and not is_test(profile):
+        return "a contributor"
     if is_test(profile):
         return ("TEST " if plain else "Test account · ") + name
     return name

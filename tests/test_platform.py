@@ -17,6 +17,7 @@ from unittest.mock import patch
 from urllib.parse import urlencode
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))  # Account routes import the shared say package.
 sys.path.insert(0, str(ROOT / "editor"))
 import account_names
 import account_ui

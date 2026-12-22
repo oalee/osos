@@ -27,6 +27,17 @@ class Map(unittest.TestCase):
                                     {'doubts': [dict(statement='private')]}, rows)
         self.assertFalse(any(private.values()))
 
+    def test_private_catalog_rows_are_omitted(self):
+        item = dict(kind="problem", project=["sample"], title="Hidden", url="/en/problems/h/")
+        results = dict(claims=[dict(statement="Unreleased", state="held")])
+        questions = {"q": dict(title="Unlisted", url="/en/questions/q/", listed=False)}
+        paper = dict(questions=[dict(slug="q")])
+        items = [dict(item, private=True), dict(item, url="/en/problems/uabcdef12/")]
+        groups = logic_map.extract("sample", paper, questions, "", results, items)
+        self.assertFalse(any(groups.values()))
+        groups = logic_map.extract("sample", dict(draft=True), {}, "", {}, [item])
+        self.assertFalse(any(groups.values()))
+
     def test_reader_section_and_broken_citation(self):
         html = ('<article id="reading"><section id="test-plan"><h2>MVP and test plan</h2></section>'
                 '<p id="p-3-17">Doubts are lost at the decision. <a href="#ref-1">1</a></p></article>')
@@ -58,6 +69,8 @@ class Map(unittest.TestCase):
         for slug in catalog['papers']:
             if slug != 'wlf-propaganda':
                 (dist / 'api/papers' / slug / 'results.json').write_text('{}')
+        for paper in catalog['papers'].values():
+            self.assertFalse(dist.html(paper['url']).select('#paper-summary a[href="#logic-map"]'))
         logic_map.build(dist)
         return catalog, dist
 
@@ -68,6 +81,10 @@ class Map(unittest.TestCase):
         for slug, paper in catalog['papers'].items():
             page = dist.html(paper['url'])
             self.assertEqual(len(page.select('#logic-map')), 1)
+            if slug == 'open-science-civic-tech':
+                self.assertTrue(page.select_one('.rp-about:not([open]) #logic-map'))
+            else:
+                self.assertEqual(len(page.select('#paper-summary a[href="#logic-map"]')), 1)
             section = page.select_one('section#logic-map[lang=en][dir=ltr]')
             self.assertEqual(len(section.select('ol > li > h3')), 6)
             self.assertTrue(section.find(id=section['aria-labelledby']))

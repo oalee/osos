@@ -79,6 +79,7 @@ def page(path, url, lang):
             return
         for node in main.select('.rid,.kind'):
             node.decompose()
+    agent = url.startswith("/en/people/") and main.select_one("h1 .initial.ai") is not None
     for node in main.select(WITHHELD):
         node.decompose()
     provenance = ' '.join(node.get_text(' ', strip=True) for node in main.select('footer.prov')) if lang == 'en' else ''
@@ -91,6 +92,8 @@ def page(path, url, lang):
     if url == '/en/about/' and doc.title:
         heading = doc.title
     title = clean((heading or main.h1).get_text(' ', strip=True))
+    if agent:
+        title += " · AI agent"
     if not title or UNSAFE.search(title):
         return
     words = clean(main.get_text(' ', strip=True) + ' ' + provenance)
@@ -181,7 +184,7 @@ def records(root, lang, excluded=()):
     excluded = set(excluded)
     # A reused staging tree can retain an earlier profile page after delisting.
     for person in feed(root, 'people', 'people'):
-        if not public_record(person):
+        if not public_record(person) or person.get("former"):
             excluded.add(f'/{lang}/people/{person["id"]}/')
     excluded.update(f'/{lang}/people/{handle}/' for handle in credit_labels.test_identities())
     for person in feed(root, 'people-of-science', 'people'):

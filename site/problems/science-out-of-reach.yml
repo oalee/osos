@@ -3,7 +3,11 @@
 # or in the Global South). Every fact below was read at its source on 2026-12-16 (abstracts through Crossref, Europe PMC or
 # DataCite, or the page named); none is from memory. No person has checked a source yet, so every fact carries checked: false.
 # The Farsi is an AI draft.
-id: research-behind-paywalls
+id: science-out-of-reach
+aliases: [research-behind-paywalls]
+level: open-science
+# AI draft, not reviewed by a person.
+card: A paywall can keep readers out and publishing fees can keep authors out.
 title: "Research is locked away from many of the people who need it"
 title_fa: "پژوهش از دسترس بسیاری از کسانی که به آن نیاز دارند بیرون است"
 area: science

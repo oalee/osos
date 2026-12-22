@@ -69,17 +69,14 @@ class PeopleFix(unittest.TestCase):
     def test_chronology_and_fallback(self):
         page = self.doc('/en/people/')
         science = people_pages.pos.load()
-        self.assertEqual(len(page.select('.prow')), len(people_pages.flat(science)))
-        self.assertEqual(len(page.select('#names .pnlist a')), len(science['people']))
-        self.assertTrue(page.select_one('#science .psearch input[type=search]'))
-        self.assertTrue(page.select_one('#science .item-pages[hidden]'))
-        self.assertGreaterEqual(len(page.select('.pchip')), 8)
-        for link in page.select('.pchip'):
-            self.assertTrue(page.select_one(link['href'] + ' h3'))
-        self.assertFalse(page.select('.prow[hidden], main img'))
-        self.assertEqual(len(page.select('#members .item-row')), 50)
-        self.assertEqual(len(self.doc('/en/people/page/3/').select('.item-row')), 3)
-        self.assertTrue(self.doc('/en/people/browse/filters/').select_one('a[href*="/role/reviewer/"]'))
+        self.assertEqual(len(page.select('.people-one ol li')), 20)
+        self.assertFalse(page.select('#science,.prow,main img'))
+        self.assertEqual(len(page.select('[type=search]')), 1)
+        self.assertGreater(len(page.select('[name=period] option')), 8)
+        self.assertEqual(page.select_one('nav a')['href'], '/en/people/page/2/')
+        self.assertEqual(len(self.doc('/en/people/page/3/').select('ol li')), 20)
+        rows = json.loads(self.pages['/en/people/rows.json'])
+        self.assertEqual(len(rows), 103+len(science['people']))
 
     def test_science_profile_links_and_dates(self):
         data = people_pages.pos.load()
@@ -92,8 +89,8 @@ class PeopleFix(unittest.TestCase):
             page = BeautifulSoup(html, 'html.parser')
             self.assertFalse(page.select('main img, main picture, main a[href^="http:"]'))
             profiles[person['id']] = page
-        links = self.doc('/en/people/').select('.pwho a')
-        self.assertEqual({a['href'] for a in links}, {f'/en/people/{slug}/' for slug in profiles})
+        rows = json.loads(self.pages['/en/people/rows.json'])
+        self.assertEqual({r['url'] for r in rows if 'history' in r['facets']['when']}, {f'/en/people/{slug}/' for slug in profiles})
         self.assertIn('about 980', profiles['ibn-sina'].select_one('.pfacts').text)
         self.assertTrue(profiles['ibn-sina'].select_one('.pfacts .pnote'))
         self.assertTrue(profiles['robert-grosseteste'].select_one('.pdis'))
@@ -105,16 +102,18 @@ class PeopleFix(unittest.TestCase):
         node = os.environ.get('NODE') or shutil.which('node')
         if not node:
             self.skipTest('Set NODE for JavaScript checks')
-        data = [json.loads(self.pages['/en/people/' + k + '.json']) for k in ('rows', 'labels')]
+        data = json.loads(self.pages['/en/people/rows.json'])
         subprocess.run([node, '-e', """
-const {select,prepare}=require('./shell/items.js')
-const [rows,cfg]=JSON.parse(require('node:fs').readFileSync(0,'utf8'))
+const {select,legacy}=require('./shell/people-directory.js')
+const rows=JSON.parse(require('node:fs').readFileSync(0,'utf8'))
 const assert=require('node:assert/strict')
-prepare(rows,null,cfg)
-const search=q=>select(rows,new URLSearchParams('tab=all&'+q),cfg).matches
-assert.equal(search('role=reviewer&q=rivers').length,51)
-assert.equal(search('q=reader+102')[0].url,'/en/people/pen-102/')
-assert.equal(search('q=missing').length,0)
+assert.equal(select(rows,{does:'Reviews',q:'rivers'}).total,51)
+assert.equal(select(rows,{q:'reader 102'}).rows[0].url,'/en/people/pen-102/')
+assert.equal(select(rows,{q:'missing'}).total,0)
+assert.equal(legacy('#science'),'when=history')
+assert.equal(legacy('#members'),'when=now&type=people')
+assert.equal(legacy('#p-m500'),'when=history&period=p-m500')
+assert.equal(legacy('#names'),'when=history&sort=name')
 """], cwd=ROOT, input=json.dumps(data), text=True, check=True)
 
 

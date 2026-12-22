@@ -1,12 +1,54 @@
 """Plain HTML adapter for the existing, switch-gated paper report store."""
 from contextlib import closing
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import json
+import os
+from pathlib import Path
 import re
 import sqlite3
 from urllib.parse import parse_qsl, urlsplit
 
-from . import notes, join_requests, reader_reports, receipts, status_page
+from . import notes, note_form, join_requests, reader_reports, receipts, status_page
+
+
+def intake_days(error):
+    """Stop both paper intakes on a pause. Existing receipts remain accessible."""
+    try:
+        settings = notes.settings(None)
+        until = settings.get("paused_until")
+        if "error" not in notes.meter.pauses(settings) and (not until or date.fromisoformat(str(until)) <= date.today()):
+            days = notes.promise(settings)
+            if days:
+                return days
+    except (AttributeError, OSError, TypeError, KeyError, ValueError):
+        pass
+    raise error(503, "New reports are paused. You can still check existing reports.")
+
+
+def release(space, *, require_proposal=False):
+    """Resolve the public tree once for the activity pin and the reading page."""
+    public = os.environ.get("OSOS_NOTE_PUBLIC")
+    if not public:
+        raise ValueError
+    root = Path(public).resolve(strict=True)
+    metadata = root / "api/papers" / reader_reports.PAPER / "activity.json"
+    if metadata.resolve() != metadata or metadata.stat().st_size > 100_000:
+        raise ValueError
+    data = json.loads(metadata.read_text(), object_pairs_hook=join_requests.unique)
+    version = data["version"]["number"]
+    if (space["slug"] != reader_reports.PAPER or data["slug"] != reader_reports.PAPER
+            or type(version) is not int or version != space["released_version"]
+            or data["tab_urls"]["read"] != notes.PAPER or require_proposal and not data.get("propose_url")):
+        raise ValueError
+    return version, note_form.Reading(notes.PAPER, root=root)
+
+
+def paragraphs(store):
+    space = store.proposals["spaces"][store.report_label]
+    version, reading = release(space, require_proposal=True)
+    if reading.duplicates - {""}:
+        raise ValueError
+    return version, [k for k in reading.parts if k]
 
 
 def status(queue, code):
@@ -52,13 +94,9 @@ def respond(handler, store, path, test_account):
                 return status_page.send(handler, status_page.page(lang, days, status(queue, data['code']), report=True))
         if not path.endswith('/form') or not store.privacy_ready():
             raise ValueError()
-        root = store.osos_root / 'site/_build/html'
         slug = reader_reports.PAPER
-        activity = json.loads((root / 'api/papers' / slug / 'activity.json').read_text())
-        page = (root / 'en/papers' / slug / 'index.html').read_text()
-        anchors = re.findall(r'<p id="(p-[a-z0-9-]+)">', page)
-        version = activity['version']['number']
-        if not anchors or not activity.get('propose_url'):
+        version, anchors = paragraphs(store)
+        if not anchors:
             raise ValueError()
         if handler.command == 'GET':
             return status_page.send(handler, status_page.intake(lang, days, anchors=anchors, version=version))
@@ -71,5 +109,7 @@ def respond(handler, store, path, test_account):
         queue.submit(handler.client(), slug=slug, lang=lang, anchor=anchors[index], version=version,
                      test_account=test_account, receipt_hash=receipts.digest(code), **data)
         return status_page.send(handler, status_page.page(lang, days, code=code, issued=True, report=True), 201)
-    except (ValueError, KeyError, OSError, sqlite3.Error):
+    except reader_reports.Full:
+        return status_page.send(handler, status_page.page(lang, days, {'state': 'unavailable'}, report=True), 429)
+    except (ValueError, KeyError, TypeError, OSError, sqlite3.Error):
         return status_page.send(handler, status_page.page(lang, days, {'state': 'unavailable'}, report=True), 400)

@@ -1,4 +1,5 @@
 """Small server-rendered account pages. No third-party assets, storage or scripts."""
+import mcp_agent
 import hmac
 import proposal_page
 import copy_publication
@@ -11,24 +12,30 @@ import secrets
 import re
 from urllib.parse import parse_qs, quote, urlencode, urlparse
 
+import decision as decisions_ui
 import accounts
+import account_queue
+import notify
 import auth
 import contributions
+import discuss
 import features
 import following
 import for_you
+import record_watch
 import proposal_checks
 import proposals
 import plain_texts
 import identity as ids
 import owner_invites
+import reviewers
 import writing
 
 SESSION = "__Host-osos_session"
 CSRF = "__Host-osos_form"
 SETUP = "__Host-osos_setup"
-ACTIONS = {"latex", "projects", "errors", "for-you", "data", "confirm", "login", "signup", "recover", "profile", "password", "delete", "logout", "everywhere",
-           "report", "safety", "moderation", "inbox", "copy", "patch-code", "invitations", "contributions", "reports", "assistant", "following"}
+ACTIONS = {"code-task", "links", "discuss", "record-merge", "records", "project-join", "maintain", "reviewers", "notifications", "latex", "projects", "errors", "for-you", "data", "confirm", "login", "signup", "recover", "profile", "password", "delete", "logout", "everywhere",
+           "report", "safety", "moderation", "inbox", "copy", "patch-code", "invitations", "contributions", "reports", "assistant", "agents", "following"}
 COPY = re.compile(r"/edit/\?do=copy&paper=([a-z0-9-]+)&lang=(en|fa)(?:#(p-[a-z0-9-]+-[1-9][0-9]*))?")
 
 
@@ -59,29 +66,6 @@ def begin(request, code):
 
 def csrf(key, session, action):
     return hmac.digest(key.encode(), (action + "|" + session).encode(), "sha256").hex()
-
-
-def inbox_summary(store, user):
-    """Match the writer's Waiting tab, including grouped decisions and reports."""
-    import decisions, inbox
-    if not inbox.available(store, user):
-        return {}
-    dashboard = decisions.author(store, user)
-    result = dict(dashboard=dashboard, waiting=None, groups={})
-    try:
-        view = decisions.present(store, user) if dashboard else inbox.project(store, user)
-        if not view["errors"]:
-            groups = result["groups"]
-            for row in view["waiting"]:
-                key = "opinion" if row.get("state") == "asked" else row["kind"]
-                groups[key] = groups.get(key, 0) + row.get("size", 1)
-            for key, n in view.get("paper_reports", {}).items():
-                groups[key] = groups.get(key, 0) + n
-            result["waiting"] = inbox.waiting_count(view)
-            result["yours"] = view.get("yours", [])
-    except (OSError, ValueError, KeyError, TypeError, sqlite3.Error):
-        pass
-    return result
 
 
 def marked(name, test, ai, t):
@@ -121,8 +105,20 @@ def me(request, store):
     if (paper and any(features.enabled(store.cfg, key) for key in ("public_copies", "own_paper_from_this"))
             and any(paper == [sp["slug"]] for _, sp in contributions.spaces(store))):
         flags.update({key: features.enabled(store.cfg, key) for key in ("public_copies", "own_paper_from_this")})
+    if features.enabled(store.cfg, "record_proposals"):
+        flags["record_proposals"] = True
+    if features.enabled(store.cfg, "record_links"):
+        flags["record_links"] = True
+    if features.enabled(store.cfg, "record_merge"):
+        flags["record_merge"] = True
+    if features.enabled(store.cfg, "record_adopt"):
+        flags["record_adopt"] = True
+    if features.enabled(store.cfg, "project_join"):
+        flags["project_join"] = True
     if features.enabled(store.cfg, "profile_credits"):
         flags["profile_credits"] = True
+    if discuss.enabled(store) and store.cfg.get("follow_release_api"):
+        flags["discuss"] = [f'/en/papers/{sp["slug"]}/' for _, sp in contributions.spaces(store)]
     switches = {"features": flags} if flags else {}
     if not user or not user.get("account"):
         info = dict(signed_in=False, **switches)
@@ -132,7 +128,7 @@ def me(request, store):
                     and any(paper == [sp["slug"]] for _, sp in contributions.spaces(store))):
                 info["may_copy"] = True
         return request.send(200, info)
-    summary = inbox_summary(store, user)
+    summary = account_queue.summary(store, user)
     waiting = summary.get("waiting")
     available = [label for label in store.roots if store.can_open(user, label)]
     can_decide = (isinstance(user, auth.PersonSession) and contributions.member(user)
@@ -146,8 +142,15 @@ def me(request, store):
         ready = not db.execute("SELECT dirty FROM accounts WHERE id=?", (user["id"],)).fetchone()[0]
         scopes = contributions.moderators(store, user)
         extra = {"moderation": contributions.waiting(db, scopes, count=True)} if scopes else {}
+    if notify.enabled(store, user):
+        try:
+            extra["unread"] = notify.unread(notify.events(store, user))
+        except (OSError, sqlite3.Error, KeyError, ValueError, proposals.Refused):
+            extra["unread"] = None
     if for_you.enabled(store, user):
         extra["following"] = True
+        if record_watch.enabled(store):
+            extra["record_watch"] = True
     if summary:
         extra["for_you"] = True
         if summary["dashboard"]:
@@ -190,8 +193,49 @@ def invitation_info(setup, t):
 
 def destination(value, fallback, store=None):
     import error_pilot
+    if store and value.startswith("/account/code-task/?"):
+        import code_tasks
+        if code_tasks.destination(store, value):
+            return value
+    if store and features.enabled(store.cfg, "record_links") and value.startswith("/account/links/?"):
+        import record_links
+        match = re.fullmatch(r"/account/links/\?record=([a-z][a-z0-9-]{0,79})&new", value)
+        if match and record_links.Catalogue(store).get(match[1]):
+            return value
+    if store and discuss.enabled(store) and value.startswith(discuss.ROUTE + "?"):
+        query = parse_qs(urlparse(value).query)
+        url, at = query.get("on", []), query.get("at", [])
+        if len(url) == 1 and for_you.ROUTE.fullmatch(url[0]):
+            if value == discuss.address(url[0]):
+                return value
+            if (len(at) == 1 and re.fullmatch(r"/en/papers/[a-z0-9-]+/", url[0])
+                    and re.fullmatch(r"p-[a-z0-9-]+-[1-9][0-9]*", at[0])
+                    and value == discuss.address(url[0], at=at[0])):
+                return value
+    if store and value.startswith("/account/record-merge/?"):
+        import record_merge_ui
+        if record_merge_ui.destination(store, value):
+            return value
+    from say import record_maintenance
+    prefix = record_maintenance.ROUTE + "?record="
+    if store and value.startswith(prefix) and record_maintenance.source(store.cfg, value[len(prefix):]):
+        return value
+    if store and features.enabled(store.cfg, "project_join"):
+        import project_join
+        if project_join.destination(store, value):
+            return value
     if store and features.enabled(store.cfg, "project_start") and value == "/account/projects/":
         return value
+    if store and features.enabled(store.cfg, "record_proposals"):
+        import record_edit, record_intake
+        if record_edit.destination(store, value) or (
+                value.startswith("/account/records/?raise=") and record_intake.destination(store, value)):
+            return value
+    if store and features.enabled(store.cfg, "project_start"):
+        from say.project_lineage import KEY
+        if value == "/account/projects/" or (value.startswith("/account/projects/?from=")
+                                             and KEY.fullmatch(value.partition("=")[2])):
+            return value
     if (value == "/edit/?lang=fa&paper=farsi-texts" and store
             and plain_texts.LABEL in getattr(store, "review_papers", {})):
         return value
@@ -220,8 +264,7 @@ def submission_panel(store, user, lang, t, api_error):
         return ""
     spaces = dict(contributions.copy_spaces(store, user))
     items = []
-    labels = {"accepted": t("Accepted"), "partial": t("Accepted in part"),
-              "declined": t("Declined"), "open": t("Waiting")}
+    labels = decisions_ui.statuses(t)
     for ticket, project in rows:
         if project not in spaces:
             continue
@@ -235,17 +278,17 @@ def submission_panel(store, user, lang, t, api_error):
         if result.get("status") == "withdrawn":
             continue
         if result.get("held"):
-            state = t("Waiting for a first look by a moderator.")
+            state = labels["held"]
         elif result.get("status") == "returned":
-            state = t("Returned for changes") + ' · <bdi>' + esc(result["return_reason"]) + '</bdi>'
+            state = labels["returned"] + ' · <bdi>' + esc(result["return_reason"]) + '</bdi>'
         elif result.get("outcome") == "partial":
             state = labels["partial"]
         elif any(p["state"] == "open" for p in parts):
-            state = t("Waiting for the author to review your proposal.")
+            state = labels["open"]
         else:
             state = ' · '.join(labels[key] for key in labels if any(p["state"] == key for p in parts))
         reasons = dict.fromkeys(p["reason"] for p in parts
-                                if p["state"] in ("partial", "declined") and p.get("reason"))
+                                if p["state"] in ("accepted", "partial", "declined") and p.get("reason"))
         if lang == "en" and reasons:
             state += ' · ' + ' · '.join('<bdi>' + esc(reason) + '</bdi>' for reason in reasons)
         slug = spaces[project]["slug"]
@@ -289,6 +332,26 @@ def page(request, route, store, api_error):
     import account_data, assistant_drafts, journey_account, report_panel, error_pilot
     if not accounts.enabled() or "Authorization" in request.headers:
         return request.send(404, {})
+    if route.path == notify.STOP:
+        request.member_budget("unsubscribe", None)
+        t = translator(False)
+        if request.command == "GET":
+            # Mail previews must be safe. Submit back to this capability URL.
+            title = esc(t("Stop email digests"))
+            body = ('<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8">'
+                    '<meta name="viewport" content="width=device-width, initial-scale=1">'
+                    f'<title>{title}</title><main><h1>{title}</h1><form method="post">'
+                    '<input type="hidden" name="List-Unsubscribe" value="One-Click">'
+                    f'<button type="submit">{title}</button></form></main></html>')
+            return request.send(200, body.encode(), "text/html; charset=utf-8")
+        if (request.command != "POST" or request.headers.get("Content-Length") != "26"
+                or request.headers.get_content_type() != "application/x-www-form-urlencoded"
+                or request.rfile.read(26) != b"List-Unsubscribe=One-Click"):
+            return request.send(400, {})
+        keys = parse_qs(route.query, keep_blank_values=True).get("key", [])
+        notify.unsubscribe(keys[0] if len(keys) == 1 else "")
+        return request.send(200, t("Unsubscribe request processed.").encode(),
+                            "text/plain; charset=utf-8", [("Referrer-Policy", "no-referrer")])
     action = route.path.removeprefix("/account/").rstrip("/")
     safety_page = (action in ("report", "safety", "moderation") and features.enabled(store.cfg, "moderation")
                    and not (action == "report" and parse_qs(route.query).get("lang") == ["fa"]))
@@ -296,9 +359,34 @@ def page(request, route, store, api_error):
         return request.send(404, {})
     if safety_page and action == "moderation" and request.command != "GET":
         return request.send(405, {})
+    if action == "code-task":
+        import code_tasks
+        if (route.path != code_tasks.ROUTE or not code_tasks.enabled(store.cfg)
+                or request.command == "POST" and route.query):
+            return request.send(404, {})
+    if action == "record-merge":
+        import record_merge_ui
+        if not record_merge_ui.enabled(store.cfg) or route.path != record_merge_ui.ROUTE:
+            return request.send(404, {})
+    if action == "records":
+        import record_edit
+        if route.query.startswith("tidy") and request.command != "GET":
+            return request.send(404, {})
+        if not record_edit.enabled(store) or route.path != record_edit.pages.ROUTE:
+            return request.send(404, {})
+    if action == "maintain":
+        import record_maintain_ui
+        if not features.enabled(store.cfg, "record_adopt") or route.path != record_maintain_ui.pages.ROUTE:
+            return request.send(404, {})
     if action == "latex":
         import latex_papers
         if not features.enabled(store.cfg, "latex_import") or route.path != latex_papers.ROUTE:
+            return request.send(404, {})
+    if action == "project-join":
+        import project_join
+        if not features.enabled(store.cfg, "project_join") or route.path != project_join.ROUTE:
+            return request.send(404, {})
+        if request.command == "GET" and not project_join.destination(store, request.path):
             return request.send(404, {})
     if action == "projects":
         import project_start
@@ -308,15 +396,28 @@ def page(request, route, store, api_error):
         error_pilot.space(store, api_error)
         if route.path != error_pilot.ROUTE:
             return request.send(404, {})
+    if action == "links":
+        import record_links
+        if (route.path != record_links.ROUTE or not features.enabled(store.cfg, "record_links")
+                or request.command == "POST" and route.query):
+            return request.send(404, {})
+    if action == "discuss" and (route.path != discuss.ROUTE or not discuss.enabled(store)):
+        return request.send(404, {})
+    if action == "notifications" and (route.path != notify.ROUTE or not features.enabled(store.cfg, "notifications")):
+        return request.send(404, {})
     if action == "following" and not features.enabled(store.cfg, "following"):
         return request.send(404, {})
     if action in ("data", "for-you") and request.command != "GET":
         return request.send(405, {})
+    if action == "reviewers" and (route.path != reviewers.ROUTE or not features.enabled(store.cfg, "reviewers")):
+        return request.send(404, {})
     if action == "invitations" and not features.enabled(store.cfg, "owner_invites"):
         return request.send(404, {})
     mode = ids.signup_mode(store.cfg)
     if action == "join" and mode == "open":
         action = "signup"
+    if action == "agents" and (request.command != "POST" or not mcp_agent.enabled(store)):
+        return request.send(404, {})
     if action == "assistant" and (request.command != "POST" or not assistant_drafts.enabled(store)):
         return request.send(404, {})
     if action == "reports" and (request.command != "POST" or not report_panel.enabled(store)):
@@ -326,7 +427,7 @@ def page(request, route, store, api_error):
     if action and action not in ACTIONS:
         return request.send(404, {})
     fa = parse_qs(route.query).get("lang") == ["fa"]
-    if safety_page or action == "latex":
+    if safety_page or action in ("code-task", "links", "record-merge", "records", "project-join", "maintain", "latex", "reviewers", "notifications", "discuss"):
         fa = False
     lang = "fa" if fa else "en"
     suffix = "?lang=fa" if fa else ""
@@ -380,12 +481,13 @@ def page(request, route, store, api_error):
     error = ""
     codes = []
     suggested_name = suggested_handle = ""
+    record_preview = None
     issued_link = None
     if request.command == "POST":
         size = request.headers.get("Content-Length", "")
         multipart = action == "latex" and request.headers.get_content_type() == "multipart/form-data"
         limit = (8 << 20) + 4096 if multipart else 1600000 if action == "latex" else (
-            49152 if action in ("assistant", "projects") else 16384)
+            98304 if action in ("records", "record-merge") else 49152 if action in ("assistant", "projects", "reviewers") else 16384)
         if action == "latex":
             actor = auth.user_for_cookie(session)
             request.member_budget(action, actor)
@@ -403,27 +505,108 @@ def page(request, route, store, api_error):
             if len(raw) != int(size):
                 raise ValueError
             values = latex_papers.upload(request.headers, raw) if multipart else parse_qs(raw.decode(), keep_blank_values=True,
-                              strict_parsing=True, errors="strict", max_num_fields=60 if action == "reports" else 24 if action in ("profile", "projects") else 12)
+                              strict_parsing=True, errors="strict", max_num_fields=512 if action == "record-merge" else 60 if action == "reports" else 24 if action in ("profile", "projects", "records") else 12)
         except ValueError:
             return request.send(400, {})
         form = {k: v[0] for k, v in values.items() if len(v) == 1}
         if len(values) != len(form) or not hmac.compare_digest(
                 form.pop("csrf", "").encode(), csrf(nonce, session, action).encode()):
             return request.send(403, {})
-        if action in ("projects", "following", "assistant", "safety", "report", "inbox", "reports", "contributions"):
+        if action == "reviewers":
+            request.member_budget(action, auth.user_for_cookie(session))
+            try:
+                with accounts.connect(write=True) as db:
+                    reviewers.change(db, store, session, form)
+            except PermissionError:
+                return problem(request, 403, t("You cannot take this action."), headers)
+            except LookupError:
+                return problem(request, 409, t("This application has changed. Open it again."), headers)
+            except ValueError:
+                return problem(request, 400, t("Complete each required answer in 800 characters or fewer."), headers)
+            except OverflowError:
+                return problem(request, 429, t("Applications are full. Try again later."), headers)
+            except sqlite3.Error:
+                return problem(request, 503, t("Applications are temporarily unavailable."), headers)
+            return redirect(request, reviewers.ROUTE, headers)
+        if action == "discuss":
             actor = auth.user_for_cookie(session)
             request.member_budget(action, actor)
+            try:
+                url = discuss.write(store, actor, session, form, api_error)
+            except api_error as exc:
+                return problem(request, exc.code, exc.msg, headers, retry=discuss.address(form.get("on", "")))
+            return redirect(request, url, headers)
+        if action == "notifications":
+            actor = auth.user_for_cookie(session)
+            request.member_budget(action, actor)
+            if not notify.enabled(store, actor):
+                return request.send(403, {})
+            try:
+                result = notify.update(store, actor, form)
+            except ValueError:
+                return problem(request, 400, t("Refresh your notifications and try again."), headers)
+            return redirect(request, notify.ROUTE + "?result=" + result, headers)
+        if action in ("code-task", "links", "record-merge", "records", "project-join", "projects", "following", "assistant", "agents", "safety", "report", "inbox", "reports", "contributions"):
+            actor = auth.user_for_cookie(session)
+            request.member_budget(action, actor)
+        if action == "links":
+            try:
+                url = record_links.write(store, actor, session, form, api_error)
+            except api_error as exc:
+                retry = "/account/"
+                if form.get("op") == "send":
+                    retry = destination(record_links.pages.address(form.get("source", "")) + "&new", retry, store)
+                elif re.fullmatch("[1-9][0-9]{0,14}", form.get("number", "")):
+                    retry = record_links.proposal(form["number"])
+                return problem(request, exc.code, t(exc.msg), headers, retry=retry)
+            return redirect(request, url, headers)
+        if action == "maintain":
+            actor = auth.user_for_cookie(session)
+            request.member_budget(action, actor)
+            try:
+                url = record_maintain_ui.screen(store, actor, session, route.query, form, t, None, api_error)
+            except api_error as exc:
+                retry = destination(record_maintain_ui.pages.address(form.get("record", "")), "/account/", store)
+                return problem(request, exc.code, t(exc.msg), headers, retry=retry)
+            return redirect(request, url, headers)
         if action == "latex":
             url = latex_papers.screen(store, auth.user_for_cookie(session), route.query, form, t, None, api_error)
             return redirect(request, url, headers)
         target = destination(form.get("next", ""), "", store)
+        if action == "record-merge":
+            url = record_merge_ui.screen(store, actor, session, route.query, form, t, None, api_error)
+            return redirect(request, url, headers)
+        if action == "records":
+            import record_intake
+            if form.get("op") == "place":
+                # Render the next form with the normal account wrapper. Keep drafts out of URLs.
+                record_preview = form
+            elif "submission" in form or form.get("op") == "submit-item":
+                url = record_intake.screen(store, actor, session, route.query, form, None, api_error)
+                return redirect(request, url, headers)
+            else:
+                url = record_edit.screen(store, actor, session, route.query, form, t, None, api_error)
+                return redirect(request, url, headers)
+        if action == "code-task":
+            try:
+                url = code_tasks.screen(actor, session, form.get("task", ""), form, None, api_error)
+            except api_error as exc:
+                return problem(request, exc.code, exc.msg, headers, retry="/en/contribute/tasks/")
+            return redirect(request, url, headers)
+        if action == "project-join":
+            try:
+                url = project_join.screen(store, actor, session, route.query, form, t, None, api_error)
+            except api_error as exc:
+                retry = project_join.ROUTE + "?project=" + form.get("project", "")
+                return problem(request, exc.code, exc.msg, headers, retry=destination(retry, "/en/projects/", store))
+            return redirect(request, url, headers)
         if action == "projects":
             url = project_start.screen(store, actor, session, route.query, form, t, None, api_error)
             return redirect(request, url, headers)
         if action == "copy":
             return open_copy(session, headers)
         if action == "following":
-            view, page = for_you.location(route.query, api_error)
+            view, page = for_you.location(route.query, api_error, record_watch.enabled(store))
             for_you.request(store, actor, form, True, api_error)
             return redirect(request, for_you.address(view, page), headers)
         if action == "patch-code":
@@ -441,6 +624,19 @@ def page(request, route, store, api_error):
                          f'<title>{heading}</title><link rel="stylesheet" href="/account/style.css">'
                          f'<main><h1>{heading}</h1><p>{hint}</p><code dir="ltr">{code}</code></main></html>')
             return request.send(200, page_html.encode(), "text/html; charset=utf-8", headers)
+        if action == "agents":
+            try:
+                with accounts.connect(write=True) as db:
+                    token = mcp_agent.manage_session(db, store, session, form)
+            except (ValueError, KeyError, PermissionError, sqlite3.Error):
+                return request.send(400, {"error": t("Check your agent settings and active token count.")})
+            if token is None:
+                return redirect(request, "/account/" + suffix + "#agents")
+            html = ('<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
+                    '<title>' + t("MCP token") + '</title><main><p>' + t("Save this token privately now. It appears only once.") +
+                    '</p><code style="overflow-wrap:anywhere">' + esc(token) + '</code><p><a href="/account/#agents">' +
+                    t("Return to agent settings") + '</a></p></main></html>')
+            return request.send(200, html.encode(), "text/html; charset=utf-8", headers)
         if action == "assistant":
             form.pop("next", None)
             try:
@@ -496,7 +692,7 @@ def page(request, route, store, api_error):
             return request.send(429, {})
         if not issued_link:
             return redirect(request, "/account/invitations/" + suffix)
-    elif not safety_page and request.command == "POST" and action != "errors" and not suggested_handle:
+    elif not safety_page and request.command == "POST" and action != "errors" and not suggested_handle and record_preview is None:
         if action == "signup" and setup and not form.get("invite"):
             form["invite"] = setup
         errors = []
@@ -571,11 +767,17 @@ def page(request, route, store, api_error):
         nonce = ids.secret()
         headers.append(set_cookie(CSRF, nonce, 3600))
     user = auth.user_for_cookie(session)
-    if request.command == "GET" and action in ("projects", "following", "safety", "moderation", "report", "inbox"):
+    if request.command == "GET" and action in ("code-task", "links", "discuss", "record-merge", "records", "project-join", "projects", "following", "safety", "moderation", "report", "inbox"):
         request.member_budget(action, user)
-    if not safety_page and not codes and not user and action not in ("signup", "recover", "login"):
+    if not safety_page and not codes and not user and action not in ("signup", "recover", "login", "links", "maintain", "reviewers", "discuss"):
+        if action in ("code-task", "records", "record-merge", "project-join"):
+            if request.command != "GET" or not destination(request.path, "", store):
+                return request.send(404, {})
+            return redirect(request, "/account/login/?" + urlencode({"next": request.path}), headers)
+        if action == "project-join":
+            return redirect(request, "/account/login/?" + urlencode({"next": request.path}), headers)
         if action == "projects":
-            return redirect(request, "/account/login/?" + urlencode({"next": project_start.ROUTE}), headers)
+            return redirect(request, "/account/login/?" + urlencode({"next": destination(request.path, project_start.ROUTE, store)}), headers)
         if action == "errors":
             if request.command != "GET" or not error_pilot.DESTINATION.fullmatch(request.path):
                 return request.send(403, {})
@@ -629,7 +831,13 @@ def page(request, route, store, api_error):
         return request.send(200, account_data.download(store, user, lang),
                             "application/json; charset=utf-8",
                             headers + [("Content-Disposition", 'attachment; filename="account.json"')])
-    if safety_page:
+    if action == "discuss":
+        import discuss_ui
+        try:
+            title, body = discuss_ui.screen(store, user, route.query, t, form_html, api_error)
+        except api_error as exc:
+            return problem(request, exc.code, exc.msg, headers, retry="/en/")
+    elif safety_page:
         import safety_ui
         target = ""
         try:
@@ -651,6 +859,14 @@ def page(request, route, store, api_error):
         body += '<nav>' + link("report", t("Reports and appeals")) + " · " + link("moderation", t("Removal counts")) + "</nav>"
         if user:
             body += link("", settings)
+    elif action == "links":
+        import record_links_ui
+        target = ""
+        title, body = record_links_ui.screen(store, user, session, route.query, t, form_html, api_error)
+    elif action == "maintain":
+        request.member_budget(action, user)
+        target = ""
+        title, body = record_maintain_ui.screen(store, user, session, route.query, None, t, form_html, api_error)
     elif action == "latex":
         request.member_budget(action, user)
         target = ""
@@ -659,6 +875,27 @@ def page(request, route, store, api_error):
             return request.send(200, result, "application/zip",
                                 headers + [("Content-Disposition", 'attachment; filename="paper.zip"')])
         title, body = result
+    elif action == "record-merge":
+        target = ""
+        title, body = record_merge_ui.screen(store, user, session, route.query, None, t, form_html, api_error)
+    elif action == "records":
+        target = ""
+        if route.query.startswith("tidy"):
+            import record_tidy
+            title, body = record_tidy.screen(store, user, session, route.query, api_error)
+        elif record_preview is not None or route.query.startswith(("raise=", "submission=")):
+            import record_intake
+            title, body = record_intake.screen(store, user, session, route.query, record_preview, form_html, api_error)
+        else:
+            title, body = record_edit.screen(store, user, session, route.query, None, t, form_html, api_error)
+    elif action == "code-task":
+        target = ""
+        if not route.query.startswith("task="):
+            return request.send(404, {})
+        title, body = code_tasks.screen(user, session, route.query[5:], None, form_html, api_error)
+    elif action == "project-join":
+        target = ""
+        title, body = project_join.screen(store, user, session, route.query, None, t, form_html, api_error)
     elif action == "projects":
         target = ""
         result = project_start.screen(store, user, session, route.query, None, t, form_html, api_error)
@@ -673,48 +910,44 @@ def page(request, route, store, api_error):
         target = ""
         body = error_pilot.screen(store, user, session, route.query, form if request.command == "POST" else None,
                                   t, form_html, api_error)
+    elif action == "notifications":
+        request.member_budget(action, user)
+        if not notify.enabled(store, user):
+            return request.send(403, {})
+        title = t("Notifications")
+        target = ""
+        body = notify.centre(store, user, t, form_html, parse_qs(route.query).get("result", [""])[0])
     elif action == "for-you":
-        summary = inbox_summary(store, user)
+        summary = account_queue.summary(store, user, fa=fa, include_updates=True)
+        watching = not fa and record_watch.enabled(store) and for_you.enabled(store, user)
         if not summary:
+            if watching:
+                return redirect(request, for_you.BASE, headers)
             return request.send(404, {})
         title = t("For you")
-        total = summary["waiting"]
-        caption = t("Waiting for your decision") if summary["dashboard"] else t("Waiting for you")
         body = '<p>' + t("Only you can see this page.") + '</p>'
-        if total is None:
-            body += '<p role="alert">' + t("We couldn’t count what’s waiting. Reload this page to try again.") + '</p>'
-        else:
-            body += f'<h2>{caption} · {total}</h2><ul>'
-            labels = {"change": t("Decide which wording to accept"), "suggestion": t("Review suggested wording"),
-                      "opinion": t("Give a second opinion"), "appeal": t("Give a second opinion on an appeal"),
-                      "reviews": t("Answer review points"),
-                      "results": t("Check reports from people who repeated the work"), "join": t("Review access requests"),
-                      "comment": t("Reply to or resolve comments"), "paragraph": t("Reply to or resolve paragraph comments")}
-            for kind, count in sorted(summary["groups"].items()):
-                if count:
-                    text = esc(labels.get(kind) or t(kind.replace("_", " ").capitalize()))
-                    if kind in ("reviews", "results"):
-                        text = f'<a href="/account/{suffix}#{kind}">{text}</a>'
-                    body += f'<li>{text} · {count}</li>'
-            body += '</ul>'
-            states = {"accepted": t("Accepted"), "partial": t("Accepted in part"),
-                      "declined": t("Not accepted"), "rejected": t("Not accepted"),
-                      "returned": t("Returned for changes")}
-            recent = [row for row in summary["yours"] if row.get("state") in states][:5]
-            if recent:
-                body += '<h2>' + t("Decisions on your work") + '</h2><ul>'
-                for row in recent:
-                    text = states[row["state"]] + ' · <bdi>' + esc(row.get("summary") or row["paper"]) + '</bdi>'
-                    if row.get("number") and row.get("slug") and row["slug"] != plain_texts.SLUG:
-                        text = f'<a href="/edit/{lang}/papers/{esc(row["slug"])}/changes/{row["number"]}/">{text}</a>'
-                    body += '<li>' + text + '</li>'
-                body += '</ul>'
+        feed = ""
+        activity = {row.record: "" for row in summary["rows"] if row.record}
+        if watching:
+            try:
+                feed = for_you.screen(store, user, "", t, csrf(nonce, session, "following"), api_error,
+                                      activity_by_record=activity)
+            except api_error as exc:
+                if exc.code != 503:
+                    raise
+                feed = '<p role="alert">' + t("Following is temporarily unavailable.") + '</p>'
+        body += account_queue.render(summary, t, suffix, activity) + feed
+        if not fa and features.enabled(store.cfg, "record_proposals"):
+            import record_tidy
+            body += record_tidy.panel(store, user)
         if contributions.moderators(store, user):
             body += link("inbox", t("First look · decide what goes to review")) + " · "
         if report_panel.enabled(store) and "reviewer" in report_panel.grants(store, user).values():
             body += f'<a href="/account/{suffix}#reviews">' + t("Your reviews and credit") + '</a> · '
         label = t("Open the dashboard") if summary["dashboard"] else t("Open my inbox")
-        body += f'<a href="/edit/inbox/{suffix}">{label}</a> · ' + link("", settings)
+        if summary["papers"]:
+            body += f'<a href="/edit/inbox/{suffix}">{label}</a> · '
+        body += link("", settings)
     elif action == "copy":
         title = t("Your private copy", "نسخهٔ خصوصی شما")
         body = form_html("copy", "", t("Continue to your copy", "رفتن به نسخهٔ شما"))
@@ -725,6 +958,19 @@ def page(request, route, store, api_error):
         title = t("Following") if inbox.available(store, user) else t("For you")
         body = for_you.screen(store, user, route.query, t, csrf(nonce, session, action), api_error)
         body += link("", settings)
+    elif action == "reviewers":
+        request.member_budget(action, user)
+        title = t("Review for OSOS")
+        target = ""
+        try:
+            with accounts.connect() as db:
+                body = reviewers.screen(db, store, session if user else "", t, form_html)
+        except PermissionError:
+            return problem(request, 403, t("A personal account is required."), headers)
+        except (sqlite3.Error, OSError):
+            return problem(request, 503, t("Applications are temporarily unavailable."), headers)
+        if user:
+            body += link("", settings)
     elif action == "invitations":
         if not any(owner_invites.papers(store, user)):
             return request.send(403, {})
@@ -757,6 +1003,8 @@ def page(request, route, store, api_error):
                            "مرا وارد نگه دار. در دستگاه مشترک این گزینه را انتخاب نکنید.") + '</label>', login)
         body += '<p>' + t("Otherwise, sign-in lasts until you close the browser or seven days, whichever comes first.") + '</p>'
         body += link("recover", recover) + " · " + link("signup", signup)
+        if not fa and features.enabled(store.cfg, "reviewers"):
+            body += " · " + link("reviewers", t("Review for OSOS"))
     elif action == "signup":
         # A preview is a separate POST. Never put a password or invitation in it.
         preview = mode == "open" and request.command == "GET"
@@ -804,7 +1052,7 @@ def page(request, route, store, api_error):
             body = '<p class="existing">' + t("Already a member?") + " " + link("login", login) + '</p>'
             body += form_html(action, invite_details + warning +
                              name_field + '<input type="hidden" name="suggest" value="yes">',
-                             t("Preview profile address", "پیشنهاد نام یا پیش‌نمایش نشانی"), f'<small id="name-hint">{hint}</small>')
+                             t("Continue: preview my profile address", "پیشنهاد نام یا پیش‌نمایش نشانی"), f'<small id="name-hint">{hint}</small>')
             body += f'<p class="terms">{intro}</p>'
         else:
             address = field("handle", label, value=suggested_handle,
@@ -813,6 +1061,9 @@ def page(request, route, store, api_error):
             fields = (warning + name_field + address + f'<small id="address-hint">{info}</small>' +
                       new + check + invitation + limits)
             body = form_html(action, fields, signup) + link("login", login)
+        if mode == "open" and not fa:
+            step = t("Step 1 of 2") if preview else t("Step 2 of 2")
+            body = f'<p class="signup-step">{step}</p>' + body
         if mode == "invite":
             body += f' · <a href="/{lang}/contribute/">' + t("Ask to join", "درخواست پیوستن") + '</a>'
     elif action == "recover":
@@ -909,6 +1160,8 @@ def page(request, route, store, api_error):
                  '</a><a href="#data">' + t("Your data") + '</a></nav>')
         import inbox
         has_inbox = inbox.available(store, user)
+        if not fa and not has_inbox:
+            has_inbox = bool(account_queue.summary(store, user))
         if has_inbox:
             body += link("for-you", t("For you")) + " · "
         import platform_proposals as patches
@@ -918,9 +1171,14 @@ def page(request, route, store, api_error):
                               ' · 00:00 UTC</p>', t("Get a one-time code for the proposal tool",
                                                     "دریافت کد یک‌بارمصرف برای tools/propose.py"))
             with accounts.connect() as db:
-                for number, in db.execute("SELECT number FROM patch_pages WHERE uid=? ORDER BY number DESC LIMIT 20",
-                                          (user["id"],)):
-                    body += f'<p><a href="{patches.url(lang, number)}">' + t("Code proposal", "پیشنهاد کد") + f' {number}</a></p>'
+                pages = db.execute("SELECT number,receipt_hash FROM patch_pages WHERE uid=? ORDER BY number DESC LIMIT 20",
+                                   (user["id"],)).fetchall()
+            statuses = {} if fa else patches.account_statuses(store.cfg, pages)
+            for number, key in pages:
+                status = ' · Accepted · ' + esc(statuses[key]) if statuses.get(key) else ''
+                body += f'<p><a href="{patches.url(lang, number)}">' + t("Code proposal", "پیشنهاد کد") + f' {number}</a>{status}</p>'
+        if not fa and features.enabled(store.cfg, "reviewers") and contributions.member(user):
+            body += link("reviewers", t("Review for OSOS")) + " · "
         if any(owner_invites.papers(store, user)):
             body += link("invitations", t("Paper invitations", "دعوت به همکاری در مقاله")) + " · "
         if for_you.enabled(store, user):
@@ -954,9 +1212,14 @@ def page(request, route, store, api_error):
         body += submission_panel(store, user, lang, t, api_error)
         if available:
             body += '<details><summary>' + t("Papers I can copy") + '</summary><ul>' + ''.join(available) + '</ul></details>'
+        if not fa and mcp_agent.enabled(store):
+            body += mcp_agent.panel(store, user, t, form_html, request.headers["Host"])
         body += assistant_drafts.panel(store, user, t, form_html)
         if report_panel.enabled(store):
             body += report_panel.panel(store, user, form_html)
+        if not fa and features.enabled(store.cfg, "record_proposals") and contributions.member(user):
+            import record_intake
+            body += record_intake.panel(store)
         if journey_account.available(store, user):
             question = parse_qs(route.query).get("question", [""])[0]
             body += journey_account.panel(store, user, t, lang, form_html, question)
@@ -1056,6 +1319,8 @@ def page(request, route, store, api_error):
                             "email", email or "", optional=True)
         private += '</fieldset>'
         body += form_html("profile", fields + private, t("Save profile", "ذخیرهٔ نمایه"))
+        if not fa and notify.enabled(store, user):
+            body += notify.preferences(store, user, email, t, form_html)
         body += '<h2 id="devices">' + t("Sign-in and devices") + '</h2><p>' + t("We count signed-in browsers without storing device details.") + '</p>'
         body += link("password", change)
         body += form_html("logout", "", logout) + form_html("everywhere", "", everywhere)
@@ -1089,8 +1354,20 @@ def page(request, route, store, api_error):
         switch += "&amp;" + urlencode({"next": target})
     navigation = "".join(f'<a href="/{lang}/{path}/">{label}</a>' for path, label in [
         ("learn", t("Learn", "یادگیری")), ("papers", t("Papers", "مقاله‌ها")), ("people", t("People", "افراد"))])
-    language_link = "" if safety_page or action in ("errors", "projects", "latex") else f'<a href="{switch}">{t("فارسی","English")}</a>'
-    main_attrs = ' class="feed-page"' if action == "following" else ""
+    language_link = "" if safety_page or action in ("code-task", "links", "record-merge", "records", "project-join", "maintain", "errors", "projects", "latex", "reviewers", "notifications", "discuss") else f'<a href="{switch}">{t("فارسی","English")}</a>'
+    main_attrs = ' class="feed-page"' if action in ("following", "for-you") else ""
+    if action == "links":
+        main_attrs = ' class="record-links"'
+    if action == "discuss":
+        main_attrs = ' class="discussion"'
+    if action in ("records", "record-merge"):
+        main_attrs = ' class="record-review"'
+    if action == "maintain":
+        main_attrs = ' class="record-care"'
+    if action == "reviewers":
+        main_attrs = ' class="reviewers"'
+    if action == "project-join":
+        main_attrs = ' class="project-join"'
     if action == "projects":
         main_attrs = ' class="projects"'
     if safety_page:
@@ -1115,7 +1392,7 @@ def personal_inbox(store, user, t, lang):
     papers = {}
     with accounts.connect() as db:
         rows = db.execute("""SELECT ticket,project,state,kind,reason,json_extract(payload,'$.form.summary') FROM intake
-            WHERE uid=? AND kind NOT IN ('report','error') AND state!='removed' AND parent IS NULL
+            WHERE uid=? AND kind NOT IN ('report','error','discussion') AND state!='removed' AND parent IS NULL
             ORDER BY rowid DESC LIMIT 50""", (user["id"],)).fetchall()
     body = ""
     for ticket, project, state, kind, reason, summary in rows:
@@ -1143,9 +1420,11 @@ def personal_inbox(store, user, t, lang):
                     title = f'<a href="{url}">{title}</a>'
             if (lang == "en" and state in ("rejected", "declined", "partial", "returned")
                     and (info := store.copy_info(user, sp["slug"])) and info["copy"]):
-                next_step = f'<a href="/edit/#fork={esc(sp["slug"])}&amp;lang={lang}">' + t("Revise my copy") + '</a>'
-        label = {"held": t("Waiting for a first look"), "returned": t("Changes requested"),
-                 "open": t("Waiting for review"), "partial": t("Accepted in part")}.get(state, t(state.capitalize()))
+                action = t("Revise my copy")
+                name = esc(action + " — " + (summary or sp["label"]))
+                next_step = f'<a aria-label="{name}" href="/edit/#fork={esc(sp["slug"])}&amp;lang={lang}">{action}</a>'
+        words = decisions_ui.statuses(t)
+        label = words.get("declined" if state == "rejected" else state, t(state.capitalize()))
         body += f'<article><h2>{title}</h2><p>{label}</p><p dir="auto">{esc(reason or "")}</p>{next_step}</article>'
     return body or "<p>" + t("No contributions yet.") + "</p>"
 
@@ -1161,6 +1440,8 @@ def moderation(queue, scopes, t, field, form_html, store, lang, has_copies=False
                      remove=t("Remove all from this account", "حذف همهٔ مشارکت‌های این حساب"))
         if kind in ("comment", "reply"):
             names["accept"] = t("Show in member discussion")
+        elif kind in discuss.KINDS:
+            names["accept"] = t("Show in public discussion")
         elif kind == "proposal":
             names["accept"] = t("Send to the author for review")
         return "".join('<label><input type="radio" name="operation" value="' + op +
@@ -1183,6 +1464,10 @@ def moderation(queue, scopes, t, field, form_html, store, lang, has_copies=False
             preview = "\n".join([form["summary"], *(c["statement"] for c in form["claims"])])
             if form["ai"]:
                 preview += "\nAI · " + form["ai_model"]
+        elif kind in discuss.KINDS:
+            preview = item["url"] + item.get("anchor", "") + "\n" + preview
+            if item.get("edit"):
+                preview = t("Edit") + " " + str(item["edit"]) + " · " + preview
         elif kind == "proposal-comment":
             preview = t("Proposal") + " " + str(item["number"]) + "\n" + preview
         elif item.get("quote"):
@@ -1194,6 +1479,8 @@ def moderation(queue, scopes, t, field, form_html, store, lang, has_copies=False
         if kind == "proposal":
             for part in item["paragraphs"]:
                 body += proposal_page.diff(part["before"], part["after"])
+                if lang == "en":
+                    body += proposal_page.explanation(form.get("paragraph_reasons", {}).get(part.get("key")))
             for line in proposal_checks.intake(store, project, item, lang):
                 body += "<p>" + ("✓ " if line["passed"] else "⚠ ") + esc(line["text"]) + "</p>"
         ops = ["decline", "block", "remove"]

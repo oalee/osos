@@ -102,3 +102,12 @@ html[dir=rtl] .hw-cards span{line-height:1.75}
   .hw-state{grid-template-columns:repeat(3,minmax(0,1fr))}
   .hw-part dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 }
+
+.hw .first-tasks {overflow-wrap:anywhere}
+.hw .first-tasks summary {cursor:pointer;padding-block:.65rem;color:var(--accent)}
+.hw .first-tasks :is(summary,a):focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+.hw .first-tasks h3 {margin-block:1.25rem .5rem}
+.hw .first-tasks ul{list-style:none;padding-inline-start:0}
+.hw .first-tasks li{border-block-start:1px solid var(--line);padding-block:1rem;overflow-wrap:anywhere}
+.hw .first-tasks a{display:flex;align-items:center;min-block-size:44px;text-underline-offset:.2em}
+.hw .first-tasks [data-copy]{font-weight:700}

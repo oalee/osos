@@ -48,7 +48,8 @@ def check():
     steps = set()
     if os.path.exists(HIST):
         import yaml
-        steps = {s.get("id") for s in (yaml.safe_load(open(HIST, encoding="utf-8")) or {}).get("steps", [])}
+        with open(HIST, encoding="utf-8") as src:
+            steps = {s.get("id") for s in (yaml.safe_load(src) or {}).get("steps", [])}
     seen = set()
     for p in d.get("people") or []:
         pid = p.get("id") or "?"
@@ -120,3 +121,64 @@ def check():
             if c.get("step") and steps and c["step"] not in steps:
                 errs.append("people: %s: step %r does not exist" % (where, c["step"]))
     return errs
+
+
+def graph_index(graph):
+    """Resolve topics and directed successors once. A shared topic is never a credit."""
+    from collections import defaultdict
+    import items_index as items
+    from say.request_guard import public_record
+    from site_search import UNSAFE, BLOCKED
+
+    nodes = {n["id"]: n for n in graph.get("nodes", []) if public_record(n)
+             and not BLOCKED.search(n["id"]) and not UNSAFE.search(n.get("title") or "")}
+    topics, subjects, next_ideas = {}, defaultdict(set), defaultdict(dict)
+    ideas, works = {}, {}
+    for key, n in nodes.items():
+        if n["kind"] == "topic":
+            topics[key.removeprefix("topic/")] = n
+            if match := re.fullmatch(r"/en/wiki-([a-z0-9-]+)/", n.get("url") or ""):
+                topics[match[1]] = n
+        if n["kind"] == "idea":
+            uid = items.public_id(key)
+            url = f"/en/ideas/{uid}/"
+            title = items.CONFIG["titles"].get(uid, [n["title"]])[0]
+            ideas[key] = dict(url=url, title=title)
+            works[url] = key
+    for a, rel, b in graph.get("edges", []):
+        if a not in nodes or b not in nodes:
+            continue
+        if rel == "about" and nodes[b]["kind"] == "topic":
+            subjects[a].add(b.removeprefix("topic/"))
+        if a == b or f"{a}|{b}" in graph.get("waiting_links", {}):
+            continue
+        if rel in ("builds-on", "depends-on"):
+            a, b = b, a
+        elif rel != "led-to":
+            continue
+        if b in ideas:
+            next_ideas[a][b] = ideas[b]
+    return nodes, topics, subjects, next_ideas, works
+
+
+def period_label(start, periods):
+    end = periods[periods.index(start)+1] - 1 if start != periods[-1] else None
+    if start < 0:
+        return f"{-start}–1 BCE"
+    if end is None:
+        return f"{start} onwards"
+    return f"{start}–{end}" + (" CE" if start == 1 else "")
+
+
+def life_dates(person, year):
+    if person.get("living"):
+        return "Living"
+    def known(key):
+        fact = person.get(key) or {}
+        return year(fact) if fact.get("year") is not None else ""
+    born, died = known("born"), known("died")
+    if born and died:
+        return f"{born}–{died}"
+    if born:
+        return "Born " + born
+    return "Died " + died if died else ""

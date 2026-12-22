@@ -1,6 +1,8 @@
 # A problem record for the problem -> proposal process (docs/VTAIWAN-FOR-OSOS.md, option C). AI draft, not reviewed by a person.
 # The first problem OSOS works on, in the author's words of 2026-12-16 (put into plain English). Listed first on /en/problems/.
 id: propaganda
+level: world
+parent: science-hard-to-check
 title: "Propaganda: a bug in democracy"
 plain: >-
   In software, a bug is something that goes wrong. Propaganda is a bug in democracy: democracy expects people to form their own

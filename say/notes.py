@@ -35,6 +35,14 @@ def platform_enabled(config, settings):
         return False
 
 
+def editor_journeys():
+    try:
+        config = json.loads(EDITOR.read_text(), object_pairs_hook=join_requests.unique)
+        return config["features"].get("journeys") is True
+    except (AttributeError, OSError, TypeError, KeyError, ValueError):
+        return False
+
+
 def enabled(settings, site='live'):
     try:
         config = json.loads(EDITOR.read_text(), object_pairs_hook=join_requests.unique)
@@ -50,7 +58,7 @@ def enabled(settings, site='live'):
                 allowed.update(("ask", "check"))
                 if settings.get("receipt_lookup") is True and all(
                         config["features"].get(k) is True for k in ("inbox", "inbox_decisions")):
-                    allowed.add("support")
+                    allowed.update(("support", "data", "resources", "mediated"))
                 if settings.get("paper_reports") is True and config["features"].get("paper_reports") is True:
                     allowed.add("reproduce")
             return allowed.intersection(kinds).difference(meter.pauses(settings))

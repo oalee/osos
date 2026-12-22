@@ -83,3 +83,22 @@ an isolated writable fixture environment before rollout.
 * Review the question and answer wording before opening intake. Further
   translation is paused. Decide whether to permit DOI lookup. No paid
   integration or external notification is required.
+
+## Code proposal release status
+
+The English account list and private code proposal page distinguish a delivered
+acceptance from a confirmed release. Both require the existing platform proposal
+gates and `features.release_status`. No switch is enabled by this change.
+
+After verifying the accepted patch is in the promoted site, the owner can
+record its first release in the private editor configuration. The optional
+`code_releases` object maps the accepted code outcome's `id` to the release
+directory stamp in `YYYYMMDD-HHMMSS` format. Keep this mapping outside Git
+and public builds. Use the same local clock as the promotion host. Each
+round has its own outcome ID. Remove the entry if the change is rolled back.
+
+This is an owner confirmation. The editor cannot establish deployment from
+a Git reference or a review decision. Missing, invalid, future or pre-decision
+stamps leave the release unconfirmed. The account list checks only the
+person's latest twenty proposals. Existing outcome retention still applies.
+Run `python3 -B tests/test_code_release.py` for offline acceptance checks.

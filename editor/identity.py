@@ -134,8 +134,26 @@ def matches(password, stored):
 def upgrade(db):
     import contributions
     contributions.upgrade(db)
+    import record_maintain
+    record_maintain.upgrade(db)
+    import record_links
+    record_links.upgrade(db)
+    import record_merge
+    import reviewers
+    reviewers.upgrade(db)
     import project_start
     project_start.upgrade(db)
+    db.execute("""CREATE TABLE IF NOT EXISTS record_submissions(
+        number INTEGER PRIMARY KEY, ticket TEXT UNIQUE NOT NULL REFERENCES intake,
+        checked_by TEXT REFERENCES accounts)""")
+    db.execute("""CREATE TABLE IF NOT EXISTS record_versions(
+        record TEXT, number INTEGER, snapshot TEXT NOT NULL, PRIMARY KEY(record, number))""")
+    db.execute("""CREATE TABLE IF NOT EXISTS record_proposals(
+        record TEXT, number INTEGER, uid TEXT NOT NULL REFERENCES accounts,
+        ticket TEXT NOT NULL REFERENCES intake, state TEXT NOT NULL,
+        revision INTEGER NOT NULL, content TEXT NOT NULL, PRIMARY KEY(record, number))""")
+    db.execute("CREATE INDEX IF NOT EXISTS record_sender ON record_proposals(uid,state)")
+    from say import join_requests
     db.execute("""CREATE TABLE IF NOT EXISTS account_settings(
         uid TEXT PRIMARY KEY REFERENCES accounts, renamed REAL, left_month TEXT, cleanup_pending INTEGER DEFAULT 0,
         preferences TEXT NOT NULL DEFAULT '{}')""")
@@ -146,6 +164,9 @@ def upgrade(db):
         number INTEGER PRIMARY KEY AUTOINCREMENT, uid TEXT NOT NULL REFERENCES accounts,
         receipt_hash TEXT NOT NULL, round INTEGER NOT NULL)""")
     db.execute("CREATE INDEX IF NOT EXISTS patch_owner ON patch_pages(uid,number)")
+    db.execute("""CREATE TABLE IF NOT EXISTS code_task_claims(
+        task TEXT PRIMARY KEY, uid TEXT NOT NULL REFERENCES accounts ON DELETE CASCADE,
+        expires REAL NOT NULL)""")
     db.execute("""CREATE TABLE IF NOT EXISTS paper_invitations(
         request TEXT PRIMARY KEY, issuer TEXT REFERENCES accounts, uid TEXT UNIQUE REFERENCES accounts,
         project TEXT NOT NULL, role TEXT NOT NULL, created REAL NOT NULL, revoked REAL)""")
@@ -163,9 +184,13 @@ def upgrade(db):
             db.execute(ROLES_SQL)
             db.execute("INSERT INTO roles SELECT uid,project,role FROM previous_roles")
             db.execute("DROP TABLE previous_roles")
+        record_merge.upgrade(db)
+        join_requests.upgrade(db)
         return
     for sql in SCHEMA.split(";"):
         db.execute(sql)
+    record_merge.upgrade(db)
+    join_requests.upgrade(db)
     db.execute("DELETE FROM sessions")
     for uid, profile in db.execute("SELECT uid,profile FROM grants"):
         u = json.loads(profile)
@@ -571,6 +596,8 @@ def change(db, action, f, cookie, handle, mode):
                 if f.get("credit") not in ("keep", "former") or f.get("name") != u["name"]:
                     raise Refused
                 name = u["name"] if f["credit"] == "keep" else FORMER
+                if db.execute("SELECT 1 FROM sqlite_master WHERE name='reviewer_applications'").fetchone():
+                    db.execute("DELETE FROM reviewer_applications WHERE uid=?", (uid,))
                 for table in ("credentials", "sessions", "roles", "recovery", "invites"):
                     db.execute(f"DELETE FROM {table} WHERE uid=?", (uid,))
                 db.execute("""UPDATE accounts SET disabled=1,deleted=1,dirty=1,email=NULL,

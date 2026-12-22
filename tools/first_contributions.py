@@ -107,7 +107,7 @@ def build(dist):
     assets = ('<link rel="stylesheet" href="/en/_app/first-contributions.css">'
               '<script defer src="/en/_app/first-contributions.js"></script>')
     words = papers.CONTRIBUTE["en"]["first_contributions"]
-    for page, marker in ((reader, '<div id="reading"'), (guide, '<ul class="tiles">')):
+    for page, marker in ((reader, '<details class="rp-links" id="research-questions"'), (guide, '<!--first-contributions-->')):
         html = page.read_text()
         if 'id="first-contributions"' in html:
             continue

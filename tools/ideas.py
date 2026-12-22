@@ -5,6 +5,7 @@
                              site/chipin.yml (open writing) instead of the preview ones. Stops with exit 1 on an idea of the bank without area
                              or sentence, a sentence over 140 characters, a lead id that is not a record, or a persona with an unknown level.
   ideas.py --check           the same checks, no file
+  ideas.py --unplaced        JSON report of items with no place, no file
 
 Everything is read from files; no record, kind, view or person is named here:
   site/map/views.yml          kinds, link words, stages, views, filters
@@ -29,6 +30,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import field  # noqa: E402  (its record reader and plain-sentence helpers)
 import idea_links  # noqa: E402
+import idea_map  # noqa: E402
 import life_strip  # noqa: E402
 IDEA_LINKS = idea_links.by_idea()
 
@@ -225,6 +227,7 @@ class Graph:
         g = load("site/map/graph.yml")
         self.m = m = field.Model()
         wording = load("site/map/ideas.yml")
+        self.placements = idea_map.placement_graph(g, errors, wording=wording)
         over, hide = wording.get("ideas") or {}, set(wording.get("hidden") or [])
         areas = load("site/map/areas.yml").get("areas") or []
         hist, head_state = status_history()
@@ -877,6 +880,8 @@ class Graph:
         for n in self.nodes.values():
             n.pop("audience", None)
         self.set_subjects()
+        if not errors:
+            idea_map.attach_placements(self.nodes, self.placements)
 
         chip = load("site/chipin.yml")
         ow = chip.get("open_writing") or {}
@@ -950,19 +955,24 @@ def main(argv):
     rest = [a for a in argv if not a.startswith("--")]
     dist = rest[0] if rest else os.path.join(ROOT, "site", "_build", "staging", "html")
     errors = []
-    data = Graph(errors, live, dist).build()
+    graph = Graph(errors, live, dist)
+    data = graph.build()
     errors += project_repo_problems()
     if errors:
         print("ideas: %d problem(s):" % len(errors), file=sys.stderr)
         for x in errors:
             print("  - " + x, file=sys.stderr)
         sys.exit(1)
+    if "--unplaced" in argv:
+        print(json.dumps(idea_map.unplaced(graph.placements), ensure_ascii=False, indent=2))
+        return
     kinds = {}
     for n in data["nodes"]:
         kinds[n["kind"]] = kinds.get(n["kind"], 0) + 1
     summary = "%d records, %d links (%s)" % (len(data["nodes"]), len(data["edges"]), ", ".join("%d %s" % (v, k) for k, v in sorted(kinds.items(), key=lambda x: -x[1])))
     if check:
         print("ideas: OK, " + summary)
+        print("  items without a place: %d (use --unplaced for details)" % len(idea_map.unplaced(graph.placements)))
         return
     api = os.path.join(dist, "api")
     os.makedirs(api, exist_ok=True)

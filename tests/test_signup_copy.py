@@ -45,6 +45,20 @@ class SignupCopy(unittest.TestCase):
                 self.assertIn(phrase, text)
             self.assertNotRegex(text, r'/(?:home|tmp|Users|var|srv)/|file://|\b(?!GPT-6\b)[A-Z]+-\d+\b')
 
+    def test_how_separates_reading_from_disabled_tools(self):
+        cfg = how_page.config()
+        html = BeautifulSoup(how_page.page(cfg, 'en'), 'html.parser')
+        for text in (html.get_text(' ', strip=True), (ROOT / 'site/how-it-works.md').read_text()):
+            public, rest = text.split('By invitation today', 1)
+            disabled = rest.split('Built but switched off', 1)[1].split('The system, part by part', 1)[0]
+            for phrase in ('Tree opens first', 'Story', 'starter task', 'saved copy',
+                           'reference', 'figure'):
+                self.assertIn(phrase, public)
+            for phrase in ('logic map', 'AI review', 'LaTeX import and export', 'own AI agent',
+                           'Git sync', 'data corrections', 'resources', 'permission',
+                           'applications to become a reviewer', 'notifications'):
+                self.assertIn(phrase, disabled)
+
     def test_paper_permissions_are_separate(self):
         design = how_page.config()['en']['design']
         self.assertIn('by invitation', design['flow']['access'])

@@ -468,7 +468,7 @@
     if (linear.checked) params.set('scale', 'even');
     if (listMode) params.set('v', 'list');
     // Keep Story's plain anchor usable for scrolling, sharing and no-script readers.
-    const hash = listMode && location.hash === '#list' ? '#list' : params.size ? '#' + params : '';
+    const hash = listMode && listAnchor() ? location.hash : params.size ? '#' + params : '';
     if (location.hash !== hash) {
       // A static file preview or a restricted iframe may deny history access.
       try { history.replaceState(null, '', location.pathname + location.search + hash); }
@@ -622,6 +622,7 @@
     }
   }
   function fill() {
+    card.style.translate = '';
     card.hidden = !selected;
     card.replaceChildren();
     if (!selected) return;
@@ -629,6 +630,26 @@
     const index = seq.indexOf(selected);
     const bar = element('div', 'tv-cbar');
     bar.dir = 'ltr';
+    let drag;
+    bar.addEventListener('pointerdown', e => {
+      if (e.button || e.target.closest('button') || getComputedStyle(card).position !== 'fixed') return;
+      bar.setPointerCapture(e.pointerId);
+      drag = {id: e.pointerId, start: e.clientY};
+    });
+    bar.addEventListener('pointermove', e => {
+      if (drag?.id !== e.pointerId) return;
+      card.style.translate = '0 ' + Math.max(0, e.clientY - drag.start) + 'px';
+    });
+    function releaseSheet(e) {
+      if (drag?.id !== e.pointerId) return;
+      const close = e.type === 'pointerup' && e.clientY - drag.start >= 64;
+      drag = null;
+      card.style.translate = '';
+      if (close) choose(null);
+    }
+    for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      bar.addEventListener(event, releaseSheet);
+    }
     button(bar, 'tv-tool', W.prev, '←', () => choose(seq[index - 1])).disabled = !index;
     button(bar, 'tv-tool', W.next, '→', () => choose(seq[index + 1])).disabled = index === seq.length - 1;
     button(bar, 'tv-tool x', W.close, '×', () => choose(null));
@@ -640,7 +661,8 @@
     if (li) {
       body.innerHTML = li.innerHTML;
       const old = body.querySelector('h4, h3');
-      const byline = element('p', 'tv-where', [old.textContent, selected.place].filter(Boolean).join(' · '));
+      const place = body.querySelector('.tv-where span')?.textContent;
+      const byline = element('p', 'tv-where', [old.textContent, place].filter(Boolean).join(' · '));
       body.querySelector('.tv-where')?.remove();
       old.replaceWith(heading, byline);
       // Offer the next steps before the full account. Keep the original
@@ -681,6 +703,7 @@
   function update() {
     stopMotion();
     root.hidden = listMode;
+    $('#list').hidden = !listMode;
     for (const t of tabs.children) t.setAttribute('aria-pressed', String((t.dataset.view === 'list') === listMode));
     picker.value = subject;
     fill();
@@ -922,6 +945,10 @@
         ['ArrowLeft', 'ArrowRight'].includes(e.key)) navigate(e);
   });
 
+  function listAnchor() {
+    return /^#(list|m-[\w-]+|tv-today-h|tv-era-\d+)$/.test(location.hash);
+  }
+
   function restore() {
     const h = new URLSearchParams(location.hash.slice(1));
     subject = fields.has(h.get('subject')) ? h.get('subject') : '';
@@ -929,26 +956,23 @@
     if (selected && subject && subject !== selected.lane) subject = selected.lane;
     focused = !selected && !h.has('z') ? opening() : null;
     linear.checked = h.get('scale') === 'even';
-    listMode = location.hash === '#list' || h.get('v') === 'list';
+    listMode = listAnchor() || h.get('v') === 'list';
     scale();
     setWindow(+h.get('x') || 0, +h.get('z') || 1);
     if (selected && !h.has('x')) reveal(selected);
-    const anchor = /^#(m-[\w-]+|tv-today-h)$/.exec(location.hash);
-    if (anchor) {
-      root.hidden = false;
-      geometry();
-    } else {
-      update();
-      if (selected && !listMode) {
-        if (!h.has('x') && !h.has('z')) frameSelection();
-        keepInSight();
-      }
+    update();
+    if (listAnchor() && location.hash !== '#list') {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    }
+    if (selected && !listMode) {
+      if (!h.has('x') && !h.has('z')) frameSelection();
+      keepInSight();
     }
   }
   tabs.hidden = false;
   restore();
   window.addEventListener('hashchange', () => {
-    if (!location.hash || location.hash === '#list' || location.hash.includes('=')) restore();
+    if (!location.hash || listAnchor() || location.hash.includes('=')) restore();
   });
   window.addEventListener('resize', geometry);
   // Canvas pixels do not follow a CSS palette change on their own.

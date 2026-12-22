@@ -79,6 +79,17 @@ async function open(info) {
     assert.equal(document.activeElement, summary);
     assert.equal(menu.open, false);
   }
+  for (const unread of [0, 3, 104, null]) {
+    const control = await open({...owner, unread, waiting:2});
+    const summary = control.firstChild.firstChild;
+    assert.match(summary['aria-label'], /Notifications/);
+    assert.equal(control.lastChild.role, 'status');
+    assert.ok(control.lastChild.textContent.includes(unread === null ? 'Count unavailable' : unread + ' unread'));
+    if (unread) assert.equal(summary.lastChild.textContent, unread > 99 ? '99+' : String(unread));
+    summary.focus();
+    control.events.keydown({key:'ArrowDown', preventDefault() {}});
+    assert.equal(document.activeElement.href, '/account/notifications/');
+  }
   location.pathname = '/en/people/robin/';
   credits = [{text:'Accepted passage', url:'/en/papers/river/', private:true},
     {text:'Reported an error', url:'/en/papers/river/#p-intro-1', private:false},
@@ -101,4 +112,40 @@ async function open(info) {
   await open(owner);
   assert.equal(edit.hidden, false);
   assert.equal(live.hidden, true);
+
+  const slot = new Element('p'), heading = new Element('h1'), article = new Element('main');
+  article.appendChild(heading);
+  const paper = '/en/papers/first/';
+  const discussion = {signed_in:false, features:{discuss:[paper]}};
+  location.pathname = '/en/questions/shade/';
+  document.querySelector = s => s === '[data-member-discussion]' ? slot : null;
+  await open({signed_in:false});
+  assert.equal(slot.children.length, 0);
+  await open(discussion);
+  assert.equal(slot.firstChild.href, '/account/discuss/?on=%2Fen%2Fquestions%2Fshade%2F');
+  document.querySelector = s => s === 'main h1' ? heading : null;
+  const paragraph = [], menu = new Element('details');
+  document.querySelectorAll = selector => {
+    assert.equal(selector, '#reading p[id^="p-"]');
+    return [{id:'p-intro-1', nextElementSibling:{
+      matches:s => s === '.rp-note', querySelector:s => s === '.rp-options' ? menu : null,
+      insertBefore(a, before) { assert.equal(before, menu); paragraph.push(a); }
+    }}, {id:'p-results-2', after(action) {
+      assert.equal(action.className, 'pb-jump');
+      paragraph.push(action);
+    }}];
+  };
+  location.pathname = '/en/projects/wlf/';
+  await open(discussion);
+  assert.equal(article.children.length, 1);
+  location.pathname = paper;
+  await open({signed_in:false, features:{discuss:[]}});
+  assert.equal(paragraph.length, 0);
+  await open(discussion);
+  assert.equal(article.lastChild.firstChild.textContent, 'Discussion');
+  assert.equal(paragraph.length, 2);
+  assert.equal(paragraph[0].textContent, 'Discuss');
+  assert.equal(paragraph[0].href, '/account/discuss/?on=%2Fen%2Fpapers%2Ffirst%2F&at=p-intro-1');
+  assert.equal(paragraph[1]['aria-label'], 'Discuss paragraph 2');
+  assert.ok(paragraph[1].href.endsWith('&at=p-results-2'));
 })().catch(err => { console.error(err); process.exitCode = 1; });

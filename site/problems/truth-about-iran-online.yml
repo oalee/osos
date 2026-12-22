@@ -1,6 +1,7 @@
 # A problem record for the problem -> proposal process (docs/VTAIWAN-FOR-OSOS.md, option C). AI draft, not reviewed by a person.
 # Validated by tools/problems.py --check; the page /en/problems/<id>/ is built from this file plus site/messages/problems/<id>.yml.
 id: truth-about-iran-online
+level: world
 title: "I can't tell what is true about Iran online"
 plain: >-
   During the Woman Life Freedom protests the same hashtags carried very different messages, and organised groups

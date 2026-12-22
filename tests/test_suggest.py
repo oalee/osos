@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULES = Path(os.environ.get("NODE_PATH", ROOT / "editor/node_modules"))
+MODULES = Path(os.environ.get("NODE_PATH") or ROOT / "editor/node_modules").resolve()
 
 
 class Suggestions(unittest.TestCase):
@@ -38,11 +38,12 @@ class Suggestions(unittest.TestCase):
             self.assertEqual(review.strip(text, accept=True), "new words!")
 
     def test_transactions(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            bundle = Path(tmp) / 'fixture.cjs'
-            subprocess.run([MODULES / '.bin/esbuild', ROOT / 'tests/suggest.mjs', '--bundle',
-                            '--platform=node', '--loader:.css=empty', '--outfile=' + str(bundle)], check=True)
-            subprocess.run([os.environ.get('NODE', 'node'), bundle], check=True)
+        # tests/ is a sibling of editor/, so esbuild needs its module path explicitly.
+        bundle = subprocess.check_output(
+            [MODULES / ".bin/esbuild", ROOT / "tests/suggest.mjs", "--bundle",
+             "--platform=node", "--loader:.css=empty"],
+            env=dict(os.environ, NODE_PATH=str(MODULES)))
+        subprocess.run([os.environ.get("NODE", "node")], input=bundle, check=True)
 
     @unittest.skipUnless(os.environ.get("OSOS_BROWSER_TEST"), "set OSOS_BROWSER_TEST=1 with Playwright")
     def test_rich(self):
@@ -51,7 +52,7 @@ class Suggestions(unittest.TestCase):
             bundle = Path(tmp) / "fixture.js"
             subprocess.run([MODULES / ".bin/esbuild", "--bundle", "--loader:.css=empty",
                             "--outfile=" + str(bundle)], cwd=ROOT / "editor", check=True, text=True,
-                           input="""
+                           env=dict(os.environ, NODE_PATH=str(MODULES)), input="""
                 import {createRich, collectItems, resolveSuggestion} from './src/rich.js';
                 import {paragraphButtons} from './src/suggest.js';
                 import * as Y from 'yjs';

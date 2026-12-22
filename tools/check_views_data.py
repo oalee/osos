@@ -163,7 +163,9 @@ def projects_view(c, g):
             c.err(f, f"{s_}: nested in {p['nested_in']}, which is in no group")
     for s in leads:
         fig = v[s].get("lead_figure") or {}
-        if fig and not os.path.exists(os.path.join(ROOT, "site/projects", s, "figures", fig.get("file") or "-")):
+        # A private study (gitignored) is absent from clean checkouts; check only where it exists.
+        private_absent = not os.path.isdir(os.path.join(ROOT, "site/projects", s, "figures"))
+        if fig and not private_absent and not os.path.exists(os.path.join(ROOT, "site/projects", s, "figures", fig.get("file") or "-")):
             c.err(f, f"{s}: lead_figure file {fig.get('file')!r} is not in site/projects/{s}/figures/")
         for k in ("lead_line", "lead_data", "lead_open"):
             if not v[s].get(k):

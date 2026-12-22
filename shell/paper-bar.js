@@ -7,7 +7,7 @@
   if (!bar || bar.getAttribute('data-bar') === 'done') return;
   var slug = bar.getAttribute('data-paper'), fa = (document.documentElement.lang || 'en') === 'fa';
   var W = fa ? { edit: 'ویرایش', propose: 'نسخهٔ خودتان را بسازید', report: 'گزارش خطا', note: 'نوشتن فعلاً فقط با دعوت ممکن است.', label: 'نوشتن روی این مقاله', reportTitle: 'گزارش خطا در این بند' }
-    : { saved: 'My copies and proposals', help: 'Spot a way to improve this paper? Join free, edit a private copy and send your changes to the author.', edit: 'Edit', propose: 'Make your copy', report: 'Report an error', note: 'Sign-up is free. Sign in to make a private copy of an open paper and send a proposal. Co-writing requires an invitation.', label: 'Write on this paper', reportTitle: 'Report an error in this paragraph' };
+    : { copies: 'Copies of this paper', based: 'Papers based on this', by: 'by', version: 'version', startPaper: 'Start a new paper from this', saved: 'My copies and proposals', help: 'Spot a way to improve this paper? Join free, edit a private copy and send your changes to the author.', edit: 'Edit', propose: 'Make your copy', report: 'Report an error', note: 'Sign-up is free. Sign in to make a private copy of an open paper and send a proposal. Co-writing requires an invitation.', label: 'Write on this paper', reportTitle: 'Report an error in this paragraph' };
   if (fa && !document.getElementById("paper-lists")) return;
   var get = function (u, cred) { var c = window.AbortController ? new AbortController() : null; if (c) setTimeout(function () { c.abort(); }, 4000); return fetch(u, cred ? { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' }, signal: c && c.signal } : { signal: c && c.signal }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
   const endpoint = '/edit/api/reader-reports';
@@ -273,19 +273,59 @@
     return Promise.all([get('/edit/api/me' + query, true).catch(() => null), reports]).then(async function ([me, feed]) {
       const account = !me ? await get('/api/me' + query, true).catch(() => null) : null;
       const switches = me?.features || account?.features;
+      if (!fa && (switches?.proposal_pages || (!me && (account?.may_copy || switches?.public_copies)))) {
+        // Keep the editor list separate from the paper's static Changes history.
+        const proposals = '/edit/en/papers/' + encodeURIComponent(slug) + '/changes/';
+        get(proposals + '?count=1', true).then(({open}) => {
+          if (!Number.isSafeInteger(open) || open < 0) return;
+          const tab = document.createElement('a');
+          tab.dataset.tab = 'proposals';
+          tab.href = proposals;
+          tab.textContent = 'Proposals ' + open;
+          const read = document.querySelector('.rp-work [data-tab="read"]');
+          if (read && !read.closest('.rp-about')) read.after(tab);
+          else {
+            tab.className = 'pb-btn';
+            bar.prepend(tab);
+          }
+        }).catch(() => {}); // No list for this reader or paper.
+      }
       const copies = '/edit/' + (fa ? 'fa' : 'en') + '/papers/' + slug + '/copies/';
       if (switches?.public_copies && (!me || me.paper_owner || me.proposals?.slug === slug)) {
         const tab = document.createElement('a');
         tab.className = 'pb-btn';
         tab.href = copies;
-        tab.textContent = fa ? 'نسخه‌ها' : 'Copies';
+        tab.textContent = fa ? 'نسخه‌ها' : W.copies;
         bar.append(tab);
+        if (!fa) get(copies + '?view=family', true).then(({count, papers, total}) => {
+          tab.textContent = W.copies + ' (' + count + ')';
+          if (!total) return;
+          const family = document.createElement('details');
+          const summary = document.createElement('summary');
+          summary.textContent = W.based + ' (' + total + ')';
+          family.append(summary);
+          const list = document.createElement('ul');
+          for (const paper of papers) {
+            const item = document.createElement('li');
+            const link = document.createElement('a');
+            link.href = copies + 'paper/' + encodeURIComponent(paper.handle) + '/';
+            link.textContent = paper.title;
+            item.append(link, ' ' + W.by + ' ' + paper.by + ' · ' + W.version + ' ' + paper.version);
+            list.append(item);
+          }
+          family.append(list);
+          const all = document.createElement('a');
+          all.href = copies + '?view=papers';
+          all.textContent = W.based;
+          family.append(all);
+          bar.append(family);
+        }).catch(() => {});
       }
       if (switches?.own_paper_from_this && me?.account && me.proposals?.slug === slug) {
         const own = document.createElement('a');
         own.className = 'pb-btn';
         own.href = copies + 'own/';
-        own.textContent = fa ? 'مقالهٔ خودتان را از این آغاز کنید' : 'Start your own paper from this';
+        own.textContent = fa ? 'مقالهٔ خودتان را از این آغاز کنید' : W.startPaper;
         bar.append(own);
       }
       if (!fa && me?.account && me.proposals?.slug === slug && me.proposals.copy) {
@@ -320,6 +360,19 @@
         }
         bar.prepend(entry);
       }
+      function syncShortcut() {
+        if (fa) return;
+        const strip = document.querySelector?.('.read-strip');
+        if (!strip) return;
+        let shortcut = strip.querySelector('a.pb-propose');
+        if (!shortcut) {
+          shortcut = document.createElement('a');
+          shortcut.className = 'pb-btn pb-propose';
+          strip.append(shortcut);
+        }
+        shortcut.href = entry.href;
+        shortcut.textContent = entry.textContent;
+      }
       if (join) {
         bar.dataset.memberAccess = 'yes';
         if (W.help) {
@@ -338,10 +391,13 @@
               fork: slug, lang: fa ? 'fa' : 'en', anchor: link.dataset.copy
             });
           }
+          syncShortcut();
           if (!me.proposals.copy_only && me.features.issue_lists)
             return paperWork(a, me, feed, box);
           suggestions(true);
-        } else if (me) {
+        } else if (!me) {
+          syncShortcut();
+        } else {
           document.querySelectorAll('a[data-copy]').forEach(link => link.remove());
         }
         if (feed) reporting(a, feed.errors, !!document.getElementById('paper-lists'), true, me?.test_account);

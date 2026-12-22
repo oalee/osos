@@ -40,10 +40,10 @@ def directory(members):
     return pages, data
 
 
-def lists():
+def lists(size=32):
     pages = {}
-    rows = {name: test_items05.fixture(name[:-1], 32) for name in ('ideas', 'problems')}
-    totals = dict(ideas=32, problems=32, questions=0)
+    rows = {name: test_items05.fixture(name[:-1], size) for name in ('ideas', 'problems')}
+    totals = dict(ideas=size, problems=size, questions=0)
     with patch.object(items, 'write', lambda _, url, html: pages.update({url: html})), \
             patch.object(items.item_feeds, 'write_views'):
         for name, group in rows.items():
@@ -68,6 +68,20 @@ class Directory(unittest.TestCase):
         cls.member = dict(id='reader', display_name='River Reader', role='Contributor')
         cls.people, cls.data = directory([cls.member, dict(id='trial', display_name='Sample Pen', test=True)])
         cls.pages, cls.rows = lists()
+
+    def test_small_problem_lists(self):
+        for size in (8, 11, 12):
+            pages, rows = lists(size)
+            db = sqlite3.connect(':memory:')
+            self.addCleanup(db.close)
+            test_items05.compile_index(db, rows['problems'])
+            base = '/en/problems/'
+            for html in (pages[base], item_service.Reader(db).get(base)[2]):
+                page = doc(html)
+                self.assertTrue(page.select_one('.item-list h2 a'))
+                self.assertTrue(page.select_one('.finder'))
+                for selector in ('.quick-topics', '.item-filter', '.item-explore'):
+                    self.assertEqual(bool(page.select(selector)), size >= 12)
 
     def test_primary_indexes_and_old_comparisons(self):
         registry = versions.L.load('site/pages.yml')
@@ -106,7 +120,7 @@ class Directory(unittest.TestCase):
             self.assertNotIn('/_app/items.js', archive)
             self.assertIn(page_versions.BAR_TAG, archive)
             if key == 'people':
-                self.assertIn('href="#science"', archive)
+                self.assertIn('class="people-one"', archive)
         hits = list(site_search.records(root,'en',set()))
         self.assertEqual({hit['url']:hit['title'] for hit in hits},
                          {'/en/people/':'People','/en/ideas/':'Ideas'})
@@ -117,21 +131,18 @@ class Directory(unittest.TestCase):
     def test_people_sections_and_returns(self):
         html = doc(self.people['/en/people/'])
         self.assertEqual([x.text for x in html.select('h1')], ['People'])
-        self.assertEqual(len(html.select('.item-nav')),1)
-        self.assertEqual([a['href'] for a in html.select('.item-nav a')],
-                         ['/en/people/#members','/en/people/#science'])
-        self.assertNotIn('Sample Pen',str(html))
-        self.assertNotIn('Sample Pen',html.select_one('.item-list').text)
-        self.assertIn('No listed members joined',doc(self.people['/en/people/browse/tab/new/']).text)
+        self.assertEqual(len(html.select('form[role=search]')), 1)
+        self.assertEqual(len(html.select('ol li')), 20)
+        self.assertNotIn('Sample Pen',str(self.people))
         empty,_ = directory([])
-        self.assertIn('No public member profiles',doc(empty['/en/people/']).text)
-        self.assertIn('No AI agents',doc(empty['/en/people/browse/agents/']).text)
+        self.assertTrue(doc(empty['/en/people/']).select('ol li'))
+        self.assertIn('?type=agents', empty['/en/people/browse/agents/'])
         member = doc(people_index.member_profile('en',self.member))
-        self.assertEqual(member.select_one('.profile-tools a')['href'],'/en/people/#members')
+        self.assertEqual(member.select_one('.profile-tools a')['href'],'/en/people/')
         person = self.data['people'][0]
         profile = doc(people_pages.profile('en',self.data,'fixture',person,[person['id']]))
-        self.assertEqual(profile.select_one('.crumb a')['href'],'/en/people/#science')
-        self.assertTrue(html.select_one('#science a[href="/en/people/'+person['id']+'/"]'))
+        self.assertEqual(profile.select_one('.crumb a')['href'],'/en/people/')
+        self.assertIn('/en/people/'+person['id']+'/',self.people['/en/people/rows.json'])
 
     def test_topics_filters_and_return(self):
         db = sqlite3.connect(':memory:')
@@ -145,7 +156,7 @@ class Directory(unittest.TestCase):
                 self.assertFalse(page.select('.quick-topics input'))
                 self.assertTrue(page.select_one('.item-filter[aria-label="Filter results"]'))
                 self.assertNotIn('steward',page.text)
-                self.assertIn('Editing requires permission',page.text)
+                self.assertIn('Open a request to see how you can help.',page.text)
                 self.assertNotIn('Open',page.select_one('.item-tabs').text)
             filtered = doc(reader.get(base+'?area=education')[2])
             clear = filtered.select_one('#chips a:last-child')

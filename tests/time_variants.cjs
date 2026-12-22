@@ -6,7 +6,7 @@ const data = JSON.parse(fs.readFileSync(0,'utf8'));
 const byId = new Map(data.nodes.map(n => [n.id,n]));
 
 for (const design of ['lanes', 'tree', 'metro']) {
-  for (const width of [296,351,650,1034,1202]) {
+  for (const width of [296,351,650,1034,1202, ...(design === "tree" ? [375,1366] : [])]) {
     const load = hash => fixture(data,width,hash,0,design);
     const f = load('');
     const {$, buttons, key, select, pointer, flush, slider, location} = f;
@@ -118,7 +118,9 @@ for (const design of ['lanes', 'tree', 'metro']) {
       check();
       assert.equal(current()[0]?.dataset.id,n.id,design+' '+width+' '+n.id);
       assert.ok(!$('.tv-card').hidden && $('.tv-place').textContent.includes(n.w));
-      for (let i=0; i<4; i++) {
+      const sweep = design === 'tree' && [375,1366].includes(width);
+      for (let i=0; sweep ? !tools[3].disabled : i<4; i++) {
+        assert.ok(i < 32, 'zoom limit unreachable');
         key('+');
         check();
         assert.equal(current()[0]?.dataset.id,n.id,design+' '+width+' zoom '+n.id);

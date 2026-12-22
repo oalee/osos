@@ -654,7 +654,10 @@ def plan(base_clean, head_clean, main_raw, plain, new_id=None, rel="", skip=()):
     for i, b in enumerate(M):
         piece = repl.get(i, b); last = i >= len(seps)
         if after.get(i):
-            out += [piece.rstrip() if last else piece, "\n\n" if last else seps[i], "\n\n".join(after[i]), "\n" if last else seps[i]]
+            # Declining an addition must recover the exact manuscript ending,
+            # including a final paragraph with no trailing newline.
+            core = piece.rstrip() if last else piece
+            out += [core, "\n\n" if last else seps[i], "\n\n".join(after[i]), piece[len(core):] if last else seps[i]]
         else:
             out += [piece, "" if last else seps[i]]
     return "".join(out), items
@@ -899,18 +902,24 @@ def outcome(th, change):
     return state, accepted, total
 
 
+def round_parts(th, sub):
+    """Use the submission's own suggestions, including ones since replaced."""
+    return {th[i]["key"]: th[i] for i in sub.get("parts", sub["suggestions"]) if i in th}
+
+
+def round_wording(row, proposed):
+    words = row["new_plain" if proposed else "old_plain"]
+    links = row.get("links_after" if proposed else "links_before", [])
+    return "\n".join([words, *links])
+
+
 def rounds(th, change):
     """Diff adjacent submissions by stable key, then pair edits of the same original.
     If an edit is dropped entirely, the new side is the original wording.
     """
-    def wording(row, proposed):
-        words = row["new_plain" if proposed else "old_plain"]
-        links = row.get("links_after" if proposed else "links_before", [])
-        return "\n".join([words, *links])
-
     previous = {}
     for sub in change["submissions"]:
-        current = {th[i]["key"]: th[i] for i in sub.get("parts", sub["suggestions"]) if i in th}
+        current = round_parts(th, sub)
         dropped = [row for key, row in previous.items() if key not in current]
         changes = []
         for key, row in current.items():
@@ -919,7 +928,7 @@ def rounds(th, change):
             old = next((p for p in dropped if p["old_plain"] == row["old_plain"]), None)
             if old:
                 dropped.remove(old)
-            changes.append((row["para"], wording(old, True) if old else wording(row, False), wording(row, True)))
-        changes.extend((r["para"], wording(r, True), wording(r, False)) for r in dropped)
+            changes.append((row["para"], round_wording(old, True) if old else round_wording(row, False), round_wording(row, True)))
+        changes.extend((r["para"], round_wording(r, True), round_wording(r, False)) for r in dropped)
         yield sub, changes
         previous = current

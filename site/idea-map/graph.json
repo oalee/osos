@@ -2246,6 +2246,18 @@
    "url": "https://ososcience.duckdns.org/en/records/osos/I-072/"
   },
   {
+   "id": "osos/I-073",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "A personal teacher for everyone, in every language and culture",
+   "anchor": "i-073",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-073/"
+  },
+  {
    "id": "topic/science",
    "type": "topic",
    "kind": "topic",
@@ -10231,6 +10243,18 @@
    "by": "ai"
   },
   {
+   "from": "osos/I-073",
+   "type": "serves",
+   "to": "goal/accessible-knowledge",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-073",
+   "type": "about",
+   "to": "topic/personalised-learning",
+   "by": "ai"
+  },
+  {
    "from": "topic/philosophy",
    "type": "broader",
    "to": "topic/humanities"
@@ -12639,7 +12663,7 @@
     "osos/I-010",
     "osos/I-017"
    ],
-   "total": 137
+   "total": 138
   },
   {
    "key": "questions",
@@ -12729,7 +12753,7 @@
     "osos/I-019",
     "osos/I-022"
    ],
-   "total": 122
+   "total": 123
   },
   {
    "key": "decisions",
@@ -12817,7 +12841,7 @@
     "osos/I-045",
     "osos/I-049"
    ],
-   "total": 153
+   "total": 154
   },
   {
    "key": "project-wlf-propaganda",

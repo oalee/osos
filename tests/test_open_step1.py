@@ -158,6 +158,8 @@ class Opening(unittest.TestCase):
         self.resend(400, reply="a" * 301)
         self.assertEqual(f.f.threads[FID][ticket]["sent"], 1)
         reply = "I checked <both> observations."
+        # A copy-only sender cannot supply a task link, even an explicit JSON null.
+        self.resend(403, reply=reply, fixes=None)
         result = json.loads(self.resend(200, reply=reply))
         self.assertEqual((result["sent"], result["id"]), (2, ticket))
         for suffix in ("", "?tab=rounds", "?tab=discussion"):

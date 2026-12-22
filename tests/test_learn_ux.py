@@ -184,7 +184,7 @@ class Learn(unittest.TestCase):
             doc = soup(people.profile('en', d, 'fixture', p, order))
             self.assertEqual(doc.h1.get_text(), p['name']['en'])
             self.assertEqual(doc.select_one('.lead').text, p['added']['en'])
-            self.assertEqual(doc.select_one('.crumb a')['href'], '/en/people/#science')
+            self.assertEqual(doc.select_one('.crumb a')['href'], '/en/people/')
             self.assertIn('AI draft', doc.select_one('.lead + .pnote').get_text())
             self.assertTrue(doc.select_one('.pquick a[href="/en/learn/"]'))
             self.assertTrue(doc.select_one('#sources a[href^="https://"]'))

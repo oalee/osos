@@ -1,0 +1,24 @@
+# English and Farsi are AI drafts, not reviewed by a person.
+id: science-background
+level: open-science
+parent: science-hard-to-understand
+order: 3
+area: education
+title: "Science is written for people who already know it"
+title_fa: "نوشته‌های علمی برای کسانی است که از پیش موضوع را می‌دانند"
+summary: &summary "A paper may assume you know a term or a method before it explains the result."
+summary_fa: &summary_fa "ممکن است مقاله پیش از توضیح نتیجه فرض کند که اصطلاح یا روشی را از قبل می‌دانید."
+plain: *summary
+plain_fa: *summary_fa
+made_by: "AI: codex"
+human_reviewed: false
+raised_by: "The author, 2026-12-22"
+raised_by_fa: "نویسنده، ۲۰۲۶-۱۲-۲۲"
+stage: raised
+owner: {role: the maintainer of OSOS, named: false}
+answer_by: not set yet
+outcomes: [Adopt, Partly adopt, Set aside, Reject]
+knowledge: [open-science]
+unknown: ["Which steps does the explanation skip?"]
+unknown_fa: ["توضیح از کدام گام‌ها می‌گذرد؟"]
+facts: []

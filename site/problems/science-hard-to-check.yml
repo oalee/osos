@@ -1,0 +1,22 @@
+# English and Farsi are AI drafts, not reviewed by a person.
+id: science-hard-to-check
+level: open-science
+area: science
+title: "Much of science cannot be checked"
+title_fa: "بخش بزرگی از علم را نمی‌توان بررسی کرد"
+summary: &summary "Readers need the methods, the data and the results that went unpublished."
+summary_fa: &summary_fa "خوانندگان به روش‌ها، داده‌ها و نتایجی که منتشر نشده‌اند نیاز دارند."
+plain: *summary
+plain_fa: *summary_fa
+made_by: "AI: codex"
+human_reviewed: false
+raised_by: "OSOS design draft, 2026-12-22"
+raised_by_fa: "پیش‌نویس طرح، ۲۰۲۶-۱۲-۲۲"
+stage: raised
+owner: {role: the maintainer of OSOS, named: false}
+answer_by: not set yet
+outcomes: [Adopt, Partly adopt, Set aside, Reject]
+knowledge: [open-science]
+unknown: ["Which parts of a study can another team check?"]
+unknown_fa: ["گروهی دیگر کدام بخش‌های یک پژوهش را می‌تواند بررسی کند؟"]
+facts: []

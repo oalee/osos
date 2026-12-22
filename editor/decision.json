@@ -1,0 +1,21 @@
+{
+  "status": {
+    "open": "Sent, waiting",
+    "returned": "Returned to you",
+    "accepted": "Accepted",
+    "partial": "Accepted in part",
+    "declined": "Not accepted",
+    "held": "Held for a first look",
+    "withdrawn": "Taken back"
+  },
+  "choices": {
+    "accept": "Accept",
+    "return": "Ask for changes",
+    "decline": "Decline"
+  },
+  "label": "Decision",
+  "prompt": "Choose a decision",
+  "reason": "Why? Write at least one sentence.",
+  "save": "Save decision",
+  "round": "Asking for changes returns the whole proposal."
+}

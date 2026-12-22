@@ -1,0 +1,62 @@
+{
+  "editor/public_copies.py": [
+    "Added",
+    "By",
+    "Choose a copy",
+    "Clear",
+    "Compare with",
+    "Compare with another copy",
+    "Compare with {name}",
+    "Copies of this paper",
+    "Different wording",
+    "Family tree",
+    "Filter copies",
+    "Find a pen name",
+    "Find a pen name or paper title",
+    "From version {n}",
+    "From {left} to {right}",
+    "Last change",
+    "No paragraph",
+    "No public matches.",
+    "Only public copies appear here. A copy has not been reviewed.",
+    "Paper",
+    "Paragraphs ahead of the starting version · {n}",
+    "Propose these changes",
+    "Removed",
+    "Search",
+    "Start a new paper from this",
+    "Started",
+    "The wording is the same.",
+    "Update my copy",
+    "Version {n}",
+    "Versions behind the original · {n}",
+    "View",
+    "{n} ahead · {gap} behind",
+    "{n} changed, {a} added, {r} removed",
+    "{n} more below"
+  ],
+  "editor/project_start.py": [
+    "Built on",
+    "This idea or problem is unavailable.",
+    "Check the source and its credit before sending."
+  ],
+  "say/project_lineage.py": [
+    "Built on"
+  ],
+  "tools/items_index.py": [
+    "Projects built on this",
+    "Start a project from this"
+  ],
+  "shell/paper-bar.js": [
+    "Copies of this paper",
+    "Papers based on this",
+    "by",
+    "version",
+    "Start a new paper from this"
+  ],
+  "editor/writer.yml": [
+    "The paper changed in {n} paragraphs. You also changed {b} of them.",
+    "Only your copy changes. Where you both edited a paragraph, choose one version or combine them. Keep just the words you want.",
+    "We could not match a paragraph. Your copy is safe. Compare it with the original and check for moved paragraphs."
+  ]
+}

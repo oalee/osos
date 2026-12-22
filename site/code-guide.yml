@@ -2,12 +2,12 @@ en:
   title: Contribute code
   link: Build locally and prepare a patch
   back: Pick a task
-  lead: Start with a bug you can show someone or a small improvement. Once you have the code, you can build and test offline. Code submissions are closed for now.
+  lead: Code submissions are not open yet, so these steps are for practice only.
   sections:
     - heading: Get the source
       text: On Linux, use Git and Python 3.11 or newer with PyYAML. Add Beautiful Soup 4 for tests. Clone the main OSOS repository from the public Git host.
       commands:
-        - git clone https://ososcience.duckdns.org/git/osos/osos.git
+        - git clone --depth 1 https://ososcience.duckdns.org/git/osos/osos.git
     - heading: Work under a pen name
       text: Open the project folder and start a branch for your changes. Replace River Finch and the example email with a pen name and an address that won’t identify you. Each saved change (commit) records both. Check the author and committer details before sharing. A pen name alone can’t keep you anonymous.
       commands:

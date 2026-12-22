@@ -26,8 +26,6 @@ def available(store, user):
             or user.get("sandbox") or user.get("local") or user.get("revoked")
             or user.get("disabled") or auth.expired(user)):
         return False
-    if user.get("account") and following.enabled(store, user):
-        return True
     person = features.identity(user)
     if (user.get("account") and not person.ai and not person.roles
             and identity.signup_mode(store.cfg) == "open" and person.id and person.id != "local"):
@@ -39,7 +37,7 @@ def available(store, user):
         for label in person.roles)))
 
 
-def allowed(store, user):
+def allowed(store, user, *, notifications=False):
     """Use only canonical paper documents, never a copy, alias or blind root."""
     person = features.identity(user)
     for label, paper in store.review_papers.items():
@@ -47,7 +45,7 @@ def allowed(store, user):
         role = person.role(label)
         if role not in ("author", "reviewer") or label in store.private | store.blind:
             continue
-        if role != "author" and not features.enabled(store.cfg, "inbox_invited"):
+        if role != "author" and not notifications and not features.enabled(store.cfg, "inbox_invited"):
             continue
         scoped = dict(user, role=role)
         if not store.can_open(scoped, label) or store.hidden_for(scoped, label, doc):
@@ -88,18 +86,27 @@ def events(fid, t, *, addressing=False, tests=()):
         yield owner, dict(base, state=t["status"], actor=t.get("closed_by"), at=stamp(t["closed"]),
                           reason=t.get("reason", ""))
     participants = {owner} if owner else set()
+    # One outstanding mention per sender and recipient on this thread. Keep
+    # the newest address until the recipient replies, then start a new exchange.
+    pending = {}
     for i, msg in enumerate(t.get("messages") or []):
         writer = msg.get("uid")
         if writer:
+            for event in pending.pop(writer, {}).values():
+                yield writer, event
             delivery = msg.get("delivery", {}) if addressing else {}
             mentioned = set(delivery.get("people", ())) - {writer}
             mark = {"test": True} if msg.get("test_account") or writer in tests else {}
             for uid in mentioned:
-                yield uid, dict(base, state="mention", actor=msg["who"], at=stamp(msg["t"]),
-                                message=delivery["event"], **mark)
+                pending.setdefault(uid, {})[writer] = dict(
+                    base, state="mention", actor=msg["who"], at=stamp(msg["t"]),
+                    message=delivery["event"], **mark)
             for uid in participants - {writer} - mentioned:
                 yield uid, dict(base, state="reply", actor=msg["who"], at=stamp(msg["t"]), position=i, **mark)
             participants.add(writer)
+    for uid, by_writer in pending.items():
+        for event in by_writer.values():
+            yield uid, event
 
 
 def event_key(uid, data):

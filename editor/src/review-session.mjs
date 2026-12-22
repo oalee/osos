@@ -1,3 +1,4 @@
+import {decisionForm, spec} from './decision.mjs';
 // Keep the original queue order, but always fetch the words and grants afresh.
 export function reviewSession({ order, host, api, el, wordParts, back, ui }) {
   const rows = order.map(({fid, tid}) => ({fid, tid, state: 'new'}));
@@ -163,31 +164,50 @@ export function reviewSession({ order, host, api, el, wordParts, back, ui }) {
           line(ui('Proposed links') + ' · ' + (edit.links_after?.join(' ') || ui('None'))));
       }
 
-      function offer(key, label, status) {
-        const open = () => {
-          const cancel = () => { show(i); host.querySelector?.('[aria-keyshortcuts="' + key + '"]')?.focus(); };
-          const form = decisionForm({el, ui, button, edit, status, cancel, decide});
-          actions.replaceChildren(form);
+      const form = reviewForm({el, ui, button, edit, decide, canReturn:item.can_return});
+      const choice = form.querySelector('select');
+      const reason = form.querySelector('textarea');
+      function shortcut(key, op) {
+        keys[key] = () => {
+          choice.value = op;
+          choice.onchange();
+          reason.focus();
+        };
+      }
+      if (!edit.unplaced) shortcut('a', 'accept');
+      if (item.can_return) shortcut('r', 'return');
+      shortcut('d', 'decline');
+      choice.setAttribute('aria-keyshortcuts', Object.keys(keys).filter(k => 'ard'.includes(k)).join(' ').toUpperCase());
+      actions.append(form);
+      const navigate = host.onkeydown;
+      function bind(current, cancel) {
+        host.onkeydown = event => {
+          if (event.isComposing || event.repeat || event.defaultPrevented) return;
+          if (event.key === 'Escape') { event.preventDefault(); cancel(); }
+          else if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+            event.preventDefault();
+            current.requestSubmit();
+          } else if (current === form && !choice.value && !reason.value) navigate(event);
+        };
+      }
+      bind(form, () => {
+        choice.value = reason.value = '';
+        choice.onchange();
+        form.querySelector('[role=alert]')?.replaceChildren();
+        choice.focus();
+      });
+      if (!edit.unplaced && edit.choices?.length) {
+        keys.p = () => {
+          const cancel = () => { show(i); host.querySelector('[aria-keyshortcuts="P"]')?.focus(); };
+          const part = partialForm({el, ui, button, edit, cancel, decide});
+          actions.replaceChildren(part);
           step.querySelector?.('button')?.setAttribute('disabled', '');
           nav.hidden = true;
-          host.onkeydown = event => {
-            if (event.isComposing || event.repeat || event.defaultPrevented) return;
-            if (event.key === 'Escape') { event.preventDefault(); cancel(); }
-            if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
-              event.preventDefault();
-              form.requestSubmit();
-            }
-          };
-          form.querySelector('input, textarea, button').focus();
-          form.scrollIntoView({block:'nearest'});
+          bind(part, cancel);
+          part.querySelector('input').focus();
         };
-        keys[key.toLowerCase()] = open;
-        actions.append(button(label, open, key, status === 'accepted'));
+        actions.append(button(ui('Accept part'), keys.p, 'P'));
       }
-      if (!edit.unplaced) offer('A', edit.beside ? ui('Keep both') : ui('Accept'), 'accepted');
-      if (!edit.unplaced && edit.choices?.length) offer('P', ui('Accept part'), 'partial');
-      if (item.can_return) offer('R', ui('Ask for changes'), 'returned');
-      offer('D', ui('Decline'), 'rejected');
       host.append(actions, nav);
     }
     show(0);
@@ -195,24 +215,16 @@ export function reviewSession({ order, host, api, el, wordParts, back, ui }) {
   return read();
 }
 
-function decisionForm({el, ui, button, edit, status, cancel, decide}) {
-  const partial = status === 'partial', ask = status === 'returned', accept = status === 'accepted';
-  const label = partial ? ui('Accept checked changes and decline the rest') : ask ? ui('Send request') :
-    accept ? (edit.beside ? ui('Keep both paragraphs') : ui('Accept 1 edit')) : ui('Decline 1 edit');
+function reviewForm({el, ui, edit, decide, canReturn}) {
+  const actions = {accept:'accepted', return:'returned', decline:'rejected'};
   const message = el('p', {role:'alert'});
-  const form = el('form', {class:'rq-form'}, el('strong', {},
-    partial ? ui('Check the changes to accept. The others will be declined.') :
-    ask ? ui('Return the whole proposal for a new round. No edits will be applied.') :
-    ui('This decision takes effect immediately and applies only to this edit.')));
-  const checks = partial ? edit.choices.map(({before, after}) => {
-    const input = el('input', {type:'checkbox'});
-    form.append(el('label', {class:'rq-choice'}, input, el('span', {},
-      before ? el('del', {dir:'auto'}, before) : null, ' ', after ? el('ins', {dir:'auto'}, after) : null)));
-    return input;
-  }) : [];
-  const reason = el('textarea', {dir:'auto', maxlength:300, rows:3});
-  if (!accept) {
-    const templates = ask ? [
+  const form = decisionForm(el, ui, {accept:!edit.unplaced, request:!!canReturn,
+    submit:(op, why) => decide(edit, actions[op], why)});
+  const choice = form.querySelector('select');
+  const reason = form.querySelector('textarea');
+  const template = el('select', {'aria-label':ui('Reason templates')});
+  function update() {
+    const suggestions = choice.value === 'return' ? [
       [ui('Source'), ui('Please add a source that supports this claim.')],
       [ui('Clarity'), ui('Please explain this term for a reader new to the topic.')],
       [ui('Scope'), ui('Please send the unrelated change as a separate proposal.')]
@@ -221,40 +233,55 @@ function decisionForm({el, ui, button, edit, status, cancel, decide}) {
       [ui('Clarity'), ui('The current wording makes the distinction clearer.')],
       [ui('Scope'), ui('This goes beyond the scope of this section.')]
     ];
-    const select = el('select', {'aria-label':ui('Reason templates')},
-      el('option', {value:''}, ui('Insert a reason…')),
-      ...templates.map(([name, text]) => el('option', {value:text}, name)));
-    select.onchange = () => {
-      const text = select.value;
-      select.value = '';
-      if (!text) return;
-      const value = [reason.value.trim(), text].filter(Boolean).join(' ');
-      if (value.length > 300) message.textContent = ui('Shorten the reason to insert this text.');
-      else { reason.value = value; message.textContent = ''; }
-      reason.focus();
-    };
-    form.append(select, el('label', {}, ask ? ui('What should the contributor change?') :
-      partial ? ui('Reason for declining the other changes') : ui('Reason for declining'), reason),
-      el('small', {}, ui('The contributor can read this. Leave out private details.')));
+    template.hidden = !['return','decline'].includes(choice.value);
+    template.replaceChildren(el('option', {value:''}, ui('Insert a reason…')),
+      ...suggestions.map(([name, text]) => el('option', {value:text}, name)));
   }
-  const submit = el('button', {type:'submit', class:'btn primary', 'aria-keyshortcuts':'Control+Enter Meta+Enter'}, label);
+  choice.onchange = update;
+  update();
+  template.onchange = () => {
+    const value = [reason.value.trim(), template.value].filter(Boolean).join(' ');
+    template.value = '';
+    if (value.length > 300) message.textContent = ui('Shorten the reason to insert this text.');
+    else { reason.value = value; message.textContent = ''; }
+    reason.focus();
+  };
+  form.append(template, message, el('small', {}, ui('The contributor can read this. Leave out private details.')),
+    el('small', {class:'rq-hint'}, ui('Ctrl or ⌘ + Enter to confirm · Esc to cancel')));
+  return form;
+}
+
+function partialForm({el, ui, button, edit, cancel, decide}) {
+  const message = el('p', {role:'alert'});
+  const form = el('form', {class:'rq-form'}, el('strong', {},
+    ui('Check the changes to accept. The others will be declined.')));
+  const checks = edit.choices.map(({before, after}) => {
+    const input = el('input', {type:'checkbox'});
+    form.append(el('label', {class:'rq-choice'}, input, el('span', {},
+      before ? el('del', {dir:'auto'}, before) : null, ' ', after ? el('ins', {dir:'auto'}, after) : null)));
+    return input;
+  });
+  const reason = el('textarea', {dir:'auto', maxlength:300, rows:3});
+  form.append(el('label', {}, ui(spec.reason), reason),
+    el('small', {}, ui('The contributor can read this. Leave out private details.')));
+  const submit = el('button', {type:'submit', class:'btn primary', 'aria-keyshortcuts':'Control+Enter Meta+Enter'}, ui(spec.save));
   form.append(message, el('div', {class:'rq-buttons'}, submit, button(ui('Cancel'), cancel)),
     el('small', {class:'rq-hint'}, ui('Ctrl or ⌘ + Enter to confirm · Esc to cancel')));
   form.onsubmit = event => {
     event.preventDefault();
     const indices = checks.flatMap((c, i) => c.checked ? [i] : []);
-    if (partial && (!indices.length || indices.length === checks.length)) {
+    if (!indices.length || indices.length === checks.length) {
       message.textContent = ui('Choose some changes to accept and some to decline.');
       checks[0].focus();
       return;
     }
-    if (!accept && !/[\p{L}\p{N}]/u.test(reason.value)) {
+    if (!/[\p{L}\p{N}]/u.test(reason.value)) {
       message.textContent = ui('Give a short reason.');
       reason.focus();
       return;
     }
     submit.disabled = true;
-    return decide(edit, status, accept ? undefined : reason.value.trim(), partial ? indices : undefined);
+    return decide(edit, 'partial', reason.value.trim(), indices);
   };
   return form;
 }

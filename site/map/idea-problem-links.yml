@@ -2,7 +2,7 @@
 # AI draft, not reviewed by a person. Every link here was proposed by an AI and is NOT confirmed: state is `proposed`.
 # An AI cannot accept a link. The author confirms or drops one with tools/idea_links.py (accept / reject, person only).
 # Fields: idea (id, e.g. I-003), problem (id of site/problems/<id>.yml), why (one plain sentence), state, made_by.
-# Ideas not listed here answer none of the 7 problems today. That is a judgement, not a gap: most platform ideas are about
+# Ideas not listed here answer none of the problems today. That is a judgement, not a gap: most platform ideas are about
 # how OSOS itself works. No link is made for a problem that no idea honestly answers.
 # 2026-12-17: paywalls and never-published results had no idea. I-060 to I-064 were added for them (existing approaches from
 # outside OSOS, each with its limits in site/decisions.md), and linked below. They are proposals by an AI like every other line.
@@ -17,14 +17,14 @@ links:
   - {idea: I-046, problem: taking-part-between-elections, why: "Writing a charter in the open lets everyone see and shape the rules that govern them.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
   - {idea: I-047, problem: taking-part-between-elections, why: "It collects the questions and criticism people post in public and answers them in one open place.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
   - {idea: I-051, problem: taking-part-between-elections, why: "It moves OSOS decisions from one steward to the people taking part, a small working example of shared decisions.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
-  - {idea: I-016, problem: personal-learning-at-scale, why: "Plain versions and learning material on top of free science articles give every learner a way in without a tutor.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
-  - {idea: I-017, problem: personal-learning-at-scale, why: "A tree of science with a video at every branch lets a learner find their own path through a subject.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
-  - {idea: I-018, problem: personal-learning-at-scale, why: "A series that starts with an hour and goes deeper lets each learner stop at the depth they need.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
-  - {idea: I-020, problem: personal-learning-at-scale, why: "It loads what a subject builds on, so a learner is not stuck on a missing prerequisite, as a tutor would notice.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
-  - {idea: I-034, problem: personal-learning-at-scale, why: "Videos made from a script anyone can improve can be redone in more languages and for more audiences.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
-  - {idea: I-049, problem: personal-learning-at-scale, why: "Every text at rising levels, down to children, fits the explanation to the learner like a tutor would.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
-  - {idea: I-055, problem: personal-learning-at-scale, why: "An open Farsi voice helps reach learners who have no teaching in a language they understand.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
-  - {idea: I-058, problem: personal-learning-at-scale, why: "Pointing to the best existing video for each topic brings good teaching to many learners at no extra cost.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
+  - {idea: I-016, problem: science-hard-to-understand, why: "Plain versions and learning material on top of free science articles give every learner a way in without a tutor.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
+  - {idea: I-017, problem: science-hard-to-understand, why: "A tree of science with a video at every branch lets a learner find their own path through a subject.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
+  - {idea: I-018, problem: science-hard-to-understand, why: "A series that starts with an hour and goes deeper lets each learner stop at the depth they need.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
+  - {idea: I-020, problem: science-hard-to-understand, why: "It loads what a subject builds on, so a learner is not stuck on a missing prerequisite, as a tutor would notice.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
+  - {idea: I-034, problem: science-hard-to-understand, why: "Videos made from a script anyone can improve can be redone in more languages and for more audiences.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
+  - {idea: I-049, problem: science-hard-to-understand, why: "Every text at rising levels, down to children, fits the explanation to the learner like a tutor would.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
+  - {idea: I-055, problem: science-hard-to-understand, why: "An open Farsi voice helps reach learners who have no teaching in a language they understand.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
+  - {idea: I-058, problem: science-hard-to-understand, why: "Pointing to the best existing video for each topic brings good teaching to many learners at no extra cost.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
   - {idea: I-019, problem: propaganda, why: "A learning path from the history of propaganda to how it works on the mind teaches people to see it.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
   - {idea: I-057, problem: propaganda, why: "Learning to spot your own thinking errors is the guard against manipulation that this problem says few people have.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
   - {idea: I-054, problem: propaganda, why: "Turning the Woman Life Freedom study into checkable papers makes the study of how that propaganda worked usable by others.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
@@ -34,6 +34,10 @@ links:
   - {idea: I-059, problem: results-that-do-not-replicate, why: "Data and code with every paper let others rerun the study, which is how a result is tested again.", state: proposed, made_by: "ai:claude-sonnet-5-5"}
   - {idea: I-060, problem: results-that-are-never-published, why: "A journal that accepts a study before its results exist cannot turn a result away for showing nothing.", state: proposed, made_by: "ai:claude-fable-5-2"}
   - {idea: I-061, problem: results-that-are-never-published, why: "A public register holds the results of a trial that no journal published, and shows which trials stayed silent.", state: proposed, made_by: "ai:claude-fable-5-2"}
-  - {idea: I-062, problem: research-behind-paywalls, why: "A manuscript on a free public server can be read by anyone and costs its writer nothing, though it is not peer reviewed.", state: proposed, made_by: "ai:claude-fable-5-2"}
-  - {idea: I-063, problem: research-behind-paywalls, why: "A journal with no fee to read and no fee to publish removes both walls, as long as someone keeps paying for it.", state: proposed, made_by: "ai:claude-fable-5-2"}
-  - {idea: I-064, problem: research-behind-paywalls, why: "An author who keeps the right to share the accepted manuscript can make it free to read even when the journal is not.", state: proposed, made_by: "ai:claude-fable-5-2"}
+  - {idea: I-062, problem: science-out-of-reach, why: "A manuscript on a free public server can be read by anyone and costs its writer nothing, though it is not peer reviewed.", state: proposed, made_by: "ai:claude-fable-5-2"}
+  - {idea: I-063, problem: science-out-of-reach, why: "A journal with no fee to read and no fee to publish removes both walls, as long as someone keeps paying for it.", state: proposed, made_by: "ai:claude-fable-5-2"}
+  - {idea: I-064, problem: science-out-of-reach, why: "An author who keeps the right to share the accepted manuscript can make it free to read even when the journal is not.", state: proposed, made_by: "ai:claude-fable-5-2"}
+  - {idea: I-073, problem: science-hard-to-understand, why: "A personal teacher can try a different explanation when a learner gets stuck.", state: proposed, made_by: "ai:codex"}
+  - {idea: I-073, problem: science-language, why: "The teacher could explain the same idea in the language the learner understands.", state: proposed, made_by: "ai:codex"}
+  - {idea: I-073, problem: science-culture, why: "A teacher could choose examples from the learner’s culture.", state: proposed, made_by: "ai:codex"}
+  - {idea: I-073, problem: science-background, why: "The teacher could find out what the learner knows before introducing a new term.", state: proposed, made_by: "ai:codex"}

@@ -25,7 +25,7 @@ REASONS = {
     "already-said": "Already said",
 }
 PRIVACY = ("names-a-person", "could-identify-you")
-POSTS = ("comment", "reply", "proposal-comment")
+POSTS = ("comment", "reply", "proposal-comment", "discussion", "discussion-reply")
 
 
 def enabled(store):
@@ -132,9 +132,21 @@ def resolve(store, db, user, fields):
         if not user:
             raise PermissionError
         key = fields["post"]
+        if key.startswith("discussion-"):
+            import discuss
+            error = lambda *_: LookupError()
+            n = discuss.number(key.removeprefix("discussion-"), error)
+            match = db.execute("SELECT url FROM discussion_posts WHERE number=?", (n,)).fetchone()
+            if not match:
+                raise LookupError
+            url = match[0]
+            label = discuss.topic(store, user, url, error)[2]
+            ticket, uid, state, raw, root, _ = discuss.lookup(db, url, n, error)
+            return Target(ticket, uid, label, "discussion-reply" if root else "discussion",
+                          state, identity.digest(raw), discussion_evidence(raw))
         row = db.execute("""SELECT uid,project,kind,state,payload,parent FROM intake WHERE ticket=?
                            AND state IN ('accepted','resolved')""", (key,)).fetchone()
-        if not row or row[2] not in POSTS or row[1] not in dict(contributions.papers(store, user)):
+        if not row or row[2] not in ("comment", "reply", "proposal-comment") or row[1] not in dict(contributions.papers(store, user)):
             raise LookupError
         uid, label, kind, state, raw, parent = row
         post = json.loads(raw)
@@ -241,13 +253,18 @@ def appeal(db, case, uid, receipt):
     event(db, ref, uid, "appeal", "")
 
 
+def discussion_evidence(raw):
+    post = json.loads(raw)
+    return "\n".join([post["text"], *(v["text"] for v in reversed(post.get("history", [])))])
+
+
 def evidence(store, db, case):
     """Only the reported public revision or the one member post, never a draft."""
     kind, key, label = case["kind"], case["target"], case["project"]
     if kind == "account":
         return key.partition(":")[2]
     sp = dict(contributions.spaces(store)).get(label)
-    if not sp:
+    if not sp and not kind.startswith("discussion"):
         raise LookupError
     if kind == "edition":
         if not features.enabled(store.cfg, "public_copies"):
@@ -262,7 +279,7 @@ def evidence(store, db, case):
                      (key, label, case["owner"], kind)).fetchone()
     if not row or identity.digest(row[0]) != case["revision"]:
         raise LookupError
-    return json.loads(row[0])["text"]
+    return discussion_evidence(row[0]) if kind.startswith("discussion") else json.loads(row[0])["text"]
 
 
 def conflicted(store, db, user, case):
@@ -270,7 +287,7 @@ def conflicted(store, db, user, case):
     label = case["project"]
     if features.identity(user).role(label) == "author":
         return True
-    if case["kind"] == "reply":
+    if case["kind"] in ("reply", "discussion-reply"):
         return bool(db.execute("""SELECT 1 FROM intake r JOIN intake p ON p.ticket=r.parent
             WHERE r.ticket=? AND p.uid=?""", (case["target"], user["id"])).fetchone())
     if case["kind"] == "proposal-comment":

@@ -16,6 +16,8 @@ CHECKS = {
     'assisted-access': ('test_cj19', 'Assistant.test_only_confirmed_edit_enters_inbox_and_is_claimed',
                         'Assistant.test_no_authority_even_if_mixed_with_person_cookie'),
 }
+for name in ('data', 'mediated', 'resources'):
+    CHECKS[name] = ('test_contrib_kinds', 'Kinds.test_' + name)
 for name in ('report', 'claim-check', 'ask-fa', 'problem', 'idea', 'decision', 'project',
              'design', 'moderate', 'unclear', 'me-too', 'verified', 'owner'):
     CHECKS[name] = ('test_scenario_delivery', 'Delivery.test_' + name.replace('-', '_'))

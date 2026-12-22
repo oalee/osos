@@ -39,7 +39,7 @@ class Entry(unittest.TestCase):
         self.assertEqual(len(landing.select('a[href="/en/contribute/"]')), 1)
         cfg = contribute_page.read("contribute.yml")
         page = doc(contribute_page.page(cfg, "en", 7, True, True))
-        self.assertTrue(page.select_one('header a[href="#paper"]'))
+        self.assertTrue(page.select_one('header#paper .paper-copy'))
         self.assertTrue(page.select_one('#paper a[href="/en/papers/open-science-civic-tech/"]'))
         tile = doc(contribute_page.page(cfg, "en", 7, True, True, selected="review"))
         self.assertEqual(tile.select_one(".choices"), page.select_one("#sheet-review .choices"))
@@ -149,7 +149,7 @@ class Routes(unittest.TestCase):
         inbox = top[top.index("var summary = menu.firstChild;"):top.index("if (me.following) {")]
         join = top[top.index("const back =", top.index("function refreshAccount")):top.index("if (!me || !me.signed_in")]
         script = """
-        const assert = require("node:assert/strict"), lang = "en", accountLang = "";
+        const assert = require("node:assert/strict"), lang = "en", accountLang = "", ROOT = "/en";
         const accountWord = en => en, el = (_, props) => props, applyAccountTheme = () => {};
         """ + status + """
         assert.equal(statusUrl({slug:"sample", number:1}), "/edit/en/papers/sample/changes/1/");

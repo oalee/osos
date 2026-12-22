@@ -42,6 +42,7 @@ function fixture(data, width, hash = '', stress = 0, design = 'lanes') {
       }};
       return this.children.find(e => e.className === sel.slice(1));
     }
+    scrollIntoView() {}
     focus() { document.activeElement = this; }
     setPointerCapture(id) { this.capture.add(id); }
     hasPointerCapture(id) { return this.capture.has(id); }
@@ -62,7 +63,7 @@ function fixture(data, width, hash = '', stress = 0, design = 'lanes') {
       };
     }
   }
-  for (const name of ['#tv','#tv-data','.tv-stage','.tv-plot','.tv-axis','.tv-lanes','.tv-canvas',
+  for (const name of ['#list','#tv','#tv-data','.tv-stage','.tv-plot','.tv-axis','.tv-lanes','.tv-canvas',
     '.tv-edges','.tv-card','.tv-scrub','.tv-win','.tv-linear','.tv-tabs','.tv-subject','.tv-routes','.tv-pin','.tv-first','.tv-last','.tv-place',
     '.tv-range','.tv-marks','.tv-wheel','#tv-help','.tv-tools','.tv-empty']) selector.set(name,new Element('div'));
   const $ = sel => selector.get(sel);
@@ -93,7 +94,7 @@ function fixture(data, width, hash = '', stress = 0, design = 'lanes') {
   const history = {replaceState(a,b,url){ location.hash = new URL(url,'https://fixture.invalid').hash; }};
   const context = {
     window, MutationObserver:window.MutationObserver, history, document, location, URLSearchParams, matchMedia: () => ({matches:true}),
-    getComputedStyle: () => ({fontFamily:'sans',getPropertyValue: key => key.startsWith('--route-') ? (dark ? '#eee00' : '#22200') + key.slice(-1) : '#fff'}),
+    getComputedStyle: el => ({position:el.style?.position, fontFamily:'sans',getPropertyValue: key => key.startsWith('--route-') ? (dark ? '#eee00' : '#22200') + key.slice(-1) : '#fff'}),
     requestAnimationFrame: fn => { frames.set(++count,fn); return count; },
     setTimeout: fn => { timers.set(++count,fn); return count; }, clearTimeout: id => timers.delete(id),
   };
@@ -144,6 +145,13 @@ function exercise(data,width) {
   assert.equal(dates.location.hash,'#list');
   tabs.fire('click',{target:tabs.children[0]});
   assert.equal(dates.$('#tv').hidden,false);
+  assert.equal(dates.$('#list').hidden,true);
+  dates.location.hash = '#m-' + data.nodes[0].id;
+  dates.window.fire('hashchange');
+  assert.equal(dates.$('#list').hidden,false);
+  assert.equal(dates.$('#tv').hidden,true);
+  assert.equal(dates.location.hash,'#m-' + data.nodes[0].id);
+  tabs.fire('click',{target:tabs.children[0]});
   assert.equal(dates.location.hash,'');
   dates.location.hash='#list';
   dates.window.fire('hashchange');
@@ -171,6 +179,21 @@ function exercise(data,width) {
   assert.equal(document.activeElement.dataset.id,data.nodes.filter(n => n.lane === data.nodes[0].lane)[1].id);
   f.tap(document.activeElement);
   assert.equal($('.tv-card').hidden,false);
+  if (width === 375) {
+    const sheet = $('.tv-card');
+    sheet.style.position = 'fixed';
+    const bar = sheet.children[0];
+    for (const end of ['pointercancel', 'pointerup']) {
+      bar.fire('pointerdown', {pointerId:1, clientY:300});
+      bar.fire('pointermove', {pointerId:1, clientY:380});
+      assert.equal(sheet.style.translate, '0 80px');
+      bar.fire(end, {pointerId:1, clientY:380});
+      assert.equal(sheet.style.translate, '');
+      assert.equal(sheet.hidden, end === 'pointerup');
+    }
+    sheet.style.position = '';
+    f.tap(document.activeElement);
+  }
   key('Escape');
   assert.equal($('.tv-card').hidden,true);
   assert.ok(document.activeElement.dataset.id);
@@ -275,6 +298,6 @@ function exercise(data,width) {
 }
 module.exports = {fixture, boxes};
 if (require.main === module && !input.shot) {
-  for (const width of [296,351,366,650,1034,1200])
+  for (const width of [296,351,366,375,650,1034,1200,1366])
     exercise(input.data,width);
 }

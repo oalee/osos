@@ -86,14 +86,14 @@
 .rp-index .rp-version{padding-block:.25rem}
 .rp-index .rp-draft{display:inline-flex;align-items:center;min-block-size:44px;font-weight:650;text-decoration-thickness:2px}
 .rp-index .rp-tabs{border-block:1px solid var(--rp-rule);margin-block:1.5rem .7rem}
-.rp-paper .rp-hub{margin:0 0 1.6rem}
+.rp-paper .rp-hub{margin:0}
 .rp-paper #paper-versions{align-items:center;gap:0 16px;border-block-end:1px solid var(--rp-rule);padding-block:.5rem;color:var(--rp-muted)}
 .rp-paper #paper-versions :is(a,summary),.rp-explore summary,.rp-explore a,.rp-paper .rp-contribute{font-weight:600;color:var(--rp-link);min-block-size:44px;box-sizing:border-box}
 .rp-paper #paper-versions a,.rp-explore a{display:inline-flex;align-items:center}
 .rp-paper #paper-versions .pv-cite{margin:0;min-inline-size:0;max-inline-size:100%}
 .rp-paper .pv-cite[open],.rp-drift{flex-basis:100%}
 .rp-drift{margin:.25rem 0 .4rem}
-.rp-paper .rp-abstract{font:1.06rem/1.6 system-ui,sans-serif;margin:1.2rem 0 1.4rem}
+.rp-paper .rp-abstract{font:1.06rem/1.6 system-ui,sans-serif;margin:0 0 .7rem}
 .rp-abstract strong{margin-inline-end:.4rem}
 .rp-paper .rp-work{border-block:1px solid var(--rp-rule);gap:0 16px;align-items:center;padding-block:.4rem}
 .rp-paper .rp-work a[aria-current]{color:var(--rp-link);background:var(--rp-tint);border:1px solid currentColor;box-shadow:none;padding-inline:.85rem;border-radius:.35rem;box-sizing:border-box}
@@ -141,3 +141,17 @@
 @media print{
   .rp-paper :is(.rp-note,.ph-open,#paper-bar,.rp-actions),.rp-index .rp-note{display:none}
 }
+
+/* Put the manuscript ahead of optional context on the English reader. */
+@media (max-width:42rem){
+  .rp:has(>.rp-paper){padding-block-start:.5rem}
+  .rp-paper h1{margin-block-end:0}
+  .rp-paper .rp-abstract{font-size:1rem;line-height:1.45}
+  .rp-paper #paper-bar{column-gap:.6rem}
+}
+.rp-paper .rp-about{margin-block-start:.4rem}
+.rp-paper .rp-about>summary,.rp-preface>summary{
+  padding-block:0;cursor:pointer;color:var(--rp-link);font:600 .94rem/44px system-ui,sans-serif
+}
+.rp-paper #reading>.rp-preface{font:1rem/1.6 system-ui,sans-serif}
+.rp-paper #reading>#s-abstract{margin-block-start:.3rem;padding-block-start:.6rem}

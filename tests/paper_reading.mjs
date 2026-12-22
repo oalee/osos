@@ -39,7 +39,7 @@ for (const mode of ['anonymous', 'failed', 'reviewer', 'owner']) {
   const passage = new Element('p', {textContent:'One public paragraph with several words.', id:'p-test-1'})
   const note = new Element('div', {
     previousElementSibling:passage,
-    parentElement:{dataset:{link:'Link', label:'Link to paragraph {n}'}},
+    closest:s=>s==='#reading'?{dataset:{link:'Link', label:'Link to paragraph {n}'}}:null,
     matches:s => s === '.rp-note',
     querySelector:s => s === '.rp-choices' ? menu : s === '.rp-options' ? options : null
   })

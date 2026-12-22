@@ -124,3 +124,77 @@ main.safety { max-width:42rem; }
   pre { font-size:1rem; overflow-wrap:anywhere; }
   table { display:block; max-width:100%; overflow-x:auto; }
 }
+#agents blockquote { margin-inline: 1em; }
+#agents summary { cursor: pointer; }
+#agents .agent-context { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.reviewers article { border-block-start:1px solid var(--line); word-wrap:break-word; }
+.reviewers bdi { white-space:pre-wrap; word-break:break-word; }
+.reviewers blockquote { margin-inline:0; padding-inline-start:1rem; border-inline-start:3px solid var(--ink); }
+.notices { list-style:none; padding:0; }
+.notices li { display:grid; grid-template-columns:minmax(0,1fr); padding-block:1rem; border-block-start:1px solid var(--line); }
+.notices a { font-weight:650; }
+.notices form { padding:0; margin:0; border:0; background:transparent; justify-self:start; }
+.notices button { background:var(--bg); color:var(--ink); border-color:currentColor; }
+
+main.discussion { max-width:42rem; }
+.discussion section { padding-block:1.15rem; border-block-start:1px solid var(--line); }
+.discussion article { padding:1rem; margin-block:.75rem; background:var(--paper); border:1px solid var(--line); border-radius:.75rem; }
+.discussion article:focus { outline:3px solid var(--ink); }
+.discussion h2,.discussion h3 { margin:0; font-size:1.125rem; }
+.discussion a,.discussion summary { display:inline; line-height:2.75; padding-block:.7rem; cursor:pointer; text-underline-offset:.2em; }
+.discussion a + a { margin-inline-start:1rem; }
+.discussion summary { display:block; line-height:1.5; padding-inline:.25rem; }
+.discussion summary::before { content:"+ "; }
+.discussion details[open] > summary::before { content:"− "; }
+.discussion [aria-current] { color:inherit; font-weight:bold; }
+.discussion blockquote { margin-inline:0; padding-inline:1rem; border-inline-start:.2rem solid var(--ink); }
+.discussion details form { padding:.75rem; }
+main.record-review { max-inline-size:48rem; }
+.record-nav { display:flex; flex-wrap:wrap; gap:0 1.25rem; border-block-end:1px solid var(--line); }
+.discussion .record-nav a { display:inline-flex; margin:0; padding:0; line-height:1.55; }
+.split-part[open] > summary { font-weight:650; }
+.split-part fieldset { margin-block-end:.75rem; }
+.record-review article { border-inline-start:.25rem solid var(--ink); padding-inline:1rem; margin-block:1.75rem; }
+.record-review :is(h3,h4) { font-size:1.15rem; margin-block:1.25rem .25rem; }
+.record-review p { white-space:pre-wrap; }
+.record-review .diff { line-height:1.9; }
+.record-review del { background:color-mix(in srgb,var(--danger) 15%,transparent); }
+.record-review ins { background:color-mix(in srgb,var(--ink) 17%,transparent); text-underline-offset:.2em; }
+.record-review details > summary { display:list-item; color:var(--ink); cursor:pointer; padding-block:.6rem; }
+.record-review textarea { resize:vertical; }
+.record-care h2 { margin-block:1.6rem .4rem; font-size:1.25rem; }
+.record-care h3 { font-size:1.08rem; margin-block-end:.35rem; }
+.record-care p { margin-block:.45rem; }
+.record-care small { font-variant-numeric:tabular-nums; }
+.record-care textarea { min-block-size:5rem; resize:vertical; }
+.record-care a { display:inline-block; padding-block:.55rem; }
+.record-care :focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+main.project-join { max-width:64rem; }
+.participation { display:grid; gap:1.5rem; grid-template-columns:minmax(0,1fr); margin-block-start:1rem; }
+@media (min-width:48rem) {
+  .participation { grid-template-columns:minmax(0,3fr) minmax(0,2fr); }
+}
+.participation article { padding-block:1rem; border-block-start:1px solid var(--line); }
+.participation h3 { font-size:1rem; margin:0; }
+.participation p { margin-block:.45rem; }
+.participation ul { padding-inline-start:1.25rem; }
+.participation section { margin-block-end:1rem; }
+.participation article form { padding:0; background:none; border:none; margin-block-end:0; }
+.participation article button { width:auto; justify-self:start; }
+.participation select { max-inline-size:100%; }
+.task-context { position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip-path:inset(50%); }
+main.record-links { max-inline-size:42rem; }
+.record-links article,.record-links li { padding-block:.5rem; border-block-start:1px solid var(--line); }
+.record-links ul { padding-inline-start:1.25rem; }
+.record-links h2 { font-size:1.2rem; margin-block:1.25rem .25rem; }
+.record-links a { min-inline-size:0; max-width:100%; text-underline-offset:.2em; }
+.record-links bdi { min-width:0; overflow-wrap:anywhere; }
+.record-links label:has(input[type=radio]) { min-block-size:44px; }
+
+.queue { list-style:none; margin:0; padding:0; }
+.queue li { display:grid; grid-template-columns:9rem minmax(0,1fr); align-items:baseline; gap:0 1rem; border-block-start:1px solid var(--line); padding-block:.45rem; }
+.queue a { display:block; padding-block:.65rem; text-underline-offset:.2em; }
+@media (max-width:32rem) {
+  .queue li { grid-template-columns:minmax(0,1fr); padding-block-start:.8rem; }
+}

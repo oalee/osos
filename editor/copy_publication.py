@@ -84,11 +84,12 @@ def save_project(store, item):
     marks.atomic(store.review_dir / "independent-papers.json", json.dumps(rows).encode())
 
 
-def records(store, sp, own=False):
+def records(store, sp, own=False, *, select=None):
     data = projects(store) if own else proposals.load(store.review_dir)
     return {key: c for key, c in data.items() if c.get("root") == sp["label"]
             and c.get("slug") == sp["slug"] and c.get("kind") == ("independent" if own else "paper")
-            and not c.get("wlf_text") and proposals.paper_location(store.proposals, sp, c, released=True)}
+            and not c.get("wlf_text") and (select is None or select(c))
+            and proposals.paper_location(store.proposals, sp, c, released=True)}
 
 
 def mine(store, sp, user, own):
@@ -123,14 +124,19 @@ def eligible(db, uid, label):
     return person
 
 
-def visible(store, sp, own, state="public", *, include_hidden=False):
+def visible(store, sp, own, state="public", *, include_hidden=False, handle=None, query=""):
     import safety
     if own and not features.enabled(store.cfg, "own_paper_from_this"):
         return
+
+    def candidate(c):
+        e = c.get("edition")
+        return (c.get("visibility") == state and e and (handle is None or handle == e["handle"])
+                and (not query or query.casefold() in
+                     " ".join((e["pen"], e["handle"], c.get("title", ""))).casefold()))
+
     with accounts.connect() as db:
-        for key, c in records(store, sp, own).items():
-            if c.get("visibility") != state or not c.get("edition"):
-                continue
+        for key, c in records(store, sp, own, select=candidate).items():
             e = c["edition"]
             if state == "public" and (not c.get("public_head") or c["public_head"] != e["head"]
                                       or not e.get("passed_by") or e["passed_by"] == c["uid"]):
@@ -201,6 +207,11 @@ def visibility(store, sp, key, c, state, user, *, decline=False):
         safe_label(edition["pen"])
         if not identity.valid_handle(edition["handle"]):
             raise Refused(*PRIVATE)
+        if state == "held":
+            # Never consult the working branch to date a public edition.
+            changed = proposals._git(c["dir"], "log", "-1", "--format=%cI", head, "--", c["doc"]).stdout.strip()
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}T[0-9:+-]+", changed):
+                edition["changed"] = max(changed, c.get("created") or "")
         change = proposal(store, sp, c, head)
         if state == "held" and change:
             edition["proposal"] = change["id"]
@@ -308,7 +319,7 @@ def create_project(store, sp, user, version, title, intent):
         # No editable manuscript field supplies the title, credit, owner or source.
         item = dict(kind="independent", branch=key, dir=str(path), uid=user["id"],
                     root=sp["label"], slug=sp["slug"], base_version=version, doc="paper.md",
-                    title=title.strip(), based=based, license=licence, visibility="private")
+                    created=review.now(), title=title.strip(), based=based, license=licence, visibility="private")
         save_project(store, item)
     except Exception:
         shutil.rmtree(path)

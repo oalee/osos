@@ -2,11 +2,11 @@
 
 **First opening — anyone can make an account, copy the released Open science paper and propose a change.** A fork is a private working copy. A pull request asks a person to review a specific change. The author has decided who may participate. The remaining work is to prove that the review queue, privacy boundaries and recovery procedures work together.
 
-This English plan includes the review queue and error pilot. States below describe checked-in settings only. All flags under `features` are off. Signup is already open in the file. No deployment assumptions. WLF stays excluded from collaborative editing at every step, even with all flags enabled.
+This English plan includes the review queue and error pilot. States below describe checked-in settings only. Only `open_copies`, `proposal_pages` and `proposal_rounds` are on under `features`. Signup is already open in the file. No deployment assumptions. WLF stays excluded from collaborative editing at every step, even with all flags enabled.
 
 ## Recommended opening order
 
-1. **Copy, propose and revise privately.** Keep open signup. For the one released paper enable exactly `open_copies`, `proposal_pages` and `proposal_rounds` together after rehearsal. Each new member proposal needs a moderator’s first look. Admission gives it a private numbered page. The owner can ask for changes there before deciding any edit. The contributor revises the same copy and sends round 2 under the same number. Leave public copies, shared typing, comments, inbox features and sentence review off.
+1. **Copy, propose and revise privately.** Keep open signup. For the one released paper keep `open_copies`, `proposal_pages` and `proposal_rounds` on together. Each new member proposal needs a moderator’s first look. Admission gives it a private numbered page. The owner can ask for changes there before deciding any edit. The contributor revises the same copy and sends round 2 under the same number. Leave public copies, shared typing, comments, inbox features and sentence review off.
 2. **Help reviewers handle the queue.** Trial the private author inbox, then one-at-a-time review. Add proposal checks, inbox entries and release status separately. Check that the ordinary account path still works.
 3. **Coordinate invited work.** Try issue lists, then assignments and links. Add invited inbox access before mentions or review requests. Pilot paragraph comments separately because members can participate. Require individual grants for any shared editing or delegated decisions.
 4. **Take one kind of reader note.** Staff private decisions first. Start with error reports on one paper, then test receipt withdrawal and add one note kind at a time. Add journeys before structured reviews. Keep discussion and general writing closed.
@@ -72,6 +72,8 @@ The first column uses exact keys from `editor/config.json` and `editor/features.
 | `join` | off | Visitors can request paper or platform involvement | Separate say/join.json, private owner queue, 120/hour and 500 waiting, no automatic grant | Decide if extra requests are needed and set contact retention |
 | `ai_review` | off | Signed-in people ask for an English first-pass review, labelled "AI draft, not reviewed by a person" | Private capability, per-person and site hourly limits, zero budget, no external provider allowed, nothing is accepted automatically, WLF excluded | Decide audience, consent, provider terms, caps and who checks evidence |
 | `latex_import` | off | Members import or edit a private LaTeX paper in their own account | Private storage only, member check, ZIP size and entry limits, path traversal and symlinks rejected, nothing executed, no public output | Decide storage, retention, eligibility and upload limits |
+| `mcp_agent` | off | Members connect their own AI agent to one paper through a private connection | Tokens scoped to one paper and revocable, stored only as hashes, seven-day expiry, 30 requests a minute per token, audit log, agent output labelled and queued for the member, agent can never accept, publish or change accounts, WLF excluded | Decide provider access to private material, token lifetime and request limits |
+| `git_sync` | off | Owners of an OSOS copy can send Git changes as ordinary proposals | Private mirrors only, incoming changes stay in the private copy until the member sends a proposal, nothing reaches a paper without acceptance, Git run without a shell and with a fixed environment, no network access in tests, WLF excluded | Decide private mirror provisioning, revocation, storage limits and who verifies ownership |
 | `git_guide` | off | Readers get the built Git contribution guide | Static instructions confer no repository rights | Check commands against a disposable project and label closed submission routes |
 | `farsi_texts` | off, paused | Invited participants get a separate plain-text room | Room scope alone gives no manuscript access | Await explicit resumption and language review |
 | `owner_invites` | off | Human paper owners can issue scoped invitations | Fresh session and role checks, revocation, separate co-writer gate | Drill expiry, mistaken recipient and revocation |
@@ -90,23 +92,33 @@ The first column uses exact keys from `editor/config.json` and `editor/features.
 | `proposal_links` | off | Participants connect proposals to issues they address | Issue list gate and paper scope | Verify stale links and partial acceptance leave unresolved work visible |
 | `paragraph_restore` | off | Paper participants can propose restoring an earlier paragraph | Issue list access, pinned revision, unique match and privacy checks | Rehearse concurrent edits, moved paragraphs and undo |
 | `public_waiting_count` | off | Readers see a paper's open change count | Issue lists, count only, publication filter for numbered changes | Assess whether small counts reveal private activity |
+| `reviewers` | off | Review for OSOS at /account/reviewers/ with private applications, practice and per-paper grants | Requires platform account upgrade and person mode. Dashboard uses review_requests, proposal_pages, inbox and inbox_invited | Rehearse a question, decline, grant and revocation before opening |
+| `notifications` | off | Private notification centre at /account/notifications/ with unread count in the header, read from records the member may already see | Members only. Access is rechecked at read and at delivery. Needs the account database | Decide enablement, what each kind of notice says, and opt-out defaults |
+| `email_digest` | off | Optional daily or weekly email digest with one-click unsubscribe and no tracking | Requires notifications, OSOS_SMTP_HOST and OSOS_SMTP_FROM from the environment and a private recipient mapping. Nothing is sent otherwise | Decide mail provider and sender, address verification, log retention and tracking policy |
 | `review_requests` | off | Authors ask eligible colleagues for advice on a proposal | Inbox and proposal pages, scoped recipients, round-specific advice | Test revocation and expiry across rounds |
 | `review_session` | off | Authorized reviewers work through one proposal at a time | Inbox, eligible paper and revision checks | Race decisions and check outstanding claims survive |
 | `sentence_review` | off | Decision makers accept selected sentences | Eligible changes only, server validates selection | Compare resulting text and credit for mixed outcomes |
 | `proposal_checks` | off | Senders and reviewers get checks on proposed changes | Server-side checks on eligible submissions and decisions | Test stale bases, failed checks and clear recovery instructions |
 | `proposal_pages` | on | Admitted senders and authorized reviewers see numbered proposals | Sender ownership and admission checks, paper grants, separate public copy gate | Verify isolation, mounted links and no access to reviewer discussion for copy-only senders |
 | `proposal_rounds` | on | Owners request changes and senders revise the same proposal | Requires pages, current revision and a reason before any decision | Check stale requests, round history and separate admission of new proposals |
-| `proposal_comments` | off | Signed-in members discuss an approved public revision of a numbered proposal | Requires proposal pages and public copies, members only, first contribution waits for moderation, shared daily limits | Pilot after numbered pages; check that held comments never show and that removal leaves no trace |
+| `proposal_comments` | off | Members discuss a numbered proposal or [a released item or paragraph](../system/discussion.md) | Proposal pages need public copies. Public threads need moderation, a pinned release and human review of every message | Rehearse both uses before enabling this shared switch |
+| `record_links` | off | [Propose and decide links](../system/record-links.md) | Reviewed English addresses, first look and target maintainers | Rehearse both directions and withdrawal before opening |
+| `record_proposals` | off | English record proposals and decisions under /account/records/ | Reviewed snapshots and private ownership grants | Rehearse first look, mixed decisions and credit before opening |
 | `proposal_inbox` | off | Inbox users see numbered proposal activity | Requires proposal pages and inbox access | Check deduplication and removed permissions |
 | `release_status` | off | Proposal readers see whether accepted words reached a release | Compares snapshots against released material | Verify partial acceptance, later edits and rollback |
 | `copy_updates` | off | Copy owners can bring in newer original text | Copy access, conflict and revision checks | Rehearse conflicting edits and preserve outstanding proposals |
 | `public_copies` | off | Owners offer a save for public reading and comparison | Explicit consent, separate author first look, scan and snapshot isolation | Test withdrawal, reporting, cache removal and private later edits |
 | `project_start` | off | Members draft a project and send it for a private first look | Upgraded accounts, separate site author, private storage and Git | [Rehearse J11](../system/project-start.md) and agree on hosting, credit and removal before enabling |
+| `project_join` | off | Take a task or ask the project lead to join | Current public project release, scoped leads and upgraded accounts. Before enabling, verify that the automatic editor or say startup upgrade on the configured accounts database has added `returned` to the `project_requests` decision CHECK | [Rehearse project participation](../system/project-join.md) before choosing projects |
 | `own_paper_from_this` | off | Eligible contributors start an independent paper | Accepted change and licence checks | Agree attribution, stewardship, storage and removal rules |
 | `follow_inbox` | off | Eligible inbox users follow released papers and items | Private subscriptions and explicit release catalogue | Configure approved release input and test disappearing records |
+| `record_watch` | off | Last opened version and grouped record updates | Following and matching released History | [Rehearse](../system/record-watch.md) with two members before opening |
+| `record_new_slots` | off | Export eligibility and daily rotation for one fifth of the first page | Record watch and explicit human first look | Confirm allocation before SCALE-LIVE uses these fields |
 | `following` | off | FOLLOW-01 gives members a private feed for people, papers, projects, ideas and problems | Personal session, filtered release and permitted discussion | Reconcile account menu, deletion and export with ACC-AUDIT, test unfollow |
 | `profile_credits` | off | Immediate credit for the signed-in contributor and links to already public proposals and fixes | Requires accounts, a matching released profile for public links and existing publication gates | Confirm consent, pin OSOS_NOTE_PUBLIC, rehearse removal and sign-out |
 | `error_pilot` | off | Signed-in members can report an English paragraph on the released Open science paper | Account-only receipts, paper-author review and checked fixes | Rehearse step 4 below |
+| `record_merge` | off | Propose merging duplicates or splitting a record | Reviewed English snapshots and upgraded accounts | [Check two-sided consent and redirects](../system/record-merge.md) before opening |
+| `record_adopt` | off | Record maintainers, adoption and small fixes | Upgraded accounts, reviewed English records, trusted first looks and independent stewards | [Rehearse](../system/record-maintain.md) before opening |
 | `reader_reports` | off | Readers submit private paragraph errors, also gates notes below | Paper queue checks anchors and privacy, 5 per visitor and 60 total per minute, 500 waiting | Verify scanner, public tree, moderation, receipt and redacted outcomes |
 | `journeys` | off | Readers gain extended forms and receipt follow-ups | Matching site setting for extended notes, receipt ownership | Test removal, appeal and second reviewer routing |
 | `paper_reports` | off | Eligible reviewers submit structured reviews and readers can report reproduction | Account panel needs journeys and inbox, separate reproduction gate below, reviewed export | Check credit choices, version binding and aggregate-only results |
@@ -145,10 +157,13 @@ In `say/notes.py`, both `note_kinds` lists in `site/chipin.yml` are empty. Each 
 | `preference` | off | Visitor explains a design preference | Private feedback with receipt | State how feedback informs the decision |
 | `ask` | off | Reader asks a question | Requires both journeys settings | Assign an answerer and protect existing Q&A |
 | `check` | off | Reader checks a claim against a source | Both journeys settings and structured claim form | Verify claim references and contested findings |
+| `data` | off | Propose data or a correction | Private receipt and source and licence fields | Check provenance and rights |
+| `resources` | off | Offer time or resources | Private receipt and optional contact | Decide who follows up and when contact details expire |
+| `mediated` | off | Share another person’s idea | Private receipt and explicit consent | Agree how to confirm permission and credit |
 | `reproduce` | off | Reader reports a reproduction result | Both journeys and both paper report settings, constrained results | Rehearse version mismatch and reject identifying data |
 | `code` | off, separate | Member submits a platform patch | Separate platform gate outside note_kinds, one branch and up to ten rounds | Test isolation, receipt rotation and rollback |
 
-The site-side journeys and paper report flags are off. Optional DOI lookup and the contribution meter are off, with no aggregate file selected. Keep lookup offline pending a privacy review. Check small counts before enabling aggregates. The site ask-to-join display settings are off and separate from the join service. Invited replies are closed on live. The read-only ideas view is on.
+The data, resources and mediated forms require reader reports, both journeys switches, receipt lookup and withdrawal, inbox decisions with the inbox enabled, and the corresponding allowed note kind. The site-side journeys and paper report flags are off. Optional DOI lookup and the contribution meter are off, with no aggregate file selected. Keep lookup offline pending a privacy review. Check small counts before enabling aggregates. The site ask-to-join display settings are off and separate from the join service. Invited replies are closed on live. The read-only ideas view is on.
 
 ### Separate open writing list
 
@@ -163,6 +178,8 @@ The site-side journeys and paper report flags are off. Optional DOI lookup and t
 | `report` | off | Flag a contribution | Separate report handling exempt from ordinary pauses | Name a safety reviewer and rehearse removal |
 
 ## Decisions for the author
+
+- Keep reviewers off until the author confirms eligible released papers, staffing, practice criteria, time estimates, response targets, profile visibility and application retention. The pilot allows one application per account per paper and one follow-up question. Account deletion removes the application. Turning off intake hides the page and dashboard. Previously approved roles remain ordinary paper grants and require separate revocation. No AI or test accounts may participate.
 
 - Step 1 opened on 20 December 2026 (author decision: free accounts may copy and propose), after the rehearsal passed at 375 and 1366 and tests/e2e_journey.sh step1 passed. Release pin: paper/open-science-civic-tech/v2. No purchase is required.
 
@@ -184,3 +201,79 @@ When enabled, the no-store credit request checks the account, canonical paper, a
 ### Decisions for the author
 
 Confirm profile linking, the public passage size, removal of old credits, and the pinned release before enabling this switch. Rehearse sign-out, removal, and a changed paragraph. Keep the existing proposal, public copy, review and error switches off until separately approved. No new service, expense or schema migration is required.
+
+## Optional opening rehearsals
+
+Run `python3 -B tests/e2e_rehearse.py all` from the checkout, or replace
+`all` with one name below. Git needs Node on PATH or in `NODE`. With
+Playwright and cached Chromium available, append `--shots run-one` for a
+fresh directory under the sibling `osos-scratch-rehearse`. The runner
+uses in-memory settings, databases and repository fixtures. It prints a
+result per step and exits unsuccessfully on failure. The browser check
+renders fixture responses offline at 375 and 1366 in light and dark.
+Keep screenshots private and remove the scratch run after review.
+
+On 20 December all eight fixture paths passed. The separate Qt WebKit
+layout check passed at both widths in both themes with CSS variables
+resolved for that engine. The screenshots cover selected screens. The
+editor controls use fixture responses, the Git mirror is simulated and
+the account checks use fixture identities. A complete two-login Chromium
+run through the service remains outstanding. The REVIEWERS application
+switch was absent from this revision. Existing review requests do not
+open that path. Keep each option closed pending its own review.
+
+### Decisions for the author
+
+**First-pass review (`ai_review`).** A reviewer can ask for comments on
+a paper. The labelled report goes to Discussion and a person must accept
+any wording change. The local example costs nothing and cannot verify
+evidence. Decide who may ask, who checks the sources and what limits to
+set. An external provider would receive unpublished work and could charge
+for it. Leave external access off and the budget at zero.
+
+**Private LaTeX import (`latex_import`).** A member uploads a ZIP, checks
+the conversion report and edits a private manuscript. A second member
+cannot open it. The download includes Markdown and a basic LaTeX version.
+Complex commands and figures can lose meaning, so keep the original.
+Decide who can upload, how much storage to provide and when to delete it.
+
+**Personal agent (`mcp_agent`).** A member gives an assistant limited
+access to one paper and can revoke it. Suggested words wait for the member
+to accept for manual use. They never change the paper automatically.
+Decide which material may leave OSOS, whether seven days and 30 requests
+per minute are appropriate and who reviews the activity log. Revocation
+cannot retrieve text already shared.
+
+**Git changes (`git_sync`).** A member compares changes from a verified
+private repository with the latest release and brings them into their
+copy. Sending a proposal is a separate action. Decide who verifies and
+disconnects repositories and caps storage. A mistaken binding could expose
+private work, and two edits to the same paragraph need a careful comparison.
+
+For the next three steps, list only the chosen kind in the fixture’s
+`note_kinds.live`. They need reader reports, journeys on both sides,
+the inbox and its decisions, receipt lookup and withdrawal, a positive
+answer period and no pause. The sender uses a private receipt without
+needing an account. A person reviews the offer. Acceptance records a
+reply and credit choice without posting the submission.
+
+**Data (`data`).** A reader identifies a claim, supplies a public source
+and describes reuse terms. Choose a checker and a rule for acceptable
+evidence and licences. A working link can still point to sensitive data
+or material that cannot be reused.
+
+**Resources (`resources`).** Someone offers time, skills or equipment
+for a project and may leave private contact details. Decide who follows up,
+how long to keep contact details and who may authorize any expense.
+An offer can create expectations of payment or access.
+
+**Assisted contributions (`mediated`).** A helper submits someone else’s
+words after confirming that person approved the wording and credit.
+Decide how to verify consent and handle disputes or withdrawal. A helper
+could misrepresent the contributor or reveal their identity.
+
+**Logic map (`logic_map`).** Building with `OSOS_LOGIC_MAP=1` adds a
+reading guide with links to claims, evidence and unresolved questions.
+WLF keeps a restricted public view. Decide who checks links and gaps after
+each revision. Readers could mistake a missing link for missing evidence.
+Omit the variable and rebuild to remove the guide.

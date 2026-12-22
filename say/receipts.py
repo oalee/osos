@@ -53,6 +53,22 @@ def join_row(pending, key, undo):
                     outcome={'note': reason, 'date': day}, withdraw=state == 'waiting')
 
 
+def latest_outcomes(pending, keys):
+    """Read the selected receipts in one pass under the caller's queue lock."""
+    outcomes = pending.with_name('outcomes.jsonl')
+    latest = {}
+    if keys and outcomes.exists():
+        with outcomes.open() as stream:
+            for line in stream:
+                if not line.strip():
+                    continue
+                item = json.loads(line)
+                key = item.get('receipt_hash')
+                if key and key in keys:
+                    latest[key] = item
+    return latest
+
+
 def queue_row(pending, key, undo):
     # Same lock as open_queue. Re-check the decision under the lock before deleting.
     outcomes = pending.with_name('outcomes.jsonl')
@@ -60,16 +76,11 @@ def queue_row(pending, key, undo):
         return None
     with open(str(pending) + '.lock', 'a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX if undo else fcntl.LOCK_SH)
-        if outcomes.exists():
-            with outcomes.open() as stream:
-                last = None
-                for line in stream:
-                    if line.strip() and (item := json.loads(line)).get('receipt_hash') == key:
-                        last = item
-                if last:
-                    state = last['state']
-                    return dict(state={'published': 'accepted', 'not-published': 'declined'}.get(state, state),
-                                sent=last.get('sent', last['date']), outcome=last, credit=last.get('credit'))
+        last = latest_outcomes(pending, {key}).get(key)
+        if last:
+            state = last['state']
+            return dict(state={'published': 'accepted', 'not-published': 'declined'}.get(state, state),
+                        sent=last.get('sent', last['date']), outcome=last, credit=last.get('credit'))
         if not pending.exists():
             return None
         lines = pending.read_bytes().splitlines(keepends=True)

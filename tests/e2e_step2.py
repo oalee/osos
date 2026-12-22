@@ -61,7 +61,7 @@ def journey(participant, capture, store, manuscript, width):
 
     writer = participant()
     writer.goto(walk.ORIGIN + walk.READ)
-    writer.get_by_role("link", name="Make your copy", exact=True).click()
+    writer.locator("#paper-bar").get_by_role("link", name="Make your copy", exact=True).click()
     walk.signup(writer, NAMES[0])
     expect(writer.locator("#copybar")).to_contain_text("Your copy of " + walk.LABEL)
     walk.edit(writer, "Water flows", "Today water flows")
@@ -82,7 +82,7 @@ def journey(participant, capture, store, manuscript, width):
         send.click()
     result = submitted.value.json()
     assert result["held"] and result["paragraphs"] == 2
-    expect(writer.locator("#cpstate summary")).to_contain_text("Waiting for a first look")
+    expect(writer.locator("#cpstate summary")).to_contain_text("Held for a first look")
     seed(store)
     owner = participant()
     owner.goto(walk.ORIGIN + "/account/login/")
@@ -139,6 +139,8 @@ def journey(participant, capture, store, manuscript, width):
     owner.keyboard.press("a")
     expect(host.locator(".rq-form")).to_be_visible()
     owner.keyboard.press("Escape")
+    expect(host.locator('select[name=decision]')).to_have_value("")
+    host.locator("h3").focus()
     assert manuscript.read_text() == TEXT
 
     def confirm(key, reason=None):
@@ -152,9 +154,9 @@ def journey(participant, capture, store, manuscript, width):
         assert result.value.ok, result.value.status
         return result.value.request.post_data_json
 
-    packet = confirm("a")
+    packet = confirm("a", "The log confirms this date.")
     expect(host.locator(".rq-step")).to_contain_text("1 of 2 open")
-    expect(host.locator('[aria-keyshortcuts=R]')).to_have_count(0)
+    expect(host.locator('option[value=return]')).to_have_count(0)
     assert owner.request.post(walk.ORIGIN + "/edit/api/changedecide", data=packet,
                               headers={"Origin": walk.ORIGIN, "X-OSOS-Editor": "1"}).status == 409
     confirm("d", walk.DECLINE)
@@ -172,7 +174,7 @@ def journey(participant, capture, store, manuscript, width):
     expect(host.locator("h4")).to_have_text(TITLES[2])
     owner.keyboard.press("r")
     form = host.locator(".rq-form")
-    form.locator("select").select_option(label="Source")
+    form.get_by_label("Reason templates").select_option(label="Source")
     expect(form.locator("textarea")).to_have_value("Please add a source that supports this claim.")
     form.locator("textarea").fill(walk.REVISE)
     snapshot("ask-for-changes")

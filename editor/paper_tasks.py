@@ -99,15 +99,20 @@ def items_for(store, user, fid, rows, error):
     return items
 
 
-def lookup(store, user, fid, key, error):
+def linked_item(store, user, fid, key, error):
     _, _, path = require(store, user, fid, "proposal_links", error)
     rows = paper_work.inline(store, user, fid, store.document(fid, path), [])
     items = items_for(store, user, fid, rows, error)
     if not isinstance(key, str) or key not in items:
         raise error(404, "Item unavailable on this paper.")
-    if items[key]["state"] != "open":
-        raise error(409, "This item is closed.")
     return items[key]
+
+
+def lookup(store, user, fid, key, error):
+    item = linked_item(store, user, fid, key, error)
+    if item["state"] != "open":
+        raise error(409, "This item is closed.")
+    return item
 
 
 def accepted(threads, change):
@@ -124,13 +129,17 @@ def listing(store, user, fid, rows, error):
     if features.enabled(store.cfg, "proposal_links"):
         # One authoritative edge. Derive both directions from the same snapshot.
         threads = store.threads.load(fid)
-        owner = features.identity(user).role(fid.partition("/")[0]) == "author"
+        role = features.identity(user).role(fid.partition("/")[0])
+        pages = features.enabled(store.cfg, "proposal_pages") and role in ("author", "reviewer")
         for c in threads.values():
             item = items.get(c.get("fixes"))
             if c["kind"] != "change" or not item or c["status"] == "withdrawn":
                 continue
-            can_close = owner and item["state"] == "open" and accepted(threads, c)
-            item.setdefault("changes", []).append(dict(id=c["id"], text=c["summary"], can_close=can_close))
+            can_close = role == "author" and item["state"] == "open" and accepted(threads, c)
+            link = dict(id=c["id"], text=c["summary"], can_close=can_close)
+            if pages and c.get("number") and (c["status"] != "held" or c["uid"] == user["id"]):
+                link["number"] = c["number"]
+            item.setdefault("changes", []).append(link)
     return result
 
 

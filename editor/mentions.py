@@ -83,6 +83,21 @@ def directory(store, user, fid, *, flag="mentions"):
             continue
         visible.add((t.get("uid"), t.get("author")))
         visible.update((m.get("uid"), m.get("who")) for m in t.get("messages", []))
+    # The paper owner already knows approved applicants from the private queue.
+    # Let them ask for a first review before the reviewer has written a comment.
+    label = fid.partition("/")[0]
+    if (flag == "review_requests" and features.enabled(store.cfg, "reviewers")
+            and features.identity(user).role(label) == "author" and accounts.enabled()):
+        import reviewers
+        with accounts.connect() as db:
+            for uid, in db.execute("""SELECT uid FROM reviewer_applications
+                                      WHERE project=? AND state='approved'""", (label,)):
+                try:
+                    candidate = reviewers.human(db, uid)
+                except PermissionError:
+                    continue
+                if allowed(store, fid, candidate):
+                    visible.add((uid, store.nm(candidate, fid)))
     by_name = defaultdict(list)
     for u in people({uid for uid, _ in visible if uid}):
         if u and allowed(store, fid, u) and (flag == "mentions" or features.identity(u).role(fid.partition("/")[0]) == "reviewer"):

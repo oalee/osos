@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 import yaml
 import problems as pr
 
-BASE = {"title": "A problem title", "plain": "Plain words about it.", "made_by": "AI: test", "human_reviewed": False,
+BASE = {"level": "open-science", "title": "A problem title", "plain": "Plain words about it.", "made_by": "AI: test", "human_reviewed": False,
         "stage": "raised", "outcomes": pr.OUTCOMES, "owner": {"role": "the owner", "named": False}, "answer_by": "not set yet",
         "raised_by": "someone", "area": "education", "summary": "A short card text for the list.", "facts": [{"text": "A fact.", "source": {"label": "s", "url": "/x/"}}],
         "proposals": [{"slug": "wlf-labelling", "cost": "c", "needs": "n"}]}
@@ -33,6 +33,114 @@ class T(unittest.TestCase):
 
     def test_real_files_pass(self):
         self.assertTrue(self.run_check(*[d for _, d in pr.problems()])[0])
+
+    def test_levels_and_project_links(self):
+        root = prob("root")
+        world = prob("world", level="world", parent="root")
+        block = prob("block", level="project", parent="root", serves="world",
+                     project="wlf-propaganda", blocks="wlf-propaganda")
+        self.assertTrue(self.run_check(root, world, block)[0])
+        for bad in (dict(world, level="idea"), dict(world, parent=None), dict(world, parent=["root"]),
+                    dict(world, project="wlf-propaganda"), dict(world, aliases=["root"])):
+            self.assertFalse(self.run_check(root, bad)[0], bad)
+        for changes in (dict(parent="world"), dict(serves="root"), dict(project="unknown"),
+                        dict(project=None), dict(blocks="osos"), dict(blocks="missing")):
+            self.assertFalse(self.run_check(root, world, dict(block, **changes))[0], changes)
+
+    def test_migration_preserves_evidence(self):
+        import hashlib, json
+        ds = [d for _, d in pr.problems()]
+        tree = pr.Tree(ds, [])
+        teacher = tree.bank["ideas"]["I-073"]
+        self.assertNotIn("personal-learning-at-scale", tree.by_id)
+        self.assertEqual(len(teacher["facts"]), 5)
+        self.assertIn("UNESCO", tree.by_id["science-language"]["facts"][0]["source"]["label"])
+        # Digest of the sorted, complete bilingual fact objects at c366c803.
+        facts = sorted(json.dumps(f, sort_keys=True) for d in ds + [teacher] for f in d["facts"])
+        self.assertEqual(hashlib.sha256("\n".join(facts).encode()).hexdigest(),
+                         "278ab468943b8f1afad3a178e009ad5df9d5c931620b8f877609ad8b83ae4614")
+        for lang in ("en", "fa"):
+            html = pr.idea_evidence(teacher, lang)
+            self.assertEqual(html.count('data-checked="no"'), 5)
+            self.assertIn("https://doi.org/10.3386/w27476", html)
+
+    def test_tree_and_project_boundary(self):
+        ds = [d for _, d in pr.problems()]
+        tree = pr.Tree(ds, [])
+        self.assertEqual(set(pr.ROOTS), {d["id"] for d in ds if not d.get("parent")})
+        parent = "science-hard-to-understand"
+        self.assertEqual(len(tree.kids[parent]), 3)
+        for d in [tree.by_id[parent], *tree.kids[parent]]:
+            self.assertEqual(tree.answers[d["id"]]["I-073"], "proposed")
+            self.assertTrue(d["title_fa"] and d["summary_fa"] and not d["human_reviewed"])
+        self.assertTrue({"I-016", "I-017", "I-018"} <= tree.answers[parent].keys())
+        self.assertIn("I-059", tree.answers["science-hard-to-check"])
+        block = next(b for b in tree.blockers if b["project"] == "wlf-propaganda")
+        self.assertEqual((block["level"], block["blocks"], block["serves"]), ("project", "wlf-propaganda", "propaganda"))
+        self.assertNotEqual(block["parent"], block["serves"])
+        tmp = tempfile.mkdtemp()
+        try:
+            path = pr.Path(tmp, "en/projects/wlf-propaganda/index.html")
+            path.parent.mkdir(parents=True)
+            path.write_text('<header class="project-summary"></header>')
+            pr.project_needs(tmp, tree)
+            pr.project_needs(tmp, tree)
+            page = path.read_text()
+            self.assertEqual(page.count("What this needs"), 1)
+            self.assertIn(block["title"], page)
+            self.assertIn("/en/problems/propaganda/", page)
+            self.assertIn("/en/wlf-paper/", page)
+            self.assertNotIn("P-001", page)
+            self.assertNotIn("/edit", page)
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_large_area_has_only_the_three_latest_and_a_browse_link(self):
+        ds = [d for _, d in pr.problems()]
+        extra = [prob("sample-%02d" % i, title="Example %02d" % i, level="world",
+                      parent="science-hard-to-check", updated="2026-12-%02d" % i)
+                 for i in range(1, 22)]
+        html = pr.preview(pr.Tree(ds + extra, []))
+        self.assertIn('href="/en/problems/browse/area/education/">All 21', html)
+        self.assertLess(html.index("Example 21"), html.index("Example 20"))
+        self.assertLess(html.index("Example 20"), html.index("Example 19"))
+        self.assertNotIn("Example 18", html)
+        self.assertNotIn("Example 01", html)
+
+    def test_live_directories_count_teacher_once_during_comparison(self):
+        rows = [{"url": "/en/problems/personal-learning-at-scale/"},
+                {"url": "/en/ideas/i-073/"}, {"url": "/en/ideas/i-017/"}]
+        self.assertEqual(pr.live_items(rows), [rows[0], rows[2]])
+        self.assertEqual(pr.live_items(rows[1:]), rows[1:])
+        self.assertEqual(pr.live_target("osos/I-017", "science-hard-to-understand"),
+                         "personal-learning-at-scale")
+
+    def test_preview_and_live_membership(self):
+        tmp = self.build_tmp()
+        try:
+            preview = self.read(tmp, "en/problems-preview/index.html")
+            self.assertIn('name="robots" content="noindex"', preview)
+            self.assertEqual(preview.count('class="root"'), 4)
+            self.assertEqual(preview.count('data-state='), 3)
+            for forbidden in ("The WLF tweet data", "P-001", "I-073", "personal-learning-at-scale", "/home/"):
+                self.assertNotIn(forbidden, preview)
+            for lang in ("en", "fa"):
+                live = self.read(tmp, lang + "/problems/index.html")
+                self.assertNotIn("problems-preview", live)
+                self.assertNotIn("science-hard-to-understand", live)
+                for old, new in (("personal-learning-at-scale", "ideas/i-073"),
+                                 ("research-behind-paywalls", "problems/science-out-of-reach")):
+                    self.assertIn(f"/{lang}/problems/{old}/", live)
+                    self.assertIn(f'content="0;url=/{lang}/{new}/"', self.read(tmp, f"{lang}/problems/{old}/index.html"))
+            page = self.read(tmp, "en/problems/science-hard-to-understand/index.html")
+            proposals = page.split('<section class="st" id="proposals"')[1].split("</section>")[0]
+            self.assertEqual(proposals.count("/en/ideas/i-073/"), 1)
+            self.assertIn("Proposed", proposals)
+            child = self.read(tmp, "en/problems/truth-about-iran-online/index.html")
+            crumb = child.split('class="crumb">')[1].split("</p>")[0]
+            self.assertLess(crumb.index("science-hard-to-check"), crumb.index("propaganda/"))
+        finally:
+            shutil.rmtree(tmp)
 
     def test_parent_must_exist(self):
         ok, err = self.run_check(prob("a-one", parent="nope"))

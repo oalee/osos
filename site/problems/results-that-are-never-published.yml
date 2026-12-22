@@ -3,6 +3,8 @@
 # its source on 2026-12-16 (abstracts through PubMed, Europe PMC or Crossref); none is from memory. No person has checked a
 # source yet, so every fact carries checked: false. The Farsi is an AI draft.
 id: results-that-are-never-published
+level: open-science
+parent: science-hard-to-check
 title: "Studies that find nothing are rarely published"
 title_fa: "پژوهش‌هایی که چیزی نمی‌یابند کمتر منتشر می‌شوند"
 area: science

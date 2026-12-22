@@ -9,6 +9,7 @@ import for_you
 import identity
 import inbox
 import proposals
+import record_watch
 
 
 def issuer(db, uid):
@@ -26,9 +27,16 @@ def download(store, user, lang):
         renamed, _, prefs = identity.settings(db, uid)
         data.update(preferences=prefs, renamed=renamed)
         data["followed_pages"] = sorted(for_you.subscriptions(db, uid))
+        positions = record_watch.positions(db, uid)
+        if positions:
+            data["record_watch"] = {url: dict(version=n, opened=stamp) for url, (n, stamp) in positions.items()}
         if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='project_starts'").fetchone():
             data["project_proposals"] = [dict(state=state, **json.loads(content)) for state, content in db.execute(
                 "SELECT state,content FROM project_starts WHERE uid=?", (uid,))]
+        if db.execute("SELECT 1 FROM sqlite_master WHERE name='reviewer_applications'").fetchone():
+            data["reviewer_applications"] = [dict(paper=paper, state=state, **json.loads(content))
+                for paper, state, content in db.execute(
+                    "SELECT project,state,content FROM reviewer_applications WHERE uid=?", (uid,))]
         source = issuer(db, uid)
         if source:
             data["invited_by"] = dict(zip(("name", "test_account", "ai_agent"), source))

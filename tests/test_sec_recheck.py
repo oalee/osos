@@ -63,10 +63,12 @@ class BrowserBoundary(SignupFixture):
 
     def test_origin_precedes_route_dispatch(self):
         forms = ("report", "safety", "moderation", "projects", "following", "inbox", "assistant",
-                 "propose", "patch-code", "copy", "reports", "contributions")
+                 "propose", "patch-code", "copy", "reports", "contributions",
+                 "latex", "reviewers", "agents", "errors", "notifications")
         routes = [("/account/" + action + "/", FORM) for action in forms]
         routes.extend((path, JSON) for path in ("/api/copy", "/api/follow", "/api/following",
-                                                "/api/comments", "/api/inbox/decide", "/api/first-contributions"))
+                                                "/api/comments", "/api/inbox/decide", "/api/first-contributions",
+                                                "/api/ai-review", "/api/copyupdate"))
         routes.append(("/en/papers/first/changes/1/", FORM))
         routes.extend((path, FORM if path in server.REPORT_FORMS else JSON) for path in server.REPORT_ROUTES)
         for handler, paths in [(self.handler, routes),
@@ -81,17 +83,31 @@ class BrowserBoundary(SignupFixture):
     def test_csrf_is_specific_to_action_and_session(self):
         self.store.cfg["features"].update(project_start=True, following=True, moderation=True, inbox=True,
                                           journeys=True, reader_reports=True, inbox_decisions=True,
-                                          assistant_drafts=True)
+                                          assistant_drafts=True, latex_import=True, mcp_agent=True, reviewers=True)
         _, owner = self.account("maple")
         _, other = self.account("birch")
         nonce = owner.jar[account_ui.CSRF] = identity.secret()
-        for action in ("report", "safety", "projects", "following", "inbox", "assistant", "patch-code", "copy"):
+        for action in ("report", "safety", "projects", "following", "inbox", "assistant", "patch-code", "copy",
+                       "latex", "reviewers", "agents"):
             for session, key in [(owner.session, "logout"), (other.session, action)]:
                 with self.subTest(action=action, proof=key):
                     fields = dict(csrf=account_ui.csrf(nonce, session, key))
                     self.assertEqual(owner.send("/account/"+action+"/", fields)[0], 403)
-        for route in ("/api/follow", "/api/following", "/api/copy"):
+        for route in ("/api/follow", "/api/following", "/api/copy", "/api/ai-review", "/api/copyupdate"):
             self.assertEqual(post(self.handler, route, b"{}", ORIGIN, cookies(owner))[0], 403)
+
+    def test_anonymous_read_boundaries(self):
+        self.store.cfg["features"].update(latex_import=True, reviewers=True, mcp_agent=True)
+        for route in ("/api/copy", "/api/ai-review", "/api/mcp", "/account/agents/",
+                      "/account/latex/?draft=" + "a"*32 + "&download=1", "/account/notifications/"):
+            status, headers, body = self.b.send(route)
+            self.assertIn(status, (303, 401, 403, 404, 405), route)
+            self.assertEqual(headers["Cache-Control"], "no-store")
+            self.assertNotIn("Original words.", body)
+        status, _, guide = self.b.send("/account/reviewers/")
+        self.assertEqual(status, 200)
+        self.assertNotIn("<form", guide)
+        self.assertNotIn("First", guide)
 
     def test_draft_bearer_only_and_strict_body(self):
         aid, secret = auth.issue_agent("First", "Fixture", 4102444800, 1)

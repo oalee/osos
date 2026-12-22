@@ -4,10 +4,13 @@
     people_pages.py DIST    writes /en/people/ and /fa/people/ (P2), one page per person (P3), api/people-of-science.json (P3)
                             and the "People" line on the wiki topic pages (P5).
 
-Data: site/people-of-science.yml (every word of the pages is in its `words`, en and fa), api/people.json (platform members).
-The HTML is the same on every build (no dates, sorted lists). No script is needed to read it.
+The English browser combines public profiles and graph credits with sourced historical work.
+The Farsi timeline and member lists retain their previous layout. Static pages work without scripts.
 """
 import html, json, os, re, shutil, sys
+from copy import deepcopy
+from datetime import date
+import calendar
 from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -18,6 +21,9 @@ import people_index
 import science_profiles
 import time_view
 import profile_work
+from site_search import UNSAFE, BLOCKED
+from scale_live import PERSON_LIMIT as PAGE_SIZE, person_keys
+from say.request_guard import public_record
 import people_of_science as pos  # noqa: E402
 from history_timeline import dg, num, wrap, gap_years, wiki_title, GAP_MIN  # noqa: E402
 
@@ -254,7 +260,17 @@ def profile(lg, d, dist, p, order, probs=(), moments=""):
                 f'<a href="#contributions">{e(label("Contributions"))}</a>'
                 f'<a href="#sources">{e(W["sources"])}</a>'
                 f'<a href="/{lg}/learn/">{e(label("Learn"))}</a></nav>')
-        tail = ""
+        header = people_index.profile_intro(
+            p["name"]["en"], '<p class="lead">' + t(p["added"]) + '</p>',
+            note=lead+also, history=True)
+        body = (header + ('<dl class="pfacts">%s</dl>' % facts if facts else "") +
+                '<section class="psec" id="contributions"><h2>Brought</h2><ol class="pcontrib">' +
+                "".join(cs) + '</ol></section>' + people_index.carries(p.get("ideas", [])) + moments + nk +
+                '<section class="psec" id="sources"><h2>Sources</h2><ul class="plinks">' +
+                "".join("<li>%s</li>" % x for x in src_links(lg, d, p["sources"], latin)) +
+                '</ul></section><p class="pnote">' + e(W["written_by_others"]) + '</p>' + nav)
+        return people_index.document("en", p["name"]["en"], f'/en/people/{p["id"]}/',
+                                     '<div class="people">' + body + '</div>')
     body = ('<p class="crumb"><a href="/%s/people/#science">%s</a></p><h1>%s</h1>%s<p class="lead">%s</p>%s%s'
             '<section class="psec" id="contributions"><h2>%s</h2><ol class="pcontrib">%s</ol></section>%s'
             '<section class="psec" id="sources"><h2>%s</h2><ul class="plinks">%s</ul></section>'
@@ -345,11 +361,197 @@ def science_pages(lg, d, emit, members):
         if slug in reserved or not re.fullmatch("[a-z][a-z0-9-]*", slug):
             raise ValueError("Invalid or reserved science profile")
         tail = f"people/{slug}/"
-        body = (f'<!-- OSOS timeline profile --><p class="crumb"><a href="/{lg}/{time_view.SLUG}/">'
-                f'{e(words["title"])}</a></p><h1>{e(names[lg])}</h1>'
-                f'<p class="pnote">{e(words["draft"])}</p>{sections[slug]}')
+        body = ('<!-- OSOS timeline profile -->' + people_index.profile_intro(
+            names[lg], "", note=f'<p class="pnote">{e(words["draft"])}</p>', history=True) + sections[slug])
         emit(f"/{lg}/{tail}", page(lg, names[lg], words["title"], tail, body, draft=True))
     return sections
+
+
+PEOPLE = "/en/people/"
+ACTIVITIES = ("Brought ideas", "Reviews", "Maintains", "Writes", "Translates", "Codes")
+ROLES = {"reviewer": "Reviews", "maintainer": "Maintains", "author": "Writes",
+         "writer": "Writes", "translator": "Translates", "developer": "Codes", "coder": "Codes"}
+
+
+def public_member(p):
+    return (public_record(p) and not p.get("former") and not BLOCKED.search(p["id"])
+            and not UNSAFE.search(p["id"]) and not UNSAFE.search(p["display_name"])
+            and "@" not in p["display_name"])
+
+
+def projection(members, science, graph):
+    """Project public credits before building either the static or the live browser."""
+    nodes, topics, subjects, successors, works = pos.graph_index(graph)
+    members = [p for p in members if public_member(p)]
+    founder = next((p["display_name"] for p in members if p["id"] == "maintainer"), "the OSOS founder")
+
+    def year(fact):
+        return ytxt("en", science["words"]["en"], fact["year"], fact.get("about"))
+
+    def topic_title(tag):
+        return topics.get(tag, {}).get("title") or tag.replace("-", " ").capitalize()
+
+    def entry(p, title, when, summary, meta, recent, tags, keys, does, periods=(), aliases=()):
+        areas = set()
+        for key in keys:
+            tags.update(subjects.get(key, ()))
+            areas.add(nodes.get(key, {}).get("area"))
+        labels = set()
+        for tag in tags:
+            node = topics.get(tag, {})
+            areas.add(node.get("area"))
+            labels.add(topic_title(tag))
+        areas = sorted(items.AREAS[a]["title"] for a in areas if a in items.AREAS)
+        if when == "now" and areas:
+            meta.append(areas[0])
+        facets = dict(when=[when], type=["agents" if p.get("ai") else "people"],
+                      period=sorted(set(periods)), area=areas, topic=sorted(labels), does=sorted(does))
+        ideas = p.get("ideas", [])
+        for idea in ideas:
+            key = works.get(idea["url"])
+            if children := successors.get(key):
+                idea["further"] = list(children.values())
+        featured = next((i for i in ideas if i.get("further")), None)
+        if featured:
+            area = nodes.get(works.get(featured["url"]), {}).get("area")
+            if area in items.AREAS:
+                meta[-1] = items.AREAS[area]["title"]
+            summary = "Brought “" + featured["title"] + "”"
+        search = " ".join([*aliases, *(i["title"] for i in ideas)])
+        url = PEOPLE + p["id"] + "/"
+        return dict(kind="person", title=title, url=url, summary=summary, meta=" · ".join(filter(None, meta)),
+                    ai=bool(p.get("ai")), facets=facets, recent=recent, search=search,
+                    builds=len(featured["further"]) if featured else 0)
+
+    for p in members:
+        roles = people_index.roles(p)
+        does = {ROLES[r] for r in roles if r in ROLES}
+        if p.get("reviews"):
+            does.add("Reviews")
+        if p.get("ideas"):
+            does.add("Brought ideas")
+        if any(w["kind"] == "accepted" for w in p.get("work", [])):
+            does.add("Writes")
+        if p["id"] == "maintainer" and not p.get("ai"):
+            does.add("Maintains")
+        meta = ["On OSOS"]
+        joined = p.get("joined") or ""
+        if re.fullmatch(r"[0-9]{4}-(0[1-9]|1[0-2])", joined):
+            meta[0] += f" since {calendar.month_abbr[int(joined[5:])]} {joined[:4]}"
+        if p.get("ai"):
+            if p["id"] in ("claude", "codex"):
+                p["run_by"] = p.get("run_by") or founder
+                does.update(("Codes", "Writes"))
+            if not (p.get("run_by") or "").strip() or UNSAFE.search(p["run_by"]) or "@" in p["run_by"]:
+                raise ValueError("A listed AI agent needs a public operator")
+            meta.append("Run by " + p["run_by"])
+        keys = [x["slug"] for x in p.get("projects", [])]
+        keys += [works.get(i["url"]) for i in p.get("ideas", [])]
+        day = p.get("active") or ""
+        # A credited idea has a public origin date even without a Git change.
+        for idea in p.get("ideas", []):
+            node = nodes.get(works.get(idea["url"]), {})
+            dates = [h["date"] for h in node.get("history", []) if h.get("date")]
+            if dates:
+                day = max(day, min(dates))
+        recent = int(date.fromisoformat(day).strftime("%Y%m%d")) if day else None
+        about = people_index.about(p, "en")[0]
+        summary = about[:180]
+        if len(about) > 180:
+            summary += "…"
+        if p.get("work"):
+            latest = max(p["work"], key=lambda w: w["date"])
+            project = next(x for x in p["projects"] if x["slug"] == latest["project"])
+            verb = "Accepted change to" if latest["kind"] == "accepted" else "Commented on"
+            summary = verb + " “" + (project.get("paper") or project)["title"] + "”"
+        yield entry(p, p["display_name"], "now", summary, meta, recent, set(), keys, does,
+                    aliases=[about, p.get("about_fa") or ""])
+
+    for p in science["people"]:
+        if not public_record(p):
+            continue
+        cs = p["contributions"]
+        newest = max(cs, key=lambda c: c["year"])
+        summary = f'{newest["work"]["en"]} ({year(newest)})'
+        tags = {w for c in cs for w in c.get("wiki") or []}
+        # Only an explicit idea reference can connect a historical contribution.
+        p["ideas"] = [dict(title=c["work"]["en"], url=PEOPLE+p["id"]+"/#contributions",
+                            further=list(successors[c["idea"]].values()))
+                      for c in cs if c.get("idea") in successors]
+        aliases = [p["name"]["fa"], *(p.get("also") or []), p["added"]["en"],
+                   *(c["work"]["en"] for c in cs)]
+        meta = [pos.life_dates(p, year)]
+        if newest.get("wiki"):
+            meta.append(topic_title(newest["wiki"][0]))
+        yield entry(p, p["name"]["en"], "history", summary, meta,
+                    newest["year"]*10000, tags, [], {"Brought ideas"},
+                    [pid(period_of(c["year"])) for c in cs], aliases)
+
+
+def person_card(row):
+    title = '<bdi>' + e(row["title"]) + '</bdi>'
+    badge = people_index.badge("AI agent") if row["ai"] else ""
+    link = ""
+    if n := row["builds"]:
+        label = "1 idea builds" if n == 1 else f"{n} ideas build"
+        link = f'<a class="chain" href="{e(row["url"])}#further">→ {label} on it</a>'
+    return (f'<li><div><h2><a href="{e(row["url"])}">{title}</a>{badge}</h2>'
+            f'<span>{e(row["meta"])}</span></div><p dir="auto">{e(row["summary"])}{link}</p></li>')
+
+
+def directory(emit, rows):
+    rows = sorted(rows, key=lambda r: person_keys(r)[0])
+    for i, row in enumerate(rows):
+        row["nameOrder"] = i
+    rows.sort(key=lambda r: person_keys(r)[1])
+    emit(PEOPLE+"rows.json", items.dump(rows))
+
+    def select(name, label, pairs, empty=True):
+        options = '<option value="">All</option>' if empty else ""
+        options += "".join(f'<option value="{e(k)}">{e(v)}</option>' for k, v in pairs)
+        return f'<label>{label}<select name="{name}">{options}</select></label>'
+
+    def choices(key):
+        return sorted({v for r in rows for v in r["facets"][key]})
+
+    periods = [(pid(b), pos.period_label(b, PERIODS)) for b in reversed(PERIODS) if pid(b) in choices("period")]
+    form = ('<form hidden role="search" data-search-ignore autocomplete="off">'
+            '<div class="find"><input type="search" name="q" maxlength="160" dir="auto" '
+            'aria-label="Search people" placeholder="Name, work or topic"><button>Search</button></div>'
+            '<div class="picks"><fieldset><legend>When</legend>'
+            '<label><input type="radio" name="when" value="" checked>All</label>'
+            '<label><input type="radio" name="when" value="now">On OSOS now</label>'
+            '<label><input type="radio" name="when" value="history">In history</label></fieldset>'
+            '<fieldset><legend>Kind</legend><label><input type="checkbox" name="people" checked>People</label>'
+            '<label><input type="checkbox" name="agents" checked>AI agents</label></fieldset></div>'
+            '<div class="facets">' + select("period", "Period", periods) +
+            select("area", "Area", [(v, v) for v in choices("area")]) +
+            select("topic", "Topic", [(v, v) for v in choices("topic")]) +
+            select("does", "Does", [(v, v) for v in ACTIVITIES]) +
+            select("sort", "Sort", [("recent", "Most recent contribution"), ("name", "Name")], False) +
+            '<a href="/en/people/">Reset</a></div></form>')
+
+    def address(n):
+        return PEOPLE if n == 1 else PEOPLE+f"page/{n}/"
+
+    for start in range(0, max(1, len(rows)), PAGE_SIZE):
+        n = start//PAGE_SIZE + 1
+        cards = "".join(person_card(row) for row in rows[start:start+PAGE_SIZE])
+        prev = items.anchor(address(n-1), "Previous") if n > 1 else ""
+        more = items.anchor(address(n+1), "Next") if start+PAGE_SIZE < len(rows) else ""
+        count = f"{start+1}–{min(start+PAGE_SIZE,len(rows))} of {len(rows)}" if rows else "No public profiles yet."
+        body = (f'<section class="people-one" data-page="{n}"><h1 class="ol-h1">People</h1>' +
+                form + '<div class="scope"><span role="status" aria-live="polite" tabindex="-1">' + count +
+                '</span><span>Historical profiles are AI drafts with sources.</span></div>'
+                f'<ol data-search-ignore>{cards}</ol><nav aria-label="People pages">{prev}{more}</nav>'
+                '</section><script defer src="/en/_app/people-directory.js"></script>')
+        # The Farsi timeline has different membership and pagination.
+        emit(address(n), people_index.document("en", "People", PEOPLE, body, n > 1))
+
+    target = PEOPLE + "?type=agents"
+    emit(PEOPLE+"browse/agents/", people_index.document("en", "AI agents", PEOPLE,
+         items.anchor(target, "AI agents"), True).replace("</head>",
+         f'<meta http-equiv="refresh" content="0;url={target}"></head>'))
 
 
 def build(dist):
@@ -358,16 +560,22 @@ def build(dist):
         print("people_pages: FAULTS\n  " + "\n  ".join(errs), file=sys.stderr)
         sys.exit(1)
     d = pos.load()
+    d["people"] = [p for p in d["people"] if public_record(p)]
     os.makedirs(os.path.join(dist, "assets"), exist_ok=True)
     for ext in ("css", "js"):
         shutil.copy(Path(ROOT)/"shell"/f"people.{ext}", Path(dist)/"assets"/f"osos-people.{ext}")
-    for asset in ("items.css", "items.js", "item-browse.js"):
+    for asset in ("items.css", "items.js", "item-browse.js", "people-directory.js"):
         items.write(Path(dist), "/en/_app/"+asset, (Path(ROOT)/"shell"/asset).read_text())
     mem = members(dist)
     profile_work.enrich(dist, mem)
+    graph = Path(dist)/"api/graph-views.json"
+    # English enrichments (agent operator and graph links) must not change Farsi.
+    english = deepcopy(mem)
+    rows = list(projection(english, d, json.loads(graph.read_text()) if graph.is_file() else {}))
     order = [p["id"] for p in sorted(d["people"], key=lambda q: (q["year"], q["id"]))]
     n = 0
     probs = problems()
+    english_pages = set()
     for lg in ("en", "fa"):
         base = os.path.join(dist, lg, "people")
         os.makedirs(base, exist_ok=True)
@@ -389,27 +597,48 @@ def build(dist):
             if url.endswith("/"):
                 target = target/"index.html"
                 n += 1
+                if lg == "en":
+                    english_pages.add(url)
+                else:
+                    text = english_alternate(url, text, english_pages)
             old.discard(target)
             items.write(Path(dist), url, text)
 
         sections = science_pages(lg, d, emit, mem)
-        for member in mem:
+        for member in (english if lg == "en" else mem):
             handle = member["id"]
             if not re.fullmatch(r"[a-z][a-z0-9-]*", handle) or handle in order:
                 raise ValueError("Invalid or reserved member handle")
+            if lg == "en" and not public_member(member):
+                if (member.get("listed") is False and not member.get("ai")
+                        and public_member(dict(member, listed=True))):
+                    url = PEOPLE + handle + "/"
+                    emit(url, people_index.document("en", "A contributor", url,
+                         '<h1>A contributor</h1><p>This profile is no longer listed.</p>' +
+                         items.anchor(PEOPLE, "People"), True))
+                continue
             people_index.member_profile(lg, member, emit)
-        people_index.directory(emit, lg, mem, d, timeline(lg, d))
+        if lg == "en":
+            directory(emit, rows)
+        else:
+            people_index.directory(emit, lg, mem, d, timeline(lg, d))
+        for p in d["people"]:
+            emit(f'/{lg}/people/{p["id"]}/', profile(lg, d, dist, p, order, probs, sections.get(p["id"], "")))
         for path in old:
             if path.is_file() and not path.is_symlink():
                 path.unlink()
-        for p in d["people"]:
-            os.makedirs(os.path.join(base, p["id"]), exist_ok=True)
-            open(os.path.join(base, p["id"], "index.html"), "w", encoding="utf-8").write(profile(lg, d, dist, p, order, probs, sections.get(p["id"], "")))
-            n += 1
     api(dist, d)
     nw = wiki_lines(dist, d)
     search_entries(dist, d)
     print("people_pages: %d pages, People line on %d wiki pages" % (n, nw))
+
+
+def english_alternate(url, text, english_pages):
+    """Keep matching member views, falling back to the unified directory."""
+    mirror = "/en/" + url[4:]
+    if mirror in english_pages:
+        return text
+    return text.replace(f'hreflang="en" href="{mirror}"', f'hreflang="en" href="{PEOPLE}"', 1)
 
 
 if __name__ == "__main__":

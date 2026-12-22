@@ -115,9 +115,17 @@ class People(unittest.TestCase):
                 return BeautifulSoup((base/route/"index.html").read_text(), "html.parser")
             page = html()
             self.assertEqual(page.html["dir"], "rtl" if lang == "fa" else "ltr")
-            self.assertEqual(page.select_one("[data-tab][aria-current]")["data-tab"], "active")
-            self.assertEqual(len(page.select(".item-row")), 50)
-            self.assertEqual(len(page.select("#science .prow")), len(people_pages.flat(people_pages.pos.load())))
+            if lang == "en":
+                self.assertEqual(len(page.select(".people-one ol li")), 20)
+                self.assertEqual(len(html("page/50").select("ol li")), 20)
+                self.assertEqual(len(json.loads((base/"rows.json").read_text())),
+                                 1001 + len(people_pages.pos.load()["people"]))
+                self.assertIn("type=agents", str(html("browse/agents")))
+                self.assertNotIn("Unlisted Pen", html("secret").text)
+            else:
+                self.assertEqual(page.select_one("[data-tab][aria-current]")["data-tab"], "active")
+                self.assertEqual(len(page.select(".item-row")), 50)
+                self.assertEqual(len(page.select("#science .prow")), len(people_pages.flat(people_pages.pos.load())))
             self.assertNotIn("Synthetic Pen", str(page))
             self.assertNotIn("Unlisted Pen", page.text)
             self.assertTrue(html("secret").select_one('meta[content=noindex]'))
@@ -125,19 +133,24 @@ class People(unittest.TestCase):
             self.assertFalse((base/"sample/index.html").exists())
             self.assertTrue(html("robot").select_one(".initial.ai"))
             self.assertIn("Example model", html("robot").text)
-            self.assertIn("Draft Helper", html("browse/agents").select_one(".item-list").text)
-            self.assertNotIn("Draft Helper", page.select_one(".item-list").text)
+            if lang == "fa":
+                self.assertIn("Draft Helper", html("browse/agents").select_one(".item-list").text)
+                self.assertNotIn("Draft Helper", page.select_one(".item-list").text)
             self.assertNotIn("Synthetic Pen", str(site_search.page(base/"index.html", f"/{lang}/people/", lang)))
             for key in ("secret", "former", "blind"):
-                self.assertIsNone(site_search.page(base/key/"index.html", f"/{lang}/people/{key}/", lang))
-            config = json.loads((base/"labels.json").read_text())
-            self.assertEqual(config["totals"], dict(active=101, all=1000, reviewers=500, new=40))
-            self.assertEqual(set(config["sort"]), {"active", "new", "name"})
-            self.assertEqual(config["facets"]["all"]["lang"], dict(en=500, fa=500))
-            self.assertEqual(len(html("browse/tab/all/page/20").select(".item-row")), 50)
-            self.assertEqual(len(html("browse/lang/fa/all/page/10").select(".item-row")), 50)
-            self.assertEqual(len(html("browse/role/reviewer/all").select(".item-row")), 50)
-            self.assertTrue(html("browse/filters").select_one('a[href*="/project/lake/"]'))
+                if lang == "en" and key == "former":
+                    self.assertFalse((base/key/"index.html").exists())
+                else:
+                    self.assertIsNone(site_search.page(base/key/"index.html", f"/{lang}/people/{key}/", lang))
+            if lang == "fa":
+                config = json.loads((base/"labels.json").read_text())
+                self.assertEqual(config["totals"], dict(active=101, all=1000, reviewers=500, new=40))
+                self.assertEqual(set(config["sort"]), {"active", "new", "name"})
+                self.assertEqual(config["facets"]["all"]["lang"], dict(en=500, fa=500))
+                self.assertEqual(len(html("browse/tab/all/page/20").select(".item-row")), 50)
+                self.assertEqual(len(html("browse/lang/fa/all/page/10").select(".item-row")), 50)
+                self.assertEqual(len(html("browse/role/reviewer/all").select(".item-row")), 50)
+                self.assertTrue(html("browse/filters").select_one('a[href*="/project/lake/"]'))
             pen = base/"reader0000"
             self.assertEqual(len(html("reader0000").select(".item-row")), 10)
             totals = json.loads((pen/"labels.json").read_text())["totals"]
@@ -151,6 +164,9 @@ class People(unittest.TestCase):
             self.assertFalse((pen/"browse/tab/comments/page/101").exists())
             self.assertLess(len(gzip.compress((base/"index.html").read_bytes())), 200000)
             for path in (base/"rows.json", pen/"rows.json", base/"blind/index.html", base/"labels.json"):
+                if lang == "en" and path == base/"labels.json":
+                    self.assertFalse(path.exists())
+                    continue
                 self.assertNotRegex(path.read_text(), r"sealed|Blind manuscript|Unlisted Pen|Synthetic Pen|"
                                                       r"Secret subject|I-999|C-456|/tmp/|uab123abc|Private thread|/home/")
         # Reuse the same DIST. Remove a profile and unlist another, retiring its previous filters/pages.
@@ -164,6 +180,9 @@ class People(unittest.TestCase):
             self.assertNotIn("reader0001", (base/"rows.json").read_text())
             self.assertNotIn("reader0001", (base/"index.html").read_text())
             self.assertFalse((base/"browse/tab/all/page/20/index.html").exists())
+            if lang == "en":
+                self.assertFalse((base/"page/50/index.html").exists())
+                continue
             self.assertEqual(json.loads((base/"labels.json").read_text())["defaultTab"], "all")
 
 

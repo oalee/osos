@@ -135,7 +135,7 @@ function build(slug, id) {
     .replace(/<th( |>)/g, '<th scope="col"$1');
   // a same-page link whose target does not exist (e.g. the label sec:snap is not defined in the paper) becomes plain text, not a dead link; the wording is unchanged
   const have = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
-  html = html.replace(/<a(?: class="[^"]*")? href="#([^"]+)" data-local="1">([\s\S]*?)<\/a>/g, (m, x, t) => (have.has(x) ? m : (stats.deadLocal = (stats.deadLocal || 0) + 1, t)));
+  html = html.replace(/<a(?: class="[^"]*")? href="#([^"]+)" data-local="1">([\s\S]*?)<\/a>/g, (m, x, t) => (have.has(x) ? m : (stats.deadLocal = (stats.deadLocal || 0) + 1, `<span data-missing-link>${t}</span>`)));
   html = numberParagraphs(html, id);
   fs.writeFileSync(path.join(APP, 'doc', id + '.html'), html);
   TITLES[id] = (j.frontmatter && j.frontmatter.title) || id;
@@ -157,6 +157,14 @@ if (unknownTypes.size) console.log('unknown node types', [...unknownTypes]);
     h = h.replace(/<nav class="toc"[\s\S]*?<\/nav>/, '').replace(/<details class="sec"([^>]*?)( open)?>/g, '<details class="sec"$1 open>')
       .replace(/ href="#\/osos\/([^"]+)" data-col="[^"]*" data-anchor="([^"]*)"/g, (_, c, a) => ` href="#${a ? `d-${c}-${a}` : 'ch' + (CH[c] || c)}"`)
       .replace(/ data-local="1"/g, '');
+    // Number public print locations without copying manuscript labels into task URLs.
+    const counts = { image: 0, reference: 0, link: 0 };
+    h = h.replace(/<img |<li id="[^"]+-ref-[^"]+">|<span data-missing-link>/g, tag => {
+      const kind = tag.startsWith('<img') ? 'image' : tag.startsWith('<li') ? 'reference' : 'link';
+      const anchor = `place-${CH[id]}-${kind}-${++counts[kind]}`;
+      if (kind === 'reference') return tag + `<span id="${anchor}"></span>`;
+      return tag.replace(' ', ` id="${anchor}" `);
+    });
     const t = TITLES[id] || id;
     return `<section class="chapter" id="ch${CH[id]}"><h2>${esc(t)}</h2>${h}</section>`;
   }).join('\n');

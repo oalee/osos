@@ -80,7 +80,10 @@ class Pages(unittest.TestCase):
             base = self.dist / lang / "people"
             index = (base / "index.html").read_text()
             self.assertIn(f'/{lang}/people/example-pen/', index)
-            self.assertIn('account-badge', index)
+            if lang == 'fa':
+                self.assertIn('account-badge', index)
+            else:
+                self.assertIn('people-one', index)
             page = (base / "example-pen/index.html").read_text()
             self.assertNotIn("<strong lang=\"en\" dir=\"ltr\">TEST", page)
             self.assertIn("Writing &amp; reading" if lang == "en" else "مطالعه", page)

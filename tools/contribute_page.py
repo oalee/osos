@@ -20,11 +20,10 @@ def read(name):
     return yaml.safe_load((ROOT / 'site' / name).read_text())
 
 
-def paper_cards(entries, t, steps, fmt):
+def paper_cards(entries, t, fmt):
     projects = {p['slug']: p for p in read('map/graph.yml')['projects']}
     legacy = read('map/papers.yml')
     cards = []
-    opened = False
     for item in entries:
         slug = item['slug']
         paper = legacy.get(slug) or read(f'projects/{slug}/paper.yml')
@@ -36,19 +35,14 @@ def paper_cards(entries, t, steps, fmt):
             body = f"""<p>{fmt(w['off'])}</p>
                 <a href="{escape(url)}">{fmt(w['read'])}</a>
                 <a href="/en/{escape(method)}/">{fmt(w['method'])}</a>"""
-        elif item['track'] == 'open':
-            opened = True
-            proposal = ''
-            if t['door'].get('copy_start') and url == notes.PAPER:
-                proposal = (f'<p>{fmt(t["paper"]["propose"])}</p>'
-                            f'<a class="paper-copy" href="{escape(url)}#paper-bar">{fmt(t["paper"]["start_copy"])}</a>')
-            body = f"""{proposal}<strong>{fmt(t['paper']['open_now'])}</strong>
-                <a href="{escape(url)}">{fmt(t['paper']['read'])}</a>{steps('paper')}"""
+        elif item['track'] == 'open' and url == notes.PAPER:
+            # The open paper already has its own entry at the top.
+            continue
         else:
             raise ValueError('Unknown contribution track')
         cards.append(f"""<article data-paper="{escape(slug)}"><h3>{fmt(title)}</h3>
             <p>{fmt(paper['status'])}</p>{body}</article>""")
-    return ('' if opened else f"<p>{fmt(t['paper']['none'])}</p>") + ''.join(cards)
+    return ''.join(cards)
 
 
 def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False, kinds=(), skills=(), writer=False, counts=None, selected=None, room=False, guide=False, pauses=None, editor=None):
@@ -69,11 +63,14 @@ def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False
         slug = notes.PAPER.rstrip('/').rsplit('/', 1)[-1]
         show_copy = signup and slug in eligible and any(
             p['track'] == 'open' and p['slug'] == slug for p in cfg['papers'])
-        guest = t['form']['guest'] if signup else access['invite']
-        t = dict(t, form=dict(t['form'], guest=guest + ' ' + access['limit']),
-                 door=dict(t['door'], membership=access['open' if signup else 'invite'],
-                           copy_start=paper_workspace.copy_url(slug, lang) if show_copy else '',
-                           private=access['copies' if copies else 'restricted']))
+        private = access['copies' if copies else 'restricted']
+        if copies and not eligible:
+            private = t['paper']['none']
+        t = dict(t, door=dict(t['door'], h1=t['door']['h1'].format(paper=read(f'projects/{slug}/paper.yml')['title']),
+                              code_intake=notes.platform_enabled(editor, notes.settings(None)),
+                              membership=access['open' if signup else 'invite'],
+                              copy_start=paper_workspace.copy_url(slug, lang) if show_copy else '',
+                              private=private if cfg['papers'] else t['paper']['none']))
     links = {k: escape(v.format(lang=lang)) for k, v in cfg['links'].items()}
     number = str(days).translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')) if fa else str(days)
 
@@ -117,8 +114,7 @@ def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False
         primary = f"""<h3>{fmt(track['where_h'])}</h3>{resources(track['where'])}
             {'' if has_questions else fmt(track['none'])}{steps(first)}<p>{fmt(track['safe'])}</p>"""
     else:
-        primary = (f'<a href="#participation">{fmt(t["reading"]["current"])}</a>'
-                   + paper_cards(cfg['papers'], t, steps, fmt))
+        primary = paper_cards(cfg['papers'], t, fmt)
     platform, credit, leave, form = (t[k] for k in ('platform', 'credit', 'leave', 'form'))
     rule = platform['decide']
     areas = ''.join(f"""<li><strong>{fmt(a['name'])}</strong> {fmt(a['text'])}</li>"""
@@ -137,15 +133,36 @@ def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False
     if pilot:
         plain += f'<a href="/account/errors/">{fmt(t["paper"]["member_status"])}</a>'
     elif reports and not fa and not kinds:
-        plain += '<a href="/edit/api/reader-reports/form">Report an error on the open science paper</a>'
+        plain += '<a href="/edit/api/reader-reports/form">Report an error on the paper</a>'
     errors = ''.join(f'<span data-error="{k}">{fmt(v)}</span>' for k, v in form['errors'].items())
-    router = door.render(t, lang, days, kinds, skills, writer, counts, selected, pauses)
-    if fa and room:
-        router += '<p><a href="/edit/?lang=fa&amp;paper=farsi-texts">این پاسخ را بهتر کنید</a> · متن‌های سادهٔ فارسی، با دعوت</p>'
-    if guide:
-        router += f'<p><a href="/{lang}/contribute/git/">{git_guide.TITLE[lang]}</a></p>'
     invitation = '<p>' + fmt(t['door']['invitation']) + '</p>' if 'invitation' in t['door'] else ''
-    content = f"""<details id="growth"><summary>{t['door']['grow']}</summary>
+    offers = "".join(
+        f'<p><a href="{escape(door.context(lang, kind, "", kinds))}">{escape(t["forms"]["research"][kind])}</a></p>'
+        for kind in ("resources", "mediated", "data") if not fa and kind in kinds)
+    extra = ''
+    if not fa:
+        # Closed doors stay collapsed under "Not open yet", with their information kept in the HTML.
+        extra = f"""<div class="guide-index"><nav>{nav}</nav></div>
+<div>{plain}</div>
+{primary}
+{steps('paper')}
+<section id="platform"><h2>{fmt(platform['h'])}</h2><p>{fmt(platform['intro'])}</p>
+<h3>{fmt(platform['areas_h'])}</h3><ul class="areas">{areas}</ul>
+<h3>{fmt(platform['dev_h'])}</h3>{resources(platform['dev'])}
+{'' if has_tasks else fmt(platform['tasks_none'])}<p>{fmt(platform['licence'])}</p>{steps('platform')}
+<aside><strong>{fmt(rule['proposed'])}</strong><h3>{fmt(rule['h'])}</h3>
+{listing(rule['steps'], 'ol')}<a href="{links['contributing']}">{fmt(rule['more'])}</a></aside></section>
+<section id="ask"><h2>{fmt(form['h'])}</h2>{invitation}{offers}<div data-join>
+<h3>{fmt(form['off_h'])}</h3><p>{fmt(form['off'])}</p>
+<h3>{fmt(form['off_today_h'])}</h3>{listing(form['off_today'])}
+<a href="{links['decision_open']}">{fmt(form['off_why'])}</a></div>
+<template id="join-errors">{errors}</template><div role="status"></div></section>"""
+        content = f"""<details id="safety"><summary>{fmt(t['door']['safe_link'])}</summary>
+<p>{fmt(t['safety'])}</p><h2 id="leave">{fmt(leave['h'])}</h2>{listing(leave['items'])}</details>
+<a id="credit" href="{links['rules']}">{fmt(credit['rules_link'])}</a>
+<a href="{links['conduct']}">{fmt(t['rules_note'])}</a>"""
+    else:
+        content = f"""<details id="growth"><summary>{t['door']['grow']}</summary>
 <div class="guide-index"><nav>{nav}</nav></div>
 <section id="today"><h2>{fmt(t['today']['h'])}</h2><p>{fmt(t['today']['notes' if kinds else 'on' if join else 'off'])}</p>
 <a href="/{lang}/contribute/status/">{fmt(t['status']['check'])}</a> {plain}</section>
@@ -164,12 +181,17 @@ def page(cfg, lang, days, has_questions, has_tasks, *, join=False, reports=False
 <section id="credit"><h2>{fmt(credit['h'])}</h2>{listing(credit['items'])}<p>{fmt(credit['none'])}</p></section>
 <section id="leave"><h2>{fmt(leave['h'])}</h2>{listing(leave['items'])}
 <a href="{links['rules']}">{fmt(credit['rules_link'])}</a></section>
-<section id="ask"><h2>{fmt(form['h'])}</h2>{invitation}<div data-join>
+<section id="ask"><h2>{fmt(form['h'])}</h2>{invitation}{offers}<div data-join>
 <h3>{fmt(form['off_h'])}</h3><p>{fmt(form['off'])} {fmt(form['guest'])}</p>
 <h3>{fmt(form['off_today_h'])}</h3>{listing(form['off_today'])}
 <a href="{links['decision_open']}">{fmt(form['off_why'])}</a></div>
 <template id="join-errors">{errors}</template><div role="status"></div>
 <a href="{links['conduct']}">{fmt(t['rules_note'])}</a></section>"""
+    router = door.render(t, lang, days, kinds, skills, writer, counts, selected, pauses, extra=extra)
+    if fa and room:
+        router += '<p><a href="/edit/?lang=fa&amp;paper=farsi-texts">این پاسخ را بهتر کنید</a> · متن‌های سادهٔ فارسی، با دعوت</p>'
+    if guide:
+        router += f'<p><a href="/{lang}/contribute/git/">{git_guide.TITLE[lang]}</a></p>'
     font = '<link rel="stylesheet" href="/assets/vazirmatn.css">' if fa else ''
     return f"""<!doctype html>
 <html lang="{lang}" dir="{direction}"><head><meta charset="utf-8">

@@ -48,11 +48,20 @@ def path(dist, url):
     return dist / url.strip('/') / 'index.html'
 
 
+READER_CSS = CSS.replace('papers.css', 'paper-reading.css')
+
+
+def stylesheet(contents):
+    return READER_CSS if 'src="/en/_app/paper.js"' in contents else CSS
+
+
 def insert(file, contents):
     """Keep the original reader, Q&A and project content. Replace only this hook's block."""
     html = re.sub(START + '.*?' + END, '', file.read_text(), flags=re.S)
+    html = html.replace(READER_CSS, CSS)
     if CSS not in html:
         html = html.replace('</head>', CSS + '</head>', 1)
+    html = html.replace(CSS, stylesheet(contents), 1)
     main = re.search(r'<main\b[^>]*>', html)
     if not main:
         raise ValueError(f'No main element in {file}')
@@ -73,7 +82,7 @@ def page(dist, url, title, contents):
     lang, direction = ('fa', 'rtl') if url.startswith('/fa/') else ('en', 'ltr')
     file.write_text(f'''<!doctype html><html lang="{lang}" dir="{direction}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)} · OSOS</title>{CSS}
+<title>{esc(title)} · OSOS</title>{stylesheet(contents)}
 <script>try{{if(localStorage.getItem('osos.theme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
 </head><body class="rp-page"><main id="main" class="rp" data-pagefind-body>{contents}</main></body></html>''')
 
@@ -295,12 +304,15 @@ def participation_note(url):
             f'{link("/en/contribute/#participation", READING["current"])}</p>')
 
 
-def hub(dist, slug, p, lang, videos, allowed, article="", changes=False):
+def hub(dist, slug, p, lang, videos, allowed, article="", changes=False, back=""):
     fa = lang == 'fa'
 
     def tr(en, persian):
         return persian if fa else en
 
+    reader = '' if fa else (
+        f'<script defer src="/en/_app/paper.js" data-jump="{esc(READING["jump"])}" '
+        f'data-sections="{esc(READING["contents"])}" data-progress="{esc(READING["progress"])}"></script>')
     other = tr('fa', 'en')
     twin = p['url'].replace('/en/', f'/{other}/')
     rows = []
@@ -416,23 +428,31 @@ def hub(dist, slug, p, lang, videos, allowed, article="", changes=False):
         target = '#s-abstract' if 'id="s-abstract"' in article else '#reading'
         return f'''<section class="rp-hub" lang="en" dir="ltr">
 <link rel="stylesheet" href="/en/_app/paper-versions.css">
+<div id="paper-summary"><p class="rp-abstract" id="p-summary-1"><strong>{esc(READING['claims'])}</strong> {esc(READING['claim'])}</p></div>
+<div id="paper-bar" data-paper="{esc(slug)}"><a class="rp-contribute" href="{improve}">{esc(READING['access'])}</a></div>
+<details class="rp-about"><summary>{esc(READING['about'])}</summary>
+{back}
 <nav class="rp-work" {feed} aria-label="Paper">
 <a data-tab="read" aria-current="page" href="{target}">{esc(READING['read'])}</a>
 {lay}
-<details class="rp-contents"><summary>{esc(READING['contents'])}</summary><ol>{contents}</ol></details>
 <details class="rp-activity"><summary>{esc(READING['activity'])}</summary>
 <div>{activity}<a data-tab="versions" href="#paper-versions">{esc(READING['editions'])}</a></div></details>
 </nav>
 <div id="paper-versions"><span data-pdf="{pdf}">{esc(READING['untagged'])}</span></div>
 <p class="rp-editions">{esc(READING['citation_help'])}</p>
-<div id="paper-summary"><p class="rp-abstract" id="p-summary-1"><strong>In short</strong> {esc(p['summary'])}</p></div>
 <div class="rp-explore">
 <details class="rp-more"><summary>{esc(READING['formats'])}</summary>
 {chooser}</details>
 {follow}{twin_link}{accepted.removeprefix(' · ')}</div>
-<div id="paper-bar" data-paper="{esc(slug)}"><a class="rp-contribute" href="{improve}">{esc(READING['access'])}</a></div>
 {participation_note(p['url'])}
-</section><script defer src="/en/_app/papers.js"></script>'''
+<p>{esc(p['summary'])}</p>
+<!--paper-context-->
+</details>
+</section>{reader}
+<nav class="read-strip" aria-label="{esc(READING['contents'])}">
+<details class="rp-contents"><summary>{esc(READING['contents'])}</summary><ol>{contents}</ol></details>
+<progress hidden max="100" aria-label="{esc(READING['progress'])}"></progress></nav>
+<script defer src="/en/_app/papers.js"></script>'''
     return f'''<div id="paper-bar" data-paper="{esc(slug)}"><a class="rp-contribute" href="{improve}">{esc(entry['entry']['paper_bar'])}</a></div>
 <section class="rp-hub" lang="{lang}" dir="{tr('ltr','rtl')}">
 <link rel="stylesheet" href="/en/_app/paper-versions.css">
@@ -446,11 +466,11 @@ def hub(dist, slug, p, lang, videos, allowed, article="", changes=False):
 {twin_link} · {link(text_url, text_label)}{accepted}{draft}
 <!-- citation -->
 {follow}
-<div id="paper-summary"><p class="rp-links" id="p-summary-1"><strong>{tr('In short','خلاصه')}</strong><br>{esc(p[tr('summary','summary_fa')])}</p></div>
+<div id="paper-summary"><p class="rp-links" id="p-summary-1"><strong>{tr(READING['claims'],'خلاصه')}</strong><br>{esc(p[tr('summary','summary_fa')])}</p></div>
 {notice}
 <details class="rp-more"><summary>{tr('More ways to explore this paper','راه‌های دیگر برای آشنایی با مقاله')}</summary>
 {chooser}
-<p class="rp-meta">{note}</p></details></section>
+<p class="rp-meta">{note}</p></details></section>{reader}
 <script defer src="/en/_app/papers.js"></script>'''
 
 
@@ -524,6 +544,9 @@ def build(dist):
     doors = json.loads(doors_file.read_text())
     doors['search'] = [r for r in doors['search'] if r['k'] not in ('paper', 'research-question')]
     shutil.copyfile(ROOT/'shell/papers.css', dist/'en/_app/papers.css')
+    # One stylesheet on the English reader. Keep chapter controls off the index.
+    (dist/'en/_app/paper-reading.css').write_text('\n'.join(
+        (ROOT/'shell'/name).read_text() for name in ('papers.css', 'paper.css')))
     for slug, paper in records.items():
         project = projects[slug]
         if slug == 'wlf-propaganda' and (
@@ -576,6 +599,7 @@ def build(dist):
         intro = nav(study, project, 'Study')
         prefix = tabs(None)
         fa_prefix = link('/fa/papers/', 'مقاله‌ها')
+        back = ''
         article = history_assets = fa_reading = review = ''
         if 'source' in p:
             text = strip_marks(source.read_text())
@@ -584,10 +608,10 @@ def build(dist):
                 from paper_versions import split_front
                 head, _ = split_front(text)
                 review = review_line(p, head.get('options', {}).get('provenance', {}))
-                info = (f'<div class="rp-back">{link("/en/papers/", READING["papers"])}'
+                back = (f'<div class="rp-back">{link("/en/papers/", READING["papers"])}'
                         f'{link("/en/projects/", READING["projects"])}{link("/en/questions/", READING["questions"])}'
                         f'<p class="rp-type">{esc(p["type"])}</p></div>')
-                prefix = ''
+                prefix = info = ''
             if source.suffix.lower() in ('.md', '.markdown'):
                 import paper_history
                 history_assets = paper_history.build(ROOT, dist, source, p, url)
@@ -600,7 +624,7 @@ def build(dist):
             if source.is_file():
                 import paper_history
                 history_assets = paper_history.build(ROOT, dist, source, p, url, paper_history.myst_snapshot)
-        en_hub = hub(dist, slug, p, 'en', videos, allowed, article, bool(history_assets))
+        en_hub = hub(dist, slug, p, 'en', videos, allowed, article, bool(history_assets), back)
         fa_hub = hub(dist, slug, p, 'fa', videos, allowed, changes=bool(history_assets))
         cards.append(paper_card(slug, p, 'en', review=review))
         fa_cards.append(paper_card(slug, p, 'fa', summary_link))
@@ -613,6 +637,11 @@ def build(dist):
                 if f'id="s-{item["section"]}"' not in article:
                     raise ValueError(f'Missing section for {item["slug"]}')
             article = paragraph_actions(article, url)
+            if url == notes.PAPER:
+                preface, heading, body = article.partition('<h2 id="s-abstract">')
+                if heading and preface.strip():
+                    article = (f'<details class="rp-preface"><summary>{esc(READING["notes"])}</summary>'
+                               f'{preface}</details>{heading}{body}')
             assets = (link(url+p['source'], 'Manuscript')+' · '+link(p['git'],'Source files')+
                       ' · '+link('#revisions','Revisions'))
             page(dist, url, title, prefix+history_assets+f'<article class="rp-paper">{info}<h1>{esc(title)}</h1>'+

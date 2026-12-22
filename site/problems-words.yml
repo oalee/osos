@@ -141,7 +141,7 @@ en:
     delivered_none: "This project has no results listed yet."
     delivered_some: "Results listed · {n}. A person has read and approved {k}."
     video: Video series
-    owner_role: "The person who runs OSOS"
+    owner_role: "The founder"
     not_set: "not set yet"
     answer_none: "No answer yet. The person responsible will explain their choice of {words}."
     or: or

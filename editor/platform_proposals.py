@@ -1,5 +1,6 @@
 """Private account proposals for platform code. No host execution."""
 from html import escape
+from datetime import datetime
 import base64
 import hmac
 import json
@@ -189,7 +190,42 @@ def confirm(data, user, nonce, session):
     return patch_mail.values(user, title, why, changes)
 
 
-def view(request, user, lang, number, query):
+def release_label(cfg, outcome):
+    """Only the owner can pin a delivered code decision to a promoted release."""
+    if outcome.get('kind') != 'code' or outcome.get('state') not in ('accepted', 'published'):
+        return ''
+    pins = cfg.get('code_releases')
+    key = outcome.get('id')
+    stamp = pins.get(key) if isinstance(pins, dict) and isinstance(key, str) else None
+    if isinstance(stamp, str) and re.fullmatch(r'[0-9]{8}-[0-9]{6}', stamp):
+        try:
+            released = datetime.strptime(stamp, '%Y%m%d-%H%M%S')
+            decided = datetime.strptime(outcome['date'], '%Y-%m-%d')
+            if decided <= released <= datetime.now():
+                return 'Live since release ' + stamp
+        except (KeyError, TypeError, ValueError):
+            pass
+    return 'Release unconfirmed'
+
+
+def account_statuses(cfg, pages):
+    """One locked snapshot for the signed-in person's latest code rounds."""
+    if not pages or not features.enabled(cfg, 'release_status'):
+        return {}
+    path = Path(join_requests.DEFAULT_PENDING)
+    keys = {key for _, key in pages}
+    try:
+        with notes.locked(path) as rows:
+            # A returned or reopened patch takes precedence over any older decision.
+            keys.difference_update(r.get('receipt_hash') for r in rows)
+            outcomes = receipts.latest_outcomes(path, keys)
+        return {key: release_label(cfg, outcome) for key, outcome in outcomes.items()}
+    except (OSError, ValueError, TypeError, AttributeError):
+        # A missing or unreadable queue must not block account access.
+        return {}
+
+
+def view(request, user, lang, number, query, cfg):
     with accounts.connect() as db:
         info = db.execute('SELECT uid,receipt_hash,round FROM patch_pages WHERE number=?', (number,)).fetchone()
     if not info or (info[0] != user['id'] and not (decisions.global_author(user) and decisions.human_session(user))):
@@ -208,7 +244,10 @@ def view(request, user, lang, number, query):
     if query.get('download') == ['1'] and not result:
         return request.send(200, patch_mail.download(row).encode(), 'application/octet-stream',
                             [('Content-Disposition', 'attachment; filename="change.patch"')])
-    body = proposal_page.render_code(lang, row, query.get('tab', ['changes'])[0], result)
+    release = ''
+    if lang == 'en' and result and features.enabled(cfg, 'release_status'):
+        release = release_label(cfg, result['outcome'])
+    body = proposal_page.render_code(lang, row, query.get('tab', ['changes'])[0], result, release)
     return request.send(200, body.encode(), 'text/html; charset=utf-8', [
         ('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'")])
 
@@ -235,7 +274,7 @@ def page(request, route, cfg):
         if request.command == 'GET':
             match = re.fullmatch('/account/propose/([1-9][0-9]{0,9})/', route.path)
             if match:
-                return view(request, user, lang, int(match[1]), query)
+                return view(request, user, lang, int(match[1]), query, cfg)
             if route.path != '/account/propose/':
                 return request.send(404, {})
             if not re.fullmatch(r'[a-zA-Z0-9_-]{43}', nonce):

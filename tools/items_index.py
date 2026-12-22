@@ -16,7 +16,7 @@ import item_feeds
 import problems
 import translate
 from contribution_door import context as contribution_link, live_kinds, status_page
-from say import discussion
+from say import discussion, project_lineage
 
 ROOT = Path(__file__).resolve().parents[1]
 PO = ROOT / 'locales/fa/LC_MESSAGES'
@@ -60,11 +60,18 @@ def git(*args):
 def dates(paths):
     """Batch single-file records. Compare sections across revisions of the shared ledgers."""
     days = defaultdict(list)
-    for line in git('log', '--format=@%cs', '--name-only', '--', *sorted(paths)).splitlines():
-        if line.startswith('@'):
-            day = line[1:]
-        elif line:
-            days[line].append(day)
+    # Reparenting for the comparison page is not activity on the live list.
+    # Preserve the last content dates at the two former addresses as well.
+    live = {p for p in paths if p.startswith('site/problems/')}
+    for batch, opts in ((paths - live, ()), (live, ('--no-renames', '--diff-filter=AM', '-G',
+                        '^(title|summary|plain|  |facts|layman|stage|owner|answer|knowledge|unknown|proposals|statements)'))):
+        if not batch:
+            continue
+        for line in git('log', '--format=@%cs', '--name-only', *opts, '--', *sorted(batch)).splitlines():
+            if line.startswith('@'):
+                day = line[1:]
+            elif line:
+                days[line].append(day)
     for path in ('site/decisions.md', 'site/explorations.md'):
         previous = {}
         for line in git('log', '--reverse', '--format=%cs %H', '--', path).splitlines():
@@ -188,6 +195,8 @@ def duplicates(rows, detail):
         detail[r['url']]['canonical'] = target
         source = detail[r['url']]
         destination = detail[target['url']]
+        if source.get('merged_record'):
+            destination.setdefault('merged_links', set()).update(x['url'] for x in source['links'])
         destination['links'].extend(source['links'])
         if source.get('proposed'):
             destination.setdefault('proposed',set()).update(source['proposed'])
@@ -210,7 +219,7 @@ def duplicates(rows, detail):
         r['counts']['linked'] = len(d['links'])
 
 
-def collect(dist):
+def collect(dist, scale_rows=None):
     graph = json.loads((dist/'api/graph-views.json').read_text())
     papers = json.loads((dist/'api/papers.json').read_text())
     source = read('site/map/graph.yml')
@@ -232,6 +241,10 @@ def collect(dist):
               for row in approved.get("records", [])}}
     aliases = read('site/item-redirects.yml')
     ds = [read(f) for f in sorted((ROOT/'site/problems').glob('*.yml'))]
+    # The preview owns the new hierarchy. Keep the existing browser on its
+    # original seven rows, including the two addresses that now redirect.
+    canonical = ds
+    ds = problems.live_list(ds)
     problem_areas = {p['id']:p.get('area') for p in ds}
 
     def add(key, kind, obj, url, path, status, summary, title_fa='', summary_fa='',
@@ -297,6 +310,7 @@ def collect(dist):
                            record=raw, same_as=raw.get('same_as'), redirect=aliases.get(uid))
         if any('wlf' in str(value).lower() for value in (key, path, *project, *related)):
             detail[key]['discussion_excluded'] = True
+            rows[key]['discussion_excluded'] = True
         if marks:
             detail[key]['steps'] = {lang:problems.marks(raw,ds,lang=lang) for lang in ('en','fa')}
             messages = problems.messages(uid,False)
@@ -343,18 +357,19 @@ def collect(dist):
             if scope == 'osos' and kind == 'idea':
                 r = {**bank['ideas'].get(r['id'], {}), **r}
             explore = kind == 'exploration'
-            fa = titles.get(r['title'])
+            fa = r.get('title_fa') or titles.get(r['title'])
             if explore:
                 fa = next((v.split('·')[-1].strip() for t,v in tried.items()
                            if t.startswith(r['id']+' ·')), None)
             add(key, kind, n, None, n.get('file') or 'site/decisions.md',
-                r.get('status') or r['outcome'], n.get('sentence') or r['title'], fa,
+                r.get('status') or r['outcome'], n.get('sentence') or r['title'], fa, r.get('sentence_fa'),
                 project=[scope], count=len(answers[key]), record=r,
                 reviewed=r.get('human_reviewed') is True or r.get('reviewed_by_person') is True)
             if scope == 'osos' and r['id'] in bank['ideas']:
                 detail[key]['files'] = [detail[key]['path'],'site/map/ideas.yml']
             detail[key]['why'] = [plain(x) for x in n.get('why', []) if not re.search(r'[/@]|\b[A-Z]-\d', x)]
-    for p in ds:
+
+    def add_problem(p):
         file = ROOT/'site/problems'/(p['id']+'.yml')
         key = 'problem/'+p['id']
         for target in ['proposal/'+x['slug'] for x in p.get('proposals', [])] + ['problem/'+p.get('parent','')]:
@@ -364,13 +379,16 @@ def collect(dist):
             p['stage'], p['summary'], project=[p.get('case')], topics=[problems.topic_id(x) for x in p.get('knowledge', [])],
             reviewed=p.get('human_reviewed') is True,
             credits=['The author'] if p.get('raised_by','').startswith('The author') else [])
+
+    for p in ds:
+        add_problem(p)
     # ideas.py projects the public idea_links.by_idea() results separately
     # from graph edges. Preserve the distinction between suggestions and decisions.
     for a, node in nodes.items():
         for link in node.get('answers_proposed', []):
             if link['state'] not in ('accepted','proposed'):
                 continue
-            b = 'problem/'+link['problem']
+            b = 'problem/'+problems.live_target(a, link['problem'])
             edges[a].add(b)
             edges[b].add(a)
             if link['state'] == 'proposed':
@@ -438,6 +456,16 @@ def collect(dist):
                 if entry and project in projects:
                     reader_entry(entry, project, f'papers/{project}/questions/', 'research/'+research)
 
+    # Collect canonical problem cards separately. Their pages already exist,
+    # but the classic lists and feeds still use the comparison membership.
+    extra = {}
+    if scale_rows is not None:
+        ds = canonical
+        for p in ds:
+            key = 'problem/'+p['id']
+            if key not in rows:
+                add_problem(p)
+                extra[key] = rows.pop(key)
     # The graph's objective has a bilingual reader page outside the item lists.
     targets = rows.copy()
     vision = read('site/vision.yml')
@@ -456,8 +484,17 @@ def collect(dist):
         row.update(created=min(days, default=None), updated=max(days, default=None))
     if any(len({r[k] for r in rows.values()}) != len(rows) for k in ('url','id')):
         raise ValueError('Duplicate public item route')
+    from say import record_structure
+    record_structure.items(rows, detail)
     data = {r['url']:detail[k] for k,r in rows.items()}
     duplicates(rows.values(),data)
+    if scale_rows is not None:
+        for key, row in extra.items():
+            days = history[detail[key]['path']]
+            row.update(created=min(days, default=None), updated=max(days, default=None))
+        current = {'problem/'+p['id'] for p in canonical}
+        scale_rows.extend(r for k,r in rows.items() if not k.startswith('problem/') or k in current)
+        scale_rows.extend(extra.values())
     return list(rows.values()), data
 
 
@@ -482,7 +519,7 @@ def label(lang, value):
         return local(AREAS[value],'title',lang)
     word = LABELS.get(value, value.replace('-', ' ').capitalize() if value.islower() else value)
     if lang != 'fa':
-        return {'Pinned by the steward': 'Pinned by the maintainer',
+        return {'Pinned by the steward': 'Pinned by the founder',
                 'On this device': 'Bookmarks in this browser',
                 'Browse by area': 'Areas'}.get(word, word)
     translations = catalog('items')
@@ -645,6 +682,8 @@ def render_row(r, lang, pinned=False):
     meta.append(f'<span class="row-area">{tr(r["area"])}</span>')
     if r['updated']:
         meta.append(f'<span class="changed">{tr("Changed")} </span><time datetime="{r["updated"]}">{display_day(r["updated"],lang)}</time>')
+    if not fa and r.get('split_into'):
+        info += '<p>'+tr('Split into')+' · '+' · '.join(anchor(u, title) for u, title in r['split_into'])+'</p>'
     pin = '<small>'+tr('Pinned by the steward')+'</small>' if pinned else ''
     return (f'<li class="item-row">{mark(r,lang)}<div>{pin}<h2>{item_link(r,lang)}</h2>'
             f'<p class="item-summary" dir="auto">{summary}</p>'
@@ -758,6 +797,7 @@ def lists(dist, rows, lang, name, totals, preview=False):
     if name=='ideas':
         idea = next((r for r in rows if r['url']==browse_ui.EXAMPLE_IDEA),None)
         example = browse_ui.example(lang,idea)
+    filters = browse_ui.show_filters(lang,name,len(rows))
     intro = browse_ui.static_guide(lang,name,rows,choices,has_example=bool(example))
     finder = browse_ui.finder(lang,name) if has_rows else ''
     footer = ''
@@ -794,8 +834,8 @@ def lists(dist, rows, lang, name, totals, preview=False):
     if name=='problems':
         cfg['requests'] = {gap:dict(need=need_label(gap,lang),access=tr(eligibility(gap))) for gap in NEEDS}
     cfg['counts'] = {}
-    tools = ''
-    if has_rows:
+    tools = '<div id="chips"></div>' if has_rows else ''
+    if has_rows and filters:
         tools = browse_ui.filters(lang,choices,base,base+'?map=1')
         tools += f'<a class="browse" href="{directory}">{tr("All filters" if lang == "en" else "Browse by")}</a>'
     by_tab = {k:[] for k in view_tabs}
@@ -838,7 +878,7 @@ def lists(dist, rows, lang, name, totals, preview=False):
         current = params or ({} if tab=='open' else {'tab':tab})
         tabs = ''.join(f'<a data-tab="{k}" href="{links[k]}"'+(' aria-current="page"' if k==tab else '')+
                        ('' if show_tab(k,current_counts) else ' hidden')+f'>{tab_words[k]} <span>{number(current_counts[k],lang)}</span></a>' for k in view_tabs)
-        guide = intro if not current else ''
+        guide = intro if filters and not current else ''
         area,topic = current.get('area',''),current.get('topic','')
         place = choices.get('topic',{}).get(topic,'')
         page_header = header
@@ -872,7 +912,7 @@ def lists(dist, rows, lang, name, totals, preview=False):
                        f'<ol class="item-list" start="{start+1}">{chunk}</ol><div id="paging">'+
                        pages_nav(n,(total+SIZE-1)//SIZE,page,lang)+'</div>'+subscriptions+footer)
             layout = browse_ui.layout(lang,results,guide if not start or topic else '',
-                                      shortcuts if not current and not start else '',bool(area or topic),
+                                      shortcuts if filters and not current and not start else '',bool(area or topic),
                                       example if not current and not start else '')
             body = f'<div data-base="{base}" data-query="{esc(query)}">{page_header}{finder}{layout}</div>'
             mirror = page(n).replace(base,'/'+('en' if lang=='fa' else 'fa')+'/'+name+'/')
@@ -964,6 +1004,13 @@ def item_page(dist,r,d,lang,source,discuss=False):
         return ('<details class="part"'+(' open' if opened else '')+'><summary>'+tr(title)+suffix+
                 '</summary>'+content+'</details>')
     kind = r['kind']
+    record_panel = ''
+    parts = None
+    if lang == 'en' and not d.get('discussion_excluded'):
+        from say import record_pages
+        parts, record_panel = record_pages.released(r['url'], kind, tr)
+        if parts:
+            r = dict(r, title=parts['title'], summary=parts['summary'])
     # Q&A and research templates own the heading and answer before the shared tools.
     slot = '<div id="question-tools">'
     reader_question = lang == 'en' and kind == 'question' and slot in source
@@ -988,6 +1035,12 @@ def item_page(dist,r,d,lang,source,discuss=False):
     stamp = tr(r['review'])+(' · '+credits[0] if credits else '')+' · '+tr('Changed')+' '+display_day(r['updated'],lang)
     head = (back+'<header>'+mark(r,lang)+' '+tr(kind)+' · '+esc(standing(r,lang))+
             f'<h1 class="ol-h1" dir="auto">{esc(title)}</h1><p class="ol-lead" dir="auto">{esc(local(r,"summary",lang))}</p><p>{stamp}</p></header>')
+    if lang == 'en' and d.get('start_project'):
+        head += '<p>' + anchor('/account/projects/?from=' + d['start_project'], tr('Start a project from this')) + '</p>'
+        if d.get('built_on'):
+            head += '<h2>' + tr('Projects built on this') + '</h2><ul>' + ''.join(
+                '<li>' + anchor(path, title) + ' · <bdi>' + esc(by) + '</bdi></li>'
+                for path, title, by in d['built_on']) + '</ul>'
     needs = ''
     gaps = r['needs'] if r['state'] in ('open','active') else []
     for gap in gaps:
@@ -1001,9 +1054,11 @@ def item_page(dist,r,d,lang,source,discuss=False):
     if help_available and (not reader_question or paper_question):
         action = 'unclear' if kind == 'question' else 'error'
         actions += ' ' + anchor(contribute, status_page.words()[lang]['forms']['note']['h'][action])
+    listed = d.get('listed', True)
     if kind in LISTS.values():
-        feed = anchor(f'/{lang}/feeds/{item_feeds.item_name(r)}.atom',tr('By feed')) if item_feeds.eligible(r) else ''
         actions += f' <button hidden data-save-item="{url}" data-label="{esc(title)}"></button>'
+    if kind in LISTS.values() and listed:
+        feed = anchor(f'/{lang}/feeds/{item_feeds.item_name(r)}.atom',tr('By feed')) if item_feeds.eligible(r) else ''
         note = ''
         if lang == 'en':
             note = '<p class="follow-note">'+tr('Your choice is saved in this browser. Check Following on the list for changes.')+'</p>'
@@ -1013,6 +1068,21 @@ def item_page(dist,r,d,lang,source,discuss=False):
     else:
         actions += ' '+anchor(f'/{lang}/feeds/site.atom',label(lang,'Follow site'))
     actions += f' <button class="copy" hidden>{tr("Copy link")}</button></div>'
+    if parts:
+        actions += record_panel
+        if parts['needs']:
+            needs = '<p><strong>'+tr('Needs')+'</strong> '+esc(parts['needs'])+'</p>'+needs
+        if parts['body']:
+            actions += '<p dir="auto">'+esc(parts['body']).replace('\n','<br>')+'</p>'
+        if reader_question:
+            source = re.sub(r'(<h1\b[^>]*>).*?</h1>', lambda m:m[1]+esc(title)+'</h1>', source, count=1, flags=re.S)
+            actions = '<p>'+esc(parts['summary'])+'</p>'+actions
+    if lang == 'en' and kind in ('idea', 'problem', 'question') and not r.get('blind'):
+        from say import record_links
+        if not d.get("discussion_excluded") and not r.get("discussion_excluded"):
+            actions += record_links.more(url, tr)
+        else:
+            actions += record_links.record_maintenance.more(url, tr)
     overview = ''
     if r['counts']['metoo']:
         overview += '<p>'+tr('Me too')+' · '+number(r['counts']['metoo'],lang)+'</p>'
@@ -1035,11 +1105,13 @@ def item_page(dist,r,d,lang,source,discuss=False):
         overview += '</ol>'
     else:
         text = d['body'] if lang=='en' else d.get('body_fa',local(r,'summary',lang))
-        if text and (not source or kind!='question'):
+        if not parts and text and (not source or kind!='question'):
             overview += '<p>'+esc(text)+'</p>'
         for why in d.get('why',[]):
             if why and (lang=='en' or why in catalog('items')):
                 overview += '<p>'+tr(why)+'</p>'
+    if kind == 'idea' and d['record'].get('facts'):
+        overview += problems.idea_evidence(d['record'], lang)
     if d.get('case'):
         overview += anchor(f'/{lang}/projects/{d["case"]}/',label(lang,'Project'))
     if d.get('source'):
@@ -1052,6 +1124,9 @@ def item_page(dist,r,d,lang,source,discuss=False):
         note = '' if o['kind']=='goal' else ' · '+esc(standing(o,lang))
         if o['url'] in d['proposed']:
             note += ' · '+tr('Link proposed by AI')
+        if lang == 'en' and o['url'] in d.get('merged_links', ()):
+            from say.record_structure import provenance
+            note += ' · ' + provenance(tr)
         groups[o['kind']].append('<li>'+tr(o['kind'])+' · '+item_link(o,lang)+
                                  note+'</li>')
     full = ''
@@ -1071,7 +1146,7 @@ def item_page(dist,r,d,lang,source,discuss=False):
     if len(history)>3:
         changes += '<details><summary>'+tr('All changes')+'</summary><ol start="4">'+''.join(history[3:])+'</ol></details>'
     owner = d['record'].get('owner')
-    role = ('Maintainer' if isinstance(owner,dict) and owner.get('named')
+    role = (('The founder' if lang == 'en' else 'Maintainer') if isinstance(owner,dict) and owner.get('named')
             and 'maintainer' in owner.get('role','') else 'Not recorded')
     side = '<dl>'
     area = anchor(area_url, label(lang, r['area'])) if reader_question else tr(r['area'])
@@ -1082,15 +1157,19 @@ def item_page(dist,r,d,lang,source,discuss=False):
             side += f'<dt>{tr(key)}</dt><dd>{value}</dd>'
     side += '</dl>'
     # Keep the existing long reading, its anchors, styles and scripts in place.
-    messages, count = discussion_part(r, '<p>'+tr(DISCUSSION)+'</p>', discuss and not d.get('discussion_excluded'))
+    marker = ' data-member-discussion' if (lang == 'en' and not discuss and discussion.eligible(r)
+            and not d.get('discussion_excluded')) else ''
+    messages, count = discussion_part(r, '<p'+marker+'>'+tr(DISCUSSION)+'</p>', discuss and not d.get('discussion_excluded'))
     context = (section('Discussion',messages,count,True)+
                section('Linked',linked or tr('No linked items'),n)+
                section('People','<p>'+' · '.join(credits)+'</p>' if credits else tr('No public credits'),len(credits))+
-               section('History',changes,len(history)))
+               section('Earlier activity' if parts else 'History',changes,len(history)))
     start = ('<div class="items item-detail">'+head+actions+'<div class="columns"><section><h2>'+tr('Overview')+
              '</h2>'+overview+'</section><aside>'+needs+section('Details',side,opened=True)+'</aside></div></div>')
     import item_browse
-    end = ('<div class="items item-parts">'+item_browse.sideways(lang,r,d.get('siblings',[]),area_url)
+    # Detail-only records have no topic intersections in the live browser.
+    browse_row = r if listed else dict(r, topic=[])
+    end = ('<div class="items item-parts">'+item_browse.sideways(lang,browse_row,d.get('siblings',[]),area_url)
            +context+'</div>')
     if source:
         # Astro emits canonical door links. Plain forms need the server URL
@@ -1120,14 +1199,26 @@ def item_page(dist,r,d,lang,source,discuss=False):
 
 
 def details(dist, rows, detail, discuss=False):
+    from contribution_door import enabled
+    if enabled('project_start'):
+        sources = project_lineage.catalogue(rows, detail)
+        links = project_lineage.backlinks(dist, sources)
+        write(dist, '/api/project-sources.json', dump(sources))
+        for key, source in sources.items():
+            detail[source['url']].update(start_project=key, built_on=links.get(source['url']))
     if discuss:
         write(dist, '/en/_app/discussion.js', (ROOT/'shell/discussion.js').read_text())
+    # The teacher has a canonical detail page even while its older problem
+    # entry represents it in the live lists and feeds.
+    live = problems.live_items(rows)
+    listed = {r['url'] for r in live}
     nearby = defaultdict(list)
-    for r in sorted(rows,key=lambda r:r['updated'] or '',reverse=True):
+    for r in sorted(live,key=lambda r:r['updated'] or '',reverse=True):
         if r['status']!='duplicate':
             nearby[r['kind'],r['area']].append(r)
     for r in rows:
         d = detail[r['url']]
+        d['listed'] = r['url'] in listed
         d['siblings'] = [s for s in nearby[r['kind'],r['area']][:4] if s is not r][:3]
         for lang in r['languages']:
             url = href(r,lang)
@@ -1137,6 +1228,8 @@ def details(dist, rows, detail, discuss=False):
                 source = re.sub(r'<!--items-->.*?<!--/items-->', '',path.read_text(),flags=re.S)
                 if 'class="item-detail"' in source or 'class="items item-detail"' in source:
                     source = ''
+            if r['kind'] == 'problem' and 'http-equiv="refresh"' in source:
+                continue
             if r['kind']!='proposal':
                 if d.get('same_as'):
                     target = d['canonical']
@@ -1152,6 +1245,7 @@ def details(dist, rows, detail, discuss=False):
                 old = f'/{lang}/{folder}/entry/{d["redirect"]}/'
                 redirect = document(lang,local(r,'title',lang),anchor(url,local(r,'title',lang)))
                 write(dist,old,redirect.replace('<head>',f'<head><meta http-equiv="refresh" content="0;url={url}">'))
+    return live
 
 
 def doors(dist):
@@ -1200,13 +1294,59 @@ def doors(dist):
                 path.write_text(html.replace('</main>',f'<nav class="item-door">{nav}</nav></main>',1))
 
 
-def build(dist, rows=None, preview=False):
+def link_pages(dist):
+    """Install the paper door and offline fallback after all English details exist."""
+    from say import record_links as links
+    cfg = links.pages.settings()
+    live = cfg["features"].get("record_links") is True
+    reviewed = json.loads((ROOT / "site/record-links.json").read_text())
+    if not live and not reviewed:
+        return
+    if live:
+        write(dist, "/en/_app/record-links.js", (ROOT / "shell/record-links.js").read_text())
+    import paper_workspace
+    allowed = {slug for slug, (root, _) in paper_workspace.allowed_papers(cfg=cfg).items()
+               if cfg["proposals"]["papers"][root].get("released_version")
+               and not cfg["proposals"]["papers"][root].get("wlf_text")}
+    papers, panels = {}, {}
+    t = lambda word: label("en", word)
+    for slug, row in json.loads((dist / "api/papers.json").read_text())["papers"].items():
+        item = links.paper(slug, row, allowed)
+        if item:
+            key, url, title = item
+            papers[key] = (url, title)
+            if live and cfg.get("follow_release_api"):
+                panels[url] = links.panel(key, "paper", t)
+    if not live:
+        panels, routes = links.reviewed(reviewed, papers, t, anchor)
+        for url, (title, body) in routes.items():
+            write(dist, url, document("en", title, body))
+    for url, panel in panels.items():
+        path = dist / url.strip("/") / "index.html"
+        html = path.read_text()
+        if 'data-reviewed-links' not in html:
+            path.write_text(html.replace("</main>", '<section data-reviewed-links>' + panel + '</section></main>', 1))
+
+
+def build(dist, rows=None, preview=False, scale=False):
+    scale_rows = None
+    if scale:
+        import idea_map
+        if idea_map.placement_enabled():
+            scale_rows = [] if rows is None else rows
     if rows is None:
-        rows, detail = collect(dist)
-        details(dist,rows,detail,discussion.enabled())
+        rows, detail = collect(dist, scale_rows)
+        rows = details(dist,rows,detail,discussion.enabled())
+        link_pages(dist)
         doors(dist)
+    else:
+        rows = problems.live_items(rows)
     rows = sorted((r for r in rows if r['status']!='duplicate'),key=lambda r:r['updated'] or '',reverse=True)
     write(dist,'/api/items.json',dump(rows))
+    from say import record_pages, record_watch
+    if record_watch.enabled(record_pages.settings()):
+        write(dist, '/en/_app/record-watch.js', (ROOT/'shell/record-watch.js').read_text())
+        write(dist, '/api/record-watch.json', dump(record_watch.histories(dist, record_watch.links(dist)[1])))
     limits = read('tools/perf_budgets.yml')
     totals = {name:sum(r['kind']==kind for r in rows) for name,kind in LISTS.items()}
     for kind in sorted(set(LISTS.values()) | {r['kind'] for r in rows}):
@@ -1225,7 +1365,14 @@ def build(dist, rows=None, preview=False):
                 lists(dist,subset,lang,kind+'s',totals,preview)
     for asset in ('items.js','items.css','item-browse.js'):
         write(dist,'/en/_app/'+asset,(ROOT/'shell'/asset).read_text())
+    if scale:
+        import scale_build
+        scale_build.build(dist, rows, scale_rows=scale_rows)
 
 
 if __name__ == '__main__':
-    build(Path(sys.argv[1]),preview='--preview-raise' in sys.argv[2:])
+    if '--scale-live' not in sys.argv[2:] and (Path(sys.argv[1])/'en/_app/scale-live.js').is_file():
+        import scale_build
+        scale_build.guard_pages(Path(sys.argv[1]))
+    build(Path(sys.argv[1]),preview='--preview-raise' in sys.argv[2:],
+          scale='--scale-live' in sys.argv[2:])

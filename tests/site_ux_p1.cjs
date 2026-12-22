@@ -44,7 +44,7 @@ const dialog = {
 const row = {dataset:{action:'source',state:'off'},querySelector:()=>example,closest:()=>dialog}
 const tile = {dataset:{tile:'fix'},setAttribute(){},focus(){this.focused=true}}
 const page = {
-  querySelector(q){return {'#growth':{},'#context':{querySelector:()=>back},'#context a':back}[q]},
+  querySelector(q){return {'#growth':{contains:()=>false},'#context':{querySelector:()=>back},'#context a':back}[q]},
   querySelectorAll(q){return {'[data-action]':[row],'[data-tile]':[tile]}[q] || []}
 }
 function visit(target) {

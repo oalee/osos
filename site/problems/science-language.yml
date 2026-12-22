@@ -1,0 +1,30 @@
+# English and Farsi are AI drafts, not reviewed by a person.
+id: science-language
+level: open-science
+parent: science-hard-to-understand
+order: 1
+area: education
+title: "Science is mostly written in a few languages"
+title_fa: "بیشتر نوشته‌های علمی به چند زبان محدودند"
+summary: &summary "A free paper can still be out of reach if you cannot read its language."
+summary_fa: &summary_fa "اگر زبان مقاله‌ای را ندانید، حتی رایگان بودن آن هم کمکی نمی‌کند."
+plain: *summary
+plain_fa: *summary_fa
+made_by: "AI: codex"
+human_reviewed: false
+raised_by: "The author, 2026-12-22"
+raised_by_fa: "نویسنده، ۲۰۲۶-۱۲-۲۲"
+stage: raised
+owner: {role: the maintainer of OSOS, named: false}
+answer_by: not set yet
+outcomes: [Adopt, Partly adopt, Set aside, Reject]
+knowledge: [open-science]
+unknown: ["Which topics lack an explanation in the languages learners use?"]
+unknown_fa: ["کدام موضوع‌ها به زبان یادگیرندگان توضیح داده نشده‌اند؟"]
+facts:
+  - text: "UNESCO's education monitoring report estimates that 'as much as 40% of the global population does not have access to an education in a language they speak or understand'."
+    text_fa: "گزارش پایش آموزش یونسکو برآورد می‌کند که «تا ۴۰٪ جمعیت جهان به آموزش به زبانی که حرف می‌زنند یا می‌فهمند دسترسی ندارند»."
+    source: {label: "UNESCO Global Education Monitoring Report, policy paper 24: If you don't understand, how can you learn?", url: "https://www.unesco.org/gem-report/en/publication/if-you-dont-understand-how-can-you-learn"}
+    checked: false
+    detail: "The sentence was read on UNESCO's page for the paper. The words 'as much as' mark it as an upper estimate. How it was worked out was not read."
+    detail_fa: "این جمله در صفحهٔ یونسکو برای این گزارش خوانده شد. عبارت «تا» نشان می‌دهد که برآوردِ بالایی است. روش محاسبهٔ آن خوانده نشد."

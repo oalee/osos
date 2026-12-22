@@ -4,8 +4,8 @@ from .public import Walk, closed
 
 def run(ctx):
     closed('offer')
-    w = Walk(ctx, 'fa', 'about')
-    w.require('a[href="/fa/finances/"]')
-    w.follow('/fa/contribute/')
+    w = Walk(ctx, 'en', 'about')
+    w.require('a[href="/en/finances/"]')
+    w.follow('/en/contribute/')
     w.follow('#ask')
-    w.missing('#ask form, main a[href*="offer"]', 'RESOURCE · no confidential in-kind offer')
+    w.research('resources')

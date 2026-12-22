@@ -5,14 +5,13 @@ from pathlib import Path
 import re
 import sqlite3
 
-import auth
 import features
 import proposals
 
 
 def visible(row):
     from say.request_guard import public_record
-    return public_record(row)
+    return public_record(row) and not row.get("wlf_text") and not proposals.forbidden(row.get("id"))
 
 
 def read_release(directory, name):
@@ -23,10 +22,10 @@ def read_release(directory, name):
 
 
 def enabled(store, user):
-    return bool(user and features.enabled(store.cfg, "follow_inbox") and features.enabled(store.cfg, "inbox")
-                and user.get("id") and user["id"] != "local" and not auth.expired(user)
-                and not features.identity(user).ai and not (user.get("flags") or {}).get("disabled")
-                and not any(user.get(k) for k in ("sandbox", "guest", "local", "disabled", "revoked", "pending")))
+    import inbox
+    # Subscriptions must never grant access to the inbox itself.
+    return bool(user and features.enabled(store.cfg, "follow_inbox") and inbox.available(store, user)
+                and not (user.get("flags") or {}).get("disabled") and not user.get("pending"))
 
 
 def catalogue(store):
@@ -92,9 +91,11 @@ def request(store, user, data, post, error):
         raise error(400, "Invalid action")
     uid = user["id"]
     try:
-        row = catalogue(store).get(url)
-        if not row:
-            raise error(404, "Not found")
+        # A removed record or missing release must not trap a private subscription.
+        if action != "unfollow":
+            row = catalogue(store).get(url)
+            if not row:
+                raise error(404, "Not found")
         if action == "status":
             return {"following": url in subscriptions(store, uid)}
         with inbox.closing(inbox.database(store)) as db, db:

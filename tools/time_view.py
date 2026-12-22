@@ -7,6 +7,7 @@ Usage:
                          clients to DIST/en/_app/. The page is NOT linked from the navigation and asks search
                          engines not to index it. The build hook tools/build_hooks/zzzzzzzzzzzzzz-time-view.sh calls this
                          only when OSOS_TIME_VIEW=1 (off until a person has reviewed the sources).
+                         OSOS_TIME_INDEX=1 allows indexing the English Tree and evidence after review.
                          OSOS_TIME_STORY=1 also includes the guided English readings.
   time_view.py --check   validate the data file (ids, lanes, links from earlier to later, a source for every moment and link,
                          both languages present); exit 1 on an error
@@ -26,13 +27,14 @@ DATA = os.path.join(ROOT, "site", "map", "history.yml")
 SLUG = "science-through-time"
 LANGS = ("en", "fa")
 STATUSES = ("accepted", "doubted", "replaced", "overlooked")
-LINK_KINDS = ("built_on", "challenged", "applied", "accepted_later")
+LINK_KINDS = ("built_on", "challenged", "applied", "accepted_later", "same_person", "shared_method", "comparison")
 FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 E = lambda s: html.escape(str(s), quote=True)
 
 # Short controls for the map. The list and the cards retain the full field names.
 MAP_TEXT = {
     "en": dict(
+        evidence="Evidence", evidence_title="Sources and evidence for connections",
         subject="Subject", all="All subjects", earlier_btn="Earlier", later_btn="Later",
         first="Earliest", last="Latest", fit="All time", map_tab="Map", list_tab="Dated list", math="Math & computing", sky="Sky & physics",
         matter="Matter", earth="Earth", life="Life & medicine", sharing="Sharing & review",
@@ -56,6 +58,9 @@ MAP_TEXT = {
 }
 
 LINES = {
+    "same_person": '<path d="M2 7H38" class="tv-e tv-e-same_person"/>',
+    "shared_method": '<path d="M2 7H38" class="tv-e tv-e-shared_method"/>',
+    "comparison": '<path d="M2 7H38" class="tv-e tv-e-comparison"/>',
     "applied": '<path d="M2 7H38" class="tv-e tv-e-applied"/>',
     "built_on": '<path d="M2 7H38" class="tv-e tv-e-built_on"/>',
     "challenged": '<path d="M2 7H38" class="tv-e tv-e-challenged"/><path d="M17 4l6 6M23 4l-6 6" class="tv-ex"/>',
@@ -85,6 +90,10 @@ def when(lang, W, m):
 
 def languages(record):
     return ("en",) if record.get("english_only") is True else LANGS
+
+
+def relation(link, lang):
+    return link.get("kind_" + lang, link["kind"])
 
 
 def profiles_enabled(lang):
@@ -143,7 +152,7 @@ def check(d):
         a, b = ids.get(l["from"]), ids.get(l["to"])
         if not a or not b:
             errs.append("link %s -> %s: unknown moment" % (l["from"], l["to"])); continue
-        if l["kind"] not in LINK_KINDS:
+        if any(relation(l, lg) not in LINK_KINDS for lg in languages(l)):
             errs.append("link %s -> %s: unknown kind" % (l["from"], l["to"]))
         if a is b:
             errs.append("link %s: self reference" % l["from"])
@@ -157,8 +166,8 @@ def check(d):
             if not (l.get("note") or {}).get(lg):
                 errs.append("link %s -> %s: needs a note in %s" % (l["from"], l["to"], lg))
             for prefix in ("link_", "verb_"):
-                if not d["words"][lg].get(prefix + l["kind"]):
-                    errs.append("missing %s%s in %s" % (prefix, l["kind"], lg))
+                if not d["words"][lg].get(prefix + relation(l, lg)):
+                    errs.append("missing %s%s in %s" % (prefix, relation(l, lg), lg))
     for t in d["today"]:
         if t["lane"] not in lanes:
             errs.append("today: unknown lane %s" % t["lane"])
@@ -191,6 +200,60 @@ def people_ids():
     return set(people_names())
 
 
+def fragment(a, b, lang):
+    names = (m["short"][lang].casefold() for m in (a, b))
+    return re.sub(r"[^\w]+", "-", "-".join(names)).strip("-")
+
+
+def source_anchor(m, lang):
+    return "sources-" + re.sub(r"[^\w]+", "-", m["short"][lang].casefold()).strip("-")
+
+
+def citations(d, item):
+    refs = (d["sources"][key] for key in item["src"])
+    return " · ".join(f'<a href="{E(ref["url"])}" rel="noopener">{E(ref["label"])}</a>' for ref in refs)
+
+
+def evidence_page(d, lang):
+    """One crawlable account of each connection, linked from both ends."""
+    W = d["words"][lang]
+    base = f"/{lang}/{SLUG}/"
+    title = MAP_TEXT[lang]["evidence_title"]
+    by = {m["id"]: m for m in d["moments"]}
+    rows = []
+    seen = set()
+
+    def name(m):
+        return f'<a href="{base}#m-{E(m["id"])}">{E(m["short"][lang])}</a>'
+
+    for link in d["links"]:
+        if lang not in languages(link):
+            continue
+        a, b = by[link["from"]], by[link["to"]]
+        anchor = fragment(a, b, lang)
+        if not anchor or anchor in seen:
+            raise ValueError(f"Missing or duplicate evidence anchor: {anchor}")
+        seen.add(anchor)
+        sentence = E(W["verb_" + relation(link, lang)]).format(a=name(a), b=name(b))
+        disputed = f' ({E(W["disputed"])})' if link.get("disputed") else ""
+        rows.append(f'<article class="tv-m" id="{anchor}" tabindex="-1"><h2>{sentence}{disputed}</h2>'
+                    f'<p>{E(link["note"][lang])}</p><p class="tv-src">{E(W["sources"])}: {citations(d, link)}</p></article>')
+    # Keep the Tree readable without scripts while sharing its bibliography here.
+    for m in d["moments"]:
+        if not m.get("english_only") or lang not in languages(m):
+            continue
+        anchor = source_anchor(m, lang)
+        if anchor in seen:
+            raise ValueError(f"Duplicate source anchor: {anchor}")
+        seen.add(anchor)
+        rows.append(f'<section class="tv-m" id="{anchor}" tabindex="-1">'
+                    f'<h2>{name(m)} · {E(when(lang, W, m))}</h2>'
+                    f'<p class="tv-src">{E(W["sources"])}: {citations(d, m)}</p></section>')
+    body = (f'<a href="{base}">{E(W["title"])}</a><h1>{E(title)}</h1>'
+            f'<p class="tv-draft">{E(W["draft"])}</p><div class="tv-list">{"".join(rows)}</div>')
+    return document(lang, dict(W, title=title), body, "evidence", "evidence/")
+
+
 def rel_items(lang, W, d, m, by):
     """the links of one moment as sentences with a verb: what it came from, what it led to"""
     out = []
@@ -202,13 +265,21 @@ def rel_items(lang, W, d, m, by):
         name = lambda x: ('<a href="#m-%s" data-go="%s">%s</a>' % (x["id"], x["id"], E(x["short"][lang]))) if x is other else "<b>%s</b>" % E(x["short"][lang])
         s = E(W["verb_" + l["kind"]]).replace("{a}", name(a)).replace("{b}", name(b))
         dis = ' <i class="tv-dis">(%s)</i>' % E(W["disputed"]) if l.get("disputed") else ""
-        out.append('<li class="tv-r-%s"><svg class="tv-line" viewBox="0 0 40 14" width="40" height="14" aria-hidden="true">%s</svg><span>%s.%s %s</span></li>' % (
+        if lang == "en":
+            url = f'/{lang}/{SLUG}/evidence/#{fragment(a, b, lang)}'
+            out.append(f'<li class="tv-r-{l["kind"]}"><div>{s}.{dis} '
+                       f'<a href="{url}">{E(MAP_TEXT[lang]["evidence"])}</a></div></li>')
+            continue
+        out.append('<li class="tv-r-%s"><svg class="tv-line" viewBox="0 0 40 14" width="40" height="14" aria-hidden="true">%s</svg><div>%s.%s %s</div></li>' % (
             l["kind"], LINES[l["kind"]], s, dis, E(l["note"][lang])))
     return out
 
 
 def moment(lang, W, d, m, by, lanes, ppl):
-    src = " · ".join('<a href="%s" rel="noopener">%s</a>' % (E(d["sources"][s]["url"]), E(d["sources"][s]["label"])) for s in m["src"])
+    if m.get("english_only"):
+        src = f'<a href="/{lang}/{SLUG}/evidence/#{source_anchor(m, lang)}">{E(W["sources"])}</a>'
+    else:
+        src = f'<b>{E(W["sources"])}:</b> <bdi lang="en" dir="ltr">{citations(d, m)}</bdi>'
     met = '<p class="tv-met"><b>%s.</b> %s</p>' % (E(W["status_" + m["status"]]), E((m.get("status_note") or {}).get(lang, "")))
     later = '<p class="tv-later"><b>%s:</b> %s</p>' % (E(W["later"]), E(m["later"][lang])) if m.get("later") else ""
     rel = rel_items(lang, W, d, m, by)
@@ -219,18 +290,18 @@ def moment(lang, W, d, m, by, lanes, ppl):
         names = " · ".join('<a href="/%s/people/%s/">%s</a>' %
                            (lang, E(slug), E(ppl[slug][lang])) for slug in credits(m))
         profiles = f'<p class="tv-profiles">{E(W["profile"])} · {names}</p>'
-    place = '<p class="tv-where"><b>%s:</b> %s</p>' % (E(W["where"]), E(m["place"][lang])) if m.get("place") else ""
-    return ('<li id="m-%s" class="tv-m tv-s-%s" data-id="%s"><p class="tv-mk"><span class="tv-when"><bdi>%s</bdi></span> <span class="tv-lane">%s</span></p>'
-            '<h4>%s</h4>%s<p class="tv-what">%s</p><p class="tv-why"><b>%s:</b> %s</p>%s%s%s<p class="tv-src"><b>%s:</b> <bdi lang="en" dir="ltr">%s</bdi>%s</p></li>') % (
-        E(m["id"]), m["status"], E(m["id"]), E(when(lang, W, m)), E(lanes[m["lane"]][lang]), E(m["who"][lang]), profiles + place, E(m["what"][lang]),
+    place = '<p class="tv-where"><b>%s:</b> <span>%s</span></p>' % (E(W["where"]), E(m["place"][lang])) if m.get("place") else ""
+    return ('<li id="m-%s" class="tv-m tv-s-%s"><p class="tv-mk"><span class="tv-when"><bdi>%s</bdi></span> <span class="tv-lane">%s</span></p>'
+            '<h4>%s</h4>%s<p class="tv-what">%s</p><p class="tv-why"><b>%s:</b> %s</p>%s%s%s<p class="tv-src">%s%s</p></li>') % (
+        E(m["id"]), m["status"], E(when(lang, W, m)), E(lanes[m["lane"]][lang]), E(m["who"][lang]), profiles + place, E(m["what"][lang]),
         E(W["why"]), E(m["why"][lang]), met, later, '<ul class="tv-rel">%s</ul>' % "".join(rel) if rel else "",
-        E(W["sources"]), src, prof)
+        src, prof)
 
 
 def page(d, lang, *, suffix="", design="lanes", guide=""):
     # Filter before building either the dated list or the interactive graph.
     d = dict(d, moments=[m for m in d["moments"] if lang in languages(m)],
-             links=[l for l in d["links"] if lang in languages(l)])
+             links=[dict(l, kind=relation(l, lang)) for l in d["links"] if lang in languages(l)])
     W = d["words"][lang]
     rtl = lang == "fa"
     if design == "story":
@@ -264,7 +335,7 @@ def page(d, lang, *, suffix="", design="lanes", guide=""):
         lang=lang, words={**words, **ui}, eras=d["eras"], end=int(str(d["read_on"])[:4]),
         lanes=[dict(id=l["id"], name=l[lang], short=ui.get(l["id"], l[lang])) for l in d["lanes"]],
         nodes=[dict(id=m["id"], lane=m["lane"], y=m["year"], n=m["short"][lang],
-                    place=(m.get("place") or {}).get(lang), w=when(lang, W, m), k=m.get("weight", 2), st=W["status_" + m["status"]]) for m in ms],
+                    w=when(lang, W, m), k=m.get("weight", 2), st=W["status_" + m["status"]]) for m in ms],
         links=[dict(f=l["from"], t=l["to"], k=l["kind"], d=bool(l.get("disputed"))) for l in d["links"]])
     tabs = f"""<div class="tv-tabs" hidden>
     <button class="tv-tab" data-view="time" aria-pressed="true">{E(ui.get("map_tab", W["tab_time"]))}</button>
@@ -362,13 +433,13 @@ def document(lang, W, body, design, suffix, data=None):
     if data is not None:
         encoded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         payload = f'<script type="application/json" id="tv-data">{encoded}</script>'
-    alternates = (lang,) if design == "story" else LANGS
+    alternates = (lang,) if design in ("story", "evidence") else LANGS
     return PAGE % dict(lang=lang, dir="rtl" if rtl else "ltr", title=E(W["title"]), desc=E(W["lead"]), body=body,
                        font='<link rel="stylesheet" href="/assets/vazirmatn.css">\n' if rtl else "",
                        routes='<script src="/en/_app/time-explorer.js" defer></script>' if data else "",
                        extra_css=f'<link rel="stylesheet" href="/en/_app/{extra}.css">' if extra else "",
                        others="".join(f'<link rel="alternate" hreflang="{l}" href="/{l}/{SLUG}/{suffix}">' for l in alternates),
-                       data=payload, client=client)
+                       data=payload, client=f'<script src="/en/_app/{client}.js" defer></script>' if data or design == "story" else "")
 
 
 PAGE = """<!DOCTYPE html>
@@ -391,7 +462,7 @@ PAGE = """<!DOCTYPE html>
 %(body)s
 </main>
 %(data)s
-%(routes)s<script src="/en/_app/%(client)s.js" defer></script>
+%(routes)s%(client)s
 </body>
 </html>
 """
@@ -410,7 +481,14 @@ def build(dist):
     for lang in LANGS:
         if not os.path.isdir(os.path.join(dist, lang)):
             continue
-        for url, document in time_variants.pages(d, lang, SLUG, page):
+        base = f"/{lang}/{SLUG}/"
+        pages = list(time_variants.pages(d, lang, SLUG, page))
+        if lang == "en":
+            pages.append((base + "evidence/", evidence_page(d, lang)))
+        for url, document in pages:
+            # Keep design trials out of search even after source review.
+            if lang == "en" and url in (base, base + "evidence/") and os.getenv("OSOS_TIME_INDEX") == "1":
+                document = document.replace('<meta name="robots" content="noindex">', "", 1)
             out = os.path.join(dist, url.strip("/"))
             os.makedirs(out, exist_ok=True)
             with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as target:

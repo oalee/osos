@@ -94,7 +94,7 @@ class FirstVisits(unittest.TestCase):
         self.assertEqual(f.text["First/paper.md"], BASE)
         panel = parse(f.b.send("/account/")[2]).select_one("#submissions")
         self.assertIn(summary, panel.text)
-        self.assertIn("first look by a moderator", panel.text)
+        self.assertIn("Held for a first look", panel.text)
 
     def test_code_handoff_from_task_fragment(self):
         dist = Fixture("/audit")
@@ -107,7 +107,7 @@ class FirstVisits(unittest.TestCase):
         instructions = page.find(id=link.fragment)
         self.assertIn("upload is closed", instructions.p.text)
         self.assertEqual(instructions.a["href"], "/en/contribute/code/")
-        self.assertIn("Code submissions are closed", dist.html(instructions.a["href"]).text)
+        self.assertIn("Code submissions are not open yet", dist.html(instructions.a["href"]).text)
         self.assertFalse(page.select('form, a[href^="/account/"]'))
 
 

@@ -103,7 +103,7 @@ class Public(unittest.TestCase):
             self.assertFalse(people.contributions([], {"brook": pen, "other": pen}, bool))
             self.assertFalse(people.contributions([], {"brook": dict(pen, platform_account=True)}, bool))
         doc = page(dict(member(), work=work["brook"]))
-        self.assertIn("Reported an error", doc.select(".profile-paths section")[1].text)
+        self.assertIn("Reported an error", doc.select(".profile-paths section")[0].text)
 
     def test_pinned_profile(self):
         with patch.dict(os.environ, OSOS_NOTE_PUBLIC=str(ROOT)), patch.object(
@@ -116,8 +116,8 @@ class Public(unittest.TestCase):
     def test_empty_and_marks(self):
         p = dict(id="robin", display_name="<Rob & in>", profile_work=True, projects=[])
         doc = page(p)
-        self.assertTrue(doc.select_one('[href="/en/contribute/"]'))
-        self.assertFalse(doc.select(".item-tabs"))
+        self.assertFalse(doc.select(".profile-paths"))
+        self.assertFalse(doc.select(".item-tabs,.profile-empty"))
         self.assertIn("<Rob & in>", doc.text)
         for key, label in (("test", "Test account"), ("ai", "AI agent")):
             marked = page(dict(p, **{key: True}))

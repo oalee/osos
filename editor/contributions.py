@@ -26,6 +26,8 @@ FIRST = "new contributor, first contribution"
 def upgrade(db):
     import safety
     safety.upgrade(db)
+    import discuss
+    discuss.upgrade(db)
     # Also runs on existing platform databases. Keep sessions and grants intact.
     db.execute("""CREATE TABLE IF NOT EXISTS self_registered(
         uid TEXT PRIMARY KEY REFERENCES accounts, admitted INTEGER DEFAULT 0,
@@ -143,7 +145,7 @@ def waiting(db, scopes, *, count=False):
     return rows[0][0] if count else rows
 
 
-def admit(db, user, label, kind, payload, error, *, parent=None):
+def admit(db, user, label, kind, payload, error, *, parent=None, record_cfg=None):
     """Under BEGIN IMMEDIATE. Count across papers, including rejected and removed work."""
     uid = user["id"]
     now = time.time()
@@ -155,13 +157,29 @@ def admit(db, user, label, kind, payload, error, *, parent=None):
     count, approved = db.execute("""SELECT count(*) FILTER(WHERE created>?),max(state IN ('accepted','resolved'))
         FROM intake WHERE uid=? AND kind!='report'""", (now-DAY, uid)).fetchone()
     limit = NEW_DAILY if now - row[0] < 7 * DAY else DAILY
+    if record_cfg is not None:
+        import record_maintain
+        limit, hold_record = record_maintain.intake_policy(db, record_cfg, uid, kind, error)
+    elif kind == "record":
+        # Admission to paper review is not an acceptance of wording.
+        sent, screened, credited = db.execute("""SELECT count(*),
+            max(state IN ('screened','credited')), max(state='credited')
+            FROM intake WHERE uid=? AND kind='record'""", (uid,)).fetchone()
+        if credited:
+            limit = DAILY
+        elif limit == NEW_DAILY and sent >= NEW_DAILY:
+            raise error(429, f"First week limit reached. You can send {NEW_DAILY} proposals until one is accepted.")
     if count >= limit:
         raise error(429, f"Limit reached. You can send {limit} contributions in 24 hours.")
     # No bypass by racing a second message, waiting seven days or having a first one declined.
     first = not approved
     # Admission is per proposal. Only the server can attach a revision to
     # an already admitted proposal on the same private branch.
-    held = first or kind in ("error", "project-start") or (kind == "proposal" and parent is None)
+    held = first or kind.startswith("discussion") or kind in ("error", "project-start") or (kind == "proposal" and parent is None)
+    if record_cfg is not None:
+        first = held = hold_record
+    elif kind == "record":
+        first = held = not screened
     if held and db.execute("SELECT count(*) FROM intake WHERE state='held'").fetchone()[0] >= QUEUE:
         raise error(503, "Review inbox full. Try again later.")
     if kind == "proposal" and db.execute("""SELECT 1 FROM intake WHERE uid=? AND project=?
@@ -178,9 +196,15 @@ def admit(db, user, label, kind, payload, error, *, parent=None):
             or not identity.throttle(db, "intake:bytes", SITE_BYTES, period=DAY,
                                      cost=size + 4096)):
         raise error(429, "Review inbox full. Try again later.")
+    state = "held" if held else "accepted"
+    if kind == "error":
+        state = "recorded"
+    elif (kind == "record" or record_cfg is not None) and not held:
+        state = "screened"
     db.execute("""INSERT INTO intake(ticket,uid,project,kind,created,first,state,payload,parent)
-        VALUES(?,?,?,?,?,?,?,?,?)""", (ticket, uid, label, kind, now, first,
-                                      "recorded" if kind == "error" else "held" if held else "accepted", raw, parent))
+        VALUES(?,?,?,?,?,?,?,?,?)""", (ticket, uid, label, kind, now, first, state, raw, parent))
+    if record_cfg is not None and kind == "merge":
+        db.execute("INSERT INTO record_requests(ticket) VALUES(?)", (ticket,))
     return ticket, held
 
 
@@ -248,7 +272,7 @@ def decision(store, user, form, error, session):
                        for own in (False, True) for _, c in copy_publication.visible(store, sp, own, include_hidden=True)):
                     raise error(403, "Use Safety to review public copies individually.")
             if features.enabled(store.cfg, "moderation") and db.execute("""
-                    SELECT 1 FROM intake WHERE uid=? AND kind IN ('comment','reply','proposal-comment')
+                    SELECT 1 FROM intake WHERE uid=? AND kind IN ('comment','reply','proposal-comment','discussion','discussion-reply')
                     AND state IN ('accepted','resolved','hidden') AND (?='*' OR project=?)""",
                     (uid, scope, scope)).fetchone():
                 raise error(403, "Use Safety to review published contributions individually.")
@@ -287,14 +311,20 @@ def decision(store, user, form, error, session):
         kind, payload, parent = row
         if op == "accept":
             contributor = identity.person(db, uid)
-            if kind == "report" or not contributor or scope not in dict(papers(store, contributor)):
+            import discuss
+            if kind == "report" or not contributor:
+                raise error(403, "Unavailable")
+            if kind in discuss.KINDS:
+                discuss.admit(store, db, contributor, scope, form["ticket"], kind, json.loads(payload), error)
+            elif scope not in dict(papers(store, contributor)):
                 raise error(403, "Unavailable")
             if features.enabled(store.cfg, "moderation") and kind in ("comment", "reply", "proposal-comment"):
                 post = json.loads(payload)
                 if (not store.privacy_ready() or post.get("flagged") or post.get("privacy_hit")
                         or store.privacy_warn(post["text"])):
                     raise error(403, "Safety review required.")
-            check_discussion(store, db, contributor, scope, kind, payload, parent, error)
+            if kind not in discuss.KINDS:
+                check_discussion(store, db, contributor, scope, kind, payload, parent, error)
             if kind == "proposal":
                 store.admit_proposal(contributor, scope, form["ticket"], json.loads(payload))
             db.execute("UPDATE self_registered SET admitted=1,removed=0 WHERE uid=?", (uid,))

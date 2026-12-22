@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import unittest
+from unittest.mock import patch
 
 from PIL import Image
 
@@ -17,6 +18,7 @@ import contribute_page
 import ideas
 import page_weights
 import perf_web
+import time_variants
 import time_view
 
 
@@ -26,8 +28,11 @@ def compressed(blob):
 
 class PublicWeight(unittest.TestCase):
     def test_timeline_and_shell(self):
-        page = time_view.page(time_view.load(), 'en')
-        self.assertLess(compressed(page.encode()), 60000)
+        with patch.dict(os.environ, OSOS_TIME_VIEW='1', OSOS_TIME_STORY='1', OSOS_SCI_PEOPLE='1'):
+            url, page = next(time_variants.pages(time_view.load(), 'en', time_view.SLUG, time_view.page))
+        self.assertEqual(url, '/en/science-through-time/')
+        self.assertIn('data-design="tree"', page)
+        self.assertLess(compressed(page.encode()), 55000)
         for name, limit in [('timeview.js', 13500), ('items.js', 11500),
                             ('shell.css', 8500), ('topbar.js', 14500)]:
             self.assertLess(compressed((ROOT / 'shell' / name).read_bytes()), limit, name)

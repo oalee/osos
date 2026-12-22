@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import {decisionForm, spec as decision} from '../editor/src/decision.mjs';
+import {el as dom} from './review_dom.mjs';
 import vm from 'node:vm';
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
@@ -49,7 +51,7 @@ const ui = (s,...args) => typeof s === 'string' ? s : String.raw({raw:s}, ...arg
     {n:1, state:'open', before:'Why.', after:'Why?'}]};
   await vm.runInNewContext(src.slice(src.indexOf('async function proposalPage('),
     src.indexOf('const paperTools =')) + "proposalPage('held')", {
-    el, ui, document:{body}, $:()=>({style:{}}), words:JSON.parse(read('editor/writer.yml')).en,
+    el, ui, decision, document:{body}, $:()=>({style:{}}), words:JSON.parse(read('editor/writer.yml')).en,
     S:{me:{proposals:{slug:'first'}}}, lang:'en', isPaper:()=>true, isPlain:()=>false,
     api:async()=>request, renderProseDiff:()=>'', sentenceResults:()=>'',
   });
@@ -57,22 +59,22 @@ const ui = (s,...args) => typeof s === 'string' ? s : String.raw({raw:s}, ...arg
   assert.match(status.querySelector('strong').textContent, /first look/);
   assert.match(status.querySelector('p').textContent, /decide on each paragraph/);
   assert.equal(status.children.find(x=>x.href?.includes('#submissions')).href, '/account/?lang=en#submissions');
-  assert.match(status.querySelector('section').querySelector('h3').textContent, /^Change 1 · Waiting/);
+  assert.match(status.querySelector('section').querySelector('h3').textContent, /^Change 1 · Sent, waiting/);
 }
 const reason = 'Please supply a source.';
 const row = {key:'sent', state:'declined', reason, after:'Edited text'};
 for (const [paragraphs, expected] of [
-  [[row], '0 accepted, 1 declined, 0 waiting'],
-  [[row, {state:'accepted'}, {state:'open'}], '1 accepted, 1 declined, 1 waiting'],
+  [[row], 'Accepted 0 · Not accepted 1 · Sent, waiting 0'],
+  [[row, {state:'accepted'}, {state:'open'}], 'Accepted 1 · Not accepted 1 · Sent, waiting 1'],
   [[{...row, state:'partial', sentences:[{state:'accepted'}, {state:'declined'}]}],
-    '1 accepted, 1 declined, 0 waiting'],
+    'Accepted 1 · Not accepted 1 · Sent, waiting 0'],
 ]) {
   const box = el('span');
-  const $ = s => s === '#cpstate' ? box : s.includes('notice') ? null : el('button');
+  const $ = s => s === '#cpstate' ? box : s.includes('notice') || s.includes('git-sync') ? null : el('button');
   const api = async () => ({request:{paragraphs}, changes:[{key:'unsent', state:'new'}]});
   await vm.runInNewContext(src.slice(src.indexOf('async function refreshCopyState('),
     src.indexOf('function updateError(')) + 'refreshCopyState()', {
-    $, el, api, ui, S:{copy:{label:'Mine'}}, words:{status:'Status'}, showResume(){},
+    $, el, api, ui, decision, S:{copy:{label:'Mine'}}, words:{status:'Status'}, showResume(){},
     proposeLabel:()=>'', isPaper:()=>true, isCopy:()=>true, statusUrl:()=>'/private/',
   });
   const summary = box.querySelector('details').querySelector('summary').textContent;
@@ -82,16 +84,18 @@ for (const [paragraphs, expected] of [
 // Both conflict choices that keep the original must wait for a written reason.
 for (const unplaced of [true, false]) {
   const calls = [];
-  let submit;
-  const keep = vm.runInNewContext(src.slice(src.indexOf('const decline = () => askReason'),
-    src.indexOf("const row = el('div', { class: 'chpara")) + 'buttons[0]', {
-    t: { id: 'edit', conflict: true, unplaced }, ui, el,
-    askReason: (_, callback) => { submit = callback; },
-    decideChange: (...args) => calls.push(args),
+  const start = src.indexOf("decisionForm(el, ui, {",src.indexOf('function paintChanges()'));
+  const keep = vm.runInNewContext(src.slice(start,src.indexOf(' : null);',start)), {
+    t:{id:'edit',conflict:true,unplaced}, ui, el:dom, decisionForm, S:{}, c:{},
+    decideChange:(...args)=>calls.push(args)
   });
-  keep.onclick();
+  const choice = keep.querySelector('select');
+  assert.equal(choice.items.some(x=>x.value==='accept'),!unplaced);
+  choice.value='decline';
+  await keep.requestSubmit();
   assert.equal(calls.length, 0);
-  submit(reason);
+  keep.querySelector('textarea').value=reason;
+  await keep.requestSubmit();
   assert.equal(calls[0][0][0], 'edit');
   assert.deepEqual(calls[0].slice(1), ['rejected', reason]);
 }
@@ -99,7 +103,7 @@ for (const unplaced of [true, false]) {
 const omitted = {...row, omitted:true, n:2};
 const notice = await vm.runInNewContext(src.slice(src.indexOf('async function openSendForm()'),
   src.indexOf('  const title = isPaper() && S.me.features?.proposal_pages')) + '} openSendForm()', {
-  ui, el, S:{copy:{label:'Mine'}}, flushSave:async () => true, opening:s => s, toast:s => s,
+  ui, el, decision, S:{copy:{label:'Mine'}}, flushSave:async () => true, opening:s => s, toast:s => s,
   api:async () => ({changes:[omitted], outstanding:[]}),
 });
 assert.match(notice, /Left out.*Change 2.*Edited text/);

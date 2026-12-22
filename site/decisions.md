@@ -2437,6 +2437,17 @@ Questions, problems, ideas and decisions about the platform that are not technic
 - **Status history:**
   - 2026-12-17 raised by AI, not checked by a person
 
+(i-073)=
+### I-073 · Idea · proposed (2026-12-22)
+
+**A personal teacher for everyone, in every language and culture**
+
+`osos/I-073` · audience: general · A personal teacher for everyone, in every language and culture
+
+- **Idea:** A teacher who can explain science in the learner’s language, draw on their culture and start with what they already know.
+- **Status history:**
+  - 2026-12-22 Reclassified from the author's learning problem. AI draft, not reviewed by a person.
+
 (project-osos-engineering)=
 ## OSOS engineering
 

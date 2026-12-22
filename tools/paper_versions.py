@@ -80,7 +80,7 @@ def create_next_tag(slug, commit=None):
     if versions and manuscript_at(slug, commit) == manuscript_at(slug, versions[-1]['tag']):
         raise ValueError(f"the manuscript is the same as {versions[-1]['tag']}; nothing new to publish")
     tag = f"paper/{slug}/v{(versions[-1]['number'] if versions else 0) + 1}"
-    git('-c', 'user.name=OSOS maintainer', '-c', 'user.email=maintainer@osos.local',
+    git('-c', 'user.name=Jolly Ocelot', '-c', 'user.email=maintainer@osos.local',
         'tag', '-a', tag, commit, '-m', f'Version {tag.rsplit("/v", 1)[1]} of the paper {slug}. AI draft, not reviewed by a person.')
     return tag
 

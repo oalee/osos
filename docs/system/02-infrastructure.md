@@ -9,11 +9,10 @@ editing. Sections 2–5 describe targets, remaining checks and decisions.
 
 ## 1. Today
 
-Evidence comes from main at `485632ed` and the author’s opening status. No
+Evidence comes from main at `cd8f44ac` and the author’s opening status. No
 runtime or private data was inspected. Use [editor configuration](../../editor/config.json)
 and [message settings](../../site/chipin.yml) for the checked-in switches.
-The [opening plan](../design/opening-plan.md) describes rehearsals. Its
-all-off baseline predates the opening. The migration numbers below are
+The [opening plan](../design/opening-plan.md) describes rehearsals. Step 1 matches the enabled flags. The migration numbers below are
 independent of the opening steps.
 
 ### From sign-up to publication
@@ -25,7 +24,8 @@ independent of the opening steps.
 2. **On.** `open_copies` permits one private copy per member per eligible paper.
    The only released manuscript configured is the Open science paper at v2.
    New copies use the tagged text. A missing tag stops creation. Reopening
-   preserves the owner's draft. Practice is separate.
+   preserves the owner's draft. Signup remembers the chosen paper through
+   recovery setup. The account and paper bar help returning writers resume. Practice is separate.
 3. **First look.** Sending pins a revision. Every new member proposal waits
    for a human with paper authority at `/account/inbox/`. They can dismiss,
    block, remove or admit. One held proposal per member per paper is allowed.
@@ -48,10 +48,14 @@ does not authorize intake.
 
 | Area | Boundary |
 |---|---|
+| Paper reading | `OSOS_LOGIC_MAP` is an opt-in build setting. It adds links between passages, public evidence and open questions. Section navigation, citations and figures work independently. |
+| Private drafts | `latex_import` gates private LaTeX import, editing and archive export. It runs no TeX. [Git sync](git-sync.md) checks a private mirror manually and feeds the ordinary proposal form. |
+| AI | `ai_review` provides a first pass with external calls disabled and zero budget. `mcp_agent` scopes a member’s own agent to one paper with revocable access. Drafts await human review. Public read-only MCP is separate. |
+| Reviewers | `reviewers` gates practice, applications and per-paper grants. Requests and the reviewer dashboard need additional inbox permissions. Existing invited review remains separate. |
 | Review | The optional author inbox, sequential review, sentence decisions, checks, assignments, comments and release notifications are off. First look works independently. [Journal recovery](infra-07-paper-journal.md) uses an isolated adapter. |
 | Safety | The separate `moderation` pilot covers safety reports, holds and independent appeals. Ordinary proposal screening remains active. |
-| Reader participation | The signed-in `error_pilot`, reader reports, [structured paper reports](paper-reports.md) and public discussion are off. Both live writing and note lists are empty. Resource offers (`say/support.py`), design faults and preferences (`say/findings.py`) and optional uploads stay closed. |
-| Following | Public feeds work independently of private follows, the personal feed, inbox updates and outside delivery. |
+| Reader participation | The signed-in `error_pilot`, reader reports, [structured paper reports](paper-reports.md) and public discussion are off. Read-only ideas are on. Both live writing and note lists are empty. Data, resource and mediated submissions use private receipts in fixtures. Resource offers (`say/support.py`), design faults and preferences (`say/findings.py`) and optional uploads stay closed. |
+| Following | Public feeds work independently of private follows, the personal feed, inbox updates and outside delivery. The separate NOTIFY handoff adds an account notification centre and preferences, still off. Main has no external transport. |
 | New work | [Project start](project-start.md) can create a private repository after approval in a fixture. Public copies, shared live copies, independent paper creation and assistant drafts are off. New Farsi work is paused. |
 | Code | The [forge bridge](forge-bridge.md) exports approved activity only. Git push intake (`editor/forge_receive.py`) and text patches (`editor/platform_proposals.py`) lead to private review in fixtures. All three are off. |
 

@@ -12,8 +12,16 @@ def fixtures():
     dist = build()
     pages = {path: papers.path(dist, path).read_text() for path in (INDEX, PAPER)}
     assets = {f'/en/_app/{name}': (ROOT/'shell'/name).read_text() for name in (
-        'papers.css', 'papers.js', 'paper-versions.css', 'paper-history.js',
+        'papers.css', 'papers.js', 'paper.js', 'paper-versions.css', 'paper-history.js',
         'paper-history.css', 'paper-bar.css', 'paper-bar.js', 'look.css', 'topbar.css')}
+    assets['/en/_app/paper-reading.css'] = (dist/'en/_app/paper-reading.css').read_text()
+    sample = ('<figure><img alt="Two bars" width="60" src="data:image/svg+xml,'
+              '%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22300%22/%3E">'
+              '<figcaption>Comparison</figcaption></figure>'
+              '<div class="math"><span style="display:inline-block;width:1800px">x + y</span></div>'
+              '<sup class="fnref"><a href="#note">1</a></sup>'
+              '<ol class="footnotes"><li id="note">Sample note</li></ol>')
+    pages[PAPER] = pages[PAPER].replace('<h2 id="s-abstract">', sample + '<h2 id="s-abstract">')
     assets['/en/_app/paper-bar.js'] = assets['/en/_app/paper-bar.js'].replace(
         '/*WRITER_WORDS*/null', (ROOT/'editor/writer.yml').read_text())
     for path in pages:
@@ -46,24 +54,28 @@ def fixtures():
     return local
 
 
-def check(browser, local, scratch, width):
-    page = browser.new_page(viewport={'width': width, 'height': 820}, service_workers='block')
+def check(browser, local, scratch, width, theme, zoom):
+    page = browser.new_page(viewport={'width': round(width/zoom), 'height': 820//zoom},
+                            device_scale_factor=zoom, color_scheme=theme, service_workers='block')
     page.route('**/*', local)
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
 
     def shot(name):
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), name
-        page.screenshot(path=scratch / f'{width}-{name}.png')
+        page.screenshot(path=scratch / f'{width}-{theme}-{zoom}-{name}.png')
 
     page.goto('https://fixture.invalid' + INDEX)
     shot('papers')
     page.locator(f'h2 a[href="{PAPER}"]').click()
     shot('reader')
+    page.locator('.rp-about > summary').press('Enter')
     page.locator('.pv-cite summary').press('Enter')
     assert page.locator('.pv-cite button').first.is_visible()
     shot('citation')
     page.locator('.pv-cite summary').press('Space')
+    page.locator('.rp-about > summary').press('Space')
+    page.locator('.rp-preface > summary').press('Enter')
     row = page.locator('#p-intro-1 + .rp-note')
     row.locator('summary').press('Enter')
     assert row.locator('.rp-choices a').count() == 5
@@ -77,6 +89,32 @@ def check(browser, local, scratch, width):
     page.locator('.rp-contents summary').click()
     page.locator('.rp-contents a[href="#s-3"]').click()
     assert page.url.endswith('#s-3')
+    assert not page.locator('.rp-contents').evaluate('el => el.open')
+    page.wait_for_function("document.querySelector('.read-strip progress').value > 0")
+    shot('progress')
+    cite = page.locator('#reading a[href^="#ref-"]').first
+    cite.hover()
+    popup = page.locator('.citepop')
+    popup.wait_for()
+    assert popup.locator('p').inner_text() == page.locator(cite.get_attribute('href')).inner_text()
+    cite.press('Enter')
+    page.keyboard.press('Escape')
+    assert cite.evaluate('el => document.activeElement === el')
+    page.locator('.fnref a').click()
+    assert 'Sample note' in popup.inner_text()
+    page.keyboard.press('Escape')
+    figure = page.locator('figure img[data-zoom]').first
+    figure.press('Enter')
+    assert page.locator('.lb img').get_attribute('alt') == 'Two bars'
+    assert 'Comparison' in page.locator('.lb-cap').inner_text()
+    shot('figure')
+    page.keyboard.press('Escape')
+    assert figure.evaluate('el => document.activeElement === el')
+    assert page.locator('.math').evaluate('el => el.tabIndex === 0 && el.scrollWidth > el.clientWidth')
+    page.emulate_media(media='print')
+    assert not page.locator('.read-strip').is_visible()
+    assert not row.is_visible()
+    assert page.evaluate("performance.getEntriesByName('first-contentful-paint').length")
     assert not errors, errors
     page.close()
 
@@ -89,5 +127,7 @@ if __name__ == '__main__':
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         for width in (375, 1366):
-            check(browser, local, scratch, width)
+            for theme in ('light', 'dark'):
+                for zoom in (1, 2):
+                    check(browser, local, scratch, width, theme, zoom)
         browser.close()

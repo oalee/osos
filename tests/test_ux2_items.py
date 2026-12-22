@@ -166,6 +166,7 @@ require('node:assert/strict').equal(data.counts.answered,2)
         expected = [li.text for li in detail.select('#needs li')]
         self.assertEqual(expected,['Sources · Not open yet','A check by a person · By invitation'])
         for page in self.both('/en/problems/'):
+            self.assertFalse(page.select('.item-filter, .quick-topics, .item-explore'))
             row = page.select_one(f'.item-row a[href="{PAYWALLS}"]').find_parent('li')
             needs = [li.text for li in row.select('.row-needs li')]
             self.assertEqual(needs,['Needs sources · Not open yet','Needs review · By invitation'])
@@ -177,6 +178,19 @@ require('node:assert/strict').equal(data.counts.answered,2)
         self.assertEqual([a['href'] for a in detail.select('.steps a')],['#problem','#known'])
         for stage in ('problem','known','views','proposals','results'):
             self.assertTrue(detail.find(id=stage))
+
+    def test_teacher_detail_only_links_to_available_views(self):
+        for lang in ('en', 'fa'):
+            page = self.dist.html(f'/{lang}/ideas/i-073/')
+            self.assertTrue(page.select_one('[data-save-item]'))
+            self.assertTrue(page.select_one(f'a[href="/{lang}/feeds/site.atom"]'))
+            self.assertFalse(page.select_one('[data-follow]'))
+            self.assertFalse(page.select_one('a[href*="/topic/personalised-learning/"]'))
+            self.assertFalse(page.select_one('a[href$="/item/i-073.atom"]'))
+            self.assertTrue(page.select_one(f'a[href="/{lang}/ideas/browse/area/education/"]'))
+            listed = self.dist.html(item_browse.EXAMPLE_IDEA.replace('/en/', f'/{lang}/'))
+            feed = listed.select_one('a[href*="/feeds/items/ideas/item/"]')
+            self.assertTrue((self.dist / feed['href'].lstrip('/')).is_file())
 
     def test_idea_and_project_are_linked_in_the_public_graph(self):
         row = next(r for r in self.rows if r['url']==item_browse.EXAMPLE_IDEA)

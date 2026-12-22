@@ -112,6 +112,8 @@ class Walk:
 
     def follow(self, href):
         selector = f'main a[href="{href}"]'
+        if href.startswith('#') and not self.has(selector) and self.has('main ' + href):
+            return  # The trimmed English page shows this section inline, with no jump link.
         self.require(selector)
         if self.browser:
             link = self.browser.locator(selector).first
@@ -137,6 +139,24 @@ class Walk:
         from .delivery import verify
         assert not self.has(selector), f'Review public availability of {name}'
         verify(name)
+
+    def research(self, kind):
+        self.gated(f'main a[href*="do={kind}"]', kind)
+        if self.browser is None:
+            return
+        from say import support
+        page = self.browser
+        page.set_content(support.form("en", 7, kind))
+        for width in (375, 1366):
+            page.set_viewport_size(dict(width=width, height=800))
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.locator("form select, form textarea, form input:not([hidden]):not([type=hidden])").first.focus()
+            for _ in range(16):
+                if page.locator("form button:focus").count():
+                    break
+                assert page.locator("form :focus").count()
+                page.keyboard.press("Tab")
+            assert page.locator("form button:focus").count()
 
     def missing(self, selector, gap):
         # Unexpected availability must trigger review of the test and the public switch.

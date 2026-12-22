@@ -1,0 +1,45 @@
+/* AI draft. Scoped to the comparison page. */
+.levels{max-width:1180px;padding-top:36px}
+.levels header{display:flex;align-items:baseline;flex-wrap:wrap}
+.levels h1,.levels h2,.levels h3,.levels p{margin:0}
+.levels header p{margin:5px 0 0 12px}
+.levels h2{font-size:24px;font-size:clamp(21px,3vw,26px);line-height:1.24;letter-spacing:-.02em;margin:30px 0 16px}
+.levels h3{line-height:1.3;font-size:18px}
+.levels .roots,.levels .filters{display:flex;flex-wrap:wrap;margin:0 -6px}
+.levels .root{background:var(--panel);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;width:calc(25% - 12px);margin:0 6px 12px;padding:20px;text-decoration:none;color:var(--text)}
+.levels .root:hover,.levels .root:focus-visible{border-color:var(--accent)}
+.levels .root h3{margin:8px 0;font-size:21px;color:var(--accent)}
+.levels .root p{font-size:16px;line-height:1.45;margin-bottom:6px}
+.levels .symbol{display:flex;align-items:center;justify-content:space-between;color:var(--accent)}
+.levels .symbol svg{width:30px;height:30px}
+.levels .counts{border-top:1px solid var(--line);padding-top:12px;margin-top:auto;font-size:14px;line-height:1.6;color:var(--muted)}
+.levels .counts span{white-space:nowrap;display:inline-block}
+.levels .filters{margin-bottom:18px}
+.levels label{width:calc(25% - 12px);margin:0 6px;font-size:14px;font-weight:600;min-width:0}
+.levels label:first-child{width:calc(50% - 12px)}
+.levels select,.levels input{width:100%;margin-top:5px;border:1px solid var(--muted);background:var(--panel);color:var(--text);border-radius:8px;min-height:44px;padding:8px 10px;font:400 16px/1.35 system-ui,sans-serif}
+.levels [hidden]{display:none}
+.levels .area{display:flex;flex-wrap:wrap;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}
+.levels .area h3{width:31%}
+.levels .area h3 span,.levels .quiet{color:var(--muted);font-weight:400;font-size:15px}
+.levels ul{max-width:58%;overflow-wrap:anywhere;margin:0;padding:0;list-style:none}
+.levels .area a,.levels .area button{display:inline-block;padding:6px 0;text-underline-offset:3px}
+.levels .all{margin-left:auto;border:0;background:transparent;color:var(--accent);font-weight:600;font-size:16px}
+.levels .all:hover{text-decoration:underline}
+.levels .project-note{margin-top:20px;background:var(--accent-bg);padding:16px 20px;border-radius:10px;font-size:16px}
+
+@media(max-width:1020px){.levels .root{width:calc(50% - 12px)}}
+@media(max-width:720px){
+ .levels{padding-top:22px}
+ .levels header p{margin-left:0}
+ .levels .root,.levels .area ul,.levels label:first-child{width:100%}
+ .levels label{width:calc(50% - 12px);margin-bottom:8px}
+ .levels .area h3{width:auto;max-width:80%}
+ .levels .area ul,.levels .area p{max-width:100%;order:2;width:100%}
+ .levels .area a,.levels .area button{padding:10px 0}
+ .levels .root{display:block;padding:14px 16px}
+ .levels .symbol{float:left;margin-right:10px}
+ .levels .symbol span{display:none}
+ .levels .root h3{font-size:19px;margin:3px 0 10px}
+ .levels .counts{margin-top:8px;padding-top:6px}
+}

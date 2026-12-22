@@ -87,7 +87,7 @@ class Audit(unittest.TestCase):
     def test_decision_at_zero_and_release(self):
         f = self.fixture(rounds.Loop)
         cid = f.send(title="Colour correction")["id"]
-        self.assertIn("Waiting for the author to review your proposal", f.call())
+        self.assertIn("Sent, waiting", f.call())
         tids = f.store.threads.rows[cid]["suggestions"]
         f.store.change_decide(rounds.FID, rounds.OWNER, dict(tids=tids, status="accepted"))
         view = f.view()

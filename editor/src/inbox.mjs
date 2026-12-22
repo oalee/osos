@@ -1,14 +1,16 @@
+import {decisionForm, spec} from './decision.mjs';
 // Only the inbox is bilingual. Submitted text keeps its original language.
 const words = {
   oldest: ['Oldest first'], largest: ['Largest group first'], select: ['Select'],
   reviewSelected: ['Review selected'], sharedReason: ['Everyone in this selection will get the same reason.'],
   combine: ['Combine'], keepItem: ['Problem or idea to keep'],
   overdue: ['Overdue'], groups: ['Review groups'], assignTo: ['Profile address or area of work'],
+  verifiedAccept: ['I confirmed the wording and credit directly with the contributor. Accept this proposal'],
   findingImage: ['Private screenshot or sketch'],
   findingDecision: ['Name the task or the release that fixes this problem.'],
   testAccount: ['Test account'],
   copyLooks: ['Public copies awaiting a first look'],
-  askChanges: ['Ask for changes'], shortcut: ['R opens Ask for changes'],
+  askChanges: [spec.choices.return], shortcut: ['R opens Ask for changes'],
   delivery: ['Decisions will appear on the site on'],
   aiOnly: ['AI-assisted only'], allGroups: ['All groups'],
   title: ['For you', 'برای شما'], waiting: ['Waiting for you', 'منتظر شما'], yours: ['Yours', 'کارهای شما'],
@@ -21,12 +23,12 @@ const words = {
   empty: ['Nothing is waiting for you.', 'چیزی منتظر شما نیست.'],
   none: ['Nothing here yet.', 'هنوز چیزی اینجا نیست.'],
   close: ['Close', 'بستن'], retry: ['Retry', 'تلاش دوباره'], refresh: ['Refresh', 'تازه‌سازی'],
-  sentOnly: ['Waiting for the author', 'منتظر نویسنده'], sent: ['Sent for review', 'برای بررسی فرستاده شد'],
-  held: ['Waiting for a first look', 'در انتظار نگاه نخست'], returned: ['Returned to you', 'به شما برگردانده شد'],
+  sentOnly: ['Waiting for the author', 'منتظر نویسنده'], sent: [spec.status.open, 'برای بررسی فرستاده شد'],
+  held: [spec.status.held, 'در انتظار نگاه نخست'], returned: [spec.status.returned, 'به شما برگردانده شد'],
   firstLook: ['A moderator checks it before review.', 'یک ناظر نخست آن را می‌بیند.'],
   readChanges: ['Read what to change', 'ببینید چه باید تغییر کند'], decision: ['See the decision', 'دیدن تصمیم'],
   proposal: ['Proposal', 'پیشنهاد'], copy: ['Your copy', 'نسخهٔ شما'], behind: ['Your copy is behind', 'نسخهٔ شما عقب است'],
-  update: ['Update my copy', 'نسخه‌ام را به‌روز کن'], pending: ['Waiting for the author to review your proposal', 'فرستاده شد؛ در انتظار'],
+  update: ['Update my copy', 'نسخه‌ام را به‌روز کن'], pending: [spec.status.open, 'فرستاده شد؛ در انتظار'],
   draft: ['Saved, not sent', 'ذخیره شده، فرستاده نشده'], unread: ['New', 'تازه'],
   change: ['Proposed change', 'تغییر پیشنهادی'], suggestion: ['Suggestion', 'پیشنهاد'],
   paragraph: ['Paragraph comment', 'نظر روی بند'], comment: ['Comment', 'نظر'],
@@ -38,9 +40,9 @@ const words = {
   reviews: ['Changes and comments', 'تغییرها و نظرها'], paragraphs: ['Paragraph comments', 'نظرهای روی بندها'],
   outcomes: ['Decisions and replies', 'تصمیم‌ها و پاسخ‌ها'], copies: ['Your copies', 'نسخه‌های شما'],
   queue: ['Notes', 'یادداشت‌ها'], people: ['People', 'افراد'], failed: ['could not be loaded.', 'بارگذاری نشد.'],
-  accepted: ['Accepted', 'پذیرفته شد'], rejected: ['Not accepted', 'پذیرفته نشد'],
-  declined: ['Not accepted', 'پذیرفته نشد'], resolved: ['Resolved', 'بسته شد'], open: ['Open', 'باز'],
-  partial: ['Accepted in part', 'بخشی از آن پذیرفته شد'], para: ['Paragraph', 'بند'],
+  accepted: [spec.status.accepted, 'پذیرفته شد'], rejected: [spec.status.declined, 'پذیرفته نشد'],
+  declined: [spec.status.declined, 'پذیرفته نشد'], resolved: ['Resolved', 'بسته شد'], open: ['Open', 'باز'],
+  partial: [spec.status.partial, 'بخشی از آن پذیرفته شد'], para: ['Paragraph', 'بند'],
   count: ['Paragraphs', 'بندها'], review: ['Review in editor', 'بررسی در ویرایشگر'],
   back: ['Back to the list', 'بازگشت به فهرست'], today: ['Today', 'امروز'],
   before: ['Before', 'پیش از تغییر'], after: ['After', 'پس از تغییر'],
@@ -342,9 +344,25 @@ export function forYou({ api, el, wordParts, navigate, name, fa, count, review }
       if (detail.recommend) pane.append(line('Recommendation only. An author must decide.'));
       const labels = { merge:w('combine'), publish:'Publish', removed:'Removed', kept:'Kept', assign:'Assign',
         remove:'Confirm name removal', opinion:'Give second opinion', answer:'Answer', already:'Already answered',
-        accept: detail.source === 'report' ? 'Accept, fix later' : 'Accept',
-        question: 'Ask a question', decline: detail.source === 'support' ? 'Decline' : 'Not accepted', return: detail.source === 'editor' ? w('askChanges') : 'Return', invite: 'Invite', resolve: 'Resolve' };
+        verified_accept: w('verifiedAccept'),
+        accept: detail.source === 'report' ? 'Accept, fix later' : spec.choices.accept,
+        question: 'Ask a question', decline: detail.source === 'support' ? 'Decline' : spec.status.declined, return: detail.source === 'editor' ? w('askChanges') : 'Return', invite: 'Invite', resolve: 'Resolve' };
+      const paper = detail.source === 'editor' && row.kind === 'change' && !detail.recommend &&
+        detail.actions.some(op => Object.hasOwn(spec.choices, op));
+      if (paper) {
+        const choices = decisionForm(el, text => text, {
+          accept:detail.actions.includes('accept'), request:detail.actions.includes('return'),
+          decline:detail.actions.includes('decline'),
+          submit:(action, note) => send(pane, {group:row.group, opened:detail.opened, action, reason:'', note})
+        });
+        for (const op of detail.actions.filter(op => Object.hasOwn(spec.choices, op))) actionButtons[op] = {click() {
+          choices.querySelector('select').value = op;
+          choices.querySelector('textarea').focus();
+        }};
+        form.append(choices);
+      }
       for (const action of detail.actions) {
+        if (paper && Object.hasOwn(spec.choices, action)) continue;
         actionButtons[action] = button(labels[action] + '…', () => {
           form.replaceChildren();
           const suggested = detail.items[0]?.recommended?.find(r => r.action === action);
@@ -372,7 +390,7 @@ export function forYou({ api, el, wordParts, navigate, name, fa, count, review }
               ['answer','already','merge','assign','remove','opinion'].includes(action));
             confirm.disabled = (coded && !reason.value) || (needsText && !note.value.trim());
             preview.textContent = data.journeys && reason.value === 'already-said' && !note.value.trim() ?
-              'Include the page link in your reply.' : ['Not accepted', reason.value.replaceAll('-', ' '), note.value.trim()]
+              'Include the page link in your reply.' : [spec.status.declined, reason.value.replaceAll('-', ' '), note.value.trim()]
               .filter(Boolean).join(' · ');
           };
           if (suggested && !detail.batch && row.size === 1) {
@@ -500,7 +518,7 @@ export function forYou({ api, el, wordParts, navigate, name, fa, count, review }
       } else {
         body.append(line(detail.summary));
         for (const p of detail.paragraphs) {
-          body.append(el('h4', {}, w('para') + ' ' + p.n + ' · ' + w(p.state)),
+          body.append(el('h4', {}, w('para') + ' ' + p.n + ' · ' + w(p.state === 'open' ? 'pending' : p.state)),
             line(w('before')), line(p.before), line(w('after')), line(p.after));
           if (p.reason) body.append(line(p.reason));
         }

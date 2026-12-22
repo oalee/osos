@@ -18,6 +18,7 @@ class Reading(HTMLParser):
     def __init__(self, path, *, root=None):
         super().__init__()
         self.parts = {}
+        self.anchors = set()
         self.duplicates = set()
         self.current = None
         root = root or Path(os.environ['OSOS_NOTE_PUBLIC']).resolve(strict=True)
@@ -26,9 +27,16 @@ class Reading(HTMLParser):
             raise ValueError()
         self.feed(page.read_text())
         self.close()
+        for key in self.duplicates:
+            if key:
+                self.parts.pop(key, None)
 
     def handle_starttag(self, tag, attrs):
         anchor = dict(attrs).get('id') or ''
+        if anchor.startswith("p-"):
+            if anchor in self.anchors:
+                self.duplicates.add(anchor)
+            self.anchors.add(anchor)
         if tag == 'h1' or tag == 'p' and re.fullmatch('p-[a-z0-9-]+', anchor):
             self.current = '' if tag == 'h1' else anchor
             if self.current in self.parts:
@@ -213,7 +221,7 @@ def respond(handler, pending, config, site, limited, data=None, *, multipart_len
         n = view.words()[lang]['forms']['note']
         if not post and data:
             raise ValueError()
-        if kind == "support":
+        if kind in ("support", "data", "resources", "mediated"):
             if __package__:
                 from . import support
             else:
@@ -222,10 +230,10 @@ def respond(handler, pending, config, site, limited, data=None, *, multipart_len
                 raise ValueError
             days = notes.promise(settings)
             if not post:
-                return view.send(handler, support.form(lang, days))
-            code = support.submit(pending, data)
+                return view.send(handler, support.form(lang, days, kind))
+            code = support.submit(pending, data, kind)
             return view.send(handler, view.page(lang, days, code=code, issued=True), 201)
-        extended = settings.get("journeys") is True
+        extended = settings.get("journeys") is True and notes.editor_journeys()
         if kind == "ask":
             if lang != "fa":
                 raise ValueError
@@ -261,6 +269,9 @@ def respond(handler, pending, config, site, limited, data=None, *, multipart_len
             code = notes.submit(pending, lang, kind, place, values)
             return view.send(handler, view.page(lang, notes.promise(settings), code=code, issued=True), 201)
         path, _, anchor = place.partition('#')
+        # The live error invitation covers only the English Open science paper.
+        if site == "live" and kind == "error" and path != notes.PAPER:
+            raise ValueError()
         try:
             parts = {"": path} if finding and not anchor else Reading(path).parts
         except FileNotFoundError:

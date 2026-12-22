@@ -4,16 +4,21 @@ from html import escape
 from pathlib import Path
 import re
 import sqlite3
+import sys
 from typing import NamedTuple
 from urllib.parse import parse_qs, urlencode
 import xml.etree.ElementTree as ET
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # repo root, for the say package
+
 import accounts
+from say.record_structure import provenance
 import auth
 import contributions
 import features
 import identity
 import proposals
+import record_watch
 from following import read_release, visible
 
 PAGE = 15
@@ -53,7 +58,7 @@ def safe_title(text):
 
 class Release:
     """Only read projections from a single pinned release. No working tree fallback."""
-    def __init__(self, store):
+    def __init__(self, store, *, discussion=False):
         api = Path(store.cfg.get("follow_release_api") or "")
         if not api.is_absolute():
             raise ValueError("Missing release")
@@ -63,10 +68,13 @@ class Release:
         self.papers = {}
         self.people = {}
         self.items = []
+        self.watch = not discussion and record_watch.enabled(store)
+        self.history = {}
 
         def add(kind, row, url, title):
             title = safe_title(title)
-            if (not title or not visible(row) or not ROUTE.fullmatch(url)
+            if (not title or ((discussion or self.watch) and (row.get("wlf_text") or row.get("discussion_excluded")))
+                    or not visible(row) or not ROUTE.fullmatch(url)
                     or proposals.forbidden(url.lstrip("/"), title)):
                 return False
             if url in self.targets:
@@ -95,9 +103,18 @@ class Release:
                     or not re.fullmatch(f"/en/{kind}s/(?:{SLUG}/)+", url)
                     or not safe_title(row["title"]) or proposals.forbidden(url[1:], row["title"], *row["project"])):
                 continue
-            if kind != "question":
+            if (discussion or self.watch) and (row.get("wlf_text") or row.get("discussion_excluded") or proposals.forbidden(row.get("id"))):
+                continue
+            if discussion or self.watch or kind != "question":
                 add(kind, row, url, row["title"])
             self.items.append(row)
+        if self.watch:
+            try:
+                histories = self.read("record-watch")
+            except FileNotFoundError:
+                histories = {}  # Earlier releases still support ordinary follows.
+            self.history = {url: changes for url, changes in histories.items()
+                            if url in self.targets and self.targets[url][0] in ("idea", "problem", "project", "question")}
 
     def read(self, name):
         return read_release(self.api, name)
@@ -205,36 +222,62 @@ def request(store, user, data, post, error):
         raise error(400, "Invalid request")
     url = data.get("url")
     action = data.get("action") if post else "status"
-    if (set(data) != ({"url", "action"} if post else {"url"}) or not isinstance(url, str)
-            or len(url) > 400 or (post and action not in ("follow", "unfollow"))):
+    fields = {"url", "action"} if post else {"url"}
+    if action == "seen":
+        if not record_watch.enabled(store):
+            raise error(404, "Not found")
+        fields.add("version")
+    if (set(data) != fields or not isinstance(url, str) or len(url) > 400
+            or (post and action not in ("follow", "unfollow", "seen"))):
         raise error(400, "Invalid request")
     url = re.sub("^/fa/", "/en/", url)
     try:
-        if action != "unfollow" and url not in Release(store).targets:
+        release = None if action == "unfollow" else Release(store)
+        if release and url not in release.targets:
             raise error(404, "Not found")
         uid = user["id"]
         with accounts.connect(write=post) as db:
-            if post:
-                if not identity.person(db, uid):
-                    raise error(403, "Account unavailable")
+            import record_merge
+            url = record_merge.current_url(db, url)
+            if (post or record_watch.enabled(store)) and not identity.person(db, uid):
+                raise error(403, "Account unavailable")
+            history = release.history.get(url) if release and record_watch.enabled(store) else None
+            if action == "seen":
+                if history is None or url not in subscriptions(db, uid):
+                    raise error(404, "Not found")
+                version = data["version"]
+                old = record_watch.positions(db, uid).get(url)
+                if type(version) is not int or version != len(history["changes"])+1 or (old and old[0] > version):
+                    raise error(409, "Refresh the record.")
+                record_watch.remember(db, uid, url, version)
+            elif post:
                 db.execute("""CREATE TABLE IF NOT EXISTS following(
                     uid TEXT REFERENCES accounts ON DELETE CASCADE, url TEXT, PRIMARY KEY(uid,url))""")
                 db.execute("""CREATE TRIGGER IF NOT EXISTS clear_following AFTER UPDATE OF deleted ON accounts
                     WHEN NEW.deleted=1 BEGIN DELETE FROM following WHERE uid=NEW.id; END""")
                 if action == "follow":
                     db.execute("INSERT OR IGNORE INTO following VALUES(?,?)", (uid, url))
+                    if history is not None:
+                        record_watch.remember(db, uid, url, len(history["changes"])+1, initial=True)
                 else:
                     db.execute("DELETE FROM following WHERE uid=? AND url=?", (uid, url))
-            return {"following": url in subscriptions(db, uid)}
+                    if record_merge.table(db, "moved_follows"):
+                        db.execute("DELETE FROM moved_follows WHERE uid=? AND url=?", (uid, url))
+            result = {"following": url in subscriptions(db, uid)}
+            if not post and history is not None and result["following"]:
+                previous = record_watch.positions(db, uid).get(url)
+                result["watch"] = record_watch.strip(store, user, history, url, previous)
+            return result
     except UNAVAILABLE:
         raise error(503, "Following is temporarily unavailable.")
 
 
-def location(query, error):
+def location(query, error, watch=False):
     params = parse_qs(query, keep_blank_values=True)
     view = params.get("view", ["updates"])[0]
     page = params.get("page", ["1"])[0]
-    if (view not in ("updates", "saved", *KINDS) or not re.fullmatch("[1-9][0-9]{0,5}", page)
+    views = ("updates", "saved", *KINDS) + (("question",) if watch else ())
+    if (view not in views or not re.fullmatch("[1-9][0-9]{0,5}", page)
             or set(params) - {"view", "page", "lang"} or any(len(v) != 1 for v in params.values())):
         raise error(400, "Invalid page")
     return view, int(page)
@@ -244,15 +287,24 @@ def address(view, page=1):
     return BASE + "?" + urlencode({"view": view, "page": page})
 
 
-def screen(store, user, query, t, csrf, error):
-    view, page = location(query, error)
+def screen(store, user, query, t, csrf, error, *, activity_by_record=None):
+    watch = record_watch.enabled(store) and parse_qs(query).get("lang") != ["fa"]
+    view, page = location(query, error, watch)
     try:
         release = Release(store)
         with accounts.connect() as db:
             saved = subscriptions(db, user["id"])
+            import record_merge
+            moved = {u for u, in db.execute("SELECT url FROM moved_follows WHERE uid=?", (user["id"],))
+                     } if record_merge.table(db, "moved_follows") else set()
             if view == "updates":
                 events = release.events(store, db, user, saved & release.targets.keys())
-                rows = sorted(set(events), key=lambda e: (e.utc(), e.key, e.kind, e.url), reverse=True)
+                if watch:
+                    groups = record_watch.group(list(events), release, saved,
+                                                record_watch.positions(db, user["id"]), Event)
+                    rows = list(groups)
+                else:
+                    rows = sorted(set(events), key=lambda e: (e.utc(), e.key, e.kind, e.url), reverse=True)
             else:
                 urls = saved if view == "saved" else [u for u, (k, _) in release.targets.items() if k == view]
                 rows = sorted(urls, key=lambda u: (release.targets.get(u, ("", ""))[1].casefold(), u))
@@ -263,9 +315,16 @@ def screen(store, user, query, t, csrf, error):
                       idea=t("Ideas"), problem=t("Problems"))
     types = dict(person=t("Person"), paper=t("Paper"), project=t("Project"),
                  idea=t("Idea"), problem=t("Problem"))
+    if release.watch:
+        types["question"] = t("Question")
+    if watch:
+        categories["question"] = t("Questions")
     labels = dict(accepted=t("Change accepted"), version=t("New version"), error=t("Error reported"),
                   question=t("New question"), reply=t("New reply"), comments=t("Comment"),
                   replies=t("Updated with replies"), updated=t("Updated"))
+
+    if watch:
+        labels["addresses"] = t("New idea addressing this problem")
 
     def link(key, label, number=1, active=False):
         current = ' aria-current="page"' if active else ""
@@ -274,7 +333,21 @@ def screen(store, user, query, t, csrf, error):
     def reader(url, title):
         return f'<a href="{escape(url)}"><bdi>{escape(title)}</bdi></a>'
 
-    body = '<div class="following"><p>' + t("Only you can see what you follow. We won’t send email.") + '</p>'
+    def activity(events):
+        latest = {}
+        for event in events:
+            latest.setdefault(event.kind, event)
+        return " · ".join(labels[e.kind] + (" · " + escape(e.detail) if e.detail else "")
+                          for e in latest.values())
+
+    # Keep decision links together with updates, even when the feed is paginated.
+    body = ""
+    matching = {}
+    if watch and view == "updates" and activity_by_record:
+        matching = {url: activity(groups[url]) for url in activity_by_record.keys() & groups.keys()}
+        activity_by_record.update(matching)
+        rows = [url for url in rows if url not in matching]
+    body += '<div class="following"><p>' + t("Only you can see what you follow. We won’t send email.") + '</p>'
     body += '<nav aria-label="' + t("Following") + '">'
     body += link("updates", t("Updates"), active=view == "updates")
     body += link("saved", t("Following") + f" ({len(saved)})", active=view == "saved")
@@ -284,6 +357,8 @@ def screen(store, user, query, t, csrf, error):
             link(key, label, active=view == key) for key, label in categories.items()) + '</nav>'
     pages = max(1, (len(rows)+PAGE-1)//PAGE)
     page = min(page, pages)
+    if not rows and matching:
+        return body + "</div>"
     if not rows:
         if view in categories:
             body += '<p>' + t("Nothing here yet. Try another category.") + '</p>'
@@ -297,8 +372,13 @@ def screen(store, user, query, t, csrf, error):
         body += '<ul>'
         for row in rows[(page-1)*PAGE:page*PAGE]:
             if view == "updates":
+                if watch:
+                    events = groups[row]
+                    label = activity(events)
+                    row = events[0]._replace(url=row)
+                else:
+                    label = labels[row.kind] + (" · " + escape(row.detail) if row.detail else "")
                 when = row.utc()
-                label = labels[row.kind] + (" · " + escape(row.detail) if row.detail else "")
                 body += (f'<li class="update"><div><span>{label}</span>'
                          f'<time datetime="{when.date()}">{when:%d %b %Y}</time></div>'
                          f'{reader(row.url, row.title)}</li>')
@@ -308,6 +388,8 @@ def screen(store, user, query, t, csrf, error):
                 action = "unfollow" if url in saved else "follow"
                 label = t("Unfollow") if url in saved else t("Follow")
                 heading = reader(url, title) if kind else title
+                if url in moved and url in saved:
+                    heading += '<small>' + provenance(t) + '</small>'
                 body += (f'<li><div><span>{types.get(kind, "")}</span>{heading}</div>'
                          f'<form method="post" action="{escape(address(view, page))}">'
                          f'<input type="hidden" name="csrf" value="{csrf}">'
@@ -315,7 +397,9 @@ def screen(store, user, query, t, csrf, error):
                          f'<button name="action" value="{action}" aria-label="{label} {escape(title)}">'
                          f'{label}</button></form></li>')
         body += '</ul>'
-    if len(rows) > PAGE:
+    if len(rows) > PAGE and matching:
+        body += link("updates", t("All updates"))
+    elif len(rows) > PAGE:
         body += '<nav aria-label="' + t("Pages") + '">'
         if page > 1:
             body += link(view, t("Newer") if view == "updates" else t("Previous"), page-1)

@@ -48,7 +48,10 @@ def submit(ctx, *, reference=False, assistant=False):
         expect(owner.locator('.chpara .aitag').first).to_have_attribute('title', 'Written with AI: Example Model')
     owner.screenshot(path=ctx.shots/'before-decision.png')
     with owner.expect_response('**/api/changedecide') as decision:
-        owner.locator('.ch-accept').first.click()
+        form = owner.locator(".chpara form.decision").first
+        form.locator("select").select_option(label="Accept")
+        form.locator("textarea").fill("The evidence supports this edit.")
+        form.locator("button").click()
     assert decision.value.ok
     status.reload()
     expect(status.locator('section[data-state=accepted]').first).to_be_visible()

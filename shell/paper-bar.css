@@ -38,3 +38,5 @@ body:has(#paper-bar[data-member-access]) .rp-invitation{display:none}
 .pb-jump {margin-inline-start:.6rem;font:500 .85rem/1.5 system-ui,sans-serif}
 .pb-resume {flex-basis:100%;overflow-wrap:anywhere}
 @media print{.pb-jump,.pb-resume{display:none}}
+.read-strip a.pb-propose{flex:none;padding:6px 10px;font-size:.875rem;background:var(--ol-accent);color:var(--ol-accent-ink)}
+.read-strip .pb-propose:focus-visible{outline-color:var(--ol-accent)}

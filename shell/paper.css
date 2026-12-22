@@ -50,3 +50,44 @@ body.lb-open{overflow:hidden}
 .pnmenu .pn-note{font-size:14px;color:var(--muted,#585d65);margin:8px 0 0}
 .pnmenu .pn-say[hidden]{display:none}
 @media print{.doc .pnbtn{border:.5pt solid #000;color:#000;background:none}.pnmenu{display:none}}
+
+/* Reader controls stay below the site navigation and out of the text column. */
+.read-strip{
+  position:-webkit-sticky;position:sticky;top:var(--ob-top,0px);z-index:40;
+  display:flex;align-items:center;gap:1em;background:var(--ob-bg,var(--bg,#fff));
+  border-block:1px solid var(--ob-line,var(--line,#ddd));font:600 .94rem/1.5 system-ui,sans-serif
+}
+.read-strip details{min-inline-size:0;overflow-wrap:anywhere;padding:0;border:0;margin:0}
+.read-strip summary{cursor:pointer;line-height:44px;color:var(--ob-accent,var(--accent))}
+.read-strip progress{flex:1;min-inline-size:0;inline-size:4rem;height:6px;accent-color:var(--ob-accent,var(--accent))}
+.read-strip details>ol,.read-strip details>.toc{
+  position:absolute;inset-inline:0;top:100%;margin:0;padding:0 1rem;list-style:none;
+  background-color:var(--ob-panel,var(--panel,#fff));box-shadow:0 5px 12px #0002;
+  max-height:45vh;overflow:auto;overscroll-behavior:contain
+}
+.read-strip a{display:flex;align-items:center;min-height:44px}
+main figure{margin-inline:0}
+main img[data-zoom]{cursor:zoom-in;max-inline-size:100%;height:auto}
+dialog.lb{box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;margin:0}
+.lb-cap,.citepop{overflow-wrap:anywhere}
+.citepop{max-height:42vh;overflow:auto;overscroll-behavior:contain;z-index:1001;--panel:var(--ob-panel);--text:var(--ob-text)}
+.citepop a.cp-go{min-width:0}
+main :is(.math,.katex-display,math[display=block],.rp-table),.doc .math{max-inline-size:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+main :is(.math,.katex-display):focus-visible{outline:2px solid currentColor}
+.rp-paper #reading :is(h2,h3,p,a,summary,button){scroll-margin-block-start:calc(var(--ob-top,0px) + 3.5rem)}
+@media screen{
+  .rp-paper #reading .rp-note{column-gap:.7rem;font-size:.85rem}
+  .rp-paper #reading .rp-options:not([open]) small{display:none}
+  .rp-paper #reading .rp-options summary{padding-block:.6rem}
+}
+@media print{
+  .read-strip,.citepop,.lb,.resume,.pnbtn,.pnmenu,.scrollhint,.zoomhint,.rp-paper .rp-note,#osos-bar{display:none!important}
+  .rp-paper #reading{font:11pt/1.45 Georgia,serif;max-inline-size:none}
+  .rp-paper #reading a{color:inherit}
+  figure,blockquote,table{break-inside:avoid}
+  main .rp-table,main .math{overflow:visible}
+  main .rp-table table{min-inline-size:0}
+  main table{width:100%;table-layout:fixed;overflow-wrap:anywhere}
+}
+.cpbody .read-strip{top:0}
+.cpbody .doc [id]{scroll-margin-block-start:56px}

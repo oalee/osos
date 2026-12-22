@@ -58,7 +58,7 @@ words:
     year_about: "about {y}"
     members_h: "Who works on OSOS"
     members_note: "The people who work here. Each profile is made from the record of their work."
-    agents: "Claude and Codex are AI agents. They help draft text and write code. The maintainer makes the decisions."
+    agents: "Claude and Codex are AI agents. They help draft text and write code. The founder makes the decisions."
     prev: "Earlier"
     next: "Later"
     back: "All people of science"

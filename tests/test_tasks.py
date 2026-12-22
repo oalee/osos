@@ -49,6 +49,11 @@ class Tasks(unittest.TestCase):
         for lang in ('en', 'fa'):
             html = (self.dist / lang / 'contribute/tasks/index.html').read_text()
             page = BeautifulSoup(html, 'html.parser')
+            if lang == 'en':
+                self.assertFalse(page.select('li'))
+                self.assertNotIn('Check focus', html)
+                self.assertIn('No starter edits', html)
+                continue
             self.assertEqual(len(page.select('li a')), 5)
             self.assertEqual(page.html['dir'], 'rtl' if lang == 'fa' else 'ltr')
             self.assertIn('بررسی تمرکز' if lang == 'fa' else 'Check focus', html)
@@ -68,7 +73,7 @@ class Tasks(unittest.TestCase):
             self.assertEqual(len(page.select('script[src="/assets/osos-topbar.js"]')), 1)
             self.assertTrue(page.select_one('main.hw h1.ol-h1'))
             cards = page.select('.hw-sec .hw-cards > li > a')
-            self.assertTrue(cards)
+            self.assertEqual(bool(cards), lang == 'fa')
             self.assertEqual(len(cards), len(page.select('main li')))
             for card in cards:
                 self.assertTrue(card.strong.bdi.text)

@@ -184,6 +184,10 @@ class Copies(unittest.TestCase):
         self.call("copy/brook/", code=404)
 
     def test_only_public_rows_paginate_and_scope(self):
+        self.flags["proposal_pages"] = True
+        self.threads["First/paper.md"] = {"x": dict(kind="change", uid=self.uid, status="open",
+            branch="copy/private", head="saved", number=1, title="Better wording", author="Brook",
+            copy="Copy by Brook", id="x")}
         self.share()
         self.approve()
         for i in range(499):
@@ -194,8 +198,6 @@ class Copies(unittest.TestCase):
             item["edition"].update(handle=handle, pen=handle.title())
             self.store.copies[handle] = item
         self.store.copies["hidden"] = dict(self.c, uid="hidden", visibility="private")
-        self.threads["First/paper.md"] = {"x": dict(kind="change", uid=self.uid, status="open",
-                                                       branch="copy/private", head="saved")}
         for page in [1, 10]:
             body = self.call("?page="+str(page))
             self.assertEqual(body.count("<article>"), 50)

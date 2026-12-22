@@ -107,7 +107,7 @@ class Paper(unittest.TestCase):
         sent = self.store.send_change(REVIEWER, dict(copy=c["copy"], fingerprint=status["fingerprint"],
                                                      summary="privateSummary", wording_only=True))
         self.assertEqual(self.call(WORK)["resume"]["open"], 2)
-        self.assertEqual(self.call(WAIT, None), {"waiting": 1})
+        self.assertEqual(self.call(WAIT, None), {"waiting": 0})
         self.assertIsNone(self.call(WORK, dict(REVIEWER, id="other"))["resume"])
         threads = self.store.threads.load(FID)
         a, b = threads[sent["id"]]["suggestions"]
@@ -115,7 +115,7 @@ class Paper(unittest.TestCase):
         with self.assertRaises(server.Api):
             self.store.change_decide(FID, dict(OWNER, ai=True), decision)
         self.store.change_decide(FID, OWNER, decision)
-        self.assertEqual(self.call(WAIT, None), {"waiting": 1})
+        self.assertEqual(self.call(WAIT, None), {"waiting": 0})
         self.store.change_decide(FID, OWNER, dict(tids=[b], status="rejected", reason="privateReason"))
         self.assertEqual(self.call(WORK)["resume"], dict(open=0, accepted=1, declined=1))
         self.assertEqual(self.call(WAIT, None), {"waiting": 0})

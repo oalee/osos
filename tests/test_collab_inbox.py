@@ -32,6 +32,14 @@ FID = "One/paper.md"
 API = "/api/inbox"
 
 
+def inbox_script(src):
+    """Inline the same local modules for Firefox's file-only fixture."""
+    spec = (src.parent / "decision.json").read_text()
+    form = (src / "decision.mjs").read_text().split("export {spec};", 1)[1]
+    inbox_src = (src / "inbox.mjs").read_text().split("from './decision.mjs';", 1)[1]
+    return f"const spec = {spec};\n" + (form + inbox_src).replace("export function", "function")
+
+
 class Inbox(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -241,6 +249,12 @@ class Inbox(unittest.TestCase):
                    dict(base, kind="suggestion", id="s22222", change="change1", para=2, status="accepted",
                         closed=WHEN, closed_by="Finch", reason="Clearer")])
         self.assertIn("sent", {r["state"] for r in self.call(user=READER)["yours"]})
+        blocked = self.home / "words"
+        blocked.write_text("fixtureblocked\n")
+        packet = dict(id=FID, status="rejected", reason="fixtureblocked", tids=["s11111"])
+        self.call("/api/changedecide", OWNER, packet, 422)
+        self.enterContext(patch.object(server.privacy_scan, "LISTS", [blocked]))
+        self.call("/api/changedecide", OWNER, packet, 422)
         self.call("/api/changedecide", OWNER, dict(id=FID, status="rejected", reason="Needs a source", tids=["s11111"]))
         server.proposals._save(self.store.review_dir, {})
         self.restart()
@@ -275,7 +289,7 @@ class Inbox(unittest.TestCase):
         from PIL import Image
         src = ROOT / "editor/src"
         style = (src / "style.css").read_text() + (src / "inbox.css").read_text()
-        script = (src / "inbox.mjs").read_text().replace("export function", "function")
+        script = inbox_script(src)
         fixture = (ROOT / "tests/inbox_fixture.js").read_text()
         for lang in ("en", "fa"):
             with self.subTest(lang=lang):

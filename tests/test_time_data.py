@@ -10,6 +10,8 @@ import sys
 import unittest
 from urllib.parse import urlsplit
 
+from bs4 import BeautifulSoup
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import time_view
@@ -44,13 +46,13 @@ class TimelineEvidence(unittest.TestCase):
         self.assertTrue(any(m["lane"] == "earth" and m["year"] < -500 for m in moments))
         self.assertGreaterEqual(sum(m["lane"] == "math" and 1500 <= m["year"] < 1800
                                     for m in moments), 6)
-        page = time_view.page(self.data, "en", design="tree")
+        page = BeautifulSoup(time_view.page(self.data, "en", design="tree"), "html.parser")
         for key, slug in (("hypatia-notes", "hypatia"), ("hatsubi", "seki-takakazu"),
                           ("mortality-chart", "florence-nightingale"),
                           ("hardy-letters", "srinivasa-ramanujan"),
                           ("green-belt", "wangari-maathai")):
             self.assertEqual(self.by_id[key]["person"], slug)
-            card = page.split(f'id="m-{key}"', 1)[1].split("</li>", 1)[0]
+            card = str(page.find(id="m-" + key))
             self.assertIn(f'href="/en/people/{slug}/"', card)
 
     def test_sources_for_every_moment_and_link(self):
@@ -99,7 +101,7 @@ class TimelineEvidence(unittest.TestCase):
             self.assertEqual(nodes, set(re.findall(r'<li id="m-([^"]+)"', page)))
             edges = {(l["f"], l["t"], l["k"]) for l in graph["links"]}
             self.assertEqual(len(edges), len(graph["links"]))
-            self.assertEqual(edges, {(l["from"], l["to"], l["kind"]) for l in self.data["links"]
+            self.assertEqual(edges, {(l["from"], l["to"], l.get("kind_" + lang, l["kind"])) for l in self.data["links"]
                                      if lang in l["note"]})
             for a, b, kind in edges:
                 self.assertTrue({a, b} <= nodes, (lang, a, b))
@@ -137,6 +139,58 @@ class TimelineEvidence(unittest.TestCase):
             self.assertIn("disputed", m["when"]["en"])
             self.assertIn("اختلاف", m["when"]["fa"])
         self.assertIn("copied", self.by_id["timbuktu-stars"]["when"]["en"])
+
+    def test_modern_moments(self):
+        for key, year in (("raman", 1928), ("udp", 1950), ("lucy", 1974),
+                          ("scielo", 1998), ("galaxy-zoo", 2007), ("open-landsat", 2008),
+                          ("biorxiv", 2013), ("cancer-plan", 2013), ("sesame-users", 2018),
+                          ("change-six", 2024)):
+            with self.subTest(moment=key):
+                m = self.by_id[key]
+                self.assertEqual(m["year"], year)
+                self.assertTrue(m["english_only"])
+                self.assertEqual(set(m["what"]), {"en"})
+
+    def test_tree_evidence(self):
+        page = BeautifulSoup(time_view.page(self.data, "en", design="tree"), "html.parser")
+        evidence = BeautifulSoup(time_view.evidence_page(self.data, "en"), "html.parser")
+        self.assertEqual(len(evidence.select("article")), len(self.data["links"]))
+        sections = {s["id"]: s for s in evidence.select("section[id^=sources-]")}
+        self.assertEqual(len(sections), sum(bool(m.get("english_only")) for m in self.by_id.values()))
+        for key, m in self.by_id.items():
+            card = page.find(id="m-" + key)
+            if not m.get("english_only"):
+                self.assertEqual([a["href"] for a in card.select(".tv-src bdi a")],
+                                 [self.data["sources"][r]["url"] for r in m["src"]])
+                continue
+            path, anchor = card.select_one(".tv-src a")["href"].split("#")
+            self.assertEqual(path, "/en/science-through-time/evidence/")
+            section = sections[anchor]
+            self.assertEqual(section.h2.a["href"], "/en/science-through-time/#m-" + key)
+            self.assertEqual([a["href"] for a in section.select(".tv-src a")],
+                             [self.data["sources"][r]["url"] for r in m["src"]])
+        lanes = {k: m["lane"] for k, m in self.by_id.items()}
+        connected = set()
+        cross = 0
+        for link in self.data["links"]:
+            a, b = link["from"], link["to"]
+            connected.update((a, b))
+            cross += lanes[a] != lanes[b]
+            for first, second in ((a, b), (b, a)):
+                row = page.find(id="m-" + first).find("a", attrs={"data-go": second}).find_parent("li")
+                path, anchor = row.select_one('a[href*="/evidence/"]')["href"].split("#")
+                self.assertEqual(path, "/en/science-through-time/evidence/")
+                article = evidence.find("article", id=anchor)
+                self.assertEqual(article.p.text, link["note"]["en"])
+                self.assertCountEqual([x["href"] for x in article.select("h2 a")],
+                                 ["/en/science-through-time/#m-" + key for key in (a, b)])
+                self.assertEqual([x["href"] for x in article.select(".tv-src a")],
+                                 [self.data["sources"][key]["url"] for key in link["src"]])
+                if link.get("disputed"):
+                    self.assertIsNotNone(row.select_one(".tv-dis"))
+                    self.assertIn("tv-r-comparison", row["class"])
+        self.assertLessEqual(len(lanes.keys() - connected), 46)
+        self.assertGreaterEqual(cross, 18)
 
     def test_relationship_sources(self):
         links = {(r["from"], r["to"]): r for r in self.data["links"]}

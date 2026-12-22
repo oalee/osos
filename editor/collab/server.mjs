@@ -1,3 +1,4 @@
+import { receivePresence } from './presence.mjs';
 // Live typing for the OSOS editor: one shared text (Yjs) per document, a websocket per browser.
 // The Python editor service stays the authority for who may do what and for writing files; this process only
 //   - asks it (with the browser's own cookie) whether this person may type in this document,
@@ -192,11 +193,7 @@ function connect(ws, d, user, access) {
         if (encoding.length(enc) > 1) send(ws, encoding.toUint8Array(enc));
         ws.lastType = st;
       } else if (t === MSG_AWARENESS) {
-        const upd = decoding.readVarUint8Array(dec);
-        awarenessProtocol.applyAwarenessUpdate(d.awareness, upd, ws);
-        // remember which awareness clients belong to this socket, to drop them when it closes
-        const dd = decoding.createDecoder(upd); const n = decoding.readVarUint(dd);
-        for (let i = 0; i < n; i++) { const cid = decoding.readVarUint(dd); decoding.readVarUint(dd); const st = decoding.readVarString(dd); if (st !== 'null') d.conns.get(ws).add(cid); }
+        receivePresence(d, ws, decoding.readVarUint8Array(dec));
       }
     } catch (e) { console.error('msg', e.message); }
   }

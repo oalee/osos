@@ -36,7 +36,7 @@ CONTRAST = """() => {
     },0);
     const bad = [];
     for (const e of document.querySelectorAll('body *')) {
-        if (!e.getClientRects().length || !Array.from(e.childNodes).some(n=>n.nodeType===3 && n.data.trim())) continue;
+        if (e.disabled || !e.getClientRects().length || !Array.from(e.childNodes).some(n=>n.nodeType===3 && n.data.trim())) continue;
         const s = getComputedStyle(e);
         if (s.visibility !== 'visible') continue;
         let fg = rgb(s.color), bg = [0,0,0,0], opacity = 1;
@@ -130,6 +130,8 @@ def journey(browser, height, theme, forced=False, width=683):
         visit(page, path, theme, forced)
     tab_to(page, '.rp-row h2 a')
     visit(page, PAPER, theme, forced)
+    tab_to(page, '.rp-about > summary')
+    page.keyboard.press('Enter')
     tab_to(page, '.rp-activity > summary')
     page.keyboard.press('Enter')
     tab_to(page, '.rp-work button[data-tab="discussion"]')

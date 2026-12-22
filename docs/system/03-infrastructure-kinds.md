@@ -26,8 +26,8 @@ educational and democratic infrastructure. They are the values of the `infrastru
 | Kind | Today | Honest word |
 |---|---|---|
 | Software | Git, private copies, tagged paper PDFs and search | Independent recovery needs proof |
-| Educational | Courses, wiki, biographies and videos | Learning outcomes need evaluation |
-| Collaborative problem-solving | Members can propose and revise | Project creation is off |
+| Educational | Courses, wiki, videos, Tree and guided Story readings | Learning outcomes need evaluation |
+| Collaborative problem-solving | Starter tasks point to evidence. Members can propose and revise paper edits | Project creation is off |
 | AI | Prompt records, draft labels and read-only MCP | Human review needs a visible record |
 | Forum | Private review threads | Public discussion and report intake are closed |
 | Democratic | Published decisions and costs | Shared governance remains open |
@@ -178,7 +178,7 @@ Component names in (d) are from `01-subsystems.md`; see the table at the end.
 
 - **(a) Means.** AI does drafting, translating, narrating and building. Each part says which model made it and whether a
   person checked it. AI can also read the record, so people can ask their own assistant about it.
-- **(b) Today.** Draft labels, saved prompts, public costs and read-only MCP support inspection. The editor assistant pilot is off. AI cannot approve.
+- **(b) Today.** Draft labels, saved prompts, public costs and read-only MCP support inspection. Assistant drafts, AI review and a member’s own private MCP agent are off. AI cannot approve.
 - **(c) Target.** A reader can always tell AI text from checked text, and a person can mark a text checked, with their
   name and date. No AI feature for visitors until that exists.
 - **(d) Needs.** Records store (provenance field, the "people decide" rule); build (the shared label, contract C7);
@@ -190,7 +190,7 @@ Component names in (d) are from `01-subsystems.md`; see the table at the end.
 
 - **(a) Means.** Credit and continuity. A name or pen name stands beside what a person brought, doubted and carried on;
   others can follow a person, a paper or a problem. This is what lets an idea find its next carrier (I-066).
-- **(b) Today.** Public profiles and Atom feeds exist. Personal following and inbox updates are implemented and disabled.
+- **(b) Today.** Public profiles and Atom feeds exist. Personal following, inbox updates and notifications are off. Contributors can check decisions in their accounts.
 - **(c) Target.** A person page built from the record, not written by hand. A feed file per person, paper and problem.
   The open social web (I-056) only after hosting moves off a home connection, and with care: posts that federate cannot
   be taken back, and some users are at risk.

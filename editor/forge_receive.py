@@ -29,7 +29,7 @@ class WrongIdentity(ValueError):
 def git(repo, *args):
     """Bound even rejected output. Never inherit a service environment."""
     env = dict(PATH='/usr/bin:/bin', GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL=os.devnull,
-               GIT_OPTIONAL_LOCKS='0', GIT_NO_LAZY_FETCH='1', LC_ALL='C')
+               GIT_OPTIONAL_LOCKS='0', GIT_NO_LAZY_FETCH='1', GIT_ALLOW_PROTOCOL='', LC_ALL='C')
     with subprocess.Popen(['git', '--git-dir=.', '--no-replace-objects', *args], cwd=repo, env=env,
                           stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                           stderr=subprocess.DEVNULL) as proc:
@@ -37,7 +37,8 @@ def git(repo, *args):
             end = time.monotonic() + 5
             out = bytearray()
             while len(out) <= patch_mail.LIMIT:
-                if not select.select([proc.stdout], [], [], max(0, end - time.monotonic()))[0]:
+                remaining = end - time.monotonic()
+                if remaining <= 0 or not select.select([proc.stdout], [], [], remaining)[0]:
                     raise RuntimeError()
                 block = os.read(proc.stdout.fileno(), 65536)
                 if not block:
@@ -51,12 +52,12 @@ def git(repo, *args):
                 proc.kill()
 
 
-def parent(repo, oid, author):
+def parent(repo, oid, author, read):
     # cat-file commit alone would peel a tag. Read actual headers, never
     # mailmap names, formatted log output or From lines in commit messages.
-    if git(repo, 'cat-file', '-t', oid) != 'commit\n':
+    if read(repo, 'cat-file', '-t', oid) != 'commit\n':
         raise ValueError()
-    raw = git(repo, 'cat-file', 'commit', oid)
+    raw = read(repo, 'cat-file', 'commit', oid)
     headers, sep, _ = raw.partition('\n\n')
     lines = headers.split('\n')
     if not sep or '\0' in headers or len(lines) < 4:
@@ -74,21 +75,30 @@ def parent(repo, oid, author):
 
 def changes(repo, tip, author):
     base = git(repo, 'rev-parse', '--verify', 'refs/heads/main').rstrip('\n')
-    if not re.fullmatch(OID, base) or len(tip) != len(base) or tip == base:
+    return series(repo, base, tip, author)
+
+
+def series(repo, base, tip, author, *, check_tree=None, read=None):
+    """Validate a linear series from a trusted pin, including intermediate edits."""
+    read = read or git
+    if (not re.fullmatch(OID, base) or not re.fullmatch(OID, tip)
+            or len(base) != len(tip) or tip == base):
         raise ValueError()
     # Check the whole series before producing even the first diff.
     pairs = []
     while tip != base:
         if len(pairs) >= 32:
             raise ValueError()
-        prev = parent(repo, tip, author)
+        prev = parent(repo, tip, author, read)
         pairs.append((prev, tip))
         tip = prev
 
     result = []
     size = 0
     for old, new in reversed(pairs):
-        diff = git(repo, 'diff', '--no-ext-diff', '--no-textconv', '--no-renames',
+        if check_tree:
+            check_tree(repo, new)
+        diff = read(repo, 'diff', '--no-ext-diff', '--no-textconv', '--no-renames',
                    '--no-color', '--no-relative', old, new, '--')
         size += len(diff.encode())
         if size > patch_mail.LIMIT or not diff.endswith('\n'):

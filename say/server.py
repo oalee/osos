@@ -42,10 +42,10 @@ from urllib.parse import parse_qsl
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 if __package__:
-    from . import join_requests, receipts, status_page, note_form, findings, notes, discussion, journeys, request_guard
+    from . import join_requests, receipts, status_page, note_form, findings, notes, discussion, journeys, request_guard, record_writing
 else:
     sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    import join_requests, receipts, status_page, note_form, findings, notes, discussion, journeys, request_guard
+    import join_requests, receipts, status_page, note_form, findings, notes, discussion, journeys, request_guard, record_writing
 
 PENDING = join_requests.DEFAULT_PENDING
 INVITES = None            # private invites file (tools/chipin.py); default: invites.json next to the queue
@@ -448,8 +448,9 @@ class H(BaseHTTPRequestHandler):
                 return status_page.send(self, status_page.page(lang, answer_days(), code=code, issued=True))
             action = data.pop('action', 'show')
             extended = chipin_value("journeys") == "true"
+            followups = extended and notes.editor_journeys()
             text = data.pop("text", "")
-            if action in ("appeal", "remove-name") and extended:
+            if action in ("appeal", "remove-name") and followups:
                 if limited(self.addr()):
                     return self.send(403, {})
             elif action not in ("show", "confirm", "withdraw"):
@@ -479,6 +480,10 @@ class H(BaseHTTPRequestHandler):
             if extended and row.get("state") in ("accepted", "answered", "declined"):
                 with journeys.ledger(PENDING) as db:
                     row = journeys.extend(db, receipts.digest(code), row, action, text)
+                # Preserve earlier outcomes and completed removals when the
+                # editor stops accepting new follow-ups.
+                if not followups:
+                    row.pop("request", None)
             return status_page.send(self, status_page.page(lang, answer_days(), row, code=code, confirm=action == 'confirm'))
         except (ValueError, KeyError, OSError, join_requests.sqlite3.Error):
             return status_page.send(self, status_page.page(lang, answer_days(), {'state': 'unavailable'}), 400)
@@ -630,6 +635,8 @@ class H(BaseHTTPRequestHandler):
                 or d.get("role") in ("ai", "agent") or d.get("made_by") in ("ai", "agent")
                 or isinstance(d.get("flags"), dict) and d["flags"].get("ai")):
             return self.send(403, {"error": "A person must send this."})
+        if project == "problems" and kind == "newproblem" and record_writing.handoff(self, "problem"):
+            return
         if project == "problems" and kind in ("newproblem", "metoo") and chipin_value("journeys") == "true":
             return self.send(409, {"project":"open", "kind":"problem" if kind == "newproblem" else "metoo",
                                    "url":"/say"})
@@ -719,6 +726,8 @@ class H(BaseHTTPRequestHandler):
             if until:
                 return self.send(503, {"error": "Writing is paused until %s. Please keep your draft." % until,
                                        "paused_until": until})
+        if kind in ("idea", "problem") and record_writing.handoff(self, kind):
+            return
         text, title, link = clean(d.get("text", ""), MAX_TEXT), clean(d.get("title", ""), 140), clean(d.get("link", ""), 20)
         name = pen_name(pen)
         extra = {}
@@ -826,6 +835,7 @@ def main():
     PENDING = a.pending
     INVITES = a.invites
     SITE = a.site
+    join_requests.upgrade_stored(os.environ.get("OSOS_EDITOR_DB"))
     os.makedirs(os.path.dirname(PENDING), exist_ok=True)
     if not os.path.exists(PENDING):
         os.close(os.open(PENDING, os.O_CREAT | os.O_WRONLY, 0o600))

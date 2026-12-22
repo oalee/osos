@@ -1,0 +1,229 @@
+# Private tidy-up queue only. These are drafts, never placement data.
+# Each reason quotes the source record. A new_problem is a possible title only.
+label: AI suggestion, not checked by a person
+model: codex
+suggestions:
+  - source: osos/I-001
+    relation: addresses
+    new_problem: "AI assistants may miss connections between OSOS records"
+    reason: "No existing problem fits the request for assistants to “help navigate and find related things” across OSOS."
+  - source: osos/I-002
+    relation: addresses
+    target: problem/ideas-get-lost
+    reason: "A “visible, selectable history” lets the next contributor recover an earlier version of an idea."
+  - source: osos/I-004
+    relation: addresses
+    target: problem/science-hard-to-check
+    reason: "A record of “new arguments and criticism” would let readers check why confidence in a claim changed."
+  - source: osos/I-005
+    relation: addresses
+    target: problem/science-hard-to-check
+    reason: "Asking people to “check AI-made content against sources” would give readers a basis for trusting a review label."
+  - source: osos/I-008
+    relation: addresses
+    new_problem: "Legal language can keep people from understanding OSOS rules"
+    reason: "No existing problem covers the need for a constitution with a “plain-language version” that everyone can read."
+  - source: osos/I-010
+    relation: addresses
+    target: problem/ideas-get-lost
+    reason: "A map of “links between records and projects” could help someone find an idea and pick up the work."
+  - source: osos/I-011
+    relation: addresses
+    new_problem: "OSOS funding can depend on one person"
+    reason: "No existing problem covers reliance on a single funder when “the author pays for everything”."
+  - source: osos/I-014
+    relation: addresses
+    target: problem/ideas-get-lost
+    reason: "Looking through “earlier versions of the map” could bring a retired idea back into view for someone else to try."
+  - source: osos/I-019
+    relation: addresses
+    target: problem/science-background
+    reason: "Starting with “definitions and history” would give newcomers the background to follow explanations of how propaganda works."
+  - source: osos/I-022
+    relation: addresses
+    target: problem/science-hard-to-check
+    reason: "Showing “which AI made it, and from which prompt” gives readers a way to trace how a page was produced."
+  - source: osos/I-023
+    relation: addresses
+    new_problem: "Open science practices are split across different tools"
+    reason: "No existing problem covers the difficulty of putting all “five schools of open science” into practice together."
+  - source: osos/I-024
+    relation: addresses
+    new_problem: "One writing interface can exclude people used to other tools"
+    reason: "No existing problem covers working on the same material through “the interface each person prefers”."
+  - source: osos/I-026
+    relation: addresses
+    new_problem: "Text history leaves out how the platform behaved"
+    reason: "No existing problem covers the difficulty of recovering how the platform “looked and behaved when a decision was made”."
+  - source: osos/I-027
+    relation: addresses
+    target: problem/ideas-get-lost
+    reason: "A shared board showing “who is doing what, or what is waiting” could tell a successor where to resume work."
+  - source: osos/I-028
+    relation: addresses
+    new_problem: "Showing paid work can expose a contributor’s identity"
+    reason: "No existing problem covers showing whose work is funded “without forcing anyone to be identified”."
+  - source: osos/I-029
+    relation: addresses
+    new_problem: "Reviewers may be identified against their wishes"
+    reason: "No existing problem covers the risk that a public history could “expose reviewers who did not agree to be named”."
+  - source: osos/I-030
+    relation: addresses
+    new_problem: "Visitors cannot tell how OSOS puts its principles into practice"
+    reason: "No existing problem covers the visitor who “reads principles but cannot see where they are real”."
+  - source: osos/I-031
+    relation: addresses
+    target: problem/science-hard-to-check
+    reason: "Requiring that “a person has verified what was delivered” could catch research results that nobody else has tried to check."
+  - source: osos/I-032
+    relation: addresses
+    new_problem: "Upfront costs can stop a large project from starting"
+    reason: "No existing problem covers projects that stall because “nobody can pay for all of it at once”."
+  - source: osos/I-033
+    relation: addresses
+    new_problem: "People without server access may be unable to start a project"
+    reason: "No existing problem covers the need for “access to the server” just to create a project."
+  - source: osos/I-035
+    relation: addresses
+    target: problem/science-hard-to-understand
+    reason: "Using social media posts “as a kind of explanation” could give readers a first way into a paper in a familiar format."
+  - source: osos/I-036
+    relation: addresses
+    target: problem/ideas-get-lost
+    reason: "An invitation to “share the thinking with one person” gives someone else a chance to carry an unfinished idea forward."
+  - source: osos/I-037
+    relation: addresses
+    new_problem: "People may have nowhere to discuss an OSOS idea"
+    reason: "No existing problem covers the need for separate kinds of discussion behind the proposal for “a forum and a Mastodon instance”."
+  - source: osos/I-038
+    relation: addresses
+    target: problem/ideas-get-lost
+    reason: "Letting someone “build upon other ideas” gives unfinished work a chance to continue with a new contributor."
+  - source: osos/I-039
+    relation: addresses
+    new_problem: "A temporary design choice can become permanent"
+    reason: "No existing problem covers keeping an early default “changeable later” through testing or a community decision."
+  - source: osos/I-040
+    relation: addresses
+    new_problem: "Readers may be stuck with a single colour scheme"
+    reason: "No existing problem covers the request for “Light and dark theme, always both” across the site."
+  - source: osos/I-041
+    relation: addresses
+    new_problem: "Special tools or permissions can prevent readers from correcting pages"
+    reason: "No existing problem covers how a reader can correct a page when doing so “needs Git or an invitation”."
+  - source: osos/I-042
+    relation: addresses
+    new_problem: "Project totals hide what individual tasks cost"
+    reason: "No existing problem covers the need to see “what each piece of work cost” within a project."
+  - source: osos/I-043
+    relation: addresses
+    new_problem: "An AI budget can run out before the most important work starts"
+    reason: "No existing problem covers directing an AI budget to the “projects that matter most for the goal”."
+  - source: osos/I-044
+    relation: addresses
+    new_problem: "An AI mistake can cost more to fix than to catch early"
+    reason: "No existing problem covers the risk that “the cost of the mistake is higher than the cost of a check” when using a cheaper model."
+  - source: osos/I-045
+    relation: addresses
+    new_problem: "Contributors lack a shared basis for setting pay"
+    reason: "No existing problem covers how to “decide pay for contributions” fairly across roles and levels of experience."
+  - source: osos/I-048
+    relation: addresses
+    target: problem/science-hard-to-check
+    reason: "Keeping “questions and discussions” with each research text would let readers raise doubts where others can check them."
+  - source: osos/I-050
+    relation: addresses
+    new_problem: "Lawmakers may have little evidence about a new technology’s effects"
+    reason: "No existing problem covers how to test a technology so that “the law changes only after the effects are known”."
+  - source: osos/I-052
+    relation: addresses
+    new_problem: "A list of names hides who did which part of the work"
+    reason: "No existing problem covers showing “how much they contributed to each piece of work” on a person’s profile."
+  - source: osos/I-053
+    relation: addresses
+    target: problem/science-background
+    reason: "Seeing “whose work a topic builds on” could give a learner context for ideas that an explanation takes for granted."
+  - source: osos/I-056
+    relation: addresses
+    new_problem: "People outside OSOS may miss discussions of its ideas"
+    reason: "No existing problem covers making profiles that “Mastodon users can follow and reply to” from outside OSOS."
+  - source: osos/I-057
+    relation: addresses
+    new_problem: "People may miss errors in their own reasoning about propaganda"
+    reason: "No problem in the preview focuses on learning to recognise “thinking errors, your own first” when faced with propaganda."
+  - source: osos/I-065
+    relation: addresses
+    new_problem: "People may overlook their role in shaping research tools"
+    reason: "No existing problem asks what role the public might play in shaping research tools if “The platform is civic technology”."
+  - source: osos/I-067
+    relation: addresses
+    target: problem/science-hard-to-check
+    reason: "Putting “results, experiments and discussions” beside the paper would help readers compare its claims with the work behind them."
+  - source: osos/I-068
+    relation: addresses
+    target: problem/science-hard-to-understand
+    reason: "Offering versions that are “plain and more technical” could help readers follow a paper at their own level."
+  - source: osos/I-069
+    relation: addresses
+    target: problem/science-hard-to-check
+    reason: "A change request that “asks for your claims” would tell reviewers exactly what they need to check."
+  - source: osos/I-070
+    relation: addresses
+    new_problem: "Supporting every type of reader and writer at once may be impractical"
+    reason: "No existing problem covers how to “start with what is manageable” when designing for many kinds of users."
+  - source: osos/I-072
+    relation: addresses
+    new_problem: "Participants may have no say in how OSOS itself is designed"
+    reason: "No existing problem focuses on opening “the design of the system” to changes from people who use it."
+  - source: osos/Q-010
+    relation: asked_about
+    new_problem: "The public name of OSOS is undecided"
+    reason: "No existing problem covers whether to keep the working name or “choose a public name now”."
+  - source: qa/do-bots-change-what-people-talk-about
+    relation: asked_about
+    new_problem: "The influence of bots on conversation topics is uncertain"
+    reason: "No problem in the preview asks whether bots “really change what people talk about” online."
+  - source: qa/what-is-propaganda
+    relation: asked_about
+    target: problem/science-background
+    reason: "The request to define propaganda “in simple words” asks for the meaning of a term that research on the subject may assume readers know."
+  - source: knowledge-tree-education-open-science
+    relation: works_on
+    target: problem/science-background
+    reason: "Mapping “the prerequisite links” among topics could show learners what they need to understand first."
+  - source: taiwan-1922-sms
+    relation: works_on
+    new_problem: "People may lose control of contact tracing data"
+    reason: "No existing problem covers the “dispute about police access” to information collected for contact tracing."
+  - source: taiwan-alignment-assemblies
+    relation: works_on
+    target: problem/taking-part-between-elections
+    reason: "The project studies “citizen deliberations on AI” as a way for people to shape policy between votes."
+  - source: taiwan-cofacts
+    relation: works_on
+    new_problem: "People may struggle to check rumours in chat messages"
+    reason: "No problem in the preview focuses on answering rumours where they spread with a “fact-checking chatbot on LINE”."
+  - source: taiwan-g0v
+    relation: works_on
+    target: problem/taking-part-between-elections
+    reason: "The project looks at how volunteers “built many of Taiwan's participation tools” for people to take part in public decisions."
+  - source: taiwan-join
+    relation: works_on
+    target: problem/taking-part-between-elections
+    reason: "Studying “petitions that need a signature threshold to get a public answer” examines one way citizens can press for a response between elections."
+  - source: taiwan-lessons-for-osos
+    relation: works_on
+    target: problem/taking-part-between-elections
+    reason: "Asking what transfers from “Taiwan's digital democracy” includes whether people who need anonymity can take part safely."
+  - source: taiwan-mask-map
+    relation: works_on
+    new_problem: "People may not know which pharmacies have masks in stock"
+    reason: "No existing problem covers how “pharmacy stock published as open data” could help people locate masks during rationing."
+  - source: taiwan-polis
+    relation: works_on
+    target: problem/taking-part-between-elections
+    reason: "The project examines how mapping votes into “opinion groups and common ground” could help many voices inform a decision."
+  - source: taiwan-vtaiwan
+    relation: works_on
+    target: problem/taking-part-between-elections
+    reason: "Following a policy question through “proposal, opinion, reflection and legislation” traces how public input can reach lawmakers."

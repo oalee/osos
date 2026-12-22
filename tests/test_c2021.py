@@ -115,6 +115,11 @@ class Decisions(Fixture):
         self.assertEqual(self.store.copy_status(SENDER, "Mine")["outstanding"], [])
         self.assertIn("Accepted in part", self.call())
         self.assertIn("Needs evidence.", self.call())
+        timeline = self.call(SENDER, fp.PAGE + "?tab=discussion").split("<aside>")[0]
+        self.assertIn("Round 1 · Paragraph 1", timeline)
+        self.assertIn("<b>Accepted in part</b>", timeline)
+        self.assertIn("Needs evidence.", timeline)
+        self.assertNotIn("<time></time>", timeline)
         self.assertIn("Needs evidence.", self.call(SENDER, "/api/inbox"))
         release, = json.loads(self.call(OWNER, "/api/release-status?id=" + FID))["accepted"]
         self.assertEqual(release["text"], "Birds soar.")
@@ -129,6 +134,7 @@ class Decisions(Fixture):
             self.assertNotIn(private, page)
         self.post("changeundo", OWNER, dict(id=FID, token=response["undo"]))
         self.assertEqual(self.paper, self.original)
+        self.assertNotIn("Needs evidence.", self.call(SENDER, fp.PAGE + "?tab=discussion"))
         self.assertEqual(self.preview()["status"], "open")
         self.assertNotIn("landed", self.preview())
 

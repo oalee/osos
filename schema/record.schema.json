@@ -263,6 +263,33 @@
   },
   "allOf": [
     {
+      "if": {"properties": {"kind": {"const": "problem"}}, "required": ["kind"]},
+      "then": {
+        "required": ["extra"],
+        "properties": {
+          "extra": {
+            "required": ["level"],
+            "properties": {
+              "level": {"enum": ["open-science", "world", "project"]},
+              "parent": {"$ref": "#/$defs/problemSlug"},
+              "project": {"$ref": "#/$defs/problemSlug"},
+              "blocks": {"$ref": "#/$defs/problemSlug"},
+              "serves": {"$ref": "#/$defs/problemSlug"},
+              "aliases": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/problemSlug"}}
+            },
+            "allOf": [
+              {"if": {"properties": {"level": {"enum": ["world", "project"]}}}, "then": {"required": ["parent"]}},
+              {
+                "if": {"properties": {"level": {"const": "project"}}},
+                "then": {"required": ["project"]},
+                "else": {"not": {"anyOf": [{"required": ["project"]}, {"required": ["blocks"]}, {"required": ["serves"]}]}}
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
       "if": {
         "properties": {
           "kind": {
@@ -558,6 +585,7 @@
     }
   ],
   "$defs": {
+    "problemSlug": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,59}$"},
     "id": {
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9-]{0,62}/[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$",
