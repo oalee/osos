@@ -116,7 +116,7 @@ fi
 PW=$(grep '^Password: ' test-accounts.txt | tail -1 | cut -d' ' -f2)
 git -c credential.helper= push "http://osos-admin:${PW}@127.0.0.1:3001/osos/osos.git" main
 # Off-machine copy on GitHub (public, the author's choice 2026-12-11): same branch, never fatal.
-git remote get-url github >/dev/null 2>&1 && { git push -q github main || echo "github: push failed (not fatal)" >&2; }
+git remote get-url github >/dev/null 2>&1 && { tools/github_sync.sh || echo "github: sync failed (not fatal)" >&2; }
 # The WLF paper (same word check already done above, before the commit): push only when it had no hit; failure is not fatal.
 if [ -d "$PAPER/.git" ]; then
   if [ "$PAPER_HITS" -eq 0 ]; then

@@ -91,8 +91,9 @@ class Step2(unittest.TestCase):
 
     def test_opening_switches(self):
         flags = json.loads((ROOT / "editor/config.json").read_text())["features"]
-        for key in ("inbox", "review_session", "inbox_invited", "review_requests", "inbox_decisions"):
-            self.assertIs(flags[key], self.x.flags.get(key, False))
+        # Steps 2 and 3 live since 2026-12-22; inbox_decisions is not part of them
+        live = dict(inbox=True, review_session=True, inbox_invited=True, review_requests=True, inbox_decisions=False)
+        self.assertEqual({k: flags[k] for k in live}, live)
 
     def test_final_paragraph_suggestions_preserve_the_original_ending(self):
         for ending in ("", "\n", "  \n"):

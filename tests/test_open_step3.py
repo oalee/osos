@@ -130,9 +130,10 @@ class Step3(unittest.TestCase):
         self.store.reports = queue
 
     def test_lists_and_public_errors(self):
+        # Live since 2026-12-22 (docs/design/opening-plan.md Step 3): all but paragraph comments, which wait for a named moderator.
         flags = json.loads((ROOT / "editor/config.json").read_text())["features"]
-        for switch in SWITCHES:
-            self.assertIs(flags[switch], False)
+        self.assertEqual({k: flags[k] for k in SWITCHES}, dict(dict.fromkeys(SWITCHES, True), paragraph_comments=False))
+        self.flags.update(dict.fromkeys(SWITCHES, False))   # the rest of this test checks the switched-off behaviour
         self.thread(self.first)
         self.api(self.first, LIST, code=404)
         self.enable("issue_lists")

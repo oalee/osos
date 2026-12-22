@@ -77,7 +77,8 @@ home:
     description: 'With open science, everyone can see how researchers got their results. On OSOS you can check their work and build on it.'
     kicker: OSOS · Open Source Open Science
     h1: Science that everyone can learn, check and carry further
-    lead: 'On OSOS, researchers share their work as they go, like people who write open-source software. Anyone can check the work, spot a mistake and propose a fix.'
+    lead: "On OSOS you can learn how science works, check a claim against its evidence and suggest a correction. Today that works on our first open paper; more problems and papers will open as people join."
+    # lead until 2026-12-22: "On OSOS, researchers share their work as they go, like people who write open-source software. Anyone can check the work, spot a mistake and propose a fix." Replaced after the classroom-and-lab review (osos-coordination/analysis/classroom-lab-*.md): it spoke only to researchers.
     contribute: {text: Contribute to a paper or the platform, href: /en/contribute/}
     # LANDING-VISION-01, 2026-12-17. Codex AI draft, not reviewed by a person.
     vision_story:
@@ -246,15 +247,3 @@ home:
       text: 'علمی که هر کسی بتواند یاد بگیرد، بسنجد و ادامه بدهد: هر کسی می‌تواند هر چیزی را یاد بگیرد، به شیوه و در عمقی که به کارش می‌آید؛ هر
         کسی می‌تواند یک ایده را با شواهدش بسنجد و آن را ادامه بدهد، هر که باشد و هر زمان که بیاید؛ و با هم، جلوی چشم همه، روی مشکل‌های مشترکمان
         کار می‌کنیم.'
-# ---------------------------------------------------------------------------------------------------------------------------------
-# A draft of the landing's `lead` (one sentence on what OSOS is), shown beside the live page at /en/landing-lead-draft/ for the
-# author to compare. From the author's words of 2026-12-22: OSOS is a place where everyone can learn, a kind of classroom, and where
-# we do open science, researching together on the same ideas and problems and collaborating transparently. When the author approves,
-# move `lead` into home.en.lead and delete this block. Revised after Claude's and Codex's analyses (osos-coordination/analysis/classroom-lab-*.md):
-# one place for learners and researchers, no promise beyond what works today. AI draft (claude-opus-5-5, 2026-12-22), not reviewed by a person.
-home_lead_draft:
-  en:
-    path: landing-lead-draft
-    lead: "On OSOS you can learn how science works, check a claim against its evidence and suggest a correction. Today that works on our first open paper; more problems and papers will open as people join."
-    banner: "Draft of the opening sentence, for comparison. Not yet the live page."
-    live: "See the live page"
