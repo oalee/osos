@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-communication-studies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Communication studies"
 msgstr "مطالعات ارتباطی"
 
@@ -24,7 +24,7 @@ msgstr "مطالعات ارتباطی"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-communication-studies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**The study of how people and media create, send and receive messages.** "
 "This page quotes Wikipedia's summary, gives a plain version and shows where "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-communication-studies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-communication-studies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Communication studies is an academic discipline that deals with processes "
 "of human communication and behavior, patterns of communication in "
@@ -76,7 +76,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-communication-studies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Communication studies\", Wikipedia, [revision "
 "1382712391](https://en.wikipedia.org/w/index.php?title=Communication_studies&oldid=1382712391)"
@@ -100,7 +100,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-communication-studies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -108,7 +108,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-communication-studies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -120,7 +120,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-communication-studies.md
-#, markdown-text
 msgid ""
 "Communication studies looks at how people create, share and understand "
 "messages, face to face and through media such as newspapers, television and "
@@ -134,7 +133,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-communication-studies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -142,7 +141,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-communication-studies.md
-#, markdown-text
 msgid "**Broader topics:** [Social sciences](wiki-social-sciences.md)"
 msgstr "**موضوع‌های کلی‌تر:** [علوم اجتماعی](wiki-social-sciences.md)"
 
@@ -150,7 +148,6 @@ msgstr "**موضوع‌های کلی‌تر:** [علوم اجتماعی](wiki-so
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-communication-studies.md
-#, markdown-text
 msgid ""
 "**Narrower topics:** [Disinformation](wiki-disinformation.md) · [Media "
 "literacy](wiki-media-literacy.md) · [Persuasion](wiki-persuasion.md) · "
@@ -168,7 +165,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-communication-studies.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/communication-"
@@ -182,7 +178,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-communication-studies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -190,7 +186,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-communication-studies.md
-#, markdown-text
 msgid ""
 "[Communication studies on "
 "Wikipedia](https://en.wikipedia.org/wiki/Communication_studies): the full "
@@ -204,7 +199,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-communication-studies.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -212,5 +206,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-11 08:44+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -230,23 +230,23 @@ msgstr ""
 #. type: Title ##
 #: projects/taiwan-join/taiwan-join.md
 #, no-wrap
-msgid "What OSOS can take from it"
+msgid "What Open Science can take from it"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-join/taiwan-join.md
 msgid ""
 "A **clear threshold that obliges an answer** is simple and understandable. "
-"OSOS could use \"me too\" counts on a problem the same way: past a number, a"
-" named person must answer in public by a date."
+"Open Science could use \"me too\" counts on a problem the same way: past a "
+"number, a named person must answer in public by a date."
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-join/taiwan-join.md
 msgid ""
 "An answer has **fixed outcomes** (adopt, partly adopt, set aside, reject) "
-"and reasons. OSOS records already have statuses; the answer could use these "
-"four words."
+"and reasons. Open Science records already have statuses; the answer could "
+"use these four words."
 msgstr ""
 
 #. type: Plain text

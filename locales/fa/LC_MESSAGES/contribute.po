@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-20 17:30+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -389,9 +389,14 @@ msgstr "پیش از شروع"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: contribute.md
+#, fuzzy
+#| msgid ""
+#| "Please read the [code of conduct](code-of-conduct.md). To see how OSOS "
+#| "explains itself, read [OSOS explained](projects/osos/osos-explainer.md)."
 msgid ""
-"Please read the [code of conduct](code-of-conduct.md). To see how OSOS "
-"explains itself, read [OSOS explained](projects/osos/osos-explainer.md)."
+"Please read the [code of conduct](code-of-conduct.md). To see how Open "
+"Science explains itself, read [Open Science explained](projects/osos/osos-"
+"explainer.md)."
 msgstr ""
 "لطفاً [آیین‌نامه‌ی رفتاری](code-of-conduct.md) را بخوانید. برای دیدن اینکه "
 "اوسوس چگونه خودش را توضیح می‌دهد، [توضیح اوسوس](projects/osos/osos-"

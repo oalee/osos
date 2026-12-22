@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-deliberative-democracy.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Deliberative democracy"
 msgstr "مردم‌سالاری مشورتی"
 
@@ -24,7 +24,7 @@ msgstr "مردم‌سالاری مشورتی"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-deliberative-democracy.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Democracy in which decisions come from reasoned discussion among those "
 "affected.** This page quotes Wikipedia's summary, gives a plain version and "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-deliberative-democracy.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-deliberative-democracy.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Deliberative democracy or discursive democracy is a form of democracy in "
 "which deliberation is central to decision-making. It often shows "
@@ -68,7 +68,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-deliberative-democracy.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Deliberative democracy\", Wikipedia, [revision "
 "1386545228](https://en.wikipedia.org/w/index.php?title=Deliberative_democracy&oldid=1386545228)"
@@ -92,7 +92,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-deliberative-democracy.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -100,7 +100,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-deliberative-democracy.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -112,7 +112,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-deliberative-democracy.md
-#, markdown-text
 msgid ""
 "Deliberative democracy is a kind of democracy built on talking things "
 "through. Instead of only counting votes, people affected by a decision "
@@ -138,7 +137,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-deliberative-democracy.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -146,7 +145,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-democracy.md
-#, markdown-text
 msgid "**Broader topics:** [Democracy](wiki-democracy.md)"
 msgstr "**موضوع‌های کلی‌تر:** [دموکراسی](wiki-democracy.md)"
 
@@ -154,7 +152,6 @@ msgstr "**موضوع‌های کلی‌تر:** [دموکراسی](wiki-democracy
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-democracy.md
-#, markdown-text
 msgid ""
 "**Narrower topics:** [Consensus "
 "measurement](https://ososcience.duckdns.org/explore/#/map?focus=topic/consensus-"
@@ -170,7 +167,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-democracy.md
-#, markdown-text
 msgid ""
 "**Proposals:** [Digital democracy under dictatorship: Iran as a case "
 "study](https://ososcience.duckdns.org/explore/#/map?focus=proposal/digital-"
@@ -185,7 +181,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-democracy.md
-#, markdown-text
 msgid ""
 "**Case studies:** [vTaiwan "
 "(Taiwan)](https://ososcience.duckdns.org/explore/#/map?focus=case/vtaiwan)"
@@ -197,7 +192,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-democracy.md
-#, markdown-text
 msgid ""
 "**Ideas, questions and decisions:** [osos/Q-012 How is OSOS governed "
 "democratically?](https://ososcience.duckdns.org/explore/#/map?focus=osos/Q-012)"
@@ -218,7 +212,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-democracy.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/deliberative-"
@@ -232,7 +225,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-deliberative-democracy.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -240,7 +233,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-democracy.md
-#, markdown-text
 msgid ""
 "[Deliberative democracy on "
 "Wikipedia](https://en.wikipedia.org/wiki/Deliberative_democracy): the full "
@@ -254,7 +246,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-democracy.md
-#, markdown-text
 msgid ""
 "Small et al. (2021): [Polis: Scaling Deliberation by Mapping High "
 "Dimensional Opinion Spaces](https://doi.org/10.6035/recerca.5516)"
@@ -266,7 +257,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-democracy.md
-#, markdown-text
 msgid ""
 "Bächtiger et al. (eds.) (2018): [The Oxford Handbook of Deliberative "
 "Democracy](https://doi.org/10.1093/oxfordhb/9780198747369.001.0001)"
@@ -278,7 +268,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-deliberative-democracy.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -286,5 +275,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

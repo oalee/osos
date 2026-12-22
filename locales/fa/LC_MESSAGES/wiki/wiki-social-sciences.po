@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-social-sciences.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Social sciences"
 msgstr "علوم اجتماعی"
 
@@ -24,7 +24,7 @@ msgstr "علوم اجتماعی"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-sciences.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**The sciences that study people, societies and how they interact.** This "
 "page quotes Wikipedia's summary, gives a plain version and shows where the "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-sciences.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-social-sciences.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Social science is one of the branches of science, devoted to the study of "
 "societies and the relationships among members within those societies. The "
@@ -68,7 +68,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-sciences.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Social science\", Wikipedia, [revision "
 "1390244306](https://en.wikipedia.org/w/index.php?title=Social_science&oldid=1390244306)"
@@ -92,7 +92,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-sciences.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -100,7 +100,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-sciences.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -112,7 +112,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-sciences.md
-#, markdown-text
 msgid ""
 "The social sciences study people and societies: how we behave, live "
 "together, govern ourselves and trade. They include sociology, psychology, "
@@ -128,7 +127,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-sciences.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -136,7 +135,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-sciences.md
-#, markdown-text
 msgid "**Broader topics:** [Science](wiki-science.md)"
 msgstr "**موضوع‌های کلی‌تر:** [علم](wiki-science.md)"
 
@@ -144,7 +142,6 @@ msgstr "**موضوع‌های کلی‌تر:** [علم](wiki-science.md)"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-sciences.md
-#, markdown-text
 msgid ""
 "**Narrower topics:** [Anthropology](wiki-anthropology.md) · [Communication "
 "studies](wiki-communication-studies.md) · [Computational social "
@@ -167,7 +164,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-sciences.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/social-"
@@ -181,7 +177,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-sciences.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -189,7 +185,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-sciences.md
-#, markdown-text
 msgid ""
 "[Social science on Wikipedia](https://en.wikipedia.org/wiki/Social_science):"
 " the full article, its sources and its talk page"
@@ -202,7 +197,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-sciences.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -210,5 +204,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

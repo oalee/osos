@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-19 18:39+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -25,10 +25,14 @@ msgstr "ایده یا پروژه‌ای پیشنهاد دهید"
 # date=2026-12-10
 #. type: Plain text
 #: start-a-project.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "**Anyone can propose an idea for OSOS. You do not need to be a scientist: if"
+#| " you can answer eight plain questions, you can write a proposal.**\n"
 msgid ""
-"**Anyone can propose an idea for OSOS. You do not need to be a scientist: if"
-" you can answer eight plain questions, you can write a proposal.**\n"
+"**Anyone can propose an idea for Open Science. You do not need to be a "
+"scientist: if you can answer eight plain questions, you can write a "
+"proposal.**\n"
 msgstr ""
 "**هر کس می‌تواند برای اوسوس ایده‌ای پیشنهاد دهد. لازم نیست دانشمند باشید: "
 "اگر بتوانید به هشت پرسش ساده پاسخ دهید، می‌توانید طرح پیشنهادی بنویسید.**\n"

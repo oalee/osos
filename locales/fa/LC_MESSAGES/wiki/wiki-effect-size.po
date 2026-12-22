@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-16 18:06+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title #
 #: wiki/wiki-effect-size.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Effect size"
 msgstr "اندازه‌ی اثر"
 
@@ -24,7 +24,7 @@ msgstr "اندازه‌ی اثر"
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-effect-size.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**A number that says how large a difference or relationship is, not only "
 "whether it is statistically significant.** This page quotes Wikipedia's "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-effect-size.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-effect-size.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> In statistics, an effect size is a quantitative measure of the magnitude "
 "and often direction of a phenomenon. It can refer to the value of a "
@@ -70,7 +70,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-effect-size.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Effect size\", Wikipedia, [revision "
 "1390044551](https://en.wikipedia.org/w/index.php?title=Effect_size&oldid=1390044551)"
@@ -94,7 +94,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-effect-size.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -102,7 +102,7 @@ msgstr "به زبان ساده"
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-effect-size.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
 " a person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -114,7 +114,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-effect-size.md
-#, markdown-text
 msgid ""
 "An effect size is a number that says how big a difference or relationship "
 "is, and often in which direction, instead of only whether it is "
@@ -139,7 +138,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-effect-size.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -147,7 +146,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-effect-size.md
-#, markdown-text
 msgid "**Broader topics:** [Statistics](wiki-statistics.md)"
 msgstr "**موضوع‌های کلی‌تر:** [آمار](wiki-statistics.md)"
 
@@ -155,7 +153,6 @@ msgstr "**موضوع‌های کلی‌تر:** [آمار](wiki-statistics.md)"
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-effect-size.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/effect-"
@@ -168,7 +165,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-effect-size.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -176,7 +173,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-effect-size.md
-#, markdown-text
 msgid ""
 "[Effect size on Wikipedia](https://en.wikipedia.org/wiki/Effect_size): the "
 "full article, its sources and its talk page"
@@ -189,7 +185,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-effect-size.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -197,5 +192,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

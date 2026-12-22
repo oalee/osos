@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-16 18:06+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title #
 #: wiki/wiki-manipulation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Manipulation"
 msgstr "دست‌کاری"
 
@@ -24,7 +24,7 @@ msgstr "دست‌کاری"
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-manipulation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Deliberate, underhanded influence on a person or a public that serves the "
 "manipulator's own aims, generally seen as dishonest.** This page quotes "
@@ -40,13 +40,13 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-manipulation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-manipulation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> In psychology, manipulation is defined as a deliberate action that aims to"
 " influence or control another person in an underhanded or subtle manner "
@@ -62,7 +62,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-manipulation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Manipulation (psychology)\", Wikipedia, [revision "
 "1391533159](https://en.wikipedia.org/w/index.php?title=Manipulation_%28psychology%29&oldid=1391533159)"
@@ -84,7 +84,7 @@ msgstr ""
 
 #. type: Plain text
 #: wiki/wiki-manipulation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Media manipulation refers to orchestrated campaigns in which actors "
 "exploit the distinctive features of broadcasting mass communications or "
@@ -102,7 +102,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-manipulation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Media manipulation\", Wikipedia, [revision "
 "1389043939](https://en.wikipedia.org/w/index.php?title=Media_manipulation&oldid=1389043939)"
@@ -122,7 +122,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-manipulation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -130,7 +130,7 @@ msgstr "به زبان ساده"
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-manipulation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
 " a person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -142,7 +142,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-manipulation.md
-#, markdown-text
 msgid ""
 "To manipulate someone is to influence or control them in a hidden or sneaky "
 "way that serves your own aims. The usual tools named are seduction, "
@@ -170,7 +169,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-manipulation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -178,7 +177,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-manipulation.md
-#, markdown-text
 msgid ""
 "**Broader topics:** [Persuasion](wiki-persuasion.md) · [Psychology](wiki-"
 "psychology.md)"
@@ -190,7 +188,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-manipulation.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/manipulation)"
@@ -202,7 +199,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-manipulation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -210,7 +207,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-manipulation.md
-#, markdown-text
 msgid ""
 "[Manipulation (psychology) on "
 "Wikipedia](https://en.wikipedia.org/wiki/Manipulation_%28psychology%29): the"
@@ -224,7 +220,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-manipulation.md
-#, markdown-text
 msgid ""
 "[Media manipulation on "
 "Wikipedia](https://en.wikipedia.org/wiki/Media_manipulation): the full "
@@ -238,7 +233,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-manipulation.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -246,5 +240,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

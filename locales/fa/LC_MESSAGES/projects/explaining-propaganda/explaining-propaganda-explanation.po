@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:23+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -24,7 +24,7 @@ msgstr "توضیح پروپاگاندا: توضیح"
 # date=2026-12-10
 #. type: Title #
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Explaining propaganda: the problem, the idea and how it would work"
 msgstr "توضیح پروپاگاندا: مسئله، ایده و شیوه‌ی کار"
 
@@ -32,7 +32,7 @@ msgstr "توضیح پروپاگاندا: مسئله، ایده و شیوه‌ی 
 # date=2026-12-10
 #. type: Plain text
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**This page explains in plain language why the proposal exists and how it "
 "would work.** Numbers in brackets like (C1) point to the claims in the "
@@ -46,7 +46,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Why this project"
 msgstr "چرا این پروژه"
 
@@ -54,7 +54,19 @@ msgstr "چرا این پروژه"
 # date=2026-12-10
 #. type: Plain text
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
-#, markdown-text
+#, fuzzy
+#| msgid ""
+#| "The research project [Propaganda on Twitter around Woman Life "
+#| "Freedom](../wlf-propaganda/wlf-overview.md) finds political groups on "
+#| "Persian Twitter and studies how they used propaganda techniques. Its results"
+#| " only make sense to a reader who already knows what \"propaganda\" and a "
+#| "\"propaganda technique\" mean. Most readers do not, and the word is used "
+#| "loosely in everyday talk. That is why `wlf-propaganda` **depends on** this "
+#| "project in the "
+#| "[map](https://ososcience.duckdns.org/explore/#/map?focus=explaining-"
+#| "propaganda): the paper can be written without it, but it cannot be "
+#| "understood by everyone without it, which is the OSOS requirement (design "
+#| "document, section 2, principle 3)."
 msgid ""
 "The research project [Propaganda on Twitter around Woman Life "
 "Freedom](../wlf-propaganda/wlf-overview.md) finds political groups on "
@@ -65,8 +77,8 @@ msgid ""
 "project in the "
 "[map](https://ososcience.duckdns.org/explore/#/map?focus=explaining-"
 "propaganda): the paper can be written without it, but it cannot be "
-"understood by everyone without it, which is the OSOS requirement (design "
-"document, section 2, principle 3)."
+"understood by everyone without it, which is the Open Science requirement "
+"(design document, section 2, principle 3)."
 msgstr ""
 "پروژه‌ی پژوهشی [پروپاگاندا در توییتر پیرامون زن، زندگی، آزادی](../wlf-"
 "propaganda/wlf-overview.md) گروه‌های سیاسی در توییتر فارسی را پیدا می‌کند و "
@@ -83,7 +95,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
-#, markdown-text
 msgid ""
 "There is also a public reason. Teaching people to recognise propaganda has a"
 " long history: in the 1930s the Institute for Propaganda Analysis produced "
@@ -103,7 +114,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "What \"explaining propaganda well\" means"
 msgstr "«توضیح خوب پروپاگاندا» یعنی چه"
 
@@ -111,7 +122,6 @@ msgstr "«توضیح خوب پروپاگاندا» یعنی چه"
 # date=2026-12-10
 #. type: Plain text
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
-#, markdown-text
 msgid "A good explanation would:"
 msgstr "یک توضیح خوب:"
 
@@ -119,7 +129,6 @@ msgstr "یک توضیح خوب:"
 # date=2026-12-10
 #. type: Bullet: '1. '
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
-#, markdown-text
 msgid ""
 "**Give one clear definition and say where it comes from.** A widely used "
 "one: propaganda is \"the deliberate, systematic attempt to shape "
@@ -140,7 +149,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '2. '
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
-#, markdown-text
 msgid ""
 "**Separate propaganda from persuasion, advertising and plain error.** Not "
 "every one-sided message is propaganda; intent and method matter."
@@ -152,7 +160,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '3. '
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
-#, markdown-text
 msgid ""
 "**Show techniques with real, neutral examples.** Research uses named "
 "techniques; one widely used scheme labels text fragments with eighteen of "
@@ -171,7 +178,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '4. '
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
-#, markdown-text
 msgid ""
 "**Be understandable without background.** Plain language first, deeper on "
 "request (design document, section 8), in English and Farsi."
@@ -183,7 +189,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '5. '
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
-#, markdown-text
 msgid ""
 "**Be honest about limits.** Spotting a technique in a sentence does not "
 "prove that the author is a propagandist, and automatic detection makes "
@@ -196,7 +201,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '6. '
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
-#, markdown-text
 msgid ""
 "**Be tested.** Readers should be able to recognise a technique in a new "
 "example afterwards, not only remember the definition."
@@ -208,7 +212,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: projects/explaining-propaganda/explaining-propaganda-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Next:** the [details](explaining-propaganda-details.md): deliverables with"
 " measures, cost, risks, open questions and claims. Or go back to the "

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 02:10+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -132,9 +132,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: projects/osos/osos-data.md
+#, fuzzy
+#| msgid ""
+#| "OSOS follows the open-science rule that data and code are open where "
+#| "possible. This page lists what the platform project will publish and where."
 msgid ""
-"OSOS follows the open-science rule that data and code are open where "
-"possible. This page lists what the platform project will publish and where."
+"Open Science follows the open-science rule that data and code are open where"
+" possible. This page lists what the platform project will publish and where."
 msgstr ""
 "اوسوس از قاعده‌ی علم باز پیروی می‌کند که داده و کد هر جا ممکن است باز باشند."
 " این صفحه فهرست می‌کند پروژه‌ی بستر چه چیزی و کجا منتشر خواهد کرد."

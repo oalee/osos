@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 01:52+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -13,24 +13,28 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-OSOS-AI-Prompt: provenance/prompts/09-restructure-site-language-as-setting.md\n"
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title #
 #: index.md
-#, no-wrap
-msgid "OSOS: Open Source Open Science"
-msgstr "OSOS: علم باز، متن‌باز"
+#, fuzzy, no-wrap
+#| msgid "Open science"
+msgid "Open Science"
+msgstr "علم باز"
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
 #. type: Plain text
 #: index.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "**OSOS is open science, put into practice. It is open itself: every page, "
+#| "paper, decision and line of code has a public history. If you find an error,"
+#| " it can be corrected, and the correction is recorded for everyone to "
+#| "see.**\n"
 msgid ""
-"**OSOS is open science, put into practice. It is open itself: every page, "
-"paper, decision and line of code has a public history. If you find an error,"
-" it can be corrected, and the correction is recorded for everyone to "
-"see.**\n"
+"**Here you can see how research takes shape. Every page, paper, decision and"
+" line of code has a public history. If you find an error, it can be "
+"corrected, and the correction is recorded for everyone to see.**\n"
 msgstr ""
 "**اوسوس علم باز را در عمل پیاده می‌کند. خودش هم باز است: هر صفحه، مقاله، "
 "تصمیم و خط کد سابقه‌ی عمومی دارد. اگر خطایی پیدا کنید، می‌شود آن را اصلاح "
@@ -85,11 +89,10 @@ msgstr "خود پژوهش: مقاله‌ها، روش‌ها، داده‌ها �
 msgid "**Ideas & decisions**\n"
 msgstr "**ایده‌ها و تصمیم‌ها**\n"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: index.md
-msgid "The questions, ideas and decisions behind OSOS, in the open."
-msgstr "پرسش‌ها، ایده‌ها و تصمیم‌های پشت اوسوس، در برابر چشم همه."
+msgid "The questions, ideas and decisions behind Open Science, in the open."
+msgstr "پرسش‌ها، ایده‌ها و تصمیم‌های پشت علم باز، در برابر چشم همه."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -145,9 +148,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: index.md
+#, fuzzy
+#| msgid ""
+#| "OSOS is an early draft. Some pages are placeholders, and nothing is reviewed"
+#| " by a person unless it says so."
 msgid ""
-"OSOS is an early draft. Some pages are placeholders, and nothing is reviewed"
-" by a person unless it says so."
+"Open Science is an early draft. Some pages are placeholders, and nothing is "
+"reviewed by a person unless it says so."
 msgstr ""
 "اوسوس هنوز پیش‌نویسی اولیه است. بعضی صفحه‌ها جای‌نگه‌دارند، و هیچ چیز "
 "بازبینی‌شده‌ی انسانی نیست مگر اینکه خودش بگوید."
@@ -171,6 +178,16 @@ msgstr ""
 "انسان بازبینی نشده · "
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/index.md)"
 " · [منشأ هوش مصنوعی](provenance.md)*\n"
+
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#, no-wrap
+#~ msgid "OSOS: Open Source Open Science"
+#~ msgstr "OSOS: علم باز، متن‌باز"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid "The questions, ideas and decisions behind OSOS, in the open."
+#~ msgstr "پرسش‌ها، ایده‌ها و تصمیم‌های پشت اوسوس، در برابر چشم همه."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #, no-wrap
@@ -198,11 +215,6 @@ msgstr ""
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #~ msgid "Short explanations in plain words, in your language."
 #~ msgstr "توضیح‌های کوتاه با کلمه‌های ساده، به زبان خودتان."
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#, no-wrap
-#~ msgid "Open science"
-#~ msgstr "علم باز"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -396,8 +408,5 @@ msgstr ""
 #~ "توضیح داده و بازتولید می‌شود، و از ابزارهای متن‌باز موجود سر هم شده است، نه "
 #~ "اینکه از صفر ساخته شود.**\n"
 
-msgid "Open Science: Open Source Open Science"
-msgstr "OSOS: علم باز، متن‌باز"
-
-msgid "The questions, ideas and decisions behind Open Science, in the open."
-msgstr "پرسش‌ها، ایده‌ها و تصمیم‌های پشت علم باز، در برابر چشم همه."
+#~ msgid "Open Science: Open Source Open Science"
+#~ msgstr "OSOS: علم باز، متن‌باز"

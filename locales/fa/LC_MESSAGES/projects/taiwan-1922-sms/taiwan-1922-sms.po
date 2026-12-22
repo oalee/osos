@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 21:28+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -226,30 +226,30 @@ msgstr ""
 #. type: Title ##
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
 #, no-wrap
-msgid "What OSOS can take from it"
+msgid "What Open Science can take from it"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
 msgid ""
 "**Collect the minimum and say who holds it.** 1922 stored three fields with "
-"a deletion date. OSOS's privacy rules (pseudonyms, no IP addresses, deletion"
-" dates) follow the same idea."
+"a deletion date. Open Science's privacy rules (pseudonyms, no IP addresses, "
+"deletion dates) follow the same idea."
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
 msgid ""
 "**Let people check who looked at their data.** The access-record service is "
-"a good pattern for any OSOS data about participants."
+"a good pattern for any Open Science data about participants."
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-1922-sms/taiwan-1922-sms.md
 msgid ""
-"**Promises need rules, not only goodwill.** For OSOS, and above all for "
-"Iranian participants, a privacy promise must be backed by design (data that "
-"does not exist cannot be handed over), not only by policy."
+"**Promises need rules, not only goodwill.** For Open Science, and above all "
+"for Iranian participants, a privacy promise must be backed by design (data "
+"that does not exist cannot be handed over), not only by policy."
 msgstr ""
 
 #. type: Plain text

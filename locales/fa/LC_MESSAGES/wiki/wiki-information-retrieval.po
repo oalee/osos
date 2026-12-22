@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-information-retrieval.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Information retrieval"
 msgstr "بازیابی اطلاعات"
 
@@ -24,7 +24,7 @@ msgstr "بازیابی اطلاعات"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-information-retrieval.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Finding relevant documents or information in large collections, as search "
 "engines do.** This page quotes Wikipedia's summary, gives a plain version "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-information-retrieval.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-information-retrieval.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> In computing and information science, information retrieval (IR) is the "
 "task of identifying and retrieving information system resources that are "
@@ -70,7 +70,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-information-retrieval.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Information retrieval\", Wikipedia, [revision "
 "1387555692](https://en.wikipedia.org/w/index.php?title=Information_retrieval&oldid=1387555692)"
@@ -94,7 +94,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-information-retrieval.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -102,7 +102,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-information-retrieval.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -114,7 +114,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-information-retrieval.md
-#, markdown-text
 msgid ""
 "Information retrieval is about finding the documents or information you need"
 " in a large collection, as search engines do. It studies how to match "
@@ -128,7 +127,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-information-retrieval.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -136,7 +135,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-information-retrieval.md
-#, markdown-text
 msgid "**Broader topics:** [Computer science](wiki-computer-science.md)"
 msgstr "**موضوع‌های کلی‌تر:** [علوم رایانه](wiki-computer-science.md)"
 
@@ -144,7 +142,6 @@ msgstr "**موضوع‌های کلی‌تر:** [علوم رایانه](wiki-comp
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-information-retrieval.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/information-"
@@ -158,7 +155,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-information-retrieval.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -166,7 +163,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-information-retrieval.md
-#, markdown-text
 msgid ""
 "[Information retrieval on "
 "Wikipedia](https://en.wikipedia.org/wiki/Information_retrieval): the full "
@@ -180,7 +176,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-information-retrieval.md
-#, markdown-text
 msgid ""
 "Manning et al. (2008): [Introduction to Information "
 "Retrieval](https://doi.org/10.1017/cbo9780511809071)"
@@ -192,7 +187,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-information-retrieval.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -200,5 +194,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

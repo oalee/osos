@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-propaganda.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Propaganda"
 msgstr "پروپاگاندا"
 
@@ -24,7 +24,7 @@ msgstr "پروپاگاندا"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-propaganda.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Deliberate, systematic attempts to shape what people perceive and think in"
 " order to serve the propagandist's aims.** This page quotes Wikipedia's "
@@ -39,13 +39,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-propaganda.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-propaganda.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Propaganda is a form of mass communication that is primarily used to "
 "influence an audience and persuade them to further an agenda. Propaganda may"
@@ -65,7 +65,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-propaganda.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Propaganda\", Wikipedia, [revision "
 "1389742928](https://en.wikipedia.org/w/index.php?title=Propaganda&oldid=1389742928)"
@@ -89,7 +89,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-propaganda.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -97,7 +97,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-propaganda.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -109,7 +109,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-propaganda.md
-#, markdown-text
 msgid ""
 "Propaganda is communication designed to push people towards a goal set by "
 "whoever is behind it. It is aimed at large audiences. It often shows only "
@@ -133,7 +132,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-propaganda.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -141,7 +140,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-propaganda.md
-#, markdown-text
 msgid ""
 "**Broader topics:** [Communication studies](wiki-communication-studies.md) ·"
 " [Persuasion](wiki-persuasion.md)"
@@ -153,7 +151,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-propaganda.md
-#, markdown-text
 msgid ""
 "**Narrower topics:** [Computational propaganda](wiki-computational-"
 "propaganda.md)"
@@ -165,7 +162,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-propaganda.md
-#, markdown-text
 msgid ""
 "**Projects:** [Explaining "
 "propaganda](https://ososcience.duckdns.org/explore/#/map?focus=explaining-"
@@ -179,7 +175,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-propaganda.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/propaganda)"
@@ -191,7 +186,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-propaganda.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -199,7 +194,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-propaganda.md
-#, markdown-text
 msgid ""
 "[Propaganda on Wikipedia](https://en.wikipedia.org/wiki/Propaganda): the "
 "full article, its sources and its talk page"
@@ -212,7 +206,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-propaganda.md
-#, markdown-text
 msgid ""
 "Da San Martino et al. (2020): [SemEval-2020 Task 11: Detection of Propaganda"
 " Techniques in News "
@@ -226,7 +219,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-propaganda.md
-#, markdown-text
 msgid ""
 "Jowett and O'Donnell (2018): [Propaganda & "
 "Persuasion](https://openlibrary.org/works/OL21068850W)"
@@ -238,7 +230,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-propaganda.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -246,5 +237,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

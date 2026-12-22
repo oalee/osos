@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-16 18:06+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title #
 #: wiki/wiki-participation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Participation"
 msgstr "مشارکت"
 
@@ -24,7 +24,7 @@ msgstr "مشارکت"
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-participation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Ways for people to take part in decisions and in work that affects them.**"
 " This page quotes Wikipedia's summary, gives a plain version and shows where"
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-participation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-participation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Public participation, also known as citizen participation or patient and "
 "public involvement, is the inclusion of the public in the activities of any "
@@ -59,7 +59,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-participation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Public participation\", Wikipedia, [revision "
 "1386028347](https://en.wikipedia.org/w/index.php?title=Public_participation&oldid=1386028347)"
@@ -81,7 +81,7 @@ msgstr ""
 
 #. type: Plain text
 #: wiki/wiki-participation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Citizen participation or public participation in social science refers to "
 "different mechanisms for the public to express opinions—and ideally exert "
@@ -95,7 +95,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-participation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Public participation (decision making)\", Wikipedia, [revision "
 "1388554066](https://en.wikipedia.org/w/index.php?title=Public_participation_%28decision_making%29&oldid=1388554066)"
@@ -114,7 +114,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-participation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -122,7 +122,7 @@ msgstr "به زبان ساده"
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-participation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
 " a person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -134,7 +134,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-participation.md
-#, markdown-text
 msgid ""
 "Participation means that people who are affected by a decision, or "
 "interested in it, take part in making it. Wikipedia describes public "
@@ -159,7 +158,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-participation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -167,7 +166,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-participation.md
-#, markdown-text
 msgid "**Broader topics:** [Democracy](wiki-democracy.md)"
 msgstr "**موضوع‌های کلی‌تر:** [دموکراسی](wiki-democracy.md)"
 
@@ -175,7 +173,6 @@ msgstr "**موضوع‌های کلی‌تر:** [دموکراسی](wiki-democracy
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-participation.md
-#, markdown-text
 msgid ""
 "**Ideas, questions and decisions:** [osos/I-031 A funded project is done "
 "only when a person has verified what was "
@@ -282,7 +279,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-participation.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/participation)"
@@ -294,7 +290,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-participation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -302,7 +298,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-participation.md
-#, markdown-text
 msgid ""
 "[Public participation on "
 "Wikipedia](https://en.wikipedia.org/wiki/Public_participation): the full "
@@ -316,7 +311,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-participation.md
-#, markdown-text
 msgid ""
 "[Public participation (decision making) on "
 "Wikipedia](https://en.wikipedia.org/wiki/Public_participation_%28decision_making%29):"
@@ -330,7 +324,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-participation.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -338,5 +331,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

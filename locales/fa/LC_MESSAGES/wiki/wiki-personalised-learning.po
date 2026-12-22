@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-16 18:06+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title #
 #: wiki/wiki-personalised-learning.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Personalised learning"
 msgstr "یادگیری شخصی‌سازی‌شده"
 
@@ -24,7 +24,7 @@ msgstr "یادگیری شخصی‌سازی‌شده"
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-personalised-learning.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Learning in which each learner gets experiences that fit their own needs, "
 "interests and goals.** This page quotes Wikipedia's summary, gives a plain "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-personalised-learning.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-personalised-learning.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Personalized learning refers to a type of learning where learners are "
 "provided with experiences that uniquely meet their needs, interests and "
@@ -55,7 +55,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-personalised-learning.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Personalized learning\", Wikipedia, [revision "
 "1390754629](https://en.wikipedia.org/w/index.php?title=Personalized_learning&oldid=1390754629)"
@@ -79,7 +79,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-personalised-learning.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -87,7 +87,7 @@ msgstr "به زبان ساده"
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-personalised-learning.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
 " a person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -99,7 +99,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-personalised-learning.md
-#, markdown-text
 msgid ""
 "Personalised learning means giving each learner experiences that fit their "
 "own needs, interests and the outcomes they are aiming for, instead of the "
@@ -117,7 +116,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-personalised-learning.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -125,7 +124,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-personalised-learning.md
-#, markdown-text
 msgid ""
 "**Broader topics:** [Educational sciences](wiki-educational-sciences.md)"
 msgstr "**موضوع‌های کلی‌تر:** [علوم تربیتی](wiki-educational-sciences.md)"
@@ -134,7 +132,6 @@ msgstr "**موضوع‌های کلی‌تر:** [علوم تربیتی](wiki-educ
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-personalised-learning.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/personalised-"
@@ -148,7 +145,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-personalised-learning.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -156,7 +153,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-personalised-learning.md
-#, markdown-text
 msgid ""
 "[Personalized learning on "
 "Wikipedia](https://en.wikipedia.org/wiki/Personalized_learning): the full "
@@ -170,7 +166,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-personalised-learning.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -178,5 +173,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

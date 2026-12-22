@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-16 18:06+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title #
 #: wiki/wiki-meta-analysis.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Meta-analysis"
 msgstr "فراتحلیل"
 
@@ -24,7 +24,7 @@ msgstr "فراتحلیل"
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-meta-analysis.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**A statistical method that combines the results of many independent studies"
 " of the same question into one combined effect.** This page quotes "
@@ -39,13 +39,13 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-meta-analysis.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-meta-analysis.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Meta-analysis is a method of synthesis of quantitative data from multiple "
 "independent studies addressing a common research question. An important part"
@@ -65,7 +65,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-meta-analysis.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Meta-analysis\", Wikipedia, [revision "
 "1389695484](https://en.wikipedia.org/w/index.php?title=Meta-"
@@ -89,7 +89,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-meta-analysis.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -97,7 +97,7 @@ msgstr "به زبان ساده"
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-meta-analysis.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
 " a person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -109,7 +109,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-meta-analysis.md
-#, markdown-text
 msgid ""
 "A meta-analysis is a way of combining the numbers from many separate studies"
 " that ask the same question. For each study it takes the size of the effect "
@@ -130,7 +129,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-meta-analysis.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -138,7 +137,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-meta-analysis.md
-#, markdown-text
 msgid ""
 "**Broader topics:** [Evidence](wiki-evidence.md) · [Statistics](wiki-"
 "statistics.md)"
@@ -149,7 +147,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-meta-analysis.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/meta-"
@@ -162,7 +159,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-meta-analysis.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -170,7 +167,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-meta-analysis.md
-#, markdown-text
 msgid ""
 "[Meta-analysis on Wikipedia](https://en.wikipedia.org/wiki/Meta-analysis): "
 "the full article, its sources and its talk page"
@@ -182,7 +178,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-meta-analysis.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -190,5 +185,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

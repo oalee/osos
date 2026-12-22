@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-evolution.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Evolution"
 msgstr "فرگشت"
 
@@ -24,7 +24,7 @@ msgstr "فرگشت"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-evolution.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Change in the inherited traits of populations of living things over "
 "generations.** This page quotes Wikipedia's summary, gives a plain version "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-evolution.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-evolution.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Evolution is the change in the heritable characteristics of biological "
 "populations over successive generations. It happens when individuals in a "
@@ -66,7 +66,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-evolution.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Evolution\", Wikipedia, [revision "
 "1388981999](https://en.wikipedia.org/w/index.php?title=Evolution&oldid=1388981999)"
@@ -90,7 +90,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-evolution.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -98,7 +98,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-evolution.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -110,7 +110,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-evolution.md
-#, markdown-text
 msgid ""
 "Evolution is the change in inherited traits of living things over many "
 "generations. Natural selection, where traits that help survival and "
@@ -126,7 +125,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-evolution.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -134,7 +133,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-evolution.md
-#, markdown-text
 msgid "**Broader topics:** [Biology](wiki-biology.md)"
 msgstr "**موضوع‌های کلی‌تر:** [زیست‌شناسی](wiki-biology.md)"
 
@@ -142,7 +140,6 @@ msgstr "**موضوع‌های کلی‌تر:** [زیست‌شناسی](wiki-biol
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-evolution.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/evolution)"
@@ -154,7 +151,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-evolution.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -162,7 +159,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-evolution.md
-#, markdown-text
 msgid ""
 "[Evolution on Wikipedia](https://en.wikipedia.org/wiki/Evolution): the full "
 "article, its sources and its talk page"
@@ -175,7 +171,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-evolution.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -183,5 +178,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

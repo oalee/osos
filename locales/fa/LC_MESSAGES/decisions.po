@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-22 11:15+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12915,6 +12915,129 @@ msgid ""
 "reviewed by a person."
 msgstr "2026-12-09 توسط نویسنده پیشنهاد شد (دستورهای نویسنده در 2026-12-09)"
 
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-010 · Idea · proposed (2026-12-09)"
+msgid "I-074 · Idea · proposed (2026-12-22)"
+msgstr "I-010 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Test claims about AI in the open**\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "`osos/D-005` · audience: technical · The site is built with MyST Markdown."
+msgid "`osos/I-074` · audience: general · Test claims about AI in the open"
+msgstr "`osos/D-005` · مخاطب: فنی · سایت با MyST Markdown ساخته می‌شود."
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid "**Raised by:** The author, 2026-12-22"
+msgstr ""
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** Publish the papers, prompts, model version, answers and scoring "
+"code together. Let anyone rerun the test and flag a summary that earned a "
+"point despite missing a warning. Keep both scores and the reason for the "
+"change."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Bullet: '  - '
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "2026-12-09 proposed by the author (the author's instructions of 2026-12-09)"
+msgid "2026-12-22 Proposed by the author. AI draft, not reviewed by a person."
+msgstr "2026-12-09 توسط نویسنده پیشنهاد شد (دستورهای نویسنده در 2026-12-09)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-010 · Idea · proposed (2026-12-09)"
+msgid "I-075 · Idea · proposed (2026-12-22)"
+msgstr "I-010 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**AI failures as research records**\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "`osos/Q-004` · audience: general · What contribution turns a reviewer into a"
+#| " co-author?"
+msgid "`osos/I-075` · audience: general · AI failures as research records"
+msgstr ""
+"`osos/Q-004` · مخاطب: عمومی · چه مشارکتی یک بازبین را همنویسنده می‌کند؟"
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** Remove private details. Keep the question, the AI’s answer and the"
+" evidence that shows the error. Add what changed and the result of a repeat "
+"test, even when the error comes back."
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Title ###
+#: decisions.md
+#, fuzzy, no-wrap
+#| msgid "I-010 · Idea · proposed (2026-12-09)"
+msgid "I-076 · Idea · proposed (2026-12-22)"
+msgstr "I-010 · ایده · پیشنهادشده (2026-12-09)"
+
+#. type: Plain text
+#: decisions.md
+#, no-wrap
+msgid "**Humans and AI doing research together, in the open**\n"
+msgstr ""
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#. type: Plain text
+#: decisions.md
+#, fuzzy
+#| msgid ""
+#| "`osos/I-007` · audience: general · Research how to run real deliberation "
+#| "online, and build it."
+msgid ""
+"`osos/I-076` · audience: general · Humans and AI doing research together, in"
+" the open"
+msgstr ""
+"`osos/I-007` · مخاطب: عمومی · پژوهش درباره‌ی چگونگی اجرای مشورت واقعی "
+"به‌صورت برخط، و ساختن آن."
+
+#. type: Bullet: '- '
+#: decisions.md
+msgid ""
+"**Idea:** Try it first on OSOS. Save the model and prompt beside every AI "
+"draft. A person checks each claim against its source. Keep the draft, the "
+"review and every correction so another reader can see which errors the "
+"reviewer caught or missed."
+msgstr ""
+
 #. type: Plain text
 #: decisions.md
 msgid "(project-osos-engineering)="
@@ -15304,23 +15427,27 @@ msgstr ""
 #~ "ابزارها؛ PubPub کنار گذاشته شد چون سرویس قدیمی‌اش پس از 31 دسامبر 2026 "
 #~ "فقط‌خواندنی می‌شود."
 
-msgid "Open Science platform: general"
-msgstr "بستر علم باز: عمومی"
+#~ msgid "Open Science platform: general"
+#~ msgstr "بستر علم باز: عمومی"
 
-msgid "Pages affected: [Open Science process log](projects/osos/osos-process-log.md)"
-msgstr "صفحه‌های مرتبط: [گزارش روند علم باز](projects/osos/osos-process-log.md)"
+#~ msgid ""
+#~ "Pages affected: [Open Science process log](projects/osos/osos-process-"
+#~ "log.md)"
+#~ msgstr ""
+#~ "صفحه‌های مرتبط: [گزارش روند علم باز](projects/osos/osos-process-log.md)"
 
-msgid "**Current answer:** Open. Open Science stays the working name for now."
-msgstr "**پاسخ فعلی:** باز. فعلاً علم باز نام کاری می‌ماند."
+#~ msgid "**Current answer:** Open. Open Science stays the working name for now."
+#~ msgstr "**پاسخ فعلی:** باز. فعلاً علم باز نام کاری می‌ماند."
 
-msgid "**How is Open Science governed democratically?**\n"
-msgstr "**علم باز چگونه به‌شکل دموکراتیک اداره می‌شود؟**\n"
+#~ msgid "**How is Open Science governed democratically?**\n"
+#~ msgstr "**علم باز چگونه به‌شکل دموکراتیک اداره می‌شود؟**\n"
 
-msgid "**Platform first; project #0 is Open Science itself**\n"
-msgstr "**اول بستر؛ پروژه‌ی شماره‌ی ۰ خود علم باز است**\n"
+#~ msgid "**Platform first; project #0 is Open Science itself**\n"
+#~ msgstr "**اول بستر؛ پروژه‌ی شماره‌ی ۰ خود علم باز است**\n"
 
-msgid "**Exploring happens in a separate interactive app, Open Science Explorer**\n"
-msgstr "**کاوش در یک برنامه‌ی تعاملی جداگانه انجام می‌شود، کاوشگر علم باز**\n"
+#~ msgid ""
+#~ "**Exploring happens in a separate interactive app, Open Science Explorer**\n"
+#~ msgstr "**کاوش در یک برنامه‌ی تعاملی جداگانه انجام می‌شود، کاوشگر علم باز**\n"
 
-msgid "Open Science engineering"
-msgstr "مهندسی علم باز"
+#~ msgid "Open Science engineering"
+#~ msgstr "مهندسی علم باز"

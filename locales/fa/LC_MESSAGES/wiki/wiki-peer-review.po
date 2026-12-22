@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-peer-review.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Peer review"
 msgstr "داوری همتا"
 
@@ -24,7 +24,7 @@ msgstr "داوری همتا"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-peer-review.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Checking of research by other experts before or after it is published.** "
 "This page quotes Wikipedia's summary, gives a plain version and shows where "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-peer-review.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-peer-review.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Peer review is the evaluation of work by one or more people with similar "
 "competencies as the producers of the work. It functions as a form of self-"
@@ -70,7 +70,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-peer-review.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Peer review\", Wikipedia, [revision "
 "1389971403](https://en.wikipedia.org/w/index.php?title=Peer_review&oldid=1389971403)"
@@ -94,7 +94,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-peer-review.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -102,7 +102,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-peer-review.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -114,7 +114,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-peer-review.md
-#, markdown-text
 msgid ""
 "Peer review means that other experts check a piece of research before or "
 "after it is published. They look for mistakes, weak methods and unsupported "
@@ -128,7 +127,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-peer-review.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -136,7 +135,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-peer-review.md
-#, markdown-text
 msgid "**Broader topics:** [Scientific method](wiki-scientific-method.md)"
 msgstr "**موضوع‌های کلی‌تر:** [روش علمی](wiki-scientific-method.md)"
 
@@ -144,7 +142,6 @@ msgstr "**موضوع‌های کلی‌تر:** [روش علمی](wiki-scientific
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-peer-review.md
-#, markdown-text
 msgid ""
 "**Projects:** [Collaborative writing and review "
 "editor](https://ososcience.duckdns.org/explore/#/map?focus=collaborative-"
@@ -158,7 +155,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-peer-review.md
-#, markdown-text
 msgid ""
 "**Ideas, questions and decisions:** [osos/Q-011 How is content verified "
 "before it counts as "
@@ -176,7 +172,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-peer-review.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/peer-"
@@ -189,7 +184,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-peer-review.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -197,7 +192,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-peer-review.md
-#, markdown-text
 msgid ""
 "[Peer review on Wikipedia](https://en.wikipedia.org/wiki/Peer_review): the "
 "full article, its sources and its talk page"
@@ -210,7 +204,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-peer-review.md
-#, markdown-text
 msgid ""
 "[Source for the OSOS "
 "definition](https://doi.org/10.12688/f1000research.12037.3)"
@@ -220,7 +213,6 @@ msgstr "[منبع تعریف اوسوس](https://doi.org/10.12688/f1000research.
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-peer-review.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -228,5 +220,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

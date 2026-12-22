@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-engineering.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Engineering"
 msgstr "مهندسی"
 
@@ -24,7 +24,7 @@ msgstr "مهندسی"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-engineering.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Using science and mathematics to design and build machines, structures and"
 " systems.** This page quotes Wikipedia's summary, gives a plain version and "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-engineering.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-engineering.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Engineering is the practice of systematically applying natural science and"
 " mathematics to design and improve systems, devices, or processes that solve"
@@ -68,7 +68,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-engineering.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Engineering\", Wikipedia, [revision "
 "1390053550](https://en.wikipedia.org/w/index.php?title=Engineering&oldid=1390053550)"
@@ -92,7 +92,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-engineering.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -100,7 +100,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-engineering.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -112,7 +112,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-engineering.md
-#, markdown-text
 msgid ""
 "Engineering uses science and mathematics to design and build useful things: "
 "machines, buildings, bridges, electronics, software and more. Engineers "
@@ -127,7 +126,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-engineering.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -135,7 +134,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-engineering.md
-#, markdown-text
 msgid "**Broader topics:** [Applied sciences](wiki-applied-sciences.md)"
 msgstr "**موضوع‌های کلی‌تر:** [علوم کاربردی](wiki-applied-sciences.md)"
 
@@ -143,7 +141,6 @@ msgstr "**موضوع‌های کلی‌تر:** [علوم کاربردی](wiki-ap
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-engineering.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/engineering)"
@@ -155,7 +152,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-engineering.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -163,7 +160,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-engineering.md
-#, markdown-text
 msgid ""
 "[Engineering on Wikipedia](https://en.wikipedia.org/wiki/Engineering): the "
 "full article, its sources and its talk page"
@@ -176,7 +172,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-engineering.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -184,5 +179,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

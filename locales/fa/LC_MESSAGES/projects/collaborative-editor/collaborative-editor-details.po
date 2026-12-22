@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-11 15:35+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -356,10 +356,14 @@ msgstr "| مورد | برآورد | مبنا |\n"
 # date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "| Server | Existing home server, no new purchase | Shared cost, split by the"
+#| " OSOS rule ([D-018](../../decisions.md#d-018), "
+#| "[Q-015](../../decisions.md#q-015)) |\n"
 msgid ""
 "| Server | Existing home server, no new purchase | Shared cost, split by the"
-" OSOS rule ([D-018](../../decisions.md#d-018), "
+" Open Science rule ([D-018](../../decisions.md#d-018), "
 "[Q-015](../../decisions.md#q-015)) |\n"
 msgstr ""
 "| سرور | سرور خانگیِ موجود، بدون خرید تازه | هزینه‌ی مشترک، تقسیم‌شده طبق "
@@ -435,9 +439,13 @@ msgstr "خطرها"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-details.md
+#, fuzzy
+#| msgid ""
+#| "**No tool fits.** Then OSOS may combine tools (for example writing in one, "
+#| "reviewing in Git) or contribute the missing feature upstream."
 msgid ""
-"**No tool fits.** Then OSOS may combine tools (for example writing in one, "
-"reviewing in Git) or contribute the missing feature upstream."
+"**No tool fits.** Then Open Science may combine tools (for example writing "
+"in one, reviewing in Git) or contribute the missing feature upstream."
 msgstr ""
 "**هیچ ابزاری نمی‌خواند.** آن‌گاه اوسوس ممکن است ابزارها را ترکیب کند (مثلاً "
 "نوشتن در یکی، بازبینی در Git) یا قابلیت جاافتاده را به بالادست کمک کند."
@@ -446,9 +454,14 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-details.md
+#, fuzzy
+#| msgid ""
+#| "**Paid-only features.** Comments and track changes in Overleaf, and Zotero "
+#| "sync, are in the paid edition only; OSOS uses only open-source editions."
 msgid ""
 "**Paid-only features.** Comments and track changes in Overleaf, and Zotero "
-"sync, are in the paid edition only; OSOS uses only open-source editions."
+"sync, are in the paid edition only; Open Science uses only open-source "
+"editions."
 msgstr ""
 "**قابلیت‌های فقط پولی.** نظر و ردیابی تغییر در Overleaf، و همگام‌سازی "
 "Zotero، فقط در نسخه‌ی پولی هستند؛ اوسوس فقط از نسخه‌های متن‌باز استفاده "
@@ -613,10 +626,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-details.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "**Related projects:** supports [OSOS](../osos/osos-overview.md) and [Woman "
+#| "Life Freedom propaganda](../wlf-propaganda/wlf-overview.md).\n"
 msgid ""
-"**Related projects:** supports [OSOS](../osos/osos-overview.md) and [Woman "
-"Life Freedom propaganda](../wlf-propaganda/wlf-overview.md).\n"
+"**Related projects:** supports [Open Science](../osos/osos-overview.md) and "
+"[Woman Life Freedom propaganda](../wlf-propaganda/wlf-overview.md).\n"
 msgstr ""
 "**پروژه‌های مرتبط:** پشتیبان [اوسوس](../osos/osos-overview.md) و "
 "[پروپاگاندای زن، زندگی، آزادی](../wlf-propaganda/wlf-overview.md) است.\n"

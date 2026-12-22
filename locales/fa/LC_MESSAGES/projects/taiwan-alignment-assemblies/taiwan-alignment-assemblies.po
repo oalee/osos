@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 21:28+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -249,8 +249,8 @@ msgid ""
 "These are two different methods. Pol.is is open to whoever comes (self-"
 "selected, large, light). A deliberative poll picks a **random, "
 "representative sample**, gives balanced information, lets people talk in "
-"small moderated groups, and measures opinion before and after. OSOS already "
-"has a claim that deliberation changes considered opinions "
+"small moderated groups, and measures opinion before and after. Open Science "
+"already has a claim that deliberation changes considered opinions "
 "(`claim/deliberative-polls-change-views`). Taiwan used both: Pol.is for open"
 " mapping, a deliberative poll for a representative answer."
 msgstr ""
@@ -258,16 +258,16 @@ msgstr ""
 #. type: Title ##
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
 #, no-wrap
-msgid "What OSOS can take from it"
+msgid "What Open Science can take from it"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
 msgid ""
 "**Random invitation** is a defence against manipulation: a small coordinated"
-" group cannot flood a sample drawn at random. OSOS cannot send government "
-"text messages, but it could invite a random sample from a list of people who"
-" opted in."
+" group cannot flood a sample drawn at random. Open Science cannot send "
+"government text messages, but it could invite a random sample from a list of"
+" people who opted in."
 msgstr ""
 
 #. type: Bullet: '- '
@@ -281,9 +281,9 @@ msgstr ""
 #: projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md
 #, no-wrap
 msgid ""
-"**Next:** [What OSOS can learn](../taiwan-lessons-for-osos/taiwan-lessons-"
-"for-osos.md) · **Up:** [Taiwan's digital democracy](../taiwan-digital-"
-"democracy/taiwan-digital-democracy.md)\n"
+"**Next:** [What Open Science can learn](../taiwan-lessons-for-osos/taiwan-"
+"lessons-for-osos.md) · **Up:** [Taiwan's digital democracy](../taiwan-"
+"digital-democracy/taiwan-digital-democracy.md)\n"
 msgstr ""
 
 #. type: Plain text

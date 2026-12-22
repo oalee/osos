@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-16 18:06+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title #
 #: wiki/wiki-citizens-assemblies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Citizens' assemblies and sortition"
 msgstr "مجمع‌های شهروندی و انتخاب با قرعه"
 
@@ -24,7 +24,7 @@ msgstr "مجمع‌های شهروندی و انتخاب با قرعه"
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-citizens-assemblies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Groups of people chosen by lottery to deliberate on a public question, and"
 " the old idea of choosing officials by lot.** This page quotes Wikipedia's "
@@ -39,13 +39,13 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-citizens-assemblies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-citizens-assemblies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Citizens' assembly is a group of people selected by lottery from the "
 "general population to deliberate on important public questions so as to "
@@ -63,7 +63,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-citizens-assemblies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Citizens' assembly\", Wikipedia, [revision "
 "1391053219](https://en.wikipedia.org/w/index.php?title=Citizens%27_assembly&oldid=1391053219)"
@@ -85,7 +85,7 @@ msgstr ""
 
 #. type: Plain text
 #: wiki/wiki-citizens-assemblies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> In governance, sortition is the selection of public officials or jurors at"
 " random, i.e., by lottery, in order to obtain a representative sample. In "
@@ -98,7 +98,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-citizens-assemblies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Sortition\", Wikipedia, [revision "
 "1389724846](https://en.wikipedia.org/w/index.php?title=Sortition&oldid=1389724846)"
@@ -118,7 +118,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-citizens-assemblies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -126,7 +126,7 @@ msgstr "به زبان ساده"
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-citizens-assemblies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
 " a person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -138,7 +138,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-citizens-assemblies.md
-#, markdown-text
 msgid ""
 "A citizens' assembly is a group of people chosen by lottery from the general"
 " population to think hard about an important public question and make "
@@ -163,7 +162,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-citizens-assemblies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -171,7 +170,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-citizens-assemblies.md
-#, markdown-text
 msgid ""
 "**Broader topics:** [Deliberative democracy](wiki-deliberative-democracy.md)"
 " · [Democracy](wiki-democracy.md)"
@@ -183,7 +181,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-citizens-assemblies.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/citizens-"
@@ -197,7 +194,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-citizens-assemblies.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -205,7 +202,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-citizens-assemblies.md
-#, markdown-text
 msgid ""
 "[Citizens' assembly on "
 "Wikipedia](https://en.wikipedia.org/wiki/Citizens%27_assembly): the full "
@@ -219,7 +215,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-citizens-assemblies.md
-#, markdown-text
 msgid ""
 "[Sortition on Wikipedia](https://en.wikipedia.org/wiki/Sortition): the full "
 "article, its sources and its talk page"
@@ -232,7 +227,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-citizens-assemblies.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -240,5 +234,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-20 03:38+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12,13 +12,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title #
 #: projects/osos/osos-paper.md
-#, fuzzy, no-wrap
-#| msgid "Full paper: OSOS design document (project #0)"
-msgid "Full paper: OSOS design document (the platform project)"
-msgstr "مقاله‌ی کامل: سند طراحی اوسوس (پروژه‌ی شماره‌ی ۰)"
+#, no-wrap
+msgid "Full paper: Open Science design document (the platform project)"
+msgstr "مقاله‌ی کامل: سند طراحی علم باز (پروژه‌ی شماره‌ی ۰)"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -42,12 +40,19 @@ msgstr "خلاصه"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
+#, fuzzy
+#| msgid ""
+#| "OSOS is a platform where research is written, reviewed, explained and "
+#| "reproduced in the open, assembled from existing open-source tools rather "
+#| "than built from scratch. It has two faces: a **collaborative workspace** for"
+#| " researchers, and a **public education site** where anyone can learn from "
+#| "the same work at the depth they choose."
 msgid ""
-"OSOS is a platform where research is written, reviewed, explained and "
-"reproduced in the open, assembled from existing open-source tools rather "
-"than built from scratch. It has two faces: a **collaborative workspace** for"
-" researchers, and a **public education site** where anyone can learn from "
-"the same work at the depth they choose."
+"Open Science is a platform where research is written, reviewed, explained "
+"and reproduced in the open, assembled from existing open-source tools rather"
+" than built from scratch. It has two faces: a **collaborative workspace** "
+"for researchers, and a **public education site** where anyone can learn from"
+" the same work at the depth they choose."
 msgstr ""
 "اوسوس بستری است که در آن پژوهش در برابر چشم همه نوشته، بازبینی، توضیح داده و"
 " بازتولید می‌شود، و از ابزارهای متن‌باز موجود سر هم شده است، نه اینکه از صفر"
@@ -58,9 +63,13 @@ msgstr ""
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
+#, fuzzy
+#| msgid ""
+#| "**Neutral start.** OSOS begins as a general open-science platform. Civic and"
+#| " democracy work (Openroot) can come later, built on top of it."
 msgid ""
-"**Neutral start.** OSOS begins as a general open-science platform. Civic and"
-" democracy work (Openroot) can come later, built on top of it."
+"**Neutral start.** Open Science begins as a general open-science platform. "
+"Civic and democracy work (Openroot) can come later, built on top of it."
 msgstr ""
 "**شروع بی‌طرف.** اوسوس به‌عنوان یک بستر عمومی علم باز آغاز می‌شود. کار مدنی "
 "و دموکراسی (اپن‌روت) می‌تواند بعداً روی آن ساخته شود."
@@ -74,9 +83,9 @@ msgstr ""
 #| "on OSOS and follow the same open process. Project #1 is the research paper: "
 #| "an analysis of propaganda on Twitter around the Woman Life Freedom movement."
 msgid ""
-"**The platform project is OSOS itself.** Its design, decisions and code live"
-" on OSOS and follow the same open process. The study examines propaganda on "
-"Twitter around the Woman Life Freedom movement."
+"**The platform project is Open Science itself.** Its design, decisions and "
+"code live on this site and follow the same open process. The study examines "
+"propaganda on Twitter around the Woman Life Freedom movement."
 msgstr ""
 "**پروژه‌ی شماره‌ی ۰ خود بستر است.** طراحی، تصمیم‌ها و کد آن در اوسوس هستند و"
 " از همان روند باز پیروی می‌کنند. پروژه‌ی شماره‌ی ۱ مقاله‌ی مطالعه است: "
@@ -105,18 +114,25 @@ msgstr ""
 "**اعتبار صریح است.** مشارکت‌کنندگان می‌توانند هم‌نویسنده شوند. بازبین‌ها "
 "قدردانی می‌شوند و حل یک مشکل بیش از پیدا کردن آن ارزش دارد."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid "OSOS as open science"
-msgstr "اوسوس به‌عنوان علم باز"
+msgid "How we put open science into practice"
+msgstr ""
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
+#, fuzzy
+#| msgid ""
+#| "OSOS puts into practice the [UNESCO Recommendation on Open "
+#| "Science](https://aalto.fi/en/open-science-and-research/unesco-"
+#| "recommendation-on-open-science) (2021), the first internationally agreed "
+#| "definition of open science. It treats open science as making scientific "
+#| "knowledge openly available, accessible and reusable for everyone, and "
+#| "opening the process itself to society."
 msgid ""
-"OSOS puts into practice the [UNESCO Recommendation on Open "
+"Open Science puts into practice the [UNESCO Recommendation on Open "
 "Science](https://aalto.fi/en/open-science-and-research/unesco-"
 "recommendation-on-open-science) (2021), the first internationally agreed "
 "definition of open science. It treats open science as making scientific "
@@ -129,12 +145,11 @@ msgstr ""
 "دسترس و قابل استفاده‌ی مجدد کردن دانش علمی برای همه، و گشودن خود فرایند به "
 "روی جامعه می‌داند."
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
 #, no-wrap
-msgid "| UNESCO pillar | What it means | How OSOS does it |\n"
-msgstr "| رکن یونسکو | یعنی چه | اوسوس چگونه انجام می‌دهد |\n"
+msgid "| UNESCO pillar | What it means | How Open Science does it |\n"
+msgstr "| رکن یونسکو | یعنی چه | علم باز چگونه انجام می‌دهد |\n"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -196,11 +211,17 @@ msgstr ""
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
+#, fuzzy
+#| msgid ""
+#| "OSOS also opens the **process**, not only the results. UNESCO lists "
+#| "transparency, scrutiny, critique and reproducibility among open science "
+#| "values. On OSOS that means open review, a public process log, and "
+#| "experiments anyone can rerun."
 msgid ""
-"OSOS also opens the **process**, not only the results. UNESCO lists "
+"Open Science also opens the **process**, not only the results. UNESCO lists "
 "transparency, scrutiny, critique and reproducibility among open science "
-"values. On OSOS that means open review, a public process log, and "
-"experiments anyone can rerun."
+"values. Here that means open review, a public process log, and experiments "
+"anyone can rerun."
 msgstr ""
 "اوسوس **فرایند** را هم باز می‌کند، نه فقط نتیجه‌ها را. یونسکو شفافیت، "
 "موشکافی، نقد و بازتولیدپذیری را از ارزش‌های علم باز می‌شمارد. در اوسوس این "
@@ -254,9 +275,13 @@ msgstr "برای چه کسانی"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
+#, fuzzy
+#| msgid ""
+#| "OSOS has four kinds of user. The public are not an afterthought: the "
+#| "education site is the main way most people will meet the work."
 msgid ""
-"OSOS has four kinds of user. The public are not an afterthought: the "
-"education site is the main way most people will meet the work."
+"Open Science has four kinds of user. The public are not an afterthought: the"
+" education site is the main way most people will meet the work."
 msgstr ""
 "اوسوس چهار نوع کاربر دارد. عموم فکر دومی نیستند: سایت آموزشی راه اصلی آشنایی"
 " بیشتر مردم با کار است."
@@ -387,10 +412,16 @@ msgstr ""
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
+#, fuzzy
+#| msgid ""
+#| "Every project on OSOS, including OSOS itself, is published as the same six "
+#| "layers. The public mostly reads layers 1 and 2; researchers work mainly in "
+#| "layers 3 to 6. Each layer links to the next, so anyone can go as deep as "
+#| "they want."
 msgid ""
-"Every project on OSOS, including OSOS itself, is published as the same six "
-"layers. The public mostly reads layers 1 and 2; researchers work mainly in "
-"layers 3 to 6. Each layer links to the next, so anyone can go as deep as "
+"Every project here, including the platform itself, is published as the same "
+"six layers. The public mostly reads layers 1 and 2; researchers work mainly "
+"in layers 3 to 6. Each layer links to the next, so anyone can go as deep as "
 "they want."
 msgstr ""
 "هر پروژه در اوسوس، از جمله خود اوسوس، در همان شش لایه منتشر می‌شود. عموم "
@@ -716,9 +747,13 @@ msgstr "اداره و شفافیت"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
+#, fuzzy
+#| msgid ""
+#| "OSOS is run in the open from day one. Its decisions, rules, money and "
+#| "moderation are public, just like the research on it."
 msgid ""
-"OSOS is run in the open from day one. Its decisions, rules, money and "
-"moderation are public, just like the research on it."
+"Open Science is run in the open from day one. Its decisions, rules, money "
+"and moderation are public, just like the research on it."
 msgstr ""
 "اوسوس از همان روز اول در برابر چشم همه اداره می‌شود. تصمیم‌ها، قواعد، پول و "
 "نظارت آن عمومی است، درست مثل پژوهش‌هایی که روی آن انجام می‌شود."
@@ -1358,11 +1393,17 @@ msgstr "چشم‌انداز و گسترش‌ها"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
+#, fuzzy
+#| msgid ""
+#| "In the long run, OSOS becomes a public commons for thinking, deciding and "
+#| "acting together, owned by no single company or state. Everything below is "
+#| "direction, not an MVP promise. Each extension starts only after the previous"
+#| " gate is met and a cheap test shows people need it."
 msgid ""
-"In the long run, OSOS becomes a public commons for thinking, deciding and "
-"acting together, owned by no single company or state. Everything below is "
-"direction, not an MVP promise. Each extension starts only after the previous"
-" gate is met and a cheap test shows people need it."
+"In the long run, Open Science becomes a public commons for thinking, "
+"deciding and acting together, owned by no single company or state. "
+"Everything below is direction, not an MVP promise. Each extension starts "
+"only after the previous gate is met and a cheap test shows people need it."
 msgstr ""
 "در درازمدت اوسوس به یک دارایی عمومی مشترک برای با هم اندیشیدن، تصمیم گرفتن و"
 " عمل کردن تبدیل می‌شود، که مالک آن هیچ شرکت یا دولتی نیست. هر چه در ادامه "
@@ -1452,11 +1493,17 @@ msgstr "تاریخچه‌ی آنچه می‌دانیم"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-paper.md
+#, fuzzy
+#| msgid ""
+#| "OSOS shows science as it really works: provisional and self-correcting. "
+#| "Every claim has a visible history, so anyone can see when a new argument or "
+#| "criticism appeared, when it was answered or accepted, and how certain we are"
+#| " today."
 msgid ""
-"OSOS shows science as it really works: provisional and self-correcting. "
-"Every claim has a visible history, so anyone can see when a new argument or "
-"criticism appeared, when it was answered or accepted, and how certain we are"
-" today."
+"Open Science shows science as it really works: provisional and self-"
+"correcting. Every claim has a visible history, so anyone can see when a new "
+"argument or criticism appeared, when it was answered or accepted, and how "
+"certain we are today."
 msgstr ""
 "اوسوس علم را همان‌طور که واقعاً کار می‌کند نشان می‌دهد: موقتی و خوداصلاح‌گر."
 " هر ادعا تاریخچه‌ای دیدنی دارد، پس هر کس می‌تواند ببیند چه زمانی استدلال یا "
@@ -1822,10 +1869,16 @@ msgstr ""
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
+#, fuzzy
+#| msgid ""
+#| "**OSOS never holds money.** A fiscal host such as Open Collective Europe "
+#| "holds funds and keeps the public ledger; OSOS's milestone check is what "
+#| "approves each payout. This avoids becoming a regulated payment service."
 msgid ""
-"**OSOS never holds money.** A fiscal host such as Open Collective Europe "
-"holds funds and keeps the public ledger; OSOS's milestone check is what "
-"approves each payout. This avoids becoming a regulated payment service."
+"**Open Science never holds money.** A fiscal host such as Open Collective "
+"Europe holds funds and keeps the public ledger; Open Science's milestone "
+"check is what approves each payout. This avoids becoming a regulated payment"
+" service."
 msgstr ""
 "**اوسوس هرگز پول نگه نمی‌دارد.** یک میزبان مالی مانند Open Collective Europe"
 " وجه‌ها را نگه می‌دارد و دفتر عمومی را می‌نویسد؛ وارسی نقطه‌ی عطف اوسوس هر "
@@ -2196,14 +2249,11 @@ msgstr ""
 "[ ] **رتبه‌های اطمینان:** چه کسی آن‌ها را تعیین می‌کند، رتبه‌دهنده‌ها چگونه "
 "انتخاب می‌شوند، و رتبه‌بندی چگونه از دستکاری و فشار هر گروهی محافظت می‌شود؟"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: projects/osos/osos-paper.md
 msgid ""
-"[ ] **Name:** keep OSOS as the working name, or choose a public name now?"
+"[x] **Name:** use [Open Science](../../how-it-works.md) as the public name."
 msgstr ""
-"[ ] **نام:** اوسوس را به‌عنوان نام کاری نگه داریم یا همین حالا یک نام عمومی "
-"برگزینیم؟"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
@@ -2330,11 +2380,27 @@ msgstr ""
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-"
 "paper.md) · [منشأ هوش مصنوعی](provenance.md)*\n"
 
-msgid "Full paper: Open Science design document (the platform project)"
-msgstr "مقاله‌ی کامل: سند طراحی علم باز (پروژه‌ی شماره‌ی ۰)"
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#, fuzzy, no-wrap
+#~ msgid "Full paper: OSOS design document (the platform project)"
+#~ msgstr "مقاله‌ی کامل: سند طراحی اوسوس (پروژه‌ی شماره‌ی ۰)"
 
-msgid "Open Science as open science"
-msgstr "علم باز به‌عنوان علم باز"
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#, no-wrap
+#~ msgid "OSOS as open science"
+#~ msgstr "اوسوس به‌عنوان علم باز"
 
-msgid "| UNESCO pillar | What it means | How Open Science does it |\n"
-msgstr "| رکن یونسکو | یعنی چه | علم باز چگونه انجام می‌دهد |\n"
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#, no-wrap
+#~ msgid "| UNESCO pillar | What it means | How OSOS does it |\n"
+#~ msgstr "| رکن یونسکو | یعنی چه | اوسوس چگونه انجام می‌دهد |\n"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid ""
+#~ "[ ] **Name:** keep OSOS as the working name, or choose a public name now?"
+#~ msgstr ""
+#~ "[ ] **نام:** اوسوس را به‌عنوان نام کاری نگه داریم یا همین حالا یک نام عمومی "
+#~ "برگزینیم؟"
+
+#~ msgid "Open Science as open science"
+#~ msgstr "علم باز به‌عنوان علم باز"

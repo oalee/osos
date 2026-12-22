@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-large-language-models.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Large language models"
 msgstr "مدل زبانی بزرگ"
 
@@ -24,7 +24,7 @@ msgstr "مدل زبانی بزرگ"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-large-language-models.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Very large machine learning models trained on text that can write and "
 "answer in natural language.** This page quotes Wikipedia's summary, gives a "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-large-language-models.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-large-language-models.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> A large language model (LLM) is a machine learning model trained on a vast"
 " amount of text for natural language processing tasks, especially language "
@@ -70,7 +70,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-large-language-models.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Large language model\", Wikipedia, [revision "
 "1390322868](https://en.wikipedia.org/w/index.php?title=Large_language_model&oldid=1390322868)"
@@ -94,7 +94,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-large-language-models.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -102,7 +102,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-large-language-models.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -114,7 +114,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-large-language-models.md
-#, markdown-text
 msgid ""
 "A large language model is an AI system trained on huge amounts of text to "
 "predict the next word. This lets it write, summarise, translate and answer "
@@ -130,7 +129,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-large-language-models.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -138,7 +137,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-large-language-models.md
-#, markdown-text
 msgid ""
 "**Broader topics:** [Machine learning](wiki-machine-learning.md) · [Natural "
 "language processing](wiki-natural-language-processing.md)"
@@ -150,7 +148,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-large-language-models.md
-#, markdown-text
 msgid ""
 "**Proposals:** [Label the WLF tweet "
 "dataset](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wlf-"
@@ -164,7 +161,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-large-language-models.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/large-"
@@ -178,7 +174,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-large-language-models.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -186,7 +182,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-large-language-models.md
-#, markdown-text
 msgid ""
 "[Large language model on "
 "Wikipedia](https://en.wikipedia.org/wiki/Large_language_model): the full "
@@ -200,7 +195,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-large-language-models.md
-#, markdown-text
 msgid ""
 "Touvron et al. (2023): [LLaMA: Open and Efficient Foundation Language "
 "Models](https://arxiv.org/abs/2302.13971)"
@@ -212,7 +206,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-large-language-models.md
-#, markdown-text
 msgid ""
 "Brown et al. (2020): [Language Models are Few-Shot "
 "Learners](https://arxiv.org/abs/2005.14165)"
@@ -224,7 +217,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-large-language-models.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -232,5 +224,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

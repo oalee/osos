@@ -15,8 +15,8 @@ stages:
 - decided
 - recorded
 coverage:
-  ideas: 75
-  steps: 302
+  ideas: 78
+  steps: 305
   in_log: 31
   quote_exact: 6
   quote_edited: 26
@@ -25,7 +25,7 @@ coverage:
   challenged: 5
   with_commits: 59
   comments: 0
-  no_author_words: 25
+  no_author_words: 28
 discussions:
 - id: osos/I-002
   title: A visible history for every page and record
@@ -4949,6 +4949,87 @@ discussions:
       kind: record
       file: site/decisions.md
       record: osos/I-073
+    stage: decided
+    consent: public
+    turning: true
+- id: osos/I-074
+  title: Test claims about AI in the open
+  kind: idea
+  state: proposed
+  story:
+    said: Not on record.
+    challenged: Nothing on record yet.
+    changed: '2026-12-22: Proposed by the author. AI draft, not reviewed by a person.'
+    state: generated
+  stages:
+    said: 0
+    challenged: 0
+    decided: 1
+    recorded: 0
+  pending: 0
+  steps:
+  - n: 1
+    type: change
+    at: '2026-12-22'
+    text: Proposed by the author. AI draft, not reviewed by a person.
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-074
+    stage: decided
+    consent: public
+    turning: true
+- id: osos/I-075
+  title: AI failures as research records
+  kind: idea
+  state: proposed
+  story:
+    said: Not on record.
+    challenged: Nothing on record yet.
+    changed: '2026-12-22: Proposed by the author. AI draft, not reviewed by a person.'
+    state: generated
+  stages:
+    said: 0
+    challenged: 0
+    decided: 1
+    recorded: 0
+  pending: 0
+  steps:
+  - n: 1
+    type: change
+    at: '2026-12-22'
+    text: Proposed by the author. AI draft, not reviewed by a person.
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-075
+    stage: decided
+    consent: public
+    turning: true
+- id: osos/I-076
+  title: Humans and AI doing research together, in the open
+  kind: idea
+  state: proposed
+  story:
+    said: Not on record.
+    challenged: Nothing on record yet.
+    changed: '2026-12-22: Proposed by the author. AI draft, not reviewed by a person.'
+    state: generated
+  stages:
+    said: 0
+    challenged: 0
+    decided: 1
+    recorded: 0
+  pending: 0
+  steps:
+  - n: 1
+    type: change
+    at: '2026-12-22'
+    text: Proposed by the author. AI draft, not reviewed by a person.
+    source:
+      kind: record
+      file: site/decisions.md
+      record: osos/I-076
     stage: decided
     consent: public
     turning: true

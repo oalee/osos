@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-physics.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Physics"
 msgstr "فیزیک"
 
@@ -24,7 +24,7 @@ msgstr "فیزیک"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-physics.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**The study of matter, energy, motion and forces, from the smallest "
 "particles to the whole universe.** This page quotes Wikipedia's summary, "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-physics.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-physics.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Physics is the scientific study of matter, its fundamental constituents, "
 "its motion and behavior through space and time, and the related entities of "
@@ -60,7 +60,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-physics.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Physics\", Wikipedia, [revision "
 "1388661090](https://en.wikipedia.org/w/index.php?title=Physics&oldid=1388661090)"
@@ -84,7 +84,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-physics.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -92,7 +92,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-physics.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -104,7 +104,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-physics.md
-#, markdown-text
 msgid ""
 "Physics studies matter, energy, motion and forces, from the smallest "
 "particles to the whole universe. It looks for basic laws, often written in "
@@ -120,7 +119,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-physics.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -128,7 +127,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-physics.md
-#, markdown-text
 msgid "**Broader topics:** [Natural sciences](wiki-natural-sciences.md)"
 msgstr "**موضوع‌های کلی‌تر:** [علوم طبیعی](wiki-natural-sciences.md)"
 
@@ -136,7 +134,6 @@ msgstr "**موضوع‌های کلی‌تر:** [علوم طبیعی](wiki-natura
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-physics.md
-#, markdown-text
 msgid "**Narrower topics:** [Quantum mechanics](wiki-quantum-mechanics.md)"
 msgstr "**موضوع‌های جزئی‌تر:** [مکانیک کوانتومی](wiki-quantum-mechanics.md)"
 
@@ -144,7 +141,6 @@ msgstr "**موضوع‌های جزئی‌تر:** [مکانیک کوانتومی]
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-physics.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/physics)"
@@ -156,7 +152,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-physics.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -164,7 +160,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-physics.md
-#, markdown-text
 msgid ""
 "[Physics on Wikipedia](https://en.wikipedia.org/wiki/Physics): the full "
 "article, its sources and its talk page"
@@ -176,7 +171,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-physics.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -184,5 +178,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

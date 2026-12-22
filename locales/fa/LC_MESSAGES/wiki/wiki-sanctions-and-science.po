@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-16 18:06+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title #
 #: wiki/wiki-sanctions-and-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Sanctions and science (Iran)"
 msgstr "تحریم‌ها و علم (ایران)"
 
@@ -24,7 +24,7 @@ msgstr "تحریم‌ها و علم (ایران)"
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-sanctions-and-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**What international sanctions against Iran are, and what is said about "
 "their effect on Iranian universities and research.** This page quotes "
@@ -39,13 +39,13 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-sanctions-and-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-sanctions-and-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> International sanctions against Iran are a set of punitive economic and "
 "diplomatic measures imposed against Iran by the United Nations, and also "
@@ -67,7 +67,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-sanctions-and-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"International sanctions against Iran\", Wikipedia, [revision "
 "1391293537](https://en.wikipedia.org/w/index.php?title=International_sanctions_against_Iran&oldid=1391293537)"
@@ -89,7 +89,7 @@ msgstr ""
 
 #. type: Plain text
 #: wiki/wiki-sanctions-and-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Iran has made considerable advances in science and technology through "
 "education and training, despite international sanctions in almost all "
@@ -107,7 +107,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-sanctions-and-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Science and technology in Iran\", Wikipedia, [revision "
 "1391617874](https://en.wikipedia.org/w/index.php?title=Science_and_technology_in_Iran&oldid=1391617874)"
@@ -127,7 +127,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-sanctions-and-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -135,7 +135,7 @@ msgstr "به زبان ساده"
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-sanctions-and-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
 " a person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -147,7 +147,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-sanctions-and-science.md
-#, markdown-text
 msgid ""
 "International sanctions against Iran are punitive economic and diplomatic "
 "measures imposed by the United Nations, the United States, the European "
@@ -172,7 +171,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-sanctions-and-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -180,7 +179,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-sanctions-and-science.md
-#, markdown-text
 msgid ""
 "**Broader topics:** [Iranian studies](wiki-iranian-studies.md) · [Political "
 "science](wiki-political-science.md)"
@@ -192,7 +190,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-sanctions-and-science.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/sanctions-"
@@ -206,7 +203,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-sanctions-and-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -214,7 +211,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-sanctions-and-science.md
-#, markdown-text
 msgid ""
 "[International sanctions against Iran on "
 "Wikipedia](https://en.wikipedia.org/wiki/International_sanctions_against_Iran):"
@@ -228,7 +224,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-sanctions-and-science.md
-#, markdown-text
 msgid ""
 "[Science and technology in Iran on "
 "Wikipedia](https://en.wikipedia.org/wiki/Science_and_technology_in_Iran): "
@@ -242,7 +237,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-sanctions-and-science.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -250,5 +244,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

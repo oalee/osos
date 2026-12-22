@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-open-access.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Open access"
 msgstr "دسترسی آزاد"
 
@@ -24,7 +24,7 @@ msgstr "دسترسی آزاد"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-open-access.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Free online access to research publications for anyone.** This page quotes"
 " Wikipedia's summary, gives a plain version and shows where the topic "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-open-access.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-open-access.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Open access (OA) is a set of principles and a range of practices through "
 "which nominally copyrightable publications are delivered to readers free of "
@@ -64,7 +64,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-open-access.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Open access\", Wikipedia, [revision "
 "1390441040](https://en.wikipedia.org/w/index.php?title=Open_access&oldid=1390441040)"
@@ -88,7 +88,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-open-access.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -96,7 +96,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-open-access.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -108,7 +108,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-open-access.md
-#, markdown-text
 msgid ""
 "Open access means research papers are free to read online for anyone, "
 "without paying or logging in. Authors or funders often pay to publish "
@@ -123,7 +122,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-open-access.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -131,7 +130,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-access.md
-#, markdown-text
 msgid ""
 "**Broader topics:** [Democratic school of open "
 "science](https://ososcience.duckdns.org/explore/#/map?focus=topic/democratic-"
@@ -145,7 +143,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-access.md
-#, markdown-text
 msgid ""
 "**Ideas, questions and decisions:** [osos/Q-005 Journal "
 "policy](https://ososcience.duckdns.org/explore/#/map?focus=osos/Q-005)"
@@ -157,7 +154,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-access.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/open-"
@@ -170,7 +166,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-open-access.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -178,7 +174,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-access.md
-#, markdown-text
 msgid ""
 "[Open access on Wikipedia](https://en.wikipedia.org/wiki/Open_access): the "
 "full article, its sources and its talk page"
@@ -191,7 +186,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-access.md
-#, markdown-text
 msgid ""
 "[Source for the OSOS "
 "definition](https://www.budapestopenaccessinitiative.org/)"
@@ -201,7 +195,6 @@ msgstr "[منبع تعریف اوسوس](https://www.budapestopenaccessinitiativ
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-open-access.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -209,5 +202,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Science"
 msgstr "علم"
 
@@ -24,7 +24,7 @@ msgstr "علم"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**A systematic way of building knowledge about the world through "
 "observation, testing and open criticism.** This page quotes Wikipedia's "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Science is the systematic discipline that builds and organises knowledge "
 "in the form of testable explanations about nature and society. It is driven "
@@ -66,7 +66,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Science\", Wikipedia, [revision "
 "1390066958](https://en.wikipedia.org/w/index.php?title=Science&oldid=1390066958)"
@@ -90,7 +90,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -98,7 +98,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -110,7 +110,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-science.md
-#, markdown-text
 msgid ""
 "Science is a careful way of finding out how the world works. People notice "
 "something, guess an explanation, and then test the guess against evidence. "
@@ -135,7 +134,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -143,7 +142,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science.md
-#, markdown-text
 msgid ""
 "**Narrower topics:** [Applied sciences](wiki-applied-sciences.md) · [Formal "
 "sciences](wiki-formal-sciences.md) · [Natural sciences](wiki-natural-"
@@ -164,7 +162,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science.md
-#, markdown-text
 msgid ""
 "**Ideas, questions and decisions:** [osos/I-016 Fill the wiki with "
 "scientific knowledge from Wikipedia, so the map and education are "
@@ -178,7 +175,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/science)"
@@ -190,7 +186,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -198,7 +194,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science.md
-#, markdown-text
 msgid ""
 "[Science on Wikipedia](https://en.wikipedia.org/wiki/Science): the full "
 "article, its sources and its talk page"
@@ -210,7 +205,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science.md
-#, markdown-text
 msgid ""
 "[Source for the OSOS definition](https://plato.stanford.edu/entries/pseudo-"
 "science/)"
@@ -221,7 +215,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-science.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -229,5 +222,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

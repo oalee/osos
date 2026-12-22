@@ -13,22 +13,12 @@ msgstr ""
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. myst.yml
-msgid "OSOS: Open Source Open Science"
-msgstr "OSOS: علم باز، متن‌باز"
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. myst.yml
 msgid ""
 "Research written, reviewed, explained and reproduced in the open. Learn from"
 " the work at the depth you choose."
 msgstr ""
 "پژوهشی که در برابر چشم همه نوشته، بازبینی، توضیح داده و بازتولید می‌شود. از "
 "کار پژوهشی در عمقی که خودتان برمی‌گزینید بیاموزید."
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. myst.yml
-msgid "OSOS"
-msgstr "اوسوس"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. myst.yml
@@ -79,11 +69,6 @@ msgstr "داده و کد"
 #. myst.yml
 msgid "Process log"
 msgstr "گزارش فرایند"
-
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
-#. myst.yml
-msgid "About OSOS"
-msgstr "درباره‌ی اوسوس"
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -160,12 +145,6 @@ msgstr "کاوش‌ها"
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
 #. myst.yml
-msgid "OSOS, the platform"
-msgstr "اوسوس، بستر"
-
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
-#. myst.yml
 msgid "Woman Life Freedom propaganda"
 msgstr "پروپاگاندای «زن زندگی آزادی»"
 
@@ -234,10 +213,6 @@ msgid "Alignment Assemblies on AI"
 msgstr ""
 
 #. myst.yml
-msgid "What OSOS can learn from Taiwan"
-msgstr ""
-
-#. myst.yml
 msgid "Localization (Farsi first)"
 msgstr ""
 
@@ -258,12 +233,48 @@ msgid "Knowledge tree: education science and open science"
 msgstr ""
 
 #. myst.yml
-msgid "OSOS ideas: a shared idea bank with profiles"
+msgid "Digital democracy for Iran: open science research (2023)"
+msgstr ""
+
+msgid "Open Science"
+msgstr "علم باز"
+
+msgid "About Open Science"
+msgstr "درباره‌ی علم باز"
+
+msgid "Open Science, the platform"
+msgstr "علم باز، بستر"
+
+#. myst.yml
+msgid "What Open Science can learn from Taiwan"
 msgstr ""
 
 #. myst.yml
-msgid "Digital democracy for Iran: open science research (2023)"
+msgid "Open Science ideas: a shared idea bank with profiles"
 msgstr ""
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid "OSOS: Open Source Open Science"
+#~ msgstr "OSOS: علم باز، متن‌باز"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid "OSOS"
+#~ msgstr "اوسوس"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid "About OSOS"
+#~ msgstr "درباره‌ی اوسوس"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#~ msgid "OSOS, the platform"
+#~ msgstr "اوسوس، بستر"
+
+#~ msgid "What OSOS can learn from Taiwan"
+#~ msgstr ""
+
+#~ msgid "OSOS ideas: a shared idea bank with profiles"
+#~ msgstr ""
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #~ msgid "Ideas & decisions"
@@ -296,14 +307,5 @@ msgstr ""
 #~ msgid "Learn"
 #~ msgstr "بیاموزید"
 
-msgid "Open Science: Open Source Open Science"
-msgstr "OSOS: علم باز، متن‌باز"
-
-msgid "Open Science"
-msgstr "علم باز"
-
-msgid "About Open Science"
-msgstr "درباره‌ی علم باز"
-
-msgid "Open Science, the platform"
-msgstr "علم باز، بستر"
+#~ msgid "Open Science: Open Source Open Science"
+#~ msgstr "OSOS: علم باز، متن‌باز"

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-neuroscience.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Neuroscience"
 msgstr "علوم اعصاب"
 
@@ -24,7 +24,7 @@ msgstr "علوم اعصاب"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-neuroscience.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**The study of the nervous system, including the brain, and of how it "
 "produces behaviour and thought.** This page quotes Wikipedia's summary, "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-neuroscience.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-neuroscience.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Neuroscience is the scientific study of the nervous system, its functions,"
 " and its disorders. It is a multidisciplinary science that combines "
@@ -70,7 +70,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-neuroscience.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Neuroscience\", Wikipedia, [revision "
 "1390422939](https://en.wikipedia.org/w/index.php?title=Neuroscience&oldid=1390422939)"
@@ -94,7 +94,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-neuroscience.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -102,7 +102,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-neuroscience.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -114,7 +114,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-neuroscience.md
-#, markdown-text
 msgid ""
 "Neuroscience studies the nervous system, especially the brain: how nerve "
 "cells work and connect, and how they produce feelings, thoughts, memory and "
@@ -128,7 +127,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-neuroscience.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -136,7 +135,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-neuroscience.md
-#, markdown-text
 msgid ""
 "**Broader topics:** [Biology](wiki-biology.md) · [Psychology](wiki-"
 "psychology.md)"
@@ -148,7 +146,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-neuroscience.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/neuroscience)"
@@ -160,7 +157,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-neuroscience.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -168,7 +165,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-neuroscience.md
-#, markdown-text
 msgid ""
 "[Neuroscience on Wikipedia](https://en.wikipedia.org/wiki/Neuroscience): the"
 " full article, its sources and its talk page"
@@ -181,7 +177,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-neuroscience.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -189,5 +184,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

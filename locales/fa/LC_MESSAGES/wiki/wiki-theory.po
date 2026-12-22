@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-theory.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Theory"
 msgstr "نظریه علمی"
 
@@ -24,7 +24,7 @@ msgstr "نظریه علمی"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-theory.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**A tested, well-supported explanation that connects many observations.** "
 "This page quotes Wikipedia's summary, gives a plain version and shows where "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-theory.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-theory.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> A scientific theory is an explanation of an aspect of the natural world "
 "that can be or that has been repeatedly tested and has corroborating "
@@ -68,7 +68,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-theory.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Scientific theory\", Wikipedia, [revision "
 "1370788980](https://en.wikipedia.org/w/index.php?title=Scientific_theory&oldid=1370788980)"
@@ -92,7 +92,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-theory.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -100,7 +100,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-theory.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -112,7 +112,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-theory.md
-#, markdown-text
 msgid ""
 "In everyday speech, a theory is a guess. In science it is the opposite: a "
 "scientific theory is an explanation that has been tested many times and is "
@@ -135,7 +134,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-theory.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -143,7 +142,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-theory.md
-#, markdown-text
 msgid ""
 "**Broader topics:** [Philosophy of science](wiki-philosophy-of-science.md) ·"
 " [Scientific method](wiki-scientific-method.md)"
@@ -155,7 +153,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-theory.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/theory)"
@@ -167,7 +164,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-theory.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -175,7 +172,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-theory.md
-#, markdown-text
 msgid ""
 "[Scientific theory on "
 "Wikipedia](https://en.wikipedia.org/wiki/Scientific_theory): the full "
@@ -189,7 +185,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-theory.md
-#, markdown-text
 msgid ""
 "[Source for the OSOS "
 "definition](https://plato.stanford.edu/entries/structure-scientific-"
@@ -202,7 +197,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-theory.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -210,5 +204,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-chemistry.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Chemistry"
 msgstr "شیمی"
 
@@ -24,7 +24,7 @@ msgstr "شیمی"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-chemistry.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**The study of substances, what they are made of, and how they react and "
 "change.** This page quotes Wikipedia's summary, gives a plain version and "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-chemistry.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-chemistry.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Chemistry is the scientific study of the properties and behavior of "
 "matter. It is a physical science within the natural sciences that studies "
@@ -62,7 +62,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-chemistry.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Chemistry\", Wikipedia, [revision "
 "1385890035](https://en.wikipedia.org/w/index.php?title=Chemistry&oldid=1385890035)"
@@ -86,7 +86,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-chemistry.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -94,7 +94,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-chemistry.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -106,7 +106,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-chemistry.md
-#, markdown-text
 msgid ""
 "Chemistry studies substances: what they are made of, how their atoms are "
 "arranged, and how they change in reactions. It explains things like cooking,"
@@ -120,7 +119,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-chemistry.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -128,7 +127,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-chemistry.md
-#, markdown-text
 msgid "**Broader topics:** [Natural sciences](wiki-natural-sciences.md)"
 msgstr "**موضوع‌های کلی‌تر:** [علوم طبیعی](wiki-natural-sciences.md)"
 
@@ -136,7 +134,6 @@ msgstr "**موضوع‌های کلی‌تر:** [علوم طبیعی](wiki-natura
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-chemistry.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/chemistry)"
@@ -148,7 +145,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-chemistry.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -156,7 +153,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-chemistry.md
-#, markdown-text
 msgid ""
 "[Chemistry on Wikipedia](https://en.wikipedia.org/wiki/Chemistry): the full "
 "article, its sources and its talk page"
@@ -169,7 +165,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-chemistry.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -177,5 +172,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

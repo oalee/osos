@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-11 16:05+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -45,12 +45,12 @@ msgstr ""
 #. type: Plain text
 #: projects/video-explanations-farsi/video-explanations-farsi.md
 msgid ""
-"Persian speakers should be able to watch and hear the OSOS explainers in "
-"Farsi, spoken by a voice they find clear and natural. This project builds "
-"and tests the Farsi side of the [video explanations](../video-"
-"explanations/video-explanations.md) pipeline: the translated script, the "
-"voice, the right-to-left captions and the listening tests with native "
-"speakers."
+"Persian speakers should be able to watch and hear the Open Science "
+"explainers in Farsi, spoken by a voice they find clear and natural. This "
+"project builds and tests the Farsi side of the [video "
+"explanations](../video-explanations/video-explanations.md) pipeline: the "
+"translated script, the voice, the right-to-left captions and the listening "
+"tests with native speakers."
 msgstr ""
 
 #. type: Plain text
@@ -101,8 +101,8 @@ msgid ""
 " English text. Text-to-speech in Farsi is much less developed than in "
 "English: open voices are few, they sound synthetic, they guess short vowels "
 "that the Persian script leaves out, they stumble on names and numbers, and "
-"several have unclear or non-commercial licences. Nobody on OSOS knows yet "
-"which voice is good enough ([Q-016](../../decisions.md#q-016))."
+"several have unclear or non-commercial licences. Nobody on this site knows "
+"yet which voice is good enough ([Q-016](../../decisions.md#q-016))."
 msgstr ""
 
 #. type: Title ##

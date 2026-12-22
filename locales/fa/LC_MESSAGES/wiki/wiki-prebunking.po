@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-prebunking.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Prebunking"
 msgstr "نظریه مایه‌کوبی"
 
@@ -24,7 +24,7 @@ msgstr "نظریه مایه‌کوبی"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-prebunking.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Warning people in advance about manipulation techniques so that they "
 "recognise them later, also called psychological inoculation.** This page "
@@ -40,13 +40,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-prebunking.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-prebunking.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Inoculation theory is a social psychological/communication theory that "
 "explains how an attitude or belief can be made resistant to persuasion or "
@@ -70,7 +70,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-prebunking.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Inoculation theory\", Wikipedia, [revision "
 "1386467661](https://en.wikipedia.org/w/index.php?title=Inoculation_theory&oldid=1386467661)"
@@ -94,7 +94,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-prebunking.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -102,7 +102,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-prebunking.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -114,7 +114,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-prebunking.md
-#, markdown-text
 msgid ""
 "Inoculation theory says that people can be made more resistant to "
 "manipulation the way a vaccine protects against disease: by showing them a "
@@ -130,7 +129,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-prebunking.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -138,7 +137,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-prebunking.md
-#, markdown-text
 msgid ""
 "**Broader topics:** [Media literacy](wiki-media-literacy.md) · "
 "[Psychology](wiki-psychology.md)"
@@ -150,7 +148,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-prebunking.md
-#, markdown-text
 msgid ""
 "**Bugs:** [People can be manipulated: propaganda "
 "works](https://ososcience.duckdns.org/explore/#/map?focus=bug/manipulation)"
@@ -162,7 +159,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-prebunking.md
-#, markdown-text
 msgid ""
 "**Claims:** [Short prebunking videos help people spot "
 "manipulation](https://ososcience.duckdns.org/explore/#/map?focus=claim/prebunking-"
@@ -176,7 +172,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-prebunking.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/prebunking)"
@@ -188,7 +183,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-prebunking.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -196,7 +191,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-prebunking.md
-#, markdown-text
 msgid ""
 "[Inoculation theory on "
 "Wikipedia](https://en.wikipedia.org/wiki/Inoculation_theory): the full "
@@ -210,7 +204,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-prebunking.md
-#, markdown-text
 msgid ""
 "Roozenbeek et al. (2022): [Psychological inoculation improves resilience "
 "against misinformation on social "
@@ -224,7 +217,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-prebunking.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -232,5 +224,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

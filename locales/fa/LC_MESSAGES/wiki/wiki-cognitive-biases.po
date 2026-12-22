@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-cognitive-biases.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Cognitive biases"
 msgstr "سوگیری شناختی"
 
@@ -24,7 +24,7 @@ msgstr "سوگیری شناختی"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-cognitive-biases.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Systematic errors in how people judge and decide, for example trusting "
 "what comes to mind most easily.** This page quotes Wikipedia's summary, "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-cognitive-biases.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-cognitive-biases.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> A cognitive bias is a systematic pattern of deviation from the norm or "
 "rationality in judgment. Individuals create their own \"subjective reality\""
@@ -64,7 +64,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-cognitive-biases.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Cognitive bias\", Wikipedia, [revision "
 "1389435802](https://en.wikipedia.org/w/index.php?title=Cognitive_bias&oldid=1389435802)"
@@ -88,7 +88,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-cognitive-biases.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -96,7 +96,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-cognitive-biases.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -108,7 +108,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-cognitive-biases.md
-#, markdown-text
 msgid ""
 "A cognitive bias is a mistake in thinking that people make again and again, "
 "in a predictable way. Our minds use shortcuts to decide quickly. The "
@@ -132,7 +131,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-cognitive-biases.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -140,7 +139,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-cognitive-biases.md
-#, markdown-text
 msgid ""
 "**Broader topics:** [Critical thinking](wiki-critical-thinking.md) · "
 "[Psychology](wiki-psychology.md)"
@@ -152,7 +150,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-cognitive-biases.md
-#, markdown-text
 msgid ""
 "**Claims:** [Mental shortcuts cause systematic "
 "errors](https://ososcience.duckdns.org/explore/#/map?focus=claim/heuristics-"
@@ -166,7 +163,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-cognitive-biases.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/cognitive-"
@@ -180,7 +176,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-cognitive-biases.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -188,7 +184,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-cognitive-biases.md
-#, markdown-text
 msgid ""
 "[Cognitive bias on Wikipedia](https://en.wikipedia.org/wiki/Cognitive_bias):"
 " the full article, its sources and its talk page"
@@ -201,7 +196,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-cognitive-biases.md
-#, markdown-text
 msgid ""
 "Tversky and Kahneman (1974): [Judgment under Uncertainty: Heuristics and "
 "Biases](https://doi.org/10.1126/science.185.4157.1124)"
@@ -213,7 +207,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-cognitive-biases.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -221,5 +214,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

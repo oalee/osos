@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-humanities.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Humanities"
 msgstr "علوم انسانی"
 
@@ -24,7 +24,7 @@ msgstr "علوم انسانی"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-humanities.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**The study of human culture, such as history, languages, philosophy and the"
 " arts, mostly by interpretation and critical analysis.** This page quotes "
@@ -39,13 +39,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-humanities.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-humanities.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Humanities are academic disciplines that study aspects of human society "
 "and culture, including certain fundamental questions asked by humans. During"
@@ -75,7 +75,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-humanities.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Humanities\", Wikipedia, [revision "
 "1385403767](https://en.wikipedia.org/w/index.php?title=Humanities&oldid=1385403767)"
@@ -99,7 +99,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-humanities.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -107,7 +107,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-humanities.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -119,7 +119,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-humanities.md
-#, markdown-text
 msgid ""
 "The humanities study human culture: history, languages, literature, "
 "philosophy, religion and the arts. They mostly work by reading, interpreting"
@@ -135,7 +134,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-humanities.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -143,7 +142,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-humanities.md
-#, markdown-text
 msgid ""
 "**Narrower topics:** [History](wiki-history.md) · [Law](wiki-law.md) · "
 "[Linguistics](wiki-linguistics.md) · [Philosophy](wiki-philosophy.md)"
@@ -155,7 +153,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-humanities.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/humanities)"
@@ -167,7 +164,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-humanities.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -175,7 +172,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-humanities.md
-#, markdown-text
 msgid ""
 "[Humanities on Wikipedia](https://en.wikipedia.org/wiki/Humanities): the "
 "full article, its sources and its talk page"
@@ -188,7 +184,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-humanities.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -196,5 +191,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

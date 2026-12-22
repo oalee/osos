@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-social-media.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Social media"
 msgstr "رسانه‌های اجتماعی"
 
@@ -24,7 +24,7 @@ msgstr "رسانه‌های اجتماعی"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-media.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Online platforms where people publish, share and react to content.** This "
 "page quotes Wikipedia's summary, gives a plain version and shows where the "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-media.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-social-media.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Social media are new media technologies that facilitate the creation and "
 "sharing of content for virtual communities. They also provide the "
@@ -72,7 +72,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-media.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Social media\", Wikipedia, [revision "
 "1389983073](https://en.wikipedia.org/w/index.php?title=Social_media&oldid=1389983073)"
@@ -96,7 +96,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-media.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -104,7 +104,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-media.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -116,7 +116,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-media.md
-#, markdown-text
 msgid ""
 "Social media are online platforms where people create, share and react to "
 "content and connect with others, such as Facebook, X (Twitter), Instagram "
@@ -131,7 +130,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-media.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -139,7 +138,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-media.md
-#, markdown-text
 msgid ""
 "**Broader topics:** [Communication studies](wiki-communication-studies.md)"
 msgstr ""
@@ -149,7 +147,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-media.md
-#, markdown-text
 msgid ""
 "**Projects:** [Propaganda on Twitter around Woman Life "
 "Freedom](https://ososcience.duckdns.org/explore/#/map?focus=wlf-propaganda)"
@@ -161,7 +158,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-media.md
-#, markdown-text
 msgid ""
 "**Ideas, questions and decisions:** [osos/I-009 Democratic social media, "
 "ranked for civic solutions and common "
@@ -175,7 +171,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-media.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/social-"
@@ -188,7 +183,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-media.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -196,7 +191,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-media.md
-#, markdown-text
 msgid ""
 "[Social media on Wikipedia](https://en.wikipedia.org/wiki/Social_media): the"
 " full article, its sources and its talk page"
@@ -209,7 +203,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-media.md
-#, markdown-text
 msgid ""
 "Kermani (2023): [#MahsaAmini: Iranian Twitter Activism in Times of "
 "Computational Propaganda](https://doi.org/10.1080/14742837.2023.2180354)"
@@ -221,7 +214,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-media.md
-#, markdown-text
 msgid ""
 "Kermani and Hooman (2022): [Hashtag feminism in a blocked context: the "
 "mechanisms of unfolding and disrupting #rape on Persian "
@@ -235,7 +227,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-media.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -243,5 +234,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

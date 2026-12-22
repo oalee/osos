@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-16 18:06+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title #
 #: wiki/wiki-tutoring.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Tutoring and mastery learning"
 msgstr "تدریس خصوصی و یادگیری تسلطی"
 
@@ -24,7 +24,7 @@ msgstr "تدریس خصوصی و یادگیری تسلطی"
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-tutoring.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**One-to-one academic help, mastery learning, and Bloom's 2 sigma finding "
 "that tutored students did far better than classroom students.** This page "
@@ -40,13 +40,13 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-tutoring.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-tutoring.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Tutoring is private academic help, usually provided by an expert teacher; "
 "someone with deep knowledge or defined expertise in a particular subject or "
@@ -57,7 +57,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-tutoring.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Tutoring\", Wikipedia, [revision "
 "1386656240](https://en.wikipedia.org/w/index.php?title=Tutoring&oldid=1386656240)"
@@ -79,7 +79,7 @@ msgstr ""
 
 #. type: Plain text
 #: wiki/wiki-tutoring.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Mastery learning is an instructional strategy and educational philosophy "
 "that emphasizes the importance of students achieving a high level of "
@@ -98,7 +98,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-tutoring.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Mastery learning\", Wikipedia, [revision "
 "1389949136](https://en.wikipedia.org/w/index.php?title=Mastery_learning&oldid=1389949136)"
@@ -114,7 +114,7 @@ msgstr ""
 
 #. type: Plain text
 #: wiki/wiki-tutoring.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Bloom's 2 sigma problem refers to the educational phenomenon that the "
 "average student tutored one-to-one using mastery learning techniques "
@@ -135,7 +135,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-tutoring.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Bloom's 2 sigma problem\", Wikipedia, [revision "
 "1387638781](https://en.wikipedia.org/w/index.php?title=Bloom%27s_2_sigma_problem&oldid=1387638781)"
@@ -155,7 +155,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-tutoring.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -163,7 +163,7 @@ msgstr "به زبان ساده"
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-tutoring.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
 " a person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -175,7 +175,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-tutoring.md
-#, markdown-text
 msgid ""
 "Tutoring is private academic help, usually from someone who knows the "
 "subject well. Mastery learning is a way of teaching in which a student must "
@@ -200,7 +199,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-tutoring.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -208,7 +207,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-tutoring.md
-#, markdown-text
 msgid ""
 "**Broader topics:** [Educational sciences](wiki-educational-sciences.md)"
 msgstr "**موضوع‌های کلی‌تر:** [علوم تربیتی](wiki-educational-sciences.md)"
@@ -217,7 +215,6 @@ msgstr "**موضوع‌های کلی‌تر:** [علوم تربیتی](wiki-educ
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-tutoring.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/tutoring)"
@@ -229,7 +226,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-tutoring.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -237,7 +234,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-tutoring.md
-#, markdown-text
 msgid ""
 "[Tutoring on Wikipedia](https://en.wikipedia.org/wiki/Tutoring): the full "
 "article, its sources and its talk page"
@@ -249,7 +245,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-tutoring.md
-#, markdown-text
 msgid ""
 "[Mastery learning on "
 "Wikipedia](https://en.wikipedia.org/wiki/Mastery_learning): the full "
@@ -263,7 +258,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-tutoring.md
-#, markdown-text
 msgid ""
 "[Bloom's 2 sigma problem on "
 "Wikipedia](https://en.wikipedia.org/wiki/Bloom%27s_2_sigma_problem): the "
@@ -277,7 +271,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-tutoring.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -285,5 +278,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

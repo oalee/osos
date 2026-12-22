@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-20 19:46+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12,12 +12,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-# AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
-# date=2026-12-17
 #. type: Title #
 #: vision.md
 #, no-wrap
-msgid "The vision of OSOS"
+msgid "The vision of Open Science"
 msgstr "چشم‌اندازِ OSOS"
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
@@ -55,9 +53,9 @@ msgstr "امروز کجا هستیم"
 #| "writing is by invitation for now. Most of the text was drafted by AI and "
 #| "says so until a person has reviewed it."
 msgid ""
-"The founder started OSOS in December 2026. Work began with one paper and one"
-" problem. You can read without an account. Anyone can sign up for a free "
-"account with a pen name. No email is needed. Co-writing a paper still "
+"The founder started this site in December 2026. Work began with one paper "
+"and one problem. You can read without an account. Anyone can sign up for a "
+"free account with a pen name. No email is needed. Co-writing a paper still "
 "requires an invitation. Most of the text was drafted by AI and says so until"
 " a person has reviewed it."
 msgstr ""
@@ -144,9 +142,13 @@ msgstr ""
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
+#, fuzzy
+#| msgid ""
+#| "On OSOS today: a few plain pages, first videos and a small knowledge tree, "
+#| "all early drafts."
 msgid ""
-"On OSOS today: a few plain pages, first videos and a small knowledge tree, "
-"all early drafts."
+"Available here today: a few plain pages, first videos and a small knowledge "
+"tree, all early drafts."
 msgstr ""
 "امروز در OSOS: چند صفحه به زبان ساده، اولین ویدیوها و یک درخت دانشِ کوچک؛ "
 "همه در حد پیش‌نویسِ اولیه."
@@ -200,9 +202,13 @@ msgstr ""
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
+#, fuzzy
+#| msgid ""
+#| "On OSOS today: one study can be followed from its question to its data. Few "
+#| "texts have been reviewed by a person yet, and each one says so."
 msgid ""
-"On OSOS today: one study can be followed from its question to its data. Few "
-"texts have been reviewed by a person yet, and each one says so."
+"Available here today: one study can be followed from its question to its "
+"data. Few texts have been reviewed by a person yet, and each one says so."
 msgstr ""
 "امروز در OSOS: یک پژوهش را می‌شود از پرسشش تا داده‌هایش دنبال کرد. هنوز کمتر"
 " متنی را کسی بازبینی کرده است، و روی هر متن همین نوشته شده است."
@@ -287,9 +293,9 @@ msgstr ""
 #. type: Plain text
 #: vision.md
 msgid ""
-"On OSOS today: sign in to make a private copy of an open paper and send a "
-"proposal. In your first week, you can send up to 5 proposals, comments or "
-"replies per day in total."
+"Available here today: sign in to make a private copy of an open paper and "
+"send a proposal. In your first week, you can send up to 5 proposals, "
+"comments or replies per day in total."
 msgstr ""
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
@@ -343,9 +349,13 @@ msgstr ""
 # date=2026-12-17
 #. type: Plain text
 #: vision.md
+#, fuzzy
+#| msgid ""
+#| "On OSOS today: the first problem is propaganda. It is written up with its "
+#| "facts and a first proposal."
 msgid ""
-"On OSOS today: the first problem is propaganda. It is written up with its "
-"facts and a first proposal."
+"Available here today: the first problem is propaganda. It is written up with"
+" its facts and a first proposal."
 msgstr ""
 "امروز در OSOS: اولین مسئله پروپاگانداست. با واقعیت‌هایش و اولین پیشنهاد "
 "نوشته شده است (به انگلیسی)."
@@ -543,6 +553,12 @@ msgstr ""
 
 # AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
 # date=2026-12-17
+#, no-wrap
+#~ msgid "The vision of OSOS"
+#~ msgstr "چشم‌اندازِ OSOS"
+
+# AI draft: model=claude-fable-5-2, prompt=site/vision.yml (fa block),
+# date=2026-12-17
 #~ msgid ""
 #~ "On OSOS today: the ideas of the first researcher are written down this way. "
 #~ "Writing is by invitation for now."
@@ -558,6 +574,3 @@ msgstr ""
 #~ msgstr ""
 #~ "دانشِ یک رشته، یا برنامه‌نویسی: یک مقاله را داوری کنید، با دیگران مقاله "
 #~ "بنویسید، یا این پلتفرمِ متن‌باز را بهتر کنید."
-
-msgid "The vision of Open Science"
-msgstr "چشم‌اندازِ OSOS"

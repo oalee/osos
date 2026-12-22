@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:27+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -23,9 +23,13 @@ msgstr "درباره‌ی اوسوس: اداره و شفافیت"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: governance.md
+#, fuzzy
+#| msgid ""
+#| "OSOS is run in the open from day one. Its decisions, rules, money and "
+#| "moderation are public, just like the research on it."
 msgid ""
-"OSOS is run in the open from day one. Its decisions, rules, money and "
-"moderation are public, just like the research on it."
+"Open Science is run in the open from day one. Its decisions, rules, money "
+"and moderation are public, just like the research on it."
 msgstr ""
 "اوسوس از همان روز اول در برابر چشم همه اداره می‌شود. تصمیم‌ها، قواعد، پول و "
 "نظارت آن عمومی است، درست مثل پژوهش‌هایی که روی آن انجام می‌شود."

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-critical-thinking.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Critical thinking"
 msgstr "تفکر نقادانه"
 
@@ -24,7 +24,7 @@ msgstr "تفکر نقادانه"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-critical-thinking.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Careful, reasoned judgment about what to believe or do, based on evidence "
 "and good arguments.** This page quotes Wikipedia's summary, gives a plain "
@@ -39,13 +39,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-critical-thinking.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-critical-thinking.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Critical thinking is the process of analyzing available facts, evidence, "
 "observations, and arguments to reach sound conclusions or informed choices. "
@@ -91,7 +91,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-critical-thinking.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Critical thinking\", Wikipedia, [revision "
 "1390340576](https://en.wikipedia.org/w/index.php?title=Critical_thinking&oldid=1390340576)"
@@ -115,7 +115,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-critical-thinking.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -123,7 +123,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-critical-thinking.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -135,7 +135,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-critical-thinking.md
-#, markdown-text
 msgid ""
 "Critical thinking means thinking carefully before deciding what to believe "
 "or do. You look at the facts and the evidence, ask what is being assumed, "
@@ -159,7 +158,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-critical-thinking.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -167,7 +166,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-critical-thinking.md
-#, markdown-text
 msgid ""
 "**Broader topics:** [Argumentation](wiki-argumentation.md) · [Educational "
 "sciences](wiki-educational-sciences.md)"
@@ -179,7 +177,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-critical-thinking.md
-#, markdown-text
 msgid ""
 "**Narrower topics:** [Cognitive biases](wiki-cognitive-biases.md) · [Logical"
 " fallacies](wiki-logical-fallacies.md)"
@@ -191,7 +188,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-critical-thinking.md
-#, markdown-text
 msgid ""
 "**Claims:** [Critical thinking can be "
 "taught](https://ososcience.duckdns.org/explore/#/map?focus=claim/critical-"
@@ -205,7 +201,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-critical-thinking.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/critical-"
@@ -219,7 +214,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-critical-thinking.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -227,7 +222,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-critical-thinking.md
-#, markdown-text
 msgid ""
 "[Critical thinking on "
 "Wikipedia](https://en.wikipedia.org/wiki/Critical_thinking): the full "
@@ -241,7 +235,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-critical-thinking.md
-#, markdown-text
 msgid ""
 "[Source for the OSOS "
 "definition](https://plato.stanford.edu/entries/critical-thinking/)"
@@ -252,7 +245,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-critical-thinking.md
-#, markdown-text
 msgid ""
 "Abrami et al. (2015): [Strategies for Teaching Students to Think Critically:"
 " A Meta-Analysis](https://doi.org/10.3102/0034654314551063)"
@@ -264,7 +256,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-critical-thinking.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -272,5 +263,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

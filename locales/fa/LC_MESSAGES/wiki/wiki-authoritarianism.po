@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-authoritarianism.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Authoritarianism"
 msgstr "اقتدارگرایی"
 
@@ -24,7 +24,7 @@ msgstr "اقتدارگرایی"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-authoritarianism.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Rule by a leader or small group that is not accountable to the people and "
 "limits political freedom.** This page quotes Wikipedia's summary, gives a "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-authoritarianism.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-authoritarianism.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Authoritarianism is a political system characterized by the rejection of "
 "political plurality, the use of strong central power to preserve the "
@@ -70,7 +70,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-authoritarianism.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Authoritarianism\", Wikipedia, [revision "
 "1390063678](https://en.wikipedia.org/w/index.php?title=Authoritarianism&oldid=1390063678)"
@@ -94,7 +94,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-authoritarianism.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -102,7 +102,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-authoritarianism.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -114,7 +114,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-authoritarianism.md
-#, markdown-text
 msgid ""
 "Authoritarianism is a form of government where a leader or small group holds"
 " power without being accountable to the people. Political freedoms are "
@@ -129,7 +128,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-authoritarianism.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -137,7 +136,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-authoritarianism.md
-#, markdown-text
 msgid "**Broader topics:** [Political science](wiki-political-science.md)"
 msgstr "**موضوع‌های کلی‌تر:** [علوم سیاسی](wiki-political-science.md)"
 
@@ -145,7 +143,6 @@ msgstr "**موضوع‌های کلی‌تر:** [علوم سیاسی](wiki-politi
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-authoritarianism.md
-#, markdown-text
 msgid ""
 "**Narrower topics:** [Digital authoritarianism](wiki-digital-"
 "authoritarianism.md)"
@@ -157,7 +154,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-authoritarianism.md
-#, markdown-text
 msgid ""
 "**Ideas, questions and decisions:** [osos/I-015 Digital democracy research "
 "under dictatorships, with Iran as a case "
@@ -171,7 +167,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-authoritarianism.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/authoritarianism)"
@@ -183,7 +178,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-authoritarianism.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -191,7 +186,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-authoritarianism.md
-#, markdown-text
 msgid ""
 "[Authoritarianism on "
 "Wikipedia](https://en.wikipedia.org/wiki/Authoritarianism): the full "
@@ -205,7 +199,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-authoritarianism.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -213,5 +206,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

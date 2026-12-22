@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-20 03:38+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -22,9 +22,13 @@ msgstr "روش و آزمایش‌ها"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-method.md
+#, fuzzy
+#| msgid ""
+#| "OSOS is run as a scientific project. This page states the hypothesis, the "
+#| "first experiment and what will be measured."
 msgid ""
-"OSOS is run as a scientific project. This page states the hypothesis, the "
-"first experiment and what will be measured."
+"Open Science is run as a scientific project. This page states the "
+"hypothesis, the first experiment and what will be measured."
 msgstr ""
 "اوسوس مثل یک پروژه‌ی علمی اداره می‌شود. این صفحه فرضیه، نخستین آزمایش و آنچه"
 " سنجیده خواهد شد را می‌گوید."

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-inter-annotator-agreement.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Inter-annotator agreement"
 msgstr "پایایی بین‌ارزیاب"
 
@@ -24,7 +24,7 @@ msgstr "پایایی بین‌ارزیاب"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-inter-annotator-agreement.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**How often independent labellers give the same label, beyond what chance "
 "would give.** This page quotes Wikipedia's summary, gives a plain version "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-inter-annotator-agreement.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-inter-annotator-agreement.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> In statistics, inter-rater reliability is the degree of agreement among "
 "independent observers who rate, code, or assess the same phenomenon.\n"
@@ -56,7 +56,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-inter-annotator-agreement.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Inter-rater reliability\", Wikipedia, [revision "
 "1390318076](https://en.wikipedia.org/w/index.php?title=Inter-"
@@ -80,7 +80,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-inter-annotator-agreement.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -88,7 +88,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-inter-annotator-agreement.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -100,7 +100,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-inter-annotator-agreement.md
-#, markdown-text
 msgid ""
 "Inter-rater reliability measures how often different people who label or "
 "score the same things agree with each other. High agreement suggests the "
@@ -115,7 +114,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-inter-annotator-agreement.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -123,7 +122,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-inter-annotator-agreement.md
-#, markdown-text
 msgid ""
 "**Broader topics:** [Data annotation](wiki-data-annotation.md) · "
 "[Statistics](wiki-statistics.md)"
@@ -135,7 +133,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-inter-annotator-agreement.md
-#, markdown-text
 msgid ""
 "**Proposals:** [Label the WLF tweet "
 "dataset](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wlf-"
@@ -149,7 +146,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-inter-annotator-agreement.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/inter-"
@@ -163,7 +159,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-inter-annotator-agreement.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -171,7 +167,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-inter-annotator-agreement.md
-#, markdown-text
 msgid ""
 "[Inter-rater reliability on Wikipedia](https://en.wikipedia.org/wiki/Inter-"
 "rater_reliability): the full article, its sources and its talk page"
@@ -184,7 +179,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-inter-annotator-agreement.md
-#, markdown-text
 msgid ""
 "Artstein and Poesio (2008): [Inter-Coder Agreement for Computational "
 "Linguistics](https://doi.org/10.1162/coli.07-034-R2)"
@@ -196,7 +190,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-inter-annotator-agreement.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -204,5 +197,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-natural-language-processing.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Natural language processing"
 msgstr "پردازش زبان‌های طبیعی"
 
@@ -24,7 +24,7 @@ msgstr "پردازش زبان‌های طبیعی"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-natural-language-processing.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Computer methods for analysing and producing human language.** This page "
 "quotes Wikipedia's summary, gives a plain version and shows where the topic "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-natural-language-processing.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-natural-language-processing.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Natural language processing (NLP) is the processing of natural language "
 "information by a computer. NLP is an intersectional subfield of "
@@ -62,7 +62,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-natural-language-processing.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Natural language processing\", Wikipedia, [revision "
 "1389021188](https://en.wikipedia.org/w/index.php?title=Natural_language_processing&oldid=1389021188)"
@@ -86,7 +86,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-natural-language-processing.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -94,7 +94,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-natural-language-processing.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -106,7 +106,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-natural-language-processing.md
-#, markdown-text
 msgid ""
 "Natural language processing is the part of computer science that lets "
 "computers work with human language: translating, summarising, answering "
@@ -120,7 +119,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-natural-language-processing.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -128,7 +127,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-natural-language-processing.md
-#, markdown-text
 msgid ""
 "**Broader topics:** [Artificial intelligence](wiki-artificial-"
 "intelligence.md)"
@@ -138,7 +136,6 @@ msgstr "**موضوع‌های کلی‌تر:** [هوش مصنوعی](wiki-artifi
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-natural-language-processing.md
-#, markdown-text
 msgid ""
 "**Narrower topics:** [Large language models](wiki-large-language-models.md)"
 msgstr ""
@@ -148,7 +145,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-natural-language-processing.md
-#, markdown-text
 msgid ""
 "**Projects:** [Propaganda on Twitter around Woman Life "
 "Freedom](https://ososcience.duckdns.org/explore/#/map?focus=wlf-propaganda)"
@@ -160,7 +156,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-natural-language-processing.md
-#, markdown-text
 msgid ""
 "**Ideas, questions and decisions:** [osos/Q-016 Which text-to-speech gives "
 "acceptable Farsi "
@@ -174,7 +169,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-natural-language-processing.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/natural-"
@@ -188,7 +182,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-natural-language-processing.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -196,7 +190,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-natural-language-processing.md
-#, markdown-text
 msgid ""
 "[Natural language processing on "
 "Wikipedia](https://en.wikipedia.org/wiki/Natural_language_processing): the "
@@ -210,7 +203,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-natural-language-processing.md
-#, markdown-text
 msgid ""
 "[Source for the OSOS definition](https://web.stanford.edu/~jurafsky/slp3/)"
 msgstr "[منبع تعریف اوسوس](https://web.stanford.edu/~jurafsky/slp3/)"
@@ -219,7 +211,6 @@ msgstr "[منبع تعریف اوسوس](https://web.stanford.edu/~jurafsky/slp3
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-natural-language-processing.md
-#, markdown-text
 msgid ""
 "Da San Martino et al. (2020): [A Survey on Computational Propaganda "
 "Detection](https://doi.org/10.24963/ijcai.2020/672)"
@@ -231,7 +222,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-natural-language-processing.md
-#, markdown-text
 msgid ""
 "Manning et al. (2008): [Introduction to Information "
 "Retrieval](https://doi.org/10.1017/cbo9780511809071)"
@@ -243,7 +233,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-natural-language-processing.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -251,5 +240,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 21:28+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -147,14 +147,14 @@ msgstr ""
 #. type: Title ##
 #: projects/taiwan-g0v/taiwan-g0v.md
 #, no-wrap
-msgid "What OSOS can take from it"
+msgid "What Open Science can take from it"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-g0v/taiwan-g0v.md
 msgid ""
 "**Fork, don't ask.** g0v builds a better public version first and invites "
-"the government to use it. OSOS already does the same with research: "
+"the government to use it. Open Science already does the same with research: "
 "everything public, forkable, under open licences."
 msgstr ""
 
@@ -162,14 +162,15 @@ msgstr ""
 #: projects/taiwan-g0v/taiwan-g0v.md
 msgid ""
 "**Most contributors are not programmers.** Over 60% non-technical: writing, "
-"design, law, translation. OSOS's tasks for non-programmers (plain "
+"design, law, translation. Open Science's tasks for non-programmers (plain "
 "explanations, review, translation into Farsi) fit this model."
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-g0v/taiwan-g0v.md
 msgid ""
-"**Regular hackathons** (every two months) give a rhythm. OSOS has none yet."
+"**Regular hackathons** (every two months) give a rhythm. Open Science has "
+"none yet."
 msgstr ""
 
 #. type: Plain text

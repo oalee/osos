@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:27+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -23,21 +23,27 @@ msgstr "آیین‌نامه‌ی رفتاری"
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: code-of-conduct.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "**Version 0.1.** This is the first version. It is itself a document on OSOS."
+#| " It can be changed through the same open process as the research: anyone can"
+#| " suggest an edit, and each decision is recorded.\n"
 msgid ""
-"**Version 0.1.** This is the first version. It is itself a document on OSOS."
-" It can be changed through the same open process as the research: anyone can"
-" suggest an edit, and each decision is recorded.\n"
+"**Version 0.1.** This is the first version. It is itself a document on Open "
+"Science. It can be changed through the same open process as the research: "
+"anyone can suggest an edit, and each decision is recorded.\n"
 msgstr ""
 "**نسخه‌ی ۰٫۱.** این نخستین نسخه است. خودش هم سندی در اوسوس است و با همان "
 "روند بازِ پژوهش می‌شود آن را تغییر داد: هر کس می‌تواند ویرایشی پیشنهاد کند و"
 " هر تصمیم ثبت می‌شود.\n"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
 #: code-of-conduct.md
-msgid "OSOS runs in the open, so its rules and its moderation are public too."
-msgstr "اوسوس در برابر چشم همه اداره می‌شود، پس قواعد و نظارتش هم عمومی است."
+msgid ""
+"Open Science runs in the open, so its rules and its moderation are public "
+"too."
+msgstr ""
+"علم باز در برابر چشم همه اداره می‌شود، پس قواعد و نظارتش هم عمومی است."
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title ##
@@ -347,5 +353,6 @@ msgstr ""
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/code-"
 "of-conduct.md) · [منشأ هوش مصنوعی](provenance.md)*\n"
 
-msgid "Open Science runs in the open, so its rules and its moderation are public too."
-msgstr "علم باز در برابر چشم همه اداره می‌شود، پس قواعد و نظارتش هم عمومی است."
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#~ msgid "OSOS runs in the open, so its rules and its moderation are public too."
+#~ msgstr "اوسوس در برابر چشم همه اداره می‌شود، پس قواعد و نظارتش هم عمومی است."

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-16 18:06+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title #
 #: wiki/wiki-mother-tongue-education.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Mother-tongue (multilingual) education"
 msgstr "آموزش به زبان مادری (چندزبانه)"
 
@@ -24,7 +24,7 @@ msgstr "آموزش به زبان مادری (چندزبانه)"
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-mother-tongue-education.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Schooling that begins in the child's first language and moves step by step"
 " to further languages.** This page quotes Wikipedia's summary, gives a plain"
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-mother-tongue-education.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-mother-tongue-education.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Multilingual education (MLE) typically refers to \"first-language-first\" "
 "education, that is, schooling which begins in the mother tongue, or first "
@@ -68,7 +68,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-mother-tongue-education.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Multilingual education\", Wikipedia, [revision "
 "1331165806](https://en.wikipedia.org/w/index.php?title=Multilingual_education&oldid=1331165806)"
@@ -90,7 +90,7 @@ msgstr ""
 
 #. type: Plain text
 #: wiki/wiki-mother-tongue-education.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> A first language (L1), native language, native tongue, or mother tongue is"
 " the first language a person has been exposed to from birth or within the "
@@ -107,7 +107,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-mother-tongue-education.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"First language\", Wikipedia, [revision "
 "1367784417](https://en.wikipedia.org/w/index.php?title=First_language&oldid=1367784417)"
@@ -127,7 +127,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-mother-tongue-education.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -135,7 +135,7 @@ msgstr "به زبان ساده"
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-mother-tongue-education.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
 " a person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -147,7 +147,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-mother-tongue-education.md
-#, markdown-text
 msgid ""
 "Multilingual education often means first-language-first schooling: children "
 "begin school in their mother tongue and then move step by step to further "
@@ -174,7 +173,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-mother-tongue-education.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -182,7 +181,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-mother-tongue-education.md
-#, markdown-text
 msgid ""
 "**Broader topics:** [Educational sciences](wiki-educational-sciences.md) · "
 "[Linguistics](wiki-linguistics.md)"
@@ -194,7 +192,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-mother-tongue-education.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/mother-"
@@ -208,7 +205,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-mother-tongue-education.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -216,7 +213,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-mother-tongue-education.md
-#, markdown-text
 msgid ""
 "[Multilingual education on "
 "Wikipedia](https://en.wikipedia.org/wiki/Multilingual_education): the full "
@@ -230,7 +226,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-mother-tongue-education.md
-#, markdown-text
 msgid ""
 "[First language on Wikipedia](https://en.wikipedia.org/wiki/First_language):"
 " the full article, its sources and its talk page"
@@ -243,7 +238,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-mother-tongue-education.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -251,5 +245,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

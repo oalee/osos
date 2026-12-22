@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-20 03:38+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -24,11 +24,18 @@ msgstr "نقشه‌ی راه"
 # not yet reviewed by a person)
 #. type: Plain text
 #: roadmap.md
+#, fuzzy
+#| msgid ""
+#| "OSOS is an early MVP, built in the open. The basics of the public record and"
+#| " this site are in place, and the writing editor and the first real readers "
+#| "are the next steps. This page says what is done, what is being worked on, "
+#| "and what comes later. The last phase is a direction, not a promise."
 msgid ""
-"OSOS is an early MVP, built in the open. The basics of the public record and"
-" this site are in place, and the writing editor and the first real readers "
-"are the next steps. This page says what is done, what is being worked on, "
-"and what comes later. The last phase is a direction, not a promise."
+"Open Science is an early MVP, built in the open. The basics of the public "
+"record and this site are in place, and the writing editor and the first real"
+" readers are the next steps. This page says what is done, what is being "
+"worked on, and what comes later. The last phase is a direction, not a "
+"promise."
 msgstr ""
 "اوسوس یک MVP اولیه است که در برابر چشم همه ساخته می‌شود. پایه‌های سابقه‌ی "
 "عمومی و همین سایت آماده است و ویرایشگر نوشتن و نخستین خوانندگان واقعی "
@@ -135,12 +142,11 @@ msgid ""
 msgstr ""
 "آزمایش ویرایشگر: نوشتن با ارجاع و فرمول، نظر و پیشنهاد ویرایش، خروجی LaTeX."
 
-# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
-# not yet reviewed by a person)
 #. type: Bullet: '- '
 #: roadmap.md
-msgid "Adding the first two projects: OSOS itself and the propaganda study."
-msgstr "افزودن دو پروژه‌ی نخست: خود اوسوس و پژوهش پروپاگاندا."
+msgid ""
+"Adding the first two projects: Open Science itself and the propaganda study."
+msgstr "افزودن دو پروژه‌ی نخست: خود علم باز و پژوهش پروپاگاندا."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -233,9 +239,13 @@ msgstr "فرایند راستی‌آزمایی ([I-005](decisions.md#i-005))."
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Bullet: '- '
 #: roadmap.md
+#, fuzzy
+#| msgid ""
+#| "[I-001](decisions.md#i-001): a read-only MCP server so AI assistants can "
+#| "navigate OSOS."
 msgid ""
 "[I-001](decisions.md#i-001): a read-only MCP server so AI assistants can "
-"navigate OSOS."
+"navigate Open Science."
 msgstr ""
 "[I-001](decisions.md#i-001): یک سرور MCP فقط‌خواندنی تا دستیارهای هوش مصنوعی"
 " بتوانند در اوسوس راه خود را پیدا کنند."
@@ -397,10 +407,13 @@ msgstr ""
 # not yet reviewed by a person)
 #. type: Plain text
 #: roadmap.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "| Transparent funding | People fund proposals in steps, with a public "
+#| "ledger. OSOS itself never holds the money. |\n"
 msgid ""
 "| Transparent funding | People fund proposals in steps, with a public "
-"ledger. OSOS itself never holds the money. |\n"
+"ledger. Open Science itself never holds the money. |\n"
 msgstr ""
 "| تأمین مالی شفاف | مردم از پیشنهادها مرحله‌به‌مرحله حمایت مالی می‌کنند، با "
 "دفتر حساب عمومی. خود اوسوس هرگز پول را نگه نمی‌دارد. |\n"
@@ -485,6 +498,11 @@ msgstr ""
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/roadmap.md)"
 " · [منشأ هوش مصنوعی](provenance.md)*\n"
 
+# AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
+# not yet reviewed by a person)
+#~ msgid "Adding the first two projects: OSOS itself and the propaganda study."
+#~ msgstr "افزودن دو پروژه‌ی نخست: خود اوسوس و پژوهش پروپاگاندا."
+
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #~ msgid ""
 #~ "Writing and review tools set up for testing, not yet open to the public."
@@ -496,6 +514,3 @@ msgstr ""
 # not yet reviewed by a person)
 #~ msgid "Images and a phone-first Learn view."
 #~ msgstr "تصویرها و نمای «یادگیری» مناسب گوشی."
-
-msgid "Adding the first two projects: Open Science itself and the propaganda study."
-msgstr "افزودن دو پروژه‌ی نخست: خود علم باز و پژوهش پروپاگاندا."

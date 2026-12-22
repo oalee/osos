@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 02:10+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -13,21 +13,23 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-OSOS-AI-Prompt: provenance/prompts/09-restructure-site-language-as-setting.md\n"
 
-# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Title #
 #: projects/osos/osos-explainer.md
 #, no-wrap
-msgid "OSOS explained"
-msgstr "توضیح اوسوس (OSOS)"
+msgid "Open Science explained"
+msgstr "توضیح علم باز (OSOS)"
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
 #. type: Plain text
 #: projects/osos/osos-explainer.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "**This page explains in plain words what OSOS is and what you can do with "
+#| "it.**\n"
 msgid ""
-"**This page explains in plain words what OSOS is and what you can do with "
-"it.**\n"
+"**This page explains in plain words what Open Science is and what you can do"
+" with it.**\n"
 msgstr ""
 "**این صفحه به زبان ساده توضیح می‌دهد اوسوس چیست و شما با آن چه کارهایی "
 "می‌توانید بکنید.**\n"
@@ -55,11 +57,17 @@ msgstr "چهار فکر ساده"
 # date=2026-12-10
 #. type: Plain text
 #: projects/osos/osos-explainer.md
+#, fuzzy
+#| msgid ""
+#| "OSOS is built on four ideas about knowledge. It is **transparent**: you can "
+#| "see how it was made. It is **accessible**: free to read, in plain words. It "
+#| "is **shared**: anyone can use it again. And it is **collaborative**: people "
+#| "build it together."
 msgid ""
-"OSOS is built on four ideas about knowledge. It is **transparent**: you can "
-"see how it was made. It is **accessible**: free to read, in plain words. It "
-"is **shared**: anyone can use it again. And it is **collaborative**: people "
-"build it together."
+"Open Science is built on four ideas about knowledge. It is **transparent**: "
+"you can see how it was made. It is **accessible**: free to read, in plain "
+"words. It is **shared**: anyone can use it again. And it is "
+"**collaborative**: people build it together."
 msgstr ""
 "اوسوس بر چهار فکر درباره‌ی دانش ساخته شده است. **شفاف** است: می‌بینید چگونه "
 "ساخته شده. **در دسترس** است: خواندنش رایگان است و با کلمه‌های ساده. "
@@ -92,11 +100,17 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: projects/osos/osos-explainer.md
+#, fuzzy
+#| msgid ""
+#| "OSOS works like this, but for research. Researchers are people who study a "
+#| "question carefully, such as why prices rise or how the climate is changing. "
+#| "Normally they work in private and show only the final result. Most of us "
+#| "never see the doubts, the mistakes or the corrections along the way."
 msgid ""
-"OSOS works like this, but for research. Researchers are people who study a "
-"question carefully, such as why prices rise or how the climate is changing. "
-"Normally they work in private and show only the final result. Most of us "
-"never see the doubts, the mistakes or the corrections along the way."
+"Open Science works like this, but for research. Researchers are people who "
+"study a question carefully, such as why prices rise or how the climate is "
+"changing. Normally they work in private and show only the final result. Most"
+" of us never see the doubts, the mistakes or the corrections along the way."
 msgstr ""
 "اوسوس برای پژوهش همین‌طور کار می‌کند. پژوهشگران کسانی هستند که یک پرسش را با"
 " دقت بررسی می‌کنند، مثلاً اینکه چرا قیمت‌ها بالا می‌روند یا آب‌وهوا چگونه "
@@ -108,10 +122,15 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: projects/osos/osos-explainer.md
+#, fuzzy
+#| msgid ""
+#| "OSOS puts all of that in public. Researchers write together. Other experts "
+#| "read their work and point out problems. The writers answer and fix things. "
+#| "Every step is written down for anyone to see."
 msgid ""
-"OSOS puts all of that in public. Researchers write together. Other experts "
-"read their work and point out problems. The writers answer and fix things. "
-"Every step is written down for anyone to see."
+"Open Science puts all of that in public. Researchers write together. Other "
+"experts read their work and point out problems. The writers answer and fix "
+"things. Every step is written down for anyone to see."
 msgstr ""
 "اوسوس همه‌ی این‌ها را در برابر چشم همه می‌گذارد. پژوهشگران با هم می‌نویسند. "
 "متخصصان دیگر کار آن‌ها را می‌خوانند و ایرادها را نشان می‌دهند. نویسندگان "
@@ -162,9 +181,13 @@ msgstr "چرا مهم است"
 # date=2026-12-10
 #. type: Plain text
 #: projects/osos/osos-explainer.md
+#, fuzzy
+#| msgid ""
+#| "You should not have to take anyone's word for it. On OSOS you can see how an"
+#| " answer was reached, who checked it, and how sure people are today."
 msgid ""
-"You should not have to take anyone's word for it. On OSOS you can see how an"
-" answer was reached, who checked it, and how sure people are today."
+"You should not have to take anyone's word for it. Here you can see how an "
+"answer was reached, who checked it, and how sure people are today."
 msgstr ""
 "لازم نیست حرف کسی را بی‌دلیل باور کنید. در اوسوس می‌توانید ببینید پاسخ چگونه"
 " به دست آمده، چه کسانی آن را بررسی کرده‌اند و امروز چقدر مطمئن هستیم."
@@ -177,12 +200,10 @@ msgstr ""
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
 #. type: Bullet: '- '
 #: projects/osos/osos-explainer.md
-msgid "How OSOS is designed and tested: [method](osos-method.md)."
-msgstr "اوسوس چگونه طراحی و آزموده می‌شود: [روش](osos-method.md)."
+msgid "How Open Science is designed and tested: [method](osos-method.md)."
+msgstr "علم باز چگونه طراحی و آزموده می‌شود: [روش](osos-method.md)."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -234,6 +255,16 @@ msgstr ""
 "path-retire-tabs-learn-vision.md) · هنوز توسط انسان بازبینی نشده · "
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-"
 "explainer.md) · [منشأ هوش مصنوعی](provenance.md)*\n"
+
+# AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
+#, no-wrap
+#~ msgid "OSOS explained"
+#~ msgstr "توضیح اوسوس (OSOS)"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#~ msgid "How OSOS is designed and tested: [method](osos-method.md)."
+#~ msgstr "اوسوس چگونه طراحی و آزموده می‌شود: [روش](osos-method.md)."
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -990,9 +1021,3 @@ msgstr ""
 #, fuzzy
 #~ msgid "Adult"
 #~ msgstr "بزرگسال"
-
-msgid "Open Science explained"
-msgstr "توضیح علم باز (OSOS)"
-
-msgid "How Open Science is designed and tested: [method](osos-method.md)."
-msgstr "علم باز چگونه طراحی و آزموده می‌شود: [روش](osos-method.md)."

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-12 10:03+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -151,13 +151,13 @@ msgstr ""
 #. type: Title ##
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
 #, no-wrap
-msgid "How it relates to OSOS today"
+msgid "How it relates to Open Science today"
 msgstr ""
 
 #. type: Plain text
 #: projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md
 #, no-wrap
-msgid "| 2023, in the repository | 2026, on OSOS |\n"
+msgid "| 2023, in the repository | 2026, on this site |\n"
 msgstr ""
 
 #. type: Plain text

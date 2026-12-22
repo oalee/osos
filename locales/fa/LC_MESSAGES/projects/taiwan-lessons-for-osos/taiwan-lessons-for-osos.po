@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 21:28+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -39,17 +39,17 @@ msgstr ""
 #. type: Title #
 #: projects/taiwan-lessons-for-osos/taiwan-lessons-for-osos.md
 #, no-wrap
-msgid "What OSOS can learn from Taiwan"
+msgid "What Open Science can learn from Taiwan"
 msgstr ""
 
 #. type: Plain text
 #: projects/taiwan-lessons-for-osos/taiwan-lessons-for-osos.md
 msgid ""
-"OSOS wants a democratic layer: people raise a problem, see who shares it, "
-"discuss it, and get to proposals that answer it. Taiwan has run versions of "
-"this for ten years. This page sorts what transfers to OSOS, what does not, "
-"and what must change for Iranian participants, who may need to stay "
-"anonymous."
+"Open Science wants a democratic layer: people raise a problem, see who "
+"shares it, discuss it, and get to proposals that answer it. Taiwan has run "
+"versions of this for ten years. This page sorts what transfers to Open "
+"Science, what does not, and what must change for Iranian participants, who "
+"may need to stay anonymous."
 msgstr ""
 
 #. type: Plain text
@@ -81,7 +81,7 @@ msgstr ""
 #. type: Plain text
 #: projects/taiwan-lessons-for-osos/taiwan-lessons-for-osos.md
 #, no-wrap
-msgid "| From Taiwan | Why it fits OSOS | Already in OSOS? |\n"
+msgid "| From Taiwan | Why it fits Open Science | Already in Open Science? |\n"
 msgstr ""
 
 #. type: Plain text
@@ -106,8 +106,8 @@ msgstr ""
 #: projects/taiwan-lessons-for-osos/taiwan-lessons-for-osos.md
 #, no-wrap
 msgid ""
-"| **Plain-language interpretation** before voting | OSOS writes plain "
-"explanations first | yes, as a principle |\n"
+"| **Plain-language interpretation** before voting | Open Science writes "
+"plain explanations first | yes, as a principle |\n"
 msgstr ""
 
 #. type: Plain text
@@ -138,7 +138,8 @@ msgstr ""
 #, no-wrap
 msgid ""
 "| **Open data first** ([mask map](../taiwan-mask-map/taiwan-mask-map.md)) | "
-"Others can build on OSOS's data | partly: data in Git, no public API yet |\n"
+"Others can build on this site's data | partly: data in Git, no public API "
+"yet |\n"
 msgstr ""
 
 #. type: Plain text
@@ -169,17 +170,18 @@ msgstr ""
 #: projects/taiwan-lessons-for-osos/taiwan-lessons-for-osos.md
 msgid ""
 "**Scale.** vTaiwan reported about 200,000 participants over its life; Join "
-"reached millions. OSOS starts with tens of people. A Pol.is map with 20 "
-"voters shows little; the process must be useful at small numbers."
+"reached millions. Open Science starts with tens of people. A Pol.is map with"
+" 20 voters shows little; the process must be useful at small numbers."
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-lessons-for-osos/taiwan-lessons-for-osos.md
 msgid ""
 "**Government commitment.** vTaiwan worked when ministries agreed to answer "
-"and faded when they stopped. OSOS has no ministry. The \"competent "
-"authority\" in OSOS is the project owner or the person who can change a "
-"page; the promise can only be: a named person answers in public by a date."
+"and faded when they stopped. Open Science has no ministry. The \"competent "
+"authority\" in Open Science is the project owner or the person who can "
+"change a page; the promise can only be: a named person answers in public by "
+"a date."
 msgstr ""
 
 #. type: Bullet: '- '
@@ -215,7 +217,7 @@ msgstr ""
 msgid ""
 "  - expect organised manipulation, as the [WLF study](../../projects/wlf-propaganda/wlf-overview.md) found on Persian Twitter.\n"
 "  These rules conflict with some Taiwanese defences against manipulation (verified phone numbers, random invitations by text). That trade-off has no clean answer and must be tested.\n"
-"- **Trust in one person's office.** Much of Taiwan's model ran through one minister's office. OSOS has one maintainer; that is the same risk.\n"
+"- **Trust in one person's office.** Much of Taiwan's model ran through one minister's office. Open Science has one maintainer; that is the same risk.\n"
 msgstr ""
 
 #. type: Title ##
@@ -238,8 +240,8 @@ msgstr ""
 #. type: Bullet: '- '
 #: projects/taiwan-lessons-for-osos/taiwan-lessons-for-osos.md
 msgid ""
-"Who is the \"accountable authority\" for a problem that no OSOS project "
-"owns?"
+"Who is the \"accountable authority\" for a problem that no Open Science "
+"project owns?"
 msgstr ""
 
 #. type: Plain text

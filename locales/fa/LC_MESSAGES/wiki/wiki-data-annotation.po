@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-data-annotation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Data annotation"
 msgstr "برچسب‌گذاری داده"
 
@@ -24,7 +24,7 @@ msgstr "برچسب‌گذاری داده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-data-annotation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**People adding labels to data, such as marking which technique a text uses,"
 " so it can be studied or used to train models.** This page quotes "
@@ -40,13 +40,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-data-annotation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-data-annotation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Data annotation is the process within a dataset of adding relevant "
 "metadata labels or tags to enable machines to interpret the data in line "
@@ -74,7 +74,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-data-annotation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Data annotation\", Wikipedia, [revision "
 "1389244513](https://en.wikipedia.org/w/index.php?title=Data_annotation&oldid=1389244513)"
@@ -98,7 +98,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-data-annotation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -106,7 +106,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-data-annotation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -118,7 +118,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-data-annotation.md
-#, markdown-text
 msgid ""
 "Data annotation means people adding labels to data, for example marking what"
 " an image shows or which technique a text uses. Labelled data is used to "
@@ -133,7 +132,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-data-annotation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -141,7 +140,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-data-annotation.md
-#, markdown-text
 msgid ""
 "**Broader topics:** [Machine learning](wiki-machine-learning.md) · [Research"
 " methods](https://ososcience.duckdns.org/explore/#/map?focus=topic/research-"
@@ -155,7 +153,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-data-annotation.md
-#, markdown-text
 msgid ""
 "**Narrower topics:** [Inter-annotator agreement](wiki-inter-annotator-"
 "agreement.md)"
@@ -167,7 +164,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-data-annotation.md
-#, markdown-text
 msgid ""
 "**Proposals:** [Label the WLF tweet "
 "dataset](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wlf-"
@@ -181,7 +177,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-data-annotation.md
-#, markdown-text
 msgid ""
 "**Ideas, questions and decisions:** [wlf-propaganda/P-001 The WLF tweet data"
 " are not labelled](https://ososcience.duckdns.org/explore/#/map?focus=wlf-"
@@ -195,7 +190,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-data-annotation.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/data-"
@@ -209,7 +203,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-data-annotation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -217,7 +211,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-data-annotation.md
-#, markdown-text
 msgid ""
 "[Data annotation on "
 "Wikipedia](https://en.wikipedia.org/wiki/Data_annotation): the full article,"
@@ -231,7 +224,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-data-annotation.md
-#, markdown-text
 msgid ""
 "Da San Martino et al. (2020): [SemEval-2020 Task 11: Detection of Propaganda"
 " Techniques in News "
@@ -245,7 +237,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-data-annotation.md
-#, markdown-text
 msgid ""
 "Piskorski et al. (2023): [SemEval-2023 Task 3: Detecting the Category, the "
 "Framing, and the Persuasion Techniques in Online News in a Multi-lingual "
@@ -259,7 +250,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-data-annotation.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -267,5 +257,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

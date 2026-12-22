@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-deliberative-polling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Deliberative polling"
 msgstr "نظرسنجی مشورتی"
 
@@ -24,7 +24,7 @@ msgstr "نظرسنجی مشورتی"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-deliberative-polling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**A method in which a random sample of citizens is polled, discusses an "
 "issue with balanced information and experts, and is polled again.** This "
@@ -40,13 +40,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-deliberative-polling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-deliberative-polling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> A deliberative opinion poll, sometimes called a deliberative poll, is a "
 "form of opinion poll taken before and after significant deliberation. "
@@ -74,7 +74,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-deliberative-polling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Deliberative opinion poll\", Wikipedia, [revision "
 "1360647147](https://en.wikipedia.org/w/index.php?title=Deliberative_opinion_poll&oldid=1360647147)"
@@ -98,7 +98,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-deliberative-polling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -106,7 +106,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-deliberative-polling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -118,7 +118,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-deliberative-polling.md
-#, markdown-text
 msgid ""
 "A deliberative poll asks a random sample of citizens for their views, then "
 "lets them learn about an issue with balanced materials, discuss it in small "
@@ -133,7 +132,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-deliberative-polling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -141,7 +140,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-polling.md
-#, markdown-text
 msgid ""
 "**Broader topics:** [Deliberative democracy](wiki-deliberative-democracy.md)"
 msgstr ""
@@ -151,7 +149,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-polling.md
-#, markdown-text
 msgid ""
 "**Bugs:** [People can be manipulated: propaganda "
 "works](https://ososcience.duckdns.org/explore/#/map?focus=bug/manipulation)"
@@ -163,7 +160,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-polling.md
-#, markdown-text
 msgid ""
 "**Claims:** [Deliberation changes considered "
 "opinions](https://ososcience.duckdns.org/explore/#/map?focus=claim/deliberative-"
@@ -177,7 +173,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-polling.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/deliberative-"
@@ -191,7 +186,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-deliberative-polling.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -199,7 +194,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-polling.md
-#, markdown-text
 msgid ""
 "[Deliberative opinion poll on "
 "Wikipedia](https://en.wikipedia.org/wiki/Deliberative_opinion_poll): the "
@@ -213,7 +207,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-polling.md
-#, markdown-text
 msgid ""
 "[Source for the OSOS definition](https://deliberation.stanford.edu/what-"
 "deliberative-pollingr)"
@@ -225,7 +218,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-deliberative-polling.md
-#, markdown-text
 msgid ""
 "Luskin, Fishkin and Jowell (2002): [Considered Opinions: Deliberative "
 "Polling in Britain](https://doi.org/10.1017/S0007123402000194)"
@@ -237,7 +229,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-deliberative-polling.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -245,5 +236,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

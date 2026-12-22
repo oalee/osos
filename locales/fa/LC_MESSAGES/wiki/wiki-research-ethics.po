@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-research-ethics.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Research ethics"
 msgstr "اخلاق پژوهش"
 
@@ -24,7 +24,7 @@ msgstr "اخلاق پژوهش"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-research-ethics.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**The rules and values that protect people and honesty in research.** This "
 "page quotes Wikipedia's summary, gives a plain version and shows where the "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-research-ethics.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-research-ethics.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Research ethics is a discipline within the study of applied ethics. Its "
 "scope ranges from general scientific integrity and misconduct to the "
@@ -62,7 +62,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-research-ethics.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Research ethics\", Wikipedia, [revision "
 "1387409860](https://en.wikipedia.org/w/index.php?title=Research_ethics&oldid=1387409860)"
@@ -86,7 +86,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-research-ethics.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -94,7 +94,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-research-ethics.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -106,7 +106,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-research-ethics.md
-#, markdown-text
 msgid ""
 "Research ethics are the rules and values that keep research honest and "
 "protect the people, animals and communities involved. They cover consent, "
@@ -120,7 +119,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-research-ethics.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -128,7 +127,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-research-ethics.md
-#, markdown-text
 msgid "**Broader topics:** [Science](wiki-science.md)"
 msgstr "**موضوع‌های کلی‌تر:** [علم](wiki-science.md)"
 
@@ -136,7 +134,6 @@ msgstr "**موضوع‌های کلی‌تر:** [علم](wiki-science.md)"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-research-ethics.md
-#, markdown-text
 msgid ""
 "**Narrower topics:** [Internet research ethics](wiki-internet-research-"
 "ethics.md) · [Privacy](wiki-privacy.md)"
@@ -148,7 +145,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-research-ethics.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/research-"
@@ -162,7 +158,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-research-ethics.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -170,7 +166,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-research-ethics.md
-#, markdown-text
 msgid ""
 "[Research ethics on "
 "Wikipedia](https://en.wikipedia.org/wiki/Research_ethics): the full article,"
@@ -184,7 +179,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-research-ethics.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -192,5 +186,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

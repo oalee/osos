@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-statistics.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Statistics"
 msgstr "آمار"
 
@@ -24,7 +24,7 @@ msgstr "آمار"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-statistics.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**The science of collecting, summarising and drawing conclusions from data, "
 "and of measuring uncertainty.** This page quotes Wikipedia's summary, gives "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-statistics.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-statistics.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Statistics is the discipline that concerns the collection, organization, "
 "analysis, interpretation, and presentation of data. In applying statistics "
@@ -72,7 +72,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-statistics.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Statistics\", Wikipedia, [revision "
 "1387485424](https://en.wikipedia.org/w/index.php?title=Statistics&oldid=1387485424)"
@@ -96,7 +96,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-statistics.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -104,7 +104,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-statistics.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -116,7 +116,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-statistics.md
-#, markdown-text
 msgid ""
 "Statistics is the science of learning from data. It shows how to collect "
 "data, summarise it, and draw conclusions while being honest about "
@@ -132,7 +131,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-statistics.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -140,7 +139,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-statistics.md
-#, markdown-text
 msgid ""
 "**Broader topics:** [Formal sciences](wiki-formal-sciences.md) · "
 "[Mathematics](wiki-mathematics.md)"
@@ -152,7 +150,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-statistics.md
-#, markdown-text
 msgid ""
 "**Narrower topics:** [Inter-annotator agreement](wiki-inter-annotator-"
 "agreement.md)"
@@ -164,7 +161,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-statistics.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/statistics)"
@@ -176,7 +172,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-statistics.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -184,7 +180,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-statistics.md
-#, markdown-text
 msgid ""
 "[Statistics on Wikipedia](https://en.wikipedia.org/wiki/Statistics): the "
 "full article, its sources and its talk page"
@@ -197,7 +192,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-statistics.md
-#, markdown-text
 msgid ""
 "[Source for the OSOS "
 "definition](https://plato.stanford.edu/entries/statistics/)"
@@ -207,7 +201,6 @@ msgstr "[منبع تعریف اوسوس](https://plato.stanford.edu/entries/stat
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-statistics.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -215,5 +208,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

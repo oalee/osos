@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-civic-tech.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Civic tech"
 msgstr "فناوری شهروندی"
 
@@ -24,7 +24,7 @@ msgstr "فناوری شهروندی"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-civic-tech.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Technology built to help citizens take part in public life and work with "
 "governments.** This page quotes Wikipedia's summary, gives a plain version "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-civic-tech.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-civic-tech.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Civic technology, or civic tech, is the idea of using technology to "
 "enhance the relationship between people and government through software for "
@@ -66,7 +66,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-civic-tech.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Civic technology\", Wikipedia, [revision "
 "1390297646](https://en.wikipedia.org/w/index.php?title=Civic_technology&oldid=1390297646)"
@@ -90,7 +90,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-civic-tech.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -98,7 +98,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-civic-tech.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -110,7 +110,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-civic-tech.md
-#, markdown-text
 msgid ""
 "Civic technology means digital tools that help citizens take part in public "
 "life and work with their governments, such as platforms for petitions, "
@@ -124,7 +123,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-civic-tech.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -132,7 +131,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-civic-tech.md
-#, markdown-text
 msgid ""
 "**Broader topics:** [Computer science](wiki-computer-science.md) · [Digital "
 "democracy](wiki-digital-democracy.md)"
@@ -144,7 +142,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-civic-tech.md
-#, markdown-text
 msgid "**Narrower topics:** [Pol.is](wiki-polis.md)"
 msgstr "**موضوع‌های جزئی‌تر:** [پول‌آیس (Pol.is)](wiki-polis.md)"
 
@@ -152,7 +149,6 @@ msgstr "**موضوع‌های جزئی‌تر:** [پول‌آیس (Pol.is)](wiki
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-civic-tech.md
-#, markdown-text
 msgid ""
 "**Case studies:** [vTaiwan "
 "(Taiwan)](https://ososcience.duckdns.org/explore/#/map?focus=case/vtaiwan)"
@@ -164,7 +160,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-civic-tech.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/civic-"
@@ -177,7 +172,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-civic-tech.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -185,7 +180,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-civic-tech.md
-#, markdown-text
 msgid ""
 "[Civic technology on "
 "Wikipedia](https://en.wikipedia.org/wiki/Civic_technology): the full "
@@ -199,7 +193,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-civic-tech.md
-#, markdown-text
 msgid ""
 "Small et al. (2021): [Polis: Scaling Deliberation by Mapping High "
 "Dimensional Opinion Spaces](https://doi.org/10.6035/recerca.5516)"
@@ -211,7 +204,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-civic-tech.md
-#, markdown-text
 msgid ""
 "Hsiao et al. (2018): [vTaiwan: An Empirical Study of Open Consultation "
 "Process in Taiwan](https://doi.org/10.31235/osf.io/xyhft)"
@@ -223,7 +215,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-civic-tech.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -231,5 +222,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

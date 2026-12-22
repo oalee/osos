@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-epistemology.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Epistemology"
 msgstr "معرفت‌شناسی"
 
@@ -24,7 +24,7 @@ msgstr "معرفت‌شناسی"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-epistemology.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**The part of philosophy that studies knowledge: what it is and how a belief"
 " can be justified.** This page quotes Wikipedia's summary, gives a plain "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-epistemology.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-epistemology.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Epistemology is the branch of philosophy that examines the nature, origin,"
 " and limits of knowledge. Also called the theory of knowledge, it explores "
@@ -68,7 +68,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-epistemology.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Epistemology\", Wikipedia, [revision "
 "1386559227](https://en.wikipedia.org/w/index.php?title=Epistemology&oldid=1386559227)"
@@ -92,7 +92,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-epistemology.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -100,7 +100,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-epistemology.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -112,7 +112,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-epistemology.md
-#, markdown-text
 msgid ""
 "Epistemology is the part of philosophy that asks about knowledge: what it "
 "means to know something, how we can justify our beliefs, and where knowledge"
@@ -126,7 +125,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-epistemology.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -134,7 +133,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-epistemology.md
-#, markdown-text
 msgid "**Broader topics:** [Philosophy](wiki-philosophy.md)"
 msgstr "**موضوع‌های کلی‌تر:** [فلسفه](wiki-philosophy.md)"
 
@@ -142,7 +140,6 @@ msgstr "**موضوع‌های کلی‌تر:** [فلسفه](wiki-philosophy.md)"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-epistemology.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/epistemology)"
@@ -154,7 +151,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-epistemology.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -162,7 +159,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-epistemology.md
-#, markdown-text
 msgid ""
 "[Epistemology on Wikipedia](https://en.wikipedia.org/wiki/Epistemology): the"
 " full article, its sources and its talk page"
@@ -175,7 +171,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-epistemology.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -183,5 +178,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-12 19:56+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -205,10 +205,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "**Related projects:** supports [OSOS](../osos/osos-overview.md) and [Woman "
+#| "Life Freedom propaganda](../wlf-propaganda/wlf-overview.md).\n"
 msgid ""
-"**Related projects:** supports [OSOS](../osos/osos-overview.md) and [Woman "
-"Life Freedom propaganda](../wlf-propaganda/wlf-overview.md).\n"
+"**Related projects:** supports [Open Science](../osos/osos-overview.md) and "
+"[Woman Life Freedom propaganda](../wlf-propaganda/wlf-overview.md).\n"
 msgstr ""
 "**پروژه‌های مرتبط:** پشتیبان [اوسوس](../osos/osos-overview.md) و "
 "[پروپاگاندای زن، زندگی، آزادی](../wlf-propaganda/wlf-overview.md) است.\n"

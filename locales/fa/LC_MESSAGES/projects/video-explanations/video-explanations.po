@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-11 15:35+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -306,11 +306,16 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: projects/video-explanations/video-explanations.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "**Related projects:** supports [OSOS](../osos/osos-overview.md), [Woman Life"
+#| " Freedom propaganda](../wlf-propaganda/wlf-overview.md) and [Explaining "
+#| "propaganda](../explaining-propaganda/explaining-propaganda.md).\n"
 msgid ""
-"**Related projects:** supports [OSOS](../osos/osos-overview.md), [Woman Life"
-" Freedom propaganda](../wlf-propaganda/wlf-overview.md) and [Explaining "
-"propaganda](../explaining-propaganda/explaining-propaganda.md).\n"
+"**Related projects:** supports [Open Science](../osos/osos-overview.md), "
+"[Woman Life Freedom propaganda](../wlf-propaganda/wlf-overview.md) and "
+"[Explaining propaganda](../explaining-propaganda/explaining-"
+"propaganda.md).\n"
 msgstr ""
 "**پروژه‌های مرتبط:** پشتیبان [اوسوس](../osos/osos-overview.md)، [پروپاگاندای"
 " زن، زندگی، آزادی](../wlf-propaganda/wlf-overview.md) و [توضیح "

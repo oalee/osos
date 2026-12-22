@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-educational-sciences.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Educational sciences"
 msgstr "علوم تربیتی"
 
@@ -24,7 +24,7 @@ msgstr "علوم تربیتی"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-educational-sciences.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**The study of teaching and learning and how to improve them.** This page "
 "quotes Wikipedia's summary, gives a plain version and shows where the topic "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-educational-sciences.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-educational-sciences.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Education sciences, also known as education studies or education theory, "
 "and traditionally called pedagogy, seek to describe, understand, and "
@@ -64,7 +64,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-educational-sciences.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Education sciences\", Wikipedia, [revision "
 "1389948067](https://en.wikipedia.org/w/index.php?title=Education_sciences&oldid=1389948067)"
@@ -88,7 +88,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-educational-sciences.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -96,7 +96,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-educational-sciences.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -108,7 +108,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-educational-sciences.md
-#, markdown-text
 msgid ""
 "The educational sciences study teaching and learning: how people learn, "
 "which teaching methods work, and how schools and education systems can be "
@@ -122,7 +121,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-educational-sciences.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -130,7 +129,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-educational-sciences.md
-#, markdown-text
 msgid ""
 "**Broader topics:** [Education](wiki-education.md) · [Social sciences](wiki-"
 "social-sciences.md)"
@@ -142,7 +140,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-educational-sciences.md
-#, markdown-text
 msgid ""
 "**Narrower topics:** [Civic education](wiki-civic-education.md) · [Cognitive"
 " load](wiki-cognitive-load.md) · [Critical thinking](wiki-critical-"
@@ -158,7 +155,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-educational-sciences.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/educational-"
@@ -172,7 +168,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-educational-sciences.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -180,7 +176,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-educational-sciences.md
-#, markdown-text
 msgid ""
 "[Education sciences on "
 "Wikipedia](https://en.wikipedia.org/wiki/Education_sciences): the full "
@@ -194,7 +189,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-educational-sciences.md
-#, markdown-text
 msgid ""
 "[Source for the OSOS "
 "definition](https://plato.stanford.edu/entries/education-philosophy/)"
@@ -205,7 +199,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-educational-sciences.md
-#, markdown-text
 msgid ""
 "Guo et al. (2014): [How Video Production Affects Student Engagement: An "
 "Empirical Study of MOOC Videos](https://doi.org/10.1145/2556325.2566239)"
@@ -217,7 +210,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-educational-sciences.md
-#, markdown-text
 msgid ""
 "Noetel et al. (2021): [Video Improves Learning in Higher Education: A "
 "Systematic Review](https://doi.org/10.3102/0034654321990713)"
@@ -229,7 +221,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-educational-sciences.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -237,5 +228,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

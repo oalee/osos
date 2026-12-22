@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-16 18:06+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title #
 #: wiki/wiki-article-processing-charges.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Article processing charges"
 msgstr "هزینه‌ی پردازش مقاله"
 
@@ -24,7 +24,7 @@ msgstr "هزینه‌ی پردازش مقاله"
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-article-processing-charges.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Fees that authors, their institutions or funders sometimes pay to publish "
 "an article, most often to make it open access.** This page quotes "
@@ -40,13 +40,13 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-article-processing-charges.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-article-processing-charges.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> An article processing charge (APC), also known as a publication fee, is a "
 "fee which is sometimes charged to authors. Most commonly, it is involved in "
@@ -64,7 +64,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-article-processing-charges.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Article processing charge\", Wikipedia, [revision "
 "1380640175](https://en.wikipedia.org/w/index.php?title=Article_processing_charge&oldid=1380640175)"
@@ -88,7 +88,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-article-processing-charges.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -96,7 +96,7 @@ msgstr "به زبان ساده"
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-article-processing-charges.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
 " a person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -108,7 +108,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-article-processing-charges.md
-#, markdown-text
 msgid ""
 "An article processing charge, or APC, is a fee that authors are sometimes "
 "asked to pay to publish an article. Most often it is the price of making the"
@@ -131,7 +130,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-article-processing-charges.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -139,7 +138,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-article-processing-charges.md
-#, markdown-text
 msgid "**Broader topics:** [Open access](wiki-open-access.md)"
 msgstr "**موضوع‌های کلی‌تر:** [دسترسی آزاد](wiki-open-access.md)"
 
@@ -147,7 +145,6 @@ msgstr "**موضوع‌های کلی‌تر:** [دسترسی آزاد](wiki-open
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-article-processing-charges.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/article-"
@@ -161,7 +158,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-article-processing-charges.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -169,7 +166,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-article-processing-charges.md
-#, markdown-text
 msgid ""
 "[Article processing charge on "
 "Wikipedia](https://en.wikipedia.org/wiki/Article_processing_charge): the "
@@ -183,7 +179,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-article-processing-charges.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -191,5 +186,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

@@ -22,25 +22,25 @@ total:
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 1087.81
-  ai_covered_eur: 1002.13
+  ai_covered_usd: 1089.0
+  ai_covered_eur: 1003.22
   money_spent_eur_excl_server: 749.1
-  tokens: 2762361025
-  requests: 20884
+  tokens: 2766049693
+  requests: 20913
   server_eur: null
 reconciliation:
   ai_usage_yml:
-    requests: 20884
-    tokens: 2762361026
-    cost_usd: 1087.81
+    requests: 20913
+    tokens: 2766049694
+    cost_usd: 1089.0
     api_usd: 0
-    covered_usd: 1087.81
+    covered_usd: 1089.0
   tasks_yml:
-    requests: 20884
-    tokens: 2762361025
-    cost_usd: 1087.81
+    requests: 20913
+    tokens: 2766049693
+    cost_usd: 1089.0
     api_usd: 0.0
-    covered_usd: 1087.81
+    covered_usd: 1089.0
   match: true
   note: ai-usage.yml is written by `tokens`; a difference means the transcripts grew between the two runs. Run `tokens` then `tasks` together.
   author_minutes_total: 1131.1
@@ -347,13 +347,13 @@ projects:
 - tickets: 76
   author_minutes: 1054.0
   author_eur: 567.65
-  tokens_total: 2638971292
-  requests: 20123.0
+  tokens_total: 2642659960
+  requests: 20152.0
   subscription_eur: 140
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 1048.92
-  ai_covered_eur: 966.3
+  ai_covered_usd: 1050.11
+  ai_covered_eur: 967.4
   server_eur: null
   total_eur_excl_server: 707.65
   paid_by:
@@ -366,7 +366,7 @@ projects:
     ai_eur: 0.0
     server_eur: null
   project: osos
-  title: OSOS platform
+  title: Open Science platform
 - tickets: 3
   author_minutes: 38.2
   author_eur: 20.58
@@ -468,19 +468,19 @@ tasks:
   author_minutes: 691.4
   author_eur: 372.32
   tokens:
-    input: 7418
+    input: 7480
     cache_write_5m: 0
-    cache_write_1h: 5431499
-    cache_read: 548300732
-    output: 1646042
-  tokens_total: 555385691
-  requests: 2995.0
+    cache_write_1h: 5459160
+    cache_read: 551949605
+    output: 1658114
+  tokens_total: 559074359
+  requests: 3024.0
   ai_api_usd: 0.0
   ai_api_eur: 0.0
-  ai_covered_usd: 186.0627
-  ai_covered_eur: 171.4073
+  ai_covered_usd: 187.2554
+  ai_covered_eur: 172.5061
   list_usd_direct: 0.0
-  list_usd_coordinator_estimate: 186.0627
+  list_usd_coordinator_estimate: 187.2554
   server_eur: null
   agents: 0
   models:

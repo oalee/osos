@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-applied-sciences.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Applied sciences"
 msgstr "علوم کاربردی"
 
@@ -24,7 +24,7 @@ msgstr "علوم کاربردی"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-applied-sciences.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Sciences that use scientific knowledge to solve practical problems, as in "
 "engineering and medicine.** This page quotes Wikipedia's summary, gives a "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-applied-sciences.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-applied-sciences.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Applied science is the application of the scientific method and scientific"
 " knowledge to attain practical goals. It includes a broad range of "
@@ -62,7 +62,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-applied-sciences.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Applied science\", Wikipedia, [revision "
 "1387088394](https://en.wikipedia.org/w/index.php?title=Applied_science&oldid=1387088394)"
@@ -86,7 +86,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-applied-sciences.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -94,7 +94,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-applied-sciences.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -106,7 +106,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-applied-sciences.md
-#, markdown-text
 msgid ""
 "Applied science uses scientific knowledge to solve practical problems, such "
 "as building a bridge or curing a disease. Engineering and medicine are the "
@@ -122,7 +121,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-applied-sciences.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -130,7 +129,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-applied-sciences.md
-#, markdown-text
 msgid "**Broader topics:** [Science](wiki-science.md)"
 msgstr "**موضوع‌های کلی‌تر:** [علم](wiki-science.md)"
 
@@ -138,7 +136,6 @@ msgstr "**موضوع‌های کلی‌تر:** [علم](wiki-science.md)"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-applied-sciences.md
-#, markdown-text
 msgid ""
 "**Narrower topics:** [Engineering](wiki-engineering.md) · [Medicine](wiki-"
 "medicine.md)"
@@ -150,7 +147,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-applied-sciences.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/applied-"
@@ -164,7 +160,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-applied-sciences.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -172,7 +168,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-applied-sciences.md
-#, markdown-text
 msgid ""
 "[Applied science on "
 "Wikipedia](https://en.wikipedia.org/wiki/Applied_science): the full article,"
@@ -186,7 +181,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-applied-sciences.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -194,5 +188,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

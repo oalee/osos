@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 21:28+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -61,7 +61,7 @@ msgid ""
 "for citizens to shape decisions online: open consultations, a petition "
 "platform, open data during COVID, crowd fact-checking and citizen assemblies"
 " on AI. This case study collects what was done, what worked, what is "
-"disputed, and what OSOS can learn."
+"disputed, and what Open Science can learn."
 msgstr ""
 
 #. type: Plain text
@@ -176,9 +176,9 @@ msgstr ""
 #: projects/taiwan-digital-democracy/taiwan-digital-democracy.md
 #, no-wrap
 msgid ""
-"| [What OSOS can learn](../taiwan-lessons-for-osos/taiwan-lessons-for-"
-"osos.md) | What transfers to an open science platform, what does not, and "
-"the safety limits for Iranian participants. |\n"
+"| [What Open Science can learn](../taiwan-lessons-for-osos/taiwan-lessons-"
+"for-osos.md) | What transfers to an open science platform, what does not, "
+"and the safety limits for Iranian participants. |\n"
 msgstr ""
 
 #. type: Title ##
@@ -316,11 +316,11 @@ msgstr ""
 #: projects/taiwan-digital-democracy/taiwan-digital-democracy.md
 #, no-wrap
 msgid ""
-"**Related in OSOS:** [Digital democracy under dictatorship: "
+"**Related in Open Science:** [Digital democracy under dictatorship: "
 "Iran](../../proposals/digital-democracy-iran.md) · the [bug \"people can be "
 "manipulated\"](https://ososcience.duckdns.org/explore/#/map?focus=bug/manipulation)"
-" · [design note: vTaiwan for "
-"OSOS](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/VTAIWAN-"
+" · [design note: vTaiwan for Open "
+"Science](https://ososcience.duckdns.org/git/osos/osos/src/branch/main/docs/VTAIWAN-"
 "FOR-OSOS.md)\n"
 msgstr ""
 

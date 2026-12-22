@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 21:28+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -187,25 +187,25 @@ msgstr ""
 #. type: Title ##
 #: projects/taiwan-cofacts/taiwan-cofacts.md
 #, no-wrap
-msgid "What OSOS can take from it"
+msgid "What Open Science can take from it"
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-cofacts/taiwan-cofacts.md
 msgid ""
-"OSOS's [propaganda research](../../projects/wlf-propaganda/wlf-overview.md) "
-"studies manipulation; Cofacts shows a **public, open database of reported "
-"claims with replies** that people can query. OSOS claims with sources and "
-"counter-claims are a similar structure."
+"Open Science's [propaganda research](../../projects/wlf-propaganda/wlf-"
+"overview.md) studies manipulation; Cofacts shows a **public, open database "
+"of reported claims with replies** that people can query. Open Science claims"
+" with sources and counter-claims are a similar structure."
 msgstr ""
 
 #. type: Bullet: '- '
 #: projects/taiwan-cofacts/taiwan-cofacts.md
 msgid ""
-"Fast, plain, friendly corrections fit OSOS's plain-language principle and "
-"its [Explaining propaganda](../../projects/explaining-propaganda/explaining-"
-"propaganda.md) project. Whether humour works for Persian-speaking audiences "
-"facing state propaganda is untested."
+"Fast, plain, friendly corrections fit Open Science's plain-language "
+"principle and its [Explaining propaganda](../../projects/explaining-"
+"propaganda/explaining-propaganda.md) project. Whether humour works for "
+"Persian-speaking audiences facing state propaganda is untested."
 msgstr ""
 
 #. type: Plain text

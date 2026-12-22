@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-philosophy-of-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Philosophy of science"
 msgstr "فلسفه علم"
 
@@ -24,7 +24,7 @@ msgstr "فلسفه علم"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-philosophy-of-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**The study of what science is, how it works and why its results can be "
 "trusted.** This page quotes Wikipedia's summary, gives a plain version and "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-philosophy-of-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-philosophy-of-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Philosophy of science is the branch of philosophy concerned with the "
 "foundations, methods, and implications of science. Amongst its central "
@@ -78,7 +78,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-philosophy-of-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Philosophy of science\", Wikipedia, [revision "
 "1388808641](https://en.wikipedia.org/w/index.php?title=Philosophy_of_science&oldid=1388808641)"
@@ -102,7 +102,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-philosophy-of-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -110,7 +110,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-philosophy-of-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -122,7 +122,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-philosophy-of-science.md
-#, markdown-text
 msgid ""
 "Philosophy of science asks what science is and why we can trust it. It looks"
 " at how theories are tested, what counts as evidence, how science differs "
@@ -136,7 +135,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-philosophy-of-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -144,7 +143,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-philosophy-of-science.md
-#, markdown-text
 msgid ""
 "**Broader topics:** [Philosophy](wiki-philosophy.md) · [Science](wiki-"
 "science.md)"
@@ -155,7 +153,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-philosophy-of-science.md
-#, markdown-text
 msgid "**Narrower topics:** [Theory](wiki-theory.md)"
 msgstr "**موضوع‌های جزئی‌تر:** [نظریه علمی](wiki-theory.md)"
 
@@ -163,7 +160,6 @@ msgstr "**موضوع‌های جزئی‌تر:** [نظریه علمی](wiki-theo
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-philosophy-of-science.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/philosophy-"
@@ -177,7 +173,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-philosophy-of-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -185,7 +181,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-philosophy-of-science.md
-#, markdown-text
 msgid ""
 "[Philosophy of science on "
 "Wikipedia](https://en.wikipedia.org/wiki/Philosophy_of_science): the full "
@@ -199,7 +194,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-philosophy-of-science.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -207,5 +201,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 01:32+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -202,9 +202,13 @@ msgstr "پرسش‌های باز"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: projects/explaining-propaganda/explaining-propaganda-details.md
+#, fuzzy
+#| msgid ""
+#| "Which definition, or which combination of definitions, should OSOS use? Not "
+#| "recorded."
 msgid ""
-"Which definition, or which combination of definitions, should OSOS use? Not "
-"recorded."
+"Which definition, or which combination of definitions, should Open Science "
+"use? Not recorded."
 msgstr ""
 "اوسوس باید از کدام تعریف، یا کدام ترکیب تعریف‌ها، استفاده کند؟ ثبت نشده."
 

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 02:10+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -13,13 +13,11 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-OSOS-AI-Prompt: provenance/prompts/09-restructure-site-language-as-setting.md\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
 #. type: Title #
 #: projects/osos/osos-overview.md
 #, no-wrap
-msgid "OSOS, the platform"
-msgstr "اوسوس، بستر"
+msgid "Open Science, the platform"
+msgstr "علم باز، بستر"
 
 # AI draft: claude-sonnet-5-5 (not yet reviewed by a person)
 #. type: Plain text
@@ -38,10 +36,15 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: projects/osos/osos-overview.md
+#, fuzzy
+#| msgid ""
+#| "OSOS is a platform where research is written, reviewed, explained and "
+#| "reproduced in the open, assembled from existing open-source tools rather "
+#| "than built from scratch."
 msgid ""
-"OSOS is a platform where research is written, reviewed, explained and "
-"reproduced in the open, assembled from existing open-source tools rather "
-"than built from scratch."
+"Open Science is a platform where research is written, reviewed, explained "
+"and reproduced in the open, assembled from existing open-source tools rather"
+" than built from scratch."
 msgstr ""
 "اوسوس بستری است که در آن پژوهش در برابر چشم همه نوشته، بازبینی، توضیح داده و"
 " بازتولید می‌شود. این بستر از ابزارهای متن‌باز موجود سر هم شده است، نه اینکه"
@@ -51,10 +54,15 @@ msgstr ""
 # not yet reviewed by a person)
 #. type: Plain text
 #: projects/osos/osos-overview.md
+#, fuzzy
+#| msgid ""
+#| "OSOS is itself a project on OSOS. Its hypothesis is that writing, reviewing "
+#| "and recording research in the open improves its quality and makes it more "
+#| "understandable to the public."
 msgid ""
-"OSOS is itself a project on OSOS. Its hypothesis is that writing, reviewing "
-"and recording research in the open improves its quality and makes it more "
-"understandable to the public."
+"The platform is also a research project in its own right. Its hypothesis is "
+"that writing, reviewing and recording research in the open improves its "
+"quality and makes it more understandable to the public."
 msgstr ""
 "اوسوس خودش هم یک پروژه روی اوسوس است. فرضیه‌ی آن این است که نوشتن، بازبینی و"
 " ثبت پژوهش به‌صورت باز، کیفیت آن را بهتر می‌کند و آن را برای مردم "
@@ -141,6 +149,12 @@ msgstr ""
 "path-retire-tabs-learn-vision.md) · هنوز توسط انسان بازبینی نشده · "
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/projects/osos/osos-"
 "overview.md) · [منشأ هوش مصنوعی](provenance.md)*\n"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#, no-wrap
+#~ msgid "OSOS, the platform"
+#~ msgstr "اوسوس، بستر"
 
 # AI draft: claude-sonnet-5-5 (seeded from the earlier hand-copied Farsi page;
 # not yet reviewed by a person)
@@ -237,6 +251,3 @@ msgstr ""
 #~ "تاریخچه‌ی خودش، اینکه چه کسی یا کدام هوش مصنوعی آن را ساخته، دستور، وضعیت "
 #~ "بازبینی و نسخه‌ی منبع را همراه دارد. (جدول به فارسی ساده شده؛ نام صفحه‌ها "
 #~ "انگلیسی است.)"
-
-msgid "Open Science, the platform"
-msgstr "علم باز، بستر"

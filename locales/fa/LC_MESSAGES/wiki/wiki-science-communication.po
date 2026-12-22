@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-science-communication.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Science communication"
 msgstr "ارتباط علمی"
 
@@ -24,7 +24,7 @@ msgstr "ارتباط علمی"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-science-communication.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Explaining science to people outside the field so they can understand and "
 "use it.** This page quotes Wikipedia's summary, gives a plain version and "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-science-communication.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-science-communication.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Science communication encompasses a wide range of activities that connect "
 "science and society. Common goals of science communication include informing"
@@ -78,7 +78,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-science-communication.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Science communication\", Wikipedia, [revision "
 "1388631013](https://en.wikipedia.org/w/index.php?title=Science_communication&oldid=1388631013)"
@@ -102,7 +102,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-science-communication.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -110,7 +110,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-science-communication.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -122,7 +122,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-science-communication.md
-#, markdown-text
 msgid ""
 "Science communication is explaining science to people outside the field, "
 "through articles, talks, videos, museums and more, so that they can "
@@ -136,7 +135,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-science-communication.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -144,7 +143,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science-communication.md
-#, markdown-text
 msgid ""
 "**Broader topics:** [Communication studies](wiki-communication-studies.md) ·"
 " [Science](wiki-science.md)"
@@ -156,7 +154,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science-communication.md
-#, markdown-text
 msgid ""
 "**Projects:** [Explaining "
 "propaganda](https://ososcience.duckdns.org/explore/#/map?focus=explaining-"
@@ -177,7 +174,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science-communication.md
-#, markdown-text
 msgid ""
 "**Proposals:** [Import scientific knowledge from "
 "Wikipedia](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wiki-"
@@ -191,7 +187,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science-communication.md
-#, markdown-text
 msgid ""
 "**Ideas, questions and decisions:** [osos/D-022 Explain from the basics: "
 "science, open science, open source, then "
@@ -210,7 +205,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science-communication.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/science-"
@@ -224,7 +218,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-science-communication.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -232,7 +226,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science-communication.md
-#, markdown-text
 msgid ""
 "[Science communication on "
 "Wikipedia](https://en.wikipedia.org/wiki/Science_communication): the full "
@@ -246,7 +239,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science-communication.md
-#, markdown-text
 msgid ""
 "[Source for the OSOS definition](https://doi.org/10.1177/09636625030122004)"
 msgstr "[منبع تعریف اوسوس](https://doi.org/10.1177/09636625030122004)"
@@ -255,7 +247,6 @@ msgstr "[منبع تعریف اوسوس](https://doi.org/10.1177/096366250301220
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science-communication.md
-#, markdown-text
 msgid ""
 "Zhu et al. (2025): [Paper2Video: Automatic Video Generation from Scientific "
 "Papers](https://arxiv.org/abs/2510.05096)"
@@ -267,7 +258,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-science-communication.md
-#, markdown-text
 msgid ""
 "Ku et al. (2025): [TheoremExplainAgent: Towards Video-based Multimodal "
 "Explanations for LLM Theorem "
@@ -281,7 +271,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-science-communication.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -289,5 +278,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

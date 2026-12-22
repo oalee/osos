@@ -75,7 +75,7 @@
    "scope": "osos",
    "audience": "general",
    "status": "active",
-   "title": "OSOS platform",
+   "title": "Open Science platform",
    "repo": "osos/osos",
    "goal": "An open platform where research is written, reviewed, explained and reproduced in public.",
    "topics": [
@@ -197,7 +197,7 @@
    "status": "active",
    "title": "The landing page",
    "repo": "osos/osos",
-   "goal": "The first page a visitor sees: what OSOS is, in plain words, with the picture of open science. Its live version, older versions and experiments are listed on the Versions page; an experiment waits for the author's approval in the dev dashboard.",
+   "goal": "The first page a visitor sees: what Open Science is, in plain words, with the picture of open science. Its live version, older versions and experiments are listed on the Versions page; an experiment waits for the author's approval in the dev dashboard.",
    "topics": [],
    "page": null,
    "level": 2,
@@ -212,7 +212,7 @@
    "status": "active",
    "title": "Taiwan's digital democracy (case study)",
    "repo": "osos/taiwan-digital-democracy",
-   "goal": "How Taiwan's government and civic hackers let citizens shape decisions online since 2014: vTaiwan, Pol.is, Join, g0v, COVID open data and contact tracing, Cofacts, and citizen assemblies on AI; what worked, what is disputed, and what OSOS can learn.",
+   "goal": "How Taiwan's government and civic hackers let citizens shape decisions online since 2014: vTaiwan, Pol.is, Join, g0v, COVID open data and contact tracing, Cofacts, and citizen assemblies on AI; what worked, what is disputed, and what Open Science can learn.",
    "topics": [
     "digital-democracy",
     "deliberative-democracy",
@@ -381,9 +381,9 @@
    "scope": "taiwan-lessons-for-osos",
    "audience": "general",
    "status": "active",
-   "title": "What OSOS can learn from Taiwan",
+   "title": "What Open Science can learn from Taiwan",
    "repo": "osos/taiwan-digital-democracy",
-   "goal": "What transfers from Taiwan's digital democracy to the OSOS democratic layer, what does not, and the safety limits for participants who need anonymity.",
+   "goal": "What transfers from Taiwan's digital democracy to the Open Science democratic layer, what does not, and the safety limits for participants who need anonymity.",
    "topics": [
     "digital-democracy",
     "deliberative-democracy",
@@ -438,7 +438,7 @@
    "status": "proposal",
    "title": "Levels of depth: from 30 seconds to the paper",
    "repo": "osos/levels-of-depth",
-   "goal": "Every explanation on OSOS is offered as a ladder: the idea in 30 seconds, then one step deeper and harder at a time, down to the paper and the technical record. Going deeper is one click and is never required. The author asked for this on 2026-12-11.",
+   "goal": "Every explanation on this site is offered as a ladder: the idea in 30 seconds, then one step deeper and harder at a time, down to the paper and the technical record. Going deeper is one click and is never required. The author asked for this on 2026-12-11.",
    "topics": [
     "education",
     "open-science"
@@ -496,9 +496,9 @@
    "scope": "osos-ideas",
    "audience": "general",
    "status": "proposal",
-   "title": "OSOS ideas: a shared idea bank with profiles",
+   "title": "Open Science ideas: a shared idea bank with profiles",
    "repo": "osos/osos-ideas",
-   "goal": "One place to see a person's ideas, go in depth (idea, reasons, related ideas, discussion, proposals) and add your own, with one profile and one login shared by the Git host, the editor, the documents and the idea bank. It is built from tools OSOS already runs.",
+   "goal": "One place to see a person's ideas, go in depth (idea, reasons, related ideas, discussion, proposals) and add your own, with one profile and one login shared by the Git host, the editor, the documents and the idea bank. It is built from tools Open Science already runs.",
    "topics": [
     "open-science",
     "digital-democracy",
@@ -2256,6 +2256,42 @@
    "anchor": "i-073",
    "level": 3,
    "url": "https://ososcience.duckdns.org/en/records/osos/I-073/"
+  },
+  {
+   "id": "osos/I-074",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Test claims about AI in the open",
+   "anchor": "i-074",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-074/"
+  },
+  {
+   "id": "osos/I-075",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "AI failures as research records",
+   "anchor": "i-075",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-075/"
+  },
+  {
+   "id": "osos/I-076",
+   "type": "record",
+   "kind": "idea",
+   "scope": "osos",
+   "audience": "general",
+   "status": "proposed",
+   "title": "Humans and AI doing research together, in the open",
+   "anchor": "i-076",
+   "level": 3,
+   "url": "https://ososcience.duckdns.org/en/records/osos/I-076/"
   },
   {
    "id": "topic/science",
@@ -6634,8 +6670,8 @@
    "scope": "qa",
    "audience": "general",
    "status": "drafted",
-   "title": "How does OSOS use AI?",
-   "summary": "AI models plan and build OSOS. Each AI-made item names the model and links the exact instructions it was given. AI drafts are unreliable, so nothing counts as reviewed until a person has reviewed it.",
+   "title": "How does Open Science use AI?",
+   "summary": "AI models plan and build Open Science. Each AI-made item names the model and links the exact instructions it was given. AI drafts are unreliable, so nothing counts as reviewed until a person has reviewed it.",
    "qa_slug": "how-is-ai-used",
    "qa_type": "explanation",
    "answer_status": "ai-draft",
@@ -6651,7 +6687,7 @@
    "audience": "general",
    "status": "drafted",
    "title": "Has a person checked what I read here?",
-   "summary": "Usually not yet. While OSOS is being tested, nothing counts as reviewed unless a person has reviewed it and the page says so. How checking will work is still an open question.",
+   "summary": "Usually not yet. While Open Science is being tested, nothing counts as reviewed unless a person has reviewed it and the page says so. How checking will work is still an open question.",
    "qa_slug": "how-is-osos-reviewed",
    "qa_type": "explanation",
    "answer_status": "ai-draft",
@@ -6682,8 +6718,8 @@
    "scope": "qa",
    "audience": "general",
    "status": "drafted",
-   "title": "What is OSOS?",
-   "summary": "OSOS is open science put into practice. It is open itself: every page, paper, decision and line of code has a public history. If you find an error, it can be corrected, and the correction is recorded for everyone to see.",
+   "title": "What is Open Science?",
+   "summary": "Here you can see how research takes shape. Every page, paper, decision and line of code has a public history. If you find an error, it can be corrected, and the correction is recorded for everyone to see.",
    "qa_slug": "what-is-osos",
    "qa_type": "explanation",
    "answer_status": "ai-draft",
@@ -6714,7 +6750,7 @@
    "scope": "qa",
    "audience": "general",
    "status": "drafted",
-   "title": "Who pays for OSOS?",
+   "title": "Who pays for Open Science?",
    "summary": "For now the author pays. Costs are meant to be public, per project, with the author's time shown as unpaid work. A public ledger is planned but not published yet.",
    "qa_slug": "who-pays-for-osos",
    "qa_type": "explanation",
@@ -10255,6 +10291,60 @@
    "by": "ai"
   },
   {
+   "from": "osos/I-074",
+   "type": "serves",
+   "to": "goal/accessible-knowledge",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-074",
+   "type": "about",
+   "to": "topic/artificial-intelligence",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-074",
+   "type": "about",
+   "to": "topic/open-science",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-075",
+   "type": "serves",
+   "to": "goal/accessible-knowledge",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-075",
+   "type": "about",
+   "to": "topic/artificial-intelligence",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-075",
+   "type": "about",
+   "to": "topic/open-science",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-076",
+   "type": "serves",
+   "to": "goal/accessible-knowledge",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-076",
+   "type": "about",
+   "to": "topic/artificial-intelligence",
+   "by": "ai"
+  },
+  {
+   "from": "osos/I-076",
+   "type": "about",
+   "to": "topic/open-science",
+   "by": "ai"
+  },
+  {
    "from": "topic/philosophy",
    "type": "broader",
    "to": "topic/humanities"
@@ -12663,7 +12753,7 @@
     "osos/I-010",
     "osos/I-017"
    ],
-   "total": 138
+   "total": 141
   },
   {
    "key": "questions",
@@ -12753,7 +12843,7 @@
     "osos/I-019",
     "osos/I-022"
    ],
-   "total": 123
+   "total": 126
   },
   {
    "key": "decisions",
@@ -12806,7 +12896,7 @@
   },
   {
    "key": "project-osos",
-   "title": "OSOS platform",
+   "title": "Open Science platform",
    "page": "https://ososcience.duckdns.org/explore/#/map",
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
@@ -12841,7 +12931,7 @@
     "osos/I-045",
     "osos/I-049"
    ],
-   "total": 154
+   "total": 157
   },
   {
    "key": "project-wlf-propaganda",
@@ -13047,7 +13137,7 @@
   },
   {
    "key": "project-taiwan-lessons-for-osos",
-   "title": "What OSOS can learn from Taiwan",
+   "title": "What Open Science can learn from Taiwan",
    "page": "https://ososcience.duckdns.org/explore/#/map",
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
@@ -13126,7 +13216,7 @@
   },
   {
    "key": "project-osos-ideas",
-   "title": "OSOS ideas: a shared idea bank with profiles",
+   "title": "Open Science ideas: a shared idea bank with profiles",
    "page": "https://ososcience.duckdns.org/explore/#/map",
    "svg": "https://ososcience.duckdns.org/explore/#/map",
    "nodes": [
@@ -13176,13 +13266,13 @@
     "topic/deliberative-democracy",
     "topic/peer-review",
     "topic/platform",
+    "topic/artificial-intelligence",
     "topic/computer-science",
     "topic/social-media",
     "topic/communication-studies",
     "topic/social-sciences",
     "topic/open-source",
     "topic/plain-language",
-    "topic/artificial-intelligence",
     "topic/design",
     "topic/natural-language-processing",
     "topic/psychology",
@@ -13209,8 +13299,8 @@
     "proposal/wiki-import",
     "proposal/wlf-research-methodology",
     "proposal/wlf-labelling",
-    "wlf-propaganda",
     "topic/open-science",
+    "wlf-propaganda",
     "topic/knowledge-graphs",
     "topic/digital-democracy",
     "osos",

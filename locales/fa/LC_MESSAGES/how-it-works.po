@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-22 14:24+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,22 +16,17 @@ msgstr ""
 # date=2026-12-17
 #. type: Title #
 #: how-it-works.md
-#, no-wrap
-msgid "How OSOS works"
+#, fuzzy, no-wrap
+#| msgid "How OSOS works"
+msgid "How it works"
 msgstr "OSOS چگونه کار می‌کند"
 
-# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
-# date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"OSOS is a place to do science in the open. This page is its system design "
-"for readers: what we mean by open, how the site is built today, each part of"
-" the system, and how the design itself can be changed."
+"When someone finds a mistake, papers here can be corrected and updated. You "
+"can see every change."
 msgstr ""
-"OSOS جایی برای علم‌ورزی در برابر چشم همه است. این صفحه طراحیِ سامانه را برای"
-" خواننده‌ها توضیح می‌دهد: منظور ما از «باز» چیست، سایت امروز چطور ساخته شده،"
-" هر بخشِ سامانه چه می‌کند، و خودِ طراحی چطور می‌تواند تغییر کند."
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
@@ -41,20 +36,10 @@ msgstr ""
 msgid "What open science means here"
 msgstr "علم باز این‌جا یعنی چه"
 
-# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
-# date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
-#, fuzzy
-#| msgid ""
-#| "Open science is science that is open. The person who started OSOS describes "
-#| "it in four parts:"
-msgid ""
-"Open science is science that is open. The founder describes it in four "
-"parts:"
+msgid "The founder describes open science in four parts."
 msgstr ""
-"علم باز علمی است که باز باشد. کسی که OSOS را شروع کرده آن را در چهار بخش "
-"توصیف می‌کند:"
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
@@ -91,28 +76,34 @@ msgid ""
 "changes, the arguments."
 msgstr "باز از اول تا آخر: همه‌چیز شفاف است: سرگذشت، تغییرها، استدلال‌ها."
 
-# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
-# date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
 msgid ""
-"Digital tools let us try this, and try new things. One of them is to treat a"
-" paper the way open-source software is treated: when someone finds a "
-"mistake, the paper can be updated, and everyone can see what changed and "
-"why."
+"We combine the methods of open science with those of open-source software. "
+"That means open access to papers, open data and methods, open review, and "
+"explanations everyone can understand."
 msgstr ""
-"ابزارهای دیجیتال به ما امکان می‌دهند این را امتحان کنیم و چیزهای تازه هم "
-"بیازماییم. یکی از آن‌ها این است که با مقاله مثل نرم‌افزار متن‌باز رفتار "
-"کنیم: وقتی کسی اشتباهی پیدا می‌کند، مقاله به‌روز می‌شود و همه می‌بینند چه "
-"چیزی عوض شده و چرا."
+
+#. type: Plain text
+#: how-it-works.md
+msgid ""
+"The technical name for this approach is Open Source Open Science (OSOS). We "
+"keep each paper in Git, like source code. Git records every version, what "
+"changed and why. Anyone can propose a change. The author reviews it and, if "
+"they accept it, releases a new version."
+msgstr ""
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
+#, fuzzy
+#| msgid ""
+#| "In practice OSOS can do only some of this today. The rest is the vision we "
+#| "work towards together."
 msgid ""
-"In practice OSOS can do only some of this today. The rest is the vision we "
-"work towards together."
+"In practice Open Science can do only some of this today. The rest is the "
+"vision we work towards together."
 msgstr ""
 "در عمل OSOS امروز فقط بخشی از این را می‌تواند انجام بدهد. بقیه چشم‌اندازی "
 "است که با هم به سمتش کار می‌کنیم."
@@ -757,9 +748,13 @@ msgstr "طراحی چه چیزی را اول می‌گذارد"
 # date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
+#, fuzzy
+#| msgid ""
+#| "A backup off the machine, and one tested restore. Until then “an idea "
+#| "outlives its bringer” is not a promise OSOS can keep."
 msgid ""
 "A backup off the machine, and one tested restore. Until then “an idea "
-"outlives its bringer” is not a promise OSOS can keep."
+"outlives its bringer” is not a promise Open Science can keep."
 msgstr ""
 "پشتیبانی بیرون از این دستگاه، و یک بازیابیِ آزموده. تا آن وقت «ایده بیشتر از"
 " آورنده‌اش عمر می‌کند» قولی نیست که OSOS بتواند به آن عمل کند."
@@ -845,10 +840,15 @@ msgstr ""
 # date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
+#, fuzzy
+#| msgid ""
+#| "The four design documents are AI drafts, in English. Neither the author nor "
+#| "anyone else has approved them yet. They are written for the people who build"
+#| " OSOS, so they are less plain than this page."
 msgid ""
 "The four design documents are AI drafts, in English. Neither the author nor "
 "anyone else has approved them yet. They are written for the people who build"
-" OSOS, so they are less plain than this page."
+" Open Science, so they are less plain than this page."
 msgstr ""
 "این چهار سندِ طراحی پیش‌نویسِ هوش مصنوعی و به انگلیسی‌اند. نه نویسنده و نه "
 "کسِ دیگری هنوز آن‌ها را تأیید نکرده است. برای سازندگانِ OSOS نوشته شده‌اند و"
@@ -866,11 +866,17 @@ msgstr "طراحی هم باز است"
 # date=2026-12-17
 #. type: Plain text
 #: how-it-works.md
+#, fuzzy
+#| msgid ""
+#| "OSOS is one of its own projects. What it asks of a paper, it asks of itself:"
+#| " its design, its code and its decisions are kept in the same record, and "
+#| "they are open to the same doubt and the same changes. A better design should"
+#| " be able to replace this one, with the reason on record."
 msgid ""
-"OSOS is one of its own projects. What it asks of a paper, it asks of itself:"
-" its design, its code and its decisions are kept in the same record, and "
-"they are open to the same doubt and the same changes. A better design should"
-" be able to replace this one, with the reason on record."
+"Open Science is one of its own projects. What it asks of a paper, it asks of"
+" itself: its design, its code and its decisions are kept in the same record,"
+" and they are open to the same doubt and the same changes. A better design "
+"should be able to replace this one, with the reason on record."
 msgstr ""
 "OSOS یکی از پروژه‌های خودش است. هر چه از یک مقاله می‌خواهد، از خودش هم "
 "می‌خواهد: طراحی، کد و تصمیم‌هایش در همین سابقه نگه داشته می‌شوند و در برابر "
@@ -1010,6 +1016,40 @@ msgid ""
 "[history](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/how-"
 "it-works.yml) · [AI provenance](provenance.md)*\n"
 msgstr ""
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#~ msgid ""
+#~ "OSOS is a place to do science in the open. This page is its system design "
+#~ "for readers: what we mean by open, how the site is built today, each part of"
+#~ " the system, and how the design itself can be changed."
+#~ msgstr ""
+#~ "OSOS جایی برای علم‌ورزی در برابر چشم همه است. این صفحه طراحیِ سامانه را برای"
+#~ " خواننده‌ها توضیح می‌دهد: منظور ما از «باز» چیست، سایت امروز چطور ساخته شده،"
+#~ " هر بخشِ سامانه چه می‌کند، و خودِ طراحی چطور می‌تواند تغییر کند."
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#, fuzzy
+#~ msgid ""
+#~ "Open science is science that is open. The founder describes it in four "
+#~ "parts:"
+#~ msgstr ""
+#~ "علم باز علمی است که باز باشد. کسی که OSOS را شروع کرده آن را در چهار بخش "
+#~ "توصیف می‌کند:"
+
+# AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
+# date=2026-12-17
+#~ msgid ""
+#~ "Digital tools let us try this, and try new things. One of them is to treat a"
+#~ " paper the way open-source software is treated: when someone finds a "
+#~ "mistake, the paper can be updated, and everyone can see what changed and "
+#~ "why."
+#~ msgstr ""
+#~ "ابزارهای دیجیتال به ما امکان می‌دهند این را امتحان کنیم و چیزهای تازه هم "
+#~ "بیازماییم. یکی از آن‌ها این است که با مقاله مثل نرم‌افزار متن‌باز رفتار "
+#~ "کنیم: وقتی کسی اشتباهی پیدا می‌کند، مقاله به‌روز می‌شود و همه می‌بینند چه "
+#~ "چیزی عوض شده و چرا."
 
 # AI draft: model=claude-fable-5-2, prompt=site/how-it-works.yml (fa block),
 # date=2026-12-17
@@ -1169,5 +1209,5 @@ msgstr ""
 #~ " جدا با حساب‌های ساختگی. دعوت‌نامهٔ یک‌بارمصرف و کدِ بازیابی، بدون نیاز به "
 #~ "ایمیل."
 
-msgid "How Open Science works"
-msgstr "OSOS چگونه کار می‌کند"
+#~ msgid "How Open Science works"
+#~ msgstr "OSOS چگونه کار می‌کند"

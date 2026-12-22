@@ -17,7 +17,7 @@ Deliberative democracy asks that decisions come from reasoned discussion among t
 
 ## Why Iran
 
-- **The author's case.** The Open Science project on [propaganda around Woman Life Freedom](../projects/wlf-propaganda/wlf-overview.md) already studies Iranian online discourse, so the project has language skills, context and data on propaganda in this setting.
+- **The author's case.** The OSOS project on [propaganda around Woman Life Freedom](../projects/wlf-propaganda/wlf-overview.md) already studies Iranian online discourse, so the project has language skills, context and data on propaganda in this setting.
 - **A contested online space.** Research describes Iranian Twitter activism as taking place "in times of computational propaganda" [@kermani2023mahsaamini], and the WLF study found coordinated ideological groups using the same movement hashtags for opposite aims ([Chapter 7](../projects/wlf-propaganda/wlf-paper-7-discussion.md)). Any deliberation tool here must expect manipulation.
 - **A large diaspora** that discusses Iran's future in public, often under pseudonyms. Its size and composition are not estimated here.
 
@@ -30,7 +30,7 @@ Deliberative democracy asks that decisions come from reasoned discussion among t
 
 ## Method options
 
-1. **Literature review** (RQ1, RQ4). A structured review of research on digital repression, online deliberation and participation in authoritarian contexts, starting from the cited works. Output: a report and an annotated bibliography in the Open Science citation tree.
+1. **Literature review** (RQ1, RQ4). A structured review of research on digital repression, online deliberation and participation in authoritarian contexts, starting from the cited works. Output: a report and an annotated bibliography in the OSOS citation tree.
 2. **Threat model and safety case** (RQ2). Written with security practitioners and people from the diaspora; published.
 3. **Diaspora deliberation pilot** (RQ3). One Pol.is-style conversation on a question chosen with diaspora groups (for example, which principles should guide a future constitution, linking to [osos/I-008](../decisions.md#i-008)), in Persian and English, with 100 to 300 participants, moderated by Persian speakers.
 4. **Comparative case study** (RQ4), if the review finds suitable cases.

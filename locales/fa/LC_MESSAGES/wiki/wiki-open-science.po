@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-open-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Open science"
 msgstr "علم باز"
 
@@ -24,7 +24,7 @@ msgstr "علم باز"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-open-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Doing research so that its knowledge, data, methods and tools are open for"
 " everyone to use, check and join.** This page quotes Wikipedia's summary, "
@@ -39,13 +39,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-open-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-open-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Open science is the movement to make scientific research, including "
 "publications, data, physical samples, software, and models, transparent and "
@@ -67,7 +67,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-open-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Open science\", Wikipedia, [revision "
 "1388543279](https://en.wikipedia.org/w/index.php?title=Open_science&oldid=1388543279)"
@@ -91,7 +91,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-open-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -99,7 +99,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-open-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -111,7 +111,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-open-science.md
-#, markdown-text
 msgid ""
 "Open science means doing research in the open, so that everyone can see it, "
 "use it and check it. Papers are free to read, data and code are shared, and "
@@ -136,7 +135,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-open-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -144,7 +143,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-science.md
-#, markdown-text
 msgid "**Broader topics:** [Science](wiki-science.md)"
 msgstr "**موضوع‌های کلی‌تر:** [علم](wiki-science.md)"
 
@@ -152,7 +150,6 @@ msgstr "**موضوع‌های کلی‌تر:** [علم](wiki-science.md)"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-science.md
-#, markdown-text
 msgid ""
 "**Narrower topics:** [Democratic school of open "
 "science](https://ososcience.duckdns.org/explore/#/map?focus=topic/democratic-"
@@ -182,7 +179,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-science.md
-#, markdown-text
 msgid ""
 "**Projects:** [OSOS "
 "platform](https://ososcience.duckdns.org/explore/#/map?focus=osos)"
@@ -194,7 +190,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-science.md
-#, markdown-text
 msgid ""
 "**Proposals:** [Import scientific knowledge from "
 "Wikipedia](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wiki-"
@@ -208,7 +203,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-science.md
-#, markdown-text
 msgid ""
 "**Ideas, questions and decisions:** [osos/Q-003 "
 "Citations](https://ososcience.duckdns.org/explore/#/map?focus=osos/Q-003) · "
@@ -224,7 +218,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-science.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/open-"
@@ -237,7 +230,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-open-science.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -245,7 +238,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-science.md
-#, markdown-text
 msgid ""
 "[Open science on Wikipedia](https://en.wikipedia.org/wiki/Open_science): the"
 " full article, its sources and its talk page"
@@ -258,7 +250,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-science.md
-#, markdown-text
 msgid ""
 "[Source for the OSOS "
 "definition](https://unesdoc.unesco.org/ark:/48223/pf0000379949)"
@@ -269,7 +260,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-science.md
-#, markdown-text
 msgid ""
 "Fecher and Friesike (2014): [Open Science: One Term, Five Schools of "
 "Thought](https://doi.org/10.1007/978-3-319-00026-8_2)"
@@ -281,7 +271,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-open-science.md
-#, markdown-text
 msgid ""
 "Vicente-Saez and Martinez-Fuentes (2018): [Open Science now: A systematic "
 "literature review for an integrated "
@@ -295,7 +284,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-open-science.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -303,5 +291,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

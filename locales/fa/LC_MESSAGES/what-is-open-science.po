@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-11 15:35+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -24,7 +24,8 @@ msgstr "علم باز چیست؟"
 #. type: Plain text
 #: what-is-open-science.md
 msgid ""
-"Where the ideas come from, step 2 of 4 · [OSOS on one page](/en/#schools)"
+"Where the ideas come from, step 2 of 4 · [Open Science on one "
+"page](/en/#schools)"
 msgstr ""
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
@@ -62,11 +63,17 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: what-is-open-science.md
+#, fuzzy
+#| msgid ""
+#| "There is no single official definition. One review of the research "
+#| "literature proposed this one: open science is \"transparent and accessible "
+#| "knowledge that is shared and developed through collaborative networks\" "
+#| "[@vicentesaez2018open]. OSOS uses it. It has four parts:"
 msgid ""
 "There is no single official definition. One review of the research "
 "literature proposed this one: open science is \"transparent and accessible "
 "knowledge that is shared and developed through collaborative networks\" "
-"[@vicentesaez2018open]. OSOS uses it. It has four parts:"
+"[@vicentesaez2018open]. Open Science uses it. It has four parts:"
 msgstr ""
 "تعریف رسمی واحدی وجود ندارد. یک مرور از ادبیات پژوهشی این تعریف را پیشنهاد "
 "کرد: علم باز «دانشی شفاف و در دسترس است که از راه شبکه‌های همکاری به اشتراک "
@@ -221,9 +228,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: what-is-open-science.md
+#, fuzzy
+#| msgid ""
+#| "Most projects pursue one or two. A later page shows how OSOS aims at all "
+#| "five."
 msgid ""
-"Most projects pursue one or two. A later page shows how OSOS aims at all "
-"five."
+"Most projects pursue one or two. A later page shows how Open Science aims at"
+" all five."
 msgstr ""
 "بیشتر پروژه‌ها یکی دو مورد را دنبال می‌کنند. یکی از صفحه‌های بعد نشان می‌دهد"
 " اوسوس چگونه هر پنج مورد را هدف گرفته است."
@@ -240,11 +251,18 @@ msgstr "عمیق‌تر بروید"
 # date=2026-12-10
 #. type: Plain text
 #: what-is-open-science.md
+#, fuzzy
+#| msgid ""
+#| "In 2021 the 41st General Conference of UNESCO adopted a Recommendation on "
+#| "Open Science [@unesco2021recommendation]. It names four pillars: open "
+#| "scientific knowledge, open infrastructures, engagement of societal actors, "
+#| "and open dialogue with other knowledge systems. OSOS puts it into practice."
 msgid ""
 "In 2021 the 41st General Conference of UNESCO adopted a Recommendation on "
 "Open Science [@unesco2021recommendation]. It names four pillars: open "
 "scientific knowledge, open infrastructures, engagement of societal actors, "
-"and open dialogue with other knowledge systems. OSOS puts it into practice."
+"and open dialogue with other knowledge systems. Open Science puts it into "
+"practice."
 msgstr ""
 "در سال ۲۰۲۱ چهل‌ویکمین کنفرانس عمومی یونسکو توصیه‌نامه‌ی علم باز را پذیرفت "
 "[@unesco2021recommendation]. این توصیه‌نامه چهار رکن را نام می‌برد: دانش "
@@ -255,11 +273,17 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: what-is-open-science.md
+#, fuzzy
+#| msgid ""
+#| "Definitions do not all agree. Some authors say a definition about knowledge "
+#| "alone is too narrow, because open science also concerns the process, the "
+#| "people and the tools. How OSOS applies the definition is open to discussion "
+#| "too."
 msgid ""
 "Definitions do not all agree. Some authors say a definition about knowledge "
 "alone is too narrow, because open science also concerns the process, the "
-"people and the tools. How OSOS applies the definition is open to discussion "
-"too."
+"people and the tools. How Open Science applies the definition is open to "
+"discussion too."
 msgstr ""
 "همه‌ی تعریف‌ها با هم موافق نیستند. بعضی نویسندگان می‌گویند تعریفی که فقط "
 "درباره‌ی دانش باشد بیش از حد محدود است، چون علم باز به فرایند، آدم‌ها و "

@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-10 00:23+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -24,7 +24,7 @@ msgstr "ویرایشگر مشارکتی نوشتن و بازبینی: توضیح
 # date=2026-12-10
 #. type: Title #
 #: projects/collaborative-editor/collaborative-editor-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "Collaborative writing and review editor: the problem, the idea and how it "
 "would work"
@@ -34,7 +34,7 @@ msgstr "ویرایشگر مشارکتی نوشتن و بازبینی: مسئله
 # date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**This page explains in plain language why the proposal exists and how it "
 "would work.** Numbers in brackets like (C1) point to the claims in the "
@@ -48,7 +48,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: projects/collaborative-editor/collaborative-editor-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Summary"
 msgstr "خلاصه"
 
@@ -56,14 +56,21 @@ msgstr "خلاصه"
 # date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-explanation.md
-#, markdown-text
+#, fuzzy
+#| msgid ""
+#| "Papers on OSOS are written and reviewed in the open, so OSOS needs a writing"
+#| " tool that feels like \"GitHub plus Overleaf\": easy enough for a supervisor"
+#| " with no technical background, but with full version history underneath. "
+#| "Four self-hosted open-source editors were installed side by side and tested "
+#| "with the same sample chapter. No editor does everything; the choice is still"
+#| " open."
 msgid ""
-"Papers on OSOS are written and reviewed in the open, so OSOS needs a writing"
-" tool that feels like \"GitHub plus Overleaf\": easy enough for a supervisor"
-" with no technical background, but with full version history underneath. "
-"Four self-hosted open-source editors were installed side by side and tested "
-"with the same sample chapter. No editor does everything; the choice is still"
-" open."
+"Papers on this site are written and reviewed in the open, so Open Science "
+"needs a writing tool that feels like \"GitHub plus Overleaf\": easy enough "
+"for a supervisor with no technical background, but with full version history"
+" underneath. Four self-hosted open-source editors were installed side by "
+"side and tested with the same sample chapter. No editor does everything; the"
+" choice is still open."
 msgstr ""
 "مقاله‌های اوسوس آشکارا نوشته و بازبینی می‌شوند، پس اوسوس به ابزار نوشتنی "
 "نیاز دارد که حس «GitHub به‌اضافه‌ی Overleaf» بدهد: آن‌قدر آسان که یک سرپرست "
@@ -76,7 +83,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: projects/collaborative-editor/collaborative-editor-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Problem"
 msgstr "مسئله"
 
@@ -84,7 +91,6 @@ msgstr "مسئله"
 # date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-explanation.md
-#, markdown-text
 msgid ""
 "Social and computer scientists write together with co-authors, supervisors "
 "and reviewers. They need to:"
@@ -96,7 +102,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-explanation.md
-#, markdown-text
 msgid ""
 "write at the same time, with citations, equations, figures and footnotes;"
 msgstr "هم‌زمان بنویسند، با ارجاع، معادله، شکل و پانویس؛"
@@ -105,10 +110,14 @@ msgstr "هم‌زمان بنویسند، با ارجاع، معادله، شکل
 # date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-explanation.md
-#, markdown-text
+#, fuzzy
+#| msgid ""
+#| "comment on a sentence and suggest a change that the author accepts or "
+#| "rejects (OSOS decided that comments live inside the editor, "
+#| "[D-002](../../decisions.md#d-002));"
 msgid ""
 "comment on a sentence and suggest a change that the author accepts or "
-"rejects (OSOS decided that comments live inside the editor, "
+"rejects (Open Science decided that comments live inside the editor, "
 "[D-002](../../decisions.md#d-002));"
 msgstr ""
 "روی یک جمله نظر بگذارند و تغییری پیشنهاد کنند که نویسنده می‌پذیرد یا رد "
@@ -119,7 +128,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-explanation.md
-#, markdown-text
 msgid "keep every version, and export to Git and to journal formats;"
 msgstr "هر نسخه را نگه دارند و به Git و قالب‌های مجله صادر کنند؛"
 
@@ -127,7 +135,6 @@ msgstr "هر نسخه را نگه دارند و به Git و قالب‌های م
 # date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-explanation.md
-#, markdown-text
 msgid "write in Farsi and English, including mixed paragraphs;"
 msgstr "به فارسی و انگلیسی بنویسند، از جمله بندهای ترکیبی؛"
 
@@ -135,7 +142,6 @@ msgstr "به فارسی و انگلیسی بنویسند، از جمله بند�
 # date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-explanation.md
-#, markdown-text
 msgid ""
 "take part without a GitHub account ([D-003](../../decisions.md#d-003))."
 msgstr "بدون حساب GitHub مشارکت کنند ([D-003](../../decisions.md#d-003))."
@@ -144,7 +150,6 @@ msgstr "بدون حساب GitHub مشارکت کنند ([D-003](../../decisions.
 # date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-explanation.md
-#, markdown-text
 msgid ""
 "The author asked for an \"overleaf like ui so easy to write and collaborate,"
 " but under the hood git version controlled\" and for an unbiased comparison "
@@ -160,7 +165,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: projects/collaborative-editor/collaborative-editor-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "What was compared"
 msgstr "چه چیزی مقایسه شد"
 
@@ -168,7 +173,6 @@ msgstr "چه چیزی مقایسه شد"
 # date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-explanation.md
-#, markdown-text
 msgid ""
 "All four ran on one home server, with the same part of Chapter 1 of the "
 "author's paper: a title, two headings, citations, a labelled equation, a "
@@ -181,7 +185,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-explanation.md
-#, markdown-text
 msgid "**Fidus Writer 4.1** (already running before the test)"
 msgstr "**Fidus Writer 4.1** (پیش از آزمایش از قبل در حال اجرا بود)"
 
@@ -189,7 +192,6 @@ msgstr "**Fidus Writer 4.1** (پیش از آزمایش از قبل در حال �
 # date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-explanation.md
-#, markdown-text
 msgid "**Nextcloud 35 with Collectives 4.8 and Text 9.0**"
 msgstr "**Nextcloud 35 با Collectives 4.8 و Text 9.0**"
 
@@ -197,7 +199,6 @@ msgstr "**Nextcloud 35 با Collectives 4.8 و Text 9.0**"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-explanation.md
-#, markdown-text
 msgid "**Docmost** (AGPL community edition)"
 msgstr "**Docmost** (نسخه‌ی جامعه‌ی AGPL)"
 
@@ -205,7 +206,6 @@ msgstr "**Docmost** (نسخه‌ی جامعه‌ی AGPL)"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: projects/collaborative-editor/collaborative-editor-explanation.md
-#, markdown-text
 msgid "**Overleaf Community Edition 6.3.4**"
 msgstr "**نسخه‌ی جامعه‌ی Overleaf 6.3.4**"
 
@@ -213,7 +213,7 @@ msgstr "**نسخه‌ی جامعه‌ی Overleaf 6.3.4**"
 # date=2026-12-10
 #. type: Title ##
 #: projects/collaborative-editor/collaborative-editor-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Criteria"
 msgstr "معیارها"
 
@@ -221,7 +221,6 @@ msgstr "معیارها"
 # date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-explanation.md
-#, markdown-text
 msgid ""
 "Real-time editing; comments; suggestions (track changes with accept and "
 "reject); citations (BibTeX or Zotero); math; version history and restore; "
@@ -240,7 +239,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: projects/collaborative-editor/collaborative-editor-explanation.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Next:** the [details](collaborative-editor-details.md): deliverables with "
 "measures, cost, risks, open questions and claims. Or go back to the "

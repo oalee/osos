@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-12 19:56+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -12,13 +12,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
 #. type: Yaml Front Matter Hash Value: title
 #: open-source-open-science.md
 #, no-wrap
-msgid "Why both: OSOS"
-msgstr "چرا هر دو: اوسوس"
+msgid "Why both: Open Science"
+msgstr "چرا هر دو: علم باز"
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -31,17 +29,21 @@ msgstr "چرا هر دو: علم باز و متن‌باز"
 #. type: Plain text
 #: open-source-open-science.md
 msgid ""
-"Where the ideas come from, step 4 of 4 · [OSOS on one page](/en/#schools)"
+"Where the ideas come from, step 4 of 4 · [Open Science on one "
+"page](/en/#schools)"
 msgstr ""
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
 #. type: Plain text
 #: open-source-open-science.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "**This page explains why OSOS joins open science with open source, and what "
+#| "that means for you.**\n"
 msgid ""
-"**This page explains why OSOS joins open science with open source, and what "
-"that means for you.**\n"
+"**This page explains why Open Science joins open science with open source, "
+"and what that means for you.**\n"
 msgstr ""
 "**این صفحه توضیح می‌دهد چرا اوسوس علم باز را با متن‌باز پیوند می‌دهد و این "
 "برای شما چه معنایی دارد.**\n"
@@ -54,16 +56,10 @@ msgstr ""
 msgid "The idea in one sentence"
 msgstr "ایده در یک جمله"
 
-# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
-# date=2026-12-10
 #. type: Plain text
 #: open-source-open-science.md
-msgid ""
-"OSOS means Open Source Open Science. It is open science put into practice, "
-"and it is open itself."
+msgid "You can check the evidence behind a paper and suggest a correction."
 msgstr ""
-"اوسوس یعنی متن‌باز، علم باز (Open Source Open Science). علمِ باز است که به "
-"عمل درآمده، و خودش هم باز است."
 
 # AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
 # date=2026-12-10
@@ -93,10 +89,15 @@ msgstr "خودش هم باز است"
 # date=2026-12-10
 #. type: Plain text
 #: open-source-open-science.md
+#, fuzzy
+#| msgid ""
+#| "OSOS does not only talk about openness. Every page, paper, decision, design "
+#| "choice and cost has a public history in Git. Every page made with AI says "
+#| "which model made it and links the exact instructions it was given."
 msgid ""
-"OSOS does not only talk about openness. Every page, paper, decision, design "
-"choice and cost has a public history in Git. Every page made with AI says "
-"which model made it and links the exact instructions it was given."
+"Open Science does not only talk about openness. Every page, paper, decision,"
+" design choice and cost has a public history in Git. Every page made with AI"
+" says which model made it and links the exact instructions it was given."
 msgstr ""
 "اوسوس فقط درباره‌ی بازبودن حرف نمی‌زند. هر صفحه، مقاله، تصمیم، انتخاب طراحی "
 "و هزینه در گیت تاریخچه‌ی عمومی دارد. هر صفحه‌ای که با هوش مصنوعی ساخته شده "
@@ -106,9 +107,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: open-source-open-science.md
+#, fuzzy
+#| msgid ""
+#| "If you find an error, it can be corrected in the open, and the correction is"
+#| " recorded. Nobody has to trust OSOS blindly. You can check."
 msgid ""
 "If you find an error, it can be corrected in the open, and the correction is"
-" recorded. Nobody has to trust OSOS blindly. You can check."
+" recorded. Nobody has to trust Open Science blindly. You can check."
 msgstr ""
 "اگر خطایی پیدا کنید، می‌توان آن را آشکارا اصلاح کرد و اصلاح ثبت می‌شود. کسی "
 "لازم نیست کورکورانه به اوسوس اعتماد کند. می‌توانید وارسی کنید."
@@ -125,9 +130,13 @@ msgstr "پنج مکتب به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: open-source-open-science.md
+#, fuzzy
+#| msgid ""
+#| "The previous pages named five ideas of open science. OSOS aims to do all "
+#| "five:"
 msgid ""
-"The previous pages named five ideas of open science. OSOS aims to do all "
-"five:"
+"The previous pages named five ideas of open science. Open Science aims to do"
+" all five:"
 msgstr ""
 "صفحه‌های قبل پنج ایده‌ی علم باز را نام بردند. اوسوس هر پنج را هدف گرفته است:"
 
@@ -197,11 +206,18 @@ msgstr "صادق درباره‌ی آنچه هست"
 # date=2026-12-10
 #. type: Plain text
 #: open-source-open-science.md
+#, fuzzy
+#| msgid ""
+#| "OSOS is an early draft. Some of this exists today, such as the public "
+#| "history and the record of decisions. Some is a direction, such as measured "
+#| "agreement among researchers. Each page says which is which. AI wrote much of"
+#| " the text, and a person has not checked it unless the page says so."
 msgid ""
-"OSOS is an early draft. Some of this exists today, such as the public "
-"history and the record of decisions. Some is a direction, such as measured "
-"agreement among researchers. Each page says which is which. AI wrote much of"
-" the text, and a person has not checked it unless the page says so."
+"Open Science is an early draft. Some of this exists today, such as the "
+"public history and the record of decisions. Some is a direction, such as "
+"measured agreement among researchers. Each page says which is which. AI "
+"wrote much of the text, and a person has not checked it unless the page says"
+" so."
 msgstr ""
 "اوسوس پیش‌نویسی اولیه است. بخشی از آن امروز وجود دارد، مانند تاریخچه‌ی عمومی"
 " و ثبت تصمیم‌ها. بخشی جهت‌گیری است، مانند سنجش توافق میان پژوهشگران. هر صفحه"
@@ -269,5 +285,17 @@ msgstr ""
 "[تاریخچه](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/site/open-"
 "source-open-science.md) · [منشأ هوش مصنوعی](provenance.md)*\n"
 
-msgid "Why both: Open Science"
-msgstr "چرا هر دو: علم باز"
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#, no-wrap
+#~ msgid "Why both: OSOS"
+#~ msgstr "چرا هر دو: اوسوس"
+
+# AI draft: model=claude-sonnet-5-5, prompt=tools/translate.py v1,
+# date=2026-12-10
+#~ msgid ""
+#~ "OSOS means Open Source Open Science. It is open science put into practice, "
+#~ "and it is open itself."
+#~ msgstr ""
+#~ "اوسوس یعنی متن‌باز، علم باز (Open Source Open Science). علمِ باز است که به "
+#~ "عمل درآمده، و خودش هم باز است."

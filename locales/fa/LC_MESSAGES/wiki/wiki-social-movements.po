@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-09 22:11+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title #
 #: wiki/wiki-social-movements.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Social movements"
 msgstr "جنبش اجتماعی"
 
@@ -24,7 +24,7 @@ msgstr "جنبش اجتماعی"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-movements.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**Networks of people and groups who act together over time to change "
 "society.** This page quotes Wikipedia's summary, gives a plain version and "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-movements.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-social-movements.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> A social movement or popular movement is a loosely organized effort by a "
 "large number of people to achieve a particular goal, typically a social or "
@@ -76,7 +76,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-movements.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Social movement\", Wikipedia, [revision "
 "1389935474](https://en.wikipedia.org/w/index.php?title=Social_movement&oldid=1389935474)"
@@ -100,7 +100,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-movements.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -108,7 +108,7 @@ msgstr "به زبان ساده"
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-movements.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-opus-5-5) based on the summary above; not yet checked by a"
 " person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -120,7 +120,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-movements.md
-#, markdown-text
 msgid ""
 "A social movement is a large group of people and organisations who act "
 "together over a long time to change society, for example for civil rights, "
@@ -134,7 +133,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-movements.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -142,7 +141,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-movements.md
-#, markdown-text
 msgid ""
 "**Broader topics:** [Political science](wiki-political-science.md) · "
 "[Sociology](wiki-sociology.md)"
@@ -154,7 +152,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-movements.md
-#, markdown-text
 msgid ""
 "**Narrower topics:** [Feminism](wiki-feminism.md) · [Woman Life Freedom "
 "movement](wiki-woman-life-freedom.md)"
@@ -166,7 +163,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-movements.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/social-"
@@ -180,7 +176,7 @@ msgstr ""
 # date=2026-12-10
 #. type: Title ##
 #: wiki/wiki-social-movements.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -188,7 +184,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-movements.md
-#, markdown-text
 msgid ""
 "[Social movement on "
 "Wikipedia](https://en.wikipedia.org/wiki/Social_movement): the full article,"
@@ -202,7 +197,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-movements.md
-#, markdown-text
 msgid ""
 "[Source for the OSOS "
 "definition](https://doi.org/10.1111/j.1467-954X.1992.tb02943.x)"
@@ -213,7 +207,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-movements.md
-#, markdown-text
 msgid ""
 "Castells (2015): [Networks of Outrage and Hope: Social Movements in the "
 "Internet Age](https://openlibrary.org/works/OL17576932W)"
@@ -225,7 +218,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Bullet: '- '
 #: wiki/wiki-social-movements.md
-#, markdown-text
 msgid ""
 "Tufekci (2017): [Twitter and Tear Gas: The Power and Fragility of Networked "
 "Protest](https://doi.org/10.12987/9780300228175)"
@@ -237,7 +229,6 @@ msgstr ""
 # date=2026-12-10
 #. type: Plain text
 #: wiki/wiki-social-movements.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -245,5 +236,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"

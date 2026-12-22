@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-16 18:06+0000\n"
+"POT-Creation-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -16,7 +16,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title #
 #: wiki/wiki-research-methods.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Research methods"
 msgstr "روش‌های پژوهش"
 
@@ -24,7 +24,7 @@ msgstr "روش‌های پژوهش"
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-research-methods.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "**The concrete techniques used to collect and analyse data, such as surveys,"
 " experiments, interviews and text analysis.** This page quotes Wikipedia's "
@@ -38,13 +38,13 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-research-methods.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "From Wikipedia"
 msgstr "از ویکی‌پدیا"
 
 #. type: Plain text
 #: wiki/wiki-research-methods.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Research is creative and systematic work undertaken to increase the stock "
 "of knowledge. It involves the collection, organization, and analysis of "
@@ -60,7 +60,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-research-methods.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Research\", Wikipedia, [revision "
 "1387524791](https://en.wikipedia.org/w/index.php?title=Research&oldid=1387524791)"
@@ -82,7 +82,7 @@ msgstr ""
 
 #. type: Plain text
 #: wiki/wiki-research-methods.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "> Research design refers to the overall strategy utilized to answer research"
 " questions. A research design typically outlines the theories and models "
@@ -101,7 +101,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-research-methods.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*Source:* \"Research design\", Wikipedia, [revision "
 "1361189808](https://en.wikipedia.org/w/index.php?title=Research_design&oldid=1361189808)"
@@ -121,7 +121,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-research-methods.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "In plain words"
 msgstr "به زبان ساده"
 
@@ -129,7 +129,7 @@ msgstr "به زبان ساده"
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-research-methods.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid ""
 "*AI draft (claude-sonnet-5-5) based on the summary above; not yet checked by"
 " a person ([osos/Q-011](../decisions.md#q-011)).*\n"
@@ -141,7 +141,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-research-methods.md
-#, markdown-text
 msgid ""
 "Research is careful, planned work that adds to what is known, by collecting,"
 " organising and analysing evidence while trying to control for bias and "
@@ -165,7 +164,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-research-methods.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Connections in OSOS"
 msgstr "پیوندها در اوسوس"
 
@@ -173,7 +172,6 @@ msgstr "پیوندها در اوسوس"
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-research-methods.md
-#, markdown-text
 msgid "**Broader topics:** [Scientific method](wiki-scientific-method.md)"
 msgstr "**موضوع‌های کلی‌تر:** [روش علمی](wiki-scientific-method.md)"
 
@@ -181,7 +179,6 @@ msgstr "**موضوع‌های کلی‌تر:** [روش علمی](wiki-scientific
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-research-methods.md
-#, markdown-text
 msgid "**Narrower topics:** [Data annotation](wiki-data-annotation.md)"
 msgstr "**موضوع‌های جزئی‌تر:** [برچسب‌گذاری داده](wiki-data-annotation.md)"
 
@@ -189,7 +186,6 @@ msgstr "**موضوع‌های جزئی‌تر:** [برچسب‌گذاری داد
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-research-methods.md
-#, markdown-text
 msgid ""
 "**Proposals:** [Research methodology for the WLF "
 "dataset](https://ososcience.duckdns.org/explore/#/map?focus=proposal/wlf-"
@@ -203,7 +199,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-research-methods.md
-#, markdown-text
 msgid ""
 "[Show this topic and its neighbours in OSOS "
 "Explorer](https://ososcience.duckdns.org/explore/#/map?focus=topic/research-"
@@ -217,7 +212,7 @@ msgstr ""
 # date=2026-12-16
 #. type: Title ##
 #: wiki/wiki-research-methods.md
-#, markdown-text, no-wrap
+#, no-wrap
 msgid "Go deeper"
 msgstr "ژرف‌تر بروید"
 
@@ -225,7 +220,6 @@ msgstr "ژرف‌تر بروید"
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-research-methods.md
-#, markdown-text
 msgid ""
 "[Research on Wikipedia](https://en.wikipedia.org/wiki/Research): the full "
 "article, its sources and its talk page"
@@ -237,7 +231,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Bullet: '- '
 #: wiki/wiki-research-methods.md
-#, markdown-text
 msgid ""
 "[Research design on "
 "Wikipedia](https://en.wikipedia.org/wiki/Research_design): the full article,"
@@ -251,7 +244,6 @@ msgstr ""
 # date=2026-12-16
 #. type: Plain text
 #: wiki/wiki-research-methods.md
-#, markdown-text
 msgid ""
 "Next: [all wiki topics](../wiki.md) · [how OSOS imports from "
 "Wikipedia](../proposals/wiki-import/wiki-import.md)"
@@ -259,5 +251,5 @@ msgstr ""
 "بعدی: [همه‌ی موضوع‌های ویکی](../wiki.md) · [اوسوس چگونه از ویکی‌پدیا وارد "
 "می‌کند](../proposals/wiki-import/wiki-import.md)"
 
-msgid "Connections in Open Science"
-msgstr "پیوندها در علم باز"
+#~ msgid "Connections in Open Science"
+#~ msgstr "پیوندها در علم باز"
