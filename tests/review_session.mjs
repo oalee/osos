@@ -107,3 +107,25 @@ for (let i=15; i<=100; ++i) await click('Skip for now');
 expectFocus('End of this list · 11 done · 89 skipped · 89 remaining');
 await click('Back to the list');
 assert.ok(returned);
+
+// A decided proposal has a separate, explicit evidence action and no edit shortcuts.
+const assessed = [];
+const claim = {statement:'Only the pilot.', source:'Field guide', evidence:'source',
+  state:'open', can_assess:true, edits:[{text:'Only here.', status:'rejected'}]};
+await reviewSession({order:[{fid:'Paper/text.md', tid:'one'}], host, el, ui, wordParts,
+  api:async (url, data) => {
+    if (data) { assessed.push({url, data}); return; }
+    return assessed.length ? {done:true} : {sent:1, revision:'pinned', paragraphs:[], claims:[claim]};
+  }});
+assert.match(text(host), /rejected.*Only here/);
+const evidenceForm = host.querySelector('form');
+await evidenceForm.requestSubmit();
+assert.equal(assessed.length, 0);
+evidenceForm.querySelector('select').value = 'unsupported';
+await evidenceForm.requestSubmit();
+assert.equal(assessed.length, 0);
+evidenceForm.querySelector('textarea').value = 'The source studied a different site.';
+await evidenceForm.requestSubmit();
+assert.deepEqual(assessed, [{url:'api/claim-assess', data:{id:'Paper/text.md', proposal:'one',
+  review_revision:'pinned', claim:0, verdict:'unsupported', reason:'The source studied a different site.'}}]);
+expectFocus('End of this list');

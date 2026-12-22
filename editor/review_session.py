@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 
 import features
 import proposals
+import review
 import sentence_review
 from say import server as say
 
@@ -20,7 +21,7 @@ def eligible(store, fid):
 
 def outstanding(change):
     return change["status"] == "open" or (change["status"] == "decided" and any(
-        c.get("state", "open") == "open" for c in change.get("claims", [])))
+        proposals.claim_state(c, change) == "open" for c in proposals.current_claims(change)))
 
 
 def revision(fid, text, change, parts):
@@ -62,7 +63,8 @@ def detail(store, fid, path, threads, change):
     parts = proposals.parts(threads, change)
     if not outstanding(change):
         return {"done": change["status"] == "decided"}
-    result = store.request_status(threads, change)
+    claims = proposals.current_claims(change)
+    result = store.request_status(threads, dict(change, claims=claims))
     result.update(previous=earlier_proposals(threads, change), target=response_target(change),
                   can_return=can_return(store, change, parts))
     result["revision"] = revision(fid, store.document(fid, path), change, parts)
@@ -74,6 +76,62 @@ def detail(store, fid, path, threads, change):
                                          "links_before", "links_after") if k in part})
         if sentence_review.eligible(store, fid) and (choices := sentence_review.choices(part)):
             row["choices"] = choices
-    for row, claim in zip(result["claims"], change["claims"]):
+    for row, claim in zip(result["claims"], claims):
+        if change["status"] == "decided" and row["state"] == "open":
+            row["edits"] = [dict(text=p["after"] or p["before"], status=p["state"])
+                            for p in result["paragraphs"] if p["id"] in claim.get("supports", [])]
+            row["can_assess"] = assessments_enabled(store) and bool(proposals.claim_revision(change, claim))
         row.update({k: claim[k] for k in ("source", "source_url", "settle", "unmapped") if claim.get(k)})
     return result
+
+
+def assessments_enabled(store):
+    config = store.cfg.get("proposals")
+    return isinstance(config, dict) and config.get("claim_assessments") is True
+
+
+def assess(store, user, data, Api):
+    """Separate private action. Only a human paper author can assess a pinned claim."""
+    import inbox  # inbox imports this module for its queue projection
+
+    fid = data.get("id")
+    if not assessments_enabled(store) or not isinstance(fid, str) or not eligible(store, fid):
+        raise Api(404, "Not found")
+    store.require_decider(user, fid)
+    if (not inbox.available(store, user) or dict(inbox.allowed(store, user)).get(fid) != "author"
+            or features.identity(user).test):
+        raise Api(404, "Not found")
+    if set(data) != {"id", "proposal", "review_revision", "claim", "verdict", "reason"}:
+        raise Api(400, "Check the assessment.")
+    reason = data["reason"]
+    if not isinstance(reason, str) or len(reason) > 300 or not any(c.isalnum() for c in reason):
+        raise Api(400, "Give a short reason.")
+    if not store.privacy_ready() or store.privacy_warn(reason):
+        raise Api(422, "Check the reason for private details.")
+    _, _, path = store.resolve(fid, user)
+
+    def save(threads):
+        change = threads.get(str(data["proposal"]))
+        if (not change or change["kind"] != "change" or change["status"] != "decided"
+                or change.get("uid") == user["id"]
+                or data["review_revision"] != revision(fid, store.document(fid, path), change,
+                                                       proposals.parts(threads, change))):
+            raise Api(409, "Refresh to review the current text.", stale=True)
+        claims = proposals.current_claims(change)
+        index = data["claim"]
+        if type(index) is not int or not 0 <= index < len(claims):
+            raise Api(400, "Choose one claim.")
+        claim = claims[index]
+        if proposals.claim_state(claim, change) != "open":
+            raise Api(409, "This claim was already assessed.")
+        landed = [sid for sid in claim.get("supports", []) if threads.get(sid, {}).get("status") == "accepted"]
+        assessment = dict(by="person", reviewer=user["id"], at=review.now(),
+                          reason=reason.strip(), verdict=data["verdict"], landed=landed,
+                          revision=proposals.claim_revision(change, claim))
+        state = proposals.claim_state(dict(claim, assessment=assessment), change)
+        if state == "open":
+            raise Api(400, "Check the evidence verdict.")
+        claim.update(assessment=assessment, state=state)
+
+    with store.lock:
+        store.threads.update(fid, save, store.nm(user, fid), "Assess evidence for a proposal")

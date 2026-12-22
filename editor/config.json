@@ -121,6 +121,7 @@
   },
   "proposals": {
     "wlf_text": false,
+    "claim_assessments": false,
     "dir": "/home/al/claude/osos-copies",
     "allow": [
       "Sandbox",

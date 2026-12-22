@@ -121,8 +121,7 @@ class Queue(Fixture):
         flags = json.loads((ROOT / "editor/config.json").read_text())["features"]
         packet = self.request()
         for flag in ("proposal_pages", "proposal_rounds", "inbox", "review_session"):
-            if flag not in {"proposal_pages", "proposal_rounds"}:
-                self.assertIs(flags[flag], False)
+            self.assertIs(flags[flag], True)
             with patch.dict(self.flags, {flag:False}):
                 if flag.startswith("proposal"):
                     self.assertFalse(self.preview()["can_return"])

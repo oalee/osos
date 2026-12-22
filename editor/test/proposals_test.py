@@ -148,14 +148,14 @@ check("W3 decline kept its reason", th[e2["id"]]["reason"].startswith("Not enoug
 chs = th[r["id"]]
 cl = {c["statement"][:10]: c for c in chs["claims"]}
 check("claims: each claim lists the suggestions it supports", cl["Bright lam"]["supports"] == [e1["id"]] and cl["The effect"]["supports"] == [e2["id"]], chs["claims"])
-check("claims: a claim of an accepted paragraph is accepted", cl["Bright lam"]["state"] == "accepted")
-check("claims: a claim of a declined paragraph is not accepted", cl["The effect"]["state"] == "not accepted")
+check("claims: accepting wording leaves evidence open", cl["Bright lam"]["state"] == "open")
+check("claims: declining wording leaves evidence open", cl["The effect"]["state"] == "open")
 rec = proposals.records(chs)
-check("claims: only the accepted claim can become a record", len(rec) == 1 and rec[0]["claim"]["statement"].startswith("Bright lamps") and not any("check" in x for x in rec), rec)
+check("claims: neither editorial decision makes a record", not rec, rec)
 check("claims: the request is decided only when every paragraph is", chs["status"] == "decided")
 check("claims: a claim with no paragraph is never accepted", proposals.claim_state({"supports": []}, {}) == "open")
 st.change_undo(DOC, B, r2["undo"])
-check("claims: undoing a decision puts the claim back to open", st.threads.load(DOC)[r["id"]]["claims"][1]["state"] == "open")
+check("claims: undoing a decision leaves the claim open", st.threads.load(DOC)[r["id"]]["claims"][1]["state"] == "open")
 st.change_decide(DOC, B, {"status": "rejected", "tids": [e2["id"]], "reason": "Not enough evidence for the spring claim yet."})
 
 # ---- W4
@@ -176,7 +176,7 @@ seen = st.seen_load(); seen[A["id"]][fa] = "2000-01-01T00:00:00+0000"; st.seen_f
 sn = st.since(A, fa)
 check("W4 'since your last visit' tells her: 1 accepted, 1 declined, with the reason", sn and sn["mine"]["accepted"] == 1 and sn["mine"]["declined"] == 1 and sn["reasons"] and "evidence" in sn["reasons"][0], sn)
 cs = st.copy_status(A, la)
-check("W4 her copy shows what became of each paragraph and claim", {p["state"] for p in cs["request"]["paragraphs"]} == {"accepted", "declined"} and {c["state"] for c in cs["request"]["claims"]} == {"accepted", "not accepted"}, cs.get("request"))
+check("W4 her copy shows what became of each paragraph and claim", {p["state"] for p in cs["request"]["paragraphs"]} == {"accepted", "declined"} and {c["state"] for c in cs["request"]["claims"]} == {"open"}, cs.get("request"))
 check("rules: the browser never gets the internal id of a proposer", '"ua"' not in json.dumps(st.thread_list(DOC)) and '"ub"' not in json.dumps(st.thread_list(DOC)))
 # the author's rule: a reviewer-role person cannot accept
 RV = {**B, "id": "ur", "role": "reviewer"}
@@ -380,29 +380,30 @@ Y = guest("y1"); ly = mk(Y); ed(Y, ly, "One base.", "One new."); ed(Y, ly, "Two 
 ry = snd(Y); sy = sorted(sug_of(ry["id"]), key=lambda t: t["para"])
 st.change_decide(DOC, AU, {"status": "accepted", "tids": [sy[0]["id"]]}); st.change_decide(DOC, AU, {"status": "accepted", "tids": [sy[1]["id"]]})
 states = lambda: [c["state"] for c in thr()[ry["id"]]["claims"]]
-check("7 both claims accepted before the resend", states() == ["accepted", "accepted"], states())
+check("7 both claims await assessment before the resend", states() == ["open", "open"], states())
 e = raises(lambda: st.send_change(Y, {**FORM(Y), "copy": None, "claims": [], "wording_only": True}), 400)
-check("7 sending the same copy again: 'No new changes to send.' and nothing was written", e and e.msg == "No new changes to send." and states() == ["accepted", "accepted"] and thr()[ry["id"]]["sent"] == 1, e and e.msg)
+check("7 sending the same copy again: 'No new changes to send.' and nothing was written", e and e.msg == "No new changes to send." and states() == ["open", "open"] and thr()[ry["id"]]["sent"] == 1, e and e.msg)
 cs = st.copy_status(Y, None)
 check("7 the form tells 'Already accepted' from 'Waiting for review'", [c["state"] for c in cs["changes"]] == ["accepted", "accepted"] and cs["outstanding"] == [])
 ed(Y, ly, "Three base.", "Three new.")
 r7 = snd(Y); t7 = thr()[ry["id"]]
-check("7 a later send keeps both earlier claims accepted with their links, and adds the new ones", r7["id"] == ry["id"] and r7["sent"] == 2 and len(t7["submissions"]) == 2 and states()[:2] == ["accepted", "accepted"] and len(t7["claims"]) == 4 and all(c["supports"] for c in t7["claims"]), t7["claims"])
+check("7 a later send keeps both earlier claims open with their links, and adds the new ones", r7["id"] == ry["id"] and r7["sent"] == 2 and len(t7["submissions"]) == 2 and states()[:2] == ["open", "open"] and len(t7["claims"]) == 4 and all(c["supports"] for c in t7["claims"]), t7["claims"])
 check("7 only the new paragraph is outstanding on the second send", len(r7.get("paragraphs") and [1] * r7["paragraphs"]) == 1)
 check("7 the browser sees no pinned heads of the submissions", all("head" not in s for s in [t for t in st.thread_list(DOC) if t["id"] == ry["id"]][0]["submissions"]))
 
-# ---- 10: claim status: at least one accepted supporting paragraph
+# ---- 10: mixed support stays open
 newroom("# Paper\n\nOne base.\n\nTwo base.\n")
 Z = guest("z1"); lz = mk(Z); ed(Z, lz, "One base.", "One new."); ed(Z, lz, "Two base.", "Two new.")
 cz = st.copy_status(Z, None)["changes"]; kz = [c["key"] for c in cz]
 rz = snd(Z, claims=[{"statement": "Both are so.", "evidence": "source", "source": "Smith", "paragraphs": kz}, {"statement": "Two only.", "evidence": "needs", "paragraphs": [kz[1]]}])
 sz = sorted(sug_of(rz["id"]), key=lambda t: t["para"]); cst = lambda: {c["statement"]: c for c in thr()[rz["id"]]["claims"]}
 st.change_decide(DOC, AU, {"status": "accepted", "tids": [sz[0]["id"]]})
-check("10 one accepted paragraph makes the claim eligible while the other is still open", cst()["Both are so."]["state"] == "accepted" and cst()["Two only."]["state"] == "open")
+check("10 one accepted paragraph leaves both claims open", cst()["Both are so."]["state"] == "open" and cst()["Two only."]["state"] == "open")
 st.change_decide(DOC, AU, {"status": "rejected", "tids": [sz[1]["id"]], "reason": "Not this one."})
 rec = proposals.records(thr()[rz["id"]])
-check("10 a mixed accepted/declined claim is accepted and keeps only the accepted reference", cst()["Both are so."]["state"] == "accepted" and rec[0]["claim"]["refs"] == [sz[0]["id"]] and cst()["Two only."]["state"] == "not accepted" and len(rec) == 1, rec)
-check("10 a claim whose paragraphs are all declined is 'not accepted'; a claim with open paragraphs stays open", proposals.claim_state({"supports": ["a", "b"]}, {"a": {"status": "rejected"}, "b": {"status": "open"}}) == "open" and proposals.claim_state({"supports": ["a"]}, {"a": {"status": "rejected"}}) == "not accepted")
+check("10 a mixed decision keeps the editorial reference but prepares no record",
+      cst()["Both are so."]["state"] == "open" and cst()["Both are so."]["accepted_supports"] == [sz[0]["id"]]
+      and cst()["Two only."]["state"] == "open" and not rec, rec)
 
 # ---- 12: overlaps are never duplicated or dropped silently
 newroom("# Paper\n\nOne base.\n\nTwo base.\n")

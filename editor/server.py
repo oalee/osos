@@ -1586,6 +1586,11 @@ class Store:
                         parts = proposals.parts(th, change)
                         if review_session.can_return(self, change, parts):
                             t["return_revision"] = proposal_page.stamp(self, user, fid, change, parts)
+                # Assessments contain private reviewer ids and reasons. Old YAML may
+                # cache a paragraph decision as a claim verdict.
+                t["claims"] = [dict({k: v for k, v in c.items() if k != "assessment"},
+                                    state=proposals.claim_state(c, th[t["id"]]))
+                               for c in t.get("claims", [])]
                 for k in ("copy", "branch", "base", "head", "check_input"): t.pop(k, None)
                 t["submissions"] = [{k: v for k, v in s.items() if k not in ("head", "advice", "paragraph_comments")}
                                     for s in t.get("submissions") or []]
@@ -2255,7 +2260,7 @@ class Store:
                                "before": row.get("old_plain", ""), "after": row.get("new_plain", ""),
                                "state": states.get(row["status"], "open"), "reason": request.get("reason", row.get("reason", ""))})
         return {"id": change["id"], "summary": change["summary"], "reason": request.get("reason", ""), "sent": change.get("sent", 1),
-                "claims": [{"statement": x["statement"], "evidence": x["evidence"], "state": x.get("state", "open")}
+                "claims": [{"statement": x["statement"], "evidence": x["evidence"], "state": proposals.claim_state(x, change)}
                            for x in change["claims"]], "paragraphs": paragraphs}
 
     def proposal_status(self, user, cid, lang="en", paper=None, *, include_checks=True):
@@ -3835,6 +3840,9 @@ def make_handler(store, port, public_host):
                     return self.send(200, store.publish(d.get("id"), usr, d.get("message"), dry=not d.get("write")))
                 if path == "/api/promote":
                     return self.send(200, store.promote(d.get("id"), usr, d.get("tid") or "", d.get("title"), d.get("addresses"), bool(d.get("write"))))
+                if path == "/api/claim-assess":
+                    review_session.assess(store, usr, d, Api)
+                    return self.send(200, {"ok": True})
                 if path == "/api/changedecide":
                     result = store.change_decide(d.get("id"), usr, d)
                     return self.send(200, {"ok": True} if "review_revision" in d else result)

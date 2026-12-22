@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: osos-site\n"
-"POT-Creation-Date: 2026-12-22 14:51+0000\n"
+"POT-Creation-Date: 2026-12-22 14:58+0000\n"
 "Last-Translator: see the comment on each entry\n"
 "Language-Team: fa\n"
 "Language: fa\n"
@@ -151,8 +151,8 @@ msgstr ""
 #: projects/dev-dashboard/dev-dashboard.md
 #, no-wrap
 msgid ""
-"| D2 | Used to build Open Science itself, with a record of which questions "
-"were asked and how long they waited |  | not linked yet | Planned |\n"
+"| D2 | Used to build OSOS itself, with a record of which questions were "
+"asked and how long they waited |  | not linked yet | Planned |\n"
 msgstr ""
 
 #. type: Plain text

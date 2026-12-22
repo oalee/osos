@@ -129,6 +129,8 @@ class Workspace:
             m, t, text, threads = self._snapshot()
             parts, _ = p.blocks(text)
             for thread in threads.values():
+                if "claim_review" in thread:  # Older journals copied paragraph outcomes here.
+                    thread["claim_review"] = "pending"
                 for u in thread["items"].values():
                     if u["status"] == "open" and p.locate(parts, u) is None:
                         u["warning"] = "Lost its place"
@@ -256,5 +258,5 @@ class Workspace:
         states = {u["status"] for u in items.values()}
         if "open" not in states:
             thread["status"] = "decided"
-        thread["claim_review"] = "pending" if len(states) > 1 else next(iter(states))
+        thread["claim_review"] = "pending"  # This pilot records editorial decisions only.
         intent.update(recipients=[thread["uid"]])

@@ -85,23 +85,27 @@ export function reviewSession({ order, host, api, el, wordParts, back, ui }) {
     }, {once:true});
     const edits = item.paragraphs.filter(p => p.state === 'open');
     let saving = false;
-    async function decide(edit, status, reason, sentences) {
+    async function save(url, data) {
       if (saving || !active() || signal.aborted) return;
       saving = true;
       stopChecking();
       host.replaceChildren(line(ui('Saving…')));
       try {
-        await api('api/changedecide', {id:row.fid, proposal:row.tid, review_revision:item.revision,
-          status, reason, ...(status === 'returned' ? {} : {tids:[edit.id], shown:{[edit.id]:edit.after}}),
-          ...(sentences ? {sentences, sentence_revision:item.revision} : {})});
+        await api(url, {id:row.fid, proposal:row.tid, review_revision:item.revision, ...data});
         if (!active()) return;
-        if (status === 'returned') { row.state = 'done'; return next(); }
+        if (data.status === 'returned') { row.state = 'done'; return next(); }
         return read();
       } catch (e) {
         if (active()) freeze(e.status === 409 ? stale : e.status === 422 ?
           ui('Check the reason for private details before trying again.') :
           ui('Could not confirm the decision. Refresh before deciding.'));
       }
+    }
+
+    function decide(edit, status, reason, sentences) {
+      return save('api/changedecide', {status, reason,
+        ...(status === 'returned' ? {} : {tids:[edit.id], shown:{[edit.id]:edit.after}}),
+        ...(sentences ? {sentences, sentence_revision:item.revision} : {})});
     }
 
     function show(i) {
@@ -121,10 +125,13 @@ export function reviewSession({ order, host, api, el, wordParts, back, ui }) {
           item.test_account ? ' · ' + ui('Test account') : null, item.ai ? ' · ' + ui('Written with AI') : null));
       if (item.number) host.append(el('a', {target:'_blank', rel:'noopener',
         href:'/edit/en/papers/' + item.slug + '/changes/' + item.number + '/'}, ui('Read the proposal and advice')));
-      for (const claim of item.claims) {
+      for (const [number, claim] of item.claims.entries()) {
         host.append(line([claim.state === 'open' ? ui('Unresolved claim') : ui(claim.state), claim.statement,
           claim.evidence === 'needs' ? ui('Evidence needed') : claim.source, claim.source_url, claim.settle]
           .filter(Boolean).join(' · ')));
+        for (const edit of claim.edits || []) host.append(line(ui(edit.status) + ' · ' + edit.text));
+        if (claim.can_assess) host.append(assessmentForm(el, ui, claim, (verdict, reason) =>
+          save('api/claim-assess', {claim:number, verdict, reason})));
       }
       const edit = edits[i];
       const nav = el('div', {class:'rq-nav'}, button(ui('Back to the list'), exit),
@@ -282,6 +289,26 @@ function partialForm({el, ui, button, edit, cancel, decide}) {
     }
     submit.disabled = true;
     return decide(edit, 'partial', reason.value.trim(), indices);
+  };
+  return form;
+}
+
+function assessmentForm(el, ui, claim, submit) {
+  const choice = el('select', {required:true}, el('option', {value:''}, ui('Choose an evidence verdict')),
+    ...(claim.evidence === 'needs'
+      ? [el('option', {value:'needs'}, ui('Evidence needed'))]
+      : [el('option', {value:'supported'}, ui('The source supports this claim')),
+         el('option', {value:'unsupported'}, ui('The source does not support this claim'))]));
+  const reason = el('textarea', {dir:'auto', required:true, maxlength:300, rows:3});
+  const form = el('form', {class:'rq-form'}, el('label', {}, ui('Evidence'), choice),
+    el('label', {}, claim.evidence === 'needs'
+      ? ui('What evidence is missing?') : ui('What does the source establish? Include any limits.'), reason),
+    el('button', {type:'submit', class:'btn primary'}, ui('Save evidence assessment')));
+  form.onsubmit = event => {
+    event.preventDefault();
+    if (!choice.value) return choice.focus();
+    if (!/[\p{L}\p{N}]/u.test(reason.value)) return reason.focus();
+    return submit(choice.value, reason.value.trim());
   };
   return form;
 }

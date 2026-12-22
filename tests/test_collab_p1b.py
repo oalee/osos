@@ -266,7 +266,11 @@ class Review(ReviewFixture):
     def test_switches_and_wlf(self):
         flags = json.loads((ROOT / "editor/config.json").read_text())["features"]
         self.assertEqual(set(flags), set(features.NAMES))
-        self.assertFalse(any(v for k, v in flags.items() if k not in {"open_copies", "proposal_pages", "proposal_rounds"}))
+        self.assertEqual({k for k, v in flags.items() if v}, {
+            "open_copies", "proposal_pages", "proposal_rounds", "inbox", "review_session",
+            "inbox_invited", "mentions", "issue_lists", "assignments", "proposal_links",
+            "review_requests", "following", "error_pilot", "proposal_checks"})
+        self.assertFalse(json.loads((ROOT / "editor/config.json").read_text())["proposals"]["claim_assessments"])
         self.store.review_papers["One"]["slug"] = "wlf-test"
         self.call(OWNER, self.path, code=404)
         self.call(OWNER, RELEASE, code=404)

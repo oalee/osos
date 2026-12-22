@@ -616,7 +616,7 @@ const claimsOf = (t) => { const c = th(t.change); return c ? (c.claims || []).fi
 function claimLines(t) {
   const cl = claimsOf(t); if (!cl.length) return null;
   return el('ul', { class: 'chclaims for-para' }, ...cl.map((x) => el('li', { class: 'chclaim st-' + (x.state || 'open').replace(' ', '-') }, el('span', { dir: 'auto' }, ui('Claim: ') + x.statement + ' '),
-    x.evidence === 'needs' ? el('span', { class: 'evchip needs' }, ui('Evidence needed') + (x.settle ? ' · ' + x.settle : '')) : el('span', { class: 'evchip has' }, ui('Has evidence') + (x.source || x.source_url ? ' · ' + (x.source_url || x.source) : '')))));
+    x.evidence === 'needs' ? el('span', { class: 'evchip needs' }, ui('Evidence needed') + (x.settle ? ' · ' + x.settle : '')) : el('span', { class: 'evchip has' }, ui('Source provided') + (x.source || x.source_url ? ' · ' + (x.source_url || x.source) : '')))));
 }
 /** A link that changed, or a change that is only formatting, which the paper words alone would hide. */
 function linkNote(t) {
@@ -1580,9 +1580,10 @@ function paintChanges() {
         (lang === 'fa' ? 'پیشنهاد ' : 'Proposal ') + c.number + (c.title ? ' · ' + c.title : '')) : null,
       el('p', { class: 'chsum', dir: 'auto' }, c.summary),
       c.claims.length ? el('ul', { class: 'chclaims' }, ...c.claims.map((x) => el('li', { class: 'chclaim st-' + (x.state || 'open').replace(' ', '-') }, el('span', { dir: 'auto' }, x.statement + ' '),
-        x.evidence === 'needs' ? el('span', { class: 'evchip needs' }, ui('Evidence needed') + (x.settle ? ' · ' + x.settle : '')) : el('span', { class: 'evchip has' }, ui('Has evidence')), ' ',
+        x.evidence === 'needs' ? el('span', { class: 'evchip needs' }, ui('Evidence needed') + (x.settle ? ' · ' + x.settle : '')) : el('span', { class: 'evchip has' }, ui('Source provided')), ' ',
         x.evidence !== 'needs' && (x.source || x.source_url) ? el('span', { class: 'src', dir: 'auto' }, x.source_url || x.source) : null, ' ',
-        x.state && x.state !== 'open' ? el('span', { class: 'evchip ' + (x.state === 'accepted' ? 'ok' : 'no') }, x.state === 'accepted' ? ui(decision.status.accepted) : ui(decision.status.declined)) : null,
+        ['supported', 'unsupported'].includes(x.state) ? el('span', { class: 'evchip ' + (x.state === 'supported' ? 'ok' : 'no') },
+          x.state === 'supported' ? ui('Supported by the source') : ui('Unsupported by the source')) : null,
         x.unmapped ? el('span', { class: 'hint' }, ui(' Not tied to a paragraph that needs a decision.')) : null))) : c.wording_only === false ? null : el('p', { class: 'hint' }, ui('Only wording: no new claim.')),
       c.affects.length ? el('p', { class: 'hint' }, ui('Affects: ') + c.affects.map((a) => AFFECT_WORDS[a] || a).join(', ')) : null);
     sg.forEach((t) => {

@@ -14,7 +14,7 @@ W2  Propose these changes: one thread of type `change` (kind `change`) in the th
 W3  Each changed paragraph becomes a suggestion mark `{~~old~>new~~}{>>sXXXXXX<<}` in the practice text, made from the PINNED head, never
     from the working folder. A paragraph that both sides changed shows both wordings.
 W4  `Suggested-by:` and `Change-request:` on the accept commit (server.py), and blame names the proposer.
-A claim is tied to the paragraphs it supports; a claim of a declined paragraph is "not accepted" and only accepted claims can become records.
+Paragraph decisions determine wording and credit. Only a separate human assessment can establish evidence support.
 """
 import contextlib, difflib, fcntl, hashlib, json, os, re, secrets, shutil, subprocess, sys, threading, time
 import tempfile
@@ -788,39 +788,79 @@ def check_form(d, keys, warn):
     return {"summary": summary, "claims": claims, "affects": affects, "wording_only": wording, "ai": ai, "ai_model": model}
 
 
-def claim_state(claim, sugg):
-    """Design section 3: a claim is accepted when at least one paragraph it rests on was accepted exactly as submitted; "not accepted" when every paragraph it
-    rests on was decided and none accepted; open while a decision that could still make it eligible remains (or when it rests on no paragraph)."""
-    sts = [sugg[s]["status"] for s in claim.get("supports", []) if s in sugg]
-    if not sts:
+def claim_revision(change, claim):
+    """Pin one statement and its submitted source to the current proposal round."""
+    rounds = change.get("submissions") or []
+    if not rounds or not rounds[-1].get("head") or not change.get("id"):
+        return None
+    submission = rounds[-1]
+    if (not claim.get("statement") or claim["statement"] not in submission.get("claims", [])
+            or change.get("head", submission["head"]) != submission["head"]):
+        return None
+    fields = {k: claim.get(k) for k in ("statement", "evidence", "source", "source_url",
+                                         "settle", "paragraphs", "supports", "unmapped")}
+    data = [change["id"], change.get("docs"), len(rounds), submission["head"], fields]
+    return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
+
+
+def claim_state(claim, change):
+    """Ignore legacy state, which described the edits. Never infer a verdict from them."""
+    a = claim.get("assessment")
+    if (not isinstance(a, dict) or a.get("by") != "person"
+            or any(not isinstance(a.get(k), str) or not a[k].strip()
+                   for k in ("reviewer", "at", "reason", "revision"))
+            or a["reviewer"] == change.get("uid") or a["revision"] != claim_revision(change, claim)):
         return "open"
-    if any(x == "accepted" for x in sts):
-        return "accepted"
-    return "not accepted" if all(x in ("rejected", "withdrawn") for x in sts) else "open"
+    verdict = a.get("verdict")
+    evidence = claim.get("evidence")
+    if evidence == "needs":
+        return "needs" if verdict == "needs" else "open"
+    if evidence == "source" and not (claim.get("source") or claim.get("source_url")):
+        return "open"
+    if evidence == "result" and not claim.get("source"):
+        return "open"
+    if evidence in ("source", "result") and verdict in ("supported", "unsupported"):
+        return verdict
+    return "open"
+
+
+def current_claims(change):
+    """Each submission appends claims. Superseded rounds stay in history, off the queue."""
+    claims = change.get("claims", [])
+    rounds = change.get("submissions") or []
+    return claims[sum(len(s.get("claims", [])) for s in rounds[:-1]):]
 
 
 def refresh(th, cid):
-    """After a decision: the state of each claim and of the request. Works on the dict of threads of the document, in place."""
+    """Update editorial outcomes separately from the evidence projection."""
     t = th.get(cid)
     if not t or t.get("kind") != "change":
         return
     sugg = {s: th[s] for s in t.get("suggestions", []) if s in th}
     for c in t.get("claims", []):
-        c["state"] = claim_state(c, sugg)
+        c["state"] = claim_state(c, t)
         c["accepted_supports"] = [s for s in c.get("supports", []) if s in sugg and sugg[s]["status"] == "accepted"]
     sts = [x["status"] for x in sugg.values()]
     t["status"] = "open" if not sts or any(x == "open" for x in sts) else "decided"
 
 
 def records(t):
-    """What an accepted claim becomes later (slice 4 does the writing): a `claim` record when it has a source or a result, a `proof-needed` check when it
-    needs evidence. Only claims with at least one accepted paragraph are listed, and they keep only those paragraphs as their references."""
+    """Private candidates for separate promotion. Recheck even old, unrefreshed YAML.
+
+    A human assessment alone cannot publish text. All its paragraphs must also
+    have landed as submitted. The promotion tool verifies each actual suggestion.
+    """
     out = []
     for c in t.get("claims", []):
-        if c.get("state") != "accepted":
+        verdict = claim_state(c, t)
+        if verdict not in ("supported", "needs"):
             continue
-        refs = c.get("accepted_supports") or []
-        if c["evidence"] == "needs":
+        refs = c.get("supports")
+        if (t.get("status") != "decided" or not refs or c.get("unmapped")
+                or refs != c.get("accepted_supports") or refs != c["assessment"].get("landed")
+                or not set(refs) <= set(t["submissions"][-1].get("suggestions", []))):
+            continue
+        if verdict == "needs":
             out.append({"check": {"kind": "proof-needed", "text": c["statement"], "settle": c.get("settle") or "", "state": "open", "refs": refs}})
         else:
             out.append({"claim": {"statement": c["statement"], "source": c.get("source") or "", "source_url": c.get("source_url") or "", "refs": refs,

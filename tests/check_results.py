@@ -69,7 +69,7 @@ class Results(unittest.TestCase):
         self.enter.start()
         self.addCleanup(self.enter.stop)
 
-    def thread(self, evidence, status='accepted', source=''):
+    def thread(self, evidence, status='accepted', source='', *, assessed=True):
         claim = dict(statement='A test claim', evidence=evidence, supports=['s1'],
                      source=source, source_url='', settle='Repeat the observation')
         suggestion = dict(id='s1', kind='suggestion', change='change', status=status,
@@ -79,6 +79,13 @@ class Results(unittest.TestCase):
                           dict(head='a' * 40, suggestions=['s1'], claims=[claim['statement']])])
         threads = dict(change=change, s1=suggestion)
         promote.proposals.refresh(threads, 'change')
+        if assessed:
+            claim['assessment'] = dict(by='person', reviewer='private-reviewer', at=review.now(),
+                                       reason='Private source review', landed=claim['accepted_supports'],
+                                       revision=promote.proposals.claim_revision(change, claim),
+                                       verdict='needs' if evidence == 'needs' else 'supported')
+        else:
+            claim['state'] = 'accepted'  # Cached by the old editorial-only workflow.
         for key, t in threads.items():
             (self.tmp / (key + '.yml')).write_text(yaml.safe_dump(review.thread_record(t, 'open-science-paper', DOC)))
 
@@ -92,6 +99,12 @@ class Results(unittest.TestCase):
         (self.dist / 'api/papers' / PAPER / 'activity.json').write_text(json.dumps(activity))
         parity(self.dist)
         return activity
+
+    def test_legacy_editorial_acceptance_cannot_be_promoted(self):
+        for kind in ('source', 'needs', 'result'):
+            self.thread(kind, source='https://example.org/', assessed=False)
+            with self.assertRaises(core.RecordError):
+                self.plan()
 
     def test_claim(self):
         self.thread('source', 'rejected', 'https://example.org/')

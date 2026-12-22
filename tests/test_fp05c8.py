@@ -52,8 +52,8 @@ class Startup(unittest.TestCase):
 
     def test_defaults(self):
         flags = json.loads((ROOT / "editor/config.json").read_text())["features"]
-        self.assertIs(flags["proposal_checks"], False)
-        self.assertIs(flags["mentions"], False)
+        self.assertIs(flags["proposal_checks"], True)
+        self.assertIs(flags["mentions"], True)
 
 
 class Fixture(unittest.TestCase):

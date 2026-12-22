@@ -94,7 +94,7 @@ async function run(b, w, h) {
   if (phone) { await A.click('#btn-more'); await sleep(300); await A.click('.more-row >> text=Changes'); } else await A.click('#btn-changes');
   await A.waitForSelector('#changes-box .chcard', { timeout: 8000 }); await sleep(500);
   const card = await A.innerText('#changes-box');
-  check(tag + ' the request: who, one line, claims with evidence state, what it affects', /Street lamps and birdsong/.test(card) && /Has evidence/.test(card) && /Evidence needed/.test(card) && /Change 1 ·/.test(card) && /The main result/.test(card) && /Guest \w+ \w+/.test(card), card.slice(0, 300));
+  check(tag + ' the request: who, one line, claims with evidence state, what it affects', /Street lamps and birdsong/.test(card) && /Source provided/.test(card) && /Evidence needed/.test(card) && /Change 1 ·/.test(card) && /The main result/.test(card) && /Guest \w+ \w+/.test(card), card.slice(0, 300));
   check(tag + ' each paragraph shows before and after in paper words', (await A.locator('.chpara .pside.before').count()) >= 2 && !/\{~~|\{>>/.test(card));
   await shot(A, '07-author-changes');
   // accept paragraph 1, decline paragraph 2 with a reason
@@ -106,7 +106,7 @@ async function run(b, w, h) {
   await sleep(3500);
   const after = await A.evaluate(async () => { const f = await (await fetch('api/file?id=Sandbox%2Ftry-me.md')).json(); return { text: f.text, th: f.threads.filter((t) => t.kind === 'change') }; });
   check(tag + ' the practice text has the accepted paragraph, not the declined one, and no marks left', after.text.includes('Street lamps are one example.') && !after.text.includes('Blackbirds sing earlier') && !/\{(~~|\+\+)/.test(after.text), after.text.slice(-400));
-  check(tag + ' the claims: first accepted, second not accepted', JSON.stringify(after.th[0].claims.map((c) => c.state)) === '["accepted","not accepted"]', JSON.stringify(after.th[0].claims.map((c) => c.state)));
+  check(tag + ' the claims: both awaiting evidence review', JSON.stringify(after.th[0].claims.map((c) => c.state)) === '["open","open"]', JSON.stringify(after.th[0].claims.map((c) => c.state)));
   await A.evaluate(() => { if (document.querySelector('.modal')) document.querySelector('.modal .btn.ghost').click(); });
   await shot(A, '08-author-decided');
   // W4: Who wrote this

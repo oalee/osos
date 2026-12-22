@@ -72,6 +72,7 @@ class Pilot(unittest.TestCase):
         state = self.work.read("writer")
         self.assertEqual(state["text"], self.body)
         thread = state["threads"]["send"]
+        self.assertEqual(thread["claim_review"], "pending")
         self.assertEqual(len(thread["credits"]), 2)
         for key, credit in thread["credits"].items():
             self.assertEqual(credit, dict(uid="writer", operation=request["op"], words=request["choices"][key]["after"]))

@@ -293,6 +293,23 @@
   type: bug
   iteration: 2026-W52
   priority: p1
+- id: CLAIM-STATE-FIX
+  title: Separate evidence review from editorial decisions
+  goal: Require a person to assess the source for each revision of a claim.
+  why: Accepting a language edit can leave out the paragraph that qualifies the claim.
+  owner: codex
+  area: contribute
+  kind: fix
+  milestone: Step 2
+  status: in-review
+  links:
+  - I-069
+  - docs/design/strategy.md
+  done-when: Mixed edits return to a person. Editorial decisions alone create no claim or check, including for older
+    proposals. Proposal, round, review, release and FP-14 checks pass offline.
+  type: bug
+  iteration: 2026-W52
+  priority: p1
 - id: STEP2-EXTRAS
   title: Choose additional review tools
   goal: Add evidence and release tracking to the review queue in separate trials.
@@ -3445,6 +3462,20 @@
   - I-066
   - docs/design/items-at-scale-v3.md
   done-when: Measure search and filtering on large fixtures.
+  type: feature
+- id: V2-CORE
+  title: Measure the first read API for the shared record
+  goal: Import public records into PostgreSQL and read them through a local Rust service.
+  why: We need evidence on privacy, response times and memory before moving any reader.
+  owner: codex
+  area: infra
+  kind: build
+  milestone: Step 6
+  status: in-review
+  links:
+  - I-066
+  - docs/system/v2-schema.md
+  done-when: Verify visibility and human decisions, replay the import and compare identical queries on 30000 items.
   type: feature
 - id: PHONE-FIND
   title: Phone filters
