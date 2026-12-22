@@ -15,7 +15,7 @@ Translations are gettext PO files stored in Git, one per page and language, in `
 
 ## Farsi (fa)
 
-Whole language: 4575 sentences translated (4470 of them AI drafts not yet reviewed by a person, 105 reviewed), 275 fuzzy, 2180 untranslated.
+Whole language: 4575 sentences translated (4470 of them AI drafts not yet reviewed by a person, 105 reviewed), 275 fuzzy, 2181 untranslated.
 
 | Page | Translated / fuzzy / untranslated | AI draft | Reviewed |
 | --- | --- | --- | --- |
@@ -182,7 +182,7 @@ Whole language: 4575 sentences translated (4470 of them AI drafts not yet review
 | [contribute.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/contribute.po) | 49 / 0 / 1 | 49 | 0 |
 | [code-of-conduct.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/code-of-conduct.po) | 39 / 0 / 0 | 39 | 0 |
 | [governance.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/governance.po) | 28 / 0 / 0 | 28 | 0 |
-| [how-it-works.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/how-it-works.po) | 42 / 17 / 19 | 42 | 0 |
+| [how-it-works.md](https://ososcience.duckdns.org/git/osos/osos/commits/branch/main/locales/fa/LC_MESSAGES/how-it-works.po) | 42 / 17 / 20 | 42 | 0 |
 
 Not translated yet (shown in English, with a notice): 28 pages, 1569 sentences. Pages: `projects/wlf-propaganda/wlf-paper-2-computational-propaganda.md`, `projects/wlf-propaganda/wlf-paper-3-digital-dissidence.md`, `projects/wlf-propaganda/wlf-paper-4-dataset.md`, `projects/wlf-propaganda/wlf-paper-5-propaganda-analysis.md`, `projects/wlf-propaganda/wlf-paper-6-explaining-persuasion.md`, `projects/wlf-propaganda/wlf-paper-8-appendices.md`, `projects/dev-dashboard/dev-dashboard.md`, `projects/explaining-propaganda/research/video-series-facts.md`, `projects/taiwan-digital-democracy/taiwan-digital-democracy.md`, `projects/taiwan-vtaiwan/taiwan-vtaiwan.md`, `projects/taiwan-polis/taiwan-polis.md`, `projects/taiwan-join/taiwan-join.md`, `projects/taiwan-g0v/taiwan-g0v.md`, `projects/taiwan-mask-map/taiwan-mask-map.md`, `projects/taiwan-1922-sms/taiwan-1922-sms.md`, `projects/taiwan-cofacts/taiwan-cofacts.md`, `projects/taiwan-alignment-assemblies/taiwan-alignment-assemblies.md`, `projects/taiwan-lessons-for-osos/taiwan-lessons-for-osos.md`, `projects/localization-farsi/localization-farsi.md`, `projects/video-explanations-farsi/video-explanations-farsi.md`, `projects/levels-of-depth/levels-of-depth.md`, `projects/human-knowledge-tree/human-knowledge-tree.md`, `projects/knowledge-tree-education-open-science/knowledge-tree-education-open-science.md`, `projects/osos-ideas/osos-ideas.md`, `projects/digital-democracy-iran-2023/digital-democracy-iran-2023.md`, `idea-map.md`, `translations.md`, `provenance.md`.
 

@@ -1,0 +1,86 @@
+# The roadmap of Open Source Science: a practical plan for 2027, and the direction for 2028. Source for /en/roadmap/.
+# Each theme is an outcome a person would notice, not a build step. Each quarter ends with measurable results and a gate:
+# what has to be true before the next quarter's work goes public. Items link to board issues by id when they exist.
+# AI draft (claude-opus-5-5, 2026-12-22) from the strategies of Claude and Fable (osos-coordination/analysis/strategy/);
+# revised when the three-way synthesis is done. Dates are targets, not promises.
+vision: "The collective intelligence of humanity, working on science together: problems raised in the open, solutions found and checked together, every step on the record."
+today: 2026-12-22
+horizon: {from: 2026-12-01, to: 2028-12-31, practical_until: 2027-12-31}
+capacity: "One author part-time with AI builders (Claude, Codex). Money: the AI subscription and a small rented server. Everything beyond that waits for funding (Q3)."
+
+themes:
+  - {id: real-people, title: Real people use it, outcome: "Outsiders learn, question and correct papers without help, and come back", color: 1}
+  - {id: one-experience, title: One great experience, outcome: "Every page looks and works as one product, at the level of the best websites", color: 2}
+  - {id: platform-v2, title: A platform built for the vision, outcome: "Live, connected views on one core, with storage, access and recovery designed properly", color: 3}
+  - {id: collective, title: Collective intelligence, outcome: "People and AI raise problems, discuss, propose and decide together in the open", color: 4}
+  - {id: ai-open-science, title: Open science for AI, outcome: "Claims about AI can be tested in the open; the platform shows how people and AI do research together", color: 5}
+  - {id: sustain, title: Sustainable and governed, outcome: "Open finances, more than one funder, and rules people can see and change", color: 6}
+
+quarters:
+  - id: 2027-Q1
+    title: "Foundation and first readers"
+    goal: "The new design, the v2 core underneath, and the first outside people trying it"
+    results: ["5 outside readers tested the landing and a paper", "v2 core serves the records and the Platform page", "1 correction by someone outside completed unaided"]
+    gate: "Two outsiders complete a correction without help"
+  - id: 2027-Q2
+    title: "The open loop, for real"
+    goal: "Question, propose, review and release work on v2 for papers and records; the first community"
+    results: ["3 papers open for proposals (at least 1 not the author's)", "50 registered contributors, 20 accepted corrections", "Discord and one Reddit launch done"]
+    gate: "Moderation and appeals staffed by people other than the author"
+  - id: 2027-Q3
+    title: "Collective intelligence"
+    goal: "Discussion that ends in outcomes under problems, ideas and questions; learning paths that lead into research"
+    results: ["10 problems with active discussion and a recorded outcome", "Learn: 3 paths from plain to research, tested with learners", "First outside funding or grant application submitted"]
+    gate: "A decision taken by the community, with objections recorded, that the author did not make"
+  - id: 2027-Q4
+    title: "Open science for AI, and more languages"
+    goal: "The first open, replicable tests of claims about AI; Farsi back; governance written down"
+    results: ["2 claims about AI tested in the open and rerun by someone else", "Farsi pages checked by a native speaker", "A governance document adopted through the platform's own process"]
+    gate: "The platform runs a month without the author's daily work"
+
+items:
+  # 2027-Q1 (and the last days of 2026)
+  - {id: brand, theme: one-experience, quarter: 2027-Q1, title: "Name: Open Source Science", start: 2026-12-22, target: 2026-12-31, state: in-progress, board: BRAND-OPEN-SCIENCE}
+  - {id: design-system, theme: one-experience, quarter: 2027-Q1, title: "One design system for every page", start: 2026-12-22, target: 2027-01-10, state: in-progress, board: DESIGN-SYSTEM}
+  - {id: landing-next, theme: one-experience, quarter: 2027-Q1, title: "New landing: the product as the hero", start: 2026-12-22, target: 2027-01-10, state: in-progress, board: LANDING-NEXT}
+  - {id: journeys, theme: real-people, quarter: 2027-Q1, title: "Walk the five user stories and remove friction", start: 2026-12-22, target: 2027-01-03, state: in-progress, board: JOURNEYS}
+  - {id: strategy, theme: platform-v2, quarter: 2027-Q1, title: "System design v2: architecture, storage, database, stack", start: 2026-12-22, target: 2027-01-10, state: in-progress, board: STRATEGY-CODEX}
+  - {id: ai-records, theme: ai-open-science, quarter: 2027-Q1, title: "AI problems and ideas in the record", start: 2026-12-22, target: 2026-12-31, state: in-progress, board: AI-OPEN-SCIENCE}
+  - {id: discord, theme: collective, quarter: 2027-Q1, title: "Discord for early discussion, with the chat-to-record rule", start: 2026-12-23, target: 2027-01-10, state: waiting, note: "The author creates the server"}
+  - {id: five-readers, theme: real-people, quarter: 2027-Q1, title: "Five outside readers try it; we write down what they understood", start: 2027-01-11, target: 2027-01-24, state: planned, depends: [landing-next], gate: true}
+  - {id: hosting, theme: platform-v2, quarter: 2027-Q1, title: "Rented server, real domain, rehearsed off-site restore", start: 2027-01-04, target: 2027-01-31, state: planned, depends: [strategy]}
+  - {id: core-read, theme: platform-v2, quarter: 2027-Q1, title: "v2 core (Rust) serves the records, read only", start: 2027-01-11, target: 2027-02-14, state: planned, depends: [strategy, hosting]}
+  - {id: platform-page, theme: collective, quarter: 2027-Q1, title: "Platform page: system design, plans, roadmap, decisions, live", start: 2027-01-25, target: 2027-02-21, state: planned, depends: [core-read]}
+  - {id: paper-v2, theme: one-experience, quarter: 2027-Q1, title: "The paper page on v2 and the design system", start: 2027-02-01, target: 2027-03-07, state: planned, depends: [design-system, core-read]}
+  - {id: accounts-v2, theme: platform-v2, quarter: 2027-Q1, title: "One account everywhere (pen names, optional ORCID)", start: 2027-02-15, target: 2027-03-21, state: planned, depends: [core-read]}
+  - {id: two-outsiders, theme: real-people, quarter: 2027-Q1, title: "Two outsiders complete a correction unaided", start: 2027-03-15, target: 2027-03-31, state: planned, depends: [paper-v2, five-readers], gate: true}
+  # 2027-Q2
+  - {id: loop-v2, theme: collective, quarter: 2027-Q2, title: "Question, propose, review, release on v2 for papers and records", start: 2027-04-01, target: 2027-05-15, state: planned, depends: [accounts-v2, paper-v2]}
+  - {id: provenance, theme: ai-open-science, quarter: 2027-Q2, title: "Every change records who drafted it, for whom, who checked it; live AI-vs-human numbers", start: 2027-04-01, target: 2027-05-15, state: planned, depends: [core-read]}
+  - {id: moderation, theme: collective, quarter: 2027-Q2, title: "Moderators and appeals staffed by people other than the author", start: 2027-04-01, target: 2027-05-31, state: planned, gate: true}
+  - {id: reddit, theme: real-people, quarter: 2027-Q2, title: "Reddit launch and the first invited contributors", start: 2027-04-15, target: 2027-05-15, state: planned, depends: [two-outsiders]}
+  - {id: three-papers, theme: real-people, quarter: 2027-Q2, title: "Three papers open for proposals, one not the author's", start: 2027-04-15, target: 2027-06-30, state: planned, depends: [loop-v2]}
+  - {id: project-work, theme: collective, quarter: 2027-Q2, title: "Every project has a plan, a board and its open errors", start: 2027-05-01, target: 2027-06-15, state: planned, depends: [loop-v2], board: PROJECT-WORK}
+  - {id: search-v2, theme: platform-v2, quarter: 2027-Q2, title: "Search across papers, records and people (Farsi included)", start: 2027-05-15, target: 2027-06-30, state: planned, depends: [core-read]}
+  # 2027-Q3
+  - {id: discussion, theme: collective, quarter: 2027-Q3, title: "Discussion under every problem, idea and question, ending in an outcome", start: 2027-07-01, target: 2027-08-31, state: planned, depends: [loop-v2, moderation]}
+  - {id: certainty, theme: collective, quarter: 2027-Q3, title: "Living knowledge: a claim shows its history, doubts and how sure we are", start: 2027-07-01, target: 2027-09-15, state: planned, depends: [loop-v2]}
+  - {id: learn-paths, theme: real-people, quarter: 2027-Q3, title: "Three learning paths from plain to research, tested with learners", start: 2027-07-15, target: 2027-09-30, state: planned, depends: [paper-v2]}
+  - {id: funding, theme: sustain, quarter: 2027-Q3, title: "First outside funding: a grant application and open donations", start: 2027-07-01, target: 2027-09-30, state: planned}
+  - {id: editor-v2, theme: one-experience, quarter: 2027-Q3, title: "Co-writing editor on v2 (live collaboration, saved to Git)", start: 2027-07-15, target: 2027-09-30, state: planned, depends: [accounts-v2]}
+  - {id: v1-retired, theme: platform-v2, quarter: 2027-Q3, title: "Last pages moved; the old site generator retired", start: 2027-08-01, target: 2027-09-30, state: planned, depends: [loop-v2, editor-v2]}
+  # 2027-Q4
+  - {id: ai-evals, theme: ai-open-science, quarter: 2027-Q4, title: "First open, replicable tests of claims about AI, rerun by others", start: 2027-10-01, target: 2027-12-15, state: planned, depends: [certainty, provenance]}
+  - {id: ai-failures, theme: ai-open-science, quarter: 2027-Q4, title: "AI failures recorded as research, with follow-up", start: 2027-10-15, target: 2027-12-15, state: planned, depends: [loop-v2]}
+  - {id: farsi, theme: real-people, quarter: 2027-Q4, title: "Farsi back, checked by a native speaker", start: 2027-10-01, target: 2027-11-30, state: planned}
+  - {id: governance, theme: sustain, quarter: 2027-Q4, title: "Governance adopted through the platform's own process", start: 2027-10-01, target: 2027-12-15, state: planned, depends: [discussion]}
+  - {id: autonomy, theme: sustain, quarter: 2027-Q4, title: "A month without the author's daily work", start: 2027-12-01, target: 2027-12-31, state: planned, depends: [moderation, governance], gate: true}
+
+# 2028: direction, not a plan. Revisited at the end of 2027 with what we learned.
+later:
+  - {theme: collective, title: "Deliberation at scale: many people weigh options on a shared problem (vTaiwan-style)"}
+  - {theme: real-people, title: "More languages, translated and checked by the people who speak them"}
+  - {theme: ai-open-science, title: "An open benchmark of AI claims, maintained by a community"}
+  - {theme: platform-v2, title: "Federation: other institutions run their own instance, linked to ours"}
+  - {theme: sustain, title: "Pay for contributors through an open, fair method"}
+  - {theme: one-experience, title: "Mobile apps if the web on phones isn't enough"}

@@ -4847,3 +4847,20 @@
   - docs/design/organize-at-scale.md
   done-when: The four lists replace the previews, preserve old links and filters, and use Farsi data where available.
     Redirects, project doors and internal links pass offline checks.
+- id: DESIGN-SYSTEM
+  title: One design system for reading and review
+  goal: Give readers familiar controls and legible text across papers and problems in English and Farsi.
+  why: People need to follow evidence, track a proposal and recognise the same actions at every reading depth.
+  owner: codex
+  area: organize
+  kind: design
+  milestone: Organize at scale
+  status: in-review
+  links:
+  - I-068
+  - docs/design/experience.md
+  done-when: The guide shows every style and component in both themes and directions. Paper and problem previews
+    pass contrast and link checks with phone and desktop screenshots.
+  type: feature
+  iteration: 2026-W52
+  priority: p2
