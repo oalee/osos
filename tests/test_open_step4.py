@@ -41,7 +41,8 @@ class Member(pilot.Pilot):
 
     def test_opening_scope(self):
         actual = json.loads((ROOT / "editor/config.json").read_text())["features"]
-        for flag in ("error_pilot", "reader_reports", "journeys", "paper_reports", "public_discussion"):
+        self.assertIs(actual["error_pilot"], True)   # live since 2026-12-22 (decision STEP4)
+        for flag in ("reader_reports", "journeys", "paper_reports", "public_discussion"):
             self.assertIs(actual[flag], False)
         cfg = notes.settings(None)
         for key in ("receipt_lookup", "receipt_withdraw", "journeys", "paper_reports"):

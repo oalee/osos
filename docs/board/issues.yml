@@ -74,33 +74,37 @@
   area: contribute
   kind: build
 - number: 42
-  state: open
+  state: closed
   id: AGENT-PILOT
   title: Choose when a personal agent can help
   goal: Give a member control over which material an assistant may use.
   why: Sharing unpublished text has lasting consequences.
   milestone: Step 6
-  status: waiting-author
+  status: done
   links:
   - D-038
   - docs/design/opening-plan.md
-  done-when: Define scope, expiry, quotas and audit rules for mcp_agent.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Keep mcp_agent closed to private material. Reasons and how to undo it are in the decisions
+    file of 22 December.
+  owner: claude
   area: contribute
   kind: decision
 - number: 41
-  state: open
+  state: closed
   id: AI-PILOT
   title: Set rules for AI review and drafts
   goal: Keep responsibility for final wording and evidence with a person.
   why: Machine suggestions require human evidence checks.
   milestone: Step 6
-  status: waiting-author
+  status: done
   links:
   - D-038
   - docs/design/opening-plan.md
-  done-when: Decide audience, consent, cost ceiling and reviewer for ai_review and assistant_drafts separately.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Trial ai_review locally at EUR 0 for one consenting invited reviewer on released English text.
+    Reasons and how to undo it are in the decisions file of 22 December.
+  owner: claude
   area: contribute
   kind: decision
 - number: 161
@@ -179,18 +183,20 @@
   area: contribute
   kind: build
 - number: 3
-  state: open
+  state: closed
   id: BOARD-DISCUSS
   title: Connect board issues to record discussions
   goal: Give each approved platform task a route back to its public discussion.
   why: Contributors need somewhere to pick up work.
   milestone: Step 6
-  status: waiting-author
+  status: done
   links:
   - I-072
   - docs/design/open-board.md
-  done-when: After moderated comments open each participating issue links to its record thread.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Link one approved platform issue to its released record thread after the discussion pilot.
+    Reasons and how to undo it are in the decisions file of 22 December.
+  owner: claude
   area: infra
   kind: decision
 - number: 2
@@ -419,18 +425,20 @@
   area: contribute
   kind: build
 - number: 310
-  state: open
+  state: closed
   id: CJ-13
   title: Sentence translation review
   goal: Review the sentence translation workflow.
   why: Parallel text needs a fluent checker.
   milestone: Step 4
-  status: waiting-author
+  status: done
   links:
   - D-038
   - docs/design/contribution-journeys.md
-  done-when: On resumption compare source and Farsi sentences and track approval of changes.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Use the LANGUAGE reviewer for a side-by-side pass. Reasons and how to undo it are in the decisions
+    file of 22 December.
+  owner: claude
   area: contribute
   kind: decision
 - number: 204
@@ -554,18 +562,20 @@
   area: contribute
   kind: decision
 - number: 309
-  state: open
+  state: closed
   id: CJ-MONEY
   title: Financial offers
   goal: Decide whether financial offers belong on OSOS.
   why: Payments carry costs and identity obligations.
   milestone: Step 4
-  status: waiting-author
+  status: done
   links:
   - D-038
   - docs/design/contribution-journeys.md
-  done-when: Keep collection closed until a channel and responsible person are approved.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Decline both payments and pledges. Reasons and how to undo it are in the decisions file of
+    22 December.
+  owner: claude
   area: contribute
   kind: decision
 - number: 170
@@ -584,18 +594,20 @@
   area: contribute
   kind: build
 - number: 307
-  state: open
+  state: closed
   id: CJ-RECEIPTS
   title: Contributions without signup
   goal: Decide which small acts can use a receipt alone.
   why: Registration can deter a first report.
   milestone: Step 4
-  status: waiting-author
+  status: done
   links:
   - D-038
   - docs/design/contribution-journeys.md
-  done-when: Specify guest eligibility, intake order and a second look after decline.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Allow guest paragraph errors first after STEP4 and the public-writing checks. Reasons and how
+    to undo it are in the decisions file of 22 December.
+  owner: claude
   area: contribute
   kind: decision
 - number: 198
@@ -614,18 +626,20 @@
   area: contribute
   kind: build
 - number: 7
-  state: open
+  state: closed
   id: CLASSROOM-LAB
   title: Choose how to describe the classroom and lab
   goal: Agree how learning and research meet on one record.
   why: People can learn and check the same claim without choosing a permanent role.
   milestone: Organize at scale
-  status: waiting-author
+  status: done
   links:
   - I-071
   - docs/design/landing-preview.md
-  done-when: Decide whether the metaphor fits what learners and researchers can do today.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Use the metaphor once in the explanation. Reasons and how to undo it are in the decisions file
+    of 22 December.
+  owner: claude
   area: learn
   kind: decision
 - number: 9
@@ -899,20 +913,38 @@
   area: learn
   kind: build
 - number: 29
-  state: open
+  state: closed
   id: DATA-OFFERS
   title: Decide how to accept data
   goal: Make offered data usable and safe to share.
   why: Reuse needs evidence of origin and rights.
   milestone: Step 4
-  status: waiting-author
+  status: done
   links:
   - D-038
   - docs/design/opening-plan.md
-  done-when: Set source, consent and licence checks for data before intake.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Take a public source link and description only. Reasons and how to undo it are in the decisions
+    file of 22 December.
+  owner: claude
   area: contribute
   kind: decision
+- number: 334
+  state: open
+  id: DECIDE-DEFAULTS
+  title: Draft decisions for the 59 waiting tasks
+  goal: Give each waiting task a recommended decision grounded in the existing design and release.
+  why: Shared choices can unblock several ways to contribute at once.
+  milestone: Step 6
+  status: in-review
+  links:
+  - I-072
+  - docs/design/open-board.md
+  done-when: The 22 December guide covers every waiting task with options, reasons, dependencies, people, costs
+    and a way back.
+  owner: codex
+  area: infra
+  kind: design
 - number: 149
   state: closed
   id: DECIDE-ONE
@@ -944,18 +976,20 @@
   area: learn
   kind: build
 - number: 40
-  state: open
+  state: closed
   id: DELIVERY
   title: Set limits for external alerts
   goal: Ensure that only consenting recipients receive updates.
   why: An alert can reveal private participation.
   milestone: Step 6
-  status: waiting-author
+  status: done
   links:
   - D-038
   - docs/design/opening-plan.md
-  done-when: Choose consent, cancellation, provider and budget before notifications, email_digest or outside_delivery.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Choose opt-in notifications in the account only. Reasons and how to undo it are in the decisions
+    file of 22 December.
+  owner: claude
   area: contribute
   kind: decision
 - number: 201
@@ -1004,19 +1038,20 @@
   area: contribute
   kind: build
 - number: 38
-  state: open
+  state: closed
   id: DISCUSSION-PILOT
   title: Choose where public discussion belongs
   goal: Offer a place to raise doubts where a person can answer.
   why: A moderated question should end with an answer or action.
   milestone: Step 6
-  status: waiting-author
+  status: done
   links:
   - D-038
   - docs/design/opening-plan.md
-  done-when: Choose threads under records or a general forum and staff moderation before public_discussion or open
-    writing.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Choose one English question with an assigned moderator and appeal cover. Reasons and how to
+    undo it are in the decisions file of 22 December.
+  owner: claude
   area: contribute
   kind: decision
 - number: 118
@@ -1545,18 +1580,20 @@
   area: contribute
   kind: design
 - number: 44
-  state: open
+  state: closed
   id: GIT-PILOT
   title: Decide whether to connect personal repositories
   goal: Keep a personal repository separate from an approved proposal.
   why: A mistaken binding can expose private work.
   milestone: Step 6
-  status: waiting-author
+  status: done
   links:
   - D-038
   - docs/design/opening-plan.md
-  done-when: Confirm ownership, disconnection and limits before git_sync and verify git_guide instructions separately.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Verify git_guide now on a disposable project and label closed routes. Reasons and how to undo
+    it are in the decisions file of 22 December.
+  owner: claude
   area: contribute
   kind: decision
 - number: 158
@@ -1575,34 +1612,37 @@
   area: contribute
   kind: build
 - number: 4
-  state: open
+  state: closed
   id: GITHUB-HISTORY
   title: Decide whether to rewrite GitHub history
   goal: Choose how to restore the secondary mirror without losing the audit trail.
   why: Malformed historical trees block updates to the second public mirror.
   milestone: Step 6
-  status: waiting-author
+  status: done
   links:
   - I-066
   - docs/system/02-infrastructure.md
-  done-when: Record approval or refusal with a plan for old references and a verified recovery copy.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Reject rewriting and retain the sync script added in 64876338. Reasons and how to undo it are
+    in the decisions file of 22 December.
+  owner: claude
   area: release
   kind: decision
 - number: 67
-  state: open
+  state: closed
   id: GOVERNANCE
   title: Choose how people decide about OSOS
   goal: Give affected people a visible route to challenge a platform decision.
   why: People affected by decisions need a way to object.
   milestone: Step 6
-  status: waiting-author
+  status: done
   links:
   - I-065
   - docs/system/03-infrastructure-kinds.md
-  done-when: Clarify platform and world decisions, distinguish learning from governance and trial a written comment
-    rule with replies.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Adopt a seven-day comment period for platform policy. Reasons and how to undo it are in the
+    decisions file of 22 December.
+  owner: claude
   area: infra
   kind: decision
 - number: 128
@@ -1621,33 +1661,37 @@
   area: contribute
   kind: build
 - number: 30
-  state: open
+  state: closed
   id: HELP-OFFERS
   title: Choose who can follow up on resource offers
   goal: Accept practical help without promising access or payment.
   why: Contact details and costs require stewardship.
   milestone: Step 4
-  status: waiting-author
+  status: done
   links:
   - D-038
   - docs/design/opening-plan.md
-  done-when: Set retention and spending authority for resources.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Route private offers to the project lead. Reasons and how to undo it are in the decisions file
+    of 22 December.
+  owner: claude
   area: contribute
   kind: decision
 - number: 60
-  state: open
+  state: closed
   id: HISTORY-PRIVACY
   title: Set access rules for a private study
   goal: Limit further exposure of historical material.
   why: Earlier public versions can retain sensitive information.
   milestone: Step 6
-  status: waiting-author
+  status: done
   links:
   - I-066
   - docs/system/02-infrastructure.md
-  done-when: Keep collaboration excluded and decide access after a history review.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Choose continued exclusion from collaboration. Reasons and how to undo it are in the decisions
+    file of 22 December.
+  owner: claude
   area: infra
   kind: decision
 - number: 59
@@ -1696,33 +1740,37 @@
   area: learn
   kind: build
 - number: 69
-  state: open
+  state: closed
   id: HUMAN-CHECK
   title: Record a real human check on an AI draft
   goal: Show what a person checked and when.
   why: Readers need evidence behind a review label.
   milestone: Step 6
-  status: waiting-author
+  status: done
   links:
   - I-065
   - docs/system/03-infrastructure-kinds.md
-  done-when: Have a person read one page and show their consented credit and date.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Start with the English home page. Reasons and how to undo it are in the decisions file of 22
+    December.
+  owner: claude
   area: infra
   kind: decision
 - number: 43
-  state: open
+  state: closed
   id: IMPORT-PILOT
   title: Set terms for private LaTeX imports
   goal: Allow researchers to evaluate conversions without exposing manuscripts.
   why: An upload can lose meaning during conversion.
   milestone: Step 6
-  status: waiting-author
+  status: done
   links:
   - D-038
   - docs/design/opening-plan.md
-  done-when: Decide eligibility, storage limits and retention for latex_import.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Pilot latex_import with one consenting member and one owned sample. Reasons and how to undo
+    it are in the decisions file of 22 December.
+  owner: claude
   area: contribute
   kind: decision
 - number: 95
@@ -1861,18 +1909,19 @@
   area: infra
   kind: build
 - number: 51
-  state: open
+  state: closed
   id: INTAKE-ORDER
   title: Choose whether platform issues or paper reports open first
   goal: Direct a limited moderation team to one manageable first queue.
   why: Both channels compete for reviewer time.
   milestone: Step 6
-  status: waiting-author
+  status: done
   links:
   - I-072
   - docs/system/00-overview.md
-  done-when: Record the first intake and conditions for the second.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Choose paper errors first. Reasons and how to undo it are in the decisions file of 22 December.
+  owner: claude
   area: infra
   kind: decision
 - number: 129
@@ -2041,18 +2090,19 @@
   area: contribute
   kind: fix
 - number: 65
-  state: open
+  state: closed
   id: KINDS
   title: Confirm the seven infrastructure categories
   goal: Keep the design diagram and item categories consistent.
   why: The diagram and idea tags should describe the same system.
   milestone: Step 6
-  status: waiting-author
+  status: done
   links:
   - I-065
   - docs/system/03-infrastructure-kinds.md
-  done-when: Decide on the foundation, four steps and two companions and whether to retain all seven tag names.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Keep all seven data values. Reasons and how to undo it are in the decisions file of 22 December.
+  owner: claude
   area: infra
   kind: decision
 - number: 328
@@ -2071,18 +2121,20 @@
   area: learn
   kind: build
 - number: 8
-  state: open
+  state: closed
   id: LANDING-LEAD
   title: Review the landing lead draft
   goal: Choose an opening sentence that gives a first-time visitor something real to try.
   why: A newcomer needs a concrete first action.
   milestone: Organize at scale
-  status: waiting-author
+  status: done
   links:
   - I-071
   - docs/design/landing-preview.md
-  done-when: Compare the preview with the current introduction and approve wording or retain the original.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Keep the English lead adopted in 64876338. Reasons and how to undo it are in the decisions
+    file of 22 December.
+  owner: claude
   area: learn
   kind: decision
 - number: 333
@@ -2191,19 +2243,20 @@
   area: learn
   kind: design
 - number: 10
-  state: open
+  state: closed
   id: LEARN-TRIAL
   title: Watch a new reader move from a lesson to a claim
   goal: Find where a newcomer gets stuck between understanding a topic and checking its evidence.
   why: Reading preferences alone cannot prove learning.
   milestone: Organize at scale
-  status: waiting-author
+  status: done
   links:
   - I-071
   - docs/design/landing-preview.md
-  done-when: Invite an outside reader to try a course, find its paper and check source 12, then record confusion
-    without identifying them.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Watch one outside reader start from an open science lesson. Reasons and how to undo it are
+    in the decisions file of 22 December.
+  owner: claude
   area: learn
   kind: decision
 - number: 251
@@ -2252,18 +2305,20 @@
   area: release
   kind: fix
 - number: 5
-  state: open
+  state: closed
   id: LIVE-LISTS
   title: Decide whether previews replace the live lists
   goal: Agree which directory layout should become the main entry point.
   why: Readers need one way to browse problems, ideas, questions and projects.
   milestone: Organize at scale
-  status: waiting-author
+  status: done
   links:
   - I-066
   - docs/design/organize-at-scale.md
-  done-when: Review counts, old addresses and mobile layouts before approving each replacement.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Promote problems, ideas, questions and projects individually in that order. Reasons and how
+    to undo it are in the decisions file of 22 December.
+  owner: claude
   area: organize
   kind: decision
 - number: 110
@@ -2297,18 +2352,20 @@
   area: infra
   kind: fix
 - number: 46
-  state: open
+  state: closed
   id: LOGIC-GUIDE
   title: Choose who checks the paper logic map
   goal: Keep the relationship between claims and evidence accurate across versions.
   why: Missing links may be mistaken for missing evidence.
   milestone: Step 6
-  status: waiting-author
+  status: done
   links:
   - D-038
   - docs/design/opening-plan.md
-  done-when: Assign revision checks before showing logic_map.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Assign the paper author the release check. Reasons and how to undo it are in the decisions
+    file of 22 December.
+  owner: claude
   area: contribute
   kind: decision
 - number: 247
@@ -2357,18 +2414,20 @@
   area: contribute
   kind: build
 - number: 31
-  state: open
+  state: closed
   id: MEDIATED
   title: Decide how helpers confirm consent
   goal: Protect the original contributor when someone else transcribes an idea.
   why: A helper may misunderstand the original contributor.
   milestone: Step 4
-  status: waiting-author
+  status: done
   links:
   - D-038
   - docs/design/opening-plan.md
-  done-when: Require permission for wording and credit plus a withdrawal process for mediated notes.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Require separate confirmation of wording and credit from the contributor. Reasons and how to
+    undo it are in the decisions file of 22 December.
+  owner: claude
   area: contribute
   kind: decision
 - number: 295
@@ -2402,34 +2461,36 @@
   area: infra
   kind: build
 - number: 53
-  state: open
+  state: closed
   id: NEXT-USERS
   title: Choose which contributors to support next
   goal: Focus the next contribution path on one clearly defined need.
   why: Idea authors and problem reporters need different help.
   milestone: Step 6
-  status: waiting-author
+  status: done
   links:
   - I-072
   - docs/system/00-overview.md
-  done-when: Select one next group and describe its first successful action.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Choose problem reporters. Reasons and how to undo it are in the decisions file of 22 December.
+  owner: claude
   area: infra
   kind: decision
 - number: 28
-  state: open
+  state: closed
   id: NOTE-KINDS
   title: Set a review rule for each additional note kind
   goal: Give each report type a specific recipient and response policy.
   why: Readers need to know who will act on evidence.
   milestone: Step 4
-  status: waiting-author
+  status: done
   links:
   - D-038
   - docs/design/opening-plan.md
-  done-when: Assign owners for wording, source, unclear, fault, preference, ask, check and reproduce before each
-    trial.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Open one kind per successful seven-day cycle. Reasons and how to undo it are in the decisions
+    file of 22 December.
+  owner: claude
   area: contribute
   kind: decision
 - number: 164
@@ -2658,18 +2719,20 @@
   area: contribute
   kind: build
 - number: 306
-  state: open
+  state: closed
   id: OSF-DEPOSIT
   title: Archive and credit consent
   goal: Choose terms for permanent credit and deposit.
   why: An archive can retain identities after withdrawal.
   milestone: Step 3
-  status: waiting-author
+  status: done
   links:
   - I-069
   - docs/design/learning-from-osf.md
-  done-when: Name the responsible archive and correction owner and obtain separate consent before any deposit.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Rehearse locally with a synthetic package only. Reasons and how to undo it are in the decisions
+    file of 22 December.
+  owner: claude
   area: contribute
   kind: decision
 - number: 305
@@ -2733,18 +2796,20 @@
   area: contribute
   kind: rehearse
 - number: 54
-  state: open
+  state: closed
   id: OWNERS
   title: Confirm subsystem ownership
   goal: Give each shared surface a named integration and review owner.
   why: Reading and editing share release surfaces.
   milestone: Step 6
-  status: waiting-author
+  status: done
   links:
   - I-072
   - docs/system/01-subsystems.md
-  done-when: Approve the split for papers, films, manuscripts, workspace, production and releases.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Keep the split in subsystems, level 1. Reasons and how to undo it are in the decisions file
+    of 22 December.
+  owner: claude
   area: infra
   kind: decision
 - number: 326
@@ -2808,33 +2873,37 @@
   area: contribute
   kind: design
 - number: 61
-  state: open
+  state: closed
   id: PAPER-SCOPE
   title: Confirm eligibility and anonymous credit
   goal: Establish who may work on each manuscript and how they appear in public.
   why: An invitation should not imply public attribution.
   milestone: Step 6
-  status: waiting-author
+  status: done
   links:
   - I-066
   - docs/system/02-infrastructure.md
-  done-when: Confirm the single open manuscript and who can see or credit blind submissions.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Choose the English Open science paper at v2 only. Reasons and how to undo it are in the decisions
+    file of 22 December.
+  owner: claude
   area: infra
   kind: decision
 - number: 55
-  state: open
+  state: closed
   id: PAPER-SUMMARY
   title: Choose where a short paper explanation belongs
   goal: Offer one clear starting point for readers who want the short version.
   why: A plain explanation needs a stable home.
   milestone: Step 6
-  status: waiting-author
+  status: done
   links:
   - I-072
   - docs/system/01-subsystems.md
-  done-when: Decide between an introduction linked to Learn and a separate wiki page.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Put In short on the paper home and link a Learn topic back to the same version. Reasons and
+    how to undo it are in the decisions file of 22 December.
+  owner: claude
   area: infra
   kind: decision
 - number: 244
@@ -3079,18 +3148,19 @@
   area: learn
   kind: fix
 - number: 68
-  state: open
+  state: closed
   id: PRIORITIES
   title: Set the order for infrastructure trials
   goal: Decide which real-world verification should come first.
   why: Outside participation depends on recovery and trustworthy roles.
   milestone: Step 6
-  status: waiting-author
+  status: done
   links:
   - I-065
   - docs/system/03-infrastructure-kinds.md
-  done-when: Confirm whether recovery and identity precede the remaining trials.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Choose recovery and identity. Reasons and how to undo it are in the decisions file of 22 December.
+  owner: claude
   area: infra
   kind: decision
 - number: 76
@@ -3124,18 +3194,20 @@
   area: learn
   kind: build
 - number: 35
-  state: open
+  state: closed
   id: PROFILE-RULES
   title: Set rules for public credit
   goal: Let people understand and control which contributions appear under their name.
   why: A contributor may change their mind about attribution.
   milestone: Step 5
-  status: waiting-author
+  status: done
   links:
   - I-066
   - docs/design/opening-plan.md
-  done-when: Approve profile_credits only after checking consent, renames, passage size and removal.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Keep private receipts and ask separately for public pen and profile link. Reasons and how to
+    undo it are in the decisions file of 22 December.
+  owner: claude
   area: contribute
   kind: decision
 - number: 89
@@ -3184,35 +3256,37 @@
   area: organize
   kind: build
 - number: 47
-  state: open
+  state: closed
   id: PROJECT-PILOT
   title: Choose how members start and join projects
   goal: Define how a group forms without granting editorial rights automatically.
   why: Projects need accountable owners and working response rules.
   milestone: Step 6
-  status: waiting-author
+  status: done
   links:
   - D-038
   - docs/design/opening-plan.md
-  done-when: Approve project_start, project_join, join and inbox_invites separately with contact expiry and role
-    boundaries.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Pilot project_join on one released project with a consenting lead first. Reasons and how to
+    undo it are in the decisions file of 22 December.
+  owner: claude
   area: contribute
   kind: decision
 - number: 52
-  state: open
+  state: closed
   id: PUBLIC-RECORD
   title: Set the boundary between private review and public records
   goal: Keep sensitive evidence out of the public record while preserving review outcomes.
   why: People need to know which words become public.
   milestone: Step 6
-  status: waiting-author
+  status: done
   links:
   - I-072
   - docs/system/00-overview.md
-  done-when: Confirm private threads, approved claims and checks, deletion periods and whether new record kinds
-    are needed.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Choose existing claims and checks only. Reasons and how to undo it are in the decisions file
+    of 22 December.
+  owner: claude
   area: infra
   kind: decision
 - number: 98
@@ -3231,18 +3305,20 @@
   area: release
   kind: fix
 - number: 57
-  state: open
+  state: closed
   id: RECORD-API
   title: Decide whether to open the records API for reading
   goal: Let readers retrieve the same approved facts across interfaces.
   why: Other tools need a reliable public projection.
   milestone: Step 6
-  status: waiting-author
+  status: done
   links:
   - I-072
   - docs/system/01-subsystems.md
-  done-when: Approve or defer read access after checking fields against the static release.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Keep static JSON public and the dynamic service private. Reasons and how to undo it are in
+    the decisions file of 22 December.
+  owner: claude
   area: infra
   kind: decision
 - number: 231
@@ -3336,19 +3412,20 @@
   area: release
   kind: build
 - number: 48
-  state: open
+  state: closed
   id: RECORD-RULES
   title: Set the first edit and stewardship rules
   goal: Assign responsibility for new and unclaimed records.
   why: Authors and future maintainers need clear decision rights.
   milestone: Organize at scale
-  status: waiting-author
+  status: done
   links:
   - I-066
   - docs/design/collaborate-on-records.md
-  done-when: Decide on a first week edit window, initial stewards and the order for record_proposals, record_adopt,
-    record_links and record_merge.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Give the first author seven days from creation. Reasons and how to undo it are in the decisions
+    file of 22 December.
+  owner: claude
   area: organize
   kind: decision
 - number: 318
@@ -3367,18 +3444,20 @@
   area: release
   kind: build
 - number: 49
-  state: open
+  state: closed
   id: RECORD-SLOTS
   title: Decide whether to reserve discovery slots
   goal: Give unfamiliar records a fair chance to reach a reader.
   why: New work can be buried by established records.
   milestone: Organize at scale
-  status: waiting-author
+  status: done
   links:
   - I-066
   - docs/design/collaborate-on-records.md
-  done-when: Evaluate one fifth for new entries before enabling record_new_slots.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Try one fifth for 14 days on the default browse page. Reasons and how to undo it are in the
+    decisions file of 22 December.
+  owner: claude
   area: organize
   kind: decision
 - number: 235
@@ -3397,18 +3476,20 @@
   area: organize
   kind: build
 - number: 58
-  state: open
+  state: closed
   id: RECOVERY
   title: Assign independent recovery and schedule a restore
   goal: Prove that another person can restore the record after loss of the primary copy.
   why: A local copy alone cannot preserve the record.
   milestone: Step 6
-  status: waiting-author
+  status: done
   links:
   - I-066
   - docs/system/02-infrastructure.md
-  done-when: Choose a custodian, location, budget and date for a witnessed independent restore.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Choose an independent custodian and a witnessed drill on 29 December 2026. Reasons and how
+    to undo it are in the decisions file of 22 December.
+  owner: claude
   area: infra
   kind: decision
 - number: 165
@@ -3607,18 +3688,20 @@
   area: contribute
   kind: build
 - number: 24
-  state: open
+  state: closed
   id: REVIEWERS-OPEN
   title: Decide whether to accept reviewer applications
   goal: Define a fair process for taking on new reviewers.
   why: A volunteer needs a fair answer and clear duties.
   milestone: Step 3
-  status: waiting-author
+  status: done
   links:
   - I-067
   - docs/design/opening-plan.md
-  done-when: Confirm eligible papers, response targets, practice, retention and revocation before reviewers opens.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Pilot five applications for the English Open science paper after the invited round. Reasons
+    and how to undo it are in the decisions file of 22 December.
+  owner: claude
   area: contribute
   kind: decision
 - number: 75
@@ -3922,18 +4005,20 @@
   area: learn
   kind: build
 - number: 66
-  state: open
+  state: closed
   id: SOCIAL
   title: Set the scope of social features
   goal: Agree what people can follow and what may leave the platform.
   why: Profiles and following can serve different needs from a network.
   milestone: Step 6
-  status: waiting-author
+  status: done
   links:
   - I-065
   - docs/system/03-infrastructure-kinds.md
-  done-when: Choose the scope and state conditions for any future federation.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Choose opt-in profiles, public Atom feeds and private subscriptions to people, papers and records.
+    Reasons and how to undo it are in the decisions file of 22 December.
+  owner: claude
   area: infra
   kind: decision
 - number: 93
@@ -4043,35 +4128,37 @@
   area: contribute
   kind: fix
 - number: 20
-  state: open
+  state: closed
   id: STEP2-EXTRAS
   title: Choose additional review tools
   goal: Add evidence and release tracking to the review queue in separate trials.
   why: Each new control changes what reviewers see.
   milestone: Step 2
-  status: waiting-author
+  status: done
   links:
   - I-067
   - docs/design/opening-plan.md
-  done-when: Pilot proposal_checks then proposal_inbox then release_status separately and review sentence_review
-    and copy_updates independently.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Stage proposal_checks, then proposal_inbox, then release_status. Reasons and how to undo it
+    are in the decisions file of 22 December.
+  owner: claude
   area: contribute
   kind: decision
 - number: 21
-  state: open
+  state: closed
   id: STEP3
   title: Approve the Step 3 switch order for invited work
   goal: Allow invited reviewers to coordinate one capability at a time.
   why: Assignments and requests should reach only eligible colleagues.
   milestone: Step 3
-  status: waiting-author
+  status: done
   links:
   - I-067
   - docs/design/opening-plan.md
-  done-when: After Step 2 try issue_lists, assignments, proposal_links, inbox_invited, mentions and review_requests
-    one at a time, then paragraph_comments last with a named moderator, keeping reader_reports off.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Keep the six in release 64876338. Reasons and how to undo it are in the decisions file of 22
+    December.
+  owner: claude
   area: contribute
   kind: decision
 - number: 23
@@ -4106,19 +4193,20 @@
   area: contribute
   kind: rehearse
 - number: 25
-  state: open
+  state: closed
   id: STEP4
   title: Decide whether to pilot one kind of error report
   goal: Test one correction from private report to a confirmed public answer.
   why: A reader needs a reliable answer and a way to withdraw.
   milestone: Step 4
-  status: waiting-author
+  status: done
   links:
   - D-038
   - docs/design/opening-plan.md
-  done-when: Staff inbox_decisions first, confirm the release and error_pilot on one paper, test receipts and withdrawal,
-    then consider reader_reports one kind at a time before journeys and paper_reports.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Choose one signed-in English paragraph error. Reasons and how to undo it are in the decisions
+    file of 22 December.
+  owner: claude
   area: contribute
   kind: decision
 - number: 27
@@ -4152,19 +4240,20 @@
   area: contribute
   kind: rehearse
 - number: 32
-  state: open
+  state: closed
   id: STEP5
   title: Approve visibility changes separately
   goal: Widen access only after checking what each change reveals.
   why: A private action must never reveal a person or imply consent.
   milestone: Step 5
-  status: waiting-author
+  status: done
   links:
   - I-066
   - docs/design/opening-plan.md
-  done-when: Pilot following, follow_inbox and record_watch in order, assess public_waiting_count, drill removal
-    before public_copies, then decide own_paper_from_this separately.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Start with following, then follow_inbox, then record_watch. Reasons and how to undo it are
+    in the decisions file of 22 December.
+  owner: claude
   area: contribute
   kind: decision
 - number: 34
@@ -4198,19 +4287,19 @@
   area: contribute
   kind: rehearse
 - number: 36
-  state: open
+  state: closed
   id: STEP6
   title: Review additional channels one at a time
   goal: Keep costly or sensitive channels closed until individually approved.
   why: Each channel adds moderation or operating costs.
   milestone: Step 6
-  status: waiting-author
+  status: done
   links:
   - D-038
   - docs/design/opening-plan.md
-  done-when: Recheck capacity and appeals before discussion, platform patches, automation or outside delivery and
-    leave public_live reserved.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Admit one trial at a time. Reasons and how to undo it are in the decisions file of 22 December.
+  owner: claude
   area: contribute
   kind: decision
 - number: 37
@@ -4364,18 +4453,20 @@
   area: learn
   kind: build
 - number: 311
-  state: open
+  state: closed
   id: TIME-CHECK
   title: Human checks for historical dates
   goal: Assign human review of the science timeline.
   why: Draft dates and sources need verification.
   milestone: Organize at scale
-  status: waiting-author
+  status: done
   links:
   - I-068
   - docs/design/science-through-time.md
-  done-when: Start with the two dates used on the vision page and document each check.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Check the Canon's asserted completion in 1025 and al-Khwarizmi's work around 820 first. Reasons
+    and how to undo it are in the decisions file of 22 December.
+  owner: claude
   area: learn
   kind: decision
 - number: 256
@@ -4439,18 +4530,20 @@
   area: learn
   kind: build
 - number: 313
-  state: open
+  state: closed
   id: TIME-EXPLORER
   title: Timeline in the Explorer
   goal: Decide how the timeline fits in the Explorer.
   why: Multiple entry points can fragment navigation.
   milestone: Organize at scale
-  status: waiting-author
+  status: done
   links:
   - I-068
   - docs/design/science-through-time.md
-  done-when: Review the tree and trials before adding a shared route.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Link to Tree today and defer a new route. Reasons and how to undo it are in the decisions file
+    of 22 December.
+  owner: claude
   area: learn
   kind: decision
 - number: 255
@@ -4529,18 +4622,20 @@
   area: learn
   kind: design
 - number: 312
-  state: open
+  state: closed
   id: TIME-SCOPE
   title: Timeline display choices
   goal: Choose the timeline categories and time scale.
   why: The default view shapes which history readers see.
   milestone: Organize at scale
-  status: waiting-author
+  status: done
   links:
   - I-068
   - docs/design/science-through-time.md
-  done-when: Set subject coverage, calendar choices, scale and inclusion of present ideas.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Keep Tree first and Story for guided reading. Reasons and how to undo it are in the decisions
+    file of 22 December.
+  owner: claude
   area: learn
   kind: decision
 - number: 264
@@ -4814,34 +4909,37 @@
   area: release
   kind: fix
 - number: 12
-  state: open
+  state: closed
   id: VIDEO-V4-TEST
   title: Ask a new viewer to explain the current film
   goal: Learn whether the example makes sense before commissioning another script.
   why: Nobody has tested what a viewer takes away.
   milestone: Organize at scale
-  status: waiting-author
+  status: done
   links:
   - I-071
   - docs/design/landing-preview.md
-  done-when: Collect an unaided explanation of open science and a next step before revising the film.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Show English v4 once to a new viewer before showing the landing text. Reasons and how to undo
+    it are in the decisions file of 22 December.
+  owner: claude
   area: video
   kind: decision
 - number: 13
-  state: open
+  state: closed
   id: VIDEO-V5-SCRIPT
   title: Decide whether to commission video v5
   goal: Decide whether a new film would help people find their way into shared research.
   why: The cancelled draft needs evidence from v4 before production.
   milestone: Organize at scale
-  status: waiting-author
+  status: done
   links:
   - I-071
   - docs/design/landing-preview.md
-  done-when: Choose between keeping v4, a new ending or a shorter example showing digital tools, then review text
-    before any render.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Keep v4 on the page and commission no render. Reasons and how to undo it are in the decisions
+    file of 22 December.
+  owner: claude
   area: video
   kind: decision
 - number: 332
@@ -4905,18 +5003,20 @@
   area: contribute
   kind: fix
 - number: 50
-  state: open
+  state: closed
   id: WORLD-VIEW
   title: Check the overview against the intended vision
   goal: Describe present limits to science without overstating their reach.
   why: The description of science may overstate or soften the problem.
   milestone: Step 6
-  status: waiting-author
+  status: done
   links:
   - I-072
   - docs/system/00-overview.md
-  done-when: Approve the account of present conditions and the four aims or specify changes.
-  owner: author
+  done-when: Decided by Claude on 22 December 2026, because the author asked for decisions to be made rather than
+    wait. Decision - Adopt the qualified wording and all four aims. Reasons and how to undo it are in the decisions
+    file of 22 December.
+  owner: claude
   area: infra
   kind: decision
 - number: 207

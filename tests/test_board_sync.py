@@ -117,8 +117,11 @@ class BoardTest(unittest.TestCase):
         rows = {r["id"]: r for r in self.rows}
         for key in ["RPR-01", "ORG-07", "STEP1", "STEP2", "PEOPLE-ONE", "LINKS-FIX"]:
             self.assertEqual(rows[key]["status"], "done")
+        # decided by Claude on 2026-12-22 (docs/board/decisions-2026-12-22.md); rows needing a trusted person stay with the author
         for key in ["STEP3", "STEP4", "STEP5", "STEP6", "GITHUB-HISTORY",
                     "VIDEO-V5-SCRIPT", "LANDING-LEAD", "CLASSROOM-LAB", "LIVE-LISTS"]:
+            self.assertEqual(rows[key]["status"], "done")
+        for key in ["FIRST-LOOK", "HOSTING", "PILOT-PEOPLE"]:
             self.assertEqual(rows[key]["status"], "waiting-author")
         for r in rows.values():
             self.assertEqual(board.privacy_scan.scan(board.body(r)), 0)

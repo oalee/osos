@@ -33,7 +33,7 @@ class Defaults(unittest.TestCase):
     def test_separate_approvals(self):
         flags = json.loads((ROOT / "editor/config.json").read_text())["features"]
         for key in (*SWITCHES, "own_paper_from_this", "moderation"):
-            self.assertIs(flags[key], False, key)
+            self.assertIs(flags[key], key == "following", key)   # following live since 2026-12-22 (decision STEP5)
 
 
 class Members(unittest.TestCase):

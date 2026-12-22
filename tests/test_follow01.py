@@ -82,7 +82,7 @@ class Following(SignupFixture):
         self.toggle(PAPER, status=404)
         self.assertNotIn("following", json.loads(self.b.send("/api/me")[2]))
         with (ROOT/"editor/config.json").open() as config:
-            self.assertFalse(json.load(config)["features"]["following"])
+            self.assertTrue(json.load(config)["features"]["following"])   # live since 2026-12-22 (decision STEP5)
         self.assertFalse(self.db.execute("SELECT 1 FROM sqlite_master WHERE name='following'").fetchone())
         self.flags["following"] = True
         self.assertTrue(json.loads(self.b.send("/api/me")[2])["following"])

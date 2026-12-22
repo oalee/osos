@@ -159,7 +159,8 @@ class Pilot(signup.SignupFixture):
         self.assertFalse(self.queue)
 
     def test_closed_and_ineligible(self):
-        self.assertIs(json.loads((ROOT / "editor/config.json").read_text())["features"]["error_pilot"], False)
+        # live since 2026-12-22 (decision STEP4 in docs/board/decisions-2026-12-22.md); the rest checks the off states
+        self.assertIs(json.loads((ROOT / "editor/config.json").read_text())["features"]["error_pilot"], True)
         for flag in (False, 1, "true", None):
             self.flags["error_pilot"] = flag
             self.visit(self.reader, FORM, status=404)
